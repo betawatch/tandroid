@@ -1,32 +1,45 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class tu1 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vk7 b;
+public final class tu1 {
+    public cr1 a;
+    public int b;
+    public long c;
+    public a9c d;
+    public int e;
+    public boolean f;
 
-    public /* synthetic */ tu1(vk7 vk7Var, byte b) {
-        this.a = b;
-        this.b = vk7Var;
+    public final boolean a(n57 n57Var) {
+        if (n57Var == null) {
+            return false;
+        }
+        if (n57Var.j1() == this.b) {
+            return true;
+        }
+        a9c a9cVar = this.d;
+        if (a9cVar == null || n57Var.k != a9cVar) {
+            return this.c != 0 && n57Var.h1() == this.c;
+        }
+        return true;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        vk7 vk7Var = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                vk7Var.u(1.0f);
-                break;
-            default:
-                super.onAnimationEnd(animator);
-                vk7Var.u(1.0f);
-                break;
+    public final boolean b(int i, long j) {
+        this.d = null;
+        if (this.b == i && this.c == j) {
+            return false;
         }
+        this.b = i;
+        this.c = j;
+        if (i != 0) {
+            return true;
+        }
+        this.f = false;
+        return true;
+    }
+
+    public final void c(n57 n57Var) {
+        b(n57Var.j1(), n57Var.h1());
+        this.d = n57Var.k;
     }
 }

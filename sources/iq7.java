@@ -1,71 +1,39 @@
 // default package
 
-import android.text.TextUtils;
-import androidx.recyclerview.widget.RecyclerView;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class iq7 extends hc9 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ mq7 b;
-    public final /* synthetic */ nq7 c;
-    public final /* synthetic */ rq7 d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class iq7 implements fq7 {
+    public final jq7 a;
+    public final WeakReference b;
+    public final int c;
 
-    public iq7(rq7 rq7Var, int i, mq7 mq7Var, nq7 nq7Var) {
-        this.d = rq7Var;
-        this.a = i;
-        this.b = mq7Var;
-        this.c = nq7Var;
+    public iq7(jq7 jq7Var, fq7 fq7Var) {
+        this.a = jq7Var;
+        this.b = new WeakReference(fq7Var);
+        this.c = System.identityHashCode(fq7Var);
     }
 
-    @Override // hc9
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i == 1) {
-            rq7 rq7Var = this.d;
-            jq7[] jq7VarArr = rq7Var.b0;
-            int i2 = this.a;
-            jq7VarArr[i2] = null;
-            if (i2 == 2) {
-                if (rq7Var.getParentActivity() != null) {
-                    pm.x1(rq7Var.getParentActivity().getCurrentFocus());
-                }
-            } else if (rq7Var.Q && TextUtils.isEmpty(rq7Var.U)) {
-                rq7Var.D0();
-            }
+    @Override // fq7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        fq7 fq7Var = (fq7) this.b.get();
+        if (fq7Var != null) {
+            fq7Var.didReceivedNotification(i, i2, objArr);
+        } else {
+            this.a.n(this, i);
         }
     }
 
-    @Override // hc9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        rq7 rq7Var = this.d;
-        wj5 wj5Var = rq7Var.F0;
-        if (wj5Var != null) {
-            wj5Var.invalidate();
+    public final boolean equals(Object obj) {
+        fq7 fq7Var;
+        if (this != obj) {
+            return (obj instanceof iq7) && (fq7Var = (fq7) this.b.get()) != null && fq7Var == ((iq7) obj).b.get();
         }
-        int i3 = this.a;
-        if (i3 == 0) {
-            rq7Var.B1();
-        }
-        if (i3 != 2) {
-            rq7Var.m2();
-            rq7Var.d2(i3);
-            rq7Var.j2(i3, true);
-        }
-        nq7 nq7Var = this.c;
-        if (i2 >= 0) {
-            if (this.b.i3.M0() >= r2.j3.H.size() - 5 && !nq7Var.w) {
-                rq7Var.y1(i3, false);
-            }
-        }
-        if (i3 == 1) {
-            rq7Var.z1(nq7Var);
-        }
-        if (rq7Var.c1()) {
-            return;
-        }
-        rq7Var.e2(i3);
-        rq7Var.l2(i3);
-        rq7Var.J1(i3);
-        rq7Var.H1(i3);
+        return true;
+    }
+
+    public final int hashCode() {
+        return this.c;
     }
 }

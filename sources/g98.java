@@ -1,34 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class g98 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o98 b;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public /* synthetic */ g98(o98 o98Var, byte b) {
-        this.a = b;
-        this.b = o98Var;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class g98 extends e4 {
+    public static final Parcelable.Creator<g98> CREATOR = new ty6((byte) 7);
+    public final PendingIntent a;
+
+    public g98(PendingIntent pendingIntent) {
+        pendingIntent.getClass();
+        this.a = pendingIntent;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        o98 o98Var = this.b;
-        switch (b) {
-            case 0:
-                if (o98Var.K) {
-                    o98Var.b.invalidate();
-                    break;
-                }
-                break;
-            case 1:
-                o98Var.h();
-                break;
-            default:
-                int i = o98.u0;
-                o98Var.h();
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = c9i.r(parcel, 20293);
+        c9i.k(parcel, 1, this.a, i);
+        c9i.s(parcel, r);
     }
 }

@@ -1,12 +1,13 @@
 // default package
 
-import android.view.ViewTreeObserver;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class l15 {
+    public final k25 a;
+    public final k15 b;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class l15 implements ViewTreeObserver.OnPreDrawListener {
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        return false;
+    public l15(k25 k25Var, k15 k15Var) {
+        this.a = k25Var;
+        this.b = k15Var;
     }
 }

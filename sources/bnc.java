@@ -1,40 +1,26 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public abstract class bnc extends TLObject {
-    public long channel_id;
-    public long chat_id;
-    public long user_id;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class bnc extends ymc {
+    public String slug;
 
-    public static bnc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject xncVar;
-        switch (i) {
-            case -1649296275:
-                xncVar = new xnc();
-                break;
-            case -1566230754:
-                xncVar = new snc();
-                break;
-            case -1160714821:
-                xncVar = new vnc();
-                break;
-            case -1109531342:
-                xncVar = new tnc();
-                break;
-            case 918946202:
-                xncVar = new unc();
-                break;
-            case 1498486562:
-                xncVar = new wnc();
-                break;
-            default:
-                xncVar = null;
-                break;
-        }
-        return (bnc) TLObject.TLdeserialize("Peer", xncVar, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "phoneCallDiscardReasonMigrateConferenceCall";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.slug = inputSerializedData.readString(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1615072777);
+        outputSerializedData.writeString(this.slug);
     }
 }

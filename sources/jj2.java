@@ -1,31 +1,20 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public interface jj2 {
-    boolean F0(float f, float f2);
+public final class jj2 extends wk6 {
+    public final /* synthetic */ byte g;
+    public String h;
 
-    void J(float f, float f2);
-
-    boolean N0(View view, float f, float f2);
-
-    void S0(View view, float f, float f2);
-
-    boolean U();
-
-    void c0();
-
-    boolean d1();
-
-    long getLongPressDuration();
-
-    void i0();
-
-    void m(View view, float f, float f2);
-
-    void p(float f, float f2);
-
-    void q(View view, float f, float f2);
+    @Override // wk6
+    public final void a(fzg fzgVar) {
+        switch (this.g) {
+            case 0:
+                fzgVar.c(this);
+                break;
+            default:
+                fzgVar.q(this);
+                break;
+        }
+    }
 }

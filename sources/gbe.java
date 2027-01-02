@@ -7,24 +7,37 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class gbe extends TLMethod {
-    public ArrayList<y0c> peers = new ArrayList<>();
+    public ArrayList<Integer> id;
+    public boolean increment;
+    public r2c peer;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (ynd) TLObject.TLdeserialize("messages.peerDialogs", -1488325659 != i ? null : new ynd(), inputSerializedData, i, z);
+        tnd tndVar;
+        if (-1228606141 != i) {
+            tndVar = null;
+        } else {
+            tndVar = new tnd();
+            tndVar.views = new ArrayList<>();
+            tndVar.chats = new ArrayList<>();
+            tndVar.users = new ArrayList<>();
+        }
+        return (tnd) TLObject.TLdeserialize("messages.messageViews", tndVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.getPeerDialogs";
+        return "messages.getMessagesViews";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-462373635);
-        Vector.serialize(outputSerializedData, this.peers);
+        outputSerializedData.writeInt32(1468322785);
+        this.peer.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.id);
+        outputSerializedData.writeBool(this.increment);
     }
 }

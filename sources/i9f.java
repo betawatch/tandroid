@@ -1,82 +1,36 @@
 // default package
 
-import android.os.SystemClock;
-import android.text.TextUtils;
-import java.util.HashMap;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import java.io.File;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class i9f implements ho3 {
-    public final /* synthetic */ Integer a;
-    public final /* synthetic */ z77 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ long e;
+public final class i9f implements fq7 {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ jq7 b;
+    public final /* synthetic */ n57 c;
 
-    public i9f(Integer num, z77 z77Var, int i, long j, long j2) {
-        this.a = num;
-        this.b = z77Var;
-        this.c = i;
-        this.d = j;
-        this.e = j2;
+    public i9f(String str, jq7 jq7Var, n57 n57Var, gb2 gb2Var) {
+        this.a = str;
+        this.b = jq7Var;
+        this.c = n57Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // ho3
-    public final void a(String str, int[] iArr, boolean z) {
-        if (z) {
-            HashMap hashMap = k9f.V;
-            Integer num = this.a;
-            hashMap.remove(num);
-            k9f.U.remove(num);
-        }
-        z77 z77Var = this.b;
-        if (str == null) {
-            k9f.r(z77Var);
-            return;
-        }
-        fac facVar = z77Var.k;
-        if (z) {
-            pm.i3(new yi(z77Var, facVar, str, iArr, this.c, this.d, (byte) 7), Math.max(0L, 350 - (SystemClock.elapsedRealtime() - this.e)));
-            return;
-        }
-        if (TextUtils.isEmpty(str)) {
-            return;
-        }
-        facVar.voiceTranscription = str;
-        facVar.voiceTranscriptionWords = iArr;
-        facVar.voiceTranscriptionLocal = true;
-        facVar.voiceTranscriptionFinal = false;
-        facVar.voiceTranscriptionOpen = true;
-        k9f.u(z77Var);
-        ws7.f(this.c).k(ws7.C1, z77Var, null, null, Boolean.TRUE, Boolean.FALSE);
-    }
-
-    public final void b(boolean z, String str, long j, long j2) {
-        id1 id1Var;
-        z77 z77Var = this.b;
-        Integer valueOf = Integer.valueOf(k9f.v(z77Var));
-        if (!z) {
-            k9f.q(valueOf);
-            return;
-        }
-        if (k9f.U.containsKey(valueOf)) {
-            k9f.W.put(valueOf, z77Var);
-            id1 id1Var2 = k9f.X;
-            if (id1Var2 == null) {
-                e T = LaunchActivity.T();
-                if (T == null || T.getContext() == null) {
+    @Override // fq7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (this.a.equals(objArr[0])) {
+            jq7 jq7Var = this.b;
+            int i3 = jq7.a2;
+            jq7Var.n(this, i3);
+            jq7Var.n(this, jq7.b2);
+            n57 n57Var = this.c;
+            if (i == i3 && objArr.length > 1) {
+                Object obj = objArr[1];
+                if (obj instanceof File) {
+                    l9f.D(n57Var, ((File) obj).getAbsolutePath());
                     return;
                 }
-                id1 id1Var3 = new id1(T, str, new doa((byte) 13));
-                k9f.X = id1Var3;
-                id1Var = id1Var3;
-            } else {
-                id1Var = id1Var2;
             }
-            id1Var.f(j, j2, true);
+            l9f.r(n57Var);
         }
     }
 }

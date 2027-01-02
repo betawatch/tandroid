@@ -1,95 +1,138 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class n64 implements ax9 {
-    public final qq4 a;
-    public long[] c;
-    public boolean d;
-    public o64 e;
-    public boolean f;
-    public int h;
-    public final oj3 b = new oj3((byte) 5);
-    public long n = -9223372036854775807L;
+import java.util.HashMap;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
 
-    public n64(o64 o64Var, qq4 qq4Var, boolean z) {
-        this.a = qq4Var;
-        this.e = o64Var;
-        this.c = o64Var.b;
-        b(o64Var, z);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class n64 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
+
+    public /* synthetic */ n64(Object obj, int i, boolean z, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = i;
+        this.b = z;
     }
 
-    @Override // ax9
-    public final int a() {
-        return 0;
-    }
-
-    public final void b(o64 o64Var, boolean z) {
-        int i = this.h;
-        long j = -9223372036854775807L;
-        long j2 = i == 0 ? -9223372036854775807L : this.c[i - 1];
-        this.d = z;
-        this.e = o64Var;
-        long[] jArr = o64Var.b;
-        this.c = jArr;
-        long j3 = this.n;
-        if (j3 == -9223372036854775807L) {
-            if (j2 != -9223372036854775807L) {
-                this.h = pjf.b(jArr, j2, false);
-            }
-        } else {
-            int b = pjf.b(jArr, j3, true);
-            this.h = b;
-            if (this.d && b == this.c.length) {
-                j = j3;
-            }
-            this.n = j;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // java.lang.Runnable
+    public final void run() {
+        String G;
+        int i;
+        ryd rydVar;
+        byte b = this.a;
+        int i2 = this.c;
+        boolean z = this.b;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                w64 w64Var = (w64) obj;
+                p93 p93Var = w64Var.Q;
+                byte b2 = w64Var.a[i2].a.b;
+                cl U = p93Var.U();
+                p93Var.V(U, 1033, new l93(U, i2, b2, z));
+                break;
+            case 1:
+                d41 b0 = d41.b0((fg4) obj);
+                if (z) {
+                    G = md6.G(i2, "FolderLinkAddedChats", new Object[0]);
+                    i = R.raw.folder_in;
+                } else {
+                    G = md6.G(i2, "FolderLinkRemovedChats", new Object[0]);
+                    i = R.raw.folder_out;
+                }
+                w31 I = b0.I(i, G, md6.M0(2131750586, null));
+                I.j = 5000;
+                I.j();
+                break;
+            case 2:
+                rd7 rd7Var = (rd7) obj;
+                int i3 = 0;
+                while (i3 < rd7Var.L0.size()) {
+                    if (((xc7) rd7Var.L0.get(i3)).a == i2) {
+                        rd7Var.L0.remove(i3);
+                        i3--;
+                    }
+                    i3++;
+                }
+                rd7Var.M0 = null;
+                rd7Var.N0.clear();
+                rd7Var.getNotificationCenter().k(jq7.P2, new Object[0]);
+                if (z) {
+                    rd7Var.getNotificationCenter().k(3, new Object[0]);
+                    break;
+                }
+                break;
+            case 3:
+                pd9 pd9Var = (pd9) obj;
+                if (i2 == pd9Var.D) {
+                    pd9Var.A = false;
+                    pd9Var.r(z);
+                    break;
+                }
+                break;
+            case 4:
+                HashMap hashMap = ((u6a) obj).L;
+                Boolean bool = (Boolean) hashMap.get(Integer.valueOf(i2));
+                if (bool != null && bool.booleanValue() == z) {
+                    hashMap.remove(Integer.valueOf(i2));
+                    break;
+                }
+                break;
+            case 5:
+                yga ygaVar = (yga) ((mq6) obj).b;
+                e eVar = ygaVar.k1;
+                if (eVar != null) {
+                    if (z) {
+                        q3e q3eVar = new q3e();
+                        q3eVar.tab = yga.a0(i2, true);
+                        q3eVar.channel = eVar.getMessagesController().j1(ygaVar.W0.id);
+                        nlb nlbVar = ygaVar.W0;
+                        nlbVar.flags2 |= TLObject.FLAG_22;
+                        nlbVar.main_tab = q3eVar.tab;
+                        rydVar = q3eVar;
+                    } else {
+                        ryd rydVar2 = new ryd();
+                        upc a0 = yga.a0(i2, true);
+                        rydVar2.tab = a0;
+                        x8d x8dVar = ygaVar.X0;
+                        rydVar = rydVar2;
+                        if (x8dVar != null) {
+                            x8dVar.flags2 |= TLObject.FLAG_20;
+                            x8dVar.main_tab = a0;
+                            eVar.getMessagesStorage().r2(ygaVar.X0, true);
+                            rydVar = rydVar2;
+                        }
+                    }
+                    eVar.getConnectionsManager().sendRequest(rydVar, null);
+                    ygaVar.T1(true);
+                    break;
+                }
+                break;
+            default:
+                nva nvaVar = (nva) obj;
+                if (z) {
+                    nvaVar.Q.remove(Integer.valueOf(i2));
+                    Runnable runnable = (Runnable) nvaVar.R.remove(Integer.valueOf(i2));
+                    if (runnable != null) {
+                        runnable.run();
+                        break;
+                    }
+                }
+                break;
         }
     }
 
-    @Override // ax9
-    public final boolean j() {
-        return true;
-    }
-
-    @Override // ax9
-    public final int n(long j) {
-        int max = Math.max(this.h, pjf.b(this.c, j, true));
-        int i = max - this.h;
-        this.h = max;
-        return i;
-    }
-
-    @Override // ax9
-    public final int p(oj3 oj3Var, ia3 ia3Var, int i) {
-        int i2 = this.h;
-        boolean z = i2 == this.c.length;
-        if (z && !this.d) {
-            ia3Var.setFlags(4);
-            return -4;
-        }
-        if ((i & 2) != 0 || !this.f) {
-            oj3Var.c = this.a;
-            this.f = true;
-            return -5;
-        }
-        if (z) {
-            return -3;
-        }
-        if ((i & 1) == 0) {
-            this.h = i2 + 1;
-        }
-        if ((i & 4) == 0) {
-            byte[] k = this.b.k(this.e.a[i2]);
-            ia3Var.b(k.length);
-            ia3Var.c.put(k);
-        }
-        ia3Var.e = this.c[i2];
-        ia3Var.setFlags(1);
-        return -4;
-    }
-
-    @Override // ax9
-    public final void c() {
+    public /* synthetic */ n64(Object obj, boolean z, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = z;
+        this.c = i;
     }
 }

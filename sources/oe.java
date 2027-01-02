@@ -19,9 +19,9 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class oe extends LinearLayout implements tue {
+public final class oe extends LinearLayout implements xue {
     public boolean a;
     public Paint b;
     public final Rect c;
@@ -53,8 +53,8 @@ public final class oe extends LinearLayout implements tue {
         ((View) getParent()).getLocationOnScreen(this.d);
         float scaleX = getScaleX();
         float scaleY = getScaleY();
-        float A = of4.A(1.0f, scaleX, getPivotX(), getTranslationX() + getLeft() + r2[0]);
-        float A2 = of4.A(1.0f, scaleY, getPivotY(), getTranslationY() + getTop() + r2[1]);
+        float A = vd4.A(1.0f, scaleX, getPivotX(), getTranslationX() + getLeft() + r2[0]);
+        float A2 = vd4.A(1.0f, scaleY, getPivotY(), getTranslationY() + getTop() + r2[1]);
         if (A == this.f && A2 == this.h && scaleX == this.n && scaleY == this.r) {
             return false;
         }
@@ -87,9 +87,9 @@ public final class oe extends LinearLayout implements tue {
                 rectF = pm.P;
                 rectF.set((getWidth() - scaleX) / 2.0f, (getHeight() - scaleY) / 2.0f, (getWidth() + scaleX) / 2.0f, (getHeight() + scaleY) / 2.0f);
             }
-            cn0 cn0Var = bfVar.H0;
-            if (cn0Var != null) {
-                cn0Var.s(M);
+            zm0 zm0Var = bfVar.H0;
+            if (zm0Var != null) {
+                zm0Var.s(M);
                 Matrix matrix = bfVar.G0;
                 Matrix matrix2 = this.e;
                 matrix2.set(matrix);
@@ -180,7 +180,7 @@ public final class oe extends LinearLayout implements tue {
         int i3;
         int measuredHeight;
         int i4;
-        b86 b86Var;
+        w56 w56Var;
         ViewGroup viewGroup;
         bf bfVar = this.w;
         byte b = bfVar.j0;
@@ -199,7 +199,7 @@ public final class oe extends LinearLayout implements tue {
         }
         int paddingTop = (size2 - getPaddingTop()) - getPaddingBottom();
         int paddingLeft = (size - getPaddingLeft()) - getPaddingRight();
-        int g = qp8.g(48.0f, paddingLeft, TLObject.FLAG_30);
+        int g = qm8.g(48.0f, paddingLeft, TLObject.FLAG_30);
         int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(paddingLeft, TLObject.FLAG_30);
         ViewGroup viewGroup2 = bfVar.x0;
         if (viewGroup2 != null) {
@@ -212,7 +212,7 @@ public final class oe extends LinearLayout implements tue {
                 }
                 View childAt = viewGroup.getChildAt(i6);
                 if (childAt instanceof TextView) {
-                    ((TextView) childAt).setMaxWidth(pm.M(qp8.E(24.0f, paddingLeft, 2)));
+                    ((TextView) childAt).setMaxWidth(pm.M(qm8.E(24.0f, paddingLeft, 2)));
                 }
                 i6++;
             }
@@ -222,9 +222,9 @@ public final class oe extends LinearLayout implements tue {
         } else {
             i3 = paddingTop;
         }
-        ysa ysaVar = bfVar.f;
-        if (ysaVar != null) {
-            ysaVar.measure(g, i2);
+        coa coaVar = bfVar.f;
+        if (coaVar != null) {
+            coaVar.measure(g, i2);
         }
         FrameLayout frameLayout = bfVar.s;
         if (frameLayout != null) {
@@ -238,9 +238,9 @@ public final class oe extends LinearLayout implements tue {
             LinearLayout.LayoutParams layoutParams3 = (LinearLayout.LayoutParams) bfVar.h.getLayoutParams();
             i3 -= (bfVar.h.getMeasuredHeight() + layoutParams3.bottomMargin) + layoutParams3.topMargin;
         }
-        d79 d79Var = bfVar.o0;
-        if (d79Var != null) {
-            d79Var.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(bfVar.e0), TLObject.FLAG_30));
+        p39 p39Var = bfVar.o0;
+        if (p39Var != null) {
+            p39Var.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(bfVar.e0), TLObject.FLAG_30));
             i3 -= bfVar.o0.getMeasuredHeight();
         }
         View view = bfVar.Z;
@@ -283,18 +283,18 @@ public final class oe extends LinearLayout implements tue {
                 measuredHeight = bfVar.r.getMeasuredHeight() + layoutParams5.bottomMargin;
                 i4 = layoutParams5.topMargin;
             } else {
-                bx3 bx3Var = bfVar.n;
-                if (bx3Var != null) {
-                    bx3Var.measure(g, View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_31));
+                qv3 qv3Var = bfVar.n;
+                if (qv3Var != null) {
+                    qv3Var.measure(g, View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_31));
                     if (bfVar.n.getVisibility() != 8) {
                         LinearLayout.LayoutParams layoutParams6 = (LinearLayout.LayoutParams) bfVar.n.getLayoutParams();
                         measuredHeight = bfVar.n.getMeasuredHeight() + layoutParams6.bottomMargin;
                         i4 = layoutParams6.topMargin;
                     }
                 }
-                b86Var = bfVar.y0;
-                if (b86Var != null) {
-                    b86Var.measure(g, View.MeasureSpec.makeMeasureSpec(pm.M(4.0f), TLObject.FLAG_30));
+                w56Var = bfVar.y0;
+                if (w56Var != null) {
+                    w56Var.measure(g, View.MeasureSpec.makeMeasureSpec(pm.M(4.0f), TLObject.FLAG_30));
                     LinearLayout.LayoutParams layoutParams7 = (LinearLayout.LayoutParams) bfVar.y0.getLayoutParams();
                     int measuredHeight2 = i3 - ((bfVar.y0.getMeasuredHeight() + layoutParams7.bottomMargin) + layoutParams7.topMargin);
                     bfVar.z0.measure(g, View.MeasureSpec.makeMeasureSpec(measuredHeight2, TLObject.FLAG_31));
@@ -303,8 +303,8 @@ public final class oe extends LinearLayout implements tue {
                 }
             }
             i3 -= measuredHeight + i4;
-            b86Var = bfVar.y0;
-            if (b86Var != null) {
+            w56Var = bfVar.y0;
+            if (w56Var != null) {
             }
         }
         setMeasuredDimension(size, (getPaddingBottom() + (getPaddingTop() + (paddingTop - i3))) - (bfVar.a0 ? pm.M(8.0f) : 0));
@@ -333,7 +333,7 @@ public final class oe extends LinearLayout implements tue {
         super.requestLayout();
     }
 
-    @Override // tue
+    @Override // xue
     public final void updateColors() {
         int f;
         int f2;
@@ -349,51 +349,51 @@ public final class oe extends LinearLayout implements tue {
                 }
                 FrameLayout frameLayout = bfVar.r;
                 if (frameLayout != null && (frameLayout.getBackground() instanceof ShapeDrawable)) {
-                    ave.B1(bfVar.V0, bfVar.r.getBackground());
+                    eve.B1(bfVar.V0, bfVar.r.getBackground());
                 }
-                cn0 cn0Var = bfVar.H0;
-                if (cn0Var != null) {
-                    cn0Var.updateColors();
+                zm0 zm0Var = bfVar.H0;
+                if (zm0Var != null) {
+                    zm0Var.updateColors();
                 }
                 oe oeVar = bfVar.b1;
                 if (oeVar != null) {
                     oeVar.invalidate();
                 }
             }
-            b86 b86Var = bfVar.y0;
-            if (b86Var != null) {
-                b86Var.setProgressColor(bfVar.f(ave.z5));
-                bfVar.y0.setBackColor(bfVar.f(ave.A5));
+            w56 w56Var = bfVar.y0;
+            if (w56Var != null) {
+                w56Var.setProgressColor(bfVar.f(eve.z5));
+                bfVar.y0.setBackColor(bfVar.f(eve.A5));
                 bfVar.y0.invalidate();
             }
-            if (bfVar.w != null && (f = bfVar.f(ave.u5)) != bfVar.e1) {
+            if (bfVar.w != null && (f = bfVar.f(eve.u5)) != bfVar.e1) {
                 bfVar.e1 = f;
                 pm.z3(bfVar.w, f);
             }
             if (bfVar.h1) {
                 return;
             }
-            ysa ysaVar = bfVar.f;
-            if (ysaVar != null && ysaVar.getCurrentTextColor() == bfVar.f1) {
-                ysa ysaVar2 = bfVar.f;
-                int f3 = bfVar.f(ave.d5);
+            coa coaVar = bfVar.f;
+            if (coaVar != null && coaVar.getCurrentTextColor() == bfVar.f1) {
+                coa coaVar2 = bfVar.f;
+                int f3 = bfVar.f(eve.d5);
                 bfVar.f1 = f3;
-                ysaVar2.setTextColor(f3);
+                coaVar2.setTextColor(f3);
             }
-            bx3 bx3Var = bfVar.n;
-            if (bx3Var == null || bx3Var.getCurrentTextColor() != bfVar.g1) {
+            qv3 qv3Var = bfVar.n;
+            if (qv3Var == null || qv3Var.getCurrentTextColor() != bfVar.g1) {
                 return;
             }
-            bx3 bx3Var2 = bfVar.n;
-            int f4 = bfVar.f(bfVar.a0 ? ave.s6 : ave.d5);
+            qv3 qv3Var2 = bfVar.n;
+            int f4 = bfVar.f(bfVar.a0 ? eve.s6 : eve.d5);
             bfVar.g1 = f4;
-            bx3Var2.setTextColor(f4);
+            qv3Var2.setTextColor(f4);
         } catch (Exception e) {
-            qe4.g(e, true);
+            xc4.g(e, true);
         }
     }
 
-    @Override // tue
+    @Override // xue
     public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,44 +1,27 @@
 // default package
 
 import android.os.Parcel;
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
+import android.os.Parcelable;
 
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class kph extends di0 {
-    public final y6h q;
+public final class kph extends e4 {
+    public static final Parcelable.Creator<kph> CREATOR = new tuh((byte) 1);
+    public final int a;
+    public final boolean b;
 
-    public kph(y6h y6hVar, rfg rfgVar) {
-        super(ij2.j, rfgVar);
-        this.q = y6hVar;
+    public kph(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
-    @Override // di0
-    public final void n(w45 w45Var) {
-        y6h y6hVar = this.q;
-        i0i i0iVar = (i0i) w45Var;
-        dvh dvhVar = new dvh(this);
-        try {
-            cqh cqhVar = y6hVar.r;
-            int c = cqhVar.c();
-            byte[] bArr = new byte[c];
-            xhh.b(cqhVar, bArr, c);
-            y6hVar.b = bArr;
-            rii riiVar = (rii) i0iVar.k();
-            Parcel obtain = Parcel.obtain();
-            obtain.writeInterfaceToken("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
-            int i = ztg.a;
-            obtain.writeStrongBinder(dvhVar);
-            obtain.writeInt(1);
-            y6hVar.writeToParcel(obtain, 0);
-            try {
-                riiVar.a.transact(1, obtain, null, 1);
-            } finally {
-                obtain.recycle();
-            }
-        } catch (RuntimeException e) {
-            Log.e("ClearcutLoggerApiImpl", "derived ClearcutLogger.MessageProducer ", e);
-            o(new Status(10, "MessageProducer", null, null));
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9i.r(parcel, 20293);
+        c9i.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        c9i.q(parcel, 3, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        c9i.s(parcel, r);
     }
 }

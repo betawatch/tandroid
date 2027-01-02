@@ -1,49 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.util.Map;
+import java.util.Set;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class tkg implements amg {
-    public final byte a;
+public abstract class tkg implements zrg {
+    public transient sig a;
+    public transient f3 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public tkg(int i) {
-        this.a = i;
+    public final Map a() {
+        f3 f3Var = this.b;
+        if (f3Var != null) {
+            return f3Var;
+        }
+        vkg vkgVar = (vkg) this;
+        f3 f3Var2 = new f3(vkgVar, vkgVar.c, (byte) 2);
+        this.b = f3Var2;
+        return f3Var2;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return amg.class;
+    public final Set b() {
+        sig sigVar = this.a;
+        if (sigVar != null) {
+            return sigVar;
+        }
+        vkg vkgVar = (vkg) this;
+        sig sigVar2 = new sig(vkgVar, vkgVar.c);
+        this.a = sigVar2;
+        return sigVar2;
     }
 
-    @Override // java.lang.annotation.Annotation
     public final boolean equals(Object obj) {
-        if (this == obj) {
+        if (obj == this) {
             return true;
         }
-        if (!(obj instanceof amg)) {
-            return false;
+        if (obj instanceof zrg) {
+            return a().equals(((tkg) ((zrg) obj)).a());
         }
-        amg amgVar = (amg) obj;
-        return this.a == amgVar.zza() && ulg.a.equals(amgVar.zzb());
+        return false;
     }
 
-    @Override // java.lang.annotation.Annotation
     public final int hashCode() {
-        return (this.a ^ 14552422) + (ulg.a.hashCode() ^ 2041407134);
+        return ((wo2) ((f3) a()).d).hashCode();
     }
 
-    @Override // java.lang.annotation.Annotation
     public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + ulg.a + ')';
-    }
-
-    @Override // amg
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override // amg
-    public final ulg zzb() {
-        return ulg.a;
+        return ((wo2) ((f3) a()).d).toString();
     }
 }

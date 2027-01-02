@@ -1,215 +1,344 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.util.SparseArray;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import java.util.HashMap;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class h7b extends qb9 {
-    public final Context c;
-    public int d;
-    public final SparseArray e = new SparseArray();
-    public final SparseArray f = new SparseArray();
-    public int h;
-    public int n;
-    public final /* synthetic */ l7b r;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class h7b {
+    public final int a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final HashMap d;
+    public final ArrayList e;
+    public final ArrayList f;
 
-    public h7b(l7b l7bVar, Context context) {
-        this.r = l7bVar;
-        this.c = context;
+    public h7b(int i, ArrayList arrayList) {
+        ArrayList arrayList2 = new ArrayList();
+        this.b = arrayList2;
+        this.c = new ArrayList();
+        this.d = new HashMap();
+        this.e = new ArrayList();
+        this.f = new ArrayList();
+        int i2 = 0;
+        if (a(arrayList, ipc.class) != null) {
+            this.a = 4;
+            arrayList2.add(new k3c());
+            tpc tpcVar = (tpc) a(arrayList, tpc.class);
+            if (tpcVar != null) {
+                r3c r3cVar = new r3c();
+                rd7 w1 = rd7.w1(i);
+                while (i2 < tpcVar.users.size()) {
+                    Long l = tpcVar.users.get(i2);
+                    l.getClass();
+                    g6c u1 = w1.u1(w1.b2(l));
+                    if (!(u1 instanceof i6c)) {
+                        r3cVar.users.add(u1);
+                        this.c.add(l);
+                        this.e.add(u1);
+                    }
+                    i2++;
+                }
+                this.b.add(r3cVar);
+                return;
+            }
+            return;
+        }
+        if (a(arrayList, lpc.class) != null) {
+            this.a = 1;
+            arrayList2.add(new n3c());
+            return;
+        }
+        opc opcVar = (opc) a(arrayList, opc.class);
+        if (opcVar != null) {
+            this.a = 3;
+            p3c p3cVar = new p3c();
+            rd7 w12 = rd7.w1(i);
+            while (i2 < opcVar.users.size()) {
+                Long l2 = opcVar.users.get(i2);
+                l2.getClass();
+                g6c u12 = w12.u1(w12.b2(l2));
+                if (!(u12 instanceof i6c)) {
+                    p3cVar.users.add(u12);
+                    this.c.add(l2);
+                    this.e.add(u12);
+                }
+                i2++;
+            }
+            this.b.add(p3cVar);
+            return;
+        }
+        if (a(arrayList, mpc.class) == null) {
+            this.a = 4;
+            return;
+        }
+        this.a = 2;
+        arrayList2.add(new o3c());
+        tpc tpcVar2 = (tpc) a(arrayList, tpc.class);
+        if (tpcVar2 != null) {
+            r3c r3cVar2 = new r3c();
+            rd7 w13 = rd7.w1(i);
+            while (i2 < tpcVar2.users.size()) {
+                Long l3 = tpcVar2.users.get(i2);
+                l3.getClass();
+                g6c u13 = w13.u1(w13.b2(l3));
+                if (!(u13 instanceof i6c)) {
+                    r3cVar2.users.add(u13);
+                    this.c.add(l3);
+                    this.e.add(u13);
+                }
+                i2++;
+            }
+            this.b.add(r3cVar2);
+        }
     }
 
-    @Override // qb9
-    public final boolean D(rc9 rc9Var) {
+    public static hpc a(ArrayList arrayList, Class cls) {
+        for (int i = 0; i < arrayList.size(); i++) {
+            hpc hpcVar = (hpc) arrayList.get(i);
+            if (cls.isInstance(hpcVar)) {
+                return hpcVar;
+            }
+        }
+        return null;
+    }
+
+    public final boolean b(w8d w8dVar) {
+        if (w8dVar == null) {
+            return false;
+        }
+        ArrayList arrayList = this.c;
+        int i = this.a;
+        if (i == 4) {
+            return !arrayList.contains(Long.valueOf(w8dVar.id));
+        }
+        if (i == 2) {
+            return !arrayList.contains(Long.valueOf(w8dVar.id)) && w8dVar.contact;
+        }
+        if (i == 1) {
+            return w8dVar.close_friend;
+        }
+        if (i == 3) {
+            if (arrayList.contains(Long.valueOf(w8dVar.id))) {
+                return true;
+            }
+            Iterator it = this.d.values().iterator();
+            while (it.hasNext()) {
+                if (((ArrayList) it.next()).contains(Long.valueOf(w8dVar.id))) {
+                    return true;
+                }
+            }
+        }
         return false;
     }
 
-    @Override // vb9
-    public final int b() {
-        return this.h;
-    }
-
-    @Override // vb9
-    public final int d(int i) {
-        l7b l7bVar = this.r;
-        if (l7bVar.P1 == null) {
-            dpd dpdVar = l7bVar.L1;
-            return (dpdVar == null || dpdVar.documents.size() != i) ? 0 : 3;
+    public final String toString() {
+        int size;
+        ArrayList arrayList = this.f;
+        if (!arrayList.isEmpty()) {
+            return md6.G(arrayList.size(), "StoryPrivacyRecipients", new Object[0]);
         }
-        Object obj = this.e.get(i);
-        if (obj != null) {
-            return !(obj instanceof TLRPC.Document) ? 2 : 0;
+        ArrayList arrayList2 = this.b;
+        if (arrayList2.isEmpty()) {
+            return md6.M0(2131743894, null);
         }
-        return 1;
-    }
-
-    @Override // vb9
-    public final void f() {
-        int i;
-        int i2;
-        int i3;
-        l7b l7bVar = this.r;
-        if (l7bVar.P1 != null) {
-            int measuredWidth = l7bVar.l1.getMeasuredWidth();
-            if (measuredWidth == 0) {
-                measuredWidth = pm.q.x;
+        j3c j3cVar = (j3c) arrayList2.get(0);
+        int i = this.a;
+        if (i == 4) {
+            j3c j3cVar2 = arrayList2.size() >= 2 ? (j3c) arrayList2.get(1) : null;
+            return (!(j3cVar2 instanceof r3c) || (size = ((r3c) j3cVar2).users.size()) <= 0) ? md6.M0(2131743906, null) : md6.G(size, "StoryPrivacyEveryoneExclude", new Object[0]);
+        }
+        if (i == 1) {
+            return md6.M0(2131743913, null);
+        }
+        if (i == 3 && (j3cVar instanceof p3c)) {
+            return md6.G(((p3c) j3cVar).users.size(), "StoryPrivacyContacts", new Object[0]);
+        }
+        if (i == 2) {
+            j3c j3cVar3 = arrayList2.size() >= 2 ? (j3c) arrayList2.get(1) : null;
+            if (!(j3cVar3 instanceof r3c)) {
+                return md6.M0(2131743921, null);
             }
-            int M = measuredWidth / pm.M(72.0f);
-            this.d = M;
-            l7bVar.F1.x1(M);
-            SparseArray sparseArray = this.e;
-            sparseArray.clear();
-            SparseArray sparseArray2 = this.f;
-            sparseArray2.clear();
-            this.h = 0;
-            this.n = 0;
-            for (int i4 = 0; i4 < l7bVar.P1.size(); i4++) {
-                szc szcVar = (szc) l7bVar.P1.get(i4);
-                List list = szcVar instanceof uzc ? ((uzc) szcVar).documents : szcVar.covers;
-                if (list != null) {
-                    list = list.subList(0, Math.min(list.size(), this.d));
-                }
-                if (list != null && (!list.isEmpty() || szcVar.cover != null)) {
-                    this.n++;
-                    sparseArray2.put(this.h, szcVar);
-                    int i5 = this.h;
-                    this.h = i5 + 1;
-                    sparseArray.put(i5, Integer.valueOf(i4));
-                    int i6 = this.h / this.d;
-                    if (list.isEmpty()) {
-                        sparseArray.put(this.h, szcVar.cover);
-                        i = 1;
-                    } else {
-                        i = (int) Math.ceil(list.size() / this.d);
-                        for (int i7 = 0; i7 < list.size(); i7++) {
-                            sparseArray.put(this.h + i7, list.get(i7));
-                        }
-                    }
-                    int i8 = 0;
-                    while (true) {
-                        i2 = this.d * i;
-                        i3 = this.h;
-                        if (i8 >= i2) {
-                            break;
-                        }
-                        sparseArray2.put(i3 + i8, szcVar);
-                        i8++;
-                    }
-                    this.h = i2 + i3;
-                }
-            }
-        } else {
-            ArrayList arrayList = l7bVar.R1;
-            if (arrayList != null) {
-                this.h = arrayList.size();
-            } else {
-                dpd dpdVar = l7bVar.L1;
-                this.h = dpdVar != null ? dpdVar.documents.size() : 0;
-                dpd dpdVar2 = l7bVar.L1;
-                if (dpdVar2 != null && dpdVar2.set.creator && dpdVar2.documents.size() < 120) {
-                    rzc rzcVar = l7bVar.L1.set;
-                    if (!rzcVar.masks && !rzcVar.emojis) {
-                        this.h++;
-                    }
-                }
-            }
+            int size2 = ((r3c) j3cVar3).users.size();
+            return size2 > 0 ? md6.G(size2, "StoryPrivacyContactsExclude", new Object[0]) : md6.M0(2131743921, null);
         }
-        super.f();
+        if (i != 0) {
+            return md6.M0(2131743894, null);
+        }
+        if (!(j3cVar instanceof p3c)) {
+            return md6.M0(2131743894, null);
+        }
+        int size3 = ((p3c) j3cVar).users.size();
+        return size3 <= 0 ? md6.M0(2131743894, null) : md6.G(size3, "StoryPrivacyContacts", new Object[0]);
     }
 
-    @Override // vb9
-    public final void s(int i) {
-        ArrayList arrayList = this.r.R1;
-        if (arrayList != null) {
-            this.h = arrayList.size();
-        }
-        super.s(i);
+    public h7b() {
+        ArrayList arrayList = new ArrayList();
+        this.b = arrayList;
+        this.c = new ArrayList();
+        this.d = new HashMap();
+        this.e = new ArrayList();
+        this.f = new ArrayList();
+        this.a = 4;
+        arrayList.add(new k3c());
     }
 
-    @Override // vb9
-    public final void t(rc9 rc9Var, int i) {
-        View view = rc9Var.a;
-        l7b l7bVar = this.r;
-        ArrayList arrayList = l7bVar.P1;
-        if (arrayList == null) {
-            if (l7bVar.Q1 != null) {
-                ((p5b) view).setSticker((bba) l7bVar.R1.get(i));
+    public h7b(int i, int i2, ArrayList arrayList) {
+        ArrayList arrayList2 = new ArrayList();
+        this.b = arrayList2;
+        this.c = new ArrayList();
+        this.d = new HashMap();
+        this.e = new ArrayList();
+        ArrayList arrayList3 = new ArrayList();
+        this.f = arrayList3;
+        this.a = i;
+        int i3 = 0;
+        if (i == 4) {
+            arrayList2.add(new k3c());
+            if (i2 < 0 || arrayList == null || arrayList.isEmpty()) {
                 return;
             }
-            if (rc9Var.f != 3) {
-                p5b p5bVar = (p5b) view;
-                dpd dpdVar = l7bVar.L1;
-                if (dpdVar != null) {
-                    p5bVar.d(dpdVar.documents.get(i), null, l7bVar.L1, null, l7bVar.a2, l7bVar.K1);
-                    p5bVar.N.setOnClickListener(new su8(this, p5bVar, (byte) 26));
-                    return;
+            r3c r3cVar = new r3c();
+            while (i3 < arrayList.size()) {
+                Long l = (Long) arrayList.get(i3);
+                l.longValue();
+                this.c.add(l);
+                rd7 w1 = rd7.w1(i2);
+                g6c u1 = w1.u1(w1.b2(l));
+                if (!(u1 instanceof i6c)) {
+                    r3cVar.users.add(u1);
+                    this.e.add(u1);
+                }
+                i3++;
+            }
+            this.b.add(r3cVar);
+            return;
+        }
+        if (i == 1) {
+            arrayList2.add(new n3c());
+            return;
+        }
+        if (i == 2) {
+            arrayList2.add(new o3c());
+            if (i2 < 0 || arrayList == null || arrayList.isEmpty()) {
+                return;
+            }
+            r3c r3cVar2 = new r3c();
+            while (i3 < arrayList.size()) {
+                Long l2 = (Long) arrayList.get(i3);
+                l2.longValue();
+                this.c.add(l2);
+                rd7 w12 = rd7.w1(i2);
+                g6c u12 = w12.u1(w12.b2(l2));
+                if (!(u12 instanceof i6c)) {
+                    r3cVar2.users.add(u12);
+                    this.e.add(u12);
+                }
+                i3++;
+            }
+            this.b.add(r3cVar2);
+            return;
+        }
+        if (i != 3) {
+            if (i != 5 || arrayList == null) {
+                return;
+            }
+            arrayList3.addAll(arrayList);
+            return;
+        }
+        p3c p3cVar = new p3c();
+        if (i2 >= 0 && arrayList != null && !arrayList.isEmpty()) {
+            while (i3 < arrayList.size()) {
+                Long l3 = (Long) arrayList.get(i3);
+                l3.longValue();
+                this.c.add(l3);
+                rd7 w13 = rd7.w1(i2);
+                g6c u13 = w13.u1(w13.b2(l3));
+                if (!(u13 instanceof i6c)) {
+                    p3cVar.users.add(u13);
+                    this.e.add(u13);
+                }
+                i3++;
+            }
+        }
+        this.b.add(p3cVar);
+    }
+
+    public h7b(int i, ArrayList arrayList, int i2) {
+        ArrayList arrayList2 = new ArrayList();
+        this.b = arrayList2;
+        this.c = new ArrayList();
+        this.d = new HashMap();
+        this.e = new ArrayList();
+        this.f = new ArrayList();
+        this.a = i;
+        int i3 = 0;
+        if (i == 4) {
+            arrayList2.add(new k3c());
+            if (arrayList.isEmpty()) {
+                return;
+            }
+            r3c r3cVar = new r3c();
+            while (i3 < arrayList.size()) {
+                g6c g6cVar = (g6c) arrayList.get(i3);
+                if (g6cVar != null) {
+                    r3cVar.users.add(g6cVar);
+                    this.c.add(Long.valueOf(g6cVar.user_id));
+                    this.e.add(g6cVar);
+                }
+                i3++;
+            }
+            this.b.add(r3cVar);
+            return;
+        }
+        if (i == 1) {
+            arrayList2.add(new n3c());
+            return;
+        }
+        if (i == 2) {
+            arrayList2.add(new o3c());
+            if (arrayList.isEmpty()) {
+                return;
+            }
+            r3c r3cVar2 = new r3c();
+            while (i3 < arrayList.size()) {
+                g6c g6cVar2 = (g6c) arrayList.get(i3);
+                if (g6cVar2 != null) {
+                    r3cVar2.users.add(g6cVar2);
+                    this.c.add(Long.valueOf(g6cVar2.user_id));
+                    this.e.add(g6cVar2);
+                }
+                i3++;
+            }
+            this.b.add(r3cVar2);
+            return;
+        }
+        if (i != 3) {
+            if (i == 5) {
+                while (i3 < arrayList.size()) {
+                    g6c g6cVar3 = (g6c) arrayList.get(i3);
+                    if (g6cVar3 != null) {
+                        this.f.add(Long.valueOf(g6cVar3.user_id));
+                    }
+                    i3++;
                 }
                 return;
             }
             return;
         }
-        int i2 = rc9Var.f;
-        SparseArray sparseArray = this.e;
-        if (i2 == 0) {
-            ((p5b) view).d((TLRPC.Document) sparseArray.get(i), null, this.f.get(i), null, false, false);
-        } else if (i2 == 1) {
-            ((b44) view).setHeight(pm.M(82.0f));
-        } else if (i2 == 2) {
-            ((xa4) view).c((szc) arrayList.get(((Integer) sparseArray.get(i)).intValue()), false, false, 0, 0, false);
+        p3c p3cVar = new p3c();
+        if (!arrayList.isEmpty()) {
+            while (i3 < arrayList.size()) {
+                g6c g6cVar4 = (g6c) arrayList.get(i3);
+                if (g6cVar4 != null) {
+                    p3cVar.users.add(g6cVar4);
+                    this.c.add(Long.valueOf(g6cVar4.user_id));
+                    this.e.add(g6cVar4);
+                }
+                i3++;
+            }
         }
-    }
-
-    @Override // vb9
-    public final rc9 x(ViewGroup viewGroup, int i) {
-        FrameLayout frameLayout;
-        l7b l7bVar = this.r;
-        Context context = this.c;
-        if (i == 0) {
-            g7b g7bVar = new g7b(this, context, l7bVar.K0);
-            g7bVar.getImageView().k0(7);
-            frameLayout = g7bVar;
-        } else if (i == 1) {
-            frameLayout = new b44(context);
-        } else if (i == 2) {
-            frameLayout = new xa4(8, l7bVar.K0, this.c, true, false);
-        } else if (i != 3) {
-            frameLayout = null;
-        } else {
-            wue wueVar = l7bVar.K0;
-            f7b f7bVar = new f7b(context);
-            f7bVar.a = wueVar;
-            View view = new View(context);
-            f7bVar.c = view;
-            int M = pm.M(28.0f);
-            int i2 = ave.yf;
-            ShapeDrawable Z = ave.Z(M, ave.q1(0.12f, ave.u0(i2, wueVar)));
-            f7bVar.b = Z;
-            Drawable e = c50.e(context, R.drawable.filled_add_sticker);
-            bwe.x(f7bVar, e, i2, wueVar, PorterDuff.Mode.MULTIPLY);
-            in2 in2Var = new in2(Z, e);
-            int M2 = pm.M(56.0f);
-            int M3 = pm.M(56.0f);
-            in2Var.h = M2;
-            in2Var.n = M3;
-            int M4 = pm.M(24.0f);
-            int M5 = pm.M(24.0f);
-            in2Var.e = M4;
-            in2Var.f = M5;
-            view.setBackground(in2Var);
-            u8i.a(view);
-            f7bVar.addView(view, g2i.e(56, 56, 17));
-            frameLayout = f7bVar;
-        }
-        return new bb9(frameLayout);
+        this.b.add(p3cVar);
     }
 }

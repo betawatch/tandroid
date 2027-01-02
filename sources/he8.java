@@ -1,67 +1,36 @@
 // default package
 
-import android.view.KeyEvent;
+import android.animation.ValueAnimator;
+import android.graphics.Outline;
 import android.view.View;
+import android.view.ViewOutlineProvider;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class he8 implements te, qk, hb9, m8 {
+public final class he8 extends ViewOutlineProvider {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ pe8 b;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ he8(pe8 pe8Var, byte b) {
+    public /* synthetic */ he8(Object obj, float f, byte b) {
         this.a = b;
-        this.b = pe8Var;
+        this.c = obj;
+        this.b = f;
     }
 
-    @Override // qk
-    public final void B(int i, int i2, boolean z) {
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
         byte b = this.a;
-        pe8 pe8Var = this.b;
+        float f = this.b;
+        Object obj = this.c;
         switch (b) {
-            case 1:
-                pe8Var.q0(i, z);
+            case 0:
+                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), (1.0f / f) * pm.M(10.0f) * ((Float) ((ValueAnimator) obj).getAnimatedValue()).floatValue());
                 break;
             default:
-                pe8Var.q0(i, z);
+                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), (1.0f / f) * pm.M(10.0f) * (1.0f - ((PhotoViewer) obj).a0));
                 break;
-        }
-    }
-
-    @Override // hb9
-    public final boolean f(int i, View view) {
-        pe8 pe8Var = this.b;
-        if (pe8Var.c0) {
-            pe8Var.m0(view, pe8Var.N.e.get(i));
-            return true;
-        }
-        if (!(view instanceof id8)) {
-            return false;
-        }
-        vc9 vc9Var = pe8Var.Z;
-        boolean z = !((id8) view).d();
-        pe8Var.b0 = z;
-        vc9Var.d(i, view, z);
-        return false;
-    }
-
-    @Override // m8
-    public final void n(KeyEvent keyEvent) {
-        pe8 pe8Var;
-        o8 o8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (pe8Var = this.b).q0) != null && o8Var.isShowing()) {
-            pe8Var.q0.d(true);
-        }
-    }
-
-    @Override // te
-    public final void q(bf bfVar, int i) {
-        pe8 pe8Var = this.b;
-        oe8 oe8Var = pe8Var.x0;
-        if (oe8Var != null) {
-            oe8Var.f();
-        } else {
-            pe8Var.j0();
         }
     }
 }

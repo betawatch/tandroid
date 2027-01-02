@@ -1,90 +1,115 @@
 // default package
 
-import org.telegram.ui.Wallet.c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.GradientDrawable;
+import android.text.Editable;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import java.util.ArrayList;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class w2g implements tjf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e3g b;
-    public final /* synthetic */ c c;
-    public final /* synthetic */ long d;
+public final class w2g extends EditTextBoldCursor {
+    public final un Q1;
+    public final un R1;
+    public float S1;
+    public float T1;
+    public final /* synthetic */ a3g U1;
 
-    public /* synthetic */ w2g(e3g e3gVar, c cVar, long j, byte b) {
-        this.a = b;
-        this.b = e3gVar;
-        this.c = cVar;
-        this.d = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w2g(a3g a3gVar, Context context) {
+        super(context);
+        this.U1 = a3gVar;
+        this.Q1 = new un(180L, this, q33.h);
+        this.R1 = new un(320L, this, a3g.W);
+        this.S1 = 1.0f;
     }
 
-    @Override // tjf
-    public final void a(Object obj, Object obj2, Object obj3) {
-        byte b = this.a;
-        final e3g e3gVar = this.b;
-        switch (b) {
-            case 0:
-                final yjf yjfVar = (yjf) obj3;
-                final byte b2 = 0;
-                this.c.u0(e3gVar.f, e3gVar.h, this.d, (String) obj, ((Boolean) obj2).booleanValue() ? e3gVar.u0() : null, null, e3gVar.n, new yjf() { // from class: y2g
-                    @Override // yjf
-                    public final void a(Object obj4) {
-                        byte b3 = b2;
-                        byte b4 = 4;
-                        yjf yjfVar2 = yjfVar;
-                        e3g e3gVar2 = e3gVar;
-                        String str = (String) obj4;
-                        e3gVar2.getClass();
-                        switch (b3) {
-                            case 0:
-                                yjfVar2.a(str);
-                                if (!c.P(str) && str == null) {
-                                    e3gVar2.fragmentView.postDelayed(new s2g(e3gVar2, b4), 220L);
-                                    break;
-                                }
-                                break;
-                            default:
-                                yjfVar2.a(str);
-                                if (!c.P(str) && str == null) {
-                                    e3gVar2.fragmentView.postDelayed(new s2g(e3gVar2, b4), 220L);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                }, new v2g(e3gVar, (byte) 2));
-                break;
-            default:
-                String str = (String) obj;
-                final yjf yjfVar2 = (yjf) obj3;
-                final byte b3 = 1;
-                this.c.u0(e3gVar.f, e3gVar.h, this.d, str, ((Boolean) obj2).booleanValue() ? e3gVar.u0() : null, null, e3gVar.n, new yjf() { // from class: y2g
-                    @Override // yjf
-                    public final void a(Object obj4) {
-                        byte b32 = b3;
-                        byte b4 = 4;
-                        yjf yjfVar22 = yjfVar2;
-                        e3g e3gVar2 = e3gVar;
-                        String str2 = (String) obj4;
-                        e3gVar2.getClass();
-                        switch (b32) {
-                            case 0:
-                                yjfVar22.a(str2);
-                                if (!c.P(str2) && str2 == null) {
-                                    e3gVar2.fragmentView.postDelayed(new s2g(e3gVar2, b4), 220L);
-                                    break;
-                                }
-                                break;
-                            default:
-                                yjfVar22.a(str2);
-                                if (!c.P(str2) && str2 == null) {
-                                    e3gVar2.fragmentView.postDelayed(new s2g(e3gVar2, b4), 220L);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                }, new v2g(e3gVar, (byte) 3));
-                break;
+    @Override // org.telegram.ui.Components.EditTextBoldCursor
+    public final void n(Canvas canvas, GradientDrawable gradientDrawable) {
+        gradientDrawable.setCornerRadius(pm.O(1.5f));
+        int lineBaseline = getLayout().getLineBaseline(0);
+        Rect bounds = gradientDrawable.getBounds();
+        float f = lineBaseline;
+        int round = Math.round(((bounds.top - lineBaseline) * this.S1) + f);
+        int round2 = Math.round(((bounds.bottom - lineBaseline) * this.S1) + f);
+        int i = bounds.left;
+        int width = bounds.width();
+        if (this.T1 > 0.0f) {
+            float f2 = i;
+            i = Math.round((((((((getWidth() + getScrollX()) - getCompoundPaddingLeft()) - getCompoundPaddingRight()) - getPaint().measureText("0")) - width) - f2) * this.T1) + f2);
         }
+        gradientDrawable.setBounds(i, round, width + i, round2);
+        gradientDrawable.draw(canvas);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0082  */
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, su3, android.widget.TextView, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onDraw(Canvas canvas) {
+        float lineLeft;
+        int size;
+        Editable text = getText();
+        int max = Math.max(TextUtils.indexOf((CharSequence) text, '.'), TextUtils.indexOf((CharSequence) text, ','));
+        int i = 0;
+        this.S1 = this.Q1.f(false, (max < 0 || getSelectionStart() <= max) ? 1.0f : 0.6363636f);
+        this.T1 = this.R1.e(length() == 0);
+        super.onDraw(canvas);
+        a3g a3gVar = this.U1;
+        if (a3gVar.M >= 1.0f) {
+            return;
+        }
+        TextPaint paint = getPaint();
+        float textSize = paint.getTextSize();
+        float compoundPaddingLeft = getCompoundPaddingLeft();
+        if (length() != 0) {
+            if (getLayout() != null) {
+                lineLeft = getLayout().getLineLeft(0);
+            }
+            float f = compoundPaddingLeft;
+            int baseline = getBaseline();
+            ArrayList arrayList = a3gVar.P;
+            size = arrayList.size();
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                y2g y2gVar = (y2g) obj;
+                paint.setTextSize(y2gVar.b ? (28.0f * textSize) / 44.0f : textSize);
+                y2gVar.c.b(canvas, paint, y2gVar.a, f, baseline);
+            }
+            paint.setTextSize(textSize);
+        }
+        lineLeft = getScrollX() + a3gVar.R;
+        compoundPaddingLeft += lineLeft;
+        float f2 = compoundPaddingLeft;
+        int baseline2 = getBaseline();
+        ArrayList arrayList2 = a3gVar.P;
+        size = arrayList2.size();
+        while (i < size) {
+        }
+        paint.setTextSize(textSize);
+    }
+
+    @Override // su3, android.widget.TextView
+    public final void onSelectionChanged(int i, int i2) {
+        super.onSelectionChanged(i, i2);
+        if (i != i2) {
+            this.U1.b();
+        }
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getActionMasked() == 0) {
+            this.U1.b();
+            this.R1.a(length() == 0);
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

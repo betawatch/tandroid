@@ -1,25 +1,24 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class wld extends vld {
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "messages.chats";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1694474197);
-        Vector.serialize(outputSerializedData, this.chats);
+public abstract class wld extends TLObject {
+    /* JADX WARN: Multi-variable type inference failed */
+    public static wld a(InputSerializedData inputSerializedData, int i, boolean z) {
+        xld xldVar;
+        if (i == 1146512295) {
+            xldVar = new xld();
+        } else if (i != 1640638931) {
+            xldVar = null;
+        } else {
+            yld yldVar = new yld();
+            yldVar.users = new ArrayList<>();
+            xldVar = yldVar;
+        }
+        return (wld) TLObject.TLdeserialize("messages.ChatInviteJoinResult", xldVar, inputSerializedData, i, z);
     }
 }

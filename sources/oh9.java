@@ -1,62 +1,81 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
+import android.view.View;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class oh9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ sh9 b;
+    public final /* synthetic */ ni9 b;
+    public final /* synthetic */ em0 c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ oh9(sh9 sh9Var, byte b) {
+    public /* synthetic */ oh9(ni9 ni9Var, em0 em0Var, int i, byte b) {
         this.a = b;
-        this.b = sh9Var;
+        this.b = ni9Var;
+        this.c = em0Var;
+        this.d = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
+        View L1;
         byte b = this.a;
-        sh9 sh9Var = this.b;
+        int i = this.d;
+        em0 em0Var = this.c;
+        ni9 ni9Var = this.b;
         switch (b) {
             case 0:
-                kh9 kh9Var = sh9Var.d;
-                if (!kh9Var.m.isEmpty()) {
-                    kh9Var.m.clear();
-                    kh9Var.s();
+                L1 = em0Var != null ? ni9Var.L1(em0Var) : null;
+                if (L1 instanceof wl9) {
+                    wl9 wl9Var = (wl9) L1;
+                    wl9Var.A();
+                    wl9Var.getEditText().setSelection(Math.min(i, wl9Var.getEditText().length()));
                     break;
                 }
                 break;
             case 1:
-                kh9 kh9Var2 = sh9Var.d;
-                if (!kh9Var2.n.isEmpty()) {
-                    kh9Var2.n.clear();
-                    kh9Var2.s();
+                L1 = em0Var != null ? ni9Var.L1(em0Var) : null;
+                if (L1 instanceof wl9) {
+                    wl9 wl9Var2 = (wl9) L1;
+                    wl9Var2.A();
+                    wl9Var2.getEditText().setSelection(Math.min(i, wl9Var2.getEditText().length()));
                     break;
                 }
                 break;
             case 2:
-                kh9 kh9Var3 = sh9Var.d;
-                if (!kh9Var3.o.isEmpty()) {
-                    kh9Var3.o.clear();
-                    kh9Var3.s();
+                View L12 = ni9Var.L1(em0Var);
+                if (L12 instanceof wl9) {
+                    wl9 wl9Var3 = (wl9) L12;
+                    wl9Var3.A();
+                    wl9Var3.getEditText().setSelection(Math.max(0, Math.min(i, wl9Var3.getEditText().length())));
                     break;
                 }
                 break;
             case 3:
-                sh9Var.d.x(jh9.b);
+                View L13 = ni9Var.L1(em0Var);
+                if (L13 instanceof wl9) {
+                    wl9 wl9Var4 = (wl9) L13;
+                    wl9Var4.A();
+                    wl9Var4.getEditText().setSelection(Math.max(0, Math.min(i, wl9Var4.getEditText().length())));
+                    break;
+                }
                 break;
             case 4:
-                sh9Var.d.x(jh9.d);
-                break;
-            case 5:
-                sh9Var.d.x(jh9.e);
+                View L14 = ni9Var.L1(em0Var);
+                if (L14 instanceof wl9) {
+                    wl9 wl9Var5 = (wl9) L14;
+                    wl9Var5.A();
+                    wl9Var5.getEditText().setSelection(Math.max(0, Math.min(i, wl9Var5.getEditText().length())));
+                    break;
+                }
                 break;
             default:
-                q75 q75Var = sh9Var.e;
-                if (q75Var != null && !q75Var.g && !q75Var.i) {
-                    q75Var.f();
-                }
-                ph9 ph9Var = sh9Var.h;
-                if (ph9Var != null) {
-                    ph9Var.run();
+                View L15 = ni9Var.L1(em0Var);
+                if (L15 instanceof wl9) {
+                    wl9 wl9Var6 = (wl9) L15;
+                    wl9Var6.A();
+                    wl9Var6.getEditText().setSelection(Math.max(0, Math.min(i, wl9Var6.getEditText().length())));
                     break;
                 }
                 break;

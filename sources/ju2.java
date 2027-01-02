@@ -1,76 +1,156 @@
 // default package
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class ju2 extends e6 {
-    public final /* synthetic */ nu2 a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ju2 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
 
-    public ju2(nu2 nu2Var) {
-        this.a = nu2Var;
+    public /* synthetic */ ju2(Object obj, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
     }
 
-    @Override // e6
-    public final void b(int i) {
-        int i2;
-        int i3;
-        nu2 nu2Var = this.a;
-        if (i == -1) {
-            nu2Var.finishFragment();
-            return;
-        }
-        if (i != 1 || nu2Var.b.getText().length() == 0) {
-            return;
-        }
-        s8d b2 = nu2Var.getMessagesController().b2(Long.valueOf(nu2Var.L));
-        t8d c2 = nu2Var.getMessagesController().c2(nu2Var.L);
-        b2.first_name = nu2Var.b.getText().toString();
-        b2.last_name = nu2Var.c.getText().toString();
-        b2.contact = true;
-        TLRPC.TL_textWithEntities textWithEntities = nu2Var.d.getTextWithEntities();
-        nu2Var.getMessagesController().n4(b2, false, false);
-        uv2 contactsController = nu2Var.getContactsController();
-        boolean z = nu2Var.O && nu2Var.b0;
-        contactsController.getClass();
-        w4e w4eVar = new w4e();
-        w4eVar.id = contactsController.getMessagesController().u1(b2);
-        w4eVar.first_name = b2.first_name;
-        w4eVar.last_name = b2.last_name;
-        String str = b2.phone;
-        w4eVar.phone = str;
-        w4eVar.add_phone_privacy_exception = z;
-        if (str == null) {
-            w4eVar.phone = "";
-        } else if (str.length() > 0 && !w4eVar.phone.startsWith("+")) {
-            w4eVar.phone = "+" + w4eVar.phone;
-        }
-        if (textWithEntities != null) {
-            w4eVar.note = textWithEntities;
-        }
-        contactsController.getConnectionsManager().sendRequest(w4eVar, new ym(contactsController, b2, (byte) 27), 6);
-        i2 = ((e) nu2Var).currentAccount;
-        gg7.w1(i2).c4.edit().putInt("dialog_bar_vis3" + nu2Var.L, 3).commit();
-        nu2Var.getNotificationCenter().k(2, 1);
-        nu2Var.getNotificationCenter().k(ws7.S0, Long.valueOf(nu2Var.L));
-        if (c2 != null) {
-            if (textWithEntities == null || textWithEntities.text.length() <= 0) {
-                c2.flags2 &= -4194305;
-                c2.note = null;
-            } else {
-                c2.flags2 |= TLObject.FLAG_22;
-                c2.note = textWithEntities;
-            }
-            i3 = ((e) nu2Var).currentAccount;
-            wi7.c0(i3).r2(c2, true);
-            nu2Var.getNotificationCenter().k(ws7.G0, Long.valueOf(c2.id), c2);
-        }
-        nu2Var.finishFragment();
-        mu2 mu2Var = nu2Var.S;
-        if (mu2Var != null) {
-            mu2Var.b();
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, bvb bvbVar) {
+        byte b = this.a;
+        long j = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                wu2 wu2Var = (wu2) obj;
+                ArrayList arrayList = wu2Var.x;
+                if (bvbVar == null) {
+                    gid gidVar = (gid) tLObject;
+                    int i = 0;
+                    if (j == 0 || !(gidVar instanceof iid)) {
+                        wu2Var.getUserConfig().h = gidVar.saved_count;
+                        wu2Var.getUserConfig().u(false);
+                        pm.h3(new lu2(wu2Var, gidVar.users, i, gidVar.contacts, (byte) 0));
+                        break;
+                    } else {
+                        wu2Var.h = true;
+                        if (!arrayList.isEmpty() && wu2Var.r) {
+                            wu2Var.c(arrayList, null, null, null);
+                            arrayList.clear();
+                        }
+                        wu2Var.getUserConfig().r = (int) (System.currentTimeMillis() / 1000);
+                        wu2Var.getUserConfig().u(false);
+                        pm.h3(new au2(wu2Var, (byte) 7));
+                        if (i21.a) {
+                            xc4.b("load contacts don't change");
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 1:
+                dc4 dc4Var = (dc4) obj;
+                if (bvbVar != null) {
+                    dc4Var.j(0, false);
+                    break;
+                } else if (tLObject instanceof Vector) {
+                    dc4Var.B0 = false;
+                    Vector vector = (Vector) tLObject;
+                    if (!vector.objects.isEmpty()) {
+                        if (dc4Var.p0 == null) {
+                            dc4Var.p0 = new HashMap();
+                        }
+                        for (int i2 = 0; i2 < vector.objects.size(); i2++) {
+                            uvb uvbVar = (uvb) vector.objects.get(i2);
+                            dc4Var.p0.put(Long.valueOf(uvbVar.offset), uvbVar);
+                        }
+                    }
+                    HashMap hashMap = dc4Var.p0;
+                    if (hashMap == null || !hashMap.containsKey(Long.valueOf(j))) {
+                        dc4Var.j(0, false);
+                        break;
+                    } else {
+                        for (int i3 = 0; i3 < dc4Var.F0.size(); i3++) {
+                            cc4 cc4Var = (cc4) dc4Var.F0.get(i3);
+                            if (dc4Var.M != null || dc4Var.Z == cc4Var.e) {
+                                dc4Var.F0.remove(i3);
+                                if (!dc4Var.n(cc4Var, null)) {
+                                    jud judVar = cc4Var.f;
+                                    if (judVar != null) {
+                                        judVar.disableFree = false;
+                                        judVar.freeResources();
+                                        break;
+                                    } else {
+                                        lud ludVar = cc4Var.g;
+                                        if (ludVar != null) {
+                                            ludVar.disableFree = false;
+                                            ludVar.freeResources();
+                                            break;
+                                        } else {
+                                            gud gudVar = cc4Var.h;
+                                            if (gudVar != null) {
+                                                gudVar.disableFree = false;
+                                                gudVar.freeResources();
+                                                break;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                qe6 qe6Var = (qe6) obj;
+                if (tLObject != null) {
+                    pm.h3(new vd6((Object) qe6Var, (Object) tLObject, this.b, (byte) 0));
+                    break;
+                }
+                break;
+            case 3:
+                df6 df6Var = (df6) obj;
+                if (bvbVar == null) {
+                    pm.h3(new ge2((Object) df6Var, this.b, (Object) tLObject, (byte) 1));
+                    break;
+                }
+                break;
+            case 4:
+                pm.h3(new vd6(obj, this.b, (Object) tLObject, (byte) 26));
+                break;
+            case 5:
+                pm.h3(new ft9(obj, (Object) tLObject, this.b, (byte) 0));
+                break;
+            case 6:
+                jx9 jx9Var = (jx9) obj;
+                if (j != 0) {
+                    jx9Var.getMessagesStorage().w1(j);
+                    break;
+                }
+                break;
+            case 7:
+                u6a u6aVar = (u6a) obj;
+                if (bvbVar == null) {
+                    u6aVar.getMessagesController().d4((k8d) tLObject, false);
+                }
+                if (j != 0) {
+                    u6aVar.getMessagesStorage().w1(j);
+                    break;
+                }
+                break;
+            case 8:
+                pm.h3(new ft9(obj, this.b, (Object) tLObject, (byte) 6));
+                break;
+            default:
+                t5f t5fVar = (t5f) obj;
+                t5fVar.getClass();
+                pm.h3(new ft9((Object) t5fVar, this.b, (Object) tLObject, (byte) 12));
+                break;
         }
     }
 }

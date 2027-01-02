@@ -1,18 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class h2i {
-    public static v56 a(fu4 fu4Var) {
-        ojh ojhVar = ojh.d;
-        pw9 pw9Var = new pw9();
-        pw9Var.a = fu4Var;
-        pw9Var.b = ojhVar;
-        return pw9Var;
+public final class h2i implements vt7 {
+    public static final h2i a = new h2i();
+
+    static {
+        zlg.o(zlg.i(ovg.class, zlg.m(zlg.i(ovg.class, zlg.m(zlg.i(ovg.class, zlg.m(zlg.i(ovg.class, new jtg(1)), 2)), 3)), 4)));
     }
 
-    public static vjb b(fu4 fu4Var) {
-        fu4Var.getClass();
-        return new vjb(fu4Var);
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

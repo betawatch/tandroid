@@ -2,45 +2,50 @@
 
 import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class svf implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ tvf b;
+    public final /* synthetic */ uvf b;
 
-    public /* synthetic */ svf(tvf tvfVar, byte b) {
+    public /* synthetic */ svf(uvf uvfVar, byte b) {
         this.a = b;
-        this.b = tvfVar;
+        this.b = uvfVar;
     }
 
     @Override // android.animation.ValueAnimator.AnimatorUpdateListener
     public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        tvf tvfVar = this.b;
+        uvf uvfVar = this.b;
         switch (b) {
             case 0:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                tvfVar.d = intValue;
-                tvfVar.e = intValue;
-                tvfVar.f = intValue;
-                tvfVar.h = intValue;
-                tvfVar.n = intValue;
-                tvfVar.invalidate();
+                uvfVar.getClass();
+                uvfVar.L = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                uvfVar.invalidate();
+                uvfVar.a0.c();
+                break;
+            case 1:
+                uvfVar.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                uvfVar.invalidate();
+                uvfVar.a0.c();
+                break;
+            case 2:
+                uvfVar.getClass();
+                uvfVar.L = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                uvfVar.invalidate();
+                uvfVar.a0.c();
+                break;
+            case 3:
+                uvfVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                uvfVar.invalidate();
+                break;
+            case 4:
+                uvfVar.J = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                uvfVar.invalidate();
                 break;
             default:
-                tvfVar.getClass();
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tvfVar.d = pm.Y1(floatValue, tvfVar.J, pm.M(56.0f));
-                tvfVar.e = pm.Y1(floatValue, tvfVar.J, pm.M(36.0f));
-                tvfVar.f = pm.Y1(floatValue, tvfVar.J, pm.M(60.0f));
-                tvfVar.h = pm.Y1(floatValue, tvfVar.J, pm.M(36.0f));
-                tvfVar.n = pm.Y1(floatValue, tvfVar.J, pm.M(64.0f));
-                tvfVar.r = pm.Y1(floatValue, 0, pm.M(50.0f));
-                tvfVar.s = pm.Y1(floatValue, 0, pm.M(20.0f));
-                tvfVar.w = pm.Y1(floatValue, 0, 0);
-                tvfVar.x = pm.Y1(floatValue, 0, pm.M(-20.0f));
-                tvfVar.y = pm.Y1(floatValue, 0, pm.M(-40.0f));
-                tvfVar.invalidate();
+                uvfVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                uvfVar.invalidate();
                 break;
         }
     }

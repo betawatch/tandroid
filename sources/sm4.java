@@ -1,30 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class sm4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xm4 b;
-    public final /* synthetic */ pk9 c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    public /* synthetic */ sm4(xm4 xm4Var, pk9 pk9Var, byte b) {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class sm4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wm4 b;
+
+    public /* synthetic */ sm4(wm4 wm4Var, byte b) {
         this.a = b;
-        this.b = xm4Var;
-        this.c = pk9Var;
+        this.b = wm4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        pk9 pk9Var = this.c;
-        xm4 xm4Var = this.b;
-        xm4Var.getClass();
-        switch (b) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        switch (this.a) {
             case 0:
-                pm.i3(new sm4(xm4Var, pk9Var, (byte) 1), 320L);
+                jq7.f(yhf.w0).d(new sh4(this, (byte) 9));
                 break;
             default:
-                pk9Var.a(new ol3(xm4Var, (byte) 9));
+                jq7.f(yhf.w0).d(new sh4(this, (byte) 10));
                 break;
         }
     }

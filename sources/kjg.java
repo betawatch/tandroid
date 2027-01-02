@@ -1,62 +1,58 @@
 // default package
 
-import android.content.ContentResolver;
-import android.database.Cursor;
-import android.database.sqlite.SQLiteException;
-import android.net.Uri;
-import android.util.Log;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class kjg {
-    public static final ConcurrentHashMap h = new ConcurrentHashMap();
-    public static final String[] i = {"key", "value"};
-    public final ContentResolver a;
-    public final Uri b;
-    public volatile HashMap e;
-    public final Object d = new Object();
-    public final Object f = new Object();
-    public final ArrayList g = new ArrayList();
-    public final c53 c = new c53(this, (byte) 2);
+public final class kjg extends e4 {
+    public static final Parcelable.Creator<kjg> CREATOR = new jig(12);
+    public final int a;
+    public final int b;
+    public final long c;
+    public final long d;
 
-    public kjg(ContentResolver contentResolver, Uri uri) {
-        this.a = contentResolver;
-        this.b = uri;
+    public kjg(int i, int i2, long j, long j2) {
+        this.a = i;
+        this.b = i2;
+        this.c = j;
+        this.d = j2;
     }
 
-    public final HashMap a() {
-        try {
-            HashMap hashMap = new HashMap();
-            Cursor query = this.a.query(this.b, i, null, null, null);
-            if (query == null) {
-                return hashMap;
+    public final boolean equals(Object obj) {
+        if (obj instanceof kjg) {
+            kjg kjgVar = (kjg) obj;
+            if (this.a == kjgVar.a && this.b == kjgVar.b && this.c == kjgVar.c && this.d == kjgVar.d) {
+                return true;
             }
-            while (query.moveToNext()) {
-                try {
-                    hashMap.put(query.getString(0), query.getString(1));
-                } finally {
-                    query.close();
-                }
-            }
-            return hashMap;
-        } catch (SQLiteException | SecurityException unused) {
-            Log.e("ConfigurationContentLoader", "PhenotypeFlag unable to load ContentProvider, using default values");
-            return null;
         }
+        return false;
     }
 
-    public final void b() {
-        synchronized (this.f) {
-            Iterator it = this.g.iterator();
-            if (it.hasNext()) {
-                if (it.next() != null) {
-                    throw new ClassCastException();
-                }
-                throw null;
-            }
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Long.valueOf(this.d), Long.valueOf(this.c)});
+    }
+
+    public final String toString() {
+        StringBuilder p = sr2.p("NetworkLocationStatus: Wifi status: ", this.a, " Cell status: ", this.b, " elapsed time NS: ");
+        p.append(this.d);
+        p.append(" system time ms: ");
+        p.append(this.c);
+        return p.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9i.r(parcel, 20293);
+        c9i.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        c9i.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        c9i.q(parcel, 3, 8);
+        parcel.writeLong(this.c);
+        c9i.q(parcel, 4, 8);
+        parcel.writeLong(this.d);
+        c9i.s(parcel, r);
     }
 }

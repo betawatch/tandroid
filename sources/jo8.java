@@ -1,50 +1,6 @@
 // default package
 
-import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.PopupNotificationActivity;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class jo8 implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PopupNotificationActivity b;
-
-    public /* synthetic */ jo8(PopupNotificationActivity popupNotificationActivity, byte b) {
-        this.a = b;
-        this.b = popupNotificationActivity;
-    }
-
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        PopupNotificationActivity popupNotificationActivity = this.b;
-        switch (b) {
-            case 0:
-                FrameLayout frameLayout = popupNotificationActivity.f;
-                if (frameLayout != null) {
-                    frameLayout.getViewTreeObserver().removeOnPreDrawListener(this);
-                }
-                int E = qp8.E(48.0f, a.getCurrentActionBarHeight(), 2);
-                FrameLayout frameLayout2 = popupNotificationActivity.f;
-                frameLayout2.setPadding(frameLayout2.getPaddingLeft(), E, popupNotificationActivity.f.getPaddingRight(), E);
-                break;
-            default:
-                popupNotificationActivity.n.getViewTreeObserver().removeOnPreDrawListener(this);
-                if (!popupNotificationActivity.c() && !popupNotificationActivity.b0) {
-                    ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) popupNotificationActivity.n.getLayoutParams();
-                    marginLayoutParams.topMargin = a.getCurrentActionBarHeight();
-                    marginLayoutParams.bottomMargin = pm.M(48.0f);
-                    marginLayoutParams.width = -1;
-                    marginLayoutParams.height = -1;
-                    popupNotificationActivity.n.setLayoutParams(marginLayoutParams);
-                    popupNotificationActivity.a(0);
-                    break;
-                }
-                break;
-        }
-        return true;
-    }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class jo8 {
 }

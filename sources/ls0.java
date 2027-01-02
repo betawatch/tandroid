@@ -1,214 +1,145 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ls0 extends za9 {
-    public final Context c;
-    public f8b e;
-    public er2 f;
-    public boolean n;
-    public final /* synthetic */ qs0 r;
-    public final /* synthetic */ qs0 s;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList h = new ArrayList();
+public final class ls0 extends LinearLayout {
+    public final /* synthetic */ byte a = 3;
+    public final Object b;
+    public final View c;
+    public final Object d;
+    public final Object e;
 
-    public ls0(qs0 qs0Var, Context context) {
-        this.s = qs0Var;
-        this.r = qs0Var;
-        this.c = context;
-        M();
+    public ls0(int i, ave aveVar, Context context) {
+        super(context);
+        setOrientation(1);
+        FrameLayout frameLayout = new FrameLayout(context);
+        frameLayout.setClipChildren(false);
+        frameLayout.setClipToPadding(false);
+        uwa uwaVar = new uwa(context, 70, 0);
+        frameLayout.addView(uwaVar, f2i.c(-1.0f, -1));
+        bu4 bu4Var = new bu4(context, 1, 2);
+        this.c = bu4Var;
+        rt4 rt4Var = bu4Var.b;
+        rt4Var.z = eve.Ok;
+        rt4Var.A = eve.Pk;
+        rt4Var.b();
+        bu4Var.setStarParticlesView(uwaVar);
+        frameLayout.addView(bu4Var, f2i.d(jq7.z2, 170.0f, 17, 0.0f, 32.0f, 0.0f, 24.0f));
+        bu4Var.setPaused(false);
+        cxa cxaVar = new cxa(i, aveVar, context);
+        this.d = cxaVar;
+        bai.a(cxaVar);
+        cxaVar.setOnClickListener(new baa(this, (byte) 14));
+        frameLayout.addView(cxaVar, f2i.d(-2, -2.0f, 53, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(frameLayout, f2i.c(150.0f, -1));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        sr2.s(textView, 1, 20.0f);
+        int i2 = eve.d5;
+        fwe.X(textView, i2, aveVar);
+        textView.setGravity(17);
+        addView(textView, f2i.t(-2, -2, 1, 0, 2, 0, 0));
+        TextView textView2 = new TextView(context);
+        this.e = textView2;
+        textView2.setTextSize(1, 14.0f);
+        fwe.X(textView2, i2, aveVar);
+        textView2.setGravity(17);
+        addView(textView2, f2i.t(-2, -2, 1, 0, 9, 0, 18));
     }
 
-    @Override // qb9
-    public final boolean D(rc9 rc9Var) {
-        return false;
-    }
-
-    @Override // za9
-    public final String F(int i) {
-        z77 z77Var;
-        e0d e0dVar;
-        f8b f8bVar = this.e;
-        if (f8bVar == null || i < 0 || i >= f8bVar.i.size() || (z77Var = (z77) this.e.i.get(i)) == null || (e0dVar = z77Var.l) == null) {
-            return null;
-        }
-        return rf6.e0(e0dVar.date, true);
-    }
-
-    @Override // za9
-    public final void G(rb9 rb9Var, float f, int[] iArr) {
-        int measuredHeight = rb9Var.getChildAt(0).getMeasuredHeight();
-        qs0 qs0Var = this.r;
-        int i = measuredHeight + qs0Var.f.b;
-        int i2 = qs0Var.b;
-        int ceil = (int) (Math.ceil(b() / i2) * i);
-        int measuredHeight2 = rb9Var.getMeasuredHeight() - rb9Var.getPaddingTop();
-        if (i == 0) {
-            iArr[1] = 0;
-            iArr[0] = 0;
-        } else {
-            float f2 = f * (ceil - measuredHeight2);
-            iArr[0] = ((int) (f2 / i)) * i2;
-            iArr[1] = ((int) f2) % i;
-        }
-    }
-
-    public final boolean L(int i) {
-        s8d b2;
-        rja rjaVar = this.r.J;
-        return this.e != null && (b2 = gg7.w1(rjaVar.b).b2(Long.valueOf(rjaVar.d))) != null && b2.bot && b2.bot_has_main_app && b2.bot_can_edit;
-    }
-
-    public final void M() {
-        if (this.e != null) {
-            qs0 qs0Var = this.r;
-            if ((!qs0Var.H || (qs0Var.y && b() > 1)) && b() > 0) {
-                if (b() < 5) {
-                    int max = Math.max(1, b());
-                    qs0Var.b = max;
-                    qs0Var.y = max == 1;
-                } else if (qs0Var.y || qs0Var.b == 1) {
-                    qs0Var.y = false;
-                    qs0Var.b = Utilities.j(oia.q1, 6, 2);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 2:
+                un unVar = (un) this.e;
+                super.dispatchDraw(canvas);
+                Paint paint = (Paint) this.d;
+                paint.setColor(eve.u0(eve.U6, (ave) this.b));
+                a89 a89Var = (a89) this.c;
+                if (a89Var != null) {
+                    paint.setAlpha((int) (unVar.f(false, a89Var.canScrollVertically(1) ? 1.0f : 0.0f) * 255.0f));
+                } else {
+                    paint.setAlpha((int) (unVar.f(false, 1.0f) * 255.0f));
                 }
-                bb5 bb5Var = qs0Var.h;
-                if (bb5Var != null) {
-                    bb5Var.c();
-                }
-                qs0Var.d.x1(qs0Var.b);
-                qs0Var.H = true;
-            }
+                canvas.drawRect(0.0f, 0.0f, getWidth(), pm.i1(), paint);
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
         }
     }
 
-    @Override // vb9
-    public final int b() {
-        if (this.e == null) {
-            return 0;
-        }
-        return this.e.i.size() + this.d.size();
+    public ls0(Context context) {
+        super(context);
+        setOrientation(1);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.d = frameLayout;
+        addView(frameLayout, f2i.r(-1, -2, 1));
+        frameLayout.setClipChildren(false);
+        setClipChildren(false);
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 22.0f);
+        textView.setTypeface(pm.o());
+        textView.setGravity(1);
+        addView(textView, f2i.q(-2, -2, 0.0f, 1, 16, 20, 16, 0));
+        x76 x76Var = new x76(context, null);
+        this.c = x76Var;
+        x76Var.setTextSize(1, 14.0f);
+        x76Var.setLineSpacing(pm.M(2.0f), 1.0f);
+        x76Var.setGravity(1);
+        addView(x76Var, f2i.q(-1, -2, 0.0f, 1, 24, 7, 24, 0));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.e = frameLayout2;
+        addView(frameLayout2, f2i.r(-1, -2, 1));
+        frameLayout2.setClipChildren(false);
     }
 
-    @Override // vb9
-    public final int d(int i) {
-        return 19;
+    public ls0(Context context, ave aveVar) {
+        super(context);
+        setPadding(pm.M(24.0f), pm.M(21.0f), pm.M(24.0f), pm.M(21.0f));
+        setOrientation(1);
+        TextView textView = new TextView(context);
+        this.b = textView;
+        int i = eve.s6;
+        fwe.X(textView, i, aveVar);
+        textView.setTextSize(1, 14.0f);
+        textView.setGravity(17);
+        textView.setTextAlignment(4);
+        addView(textView, f2i.k(0.0f, 0.0f, 0.0f, 19.0f, -1, -2));
+        xb xbVar = new xb(context, true, aveVar, (byte) 2);
+        this.c = xbVar;
+        xbVar.setMinWidth(pm.M(200.0f));
+        xbVar.i(md6.M0(2131746248, null), false, true);
+        addView(xbVar, f2i.r(-2, 44, 17));
+        ks0 ks0Var = new ks0(context, aveVar, (byte) 0);
+        this.d = ks0Var;
+        fwe.X(ks0Var, i, aveVar);
+        ks0Var.setText(md6.M0(2131746234, null));
+        ks0Var.setTextSize(1, 14.0f);
+        ks0Var.setTextAlignment(4);
+        ks0Var.setGravity(17);
+        ks0Var.setTypeface(pm.o());
+        addView(ks0Var, f2i.t(jq7.u2, -2, 17, 0, 17, 0, 12));
+        e61 e61Var = new e61(aveVar, context, false);
+        this.e = e61Var;
+        e61Var.setMinWidth(pm.M(200.0f));
+        addView(e61Var, f2i.r(-2, 44, 17));
     }
 
-    @Override // vb9
-    public final int e() {
-        return b();
-    }
-
-    @Override // vb9
-    public final void f() {
-        f8b f8bVar = this.e;
-        boolean B = qp8.B(f8bVar);
-        boolean z = false;
-        qs0 qs0Var = this.r;
-        if (B) {
-            ArrayList arrayList = this.d;
-            arrayList.clear();
-            ArrayList E = gg7.w1(this.e.c).S1().E(qs0Var.J.d);
-            if (E != null) {
-                for (int i = 0; i < E.size(); i++) {
-                    s8b s8bVar = (s8b) E.get(i);
-                    bbb bbbVar = s8bVar.c;
-                    if (bbbVar != null && !bbbVar.g && TextUtils.equals(bbbVar.K0, f8bVar.E)) {
-                        arrayList.add(s8bVar);
-                    }
-                }
-            }
-        }
-        super.f();
-        M();
-        int i2 = qs0.K;
-        qs0Var.c();
-        r5b r5bVar = this.s.s;
-        if (r5bVar != null) {
-            f8b f8bVar2 = this.e;
-            if (f8bVar2 != null && f8bVar2.C) {
-                z = true;
-            }
-            r5bVar.e(z, true);
-        }
-    }
-
-    @Override // vb9
-    public final void t(rc9 rc9Var, int i) {
-        if (this.e != null) {
-            View view = rc9Var.a;
-            if (view instanceof wla) {
-                wla wlaVar = (wla) view;
-                wlaVar.h0 = true;
-                ArrayList arrayList = this.d;
-                qs0 qs0Var = this.r;
-                byte b = 0;
-                if (i < 0 || i >= arrayList.size()) {
-                    int size = i - arrayList.size();
-                    if (size < 0 || size >= this.e.i.size()) {
-                        wlaVar.j0 = false;
-                        wlaVar.k(qs0Var.b, null, false);
-                        wlaVar.h0 = true;
-                        return;
-                    }
-                    z77 z77Var = (z77) this.e.i.get(size);
-                    wlaVar.j0 = z77Var != null && this.e.m(z77Var.j1());
-                    wlaVar.setReorder(true);
-                    wlaVar.k(qs0Var.b, z77Var, false);
-                    rja rjaVar = qs0Var.J;
-                    if (!rjaVar.L.r1 || z77Var == null) {
-                        wlaVar.j(false, false);
-                        return;
-                    } else {
-                        wlaVar.j(rjaVar.c(z77Var), true);
-                        return;
-                    }
-                }
-                s8b s8bVar = (s8b) arrayList.get(i);
-                wlaVar.j0 = false;
-                z77 z77Var2 = s8bVar.O;
-                if (z77Var2 == null) {
-                    f0d f0dVar = new f0d();
-                    long j = s8bVar.a;
-                    int i2 = (int) (j ^ (j >>> 32));
-                    f0dVar.messageId = i2;
-                    f0dVar.id = i2;
-                    f0dVar.attachPath = s8bVar.f;
-                    ps0 ps0Var = new ps0(this.e.c, f0dVar, b);
-                    s8bVar.O = ps0Var;
-                    ps0Var.m = s8bVar;
-                    z77Var2 = ps0Var;
-                }
-                wlaVar.k(qs0Var.b, z77Var2, false);
-                wlaVar.h0 = true;
-                wlaVar.setReorder(false);
-                wlaVar.j(false, false);
-            }
-        }
-    }
-
-    @Override // vb9
-    public final rc9 x(ViewGroup viewGroup, int i) {
-        rja rjaVar = this.r.J;
-        if (this.f == null) {
-            this.f = new er2(viewGroup.getContext(), rjaVar.c);
-        }
-        wla wlaVar = new wla(this.c, this.f, rjaVar.b);
-        wlaVar.setSpaced(true);
-        wlaVar.A0 = true;
-        wlaVar.setGradientView(null);
-        wlaVar.h0 = true;
-        return new bb9(wlaVar);
-    }
-
-    @Override // za9
-    public final void I() {
+    public ls0(Context context, ave aveVar, a89 a89Var) {
+        super(context);
+        this.d = new Paint(1);
+        this.e = new un(this);
+        this.b = aveVar;
+        this.c = a89Var;
     }
 }

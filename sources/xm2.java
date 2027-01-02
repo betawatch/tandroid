@@ -2,127 +2,54 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
 import android.graphics.Paint;
-import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class xm2 extends View {
     public final Paint a;
     public final Paint b;
     public final Paint c;
-    public float d;
-    public float e;
-    public final Drawable f;
-    public final float[] h;
-    public final /* synthetic */ cn2 n;
+    public final RectF d;
+    public final /* synthetic */ ave e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xm2(cn2 cn2Var, Context context) {
+    public xm2(Context context, ave aveVar) {
         super(context);
-        this.n = cn2Var;
-        this.a = new Paint(1);
-        this.b = new Paint(1);
+        this.e = aveVar;
         Paint paint = new Paint(1);
-        this.c = paint;
-        this.h = new float[3];
-        setPadding(pm.M(14.0f), pm.M(3.0f), pm.M(14.0f), pm.M(3.0f));
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.FILL_AND_STROKE);
-        paint.setStrokeWidth(pm.M(3.0f));
-        this.f = context.getDrawable(R.drawable.knob_shadow);
-    }
-
-    public final void a(MotionEvent motionEvent) {
-        float f;
-        this.d = (motionEvent.getX() - getPaddingLeft()) / ((getWidth() - getPaddingLeft()) - getPaddingRight());
-        float y = (motionEvent.getY() - getPaddingTop()) / ((getHeight() - getPaddingTop()) - getPaddingBottom());
-        this.e = y;
-        float[] fArr = this.h;
-        fArr[0] = y * 360.0f;
-        float f2 = this.d;
-        if (f2 <= 0.22f) {
-            f = 1.0f - (f2 / 0.22f);
-        } else {
-            if (f2 < 0.78f) {
-                fArr[1] = 1.0f;
-                fArr[2] = 1.0f;
-                int HSVToColor = Color.HSVToColor(fArr);
-                cn2 cn2Var = this.n;
-                cn2Var.o1 = HSVToColor;
-                cn2Var.z0(HSVToColor, 0);
-                invalidate();
-            }
-            f = (f2 - 0.78f) / 0.22000003f;
-        }
-        fArr[1] = pm.V1(1.0f, 0.0f, f);
-        float f3 = this.d;
-        fArr[2] = f3 > 0.22f ? pm.V1(1.0f, 0.0f, (f3 - 0.78f) / 0.22000003f) : 1.0f;
-        int HSVToColor2 = Color.HSVToColor(fArr);
-        cn2 cn2Var2 = this.n;
-        cn2Var2.o1 = HSVToColor2;
-        cn2Var2.z0(HSVToColor2, 0);
-        invalidate();
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        Paint paint3 = new Paint(1);
+        this.c = paint3;
+        this.d = new RectF();
+        paint2.setColor(-1);
+        paint.setColor(eve.u0(eve.X5, aveVar));
+        paint3.setColor(eve.u0(eve.fk, aveVar));
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        RectF rectF = pm.P;
-        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-        canvas.drawRoundRect(rectF, pm.M(8.0f), pm.M(8.0f), this.a);
-        canvas.drawRoundRect(rectF, pm.M(8.0f), pm.M(8.0f), this.b);
-        float M = pm.M(13.0f);
-        Paint paint = this.c;
-        float strokeWidth = M - (paint.getStrokeWidth() / 2.0f);
-        float M2 = pm.M(16.0f);
-        int width = (getWidth() - getPaddingLeft()) - getPaddingRight();
-        int height = (getHeight() - getPaddingTop()) - getPaddingBottom();
-        float f = width;
-        float a = o3i.a(this.d * f, M2, f - M2) + getPaddingLeft();
-        float f2 = height;
-        float a2 = o3i.a(this.e * f2, M2, f2 - M2) + getPaddingTop();
-        Rect rect = pm.Q;
-        Drawable drawable = this.f;
-        drawable.getPadding(rect);
-        int i = (int) ((a - M) - rect.left);
-        int i2 = (int) ((a2 - M) - rect.top);
-        float f3 = rect.bottom;
-        drawable.setBounds(i, i2, (int) (a + M + f3), (int) (a2 + M + f3));
-        drawable.draw(canvas);
-        canvas.drawCircle(a, a2, M, paint);
-        i18.J1(a, a2, strokeWidth, en2.p(this.n.o1, ws7.d4), canvas);
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.a.setShader(new LinearGradient(0.0f, getPaddingTop(), 0.0f, i2 - getPaddingBottom(), new int[]{-65536, -256, -16711936, -16711681, -16776961, -65281, -65536}, (float[]) null, Shader.TileMode.CLAMP));
-        this.b.setShader(new LinearGradient(getPaddingLeft(), 0.0f, i - getPaddingRight(), 0.0f, new int[]{-1, 0, 0, -16777216}, new float[]{0.06f, 0.22f, 0.78f, 0.94f}, Shader.TileMode.MIRROR));
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            getParent().requestDisallowInterceptTouchEvent(true);
-            a(motionEvent);
-        } else if (actionMasked == 1) {
-            getParent().requestDisallowInterceptTouchEvent(false);
-            a(motionEvent);
-        } else if (actionMasked == 2) {
-            a(motionEvent);
-        } else if (actionMasked == 3) {
-            getParent().requestDisallowInterceptTouchEvent(false);
-        }
-        return true;
+        int i = eve.X5;
+        ave aveVar = this.e;
+        int u0 = eve.u0(i, aveVar);
+        Paint paint = this.a;
+        paint.setColor(u0);
+        int u02 = eve.u0(eve.fk, aveVar);
+        Paint paint2 = this.c;
+        paint2.setColor(u02);
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.d;
+        rectF.set(0.0f, 0.0f, width, height);
+        canvas.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint);
+        rectF.inset(pm.M(1.33f), pm.M(1.33f));
+        canvas.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint2);
+        rectF.inset(pm.O(4.67f), pm.O(9.066f));
+        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.b);
     }
 }

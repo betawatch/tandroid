@@ -4,31 +4,52 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class wfd extends TLObject {
     public static final /* synthetic */ int a = 0;
-    public int date_connected;
-    public String key_last4;
-    public String provider;
+    public String description;
+    public boolean effort_supported;
+    private int flags;
+    public long icon_emoji_id;
+    public String id;
+    public String name;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "agent.providerKey";
+        return "agentModel";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.provider = inputSerializedData.readString(z);
-        this.key_last4 = inputSerializedData.readString(z);
-        this.date_connected = inputSerializedData.readInt32(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.effort_supported = TLObject.hasFlag(readInt32, 4);
+        this.id = inputSerializedData.readString(z);
+        this.name = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.description = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.icon_emoji_id = inputSerializedData.readInt64(z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2018344464);
-        outputSerializedData.writeString(this.provider);
-        outputSerializedData.writeString(this.key_last4);
-        outputSerializedData.writeInt32(this.date_connected);
+        outputSerializedData.writeInt32(-707511254);
+        int flag = TLObject.setFlag(this.flags, 4, this.effort_supported);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 1, this.description != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeString(this.id);
+        outputSerializedData.writeString(this.name);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.description);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt64(this.icon_emoji_id);
+        }
     }
 }

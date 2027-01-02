@@ -1,44 +1,35 @@
 // default package
 
-import android.content.DialogInterface;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s16 implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class s16 implements b68 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ dqa c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ a4a b;
 
-    public /* synthetic */ s16(dqa dqaVar, Object obj, int i, byte b) {
+    public /* synthetic */ s16(a4a a4aVar, byte b) {
         this.a = b;
-        this.c = dqaVar;
-        this.d = obj;
-        this.b = i;
+        this.b = a4aVar;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // b68
+    public final void c(int i) {
         byte b = this.a;
-        int i = this.b;
-        Object obj = this.d;
-        dqa dqaVar = this.c;
+        a4a a4aVar = this.b;
         switch (b) {
             case 0:
-                j26 j26Var = (j26) dqaVar;
-                if (j26Var.F1 == ((y16) obj)) {
-                    j26Var.F1 = null;
+                String str = LaunchActivity.I1;
+                if (i == 1) {
+                    a4aVar.run();
+                    break;
                 }
-                j26Var.k0(false);
-                j26Var.y0(i);
                 break;
             default:
-                g38 g38Var = (g38) dqaVar;
-                g38Var.U1 = null;
-                if (((boolean[]) obj)[0]) {
-                    g38Var.s0(false);
+                if (i == 1) {
+                    a4aVar.run();
+                    break;
                 }
-                g38Var.L0(i);
                 break;
         }
     }

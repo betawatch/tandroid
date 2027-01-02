@@ -1,98 +1,32 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class guc extends TLObject {
-    public qtc data;
-    public ArrayList<rtc> files;
-    private int flags;
-    public rtc front_side;
-    public byte[] hash;
-    public ztc plain_data;
-    public rtc reverse_side;
-    public rtc selfie;
-    public ArrayList<rtc> translation;
-    public suc type;
-
-    public static guc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        guc gucVar;
-        if (411017418 != i) {
-            gucVar = null;
-        } else {
-            gucVar = new guc();
-            gucVar.translation = new ArrayList<>();
-            gucVar.files = new ArrayList<>();
-        }
-        return (guc) TLObject.TLdeserialize("secureValue", gucVar, inputSerializedData, i, z);
-    }
+public final class guc extends ztc {
+    public byte[] file_hash;
+    public String text;
+    public kuc type;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "secureValue";
+        return "secureValueErrorSelfie";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.type = suc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.data = (qtc) TLObject.TLdeserialize("secureData", -1964327229 != readInt32 ? null : new qtc(), inputSerializedData, readInt32, z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.front_side = rtc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.reverse_side = rtc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.selfie = rtc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        byte b = 11;
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.translation = Vector.deserialize(inputSerializedData, new zgc(b), z);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.files = Vector.deserialize(inputSerializedData, new zgc(b), z);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.plain_data = ztc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        this.hash = inputSerializedData.readByteArray(z);
+        this.type = kuc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.file_hash = inputSerializedData.readByteArray(z);
+        this.text = inputSerializedData.readString(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(411017418);
-        outputSerializedData.writeInt32(this.flags);
-        this.type.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.data.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.front_side.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.reverse_side.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.selfie.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            Vector.serialize(outputSerializedData, this.translation);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            Vector.serialize(outputSerializedData, this.files);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.plain_data.serializeToStream(outputSerializedData);
-        }
-        outputSerializedData.writeByteArray(this.hash);
+        outputSerializedData.writeInt32(-449327402);
+        outputSerializedData.writeInt32(this.type.constructor);
+        outputSerializedData.writeByteArray(this.file_hash);
+        outputSerializedData.writeString(this.text);
     }
 }

@@ -1,16 +1,45 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public abstract class w4c extends TLObject {
-    public long access_hash;
-    public byte[] file_reference;
-    public long id;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class w4c extends TLObject {
+    public ArrayList<wcc> entities = new ArrayList<>();
+    public int flags;
+    public c1c media;
+    public String message;
+    public long random_id;
 
-    public static w4c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (w4c) TLObject.TLdeserialize("InputPhoto", i != 483901197 ? i != 1001634122 ? null : new x4c((byte) 0) : new x4c((byte) 1), inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "inputSingleMedia";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.media = c1c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.random_id = inputSerializedData.readInt64(z);
+        this.message = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.entities = Vector.deserialize(inputSerializedData, new m07((byte) 28), z);
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(482797855);
+        outputSerializedData.writeInt32(this.flags);
+        this.media.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.random_id);
+        outputSerializedData.writeString(this.message);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            Vector.serialize(outputSerializedData, this.entities);
+        }
     }
 }

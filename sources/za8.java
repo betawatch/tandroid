@@ -1,79 +1,56 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
+import android.animation.AnimatorSet;
+import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final class za8 extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xb8 b;
+    public TextView a;
+    public TextView b;
+    public bb8 c;
+    public AnimatorSet d;
+    public ci6 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ za8(xb8 xb8Var, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = xb8Var;
+    public final void a(String str, int i, float f) {
+        TextView textView = this.a;
+        TextView textView2 = this.b;
+        AnimatorSet animatorSet = this.d;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.d = null;
+        }
+        pm.r(this.e);
+        textView2.setTag(null);
+        textView.setText(str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase());
+        if (f > 0.0f) {
+            textView2.setText("+" + ((int) f));
+        } else {
+            textView2.setText(String.valueOf((int) f));
+        }
+        textView2.setAlpha(0.0f);
+        textView.setAlpha(1.0f);
+        bb8 bb8Var = this.c;
+        bb8Var.h = i;
+        bb8Var.n = (byte) 100;
+        bb8Var.a((int) f, false);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int x;
-        byte b = this.a;
-        xb8 xb8Var = this.b;
-        switch (b) {
-            case 0:
-                if (xb8Var.j2.getVisibility() == 0 && xb8Var.j2.getLayoutParams().width != (x = (int) (((xb8Var.e2.getX() + xb8Var.e2.getMeasuredWidth()) - xb8Var.j2.getX()) + pm.M(10.0f)))) {
-                    xb8Var.j2.getLayoutParams().width = x;
-                    xb8Var.j2.invalidate();
-                    xb8Var.j2.requestLayout();
-                }
-                super.dispatchDraw(canvas);
-                break;
-            case 1:
-                super.dispatchDraw(canvas);
-                if (xb8Var.h1 && xb8Var.v0 != null) {
-                    canvas.save();
-                    canvas.translate((getMeasuredWidth() - xb8Var.v0.c()) - pm.M(6.0f), 0.0f);
-                    float f = xb8Var.x0.f(false, xb8Var.z0 ? 1.0f : 0.0f);
-                    canvas.scale(f, f, xb8Var.v0.c() / 2.0f, pm.M(20.0f));
-                    wo woVar = xb8Var.v0;
-                    woVar.C = ws7.d4;
-                    woVar.draw(canvas);
-                    canvas.restore();
-                    break;
-                }
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                if (xb8Var.h1 && xb8Var.u0 != null) {
-                    canvas.save();
-                    canvas.translate((getMeasuredWidth() - xb8Var.u0.c()) - pm.M(6.0f), 0.0f);
-                    float f2 = xb8Var.w0.f(false, xb8Var.y0 ? 1.0f : 0.0f);
-                    canvas.scale(f2, f2, xb8Var.u0.c() / 2.0f, pm.M(20.0f));
-                    wo woVar2 = xb8Var.u0;
-                    woVar2.C = ws7.d4;
-                    woVar2.draw(canvas);
-                    canvas.restore();
-                    break;
-                }
-                break;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(40.0f), TLObject.FLAG_30));
+    }
+
+    public void setSeekBarDelegate(ab8 ab8Var) {
+        this.c.setDelegate(new n78((Object) this, (Object) ab8Var, (byte) 5));
     }
 
     @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        byte b = this.a;
-        xb8 xb8Var = this.b;
-        switch (b) {
-            case 1:
-                return drawable == xb8Var.v0 || super.verifyDrawable(drawable);
-            case 2:
-                return drawable == xb8Var.u0 || super.verifyDrawable(drawable);
-            default:
-                return super.verifyDrawable(drawable);
-        }
+    public void setTag(Object obj) {
+        super.setTag(obj);
+        this.c.setTag(obj);
     }
 }

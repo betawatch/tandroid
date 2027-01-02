@@ -1,59 +1,29 @@
 // default package
 
-import android.os.SystemClock;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class ff2 implements mq6 {
-    public long a;
-    public long b;
-    public boolean c;
-    public Object d;
-    public Object e;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class ff2 implements ke5 {
+    public final /* synthetic */ qe5 a;
+    public final /* synthetic */ nf2 b;
 
-    public final void a(long j) {
-        this.a = j;
-        if (this.c) {
-            ((xjb) this.d).getClass();
-            this.b = SystemClock.elapsedRealtime();
-        }
+    public ff2(nf2 nf2Var, qe5 qe5Var) {
+        this.b = nf2Var;
+        this.a = qe5Var;
     }
 
-    @Override // mq6
-    public final void b(xk8 xk8Var) {
-        if (this.c) {
-            a(q());
-        }
-        this.e = xk8Var;
+    @Override // ke5
+    public final void g(w8d w8dVar) {
+        this.b.F0(w8dVar.id, null, null, null, "", true, 0, false);
     }
 
-    public final void c() {
-        if (this.c) {
+    @Override // ke5
+    public final void h(int i, ArrayList arrayList) {
+        if (this.a.getParentActivity() == null) {
             return;
         }
-        ((xjb) this.d).getClass();
-        this.b = SystemClock.elapsedRealtime();
-        this.c = true;
-    }
-
-    @Override // mq6
-    public final xk8 j() {
-        return (xk8) this.e;
-    }
-
-    @Override // mq6
-    public final long q() {
-        long j = this.a;
-        if (!this.c) {
-            return j;
-        }
-        ((xjb) this.d).getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime() - this.b;
-        return (((xk8) this.e).a == 1.0f ? pjf.X(elapsedRealtime) : elapsedRealtime * r6.c) + j;
-    }
-
-    @Override // mq6
-    public final boolean s() {
-        return false;
+        nf2 nf2Var = this.b;
+        nf2Var.getMessagesController().l(nf2Var.n, nf2Var, arrayList, i, new lx(this, (byte) 6), new l42((byte) 1), null);
     }
 }

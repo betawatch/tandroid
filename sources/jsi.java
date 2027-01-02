@@ -1,20 +1,20 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class jsi {
-    public static final Charset a;
-    public static final byte[] b;
-
-    static {
-        Charset.forName("US-ASCII");
-        a = Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
+public final class jsi extends ucg {
+    public final rsi Z(xt7 xt7Var, dsi dsiVar) {
+        Parcel obtain = Parcel.obtain();
+        obtain.writeInterfaceToken(this.c);
+        int i = eug.a;
+        obtain.writeStrongBinder(xt7Var);
+        obtain.writeInt(1);
+        dsiVar.writeToParcel(obtain, 0);
+        Parcel T = T(obtain, 3);
+        rsi createFromParcel = T.readInt() == 0 ? null : rsi.CREATOR.createFromParcel(T);
+        T.recycle();
+        return createFromParcel;
     }
 }

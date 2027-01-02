@@ -1,82 +1,85 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Rect;
-import android.view.MenuItem;
 import android.view.View;
-import android.widget.AdapterView;
 import android.widget.FrameLayout;
-import android.widget.HeaderViewListAdapter;
-import android.widget.ListAdapter;
-import android.widget.PopupWindow;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class z57 implements dna, j67, AdapterView.OnItemClickListener {
-    public Rect a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class z57 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ FrameLayout c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public static int m(ListAdapter listAdapter, Context context, int i) {
-        int count = listAdapter.getCount();
-        FrameLayout frameLayout = null;
-        View view = null;
-        int i2 = 0;
-        int i3 = 0;
-        for (int i4 = 0; i4 < count; i4++) {
-            int itemViewType = listAdapter.getItemViewType(i4);
-            if (itemViewType != i3) {
-                view = null;
-                i3 = itemViewType;
-            }
-            if (frameLayout == null) {
-                frameLayout = new FrameLayout(context);
-            }
-            view = listAdapter.getView(i4, view, frameLayout);
-            view.measure(0, 0);
-            int measuredWidth = view.getMeasuredWidth();
-            if (measuredWidth >= i) {
-                return i;
-            }
-            if (measuredWidth > i2) {
-                i2 = measuredWidth;
-            }
+    public /* synthetic */ z57(FrameLayout frameLayout, boolean z, Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.c = frameLayout;
+        this.b = z;
+        this.d = obj;
+        this.e = obj2;
+        this.f = obj3;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        boolean z = this.b;
+        FrameLayout frameLayout = this.c;
+        byte b2 = 0;
+        switch (b) {
+            case 0:
+                f67 f67Var = (f67) frameLayout;
+                Context context = (Context) obj3;
+                j67 j67Var = (j67) obj2;
+                j67 j67Var2 = (j67) obj;
+                k67 k67Var = f67Var.g0;
+                r57 r57Var = k67Var.d;
+                if (!z) {
+                    new d41(k67Var, k67Var.J).Q(R.raw.star_premium_2, 36, pm.S2(md6.M0(2131750501, null), -1, 0, new x57(f67Var, context, b2), null)).j();
+                    break;
+                } else {
+                    boolean z2 = r57Var.k;
+                    r57Var.k = !z2;
+                    k67Var.y = false;
+                    if (z2) {
+                        r57Var.l = false;
+                        if (j67Var != null) {
+                            j67Var.a(false, true);
+                        }
+                    }
+                    j67Var2.a(r57Var.k, true);
+                    f67Var.i();
+                    f67Var.l(true);
+                    break;
+                }
+            default:
+                hxc hxcVar = (hxc) obj3;
+                btc btcVar = (btc) obj2;
+                uv5 uv5Var = (uv5) obj;
+                cfa cfaVar = ((uv8) frameLayout).a;
+                if (z) {
+                    cfaVar.e.k(hxcVar.collection_id, btcVar);
+                    d41.b0(cfaVar.a).R(vci.b(btcVar.gift), pm.X2(md6.a0(null, null, 2131749914, bta.t1(btcVar.gift), hxcVar.title))).j();
+                } else {
+                    dva dvaVar = cfaVar.e;
+                    int i = hxcVar.collection_id;
+                    dvaVar.getClass();
+                    ArrayList arrayList = new ArrayList();
+                    arrayList.add(btcVar);
+                    dvaVar.a(i, arrayList);
+                    d41.b0(cfaVar.a).R(vci.b(btcVar.gift), pm.X2(md6.a0(null, null, 2131750273, bta.t1(btcVar.gift), hxcVar.title))).j();
+                }
+                uv5Var.v();
+                cfaVar.r();
+                break;
         }
-        return i2;
-    }
-
-    @Override // j67
-    public final boolean g(t57 t57Var) {
-        return false;
-    }
-
-    @Override // j67
-    public final boolean i(t57 t57Var) {
-        return false;
-    }
-
-    public abstract void n(View view);
-
-    public abstract void o(boolean z);
-
-    @Override // android.widget.AdapterView.OnItemClickListener
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        ListAdapter listAdapter = (ListAdapter) adapterView.getAdapter();
-        (listAdapter instanceof HeaderViewListAdapter ? (m57) ((HeaderViewListAdapter) listAdapter).getWrappedAdapter() : (m57) listAdapter).a.q((MenuItem) listAdapter.getItem(i), this, !(this instanceof he1) ? 0 : 4);
-    }
-
-    public abstract void p(int i);
-
-    public abstract void q(int i);
-
-    public abstract void r(PopupWindow.OnDismissListener onDismissListener);
-
-    public abstract void s(boolean z);
-
-    public abstract void t(int i);
-
-    public void l(p57 p57Var) {
-    }
-
-    @Override // j67
-    public final void k(Context context, p57 p57Var) {
     }
 }

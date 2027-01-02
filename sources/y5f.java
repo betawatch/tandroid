@@ -1,25 +1,52 @@
 // default package
 
-import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class y5f implements View.OnClickListener {
-    public final /* synthetic */ l6f a;
+public final class y5f extends p89 {
+    public int a;
+    public int b;
+    public final /* synthetic */ n6f c;
 
-    public y5f(l6f l6fVar) {
-        this.a = l6fVar;
+    public y5f(n6f n6fVar) {
+        this.c = n6fVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        l6f l6fVar = this.a;
-        if (l6fVar.Q) {
-            sk.g0(l6fVar, -l6fVar.a, null, l6fVar.g(), null, false, l6fVar.N, new bg1(this, (byte) 7), l6fVar.getResourceProvider());
-            return;
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0038  */
+    @Override // p89
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        boolean z;
+        boolean z2;
+        n6f n6fVar = this.c;
+        int K0 = n6fVar.J.K0();
+        if (K0 != -1) {
+            z89 N = recyclerView.N(K0);
+            int top = N != null ? N.a.getTop() : 0;
+            int i3 = this.a;
+            if (i3 == K0) {
+                int i4 = this.b;
+                int i5 = i4 - top;
+                z = top < i4;
+                if (Math.abs(i5) <= 1) {
+                    z2 = false;
+                    if (z2) {
+                        n6fVar.P0(z || !n6fVar.O, true);
+                    }
+                    this.a = K0;
+                    this.b = top;
+                }
+            } else {
+                z = K0 > i3;
+            }
+            z2 = true;
+            if (z2) {
+            }
+            this.a = K0;
+            this.b = top;
         }
-        l6fVar.getMessagesController().k(l6fVar.a, l6fVar.getUserConfig().f(), null, l6fVar, false, new vq4(l6fVar, (byte) 3), new t5f(l6fVar));
-        ws7.e().k(ws7.R4, new Object[0]);
-        l6fVar.a1(false);
     }
 }

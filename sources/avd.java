@@ -1,24 +1,31 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public abstract class avd extends TLObject {
-    public double apr;
-    public long available;
-    public long daily_profit;
-    public boolean deposits_closed;
-    public long earned_total;
-    public int flags;
-    public boolean halted;
-    public long monthly_profit;
-    public long pending_ton;
-    public int round_closes_at;
-    public long staked;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class avd extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public String trait_type;
+    public String value;
 
-    public static avd a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (avd) TLObject.TLdeserialize("wallet.StakingInfo", i != -653652662 ? i != 2012441587 ? null : new cvd() : new bvd(), inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "wallet.nftAttribute";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.trait_type = inputSerializedData.readString(z);
+        this.value = inputSerializedData.readString(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1277096206);
+        outputSerializedData.writeString(this.trait_type);
+        outputSerializedData.writeString(this.value);
     }
 }

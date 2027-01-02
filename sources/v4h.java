@@ -1,47 +1,67 @@
 // default package
 
-import java.util.concurrent.locks.LockSupport;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract class v4h {
-    public static Object a(vu4 vu4Var) {
-        Thread currentThread = Thread.currentThread();
-        bj5 bj5Var = bj5.b;
-        f64 a = yxe.a();
-        ux2 a2 = sqh.a(c44.a, a, true);
-        sd3 sd3Var = br3.a;
-        if (a2 != sd3Var && a2.get(bj5Var) == null) {
-            a2 = a2.plus(sd3Var);
+    public static je3 a(cx2 cx2Var, bt4 bt4Var) {
+        je3 je3Var = new je3(oqh.b(cx2Var, j24.a), true);
+        je3Var.R(fx2.a, je3Var, bt4Var);
+        return je3Var;
+    }
+
+    public static bpa b(cx2 cx2Var, bt4 bt4Var) {
+        bpa bpaVar = new bpa(oqh.b(cx2Var, j24.a), true);
+        bpaVar.R(fx2.a, bpaVar, bt4Var);
+        return bpaVar;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static final Object c(uw2 uw2Var, bt4 bt4Var, iw2 iw2Var) {
+        Unsafe unsafe;
+        long j;
+        uw2 context = iw2Var.getContext();
+        uw2 plus = !((Boolean) uw2Var.fold(Boolean.FALSE, new km2((byte) 2))).booleanValue() ? context.plus(uw2Var) : oqh.a(context, uw2Var, false);
+        r1i.a(plus);
+        if (plus == context) {
+            cu9 cu9Var = new cu9(iw2Var, plus);
+            return uei.a(cu9Var, cu9Var, bt4Var);
         }
-        km0 km0Var = new km0(a2, currentThread, a);
-        km0Var.R(fy2.a, km0Var, vu4Var);
-        f64 f64Var = km0Var.f;
-        if (f64Var != null) {
-            int i = f64.f;
-            f64Var.j(false);
-        }
-        while (!Thread.interrupted()) {
+        fh5 fh5Var = fh5.b;
+        if (mt5.a(plus.get(fh5Var), context.get(fh5Var))) {
+            vff vffVar = new vff(iw2Var, plus);
+            uw2 uw2Var2 = vffVar.d;
+            Object c = arg.c(uw2Var2, null);
             try {
-                long l = f64Var != null ? f64Var.l() : Long.MAX_VALUE;
-                if (!(km0Var.v() instanceof ps5)) {
-                    Object a3 = hog.a(km0Var.v());
-                    fq2 fq2Var = a3 instanceof fq2 ? (fq2) a3 : null;
-                    if (fq2Var == null) {
-                        return a3;
-                    }
-                    throw fq2Var.a;
-                }
-                LockSupport.parkNanos(km0Var, l);
+                return uei.a(vffVar, vffVar, bt4Var);
             } finally {
-                if (f64Var != null) {
-                    int i2 = f64.f;
-                    f64Var.i(false);
-                }
+                arg.a(uw2Var2, c);
             }
         }
-        InterruptedException interruptedException = new InterruptedException();
-        km0Var.i(interruptedException);
-        throw interruptedException;
+        qp3 qp3Var = new qp3(iw2Var, plus);
+        try {
+            p18.b(f1i.a(((hh0) bt4Var).create(qp3Var, qp3Var)), egf.a);
+            do {
+                unsafe = iy.a;
+                j = qp3.f;
+                int intVolatile = unsafe.getIntVolatile(qp3Var, j);
+                if (intVolatile != 0) {
+                    if (intVolatile != 2) {
+                        fce.b("Already suspended");
+                        return null;
+                    }
+                    Object a = yng.a(qp3Var.v());
+                    if (a instanceof jp2) {
+                        throw ((jp2) a).a;
+                    }
+                    return a;
+                }
+            } while (!unsafe.compareAndSwapInt(qp3Var, j, 0, 1));
+            return dx2.a;
+        } catch (Throwable th) {
+            qp3Var.resumeWith(new te9(th));
+            throw th;
+        }
     }
 }

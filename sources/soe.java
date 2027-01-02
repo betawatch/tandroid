@@ -1,23 +1,44 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public abstract class soe {
-    public static void a(yzc yzcVar) {
-        if (yzcVar.id != 0) {
-            int size = yzcVar.thumbs.size();
-            for (int i = 0; i < size; i++) {
-                TLRPC.PhotoSize photoSize = yzcVar.thumbs.get(i);
-                if ((photoSize.location instanceof TLRPC.TL_fileLocationUnavailable) && !TextUtils.isEmpty(photoSize.type)) {
-                    TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = new TLRPC.TL_fileLocationToBeDeprecated();
-                    photoSize.location = tL_fileLocationToBeDeprecated;
-                    tL_fileLocationToBeDeprecated.volume_id = -yzcVar.id;
-                    tL_fileLocationToBeDeprecated.local_id = photoSize.type.charAt(0) + 2000;
-                }
-            }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class soe extends TLMethod {
+    public byte[] body;
+    public byte[] challenge_answer;
+    public boolean error;
+    private int flags;
+    public long session_id;
+    public String trace_id;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new isd((byte) 25));
+    }
+
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "wallet.tonConnectSubmitConnectResult";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1027602567);
+        int flag = TLObject.setFlag(this.flags, 1, this.error);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.trace_id != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt64(this.session_id);
+        outputSerializedData.writeByteArray(this.challenge_answer);
+        outputSerializedData.writeByteArray(this.body);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.trace_id);
         }
     }
 }

@@ -1,33 +1,24 @@
 // default package
 
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraSession;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class cb1 extends hb1 {
+    public final /* synthetic */ db1 l0;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class cb1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ CameraController b;
-    public final /* synthetic */ CameraSession c;
-
-    public /* synthetic */ cb1(CameraController cameraController, CameraSession cameraSession, byte b) {
-        this.a = b;
-        this.b = cameraController;
-        this.c = cameraSession;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cb1(db1 db1Var, int i) {
+        super(i);
+        this.l0 = db1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        CameraSession cameraSession = this.c;
-        CameraController cameraController = this.b;
-        switch (b) {
-            case 0:
-                cameraController.lambda$stopPreview$8(cameraSession);
-                break;
-            default:
-                cameraController.lambda$startPreview$7(cameraSession);
-                break;
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final void finishFragment() {
+        setFinishing(true);
+        this.l0.dismiss();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void removeSelfFromStack() {
+        this.l0.dismiss();
     }
 }

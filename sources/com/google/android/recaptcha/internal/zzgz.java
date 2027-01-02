@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.RandomAccess;
 import java.util.Timer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class zzgz implements zzgs {
     private static Timer zza;
@@ -58,12 +58,12 @@ public final class zzgz implements zzgs {
                 Iterator it2 = zzd.iterator();
                 it2.getClass();
                 if (it2.hasNext()) {
-                    nqa nqaVar = new nqa(it2, null);
-                    zba zbaVar = new zba();
-                    zbaVar.c = nqaVar.create(zbaVar, zbaVar);
-                    it = zbaVar;
+                    rla rlaVar = new rla(it2, null);
+                    m7a m7aVar = new m7a();
+                    m7aVar.c = rlaVar.create(m7aVar, m7aVar);
+                    it = m7aVar;
                 } else {
-                    it = e44.a;
+                    it = l24.a;
                 }
                 while (it.hasNext()) {
                     arrayList.add((List) it.next());
@@ -106,7 +106,7 @@ public final class zzgz implements zzgs {
             } else if (i == 1) {
                 zzi.zzr(zzk.zzg());
             } else if (i != 2) {
-                throw new gq2();
+                throw new kp2();
             }
             arrayList.add(zzgpVar);
         }
@@ -114,7 +114,7 @@ public final class zzgz implements zzgs {
             byte[] zzd = ((zzwq) zzi.zzk()).zzd();
             try {
                 int i2 = zzby.zza;
-                if (!((zzha) h2i.b(zzgt.zza).getValue()).zza(zzd) || (zzgoVar = this.zzc) == null) {
+                if (!((zzha) g2i.b(zzgt.zza).getValue()).zza(zzd) || (zzgoVar = this.zzc) == null) {
                     return;
                 }
                 zzgoVar.zza(arrayList);
@@ -135,7 +135,7 @@ public final class zzgz implements zzgs {
     public final void zza(zzzm zzzmVar) {
         try {
             int i = zzby.zza;
-            w4h.b(((zzcr) h2i.b(zzgx.zza).getValue()).zza(), new zzgy(this, zzzmVar, null));
+            v4h.b(((zzcr) g2i.b(zzgx.zza).getValue()).zza(), new zzgy(this, zzzmVar, null));
         } catch (Exception unused) {
         }
         zzh();

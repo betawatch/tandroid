@@ -1,30 +1,50 @@
 // default package
 
-import java.util.function.LongSupplier;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class ss2 extends is2 {
-    public long d;
-    public long e;
-    public long f;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ss2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
 
-    public final ts2 u(oh2 oh2Var) {
-        long j = this.d;
-        r(j >= this.e && j <= this.f, Long.valueOf(j));
-        final long j2 = this.d;
-        ts2 ts2Var = new ts2(s(), new LongSupplier() { // from class: rs2
-            @Override // java.util.function.LongSupplier
-            public final long getAsLong() {
-                return j2;
-            }
-        }, this.e, this.f, this.a);
-        q(oh2Var, ts2Var);
-        return ts2Var;
+    public /* synthetic */ ss2(int i, int i2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = i2;
     }
 
-    public final void v() {
-        this.e = 0L;
-        this.f = Long.MAX_VALUE;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        int i2 = this.b;
+        switch (b) {
+            case 0:
+                ConnectionsManager.lambda$onRequestNewServerIpAndPort$17(i2, i);
+                break;
+            case 1:
+                ConnectionsManager.lambda$onConnectionStateChanged$14(i2, i);
+                break;
+            case 2:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                break;
+            case 3:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                break;
+            case 4:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                break;
+            case 5:
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
+                jq7.f(i2).k(jq7.o2, Integer.valueOf(i));
+                break;
+            default:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                break;
+        }
     }
 }

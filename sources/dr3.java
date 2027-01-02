@@ -1,22 +1,14 @@
 // default package
 
-import java.util.concurrent.ScheduledFuture;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class dr3 implements er3 {
-    public final ScheduledFuture a;
-
-    public dr3(ScheduledFuture scheduledFuture) {
-        this.a = scheduledFuture;
-    }
-
-    @Override // er3
-    public final void dispose() {
-        this.a.cancel(false);
-    }
-
-    public final String toString() {
-        return "DisposableFutureHandle[" + this.a + ']';
-    }
+public final class dr3 {
+    public TLObject a;
+    public int b;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public String f;
 }

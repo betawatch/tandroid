@@ -3,7 +3,7 @@
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public class w2 implements Iterator {
     public final /* synthetic */ byte a;
@@ -32,7 +32,7 @@ public class w2 implements Iterator {
                 }
                 break;
             default:
-                if (this.b < ((b00) obj).a) {
+                if (this.b < ((a00) obj).a) {
                     break;
                 }
                 break;
@@ -47,7 +47,7 @@ public class w2 implements Iterator {
         switch (b) {
             case 0:
                 if (!hasNext()) {
-                    c85.o();
+                    g65.o();
                     return null;
                 }
                 int i = this.b;
@@ -63,28 +63,28 @@ public class w2 implements Iterator {
                     throw new NoSuchElementException(e.getMessage());
                 }
             default:
-                b00 b00Var = (b00) obj;
-                String[] strArr = b00Var.c;
+                a00 a00Var = (a00) obj;
+                String[] strArr = a00Var.c;
                 int i3 = this.b;
                 String str = strArr[i3];
-                String str2 = b00Var.b[i3];
+                String str2 = a00Var.b[i3];
                 if (str == null) {
                     str = "";
                 }
-                a00 a00Var = new a00();
+                zz zzVar = new zz();
                 if (str2 == null) {
-                    qf6.j("Object must not be null");
+                    ld6.l("Object must not be null");
                     return null;
                 }
-                a00Var.a = str2.trim();
+                zzVar.a = str2.trim();
                 if (str2.length() == 0) {
-                    qf6.j("String must not be empty");
+                    ld6.l("String must not be empty");
                     return null;
                 }
-                a00Var.b = str;
-                a00Var.c = b00Var;
+                zzVar.b = str;
+                zzVar.c = a00Var;
                 this.b++;
-                return a00Var;
+                return zzVar;
         }
     }
 
@@ -96,26 +96,26 @@ public class w2 implements Iterator {
             case 1:
                 throw new UnsupportedOperationException("Operation is not supported for read-only collection");
             default:
-                b00 b00Var = (b00) this.c;
+                a00 a00Var = (a00) this.c;
                 int i = this.b;
                 int i2 = i - 1;
                 this.b = i2;
-                int i3 = b00Var.a;
+                int i3 = a00Var.a;
                 if (i2 >= i3) {
-                    qf6.j("Must be false");
+                    ld6.l("Must be false");
                     return;
                 }
                 int i4 = (i3 - i2) - 1;
                 if (i4 > 0) {
-                    String[] strArr = b00Var.b;
+                    String[] strArr = a00Var.b;
                     System.arraycopy(strArr, i, strArr, i2, i4);
-                    String[] strArr2 = b00Var.c;
+                    String[] strArr2 = a00Var.c;
                     System.arraycopy(strArr2, i, strArr2, i2, i4);
                 }
-                int i5 = b00Var.a - 1;
-                b00Var.a = i5;
-                b00Var.b[i5] = null;
-                b00Var.c[i5] = null;
+                int i5 = a00Var.a - 1;
+                a00Var.a = i5;
+                a00Var.b[i5] = null;
+                a00Var.c[i5] = null;
                 return;
         }
     }
@@ -125,9 +125,9 @@ public class w2 implements Iterator {
         this.c = z2Var;
     }
 
-    public w2(b00 b00Var) {
+    public w2(a00 a00Var) {
         this.a = (byte) 2;
-        this.c = b00Var;
+        this.c = a00Var;
         this.b = 0;
     }
 }

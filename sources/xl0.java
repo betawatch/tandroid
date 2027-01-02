@@ -1,13 +1,39 @@
 // default package
 
-import android.graphics.Bitmap;
+import org.telegram.messenger.video.AudioConversions;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public interface xl0 {
-    int a(Bitmap bitmap);
+public final class xl0 extends c20 {
+    public final long b;
+    public int c;
 
-    void b();
+    public xl0(long j) {
+        this.b = j;
+    }
 
-    void c();
+    @Override // c20
+    public final short a() {
+        if (c()) {
+            this.c--;
+            return (short) 0;
+        }
+        zi4.h("Audio input has no remaining value.");
+        return (short) 0;
+    }
+
+    @Override // c20
+    public final boolean c() {
+        return this.c > 0;
+    }
+
+    @Override // c20
+    public final void d() {
+        this.c = 0;
+    }
+
+    @Override // c20
+    public final void e(int i, int i2) {
+        this.c = AudioConversions.usToShorts(this.b, i, i2);
+    }
 }

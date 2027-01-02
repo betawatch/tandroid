@@ -1,65 +1,70 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.DataSettingsActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ThemeActivity;
+import j$.util.Objects;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ex8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class ex8 {
+    public final int a;
+    public final int b;
+    public final long c;
+    public final long d;
 
-    public /* synthetic */ ex8(e eVar, byte b) {
-        this.a = b;
-        this.b = eVar;
+    public ex8(int i, int i2, long j, long j2) {
+        this.a = i;
+        this.b = i2;
+        this.c = j;
+        this.d = j2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                eVar.presentFragment(new DataSettingsActivity());
-                break;
-            case 1:
-                eVar.presentFragment(new DataSettingsActivity());
-                break;
-            case 2:
-                eVar.presentFragment(new g99());
-                break;
-            case 3:
-                eVar.presentFragment(new wzf());
-                break;
-            case 4:
-                wzf.X0(eVar.getContext(), eVar.getResourceProvider());
-                break;
-            case 5:
-                sk.q0(7, null, eVar);
-                break;
-            case 6:
-                sk.q0(8, null, eVar);
-                break;
-            case 7:
-                ThemeActivity themeActivity = new ThemeActivity(0);
-                themeActivity.b1 = true;
-                eVar.presentFragment(themeActivity);
-                break;
-            case 8:
-                loa.s(1, eVar);
-                break;
-            case 9:
-                eVar.presentFragment(new PremiumPreviewFragment(0, "summarize_limit"));
-                break;
-            default:
-                if (j41.a(eVar)) {
-                    j41.b0(eVar).I(R.raw.contact_check, rf6.M0(2131742556, null), rf6.M0(2131742555, null)).j();
-                    break;
-                }
-                break;
+    public static ex8 a(File file) {
+        DataInputStream dataInputStream = new DataInputStream(new FileInputStream(file));
+        try {
+            ex8 ex8Var = new ex8(dataInputStream.readInt(), dataInputStream.readInt(), dataInputStream.readLong(), dataInputStream.readLong());
+            dataInputStream.close();
+            return ex8Var;
+        } finally {
         }
+    }
+
+    public final void b(File file) {
+        file.delete();
+        DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(file));
+        try {
+            dataOutputStream.writeInt(this.a);
+            dataOutputStream.writeInt(this.b);
+            dataOutputStream.writeLong(this.c);
+            dataOutputStream.writeLong(this.d);
+            dataOutputStream.close();
+        } catch (Throwable th) {
+            try {
+                dataOutputStream.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && (obj instanceof ex8)) {
+            ex8 ex8Var = (ex8) obj;
+            if (this.b == ex8Var.b && this.c == ex8Var.c && this.a == ex8Var.a && this.d == ex8Var.d) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.b), Long.valueOf(this.c), Integer.valueOf(this.a), Long.valueOf(this.d));
     }
 }

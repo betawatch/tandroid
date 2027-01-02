@@ -2,9 +2,9 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class wn implements ka6, pg3 {
+public final class wn implements h86, mf3 {
     public final View a;
     public boolean b;
     public boolean c;
@@ -15,7 +15,7 @@ public final class wn implements ka6, pg3 {
         this.a = view;
     }
 
-    @Override // pg3
+    @Override // mf3
     public final void a() {
         if (!this.b) {
             this.a.setVisibility(8);
@@ -23,7 +23,7 @@ public final class wn implements ka6, pg3 {
         this.c = false;
     }
 
-    @Override // ka6
+    @Override // h86
     public final int b(boolean z) {
         return 0;
     }
@@ -35,12 +35,12 @@ public final class wn implements ka6, pg3 {
         return this.a.equals(((wn) obj).a);
     }
 
-    @Override // ka6
+    @Override // h86
     public final int getHeight() {
         return this.a.getMeasuredHeight();
     }
 
-    @Override // ka6
+    @Override // h86
     public final int getWidth() {
         return this.a.getMeasuredWidth();
     }

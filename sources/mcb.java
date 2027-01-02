@@ -1,8 +1,13 @@
 // default package
 
-import android.view.View;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public interface mcb {
+    void S(byte[] bArr, int i, int i2, lcb lcbVar, ct2 ct2Var);
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class mcb extends View {
+    int r0();
+
+    void reset();
+
+    ccb w(int i, int i2, byte[] bArr);
 }

@@ -1,93 +1,34 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.View;
-import android.widget.OverScroller;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class qx5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ux5 b;
+    public final /* synthetic */ yld c;
+    public final /* synthetic */ long d;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class qx5 implements View.OnTouchListener {
-    public boolean a;
-    public boolean b;
-    public float c;
-    public float d;
-    public VelocityTracker e;
-    public final /* synthetic */ OverScroller f;
-    public final /* synthetic */ int h;
-    public final /* synthetic */ Runnable[] n;
-    public final /* synthetic */ View.OnTouchListener r;
-    public final /* synthetic */ wx5 s;
-
-    public qx5(wx5 wx5Var, OverScroller overScroller, int i, Runnable[] runnableArr, View.OnTouchListener onTouchListener) {
-        this.s = wx5Var;
-        this.f = overScroller;
-        this.h = i;
-        this.n = runnableArr;
-        this.r = onTouchListener;
+    public /* synthetic */ qx5(ux5 ux5Var, yld yldVar, long j, byte b) {
+        this.a = b;
+        this.b = ux5Var;
+        this.c = yldVar;
+        this.d = j;
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        VelocityTracker velocityTracker;
-        wx5 wx5Var = this.s;
-        sx5 sx5Var = wx5Var.E;
-        int actionMasked = motionEvent.getActionMasked();
-        OverScroller overScroller = this.f;
-        if (actionMasked == 0) {
-            boolean z = (sx5Var == null || ((motionEvent.getX() > 0.0f ? 1 : (motionEvent.getX() == 0.0f ? 0 : -1)) >= 0 && (motionEvent.getX() > ((float) view.getWidth()) ? 1 : (motionEvent.getX() == ((float) view.getWidth()) ? 0 : -1)) < 0 && (motionEvent.getY() > 0.0f ? 1 : (motionEvent.getY() == 0.0f ? 0 : -1)) >= 0 && (motionEvent.getY() > ((float) view.getHeight()) ? 1 : (motionEvent.getY() == ((float) view.getHeight()) ? 0 : -1)) < 0)) ? false : true;
-            this.a = z;
-            if (z) {
-                overScroller.forceFinished(true);
-                this.b = false;
-                float rawY = motionEvent.getRawY();
-                this.d = rawY;
-                this.c = rawY;
-                VelocityTracker velocityTracker2 = this.e;
-                if (velocityTracker2 != null) {
-                    velocityTracker2.recycle();
-                }
-                VelocityTracker obtain = VelocityTracker.obtain();
-                this.e = obtain;
-                obtain.addMovement(motionEvent);
-                return true;
-            }
-        } else if (this.a) {
-            VelocityTracker velocityTracker3 = this.e;
-            if (velocityTracker3 != null) {
-                velocityTracker3.addMovement(motionEvent);
-            }
-            float rawY2 = motionEvent.getRawY();
-            if (actionMasked == 2) {
-                if (!this.b && Math.abs(rawY2 - this.c) > this.h) {
-                    this.b = true;
-                    this.d = rawY2;
-                }
-                if (this.b && sx5Var != null) {
-                    wx5Var.e0 = Math.max(0.0f, Math.min(wx5Var.d0, (wx5Var.e0 + this.d) - rawY2));
-                    this.d = rawY2;
-                    sx5Var.invalidate();
-                    return true;
-                }
-            } else if (actionMasked == 1 || actionMasked == 3) {
-                this.a = false;
-                boolean z2 = this.b;
-                if (z2 && (velocityTracker = this.e) != null && sx5Var != null) {
-                    velocityTracker.computeCurrentVelocity(1000);
-                    overScroller.fling(0, (int) wx5Var.e0, 0, (int) (-this.e.getYVelocity()), 0, 0, 0, (int) wx5Var.d0);
-                    sx5Var.postOnAnimation(this.n[0]);
-                } else if (actionMasked == 1 && !z2) {
-                    wx5Var.v();
-                }
-                VelocityTracker velocityTracker4 = this.e;
-                if (velocityTracker4 != null) {
-                    velocityTracker4.recycle();
-                    this.e = null;
-                    return true;
-                }
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        yld yldVar = this.c;
+        ux5 ux5Var = this.b;
+        switch (b) {
+            case 0:
+                rd7.w1(ux5Var.a).o4(yldVar.users, false);
+                mr0.b(ux5Var.a).c(this.d, yldVar.bot_id, yldVar.query_id, false);
+                break;
+            default:
+                rd7.w1(ux5Var.a).o4(yldVar.users, false);
+                mr0.b(ux5Var.a).c(this.d, yldVar.bot_id, yldVar.query_id, false);
+                break;
         }
-        View.OnTouchListener onTouchListener = this.r;
-        return onTouchListener != null && onTouchListener.onTouch(view, motionEvent);
     }
 }

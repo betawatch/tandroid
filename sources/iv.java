@@ -2,9 +2,9 @@
 
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class iv extends oci {
+public final class iv extends xdi {
     public final /* synthetic */ byte a;
     public final /* synthetic */ l b;
 
@@ -13,7 +13,7 @@ public final class iv extends oci {
         this.b = lVar;
     }
 
-    @Override // oci
+    @Override // xdi
     public final void a(boolean z) {
         byte b = this.a;
         l lVar = this.b;
@@ -25,21 +25,21 @@ public final class iv extends oci {
                 }
                 break;
             default:
-                sy0 sy0Var = lVar.M;
-                if (sy0Var != null) {
-                    sy0Var.F0 = z;
+                ny0 ny0Var = lVar.M;
+                if (ny0Var != null) {
+                    ny0Var.F0 = z;
                     break;
                 }
                 break;
         }
     }
 
-    @Override // oci
+    @Override // xdi
     public final void b() {
         switch (this.a) {
             case 0:
                 if (pm.H3()) {
-                    new j41(this.b.k0, null).i(rf6.M0(2131743607, null)).j();
+                    new d41(this.b.k0, null).i(md6.M0(2131743545, null)).j();
                     break;
                 }
                 break;

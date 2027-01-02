@@ -1,90 +1,17 @@
 // default package
 
-import java.net.InetAddress;
-import java.net.Socket;
-import java.security.NoSuchAlgorithmException;
-import java.util.Arrays;
-import java.util.HashSet;
-import javax.net.ssl.HttpsURLConnection;
-import javax.net.ssl.SSLContext;
-import javax.net.ssl.SSLSocket;
-import javax.net.ssl.SSLSocketFactory;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class ngb extends SSLSocketFactory {
-    public final SSLSocketFactory a = HttpsURLConnection.getDefaultSSLSocketFactory();
-    public final boolean b;
-    public final boolean c;
-
-    public ngb() {
-        String[] strArr;
-        try {
-            strArr = SSLContext.getDefault().getSupportedSSLParameters().getProtocols();
-        } catch (NoSuchAlgorithmException unused) {
-            strArr = new String[0];
-        }
-        boolean z = false;
-        boolean z2 = false;
-        for (String str : strArr) {
-            if (str.equals("TLSv1.1")) {
-                z = true;
-            } else if (str.equals("TLSv1.2")) {
-                z2 = true;
-            }
-        }
-        this.b = z;
-        this.c = z2;
-    }
-
-    public final Socket a(Socket socket) {
-        if (!(socket instanceof SSLSocket)) {
-            return socket;
-        }
-        SSLSocket sSLSocket = (SSLSocket) socket;
-        HashSet hashSet = new HashSet(Arrays.asList(sSLSocket.getEnabledProtocols()));
-        if (this.b) {
-            hashSet.add("TLSv1.1");
-        }
-        if (this.c) {
-            hashSet.add("TLSv1.2");
-        }
-        sSLSocket.setEnabledProtocols((String[]) hashSet.toArray(new String[0]));
-        return sSLSocket;
-    }
-
-    @Override // javax.net.ssl.SSLSocketFactory
-    public final Socket createSocket(Socket socket, String str, int i, boolean z) {
-        return a(this.a.createSocket(socket, str, i, z));
-    }
-
-    @Override // javax.net.ssl.SSLSocketFactory
-    public final String[] getDefaultCipherSuites() {
-        return this.a.getDefaultCipherSuites();
-    }
-
-    @Override // javax.net.ssl.SSLSocketFactory
-    public final String[] getSupportedCipherSuites() {
-        return this.a.getSupportedCipherSuites();
-    }
-
-    @Override // javax.net.SocketFactory
-    public final Socket createSocket(String str, int i) {
-        return a(this.a.createSocket(str, i));
-    }
-
-    @Override // javax.net.SocketFactory
-    public final Socket createSocket(String str, int i, InetAddress inetAddress, int i2) {
-        return a(this.a.createSocket(str, i, inetAddress, i2));
-    }
-
-    @Override // javax.net.SocketFactory
-    public final Socket createSocket(InetAddress inetAddress, int i) {
-        return a(this.a.createSocket(inetAddress, i));
-    }
-
-    @Override // javax.net.SocketFactory
-    public final Socket createSocket(InetAddress inetAddress, int i, InetAddress inetAddress2, int i2) {
-        return a(this.a.createSocket(inetAddress, i, inetAddress2, i2));
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class ngb extends jgb {
+    @Override // jgb, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags |= 15;
+        this.user_id = inputSerializedData.readInt64(z);
+        this.description = inputSerializedData.readString(z);
+        this.commands = Vector.deserialize(inputSerializedData, new ffb((byte) 2), z);
+        this.menu_button = khb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 }

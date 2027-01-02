@@ -1,90 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.a;
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.Proxy;
+import java.nio.BufferUnderflowException;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class pz0 extends a {
-    public final /* synthetic */ byte L1;
-    public final /* synthetic */ Object M1;
-    public final /* synthetic */ sy0 N1;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class pz0 {
+    public static final byte[] a = {-75, 0, 60, 0, 1, 4};
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ pz0(sy0 sy0Var, Context context, Object obj, byte b) {
-        super(context, null);
-        this.L1 = b;
-        this.N1 = sy0Var;
-        this.M1 = obj;
-    }
-
-    @Override // org.telegram.ui.ActionBar.a, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.L1) {
-            case 1:
-                qh2 qh2Var = (qh2) this.M1;
-                super.dispatchDraw(canvas);
-                if (getAdditionalSubtitleTextView().getVisibility() == 0) {
-                    canvas.save();
-                    canvas.translate(getSubtitleTextView().getLeft(), getSubtitleTextView().getY() - pm.M(1.0f));
-                    qh2Var.f = (int) (getAdditionalSubtitleTextView().getAlpha() * 255.0f);
-                    qh2Var.draw(canvas);
-                    canvas.restore();
-                    invalidate();
-                    break;
-                }
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
+    public static Object a(Class cls, InvocationHandler invocationHandler) {
+        if (invocationHandler == null) {
+            return null;
         }
+        return cls.cast(Proxy.newProxyInstance(pz0.class.getClassLoader(), new Class[]{cls}, invocationHandler));
     }
 
-    @Override // org.telegram.ui.ActionBar.a, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.L1) {
-            case 0:
-                sz0 sz0Var = (sz0) this.N1;
-                if (!sz0Var.E1 || !sz0Var.F1) {
-                    break;
+    public static void b(ByteBuffer byteBuffer, boolean z) {
+        ArrayList b = d6i.b(byteBuffer.asReadOnlyBuffer());
+        int size = b.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = b.get(i);
+            i++;
+            au7 au7Var = (au7) obj;
+            byte b2 = au7Var.a;
+            ByteBuffer byteBuffer2 = au7Var.b;
+            if (b2 == 5) {
+                try {
+                    d7i.f(b2 == 5);
+                    ByteBuffer asReadOnlyBuffer = byteBuffer2.asReadOnlyBuffer();
+                    if (d6i.a(asReadOnlyBuffer) == 4) {
+                        if (z && asReadOnlyBuffer.remaining() >= 6) {
+                            int position = asReadOnlyBuffer.position();
+                            for (int i2 = 0; i2 < 6; i2++) {
+                                if (asReadOnlyBuffer.get(position + i2) == a[i2]) {
+                                }
+                            }
+                        }
+                        byteBuffer.put(byteBuffer2.position(), (byte) 31);
+                        break;
+                    }
+                } catch (BufferUnderflowException unused) {
                 }
-                break;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        switch (this.L1) {
-            case 0:
-                if (getAlpha() != f) {
-                    super.setAlpha(f);
-                    ((cqa) this.M1).invalidate();
-                    break;
-                }
-                break;
-            default:
-                if (getAlpha() != f) {
-                    super.setAlpha(f);
-                    ((rd5) this.N1).b.invalidate();
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void setTag(Object obj) {
-        switch (this.L1) {
-            case 0:
-                super.setTag(obj);
-                ((sz0) this.N1).R0();
-                break;
-            default:
-                super.setTag(obj);
-                break;
+            }
         }
     }
 }

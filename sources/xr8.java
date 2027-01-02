@@ -1,30 +1,34 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class xr8 {
-    public static final xr8 a;
-    public static final xr8 b;
-    public static final xr8 c;
-    public static final /* synthetic */ xr8[] d;
+import android.graphics.RectF;
+import java.util.function.IntSupplier;
+import org.telegram.ui.ProfileActivity;
 
-    static {
-        xr8 xr8Var = new xr8("DEFAULT", 0);
-        a = xr8Var;
-        xr8 xr8Var2 = new xr8("VERY_LOW", 1);
-        b = xr8Var2;
-        xr8 xr8Var3 = new xr8("HIGHEST", 2);
-        c = xr8Var3;
-        d = new xr8[]{xr8Var, xr8Var2, xr8Var3};
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class xr8 implements IntSupplier {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fq7 b;
+
+    public /* synthetic */ xr8(fq7 fq7Var, byte b) {
+        this.a = b;
+        this.b = fq7Var;
     }
 
-    public static xr8 valueOf(String str) {
-        return (xr8) Enum.valueOf(xr8.class, str);
-    }
-
-    public static xr8[] values() {
-        return (xr8[]) d.clone();
+    @Override // java.util.function.IntSupplier
+    public final int getAsInt() {
+        byte b = this.a;
+        fq7 fq7Var = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.o7;
+                du8 du8Var = ((ProfileActivity) fq7Var).g1;
+                if (du8Var == null || !du8Var.c) {
+                    return 0;
+                }
+                return du8Var.f;
+            default:
+                return im2.f(((vq9) fq7Var).X, -1290001879, 1375731712);
+        }
     }
 }

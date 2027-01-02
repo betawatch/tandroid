@@ -1,16 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class h63 extends bf {
-    @Override // bf
-    public final int f(int i) {
-        if (i == ave.b5) {
-            return -14277082;
-        }
-        if (i == ave.d5 || i == ave.B5 || i == ave.u5) {
-            return -1;
-        }
-        return ave.u0(i, this.S0);
-    }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public interface h63 {
+    int read(byte[] bArr, int i, int i2);
 }

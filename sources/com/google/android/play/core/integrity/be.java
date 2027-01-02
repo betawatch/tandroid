@@ -3,9 +3,9 @@ package com.google.android.play.core.integrity;
 import android.content.Context;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-final class be extends meg {
+final class be extends ieg {
     final /* synthetic */ Context a;
     final /* synthetic */ bn b;
 
@@ -16,11 +16,11 @@ final class be extends meg {
         this.b = bnVar;
     }
 
-    @Override // meg
+    @Override // ieg
     public final void b() {
         TaskCompletionSource taskCompletionSource;
         Context context = this.a;
         taskCompletionSource = this.b.d;
-        taskCompletionSource.trySetResult(Integer.valueOf(ddg.a(context)));
+        taskCompletionSource.trySetResult(Integer.valueOf(zcg.a(context)));
     }
 }

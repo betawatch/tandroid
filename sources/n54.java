@@ -1,33 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public interface n54 {
-    void A(p54 p54Var);
+import android.system.Os;
+import java.io.FileDescriptor;
 
-    void B(boolean z);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class n54 {
+    public static void a(FileDescriptor fileDescriptor) {
+        Os.close(fileDescriptor);
+    }
 
-    void C();
+    public static FileDescriptor b(FileDescriptor fileDescriptor) {
+        return Os.dup(fileDescriptor);
+    }
 
-    void d(boolean z);
-
-    void e(boolean z);
-
-    void f();
-
-    void g();
-
-    boolean i(p54 p54Var);
-
-    void j(boolean z);
-
-    boolean o();
-
-    boolean p();
-
-    void u(float f, float f2, float[] fArr);
-
-    int[] v(p54 p54Var);
-
-    void x();
+    public static long c(FileDescriptor fileDescriptor, long j, int i) {
+        return Os.lseek(fileDescriptor, j, i);
+    }
 }

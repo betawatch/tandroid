@@ -1,83 +1,38 @@
 // default package
 
-import java.util.Iterator;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rr4 implements o7, kf9, te, rma {
-    public final /* synthetic */ FragmentContextView a;
+public final class rr4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sr4 b;
 
-    public /* synthetic */ rr4(FragmentContextView fragmentContextView) {
-        this.a = fragmentContextView;
+    public /* synthetic */ rr4(sr4 sr4Var, byte b) {
+        this.a = b;
+        this.b = sr4Var;
     }
 
-    @Override // rma
-    public final void b(hh6 hh6Var) {
-        float[] fArr = FragmentContextView.Z0;
-        this.a.k(hh6Var);
-    }
-
-    @Override // kf9
-    public final void g(lf9 lf9Var) {
-        float[] fArr = FragmentContextView.Z0;
-        FragmentContextView fragmentContextView = this.a;
-        lf9 lf9Var2 = fragmentContextView.X0;
-        float f = 1.0f - lf9Var2.a.d.c.a;
-        fragmentContextView.d.setAlpha(f);
-        fragmentContextView.d.setScaleX(pm.V1(0.7f, 1.0f, f));
-        fragmentContextView.d.setScaleY(pm.V1(0.7f, 1.0f, f));
-        Iterator it = lf9Var2.iterator();
-        while (it.hasNext()) {
-            ja6 ja6Var = (ja6) it.next();
-            float c = ja6Var.c();
-            Object obj = ja6Var.a;
-            float V1 = pm.V1(0.7f, 1.0f, c);
-            as4 as4Var = (as4) obj;
-            ce5 ce5Var = as4Var.b;
-            ce5 ce5Var2 = as4Var.b;
-            ce5Var.setAlpha(ja6Var.c());
-            ce5Var2.setScaleX(V1);
-            ce5Var2.setScaleY(V1);
-        }
-    }
-
-    @Override // o7
-    public final void l(int i) {
-        float[] fArr = FragmentContextView.Z0;
-        if (i >= 0) {
-            float[] fArr2 = FragmentContextView.Z0;
-            if (i < 6) {
-                MediaController x = MediaController.x();
-                FragmentContextView fragmentContextView = this.a;
-                float y = x.y(fragmentContextView.c0);
-                float f = fArr2[i];
-                MediaController.x().k0(fragmentContextView.c0, f);
-                if (y != f) {
-                    fragmentContextView.l(y, f, false);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        sr4 sr4Var = this.b;
+        switch (b) {
+            case 0:
+                int[] iArr = sr4Var.Q;
+                sr4Var.P = iArr;
+                sr4Var.R = 0.0f;
+                sr4Var.c(iArr, 0);
+                if (sr4Var.isAttachedToWindow()) {
+                    pm.i3(sr4Var.U, 2000L);
+                    break;
                 }
-            }
+                break;
+            default:
+                sr4Var.c0 = 1.0f;
+                sr4Var.invalidate();
+                break;
         }
-    }
-
-    @Override // te
-    public final void q(bf bfVar, int i) {
-        FragmentContextView fragmentContextView = this.a;
-        float[] fArr = FragmentContextView.Z0;
-        e eVar = fragmentContextView.h;
-        if (!(eVar instanceof jl3)) {
-            ih6.f(eVar.getCurrentAccount()).k(fragmentContextView.n.a());
-            return;
-        }
-        for (int i2 = 0; i2 < 4; i2++) {
-            Utilities.d.b(new ah6(ih6.f(i2), (byte) 5));
-        }
-    }
-
-    @Override // kf9
-    public final void a() {
     }
 }

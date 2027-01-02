@@ -1,122 +1,64 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
-import android.widget.FrameLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class tl3 extends FrameLayout {
-    public boolean a;
-    public final /* synthetic */ ul3 b;
+public final /* synthetic */ class tl3 implements zl3, q79 {
+    public final /* synthetic */ uw9 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tl3(ul3 ul3Var, Context context) {
-        super(context);
-        this.b = ul3Var;
+    public /* synthetic */ tl3(uw9 uw9Var) {
+        this.a = uw9Var;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int i4;
-        ul3 ul3Var = this.b;
-        int size = ul3Var.Q.size();
-        int i5 = ul3Var.r;
-        boolean z = i5 == 0 && ul3Var.h == 0 && gg7.w1(ul3Var.J).W.f(2305843009213693953L) != null;
-        View view = (View) getParent();
-        int i6 = view instanceof mn0 ? ((mn0) view).i3 : 0;
-        boolean z2 = ul3Var.N;
-        int paddingTop = view.getPaddingTop();
-        int paddingBottom = view.getPaddingBottom();
-        int i7 = paddingTop - i6;
-        if (i5 == 1 && size == 1 && ((sl3) ul3Var.Q.get(0)).a == 19) {
-            i3 = View.MeasureSpec.getSize(i2);
-            if (i3 == 0) {
-                i3 = view.getMeasuredHeight();
+    @Override // zl3
+    public final void c(xj6 xj6Var, ArrayList arrayList) {
+        uw9 uw9Var = this.a;
+        int i = uw9Var.w0;
+        uw9Var.x0 = arrayList;
+        uw9Var.B0 = xj6Var;
+        for (int i2 = 0; i2 < uw9Var.x0.size(); i2++) {
+            am3 am3Var = (am3) uw9Var.x0.get(i2);
+            TLObject tLObject = am3Var.a;
+            if (tLObject instanceof w8d) {
+                rd7.w1(i).n4((w8d) am3Var.a, true, false);
+            } else if (tLObject instanceof jlb) {
+                rd7.w1(i).f4(true, (jlb) am3Var.a);
+            } else if (tLObject instanceof eub) {
+                rd7.w1(i).k4((eub) am3Var.a, true);
             }
-            if (i3 == 0) {
-                i3 = (pm.q.y - a.getCurrentActionBarHeight()) - pm.m;
-            }
-            if (ul3Var.V.O) {
-                i3 += pm.M(81.0f);
-            }
-        } else {
-            if (size != 0 && (i7 != 0 || z)) {
-                int size2 = View.MeasureSpec.getSize(i2);
-                if (size2 == 0) {
-                    size2 = view.getMeasuredHeight();
-                }
-                if (size2 == 0) {
-                    size2 = (pm.q.y - a.getCurrentActionBarHeight()) - pm.m;
-                }
-                int i8 = size2 - i6;
-                int M = pm.M(oia.l1 ? 76.0f : 70.0f);
-                int i9 = 0;
-                for (int i10 = 0; i10 < size; i10++) {
-                    int i11 = ((sl3) ul3Var.Q.get(i10)).a;
-                    ArrayList arrayList = ul3Var.Q;
-                    if (i11 == 0) {
-                        if (((sl3) arrayList.get(i10)).f && !z2) {
-                            i9 += pm.M(oia.l1 ? 86.0f : 91.0f);
-                        }
-                        i9 += M;
-                    } else {
-                        if (((sl3) arrayList.get(i10)).a != 1) {
-                        }
-                        i9 += M;
-                    }
-                }
-                int i12 = (size - 1) + i9;
-                ArrayList arrayList2 = ul3Var.d;
-                if (arrayList2 != null) {
-                    i12 = dd8.v(52.0f, (ul3Var.d.size() - 1) + (pm.M(58.0f) * arrayList2.size()), i12);
-                }
-                int i13 = z ? M + 1 : 0;
-                if (i12 < i8) {
-                    i3 = ((i8 - i12) + i13) - paddingBottom;
-                    if (i7 != 0) {
-                        i3 -= pm.m;
-                        if (!z2) {
-                            if (!ul3Var.W) {
-                                i3 -= a.getCurrentActionBarHeight();
-                                if (getParent() instanceof fl3) {
-                                    i4 = ((fl3) getParent()).D3;
-                                    i3 -= i4;
-                                }
-                            }
-                        }
-                        i3 -= i7;
-                    }
-                } else {
-                    int i14 = i12 - i8;
-                    if (i14 < i13) {
-                        i3 = (i13 - i14) - paddingBottom;
-                        if (i7 != 0) {
-                            i3 -= pm.m;
-                            if (!z2) {
-                                if (!ul3Var.W) {
-                                    i3 -= a.getCurrentActionBarHeight();
-                                    if (getParent() instanceof fl3) {
-                                        i4 = ((fl3) getParent()).D3;
-                                        i3 -= i4;
-                                    }
-                                }
-                            }
-                            i3 -= i7;
-                        }
-                    }
-                }
-            }
-            i3 = 0;
         }
-        int i15 = i3 >= 0 ? i3 : 0;
-        if (ul3Var.W) {
-            i15 += pm.M(1000.0f);
+        uw9Var.G(null);
+        uw9Var.f();
+    }
+
+    @Override // q79
+    public final boolean f(int i, View view) {
+        w8d b2;
+        ki3 ki3Var = this.a.Y;
+        if (ki3Var != null) {
+            Long l = (Long) view.getTag();
+            long longValue = l.longValue();
+            dk3 dk3Var = ki3Var.a;
+            if (dk3Var.getParentActivity() != null && (b2 = dk3Var.getMessagesController().b2(l)) != null) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(dk3Var.getParentActivity());
+                String M0 = md6.M0(2131752158, null);
+                bf bfVar = alertDialog$Builder.a;
+                bfVar.V = M0;
+                bfVar.X = pm.X2(md6.a0("ChatHintsDeleteAlert", null, 2131752159, wu2.m(0, b2.first_name, b2.last_name)));
+                alertDialog$Builder.j(md6.M0(2131744238, null), new tz1((Object) ki3Var, longValue, (byte) 2));
+                alertDialog$Builder.g(md6.M0(2131752532, null), null);
+                dk3Var.showDialog(bfVar);
+                TextView textView = (TextView) bfVar.d(-1);
+                if (textView != null) {
+                    fwe.X(textView, eve.k7, dk3Var.getResourceProvider());
+                }
+            }
         }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i15, TLObject.FLAG_30));
+        return true;
     }
 }

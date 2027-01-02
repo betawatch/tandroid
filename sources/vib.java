@@ -1,52 +1,29 @@
 // default package
 
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.view.MenuItem;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public interface vib extends MenuItem {
-    vib a(u57 u57Var);
+public final class vib extends sib {
+    public long new_value;
+    public long prev_value;
 
-    u57 b();
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channelAdminLogEventActionChangeBackgroundEmoji";
+    }
 
-    @Override // android.view.MenuItem
-    int getAlphabeticModifiers();
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_value = inputSerializedData.readInt64(z);
+        this.new_value = inputSerializedData.readInt64(z);
+    }
 
-    @Override // android.view.MenuItem
-    CharSequence getContentDescription();
-
-    @Override // android.view.MenuItem
-    ColorStateList getIconTintList();
-
-    @Override // android.view.MenuItem
-    PorterDuff.Mode getIconTintMode();
-
-    @Override // android.view.MenuItem
-    int getNumericModifiers();
-
-    @Override // android.view.MenuItem
-    CharSequence getTooltipText();
-
-    @Override // android.view.MenuItem
-    MenuItem setAlphabeticShortcut(char c, int i);
-
-    @Override // android.view.MenuItem
-    vib setContentDescription(CharSequence charSequence);
-
-    @Override // android.view.MenuItem
-    MenuItem setIconTintList(ColorStateList colorStateList);
-
-    @Override // android.view.MenuItem
-    MenuItem setIconTintMode(PorterDuff.Mode mode);
-
-    @Override // android.view.MenuItem
-    MenuItem setNumericShortcut(char c, int i);
-
-    @Override // android.view.MenuItem
-    MenuItem setShortcut(char c, char c2, int i, int i2);
-
-    @Override // android.view.MenuItem
-    vib setTooltipText(CharSequence charSequence);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1147126836);
+        outputSerializedData.writeInt64(this.prev_value);
+        outputSerializedData.writeInt64(this.new_value);
+    }
 }

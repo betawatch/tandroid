@@ -1,76 +1,113 @@
 // default package
 
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.content.Context;
+import android.graphics.PointF;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class ee8 extends View {
-    public boolean H;
-    public long I;
-    public float J;
-    public float K;
-    public float L;
-    public sr7 M;
-    public TextPaint a;
-    public TextPaint b;
-    public StaticLayout c;
-    public float d;
-    public float e;
-    public StaticLayout f;
-    public float h;
-    public float n;
-    public boolean r;
-    public un s;
-    public boolean w;
-    public ge8 x;
-    public xcb y;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class ee8 extends v89 {
+    public final float k;
+    public final LinearInterpolator i = new LinearInterpolator();
+    public final DecelerateInterpolator j = new DecelerateInterpolator(1.5f);
+    public int l = 0;
+    public int m = 0;
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float e = this.s.e(this.r);
-        if (e <= 0.0f || this.c == null || this.f == null) {
+    public ee8(Context context) {
+        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
+    }
+
+    @Override // v89
+    public final PointF a(int i) {
+        k89 k89Var = this.c;
+        if (k89Var instanceof h66) {
+            return ((h66) k89Var).D0(i);
+        }
+        return null;
+    }
+
+    @Override // v89
+    public final void d(int i, int i2, u89 u89Var) {
+        if (this.b.y.r() == 0) {
+            h();
             return;
         }
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (e * 255.0f), 31);
-        canvas.save();
-        canvas.translate(((getWidth() - this.d) / 2.0f) - this.e, getHeight() * 0.22f);
-        this.c.draw(canvas);
-        canvas.restore();
-        canvas.save();
-        canvas.translate(((getWidth() - this.h) / 2.0f) - this.n, (getHeight() * 0.22f) + pm.M(60.0f));
-        this.f.draw(canvas);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        TextPaint textPaint = this.a;
-        textPaint.setColor(-1);
-        textPaint.setShadowLayer(pm.M(8.0f), 0.0f, 0.0f, 805306368);
-        textPaint.setTextSize(pm.M(34.0f));
-        TextPaint textPaint2 = this.b;
-        textPaint2.setColor(-1);
-        textPaint2.setShadowLayer(pm.M(12.0f), 0.0f, 0.0f, 805306368);
-        textPaint2.setTextSize(pm.M(58.0f));
-        if (this.c == null) {
-            StaticLayout staticLayout = new StaticLayout(rf6.M0(2131751049, null), textPaint, getMeasuredWidth(), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            this.c = staticLayout;
-            this.d = staticLayout.getLineCount() > 0 ? this.c.getLineWidth(0) : 0.0f;
-            this.e = this.c.getLineCount() > 0 ? this.c.getLineLeft(0) : 0.0f;
+        int i3 = this.l;
+        int i4 = i3 - i;
+        if (i3 * i4 <= 0) {
+            i4 = 0;
+        }
+        this.l = i4;
+        int i5 = this.m;
+        int i6 = i5 - i2;
+        int i7 = i5 * i6 > 0 ? i6 : 0;
+        this.m = i7;
+        if (i4 == 0 && i7 == 0) {
+            PointF a = a(this.a);
+            if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
+                u89Var.d = this.a;
+                h();
+            } else {
+                v89.b(a);
+                this.l = (int) (a.x * 10000.0f);
+                this.m = (int) (a.y * 10000.0f);
+                u89Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
+            }
         }
     }
 
-    public void setAllowTouch(boolean z) {
-        this.w = z;
+    @Override // v89
+    public final void f() {
+        this.m = 0;
+        this.l = 0;
     }
 
-    public void setFilterView(ge8 ge8Var) {
-        this.x = ge8Var;
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0038, code lost:
+    
+        if (r4 >= 0) goto L13;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x005d  */
+    /* JADX WARN: Removed duplicated region for block: B:17:? A[RETURN, SYNTHETIC] */
+    @Override // v89
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(View view, u89 u89Var) {
+        int i;
+        int ceil;
+        k89 k89Var = this.c;
+        if (k89Var != null && k89Var.d()) {
+            l89 l89Var = (l89) view.getLayoutParams();
+            int w = k89.w(view) - ((ViewGroup.MarginLayoutParams) l89Var).leftMargin;
+            int x = k89.x(view) + ((ViewGroup.MarginLayoutParams) l89Var).rightMargin;
+            int C = k89Var.C();
+            int D = k89Var.m - k89Var.D();
+            if (w <= C || x >= D) {
+                int i2 = x - w;
+                int i3 = (D - C) - i2;
+                int i4 = i2 + i3;
+                i = i3 - w;
+                if (i <= 0) {
+                    i = i4 - x;
+                }
+                ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
+                if (Math.max(jq7.J2, ceil) <= 0) {
+                    u89Var.b(-i, 0, Math.max(400, ceil), this.j);
+                    return;
+                }
+                return;
+            }
+        }
+        i = 0;
+        ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
+        if (Math.max(jq7.J2, ceil) <= 0) {
+        }
+    }
+
+    @Override // v89
+    public final void e() {
     }
 }

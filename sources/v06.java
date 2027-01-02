@@ -1,20 +1,32 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class v06 {
-    public static final /* synthetic */ v06[] a = {new v06("PUBLIC", 0), new v06("PROTECTED", 1), new v06("INTERNAL", 2), new v06("PRIVATE", 3)};
+import org.telegram.ui.LanguageSelectActivity;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    v06 EF5;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class v06 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LanguageSelectActivity b;
 
-    public static v06 valueOf(String str) {
-        return (v06) Enum.valueOf(v06.class, str);
+    public /* synthetic */ v06(LanguageSelectActivity languageSelectActivity, byte b) {
+        this.a = b;
+        this.b = languageSelectActivity;
     }
 
-    public static v06[] values() {
-        return (v06[]) a.clone();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        LanguageSelectActivity languageSelectActivity = this.b;
+        switch (b) {
+            case 0:
+                languageSelectActivity.m0();
+                break;
+            case 1:
+                languageSelectActivity.a.f();
+                break;
+            default:
+                languageSelectActivity.i0();
+                break;
+        }
     }
 }

@@ -2,113 +2,113 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class h4 implements w94 {
+public final class h4 implements e84 {
     public final i4 a = new i4("audio/ac3");
-    public final h48 b = new h48(2786);
+    public final r18 b = new r18(2786);
     public boolean c;
 
-    @Override // w94
-    public final int b(x94 x94Var, d31 d31Var) {
-        h48 h48Var = this.b;
-        int read = ((ec3) x94Var).read(h48Var.a, 0, 2786);
+    @Override // e84
+    public final int b(f84 f84Var, y21 y21Var) {
+        r18 r18Var = this.b;
+        int read = ((ab3) f84Var).read(r18Var.a, 0, 2786);
         if (read == -1) {
             return -1;
         }
-        h48Var.N(0);
-        h48Var.M(read);
+        r18Var.N(0);
+        r18Var.M(read);
         boolean z = this.c;
         i4 i4Var = this.a;
         if (!z) {
             i4Var.o = 0L;
             this.c = true;
         }
-        i4Var.c(h48Var);
+        i4Var.a(r18Var);
         return 0;
     }
 
-    @Override // w94
-    public final boolean c(x94 x94Var) {
-        ec3 ec3Var;
+    @Override // e84
+    public final boolean c(f84 f84Var) {
+        ab3 ab3Var;
         int a;
-        h48 h48Var = new h48(10);
+        r18 r18Var = new r18(10);
         int i = 0;
         while (true) {
-            ec3Var = (ec3) x94Var;
-            ec3Var.f(h48Var.a, 0, 10, false);
-            h48Var.N(0);
-            if (h48Var.D() != 4801587) {
+            ab3Var = (ab3) f84Var;
+            ab3Var.j(r18Var.a, 0, 10, false);
+            r18Var.N(0);
+            if (r18Var.D() != 4801587) {
                 break;
             }
-            h48Var.O(3);
-            int z = h48Var.z();
+            r18Var.O(3);
+            int z = r18Var.z();
             i += z + 10;
-            ec3Var.a(z, false);
+            ab3Var.a(z, false);
         }
-        ec3Var.f = 0;
-        ec3Var.a(i, false);
+        ab3Var.f = 0;
+        ab3Var.a(i, false);
         int i2 = 0;
         int i3 = i;
         while (true) {
-            ec3Var.f(h48Var.a, 0, 6, false);
-            h48Var.N(0);
-            if (h48Var.H() != 2935) {
-                ec3Var.f = 0;
+            ab3Var.j(r18Var.a, 0, 6, false);
+            r18Var.N(0);
+            if (r18Var.H() != 2935) {
+                ab3Var.f = 0;
                 i3++;
                 if (i3 - i >= 8192) {
                     break;
                 }
-                ec3Var.a(i3, false);
+                ab3Var.a(i3, false);
                 i2 = 0;
             } else {
                 i2++;
                 if (i2 >= 4) {
                     return true;
                 }
-                byte[] bArr = h48Var.a;
+                byte[] bArr = r18Var.a;
                 if (bArr.length < 6) {
                     a = -1;
                 } else if (((bArr[5] & 248) >> 3) > 10) {
                     a = ((((bArr[2] & 7) << 8) | (bArr[3] & 255)) + 1) << 1;
                 } else {
                     byte b = bArr[4];
-                    a = pf3.a((b & 192) >> 6, b & 63);
+                    a = le3.a((b & 192) >> 6, b & 63);
                 }
                 if (a == -1) {
                     break;
                 }
-                ec3Var.a(a - 6, false);
+                ab3Var.a(a - 6, false);
             }
         }
         return false;
     }
 
-    @Override // w94
+    @Override // e84
     public final void d(long j, long j2) {
         this.c = false;
-        this.a.d();
+        this.a.b();
     }
 
-    @Override // w94
+    @Override // e84
     public final List e() {
-        mp4 mp4Var = vr5.b;
-        return wd9.e;
+        sn4 sn4Var = xp5.b;
+        return da9.e;
     }
 
-    @Override // w94
-    public final void f(y94 y94Var) {
-        this.a.h(y94Var, new mdf(0, 1));
-        y94Var.O0();
-        y94Var.S1(new ke0(-9223372036854775807L));
+    @Override // e84
+    public final void f(g84 g84Var) {
+        this.a.f(g84Var, new ldf(0, 1));
+        g84Var.J0();
+        g84Var.I1(new je0(-9223372036854775807L));
     }
 
-    @Override // w94
-    public final w94 a() {
+    @Override // e84
+    public final e84 a() {
         return this;
     }
 
-    @Override // w94
+    @Override // e84
     public final void release() {
     }
 }

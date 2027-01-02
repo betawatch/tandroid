@@ -1,29 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class yq8 extends lr8 {
-    public final /* synthetic */ st R;
+public enum yq8 {
+    d(R.drawable.filled_profile_message_24, R.drawable.outline_profile_message_24, "MESSAGE"),
+    e(R.drawable.filled_profile_mute_24, R.drawable.outline_profile_mute_24, "NOTIFICATION_MUTE"),
+    f(R.drawable.filled_profile_unmute_24, R.drawable.outline_profile_unmute_24, "NOTIFICATION_UNMUTE"),
+    h(R.drawable.filled_profile_message_24, R.drawable.outline_profile_message_24, "DISCUSS"),
+    n(R.drawable.gift, R.drawable.input_gift_s, "GIFT"),
+    r(R.drawable.action_share, R.drawable.msg_share, "SHARE"),
+    s(R.drawable.filled_profile_call_24, R.drawable.outline_profile_call_24, "CALL"),
+    w(R.drawable.filled_profile_video_24, R.drawable.outline_profile_video_24, "VIDEO"),
+    x(R.drawable.filled_profile_member_24, R.drawable.outline_profile_member_24, "JOIN"),
+    y(R.drawable.report, R.drawable.msg_report, "REPORT"),
+    H(R.drawable.leave, R.drawable.leave, "LEAVE"),
+    I(R.drawable.live_stream, R.drawable.live_stream, "VOICE_CHAT"),
+    J(R.drawable.live_stream, R.drawable.live_stream, "STREAM"),
+    K(R.drawable.filled_profile_story, R.drawable.outline_profile_story, "STORY"),
+    L(R.drawable.filled_profile_stop_24, R.drawable.outline_profile_stop_24, "STOP"),
+    M(R.drawable.filled_profile_photo, R.drawable.outline_profile_photo, "SET_PHOTO"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF16(R.drawable.filled_profile_edit_24, R.drawable.outline_profile_edit_24, "EDIT_USERNAME"),
+    N(R.drawable.filled_profile_edit_24, R.drawable.outline_profile_edit_24, "EDIT_INFO"),
+    O(R.drawable.filled_profile_settings, R.drawable.outline_profile_settings, "SETTINGS");
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yq8(st stVar, Context context) {
-        super(context);
-        this.R = stVar;
-    }
+    public final int a;
+    public final int b;
+    public final int c;
 
-    @Override // lr8, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        zq8 zq8Var = (zq8) this.R.e;
-        if (this.r.getVisibility() == 0) {
-            RectF rectF = pm.P;
-            rectF.set(r1.getLeft(), r1.getTop(), r1.getRight(), r1.getBottom());
-            zq8Var.n.r0.d(0, 0.0f, 0, getMeasuredWidth(), -this.n.h, zq8Var.n.S);
-            canvas.drawRoundRect(rectF, pm.M(6.0f), pm.M(6.0f), zq8Var.n.r0.f);
-        }
-        super.dispatchDraw(canvas);
+    yq8(int i, int i2, String str) {
+        this.a = r2;
+        this.b = i;
+        this.c = i2;
     }
 }

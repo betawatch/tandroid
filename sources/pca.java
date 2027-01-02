@@ -1,113 +1,85 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import j$.util.Objects;
-import java.lang.ref.WeakReference;
+import android.content.Context;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class pca implements ServiceConnection {
-    public final /* synthetic */ byte a;
-    public Object b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class pca extends a89 {
+    public final /* synthetic */ byte i3;
+    public final /* synthetic */ lda j3;
 
-    public /* synthetic */ pca(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ pca(lda ldaVar, Context context, ave aveVar, byte b) {
+        super(context, aveVar);
+        this.i3 = b;
+        this.j3 = ldaVar;
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        uh2 uh2Var;
-        boolean z = false;
-        km5 km5Var = null;
-        rng rngVar = null;
-        switch (this.a) {
+    @Override // a89
+    public final boolean L0(float f) {
+        byte b = this.i3;
+        float f2 = 58.0f;
+        lda ldaVar = this.j3;
+        switch (b) {
             case 0:
-                int i = jm5.a;
-                if (iBinder != null) {
-                    IInterface queryLocalInterface = iBinder.queryLocalInterface("android.support.customtabs.ICustomTabsService");
-                    if (queryLocalInterface == null || !(queryLocalInterface instanceof km5)) {
-                        im5 im5Var = new im5();
-                        im5Var.a = iBinder;
-                        km5Var = im5Var;
-                    } else {
-                        km5Var = (km5) queryLocalInterface;
-                    }
+                if (ldaVar.b2 && ldaVar.i2[1] != null) {
+                    f2 = 111.0f;
                 }
-                uh2 uh2Var2 = new uh2(km5Var, componentName, z, (byte) 23);
-                if (((s11) ((WeakReference) this.b).get()) != null) {
-                    j4h.b = uh2Var2;
-                    if (gg7.w1(zhf.w0).W2() && (uh2Var = j4h.b) != null) {
-                        try {
-                            ((im5) ((km5) uh2Var.b)).b();
-                            break;
-                        } catch (RemoteException unused) {
-                            return;
-                        } catch (Exception e) {
-                            qe4.g(e, true);
-                            return;
-                        }
-                    }
-                }
-                break;
-            case 1:
-                bdg bdgVar = (bdg) this.b;
-                bdgVar.b.b("ServiceConnectionImpl.onServiceConnected(%s)", componentName);
-                bdgVar.a().post(new zcg(this, iBinder));
-                break;
-            default:
-                mug.g("BillingClientTesting", "Billing Override Service connected.");
-                awg awgVar = (awg) this.b;
-                int i2 = dng.b;
-                if (iBinder != null) {
-                    IInterface queryLocalInterface2 = iBinder.queryLocalInterface("com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideService");
-                    rngVar = queryLocalInterface2 instanceof rng ? (rng) queryLocalInterface2 : new vmg(iBinder, "com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideService", (byte) 10);
-                }
-                awgVar.E = rngVar;
-                awgVar.D = (byte) 2;
-                int i3 = nwg.a;
-                ovh c = nwg.c(26, mxh.b);
-                Objects.requireNonNull(c, "ApiSuccess should not be null");
-                rpg rpgVar = awgVar.h;
-                rpgVar.getClass();
-                try {
-                    rpgVar.j(c, (uyh) rpgVar.b);
-                    break;
-                } catch (Throwable th) {
-                    mug.i("BillingLogger", "Unable to log.", th);
-                }
-        }
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        byte b = 0;
-        switch (this.a) {
-            case 0:
-                if (((s11) ((WeakReference) this.b).get()) != null) {
-                    j4h.b = null;
+                if (f >= pm.M(f2) + ldaVar.A2.b) {
                     break;
                 }
                 break;
-            case 1:
-                bdg bdgVar = (bdg) this.b;
-                bdgVar.b.b("ServiceConnectionImpl.onServiceDisconnected(%s)", componentName);
-                bdgVar.a().post(new adg(this, b));
-                break;
             default:
-                mug.h("BillingClientTesting", "Billing Override Service disconnected.");
-                awg awgVar = (awg) this.b;
-                awgVar.E = null;
-                awgVar.D = (byte) 0;
+                if (ldaVar.b2 && ldaVar.i2[1] != null) {
+                    f2 = 111.0f;
+                }
+                if (f >= pm.M(f2) + ldaVar.A2.b) {
+                    break;
+                }
                 break;
         }
+        return true;
     }
 
-    public /* synthetic */ pca() {
-        this.a = (byte) 0;
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void draw(Canvas canvas) {
+        byte b = this.i3;
+        float f = 58.0f;
+        lda ldaVar = this.j3;
+        switch (b) {
+            case 0:
+                a89 a89Var = ldaVar.y1;
+                if (a89Var.getVisibility() != 8) {
+                    canvas.save();
+                    int i = ldaVar.j2;
+                    if (ldaVar.b2 && ldaVar.i2[1] != null) {
+                        f = 111.0f;
+                    }
+                    canvas.clipRect(0, pm.M(f) + i, getWidth(), getHeight());
+                }
+                super.draw(canvas);
+                if (a89Var.getVisibility() != 8) {
+                    canvas.restore();
+                    break;
+                }
+                break;
+            default:
+                a89 a89Var2 = ldaVar.y1;
+                if (a89Var2.getVisibility() != 8) {
+                    canvas.save();
+                    int i2 = ldaVar.j2;
+                    if (ldaVar.b2 && ldaVar.i2[1] != null) {
+                        f = 111.0f;
+                    }
+                    canvas.clipRect(0, pm.M(f) + i2, getWidth(), getHeight());
+                }
+                super.draw(canvas);
+                if (a89Var2.getVisibility() != 8) {
+                    canvas.restore();
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,56 +1,44 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.List;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class z95 extends mq {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ vb5 d;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class z95 {
-    public final long a;
-    public final List b;
-    public final long c;
-
-    public z95(JSONObject jSONObject) {
-        long optLong = jSONObject.optLong("valid_until", 0L);
-        this.a = optLong;
-        JSONArray jSONArray = jSONObject.getJSONArray("messages");
-        if (jSONArray.length() == 0 || jSONArray.length() > 255 || optLong < 0) {
-            throw new JSONException("Invalid transaction");
-        }
-        ArrayList arrayList = new ArrayList();
-        long j = 0;
-        int i = 0;
-        while (i < jSONArray.length()) {
-            y95 y95Var = new y95(jSONArray.getJSONObject(i));
-            long j2 = y95Var.e;
-            long j3 = j + j2;
-            if (!((j2 ^ j) < 0) && !((j ^ j3) >= 0)) {
-                throw new ArithmeticException();
-            }
-            arrayList.add(y95Var);
-            i++;
-            j = j3;
-        }
-        this.c = j;
-        this.b = DesugarCollections.unmodifiableList(arrayList);
+    public /* synthetic */ z95(vb5 vb5Var, byte b) {
+        this.c = b;
+        this.d = vb5Var;
     }
 
-    public final String[] a() {
-        List list = this.b;
-        String[] strArr = new String[list.size() * 5];
-        for (int i = 0; i < list.size(); i++) {
-            y95 y95Var = (y95) list.get(i);
-            int i2 = i * 5;
-            strArr[i2] = y95Var.a;
-            strArr[i2 + 1] = Long.toString(y95Var.e);
-            strArr[i2 + 2] = y95Var.b;
-            strArr[i2 + 3] = y95Var.c;
-            strArr[i2 + 4] = y95Var.f ? "1" : "0";
+    @Override // mq
+    public final int i(int i) {
+        qb5 qb5Var;
+        int i2;
+        int i3;
+        byte b = this.c;
+        vb5 vb5Var = this.d;
+        switch (b) {
+            case 0:
+                int i4 = vb5.t5 ? 6 : 2;
+                if (vb5.u5 || i < (i2 = (qb5Var = vb5Var.H1).K) || i >= (i3 = qb5Var.L)) {
+                    return i4;
+                }
+                int i5 = i3 - i2;
+                int i6 = (i != i3 - 1 || (!vb5.t5 && i5 % 2 == 0)) ? 1 : 2;
+                if (!vb5.t5) {
+                    return i6;
+                }
+                if (i5 == 1) {
+                    return 6;
+                }
+                return i5 == 2 ? 3 : 2;
+            default:
+                int size = vb5Var.f4.e.size();
+                if (size <= 1 || size == 2) {
+                    return 6;
+                }
+                return (size != 3 || i == 0 || i == 1) ? 3 : 6;
         }
-        return strArr;
     }
 }

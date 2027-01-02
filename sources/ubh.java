@@ -1,13 +1,31 @@
 // default package
 
-import java.util.logging.Logger;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class ubh {
-    public static final /* synthetic */ int a = 0;
+public final class ubh implements IInterface {
+    public final IBinder a;
 
-    static {
-        Logger.getLogger(ubh.class.getName());
+    public ubh(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    public final void a(Parcel parcel, int i) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            this.a.transact(i, parcel, obtain, 0);
+            obtain.readException();
+        } finally {
+            parcel.recycle();
+            obtain.recycle();
+        }
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

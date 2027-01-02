@@ -1,37 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class cv5 {
-    public final int a;
-    public final int b;
-
-    public cv5(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class cv5 extends ri0 {
+    static {
+        cg6.a(cv5.class);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && cv5.class == obj.getClass()) {
-            cv5 cv5Var = (cv5) obj;
-            if (this.a == cv5Var.a && this.b == cv5Var.b) {
-                return true;
+    public static byte[] e(String str) {
+        byte[] bArr = new byte[4];
+        if (str != null) {
+            for (int i = 0; i < Math.min(4, str.length()); i++) {
+                bArr[i] = (byte) str.charAt(i);
             }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("IntSize(");
-        sb.append(this.a);
-        sb.append(", ");
-        return loa.l(sb, this.b, ")");
+        return bArr;
     }
 }

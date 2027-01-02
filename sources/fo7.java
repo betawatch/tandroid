@@ -1,31 +1,33 @@
 // default package
 
-import java.io.FilterOutputStream;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class fo7 {
+    public final long a;
+    public final zvc b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final String h;
+    public String i;
+    public boolean j;
+    public boolean k;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class fo7 extends FilterOutputStream {
-    public final void a() {
-        ((FilterOutputStream) this).out.write("0\r\n\r\n".getBytes());
-    }
-
-    @Override // java.io.FilterOutputStream, java.io.OutputStream
-    public final void write(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return;
-        }
-        ((FilterOutputStream) this).out.write(String.format("%x\r\n", Integer.valueOf(i2)).getBytes());
-        ((FilterOutputStream) this).out.write(bArr, i, i2);
-        ((FilterOutputStream) this).out.write("\r\n".getBytes());
-    }
-
-    @Override // java.io.FilterOutputStream, java.io.OutputStream
-    public final void write(byte[] bArr) {
-        write(bArr, 0, bArr.length);
-    }
-
-    @Override // java.io.FilterOutputStream, java.io.OutputStream
-    public final void write(int i) {
-        write(new byte[]{(byte) i}, 0, 1);
+    public fo7(zvc zvcVar) {
+        long j = epg.b;
+        epg.b = 1 + j;
+        this.a = j;
+        this.b = zvcVar;
+        String str = zvcVar.title;
+        this.c = str == null ? "" : str;
+        String str2 = zvcVar.message;
+        this.d = str2 == null ? "" : str2;
+        String str3 = zvcVar.button_text;
+        this.e = str3 != null ? str3 : "";
+        this.f = zvcVar.url;
+        this.g = zvcVar.sponsor_info;
+        this.h = zvcVar.additional_info;
     }
 }

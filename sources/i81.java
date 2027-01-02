@@ -1,55 +1,32 @@
 // default package
 
-import android.util.Pair;
-import java.util.HashMap;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class i81 implements vjf {
-    public final /* synthetic */ j81 a;
-    public final /* synthetic */ Pair b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Object e;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class i81 implements o79 {
+    public final /* synthetic */ a89 a;
+    public final /* synthetic */ j81 b;
 
-    public /* synthetic */ i81(j81 j81Var, Pair pair, Object obj, int i, Object obj2) {
-        this.a = j81Var;
-        this.b = pair;
-        this.c = obj;
-        this.d = i;
-        this.e = obj2;
+    public i81(j81 j81Var, a89 a89Var) {
+        this.b = j81Var;
+        this.a = a89Var;
     }
 
-    @Override // vjf
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
-        Boolean bool = (Boolean) obj;
-        Long l = (Long) obj3;
-        j81 j81Var = this.a;
-        j81Var.getClass();
-        boolean booleanValue = ((Boolean) obj4).booleanValue();
-        Pair pair = this.b;
-        if (booleanValue) {
-            if (j81Var.d == null) {
-                j81Var.d = new HashMap();
-            }
-            long currentTimeMillis = System.currentTimeMillis();
-            j81Var.d.put(pair, Long.valueOf(currentTimeMillis));
-            if (j81Var instanceof ff7) {
-                j81Var.h(pair.hashCode(), currentTimeMillis);
-            }
-        }
-        boolean z = true;
-        if (bool.booleanValue()) {
-            Object obj5 = this.c;
-            j81Var.a(pair, obj5);
-            pm.h3(new gi((Object) j81Var, (Object) pair, obj5, z, (byte) 2));
+    @Override // o79
+    public final void f(int i, View view) {
+        y81 y81Var = this.b.f;
+        a89 a89Var = this.a;
+        k81 k81Var = (k81) a89Var.getAdapter();
+        r81 r81Var = (r81) k81Var.e.get(i);
+        if (view instanceof bha) {
+            int i2 = y81.K;
+            y81Var.c(r81Var, (t81) k81Var, a89Var);
         } else {
-            if (obj2 != null) {
-                l.getClass();
-                j81Var.g(this.d, this.e, obj2);
-                j81Var.a(pair, obj2);
+            n81 n81Var = y81Var.J;
+            if (n81Var != null) {
+                n81Var.r(r81Var.c, r81Var.d, false);
             }
-            pm.h3(new gi((Object) j81Var, (Object) pair, obj2, z, (byte) 2));
         }
     }
 }

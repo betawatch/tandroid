@@ -1,84 +1,42 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class ml9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ om9 b;
-    public final /* synthetic */ hm0 c;
-    public final /* synthetic */ int d;
+public final class ml9 extends ViewGroup {
+    public final int a;
+    public final /* synthetic */ nl9 b;
 
-    public /* synthetic */ ml9(om9 om9Var, hm0 hm0Var, int i, byte b) {
-        this.a = b;
-        this.b = om9Var;
-        this.c = hm0Var;
-        this.d = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ml9(nl9 nl9Var, Context context) {
+        super(context);
+        this.b = nl9Var;
+        this.a = pm.M(16.0f);
+        setClipChildren(false);
+        setClipToPadding(false);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        View L1;
-        byte b = this.a;
-        int i = this.d;
-        hm0 hm0Var = this.c;
-        om9 om9Var = this.b;
-        switch (b) {
-            case 0:
-                L1 = hm0Var != null ? om9Var.L1(hm0Var) : null;
-                if (L1 instanceof cq9) {
-                    cq9 cq9Var = (cq9) L1;
-                    cq9Var.A();
-                    cq9Var.getEditText().setSelection(Math.min(i, cq9Var.getEditText().length()));
-                    break;
-                }
-                break;
-            case 1:
-                L1 = hm0Var != null ? om9Var.L1(hm0Var) : null;
-                if (L1 instanceof cq9) {
-                    cq9 cq9Var2 = (cq9) L1;
-                    cq9Var2.A();
-                    cq9Var2.getEditText().setSelection(Math.min(i, cq9Var2.getEditText().length()));
-                    break;
-                }
-                break;
-            case 2:
-                View L12 = om9Var.L1(hm0Var);
-                if (L12 instanceof cq9) {
-                    cq9 cq9Var3 = (cq9) L12;
-                    cq9Var3.A();
-                    cq9Var3.getEditText().setSelection(Math.max(0, Math.min(i, cq9Var3.getEditText().length())));
-                    break;
-                }
-                break;
-            case 3:
-                View L13 = om9Var.L1(hm0Var);
-                if (L13 instanceof cq9) {
-                    cq9 cq9Var4 = (cq9) L13;
-                    cq9Var4.A();
-                    cq9Var4.getEditText().setSelection(Math.max(0, Math.min(i, cq9Var4.getEditText().length())));
-                    break;
-                }
-                break;
-            case 4:
-                View L14 = om9Var.L1(hm0Var);
-                if (L14 instanceof cq9) {
-                    cq9 cq9Var5 = (cq9) L14;
-                    cq9Var5.A();
-                    cq9Var5.getEditText().setSelection(Math.max(0, Math.min(i, cq9Var5.getEditText().length())));
-                    break;
-                }
-                break;
-            default:
-                View L15 = om9Var.L1(hm0Var);
-                if (L15 instanceof cq9) {
-                    cq9 cq9Var6 = (cq9) L15;
-                    cq9Var6.A();
-                    cq9Var6.getEditText().setSelection(Math.max(0, Math.min(i, cq9Var6.getEditText().length())));
-                    break;
-                }
-                break;
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        pl9 pl9Var = this.b.w;
+        int measuredWidth = pl9Var.getMeasuredWidth();
+        int measuredHeight = pl9Var.getMeasuredHeight();
+        int i5 = this.a;
+        pl9Var.layout(-i5, 0, measuredWidth - i5, measuredHeight);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int i3 = this.a;
+        int max = Math.max(0, size + i3);
+        pl9 pl9Var = this.b.w;
+        pl9Var.measure(View.MeasureSpec.makeMeasureSpec(max, TLObject.FLAG_31), i2);
+        int measuredWidth = pl9Var.getMeasuredWidth();
+        setMeasuredDimension(Math.max(0, measuredWidth - i3), pl9Var.getMeasuredHeight());
     }
 }

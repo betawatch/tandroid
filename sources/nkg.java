@@ -1,20 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class nkg {
-    public final Object a;
-    public final Object b;
-    public final Object c;
+public final class nkg implements vlg {
+    public final byte a;
 
-    public nkg(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
+    /* JADX WARN: Multi-variable type inference failed */
+    public nkg(int i) {
+        this.a = i;
     }
 
-    public final IllegalArgumentException a() {
-        Object obj = this.a;
-        return new IllegalArgumentException(zo6.q(String.valueOf(obj), "=", String.valueOf(this.c), loa.o("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
+    @Override // java.lang.annotation.Annotation
+    public final Class annotationType() {
+        return vlg.class;
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof vlg)) {
+            return false;
+        }
+        vlg vlgVar = (vlg) obj;
+        return this.a == vlgVar.zza() && olg.a.equals(vlgVar.zzb());
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (olg.a.hashCode() ^ 2041407134);
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + olg.a + ')';
+    }
+
+    @Override // vlg
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override // vlg
+    public final olg zzb() {
+        return olg.a;
     }
 }

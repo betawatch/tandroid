@@ -1,41 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import org.telegram.messenger.beta.R;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class f23 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l13 b;
+    public final /* synthetic */ hw4 c;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class f23 extends zef {
-    public static final /* synthetic */ int b = 0;
-
-    static {
-        zef.h(new f23());
+    public /* synthetic */ f23(l13 l13Var, hw4 hw4Var, byte b) {
+        this.a = b;
+        this.b = l13Var;
+        this.c = hw4Var;
     }
 
-    @Override // zef
-    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
-        bse bseVar = (bse) view;
-        bseVar.c(affVar.m, affVar.o, !affVar.j);
-        ysa ysaVar = bseVar.a;
-        if (affVar.m instanceof SpannableStringBuilder) {
-            ysaVar.setTextSize(1, 13.0f);
-            ysaVar.setTranslationY(pm.M(2.0f));
-            ysaVar.setTypeface(pm.r1("fonts/rmono.ttf"));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.c;
+        l13 l13Var = this.b;
+        switch (b) {
+            case 0:
+                l13Var.B(obj);
+                break;
+            case 1:
+                if (obj == null) {
+                    obj = new gw4("No provider data returned", (byte) 2);
+                }
+                l13Var.B(obj);
+                break;
+            default:
+                l13Var.B(obj);
+                break;
         }
-    }
-
-    @Override // zef
-    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
-        bse bseVar = new bse(wueVar, context, true);
-        bwe.h(ave.X5, wueVar, bseVar);
-        Drawable mutate = context.getDrawable(R.drawable.msg_copy).mutate();
-        bwe.x(bseVar, mutate, ave.F6, wueVar, PorterDuff.Mode.MULTIPLY);
-        bseVar.setImage(mutate);
-        bseVar.setImageClickListener(new sc1(this, context, bseVar));
-        return bseVar;
     }
 }

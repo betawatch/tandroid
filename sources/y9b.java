@@ -1,40 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class y9b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qab b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
 
-    public /* synthetic */ y9b(qab qabVar, int i, int i2, byte b) {
-        this.a = b;
-        this.b = qabVar;
-        this.c = i;
-        this.d = i2;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class y9b {
+    public final ArrayList a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+
+    public y9b(i0d i0dVar) {
+        for (int i = 0; i < i0dVar.media_areas.size(); i++) {
+            if (i0dVar.media_areas.get(i) instanceof w8c) {
+                if (this.a == null) {
+                    this.a = new ArrayList();
+                }
+                this.a.add(new w9b(this, (w8c) i0dVar.media_areas.get(i)));
+            } else if (i0dVar.media_areas.get(i) instanceof z8c) {
+                if (this.a == null) {
+                    this.a = new ArrayList();
+                }
+                this.a.add(new w9b(this, (z8c) i0dVar.media_areas.get(i)));
+            }
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        int i2 = this.c;
-        qab qabVar = this.b;
-        switch (b) {
-            case 0:
-                qabVar.g(i2 + 1, i + 1);
-                break;
-            default:
-                if (!qabVar.i && i2 == qabVar.h) {
-                    if (qabVar.m == i) {
-                        qabVar.m = -1;
-                    }
-                    qabVar.A = false;
-                    qabVar.q();
-                    break;
+    public final void a(ImageReceiver imageReceiver) {
+        ArrayList arrayList = this.a;
+        if (arrayList != null) {
+            for (int i = 0; i < arrayList.size(); i++) {
+                w9b w9bVar = (w9b) arrayList.get(i);
+                View view = imageReceiver.e;
+                switch (w9bVar.a) {
+                    case 0:
+                        x49 x49Var = (x49) w9bVar.e;
+                        if (x49Var.f == view) {
+                            break;
+                        } else if (x49Var.g) {
+                            x49Var.b(false);
+                            x49Var.f = view;
+                            x49Var.b(true);
+                            break;
+                        } else {
+                            x49Var.f = view;
+                            break;
+                        }
+                    default:
+                        w9bVar.e = view;
+                        break;
                 }
-                break;
+                ((w9b) arrayList.get(i)).a(true);
+            }
         }
     }
 }

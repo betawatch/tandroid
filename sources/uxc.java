@@ -2,51 +2,56 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class uxc extends mxc {
-    @Override // mxc, org.telegram.tgnet.TLObject
+public final class uxc extends kxc {
+    @Override // kxc, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-32257);
+        int readInt32 = inputSerializedData.readInt32(z) & (-8380417);
         this.flags = readInt32;
-        this.limited = TLObject.hasFlag(readInt32, 1);
-        this.sold_out = TLObject.hasFlag(this.flags, 2);
-        this.birthday = TLObject.hasFlag(this.flags, 4);
-        this.require_premium = TLObject.hasFlag(this.flags, 128);
-        this.limited_per_user = TLObject.hasFlag(this.flags, 256);
+        this.require_premium = TLObject.hasFlag(readInt32, 64);
+        this.resale_ton_only = TLObject.hasFlag(this.flags, 128);
+        this.theme_available = TLObject.hasFlag(this.flags, 512);
         this.id = inputSerializedData.readInt64(z);
-        this.sticker = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.stars = inputSerializedData.readInt64(z);
+        this.gift_id = inputSerializedData.readInt64(z);
+        this.title = inputSerializedData.readString(z);
+        this.slug = inputSerializedData.readString(z);
+        this.num = inputSerializedData.readInt32(z);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.availability_remains = inputSerializedData.readInt32(z);
-            this.availability_total = inputSerializedData.readInt32(z);
+            this.owner_id = ylc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.availability_resale = inputSerializedData.readInt64(z);
-        }
-        this.convert_stars = inputSerializedData.readInt64(z);
         if (TLObject.hasFlag(this.flags, 2)) {
-            this.first_sale_date = inputSerializedData.readInt32(z);
-            this.last_sale_date = inputSerializedData.readInt32(z);
+            this.owner_name = inputSerializedData.readString(z);
         }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.owner_address = inputSerializedData.readString(z);
+        }
+        this.attributes = Vector.deserialize(inputSerializedData, new tbc((byte) 23), z);
+        this.availability_issued = inputSerializedData.readInt32(z);
+        this.availability_total = inputSerializedData.readInt32(z);
         if (TLObject.hasFlag(this.flags, 8)) {
-            this.upgrade_stars = inputSerializedData.readInt64(z);
+            this.gift_address = inputSerializedData.readString(z);
         }
         if (TLObject.hasFlag(this.flags, 16)) {
-            this.resell_min_stars = inputSerializedData.readInt64(z);
+            this.resell_amount = Vector.deserialize(inputSerializedData, new tbc((byte) 24), z);
         }
         if (TLObject.hasFlag(this.flags, 32)) {
-            this.title = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.released_by = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.released_by = ylc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
         if (TLObject.hasFlag(this.flags, 256)) {
-            this.per_user_total = inputSerializedData.readInt32(z);
-            this.per_user_remains = inputSerializedData.readInt32(z);
+            this.value_amount = inputSerializedData.readInt64(z);
+            this.value_currency = inputSerializedData.readString(z);
         }
-        roe.a(this);
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            this.theme_peer = ylc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            this.peer_color = amc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
+            this.host_id = ylc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 }

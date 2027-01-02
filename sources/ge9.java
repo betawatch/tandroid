@@ -1,44 +1,64 @@
 // default package
 
-import android.app.RemoteInput;
-import android.os.Build;
-import android.os.Bundle;
-import java.util.HashSet;
-import java.util.Iterator;
+import android.content.Context;
+import android.content.res.Resources;
+import android.content.res.XmlResourceParser;
+import android.graphics.drawable.Drawable;
+import android.util.AttributeSet;
+import android.util.Log;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class ge9 {
-    public final String a;
-    public final Bundle b;
-    public final HashSet c;
+    public final /* synthetic */ byte a;
 
-    public ge9(String str, Bundle bundle, HashSet hashSet) {
-        this.a = str;
-        this.b = bundle;
-        this.c = hashSet;
+    public /* synthetic */ ge9(byte b) {
+        this.a = b;
     }
 
-    public static RemoteInput[] a(ge9[] ge9VarArr) {
-        if (ge9VarArr == null) {
-            return null;
-        }
-        RemoteInput[] remoteInputArr = new RemoteInput[ge9VarArr.length];
-        for (int i = 0; i < ge9VarArr.length; i++) {
-            ge9 ge9Var = ge9VarArr[i];
-            ge9Var.getClass();
-            RemoteInput.Builder addExtras = new RemoteInput.Builder("extra_voice_reply").setLabel(ge9Var.a).setChoices(null).setAllowFreeFormInput(true).addExtras(ge9Var.b);
-            if (Build.VERSION.SDK_INT >= 26) {
-                Iterator it = ge9Var.c.iterator();
-                while (it.hasNext()) {
-                    f20.j(addExtras, (String) it.next());
+    public final Drawable a(Context context, XmlResourceParser xmlResourceParser, AttributeSet attributeSet, Resources.Theme theme) {
+        switch (this.a) {
+            case 0:
+                String classAttribute = attributeSet.getClassAttribute();
+                if (classAttribute != null) {
+                    try {
+                        Drawable drawable = (Drawable) ge9.class.getClassLoader().loadClass(classAttribute).asSubclass(Drawable.class).getDeclaredConstructor(null).newInstance(null);
+                        ep2.c(drawable, context.getResources(), xmlResourceParser, attributeSet, theme);
+                        break;
+                    } catch (Exception e) {
+                        Log.e("DrawableDelegate", "Exception while inflating <drawable>", e);
+                        return null;
+                    }
                 }
-            }
-            if (Build.VERSION.SDK_INT >= 29) {
-                re.C(addExtras);
-            }
-            remoteInputArr[i] = addExtras.build();
+                break;
+            case 1:
+                try {
+                    break;
+                } catch (Exception e2) {
+                    Log.e("AsldcInflateDelegate", "Exception while inflating <animated-selector>", e2);
+                    return null;
+                }
+            case 2:
+                try {
+                    Resources resources = context.getResources();
+                    bp bpVar = new bp(context);
+                    bpVar.inflate(resources, xmlResourceParser, attributeSet, theme);
+                    break;
+                } catch (Exception e3) {
+                    Log.e("AvdcInflateDelegate", "Exception while inflating <animated-vector>", e3);
+                    return null;
+                }
+            default:
+                try {
+                    Resources resources2 = context.getResources();
+                    ykf ykfVar = new ykf();
+                    ykfVar.inflate(resources2, xmlResourceParser, attributeSet, theme);
+                    break;
+                } catch (Exception e4) {
+                    Log.e("VdcInflateDelegate", "Exception while inflating <vector>", e4);
+                    return null;
+                }
         }
-        return remoteInputArr;
+        return null;
     }
 }

@@ -1,44 +1,33 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class asd extends TLObject {
-    private int flags;
-    public String id;
-    public ArrayList<zvc> shipping_options;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "payments.validatedRequestedInfo";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
+public final class asd extends zrd {
+    @Override // zrd, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        if (TLObject.hasFlag(readInt32, 1)) {
-            this.id = inputSerializedData.readString(z);
-        }
+        this.flags = inputSerializedData.readInt32(z);
+        this.balance = xci.b(inputSerializedData.readInt64(z));
         if (TLObject.hasFlag(this.flags, 2)) {
-            this.shipping_options = Vector.deserialize(inputSerializedData, new ppd((byte) 18), z);
+            this.subscriptions = Vector.deserialize(inputSerializedData, new kmd((byte) 26), z);
         }
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-784000893);
-        outputSerializedData.writeInt32(this.flags);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.subscriptions_next_offset = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.subscriptions_missing_balance = inputSerializedData.readInt64(z);
+        }
+        byte b = 8;
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.history = Vector.deserialize(inputSerializedData, new kmd((byte) 27), z);
+        }
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.id);
+            this.next_offset = inputSerializedData.readString(z);
         }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            Vector.serialize(outputSerializedData, this.shipping_options);
-        }
+        this.chats = Vector.deserialize(inputSerializedData, new j0d(b), z);
+        this.users = Vector.deserialize(inputSerializedData, new fce((byte) 20), z);
     }
 }

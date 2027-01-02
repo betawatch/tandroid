@@ -1,17 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class oa3 {
-    public final long a;
+    public final int a;
     public final long b;
-    public long c;
-    public int d;
 
-    public oa3(int i, long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-        this.d = i;
+    public oa3(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 }

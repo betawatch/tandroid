@@ -1,65 +1,74 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.LaunchActivity;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ld5 extends xd5 {
-    public final /* synthetic */ byte h = 0;
-    public final /* synthetic */ qb9 n;
+public final class ld5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uc5 b;
+    public final /* synthetic */ nd5 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ld5(of5 of5Var, Context context) {
-        super(context, true);
-        this.n = of5Var;
+    public /* synthetic */ ld5(nd5 nd5Var, uc5 uc5Var, byte b) {
+        this.a = b;
+        this.c = nd5Var;
+        this.b = uc5Var;
     }
 
-    @Override // xd5, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        byte b = this.h;
-        qb9 qb9Var = this.n;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        nd5 nd5Var = this.c;
+        uc5 uc5Var = this.b;
         switch (b) {
             case 0:
-                super.onAttachedToWindow();
-                rd5 rd5Var = ((md5) qb9Var).Q;
-                if (rd5Var.I1.getVisibility() == 0 && rd5Var.E4) {
-                    rd5Var.z0(this, true);
+                nd5Var.R0 = null;
+                uc5Var.I = false;
+                uc5 uc5Var2 = nd5Var.I;
+                if (uc5Var2 != null) {
+                    if (uc5Var2.getParent() != null) {
+                        nd5Var.removeView(nd5Var.I);
+                        nd5Var.I.e();
+                    }
+                    nd5Var.I = null;
+                    break;
+                }
+                break;
+            case 1:
+                nd5Var.y.e();
+                nd5Var.r = null;
+                uc5Var.r = false;
+                if (!nd5Var.b) {
+                    nd5Var.d();
+                    nd5Var.H = null;
+                    nd5Var.d = 0L;
+                }
+                nd5Var.c = nd5Var.b ? 1.0f : 0.0f;
+                nd5Var.j();
+                nd5Var.g(false);
+                if (!nd5Var.b) {
+                    nd5Var.o0.setVisibility(8);
+                    nd5Var.p0.setVisibility(8);
+                    nd5Var.i0.setVisibility(8);
+                    nd5Var.j0.setVisibility(8);
+                    break;
+                }
+                break;
+            case 2:
+                if (uc5Var.getParent() != null) {
+                    nd5Var.removeView(uc5Var);
+                    uc5Var.e();
                     break;
                 }
                 break;
             default:
-                super.onAttachedToWindow();
-                of5 of5Var = (of5) qb9Var;
-                if (of5Var.r && getParticipant() != null) {
-                    of5Var.E(this, true);
+                if (uc5Var.getParent() != null) {
+                    nd5Var.removeView(uc5Var);
+                    uc5Var.e();
                     break;
                 }
                 break;
         }
-    }
-
-    @Override // xd5, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        byte b = this.h;
-        qb9 qb9Var = this.n;
-        switch (b) {
-            case 0:
-                super.onDetachedFromWindow();
-                rd5 rd5Var = ((md5) qb9Var).Q;
-                rd5 rd5Var2 = rd5.r5;
-                rd5Var.z0(this, false);
-                break;
-            default:
-                super.onDetachedFromWindow();
-                ((of5) qb9Var).E(this, false);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ld5(md5 md5Var, LaunchActivity launchActivity) {
-        super(launchActivity, false);
-        this.n = md5Var;
     }
 }

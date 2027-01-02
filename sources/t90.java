@@ -1,108 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class t90 extends kl {
-    public final Integer a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String g;
-    public final String h;
-    public final String i;
-    public final String j;
-    public final String k;
-    public final String l;
+public final class t90 {
+    public final int a;
+    public final long b;
 
-    public t90(Integer num, String str, String str2, String str3, String str4, String str5, String str6, String str7, String str8, String str9, String str10, String str11) {
-        this.a = num;
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-        this.e = str4;
-        this.f = str5;
-        this.g = str6;
-        this.h = str7;
-        this.i = str8;
-        this.j = str9;
-        this.k = str10;
-        this.l = str11;
+    public t90(int i, long j) {
+        if (i == 0) {
+            tag.j("Null status");
+            throw null;
+        }
+        this.a = i;
+        this.b = j;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof kl)) {
+        if (!(obj instanceof t90)) {
             return false;
         }
-        kl klVar = (kl) obj;
-        if (!this.a.equals(((t90) klVar).a)) {
-            return false;
-        }
-        if (!this.b.equals(((t90) klVar).b)) {
-            return false;
-        }
-        if (!this.c.equals(((t90) klVar).c)) {
-            return false;
-        }
-        if (!this.d.equals(((t90) klVar).d)) {
-            return false;
-        }
-        if (!this.e.equals(((t90) klVar).e)) {
-            return false;
-        }
-        if (!this.f.equals(((t90) klVar).f)) {
-            return false;
-        }
-        if (!this.g.equals(((t90) klVar).g)) {
-            return false;
-        }
-        if (!this.h.equals(((t90) klVar).h)) {
-            return false;
-        }
-        if (!this.i.equals(((t90) klVar).i)) {
-            return false;
-        }
-        if (!this.j.equals(((t90) klVar).j)) {
-            return false;
-        }
-        if (this.k.equals(((t90) klVar).k)) {
-            return this.l.equals(((t90) klVar).l);
-        }
-        return false;
+        t90 t90Var = (t90) obj;
+        return qm8.c(this.a, t90Var.a) && this.b == t90Var.b;
     }
 
     public final int hashCode() {
-        return ((((((((((((((((((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e.hashCode()) * 1000003) ^ this.f.hashCode()) * 1000003) ^ this.g.hashCode()) * 1000003) ^ this.h.hashCode()) * 1000003) ^ this.i.hashCode()) * 1000003) ^ this.j.hashCode()) * 1000003) ^ this.k.hashCode()) * 1000003) ^ this.l.hashCode();
+        int F = (qm8.F(this.a) ^ 1000003) * 1000003;
+        long j = this.b;
+        return F ^ ((int) ((j >>> 32) ^ j));
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("AndroidClientInfo{sdkVersion=");
-        sb.append(this.a);
-        sb.append(", model=");
-        sb.append(this.b);
-        sb.append(", hardware=");
-        sb.append(this.c);
-        sb.append(", device=");
-        sb.append(this.d);
-        sb.append(", product=");
-        sb.append(this.e);
-        sb.append(", osBuild=");
-        sb.append(this.f);
-        sb.append(", manufacturer=");
-        sb.append(this.g);
-        sb.append(", fingerprint=");
-        sb.append(this.h);
-        sb.append(", locale=");
-        sb.append(this.i);
-        sb.append(", country=");
-        sb.append(this.j);
-        sb.append(", mccMnc=");
-        sb.append(this.k);
-        sb.append(", applicationBuild=");
-        return c50.k(sb, this.l, "}");
+        StringBuilder sb = new StringBuilder("BackendResponse{status=");
+        int i = this.a;
+        sb.append(i != 1 ? i != 2 ? i != 3 ? i != 4 ? "null" : "INVALID_PAYLOAD" : "FATAL_ERROR" : "TRANSIENT_ERROR" : "OK");
+        sb.append(", nextRequestWaitMillis=");
+        return tm6.s(sb, this.b, "}");
     }
 }

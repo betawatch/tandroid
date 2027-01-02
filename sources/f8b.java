@@ -1,267 +1,295 @@
 // default package
 
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.os.Build;
+import android.text.TextUtils;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.a;
+import org.telegram.messenger.camera.CameraController;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final class f8b extends l8b {
-    public boolean C;
-    public boolean D;
-    public final String E;
-    public int F;
-    public final ArrayList G;
-    public final ArrayList H;
-    public int I;
+public final class f8b implements t69 {
+    public final /* synthetic */ e9b a;
 
-    public f8b(int i, long j, String str, z7b z7bVar) {
-        super(i, j, 4, -1, z7bVar);
-        this.G = new ArrayList();
-        this.H = new ArrayList();
-        this.I = 0;
-        this.E = str;
+    public f8b(e9b e9bVar) {
+        this.a = e9bVar;
     }
 
-    @Override // l8b
-    public final void C(ArrayList arrayList, boolean z) {
-        ArrayList arrayList2 = new ArrayList();
-        ArrayList arrayList3 = new ArrayList();
-        q1e q1eVar = new q1e();
-        q1eVar.order = new ArrayList<>();
-        int i = this.c;
-        q1eVar.bot = gg7.w1(i).s1(this.d);
-        q1eVar.lang_code = this.E;
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            Integer num = (Integer) obj;
-            z77 f = f(num.intValue());
-            if (f != null) {
-                q1eVar.order.add(gg7.s5(f.l.media));
-                arrayList2.add(f);
-                arrayList3.add(num);
-            }
-        }
-        ConnectionsManager.getInstance(i).sendRequest(q1eVar, null);
-        ArrayList arrayList4 = this.H;
-        if (arrayList4.isEmpty()) {
-            arrayList4.add(new ArrayList());
-        }
-        ((ArrayList) arrayList4.get(0)).clear();
-        ((ArrayList) arrayList4.get(0)).addAll(arrayList3);
-        ArrayList arrayList5 = this.i;
-        arrayList5.clear();
-        arrayList5.addAll(arrayList2);
-    }
-
-    public final void F(ArrayList arrayList) {
+    public final void a() {
+        s5b a;
+        e9b e9bVar = this.a;
+        ArrayList<s5b> content = e9bVar.E0.getContent();
         int i = 0;
-        while (true) {
-            ArrayList arrayList2 = this.i;
-            if (i >= arrayList2.size()) {
-                break;
-            }
-            z77 z77Var = (z77) arrayList2.get(i);
-            int i2 = 0;
-            while (true) {
-                if (i2 >= arrayList.size()) {
-                    break;
-                }
-                if (gg7.t0(z77Var.l.media, (mfc) arrayList.get(i2))) {
-                    arrayList2.remove(i);
-                    ArrayList arrayList3 = this.H;
-                    if (!arrayList3.isEmpty() && z77Var.j1() < ((ArrayList) arrayList3.get(0)).size()) {
-                        ((ArrayList) arrayList3.get(0)).remove(z77Var.j1());
-                    }
-                    i--;
-                } else {
-                    i2++;
-                }
-            }
-            i++;
+        if (content.size() == 1) {
+            a = content.get(0);
+            e9bVar.O1 = a;
+        } else {
+            a = s5b.a(e9bVar.E0.getLayout(), e9bVar.E0.getContent());
+            e9bVar.O1 = a;
         }
-        f1e f1eVar = new f1e();
-        int i3 = this.c;
-        f1eVar.bot = gg7.w1(i3).s1(this.d);
-        f1eVar.lang_code = "";
-        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-            f1eVar.media.add(gg7.s5((mfc) arrayList.get(i4)));
+        if (a != null && a.K) {
+            i = 1;
         }
-        ConnectionsManager.getInstance(i3).sendRequest(f1eVar, null);
-        i8b i8bVar = this.q;
-        pm.r(i8bVar);
-        pm.h3(i8bVar);
+        e9bVar.S1 = i;
+        c8b c8bVar = e9bVar.U0;
+        if (c8bVar != null) {
+            c8bVar.a(i);
+        }
+        la1.a(e9bVar.c, e9bVar.O1);
+        e9bVar.J(1, true);
     }
 
-    public final void G(v2c v2cVar, wmb wmbVar) {
+    public final void b() {
         ArrayList arrayList;
-        z77 z77Var;
-        int j1;
-        e0d e0dVar;
-        mfc mfcVar;
-        TLRPC.Document document;
-        int i = 0;
-        while (true) {
-            arrayList = this.i;
-            if (i >= arrayList.size()) {
-                z77Var = null;
-                i = 0;
-                break;
+        e9b e9bVar = this.a;
+        k8b k8bVar = e9bVar.F0;
+        if (k8bVar == null || e9bVar.W1 || e9bVar.T1 || !k8bVar.isInited()) {
+            return;
+        }
+        e9b e9bVar2 = this.a;
+        if (e9bVar2.j0 == 0) {
+            yh5 yh5Var = e9bVar2.q1;
+            if (yh5Var != null) {
+                yh5Var.f(true);
             }
-            z77Var = (z77) arrayList.get(i);
-            if (v2cVar != null && (e0dVar = z77Var.l) != null && (mfcVar = e0dVar.media) != null) {
-                if (!(v2cVar instanceof f3c)) {
-                    if ((v2cVar instanceof y2c) && (document = mfcVar.document) != null && document.id == ((y2c) v2cVar).id.id) {
-                        break;
-                    }
-                } else {
-                    TLRPC.Photo photo = mfcVar.photo;
-                    if (photo != null && photo.id == ((f3c) v2cVar).id.id) {
-                        break;
-                    }
+            if (this.a.q0() && (arrayList = this.a.y2) != null && !arrayList.isEmpty()) {
+                e9b e9bVar3 = this.a;
+                a.b.getSharedPreferences("camera", 0).edit().putString("flashMode", (String) e9bVar3.y2.get(e9bVar3.x2)).commit();
+            }
+            this.a.F0.switchCamera();
+            rd7.g1().edit().putBoolean("stories_camera", this.a.F0.isFrontface()).apply();
+            boolean q0 = this.a.q0();
+            dl4 dl4Var = this.a.s;
+            if (q0) {
+                dl4Var.c(null);
+            } else {
+                dl4Var.d();
+            }
+        }
+    }
+
+    public final void c() {
+        boolean z;
+        boolean z2;
+        e9b e9bVar = this.a;
+        if (e9bVar.j0 != 0 || e9bVar.T1 || e9bVar.U1) {
+            return;
+        }
+        Activity activity = e9bVar.b;
+        if (activity != null) {
+            if (Build.VERSION.SDK_INT >= 33) {
+                z2 = (activity.checkSelfPermission("android.permission.READ_MEDIA_IMAGES") == 0 && activity.checkSelfPermission("android.permission.READ_MEDIA_VIDEO") == 0) ? false : true;
+                if (z2) {
+                    activity.requestPermissions(new String[]{"android.permission.READ_MEDIA_IMAGES", "android.permission.READ_MEDIA_VIDEO"}, jq7.y1);
+                }
+            } else {
+                z2 = activity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") != 0;
+                if (z2) {
+                    activity.requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, jq7.y1);
                 }
             }
-            i++;
-        }
-        ArrayList arrayList2 = this.H;
-        if (z77Var != null) {
-            arrayList.remove(z77Var);
-            if (arrayList2.isEmpty()) {
-                arrayList2.add(new ArrayList());
-            }
-            if (i > 0 && i < ((ArrayList) arrayList2.get(0)).size()) {
-                ((ArrayList) arrayList2.get(0)).remove(i);
-            }
-        }
-        z77 z77Var2 = new z77(this.c, new e8b(this, this.d, wmbVar));
-        fac facVar = z77Var2.k;
-        if (z77Var == null) {
-            j1 = this.I;
-            this.I = j1 + 1;
+            z = !z2;
         } else {
-            j1 = z77Var.j1();
+            z = true;
         }
-        facVar.id = j1;
-        z77Var2.l.id = j1;
-        z77Var2.j = this;
-        z77Var2.s0(false);
-        if (arrayList2.isEmpty()) {
-            arrayList2.add(new ArrayList());
+        if (z) {
+            e9bVar.d(true);
         }
-        ((ArrayList) arrayList2.get(0)).add(i, Integer.valueOf(z77Var2.j1()));
-        arrayList.add(i, z77Var2);
-        i8b i8bVar = this.q;
-        pm.r(i8bVar);
-        pm.h3(i8bVar);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final boolean H(Runnable runnable) {
-        l1e l1eVar;
-        if (this.C || this.D) {
-            return false;
+    public final void d() {
+        k8b k8bVar;
+        e9b e9bVar = this.a;
+        if (e9bVar.T1 || e9bVar.W1 || e9bVar.j0 != 0 || (k8bVar = e9bVar.F0) == null || !k8bVar.isInited()) {
+            return;
         }
-        long j = this.d;
-        String str = this.E;
-        int i = this.c;
-        if (str != null) {
-            k1e k1eVar = new k1e();
-            k1eVar.bot = gg7.w1(i).s1(j);
-            k1eVar.lang_code = str;
-            l1eVar = k1eVar;
+        e9bVar.a1.f(true);
+        File file = e9bVar.K1;
+        if (file != null) {
+            try {
+                file.delete();
+            } catch (Exception unused) {
+            }
+            e9bVar.K1 = null;
+        }
+        e09 e09Var = e9bVar.G0;
+        if (e09Var != null) {
+            e09Var.f(true);
+        }
+        e9bVar.K1 = s5b.w(e9bVar.c, "jpg");
+        e9bVar.T1 = true;
+        e9bVar.n();
+        byte b = 0;
+        e9bVar.g2 = false;
+        if (e9bVar.F0.isFrontface() && e9bVar.x2 == 1) {
+            e9bVar.o();
+        }
+        if (!e9bVar.q0()) {
+            h(null);
+            return;
+        }
+        dl4 dl4Var = e9bVar.s;
+        tg9 tg9Var = new tg9(this, (byte) 22);
+        dl4Var.h(dl4Var.p);
+        dl4Var.e(1.0f, 320L, new yk4(dl4Var, tg9Var, b));
+    }
+
+    public final void e(boolean z) {
+        e9b e9bVar = this.a;
+        if (e9bVar.V1 || !e9bVar.U1) {
+            return;
+        }
+        e9bVar.V1 = true;
+        pm.i3(new d8b(this, (byte) 0), z ? 0L : 400L);
+    }
+
+    public final void f(Runnable runnable, boolean z) {
+        k8b k8bVar;
+        e9b e9bVar = this.a;
+        if (e9bVar.U1 || e9bVar.V1 || e9bVar.W1 || e9bVar.j0 != 0 || (k8bVar = e9bVar.F0) == null || k8bVar.getCameraSession() == null) {
+            return;
+        }
+        yh5 yh5Var = e9bVar.p1;
+        if (yh5Var != null) {
+            yh5Var.f(true);
+        }
+        yh5 yh5Var2 = e9bVar.q1;
+        if (yh5Var2 != null) {
+            yh5Var2.f(true);
+        }
+        e9bVar.a1.f(true);
+        e9bVar.U1 = true;
+        e09 e09Var = e9bVar.G0;
+        if (e09Var != null) {
+            e09Var.f(true);
+        }
+        File file = e9bVar.K1;
+        if (file != null) {
+            try {
+                file.delete();
+            } catch (Exception unused) {
+            }
+            e9bVar.K1 = null;
+        }
+        e9bVar.K1 = s5b.w(e9bVar.c, "mp4");
+        e9bVar.n();
+        e9bVar.g2 = false;
+        if (e9bVar.F0.isFrontface() && e9bVar.x2 == 1) {
+            e9bVar.o();
+        }
+        if (e9bVar.q0()) {
+            e9bVar.s.c(new e8b(this, z, runnable));
         } else {
-            l1e l1eVar2 = new l1e();
-            l1eVar2.bot = gg7.w1(i).s1(j);
-            l1eVar = l1eVar2;
+            g(runnable, z);
         }
-        this.C = true;
-        this.F = ConnectionsManager.getInstance(i).sendRequest(l1eVar, new boa(this, runnable, (byte) 13));
-        return true;
     }
 
-    public final void I(wmb wmbVar) {
-        z77 z77Var = new z77(this.c, new e8b(this, this.d, wmbVar));
-        fac facVar = z77Var.k;
-        int i = this.I;
-        this.I = i + 1;
-        facVar.id = i;
-        z77Var.l.id = i;
-        z77Var.j = this;
-        z77Var.s0(false);
-        ArrayList arrayList = this.H;
-        if (arrayList.isEmpty()) {
-            arrayList.add(new ArrayList());
-        }
-        ((ArrayList) arrayList.get(0)).add(0, Integer.valueOf(z77Var.j1()));
-        this.i.add(0, z77Var);
-        i8b i8bVar = this.q;
-        pm.r(i8bVar);
-        pm.h3(i8bVar);
-    }
-
-    @Override // l8b
-    public final z77 f(int i) {
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.i;
-            if (i2 >= arrayList.size()) {
-                return null;
+    public final void g(Runnable runnable, boolean z) {
+        e9b e9bVar = this.a;
+        if (e9bVar.F0 != null) {
+            CameraController.getInstance().recordVideo(e9bVar.F0.getCameraSessionObject(), e9bVar.K1, false, new d4b((Object) this, (byte) 2), new e8b(this, runnable, z), e9bVar.F0, true);
+            if (e9bVar.S1 != 1) {
+                e9bVar.S1 = 1;
+                e9bVar.M0.a(false, true);
+                e9bVar.i0(e9bVar.S1 == 1, true);
+                e9bVar.U0.a(e9bVar.S1);
+                u69 u69Var = e9bVar.S0;
+                boolean z2 = e9bVar.S1 == 1;
+                u69Var.r0 = -1.0f;
+                u69Var.s0 = z2;
+                u69Var.invalidate();
             }
-            if (((z77) arrayList.get(i2)).j1() == i) {
-                return (z77) arrayList.get(i2);
-            }
-            i2++;
         }
     }
 
-    @Override // l8b
-    public final int g() {
-        return this.i.size();
-    }
-
-    @Override // l8b
-    public final ArrayList h() {
-        return this.H;
-    }
-
-    @Override // l8b
-    public final int i() {
-        return this.i.size();
-    }
-
-    @Override // l8b
-    public final boolean k() {
-        return this.C;
-    }
-
-    @Override // l8b
-    public final boolean l() {
-        return false;
-    }
-
-    @Override // l8b
-    public final boolean q(int i, List list, boolean z) {
-        return H(null);
-    }
-
-    @Override // l8b
-    public final boolean r(int i) {
-        return false;
-    }
-
-    @Override // l8b
-    public final void j() {
-    }
-
-    @Override // l8b
-    public final void s() {
-    }
-
-    @Override // l8b
-    public final void x() {
+    /* JADX WARN: Removed duplicated region for block: B:22:0x007a  */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x009b  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void h(xjf xjfVar) {
+        boolean z;
+        FileOutputStream fileOutputStream;
+        e9b e9bVar = this.a;
+        int i = e9bVar.c;
+        byte b = 1;
+        if (!e9bVar.q0()) {
+            e9bVar.F0.startTakePictureAnimation(true);
+        }
+        if ((e9bVar.F0.isDual() && TextUtils.equals(e9bVar.F0.getCameraSession().getCurrentFlashMode(), "off")) || e9bVar.E0.i()) {
+            if (!e9bVar.E0.i()) {
+                e9bVar.F0.pauseAsTakingPicture();
+            }
+            Bitmap bitmap = e9bVar.F0.getTextureView().getBitmap();
+            try {
+                fileOutputStream = new FileOutputStream(e9bVar.K1.getAbsoluteFile());
+                try {
+                    bitmap.compress(Bitmap.CompressFormat.JPEG, 100, fileOutputStream);
+                } finally {
+                }
+            } catch (Exception e) {
+                e = e;
+                z = false;
+            }
+            try {
+                fileOutputStream.close();
+                z = true;
+            } catch (Exception e2) {
+                e = e2;
+                z = true;
+                xc4.g(e, true);
+                bitmap.recycle();
+                if (z) {
+                }
+            }
+            bitmap.recycle();
+        } else {
+            z = false;
+        }
+        if (z) {
+            e09 e09Var = e9bVar.G0;
+            if (e09Var != null) {
+                e09Var.f(true);
+            }
+            e9bVar.T1 = CameraController.getInstance().takePicture(e9bVar.K1, true, e9bVar.F0.getCameraSessionObject(), new qe9(this, xjfVar, (byte) 23));
+            return;
+        }
+        e9bVar.T1 = false;
+        e09 e09Var2 = e9bVar.G0;
+        if (e09Var2 != null) {
+            e09Var2.f(false);
+        }
+        s5b m = s5b.m(e9bVar.K1, 0);
+        m.J0 = e9bVar.z0;
+        m.K0 = e9bVar.A0;
+        if (!e9bVar.E0.i()) {
+            e9bVar.O1 = m;
+            la1.a(i, m);
+            e9bVar.P1 = false;
+            if (xjfVar != null) {
+                xjfVar.a(new d8b(this, b));
+                return;
+            } else {
+                e9bVar.J(1, true);
+                return;
+            }
+        }
+        e9bVar.K1 = null;
+        if (e9bVar.E0.l(m)) {
+            s5b a = s5b.a(e9bVar.E0.getLayout(), e9bVar.E0.getContent());
+            e9bVar.O1 = a;
+            la1.a(i, a);
+            e9bVar.P1 = false;
+            if (xjfVar != null) {
+                xjfVar.a(null);
+            }
+        } else if (xjfVar != null) {
+            xjfVar.a(null);
+        }
+        e9bVar.m0(true);
     }
 }

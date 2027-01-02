@@ -1,104 +1,149 @@
 // default package
 
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.os.Build;
+import android.content.Context;
+import android.view.MenuItem;
 import android.view.View;
-import android.view.animation.PathInterpolator;
-import android.widget.FrameLayout;
-import java.util.Iterator;
-import java.util.List;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
+import androidx.appcompat.widget.ActionBarContextView;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public class oag {
-    public static final RectF e = new RectF();
-    public static final Rect f = new Rect();
-    public qbg a;
-    public final FrameLayout b;
-    public int c;
-    public final ed9 d = new ed9(0, false);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class oag extends i9 implements d37 {
+    public final Context c;
+    public final f37 d;
+    public xy6 e;
+    public WeakReference f;
+    public final /* synthetic */ pag h;
 
-    public oag(FrameLayout frameLayout) {
-        this.b = frameLayout;
-        WeakHashMap weakHashMap = fqf.a;
-        if (Build.VERSION.SDK_INT >= 30) {
-            zag.g(frameLayout, this);
+    public oag(pag pagVar, Context context, xy6 xy6Var) {
+        this.h = pagVar;
+        this.c = context;
+        this.e = xy6Var;
+        f37 f37Var = new f37(context);
+        f37Var.l = true;
+        this.d = f37Var;
+        f37Var.e = this;
+    }
+
+    @Override // i9
+    public final void b() {
+        pag pagVar = this.h;
+        if (pagVar.i != this) {
             return;
         }
-        PathInterpolator pathInterpolator = xag.e;
-        View.OnApplyWindowInsetsListener wagVar = new wag(frameLayout, this);
-        frameLayout.setTag(R.id.tag_window_insets_animation_callback, wagVar);
-        if (frameLayout.getTag(R.id.tag_compat_insets_dispatch) == null && frameLayout.getTag(R.id.tag_on_apply_window_listener) == null) {
-            frameLayout.setOnApplyWindowInsetsListener(wagVar);
+        if (pagVar.p) {
+            pagVar.j = this;
+            pagVar.k = this.e;
+        } else {
+            this.e.F(this);
+        }
+        this.e = null;
+        pagVar.a(false);
+        ActionBarContextView actionBarContextView = pagVar.f;
+        if (actionBarContextView.w == null) {
+            actionBarContextView.e();
+        }
+        pagVar.c.setHideOnContentScrollEnabled(pagVar.t);
+        pagVar.i = null;
+    }
+
+    @Override // i9
+    public final View c() {
+        WeakReference weakReference = this.f;
+        if (weakReference != null) {
+            return (View) weakReference.get();
+        }
+        return null;
+    }
+
+    @Override // i9
+    public final f37 d() {
+        return this.d;
+    }
+
+    @Override // i9
+    public final mdb e() {
+        return new mdb(this.c);
+    }
+
+    @Override // i9
+    public final CharSequence f() {
+        return this.h.f.getSubtitle();
+    }
+
+    @Override // i9
+    public final CharSequence g() {
+        return this.h.f.getTitle();
+    }
+
+    @Override // i9
+    public final void h() {
+        if (this.h.i != this) {
+            return;
+        }
+        f37 f37Var = this.d;
+        f37Var.w();
+        try {
+            this.e.N(this, f37Var);
+        } finally {
+            f37Var.v();
         }
     }
 
-    public static qbg a(qbg qbgVar, View view, View view2) {
-        if (view == null || view2 == null || qbgVar == null) {
-            return null;
-        }
-        RectF rectF = e;
-        if (!xrf.c(view, view2, rectF)) {
-            return null;
-        }
-        Rect rect = f;
-        rectF.round(rect);
-        int i = rect.left;
-        int i2 = rect.top;
-        int width = view2.getWidth() - rect.right;
-        int height = view2.getHeight() - rect.bottom;
-        if (i == 0 && i2 == 0 && width == 0 && height == 0) {
-            return qbgVar;
-        }
-        return qbgVar.a.m(Math.max(0, i), Math.max(0, i2), Math.max(0, width), Math.max(0, height));
+    @Override // i9
+    public final boolean i() {
+        return this.h.f.M;
     }
 
-    public void b(bbg bbgVar) {
-        int i = this.c;
-        if (i != 0) {
-            int i2 = i - 1;
-            this.c = i2;
-            if (i2 == 0) {
-                Iterator it = this.d.iterator();
-                while (it.hasNext()) {
-                    ((nag) it.next()).W();
-                }
+    @Override // d37
+    public final boolean j(f37 f37Var, MenuItem menuItem) {
+        xy6 xy6Var = this.e;
+        if (xy6Var != null) {
+            return ((m7g) xy6Var.b).M(this, menuItem);
+        }
+        return false;
+    }
+
+    @Override // i9
+    public final void m(View view) {
+        this.h.f.setCustomView(view);
+        this.f = new WeakReference(view);
+    }
+
+    @Override // i9
+    public final void n(int i) {
+        o(this.h.a.getResources().getString(i));
+    }
+
+    @Override // i9
+    public final void o(CharSequence charSequence) {
+        this.h.f.setSubtitle(charSequence);
+    }
+
+    @Override // i9
+    public final void p(int i) {
+        q(this.h.a.getResources().getString(i));
+    }
+
+    @Override // i9
+    public final void q(CharSequence charSequence) {
+        this.h.f.setTitle(charSequence);
+    }
+
+    @Override // i9
+    public final void r(boolean z) {
+        this.a = z;
+        this.h.f.setTitleOptional(z);
+    }
+
+    @Override // d37
+    public final void z(f37 f37Var) {
+        if (this.e != null) {
+            h();
+            e9 e9Var = this.h.f.d;
+            if (e9Var != null) {
+                e9Var.l();
             }
         }
-    }
-
-    public final void d(qbg qbgVar, List list) {
-        Iterator it = list.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            i |= ((bbg) it.next()).a.c();
-        }
-        if (o3h.a(i, 8)) {
-            Iterator it2 = this.d.iterator();
-            while (it2.hasNext()) {
-                nag nagVar = (nag) it2.next();
-                qbg a = a(qbgVar, nagVar.Y(), this.b);
-                if (a != null) {
-                    nagVar.q(a);
-                }
-            }
-        }
-    }
-
-    public xc9 e(bbg bbgVar, xc9 xc9Var) {
-        if (this.c == 0) {
-            Iterator it = this.d.iterator();
-            while (it.hasNext()) {
-                ((nag) it.next()).y();
-            }
-        }
-        this.c++;
-        return xc9Var;
-    }
-
-    public void c(bbg bbgVar) {
     }
 }

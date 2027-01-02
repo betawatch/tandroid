@@ -1,132 +1,106 @@
 // default package
 
-import java.nio.charset.StandardCharsets;
+import android.content.Context;
+import android.os.Build;
+import java.util.concurrent.LinkedBlockingDeque;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class jl0 {
-    public final byte[] a;
-    public int b;
-    public int c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class jl0 implements ho6, yx3 {
+    public Context a;
 
-    public jl0(byte[] bArr, int i, int i2) {
-        this.a = bArr;
-        this.b = i;
-        this.c = i2;
-    }
-
-    public final int a() {
-        return ((this.a.length - this.b) << 3) - this.c;
-    }
-
-    public final int b() {
-        int i = this.b;
-        byte[] bArr = this.a;
-        int i2 = (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
-        this.b = i + 4;
-        return i2;
-    }
-
-    public final int[] c() {
-        int g = (int) g();
-        int i = this.b + g;
-        int[] iArr = new int[Math.max(4, g)];
-        int i2 = 0;
-        while (this.b < i) {
-            iArr[i2] = (int) g();
-            i2++;
+    public jl0(Context context, byte b) {
+        switch (b) {
+            case 2:
+                this.a = context;
+                break;
+            case 3:
+                this.a = context.getApplicationContext();
+                break;
+            default:
+                context.getClass();
+                this.a = context;
+                break;
         }
-        int[] iArr2 = new int[i2];
-        System.arraycopy(iArr, 0, iArr2, 0, i2);
-        return iArr2;
     }
 
-    public final int d(int i) {
-        int i2 = 0;
-        if (i < 1 || i > 32 || i > a()) {
-            qf6.j(String.valueOf(i));
-            return 0;
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Code restructure failed: missing block: B:30:0x0068, code lost:
+    
+        if (android.os.Build.VERSION.SDK_INT >= 26) goto L37;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:32:0x006f, code lost:
+    
+        if (android.os.Build.VERSION.SDK_INT >= 34) goto L37;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int d(wo4 wo4Var) {
+        String str = wo4Var.t;
+        if (str == null || !ch7.k(str)) {
+            return s98.b(0, 0, 0, 0);
         }
-        int i3 = this.c;
-        byte[] bArr = this.a;
-        if (i3 > 0) {
-            int i4 = 8 - i3;
-            int min = Math.min(i, i4);
-            int i5 = i4 - min;
-            int i6 = (ws7.d4 >> (8 - min)) << i5;
-            int i7 = this.b;
-            int i8 = (bArr[i7] & i6) >> i5;
-            i -= min;
-            int i9 = this.c + min;
-            this.c = i9;
-            if (i9 == 8) {
-                this.c = 0;
-                this.b = i7 + 1;
+        String str2 = wo4Var.t;
+        str2.getClass();
+        switch (str2) {
+            case "image/jpeg":
+            case "image/webp":
+            case "image/bmp":
+            case "image/png":
+                return s98.b(4, 0, 0, 0);
+        }
+        return s98.b(1, 0, 0, 0);
+    }
+
+    @Override // ho6
+    public final io6 a(sq sqVar) {
+        int i = Build.VERSION.SDK_INT;
+        if (i < 31) {
+            Context context = this.a;
+            byte b = 28;
+            if (context == null || i < 28 || !context.getPackageManager().hasSystemFeature("com.amazon.hardware.tv_screen")) {
+                return new qii(b).a(sqVar);
             }
-            i2 = i8;
         }
-        if (i <= 0) {
-            return i2;
-        }
-        while (i >= 8) {
-            int i10 = this.b;
-            i2 = (i2 << 8) | (bArr[i10] & 255);
-            this.b = i10 + 1;
-            i -= 8;
-        }
-        if (i <= 0) {
-            return i2;
-        }
-        int i11 = 8 - i;
-        int i12 = (i2 << i) | ((bArr[this.b] & ((ws7.d4 >> i11) << i11)) >> i11);
-        this.c += i;
-        return i12;
+        int h = ch7.h(((wo4) sqVar.c).t);
+        dog.f("DMCodecAdapterFactory", "Creating an asynchronous MediaCodec adapter for track type ".concat(ojf.M(h)));
+        xy xyVar = new xy(new wy(h, (byte) 0), new wy(h, (byte) 1));
+        xyVar.b = true;
+        return xyVar.a(sqVar);
     }
 
-    public final void e(int i) {
-        if (i == 0) {
-            g();
-            return;
-        }
-        if (i == 1) {
-            this.b += 8;
-            return;
-        }
-        if (i == 2) {
-            this.b += (int) g();
-        } else if (i == 5) {
-            this.b += 4;
-        } else {
-            qf6.o(loa.k(i, "wire type "));
-        }
+    @Override // yx3
+    public final void b(vvh vvhVar) {
+        cr2 cr2Var = new cr2("EmojiCompatInitializer", (byte) 0);
+        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(0, 1, 15L, TimeUnit.SECONDS, new LinkedBlockingDeque(), cr2Var);
+        threadPoolExecutor.allowCoreThreadTimeOut(true);
+        threadPoolExecutor.execute(new qu2(this, vvhVar, threadPoolExecutor, (byte) 20));
     }
 
-    public final String f() {
-        int g = (int) g();
-        String str = new String(this.a, this.b, g, StandardCharsets.UTF_8);
-        this.b += g;
-        return str;
-    }
-
-    public final long g() {
-        int i = 0;
-        long j = 0;
-        while (true) {
-            int i2 = this.b;
-            if (i2 >= this.c) {
-                qf6.o("truncated varint");
-                return 0L;
-            }
-            this.b = i2 + 1;
-            j |= (r5 & Byte.MAX_VALUE) << i;
-            if ((this.a[i2] & 128) == 0) {
-                return j;
-            }
-            i += 7;
+    /* JADX WARN: Multi-variable type inference failed */
+    public final b53 c() {
+        Context context = this.a;
+        if (context == null) {
+            throw new IllegalStateException(Context.class.getCanonicalName() + " must be set");
         }
-    }
-
-    public jl0(byte[] bArr) {
-        this.a = bArr;
+        b53 b53Var = new b53();
+        b53Var.a = gq3.a(mmg.a);
+        kg4 kg4Var = new kg4(context);
+        b53Var.b = kg4Var;
+        b53Var.c = gq3.a(new cu3(kg4Var, new f13(kg4Var, (byte) 0), 0 == true ? 1 : 0, (byte) 22));
+        kg4 kg4Var2 = b53Var.b;
+        b53Var.d = new mq6((Object) kg4Var2, (byte) 24);
+        ny8 a = gq3.a(new u38(b53Var.d, gq3.a(new f13(kg4Var2, (byte) 1)), 0 == true ? 1 : 0, (byte) 13));
+        b53Var.e = a;
+        asi asiVar = new asi((byte) 26);
+        kg4 kg4Var3 = b53Var.b;
+        lu6 lu6Var = new lu6(kg4Var3, a, asiVar, false, (byte) 18);
+        ny8 ny8Var = b53Var.a;
+        ny8 ny8Var2 = b53Var.c;
+        b53Var.f = gq3.a(new lu6(new ll2(ny8Var, ny8Var2, lu6Var, a, a, (byte) 4), new iq2(kg4Var3, ny8Var2, a, lu6Var, ny8Var, a, a), new f8a(ny8Var, a, lu6Var, a, false), false, (byte) 27));
+        return b53Var;
     }
 }

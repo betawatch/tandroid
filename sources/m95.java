@@ -1,87 +1,91 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class m95 implements yjf {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ k61 b;
-    public final /* synthetic */ k61 c;
-    public final /* synthetic */ no7 d;
-    public final /* synthetic */ wue e;
-    public final /* synthetic */ x95 f;
-    public final /* synthetic */ Object g;
-    public final /* synthetic */ Object h;
+import android.graphics.Typeface;
+import android.provider.Settings;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.LaunchActivity;
 
-    public /* synthetic */ m95(k61 k61Var, k61 k61Var2, aa5 aa5Var, x95 x95Var, no7 no7Var, wue wueVar, ih4 ih4Var) {
-        this.b = k61Var;
-        this.c = k61Var2;
-        this.g = aa5Var;
-        this.f = x95Var;
-        this.d = no7Var;
-        this.e = wueVar;
-        this.h = ih4Var;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class m95 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vb5 b;
+
+    public /* synthetic */ m95(vb5 vb5Var, byte b) {
+        this.a = b;
+        this.b = vb5Var;
     }
 
-    @Override // yjf
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        boolean z = false;
-        Object obj2 = this.h;
-        Object obj3 = this.g;
+        vb5 vb5Var = this.b;
         switch (b) {
             case 0:
-                aa5 aa5Var = (aa5) obj3;
-                ih4 ih4Var = (ih4) obj2;
-                Boolean bool = (Boolean) obj;
-                k61 k61Var = this.b;
-                k61Var.setEnabled(false);
-                k61 k61Var2 = this.c;
-                k61Var2.setEnabled(false);
-                (bool.booleanValue() ? k61Var2 : k61Var).setLoading(true);
-                boolean booleanValue = bool.booleanValue();
-                no7 no7Var = this.d;
-                wue wueVar = this.e;
-                x95 x95Var = this.f;
-                aa5Var.e(x95Var, booleanValue, new o95(k61Var, k61Var2, no7Var, wueVar, ih4Var, x95Var));
-                break;
-            default:
-                boolean[] zArr = (boolean[]) obj3;
-                boolean[] zArr2 = (boolean[]) obj2;
-                String str = (String) obj;
-                k61 k61Var3 = this.b;
-                k61Var3.setLoading(false);
-                k61 k61Var4 = this.c;
-                k61Var4.setLoading(false);
-                no7 no7Var2 = this.d;
-                if (str != null) {
-                    if (!zArr[0]) {
-                        j41.e0(str, no7Var2.H, this.e);
-                        x95 x95Var2 = this.f;
-                        k61Var3.setEnabled(!x95Var2.n && zArr2[0]);
-                        if (!x95Var2.n && !x95Var2.o) {
-                            z = true;
-                        }
-                        k61Var4.setEnabled(z);
-                        break;
-                    } else {
-                        j41.d0(str);
+                if (!vb5Var.e1()) {
+                    LaunchActivity launchActivity = vb5Var.a2;
+                    Typeface typeface = pm.a;
+                    if (Settings.canDrawOverlays(launchActivity)) {
+                        ad5.j0 = false;
                         break;
                     }
-                } else {
-                    no7Var2.dismiss();
+                }
+                break;
+            case 1:
+                vb5Var.K0();
+                break;
+            case 2:
+                if (vb5Var.S2 != null && vb5Var.J3 && VoIPService.getSharedInstance() != null) {
+                    try {
+                        vb5Var.u1.performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                    vb5Var.D1(1, true);
+                    pm.i3(vb5Var.o4, 80L);
+                    vb5Var.J3 = false;
+                    vb5Var.K3 = true;
                     break;
                 }
                 break;
+            case 3:
+                int i = vb5Var.L3;
+                if (i == 1 || i == 2 || i == 6 || i == 5) {
+                    vb5Var.H1(true, false);
+                    break;
+                }
+            case 4:
+                vb5Var.dismiss();
+                break;
+            case 5:
+                vb5Var.E1();
+                pm.i3(vb5Var.w3, 1000L);
+                break;
+            case 6:
+                v vVar = vb5Var.j2;
+                if (vVar != null) {
+                    vVar.show();
+                    break;
+                }
+                break;
+            case 7:
+                vb5Var.K0();
+                vb5Var.H0();
+                vb5Var.G0();
+                vb5Var.x1.setTranslationY((-vb5Var.v3.d()) + vb5Var.b.getPaddingBottom());
+                vb5Var.y1.invalidate();
+                vb5Var.L0();
+                vb5Var.b.invalidate();
+                break;
+            case 8:
+                rd7.w1(vb5Var.m1.a).k0(null);
+                break;
+            case 9:
+                vb5Var.l1();
+                break;
+            default:
+                vb5Var.l5 = null;
+                vb5Var.z1(true);
+                break;
         }
-    }
-
-    public /* synthetic */ m95(k61 k61Var, k61 k61Var2, no7 no7Var, boolean[] zArr, wue wueVar, x95 x95Var, boolean[] zArr2) {
-        this.b = k61Var;
-        this.c = k61Var2;
-        this.d = no7Var;
-        this.g = zArr;
-        this.e = wueVar;
-        this.f = x95Var;
-        this.h = zArr2;
     }
 }

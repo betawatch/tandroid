@@ -1,47 +1,32 @@
 // default package
 
-import java.util.HashMap;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
 public final class ro6 {
-    public byte a;
-    public String b;
-    public bhb e;
-    public float c = 0.0f;
-    public float d = 24.0f;
-    public boolean f = true;
-    public final HashMap g = new HashMap();
+    public final String a;
+    public final boolean b;
+    public final boolean c;
 
-    public final int a(String str, wz4 wz4Var, int i) {
-        vgb d;
-        bhb bhbVar = (bhb) this.g.get(str);
-        if (bhbVar != null) {
-            Object c = bhbVar.c(wz4Var);
-            if (c instanceof vgb) {
-                return ((vgb) c).a;
-            }
-            if ((c instanceof String) && (d = bhb.d((String) c)) != null) {
-                return d.a;
-            }
-        }
-        return i;
+    public ro6(String str, boolean z, boolean z2) {
+        this.a = str;
+        this.b = z;
+        this.c = z2;
     }
 
-    public final float b(String str, wz4 wz4Var, float f) {
-        bhb bhbVar = (bhb) this.g.get(str);
-        return bhbVar == null ? f : bhb.f(bhbVar.c(wz4Var), f);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || obj.getClass() != ro6.class) {
+            return false;
+        }
+        ro6 ro6Var = (ro6) obj;
+        return TextUtils.equals(this.a, ro6Var.a) && this.b == ro6Var.b && this.c == ro6Var.c;
     }
 
-    public final String c(String str, wz4 wz4Var, String str2) {
-        bhb bhbVar = (bhb) this.g.get(str);
-        if (bhbVar != null) {
-            Object c = bhbVar.c(wz4Var);
-            String g = c == null ? null : bhb.g(c);
-            if (g != null) {
-                return g;
-            }
-        }
-        return str2;
+    public final int hashCode() {
+        return ((sr2.k(31, 31, this.a) + (this.b ? 1231 : 1237)) * 31) + (this.c ? 1231 : 1237);
     }
 }

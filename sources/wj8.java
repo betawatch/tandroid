@@ -1,85 +1,55 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class wj8 extends TextureView implements TextureView.SurfaceTextureListener {
-    public SurfaceTexture a;
-    public TextureView.SurfaceTextureListener b;
-    public Runnable c;
-    public long d;
+public final class wj8 extends pj8 {
+    public final n57 b;
+    public final RadialProgress2 c;
 
-    public wj8(Activity activity) {
-        super(activity);
-        setOpaque(false);
-        super.setSurfaceTextureListener(this);
-    }
-
-    @Override // android.view.TextureView, android.view.View
-    public final void onAttachedToWindow() {
-        if (this.a != null) {
-            SurfaceTexture surfaceTexture = getSurfaceTexture();
-            SurfaceTexture surfaceTexture2 = this.a;
-            if (surfaceTexture != surfaceTexture2) {
-                setSurfaceTexture(surfaceTexture2);
+    public wj8(n57 n57Var) {
+        this.b = n57Var;
+        RadialProgress2 radialProgress2 = new RadialProgress2(null, null);
+        this.c = radialProgress2;
+        dsb I0 = n57Var.I0();
+        if (n57.k3(I0)) {
+            qnc y = sc4.y(I0.thumbs, pm.M(22.0f), true, null, false);
+            radialProgress2.h(sc4.y(I0.thumbs, pm.M(44.0f), true, y, true), y, I0, n57Var);
+        } else {
+            String u0 = n57.u0(I0, true);
+            if (TextUtils.isEmpty(u0)) {
+                radialProgress2.g(null, null, null);
+            } else {
+                radialProgress2.i(u0);
             }
         }
-        super.onAttachedToWindow();
+        radialProgress2.f(eve.Te, eve.Ue, eve.fd, eve.gd);
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        this.a = surfaceTexture;
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
-        }
+    @Override // pj8
+    public final void a(View view) {
+        super.a(view);
+        RadialProgress2 radialProgress2 = this.c;
+        radialProgress2.l(view);
+        radialProgress2.d();
+        radialProgress2.setIcon(0, false, false);
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        if (surfaceTexture == this.a) {
-            post(new y78(this, surfaceTexture, (byte) 20));
-            return false;
-        }
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
-        return surfaceTextureListener == null || surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture);
+    @Override // pj8
+    public final void b() {
+        super.b();
+        this.c.e();
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
-        }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
-        }
-        if (this.c != null) {
-            if (this.d == 0 || surfaceTexture.getTimestamp() != this.d) {
-                Runnable runnable = this.c;
-                this.c = null;
-                runnable.run();
-            }
-        }
-    }
-
-    public void setFirstFrameCallback(Runnable runnable) {
-        this.c = runnable;
-        SurfaceTexture surfaceTexture = this.a;
-        this.d = surfaceTexture != null ? surfaceTexture.getTimestamp() : 0L;
-    }
-
-    @Override // android.view.TextureView
-    public void setSurfaceTextureListener(TextureView.SurfaceTextureListener surfaceTextureListener) {
-        this.b = surfaceTextureListener;
+    @Override // pj8
+    public final void c(Canvas canvas, int i, int i2) {
+        RadialProgress2 radialProgress2 = this.c;
+        radialProgress2.setCircleRadius(i / 2);
+        radialProgress2.o(0, 0, i, i2);
+        radialProgress2.draw(canvas);
     }
 }

@@ -4,42 +4,49 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class ofe extends TLMethod {
-    private int flags;
+    public int flags;
+    public boolean for_both;
     public int id;
-    public h4c peer;
-    public String to_lang;
-    public String tone;
+    public r2c peer;
+    public boolean revert;
+    public nbd settings;
+    public n6c wallpaper;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, i, z);
+        return k8d.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.summarizeText";
+        return "messages.setChatWallPaper";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1413754042);
-        int flag = TLObject.setFlag(this.flags, 1, this.to_lang != null);
+        outputSerializedData.writeInt32(-1879389471);
+        int flag = TLObject.setFlag(this.flags, 8, this.for_both);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 4, this.tone != null);
+        int flag2 = TLObject.setFlag(flag, 16, this.revert);
         this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
+        int flag3 = TLObject.setFlag(flag2, 1, this.wallpaper != null);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 4, this.settings != null);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
         this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.id);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.to_lang);
+            this.wallpaper.serializeToStream(outputSerializedData);
         }
         if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeString(this.tone);
+            this.settings.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.id);
         }
     }
 }

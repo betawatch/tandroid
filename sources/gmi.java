@@ -1,42 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class gmi extends asi {
-    private static final gmi zzb;
-    private int zzd;
-    private boolean zze;
-    private boolean zzf;
-    private int zzg;
-    private int zzi;
-    private int zzj;
-    private String zzh = "";
-    private String zzk = "";
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-    static {
-        gmi gmiVar = new gmi();
-        zzb = gmiVar;
-        asi.e(gmi.class, gmiVar);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class gmi extends e4 {
+    public static final Parcelable.Creator<gmi> CREATOR = new edi((byte) 18);
+    public final int a;
+    public final ArrayList b;
+    public final bzh c;
+
+    public gmi(int i, ArrayList arrayList, bzh bzhVar) {
+        this.a = i;
+        this.b = arrayList;
+        this.c = bzhVar;
     }
 
-    @Override // asi
-    public final Object h(int i, asi asiVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new xti(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001\u0003င\u0002\u0004ဈ\u0003\u0005င\u0004\u0006င\u0005\u0007ဈ\u0006", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi", "zzj", "zzk"});
-        }
-        if (i2 == 3) {
-            return new gmi();
-        }
-        if (i2 == 4) {
-            return new bmi(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9i.r(parcel, 20293);
+        c9i.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        c9i.p(parcel, 2, this.b);
+        c9i.k(parcel, 3, this.c, i);
+        c9i.s(parcel, r);
     }
 }

@@ -1,15 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public interface ry {
-    void a(b94 b94Var);
+    int b(c50 c50Var);
 
-    void c(int i);
+    bq5 e();
 
-    sw9 d(qq4 qq4Var);
+    void release();
 
-    void f(long j);
-
-    boolean g(int i, qq4 qq4Var);
+    void start();
 }

@@ -1,72 +1,36 @@
 // default package
 
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
+import android.content.Context;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ss3 {
-    public final rs3 b;
-    public final rs3 c;
-    public long e;
-    public final RenderNode a = yu1.k();
-    public final Rect d = new Rect();
+public final class ss3 extends zg0 {
+    public final nka s;
+    public TLObject w;
 
-    public ss3(ts3 ts3Var) {
-        boolean z = ts3Var.a;
-        boolean z2 = ts3Var.c;
-        if (!z) {
-            if (z2) {
-                rs3 rs3Var = new rs3(ts3Var, "blur", 0, false);
-                this.b = rs3Var;
-                byte b = ts3Var.b ? (byte) 16 : (byte) 8;
-                rs3Var.e = b;
-                rs3Var.f = b;
-                rs3Var.d(pm.O(40.0f), rz.o());
-                this.c = null;
-                return;
-            }
-            rs3 rs3Var2 = new rs3(ts3Var, "blur", 1, false);
-            this.b = rs3Var2;
-            rs3Var2.e = (byte) 8;
-            rs3Var2.f = (byte) 8;
-            rs3Var2.c(pm.O(40.0f));
-            rs3Var2.e(rz.o());
-            this.c = null;
-            return;
-        }
-        if (z2) {
-            rs3 rs3Var3 = new rs3(ts3Var, "glass", 0, true);
-            this.c = rs3Var3;
-            rs3Var3.e = (byte) 4;
-            rs3Var3.f = (byte) 4;
-            rs3Var3.d(pm.O(6.0f), rz.o());
-        } else {
-            rs3 rs3Var4 = new rs3(ts3Var, "glass", 1, true);
-            this.c = rs3Var4;
-            rs3Var4.e = (byte) 4;
-            rs3Var4.f = (byte) 4;
-            rs3Var4.c(pm.O(6.0f));
-            rs3Var4.e(rz.o());
-        }
-        rs3 rs3Var5 = new rs3(ts3Var, "blur", 0, false);
-        this.b = rs3Var5;
-        rs3Var5.e = (byte) 8;
-        rs3Var5.f = (byte) 8;
-        rs3Var5.c(pm.O(38.34f));
+    public ss3(Context context, ave aveVar) {
+        super(context, aveVar);
+        this.c.setVisibility(8);
+        nka nkaVar = this.e;
+        int i = eve.v6;
+        fwe.W(nkaVar, i, aveVar);
+        nka nkaVar2 = new nka(context);
+        this.s = nkaVar2;
+        nkaVar2.setTextSize(16);
+        fwe.W(nkaVar2, i, aveVar);
+        nkaVar2.setGravity(md6.a0 ? 3 : 5);
+        addView(nkaVar2);
+        boolean z = md6.a0;
+        nkaVar2.setLayoutParams(f2i.d(-1, -2.0f, (z ? 3 : 5) | 16, z ? 20.0f : 0.0f, 0.0f, z ? 0.0f : 20.0f, 0.0f));
     }
 
-    public final void a(RectF rectF) {
-        float f = rectF.left;
-        int round = Math.round(f - (f % 16.0f));
-        Rect rect = this.d;
-        rect.left = round;
-        float f2 = rectF.top;
-        rect.top = Math.round(f2 - (f2 % 16.0f));
-        float f3 = rectF.right;
-        rect.right = Math.round((16.0f - (f3 % 16.0f)) + f3);
-        float f4 = rectF.bottom;
-        rect.bottom = Math.round((16.0f - (f4 % 16.0f)) + f4);
+    @Override // zg0
+    public final boolean b() {
+        return true;
+    }
+
+    public Object getGifCode() {
+        return this.w;
     }
 }

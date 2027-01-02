@@ -1,159 +1,33 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class eh1 implements View.OnClickListener {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ k61 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ s8d d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ sy0 f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ wue n;
-    public final /* synthetic */ Object r;
-    public final /* synthetic */ Object s;
-    public final /* synthetic */ Object w;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class eh1 extends yef {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ eh1(k61 k61Var, sqe sqeVar, gg7 gg7Var, long j, s8d s8dVar, String[] strArr, int i, sy0 sy0Var, boolean z, wue wueVar) {
-        this.b = k61Var;
-        this.r = sqeVar;
-        this.s = gg7Var;
-        this.c = j;
-        this.d = s8dVar;
-        this.w = strArr;
-        this.e = i;
-        this.f = sy0Var;
-        this.h = z;
-        this.n = wueVar;
+    static {
+        yef.h(new eh1());
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        Object obj = this.w;
-        Object obj2 = this.s;
-        Object obj3 = this.r;
-        switch (b) {
-            case 0:
-                long[] jArr = (long[]) obj3;
-                final wxc wxcVar = (wxc) obj2;
-                final Context context = (Context) obj;
-                final k61 k61Var = this.b;
-                if (!k61Var.U) {
-                    k61Var.setLoading(true);
-                    final long j = jArr[0];
-                    wge wgeVar = new wge();
-                    final int i = this.e;
-                    wgeVar.bot = gg7.w1(i).s1(wxcVar.bot_id);
-                    wgeVar.peer = gg7.w1(i).n1(j);
-                    ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
-                    final sy0 sy0Var = this.f;
-                    final long j2 = this.c;
-                    final boolean z = this.h;
-                    final wue wueVar = this.n;
-                    final s8d s8dVar = this.d;
-                    connectionsManager.sendRequest(wgeVar, new RequestDelegate() { // from class: yg1
-                        @Override // org.telegram.tgnet.RequestDelegate
-                        public final void run(TLObject tLObject, jxb jxbVar) {
-                            pm.h3(new ah1(k61.this, tLObject, i, j, sy0Var, wxcVar, j2, z, context, wueVar, s8dVar, jxbVar));
-                        }
-                    });
-                    break;
-                }
-                break;
-            default:
-                sqe sqeVar = (sqe) obj3;
-                in8 in8Var = sqeVar.f;
-                final gg7 gg7Var = (gg7) obj2;
-                String[] strArr = (String[]) obj;
-                final k61 k61Var2 = this.b;
-                if (!k61Var2.U) {
-                    EditTextBoldCursor textView = in8Var.getTextView();
-                    if (textView.getText().toString().trim().length() > 16) {
-                        float f = -sqeVar.y;
-                        sqeVar.y = f;
-                        pm.F3(f, textView, null);
-                        dy0.H.a();
-                        break;
-                    } else {
-                        k61Var2.setLoading(true);
-                        pm.x1(in8Var);
-                        final s8e s8eVar = new s8e();
-                        final long j3 = this.c;
-                        s8eVar.peer = gg7Var.n1(j3);
-                        final s8d s8dVar2 = this.d;
-                        s8eVar.participant = gg7.q1(s8dVar2);
-                        s8eVar.rank = strArr[0];
-                        ConnectionsManager connectionsManager2 = ConnectionsManager.getInstance(this.e);
-                        mc mcVar = new mc((byte) 0);
-                        final sy0 sy0Var2 = this.f;
-                        final boolean z2 = this.h;
-                        final wue wueVar2 = this.n;
-                        connectionsManager2.sendRequestTyped(s8eVar, mcVar, new rjf() { // from class: pqe
-                            @Override // rjf
-                            public final void a(Object obj4, Object obj5) {
-                                g8d g8dVar = (g8d) obj4;
-                                jxb jxbVar = (jxb) obj5;
-                                sy0 sy0Var3 = sy0Var2;
-                                if (g8dVar == null) {
-                                    if (jxbVar != null) {
-                                        qp8.v(sy0Var3.H, wueVar2, jxbVar, false);
-                                        k61Var2.setLoading(false);
-                                        return;
-                                    }
-                                    return;
-                                }
-                                long j4 = -j3;
-                                long j5 = s8dVar2.id;
-                                s8e s8eVar2 = s8eVar;
-                                String str = s8eVar2.rank;
-                                gg7 gg7Var2 = gg7.this;
-                                gg7Var2.I5(j4, j5, str);
-                                gg7Var2.d4(g8dVar, false);
-                                sy0Var3.dismiss();
-                                e T = LaunchActivity.T();
-                                if (TextUtils.isEmpty(s8eVar2.rank) || T == null) {
-                                    return;
-                                }
-                                c41 I = j41.b0(T).I(R.raw.contact_check, rf6.M0(z2 ? 2131743701 : 2131743700, null), s8eVar2.rank);
-                                h31 h31Var = I.e;
-                                if (h31Var.getLayoutParams() instanceof FrameLayout.LayoutParams) {
-                                    ((FrameLayout.LayoutParams) h31Var.getLayoutParams()).width = -2;
-                                    ((FrameLayout.LayoutParams) h31Var.getLayoutParams()).gravity |= 1;
-                                }
-                                I.j();
-                            }
-                        });
-                        break;
-                    }
-                }
-                break;
-        }
+    @Override // yef
+    public final void b(View view, zef zefVar, boolean z, jgf jgfVar, ogf ogfVar) {
+        fh1 fh1Var = (fh1) view;
+        CharSequence charSequence = zefVar.m;
+        CharSequence charSequence2 = zefVar.n;
+        fh1Var.setText(charSequence);
+        fh1Var.r.setText(charSequence2);
     }
 
-    public /* synthetic */ eh1(k61 k61Var, long[] jArr, int i, wxc wxcVar, sy0 sy0Var, long j, boolean z, Context context, wue wueVar, s8d s8dVar) {
-        this.b = k61Var;
-        this.r = jArr;
-        this.e = i;
-        this.s = wxcVar;
-        this.f = sy0Var;
-        this.c = j;
-        this.h = z;
-        this.w = context;
-        this.n = wueVar;
-        this.d = s8dVar;
+    @Override // yef
+    public final View d(Context context, a89 a89Var, int i, ave aveVar) {
+        return new fh1(context, aveVar);
+    }
+
+    @Override // yef
+    public final boolean f() {
+        return false;
     }
 }

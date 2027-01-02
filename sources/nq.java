@@ -4,20 +4,20 @@ import android.view.KeyEvent;
 import android.view.MotionEvent;
 import androidx.appcompat.widget.ContentFrameLayout;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class nq extends ContentFrameLayout {
     public final /* synthetic */ pq r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nq(pq pqVar, gx2 gx2Var) {
-        super(gx2Var);
+    public nq(pq pqVar, hw2 hw2Var) {
+        super(hw2Var);
         this.r = pqVar;
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        return this.r.j(keyEvent) || super.dispatchKeyEvent(keyEvent);
+        return this.r.i(keyEvent) || super.dispatchKeyEvent(keyEvent);
     }
 
     @Override // android.view.ViewGroup
@@ -27,7 +27,7 @@ public final class nq extends ContentFrameLayout {
             int y = (int) motionEvent.getY();
             if (x < -5 || y < -5 || x > getWidth() + 5 || y > getHeight() + 5) {
                 pq pqVar = this.r;
-                pqVar.i(pqVar.q(0), true);
+                pqVar.h(pqVar.p(0), true);
                 return true;
             }
         }
@@ -36,6 +36,6 @@ public final class nq extends ContentFrameLayout {
 
     @Override // android.view.View
     public final void setBackgroundResource(int i) {
-        setBackgroundDrawable(h1h.a(getContext(), i));
+        setBackgroundDrawable(a1h.a(getContext(), i));
     }
 }

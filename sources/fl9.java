@@ -1,36 +1,111 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class fl9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ om9 b;
-    public final /* synthetic */ int c;
+import android.graphics.Rect;
+import android.text.Layout;
 
-    public /* synthetic */ fl9(om9 om9Var, int i, byte b) {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class fl9 implements ote {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public final int c;
+    public final int d;
+
+    public /* synthetic */ fl9(Object obj, int i, int i2, byte b) {
         this.a = b;
-        this.b = om9Var;
+        this.b = obj;
         this.c = i;
+        this.d = i2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // ote
+    public final Layout a() {
         byte b = this.a;
-        int i = this.c;
-        om9 om9Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                om9Var.n4(i);
-                break;
+                return (Layout) obj;
             case 1:
-                om9Var.m4(i);
-                break;
+                return (Layout) obj;
             case 2:
-                om9Var.o4(i);
-                break;
+                return (Layout) obj;
             default:
-                om9Var.scrollBy(0, i);
-                break;
+                return ((ote) obj).a();
+        }
+    }
+
+    @Override // ote
+    public final Rect c() {
+        byte b = this.a;
+        return null;
+    }
+
+    @Override // ote
+    public final CharSequence getPrefix() {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+                return null;
+            default:
+                return ((ote) this.b).getPrefix();
+        }
+    }
+
+    @Override // ote
+    public final int getRow() {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return 0;
+            case 2:
+                return 1;
+            default:
+                return ((ote) this.b).getRow();
+        }
+    }
+
+    @Override // ote
+    public final CharSequence getText() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((Layout) obj).getText();
+            case 1:
+                return ((Layout) obj).getText();
+            case 2:
+                return ((Layout) obj).getText();
+            default:
+                return ((ote) obj).getText();
+        }
+    }
+
+    @Override // ote
+    public final int getX() {
+        switch (this.a) {
+            case 0:
+                return this.c;
+            case 1:
+                return this.c;
+            case 2:
+                return this.c;
+            default:
+                return ((ote) this.b).getX() + this.c;
+        }
+    }
+
+    @Override // ote
+    public final int getY() {
+        switch (this.a) {
+            case 0:
+                return this.d;
+            case 1:
+                return this.d;
+            case 2:
+                return this.d;
+            default:
+                return ((ote) this.b).getY() + this.d;
         }
     }
 }

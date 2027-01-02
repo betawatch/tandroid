@@ -1,165 +1,408 @@
 // default package
 
-import android.util.SparseArray;
-import android.view.View;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
+import android.graphics.Bitmap;
+import android.graphics.SurfaceTexture;
+import android.opengl.GLES20;
+import android.opengl.Matrix;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.FloatBuffer;
+import java.util.Locale;
+import javax.microedition.khronos.egl.EGL10;
+import javax.microedition.khronos.egl.EGLConfig;
+import javax.microedition.khronos.egl.EGLContext;
+import javax.microedition.khronos.egl.EGLDisplay;
+import javax.microedition.khronos.egl.EGLSurface;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public class jg4 extends l86 {
-    public final SparseArray I;
-    public int J;
-    public int K;
-    public int L;
-    public int M;
-    public final rb9 N;
-    public boolean O;
-    public boolean P;
-    public final boolean Q;
-    public boolean R;
+public final class jg4 extends lp3 {
+    public final float[] H;
+    public final int[] I;
+    public boolean J;
+    public boolean K;
+    public final kn0 L;
+    public pn0 M;
+    public final ng4 N;
+    public int O;
+    public int P;
+    public int Q;
+    public int R;
     public int S;
-    public final boolean T;
+    public int T;
+    public int U;
+    public int V;
+    public int W;
+    public boolean X;
+    public int Y;
+    public int Z;
+    public final SurfaceTexture a;
+    public int a0;
+    public EGL10 b;
+    public int b0;
+    public EGLDisplay c;
+    public final FloatBuffer c0;
+    public EGLContext d;
+    public boolean d0;
+    public EGLSurface e;
+    public long e0;
+    public boolean f;
+    public final d4b f0;
+    public boolean g0;
+    public final boolean h;
+    public final Runnable h0;
+    public volatile int n;
+    public volatile int r;
+    public Bitmap s;
+    public final int w;
+    public SurfaceTexture x;
+    public boolean y;
 
-    public jg4(int i, int i2, rb9 rb9Var) {
-        super(1, false);
-        this.I = new SparseArray();
-        this.J = -1;
-        this.P = true;
-        this.Q = true;
-        this.T = true;
-        this.N = rb9Var;
-        this.M = i;
-    }
-
-    @Override // cc9
-    public final void O(View view) {
-        if (this.T) {
-            rb9 rb9Var = this.N;
-            View I = rb9Var.I(view);
-            if ((I == null ? null : rb9Var.W(I)).b() == A() - 1) {
-                ((ViewGroup.MarginLayoutParams) ((dc9) view.getLayoutParams())).height = Math.max(this.J, 0);
+    public jg4(SurfaceTexture surfaceTexture, Bitmap bitmap, int i, boolean z, boolean z2, kn0 kn0Var, int i2, int i3) {
+        super("PhotoFilterGLThread", false);
+        this.H = new float[16];
+        this.I = new int[1];
+        this.h0 = new hg4(this, (byte) 1);
+        this.a = surfaceTexture;
+        this.n = i2;
+        this.r = i3;
+        this.s = bitmap;
+        this.w = i;
+        this.L = kn0Var;
+        boolean z3 = kn0Var != null;
+        this.K = z3;
+        if (z3) {
+            pn0 pn0Var = new pn0();
+            this.M = pn0Var;
+            kn0 kn0Var2 = pn0Var.t;
+            if (kn0Var2 != null && kn0Var2.m != null) {
+                kn0Var2.m = null;
+            }
+            pn0Var.t = kn0Var;
+            if (kn0Var != null && kn0Var.m != pn0Var) {
+                kn0Var.m = pn0Var;
+                kn0Var.d();
             }
         }
-        super.O(view);
-    }
-
-    @Override // cc9
-    public final void P() {
-        this.I.clear();
-        o1();
-    }
-
-    @Override // cc9
-    public final void U(RecyclerView recyclerView, int i, int i2) {
-        o1();
-    }
-
-    @Override // cc9
-    public final void V(RecyclerView recyclerView) {
-        this.I.clear();
-        o1();
-    }
-
-    @Override // cc9
-    public final void W(RecyclerView recyclerView, int i, int i2) {
-        o1();
-    }
-
-    @Override // cc9
-    public final void X(RecyclerView recyclerView, int i, int i2) {
-        o1();
-    }
-
-    @Override // cc9
-    public final void Y() {
-        o1();
-    }
-
-    @Override // cc9
-    public final void Z(RecyclerView recyclerView, int i, int i2, Object obj) {
-        o1();
-        o1();
-    }
-
-    @Override // cc9
-    public final void c0(xh2 xh2Var, oc9 oc9Var, int i, int i2) {
-        int i3 = this.K;
-        this.L = View.MeasureSpec.getSize(i);
-        int size = View.MeasureSpec.getSize(i2);
-        this.K = size;
-        if (i3 != size) {
-            o1();
+        this.h = false;
+        ng4 ng4Var = new ng4(false, null);
+        this.N = ng4Var;
+        ng4Var.i1 = z2;
+        float[] fArr = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f};
+        if (z) {
+            fArr[2] = 0.0f;
+            fArr[0] = 1.0f;
+            fArr[6] = 0.0f;
+            fArr[4] = 1.0f;
         }
-        super.c0(xh2Var, oc9Var, i, i2);
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(32);
+        allocateDirect.order(ByteOrder.nativeOrder());
+        FloatBuffer asFloatBuffer = allocateDirect.asFloatBuffer();
+        this.c0 = asFloatBuffer;
+        asFloatBuffer.put(fArr);
+        asFloatBuffer.position(0);
+        start();
     }
 
-    @Override // l86, cc9
-    public final boolean e() {
-        return this.Q;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void o1() {
-        rb9 rb9Var;
-        vb9 adapter;
-        if (this.K <= 0 || (adapter = (rb9Var = this.N).getAdapter()) == null) {
+    public final void a() {
+        if (this.d.equals(this.b.eglGetCurrentContext()) && this.e.equals(this.b.eglGetCurrentSurface(12377))) {
             return;
         }
-        int b = adapter.b() - 1;
-        int i = 0;
-        int i2 = 0;
-        for (int i3 = this.O; i3 < b; i3++) {
-            int d = adapter.d(i3);
-            SparseArray sparseArray = this.I;
-            rc9 rc9Var = (rc9) sparseArray.get(d, null);
-            if (rc9Var == null) {
-                rc9Var = adapter.a(rb9Var, d);
-                View view = rc9Var.a;
-                sparseArray.put(d, rc9Var);
-                if (view.getLayoutParams() == null) {
-                    view.setLayoutParams(n());
-                }
-            }
-            View view2 = rc9Var.a;
-            if (this.P) {
-                adapter.t(rc9Var, i3);
-            }
-            dc9 dc9Var = (dc9) view2.getLayoutParams();
-            view2.measure(cc9.s(d(), this.L, this.k, D() + C() + ((ViewGroup.MarginLayoutParams) dc9Var).leftMargin + ((ViewGroup.MarginLayoutParams) dc9Var).rightMargin, ((ViewGroup.MarginLayoutParams) dc9Var).width), cc9.s(this.Q, this.K, this.l, B() + E() + ((ViewGroup.MarginLayoutParams) dc9Var).topMargin + ((ViewGroup.MarginLayoutParams) dc9Var).bottomMargin, ((ViewGroup.MarginLayoutParams) dc9Var).height));
-            i += view2.getMeasuredHeight();
-            if (i3 == 0) {
-                i2 = view2.getMeasuredHeight();
-            }
-            boolean z = this.R;
-            int i4 = this.K;
-            if (!z) {
-                if (i >= i4) {
-                    break;
-                }
-            } else {
-                if (i >= i4 + i2) {
-                    break;
-                }
-            }
+        EGL10 egl10 = this.b;
+        EGLDisplay eGLDisplay = this.c;
+        EGLSurface eGLSurface = this.e;
+        if (egl10.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, this.d) || !i21.a) {
+            return;
         }
-        boolean z2 = this.R;
-        int i5 = this.S;
-        int i6 = this.K - i;
-        if (z2) {
-            this.J = Math.max(i5, ((i6 - this.M) - rb9Var.getPaddingBottom()) + i2);
+        b50.x(this.b, new StringBuilder("eglMakeCurrent failed "));
+    }
+
+    public final void b(boolean z, boolean z2, boolean z3) {
+        postRunnable(new ig4(this, z, z3, z2, (byte) 0));
+    }
+
+    public final void c(mg4 mg4Var) {
+        postRunnable(new of4(this, mg4Var, (byte) 6));
+    }
+
+    public final void d() {
+        int i;
+        int i2;
+        if (this.d0 || (i = this.a0) <= 0 || (i2 = this.b0) <= 0) {
+            return;
+        }
+        this.N.i(this.s, this.w, this.I[0], i, i2);
+        this.d0 = true;
+        ng4 ng4Var = this.N;
+        this.Y = ng4Var.X0;
+        this.Z = ng4Var.Y0;
+    }
+
+    public final boolean e(r5b r5bVar) {
+        int h;
+        int h2;
+        int a = r5bVar != null ? r5bVar.a() : 0;
+        String z2 = a == 1 ? pm.z2(null, R.raw.hdr2sdr_hlg) : a == 2 ? pm.z2(null, R.raw.hdr2sdr_pq) : "";
+        if (a != 0) {
+            h = ng4.h(35633, "attribute vec4 position;uniform mat4 videoMatrix;attribute vec4 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = vec2(videoMatrix * inputTexCoord).xy;}");
+            h2 = ng4.h(35632, String.format(Locale.US, "%1$s\nvarying highp vec2 vTextureCoord;void main() {gl_FragColor = TEX(vTextureCoord);}", z2));
         } else {
-            this.J = Math.max(i5, (i6 - this.M) - rb9Var.getPaddingBottom());
+            h = ng4.h(35633, "attribute vec4 position;uniform mat4 videoMatrix;attribute vec4 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = vec2(videoMatrix * inputTexCoord).xy;}");
+            h2 = ng4.h(35632, "#extension GL_OES_EGL_image_external : require\n" + "varying highp vec2 vTextureCoord;uniform sampler2D sTexture;void main() {gl_FragColor = texture2D(sTexture, vTextureCoord);}".replace("sampler2D", "samplerExternalOES"));
+        }
+        if (h == 0 || h2 == 0) {
+            return false;
+        }
+        int i = this.S;
+        if (i != 0) {
+            GLES20.glDeleteProgram(i);
+        }
+        int glCreateProgram = GLES20.glCreateProgram();
+        this.S = glCreateProgram;
+        GLES20.glAttachShader(glCreateProgram, h);
+        GLES20.glAttachShader(this.S, h2);
+        GLES20.glBindAttribLocation(this.S, 0, "position");
+        GLES20.glBindAttribLocation(this.S, 1, "inputTexCoord");
+        GLES20.glLinkProgram(this.S);
+        int[] iArr = new int[1];
+        GLES20.glGetProgramiv(this.S, 35714, iArr, 0);
+        int i2 = iArr[0];
+        int i3 = this.S;
+        if (i2 == 0) {
+            GLES20.glDeleteProgram(i3);
+            this.S = 0;
+        } else {
+            this.T = GLES20.glGetAttribLocation(i3, "position");
+            this.V = GLES20.glGetAttribLocation(this.S, "inputTexCoord");
+            this.W = GLES20.glGetUniformLocation(this.S, "sourceImage");
+            this.U = GLES20.glGetUniformLocation(this.S, "videoMatrix");
+        }
+        return true;
+    }
+
+    public final void f(int i, int i2) {
+        if (this.M == null) {
+            return;
+        }
+        postRunnable(new gg4(this, i, i2, (byte) 2));
+    }
+
+    public final void finish() {
+        this.s = null;
+        if (this.e != null) {
+            EGL10 egl10 = this.b;
+            EGLDisplay eGLDisplay = this.c;
+            EGLSurface eGLSurface = EGL10.EGL_NO_SURFACE;
+            egl10.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, EGL10.EGL_NO_CONTEXT);
+            this.b.eglDestroySurface(this.c, this.e);
+            this.e = null;
+        }
+        EGLContext eGLContext = this.d;
+        if (eGLContext != null) {
+            kn0 kn0Var = this.L;
+            if (kn0Var != null) {
+                synchronized (kn0Var.f) {
+                    if (kn0Var.g == eGLContext) {
+                        kn0Var.g = null;
+                    }
+                }
+            }
+            this.b.eglDestroyContext(this.c, this.d);
+            this.d = null;
+        }
+        EGLDisplay eGLDisplay2 = this.c;
+        if (eGLDisplay2 != null) {
+            this.b.eglTerminate(eGLDisplay2);
+            this.c = null;
+        }
+        SurfaceTexture surfaceTexture = this.a;
+        if (surfaceTexture != null) {
+            surfaceTexture.release();
         }
     }
 
-    public jg4(int i, rb9 rb9Var) {
-        this.I = new SparseArray();
-        this.J = -1;
-        this.P = true;
-        this.Q = true;
-        this.T = true;
-        this.N = rb9Var;
-        this.M = i;
+    @Override // lp3, java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        EGLContext eGLContext;
+        int i;
+        int i2;
+        pn0 pn0Var;
+        EGL10 egl10 = (EGL10) EGLContext.getEGL();
+        this.b = egl10;
+        EGLDisplay eglGetDisplay = egl10.eglGetDisplay(EGL10.EGL_DEFAULT_DISPLAY);
+        this.c = eglGetDisplay;
+        boolean z = false;
+        if (eglGetDisplay == EGL10.EGL_NO_DISPLAY) {
+            if (i21.a) {
+                b50.x(this.b, new StringBuilder("eglGetDisplay failed "));
+            }
+            finish();
+        } else {
+            byte b = 2;
+            if (this.b.eglInitialize(eglGetDisplay, new int[2])) {
+                int[] iArr = new int[1];
+                EGLConfig[] eGLConfigArr = new EGLConfig[1];
+                if (!this.b.eglChooseConfig(this.c, new int[]{12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 0, 12326, 0, 12344}, eGLConfigArr, 1, iArr)) {
+                    if (i21.a) {
+                        b50.x(this.b, new StringBuilder("eglChooseConfig failed "));
+                    }
+                    finish();
+                } else if (iArr[0] > 0) {
+                    EGLConfig eGLConfig = eGLConfigArr[0];
+                    int[] iArr2 = {12440, 2, 12344};
+                    kn0 kn0Var = this.L;
+                    if (kn0Var != null) {
+                        synchronized (kn0Var.f) {
+                            eGLContext = kn0Var.g;
+                            if (eGLContext == null) {
+                                eGLContext = EGL10.EGL_NO_CONTEXT;
+                            }
+                        }
+                    } else {
+                        eGLContext = EGL10.EGL_NO_CONTEXT;
+                    }
+                    EGLContext eglCreateContext = this.b.eglCreateContext(this.c, eGLConfig, eGLContext, iArr2);
+                    this.d = eglCreateContext;
+                    if (eglCreateContext == null) {
+                        if (i21.a) {
+                            b50.x(this.b, new StringBuilder("eglCreateContext failed "));
+                        }
+                        finish();
+                    } else {
+                        kn0 kn0Var2 = this.L;
+                        if (kn0Var2 != null) {
+                            kn0Var2.a(eglCreateContext);
+                        }
+                        SurfaceTexture surfaceTexture = this.a;
+                        if (surfaceTexture != null) {
+                            EGLSurface eglCreateWindowSurface = this.b.eglCreateWindowSurface(this.c, eGLConfig, surfaceTexture, null);
+                            this.e = eglCreateWindowSurface;
+                            if (eglCreateWindowSurface == null || eglCreateWindowSurface == EGL10.EGL_NO_SURFACE) {
+                                if (i21.a) {
+                                    b50.x(this.b, new StringBuilder("createWindowSurface failed "));
+                                }
+                                finish();
+                            } else if (this.b.eglMakeCurrent(this.c, eglCreateWindowSurface, eglCreateWindowSurface, this.d)) {
+                                int h = ng4.h(35633, "attribute vec4 position;attribute vec2 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = inputTexCoord;}");
+                                int h2 = ng4.h(35632, "varying highp vec2 vTextureCoord;uniform sampler2D sTexture;void main() {gl_FragColor = texture2D(sTexture, vTextureCoord);}");
+                                if (h != 0 && h2 != 0) {
+                                    int glCreateProgram = GLES20.glCreateProgram();
+                                    this.O = glCreateProgram;
+                                    GLES20.glAttachShader(glCreateProgram, h);
+                                    GLES20.glAttachShader(this.O, h2);
+                                    GLES20.glBindAttribLocation(this.O, 0, "position");
+                                    GLES20.glBindAttribLocation(this.O, 1, "inputTexCoord");
+                                    GLES20.glLinkProgram(this.O);
+                                    int[] iArr3 = new int[1];
+                                    GLES20.glGetProgramiv(this.O, 35714, iArr3, 0);
+                                    int i3 = iArr3[0];
+                                    int i4 = this.O;
+                                    if (i3 == 0) {
+                                        GLES20.glDeleteProgram(i4);
+                                        this.O = 0;
+                                    } else {
+                                        this.P = GLES20.glGetAttribLocation(i4, "position");
+                                        this.Q = GLES20.glGetAttribLocation(this.O, "inputTexCoord");
+                                        this.R = GLES20.glGetUniformLocation(this.O, "sourceImage");
+                                    }
+                                    if (e(null)) {
+                                        Bitmap bitmap = this.s;
+                                        if (bitmap != null) {
+                                            i = bitmap.getWidth();
+                                            i2 = this.s.getHeight();
+                                        } else {
+                                            i = this.a0;
+                                            i2 = this.b0;
+                                        }
+                                        int i5 = i;
+                                        int i6 = i2;
+                                        if (this.f0 != null) {
+                                            GLES20.glGenTextures(1, this.I, 0);
+                                            Matrix.setIdentityM(this.H, 0);
+                                            SurfaceTexture surfaceTexture2 = new SurfaceTexture(this.I[0]);
+                                            this.x = surfaceTexture2;
+                                            surfaceTexture2.setOnFrameAvailableListener(new lb1(this, (byte) 1));
+                                            GLES20.glBindTexture(36197, this.I[0]);
+                                            GLES20.glTexParameterf(36197, 10240, 9729.0f);
+                                            GLES20.glTexParameterf(36197, 10241, 9728.0f);
+                                            GLES20.glTexParameteri(36197, 10242, 33071);
+                                            GLES20.glTexParameteri(36197, 10243, 33071);
+                                            pm.h3(new hg4(this, b));
+                                        }
+                                        if (this.K && (pn0Var = this.M) != null && !pn0Var.b(this.n / this.r, this.L.a ? 1 : 0)) {
+                                            xc4.d("Failed to create uiBlurFramebuffer");
+                                            this.K = false;
+                                            this.M = null;
+                                        }
+                                        if (this.N.a()) {
+                                            if (i5 != 0 && i6 != 0) {
+                                                this.N.i(this.s, this.w, this.I[0], i5, i6);
+                                                this.d0 = true;
+                                                ng4 ng4Var = this.N;
+                                                this.Y = ng4Var.X0;
+                                                this.Z = ng4Var.Y0;
+                                            }
+                                            z = true;
+                                        } else {
+                                            finish();
+                                        }
+                                    }
+                                }
+                            } else {
+                                if (i21.a) {
+                                    b50.x(this.b, new StringBuilder("eglMakeCurrent failed "));
+                                }
+                                finish();
+                            }
+                        } else {
+                            finish();
+                        }
+                    }
+                } else {
+                    if (i21.a) {
+                        xc4.d("eglConfig not initialized");
+                    }
+                    finish();
+                }
+            } else {
+                if (i21.a) {
+                    b50.x(this.b, new StringBuilder("eglInitialize failed "));
+                }
+                finish();
+            }
+        }
+        this.f = z;
+        super.run();
+    }
+
+    public jg4(SurfaceTexture surfaceTexture, d4b d4bVar, r5b r5bVar, kn0 kn0Var, int i, int i2) {
+        super("VideoFilterGLThread", false);
+        this.H = new float[16];
+        this.I = new int[1];
+        this.h0 = new hg4(this, (byte) 1);
+        this.a = surfaceTexture;
+        this.n = i;
+        this.r = i2;
+        this.f0 = d4bVar;
+        this.L = kn0Var;
+        boolean z = kn0Var != null;
+        this.K = z;
+        if (z) {
+            pn0 pn0Var = new pn0();
+            this.M = pn0Var;
+            kn0 kn0Var2 = pn0Var.t;
+            if (kn0Var2 != null && kn0Var2.m != null) {
+                kn0Var2.m = null;
+            }
+            pn0Var.t = kn0Var;
+            if (kn0Var != null && kn0Var.m != pn0Var) {
+                kn0Var.m = pn0Var;
+                kn0Var.d();
+            }
+        }
+        this.h = true;
+        this.N = new ng4(true, r5bVar);
+        start();
     }
 }

@@ -1,75 +1,61 @@
 // default package
 
-import android.graphics.RectF;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kv1 implements qk, s26, def {
-    public final /* synthetic */ Object a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ ss7 c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+public final /* synthetic */ class kv1 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ int e;
     public final /* synthetic */ Object f;
 
-    public /* synthetic */ kv1(wu1 wu1Var, z77 z77Var, hba hbaVar, TL_keyboard.KeyboardButtonProto keyboardButtonProto, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
-        this.c = hbaVar;
-        this.b = z;
-        this.d = z77Var;
-        this.a = keyboardButtonProto;
-        this.e = twoStepVerificationActivity;
-        this.f = wu1Var;
+    public /* synthetic */ kv1(int i, int i2, long j, String str, boolean z) {
+        this.f = str;
+        this.b = i;
+        this.c = z;
+        this.d = j;
+        this.e = i2;
     }
 
-    @Override // qk
-    public final void B(int i, int i2, boolean z) {
-        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
-        TLRPC.Document document = (TLRPC.Document) this.d;
-        String str = (String) this.a;
-        v77 v77Var = (v77) this.f;
-        float f = ChatActivityEnterView.s9;
-        chatActivityEnterView.d(document, str, this.e, v77Var, this.b, z, i, i2);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.f;
+        switch (b) {
+            case 0:
+                float f = ChatActivityEnterView.s9;
+                ((ChatActivityEnterView) obj).M1(this.c, this.b, this.e, this.d, false);
+                break;
+            default:
+                final String str = (String) obj;
+                vie vieVar = new vie();
+                vieVar.slug = str;
+                final int i = this.b;
+                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
+                final int i2 = this.e;
+                final long j = this.d;
+                final boolean z = this.c;
+                connectionsManager.sendRequest(vieVar, new RequestDelegate() { // from class: qw7
+                    @Override // org.telegram.tgnet.RequestDelegate
+                    public final void run(TLObject tLObject, bvb bvbVar) {
+                        pm.h3(new lv1(tLObject, i, z, j, i2, str));
+                    }
+                });
+                break;
+        }
     }
 
-    @Override // s26
-    public final void a(String str) {
-        iqb iqbVar;
-        ProfileActivity profileActivity = (ProfileActivity) this.c;
-        String[] strArr = (String[]) this.d;
-        boolean[] zArr = (boolean[]) this.e;
-        String str2 = (String) this.a;
-        cv cvVar = (cv) this.f;
-        RectF rectF = ProfileActivity.o7;
-        strArr[0] = str;
-        zArr[0] = str != null && (!str.equals(str2) || str.equals("und")) && ((this.b && !mi9.j0().contains(str)) || ((iqbVar = profileActivity.I2) != null && ((iqbVar.has_link || gd2.t0(iqbVar)) && ("uk".equals(str) || "ru".equals(str)))));
-        cvVar.run();
-    }
-
-    @Override // def
-    public final void f(t0c t0cVar) {
-        ((hba) this.c).m0(this.b, (z77) this.d, (TL_keyboard.KeyboardButtonProto) this.a, t0cVar, (TwoStepVerificationActivity) this.e, (wu1) this.f);
-    }
-
-    public /* synthetic */ kv1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, Object obj, v77 v77Var, boolean z) {
-        this.c = chatActivityEnterView;
-        this.d = document;
-        this.a = str;
-        this.e = obj;
-        this.f = v77Var;
-        this.b = z;
-    }
-
-    public /* synthetic */ kv1(ProfileActivity profileActivity, String[] strArr, boolean[] zArr, String str, boolean z, cv cvVar) {
-        this.c = profileActivity;
-        this.d = strArr;
-        this.e = zArr;
-        this.a = str;
-        this.b = z;
-        this.f = cvVar;
+    public /* synthetic */ kv1(ChatActivityEnterView chatActivityEnterView, boolean z, int i, int i2, long j) {
+        this.f = chatActivityEnterView;
+        this.c = z;
+        this.b = i;
+        this.e = i2;
+        this.d = j;
     }
 }

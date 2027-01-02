@@ -1,49 +1,17 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import android.graphics.Bitmap;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class te8 extends FrameLayout {
-    private Path a;
-    public final float[] b;
-    public final RectF c;
-    public final Paint d;
+public final class te8 extends in6 {
+    public final /* synthetic */ PhotoViewer O;
 
-    public te8(Context context) {
-        super(context);
-        this.a = new Path();
-        this.b = new float[8];
-        this.c = new RectF();
-        this.d = new Paint(1);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        RectF rectF = this.c;
-        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        float[] fArr = this.b;
-        fArr[3] = 0.0f;
-        fArr[2] = 0.0f;
-        fArr[1] = 0.0f;
-        fArr[0] = 0.0f;
-        float M = pm.M(4.0f);
-        fArr[7] = M;
-        fArr[6] = M;
-        fArr[5] = M;
-        fArr[4] = M;
-        this.a.reset();
-        this.a.addRoundRect(rectF, fArr, Path.Direction.CW);
-        this.a.close();
-        Paint paint = this.d;
-        paint.setColor(2130706432);
-        canvas.drawPath(this.a, paint);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public te8(PhotoViewer photoViewer, Context context, int i, Bitmap bitmap, Bitmap bitmap2, int i2, op6 op6Var) {
+        super(context, i, bitmap, bitmap2, i2, op6Var);
+        this.O = photoViewer;
     }
 }

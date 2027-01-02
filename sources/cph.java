@@ -1,19 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class cph implements lw7 {
-    public static final cph a = new cph();
+public enum cph implements d1i {
+    b(0),
+    c(1),
+    d(2),
+    e(3),
+    f(4),
+    h(5),
+    n(6),
+    r(7),
+    s(8),
+    w(9),
+    x(10),
+    y(11),
+    H(12),
+    I(13),
+    J(14),
+    K(16);
 
-    static {
-        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)), 13)), 14)));
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    cph(int i) {
+        this.a = i;
     }
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "<" + cph.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

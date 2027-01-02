@@ -1,27 +1,38 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class e64 implements v19 {
+public final /* synthetic */ class e64 implements j96, w07 {
     public final /* synthetic */ byte a;
-    public final v9 b;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ e64(v9 v9Var, byte b) {
-        this.a = b;
-        this.b = v9Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ e64(int i, si8 si8Var, si8 si8Var2) {
+        this.a = i;
+        this.b = si8Var;
+        this.c = si8Var2;
     }
 
-    @Override // w19
-    public final Object get() {
+    @Override // w07
+    public final void a(ey6 ey6Var, int i) {
+        ((a17) this.b).S(ey6Var, i, this.a, (x07) this.c);
+    }
+
+    @Override // j96
+    public final void invoke(Object obj) {
+        si8 si8Var = (si8) this.b;
+        si8 si8Var2 = (si8) this.c;
+        ri8 ri8Var = (ri8) obj;
         byte b = this.a;
-        v9 v9Var = this.b;
-        switch (b) {
-            case 0:
-                return new d64((x19) v9Var.a);
-            default:
-                return new le6((Context) v9Var.a);
-        }
+        ri8Var.m(b);
+        ri8Var.A(b, si8Var, si8Var2);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ e64(a17 a17Var, int i, x07 x07Var) {
+        this.b = a17Var;
+        this.a = i;
+        this.c = x07Var;
     }
 }

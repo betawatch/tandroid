@@ -1,79 +1,78 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import java.util.HashMap;
+import android.text.TextUtils;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final class mk2 extends CharacterStyle {
-    public final int a;
+public final class mk2 {
+    public static ArrayList f;
+    public final String a;
+    public final int b;
+    public final int c;
+    public final int[] d;
+    public final ArrayList e = new ArrayList();
 
-    public mk2(int i) {
-        this.a = i;
+    public mk2(String str) {
+        str = str == null ? "." : str;
+        this.a = str;
+        String[] split = str.split("/");
+        int length = split.length;
+        this.c = length;
+        this.d = new int[length];
+        int i = 0;
+        for (int i2 = 0; i2 < split.length; i2++) {
+            this.d[i2] = split[i2].length();
+            i = Math.max(i, split[i2].length());
+        }
+        this.b = i;
+        for (int i3 = 0; i3 < split.length; i3++) {
+            for (int i4 = 0; i4 < split[i3].length(); i4++) {
+                this.e.add(new lk2(this, i4, i3));
+            }
+        }
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        int i;
-        HashMap hashMap = gs8.b;
-        int i2 = this.a & ws7.d4;
-        switch (i2) {
-            case 8:
-            case 18:
-                i2 = 1;
-                break;
-            case 9:
-            case 10:
-            case 14:
-            case 15:
-                i2 = 3;
-                break;
-            case 11:
-            case 13:
-                i2 = 7;
-                break;
-            case 12:
-            case 16:
-            case 17:
-            case 19:
-                i2 = 4;
-                break;
-            case 20:
-                i2 = 6;
-                break;
-            case 21:
-                i2 = 2;
-                break;
+    public static ArrayList a() {
+        if (f == null) {
+            ArrayList arrayList = new ArrayList();
+            f = arrayList;
+            arrayList.add(new mk2("./."));
+            f.add(new mk2(".."));
+            f.add(new mk2("../."));
+            f.add(new mk2("./.."));
+            f.add(new mk2("././."));
+            f.add(new mk2("..."));
+            f.add(new mk2("../.."));
+            f.add(new mk2("./../.."));
+            f.add(new mk2("../../."));
+            f.add(new mk2("../../.."));
+            boolean z = i21.a;
         }
-        switch (i2) {
-            case 1:
-                i = ave.rl;
-                break;
-            case 2:
-                i = ave.sl;
-                break;
-            case 3:
-                i = ave.tl;
-                break;
-            case 4:
-                i = ave.ul;
-                break;
-            case 5:
-                i = ave.vl;
-                break;
-            case 6:
-                i = ave.wl;
-                break;
-            case 7:
-                i = ave.xl;
-                break;
-            default:
-                i = -1;
-                break;
+        return f;
+    }
+
+    public static int b() {
+        ArrayList a = a();
+        int size = a.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = a.get(i2);
+            i2++;
+            i = Math.max(i, ((mk2) obj).e.size());
         }
-        if (i >= 0) {
-            textPaint.setColor(ave.v0(null, i, false));
+        return i;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof mk2)) {
+            return false;
         }
+        return TextUtils.equals(this.a, ((mk2) obj).a);
+    }
+
+    public final String toString() {
+        return this.a;
     }
 }

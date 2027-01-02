@@ -6,7 +6,7 @@ import android.os.IInterface;
 import android.os.Parcel;
 import androidx.car.app.IOnDoneCallback;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public interface IInputCallback extends IInterface {
     public static final String DESCRIPTOR = "androidx$car$app$model$IInputCallback".replace('$', '.');
@@ -15,12 +15,12 @@ public interface IInputCallback extends IInterface {
 
     void onInputTextChanged(String str, IOnDoneCallback iOnDoneCallback);
 
-    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+    /* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
     public static abstract class Stub extends Binder implements IInputCallback {
         static final int TRANSACTION_onInputSubmitted = 3;
         static final int TRANSACTION_onInputTextChanged = 2;
 
-        /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+        /* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
         private static class Proxy implements IInputCallback {
             private IBinder mRemote;
 
@@ -103,7 +103,7 @@ public interface IInputCallback extends IInterface {
         }
     }
 
-    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+    /* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
     public static class Default implements IInputCallback {
         @Override // android.os.IInterface
         public IBinder asBinder() {

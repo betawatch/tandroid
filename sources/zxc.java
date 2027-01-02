@@ -2,23 +2,57 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class zxc extends xxc {
+public final class zxc extends TLObject {
+    public long bot_id;
+    public int commission_permille;
+    public ayc daily_revenue_per_user = xci.b(0);
+    public int duration_months;
+    public int end_date;
+    public int flags;
+
+    public static zxc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (zxc) TLObject.TLdeserialize("starRefProgram", -586389774 != i ? null : new zxc(), inputSerializedData, i, z);
+    }
+
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "starsTonAmount";
+        return "starRefProgram";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.amount = inputSerializedData.readInt64(z);
+        this.flags = inputSerializedData.readInt32(z);
+        this.bot_id = inputSerializedData.readInt64(z);
+        this.commission_permille = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.duration_months = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.end_date = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.daily_revenue_per_user = ayc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1957618656);
-        outputSerializedData.writeInt64(this.amount);
+        outputSerializedData.writeInt32(-586389774);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt64(this.bot_id);
+        outputSerializedData.writeInt32(this.commission_permille);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.duration_months);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.end_date);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.daily_revenue_per_user.serializeToStream(outputSerializedData);
+        }
     }
 }

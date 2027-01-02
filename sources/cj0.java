@@ -1,24 +1,8 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class cj0 extends e4 {
-    public static final Parcelable.Creator<cj0> CREATOR = new veg((byte) 18);
-    public final PendingIntent a;
-
-    public cj0(PendingIntent pendingIntent) {
-        z6i.h(pendingIntent);
-        this.a = pendingIntent;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.k(parcel, 1, this.a, i);
-        o8i.s(parcel, r);
-    }
+public final class cj0 extends IOException {
 }

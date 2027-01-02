@@ -1,294 +1,60 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.Crop.CropAreaView;
+import android.database.ContentObserver;
+import android.database.Cursor;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public abstract class z33 extends FrameLayout {
-    public final d43 H;
-    public boolean I;
-    public final deb a;
-    public bf8 b;
-    public final un c;
-    public final un d;
-    public final y33 e;
-    public final FrameLayout f;
-    public final r33 h;
-    public final c43 n;
-    public final FrameLayout r;
-    public float s;
-    public final int[] w;
-    public final int[] x;
-    public final int[] y;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class z33 extends ContentObserver {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public z33(Context context, deb debVar) {
-        super(context);
-        this.s = 0.0f;
-        final byte b = 2;
-        this.w = new int[2];
-        this.x = new int[2];
-        this.y = new int[2];
-        this.H = new d43();
-        this.a = debVar;
-        y33 y33Var = new y33(this, context);
-        this.e = y33Var;
-        t43 t43Var = t43.h;
-        this.c = new un(y33Var, 0L, 320L, t43Var);
-        this.d = new un(y33Var, 0L, 320L, t43Var);
-        final byte b2 = 1;
-        r33 r33Var = new r33(this, context, b2);
-        this.h = r33Var;
-        r33Var.setListener(new dig(this));
-        addView(r33Var);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.f = frameLayout;
-        addView(frameLayout, g2i.e(-1, -1, ws7.D1));
-        c43 c43Var = new c43(context);
-        this.n = c43Var;
-        c43Var.setListener(new s33(this, b2));
-        frameLayout.addView(c43Var, g2i.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 52.0f));
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        this.r = frameLayout2;
-        frameLayout.addView(frameLayout2, g2i.d(-1, 52.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        os2.t(textView, 1, 14.0f);
-        final byte b3 = 0;
-        textView.setBackground(ave.d0(-12763843, 0, -1));
-        textView.setTextColor(-1);
-        textView.setText(rf6.M0(2131752532, null));
-        textView.setPadding(pm.M(12.0f), 0, pm.M(12.0f), 0);
-        frameLayout2.addView(textView, g2i.e(-2, -1, ws7.z1));
-        textView.setOnClickListener(new View.OnClickListener(this) { // from class: x33
-            public final /* synthetic */ z33 b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z33(zcb zcbVar) {
+        super(new Handler());
+        this.a = (byte) 0;
+        this.b = zcbVar;
+    }
 
-            {
-                this.b = this;
-            }
+    @Override // android.database.ContentObserver
+    public final boolean deliverSelfNotifications() {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return super.deliverSelfNotifications();
+        }
+    }
 
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b4 = b3;
-                z33 z33Var = this.b;
-                switch (b4) {
-                    case 0:
-                        ((aeb) z33Var).J.l0(-1, false, true);
-                        break;
-                    case 1:
-                        z33Var.h.l(true);
-                        c43 c43Var2 = z33Var.n;
-                        c43Var2.setRotated(false);
-                        c43Var2.setMirrored(false);
-                        c43Var2.b(0.0f);
-                        break;
-                    default:
-                        bf8 bf8Var = z33Var.b;
-                        if (bf8Var != null) {
-                            bf8Var.M0 = new wr6();
-                            z33Var.h.a(z33Var.b.M0);
-                            bf8 bf8Var2 = z33Var.b;
-                            bf8Var2.M0.z = bf8Var2.getOrientation();
-                            z33Var.b.k();
-                            z33Var.b.requestLayout();
-                            z33Var.b.E0.requestLayout();
-                            z33Var.b.E0.invalidate();
-                            z33Var.b.E0.post(new p92(z33Var, (byte) 25));
-                        }
-                        ((aeb) z33Var).J.l0(-1, false, true);
-                        break;
+    @Override // android.database.ContentObserver
+    public final void onChange(boolean z) {
+        Cursor cursor;
+        switch (this.a) {
+            case 0:
+                zcb zcbVar = (zcb) this.b;
+                if (!zcbVar.b || (cursor = zcbVar.c) == null || cursor.isClosed()) {
+                    return;
                 }
-            }
-        });
-        TextView textView2 = new TextView(context);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTypeface(pm.o());
-        textView2.setBackground(ave.d0(-12763843, 0, -1));
-        textView2.setTextColor(-1);
-        textView2.setText(rf6.M0(2131751619, null));
-        textView2.setPadding(pm.M(12.0f), 0, pm.M(12.0f), 0);
-        frameLayout2.addView(textView2, g2i.e(-2, -1, ws7.x1));
-        textView2.setOnClickListener(new View.OnClickListener(this) { // from class: x33
-            public final /* synthetic */ z33 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b4 = b2;
-                z33 z33Var = this.b;
-                switch (b4) {
-                    case 0:
-                        ((aeb) z33Var).J.l0(-1, false, true);
-                        break;
-                    case 1:
-                        z33Var.h.l(true);
-                        c43 c43Var2 = z33Var.n;
-                        c43Var2.setRotated(false);
-                        c43Var2.setMirrored(false);
-                        c43Var2.b(0.0f);
-                        break;
-                    default:
-                        bf8 bf8Var = z33Var.b;
-                        if (bf8Var != null) {
-                            bf8Var.M0 = new wr6();
-                            z33Var.h.a(z33Var.b.M0);
-                            bf8 bf8Var2 = z33Var.b;
-                            bf8Var2.M0.z = bf8Var2.getOrientation();
-                            z33Var.b.k();
-                            z33Var.b.requestLayout();
-                            z33Var.b.E0.requestLayout();
-                            z33Var.b.E0.invalidate();
-                            z33Var.b.E0.post(new p92(z33Var, (byte) 25));
-                        }
-                        ((aeb) z33Var).J.l0(-1, false, true);
-                        break;
+                zcbVar.a = zcbVar.c.requery();
+                return;
+            case 1:
+                pm.h3(new sh4(this, (byte) 18));
+                return;
+            default:
+                ejg ejgVar = (ejg) this.b;
+                synchronized (ejgVar.d) {
+                    ejgVar.e = null;
                 }
-            }
-        });
-        TextView textView3 = new TextView(context);
-        textView3.setTextSize(1, 14.0f);
-        textView3.setTypeface(pm.o());
-        textView3.setBackground(ave.d0(-12763843, 0, -1));
-        textView3.setTextColor(-15098625);
-        textView3.setText(rf6.M0(2131744102, null));
-        textView3.setPadding(pm.M(12.0f), 0, pm.M(12.0f), 0);
-        frameLayout2.addView(textView3, g2i.e(-2, -1, ws7.B1));
-        textView3.setOnClickListener(new View.OnClickListener(this) { // from class: x33
-            public final /* synthetic */ z33 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b4 = b;
-                z33 z33Var = this.b;
-                switch (b4) {
-                    case 0:
-                        ((aeb) z33Var).J.l0(-1, false, true);
-                        break;
-                    case 1:
-                        z33Var.h.l(true);
-                        c43 c43Var2 = z33Var.n;
-                        c43Var2.setRotated(false);
-                        c43Var2.setMirrored(false);
-                        c43Var2.b(0.0f);
-                        break;
-                    default:
-                        bf8 bf8Var = z33Var.b;
-                        if (bf8Var != null) {
-                            bf8Var.M0 = new wr6();
-                            z33Var.h.a(z33Var.b.M0);
-                            bf8 bf8Var2 = z33Var.b;
-                            bf8Var2.M0.z = bf8Var2.getOrientation();
-                            z33Var.b.k();
-                            z33Var.b.requestLayout();
-                            z33Var.b.E0.requestLayout();
-                            z33Var.b.E0.invalidate();
-                            z33Var.b.E0.post(new p92(z33Var, (byte) 25));
-                        }
-                        ((aeb) z33Var).J.l0(-1, false, true);
-                        break;
-                }
-            }
-        });
-        new LinearLayout(context);
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public int getCurrentHeight() {
-        bf8 bf8Var = this.b;
-        if (bf8Var == null) {
-            return 1;
+                ((ejg) this.b).b();
+                return;
         }
-        return (bf8Var.getOrientation() == 90 || this.b.getOrientation() == 270) ? this.b.getContentWidth() : this.b.getContentHeight();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public int getCurrentWidth() {
-        bf8 bf8Var = this.b;
-        if (bf8Var == null) {
-            return 1;
-        }
-        return (bf8Var.getOrientation() == 90 || this.b.getOrientation() == 270) ? this.b.getContentHeight() : this.b.getContentWidth();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-    }
-
-    public float getAppearProgress() {
-        return this.s;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        float M = pm.M(52.0f);
-        r33 r33Var = this.h;
-        r33Var.setTopPadding(M);
-        r33Var.setBottomPadding(pm.M(116.0f) + this.f.getPaddingBottom());
-        super.onLayout(z, i, i2, i3, i4);
-    }
-
-    public void set(bf8 bf8Var) {
-        if (bf8Var == null) {
-            return;
-        }
-        this.b = bf8Var;
-        setVisibility(0);
-        this.I = false;
-        r33 r33Var = this.h;
-        r33Var.N = true;
-        getLocationOnScreen(this.w);
-        this.a.getLocationOnScreen(this.x);
-        bf8Var.getLocationOnScreen(this.y);
-        wr6 wr6Var = bf8Var.M0;
-        if (wr6Var == null) {
-            wr6Var = null;
-        }
-        r33Var.p(bf8Var.getOrientation(), this.H, wr6Var);
-        float rotation = r33Var.getRotation();
-        c43 c43Var = this.n;
-        c43Var.setRotation(rotation);
-        un unVar = this.c;
-        if (wr6Var != null) {
-            c43Var.b(wr6Var.d);
-            c43Var.setRotated(wr6Var.k != 0);
-            c43Var.setMirrored(wr6Var.l);
-            unVar.g(wr6Var.l, false);
-        } else {
-            c43Var.b(0.0f);
-            c43Var.setRotated(false);
-            c43Var.setMirrored(false);
-            unVar.getClass();
-            unVar.f(false, 0.0f);
-        }
-        r33Var.r(false);
-        y33 y33Var = this.e;
-        y33Var.setVisibility(0);
-        y33Var.invalidate();
-    }
-
-    public void setAppearProgress(float f) {
-        if (Math.abs(this.s - f) < 0.001f) {
-            return;
-        }
-        this.s = f;
-        this.e.invalidate();
-        r33 r33Var = this.h;
-        CropAreaView cropAreaView = r33Var.a;
-        CropAreaView cropAreaView2 = r33Var.a;
-        cropAreaView.setDimAlpha(0.5f * f);
-        cropAreaView2.setFrameAlpha(f);
-        cropAreaView2.invalidate();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ z33(Object obj, byte b) {
+        super(null);
+        this.a = b;
+        this.b = obj;
     }
 }

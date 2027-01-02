@@ -1,91 +1,45 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Arrays;
+import android.content.Context;
+import j$.util.function.IntConsumer$-CC;
+import java.lang.ref.WeakReference;
+import java.util.function.IntConsumer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class l64 implements gj7 {
-    public static final qq4 g;
-    public static final qq4 h;
-    public final String a;
-    public final String b;
-    public final long c;
-    public final long d;
-    public final byte[] e;
-    public int f;
+public final class l64 {
+    public final WeakReference a;
+    public final j64 b;
+    public final /* synthetic */ m64 c;
 
-    static {
-        pq4 pq4Var = new pq4();
-        pq4Var.s = rj7.n("application/id3");
-        g = new qq4(pq4Var);
-        pq4 pq4Var2 = new pq4();
-        pq4Var2.s = rj7.n("application/x-scte35");
-        h = new qq4(pq4Var2);
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v1, types: [j64, java.util.function.IntConsumer] */
+    public l64(m64 m64Var, Context context) {
+        this.c = m64Var;
+        this.a = new WeakReference(context);
+        ?? r0 = new IntConsumer() { // from class: j64
+            @Override // java.util.function.IntConsumer
+            public final void accept(int i) {
+                m64 m64Var2 = l64.this.c;
+                if (m64Var2.i0) {
+                    return;
+                }
+                m64Var2.n1(1, 19, Integer.valueOf(i));
+            }
+
+            public final /* synthetic */ IntConsumer andThen(IntConsumer intConsumer) {
+                return IntConsumer$-CC.$default$andThen(this, intConsumer);
+            }
+        };
+        this.b = r0;
+        context.registerDeviceIdChangeListener(new k64(m64Var.v.a(m64Var.t, null), (byte) 0), r0);
     }
 
-    public l64(String str, String str2, long j, long j2, byte[] bArr) {
-        this.a = str;
-        this.b = str2;
-        this.c = j;
-        this.d = j2;
-        this.e = bArr;
-    }
-
-    @Override // gj7
-    public final qq4 a() {
-        String str = this.a;
-        str.getClass();
-        switch (str) {
-            case "urn:scte:scte35:2014:bin":
-                return h;
-            case "https://aomedia.org/emsg/ID3":
-            case "https://developer.apple.com/streaming/emsg-id3":
-                return g;
-            default:
-                return null;
+    public final void a() {
+        Context context = (Context) this.a.get();
+        if (context == null) {
+            return;
         }
-    }
-
-    @Override // gj7
-    public final byte[] c() {
-        if (a() != null) {
-            return this.e;
-        }
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || l64.class != obj.getClass()) {
-            return false;
-        }
-        l64 l64Var = (l64) obj;
-        return this.c == l64Var.c && this.d == l64Var.d && Objects.equals(this.a, l64Var.a) && this.b.equals(l64Var.b) && Arrays.equals(this.e, l64Var.e);
-    }
-
-    public final int hashCode() {
-        int i = this.f;
-        if (i != 0) {
-            return i;
-        }
-        String str = this.a;
-        int k = os2.k((527 + (str != null ? str.hashCode() : 0)) * 31, 31, this.b);
-        long j = this.c;
-        int i2 = (k + ((int) (j ^ (j >>> 32)))) * 31;
-        long j2 = this.d;
-        int hashCode = Arrays.hashCode(this.e) + ((i2 + ((int) (j2 ^ (j2 >>> 32)))) * 31);
-        this.f = hashCode;
-        return hashCode;
-    }
-
-    public final String toString() {
-        return "EMSG: scheme=" + this.a + ", id=" + this.d + ", durationMs=" + this.c + ", value=" + this.b;
-    }
-
-    @Override // gj7
-    public final void b(cx6 cx6Var) {
+        context.unregisterDeviceIdChangeListener(this.b);
     }
 }

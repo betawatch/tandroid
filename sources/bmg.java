@@ -1,33 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class bmg extends qp2 {
-    public final /* synthetic */ byte f;
-    public final /* synthetic */ sp2 h;
+import java.util.Iterator;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ bmg(sp2 sp2Var, byte b) {
-        super(sp2Var, (char) 0);
-        this.f = b;
-        this.h = sp2Var;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class bmg extends dlg {
+    public final transient img r;
+    public final transient fmg s;
+
+    public bmg(img imgVar, fmg fmgVar) {
+        super((byte) 2);
+        this.r = imgVar;
+        this.s = fmgVar;
     }
 
-    @Override // qp2
-    public final Object b(int i) {
-        byte b = this.f;
-        sp2 sp2Var = this.h;
-        switch (b) {
-            case 0:
-                Object[] objArr = sp2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new ang(sp2Var, i);
-            default:
-                Object[] objArr2 = sp2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
-        }
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.r.get(obj) != null;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.s.listIterator(0);
+    }
+
+    @Override // adg
+    public final int p(Object[] objArr) {
+        return this.s.p(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.r.h;
     }
 }

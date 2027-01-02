@@ -1,47 +1,16 @@
 // default package
 
-import java.util.HashSet;
+import android.content.ComponentName;
+import android.os.IBinder;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lr7 implements yjf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pr7 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class lr7 {
+    public final ComponentName a;
+    public final IBinder b;
 
-    public /* synthetic */ lr7(pr7 pr7Var, byte b) {
-        this.a = b;
-        this.b = pr7Var;
-    }
-
-    @Override // yjf
-    public final void a(Object obj) {
-        byte b = this.a;
-        pr7 pr7Var = this.b;
-        switch (b) {
-            case 0:
-                pr7Var.m0((HashSet) obj);
-                break;
-            case 1:
-                pr7Var.s0((String) obj);
-                break;
-            case 2:
-                int parseInt = Integer.parseInt((String) obj);
-                HashSet hashSet = pr7Var.s;
-                if (!hashSet.remove(Integer.valueOf(parseInt))) {
-                    hashSet.add(Integer.valueOf(parseInt));
-                }
-                pr7Var.k0();
-                break;
-            case 3:
-                pr7Var.n0((String) obj);
-                break;
-            case 4:
-                pr7Var.o0((String) obj);
-                break;
-            default:
-                pr7Var.f = true;
-                pr7Var.L = ((Integer) obj).intValue();
-                break;
-        }
+    public lr7(ComponentName componentName, IBinder iBinder) {
+        this.a = componentName;
+        this.b = iBinder;
     }
 }

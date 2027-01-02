@@ -1,29 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class op2 extends qp2 {
-    public final /* synthetic */ byte f;
-    public final /* synthetic */ sp2 h;
+public final /* synthetic */ class op2 implements eq2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ op2(sp2 sp2Var, byte b) {
-        super(sp2Var);
-        this.f = b;
-        this.h = sp2Var;
+    public /* synthetic */ op2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // qp2
-    public final Object a(int i) {
-        byte b = this.f;
-        sp2 sp2Var = this.h;
-        switch (b) {
-            case 0:
-                return sp2Var.g(i);
-            case 1:
-                return new rp2(sp2Var, i);
-            default:
-                return sp2Var.l(i);
-        }
+    @Override // eq2
+    public final Object G(ll2 ll2Var) {
+        byte b = this.a;
+        return this.b;
     }
 }

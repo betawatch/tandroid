@@ -1,150 +1,30 @@
 // default package
 
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Matrix;
-import android.graphics.Outline;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.Gravity;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class xt9 {
+    public static final xt9 a;
+    public static final xt9 b;
+    public static final xt9 c;
+    public static final /* synthetic */ xt9[] d;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class xt9 extends Drawable {
-    public final Bitmap a;
-    public final BitmapShader d;
-    public float f;
-    public final int j;
-    public final int k;
-    public final byte b = 119;
-    public final Paint c = new Paint(3);
-    public final Matrix e = new Matrix();
-    public final Rect g = new Rect();
-    public final RectF h = new RectF();
-    public boolean i = true;
-
-    public xt9(Resources resources, Bitmap bitmap) {
-        int i = resources != null ? resources.getDisplayMetrics().densityDpi : ws7.p2;
-        this.a = bitmap;
-        if (bitmap == null) {
-            this.k = -1;
-            this.j = -1;
-            this.d = null;
-        } else {
-            this.j = bitmap.getScaledWidth(i);
-            this.k = bitmap.getScaledHeight(i);
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            this.d = new BitmapShader(bitmap, tileMode, tileMode);
-        }
+    static {
+        xt9 xt9Var = new xt9("NETWORK_UNMETERED", 0);
+        a = xt9Var;
+        xt9 xt9Var2 = new xt9("DEVICE_IDLE", 1);
+        b = xt9Var2;
+        xt9 xt9Var3 = new xt9("DEVICE_CHARGING", 2);
+        c = xt9Var3;
+        d = new xt9[]{xt9Var, xt9Var2, xt9Var3};
     }
 
-    public final void a() {
-        if (this.i) {
-            Gravity.apply(this.b, this.j, this.k, getBounds(), this.g, 0);
-            Rect rect = this.g;
-            RectF rectF = this.h;
-            rectF.set(rect);
-            BitmapShader bitmapShader = this.d;
-            if (bitmapShader != null) {
-                float f = rectF.left;
-                float f2 = rectF.top;
-                Matrix matrix = this.e;
-                matrix.setTranslate(f, f2);
-                float width = rectF.width();
-                Bitmap bitmap = this.a;
-                matrix.preScale(width / bitmap.getWidth(), rectF.height() / bitmap.getHeight());
-                bitmapShader.setLocalMatrix(matrix);
-                this.c.setShader(bitmapShader);
-            }
-            this.i = false;
-        }
+    public static xt9 valueOf(String str) {
+        return (xt9) Enum.valueOf(xt9.class, str);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Bitmap bitmap = this.a;
-        if (bitmap == null) {
-            return;
-        }
-        a();
-        Paint paint = this.c;
-        if (paint.getShader() == null) {
-            canvas.drawBitmap(bitmap, (Rect) null, this.g, paint);
-            return;
-        }
-        RectF rectF = this.h;
-        float f = this.f;
-        canvas.drawRoundRect(rectF, f, f, paint);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        return this.c.getAlpha();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final ColorFilter getColorFilter() {
-        return this.c.getColorFilter();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return this.k;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return this.j;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        Bitmap bitmap;
-        return (this.b != 119 || (bitmap = this.a) == null || bitmap.hasAlpha() || this.c.getAlpha() < 255 || this.f > 0.05f) ? -3 : -1;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void getOutline(Outline outline) {
-        a();
-        outline.setRoundRect(this.g, this.f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.i = true;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        Paint paint = this.c;
-        if (i != paint.getAlpha()) {
-            paint.setAlpha(i);
-            invalidateSelf();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setDither(boolean z) {
-        this.c.setDither(z);
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setFilterBitmap(boolean z) {
-        this.c.setFilterBitmap(z);
-        invalidateSelf();
+    public static xt9[] values() {
+        return (xt9[]) d.clone();
     }
 }

@@ -1,306 +1,197 @@
 // default package
 
-import androidx.media3.decoder.SimpleDecoderOutputBuffer;
-import java.util.ArrayDeque;
-import java.util.concurrent.Executor;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class epa implements da3 {
-    public final hg4 a;
-    public final ia3[] e;
-    public final ka3[] f;
-    public int g;
-    public int h;
-    public ia3 i;
-    public ga3 j;
-    public boolean k;
-    public boolean l;
-    public int m;
-    public Executor o;
-    public dpa p;
-    public dpa q;
-    public final Object b = new Object();
-    public long n = -9223372036854775807L;
-    public final ArrayDeque c = new ArrayDeque();
-    public final ArrayDeque d = new ArrayDeque();
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public abstract class epa {
+    public static final float[][] a;
+    public static final hm6 b;
 
-    public epa(ia3[] ia3VarArr, ka3[] ka3VarArr) {
-        this.e = ia3VarArr;
-        this.g = ia3VarArr.length;
-        for (int i = 0; i < this.g; i++) {
-            this.e[i] = f();
+    static {
+        float[][] fArr = {new float[]{83.33f, 24.0f, 27.33f, 0.22f, 68.66f, 75.33f, 25.33f, 0.21f, 0.0f, 86.0f, 25.33f, 0.12f, -68.66f, 75.33f, 25.33f, 0.21f, -82.66f, 13.66f, 27.33f, 0.22f, -80.0f, -33.33f, 20.0f, 0.24f, -46.5f, -63.16f, 27.0f, 0.21f, 1.0f, -82.66f, 20.0f, 0.15f, 46.5f, -63.16f, 27.0f, 0.21f, 80.0f, -33.33f, 19.33f, 0.24f, 115.66f, -63.0f, 20.0f, 0.15f, 134.0f, -10.66f, 20.0f, 0.18f, 118.66f, 55.66f, 20.0f, 0.15f, 124.33f, 98.33f, 20.0f, 0.11f, -128.0f, 98.33f, 20.0f, 0.11f, -108.0f, 55.66f, 20.0f, 0.15f, -123.33f, -10.66f, 20.0f, 0.18f, -116.0f, -63.33f, 20.0f, 0.15f}, new float[]{27.33f, -57.66f, 20.0f, 0.12f, 59.0f, -32.0f, 19.33f, 0.22f, 77.0f, 4.33f, 22.66f, 0.2f, 100.0f, 40.33f, 18.0f, 0.12f, 58.66f, 59.0f, 20.0f, 0.18f, 73.33f, 100.33f, 22.66f, 0.15f, 75.0f, 155.0f, 22.0f, 0.11f, -27.33f, -57.33f, 20.0f, 0.12f, -59.0f, -32.33f, 19.33f, 0.2f, -77.0f, 4.66f, 23.33f, 0.2f, -98.66f, 41.0f, 18.66f, 0.12f, -58.0f, 59.33f, 19.33f, 0.18f, -73.33f, 100.0f, 22.0f, 0.15f, -75.66f, 155.0f, 22.0f, 0.11f}, new float[]{-0.83f, -52.16f, 12.33f, 0.2f, 26.66f, -40.33f, 16.0f, 0.2f, 44.16f, -20.5f, 12.33f, 0.2f, 53.0f, 7.33f, 16.0f, 0.2f, 31.0f, 23.66f, 14.66f, 0.2f, 0.0f, 32.0f, 13.33f, 0.2f, -29.0f, 23.66f, 14.0f, 0.2f, -53.0f, 7.33f, 16.0f, 0.2f, -44.5f, -20.16f, 12.33f, 0.2f, -27.33f, -40.33f, 16.0f, 0.2f, 43.66f, 50.0f, 14.66f, 0.2f, -41.66f, 48.0f, 14.66f, 0.2f}, new float[]{-0.16f, -103.5f, 20.33f, 0.15f, 39.66f, -77.33f, 26.66f, 0.15f, 70.66f, -46.33f, 21.33f, 0.15f, 84.5f, -3.83f, 29.66f, 0.15f, 65.33f, 56.33f, 24.66f, 0.15f, 0.0f, 67.66f, 24.66f, 0.15f, -65.66f, 56.66f, 24.66f, 0.15f, -85.0f, -4.0f, 29.33f, 0.15f, -70.66f, -46.33f, 21.33f, 0.15f, -40.33f, -77.66f, 26.66f, 0.15f, 62.66f, -109.66f, 21.33f, 0.11f, 103.166f, -67.5f, 20.33f, 0.11f, 110.33f, 37.66f, 20.66f, 0.11f, 94.166f, 91.16f, 20.33f, 0.11f, 38.83f, 91.16f, 20.33f, 0.11f, 0.0f, 112.5f, 20.33f, 0.11f, -38.83f, 91.16f, 20.33f, 0.11f, -94.166f, 91.16f, 20.33f, 0.11f, -110.33f, 37.66f, 20.66f, 0.11f, -103.166f, -67.5f, 20.33f, 0.11f, -62.66f, -109.66f, 21.33f, 0.11f}};
+        a = fArr;
+        short s = 0;
+        for (float[] fArr2 : fArr) {
+            s = (short) Math.max((int) s, fArr2.length / 4);
         }
-        this.f = ka3VarArr;
-        this.h = ka3VarArr.length;
-        for (int i2 = 0; i2 < this.h; i2++) {
-            this.f[i2] = g();
-        }
-        hg4 hg4Var = new hg4(this);
-        this.a = hg4Var;
-        hg4Var.start();
+        b = new hm6(s, (byte) 3);
     }
 
-    @Override // da3
-    public final void a(long j) {
-        synchronized (this.b) {
-            a7i.q(this.g == this.e.length || this.k);
-            this.n = j;
-        }
-    }
-
-    @Override // da3
-    public final Object d() {
-        ia3 ia3Var;
-        synchronized (this.b) {
-            ga3 ga3Var = this.j;
-            if (ga3Var != null) {
-                throw ga3Var;
-            }
-            a7i.q(this.i == null);
-            int i = this.g;
-            if (i == 0) {
-                ia3Var = null;
-            } else {
-                ia3[] ia3VarArr = this.e;
-                int i2 = i - 1;
-                this.g = i2;
-                ia3Var = ia3VarArr[i2];
-            }
-            this.i = ia3Var;
-        }
-        return ia3Var;
-    }
-
-    public ia3 f() {
-        return new ia3(1, 0);
-    }
-
-    @Override // da3
-    public final void flush() {
-        synchronized (this.b) {
-            this.k = true;
-            this.m = 0;
-            ia3 ia3Var = this.i;
-            if (ia3Var != null) {
-                n(ia3Var, false);
-                this.i = null;
-            }
-            while (!this.c.isEmpty()) {
-                n((ia3) this.c.removeFirst(), false);
-            }
-            while (!this.d.isEmpty()) {
-                ((ka3) this.d.removeFirst()).release();
-            }
-        }
-    }
-
-    public ka3 g() {
-        return new SimpleDecoderOutputBuffer(new et3((Object) this, (byte) 20));
-    }
-
-    public ga3 h(Throwable th) {
-        return new qp5("Unexpected decode error", th);
-    }
-
-    public abstract ga3 i(ia3 ia3Var, ka3 ka3Var, boolean z);
-
-    public final boolean j() {
-        ga3 h;
-        synchronized (this.b) {
-            while (!this.l) {
-                if (!this.c.isEmpty() && this.h > 0) {
-                    break;
-                }
-                this.b.wait();
-            }
-            if (this.l) {
-                return false;
-            }
-            ia3 ia3Var = (ia3) this.c.removeFirst();
-            ka3[] ka3VarArr = this.f;
-            int i = this.h - 1;
-            this.h = i;
-            ka3 ka3Var = ka3VarArr[i];
-            boolean z = this.k;
-            this.k = false;
-            if (ia3Var.isEndOfStream()) {
-                ka3Var.addFlag(4);
-            } else {
-                ka3Var.timeUs = ia3Var.e;
-                if (ia3Var.isFirstSample()) {
-                    ka3Var.addFlag(TLObject.FLAG_27);
-                }
-                if (!l(ia3Var.e)) {
-                    ka3Var.shouldBeSkipped = true;
-                }
-                try {
-                    h = i(ia3Var, ka3Var, z);
-                } catch (OutOfMemoryError e) {
-                    h = h(e);
-                } catch (RuntimeException e2) {
-                    h = h(e2);
-                }
-                if (h != null) {
-                    synchronized (this.b) {
-                        this.j = h;
-                    }
-                    return false;
-                }
-            }
-            synchronized (this.b) {
-                if (this.k) {
-                    ka3Var.release();
-                } else {
-                    boolean z2 = ka3Var.shouldBeSkipped;
-                    int i2 = this.m;
-                    if (z2) {
-                        this.m = i2 + 1;
-                        ka3Var.release();
-                    } else {
-                        ka3Var.skippedOutputBufferCount = i2;
-                        this.m = 0;
-                        this.d.addLast(ka3Var);
-                        dpa dpaVar = this.p;
-                        Executor executor = this.o;
-                        if (dpaVar != null && executor != null) {
-                            executor.execute(dpaVar);
-                        }
-                    }
-                }
-                n(ia3Var, true);
-            }
-            return true;
-        }
-    }
-
-    @Override // da3
-    /* renamed from: k, reason: merged with bridge method [inline-methods] */
-    public final ka3 c() {
-        synchronized (this.b) {
-            ga3 ga3Var = this.j;
-            if (ga3Var != null) {
-                throw ga3Var;
-            }
-            if (this.d.isEmpty()) {
-                return null;
-            }
-            return (ka3) this.d.removeFirst();
-        }
-    }
-
-    public final boolean l(long j) {
-        boolean z;
-        synchronized (this.b) {
-            long j2 = this.n;
-            z = j2 == -9223372036854775807L || j >= j2;
-        }
-        return z;
-    }
-
-    @Override // da3
-    /* renamed from: m, reason: merged with bridge method [inline-methods] */
-    public final void e(ia3 ia3Var) {
-        synchronized (this.b) {
-            ga3 ga3Var = this.j;
-            if (ga3Var != null) {
-                throw ga3Var;
-            }
-            a7i.f(ia3Var == this.i);
-            this.c.addLast(ia3Var);
-            if (!this.c.isEmpty() && this.h > 0) {
-                this.b.notify();
-            }
-            this.i = null;
-        }
-    }
-
-    public final void n(ia3 ia3Var, boolean z) {
-        ia3Var.clear();
-        int i = this.g;
-        this.g = i + 1;
-        this.e[i] = ia3Var;
-        dpa dpaVar = this.q;
-        Executor executor = this.o;
-        if (!z || dpaVar == null || executor == null) {
+    public static void a(Canvas canvas, int i, Drawable drawable, float f, float f2, float f3, float f4) {
+        if (f3 <= 0.0f) {
             return;
         }
-        executor.execute(dpaVar);
-    }
-
-    public final void o(ka3 ka3Var) {
-        synchronized (this.b) {
-            ka3Var.clear();
-            ka3[] ka3VarArr = this.f;
-            int i = this.h;
-            this.h = i + 1;
-            ka3VarArr[i] = ka3Var;
-            if (!this.c.isEmpty() && this.h > 0) {
-                this.b.notify();
+        int i2 = 0;
+        while (true) {
+            float[] fArr = a[i];
+            if (i2 >= fArr.length) {
+                return;
             }
+            float f5 = fArr[i2];
+            float f6 = fArr[i2 + 1];
+            float f7 = fArr[i2 + 2];
+            float f8 = fArr[i2 + 3];
+            if (f < f2 && i == 0) {
+                f6 = f5;
+                f5 = f6;
+            }
+            float f9 = f5 * f4;
+            float f10 = f6 * f4;
+            float f11 = f7 * f4;
+            drawable.setBounds((int) (pm.M(f9) - (pm.M(f11) / 2.0f)), (int) (pm.M(f10) - (pm.M(f11) / 2.0f)), (int) ((pm.M(f11) / 2.0f) + pm.M(f9)), (int) ((pm.M(f11) / 2.0f) + pm.M(f10)));
+            drawable.setAlpha((int) Utilities.i(f3 * 255.0f * f8, 255.0f, 0.0f));
+            drawable.draw(canvas);
+            i2 += 4;
         }
     }
 
-    /* JADX WARN: Type inference failed for: r4v1, types: [dpa] */
-    /* JADX WARN: Type inference failed for: r4v2, types: [dpa] */
-    public final void p(final ca3 ca3Var, Executor executor) {
-        synchronized (this.b) {
-            this.o = executor;
-            final byte b = 0;
-            this.p = new Runnable() { // from class: dpa
-                @Override // java.lang.Runnable
-                public final void run() {
-                    byte b2 = b;
-                    ca3 ca3Var2 = ca3Var;
-                    switch (b2) {
-                        case 0:
-                            ca3Var2.a();
-                            break;
-                        default:
-                            ca3Var2.c();
-                            break;
-                    }
+    public static void b(Canvas canvas, int i, Paint paint, Bitmap bitmap, float f, float f2, float f3) {
+        hm6 hm6Var;
+        if (f3 <= 0.0f) {
+            return;
+        }
+        float width = bitmap.getWidth();
+        float height = bitmap.getHeight();
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            hm6Var = b;
+            if (i3 >= hm6Var.b) {
+                break;
+            }
+            hm6.c(0.0f, 0.0f, width, height, i3, (float[]) hm6Var.d);
+            i3++;
+        }
+        while (true) {
+            float[] fArr = a[i];
+            if (i2 >= fArr.length) {
+                v4.c(canvas, hm6Var, fArr.length / 4, paint);
+                return;
+            }
+            float f4 = fArr[i2];
+            float f5 = fArr[i2 + 1];
+            float f6 = fArr[i2 + 2];
+            float f7 = fArr[i2 + 3];
+            if (f < f2 && i == 0) {
+                f5 = f4;
+                f4 = f5;
+            }
+            float f8 = f4 * 1.0f;
+            float f9 = f5 * 1.0f;
+            float f10 = f6 * 1.0f;
+            int i4 = i2 / 4;
+            hm6.c(pm.M(f8) - (pm.M(f10) / 2.0f), pm.M(f9) - (pm.M(f10) / 2.0f), (pm.M(f10) / 2.0f) + pm.M(f8), (pm.M(f10) / 2.0f) + pm.M(f9), i4, (float[]) hm6Var.c);
+            hm6Var.F(i4, im2.p(-1, (int) (255.0f * f3 * f7)));
+            i2 += 4;
+        }
+    }
+
+    public static void c(Canvas canvas, cn cnVar, int i, float f, float f2, RectF rectF, float f3) {
+        float f4;
+        float f5;
+        float f6;
+        float f7 = f2;
+        if (f7 > 0.0f) {
+            float l = Utilities.l(((f7 >= 0.85f ? 1.0f : f7 / 0.85f) - 0.2f) / 0.8f);
+            float f8 = rectF.left;
+            float f9 = rectF.top;
+            float width = rectF.width();
+            float height = rectF.height();
+            float f10 = (width / 2.0f) + f8;
+            float f11 = (height / 2.0f) + f9;
+            float O = pm.O(96.0f);
+            float min = Math.min(f8, (i - O) / 2.0f);
+            float C = sr2.C(f, O, 2.0f, f9);
+            float max = Math.max(width, O);
+            float max2 = Math.max(height, O);
+            float f12 = max / 2.0f;
+            float f13 = min + f12;
+            float f14 = max2 / 2.0f;
+            float f15 = C + f14;
+            float O2 = pm.O(24.0f);
+            float O3 = pm.O(16.0f);
+            float O4 = pm.O(12.0f);
+            float O5 = pm.O(8.0f);
+            float f16 = O2 * 2.0f;
+            float f17 = f16 * 2.0f;
+            float f18 = (f16 + f12) * (-0.5f);
+            float f19 = (O3 + f14) * (-0.9396926f);
+            float f20 = C + max2;
+            float f21 = min - O3;
+            float f22 = max2 / 4.0f;
+            float f23 = (f15 - f22) - O5;
+            float f24 = min + max;
+            float f25 = f24 + O3;
+            float f26 = f15 + f22 + O5;
+            float f27 = min - f16;
+            float f28 = f24 + f16;
+            float f29 = f13 + f18;
+            float f30 = (C - f16) + O4;
+            float f31 = f13 - f18;
+            float f32 = (f20 + f16) - O4;
+            float f33 = f27 - O5;
+            float f34 = f15 + f19;
+            float f35 = f28 + O5;
+            float f36 = f15 - f19;
+            int i2 = 0;
+            float f37 = 1.0f;
+            float[] fArr = {f13, C - O2, 20.0f, f13, f20 + O2, 20.0f, f21, f23, 23.0f, f25, f23, 18.0f, f21, f26, 24.0f, f25 - pm.O(4.0f), f26, 24.0f, f27, f15, 19.0f, f28, f15, 19.0f, f29, f30, 17.0f, f31, f30, 17.0f, f29, f32, 20.0f, f31, f32, 20.0f, f33, f34, 20.0f, f35, f34, 19.0f, f33, f36, 21.0f, f35, f36, 18.0f, min - f17, f15, 19.0f, f24 + f17, f15, 19.0f};
+            float[] fArr2 = {0.02f, 0.42f, 0.0f, 0.32f, 0.0f, 0.4f, 0.0f, 0.4f, 0.0f, 0.4f, 0.0f, 0.4f, 0.14f, 0.6f, 0.16f, 0.64f, 0.14f, 0.7f, 0.14f, 0.9f, 0.2f, 0.75f, 0.2f, 0.85f, 0.09f, 0.45f, 0.09f, 0.45f, 0.09f, 0.45f, 0.11f, 0.45f, 0.14f, 0.75f, 0.2f, 0.8f};
+            int i3 = 0;
+            for (int i4 = 54; i3 < i4; i4 = 54) {
+                float f38 = fArr[i3];
+                float f39 = fArr[i3 + 1];
+                float O6 = pm.O(fArr[i3 + 2]) * 0.5f;
+                float f40 = fArr2[i2];
+                float f41 = fArr2[i2 + 1];
+                float f42 = f37 - l;
+                if (f42 < f40) {
+                    f4 = max2;
+                    f5 = f37;
+                } else {
+                    float l2 = f37 - Utilities.l((f42 - f40) / (f41 - f40));
+                    f4 = max2;
+                    f5 = l2;
                 }
-            };
-            final byte b2 = 1;
-            this.q = new Runnable() { // from class: dpa
-                @Override // java.lang.Runnable
-                public final void run() {
-                    byte b22 = b2;
-                    ca3 ca3Var2 = ca3Var;
-                    switch (b22) {
-                        case 0:
-                            ca3Var2.a();
-                            break;
-                        default:
-                            ca3Var2.c();
-                            break;
-                    }
+                float[] fArr3 = fArr;
+                if (i3 == 18 || i3 == 19 || i3 == 6 || i3 == 7) {
+                    f5 = q33.i.getInterpolation(f5);
                 }
-            };
-        }
-    }
-
-    public final void q(int i) {
-        int i2 = this.g;
-        ia3[] ia3VarArr = this.e;
-        a7i.q(i2 == ia3VarArr.length);
-        for (ia3 ia3Var : ia3VarArr) {
-            ia3Var.b(i);
-        }
-    }
-
-    @Override // da3
-    public void release() {
-        synchronized (this.b) {
-            this.l = true;
-            this.b.notify();
-        }
-        try {
-            this.a.join();
-        } catch (InterruptedException unused) {
-            Thread.currentThread().interrupt();
+                float f43 = l;
+                float f44 = f37;
+                float t = s98.t(f44, f7, pm.M(12.0f), f39);
+                if (f5 < f44) {
+                    f38 = pm.V1(f10, f38, q33.i.getInterpolation(f5));
+                    t = pm.V1(f11, t, f5);
+                    O6 = pm.V1(pm.O(8.0f), O6, f5);
+                }
+                if (t > f20 + pm.M(8.0f)) {
+                    f37 = 1.0f;
+                    f6 = 1.0f - Utilities.l((((t - C) - f4) - pm.M(8.0f)) / pm.M(56.0f));
+                } else {
+                    f37 = 1.0f;
+                    f6 = 1.0f;
+                }
+                float l3 = (f37 - Utilities.l(o3i.a(f13, f15, f38, t) / (max * 2.0f))) * f3 * 0.5f * f6;
+                if (f5 < f44) {
+                    l3 = pm.V1(0.0f, l3, f5);
+                }
+                cnVar.setBounds((int) (f38 - O6), (int) (t - O6), (int) (f38 + O6), (int) (t + O6));
+                cnVar.w = (int) (l3 * 255.0f);
+                cnVar.draw(canvas);
+                i3 += 3;
+                i2 += 2;
+                f7 = f2;
+                fArr = fArr3;
+                max2 = f4;
+                l = f43;
+            }
         }
     }
 }

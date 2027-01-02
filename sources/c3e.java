@@ -3,31 +3,44 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class c3e extends TLMethod {
-    public c0c channel;
-    public ArrayList<Integer> id = new ArrayList<>();
+    private int flags;
+    public boolean for_live_stories;
+    public boolean for_paid_reactions;
+    public r2c peer;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
+        ohd ohdVar;
+        if (-191450938 != i) {
+            ohdVar = null;
+        } else {
+            ohdVar = new ohd();
+            ohdVar.peers = new ArrayList<>();
+            ohdVar.chats = new ArrayList<>();
+            ohdVar.users = new ArrayList<>();
+        }
+        return (ohd) TLObject.TLdeserialize("channels.sendAsPeers", ohdVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "channels.readMessageContents";
+        return "channels.getSendAs";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-357180360);
-        this.channel.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.id);
+        outputSerializedData.writeInt32(-410672065);
+        int flag = TLObject.setFlag(this.flags, 1, this.for_paid_reactions);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.for_live_stories);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

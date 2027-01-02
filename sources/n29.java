@@ -1,661 +1,931 @@
 // default package
 
-import android.animation.TimeInterpolator;
-import android.animation.ValueAnimator;
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.net.Uri;
+import android.os.SystemClock;
+import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
-import android.text.method.PasswordTransformationMethod;
-import android.transition.ChangeBounds;
-import android.transition.Fade;
-import android.transition.Transition;
-import android.transition.TransitionManager;
-import android.transition.TransitionSet;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.io.UnsupportedEncodingException;
-import java.net.URLDecoder;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
-import org.telegram.messenger.Utilities;
+import java.util.List;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
 import org.telegram.messenger.beta.R;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.LaunchActivity;
+import org.webrtc.CameraEnumerator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class n29 extends e {
-    public float H;
-    public float[] I;
-    public boolean J;
-    public ValueAnimator K;
-    public ClipboardManager L;
-    public final boolean M;
-    public nia N;
-    public boolean O;
-    public ClipboardManager.OnPrimaryClipChangedListener P;
-    public int Q;
-    public EditTextBoldCursor[] a;
-    public l29 b;
-    public d96 c;
-    public LinearLayout d;
-    public iga[] e;
-    public hse[] f;
-    public pte h;
-    public pte n;
-    public soa r;
-    public h79[] s;
-    public int w;
-    public i29 x;
-    public String y;
+public final /* synthetic */ class n29 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public n29() {
-        super(null);
-        this.e = new iga[3];
-        this.f = new hse[2];
-        this.s = new h79[3];
-        this.H = 1.0f;
-        this.I = new float[2];
-        this.J = true;
-        this.P = new j29(this, (byte) 0);
-        this.N = new nia(i29.i);
-        this.M = true;
+    public /* synthetic */ n29(e7b e7bVar, jlb jlbVar, hg7 hg7Var, long j) {
+        this.a = (byte) 15;
+        this.d = e7bVar;
+        this.e = jlbVar;
+        this.b = hg7Var;
+        this.c = j;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(ave.D6));
-        hashSet.add(Integer.valueOf(ave.v6));
-        hashSet.add(Integer.valueOf(ave.V6));
-        hashSet.add(Integer.valueOf(ave.b7));
-        hashSet.add(Integer.valueOf(ave.a7));
-        hashSet.add(Integer.valueOf(ave.X6));
-        hashSet.add(Integer.valueOf(ave.n8));
-        hashSet.add(Integer.valueOf(ave.u8));
-        hashSet.add(Integer.valueOf(ave.p8));
-        hashSet.add(Integer.valueOf(ave.m8));
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        byte b;
-        hse[] hseVarArr = this.f;
-        nia niaVar = this.N;
-        iga[] igaVarArr = this.e;
-        h79[] h79VarArr = this.s;
-        final byte b2 = 1;
-        setHasOwnBackground(true);
-        this.simpleActionBar.setTitle(rf6.M0(2131746135, null));
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        fo5 fo5Var = this.parentLayout;
-        final byte b3 = 0;
-        if (fo5Var != null && ((ActionBarLayout) fo5Var).W0) {
-            this.simpleActionBar.setOccupyStatusBar(false);
-        }
-        this.simpleActionBar.setActionBarMenuOnItemClick(new po8(this, (byte) 10));
-        this.r = this.simpleActionBar.D(1, rf6.M0(2131745475, null), null, null);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        this.c = new d96(context);
-        l29 l29Var = new l29(context, this.c, this.resourceProvider, true);
-        this.b = l29Var;
-        l29Var.setDrawBackground(true);
-        this.b.setFillViewport(true);
-        this.b.setOverScrollMode(0);
-        pm.z3(this.b, ave.v0(null, ave.m8, false));
-        int i = -1;
-        frameLayout.addView(this.b, g2i.c(-1.0f, -1));
-        this.c.setOrientation(1);
-        this.b.addView(this.c, new FrameLayout.LayoutParams(-1, -2));
-        View.OnClickListener onClickListener = new View.OnClickListener(this) { // from class: k29
-            public final /* synthetic */ n29 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                String str;
-                byte b4 = b3;
-                n29 n29Var = this.b;
-                switch (b4) {
-                    case 0:
-                        n29Var.f0(i29.f(((Integer) view.getTag()).intValue()), true, null);
-                        break;
-                    default:
-                        i29 i29Var = n29Var.x;
-                        if (i29Var != null) {
-                            int i2 = i29Var.a;
-                            int i3 = 0;
-                            while (true) {
-                                EditTextBoldCursor[] editTextBoldCursorArr = n29Var.a;
-                                if (i3 >= editTextBoldCursorArr.length) {
-                                    EditTextBoldCursor editTextBoldCursor = editTextBoldCursorArr[0];
-                                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                                    n29Var.f0(i2, true, new uh7(n29Var, i2, (byte) 14));
-                                    break;
-                                } else {
-                                    if ((i2 != 1 || i3 != 4) && (i2 != 2 || (i3 != 2 && i3 != 3))) {
-                                        if (i3 == 0) {
-                                            str = n29Var.x.b;
-                                        } else if (i3 == 1) {
-                                            int i4 = n29Var.x.c;
-                                            if (i4 != 0) {
-                                                str = Integer.toString(i4);
-                                            }
-                                            str = null;
-                                        } else if (i3 == 2) {
-                                            str = n29Var.x.d;
-                                        } else if (i3 == 3) {
-                                            str = n29Var.x.e;
-                                        } else {
-                                            if (i3 == 4) {
-                                                str = n29Var.x.f;
-                                            }
-                                            str = null;
-                                        }
-                                        if (TextUtils.isEmpty(str)) {
-                                            n29Var.a[i3].setText((CharSequence) null);
-                                        } else {
-                                            try {
-                                                n29Var.a[i3].setText(URLDecoder.decode(str, "UTF-8"));
-                                            } catch (UnsupportedEncodingException unused) {
-                                                n29Var.a[i3].setText(str);
-                                            }
-                                        }
-                                    }
-                                    i3++;
+    private final void a() {
+        String str;
+        final j5b j5bVar = (j5b) this.d;
+        final yq yqVar = (yq) this.b;
+        Runnable runnable = (Runnable) this.e;
+        long j = this.c;
+        final byte b = 0;
+        int i = 0;
+        while (!j5bVar.i) {
+            try {
+                long i2 = j5bVar.i(j, 0L);
+                if (i2 < 0) {
+                    if (yqVar != null) {
+                        pm.h3(new Runnable() { // from class: u4b
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b2 = b;
+                                yq yqVar2 = yqVar;
+                                j5b j5bVar2 = j5bVar;
+                                switch (b2) {
+                                    case 0:
+                                        j5bVar2.m(yqVar2.b, (b5b) yqVar2.c, (qg2) yqVar2.d, null);
+                                        break;
+                                    default:
+                                        j5bVar2.m(yqVar2.b, (b5b) yqVar2.c, (qg2) yqVar2.d, null);
+                                        break;
                                 }
                             }
+                        });
+                        return;
+                    } else {
+                        if (i2 == -2) {
+                            pm.h3(new l3b(j5bVar, runnable, (byte) 14));
+                            return;
                         }
-                        break;
+                        return;
+                    }
                 }
-            }
-        };
-        int i2 = 0;
-        while (i2 < 3) {
-            int f = i29.f(i2);
-            h79 h79Var = new h79(context, null);
-            h79VarArr[i2] = h79Var;
-            bwe.R(h79Var, ave.L0(true), bwe.M(ave.X5), bwe.M(ave.c6), null);
-            h79VarArr[i2].setTag(Integer.valueOf(i2));
-            if (i2 == 0) {
-                h79VarArr[i2].c(rf6.M0(2131743195, null), f == this.w, true);
-            } else if (i2 == 1) {
-                h79VarArr[i2].c(rf6.M0(2131743192, null), f == this.w, true);
-            } else {
-                h79VarArr[i2].c(rf6.M0(2131743186, null), f == this.w, false);
-            }
-            this.c.addView(h79VarArr[i2], g2i.o(-1, 50));
-            h79VarArr[i2].setOnClickListener(onClickListener);
-            i2++;
-            i = -1;
-        }
-        iga igaVar = new iga(context, (dd8) null);
-        igaVarArr[0] = igaVar;
-        this.c.addView(igaVar, g2i.o(i, -2));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.d = linearLayout;
-        linearLayout.setOrientation(1);
-        this.d.setElevation(pm.M(1.0f));
-        this.d.setOutlineProvider(null);
-        this.c.addView(this.d, g2i.o(-1, -2));
-        int i3 = 5;
-        this.a = new EditTextBoldCursor[5];
-        int i4 = 0;
-        while (true) {
-            b = 2;
-            if (i4 >= i3) {
-                break;
-            }
-            FrameLayout frameLayout2 = new FrameLayout(context);
-            this.d.addView(frameLayout2, g2i.o(-1, 64));
-            this.a[i4] = new EditTextBoldCursor(context);
-            this.a[i4].setTag(Integer.valueOf(i4));
-            this.a[i4].setTextSize(1, 16.0f);
-            bwe.A(this.a[i4], ave.B6, null);
-            EditTextBoldCursor editTextBoldCursor = this.a[i4];
-            int i5 = ave.A6;
-            bwe.X(editTextBoldCursor, i5, null);
-            this.a[i4].setBackground(null);
-            bwe.v(this.a[i4], i5, null);
-            this.a[i4].setCursorSize(pm.M(20.0f));
-            this.a[i4].setCursorWidth(1.5f);
-            this.a[i4].setSingleLine(true);
-            this.a[i4].setGravity((rf6.a0 ? 5 : 3) | 16);
-            bwe.z(this.a[i4], ave.F6, null);
-            this.a[i4].setTransformHintToHeader(true);
-            bwe.F(this.a[i4], ave.e6, ave.f6, ave.j7, null);
-            if (i4 == 0) {
-                this.a[i4].setInputType(524305);
-                this.a[i4].addTextChangedListener(new m29(this, (byte) 0));
-            } else {
-                EditTextBoldCursor[] editTextBoldCursorArr = this.a;
-                if (i4 == 1) {
-                    editTextBoldCursorArr[i4].setInputType(2);
-                    this.a[i4].addTextChangedListener(new m29(this, (byte) 1));
-                } else if (i4 == 3) {
-                    editTextBoldCursorArr[i4].setInputType(ws7.M1);
-                    this.a[i4].setTypeface(Typeface.DEFAULT);
-                    this.a[i4].setTransformationMethod(PasswordTransformationMethod.getInstance());
+                int c = j5b.c(i2);
+                b5b b5bVar = new b5b();
+                long j2 = c * 30000;
+                byte b2 = b;
+                yq yqVar2 = yqVar;
+                b5bVar.b = Math.max(0L, j2 - 3500);
+                b5bVar.c = ((c + 1) * 30000) + 3500;
+                final byte b3 = 1;
+                long[] jArr = new long[1];
+                jArr[b2] = j2;
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                float[] e = j5bVar.e(j5bVar.c, b5bVar.b, b5bVar.c, jArr, j5bVar.p);
+                b5bVar.a = e;
+                b5bVar.d = jArr[b2];
+                if (e == null || j5bVar.i) {
+                    return;
+                }
+                long elapsedRealtime2 = SystemClock.elapsedRealtime();
+                String[] strArr = new String[1];
+                boolean[] zArr = new boolean[1];
+                qg2 C = DictationAsr.C(b5bVar.a, strArr, zArr);
+                StringBuilder sb = new StringBuilder();
+                sb.append("Dictation: captions: chunk ");
+                sb.append(c);
+                sb.append(" heard in ");
+                sb.append(SystemClock.elapsedRealtime() - elapsedRealtime2);
+                sb.append(" ms (decoded in ");
+                sb.append(elapsedRealtime2 - elapsedRealtime);
+                sb.append(" ms): ");
+                if (C != null) {
+                    StringBuilder sb2 = new StringBuilder();
+                    sb2.append(C);
+                    sb2.append(zArr[b2] ? "" : ", unsure");
+                    str = sb2.toString();
                 } else {
-                    editTextBoldCursorArr[i4].setInputType(524289);
+                    str = strArr[b2];
+                    if (str == null) {
+                        str = "no verdict";
+                    }
                 }
-            }
-            if (i4 == 4) {
-                this.a[i4].addTextChangedListener(new m29(this, (byte) 2));
-            }
-            this.a[i4].setImeOptions(268435461);
-            if (i4 == 0) {
-                this.a[i4].setHintText(rf6.M0(2131743204, null));
-                this.a[i4].setText(niaVar.a.b);
-            } else if (i4 == 1) {
-                this.a[i4].setHintText(rf6.M0(2131743199, null));
-                this.a[i4].setText(Integer.toString(niaVar.a.c));
-            } else if (i4 == 2) {
-                this.a[i4].setHintText(rf6.M0(2131743187, null));
-                this.a[i4].setText(niaVar.a.d);
-            } else if (i4 == 3) {
-                this.a[i4].setHintText(rf6.M0(2131743200, null));
-                this.a[i4].setText(niaVar.a.e);
-            } else if (i4 == 4) {
-                this.a[i4].setHintText(rf6.M0(2131743197, null));
-                this.a[i4].setText(niaVar.a.f);
-            }
-            EditTextBoldCursor editTextBoldCursor2 = this.a[i4];
-            editTextBoldCursor2.setSelection(editTextBoldCursor2.length());
-            this.a[i4].setPadding(0, 0, 0, 0);
-            frameLayout2.addView(this.a[i4], g2i.d(-1, -1.0f, 51, 17.0f, i4 == 0 ? 12.0f : 0.0f, 17.0f, 0.0f));
-            this.a[i4].setOnEditorActionListener(new u6(this, (byte) 21));
-            i4++;
-            i3 = 5;
-        }
-        for (int i6 = 0; i6 < 2; i6++) {
-            hse hseVar = new hse(context);
-            hseVarArr[i6] = hseVar;
-            if (i6 == 0) {
-                hseVar.setText(rf6.M0(2131743201, null));
-            } else {
-                hseVar.setText(rf6.M0(2131743190, null) + "\n\n" + rf6.M0(2131743189, null));
-                hseVarArr[i6].setVisibility(8);
-            }
-            this.c.addView(hseVarArr[i6], g2i.o(-1, -2));
-        }
-        pte pteVar = new pte(this.fragmentView.getContext());
-        this.n = pteVar;
-        rq9 L0 = ave.L0(true);
-        int i7 = ave.X5;
-        xve M = bwe.M(i7);
-        int i8 = ave.c6;
-        xve M2 = bwe.M(i8);
-        pteVar.setBackground(L0);
-        bwe.j(pteVar, L0, M, M2, null);
-        this.n.b(rf6.M0(2131746966, null), false);
-        TextView textView = this.n.getTextView();
-        int i9 = ave.k6;
-        bwe.X(textView, i9, null);
-        this.n.setOnClickListener(new View.OnClickListener(this) { // from class: k29
-            public final /* synthetic */ n29 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                String str;
-                byte b4 = b2;
-                n29 n29Var = this.b;
-                switch (b4) {
-                    case 0:
-                        n29Var.f0(i29.f(((Integer) view.getTag()).intValue()), true, null);
-                        break;
-                    default:
-                        i29 i29Var = n29Var.x;
-                        if (i29Var != null) {
-                            int i22 = i29Var.a;
-                            int i32 = 0;
-                            while (true) {
-                                EditTextBoldCursor[] editTextBoldCursorArr2 = n29Var.a;
-                                if (i32 >= editTextBoldCursorArr2.length) {
-                                    EditTextBoldCursor editTextBoldCursor3 = editTextBoldCursorArr2[0];
-                                    editTextBoldCursor3.setSelection(editTextBoldCursor3.length());
-                                    n29Var.f0(i22, true, new uh7(n29Var, i22, (byte) 14));
-                                    break;
-                                } else {
-                                    if ((i22 != 1 || i32 != 4) && (i22 != 2 || (i32 != 2 && i32 != 3))) {
-                                        if (i32 == 0) {
-                                            str = n29Var.x.b;
-                                        } else if (i32 == 1) {
-                                            int i42 = n29Var.x.c;
-                                            if (i42 != 0) {
-                                                str = Integer.toString(i42);
-                                            }
-                                            str = null;
-                                        } else if (i32 == 2) {
-                                            str = n29Var.x.d;
-                                        } else if (i32 == 3) {
-                                            str = n29Var.x.e;
-                                        } else {
-                                            if (i32 == 4) {
-                                                str = n29Var.x.f;
-                                            }
-                                            str = null;
-                                        }
-                                        if (TextUtils.isEmpty(str)) {
-                                            n29Var.a[i32].setText((CharSequence) null);
-                                        } else {
-                                            try {
-                                                n29Var.a[i32].setText(URLDecoder.decode(str, "UTF-8"));
-                                            } catch (UnsupportedEncodingException unused) {
-                                                n29Var.a[i32].setText(str);
-                                            }
-                                        }
-                                    }
-                                    i32++;
+                sb.append(str);
+                xc4.b(sb.toString());
+                if (C != null) {
+                    if (zArr[b2]) {
+                        pm.h3(new v0b((Object) j5bVar, c, (Object) b5bVar, (Object) C, (Object) strArr, (byte) 1));
+                        return;
+                    }
+                    yqVar = yqVar2 == null ? new yq(c, b5bVar, C) : yqVar2;
+                    i++;
+                    if (i >= 3) {
+                        pm.h3(new Runnable() { // from class: u4b
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b22 = b3;
+                                yq yqVar22 = yqVar;
+                                j5b j5bVar2 = j5bVar;
+                                switch (b22) {
+                                    case 0:
+                                        j5bVar2.m(yqVar22.b, (b5b) yqVar22.c, (qg2) yqVar22.d, null);
+                                        break;
+                                    default:
+                                        j5bVar2.m(yqVar22.b, (b5b) yqVar22.c, (qg2) yqVar22.d, null);
+                                        break;
                                 }
                             }
-                        }
-                        break;
+                        });
+                        return;
+                    }
+                    j = b5bVar.c;
+                    b = b2;
+                } else if (strArr[b2] != null) {
+                    pm.h3(new v0b((Object) j5bVar, c, (Object) b5bVar, (Object) C, (Object) strArr, (byte) 1));
+                    return;
+                } else {
+                    yqVar = yqVar2;
+                    j = b5bVar.c;
+                    b = b2;
                 }
+            } catch (Throwable th) {
+                xc4.e("Dictation: captions: can't look for speech", th);
+                return;
             }
-        });
-        this.c.addView(this.n, 0, g2i.o(-1, -2));
-        this.n.setVisibility(8);
-        iga igaVar2 = new iga(this.fragmentView.getContext(), (dd8) null);
-        igaVarArr[2] = igaVar2;
-        this.c.addView(igaVar2, 1, g2i.o(-1, -2));
-        igaVarArr[2].setVisibility(8);
-        pte pteVar2 = new pte(context);
-        this.h = pteVar2;
-        rq9 L02 = ave.L0(true);
-        xve M3 = bwe.M(i7);
-        xve M4 = bwe.M(i8);
-        pteVar2.setBackground(L02);
-        bwe.j(pteVar2, L02, M3, M4, null);
-        this.h.b(rf6.M0(2131744982, null), false);
-        bwe.X(this.h.getTextView(), i9, null);
-        this.c.addView(this.h, g2i.o(-1, -2));
-        this.h.setOnClickListener(new su8(this, context, b));
-        iga igaVar3 = new iga(context, (dd8) null);
-        igaVarArr[1] = igaVar3;
-        this.c.addView(igaVar3, g2i.o(-1, -2));
-        this.L = (ClipboardManager) context.getSystemService("clipboard");
-        this.J = true;
-        this.H = 1.0f;
-        e0(false);
-        this.w = 0;
-        f0(niaVar.a.a, false, null);
-        this.x = null;
-        this.y = null;
-        j0();
-        return this.fragmentView;
-    }
-
-    public final void e0(boolean z) {
-        EditTextBoldCursor[] editTextBoldCursorArr;
-        EditTextBoldCursor editTextBoldCursor;
-        if (this.h == null || this.r == null || (editTextBoldCursor = (editTextBoldCursorArr = this.a)[0]) == null || editTextBoldCursorArr[1] == null) {
-            return;
-        }
-        boolean z2 = this.w != 3 ? !(editTextBoldCursor.length() == 0 || Utilities.A(this.a[1].getText().toString()).intValue() == 0) : !(TextUtils.isEmpty(v7g.l(editTextBoldCursor.getText().toString())) || v7g.f(this.a[4].getText().toString()) == null);
-        if (this.J != z2) {
-            ValueAnimator valueAnimator = this.K;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            } else if (z) {
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                this.K = ofFloat;
-                ofFloat.setDuration(200L);
-                this.K.addUpdateListener(new gv8(this, (byte) 6));
-            }
-            if (z) {
-                float[] fArr = this.I;
-                fArr[0] = this.H;
-                fArr[1] = z2 ? 1.0f : 0.0f;
-                this.K.start();
-            } else {
-                this.H = z2 ? 1.0f : 0.0f;
-                bwe.X(this.h.getTextView(), z2 ? ave.k6 : ave.t6, null);
-            }
-            this.h.setEnabled(z2);
-            this.r.a(z2, z);
-            this.J = z2;
         }
     }
 
-    public final void f0(int i, boolean z, uh7 uh7Var) {
-        h79[] h79VarArr = this.s;
-        hse[] hseVarArr = this.f;
-        if (this.w != i) {
-            this.w = i;
-            TransitionManager.endTransitions(this.c);
-            byte b = 2;
-            if (z) {
-                TransitionSet duration = new TransitionSet().addTransition(new Fade(2)).addTransition(new ChangeBounds()).addTransition(new Fade(1)).setInterpolator((TimeInterpolator) t43.f).setDuration(250L);
-                if (uh7Var != null) {
-                    duration.addListener((Transition.TransitionListener) new k7(uh7Var, b));
-                }
-                TransitionManager.beginDelayedTransition(this.c, duration);
-            }
-            int i2 = this.w;
-            if (i2 == 1) {
-                hseVarArr[0].setVisibility(0);
-                hseVarArr[1].setVisibility(8);
-                ((View) this.a[4].getParent()).setVisibility(8);
-                ((View) this.a[3].getParent()).setVisibility(0);
-                ((View) this.a[2].getParent()).setVisibility(0);
-                ((View) this.a[1].getParent()).setVisibility(0);
-            } else if (i2 == 2) {
-                hseVarArr[0].setVisibility(8);
-                hseVarArr[1].setVisibility(0);
-                hseVarArr[1].setText(rf6.M0(2131743190, null) + "\n\n" + rf6.M0(2131743189, null));
-                ((View) this.a[4].getParent()).setVisibility(0);
-                ((View) this.a[3].getParent()).setVisibility(8);
-                ((View) this.a[2].getParent()).setVisibility(8);
-                ((View) this.a[1].getParent()).setVisibility(0);
-            } else if (i2 == 3) {
-                hseVarArr[0].setVisibility(8);
-                hseVarArr[1].setVisibility(0);
-                hseVarArr[1].setText(rf6.M0(2131743185, null));
-                ((View) this.a[4].getParent()).setVisibility(0);
-                ((View) this.a[3].getParent()).setVisibility(8);
-                ((View) this.a[2].getParent()).setVisibility(8);
-                ((View) this.a[1].getParent()).setVisibility(8);
-                this.a[1].setText("443");
-            }
-            h79VarArr[0].a(this.w == 1, z);
-            h79VarArr[1].a(this.w == 2, z);
-            h79VarArr[2].a(this.w == 3, z);
-            e0(z);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final l2a getScrollViewForSimpleGlass() {
-        return this.b;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final ArrayList getThemeDescriptions() {
+    private final void b() {
+        t5f t5fVar = (t5f) this.d;
+        TLObject tLObject = (TLObject) this.b;
+        t6f t6fVar = (t6f) this.e;
+        t5fVar.getClass();
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new dwe(this.b, 32768, (Class[]) null, (Paint) null, (Drawable[]) null, (cwe) null, ave.m8));
-        arrayList.add(new dwe(this.d, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (cwe) null, ave.X5));
-        for (int i = 0; i < this.s.length; i++) {
-        }
-        if (this.a != null) {
-            int i2 = 0;
-            while (true) {
-                EditTextBoldCursor[] editTextBoldCursorArr = this.a;
-                if (i2 >= editTextBoldCursorArr.length) {
-                    break;
+        s5f s5fVar = null;
+        int i = 0;
+        if (tLObject instanceof gnd) {
+            gnd gndVar = (gnd) tLObject;
+            xj6 xj6Var = new xj6();
+            for (int i2 = 0; i2 < gndVar.messages.size(); i2++) {
+                xj6Var.k(gndVar.messages.get(i2).id, gndVar.messages.get(i2));
+            }
+            t5fVar.getMessagesController().o4(gndVar.users, false);
+            t5fVar.getMessagesController().h4(gndVar.chats, false);
+            ArrayList<xvb> arrayList2 = gndVar.topics;
+            long j = this.c;
+            t5fVar.v(j, arrayList2, xj6Var, false, 2, -1);
+            t5fVar.getMessagesStorage().I1(t5fVar.getConnectionsManager().getCurrentTime(), -j, (List) t5fVar.a.f(j), true);
+            t5fVar.getMessagesStorage().p1(gndVar.messages, false, true, false, 0, false, 0, 0L);
+            ArrayList<xvb> arrayList3 = gndVar.topics;
+            int size = arrayList3.size();
+            int i3 = 0;
+            while (i3 < size) {
+                xvb xvbVar = arrayList3.get(i3);
+                i3++;
+                xvb xvbVar2 = xvbVar;
+                xvb g = t5fVar.g(j, xvbVar2.id);
+                if (g != null) {
+                    xvbVar2 = g;
                 }
-                arrayList.add(new dwe(editTextBoldCursorArr[i2], TLObject.FLAG_23, (Class[]) null, (Paint) null, (Drawable[]) null, (cwe) null, ave.B6));
-                arrayList.add(new dwe(this.a[i2], 8390656, (Class[]) null, (Paint) null, (Drawable[]) null, (cwe) null, ave.F6));
-                i2++;
+                arrayList.add(xvbVar2);
             }
-        } else {
-            arrayList.add(new dwe((View) null, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (cwe) null, ave.A6));
-            arrayList.add(new dwe((View) null, TLObject.FLAG_23, (Class[]) null, (Paint) null, (Drawable[]) null, (cwe) null, ave.B6));
-        }
-        arrayList.add(new dwe((View) null, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (cwe) null, ave.X5));
-        int i3 = 0;
-        while (true) {
-            iga[] igaVarArr = this.e;
-            if (i3 >= igaVarArr.length) {
-                break;
+            int i4 = gndVar.count;
+            if (!gndVar.topics.isEmpty()) {
+                xvb xvbVar3 = (xvb) b50.g(1, gndVar.topics);
+                a9c a9cVar = (a9c) xj6Var.f(xvbVar3.top_message);
+                s5fVar = new s5f();
+                if (gndVar.order_by_create_date) {
+                    i = xvbVar3.date;
+                } else if (a9cVar != null) {
+                    i = a9cVar.date;
+                }
+                s5fVar.a = i;
+                s5fVar.b = xvbVar3.top_message;
+                s5fVar.c = xvbVar3.id;
             }
-            iga igaVar = igaVarArr[i3];
-            i3++;
+            i = i4;
         }
-        for (int i4 = 0; i4 < this.f.length; i4++) {
-        }
-        return arrayList;
+        t6fVar.a(arrayList, s5fVar, Integer.valueOf(i));
     }
 
-    public final void i0(Context context, String str) {
-        j39 j39Var = new j39(context, rf6.M0(2131744971, null), str, rf6.M0(2131746035, null), true);
-        j39Var.p1.setImageBitmap(jjb.e(pm.M(60.0f), pm.M(60.0f), pm.z2(null, R.raw.qr_dog)));
-        showDialog(j39Var);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:32:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x002e  */
+    /* JADX WARN: Code restructure failed: missing block: B:224:0x0660, code lost:
+    
+        if (r17 != null) goto L240;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:225:0x0662, code lost:
+    
+        r17.dispose();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:226:0x0665, code lost:
+    
+        pm.h3(new ct9(r3, r2, r15, r8, r7, r45, 0));
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:227:0x0676, code lost:
+    
+        return;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:266:0x0635, code lost:
+    
+        if (r17 != null) goto L240;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:108:0x0395  */
+    /* JADX WARN: Removed duplicated region for block: B:111:0x03ae  */
+    /* JADX WARN: Removed duplicated region for block: B:223:0x065d  */
+    /* JADX WARN: Removed duplicated region for block: B:233:0x067c  */
+    /* JADX WARN: Removed duplicated region for block: B:235:0x0681  */
+    /* JADX WARN: Removed duplicated region for block: B:307:0x0766  */
+    /* JADX WARN: Removed duplicated region for block: B:370:0x0845  */
+    @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void j0() {
-        String str;
-        iga[] igaVarArr = this.e;
-        ClipData primaryClip = this.L.getPrimaryClip();
-        i29 i29Var = null;
-        if (primaryClip != null && primaryClip.getItemCount() > 0) {
-            try {
-                str = primaryClip.getItemAt(0).coerceToText(this.fragmentView.getContext()).toString();
-            } catch (Exception unused) {
-            }
-            if (TextUtils.equals(str, this.y)) {
-                this.x = null;
-                this.y = str;
-                if (str != null) {
+    public final void run() {
+        SQLiteCursor sQLiteCursor;
+        n57 n57Var;
+        NativeByteBuffer byteBufferValue;
+        SQLiteCursor sQLiteCursor2;
+        ArrayList arrayList;
+        gt9 gt9Var;
+        int i;
+        ArrayList arrayList2;
+        SQLiteCursor sQLiteCursor3;
+        SQLiteCursor sQLiteCursor4;
+        ArrayList arrayList3;
+        dt9 dt9Var;
+        boolean z;
+        SQLiteCursor sQLiteCursor5;
+        ArrayList arrayList4;
+        gt9 gt9Var2;
+        long j;
+        SQLiteCursor queryFinalized;
+        long j2;
+        boolean z2;
+        int i2;
+        boolean z3;
+        boolean z4;
+        xnb xnbVar;
+        ArrayList<qnb> arrayList5;
+        byte b = this.a;
+        SQLiteCursor sQLiteCursor6 = null;
+        r8 = null;
+        i0d i0dVar = null;
+        r8 = null;
+        r8 = null;
+        i0d i0dVar2 = null;
+        long j3 = this.c;
+        int i3 = 0;
+        Object obj = this.e;
+        Object obj2 = this.b;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                p29 p29Var = (p29) obj3;
+                hg7 hg7Var = (hg7) obj2;
+                o29 o29Var = (o29) obj;
+                try {
                     try {
-                        i29Var = i29.d(Uri.parse(str));
-                    } catch (Exception unused2) {
+                        ArrayList arrayList6 = new ArrayList();
+                        ArrayList arrayList7 = new ArrayList();
+                        sQLiteCursor = hg7Var.b.queryFinalized("SELECT data, send_state, mid, date, topic_id, ttl FROM quick_replies_messages WHERE topic_id = ? ORDER BY mid ASC", Integer.valueOf(o29Var.a));
+                        try {
+                            if (!sQLiteCursor.next() || (byteBufferValue = sQLiteCursor.byteBufferValue(0)) == null) {
+                                n57Var = null;
+                            } else {
+                                a9c TLdeserialize = a9c.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                                TLdeserialize.send_state = sQLiteCursor.intValue(1);
+                                pvd.b(TLdeserialize, byteBufferValue, j3);
+                                byteBufferValue.reuse();
+                                TLdeserialize.id = sQLiteCursor.intValue(2);
+                                TLdeserialize.date = sQLiteCursor.intValue(3);
+                                TLdeserialize.flags |= TLObject.FLAG_30;
+                                TLdeserialize.quick_reply_shortcut_id = sQLiteCursor.intValue(4);
+                                TLdeserialize.ttl = sQLiteCursor.intValue(5);
+                                hg7.d(TLdeserialize, arrayList6, arrayList7, null);
+                                n57Var = new n57(p29Var.a, TLdeserialize, false, true);
+                            }
+                            sQLiteCursor.dispose();
+                            n57 n57Var2 = n57Var;
+                            ArrayList arrayList8 = new ArrayList();
+                            ArrayList arrayList9 = new ArrayList();
+                            if (!arrayList7.isEmpty()) {
+                                hg7Var.T(TextUtils.join(",", arrayList7), arrayList9);
+                            }
+                            if (!arrayList6.isEmpty()) {
+                                hg7Var.o0(arrayList6, arrayList8, false);
+                            }
+                            pm.h3(new wf7(p29Var, arrayList8, arrayList9, o29Var, n57Var2, (byte) 17));
+                        } catch (Exception e) {
+                            e = e;
+                            xc4.g(e, true);
+                            if (sQLiteCursor == null) {
+                                return;
+                            }
+                            sQLiteCursor.dispose();
+                            return;
+                        }
+                    } catch (Throwable th) {
+                        th = th;
+                        if (sQLiteCursor6 != null) {
+                            sQLiteCursor6.dispose();
+                        }
+                        throw th;
                     }
-                    if (i29Var != null && i29Var.g()) {
-                        this.x = i29Var;
+                } catch (Exception e2) {
+                    e = e2;
+                    sQLiteCursor = null;
+                } catch (Throwable th2) {
+                    th = th2;
+                    sQLiteCursor6 = null;
+                    if (sQLiteCursor6 != null) {
+                    }
+                    throw th;
+                }
+                sQLiteCursor.dispose();
+                return;
+            case 1:
+                ht9 ht9Var = (ht9) obj3;
+                hg7 hg7Var2 = (hg7) obj2;
+                ArrayList arrayList10 = (ArrayList) obj;
+                SQLiteDatabase sQLiteDatabase = hg7Var2.b;
+                ArrayList arrayList11 = new ArrayList();
+                xj6 xj6Var = new xj6();
+                ArrayList arrayList12 = new ArrayList();
+                ArrayList arrayList13 = new ArrayList();
+                ArrayList arrayList14 = new ArrayList();
+                ArrayList arrayList15 = new ArrayList();
+                ArrayList arrayList16 = new ArrayList();
+                ArrayList arrayList17 = new ArrayList();
+                int i4 = 0;
+                SQLiteCursor sQLiteCursor7 = null;
+                while (i4 < arrayList10.size()) {
+                    try {
+                        try {
+                            gt9Var = (gt9) arrayList10.get(i4);
+                            i = i4;
+                            arrayList = arrayList16;
+                            arrayList2 = arrayList10;
+                        } catch (Exception e3) {
+                            e = e3;
+                        }
+                        try {
+                            sQLiteCursor2 = sQLiteCursor7;
+                            try {
+                                try {
+                                    sQLiteCursor7 = sQLiteDatabase.queryFinalized("SELECT mid, data FROM messages_topics WHERE uid = ? AND topic_id = ? ORDER BY mid DESC LIMIT 1", Long.valueOf(j3), Long.valueOf(gt9Var.a));
+                                    if (sQLiteCursor7.next()) {
+                                        sQLiteCursor7.intValue(0);
+                                        NativeByteBuffer byteBufferValue2 = sQLiteCursor7.byteBufferValue(1);
+                                        a9c TLdeserialize2 = a9c.TLdeserialize(byteBufferValue2, byteBufferValue2.readInt32(true), true);
+                                        hg7.d(TLdeserialize2, arrayList12, arrayList13, arrayList14);
+                                        xj6Var.k(gt9Var.a, TLdeserialize2);
+                                    } else {
+                                        arrayList11.add(Long.valueOf(gt9Var.a));
+                                    }
+                                    sQLiteCursor7.dispose();
+                                    i4 = i + 1;
+                                    arrayList10 = arrayList2;
+                                    arrayList16 = arrayList;
+                                } catch (Exception e4) {
+                                    e = e4;
+                                    arrayList16 = arrayList;
+                                    sQLiteCursor7 = sQLiteCursor2;
+                                    xc4.g(e, true);
+                                    if (sQLiteCursor7 != null) {
+                                        sQLiteCursor7.dispose();
+                                    }
+                                    pm.h3(new ct9(ht9Var, arrayList15, arrayList16, arrayList17, arrayList11, xj6Var, (byte) 1));
+                                    return;
+                                }
+                            } catch (Throwable th3) {
+                                th = th3;
+                                sQLiteCursor7 = sQLiteCursor2;
+                                if (sQLiteCursor7 != null) {
+                                    sQLiteCursor7.dispose();
+                                }
+                                throw th;
+                            }
+                        } catch (Exception e5) {
+                            e = e5;
+                            arrayList16 = arrayList;
+                            xc4.g(e, true);
+                            if (sQLiteCursor7 != null) {
+                            }
+                            pm.h3(new ct9(ht9Var, arrayList15, arrayList16, arrayList17, arrayList11, xj6Var, (byte) 1));
+                            return;
+                        }
+                    } catch (Throwable th4) {
+                        th = th4;
                     }
                 }
-                i29 i29Var2 = this.x;
-                pte pteVar = this.n;
-                if (i29Var2 != null) {
-                    if (pteVar.getVisibility() != 0) {
-                        this.n.setVisibility(0);
-                        igaVarArr[2].setVisibility(0);
+                sQLiteCursor2 = sQLiteCursor7;
+                arrayList = arrayList16;
+                if (!arrayList12.isEmpty()) {
+                    hg7Var2.o0(arrayList12, arrayList15, false);
+                }
+                if (arrayList13.isEmpty()) {
+                    arrayList16 = arrayList;
+                } else {
+                    arrayList16 = arrayList;
+                    try {
+                        hg7Var2.T(TextUtils.join(",", arrayList13), arrayList16);
+                    } catch (Exception e6) {
+                        e = e6;
+                        sQLiteCursor7 = sQLiteCursor2;
+                        xc4.g(e, true);
+                        if (sQLiteCursor7 != null) {
+                        }
+                        pm.h3(new ct9(ht9Var, arrayList15, arrayList16, arrayList17, arrayList11, xj6Var, (byte) 1));
                         return;
                     }
+                }
+                if (!arrayList14.isEmpty()) {
+                    hg7Var2.O(TextUtils.join(",", arrayList14), arrayList17);
+                }
+                if (sQLiteCursor2 != null) {
+                    sQLiteCursor2.dispose();
+                }
+                pm.h3(new ct9(ht9Var, arrayList15, arrayList16, arrayList17, arrayList11, xj6Var, (byte) 1));
+                return;
+            case 2:
+                ht9 ht9Var2 = (ht9) obj3;
+                hg7 hg7Var3 = (hg7) obj2;
+                dt9 dt9Var2 = (dt9) obj;
+                SQLiteDatabase sQLiteDatabase2 = hg7Var3.b;
+                ArrayList arrayList18 = new ArrayList();
+                ArrayList arrayList19 = new ArrayList();
+                ArrayList arrayList20 = new ArrayList();
+                ArrayList arrayList21 = new ArrayList();
+                ArrayList arrayList22 = new ArrayList();
+                ArrayList arrayList23 = new ArrayList();
+                ArrayList arrayList24 = new ArrayList();
+                try {
+                    try {
+                        dt9Var = dt9Var2;
+                    } catch (Exception e7) {
+                        e = e7;
+                        arrayList3 = arrayList22;
+                        dt9Var = dt9Var2;
+                    }
+                    try {
+                        SQLiteCursor queryFinalized2 = sQLiteDatabase2.queryFinalized("SELECT did, date, last_mid, pinned, flags, folder_id, last_mid_group, count, unread_count, max_read_id, read_outbox FROM saved_dialogs WHERE forumChatId = ? ORDER BY pinned ASC, date DESC", 0);
+                        sQLiteCursor4 = null;
+                        while (queryFinalized2.next()) {
+                            try {
+                                try {
+                                    try {
+                                        gt9Var2 = new gt9();
+                                        j = j3;
+                                        gt9Var2.a = queryFinalized2.longValue(0);
+                                        gt9Var2.j = queryFinalized2.intValue(1);
+                                        gt9Var2.c = queryFinalized2.intValue(2);
+                                        gt9Var2.k = queryFinalized2.intValue(3);
+                                        gt9Var2.i = (queryFinalized2.intValue(4) & 1) != 0;
+                                        gt9Var2.b = gt9Var2.k != 999;
+                                        gt9Var2.e = queryFinalized2.intValue(7);
+                                        gt9Var2.f = queryFinalized2.longValue(8);
+                                        gt9Var2.g = queryFinalized2.longValue(9);
+                                        gt9Var2.h = queryFinalized2.longValue(10);
+                                        long j4 = gt9Var2.a;
+                                        if (j4 < 0) {
+                                            try {
+                                                arrayList20.add(Long.valueOf(-j4));
+                                            } catch (Throwable th5) {
+                                                th = th5;
+                                                sQLiteCursor3 = queryFinalized2;
+                                                if (sQLiteCursor3 != null) {
+                                                    sQLiteCursor3.dispose();
+                                                }
+                                                if (sQLiteCursor4 != null) {
+                                                    sQLiteCursor4.dispose();
+                                                }
+                                                throw th;
+                                            }
+                                        } else {
+                                            arrayList19.add(Long.valueOf(j4));
+                                        }
+                                        arrayList4 = arrayList22;
+                                        try {
+                                            sQLiteCursor5 = queryFinalized2;
+                                            try {
+                                                try {
+                                                    queryFinalized = sQLiteDatabase2.queryFinalized("SELECT data FROM messages_topics WHERE uid = ? AND mid = ? AND topic_id = ?", Long.valueOf(j), Integer.valueOf(gt9Var2.c), Long.valueOf(gt9Var2.a));
+                                                } catch (Exception e8) {
+                                                    e = e8;
+                                                }
+                                            } catch (Throwable th6) {
+                                                th = th6;
+                                            }
+                                        } catch (Exception e9) {
+                                            e = e9;
+                                            sQLiteCursor5 = queryFinalized2;
+                                        }
+                                    } catch (Exception e10) {
+                                        e = e10;
+                                        sQLiteCursor5 = queryFinalized2;
+                                        arrayList4 = arrayList22;
+                                    }
+                                } catch (Throwable th7) {
+                                    th = th7;
+                                    sQLiteCursor5 = queryFinalized2;
+                                }
+                            } catch (Exception e11) {
+                                e = e11;
+                                sQLiteCursor5 = queryFinalized2;
+                                arrayList3 = arrayList22;
+                            }
+                            try {
+                                if (queryFinalized.next()) {
+                                    NativeByteBuffer byteBufferValue3 = queryFinalized.byteBufferValue(0);
+                                    a9c TLdeserialize3 = a9c.TLdeserialize(byteBufferValue3, byteBufferValue3.readInt32(true), true);
+                                    hg7.d(TLdeserialize3, arrayList19, arrayList20, arrayList21);
+                                    gt9Var2.d = new n57(ht9Var2.a, TLdeserialize3, null, null, null, null, null, false, false, 0L, false, false, true, 0);
+                                }
+                                queryFinalized.dispose();
+                                arrayList18.add(gt9Var2);
+                                sQLiteCursor4 = queryFinalized;
+                                arrayList22 = arrayList4;
+                                j3 = j;
+                                queryFinalized2 = sQLiteCursor5;
+                            } catch (Exception e12) {
+                                e = e12;
+                                sQLiteCursor4 = queryFinalized;
+                                arrayList3 = arrayList4;
+                                z = true;
+                                xc4.g(e, z);
+                                if (sQLiteCursor5 != null) {
+                                }
+                            } catch (Throwable th8) {
+                                th = th8;
+                                sQLiteCursor4 = queryFinalized;
+                                sQLiteCursor3 = sQLiteCursor5;
+                                if (sQLiteCursor3 != null) {
+                                }
+                                if (sQLiteCursor4 != null) {
+                                }
+                                throw th;
+                            }
+                        }
+                        sQLiteCursor5 = queryFinalized2;
+                        arrayList4 = arrayList22;
+                        if (!arrayList19.isEmpty()) {
+                            arrayList3 = arrayList4;
+                            try {
+                                hg7Var3.o0(arrayList19, arrayList3, false);
+                            } catch (Exception e13) {
+                                e = e13;
+                                z = true;
+                                xc4.g(e, z);
+                                if (sQLiteCursor5 != null) {
+                                    sQLiteCursor5.dispose();
+                                    break;
+                                }
+                            }
+                        } else {
+                            arrayList3 = arrayList4;
+                        }
+                        if (!arrayList20.isEmpty()) {
+                            hg7Var3.T(TextUtils.join(",", arrayList20), arrayList23);
+                        }
+                        if (!arrayList21.isEmpty()) {
+                            hg7Var3.O(TextUtils.join(",", arrayList21), arrayList24);
+                        }
+                        sQLiteCursor5.dispose();
+                        break;
+                    } catch (Exception e14) {
+                        e = e14;
+                        arrayList3 = arrayList22;
+                        z = true;
+                        sQLiteCursor4 = null;
+                        sQLiteCursor5 = null;
+                        xc4.g(e, z);
+                        if (sQLiteCursor5 != null) {
+                        }
+                    }
+                } catch (Throwable th9) {
+                    th = th9;
+                    sQLiteCursor3 = null;
+                    sQLiteCursor4 = null;
+                }
+                break;
+            case 3:
+                bta btaVar = (bta) obj3;
+                xjf xjfVar = (xjf) obj;
+                if (((nva) obj2).e) {
+                    btaVar.j1(j3, xjfVar);
                     return;
                 }
-                if (pteVar.getVisibility() != 8) {
-                    this.n.setVisibility(8);
-                    igaVarArr[2].setVisibility(8);
+                w31 Q = btaVar.j().Q(R.raw.error, 36, md6.a0(null, null, 2131743229, "NO_BALANCE"));
+                Q.u = true;
+                Q.j();
+                return;
+            case 4:
+                le2 e15 = le2.e(((bta) obj3).a);
+                kwe kweVar = new kwe(null, ((kxc) obj2).slug);
+                long j5 = this.c;
+                e15.q(j5, kweVar, null, true);
+                ((dk3) obj).presentFragment(ku1.ra(j5), true);
+                return;
+            case 5:
+                bta btaVar2 = (bta) obj3;
+                ((boolean[]) obj2)[0] = true;
+                btaVar2.e2.setLoading(false);
+                btaVar2.j1(j3, (xjf) obj);
+                return;
+            case 6:
+                ((nva) obj2).c0((n57) obj, ((pta) obj3).a, this.c, true, true, null);
+                return;
+            case 7:
+                SpannableStringBuilder spannableStringBuilder = (SpannableStringBuilder) obj;
+                d41 b0 = d41.b0((ku1) obj3);
+                dsb dsbVar = ((cwc) obj2).sticker;
+                String M0 = md6.M0(2131744526, null);
+                if (spannableStringBuilder == null) {
+                    spannableStringBuilder = pm.X2(md6.G((int) j3, "StarsGiftCompletedText", new Object[0]));
+                }
+                b0.s(dsbVar, M0, spannableStringBuilder).k(true);
+                return;
+            case 8:
+                ((nva) obj3).g0((LaunchActivity) obj2, j3, (String) obj);
+                return;
+            case 9:
+                nva nvaVar = (nva) obj3;
+                TLObject tLObject = (TLObject) obj2;
+                xjf xjfVar2 = (xjf) obj;
+                if (!(tLObject instanceof qrd)) {
+                    xjfVar2.a(null);
+                    return;
+                }
+                qrd qrdVar = (qrd) tLObject;
+                nvaVar.M.put(Long.valueOf(j3), qrdVar);
+                xjfVar2.a(qrdVar);
+                return;
+            case 10:
+                o3b o3bVar = (o3b) obj3;
+                q7d q7dVar = (q7d) obj2;
+                w8d w8dVar = (w8d) obj;
+                ArrayList arrayList25 = o3bVar.h;
+                ArrayList arrayList26 = o3bVar.g;
+                int i5 = o3bVar.a;
+                StringBuilder sb = new StringBuilder("StoriesController update stories for dialog ");
+                long j6 = this.c;
+                sb.append(j6);
+                xc4.b(sb.toString());
+                o3bVar.q0(j6, Collections.singletonList(q7dVar.story), false);
+                o3bVar.o0(j6, Collections.singletonList(q7dVar.story), true);
+                xj6 xj6Var2 = o3bVar.i;
+                nmc nmcVar = (nmc) xj6Var2.f(j6);
+                ArrayList arrayList27 = new ArrayList();
+                int i6 = o3bVar.u;
+                i0d i0dVar3 = q7dVar.story;
+                if (nmcVar != null) {
+                    if (i0dVar3 instanceof l0d) {
+                        j2 = j6;
+                        is7.o0.b(new zr7(is7.o(i5), j6, i0dVar3.id, (byte) 0));
+                    } else {
+                        j2 = j6;
+                    }
+                    int i7 = 0;
+                    while (true) {
+                        if (i7 >= nmcVar.stories.size()) {
+                            z3 = false;
+                        } else if (nmcVar.stories.get(i7).id == i0dVar3.id) {
+                            boolean z5 = i0dVar3 instanceof l0d;
+                            ArrayList<i0d> arrayList28 = nmcVar.stories;
+                            if (z5) {
+                                arrayList28.remove(i7);
+                                b50.q(i0dVar3.id, new StringBuilder("StoriesController remove story id="));
+                                z3 = true;
+                                z4 = true;
+                            } else {
+                                i0d i0dVar4 = arrayList28.get(i7);
+                                i0dVar3 = o3b.e(i0dVar4, i0dVar3);
+                                arrayList27.add(i0dVar3);
+                                nmcVar.stories.set(i7, i0dVar3);
+                                if (i0dVar3.attachPath == null) {
+                                    i0dVar3.attachPath = i0dVar4.attachPath;
+                                }
+                                if (i0dVar3.firstFramePath == null) {
+                                    i0dVar3.firstFramePath = i0dVar4.firstFramePath;
+                                }
+                                b50.q(i0dVar3.id, new StringBuilder("StoriesController update story id="));
+                                z3 = true;
+                            }
+                        } else {
+                            i7++;
+                        }
+                    }
+                    z4 = false;
+                    if (z3) {
+                        z2 = false;
+                    } else {
+                        if (i0dVar3 instanceof l0d) {
+                            xc4.b("StoriesController can't add new story DELETED");
+                            return;
+                        }
+                        if (c4b.w(i5, i0dVar3)) {
+                            xc4.b("StoriesController can't add new story isExpired");
+                            return;
+                        }
+                        if (j2 > 0 && (w8dVar == null || (!w8dVar.self && !o3bVar.N(w8dVar)))) {
+                            xc4.b("StoriesController can't add new story user is not contact");
+                            return;
+                        }
+                        arrayList27.add(i0dVar3);
+                        nmcVar.stories.add(i0dVar3);
+                        xc4.b("StoriesController add new story id=" + i0dVar3.id + " total stories count " + nmcVar.stories.size());
+                        o3bVar.Y(j2, i0dVar3);
+                        o3bVar.f(nmcVar);
+                        z2 = true;
+                        z4 = true;
+                    }
+                    if (z4) {
+                        if (!nmcVar.stories.isEmpty() || o3bVar.L(j2)) {
+                            Collections.sort(nmcVar.stories, o3b.X);
+                        } else {
+                            arrayList26.remove(nmcVar);
+                            arrayList25.remove(nmcVar);
+                            xj6Var2.l(pth.n(nmcVar.peer));
+                            o3bVar.u--;
+                        }
+                    }
+                    if (i6 != o3bVar.u) {
+                        o3bVar.l.edit().putInt("total_stores", o3bVar.u).apply();
+                    }
+                    o3bVar.u(arrayList26);
+                    o3bVar.u(arrayList25);
+                    if (z2) {
+                        if (q7dVar.story instanceof l0d) {
+                            i2 = 0;
+                            jq7.f(i5).k(jq7.F5, Long.valueOf(j2), Integer.valueOf(q7dVar.story.id));
+                        } else {
+                            i2 = 0;
+                        }
+                        jq7.f(i5).k(jq7.E5, new Object[i2]);
+                    }
+                    rd7.w1(i5).B();
+                    return;
+                }
+                j2 = j6;
+                if (i0dVar3 instanceof l0d) {
+                    xc4.b("StoriesController can't add user " + j2 + " with new story DELETED");
+                    return;
+                }
+                if (c4b.w(i5, i0dVar3)) {
+                    xc4.b("StoriesController can't add user " + j2 + " with new story isExpired");
+                    return;
+                }
+                if (j2 > 0 && (w8dVar == null || (!w8dVar.self && !o3bVar.N(w8dVar)))) {
+                    xc4.b("StoriesController can't add user cause is not contact");
+                    return;
+                }
+                nmc omcVar = new omc();
+                omcVar.peer = q7dVar.peer;
+                omcVar.stories.add(q7dVar.story);
+                b50.q(q7dVar.story.id, new StringBuilder("StoriesController add new user with story id="));
+                long n = pth.n(omcVar.peer);
+                o3bVar.d0(n, omcVar);
+                if (n != yhf.h(yhf.w0).n) {
+                    w8d b2 = rd7.w1(i5).b2(Long.valueOf(n));
+                    o3bVar.f(omcVar);
+                    if (b2 != null && !b2.stories_hidden) {
+                        o3bVar.Z(omcVar);
+                    }
+                }
+                xc4.b("StoriesController applyNewStories " + n);
+                o3bVar.q0(n, omcVar.stories, false);
+                o3bVar.u = o3bVar.u + 1;
+                o3bVar.Q(j2);
+                z2 = true;
+                if (i6 != o3bVar.u) {
+                }
+                o3bVar.u(arrayList26);
+                o3bVar.u(arrayList25);
+                if (z2) {
+                }
+                rd7.w1(i5).B();
+                return;
+            case 11:
+                TLObject tLObject2 = (TLObject) obj2;
+                h16 h16Var = (h16) obj;
+                o3b o3bVar2 = ((y2b) obj3).c;
+                int i8 = o3bVar2.a;
+                if (tLObject2 != null) {
+                    mtd mtdVar = (mtd) tLObject2;
+                    rd7.w1(i8).o4(mtdVar.users, false);
+                    rd7.w1(i8).h4(mtdVar.chats, false);
+                    nmc nmcVar2 = mtdVar.stories;
+                    if (nmcVar2 != null) {
+                        while (true) {
+                            if (i3 < nmcVar2.stories.size()) {
+                                if (!(kdi.a(nmcVar2.stories.get(i3)) instanceof hfc) || (nmcVar2.stories.get(i3) instanceof m0d)) {
+                                    i3++;
+                                } else {
+                                    xj6 xj6Var3 = o3bVar2.E;
+                                    i0dVar2 = nmcVar2.stories.get(i3);
+                                    xj6Var3.k(j3, i0dVar2);
+                                }
+                            }
+                        }
+                    }
+                }
+                h16Var.a(i0dVar2);
+                return;
+            case 12:
+                TLObject tLObject3 = (TLObject) obj2;
+                xjf xjfVar3 = (xjf) obj;
+                o3b o3bVar3 = ((y2b) obj3).c;
+                if (tLObject3 != null) {
+                    ntd ntdVar = (ntd) tLObject3;
+                    rd7.w1(o3bVar3.a).o4(ntdVar.users, false);
+                    rd7.w1(o3bVar3.a).h4(ntdVar.chats, false);
+                    if (ntdVar.stories.size() > 0) {
+                        xj6 xj6Var4 = o3bVar3.E;
+                        i0dVar = ntdVar.stories.get(0);
+                        xj6Var4.k(j3, i0dVar);
+                    }
+                }
+                xjfVar3.a(i0dVar);
+                return;
+            case 13:
+                long j7 = this.c;
+                pm.i3(new ft9(obj3, obj2, j7, (byte) 10), 500L);
+                ((a4b) obj).f(j7);
+                return;
+            case 14:
+                a();
+                return;
+            case 15:
+                e7b e7bVar = (e7b) obj3;
+                boolean T = lc2.T((jlb) obj);
+                long j8 = this.c;
+                nlb K0 = ((hg7) obj2).K0(j8, T, true, true);
+                if (K0 == null || (xnbVar = K0.participants) == null || ((arrayList5 = xnbVar.participants) != null && arrayList5.size() < K0.participants_count - 1)) {
+                    pm.h3(new po2((fq7) e7bVar, T, j8, (byte) 5));
+                    return;
+                } else {
+                    pm.h3(new ft9((Object) e7bVar, j8, (Object) K0, (byte) 11));
+                    return;
+                }
+            case 16:
+                b();
+                return;
+            case 17:
+                c8f c8fVar = (c8f) obj3;
+                jlb jlbVar = (jlb) obj;
+                ((uv5) obj2).v();
+                w8d b22 = rd7.w1(c8fVar.e).b2(Long.valueOf(j3));
+                if (b22 != null) {
+                    ku1 ku1Var = c8fVar.s;
+                    sk.q(ku1Var, -1, b22, jlbVar, true, new tz1((Object) c8fVar, j3, (byte) 16), ku1Var.getResourceProvider());
                     return;
                 }
                 return;
-            }
-            return;
-        }
-        str = null;
-        if (TextUtils.equals(str, this.y)) {
-        }
-    }
-
-    public final void k0() {
-        int v0;
-        try {
-            int i = 0;
-            if (this.b != null && (v0 = ave.v0(null, ave.m8, false)) != this.Q) {
-                this.Q = v0;
-                pm.z3(this.b, v0);
-            }
-            if (this.a == null) {
+            case 18:
+                c8f c8fVar2 = (c8f) obj3;
+                ArrayList arrayList29 = (ArrayList) obj;
+                c8fVar2.o0.removeAll((HashSet) obj2);
+                c8fVar2.n();
+                int size = arrayList29.size();
+                int i9 = 0;
+                while (i9 < size) {
+                    Object obj4 = arrayList29.get(i9);
+                    i9++;
+                    long intValue = ((Integer) obj4).intValue();
+                    if (j3 == intValue) {
+                        c8fVar2.k(intValue, false);
+                        return;
+                    }
+                }
                 return;
-            }
-            ave.t0(ave.B6);
-            ave.t0(ave.A6);
-            ave.t0(ave.F6);
-            while (true) {
-                EditTextBoldCursor[] editTextBoldCursorArr = this.a;
-                if (i >= editTextBoldCursorArr.length) {
-                    return;
-                }
-                EditTextBoldCursor editTextBoldCursor = editTextBoldCursorArr[i];
-                if (editTextBoldCursor != null) {
-                    bwe.l(editTextBoldCursor, 34, ave.B6, null);
-                    bwe.v(this.a[i], ave.A6, null);
-                    bwe.z(this.a[i], ave.F6, null);
-                }
-                i++;
-            }
-        } catch (Exception e) {
-            qe4.g(e, true);
+            default:
+                ((VideoCapturerDevice) obj3).lambda$init$3((CameraEnumerator) obj2, (String) obj, j3);
+                return;
         }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onPause() {
-        super.onPause();
-        this.L.removePrimaryClipChangedListener(this.P);
+    public /* synthetic */ n29(Object obj, long j, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = j;
+        this.b = obj2;
+        this.e = obj3;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onResume() {
-        super.onResume();
-        pm.a3(getParentActivity(), this.classGuid);
-        this.L.addPrimaryClipChangedListener(this.P);
-        j0();
+    public /* synthetic */ n29(Object obj, Object obj2, long j, Object obj3, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = obj2;
+        this.c = j;
+        this.e = obj3;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onThemeColorsChanged() {
-        ValueAnimator valueAnimator;
-        try {
-            super.onThemeColorsChanged();
-            if (this.h != null && ((valueAnimator = this.K) == null || !valueAnimator.isRunning())) {
-                bwe.X(this.h.getTextView(), this.J ? ave.k6 : ave.t6, null);
-            }
-            k0();
-        } catch (Exception e) {
-            qe4.g(e, true);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        if (z && !z2 && this.M) {
-            this.a[0].requestFocus();
-            pm.J3(this.a[0]);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+    public /* synthetic */ n29(Object obj, Object obj2, Object obj3, long j, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = obj2;
+        this.e = obj3;
+        this.c = j;
     }
 }

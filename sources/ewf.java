@@ -1,209 +1,286 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.graphics.Bitmap;
+import android.graphics.Rect;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.zip.Inflater;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class ewf extends FrameLayout {
-    public final ksf a;
-    public dwf b;
-    public int c;
-    public final TextView d;
-    public final TextView e;
-    public int f;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class ewf implements mcb {
+    public static final v33 e;
+    public final r18 a = new r18();
+    public final r18 b = new r18();
+    public final dwf c;
+    public Inflater d;
 
-    public ewf(Activity activity, ksf ksfVar) {
-        super(activity);
-        this.a = ksfVar;
-        setWillNotDraw(true);
-        dwf dwfVar = new dwf(activity, ksfVar);
-        this.b = dwfVar;
-        addView(dwfVar, g2i.a(53.5f, 53.5f, 1));
-        TextView textView = new TextView(activity);
-        this.d = textView;
-        textView.setGravity(1);
-        textView.setTextSize(1, 11.0f);
-        textView.setTextColor(-1);
-        textView.setImportantForAccessibility(2);
-        addView(textView, g2i.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
-        TextView textView2 = new TextView(activity);
-        this.e = textView2;
-        textView2.setGravity(1);
-        textView2.setTextSize(1, 11.0f);
-        textView2.setTextColor(-1);
-        textView2.setImportantForAccessibility(2);
-        addView(textView2, g2i.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
-        textView.setVisibility(8);
-        textView2.setVisibility(8);
+    static {
+        sn4 sn4Var = xp5.b;
+        e = new v33(-9223372036854775807L, -9223372036854775807L, da9.e);
     }
 
-    public final void a(int i) {
-        this.b.a = new a79(R.raw.bt_to_speaker, i, i, true, null);
-        this.b.b = new a79(R.raw.bt_to_speaker, i, i, true, null);
-        this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
-    }
-
-    public final void b(int i, int i2, int i3, boolean z) {
-        dwf dwfVar = new dwf(getContext(), this.a);
-        if (i == R.raw.camera_flip2) {
-            a79 a79Var = new a79(i, i2, i2, true, null);
-            dwfVar.c = a79Var;
-            a79Var.N(dwfVar);
-        } else {
-            dwfVar.a = new a79(i, i2, i2, true, null);
-            a79 a79Var2 = new a79(i, i2, i2, true, null);
-            dwfVar.b = a79Var2;
-            a79Var2.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
+    public ewf(List list) {
+        int i;
+        dwf dwfVar = new dwf();
+        this.c = dwfVar;
+        String trim = new String((byte[]) list.get(0), StandardCharsets.UTF_8).trim();
+        String str = ojf.a;
+        for (String str2 : trim.split("\\r?\\n", -1)) {
+            if (str2.startsWith("palette: ")) {
+                String[] split = str2.substring(9).split(",", -1);
+                dwfVar.f = new int[split.length];
+                for (int i2 = 0; i2 < split.length; i2++) {
+                    int[] iArr = dwfVar.f;
+                    try {
+                        i = Integer.parseInt(split[i2].trim(), 16);
+                    } catch (RuntimeException e2) {
+                        dog.h("VobsubParser", "Parsing color failed", e2);
+                        i = 0;
+                    }
+                    iArr[i2] = i;
+                }
+            } else if (str2.startsWith("size: ")) {
+                String[] split2 = str2.substring(6).trim().split("x", -1);
+                if (split2.length != 2) {
+                    dog.g("VobsubParser", "Ignoring malformed IDX size line: '" + str2 + "'");
+                } else {
+                    try {
+                        dwfVar.g = Integer.parseInt(split2[0]);
+                        dwfVar.h = Integer.parseInt(split2[1]);
+                        dwfVar.d = true;
+                    } catch (RuntimeException e3) {
+                        dog.h("VobsubParser", "Parsing IDX failed", e3);
+                    }
+                }
+            }
         }
-        dwfVar.a(i3, z, false);
-        dwfVar.setAlpha(0.0f);
-        dwfVar.setOnBtnClickedListener(this.b.y);
-        addView(dwfVar, g2i.a(53.5f, 53.5f, 1));
-        dwf dwfVar2 = this.b;
-        this.b = dwfVar;
-        dwfVar.animate().alpha(1.0f).setDuration(250L).start();
-        dwfVar2.animate().alpha(0.0f).setDuration(250L).setListener(new j68((Object) this, (Object) dwfVar2, (byte) 27)).start();
     }
 
-    public final void c(int i) {
-        this.b.a = new a79(R.raw.speaker_to_bt, i, i, true, null);
-        this.b.b = new a79(R.raw.speaker_to_bt, i, i, true, null);
-        this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:30:0x0134  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x0149  */
-    /* JADX WARN: Removed duplicated region for block: B:61:0x017e  */
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Failed to find 'out' block for switch in B:76:0x00b7. Please report as an issue. */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x0269  */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x027c  */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x0282  */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x0276  */
+    @Override // mcb
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void d(int i, boolean z, boolean z2) {
+    public final void S(byte[] bArr, int i, int i2, lcb lcbVar, ct2 ct2Var) {
+        v33 v33Var;
+        boolean z;
+        long j;
+        boolean z2;
         boolean z3;
-        String M0;
-        TextView textView;
-        int visibility;
-        TextView textView2;
-        if (this.c == i && z == this.b.w) {
-            if (getVisibility() != 0) {
-                setVisibility(0);
-                return;
-            }
-            return;
+        s33 s33Var;
+        long j2;
+        long j3;
+        da9 da9Var;
+        Rect rect;
+        r18 r18Var = this.a;
+        r18Var.L(i + i2, bArr);
+        r18Var.N(i);
+        Inflater inflater = this.d;
+        if (inflater == null) {
+            inflater = new Inflater();
+            this.d = inflater;
         }
-        if (getVisibility() != 0) {
-            setVisibility(0);
+        r18 r18Var2 = this.b;
+        if (ojf.V(r18Var, r18Var2, inflater)) {
+            r18Var.L(r18Var2.c, r18Var2.a);
         }
-        int M = pm.M(53.5f);
-        int F = qp8.F(i);
-        if (F != 0) {
-            if (F == 1) {
-                int i2 = this.c;
-                if (i2 == 5 || i2 == 4) {
-                    b(R.raw.camera_flip2, M, i, z);
-                    z3 = true;
-                } else if (i2 != 2) {
-                    this.b.c = new a79(R.raw.camera_flip2, M, M, true, null);
-                    dwf dwfVar = this.b;
-                    dwfVar.c.N(dwfVar);
-                }
-            } else if (F != 2) {
-                if (F == 3) {
-                    int i3 = this.c;
-                    if (i3 == 5) {
-                        dwf dwfVar2 = this.b;
-                        z3 = z == dwfVar2.w;
-                        a79 a79Var = z ? dwfVar2.b : dwfVar2.a;
-                        a79Var.N(dwfVar2);
-                        a79Var.v0 = new zvf(this, M, (byte) 1);
-                        a79Var.start();
-                    } else if (i3 == 2) {
-                        b(R.raw.bt_to_speaker, M, i, z);
-                        z3 = true;
-                    } else if (i3 != 4) {
-                        a(M);
+        dwf dwfVar = this.c;
+        long j4 = -9223372036854775807L;
+        dwfVar.b = -9223372036854775807L;
+        dwfVar.c = -9223372036854775807L;
+        boolean z4 = false;
+        dwfVar.e = false;
+        dwfVar.i = null;
+        dwfVar.j = -1;
+        dwfVar.k = -1;
+        int a = r18Var.a();
+        if (a < 2 || r18Var.H() != a) {
+            v33Var = e;
+        } else {
+            if (dwfVar.f == null) {
+                dog.g("VobsubParser", "Skipping SPU (no palette)");
+            } else if (dwfVar.d) {
+                int i3 = r18Var.b - 2;
+                r18Var.N(r18Var.H() + i3);
+                while (true) {
+                    if (r18Var.a() < 4) {
+                        j = j4;
+                        z2 = z4;
+                        z = z2;
+                    } else {
+                        int i4 = r18Var.b;
+                        int H = r18Var.H() * 10000;
+                        int H2 = r18Var.H() + i3;
+                        z = (H2 == i4 || H2 >= r18Var.c) ? z4 : true;
+                        int i5 = z ? H2 : r18Var.c;
+                        j = j4;
+                        boolean z5 = true;
+                        while (r18Var.b < i5 && z5) {
+                            long j5 = H;
+                            int[] iArr = dwfVar.a;
+                            boolean z6 = z4;
+                            int A = r18Var.A();
+                            if (A != 255) {
+                                switch (A) {
+                                    case 0:
+                                        z3 = true;
+                                        break;
+                                    case 1:
+                                        dwfVar.b = j5;
+                                        z3 = true;
+                                        break;
+                                    case 2:
+                                        dwfVar.c = j5;
+                                        z3 = true;
+                                        break;
+                                    case 3:
+                                        if (r18Var.a() >= 2) {
+                                            int A2 = r18Var.A();
+                                            int A3 = r18Var.A();
+                                            iArr[3] = dwf.a(dwfVar.f, A2 >> 4);
+                                            iArr[2] = dwf.a(dwfVar.f, A2 & 15);
+                                            iArr[1] = dwf.a(dwfVar.f, A3 >> 4);
+                                            iArr[z6 ? 1 : 0] = dwf.a(dwfVar.f, A3 & 15);
+                                            dwfVar.e = true;
+                                            z3 = true;
+                                            break;
+                                        } else {
+                                            dog.g("VobsubParser", "Incomplete color command");
+                                            break;
+                                        }
+                                    case 4:
+                                        if (r18Var.a() >= 2) {
+                                            if (!dwfVar.e) {
+                                                dog.g("VobsubParser", "Ignoring alpha command before color command");
+                                                break;
+                                            } else {
+                                                int A4 = r18Var.A();
+                                                int A5 = r18Var.A();
+                                                iArr[3] = dwf.c(iArr[3], A4 >> 4);
+                                                iArr[2] = dwf.c(iArr[2], A4 & 15);
+                                                iArr[1] = dwf.c(iArr[1], A5 >> 4);
+                                                iArr[z6 ? 1 : 0] = dwf.c(iArr[z6 ? 1 : 0], A5 & 15);
+                                                z3 = true;
+                                                break;
+                                            }
+                                        } else {
+                                            dog.g("VobsubParser", "Incomplete alpha command");
+                                            break;
+                                        }
+                                    case 5:
+                                        if (r18Var.a() >= 6) {
+                                            int A6 = r18Var.A();
+                                            int A7 = r18Var.A();
+                                            int i6 = (A6 << 4) | (A7 >> 4);
+                                            int A8 = ((A7 & 15) << 8) | r18Var.A();
+                                            int A9 = r18Var.A();
+                                            int A10 = r18Var.A();
+                                            dwfVar.i = new Rect(i6, (A9 << 4) | (A10 >> 4), A8 + 1, (((A10 & 15) << 8) | r18Var.A()) + 1);
+                                            z3 = true;
+                                            break;
+                                        } else {
+                                            dog.g("VobsubParser", "Incomplete area command");
+                                            break;
+                                        }
+                                    case 6:
+                                        if (r18Var.a() >= 4) {
+                                            dwfVar.j = r18Var.H();
+                                            dwfVar.k = r18Var.H();
+                                            z3 = true;
+                                            break;
+                                        } else {
+                                            dog.g("VobsubParser", "Incomplete offsets command");
+                                            break;
+                                        }
+                                    default:
+                                        qm8.q(A, "Unrecognized command: ", "VobsubParser");
+                                        break;
+                                }
+                                z4 = z6 ? 1 : 0;
+                                z5 = z3;
+                            }
+                            z3 = z6 ? 1 : 0;
+                            z4 = z6 ? 1 : 0;
+                            z5 = z3;
+                        }
+                        z2 = z4;
+                        if (z) {
+                            r18Var.N(H2);
+                        }
                     }
-                } else if (F == 4) {
-                    int i4 = this.c;
-                    if (i4 == 4) {
-                        dwf dwfVar3 = this.b;
-                        z3 = z == dwfVar3.w;
-                        a79 a79Var2 = z ? dwfVar3.b : dwfVar3.a;
-                        a79Var2.N(dwfVar3);
-                        a79Var2.v0 = new zvf(this, M, (byte) 0);
-                        a79Var2.start();
-                    } else if (i4 == 2) {
-                        b(R.raw.speaker_to_bt, M, i, z);
-                        z3 = true;
-                    } else if (i4 != 5) {
-                        c(M);
+                    if (z) {
+                        j4 = j;
+                        z4 = z2;
+                    } else {
+                        if (dwfVar.f != null || !dwfVar.d || !dwfVar.e || (rect = dwfVar.i) == null || dwfVar.j == -1 || dwfVar.k == -1 || rect.width() < 2 || dwfVar.i.height() < 2) {
+                            s33Var = null;
+                        } else {
+                            Rect rect2 = dwfVar.i;
+                            int[] iArr2 = new int[rect2.height() * rect2.width()];
+                            ue1 ue1Var = new ue1();
+                            r18Var.N(dwfVar.j);
+                            ue1Var.k(r18Var);
+                            dwfVar.b(ue1Var, true, rect2, iArr2);
+                            r18Var.N(dwfVar.k);
+                            ue1Var.k(r18Var);
+                            dwfVar.b(ue1Var, z2, rect2, iArr2);
+                            s33Var = new s33(null, null, null, Bitmap.createBitmap(iArr2, rect2.width(), rect2.height(), Bitmap.Config.ARGB_8888), rect2.top / dwfVar.h, 0, 0, rect2.left / dwfVar.g, 0, TLObject.FLAG_31, -3.4028235E38f, rect2.width() / dwfVar.g, rect2.height() / dwfVar.h, false, -16777216, TLObject.FLAG_31, 0.0f, 0);
+                        }
+                        j2 = dwfVar.c;
+                        if (j2 == j) {
+                            long j6 = dwfVar.b;
+                            if (j6 != j && j2 > j6) {
+                                j2 -= j6;
+                            }
+                            j3 = j2;
+                        } else {
+                            j3 = j;
+                        }
+                        if (s33Var == null) {
+                            da9Var = xp5.u(s33Var);
+                        } else {
+                            sn4 sn4Var = xp5.b;
+                            da9Var = da9.e;
+                        }
+                        v33Var = new v33(dwfVar.b, j3, da9Var);
                     }
                 }
-            } else if (this.c != 3) {
-                this.b.a = new a79(R.raw.video_stop, M, M, true, null);
-                this.b.b = new a79(R.raw.video_stop, M, M, true, null);
-                this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
-                dwf dwfVar4 = this.b;
-                dwfVar4.b.N(dwfVar4);
+            } else {
+                dog.g("VobsubParser", "Skipping SPU (no plane)");
             }
-            if (!z3) {
-                this.b.a(i, z, (this.c == 0 || z2) ? false : true);
+            j = -9223372036854775807L;
+            z2 = false;
+            if (dwfVar.f != null) {
             }
-            int F2 = qp8.F(i);
-            M0 = F2 == 0 ? F2 != 1 ? F2 != 2 ? F2 != 3 ? F2 != 4 ? "" : rf6.M0(2131742647, null) : rf6.M0(2131742911, null) : z ? rf6.M0(2131742646, null) : rf6.M0(2131742645, null) : rf6.M0(2131742814, null) : z ? rf6.M0(2131742638, null) : rf6.M0(2131742701, null);
-            setContentDescription(M0);
-            textView = this.d;
-            visibility = textView.getVisibility();
-            textView2 = this.e;
-            if (visibility != 8 && textView2.getVisibility() == 8) {
-                textView.setVisibility(0);
-                textView.setText(M0);
-                textView2.setText(M0);
-            } else if (textView2.getText().equals(M0) || !textView.getText().equals(M0)) {
-                textView.animate().alpha(0.0f).translationY(-pm.M(4.0f)).setDuration(140L).setListener(new j68(this, M0, (byte) 26)).start();
-                textView2.setText(M0);
-                textView2.setVisibility(0);
-                textView2.setAlpha(0.0f);
-                textView2.setTranslationY(pm.M(5.0f));
-                textView2.animate().alpha(1.0f).translationY(0.0f).setDuration(150L).setListener(new jsf(this, (byte) 6)).start();
+            s33Var = null;
+            j2 = dwfVar.c;
+            if (j2 == j) {
             }
-            this.c = i;
+            if (s33Var == null) {
+            }
+            v33Var = new v33(dwfVar.b, j3, da9Var);
         }
-        if (this.c != 1) {
-            this.b.a = new a79(R.raw.call_mute, M, M, true, null);
-            this.b.b = new a79(R.raw.call_mute, M, M, true, null);
-            this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
-            dwf dwfVar5 = this.b;
-            dwfVar5.b.N(dwfVar5);
-        }
-        z3 = false;
-        if (!z3) {
-        }
-        int F22 = qp8.F(i);
-        if (F22 == 0) {
-        }
-        setContentDescription(M0);
-        textView = this.d;
-        visibility = textView.getVisibility();
-        textView2 = this.e;
-        if (visibility != 8) {
-        }
-        if (textView2.getText().equals(M0)) {
-        }
-        textView.animate().alpha(0.0f).translationY(-pm.M(4.0f)).setDuration(140L).setListener(new j68(this, M0, (byte) 26)).start();
-        textView2.setText(M0);
-        textView2.setVisibility(0);
-        textView2.setAlpha(0.0f);
-        textView2.setTranslationY(pm.M(5.0f));
-        textView2.animate().alpha(1.0f).translationY(0.0f).setDuration(150L).setListener(new jsf(this, (byte) 6)).start();
-        this.c = i;
+        ct2Var.accept(v33Var);
     }
 
-    public void setOnBtnClickedListener(cwf cwfVar) {
-        this.b.setOnBtnClickedListener(cwfVar);
+    @Override // mcb
+    public final int r0() {
+        return 2;
+    }
+
+    @Override // mcb
+    public final /* synthetic */ ccb w(int i, int i2, byte[] bArr) {
+        return dja.c(this, bArr, i2);
+    }
+
+    @Override // mcb
+    public final void reset() {
     }
 }

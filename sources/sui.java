@@ -1,57 +1,59 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Locale;
+import java.util.HashSet;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class sui extends e4 {
-    public static final Parcelable.Creator<sui> CREATOR = new cti((byte) 14);
-    public final evh a;
-    public final long b;
-    public final int c;
-    public final String d;
-    public final hjh e;
-    public final boolean f;
-    public final int h;
-    public final int n;
-    public final String r;
+public final class sui {
+    public final /* synthetic */ ie1 a;
 
-    public sui(evh evhVar, long j, int i, String str, hjh hjhVar, boolean z, int i2, int i3, String str2) {
-        this.a = evhVar;
-        this.b = j;
-        this.c = i;
-        this.d = str;
-        this.e = hjhVar;
-        this.f = z;
-        this.h = i2;
-        this.n = i3;
-        this.r = str2;
+    public sui(ie1 ie1Var) {
+        this.a = ie1Var;
     }
 
-    public final String toString() {
-        Locale locale = Locale.US;
-        return "UsageInfo[documentId=" + this.a + ", timestamp=" + this.b + ", usageType=" + this.c + ", status=" + this.n + "]";
+    public final void a() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((sui) it.next()).a();
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.k(parcel, 1, this.a, i);
-        o8i.q(parcel, 2, 8);
-        parcel.writeLong(this.b);
-        o8i.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        o8i.l(parcel, 4, this.d);
-        o8i.k(parcel, 5, this.e, i);
-        o8i.q(parcel, 6, 4);
-        parcel.writeInt(this.f ? 1 : 0);
-        o8i.q(parcel, 7, 4);
-        parcel.writeInt(this.h);
-        o8i.q(parcel, 8, 4);
-        parcel.writeInt(this.n);
-        o8i.l(parcel, 9, this.r);
-        o8i.s(parcel, r);
+    public final void b(int i) {
+        ie1 ie1Var = this.a;
+        ie1.g(ie1Var, i);
+        ie1Var.d(i);
+        Iterator it = new HashSet(ie1Var.d).iterator();
+        while (it.hasNext()) {
+            ((sui) it.next()).b(i);
+        }
+    }
+
+    public final void c() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((sui) it.next()).c();
+        }
+    }
+
+    public final void d() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((sui) it.next()).d();
+        }
+    }
+
+    public final void e() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((sui) it.next()).e();
+        }
+    }
+
+    public final void f() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((sui) it.next()).f();
+        }
     }
 }

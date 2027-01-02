@@ -1,71 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import java.util.WeakHashMap;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class r12 implements te, x12, wv4 {
+    public final /* synthetic */ z12 a;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class r12 extends View {
-    public final int a;
-    public final j63 b;
-    public final f65 c;
-    public final f65 d;
-    public int e;
-    public int f;
-
-    public r12(Context context, int i, j63 j63Var) {
-        super(context);
-        this.c = new f65(2);
-        this.d = new f65(2);
-        this.e = -1;
-        this.f = -1;
-        this.b = j63Var;
-        this.a = i;
+    public /* synthetic */ r12(z12 z12Var) {
+        this.a = z12Var;
     }
 
-    private int getStatusBarInset() {
-        WeakHashMap weakHashMap = fqf.a;
-        qbg a = ypf.a(this);
-        return a != null ? pm.J0(a, false).b : pm.m;
-    }
-
-    public final void a() {
-        int width = getWidth();
-        int statusBarInset = getStatusBarInset();
-        if (width == this.e && statusBarInset == this.f) {
+    @Override // x12
+    public final void d(boolean z) {
+        z12 z12Var = this.a;
+        if (z12Var.c0()) {
             return;
         }
-        this.e = width;
-        this.f = statusBarInset;
-        int M = pm.M(12.0f) + statusBarInset;
-        f65 f65Var = this.c;
-        f65Var.c(M, 0);
-        f65Var.setBounds(0, 0, width, pm.M(52.0f) + statusBarInset);
-        f65 f65Var2 = this.d;
-        f65Var2.c(statusBarInset / 3, 0);
-        f65Var2.setBounds(0, 0, width, statusBarInset);
+        z12Var.a0.d(0.0f);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        a();
-        int i = this.a;
-        j63 j63Var = this.b;
-        int q1 = ave.q1(0.5f, ave.u0(i, j63Var));
-        f65 f65Var = this.c;
-        f65Var.b(q1);
-        f65Var.draw(canvas);
-        int q12 = ave.q1(0.95f, ave.u0(i, j63Var));
-        f65 f65Var2 = this.d;
-        f65Var2.b(q12);
-        f65Var2.draw(canvas);
+    @Override // wv4
+    public final Object j(Object obj) {
+        return Boolean.valueOf(this.a.d.B2.getKeyboardHeight() >= pm.M(20.0f));
     }
 
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        a();
+    @Override // te
+    public final void r(bf bfVar, int i) {
+        this.a.d.dismiss();
     }
 }

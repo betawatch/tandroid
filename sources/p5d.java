@@ -2,36 +2,31 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class p5d extends a2d {
-    private int flags;
-    public bnc peer;
-    public int ttl_period;
+public final class p5d extends e2d {
+    public ylc peer;
+    public zpc reaction;
+    public int story_id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updatePeerHistoryTTL";
+        return "updateNewStoryReaction";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.ttl_period = inputSerializedData.readInt32(z);
-        }
+        this.story_id = inputSerializedData.readInt32(z);
+        this.peer = ylc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.reaction = zpc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1147422299);
-        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt32(405070859);
+        outputSerializedData.writeInt32(this.story_id);
         this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.ttl_period);
-        }
+        this.reaction.serializeToStream(outputSerializedData);
     }
 }

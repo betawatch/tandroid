@@ -1,220 +1,281 @@
 // default package
 
-import android.content.DialogInterface;
-import android.os.StatFs;
-import android.text.TextUtils;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraView;
-import org.telegram.ui.LaunchActivity;
+import android.content.Context;
+import android.hardware.Sensor;
+import android.hardware.SensorManager;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ct0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class ct0 {
+    public final SensorManager a;
+    public Sensor b;
+    public long c;
+    public Sensor d;
+    public long e;
+    public Sensor f;
+    public Sensor g;
+    public long h;
+    public Sensor i;
+    public long j;
+    public ow0 k;
+    public boolean l;
+    public lz m;
+    public zs0 o;
+    public zs0 q;
+    public zs0 s;
+    public final ys0 n = new ys0(this, (byte) 0);
+    public final ys0 p = new ys0(this, (byte) 1);
+    public final at0 r = new at0(this);
+    public final bt0 t = new bt0(this);
 
-    public /* synthetic */ ct0(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ct0(Context context) {
+        this.a = (SensorManager) context.getSystemService("sensor");
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((bt0) obj).c();
-                break;
-            case 1:
-                ((dt0) obj).a();
-                break;
-            case 2:
-                ((et0) obj).a();
-                break;
-            case 3:
-                fu0 fu0Var = (fu0) obj;
-                if (fu0Var.isAttachedToWindow() && !fu0Var.c.canScrollVertically(1)) {
-                    fu0Var.a();
-                    break;
+    public static int a(long j) {
+        if (j >= 160) {
+            return 3;
+        }
+        return j >= 60 ? 2 : 1;
+    }
+
+    public final void b() {
+        if (this.l) {
+            return;
+        }
+        this.l = true;
+        SensorManager sensorManager = this.a;
+        if (sensorManager != null) {
+            Sensor sensor = this.b;
+            if (sensor != null) {
+                sensorManager.unregisterListener(this.n, sensor);
+            }
+            lz lzVar = this.m;
+            if (lzVar != null) {
+                pm.r(lzVar);
+                this.m = null;
+            }
+            Sensor sensor2 = this.d;
+            if (sensor2 != null) {
+                sensorManager.unregisterListener(this.p, sensor2);
+            }
+            zs0 zs0Var = this.o;
+            if (zs0Var != null) {
+                pm.r(zs0Var);
+                this.o = null;
+            }
+            Sensor sensor3 = this.g;
+            at0 at0Var = this.r;
+            if (sensor3 != null) {
+                sensorManager.unregisterListener(at0Var, sensor3);
+            }
+            Sensor sensor4 = this.f;
+            if (sensor4 != null) {
+                sensorManager.unregisterListener(at0Var, sensor4);
+            }
+            zs0 zs0Var2 = this.q;
+            if (zs0Var2 != null) {
+                pm.r(zs0Var2);
+                this.q = null;
+            }
+            Sensor sensor5 = this.i;
+            if (sensor5 != null) {
+                sensorManager.unregisterListener(this.t, sensor5);
+            }
+            zs0 zs0Var3 = this.s;
+            if (zs0Var3 != null) {
+                pm.r(zs0Var3);
+                this.s = null;
+            }
+        }
+    }
+
+    public final boolean c(long j) {
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
+        }
+        if (this.b == null) {
+            Sensor defaultSensor = sensorManager.getDefaultSensor(1);
+            this.b = defaultSensor;
+            if (defaultSensor == null) {
+                return false;
+            }
+            this.c = j;
+            if (!this.l) {
+                sensorManager.registerListener(this.n, defaultSensor, a(j));
+            }
+        }
+        return true;
+    }
+
+    public final boolean d(long j) {
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
+        }
+        if (this.d == null) {
+            Sensor defaultSensor = sensorManager.getDefaultSensor(4);
+            this.d = defaultSensor;
+            if (defaultSensor == null) {
+                return false;
+            }
+            this.e = j;
+            if (!this.l) {
+                sensorManager.registerListener(this.p, defaultSensor, a(j));
+            }
+        }
+        return true;
+    }
+
+    public final boolean e(long j, boolean z) {
+        Sensor sensor;
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
+        }
+        bt0 bt0Var = this.t;
+        at0 at0Var = this.r;
+        if (z) {
+            if (this.i != null) {
+                zs0 zs0Var = this.s;
+                if (zs0Var != null) {
+                    pm.r(zs0Var);
+                    this.s = null;
                 }
-                break;
-            case 4:
-                ((xv3) obj).requestFocus();
-                break;
-            case 5:
-                j4h.u(((ow0) obj).b.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
-                break;
-            case 6:
-                ((by0) obj).invalidate();
-                break;
-            case 7:
-                ((ep) obj).e();
-                break;
-            case 8:
-                sy0 sy0Var = (sy0) ((so) obj).c;
-                DialogInterface.OnDismissListener onDismissListener = sy0Var.J0;
-                if (onDismissListener != null) {
-                    onDismissListener.onDismiss(sy0Var);
+                if (!this.l && (sensor = this.i) != null) {
+                    sensorManager.unregisterListener(bt0Var, sensor);
                 }
-                try {
-                    sy0Var.C();
-                    break;
-                } catch (Exception e) {
-                    qe4.g(e, true);
-                    return;
+                this.i = null;
+            }
+            if (this.f == null || this.g == null) {
+                this.g = sensorManager.getDefaultSensor(1);
+                Sensor defaultSensor = sensorManager.getDefaultSensor(2);
+                this.f = defaultSensor;
+                Sensor sensor2 = this.g;
+                if (sensor2 == null || defaultSensor == null) {
+                    return false;
                 }
-            case 9:
-                try {
-                    ((ly0) obj).b.C();
-                    break;
-                } catch (Exception e2) {
-                    qe4.g(e2, true);
-                    return;
+                this.h = j;
+                if (!this.l) {
+                    sensorManager.registerListener(at0Var, sensor2, a(j));
+                    sensorManager.registerListener(at0Var, this.f, a(j));
+                    return true;
                 }
-            case 10:
-                jz0 jz0Var = (jz0) obj;
-                if (jz0Var.d() != null) {
-                    jz0Var.d().setDrawingFromOverlay(true);
-                    break;
+            }
+        } else {
+            if (this.f != null || this.g != null) {
+                zs0 zs0Var2 = this.q;
+                if (zs0Var2 != null) {
+                    pm.r(zs0Var2);
+                    this.q = null;
                 }
-                break;
-            case 11:
-                ((mz0) obj).f();
-                break;
-            case 12:
-                n11 n11Var = (n11) obj;
-                n11Var.d.C();
-                n11Var.a.quitSafely();
-                break;
-            case 13:
-                c41 c41Var = ((u21) obj).b;
-                h31 h31Var = c41Var.e;
-                h31Var.transitionRunningEnter = false;
-                h31Var.onEnterTransitionEnd();
-                if (c41Var.v) {
-                    c41Var.i(true);
-                    break;
-                }
-                break;
-            case 14:
-                pm.g(((lnb) obj).link);
-                j41.b0(LaunchActivity.R()).k(false).j();
-                break;
-            case 15:
-                k71 k71Var = (k71) obj;
-                k71Var.d.clear();
-                k71Var.getMessagesController().n4.h(k71Var.e, k71Var.d);
-                k71Var.e0();
-                k71Var.finishFragment();
-                break;
-            case 16:
-                z82 z82Var = (z82) obj;
-                ArrayList g1 = pm.g1();
-                File file = (File) g1.get(0);
-                file.getAbsolutePath();
-                if (!TextUtils.isEmpty(oia.c0)) {
-                    int size = g1.size();
-                    for (int i = 0; i < size; i++) {
-                        File file2 = (File) g1.get(i);
-                        if (file2.getAbsolutePath().startsWith(oia.c0) && file2.canWrite()) {
-                            file = file2;
-                        }
+                if (!this.l) {
+                    Sensor sensor3 = this.g;
+                    if (sensor3 != null) {
+                        sensorManager.unregisterListener(at0Var, sensor3);
+                    }
+                    Sensor sensor4 = this.f;
+                    if (sensor4 != null) {
+                        sensorManager.unregisterListener(at0Var, sensor4);
                     }
                 }
-                try {
-                    StatFs statFs = new StatFs(file.getPath());
-                    pm.h3(new nr0(statFs.getBlockCountLong(), statFs.getBlockSizeLong(), statFs.getAvailableBlocksLong(), z82Var));
-                    break;
-                } catch (Exception e3) {
-                    qe4.g(e3, true);
-                    return;
+                this.g = null;
+                this.f = null;
+            }
+            if (this.i == null) {
+                Sensor defaultSensor2 = sensorManager.getDefaultSensor(15);
+                this.i = defaultSensor2;
+                if (defaultSensor2 == null) {
+                    return false;
                 }
-                break;
-            case 17:
-                ((x71) obj).dismiss();
-                break;
-            case 18:
-                ((la1) ((u8) obj).b).s0(true);
-                break;
-            case 19:
-                ((CameraController) obj).lambda$initCamera$1();
-                break;
-            case 20:
-                nb1 nb1Var = (nb1) ((o1) obj).b;
-                try {
-                    CameraView cameraView = nb1Var.d;
-                    cameraView.focusToPoint(cameraView.getWidth() / 2, nb1Var.d.getHeight() / 2, false);
-                } catch (Exception unused) {
+                this.j = j;
+                if (!this.l) {
+                    sensorManager.registerListener(bt0Var, defaultSensor2, a(j));
                 }
-                CameraView cameraView2 = nb1Var.d;
-                if (cameraView2 != null) {
-                    nb1Var.o0(cameraView2.getTextureView().getBitmap());
-                    break;
-                }
-                break;
-            case 21:
-                ec1 ec1Var = (ec1) obj;
-                if (a3i.e(512)) {
-                    ec1Var.invalidateSelf();
-                    break;
-                }
-                break;
-            case 22:
-                ((qc1) ((tj) obj).d).d0 = false;
-                break;
-            case 23:
-                ((pc1) obj).invalidateSelf();
-                break;
-            case 24:
-                Runnable runnable = ((hd1) obj).d;
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 25:
-                id1 id1Var = (id1) obj;
-                id1Var.j = null;
-                id1Var.i = null;
-                ((Runnable) id1Var.h).run();
-                break;
-            case 26:
-                yf1 yf1Var = (yf1) obj;
-                String str = yf1Var.r;
-                if (str == null || str.length() > 0) {
-                    yf1Var.n = true;
-                    yf1Var.k0(yf1Var.w.size() <= 0);
-                    yf1Var.n = false;
-                    break;
-                }
-                break;
-            case 27:
-                og1 og1Var = (og1) obj;
-                if (og1Var.W != -1) {
-                    og1Var.Y.getNotificationCenter().j(og1Var.W);
-                    og1Var.W = -1;
-                }
-                if (n21.a) {
-                    qe4.b("admin logs chatItemAnimator enable notifications");
-                    break;
-                }
-                break;
-            case 28:
-                vg1 vg1Var = ((ug1) obj).f;
-                vg1Var.getNotificationCenter().j(vg1Var.O0);
-                break;
-            default:
-                o10 o10Var = (o10) obj;
-                Runnable runnable2 = (Runnable) o10Var.w;
-                o10Var.w = null;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    break;
-                }
-                break;
+            }
         }
+        return true;
+    }
+
+    public final boolean f() {
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
+        }
+        Sensor sensor = this.b;
+        if (sensor == null) {
+            return true;
+        }
+        if (!this.l) {
+            sensorManager.unregisterListener(this.n, sensor);
+        }
+        lz lzVar = this.m;
+        if (lzVar != null) {
+            pm.r(lzVar);
+            this.m = null;
+        }
+        this.b = null;
+        return true;
+    }
+
+    public final boolean g() {
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
+        }
+        Sensor sensor = this.d;
+        if (sensor == null) {
+            return true;
+        }
+        if (!this.l) {
+            sensorManager.unregisterListener(this.p, sensor);
+        }
+        zs0 zs0Var = this.o;
+        if (zs0Var != null) {
+            pm.r(zs0Var);
+            this.o = null;
+        }
+        this.d = null;
+        return true;
+    }
+
+    public final boolean h() {
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
+        }
+        Sensor sensor = this.g;
+        if (sensor == null && this.f == null && this.i == null) {
+            return true;
+        }
+        if (!this.l) {
+            at0 at0Var = this.r;
+            if (sensor != null) {
+                sensorManager.unregisterListener(at0Var, sensor);
+            }
+            Sensor sensor2 = this.f;
+            if (sensor2 != null) {
+                sensorManager.unregisterListener(at0Var, sensor2);
+            }
+            Sensor sensor3 = this.i;
+            if (sensor3 != null) {
+                sensorManager.unregisterListener(this.t, sensor3);
+            }
+        }
+        zs0 zs0Var = this.q;
+        if (zs0Var != null) {
+            pm.r(zs0Var);
+            this.q = null;
+        }
+        zs0 zs0Var2 = this.s;
+        if (zs0Var2 != null) {
+            pm.r(zs0Var2);
+            this.s = null;
+        }
+        this.g = null;
+        this.f = null;
+        this.i = null;
+        return true;
     }
 }

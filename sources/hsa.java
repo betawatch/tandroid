@@ -1,123 +1,201 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.content.Context;
+import android.text.Layout;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class hsa extends k9i {
-    public final h48 a = new h48();
-    public final af1 b = new af1();
-    public yze c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class hsa {
+    public final kxc a;
+    public final Context b;
+    public final int c;
+    public final long d;
+    public final String e;
+    public final boolean f;
+    public final ave g;
+    public final bf h;
+    public final mj5 i;
+    public final TextView j;
+    public yt0 k;
+    public ag0 l;
+    public TextView m;
+    public FrameLayout n;
+    public o11 o;
+    public h1d p;
+    public boolean q = true;
+    public final HashMap r;
+    public final HashSet s;
+    public xk t;
+    public yh5 u;
 
-    @Override // k9i
-    public final ij7 b(kj7 kj7Var, ByteBuffer byteBuffer) {
-        gj7 jsaVar;
-        long j;
-        yze yzeVar = this.c;
-        if (yzeVar == null || kj7Var.r != yzeVar.e()) {
-            yze yzeVar2 = new yze(kj7Var.e);
-            this.c = yzeVar2;
-            yzeVar2.a(kj7Var.e - kj7Var.r);
-        }
-        byte[] array = byteBuffer.array();
-        int limit = byteBuffer.limit();
-        h48 h48Var = this.a;
-        h48Var.L(limit, array);
-        af1 af1Var = this.b;
-        af1Var.j(limit, array);
-        af1Var.n(39);
-        long f = (af1Var.f(1) << 32) | af1Var.f(32);
-        af1Var.n(20);
-        int f2 = af1Var.f(12);
-        int f3 = af1Var.f(8);
-        h48Var.O(14);
-        if (f3 == 0) {
-            jsaVar = new jsa();
-        } else if (f3 != 255) {
-            byte b = 27;
-            if (f3 == 4) {
-                int A = h48Var.A();
-                ArrayList arrayList = new ArrayList(A);
-                for (int i = 0; i < A; i++) {
-                    h48Var.C();
-                    boolean z = (h48Var.A() & 128) != 0;
-                    ArrayList arrayList2 = new ArrayList();
-                    if (!z) {
-                        int A2 = h48Var.A();
-                        boolean z2 = (A2 & 64) != 0;
-                        boolean z3 = (A2 & 32) != 0;
-                        if (z2) {
-                            h48Var.C();
-                        } else {
-                            int A3 = h48Var.A();
-                            ArrayList arrayList3 = new ArrayList(A3);
-                            for (int i2 = 0; i2 < A3; i2++) {
-                                h48Var.A();
-                                h48Var.C();
-                                arrayList3.add(new hsi(b));
-                            }
-                            arrayList2 = arrayList3;
-                        }
-                        if (z3) {
-                            h48Var.A();
-                            h48Var.C();
-                        }
-                        h48Var.H();
-                        h48Var.A();
-                        h48Var.A();
-                    }
-                    arrayList.add(new m59(arrayList2));
-                }
-                jsaVar = new ksa(arrayList);
-            } else if (f3 == 5) {
-                yze yzeVar3 = this.c;
-                h48Var.C();
-                boolean z4 = (h48Var.A() & 128) != 0;
-                List list = Collections.EMPTY_LIST;
-                if (z4) {
-                    j = -9223372036854775807L;
-                } else {
-                    int A4 = h48Var.A();
-                    boolean z5 = (A4 & 64) != 0;
-                    boolean z6 = (A4 & 32) != 0;
-                    boolean z7 = (A4 & 16) != 0;
-                    long d = (!z5 || z7) ? -9223372036854775807L : ys8.d(f, h48Var);
-                    if (!z5) {
-                        int A5 = h48Var.A();
-                        ArrayList arrayList4 = new ArrayList(A5);
-                        for (int i3 = 0; i3 < A5; i3++) {
-                            h48Var.A();
-                            yzeVar3.b(!z7 ? ys8.d(f, h48Var) : -9223372036854775807L);
-                            arrayList4.add(new jri(b));
-                        }
-                        list = arrayList4;
-                    }
-                    if (z6) {
-                        h48Var.A();
-                        h48Var.C();
-                    }
-                    h48Var.H();
-                    h48Var.A();
-                    h48Var.A();
-                    j = d;
-                }
-                jsaVar = new isa(j, yzeVar3.b(j), list);
-            } else if (f3 != 6) {
-                jsaVar = null;
-            } else {
-                yze yzeVar4 = this.c;
-                long d2 = ys8.d(f, h48Var);
-                jsaVar = new ys8(d2, yzeVar4.b(d2), (byte) 1);
-            }
+    public hsa(Context context, ave aveVar, kxc kxcVar, gsa gsaVar, int i, long j, String str, boolean z, qjf qjfVar) {
+        HashMap hashMap = new HashMap();
+        this.r = hashMap;
+        this.s = new HashSet();
+        this.b = context;
+        this.a = kxcVar;
+        this.d = j;
+        this.c = i;
+        xk xkVar = gsaVar.a;
+        this.t = xkVar;
+        hashMap.put(xkVar, gsaVar);
+        this.g = aveVar;
+        this.e = str;
+        boolean z2 = kxcVar.resale_ton_only;
+        this.f = !z2;
+        TLObject b2 = j >= 0 ? rd7.w1(i).b2(Long.valueOf(j)) : rd7.w1(i).O0(Long.valueOf(-j));
+        LinearLayout j2 = s98.j(context, 1);
+        nia niaVar = new nia((byte) 2, context, this);
+        niaVar.addView(j2, f2i.c(-2.0f, -1));
+        if (z2) {
+            this.i = null;
+            TextView textView = new TextView(context);
+            fwe.X(textView, eve.s6, aveVar);
+            s98.l(14.0f, 1, 2131750155, textView, null);
+            textView.setGravity(17);
+            j2.addView(textView, f2i.t(-2, -2, 17, 24, 4, 24, 4));
         } else {
-            long C = h48Var.C();
-            int i4 = f2 - 4;
-            h48Var.k(0, i4, new byte[i4]);
-            jsaVar = new ys8(C, f, (byte) 0);
+            mj5 mj5Var = new mj5(context, aveVar);
+            this.i = mj5Var;
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(md6.M0(2131750157, null));
+            arrayList.add(md6.M0(2131750156, null));
+            mj5Var.b(arrayList, new vf1(this, (byte) 6));
+            j2.addView(mj5Var, f2i.t(-2, -2, 1, 18, 0, 18, 12));
         }
-        return jsaVar == null ? new ij7(new gj7[0]) : new ij7(jsaVar);
+        j2.addView(new esa(context, kxcVar, b2), f2i.t(-1, -2, 48, 0, -4, 0, 0));
+        TextView textView2 = new TextView(context);
+        this.j = textView2;
+        fwe.X(textView2, eve.d5, aveVar);
+        textView2.setTextSize(1, 16.0f);
+        j2.addView(textView2, f2i.t(-1, -2, 48, 24, 4, 24, 4));
+        if (z) {
+            rqe rqeVar = new rqe(context, aveVar);
+            bta.X0(rqeVar, nva.i(kxcVar.attributes, swc.class));
+            bta.X0(rqeVar, nva.i(kxcVar.attributes, qwc.class));
+            bta.X0(rqeVar, nva.i(kxcVar.attributes, wwc.class));
+            if (!TextUtils.isEmpty(kxcVar.slug) && (kxcVar.flags & 256) != 0) {
+                vj0.h();
+                rqeVar.g(md6.M0(2131749251, null), b50.i("~", vj0.f(kxcVar.value_amount, kxcVar.value_currency, vj0.h().g(kxcVar.value_currency), true)), null, null);
+            }
+            j2.addView(rqeVar, f2i.t(-1, -2, 48, 23, 16, 23, 4));
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, aveVar, context);
+        alertDialog$Builder.n(niaVar);
+        alertDialog$Builder.j("_", new zh(this, context, i, aveVar, qjfVar));
+        alertDialog$Builder.g(md6.M0(2131752532, null), null);
+        this.h = alertDialog$Builder.a;
+    }
+
+    public final void a(boolean z) {
+        yh5 yh5Var;
+        xk xkVar = this.t;
+        yt0 yt0Var = this.k;
+        xk xkVar2 = xk.b;
+        byte b = 1;
+        boolean z2 = yt0Var != null && xkVar == xkVar2;
+        gsa gsaVar = z2 ? null : (gsa) this.r.get(xkVar);
+        TextView textView = this.j;
+        textView.animate().alpha((gsaVar != null || z2) ? 1.0f : 0.25f).start();
+        textView.setEnabled(gsaVar != null || z2);
+        this.m.setEnabled(gsaVar != null || z2);
+        ag0 ag0Var = this.l;
+        boolean z3 = this.k != null;
+        if (ag0Var.n != z3) {
+            ag0Var.n = z3;
+            ag0Var.b();
+        }
+        ag0 ag0Var2 = this.l;
+        if (ag0Var2.e != xkVar) {
+            ag0Var2.e = xkVar;
+            ag0Var2.b();
+        }
+        mj5 mj5Var = this.i;
+        if (mj5Var != null) {
+            mj5Var.a(xkVar == xkVar2 ? 1 : 0, z);
+        }
+        if (xkVar == xkVar2 && (yh5Var = this.u) != null && yh5Var.c0) {
+            yh5Var.f(true);
+        }
+        ag0 ag0Var3 = this.l;
+        xk xkVar3 = xk.a;
+        if (ag0Var3 != null) {
+            if (xkVar == xkVar3) {
+                ag0Var3.setOnClickListener(new baa(this, (byte) 11));
+            } else {
+                ag0Var3.setOnClickListener(new t20(b));
+            }
+        }
+        o11 o11Var = this.o;
+        if (o11Var != null) {
+            o11Var.a(false);
+            this.o = null;
+        }
+        int i = this.c;
+        String str = this.e;
+        long j = this.d;
+        if (z2) {
+            String d = vci.c(this.a, xkVar2).d();
+            boolean z4 = j == yhf.h(i).e();
+            this.m.setText(oxa.e1(md6.a0(null, null, 2131750160, d), true));
+            textView.setText(pm.X2(z4 ? md6.a0(null, null, 2131750152, d, str) : md6.a0(null, null, 2131750148, d, str, pth.s(j))));
+            return;
+        }
+        if (gsaVar == null) {
+            o11 h = this.h.h(-1, false, false);
+            this.o = h;
+            h.d();
+            if (this.s.add(xkVar)) {
+                nva.u(i, xkVar).E(this.a, this.d, this.p, this.q, new qe9(this, xkVar, (byte) 19));
+                return;
+            }
+            return;
+        }
+        xk xkVar4 = gsaVar.a;
+        wk wkVar = gsaVar.c;
+        boolean z5 = j == yhf.h(i).e();
+        if (xkVar4 == xkVar3) {
+            this.m.setText(oxa.c1(md6.H(',', "Gift2BuyDoPrice2", (int) wkVar.a())));
+            textView.setText(pm.X2(z5 ? md6.K("Gift2BuyPriceSelfText", (int) wkVar.a(), ',', str) : md6.K("Gift2BuyPriceText", (int) wkVar.a(), ',', str, pth.s(j))));
+        }
+        if (xkVar4 == xkVar2) {
+            this.m.setText(oxa.e1(md6.a0(null, null, 2131750160, wkVar.d()), true));
+            textView.setText(pm.X2(z5 ? md6.a0(null, null, 2131750152, wkVar.d(), str) : md6.a0(null, null, 2131750148, wkVar.d(), str, pth.s(j))));
+        }
+    }
+
+    public final void b() {
+        bf bfVar = this.h;
+        bfVar.Y0 = true;
+        bfVar.show();
+        this.m = (TextView) bfVar.d(-1);
+        this.l = bfVar.a1;
+        this.n = bfVar.Z0;
+        mj5 mj5Var = this.i;
+        if (mj5Var != null && this.k == null) {
+            mj5Var.setVisibility(8);
+            this.t = xk.a;
+        }
+        if (this.n != null && this.f && this.k != null) {
+            yh5 yh5Var = new yh5(this.b, 3);
+            yh5Var.r(true);
+            yh5Var.O = Layout.Alignment.ALIGN_NORMAL;
+            yh5Var.d = 5000L;
+            yh5Var.v(md6.M0(2131750154, null));
+            yh5Var.y();
+            this.u = yh5Var;
+            yh5Var.setPadding(pm.M(7.33f), 0, pm.M(7.33f), 0);
+            this.n.addView(this.u, f2i.d(-2, 100.0f, 48, 0.0f, 26.0f, 0.0f, 0.0f));
+        }
+        a(false);
     }
 }

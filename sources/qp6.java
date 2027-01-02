@@ -1,50 +1,63 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class qp6 extends dr4 {
-    public static final Object h = new Object();
-    public final Object f;
-    public final Object g;
+public final /* synthetic */ class qp6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sp6 b;
+    public final /* synthetic */ int c;
 
-    public qp6(zye zyeVar, Object obj, Object obj2) {
-        super(zyeVar);
-        this.f = obj;
-        this.g = obj2;
+    public /* synthetic */ qp6(sp6 sp6Var, int i, byte b) {
+        this.a = b;
+        this.b = sp6Var;
+        this.c = i;
     }
 
-    @Override // dr4, zye
-    public final int b(Object obj) {
-        Object obj2;
-        if (h == obj && (obj2 = this.g) != null) {
-            obj = obj2;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        sp6 sp6Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    sp6Var.b.o(i);
+                    break;
+                } catch (Exception e) {
+                    xc4.g(e, true);
+                    return;
+                }
+            case 1:
+                try {
+                    sp6Var.b.o(i);
+                    break;
+                } catch (Exception e2) {
+                    xc4.g(e2, true);
+                    return;
+                }
+            case 2:
+                try {
+                    sp6Var.b.o(i);
+                    break;
+                } catch (Exception e3) {
+                    xc4.g(e3, true);
+                    return;
+                }
+            case 3:
+                try {
+                    sp6Var.b.o(i);
+                    break;
+                } catch (Exception e4) {
+                    xc4.g(e4, true);
+                    return;
+                }
+            default:
+                try {
+                    sp6Var.b.o(i);
+                    break;
+                } catch (Exception e5) {
+                    xc4.g(e5, true);
+                }
         }
-        return this.e.b(obj);
-    }
-
-    @Override // dr4, zye
-    public final wye f(int i, wye wyeVar, boolean z) {
-        this.e.f(i, wyeVar, z);
-        if (Objects.equals(wyeVar.b, this.g) && z) {
-            wyeVar.b = h;
-        }
-        return wyeVar;
-    }
-
-    @Override // dr4, zye
-    public final Object l(int i) {
-        Object l = this.e.l(i);
-        return Objects.equals(l, this.g) ? h : l;
-    }
-
-    @Override // dr4, zye
-    public final yye m(int i, yye yyeVar, long j) {
-        this.e.m(i, yyeVar, j);
-        if (Objects.equals(yyeVar.a, this.f)) {
-            yyeVar.a = yye.p;
-        }
-        return yyeVar;
     }
 }

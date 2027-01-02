@@ -1,70 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.e;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class ha9 extends FrameLayout {
-    public final fe0 a;
-    public final TextView b;
-    public ca9 c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class ha9 extends xp5 {
+    public final transient Object[] c;
+    public final transient boolean d;
+    public final transient int e;
 
-    public ha9(int i, wue wueVar, Context context) {
-        super(context);
-        this.a = new fe0(i, this, pm.M(24.0f), pm.M(10.0f), pm.O(1.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        bwe.X(textView, ave.y8, wueVar);
-        textView.setLines(1);
-        textView.setSingleLine(true);
-        textView.setGravity(19);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setTextSize(1, 16.0f);
-        setPadding(pm.M(16.0f), 0, pm.M(68.0f), 0);
-        addView(textView, g2i.g());
+    /* JADX WARN: Multi-variable type inference failed */
+    public ha9(int i, int i2, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
+        this.e = i2;
     }
 
-    public final pgf a(e eVar, long j, int i, byte[] bArr, int i2, yjf yjfVar) {
-        ca9 ca9Var = this.c;
-        if (ca9Var != null) {
-            return ca9Var;
-        }
-        ga9 ga9Var = new ga9(eVar.getCurrentAccount(), eVar.getMessagesController().n1(j), i, bArr, new nv8(this, (byte) 18), yjfVar);
-        pm.i3(new nv8(ga9Var, (byte) 19), 1000L);
-        ca9 ca9Var2 = new ca9(eVar, new ba9(ga9Var, (byte) 0), i2);
-        this.c = ca9Var2;
-        ca9Var2.j3.r = false;
-        ca9Var2.l(new ak1(this, ga9Var, (byte) 12));
-        return this.c;
+    @Override // java.util.List
+    public final Object get(int i) {
+        d7i.j(i, this.e);
+        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int width = getWidth() - pm.M(11.0f);
-        fe0 fe0Var = this.a;
-        fe0Var.setBounds(width - ((int) fe0Var.c.d.f.a), pm.M(12.0f), getWidth() - pm.M(11.0f), pm.M(24.0f) + pm.M(12.0f));
-        fe0Var.c(canvas);
+    @Override // tp5
+    public final boolean m() {
+        return true;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.b();
-    }
-
-    public void setText(String str) {
-        this.b.setText(str);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.e;
     }
 }

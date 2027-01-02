@@ -1,26 +1,25 @@
 // default package
 
-import android.media.AudioTrack;
-import android.media.AudioTrack$StreamEventCallback;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class g60 extends AudioTrack$StreamEventCallback {
-    public final /* synthetic */ h60 a;
+public final class g60 {
+    public final Handler a;
+    public final f60 b;
+    public final /* synthetic */ h60 c;
 
     public g60(h60 h60Var) {
-        this.a = h60Var;
+        this.c = h60Var;
+        Handler r = ojf.r(null);
+        this.a = r;
+        f60 f60Var = new f60(this);
+        this.b = f60Var;
+        h60Var.a.registerStreamEventCallback(new e60(r, (byte) 0), f60Var);
     }
 
-    public final void onDataRequest(AudioTrack audioTrack, int i) {
-        this.a.c.i.e(-1, new fz((byte) 6));
-    }
-
-    public final void onPresentationEnded(AudioTrack audioTrack) {
-        this.a.c.i.e(-1, new fz((byte) 7));
-    }
-
-    public final void onTearDown(AudioTrack audioTrack) {
-        this.a.c.i.e(-1, new fz((byte) 6));
+    public final void a() {
+        this.c.a.unregisterStreamEventCallback(this.b);
+        this.a.removeCallbacksAndMessages(null);
     }
 }

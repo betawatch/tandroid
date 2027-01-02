@@ -1,47 +1,33 @@
 // default package
 
-import j$.util.Objects;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class ik5 {
-    public final String a;
-    public final byte b;
-    public final double c;
-    public final String d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public abstract class ik5 {
+    public String J;
+    public int K;
+    public o8 L;
+    public ny0 M;
+    public y76 b;
+    public gx d;
+    public int e;
+    public View f;
+    public boolean h;
+    public jlb n;
+    public boolean r;
+    public View s;
+    public ec6 w;
+    public VideoPlayerHolderBase x;
+    public cx y;
+    public int a = 0;
+    public final u76 c = new u76();
+    public final xj6 H = new xj6();
+    public ArrayList I = new ArrayList();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ik5(int i, String str, String str2) {
-        boolean z = true;
-        if (i == 1 && !str2.startsWith("0x") && !str2.startsWith("0X")) {
-            z = false;
-        }
-        a7i.q(z);
-        this.a = str;
-        this.b = i;
-        this.d = str2;
-        this.c = 0.0d;
-    }
+    public abstract void a(hy hyVar, tse tseVar);
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof ik5)) {
-            return false;
-        }
-        ik5 ik5Var = (ik5) obj;
-        return this.b == ik5Var.b && Double.compare(this.c, ik5Var.c) == 0 && this.a.equals(ik5Var.a) && Objects.equals(this.d, ik5Var.d);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.b), Double.valueOf(this.c), this.d);
-    }
-
-    public ik5(String str, double d) {
-        this.a = str;
-        this.b = (byte) 2;
-        this.c = d;
-        this.d = null;
-    }
+    public abstract boolean b(hy hyVar, oic oicVar);
 }

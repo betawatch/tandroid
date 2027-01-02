@@ -1,27 +1,14 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class qji extends e4 {
-    public static final Parcelable.Creator<qji> CREATOR = new kdi(11);
-    public final float a;
-    public final int b;
-
-    public qji(float f, int i) {
-        this.a = f;
-        this.b = i;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.q(parcel, 1, 4);
-        parcel.writeFloat(this.a);
-        o8i.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        o8i.s(parcel, r);
+public abstract class qji {
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                tag.j(dja.j(i2, "at index "));
+                return;
+            }
+        }
     }
 }

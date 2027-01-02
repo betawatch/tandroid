@@ -1,22 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class knh {
-    public static void a(Object obj, Object obj2) {
-        if (obj == null) {
-            throw new NullPointerException("null key in entry: null=" + obj2);
-        }
-        if (obj2 != null) {
-            return;
-        }
-        throw new NullPointerException("null value in entry: " + obj + "=null");
+public final class knh implements vt7 {
+    public static final knh a = new knh();
+
+    static {
+        zlg.o(zlg.j(rxg.class, zlg.n(zlg.j(rxg.class, zlg.n(zlg.j(rxg.class, zlg.n(zlg.j(rxg.class, zlg.n(zlg.j(rxg.class, new kwg(1)), 2)), 3)), 4)), 5)));
     }
 
-    public static void b(int i, String str) {
-        if (i >= 0) {
-            return;
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        throw new IllegalArgumentException(str + " cannot be negative but was: " + i);
+        throw null;
     }
 }

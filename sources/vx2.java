@@ -1,83 +1,36 @@
 // default package
 
-import android.util.Log;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
+import j$.util.function.BiConsumer$-CC;
+import java.util.List;
+import java.util.function.BiConsumer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class vx2 implements hu4 {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vx2 implements BiConsumer {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ nz0 b;
 
-    public /* synthetic */ vx2(fj5 fj5Var) {
-        this.a = (byte) 2;
+    public /* synthetic */ vx2(nz0 nz0Var, byte b) {
+        this.a = b;
+        this.b = nz0Var;
     }
 
-    @Override // hu4
-    public final Object invoke(Object obj) {
-        switch (this.a) {
+    @Override // java.util.function.BiConsumer
+    public final void accept(Object obj, Object obj2) {
+        byte b = this.a;
+        nz0 nz0Var = this.b;
+        switch (b) {
             case 0:
-                sx2 sx2Var = (sx2) obj;
-                if (sx2Var instanceof xx2) {
-                    return (xx2) sx2Var;
-                }
-                return null;
-            case 1:
-                hy2 hy2Var = (hy2) obj;
-                hy2Var.getClass();
-                Log.w("FirebaseSessions", "CorruptionException in session configs DataStore", hy2Var);
-                return yj2.e;
+                ((zx2) nz0Var).V1.addAll((List) obj2);
+                break;
             default:
-                in7 in7Var = (in7) obj;
-                Map a = in7Var.a();
-                LinkedHashMap linkedHashMap = in7Var.a;
-                Iterator it = a.entrySet().iterator();
-                long j = 0;
-                while (true) {
-                    if (it.hasNext()) {
-                        Map.Entry entry = (Map.Entry) it.next();
-                        if (entry.getValue() instanceof Set) {
-                            hp8 hp8Var = (hp8) entry.getKey();
-                            Set set = (Set) entry.getValue();
-                            String c = fj5.c(System.currentTimeMillis());
-                            if (set.contains(c)) {
-                                Object[] objArr = {c};
-                                HashSet hashSet = new HashSet(1);
-                                Object obj2 = objArr[0];
-                                Objects.requireNonNull(obj2);
-                                if (hashSet.add(obj2)) {
-                                    in7Var.c(hp8Var, DesugarCollections.unmodifiableSet(hashSet));
-                                    j++;
-                                } else {
-                                    qf6.i(obj2, "duplicate element: ");
-                                }
-                            } else {
-                                hp8Var.getClass();
-                                in7Var.b();
-                                linkedHashMap.remove(hp8Var);
-                            }
-                        }
-                    } else {
-                        hp8 hp8Var2 = fj5.c;
-                        if (j == 0) {
-                            hp8Var2.getClass();
-                            in7Var.b();
-                            linkedHashMap.remove(hp8Var2);
-                        } else {
-                            in7Var.c(hp8Var2, Long.valueOf(j));
-                        }
-                    }
-                }
-                return null;
+                ((e2a) nz0Var).e2.addAll((List) obj2);
+                break;
         }
     }
 
-    public /* synthetic */ vx2(byte b) {
-        this.a = b;
+    public final /* synthetic */ BiConsumer andThen(BiConsumer biConsumer) {
+        byte b = this.a;
+        return BiConsumer$-CC.$default$andThen(this, biConsumer);
     }
 }

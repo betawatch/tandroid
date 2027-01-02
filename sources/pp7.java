@@ -1,29 +1,25 @@
 // default package
 
-import android.view.View;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class pp7 implements vp3, kg2 {
+    public static final pp7 a = new pp7();
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pp7 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rq7 b;
-
-    public /* synthetic */ pp7(rq7 rq7Var, byte b) {
-        this.a = b;
-        this.b = rq7Var;
+    @Override // kg2
+    public final boolean a(Throwable th) {
+        return false;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        rq7 rq7Var = this.b;
-        switch (b) {
-            case 0:
-                rq7Var.k1();
-                break;
-            default:
-                rq7Var.finishPreviewFragment();
-                break;
-        }
+    @Override // kg2
+    public final vw5 getParent() {
+        return null;
+    }
+
+    public final String toString() {
+        return "NonDisposableHandle";
+    }
+
+    @Override // vp3
+    public final void dispose() {
     }
 }

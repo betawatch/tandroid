@@ -1,86 +1,76 @@
 // default package
 
-import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ob7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gg7 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ob7 implements qjf {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ boolean b;
     public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ boolean f;
+    public final /* synthetic */ fq7 d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ ob7(gg7 gg7Var, long j, int i, int i2, boolean z, byte b) {
-        this.a = b;
-        this.b = gg7Var;
+    public /* synthetic */ ob7(rd7 rd7Var, long j, e eVar, w8e w8eVar, boolean z) {
+        this.d = rd7Var;
         this.c = j;
-        this.d = i;
-        this.e = i2;
-        this.f = z;
+        this.e = eVar;
+        this.f = w8eVar;
+        this.b = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        long j;
-        int i;
-        switch (this.a) {
+    @Override // qjf
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        Object obj3 = this.f;
+        boolean z = this.b;
+        Object obj4 = this.e;
+        fq7 fq7Var = this.d;
+        switch (b) {
             case 0:
-                pm.h3(new ob7(this.b, this.c, this.d, this.e, this.f, (byte) 1));
-                break;
+                rd7 rd7Var = (rd7) fq7Var;
+                e eVar = (e) obj4;
+                w8e w8eVar = (w8e) obj3;
+                bvb bvbVar = (bvb) obj2;
+                if (bvbVar != null) {
+                    sk.c0(rd7Var.currentAccount, bvbVar, eVar, w8eVar, Boolean.valueOf(z));
+                    break;
+                } else {
+                    rd7Var.getClass();
+                    pm.i3(new u77(rd7Var, this.c, (byte) 21), 1000L);
+                    break;
+                }
             default:
-                gg7 gg7Var = this.b;
-                bm6 bm6Var = gg7Var.W;
-                long j2 = this.c;
-                qub qubVar = (qub) bm6Var.f(j2);
-                int i2 = this.e;
-                if (qubVar != null) {
-                    int i3 = qubVar.unread_count;
-                    int i4 = this.d;
-                    if (i4 == 0 || i2 >= qubVar.top_message) {
-                        qubVar.unread_count = 0;
-                    } else {
-                        int max = Math.max(i3 - i4, 0);
-                        qubVar.unread_count = max;
-                        if (i2 != Integer.MIN_VALUE && max > (i = qubVar.top_message - i2)) {
-                            qubVar.unread_count = i;
-                        }
-                    }
-                    boolean z = qubVar.unread_mark;
-                    if (z) {
-                        qubVar.unread_mark = false;
-                        gg7Var.getMessagesStorage().M1(qubVar.id, false);
-                    }
-                    if ((i3 != 0 || z) && qubVar.unread_count == 0) {
-                        j = j2;
-                        gg7Var.t2(j, 0L, null);
-                        if (gg7Var.m0()) {
-                            gg7Var.m5(null);
-                            gg7Var.getNotificationCenter().k(3, new Object[0]);
-                        }
-                    } else {
-                        j = j2;
-                    }
-                    gg7Var.getNotificationCenter().k(2, 256);
-                } else {
-                    j = j2;
-                }
-                long j3 = j;
-                if (!this.f) {
-                    gg7Var.getNotificationsController().O(null, j3, 0, i2, false);
-                    LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
-                    longSparseIntArray.put(j3, 0);
-                    gg7Var.getNotificationsController().M(longSparseIntArray);
+                b3g b3gVar = (b3g) fq7Var;
+                String str = (String) obj4;
+                c cVar = (c) obj3;
+                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                String str2 = (String) obj2;
+                if (str2 == null) {
+                    wallettransaction.peer = c.i(b3gVar.f, b3gVar.h, b3gVar.n);
+                    wallettransaction.comment = str;
+                    wallettransaction.comment_encrypted = z;
+                    wallettransaction.date = b3gVar.getConnectionsManager().getCurrentTime();
+                    pm.x1(b3gVar.L);
+                    szf.V0(b3gVar.getParentActivity(), b3gVar.getCurrentAccount(), wallettransaction, new t2g(b3gVar, cVar, this.c, (byte) 1), new r2g(b3gVar, (byte) 4), b3gVar.v0(), null, b3gVar.getResourceProvider());
+                    pm.i3(new p2g(b3gVar, (byte) 3), 1000L);
                     break;
                 } else {
-                    gg7Var.getNotificationsController().O(null, j3, 0, i2, true);
-                    LongSparseIntArray longSparseIntArray2 = new LongSparseIntArray(1);
-                    longSparseIntArray2.put(j3, -1);
-                    gg7Var.getNotificationsController().M(longSparseIntArray2);
+                    b3gVar.h0.setLoading(false);
+                    d41.b0(b3gVar).g0(str2, false);
                     break;
                 }
-                break;
         }
+    }
+
+    public /* synthetic */ ob7(b3g b3gVar, String str, boolean z, c cVar, long j) {
+        this.d = b3gVar;
+        this.e = str;
+        this.b = z;
+        this.f = cVar;
+        this.c = j;
     }
 }

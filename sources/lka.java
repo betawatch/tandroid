@@ -1,86 +1,63 @@
 // default package
 
-import android.content.Context;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class lka extends rla {
-    public final /* synthetic */ byte K;
-    public final /* synthetic */ Object L;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class lka extends i89 {
+    public boolean m;
+    public boolean n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lka(tla tlaVar, Context context, byte b) {
-        super(tlaVar, context, 0, false);
-        this.K = b;
-        switch (b) {
-            case 1:
-                this.L = tlaVar;
-                super(tlaVar, context, 0, true);
-                break;
-            default:
-                this.L = tlaVar;
-                break;
-        }
+    public lka() {
+        this.a = null;
+        this.b = new ArrayList();
+        this.c = (short) 120;
+        this.d = (short) 120;
+        this.e = (short) 250;
+        this.f = (short) 250;
+        this.g = (short) 250;
+        this.l = (short) 0;
+        this.m = true;
     }
 
-    @Override // rla, vb9
-    public final void f() {
-        byte b = this.K;
-        boolean z = false;
-        Object obj = this.L;
-        switch (b) {
-            case 0:
-                super.f();
-                tla tlaVar = (tla) obj;
-                wka R = tlaVar.R(8);
-                if (R != null) {
-                    l32 l32Var = R.r;
-                    l8b l8bVar = this.s;
-                    if (l8bVar != null && (l8bVar.k() || (tlaVar.g0() && this.s.g() > 0))) {
-                        z = true;
-                    }
-                    l32Var.e(z, true);
-                    break;
-                }
-                break;
-            case 1:
-                super.f();
-                tla tlaVar2 = (tla) obj;
-                wka R2 = tlaVar2.R(9);
-                if (R2 != null) {
-                    l32 l32Var2 = R2.r;
-                    l8b l8bVar2 = this.s;
-                    if (l8bVar2 != null && (l8bVar2.k() || (tlaVar2.g0() && this.s.g() > 0))) {
-                        z = true;
-                    }
-                    l32Var2.e(z, true);
-                    break;
-                }
-                break;
-            default:
-                super.f();
-                sla slaVar = (sla) obj;
-                tla tlaVar3 = slaVar.d;
-                int i = slaVar.a;
-                int[] iArr = tla.i2;
-                wka R3 = tlaVar3.R(i);
-                if (R3 != null) {
-                    l32 l32Var3 = R3.r;
-                    l8b l8bVar3 = this.s;
-                    if (l8bVar3 != null && (l8bVar3.k() || (tlaVar3.g0() && this.s.g() > 0))) {
-                        z = true;
-                    }
-                    l32Var3.e(z, true);
-                    break;
-                }
-                break;
+    @Override // i89
+    public boolean a(z89 z89Var, a29 a29Var, a29 a29Var2) {
+        int i;
+        int i2;
+        if (a29Var != null && ((i = a29Var.b) != (i2 = a29Var2.b) || a29Var.c != a29Var2.c || this.n)) {
+            return r(z89Var, a29Var, i, a29Var.c, i2, a29Var2.c);
         }
+        p(z89Var);
+        return true;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lka(sla slaVar, Context context, int i) {
-        super(slaVar.d, context, i, false);
-        this.K = (byte) 2;
-        this.L = slaVar;
+    public abstract void p(z89 z89Var);
+
+    public abstract boolean q(z89 z89Var, z89 z89Var2, a29 a29Var, int i, int i2, int i3, int i4);
+
+    public abstract boolean r(z89 z89Var, a29 a29Var, int i, int i2, int i3, int i4);
+
+    public abstract void s(z89 z89Var, a29 a29Var);
+
+    public boolean t(z89 z89Var) {
+        return !this.m || z89Var.h();
+    }
+
+    public final void u(z89 z89Var) {
+        w(z89Var);
+        d(z89Var);
+    }
+
+    public final void v(z89 z89Var) {
+        x(z89Var);
+        d(z89Var);
+    }
+
+    public abstract void y();
+
+    public void w(z89 z89Var) {
+    }
+
+    public void x(z89 z89Var) {
     }
 }

@@ -1,30 +1,57 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class kw5 extends x1 {
+    public final jw5 a = new jw5();
+    public final StringBuilder b = new StringBuilder();
+    public final int c;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class kw5 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bn3 b;
-
-    public /* synthetic */ kw5(bn3 bn3Var, byte b) {
-        this.a = b;
-        this.b = bn3Var;
+    public kw5(int i) {
+        this.c = i;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, jxb jxbVar) {
-        byte b = this.a;
-        bn3 bn3Var = this.b;
-        switch (b) {
-            case 0:
-                pm.h3(new vv5(bn3Var, jxbVar, tLObject, (byte) 2));
-                break;
-            default:
-                pm.h3(new b85(bn3Var, jxbVar, (byte) 24));
-                break;
+    @Override // x1
+    public final void a(CharSequence charSequence) {
+        StringBuilder sb = this.b;
+        sb.append(charSequence);
+        sb.append('\n');
+    }
+
+    @Override // x1
+    public final void d() {
+        this.a.g = this.b.toString();
+    }
+
+    @Override // x1
+    public final zl0 e() {
+        return this.a;
+    }
+
+    @Override // x1
+    public final ck2 h(cq3 cq3Var) {
+        int i;
+        int i2 = cq3Var.e;
+        String str = cq3Var.a;
+        int length = str.length();
+        if (cq3Var.g < 4) {
+            int i3 = i2;
+            while (true) {
+                if (i3 >= length) {
+                    i = length - i2;
+                    break;
+                }
+                if ('$' != str.charAt(i3)) {
+                    i = i3 - i2;
+                    break;
+                }
+                i3++;
+            }
+            int i4 = this.c;
+            if (i == i4 && l6i.b(' ', str, i2 + i4, length) == length) {
+                return new ck2(-1, -1, true);
+            }
         }
+        return ck2.a(cq3Var.b);
     }
 }

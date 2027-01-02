@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c implements s26 {
+public final /* synthetic */ class c implements p06 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ a1 b;
 
@@ -11,7 +11,7 @@ public final /* synthetic */ class c implements s26 {
         this.b = a1Var;
     }
 
-    @Override // s26
+    @Override // p06
     public final void a(String str) {
         byte b = this.a;
         a1 a1Var = this.b;

@@ -1,29 +1,42 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class bk0 extends fp5 {
-    public final byte[] b;
+public final class bk0 implements qy9 {
+    public final dk0 a;
+    public final long b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final long f;
 
-    public bk0(String str, byte[] bArr) {
-        super(str);
-        this.b = bArr;
+    public bk0(dk0 dk0Var, long j, long j2, long j3, long j4, long j5) {
+        this.a = dk0Var;
+        this.b = j;
+        this.c = j2;
+        this.d = j3;
+        this.e = j4;
+        this.f = j5;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || bk0.class != obj.getClass()) {
-            return false;
-        }
-        bk0 bk0Var = (bk0) obj;
-        return this.a.equals(bk0Var.a) && Arrays.equals(this.b, bk0Var.b);
+    @Override // qy9
+    public final boolean d() {
+        return true;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(this.b) + os2.k(527, 31, this.a);
+    @Override // qy9
+    public final boolean e() {
+        return false;
+    }
+
+    @Override // qy9
+    public final py9 f(long j) {
+        sy9 sy9Var = new sy9(j, ck0.a(this.a.g(j), 0L, this.c, this.d, this.e, this.f));
+        return new py9(sy9Var, sy9Var);
+    }
+
+    @Override // qy9
+    public final long h() {
+        return this.b;
     }
 }

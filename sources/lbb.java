@@ -1,29 +1,50 @@
 // default package
 
-import android.view.View;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class lbb extends IllegalStateException {
+    public final byte a;
+    public final int b;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class lbb implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qbb b;
-
-    public /* synthetic */ lbb(qbb qbbVar, byte b) {
-        this.a = b;
-        this.b = qbbVar;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /* JADX WARN: Multi-variable type inference failed */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public lbb(int i, int i2) {
+        super(r0);
+        String q;
+        if (i == 0) {
+            q = vd4.q(i2, "Player stuck buffering and not loading for ", " ms");
+        } else if (i == 1) {
+            q = vd4.q(i2, "Player stuck buffering with no progress for ", " ms");
+        } else if (i == 2) {
+            q = vd4.q(i2, "Player stuck playing with no progress for ", " ms");
+        } else if (i == 3) {
+            q = vd4.q(i2, "Player stuck playing without ending for ", " ms");
+        } else {
+            if (i != 4) {
+                fce.a();
+                throw null;
+            }
+            q = vd4.q(i2, "Player stuck suppressed for ", " ms");
+        }
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        qbb qbbVar = this.b;
-        switch (b) {
-            case 0:
-                qbbVar.V0();
-                break;
-            default:
-                qbbVar.Y0();
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || lbb.class != obj.getClass()) {
+            return false;
+        }
+        lbb lbbVar = (lbb) obj;
+        return this.a == lbbVar.a && this.b == lbbVar.b;
+    }
+
+    public final int hashCode() {
+        return ((527 + this.a) * 31) + this.b;
     }
 }

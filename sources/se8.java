@@ -1,82 +1,50 @@
 // default package
 
-import android.graphics.Paint;
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewPropertyAnimator;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class se8 extends FrameLayout {
-    public qe8[] a;
-    public ur6[] b;
-    public int c;
-    public re8 d;
-    public Paint e;
+public final class se8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ PhotoViewer c;
 
-    public final void a(int i, ur6 ur6Var) {
-        this.b[i] = ur6Var;
-        qe8[] qe8VarArr = this.a;
-        if (ur6Var == null) {
-            qe8VarArr[i].setVisibility(4);
-            return;
-        }
-        ds6 ds6Var = ur6Var.d;
-        qe8 qe8Var = qe8VarArr[i];
-        wf0 wf0Var = (wf0) qe8Var.b;
-        wf0Var.r();
-        if (ds6Var == null || ds6Var.I == null) {
-            wf0Var.setImageDrawable(ave.L4);
-        } else {
-            wf0Var.s(ds6Var.J, ds6Var.K, true);
-            boolean z = ds6Var.b;
-            int i2 = ds6Var.C;
-            if (z) {
-                StringBuilder n = loa.n(i2, "vthumb://", ":");
-                n.append(ds6Var.I);
-                wf0Var.p(n.toString(), null, ave.L4);
-            } else {
-                StringBuilder n2 = loa.n(i2, "thumb://", ":");
-                n2.append(ds6Var.I);
-                wf0Var.p(n2.toString(), null, ave.L4);
-            }
-        }
-        ((TextView) qe8Var.c).setText(ur6Var.c);
-        ((TextView) qe8Var.d).setText(String.format("%d", Integer.valueOf(ur6Var.e.size())));
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ se8(PhotoViewer photoViewer, int i, byte b) {
+        this.a = b;
+        this.c = photoViewer;
+        this.b = i;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        View[] viewArr = this.a;
-        int M = pm.S1() ? ((pm.M(490.0f) - pm.M(12.0f)) - (pm.M(4.0f) * (this.c - 1))) / this.c : ((pm.q.x - pm.M(12.0f)) - (pm.M(4.0f) * (this.c - 1))) / this.c;
-        for (int i3 = 0; i3 < this.c; i3++) {
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) viewArr[i3].getLayoutParams();
-            layoutParams.topMargin = pm.M(4.0f);
-            layoutParams.leftMargin = (pm.M(4.0f) + M) * i3;
-            layoutParams.width = M;
-            layoutParams.height = M;
-            layoutParams.gravity = 51;
-            viewArr[i3].setLayoutParams(layoutParams);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        byte b2 = this.b;
+        PhotoViewer photoViewer = this.c;
+        switch (b) {
+            case 0:
+                te8 te8Var = photoViewer.R1;
+                te8Var.e.setVisibility(0);
+                FrameLayout frameLayout = te8Var.r;
+                frameLayout.setVisibility(0);
+                frameLayout.setTranslationY(pm.M(18.0f));
+                ViewPropertyAnimator translationY = frameLayout.animate().alpha(1.0f).translationY(0.0f);
+                q33 q33Var = q33.h;
+                qm8.u(translationY, q33Var, 320L);
+                te8Var.x.animate().alpha(1.0f).translationX(0.0f).setInterpolator(q33Var).setDuration(320L).start();
+                photoViewer.w4 = b2;
+                photoViewer.s6 = null;
+                photoViewer.q6 = -1;
+                break;
+            default:
+                photoViewer.w4 = b2;
+                photoViewer.s6 = null;
+                photoViewer.q6 = -1;
+                break;
         }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(4.0f) + M, TLObject.FLAG_30));
-    }
-
-    public void setAlbumsCount(int i) {
-        int i2 = 0;
-        while (true) {
-            qe8[] qe8VarArr = this.a;
-            if (i2 >= qe8VarArr.length) {
-                this.c = i;
-                return;
-            } else {
-                qe8VarArr[i2].setVisibility(i2 < i ? 0 : 4);
-                i2++;
-            }
-        }
-    }
-
-    public void setDelegate(re8 re8Var) {
-        this.d = re8Var;
     }
 }

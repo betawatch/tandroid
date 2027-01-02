@@ -1,31 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public enum q1f extends s3f {
+public enum q1f extends w3f {
     public q1f() {
-        super("ScriptDataEscaped", 21);
+        super("ScriptDataEndTagName", 18);
     }
 
-    @Override // s3f
-    public final void c(c1f c1fVar, fl1 fl1Var) {
-        if (fl1Var.j()) {
-            c1fVar.l(this);
-            c1fVar.c = s3f.a;
-            return;
-        }
-        char i = fl1Var.i();
-        if (i == 0) {
-            c1fVar.m(this);
-            fl1Var.a();
-            c1fVar.f((char) 65533);
-        } else if (i == '-') {
-            c1fVar.f('-');
-            c1fVar.a(s3f.P);
-        } else if (i != '<') {
-            c1fVar.h(fl1Var.g('-', '<', 0));
-        } else {
-            c1fVar.a(s3f.R);
-        }
+    @Override // w3f
+    public final void c(g1f g1fVar, yk1 yk1Var) {
+        w3f.b(g1fVar, yk1Var, w3f.f);
     }
 }

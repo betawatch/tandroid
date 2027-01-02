@@ -1,63 +1,77 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.opengl.EGL14;
-import android.opengl.GLES20;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.os.SystemClock;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class rsf implements Runnable {
-    public SurfaceTexture a;
-    public final boolean b;
-    public final /* synthetic */ ssf c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class rsf extends ReplacementSpan {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public final Object c;
 
-    public rsf(ssf ssfVar, boolean z) {
-        this.c = ssfVar;
-        this.b = z;
+    public rsf(View[] viewArr) {
+        this.a = (byte) 0;
+        this.b = new q33(0.33d, 0.0d, 0.67d, 1.0d);
+        this.c = viewArr;
     }
 
-    public final synchronized void a(SurfaceTexture surfaceTexture) {
-        this.a = surfaceTexture;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x0023, code lost:
-    
-        if (r1.hasSurface() == false) goto L18;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final synchronized void run() {
-        nsf nsfVar;
-        if (this.a != null && (nsfVar = this.c.r) != null) {
-            if (this.b) {
-                if (!(nsfVar.e != EGL14.EGL_NO_SURFACE)) {
-                    SurfaceTexture surfaceTexture = this.a;
-                    if (!qp8.B(surfaceTexture)) {
-                        throw new IllegalStateException("Invalid surface: " + this.a);
-                    }
-                    boolean z = this.b;
-                    nsf nsfVar2 = this.c.r;
-                    if (z) {
-                        nsfVar2.b(surfaceTexture, true);
-                    } else {
-                        nsfVar2.b(surfaceTexture, false);
-                    }
-                    boolean z2 = this.b;
-                    nsf nsfVar3 = this.c.r;
-                    if (z2) {
-                        nsfVar3.c(nsfVar3.e);
-                        GLES20.glPixelStorei(3317, 1);
-                        if (this.c.r.hasSurface()) {
-                            this.c.r.makeCurrent();
-                        }
-                    } else {
-                        nsfVar3.makeCurrent();
-                        GLES20.glPixelStorei(3317, 1);
-                    }
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                q33 q33Var = (q33) obj;
+                canvas.save();
+                canvas.translate(f + pm.M(4.0f), i4 / 2.0f);
+                long uptimeMillis = (SystemClock.uptimeMillis() % 250) + 500;
+                for (int i6 = 0; i6 < 3; i6++) {
+                    float min = Math.min(1.0f, (((i6 * 250) + uptimeMillis) % 750) / 667.0f);
+                    canvas.drawCircle(pm.O((q33Var.getInterpolation(min) * 16.0f) + 1.667f), pm.M(3.0f), pm.O((min <= 0.425f ? q33Var.getInterpolation(min / 0.425f) : 1.0f - q33Var.getInterpolation((min - 0.425f) / 0.575f)) * 2.0f), paint);
                 }
-            }
+                canvas.restore();
+                for (View view : (View[]) obj2) {
+                    view.invalidate();
+                }
+                break;
+            default:
+                Paint.FontMetrics fontMetrics = paint.getFontMetrics();
+                float y = vd4.y(fontMetrics.ascent, fontMetrics.descent, 2.0f, i4);
+                float M = f + pm.M(8.0f);
+                Paint paint2 = (Paint) obj2;
+                paint2.setStyle(Paint.Style.STROKE);
+                paint2.setStrokeWidth(pm.M(1.1f));
+                paint2.setColor(paint.getColor());
+                canvas.drawCircle(M, y, pm.M(7.5f), paint2);
+                TextPaint textPaint = (TextPaint) obj;
+                textPaint.setColor(paint.getColor());
+                textPaint.setTextSize(pm.M(10.5f));
+                textPaint.setTextAlign(Paint.Align.CENTER);
+                Paint.FontMetrics fontMetrics2 = textPaint.getFontMetrics();
+                canvas.drawText(charSequence, i, i2, M, sr2.B(fontMetrics2.ascent, fontMetrics2.descent, 2.0f, y), textPaint);
+                break;
         }
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                return pm.M(20.0f);
+            default:
+                return pm.M(18.0f);
+        }
+    }
+
+    public rsf() {
+        this.a = (byte) 1;
+        this.b = new TextPaint(1);
+        this.c = new Paint(1);
     }
 }

@@ -1,33 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class zgb extends bhb {
-    public final bhb c;
-    public final bhb d;
-    public final double[] e;
-    public final bhb[] f;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-    public zgb(bhb bhbVar, bhb bhbVar2, double[] dArr, bhb[] bhbVarArr) {
-        this.c = bhbVar;
-        this.d = bhbVar2;
-        this.e = dArr;
-        this.f = bhbVarArr;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class zgb extends sgb {
+    public String currency;
+    public String description;
+    public int flags;
+    public scd photo;
+    public boolean shipping_address_requested;
+    public boolean test;
+    public long total_amount;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "botInlineMessageMediaInvoice";
     }
 
-    @Override // bhb
-    public final Object c(wz4 wz4Var) {
-        float f = bhb.f(this.c.c(wz4Var), 0.0f);
-        bhb bhbVar = this.d;
-        int i = 0;
-        while (true) {
-            double[] dArr = this.e;
-            if (i >= dArr.length || f < dArr[i]) {
-                break;
-            }
-            bhbVar = this.f[i];
-            i++;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.shipping_address_requested = TLObject.hasFlag(readInt32, 2);
+        this.test = TLObject.hasFlag(this.flags, 8);
+        this.title = inputSerializedData.readString(z);
+        this.description = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.photo = scd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        return bhbVar.c(wz4Var);
+        this.currency = inputSerializedData.readString(z);
+        this.total_amount = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.reply_markup = rqc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(894081801);
+        int flag = TLObject.setFlag(this.flags, 2, this.shipping_address_requested);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 8, this.test);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 1, this.photo != null);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 4, this.reply_markup != null);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
+        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeString(this.description);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.photo.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeString(this.currency);
+        outputSerializedData.writeInt64(this.total_amount);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.reply_markup.serializeToStream(outputSerializedData);
+        }
     }
 }

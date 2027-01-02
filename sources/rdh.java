@@ -1,34 +1,19 @@
 // default package
 
-import java.io.PrintStream;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class rdh {
-    public static final bki a;
+public final class rdh implements vt7 {
+    public static final rdh a = new rdh();
 
     static {
-        bki ldhVar;
-        Integer num = null;
-        try {
-            try {
-                num = (Integer) Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
-            } catch (Exception e) {
-                System.err.println("Failed to retrieve value from android.os.Build$VERSION.SDK_INT due to the following exception.");
-                e.printStackTrace(System.err);
-            }
-            ldhVar = (num == null || num.intValue() < 19) ? !Boolean.getBoolean("com.google.devtools.build.android.desugar.runtime.twr_disable_mimic") ? new heh() : new ldh((byte) 0) : new ldh((byte) 1);
-        } catch (Throwable th) {
-            PrintStream printStream = System.err;
-            String name = ldh.class.getName();
-            StringBuilder sb = new StringBuilder(name.length() + ws7.Q1);
-            sb.append("An error has occurred when initializing the try-with-resources desuguring strategy. The default strategy ");
-            sb.append(name);
-            sb.append("will be used. The error is: ");
-            printStream.println(sb.toString());
-            th.printStackTrace(System.err);
-            ldhVar = new ldh((byte) 0);
+        zlg.o(zlg.h(vlg.class, zlg.l(zlg.h(vlg.class, zlg.l(zlg.h(vlg.class, zlg.l(zlg.h(vlg.class, zlg.l(zlg.h(vlg.class, new nkg(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        a = ldhVar;
+        throw null;
     }
 }

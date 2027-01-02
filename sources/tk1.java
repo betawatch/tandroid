@@ -1,54 +1,22 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class tk1 {
-    public final /* synthetic */ byte a;
-    public char[] b;
-    public int c;
+public final class tk1 extends rk1 {
+    public final char a;
+    public final char b;
 
-    public final void a(int i, int i2) {
-        int i3 = i2 + i;
-        char[] cArr = this.b;
-        if (cArr.length <= i3) {
-            int i4 = i << 1;
-            if (i3 < i4) {
-                i3 = i4;
-            }
-            this.b = Arrays.copyOf(cArr, i3);
-        }
+    public tk1(char c, char c2) {
+        this.a = c;
+        this.b = c2;
     }
 
-    public final void b() {
-        sk1 sk1Var = sk1.c;
-        char[] cArr = this.b;
-        sk1Var.getClass();
-        cArr.getClass();
-        synchronized (sk1Var) {
-            int i = sk1Var.b;
-            if (cArr.length + i < du.a) {
-                sk1Var.b = i + cArr.length;
-                sk1Var.a.addLast(cArr);
-            }
-        }
-    }
-
-    public final void c(String str) {
-        str.getClass();
-        int length = str.length();
-        if (length == 0) {
-            return;
-        }
-        a(this.c, length);
-        str.getChars(0, str.length(), this.b, this.c);
-        this.c += length;
+    @Override // vk1
+    public final boolean b(char c) {
+        return c == this.a || c == this.b;
     }
 
     public final String toString() {
-        switch (this.a) {
-        }
-        return new String(this.b, 0, this.c);
+        return "CharMatcher.anyOf(\"" + vk1.d(this.a) + vk1.d(this.b) + "\")";
     }
 }

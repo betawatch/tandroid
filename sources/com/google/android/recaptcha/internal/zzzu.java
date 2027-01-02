@@ -2,7 +2,7 @@ package com.google.android.recaptcha.internal;
 
 import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class zzzu extends zzsn implements zztt {
     private static final zzzu zzb;
@@ -166,7 +166,7 @@ public final class zzzu extends zzsn implements zztt {
             case 29:
                 i = 31;
                 break;
-            case ws7.S /* 30 */:
+            case jq7.S /* 30 */:
                 i = 32;
                 break;
             case 31:

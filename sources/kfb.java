@@ -1,16 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class kfb implements je0 {
-    public final String a;
-
-    public kfb(String str) {
-        this.a = str;
-    }
-
-    @Override // je0
-    public final int getType() {
-        return 1852994675;
+public abstract class kfb extends TLObject {
+    public static kfb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (kfb) TLObject.TLdeserialize("AttachMenuBots", i != -237467044 ? i != 1011024320 ? null : new mfb() : new nfb(), inputSerializedData, i, z);
     }
 }

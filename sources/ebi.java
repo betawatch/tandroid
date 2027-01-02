@@ -1,21 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class ebi implements lw7 {
-    public static final ebi a = new ebi();
-    public static final hd4 b = new hd4("width", c50.o(emg.i(vvg.class, new qtg(1))));
-    public static final hd4 c = new hd4("height", c50.o(emg.i(vvg.class, new qtg(2))));
-    public static final hd4 d = new hd4("startX", c50.o(emg.i(vvg.class, new qtg(3))));
-    public static final hd4 e = new hd4("startY", c50.o(emg.i(vvg.class, new qtg(4))));
+import android.text.Spannable;
 
-    @Override // u44
-    public final void a(Object obj, Object obj2) {
-        qpi qpiVar = (qpi) obj;
-        mw7 mw7Var = (mw7) obj2;
-        mw7Var.a(b, qpiVar.a);
-        mw7Var.a(c, qpiVar.b);
-        mw7Var.a(d, qpiVar.c);
-        mw7Var.a(e, qpiVar.d);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class ebi {
+    public static void a(Spannable spannable, Object obj, int i, int i2) {
+        for (Object obj2 : spannable.getSpans(i, i2, obj.getClass())) {
+            if (spannable.getSpanStart(obj2) == i && spannable.getSpanEnd(obj2) == i2 && spannable.getSpanFlags(obj2) == 33) {
+                spannable.removeSpan(obj2);
+            }
+        }
+        spannable.setSpan(obj, i, i2, 33);
     }
 }

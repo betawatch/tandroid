@@ -1,13 +1,10 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final class p9b extends CharacterStyle {
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setAlpha((int) (textPaint.getAlpha() * 0.66f));
-    }
+public interface p9b {
+    void i(float f, Canvas canvas, RectF rectF, boolean z);
 }

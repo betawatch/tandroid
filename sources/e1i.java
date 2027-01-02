@@ -1,37 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.math.RoundingMode;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class e1i extends ofh {
-    private static final e1i zzb;
-    private int zzd;
-    private int zze;
-    private String zzf = "";
-
-    static {
-        e1i e1iVar = new e1i();
-        zzb = e1iVar;
-        ofh.k(e1i.class, e1iVar);
-    }
-
-    @Override // ofh
-    public final Object d(int i) {
-        int i2 = i - 1;
+public abstract class e1i {
+    public static int a(int i, int i2) {
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        roundingMode.getClass();
         if (i2 == 0) {
-            return (byte) 1;
+            throw new ArithmeticException("/ by zero");
         }
-        if (i2 == 2) {
-            return new eoh(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", k4h.h, "zzf"});
+        int i3 = i / i2;
+        int i4 = i - (i2 * i3);
+        if (i4 == 0) {
+            return i3;
         }
-        if (i2 == 3) {
-            return new e1i();
+        int i5 = ((i ^ i2) >> 31) | 1;
+        switch (ys5.a[roundingMode.ordinal()]) {
+            case 1:
+                n3i.b(i4 == 0);
+                return i3;
+            case 2:
+                return i3;
+            case 3:
+                if (i5 >= 0) {
+                    return i3;
+                }
+                break;
+            case 4:
+                break;
+            case 5:
+                if (i5 <= 0) {
+                    return i3;
+                }
+                break;
+            case 6:
+            case 7:
+            case 8:
+                int abs = Math.abs(i4);
+                int abs2 = abs - (Math.abs(i2) - abs);
+                if (abs2 == 0) {
+                    RoundingMode roundingMode2 = RoundingMode.HALF_UP;
+                    RoundingMode roundingMode3 = RoundingMode.HALF_EVEN;
+                    return i3;
+                }
+                if (abs2 <= 0) {
+                    return i3;
+                }
+                break;
+            default:
+                g65.i();
+                return 0;
         }
-        if (i2 == 4) {
-            return new q2h(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+        return i3 + i5;
     }
 }

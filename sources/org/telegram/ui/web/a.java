@@ -11,41 +11,41 @@ import android.webkit.WebView;
 import java.io.InputStream;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class a implements yjf {
-    public final /* synthetic */ tze a;
+public final /* synthetic */ class a implements xjf {
+    public final /* synthetic */ xze a;
     public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ uze c;
-    public final /* synthetic */ x6g d;
-    public final /* synthetic */ yjf e;
+    public final /* synthetic */ yze c;
+    public final /* synthetic */ t6g d;
+    public final /* synthetic */ xjf e;
 
-    public /* synthetic */ a(tze tzeVar, boolean[] zArr, uze uzeVar, x6g x6gVar, yjf yjfVar) {
-        this.a = tzeVar;
+    public /* synthetic */ a(xze xzeVar, boolean[] zArr, yze yzeVar, t6g t6gVar, xjf xjfVar) {
+        this.a = xzeVar;
         this.b = zArr;
-        this.c = uzeVar;
-        this.d = x6gVar;
-        this.e = yjfVar;
+        this.c = yzeVar;
+        this.d = t6gVar;
+        this.e = xjfVar;
     }
 
-    @Override // yjf
+    @Override // xjf
     public final void a(Object obj) {
-        tze tzeVar = this.a;
+        xze xzeVar = this.a;
         boolean[] zArr = this.b;
-        uze uzeVar = this.c;
-        x6g x6gVar = this.d;
-        yjf yjfVar = this.e;
+        yze yzeVar = this.c;
+        t6g t6gVar = this.d;
+        xjf xjfVar = this.e;
         InputStream inputStream = (InputStream) obj;
-        uze.a(tzeVar);
+        yze.a(xzeVar);
         byte b = 0;
         if (zArr[0]) {
             return;
         }
-        tze d = uze.d(uzeVar, "readHTML");
-        String str = x6gVar.a;
-        final nv0 nv0Var = new nv0(d, zArr, uzeVar, x6gVar, yjfVar, (byte) 9);
+        xze d = yze.d(yzeVar, "readHTML");
+        String str = t6gVar.a;
+        final jv0 jv0Var = new jv0(d, zArr, yzeVar, t6gVar, xjfVar, (byte) 9);
         if (inputStream == null) {
-            nv0Var.a(null);
+            jv0Var.a(null);
             return;
         }
         Context context = LaunchActivity.N1;
@@ -54,16 +54,16 @@ public final /* synthetic */ class a implements yjf {
         }
         Activity X = pm.X(context);
         if (X == null) {
-            nv0Var.a(null);
+            jv0Var.a(null);
             return;
         }
         View rootView = X.findViewById(R.id.content).getRootView();
         if (!(rootView instanceof ViewGroup)) {
-            nv0Var.a(null);
+            jv0Var.a(null);
             return;
         }
-        final r6g r6gVar = new r6g(context, b);
-        ((ViewGroup) rootView).addView(r6gVar);
+        final n6g n6gVar = new n6g(context, b);
+        ((ViewGroup) rootView).addView(n6gVar);
         final WebView webView = new WebView(context);
         WebSettings settings = webView.getSettings();
         settings.setAllowContentAccess(false);
@@ -75,14 +75,14 @@ public final /* synthetic */ class a implements yjf {
         settings.setDomStorageEnabled(false);
         settings.setAllowFileAccessFromFileURLs(false);
         settings.setAllowUniversalAccessFromFileURLs(false);
-        webView.setWebViewClient(new s6g(x6gVar, inputStream));
-        webView.setWebChromeClient(new t6g());
-        r6gVar.addView(webView, g2i.c(-1.0f, -1));
+        webView.setWebViewClient(new o6g(t6gVar, inputStream));
+        webView.setWebChromeClient(new p6g());
+        n6gVar.addView(webView, f2i.c(-1.0f, -1));
         final boolean[] zArr2 = {false};
         webView.addJavascriptInterface(new Object() { // from class: org.telegram.ui.web.WebInstantView$4
             @JavascriptInterface
             public void done(String str2) {
-                pm.h3(new iza(zArr2, webView, r6gVar, str2, nv0Var));
+                pm.h3(new jua(zArr2, webView, n6gVar, str2, jv0Var));
             }
         }, "Instant");
         webView.loadUrl(str);

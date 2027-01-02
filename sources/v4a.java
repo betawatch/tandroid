@@ -1,79 +1,56 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class v4a extends FrameLayout {
-    public final TextView a;
-    public final d79 b;
-    public final ImageView c;
-    public float d;
-    public ValueAnimator e;
-    public final /* synthetic */ q5a f;
+public final /* synthetic */ class v4a implements Runnable {
+    public final /* synthetic */ s77 H;
+    public final /* synthetic */ w80 I;
+    public final /* synthetic */ ArrayList J;
+    public final /* synthetic */ ArrayList K;
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ l5 c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ n57 f;
+    public final /* synthetic */ n57 h;
+    public final /* synthetic */ bu1 n;
+    public final /* synthetic */ boolean r;
+    public final /* synthetic */ int s;
+    public final /* synthetic */ j4a w;
+    public final /* synthetic */ long x;
+    public final /* synthetic */ long y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v4a(q5a q5aVar, Context context, boolean z) {
-        super(context);
-        this.f = q5aVar;
-        LinearLayout j = dd8.j(context, 0);
-        addView(j, g2i.e(-2, -2, z ? 3 : 17));
-        d79 d79Var = new d79(context);
-        this.b = d79Var;
-        d79Var.f(R.raw.unlock_icon, 20, 20, null);
-        int i = ave.Ff;
-        wue wueVar = q5aVar.d1;
-        bwe.s(d79Var, i, wueVar, PorterDuff.Mode.SRC_ATOP);
-        j.addView(d79Var, g2i.o(20, 20));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        bwe.X(textView, i, wueVar);
-        textView.setTypeface(pm.o());
-        textView.setTextSize(1, 14.0f);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setLines(1);
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        j.addView(textView, g2i.r(-2, -2, 17));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setImageResource(R.drawable.msg_close);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        bwe.s(imageView, ave.Hf, wueVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, g2i.e(24, 24, 21));
+    public /* synthetic */ v4a(ArrayList arrayList, ArrayList arrayList2, l5 l5Var, ArrayList arrayList3, long j, n57 n57Var, n57 n57Var2, bu1 bu1Var, boolean z, int i, j4a j4aVar, long j2, long j3, s77 s77Var, w80 w80Var, ArrayList arrayList4, ArrayList arrayList5) {
+        this.a = arrayList;
+        this.b = arrayList2;
+        this.c = l5Var;
+        this.d = arrayList3;
+        this.e = j;
+        this.f = n57Var;
+        this.h = n57Var2;
+        this.n = bu1Var;
+        this.r = z;
+        this.s = i;
+        this.w = j4aVar;
+        this.x = j2;
+        this.y = j3;
+        this.H = s77Var;
+        this.I = w80Var;
+        this.J = arrayList4;
+        this.K = arrayList5;
     }
 
-    public final void a(String str, boolean z) {
-        this.a.setText(str);
-        b(z);
-    }
-
-    public final void b(boolean z) {
-        ValueAnimator valueAnimator = this.e;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.e = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        ArrayList arrayList = this.a;
+        boolean isEmpty = arrayList.isEmpty();
+        ArrayList arrayList2 = this.b;
+        if (isEmpty && arrayList2.isEmpty()) {
+            return;
         }
-        this.d = z ? 1.0f : 0.0f;
-        float M = (1.0f - this.d) * pm.M(-8.0f);
-        d79 d79Var = this.b;
-        d79Var.setTranslationX(M);
-        this.a.setTranslationX((1.0f - this.d) * pm.M(-8.0f));
-        d79Var.setAlpha(this.d);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(30.0f), TLObject.FLAG_30));
+        u6a.U(this.s, this.e, 0L, this.x, this.y, this.c, this.I, this.n, null, this.f, this.h, null, this.H, this.w, null, null, null, arrayList, this.d, arrayList2, null, this.J, this.K, this.r, false);
     }
 }

@@ -1,60 +1,81 @@
 // default package
 
-import android.content.Context;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class iy3 extends n86 {
-    public final /* synthetic */ byte q;
-    public final /* synthetic */ Object r;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class iy3 {
+    public static final ThreadLocal d = new ThreadLocal();
+    public final int a;
+    public final m7g b;
+    public volatile byte c = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ iy3(byte b, Context context, Object obj) {
-        super(context, 2);
-        this.q = b;
-        this.r = obj;
+    public iy3(m7g m7gVar, int i) {
+        this.b = m7gVar;
+        this.a = i;
     }
 
-    @Override // n86, nc9
-    public final void e() {
-        byte b = this.q;
-        Object obj = this.r;
-        switch (b) {
-            case 0:
-                ((ky3) obj).m3 = true;
-                break;
-            case 1:
-                ((w34) obj).j0 = true;
-                break;
-            case 4:
-                ((q5a) obj).B1 = true;
-                break;
+    public final int a(int i) {
+        wg7 b = b();
+        int a = b.a(16);
+        if (a == 0) {
+            return 0;
         }
+        ByteBuffer byteBuffer = b.b;
+        int i2 = a + b.a;
+        return byteBuffer.getInt(byteBuffer.getInt(i2) + i2 + 4 + (i << 2));
     }
 
-    @Override // n86
-    public final void i() {
-        byte b = this.q;
-        Object obj = this.r;
-        switch (b) {
-            case 0:
-                ((ky3) obj).m3 = false;
-                break;
-            case 1:
-                ((w34) obj).j0 = false;
-                break;
-            case 2:
-                ((t14) obj).R.j0 = false;
-                break;
-            case 3:
-                ((e4a) obj).R.B1 = false;
-                break;
-            case 4:
-                ((q5a) obj).B1 = false;
-                break;
-            default:
-                ((e4a) obj).R.B1 = false;
-                break;
+    public final wg7 b() {
+        ThreadLocal threadLocal = d;
+        wg7 wg7Var = (wg7) threadLocal.get();
+        if (wg7Var == null) {
+            wg7Var = new wg7();
+            threadLocal.set(wg7Var);
         }
+        xg7 xg7Var = (xg7) this.b.b;
+        int a = xg7Var.a(6);
+        if (a != 0) {
+            int i = a + xg7Var.a;
+            int i2 = xg7Var.b.getInt(i) + i + 4 + (this.a << 2);
+            int i3 = xg7Var.b.getInt(i2) + i2;
+            ByteBuffer byteBuffer = xg7Var.b;
+            wg7Var.b = byteBuffer;
+            if (byteBuffer != null) {
+                wg7Var.a = i3;
+                int i4 = i3 - byteBuffer.getInt(i3);
+                wg7Var.c = i4;
+                wg7Var.d = wg7Var.b.getShort(i4);
+                return wg7Var;
+            }
+            wg7Var.a = 0;
+            wg7Var.c = 0;
+            wg7Var.d = 0;
+        }
+        return wg7Var;
+    }
+
+    public final String toString() {
+        int i;
+        StringBuilder sb = new StringBuilder();
+        sb.append(super.toString());
+        sb.append(", id:");
+        wg7 b = b();
+        int a = b.a(4);
+        sb.append(Integer.toHexString(a != 0 ? b.b.getInt(a + b.a) : 0));
+        sb.append(", codepoints:");
+        wg7 b2 = b();
+        int a2 = b2.a(16);
+        if (a2 != 0) {
+            int i2 = a2 + b2.a;
+            i = b2.b.getInt(b2.b.getInt(i2) + i2);
+        } else {
+            i = 0;
+        }
+        for (int i3 = 0; i3 < i; i3++) {
+            sb.append(Integer.toHexString(a(i3)));
+            sb.append(" ");
+        }
+        return sb.toString();
     }
 }

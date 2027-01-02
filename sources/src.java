@@ -2,43 +2,23 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class src extends TLObject {
-    public boolean bg_danger;
-    public boolean bg_primary;
-    public boolean bg_success;
-    public int flags;
-    public boolean link;
-
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class src extends qrc {
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "richButtonStyle";
+        return "textAutoEmail";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.bg_primary = TLObject.hasFlag(readInt32, 1);
-        this.bg_danger = TLObject.hasFlag(this.flags, 2);
-        this.bg_success = TLObject.hasFlag(this.flags, 4);
-        this.link = TLObject.hasFlag(this.flags, 8);
+        this.text = qrc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(63312061);
-        int flag = TLObject.setFlag(this.flags, 1, this.bg_primary);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.bg_danger);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.bg_success);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 8, this.link);
-        this.flags = flag4;
-        outputSerializedData.writeInt32(flag4);
+        outputSerializedData.writeInt32(-984177571);
+        this.text.serializeToStream(outputSerializedData);
     }
 }

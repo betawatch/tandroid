@@ -1,37 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class zki extends asi {
+public final class zki extends tri {
     private static final zki zzb;
     private int zzd;
-    private isi zze = wti.d;
-    private boolean zzf;
-    private boolean zzg;
-    private long zzh;
-    private long zzi;
-    private long zzj;
+    private int zze;
+    private int zzf;
 
     static {
         zki zkiVar = new zki();
         zzb = zkiVar;
-        asi.e(zki.class, zkiVar);
+        tri.e(zki.class, zkiVar);
     }
 
-    @Override // asi
-    public final Object h(int i, asi asiVar) {
+    @Override // tri
+    public final Object h(int i, tri triVar) {
         int i2 = i - 1;
         if (i2 == 0) {
             return (byte) 1;
         }
         if (i2 == 2) {
-            return new xti(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0001\u0000\u0001\u001b\u0002ဇ\u0000\u0003ဇ\u0001\u0004ဂ\u0002\u0005ဂ\u0003\u0006ဂ\u0004", new Object[]{"zzd", "zze", cki.class, "zzf", "zzg", "zzh", "zzi", "zzj"});
+            return new qti(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", fh5.r, "zzf"});
         }
         if (i2 == 3) {
             return new zki();
         }
         if (i2 == 4) {
-            return new fmh(zzb);
+            return new ylh(zzb);
         }
         if (i2 != 5) {
             return null;

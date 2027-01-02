@@ -1,74 +1,51 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class i68 extends AnimatorListenerAdapter {
+public final /* synthetic */ class i68 implements vu7, te {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ x68 c;
+    public final /* synthetic */ d78 b;
 
-    public /* synthetic */ i68(x68 x68Var, boolean z, byte b) {
+    public /* synthetic */ i68(d78 d78Var, byte b) {
         this.a = b;
-        this.c = x68Var;
-        this.b = z;
+        this.b = d78Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
+    @Override // te
+    public final void r(bf bfVar, int i) {
         byte b = this.a;
-        x68 x68Var = this.c;
+        d78 d78Var = this.b;
         switch (b) {
-            case 0:
-                AnimatorSet animatorSet = x68Var.Q;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    x68Var.Q = null;
-                    break;
-                }
+            case 1:
+                d78Var.finishFragment();
                 break;
             default:
-                AnimatorSet animatorSet2 = x68Var.Q;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    x68Var.Q = null;
-                    break;
-                }
+                d78Var.J0();
                 break;
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        boolean z = this.b;
-        x68 x68Var = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = x68Var.Q;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    if (!z) {
-                        x68Var.R.setVisibility(4);
-                        break;
-                    } else {
-                        x68Var.P.getContentView().setVisibility(4);
-                        break;
-                    }
-                }
-                break;
-            default:
-                AnimatorSet animatorSet2 = x68Var.Q;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    if (!z) {
-                        x68Var.T.setVisibility(4);
-                        break;
-                    } else {
-                        x68Var.S.setVisibility(4);
-                        break;
-                    }
-                }
-                break;
-        }
+    @Override // vu7
+    public final mbg r2(View view, mbg mbgVar) {
+        wr5 J0 = pm.J0(mbgVar, false);
+        d78 d78Var = this.b;
+        d78Var.f0 = J0;
+        l30 l30Var = d78Var.h.b;
+        int i = J0.a;
+        int paddingTop = l30Var.getPaddingTop();
+        wr5 wr5Var = d78Var.f0;
+        l30Var.setPadding(i, paddingTop, wr5Var.c, pm.M(72.0f) + wr5Var.d);
+        l30 l30Var2 = d78Var.n.b;
+        int i2 = d78Var.f0.a;
+        int paddingTop2 = l30Var2.getPaddingTop();
+        wr5 wr5Var2 = d78Var.f0;
+        l30Var2.setPadding(i2, paddingTop2, wr5Var2.c, pm.M(72.0f) + wr5Var2.d);
+        FrameLayout frameLayout = d78Var.T;
+        wr5 wr5Var3 = d78Var.f0;
+        frameLayout.setPadding(wr5Var3.a, 0, wr5Var3.c, wr5Var3.d);
+        return mbg.b;
     }
 }

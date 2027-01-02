@@ -1,62 +1,46 @@
 // default package
 
-import android.view.View;
-import android.widget.TextView;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class oz7 implements View.OnClickListener {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class oz7 implements ft3 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qz7 b;
+    public final /* synthetic */ q08 b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ oz7(qz7 qz7Var, byte b) {
+    public /* synthetic */ oz7(q08 q08Var, boolean z, byte b) {
         this.a = b;
-        this.b = qz7Var;
+        this.b = q08Var;
+        this.c = z;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // ft3
+    public final void a(eoa eoaVar, boolean z, float f, float f2) {
         byte b = this.a;
-        qz7 qz7Var = this.b;
+        boolean z2 = this.c;
+        q08 q08Var = this.b;
         switch (b) {
             case 0:
-                TextView textView = qz7Var.t1;
-                wx5 I = wx5.I(qz7Var.c, qz7Var.K0, textView);
-                int[] iArr = qz7.y1;
-                for (int i = 0; i < 6; i++) {
-                    int i2 = iArr[i];
-                    I.h(new uh7(qz7Var, i2, (byte) 7), rf6.G(i2 / 3600, "GiftOfferHours", new Object[0]), i2 == qz7Var.w1);
-                }
-                I.Y(5);
-                qz7Var.w0(textView, I, true);
-                break;
-            case 1:
-                qz7 qz7Var2 = this.b;
-                k61 k61Var = qz7Var2.u1;
-                if (k61Var.h0 && !k61Var.U) {
-                    if (gg7.w1(qz7Var2.a).B2()) {
-                        rzg.b(qz7Var2.a);
-                        break;
-                    } else {
-                        pm.x1(qz7Var2.q1);
-                        long j = qz7Var2.v1;
-                        int i3 = qz7Var2.w1;
-                        k61Var.setLoading(true);
-                        int i4 = qz7Var2.a;
-                        String str = qz7Var2.k1.slug;
-                        uq7 uq7Var = new uq7(qz7Var2, j, i3, (byte) 1);
-                        HashMap hashMap = uy7.a;
-                        hba.B(i4);
-                        long D = hba.D();
-                        wi7 c0 = wi7.c0(i4);
-                        c0.a.b(new sc2(c0, D, str, j, i3, uq7Var));
+                b08 b08Var = q08Var.c1;
+                if (eoaVar == q08Var.i1) {
+                    q08Var.i1 = null;
+                    if (!z2) {
+                        b08Var.setVisibility(8);
+                        r98.e(q08Var.l1).g();
+                        b08Var.getAdapter().f();
                         break;
                     }
                 }
                 break;
             default:
-                wzf.Y0(qz7Var.a, qz7Var.K0, qz7Var.getContext());
+                kz7 kz7Var = q08Var.Q0;
+                if (eoaVar == q08Var.b1) {
+                    q08Var.b1 = null;
+                    if (!z2) {
+                        kz7Var.setVisibility(8);
+                    }
+                    kz7Var.setMaskProvider(null);
+                    break;
+                }
                 break;
         }
     }

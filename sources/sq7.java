@@ -1,33 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class sq7 {
-    public final long a;
-    public final cwc b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String g;
-    public final String h;
-    public String i;
-    public boolean j;
-    public boolean k;
+import android.app.Notification;
+import android.app.PendingIntent;
+import androidx.core.graphics.drawable.IconCompat;
 
-    public sq7(cwc cwcVar) {
-        long j = npg.b;
-        npg.b = 1 + j;
-        this.a = j;
-        this.b = cwcVar;
-        String str = cwcVar.title;
-        this.c = str == null ? "" : str;
-        String str2 = cwcVar.message;
-        this.d = str2 == null ? "" : str2;
-        String str3 = cwcVar.button_text;
-        this.e = str3 != null ? str3 : "";
-        this.f = cwcVar.url;
-        this.g = cwcVar.sponsor_info;
-        this.h = cwcVar.additional_info;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class sq7 {
+    public static Notification.BubbleMetadata a(uq7 uq7Var) {
+        PendingIntent pendingIntent;
+        if (uq7Var == null || (pendingIntent = uq7Var.a) == null) {
+            return null;
+        }
+        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder();
+        IconCompat iconCompat = uq7Var.b;
+        iconCompat.getClass();
+        Notification.BubbleMetadata.Builder suppressNotification = builder.setIcon(t0i.a(iconCompat, null)).setIntent(pendingIntent).setDeleteIntent(null).setAutoExpandBubble((uq7Var.d & 1) != 0).setSuppressNotification((uq7Var.d & 2) != 0);
+        int i = uq7Var.c;
+        if (i != 0) {
+            suppressNotification.setDesiredHeight(i);
+        }
+        return suppressNotification.build();
     }
 }

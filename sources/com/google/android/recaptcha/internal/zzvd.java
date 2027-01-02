@@ -1,6 +1,6 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 final class zzvd {
     public static /* bridge */ /* synthetic */ void zza(byte b, byte b2, byte b3, byte b4, char[] cArr, int i) {
@@ -12,7 +12,7 @@ final class zzvd {
                 return;
             }
         }
-        scg.n("Protocol message had invalid UTF-8.");
+        tag.o("Protocol message had invalid UTF-8.");
     }
 
     public static /* bridge */ /* synthetic */ void zzb(byte b, byte b2, byte b3, char[] cArr, int i) {
@@ -32,12 +32,12 @@ final class zzvd {
                 return;
             }
         }
-        scg.n("Protocol message had invalid UTF-8.");
+        tag.o("Protocol message had invalid UTF-8.");
     }
 
     public static /* bridge */ /* synthetic */ void zzc(byte b, byte b2, char[] cArr, int i) {
         if (b < -62 || zze(b2)) {
-            scg.n("Protocol message had invalid UTF-8.");
+            tag.o("Protocol message had invalid UTF-8.");
         } else {
             cArr[i] = (char) (((b & 31) << 6) | (b2 & 63));
         }

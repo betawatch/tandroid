@@ -1,6 +1,6 @@
 package org.telegram.tgnet;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract class AbstractSerializedData implements InputSerializedData, OutputSerializedData {
     private TLDataSourceType dataSourceType = TLDataSourceType.UNKNOWN;
@@ -10,91 +10,32 @@ public abstract class AbstractSerializedData implements InputSerializedData, Out
         return this.dataSourceType;
     }
 
-    @Override // org.telegram.tgnet.InputSerializedData, org.telegram.tgnet.OutputSerializedData
-    public abstract int getPosition();
+    @Override // org.telegram.tgnet.InputSerializedData
+    public final double readDouble(boolean z) {
+        return Double.longBitsToDouble(readInt64(z));
+    }
 
     @Override // org.telegram.tgnet.InputSerializedData
-    public abstract int length();
-
-    @Override // org.telegram.tgnet.InputSerializedData
-    public abstract boolean readBool(boolean z);
-
-    @Override // org.telegram.tgnet.InputSerializedData
-    public abstract byte readByte(boolean z);
-
-    @Override // org.telegram.tgnet.InputSerializedData
-    public abstract byte[] readByteArray(boolean z);
-
-    @Override // org.telegram.tgnet.InputSerializedData
-    public abstract NativeByteBuffer readByteBuffer(boolean z);
-
-    @Override // org.telegram.tgnet.InputSerializedData
-    public abstract void readBytes(byte[] bArr, boolean z);
-
-    @Override // org.telegram.tgnet.InputSerializedData
-    public abstract byte[] readData(int i, boolean z);
-
-    @Override // org.telegram.tgnet.InputSerializedData
-    public abstract double readDouble(boolean z);
-
-    @Override // org.telegram.tgnet.InputSerializedData
-    public abstract float readFloat(boolean z);
-
-    @Override // org.telegram.tgnet.InputSerializedData
-    public abstract int readInt32(boolean z);
-
-    @Override // org.telegram.tgnet.InputSerializedData
-    public abstract long readInt64(boolean z);
-
-    @Override // org.telegram.tgnet.InputSerializedData
-    public abstract String readString(boolean z);
-
-    @Override // org.telegram.tgnet.InputSerializedData
-    public abstract int remaining();
+    public final float readFloat(boolean z) {
+        return Float.intBitsToFloat(readInt32(z));
+    }
 
     public void setDataSourceType(TLDataSourceType tLDataSourceType) {
         this.dataSourceType = tLDataSourceType;
     }
 
-    @Override // org.telegram.tgnet.InputSerializedData, org.telegram.tgnet.OutputSerializedData
-    public abstract void skip(int i);
+    @Override // org.telegram.tgnet.OutputSerializedData
+    public final /* synthetic */ void writeBool(boolean z) {
+        tm6.c(this, z);
+    }
 
     @Override // org.telegram.tgnet.OutputSerializedData
-    public abstract void writeBool(boolean z);
+    public final void writeDouble(double d) {
+        writeInt64(Double.doubleToRawLongBits(d));
+    }
 
     @Override // org.telegram.tgnet.OutputSerializedData
-    public abstract void writeByte(byte b);
-
-    @Override // org.telegram.tgnet.OutputSerializedData
-    public abstract void writeByte(int i);
-
-    @Override // org.telegram.tgnet.OutputSerializedData
-    public abstract void writeByteArray(byte[] bArr);
-
-    @Override // org.telegram.tgnet.OutputSerializedData
-    public abstract void writeByteArray(byte[] bArr, int i, int i2);
-
-    @Override // org.telegram.tgnet.OutputSerializedData
-    public abstract void writeByteBuffer(NativeByteBuffer nativeByteBuffer);
-
-    @Override // org.telegram.tgnet.OutputSerializedData
-    public abstract void writeBytes(byte[] bArr);
-
-    @Override // org.telegram.tgnet.OutputSerializedData
-    public abstract void writeBytes(byte[] bArr, int i, int i2);
-
-    @Override // org.telegram.tgnet.OutputSerializedData
-    public abstract void writeDouble(double d);
-
-    @Override // org.telegram.tgnet.OutputSerializedData
-    public abstract void writeFloat(float f);
-
-    @Override // org.telegram.tgnet.OutputSerializedData
-    public abstract void writeInt32(int i);
-
-    @Override // org.telegram.tgnet.OutputSerializedData
-    public abstract void writeInt64(long j);
-
-    @Override // org.telegram.tgnet.OutputSerializedData
-    public abstract void writeString(String str);
+    public final void writeFloat(float f) {
+        writeInt32(Float.floatToIntBits(f));
+    }
 }

@@ -1,41 +1,149 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
+import android.animation.ValueAnimator;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class cvf implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class cvf extends FrameLayout {
+    public TextView[] a;
+    public TextView b;
+    public FrameLayout c;
+    public gvf d;
+    public CharSequence e;
+    public boolean f;
+    public ValueAnimator h;
+    public boolean n;
 
-    public /* synthetic */ cvf(VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = voIPService;
+    public final void a(View view, View view2, Runnable runnable) {
+        view.setVisibility(0);
+        view2.setVisibility(0);
+        view2.setTranslationY(pm.M(15.0f));
+        view2.setAlpha(0.0f);
+        this.f = true;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.h = ofFloat;
+        ofFloat.addUpdateListener(new m2b(view2, view, (byte) 3));
+        this.h.addListener(new m02(this, view, view2, runnable, (byte) 6));
+        this.h.setDuration(250L).setInterpolator(q33.f);
+        this.h.start();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.destroyConverting();
-                break;
-            case 1:
-                voIPService.lambda$updateConnectionState$79();
-                break;
-            case 2:
-                voIPService.lambda$updateConnectionState$80();
-                break;
-            case 3:
-                voIPService.lambda$playConnectedSound$85();
-                break;
-            case 4:
-                voIPService.lambda$onConnectionStateChanged$114();
-                break;
-            default:
-                voIPService.lambda$onConnectionStateChanged$115();
-                break;
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void b(String str, boolean z, boolean z2) {
+        View view = this.d;
+        TextView[] textViewArr = this.a;
+        if (z) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
+            SpannableString spannableString = new SpannableString(".");
+            spannableString.setSpan(new rsf(textViewArr), 0, 1, 33);
+            spannableStringBuilder.append((CharSequence) spannableString);
+            str = spannableStringBuilder;
         }
+        if (TextUtils.isEmpty(textViewArr[0].getText())) {
+            z2 = false;
+        }
+        if (!z2) {
+            ValueAnimator valueAnimator = this.h;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            this.f = false;
+            textViewArr[0].setText(str);
+            textViewArr[0].setVisibility(0);
+            textViewArr[1].setVisibility(8);
+            view.setVisibility(8);
+            return;
+        }
+        if (this.f) {
+            this.e = str;
+            return;
+        }
+        if (this.n) {
+            textViewArr[0].setText(str);
+            a(view, textViewArr[0], null);
+        } else {
+            if (textViewArr[0].getText().equals(str)) {
+                return;
+            }
+            textViewArr[1].setText(str);
+            a(textViewArr[0], textViewArr[1], new fpf(this, (byte) 12));
+        }
+    }
+
+    public final void c(boolean z) {
+        FrameLayout frameLayout = this.c;
+        if (!z) {
+            if (frameLayout.getVisibility() == 8) {
+                return;
+            }
+            frameLayout.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setInterpolator(q33.f).setListener(new bvf(this, (byte) 1)).setDuration(300L).start();
+        } else if (frameLayout.getVisibility() != 0) {
+            frameLayout.setVisibility(0);
+            frameLayout.setAlpha(0.0f);
+            frameLayout.setScaleY(0.6f);
+            frameLayout.setScaleX(0.6f);
+            frameLayout.animate().setListener(null).cancel();
+            qm8.u(frameLayout.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f), q33.k, 300L);
+        }
+    }
+
+    public final void d(boolean z, boolean z2) {
+        TextView textView = this.b;
+        if (!z2) {
+            textView.animate().setListener(null).cancel();
+            textView.setVisibility(z ? 0 : 8);
+        } else {
+            if (!z) {
+                textView.animate().alpha(0.0f).setListener(new bvf(this, (byte) 0)).setDuration(150L).start();
+                return;
+            }
+            if (textView.getVisibility() != 0) {
+                textView.setVisibility(0);
+                textView.setAlpha(0.0f);
+            }
+            textView.animate().setListener(null).cancel();
+            textView.animate().alpha(1.0f).setDuration(150L).start();
+        }
+    }
+
+    public final void e(boolean z) {
+        gvf gvfVar = this.d;
+        TextView[] textViewArr = this.a;
+        if (TextUtils.isEmpty(textViewArr[0].getText())) {
+            z = false;
+        }
+        if (this.n) {
+            return;
+        }
+        gvfVar.a();
+        if (z) {
+            if (this.f) {
+                this.e = "timer";
+                return;
+            } else {
+                this.n = true;
+                a(textViewArr[0], gvfVar, null);
+                return;
+            }
+        }
+        ValueAnimator valueAnimator = this.h;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        this.n = true;
+        this.f = false;
+        textViewArr[0].setVisibility(8);
+        textViewArr[1].setVisibility(8);
+        gvfVar.setVisibility(0);
+    }
+
+    public void setSignalBarCount(int i) {
+        this.d.setSignalBarCount(i);
     }
 }

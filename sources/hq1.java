@@ -1,74 +1,52 @@
 // default package
 
-import android.util.SparseIntArray;
-import android.widget.HorizontalScrollView;
-import android.widget.LinearLayout;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class hq1 implements crf {
-    public final /* synthetic */ AtomicBoolean a;
-    public final /* synthetic */ LinearLayout b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ HorizontalScrollView d;
-    public final /* synthetic */ SparseIntArray e;
-    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout f;
-    public final /* synthetic */ int[] g;
+public final class hq1 extends o8 {
+    public final /* synthetic */ o59 p;
+    public final /* synthetic */ ku1 q;
 
-    public hq1(AtomicBoolean atomicBoolean, LinearLayout linearLayout, int i, HorizontalScrollView horizontalScrollView, SparseIntArray sparseIntArray, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
-        this.a = atomicBoolean;
-        this.b = linearLayout;
-        this.c = i;
-        this.d = horizontalScrollView;
-        this.e = sparseIntArray;
-        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.g = iArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hq1(ku1 ku1Var, dg1 dg1Var, o59 o59Var) {
+        super(dg1Var, -2, -2);
+        this.q = ku1Var;
+        this.p = o59Var;
     }
 
-    @Override // crf
-    public final void a(int i) {
-        this.f.getSwipeBack().f(this.g[0], this.e.get(i), true);
+    @Override // o8
+    public final void d(boolean z) {
+        super.d(z);
+        o59 o59Var = this.p;
+        if (o59Var != null) {
+            o59Var.a(z);
+        }
     }
 
-    @Override // crf
-    public final void b(float f, int i, int i2) {
-        HorizontalScrollView horizontalScrollView;
-        if (this.a.get()) {
-            return;
-        }
-        float f2 = -1.0f;
-        float f3 = -1.0f;
-        int i3 = 0;
-        while (true) {
-            LinearLayout linearLayout = this.b;
-            int childCount = linearLayout.getChildCount();
-            horizontalScrollView = this.d;
-            if (i3 >= childCount) {
-                break;
+    @Override // o8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        ku1 ku1Var = this.q;
+        if (ku1Var.p9 == this) {
+            w31 w31Var = w31.x;
+            w31 w31Var2 = ku1Var.G1;
+            if (w31Var == w31Var2 && w31Var2 != null) {
+                w31Var2.b();
+                ku1Var.G1 = null;
             }
-            m89 m89Var = (m89) linearLayout.getChildAt(i3);
-            m89Var.setOutlineProgress(i3 == i ? 1.0f - f : i3 == (i + 1) % this.c ? f : 0.0f);
-            if (i3 == i) {
-                f2 = m89Var.getX() - ((horizontalScrollView.getWidth() - m89Var.getWidth()) / 2.0f);
+            ku1Var.p9 = null;
+            ku1Var.u9 = null;
+            ku1Var.t9 = null;
+            ku1Var.G0.R = true;
+            if (ku1Var.q9) {
+                ku1Var.F6(false, true, 0.0f);
+            } else {
+                ku1Var.q9 = true;
             }
-            if (i3 == i + 1) {
-                f3 = m89Var.getX() - ((horizontalScrollView.getWidth() - m89Var.getWidth()) / 2.0f);
+            pr1 pr1Var = ku1Var.e0;
+            if (pr1Var == null || pr1Var.getEditField() == null) {
+                return;
             }
-            i3++;
-        }
-        if (f2 != -1.0f && f3 != -1.0f) {
-            horizontalScrollView.setScrollX((int) of4.A(f3, f2, f, f2));
-        }
-        SparseIntArray sparseIntArray = this.e;
-        this.f.getSwipeBack().f(this.g[0], (int) ((sparseIntArray.get(i + 1, 0) * f) + ((1.0f - f) * sparseIntArray.get(i, 0))), false);
-    }
-
-    @Override // crf
-    public final void c(int i) {
-        if (i == 0) {
-            this.a.set(false);
+            ku1Var.e0.getEditField().setAllowDrawCursor(true);
         }
     }
 }

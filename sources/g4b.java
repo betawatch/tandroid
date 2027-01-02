@@ -1,39 +1,38 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class g4b {
-    public boolean a;
-    public String b;
-    public long c;
-    public ll1 d;
-    public ll1 e;
-    public String f;
-    public String g;
-    public boolean h;
-    public final byte i;
-    public final String j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class g4b extends FrameLayout {
+    public f98 a;
+    public long b;
+    public ArrayList c;
+    public boolean d;
+    public final /* synthetic */ m9b e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public g4b(String str, int i) {
-        this.j = str;
-        this.i = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g4b(m9b m9bVar, Context context) {
+        super(context);
+        this.e = m9bVar;
     }
 
-    public final void a(int i, int i2, int i3, qjf qjfVar) {
-        if (this.k) {
-            return;
+    public final void a(boolean z) {
+        if (this.d != z) {
+            this.d = z;
+            invalidate();
+            this.a.setIsVisible(z);
+            this.e.A();
         }
-        this.k = true;
-        nle nleVar = new nle();
-        nleVar.token = this.f;
-        ConnectionsManager.getInstance(i).bindRequestToGuid(ConnectionsManager.getInstance(i).sendRequest(nleVar, new boa(this, qjfVar, (byte) 8), null, null, 0, i3, 1, true), i2);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.d) {
+            super.dispatchDraw(canvas);
+        }
     }
 }

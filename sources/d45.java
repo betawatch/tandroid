@@ -1,34 +1,32 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Matrix;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class d45 {
-    public e45 b;
-    public long c;
-    public final Matrix a = new Matrix();
-    public int d = -1;
-    public int e = -1;
-    public float f = -1.0f;
-    public float g = -1.0f;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class d45 extends e4 {
+    public static final Parcelable.Creator<d45> CREATOR = new jig((byte) 16);
+    public final boolean a;
 
-    public final Matrix a(e45 e45Var, Bitmap bitmap, float f, float f2) {
-        long z = e45Var.z();
-        e45 e45Var2 = this.b;
-        Matrix matrix = this.a;
-        if (e45Var2 == e45Var && this.c == z && this.d == bitmap.getWidth() && this.e == bitmap.getHeight() && this.f == f && this.g == f2) {
-            return matrix;
-        }
-        this.b = e45Var;
-        this.c = z;
-        this.d = bitmap.getWidth();
-        int height = bitmap.getHeight();
-        this.e = height;
-        this.f = f;
-        this.g = f2;
-        e45Var.L(this.d, height, f, f2, matrix);
-        return matrix;
+    public d45(boolean z) {
+        this.a = z;
+    }
+
+    public final boolean equals(Object obj) {
+        return (obj instanceof d45) && this.a == ((d45) obj).a;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9i.r(parcel, 20293);
+        c9i.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        c9i.s(parcel, r);
     }
 }

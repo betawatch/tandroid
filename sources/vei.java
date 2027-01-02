@@ -1,151 +1,62 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.math.BigDecimal;
-import java.math.RoundingMode;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.Locale;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.Wallet.c;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.UnsupportedEncodingException;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public abstract class vei {
-    public static DecimalFormat a;
-    public static DecimalFormat b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class vei implements qdi {
+    public final r36 a;
+    public final mdi b;
 
-    public static FrameLayout a(Context context, int i, String str, String str2, wue wueVar) {
-        FrameLayout frameLayout = new FrameLayout(context);
-        ImageView imageView = new ImageView(context);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(i);
-        int i2 = ave.A6;
-        bwe.s(imageView, i2, wueVar, PorterDuff.Mode.SRC_IN);
-        frameLayout.addView(imageView, g2i.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        frameLayout.addView(linearLayout, g2i.d(-1, -2.0f, 55, 44.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        qp8.w(textView, 1, 15.0f);
-        bwe.X(textView, i2, wueVar);
-        textView.setText(str);
-        TextView l = dd8.l(linearLayout, textView, g2i.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2), context);
-        l.setTextSize(1, 14.0f);
-        bwe.X(l, ave.s6, wueVar);
-        l.setText(str2);
-        linearLayout.addView(l, g2i.o(-1, -2));
-        return frameLayout;
-    }
-
-    public static String b(double d) {
-        if (a == null) {
-            DecimalFormat decimalFormat = new DecimalFormat("0.#", new DecimalFormatSymbols(Locale.US));
-            a = decimalFormat;
-            decimalFormat.setRoundingMode(RoundingMode.HALF_UP);
+    public vei(Context context, mdi mdiVar) {
+        this.b = mdiVar;
+        s61 s61Var = s61.e;
+        pcf.b(context);
+        ncf c = pcf.a().c(s61Var);
+        if (s61.d.contains(new g34("json"))) {
+            new r36(new mbi(c, (byte) 2));
         }
-        return a.format(Math.max(0.0d, d) * 100.0d) + "%";
+        this.a = new r36(new mbi(c, (byte) 3));
     }
 
-    public static SpannableStringBuilder c(long j) {
-        return j >= 1000000000 ? c.r("Grams", rf6.E(BigDecimal.valueOf(j, 9).setScale(0, RoundingMode.HALF_UP).longValue(), ','), 2131749149) : c.y(j, false);
-    }
-
-    public static String d(long j) {
-        if (b == null) {
-            DecimalFormat decimalFormat = new DecimalFormat("#,##0.##", new DecimalFormatSymbols(Locale.US));
-            b = decimalFormat;
-            decimalFormat.setRoundingMode(RoundingMode.DOWN);
+    @Override // qdi
+    public final void a(slg slgVar) {
+        klg klgVar;
+        vt7 vt7Var;
+        mdi mdiVar = this.b;
+        mdiVar.getClass();
+        ocf ocfVar = (ocf) this.a.get();
+        mdiVar.getClass();
+        cri criVar = cri.n;
+        mlf mlfVar = (mlf) slgVar.a;
+        ((rlf) slgVar.b).i = false;
+        rlf rlfVar = (rlf) slgVar.b;
+        rlfVar.g = Boolean.FALSE;
+        mlfVar.b = new s9i(rlfVar);
+        try {
+            kfi.l();
+            hzh hzhVar = new hzh(mlfVar);
+            ubg ubgVar = new ubg((byte) 6);
+            criVar.y(ubgVar);
+            HashMap hashMap = new HashMap((HashMap) ubgVar.b);
+            HashMap hashMap2 = new HashMap((HashMap) ubgVar.c);
+            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+            try {
+                klgVar = new klg(byteArrayOutputStream, hashMap, hashMap2);
+                vt7Var = (vt7) hashMap.get(hzh.class);
+            } catch (IOException unused) {
+            }
+            if (vt7Var == null) {
+                throw new h34("No encoder for ".concat(String.valueOf(hzh.class)));
+            }
+            vt7Var.a(hzhVar, klgVar);
+            ocfVar.a(new lb0(null, byteArrayOutputStream.toByteArray(), uo8.b, null), new o7f((byte) 10));
+        } catch (UnsupportedEncodingException e) {
+            throw new UnsupportedOperationException("Failed to covert logging to UTF-8 byte array", e);
         }
-        return b.format(BigDecimal.valueOf(j, 9));
-    }
-
-    public static String e(long j, boolean z) {
-        long abs = Math.abs(j);
-        String d = abs >= 10000000 ? d(abs) : c.u(abs, false);
-        return j < 0 ? c50.i("−", d) : (!z || j <= 0) ? d : c50.i("+", d);
-    }
-
-    public static SpannableStringBuilder f(String str, boolean z) {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("G ");
-        fn2 fn2Var = new fn2(z ? R.drawable.mini_gram_16 : R.drawable.wallet_gram_small, 2);
-        fn2Var.d = z;
-        fn2Var.c(pm.M(16.0f));
-        spannableStringBuilder.setSpan(fn2Var, 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) str);
-        return spannableStringBuilder;
-    }
-
-    public static ImageView g(Context context, int i) {
-        ImageView imageView = new ImageView(context);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(R.drawable.filled_gram_earnings);
-        imageView.setColorFilter(-1);
-        imageView.setBackground(ave.J(pm.M(i), -11154873, -14175180));
-        return imageView;
-    }
-
-    public static LinearLayout h(int i, wue wueVar, Context context) {
-        LinearLayout j = dd8.j(context, 1);
-        j.setPadding(pm.M(8.0f), 0, pm.M(8.0f), 0);
-        j.addView(new b1g(ws7.u1, context, false), g2i.t(ws7.u1, ws7.u1, 1, 0, 16, 0, 8));
-        TextView textView = new TextView(context);
-        textView.setGravity(17);
-        os2.t(textView, 1, 24.0f);
-        qp8.y(textView, ave.A6, wueVar, null, i);
-        j.addView(textView, g2i.k(8.0f, 0.0f, 8.0f, 24.0f, -1, -2));
-        return j;
-    }
-
-    public static void i(Context context, int i, wue wueVar, Runnable runnable) {
-        sy0 g = dd8.g(1, wueVar, context, false);
-        avd d = h85.e(i).d();
-        LinearLayout h = h(2131742340, wueVar, context);
-        if (d != null) {
-            h.addView(a(context, R.drawable.outline_gram_24, rf6.M0(2131742365, null), rf6.a0(null, null, 2131742364, b(d.apr)), wueVar), g2i.k(16.0f, 0.0f, 16.0f, 18.0f, -1, -2));
-        }
-        h.addView(a(context, R.drawable.menu_feature_withdrawals, rf6.M0(2131742363, null), rf6.M0(2131742362, null), wueVar), g2i.k(16.0f, 0.0f, 16.0f, 8.0f, -1, -2));
-        k61 i2 = loa.i(24, wueVar, context, true);
-        i2.i(runnable != null ? rf6.M0(2131742366, null) : zxa.l2(rf6.M0(2131743301, null)), false, true);
-        i2.setOnClickListener(new kk9(g, runnable, (byte) 2));
-        h.addView(i2, g2i.t(-1, 48, 55, 8, 24, 8, 12));
-        g.Q = h;
-        g.show();
-    }
-
-    public static SpannableStringBuilder j(int i, SpannableStringBuilder spannableStringBuilder, long j, boolean z, wue wueVar) {
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder);
-        CharSequence s = c.F(i).s(Math.abs(j), z);
-        if (!TextUtils.isEmpty(s)) {
-            int length = spannableStringBuilder2.length();
-            spannableStringBuilder2.append((CharSequence) " ≈").append(s);
-            spannableStringBuilder2.setSpan(new nq4(ave.t6, wueVar), length, spannableStringBuilder2.length(), 33);
-        }
-        return spannableStringBuilder2;
-    }
-
-    public static SpannableStringBuilder k(int i, String str, boolean z) {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("S");
-        fn2 fn2Var = new fn2(2, new u3g(i, z));
-        fn2Var.d = false;
-        fn2Var.c(pm.M(18.0f));
-        fn2Var.I = pm.M(23.67f);
-        spannableStringBuilder.setSpan(fn2Var, 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) str);
-        return spannableStringBuilder;
-    }
-
-    public static long l(double d, long j) {
-        if (j <= 0 || d <= 0.0d || Double.isInfinite(d)) {
-            return 0L;
-        }
-        return BigDecimal.valueOf(j).multiply(BigDecimal.valueOf(d)).setScale(0, RoundingMode.HALF_UP).longValue();
     }
 }

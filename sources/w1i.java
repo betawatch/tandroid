@@ -1,68 +1,75 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class w1i {
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue
-    java.lang.NullPointerException: Cannot invoke "java.util.List.iterator()" because the return value of "jadx.core.dex.visitors.regions.SwitchOverStringVisitor$SwitchData.getNewCases()" is null
-    	at jadx.core.dex.visitors.regions.SwitchOverStringVisitor.restoreSwitchOverString(SwitchOverStringVisitor.java:109)
-    	at jadx.core.dex.visitors.regions.SwitchOverStringVisitor.visitRegion(SwitchOverStringVisitor.java:66)
-    	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseIterativeStepInternal(DepthRegionTraversal.java:77)
-    	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseIterativeStepInternal(DepthRegionTraversal.java:82)
-     */
-    public static final Class a(ti2 ti2Var) {
-        Class a = ti2Var.a();
-        if (a.isPrimitive()) {
-            String name = a.getName();
-            switch (name.hashCode()) {
-                case -1325958191:
-                    if (name.equals("double")) {
-                        return Double.class;
-                    }
-                    break;
-                case 104431:
-                    if (name.equals("int")) {
-                        return Integer.class;
-                    }
-                    break;
-                case 3039496:
-                    if (name.equals("byte")) {
-                        return Byte.class;
-                    }
-                    break;
-                case 3052374:
-                    if (name.equals("char")) {
-                        return Character.class;
-                    }
-                    break;
-                case 3327612:
-                    if (name.equals("long")) {
-                        return Long.class;
-                    }
-                    break;
-                case 3625364:
-                    if (name.equals("void")) {
-                        return Void.class;
-                    }
-                    break;
-                case 64711720:
-                    if (name.equals("boolean")) {
-                        return Boolean.class;
-                    }
-                    break;
-                case 97526364:
-                    if (name.equals("float")) {
-                        return Float.class;
-                    }
-                    break;
-                case 109413500:
-                    if (name.equals("short")) {
-                        return Short.class;
-                    }
-                    break;
-            }
+public final class w1i extends hfh {
+    private static final w1i zzb;
+    private int zzd;
+    private int zze = 0;
+    private Object zzf;
+    private nyh zzg;
+    private zyh zzh;
+
+    static {
+        w1i w1iVar = new w1i();
+        zzb = w1iVar;
+        hfh.k(w1i.class, w1iVar);
+    }
+
+    public static /* synthetic */ void n(w1i w1iVar, huh huhVar) {
+        w1iVar.zzf = huhVar;
+        w1iVar.zze = 2;
+    }
+
+    public static /* synthetic */ void o(w1i w1iVar, hvh hvhVar) {
+        w1iVar.zzf = hvhVar;
+        w1iVar.zze = 3;
+    }
+
+    public static /* synthetic */ void p(w1i w1iVar, xwh xwhVar) {
+        xwhVar.getClass();
+        w1iVar.zzf = xwhVar;
+        w1iVar.zze = 7;
+    }
+
+    public static /* synthetic */ void q(w1i w1iVar, nyh nyhVar) {
+        nyhVar.getClass();
+        w1iVar.zzg = nyhVar;
+        w1iVar.zzd |= 1;
+    }
+
+    public static /* synthetic */ void r(w1i w1iVar, c3i c3iVar) {
+        w1iVar.zzf = c3iVar;
+        w1iVar.zze = 8;
+    }
+
+    public static /* synthetic */ void s(w1i w1iVar, q3i q3iVar) {
+        w1iVar.zzf = q3iVar;
+        w1iVar.zze = 4;
+    }
+
+    public static n1i t() {
+        return (n1i) zzb.f();
+    }
+
+    @Override // hfh
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        return a;
+        if (i2 == 2) {
+            return new xnh(zzb, "\u0004\b\u0001\u0001\u0001\b\b\u0000\u0000\u0000\u0001ဉ\u0000\u0002<\u0000\u0003<\u0000\u0004<\u0000\u0005<\u0000\u0006ဉ\u0001\u0007<\u0000\b<\u0000", new Object[]{"zzf", "zze", "zzd", "zzg", huh.class, hvh.class, q3i.class, xxh.class, "zzh", xwh.class, c3i.class});
+        }
+        if (i2 == 3) {
+            return new w1i();
+        }
+        if (i2 == 4) {
+            return new n1i(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

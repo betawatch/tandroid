@@ -1,45 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class ufb {
-    public static final ufb e;
-    public boolean a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-    static {
-        ufb ufbVar = new ufb();
-        ufbVar.a = true;
-        ufbVar.b = true;
-        ufbVar.c = false;
-        ufbVar.d = false;
-        e = ufbVar;
-        ufbVar.a = true;
-        ufbVar.b = true;
-        ufbVar.c = false;
-        ufbVar.d = false;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class ufb extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public String name;
+    public String url;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "bankCardOpenUrl";
     }
 
-    public static String a(String str, Class cls, boolean z) {
-        if (cls == null) {
-            return "ANONYMOUS";
-        }
-        if (cls.isArray()) {
-            Class<?> componentType = cls.getComponentType();
-            StringBuffer stringBuffer = new StringBuffer();
-            stringBuffer.append(a(componentType.getName(), componentType, z));
-            stringBuffer.append("[]");
-            return stringBuffer.toString();
-        }
-        if (!z) {
-            return str.replace('$', '.');
-        }
-        int lastIndexOf = str.lastIndexOf(46);
-        if (lastIndexOf != -1) {
-            str = str.substring(lastIndexOf + 1);
-        }
-        return str.replace('$', '.');
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.url = inputSerializedData.readString(z);
+        this.name = inputSerializedData.readString(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-177732982);
+        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeString(this.name);
     }
 }

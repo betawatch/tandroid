@@ -2,35 +2,44 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class r5c extends n5c {
-    @Override // n5c, org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z) & (-385);
-        this.reply_to_msg_id = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.top_msg_id = inputSerializedData.readInt32(z);
+public abstract class r5c extends TLObject {
+    public static r5c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject w5cVar;
+        switch (i) {
+            case -1502273946:
+                w5cVar = new w5c();
+                break;
+            case -572715178:
+                w5cVar = new a6c();
+                break;
+            case -106780981:
+                w5cVar = new z5c();
+                break;
+            case -75955309:
+                w5cVar = new u5c();
+                break;
+            case 369444042:
+                w5cVar = new v5c();
+                break;
+            case 494149367:
+                w5cVar = new x5c();
+                break;
+            case 1069645911:
+                w5cVar = new s5c();
+                break;
+            case 1634697192:
+                w5cVar = new t5c();
+                break;
+            case 1964968186:
+                w5cVar = new y5c();
+                break;
+            default:
+                w5cVar = null;
+                break;
         }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.reply_to_peer_id = h4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.quote_text = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.quote_entities = Vector.deserialize(inputSerializedData, new u27((byte) 28), z);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.quote_offset = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.monoforum_peer_id = h4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.todo_item_id = inputSerializedData.readInt32(z);
-        }
+        return (r5c) TLObject.TLdeserialize("InputStorePaymentPurpose", w5cVar, inputSerializedData, i, z);
     }
 }

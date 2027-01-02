@@ -1,33 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.util.concurrent.atomic.AtomicInteger;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ojg extends qp2 {
-    public final /* synthetic */ byte f;
-    public final /* synthetic */ sp2 h;
+public final class ojg {
+    public final long a;
+    public long b;
+    public long c;
+    public final AtomicInteger d;
+    public final byte e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ojg(sp2 sp2Var, byte b) {
-        super(sp2Var, (byte) 0);
-        this.f = b;
-        this.h = sp2Var;
-    }
-
-    @Override // qp2
-    public final Object b(int i) {
-        byte b = this.f;
-        sp2 sp2Var = this.h;
-        switch (b) {
-            case 0:
-                Object[] objArr = sp2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new clg(sp2Var, i);
-            default:
-                Object[] objArr2 = sp2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
-        }
+    public ojg(t10 t10Var) {
+        this.e = t10Var.a;
+        long currentTimeMillis = System.currentTimeMillis();
+        this.a = currentTimeMillis;
+        this.b = currentTimeMillis;
+        this.d = new AtomicInteger(1);
     }
 }

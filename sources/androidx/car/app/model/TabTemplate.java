@@ -4,13 +4,13 @@ import j$.util.Objects;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public class TabTemplate implements hre {
+public class TabTemplate implements mre {
     private final String mActiveTabContentId;
     private final Action mHeaderAction;
     private final boolean mIsLoading;
-    private final bpe mTabCallbackDelegate;
+    private final gpe mTabCallbackDelegate;
     private final TabContents mTabContents;
     private final List<Tab> mTabs;
 
@@ -46,10 +46,10 @@ public class TabTemplate implements hre {
         return action;
     }
 
-    public bpe getTabCallbackDelegate() {
-        bpe bpeVar = this.mTabCallbackDelegate;
-        Objects.requireNonNull(bpeVar);
-        return bpeVar;
+    public gpe getTabCallbackDelegate() {
+        gpe gpeVar = this.mTabCallbackDelegate;
+        Objects.requireNonNull(gpeVar);
+        return gpeVar;
     }
 
     public TabContents getTabContents() {
@@ -75,7 +75,7 @@ public class TabTemplate implements hre {
         return "TabTemplate";
     }
 
-    public TabTemplate(dpe dpeVar) {
+    public TabTemplate(ipe ipeVar) {
         throw null;
     }
 }

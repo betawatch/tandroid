@@ -1,38 +1,37 @@
 // default package
 
-import android.net.Uri;
 import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class gff extends URLSpan {
-    public final qte a;
-    public boolean b;
+public final class gff extends dff {
+    public final int e;
+    public final ute f;
 
-    public gff(String str, qte qteVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = qteVar;
+    public gff(String str, int i, ute uteVar) {
+        super(str, (ute) null);
+        this.e = i;
+        this.f = uteVar;
     }
 
-    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        if (this.b && (view.getContext() instanceof LaunchActivity)) {
-            ((LaunchActivity) view.getContext()).a1 = true;
-        }
-        j4h.r(view.getContext(), Uri.parse(getURL()), true, true);
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    @Override // dff, android.text.style.ClickableSpan, android.text.style.CharacterStyle
     public final void updateDrawState(TextPaint textPaint) {
-        int color = textPaint.getColor();
         super.updateDrawState(textPaint);
-        qte qteVar = this.a;
-        if (qteVar != null) {
-            qteVar.a(textPaint);
-            textPaint.setUnderlineText(textPaint.linkColor == color);
+        int i = this.e;
+        if (i == 3) {
+            textPaint.setColor(eve.v0(null, eve.D6, false));
+        } else if (i == 2) {
+            textPaint.setColor(-1);
+        } else if (i == 1) {
+            textPaint.setColor(eve.v0(null, eve.Sc, false));
+        } else {
+            textPaint.setColor(eve.v0(null, eve.Rc, false));
+        }
+        ute uteVar = this.f;
+        if (uteVar != null) {
+            uteVar.a(textPaint);
+        } else {
+            textPaint.setUnderlineText(false);
         }
     }
 }

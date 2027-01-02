@@ -1,33 +1,151 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.io.File;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProxyListActivity;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class e16 {
-    public static final e16 a;
-    public static final e16 b;
-    public static final e16 c;
-    public static final e16 d;
-    public static final /* synthetic */ e16[] e;
+public final /* synthetic */ class e16 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LaunchActivity b;
 
-    static {
-        e16 e16Var = new e16("STATE_FULLY_HIDDEN", 0);
-        a = e16Var;
-        e16 e16Var2 = new e16("STATE_ANIMATING_TO_FULLY_HIDDEN", 1);
-        b = e16Var2;
-        e16 e16Var3 = new e16("STATE_ANIMATING_TO_FULLY_VISIBLE", 2);
-        c = e16Var3;
-        e16 e16Var4 = new e16("STATE_FULLY_VISIBLE", 3);
-        d = e16Var4;
-        e = new e16[]{e16Var, e16Var2, e16Var3, e16Var4};
+    public /* synthetic */ e16(LaunchActivity launchActivity, byte b) {
+        this.a = b;
+        this.b = launchActivity;
     }
 
-    public static e16 valueOf(String str) {
-        return (e16) Enum.valueOf(e16.class, str);
-    }
-
-    public static e16[] values() {
-        return (e16[]) e.clone();
+    @Override // java.lang.Runnable
+    public final void run() {
+        WeakReference weakReference;
+        byte b = this.a;
+        e eVar = null;
+        byte b2 = 0;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.I1;
+                launchActivity.B1 = null;
+                break;
+            case 1:
+                String str2 = LaunchActivity.I1;
+                launchActivity.A1 = null;
+                break;
+            case 2:
+                String str3 = LaunchActivity.I1;
+                if (launchActivity.W0 != null) {
+                    File file = new File(a.h(), tm6.s(new StringBuilder("remote"), launchActivity.W0.id, ".attheme"));
+                    i1d i1dVar = launchActivity.W0;
+                    dve r = eve.r(file, i1dVar.title, i1dVar, true);
+                    if (r != null) {
+                        launchActivity.u0(new oxe(r, true, 0, false, false));
+                    }
+                    launchActivity.j0();
+                    break;
+                }
+                break;
+            case 3:
+                String str4 = LaunchActivity.I1;
+                launchActivity.getClass();
+                e31 e31Var = new e31(launchActivity, null);
+                e31Var.h(R.raw.email_check_inbox, new String[0]);
+                e31Var.b.setText(md6.M0(2131742058, null));
+                e R = LaunchActivity.R();
+                if (R != null) {
+                    w31.g(R, e31Var, 1500).j();
+                    try {
+                        R.fragmentView.performHapticFeedback(3, 2);
+                        break;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                break;
+            case 4:
+                String str5 = LaunchActivity.I1;
+                if (!launchActivity.s0.getFragmentStack().isEmpty()) {
+                    launchActivity.s0.getFragmentStack().get(0).showDialog(new i2b(launchActivity, launchActivity.n0, launchActivity.l0, launchActivity.m0));
+                    break;
+                }
+                break;
+            case 5:
+                String str6 = LaunchActivity.I1;
+                ad5.j0 = false;
+                ad5.k(launchActivity);
+                break;
+            case 6:
+                String str7 = LaunchActivity.I1;
+                if (pm.g != -10 && pm.f == -10 && launchActivity.getResources().getConfiguration().smallestScreenWidthDp < 600 && (weakReference = pm.i) != null && weakReference.get() == launchActivity) {
+                    int i = pm.h;
+                    int i2 = pm.g;
+                    pm.g = -10;
+                    pm.h = -10;
+                    pm.i = null;
+                    try {
+                        launchActivity.setRequestedOrientation(i);
+                        launchActivity.setRequestedOrientation(i2);
+                        break;
+                    } catch (Exception e) {
+                        xc4.g(e, true);
+                        return;
+                    }
+                }
+                break;
+            case 7:
+                String str8 = LaunchActivity.I1;
+                if (launchActivity.Z0) {
+                    launchActivity.Z0 = false;
+                    launchActivity.H(false, false, true);
+                    break;
+                }
+                break;
+            case 8:
+                String str9 = LaunchActivity.I1;
+                ArrayList arrayList = launchActivity.h0;
+                ArrayList arrayList2 = launchActivity.i0;
+                if (pm.S1()) {
+                    if (!arrayList2.isEmpty()) {
+                        eVar = (e) b50.g(1, arrayList2);
+                    }
+                } else if (!arrayList.isEmpty()) {
+                    eVar = (e) b50.g(1, arrayList);
+                }
+                if (!(eVar instanceof ProxyListActivity) && !(eVar instanceof ez8)) {
+                    launchActivity.u0(new ProxyListActivity());
+                    break;
+                }
+                break;
+            case 9:
+                String str10 = LaunchActivity.I1;
+                launchActivity.H(false, true, false);
+                if (LaunchActivity.R() != null && LaunchActivity.R().getLastStoryViewer() != null) {
+                    LaunchActivity.R().getLastStoryViewer().U();
+                    break;
+                }
+                break;
+            case 10:
+                String str11 = LaunchActivity.I1;
+                launchActivity.u0(new x96());
+                break;
+            default:
+                String str12 = LaunchActivity.I1;
+                if (!launchActivity.C1) {
+                    try {
+                        bf z = sk.z(launchActivity);
+                        z.setOnDismissListener(new p16(launchActivity, b2));
+                        launchActivity.C1 = true;
+                        z.show();
+                        break;
+                    } catch (Throwable unused2) {
+                        return;
+                    }
+                }
+                break;
+        }
     }
 }

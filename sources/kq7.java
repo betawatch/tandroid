@@ -1,55 +1,63 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.app.PendingIntent;
+import android.os.Bundle;
+import androidx.core.graphics.drawable.IconCompat;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class kq7 extends Drawable {
-    public final Paint a;
-    public final RectF b;
-    public final float c;
-    public float d;
-    public final float e;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class kq7 {
+    public final IconCompat a;
+    public final CharSequence b;
+    public final PendingIntent c;
+    public boolean d;
+    public final Bundle e;
+    public ArrayList f;
+    public byte g;
+    public boolean h;
 
-    public kq7(float f, float f2, int i) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new RectF();
-        paint.setColor(i);
-        this.c = f;
-        this.e = f2;
+    public kq7(int i, PendingIntent pendingIntent, String str) {
+        IconCompat e = i == 0 ? null : IconCompat.e(null, "", i);
+        Bundle bundle = new Bundle();
+        this.d = true;
+        this.h = true;
+        this.a = e;
+        this.b = wq7.c(str);
+        this.c = pendingIntent;
+        this.e = bundle;
+        this.f = null;
+        this.d = true;
+        this.g = (byte) 0;
+        this.h = true;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.b;
-        rectF.set(bounds);
-        float M = pm.M(4.0f) / this.e;
-        int q1 = ave.q1(this.d, 318767104);
-        Paint paint = this.a;
-        paint.setShadowLayer(M, 0.0f, 0.0f, q1);
-        float f = this.d;
-        float f2 = this.c;
-        canvas.drawRoundRect(rectF, f2 * f, f2 * f, paint);
+    public final void a(na9 na9Var) {
+        ArrayList arrayList = this.f;
+        if (arrayList == null) {
+            arrayList = new ArrayList();
+            this.f = arrayList;
+        }
+        arrayList.add(na9Var);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d = i / 255.0f;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final lq7 b() {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        ArrayList arrayList3 = this.f;
+        if (arrayList3 != null) {
+            int size = arrayList3.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList3.get(i);
+                i++;
+                na9 na9Var = (na9) obj;
+                na9Var.getClass();
+                arrayList2.add(na9Var);
+            }
+        }
+        if (!arrayList.isEmpty()) {
+        }
+        return new lq7(this.a, this.b, this.c, this.e, arrayList2.isEmpty() ? null : (na9[]) arrayList2.toArray(new na9[arrayList2.size()]), this.d, this.g, this.h);
     }
 }

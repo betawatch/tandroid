@@ -1,25 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class e3a extends ke0 implements f3a {
-    @Override // f3a
-    public final long a(long j) {
-        return 0L;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class e3a extends p49 {
+    public final /* synthetic */ st P;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e3a(int i, st stVar, e53 e53Var, Context context) {
+        super(1, i, e53Var, context, false, true);
+        this.P = stVar;
     }
 
-    @Override // f3a
-    public final long b() {
-        return -1L;
-    }
-
-    @Override // f3a
-    public final long c() {
-        return 0L;
-    }
-
-    @Override // f3a
-    public final int g() {
-        return -2147483647;
+    @Override // p49
+    public final void b(long j) {
+        e R = LaunchActivity.R();
+        if (R == null) {
+            return;
+        }
+        v9b createOverlayStoryViewer = R.createOverlayStoryViewer();
+        createOverlayStoryViewer.getClass();
+        createOverlayStoryViewer.H(getContext(), j, w3b.a(((i3a) this.P.e).r));
     }
 }

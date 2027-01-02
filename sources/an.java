@@ -4,9 +4,8 @@ import android.os.Looper;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class an {
     public HashMap a;
@@ -23,19 +22,19 @@ public final class an {
         if (Thread.currentThread() == Looper.getMainLooper().getThread()) {
             return true;
         }
-        boolean z = n21.a;
-        qe4.e("EmojiDocumentFetcher", new IllegalStateException("Wrong thread"));
+        boolean z = i21.a;
+        xc4.e("EmojiDocumentFetcher", new IllegalStateException("Wrong thread"));
         return false;
     }
 
     public final void b(long j, bn bnVar) {
-        TLRPC.Document document;
+        dsb dsbVar;
         if (j != 0) {
             synchronized (this) {
                 HashMap hashMap = this.a;
-                if (hashMap != null && (document = (TLRPC.Document) hashMap.get(Long.valueOf(j))) != null) {
+                if (hashMap != null && (dsbVar = (dsb) hashMap.get(Long.valueOf(j))) != null) {
                     if (bnVar != null) {
-                        bnVar.a(document);
+                        bnVar.a(dsbVar);
                     }
                     return;
                 }
@@ -70,17 +69,17 @@ public final class an {
         }
     }
 
-    public final q6c c(long j) {
+    public final a5c c(long j) {
         synchronized (this) {
             HashMap hashMap = this.a;
             if (hashMap == null) {
                 return null;
             }
-            TLRPC.Document document = (TLRPC.Document) hashMap.get(Long.valueOf(j));
-            if (document == null) {
+            dsb dsbVar = (dsb) hashMap.get(Long.valueOf(j));
+            if (dsbVar == null) {
                 return null;
             }
-            return z77.o1(document);
+            return n57.n1(dsbVar);
         }
     }
 
@@ -89,15 +88,15 @@ public final class an {
         if (a()) {
             en.v();
             for (int i = 0; i < arrayList.size(); i++) {
-                if (arrayList.get(i) instanceof TLRPC.Document) {
-                    TLRPC.Document document = (TLRPC.Document) arrayList.get(i);
-                    e(document);
+                if (arrayList.get(i) instanceof dsb) {
+                    dsb dsbVar = (dsb) arrayList.get(i);
+                    e(dsbVar);
                     HashMap hashMap = this.b;
-                    if (hashMap != null && (arrayList2 = (ArrayList) hashMap.remove(Long.valueOf(document.id))) != null) {
+                    if (hashMap != null && (arrayList2 = (ArrayList) hashMap.remove(Long.valueOf(dsbVar.id))) != null) {
                         for (int i2 = 0; i2 < arrayList2.size(); i2++) {
                             bn bnVar = (bn) arrayList2.get(i2);
                             if (bnVar != null) {
-                                bnVar.a(document);
+                                bnVar.a(dsbVar);
                             }
                         }
                         arrayList2.clear();
@@ -107,8 +106,8 @@ public final class an {
         }
     }
 
-    public final void e(TLRPC.Document document) {
-        if (document == null) {
+    public final void e(dsb dsbVar) {
+        if (dsbVar == null) {
             return;
         }
         synchronized (this) {
@@ -117,7 +116,7 @@ public final class an {
                 hashMap = new HashMap();
                 this.a = hashMap;
             }
-            hashMap.put(Long.valueOf(document.id), document);
+            hashMap.put(Long.valueOf(dsbVar.id), dsbVar);
         }
     }
 
@@ -134,8 +133,8 @@ public final class an {
             while (i < size) {
                 Object obj = arrayList.get(i);
                 i++;
-                TLRPC.Document document = (TLRPC.Document) obj;
-                this.a.put(Long.valueOf(document.id), document);
+                dsb dsbVar = (dsb) obj;
+                this.a.put(Long.valueOf(dsbVar.id), dsbVar);
             }
         }
     }

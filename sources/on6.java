@@ -1,35 +1,99 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class on6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zn6 b;
-    public final /* synthetic */ jxb c;
-    public final /* synthetic */ TLObject d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class on6 {
+    public static final on6 j = new on6(1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
+    public static final on6 k = new on6(0.0d, 1.0d, -1.0d, 0.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
+    public static final on6 l = new on6(-1.0d, 0.0d, 0.0d, -1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
+    public static final on6 m = new on6(0.0d, -1.0d, 1.0d, 0.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
+    public final double a;
+    public final double b;
+    public final double c;
+    public final double d;
+    public final double e;
+    public final double f;
+    public final double g;
+    public final double h;
+    public final double i;
 
-    public /* synthetic */ on6(zn6 zn6Var, jxb jxbVar, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = zn6Var;
-        this.c = jxbVar;
-        this.d = tLObject;
+    public on6(double d, double d2, double d3, double d4, double d5, double d6, double d7, double d8, double d9) {
+        this.a = d5;
+        this.b = d6;
+        this.c = d7;
+        this.d = d;
+        this.e = d2;
+        this.f = d3;
+        this.g = d4;
+        this.h = d8;
+        this.i = d9;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLObject tLObject = this.d;
-        jxb jxbVar = this.c;
-        zn6 zn6Var = this.b;
-        switch (b) {
-            case 0:
-                zn6Var.n0(jxbVar, tLObject);
-                break;
-            default:
-                zn6Var.getNotificationCenter().d(new on6(zn6Var, jxbVar, tLObject, (byte) 0));
-                break;
+    public static on6 a(ByteBuffer byteBuffer) {
+        double d = l1i.d(byteBuffer);
+        double d2 = l1i.d(byteBuffer);
+        double c = l1i.c(byteBuffer);
+        return new on6(d, d2, l1i.d(byteBuffer), l1i.d(byteBuffer), c, l1i.c(byteBuffer), l1i.c(byteBuffer), l1i.d(byteBuffer), l1i.d(byteBuffer));
+    }
+
+    public final void b(ByteBuffer byteBuffer) {
+        o1i.b(byteBuffer, this.d);
+        o1i.b(byteBuffer, this.e);
+        o1i.a(byteBuffer, this.a);
+        o1i.b(byteBuffer, this.f);
+        o1i.b(byteBuffer, this.g);
+        o1i.a(byteBuffer, this.b);
+        o1i.b(byteBuffer, this.h);
+        o1i.b(byteBuffer, this.i);
+        o1i.a(byteBuffer, this.c);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || on6.class != obj.getClass()) {
+            return false;
+        }
+        on6 on6Var = (on6) obj;
+        return Double.compare(on6Var.d, this.d) == 0 && Double.compare(on6Var.e, this.e) == 0 && Double.compare(on6Var.f, this.f) == 0 && Double.compare(on6Var.g, this.g) == 0 && Double.compare(on6Var.h, this.h) == 0 && Double.compare(on6Var.i, this.i) == 0 && Double.compare(on6Var.a, this.a) == 0 && Double.compare(on6Var.b, this.b) == 0 && Double.compare(on6Var.c, this.c) == 0;
+    }
+
+    public final int hashCode() {
+        long doubleToLongBits = Double.doubleToLongBits(this.a);
+        long doubleToLongBits2 = Double.doubleToLongBits(this.b);
+        int i = (((int) (doubleToLongBits ^ (doubleToLongBits >>> 32))) * 31) + ((int) (doubleToLongBits2 ^ (doubleToLongBits2 >>> 32)));
+        long doubleToLongBits3 = Double.doubleToLongBits(this.c);
+        int i2 = (i * 31) + ((int) (doubleToLongBits3 ^ (doubleToLongBits3 >>> 32)));
+        long doubleToLongBits4 = Double.doubleToLongBits(this.d);
+        int i3 = (i2 * 31) + ((int) (doubleToLongBits4 ^ (doubleToLongBits4 >>> 32)));
+        long doubleToLongBits5 = Double.doubleToLongBits(this.e);
+        int i4 = (i3 * 31) + ((int) (doubleToLongBits5 ^ (doubleToLongBits5 >>> 32)));
+        long doubleToLongBits6 = Double.doubleToLongBits(this.f);
+        int i5 = (i4 * 31) + ((int) (doubleToLongBits6 ^ (doubleToLongBits6 >>> 32)));
+        long doubleToLongBits7 = Double.doubleToLongBits(this.g);
+        int i6 = (i5 * 31) + ((int) (doubleToLongBits7 ^ (doubleToLongBits7 >>> 32)));
+        long doubleToLongBits8 = Double.doubleToLongBits(this.h);
+        int i7 = (i6 * 31) + ((int) (doubleToLongBits8 ^ (doubleToLongBits8 >>> 32)));
+        long doubleToLongBits9 = Double.doubleToLongBits(this.i);
+        return (i7 * 31) + ((int) (doubleToLongBits9 ^ (doubleToLongBits9 >>> 32)));
+    }
+
+    public final String toString() {
+        if (equals(j)) {
+            return "Rotate 0°";
+        }
+        if (equals(k)) {
+            return "Rotate 90°";
+        }
+        if (equals(l)) {
+            return "Rotate 180°";
+        }
+        if (equals(m)) {
+            return "Rotate 270°";
+        }
+        return "Matrix{u=" + this.a + ", v=" + this.b + ", w=" + this.c + ", a=" + this.d + ", b=" + this.e + ", c=" + this.f + ", d=" + this.g + ", tx=" + this.h + ", ty=" + this.i + '}';
     }
 }

@@ -1,46 +1,39 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class ys7 {
-    public final Bundle a;
-    public IconCompat b;
-    public final ge9[] c;
-    public final boolean d;
-    public final boolean e;
-    public final byte f;
-    public final int g;
-    public final CharSequence h;
-    public final PendingIntent i;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class ys7 extends FrameLayout {
+    public TextView a;
+    public RadioButton b;
+    public cg2 c;
+    public boolean d;
+    public xs7 e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ys7(IconCompat iconCompat, CharSequence charSequence, PendingIntent pendingIntent, Bundle bundle, ge9[] ge9VarArr, boolean z, int i, boolean z2) {
-        this.e = true;
-        this.b = iconCompat;
-        if (iconCompat != null && iconCompat.i() == 2) {
-            this.g = iconCompat.g();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.d) {
+            canvas.drawLine(pm.M(md6.a0 ? 0.0f : 60.0f), getHeight() - 1, getMeasuredWidth() - pm.M(md6.a0 ? 60.0f : 0.0f), getHeight() - 1, eve.h0);
         }
-        this.h = jt7.c(charSequence);
-        this.i = pendingIntent;
-        this.a = bundle;
-        this.c = ge9VarArr;
-        this.d = z;
-        this.f = i;
-        this.e = z2;
     }
 
-    public final IconCompat a() {
-        int i;
-        IconCompat iconCompat = this.b;
-        if (iconCompat != null || (i = this.g) == 0) {
-            return iconCompat;
-        }
-        IconCompat e = IconCompat.e(null, "", i);
-        this.b = e;
-        return e;
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.b.f);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(50.0f), TLObject.FLAG_30));
     }
 }

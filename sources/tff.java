@@ -1,144 +1,74 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class tff {
-    public final int a;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public boolean g;
-    public final ArrayList b = new ArrayList();
-    public final pff f = new pff(this, 0);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class tff extends TextView {
+    public boolean a;
+    public final un b;
+    public qh2 c;
 
-    public tff(int i) {
-        this.a = i;
-        if (this.c || this.d) {
+    public tff(Activity activity) {
+        super(activity);
+        this.b = new un(this, 0L, 350L, q33.h);
+    }
+
+    public final void a(boolean z, boolean z2) {
+        this.a = z;
+        boolean z3 = true;
+        if (!z2) {
+            this.b.g(z, true);
+        }
+        if (!isPressed() && !z) {
+            z3 = false;
+        }
+        super.setPressed(z3);
+        invalidate();
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float e = this.b.e(this.a);
+        if (e <= 0.0f) {
+            super.onDraw(canvas);
             return;
         }
-        this.d = true;
-        wi7.c0(i).a.b(new pff(this, (byte) 2));
-    }
-
-    public final void a() {
-        this.b.clear();
-        d();
-        ws7.f(this.a).k(ws7.g3, new Object[0]);
-        e();
-    }
-
-    public final void b(c5d c5dVar) {
-        ArrayList arrayList;
-        int i = 0;
-        while (true) {
-            arrayList = this.b;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            sff sffVar = (sff) arrayList.get(i);
-            if (sffVar != null && !sffVar.a && sffVar.b == c5dVar.hash) {
-                arrayList.remove(i);
-                i--;
-            }
-            i++;
-        }
-        if (c5dVar.unconfirmed) {
-            arrayList.add(new sff(this, c5dVar));
-        }
-        ws7.f(this.a).k(ws7.g3, new Object[0]);
-        e();
-        d();
-    }
-
-    public final void c(d5d d5dVar) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                arrayList.add(new sff(this, d5dVar));
-                ws7.f(this.a).k(ws7.g3, new Object[0]);
-                e();
-                d();
-                return;
-            }
-            sff sffVar = (sff) arrayList.get(i);
-            if (sffVar != null && sffVar.a && sffVar.c == d5dVar.bot_id) {
-                arrayList.remove(i);
-                i--;
-            }
-            i++;
-        }
-    }
-
-    public final void d() {
-        if (this.g) {
-            return;
-        }
-        byte b = 1;
-        if (this.d) {
-            this.e = true;
+        if (e < 1.0f) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - e) * 255.0f), 31);
+            float f = 1.0f - (0.2f * e);
+            canvas2.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
+            canvas2.translate(0.0f, pm.M(-12.0f) * e);
+            super.onDraw(canvas2);
+            canvas2.restore();
         } else {
-            this.g = true;
-            wi7.c0(this.a).a.b(new pff(this, b));
+            canvas2 = canvas;
         }
+        if (this.c == null) {
+            qh2 qh2Var = new qh2(pm.M(16.0f), pm.M(2.0f), getCurrentTextColor());
+            this.c = qh2Var;
+            qh2Var.setCallback(this);
+        }
+        this.c.b(getCurrentTextColor());
+        float f2 = 1.0f - e;
+        this.c.setBounds(getWidth() / 2, (getHeight() / 2) + ((int) (pm.M(12.0f) * f2)), getWidth() / 2, (getHeight() / 2) + ((int) (f2 * pm.M(12.0f))));
+        this.c.setAlpha((int) (e * 255.0f));
+        this.c.draw(canvas2);
+        invalidate();
     }
 
-    public final void e() {
-        pff pffVar = this.f;
-        pm.r(pffVar);
-        ArrayList arrayList = this.b;
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        int size = arrayList.size();
-        int i = 0;
-        long j = Long.MAX_VALUE;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            j = Math.min(j, ((sff) obj).a());
-        }
-        if (j == Long.MAX_VALUE) {
-            return;
-        }
-        pm.i3(pffVar, Math.max(0L, j * 1000));
+    @Override // android.view.View
+    public final void setPressed(boolean z) {
+        super.setPressed(z || this.a);
     }
 
-    public final void f(boolean z, ArrayList arrayList, yjf yjfVar) {
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        boolean[] zArr = new boolean[arrayList2.size()];
-        yjf[] yjfVarArr = new yjf[arrayList2.size()];
-        for (int i = 0; i < arrayList2.size(); i++) {
-            yjfVarArr[i] = new k32(zArr, i, z, (sff) arrayList2.get(i));
-        }
-        Utilities.C(new sd7((Object) this, (Object) zArr, (Object) arrayList2, z, (Object) yjfVar, (byte) 25), yjfVarArr);
-        if (z) {
-            HashSet hashSet = new HashSet();
-            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                hashSet.add(Long.valueOf(((sff) arrayList2.get(i2)).b));
-            }
-            int i3 = 0;
-            while (true) {
-                ArrayList arrayList3 = this.b;
-                if (i3 >= arrayList3.size()) {
-                    break;
-                }
-                if (hashSet.contains(Long.valueOf(((sff) arrayList3.get(i3)).b))) {
-                    arrayList3.remove(i3);
-                    i3--;
-                }
-                i3++;
-            }
-            if (hashSet.isEmpty()) {
-                return;
-            }
-            d();
-            ws7.f(this.a).k(ws7.g3, new Object[0]);
-            e();
-        }
+    @Override // android.widget.TextView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.c == drawable || super.verifyDrawable(drawable);
     }
 }

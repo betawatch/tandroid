@@ -1,7 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.content.Context;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class xdg extends ndg implements ydg {
-    public static final /* synthetic */ int i = 0;
+public final class xdg implements nj4 {
+    public static final ej0 b = new ej0("fpnvsdk", "FirebasePhoneNumberVerificationImpl");
+    public final scg a;
+
+    public xdg(Context context, scg scgVar, m13 m13Var, qdg qdgVar, String str, String str2) {
+        context.getClass();
+        str.getClass();
+        str2.getClass();
+        this.a = scgVar;
+        edb edbVar = new edb();
+        oc3 oc3Var = sp3.a;
+        lqh.c(edbVar, xk6.a);
+    }
 }

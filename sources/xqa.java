@@ -1,47 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class xqa implements gj7 {
-    public final float a;
-    public final short b;
+public final /* synthetic */ class xqa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p b;
+    public final /* synthetic */ a61[] c;
+    public final /* synthetic */ dsd d;
+    public final /* synthetic */ String e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public xqa(float f, int i) {
-        this.a = f;
-        this.b = i;
+    public /* synthetic */ xqa(p pVar, a61[] a61VarArr, dsd dsdVar, String str, byte b) {
+        this.a = b;
+        this.b = pVar;
+        this.c = a61VarArr;
+        this.d = dsdVar;
+        this.e = str;
     }
 
-    @Override // gj7
-    public final qq4 a() {
-        return null;
-    }
-
-    @Override // gj7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.e;
+        dsd dsdVar = this.d;
+        a61[] a61VarArr = this.c;
+        p pVar = this.b;
+        switch (b) {
+            case 0:
+                pVar.a(a61VarArr[0], md6.a0(null, null, 2131749239, vj0.h().e(dsdVar.floor_price, dsdVar.currency), str));
+                break;
+            default:
+                pVar.a(a61VarArr[0], md6.a0(null, null, 2131749247, vj0.h().e(dsdVar.average_price, dsdVar.currency), str));
+                break;
         }
-        if (obj == null || xqa.class != obj.getClass()) {
-            return false;
-        }
-        xqa xqaVar = (xqa) obj;
-        return this.a == xqaVar.a && this.b == xqaVar.b;
-    }
-
-    public final int hashCode() {
-        return ((Float.floatToIntBits(this.a) + 527) * 31) + this.b;
-    }
-
-    public final String toString() {
-        return "smta: captureFrameRate=" + this.a + ", svcTemporalLayerCount=" + ((int) this.b);
-    }
-
-    @Override // gj7
-    public final void b(cx6 cx6Var) {
     }
 }

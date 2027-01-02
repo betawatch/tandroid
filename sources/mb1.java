@@ -1,15 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public interface mb1 {
-    void C(String str);
+import java.util.concurrent.ScheduledFuture;
 
-    void D1(sl7 sl7Var);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class mb1 implements nb1 {
+    public final /* synthetic */ byte a;
+    public final Object b;
 
-    String O0();
+    public /* synthetic */ mb1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
 
-    boolean a0(String str, fb1 fb1Var);
+    @Override // nb1
+    public final void a(Throwable th) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((ScheduledFuture) obj).cancel(false);
+                break;
+            case 1:
+                ((ns4) obj).invoke(th);
+                break;
+            default:
+                ((vp3) obj).dispose();
+                break;
+        }
+    }
 
-    void onDismiss();
+    public final String toString() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return "CancelFutureOnCancel[" + ((ScheduledFuture) obj) + ']';
+            case 1:
+                return "CancelHandler.UserSupplied[" + ((ns4) obj).getClass().getSimpleName() + '@' + s83.a(this) + ']';
+            default:
+                return "DisposeOnCancel[" + ((vp3) obj) + ']';
+        }
+    }
 }

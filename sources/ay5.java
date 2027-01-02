@@ -1,55 +1,62 @@
 // default package
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.WeakHashMap;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ay5 extends GestureDetector.SimpleOnGestureListener {
-    public boolean a = true;
-    public final /* synthetic */ cy5 b;
+public final class ay5 {
+    public static final ay5 d = new ay5();
+    public final qg2 a = new qg2((byte) 27);
+    public final hjh b = jqg.a;
+    public final yhg c = new yhg((byte) 27);
 
-    public ay5(cy5 cy5Var) {
-        this.b = cy5Var;
+    public final Object a(ry5 ry5Var, String str) {
+        byte b;
+        ry5Var.getClass();
+        hm6 hm6Var = new hm6(str);
+        Object l = new gti(this, kcg.c, hm6Var, ry5Var.d()).l(ry5Var);
+        String str2 = (String) hm6Var.f;
+        int i = hm6Var.b;
+        while (i != -1 && i < str2.length()) {
+            int i2 = i + 1;
+            char charAt = str2.charAt(i);
+            if (charAt != ' ' && charAt != '\n' && charAt != '\r' && charAt != '\t') {
+                hm6Var.b = i2;
+                b = yyg.a(charAt);
+                break;
+            }
+            i = i2;
+        }
+        hm6Var.b = str2.length();
+        b = 10;
+        if (b == 10) {
+            return l;
+        }
+        hm6.s(hm6Var, "Expected EOF after parsing, but had " + str.charAt(hm6Var.b - 1) + " instead", 0, 6);
+        throw null;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final void onLongPress(MotionEvent motionEvent) {
-        rc9 W;
-        if (this.a) {
-            cy5 cy5Var = this.b;
-            View m = cy5Var.m(motionEvent);
-            zx5 zx5Var = cy5Var.y;
-            if (m == null || (W = cy5Var.L.W(m)) == null) {
-                return;
+    public final String b(ry5 ry5Var, Object obj) {
+        char[] cArr;
+        ry5Var.getClass();
+        mk1 mk1Var = new mk1((byte) 1);
+        lk1 lk1Var = lk1.c;
+        synchronized (lk1Var) {
+            wt wtVar = lk1Var.a;
+            cArr = null;
+            char[] cArr2 = (char[]) (wtVar.isEmpty() ? null : wtVar.removeLast());
+            if (cArr2 != null) {
+                lk1Var.b -= cArr2.length;
+                cArr = cArr2;
             }
-            RecyclerView recyclerView = cy5Var.L;
-            int f = zx5Var.f(recyclerView, W);
-            WeakHashMap weakHashMap = fqf.a;
-            if ((zx5Var.b(f, recyclerView.getLayoutDirection()) & 16711680) != 0) {
-                int pointerId = motionEvent.getPointerId(0);
-                int i = cy5Var.x;
-                if (pointerId == i) {
-                    int findPointerIndex = motionEvent.findPointerIndex(i);
-                    float x = motionEvent.getX(findPointerIndex);
-                    float y = motionEvent.getY(findPointerIndex);
-                    cy5Var.d = x;
-                    cy5Var.e = y;
-                    cy5Var.r = 0.0f;
-                    cy5Var.n = 0.0f;
-                    if (zx5Var.l()) {
-                        cy5Var.q(W, 2);
-                    }
-                }
-            }
+        }
+        if (cArr == null) {
+            cArr = new char[128];
+        }
+        mk1Var.b = cArr;
+        try {
+            new x40(new n41((Object) mk1Var, (byte) 4), this, kcg.c, new x40[kcg.n.c()]).j(ry5Var, obj);
+            return mk1Var.toString();
+        } finally {
+            mk1Var.b();
         }
     }
 }

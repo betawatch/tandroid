@@ -1,86 +1,72 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class em9 extends oci {
-    public final /* synthetic */ mm9 a;
-    public final /* synthetic */ om9 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class em9 implements Iterator {
+    public byte a;
+    public Object b;
+    public int c;
+    public int d;
+    public final /* synthetic */ fm9 e;
 
-    public em9(om9 om9Var, mm9 mm9Var) {
-        this.b = om9Var;
-        this.a = mm9Var;
+    public em9(fm9 fm9Var) {
+        this.e = fm9Var;
+        this.c = fm9Var.d;
+        this.d = fm9Var.c;
     }
 
-    @Override // oci
-    public final void a(boolean z) {
-        this.a.w();
-        om9 om9Var = this.b;
-        if (z) {
-            cm9 cm9Var = om9Var.y3;
-            om9Var.A3 = cm9Var.B0;
-            om9Var.B3 = cm9Var.C0;
-            om9Var.C3 = cm9Var.D0;
-            om9Var.setEditTextsLocked(true);
-            om9Var.s3();
-            om9Var.a3();
-            return;
+    public final boolean a() {
+        this.a = (byte) 3;
+        int i = this.c;
+        if (i == 0) {
+            this.a = (byte) 2;
+            return false;
         }
-        final int i = om9Var.A3;
-        final int i2 = om9Var.B3;
-        final int i3 = om9Var.C3;
-        om9Var.A3 = -1;
-        om9Var.B3 = -1;
-        om9Var.C3 = 0;
-        boolean z2 = om9Var.D3;
-        final float f = om9Var.E3;
-        final float f2 = om9Var.F3;
-        om9Var.D3 = false;
-        om9Var.setEditTextsLocked(false);
-        om9Var.a3();
-        if (z2) {
-            om9Var.post(new Runnable() { // from class: dm9
-                @Override // java.lang.Runnable
-                public final void run() {
-                    om9 om9Var2 = em9.this.b;
-                    for (int i4 = 0; i4 < om9Var2.getChildCount(); i4++) {
-                        KeyEvent.Callback childAt = om9Var2.getChildAt(i4);
-                        boolean z3 = childAt instanceof cq9;
-                        float f3 = f;
-                        float f4 = f2;
-                        if (z3) {
-                            cq9 cq9Var = (cq9) childAt;
-                            if (om9.q4(cq9Var.getEditText(), f3, f4)) {
-                                return;
-                            }
-                            if (cq9Var.l() && om9.q4(cq9Var.getAuthorEditText(), f3, f4)) {
-                                return;
-                            }
-                        } else if (childAt instanceof qj9) {
-                            if (om9.q4(((qj9) childAt).getCaptionEditText(), f3, f4)) {
-                                return;
-                            }
-                        } else if ((childAt instanceof vj9) && om9.q4(((vj9) childAt).getEditText(), f3, f4)) {
-                            return;
-                        }
-                    }
-                    int i5 = i;
-                    if (i5 >= 0) {
-                        om9Var2.H4(i5, i3, i2);
-                    }
-                }
-            });
-            return;
+        fm9 fm9Var = this.e;
+        Object[] objArr = fm9Var.a;
+        int i2 = this.d;
+        this.b = objArr[i2];
+        this.a = (byte) 1;
+        this.d = (i2 + 1) % fm9Var.b;
+        this.c = i - 1;
+        return true;
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        byte b = this.a;
+        if (b == 0) {
+            return a();
         }
-        if (i >= 0) {
-            om9Var.post(new pl2(this, i, i3, i2, (byte) 3));
-            return;
+        if (b == 1) {
+            return true;
         }
-        View findFocus = om9Var.findFocus();
-        if (findFocus instanceof gk9) {
-            om9Var.post(new ck9((gk9) findFocus, (byte) 2));
+        if (b == 2) {
+            return false;
         }
+        ld6.l("hasNext called when the iterator is in the FAILED state.");
+        return false;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        byte b = this.a;
+        if (b == 1) {
+            this.a = (byte) 0;
+            return this.b;
+        }
+        if (b == 2 || !a()) {
+            g65.o();
+            return null;
+        }
+        this.a = (byte) 0;
+        return this.b;
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

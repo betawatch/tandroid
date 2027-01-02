@@ -1,38 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class fji extends asi {
-    private static final fji zzb;
-    private int zzd;
-    private int zze = 0;
-    private Object zzf;
-    private long zzg;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        fji fjiVar = new fji();
-        zzb = fjiVar;
-        asi.e(fji.class, fjiVar);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class fji extends e4 {
+    public static final Parcelable.Creator<fji> CREATOR = new edi((byte) 10);
+    public final String a;
+    public final float b;
+    public final String c;
+    public final int d;
+
+    public fji(float f, int i, String str, String str2) {
+        this.a = str;
+        this.b = f;
+        this.c = str2;
+        this.d = i;
     }
 
-    @Override // asi
-    public final Object h(int i, asi asiVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new xti(zzb, "\u0001\u0004\u0001\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001စ\u0000\u0002:\u0000\u00035\u0000\u00048\u0000", new Object[]{"zzf", "zze", "zzd", "zzg"});
-        }
-        if (i2 == 3) {
-            return new fji();
-        }
-        if (i2 == 4) {
-            return new fmh(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9i.r(parcel, 20293);
+        c9i.l(parcel, 1, this.a);
+        c9i.q(parcel, 2, 4);
+        parcel.writeFloat(this.b);
+        c9i.l(parcel, 3, this.c);
+        c9i.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        c9i.s(parcel, r);
     }
 }

@@ -1,128 +1,58 @@
 // default package
 
+import android.text.TextUtils;
 import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class lu0 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class lu0 {
+    public final int a;
+    public final long b;
+    public int c;
+    public boolean d;
+    public long f;
+    public boolean h;
+    public boolean i;
+    public String j;
+    public final ArrayList e = new ArrayList();
+    public int g = 1;
 
-    public /* synthetic */ lu0(bf bfVar, long j, l5 l5Var, ni7 ni7Var) {
-        this.a = (byte) 2;
-        this.d = bfVar;
+    public lu0(int i, long j) {
+        this.h = false;
+        this.i = false;
+        this.j = null;
+        this.a = i;
         this.b = j;
-        this.c = l5Var;
-        this.e = ni7Var;
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, jxb jxbVar) {
-        switch (this.a) {
-            case 0:
-                pm.h3(new fd7((qu0) this.c, (bf) this.d, tLObject, this.b, (yjf) this.e));
-                return;
-            case 1:
-                pm.h3(new xn1(this.c, (Object) tLObject, this.d, (TLObject) jxbVar, this.e, this.b, (byte) 2));
-                return;
-            case 2:
-                pm.h3(new fd7(this.d, (Object) tLObject, this.b, this.c, this.e, (byte) 8));
-                return;
-            case 3:
-                ko6 ko6Var = (ko6) this.c;
-                long j = this.b;
-                io6 io6Var = (io6) this.d;
-                byte[] bArr = (byte[]) this.e;
-                synchronized (ko6Var) {
-                    if (tLObject instanceof Vector) {
-                        ko6Var.a(((Vector) tLObject).objects);
-                    }
-                    if (ko6Var.p.containsKey(Long.valueOf(j))) {
-                        ko6.q.postRunnable(new ho6(ko6Var, io6Var, bArr, (byte) 0));
-                    } else {
-                        ko6Var.k = false;
-                        ko6Var.d(io6Var, "RETRY_NO_CDN_HASH");
-                    }
-                }
-                return;
-            case 4:
-                pm.h3(new fd7(this.c, (Object) tLObject, this.b, this.d, this.e, (byte) 10));
-                return;
-            case 5:
-                gg7 gg7Var = (gg7) this.c;
-                long j2 = this.b;
-                int[] iArr = (int[]) this.d;
-                h4c h4cVar = (h4c) this.e;
-                if (jxbVar == null) {
-                    wkd wkdVar = (wkd) tLObject;
-                    if (wkdVar.offset > 0) {
-                        gg7Var.h0(j2, iArr[0], h4cVar);
-                    }
-                    gg7Var.b4(wkdVar.pts, -1, wkdVar.pts_count);
-                    wi7 messagesStorage = gg7Var.getMessagesStorage();
-                    messagesStorage.a.b(new yh7(messagesStorage, j2, (byte) 4));
-                    return;
-                }
-                return;
-            case 6:
-                pm.h3(new xn1(this.c, (Object) tLObject, this.d, (TLObject) this.e, (Object) jxbVar, this.b, (byte) 4));
-                return;
-            case 7:
-                pm.h3(new fd7(this.c, (Object) tLObject, this.d, this.b, this.e, (byte) 17));
-                return;
-            default:
-                r5f r5fVar = (r5f) this.c;
-                e eVar = (e) this.d;
-                long j3 = this.b;
-                ArrayList arrayList = (ArrayList) this.e;
-                r5fVar.getClass();
-                if (jxbVar != null) {
-                    if ("PINNED_TOO_MUCH".equals(jxbVar.text)) {
-                        if (eVar != null) {
-                            r5fVar.a(j3, arrayList, true);
-                            pm.h3(new cf2(r5fVar, eVar, (byte) 14));
-                            return;
-                        }
-                        return;
-                    }
-                    if ("PINNED_TOPIC_NOT_MODIFIED".equals(jxbVar.text)) {
-                        pm.h3(new lp2((Object) r5fVar, j3, false, (byte) 6));
-                        return;
-                    }
-                    return;
-                }
-                return;
+        if (System.currentTimeMillis() - this.f > 900000) {
+            this.c = 0;
+            this.d = false;
+            this.i = false;
+            this.f = 0L;
+            this.j = null;
+            this.h = false;
+            a();
         }
     }
 
-    public /* synthetic */ lu0(Object obj, long j, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
-        this.d = obj2;
-        this.e = obj3;
-    }
-
-    public /* synthetic */ lu0(Object obj, Object obj2, long j, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = j;
-        this.e = obj3;
-    }
-
-    public /* synthetic */ lu0(Object obj, Object obj2, Object obj3, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = j;
+    public final void a() {
+        if (this.h || this.i || this.d) {
+            return;
+        }
+        this.f = System.currentTimeMillis();
+        this.h = true;
+        uie uieVar = new uie();
+        int i = this.a;
+        uieVar.peer = rd7.w1(i).n1(this.b);
+        uieVar.limit = 20;
+        int i2 = this.g;
+        uieVar.order_by_date = i2 == 3;
+        uieVar.order_by_revenue = i2 == 2;
+        if (TextUtils.isEmpty(this.j)) {
+            uieVar.offset = "";
+        } else {
+            uieVar.offset = this.j;
+        }
+        ConnectionsManager.getInstance(i).sendRequest(uieVar, new jg(this, (byte) 7));
     }
 }

@@ -3,21 +3,21 @@
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class u2 implements ib6 {
+public abstract class u2 implements f96 {
     public static final Object d = new Object();
-    public static final x56 e = new x56(o2.class, (byte) 0);
+    public static final s36 e = new s36(o2.class, (byte) 0);
     public static final boolean f;
-    public static final bzg h;
+    public static final uyg h;
     public volatile Object a;
     public volatile l2 b;
     public volatile t2 c;
 
     static {
-        bzg q2Var;
+        uyg q2Var;
         Throwable th;
-        bzg bzgVar;
+        uyg uygVar;
         boolean z = false;
         try {
             z = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
@@ -28,7 +28,7 @@ public abstract class u2 implements ib6 {
         Throwable e2 = null;
         if (property == null || property.contains("Android")) {
             try {
-                bzgVar = new s2();
+                uygVar = new s2();
             } catch (Error | Exception e3) {
                 try {
                     q2Var = new p2();
@@ -36,25 +36,25 @@ public abstract class u2 implements ib6 {
                     e2 = e4;
                     q2Var = new q2();
                 }
-                bzg bzgVar2 = q2Var;
+                uyg uygVar2 = q2Var;
                 th = e3;
-                bzgVar = bzgVar2;
+                uygVar = uygVar2;
             }
         } else {
             try {
-                bzgVar = new p2();
+                uygVar = new p2();
             } catch (NoClassDefFoundError unused2) {
-                bzgVar = new q2();
+                uygVar = new q2();
             }
         }
         th = null;
-        h = bzgVar;
+        h = uygVar;
         if (e2 != null) {
-            x56 x56Var = e;
-            Logger a = x56Var.a();
+            s36 s36Var = e;
+            Logger a = s36Var.a();
             Level level = Level.SEVERE;
             a.log(level, "UnsafeAtomicHelper is broken!", th);
-            x56Var.a().log(level, "AtomicReferenceFieldUpdaterAtomicHelper is broken!", e2);
+            s36Var.a().log(level, "AtomicReferenceFieldUpdaterAtomicHelper is broken!", e2);
         }
     }
 

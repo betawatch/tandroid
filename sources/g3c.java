@@ -1,39 +1,16 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class g3c extends v2c {
-    public String url;
+public abstract class g3c extends TLObject {
+    public long access_hash;
+    public byte[] file_reference;
+    public long id;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "inputMediaPhotoExternal";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.spoiler = TLObject.hasFlag(readInt32, 2);
-        this.url = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.ttl_seconds = inputSerializedData.readInt32(z);
-        }
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-440664550);
-        int flag = TLObject.setFlag(this.flags, 2, this.spoiler);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeString(this.url);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.ttl_seconds);
-        }
+    public static g3c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (g3c) TLObject.TLdeserialize("InputPhoto", i != 483901197 ? i != 1001634122 ? null : new h3c((byte) 0) : new h3c((byte) 1), inputSerializedData, i, z);
     }
 }

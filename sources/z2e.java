@@ -1,33 +1,32 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class z2e extends TLMethod {
-    public c0c channel;
-    private int flags;
-    public boolean for_news;
+    public hyb channel;
+    public ArrayList<d2c> id = new ArrayList<>();
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return sld.a(inputSerializedData, i, z);
+        return und.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "channels.joinChannel";
+        return "channels.getMessages";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1097643276);
-        int flag = TLObject.setFlag(this.flags, 1, this.for_news);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(-1383294429);
         this.channel.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.id);
     }
 }

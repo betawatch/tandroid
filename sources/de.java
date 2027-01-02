@@ -18,7 +18,7 @@ import androidx.core.widget.NestedScrollView;
 import java.lang.ref.WeakReference;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class de {
     public final Context a;
@@ -56,7 +56,7 @@ public final class de {
         be beVar = new be();
         beVar.b = new WeakReference(cfVar);
         this.z = beVar;
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(null, v69.e, R.attr.alertDialogStyle, 0);
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(null, i39.e, R.attr.alertDialogStyle, 0);
         this.u = obtainStyledAttributes.getResourceId(0, 0);
         obtainStyledAttributes.getResourceId(2, 0);
         this.v = obtainStyledAttributes.getResourceId(4, 0);

@@ -1,182 +1,277 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
+import android.graphics.PointF;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.Interpolator;
+import android.widget.FrameLayout;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public class jz1 extends d79 {
-    public final un H;
-    public final gz1 I;
-    public hz1 r;
-    public iz1 s;
-    public final byte w;
-    public boolean x;
-    public Drawable y;
+public final class jz1 extends FrameLayout implements s84 {
+    public static final int[] s = {R.drawable.msg_input_attach2, R.drawable.pagedown, R.drawable.mentionbutton, R.drawable.reactionbutton, R.drawable.menu_poll_notify, R.drawable.pagedown, R.drawable.pagedown};
+    public final String[] a;
+    public final ave b;
+    public final sm0 c;
+    public final bn0 d;
+    public final yy6[] e;
+    public final iz1[] f;
+    public y51 h;
+    public z51 n;
+    public int r;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public jz1(Context context, int i) {
+    public jz1(Context context, ave aveVar, sm0 sm0Var, bn0 bn0Var) {
         super(context);
-        this.H = new un(this, 0L, 320L, t43.h);
-        this.I = new gz1(this, (byte) 0);
-        this.w = i;
+        this.a = new String[]{md6.M0(2131753906, null), md6.M0(2131754810, null), md6.M0(2131754837, null), md6.M0(2131754785, null), md6.M0(2131754799, null), md6.M0(2131754773, null), md6.M0(2131754774, null)};
+        this.e = new yy6[7];
+        this.f = new iz1[7];
+        this.r = 83;
+        this.d = bn0Var;
+        this.c = sm0Var;
+        this.b = aveVar;
     }
 
-    public hz1 getCurrentState() {
-        return this.r;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:32:0x00b9  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x00c8  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void j(hz1 hz1Var, boolean z) {
-        iz1 iz1Var;
-        int ordinal;
-        iz1 iz1Var2;
-        iz1 iz1Var3;
-        if (z && hz1Var == this.r) {
-            return;
-        }
-        hz1 hz1Var2 = this.r;
-        this.r = hz1Var;
-        gz1 gz1Var = this.I;
-        if (z && hz1Var2 != null) {
-            iz1[] values = iz1.values();
-            int length = values.length;
-            int i = 0;
-            while (true) {
-                if (i >= length) {
-                    iz1Var2 = null;
-                    break;
-                }
-                iz1Var2 = values[i];
-                if (iz1Var2.a == hz1Var2 && iz1Var2.b == hz1Var) {
-                    break;
-                } else {
-                    i++;
-                }
-            }
-            if (iz1Var2 != null) {
-                hz1 hz1Var3 = this.r;
-                iz1[] values2 = iz1.values();
-                int length2 = values2.length;
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= length2) {
-                        iz1Var3 = null;
-                        break;
-                    }
-                    iz1Var3 = values2[i2];
-                    if (iz1Var3.a == hz1Var2 && iz1Var3.b == hz1Var3) {
-                        break;
-                    } else {
-                        i2++;
-                    }
-                }
-                if (iz1Var3 != this.s) {
-                    this.s = iz1Var3;
-                    a79 a79Var = (a79) gz1Var.get(iz1Var3);
-                    a79Var.stop();
-                    if (iz1Var3 == iz1.e) {
-                        a79Var.L(30);
-                        a79Var.P(false, 0.0f);
-                    } else if (iz1Var3 == iz1.d) {
-                        a79Var.L(60);
-                        a79Var.P(false, 0.5f);
-                    } else {
-                        a79Var.P(false, 0.0f);
-                    }
-                    a79Var.G(0);
-                    a79Var.v0 = new ro1(this, (byte) 21);
-                    setAnimation(a79Var);
-                    pm.h3(new sy4(a79Var, (byte) 8));
-                    ordinal = hz1Var.ordinal();
-                    if (ordinal != 0) {
-                        setContentDescription(rf6.M0(2131754729, null));
-                        return;
-                    } else {
-                        if (ordinal != 1) {
-                            return;
-                        }
-                        setContentDescription(rf6.M0(2131754731, null));
-                        return;
-                    }
-                }
+    @Override // s84
+    public final void K(int i, float f, float f2, t84 t84Var) {
+        int i2 = i >> 16;
+        int i3 = i & 65535;
+        if (i2 >= 0) {
+            yy6[] yy6VarArr = this.e;
+            if (i2 >= yy6VarArr.length || yy6VarArr[i2] == null) {
                 return;
             }
+            if (i3 == 1 || i3 == 2) {
+                a();
+            }
         }
-        hz1 hz1Var4 = this.r;
-        iz1[] values3 = iz1.values();
-        int length3 = values3.length;
-        int i3 = 0;
+    }
+
+    public final void a() {
+        float f = 0.0f;
+        int i = 0;
         while (true) {
-            if (i3 >= length3) {
-                iz1Var = null;
-                break;
+            yy6[] yy6VarArr = this.e;
+            if (i >= yy6VarArr.length) {
+                return;
             }
-            iz1Var = values3[i3];
-            if (iz1Var.a == hz1Var4) {
-                break;
-            } else {
-                i3++;
+            yy6 yy6Var = yy6VarArr[i];
+            if (yy6Var != null) {
+                ou1 ou1Var = (ou1) yy6Var.b;
+                float f2 = ((wn0) yy6Var.c).e;
+                float f3 = ((wn0) yy6Var.d).e;
+                ou1Var.setVisibility(f2 > 0.0f ? 0 : 8);
+                ou1Var.setAlpha(f2);
+                ou1Var.setScaleX(pm.V1(0.7f, 1.0f, f2));
+                ou1Var.setScaleY(pm.V1(0.7f, 1.0f, f2));
+                if (i != 0) {
+                    ou1Var.setTranslationY(((1.0f - f2) * pm.M(80.0f)) - f);
+                }
+                f += (pm.M((f3 * 10.0f) + 10.0f) + pm.M(44.0f)) * f2;
             }
-        }
-        a79 a79Var2 = (a79) gz1Var.get(iz1Var);
-        a79Var2.stop();
-        a79Var2.P(false, hz1Var != hz1.a ? 0.0f : 0.5f);
-        setAnimation(a79Var2);
-        ordinal = hz1Var.ordinal();
-        if (ordinal != 0) {
-        }
-    }
-
-    @Override // android.widget.ImageView, android.view.View
-    public void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float e = this.H.e(this.x);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        if (e < 1.0f) {
-            if (e > 0.0f) {
-                canvas2 = canvas;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - e) * 255.0f), 31);
-            } else {
-                canvas2 = canvas;
-                canvas2.save();
-            }
-            float A = of4.A(1.0f, e, 0.6f, 0.4f);
-            canvas2.scale(A, A, width, height);
-            super.onDraw(canvas);
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
-        }
-        if (e > 0.0f) {
-            Drawable drawable = this.y;
-            if (drawable == null) {
-                drawable = getContext().getResources().getDrawable(R.drawable.msg_edit).mutate();
-                this.y = drawable;
-            }
-            int intrinsicWidth = drawable.getIntrinsicWidth() / 2;
-            int intrinsicHeight = this.y.getIntrinsicHeight() / 2;
-            int i = (int) width;
-            int i2 = (int) height;
-            this.y.setBounds(i - intrinsicWidth, i2 - intrinsicHeight, i + intrinsicWidth, i2 + intrinsicHeight);
-            this.y.setColorFilter(getColorFilter());
-            this.y.setAlpha((int) (255.0f * e));
-            canvas2.save();
-            float f = (e * 0.6f) + 0.4f;
-            canvas2.scale(f, f, width, height);
-            this.y.draw(canvas2);
-            canvas2.restore();
+            i++;
         }
     }
 
-    public jz1(Context context) {
-        this(context, 32);
+    public final iz1 b(int i) {
+        iz1[] iz1VarArr = this.f;
+        if (iz1VarArr[i] == null) {
+            iz1 iz1Var = new iz1();
+            iz1Var.a = 0;
+            iz1Var.b = false;
+            iz1Var.c = true;
+            iz1VarArr[i] = iz1Var;
+        }
+        return iz1VarArr[i];
+    }
+
+    public final void c(int i, int i2, boolean z) {
+        b(i).a = i2;
+        yy6 yy6Var = this.e[i];
+        if (yy6Var != null) {
+            ((ou1) yy6Var.b).a(i2, z);
+            ((wn0) yy6Var.d).a(i2 > 0, z);
+        }
+    }
+
+    public final void d(boolean z) {
+        b(1).b = z;
+        yy6 yy6Var = this.e[1];
+        if (yy6Var != null) {
+            ((ou1) yy6Var.b).c(z, true);
+        }
+    }
+
+    public final void e(final int i, boolean z, boolean z2) {
+        Interpolator interpolator;
+        long j;
+        Interpolator interpolator2;
+        long j2;
+        int i2;
+        int i3;
+        yy6[] yy6VarArr = this.e;
+        yy6 yy6Var = yy6VarArr[i];
+        if (yy6Var != null || z) {
+            if (yy6Var == null) {
+                int i4 = i << 16;
+                int i5 = i4 | 1;
+                if (i == 0) {
+                    interpolator = q33.h;
+                    j = 300;
+                } else {
+                    interpolator = jp.a;
+                    j = 280;
+                }
+                wn0 wn0Var = new wn0(i5, this, interpolator, j, false);
+                byte b = 2;
+                int i6 = i4 | 2;
+                if (i == 0) {
+                    interpolator2 = q33.h;
+                    j2 = 300;
+                } else {
+                    interpolator2 = jp.a;
+                    j2 = 280;
+                }
+                wn0 wn0Var2 = new wn0(i6, this, interpolator2, j2, false);
+                if (i == 0) {
+                    i2 = 50;
+                    i3 = 32;
+                } else {
+                    i2 = 56;
+                    i3 = 48;
+                }
+                int i7 = i3;
+                Context context = getContext();
+                int i8 = s[i];
+                ave aveVar = this.b;
+                ou1 ou1Var = new ou1(context, aveVar);
+                nu1 d = nu1.d(context, this.d, this.c, aveVar, i8, i7);
+                ou1Var.b = d;
+                ou1Var.addView(d, f2i.e(i2, i2, 80));
+                d.setIconPadding(pm.M(2.0f));
+                bai.b(ou1Var, 0.13f, 2.0f);
+                float f = i2 / 2.0f;
+                ou1Var.setPivotX(pm.M(f));
+                ou1Var.setPivotY(pm.M(f + 8.0f));
+                ou1Var.setVisibility(8);
+                ou1Var.setContentDescription(this.a[i]);
+                ou1Var.setOnClickListener(new lb(this, i, b));
+                ou1Var.setOnLongClickListener(new View.OnLongClickListener() { // from class: hz1
+                    @Override // android.view.View.OnLongClickListener
+                    public final boolean onLongClick(View view) {
+                        hm1 hm1Var;
+                        boolean z3;
+                        z51 z51Var = jz1.this.n;
+                        if (z51Var == null) {
+                            return false;
+                        }
+                        ku1 ku1Var = ((ql1) z51Var).b;
+                        byte b2 = i;
+                        if (b2 == 2) {
+                            hm1Var = new hm1(ku1Var, (byte) 2);
+                            z3 = true;
+                        } else if (b2 == 3) {
+                            hm1Var = new hm1(ku1Var, (byte) 3);
+                            z3 = false;
+                        } else {
+                            if (b2 != 4) {
+                                return false;
+                            }
+                            hm1Var = new hm1(ku1Var, (byte) 4);
+                            z3 = 2;
+                        }
+                        Activity parentActivity = ku1Var.getParentActivity();
+                        hm5 parentLayout = ku1Var.getParentLayout();
+                        it1 it1Var = ku1Var.q1;
+                        ave resourceProvider = ku1Var.getResourceProvider();
+                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(parentActivity, null);
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.setMinimumWidth(pm.M(200.0f));
+                        c8 c8Var = new c8(0, resourceProvider, parentActivity, true, true);
+                        c8Var.setMinimumWidth(pm.M(200.0f));
+                        c8Var.k(!z3 ? md6.M0(2131745903, null) : z3 ? md6.M0(2131745905, null) : md6.M0(2131745904, null), R.drawable.msg_seen, null);
+                        c8Var.setOnClickListener(new ll3(hm1Var, (byte) 8));
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(c8Var);
+                        o8 o8Var = new o8(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+                        o8Var.e = true;
+                        o8Var.c = (short) 220;
+                        o8Var.setOutsideTouchable(true);
+                        o8Var.setClippingEnabled(true);
+                        o8Var.setAnimationStyle(R.style.PopupContextAnimation);
+                        o8Var.setFocusable(true);
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.measure(View.MeasureSpec.makeMeasureSpec(pm.M(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(pm.M(1000.0f), TLObject.FLAG_31));
+                        o8Var.setInputMethodMode(2);
+                        o8Var.setSoftInputMode(0);
+                        o8Var.getContentView().setFocusableInTouchMode(true);
+                        PointF pointF = new PointF();
+                        vrf.b(view, it1Var, pointF);
+                        float width = ((pointF.x + view.getWidth()) - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredWidth()) + pm.M(8.0f);
+                        float measuredHeight = pointF.y - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredHeight();
+                        if (pm.S1()) {
+                            ViewGroup view2 = parentLayout.getView();
+                            width += view2.getX() + view2.getPaddingLeft();
+                            measuredHeight += view2.getY() + view2.getPaddingTop();
+                        }
+                        o8Var.showAtLocation(it1Var, 51, (int) width, (int) measuredHeight);
+                        ku1Var.p9 = o8Var;
+                        ku1Var.E6(ku1Var.C1, false);
+                        ku1Var.p9.setOnDismissListener(new a7(ku1Var, (byte) 2));
+                        try {
+                            view.performHapticFeedback(0, 2);
+                        } catch (Exception unused) {
+                        }
+                        return true;
+                    }
+                });
+                if (i == 6) {
+                    nu1 nu1Var = ou1Var.b;
+                    nu1Var.h = -1.0f;
+                    nu1Var.a();
+                }
+                if (i == 1) {
+                    ou1Var.d = true;
+                    mx2 mx2Var = ou1Var.c;
+                    if (mx2Var != null) {
+                        mx2Var.setReverse(true);
+                    }
+                }
+                addView(ou1Var, f2i.e(i2, i2 + 8, this.r));
+                yy6VarArr[i] = new yy6(ou1Var, wn0Var, wn0Var2, false, (byte) 24);
+                iz1 iz1Var = this.f[i];
+                if (iz1Var != null) {
+                    ou1Var.a(iz1Var.a, false);
+                    wn0Var.a(false, false);
+                    wn0Var2.a(iz1Var.a > 0, false);
+                    ou1Var.c(iz1Var.b, false);
+                    ou1Var.b(iz1Var.c, false);
+                }
+                a();
+            }
+            ((wn0) yy6VarArr[i].c).a(z, z2);
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    public void setGravity(int i) {
+        this.r = i;
+    }
+
+    public void setOnClickListener(y51 y51Var) {
+        this.h = y51Var;
+    }
+
+    public void setOnLongClickListener(z51 z51Var) {
+        this.n = z51Var;
+    }
+
+    @Override // s84
+    public final void f0(float f, int i) {
     }
 }

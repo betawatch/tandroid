@@ -1,27 +1,19 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class g0i extends e4 {
-    public static final Parcelable.Creator<g0i> CREATOR = new avh((byte) 17);
-    public Bundle a;
-    public sa4[] b;
-    public int c;
-    public it2 d;
+public final class g0i implements vt7 {
+    public static final g0i a = new g0i();
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.b(parcel, 1, this.a);
-        o8i.o(parcel, 2, this.b, i);
-        int i2 = this.c;
-        o8i.q(parcel, 3, 4);
-        parcel.writeInt(i2);
-        o8i.k(parcel, 4, this.d, i);
-        o8i.s(parcel, r);
+    static {
+        zlg.o(zlg.i(ovg.class, zlg.m(zlg.i(ovg.class, zlg.m(zlg.i(ovg.class, zlg.m(zlg.i(ovg.class, new jtg(1)), 2)), 3)), 4)));
+    }
+
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -1,28 +1,36 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class kbc extends gac {
-    public long game_id;
+public final class kbc extends hbc {
+    public final /* synthetic */ byte a;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "messageActionGameScore";
+    public /* synthetic */ kbc(byte b) {
+        this.a = b;
     }
 
-    @Override // org.telegram.tgnet.TLObject
+    @Override // hbc, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.game_id = inputSerializedData.readInt64(z);
-        this.score = inputSerializedData.readInt32(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1834538890);
-        outputSerializedData.writeInt64(this.game_id);
-        outputSerializedData.writeInt32(this.score);
+        switch (this.a) {
+            case 0:
+                this.currency = inputSerializedData.readString(z);
+                this.total_amount = inputSerializedData.readInt64(z);
+                break;
+            default:
+                int readInt32 = inputSerializedData.readInt32(z) & (-17);
+                this.flags = readInt32;
+                this.recurring_init = TLObject.hasFlag(readInt32, 4);
+                this.recurring_used = TLObject.hasFlag(this.flags, 8);
+                this.currency = inputSerializedData.readString(z);
+                this.total_amount = inputSerializedData.readInt64(z);
+                if (TLObject.hasFlag(this.flags, 1)) {
+                    this.invoice_slug = inputSerializedData.readString(z);
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,43 +1,96 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class bsg extends xkg {
-    public final transient Object[] e;
+public final class bsg extends xjg {
+    public final /* synthetic */ isg c;
 
-    public bsg(Object[] objArr) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bsg(isg isgVar) {
         super((byte) 1);
-        this.e = objArr;
+        this.c = isgVar;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:7:0x001b A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x001c A[RETURN] */
-    @Override // xkg, java.util.Map
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object get(Object obj) {
-        Object obj2;
-        if (obj != null) {
-            Object[] objArr = this.e;
-            Object obj3 = objArr[0];
-            obj3.getClass();
-            if (obj3.equals(obj)) {
-                obj2 = objArr[1];
-                obj2.getClass();
-                if (obj2 != null) {
-                    return null;
-                }
-                return obj2;
+    @Override // xjg
+    public final void T(kt ktVar, String str, String str2, boolean z) {
+        isg isgVar = this.c;
+        isgVar.u = ktVar;
+        isgVar.v = str;
+        imi imiVar = new imi(new Status(0, null, null, null), ktVar, str, str2, z);
+        synchronized (isgVar.s) {
+            TaskCompletionSource taskCompletionSource = isgVar.p;
+            if (taskCompletionSource != null) {
+                taskCompletionSource.setResult(imiVar);
             }
-        }
-        obj2 = null;
-        if (obj2 != null) {
+            isgVar.p = null;
         }
     }
 
-    @Override // java.util.Map
-    public final int size() {
-        return 1;
+    @Override // xjg
+    public final void V(int i) {
+        this.c.i(i);
+    }
+
+    @Override // xjg
+    public final void W(int i) {
+        isg isgVar = this.c;
+        isg.g(isgVar, i);
+        if (isgVar.E != null) {
+            isg.k(isgVar).post(new lrg(this, i, (byte) 2));
+        }
+    }
+
+    @Override // xjg
+    public final void X(int i) {
+        isg.g(this.c, i);
+    }
+
+    @Override // xjg
+    public final void Y(pig pigVar) {
+        isg.k(this.c).post(new azg(this, pigVar, (byte) 18));
+    }
+
+    @Override // xjg
+    public final void Z(int i) {
+        isg.g(this.c, i);
+    }
+
+    @Override // xjg
+    public final void b0(int i) {
+        isg.k(this.c).post(new lrg(this, i, (byte) 1));
+    }
+
+    @Override // xjg
+    public final void c0(bjg bjgVar) {
+        isg.k(this.c).post(new qt4((Object) this, (Object) bjgVar, (byte) 20));
+    }
+
+    @Override // xjg
+    public final void d0(int i) {
+        isg.k(this.c).post(new lrg(this, i, (byte) 0));
+    }
+
+    @Override // xjg
+    public final void e0(long j) {
+        isg.f(this.c, j, 0);
+    }
+
+    @Override // xjg
+    public final void f0(int i, long j) {
+        isg.f(this.c, j, i);
+    }
+
+    @Override // xjg
+    public final void h0(int i) {
+        isg.k(this.c).post(new lrg(this, i, (byte) 3));
+    }
+
+    @Override // xjg
+    public final void i0(String str, String str2) {
+        isg.H.b("Receive (type=text, ns=%s) %s", str, str2);
+        isg.k(this.c).post(new gy1(this, str, str2, false, (byte) 5));
     }
 }

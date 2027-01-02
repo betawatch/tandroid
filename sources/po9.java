@@ -1,489 +1,283 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextUtils;
-import android.text.style.CharacterStyle;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.widget.OverScroller;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
+import android.app.Activity;
+import android.content.Context;
+import android.net.Uri;
+import android.os.Trace;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
 import org.telegram.messenger.beta.R;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.s;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class po9 extends bo9 {
-    public OverScroller A0;
-    public final js6 B0;
-    public final ep9 c0;
-    public final ep9[] d0;
-    public final int e0;
-    public final int f0;
-    public final int g0;
-    public int h0;
-    public float i0;
-    public int j0;
-    public boolean k0;
-    public boolean l0;
-    public int m0;
-    public final Paint n0;
-    private final Path o0;
-    public final ore p0;
-    public Drawable q0;
-    public int r0;
-    public boolean s0;
-    public final String t0;
-    public final SpannableString u0;
-    public final String v0;
-    public final int w0;
-    public int x0;
-    public int y0;
-    public VelocityTracker z0;
+public final /* synthetic */ class po9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
 
-    public po9(fp9 fp9Var, Rect rect, int i, llc llcVar, po9 po9Var) {
-        super(fp9Var, rect, i);
-        StaticLayout staticLayout;
-        this.n0 = new Paint(1);
-        this.o0 = new Path();
-        this.B0 = new js6(this, (byte) 24);
-        this.e0 = this.c;
-        this.v0 = llcVar.language;
-        String w = fp9.w(llcVar.text);
-        this.t0 = w;
-        SpannableString spannableString = new SpannableString(w);
-        this.u0 = spannableString;
-        int length = w.length();
-        int i2 = length > 500 ? 3 : length > 220 ? 2 : length > 80 ? 1 : 0;
-        this.w0 = i2;
-        if (spannableString.length() > 0) {
-            cp9 cp9Var = new cp9(this.a, 8, false);
-            cp9Var.e = i2;
-            spannableString.setSpan(cp9Var, 0, spannableString.length(), 33);
-            spannableString.setSpan(new zn9(llcVar.text, 0), 0, spannableString.length(), 33);
-            if (po9Var != null) {
-                CharSequence charSequence = po9Var.u0;
-                if (charSequence instanceof ok2) {
-                    ok2 ok2Var = (ok2) charSequence;
-                    if (!ok2Var.a) {
-                        charSequence = ok2Var.c;
-                    }
-                }
-                if (charSequence != null && charSequence.length() > 0 && w.length() >= charSequence.length()) {
-                    if (charSequence instanceof ok2) {
-                        ((ok2) charSequence).c = null;
-                    }
-                    SpannableStringBuilder append = new SpannableStringBuilder(charSequence).append((CharSequence) w.substring(charSequence.length()));
-                    for (cp9 cp9Var2 : (cp9[]) append.getSpans(0, append.length(), cp9.class)) {
-                        append.removeSpan(cp9Var2);
-                    }
-                    cp9 cp9Var3 = new cp9(this.a, 8, false);
-                    cp9Var3.e = this.w0;
-                    append.setSpan(cp9Var3, 0, append.length(), 33);
-                    qk2[] qk2VarArr = (qk2[]) append.getSpans(0, append.length(), qk2.class);
-                    for (int i3 = 0; i3 < qk2VarArr.length; i3++) {
-                        int spanStart = append.getSpanStart(qk2VarArr[i3]);
-                        int spanStart2 = append.getSpanStart(qk2VarArr[i3]);
-                        append.removeSpan(qk2VarArr[i3]);
-                        append.setSpan(qk2VarArr[i3], spanStart, spanStart2, 33);
-                    }
-                    ok2 ok2Var2 = new ok2(this.u0);
-                    ok2Var2.c = append;
-                    this.u0 = ok2Var2;
-                }
-            }
-            if (!TextUtils.isEmpty(llcVar.language)) {
-                SpannableString spannableString2 = this.u0;
-                tk2.c(spannableString2, 0, spannableString2.length(), llcVar.language);
-            }
-        }
-        ep9 ep9Var = new ep9(fp9Var, this.u0, pm.M(5000.0f), Layout.Alignment.ALIGN_NORMAL, 1.22f);
-        this.c0 = ep9Var;
-        this.d0 = new ep9[]{ep9Var};
-        if (!TextUtils.isEmpty(this.v0)) {
-            this.p0 = new ore(this.v0, Math.max(8, oia.S0 - 4), null);
-        }
-        int M = pm.M(28.0f) + pm.M(14.0f) + (this.p0 != null ? pm.M(12.0f) + ((int) Math.ceil(r5.c)) : 0);
-        int max = Math.max(0, ep9Var.h - ep9Var.f) + (pm.M(14.0f) << 1);
-        if (this.p0 == null && (staticLayout = ep9Var.b) != null && staticLayout.getLineCount() > 0) {
-            max = zo6.f(36.0f, pm.M(14.0f) + (((int) Math.ceil(ep9Var.b.getLineRight(0))) - ep9Var.f), max);
-        }
-        int max2 = Math.max(M, max);
-        this.f0 = max2;
-        int max3 = Math.max(0, max2 - this.e0);
-        this.g0 = max3;
-        if (po9Var != null) {
-            this.h0 = Utilities.j(po9Var.h0, max3, 0);
-        }
+    public /* synthetic */ po9(long j, long[] jArr) {
+        this.a = (byte) 2;
+        this.b = j;
+        this.c = jArr;
     }
 
-    @Override // bo9
-    public final int J() {
-        Rect rect = this.b;
-        return m0() + rect.top + (pm.M(6.0f) << 1) + rect.bottom;
-    }
-
-    @Override // bo9
-    public final int K() {
-        return L();
-    }
-
-    @Override // bo9
-    public final int L() {
-        Rect rect = this.b;
-        return Math.min(this.e0, this.f0) + rect.left + rect.right;
-    }
-
-    @Override // bo9
-    public final kte[] M() {
-        return this.d0;
-    }
-
-    @Override // bo9
-    public final boolean Q() {
-        if (this.k0) {
-            return true;
-        }
-        OverScroller overScroller = this.A0;
-        return (overScroller == null || overScroller.isFinished()) ? false : true;
-    }
-
-    @Override // bo9
-    public final void U() {
-        this.c0.k(this.b0);
-    }
-
-    @Override // bo9
-    public final void W() {
-        this.c0.h(this.b0);
-    }
-
-    @Override // bo9
-    public final void X(Canvas canvas) {
-        canvas.save();
-        canvas.translate(0.0f, pm.M(6.0f));
-        j0(canvas);
-        l0(canvas, false, 0, 0.0f);
-        k0(canvas);
-        canvas.restore();
-    }
-
-    @Override // bo9
-    public final void Y(Canvas canvas, int i, float f) {
-        StaticLayout staticLayout = this.c0.b;
-        if (staticLayout == null || i < 0 || i >= staticLayout.getLineCount()) {
-            X(canvas);
-            return;
-        }
-        canvas.save();
-        canvas.translate(0.0f, pm.M(6.0f));
-        j0(canvas);
-        l0(canvas, true, i, f);
-        k0(canvas);
-        canvas.restore();
-    }
-
-    @Override // bo9
-    public final boolean Z(MotionEvent motionEvent) {
-        VelocityTracker velocityTracker;
-        View view;
-        int actionMasked = motionEvent.getActionMasked();
-        float M = pm.M(14.0f) - this.h0;
-        float o0 = o0() + pm.M(6.0f);
-        if (actionMasked == 0 && q0(motionEvent.getX(), motionEvent.getY() - pm.M(6.0f))) {
-            this.s0 = true;
-            View view2 = this.b0;
-            if (view2 != null) {
-                view2.invalidate();
-                return true;
-            }
-        } else {
-            if (!this.s0) {
-                ep9 ep9Var = this.c0;
-                if (actionMasked == 0) {
-                    if (this.m0 == 0 && (view = this.b0) != null) {
-                        ViewConfiguration viewConfiguration = ViewConfiguration.get(view.getContext());
-                        this.m0 = viewConfiguration.getScaledTouchSlop();
-                        this.x0 = viewConfiguration.getScaledMinimumFlingVelocity();
-                        this.y0 = viewConfiguration.getScaledMaximumFlingVelocity();
-                    }
-                    OverScroller overScroller = this.A0;
-                    if (overScroller == null && this.b0 != null) {
-                        overScroller = new OverScroller(this.b0.getContext());
-                        this.A0 = overScroller;
-                    }
-                    if (overScroller != null && !overScroller.isFinished()) {
-                        this.A0.forceFinished(true);
-                    }
-                    this.i0 = motionEvent.getX();
-                    this.j0 = this.h0;
-                    this.k0 = false;
-                    VelocityTracker velocityTracker2 = this.z0;
-                    if (velocityTracker2 == null) {
-                        this.z0 = VelocityTracker.obtain();
+    @Override // java.lang.Runnable
+    public final void run() {
+        jp9 c;
+        ku6 ku6Var;
+        File file;
+        pr1 pr1Var;
+        tw1 tw1Var;
+        int i = 0;
+        switch (this.a) {
+            case 0:
+                bp9 bp9Var = (bp9) this.c;
+                long j = this.b;
+                if (bp9Var.l0 == 4) {
+                    bp9Var.W = j;
+                    long min = Math.min(bp9Var.t, j);
+                    bp9Var.N = min;
+                    bp9Var.S = 0L;
+                    bp9Var.T = min;
+                    bp9Var.b.setSurfaceTextureListener(null);
+                    bp9Var.b.setTransform(bp9Var.h);
+                    w54 w54Var = new w54(bp9Var.a);
+                    int i2 = aof.s0;
+                    w54Var.b();
+                    m64 a = w54Var.a();
+                    bp9Var.e0 = a;
+                    a.v1(bp9Var.b);
+                    if (bp9Var.n == null) {
+                        c = null;
                     } else {
-                        velocityTracker2.clear();
+                        int j2 = bp9Var.c0.j();
+                        int i3 = bp9Var.c0.i();
+                        c = jp9.c(bp9Var.n.b(j2, i3), j2, i3, 90000);
                     }
-                    this.z0.addMovement(motionEvent);
-                    motionEvent.offsetLocation(-M, -o0);
-                    this.l0 = ep9Var.t(motionEvent);
-                    motionEvent.offsetLocation(M, o0);
-                    return true;
-                }
-                if (actionMasked != 2) {
-                    if (actionMasked == 1 || actionMasked == 3) {
-                        boolean z = this.k0;
-                        this.k0 = false;
-                        if (z) {
-                            b0(false);
-                            if (actionMasked == 1 && (velocityTracker = this.z0) != null && this.A0 != null && this.b0 != null) {
-                                velocityTracker.addMovement(motionEvent);
-                                this.z0.computeCurrentVelocity(1000, this.y0);
-                                float f = -this.z0.getXVelocity();
-                                if (Math.abs(f) > this.x0) {
-                                    this.A0.fling(this.h0, 0, (int) f, 0, 0, this.g0, 0, 0);
-                                    this.b0.postOnAnimation(this.B0);
-                                }
+                    boolean z = c != null;
+                    bp9Var.j0 = z;
+                    if (z) {
+                        bp9Var.e0.r1(Collections.singletonList(new jn9(c, 0L, false)));
+                    }
+                    m64 m64Var = bp9Var.e0;
+                    Uri fromFile = Uri.fromFile(bp9Var.d0);
+                    du6 du6Var = new du6();
+                    gu6 gu6Var = new gu6();
+                    List list = Collections.EMPTY_LIST;
+                    sn4 sn4Var = xp5.b;
+                    da9 da9Var = da9.e;
+                    iu6 iu6Var = new iu6();
+                    mu6 mu6Var = mu6.d;
+                    d7i.q(gu6Var.b == null || gu6Var.a != null);
+                    if (fromFile != null) {
+                        ku6Var = new ku6(fromFile, null, gu6Var.a != null ? new hu6(gu6Var) : null, null, list, null, da9Var, -9223372036854775807L);
+                    } else {
+                        ku6Var = null;
+                    }
+                    m64Var.q0(new pu6("", new fu6(du6Var), ku6Var, new ju6(iu6Var), xu6.M, mu6Var));
+                    bp9Var.e0.n0(0);
+                    bp9Var.e0.R(1.0f);
+                    bp9Var.e0.y(bp9Var.k0);
+                    bp9Var.e0.a();
+                    bp9Var.e0.l1(bp9Var.S);
+                    bp9Var.o.b("preview player prepared: durationMs=" + bp9Var.N + ", trim=" + bp9Var.S + ".." + bp9Var.T);
+                    bp9Var.F(5);
+                    ya3 ya3Var = bp9Var.d;
+                    long j3 = bp9Var.N;
+                    long j4 = bp9Var.S;
+                    long j5 = bp9Var.T;
+                    s sVar = (s) ya3Var.b;
+                    sVar.T0 = false;
+                    sVar.S0 = false;
+                    sVar.R0 = false;
+                    sVar.H.setProgress(j3 / 60000.0f);
+                    s sVar2 = (s) ya3Var.b;
+                    sVar2.n0 = false;
+                    sVar2.O.setAlpha(0.0f);
+                    s sVar3 = (s) ya3Var.b;
+                    if (sVar3.f0 == null) {
+                        bp9 bp9Var2 = sVar3.W;
+                        if (bp9Var2 == null) {
+                            file = null;
+                        } else {
+                            bp9.E();
+                            file = bp9Var2.d0;
+                        }
+                        if (file != null) {
+                            s sVar4 = (s) ya3Var.b;
+                            sVar4.e0 = sVar4.o(file, j3, null);
+                            s sVar5 = (s) ya3Var.b;
+                            bmf bmfVar = sVar5.e0;
+                            bmfVar.a = j4 > 0 ? j4 : -1L;
+                            bmfVar.b = j5 < j3 ? j5 : -1L;
+                            jq7.f(sVar5.n).k(jq7.t2, Integer.valueOf(((s) ya3Var.b).r), ((s) ya3Var.b).e0, file.getAbsolutePath(), ((s) ya3Var.b).W.n(j3));
+                            float max = Math.max(1L, j3);
+                            float f = j4 / max;
+                            float f2 = j5 / max;
+                            ts5 ts5Var = ((s) ya3Var.b).b;
+                            if (ts5Var != null && (pr1Var = ((ql1) ts5Var).b.e0) != null && (tw1Var = pr1Var.j1) != null) {
+                                float max2 = Math.max(0.0f, Math.min(1.0f, f));
+                                tw1Var.b = max2;
+                                tw1Var.c = Math.max(max2, Math.min(1.0f, f2));
+                                tw1Var.invalidate();
                             }
                         }
-                        if (!z && this.l0) {
-                            motionEvent.offsetLocation(-M, -o0);
-                            ep9Var.t(motionEvent);
-                            motionEvent.offsetLocation(M, o0);
-                        }
-                        this.l0 = false;
-                        VelocityTracker velocityTracker3 = this.z0;
-                        if (velocityTracker3 != null) {
-                            velocityTracker3.recycle();
-                            this.z0 = null;
-                        }
-                        if (z || actionMasked == 1) {
-                        }
                     }
-                    return false;
+                    bp9Var.z();
+                    return;
                 }
-                VelocityTracker velocityTracker4 = this.z0;
-                if (velocityTracker4 != null) {
-                    velocityTracker4.addMovement(motionEvent);
+                return;
+            case 1:
+                pm.h3(new po9(this.b, u4i.d((File) this.c)));
+                return;
+            case 2:
+                long j6 = this.b;
+                long[] jArr = (long[]) this.c;
+                ip9.b.remove(Long.valueOf(j6));
+                if (jArr != null) {
+                    ip9.a.put(Long.valueOf(j6), jArr);
+                    ArrayList arrayList = (ArrayList) ip9.c.remove(Long.valueOf(j6));
+                    if (arrayList != null) {
+                        int size = arrayList.size();
+                        while (i < size) {
+                            Object obj = arrayList.get(i);
+                            i++;
+                            ((Runnable) obj).run();
+                        }
+                        return;
+                    }
+                    return;
                 }
-                float x = motionEvent.getX() - this.i0;
-                boolean z2 = this.k0;
-                int i = this.g0;
-                if (!z2 && i > 0 && Math.abs(x) > this.m0) {
-                    this.k0 = true;
-                    b0(true);
-                    if (this.l0) {
-                        MotionEvent obtain = MotionEvent.obtain(motionEvent);
-                        obtain.setAction(3);
-                        obtain.offsetLocation(-M, -o0);
-                        ep9Var.t(obtain);
-                        obtain.recycle();
-                        this.l0 = false;
+                return;
+            case 3:
+                e2a e2aVar = (e2a) this.c;
+                long j7 = this.b;
+                HashSet hashSet = e2aVar.Y1;
+                hashSet.remove(Long.valueOf(j7));
+                e2aVar.S1.b(true, hashSet, new z1a(e2aVar, (byte) 4), null);
+                e2aVar.e1(true, false);
+                return;
+            case 4:
+                ((x0) this.c).a(Long.valueOf(this.b));
+                return;
+            case 5:
+                d41.b0((oxa) this.c).I(R.raw.stars_topup, md6.M0(2131750099, null), md6.H(',', "Gift2Converted", (int) this.b)).k(true);
+                return;
+            case 6:
+                d41.b0((tza) this.c).I(R.raw.stars_topup, md6.M0(2131750099, null), md6.H(',', "Gift2ConvertedChannel", (int) this.b)).k(true);
+                return;
+            case 7:
+                e k0 = tza.k0(true, rd7.w1(((o3b) this.c).a).O0(Long.valueOf(-this.b)));
+                e R = LaunchActivity.R();
+                if (R != null) {
+                    e9b e9bVar = e9b.K2;
+                    if (e9bVar == null || !e9bVar.d) {
+                        R.presentFragment(k0);
+                        return;
+                    }
+                    th0 th0Var = new th0();
+                    th0Var.a = true;
+                    R.showAsSheet(k0, th0Var);
+                    return;
+                }
+                return;
+            case 8:
+                z3b z3bVar = (z3b) this.c;
+                long j8 = this.b;
+                hg7 hg7Var = z3bVar.b;
+                SQLiteDatabase sQLiteDatabase = hg7Var.b;
+                try {
+                    Locale locale = Locale.US;
+                    sQLiteDatabase.executeFast("DELETE FROM stories WHERE dialog_id = " + j8).stepThis().dispose();
+                    return;
+                } catch (Throwable th) {
+                    hg7Var.p(th, true);
+                    return;
+                }
+            case 9:
+                e7b e7bVar = (e7b) this.c;
+                long j9 = this.b;
+                Context context = e7bVar.getContext();
+                j7b j7bVar = e7bVar.d0;
+                e eVar = j7bVar.i1;
+                int i4 = j7b.W1;
+                sk.P(context, eVar, j7bVar.K0, new tz1((Object) e7bVar, j9, (byte) 14));
+                return;
+            case 10:
+                e9b e9bVar2 = (e9b) this.c;
+                long j10 = this.b;
+                a9b a9bVar = e9bVar2.J;
+                if (a9bVar != null) {
+                    a9bVar.f(true);
+                    e9bVar2.J = null;
+                }
+                w8b w8bVar = e9bVar2.y;
+                a9b a2 = w8bVar != null ? w8bVar.a(j10) : null;
+                e9bVar2.J = a2;
+                if (a2 != null) {
+                    e9bVar2.N = a2.a;
+                    e9bVar2.r.c();
+                    s8b s8bVar = e9bVar2.l0;
+                    boolean z2 = e9bVar2.N;
+                    if (!z2 && z2) {
+                        i = -14737633;
+                    }
+                    s8bVar.setBackgroundColor(i);
+                    e9bVar2.L.set(e9bVar2.J.c);
+                    a9b a9bVar2 = e9bVar2.J;
+                    e9bVar2.K = a9bVar2.b;
+                    a9bVar2.e();
+                    if (yda.o() > 1) {
+                        a3i.e(360928);
                     }
                 }
-                if (!this.k0) {
-                    return this.l0;
+                e9bVar2.y = null;
+                Activity activity = e9bVar2.b;
+                if (activity instanceof LaunchActivity) {
+                    ((LaunchActivity) activity).B0.post(new n7b(e9bVar2, (byte) 6));
+                    return;
+                } else {
+                    e9bVar2.p(true);
+                    return;
                 }
-                int i2 = (int) (this.j0 - x);
-                int i3 = i2 >= 0 ? i2 : 0;
-                if (i3 <= i) {
-                    i = i3;
+            case 11:
+                sze szeVar = (sze) this.c;
+                long j11 = this.b;
+                lze lzeVar = szeVar.a;
+                if (lzeVar != null) {
+                    lzeVar.x(j11, false);
+                    return;
                 }
-                if (i != this.h0) {
-                    this.h0 = i;
-                    a0(this.Y, this.Z, this.a0);
-                    View view3 = this.b0;
-                    if (view3 != null) {
-                        view3.invalidate();
-                        return true;
-                    }
+                return;
+            case 12:
+                ((VideoPlayerHolderBase) this.c).lambda$seekTo$11(this.b);
+                return;
+            default:
+                z zVar = (z) this.c;
+                long j12 = this.b;
+                Trace.beginSection("WidgetSandbox:Destroy");
+                try {
+                    zVar.c.d(j12);
+                    return;
+                } finally {
+                    Trace.endSection();
                 }
-            } else if (actionMasked == 2 && !q0(motionEvent.getX(), motionEvent.getY() - pm.M(6.0f))) {
-                this.s0 = false;
-                View view4 = this.b0;
-                if (view4 != null) {
-                    view4.invalidate();
-                    return true;
-                }
-            } else if (actionMasked == 1 || actionMasked == 3) {
-                this.s0 = false;
-                View view5 = this.b0;
-                if (view5 != null) {
-                    view5.invalidate();
-                }
-                ac2 ac2Var = this.a.F;
-                if (actionMasked == 1 && ac2Var != null) {
-                    ac2Var.M1(this.t0, this.v0);
-                    return true;
-                }
-            }
         }
-        return true;
     }
 
-    @Override // bo9, em7
-    public final Layout a() {
-        return this.c0.b;
-    }
-
-    @Override // bo9
-    public final void a0(int i, int i2, int i3) {
-        this.Y = i;
-        this.Z = i2;
-        this.a0 = i3;
-        int M = (pm.M(14.0f) + i) - this.h0;
-        ep9 ep9Var = this.c0;
-        ep9Var.c = M - ep9Var.f;
-        ep9Var.d = o0() + pm.M(6.0f) + i2;
-        ep9Var.e = i3;
-    }
-
-    public final void j0(Canvas canvas) {
-        fp9 fp9Var = this.a;
-        int u0 = ave.u0(fp9Var.D() ? ave.hl : ave.gl, fp9Var.D);
-        Paint paint = this.n0;
-        paint.setColor(u0);
-        RectF rectF = pm.P;
-        rectF.set(0.0f, 0.0f, n0(), m0());
-        canvas.drawRoundRect(rectF, pm.M(12.0f), pm.M(12.0f), paint);
-    }
-
-    public final void k0(Canvas canvas) {
-        Canvas canvas2;
-        fp9 fp9Var = this.a;
-        int q1 = ave.q1(0.5f, ave.u0(fp9Var.D() ? ave.Qc : ave.Pc, fp9Var.D));
-        ore oreVar = this.p0;
-        if (oreVar != null) {
-            oreVar.p = n0() - pm.M(54.0f);
-            canvas2 = canvas;
-            this.p0.c(pm.M(14.0f), pm.M(17.0f), 1.0f, q1, canvas2);
-        } else {
-            canvas2 = canvas;
-        }
-        Drawable drawable = this.q0;
-        if (drawable == null) {
-            drawable = c50.e(a.b, R.drawable.msg_copy);
-            this.q0 = drawable;
-        }
-        if (this.r0 != q1) {
-            this.r0 = q1;
-            drawable.setColorFilter(new PorterDuffColorFilter(q1, PorterDuff.Mode.SRC_IN));
-        }
-        this.q0.setAlpha(this.s0 ? 128 : ws7.d4);
-        int n0 = n0() - pm.M(10.0f);
-        int p0 = p0();
-        this.q0.setBounds(n0 - pm.M(18.0f), p0, n0, pm.M(18.0f) + p0);
-        this.q0.draw(canvas2);
-    }
-
-    @Override // bo9
-    public final void l(SpannableStringBuilder spannableStringBuilder) {
-        bo9.n(spannableStringBuilder, this.c0, this.d0);
-    }
-
-    public final void l0(Canvas canvas, boolean z, int i, float f) {
-        int n0 = n0();
-        int m0 = m0();
-        int i2 = this.g0;
-        boolean z2 = i2 > 0;
-        canvas.save();
-        this.o0.rewind();
-        RectF rectF = pm.P;
-        float f2 = n0;
-        float f3 = m0;
-        rectF.set(0.0f, 0.0f, f2, f3);
-        this.o0.addRoundRect(rectF, pm.M(12.0f), pm.M(12.0f), Path.Direction.CW);
-        canvas.clipPath(this.o0);
-        if (z2) {
-            canvas.saveLayerAlpha(0.0f, 0.0f, f2, f3, ws7.d4, 31);
-        }
-        canvas.save();
-        canvas.translate(pm.M(14.0f) - this.h0, o0());
-        ep9 ep9Var = this.c0;
-        if (z) {
-            ep9Var.m(canvas, i, f);
-        } else {
-            ep9Var.d(canvas, ep9Var.W);
-        }
-        canvas.restore();
-        if (z2) {
-            float M = this.p0 != null ? pm.M(30.0f) : 0.0f;
-            int i3 = this.h0;
-            fp9 fp9Var = this.a;
-            if (i3 > 0) {
-                rectF.set(0.0f, M, pm.M(14.0f), f3);
-                fp9Var.z.l(canvas, rectF, 0, Math.min(1.0f, this.h0 / pm.M(14.0f)));
-            }
-            if (this.h0 < i2) {
-                rectF.set(n0 - pm.M(14.0f), M, f2, f3);
-                fp9Var.z.l(canvas, rectF, 2, Math.min(1.0f, (i2 - this.h0) / pm.M(14.0f)));
-            }
-            canvas.restore();
-        }
-        canvas.restore();
-    }
-
-    public final int m0() {
-        return pm.M(12.0f) + this.c0.b.getHeight() + o0();
-    }
-
-    public final int n0() {
-        int i = this.a.C;
-        Rect rect = this.b;
-        return (i - rect.left) - rect.right;
-    }
-
-    public final int o0() {
-        return pm.M(this.p0 != null ? 32.0f : 12.0f);
-    }
-
-    public final int p0() {
-        ep9 ep9Var;
-        StaticLayout staticLayout;
-        return (this.p0 != null || (staticLayout = (ep9Var = this.c0).b) == null || staticLayout.getLineCount() == 0) ? pm.M(8.0f) : Math.round(((ep9Var.b.getLineBaseline(0) + o0()) - (pm.M(Math.max(Math.min(10, oia.S0 - 2), (oia.S0 - 2) - this.w0)) * 0.36f)) - (pm.M(18.0f) / 2.0f));
-    }
-
-    public final boolean q0(float f, float f2) {
-        int n0 = n0();
-        if (f < n0 - pm.M(38.0f) || f > n0 || f2 < 0.0f) {
-            return false;
-        }
-        return f2 <= ((float) (pm.M(26.0f) + p0()));
-    }
-
-    @Override // bo9
-    public final boolean v(CharacterStyle characterStyle, int i, un9 un9Var) {
-        if (!this.c0.o(characterStyle, un9Var)) {
-            return false;
-        }
-        Rect rect = this.b;
-        un9Var.e = ((pm.M(14.0f) + rect.left) - this.h0) - r0.f;
-        un9Var.f = o0() + pm.M(6.0f) + i + rect.top;
-        return true;
-    }
-
-    @Override // bo9
-    public final CharSequence z() {
-        CharSequence z = super.z();
-        String str = this.v0;
-        if (!TextUtils.isEmpty(str)) {
-            String b = w77.b(str);
-            if (!TextUtils.isEmpty(b)) {
-                return TextUtils.concat(z, " (", b, ")");
-            }
-        }
-        return z;
+    public /* synthetic */ po9(Object obj, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
     }
 }

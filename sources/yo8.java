@@ -1,54 +1,21 @@
 // default package
 
-import java.io.Serializable;
-import java.util.List;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class yo8 {
+    public final u38 a;
+    public final long b;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class yo8 implements xo8, Serializable {
-    public final List a;
-
-    public yo8(List list) {
-        this.a = list;
-    }
-
-    @Override // xo8
-    public final boolean apply(Object obj) {
-        int i = 0;
-        while (true) {
-            List list = this.a;
-            if (i >= list.size()) {
-                return true;
-            }
-            if (!((xo8) list.get(i)).apply(obj)) {
-                return false;
-            }
-            i++;
+    public yo8(ap8 ap8Var, u38 u38Var) {
+        long length;
+        this.a = u38Var;
+        long length2 = ((ap8Var.b.length() + ap8Var.a.length()) << 1) + 128;
+        s36 s36Var = (s36) u38Var.b;
+        if (s36Var == null) {
+            length = 1024;
+        } else {
+            length = (((int[]) s36Var.c) == null ? 0L : ((int[]) s36Var.c).length << 2) + (((int[]) s36Var.b).length << 2) + 64;
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof yo8) {
-            return this.a.equals(((yo8) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() + 306654252;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Predicates.and(");
-        boolean z = true;
-        for (Object obj : this.a) {
-            if (!z) {
-                sb.append(',');
-            }
-            sb.append(obj);
-            z = false;
-        }
-        sb.append(')');
-        return sb.toString();
+        this.b = length2 + length;
     }
 }

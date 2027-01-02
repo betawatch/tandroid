@@ -1,109 +1,106 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class p71 implements yjf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public class p71 extends FrameLayout implements xue {
+    public final ke a;
+    public final wo b;
+    public final wo c;
 
-    public /* synthetic */ p71(int i, b1 b1Var, jf7 jf7Var) {
-        this.a = (byte) 7;
-        this.b = i;
-        this.c = b1Var;
-        this.d = jf7Var;
-    }
-
-    @Override // yjf
-    public final void a(Object obj) {
-        switch (this.a) {
-            case 0:
-                p pVar = (p) this.c;
-                int[] iArr = (int[]) this.d;
-                float f = this.b;
-                pVar.a(Float.valueOf((o3i.a(((Float) obj).floatValue(), 0.0f, 1.0f) * (1.0f / f)) + (iArr[0] / f)), Boolean.FALSE);
-                break;
-            case 1:
-                e eVar = (e) this.c;
-                iqb iqbVar = (iqb) this.d;
-                iqb iqbVar2 = (iqb) obj;
-                eVar.showDialog(new sn2(eVar.getContext(), iqbVar, -iqbVar2.id, new hp2((Object) eVar, this.b, (Object) iqbVar2, (Object) iqbVar, (byte) 0)));
-                break;
-            case 2:
-                vp4 vp4Var = (vp4) this.c;
-                yjf yjfVar = (yjf) this.d;
-                int i = this.b;
-                vp4Var.u2 = ((Boolean) obj).booleanValue();
-                vp4Var.dismiss();
-                yjfVar.a(Integer.valueOf(i));
-                break;
-            case 3:
-                ((rq7) this.c).o1((nq7) this.d, this.b, (ri7) obj);
-                break;
-            case 4:
-                fz8 fz8Var = (fz8) this.c;
-                int i2 = this.b;
-                cz8 cz8Var = (cz8) this.d;
-                ArrayList arrayList = (ArrayList) obj;
-                e eVar2 = fz8Var.a;
-                b0b b0bVar = fz8Var.e;
-                b0bVar.a(i2, arrayList);
-                cz8Var.g(true);
-                fz8Var.f(true);
-                fz8Var.r();
-                kxc c = b0bVar.c(i2);
-                if (c != null) {
-                    if (arrayList.size() <= 1) {
-                        if (arrayList.size() == 1) {
-                            etc etcVar = (etc) arrayList.get(0);
-                            c41 R = j41.b0(eVar2).R(roe.b(etcVar.gift), pm.X2(rf6.a0(null, null, 2131750273, zxa.t1(etcVar.gift), c.title)));
-                            R.s = false;
-                            R.j();
-                            break;
-                        }
-                    } else {
-                        c41 R2 = j41.b0(eVar2).R(roe.b(((etc) arrayList.get(0)).gift), pm.X2(rf6.K("Gift2AddedToCollectionMany", arrayList.size(), ',', c.title)));
-                        R2.s = false;
-                        R2.j();
-                        break;
-                    }
-                }
-                break;
-            case 5:
-                pm.h3(new l76(obj, this.c, this.b, this.d, (byte) 29));
-                break;
-            case 6:
-                Utilities.i.b(new v5b(this.c, this.b, obj, (Object) new ArrayList(), this.d, (byte) 0));
-                break;
-            case 7:
-                pm.h3(new mga(this.b, this.c, obj, this.d, (byte) 13));
-                break;
-            default:
-                boolean[] zArr = (boolean[]) this.c;
-                int i3 = this.b;
-                Runnable runnable = (Runnable) this.d;
-                zArr[i3] = ((Boolean) obj).booleanValue();
-                runnable.run();
-                break;
+    public p71(Context context) {
+        super(context);
+        ke keVar = new ke((byte) 7, context, this);
+        this.a = keVar;
+        int i = eve.xi;
+        keVar.setBackground(wue.f(i, 24.0f));
+        keVar.setImportantForAccessibility(1);
+        bai.b(keVar, 0.02f, 1.2f);
+        if (md6.a0) {
+            TextView textView = new TextView(context);
+            textView.setText(md6.M0(2131752021, null));
+            textView.setGravity(17);
+            sr2.s(textView, 1, 14.0f);
+            fwe.X(textView, eve.Bi, null);
+            keVar.addView(textView, f2i.e(-2, -1, 17));
         }
+        wo woVar = new wo(true, true, true);
+        this.b = woVar;
+        q33 q33Var = q33.h;
+        woVar.n(0.25f, 300L, q33Var);
+        woVar.setCallback(keVar);
+        woVar.w(pm.M(14.0f));
+        woVar.t(md6.M0(2131752021, null), true, true);
+        woVar.b = 5;
+        woVar.x(pm.o());
+        int i2 = eve.Bi;
+        woVar.u(eve.v0(null, i2, false));
+        wo woVar2 = new wo(true, true, true);
+        this.c = woVar2;
+        woVar2.n(0.25f, 300L, q33Var);
+        woVar2.setCallback(keVar);
+        woVar2.w(pm.M(14.0f));
+        woVar2.x(pm.o());
+        woVar2.u(eve.s(eve.v0(null, i, false), eve.q1(0.7f, eve.v0(null, i2, false))));
+        woVar2.t("", true, true);
+        keVar.setContentDescription(TextUtils.concat(woVar.i, "\t", woVar2.i));
+        addView(keVar, f2i.d(-1, 48.0f, jq7.D1, 16.0f, 16.0f, 16.0f, 16.0f));
     }
 
-    public /* synthetic */ p71(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
+    public final void a(long j, boolean z) {
+        String M0 = z ? md6.M0(2131752021, null) : md6.M0(2131751973, null);
+        wo woVar = this.b;
+        woVar.t(M0, true, true);
+        String j0 = j <= 0 ? "" : pm.j0(j, false, false);
+        wo woVar2 = this.c;
+        woVar2.t(j0, true, true);
+        setDisabled(j <= 0);
+        ke keVar = this.a;
+        keVar.invalidate();
+        keVar.setContentDescription(TextUtils.concat(woVar.i, "\t", woVar2.i));
     }
 
-    public /* synthetic */ p71(Object obj, Object obj2, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = i;
+    @Override // xue
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(eve.xi));
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    public void setDisabled(boolean z) {
+        ke keVar = this.a;
+        keVar.animate().cancel();
+        keVar.animate().alpha(z ? 0.65f : 1.0f).start();
+        keVar.setClickable(!z);
+    }
+
+    @Override // xue
+    public final void updateColors() {
+        try {
+            wo woVar = this.b;
+            if (woVar != null) {
+                woVar.u(eve.v0(null, eve.Bi, false));
+            }
+            wo woVar2 = this.c;
+            if (woVar2 != null) {
+                woVar2.u(eve.s(eve.v0(null, eve.xi, false), eve.q1(0.7f, eve.v0(null, eve.Bi, false))));
+            }
+            ke keVar = this.a;
+            if (keVar != null) {
+                keVar.invalidate();
+            }
+        } catch (Exception e) {
+            xc4.g(e, true);
+        }
     }
 }

@@ -1,35 +1,25 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class tj5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xj5 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class tj5 extends gr5 {
+    public static final Pattern e = Pattern.compile("^(?:<[A-Za-z][A-Za-z0-9-]*(?:\\s+[a-zA-Z_:][a-zA-Z0-9:._-]*(?:\\s*=\\s*(?:[^\"'=<>`\\x00-\\x20]+|'[^']*'|\"[^\"]*\"))?)*\\s*/?>|</[A-Za-z][A-Za-z0-9-]*\\s*[>]|<!---->|<!--(?:-?[^>-])(?:-?[^-])*-->|[<][?].*?[?][>]|<![A-Z]+\\s+[^>]*>|<!\\[CDATA\\[[\\s\\S]*?\\]\\]>)", 2);
 
-    public /* synthetic */ tj5(xj5 xj5Var, byte b) {
-        this.a = b;
-        this.b = xj5Var;
+    @Override // gr5
+    public final wk6 b() {
+        String a = a(e);
+        if (a == null) {
+            return null;
+        }
+        jj2 jj2Var = new jj2((byte) 1);
+        jj2Var.h = a;
+        return jj2Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        xj5 xj5Var = this.b;
-        switch (b) {
-            case 0:
-                xj5Var.d = null;
-                u65 u65Var = new u65(this, (byte) 19);
-                xj5Var.e = u65Var;
-                pm.i3(u65Var, xj5Var.w);
-                break;
-            default:
-                xj5Var.setVisibility(4);
-                xj5Var.c = null;
-                xj5Var.d = null;
-                break;
-        }
+    @Override // gr5
+    public final char c() {
+        return '<';
     }
 }

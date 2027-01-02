@@ -1,45 +1,33 @@
 // default package
 
-import org.telegram.messenger.MediaController;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class u5b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e6b b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class u5b {
+    public final d98 a;
+    public final un b;
+    public final TextPaint c;
+    public final StaticLayout d;
+    public final float e;
+    public final float f;
+    public float g;
+    public boolean h;
+    public int i;
 
-    public /* synthetic */ u5b(e6b e6bVar, byte b) {
-        this.a = b;
-        this.b = e6bVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        e6b e6bVar = this.b;
-        switch (b) {
-            case 0:
-                jue jueVar = e6bVar.W;
-                if (jueVar != null) {
-                    e6bVar.W = null;
-                    e6bVar.removeView(jueVar);
-                    break;
-                }
-                break;
-            default:
-                c6b c6bVar = e6bVar.d0;
-                if (c6bVar != null) {
-                    if (c6bVar.r != null) {
-                        MediaController.x().c(e6bVar.d0.r);
-                        le4.I(e6bVar.a).b(e6bVar.d0.b, false);
-                        e6bVar.d0.getClass();
-                    }
-                    e6bVar.d0.a();
-                    e6bVar.d0 = null;
-                }
-                e6bVar.h0.a();
-                e6bVar.h0 = null;
-                break;
-        }
+    public u5b(f98 f98Var, d98 d98Var) {
+        this.a = d98Var;
+        this.b = new un(f98Var, 0L, 360L, q33.h);
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        textPaint.setTextSize(pm.M(14.0f));
+        textPaint.setColor(-1);
+        textPaint.setShadowLayer(pm.M(3.0f), 0.0f, pm.M(1.0f), 805306368);
+        StaticLayout staticLayout = new StaticLayout(md6.M0(2131743841, null), textPaint, pm.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.d = staticLayout;
+        this.e = staticLayout.getLineCount() > 0 ? staticLayout.getLineLeft(0) : 0.0f;
+        this.f = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
     }
 }

@@ -1,74 +1,51 @@
 // default package
 
+import android.graphics.RectF;
 import android.view.View;
-import android.view.Window;
-import android.view.WindowInsetsController;
-import org.telegram.tgnet.TLObject;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public class tbg extends cfi {
-    public final WindowInsetsController a;
-    public final Window b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class tbg implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vbg b;
 
-    public tbg(Window window, ina inaVar) {
-        this.a = window.getInsetsController();
-        this.b = window;
+    public /* synthetic */ tbg(vbg vbgVar, byte b) {
+        this.a = b;
+        this.b = vbgVar;
     }
 
-    @Override // cfi
-    public final void a() {
-        this.a.hide(519);
-    }
-
-    @Override // cfi
-    public boolean b() {
-        this.a.setSystemBarsAppearance(0, 0);
-        return (this.a.getSystemBarsAppearance() & 16) != 0;
-    }
-
-    @Override // cfi
-    public boolean c() {
-        this.a.setSystemBarsAppearance(0, 0);
-        return (this.a.getSystemBarsAppearance() & 8) != 0;
-    }
-
-    @Override // cfi
-    public final void d() {
-        i(16);
-        this.a.setSystemBarsAppearance(0, 16);
-    }
-
-    @Override // cfi
-    public final void e(boolean z) {
-        if (z) {
-            h(TLObject.FLAG_13);
-            this.a.setSystemBarsAppearance(8, 8);
-        } else {
-            i(TLObject.FLAG_13);
-            this.a.setSystemBarsAppearance(0, 8);
+    @Override // java.lang.Runnable
+    public final void run() {
+        mbg a;
+        byte b = this.a;
+        vbg vbgVar = this.b;
+        switch (b) {
+            case 0:
+                if (vbgVar.w != 0) {
+                    vbgVar.i(false);
+                    break;
+                }
+                break;
+            default:
+                int i = vbgVar.K;
+                if (i != 0) {
+                    int i2 = i - 1;
+                    vbgVar.K = i2;
+                    if (i2 == 0) {
+                        if (vbgVar.L) {
+                            a = vbgVar.r;
+                        } else {
+                            View view = vbgVar.I;
+                            RectF rectF = jag.e;
+                            WeakHashMap weakHashMap = eqf.a;
+                            a = jag.a(xpf.a(view), view, view.getRootView());
+                        }
+                        vbgVar.k(a, false);
+                        break;
+                    }
+                }
+                break;
         }
-    }
-
-    @Override // cfi
-    public void f() {
-        this.b.getDecorView().setTag(356039078, 2);
-        i(2048);
-        h(TLObject.FLAG_12);
-    }
-
-    @Override // cfi
-    public final void g() {
-        this.a.show(519);
-    }
-
-    public final void h(int i) {
-        View decorView = this.b.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
-    }
-
-    public final void i(int i) {
-        View decorView = this.b.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
     }
 }

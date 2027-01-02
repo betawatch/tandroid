@@ -1,18 +1,18 @@
 // default package
 
-import java.lang.ref.PhantomReference;
-import java.lang.ref.ReferenceQueue;
-import java.util.Set;
+import dalvik.system.PathClassLoader;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class v0h extends PhantomReference {
-    public final Set a;
-    public final yw b;
-
-    public /* synthetic */ v0h(yi2 yi2Var, ReferenceQueue referenceQueue, Set set, yw ywVar) {
-        super(yi2Var, referenceQueue);
-        this.a = set;
-        this.b = ywVar;
+public final class v0h extends PathClassLoader {
+    @Override // java.lang.ClassLoader
+    public final Class loadClass(String str, boolean z) {
+        if (!str.startsWith("java.") && !str.startsWith("android.")) {
+            try {
+                return findClass(str);
+            } catch (ClassNotFoundException unused) {
+            }
+        }
+        return super.loadClass(str, z);
     }
 }

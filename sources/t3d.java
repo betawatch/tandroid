@@ -4,41 +4,36 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class t3d extends a2d {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class t3d extends e2d {
+    public lrb filter;
     private int flags;
-    public avb peer;
-    public bnc saved_peer_id;
-    public boolean unread;
+    public int id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateDialogUnreadMark";
+        return "updateDialogFilter";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.unread = TLObject.hasFlag(readInt32, 1);
-        this.peer = avb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.saved_peer_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.flags = inputSerializedData.readInt32(z);
+        this.id = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.filter = lrb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1235684802);
-        int flag = TLObject.setFlag(this.flags, 1, this.unread);
+        outputSerializedData.writeInt32(654302845);
+        int flag = TLObject.setFlag(this.flags, 1, this.filter != null);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.saved_peer_id != null);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.saved_peer_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.filter.serializeToStream(outputSerializedData);
         }
     }
 }

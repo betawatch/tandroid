@@ -1,39 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class fw0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gw0 b;
+import android.webkit.GeolocationPermissions;
 
-    public /* synthetic */ fw0(gw0 gw0Var, byte b) {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fw0 implements dt2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lw0 b;
+    public final /* synthetic */ GeolocationPermissions.Callback c;
+    public final /* synthetic */ String d;
+
+    public /* synthetic */ fw0(lw0 lw0Var, GeolocationPermissions.Callback callback, String str, byte b) {
         this.a = b;
-        this.b = gw0Var;
+        this.b = lw0Var;
+        this.c = callback;
+        this.d = str;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // dt2
+    public final void accept(Object obj) {
         byte b = this.a;
-        gw0 gw0Var = this.b;
+        byte b2 = 1;
+        String str = this.d;
+        GeolocationPermissions.Callback callback = this.c;
+        lw0 lw0Var = this.b;
+        Boolean bool = (Boolean) obj;
         switch (b) {
             case 0:
-                sw0 sw0Var = gw0Var.e;
-                ww0 ww0Var = sw0Var.U;
-                if (ww0Var != null) {
-                    sw0Var.h = false;
-                    ww0Var.B(false, null);
-                    break;
-                }
-                break;
-            case 1:
-                ww0 ww0Var2 = gw0Var.e.U;
-                if (ww0Var2 != null) {
-                    ww0Var2.G(!r2.canGoBack(), !r2.canGoForward());
-                    break;
+                if (lw0Var.a != null) {
+                    lw0Var.a = null;
+                    if (!bool.booleanValue()) {
+                        callback.invoke(str, false, false);
+                        break;
+                    } else {
+                        fw0 fw0Var = new fw0(lw0Var, callback, str, b2);
+                        boolean z = sw0.U0;
+                        lw0Var.e.U.R(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, fw0Var);
+                        break;
+                    }
                 }
                 break;
             default:
-                j4h.u(gw0Var.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
+                callback.invoke(str, bool.booleanValue(), false);
+                if (bool.booleanValue()) {
+                    lw0Var.e.U.a0 = true;
+                    break;
+                }
                 break;
         }
     }

@@ -1,112 +1,256 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
+import j$.util.Objects;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class c82 extends g12 {
-    public final j44 M;
-    public final rb9 N;
-    public final byte O;
-    public final xs P;
-    public int Q;
+public abstract class c82 extends pl1 {
+    public q8 B0;
+    public float C0;
+    public float D0;
+    public float E0;
+    public float F0;
+    public final RectF G0;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public c82(int i, s12 s12Var, wue wueVar, Context context) {
-        super(s12Var, wueVar, context);
-        this.O = i;
-        j44 j44Var = new j44(context, wueVar);
-        this.M = j44Var;
-        j44Var.setText(rf6.M0(2131747716, null));
-        j44Var.setOnTouchListener(null);
-        j44Var.setTextSize(16);
-        addView(j44Var, g2i.c(-2.0f, -1));
-        j44Var.a(R.raw.media_forbidden, ws7.f2, ws7.f2);
-        iqb g0 = this.d.g0();
-        if (i == 1) {
-            j44Var.setText(gd2.L(7, g0));
-        } else if (i == 3) {
-            j44Var.setText(gd2.L(18, g0));
-        } else if (i == 4) {
-            j44Var.setText(gd2.L(19, g0));
+    public c82(ave aveVar, Context context, boolean z) {
+        super(aveVar, context, z);
+        this.G0 = new RectF();
+    }
+
+    @Override // pl1
+    public void C(Canvas canvas) {
+        if (this.B0 == null) {
+            return;
+        }
+        j0();
+        canvas.save();
+        canvas.translate(this.C0, this.D0);
+        this.B0.b(canvas);
+        if (getDelegate() == null || getDelegate().l()) {
+            this.B0.e(canvas);
+        }
+        canvas.restore();
+    }
+
+    @Override // pl1
+    public final void D(Canvas canvas, Paint paint, boolean z) {
+        if (this.B0 == null) {
+            return;
+        }
+        j0();
+        q8 q8Var = this.B0;
+        RectF rectF = this.G0;
+        q8Var.d(rectF);
+        rectF.offset(this.C0, this.D0);
+        Paint paint2 = this.r0;
+        int alpha = paint2.getAlpha();
+        if (this.q0 > 0.0f && z) {
+            paint2.setAlpha((int) (getAlpha() * alpha));
+        }
+        this.B0.k(canvas, rectF, paint, this.q0 > 0.0f ? paint2 : null);
+        paint2.setAlpha(alpha);
+    }
+
+    @Override // pl1
+    public final void E(Canvas canvas) {
+        if (this.B0 == null) {
+            return;
+        }
+        j0();
+        canvas.save();
+        canvas.translate(this.C0, this.D0);
+        this.B0.e(canvas);
+        canvas.restore();
+    }
+
+    @Override // pl1
+    public int V() {
+        q8 q8Var = this.B0;
+        if (q8Var == null) {
+            return -1;
+        }
+        return this.B0.j() + ((int) (this.B0.getHeight() + q8Var.f(getTextBottom())));
+    }
+
+    @Override // pl1
+    public boolean W(MotionEvent motionEvent, boolean z) {
+        q8 q8Var;
+        if (z || (q8Var = this.B0) == null) {
+            return false;
+        }
+        if (!q8Var.g((this.M / 2.0f) + this.C0, this.D0 + getPaddingTop(), motionEvent)) {
+            return false;
+        }
+        if (motionEvent.getAction() == 0) {
+            this.E0 = motionEvent.getX();
+            this.F0 = motionEvent.getY();
+            s();
+            return true;
+        }
+        if (motionEvent.getAction() != 2) {
+            m();
+            return true;
+        }
+        float scaledTouchSlop = ViewConfiguration.get(getContext()).getScaledTouchSlop();
+        if (Math.abs(motionEvent.getX() - this.E0) <= scaledTouchSlop && Math.abs(motionEvent.getY() - this.F0) <= scaledTouchSlop) {
+            return true;
+        }
+        m();
+        return true;
+    }
+
+    @Override // pl1, fq7
+    public void didReceivedNotification(int i, int i2, Object... objArr) {
+        n57 messageObject;
+        if (i == jq7.P3) {
+            invalidate();
+            return;
+        }
+        if (i == jq7.Z2 || i == jq7.L3 || i == jq7.a3) {
+            n57 messageObject2 = getMessageObject();
+            if (messageObject2 != null) {
+                a0(messageObject2, true);
+                return;
+            }
+            return;
+        }
+        if (i != jq7.A0) {
+            super.didReceivedNotification(i, i2, objArr);
         } else {
-            j44Var.setText(gd2.L(22, g0));
-        }
-        j44Var.c();
-        rb9 rb9Var = new rb9(context, wueVar);
-        this.N = rb9Var;
-        rb9Var.setSectionsType(2);
-        rb9Var.setVerticalScrollBarEnabled(false);
-        rb9Var.setLayoutManager(new l86());
-        rb9Var.setClipToPadding(false);
-        xs xsVar = new xs(this, (byte) 5);
-        this.P = xsVar;
-        rb9Var.setAdapter(xsVar);
-        rb9Var.setPadding(0, 0, 0, pm.M(48.0f));
-        rb9Var.setOnScrollListener(new x(this, (byte) 25));
-        addView(rb9Var, g2i.c(-1.0f, -1));
-        a(rb9Var);
-    }
-
-    @Override // g12
-    public final void L(int i, int i2) {
-        s12 s12Var = this.d;
-        int max = Math.max(0, i2 - s12Var.N0());
-        if (this.Q != max) {
-            this.Q = max;
-            this.P.f();
-        }
-        int M = (s12Var.l() ? (int) (i2 / 3.5f) : (i2 / 5) << 1) - pm.M(52.0f);
-        int i3 = M >= 0 ? M : 0;
-        rb9 rb9Var = this.N;
-        if (rb9Var.getPaddingTop() != i3) {
-            rb9Var.setPadding(pm.M(6.0f), i3, pm.M(6.0f), pm.M(48.0f));
+            if (!Objects.equals(objArr[0], yhf.h(getCurrentAccount()).f0) || (messageObject = getMessageObject()) == null) {
+                return;
+            }
+            a0(messageObject, true);
         }
     }
 
-    @Override // g12
-    public int getCurrentItemTop() {
-        rb9 rb9Var = this.N;
-        if (rb9Var.getChildCount() <= 0) {
-            return ConnectionsManager.DEFAULT_DATACENTER_ID;
+    @Override // pl1
+    public ImageReceiver getAvatarImage() {
+        return null;
+    }
+
+    @Override // pl1, ah0
+    public int getBoundsLeft() {
+        n57 n57Var;
+        if (this.B0 == null) {
+            return super.getBoundsLeft();
         }
-        int i = 0;
-        View childAt = rb9Var.getChildAt(0);
-        bb9 bb9Var = (bb9) rb9Var.J(childAt);
-        int top = childAt.getTop() - pm.M(8.0f);
-        if (top > 0 && bb9Var != null && bb9Var.b() == 0) {
-            i = top;
+        j0();
+        q8 q8Var = this.B0;
+        RectF rectF = this.G0;
+        q8Var.d(rectF);
+        int i = (int) (this.C0 + rectF.left);
+        int i2 = this.M / 2;
+        if (this.x.b != null && ((n57Var = this.g0) == null || !n57Var.k2)) {
+            i = Math.min(getPillLeft(), i);
         }
-        if (top < 0 || bb9Var == null || bb9Var.b() != 0) {
-            top = i;
+        return i2 + i;
+    }
+
+    @Override // pl1, ah0
+    public int getBoundsRight() {
+        n57 n57Var;
+        if (this.B0 == null) {
+            return super.getBoundsRight();
         }
-        int measuredHeight = (getMeasuredHeight() - top) - pm.M(50.0f);
-        this.M.setTranslationY(((measuredHeight - r4.getMeasuredHeight()) / 2) + top);
-        return pm.M(12.0f) + top;
+        j0();
+        this.B0.d(this.G0);
+        int ceil = (int) Math.ceil(this.C0 + r1.right);
+        int i = this.M / 2;
+        if (this.x.b != null && ((n57Var = this.g0) == null || !n57Var.k2)) {
+            ceil = Math.max(getPillRight(), ceil);
+        }
+        return i + ceil;
     }
 
-    @Override // g12
-    public int getFirstOffset() {
-        return pm.M(4.0f) + getListTopPadding();
+    @Override // pl1, am5
+    public float getCheckBoxTranslation() {
+        return 0.0f;
     }
 
-    @Override // g12
-    public int getListTopPadding() {
-        return this.N.getPaddingTop();
+    @Override // pl1
+    public f57 getCurrentPosition() {
+        return null;
     }
 
-    @Override // g12
-    public final void j(ArrayList arrayList) {
-        arrayList.add(this.M);
+    @Override // pl1
+    public int getLayoutHeight() {
+        return getMeasuredHeight();
     }
 
-    @Override // android.view.View
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        this.d.d.invalidate();
+    @Override // pl1, am5
+    public float getSlidingOffsetX() {
+        return 0.0f;
+    }
+
+    public abstract q8 i0(n57 n57Var, boolean z);
+
+    public void j0() {
+        if (this.B0 != null) {
+            this.C0 = (getWidth() - this.B0.getWidth()) / 2.0f;
+            this.D0 = this.B0.f(getTextBottom());
+        }
+    }
+
+    @Override // pl1, android.view.ViewGroup, android.view.View
+    public void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        int currentAccount = getCurrentAccount();
+        jq7.f(currentAccount).b(this, jq7.Z2);
+        jq7.f(currentAccount).b(this, jq7.a3);
+        jq7.f(currentAccount).b(this, jq7.L3);
+        jq7.f(currentAccount).b(this, jq7.A0);
+        jq7.e().b(this, jq7.P3);
+        q8 q8Var = this.B0;
+        if (q8Var != null) {
+            q8Var.h();
+        }
+    }
+
+    @Override // pl1, android.view.ViewGroup, android.view.View
+    public void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int currentAccount = getCurrentAccount();
+        jq7.f(currentAccount).n(this, jq7.Z2);
+        jq7.f(currentAccount).n(this, jq7.a3);
+        jq7.f(currentAccount).n(this, jq7.L3);
+        jq7.f(currentAccount).n(this, jq7.A0);
+        jq7.e().n(this, jq7.P3);
+        q8 q8Var = this.B0;
+        if (q8Var != null) {
+            q8Var.c();
+        }
+    }
+
+    public final void setCard(q8 q8Var) {
+        q8 q8Var2 = this.B0;
+        if (q8Var2 != q8Var) {
+            if (q8Var2 != null && this.s0) {
+                q8Var2.c();
+            }
+            this.B0 = q8Var;
+            if (q8Var == null || !this.s0) {
+                return;
+            }
+            q8Var.h();
+        }
+    }
+
+    @Override // pl1
+    public void t(n57 n57Var, boolean z, boolean z2) {
+        setCard(z ? i0(n57Var, z2) : null);
+    }
+
+    @Override // pl1
+    public final boolean w() {
+        q8 q8Var = this.B0;
+        return q8Var != null && q8Var.i();
     }
 }

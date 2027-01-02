@@ -1,37 +1,30 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class elc extends wjc {
-    public lyb geo;
-    public int h;
-    public int w;
-    public int zoom;
+public final class elc extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public ArrayList<dlc> cells = new ArrayList<>();
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "pageBlockMap";
+        return "pageTableRow";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.geo = lyb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.zoom = inputSerializedData.readInt32(z);
-        this.w = inputSerializedData.readInt32(z);
-        this.h = inputSerializedData.readInt32(z);
-        this.caption = ylc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.cells = Vector.deserialize(inputSerializedData, new tbc((byte) 11), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1538310410);
-        this.geo.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.zoom);
-        outputSerializedData.writeInt32(this.w);
-        outputSerializedData.writeInt32(this.h);
-        this.caption.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-524237339);
+        Vector.serialize(outputSerializedData, this.cells);
     }
 }

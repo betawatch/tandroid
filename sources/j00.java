@@ -1,101 +1,302 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.text.InputFilter;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class j00 extends b3b {
-    public final /* synthetic */ p00 q0;
+public final class j00 implements u21 {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j00(p00 p00Var, Context context, wue wueVar) {
-        super(context, wueVar);
-        this.q0 = p00Var;
+    public /* synthetic */ j00(byte b) {
+        this.a = b;
     }
 
-    @Override // b3b
-    public final boolean d(float f) {
-        byte b = 0;
-        if (getProgress() <= 0.99d && f <= getMeasuredWidth() * 0.9f) {
-            return false;
-        }
-        p00 p00Var = this.q0;
-        Context context = p00Var.getContext();
-        Activity X = pm.X(context);
-        e R = LaunchActivity.R();
-        if (X != null) {
-            X.getCurrentFocus();
-        }
-        View[] viewArr = new View[1];
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, p00Var.K0, context);
-        String M0 = rf6.M0(2131750223, null);
-        bf bfVar = alertDialog$Builder.a;
-        bfVar.V = M0;
-        bfVar.X = rf6.a0(null, null, 2131750222, Integer.valueOf(p00Var.f2.d.gifts_per_round));
-        l00 l00Var = new l00(context, p00Var.K0, c50.e(context, R.drawable.star_small_inner));
-        l00Var.setTextSize(1, 18.0f);
-        bwe.X(l00Var, ave.d5, p00Var.K0);
-        bwe.l(l00Var, 34, ave.Gi, p00Var.K0);
-        l00Var.setHintText(rf6.M0(2131750221, null));
-        l00Var.setFocusable(true);
-        byte b2 = 2;
-        l00Var.setInputType(2);
-        l00Var.setFilters(new InputFilter[]{new InputFilter.LengthFilter(9)});
-        bwe.F(l00Var, ave.e6, ave.f6, ave.j7, p00Var.K0);
-        l00Var.setImeOptions(268435462);
-        l00Var.setBackgroundDrawable(null);
-        l00Var.o1 = pm.M(24.0f);
-        l00Var.setPadding(pm.M(24.0f), pm.M(6.0f), 0, pm.M(6.0f));
-        l00Var.addTextChangedListener(new m00(p00Var, viewArr, b));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.addView(l00Var, g2i.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
-        alertDialog$Builder.b();
-        alertDialog$Builder.n(linearLayout);
-        bfVar.a = pm.M(300.0f);
-        alertDialog$Builder.j(rf6.M0(2131750225, null), new n(p00Var, l00Var, (byte) 15));
-        alertDialog$Builder.g(rf6.M0(2131752532, null), new fz((byte) 1));
-        bf[] bfVarArr = {bfVar};
-        if (R != null) {
-            pm.Z2(X, R.getClassGuid());
-        }
-        bfVarArr[0].setOnDismissListener(new vg(l00Var, R, X, b2));
-        bfVarArr[0].setOnShowListener(new fi(l00Var, (byte) 1));
-        bfVarArr[0].show();
-        View d = bfVarArr[0].d(-1);
-        viewArr[0] = d;
-        d.setAlpha(0.6f);
-        bfVarArr[0].n0 = false;
-        l00Var.setSelection(l00Var.getText().length());
+    @Override // u21
+    public final boolean a() {
+        byte b = this.a;
         return true;
     }
 
-    @Override // b3b, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() > getMeasuredHeight() - pm.M(48.0f)) {
-            return false;
-        }
-        super.dispatchTouchEvent(motionEvent);
+    @Override // u21
+    public final void b(float f) {
+        byte b = this.a;
+    }
+
+    @Override // u21
+    public final void c(w31 w31Var) {
+        byte b = this.a;
+    }
+
+    @Override // u21
+    public final boolean d() {
+        byte b = this.a;
         return true;
     }
 
-    @Override // b3b
-    public final void e(int i) {
-        this.q0.W0(i);
+    @Override // u21
+    public final int e(int i) {
+        int i2;
+        int M;
+        switch (this.a) {
+            case 0:
+                return pm.M(64.0f);
+            case 1:
+            case 2:
+            case 7:
+            case 12:
+            case 14:
+            case 15:
+            case 16:
+                return 0;
+            case 3:
+                return pm.M(51.0f);
+            case 4:
+                return pm.M(126.0f);
+            case 5:
+                i2 = pm.n;
+                M = pm.M(64.0f);
+                break;
+            case 6:
+                i2 = pm.n;
+                M = pm.M(60.0f);
+                break;
+            case 8:
+                i2 = pm.n;
+                M = pm.M(16.0f);
+                break;
+            case 9:
+                return pm.M(62.0f);
+            case 10:
+                return pm.M(74.0f);
+            case 11:
+                return pm.M(68.0f);
+            case 13:
+                return pm.M(64.0f);
+            default:
+                return pm.M(80.0f);
+        }
+        return M + i2;
     }
 
-    @Override // b3b
-    public final void setValue(int i) {
-        super.setValue(i);
-        this.q0.W0(i);
+    @Override // u21
+    public final boolean f(int i) {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+            case 10:
+            case 11:
+            case 12:
+            case 13:
+            case 14:
+            default:
+                return false;
+            case 9:
+            case 15:
+            case 16:
+                return true;
+        }
+    }
+
+    @Override // u21
+    public final void g(w31 w31Var) {
+        byte b = this.a;
+    }
+
+    @Override // u21
+    public final int h(int i) {
+        switch (this.a) {
+            case 0:
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+            case 8:
+            case 9:
+            case 10:
+            case 11:
+            case 13:
+            case 15:
+            default:
+                return 0;
+            case 1:
+                return pm.m;
+            case 2:
+                return pm.m;
+            case 7:
+                return pm.m;
+            case 12:
+                return pm.m;
+            case 14:
+                return pm.m;
+            case 16:
+                return pm.M(56.0f);
+        }
+    }
+
+    private final void A(w31 w31Var) {
+    }
+
+    private final void B(w31 w31Var) {
+    }
+
+    private final void C(w31 w31Var) {
+    }
+
+    private final void D(w31 w31Var) {
+    }
+
+    private final void E(w31 w31Var) {
+    }
+
+    private final void F(w31 w31Var) {
+    }
+
+    private final void G(w31 w31Var) {
+    }
+
+    private final void H(w31 w31Var) {
+    }
+
+    private final void I(w31 w31Var) {
+    }
+
+    private final void J(w31 w31Var) {
+    }
+
+    private final void K(w31 w31Var) {
+    }
+
+    private final void L(w31 w31Var) {
+    }
+
+    private final void M(w31 w31Var) {
+    }
+
+    private final void N(w31 w31Var) {
+    }
+
+    private final void O(w31 w31Var) {
+    }
+
+    private final void P(w31 w31Var) {
+    }
+
+    private final void Q(w31 w31Var) {
+    }
+
+    private final void R(w31 w31Var) {
+    }
+
+    private final void S(w31 w31Var) {
+    }
+
+    private final void T(w31 w31Var) {
+    }
+
+    private final void U(w31 w31Var) {
+    }
+
+    private final void V(w31 w31Var) {
+    }
+
+    private final void W(w31 w31Var) {
+    }
+
+    private final void X(w31 w31Var) {
+    }
+
+    private final void Y(w31 w31Var) {
+    }
+
+    private final void Z(w31 w31Var) {
+    }
+
+    private final void a0(w31 w31Var) {
+    }
+
+    private final void b0(w31 w31Var) {
+    }
+
+    private final void c0(w31 w31Var) {
+    }
+
+    private final void d0(w31 w31Var) {
+    }
+
+    private final void e0(w31 w31Var) {
+    }
+
+    private final void f0(w31 w31Var) {
+    }
+
+    private final void g0(w31 w31Var) {
+    }
+
+    private final void h0(w31 w31Var) {
+    }
+
+    private final void i(float f) {
+    }
+
+    private final void i0(w31 w31Var) {
+    }
+
+    private final void j(float f) {
+    }
+
+    private final void j0(w31 w31Var) {
+    }
+
+    private final void k(float f) {
+    }
+
+    private final void l(float f) {
+    }
+
+    private final void m(float f) {
+    }
+
+    private final void n(float f) {
+    }
+
+    private final void o(float f) {
+    }
+
+    private final void p(float f) {
+    }
+
+    private final void q(float f) {
+    }
+
+    private final void r(float f) {
+    }
+
+    private final void s(float f) {
+    }
+
+    private final void t(float f) {
+    }
+
+    private final void u(float f) {
+    }
+
+    private final void v(float f) {
+    }
+
+    private final void w(float f) {
+    }
+
+    private final void x(float f) {
+    }
+
+    private final void y(float f) {
+    }
+
+    private final void z(float f) {
     }
 }

@@ -1,63 +1,34 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class mn8 implements Runnable {
-    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ byte a;
     public final /* synthetic */ sn8 b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ toc d;
-    public final /* synthetic */ e e;
-    public final /* synthetic */ ArrayList f;
 
-    public /* synthetic */ mn8(sn8 sn8Var, boolean z, toc tocVar, e eVar, ArrayList arrayList) {
+    public /* synthetic */ mn8(sn8 sn8Var, byte b) {
+        this.a = b;
         this.b = sn8Var;
-        this.c = z;
-        this.d = tocVar;
-        this.e = eVar;
-        this.f = arrayList;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ArrayList arrayList = this.f;
-        e eVar = this.e;
-        toc tocVar = this.d;
-        boolean z = this.c;
         sn8 sn8Var = this.b;
         switch (b) {
             case 0:
-                if (z) {
-                    arrayList.remove(tocVar);
-                    eVar.getSendMessagesHelper().v0(sn8Var.L, arrayList, null);
-                } else {
-                    eVar.getSendMessagesHelper().v0(sn8Var.L, null, null);
+                i4h.u(sn8Var.getContext(), "https://" + rd7.w1(sn8Var.S1).S2 + "/nft/" + sn8Var.x2.slug);
+                break;
+            case 1:
+                try {
+                    sn8Var.c.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
                 }
-                sn8Var.b(true);
+                sn8Var.i2.c(sn8Var.E2);
                 break;
             default:
-                if (z) {
-                    arrayList.add(tocVar);
-                    eVar.getSendMessagesHelper().v0(sn8Var.L, arrayList, null);
-                } else {
-                    ArrayList arrayList2 = new ArrayList(1);
-                    arrayList2.add(tocVar);
-                    eVar.getSendMessagesHelper().v0(sn8Var.L, arrayList2, null);
-                }
-                sn8Var.b(true);
+                sn8Var.I2[0].setVisibility(8);
                 break;
         }
-    }
-
-    public /* synthetic */ mn8(sn8 sn8Var, boolean z, e eVar, ArrayList arrayList, toc tocVar) {
-        this.b = sn8Var;
-        this.c = z;
-        this.e = eVar;
-        this.f = arrayList;
-        this.d = tocVar;
     }
 }

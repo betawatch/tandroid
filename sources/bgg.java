@@ -1,20 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class bgg {
-    public final lb6 a;
-    public final sa4[] b;
-    public final boolean c;
-    public final short d;
-    public final /* synthetic */ td9 e;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public bgg(td9 td9Var, lb6 lb6Var, sa4[] sa4VarArr, boolean z, int i) {
-        this.e = td9Var;
-        this.a = lb6Var;
-        this.b = sa4VarArr;
-        this.c = z;
-        this.d = i;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class bgg extends v99 {
+    public final Context a;
+    public final /* synthetic */ e35 b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bgg(e35 e35Var, Context context) {
+        super(Looper.myLooper() == null ? Looper.getMainLooper() : Looper.myLooper(), (byte) 1);
+        this.b = e35Var;
+        this.a = context.getApplicationContext();
+    }
+
+    @Override // android.os.Handler
+    public final void handleMessage(Message message) {
+        int i = message.what;
+        if (i != 1) {
+            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 39);
+            sb.append("Don't know how to handle this message: ");
+            sb.append(i);
+            Log.w("GoogleApiAvailability", sb.toString());
+            return;
+        }
+        int i2 = f35.a;
+        e35 e35Var = this.b;
+        Context context = this.a;
+        int c = e35Var.c(context, i2);
+        int i3 = y35.e;
+        if (c == 1 || c == 2 || c == 3 || c == 9) {
+            Intent a = e35Var.a(c, context, "n");
+            e35Var.g(context, c, a == null ? null : PendingIntent.getActivity(context, 0, a, 201326592));
+        }
     }
 }

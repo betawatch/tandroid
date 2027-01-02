@@ -1,34 +1,30 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class z3c extends TLObject {
-    public String id;
-    public String raw_id;
-    public a4c response;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "inputPasskeyCredentialPublicKey";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class z3c extends x3c {
+    @Override // x3c, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = inputSerializedData.readString(z);
-        this.raw_id = inputSerializedData.readString(z);
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.response = (a4c) TLObject.TLdeserialize("InputPasskeyResponse", readInt32 != -1021329078 ? readInt32 != 1046713180 ? null : new c4c() : new b4c(), inputSerializedData, readInt32, z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1009235855);
-        outputSerializedData.writeString(this.id);
-        outputSerializedData.writeString(this.raw_id);
-        this.response.serializeToStream(outputSerializedData);
+        this.flags = inputSerializedData.readInt32(z) & (-481);
+        this.reply_to_msg_id = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.top_msg_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.reply_to_peer_id = r2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.quote_text = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.quote_entities = Vector.deserialize(inputSerializedData, new m07((byte) 28), z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.quote_offset = inputSerializedData.readInt32(z);
+        }
     }
 }

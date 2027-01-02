@@ -1,147 +1,200 @@
 // default package
 
+import android.animation.Animator;
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.view.MotionEvent;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public class tb9 extends urf {
-    public final ona c0;
-    public boolean d0;
-    public View e0;
-    public View f0;
+public final class tb9 extends Drawable implements Animator.AnimatorListener {
+    public final Context a;
+    public ColorFilter b;
+    public Drawable d;
+    public Drawable e;
+    public ValueAnimator f;
+    public boolean r;
+    public int c = 0;
+    public float h = 1.0f;
+    public final ArrayList n = new ArrayList();
 
-    public tb9(Context context, wue wueVar, ona onaVar) {
-        super(context, wueVar);
-        this.c0 = onaVar;
-        setClipChildren(false);
-        setClipToPadding(false);
+    public tb9(Context context) {
+        this.a = context;
     }
 
-    @Override // urf
-    public final void D(View view, float f) {
-        if (view.getTranslationX() == f) {
+    public final void a(int i, boolean z) {
+        if (this.c == i) {
             return;
         }
-        super.D(view, f);
-        invalidate();
+        b(this.a.getDrawable(i).mutate(), z);
+        this.c = i;
     }
 
-    public final void K(View view) {
-        this.e0 = null;
-        this.f0 = null;
-        ona onaVar = this.c0;
-        onaVar.f("PAGE_BOUND", view, 0, 0, true);
-        if (onaVar.S == null) {
+    public final void b(Drawable drawable, boolean z) {
+        if (drawable == null) {
+            this.d = null;
+            this.e = null;
+            invalidateSelf();
             return;
         }
-        if (onaVar.h0) {
-            onaVar.i("page_bound");
+        if (getBounds() == null || getBounds().isEmpty()) {
+            z = false;
         }
-        RecyclerView i = onaVar.S.i(view);
-        onaVar.b(i);
-        onaVar.S.t(i);
-        onaVar.s();
-    }
-
-    public final void L(MotionEvent motionEvent) {
-        if (motionEvent == null || motionEvent.getActionMasked() != 0) {
+        Drawable drawable2 = this.d;
+        if (drawable == drawable2) {
+            drawable2.setColorFilter(this.b);
             return;
         }
-        float x = motionEvent.getX();
-        float y = motionEvent.getY();
-        ona onaVar = this.c0;
-        boolean o = onaVar.o(x, y);
-        this.d0 = o;
-        onaVar.g(o ? "PAGER_DOWN_COMMON" : "PAGER_DOWN_PAGE");
-    }
-
-    @Override // urf
-    public final boolean c(MotionEvent motionEvent) {
-        return !this.d0 && this.c0.c();
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        int save = canvas.save();
-        float x = view.getX();
-        ona onaVar = this.c0;
-        canvas.clipRect(x, -onaVar.getTopBleed(), view.getX() + view.getWidth(), onaVar.getBottomBleed() + getHeight());
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restoreToCount(save);
-        return drawChild;
-    }
-
-    @Override // urf
-    public float getAvailableTranslationX() {
-        return Math.max(1, getMeasuredWidth());
-    }
-
-    @Override // urf, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        L(motionEvent);
-        return !this.d0 && super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // urf, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        ona onaVar = this.c0;
-        if (motionEvent == null) {
-            onaVar.g("PAGER_CANCEL_NULL");
-            this.d0 = false;
-            return z(null);
+        this.c = 0;
+        this.e = drawable2;
+        this.d = drawable;
+        drawable.setColorFilter(this.b);
+        c(this.d, getBounds());
+        c(this.e, getBounds());
+        ValueAnimator valueAnimator = this.f;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.f.cancel();
         }
-        L(motionEvent);
-        if (motionEvent.getActionMasked() == 1 || motionEvent.getActionMasked() == 3) {
-            onaVar.g(motionEvent.getActionMasked() == 1 ? "PAGER_UP" : "PAGER_CANCEL");
+        if (!z) {
+            this.h = 1.0f;
+            this.e = null;
+            return;
         }
-        return !this.d0 && z(motionEvent);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.f = ofFloat;
+        ofFloat.addUpdateListener(new ds8(this, (byte) 15));
+        this.f.addListener(this);
+        this.f.setDuration(150L);
+        this.f.start();
     }
 
-    @Override // urf
-    public final void s() {
-        ona onaVar = this.c0;
-        onaVar.g("PAGER_SCROLL_END");
-        onaVar.s();
+    public final void c(Drawable drawable, Rect rect) {
+        int height;
+        int intrinsicHeight;
+        int width;
+        int intrinsicWidth;
+        if (drawable == null) {
+            return;
+        }
+        if (this.r) {
+            drawable.setBounds(rect);
+            return;
+        }
+        if (drawable.getIntrinsicHeight() < 0) {
+            height = rect.top;
+            intrinsicHeight = rect.bottom;
+        } else {
+            height = ((rect.height() - drawable.getIntrinsicHeight()) / 2) + rect.top;
+            intrinsicHeight = drawable.getIntrinsicHeight() + height;
+        }
+        if (drawable.getIntrinsicWidth() < 0) {
+            width = rect.left;
+            intrinsicWidth = rect.right;
+        } else {
+            width = ((rect.width() - drawable.getIntrinsicWidth()) / 2) + rect.left;
+            intrinsicWidth = drawable.getIntrinsicWidth() + width;
+        }
+        drawable.setBounds(width, height, intrinsicWidth, intrinsicHeight);
     }
 
-    @Override // urf
-    public final void t() {
-        this.e0 = null;
-        this.f0 = null;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int centerX = getBounds().centerX();
+        int centerY = getBounds().centerY();
+        if (this.h == 1.0f || this.d == null) {
+            Drawable drawable = this.d;
+            if (drawable != null) {
+                drawable.setAlpha(jq7.d4);
+                this.d.draw(canvas);
+            }
+        } else {
+            canvas.save();
+            float f = this.h;
+            canvas.scale(f, f, centerX, centerY);
+            this.d.setAlpha((int) (this.h * 255.0f));
+            this.d.draw(canvas);
+            canvas.restore();
+        }
+        float f2 = this.h;
+        if (f2 == 1.0f || this.e == null) {
+            Drawable drawable2 = this.e;
+            if (drawable2 != null) {
+                drawable2.setAlpha(jq7.d4);
+                this.e.draw(canvas);
+                return;
+            }
+            return;
+        }
+        float f3 = 1.0f - f2;
+        canvas.save();
+        canvas.scale(f3, f3, centerX, centerY);
+        this.e.setAlpha((int) (f3 * 255.0f));
+        this.e.draw(canvas);
+        canvas.restore();
     }
 
-    @Override // urf
-    public final void u(boolean z) {
-        this.c0.s();
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    @Override // urf
-    public final void y(int i) {
-        ona onaVar = this.c0;
-        onaVar.g("PAGER_TAB_END");
-        onaVar.s();
-    }
-
-    @Override // urf
-    public final boolean z(MotionEvent motionEvent) {
-        boolean z = this.L;
-        boolean z2 = super.z(motionEvent);
-        if (z && !this.L && motionEvent != null && motionEvent.getActionMasked() == 2) {
-            View[] viewPages = getViewPages();
-            View view = viewPages[0];
-            View view2 = viewPages[1];
-            if (view != null && view2 != null && view.getTranslationX() == 0.0f && view.getMeasuredWidth() > 0 && Math.abs(view2.getTranslationX()) >= view.getMeasuredWidth()) {
-                this.e0 = view;
-                this.f0 = view2;
-                ona onaVar = this.c0;
-                onaVar.g("PAGER_DRAG_ABORTED");
-                onaVar.s();
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        ArrayList arrayList = this.n;
+        if (arrayList != null) {
+            for (int i = 0; i < arrayList.size(); i++) {
+                ((View) arrayList.get(i)).invalidate();
             }
         }
-        return z2;
+    }
+
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        this.e = null;
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        c(this.d, rect);
+        c(this.e, rect);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b = colorFilter;
+        Drawable drawable = this.d;
+        if (drawable != null) {
+            drawable.setColorFilter(colorFilter);
+        }
+        Drawable drawable2 = this.e;
+        if (drawable2 != null) {
+            drawable2.setColorFilter(colorFilter);
+        }
+        invalidateSelf();
+    }
+
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+    }
+
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationRepeat(Animator animator) {
+    }
+
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 }

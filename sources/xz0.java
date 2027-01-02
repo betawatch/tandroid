@@ -1,47 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class xz0 {
-    public final int a;
-    public int b;
-    public int c;
-    public long d;
-    public final boolean e;
-    public final h48 f;
-    public final h48 g;
-    public int h;
-    public int i;
+public final class xz0 implements uz0 {
+    public final r18 a;
+    public final int b;
+    public final int c;
+    public int d;
+    public short e;
 
-    public xz0(h48 h48Var, h48 h48Var2, boolean z) {
-        this.g = h48Var;
-        this.f = h48Var2;
-        this.e = z;
-        h48Var2.N(12);
-        this.a = h48Var2.E();
-        h48Var.N(12);
-        this.i = h48Var.E();
-        lwh.a("first_chunk must be 1", h48Var.m() == 1);
-        this.b = -1;
+    public xz0(ri7 ri7Var) {
+        r18 r18Var = ri7Var.e;
+        this.a = r18Var;
+        r18Var.N(12);
+        this.c = r18Var.E() & jq7.d4;
+        this.b = r18Var.E();
     }
 
-    public final boolean a() {
-        int i = this.b + 1;
-        this.b = i;
-        if (i == this.a) {
-            return false;
+    @Override // uz0
+    public final int a() {
+        return -1;
+    }
+
+    @Override // uz0
+    public final int b() {
+        return this.b;
+    }
+
+    /* JADX WARN: Type inference failed for: r0v4, types: [int, short] */
+    @Override // uz0
+    public final int c() {
+        r18 r18Var = this.a;
+        int i = this.c;
+        if (i == 8) {
+            return r18Var.A();
         }
-        boolean z = this.e;
-        h48 h48Var = this.f;
-        this.d = z ? h48Var.G() : h48Var.C();
-        if (this.b == this.h) {
-            h48 h48Var2 = this.g;
-            this.c = h48Var2.E();
-            h48Var2.O(4);
-            int i2 = this.i - 1;
-            this.i = i2;
-            this.h = i2 > 0 ? h48Var2.E() - 1 : -1;
+        if (i == 16) {
+            return r18Var.H();
         }
-        return true;
+        int i2 = this.d;
+        this.d = i2 + 1;
+        if (i2 % 2 != 0) {
+            return this.e & 15;
+        }
+        ?? A = r18Var.A();
+        this.e = A;
+        return (A & 240) >> 4;
     }
 }

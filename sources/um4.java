@@ -1,139 +1,99 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.ColorFilter;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
 import android.graphics.PorterDuff;
-import android.widget.ImageView;
-import org.telegram.ui.Components.Crop.CropAreaView;
-import org.telegram.ui.PhotoViewer;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.animation.PathInterpolator;
+import android.widget.ListView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class um4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ Runnable c;
-    public final /* synthetic */ Object d;
+public final class um4 extends ListView {
+    public final wm4 a;
+    public final LinearGradient b;
+    public final Paint c;
+    public final Paint d;
+    public final Matrix e;
 
-    public /* synthetic */ um4(Object obj, float f, Runnable runnable, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = f;
-        this.c = runnable;
+    public um4(wm4 wm4Var) {
+        super(wm4Var.a);
+        float M = pm.M(16.0f);
+        int[] iArr = new int[8];
+        PathInterpolator pathInterpolator = j45.i;
+        j45.a(pathInterpolator, -16777216, iArr);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        LinearGradient linearGradient = new LinearGradient(0.0f, M, 0.0f, 0.0f, iArr, (float[]) null, tileMode);
+        float M2 = pm.M(16.0f);
+        int[] iArr2 = new int[8];
+        j45.a(pathInterpolator, -16777216, iArr2);
+        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, M2, iArr2, (float[]) null, tileMode);
+        this.b = linearGradient2;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.e = new Matrix();
+        paint.setShader(linearGradient);
+        PorterDuff.Mode mode = PorterDuff.Mode.DST_IN;
+        paint.setXfermode(new PorterDuffXfermode(mode));
+        paint2.setShader(linearGradient2);
+        paint2.setXfermode(new PorterDuffXfermode(mode));
+        this.a = wm4Var;
+        setVerticalScrollBarEnabled(false);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        c18 c18Var;
-        mya myaVar;
-        byte b = this.a;
-        Runnable runnable = this.c;
-        float f = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                xm4 xm4Var = (xm4) obj;
-                xm4Var.h = f;
-                xm4Var.i();
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 1:
-                ed5 ed5Var = (ed5) obj;
-                ed5Var.h = f;
-                ed5Var.a.invalidate();
-                dd5 dd5Var = (dd5) runnable;
-                if (dd5Var != null) {
-                    dd5Var.run();
-                    break;
-                }
-                break;
-            case 2:
-                e18 e18Var = (e18) obj;
-                e18Var.n = f;
-                e18Var.invalidate();
-                if (animator == e18Var.r && (c18Var = (c18) runnable) != null) {
-                    c18Var.run();
-                    break;
-                }
-                break;
-            case 3:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                photoViewer.r6 = null;
-                photoViewer.h6 = 0.0f;
-                photoViewer.d6 = 0.0f;
-                photoViewer.i6 = 0.0f;
-                float A1 = photoViewer.A1(false);
-                photoViewer.g6 = A1;
-                photoViewer.c6 = A1;
-                photoViewer.i0.invalidate();
-                CropAreaView cropAreaView = photoViewer.G1.b.a;
-                float A12 = photoViewer.A1(false);
-                cropAreaView.r0 = 0.0f;
-                cropAreaView.s0 = A12;
-                cropAreaView.t0 = 0.0f;
-                cropAreaView.u0 = 0.0f;
-                cropAreaView.invalidate();
-                photoViewer.G1.c.setRotated(false);
-                if (Math.abs(f) > 0.0f) {
-                    pd8 pd8Var = photoViewer.G1;
-                    c43 c43Var = pd8Var.c;
-                    if (c43Var != null) {
-                        c43Var.b(0.0f);
-                        c43Var.setRotated(false);
-                    }
-                    boolean m = pd8Var.b.m(f);
-                    ImageView imageView = photoViewer.f1;
-                    if (m) {
-                        bwe.s(imageView, ave.ig, photoViewer.z2, PorterDuff.Mode.MULTIPLY);
-                    } else {
-                        imageView.setColorFilter((ColorFilter) null);
-                    }
-                }
-                wr6 wr6Var = (wr6) photoViewer.Z4.d;
-                if (wr6Var != null) {
-                    wr6Var.b = 0.0f;
-                    wr6Var.a = 0.0f;
-                    wr6Var.f = 1.0f;
-                    wr6Var.e = 1.0f;
-                }
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 4:
-                nya nyaVar = (nya) obj;
-                nyaVar.H = f;
-                nyaVar.invalidate();
-                if (animator == nyaVar.I && (myaVar = (mya) runnable) != null) {
-                    myaVar.run();
-                    break;
-                }
-                break;
-            default:
-                neb nebVar = (neb) obj;
-                nebVar.P = null;
-                nebVar.M = f;
-                nebVar.i();
-                nebVar.r.invalidate();
-                nebVar.n.invalidate();
-                runnable.run();
-                nebVar.T.e();
-                ws7.e().k(ws7.m1, 512);
-                ws7.e().o();
-                nebVar.m();
-                Runnable runnable2 = nebVar.U;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    nebVar.U = null;
-                }
-                nebVar.r.invalidate();
-                nebVar.l0.invalidate();
-                break;
+    @Override // android.view.View
+    public final boolean awakenScrollBars() {
+        return super.awakenScrollBars();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.a.d()) {
+            return true;
         }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // android.widget.ListView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        float y = view.getY();
+        float height = y + view.getHeight();
+        boolean z = y < ((float) pm.M(16.0f));
+        boolean z2 = height > ((float) (getHeight() - pm.M(16.0f)));
+        if (!z && !z2) {
+            return super.drawChild(canvas, view, j);
+        }
+        canvas.saveLayer(0.0f, y, getWidth(), height, null);
+        boolean drawChild = super.drawChild(canvas, view, j);
+        if (z) {
+            canvas.drawRect(0.0f, 0.0f, getWidth(), pm.M(16.0f), this.c);
+        }
+        if (z2) {
+            canvas.drawRect(0.0f, getHeight() - pm.M(16.0f), getWidth(), getHeight(), this.d);
+        }
+        canvas.restore();
+        return drawChild;
+    }
+
+    @Override // android.widget.ListView, android.widget.AbsListView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        wm4 wm4Var = this.a;
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(wm4Var.I.getHeight() - wm4Var.H.getHeight(), TLObject.FLAG_30));
+    }
+
+    @Override // android.widget.ListView, android.widget.AbsListView, android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        Matrix matrix = this.e;
+        matrix.reset();
+        matrix.postTranslate(0.0f, i2 - pm.M(16.0f));
+        this.b.setLocalMatrix(matrix);
     }
 }

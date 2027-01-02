@@ -1,90 +1,80 @@
 // default package
 
-import android.graphics.Rect;
-import android.util.Log;
-import android.view.WindowInsets;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Field;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class cbg extends gbg {
-    public static Field e = null;
-    public static boolean f = false;
-    public static Constructor g = null;
-    public static boolean h = false;
-    public WindowInsets c;
-    public ut5 d;
+public abstract class cbg {
+    public final mbg a;
+    public wr5[] b;
 
     public cbg() {
-        this.c = k();
+        this(new mbg());
     }
 
-    private static WindowInsets k() {
-        if (!f) {
-            try {
-                e = WindowInsets.class.getDeclaredField("CONSUMED");
-            } catch (ReflectiveOperationException e2) {
-                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets.CONSUMED field", e2);
+    public final void a() {
+        wr5[] wr5VarArr = this.b;
+        if (wr5VarArr != null) {
+            wr5 wr5Var = wr5VarArr[0];
+            wr5 wr5Var2 = wr5VarArr[1];
+            mbg mbgVar = this.a;
+            if (wr5Var2 == null) {
+                wr5Var2 = mbgVar.a.f(2);
             }
-            f = true;
-        }
-        Field field = e;
-        if (field != null) {
-            try {
-                WindowInsets windowInsets = (WindowInsets) field.get(null);
-                if (windowInsets != null) {
-                    return new WindowInsets(windowInsets);
-                }
-            } catch (ReflectiveOperationException e3) {
-                Log.i("WindowInsetsCompat", "Could not get value from WindowInsets.CONSUMED field", e3);
+            if (wr5Var == null) {
+                wr5Var = mbgVar.a.f(1);
             }
-        }
-        if (!h) {
-            try {
-                g = WindowInsets.class.getConstructor(Rect.class);
-            } catch (ReflectiveOperationException e4) {
-                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets(Rect) constructor", e4);
+            h(wr5.a(wr5Var, wr5Var2));
+            wr5 wr5Var3 = this.b[tfi.a(16)];
+            if (wr5Var3 != null) {
+                g(wr5Var3);
             }
-            h = true;
-        }
-        Constructor constructor = g;
-        if (constructor != null) {
-            try {
-                return (WindowInsets) constructor.newInstance(new Rect());
-            } catch (ReflectiveOperationException e5) {
-                Log.i("WindowInsetsCompat", "Could not invoke WindowInsets(Rect) constructor", e5);
+            wr5 wr5Var4 = this.b[tfi.a(32)];
+            if (wr5Var4 != null) {
+                e(wr5Var4);
+            }
+            wr5 wr5Var5 = this.b[tfi.a(64)];
+            if (wr5Var5 != null) {
+                i(wr5Var5);
             }
         }
-        return null;
     }
 
-    @Override // gbg
-    public qbg b() {
-        a();
-        qbg h2 = qbg.h(null, this.c);
-        ut5[] ut5VarArr = this.b;
-        nbg nbgVar = h2.a;
-        nbgVar.q(ut5VarArr);
-        nbgVar.s(this.d);
-        return h2;
-    }
+    public abstract mbg b();
 
-    @Override // gbg
-    public void f(ut5 ut5Var) {
-        this.d = ut5Var;
-    }
-
-    @Override // gbg
-    public void h(ut5 ut5Var) {
-        WindowInsets windowInsets = this.c;
-        if (windowInsets != null) {
-            this.c = windowInsets.replaceSystemWindowInsets(ut5Var.a, ut5Var.b, ut5Var.c, ut5Var.d);
+    public void c(int i, wr5 wr5Var) {
+        if (this.b == null) {
+            this.b = new wr5[10];
+        }
+        for (int i2 = 1; i2 <= 512; i2 <<= 1) {
+            if ((i & i2) != 0) {
+                this.b[tfi.a(i2)] = wr5Var;
+            }
         }
     }
 
-    public cbg(qbg qbgVar) {
-        super(qbgVar);
-        this.c = qbgVar.g();
+    public void d(int i, wr5 wr5Var) {
+        if (i != 8) {
+            return;
+        }
+        ld6.l("Ignoring visibility inset not available for IME");
+    }
+
+    public abstract void f(wr5 wr5Var);
+
+    public abstract void h(wr5 wr5Var);
+
+    public cbg(mbg mbgVar) {
+        this.a = mbgVar;
+    }
+
+    public void e(wr5 wr5Var) {
+    }
+
+    public void g(wr5 wr5Var) {
+    }
+
+    public void i(wr5 wr5Var) {
+    }
+
+    public void j(int i, boolean z) {
     }
 }

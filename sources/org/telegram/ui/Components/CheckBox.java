@@ -13,7 +13,7 @@ import android.text.TextPaint;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public class CheckBox extends View {
     public static Paint L;
@@ -92,7 +92,7 @@ public class CheckBox extends View {
         this.w = z;
         ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, "progress", z ? 1.0f : 0.0f);
         this.s = ofFloat;
-        ofFloat.addListener(new qf2((Object) this, (byte) 1));
+        ofFloat.addListener(new ve2((Object) this, (byte) 1));
         this.s.setDuration(300L);
         this.s.start();
     }

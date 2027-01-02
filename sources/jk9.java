@@ -1,63 +1,104 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class jk9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zk9 b;
+import android.graphics.Point;
+import android.graphics.Rect;
+import java.io.File;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ jk9(zk9 zk9Var, byte b) {
-        this.a = b;
-        this.b = zk9Var;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class jk9 extends ik9 {
+    public final bkc w0;
+    public final TLRPC.Photo x0;
+    public final qnc y0;
+    public final znc z0;
+
+    public jk9(al9 al9Var, Rect rect, int i, bkc bkcVar, boolean z) {
+        super(al9Var, rect, i, z);
+        int i2;
+        int i3;
+        this.w0 = bkcVar;
+        TLRPC.Photo u = al9Var.u(bkcVar.photo_id);
+        this.x0 = u;
+        qnc qncVar = null;
+        if (u != null) {
+            qncVar = sc4.y(u.sizes, pm.b1(false), false, null, false);
+            this.y0 = qncVar;
+            this.z0 = sc4.T(u.sizes);
+        } else {
+            this.y0 = null;
+            this.z0 = null;
+        }
+        if (qncVar != null) {
+            i2 = qncVar.w;
+            i3 = qncVar.h;
+        } else {
+            i2 = 100;
+            i3 = 100;
+        }
+        int i4 = this.c;
+        int max = (int) ((i4 / Math.max(1, i2)) * i3);
+        Point point = pm.q;
+        int max2 = (int) (Math.max(point.x, point.y) * 0.55f);
+        if (max > max2) {
+            i4 = (int) ((max2 / Math.max(1, i3)) * i2);
+            max = max2;
+        }
+        this.h0 = i4;
+        this.i0 = max;
+        n0();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        zk9 zk9Var = this.b;
-        switch (b) {
-            case 0:
-                zk9Var.O0();
-                break;
-            case 1:
-                if (zk9Var.O0 != 0) {
-                    zk9Var.e0.setVisibility(8);
-                    break;
-                }
-                break;
-            case 2:
-                if (zk9Var.O0 != 1) {
-                    zk9Var.l0.setVisibility(8);
-                    break;
-                }
-                break;
-            case 3:
-                if (zk9Var.O0 != 2) {
-                    zk9Var.z0.setVisibility(8);
-                    break;
-                }
-                break;
-            case 4:
-                zk9Var.u0();
-                break;
-            case 5:
-                zk9Var.D0(2147483646, 0, true);
-                w97 w97Var = zk9Var.S0;
-                if (w97Var != null) {
-                    w97Var.f(false);
-                    zk9Var.S0 = null;
-                    break;
-                }
-                break;
-            default:
-                zk9Var.D0(0, 0, false);
-                w97 w97Var2 = zk9Var.S0;
-                if (w97Var2 != null) {
-                    w97Var2.f(true);
-                    zk9Var.S0 = null;
-                    break;
-                }
-                break;
+    @Override // ik9
+    public final void k0(boolean z) {
+        qnc qncVar;
+        TLRPC.Photo photo = this.x0;
+        if (photo == null || (qncVar = this.y0) == null) {
+            return;
         }
+        znc zncVar = this.z0;
+        vo5 h = zncVar != null ? vo5.h(zncVar, photo) : null;
+        vo5 h2 = vo5.h(qncVar, photo);
+        ImageReceiver imageReceiver = this.d0;
+        imageReceiver.R = h2;
+        al9 al9Var = this.a;
+        if (z) {
+            imageReceiver.W(null, null, vo5.h(qncVar, photo), null, h, "b1", null, qncVar.size, null, al9Var.b, 1);
+        } else {
+            imageReceiver.W(null, null, null, null, h, "b1", null, qncVar.size, null, al9Var.b, 1);
+        }
+    }
+
+    @Override // ik9
+    public final boolean m0() {
+        qnc qncVar = this.y0;
+        if (qncVar != null) {
+            al9 al9Var = this.a;
+            sc4.I(al9Var.a);
+            File M = sc4.M(qncVar, null, true, true);
+            sc4.I(al9Var.a);
+            File M2 = sc4.M(qncVar, null, false, true);
+            if (!M.exists() && (M2 == null || !M2.exists())) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // ik9
+    public final oic o0() {
+        return this.w0;
+    }
+
+    @Override // ik9
+    public final String p0() {
+        return sc4.t(null, this.y0);
+    }
+
+    @Override // ik9
+    public final boolean s0() {
+        bkc bkcVar = this.w0;
+        return bkcVar != null && bkcVar.spoiler;
     }
 }

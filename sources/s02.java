@@ -1,132 +1,42 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
 import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.RectF;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class s02 extends jw3 {
-    public boolean g0;
-    public int h0;
-    public int i0;
-    public ValueAnimator j0;
-    public final /* synthetic */ s12 k0;
+public final /* synthetic */ class s02 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t02 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s02(s12 s12Var, Context context, c12 c12Var, wue wueVar) {
-        super(context, c12Var, null, 1, true, wueVar);
-        this.k0 = s12Var;
+    public /* synthetic */ s02(t02 t02Var, byte b) {
+        this.a = b;
+        this.b = t02Var;
     }
 
-    @Override // jw3
-    public final void c() {
-        this.k0.P1.invalidate();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.g0) {
-            xv3 editText = this.k0.Q1.getEditText();
-            editText.setOffsetY(editText.getOffsetY() - ((this.i0 - editText.getScrollY()) + (this.h0 - editText.getMeasuredHeight())));
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(editText.getOffsetY(), 0.0f);
-            ofFloat.addUpdateListener(new tl(this, editText, (byte) 8));
-            ValueAnimator valueAnimator = this.j0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            this.j0 = ofFloat;
-            ofFloat.setDuration(200L);
-            ofFloat.setInterpolator(t43.f);
-            ofFloat.start();
-            this.g0 = false;
+    public final void a(Canvas canvas, RectF rectF) {
+        byte b = this.a;
+        t02 t02Var = this.b;
+        switch (b) {
+            case 0:
+                t02Var.g(canvas, rectF);
+                break;
+            case 1:
+                a89 a89Var = (a89) t02Var.y;
+                int width = a89Var.getWidth();
+                int height = a89Var.getHeight();
+                if ((a89Var.getParent() instanceof ViewGroup) && ((ViewGroup) a89Var.getParent()).getClipChildren()) {
+                    canvas.clipRect(0, 0, width, height);
+                }
+                if (a89Var.getClipToPadding()) {
+                    canvas.clipRect(a89Var.getPaddingLeft(), a89Var.getPaddingTop(), width - a89Var.getPaddingRight(), height - a89Var.getPaddingBottom());
+                }
+                a89Var.e(canvas, rectF);
+                break;
+            default:
+                t02Var.f(canvas, rectF);
+                break;
         }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // jw3
-    public final void f() {
-        super/*tz*/.dismiss();
-    }
-
-    @Override // jw3
-    public final void g() {
-        super.g();
-        w34 emojiView = getEmojiView();
-        if (emojiView != null) {
-            emojiView.A0 = false;
-            emojiView.z2 = false;
-            emojiView.setShouldDrawBackground(false);
-            emojiView.setBottomInset(this.k0.W.e);
-        }
-    }
-
-    @Override // jw3
-    public final void j(ActionMode actionMode, Menu menu) {
-        e eVar = this.k0.n1;
-        if (eVar instanceof wu1) {
-            wu1.M6(menu, ((wu1) eVar).h, true, true, true, true);
-        }
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        s12 s12Var = this.k0;
-        s02 s02Var = s12Var.Q1;
-        if (!s12Var.D2) {
-            if (motionEvent.getX() <= s02Var.getEditText().getLeft() || motionEvent.getX() >= s02Var.getEditText().getRight() || motionEvent.getY() <= s02Var.getEditText().getTop() || motionEvent.getY() >= s02Var.getEditText().getBottom()) {
-                s12Var.z0(s02Var.getEditText(), false);
-            } else {
-                s12Var.z0(s02Var.getEditText(), true);
-            }
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.k0.l1();
-    }
-
-    @Override // jw3
-    public final void r() {
-        this.k0.i1();
-    }
-
-    @Override // jw3
-    public final void t(int i, int i2) {
-        s12 s12Var = this.k0;
-        p02 p02Var = s12Var.P1;
-        boolean z = false;
-        if (TextUtils.isEmpty(getEditText().getText())) {
-            getEditText().animate().cancel();
-            getEditText().setOffsetY(0.0f);
-            this.g0 = false;
-        } else {
-            this.g0 = true;
-            this.h0 = getEditText().getMeasuredHeight();
-            this.i0 = getEditText().getScrollY();
-            invalidate();
-        }
-        if (!s12Var.k1) {
-            if (i2 > 2 && !TextUtils.isEmpty(getEditText().getText().toString().trim())) {
-                z = true;
-            }
-            s12Var.Z0(z);
-        }
-        s12Var.d3 = p02Var.getTop() + s12Var.r3.a + s12Var.c3;
-        p02Var.invalidate();
-        s12Var.l1();
-    }
-
-    @Override // jw3
-    public final void x() {
-        this.k0.t3 = true;
     }
 }

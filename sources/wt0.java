@@ -1,177 +1,220 @@
 // default package
 
-import android.content.ContentValues;
-import android.content.Context;
-import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
-import android.graphics.RectF;
-import android.view.View;
+import android.app.Activity;
+import android.util.SparseArray;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.TwoStepVerificationActivity;
-import org.webrtc.AudioTrack;
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wt0 implements def, lf3, te, NativeLifecycleLock.NativePointerCallable, gb9, uf7, aw9, ujb {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class wt0 implements Runnable {
+    public final /* synthetic */ byte a = 2;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ long c;
     public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
 
-    public /* synthetic */ wt0(Object obj, long j, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
-        this.d = obj2;
+    public /* synthetic */ wt0(du0 du0Var, bvb bvbVar, TwoStepVerificationActivity twoStepVerificationActivity, Activity activity, boolean z, long j, TLObject tLObject) {
+        this.d = du0Var;
+        this.e = bvbVar;
+        this.f = twoStepVerificationActivity;
+        this.h = activity;
+        this.b = z;
+        this.c = j;
+        this.n = tLObject;
     }
 
-    @Override // uf7
-    public final void a(boolean z, jqb jqbVar, String str) {
-        pm.h3(new bu0((fw8) this.c, this.b, jqbVar, str, z, (jl3) this.d));
-    }
-
-    @Override // aw9
-    public final Object apply(Object obj) {
-        String str = (String) this.c;
-        SQLiteDatabase sQLiteDatabase = (SQLiteDatabase) obj;
-        byte b = ((ci6) this.d).a;
-        Cursor rawQuery = sQLiteDatabase.rawQuery("SELECT 1 FROM log_event_dropped WHERE log_source = ? AND reason = ?", new String[]{str, Integer.toString(b)});
-        try {
-            boolean z = rawQuery.getCount() > 0;
-            rawQuery.close();
-            long j = this.b;
-            if (z) {
-                sQLiteDatabase.execSQL(qp8.n(j, "UPDATE log_event_dropped SET events_dropped_count = events_dropped_count + ", " WHERE log_source = ? AND reason = ?"), new String[]{str, Integer.toString(b)});
-                return null;
-            }
-            ContentValues contentValues = new ContentValues();
-            contentValues.put("log_source", str);
-            contentValues.put("reason", Integer.valueOf(b));
-            contentValues.put("events_dropped_count", Long.valueOf(j));
-            sQLiteDatabase.insert("log_event_dropped", null, contentValues);
-            return null;
-        } catch (Throwable th) {
-            rawQuery.close();
-            throw th;
-        }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$addTrack$0;
-        lambda$addTrack$0 = ((MediaStream) this.c).lambda$addTrack$0(this.b, (AudioTrack) this.d, j);
-        return lambda$addTrack$0;
-    }
-
-    @Override // gb9
-    public final void e(float f, float f2, int i, View view) {
-        ProfileActivity profileActivity = (ProfileActivity) this.c;
-        Context context = (Context) this.d;
-        RectF rectF = ProfileActivity.o7;
-        profileActivity.U2(context, this.b, view, i, f, f2);
-    }
-
-    @Override // def
-    public final void f(t0c t0cVar) {
-        ((gu0) this.c).w0(true, this.b, t0cVar, (TwoStepVerificationActivity) this.d);
-    }
-
-    @Override // lf3
-    public final void g(x19 x19Var) {
-        ((hz2) x19Var.get()).d((String) this.c, this.b, (lc0) this.d);
-    }
-
-    @Override // ujb
-    public final Object l() {
-        yb0 yb0Var = (yb0) this.c;
-        qc0 qc0Var = (qc0) this.d;
-        cw9 cw9Var = (cw9) yb0Var.c;
-        long a = ((wj2) yb0Var.g).a() + this.b;
-        cw9Var.getClass();
-        cw9Var.d(new g02(a, qc0Var));
-        return null;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // te
-    public final void q(bf bfVar, int i) {
-        byte b = this.a;
-        int i2 = 0;
-        Object[] objArr = 0;
-        Object[] objArr2 = 0;
-        long j = this.b;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        ArrayList arrayList3;
+        ArrayList arrayList4;
+        String str;
+        ArrayList arrayList5;
+        switch (this.a) {
+            case 0:
+                ((du0) this.d).B0((bvb) this.e, (TwoStepVerificationActivity) this.f, (Activity) this.h, this.b, this.c, (TLObject) this.n);
+                return;
+            case 1:
+                boolean z = true;
+                ut6 ut6Var = (ut6) this.d;
+                ArrayList arrayList6 = (ArrayList) this.e;
+                boolean z2 = this.b;
+                ArrayList arrayList7 = (ArrayList) this.f;
+                ArrayList arrayList8 = (ArrayList) this.h;
+                xj6 xj6Var = (xj6) this.n;
+                long j = this.c;
+                ut6Var.getMessagesController().o4(arrayList6, z2);
+                ut6Var.getMessagesController().h4(arrayList7, z2);
+                int size = arrayList8.size();
+                int i = 0;
+                boolean z3 = false;
+                while (i < size) {
+                    n57 n57Var = (n57) arrayList8.get(i);
+                    SparseArray sparseArray = (SparseArray) xj6Var.f(n57.E0(n57Var.k));
+                    if (sparseArray != null && (arrayList = (ArrayList) sparseArray.get(n57Var.j1())) != null) {
+                        int i2 = 0;
+                        while (i2 < arrayList.size()) {
+                            n57 n57Var2 = (n57) arrayList.get(i2);
+                            n57Var2.C = n57Var;
+                            n57Var2.m();
+                            b9c b9cVar = n57Var2.k.action;
+                            if (b9cVar instanceof mbc) {
+                                n57Var2.r0(null, null);
+                            } else if (b9cVar instanceof fac) {
+                                n57Var2.n0(null);
+                            } else if (b9cVar instanceof hbc) {
+                                n57Var2.q0(null, false);
+                            } else if (b9cVar instanceof ibc) {
+                                n57Var2.q0(null, z);
+                            }
+                            i2++;
+                            z = true;
+                        }
+                        z3 = true;
+                    }
+                    i++;
+                    z = true;
+                }
+                if (z3) {
+                    ut6Var.getNotificationCenter().k(58, Long.valueOf(j), arrayList8, xj6Var);
+                    return;
+                }
+                return;
             case 2:
-                g23 g23Var = (g23) obj2;
-                k61 k61Var = (k61) obj;
-                if (!k61Var.U) {
-                    k61Var.setLoading(true);
-                    bke bkeVar = new bke();
-                    bkeVar.peer = gg7.w1(g23Var.a).n1(j);
-                    bkeVar.revoke = true;
-                    ConnectionsManager.getInstance(g23Var.a).sendRequest(bkeVar, new e23(g23Var, k61Var, objArr == true ? 1 : 0));
-                    break;
+                b27 b27Var = (b27) this.d;
+                bvb bvbVar = (bvb) this.e;
+                TLObject tLObject = (TLObject) this.n;
+                inb inbVar = (inb) this.f;
+                boolean z4 = this.b;
+                long j2 = this.c;
+                d27 d27Var = (d27) this.h;
+                b27Var.getClass();
+                if (bvbVar == null) {
+                    vld vldVar = (vld) tLObject;
+                    if (inbVar == null && z4) {
+                        b27Var.a.put(j2, vldVar);
+                    }
                 }
-                break;
+                d27Var.run(tLObject, bvbVar);
+                return;
             case 3:
-                e eVar = (e) obj2;
-                TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                bo1 bo1Var = new bo1((Object) eVar, this.b, (e) twoStepVerificationActivity, obj, (byte) 3);
-                twoStepVerificationActivity.c0 = (byte) 1;
-                twoStepVerificationActivity.e0 = bo1Var;
-                twoStepVerificationActivity.E0(new i65(eVar, twoStepVerificationActivity, objArr2 == true ? 1 : 0));
-                break;
-            case 4:
-                rd5 rd5Var = (rd5) obj2;
-                gg7.w1(rd5Var.m1.a).k(rd5Var.V0(), (s8d) obj, null, (e) rd5Var.a2.O().getFragmentStack().get(rd5Var.a2.O().getFragmentStack().size() - 1), false, new uu((Object) rd5Var, j, (byte) 16), null);
-                break;
-            case 9:
-                zxa zxaVar = (zxa) obj2;
-                t11 h = bfVar.h(-1, true, true);
-                h.d();
-                che cheVar = new che();
-                cheVar.stargift = (y5c) obj;
-                ConnectionsManager.getInstance(zxaVar.a).sendRequest(cheVar, new ec7((Object) zxaVar, (Object) h, this.b, (byte) 16));
-                break;
-            default:
-                ncb ncbVar = (ncb) obj2;
-                ArrayList arrayList = (ArrayList) obj;
-                ncbVar.d.put(Long.valueOf(j), arrayList);
-                int size = arrayList.size();
-                while (i2 < size) {
-                    Object obj3 = arrayList.get(i2);
-                    i2++;
-                    ncbVar.b.k(((Long) obj3).longValue(), Boolean.TRUE);
+                nva nvaVar = (nva) this.d;
+                qjf qjfVar = (qjf) this.e;
+                oqd oqdVar = (oqd) this.f;
+                cwc cwcVar = (cwc) this.h;
+                long j3 = this.c;
+                h1d h1dVar = (h1d) this.n;
+                boolean z5 = this.b;
+                if (nvaVar.e) {
+                    nvaVar.f(oqdVar, cwcVar, j3, h1dVar, z5, qjfVar);
+                    return;
+                } else {
+                    nva.c("NO_BALANCE");
+                    qjfVar.a(Boolean.FALSE, null);
+                    return;
                 }
-                ncbVar.j(true);
-                ncbVar.f(true);
-                ncbVar.g(true);
-                bfVar.dismiss();
-                ncbVar.y.P = true;
-                break;
+            default:
+                fcf fcfVar = (fcf) this.d;
+                ccf ccfVar = (ccf) this.f;
+                TLObject tLObject2 = (TLObject) this.n;
+                boolean z6 = this.b;
+                bvb bvbVar2 = (bvb) this.e;
+                long j4 = this.c;
+                HashSet hashSet = (HashSet) this.h;
+                synchronized (fcfVar) {
+                    arrayList2 = ccfVar.b;
+                    arrayList3 = ccfVar.d;
+                    arrayList4 = ccfVar.c;
+                    str = ccfVar.e;
+                }
+                if (tLObject2 instanceof vpd) {
+                    ArrayList<h1d> arrayList9 = ((vpd) tLObject2).result;
+                    int min = Math.min(arrayList3.size(), arrayList9.size());
+                    for (int i3 = 0; i3 < min; i3++) {
+                        ((ujf) arrayList3.get(i3)).a(Boolean.valueOf(z6), (Integer) arrayList2.get(i3), qaf.L0((h1d) arrayList4.get(i3), arrayList9.get(i3)), str);
+                    }
+                } else {
+                    if (bvbVar2 == null) {
+                        arrayList5 = arrayList3;
+                    } else if ("TRANSLATIONS_DISABLED_ALT".equalsIgnoreCase(bvbVar2.text)) {
+                        int i4 = 0;
+                        while (i4 < arrayList2.size()) {
+                            int intValue = ((Integer) arrayList2.get(i4)).intValue();
+                            ujf ujfVar = (ujf) arrayList3.get(i4);
+                            ArrayList arrayList10 = arrayList3;
+                            String str2 = str;
+                            qaf.z0(((h1d) arrayList4.get(i4)).text, null, str2, new mbf(fcfVar, ujfVar, z6, intValue, str2, j4, (byte) 1));
+                            i4++;
+                            arrayList3 = arrayList10;
+                            str = str2;
+                            arrayList4 = arrayList4;
+                        }
+                    } else {
+                        arrayList5 = arrayList3;
+                        if ("TO_LANG_INVALID".equals(bvbVar2.text)) {
+                            fcfVar.U(j4, false);
+                            jq7.e().k(jq7.Y4, 1, md6.M0(2131743297, null));
+                        } else if ("QUOTA_EXCEEDED".equals(bvbVar2.text)) {
+                            jq7.e().k(jq7.Y4, 1, md6.M0(2131743298, null));
+                        }
+                    }
+                    for (int i5 = 0; i5 < arrayList5.size(); i5++) {
+                        ((ujf) arrayList5.get(i5)).a(Boolean.valueOf(z6), (Integer) arrayList2.get(i5), null, ccfVar.e);
+                    }
+                }
+                synchronized (fcfVar) {
+                    for (int i6 = 0; i6 < arrayList2.size(); i6++) {
+                        hashSet.remove(arrayList2.get(i6));
+                    }
+                }
+                return;
         }
     }
 
-    @Override // gb9
-    public final boolean u(View view) {
-        return false;
+    public /* synthetic */ wt0(ut6 ut6Var, ArrayList arrayList, boolean z, ArrayList arrayList2, ArrayList arrayList3, xj6 xj6Var, long j) {
+        this.d = ut6Var;
+        this.e = arrayList;
+        this.b = z;
+        this.f = arrayList2;
+        this.h = arrayList3;
+        this.n = xj6Var;
+        this.c = j;
     }
 
-    public /* synthetic */ wt0(Object obj, Object obj2, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = j;
+    public /* synthetic */ wt0(b27 b27Var, bvb bvbVar, TLObject tLObject, inb inbVar, boolean z, long j, d27 d27Var) {
+        this.d = b27Var;
+        this.e = bvbVar;
+        this.n = tLObject;
+        this.f = inbVar;
+        this.b = z;
+        this.c = j;
+        this.h = d27Var;
     }
 
-    @Override // gb9
-    public final void o(View view, float f, float f2) {
+    public /* synthetic */ wt0(nva nvaVar, qjf qjfVar, oqd oqdVar, cwc cwcVar, long j, h1d h1dVar, boolean z) {
+        this.d = nvaVar;
+        this.e = qjfVar;
+        this.f = oqdVar;
+        this.h = cwcVar;
+        this.c = j;
+        this.n = h1dVar;
+        this.b = z;
+    }
+
+    public /* synthetic */ wt0(fcf fcfVar, ccf ccfVar, TLObject tLObject, boolean z, bvb bvbVar, long j, HashSet hashSet) {
+        this.d = fcfVar;
+        this.f = ccfVar;
+        this.n = tLObject;
+        this.b = z;
+        this.e = bvbVar;
+        this.c = j;
+        this.h = hashSet;
     }
 }

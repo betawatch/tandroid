@@ -1,48 +1,33 @@
 // default package
 
-import java.util.ArrayList;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ru6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cw6 b;
-    public final /* synthetic */ ArrayList c;
+public final class ru6 {
+    public static final String a;
+    public static final String b;
+    public static final String c;
+    public static final String d;
 
-    public /* synthetic */ ru6(cw6 cw6Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = cw6Var;
-        this.c = arrayList;
+    static {
+        String str = ojf.a;
+        a = "0";
+        b = "1";
+        c = "2";
+        d = "3";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        cw6 cw6Var = this.b;
-        switch (b) {
-            case 0:
-                cw6Var.getNotificationCenter().k(59, Long.valueOf(z77.E0(((z77) arrayList.get(0)).k)), null, Boolean.TRUE, arrayList, null, 0, -1, Boolean.FALSE);
-                break;
-            default:
-                try {
-                    ArrayList arrayList2 = new ArrayList();
-                    ArrayList arrayList3 = new ArrayList();
-                    bm6 bm6Var = new bm6();
-                    bm6 bm6Var2 = new bm6();
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        try {
-                            wi7.c((fac) arrayList.get(i), bm6Var, bm6Var2);
-                        } catch (Exception e) {
-                            cw6Var.getMessagesStorage().p(e, true);
-                        }
-                    }
-                    cw6Var.getMessagesStorage().P0(bm6Var, bm6Var2, arrayList2, arrayList3, 0);
-                    break;
-                } catch (Exception e2) {
-                    qe4.g(e2, true);
-                    return;
-                }
+    public static ru6 a(Bundle bundle) {
+        Bundle p = ojf.p(bundle.getBundle(a));
+        bundle.getBoolean(b, false);
+        bundle.getBoolean(c, false);
+        bundle.getBoolean(d, false);
+        if (p == null) {
+            p = Bundle.EMPTY;
         }
+        ru6 ru6Var = new ru6();
+        new Bundle(p);
+        return ru6Var;
     }
 }

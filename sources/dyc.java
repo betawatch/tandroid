@@ -4,44 +4,50 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class dyc extends TLObject {
-    public long current_level_stars;
+    public static final /* synthetic */ int a = 0;
+    public long amount;
+    public String currency;
+    public boolean extended;
     private int flags;
-    public int level;
-    public long next_level_stars;
+    public boolean loadingStorePrice;
+    public boolean missingStorePrice;
     public long stars;
-
-    public static dyc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (dyc) TLObject.TLdeserialize("starsRating", 453922567 != i ? null : new dyc(), inputSerializedData, i, z);
-    }
+    public String store_product;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "starsRating";
+        return "starsGiftOption";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.level = inputSerializedData.readInt32(z);
-        this.current_level_stars = inputSerializedData.readInt64(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.extended = TLObject.hasFlag(readInt32, 2);
         this.stars = inputSerializedData.readInt64(z);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.next_level_stars = inputSerializedData.readInt64(z);
+            this.store_product = inputSerializedData.readString(z);
         }
+        this.currency = inputSerializedData.readString(z);
+        this.amount = inputSerializedData.readInt64(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(453922567);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeInt32(this.level);
-        outputSerializedData.writeInt64(this.current_level_stars);
+        outputSerializedData.writeInt32(1577421297);
+        int flag = TLObject.setFlag(this.flags, 2, this.extended);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 1, this.store_product != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
         outputSerializedData.writeInt64(this.stars);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt64(this.next_level_stars);
+            outputSerializedData.writeString(this.store_product);
         }
+        outputSerializedData.writeString(this.currency);
+        outputSerializedData.writeInt64(this.amount);
     }
 }

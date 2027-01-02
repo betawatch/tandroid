@@ -1,59 +1,23 @@
 // default package
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import android.graphics.Insets;
+import android.view.WindowInsetsAnimation;
+import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class uc3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ ad3 c;
-
-    public /* synthetic */ uc3(ad3 ad3Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.c = ad3Var;
-        this.b = arrayList;
+public abstract /* synthetic */ class uc3 {
+    public static /* synthetic */ WindowInsetsAnimation.Bounds a(Insets insets, Insets insets2) {
+        return new WindowInsetsAnimation.Bounds(insets, insets2);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.b;
-        ad3 ad3Var = this.c;
-        switch (b) {
-            case 0:
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    zc3 zc3Var = (zc3) obj;
-                    ad3Var.C(zc3Var.a, zc3Var);
-                    ad3Var.w.add(zc3Var);
-                }
-                arrayList.clear();
-                ad3Var.u.remove(arrayList);
-                break;
-            default:
-                int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                for (int size2 = arrayList.size() - 1; size2 >= 0; size2--) {
-                    i2 = Math.min(i2, ((rc9) arrayList.get(size2)).b());
-                }
-                for (int size3 = arrayList.size() - 1; size3 >= 0; size3--) {
-                    rc9 rc9Var = (rc9) arrayList.get(size3);
-                    View view = rc9Var.a;
-                    ViewPropertyAnimator animate = view.animate();
-                    ad3Var.y.add(rc9Var);
-                    animate.alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(ad3Var.h()).setStartDelay((rc9Var.b() - i2) * ad3Var.D).setInterpolator(ad3Var.h);
-                    animate.setUpdateListener(new sc3(ad3Var, rc9Var, (byte) 1));
-                    animate.setListener(new vc3(ad3Var, rc9Var, view, animate)).start();
-                }
-                arrayList.clear();
-                ad3Var.t.remove(arrayList);
-                break;
-        }
+    public static /* synthetic */ WindowInsetsAnimation b(int i, Interpolator interpolator, long j) {
+        return new WindowInsetsAnimation(i, interpolator, j);
+    }
+
+    public static /* synthetic */ void c() {
+    }
+
+    public static /* synthetic */ void d() {
     }
 }

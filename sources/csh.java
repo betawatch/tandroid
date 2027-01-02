@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.net.Uri;
+import java.util.Collections;
+import java.util.Map;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class csh implements lw7 {
-    public static final csh a = new csh();
-
-    static {
-        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)));
-    }
-
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class csh {
+    public static v63 a(pc9 pc9Var, String str, z39 z39Var, int i) {
+        Map map = Collections.EMPTY_MAP;
+        Uri d = yei.d(str, z39Var.c);
+        long j = z39Var.a;
+        long j2 = z39Var.b;
+        String a = pc9Var.a();
+        if (a == null) {
+            a = yei.d(((pi0) pc9Var.b.get(0)).a, z39Var.c).toString();
         }
-        throw null;
+        String str2 = a;
+        d7i.l(d, "The uri must be set.");
+        return new v63(d, 1, null, ia9.h, j, j2, str2, i);
     }
 }

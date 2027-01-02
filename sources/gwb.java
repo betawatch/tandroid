@@ -1,13 +1,17 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class gwb extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public ArrayList<String> emoticons = new ArrayList<>();
-    public long icon_emoji_id;
-    public String title;
+public final class gwb extends dwb {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "geoPointEmpty";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(286776671);
+    }
 }

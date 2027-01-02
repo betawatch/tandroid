@@ -1,182 +1,54 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Set;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class fs8 implements AutoCloseable {
-    public long e;
-    public boolean f;
-    public kk2 h;
-    public Throwable n;
-    public volatile Set r;
-    public final Object a = new Object();
-    public final LinkedHashMap c = new LinkedHashMap(16, 0.75f, true);
-    public final HashMap d = new HashMap();
-    public final ExecutorService b = Executors.newSingleThreadExecutor(new u40((byte) 5));
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class fs8 extends h66 {
+    public final /* synthetic */ ProfileActivity I;
 
-    public fs8(zw1 zw1Var, zw1 zw1Var2) {
+    public fs8(ProfileActivity profileActivity) {
+        this.I = profileActivity;
     }
 
-    public static String b(String str) {
-        String lowerCase;
-        if (str == null) {
-            return "";
-        }
-        lowerCase = str.trim().toLowerCase(Locale.ROOT);
-        lowerCase.getClass();
-        switch (lowerCase) {
-            case "c#":
-                return "csharp";
-            case "fc":
-                return "func";
-            case "c++":
-                return "cpp";
-            case "fif":
-                return "fift";
-            case "tl-b":
-                return "tlb";
-            default:
-                return lowerCase;
-        }
-    }
-
-    public final boolean a() {
-        synchronized (this.a) {
-            if (this.f) {
-                return false;
-            }
-            if (this.h != null) {
-                return true;
-            }
-            if (this.n == null) {
-                try {
-                    try {
-                        kk2 a = zw1.a();
-                        try {
-                            LinkedHashSet linkedHashSet = new LinkedHashSet();
-                            Collections.addAll(linkedHashSet, a.a.a());
-                            if (linkedHashSet.contains("func")) {
-                                linkedHashSet.add("fc");
-                            }
-                            if (linkedHashSet.contains("fift")) {
-                                linkedHashSet.add("fif");
-                            }
-                            if (linkedHashSet.contains("tlb")) {
-                                linkedHashSet.add("tl-b");
-                            }
-                            this.r = DesugarCollections.unmodifiableSet(linkedHashSet);
-                            this.h = a;
-                            return true;
-                        } catch (Error | RuntimeException e) {
-                            a.close();
-                            throw e;
-                        }
-                    } catch (Exception e2) {
-                        e = e2;
-                        this.n = e;
-                        try {
-                            qe4.g(e, true);
-                        } catch (LinkageError | RuntimeException unused) {
-                        }
-                        return false;
-                    }
-                } catch (LinkageError e3) {
-                    e = e3;
-                    this.n = e;
-                    qe4.g(e, true);
-                    return false;
-                } catch (OutOfMemoryError e4) {
-                    e = e4;
-                    this.n = e;
-                    qe4.g(e, true);
-                    return false;
+    @Override // h66, k89
+    public final int n0(int i, bh2 bh2Var, w89 w89Var) {
+        ProfileActivity profileActivity = this.I;
+        View m = profileActivity.c.m(0);
+        if (m != null && !profileActivity.J0) {
+            int top = m.getTop() - profileActivity.r2();
+            if (profileActivity.s2) {
+                if (i >= top) {
+                    profileActivity.s2 = false;
+                    i = top;
+                } else if (profileActivity.a.getScrollState() == 1 && !profileActivity.t2) {
+                    i /= 2;
                 }
-            }
-            return false;
-        }
-    }
-
-    @Override // java.lang.AutoCloseable
-    public final void close() {
-        synchronized (this.a) {
-            if (this.f) {
-                return;
-            }
-            this.f = true;
-            Iterator it = this.d.values().iterator();
-            while (true) {
-                int i = 0;
-                if (!it.hasNext()) {
-                    this.d.clear();
-                    this.c.clear();
-                    this.e = 0L;
-                    this.b.execute(new zr8(this, (byte) 0));
-                    this.b.shutdown();
-                    return;
+            } else if (top > i) {
+                if (!profileActivity.r0.b1.isEmpty() && profileActivity.i0.getImageReceiver().D() && !pm.E1() && ((!profileActivity.r2 && !pm.S1()) || profileActivity.M0)) {
+                    profileActivity.s2 = profileActivity.N2 == null;
                 }
-                ArrayList arrayList = (ArrayList) it.next();
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((es8) obj).a = null;
-                }
+                i = top;
             }
         }
+        if (!profileActivity.R1 || profileActivity.a.T0) {
+            return super.n0(i, bh2Var, w89Var);
+        }
+        return 0;
     }
 
-    public final void d(ds8 ds8Var, oj3 oj3Var) {
-        bs8 bs8Var = new bs8(ds8Var, oj3Var);
-        long j = bs8Var.b;
-        if (j > 8388608) {
-            return;
-        }
-        LinkedHashMap linkedHashMap = this.c;
-        linkedHashMap.put(ds8Var, bs8Var);
-        this.e += j;
-        while (true) {
-            if (linkedHashMap.size() <= 256 && this.e <= 8388608) {
-                return;
-            }
-            Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
-            this.e -= ((bs8) entry.getValue()).b;
-            linkedHashMap.remove(entry.getKey());
-        }
+    @Override // h66, k89
+    public final boolean x0() {
+        return this.I.u0 != null;
     }
 
-    public final es8 e(String str, String str2, cs8 cs8Var) {
-        if (str == null) {
-            throw null;
-        }
-        ds8 ds8Var = new ds8(str, b(str2));
-        es8 es8Var = new es8();
-        es8Var.a = cs8Var;
-        synchronized (this.a) {
-            if (this.f) {
-                throw new IllegalStateException("Service is closed");
-            }
-            ArrayList arrayList = (ArrayList) this.d.get(ds8Var);
-            if (arrayList != null) {
-                arrayList.add(es8Var);
-                return es8Var;
-            }
-            ArrayList arrayList2 = new ArrayList();
-            arrayList2.add(es8Var);
-            this.d.put(ds8Var, arrayList2);
-            this.b.execute(new as8(this, ds8Var, (byte) 0));
-            return es8Var;
-        }
+    @Override // h66
+    public final void y0(w89 w89Var, int[] iArr) {
+        super.y0(w89Var, iArr);
+        int i = iArr[0];
+        RectF rectF = ProfileActivity.o7;
+        iArr[0] = Math.max(i, this.I.q2());
     }
 }

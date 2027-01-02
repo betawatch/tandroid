@@ -1,11 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class je1 {
-    public static final /* synthetic */ int a = 0;
+import com.google.android.gms.common.api.Status;
 
-    static {
-        mp mpVar = nlg.a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class je1 implements i98 {
+    public final /* synthetic */ byte a;
+
+    public /* synthetic */ je1(byte b) {
+        this.a = b;
+    }
+
+    @Override // i98
+    public final void a(Status status) {
+        switch (this.a) {
+            case 0:
+                up.b.decrementAndGet();
+                break;
+            case 1:
+                up.b.decrementAndGet();
+                break;
+            case 2:
+                up.b.decrementAndGet();
+                break;
+            case 3:
+                up.b.decrementAndGet();
+                break;
+            default:
+                up.b.decrementAndGet();
+                break;
+        }
     }
 }

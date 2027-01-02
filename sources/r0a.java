@@ -1,32 +1,26 @@
 // default package
 
-import androidx.appcompat.widget.SearchView;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class r0a implements Runnable {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class r0a implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ SearchView b;
+    public final /* synthetic */ k00 b;
 
-    public /* synthetic */ r0a(SearchView searchView, byte b) {
+    public /* synthetic */ r0a(k00 k00Var, byte b) {
         this.a = b;
-        this.b = searchView;
+        this.b = k00Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        SearchView searchView = this.b;
+        k00 k00Var = this.b;
         switch (b) {
             case 0:
-                searchView.r();
+                pm.J3(((wz9) k00Var.j2).h);
                 break;
             default:
-                e53 e53Var = searchView.l0;
-                if (e53Var instanceof hib) {
-                    e53Var.b(null);
-                    break;
-                }
+                k00Var.requestFocus();
                 break;
         }
     }

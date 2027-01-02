@@ -1,185 +1,186 @@
 // default package
 
-import java.lang.reflect.Array;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class s67 extends or2 {
-    public static final ww6 s;
-    public final li0[] k;
-    public final ArrayList l;
-    public final zye[] m;
-    public final ArrayList n;
-    public final fk7 o;
-    public int p;
-    public long[][] q;
-    public el2 r;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class s67 extends FrameLayout implements xue {
+    public final ArrayList a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final ce0 d;
+    public final nka e;
+    public final int f;
+    public final boolean h;
+    public final fl4 n;
+    public boolean r;
+    public tve s;
+    public int w;
 
-    static {
-        kw6 kw6Var = new kw6();
-        kw6Var.b = "MergingMediaSource";
-        s = kw6Var.a();
+    public s67(Context context, int i, n57 n57Var, jlb jlbVar) {
+        super(context);
+        this.a = new ArrayList();
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.f = i;
+        boolean z = n57Var.u4() || n57.f5(n57Var.k);
+        this.h = z;
+        fl4 fl4Var = new fl4(context, null);
+        this.n = fl4Var;
+        fl4Var.e(eve.A8, eve.c6, -1);
+        fl4Var.setViewType(13);
+        fl4Var.setIsSingleCell(false);
+        addView(fl4Var, f2i.c(-1.0f, -2));
+        nka nkaVar = new nka(context);
+        this.e = nkaVar;
+        nkaVar.setTextSize(16);
+        nkaVar.setEllipsizeByGradient(true);
+        nkaVar.setRightPadding(pm.M(62.0f));
+        addView(nkaVar, f2i.d(0, -2.0f, 19, 40.0f, 0.0f, 0.0f, 0.0f));
+        ce0 ce0Var = new ce0(context, false);
+        this.d = ce0Var;
+        ce0Var.setStyle(11);
+        ce0Var.setAvatarsTextSize(pm.M(22.0f));
+        addView(ce0Var, f2i.d(56, -1.0f, 21, 0.0f, 0.0f, 0.0f, 0.0f));
+        fwe.W(nkaVar, eve.y8, null);
+        dbe dbeVar = new dbe();
+        dbeVar.msg_id = n57Var.j1();
+        dbeVar.peer = rd7.w1(i).n1(n57.E0(n57Var.k));
+        ImageView imageView = new ImageView(context);
+        addView(imageView, f2i.d(24, 24.0f, 19, 11.0f, 0.0f, 0.0f, 0.0f));
+        Drawable mutate = context.getDrawable(z ? R.drawable.msg_played : R.drawable.msg_seen).mutate();
+        fwe.x(this, mutate, eve.z8, null, PorterDuff.Mode.MULTIPLY);
+        imageView.setImageDrawable(mutate);
+        ce0Var.setAlpha(0.0f);
+        nkaVar.setAlpha(0.0f);
+        ylc ylcVar = n57Var.k.from_id;
+        ConnectionsManager.getInstance(i).sendRequest(dbeVar, new bi(this, ylcVar != null ? ylcVar.user_id : 0L, i, jlbVar));
+        int v0 = eve.v0(null, eve.C5, false);
+        this.w = v0;
+        setBackground(eve.W(v0, 6, 0));
+        setEnabled(false);
     }
 
-    public s67(li0... li0VarArr) {
-        fk7 fk7Var = new fk7((byte) 18);
-        this.k = li0VarArr;
-        this.o = fk7Var;
-        this.n = new ArrayList(Arrays.asList(li0VarArr));
-        this.p = -1;
-        this.l = new ArrayList(li0VarArr.length);
-        for (int i = 0; i < li0VarArr.length; i++) {
-            this.l.add(new ArrayList());
+    public final a89 a() {
+        tve tveVar = this.s;
+        if (tveVar != null) {
+            return tveVar;
         }
-        this.m = new zye[li0VarArr.length];
-        this.q = new long[0][];
-        knh.b(8, "expectedKeys");
-        knh.b(2, "expectedValuesPerKey");
-        sp2 c = sp2.c(8);
-        qm7 qm7Var = new qm7();
-        knh.b(2, "expectedValuesPerKey");
-        new rm7(c).h = qm7Var;
+        tve tveVar2 = new tve(getContext(), null, (byte) 9);
+        this.s = tveVar2;
+        getContext();
+        tveVar2.setLayoutManager(new h66());
+        this.s.i(new ys(this, (byte) 11));
+        this.s.setAdapter(new xc(this, (byte) 16));
+        return this.s;
     }
 
-    @Override // li0
-    public final boolean a(ww6 ww6Var) {
-        li0[] li0VarArr = this.k;
-        return li0VarArr.length > 0 && li0VarArr[0].a(ww6Var);
-    }
-
-    @Override // li0
-    public final px6 c(k37 k37Var, oh2 oh2Var, long j) {
-        li0[] li0VarArr = this.k;
-        int length = li0VarArr.length;
-        px6[] px6VarArr = new px6[length];
-        zye[] zyeVarArr = this.m;
-        int b = zyeVarArr[0].b(k37Var.a);
-        for (int i = 0; i < length; i++) {
-            k37 a = k37Var.a(zyeVarArr[i].l(b));
-            px6VarArr[i] = li0VarArr[i].c(a, oh2Var, j - this.q[b][i]);
-            ((List) this.l.get(i)).add(new r67(a, px6VarArr[i]));
-        }
-        return new q67(this.o, this.q[b], px6VarArr);
-    }
-
-    @Override // li0
-    public final ww6 i() {
-        li0[] li0VarArr = this.k;
-        return li0VarArr.length > 0 ? li0VarArr[0].i() : s;
-    }
-
-    @Override // or2, li0
-    public final void k() {
-        el2 el2Var = this.r;
-        if (el2Var != null) {
-            throw el2Var;
-        }
-        super.k();
-    }
-
-    @Override // li0
-    public final void m(l9f l9fVar) {
-        this.j = pjf.r(null);
+    public final void b() {
+        ce0 ce0Var;
+        ArrayList arrayList = this.c;
+        setEnabled(arrayList.size() > 0);
         int i = 0;
         while (true) {
-            li0[] li0VarArr = this.k;
-            if (i >= li0VarArr.length) {
-                return;
+            ce0Var = this.d;
+            if (i >= 3) {
+                break;
             }
-            y(Integer.valueOf(i), li0VarArr[i]);
-            i++;
-        }
-    }
-
-    @Override // li0
-    public final void o(px6 px6Var) {
-        q67 q67Var = (q67) px6Var;
-        int i = 0;
-        while (true) {
-            li0[] li0VarArr = this.k;
-            if (i >= li0VarArr.length) {
-                return;
-            }
-            List list = (List) this.l.get(i);
-            boolean[] zArr = q67Var.b;
-            px6[] px6VarArr = q67Var.a;
-            px6 px6Var2 = zArr[i] ? ((pye) px6VarArr[i]).a : px6VarArr[i];
-            int i2 = 0;
-            while (true) {
-                if (i2 >= list.size()) {
-                    break;
-                }
-                if (((r67) list.get(i2)).b.equals(px6Var2)) {
-                    list.remove(i2);
-                    break;
-                }
-                i2++;
-            }
-            li0VarArr[i].o(q67Var.b[i] ? ((pye) px6VarArr[i]).a : px6VarArr[i]);
-            i++;
-        }
-    }
-
-    @Override // or2, li0
-    public final void q() {
-        super.q();
-        Arrays.fill(this.m, (Object) null);
-        this.p = -1;
-        this.r = null;
-        ArrayList arrayList = this.n;
-        arrayList.clear();
-        Collections.addAll(arrayList, this.k);
-    }
-
-    @Override // li0
-    public final void t(ww6 ww6Var) {
-        this.k[0].t(ww6Var);
-    }
-
-    @Override // or2
-    public final k37 u(Integer num, k37 k37Var) {
-        int intValue = num.intValue();
-        ArrayList arrayList = this.l;
-        List list = (List) arrayList.get(intValue);
-        for (int i = 0; i < list.size(); i++) {
-            if (((r67) list.get(i)).a.equals(k37Var)) {
-                return ((r67) ((List) arrayList.get(0)).get(i)).a;
-            }
-        }
-        return null;
-    }
-
-    @Override // or2
-    public final void x(Integer num, li0 li0Var, zye zyeVar) {
-        int i;
-        if (this.r == null) {
-            if (this.p == -1) {
-                i = zyeVar.h();
-                this.p = i;
+            int size = arrayList.size();
+            int i2 = this.f;
+            if (i < size) {
+                ce0Var.b(i, i2, (TLObject) arrayList.get(i));
             } else {
-                int h = zyeVar.h();
-                int i2 = this.p;
-                if (h != i2) {
-                    this.r = new el2();
-                    return;
-                }
-                i = i2;
+                ce0Var.b(i, i2, null);
             }
-            int length = this.q.length;
-            zye[] zyeVarArr = this.m;
-            if (length == 0) {
-                this.q = (long[][]) Array.newInstance((Class<?>) Long.TYPE, i, zyeVarArr.length);
-            }
-            ArrayList arrayList = this.n;
-            arrayList.remove(li0Var);
-            zyeVarArr[num.intValue()] = zyeVar;
-            if (arrayList.isEmpty()) {
-                n(zyeVarArr[0]);
-            }
+            i++;
         }
+        if (arrayList.size() == 1) {
+            ce0Var.setTranslationX(pm.M(24.0f));
+        } else if (arrayList.size() == 2) {
+            ce0Var.setTranslationX(pm.M(12.0f));
+        } else {
+            ce0Var.setTranslationX(0.0f);
+        }
+        int M = pm.M((Math.min(2, arrayList.size() - 1) * 12) + 38);
+        nka nkaVar = this.e;
+        nkaVar.setRightPadding(M);
+        ce0Var.a(false);
+        ArrayList arrayList2 = this.a;
+        if (arrayList2.size() == 1 && arrayList.get(0) != null) {
+            nkaVar.l(wu2.p((TLObject) arrayList.get(0)), false);
+        } else if (arrayList2.size() == 0) {
+            nkaVar.l(md6.M0(2131747660, null), false);
+        } else {
+            nkaVar.l(md6.G(arrayList2.size(), this.h ? "MessagePlayed" : "MessageSeen", new Object[0]), false);
+        }
+        nkaVar.animate().alpha(1.0f).setDuration(220L).start();
+        ce0Var.animate().alpha(1.0f).setDuration(220L).start();
+        fl4 fl4Var = this.n;
+        fl4Var.animate().alpha(0.0f).setDuration(220L).setListener(new ph4(fl4Var)).start();
+        tve tveVar = this.s;
+        if (tveVar != null) {
+            tveVar.getAdapter();
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        View view = (View) getParent();
+        if (view != null && view.getWidth() > 0) {
+            i = View.MeasureSpec.makeMeasureSpec(view.getWidth(), TLObject.FLAG_30);
+        }
+        this.r = true;
+        fl4 fl4Var = this.n;
+        boolean z = fl4Var.getVisibility() == 0;
+        nka nkaVar = this.e;
+        nkaVar.setVisibility(8);
+        if (z) {
+            fl4Var.setVisibility(8);
+        }
+        super.onMeasure(i, i2);
+        if (z) {
+            fl4Var.getLayoutParams().width = getMeasuredWidth();
+            fl4Var.setVisibility(0);
+        }
+        nkaVar.setVisibility(0);
+        nkaVar.getLayoutParams().width = getMeasuredWidth() - pm.M(40.0f);
+        this.r = false;
+        super.onMeasure(i, i2);
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.r) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    @Override // xue
+    public final void updateColors() {
+        try {
+            int v0 = eve.v0(null, eve.C5, false);
+            if (getBackground() != null && v0 != this.w) {
+                this.w = v0;
+                eve.G1(getBackground(), v0, true);
+            }
+            invalidate();
+        } catch (Exception e) {
+            xc4.g(e, true);
+        }
+    }
+
+    @Override // xue
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

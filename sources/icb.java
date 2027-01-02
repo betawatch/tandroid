@@ -1,53 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class icb extends ad3 {
-    public final /* synthetic */ ncb F;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public class icb extends d93 {
+    public long r;
 
-    public icb(ncb ncbVar) {
-        this.F = ncbVar;
-    }
-
-    @Override // ad3
-    public final void M() {
-        ncb ncbVar = this.F;
-        tcb tcbVar = ncbVar.d0;
-        int i = tcb.W1;
-        tcbVar.b.invalidate();
-        ncbVar.e.invalidate();
-    }
-
-    @Override // ad3
-    public final void O() {
-        ncb ncbVar = this.F;
-        tcb tcbVar = ncbVar.d0;
-        int i = tcb.W1;
-        tcbVar.b.invalidate();
-        ncbVar.e.invalidate();
-    }
-
-    @Override // ad3
-    public final void P(rc9 rc9Var) {
-        ncb ncbVar = this.F;
-        tcb tcbVar = ncbVar.d0;
-        int i = tcb.W1;
-        tcbVar.b.invalidate();
-        ncbVar.e.invalidate();
-        ncbVar.f.invalidate();
-    }
-
-    @Override // ad3
-    public final void Q() {
-        ncb ncbVar = this.F;
-        tcb tcbVar = ncbVar.d0;
-        int i = tcb.W1;
-        tcbVar.b.invalidate();
-        ncbVar.e.invalidate();
-    }
-
-    @Override // ipa
-    public final boolean t(rc9 rc9Var) {
-        return true;
+    public icb() {
+        super(1, 0);
     }
 }

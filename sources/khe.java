@@ -2,37 +2,28 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class khe extends TLMethod {
-    public int flags;
-    public int limit;
-    public int offset_date;
-    public String offset_link;
-    public h4c peer;
+    public i4c stargift;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return cqd.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new isd((byte) 25));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "payments.getConnectedStarRefBots";
+        return "payments.deleteStarGift";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1483318611);
-        outputSerializedData.writeInt32(this.flags);
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeInt32(this.offset_date);
-            outputSerializedData.writeString(this.offset_link);
-        }
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(1020983466);
+        this.stargift.serializeToStream(outputSerializedData);
     }
 }

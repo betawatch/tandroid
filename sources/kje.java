@@ -5,30 +5,26 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final class kje extends TLMethod {
-    public byte[] g_a;
-    public long key_fingerprint;
-    public v4c peer;
-    public foc protocol;
+    public long amount;
+    public String slug;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return isd.a(inputSerializedData, i, z);
+        return mrd.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "phone.confirmCall";
+        return "payments.updateStarGiftOnchainPrice";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(788404002);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeByteArray(this.g_a);
-        outputSerializedData.writeInt64(this.key_fingerprint);
-        this.protocol.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1035934769);
+        outputSerializedData.writeString(this.slug);
+        outputSerializedData.writeInt64(this.amount);
     }
 }

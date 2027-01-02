@@ -1,20 +1,22 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class ff3 {
-    public final byte a;
-    public final qq4 b;
-    public final List c;
-    public final long d;
+    public final ure a;
+    public final char b;
+    public final boolean c;
+    public final boolean d;
+    public ff3 e;
+    public ff3 f;
+    public int g = 1;
+    public int h = 1;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ff3(int i, long j, qq4 qq4Var, List list) {
-        this.a = i;
-        this.b = qq4Var;
-        this.c = list;
-        this.d = j;
+    public ff3(ure ureVar, char c, boolean z, boolean z2, ff3 ff3Var) {
+        this.a = ureVar;
+        this.b = c;
+        this.c = z;
+        this.d = z2;
+        this.e = ff3Var;
     }
 }

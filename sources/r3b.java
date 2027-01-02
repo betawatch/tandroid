@@ -1,82 +1,94 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.util.TypedValue;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r3b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t4b b;
-    public final /* synthetic */ ArrayList c;
+public final class r3b extends View {
+    public final String a;
+    public final String b;
+    public final n39 c;
+    public final Paint d;
+    public final TextPaint e;
+    public final TextPaint f;
+    public final RectF h;
+    public float n;
+    public final Rect r;
 
-    public /* synthetic */ r3b(t4b t4bVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = t4bVar;
-        this.c = arrayList;
+    public r3b(Context context, int i, String str, String str2) {
+        super(context);
+        this.r = new Rect();
+        this.a = str;
+        this.b = str2;
+        n39 n39Var = new n39(i, pm.M(36.0f), pm.M(36.0f), true, null);
+        this.c = n39Var;
+        n39Var.G(1);
+        n39Var.N(this);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        paint.setColor(383310040);
+        TextPaint textPaint = new TextPaint(1);
+        this.e = textPaint;
+        textPaint.setColor(-1);
+        textPaint.setTextSize(TypedValue.applyDimension(1, 16.0f, getResources().getDisplayMetrics()));
+        textPaint.setTypeface(pm.o());
+        TextPaint textPaint2 = new TextPaint(1);
+        this.f = textPaint2;
+        textPaint2.setColor(-1761607681);
+        textPaint2.setTextSize(TypedValue.applyDimension(1, 14.0f, getResources().getDisplayMetrics()));
+        this.h = new RectF();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        boolean z;
-        byte b = this.a;
-        int i = 0;
-        ArrayList arrayList = this.c;
-        t4b t4bVar = this.b;
-        switch (b) {
-            case 0:
-                l8b l8bVar = t4bVar.G0;
-                l8bVar.getClass();
-                int size = arrayList.size();
-                int i2 = 0;
-                while (true) {
-                    if (i2 < size) {
-                        Object obj = arrayList.get(i2);
-                        i2++;
-                        if (!l8bVar.j.containsKey((Integer) obj)) {
-                            z = true;
-                        }
-                    } else {
-                        z = false;
-                    }
-                }
-                if (!l8bVar.q(0, arrayList, z)) {
-                    t4bVar.t0();
-                    t4bVar.y0();
-                    break;
-                }
-                break;
-            default:
-                ArrayList arrayList2 = t4bVar.z0;
-                ArrayList arrayList3 = t4bVar.y0;
-                t4bVar.D0 = false;
-                if (!arrayList.isEmpty()) {
-                    int size2 = arrayList.size();
-                    for (int i3 = 0; i3 < size2; i3++) {
-                        z77 z77Var = (z77) arrayList.get(i3);
-                        int i4 = t4bVar.w0.get(z77Var.j1(), -1);
-                        if (i4 >= 0 && ((r4b) arrayList3.get(i4)).b() == z77Var.j1()) {
-                            ((r4b) arrayList3.get(i4)).b = z77Var;
-                        }
-                    }
-                    arrayList2.clear();
-                    int size3 = arrayList3.size();
-                    while (true) {
-                        if (i < size3) {
-                            r4b r4bVar = (r4b) arrayList3.get(i);
-                            if (r4bVar.b == null) {
-                                t4bVar.v0 = r4bVar.b();
-                            } else {
-                                arrayList2.add(r4bVar);
-                                i++;
-                            }
-                        }
-                    }
-                    t4bVar.y0();
-                    t4bVar.W.setItemAnimator(null);
-                    t4bVar.F0.e();
-                    break;
-                }
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int M = pm.M(40.0f);
+        int measuredHeight = getMeasuredHeight() / 2;
+        int M2 = (int) ((pm.M(8.0f) * this.n) + pm.M(36.0f));
+        int i = M2 / 2;
+        int i2 = M - i;
+        int i3 = measuredHeight - i;
+        n39 n39Var = this.c;
+        n39Var.setBounds(i2, i3, i2 + M2, M2 + i3);
+        n39Var.draw(canvas);
+        if (this.n > 0.0f) {
+            float O = (1.0f - this.n) * pm.O(4.0f);
+            float f = O * 2.0f;
+            float measuredWidth = getMeasuredWidth() - f;
+            float measuredHeight2 = getMeasuredHeight() - f;
+            RectF rectF = this.h;
+            rectF.set(O, O, measuredWidth, measuredHeight2);
+            int i4 = (int) (this.n * 30.0f);
+            Paint paint = this.d;
+            paint.setAlpha(i4);
+            canvas.drawRoundRect(rectF, pm.O(12.0f), pm.O(12.0f), paint);
+            canvas.save();
+            float f2 = this.n;
+            canvas.scale((f2 * 0.05f) + 1.0f, (f2 * 0.05f) + 1.0f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
         }
+        canvas.drawText(this.a, pm.O(80.0f), (getMeasuredHeight() / 2.0f) - pm.O(4.0f), this.e);
+        canvas.drawText(this.b, pm.O(80.0f), pm.O(18.0f) + (getMeasuredHeight() / 2.0f), this.f);
+        if (this.n > 0.0f) {
+            canvas.restore();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        int M = pm.M(40.0f);
+        int measuredHeight = getMeasuredHeight() / 2;
+        int M2 = pm.M(36.0f);
+        int i3 = M2 / 2;
+        int i4 = M - i3;
+        int i5 = measuredHeight - i3;
+        this.c.setBounds(i4, i5, i4 + M2, M2 + i5);
     }
 }

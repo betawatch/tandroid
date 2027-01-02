@@ -1,25 +1,19 @@
 // default package
 
-import java.util.ArrayList;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class ubi implements vt7 {
+    public static final ubi a = new ubi();
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public abstract class ubi {
-    public static ArrayList a(ArrayList arrayList) {
-        ArrayList arrayList2 = new ArrayList(arrayList.size());
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            arrayList2.add(b(((Integer) obj).intValue()));
-        }
-        return arrayList2;
+    static {
+        zlg.o(zlg.i(ovg.class, zlg.m(zlg.i(ovg.class, new jtg(1)), 2)));
     }
 
-    public static wnc b(long j) {
-        wnc wncVar = new wnc();
-        wncVar.user_id = j;
-        return wncVar;
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

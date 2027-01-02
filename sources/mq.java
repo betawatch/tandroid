@@ -5,7 +5,7 @@ import android.content.IntentFilter;
 import android.util.SparseIntArray;
 import android.view.MenuItem;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract class mq {
     public Object a;
@@ -32,22 +32,22 @@ public abstract class mq {
     public abstract int e();
 
     public final MenuItem f(MenuItem menuItem) {
-        if (!(menuItem instanceof vib)) {
+        if (!(menuItem instanceof ndb)) {
             return menuItem;
         }
-        vib vibVar = (vib) menuItem;
-        zoa zoaVar = (zoa) this.b;
-        if (zoaVar == null) {
-            zoaVar = new zoa(0);
-            this.b = zoaVar;
+        ndb ndbVar = (ndb) menuItem;
+        cka ckaVar = (cka) this.b;
+        if (ckaVar == null) {
+            ckaVar = new cka(0);
+            this.b = ckaVar;
         }
-        MenuItem menuItem2 = (MenuItem) zoaVar.get(vibVar);
+        MenuItem menuItem2 = (MenuItem) ckaVar.get(ndbVar);
         if (menuItem2 != null) {
             return menuItem2;
         }
-        x57 x57Var = new x57((Context) this.a, vibVar);
-        ((zoa) this.b).put(vibVar, x57Var);
-        return x57Var;
+        n37 n37Var = new n37((Context) this.a, ndbVar);
+        ((cka) this.b).put(ndbVar, n37Var);
+        return n37Var;
     }
 
     public final int g(int i, int i2) {

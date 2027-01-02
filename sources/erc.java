@@ -1,24 +1,37 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class erc extends arc {
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "recentMeUrlUnknown";
-    }
+public abstract class erc extends TLObject {
+    public klb bot_admin_rights;
+    public boolean bot_participant;
+    public boolean creator;
+    public Boolean forum;
+    public Boolean has_username;
+    public klb user_admin_rights;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.url = inputSerializedData.readString(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1189204285);
-        outputSerializedData.writeString(this.url);
+    public static erc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject grcVar;
+        switch (i) {
+            case -906990053:
+                grcVar = new grc();
+                break;
+            case 865857388:
+                grcVar = new frc();
+                break;
+            case 1048699000:
+                grcVar = new hrc();
+                break;
+            case 1597737472:
+                grcVar = new irc();
+                break;
+            default:
+                grcVar = null;
+                break;
+        }
+        return (erc) TLObject.TLdeserialize("RequestPeerType", grcVar, inputSerializedData, i, z);
     }
 }

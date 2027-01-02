@@ -1,14 +1,7 @@
 // default package
 
-import android.content.Context;
-import android.media.session.MediaSession;
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public class x07 extends v07 {
-    @Override // u07
-    public MediaSession a(Context context, String str, Bundle bundle) {
-        return yu1.f(context, str, bundle);
-    }
+public interface x07 {
+    Object k(gz6 gz6Var, ey6 ey6Var, int i);
 }

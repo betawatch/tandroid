@@ -1,65 +1,51 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final class s7c extends TLObject {
-    public int accent_color;
-    public dlb base_theme;
-    public int flags;
-    public ArrayList<Integer> message_colors;
-    public boolean message_colors_animated;
-    public int outbox_accent_color;
-    public d8c wallpaper;
-    public jbd wallpaper_settings;
+    public boolean bg_danger;
+    public boolean bg_primary;
+    public boolean bg_success;
+    private int flags;
+    public long icon;
+
+    public static s7c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (s7c) TLObject.TLdeserialize("keyboardButtonStyle", 1339896880 != i ? null : new s7c(), inputSerializedData, i, z);
+    }
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "inputThemeSettings";
+        return "keyboardButtonStyle";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.message_colors_animated = TLObject.hasFlag(readInt32, 4);
-        this.base_theme = dlb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.accent_color = inputSerializedData.readInt32(z);
+        this.bg_primary = TLObject.hasFlag(readInt32, 1);
+        this.bg_danger = TLObject.hasFlag(this.flags, 2);
+        this.bg_success = TLObject.hasFlag(this.flags, 4);
         if (TLObject.hasFlag(this.flags, 8)) {
-            this.outbox_accent_color = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.message_colors = Vector.deserializeInt(inputSerializedData, z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            int readInt322 = inputSerializedData.readInt32(z);
-            this.wallpaper = (d8c) TLObject.TLdeserialize("InputWallPaper", readInt322 != -1770371538 ? readInt322 != -433014407 ? readInt322 != 1913199744 ? null : new g8c() : new e8c() : new f8c(), inputSerializedData, readInt322, z);
-            this.wallpaper_settings = jbd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.icon = inputSerializedData.readInt64(z);
         }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1881255857);
-        int flag = TLObject.setFlag(this.flags, 4, this.message_colors_animated);
+        outputSerializedData.writeInt32(1339896880);
+        int flag = TLObject.setFlag(this.flags, 1, this.bg_primary);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.base_theme.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.accent_color);
+        int flag2 = TLObject.setFlag(flag, 2, this.bg_danger);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.bg_success);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
         if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeInt32(this.outbox_accent_color);
-        }
-        if (TLObject.hasFlag(this.flags, 1)) {
-            Vector.serializeInt(outputSerializedData, this.message_colors);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.wallpaper.serializeToStream(outputSerializedData);
-            this.wallpaper_settings.serializeToStream(outputSerializedData);
+            outputSerializedData.writeInt64(this.icon);
         }
     }
 }

@@ -1,37 +1,31 @@
 // default package
 
-import java.lang.reflect.Method;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class ok8 {
-    public static final Method a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class ok8 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uv5 b;
 
-    static {
-        Method method;
-        Method[] methods = Throwable.class.getMethods();
-        methods.getClass();
-        int length = methods.length;
-        int i = 0;
-        while (true) {
-            method = null;
-            if (i >= length) {
+    public /* synthetic */ ok8(uv5 uv5Var, byte b) {
+        this.a = b;
+        this.b = uv5Var;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        uv5 uv5Var = this.b;
+        switch (b) {
+            case 0:
+                w31.e();
+                uv5Var.s();
                 break;
-            }
-            Method method2 = methods[i];
-            if (lv5.a(method2.getName(), "addSuppressed")) {
-                Class<?>[] parameterTypes = method2.getParameterTypes();
-                parameterTypes.getClass();
-                if (lv5.a(parameterTypes.length == 1 ? parameterTypes[0] : null, Throwable.class)) {
-                    method = method2;
-                    break;
-                }
-            }
-            i++;
-        }
-        a = method;
-        int length2 = methods.length;
-        for (int i2 = 0; i2 < length2 && !lv5.a(methods[i2].getName(), "getSuppressed"); i2++) {
+            default:
+                w31.e();
+                uv5Var.s();
+                break;
         }
     }
 }

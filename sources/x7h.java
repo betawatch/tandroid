@@ -1,27 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.wearable.ConnectionConfiguration;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class x7h extends e4 {
-    public static final Parcelable.Creator<x7h> CREATOR = new d3h((byte) 21);
-    public final int a;
-    public final ConnectionConfiguration b;
+public final class x7h implements vt7 {
+    public static final x7h a = new x7h();
 
-    public x7h(int i, ConnectionConfiguration connectionConfiguration) {
-        this.a = i;
-        this.b = connectionConfiguration;
+    static {
+        zlg.o(zlg.j(rxg.class, zlg.n(zlg.j(rxg.class, zlg.n(zlg.j(rxg.class, new kwg(1)), 2)), 3)));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        o8i.k(parcel, 3, this.b, i);
-        o8i.s(parcel, r);
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -1,172 +1,160 @@
 // default package
 
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.text.TextUtils;
-import java.io.Serializable;
+import android.view.View;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class pg2 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class pg2 extends lgf {
+    public final g09 e;
+    public final long f;
+    public final aif h;
+    public String n;
+    public zja r;
+    public boolean s = false;
 
-    public /* synthetic */ pg2(uv2 uv2Var, ArrayList arrayList, ArrayList arrayList2, boolean z, String str) {
-        this.a = (byte) 1;
-        this.d = uv2Var;
-        this.b = arrayList;
-        this.e = arrayList2;
-        this.c = z;
-        this.f = str;
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, jxb jxbVar) {
-        int indexOf;
-        byte b = 1;
-        switch (this.a) {
-            case 0:
-                vg2 vg2Var = (vg2) this.d;
-                int[] iArr = (int[]) this.e;
-                ArrayList arrayList = (ArrayList) this.b;
-                boolean z = this.c;
-                s8d s8dVar = (s8d) this.f;
-                vg2Var.getClass();
-                pm.h3(new eaa(vg2Var, jxbVar, tLObject, iArr, arrayList, z, s8dVar));
-                break;
-            case 1:
-                uv2 uv2Var = (uv2) this.d;
-                ArrayList arrayList2 = (ArrayList) this.b;
-                ArrayList arrayList3 = (ArrayList) this.e;
-                boolean z2 = this.c;
-                String str = (String) this.f;
-                if (jxbVar == null) {
-                    uv2Var.getMessagesController().d4((g8d) tLObject, false);
-                    wi7 messagesStorage = uv2Var.getMessagesStorage();
-                    messagesStorage.getClass();
-                    if (!arrayList2.isEmpty()) {
-                        messagesStorage.a.b(new w51(messagesStorage, arrayList2, (byte) 21));
-                    }
-                    Utilities.h.b(new iv2(uv2Var, arrayList3, b));
-                    for (int i = 0; i < arrayList3.size(); i++) {
-                        s8d s8dVar2 = (s8d) arrayList3.get(i);
-                        if (!TextUtils.isEmpty(s8dVar2.phone)) {
-                            uv2Var.getMessagesStorage().e(s8dVar2.phone, "");
-                            rv2 rv2Var = (rv2) uv2Var.d0.get(s8dVar2.phone);
-                            if (rv2Var != null && (indexOf = rv2Var.g.indexOf(s8dVar2.phone)) != -1) {
-                                rv2Var.h.set(indexOf, 1);
-                            }
-                        }
-                    }
-                    pm.h3(new gi((Object) uv2Var, (Object) arrayList3, z2, (Object) str, (byte) 14));
-                    break;
-                }
-                break;
-            case 2:
-                i47 i47Var = (i47) this.d;
-                csb csbVar = (csb) this.e;
-                boolean z3 = this.c;
-                s8d s8dVar3 = (s8d) this.f;
-                rce rceVar = (rce) this.b;
-                if (jxbVar == null) {
-                    gg7.w1(i47Var.k).d4((l8d) tLObject, false);
-                }
-                pm.h3(new eaa(i47Var, jxbVar, tLObject, csbVar, z3, s8dVar3, rceVar));
-                break;
-            case 3:
-                pm.h3(new oaa(this.d, (Object) tLObject, this.e, this.b, (Serializable) this.f, this.c, (byte) 0));
-                break;
-            case 4:
-                hba hbaVar = (hba) this.d;
-                boolean z4 = this.c;
-                z77 z77Var = (z77) this.e;
-                y8e y8eVar = (y8e) this.b;
-                e eVar = (e) this.f;
-                if (jxbVar == null) {
-                    if (z4 && z77Var != null) {
-                        z77Var.B2 = true;
-                    }
-                    hbaVar.getMessagesController().d4((g8d) tLObject, false);
-                    pm.h3(new ft1(hbaVar, z77Var));
-                    break;
-                } else {
-                    if (nf4.r(jxbVar.text)) {
-                        String str2 = jxbVar.text;
-                        sd7 sd7Var = new sd7(hbaVar, y8eVar, z77Var, eVar, z4);
-                        if (z77Var != null) {
-                            w5c w5cVar = y8eVar.rich_message;
-                            if (w5cVar instanceof x5c) {
-                                x5c x5cVar = (x5c) w5cVar;
-                                ArrayList arrayList4 = new ArrayList(x5cVar.documents.size() + x5cVar.photos.size());
-                                arrayList4.addAll(x5cVar.photos);
-                                arrayList4.addAll(x5cVar.documents);
-                                if (!arrayList4.isEmpty()) {
-                                    int c = nf4.c(str2);
-                                    if (c < 0 || c >= arrayList4.size()) {
-                                        c = 0;
-                                    }
-                                    hbaVar.getFileRefController().u(new Object[]{arrayList4.get(c), sd7Var}, z77Var);
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                    pm.h3(new s2a((Object) hbaVar, (Object) z77Var, (byte) 6));
-                    if (eVar != null) {
-                        pm.h3(new w8a(hbaVar, jxbVar, eVar, y8eVar, (byte) 1));
-                        break;
-                    }
-                }
-                break;
-            case 5:
-                Utilities.d.b(new eaa((hoa) this.d, tLObject, (l6c) this.e, (pk9) this.b, jxbVar, this.c, (String) this.f));
-                break;
-            default:
-                pm.h3(new eaa((nef) this.d, jxbVar, this.c, tLObject, (byte[]) this.e, (String) this.b, (med) this.f));
-                break;
+    public pg2(g09 g09Var, long j, aif aifVar) {
+        this.e = g09Var;
+        this.f = j;
+        this.h = aifVar;
+        og2 og2Var = new og2(this, (byte) 0);
+        if (g09Var.a) {
+            og2Var.run();
+        } else {
+            ((ArrayList) g09Var.d).add(og2Var);
         }
     }
 
-    public /* synthetic */ pg2(i47 i47Var, csb csbVar, boolean z, s8d s8dVar, rce rceVar) {
-        this.a = (byte) 2;
-        this.d = i47Var;
-        this.e = csbVar;
-        this.c = z;
-        this.f = s8dVar;
-        this.b = rceVar;
+    @Override // lgf, org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        yja E = this.simpleActionBar.E();
+        getResourceProvider();
+        zja a = E.a(0, R.drawable.outline_header_search);
+        a.O();
+        a.H0 = new m30(this, (byte) 6);
+        this.r = a;
+        a.setSearchFieldHint(md6.M0(2131745365, null));
+        this.r.setContentDescription(md6.M0(2131745365, null));
+        this.r.setVisibility(8);
+        setHasOwnBackground(true);
+        super.createView(context);
+        this.a.z1();
+        this.a.setSectionsDrawBackground(true);
+        return this.fragmentView;
     }
 
-    public /* synthetic */ pg2(hba hbaVar, fee feeVar, wu1 wu1Var, String str, boolean z) {
-        this.a = (byte) 3;
-        this.d = hbaVar;
-        this.e = feeVar;
-        this.b = wu1Var;
-        this.f = str;
-        this.c = z;
+    @Override // lgf
+    public final void e0(ArrayList arrayList, jgf jgfVar) {
+        boolean isEmpty = TextUtils.isEmpty(this.n);
+        long j = this.f;
+        if (isEmpty && j != 0) {
+            zef c = zef.c(1, R.drawable.msg_archive_hide, md6.M0(2131751158, null));
+            c.s = true;
+            arrayList.add(c);
+            arrayList.add(zef.E(null));
+        }
+        if (TextUtils.isEmpty(this.n)) {
+            arrayList.add(zef.v(md6.M0(2131751157, null)));
+        }
+        ArrayList arrayList2 = (ArrayList) this.e.e;
+        int size = arrayList2.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            jlb jlbVar = (jlb) obj;
+            if (jlbVar != null && !lc2.n0(jlbVar)) {
+                i++;
+                if (!TextUtils.isEmpty(this.n)) {
+                    String lowerCase = this.n.toLowerCase();
+                    String N3 = pm.N3(lowerCase);
+                    String lowerCase2 = jlbVar.title.toLowerCase();
+                    String N32 = pm.N3(lowerCase2);
+                    if (!lowerCase2.startsWith(lowerCase) && !sr2.A(" ", lowerCase, lowerCase2) && !N32.startsWith(N3) && !N32.contains(" ".concat(N3))) {
+                    }
+                }
+                long j2 = jlbVar.id;
+                zef zefVar = new zef(11);
+                zefVar.x = true;
+                zefVar.y = -j2;
+                zefVar.N(j == j2);
+                arrayList.add(zefVar);
+            }
+        }
+        if (TextUtils.isEmpty(this.n) && i == 0) {
+            zef c2 = zef.c(2, R.drawable.msg_channel_create, md6.M0(2131751155, null));
+            c2.r = true;
+            arrayList.add(c2);
+        }
+        arrayList.add(zef.E(null));
+        zja zjaVar = this.r;
+        if (zjaVar != null) {
+            zjaVar.setVisibility(i > 5 ? 0 : 8);
+        }
     }
 
-    public /* synthetic */ pg2(Object obj, Object obj2, Object obj3, boolean z, Object obj4, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.b = obj3;
-        this.c = z;
-        this.f = obj4;
+    @Override // lgf
+    public final CharSequence g0() {
+        return md6.M0(2131751154, null);
     }
 
-    public /* synthetic */ pg2(Object obj, boolean z, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = z;
-        this.e = obj2;
-        this.b = obj3;
-        this.f = obj4;
+    @Override // org.telegram.ui.ActionBar.e
+    public final a89 getListViewForSimpleGlass() {
+        return this.a;
+    }
+
+    @Override // lgf
+    public final void h0(zef zefVar, View view) {
+        int i = zefVar.d;
+        aif aifVar = this.h;
+        if (i == 1) {
+            aifVar.a(null);
+            finishFragment();
+            return;
+        }
+        if (i != 2) {
+            if (zefVar.a == 12) {
+                finishFragment();
+                aifVar.a(getMessagesController().O0(Long.valueOf(-zefVar.y)));
+                return;
+            }
+            return;
+        }
+        this.s = true;
+        SharedPreferences g1 = rd7.g1();
+        boolean z = i21.a;
+        presentFragment(new x8(0));
+        g1.edit().putBoolean("channel_intro", true).apply();
+    }
+
+    @Override // lgf
+    public final boolean i0(zef zefVar, View view) {
+        return false;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onResume() {
+        super.onResume();
+        if (this.s) {
+            g09 g09Var = this.e;
+            g09Var.a = false;
+            ((ArrayList) g09Var.d).add(new og2(this, (byte) 1));
+            this.s = false;
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

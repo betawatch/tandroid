@@ -2,9 +2,9 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class yb extends gya {
+public final class yb extends ita {
     public final /* synthetic */ byte r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -13,87 +13,87 @@ public final class yb extends gya {
         this.r = b;
     }
 
-    @Override // gya
+    @Override // ita
     public final void a() {
         switch (this.r) {
             case 0:
                 super.a();
-                fya fyaVar = this.a;
-                fyaVar.q = true;
-                fyaVar.J = false;
-                fyaVar.K = true;
-                fyaVar.H = true;
-                fyaVar.c();
+                hta htaVar = this.a;
+                htaVar.q = true;
+                htaVar.J = false;
+                htaVar.K = true;
+                htaVar.H = true;
+                htaVar.c();
                 break;
             case 1:
                 super.a();
-                fya fyaVar2 = this.a;
-                fyaVar2.q = true;
-                fyaVar2.J = false;
-                fyaVar2.K = true;
-                fyaVar2.H = true;
-                fyaVar2.c();
+                hta htaVar2 = this.a;
+                htaVar2.q = true;
+                htaVar2.J = false;
+                htaVar2.K = true;
+                htaVar2.H = true;
+                htaVar2.c();
                 break;
             case 2:
-                fya fyaVar3 = this.a;
-                fyaVar3.q = true;
-                fyaVar3.J = false;
-                fyaVar3.H = true;
-                fyaVar3.I = true;
-                fyaVar3.k = pm.M(-14.0f);
-                fya fyaVar4 = this.a;
-                fyaVar4.x = (short) 2000;
-                fyaVar4.y = (short) 3000;
-                fyaVar4.r = (byte) 16;
-                fyaVar4.G = false;
-                fyaVar4.N = 28;
-                fyaVar4.P = ave.vk;
-                fyaVar4.c();
+                hta htaVar3 = this.a;
+                htaVar3.q = true;
+                htaVar3.J = false;
+                htaVar3.H = true;
+                htaVar3.I = true;
+                htaVar3.k = pm.M(-14.0f);
+                hta htaVar4 = this.a;
+                htaVar4.x = (short) 2000;
+                htaVar4.y = (short) 3000;
+                htaVar4.r = (byte) 16;
+                htaVar4.G = false;
+                htaVar4.N = 28;
+                htaVar4.P = eve.vk;
+                htaVar4.c();
                 break;
             case 3:
-                c65 c65Var = new c65(50);
-                this.a = c65Var;
-                c65Var.N = 100;
-                c65Var.L = false;
-                c65Var.G = false;
-                c65Var.J = true;
-                c65Var.H = true;
-                c65Var.I = false;
-                c65Var.r = (byte) 4;
-                c65Var.w = 0.98f;
-                c65Var.v = 0.98f;
-                c65Var.u = 0.98f;
-                c65Var.c();
+                g45 g45Var = new g45(50);
+                this.a = g45Var;
+                g45Var.N = 100;
+                g45Var.L = false;
+                g45Var.G = false;
+                g45Var.J = true;
+                g45Var.H = true;
+                g45Var.I = false;
+                g45Var.r = (byte) 4;
+                g45Var.w = 0.98f;
+                g45Var.v = 0.98f;
+                g45Var.u = 0.98f;
+                g45Var.c();
                 break;
             case 4:
-                fya fyaVar5 = this.a;
-                fyaVar5.q = true;
-                fyaVar5.J = false;
-                fyaVar5.H = true;
-                fyaVar5.I = true;
-                fyaVar5.k = pm.M(-14.0f);
-                fya fyaVar6 = this.a;
-                fyaVar6.x = (short) 2000;
-                fyaVar6.y = (short) 3000;
-                fyaVar6.r = (byte) 16;
-                fyaVar6.G = false;
-                fyaVar6.N = 28;
-                fyaVar6.P = ave.vk;
-                fyaVar6.c();
+                hta htaVar5 = this.a;
+                htaVar5.q = true;
+                htaVar5.J = false;
+                htaVar5.H = true;
+                htaVar5.I = true;
+                htaVar5.k = pm.M(-14.0f);
+                hta htaVar6 = this.a;
+                htaVar6.x = (short) 2000;
+                htaVar6.y = (short) 3000;
+                htaVar6.r = (byte) 16;
+                htaVar6.G = false;
+                htaVar6.N = 28;
+                htaVar6.P = eve.vk;
+                htaVar6.c();
                 break;
             default:
                 super.a();
-                fya fyaVar7 = this.a;
-                fyaVar7.q = true;
-                fyaVar7.J = false;
-                fyaVar7.K = true;
-                fyaVar7.H = true;
-                fyaVar7.c();
+                hta htaVar7 = this.a;
+                htaVar7.q = true;
+                htaVar7.J = false;
+                htaVar7.K = true;
+                htaVar7.H = true;
+                htaVar7.c();
                 break;
         }
     }
 
-    @Override // gya
+    @Override // ita
     public final int getStarsRectWidth() {
         switch (this.r) {
             case 0:
@@ -108,7 +108,7 @@ public final class yb extends gya {
         }
     }
 
-    @Override // gya, android.view.View
+    @Override // ita, android.view.View
     public final void onMeasure(int i, int i2) {
         switch (this.r) {
             case 2:

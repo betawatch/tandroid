@@ -1,35 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class eb0 {
-    public gb0 a;
-    public String b;
-    public String c;
-    public long d;
-    public byte e;
+public final class eb0 extends dz2 {
+    public final fb0 a;
+    public final String b;
+    public final String c;
+    public final long d;
 
-    public final fb0 a() {
-        gb0 gb0Var;
-        String str;
-        String str2;
-        if (this.e == 1 && (gb0Var = this.a) != null && (str = this.b) != null && (str2 = this.c) != null) {
-            return new fb0(gb0Var, str, str2, this.d);
+    public eb0(fb0 fb0Var, String str, String str2, long j) {
+        this.a = fb0Var;
+        this.b = str;
+        this.c = str2;
+        this.d = j;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" rolloutVariant");
+        if (!(obj instanceof dz2)) {
+            return false;
         }
-        if (this.b == null) {
-            sb.append(" parameterKey");
-        }
-        if (this.c == null) {
-            sb.append(" parameterValue");
-        }
-        if ((this.e & 1) == 0) {
-            sb.append(" templateVersion");
-        }
-        une.b(os2.o("Missing required properties:", sb));
-        return null;
+        eb0 eb0Var = (eb0) ((dz2) obj);
+        return this.a.equals(eb0Var.a) && this.b.equals(eb0Var.b) && this.c.equals(eb0Var.c) && this.d == eb0Var.d;
+    }
+
+    public final int hashCode() {
+        int hashCode = (((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003;
+        long j = this.d;
+        return hashCode ^ ((int) ((j >>> 32) ^ j));
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("RolloutAssignment{rolloutVariant=");
+        sb.append(this.a);
+        sb.append(", parameterKey=");
+        sb.append(this.b);
+        sb.append(", parameterValue=");
+        sb.append(this.c);
+        sb.append(", templateVersion=");
+        return tm6.s(sb, this.d, "}");
     }
 }

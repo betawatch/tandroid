@@ -1,143 +1,263 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.view.WindowManager;
-import android.widget.ImageView;
-import java.util.ArrayList;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.s;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gn1 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class gn1 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ ku1 b;
 
-    public /* synthetic */ gn1(Object obj, float f, byte b) {
+    public /* synthetic */ gn1(ku1 ku1Var, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = f;
+        this.b = ku1Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, bvb bvbVar) {
         byte b = this.a;
-        float f = this.b;
-        Object obj = this.c;
+        final byte b2 = 0;
+        final ku1 ku1Var = this.b;
         switch (b) {
             case 0:
-                wu1 wu1Var = (wu1) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wu1Var.g9 = floatValue;
-                wu1Var.k9 = floatValue / f;
-                View view = wu1Var.fragmentView;
-                if (view != null) {
-                    view.invalidate();
-                    break;
-                }
+                pm.h3(new Runnable() { // from class: wn1
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        boolean z = false;
+                        switch (b2) {
+                            case 0:
+                                ku1 ku1Var2 = ku1Var;
+                                TLObject tLObject2 = tLObject;
+                                if (tLObject2 != null) {
+                                    jvb jvbVar = (jvb) tLObject2;
+                                    try {
+                                        ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", jvbVar.link));
+                                        if (d41.a(ku1Var2)) {
+                                            d41 b0 = d41.b0(ku1Var2);
+                                            if (!ku1Var2.u8() && jvbVar.link.contains("/c/")) {
+                                                z = true;
+                                            }
+                                            b0.k(z).j();
+                                            break;
+                                        }
+                                    } catch (Exception e) {
+                                        xc4.g(e, true);
+                                        return;
+                                    }
+                                }
+                                break;
+                            case 1:
+                                ku1 ku1Var3 = ku1Var;
+                                TLObject tLObject3 = tLObject;
+                                ku1Var3.L5 = 0;
+                                if (tLObject3 == null && ku1Var3.getParentActivity() != null) {
+                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ku1Var3.Na, ku1Var3.getParentActivity());
+                                    alertDialog$Builder.a.V = md6.M0(R.string.AppName, null);
+                                    alertDialog$Builder.a.X = md6.M0(2131751194, null);
+                                    alertDialog$Builder.j(md6.M0(2131747363, null), null);
+                                    ku1Var3.showDialog(alertDialog$Builder.a);
+                                    pr1 pr1Var = ku1Var3.e0;
+                                    if (pr1Var != null) {
+                                        pr1Var.U1(null, null, false);
+                                        ku1Var3.M7(true);
+                                        break;
+                                    }
+                                }
+                                break;
+                            case 2:
+                                ku1Var.E8(tLObject);
+                                break;
+                            default:
+                                ku1Var.y9(tLObject);
+                                break;
+                        }
+                    }
+                });
                 break;
             case 1:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
-                float f2 = ChatActivityEnterView.s9;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ux1 ux1Var = chatActivityEnterView.I0;
-                if (ux1Var != null) {
-                    ux1Var.setAlpha(1.0f - floatValue2);
-                }
-                qw1 qw1Var = chatActivityEnterView.Q4;
-                float V1 = pm.V1(1.0f, 0.6f, floatValue2);
-                qw1Var.getClass();
-                ChatActivityEnterView chatActivityEnterView2 = qw1Var.b;
-                chatActivityEnterView2.h = V1;
-                chatActivityEnterView2.F2();
-                qw1 qw1Var2 = chatActivityEnterView.S4;
-                qw1Var2.getClass();
-                ChatActivityEnterView chatActivityEnterView3 = qw1Var2.b;
-                chatActivityEnterView3.n = (1.0f - floatValue2) * f;
-                chatActivityEnterView3.F2();
+                final byte b3 = 1;
+                pm.h3(new Runnable() { // from class: wn1
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        boolean z = false;
+                        switch (b3) {
+                            case 0:
+                                ku1 ku1Var2 = ku1Var;
+                                TLObject tLObject2 = tLObject;
+                                if (tLObject2 != null) {
+                                    jvb jvbVar = (jvb) tLObject2;
+                                    try {
+                                        ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", jvbVar.link));
+                                        if (d41.a(ku1Var2)) {
+                                            d41 b0 = d41.b0(ku1Var2);
+                                            if (!ku1Var2.u8() && jvbVar.link.contains("/c/")) {
+                                                z = true;
+                                            }
+                                            b0.k(z).j();
+                                            break;
+                                        }
+                                    } catch (Exception e) {
+                                        xc4.g(e, true);
+                                        return;
+                                    }
+                                }
+                                break;
+                            case 1:
+                                ku1 ku1Var3 = ku1Var;
+                                TLObject tLObject3 = tLObject;
+                                ku1Var3.L5 = 0;
+                                if (tLObject3 == null && ku1Var3.getParentActivity() != null) {
+                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ku1Var3.Na, ku1Var3.getParentActivity());
+                                    alertDialog$Builder.a.V = md6.M0(R.string.AppName, null);
+                                    alertDialog$Builder.a.X = md6.M0(2131751194, null);
+                                    alertDialog$Builder.j(md6.M0(2131747363, null), null);
+                                    ku1Var3.showDialog(alertDialog$Builder.a);
+                                    pr1 pr1Var = ku1Var3.e0;
+                                    if (pr1Var != null) {
+                                        pr1Var.U1(null, null, false);
+                                        ku1Var3.M7(true);
+                                        break;
+                                    }
+                                }
+                                break;
+                            case 2:
+                                ku1Var.E8(tLObject);
+                                break;
+                            default:
+                                ku1Var.y9(tLObject);
+                                break;
+                        }
+                    }
+                });
                 break;
             case 2:
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ChatActivityEnterView chatActivityEnterView4 = (ChatActivityEnterView) ((v7) obj).c;
-                qw1 qw1Var3 = chatActivityEnterView4.Q4;
-                float V12 = pm.V1(0.6f, 1.0f, floatValue3);
-                qw1Var3.getClass();
-                ChatActivityEnterView chatActivityEnterView5 = qw1Var3.b;
-                chatActivityEnterView5.h = V12;
-                chatActivityEnterView5.F2();
-                qw1 qw1Var4 = chatActivityEnterView4.S4;
-                qw1Var4.getClass();
-                ChatActivityEnterView chatActivityEnterView6 = qw1Var4.b;
-                chatActivityEnterView6.n = f * floatValue3;
-                chatActivityEnterView6.F2();
-                break;
+                if (bvbVar == null) {
+                    ku1Var.getMessagesController().d4((k8d) tLObject, false);
+                    break;
+                } else {
+                    ku1Var.getClass();
+                    break;
+                }
             case 3:
-                ((i72) obj).T.setTranslationY(pm.V1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                final byte b4 = 2;
+                pm.h3(new Runnable() { // from class: wn1
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        boolean z = false;
+                        switch (b4) {
+                            case 0:
+                                ku1 ku1Var2 = ku1Var;
+                                TLObject tLObject2 = tLObject;
+                                if (tLObject2 != null) {
+                                    jvb jvbVar = (jvb) tLObject2;
+                                    try {
+                                        ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", jvbVar.link));
+                                        if (d41.a(ku1Var2)) {
+                                            d41 b0 = d41.b0(ku1Var2);
+                                            if (!ku1Var2.u8() && jvbVar.link.contains("/c/")) {
+                                                z = true;
+                                            }
+                                            b0.k(z).j();
+                                            break;
+                                        }
+                                    } catch (Exception e) {
+                                        xc4.g(e, true);
+                                        return;
+                                    }
+                                }
+                                break;
+                            case 1:
+                                ku1 ku1Var3 = ku1Var;
+                                TLObject tLObject3 = tLObject;
+                                ku1Var3.L5 = 0;
+                                if (tLObject3 == null && ku1Var3.getParentActivity() != null) {
+                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ku1Var3.Na, ku1Var3.getParentActivity());
+                                    alertDialog$Builder.a.V = md6.M0(R.string.AppName, null);
+                                    alertDialog$Builder.a.X = md6.M0(2131751194, null);
+                                    alertDialog$Builder.j(md6.M0(2131747363, null), null);
+                                    ku1Var3.showDialog(alertDialog$Builder.a);
+                                    pr1 pr1Var = ku1Var3.e0;
+                                    if (pr1Var != null) {
+                                        pr1Var.U1(null, null, false);
+                                        ku1Var3.M7(true);
+                                        break;
+                                    }
+                                }
+                                break;
+                            case 2:
+                                ku1Var.E8(tLObject);
+                                break;
+                            default:
+                                ku1Var.y9(tLObject);
+                                break;
+                        }
+                    }
+                });
                 break;
             case 4:
-                ArrayList arrayList = (ArrayList) obj;
-                float floatValue4 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                for (int i = 0; i < arrayList.size(); i++) {
-                    View view2 = (View) arrayList.get(i);
-                    if (view2 != null) {
-                        view2.setTranslationY(f * floatValue4);
-                    }
-                }
-                break;
-            case 5:
-                do4 do4Var = (do4) obj;
-                WindowManager.LayoutParams layoutParams = do4Var.g;
-                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                do4Var.F = floatValue5;
-                layoutParams.x = (int) floatValue5;
-                do4Var.k.setAlpha((1.0f - valueAnimator.getAnimatedFraction()) * f);
-                do4Var.v();
-                break;
-            case 6:
-                s sVar = (s) obj;
-                float exp = (float) Math.exp(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                sVar.e2 = exp;
-                float f3 = (exp - 1.0f) / (f - 1.0f);
-                sVar.E0 = f3;
-                sVar.W.G(f3);
-                break;
-            case 7:
-                ((fn8) obj).V.setTranslationY(pm.V1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
-                break;
-            case 8:
-                g29 g29Var = (g29) obj;
-                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float V13 = pm.V1(0.0f, f, floatValue6);
-                g29Var.a.setTranslationX(V13);
-                g29Var.b.setTranslationX(V13);
-                ImageView imageView = g29Var.c;
-                imageView.setTranslationX(V13);
-                xg2 xg2Var = g29Var.f;
-                xg2Var.setTranslationX((rf6.a0 ? pm.M(32.0f) : -pm.M(32.0f)) + V13);
-                float f4 = (floatValue6 * 0.5f) + 0.5f;
-                xg2Var.setScaleX(f4);
-                xg2Var.setScaleY(f4);
-                xg2Var.setAlpha(floatValue6);
-                float f5 = 1.0f - floatValue6;
-                float f6 = (f5 * 0.5f) + 0.5f;
-                imageView.setScaleX(f6);
-                imageView.setScaleY(f6);
-                imageView.setAlpha(f5);
-                break;
-            case 9:
-                dyf dyfVar = (dyf) obj;
-                dyfVar.getClass();
-                dyfVar.R = ((((Float) valueAnimator.getAnimatedValue()).floatValue() * 240.0f) + f) % 360.0f;
-                dyfVar.a.invalidate();
+                ku1Var.O8(tLObject);
                 break;
             default:
-                l2g l2gVar = (l2g) obj;
-                float floatValue7 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                l2gVar.c = l2gVar.c();
-                l2gVar.d = f * floatValue7;
-                l2gVar.s = floatValue7 > 0.0f;
+                final byte b5 = 3;
+                pm.h3(new Runnable() { // from class: wn1
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        boolean z = false;
+                        switch (b5) {
+                            case 0:
+                                ku1 ku1Var2 = ku1Var;
+                                TLObject tLObject2 = tLObject;
+                                if (tLObject2 != null) {
+                                    jvb jvbVar = (jvb) tLObject2;
+                                    try {
+                                        ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", jvbVar.link));
+                                        if (d41.a(ku1Var2)) {
+                                            d41 b0 = d41.b0(ku1Var2);
+                                            if (!ku1Var2.u8() && jvbVar.link.contains("/c/")) {
+                                                z = true;
+                                            }
+                                            b0.k(z).j();
+                                            break;
+                                        }
+                                    } catch (Exception e) {
+                                        xc4.g(e, true);
+                                        return;
+                                    }
+                                }
+                                break;
+                            case 1:
+                                ku1 ku1Var3 = ku1Var;
+                                TLObject tLObject3 = tLObject;
+                                ku1Var3.L5 = 0;
+                                if (tLObject3 == null && ku1Var3.getParentActivity() != null) {
+                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ku1Var3.Na, ku1Var3.getParentActivity());
+                                    alertDialog$Builder.a.V = md6.M0(R.string.AppName, null);
+                                    alertDialog$Builder.a.X = md6.M0(2131751194, null);
+                                    alertDialog$Builder.j(md6.M0(2131747363, null), null);
+                                    ku1Var3.showDialog(alertDialog$Builder.a);
+                                    pr1 pr1Var = ku1Var3.e0;
+                                    if (pr1Var != null) {
+                                        pr1Var.U1(null, null, false);
+                                        ku1Var3.M7(true);
+                                        break;
+                                    }
+                                }
+                                break;
+                            case 2:
+                                ku1Var.E8(tLObject);
+                                break;
+                            default:
+                                ku1Var.y9(tLObject);
+                                break;
+                        }
+                    }
+                });
                 break;
         }
     }

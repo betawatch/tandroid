@@ -3,16 +3,16 @@
 import android.os.Build;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class gl {
     public final String a;
     public final String b;
     public final String c;
-    public final pt8 d;
+    public final mq8 d;
     public final ArrayList e;
 
-    public gl(String str, String str2, String str3, pt8 pt8Var, ArrayList arrayList) {
+    public gl(String str, String str2, String str3, mq8 mq8Var, ArrayList arrayList) {
         String str4 = Build.MANUFACTURER;
         str2.getClass();
         str3.getClass();
@@ -20,7 +20,7 @@ public final class gl {
         this.a = str;
         this.b = str2;
         this.c = str3;
-        this.d = pt8Var;
+        this.d = mq8Var;
         this.e = arrayList;
     }
 
@@ -32,15 +32,15 @@ public final class gl {
             return false;
         }
         gl glVar = (gl) obj;
-        if (!this.a.equals(glVar.a) || !lv5.a(this.b, glVar.b) || !lv5.a(this.c, glVar.c)) {
+        if (!this.a.equals(glVar.a) || !mt5.a(this.b, glVar.b) || !mt5.a(this.c, glVar.c)) {
             return false;
         }
         String str = Build.MANUFACTURER;
-        return lv5.a(str, str) && this.d.equals(glVar.d) && this.e.equals(glVar.e);
+        return mt5.a(str, str) && this.d.equals(glVar.d) && this.e.equals(glVar.e);
     }
 
     public final int hashCode() {
-        return this.e.hashCode() + ((this.d.hashCode() + os2.k(os2.k(os2.k(this.a.hashCode() * 31, 31, this.b), 31, this.c), 31, Build.MANUFACTURER)) * 31);
+        return this.e.hashCode() + ((this.d.hashCode() + sr2.k(sr2.k(sr2.k(this.a.hashCode() * 31, 31, this.b), 31, this.c), 31, Build.MANUFACTURER)) * 31);
     }
 
     public final String toString() {

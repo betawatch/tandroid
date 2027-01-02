@@ -1,28 +1,24 @@
 // default package
 
-import org.telegram.messenger.voip.Instance;
+import android.view.ScrollFeedbackProvider;
+import androidx.core.widget.NestedScrollView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class hu9 implements Instance.OnStateUpdatedListener {
-    public final /* synthetic */ iu9 a;
+public final class hu9 implements iu9 {
+    public final ScrollFeedbackProvider a;
 
-    public hu9(iu9 iu9Var) {
-        this.a = iu9Var;
+    public hu9(NestedScrollView nestedScrollView) {
+        this.a = ScrollFeedbackProvider.createProvider(nestedScrollView);
     }
 
-    @Override // org.telegram.messenger.voip.Instance.OnStateUpdatedListener
-    public final void onStateUpdated(int i, boolean z) {
-        qe4.b("[LivePlayer] connectionState = " + i);
-        iu9 iu9Var = this.a;
-        boolean z2 = true;
-        if (i != 3 && i != 1 && i != 2) {
-            z2 = false;
-        }
-        if (iu9Var.J == z2) {
-            return;
-        }
-        iu9Var.J = z2;
-        pm.h3(new gd6(iu9Var, (byte) 3));
+    @Override // iu9
+    public final void onScrollLimit(int i, int i2, int i3, boolean z) {
+        this.a.onScrollLimit(i, i2, i3, z);
+    }
+
+    @Override // iu9
+    public final void onScrollProgress(int i, int i2, int i3, int i4) {
+        this.a.onScrollProgress(i, i2, i3, i4);
     }
 }

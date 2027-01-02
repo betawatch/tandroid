@@ -1,23 +1,7 @@
 // default package
 
-import android.graphics.Bitmap;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class t4g {
-    public final lkf a;
-    public int b;
-    public Bitmap c;
-
-    public t4g(byte b) {
-        switch (b) {
-            case 1:
-                this.a = new lkf();
-                break;
-            default:
-                this.a = new lkf();
-                this.b = -1;
-                break;
-        }
-    }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public interface t4g {
+    void e(int i, int i2);
 }

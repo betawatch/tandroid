@@ -1,175 +1,118 @@
 // default package
 
-import android.os.Handler;
-import android.text.TextUtils;
-import j$.util.Objects;
-import java.io.File;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.ui.Wallet.c;
+import android.app.Activity;
+import android.content.Context;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class db1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class db1 extends ny0 {
+    public final /* synthetic */ byte k1 = 0;
+    public Object l1;
+    public Object m1;
+    public Object n1;
 
-    public /* synthetic */ db1(bx2 bx2Var, String str, File file, boolean z, boolean z2) {
-        this.a = (byte) 1;
-        this.d = bx2Var;
-        this.e = str;
-        this.b = z;
-        this.c = z2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public db1(Activity activity, hm5[] hm5VarArr, int i, gb1 gb1Var) {
+        super(activity, false);
+        this.m1 = hm5VarArr;
+        this.n1 = gb1Var;
+        hm5VarArr[0].setFragmentStack(new ArrayList());
+        cb1 cb1Var = new cb1(this, i);
+        this.l1 = cb1Var;
+        cb1Var.H = true;
+        ((ActionBarLayout) hm5VarArr[0]).b(-1, cb1Var);
+        ((ActionBarLayout) hm5VarArr[0]).e0();
+        ViewGroup view = hm5VarArr[0].getView();
+        int i2 = this.v0;
+        view.setPadding(i2, 0, i2, 0);
+        cb1Var.R = gb1Var;
+        if (gb1Var.x0() != null) {
+            cb1Var.c.setText(gb1Var.x0());
+        }
+        this.b = hm5VarArr[0].getView();
+        this.x0 = false;
+        setOnDismissListener(new n1(this, (byte) 10));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        eg4 eg4Var;
-        eg4 eg4Var2;
-        NativeInstance nativeInstance;
-        switch (this.a) {
+    public final void A0() {
+        tvd tvdVar = new tvd();
+        qfb qfbVar = (qfb) this.l1;
+        tvdVar.encrypted_requests_disabled = qfbVar.encrypted_requests_disabled;
+        tvdVar.call_requests_disabled = qfbVar.call_requests_disabled;
+        tvdVar.flags = 3;
+        tvdVar.hash = qfbVar.hash;
+        ConnectionsManager.getInstance(this.a).sendRequest(tvdVar, new gf1((byte) 2));
+    }
+
+    @Override // ny0, android.app.Dialog, android.content.DialogInterface, sh0
+    public final void dismiss() {
+        switch (this.k1) {
             case 0:
-                ((CameraController) this.d).lambda$stopVideoRecording$17(this.e, this.b, this.c);
-                break;
-            case 1:
-                bx2 bx2Var = (bx2) this.d;
-                String str = (String) this.e;
-                boolean z = this.b;
-                boolean z2 = this.c;
-                dx2 dx2Var = bx2Var.b;
-                dx2Var.i0 = false;
-                dx2Var.j0 = str;
-                if (str == null) {
-                    dx2Var.j0 = "";
-                }
-                dx2Var.k0 = z;
-                dx2Var.f(z2, true);
-                break;
-            case 2:
-                k44 k44Var = (k44) this.d;
-                boolean z3 = this.b;
-                String str2 = (String) this.e;
-                boolean z4 = this.c;
-                le4 le4Var = (le4) k44Var.e;
-                if (z3) {
-                    le4Var.n.remove(str2);
-                } else {
-                    le4Var.h.remove(str2);
-                }
-                pe peVar = ((le4) k44Var.e).I;
-                if (peVar != null) {
-                    Utilities.d.b(new vs1((Object) peVar, peVar.b, (Object) str2, z3, (byte) 6));
-                }
-                le4 le4Var2 = (le4) k44Var.e;
-                if (!z4) {
-                    int i = le4Var2.r - 1;
-                    le4Var2.r = i;
-                    if (i < 1 && (eg4Var = (eg4) le4Var2.e.poll()) != null) {
-                        ((le4) k44Var.e).r++;
-                        eg4Var.c();
-                        break;
-                    }
-                } else {
-                    int i2 = le4Var2.s - 1;
-                    le4Var2.s = i2;
-                    if (i2 < 1 && (eg4Var2 = (eg4) le4Var2.f.poll()) != null) {
-                        ((le4) k44Var.e).s++;
-                        eg4Var2.c();
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                c cVar = (c) this.d;
-                yjf yjfVar = (yjf) this.e;
-                boolean z5 = this.b;
-                boolean z6 = this.c;
-                bcd bcdVar = (bcd) cVar.e;
-                l85 l85Var = cVar.c;
-                if (l85Var == null || !TextUtils.equals(l85Var.c, bcdVar.address) || !cVar.c.f(bcdVar.public_key)) {
-                    cVar.H(z5, z6, false, new p((Object) cVar, (Object) yjfVar, (Object) bcdVar, (byte) 14));
-                    break;
-                } else {
-                    yjfVar.a(null);
-                    break;
-                }
-            case 4:
-                sca scaVar = (sca) this.d;
-                boolean z7 = this.b;
-                String str3 = (String) this.e;
-                boolean z8 = this.c;
-                pm.g(z7 ? str3.substring(7) : str3);
-                if (!str3.startsWith("@")) {
-                    if (!z8) {
-                        scaVar.h().k(false).j();
-                        break;
-                    } else {
-                        scaVar.h().i(rf6.M0(2131749004, null)).j();
-                        break;
-                    }
-                } else {
-                    scaVar.h().i(rf6.M0(2131743078, null)).j();
-                    break;
-                }
-            case 5:
-                iu9 iu9Var = (iu9) this.d;
-                NativeInstance nativeInstance2 = (NativeInstance) this.e;
-                boolean z9 = this.b;
-                boolean z10 = this.c;
-                boolean z11 = iu9Var.w;
-                if (!z11 && (nativeInstance = iu9Var.S) == nativeInstance2 && !z9 && !iu9Var.h) {
-                    if (!z10) {
-                        n11 n11Var = iu9Var.b0;
-                        if (n11Var != null) {
-                            n11Var.k();
-                            iu9Var.b0 = null;
-                        }
-                        iu9Var.c0 = false;
-                        break;
-                    } else if (!z11 && nativeInstance != null && iu9Var.b0 == null) {
-                        n11 n11Var2 = new n11(iu9Var.e, iu9Var.f, iu9Var.k(), iu9Var.S, new du9(iu9Var, nativeInstance));
-                        iu9Var.b0 = n11Var2;
-                        n11Var2.b.post(new yhf(n11Var2, a.o(), (byte) 6));
-                        iu9Var.N();
-                        n11 n11Var3 = iu9Var.b0;
-                        Handler handler = n11Var3.b;
-                        e11 e11Var = n11Var3.d;
-                        Objects.requireNonNull(e11Var);
-                        handler.post(new n01(e11Var, (byte) 6));
-                        break;
-                    }
-                }
+                super.dismiss();
+                ((hm5[]) this.m1)[0] = null;
+                ((gb1) this.n1).onDismiss();
                 break;
             default:
-                txf txfVar = (txf) this.d;
-                AtomicBoolean atomicBoolean = (AtomicBoolean) this.e;
-                boolean z12 = this.b;
-                boolean z13 = this.c;
-                atomicBoolean.set(false);
-                ((k49) txfVar.c).z0(z12, z13);
+                super.dismiss();
                 break;
         }
     }
 
-    public /* synthetic */ db1(Object obj, Object obj2, boolean z, boolean z2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.b = z;
-        this.c = z2;
+    @Override // ny0, android.app.Dialog
+    public final void onBackPressed() {
+        switch (this.k1) {
+            case 0:
+                hm5[] hm5VarArr = (hm5[]) this.m1;
+                hm5 hm5Var = hm5VarArr[0];
+                if (hm5Var != null && hm5Var.getFragmentStack().size() > 1) {
+                    ((ActionBarLayout) hm5VarArr[0]).F();
+                    break;
+                } else {
+                    super.onBackPressed();
+                    break;
+                }
+                break;
+            default:
+                super.onBackPressed();
+                break;
+        }
     }
 
-    public /* synthetic */ db1(Object obj, boolean z, String str, boolean z2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = z;
-        this.e = str;
-        this.c = z2;
+    @Override // ny0, android.app.Dialog
+    public final void show() {
+        switch (this.k1) {
+            case 1:
+                super.show();
+                ((p39) this.n1).d();
+                break;
+            default:
+                super.show();
+                break;
+        }
+    }
+
+    @Override // ny0
+    public final boolean z() {
+        switch (this.k1) {
+            case 0:
+                return false;
+            default:
+                return super.z();
+        }
+    }
+
+    public final void z0(String str) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
+        alertDialog$Builder.e(new CharSequence[]{md6.M0(2131751690, null)}, new bj((Object) this, (Object) str, (byte) 11));
+        alertDialog$Builder.o();
+    }
+
+    public /* synthetic */ db1(Context context, boolean z) {
+        super(context, z);
     }
 }

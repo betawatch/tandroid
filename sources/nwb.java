@@ -1,38 +1,20 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class nwb extends TLObject {
-    public int from_version;
-    public ArrayList<kwb> keywords = new ArrayList<>();
-    public String lang_code;
-    public int version;
+public abstract class nwb extends TLObject {
+    public int date;
+    public boolean from_admin;
+    public ylc from_id;
+    public int id;
+    public h1d message;
+    public long paid_message_stars;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "emojiKeywordsDifference";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.lang_code = inputSerializedData.readString(z);
-        this.from_version = inputSerializedData.readInt32(z);
-        this.version = inputSerializedData.readInt32(z);
-        this.keywords = Vector.deserialize(inputSerializedData, new nkb((byte) 10), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1556570557);
-        outputSerializedData.writeString(this.lang_code);
-        outputSerializedData.writeInt32(this.from_version);
-        outputSerializedData.writeInt32(this.version);
-        Vector.serialize(outputSerializedData, this.keywords);
+    public static nwb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (nwb) TLObject.TLdeserialize("GroupCallMessage", i != -1870862194 ? i != 445316222 ? null : new owb() : new TLRPC.TL_groupCallMessage_layer216(), inputSerializedData, i, z);
     }
 }

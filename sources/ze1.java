@@ -1,209 +1,179 @@
 // default package
 
-import android.graphics.Color;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.style.BackgroundColorSpan;
-import android.text.style.ForegroundColorSpan;
-import android.text.style.StyleSpan;
-import android.text.style.UnderlineSpan;
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class ze1 {
-    public static final boolean[] A;
-    public static final int[] B;
-    public static final int[] C;
-    public static final int[] D;
-    public static final int[] E;
-    public static final int v = c(2, 2, 2, 0);
-    public static final int w;
-    public static final int[] x;
-    public static final int[] y;
-    public static final int[] z;
-    public final ArrayList a = new ArrayList();
-    public final SpannableStringBuilder b = new SpannableStringBuilder();
-    public boolean c;
-    public boolean d;
-    public int e;
-    public boolean f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
-    public int q;
-    public int r;
-    public int s;
-    public int t;
-    public int u;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class ze1 extends Drawable {
+    public final /* synthetic */ byte a;
+    public float b;
+    public final Drawable c;
+    public final Object d;
 
-    static {
-        int c = c(0, 0, 0, 0);
-        w = c;
-        int c2 = c(0, 0, 0, 3);
-        x = new int[]{0, 0, 0, 0, 0, 2, 0};
-        y = new int[]{0, 0, 0, 0, 0, 0, 2};
-        z = new int[]{3, 3, 3, 3, 3, 3, 1};
-        A = new boolean[]{false, false, false, true, true, true, false};
-        B = new int[]{c, c2, c, c, c2, c, c};
-        C = new int[]{0, 1, 2, 3, 4, 3, 4};
-        D = new int[]{0, 0, 0, 0, 0, 3, 3};
-        E = new int[]{c, c, c, c, c, c2, c2};
+    public ze1(Context context, int i) {
+        this.a = (byte) 2;
+        this.b = 0.75f;
+        this.c = b50.e(context, R.drawable.filled_stream_crown);
+        tre treVar = new tre(String.valueOf(i), 8.0f, pm.r1("fonts/num.otf"));
+        this.d = treVar;
+        treVar.a.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
-    public ze1() {
-        d();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0023  */
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0028  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x002d  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x002a  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0025  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int c(int i, int i2, int i3, int i4) {
-        int i5;
-        a7i.j(i, 4);
-        a7i.j(i2, 4);
-        a7i.j(i3, 4);
-        a7i.j(i4, 4);
-        if (i4 != 0 && i4 != 1) {
-            if (i4 == 2) {
-                i5 = ws7.K1;
-            } else if (i4 == 3) {
-                i5 = 0;
-            }
-            return Color.argb(i5, i <= 1 ? 255 : 0, i2 <= 1 ? 255 : 0, i3 > 1 ? 255 : 0);
-        }
-        i5 = 255;
-        return Color.argb(i5, i <= 1 ? 255 : 0, i2 <= 1 ? 255 : 0, i3 > 1 ? 255 : 0);
-    }
-
-    public final void a(char c) {
-        SpannableStringBuilder spannableStringBuilder = this.b;
-        if (c != '\n') {
-            spannableStringBuilder.append(c);
-            return;
-        }
-        SpannableString b = b();
-        ArrayList arrayList = this.a;
-        arrayList.add(b);
-        spannableStringBuilder.clear();
-        if (this.o != -1) {
-            this.o = 0;
-        }
-        if (this.p != -1) {
-            this.p = 0;
-        }
-        if (this.q != -1) {
-            this.q = 0;
-        }
-        if (this.s != -1) {
-            this.s = 0;
-        }
-        while (true) {
-            if (arrayList.size() < this.j && arrayList.size() < 15) {
-                this.u = arrayList.size();
-                return;
-            }
-            arrayList.remove(0);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        byte b = this.a;
+        Drawable drawable = this.c;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                af1 af1Var = (af1) obj;
+                int i = af1Var.e;
+                Matrix matrix = af1Var.i;
+                af1Var.f = getBounds().width();
+                RectF rectF = pm.P;
+                rectF.set(getBounds());
+                af1Var.a(this.b, canvas, rectF, null);
+                aeb aebVar = (aeb) drawable;
+                if (aebVar != null) {
+                    aebVar.c = af1Var.a;
+                    int i2 = af1Var.f;
+                    float f = (((i << 1) + i2) * af1Var.g) - i;
+                    int i3 = (int) (i2 * 0.5f);
+                    int width = getBounds().width();
+                    float f2 = width / aebVar.d;
+                    float height = getBounds().height() / aebVar.e;
+                    float max = aebVar.r ? Math.max(f2, height) : Math.min(f2, height);
+                    matrix.reset();
+                    matrix.setScale(1.0f / max, 0.0f, i / 2.0f, 0.0f);
+                    matrix.setTranslate((f - aebVar.getBounds().left) - (i / max), 0.0f);
+                    af1Var.b.setLocalMatrix(matrix);
+                    int i4 = i3 / 2;
+                    aebVar.setBounds(getBounds().centerX() - i4, getBounds().centerY() - i4, getBounds().centerX() + i4, getBounds().centerY() + i4);
+                    aebVar.draw(canvas);
+                }
+                af1Var.o.invalidate();
+                break;
+            case 1:
+                float f3 = getBounds().left;
+                float f4 = getBounds().top;
+                float f5 = getBounds().right;
+                float f6 = getBounds().bottom;
+                float f7 = this.b;
+                canvas.drawRoundRect(f3, f4, f5, f6, f7, f7, (Paint) obj);
+                sr3.e(this.c, getBounds().exactCenterX(), getBounds().exactCenterY(), pm.M(36.0f), pm.M(36.0f), 17);
+                drawable.draw(canvas);
+                break;
+            default:
+                Rect bounds = getBounds();
+                canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, jq7.d4, 31);
+                drawable.setBounds(bounds);
+                drawable.draw(canvas);
+                ((tre) obj).c(bounds.centerX() - (((tre) obj).c / 2.0f), pm.M(0.15f) + bounds.centerY(), drawable.getAlpha() / 255.0f, -1, canvas);
+                canvas.restore();
+                break;
         }
     }
 
-    public final SpannableString b() {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.b);
-        int length = spannableStringBuilder.length();
-        if (length > 0) {
-            if (this.o != -1) {
-                spannableStringBuilder.setSpan(new StyleSpan(2), this.o, length, 33);
-            }
-            if (this.p != -1) {
-                spannableStringBuilder.setSpan(new UnderlineSpan(), this.p, length, 33);
-            }
-            if (this.q != -1) {
-                spannableStringBuilder.setSpan(new ForegroundColorSpan(this.r), this.q, length, 33);
-            }
-            if (this.s != -1) {
-                spannableStringBuilder.setSpan(new BackgroundColorSpan(this.t), this.s, length, 33);
-            }
-        }
-        return new SpannableString(spannableStringBuilder);
-    }
-
-    public final void d() {
-        this.a.clear();
-        this.b.clear();
-        this.o = -1;
-        this.p = -1;
-        this.q = -1;
-        this.s = -1;
-        this.u = 0;
-        this.c = false;
-        this.d = false;
-        this.e = 4;
-        this.f = false;
-        this.g = 0;
-        this.h = 0;
-        this.i = 0;
-        this.j = 15;
-        this.k = 0;
-        this.l = 0;
-        this.m = 0;
-        int i = w;
-        this.n = i;
-        this.r = v;
-        this.t = i;
-    }
-
-    public final void e(boolean z2, boolean z3) {
-        int i = this.o;
-        SpannableStringBuilder spannableStringBuilder = this.b;
-        if (i != -1) {
-            if (!z2) {
-                spannableStringBuilder.setSpan(new StyleSpan(2), this.o, spannableStringBuilder.length(), 33);
-                this.o = -1;
-            }
-        } else if (z2) {
-            this.o = spannableStringBuilder.length();
-        }
-        if (this.p == -1) {
-            if (z3) {
-                this.p = spannableStringBuilder.length();
-            }
-        } else {
-            if (z3) {
-                return;
-            }
-            spannableStringBuilder.setSpan(new UnderlineSpan(), this.p, spannableStringBuilder.length(), 33);
-            this.p = -1;
+    @Override // android.graphics.drawable.Drawable
+    public final int getAlpha() {
+        switch (this.a) {
+            case 2:
+                return this.c.getAlpha();
+            default:
+                return super.getAlpha();
         }
     }
 
-    public final void f(int i, int i2) {
-        int i3 = this.q;
-        SpannableStringBuilder spannableStringBuilder = this.b;
-        if (i3 != -1 && this.r != i) {
-            spannableStringBuilder.setSpan(new ForegroundColorSpan(this.r), this.q, spannableStringBuilder.length(), 33);
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 2:
+                return (int) (this.c.getIntrinsicHeight() * this.b);
+            default:
+                return super.getIntrinsicHeight();
         }
-        if (i != v) {
-            this.q = spannableStringBuilder.length();
-            this.r = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 2:
+                return (int) (this.c.getIntrinsicWidth() * this.b);
+            default:
+                return super.getIntrinsicWidth();
         }
-        if (this.s != -1 && this.t != i2) {
-            spannableStringBuilder.setSpan(new BackgroundColorSpan(this.t), this.s, spannableStringBuilder.length(), 33);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return -3;
+            default:
+                return -2;
         }
-        if (i2 != w) {
-            this.s = spannableStringBuilder.length();
-            this.t = i2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                af1 af1Var = (af1) this.d;
+                af1Var.a.setAlpha(i);
+                af1Var.c.setAlpha(i);
+                break;
+            case 1:
+                break;
+            default:
+                this.c.setAlpha(i);
+                break;
         }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        switch (this.a) {
+            case 0:
+            case 1:
+                break;
+            default:
+                this.c.setColorFilter(colorFilter);
+                break;
+        }
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void b(ColorFilter colorFilter) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
+    }
+
+    public ze1(af1 af1Var, aeb aebVar) {
+        this.a = (byte) 0;
+        this.d = af1Var;
+        this.c = aebVar;
+    }
+
+    public ze1(Context context, float f) {
+        this.a = (byte) 1;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.c = context.getResources().getDrawable(R.drawable.msg_filled_menu_groups);
+        paint.setColor(eve.q1(0.1552f, -16777216));
+        this.b = f;
     }
 }

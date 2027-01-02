@@ -22,11 +22,11 @@ import org.telegram.messenger.video.MediaCodecVideoConvertor;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.RLottieNative;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public class WebmEncoder {
 
-    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+    /* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
     public static class FrameDrawer {
         private final int H;
         private final int W;
@@ -162,7 +162,7 @@ public class WebmEncoder {
             }
             while (i2 < zlfVar.k.size()) {
                 ylf ylfVar = (ylf) zlfVar.k.get(i2);
-                if (ylfVar == null || (zlfVar2 = ylfVar.b) == null) {
+                if (ylfVar == null || (zlfVar2 = ylfVar.c) == null) {
                     frameDrawer = this;
                     canvas2 = canvas;
                     j2 = j;
@@ -210,7 +210,7 @@ public class WebmEncoder {
                 zlfVar.F = a != null ? a.a[1] / this.fps : 0.0f;
             } else if ((b & 4) != 0) {
                 zlfVar.L = false;
-                tn tnVar = new tn(new File(zlfVar.j), true, 0L, 0, null, null, null, 0L, zhf.w0, true, 512, 512, null, 0, true);
+                tn tnVar = new tn(new File(zlfVar.j), true, 0L, 0, null, null, null, 0L, yhf.w0, true, 512, 512, null, 0, true);
                 zlfVar.K = tnVar;
                 zlfVar.F = tnVar.d[5] / this.fps;
                 zlfVar.E = 1.0f;
@@ -252,12 +252,12 @@ public class WebmEncoder {
                     if (width > 1.0f) {
                         float f11 = zlfVar.g;
                         float f12 = f11 / width;
-                        zlfVar.d = vp1.x(f11, f12, 2.0f, zlfVar.d);
+                        zlfVar.d = op1.x(f11, f12, 2.0f, zlfVar.d);
                         zlfVar.g = f12;
                     } else if (width < 1.0f) {
                         float f13 = zlfVar.f;
                         float f14 = width * f13;
-                        zlfVar.c = vp1.x(f13, f14, 2.0f, zlfVar.c);
+                        zlfVar.c = op1.x(f13, f14, 2.0f, zlfVar.c);
                         zlfVar.f = f14;
                     }
                 }
@@ -267,18 +267,18 @@ public class WebmEncoder {
 
         private void initTextEntity(final zlf zlfVar) {
             int i;
-            tx3[] tx3VarArr;
+            iw3[] iw3VarArr;
             Typeface b;
-            final kw3 kw3Var = new kw3(org.telegram.messenger.a.b);
-            kw3Var.getPaint().setAntiAlias(true);
-            kw3Var.K = false;
-            kw3Var.setBackgroundColor(0);
-            kw3Var.setPadding(pm.M(7.0f), pm.M(7.0f), pm.M(7.0f), pm.M(7.0f));
-            y18 y18Var = zlfVar.n;
-            if (y18Var != null && (b = y18Var.b()) != null) {
-                kw3Var.setTypeface(b);
+            final av3 av3Var = new av3(org.telegram.messenger.a.b);
+            av3Var.getPaint().setAntiAlias(true);
+            av3Var.K = false;
+            av3Var.setBackgroundColor(0);
+            av3Var.setPadding(pm.M(7.0f), pm.M(7.0f), pm.M(7.0f), pm.M(7.0f));
+            iz7 iz7Var = zlfVar.n;
+            if (iz7Var != null && (b = iz7Var.b()) != null) {
+                av3Var.setTypeface(b);
             }
-            kw3Var.setTextSize(0, zlfVar.m);
+            av3Var.setTextSize(0, zlfVar.m);
             SpannableString spannableString = new SpannableString(zlfVar.j);
             ArrayList arrayList = zlfVar.k;
             int size = arrayList.size();
@@ -286,20 +286,20 @@ public class WebmEncoder {
             while (i2 < size) {
                 int i3 = i2 + 1;
                 final ylf ylfVar = (ylf) arrayList.get(i2);
-                if (ylfVar.a != null) {
+                if (ylfVar.b != null) {
                     zlf zlfVar2 = new zlf();
-                    ylfVar.b = zlfVar2;
-                    zlfVar2.j = ylfVar.a;
-                    zlfVar2.b = ylfVar.c;
-                    pn pnVar = new pn(0L, 1.0f, kw3Var.getPaint().getFontMetricsInt()) { // from class: org.telegram.messenger.video.WebmEncoder.FrameDrawer.1
+                    ylfVar.c = zlfVar2;
+                    zlfVar2.j = ylfVar.b;
+                    zlfVar2.b = ylfVar.d;
+                    pn pnVar = new pn(0L, 1.0f, av3Var.getPaint().getFontMetricsInt()) { // from class: org.telegram.messenger.video.WebmEncoder.FrameDrawer.1
                         @Override // pn, android.text.style.ReplacementSpan
                         public void draw(Canvas canvas, CharSequence charSequence, int i4, int i5, float f, int i6, int i7, int i8, Paint paint) {
                             super.draw(canvas, charSequence, i4, i5, f, i6, i7, i8, paint);
                             zlf zlfVar3 = zlfVar;
-                            float paddingLeft = ((((this.measuredSize / 2.0f) + (kw3Var.getPaddingLeft() + f)) / zlfVar3.q) * zlfVar3.f) + zlfVar.c;
+                            float paddingLeft = ((((this.measuredSize / 2.0f) + (av3Var.getPaddingLeft() + f)) / zlfVar3.q) * zlfVar3.f) + zlfVar.c;
                             float f2 = zlfVar3.d;
                             zlf zlfVar4 = zlfVar;
-                            float paddingTop = (((i8 - i6) / 2.0f) + (kw3Var.getPaddingTop() + i6)) / zlfVar4.r;
+                            float paddingTop = (((i8 - i6) / 2.0f) + (av3Var.getPaddingTop() + i6)) / zlfVar4.r;
                             float f3 = zlfVar4.g;
                             float f4 = (paddingTop * f3) + f2;
                             if (zlfVar4.e != 0.0f) {
@@ -309,9 +309,9 @@ public class WebmEncoder {
                                 double d = paddingLeft - f5;
                                 double d2 = (f4 - f6) / f7;
                                 paddingLeft = ((float) ((Math.cos(-zlfVar.e) * d) - (Math.sin(-zlfVar.e) * d2))) + f5;
-                                f4 = (((float) qp8.d(-zlfVar.e, d2, Math.sin(-zlfVar.e) * d)) * f7) + f6;
+                                f4 = (((float) qm8.d(-zlfVar.e, d2, Math.sin(-zlfVar.e) * d)) * f7) + f6;
                             }
-                            zlf zlfVar5 = ylfVar.b;
+                            zlf zlfVar5 = ylfVar.c;
                             float f8 = this.measuredSize;
                             zlf zlfVar6 = zlfVar;
                             float f9 = (f8 / zlfVar6.q) * zlfVar6.f;
@@ -331,47 +331,47 @@ public class WebmEncoder {
                 }
                 i2 = i3;
             }
-            CharSequence m = wx3.m(spannableString, kw3Var.getPaint().getFontMetricsInt(), false, null, 0);
-            if ((m instanceof Spanned) && (tx3VarArr = (tx3[]) ((Spanned) m).getSpans(0, m.length(), tx3.class)) != null) {
-                for (tx3 tx3Var : tx3VarArr) {
-                    tx3Var.b = 0.85f;
+            CharSequence m = lw3.m(spannableString, av3Var.getPaint().getFontMetricsInt(), false, null, 0);
+            if ((m instanceof Spanned) && (iw3VarArr = (iw3[]) ((Spanned) m).getSpans(0, m.length(), iw3.class)) != null) {
+                for (iw3 iw3Var : iw3VarArr) {
+                    iw3Var.b = 0.85f;
                 }
             }
-            kw3Var.setText(m);
-            kw3Var.setTextColor(zlfVar.l);
+            av3Var.setText(m);
+            av3Var.setTextColor(zlfVar.l);
             int i5 = zlfVar.p;
-            kw3Var.setGravity(i5 != 1 ? i5 != 2 ? 19 : 21 : 17);
+            av3Var.setGravity(i5 != 1 ? i5 != 2 ? 19 : 21 : 17);
             int i6 = zlfVar.p;
             if (i6 != 1) {
-                boolean z = rf6.a0;
+                boolean z = md6.a0;
                 i = (i6 == 2 ? !z : z) ? 3 : 2;
             } else {
                 i = 4;
             }
-            kw3Var.setTextAlignment(i);
-            kw3Var.setHorizontallyScrolling(false);
-            kw3Var.setImeOptions(TLObject.FLAG_28);
-            kw3Var.setFocusableInTouchMode(true);
-            kw3Var.setInputType(kw3Var.getInputType() | TLObject.FLAG_14);
-            setBreakStrategy(kw3Var);
+            av3Var.setTextAlignment(i);
+            av3Var.setHorizontallyScrolling(false);
+            av3Var.setImeOptions(TLObject.FLAG_28);
+            av3Var.setFocusableInTouchMode(true);
+            av3Var.setInputType(av3Var.getInputType() | TLObject.FLAG_14);
+            setBreakStrategy(av3Var);
             byte b2 = zlfVar.b;
             if (b2 == 0) {
-                kw3Var.setFrameColor(zlfVar.l);
-                kw3Var.setTextColor(pm.B(zlfVar.l) >= 0.721f ? -16777216 : -1);
+                av3Var.setFrameColor(zlfVar.l);
+                av3Var.setTextColor(pm.B(zlfVar.l) >= 0.721f ? -16777216 : -1);
             } else if (b2 == 1) {
-                kw3Var.setFrameColor(pm.B(zlfVar.l) >= 0.25f ? -1728053248 : -1711276033);
-                kw3Var.setTextColor(zlfVar.l);
+                av3Var.setFrameColor(pm.B(zlfVar.l) >= 0.25f ? -1728053248 : -1711276033);
+                av3Var.setTextColor(zlfVar.l);
             } else if (b2 == 2) {
-                kw3Var.setFrameColor(pm.B(zlfVar.l) >= 0.25f ? -16777216 : -1);
-                kw3Var.setTextColor(zlfVar.l);
+                av3Var.setFrameColor(pm.B(zlfVar.l) >= 0.25f ? -16777216 : -1);
+                av3Var.setTextColor(zlfVar.l);
             } else if (b2 == 3) {
-                kw3Var.setFrameColor(0);
-                kw3Var.setTextColor(zlfVar.l);
+                av3Var.setFrameColor(0);
+                av3Var.setTextColor(zlfVar.l);
             }
-            kw3Var.measure(View.MeasureSpec.makeMeasureSpec(zlfVar.q, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(zlfVar.r, TLObject.FLAG_30));
-            kw3Var.layout(0, 0, zlfVar.q, zlfVar.r);
+            av3Var.measure(View.MeasureSpec.makeMeasureSpec(zlfVar.q, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(zlfVar.r, TLObject.FLAG_30));
+            av3Var.layout(0, 0, zlfVar.q, zlfVar.r);
             zlfVar.G = Bitmap.createBitmap(zlfVar.q, zlfVar.r, Bitmap.Config.ARGB_8888);
-            kw3Var.draw(new Canvas(zlfVar.G));
+            av3Var.draw(new Canvas(zlfVar.G));
             setupMatrix(zlfVar);
         }
 
@@ -412,8 +412,8 @@ public class WebmEncoder {
             canvas.restore();
         }
 
-        public void setBreakStrategy(kw3 kw3Var) {
-            kw3Var.setBreakStrategy(0);
+        public void setBreakStrategy(av3 av3Var) {
+            av3Var.setBreakStrategy(0);
         }
     }
 
@@ -428,10 +428,10 @@ public class WebmEncoder {
         long j;
         boolean z;
         long length;
-        ks6 ks6Var;
+        bq6 bq6Var;
         int i2;
         int i3;
-        ks6 ks6Var2;
+        bq6 bq6Var2;
         int i4 = convertVideoParams.resultWidth;
         int i5 = convertVideoParams.resultHeight;
         long createEncoder = createEncoder(convertVideoParams.cacheFile.getAbsolutePath(), i4, i5, convertVideoParams.framerate, convertVideoParams.bitrate);
@@ -454,14 +454,14 @@ public class WebmEncoder {
                     allocateDirect.flip();
                     if (!writeFrame(createEncoder, allocateDirect, i4, i5)) {
                         try {
-                            qe4.b("webm writeFile error at " + i6 + "/" + ceil);
+                            xc4.b("webm writeFile error at " + i6 + "/" + ceil);
                             stop(createEncoder);
                             bitmap.recycle();
                             return z2;
                         } catch (Exception e) {
                             e = e;
                             j = createEncoder;
-                            qe4.g(e, z2);
+                            xc4.g(e, z2);
                             stop(j);
                             if (bitmap != null) {
                                 bitmap.recycle();
@@ -470,21 +470,21 @@ public class WebmEncoder {
                             length = convertVideoParams.cacheFile.length();
                             if (i > 0) {
                             }
-                            ks6Var = convertVideoParams.callback;
-                            if (ks6Var != null) {
+                            bq6Var = convertVideoParams.callback;
+                            if (bq6Var != null) {
                             }
-                            qe4.b("webm encoded to " + convertVideoParams.cacheFile + " with size=" + length + " triesLeft=" + i);
+                            xc4.b("webm encoded to " + convertVideoParams.cacheFile + " with size=" + length + " triesLeft=" + i);
                             return z;
                         }
                     }
-                    ks6 ks6Var3 = convertVideoParams.callback;
-                    if (ks6Var3 != null) {
+                    bq6 bq6Var3 = convertVideoParams.callback;
+                    if (bq6Var3 != null) {
                         i2 = i4;
                         j = createEncoder;
                         i3 = i5;
                         try {
                             try {
-                                ((x80) ks6Var3).w(Math.min(261120L, convertVideoParams.cacheFile.length()), i6 / ceil);
+                                ((w80) bq6Var3).n(Math.min(261120L, convertVideoParams.cacheFile.length()), i6 / ceil);
                             } catch (Throwable th) {
                                 th = th;
                                 stop(j);
@@ -495,7 +495,7 @@ public class WebmEncoder {
                         } catch (Exception e2) {
                             e = e2;
                             z2 = true;
-                            qe4.g(e, z2);
+                            xc4.g(e, z2);
                             stop(j);
                             if (bitmap != null) {
                             }
@@ -503,10 +503,10 @@ public class WebmEncoder {
                             length = convertVideoParams.cacheFile.length();
                             if (i > 0) {
                             }
-                            ks6Var = convertVideoParams.callback;
-                            if (ks6Var != null) {
+                            bq6Var = convertVideoParams.callback;
+                            if (bq6Var != null) {
                             }
-                            qe4.b("webm encoded to " + convertVideoParams.cacheFile + " with size=" + length + " triesLeft=" + i);
+                            xc4.b("webm encoded to " + convertVideoParams.cacheFile + " with size=" + length + " triesLeft=" + i);
                             return z;
                         }
                     } else {
@@ -514,8 +514,8 @@ public class WebmEncoder {
                         j = createEncoder;
                         i3 = i5;
                     }
-                    if (i6 % 3 == 0 && (ks6Var2 = convertVideoParams.callback) != null) {
-                        boolean z3 = ((bmf) ((x80) ks6Var2).b).W;
+                    if (i6 % 3 == 0 && (bq6Var2 = convertVideoParams.callback) != null) {
+                        boolean z3 = ((bmf) ((w80) bq6Var2).b).W;
                     }
                     i6++;
                     i5 = i3;
@@ -541,17 +541,17 @@ public class WebmEncoder {
         }
         length = convertVideoParams.cacheFile.length();
         if (i > 0 || length <= 261120) {
-            ks6Var = convertVideoParams.callback;
-            if (ks6Var != null) {
-                ((x80) ks6Var).w(length, 1.0f);
+            bq6Var = convertVideoParams.callback;
+            if (bq6Var != null) {
+                ((w80) bq6Var).n(length, 1.0f);
             }
-            qe4.b("webm encoded to " + convertVideoParams.cacheFile + " with size=" + length + " triesLeft=" + i);
+            xc4.b("webm encoded to " + convertVideoParams.cacheFile + " with size=" + length + " triesLeft=" + i);
             return z;
         }
         int i7 = convertVideoParams.bitrate;
         convertVideoParams.bitrate = (int) ((261120.0f / length) * 0.9f * i7);
         convertVideoParams.cacheFile.delete();
-        qe4.b("webm encoded too much, got " + length + ", old bitrate = " + i7 + " new bitrate = " + convertVideoParams.bitrate);
+        xc4.b("webm encoded too much, got " + length + ", old bitrate = " + i7 + " new bitrate = " + convertVideoParams.bitrate);
         return convert(convertVideoParams, i - 1);
     }
 

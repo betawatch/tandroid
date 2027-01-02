@@ -1,57 +1,80 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class bsb extends TLObject {
-    public String about;
-    public boolean can_refulfill_subscription;
-    public boolean channel;
-    public iqb chat;
-    public int color;
-    public int expires;
-    public boolean fake;
-    public boolean megagroup;
-    public ArrayList<s8d> participants = new ArrayList<>();
-    public int participants_count;
-    public TLRPC.Photo photo;
-    public boolean request_needed;
-    public boolean scam;
-    public long subscription_form_id;
-    public gyc subscription_pricing;
-    public String title;
-    public boolean verified;
+public final class bsb extends yrb {
+    public final /* synthetic */ byte a;
 
-    public static bsb a(InputSerializedData inputSerializedData, int i, boolean z) {
-        bsb hsbVar;
-        switch (i) {
-            case -840897472:
-                hsbVar = new hsb();
-                break;
-            case -26920803:
-                hsbVar = new isb();
-                break;
-            case 806110401:
-                hsbVar = new gsb();
-                hsbVar.color = 0;
-                break;
-            case 1516793212:
-                hsbVar = new esb();
-                break;
-            case 1553807106:
-                hsbVar = new dsb();
-                break;
-            case 1634294960:
-                hsbVar = new fsb();
+    public bsb(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.unread_poll_votes_count = 0;
                 break;
             default:
-                hsbVar = null;
+                this.unread_poll_votes_count = 0;
                 break;
         }
-        return (bsb) TLObject.TLdeserialize("ChatInvite", hsbVar, inputSerializedData, i, z);
+    }
+
+    @Override // yrb, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        switch (this.a) {
+            case 0:
+                int readInt32 = inputSerializedData.readInt32(z) & (-225);
+                this.flags = readInt32;
+                this.pinned = TLObject.hasFlag(readInt32, 4);
+                this.unread_mark = TLObject.hasFlag(this.flags, 8);
+                this.peer = ylc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.top_message = inputSerializedData.readInt32(z);
+                this.read_inbox_max_id = inputSerializedData.readInt32(z);
+                this.read_outbox_max_id = inputSerializedData.readInt32(z);
+                this.unread_count = inputSerializedData.readInt32(z);
+                this.unread_mentions_count = inputSerializedData.readInt32(z);
+                this.unread_reactions_count = inputSerializedData.readInt32(z);
+                this.notify_settings = hmc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                if (TLObject.hasFlag(this.flags, 1)) {
+                    this.pts = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 2)) {
+                    this.draft = ysb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                }
+                if (TLObject.hasFlag(this.flags, 16)) {
+                    this.folder_id = inputSerializedData.readInt32(z);
+                    break;
+                }
+                break;
+            default:
+                int readInt322 = inputSerializedData.readInt32(z) & (-129);
+                this.flags = readInt322;
+                this.pinned = TLObject.hasFlag(readInt322, 4);
+                this.unread_mark = TLObject.hasFlag(this.flags, 8);
+                this.view_forum_as_messages = TLObject.hasFlag(this.flags, 64);
+                this.peer = ylc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.top_message = inputSerializedData.readInt32(z);
+                this.read_inbox_max_id = inputSerializedData.readInt32(z);
+                this.read_outbox_max_id = inputSerializedData.readInt32(z);
+                this.unread_count = inputSerializedData.readInt32(z);
+                this.unread_mentions_count = inputSerializedData.readInt32(z);
+                this.unread_reactions_count = inputSerializedData.readInt32(z);
+                this.notify_settings = hmc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                if (TLObject.hasFlag(this.flags, 1)) {
+                    this.pts = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 2)) {
+                    this.draft = ysb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                }
+                if (TLObject.hasFlag(this.flags, 16)) {
+                    this.folder_id = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 32)) {
+                    this.ttl_period = inputSerializedData.readInt32(z);
+                    break;
+                }
+                break;
+        }
     }
 }

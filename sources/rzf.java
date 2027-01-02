@@ -1,206 +1,52 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.animation.DecelerateInterpolator;
-import android.widget.Scroller;
-import org.telegram.tgnet.ConnectionsManager;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final class rzf extends fc9 {
-    public za a;
-    public za c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public float g;
-    public float h;
-    public final /* synthetic */ wzf j;
-    public final da1 b = new da1(this);
-    public final tof i = new tof(this, (byte) 19);
+public final class rzf extends Drawable {
+    public final Paint a = new Paint(1);
+    private final Path b = new Path();
+    public final RectF c = new RectF();
+    public final float[] d = {pm.M(24.0f), pm.M(24.0f), pm.M(24.0f), pm.M(24.0f), 0.0f, 0.0f, 0.0f, 0.0f};
 
-    public rzf(wzf wzfVar) {
-        this.j = wzfVar;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.drawPath(this.b, this.a);
     }
 
-    public static int d(l86 l86Var, int i) {
-        View m = l86Var.m(i);
-        return m != null ? new int[]{0, cc9.y(m) - l86Var.E()}[1] : i < l86Var.K0() ? -1073741824 : 1073741823;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
     }
 
-    @Override // fc9
-    public final boolean a(int i, int i2) {
-        int minFlingVelocity;
-        int i3;
-        boolean z = this.f;
-        if (z) {
-            if (z) {
-                this.d = true;
-            }
-            cc9 layoutManager = this.a.getLayoutManager();
-            if (layoutManager != null && this.a.getAdapter() != null && ((Math.abs(i2) > (minFlingVelocity = this.a.getMinFlingVelocity()) || Math.abs(i) > minFlingVelocity) && (layoutManager instanceof l86))) {
-                yqa yqaVar = new yqa(this, this.a.getContext());
-                if (this.c != null && this.f && Math.abs(i2) >= pm.M(600.0f)) {
-                    wzf wzfVar = this.j;
-                    if (wzfVar.A0()) {
-                        int i4 = i2 > 0 ? 1 : -1;
-                        pgf y0 = wzfVar.y0();
-                        if (this.c.canScrollVertically(i4) && (i4 >= 0 || y0 == null || !y0.canScrollVertically(-1))) {
-                            int[] h = h(layoutManager);
-                            if (i4 > 0) {
-                                int length = h.length;
-                                for (int i5 = 0; i5 < length; i5++) {
-                                    i3 = h[i5];
-                                    if (d((l86) layoutManager, i3) > pm.M(2.0f)) {
-                                        break;
-                                    }
-                                }
-                            } else {
-                                for (int length2 = h.length - 1; length2 >= 0; length2--) {
-                                    if (d((l86) layoutManager, h[length2]) < (-pm.M(2.0f))) {
-                                        i3 = h[length2];
-                                        break;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-                i3 = -1;
-                if (i3 != -1) {
-                    yqaVar.a = i3;
-                    layoutManager.v0(yqaVar);
-                    return true;
-                }
-            }
-        }
-        return false;
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        RectF rectF = this.c;
+        rectF.set(rect);
+        this.b.reset();
+        this.b.addRoundRect(rectF, this.d, Path.Direction.CW);
+        this.a.setShader(new LinearGradient(0.0f, rect.top, 0.0f, rect.bottom, new int[]{-16216082, -12207881}, new float[]{0.15f, 0.53f}, Shader.TileMode.CLAMP));
     }
 
-    public final void b(za zaVar) {
-        za zaVar2 = this.c;
-        if (zaVar2 != null) {
-            zaVar2.removeCallbacks(this.i);
-        }
-        this.c = zaVar;
-        za zaVar3 = this.a;
-        if (zaVar3 != zaVar) {
-            da1 da1Var = this.b;
-            if (zaVar3 != null) {
-                zaVar3.w0(da1Var);
-                this.a.setOnFlingListener(null);
-            }
-            this.a = zaVar;
-            if (zaVar != null) {
-                if (zaVar.getOnFlingListener() != null) {
-                    une.b("An instance of OnFlingListener already set.");
-                    return;
-                }
-                this.a.l(da1Var);
-                this.a.setOnFlingListener(this);
-                new Scroller(this.a.getContext(), new DecelerateInterpolator());
-                g();
-            }
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+        invalidateSelf();
     }
 
-    public final void c() {
-        this.e = false;
-        this.f = false;
-        this.d = false;
-        za zaVar = this.c;
-        if (zaVar != null) {
-            zaVar.removeCallbacks(this.i);
-        }
-    }
-
-    public final View e(cc9 cc9Var) {
-        za zaVar;
-        wzf wzfVar;
-        pgf y0;
-        int abs;
-        View view = null;
-        if (!this.e && (zaVar = this.c) != null && zaVar.getScrollState() == 0 && (((y0 = (wzfVar = this.j).y0()) == null || y0.getScrollState() == 0) && this.d)) {
-            this.d = false;
-            if (wzfVar.A0()) {
-                int[] h = h(cc9Var);
-                int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                for (int i2 : h) {
-                    View m = cc9Var.m(i2);
-                    if (m != null && (abs = Math.abs(new int[]{0, cc9.y(m) - cc9Var.E()}[1])) < i) {
-                        view = m;
-                        i = abs;
-                    }
-                }
-            }
-        }
-        return view;
-    }
-
-    public final void f(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            c();
-            this.e = true;
-            this.g = motionEvent.getX();
-            this.h = motionEvent.getY();
-            return;
-        }
-        if (actionMasked == 3) {
-            c();
-            return;
-        }
-        if (actionMasked == 2 || actionMasked == 1) {
-            float abs = Math.abs(motionEvent.getX() - this.g);
-            float abs2 = Math.abs(motionEvent.getY() - this.h);
-            boolean z = abs2 > ((float) ViewConfiguration.get(this.c.getContext()).getScaledTouchSlop()) && abs2 > abs * 1.5f;
-            this.f = z;
-            if (!z) {
-                this.d = false;
-            }
-            if (actionMasked == 1) {
-                this.e = false;
-            }
-        }
-    }
-
-    public final void g() {
-        cc9 layoutManager;
-        View e;
-        za zaVar = this.a;
-        if (zaVar == null || (layoutManager = zaVar.getLayoutManager()) == null || (e = e(layoutManager)) == null) {
-            return;
-        }
-        int[] iArr = {0, cc9.y(e) - layoutManager.E()};
-        int i = iArr[0];
-        if (i == 0 && iArr[1] == 0) {
-            return;
-        }
-        this.a.C0(i, iArr[1], null);
-    }
-
-    public final int[] h(cc9 cc9Var) {
-        za zaVar;
-        int A = cc9Var.A() - 1;
-        wzf wzfVar = this.j;
-        int i = -1;
-        if (wzfVar.g0 && wzfVar.f0 != null && (zaVar = this.c) != null && zaVar.j3 != null) {
-            int i2 = 0;
-            while (true) {
-                if (i2 < this.c.j3.H.size()) {
-                    aff G = this.c.j3.G(i2);
-                    if (G != null && G.c == wzfVar.f0) {
-                        i = i2;
-                        break;
-                    }
-                    i2++;
-                } else {
-                    break;
-                }
-            }
-        }
-        return (i <= 0 || i >= A) ? new int[]{0, A} : new int[]{0, i, A};
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+        invalidateSelf();
     }
 }

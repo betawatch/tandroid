@@ -2,31 +2,41 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class yuc extends uuc {
-    public String emoticon;
-    public nub interaction;
-    public int msg_id;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class yuc extends muc {
+    public boolean can_stop;
+    private int flags;
+    public boolean keep_on_stop;
+    public long random_id;
+    public prc rich_message;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "sendMessageEmojiInteraction";
+        return "sendMessageRichMessageDraftAction";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.emoticon = inputSerializedData.readString(z);
-        this.msg_id = inputSerializedData.readInt32(z);
-        this.interaction = nub.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.can_stop = TLObject.hasFlag(readInt32, 1);
+        this.keep_on_stop = TLObject.hasFlag(this.flags, 2);
+        this.random_id = inputSerializedData.readInt64(z);
+        this.rich_message = prc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(630664139);
-        outputSerializedData.writeString(this.emoticon);
-        outputSerializedData.writeInt32(this.msg_id);
-        this.interaction.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1381386387);
+        int flag = TLObject.setFlag(this.flags, 1, this.can_stop);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.keep_on_stop);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt64(this.random_id);
+        this.rich_message.serializeToStream(outputSerializedData);
     }
 }

@@ -1,16 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class jwg {
+public final class jwg implements vt7 {
+    public static final jwg a = new jwg();
+
     static {
-        int i = qsg.a;
-        Class cls = jsg.a;
-        if (cls != null) {
-            try {
-                return;
-            } catch (Exception unused) {
-            }
+        zlg.o(dja.p(skg.class, zlg.k(dja.p(skg.class, zlg.k(dja.p(skg.class, new rjg(1)), 2)), 3)));
+    }
+
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        int i2 = qsg.a;
+        throw null;
     }
 }

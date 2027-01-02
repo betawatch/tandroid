@@ -1,59 +1,49 @@
 // default package
 
-import android.content.Context;
-import java.nio.ByteBuffer;
-import org.telegram.tgnet.TLObject;
+import android.net.Uri;
+import java.util.Map;
+import org.telegram.messenger.secretmedia.ExtendedDefaultDataSource;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class wnf extends qd3 {
-    public final /* synthetic */ bof d;
+public final class wnf implements p63 {
+    public final ExtendedDefaultDataSource a;
+    public final long b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wnf(bof bofVar, Context context) {
-        super(context);
-        this.d = bofVar;
+    public wnf(ExtendedDefaultDataSource extendedDefaultDataSource, long j) {
+        this.a = extendedDefaultDataSource;
+        this.b = j;
     }
 
-    /* JADX WARN: Type inference failed for: r11v3, types: [float[], java.io.Serializable] */
-    @Override // qd3
-    public final db3 d(Context context) {
-        y40 y40Var = new y40(context, (byte) 2);
-        dq9 dq9Var = new dq9();
-        dq9Var.f = this.d;
-        ir4 ir4Var = new ir4();
-        ir4Var.d = new float[0];
-        ir4Var.e = (byte) 3;
-        ir4Var.c = new float[513];
-        ir4Var.a = new float[1024];
-        ir4Var.b = new float[1024];
-        int[] iArr = new int[1024];
-        ir4Var.f = iArr;
-        iArr[0] = 0;
-        int i = 512;
-        int i2 = 1;
-        while (i2 < 1024) {
-            for (int i3 = 0; i3 < i2; i3++) {
-                int[] iArr2 = ir4Var.f;
-                iArr2[i3 + i2] = iArr2[i3] + i;
-            }
-            i2 <<= 1;
-            i >>= 1;
-        }
-        ir4Var.g = new float[1024];
-        ir4Var.h = new float[1024];
-        for (int i4 = 0; i4 < 1024; i4++) {
-            double d = (-3.1415927f) / i4;
-            ir4Var.g[i4] = (float) Math.sin(d);
-            ir4Var.h[i4] = (float) Math.cos(d);
-        }
-        dq9Var.c = ir4Var;
-        dq9Var.d = new float[1024];
-        dq9Var.a = 0;
-        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(TLObject.FLAG_13);
-        dq9Var.e = allocateDirect;
-        allocateDirect.position(0);
-        y40Var.d = new oh2(new l40[]{new kj1(dq9Var)});
-        return y40Var.b();
+    @Override // p63
+    public final void addTransferListener(m9f m9fVar) {
+        this.a.addTransferListener(m9fVar);
+    }
+
+    @Override // p63
+    public final void close() {
+        this.a.close();
+    }
+
+    @Override // p63
+    public final Map getResponseHeaders() {
+        return this.a.getResponseHeaders();
+    }
+
+    @Override // p63
+    public final Uri getUri() {
+        return this.a.getUri();
+    }
+
+    @Override // p63
+    public final long open(v63 v63Var) {
+        u63 a = v63Var.a();
+        a.e = v63Var.e + this.b;
+        return this.a.open(a.a());
+    }
+
+    @Override // h63
+    public final int read(byte[] bArr, int i, int i2) {
+        return this.a.read(bArr, i, i2);
     }
 }

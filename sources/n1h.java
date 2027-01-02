@@ -1,34 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.net.ConnectivityManager;
+import android.net.LinkProperties;
+import android.net.Network;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class n1h {
-    public static final int a(eu euVar, Object obj, int i) {
-        int i2 = euVar.c;
-        if (i2 == 0) {
-            return -1;
+public final class n1h extends ConnectivityManager.NetworkCallback {
+    public final /* synthetic */ u1h a;
+
+    public n1h(u1h u1hVar) {
+        this.a = u1hVar;
+    }
+
+    @Override // android.net.ConnectivityManager.NetworkCallback
+    public final void onLinkPropertiesChanged(Network network, LinkProperties linkProperties) {
+        this.a.a(network, linkProperties);
+    }
+
+    @Override // android.net.ConnectivityManager.NetworkCallback
+    public final void onLost(Network network) {
+        u1h u1hVar = this.a;
+        synchronized (u1hVar.h) {
+            if (u1hVar.d == null || u1hVar.e == null) {
+                return;
+            }
+            u1h.j.b("the network is lost", new Object[0]);
+            if (u1hVar.e.remove(network)) {
+                u1hVar.d.remove(network);
+            }
+            u1hVar.b();
         }
-        try {
-            int b = lv5.b(i2, i, euVar.a);
-            if (b < 0 || lv5.a(obj, euVar.b[b])) {
-                return b;
+    }
+
+    @Override // android.net.ConnectivityManager.NetworkCallback
+    public final void onUnavailable() {
+        u1h u1hVar = this.a;
+        synchronized (u1hVar.h) {
+            if (u1hVar.d == null || u1hVar.e == null) {
+                return;
             }
-            int i3 = b + 1;
-            while (i3 < i2 && euVar.a[i3] == i) {
-                if (lv5.a(obj, euVar.b[i3])) {
-                    return i3;
-                }
-                i3++;
-            }
-            for (int i4 = b - 1; i4 >= 0 && euVar.a[i4] == i; i4--) {
-                if (lv5.a(obj, euVar.b[i4])) {
-                    return i4;
-                }
-            }
-            return ~i3;
-        } catch (IndexOutOfBoundsException unused) {
-            uh.c();
-            return 0;
+            u1h.j.b("all networks are unavailable.", new Object[0]);
+            u1hVar.d.clear();
+            u1hVar.e.clear();
+            u1hVar.b();
         }
+    }
+
+    @Override // android.net.ConnectivityManager.NetworkCallback
+    public final void onAvailable(Network network) {
     }
 }

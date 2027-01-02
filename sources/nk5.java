@@ -1,22 +1,34 @@
 // default package
 
-import java.util.List;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class nk5 extends ok5 {
-    public final String x;
-    public final vr5 y;
-
-    public nk5(String str, nk5 nk5Var, String str2, long j, int i, long j2, ht3 ht3Var, String str3, String str4, long j3, long j4, boolean z, List list) {
-        super(str, nk5Var, j, i, j2, ht3Var, str3, str4, j3, j4, z);
-        this.x = str2;
-        this.y = vr5.q(list);
+public abstract class nk5 extends b20 {
+    public static String b(int i, int i2, byte[] bArr) {
+        try {
+            String str = new String(bArr, i, i2, "ISO-8859-1");
+            int indexOf = str.indexOf(0);
+            return indexOf < 0 ? str : str.substring(0, indexOf);
+        } catch (Exception unused) {
+            return "";
+        }
     }
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public nk5(String str, long j, long j2, String str2, String str3) {
-        this(str, null, "", 0L, -1, -9223372036854775807L, null, str2, str3, j, j2, false, wd9.e);
-        mp4 mp4Var = vr5.b;
+    public static boolean c(InputStream inputStream) {
+        boolean z;
+        inputStream.mark(3);
+        try {
+            if (inputStream.read() == 84 && inputStream.read() == 65) {
+                if (inputStream.read() == 71) {
+                    z = true;
+                    return z;
+                }
+            }
+            z = false;
+            return z;
+        } finally {
+            inputStream.reset();
+        }
     }
 }

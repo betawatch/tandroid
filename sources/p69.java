@@ -1,43 +1,22 @@
 // default package
 
-import android.graphics.Paint;
-import android.text.TextPaint;
-import android.text.style.LineHeightSpan;
-import android.text.style.MetricAffectingSpan;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class p69 extends MetricAffectingSpan implements LineHeightSpan {
-    public q69 a;
+public final class p69 extends yef {
+    public static final /* synthetic */ int b = 0;
 
-    @Override // android.text.style.LineHeightSpan
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        q69 q69Var = this.a;
-        if (q69Var.b) {
-            int i5 = q69Var.f ? 7 : 2;
-            if (i <= q69Var.c) {
-                fontMetricsInt.ascent -= pm.M((q69Var.n ? 2 : 0) + i5);
-                fontMetricsInt.top -= pm.M((this.a.n ? 2 : 0) + i5);
-            }
-            if (i2 >= this.a.d) {
-                float f = i5;
-                fontMetricsInt.descent = pm.M(f) + fontMetricsInt.descent;
-                fontMetricsInt.bottom = pm.M(f) + fontMetricsInt.bottom;
-            }
-        }
+    static {
+        yef.h(new p69());
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        if (textPaint == null) {
-            return;
-        }
-        textPaint.setTextSize(pm.M(this.a.a ? 16.0f : oia.S0 - 2));
-    }
-
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        textPaint.setTextSize(pm.M(this.a.a ? 16.0f : oia.S0 - 2));
-        textPaint.setTextScaleX(this.a.a ? 1.1f : 1.0f);
+    @Override // yef
+    public final View d(Context context, a89 a89Var, int i, ave aveVar) {
+        fl4 fl4Var = new fl4(context, null);
+        fl4Var.setViewType(16);
+        fl4Var.setMinimumHeight(pm.M(48.0f));
+        return fl4Var;
     }
 }

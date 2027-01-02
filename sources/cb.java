@@ -3,17 +3,17 @@
 import android.content.Context;
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class cb extends xg2 {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class cb extends cg2 {
     public final /* synthetic */ byte d;
     public final /* synthetic */ ViewGroup e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cb(jw4 jw4Var, Context context, j63 j63Var) {
-        super(24, j63Var, context);
+    public cb(pu4 pu4Var, Context context, e53 e53Var) {
+        super(24, e53Var, context);
         this.d = (byte) 2;
-        this.e = jw4Var;
+        this.e = pu4Var;
     }
 
     @Override // android.view.View
@@ -27,18 +27,18 @@ public final class cb extends xg2 {
                 break;
             case 1:
                 super.invalidate();
-                ((hh3) viewGroup).invalidate();
+                ((fg3) viewGroup).invalidate();
                 break;
             default:
                 super.invalidate();
-                ((jw4) viewGroup).invalidate();
+                ((pu4) viewGroup).invalidate();
                 break;
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ cb(ViewGroup viewGroup, Context context, wue wueVar, byte b) {
-        super(21, wueVar, context);
+    public /* synthetic */ cb(ViewGroup viewGroup, Context context, ave aveVar, byte b) {
+        super(21, aveVar, context);
         this.d = b;
         this.e = viewGroup;
     }

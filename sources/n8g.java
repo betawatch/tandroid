@@ -1,18 +1,19 @@
 // default package
 
-import android.webkit.JavascriptInterface;
+import java.util.Set;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
 public final class n8g {
-    public final /* synthetic */ o8g a;
+    public final String a;
+    public final int b;
+    public final String c;
+    public final Set d;
 
-    public n8g(o8g o8gVar) {
-        this.a = o8gVar;
-    }
-
-    @JavascriptInterface
-    public void postEvent(String str, String str2) {
-        pm.h3(new d5g(this, str, (byte) 13));
+    public n8g(String str, int i, String str2, Set set) {
+        this.b = i;
+        this.a = str;
+        this.c = str2;
+        this.d = set;
     }
 }

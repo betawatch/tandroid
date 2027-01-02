@@ -3,7 +3,7 @@
 import android.util.Log;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class al {
     public final /* synthetic */ bl a;
@@ -12,10 +12,10 @@ public final /* synthetic */ class al {
         this.a = blVar;
     }
 
-    public final void a(wn2 wn2Var) {
+    public final void a(an2 an2Var) {
         bl blVar = this.a;
         synchronized (blVar) {
-            ((ArrayList) blVar.b).add(wn2Var);
+            ((ArrayList) blVar.b).add(an2Var);
             Object obj = blVar.c;
             if (Log.isLoggable("FirebaseCrashlytics", 3)) {
                 Log.d("FirebaseCrashlytics", "Could not register handler for breadcrumbs events.", null);

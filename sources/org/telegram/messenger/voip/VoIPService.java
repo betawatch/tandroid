@@ -112,9 +112,9 @@ import org.webrtc.MediaStreamTrack;
 import org.webrtc.VideoFrame;
 import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public class VoIPService extends Service implements SensorEventListener, AudioManager.OnAudioFocusChangeListener, ss7, VoIPServiceState {
+public class VoIPService extends Service implements SensorEventListener, AudioManager.OnAudioFocusChangeListener, fq7, VoIPServiceState {
     public static final String ACTION_HEADSET_PLUG = "android.intent.action.HEADSET_PLUG";
     public static final int AUDIO_ROUTE_BLUETOOTH = 2;
     public static final int AUDIO_ROUTE_EARPIECE = 0;
@@ -151,7 +151,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     public static final int STATE_WAIT_INIT = 1;
     public static final int STATE_WAIT_INIT_ACK = 2;
     public static NativeInstance.AudioLevelsCallback audioLevelsCallback;
-    public static znc callIShouldHavePutIntoIntent;
+    public static xmc callIShouldHavePutIntoIntent;
     private static Runnable setModeRunnable;
     private static VoIPService sharedInstance;
     private byte[] a_or_b;
@@ -161,12 +161,12 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     private boolean bluetoothScoActive;
     private boolean bluetoothScoConnecting;
     private boolean broadcastListenerRejoining;
-    private n11 broadcastListenerSession;
+    private i11 broadcastListenerSession;
     private BluetoothAdapter btAdapter;
     private int callDiscardReason;
     private int callReqId;
     private long callStartTime;
-    private iqb chat;
+    private jlb chat;
     private int checkRequestId;
     private int classGuid;
     private AudioManager.OnCommunicationDeviceChangedListener communicationDeviceListener;
@@ -189,9 +189,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     private byte[] g_a;
     private byte[] g_a_hash;
     private boolean gotMediaProjection;
-    public ed2 groupCall;
+    public jc2 groupCall;
     private volatile CountDownLatch groupCallBottomSheetLatch;
-    private h4c groupCallPeer;
+    private r2c groupCallPeer;
     private boolean hasAudioFocus;
     public boolean hasFewPeers;
     private boolean instantAccept;
@@ -206,13 +206,13 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     private boolean isProximityNear;
     public boolean isRtmpStream;
     private boolean isVideoAvailable;
-    private c2c joinConference;
-    private tyb joinConferenceCall;
+    private j0c joinConference;
+    private lwb joinConferenceCall;
     private String joinHash;
     private long keyFingerprint;
     private String lastError;
     private int lastForegroundType;
-    private tyb lastGroupCallUpdate;
+    private lwb lastGroupCallUpdate;
     private String lastLogFilePath;
     private NetworkInfo lastNetInfo;
     private SensorEvent lastSensorEvent;
@@ -221,7 +221,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     private boolean micMute;
     public boolean micSwitching;
     private Boolean muteOnStart;
-    private nub myParams;
+    private vpb myParams;
     private boolean needPlayEndSound;
     private boolean needRateCall;
     private boolean needSendDebugLog;
@@ -231,14 +231,14 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     private boolean playedConnectedSound;
     private boolean playingSound;
     private Instance.TrafficStats prevTrafficStats;
-    public znc privateCall;
+    public xmc privateCall;
     private PowerManager.WakeLock proximityWakelock;
     private boolean reconnectScreenCapture;
     private MediaPlayer ringtonePlayer;
-    private qv9 rtmpStreamPlayer;
+    private ir9 rtmpStreamPlayer;
     private boolean rtmpStreamPlayerStarted;
     private boolean rtmpStreamRejoining;
-    private rv9 rtmpStreamVideoSinks;
+    private jr9 rtmpStreamVideoSinks;
     private int scheduleDate;
     private Runnable shortPollRunnable;
     private int signalBarCount;
@@ -266,7 +266,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     private Runnable timeoutRunnable;
     private boolean unmutedByHold;
     private Runnable updateNotificationRunnable;
-    private s8d user;
+    private w8d user;
     private Vibrator vibrator;
     public boolean videoCall;
     private boolean wasConnected;
@@ -282,13 +282,13 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     private int[] mySource = new int[2];
     private NativeInstance[] tgVoip = new NativeInstance[2];
     private final Object signalingLock = new Object();
-    private final ArrayList<v5d> pendingSignalingData = new ArrayList<>();
+    private final ArrayList<z5d> pendingSignalingData = new ArrayList<>();
     private long[] captureDevice = new long[2];
     private int[] videoState = {0, 0};
     private int remoteAudioState = 1;
     private int audioRouteToSet = 2;
     public final SharedUIParams sharedUIParams = new SharedUIParams();
-    private ArrayList<znc> pendingUpdates = new ArrayList<>();
+    private ArrayList<xmc> pendingUpdates = new ArrayList<>();
     private Runnable afterSoundRunnable = new 1();
     private BluetoothProfile.ServiceListener serviceListener = new BluetoothProfile.ServiceListener() { // from class: org.telegram.messenger.voip.VoIPService.2
         @Override // android.bluetooth.BluetoothProfile.ServiceListener
@@ -310,7 +310,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 BluetoothAdapter.getDefaultAdapter().closeProfileProxy(i, bluetoothProfile);
                 VoIPService.this.fetchingBluetoothDeviceName = false;
             } catch (Throwable th) {
-                qe4.g(th, true);
+                xc4.g(th, true);
             }
         }
 
@@ -355,8 +355,8 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 return;
             }
             if ("android.bluetooth.headset.profile.action.CONNECTION_STATE_CHANGED".equals(intent.getAction())) {
-                if (n21.a) {
-                    qe4.d("bt headset state = " + intent.getIntExtra("android.bluetooth.profile.extra.STATE", 0));
+                if (i21.a) {
+                    xc4.d("bt headset state = " + intent.getIntExtra("android.bluetooth.profile.extra.STATE", 0));
                 }
                 VoIPService.this.updateBluetoothHeadsetState(intent.getIntExtra("android.bluetooth.profile.extra.STATE", 0) == 2);
                 return;
@@ -404,10 +404,10 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 }
             }
             int intExtra = intent.getIntExtra("android.media.extra.SCO_AUDIO_STATE", 0);
-            if (n21.a) {
-                qe4.d("Bluetooth SCO state updated: " + intExtra);
+            if (i21.a) {
+                xc4.d("Bluetooth SCO state updated: " + intExtra);
             }
-            if (intExtra == 0 && VoIPService.this.isBtHeadsetConnected && (Build.VERSION.SDK_INT < 31 ? !(VoIPService.this.btAdapter.isEnabled() && l6i.d("android.permission.BLUETOOTH_CONNECT") && VoIPService.this.btAdapter.getProfileConnectionState(1) == 2) : VoipAudioManager.get().findBluetoothDevice() == null)) {
+            if (intExtra == 0 && VoIPService.this.isBtHeadsetConnected && (Build.VERSION.SDK_INT < 31 ? !(VoIPService.this.btAdapter.isEnabled() && s6i.d("android.permission.BLUETOOTH_CONNECT") && VoIPService.this.btAdapter.getProfileConnectionState(1) == 2) : VoipAudioManager.get().findBluetoothDevice() == null)) {
                 VoIPService.this.updateBluetoothHeadsetState(false);
                 return;
             }
@@ -431,7 +431,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             }
         }
     };
-    private final HashMap<String, xyb> waitingFrameParticipant = new HashMap<>();
+    private final HashMap<String, pwb> waitingFrameParticipant = new HashMap<>();
     private final LruCache<String, ProxyVideoSink> proxyVideoSinkLruCache = new LruCache<String, ProxyVideoSink>(6) { // from class: org.telegram.messenger.voip.VoIPService.4
         @Override // android.util.LruCache
         public void entryRemoved(boolean z, String str, ProxyVideoSink proxyVideoSink, ProxyVideoSink proxyVideoSink2) {
@@ -445,9 +445,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     private String[] currentBackgroundEndpointId = new String[2];
     private HashMap<String, ProxyVideoSink> remoteSinks = new HashMap<>();
     private final HashMap<String, Integer> broadcastVideoCeilings = new HashMap<>();
-    private final Runnable destroyConvertingRunnable = new cvf(this, 0);
+    private final Runnable destroyConvertingRunnable = new avf(this, 0);
 
-    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+    /* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
     class 1 implements Runnable {
         public 1() {
         }
@@ -467,8 +467,8 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 try {
                     audioManager.setMode(0);
                 } catch (SecurityException e) {
-                    if (n21.a) {
-                        qe4.e("Error setting audio more to normal", e);
+                    if (i21.a) {
+                        xc4.e("Error setting audio more to normal", e);
                     }
                 }
             }
@@ -498,14 +498,14 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 voipAudioManager.setSpeakerphoneOn(false);
             }
             Utilities.e.b(new e(this, b));
-            tq3 tq3Var = Utilities.e;
+            kp3 kp3Var = Utilities.e;
             e eVar = new e(audioManager, (byte) 1);
             VoIPService.setModeRunnable = eVar;
-            tq3Var.b(eVar);
+            kp3Var.b(eVar);
         }
     }
 
-    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+    /* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
     class 10 implements Runnable {
         public 10() {
         }
@@ -532,7 +532,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         }
     }
 
-    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+    /* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
     class 5 implements VideoSink {
         final /* synthetic */ String val$endpointId;
         final /* synthetic */ boolean val$screencast;
@@ -544,7 +544,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 
         /* JADX INFO: Access modifiers changed from: private */
         public /* synthetic */ void lambda$onFrame$0(String str, VideoSink videoSink, boolean z) {
-            xyb xybVar = (xyb) VoIPService.this.waitingFrameParticipant.remove(str);
+            pwb pwbVar = (pwb) VoIPService.this.waitingFrameParticipant.remove(str);
             ProxyVideoSink proxyVideoSink = (ProxyVideoSink) VoIPService.this.remoteSinks.get(str);
             if (proxyVideoSink != null && proxyVideoSink.target == videoSink && proxyVideoSink.hasExtras()) {
                 proxyVideoSink.setTarget(null);
@@ -553,16 +553,16 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 VoIPService.this.remoteSinks.remove(str);
                 proxyVideoSink.setTarget(null);
             }
-            if (xybVar != null) {
+            if (pwbVar != null) {
                 if (z) {
-                    xybVar.hasPresentationFrame = 2;
+                    pwbVar.hasPresentationFrame = 2;
                 } else {
-                    xybVar.hasCameraFrame = 2;
+                    pwbVar.hasCameraFrame = 2;
                 }
             }
-            ed2 ed2Var = VoIPService.this.groupCall;
-            if (ed2Var != null) {
-                ed2Var.D();
+            jc2 jc2Var = VoIPService.this.groupCall;
+            if (jc2Var != null) {
+                jc2Var.D();
             }
         }
 
@@ -582,56 +582,56 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         }
     }
 
-    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-    class 6 implements kv9 {
-        final /* synthetic */ ed2 val$call;
+    /* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+    class 6 implements cr9 {
+        final /* synthetic */ jc2 val$call;
 
-        public 6(ed2 ed2Var) {
-            this.val$call = ed2Var;
+        public 6(jc2 jc2Var) {
+            this.val$call = jc2Var;
         }
 
         /* JADX INFO: Access modifiers changed from: private */
-        public /* synthetic */ void lambda$onRejoinRequested$1(ed2 ed2Var) {
+        public /* synthetic */ void lambda$onRejoinRequested$1(jc2 jc2Var) {
             VoIPService voIPService = VoIPService.this;
-            if (voIPService.groupCall == ed2Var) {
+            if (voIPService.groupCall == jc2Var) {
                 voIPService.rtmpStreamRejoining = true;
                 VoIPService.this.createGroupInstance(0, false, true);
             }
         }
 
         /* JADX INFO: Access modifiers changed from: private */
-        public /* synthetic */ void lambda$onStreamChannels$0(ed2 ed2Var, ArrayList arrayList) {
-            if (VoIPService.this.groupCall != ed2Var || ed2Var.B || arrayList.isEmpty()) {
+        public /* synthetic */ void lambda$onStreamChannels$0(jc2 jc2Var, ArrayList arrayList) {
+            if (VoIPService.this.groupCall != jc2Var || jc2Var.B || arrayList.isEmpty()) {
                 return;
             }
-            ed2Var.g(arrayList);
-            ed2Var.B = true;
+            jc2Var.g(arrayList);
+            jc2Var.B = true;
         }
 
-        @Override // kv9
+        @Override // cr9
         public void onRejoinRequested() {
-            final ed2 ed2Var = this.val$call;
+            final jc2 jc2Var = this.val$call;
             pm.h3(new Runnable() { // from class: org.telegram.messenger.voip.g
                 @Override // java.lang.Runnable
                 public final void run() {
-                    VoIPService.6.this.lambda$onRejoinRequested$1(ed2Var);
+                    VoIPService.6.this.lambda$onRejoinRequested$1(jc2Var);
                 }
             });
         }
 
-        @Override // kv9
-        public void onStreamChannels(final ArrayList<czb> arrayList) {
-            final ed2 ed2Var = this.val$call;
+        @Override // cr9
+        public void onStreamChannels(final ArrayList<uwb> arrayList) {
+            final jc2 jc2Var = this.val$call;
             pm.h3(new Runnable() { // from class: org.telegram.messenger.voip.h
                 @Override // java.lang.Runnable
                 public final void run() {
-                    VoIPService.6.this.lambda$onStreamChannels$0(ed2Var, arrayList);
+                    VoIPService.6.this.lambda$onStreamChannels$0(jc2Var, arrayList);
                 }
             });
         }
     }
 
-    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+    /* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
     public class CallConnection extends Connection {
         public CallConnection() {
             setConnectionProperties(128);
@@ -645,8 +645,8 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 
         @Override // android.telecom.Connection
         public void onCallAudioStateChanged(CallAudioState callAudioState) {
-            if (n21.a) {
-                qe4.b("ConnectionService call audio state changed: " + callAudioState);
+            if (i21.a) {
+                xc4.b("ConnectionService call audio state changed: " + callAudioState);
             }
             ArrayList arrayList = VoIPService.this.stateListeners;
             int size = arrayList.size();
@@ -661,15 +661,15 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         @Override // android.telecom.Connection
         public void onCallEvent(String str, Bundle bundle) {
             super.onCallEvent(str, bundle);
-            if (n21.a) {
-                qe4.b("ConnectionService onCallEvent " + str);
+            if (i21.a) {
+                xc4.b("ConnectionService onCallEvent " + str);
             }
         }
 
         @Override // android.telecom.Connection
         public void onDisconnect() {
-            if (n21.a) {
-                qe4.b("ConnectionService onDisconnect");
+            if (i21.a) {
+                xc4.b("ConnectionService onDisconnect");
             }
             setDisconnected(new DisconnectCause(2));
             destroy();
@@ -690,8 +690,8 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 
         @Override // android.telecom.Connection
         public void onSilence() {
-            if (n21.a) {
-                qe4.b("onSlience");
+            if (i21.a) {
+                xc4.b("onSlience");
             }
             VoIPService.this.stopRinging();
         }
@@ -699,17 +699,17 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         @Override // android.telecom.Connection
         public void onStateChanged(int i) {
             super.onStateChanged(i);
-            if (n21.a) {
-                qe4.b("ConnectionService onStateChanged " + Connection.stateToString(i));
+            if (i21.a) {
+                xc4.b("ConnectionService onStateChanged " + Connection.stateToString(i));
             }
             if (i == 4) {
-                uv2.r(VoIPService.this.currentAccount).h();
+                wu2.r(VoIPService.this.currentAccount).h();
                 VoIPService.this.didDeleteConnectionServiceContact = true;
             }
         }
     }
 
-    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+    /* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
     public static class ProxyVideoSink implements VideoSink {
         private VideoSink background;
         private final ArrayList<VideoSink> extras = new ArrayList<>(1);
@@ -717,8 +717,8 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         private VideoSink target;
 
         private static void setParentSink(VideoSink videoSink, VideoSink videoSink2) {
-            if (videoSink instanceof due) {
-                ((due) videoSink).setParentSink(videoSink2);
+            if (videoSink instanceof hue) {
+                ((hue) videoSink).setParentSink(videoSink2);
             }
         }
 
@@ -804,27 +804,28 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         }
     }
 
-    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+    /* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
     public static class RequestedParticipant {
         public int audioSsrc;
-        public xyb participant;
+        public pwb participant;
         public long userId;
 
-        public RequestedParticipant(xyb xybVar, int i) {
-            this.participant = xybVar;
+        public RequestedParticipant(pwb pwbVar, int i) {
+            this.participant = pwbVar;
             this.audioSsrc = i;
-            this.userId = xybVar == null ? 0L : nth.n(xybVar.peer);
+            this.userId = pwbVar == null ? 0L : pth.n(pwbVar.peer);
         }
     }
 
-    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+    /* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+    /* loaded from: classes2.dex */
     public static class SharedUIParams {
         public boolean cameraAlertWasShowed;
         public boolean tapToVideoTooltipWasShowed;
         public boolean wasVideoCall;
     }
 
-    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+    /* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
     public interface StateListener {
         void onAudioSettingsChanged();
 
@@ -851,8 +852,8 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 PendingIntent.getActivity(this, 0, new Intent(this, (Class<?>) VoIPPermissionActivity.class).addFlags(TLObject.FLAG_28), 1107296256).send();
                 return;
             } catch (Exception e) {
-                if (n21.a) {
-                    qe4.e("Error starting permission activity", e);
+                if (i21.a) {
+                    xc4.e("Error starting permission activity", e);
                     return;
                 }
                 return;
@@ -862,53 +863,53 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         try {
             PendingIntent.getActivity(this, 0, new Intent(this, getUIActivityClass()).setAction("voip"), 33554432).send();
         } catch (Exception e2) {
-            if (n21.a) {
-                qe4.e("Error starting incall activity", e2);
+            if (i21.a) {
+                xc4.e("Error starting incall activity", e2);
             }
         }
     }
 
     private void acknowledgeCall(boolean z) {
-        znc zncVar = this.privateCall;
-        if (zncVar == null) {
-            if (n21.a) {
-                qe4.l("Call is null, wtf");
+        xmc xmcVar = this.privateCall;
+        if (xmcVar == null) {
+            if (i21.a) {
+                xc4.l("Call is null, wtf");
             }
             stopSelf();
             return;
         }
-        if (zncVar instanceof koc) {
-            if (n21.a) {
-                qe4.l("Call " + this.privateCall.id + " was discarded before the service started, stopping");
+        if (xmcVar instanceof inc) {
+            if (i21.a) {
+                xc4.l("Call " + this.privateCall.id + " was discarded before the service started, stopping");
             }
             stopSelf();
             return;
         }
-        if (efi.b() && !efi.a() && ((KeyguardManager) getSystemService("keyguard")).inKeyguardRestrictedInputMode()) {
-            if (n21.a) {
-                qe4.d("MIUI: no permission to show when locked but the screen is locked. ¯\\_(ツ)_/¯");
+        if (dgi.b() && !dgi.a() && ((KeyguardManager) getSystemService("keyguard")).inKeyguardRestrictedInputMode()) {
+            if (i21.a) {
+                xc4.d("MIUI: no permission to show when locked but the screen is locked. ¯\\_(ツ)_/¯");
             }
             stopSelf();
             return;
         }
-        jke jkeVar = new jke();
-        v4c v4cVar = new v4c();
-        jkeVar.peer = v4cVar;
-        znc zncVar2 = this.privateCall;
-        v4cVar.id = zncVar2.id;
-        v4cVar.access_hash = zncVar2.access_hash;
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(jkeVar, new x91(this, z, (byte) 12), 65536);
+        rke rkeVar = new rke();
+        f3c f3cVar = new f3c();
+        rkeVar.peer = f3cVar;
+        xmc xmcVar2 = this.privateCall;
+        f3cVar.id = xmcVar2.id;
+        f3cVar.access_hash = xmcVar2.access_hash;
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(rkeVar, new r91(this, z, (byte) 12), 65536);
     }
 
     private PhoneAccountHandle addAccountToTelecomManager() {
         TelecomManager telecomManager = (TelecomManager) getSystemService("telecom");
-        s8d f = zhf.h(this.currentAccount).f();
+        w8d f = yhf.h(this.currentAccount).f();
         PhoneAccountHandle phoneAccountHandle = new PhoneAccountHandle(new ComponentName(this, (Class<?>) TelegramConnectionService.class), String.valueOf(f.id));
-        telecomManager.registerPhoneAccount(new PhoneAccount.Builder(phoneAccountHandle, uv2.m(0, f.first_name, f.last_name)).setCapabilities(2048).setIcon(Icon.createWithResource(this, R.drawable.ic_launcher_dr)).setHighlightColor(-13851168).addSupportedUriScheme("sip").build());
+        telecomManager.registerPhoneAccount(new PhoneAccount.Builder(phoneAccountHandle, wu2.m(0, f.first_name, f.last_name)).setCapabilities(2048).setIcon(Icon.createWithResource(this, R.drawable.ic_launcher_dr)).setHighlightColor(-13851168).addSupportedUriScheme("sip").build());
         return phoneAccountHandle;
     }
 
-    private long addIncomingVideoOutput(String str, yyb yybVar, ProxyVideoSink proxyVideoSink, long j) {
+    private long addIncomingVideoOutput(String str, qwb qwbVar, ProxyVideoSink proxyVideoSink, long j) {
         if ("unified".equals(str) && isRtmpStreamCall() && getRtmpStreamPlayer() != null) {
             CopyOnWriteArrayList copyOnWriteArrayList = this.rtmpStreamVideoSinks.a;
             if (proxyVideoSink == null || copyOnWriteArrayList.contains(proxyVideoSink)) {
@@ -921,8 +922,8 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         if (nativeInstance == null) {
             return 0L;
         }
-        long addIncomingVideoOutput = nativeInstance.addIncomingVideoOutput(1, str, createSsrcGroups(yybVar), proxyVideoSink, j);
-        pm.h3(new huf(this, (byte) 17));
+        long addIncomingVideoOutput = nativeInstance.addIncomingVideoOutput(1, str, createSsrcGroups(qwbVar), proxyVideoSink, j);
+        pm.h3(new fuf(this, (byte) 17));
         return addIncomingVideoOutput;
     }
 
@@ -933,14 +934,14 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             int size = this.pendingSignalingData.size();
             int i = 0;
             for (int i2 = 0; i2 < size; i2++) {
-                v5d v5dVar = this.pendingSignalingData.get(i2);
-                if (v5dVar.phone_call_id == j) {
-                    nativeInstance.onSignalingDataReceive(v5dVar.data);
+                z5d z5dVar = this.pendingSignalingData.get(i2);
+                if (z5dVar.phone_call_id == j) {
+                    nativeInstance.onSignalingDataReceive(z5dVar.data);
                     i++;
                 }
             }
-            if (n21.a && !this.pendingSignalingData.isEmpty()) {
-                qe4.b("delivered " + i + " of " + this.pendingSignalingData.size() + " signaling packets received before the call instance existed");
+            if (i21.a && !this.pendingSignalingData.isEmpty()) {
+                xc4.b("delivered " + i + " of " + this.pendingSignalingData.size() + " signaling packets received before the call instance existed");
             }
             this.pendingSignalingData.clear();
         }
@@ -954,15 +955,15 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         int length = iArr.length;
         ArrayList arrayList = null;
         for (int i = 0; i < length; i++) {
-            xyb xybVar = (xyb) this.groupCall.p.get(iArr[i]);
-            if (xybVar == null && (xybVar = (xyb) this.groupCall.q.get(iArr[i])) == null) {
-                xybVar = (xyb) this.groupCall.r.get(iArr[i]);
+            pwb pwbVar = (pwb) this.groupCall.p.get(iArr[i]);
+            if (pwbVar == null && (pwbVar = (pwb) this.groupCall.q.get(iArr[i])) == null) {
+                pwbVar = (pwb) this.groupCall.r.get(iArr[i]);
             }
-            if (xybVar != null && z77.G1(xybVar.peer) != selfId && xybVar.source != 0) {
+            if (pwbVar != null && n57.G1(pwbVar.peer) != selfId && pwbVar.source != 0) {
                 if (arrayList == null) {
                     arrayList = new ArrayList();
                 }
-                arrayList.add(new RequestedParticipant(xybVar, iArr[i]));
+                arrayList.add(new RequestedParticipant(pwbVar, iArr[i]));
             }
         }
         if (arrayList != null) {
@@ -975,22 +976,22 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 if (z) {
                     nativeInstanceArr[0].setVolume(requestedParticipant.audioSsrc, 0.0d);
                 } else {
-                    nativeInstanceArr[0].setVolume(requestedParticipant.audioSsrc, gd2.H(r0) / 10000.0d);
+                    nativeInstanceArr[0].setVolume(requestedParticipant.audioSsrc, lc2.H(r0) / 10000.0d);
                 }
             }
         }
     }
 
     private void callEnded() {
-        if (n21.a) {
-            qe4.b("Call " + getCallID() + " ended");
+        if (i21.a) {
+            xc4.b("Call " + getCallID() + " ended");
         }
         this.isCallEnded = true;
         if (this.groupCall != null && (!this.playedConnectedSound || this.onDestroyRunnable != null)) {
             this.needPlayEndSound = false;
         }
-        pm.h3(new huf(this, (byte) 10));
-        Utilities.e.b(new huf(this, (byte) 11));
+        pm.h3(new fuf(this, (byte) 10));
+        Utilities.e.b(new fuf(this, (byte) 11));
         Runnable runnable = this.connectingSoundRunnable;
         if (runnable != null) {
             pm.r(runnable);
@@ -1000,9 +1001,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         if (this.needPlayEndSound) {
             this.playingSound = true;
             if (this.groupCall == null) {
-                Utilities.e.b(new huf(this, (byte) 12));
+                Utilities.e.b(new fuf(this, (byte) 12));
             } else {
-                Utilities.e.c(new huf(this, (byte) 14), 100L);
+                Utilities.e.c(new fuf(this, (byte) 14), 100L);
                 i = 500;
             }
             pm.i3(this.afterSoundRunnable, i);
@@ -1019,32 +1020,32 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     private void callFailed(String str) {
         CallConnection callConnection;
         if (this.privateCall != null) {
-            if (n21.a) {
-                qe4.b("Discarding failed call");
+            if (i21.a) {
+                xc4.b("Discarding failed call");
             }
-            rje rjeVar = new rje();
-            v4c v4cVar = new v4c();
-            rjeVar.peer = v4cVar;
-            znc zncVar = this.privateCall;
-            v4cVar.access_hash = zncVar.access_hash;
-            v4cVar.id = zncVar.id;
-            rjeVar.duration = (int) (getCallDuration() / 1000);
+            zje zjeVar = new zje();
+            f3c f3cVar = new f3c();
+            zjeVar.peer = f3cVar;
+            xmc xmcVar = this.privateCall;
+            f3cVar.access_hash = xmcVar.access_hash;
+            f3cVar.id = xmcVar.id;
+            zjeVar.duration = (int) (getCallDuration() / 1000);
             byte b = 0;
             NativeInstance nativeInstance = this.tgVoip[0];
-            rjeVar.connection_id = nativeInstance != null ? nativeInstance.getPreferredRelayId() : 0L;
-            rjeVar.reason = new coc(b);
-            qe4.d("discardCall " + rjeVar.reason);
-            ConnectionsManager.getInstance(this.currentAccount).sendRequest(rjeVar, new mf1((byte) 15));
+            zjeVar.connection_id = nativeInstance != null ? nativeInstance.getPreferredRelayId() : 0L;
+            zjeVar.reason = new anc(b);
+            xc4.d("discardCall " + zjeVar.reason);
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(zjeVar, new gf1((byte) 15));
         }
         try {
             throw new Exception("Call " + getCallID() + " failed with error: " + str);
         } catch (Exception e) {
-            qe4.g(e, true);
+            xc4.g(e, true);
             this.lastError = str;
-            pm.h3(new huf(this, (byte) 7));
+            pm.h3(new fuf(this, (byte) 7));
             if (TextUtils.equals(str, Instance.ERROR_LOCALIZED) && this.soundPool != null) {
                 this.playingSound = true;
-                Utilities.e.b(new huf(this, (byte) 8));
+                Utilities.e.b(new fuf(this, (byte) 8));
                 pm.i3(this.afterSoundRunnable, 1000L);
             }
             if (USE_CONNECTION_SERVICE && (callConnection = this.systemCallConnection) != null) {
@@ -1073,8 +1074,8 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 
     private void checkIsNear(boolean z) {
         if (z != this.isProximityNear) {
-            if (n21.a) {
-                qe4.b("proximity " + z);
+            if (i21.a) {
+                xc4.b("proximity " + z);
             }
             this.isProximityNear = z;
             try {
@@ -1085,7 +1086,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                     wakeLock.release(1);
                 }
             } catch (Exception e) {
-                qe4.g(e, true);
+                xc4.g(e, true);
             }
         }
     }
@@ -1132,7 +1133,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 return;
             }
             MediaRouter.RouteInfo selectedRoute = mediaRouter.getSelectedRoute(1);
-            if (!l6i.d("android.permission.BLUETOOTH_CONNECT") || selectedRoute.getDeviceType() != 3) {
+            if (!s6i.d("android.permission.BLUETOOTH_CONNECT") || selectedRoute.getDeviceType() != 3) {
                 updateBluetoothHeadsetState(audioManager.isBluetoothA2dpOn());
                 return;
             }
@@ -1145,7 +1146,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 stateListener3.onAudioSettingsChanged();
             }
         } catch (Throwable th) {
-            qe4.g(th, true);
+            xc4.g(th, true);
         }
     }
 
@@ -1166,15 +1167,15 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     private void configureDeviceForCall() {
-        if (n21.a) {
-            c50.q(this.audioRouteToSet, new StringBuilder("configureDeviceForCall, route to set = "));
+        if (i21.a) {
+            b50.q(this.audioRouteToSet, new StringBuilder("configureDeviceForCall, route to set = "));
         }
         byte b = 1;
         CallAudioDevice.setPlayoutUsage(hasRtmpStream() ? 1 : 2);
         this.needPlayEndSound = true;
         AudioManager audioManager = (AudioManager) getSystemService(MediaStreamTrack.AUDIO_TRACK_KIND);
         if (!USE_CONNECTION_SERVICE) {
-            Utilities.e.b(new bvf(this, audioManager, b));
+            Utilities.e.b(new zuf(this, audioManager, b));
         }
         SensorManager sensorManager = (SensorManager) getSystemService("sensor");
         Sensor defaultSensor = sensorManager.getDefaultSensor(8);
@@ -1183,8 +1184,8 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 this.proximityWakelock = ((PowerManager) getSystemService("power")).newWakeLock(32, "telegram-voip-prx");
                 sensorManager.registerListener(this, defaultSensor, 3);
             } catch (Exception e) {
-                if (n21.a) {
-                    qe4.e("Error initializing proximity sensor", e);
+                if (i21.a) {
+                    xc4.e("Error initializing proximity sensor", e);
                 }
             }
         }
@@ -1212,7 +1213,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         if (isRtmpStreamCall()) {
             createGroupInstance(0, false, true);
         } else {
-            OpusDred.whenReadyForGroupCall(this.currentAccount, new huf(this, (byte) 24));
+            OpusDred.whenReadyForGroupCall(this.currentAccount, new fuf(this, (byte) 24));
         }
     }
 
@@ -1220,7 +1221,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     public void createGroupInstance(int i, boolean z, boolean z2) {
         boolean z3;
         String valueOf;
-        tyb tybVar;
+        lwb lwbVar;
         if (z) {
             this.mySource[i] = 0;
             if (i == 0) {
@@ -1232,7 +1233,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             this.wasConnected = false;
             if (this.tgVoip[i] == null && isRtmpStreamCall()) {
                 int nextInt = (Utilities.b.nextInt() & ConnectionsManager.DEFAULT_DATACENTER_ID) | 1;
-                startGroupCall(nextInt, of4.q(nextInt, "{\"fingerprints\": [], \"ufrag\": \"\", \"pwd\": \"\", \"ssrc\": ", ", \"ssrc-groups\": []}"), true);
+                startGroupCall(nextInt, vd4.q(nextInt, "{\"fingerprints\": [], \"ufrag\": \"\", \"pwd\": \"\", \"ssrc\": ", ", \"ssrc-groups\": []}"), true);
                 return;
             }
         } else if (!this.wasConnected) {
@@ -1240,29 +1241,29 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             return;
         }
         if (this.tgVoip[i] == null) {
-            ed2 ed2Var = this.groupCall;
-            if (ed2Var != null) {
-                valueOf = String.valueOf(ed2Var.b.id);
+            jc2 jc2Var = this.groupCall;
+            if (jc2Var != null) {
+                valueOf = String.valueOf(jc2Var.b.id);
             } else {
-                c2c c2cVar = this.joinConference;
-                valueOf = c2cVar instanceof f2c ? c2cVar.slug : c2cVar instanceof d2c ? String.valueOf(c2cVar.id) : "0";
+                j0c j0cVar = this.joinConference;
+                valueOf = j0cVar instanceof m0c ? j0cVar.slug : j0cVar instanceof k0c ? String.valueOf(j0cVar.id) : "0";
             }
             boolean[] zArr = {z2};
-            boolean z4 = n21.a;
-            String d = pei.d("voip_" + i + "_" + valueOf);
+            boolean z4 = i21.a;
+            String d = efi.d("voip_" + i + "_" + valueOf);
             NativeInstance[] nativeInstanceArr = this.tgVoip;
             long j = this.captureDevice[i];
             boolean z5 = i == 1;
-            boolean z6 = i == 0 && oia.E0;
-            ug ugVar = new ug((Object) this, i, (Object) zArr, (byte) 21);
-            avf avfVar = new avf(this, i);
-            avf avfVar2 = new avf(this, i);
+            boolean z6 = i == 0 && yda.E0;
+            xg xgVar = new xg((Object) this, i, (Object) zArr, (byte) 21);
+            yuf yufVar = new yuf(this, i);
+            yuf yufVar2 = new yuf(this, i);
             boolean z7 = this.conference != null;
-            ed2 ed2Var2 = this.groupCall;
-            nativeInstanceArr[i] = NativeInstance.makeGroup(d, j, z5, z6, ugVar, avfVar, avfVar2, z7, (ed2Var2 == null || (tybVar = ed2Var2.b) == null || !tybVar.rtmp_stream) ? CallAudioDevice.getMode(this.currentAccount) : CallAudioDevice.getMediaMode(), GroupCallEngine.isReference(this.currentAccount), i == 1 ? OpusDred.GroupSettings.NONE : OpusDred.forGroupCall(this.currentAccount));
-            this.tgVoip[i].setOnStateUpdatedListener(new avf(this, i));
+            jc2 jc2Var2 = this.groupCall;
+            nativeInstanceArr[i] = NativeInstance.makeGroup(d, j, z5, z6, xgVar, yufVar, yufVar2, z7, (jc2Var2 == null || (lwbVar = jc2Var2.b) == null || !lwbVar.rtmp_stream) ? CallAudioDevice.getMode(this.currentAccount) : CallAudioDevice.getMediaMode(), GroupCallEngine.isReference(this.currentAccount), i == 1 ? OpusDred.GroupSettings.NONE : OpusDred.forGroupCall(this.currentAccount));
+            this.tgVoip[i].setOnStateUpdatedListener(new yuf(this, i));
             if (i == 0) {
-                this.tgVoip[i].setBroadcastStateCallback(new tuf(this));
+                this.tgVoip[i].setBroadcastStateCallback(new ruf(this));
             }
             z3 = true;
         } else {
@@ -1278,23 +1279,23 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         }
     }
 
-    private NativeInstance.SsrcGroup[] createSsrcGroups(yyb yybVar) {
-        if (yybVar.source_groups.isEmpty()) {
+    private NativeInstance.SsrcGroup[] createSsrcGroups(qwb qwbVar) {
+        if (qwbVar.source_groups.isEmpty()) {
             return null;
         }
-        int size = yybVar.source_groups.size();
+        int size = qwbVar.source_groups.size();
         NativeInstance.SsrcGroup[] ssrcGroupArr = new NativeInstance.SsrcGroup[size];
         for (int i = 0; i < size; i++) {
             ssrcGroupArr[i] = new NativeInstance.SsrcGroup();
-            zyb zybVar = yybVar.source_groups.get(i);
+            rwb rwbVar = qwbVar.source_groups.get(i);
             NativeInstance.SsrcGroup ssrcGroup = ssrcGroupArr[i];
-            ssrcGroup.semantics = zybVar.semantics;
-            ssrcGroup.ssrcs = new int[zybVar.sources.size()];
+            ssrcGroup.semantics = rwbVar.semantics;
+            ssrcGroup.ssrcs = new int[rwbVar.sources.size()];
             int i2 = 0;
             while (true) {
                 int[] iArr = ssrcGroupArr[i].ssrcs;
                 if (i2 < iArr.length) {
-                    iArr[i2] = zybVar.sources.get(i2).intValue();
+                    iArr[i2] = rwbVar.sources.get(i2).intValue();
                     i2++;
                 }
             }
@@ -1306,9 +1307,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     public void destroyConverting() {
         pm.r(this.destroyConvertingRunnable);
         if (this.convertingVoip != null) {
-            qe4.e("destroyConverting!!", new Exception());
+            xc4.e("destroyConverting!!", new Exception());
             this.callStartTime = 0L;
-            v4b c = v4b.c(this.currentAccount);
+            vza c = vza.c(this.currentAccount);
             int statsNetworkType = getStatsNetworkType();
             int callDuration = ((int) (getCallDuration() / 1000)) % 5;
             int[] iArr = c.n;
@@ -1340,8 +1341,8 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 
     private void dispatchStateChanged(int i) {
         CallConnection callConnection;
-        if (n21.a) {
-            qe4.b("== Call " + getCallID() + " state changed to " + i + " ==");
+        if (i21.a) {
+            xc4.b("== Call " + getCallID() + " state changed to " + i + " ==");
         }
         this.currentState = i;
         if (i == 3) {
@@ -1357,11 +1358,11 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 
     private void endConnectionServiceCall(long j) {
         if (USE_CONNECTION_SERVICE) {
-            huf hufVar = new huf(this, (byte) 0);
+            fuf fufVar = new fuf(this, (byte) 0);
             if (j > 0) {
-                pm.i3(hufVar, j);
+                pm.i3(fufVar, j);
             } else {
-                hufVar.run();
+                fufVar.run();
             }
         }
     }
@@ -1376,7 +1377,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             this.fetchingBluetoothDeviceName = true;
             BluetoothAdapter.getDefaultAdapter().getProfileProxy(this, this.serviceListener, 1);
         } catch (Throwable th) {
-            qe4.g(th, true);
+            xc4.g(th, true);
         }
     }
 
@@ -1386,7 +1387,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 
     private static int getCurrentForegroundType(ContextWrapper contextWrapper, boolean z) {
         if (Build.VERSION.SDK_INT < 29) {
-            return ws7.C3;
+            return jq7.C3;
         }
         int i = contextWrapper.checkSelfPermission("android.permission.CAMERA") == 0 ? 64 : 0;
         if (contextWrapper.checkSelfPermission("android.permission.RECORD_AUDIO") == 0) {
@@ -1452,26 +1453,26 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static Bitmap getRoundAvatarBitmap(Context context, int i, TLObject tLObject) {
-        wsb wsbVar;
+        cob cobVar;
         Bitmap bitmap = null;
         try {
         } catch (Throwable th) {
-            qe4.g(th, true);
+            xc4.g(th, true);
         }
-        if (!(tLObject instanceof s8d)) {
-            iqb iqbVar = (iqb) tLObject;
-            if (iqbVar != null && (wsbVar = iqbVar.photo) != null && wsbVar.photo_small != null) {
-                BitmapDrawable y = sq5.z().y(iqbVar.photo.photo_small);
+        if (!(tLObject instanceof w8d)) {
+            jlb jlbVar = (jlb) tLObject;
+            if (jlbVar != null && (cobVar = jlbVar.photo) != null && cobVar.photo_small != null) {
+                BitmapDrawable y = uo5.z().y(jlbVar.photo.photo_small);
                 if (y != null) {
                     bitmap = y.getBitmap().copy(Bitmap.Config.ARGB_8888, true);
                 } else {
                     try {
                         BitmapFactory.Options options = new BitmapFactory.Options();
                         options.inMutable = true;
-                        le4.I(i);
-                        bitmap = BitmapFactory.decodeFile(le4.M(iqbVar.photo.photo_small, null, true, true).toString(), options);
+                        sc4.I(i);
+                        bitmap = BitmapFactory.decodeFile(sc4.M(jlbVar.photo.photo_small, null, true, true).toString(), options);
                     } catch (Throwable th2) {
-                        qe4.g(th2, true);
+                        xc4.g(th2, true);
                     }
                 }
             }
@@ -1486,29 +1487,29 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             canvas.drawPath(path, paint);
             return bitmap;
         }
-        s8d s8dVar = (s8d) tLObject;
-        q9d q9dVar = s8dVar.photo;
-        if (q9dVar != null && q9dVar.photo_small != null) {
-            BitmapDrawable y2 = sq5.z().y(s8dVar.photo.photo_small);
+        w8d w8dVar = (w8d) tLObject;
+        u9d u9dVar = w8dVar.photo;
+        if (u9dVar != null && u9dVar.photo_small != null) {
+            BitmapDrawable y2 = uo5.z().y(w8dVar.photo.photo_small);
             if (y2 != null) {
                 bitmap = y2.getBitmap().copy(Bitmap.Config.ARGB_8888, true);
             } else {
                 try {
                     BitmapFactory.Options options2 = new BitmapFactory.Options();
                     options2.inMutable = true;
-                    le4.I(i);
-                    bitmap = BitmapFactory.decodeFile(le4.M(s8dVar.photo.photo_small, null, true, true).toString(), options2);
+                    sc4.I(i);
+                    bitmap = BitmapFactory.decodeFile(sc4.M(w8dVar.photo.photo_small, null, true, true).toString(), options2);
                 } catch (Throwable th3) {
-                    qe4.g(th3, true);
+                    xc4.g(th3, true);
                 }
             }
         }
         if (bitmap == null) {
-            ave.Q(context);
-            nd0 nd0Var = tLObject instanceof s8d ? new nd0(0, (s8d) tLObject) : new nd0((iqb) tLObject);
+            eve.Q(context);
+            md0 md0Var = tLObject instanceof w8d ? new md0(0, (w8d) tLObject) : new md0((jlb) tLObject);
             bitmap = Bitmap.createBitmap(pm.M(42.0f), pm.M(42.0f), Bitmap.Config.ARGB_8888);
-            nd0Var.setBounds(0, 0, bitmap.getWidth(), bitmap.getHeight());
-            nd0Var.draw(new Canvas(bitmap));
+            md0Var.setBounds(0, 0, bitmap.getWidth(), bitmap.getHeight());
+            md0Var.draw(new Canvas(bitmap));
         }
         Canvas canvas2 = new Canvas(bitmap);
         Path path2 = new Path();
@@ -1518,7 +1519,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
         canvas2.drawPath(path2, paint2);
         return bitmap;
-        qe4.g(th, true);
+        xc4.g(th, true);
         if (bitmap == null) {
         }
         Canvas canvas22 = new Canvas(bitmap);
@@ -1531,15 +1532,15 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         return bitmap;
     }
 
-    private qv9 getRtmpStreamPlayer() {
+    private ir9 getRtmpStreamPlayer() {
         if (this.rtmpStreamPlayer == null && isRtmpStreamCall()) {
-            ed2 ed2Var = this.groupCall;
-            qv9 qv9Var = new qv9(this.currentAccount, ed2Var.h(ed2Var.a), getStreamDatacenterId(), new 6(ed2Var));
-            this.rtmpStreamPlayer = qv9Var;
-            qv9Var.k(org.telegram.messenger.a.o());
-            rv9 rv9Var = new rv9();
-            this.rtmpStreamVideoSinks = rv9Var;
-            this.rtmpStreamPlayer.l(rv9Var, null);
+            jc2 jc2Var = this.groupCall;
+            ir9 ir9Var = new ir9(this.currentAccount, jc2Var.h(jc2Var.a), getStreamDatacenterId(), new 6(jc2Var));
+            this.rtmpStreamPlayer = ir9Var;
+            ir9Var.k(org.telegram.messenger.a.o());
+            jr9 jr9Var = new jr9();
+            this.rtmpStreamVideoSinks = jr9Var;
+            this.rtmpStreamPlayer.l(jr9Var, null);
         }
         return this.rtmpStreamPlayer;
     }
@@ -1573,10 +1574,10 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     private int getStreamDatacenterId() {
-        tyb tybVar;
+        lwb lwbVar;
         int i;
-        ed2 ed2Var = this.groupCall;
-        return (ed2Var == null || (tybVar = ed2Var.b) == null || (tybVar.flags & 16) == 0 || (i = tybVar.stream_dc_id) == 0) ? ConnectionsManager.DEFAULT_DATACENTER_ID : i;
+        jc2 jc2Var = this.groupCall;
+        return (jc2Var == null || (lwbVar = jc2Var.b) == null || (lwbVar.flags & 16) == 0 || (i = lwbVar.stream_dc_id) == 0) ? ConnectionsManager.DEFAULT_DATACENTER_ID : i;
     }
 
     public static String getStringFromFile(String str) {
@@ -1596,11 +1597,11 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 
     private void initializeAccountRelatedThings() {
         updateServerConfig();
-        ws7.f(this.currentAccount).a(this, ws7.J2);
+        jq7.f(this.currentAccount).a(this, jq7.J2);
         ConnectionsManager.getInstance(this.currentAccount).setAppPaused(false, false);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:124:0x0357  */
+    /* JADX WARN: Removed duplicated region for block: B:125:0x0375  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -1610,21 +1611,23 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         int i;
         boolean z;
         boolean z2;
+        int i2;
+        int i3;
         Runnable runnable = this.timeoutRunnable;
         if (runnable != null) {
             pm.r(runnable);
             this.timeoutRunnable = null;
         }
         try {
-            if (n21.a) {
-                qe4.b("InitCall: keyID=" + this.keyFingerprint);
+            if (i21.a) {
+                xc4.b("InitCall: keyID=" + this.keyFingerprint);
             }
-            sharedPreferences = gg7.w1(this.currentAccount).c4;
+            sharedPreferences = rd7.w1(this.currentAccount).c4;
             Set<String> stringSet = sharedPreferences.getStringSet("calls_access_hashes", null);
             hashSet = stringSet != null ? new HashSet(stringSet) : new HashSet();
             hashSet.add(this.privateCall.id + " " + this.privateCall.access_hash + " " + System.currentTimeMillis());
         } catch (Exception e) {
-            if (n21.a) {
+            if (i21.a) {
             }
             callFailed();
             return;
@@ -1657,14 +1660,14 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             if (str != null) {
                 hashSet.remove(str);
             }
-            if (n21.a) {
-                qe4.e("error starting call", e);
+            if (i21.a) {
+                xc4.e("error starting call", e);
             }
             callFailed();
             return;
         }
         sharedPreferences.edit().putStringSet("calls_access_hashes", hashSet).apply();
-        int i2 = 0;
+        int i4 = 0;
         try {
             z = AcousticEchoCanceler.isAvailable();
         } catch (Exception unused2) {
@@ -1675,47 +1678,50 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         } catch (Exception unused3) {
             z2 = false;
         }
-        SharedPreferences g1 = gg7.g1();
-        gg7 w1 = gg7.w1(this.currentAccount);
+        SharedPreferences g1 = rd7.g1();
+        rd7 w1 = rd7.w1(this.currentAccount);
         double d = w1.g3 / 1000.0d;
         double d2 = w1.h3 / 1000.0d;
-        int convertDataSavingMode = convertDataSavingMode(g1.getInt("VoipDataSaving", pei.c()));
+        int convertDataSavingMode = convertDataSavingMode(g1.getInt("VoipDataSaving", efi.c()));
         Instance.ServerConfig globalServerConfig = Instance.getGlobalServerConfig();
         boolean z3 = (z && globalServerConfig.useSystemAec) ? false : true;
         boolean z4 = (z2 && globalServerConfig.useSystemNs) ? false : true;
-        boolean z5 = n21.a;
-        String d3 = pei.d("voip" + this.privateCall.id);
-        String e2 = pei.e("" + this.privateCall.id);
-        znc zncVar = this.privateCall;
-        boolean z6 = zncVar.p2p_allowed;
+        boolean z5 = i21.a;
+        String d3 = efi.d("voip" + this.privateCall.id);
+        String e2 = efi.e("" + this.privateCall.id);
+        xmc xmcVar = this.privateCall;
+        boolean z6 = xmcVar.p2p_allowed;
         boolean z7 = globalServerConfig.enableStunMarking;
-        int i3 = zncVar.protocol.max_layer;
-        nub nubVar = zncVar.custom_parameters;
-        Instance.Config config = new Instance.Config(d, d2, convertDataSavingMode, z6, z3, z4, true, false, z7, d3, e2, i3, nubVar != null ? nubVar.data : "");
+        int i5 = xmcVar.protocol.max_layer;
+        vpb vpbVar = xmcVar.custom_parameters;
+        Instance.Config config = new Instance.Config(d, d2, convertDataSavingMode, z6, z3, z4, true, false, z7, d3, e2, i5, vpbVar != null ? vpbVar.data : "");
         this.lastLogFilePath = d3;
         String absolutePath = new File(org.telegram.messenger.a.b.getCacheDir(), "voip_persistent_state.json").getAbsolutePath();
         boolean z8 = g1.getBoolean("dbg_force_tcp_in_calls", false);
-        int i4 = z8 ? 3 : 2;
+        int i6 = z8 ? 3 : 2;
         int size = this.privateCall.connections.size();
         Instance.Endpoint[] endpointArr = new Instance.Endpoint[size];
         ArrayList arrayList = new ArrayList();
-        int i5 = 0;
-        while (i5 < size) {
-            poc pocVar = this.privateCall.connections.get(i5);
-            int i6 = i;
-            int i7 = i2;
-            boolean z9 = z8;
-            endpointArr[i5] = new Instance.Endpoint(pocVar instanceof roc, pocVar.id, pocVar.ip, pocVar.ipv6, pocVar.port, i4, pocVar.peer_tag, pocVar.turn, pocVar.stun, pocVar.username, pocVar.password, pocVar.tcp);
-            if (pocVar instanceof qoc) {
-                arrayList.add(Long.valueOf(((qoc) pocVar).id));
+        int i7 = 0;
+        while (i7 < size) {
+            nnc nncVar = this.privateCall.connections.get(i7);
+            if (nncVar instanceof pnc) {
+                pnc pncVar = (pnc) nncVar;
+                i3 = i;
+                i2 = i4;
+                endpointArr[i7] = new Instance.Endpoint(true, pncVar.id, pncVar.ip, pncVar.ipv6, pncVar.port, i6, null, pncVar.turn, pncVar.stun, pncVar.username, pncVar.password, false);
+            } else {
+                i2 = i4;
+                i3 = i;
+                onc oncVar = (onc) nncVar;
+                endpointArr[i7] = new Instance.Endpoint(false, oncVar.id, oncVar.ip, oncVar.ipv6, oncVar.port, i6, oncVar.peer_tag, false, false, null, null, oncVar.tcp);
+                arrayList.add(Long.valueOf(oncVar.id));
             }
-            i5++;
-            i = i6;
-            z8 = z9;
-            i2 = i7;
+            i7++;
+            i = i3;
+            i4 = i2;
         }
-        boolean z10 = z8;
-        int i8 = i2;
+        int i8 = i4;
         int i9 = i;
         if (!arrayList.isEmpty()) {
             Collections.sort(arrayList);
@@ -1731,13 +1737,13 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 endpoint.reflectorId = ((Integer) Map.-EL.getOrDefault(hashMap, Long.valueOf(endpoint.id), Integer.valueOf(i8))).intValue();
             }
         }
-        if (z10) {
-            pm.h3(new huf(this, (byte) 18));
+        if (z8) {
+            pm.h3(new fuf(this, (byte) 18));
         }
         Instance.EncryptionKey encryptionKey = new Instance.EncryptionKey(this.authKey, this.isOutgoing);
-        boolean z11 = compareLibraryVersions(this.privateCall.protocol.library_versions.get(i8), "2.7.7") >= 0;
+        boolean z9 = compareLibraryVersions(this.privateCall.protocol.library_versions.get(i8), "2.7.7") >= 0;
         long j2 = this.captureDevice[0];
-        if (j2 != 0 && !z11) {
+        if (j2 != 0 && !z9) {
             NativeInstance.destroyVideoCapturer(j2);
             this.captureDevice[0] = 0;
             this.videoState[0] = 0;
@@ -1751,15 +1757,15 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             }
         }
         NativeInstance.setOwnAudioLevelMeter(true);
-        this.tgVoip[0] = Instance.makeInstance(this.privateCall.protocol.library_versions.get(0), config, absolutePath, endpointArr, null, getNetworkType(), encryptionKey, this.remoteSink[0], this.captureDevice[0], new tuf(this), CallAudioDevice.getMode(this.currentAccount), OpusDred.weightsForPrivateCall(this.currentAccount));
-        this.tgVoip[0].setOnStateUpdatedListener(new tuf(this));
-        this.tgVoip[0].setOnSignalBarsUpdatedListener(new tuf(this));
-        this.tgVoip[0].setOnSignalDataListener(new tuf(this));
-        this.tgVoip[0].setOnRemoteMediaStateUpdatedListener(new tuf(this));
+        this.tgVoip[0] = Instance.makeInstance(this.privateCall.protocol.library_versions.get(0), config, absolutePath, endpointArr, null, getNetworkType(), encryptionKey, this.remoteSink[0], this.captureDevice[0], new ruf(this), CallAudioDevice.getMode(this.currentAccount), OpusDred.weightsForPrivateCall(this.currentAccount));
+        this.tgVoip[0].setOnStateUpdatedListener(new ruf(this));
+        this.tgVoip[0].setOnSignalBarsUpdatedListener(new ruf(this));
+        this.tgVoip[0].setOnSignalDataListener(new ruf(this));
+        this.tgVoip[0].setOnRemoteMediaStateUpdatedListener(new ruf(this));
         this.tgVoip[0].setMuteMicrophone(this.micMute);
         attachSignalingTarget(this.tgVoip[0], this.privateCall.id);
-        if (z11 != this.isVideoAvailable) {
-            this.isVideoAvailable = z11;
+        if (z9 != this.isVideoAvailable) {
+            this.isVideoAvailable = z9;
             for (int i12 = 0; i12 < this.stateListeners.size(); i12++) {
                 this.stateListeners.get(i12).onVideoAvailableChange(this.isVideoAvailable);
             }
@@ -1794,62 +1800,62 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     private boolean isRtmpStreamCall() {
-        tyb tybVar;
-        ed2 ed2Var = this.groupCall;
-        return (ed2Var == null || (tybVar = ed2Var.b) == null || !tybVar.rtmp_stream) ? false : true;
+        lwb lwbVar;
+        jc2 jc2Var = this.groupCall;
+        return (jc2Var == null || (lwbVar = jc2Var.b) == null || !lwbVar.rtmp_stream) ? false : true;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void lambda$acceptIncomingCall$100(wi7 wi7Var, TLObject tLObject, jxb jxbVar) {
-        if (jxbVar != null) {
+    public void lambda$acceptIncomingCall$100(hg7 hg7Var, TLObject tLObject, bvb bvbVar) {
+        if (bvbVar != null) {
             callFailed();
             return;
         }
-        bmd bmdVar = (bmd) tLObject;
-        if (tLObject instanceof cmd) {
-            byte[] bArr = bmdVar.p;
-            int i = bmdVar.g;
+        fmd fmdVar = (fmd) tLObject;
+        if (tLObject instanceof gmd) {
+            byte[] bArr = fmdVar.p;
+            int i = fmdVar.g;
             Pattern pattern = Utilities.a;
             if (!ConnectionsManager.native_isGoodPrime(bArr, i)) {
-                if (n21.a) {
-                    qe4.d("stopping VoIP service, bad prime");
+                if (i21.a) {
+                    xc4.d("stopping VoIP service, bad prime");
                 }
                 callFailed();
                 return;
             }
-            byte[] bArr2 = bmdVar.p;
-            wi7Var.K();
-            wi7Var.y = bArr2;
-            int i2 = bmdVar.g;
-            wi7Var.K();
-            wi7Var.H = i2;
-            int i3 = bmdVar.version;
-            wi7Var.K();
-            wi7Var.x = i3;
-            wi7 c0 = wi7.c0(this.currentAccount);
-            wi7Var.K();
-            int i4 = wi7Var.x;
-            wi7Var.K();
-            int i5 = wi7Var.H;
-            wi7Var.K();
-            c0.a.b(new rq1((Object) c0, i4, i5, (Object) wi7Var.y, (byte) 10));
+            byte[] bArr2 = fmdVar.p;
+            hg7Var.K();
+            hg7Var.y = bArr2;
+            int i2 = fmdVar.g;
+            hg7Var.K();
+            hg7Var.H = i2;
+            int i3 = fmdVar.version;
+            hg7Var.K();
+            hg7Var.x = i3;
+            hg7 c0 = hg7.c0(this.currentAccount);
+            hg7Var.K();
+            int i4 = hg7Var.x;
+            hg7Var.K();
+            int i5 = hg7Var.H;
+            hg7Var.K();
+            c0.a.b(new kq1((Object) c0, i4, i5, (Object) hg7Var.y, (byte) 10));
         }
         byte[] bArr3 = new byte[256];
         for (int i6 = 0; i6 < 256; i6++) {
-            bArr3[i6] = (byte) (((byte) (Utilities.b.nextDouble() * 256.0d)) ^ bmdVar.random[i6]);
+            bArr3[i6] = (byte) (((byte) (Utilities.b.nextDouble() * 256.0d)) ^ fmdVar.random[i6]);
         }
         if (this.privateCall == null) {
-            if (n21.a) {
-                qe4.d("call is null");
+            if (i21.a) {
+                xc4.d("call is null");
             }
             callFailed();
             return;
         }
         this.a_or_b = bArr3;
-        wi7Var.K();
-        BigInteger valueOf = BigInteger.valueOf(wi7Var.H);
-        wi7Var.K();
-        BigInteger modPow = valueOf.modPow(new BigInteger(1, bArr3), new BigInteger(1, wi7Var.y));
+        hg7Var.K();
+        BigInteger valueOf = BigInteger.valueOf(hg7Var.H);
+        hg7Var.K();
+        BigInteger modPow = valueOf.modPow(new BigInteger(1, bArr3), new BigInteger(1, hg7Var.y));
         this.g_a_hash = this.privateCall.g_a_hash;
         byte[] byteArray = modPow.toByteArray();
         if (byteArray.length > 256) {
@@ -1857,70 +1863,70 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             System.arraycopy(byteArray, 1, bArr4, 0, 256);
             byteArray = bArr4;
         }
-        ije ijeVar = new ije();
-        ijeVar.g_b = byteArray;
-        v4c v4cVar = new v4c();
-        ijeVar.peer = v4cVar;
-        znc zncVar = this.privateCall;
-        v4cVar.id = zncVar.id;
-        v4cVar.access_hash = zncVar.access_hash;
-        goc gocVar = new goc();
-        ijeVar.protocol = gocVar;
-        gocVar.udp_reflector = true;
-        gocVar.udp_p2p = true;
-        gocVar.min_layer = 65;
-        gocVar.max_layer = Instance.getConnectionMaxLayer();
-        Collections.addAll(ijeVar.protocol.library_versions, NativeInstance.getAllVersions());
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(ijeVar, new quf(this, (byte) 3), 65536);
+        qje qjeVar = new qje();
+        qjeVar.g_b = byteArray;
+        f3c f3cVar = new f3c();
+        qjeVar.peer = f3cVar;
+        xmc xmcVar = this.privateCall;
+        f3cVar.id = xmcVar.id;
+        f3cVar.access_hash = xmcVar.access_hash;
+        enc encVar = new enc();
+        qjeVar.protocol = encVar;
+        encVar.udp_reflector = true;
+        encVar.udp_p2p = true;
+        encVar.min_layer = 65;
+        encVar.max_layer = Instance.getConnectionMaxLayer();
+        Collections.addAll(qjeVar.protocol.library_versions, NativeInstance.getAllVersions());
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(qjeVar, new ouf(this, (byte) 3), 65536);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$acceptIncomingCall$97() {
-        ws7.e().k(ws7.w2, new Object[0]);
+        jq7.e().k(jq7.w2, new Object[0]);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$acceptIncomingCall$98(jxb jxbVar, TLObject tLObject) {
-        if (jxbVar != null) {
-            if (n21.a) {
-                qe4.d("Error on phone.acceptCall: " + jxbVar);
+    public /* synthetic */ void lambda$acceptIncomingCall$98(bvb bvbVar, TLObject tLObject) {
+        if (bvbVar != null) {
+            if (i21.a) {
+                xc4.d("Error on phone.acceptCall: " + bvbVar);
             }
             callFailed();
             return;
         }
-        if (n21.a) {
-            qe4.l("accept call ok! " + tLObject);
+        if (i21.a) {
+            xc4.l("accept call ok! " + tLObject);
         }
-        znc zncVar = ((isd) tLObject).phone_call;
-        this.privateCall = zncVar;
-        if (zncVar instanceof koc) {
-            onCallUpdated(zncVar);
+        xmc xmcVar = ((osd) tLObject).phone_call;
+        this.privateCall = xmcVar;
+        if (xmcVar instanceof inc) {
+            onCallUpdated(xmcVar);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$acceptIncomingCall$99(TLObject tLObject, jxb jxbVar) {
-        pm.h3(new puf(this, jxbVar, tLObject, (byte) 0));
+    public /* synthetic */ void lambda$acceptIncomingCall$99(TLObject tLObject, bvb bvbVar) {
+        pm.h3(new nuf(this, bvbVar, tLObject, (byte) 0));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$acknowledgeCall$12(TLObject tLObject, jxb jxbVar, boolean z) {
+    public /* synthetic */ void lambda$acknowledgeCall$12(TLObject tLObject, bvb bvbVar, boolean z) {
         if (sharedInstance != null) {
-            if (n21.a) {
-                qe4.l("receivedCall response = " + tLObject);
+            if (i21.a) {
+                xc4.l("receivedCall response = " + tLObject);
             }
-            if (jxbVar != null) {
-                if (n21.a) {
-                    qe4.d("error on receivedCall: " + jxbVar);
+            if (bvbVar != null) {
+                if (i21.a) {
+                    xc4.d("error on receivedCall: " + bvbVar);
                 }
                 stopSelf();
                 return;
             }
             if (USE_CONNECTION_SERVICE) {
-                uv2 r = uv2.r(this.currentAccount);
-                s8d s8dVar = this.user;
-                r.g(s8dVar.id, s8dVar.first_name, s8dVar.last_name);
-                ((TelecomManager) getSystemService("telecom")).addNewIncomingCall(addAccountToTelecomManager(), dd8.h(1, "call_type"));
+                wu2 r = wu2.r(this.currentAccount);
+                w8d w8dVar = this.user;
+                r.g(w8dVar.id, w8dVar.first_name, w8dVar.last_name);
+                ((TelecomManager) getSystemService("telecom")).addNewIncomingCall(addAccountToTelecomManager(), s98.h(1, "call_type"));
             }
             if (z) {
                 startRinging();
@@ -1929,8 +1935,8 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$acknowledgeCall$13(boolean z, TLObject tLObject, jxb jxbVar) {
-        pm.h3(new jf7((Object) this, tLObject, (Object) jxbVar, z, (byte) 20));
+    public /* synthetic */ void lambda$acknowledgeCall$13(boolean z, TLObject tLObject, bvb bvbVar) {
+        pm.h3(new uc7((Object) this, tLObject, (Object) bvbVar, z, (byte) 20));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -1958,16 +1964,16 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$callFailed$111(TLObject tLObject, jxb jxbVar) {
-        if (jxbVar != null) {
-            if (n21.a) {
-                qe4.d("error on phone.discardCall: " + jxbVar);
+    public static /* synthetic */ void lambda$callFailed$111(TLObject tLObject, bvb bvbVar) {
+        if (bvbVar != null) {
+            if (i21.a) {
+                xc4.d("error on phone.discardCall: " + bvbVar);
                 return;
             }
             return;
         }
-        if (n21.a) {
-            qe4.b("phone.discardCall " + tLObject);
+        if (i21.a) {
+            xc4.b("phone.discardCall " + tLObject);
         }
     }
 
@@ -2010,7 +2016,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                     try {
                         voipAudioManager.startBluetooth();
                     } catch (Throwable th) {
-                        qe4.g(th, true);
+                        xc4.g(th, true);
                     }
                 }
             }
@@ -2040,15 +2046,15 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     public void lambda$configureDeviceForCall$109(AudioManager audioManager) {
         try {
         } catch (Exception e) {
-            qe4.g(e, true);
+            xc4.g(e, true);
         }
         if (!hasRtmpStream()) {
             audioManager.setMode(3);
-            pm.h3(new bvf(this, audioManager, (byte) 0));
+            pm.h3(new zuf(this, audioManager, (byte) 0));
         } else {
             audioManager.setMode(0);
             VoipAudioManager.get().setBluetoothOn(false);
-            pm.h3(new doa((byte) 22));
+            pm.h3(new hja((byte) 22));
         }
     }
 
@@ -2082,26 +2088,26 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 
     /* JADX INFO: Access modifiers changed from: private */
     public void lambda$createGroupInstance$72(int i, int[] iArr, float[] fArr, boolean[] zArr) {
-        ed2 ed2Var;
+        jc2 jc2Var;
         boolean z;
         int i2;
-        xyb xybVar;
-        bm6 bm6Var;
+        pwb pwbVar;
+        xj6 xj6Var;
         long j;
         long j2;
         boolean z2;
         int i3;
-        if (sharedInstance == null || (ed2Var = this.groupCall) == null || i != 0) {
+        if (sharedInstance == null || (jc2Var = this.groupCall) == null || i != 0) {
             return;
         }
-        o1 o1Var = ed2Var.Q;
-        bm6 bm6Var2 = ed2Var.P;
-        int currentTime = ConnectionsManager.getInstance(ed2Var.C.a).getCurrentTime();
+        o1 o1Var = jc2Var.Q;
+        xj6 xj6Var2 = jc2Var.P;
+        int currentTime = ConnectionsManager.getInstance(jc2Var.C.a).getCurrentTime();
         long elapsedRealtime = SystemClock.elapsedRealtime();
         long uptimeMillis = SystemClock.uptimeMillis();
         int i4 = 1;
         int i5 = 0;
-        ws7.f(ed2Var.C.a).k(ws7.C2, Long.valueOf(elapsedRealtime));
+        jq7.f(jc2Var.C.a).k(jq7.C2, Long.valueOf(elapsedRealtime));
         boolean z3 = false;
         boolean z4 = false;
         ArrayList arrayList = null;
@@ -2113,84 +2119,84 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             int i6 = iArr[i5];
             if (i6 == 0) {
                 i2 = i5;
-                xybVar = (xyb) ed2Var.d.f(ed2Var.i());
+                pwbVar = (pwb) jc2Var.d.f(jc2Var.i());
             } else {
                 i2 = i5;
-                xybVar = (xyb) ed2Var.p.get(i6);
+                pwbVar = (pwb) jc2Var.p.get(i6);
             }
-            if (xybVar != null) {
+            if (pwbVar != null) {
                 boolean z5 = zArr[i2];
-                xybVar.hasVoice = z5;
+                pwbVar.hasVoice = z5;
                 z2 = z4;
-                if (z5 || elapsedRealtime - xybVar.lastVoiceUpdateTime > 500) {
-                    xybVar.hasVoiceDelayed = z5;
-                    xybVar.lastVoiceUpdateTime = elapsedRealtime;
+                if (z5 || elapsedRealtime - pwbVar.lastVoiceUpdateTime > 500) {
+                    pwbVar.hasVoiceDelayed = z5;
+                    pwbVar.lastVoiceUpdateTime = elapsedRealtime;
                 }
-                long G1 = z77.G1(xybVar.peer);
+                long G1 = n57.G1(pwbVar.peer);
                 float f = fArr[i2];
                 j = elapsedRealtime;
                 if (f > 0.1f) {
-                    if (zArr[i2] && xybVar.lastTypingDate + 1 < currentTime) {
-                        if (j != xybVar.lastVisibleDate) {
-                            xybVar.active_date = currentTime;
+                    if (zArr[i2] && pwbVar.lastTypingDate + 1 < currentTime) {
+                        if (j != pwbVar.lastVisibleDate) {
+                            pwbVar.active_date = currentTime;
                         }
-                        xybVar.lastTypingDate = currentTime;
+                        pwbVar.lastTypingDate = currentTime;
                         z = true;
                     }
-                    xybVar.lastSpeakTime = uptimeMillis;
-                    xybVar.amplitude = f;
-                    if (bm6Var2.g(G1, null) == null) {
-                        l5 l5Var = ed2Var.C;
+                    pwbVar.lastSpeakTime = uptimeMillis;
+                    pwbVar.amplitude = f;
+                    if (xj6Var2.g(G1, null) == null) {
+                        l5 l5Var = jc2Var.C;
                         if (G1 > 0) {
-                            s8d b2 = gg7.w1(l5Var.a).b2(Long.valueOf(G1));
-                            StringBuilder o = qp8.o(G1, "add to current speaking ", " ");
+                            w8d b2 = rd7.w1(l5Var.a).b2(Long.valueOf(G1));
+                            StringBuilder o = qm8.o(G1, "add to current speaking ", " ");
                             o.append(b2 == null ? null : b2.first_name);
                             Log.d("GroupCall", o.toString());
                             j2 = uptimeMillis;
                         } else {
                             j2 = uptimeMillis;
-                            iqb O0 = gg7.w1(l5Var.a).O0(Long.valueOf(-G1));
-                            StringBuilder o2 = qp8.o(G1, "add to current speaking ", " ");
+                            jlb O0 = rd7.w1(l5Var.a).O0(Long.valueOf(-G1));
+                            StringBuilder o2 = qm8.o(G1, "add to current speaking ", " ");
                             o2.append(O0 == null ? null : O0.title);
                             Log.d("GroupCall", o2.toString());
                         }
-                        bm6Var2.k(G1, xybVar);
+                        xj6Var2.k(G1, pwbVar);
                         z2 = true;
                     } else {
                         j2 = uptimeMillis;
                     }
-                    bm6Var = bm6Var2;
+                    xj6Var = xj6Var2;
                     i3 = currentTime;
                 } else {
                     j2 = uptimeMillis;
-                    if (j2 - xybVar.lastSpeakTime < 500 || bm6Var2.g(G1, null) == null) {
-                        bm6Var = bm6Var2;
+                    if (j2 - pwbVar.lastSpeakTime < 500 || xj6Var2.g(G1, null) == null) {
+                        xj6Var = xj6Var2;
                         i3 = currentTime;
                     } else {
-                        bm6Var2.l(G1);
-                        l5 l5Var2 = ed2Var.C;
+                        xj6Var2.l(G1);
+                        l5 l5Var2 = jc2Var.C;
                         if (G1 > 0) {
-                            s8d b22 = gg7.w1(l5Var2.a).b2(Long.valueOf(G1));
-                            StringBuilder o3 = qp8.o(G1, "remove from speaking ", " ");
+                            w8d b22 = rd7.w1(l5Var2.a).b2(Long.valueOf(G1));
+                            StringBuilder o3 = qm8.o(G1, "remove from speaking ", " ");
                             o3.append(b22 == null ? null : b22.first_name);
                             Log.d("GroupCall", o3.toString());
-                            bm6Var = bm6Var2;
+                            xj6Var = xj6Var2;
                             i3 = currentTime;
                         } else {
-                            gg7 w1 = gg7.w1(l5Var2.a);
-                            bm6Var = bm6Var2;
+                            rd7 w1 = rd7.w1(l5Var2.a);
+                            xj6Var = xj6Var2;
                             i3 = currentTime;
-                            iqb O02 = w1.O0(Long.valueOf(-G1));
-                            StringBuilder o4 = qp8.o(G1, "remove from speaking ", " ");
+                            jlb O02 = w1.O0(Long.valueOf(-G1));
+                            StringBuilder o4 = qm8.o(G1, "remove from speaking ", " ");
                             o4.append(O02 == null ? null : O02.title);
                             Log.d("GroupCall", o4.toString());
                         }
                         z2 = true;
                     }
-                    xybVar.amplitude = 0.0f;
+                    pwbVar.amplitude = 0.0f;
                 }
             } else {
-                bm6Var = bm6Var2;
+                xj6Var = xj6Var2;
                 j = elapsedRealtime;
                 j2 = uptimeMillis;
                 z2 = z4;
@@ -2207,27 +2213,27 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             z3 = z;
             z4 = z2;
             i5 = i2 + 1;
-            bm6Var2 = bm6Var;
+            xj6Var2 = xj6Var;
             currentTime = i3;
             elapsedRealtime = j;
             uptimeMillis = j2;
         }
-        bm6 bm6Var3 = bm6Var2;
+        xj6 xj6Var3 = xj6Var2;
         boolean z6 = z4;
         ArrayList arrayList3 = arrayList;
         if (arrayList3 != null) {
-            ed2Var.m(arrayList3, false, null);
+            jc2Var.m(arrayList3, false, null);
         }
         if (z) {
-            ed2Var.B();
-            ws7.f(ed2Var.C.a).k(ws7.x2, Long.valueOf(ed2Var.c), Long.valueOf(ed2Var.b.id), Boolean.FALSE);
+            jc2Var.B();
+            jq7.f(jc2Var.C.a).k(jq7.x2, Long.valueOf(jc2Var.c), Long.valueOf(jc2Var.b.id), Boolean.FALSE);
         }
         if (z6) {
-            if (bm6Var3.m() > 0) {
+            if (xj6Var3.m() > 0) {
                 pm.r(o1Var);
                 pm.i3(o1Var, 550L);
             }
-            ws7.f(ed2Var.C.a).k(ws7.z2, Long.valueOf(ed2Var.c), Long.valueOf(ed2Var.b.id), Boolean.FALSE);
+            jq7.f(jc2Var.C.a).k(jq7.z2, Long.valueOf(jc2Var.c), Long.valueOf(jc2Var.b.id), Boolean.FALSE);
         }
         float f2 = 0.0f;
         boolean z7 = false;
@@ -2236,15 +2242,15 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             if (iArr[i7] == 0) {
                 if (this.chat != null && this.lastTypingTimeSend < SystemClock.uptimeMillis() - 5000 && fArr[i7] > 0.1f && zArr[i7]) {
                     this.lastTypingTimeSend = SystemClock.uptimeMillis();
-                    lfe lfeVar = new lfe();
-                    lfeVar.action = new pvc();
-                    lfeVar.peer = gg7.o1(this.chat);
-                    ConnectionsManager.getInstance(this.currentAccount).sendRequest(lfeVar, new mf1((byte) 14));
+                    tfe tfeVar = new tfe();
+                    tfeVar.action = new mvc();
+                    tfeVar.peer = rd7.o1(this.chat);
+                    ConnectionsManager.getInstance(this.currentAccount).sendRequest(tfeVar, new gf1((byte) 14));
                 }
-                ws7 e = ws7.e();
+                jq7 e = jq7.e();
                 Object[] objArr = new Object[i4];
                 objArr[0] = Float.valueOf(fArr[i7]);
-                e.k(ws7.W4, objArr);
+                e.k(jq7.W4, objArr);
             } else {
                 f2 = Math.max(f2, fArr[i7]);
                 z7 = true;
@@ -2253,7 +2259,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             i4 = 1;
         }
         if (z7) {
-            ws7.e().k(ws7.X4, Float.valueOf(f2));
+            jq7.e().k(jq7.X4, Float.valueOf(f2));
             NativeInstance.AudioLevelsCallback audioLevelsCallback2 = audioLevelsCallback;
             if (audioLevelsCallback2 != null) {
                 audioLevelsCallback2.run(iArr, fArr, zArr);
@@ -2271,14 +2277,14 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 
     /* JADX INFO: Access modifiers changed from: private */
     public void lambda$createGroupInstance$74(int i, long j, int[] iArr) {
-        ed2 ed2Var;
-        if (sharedInstance == null || (ed2Var = this.groupCall) == null || i != 0) {
+        jc2 jc2Var;
+        if (sharedInstance == null || (jc2Var = this.groupCall) == null || i != 0) {
             return;
         }
-        wt0 wt0Var = new wt0((Object) this, j, (Object) iArr, (byte) 12);
+        tt0 tt0Var = new tt0((Object) this, j, (Object) iArr, (byte) 12);
         ArrayList arrayList = null;
         for (int i2 = 0; i2 < iArr.length; i2++) {
-            if (ed2Var.p.get(iArr[i2]) == null && ed2Var.q.get(iArr[i2]) == null && ed2Var.r.get(iArr[i2]) == null) {
+            if (jc2Var.p.get(iArr[i2]) == null && jc2Var.q.get(iArr[i2]) == null && jc2Var.r.get(iArr[i2]) == null) {
                 if (arrayList == null) {
                     arrayList = new ArrayList();
                 }
@@ -2286,15 +2292,15 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             }
         }
         if (arrayList != null) {
-            ed2Var.m(arrayList, false, wt0Var);
+            jc2Var.m(arrayList, false, tt0Var);
         } else {
-            ((VoIPService) wt0Var.c).lambda$createGroupInstance$73(wt0Var.b, (int[]) wt0Var.d, null);
+            ((VoIPService) tt0Var.c).lambda$createGroupInstance$73(tt0Var.b, (int[]) tt0Var.d, null);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$createGroupInstance$77(boolean z, boolean z2) {
-        pm.h3(new m14(this, z, z2, (byte) 3));
+        pm.h3(new wz3(this, z, z2, (byte) 3));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -2305,27 +2311,27 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$declineIncomingCall$102(TLObject tLObject, jxb jxbVar) {
-        if (jxbVar != null) {
-            if (n21.a) {
-                qe4.d("error on phone.discardCall: " + jxbVar);
+    public /* synthetic */ void lambda$declineIncomingCall$102(TLObject tLObject, bvb bvbVar) {
+        if (bvbVar != null) {
+            if (i21.a) {
+                xc4.d("error on phone.discardCall: " + bvbVar);
                 return;
             }
             return;
         }
-        if (tLObject instanceof l8d) {
-            gg7.w1(this.currentAccount).d4((l8d) tLObject, false);
+        if (tLObject instanceof p8d) {
+            rd7.w1(this.currentAccount).d4((p8d) tLObject, false);
         }
-        if (n21.a) {
-            qe4.b("phone.discardCall " + tLObject);
+        if (i21.a) {
+            xc4.b("phone.discardCall " + tLObject);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void lambda$editCallMember$87(int i, Runnable runnable, TLObject tLObject, jxb jxbVar) {
+    public void lambda$editCallMember$87(int i, Runnable runnable, TLObject tLObject, bvb bvbVar) {
         if (tLObject != null) {
-            gg7.w1(l5.a(i).a).d4((g8d) tLObject, false);
-        } else if (jxbVar != null && "GROUPCALL_VIDEO_TOO_MUCH".equals(jxbVar.text)) {
+            rd7.w1(l5.a(i).a).d4((k8d) tLObject, false);
+        } else if (bvbVar != null && "GROUPCALL_VIDEO_TOO_MUCH".equals(bvbVar.text)) {
             this.groupCall.t();
         }
         if (runnable != null) {
@@ -2363,16 +2369,16 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$hangUp$4(TLObject tLObject, jxb jxbVar) {
-        if (tLObject instanceof l8d) {
-            gg7.w1(this.currentAccount).d4((l8d) tLObject, false);
+    public /* synthetic */ void lambda$hangUp$4(TLObject tLObject, bvb bvbVar) {
+        if (tLObject instanceof p8d) {
+            rd7.w1(this.currentAccount).d4((p8d) tLObject, false);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$hangUp$5(TLObject tLObject, jxb jxbVar) {
-        if (tLObject instanceof l8d) {
-            gg7.w1(this.currentAccount).d4((l8d) tLObject, false);
+    public /* synthetic */ void lambda$hangUp$5(TLObject tLObject, bvb bvbVar) {
+        if (tLObject instanceof p8d) {
+            rd7.w1(this.currentAccount).d4((p8d) tLObject, false);
         }
     }
 
@@ -2386,8 +2392,8 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         if (sharedInstance == null || this.privateCall == null) {
             return;
         }
-        ws7.e().k(ws7.W4, Float.valueOf(Math.max(fArr[0], NativeInstance.getOwnAudioLevel())));
-        ws7.e().k(ws7.X4, Float.valueOf(fArr[1]));
+        jq7.e().k(jq7.W4, Float.valueOf(Math.max(fArr[0], NativeInstance.getOwnAudioLevel())));
+        jq7.e().k(jq7.X4, Float.valueOf(fArr[1]));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -2422,16 +2428,16 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$onBroadcastStateChanged$17(ed2 ed2Var, NativeInstance nativeInstance) {
-        if (this.groupCall == ed2Var && this.tgVoip[0] == nativeInstance) {
+    public /* synthetic */ void lambda$onBroadcastStateChanged$17(jc2 jc2Var, NativeInstance nativeInstance) {
+        if (this.groupCall == jc2Var && this.tgVoip[0] == nativeInstance) {
             this.broadcastListenerRejoining = true;
             createGroupInstance(0, false, true);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$onBroadcastStateChanged$18(ed2 ed2Var, NativeInstance nativeInstance) {
-        pm.h3(new gmf(this, ed2Var, nativeInstance, (byte) 9));
+    public /* synthetic */ void lambda$onBroadcastStateChanged$18(jc2 jc2Var, NativeInstance nativeInstance) {
+        pm.h3(new gmf(this, jc2Var, nativeInstance, (byte) 9));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -2491,7 +2497,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 pm.r(runnable);
                 this.connectingSoundRunnable = null;
             }
-            Utilities.e.b(new cvf(this, b));
+            Utilities.e.b(new avf(this, b));
             if (this.groupCall == null && !this.wasEstablished) {
                 this.wasEstablished = true;
                 if (!this.isProximityNear && !this.privateCall.video) {
@@ -2504,7 +2510,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                     @Override // java.lang.Runnable
                     public void run() {
                         if (VoIPService.this.tgVoip[0] != null) {
-                            v4b c = v4b.c(VoIPService.this.currentAccount);
+                            vza c = vza.c(VoIPService.this.currentAccount);
                             int statsNetworkType = VoIPService.this.getStatsNetworkType();
                             int[] iArr = c.n;
                             iArr[statsNetworkType] = iArr[statsNetworkType] + 5;
@@ -2516,15 +2522,15 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 boolean z = this.isOutgoing;
                 int i2 = this.currentAccount;
                 if (z) {
-                    v4b.c(i2).i(getStatsNetworkType(), 0, 1);
+                    vza.c(i2).i(getStatsNetworkType(), 0, 1);
                 } else {
-                    v4b.c(i2).g(getStatsNetworkType(), 0, 1);
+                    vza.c(i2).g(getStatsNetworkType(), 0, 1);
                 }
             }
         }
         byte b2 = 5;
         if (i == 5 && !this.isCallEnded) {
-            Utilities.e.b(new cvf(this, b2));
+            Utilities.e.b(new avf(this, b2));
         }
         dispatchStateChanged(i);
     }
@@ -2550,7 +2556,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$onDestroy$94() {
-        ws7.e().k(ws7.E2, new Object[0]);
+        jq7.e().k(jq7.E2, new Object[0]);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -2563,8 +2569,8 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             try {
                 audioManager.setMode(0);
             } catch (SecurityException e) {
-                if (n21.a) {
-                    qe4.e("Error setting audio more to normal", e);
+                if (i21.a) {
+                    xc4.e("Error setting audio more to normal", e);
                 }
             }
         }
@@ -2607,7 +2613,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$onStartCommand$3() {
-        ws7.f(this.currentAccount).k(ws7.V4, new Object[0]);
+        jq7.f(this.currentAccount).k(jq7.V4, new Object[0]);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -2626,18 +2632,18 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$processAcceptedCall$22(jxb jxbVar, TLObject tLObject) {
-        if (jxbVar != null) {
+    public /* synthetic */ void lambda$processAcceptedCall$22(bvb bvbVar, TLObject tLObject) {
+        if (bvbVar != null) {
             callFailed();
         } else {
-            this.privateCall = ((isd) tLObject).phone_call;
+            this.privateCall = ((osd) tLObject).phone_call;
             initiateActualEncryptedCall();
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$processAcceptedCall$23(TLObject tLObject, jxb jxbVar) {
-        pm.h3(new puf(this, jxbVar, tLObject, (byte) 2));
+    public /* synthetic */ void lambda$processAcceptedCall$23(TLObject tLObject, bvb bvbVar) {
+        pm.h3(new nuf(this, bvbVar, tLObject, (byte) 2));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -2655,131 +2661,131 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void lambda$startConferenceGroupCall$34(TLObject tLObject, l5 l5Var, jxb jxbVar) {
-        boolean z = tLObject instanceof g8d;
+    public void lambda$startConferenceGroupCall$34(TLObject tLObject, l5 l5Var, bvb bvbVar) {
+        boolean z = tLObject instanceof k8d;
         TimeUnit timeUnit = TimeUnit.MILLISECONDS;
         if (!z) {
-            if (!(tLObject instanceof csd)) {
-                ws7.f(this.currentAccount).k(ws7.O0, 6, jxbVar.text);
+            if (!(tLObject instanceof hsd)) {
+                jq7.f(this.currentAccount).k(jq7.O0, 6, bvbVar.text);
                 hangUp(0);
                 return;
             }
             try {
                 this.groupCallBottomSheetLatch.await(800L, timeUnit);
             } catch (InterruptedException e) {
-                qe4.g(e, true);
+                xc4.g(e, true);
             }
-            csd csdVar = (csd) tLObject;
-            this.groupCall.v(l5Var, 0L, csdVar);
+            hsd hsdVar = (hsd) tLObject;
+            this.groupCall.v(l5Var, 0L, hsdVar);
             this.groupCall.l(true);
-            gg7.w1(this.currentAccount).m4(0L, this.groupCall);
-            this.conference.inputGroupCall = new d2c();
+            rd7.w1(this.currentAccount).m4(0L, this.groupCall);
+            this.conference.inputGroupCall = new k0c();
             ConferenceCall conferenceCall = this.conference;
-            c2c c2cVar = conferenceCall.inputGroupCall;
-            tyb tybVar = csdVar.call;
-            c2cVar.id = tybVar.id;
-            c2cVar.access_hash = tybVar.access_hash;
-            conferenceCall.groupCall = tybVar;
+            j0c j0cVar = conferenceCall.inputGroupCall;
+            lwb lwbVar = hsdVar.call;
+            j0cVar.id = lwbVar.id;
+            j0cVar.access_hash = lwbVar.access_hash;
+            conferenceCall.groupCall = lwbVar;
             startConferenceGroupCall(false, 0, null, false);
             HashSet<Long> hashSet = this.inviteUsersToConference;
             if (hashSet != null) {
                 Iterator<Long> it = hashSet.iterator();
                 while (it.hasNext()) {
                     long longValue = it.next().longValue();
-                    ed2 ed2Var = this.groupCall;
-                    if (ed2Var != null) {
-                        ed2Var.a(longValue);
+                    jc2 jc2Var = this.groupCall;
+                    if (jc2Var != null) {
+                        jc2Var.a(longValue);
                     }
                 }
             }
-            mtf mtfVar = mtf.p1;
-            if (mtfVar != null) {
-                mtfVar.d();
+            ktf ktfVar = ktf.p1;
+            if (ktfVar != null) {
+                ktfVar.d();
             }
-            rd5.O0(LaunchActivity.N1, l5.a(this.currentAccount), null, null, false, null);
+            vb5.O0(LaunchActivity.N1, l5.a(this.currentAccount), null, null, false, null);
             return;
         }
-        g8d g8dVar = (g8d) tLObject;
-        gg7.w1(this.currentAccount).o4(g8dVar.users, false);
-        gg7.w1(this.currentAccount).h4(g8dVar.chats, false);
-        ArrayList A0 = gg7.A0(g8dVar, i4d.class);
+        k8d k8dVar = (k8d) tLObject;
+        rd7.w1(this.currentAccount).o4(k8dVar.users, false);
+        rd7.w1(this.currentAccount).h4(k8dVar.chats, false);
+        ArrayList A0 = rd7.A0(k8dVar, m4d.class);
         int size = A0.size();
-        tyb tybVar2 = null;
+        lwb lwbVar2 = null;
         int i = 0;
         while (i < size) {
             Object obj = A0.get(i);
             i++;
-            tybVar2 = ((i4d) obj).call;
+            lwbVar2 = ((m4d) obj).call;
         }
-        if (tybVar2 != null) {
+        if (lwbVar2 != null) {
             try {
                 this.groupCallBottomSheetLatch.await(800L, timeUnit);
             } catch (InterruptedException e2) {
-                qe4.g(e2, true);
+                xc4.g(e2, true);
             }
-            this.groupCall.w(l5Var, tybVar2);
+            this.groupCall.w(l5Var, lwbVar2);
             this.groupCall.l(true);
-            gg7.w1(this.currentAccount).m4(0L, this.groupCall);
-            this.conference.inputGroupCall = new d2c();
+            rd7.w1(this.currentAccount).m4(0L, this.groupCall);
+            this.conference.inputGroupCall = new k0c();
             ConferenceCall conferenceCall2 = this.conference;
-            c2c c2cVar2 = conferenceCall2.inputGroupCall;
-            c2cVar2.id = tybVar2.id;
-            c2cVar2.access_hash = tybVar2.access_hash;
-            d0f.a(conferenceCall2.groupCall, tybVar2);
-            conferenceCall2.groupCall = tybVar2;
+            j0c j0cVar2 = conferenceCall2.inputGroupCall;
+            j0cVar2.id = lwbVar2.id;
+            j0cVar2.access_hash = lwbVar2.access_hash;
+            dj0.a(conferenceCall2.groupCall, lwbVar2);
+            conferenceCall2.groupCall = lwbVar2;
             startConferenceGroupCall(false, 0, null, false);
             HashSet<Long> hashSet2 = this.inviteUsersToConference;
             if (hashSet2 != null) {
                 Iterator<Long> it2 = hashSet2.iterator();
                 while (it2.hasNext()) {
                     long longValue2 = it2.next().longValue();
-                    ed2 ed2Var2 = this.groupCall;
-                    if (ed2Var2 != null) {
-                        ed2Var2.a(longValue2);
+                    jc2 jc2Var2 = this.groupCall;
+                    if (jc2Var2 != null) {
+                        jc2Var2.a(longValue2);
                     }
                 }
             }
-            mtf mtfVar2 = mtf.p1;
-            if (mtfVar2 != null) {
-                mtfVar2.d();
+            ktf ktfVar2 = ktf.p1;
+            if (ktfVar2 != null) {
+                ktfVar2.d();
             }
-            rd5.O0(LaunchActivity.N1, l5.a(this.currentAccount), null, null, false, null);
+            vb5.O0(LaunchActivity.N1, l5.a(this.currentAccount), null, null, false, null);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$startConferenceGroupCall$35(l5 l5Var, TLObject tLObject, jxb jxbVar) {
-        pm.h3(new ouf((ss7) this, tLObject, (Object) l5Var, jxbVar, (byte) 1));
+    public /* synthetic */ void lambda$startConferenceGroupCall$35(l5 l5Var, TLObject tLObject, bvb bvbVar) {
+        pm.h3(new muf((fq7) this, tLObject, (Object) l5Var, bvbVar, (byte) 1));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$startConferenceGroupCall$36(TLObject tLObject, int i, String str, jxb jxbVar) {
-        if (!(tLObject instanceof csd)) {
-            if (jxbVar != null) {
-                ws7.f(this.currentAccount).k(ws7.O0, 6, jxbVar.text);
+    public /* synthetic */ void lambda$startConferenceGroupCall$36(TLObject tLObject, int i, String str, bvb bvbVar) {
+        if (!(tLObject instanceof hsd)) {
+            if (bvbVar != null) {
+                jq7.f(this.currentAccount).k(jq7.O0, 6, bvbVar.text);
                 hangUp(0);
                 return;
             }
             return;
         }
-        csd csdVar = (csd) tLObject;
-        gg7.w1(this.currentAccount).o4(csdVar.users, false);
-        gg7.w1(this.currentAccount).h4(csdVar.chats, false);
-        this.groupCall.v(l5.a(this.currentAccount), 0L, csdVar);
+        hsd hsdVar = (hsd) tLObject;
+        rd7.w1(this.currentAccount).o4(hsdVar.users, false);
+        rd7.w1(this.currentAccount).h4(hsdVar.chats, false);
+        this.groupCall.v(l5.a(this.currentAccount), 0L, hsdVar);
         ConferenceCall conferenceCall = this.conference;
-        conferenceCall.groupCall = csdVar.call;
+        conferenceCall.groupCall = hsdVar.call;
         conferenceCall.inputGroupCall = this.joinConference;
         startConferenceGroupCall(false, i, str, false);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$startConferenceGroupCall$37(int i, String str, TLObject tLObject, jxb jxbVar) {
-        pm.h3(new v5b((byte) 4, i, (Object) this, (Object) tLObject, (Object) jxbVar, str));
+    public /* synthetic */ void lambda$startConferenceGroupCall$37(int i, String str, TLObject tLObject, bvb bvbVar) {
+        pm.h3(new v0b((byte) 4, i, (Object) this, (Object) tLObject, (Object) bvbVar, str));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$startConferenceGroupCall$38() {
-        ws7.e().k(ws7.w2, new Object[0]);
+        jq7.e().k(jq7.w2, new Object[0]);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -2788,35 +2794,35 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$startConferenceGroupCall$40(xyb xybVar) {
-        this.mySource[0] = xybVar.source;
+    public /* synthetic */ void lambda$startConferenceGroupCall$40(pwb pwbVar) {
+        this.mySource[0] = pwbVar.source;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void lambda$startConferenceGroupCall$41(g8d g8dVar, long j) {
+    public void lambda$startConferenceGroupCall$41(k8d k8dVar, long j) {
         int i;
-        a2d a2dVar = g8dVar.update;
-        if (a2dVar instanceof h5d) {
-            fac facVar = ((h5d) a2dVar).message;
-            if (facVar != null && (facVar.action instanceof gbc)) {
-                i = facVar.id;
+        e2d e2dVar = k8dVar.update;
+        if (e2dVar instanceof l5d) {
+            a9c a9cVar = ((l5d) e2dVar).message;
+            if (a9cVar != null && (a9cVar.action instanceof bac)) {
+                i = a9cVar.id;
             }
             i = 0;
-        } else if (a2dVar instanceof v4d) {
-            i = ((v4d) a2dVar).id;
+        } else if (e2dVar instanceof z4d) {
+            i = ((z4d) e2dVar).id;
         } else {
-            if (g8dVar.updates != null) {
-                for (int i2 = 0; i2 < g8dVar.updates.size(); i2++) {
-                    a2d a2dVar2 = g8dVar.updates.get(i2);
-                    if (a2dVar2 instanceof h5d) {
-                        fac facVar2 = ((h5d) a2dVar2).message;
-                        if (facVar2 != null && (facVar2.action instanceof gbc)) {
-                            i = facVar2.id;
+            if (k8dVar.updates != null) {
+                for (int i2 = 0; i2 < k8dVar.updates.size(); i2++) {
+                    e2d e2dVar2 = k8dVar.updates.get(i2);
+                    if (e2dVar2 instanceof l5d) {
+                        a9c a9cVar2 = ((l5d) e2dVar2).message;
+                        if (a9cVar2 != null && (a9cVar2.action instanceof bac)) {
+                            i = a9cVar2.id;
                             break;
                         }
                     } else {
-                        if (a2dVar2 instanceof v4d) {
-                            i = ((v4d) a2dVar2).id;
+                        if (e2dVar2 instanceof z4d) {
+                            i = ((z4d) e2dVar2).id;
                             break;
                         }
                     }
@@ -2824,18 +2830,18 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             }
             i = 0;
         }
-        ed2 ed2Var = this.groupCall;
-        if (ed2Var == null || i == 0) {
+        jc2 jc2Var = this.groupCall;
+        if (jc2Var == null || i == 0) {
             return;
         }
-        HashMap hashMap = ed2Var.k;
+        HashMap hashMap = jc2Var.k;
         Long valueOf = Long.valueOf(j);
-        dd2 dd2Var = new dd2();
-        dd2Var.a = i;
-        dd2Var.b = true;
-        dd2Var.c = System.currentTimeMillis();
-        hashMap.put(valueOf, dd2Var);
-        ws7.f(this.currentAccount).k(ws7.x2, 0L, Long.valueOf(this.groupCall.b.id), Boolean.FALSE);
+        ic2 ic2Var = new ic2();
+        ic2Var.a = i;
+        ic2Var.b = true;
+        ic2Var.c = System.currentTimeMillis();
+        hashMap.put(valueOf, ic2Var);
+        jq7.f(this.currentAccount).k(jq7.x2, 0L, Long.valueOf(this.groupCall.b.id), Boolean.FALSE);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -2844,9 +2850,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         if (T == null) {
             return;
         }
-        z76 z76Var = new z76(34, this.currentAccount, new i63(), T.getContext(), T);
-        z76Var.p1(null, arrayList, arrayList2, arrayList3, str);
-        z76Var.show();
+        u56 u56Var = new u56(34, this.currentAccount, new d53(), T.getContext(), T);
+        u56Var.p1(null, arrayList, arrayList2, arrayList3, str);
+        u56Var.show();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -2854,8 +2860,8 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         if (tLObject instanceof Vector) {
             Vector vector = (Vector) tLObject;
             for (int i = 0; i < Math.min(arrayList.size(), vector.objects.size()); i++) {
-                if (vector.objects.get(i) instanceof qrc) {
-                    arrayList2.add(Long.valueOf(((s8d) arrayList.get(i)).id));
+                if (vector.objects.get(i) instanceof mrc) {
+                    arrayList2.add(Long.valueOf(((w8d) arrayList.get(i)).id));
                 }
             }
         }
@@ -2863,13 +2869,13 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$startConferenceGroupCall$44(ArrayList arrayList, ArrayList arrayList2, Runnable runnable, TLObject tLObject, jxb jxbVar) {
-        pm.h3(new vuf(tLObject, arrayList, arrayList2, runnable, (byte) 1));
+    public static /* synthetic */ void lambda$startConferenceGroupCall$44(ArrayList arrayList, ArrayList arrayList2, Runnable runnable, TLObject tLObject, bvb bvbVar) {
+        pm.h3(new tuf(tLObject, arrayList, arrayList2, runnable, (byte) 1));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void lambda$startConferenceGroupCall$45(HashSet hashSet, String str) {
-        mne mneVar = new mne();
+        une uneVar = new une();
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
         ArrayList arrayList3 = new ArrayList();
@@ -2877,59 +2883,59 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         while (it.hasNext()) {
             Long l = (Long) it.next();
             long longValue = l.longValue();
-            ed2 ed2Var = this.groupCall;
-            if (ed2Var != null) {
-                ed2Var.u(longValue);
+            jc2 jc2Var = this.groupCall;
+            if (jc2Var != null) {
+                jc2Var.u(longValue);
             }
-            arrayList.add(gg7.w1(this.currentAccount).b2(l));
-            ArrayList<w7c> arrayList4 = mneVar.id;
-            gg7 w1 = gg7.w1(this.currentAccount);
+            arrayList.add(rd7.w1(this.currentAccount).b2(l));
+            ArrayList<g6c> arrayList4 = uneVar.id;
+            rd7 w1 = rd7.w1(this.currentAccount);
             arrayList4.add(w1.u1(w1.b2(l)));
         }
-        ruf rufVar = new ruf(this, arrayList, arrayList2, arrayList3, str, (byte) 1);
-        if (zhf.h(this.currentAccount).p()) {
-            rufVar.run();
+        puf pufVar = new puf(this, arrayList, arrayList2, arrayList3, str, (byte) 1);
+        if (yhf.h(this.currentAccount).p()) {
+            pufVar.run();
         } else {
-            ConnectionsManager.getInstance(this.currentAccount).sendRequest(mneVar, new t4f(arrayList, arrayList2, rufVar, (byte) 4));
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(uneVar, new x4f(arrayList, arrayList2, pufVar, (byte) 4));
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$startConferenceGroupCall$46(long j, HashSet hashSet, AtomicInteger atomicInteger, int i, String str, TLObject tLObject, jxb jxbVar) {
+    public /* synthetic */ void lambda$startConferenceGroupCall$46(long j, HashSet hashSet, AtomicInteger atomicInteger, int i, String str, TLObject tLObject, bvb bvbVar) {
         byte b = 0;
-        if (tLObject instanceof g8d) {
-            g8d g8dVar = (g8d) tLObject;
-            gg7.w1(this.currentAccount).d4(g8dVar, false);
-            pm.h3(new luf(this, g8dVar, j, (byte) 0));
-        } else if (jxbVar != null && "USER_PRIVACY_RESTRICTED".equalsIgnoreCase(jxbVar.text)) {
+        if (tLObject instanceof k8d) {
+            k8d k8dVar = (k8d) tLObject;
+            rd7.w1(this.currentAccount).d4(k8dVar, false);
+            pm.h3(new juf(this, k8dVar, j, (byte) 0));
+        } else if (bvbVar != null && "USER_PRIVACY_RESTRICTED".equalsIgnoreCase(bvbVar.text)) {
             hashSet.add(Long.valueOf(j));
         }
         if (atomicInteger.incrementAndGet() != i || hashSet.isEmpty()) {
             return;
         }
-        pm.h3(new muf(this, hashSet, str, b));
+        pm.h3(new kuf(this, hashSet, str, b));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void lambda$startConferenceGroupCall$47(TLObject tLObject, znc zncVar, vje vjeVar) {
-        if (tLObject instanceof bsd) {
-            bsd bsdVar = (bsd) tLObject;
-            Uri parse = Uri.parse(bsdVar.link);
+    public void lambda$startConferenceGroupCall$47(TLObject tLObject, xmc xmcVar, dke dkeVar) {
+        if (tLObject instanceof gsd) {
+            gsd gsdVar = (gsd) tLObject;
+            Uri parse = Uri.parse(gsdVar.link);
             boolean z = true;
             String str = parse.getPathSegments().get(parse.getPathSegments().size() - 1);
-            rje rjeVar = new rje();
-            v4c v4cVar = new v4c();
-            rjeVar.peer = v4cVar;
-            v4cVar.access_hash = zncVar.access_hash;
-            v4cVar.id = zncVar.id;
-            doc docVar = new doc();
-            rjeVar.reason = docVar;
-            docVar.slug = str;
-            rjeVar.duration = (int) (getCallDuration() / 1000);
-            rjeVar.connection_id = 0L;
-            rjeVar.video = this.inviteUsersToConferenceVideo;
-            ConnectionsManager.getInstance(this.currentAccount).sendRequest(rjeVar, null);
-            String str2 = bsdVar.link;
+            zje zjeVar = new zje();
+            f3c f3cVar = new f3c();
+            zjeVar.peer = f3cVar;
+            f3cVar.access_hash = xmcVar.access_hash;
+            f3cVar.id = xmcVar.id;
+            bnc bncVar = new bnc();
+            bncVar.slug = str;
+            zjeVar.reason = bncVar;
+            zjeVar.duration = (int) (getCallDuration() / 1000);
+            zjeVar.connection_id = 0L;
+            zjeVar.video = this.inviteUsersToConferenceVideo;
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(zjeVar, null);
+            String str2 = gsdVar.link;
             int size = this.inviteUsersToConference.size();
             AtomicInteger atomicInteger = new AtomicInteger(0);
             HashSet hashSet = new HashSet();
@@ -2937,54 +2943,54 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             while (it.hasNext()) {
                 Long next = it.next();
                 long longValue = next.longValue();
-                dke dkeVar = new dke();
-                gg7 w1 = gg7.w1(this.currentAccount);
-                dkeVar.user_id = w1.u1(w1.b2(next));
-                dkeVar.call = vjeVar.call;
-                ConnectionsManager.getInstance(this.currentAccount).sendRequest(dkeVar, new iuf(this, longValue, hashSet, atomicInteger, size, str2, (byte) 0));
+                lke lkeVar = new lke();
+                rd7 w1 = rd7.w1(this.currentAccount);
+                lkeVar.user_id = w1.u1(w1.b2(next));
+                lkeVar.call = dkeVar.call;
+                ConnectionsManager.getInstance(this.currentAccount).sendRequest(lkeVar, new guf(this, longValue, hashSet, atomicInteger, size, str2, (byte) 0));
                 z = z;
             }
             this.privateCall = null;
-            ws7 f = ws7.f(this.currentAccount);
+            jq7 f = jq7.f(this.currentAccount);
             Long valueOf = Long.valueOf(this.groupCall.b.id);
             Object[] objArr = new Object[3];
             objArr[0] = 0L;
             objArr[z ? 1 : 0] = valueOf;
             objArr[2] = Boolean.FALSE;
-            f.k(ws7.x2, objArr);
+            f.k(jq7.x2, objArr);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$startConferenceGroupCall$48(znc zncVar, vje vjeVar, TLObject tLObject, jxb jxbVar) {
-        pm.h3(new ouf(this, tLObject, zncVar, vjeVar));
+    public /* synthetic */ void lambda$startConferenceGroupCall$48(xmc xmcVar, dke dkeVar, TLObject tLObject, bvb bvbVar) {
+        pm.h3(new muf(this, tLObject, xmcVar, dkeVar));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void lambda$startConferenceGroupCall$49(g8d g8dVar, long j) {
+    public void lambda$startConferenceGroupCall$49(k8d k8dVar, long j) {
         int i;
-        a2d a2dVar = g8dVar.update;
-        if (a2dVar instanceof h5d) {
-            fac facVar = ((h5d) a2dVar).message;
-            if (facVar != null && (facVar.action instanceof gbc)) {
-                i = facVar.id;
+        e2d e2dVar = k8dVar.update;
+        if (e2dVar instanceof l5d) {
+            a9c a9cVar = ((l5d) e2dVar).message;
+            if (a9cVar != null && (a9cVar.action instanceof bac)) {
+                i = a9cVar.id;
             }
             i = 0;
-        } else if (a2dVar instanceof v4d) {
-            i = ((v4d) a2dVar).id;
+        } else if (e2dVar instanceof z4d) {
+            i = ((z4d) e2dVar).id;
         } else {
-            if (g8dVar.updates != null) {
-                for (int i2 = 0; i2 < g8dVar.updates.size(); i2++) {
-                    a2d a2dVar2 = g8dVar.updates.get(i2);
-                    if (a2dVar2 instanceof h5d) {
-                        fac facVar2 = ((h5d) a2dVar2).message;
-                        if (facVar2 != null && (facVar2.action instanceof gbc)) {
-                            i = facVar2.id;
+            if (k8dVar.updates != null) {
+                for (int i2 = 0; i2 < k8dVar.updates.size(); i2++) {
+                    e2d e2dVar2 = k8dVar.updates.get(i2);
+                    if (e2dVar2 instanceof l5d) {
+                        a9c a9cVar2 = ((l5d) e2dVar2).message;
+                        if (a9cVar2 != null && (a9cVar2.action instanceof bac)) {
+                            i = a9cVar2.id;
                             break;
                         }
                     } else {
-                        if (a2dVar2 instanceof v4d) {
-                            i = ((v4d) a2dVar2).id;
+                        if (e2dVar2 instanceof z4d) {
+                            i = ((z4d) e2dVar2).id;
                             break;
                         }
                     }
@@ -2992,18 +2998,18 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             }
             i = 0;
         }
-        ed2 ed2Var = this.groupCall;
-        if (ed2Var == null || i == 0) {
+        jc2 jc2Var = this.groupCall;
+        if (jc2Var == null || i == 0) {
             return;
         }
-        HashMap hashMap = ed2Var.k;
+        HashMap hashMap = jc2Var.k;
         Long valueOf = Long.valueOf(j);
-        dd2 dd2Var = new dd2();
-        dd2Var.a = i;
-        dd2Var.b = true;
-        dd2Var.c = System.currentTimeMillis();
-        hashMap.put(valueOf, dd2Var);
-        ws7.f(this.currentAccount).k(ws7.x2, 0L, Long.valueOf(this.groupCall.b.id), Boolean.FALSE);
+        ic2 ic2Var = new ic2();
+        ic2Var.a = i;
+        ic2Var.b = true;
+        ic2Var.c = System.currentTimeMillis();
+        hashMap.put(valueOf, ic2Var);
+        jq7.f(this.currentAccount).k(jq7.x2, 0L, Long.valueOf(this.groupCall.b.id), Boolean.FALSE);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -3012,9 +3018,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         if (T == null) {
             return;
         }
-        z76 z76Var = new z76(34, this.currentAccount, new i63(), T.getContext(), T);
-        z76Var.p1(null, arrayList, arrayList2, arrayList3, str);
-        z76Var.show();
+        u56 u56Var = new u56(34, this.currentAccount, new d53(), T.getContext(), T);
+        u56Var.p1(null, arrayList, arrayList2, arrayList3, str);
+        u56Var.show();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -3022,8 +3028,8 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         if (tLObject instanceof Vector) {
             Vector vector = (Vector) tLObject;
             for (int i = 0; i < Math.min(arrayList.size(), vector.objects.size()); i++) {
-                if (vector.objects.get(i) instanceof qrc) {
-                    arrayList2.add(Long.valueOf(((s8d) arrayList.get(i)).id));
+                if (vector.objects.get(i) instanceof mrc) {
+                    arrayList2.add(Long.valueOf(((w8d) arrayList.get(i)).id));
                 }
             }
         }
@@ -3031,13 +3037,13 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$startConferenceGroupCall$52(ArrayList arrayList, ArrayList arrayList2, Runnable runnable, TLObject tLObject, jxb jxbVar) {
-        pm.h3(new vuf(tLObject, arrayList, arrayList2, runnable, (byte) 0));
+    public static /* synthetic */ void lambda$startConferenceGroupCall$52(ArrayList arrayList, ArrayList arrayList2, Runnable runnable, TLObject tLObject, bvb bvbVar) {
+        pm.h3(new tuf(tLObject, arrayList, arrayList2, runnable, (byte) 0));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void lambda$startConferenceGroupCall$53(HashSet hashSet, String str) {
-        mne mneVar = new mne();
+        une uneVar = new une();
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
         ArrayList arrayList3 = new ArrayList();
@@ -3045,48 +3051,48 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         while (it.hasNext()) {
             Long l = (Long) it.next();
             long longValue = l.longValue();
-            ed2 ed2Var = this.groupCall;
-            if (ed2Var != null) {
-                ed2Var.u(longValue);
+            jc2 jc2Var = this.groupCall;
+            if (jc2Var != null) {
+                jc2Var.u(longValue);
             }
-            arrayList.add(gg7.w1(this.currentAccount).b2(l));
-            ArrayList<w7c> arrayList4 = mneVar.id;
-            gg7 w1 = gg7.w1(this.currentAccount);
+            arrayList.add(rd7.w1(this.currentAccount).b2(l));
+            ArrayList<g6c> arrayList4 = uneVar.id;
+            rd7 w1 = rd7.w1(this.currentAccount);
             arrayList4.add(w1.u1(w1.b2(l)));
         }
-        ruf rufVar = new ruf(this, arrayList, arrayList2, arrayList3, str, (byte) 0);
-        if (zhf.h(this.currentAccount).p()) {
-            rufVar.run();
+        puf pufVar = new puf(this, arrayList, arrayList2, arrayList3, str, (byte) 0);
+        if (yhf.h(this.currentAccount).p()) {
+            pufVar.run();
         } else {
-            ConnectionsManager.getInstance(this.currentAccount).sendRequest(mneVar, new t4f(arrayList, arrayList2, rufVar, (byte) 3));
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(uneVar, new x4f(arrayList, arrayList2, pufVar, (byte) 3));
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$startConferenceGroupCall$54(long j, HashSet hashSet, AtomicInteger atomicInteger, int i, String str, TLObject tLObject, jxb jxbVar) {
+    public /* synthetic */ void lambda$startConferenceGroupCall$54(long j, HashSet hashSet, AtomicInteger atomicInteger, int i, String str, TLObject tLObject, bvb bvbVar) {
         VoIPService voIPService;
-        if (tLObject instanceof g8d) {
-            g8d g8dVar = (g8d) tLObject;
-            gg7.w1(this.currentAccount).d4(g8dVar, false);
+        if (tLObject instanceof k8d) {
+            k8d k8dVar = (k8d) tLObject;
+            rd7.w1(this.currentAccount).d4(k8dVar, false);
             voIPService = this;
-            pm.h3(new luf(voIPService, g8dVar, j, (byte) 1));
+            pm.h3(new juf(voIPService, k8dVar, j, (byte) 1));
         } else {
             voIPService = this;
-            if (jxbVar != null && "USER_PRIVACY_RESTRICTED".equalsIgnoreCase(jxbVar.text)) {
+            if (bvbVar != null && "USER_PRIVACY_RESTRICTED".equalsIgnoreCase(bvbVar.text)) {
                 hashSet.add(Long.valueOf(j));
             }
         }
         if (atomicInteger.incrementAndGet() != i || hashSet.isEmpty()) {
             return;
         }
-        pm.h3(new muf(voIPService, hashSet, str, (byte) 1));
+        pm.h3(new kuf(voIPService, hashSet, str, (byte) 1));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void lambda$startConferenceGroupCall$55(ArrayList arrayList, boolean z) {
         boolean z2;
         byte b;
-        znc zncVar;
+        xmc xmcVar;
         ConferenceCall conferenceCall = this.conference;
         if (conferenceCall == null) {
             return;
@@ -3101,7 +3107,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             }
             Object obj = arrayList.get(i);
             i++;
-            this.conference.applyUpdate(0, (j4d) obj, true, null);
+            this.conference.applyUpdate(0, (n4d) obj, true, null);
         }
         this.conference.forcePoll();
         this.groupCall.l(z);
@@ -3123,14 +3129,14 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             i2++;
         }
         pm.i3(this.destroyConvertingRunnable, 5000L);
-        if (this.inviteUsersToConference != null && (zncVar = this.privateCall) != null && this.groupCall != null) {
-            vje vjeVar = new vje();
-            d2c d2cVar = new d2c();
-            vjeVar.call = d2cVar;
-            tyb tybVar = this.groupCall.b;
-            d2cVar.id = tybVar.id;
-            d2cVar.access_hash = tybVar.access_hash;
-            ConnectionsManager.getInstance(this.currentAccount).sendRequest(vjeVar, new t4f(this, zncVar, vjeVar, b));
+        if (this.inviteUsersToConference != null && (xmcVar = this.privateCall) != null && this.groupCall != null) {
+            dke dkeVar = new dke();
+            k0c k0cVar = new k0c();
+            dkeVar.call = k0cVar;
+            lwb lwbVar = this.groupCall.b;
+            k0cVar.id = lwbVar.id;
+            k0cVar.access_hash = lwbVar.access_hash;
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(dkeVar, new x4f(this, xmcVar, dkeVar, b));
         }
         long[] jArr = this.inviteUsers;
         if (jArr == null) {
@@ -3148,24 +3154,24 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             long j2 = j;
             if (i3 >= length2) {
                 this.inviteUsers = null;
-                ws7 f = ws7.f(this.currentAccount);
+                jq7 f = jq7.f(this.currentAccount);
                 Long valueOf = Long.valueOf(j2);
                 Long valueOf2 = Long.valueOf(this.groupCall.b.id);
                 Object[] objArr = new Object[3];
                 objArr[0] = valueOf;
                 objArr[z3 ? 1 : 0] = valueOf2;
                 objArr[2] = Boolean.FALSE;
-                f.k(ws7.x2, objArr);
+                f.k(jq7.x2, objArr);
                 return;
             }
             long j3 = jArr2[i3];
             this.groupCall.a(j3);
-            dke dkeVar = new dke();
-            ed2 ed2Var = this.groupCall;
-            dkeVar.call = ed2Var.h(ed2Var.a);
-            dkeVar.user_id = gg7.w1(this.currentAccount).s1(j3);
-            dkeVar.video = this.videoCall;
-            ConnectionsManager.getInstance(this.currentAccount).sendRequest(dkeVar, new iuf(this, j3, hashSet, atomicInteger, length, str, (byte) 1));
+            lke lkeVar = new lke();
+            jc2 jc2Var = this.groupCall;
+            lkeVar.call = jc2Var.h(jc2Var.a);
+            lkeVar.user_id = rd7.w1(this.currentAccount).s1(j3);
+            lkeVar.video = this.videoCall;
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(lkeVar, new guf(this, j3, hashSet, atomicInteger, length, str, (byte) 1));
             i3++;
             j = j2;
             z2 = z3 ? 1 : 0;
@@ -3174,75 +3180,75 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void lambda$startConferenceGroupCall$56(jxb jxbVar, String str) {
-        if ("JOIN_AS_PEER_INVALID".equals(jxbVar.text)) {
+    public void lambda$startConferenceGroupCall$56(bvb bvbVar, String str) {
+        if ("JOIN_AS_PEER_INVALID".equals(bvbVar.text)) {
             hangUp(2);
             return;
         }
-        if ("GROUPCALL_SSRC_DUPLICATE_MUCH".equals(jxbVar.text)) {
+        if ("GROUPCALL_SSRC_DUPLICATE_MUCH".equals(bvbVar.text)) {
             startConferenceGroupCall(false, 0, str, false);
             return;
         }
-        if (jxbVar.text.startsWith("CONF_WRITE_CHAIN_INVALID")) {
+        if (bvbVar.text.startsWith("CONF_WRITE_CHAIN_INVALID")) {
             stopSelf();
             return;
         }
-        if (!"GROUPCALL_INVALID".equals(jxbVar.text)) {
-            ws7.f(this.currentAccount).k(ws7.O0, 6, jxbVar.text);
+        if (!"GROUPCALL_INVALID".equals(bvbVar.text)) {
+            jq7.f(this.currentAccount).k(jq7.O0, 6, bvbVar.text);
             hangUp(0);
         } else {
             org.telegram.ui.ActionBar.e T = LaunchActivity.T();
             if (T != null) {
-                j41.b0(T).Q(R.raw.linkbroken, 36, rf6.M0(2131751745, null)).j().s = false;
+                d41.b0(T).Q(R.raw.linkbroken, 36, md6.M0(2131751745, null)).j().s = false;
             }
             hangUp(0);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$startConferenceGroupCall$57(int i, boolean z, String str, TLObject tLObject, jxb jxbVar) {
+    public /* synthetic */ void lambda$startConferenceGroupCall$57(int i, boolean z, String str, TLObject tLObject, bvb bvbVar) {
         if (tLObject == null) {
-            pm.h3(new gmf(this, jxbVar, str, (byte) 8));
+            pm.h3(new gmf(this, bvbVar, str, (byte) 8));
             return;
         }
-        pm.h3(new kuf(this, i, (byte) 2));
-        g8d g8dVar = (g8d) tLObject;
+        pm.h3(new iuf(this, i, (byte) 2));
+        k8d k8dVar = (k8d) tLObject;
         long selfId = getSelfId();
-        ArrayList A0 = gg7.A0(g8dVar, j4d.class);
-        ArrayList z0 = gg7.z0(g8dVar, i4d.class);
+        ArrayList A0 = rd7.A0(k8dVar, n4d.class);
+        ArrayList z0 = rd7.z0(k8dVar, m4d.class);
         int size = z0.size();
         byte b = 0;
         int i2 = 0;
         while (i2 < size) {
             Object obj = z0.get(i2);
             i2++;
-            tyb tybVar = ((i4d) obj).call;
-            ed2 ed2Var = this.groupCall;
-            if (ed2Var != null) {
-                ed2Var.w(l5.a(this.currentAccount), tybVar);
+            lwb lwbVar = ((m4d) obj).call;
+            jc2 jc2Var = this.groupCall;
+            if (jc2Var != null) {
+                jc2Var.w(l5.a(this.currentAccount), lwbVar);
             }
             ConferenceCall conferenceCall = this.conference;
             if (conferenceCall != null) {
-                d0f.a(conferenceCall.groupCall, tybVar);
-                conferenceCall.groupCall = tybVar;
+                dj0.a(conferenceCall.groupCall, lwbVar);
+                conferenceCall.groupCall = lwbVar;
             }
         }
-        ArrayList z02 = gg7.z0(g8dVar, n4d.class);
+        ArrayList z02 = rd7.z0(k8dVar, r4d.class);
         int size2 = z02.size();
         int i3 = 0;
         while (i3 < size2) {
             Object obj2 = z02.get(i3);
             i3++;
-            n4d n4dVar = (n4d) obj2;
-            int size3 = n4dVar.participants.size();
+            r4d r4dVar = (r4d) obj2;
+            int size3 = r4dVar.participants.size();
             int i4 = 0;
             while (true) {
                 if (i4 < size3) {
-                    xyb xybVar = n4dVar.participants.get(i4);
-                    if (z77.G1(xybVar.peer) == selfId) {
-                        pm.h3(new nuf(this, xybVar, b));
-                        if (n21.a) {
-                            c50.q(xybVar.source, new StringBuilder("join source = "));
+                    pwb pwbVar = r4dVar.participants.get(i4);
+                    if (n57.G1(pwbVar.peer) == selfId) {
+                        pm.h3(new luf(this, pwbVar, b));
+                        if (i21.a) {
+                            b50.q(pwbVar.source, new StringBuilder("join source = "));
                         }
                     } else {
                         i4++;
@@ -3250,54 +3256,53 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 }
             }
         }
-        ArrayList z03 = gg7.z0(g8dVar, k4d.class);
+        ArrayList z03 = rd7.z0(k8dVar, o4d.class);
         int size4 = z03.size();
         int i5 = 0;
         while (i5 < size4) {
             Object obj3 = z03.get(i5);
             i5++;
-            k4d k4dVar = (k4d) obj3;
-            if (!k4dVar.presentation) {
-                this.myParams = k4dVar.params;
+            o4d o4dVar = (o4d) obj3;
+            if (!o4dVar.presentation) {
+                this.myParams = o4dVar.params;
             }
         }
-        gg7.w1(this.currentAccount).d4(g8dVar, false);
-        pm.h3(new aef((Object) this, (Object) A0, z, (byte) 5));
+        rd7.w1(this.currentAccount).d4(k8dVar, false);
+        pm.h3(new zdf((Object) this, (Object) A0, z, (byte) 5));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void lambda$startConferenceGroupCall$58(String str, int i, boolean z) {
-        fke fkeVar = new fke();
-        fkeVar.muted = this.micMute;
-        fkeVar.video_stopped = this.videoState[0] != 2;
+        nke nkeVar = new nke();
+        nkeVar.muted = this.micMute;
+        nkeVar.video_stopped = this.videoState[0] != 2;
         ConferenceCall conferenceCall = this.conference;
         if (conferenceCall != null) {
-            fkeVar.call = conferenceCall.inputGroupCall;
-            fkeVar.flags |= 8;
-            fkeVar.public_key = conferenceCall.getMyPublicKey();
-            fkeVar.block = this.conference.getLastBlock();
+            nkeVar.call = conferenceCall.inputGroupCall;
+            nkeVar.flags |= 8;
+            nkeVar.public_key = conferenceCall.getMyPublicKey();
+            nkeVar.block = this.conference.getLastBlock();
         } else {
-            ed2 ed2Var = this.groupCall;
-            if (ed2Var != null) {
-                fkeVar.call = ed2Var.h(ed2Var.a);
+            jc2 jc2Var = this.groupCall;
+            if (jc2Var != null) {
+                nkeVar.call = jc2Var.h(jc2Var.a);
             }
         }
-        nub nubVar = new nub();
-        fkeVar.params = nubVar;
-        nubVar.data = str;
+        vpb vpbVar = new vpb();
+        nkeVar.params = vpbVar;
+        vpbVar.data = str;
         if (!TextUtils.isEmpty(this.joinHash)) {
-            fkeVar.invite_hash = this.joinHash;
-            fkeVar.flags |= 2;
+            nkeVar.invite_hash = this.joinHash;
         }
-        h4c h4cVar = this.groupCallPeer;
-        if (h4cVar != null) {
-            fkeVar.join_as = h4cVar;
+        r2c r2cVar = this.groupCallPeer;
+        if (r2cVar != null) {
+            nkeVar.join_as = r2cVar;
         } else {
-            r4c r4cVar = new r4c();
-            fkeVar.join_as = r4cVar;
-            r4cVar.user_id = zhf.h(l5.a(this.currentAccount).a).e();
+            b3c b3cVar = new b3c();
+            nkeVar.join_as = b3cVar;
+            b3cVar.user_id = yhf.h(l5.a(this.currentAccount).a).e();
         }
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(fkeVar, new vl3(i, str, this, z));
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(nkeVar, new pk3(i, str, this, z));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -3331,56 +3336,56 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$startGroupCall$24(i4d i4dVar) {
+    public /* synthetic */ void lambda$startGroupCall$24(m4d m4dVar) {
         if (sharedInstance == null) {
             return;
         }
-        tyb tybVar = this.groupCall.b;
-        tyb tybVar2 = i4dVar.call;
-        tybVar.access_hash = tybVar2.access_hash;
-        tybVar.id = tybVar2.id;
-        gg7 w1 = gg7.w1(this.currentAccount);
-        ed2 ed2Var = this.groupCall;
-        w1.m4(ed2Var.c, ed2Var);
+        lwb lwbVar = this.groupCall.b;
+        lwb lwbVar2 = m4dVar.call;
+        lwbVar.access_hash = lwbVar2.access_hash;
+        lwbVar.id = lwbVar2.id;
+        rd7 w1 = rd7.w1(this.currentAccount);
+        jc2 jc2Var = this.groupCall;
+        w1.m4(jc2Var.c, jc2Var);
         startGroupCall(0, null, false);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$startGroupCall$25(jxb jxbVar) {
-        ws7.f(this.currentAccount).k(ws7.O0, 6, jxbVar.text);
+    public /* synthetic */ void lambda$startGroupCall$25(bvb bvbVar) {
+        jq7.f(this.currentAccount).k(jq7.O0, 6, bvbVar.text);
         hangUp(0);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void lambda$startGroupCall$26(TLObject tLObject, jxb jxbVar) {
+    public void lambda$startGroupCall$26(TLObject tLObject, bvb bvbVar) {
         if (tLObject == null) {
-            pm.h3(new suf(this, jxbVar, (byte) 2));
+            pm.h3(new quf(this, bvbVar, (byte) 2));
             return;
         }
         try {
             this.groupCallBottomSheetLatch.await(800L, TimeUnit.MILLISECONDS);
         } catch (InterruptedException e) {
-            qe4.g(e, true);
+            xc4.g(e, true);
         }
-        g8d g8dVar = (g8d) tLObject;
+        k8d k8dVar = (k8d) tLObject;
         int i = 0;
         while (true) {
-            if (i >= g8dVar.updates.size()) {
+            if (i >= k8dVar.updates.size()) {
                 break;
             }
-            a2d a2dVar = g8dVar.updates.get(i);
-            if (a2dVar instanceof i4d) {
-                pm.h3(new psf(this, (i4d) a2dVar, (byte) 5));
+            e2d e2dVar = k8dVar.updates.get(i);
+            if (e2dVar instanceof m4d) {
+                pm.h3(new nsf(this, (m4d) e2dVar, (byte) 5));
                 break;
             }
             i++;
         }
-        gg7.w1(this.currentAccount).d4(g8dVar, false);
+        rd7.w1(this.currentAccount).d4(k8dVar, false);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$startGroupCall$27() {
-        ws7.e().k(ws7.w2, new Object[0]);
+        jq7.e().k(jq7.w2, new Object[0]);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -3389,8 +3394,8 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$startGroupCall$29(xyb xybVar) {
-        this.mySource[0] = xybVar.source;
+    public /* synthetic */ void lambda$startGroupCall$29(pwb pwbVar) {
+        this.mySource[0] = pwbVar.source;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -3399,22 +3404,22 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void lambda$startGroupCall$31(jxb jxbVar) {
-        lqb P0;
-        if (!"JOIN_AS_PEER_INVALID".equals(jxbVar.text)) {
-            if ("GROUPCALL_SSRC_DUPLICATE_MUCH".equals(jxbVar.text)) {
+    public void lambda$startGroupCall$31(bvb bvbVar) {
+        nlb P0;
+        if (!"JOIN_AS_PEER_INVALID".equals(bvbVar.text)) {
+            if ("GROUPCALL_SSRC_DUPLICATE_MUCH".equals(bvbVar.text)) {
                 createGroupInstance(0, false, false);
                 return;
             }
-            if ("GROUPCALL_INVALID".equals(jxbVar.text) && this.chat != null) {
-                gg7.w1(this.currentAccount).h3(0, this.chat.id, true);
+            if ("GROUPCALL_INVALID".equals(bvbVar.text) && this.chat != null) {
+                rd7.w1(this.currentAccount).h3(0, this.chat.id, true);
             }
-            ws7.f(this.currentAccount).k(ws7.O0, 6, jxbVar.text);
+            jq7.f(this.currentAccount).k(jq7.O0, 6, bvbVar.text);
             hangUp(0);
             return;
         }
-        if (this.chat != null && (P0 = gg7.w1(this.currentAccount).P0(this.chat.id)) != null) {
-            boolean z = P0 instanceof lrb;
+        if (this.chat != null && (P0 = rd7.w1(this.currentAccount).P0(this.chat.id)) != null) {
+            boolean z = P0 instanceof rmb;
             int i = P0.flags;
             if (z) {
                 P0.flags = i & (-32769);
@@ -3422,69 +3427,69 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 P0.flags = i & (-67108865);
             }
             P0.groupcall_default_join_as = null;
-            oz5.B1 = null;
+            mx5.B1 = null;
         }
         hangUp(2);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$startGroupCall$32(int i, boolean z, TLObject tLObject, jxb jxbVar) {
+    public /* synthetic */ void lambda$startGroupCall$32(int i, boolean z, TLObject tLObject, bvb bvbVar) {
         byte b = 1;
         if (tLObject == null) {
-            pm.h3(new suf(this, jxbVar, b));
+            pm.h3(new quf(this, bvbVar, b));
             return;
         }
-        pm.h3(new kuf(this, i, (byte) 4));
-        g8d g8dVar = (g8d) tLObject;
+        pm.h3(new iuf(this, i, (byte) 4));
+        k8d k8dVar = (k8d) tLObject;
         long selfId = getSelfId();
-        int size = g8dVar.updates.size();
+        int size = k8dVar.updates.size();
         for (int i2 = 0; i2 < size; i2++) {
-            a2d a2dVar = g8dVar.updates.get(i2);
-            if (a2dVar instanceof n4d) {
-                n4d n4dVar = (n4d) a2dVar;
-                int size2 = n4dVar.participants.size();
+            e2d e2dVar = k8dVar.updates.get(i2);
+            if (e2dVar instanceof r4d) {
+                r4d r4dVar = (r4d) e2dVar;
+                int size2 = r4dVar.participants.size();
                 int i3 = 0;
                 while (true) {
                     if (i3 < size2) {
-                        xyb xybVar = n4dVar.participants.get(i3);
-                        if (z77.G1(xybVar.peer) == selfId) {
-                            pm.h3(new nuf(this, xybVar, b));
-                            if (n21.a) {
-                                c50.q(xybVar.source, new StringBuilder("join source = "));
+                        pwb pwbVar = r4dVar.participants.get(i3);
+                        if (n57.G1(pwbVar.peer) == selfId) {
+                            pm.h3(new luf(this, pwbVar, b));
+                            if (i21.a) {
+                                b50.q(pwbVar.source, new StringBuilder("join source = "));
                             }
                         } else {
                             i3++;
                         }
                     }
                 }
-            } else if (a2dVar instanceof k4d) {
-                k4d k4dVar = (k4d) a2dVar;
-                if (!k4dVar.presentation) {
-                    this.myParams = k4dVar.params;
+            } else if (e2dVar instanceof o4d) {
+                o4d o4dVar = (o4d) e2dVar;
+                if (!o4dVar.presentation) {
+                    this.myParams = o4dVar.params;
                 }
             }
         }
-        gg7.w1(this.currentAccount).d4(g8dVar, false);
-        pm.h3(new xw7((Object) this, z, (byte) 25));
+        rd7.w1(this.currentAccount).d4(k8dVar, false);
+        pm.h3(new hu7((Object) this, z, (byte) 25));
         startGroupCheckShortpoll();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$startGroupCheckShortpoll$64(TLObject tLObject, jxb jxbVar) {
+    public /* synthetic */ void lambda$startGroupCheckShortpoll$64(TLObject tLObject, bvb bvbVar) {
         if (this.shortPollRunnable == null || sharedInstance == null || this.groupCall == null) {
             return;
         }
-        if (!(tLObject instanceof csd)) {
-            if (jxbVar == null || !"GROUPCALL_INVALID".equalsIgnoreCase(jxbVar.text)) {
+        if (!(tLObject instanceof hsd)) {
+            if (bvbVar == null || !"GROUPCALL_INVALID".equalsIgnoreCase(bvbVar.text)) {
                 return;
             }
             stopSelf();
             return;
         }
-        csd csdVar = (csd) tLObject;
-        gg7.w1(this.currentAccount).o4(csdVar.users, false);
-        gg7.w1(this.currentAccount).h4(csdVar.chats, false);
-        this.groupCall.w(l5.a(this.currentAccount), csdVar.call);
+        hsd hsdVar = (hsd) tLObject;
+        rd7.w1(this.currentAccount).o4(hsdVar.users, false);
+        rd7.w1(this.currentAccount).h4(hsdVar.chats, false);
+        this.groupCall.w(l5.a(this.currentAccount), hsdVar.call);
         this.groupCall.l(true);
         this.shortPollRunnable = null;
         this.checkRequestId = 0;
@@ -3492,22 +3497,22 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$startGroupCheckShortpoll$65(TLObject tLObject, jxb jxbVar) {
-        pm.h3(new puf(jxbVar, this, tLObject));
+    public /* synthetic */ void lambda$startGroupCheckShortpoll$65(TLObject tLObject, bvb bvbVar) {
+        pm.h3(new nuf(bvbVar, this, tLObject));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void lambda$startGroupCheckShortpoll$66(jxb jxbVar, TLObject tLObject, jje jjeVar) {
+    public void lambda$startGroupCheckShortpoll$66(bvb bvbVar, TLObject tLObject, rje rjeVar) {
         boolean z;
         boolean z2;
-        tyb tybVar;
+        lwb lwbVar;
         if (this.shortPollRunnable == null || sharedInstance == null || this.groupCall == null) {
             return;
         }
-        if (this.conference != null && jxbVar != null && "GROUPCALL_INVALID".equalsIgnoreCase(jxbVar.text) && this.groupCall.h(true) != null && this.groupCall.h(false) != null) {
-            wje wjeVar = new wje();
-            wjeVar.call = this.groupCall.h(false);
-            ConnectionsManager.getInstance(this.currentAccount).sendRequest(wjeVar, new quf(this, (byte) 4));
+        if (this.conference != null && bvbVar != null && "GROUPCALL_INVALID".equalsIgnoreCase(bvbVar.text) && this.groupCall.h(true) != null && this.groupCall.h(false) != null) {
+            eke ekeVar = new eke();
+            ekeVar.call = this.groupCall.h(false);
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(ekeVar, new ouf(this, (byte) 4));
             return;
         }
         this.shortPollRunnable = null;
@@ -3515,18 +3520,18 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         if (tLObject instanceof Vector) {
             ArrayList<Integer> intArray = ((Vector) tLObject).toIntArray();
             int i = this.mySource[0];
-            z2 = (i == 0 || !jjeVar.sources.contains(Integer.valueOf(i)) || intArray.contains(Integer.valueOf(this.mySource[0]))) ? false : true;
+            z2 = (i == 0 || !rjeVar.sources.contains(Integer.valueOf(i)) || intArray.contains(Integer.valueOf(this.mySource[0]))) ? false : true;
             int i2 = this.mySource[1];
-            if (i2 != 0 && jjeVar.sources.contains(Integer.valueOf(i2)) && !intArray.contains(Integer.valueOf(this.mySource[1]))) {
+            if (i2 != 0 && rjeVar.sources.contains(Integer.valueOf(i2)) && !intArray.contains(Integer.valueOf(this.mySource[1]))) {
                 z = true;
             }
             z = false;
         } else {
-            if (jxbVar == null || jxbVar.code != 400) {
+            if (bvbVar == null || bvbVar.code != 400) {
                 z = false;
             } else {
                 int i3 = this.mySource[1];
-                if (i3 == 0 || !jjeVar.sources.contains(Integer.valueOf(i3))) {
+                if (i3 == 0 || !rjeVar.sources.contains(Integer.valueOf(i3))) {
                     z2 = true;
                     z = false;
                 } else {
@@ -3542,170 +3547,170 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             createGroupInstance(1, false, false);
         }
         int[] iArr = this.mySource;
-        if (iArr[1] == 0 && iArr[0] == 0 && ((tybVar = this.groupCall.b) == null || !tybVar.rtmp_stream)) {
+        if (iArr[1] == 0 && iArr[0] == 0 && ((lwbVar = this.groupCall.b) == null || !lwbVar.rtmp_stream)) {
             return;
         }
         startGroupCheckShortpoll();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$startGroupCheckShortpoll$67(jje jjeVar, TLObject tLObject, jxb jxbVar) {
-        pm.h3(new ouf((Object) this, (Object) jxbVar, (Object) tLObject, (Object) jjeVar, (byte) 0));
+    public /* synthetic */ void lambda$startGroupCheckShortpoll$67(rje rjeVar, TLObject tLObject, bvb bvbVar) {
+        pm.h3(new muf((Object) this, (Object) bvbVar, (Object) tLObject, (Object) rjeVar, (byte) 0));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$startGroupCheckShortpoll$68() {
-        ed2 ed2Var;
-        tyb tybVar;
-        if (this.shortPollRunnable == null || sharedInstance == null || (ed2Var = this.groupCall) == null) {
+        jc2 jc2Var;
+        lwb lwbVar;
+        if (this.shortPollRunnable == null || sharedInstance == null || (jc2Var = this.groupCall) == null) {
             return;
         }
         int[] iArr = this.mySource;
         byte b = 0;
-        if (iArr[0] == 0 && iArr[1] == 0 && ((tybVar = ed2Var.b) == null || !tybVar.rtmp_stream)) {
+        if (iArr[0] == 0 && iArr[1] == 0 && ((lwbVar = jc2Var.b) == null || !lwbVar.rtmp_stream)) {
             return;
         }
-        jje jjeVar = new jje();
-        c2c h = this.groupCall.h(true);
-        ed2 ed2Var2 = this.groupCall;
+        rje rjeVar = new rje();
+        j0c h = this.groupCall.h(true);
+        jc2 jc2Var2 = this.groupCall;
         if (h != null) {
-            jjeVar.call = ed2Var2.h(true);
+            rjeVar.call = jc2Var2.h(true);
         } else {
-            jjeVar.call = ed2Var2.h(false);
+            rjeVar.call = jc2Var2.h(false);
         }
         int i = 0;
         while (true) {
             int[] iArr2 = this.mySource;
             if (i >= iArr2.length) {
-                this.checkRequestId = ConnectionsManager.getInstance(this.currentAccount).sendRequest(jjeVar, new juf(this, jjeVar, b));
+                this.checkRequestId = ConnectionsManager.getInstance(this.currentAccount).sendRequest(rjeVar, new huf(this, rjeVar, b));
                 return;
             }
             int i2 = iArr2[i];
             if (i2 != 0) {
-                jjeVar.sources.add(Integer.valueOf(i2));
+                rjeVar.sources.add(Integer.valueOf(i2));
             }
             i++;
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$startOutgoingCall$10(byte[] bArr, TLObject tLObject, jxb jxbVar) {
-        pm.h3(new ouf((Object) this, (Object) jxbVar, (Object) tLObject, (Object) bArr, (byte) 2));
+    public /* synthetic */ void lambda$startOutgoingCall$10(byte[] bArr, TLObject tLObject, bvb bvbVar) {
+        pm.h3(new muf((Object) this, (Object) bvbVar, (Object) tLObject, (Object) bArr, (byte) 2));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void lambda$startOutgoingCall$11(wi7 wi7Var, TLObject tLObject, jxb jxbVar) {
-        wi7 wi7Var2;
+    public void lambda$startOutgoingCall$11(hg7 hg7Var, TLObject tLObject, bvb bvbVar) {
+        hg7 hg7Var2;
         this.callReqId = 0;
         if (this.endCallAfterRequest) {
             callEnded();
             return;
         }
-        if (jxbVar != null) {
-            if (n21.a) {
-                qe4.d("Error on getDhConfig " + jxbVar);
+        if (bvbVar != null) {
+            if (i21.a) {
+                xc4.d("Error on getDhConfig " + bvbVar);
             }
             callFailed();
             return;
         }
-        bmd bmdVar = (bmd) tLObject;
-        if (tLObject instanceof cmd) {
-            byte[] bArr = bmdVar.p;
-            int i = bmdVar.g;
+        fmd fmdVar = (fmd) tLObject;
+        if (tLObject instanceof gmd) {
+            byte[] bArr = fmdVar.p;
+            int i = fmdVar.g;
             Pattern pattern = Utilities.a;
             if (!ConnectionsManager.native_isGoodPrime(bArr, i)) {
                 callFailed();
                 return;
             }
-            byte[] bArr2 = bmdVar.p;
-            wi7Var.K();
-            wi7Var.y = bArr2;
-            int i2 = bmdVar.g;
-            wi7Var.K();
-            wi7Var.H = i2;
-            int i3 = bmdVar.version;
-            wi7Var.K();
-            wi7Var.x = i3;
-            wi7Var.K();
-            int i4 = wi7Var.x;
-            wi7Var.K();
-            int i5 = wi7Var.H;
-            wi7Var.K();
-            wi7Var2 = wi7Var;
-            wi7Var.a.b(new rq1((Object) wi7Var2, i4, i5, (Object) wi7Var.y, (byte) 10));
+            byte[] bArr2 = fmdVar.p;
+            hg7Var.K();
+            hg7Var.y = bArr2;
+            int i2 = fmdVar.g;
+            hg7Var.K();
+            hg7Var.H = i2;
+            int i3 = fmdVar.version;
+            hg7Var.K();
+            hg7Var.x = i3;
+            hg7Var.K();
+            int i4 = hg7Var.x;
+            hg7Var.K();
+            int i5 = hg7Var.H;
+            hg7Var.K();
+            hg7Var2 = hg7Var;
+            hg7Var.a.b(new kq1((Object) hg7Var2, i4, i5, (Object) hg7Var.y, (byte) 10));
         } else {
-            wi7Var2 = wi7Var;
+            hg7Var2 = hg7Var;
         }
         byte[] bArr3 = new byte[256];
         for (int i6 = 0; i6 < 256; i6++) {
-            bArr3[i6] = (byte) (((byte) (Utilities.b.nextDouble() * 256.0d)) ^ bmdVar.random[i6]);
+            bArr3[i6] = (byte) (((byte) (Utilities.b.nextDouble() * 256.0d)) ^ fmdVar.random[i6]);
         }
-        wi7Var2.K();
-        BigInteger valueOf = BigInteger.valueOf(wi7Var2.H);
+        hg7Var2.K();
+        BigInteger valueOf = BigInteger.valueOf(hg7Var2.H);
         byte b = 1;
         BigInteger bigInteger = new BigInteger(1, bArr3);
-        wi7Var2.K();
-        byte[] byteArray = valueOf.modPow(bigInteger, new BigInteger(1, wi7Var2.y)).toByteArray();
+        hg7Var2.K();
+        byte[] byteArray = valueOf.modPow(bigInteger, new BigInteger(1, hg7Var2.y)).toByteArray();
         if (byteArray.length > 256) {
             byte[] bArr4 = new byte[256];
             System.arraycopy(byteArray, 1, bArr4, 0, 256);
             byteArray = bArr4;
         }
-        kke kkeVar = new kke();
-        kkeVar.user_id = gg7.w1(this.currentAccount).u1(this.user);
-        goc gocVar = new goc();
-        kkeVar.protocol = gocVar;
-        kkeVar.video = this.videoCall;
-        gocVar.udp_p2p = true;
-        gocVar.udp_reflector = true;
-        gocVar.min_layer = 65;
-        gocVar.max_layer = Instance.getConnectionMaxLayer();
-        Collections.addAll(kkeVar.protocol.library_versions, NativeInstance.getAllVersions());
+        ske skeVar = new ske();
+        skeVar.user_id = rd7.w1(this.currentAccount).u1(this.user);
+        enc encVar = new enc();
+        skeVar.protocol = encVar;
+        skeVar.video = this.videoCall;
+        encVar.udp_p2p = true;
+        encVar.udp_reflector = true;
+        encVar.min_layer = 65;
+        encVar.max_layer = Instance.getConnectionMaxLayer();
+        Collections.addAll(skeVar.protocol.library_versions, NativeInstance.getAllVersions());
         this.g_a = byteArray;
-        kkeVar.g_a_hash = Utilities.o(byteArray.length, byteArray, 0);
-        kkeVar.random_id = Utilities.b.nextInt();
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(kkeVar, new juf(this, bArr3, b), 65536);
+        skeVar.g_a_hash = Utilities.o(byteArray.length, byteArray, 0);
+        skeVar.random_id = Utilities.b.nextInt();
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(skeVar, new huf(this, bArr3, b), 65536);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$startOutgoingCall$6() {
-        ws7.e().k(ws7.w2, new Object[0]);
+        jq7.e().k(jq7.w2, new Object[0]);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$startOutgoingCall$7(TLObject tLObject, jxb jxbVar) {
-        if (n21.a) {
-            if (jxbVar != null) {
-                qe4.d("error on phone.discardCall: " + jxbVar);
+    public /* synthetic */ void lambda$startOutgoingCall$7(TLObject tLObject, bvb bvbVar) {
+        if (i21.a) {
+            if (bvbVar != null) {
+                xc4.d("error on phone.discardCall: " + bvbVar);
             } else {
-                qe4.b("phone.discardCall " + tLObject);
+                xc4.b("phone.discardCall " + tLObject);
             }
         }
-        pm.h3(new huf(this, (byte) 25));
+        pm.h3(new fuf(this, (byte) 25));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void lambda$startOutgoingCall$8() {
         this.timeoutRunnable = null;
-        rje rjeVar = new rje();
-        v4c v4cVar = new v4c();
-        rjeVar.peer = v4cVar;
-        znc zncVar = this.privateCall;
-        v4cVar.access_hash = zncVar.access_hash;
-        v4cVar.id = zncVar.id;
-        rjeVar.reason = new eoc();
-        qe4.d("discardCall " + rjeVar.reason);
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(rjeVar, new quf(this, (byte) 0), 65536);
+        zje zjeVar = new zje();
+        f3c f3cVar = new f3c();
+        zjeVar.peer = f3cVar;
+        xmc xmcVar = this.privateCall;
+        f3cVar.access_hash = xmcVar.access_hash;
+        f3cVar.id = xmcVar.id;
+        zjeVar.reason = new cnc();
+        xc4.d("discardCall " + zjeVar.reason);
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(zjeVar, new ouf(this, (byte) 0), 65536);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$startOutgoingCall$9(jxb jxbVar, TLObject tLObject, byte[] bArr) {
-        if (jxbVar != null) {
-            if (jxbVar.code == 400 && "PARTICIPANT_VERSION_OUTDATED".equals(jxbVar.text)) {
+    public /* synthetic */ void lambda$startOutgoingCall$9(bvb bvbVar, TLObject tLObject, byte[] bArr) {
+        if (bvbVar != null) {
+            if (bvbVar.code == 400 && "PARTICIPANT_VERSION_OUTDATED".equals(bvbVar.text)) {
                 callFailed(Instance.ERROR_PEER_OUTDATED);
                 return;
             }
-            int i = jxbVar.code;
+            int i = bvbVar.code;
             if (i == 403) {
                 callFailed(Instance.ERROR_PRIVACY);
                 return;
@@ -3714,13 +3719,13 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 callFailed(Instance.ERROR_LOCALIZED);
                 return;
             }
-            if (n21.a) {
-                qe4.d("Error on phone.requestCall: " + jxbVar);
+            if (i21.a) {
+                xc4.d("Error on phone.requestCall: " + bvbVar);
             }
             callFailed();
             return;
         }
-        this.privateCall = ((isd) tLObject).phone_call;
+        this.privateCall = ((osd) tLObject).phone_call;
         this.a_or_b = bArr;
         dispatchStateChanged(13);
         if (this.endCallAfterRequest) {
@@ -3728,19 +3733,19 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             return;
         }
         if (this.pendingUpdates.size() > 0 && this.privateCall != null) {
-            ArrayList<znc> arrayList = this.pendingUpdates;
+            ArrayList<xmc> arrayList = this.pendingUpdates;
             int size = arrayList.size();
             int i2 = 0;
             while (i2 < size) {
-                znc zncVar = arrayList.get(i2);
+                xmc xmcVar = arrayList.get(i2);
                 i2++;
-                onCallUpdated(zncVar);
+                onCallUpdated(xmcVar);
             }
             this.pendingUpdates.clear();
         }
-        huf hufVar = new huf(this, (byte) 20);
-        this.timeoutRunnable = hufVar;
-        pm.i3(hufVar, gg7.w1(this.currentAccount).e3);
+        fuf fufVar = new fuf(this, (byte) 20);
+        this.timeoutRunnable = fufVar;
+        pm.i3(fufVar, rd7.w1(this.currentAccount).e3);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -3748,7 +3753,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         try {
             this.ringtonePlayer.start();
         } catch (Throwable th) {
-            qe4.g(th, true);
+            xc4.g(th, true);
         }
     }
 
@@ -3758,35 +3763,35 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$startScreenCapture$61(g8d g8dVar) {
+    public /* synthetic */ void lambda$startScreenCapture$61(k8d k8dVar) {
         if (this.tgVoip[1] != null) {
             long selfId = getSelfId();
-            int size = g8dVar.updates.size();
+            int size = k8dVar.updates.size();
             for (int i = 0; i < size; i++) {
-                a2d a2dVar = g8dVar.updates.get(i);
-                if (a2dVar instanceof k4d) {
-                    k4d k4dVar = (k4d) a2dVar;
-                    if (k4dVar.presentation) {
-                        this.tgVoip[1].setJoinResponsePayload(k4dVar.params.data);
+                e2d e2dVar = k8dVar.updates.get(i);
+                if (e2dVar instanceof o4d) {
+                    o4d o4dVar = (o4d) e2dVar;
+                    if (o4dVar.presentation) {
+                        this.tgVoip[1].setJoinResponsePayload(o4dVar.params.data);
                     }
-                } else if (a2dVar instanceof n4d) {
-                    n4d n4dVar = (n4d) a2dVar;
-                    int size2 = n4dVar.participants.size();
+                } else if (e2dVar instanceof r4d) {
+                    r4d r4dVar = (r4d) e2dVar;
+                    int size2 = r4dVar.participants.size();
                     int i2 = 0;
                     while (true) {
                         if (i2 < size2) {
-                            xyb xybVar = n4dVar.participants.get(i2);
-                            if (z77.G1(xybVar.peer) == selfId) {
-                                yyb yybVar = xybVar.presentation;
-                                if (yybVar != null) {
-                                    if ((yybVar.flags & 2) != 0) {
-                                        this.mySource[1] = yybVar.audio_source;
+                            pwb pwbVar = r4dVar.participants.get(i2);
+                            if (n57.G1(pwbVar.peer) == selfId) {
+                                qwb qwbVar = pwbVar.presentation;
+                                if (qwbVar != null) {
+                                    if ((qwbVar.flags & 2) != 0) {
+                                        this.mySource[1] = qwbVar.audio_source;
                                     } else {
-                                        int size3 = yybVar.source_groups.size();
+                                        int size3 = qwbVar.source_groups.size();
                                         for (int i3 = 0; i3 < size3; i3++) {
-                                            zyb zybVar = xybVar.presentation.source_groups.get(i3);
-                                            if (zybVar.sources.size() > 0) {
-                                                this.mySource[1] = zybVar.sources.get(0).intValue();
+                                            rwb rwbVar = pwbVar.presentation.source_groups.get(i3);
+                                            if (rwbVar.sources.size() > 0) {
+                                                this.mySource[1] = rwbVar.sources.get(0).intValue();
                                             }
                                         }
                                     }
@@ -3802,26 +3807,26 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void lambda$startScreenCapture$62(jxb jxbVar) {
-        lqb P0;
-        if ("GROUPCALL_VIDEO_TOO_MUCH".equals(jxbVar.text)) {
+    public void lambda$startScreenCapture$62(bvb bvbVar) {
+        nlb P0;
+        if ("GROUPCALL_VIDEO_TOO_MUCH".equals(bvbVar.text)) {
             this.groupCall.t();
             return;
         }
-        if (!"JOIN_AS_PEER_INVALID".equals(jxbVar.text)) {
-            if ("GROUPCALL_SSRC_DUPLICATE_MUCH".equals(jxbVar.text)) {
+        if (!"JOIN_AS_PEER_INVALID".equals(bvbVar.text)) {
+            if ("GROUPCALL_SSRC_DUPLICATE_MUCH".equals(bvbVar.text)) {
                 createGroupInstance(1, false, false);
                 return;
             } else {
-                if (!"GROUPCALL_INVALID".equals(jxbVar.text) || this.chat == null) {
+                if (!"GROUPCALL_INVALID".equals(bvbVar.text) || this.chat == null) {
                     return;
                 }
-                gg7.w1(this.currentAccount).h3(0, this.chat.id, true);
+                rd7.w1(this.currentAccount).h3(0, this.chat.id, true);
                 return;
             }
         }
-        if (this.chat != null && (P0 = gg7.w1(this.currentAccount).P0(this.chat.id)) != null) {
-            boolean z = P0 instanceof lrb;
+        if (this.chat != null && (P0 = rd7.w1(this.currentAccount).P0(this.chat.id)) != null) {
+            boolean z = P0 instanceof rmb;
             int i = P0.flags;
             if (z) {
                 P0.flags = i & (-32769);
@@ -3829,30 +3834,30 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 P0.flags = i & (-67108865);
             }
             P0.groupcall_default_join_as = null;
-            oz5.B1 = null;
+            mx5.B1 = null;
         }
         hangUp(2);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$startScreenCapture$63(int i, TLObject tLObject, jxb jxbVar) {
+    public /* synthetic */ void lambda$startScreenCapture$63(int i, TLObject tLObject, bvb bvbVar) {
         byte b = 0;
         if (tLObject == null) {
-            pm.h3(new suf(this, jxbVar, b));
+            pm.h3(new quf(this, bvbVar, b));
             return;
         }
         byte b2 = 3;
-        pm.h3(new kuf(this, i, b2));
-        g8d g8dVar = (g8d) tLObject;
-        pm.h3(new psf(this, g8dVar, b2));
-        gg7.w1(this.currentAccount).d4(g8dVar, false);
+        pm.h3(new iuf(this, i, b2));
+        k8d k8dVar = (k8d) tLObject;
+        pm.h3(new nsf(this, k8dVar, b2));
+        rd7.w1(this.currentAccount).d4(k8dVar, false);
         startGroupCheckShortpoll();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$stopScreenCapture$15(TLObject tLObject, jxb jxbVar) {
+    public /* synthetic */ void lambda$stopScreenCapture$15(TLObject tLObject, bvb bvbVar) {
         if (tLObject != null) {
-            gg7.w1(this.currentAccount).d4((g8d) tLObject, false);
+            rd7.w1(this.currentAccount).d4((k8d) tLObject, false);
         }
     }
 
@@ -3876,7 +3881,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             return;
         }
         voipAudioManager.setSpeakerphoneOn(true);
-        voipAudioManager.isBluetoothAndSpeakerOnAsync(new wuf(this, (byte) 0));
+        voipAudioManager.isBluetoothAndSpeakerOnAsync(new uuf(this, (byte) 0));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -3888,14 +3893,14 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static void lambda$toggleSpeakerphoneOrShowRouteSheet$91(sy0 sy0Var, Integer num, DialogInterface dialogInterface) {
-        for (int i = 0; i < sy0Var.y0.size(); i++) {
-            int i2 = ave.d5;
-            sy0Var.s0(i, ave.v0(null, i2, false), ave.v0(null, i2, false));
+    public static void lambda$toggleSpeakerphoneOrShowRouteSheet$91(ny0 ny0Var, Integer num, DialogInterface dialogInterface) {
+        for (int i = 0; i < ny0Var.y0.size(); i++) {
+            int i2 = eve.d5;
+            ny0Var.t0(i, eve.v0(null, i2, false), eve.v0(null, i2, false));
         }
         if (num != null) {
-            int v0 = ave.v0(null, ave.e5, false);
-            sy0Var.s0(num.intValue(), v0, v0);
+            int v0 = eve.v0(null, eve.e5, false);
+            ny0Var.t0(num.intValue(), v0, v0);
         }
     }
 
@@ -3949,9 +3954,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$updateServerConfig$104(SharedPreferences sharedPreferences, TLObject tLObject, jxb jxbVar) {
-        if (jxbVar == null) {
-            String str = ((nub) tLObject).data;
+    public static /* synthetic */ void lambda$updateServerConfig$104(SharedPreferences sharedPreferences, TLObject tLObject, bvb bvbVar) {
+        if (bvbVar == null) {
+            String str = ((vpb) tLObject).data;
             Instance.setGlobalServerConfig(str);
             sharedPreferences.edit().putString("voip_server_config", str).commit();
         }
@@ -3959,13 +3964,13 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 
     private void loadResources() {
         CallAudioDevice.setPlayoutUsage(2);
-        Utilities.e.b(new huf(this, (byte) 19));
+        Utilities.e.b(new fuf(this, (byte) 19));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: onBroadcastStateChanged, reason: merged with bridge method [inline-methods] */
     public void lambda$createGroupInstance$76(boolean z, boolean z2) {
-        ed2 ed2Var;
+        jc2 jc2Var;
         if (z2 || isRtmpStreamCall()) {
             return;
         }
@@ -3974,19 +3979,19 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             return;
         }
         NativeInstance nativeInstance = this.tgVoip[0];
-        if (this.broadcastListenerSession != null || nativeInstance == null || (ed2Var = this.groupCall) == null) {
+        if (this.broadcastListenerSession != null || nativeInstance == null || (jc2Var = this.groupCall) == null) {
             return;
         }
-        n11 n11Var = new n11(this.currentAccount, ed2Var.h(ed2Var.a), getStreamDatacenterId(), nativeInstance, new da8((Object) this, (Object) ed2Var, (Object) nativeInstance, (byte) 21));
-        this.broadcastListenerSession = n11Var;
+        i11 i11Var = new i11(this.currentAccount, jc2Var.h(jc2Var.a), getStreamDatacenterId(), nativeInstance, new k78((Object) this, (Object) jc2Var, (Object) nativeInstance, (byte) 21));
+        this.broadcastListenerSession = i11Var;
         byte b = 6;
-        n11Var.b.post(new yhf(n11Var, org.telegram.messenger.a.o(), b));
+        i11Var.b.post(new xhf(i11Var, org.telegram.messenger.a.o(), b));
         updateBroadcastVideoRequests();
-        n11 n11Var2 = this.broadcastListenerSession;
-        Handler handler = n11Var2.b;
-        e11 e11Var = n11Var2.d;
-        Objects.requireNonNull(e11Var);
-        handler.post(new n01(e11Var, b));
+        i11 i11Var2 = this.broadcastListenerSession;
+        Handler handler = i11Var2.b;
+        z01 z01Var = i11Var2.d;
+        Objects.requireNonNull(z01Var);
+        handler.post(new i01(z01Var, b));
     }
 
     private void onTgVoipStop(Instance.FinalState finalState) {
@@ -3995,20 +4000,20 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         }
         if (TextUtils.isEmpty(finalState.debugLog)) {
             try {
-                finalState.debugLog = getStringFromFile(pei.e(String.valueOf(this.privateCall.id)));
+                finalState.debugLog = getStringFromFile(efi.e(String.valueOf(this.privateCall.id)));
             } catch (Exception e) {
                 e.printStackTrace();
             }
         }
-        gg7 w1 = gg7.w1(this.currentAccount);
+        rd7 w1 = rd7.w1(this.currentAccount);
         VoIPDebugToSend voIPDebugToSend = w1.k1;
         if (voIPDebugToSend == null) {
             voIPDebugToSend = new VoIPDebugToSend(this.currentAccount);
             w1.k1 = voIPDebugToSend;
         }
         VoIPDebugToSend voIPDebugToSend2 = voIPDebugToSend;
-        znc zncVar = this.privateCall;
-        voIPDebugToSend2.push(zncVar.id, zncVar.access_hash, finalState, this.lastLogFilePath);
+        xmc xmcVar = this.privateCall;
+        voIPDebugToSend2.push(xmcVar.id, xmcVar.access_hash, finalState, this.lastLogFilePath);
         this.lastLogFilePath = null;
         boolean z = this.needSendDebugLog;
         if (z) {
@@ -4020,13 +4025,13 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     private void processAcceptedCall() {
         byte[] bArr;
         dispatchStateChanged(12);
-        wi7 c0 = wi7.c0(this.currentAccount);
+        hg7 c0 = hg7.c0(this.currentAccount);
         c0.K();
         BigInteger bigInteger = new BigInteger(1, c0.y);
         BigInteger bigInteger2 = new BigInteger(1, this.privateCall.g_b);
         if (!Utilities.x(bigInteger2, bigInteger)) {
-            if (n21.a) {
-                qe4.l("stopping VoIP service, bad Ga and Gb");
+            if (i21.a) {
+                xc4.l("stopping VoIP service, bad Ga and Gb");
             }
             callFailed();
             return;
@@ -4046,23 +4051,23 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             long g = Utilities.g(bArr2);
             this.authKey = byteArray;
             this.keyFingerprint = g;
-            kje kjeVar = new kje();
-            kjeVar.g_a = this.g_a;
-            kjeVar.key_fingerprint = g;
-            v4c v4cVar = new v4c();
-            kjeVar.peer = v4cVar;
-            znc zncVar = this.privateCall;
-            v4cVar.id = zncVar.id;
-            v4cVar.access_hash = zncVar.access_hash;
-            goc gocVar = new goc();
-            kjeVar.protocol = gocVar;
-            gocVar.max_layer = Instance.getConnectionMaxLayer();
-            foc focVar = kjeVar.protocol;
-            focVar.min_layer = 65;
-            focVar.udp_reflector = true;
-            focVar.udp_p2p = true;
-            Collections.addAll(focVar.library_versions, NativeInstance.getAllVersions());
-            ConnectionsManager.getInstance(this.currentAccount).sendRequest(kjeVar, new quf(this, (byte) 2));
+            sje sjeVar = new sje();
+            sjeVar.g_a = this.g_a;
+            sjeVar.key_fingerprint = g;
+            f3c f3cVar = new f3c();
+            sjeVar.peer = f3cVar;
+            xmc xmcVar = this.privateCall;
+            f3cVar.id = xmcVar.id;
+            f3cVar.access_hash = xmcVar.access_hash;
+            enc encVar = new enc();
+            sjeVar.protocol = encVar;
+            encVar.max_layer = Instance.getConnectionMaxLayer();
+            dnc dncVar = sjeVar.protocol;
+            dncVar.min_layer = 65;
+            dncVar.udp_reflector = true;
+            dncVar.udp_p2p = true;
+            Collections.addAll(dncVar.library_versions, NativeInstance.getAllVersions());
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(sjeVar, new ouf(this, (byte) 2));
         }
         bArr = new byte[256];
         System.arraycopy(byteArray, byteArray.length - 256, bArr, 0, 256);
@@ -4073,32 +4078,32 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         long g2 = Utilities.g(bArr22);
         this.authKey = byteArray;
         this.keyFingerprint = g2;
-        kje kjeVar2 = new kje();
-        kjeVar2.g_a = this.g_a;
-        kjeVar2.key_fingerprint = g2;
-        v4c v4cVar2 = new v4c();
-        kjeVar2.peer = v4cVar2;
-        znc zncVar2 = this.privateCall;
-        v4cVar2.id = zncVar2.id;
-        v4cVar2.access_hash = zncVar2.access_hash;
-        goc gocVar2 = new goc();
-        kjeVar2.protocol = gocVar2;
-        gocVar2.max_layer = Instance.getConnectionMaxLayer();
-        foc focVar2 = kjeVar2.protocol;
-        focVar2.min_layer = 65;
-        focVar2.udp_reflector = true;
-        focVar2.udp_p2p = true;
-        Collections.addAll(focVar2.library_versions, NativeInstance.getAllVersions());
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(kjeVar2, new quf(this, (byte) 2));
+        sje sjeVar2 = new sje();
+        sjeVar2.g_a = this.g_a;
+        sjeVar2.key_fingerprint = g2;
+        f3c f3cVar2 = new f3c();
+        sjeVar2.peer = f3cVar2;
+        xmc xmcVar2 = this.privateCall;
+        f3cVar2.id = xmcVar2.id;
+        f3cVar2.access_hash = xmcVar2.access_hash;
+        enc encVar2 = new enc();
+        sjeVar2.protocol = encVar2;
+        encVar2.max_layer = Instance.getConnectionMaxLayer();
+        dnc dncVar2 = sjeVar2.protocol;
+        dncVar2.min_layer = 65;
+        dncVar2.udp_reflector = true;
+        dncVar2.udp_p2p = true;
+        Collections.addAll(dncVar2.library_versions, NativeInstance.getAllVersions());
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(sjeVar2, new ouf(this, (byte) 2));
     }
 
     private void releaseRtmpStreamPlayer() {
-        qv9 qv9Var = this.rtmpStreamPlayer;
-        if (qv9Var != null) {
-            rv9 rv9Var = this.rtmpStreamVideoSinks;
-            tof tofVar = rv9Var != null ? new tof(rv9Var, (byte) 11) : null;
-            if (!qv9Var.b.post(new jv9(qv9Var, tofVar, (byte) 1)) && tofVar != null) {
-                tofVar.run();
+        ir9 ir9Var = this.rtmpStreamPlayer;
+        if (ir9Var != null) {
+            jr9 jr9Var = this.rtmpStreamVideoSinks;
+            fpf fpfVar = jr9Var != null ? new fpf(jr9Var, (byte) 10) : null;
+            if (!ir9Var.b.post(new br9(ir9Var, fpfVar, (byte) 1)) && fpfVar != null) {
+                fpfVar.run();
             }
             this.rtmpStreamPlayer = null;
             this.rtmpStreamVideoSinks = null;
@@ -4110,9 +4115,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     /* JADX INFO: Access modifiers changed from: private */
     public void removeIncomingVideoOutput(ProxyVideoSink proxyVideoSink) {
         if (proxyVideoSink.nativeInstance == RTMP_STREAM_OUTPUT) {
-            rv9 rv9Var = this.rtmpStreamVideoSinks;
-            if (rv9Var != null) {
-                rv9Var.a.remove(proxyVideoSink);
+            jr9 jr9Var = this.rtmpStreamVideoSinks;
+            if (jr9Var != null) {
+                jr9Var.a.remove(proxyVideoSink);
             }
         } else {
             NativeInstance nativeInstance = this.tgVoip[0];
@@ -4120,7 +4125,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 nativeInstance.removeIncomingVideoOutput(proxyVideoSink.nativeInstance);
             }
         }
-        pm.h3(new huf(this, (byte) 17));
+        pm.h3(new fuf(this, (byte) 17));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -4137,9 +4142,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         boolean z2;
         Intent intent = new Intent(this, (Class<?>) LaunchActivity.class);
         intent.setAction("voip");
-        Notification.Builder contentIntent = new Notification.Builder(this).setContentTitle(z ? rf6.M0(2131742705, null) : rf6.M0(2131742708, null)).setSmallIcon(R.drawable.call).setContentIntent(PendingIntent.getActivity(this, 0, intent, 33554432));
+        Notification.Builder contentIntent = new Notification.Builder(this).setContentTitle(z ? md6.M0(2131742643, null) : md6.M0(2131742646, null)).setSmallIcon(R.drawable.call).setContentIntent(PendingIntent.getActivity(this, 0, intent, 33554432));
         if (Build.VERSION.SDK_INT >= 26) {
-            SharedPreferences h1 = gg7.h1();
+            SharedPreferences h1 = rd7.h1();
             int i4 = h1.getInt("calls_notification_channel", 0);
             NotificationManager notificationManager = (NotificationManager) getSystemService("notification");
             NotificationChannel notificationChannel = notificationManager.getNotificationChannel("incoming_calls2" + i4);
@@ -4153,8 +4158,8 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             NotificationChannel notificationChannel3 = notificationManager.getNotificationChannel("incoming_calls4" + i4);
             if (notificationChannel3 != null) {
                 if (notificationChannel3.getImportance() < 4 || notificationChannel3.getSound() != null) {
-                    if (n21.a) {
-                        qe4.b("User messed up the notification channel; deleting it and creating a proper one");
+                    if (i21.a) {
+                        xc4.b("User messed up the notification channel; deleting it and creating a proper one");
                     }
                     notificationManager.deleteNotificationChannel("incoming_calls4" + i4);
                     i4++;
@@ -4164,20 +4169,20 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                     if (z2) {
                         AudioAttributes build = new AudioAttributes.Builder().setContentType(4).setLegacyStreamType(2).setUsage(2).build();
                         ol.g();
-                        NotificationChannel notificationChannel4 = new NotificationChannel(loa.k(i4, "incoming_calls4"), rf6.M0(2131748845, null), 4);
+                        NotificationChannel notificationChannel4 = new NotificationChannel(dja.j(i4, "incoming_calls4"), md6.M0(2131748845, null), 4);
                         try {
                             notificationChannel4.setSound(null, build);
                         } catch (Exception e) {
-                            qe4.g(e, true);
+                            xc4.g(e, true);
                         }
-                        notificationChannel4.setDescription(rf6.M0(2131748844, null));
+                        notificationChannel4.setDescription(md6.M0(2131748844, null));
                         notificationChannel4.enableVibration(false);
                         notificationChannel4.enableLights(false);
                         notificationChannel4.setBypassDnd(true);
                         try {
                             notificationManager.createNotificationChannel(notificationChannel4);
                         } catch (Exception e2) {
-                            qe4.g(e2, true);
+                            xc4.g(e2, true);
                             stopSelf();
                             return;
                         }
@@ -4195,7 +4200,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         Intent intent2 = new Intent(this, (Class<?>) VoIPActionsReceiver.class);
         intent2.setAction(getPackageName() + ".DECLINE_CALL");
         intent2.putExtra("call_id", getCallID());
-        String M0 = rf6.M0(2131742826, null);
+        String M0 = md6.M0(2131742764, null);
         int i5 = Build.VERSION.SDK_INT;
         if (i5 < 24 || i5 >= 31) {
             i2 = 0;
@@ -4210,7 +4215,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         intent3.setAction(getPackageName() + ".ANSWER_CALL");
         String str2 = M0;
         intent3.putExtra("call_id", getCallID());
-        String M02 = rf6.M0(2131742912, null);
+        String M02 = md6.M0(2131742850, null);
         if (i5 < 24 || i5 >= 31) {
             i3 = 0;
         } else {
@@ -4226,36 +4231,36 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         contentIntent.setVibrate(new long[i3]);
         contentIntent.setCategory("call");
         contentIntent.setFullScreenIntent(PendingIntent.getActivity(this, i3, intent, 33554432), true);
-        if (tLObject instanceof s8d) {
-            s8d s8dVar = (s8d) tLObject;
-            if (!TextUtils.isEmpty(s8dVar.phone)) {
-                contentIntent.addPerson("tel:" + s8dVar.phone);
+        if (tLObject instanceof w8d) {
+            w8d w8dVar = (w8d) tLObject;
+            if (!TextUtils.isEmpty(w8dVar.phone)) {
+                contentIntent.addPerson("tel:" + w8dVar.phone);
             }
         }
         if (i5 >= 31) {
             Bitmap roundAvatarBitmap = getRoundAvatarBitmap(this, this.currentAccount, tLObject);
-            String p = uv2.p(tLObject);
+            String p = wu2.p(tLObject);
             if (TextUtils.isEmpty(p)) {
                 p = "___";
             }
-            contentIntent.setStyle(Notification.CallStyle.forIncomingCall(m85.a().setName(p).setIcon(Icon.createWithAdaptiveBitmap(roundAvatarBitmap)).build(), broadcast, broadcast2));
+            contentIntent.setStyle(Notification.CallStyle.forIncomingCall(q65.a().setName(p).setIcon(Icon.createWithAdaptiveBitmap(roundAvatarBitmap)).build(), broadcast, broadcast2));
             notification = contentIntent.build();
         } else {
             contentIntent.addAction(R.drawable.ic_call_end_white_24dp, str2, broadcast);
             contentIntent.addAction(R.drawable.call, M02, broadcast2);
             contentIntent.setContentText(str);
-            RemoteViews remoteViews = new RemoteViews(getPackageName(), rf6.a0 ? R.layout.call_notification_rtl : R.layout.call_notification);
+            RemoteViews remoteViews = new RemoteViews(getPackageName(), md6.a0 ? R.layout.call_notification_rtl : R.layout.call_notification);
             remoteViews.setTextViewText(R.id.name, str);
             remoteViews.setViewVisibility(R.id.subtitle, 8);
-            if (zhf.c() > 1) {
-                s8d f = zhf.h(this.currentAccount).f();
-                remoteViews.setTextViewText(R.id.title, z ? rf6.a0("VoipInVideoCallBrandingWithName", null, 2131742704, uv2.m(0, f.first_name, f.last_name)) : rf6.a0("VoipInCallBrandingWithName", null, 2131742707, uv2.m(0, f.first_name, f.last_name)));
+            if (yhf.c() > 1) {
+                w8d f = yhf.h(this.currentAccount).f();
+                remoteViews.setTextViewText(R.id.title, z ? md6.a0("VoipInVideoCallBrandingWithName", null, 2131742642, wu2.m(0, f.first_name, f.last_name)) : md6.a0("VoipInCallBrandingWithName", null, 2131742645, wu2.m(0, f.first_name, f.last_name)));
             } else {
-                remoteViews.setTextViewText(R.id.title, rf6.M0(z ? 2131742705 : 2131742708, null));
+                remoteViews.setTextViewText(R.id.title, md6.M0(z ? 2131742643 : 2131742646, null));
             }
             Bitmap roundAvatarBitmap2 = getRoundAvatarBitmap(this, this.currentAccount, tLObject);
-            remoteViews.setTextViewText(R.id.answer_text, rf6.M0(2131742912, null));
-            remoteViews.setTextViewText(R.id.decline_text, rf6.M0(2131742826, null));
+            remoteViews.setTextViewText(R.id.answer_text, md6.M0(2131742850, null));
+            remoteViews.setTextViewText(R.id.decline_text, md6.M0(2131742764, null));
             remoteViews.setImageViewBitmap(R.id.photo, roundAvatarBitmap2);
             remoteViews.setOnClickPendingIntent(R.id.answer_btn, broadcast2);
             remoteViews.setOnClickPendingIntent(R.id.decline_btn, broadcast);
@@ -4288,38 +4293,38 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         boolean isConference = isConference();
         int i = R.drawable.voicechat_active;
         if (isConference) {
-            contentIntent.setContentTitle(rf6.M0(2131742834, null));
+            contentIntent.setContentTitle(md6.M0(2131742772, null));
             if (isMicMute()) {
                 i = R.drawable.voicechat_muted;
             }
             contentIntent.setSmallIcon(i);
         } else if (this.groupCall != null) {
-            contentIntent.setContentTitle(rf6.M0(gd2.W(this.chat) ? 2131742703 : 2131742627, null));
+            contentIntent.setContentTitle(md6.M0(lc2.W(this.chat) ? 2131742641 : 2131742565, null));
             if (isMicMute()) {
                 i = R.drawable.voicechat_muted;
             }
             contentIntent.setSmallIcon(i);
         } else {
-            contentIntent.setContentTitle(rf6.M0(2131742673, null));
+            contentIntent.setContentTitle(md6.M0(2131742611, null));
             contentIntent.setSmallIcon(R.drawable.call);
             contentIntent.setOngoing(true);
         }
         Intent intent = new Intent(this, (Class<?>) VoIPActionsReceiver.class);
         intent.setAction(getPackageName() + ".END_CALL");
         if (isConference()) {
-            contentIntent.addAction(R.drawable.ic_call_end_white_24dp, rf6.M0(2131742831, null), PendingIntent.getBroadcast(this, 0, intent, 167772160));
+            contentIntent.addAction(R.drawable.ic_call_end_white_24dp, md6.M0(2131742769, null), PendingIntent.getBroadcast(this, 0, intent, 167772160));
         } else if (this.groupCall != null) {
-            contentIntent.addAction(R.drawable.ic_call_end_white_24dp, rf6.M0(gd2.W(this.chat) ? 2131742879 : 2131742769, null), PendingIntent.getBroadcast(this, 0, intent, 167772160));
+            contentIntent.addAction(R.drawable.ic_call_end_white_24dp, md6.M0(lc2.W(this.chat) ? 2131742817 : 2131742707, null), PendingIntent.getBroadcast(this, 0, intent, 167772160));
         } else {
-            contentIntent.addAction(R.drawable.ic_call_end_white_24dp, rf6.M0(2131742820, null), PendingIntent.getBroadcast(this, 0, intent, 167772160));
+            contentIntent.addAction(R.drawable.ic_call_end_white_24dp, md6.M0(2131742758, null), PendingIntent.getBroadcast(this, 0, intent, 167772160));
         }
         contentIntent.setPriority(2);
         contentIntent.setShowWhen(false);
         if (Build.VERSION.SDK_INT >= 26) {
             contentIntent.setColor(-14143951);
             contentIntent.setColorized(true);
-            vu7.c();
-            contentIntent.setChannelId(vu7.n0);
+            is7.c();
+            contentIntent.setChannelId(is7.n0);
         } else {
             contentIntent.setColor(-13851168);
         }
@@ -4331,7 +4336,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 try {
                     stopForeground(true);
                 } catch (Exception e) {
-                    qe4.g(e, true);
+                    xc4.g(e, true);
                 }
             }
             this.foregroundStarted = true;
@@ -4359,11 +4364,11 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     private void startConferenceGroupCall(boolean z, int i, String str, boolean z2) {
         if (sharedInstance == this) {
             if (this.groupCallPeer == null) {
-                this.groupCallPeer = gg7.q1(zhf.h(this.currentAccount).f());
+                this.groupCallPeer = rd7.q1(yhf.h(this.currentAccount).f());
             }
             if (z) {
                 l5 a = l5.a(this.currentAccount);
-                this.conference = new ConferenceCall(this.currentAccount, zhf.h(a.a).e()) { // from class: org.telegram.messenger.voip.VoIPService.7
+                this.conference = new ConferenceCall(this.currentAccount, yhf.h(a.a).e()) { // from class: org.telegram.messenger.voip.VoIPService.7
                     @Override // org.telegram.messenger.voip.ConferenceCall
                     public void gotCallId(long j) {
                         for (int i2 = 0; i2 < 2; i2++) {
@@ -4374,30 +4379,30 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                     }
                 };
                 this.chat = null;
-                ed2 ed2Var = new ed2();
-                this.groupCall = ed2Var;
-                ed2Var.b = new dzb();
-                ed2 ed2Var2 = this.groupCall;
-                tyb tybVar = ed2Var2.b;
-                tybVar.participants_count = 0;
-                tybVar.version = 1;
-                tybVar.can_start_video = true;
-                tybVar.can_change_join_muted = true;
-                tybVar.rtmp_stream = this.isRtmpStream;
-                ed2Var2.c = 0L;
-                ed2Var2.C = l5.a(this.currentAccount);
+                jc2 jc2Var = new jc2();
+                this.groupCall = jc2Var;
+                jc2Var.b = new vwb();
+                jc2 jc2Var2 = this.groupCall;
+                lwb lwbVar = jc2Var2.b;
+                lwbVar.participants_count = 0;
+                lwbVar.version = 1;
+                lwbVar.can_start_video = true;
+                lwbVar.can_change_join_muted = true;
+                lwbVar.rtmp_stream = this.isRtmpStream;
+                jc2Var2.c = 0L;
+                jc2Var2.C = l5.a(this.currentAccount);
                 this.groupCall.y(this.groupCallPeer);
                 this.groupCall.f();
                 dispatchStateChanged(6);
-                lje ljeVar = new lje();
-                ljeVar.random_id = Utilities.b.nextInt();
+                tje tjeVar = new tje();
+                tjeVar.random_id = Utilities.b.nextInt();
                 this.groupCallBottomSheetLatch = new CountDownLatch(1);
-                ConnectionsManager.getInstance(this.currentAccount).sendRequest(ljeVar, new juf(this, a, (byte) 2), 65536);
+                ConnectionsManager.getInstance(this.currentAccount).sendRequest(tjeVar, new huf(this, a, (byte) 2), 65536);
                 return;
             }
             if (this.conference == null) {
                 int i2 = this.currentAccount;
-                ConferenceCall conferenceCall = new ConferenceCall(i2, zhf.h(i2).e()) { // from class: org.telegram.messenger.voip.VoIPService.8
+                ConferenceCall conferenceCall = new ConferenceCall(i2, yhf.h(i2).e()) { // from class: org.telegram.messenger.voip.VoIPService.8
                     @Override // org.telegram.messenger.voip.ConferenceCall
                     public void gotCallId(long j) {
                         for (int i3 = 0; i3 < 2; i3++) {
@@ -4411,36 +4416,36 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 conferenceCall.inputGroupCall = this.joinConference;
             }
             if (this.groupCall == null) {
-                ed2 ed2Var3 = new ed2();
-                this.groupCall = ed2Var3;
-                ed2Var3.a = true;
-                ed2Var3.b = new dzb();
-                tyb tybVar2 = this.groupCall.b;
-                tybVar2.participants_count = 0;
-                tybVar2.version = 1;
-                tybVar2.can_start_video = true;
-                tybVar2.can_change_join_muted = true;
-                tybVar2.rtmp_stream = this.isRtmpStream;
-                if (this.joinConference instanceof f2c) {
-                    tybVar2.invite_link = "https://t.me/call/" + this.joinConference.slug;
+                jc2 jc2Var3 = new jc2();
+                this.groupCall = jc2Var3;
+                jc2Var3.a = true;
+                jc2Var3.b = new vwb();
+                lwb lwbVar2 = this.groupCall.b;
+                lwbVar2.participants_count = 0;
+                lwbVar2.version = 1;
+                lwbVar2.can_start_video = true;
+                lwbVar2.can_change_join_muted = true;
+                lwbVar2.rtmp_stream = this.isRtmpStream;
+                if (this.joinConference instanceof m0c) {
+                    lwbVar2.invite_link = "https://t.me/call/" + this.joinConference.slug;
                 }
-                ed2 ed2Var4 = this.groupCall;
-                ed2Var4.c = 0L;
-                ed2Var4.C = l5.a(this.currentAccount);
+                jc2 jc2Var4 = this.groupCall;
+                jc2Var4.c = 0L;
+                jc2Var4.C = l5.a(this.currentAccount);
                 this.groupCall.y(this.groupCallPeer);
                 this.groupCall.f();
-                tyb tybVar3 = this.joinConferenceCall;
-                if (tybVar3 != null) {
-                    this.conference.groupCall = tybVar3;
+                lwb lwbVar3 = this.joinConferenceCall;
+                if (lwbVar3 != null) {
+                    this.conference.groupCall = lwbVar3;
                     this.groupCall.w(l5.a(this.currentAccount), this.joinConferenceCall);
                     this.joinConferenceCall = null;
                 }
             }
             if (this.conference.groupCall == null) {
-                wje wjeVar = new wje();
-                wjeVar.call = this.joinConference;
-                wjeVar.limit = 10;
-                ConnectionsManager.getInstance(this.currentAccount).sendRequest(wjeVar, new ue7((Object) this, i, (Object) str, (byte) 13));
+                eke ekeVar = new eke();
+                ekeVar.call = this.joinConference;
+                ekeVar.limit = 10;
+                ConnectionsManager.getInstance(this.currentAccount).sendRequest(ekeVar, new gc7((Object) this, i, (Object) str, (byte) 13));
                 return;
             }
             if (str != null) {
@@ -4449,21 +4454,21 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                         return;
                     }
                     dispatchStateChanged(1);
-                    if (n21.a) {
-                        qe4.b("initital source = " + i);
+                    if (i21.a) {
+                        xc4.b("initital source = " + i);
                     }
-                    vs1 vs1Var = new vs1((Object) this, (Object) str, i, z, (byte) 11);
+                    ms1 ms1Var = new ms1((Object) this, (Object) str, i, z, (byte) 11);
                     if (z2) {
                         this.conference.reset();
                     }
-                    this.conference.requestLastBlock(new psf(this, vs1Var, (byte) 4));
+                    this.conference.requestLastBlock(new nsf(this, ms1Var, (byte) 4));
                     return;
                 }
                 return;
             }
             configureDeviceForCall();
             showNotification();
-            pm.h3(new doa((byte) 18));
+            pm.h3(new hja((byte) 18));
             if (this.convertingVoip != null && this.isPrivateScreencast) {
                 long[] jArr = this.captureDevice;
                 jArr[1] = jArr[0];
@@ -4479,54 +4484,54 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                     this.groupCall.a(j);
                 }
             }
-            mtf mtfVar = mtf.p1;
-            if (mtfVar != null) {
-                mtfVar.d();
+            ktf ktfVar = ktf.p1;
+            if (ktfVar != null) {
+                ktfVar.d();
             }
-            rd5.O0(LaunchActivity.N1, l5.a(zhf.w0), null, null, false, null);
+            vb5.O0(LaunchActivity.N1, l5.a(yhf.w0), null, null, false, null);
         }
     }
 
     private void startConnectingSound() {
-        Utilities.e.b(new huf(this, (byte) 29));
+        Utilities.e.b(new fuf(this, (byte) 29));
     }
 
     private void startGroupCall(int i, String str, boolean z) {
         if (sharedInstance == this) {
             byte b = 2;
             if (this.createGroupCall) {
-                ed2 ed2Var = new ed2();
-                this.groupCall = ed2Var;
-                ed2Var.b = new dzb();
-                ed2 ed2Var2 = this.groupCall;
-                tyb tybVar = ed2Var2.b;
-                tybVar.participants_count = 0;
-                tybVar.version = 1;
-                tybVar.can_start_video = true;
-                tybVar.can_change_join_muted = true;
-                tybVar.rtmp_stream = this.isRtmpStream;
-                ed2Var2.c = this.chat.id;
-                ed2Var2.C = l5.a(this.currentAccount);
+                jc2 jc2Var = new jc2();
+                this.groupCall = jc2Var;
+                jc2Var.b = new vwb();
+                jc2 jc2Var2 = this.groupCall;
+                lwb lwbVar = jc2Var2.b;
+                lwbVar.participants_count = 0;
+                lwbVar.version = 1;
+                lwbVar.can_start_video = true;
+                lwbVar.can_change_join_muted = true;
+                lwbVar.rtmp_stream = this.isRtmpStream;
+                jc2Var2.c = this.chat.id;
+                jc2Var2.C = l5.a(this.currentAccount);
                 this.groupCall.y(this.groupCallPeer);
                 this.groupCall.f();
                 dispatchStateChanged(6);
-                mje mjeVar = new mje();
-                mjeVar.peer = gg7.o1(this.chat);
-                mjeVar.random_id = Utilities.b.nextInt();
+                uje ujeVar = new uje();
+                ujeVar.peer = rd7.o1(this.chat);
+                ujeVar.random_id = Utilities.b.nextInt();
                 int i2 = this.scheduleDate;
                 if (i2 != 0) {
-                    mjeVar.schedule_date = i2;
-                    mjeVar.flags |= 2;
+                    ujeVar.schedule_date = i2;
+                    ujeVar.flags |= 2;
                 }
-                mjeVar.rtmp_stream = this.isRtmpStream;
+                ujeVar.rtmp_stream = this.isRtmpStream;
                 this.groupCallBottomSheetLatch = new CountDownLatch(1);
-                ConnectionsManager.getInstance(this.currentAccount).sendRequest(mjeVar, new quf(this, (byte) 5), 65536);
+                ConnectionsManager.getInstance(this.currentAccount).sendRequest(ujeVar, new ouf(this, (byte) 5), 65536);
                 this.createGroupCall = false;
                 return;
             }
             if (str == null) {
                 if (this.groupCall == null && this.chat != null) {
-                    ed2 i1 = gg7.w1(this.currentAccount).i1(this.chat.id, false, null);
+                    jc2 i1 = rd7.w1(this.currentAccount).i1(this.chat.id, false, null);
                     this.groupCall = i1;
                     if (i1 != null) {
                         i1.y(this.groupCallPeer);
@@ -4534,7 +4539,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 }
                 configureDeviceForCall();
                 showNotification();
-                pm.h3(new doa((byte) 20));
+                pm.h3(new hja((byte) 20));
                 createFirstGroupInstance();
                 return;
             }
@@ -4542,46 +4547,45 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 return;
             }
             dispatchStateChanged(1);
-            if (n21.a) {
-                qe4.b("initital source = " + i);
+            if (i21.a) {
+                xc4.b("initital source = " + i);
             }
-            fke fkeVar = new fke();
-            fkeVar.muted = this.micMute;
-            fkeVar.video_stopped = this.videoState[0] != 2;
-            ed2 ed2Var3 = this.groupCall;
-            fkeVar.call = ed2Var3.h(ed2Var3.a);
-            nub nubVar = new nub();
-            fkeVar.params = nubVar;
-            nubVar.data = str;
+            nke nkeVar = new nke();
+            nkeVar.muted = this.micMute;
+            nkeVar.video_stopped = this.videoState[0] != 2;
+            jc2 jc2Var3 = this.groupCall;
+            nkeVar.call = jc2Var3.h(jc2Var3.a);
+            vpb vpbVar = new vpb();
+            nkeVar.params = vpbVar;
+            vpbVar.data = str;
             if (!TextUtils.isEmpty(this.joinHash)) {
-                fkeVar.invite_hash = this.joinHash;
-                fkeVar.flags |= 2;
+                nkeVar.invite_hash = this.joinHash;
             }
-            h4c h4cVar = this.groupCallPeer;
-            if (h4cVar != null) {
-                fkeVar.join_as = h4cVar;
+            r2c r2cVar = this.groupCallPeer;
+            if (r2cVar != null) {
+                nkeVar.join_as = r2cVar;
             } else {
-                r4c r4cVar = new r4c();
-                fkeVar.join_as = r4cVar;
-                r4cVar.user_id = zhf.h(l5.a(this.currentAccount).a).e();
+                b3c b3cVar = new b3c();
+                nkeVar.join_as = b3cVar;
+                b3cVar.user_id = yhf.h(l5.a(this.currentAccount).a).e();
             }
-            ConnectionsManager.getInstance(this.currentAccount).sendRequest(fkeVar, new ob5(this, i, z, b));
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(nkeVar, new s95(this, i, z, b));
         }
     }
 
     private void startGroupCheckShortpoll() {
-        ed2 ed2Var;
-        tyb tybVar;
-        if (this.shortPollRunnable != null || sharedInstance == null || (ed2Var = this.groupCall) == null) {
+        jc2 jc2Var;
+        lwb lwbVar;
+        if (this.shortPollRunnable != null || sharedInstance == null || (jc2Var = this.groupCall) == null) {
             return;
         }
         int[] iArr = this.mySource;
-        if (iArr[0] == 0 && iArr[1] == 0 && ((tybVar = ed2Var.b) == null || !tybVar.rtmp_stream)) {
+        if (iArr[0] == 0 && iArr[1] == 0 && ((lwbVar = jc2Var.b) == null || !lwbVar.rtmp_stream)) {
             return;
         }
-        huf hufVar = new huf(this, (byte) 27);
-        this.shortPollRunnable = hufVar;
-        pm.i3(hufVar, 4000L);
+        fuf fufVar = new fuf(this, (byte) 27);
+        this.shortPollRunnable = fufVar;
+        pm.i3(fufVar, 4000L);
     }
 
     private void startOutgoingCall() {
@@ -4593,22 +4597,22 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         showNotification();
         startConnectingSound();
         dispatchStateChanged(14);
-        pm.h3(new doa((byte) 19));
+        pm.h3(new hja((byte) 19));
         Utilities.b.nextBytes(new byte[256]);
-        u9e u9eVar = new u9e();
-        u9eVar.random_length = 256;
-        wi7 c0 = wi7.c0(this.currentAccount);
+        z9e z9eVar = new z9e();
+        z9eVar.random_length = 256;
+        hg7 c0 = hg7.c0(this.currentAccount);
         c0.K();
-        u9eVar.version = c0.x;
-        this.callReqId = ConnectionsManager.getInstance(this.currentAccount).sendRequest(u9eVar, new xuf(this, c0, (byte) 0), 65536);
+        z9eVar.version = c0.x;
+        this.callReqId = ConnectionsManager.getInstance(this.currentAccount).sendRequest(z9eVar, new vuf(this, c0, (byte) 0), 65536);
     }
 
     private void startRatingActivity() {
         try {
             PendingIntent.getActivity(this, 0, new Intent(this, (Class<?>) VoIPFeedbackActivity.class).putExtra("call_id", this.privateCall.id).putExtra("call_access_hash", this.privateCall.access_hash).putExtra("call_video", this.privateCall.video).putExtra("account", this.currentAccount).addFlags(805306368), 33554432).send();
         } catch (Exception e) {
-            if (n21.a) {
-                qe4.e("Error starting incall activity", e);
+            if (i21.a) {
+                xc4.e("Error starting incall activity", e);
             }
         }
     }
@@ -4620,29 +4624,29 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             if (USE_CONNECTION_SERVICE && (callConnection = this.systemCallConnection) != null) {
                 callConnection.setRinging();
             }
-            if (n21.a) {
-                qp8.r(this.privateCall.id, new StringBuilder("starting ringing for call "));
+            if (i21.a) {
+                qm8.r(this.privateCall.id, new StringBuilder("starting ringing for call "));
             }
             dispatchStateChanged(15);
             boolean z = this.notificationsDisabled;
-            s8d s8dVar = this.user;
+            w8d w8dVar = this.user;
             if (!z) {
-                showIncomingNotification(uv2.m(0, s8dVar.first_name, s8dVar.last_name), this.user, this.privateCall.video, 0);
-                if (n21.a) {
-                    qe4.b("Showing incoming call notification");
+                showIncomingNotification(wu2.m(0, w8dVar.first_name, w8dVar.last_name), this.user, this.privateCall.video, 0);
+                if (i21.a) {
+                    xc4.b("Showing incoming call notification");
                     return;
                 }
                 return;
             }
-            startRingtoneAndVibration(s8dVar.id);
-            if (n21.a) {
-                qe4.b("Starting incall activity for incoming call");
+            startRingtoneAndVibration(w8dVar.id);
+            if (i21.a) {
+                xc4.b("Starting incall activity for incoming call");
             }
             try {
                 PendingIntent.getActivity(this, 12345, new Intent(this, (Class<?>) LaunchActivity.class).setAction("voip"), 33554432).send();
             } catch (Exception e) {
-                if (n21.a) {
-                    qe4.e("Error starting incall activity", e);
+                if (i21.a) {
+                    xc4.e("Error starting incall activity", e);
                 }
             }
         }
@@ -4661,7 +4665,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         String string;
         Uri parse;
         boolean z;
-        SharedPreferences sharedPreferences = gg7.w1(this.currentAccount).c4;
+        SharedPreferences sharedPreferences = rd7.w1(this.currentAccount).c4;
         AudioManager audioManager = (AudioManager) getSystemService(MediaStreamTrack.AUDIO_TRACK_KIND);
         if (audioManager.getRingerMode() == 0 || this.ringtonePlayer != null) {
             return;
@@ -4672,7 +4676,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             }
             MediaPlayer mediaPlayer = new MediaPlayer();
             this.ringtonePlayer = mediaPlayer;
-            mediaPlayer.setOnPreparedListener(new MediaPlayer.OnPreparedListener() { // from class: uuf
+            mediaPlayer.setOnPreparedListener(new MediaPlayer.OnPreparedListener() { // from class: suf
                 @Override // android.media.MediaPlayer.OnPreparedListener
                 public final void onPrepared(MediaPlayer mediaPlayer2) {
                     VoIPService.this.lambda$startRingtoneAndVibration$93(mediaPlayer2);
@@ -4691,7 +4695,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                     string = sharedPreferences.getString("CallsRingtonePath", null);
                 }
             } catch (Exception e) {
-                qe4.g(e, true);
+                xc4.g(e, true);
                 MediaPlayer mediaPlayer2 = this.ringtonePlayer;
                 if (mediaPlayer2 != null) {
                     mediaPlayer2.release();
@@ -4705,7 +4709,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 if (uri == null || !string.equalsIgnoreCase(uri.getPath())) {
                     parse = Uri.parse(string);
                     z = false;
-                    qe4.b("start ringtone with " + z + " " + parse);
+                    xc4.b("start ringtone with " + z + " " + parse);
                     this.ringtonePlayer.setDataSource(this, parse);
                     this.ringtonePlayer.prepareAsync();
                     if (sharedPreferences.getBoolean("custom_" + j, false)) {
@@ -4722,7 +4726,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 parse = RingtoneManager.getDefaultUri(1);
             }
             z = true;
-            qe4.b("start ringtone with " + z + " " + parse);
+            xc4.b("start ringtone with " + z + " " + parse);
             this.ringtonePlayer.setDataSource(this, parse);
             this.ringtonePlayer.prepareAsync();
             if (sharedPreferences.getBoolean("custom_" + j, false)) {
@@ -4739,17 +4743,17 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     private void startRtmpStreamPlayer() {
-        qv9 rtmpStreamPlayer = getRtmpStreamPlayer();
+        ir9 rtmpStreamPlayer = getRtmpStreamPlayer();
         if (rtmpStreamPlayer != null) {
             Handler handler = rtmpStreamPlayer.b;
             if (!this.rtmpStreamPlayerStarted) {
                 this.rtmpStreamPlayerStarted = true;
-                handler.post(new mu9(rtmpStreamPlayer, (byte) 3));
+                handler.post(new dq9(rtmpStreamPlayer, (byte) 3));
             } else if (this.rtmpStreamRejoining) {
                 this.rtmpStreamRejoining = false;
-                e11 e11Var = rtmpStreamPlayer.e;
-                Objects.requireNonNull(e11Var);
-                handler.post(new n01(e11Var, (byte) 7));
+                z01 z01Var = rtmpStreamPlayer.e;
+                Objects.requireNonNull(z01Var);
+                handler.post(new i01(z01Var, (byte) 7));
             }
         }
     }
@@ -4759,19 +4763,19 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             return;
         }
         this.mySource[1] = 0;
-        gke gkeVar = new gke();
-        ed2 ed2Var = this.groupCall;
-        gkeVar.call = ed2Var.h(ed2Var.a);
-        nub nubVar = new nub();
-        gkeVar.params = nubVar;
-        nubVar.data = str;
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(gkeVar, new f22(this, i, (byte) 9));
+        oke okeVar = new oke();
+        jc2 jc2Var = this.groupCall;
+        okeVar.call = jc2Var.h(jc2Var.a);
+        vpb vpbVar = new vpb();
+        okeVar.params = vpbVar;
+        vpbVar.data = str;
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(okeVar, new s12(this, i, (byte) 9));
     }
 
     private void stopBroadcastListenerSession() {
-        n11 n11Var = this.broadcastListenerSession;
-        if (n11Var != null) {
-            n11Var.k();
+        i11 i11Var = this.broadcastListenerSession;
+        if (i11Var != null) {
+            i11Var.k();
             this.broadcastListenerSession = null;
         }
         this.broadcastListenerRejoining = false;
@@ -4780,8 +4784,8 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     /* JADX INFO: Access modifiers changed from: private */
     public void updateBluetoothHeadsetState(boolean z) {
         if (z != this.isBtHeadsetConnected) {
-            if (n21.a) {
-                qe4.b("updateBluetoothHeadsetState: " + z);
+            if (i21.a) {
+                xc4.b("updateBluetoothHeadsetState: " + z);
             }
             this.isBtHeadsetConnected = z;
             AudioManager audioManager = (AudioManager) getSystemService(MediaStreamTrack.AUDIO_TRACK_KIND);
@@ -4792,20 +4796,20 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 this.bluetoothScoConnecting = false;
                 voipAudioManager.setBluetoothOn(false);
             } else if (this.bluetoothScoActive) {
-                if (n21.a) {
-                    qe4.b("SCO already active, setting audio routing");
+                if (i21.a) {
+                    xc4.b("SCO already active, setting audio routing");
                 }
                 if (!hasRtmpStream()) {
                     audioManager.setSpeakerphoneOn(false);
                     voipAudioManager.setBluetoothOn(true);
                 }
             } else {
-                if (n21.a) {
-                    qe4.b("startBluetoothSco");
+                if (i21.a) {
+                    xc4.b("startBluetoothSco");
                 }
                 if (!hasRtmpStream()) {
                     this.needSwitchToBluetoothAfterScoActivates = true;
-                    pm.i3(new tof(voipAudioManager, (byte) 12), 500L);
+                    pm.i3(new fpf(voipAudioManager, (byte) 11), 500L);
                 }
             }
             ArrayList<StateListener> arrayList = this.stateListeners;
@@ -4827,12 +4831,12 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         for (String str : this.remoteSinks.keySet()) {
             if (!"unified".equals(str)) {
                 Integer num = this.broadcastVideoCeilings.get(str);
-                arrayList.add(new b11(str, num != null ? num.intValue() : 1));
+                arrayList.add(new w01(str, num != null ? num.intValue() : 1));
             }
         }
-        n11 n11Var = this.broadcastListenerSession;
-        n11Var.getClass();
-        n11Var.b.post(new e20(n11Var, new ArrayList(arrayList), (byte) 28));
+        i11 i11Var = this.broadcastListenerSession;
+        i11Var.getClass();
+        i11Var.b.post(new d20(i11Var, new ArrayList(arrayList), (byte) 28));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -4843,16 +4847,16 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             byte b2 = 1;
             dispatchStateChanged((i2 == 1 || this.switchingStream) ? 3 : 5);
             if (this.switchingStream && (i2 == 0 || (i2 == 1 && z))) {
-                kuf kufVar = new kuf(this, i, b);
-                this.switchingStreamTimeoutRunnable = kufVar;
-                pm.i3(kufVar, 3000L);
+                iuf iufVar = new iuf(this, i, b);
+                this.switchingStreamTimeoutRunnable = iufVar;
+                pm.i3(iufVar, 3000L);
             }
             if (i2 == 0) {
                 startGroupCheckShortpoll();
                 if (!this.playedConnectedSound || this.spPlayId != 0 || this.switchingStream || this.switchingAccount) {
                     return;
                 }
-                Utilities.e.b(new cvf(this, b2));
+                Utilities.e.b(new avf(this, b2));
                 return;
             }
             cancelGroupCheckShortPoll();
@@ -4866,7 +4870,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 this.switchingStreamTimeoutRunnable = null;
             }
             if (this.playedConnectedSound) {
-                Utilities.e.b(new cvf(this, (byte) 2));
+                Utilities.e.b(new avf(this, (byte) 2));
                 Runnable runnable2 = this.connectingSoundRunnable;
                 if (runnable2 != null) {
                     pm.r(runnable2);
@@ -4893,13 +4897,13 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 
     /* JADX INFO: Access modifiers changed from: private */
     public void updateNetworkType() {
-        qv9 qv9Var = this.rtmpStreamPlayer;
-        if (qv9Var != null) {
-            qv9Var.k(org.telegram.messenger.a.o());
+        ir9 ir9Var = this.rtmpStreamPlayer;
+        if (ir9Var != null) {
+            ir9Var.k(org.telegram.messenger.a.o());
         }
-        n11 n11Var = this.broadcastListenerSession;
-        if (n11Var != null) {
-            n11Var.b.post(new yhf(n11Var, org.telegram.messenger.a.o(), (byte) 6));
+        i11 i11Var = this.broadcastListenerSession;
+        if (i11Var != null) {
+            i11Var.b.post(new xhf(i11Var, org.telegram.messenger.a.o(), (byte) 6));
         }
         NativeInstance nativeInstance = this.tgVoip[0];
         if (nativeInstance == null) {
@@ -4913,9 +4917,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     private void updateServerConfig() {
-        SharedPreferences sharedPreferences = gg7.w1(this.currentAccount).d4;
+        SharedPreferences sharedPreferences = rd7.w1(this.currentAccount).d4;
         Instance.setGlobalServerConfig(sharedPreferences.getString("voip_server_config", "{}"));
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(new e9e((byte) 6), new oka(sharedPreferences, (byte) 23));
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(new j9e((byte) 6), new xfa(sharedPreferences, (byte) 23));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -4933,18 +4937,18 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 long j5 = trafficStats.bytesReceivedMobile - (trafficStats2 != null ? trafficStats2.bytesReceivedMobile : 0L);
                 this.prevTrafficStats = trafficStats;
                 if (j2 > 0) {
-                    v4b.c(this.currentAccount).h(1, 0, j2);
+                    vza.c(this.currentAccount).h(1, 0, j2);
                 }
                 if (j3 > 0) {
-                    v4b.c(this.currentAccount).f(1, 0, j3);
+                    vza.c(this.currentAccount).f(1, 0, j3);
                 }
                 if (j4 > 0) {
-                    v4b c = v4b.c(this.currentAccount);
+                    vza c = vza.c(this.currentAccount);
                     NetworkInfo networkInfo = this.lastNetInfo;
                     c.h((networkInfo == null || !networkInfo.isRoaming()) ? 0 : 2, 0, j4);
                 }
                 if (j5 > 0) {
-                    v4b c2 = v4b.c(this.currentAccount);
+                    vza c2 = vza.c(this.currentAccount);
                     NetworkInfo networkInfo2 = this.lastNetInfo;
                     c2.f((networkInfo2 == null || !networkInfo2.isRoaming()) ? 0 : 2, 0, j5);
                 }
@@ -4955,19 +4959,19 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     @Override // org.telegram.messenger.voip.VoIPServiceState
     public void acceptIncomingCall() {
         updateCurrentForegroundType();
-        gg7.w1(this.currentAccount).f4 = false;
+        rd7.w1(this.currentAccount).f4 = false;
         stopRinging();
         showNotification();
         configureDeviceForCall();
         startConnectingSound();
         dispatchStateChanged(12);
-        pm.h3(new doa((byte) 23));
-        wi7 c0 = wi7.c0(this.currentAccount);
-        u9e u9eVar = new u9e();
-        u9eVar.random_length = 256;
+        pm.h3(new hja((byte) 23));
+        hg7 c0 = hg7.c0(this.currentAccount);
+        z9e z9eVar = new z9e();
+        z9eVar.random_length = 256;
         c0.K();
-        u9eVar.version = c0.x;
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(u9eVar, new xuf(this, c0, (byte) 1));
+        z9eVar.version = c0.x;
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(z9eVar, new vuf(this, c0, (byte) 1));
     }
 
     public void addExtraLocalSink(VideoSink videoSink) {
@@ -4977,14 +4981,14 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         }
     }
 
-    public boolean addExtraRemoteSink(xyb xybVar, boolean z, VideoSink videoSink) {
-        String str = z ? xybVar.presentationEndpoint : xybVar.videoEndpoint;
+    public boolean addExtraRemoteSink(pwb pwbVar, boolean z, VideoSink videoSink) {
+        String str = z ? pwbVar.presentationEndpoint : pwbVar.videoEndpoint;
         if (str == null || (this.tgVoip[0] == null && !isRtmpStreamCall())) {
             return false;
         }
         ProxyVideoSink proxyVideoSink = this.remoteSinks.get(str);
         if (proxyVideoSink == null) {
-            proxyVideoSink = addRemoteSink(xybVar, z, null, null);
+            proxyVideoSink = addRemoteSink(pwbVar, z, null, null);
         }
         if (proxyVideoSink == null) {
             return false;
@@ -4993,11 +4997,11 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         return true;
     }
 
-    public ProxyVideoSink addRemoteSink(xyb xybVar, boolean z, VideoSink videoSink, VideoSink videoSink2) {
+    public ProxyVideoSink addRemoteSink(pwb pwbVar, boolean z, VideoSink videoSink, VideoSink videoSink2) {
         if (this.tgVoip[0] == null && !isRtmpStreamCall()) {
             return null;
         }
-        String str = z ? xybVar.presentationEndpoint : xybVar.videoEndpoint;
+        String str = z ? pwbVar.presentationEndpoint : pwbVar.videoEndpoint;
         if (str == null) {
             return null;
         }
@@ -5025,7 +5029,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             proxyVideoSink2.setBackground(videoSink2);
         }
         this.remoteSinks.put(str, proxyVideoSink2);
-        proxyVideoSink2.nativeInstance = addIncomingVideoOutput(str, z ? xybVar.presentation : xybVar.video, proxyVideoSink2, nth.n(xybVar.peer));
+        proxyVideoSink2.nativeInstance = addIncomingVideoOutput(str, z ? pwbVar.presentation : pwbVar.video, proxyVideoSink2, pth.n(pwbVar.peer));
         return proxyVideoSink2;
     }
 
@@ -5037,42 +5041,42 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         }
     }
 
-    public void checkVideoFrame(xyb xybVar, boolean z) {
-        String str = z ? xybVar.presentationEndpoint : xybVar.videoEndpoint;
+    public void checkVideoFrame(pwb pwbVar, boolean z) {
+        String str = z ? pwbVar.presentationEndpoint : pwbVar.videoEndpoint;
         if (str != null) {
             if (z) {
-                if (xybVar.hasPresentationFrame != 0) {
+                if (pwbVar.hasPresentationFrame != 0) {
                     return;
                 }
-            } else if (xybVar.hasCameraFrame != 0) {
+            } else if (pwbVar.hasCameraFrame != 0) {
                 return;
             }
             if (this.proxyVideoSinkLruCache.get(str) != null || (this.remoteSinks.get(str) != null && this.waitingFrameParticipant.get(str) == null)) {
                 if (z) {
-                    xybVar.hasPresentationFrame = 2;
+                    pwbVar.hasPresentationFrame = 2;
                     return;
                 } else {
-                    xybVar.hasCameraFrame = 2;
+                    pwbVar.hasCameraFrame = 2;
                     return;
                 }
             }
             if (this.waitingFrameParticipant.containsKey(str)) {
-                this.waitingFrameParticipant.put(str, xybVar);
+                this.waitingFrameParticipant.put(str, pwbVar);
                 if (z) {
-                    xybVar.hasPresentationFrame = 1;
+                    pwbVar.hasPresentationFrame = 1;
                     return;
                 } else {
-                    xybVar.hasCameraFrame = 1;
+                    pwbVar.hasCameraFrame = 1;
                     return;
                 }
             }
             if (z) {
-                xybVar.hasPresentationFrame = 1;
+                pwbVar.hasPresentationFrame = 1;
             } else {
-                xybVar.hasCameraFrame = 1;
+                pwbVar.hasCameraFrame = 1;
             }
-            this.waitingFrameParticipant.put(str, xybVar);
-            addRemoteSink(xybVar, z, new 5(str, z), null);
+            this.waitingFrameParticipant.put(str, pwbVar);
+            addRemoteSink(pwbVar, z, new 5(str, z), null);
         }
     }
 
@@ -5093,8 +5097,8 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     public void convertToConferenceCall(boolean z, HashSet<Long> hashSet) {
-        s8d s8dVar = this.user;
-        this.convertingFromCallWithUserId = s8dVar != null ? s8dVar.id : 0L;
+        w8d w8dVar = this.user;
+        this.convertingFromCallWithUserId = w8dVar != null ? w8dVar.id : 0L;
         this.inviteUsersToConferenceVideo = z;
         this.inviteUsersToConference = hashSet;
         stopRinging();
@@ -5106,7 +5110,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             this.convertingVoip = nativeInstance;
             nativeInstanceArr[0] = null;
         }
-        pm.h3(new huf(this, (byte) 16));
+        pm.h3(new fuf(this, (byte) 16));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -5115,7 +5119,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     /* JADX WARN: Type inference failed for: r2v3 */
     public void createCaptureDevice(boolean z) {
         ?? r2;
-        itf itfVar;
+        gtf gtfVar;
         if (z) {
             this.gotMediaProjection = true;
             updateCurrentForegroundType();
@@ -5160,18 +5164,18 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 jArr2[z ? 1 : 0] = NativeInstance.createVideoCapturer(this.localSink[z ? 1 : 0], r2);
                 createGroupInstance(1, false, true);
                 setVideoState(true, 2);
-                ws7.f(l5.a(this.currentAccount).a).k(ws7.A2, new Object[0]);
+                jq7.f(l5.a(this.currentAccount).a).k(jq7.A2, new Object[0]);
                 return;
             }
             return;
         }
         requestVideoCall(true);
         setVideoState(true, 2);
-        mtf mtfVar = mtf.p1;
-        if (mtfVar == null || (itfVar = mtfVar.r0) == null) {
+        ktf ktfVar = ktf.p1;
+        if (ktfVar == null || (gtfVar = ktfVar.r0) == null) {
             return;
         }
-        itfVar.a(true, true);
+        gtfVar.a(true, true);
     }
 
     public void declineIncomingCall(int i, Runnable runnable) {
@@ -5191,7 +5195,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             } else {
                 dispatchStateChanged(10);
                 this.endCallAfterRequest = true;
-                pm.i3(new huf(this, (byte) 26), 5000L);
+                pm.i3(new fuf(this, (byte) 26), 5000L);
                 return;
             }
         }
@@ -5210,97 +5214,97 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             }
             return;
         }
-        rje rjeVar = new rje();
-        v4c v4cVar = new v4c();
-        rjeVar.peer = v4cVar;
-        znc zncVar = this.privateCall;
-        v4cVar.access_hash = zncVar.access_hash;
-        v4cVar.id = zncVar.id;
-        rjeVar.duration = (int) (getCallDuration() / 1000);
+        zje zjeVar = new zje();
+        f3c f3cVar = new f3c();
+        zjeVar.peer = f3cVar;
+        xmc xmcVar = this.privateCall;
+        f3cVar.access_hash = xmcVar.access_hash;
+        f3cVar.id = xmcVar.id;
+        zjeVar.duration = (int) (getCallDuration() / 1000);
         NativeInstance nativeInstance = this.tgVoip[0];
-        rjeVar.connection_id = nativeInstance != null ? nativeInstance.getPreferredRelayId() : 0L;
+        zjeVar.connection_id = nativeInstance != null ? nativeInstance.getPreferredRelayId() : 0L;
         if (i == 2) {
-            rjeVar.reason = new coc(b2);
+            zjeVar.reason = new anc(b2);
         } else if (i == 3) {
-            rjeVar.reason = new eoc();
+            zjeVar.reason = new cnc();
         } else if (i == 4) {
-            rjeVar.reason = new boc();
+            zjeVar.reason = new zmc();
         } else if (i != 5) {
-            rjeVar.reason = new coc(b);
+            zjeVar.reason = new anc(b);
         } else {
-            doc docVar = new doc();
-            rjeVar.reason = docVar;
-            docVar.slug = "";
+            bnc bncVar = new bnc();
+            bncVar.slug = "";
+            zjeVar.reason = bncVar;
         }
-        qe4.d("discardCall " + rjeVar.reason);
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(rjeVar, new quf(this, b), 65536);
+        xc4.d("discardCall " + zjeVar.reason);
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(zjeVar, new ouf(this, b), 65536);
         this.onDestroyRunnable = runnable;
         callEnded();
     }
 
-    @Override // ss7
+    @Override // fq7
     public void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ws7.J2) {
+        if (i == jq7.J2) {
             callEnded();
         }
     }
 
     public void editCallMember(TLObject tLObject, Boolean bool, Boolean bool2, Integer num, Boolean bool3, Runnable runnable) {
-        h4c h4cVar;
+        r2c r2cVar;
         if (tLObject == null || this.groupCall == null) {
             return;
         }
-        tje tjeVar = new tje();
-        ed2 ed2Var = this.groupCall;
-        tjeVar.call = ed2Var.h(ed2Var.a);
-        if (tLObject instanceof s8d) {
-            s8d s8dVar = (s8d) tLObject;
-            if (!iif.D(s8dVar) || (h4cVar = this.groupCallPeer) == null) {
-                tjeVar.participant = gg7.q1(s8dVar);
-                if (n21.a) {
+        bke bkeVar = new bke();
+        jc2 jc2Var = this.groupCall;
+        bkeVar.call = jc2Var.h(jc2Var.a);
+        if (tLObject instanceof w8d) {
+            w8d w8dVar = (w8d) tLObject;
+            if (!hif.D(w8dVar) || (r2cVar = this.groupCallPeer) == null) {
+                bkeVar.participant = rd7.q1(w8dVar);
+                if (i21.a) {
                     StringBuilder sb = new StringBuilder("edit group call part id = ");
-                    sb.append(tjeVar.participant.user_id);
+                    sb.append(bkeVar.participant.user_id);
                     sb.append(" access_hash = ");
-                    qp8.r(tjeVar.participant.user_id, sb);
+                    qm8.r(bkeVar.participant.user_id, sb);
                 }
             } else {
-                tjeVar.participant = h4cVar;
+                bkeVar.participant = r2cVar;
             }
-        } else if (tLObject instanceof iqb) {
-            tjeVar.participant = gg7.o1((iqb) tLObject);
-            if (n21.a) {
+        } else if (tLObject instanceof jlb) {
+            bkeVar.participant = rd7.o1((jlb) tLObject);
+            if (i21.a) {
                 StringBuilder sb2 = new StringBuilder("edit group call part id = ");
-                h4c h4cVar2 = tjeVar.participant;
-                long j = h4cVar2.chat_id;
+                r2c r2cVar2 = bkeVar.participant;
+                long j = r2cVar2.chat_id;
                 if (j == 0) {
-                    j = h4cVar2.channel_id;
+                    j = r2cVar2.channel_id;
                 }
                 sb2.append(j);
                 sb2.append(" access_hash = ");
-                qp8.r(tjeVar.participant.access_hash, sb2);
+                qm8.r(bkeVar.participant.access_hash, sb2);
             }
         }
         if (bool != null) {
-            tjeVar.muted = bool.booleanValue();
-            tjeVar.flags |= 1;
+            bkeVar.muted = bool.booleanValue();
+            bkeVar.flags |= 1;
         }
         if (num != null) {
-            tjeVar.volume = num.intValue();
-            tjeVar.flags |= 2;
+            bkeVar.volume = num.intValue();
+            bkeVar.flags |= 2;
         }
         if (bool3 != null) {
-            tjeVar.raise_hand = bool3.booleanValue();
-            tjeVar.flags |= 4;
+            bkeVar.raise_hand = bool3.booleanValue();
+            bkeVar.flags |= 4;
         }
         if (bool2 != null) {
-            tjeVar.video_stopped = bool2.booleanValue();
-            tjeVar.flags |= 8;
+            bkeVar.video_stopped = bool2.booleanValue();
+            bkeVar.flags |= 8;
         }
-        if (n21.a) {
-            c50.q(tjeVar.flags, new StringBuilder("edit group call flags = "));
+        if (i21.a) {
+            b50.q(bkeVar.flags, new StringBuilder("edit group call flags = "));
         }
         int i = this.currentAccount;
-        ConnectionsManager.getInstance(l5.a(i).a).sendRequest(tjeVar, new ue7((Object) this, i, (Object) runnable, (byte) 14));
+        ConnectionsManager.getInstance(l5.a(i).a).sendRequest(bkeVar, new gc7((Object) this, i, (Object) runnable, (byte) 14));
     }
 
     public void forceRating() {
@@ -5320,9 +5324,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     public long getCallID() {
-        znc zncVar = this.privateCall;
-        if (zncVar != null) {
-            return zncVar.id;
+        xmc xmcVar = this.privateCall;
+        if (xmcVar != null) {
+            return xmcVar.id;
         }
         return 0L;
     }
@@ -5333,38 +5337,38 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     public long getCallerId() {
-        s8d s8dVar = this.user;
-        if (s8dVar != null) {
-            return s8dVar.id;
+        w8d w8dVar = this.user;
+        if (w8dVar != null) {
+            return w8dVar.id;
         }
-        iqb iqbVar = this.chat;
-        if (iqbVar != null) {
-            return -iqbVar.id;
+        jlb jlbVar = this.chat;
+        if (jlbVar != null) {
+            return -jlbVar.id;
         }
         return 0L;
     }
 
-    public iqb getChat() {
+    public jlb getChat() {
         return this.chat;
     }
 
     public CallConnection getConnectionAndStartCall() {
         if (this.systemCallConnection == null) {
-            if (n21.a) {
-                qe4.b("creating call connection");
+            if (i21.a) {
+                xc4.b("creating call connection");
             }
             CallConnection callConnection = new CallConnection();
             this.systemCallConnection = callConnection;
             callConnection.setInitializing();
             if (this.isOutgoing) {
-                huf hufVar = new huf(this, (byte) 6);
-                this.delayedStartOutgoingCall = hufVar;
-                pm.i3(hufVar, 2000L);
+                fuf fufVar = new fuf(this, (byte) 6);
+                this.delayedStartOutgoingCall = fufVar;
+                pm.i3(fufVar, 2000L);
             }
             this.systemCallConnection.setAddress(Uri.fromParts("tel", "+99084" + this.user.id, null), 1);
             CallConnection callConnection2 = this.systemCallConnection;
-            s8d s8dVar = this.user;
-            callConnection2.setCallerDisplayName(uv2.m(0, s8dVar.first_name, s8dVar.last_name), 1);
+            w8d w8dVar = this.user;
+            callConnection2.setCallerDisplayName(wu2.m(0, w8dVar.first_name, w8dVar.last_name), 1);
         }
         return this.systemCallConnection;
     }
@@ -5412,10 +5416,10 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     @Override // org.telegram.messenger.voip.VoIPServiceState
-    public tyb getGroupCall() {
-        ed2 ed2Var = this.groupCall;
-        if (ed2Var != null) {
-            return ed2Var.b;
+    public lwb getGroupCall() {
+        jc2 jc2Var = this.groupCall;
+        if (jc2Var != null) {
+            return jc2Var.b;
         }
         return null;
     }
@@ -5425,23 +5429,23 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     public long getGroupCallID() {
-        tyb tybVar;
-        ed2 ed2Var = this.groupCall;
-        if (ed2Var == null || (tybVar = ed2Var.b) == null) {
+        lwb lwbVar;
+        jc2 jc2Var = this.groupCall;
+        if (jc2Var == null || (lwbVar = jc2Var.b) == null) {
             return 0L;
         }
-        return tybVar.id;
+        return lwbVar.id;
     }
 
-    public h4c getGroupCallPeer() {
+    public r2c getGroupCallPeer() {
         return this.groupCallPeer;
     }
 
     @Override // org.telegram.messenger.voip.VoIPServiceState
-    public ArrayList<xyb> getGroupParticipants() {
-        ed2 ed2Var = this.groupCall;
-        if (ed2Var != null) {
-            return ed2Var.e;
+    public ArrayList<pwb> getGroupParticipants() {
+        jc2 jc2Var = this.groupCall;
+        if (jc2Var != null) {
+            return jc2Var.e;
         }
         return null;
     }
@@ -5451,7 +5455,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     @Override // org.telegram.messenger.voip.VoIPServiceState
-    public znc getPrivateCall() {
+    public xmc getPrivateCall() {
         return this.privateCall;
     }
 
@@ -5464,21 +5468,21 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     public long getSelfId() {
-        h4c h4cVar = this.groupCallPeer;
-        return h4cVar == null ? zhf.h(this.currentAccount).n : h4cVar instanceof r4c ? h4cVar.user_id : h4cVar instanceof j4c ? -h4cVar.channel_id : -h4cVar.chat_id;
+        r2c r2cVar = this.groupCallPeer;
+        return r2cVar == null ? yhf.h(this.currentAccount).n : r2cVar instanceof b3c ? r2cVar.user_id : r2cVar instanceof t2c ? -r2cVar.channel_id : -r2cVar.chat_id;
     }
 
     public String getTitle() {
-        s8d s8dVar = this.user;
-        if (s8dVar != null) {
-            return uv2.m(0, s8dVar.first_name, s8dVar.last_name);
+        w8d w8dVar = this.user;
+        if (w8dVar != null) {
+            return wu2.m(0, w8dVar.first_name, w8dVar.last_name);
         }
-        iqb iqbVar = this.chat;
-        return iqbVar != null ? iqbVar.title : "";
+        jlb jlbVar = this.chat;
+        return jlbVar != null ? jlbVar.title : "";
     }
 
     @Override // org.telegram.messenger.voip.VoIPServiceState
-    public s8d getUser() {
+    public w8d getUser() {
         return this.user;
     }
 
@@ -5503,29 +5507,29 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     public void hangUp(int i, Runnable runnable) {
-        lqb P0;
+        nlb P0;
         int i2 = this.currentState;
         declineIncomingCall((i2 == 16 || (i2 == 13 && this.isOutgoing)) ? 3 : 1, runnable);
         if (this.groupCall == null || i == 2) {
             return;
         }
         if (i != 1) {
-            hke hkeVar = new hke();
-            ed2 ed2Var = this.groupCall;
-            hkeVar.call = ed2Var.h(ed2Var.a);
-            hkeVar.source = this.mySource[0];
-            ConnectionsManager.getInstance(this.currentAccount).sendRequest(hkeVar, new quf(this, (byte) 8));
+            pke pkeVar = new pke();
+            jc2 jc2Var = this.groupCall;
+            pkeVar.call = jc2Var.h(jc2Var.a);
+            pkeVar.source = this.mySource[0];
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(pkeVar, new ouf(this, (byte) 8));
             return;
         }
-        if (this.chat != null && (P0 = gg7.w1(this.currentAccount).P0(this.chat.id)) != null) {
+        if (this.chat != null && (P0 = rd7.w1(this.currentAccount).P0(this.chat.id)) != null) {
             P0.flags &= -2097153;
             P0.call = null;
-            ws7.f(this.currentAccount).k(ws7.x2, Long.valueOf(this.chat.id), Long.valueOf(this.groupCall.b.id), Boolean.FALSE);
+            jq7.f(this.currentAccount).k(jq7.x2, Long.valueOf(this.chat.id), Long.valueOf(this.groupCall.b.id), Boolean.FALSE);
         }
-        sje sjeVar = new sje();
-        ed2 ed2Var2 = this.groupCall;
-        sjeVar.call = ed2Var2.h(ed2Var2.a);
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(sjeVar, new quf(this, (byte) 7));
+        ake akeVar = new ake();
+        jc2 jc2Var2 = this.groupCall;
+        akeVar.call = jc2Var2.h(jc2Var2.a);
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(akeVar, new ouf(this, (byte) 7));
     }
 
     public boolean hasEarpiece() {
@@ -5549,8 +5553,8 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                         this.mHasEarpiece = bool;
                     }
                 } catch (Throwable th) {
-                    if (n21.a) {
-                        qe4.e("Error while checking earpiece! ", th);
+                    if (i21.a) {
+                        xc4.e("Error while checking earpiece! ", th);
                     }
                     bool = Boolean.TRUE;
                     this.mHasEarpiece = bool;
@@ -5586,9 +5590,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 
     @Override // org.telegram.messenger.voip.VoIPServiceState
     public boolean isCallingVideo() {
-        znc zncVar = this.privateCall;
-        if (zncVar != null) {
-            return zncVar.video;
+        xmc xmcVar = this.privateCall;
+        if (xmcVar != null) {
+            return xmcVar.video;
         }
         return false;
     }
@@ -5606,9 +5610,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         return this.isFrontFaceCamera;
     }
 
-    public boolean isFullscreen(xyb xybVar, boolean z) {
+    public boolean isFullscreen(pwb pwbVar, boolean z) {
         if (this.currentBackgroundSink[z ? 1 : 0] != null) {
-            return TextUtils.equals(this.currentBackgroundEndpointId[z ? 1 : 0], z ? xybVar.presentationEndpoint : xybVar.videoEndpoint);
+            return TextUtils.equals(this.currentBackgroundEndpointId[z ? 1 : 0], z ? pwbVar.presentationEndpoint : pwbVar.videoEndpoint);
         }
         return false;
     }
@@ -5665,17 +5669,17 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         return this.isVideoAvailable;
     }
 
-    public void migrateToChat(iqb iqbVar) {
-        this.chat = iqbVar;
+    public void migrateToChat(jlb jlbVar) {
+        this.chat = jlbVar;
     }
 
     public boolean mutedByAdmin() {
-        ed2 ed2Var = this.groupCall;
-        if (ed2Var == null) {
+        jc2 jc2Var = this.groupCall;
+        if (jc2Var == null) {
             return false;
         }
-        xyb xybVar = (xyb) ed2Var.d.f(getSelfId());
-        return (xybVar == null || xybVar.can_self_unmute || !xybVar.muted || gd2.w(14, this.chat)) ? false : true;
+        pwb pwbVar = (pwb) jc2Var.d.f(getSelfId());
+        return (pwbVar == null || pwbVar.can_self_unmute || !pwbVar.muted || lc2.w(14, this.chat)) ? false : true;
     }
 
     @Override // android.media.AudioManager.OnAudioFocusChangeListener
@@ -5692,68 +5696,69 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         return null;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:74:0x0192  */
-    /* JADX WARN: Removed duplicated region for block: B:79:0x019f  */
+    /* JADX WARN: Removed duplicated region for block: B:74:0x0195  */
+    /* JADX WARN: Removed duplicated region for block: B:79:0x01a2  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public void onCallUpdated(znc zncVar) {
+    public void onCallUpdated(xmc xmcVar) {
         byte[] bArr;
         long g;
         if (this.user == null) {
             return;
         }
-        znc zncVar2 = this.privateCall;
-        if (zncVar2 == null) {
-            this.pendingUpdates.add(zncVar);
+        xmc xmcVar2 = this.privateCall;
+        if (xmcVar2 == null) {
+            this.pendingUpdates.add(xmcVar);
             return;
         }
-        if (zncVar == null) {
+        if (xmcVar == null) {
             return;
         }
-        if (zncVar.id != zncVar2.id) {
-            if (n21.a) {
-                qe4.l("onCallUpdated called with wrong call id (got " + zncVar.id + ", expected " + this.privateCall.id + ")");
+        if (xmcVar.id != xmcVar2.id) {
+            if (i21.a) {
+                xc4.l("onCallUpdated called with wrong call id (got " + xmcVar.id + ", expected " + this.privateCall.id + ")");
                 return;
             }
             return;
         }
-        if (zncVar.access_hash == 0) {
-            zncVar.access_hash = zncVar2.access_hash;
+        if (xmcVar.access_hash == 0) {
+            xmcVar.access_hash = xmcVar2.access_hash;
         }
-        if (n21.a) {
-            qe4.b("Call updated: " + zncVar);
+        if (i21.a) {
+            xc4.b("Call updated: " + xmcVar);
         }
         long j = this.privateCall.key_fingerprint;
-        this.privateCall = zncVar;
+        this.privateCall = xmcVar;
         byte b = 1;
-        if (zncVar instanceof koc) {
-            this.needSendDebugLog = zncVar.need_debug;
-            this.needRateCall = zncVar.need_rating;
-            if (n21.a) {
-                qe4.b("call discarded, stopping service");
+        if (xmcVar instanceof inc) {
+            inc incVar = (inc) xmcVar;
+            this.needSendDebugLog = incVar.need_debug;
+            this.needRateCall = incVar.need_rating;
+            if (i21.a) {
+                xc4.b("call discarded, stopping service");
             }
-            VoIPDebugToSend voIPDebugToSend = gg7.w1(this.currentAccount).k1;
+            VoIPDebugToSend voIPDebugToSend = rd7.w1(this.currentAccount).k1;
             if (voIPDebugToSend != null) {
-                voIPDebugToSend.done(zncVar.id, zncVar.need_debug);
+                voIPDebugToSend.done(xmcVar.id, incVar.need_debug);
             }
-            aoc aocVar = zncVar.reason;
-            if (!(aocVar instanceof doc)) {
-                if (!(aocVar instanceof boc)) {
+            ymc ymcVar = incVar.reason;
+            if (!(ymcVar instanceof bnc)) {
+                if (!(ymcVar instanceof zmc)) {
                     callEnded();
                     return;
                 }
                 dispatchStateChanged(17);
                 this.playingSound = true;
-                Utilities.e.b(new huf(this, b));
+                Utilities.e.b(new fuf(this, b));
                 pm.i3(this.afterSoundRunnable, 1500L);
                 endConnectionServiceCall(1500L);
                 stopSelf();
                 return;
             }
-            f2c f2cVar = new f2c();
-            this.joinConference = f2cVar;
-            f2cVar.slug = ((doc) aocVar).slug;
+            m0c m0cVar = new m0c();
+            this.joinConference = m0cVar;
+            m0cVar.slug = ((bnc) ymcVar).slug;
             stopRinging();
             detachSignalingTarget();
             NativeInstance[] nativeInstanceArr = this.tgVoip;
@@ -5766,57 +5771,57 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             startConferenceGroupCall(false, 0, null, false);
             return;
         }
-        if (!(zncVar instanceof ioc) || this.authKey != null) {
-            if ((zncVar instanceof joc) && this.authKey == null) {
+        if (!(xmcVar instanceof gnc) || this.authKey != null) {
+            if ((xmcVar instanceof hnc) && this.authKey == null) {
                 processAcceptedCall();
                 return;
             }
-            if (this.currentState != 13 || zncVar.receive_date == 0) {
+            if (this.currentState != 13 || xmcVar.receive_date == 0) {
                 return;
             }
             dispatchStateChanged(16);
-            if (n21.a) {
-                qe4.b("!!!!!! CALL RECEIVED");
+            if (i21.a) {
+                xc4.b("!!!!!! CALL RECEIVED");
             }
             Runnable runnable = this.connectingSoundRunnable;
             if (runnable != null) {
                 pm.r(runnable);
                 this.connectingSoundRunnable = null;
             }
-            Utilities.e.b(new huf(this, (byte) 2));
+            Utilities.e.b(new fuf(this, (byte) 2));
             Runnable runnable2 = this.timeoutRunnable;
             if (runnable2 != null) {
                 pm.r(runnable2);
                 this.timeoutRunnable = null;
             }
-            huf hufVar = new huf(this, (byte) 3);
-            this.timeoutRunnable = hufVar;
-            pm.i3(hufVar, gg7.w1(this.currentAccount).f3);
+            fuf fufVar = new fuf(this, (byte) 3);
+            this.timeoutRunnable = fufVar;
+            pm.i3(fufVar, rd7.w1(this.currentAccount).f3);
             return;
         }
-        byte[] bArr2 = zncVar.g_a_or_b;
+        byte[] bArr2 = xmcVar.g_a_or_b;
         if (bArr2 == null) {
-            if (n21.a) {
-                qe4.l("stopping VoIP service, Ga == null");
+            if (i21.a) {
+                xc4.l("stopping VoIP service, Ga == null");
             }
             callFailed();
             return;
         }
         if (!Arrays.equals(this.g_a_hash, Utilities.o(bArr2.length, bArr2, 0))) {
-            if (n21.a) {
-                qe4.l("stopping VoIP service, Ga hash doesn't match");
+            if (i21.a) {
+                xc4.l("stopping VoIP service, Ga hash doesn't match");
             }
             callFailed();
             return;
         }
-        this.g_a = zncVar.g_a_or_b;
-        BigInteger bigInteger = new BigInteger(1, zncVar.g_a_or_b);
-        wi7 c0 = wi7.c0(this.currentAccount);
+        this.g_a = xmcVar.g_a_or_b;
+        BigInteger bigInteger = new BigInteger(1, xmcVar.g_a_or_b);
+        hg7 c0 = hg7.c0(this.currentAccount);
         c0.K();
         BigInteger bigInteger2 = new BigInteger(1, c0.y);
         if (!Utilities.x(bigInteger, bigInteger2)) {
-            if (n21.a) {
-                qe4.l("stopping VoIP service, bad Ga and Gb (accepting)");
+            if (i21.a) {
+                xc4.l("stopping VoIP service, bad Ga and Gb (accepting)");
             }
             callFailed();
             return;
@@ -5836,12 +5841,12 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             this.authKey = byteArray;
             g = Utilities.g(bArr3);
             this.keyFingerprint = g;
-            if (g != zncVar.key_fingerprint) {
+            if (g != xmcVar.key_fingerprint) {
                 initiateActualEncryptedCall();
                 return;
             }
-            if (n21.a) {
-                qe4.l("key fingerprints don't match");
+            if (i21.a) {
+                xc4.l("key fingerprints don't match");
             }
             callFailed();
             return;
@@ -5855,7 +5860,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         this.authKey = byteArray;
         g = Utilities.g(bArr32);
         this.keyFingerprint = g;
-        if (g != zncVar.key_fingerprint) {
+        if (g != xmcVar.key_fingerprint) {
         }
     }
 
@@ -5866,14 +5871,14 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     public void onConnectionStateChanged(int i, boolean z) {
-        pm.h3(new kuf(this, i, (byte) 1));
+        pm.h3(new iuf(this, i, (byte) 1));
     }
 
     @Override // android.app.Service
     public void onCreate() {
         super.onCreate();
-        if (n21.a) {
-            qe4.b("=============== VoIPService STARTING ===============");
+        if (i21.a) {
+            xc4.b("=============== VoIPService STARTING ===============");
         }
         byte b = 0;
         try {
@@ -5916,7 +5921,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                         }
                     };
                 } catch (Throwable th) {
-                    qe4.g(th, true);
+                    xc4.g(th, true);
                     this.audioDeviceCallback = null;
                 }
             }
@@ -5925,7 +5930,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 audioManager.registerAudioDeviceCallback(audioDeviceCallback, new Handler(Looper.getMainLooper()));
             }
             if (Build.VERSION.SDK_INT >= 31 && this.communicationDeviceListener == null) {
-                AudioManager.OnCommunicationDeviceChangedListener onCommunicationDeviceChangedListener = new AudioManager.OnCommunicationDeviceChangedListener() { // from class: yuf
+                AudioManager.OnCommunicationDeviceChangedListener onCommunicationDeviceChangedListener = new AudioManager.OnCommunicationDeviceChangedListener() { // from class: wuf
                     @Override // android.media.AudioManager.OnCommunicationDeviceChangedListener
                     public final void onCommunicationDeviceChanged(AudioDeviceInfo audioDeviceInfo) {
                         VoIPService.this.lambda$onCreate$105(audioDeviceInfo);
@@ -5937,17 +5942,17 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             audioManager.registerMediaButtonEventReceiver(new ComponentName(this, (Class<?>) VoIPMediaButtonReceiver.class));
             checkUpdateBluetoothHeadset();
         } catch (Exception e) {
-            if (n21.a) {
-                qe4.e("error initializing voip controller", e);
+            if (i21.a) {
+                xc4.e("error initializing voip controller", e);
             }
             callFailed();
         }
         int i = Build.VERSION.SDK_INT;
         if (i >= 26) {
             if (callIShouldHavePutIntoIntent == null) {
-                vu7.c();
-                of4.u();
-                Notification.Builder showWhen = new Notification.Builder(this, vu7.n0).setContentTitle(rf6.M0(2131742898, null)).setShowWhen(false);
+                is7.c();
+                vd4.u();
+                Notification.Builder showWhen = new Notification.Builder(this, is7.n0).setContentTitle(md6.M0(2131742836, null)).setShowWhen(false);
                 showWhen.setSmallIcon(R.drawable.call);
                 this.foregroundStarted = true;
                 if (i < 33) {
@@ -5965,9 +5970,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 startForeground(201, build2, currentForegroundType);
                 return;
             }
-            vu7.c();
-            of4.u();
-            Notification.Builder showWhen2 = new Notification.Builder(this, vu7.n0).setContentTitle(rf6.M0(2131742673, null)).setShowWhen(false);
+            is7.c();
+            vd4.u();
+            Notification.Builder showWhen2 = new Notification.Builder(this, is7.n0).setContentTitle(md6.M0(2131742611, null)).setShowWhen(false);
             if (this.groupCall != null) {
                 showWhen2.setSmallIcon(isMicMute() ? R.drawable.voicechat_muted : R.drawable.voicechat_active);
             } else {
@@ -5992,8 +5997,8 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 
     @Override // android.app.Service
     public void onDestroy() {
-        if (n21.a) {
-            qe4.b("=============== VoIPService STOPPING ===============");
+        if (i21.a) {
+            xc4.b("=============== VoIPService STOPPING ===============");
         }
         byte b = 1;
         stopForeground(true);
@@ -6001,9 +6006,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         byte b2 = 0;
         if (this.currentAccount >= 0) {
             if (org.telegram.messenger.a.x || !org.telegram.messenger.a.w) {
-                gg7.w1(this.currentAccount).f4 = false;
+                rd7.w1(this.currentAccount).f4 = false;
             }
-            ws7.f(this.currentAccount).n(this, ws7.J2);
+            jq7.f(this.currentAccount).n(this, jq7.J2);
         }
         SensorManager sensorManager = (SensorManager) getSystemService("sensor");
         if (sensorManager.getDefaultSensor(8) != null) {
@@ -6034,13 +6039,13 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         }
         super.onDestroy();
         sharedInstance = null;
-        qe4.d("(5) set sharedInstance = null");
+        xc4.d("(5) set sharedInstance = null");
         Arrays.fill(this.mySource, 0);
         cancelGroupCheckShortPoll();
-        pm.h3(new doa((byte) 21));
+        pm.h3(new hja((byte) 21));
         detachSignalingTarget();
         if (this.tgVoip[0] != null) {
-            v4b c = v4b.c(this.currentAccount);
+            vza c = vza.c(this.currentAccount);
             int statsNetworkType = getStatsNetworkType();
             int callDuration = ((int) (getCallDuration() / 1000)) % 5;
             int[] iArr = c.n;
@@ -6050,9 +6055,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             if (this.tgVoip[0].isGroup()) {
                 NativeInstance nativeInstance = this.tgVoip[0];
                 stopBroadcastListenerSession();
-                tq3 tq3Var = Utilities.e;
+                kp3 kp3Var = Utilities.e;
                 Objects.requireNonNull(nativeInstance);
-                tq3Var.b(new cu9(nativeInstance, b));
+                kp3Var.b(new tp9(nativeInstance, b));
                 releaseRtmpStreamPlayer();
             } else {
                 NativeInstance.setOwnAudioLevelMeter(false);
@@ -6070,7 +6075,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         destroyConverting();
         NativeInstance nativeInstance2 = this.tgVoip[1];
         if (nativeInstance2 != null) {
-            Utilities.e.b(new cu9(nativeInstance2, b));
+            Utilities.e.b(new tp9(nativeInstance2, b));
             this.tgVoip[1] = null;
         }
         int i = 0;
@@ -6099,17 +6104,17 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                     this.bluetoothScoConnecting = false;
                 }
                 if (this.onDestroyRunnable == null) {
-                    tq3 tq3Var2 = Utilities.e;
-                    zuf zufVar = new zuf(audioManager, b2);
-                    setModeRunnable = zufVar;
-                    tq3Var2.b(zufVar);
+                    kp3 kp3Var2 = Utilities.e;
+                    xuf xufVar = new xuf(audioManager, b2);
+                    setModeRunnable = xufVar;
+                    kp3Var2.b(xufVar);
                 }
                 audioManager.abandonAudioFocus(this);
             }
             try {
                 audioManager.unregisterMediaButtonEventReceiver(new ComponentName(this, (Class<?>) VoIPMediaButtonReceiver.class));
             } catch (Exception e) {
-                qe4.g(e, true);
+                xc4.g(e, true);
             }
             AudioDeviceCallback audioDeviceCallback = this.audioDeviceCallback;
             if (audioDeviceCallback != null) {
@@ -6120,21 +6125,21 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 audioManager.removeOnCommunicationDeviceChangedListener(onCommunicationDeviceChangedListener);
                 this.communicationDeviceListener = null;
             }
-            Utilities.e.b(new huf(this, (byte) 28));
+            Utilities.e.b(new fuf(this, (byte) 28));
         }
         if (this.hasAudioFocus) {
             audioManager.abandonAudioFocus(this);
         }
         if (USE_CONNECTION_SERVICE) {
             if (!this.didDeleteConnectionServiceContact) {
-                uv2.r(this.currentAccount).h();
+                wu2.r(this.currentAccount).h();
             }
             CallConnection callConnection = this.systemCallConnection;
             if (callConnection != null && !this.playingSound) {
                 callConnection.destroy();
             }
         }
-        pei.a = SystemClock.elapsedRealtime();
+        efi.a = SystemClock.elapsedRealtime();
         setSinks(null, null);
         Runnable runnable3 = this.onDestroyRunnable;
         if (runnable3 != null) {
@@ -6143,42 +6148,42 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         int i2 = this.currentAccount;
         if (i2 >= 0) {
             ConnectionsManager.getInstance(i2).setAppPaused(true, false);
-            if (gd2.T(this.chat)) {
-                gg7.w1(this.currentAccount).o5(this.chat, this.classGuid, true, null);
+            if (lc2.T(this.chat)) {
+                rd7.w1(this.currentAccount).o5(this.chat, this.classGuid, true, null);
             }
         }
     }
 
-    public void onGroupCallParticipantsUpdate(n4d n4dVar) {
-        ed2 ed2Var = this.groupCall;
-        if (ed2Var == null || ed2Var.b.id != n4dVar.call.id) {
+    public void onGroupCallParticipantsUpdate(r4d r4dVar) {
+        jc2 jc2Var = this.groupCall;
+        if (jc2Var == null || jc2Var.b.id != r4dVar.call.id) {
             return;
         }
-        ed2Var.l.clear();
+        jc2Var.l.clear();
         this.groupCall.m.clear();
         if (this.conference != null) {
-            this.groupCall.q(n4dVar, false);
+            this.groupCall.q(r4dVar, false);
             this.conference.updateParticipants(this.groupCall.e, true);
             for (int i = 0; i < this.stateListeners.size(); i++) {
                 this.stateListeners.get(i).onStateChanged(getCallState());
             }
-            ed2 ed2Var2 = this.groupCall;
-            ed2Var2.l.addAll(this.conference.getShadyLeftParticipants(ed2Var2.e));
-            ed2 ed2Var3 = this.groupCall;
-            ed2Var3.m.addAll(this.conference.getShadyJoiningParticipants(ed2Var3.e));
-            ws7.f(this.currentAccount).k(ws7.x2, 0L, Long.valueOf(this.groupCall.b.id), Boolean.FALSE);
+            jc2 jc2Var2 = this.groupCall;
+            jc2Var2.l.addAll(this.conference.getShadyLeftParticipants(jc2Var2.e));
+            jc2 jc2Var3 = this.groupCall;
+            jc2Var3.m.addAll(this.conference.getShadyJoiningParticipants(jc2Var3.e));
+            jq7.f(this.currentAccount).k(jq7.x2, 0L, Long.valueOf(this.groupCall.b.id), Boolean.FALSE);
         }
         long selfId = getSelfId();
-        int size = n4dVar.participants.size();
+        int size = r4dVar.participants.size();
         for (int i2 = 0; i2 < size; i2++) {
-            xyb xybVar = n4dVar.participants.get(i2);
-            if (xybVar.left) {
-                int i3 = xybVar.source;
+            pwb pwbVar = r4dVar.participants.get(i2);
+            if (pwbVar.left) {
+                int i3 = pwbVar.source;
                 if (i3 != 0 && i3 == this.mySource[0]) {
                     int i4 = 0;
                     for (int i5 = 0; i5 < size; i5++) {
-                        xyb xybVar2 = n4dVar.participants.get(i5);
-                        if (xybVar2.self || xybVar2.source == this.mySource[0]) {
+                        pwb pwbVar2 = r4dVar.participants.get(i5);
+                        if (pwbVar2.self || pwbVar2.source == this.mySource[0]) {
                             i4++;
                         }
                     }
@@ -6187,26 +6192,26 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                         return;
                     }
                 }
-            } else if (z77.G1(xybVar.peer) != selfId) {
+            } else if (n57.G1(pwbVar.peer) != selfId) {
                 continue;
             } else {
-                int i6 = xybVar.source;
+                int i6 = pwbVar.source;
                 int i7 = this.mySource[0];
                 if (i6 != i7 && i7 != 0 && i6 != 0) {
-                    if (n21.a) {
+                    if (i21.a) {
                         StringBuilder sb = new StringBuilder("source mismatch my = ");
                         sb.append(this.mySource[0]);
                         sb.append(" psrc = ");
-                        c50.q(xybVar.source, sb);
+                        b50.q(pwbVar.source, sb);
                     }
                     hangUp(2);
                     return;
                 }
-                if (gd2.T(this.chat) && this.currentGroupModeStreaming && xybVar.can_self_unmute) {
+                if (lc2.T(this.chat) && this.currentGroupModeStreaming && pwbVar.can_self_unmute) {
                     this.switchingStream = true;
                     createGroupInstance(0, false, true);
                 }
-                if (xybVar.muted) {
+                if (pwbVar.muted) {
                     setMicMute(true, false, false);
                 }
             }
@@ -6219,15 +6224,15 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public void onGroupCallUpdated(tyb tybVar) {
+    public void onGroupCallUpdated(lwb lwbVar) {
         boolean optBoolean;
         NativeInstance nativeInstance;
-        n11 n11Var;
-        ed2 ed2Var = this.groupCall;
-        if (ed2Var != null) {
-            tyb tybVar2 = ed2Var.b;
-            if (tybVar2.id == tybVar.id) {
-                if (tybVar2 instanceof ezb) {
+        i11 i11Var;
+        jc2 jc2Var = this.groupCall;
+        if (jc2Var != null) {
+            lwb lwbVar2 = jc2Var.b;
+            if (lwbVar2.id == lwbVar.id) {
+                if (lwbVar2 instanceof wwb) {
                     hangUp(2);
                     return;
                 }
@@ -6236,10 +6241,10 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                         try {
                             optBoolean = new JSONObject(this.myParams.data).optBoolean("stream");
                         } catch (Exception e) {
-                            qe4.g(e, true);
+                            xc4.g(e, true);
                         }
                         if (this.conference != null) {
-                            this.groupCall.p(tybVar);
+                            this.groupCall.p(lwbVar);
                         }
                         if ((this.currentState == 1 && optBoolean == this.currentGroupModeStreaming) || this.myParams == null) {
                             return;
@@ -6247,7 +6252,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                         boolean z = this.tgVoip[0] != null && isRtmpStreamCall();
                         nativeInstance = this.tgVoip[0];
                         if (nativeInstance != null && !z) {
-                            this.lastGroupCallUpdate = tybVar;
+                            this.lastGroupCallUpdate = lwbVar;
                             return;
                         }
                         if (this.playedConnectedSound && optBoolean != this.currentGroupModeStreaming) {
@@ -6255,27 +6260,27 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                         }
                         this.currentGroupModeStreaming = optBoolean;
                         if (!optBoolean) {
-                            tyb tybVar3 = this.groupCall.b;
-                            boolean z2 = tybVar3 != null && tybVar3.rtmp_stream;
+                            lwb lwbVar3 = this.groupCall.b;
+                            boolean z2 = lwbVar3 != null && lwbVar3.rtmp_stream;
                             if (nativeInstance != null) {
                                 nativeInstance.prepareForStream(z2);
                             }
                             if (z2) {
                                 startRtmpStreamPlayer();
                                 if (this.tgVoip[0] == null) {
-                                    pm.h3(new huf(this, (byte) 9));
+                                    pm.h3(new fuf(this, (byte) 9));
                                 }
-                            } else if (this.broadcastListenerRejoining && (n11Var = this.broadcastListenerSession) != null) {
+                            } else if (this.broadcastListenerRejoining && (i11Var = this.broadcastListenerSession) != null) {
                                 this.broadcastListenerRejoining = false;
-                                Handler handler = n11Var.b;
-                                e11 e11Var = n11Var.d;
-                                Objects.requireNonNull(e11Var);
-                                handler.post(new n01(e11Var, (byte) 7));
+                                Handler handler = i11Var.b;
+                                z01 z01Var = i11Var.d;
+                                Objects.requireNonNull(z01Var);
+                                handler.post(new i01(z01Var, (byte) 7));
                             }
                         } else if (nativeInstance != null) {
                             nativeInstance.setJoinResponsePayload(this.myParams.data);
                         } else {
-                            qe4.d("engine-free stream answered with rtc");
+                            xc4.d("engine-free stream answered with rtc");
                         }
                         dispatchStateChanged(2);
                         return;
@@ -6285,7 +6290,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                     dispatchStateChanged(2);
                     return;
                 } catch (Exception e2) {
-                    qe4.g(e2, true);
+                    xc4.g(e2, true);
                     return;
                 }
                 optBoolean = false;
@@ -6304,7 +6309,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 this.currentGroupModeStreaming = optBoolean;
             }
         }
-        this.lastGroupCallUpdate = tybVar;
+        this.lastGroupCallUpdate = lwbVar;
     }
 
     public void onMediaButtonEvent(KeyEvent keyEvent) {
@@ -6334,23 +6339,23 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         }
         boolean z = sensorEvent.values[0] < Math.min(sensorEvent.sensor.getMaximumRange(), 3.0f);
         checkIsNear(z);
-        ws7.e().k(ws7.P5, Boolean.valueOf(z));
+        jq7.e().k(jq7.P5, Boolean.valueOf(z));
     }
 
     public void onSignalBarCountChanged(int i) {
-        pm.h3(new kuf(this, i, (byte) 0));
+        pm.h3(new iuf(this, i, (byte) 0));
     }
 
-    public void onSignalingData(v5d v5dVar) {
+    public void onSignalingData(z5d z5dVar) {
         synchronized (this.signalingLock) {
             NativeInstance nativeInstance = this.signalingTarget;
             if (nativeInstance != null) {
-                if (this.signalingTargetCallId == v5dVar.phone_call_id) {
-                    nativeInstance.onSignalingDataReceive(v5dVar.data);
+                if (this.signalingTargetCallId == z5dVar.phone_call_id) {
+                    nativeInstance.onSignalingDataReceive(z5dVar.data);
                 }
             } else {
                 if (this.pendingSignalingData.size() < 256) {
-                    this.pendingSignalingData.add(v5dVar);
+                    this.pendingSignalingData.add(z5dVar);
                 }
             }
         }
@@ -6359,15 +6364,15 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     @Override // android.app.Service
     public int onStartCommand(Intent intent, int i, int i2) {
         if (sharedInstance != null) {
-            if (n21.a) {
-                qe4.d("Tried to start the VoIP service when it's already started");
+            if (i21.a) {
+                xc4.d("Tried to start the VoIP service when it's already started");
             }
             return 2;
         }
         int intExtra = intent.getIntExtra("account", -1);
         this.currentAccount = intExtra;
         if (intExtra == -1) {
-            une.b("No account specified when starting VoIP service");
+            fce.b("No account specified when starting VoIP service");
             return 0;
         }
         this.classGuid = ConnectionsManager.generateClassGuid();
@@ -6378,7 +6383,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         byte[] byteArrayExtra = intent.getByteArrayExtra("joinConference");
         if (byteArrayExtra != null) {
             SerializedData serializedData = new SerializedData(byteArrayExtra);
-            this.joinConference = c2c.a(serializedData, serializedData.readInt32(true), true);
+            this.joinConference = j0c.a(serializedData, serializedData.readInt32(true), true);
         }
         if (intent.hasExtra("mute_on_start")) {
             this.muteOnStart = Boolean.valueOf(intent.getBooleanExtra("mute_on_start", false));
@@ -6386,7 +6391,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         byte[] byteArrayExtra2 = intent.getByteArrayExtra("joinConferenceCall");
         if (byteArrayExtra2 != null) {
             SerializedData serializedData2 = new SerializedData(byteArrayExtra2);
-            this.joinConferenceCall = tyb.TLdeserialize(serializedData2, serializedData2.readInt32(true), true);
+            this.joinConferenceCall = lwb.TLdeserialize(serializedData2, serializedData2.readInt32(true), true);
         }
         this.inviteUsers = intent.getLongArrayExtra("inviteUsers");
         this.hasFewPeers = intent.getBooleanExtra("hasFewPeers", false);
@@ -6396,20 +6401,20 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         long longExtra4 = intent.getLongExtra("peerChatId", 0L);
         long longExtra5 = intent.getLongExtra("peerUserId", 0L);
         if (longExtra4 != 0) {
-            n4c n4cVar = new n4c();
-            this.groupCallPeer = n4cVar;
-            n4cVar.chat_id = longExtra4;
-            n4cVar.access_hash = intent.getLongExtra("peerAccessHash", 0L);
+            x2c x2cVar = new x2c();
+            this.groupCallPeer = x2cVar;
+            x2cVar.chat_id = longExtra4;
+            x2cVar.access_hash = intent.getLongExtra("peerAccessHash", 0L);
         } else if (longExtra3 != 0) {
-            j4c j4cVar = new j4c();
-            this.groupCallPeer = j4cVar;
-            j4cVar.channel_id = longExtra3;
-            j4cVar.access_hash = intent.getLongExtra("peerAccessHash", 0L);
+            t2c t2cVar = new t2c();
+            this.groupCallPeer = t2cVar;
+            t2cVar.channel_id = longExtra3;
+            t2cVar.access_hash = intent.getLongExtra("peerAccessHash", 0L);
         } else if (longExtra5 != 0) {
-            r4c r4cVar = new r4c();
-            this.groupCallPeer = r4cVar;
-            r4cVar.user_id = longExtra5;
-            r4cVar.access_hash = intent.getLongExtra("peerAccessHash", 0L);
+            b3c b3cVar = new b3c();
+            this.groupCallPeer = b3cVar;
+            b3cVar.user_id = longExtra5;
+            b3cVar.access_hash = intent.getLongExtra("peerAccessHash", 0L);
         }
         this.scheduleDate = intent.getIntExtra("scheduleDate", 0);
         this.isOutgoing = intent.getBooleanExtra("is_outgoing", false);
@@ -6419,13 +6424,13 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         this.instantAccept = intent.getBooleanExtra("accept", false);
         boolean booleanExtra = intent.getBooleanExtra("openFragment", false);
         if (longExtra != 0) {
-            this.user = gg7.w1(this.currentAccount).b2(Long.valueOf(longExtra));
+            this.user = rd7.w1(this.currentAccount).b2(Long.valueOf(longExtra));
         }
         if (longExtra2 != 0) {
-            iqb O0 = gg7.w1(this.currentAccount).O0(Long.valueOf(longExtra2));
+            jlb O0 = rd7.w1(this.currentAccount).O0(Long.valueOf(longExtra2));
             this.chat = O0;
-            if (gd2.T(O0)) {
-                gg7.w1(this.currentAccount).o5(this.chat, this.classGuid, false, null);
+            if (lc2.T(O0)) {
+                rd7.w1(this.currentAccount).o5(this.chat, this.classGuid, false, null);
             }
         }
         loadResources();
@@ -6440,13 +6445,13 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 try {
                     break;
                 } catch (Exception e) {
-                    qe4.g(e, true);
+                    xc4.g(e, true);
                 }
             }
         }
         this.isHeadsetPlugged = ((AudioManager) getSystemService(MediaStreamTrack.AUDIO_TRACK_KIND)).isWiredHeadsetOn();
-        if (this.chat != null && !this.createGroupCall && gg7.w1(this.currentAccount).i1(this.chat.id, false, null) == null) {
-            qe4.l("VoIPService: trying to open group call without call " + this.chat.id);
+        if (this.chat != null && !this.createGroupCall && rd7.w1(this.currentAccount).i1(this.chat.id, false, null) == null) {
+            xc4.l("VoIPService: trying to open group call without call " + this.chat.id);
             stopSelf();
             return 2;
         }
@@ -6467,14 +6472,14 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             }
         }
         if (this.user == null && this.chat == null && this.joinConference == null) {
-            if (n21.a) {
-                qe4.l("VoIPService: user == null AND chat == null");
+            if (i21.a) {
+                xc4.l("VoIPService: user == null AND chat == null");
             }
             stopSelf();
             return 2;
         }
         sharedInstance = this;
-        qe4.d("(4) set sharedInstance = this");
+        xc4.d("(4) set sharedInstance = this");
         synchronized (sync) {
             if (setModeRunnable != null) {
                 Utilities.e.a(setModeRunnable);
@@ -6483,11 +6488,11 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         }
         VoIPGroupNotification.hide(this);
         if (this.joinConference != null) {
-            if (!gg7.g1().getBoolean("callmiconstart", true)) {
+            if (!rd7.g1().getBoolean("callmiconstart", true)) {
                 this.micMute = true;
-            } else if (!l6i.d("android.permission.RECORD_AUDIO")) {
+            } else if (!s6i.d("android.permission.RECORD_AUDIO")) {
                 this.micMute = true;
-                l6i.e(new String[]{"android.permission.RECORD_AUDIO"}, new v62(new pk9(this, (byte) 29), (byte) 3));
+                s6i.e(new String[]{"android.permission.RECORD_AUDIO"}, new h62(new tg9(this, (byte) 29), (byte) 3));
             }
             startConferenceGroupCall(false, 0, null, false);
             if (!this.isBtHeadsetConnected && !this.isHeadsetPlugged) {
@@ -6503,14 +6508,14 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                     bundle.putParcelable("android.telecom.extra.PHONE_ACCOUNT_HANDLE", addAccountToTelecomManager());
                     bundle2.putInt("call_type", 1);
                     bundle.putBundle("android.telecom.extra.OUTGOING_CALL_EXTRAS", bundle2);
-                    uv2 r = uv2.r(this.currentAccount);
-                    s8d s8dVar = this.user;
-                    r.g(s8dVar.id, s8dVar.first_name, s8dVar.last_name);
+                    wu2 r = wu2.r(this.currentAccount);
+                    w8d w8dVar = this.user;
+                    r.g(w8dVar.id, w8dVar.first_name, w8dVar.last_name);
                     telecomManager.placeCall(Uri.fromParts("tel", "+99084" + this.user.id, null), bundle);
                 } else {
-                    huf hufVar = new huf(this, (byte) 22);
-                    this.delayedStartOutgoingCall = hufVar;
-                    pm.i3(hufVar, 2000L);
+                    fuf fufVar = new fuf(this, (byte) 22);
+                    this.delayedStartOutgoingCall = fufVar;
+                    pm.i3(fufVar, 2000L);
                 }
             } else {
                 this.micMute = true;
@@ -6527,10 +6532,10 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 startActivity(addFlags);
             }
         } else {
-            ws7.e().k(ws7.F2, new Object[0]);
-            znc zncVar = callIShouldHavePutIntoIntent;
-            this.privateCall = zncVar;
-            boolean z = zncVar != null && zncVar.video;
+            jq7.e().k(jq7.F2, new Object[0]);
+            xmc xmcVar = callIShouldHavePutIntoIntent;
+            this.privateCall = xmcVar;
+            boolean z = xmcVar != null && xmcVar.video;
             this.videoCall = z;
             if (z) {
                 this.isVideoAvailable = true;
@@ -6539,7 +6544,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 }
             }
             callIShouldHavePutIntoIntent = null;
-            qe4.d("(3) set VoIPService.callIShouldHavePutIntoIntent = null");
+            xc4.d("(3) set VoIPService.callIShouldHavePutIntoIntent = null");
             if (this.instantAccept) {
                 this.instantAccept = false;
                 acceptIncomingCall();
@@ -6558,46 +6563,46 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                     X = pm.X(org.telegram.messenger.a.b);
                 }
                 if (X != null) {
-                    mtf.n(X, this.currentAccount);
+                    ktf.n(X, this.currentAccount);
                 }
             }
         }
         initializeAccountRelatedThings();
-        pm.h3(new huf(this, (byte) 23));
+        pm.h3(new fuf(this, (byte) 23));
         return 2;
     }
 
     public void playAllowTalkSound() {
-        Utilities.e.b(new huf(this, (byte) 5));
+        Utilities.e.b(new fuf(this, (byte) 5));
     }
 
     public void playConnectedSound() {
-        Utilities.e.b(new cvf(this, (byte) 3));
+        Utilities.e.b(new avf(this, (byte) 3));
         this.playedConnectedSound = true;
     }
 
     public void playStartRecordSound() {
-        Utilities.e.b(new huf(this, (byte) 4));
+        Utilities.e.b(new fuf(this, (byte) 4));
     }
 
-    public void processMessageUpdate(z77 z77Var) {
-        fac facVar;
-        dd2 dd2Var;
-        if (z77Var == null || (facVar = z77Var.k) == null || !(facVar.action instanceof gbc)) {
+    public void processMessageUpdate(n57 n57Var) {
+        a9c a9cVar;
+        ic2 ic2Var;
+        if (n57Var == null || (a9cVar = n57Var.k) == null || !(a9cVar.action instanceof bac)) {
             return;
         }
-        long E0 = z77.E0(facVar);
-        int j1 = z77Var.j1();
-        gbc gbcVar = (gbc) z77Var.k.action;
-        ed2 ed2Var = this.groupCall;
-        if (ed2Var == null || (dd2Var = (dd2) ed2Var.k.get(Long.valueOf(E0))) == null || dd2Var.a != j1) {
+        long E0 = n57.E0(a9cVar);
+        int j1 = n57Var.j1();
+        bac bacVar = (bac) n57Var.k.action;
+        jc2 jc2Var = this.groupCall;
+        if (jc2Var == null || (ic2Var = (ic2) jc2Var.k.get(Long.valueOf(E0))) == null || ic2Var.a != j1) {
             return;
         }
-        boolean z = (gbcVar.missed || gbcVar.active) ? false : true;
-        if (dd2Var.a() != z) {
-            dd2Var.b = z;
-            this.groupCall.k.put(Long.valueOf(E0), dd2Var);
-            ws7.f(this.currentAccount).k(ws7.x2, 0L, Long.valueOf(this.groupCall.b.id), Boolean.FALSE);
+        boolean z = (bacVar.missed || bacVar.active) ? false : true;
+        if (ic2Var.a() != z) {
+            ic2Var.b = z;
+            this.groupCall.k.put(Long.valueOf(E0), ic2Var);
+            jq7.f(this.currentAccount).k(jq7.x2, 0L, Long.valueOf(this.groupCall.b.id), Boolean.FALSE);
         }
     }
 
@@ -6623,8 +6628,8 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         }
     }
 
-    public void removeExtraRemoteSink(xyb xybVar, boolean z, VideoSink videoSink) {
-        String str = z ? xybVar.presentationEndpoint : xybVar.videoEndpoint;
+    public void removeExtraRemoteSink(pwb pwbVar, boolean z, VideoSink videoSink) {
+        String str = z ? pwbVar.presentationEndpoint : pwbVar.videoEndpoint;
         ProxyVideoSink proxyVideoSink = this.remoteSinks.get(str);
         if (proxyVideoSink != null) {
             proxyVideoSink.removeExtra(videoSink);
@@ -6635,8 +6640,8 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         }
     }
 
-    public void removeRemoteSink(xyb xybVar, boolean z) {
-        String str = z ? xybVar.presentationEndpoint : xybVar.videoEndpoint;
+    public void removeRemoteSink(pwb pwbVar, boolean z) {
+        String str = z ? pwbVar.presentationEndpoint : pwbVar.videoEndpoint;
         ProxyVideoSink proxyVideoSink = this.remoteSinks.get(str);
         if (proxyVideoSink == null) {
             return;
@@ -6650,8 +6655,8 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         }
     }
 
-    public void requestFullScreen(xyb xybVar, boolean z, boolean z2) {
-        String str = z2 ? xybVar.presentationEndpoint : xybVar.videoEndpoint;
+    public void requestFullScreen(pwb pwbVar, boolean z, boolean z2) {
+        String str = z2 ? pwbVar.presentationEndpoint : pwbVar.videoEndpoint;
         if (str != null) {
             if ("unified".equals(str) && isRtmpStreamCall()) {
                 return;
@@ -6691,26 +6696,26 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     public void sendCallRating(int i) {
-        znc zncVar = this.privateCall;
-        long j = zncVar.id;
-        long j2 = zncVar.access_hash;
+        xmc xmcVar = this.privateCall;
+        long j = xmcVar.id;
+        long j2 = xmcVar.access_hash;
         int i2 = this.currentAccount;
-        int i3 = zhf.w0;
-        tke tkeVar = new tke();
-        tkeVar.rating = i;
-        tkeVar.comment = "";
-        v4c v4cVar = new v4c();
-        tkeVar.peer = v4cVar;
-        v4cVar.access_hash = j2;
-        v4cVar.id = j;
-        tkeVar.user_initiative = false;
-        ConnectionsManager.getInstance(i2).sendRequest(tkeVar, new kx0(i3, (byte) 8));
+        int i3 = yhf.w0;
+        ble bleVar = new ble();
+        bleVar.rating = i;
+        bleVar.comment = "";
+        f3c f3cVar = new f3c();
+        bleVar.peer = f3cVar;
+        f3cVar.access_hash = j2;
+        f3cVar.id = j;
+        bleVar.user_initiative = false;
+        ConnectionsManager.getInstance(i2).sendRequest(bleVar, new gx0(i3, (byte) 8));
     }
 
     public void setAudioOutput(int i) {
         CallConnection callConnection;
-        if (n21.a) {
-            qe4.b("setAudioOutput " + i);
+        if (i21.a) {
+            xc4.b("setAudioOutput " + i);
         }
         VoipAudioManager voipAudioManager = VoipAudioManager.get();
         boolean z = USE_CONNECTION_SERVICE;
@@ -6746,7 +6751,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                         try {
                             voipAudioManager.startBluetooth();
                         } catch (Throwable th) {
-                            qe4.g(th, true);
+                            xc4.g(th, true);
                         }
                     }
                     this.audioRouteToSet = 2;
@@ -6801,17 +6806,17 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         createGroupInstance(0, false, true);
     }
 
-    public void setGroupCallPeer(h4c h4cVar) {
-        ed2 ed2Var = this.groupCall;
-        if (ed2Var != null) {
-            this.groupCallPeer = h4cVar;
-            ed2Var.y(h4cVar);
-            lqb P0 = gg7.w1(this.currentAccount).P0(this.groupCall.c);
+    public void setGroupCallPeer(r2c r2cVar) {
+        jc2 jc2Var = this.groupCall;
+        if (jc2Var != null) {
+            this.groupCallPeer = r2cVar;
+            jc2Var.y(r2cVar);
+            nlb P0 = rd7.w1(this.currentAccount).P0(this.groupCall.c);
             if (P0 != null) {
-                bnc bncVar = this.groupCall.J;
-                P0.groupcall_default_join_as = bncVar;
-                if (bncVar != null) {
-                    boolean z = P0 instanceof lrb;
+                ylc ylcVar = this.groupCall.J;
+                P0.groupcall_default_join_as = ylcVar;
+                if (ylcVar != null) {
+                    boolean z = P0 instanceof rmb;
                     int i = P0.flags;
                     if (z) {
                         P0.flags = i | 32768;
@@ -6819,7 +6824,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                         P0.flags = i | 67108864;
                     }
                 } else {
-                    boolean z2 = P0 instanceof lrb;
+                    boolean z2 = P0 instanceof rmb;
                     int i2 = P0.flags;
                     if (z2) {
                         P0.flags = i2 & (-32769);
@@ -6853,23 +6858,23 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         int i;
         NativeInstance nativeInstance;
         int size;
-        xyb xybVar;
+        pwb pwbVar;
         if (this.micMute == z || this.micSwitching) {
             return;
         }
         this.micMute = z;
-        ed2 ed2Var = this.groupCall;
-        if (ed2Var != null) {
-            if (!z3 && (xybVar = (xyb) ed2Var.d.f(getSelfId())) != null && xybVar.muted && !xybVar.can_self_unmute) {
+        jc2 jc2Var = this.groupCall;
+        if (jc2Var != null) {
+            if (!z3 && (pwbVar = (pwb) jc2Var.d.f(getSelfId())) != null && pwbVar.muted && !pwbVar.can_self_unmute) {
                 z3 = true;
             }
             if (z3) {
                 voIPService = this;
-                voIPService.editCallMember(zhf.h(this.currentAccount).f(), Boolean.valueOf(z), null, null, null, null);
-                tq3 tq3Var = Utilities.e;
-                huf hufVar = new huf(voIPService, (byte) 13);
-                voIPService.updateNotificationRunnable = hufVar;
-                tq3Var.b(hufVar);
+                voIPService.editCallMember(yhf.h(this.currentAccount).f(), Boolean.valueOf(z), null, null, null, null);
+                kp3 kp3Var = Utilities.e;
+                fuf fufVar = new fuf(voIPService, (byte) 13);
+                voIPService.updateNotificationRunnable = fufVar;
+                kp3Var.b(fufVar);
                 i = 0;
                 voIPService.unmutedByHold = voIPService.micMute && z2;
                 nativeInstance = voIPService.convertingVoip;
@@ -6910,21 +6915,21 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         nativeInstance.setNoiseSuppressionEnabled(z);
     }
 
-    public void setParticipantVolume(xyb xybVar, int i) {
+    public void setParticipantVolume(pwb pwbVar, int i) {
         int i2;
         NativeInstance nativeInstance = this.tgVoip[0];
         if (nativeInstance == null) {
-            qv9 qv9Var = this.rtmpStreamPlayer;
-            if (qv9Var != null) {
-                qv9Var.b.post(new tu(qv9Var, i / 10000.0f, (byte) 6));
+            ir9 ir9Var = this.rtmpStreamPlayer;
+            if (ir9Var != null) {
+                ir9Var.b.post(new tu(ir9Var, i / 10000.0f, (byte) 6));
                 return;
             }
             return;
         }
         double d = i / 10000.0d;
-        nativeInstance.setVolume(xybVar.source, d);
-        yyb yybVar = xybVar.presentation;
-        if (yybVar == null || (i2 = yybVar.audio_source) == 0) {
+        nativeInstance.setVolume(pwbVar.source, d);
+        qwb qwbVar = pwbVar.presentation;
+        if (qwbVar == null || (i2 = qwbVar.audio_source) == 0) {
             return;
         }
         this.tgVoip[0].setVolume(i2, d);
@@ -6934,12 +6939,12 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         if (this.tgVoip[0] != null) {
             int m = this.groupCall.d.m();
             for (int i = 0; i < m; i++) {
-                xyb xybVar = (xyb) this.groupCall.d.n(i);
-                if (!xybVar.self && xybVar.source != 0 && (xybVar.can_self_unmute || !xybVar.muted)) {
-                    if (xybVar.muted_by_you) {
-                        setParticipantVolume(xybVar, 0);
+                pwb pwbVar = (pwb) this.groupCall.d.n(i);
+                if (!pwbVar.self && pwbVar.source != 0 && (pwbVar.can_self_unmute || !pwbVar.muted)) {
+                    if (pwbVar.muted_by_you) {
+                        setParticipantVolume(pwbVar, 0);
                     } else {
-                        setParticipantVolume(xybVar, gd2.H(xybVar));
+                        setParticipantVolume(pwbVar, lc2.H(pwbVar));
                     }
                 }
             }
@@ -6950,17 +6955,17 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         this.remoteSink[z ? 1 : 0].setTarget(videoSink);
     }
 
-    public void setRtmpStreamVideoOutput(pv9 pv9Var, Runnable runnable) {
-        qv9 rtmpStreamPlayer = getRtmpStreamPlayer();
+    public void setRtmpStreamVideoOutput(hr9 hr9Var, Runnable runnable) {
+        ir9 rtmpStreamPlayer = getRtmpStreamPlayer();
         if (rtmpStreamPlayer == null) {
             if (runnable != null) {
                 runnable.run();
             }
         } else {
-            if (pv9Var == null) {
-                pv9Var = this.rtmpStreamVideoSinks;
+            if (hr9Var == null) {
+                hr9Var = this.rtmpStreamVideoSinks;
             }
-            rtmpStreamPlayer.l(pv9Var, runnable);
+            rtmpStreamPlayer.l(hr9Var, runnable);
         }
     }
 
@@ -7002,7 +7007,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 return;
             }
             if (this.groupCall != null) {
-                editCallMember(zhf.h(this.currentAccount).f(), null, Boolean.valueOf(this.videoState[0] != 2), null, null, null);
+                editCallMember(yhf.h(this.currentAccount).f(), null, Boolean.valueOf(this.videoState[0] != 2), null, null, null);
             }
             checkIsNear();
             return;
@@ -7042,7 +7047,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             this.micSwitching = true;
         }
         if (this.groupCall != null) {
-            editCallMember(zhf.h(this.currentAccount).f(), Boolean.valueOf(!z2), Boolean.valueOf(this.videoState[0] != 2), null, null, new huf(this, (byte) 21));
+            editCallMember(yhf.h(this.currentAccount).f(), Boolean.valueOf(!z2), Boolean.valueOf(this.videoState[0] != 2), null, null, new fuf(this, (byte) 21));
         }
     }
 
@@ -7067,13 +7072,13 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         if (this.groupCall != null) {
             byte b = 1;
             if (this.videoState[1] == 2) {
-                ike ikeVar = new ike();
-                ed2 ed2Var = this.groupCall;
-                ikeVar.call = ed2Var.h(ed2Var.a);
-                ConnectionsManager.getInstance(this.currentAccount).sendRequest(ikeVar, new quf(this, (byte) 6));
+                qke qkeVar = new qke();
+                jc2 jc2Var = this.groupCall;
+                qkeVar.call = jc2Var.h(jc2Var.a);
+                ConnectionsManager.getInstance(this.currentAccount).sendRequest(qkeVar, new ouf(this, (byte) 6));
                 NativeInstance nativeInstance = this.tgVoip[1];
                 if (nativeInstance != null) {
-                    Utilities.e.b(new cu9(nativeInstance, b));
+                    Utilities.e.b(new tp9(nativeInstance, b));
                 }
                 this.mySource[1] = 0;
                 this.tgVoip[1] = null;
@@ -7083,7 +7088,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 }
                 this.captureDevice[1] = 0;
                 this.videoState[1] = 0;
-                ws7.f(l5.a(this.currentAccount).a).k(ws7.A2, new Object[0]);
+                jq7.f(l5.a(this.currentAccount).a).k(jq7.A2, new Object[0]);
             }
         }
     }
@@ -7108,7 +7113,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     public void switchToSpeaker() {
-        pm.i3(new huf(this, (byte) 15), 500L);
+        pm.i3(new fuf(this, (byte) 15), 500L);
     }
 
     public void toggleSpeakerphoneOrShowRouteSheet(Context context, boolean z, Integer num) {
@@ -7116,25 +7121,25 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         int i = 0;
         byte b = 1;
         if (isBluetoothHeadsetConnected() && hasEarpiece()) {
-            sy0 g = dd8.g(1, null, context, false);
-            g.R = rf6.M0(2131742672, null);
+            ny0 g = s98.g(1, null, context, false);
+            g.R = md6.M0(2131742610, null);
             g.S = true;
             g.a0 = num;
             byte b2 = 4;
             g.Z = num != null ? (byte) 4 : (byte) 0;
-            String M0 = rf6.M0(2131742907, null);
-            String M02 = rf6.M0(this.isHeadsetPlugged ? 2131742909 : 2131742910, null);
+            String M0 = md6.M0(2131742845, null);
+            String M02 = md6.M0(this.isHeadsetPlugged ? 2131742847 : 2131742848, null);
             String str = this.currentBluetoothDeviceName;
             if (str == null) {
-                str = rf6.M0(2131742911, null);
+                str = md6.M0(2131742849, null);
             }
             CharSequence[] charSequenceArr = {M0, M02, str};
             int[] iArr = {R.drawable.msg_call_speaker, this.isHeadsetPlugged ? R.drawable.calls_menu_headset : R.drawable.msg_call_earpiece, R.drawable.msg_call_bluetooth};
-            n40 n40Var = new n40(this, b2);
+            m40 m40Var = new m40(this, b2);
             g.O = charSequenceArr;
             g.P = iArr;
-            g.N = n40Var;
-            g.setOnShowListener(new p51(g, num, b));
+            g.N = m40Var;
+            g.setOnShowListener(new j51(g, num, b));
             if (z) {
                 if (Build.VERSION.SDK_INT >= 26) {
                     g.getWindow().setType(2038);
@@ -7162,7 +7167,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 } else {
                     voipAudioManager.setBluetoothOn(!voipAudioManager.isBluetoothOn());
                 }
-                voipAudioManager.isBluetoothAndSpeakerOnAsync(new wuf(this, b));
+                voipAudioManager.isBluetoothAndSpeakerOnAsync(new uuf(this, b));
                 return;
             }
             this.speakerphoneStateToSet = !this.speakerphoneStateToSet;
@@ -7212,7 +7217,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$createGroupInstance$71(TLObject tLObject, jxb jxbVar) {
+    public static /* synthetic */ void lambda$createGroupInstance$71(TLObject tLObject, bvb bvbVar) {
     }
 
     @Override // android.hardware.SensorEventListener
@@ -7223,14 +7228,14 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         if (this.privateCall == null) {
             return;
         }
-        ske skeVar = new ske();
-        v4c v4cVar = new v4c();
-        skeVar.peer = v4cVar;
-        znc zncVar = this.privateCall;
-        v4cVar.access_hash = zncVar.access_hash;
-        v4cVar.id = zncVar.id;
-        skeVar.data = bArr;
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(skeVar, null);
+        ale aleVar = new ale();
+        f3c f3cVar = new f3c();
+        aleVar.peer = f3cVar;
+        xmc xmcVar = this.privateCall;
+        f3cVar.access_hash = xmcVar.access_hash;
+        f3cVar.id = xmcVar.id;
+        aleVar.data = bArr;
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(aleVar, null);
     }
 
     private void checkIsNear() {

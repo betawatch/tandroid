@@ -1,57 +1,82 @@
 // default package
 
-import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
+import android.widget.EditText;
 import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import java.io.File;
+import org.telegram.messenger.ApplicationLoaderImpl;
+import org.telegram.messenger.a;
+import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class z3g extends FrameLayout implements tue {
-    public final wue a;
-    public final wf0 b;
-    public final TextView c;
-    public final TextView d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class z3g implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
 
-    public z3g(Context context, wue wueVar) {
-        super(context);
-        this.a = wueVar;
-        wf0 wf0Var = new wf0(context);
-        this.b = wf0Var;
-        wf0Var.setRoundRadius(pm.M(10.0f));
-        addView(wf0Var, g2i.d(28, 28.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, g2i.d(-1, -2.0f, 23, 62.0f, 0.0f, 20.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 16.0f);
-        TextView l = dd8.l(linearLayout, textView, g2i.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2), context);
-        this.d = l;
-        l.setTextSize(1, 14.0f);
-        linearLayout.addView(l, g2i.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
-        updateColors();
+    public /* synthetic */ z3g(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 
-    @Override // tue
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ave.A6));
-        hashSet.add(Integer.valueOf(ave.t6));
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(58.0f), TLObject.FLAG_30));
-    }
-
-    @Override // tue
-    public final void updateColors() {
-        int i = ave.A6;
-        wue wueVar = this.a;
-        this.c.setTextColor(ave.u0(i, wueVar));
-        this.d.setTextColor(ave.u0(ave.t6, wueVar));
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        int i = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                a4g a4gVar = (a4g) obj;
+                EditText editText = a4gVar.a;
+                TextView[] textViewArr = a4gVar.R;
+                TextView textView = textViewArr[i];
+                if (textView != null && !TextUtils.isEmpty(textView.getText())) {
+                    String charSequence = textViewArr[i].getText().toString();
+                    editText.setText(charSequence);
+                    editText.setSelection(charSequence.length());
+                    a4gVar.a();
+                    a4gVar.a();
+                    Runnable runnable = a4gVar.r;
+                    if (runnable != null) {
+                        editText.post(runnable);
+                        break;
+                    }
+                }
+                break;
+            default:
+                khf khfVar = (khf) obj;
+                int i2 = khfVar.b.i.q;
+                if (i2 != 2) {
+                    if (i2 != 3) {
+                        File g = a.a.g();
+                        if (g != null) {
+                            pm.w2(g, "Telegram.apk", "application/vnd.android.package-archive", khfVar.d, null, false);
+                            break;
+                        }
+                    } else {
+                        ((ApplicationLoaderImpl) a.a).getClass();
+                        hj0 e = hj0.e();
+                        if (e.j) {
+                            HttpGetFileTask httpGetFileTask = e.l;
+                            if (httpGetFileTask != null) {
+                                httpGetFileTask.cancel(false);
+                            }
+                            e.j = false;
+                            jq7.e().k(jq7.Z4, new Object[0]);
+                        }
+                        khfVar.updateAppUpdateViews(i, true);
+                        break;
+                    }
+                } else {
+                    ((ApplicationLoaderImpl) a.a).getClass();
+                    hj0.e().b(false);
+                    khfVar.updateAppUpdateViews(i, true);
+                    break;
+                }
+                break;
+        }
     }
 }

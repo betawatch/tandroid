@@ -1,156 +1,176 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
-import android.graphics.Typeface;
+import android.graphics.RectF;
+import android.text.TextUtils;
+import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public class c98 extends View {
-    public final Paint H;
-    public boolean I;
-    public boolean J;
-    public int a;
-    public final wue b;
-    public float c;
-    public boolean d;
-    public int e;
-    public int f;
-    public final tm h;
-    public final tm n;
-    public int r;
-    public int s;
-    public int w;
-    public int x;
-    public RadialGradient y;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class c98 extends FrameLayout {
+    public final id0 a;
+    public final xg0 b;
+    public final TextView[] c;
+    public r39 d;
+    public final e98 e;
+    public Paint f;
+    public float h;
+    public boolean n;
+    public boolean r;
+    public ValueAnimator s;
 
-    public c98(Context context, wue wueVar) {
+    public c98(Context context, e98 e98Var) {
         super(context);
-        this.c = 0.0f;
-        t43 t43Var = t43.h;
-        this.h = new tm(this, 350L, t43Var);
-        this.n = new tm(this, 350L, t43Var);
-        this.H = new Paint(1);
-        this.b = wueVar;
-        this.a = ave.u0(ave.m8, wueVar);
-        b(-1, -1, false);
-    }
-
-    public final void b(int i, int i2, boolean z) {
-        a01 a01Var;
-        wf7 wf7Var = null;
-        if (i2 >= 0 && i >= 0 && (a01Var = gg7.w1(i).L3) != null) {
-            wf7Var = a01Var.g(i2);
+        this.c = new TextView[2];
+        this.e = e98Var;
+        id0 id0Var = new id0((byte) 8, context, this);
+        this.a = id0Var;
+        id0Var.setRoundRadius(pm.M(16.0f));
+        addView(id0Var, f2i.d(32, 32.0f, 0, 12.0f, 2.0f, 0.0f, 0.0f));
+        setClipChildren(false);
+        xg0 xg0Var = new xg0(context, (byte) 3);
+        this.b = xg0Var;
+        xg0Var.setTextSize(14);
+        xg0Var.setTypeface(pm.o());
+        xg0Var.setMaxLines(1);
+        xg0Var.setEllipsizeByGradient(pm.M(4.0f));
+        xg0Var.setPivotX(0.0f);
+        jq7.i(xg0Var);
+        addView(xg0Var, f2i.d(-2, -2.0f, 0, 54.0f, 0.0f, 86.0f, 0.0f));
+        for (int i = 0; i < 2; i++) {
+            this.c[i] = new TextView(context);
+            this.c[i].setTextSize(1, 12.0f);
+            this.c[i].setMaxLines(1);
+            this.c[i].setSingleLine(true);
+            this.c[i].setEllipsize(TextUtils.TruncateAt.MIDDLE);
+            this.c[i].setTextColor(-1);
+            this.c[i].setPadding(pm.M(3.0f), 0, pm.M(3.0f), pm.M(1.0f));
+            addView(this.c[i], f2i.d(-2, -2.0f, 0, 51.0f, 18.0f, 83.0f, 0.0f));
         }
-        c(wf7Var, z);
+        this.b.setTextColor(-1);
     }
 
-    public final void c(wf7 wf7Var, boolean z) {
-        this.d = false;
-        wue wueVar = this.b;
-        if (wf7Var == null) {
-            this.d = true;
-            int u0 = ave.u0(ave.m8, wueVar);
-            this.f = u0;
-            this.e = u0;
+    public final void a(float f, Canvas canvas, RectF rectF, boolean z) {
+        boolean z2;
+        float f2;
+        n3b n3bVar;
+        e98 e98Var = this.e;
+        if ((e98Var == null || e98Var.b == null) && this.h == 0.0f) {
+            return;
+        }
+        if (e98Var == null || (n3bVar = e98Var.b) == null || n3bVar.M) {
+            if (this.n) {
+                this.n = false;
+                this.r = this.d.f < 0.2f;
+            }
+            if (!this.r) {
+                this.h = Utilities.i(this.h - ((1000.0f / pm.r) / 300.0f), 1.0f, 0.0f);
+            }
+            z2 = true;
+            f2 = 1.0f;
         } else {
-            boolean a = wueVar != null ? wueVar.a() : ave.I.o();
-            this.e = wf7Var.c(a);
-            this.f = wf7Var.d(a);
+            this.h = 1.0f;
+            f2 = n3bVar.h;
+            if (!this.n) {
+                this.n = true;
+            }
+            z2 = false;
         }
+        r39 r39Var = this.d;
+        id0 id0Var = this.a;
+        if (r39Var == null) {
+            r39 r39Var2 = new r39(id0Var);
+            this.d = r39Var2;
+            r39Var2.d(null, true, false);
+        }
+        this.d.q = 0;
+        ImageReceiver imageReceiver = id0Var.getImageReceiver();
+        float t = s98.t(1.0f, this.h, pm.M(6.0f), pm.M(3.0f));
+        this.d.f((int) (rectF.left - t), (int) (rectF.top - t), (int) (rectF.right + t), (int) (rectF.bottom + t));
+        this.d.e(true, z2 ? 1.0f : Utilities.i(f2, 1.0f, 0.0f));
+        if (this.r && z2 && this.d.f >= 0.9f) {
+            this.h = Utilities.i(this.h - ((1000.0f / pm.r) / 300.0f), 1.0f, 0.0f);
+        }
+        if (z) {
+            if (f != 1.0f) {
+                Paint t2 = c4b.t(imageReceiver, false);
+                t2.setAlpha((int) (this.h * 255.0f));
+                r39 r39Var3 = this.d;
+                r39Var3.r = t2;
+                r39Var3.a(canvas);
+            }
+            if (this.f == null) {
+                Paint paint = new Paint(1);
+                this.f = paint;
+                paint.setColor(-1);
+                this.f.setStrokeWidth(pm.M(2.0f));
+                this.f.setStyle(Paint.Style.STROKE);
+                this.f.setStrokeCap(Paint.Cap.ROUND);
+            }
+            this.f.setAlpha((int) (255.0f * f * this.h));
+            r39 r39Var4 = this.d;
+            r39Var4.r = this.f;
+            r39Var4.a(canvas);
+        }
+    }
+
+    public final void b(CharSequence charSequence, boolean z) {
+        ValueAnimator valueAnimator = this.s;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.s = null;
+        }
+        TextView[] textViewArr = this.c;
         if (!z) {
-            this.h.a(this.e, true);
-            this.n.a(this.f, true);
+            textViewArr[0].setVisibility(0);
+            textViewArr[0].setAlpha(1.0f);
+            textViewArr[0].setText(charSequence);
+            textViewArr[1].setVisibility(8);
+            textViewArr[1].setAlpha(0.0f);
+            return;
         }
-        invalidate();
+        textViewArr[1].setOnClickListener(null);
+        textViewArr[1].setText(textViewArr[0].getText());
+        textViewArr[1].setVisibility(0);
+        textViewArr[1].setAlpha(1.0f);
+        textViewArr[1].setTranslationY(0.0f);
+        textViewArr[0].setText(charSequence);
+        textViewArr[0].setVisibility(0);
+        textViewArr[0].setAlpha(0.0f);
+        textViewArr[0].setTranslationY(-pm.M(4.0f));
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.s = ofFloat;
+        ofFloat.addUpdateListener(new x46(this, (byte) 15));
+        this.s.addListener(new rr7(this, (byte) 10));
+        this.s.setInterpolator(q33.h);
+        this.s.setDuration(340L);
+        this.s.start();
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        int u0;
-        boolean z = this.d;
-        tm tmVar = this.n;
-        tm tmVar2 = this.h;
-        if (z && (this.e != (u0 = ave.u0(ave.m8, this.b)) || this.f != u0)) {
-            this.f = u0;
-            this.e = u0;
-            tmVar2.a(u0, true);
-            tmVar.a(u0, true);
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (isEnabled()) {
+            return super.dispatchTouchEvent(motionEvent);
         }
-        int a = tmVar2.a(this.e, false);
-        int a2 = tmVar.a(this.f, false);
-        RadialGradient radialGradient = this.y;
-        Paint paint = this.H;
-        if (radialGradient == null || this.r != a || this.s != a2 || this.w != getWidth() || this.x != getHeight()) {
-            this.w = getWidth();
-            this.x = getHeight();
-            float f = this.w;
-            float f2 = f / 2.0f;
-            float f3 = this.x;
-            float f4 = f3 * 0.4f;
-            Typeface typeface = pm.a;
-            float f5 = f - 0.0f;
-            float f6 = f3 - 0.0f;
-            float sqrt = ((float) Math.sqrt((f6 * f6) + (f5 * f5))) * 0.75f;
-            this.s = a2;
-            this.r = a;
-            RadialGradient radialGradient2 = new RadialGradient(f2, f4, sqrt, new int[]{a2, a}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-            this.y = radialGradient2;
-            paint.setShader(radialGradient2);
-            a();
-        }
-        if (this.c >= 1.0f || this.I) {
-            canvas2 = canvas;
-        } else {
-            canvas2 = canvas;
-            canvas2.drawColor(this.a);
-        }
-        paint.setAlpha(this.I ? ws7.d4 : (int) (this.c * 255.0f));
-        canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+        return false;
     }
 
-    public int getActionBarButtonColor() {
-        int i = ave.p8;
-        wue wueVar = this.b;
-        return en2.f(this.c, ave.u0(i, wueVar), this.d ? ave.u0(i, wueVar) : -1);
+    public void setOnSubtitleClick(View.OnClickListener onClickListener) {
+        TextView[] textViewArr = this.c;
+        textViewArr[0].setOnClickListener(onClickListener);
+        textViewArr[0].setClickable(onClickListener != null);
+        textViewArr[0].setBackground(onClickListener == null ? null : eve.d0(822083583, 7, -1));
     }
 
-    public int getColor() {
-        return en2.f(this.c, ave.u0(ave.m8, this.b), en2.f(0.75f, this.h.c, this.n.c));
-    }
-
-    public int getTabsViewBackgroundColor() {
-        int i = ave.m8;
-        wue wueVar = this.b;
-        int u0 = pm.B(ave.u0(i, wueVar)) > 0.721f ? ave.u0(ave.p8, wueVar) : ave.a(0.08f, -0.08f, ave.u0(i, wueVar));
-        tm tmVar = this.h;
-        int i2 = tmVar.c;
-        tm tmVar2 = this.n;
-        return en2.f(this.c, u0, pm.B(en2.f(0.75f, i2, tmVar2.c)) > 0.721f ? ave.u0(ave.p6, wueVar) : ave.a(0.08f, -0.08f, en2.f(0.75f, tmVar.c, tmVar2.c)));
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (!this.J) {
-            i2 = View.MeasureSpec.makeMeasureSpec(pm.M(230.0f) + pm.m, TLObject.FLAG_30);
-        }
-        super.onMeasure(i, i2);
-    }
-
-    public void setProgressToGradient(float f) {
-        if (Math.abs(this.c - f) > 0.001f) {
-            this.c = f;
-            a();
-            invalidate();
-        }
-    }
-
-    public void a() {
+    public void setSubtitle(CharSequence charSequence) {
+        b(charSequence, false);
     }
 }

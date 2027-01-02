@@ -2,43 +2,31 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLParseException;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class mcd extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public String address;
-    private int flags;
-    public byte[] public_key;
-    public long user_id;
+public class mcd extends hcd {
+    public dcd action;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "walletUserAddress";
+        return "walletTransactionPeerStaking";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        if (TLObject.hasFlag(readInt32, 1)) {
-            this.user_id = inputSerializedData.readInt64(z);
+        dcd dcdVar = readInt32 != 253279603 ? readInt32 != 887385256 ? readInt32 != 1438248251 ? null : dcd.a : dcd.c : dcd.b;
+        if (dcdVar == null) {
+            TLParseException.doThrowOrLog(inputSerializedData, "WalletStakingAction", readInt32, z);
         }
-        this.address = inputSerializedData.readString(z);
-        this.public_key = inputSerializedData.readByteArray(z);
+        this.action = dcdVar;
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-25628980);
-        int flag = TLObject.setFlag(this.flags, 1, this.user_id != 0);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt64(this.user_id);
-        }
-        outputSerializedData.writeString(this.address);
-        outputSerializedData.writeByteArray(this.public_key);
+        outputSerializedData.writeInt32(-1619557385);
+        outputSerializedData.writeInt32(this.action.constructor);
     }
 }

@@ -1,50 +1,45 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class knc extends TLObject {
-    public fjc android_sound;
-    public int flags;
-    public fjc ios_sound;
-    public int mute_until;
-    public fjc other_sound;
-    public boolean show_previews;
-    public boolean silent;
-    public fjc stories_android_sound;
-    public boolean stories_hide_sender;
-    public fjc stories_ios_sound;
-    public boolean stories_muted;
-    public fjc stories_other_sound;
+public final class knc extends xmc {
+    private int flags;
 
-    public static knc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject mncVar;
-        switch (i) {
-            case -1923214866:
-                mncVar = new mnc((byte) 2);
-                break;
-            case lnc.constructor /* -1721619444 */:
-                mncVar = new lnc();
-                break;
-            case TLRPC.TL_peerNotifySettings_layer77.constructor /* -1697798976 */:
-                mncVar = new TLRPC.TL_peerNotifySettings_layer77();
-                break;
-            case -1472527322:
-                mncVar = new mnc((byte) 1);
-                break;
-            case -1353671392:
-                mncVar = new mnc((byte) 0);
-                break;
-            case TLRPC.TL_peerNotifySettingsEmpty_layer77.constructor /* 1889961234 */:
-                mncVar = new TLRPC.TL_peerNotifySettingsEmpty_layer77();
-                break;
-            default:
-                mncVar = null;
-                break;
-        }
-        return (knc) TLObject.TLdeserialize("PeerNotifySettings", mncVar, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "phoneCallRequested";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.video = TLObject.hasFlag(readInt32, 64);
+        this.id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
+        this.date = inputSerializedData.readInt32(z);
+        this.admin_id = inputSerializedData.readInt64(z);
+        this.participant_id = inputSerializedData.readInt64(z);
+        this.g_a_hash = inputSerializedData.readByteArray(z);
+        this.protocol = dnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(347139340);
+        int flag = TLObject.setFlag(this.flags, 64, this.video);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt64(this.access_hash);
+        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeInt64(this.admin_id);
+        outputSerializedData.writeInt64(this.participant_id);
+        outputSerializedData.writeByteArray(this.g_a_hash);
+        this.protocol.serializeToStream(outputSerializedData);
     }
 }

@@ -11,33 +11,33 @@ import java.util.List;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class tt extends e implements ss7 {
+public final class tt extends e implements fq7 {
     public int H;
     public int I;
     public int J;
     public int K;
     public final byte L;
     public boolean M;
-    public final bm6 a;
+    public final xj6 a;
     public st b;
-    public j44 c;
-    public l86 d;
-    public rb9 e;
+    public q24 c;
+    public h66 d;
+    public a89 e;
     public final HashSet f;
     public final ArrayList h;
     public boolean n;
     public boolean r;
     public boolean s;
-    public cf2 w;
+    public he2 w;
     public int x;
     public int y;
 
     /* JADX WARN: Multi-variable type inference failed */
     public tt(int i) {
         super(null);
-        this.a = new bm6();
+        this.a = new xj6();
         this.f = new HashSet();
         this.h = new ArrayList();
         this.L = i;
@@ -46,91 +46,91 @@ public final class tt extends e implements ss7 {
     @Override // org.telegram.ui.ActionBar.e
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(ave.xi));
-        hashSet.add(Integer.valueOf(ave.Bi));
-        hashSet.add(Integer.valueOf(ave.Ai));
-        hashSet.add(Integer.valueOf(ave.v6));
-        hashSet.add(Integer.valueOf(ave.t6));
-        hashSet.add(Integer.valueOf(ave.A6));
-        hashSet.add(Integer.valueOf(ave.X6));
-        hashSet.add(Integer.valueOf(ave.c6));
-        hashSet.add(Integer.valueOf(ave.n8));
-        hashSet.add(Integer.valueOf(ave.u8));
-        hashSet.add(Integer.valueOf(ave.p8));
-        hashSet.add(Integer.valueOf(ave.m8));
-        hashSet.add(Integer.valueOf(ave.X5));
+        hashSet.add(Integer.valueOf(eve.xi));
+        hashSet.add(Integer.valueOf(eve.Bi));
+        hashSet.add(Integer.valueOf(eve.Ai));
+        hashSet.add(Integer.valueOf(eve.v6));
+        hashSet.add(Integer.valueOf(eve.t6));
+        hashSet.add(Integer.valueOf(eve.A6));
+        hashSet.add(Integer.valueOf(eve.X6));
+        hashSet.add(Integer.valueOf(eve.c6));
+        hashSet.add(Integer.valueOf(eve.n8));
+        hashSet.add(Integer.valueOf(eve.u8));
+        hashSet.add(Integer.valueOf(eve.p8));
+        hashSet.add(Integer.valueOf(eve.m8));
+        hashSet.add(Integer.valueOf(eve.X5));
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final View createView(Context context) {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        poa poaVar = this.simpleActionBar;
+        sja sjaVar = this.simpleActionBar;
         byte b = 5;
         byte b2 = this.L;
         if (b2 == 0) {
-            poaVar.setTitle(rf6.M0(2131754081, null));
+            sjaVar.setTitle(md6.M0(2131754081, null));
         } else if (b2 == 5) {
-            poaVar.setTitle(rf6.M0(2131754087, null));
+            sjaVar.setTitle(md6.M0(2131754087, null));
         } else {
-            poaVar.setTitle(rf6.M0(2131754086, null));
+            sjaVar.setTitle(md6.M0(2131754086, null));
         }
         this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 2));
         this.b = new st((byte) 0, context, (Object) this);
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
-        j44 j44Var = new j44(context, null);
-        this.c = j44Var;
+        q24 q24Var = new q24(context, null);
+        this.c = q24Var;
         if (b2 == 0) {
-            j44Var.setText(rf6.M0(2131754078, null));
+            q24Var.setText(md6.M0(2131754078, null));
         } else {
-            j44Var.setText(rf6.M0(2131754083, null));
+            q24Var.setText(md6.M0(2131754083, null));
         }
         boolean z = this.M;
-        j44 j44Var2 = this.c;
+        q24 q24Var2 = this.c;
         if (z) {
-            j44Var2.b();
+            q24Var2.b();
         } else {
-            j44Var2.c();
+            q24Var2.c();
         }
-        rb9 rb9Var = new rb9(context, null);
-        this.e = rb9Var;
-        rb9Var.setFocusable(true);
+        a89 a89Var = new a89(context, null);
+        this.e = a89Var;
+        a89Var.setFocusable(true);
         this.e.setEmptyView(this.c);
-        rb9 rb9Var2 = this.e;
-        l86 l86Var = new l86(1, false);
-        this.d = l86Var;
-        rb9Var2.setLayoutManager(l86Var);
+        a89 a89Var2 = this.e;
+        h66 h66Var = new h66(1, false);
+        this.d = h66Var;
+        a89Var2.setLayoutManager(h66Var);
         this.e.z1();
         this.e.setSectionsDrawBackground(true);
-        frameLayout.addView(this.e, g2i.c(-1.0f, -1));
-        frameLayout.addView(this.c, g2i.c(-1.0f, -1));
+        frameLayout.addView(this.e, f2i.c(-1.0f, -1));
+        frameLayout.addView(this.c, f2i.c(-1.0f, -1));
         this.e.setAdapter(this.b);
         this.e.setOnItemClickListener(new t(this, b));
         this.e.setOnScrollListener(new x(this, (byte) 3));
         return this.fragmentView;
     }
 
-    @Override // ss7
+    @Override // fq7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        rb9 rb9Var;
+        a89 a89Var;
         rt rtVar;
-        szc stickersSet;
+        vzc stickersSet;
         ArrayList arrayList;
-        if (i != ws7.a1) {
-            if (i != ws7.z0 || (rb9Var = this.e) == null) {
+        if (i != jq7.a1) {
+            if (i != jq7.z0 || (a89Var = this.e) == null) {
                 return;
             }
-            int childCount = rb9Var.getChildCount();
+            int childCount = a89Var.getChildCount();
             for (int i3 = 0; i3 < childCount; i3++) {
                 View childAt = this.e.getChildAt(i3);
                 if ((childAt instanceof rt) && (stickersSet = (rtVar = (rt) childAt).getStickersSet()) != null) {
-                    boolean E0 = cw6.e0(this.currentAccount).E0(stickersSet.set.id, true);
+                    boolean E0 = ut6.e0(this.currentAccount).E0(stickersSet.set.id, true);
                     if (E0) {
                         this.a.l(stickersSet.set.id);
-                        w09 w09Var = rtVar.f;
-                        if (w09Var != null) {
-                            w09Var.a(false, true);
+                        nx8 nx8Var = rtVar.f;
+                        if (nx8Var != null) {
+                            nx8Var.a(false, true);
                         }
                     }
                     rtVar.a(E0, true, false);
@@ -151,7 +151,7 @@ public final class tt extends e implements ss7 {
                 if (i4 >= size2) {
                     break;
                 }
-                if (((szc) arrayList.get(i4)).set.id == ((szc) arrayList2.get(size)).set.id) {
+                if (((vzc) arrayList.get(i4)).set.id == ((vzc) arrayList2.get(size)).set.id) {
                     arrayList2.remove(size);
                     break;
                 }
@@ -163,7 +163,7 @@ public final class tt extends e implements ss7 {
             return;
         }
         arrayList.addAll(0, arrayList2);
-        k0();
+        j0();
         st stVar = this.b;
         if (stVar != null) {
             stVar.p(this.y, arrayList2.size());
@@ -171,44 +171,79 @@ public final class tt extends e implements ss7 {
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final rb9 getListViewForSimpleGlass() {
+    public final a89 getListViewForSimpleGlass() {
         return this.e;
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new dwe(this.c, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (cwe) null, ave.W6));
-        j44 j44Var = this.c;
-        int i = ave.b6;
-        arrayList.add(new dwe(j44Var, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (cwe) null, i));
-        arrayList.add(new dwe(this.e, 0, new Class[]{fe6.class}, new String[]{"progressBar"}, (Drawable[]) null, (cwe) null, i));
-        arrayList.add(new dwe(this.e, 196608, new Class[]{rt.class}, new String[]{"addButton"}, (Drawable[]) null, (cwe) null, ave.zi));
+        arrayList.add(new hwe(this.c, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (gwe) null, eve.W6));
+        q24 q24Var = this.c;
+        int i = eve.b6;
+        arrayList.add(new hwe(q24Var, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (gwe) null, i));
+        arrayList.add(new hwe(this.e, 0, new Class[]{dc6.class}, new String[]{"progressBar"}, (Drawable[]) null, (gwe) null, i));
+        arrayList.add(new hwe(this.e, 196608, new Class[]{rt.class}, new String[]{"addButton"}, (Drawable[]) null, (gwe) null, eve.zi));
         return arrayList;
     }
 
-    public final void i0() {
+    public final void h0() {
         if (this.M || this.r) {
             return;
         }
         byte b = 1;
         this.M = true;
-        j44 j44Var = this.c;
-        if (j44Var != null && !this.n) {
-            j44Var.b();
+        q24 q24Var = this.c;
+        if (q24Var != null && !this.n) {
+            q24Var.b();
         }
         st stVar = this.b;
         if (stVar != null) {
             stVar.f();
         }
-        g9e g9eVar = new g9e();
+        l9e l9eVar = new l9e();
         ArrayList arrayList = this.h;
-        g9eVar.offset_id = arrayList.isEmpty() ? 0L : ((szc) c50.g(1, arrayList)).set.id;
-        g9eVar.limit = 15;
+        l9eVar.offset_id = arrayList.isEmpty() ? 0L : ((vzc) b50.g(1, arrayList)).set.id;
+        l9eVar.limit = 15;
         byte b2 = this.L;
-        g9eVar.masks = b2 == 1;
-        g9eVar.emojis = b2 == 5;
-        getConnectionsManager().bindRequestToGuid(getConnectionsManager().sendRequest(g9eVar, new hg(this, b)), this.classGuid);
+        l9eVar.masks = b2 == 1;
+        l9eVar.emojis = b2 == 5;
+        getConnectionsManager().bindRequestToGuid(getConnectionsManager().sendRequest(l9eVar, new jg(this, b)), this.classGuid);
+    }
+
+    public final void i0(fld fldVar) {
+        if (this.s) {
+            this.w = new he2(this, fldVar, (byte) 26);
+            return;
+        }
+        ArrayList<vzc> arrayList = fldVar.sets;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            vzc vzcVar = arrayList.get(i2);
+            i2++;
+            vzc vzcVar2 = vzcVar;
+            Long valueOf = Long.valueOf(vzcVar2.set.id);
+            HashSet hashSet = this.f;
+            if (!hashSet.contains(valueOf)) {
+                hashSet.add(Long.valueOf(vzcVar2.set.id));
+                this.h.add(vzcVar2);
+                i++;
+            }
+        }
+        this.r = i <= 0;
+        this.M = false;
+        this.n = true;
+        q24 q24Var = this.c;
+        if (q24Var != null) {
+            q24Var.c();
+        }
+        j0();
+        st stVar = this.b;
+        if (stVar != null) {
+            stVar.f();
+        }
     }
 
     @Override // org.telegram.ui.ActionBar.e
@@ -216,42 +251,7 @@ public final class tt extends e implements ss7 {
         return true;
     }
 
-    public final void j0(bld bldVar) {
-        if (this.s) {
-            this.w = new cf2(this, bldVar, (byte) 26);
-            return;
-        }
-        ArrayList<szc> arrayList = bldVar.sets;
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            szc szcVar = arrayList.get(i2);
-            i2++;
-            szc szcVar2 = szcVar;
-            Long valueOf = Long.valueOf(szcVar2.set.id);
-            HashSet hashSet = this.f;
-            if (!hashSet.contains(valueOf)) {
-                hashSet.add(Long.valueOf(szcVar2.set.id));
-                this.h.add(szcVar2);
-                i++;
-            }
-        }
-        this.r = i <= 0;
-        this.M = false;
-        this.n = true;
-        j44 j44Var = this.c;
-        if (j44Var != null) {
-            j44Var.c();
-        }
-        k0();
-        st stVar = this.b;
-        if (stVar != null) {
-            stVar.f();
-        }
-    }
-
-    public final void k0() {
+    public final void j0() {
         int i;
         this.K = 0;
         ArrayList arrayList = this.h;
@@ -290,18 +290,18 @@ public final class tt extends e implements ss7 {
     @Override // org.telegram.ui.ActionBar.e
     public final boolean onFragmentCreate() {
         super.onFragmentCreate();
-        i0();
-        k0();
-        ws7.f(this.currentAccount).b(this, ws7.a1);
-        ws7.f(this.currentAccount).b(this, ws7.z0);
+        h0();
+        j0();
+        jq7.f(this.currentAccount).b(this, jq7.a1);
+        jq7.f(this.currentAccount).b(this, jq7.z0);
         return true;
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
-        ws7.f(this.currentAccount).n(this, ws7.a1);
-        ws7.f(this.currentAccount).n(this, ws7.z0);
+        jq7.f(this.currentAccount).n(this, jq7.a1);
+        jq7.f(this.currentAccount).n(this, jq7.z0);
     }
 
     @Override // org.telegram.ui.ActionBar.e
@@ -316,21 +316,21 @@ public final class tt extends e implements ss7 {
     @Override // org.telegram.ui.ActionBar.e
     public final void onThemeColorsChanged() {
         try {
-            j44 j44Var = this.c;
-            if (j44Var != null) {
-                j44Var.setProgressBarColor(ave.v0(null, ave.b6, false));
+            q24 q24Var = this.c;
+            if (q24Var != null) {
+                q24Var.setProgressBarColor(eve.v0(null, eve.b6, false));
             }
         } catch (Exception e) {
-            qe4.g(e, true);
+            xc4.g(e, true);
         }
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onTransitionAnimationEnd(boolean z, boolean z2) {
         this.s = false;
-        cf2 cf2Var = this.w;
-        if (cf2Var != null) {
-            cf2Var.run();
+        he2 he2Var = this.w;
+        if (he2Var != null) {
+            he2Var.run();
             this.w = null;
         }
     }

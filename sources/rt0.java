@@ -1,40 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.io.Serializable;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class rt0 extends z77 {
-    public trc D3;
-    public final /* synthetic */ boolean E3;
-    public final /* synthetic */ pmb F3;
+public final /* synthetic */ class rt0 implements s84, mia, pia, te, vjf {
+    public final /* synthetic */ du0 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rt0(int i, thc thcVar, boolean z, pmb pmbVar) {
-        super(i, thcVar, true, true);
-        this.E3 = z;
-        this.F3 = pmbVar;
+    public /* synthetic */ rt0(du0 du0Var) {
+        this.a = du0Var;
     }
 
-    @Override // z77
-    public final trc H0() {
-        if (!this.E3) {
-            return super.H0();
+    @Override // s84
+    public final void K(int i, float f, float f2, t84 t84Var) {
+        this.a.G0();
+    }
+
+    @Override // mia
+    public final int b() {
+        return this.a.n;
+    }
+
+    @Override // pia
+    public final float e(RecyclerView recyclerView) {
+        return ria.j(recyclerView);
+    }
+
+    @Override // pia
+    public final RecyclerView i(View view) {
+        du0 du0Var = this.a;
+        if (du0Var.a) {
+            return ((cu0) view).c;
         }
-        trc trcVar = this.D3;
-        if (trcVar != null) {
-            return trcVar;
-        }
-        trc n = q9g.n(q9g.w(this.K1, this.F3));
-        this.D3 = n;
-        return n;
+        du0Var.O.getClass();
+        return ((lxa) view).a;
     }
 
-    @Override // z77
-    public final boolean b4() {
-        return false;
+    @Override // vjf
+    public final void l(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.D0((zef) obj);
     }
 
-    @Override // z77
-    public final boolean c4() {
-        return false;
+    @Override // pia
+    public final /* synthetic */ void o(RecyclerView recyclerView) {
+        s98.a(recyclerView);
+    }
+
+    @Override // te
+    public final void r(bf bfVar, int i) {
+        du0 du0Var = this.a;
+        du0Var.getClass();
+        du0Var.presentFragment(new mef(6, null));
+    }
+
+    @Override // s84
+    public final void f0(float f, int i) {
     }
 }

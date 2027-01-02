@@ -1,9 +1,6 @@
 // default package
 
-import android.R;
-
-/* loaded from: classes.dex */
-public abstract class t69 {
-    public static final int[] a = {R.attr.name, R.attr.id, R.attr.tag};
-    public static final int[] b = {R.attr.name, R.attr.tag};
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public interface t69 {
 }

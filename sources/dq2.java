@@ -1,70 +1,49 @@
 // default package
 
-import java.util.concurrent.CancellationException;
+import android.util.Log;
+import com.google.firebase.components.ComponentRegistrar;
+import java.lang.reflect.InvocationTargetException;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class dq2 {
-    public final Object a;
-    public final tb1 b;
-    public final xu4 c;
-    public final Object d;
-    public final Throwable e;
+public final /* synthetic */ class dq2 implements oy8 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ dq2(Object obj, tb1 tb1Var, xu4 xu4Var, CancellationException cancellationException, int i) {
-        this(obj, (i & 2) != 0 ? null : tb1Var, (i & 4) != 0 ? null : xu4Var, (Object) null, (i & 16) != 0 ? null : cancellationException);
+    public /* synthetic */ dq2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r8v2, types: [java.lang.Throwable] */
-    public static dq2 a(dq2 dq2Var, tb1 tb1Var, CancellationException cancellationException, int i) {
-        Object obj = dq2Var.a;
-        if ((i & 2) != 0) {
-            tb1Var = dq2Var.b;
+    @Override // oy8
+    public final Object get() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                String str = (String) obj;
+                try {
+                    Class<?> cls = Class.forName(str);
+                    if (ComponentRegistrar.class.isAssignableFrom(cls)) {
+                        return (ComponentRegistrar) cls.getDeclaredConstructor(null).newInstance(null);
+                    }
+                    throw new ut5("Class " + str + " is not an instance of com.google.firebase.components.ComponentRegistrar");
+                } catch (ClassNotFoundException unused) {
+                    Log.w("ComponentDiscovery", "Class " + str + " is not an found.");
+                    return null;
+                } catch (IllegalAccessException e) {
+                    throw new ut5(tm6.p("Could not instantiate ", str, "."), e);
+                } catch (InstantiationException e2) {
+                    throw new ut5(tm6.p("Could not instantiate ", str, "."), e2);
+                } catch (NoSuchMethodException e3) {
+                    throw new ut5(b50.i("Could not instantiate ", str), e3);
+                } catch (InvocationTargetException e4) {
+                    throw new ut5(b50.i("Could not instantiate ", str), e4);
+                }
+            case 1:
+                return (ComponentRegistrar) obj;
+            default:
+                return new nn5((xi4) obj);
         }
-        tb1 tb1Var2 = tb1Var;
-        xu4 xu4Var = dq2Var.c;
-        Object obj2 = dq2Var.d;
-        CancellationException cancellationException2 = cancellationException;
-        if ((i & 16) != 0) {
-            cancellationException2 = dq2Var.e;
-        }
-        return new dq2(obj, tb1Var2, xu4Var, obj2, cancellationException2);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof dq2)) {
-            return false;
-        }
-        dq2 dq2Var = (dq2) obj;
-        return lv5.a(this.a, dq2Var.a) && lv5.a(this.b, dq2Var.b) && lv5.a(this.c, dq2Var.c) && lv5.a(this.d, dq2Var.d) && lv5.a(this.e, dq2Var.e);
-    }
-
-    public final int hashCode() {
-        Object obj = this.a;
-        int hashCode = (obj == null ? 0 : obj.hashCode()) * 31;
-        tb1 tb1Var = this.b;
-        int hashCode2 = (hashCode + (tb1Var == null ? 0 : tb1Var.hashCode())) * 31;
-        xu4 xu4Var = this.c;
-        int hashCode3 = (hashCode2 + (xu4Var == null ? 0 : xu4Var.hashCode())) * 31;
-        Object obj2 = this.d;
-        int hashCode4 = (hashCode3 + (obj2 == null ? 0 : obj2.hashCode())) * 31;
-        Throwable th = this.e;
-        return hashCode4 + (th != null ? th.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "CompletedContinuation(result=" + this.a + ", cancelHandler=" + this.b + ", onCancellation=" + this.c + ", idempotentResume=" + this.d + ", cancelCause=" + this.e + ')';
-    }
-
-    public dq2(Object obj, tb1 tb1Var, xu4 xu4Var, Object obj2, Throwable th) {
-        this.a = obj;
-        this.b = tb1Var;
-        this.c = xu4Var;
-        this.d = obj2;
-        this.e = th;
     }
 }

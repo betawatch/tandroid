@@ -6,26 +6,41 @@ import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class y1e extends TLMethod {
-    public c0c channel;
-    public String username;
+    public g6c bot;
+    public h1d custom_description;
+    public boolean enabled;
+    private int flags;
+    public r2c peer;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new isd((byte) 25));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "channels.checkUsername";
+        return "bots.setCustomVerification";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(283557164);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.username);
+        outputSerializedData.writeInt32(-191600809);
+        int flag = TLObject.setFlag(this.flags, 2, this.enabled);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 1, this.bot != null);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.custom_description != null);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.bot.serializeToStream(outputSerializedData);
+        }
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.custom_description.serializeToStream(outputSerializedData);
+        }
     }
 }

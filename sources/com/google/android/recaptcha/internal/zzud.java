@@ -4,7 +4,7 @@ import java.util.AbstractList;
 import java.util.Arrays;
 import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 final class zzud extends zzpz implements RandomAccess {
     private static final Object[] zza;
@@ -31,12 +31,12 @@ final class zzud extends zzpz implements RandomAccess {
     }
 
     private final String zzh(int i) {
-        return c50.h(i, this.zzd, "Index:", ", Size:");
+        return b50.h(i, this.zzd, "Index:", ", Size:");
     }
 
     private final void zzi(int i) {
         if (i < 0 || i >= this.zzd) {
-            lq3.d(zzh(i));
+            cp3.d(zzh(i));
         }
     }
 
@@ -45,7 +45,7 @@ final class zzud extends zzpz implements RandomAccess {
         int i2;
         zza();
         if (i < 0 || i > (i2 = this.zzd)) {
-            lq3.d(zzh(i));
+            cp3.d(zzh(i));
             return;
         }
         int i3 = i + 1;
@@ -105,7 +105,7 @@ final class zzud extends zzpz implements RandomAccess {
         if (i >= this.zzd) {
             return new zzud(i == 0 ? zza : Arrays.copyOf(this.zzc, i), this.zzd, true);
         }
-        h58.d();
+        r28.d();
         return null;
     }
 

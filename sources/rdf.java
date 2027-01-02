@@ -1,29 +1,97 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.text.Layout;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class rdf {
-    public final String a;
-    public final float b;
-    public final float c;
-    public final int d;
-    public final int e;
-    public final float f;
-    public final float g;
-    public final int h;
-    public final float i;
-    public final int j;
+    public String a;
+    public int b;
+    public boolean c;
+    public int d;
+    public boolean e;
+    public float k;
+    public String l;
+    public Layout.Alignment o;
+    public Layout.Alignment p;
+    public jse r;
+    public String t;
+    public String u;
+    public String v;
+    public int f = -1;
+    public int g = -1;
+    public int h = -1;
+    public int i = -1;
+    public int j = -1;
+    public int m = -1;
+    public int n = -1;
+    public int q = -1;
+    public float s = Float.MAX_VALUE;
 
-    public rdf(String str, float f, float f2, int i, int i2, float f3, float f4, int i3, float f5, int i4) {
-        this.a = str;
-        this.b = f;
-        this.c = f2;
-        this.d = i;
-        this.e = i2;
-        this.f = f3;
-        this.g = f4;
-        this.h = i3;
-        this.i = f5;
-        this.j = i4;
+    public final void a(rdf rdfVar) {
+        int i;
+        Layout.Alignment alignment;
+        Layout.Alignment alignment2;
+        String str;
+        if (rdfVar != null) {
+            if (!this.c && rdfVar.c) {
+                this.b = rdfVar.b;
+                this.c = true;
+            }
+            if (this.h == -1) {
+                this.h = rdfVar.h;
+            }
+            if (this.i == -1) {
+                this.i = rdfVar.i;
+            }
+            if (this.a == null && (str = rdfVar.a) != null) {
+                this.a = str;
+            }
+            if (this.f == -1) {
+                this.f = rdfVar.f;
+            }
+            if (this.g == -1) {
+                this.g = rdfVar.g;
+            }
+            if (this.n == -1) {
+                this.n = rdfVar.n;
+            }
+            if (this.o == null && (alignment2 = rdfVar.o) != null) {
+                this.o = alignment2;
+            }
+            if (this.p == null && (alignment = rdfVar.p) != null) {
+                this.p = alignment;
+            }
+            if (this.q == -1) {
+                this.q = rdfVar.q;
+            }
+            if (this.j == -1) {
+                this.j = rdfVar.j;
+                this.k = rdfVar.k;
+            }
+            if (this.r == null) {
+                this.r = rdfVar.r;
+            }
+            if (this.s == Float.MAX_VALUE) {
+                this.s = rdfVar.s;
+            }
+            if (this.t == null) {
+                this.t = rdfVar.t;
+            }
+            if (this.u == null) {
+                this.u = rdfVar.u;
+            }
+            if (this.v == null) {
+                this.v = rdfVar.v;
+            }
+            if (!this.e && rdfVar.e) {
+                this.d = rdfVar.d;
+                this.e = true;
+            }
+            if (this.m != -1 || (i = rdfVar.m) == -1) {
+                return;
+            }
+            this.m = i;
+        }
     }
 }

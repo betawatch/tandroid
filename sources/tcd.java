@@ -1,79 +1,35 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class tcd extends TLObject {
-    public ArrayList<ucd> attributes = new ArrayList<>();
-    public String author;
-    public vjc cached_page;
-    public int date;
-    public String description;
-    public String display_url;
-    public String displayedText;
-    public TLRPC.Document document;
-    public int embed_height;
-    public String embed_url;
-    public int embed_width;
-    public int flags;
-    public int hash;
-    public long id;
-    public TLRPC.Photo photo;
-    public String site_name;
-    public String title;
-    public String type;
-    public String url;
-    public boolean video_cover_photo;
+public class tcd extends scd {
+    public long access_hash;
 
-    public static tcd TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        tcd iddVar;
-        switch (i) {
-            case -2054908813:
-                iddVar = new idd();
-                break;
-            case -1558273867:
-                iddVar = new mdd();
-                iddVar.hash = 0;
-                break;
-            case -1328464313:
-                iddVar = new jdd();
-                break;
-            case -981018084:
-                iddVar = new kdd();
-                break;
-            case -897446185:
-                iddVar = new ndd();
-                iddVar.hash = 0;
-                break;
-            case TLRPC.TL_webPageUrlPending.constructor /* -736472729 */:
-                iddVar = new TLRPC.TL_webPageUrlPending();
-                break;
-            case edd.constructor /* -392411726 */:
-                iddVar = new edd();
-                break;
-            case -350980120:
-                iddVar = new gdd();
-                break;
-            case TLRPC.TL_webPage_layer107.constructor /* -94051982 */:
-                iddVar = new TLRPC.TL_webPage_layer107();
-                break;
-            case 555358088:
-                iddVar = new fdd();
-                break;
-            case 1594340540:
-                iddVar = new ldd();
-                break;
-            case 1930545681:
-                iddVar = new hdd();
-                break;
-            default:
-                iddVar = null;
-                break;
-        }
-        return (tcd) TLObject.TLdeserialize("WebPage", iddVar, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "webDocument";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.url = inputSerializedData.readString(z);
+        this.access_hash = inputSerializedData.readInt64(z);
+        this.size = inputSerializedData.readInt32(z);
+        this.mime_type = inputSerializedData.readString(z);
+        this.attributes = Vector.deserialize(inputSerializedData, new fce((byte) 18), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(475467473);
+        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeInt64(this.access_hash);
+        outputSerializedData.writeInt32(this.size);
+        outputSerializedData.writeString(this.mime_type);
+        Vector.serialize(outputSerializedData, this.attributes);
     }
 }

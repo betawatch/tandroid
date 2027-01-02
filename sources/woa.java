@@ -1,186 +1,88 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class woa extends t7 {
-    public final voa F0;
-    public boolean G0;
-    public p7 H0;
-    public boolean I0;
-    public boolean J0;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class woa implements gf3 {
+    public final char a;
+    public int b = 0;
+    public final LinkedList c = new LinkedList();
 
-    public woa(Context context, voa voaVar, int i, int i2, boolean z, wue wueVar) {
-        super(context, null, i, i2, z, wueVar);
-        this.I0 = true;
-        this.J0 = true;
-        this.F0 = voaVar;
-        setDelegate(new toa(voaVar));
+    public woa(char c) {
+        this.a = c;
     }
 
-    @Override // t7
-    public final void G() {
-        p7 p7Var = this.H0;
-        if (p7Var != null) {
-            p7Var.k(getSearchField());
-        }
-    }
-
-    @Override // t7
-    public final void H(boolean z) {
-        this.F0.a.V(z, true);
-    }
-
-    @Override // t7
-    public final t7 L(p7 p7Var) {
-        this.H0 = p7Var;
-        return this;
-    }
-
-    @Override // t7
-    public final t7 N() {
-        O();
-        return this;
-    }
-
-    @Override // t7
-    public final t7 O() {
-        this.G0 = true;
-        this.F0.a.setSearchItem(this);
-        return this;
-    }
-
-    @Override // t7
-    public final void Q(CharSequence charSequence, boolean z) {
-        this.F0.a.setSearchFieldText(charSequence);
-    }
-
-    @Override // t7
-    public final boolean U(boolean z) {
-        poa poaVar = this.F0.a;
-        if (!poaVar.Q) {
-            return poaVar.V(z, true);
-        }
-        poaVar.y(z);
-        return false;
-    }
-
-    public final void Y() {
-        if (this.I0) {
-            return;
-        }
-        super.setVisibility(8);
-    }
-
-    public final void Z(boolean z, boolean z2) {
-        boolean z3 = this.I0;
-        voa voaVar = this.F0;
-        if (z3 == z) {
-            if (!z && !z2 && getVisibility() != 8) {
-                super.setVisibility(8);
-                voaVar.f = true;
-                voaVar.requestLayout();
-                return;
+    @Override // gf3
+    public final void a(ure ureVar, ure ureVar2, int i) {
+        gf3 gf3Var;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                gf3Var = (gf3) linkedList.getFirst();
+                break;
             } else {
-                if (!z || getVisibility() == 0) {
-                    return;
+                gf3Var = (gf3) it.next();
+                if (gf3Var.c() <= i) {
+                    break;
                 }
-                super.setVisibility(0);
+            }
+        }
+        gf3Var.a(ureVar, ureVar2, i);
+    }
+
+    @Override // gf3
+    public final char b() {
+        return this.a;
+    }
+
+    @Override // gf3
+    public final int c() {
+        return this.b;
+    }
+
+    @Override // gf3
+    public final int d(ff3 ff3Var, ff3 ff3Var2) {
+        gf3 gf3Var;
+        int i = ff3Var.g;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                gf3Var = (gf3) linkedList.getFirst();
+                break;
+            }
+            gf3Var = (gf3) it.next();
+            if (gf3Var.c() <= i) {
+                break;
+            }
+        }
+        return gf3Var.d(ff3Var, ff3Var2);
+    }
+
+    @Override // gf3
+    public final char e() {
+        return this.a;
+    }
+
+    public final void f(gf3 gf3Var) {
+        int c = gf3Var.c();
+        LinkedList linkedList = this.c;
+        ListIterator listIterator = linkedList.listIterator();
+        while (listIterator.hasNext()) {
+            int c2 = ((gf3) listIterator.next()).c();
+            if (c > c2) {
+                listIterator.previous();
+                listIterator.add(gf3Var);
                 return;
+            } else if (c == c2) {
+                throw new IllegalArgumentException("Cannot add two delimiter processors for char '" + this.a + "' and minimum length " + c);
             }
         }
-        this.I0 = z;
-        if (z) {
-            setEnabled(this.J0);
-            super.setVisibility(0);
-        } else {
-            this.J0 = isEnabled();
-            setEnabled(false);
-            if (!z2 || !isLaidOut() || !voaVar.isLaidOut()) {
-                super.setVisibility(8);
-            }
-        }
-        if (!z2 || !voaVar.a.N()) {
-            voaVar.f = true;
-        }
-        voaVar.requestLayout();
-    }
-
-    public voa getParentMenu() {
-        return this.F0;
-    }
-
-    @Override // t7
-    public EditTextBoldCursor getSearchField() {
-        return this.F0.a.getSearchField();
-    }
-
-    public p7 getSearchListener() {
-        return this.H0;
-    }
-
-    @Override // t7
-    public yoa getSubMenuOverlay() {
-        return this.F0.a.getMenuOverlay();
-    }
-
-    @Override // t7
-    public y57 getSubMenuOverlayHost() {
-        return this.F0.a;
-    }
-
-    @Override // t7
-    public final boolean j() {
-        voa voaVar = this.F0;
-        return !voaVar.b || voaVar.a.M();
-    }
-
-    @Override // t7
-    public final void o() {
-        this.F0.a.setSearchFieldText("");
-    }
-
-    @Override // t7
-    public void setSearchFieldCaption(CharSequence charSequence) {
-        this.F0.a.setSearchFieldCaption(charSequence);
-    }
-
-    @Override // t7
-    public void setSearchFieldHint(CharSequence charSequence) {
-        this.F0.a.setSearchFieldHint(charSequence);
-        setContentDescription(charSequence);
-    }
-
-    @Override // android.view.View
-    public void setVisibility(int i) {
-        voa voaVar = this.F0;
-        if (voaVar == null || i == 4) {
-            super.setVisibility(i);
-            return;
-        }
-        boolean z = false;
-        boolean z2 = i == 0;
-        poa poaVar = voaVar.a;
-        if (voaVar.isLaidOut() && poaVar.N() && (!voaVar.b || (poaVar.M() && poaVar.getActionModeFactor() > 0.0f))) {
-            z = true;
-        }
-        Z(z2, z);
-    }
-
-    @Override // t7
-    public final boolean v() {
-        return this.G0;
-    }
-
-    @Override // t7
-    public final boolean w() {
-        return this.F0.a.Q;
-    }
-
-    @Override // t7
-    public final boolean x() {
-        return this.F0.a.Q;
+        linkedList.add(gf3Var);
+        this.b = c;
     }
 }

@@ -1,55 +1,40 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class m0d extends f0d {
-    @Override // f0d, org.telegram.tgnet.TLObject
+public final class m0d extends i0d {
+    public boolean live;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "storyItemSkipped";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-7340033);
+        int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.pinned = TLObject.hasFlag(readInt32, 32);
-        this.isPublic = TLObject.hasFlag(this.flags, 128);
-        this.close_friends = TLObject.hasFlag(this.flags, 256);
-        this.min = TLObject.hasFlag(this.flags, 512);
-        this.noforwards = TLObject.hasFlag(this.flags, 1024);
-        this.edited = TLObject.hasFlag(this.flags, 2048);
-        this.contacts = TLObject.hasFlag(this.flags, TLObject.FLAG_12);
-        this.selected_contacts = TLObject.hasFlag(this.flags, TLObject.FLAG_13);
-        this.out = TLObject.hasFlag(this.flags, 65536);
+        this.close_friends = TLObject.hasFlag(readInt32, 256);
+        this.live = TLObject.hasFlag(this.flags, 512);
         this.id = inputSerializedData.readInt32(z);
         this.date = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 262144)) {
-            this.from_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 131072)) {
-            this.fwd_from = d0d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
         this.expire_date = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.caption = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.entities = Vector.deserialize(inputSerializedData, new u27((byte) 28), z);
-        }
-        this.media = mfc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_14)) {
-            this.media_areas = Vector.deserialize(inputSerializedData, new zgc((byte) 18), z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.privacy = Vector.deserialize(inputSerializedData, new zgc((byte) 19), z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.views = x0d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 32768)) {
-            this.sent_reaction = qqc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_19)) {
-            this.albums = Vector.deserializeInt(inputSerializedData, z);
-        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-5388013);
+        int flag = TLObject.setFlag(this.flags, 256, this.close_friends);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 512, this.live);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeInt32(this.expire_date);
     }
 }

@@ -1,49 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class sfb implements jg3 {
-    @Override // jg3
-    public final void a(pre preVar, pre preVar2, int i) {
-        rfb rfbVar = new rfb();
-        an6 an6Var = (an6) preVar.f;
-        while (an6Var != null && an6Var != preVar2) {
-            an6 an6Var2 = (an6) an6Var.f;
-            rfbVar.b(an6Var);
-            an6Var = an6Var2;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class sfb extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public long effect_animation_id;
+    public long effect_sticker_id;
+    public String emoticon;
+    public int flags;
+    public long id;
+    public boolean premium_required;
+    public long static_icon_id;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "availableEffect";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.premium_required = TLObject.hasFlag(readInt32, 4);
+        this.id = inputSerializedData.readInt64(z);
+        this.emoticon = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.static_icon_id = inputSerializedData.readInt64(z);
         }
-        rfbVar.g();
-        an6 an6Var3 = (an6) preVar.f;
-        rfbVar.f = an6Var3;
-        if (an6Var3 != null) {
-            an6Var3.e = rfbVar;
-        }
-        rfbVar.e = preVar;
-        preVar.f = rfbVar;
-        an6 an6Var4 = (an6) preVar.b;
-        rfbVar.b = an6Var4;
-        if (((an6) rfbVar.f) == null) {
-            an6Var4.d = rfbVar;
+        this.effect_sticker_id = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.effect_animation_id = inputSerializedData.readInt64(z);
         }
     }
 
-    @Override // jg3
-    public final char b() {
-        return '~';
-    }
-
-    @Override // jg3
-    public final int c() {
-        return 2;
-    }
-
-    @Override // jg3
-    public final int d(ig3 ig3Var, ig3 ig3Var2) {
-        return (ig3Var.g < 2 || ig3Var2.g < 2) ? 0 : 2;
-    }
-
-    @Override // jg3
-    public final char e() {
-        return '~';
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1815879042);
+        int flag = TLObject.setFlag(this.flags, 4, this.premium_required);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeString(this.emoticon);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt64(this.static_icon_id);
+        }
+        outputSerializedData.writeInt64(this.effect_sticker_id);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt64(this.effect_animation_id);
+        }
     }
 }

@@ -1,94 +1,97 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import android.view.View;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pp1 implements cv1, qm4, kj8, lx7, te, ka2 {
+public final class pp1 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wu1 b;
+    public final /* synthetic */ ku1 b;
 
-    public /* synthetic */ pp1(wu1 wu1Var, byte b) {
+    public /* synthetic */ pp1(ku1 ku1Var, byte b) {
         this.a = b;
-        this.b = wu1Var;
+        this.b = ku1Var;
     }
 
-    @Override // lx7
-    public final qbg V0(View view, qbg qbgVar) {
-        wu1 wu1Var = this.b;
-        qbg a7 = wu1Var.a7(qbgVar);
-        ut5 J0 = pm.J0(a7, false);
-        int i = J0.a;
-        int i2 = J0.c;
-        if (wu1Var.Vb != i || wu1Var.Wb != i2) {
-            wu1Var.Vb = i;
-            wu1Var.Wb = i2;
-            wu1Var.q1.requestLayout();
-        }
-        wu1Var.w.j(a7);
-        ke keVar = wu1Var.d4;
-        if (keVar != null) {
-            keVar.setPadding(i, 0, i2, 0);
-        }
-        wu1Var.G5();
-        wu1Var.K5();
-        wu1Var.X7();
-        boolean p = a7.a.p(8);
-        if (wu1Var.Ub != p) {
-            wu1Var.Ub = p;
-            wu1Var.q1.K();
-        }
-        tr1 tr1Var = wu1Var.J1;
-        if (tr1Var != null) {
-            fqf.b(tr1Var, a7);
-        }
-        return qbg.b;
-    }
-
-    @Override // kj8
-    public final void a(float[] fArr) {
-        wu1 wu1Var = this.b;
-        fArr[1] = wu1Var.E0.getBottom() - wu1Var.kb;
-        fArr[0] = (wu1Var.E0.getTop() + wu1Var.Y9) - pm.M(4.0f);
-    }
-
-    @Override // ka2
-    public final void c(TLRPC.Document document) {
-        this.b.C8(document);
-    }
-
-    @Override // te
-    public final void q(bf bfVar, int i) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        cr1 cr1Var;
         byte b = this.a;
-        wu1 wu1Var = this.b;
+        ku1 ku1Var = this.b;
         switch (b) {
-            case 4:
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    wu1Var.getParentActivity().startActivity(intent);
+            case 0:
+                ku1Var.nb = 0.0f;
+                ku1Var.W7();
+                break;
+            case 1:
+                s sVar = ku1Var.u3;
+                if (sVar != null) {
+                    sVar.setIsMessageTransition(false);
+                    ku1Var.u3.v();
+                    ku1Var.u3.setVisibility(4);
                     break;
-                } catch (Exception e) {
-                    qe4.g(e, true);
-                    return;
                 }
+                break;
+            case 2:
+                ku1Var.ja = pm.M(30.0f);
+                ku1Var.W7();
+                break;
+            case 3:
+                if (ku1Var.fragmentView != null && (cr1Var = ku1Var.E0) != null) {
+                    cr1Var.invalidate();
+                    ku1Var.fragmentView.invalidate();
+                    break;
+                }
+                break;
+            case 4:
+                ku1Var.V.setVisibility(4);
+                break;
+            case 5:
+                if (animator.equals(ku1Var.z3)) {
+                    ku1Var.z3 = null;
+                    break;
+                }
+                break;
+            case 6:
+                if (animator.equals(ku1Var.z3)) {
+                    ku1Var.z3 = null;
+                    break;
+                }
+                break;
+            case 7:
+                if (animator.equals(ku1Var.A3)) {
+                    ku1Var.B3 = 1.0f;
+                    ku1Var.od();
+                    ku1Var.A3 = null;
+                    break;
+                }
+                break;
+            case 8:
+                if (animator.equals(ku1Var.A3)) {
+                    ku1Var.B3 = 0.0f;
+                    ku1Var.od();
+                    ku1Var.A3 = null;
+                    break;
+                }
+                break;
+            case 9:
+                ku1Var.fa = false;
+                if (animator.equals(ku1Var.z3)) {
+                    ku1Var.z3 = null;
+                    break;
+                }
+                break;
+            case 10:
+                ku1Var.m5 = null;
+                break;
             default:
-                wu1Var.presentFragment(new nef(6, null));
+                ku1Var.nb = 1.0f;
+                ku1Var.e0.setVisibility(4);
+                ku1Var.h1.setVisibility(4);
+                ku1Var.W7();
                 break;
         }
-    }
-
-    @Override // qm4
-    public final boolean run() {
-        wu1 wu1Var = this.b;
-        if (wu1Var.h != null || wu1Var.i8()) {
-            return true;
-        }
-        long a = wu1Var.a();
-        return a == 777000 || a == 489000;
     }
 }

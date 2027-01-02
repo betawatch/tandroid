@@ -1,94 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ooh extends kwg {
-    private static volatile n6h zzbg;
-    private static final ooh zzbiv;
-    private int zzbb;
-    private String zzbis = "";
-    private long zzbit;
-    private long zzbiu;
-    private int zzya;
+public final class ooh implements vt7 {
+    public static final ooh a = new ooh();
 
     static {
-        ooh oohVar = new ooh();
-        zzbiv = oohVar;
-        kwg.c(ooh.class, oohVar);
+        zlg.o(dja.p(skg.class, zlg.k(dja.p(skg.class, new rjg(1)), 2)));
     }
 
-    public static noh j() {
-        return (noh) ((iwg) zzbiv.a(5));
-    }
-
-    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, n6h] */
-    @Override // kwg
-    public final Object a(int i) {
-        n6h n6hVar;
-        switch (zoh.a[i - 1]) {
-            case 1:
-                return new ooh();
-            case 2:
-                return new noh(zzbiv);
-            case 3:
-                return new r7h(zzbiv, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0005\u0000\u0000\u0000\u0001\u0004\u0000\u0002\b\u0001\u0003\u0002\u0002\u0004\u0002\u0003", new Object[]{"zzbb", "zzya", "zzbis", "zzbit", "zzbiu"});
-            case 4:
-                return zzbiv;
-            case 5:
-                n6h n6hVar2 = zzbg;
-                if (n6hVar2 != null) {
-                    return n6hVar2;
-                }
-                synchronized (ooh.class) {
-                    n6h n6hVar3 = zzbg;
-                    n6hVar = n6hVar3;
-                    if (n6hVar3 == null) {
-                        ?? jwgVar = new jwg();
-                        zzbg = jwgVar;
-                        n6hVar = jwgVar;
-                    }
-                }
-                return n6hVar;
-            case 6:
-                return (byte) 1;
-            default:
-                scg.a();
-            case 7:
-                return null;
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-    }
-
-    public final int e() {
-        return this.zzya;
-    }
-
-    public final boolean f() {
-        return (this.zzbb & 1) == 1;
-    }
-
-    public final String g() {
-        return this.zzbis;
-    }
-
-    public final long h() {
-        return this.zzbit;
-    }
-
-    public final long i() {
-        return this.zzbiu;
-    }
-
-    public final void k(String str) {
-        this.zzbb |= 2;
-        this.zzbis = str;
-    }
-
-    public final void l(long j) {
-        this.zzbb |= 4;
-        this.zzbit = j;
-    }
-
-    public final void m(long j) {
-        this.zzbb |= 8;
-        this.zzbiu = j;
+        throw null;
     }
 }

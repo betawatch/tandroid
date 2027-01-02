@@ -1,286 +1,225 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
+import android.content.ComponentName;
+import android.content.ServiceConnection;
 import android.os.IBinder;
 import android.os.IInterface;
-import android.os.Looper;
-import android.os.Parcel;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class eqg extends xcg implements IInterface {
-    public static final ii6 i = new ii6("MediaRouterProxy", null);
-    public final zz6 b;
-    public final ne1 c;
-    public final HashMap d;
-    public final nrg e;
-    public final boolean f;
+public final class eqg implements ServiceConnection {
+    public final oj0 a;
+    public final qqg b;
+    public final qqg c;
+    public final /* synthetic */ nj0 d;
 
-    public eqg(Context context, zz6 zz6Var, ne1 ne1Var, fd4 fd4Var) {
-        super("com.google.android.gms.cast.framework.internal.IMediaRouter", (byte) 4);
-        this.d = new HashMap();
-        this.b = zz6Var;
-        this.c = ne1Var;
-        int i2 = Build.VERSION.SDK_INT;
-        byte b = 0;
-        ii6 ii6Var = i;
-        if (i2 <= 32) {
-            Log.i(ii6Var.a, ii6Var.d("Don't need to set MediaRouterParams for Android S v2 or below", new Object[0]));
-            return;
-        }
-        ii6Var.b("Set up MediaRouterParams based on module flag and CastOptions for Android T or above", new Object[0]);
-        this.e = new nrg(ne1Var);
-        Intent intent = new Intent(context, (Class<?>) d47.class);
-        intent.setPackage(context.getPackageName());
-        boolean isEmpty = context.getPackageManager().queryBroadcastReceivers(intent, 0).isEmpty();
-        this.f = !isEmpty;
-        if (!isEmpty) {
-            qii.a(sei.e0);
-        }
-        fd4Var.m(new String[]{"com.google.android.gms.cast.FLAG_OUTPUT_SWITCHER_ENABLED"}).addOnCompleteListener(new rpg(this, ne1Var, b));
+    public eqg(nj0 nj0Var, oj0 oj0Var) {
+        this.d = nj0Var;
+        zng zngVar = nj0Var.B;
+        this.b = new qqg(zngVar);
+        this.c = new qqg(zngVar);
+        this.a = oj0Var;
     }
 
-    public final void T(f17 f17Var) {
-        this.b.getClass();
-        zz6.b();
-        t45 c = zz6.c();
-        c.D = f17Var;
-        oh2 oh2Var = f17Var != null ? new oh2(c, f17Var) : null;
-        oh2 oh2Var2 = c.C;
-        if (oh2Var2 != null) {
-            oh2Var2.i();
+    public final Long a(boolean z) {
+        if (z) {
+            qqg qqgVar = this.b;
+            if (qqgVar.b) {
+                long a = qqgVar.a.a();
+                if (!qqgVar.b) {
+                    fce.b("This stopwatch is already stopped.");
+                    return null;
+                }
+                qqgVar.b = false;
+                long j = (a - qqgVar.d) + qqgVar.c;
+                qqgVar.c = j;
+                return Long.valueOf(j / 1000000);
+            }
+        } else {
+            qqg qqgVar2 = this.c;
+            if (qqgVar2.b) {
+                long a2 = qqgVar2.a.a();
+                if (qqgVar2.b) {
+                    qqgVar2.b = false;
+                    long j2 = (a2 - qqgVar2.d) + qqgVar2.c;
+                    qqgVar2.c = j2;
+                    return Long.valueOf(j2 / 1000000);
+                }
+                fce.b("This stopwatch is already stopped.");
+            }
         }
-        c.C = oh2Var;
-        if (oh2Var != null) {
-            c.l();
+        return null;
+    }
+
+    public final void b(yj0 yj0Var, int i, String str, boolean z) {
+        try {
+            ovh s = hwh.s();
+            int i2 = yj0Var.a;
+            s.b();
+            hwh.r((hwh) s.b, i2);
+            String str2 = yj0Var.c;
+            s.b();
+            hwh.o((hwh) s.b, str2);
+            s.b();
+            hwh.q((hwh) s.b, i);
+            if (str != null) {
+                s.b();
+                hwh.n((hwh) s.b, str);
+            }
+            Long a = a(z);
+            nj0 nj0Var = this.d;
+            if (!z) {
+                r2i p = c3i.p();
+                p.b();
+                c3i.n((c3i) p.b, (hwh) s.a());
+                if (a != null) {
+                    long longValue = a.longValue();
+                    p.b();
+                    c3i.o((c3i) p.b, longValue);
+                }
+                nj0Var.h.n((c3i) p.a());
+                return;
+            }
+            x3i r = f4i.r();
+            r.c(false);
+            r.d();
+            if (a != null) {
+                long longValue2 = a.longValue();
+                r.b();
+                f4i.p((f4i) r.b, longValue2);
+            }
+            vth u = huh.u();
+            u.c(s);
+            u.b();
+            huh.t((huh) u.b, 6);
+            u.d(r);
+            nj0Var.h((huh) u.a());
+        } catch (Throwable th) {
+            fug.i("BillingClient", "Unable to log.", th);
         }
     }
 
-    public final void U(rz6 rz6Var, int i2) {
-        Set set = (Set) this.d.get(rz6Var);
-        if (set != null) {
-            Iterator it = set.iterator();
-            while (it.hasNext()) {
-                this.b.a(rz6Var, (sz6) it.next(), i2);
+    public final void c(yj0 yj0Var) {
+        nj0 nj0Var = this.d;
+        synchronized (nj0Var.a) {
+            if (nj0Var.b == 3) {
+                return;
+            }
+            try {
+                this.a.a(yj0Var);
+            } catch (Throwable th) {
+                fug.i("BillingClient", "Exception while calling onBillingSetupFinished.", th);
             }
         }
     }
 
-    public final void V(rz6 rz6Var) {
-        Set set = (Set) this.d.get(rz6Var);
-        if (set != null) {
-            Iterator it = set.iterator();
-            while (it.hasNext()) {
-                this.b.h((sz6) it.next());
+    @Override // android.content.ServiceConnection
+    public final void onBindingDied(ComponentName componentName) {
+        fug.h("BillingClient", "Billing service died.");
+        try {
+            nj0 nj0Var = this.d;
+            boolean q = nj0.q(nj0Var);
+            ubg ubgVar = nj0Var.h;
+            if (q) {
+                vth u = huh.u();
+                u.b();
+                huh.t((huh) u.b, 6);
+                ovh s = hwh.s();
+                s.b();
+                hwh.q((hwh) s.b, jq7.u1);
+                u.c(s);
+                x3i r = f4i.r();
+                r.c(false);
+                r.d();
+                u.d(r);
+                ubgVar.h((huh) u.a());
+            } else {
+                ubgVar.l(xwh.n());
+            }
+        } catch (Throwable th) {
+            fug.i("BillingClient", "Unable to log.", th);
+        }
+        nj0 nj0Var2 = this.d;
+        synchronized (nj0Var2.a) {
+            if (nj0Var2.b == 3 || nj0Var2.b == 0) {
+                return;
+            }
+            nj0Var2.k(0);
+            nj0Var2.m();
+            try {
+                this.a.b();
+            } catch (Throwable th2) {
+                fug.i("BillingClient", "Exception while calling onBillingServiceDisconnected.", th2);
             }
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // xcg
-    public final boolean d(int i2, Parcel parcel, Parcel parcel2) {
-        cmg cmgVar = null;
-        Bundle bundle = null;
-        HashMap hashMap = this.d;
-        int i3 = 0;
-        zz6 zz6Var = this.b;
-        switch (i2) {
-            case 1:
-                Bundle bundle2 = (Bundle) ytg.a(parcel, Bundle.CREATOR);
-                IBinder readStrongBinder = parcel.readStrongBinder();
-                if (readStrongBinder != null) {
-                    IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.internal.IMediaRouterCallback");
-                    cmgVar = queryLocalInterface instanceof cmg ? (cmg) queryLocalInterface : new cmg(readStrongBinder, "com.google.android.gms.cast.framework.internal.IMediaRouterCallback", (byte) 3);
-                }
-                ytg.b(parcel);
-                rz6 b = rz6.b(bundle2);
-                if (b != null) {
-                    if (!hashMap.containsKey(b)) {
-                        hashMap.put(b, new HashSet());
-                    }
-                    ((Set) hashMap.get(b)).add(new hng(cmgVar));
-                }
-                parcel2.writeNoException();
-                return true;
-            case 2:
-                Bundle bundle3 = (Bundle) ytg.a(parcel, Bundle.CREATOR);
-                int readInt = parcel.readInt();
-                ytg.b(parcel);
-                rz6 b2 = rz6.b(bundle3);
-                if (b2 != null) {
-                    if (Looper.myLooper() == Looper.getMainLooper()) {
-                        U(b2, readInt);
-                    } else {
-                        new od9(Looper.getMainLooper(), (byte) 3).post(new xr((Object) this, (Object) b2, readInt, (byte) 6));
-                    }
-                }
-                parcel2.writeNoException();
-                return true;
-            case 3:
-                Bundle bundle4 = (Bundle) ytg.a(parcel, Bundle.CREATOR);
-                ytg.b(parcel);
-                rz6 b3 = rz6.b(bundle4);
-                if (b3 != null) {
-                    if (Looper.myLooper() == Looper.getMainLooper()) {
-                        V(b3);
-                    } else {
-                        new od9(Looper.getMainLooper(), (byte) 3).post(new hzg(this, b3, (byte) 17));
-                    }
-                }
-                parcel2.writeNoException();
-                return true;
-            case 4:
-                Bundle bundle5 = (Bundle) ytg.a(parcel, Bundle.CREATOR);
-                int readInt2 = parcel.readInt();
-                ytg.b(parcel);
-                rz6 b4 = rz6.b(bundle5);
-                if (b4 != null) {
-                    zz6Var.getClass();
-                    zz6.b();
-                    t45 c = zz6.c();
-                    ArrayList arrayList = c.j;
-                    if (!b4.d()) {
-                        if ((readInt2 & 2) != 0 || !c.p) {
-                            b07 b07Var = c.u;
-                            Object[] objArr = b07Var != null && b07Var.c && c.f();
-                            int size = arrayList.size();
-                            for (int i4 = 0; i4 < size; i4++) {
-                                xz6 xz6Var = (xz6) arrayList.get(i4);
-                                if (((readInt2 & 1) != 0 && xz6Var.d()) || ((objArr != false && !xz6Var.d() && xz6Var.c() != c.r) || !xz6Var.h(b4))) {
-                                }
-                            }
-                        }
-                        i3 = 1;
-                    }
-                }
-                parcel2.writeNoException();
-                parcel2.writeInt(i3);
-                return true;
-            case 5:
-                String readString = parcel.readString();
-                ytg.b(parcel);
-                ii6 ii6Var = i;
-                ii6Var.b("select route with routeId = %s", readString);
-                zz6Var.getClass();
-                zz6.b();
-                ArrayList arrayList2 = zz6.c().j;
-                int size2 = arrayList2.size();
-                int i5 = 0;
-                while (true) {
-                    if (i5 < size2) {
-                        Object obj = arrayList2.get(i5);
-                        i5++;
-                        xz6 xz6Var2 = (xz6) obj;
-                        if (xz6Var2.c.equals(readString)) {
-                            ii6Var.b("media route is found and selected", new Object[0]);
-                            zz6.b();
-                            zz6.c().i(xz6Var2, 3);
-                        }
-                    }
-                }
-                parcel2.writeNoException();
-                return true;
-            case 6:
-                zz6Var.getClass();
-                zz6.b();
-                xz6 xz6Var3 = zz6.c().v;
-                if (xz6Var3 == null) {
-                    une.b("There is no default route.  The media router has not yet been fully initialized.");
-                    return false;
-                }
-                zz6.b();
-                zz6.c().i(xz6Var3, 3);
-                parcel2.writeNoException();
-                return true;
-            case 7:
-                zz6Var.getClass();
-                zz6.b();
-                xz6 xz6Var4 = zz6.c().v;
-                if (xz6Var4 == null) {
-                    une.b("There is no default route.  The media router has not yet been fully initialized.");
-                    return false;
-                }
-                boolean equals = zz6.f().c.equals(xz6Var4.c);
-                parcel2.writeNoException();
-                int i6 = ytg.a;
-                parcel2.writeInt(equals ? 1 : 0);
-                return true;
-            case 8:
-                String readString2 = parcel.readString();
-                ytg.b(parcel);
-                zz6Var.getClass();
-                zz6.b();
-                ArrayList arrayList3 = zz6.c().j;
-                int size3 = arrayList3.size();
-                int i7 = 0;
-                while (true) {
-                    if (i7 < size3) {
-                        Object obj2 = arrayList3.get(i7);
-                        i7++;
-                        xz6 xz6Var5 = (xz6) obj2;
-                        if (xz6Var5.c.equals(readString2)) {
-                            bundle = xz6Var5.s;
-                        }
-                    }
-                }
-                parcel2.writeNoException();
-                if (bundle == null) {
-                    parcel2.writeInt(0);
-                    return true;
-                }
-                parcel2.writeInt(1);
-                bundle.writeToParcel(parcel2, 1);
-                return true;
-            case 9:
-                zz6Var.getClass();
-                String str = zz6.f().c;
-                parcel2.writeNoException();
-                parcel2.writeString(str);
-                return true;
-            case 10:
-                parcel2.writeNoException();
-                parcel2.writeInt(12451000);
-                return true;
-            case 11:
-                Iterator it = hashMap.values().iterator();
-                while (it.hasNext()) {
-                    Iterator it2 = ((Set) it.next()).iterator();
-                    while (it2.hasNext()) {
-                        zz6Var.h((sz6) it2.next());
-                    }
-                }
-                hashMap.clear();
-                parcel2.writeNoException();
-                return true;
-            case 12:
-                zz6Var.getClass();
-                zz6.b();
-                xz6 xz6Var6 = zz6.c().w;
-                if (xz6Var6 != null && zz6.f().c.equals(xz6Var6.c)) {
-                    i3 = 1;
-                }
-                parcel2.writeNoException();
-                int i8 = ytg.a;
-                parcel2.writeInt(i3);
-                return true;
-            case 13:
-                int readInt3 = parcel.readInt();
-                ytg.b(parcel);
-                zz6Var.getClass();
-                zz6.j(readInt3);
-                parcel2.writeNoException();
-                return true;
-            default:
-                return false;
+    @Override // android.content.ServiceConnection
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        qlg flgVar;
+        fug.g("BillingClient", "Billing service connected.");
+        nj0 nj0Var = this.d;
+        synchronized (nj0Var.a) {
+            if (nj0Var.b == 3) {
+                return;
+            }
+            int i = plg.b;
+            if (iBinder == null) {
+                flgVar = null;
+            } else {
+                IInterface queryLocalInterface = iBinder.queryLocalInterface("com.android.vending.billing.IInAppBillingService");
+                flgVar = queryLocalInterface instanceof qlg ? (qlg) queryLocalInterface : new flg(iBinder, "com.android.vending.billing.IInAppBillingService", (byte) 10);
+            }
+            nj0Var.i = flgVar;
+            if (nj0.f(new rh7(this, (byte) 3), 30000L, new g9g(this, (byte) 10), nj0Var.r(), nj0Var.e()) == null) {
+                yj0 u = nj0Var.u();
+                nj0Var.j(25, u);
+                c(u);
+            }
+        }
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
+        fug.h("BillingClient", "Billing service disconnected.");
+        try {
+            nj0 nj0Var = this.d;
+            boolean q = nj0.q(nj0Var);
+            ubg ubgVar = nj0Var.h;
+            if (q) {
+                vth u = huh.u();
+                u.b();
+                huh.t((huh) u.b, 6);
+                ovh s = hwh.s();
+                s.b();
+                hwh.q((hwh) s.b, jq7.t1);
+                u.c(s);
+                x3i r = f4i.r();
+                r.c(false);
+                r.d();
+                u.d(r);
+                ubgVar.h((huh) u.a());
+            } else {
+                ubgVar.o(q3i.n());
+            }
+        } catch (Throwable th) {
+            fug.i("BillingClient", "Unable to log.", th);
+        }
+        qqg qqgVar = this.c;
+        qqgVar.c = 0L;
+        qqgVar.b = false;
+        qqgVar.a();
+        nj0 nj0Var2 = this.d;
+        synchronized (nj0Var2.a) {
+            if (nj0Var2.b == 3) {
+                return;
+            }
+            nj0Var2.k(0);
+            try {
+                this.a.b();
+            } catch (Throwable th2) {
+                fug.i("BillingClient", "Exception while calling onBillingServiceDisconnected.", th2);
+            }
         }
     }
 }

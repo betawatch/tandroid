@@ -1,40 +1,21 @@
 // default package
 
 import android.content.Context;
-import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class sr1 extends FragmentContextView {
-    public final /* synthetic */ byte a1;
-    public final /* synthetic */ wu1 b1;
+public final class sr1 extends ru1 {
+    public final /* synthetic */ ku1 Q;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sr1(wu1 wu1Var, Context context, wu1 wu1Var2, wue wueVar, byte b) {
-        super(context, wu1Var2, null, true, wueVar);
-        this.a1 = b;
-        switch (b) {
-            case 1:
-                this.b1 = wu1Var;
-                super(context, wu1Var2, null, false, wueVar);
-                break;
-            default:
-                this.b1 = wu1Var;
-                break;
-        }
+    public sr1(ku1 ku1Var, Context context, ave aveVar, tq1 tq1Var, bn0 bn0Var) {
+        super(context, aveVar, tq1Var, bn0Var);
+        this.Q = ku1Var;
     }
 
-    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
+    @Override // ru1, android.view.View
     public final void setVisibility(int i) {
-        byte b = this.a1;
-        wu1 wu1Var = this.b1;
-        switch (b) {
-            case 0:
-                wu1Var.f1.j(wu1Var.t2, i == 0, true);
-                break;
-            default:
-                wu1Var.f1.j(wu1Var.r2, i == 0, true);
-                break;
-        }
+        super.setVisibility(i);
+        this.Q.Sd.s(3, i == 0, getMeasuredWidth() > 0);
     }
 }

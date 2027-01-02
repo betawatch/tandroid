@@ -1,49 +1,68 @@
 // default package
 
-import android.view.KeyEvent;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e02 implements vjf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
+public final class e02 extends FrameLayout {
+    private final Path a;
+    public final qg2 b;
+    public int c;
+    public final /* synthetic */ f12 d;
 
-    public /* synthetic */ e02(KeyEvent.Callback callback, byte b) {
-        this.a = b;
-        this.b = callback;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e02(f12 f12Var, Context context) {
+        super(context);
+        this.d = f12Var;
+        this.a = new Path();
+        this.b = new qg2((byte) 21);
     }
 
-    @Override // vjf
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                s12 s12Var = (s12) callback;
-                CharSequence charSequence = (CharSequence) obj;
-                u02 u02Var = s12Var.b2;
-                u02Var.setText(charSequence);
-                u02Var.A(charSequence.length(), charSequence.length());
-                s12Var.H0();
-                break;
-            case 1:
-                s12 s12Var2 = (s12) callback;
-                CharSequence charSequence2 = (CharSequence) obj;
-                s02 s02Var = s12Var2.Q1;
-                s02Var.setText(charSequence2);
-                s02Var.A(charSequence2.length(), charSequence2.length());
-                s12Var2.H0();
-                break;
-            default:
-                uc1 uc1Var = (uc1) callback;
-                lc1 lc1Var = uc1Var.f;
-                lc1Var.setText((CharSequence) obj);
-                lc1Var.l();
-                lc1Var.m(true);
-                jc1 jc1Var = uc1Var.g0;
-                pm.r(jc1Var);
-                jc1Var.run();
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        f12 f12Var = this.d;
+        zm0 zm0Var = f12Var.N1;
+        if (zm0Var != null) {
+            zm0Var.setBounds(0, (int) f12Var.c3, getMeasuredWidth(), getMeasuredHeight());
+            zm0Var.draw(canvas);
         }
+        float M = pm.M(20.0f);
+        int M2 = pm.M(7.0f);
+        int M3 = pm.M(7.0f);
+        RectF rectF = pm.P;
+        float f = M2;
+        rectF.set(getPaddingLeft(), f, getWidth() - getPaddingRight(), getHeight() - M3);
+        this.a.rewind();
+        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.a);
+        canvas.saveLayerAlpha(rectF, jq7.d4, 31);
+        super.dispatchDraw(canvas);
+        rectF.set(getPaddingLeft(), f, getWidth() - getPaddingRight(), pm.M(6.0f) + M2);
+        qg2 qg2Var = this.b;
+        qg2Var.l(canvas, rectF, 1, 1.0f);
+        rectF.set(getPaddingLeft(), (getHeight() - M3) - pm.M(6.0f), getWidth() - getPaddingRight(), getHeight() - M3);
+        qg2Var.l(canvas, rectF, 3, 1.0f);
+        canvas.restore();
+        canvas.restore();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5 = this.c;
+        ImageView imageView = this.d.F0;
+        int top = i5 - imageView.getTop();
+        super.onLayout(z, i, i2, i3, i4);
+        this.c = getHeight();
+        if (imageView.getVisibility() != 0 || getHeight() - imageView.getTop() == top) {
+            return;
+        }
+        imageView.setTranslationY(imageView.getTranslationY() + ((getHeight() - imageView.getTop()) - top));
+        imageView.animate().translationY(0.0f).setDuration(320L).setInterpolator(q33.h).start();
     }
 }

@@ -1,62 +1,42 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import android.view.View;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class vqa implements Iterator {
-    public int a = -1;
-    public boolean b;
-    public Iterator c;
-    public final /* synthetic */ tqa d;
+public final /* synthetic */ class vqa implements View.OnLayoutChangeListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TextView b;
+    public final /* synthetic */ Object c;
 
-    public vqa(tqa tqaVar) {
-        this.d = tqaVar;
+    public /* synthetic */ vqa(TextView textView, Object obj, byte b) {
+        this.a = b;
+        this.b = textView;
+        this.c = obj;
     }
 
-    public final Iterator a() {
-        Iterator it = this.c;
-        if (it != null) {
-            return it;
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        byte b = this.a;
+        Object obj = this.c;
+        TextView textView = this.b;
+        switch (b) {
+            case 0:
+                CharSequence charSequence = (CharSequence) obj;
+                if (i3 - i != i7 - i5) {
+                    pm.h3(new npa((Object) textView, (Object) charSequence, (byte) 6));
+                    break;
+                }
+                break;
+            default:
+                x76 x76Var = (x76) textView;
+                a61 a61Var = (a61) obj;
+                if (x76Var.getLayout() != null && x76Var.getLayout().getLineCount() > 0) {
+                    a61Var.setTranslationX(Math.min(0.0f, ((x76Var.getLayout().getLineRight(0) + (x76Var.getPaddingLeft() + x76Var.getLeft())) + pm.M(6.0f)) - a61Var.getLeft()));
+                    break;
+                }
+                break;
         }
-        Iterator it2 = this.d.b.entrySet().iterator();
-        this.c = it2;
-        return it2;
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        int i = this.a + 1;
-        tqa tqaVar = this.d;
-        return i < tqaVar.a.size() || (!tqaVar.b.isEmpty() && a().hasNext());
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        this.b = true;
-        int i = this.a + 1;
-        this.a = i;
-        tqa tqaVar = this.d;
-        return i < tqaVar.a.size() ? (Map.Entry) tqaVar.a.get(this.a) : (Map.Entry) a().next();
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        if (!this.b) {
-            une.b("remove() was called before next()");
-            return;
-        }
-        this.b = false;
-        int i = tqa.f;
-        tqa tqaVar = this.d;
-        tqaVar.c();
-        if (this.a >= tqaVar.a.size()) {
-            a().remove();
-            return;
-        }
-        int i2 = this.a;
-        this.a = i2 - 1;
-        tqaVar.i(i2);
     }
 }

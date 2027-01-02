@@ -1,31 +1,31 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.WindowManager;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ve5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ ue5 a;
-    public final /* synthetic */ ke b;
-    public final /* synthetic */ WindowManager c;
-    public final /* synthetic */ FrameLayout d;
-    public final /* synthetic */ h91 e;
-    public final /* synthetic */ we5 f;
+public final class ve5 extends FrameLayout {
+    public Drawable a;
+    public TextView b;
 
-    public ve5(we5 we5Var, ue5 ue5Var, ke keVar, WindowManager windowManager, FrameLayout frameLayout, h91 h91Var) {
-        this.f = we5Var;
-        this.a = ue5Var;
-        this.b = keVar;
-        this.c = windowManager;
-        this.d = frameLayout;
-        this.e = h91Var;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Drawable drawable = this.a;
+        drawable.setBounds(0, getMeasuredHeight() - pm.M(3.0f), getMeasuredWidth(), getMeasuredHeight());
+        drawable.draw(canvas);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        ws7.f(this.f.h).d(new t05((Object) this.a, (Object) this.b, (Object) this.c, (Object) this.d, (Object) this.e, (byte) 8));
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(40.0f), TLObject.FLAG_30));
+    }
+
+    public void setText(String str) {
+        this.b.setText(str);
     }
 }

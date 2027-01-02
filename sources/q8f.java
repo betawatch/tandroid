@@ -1,133 +1,108 @@
 // default package
 
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public class q8f {
-    public boolean A;
-    public wd9 B;
-    public int C;
-    public boolean D;
-    public boolean E;
-    public boolean F;
-    public boolean G;
-    public HashMap H;
-    public HashSet I;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public wd9 m;
-    public wd9 n;
-    public wd9 o;
-    public int p;
-    public wd9 q;
-    public wd9 r;
-    public int s;
-    public int t;
-    public int u;
-    public wd9 v;
-    public p8f w;
-    public boolean x;
-    public wd9 y;
-    public int z;
-    public int a = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public int b = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public int c = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public int d = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public int j = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public boolean k = true;
-    public boolean l = true;
+public final class q8f {
+    public final h8f a;
+    public final int b;
+    public final long[] c;
+    public final int[] d;
+    public final int e;
+    public final long[] f;
+    public final int[] g;
+    public final int[] h;
+    public final long i;
+    public final boolean j;
 
-    public q8f() {
-        mp4 mp4Var = vr5.b;
-        wd9 wd9Var = wd9.e;
-        this.m = wd9Var;
-        this.n = wd9Var;
-        this.o = wd9Var;
-        this.p = 0;
-        this.q = wd9Var;
-        this.r = wd9Var;
-        this.s = 0;
-        this.t = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        this.u = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        this.v = wd9Var;
-        this.w = p8f.d;
-        this.x = false;
-        this.y = wd9Var;
-        this.z = 0;
-        this.A = true;
-        this.B = wd9Var;
-        this.C = 0;
-        this.D = false;
-        this.E = false;
-        this.F = false;
-        this.G = false;
-        this.H = new HashMap();
-        this.I = new HashSet();
-    }
-
-    public static wd9 e(String[] strArr) {
-        tr5 p = vr5.p();
-        for (String str : strArr) {
-            str.getClass();
-            p.c(pjf.Y(str));
+    public q8f(h8f h8fVar, long[] jArr, int[] iArr, int i, long[] jArr2, int[] iArr2, int[] iArr3, boolean z, long j, int i2) {
+        d7i.f(iArr.length == jArr2.length);
+        d7i.f(jArr.length == jArr2.length);
+        d7i.f(iArr2.length == jArr2.length);
+        this.a = h8fVar;
+        this.c = jArr;
+        this.d = iArr;
+        this.e = i;
+        this.f = jArr2;
+        this.g = iArr2;
+        this.h = iArr3;
+        this.j = z;
+        this.i = j;
+        this.b = i2;
+        if (iArr2.length > 0) {
+            int length = iArr2.length - 1;
+            iArr2[length] = iArr2[length] | TLObject.FLAG_29;
         }
-        return p.g();
     }
 
-    public void a(o8f o8fVar) {
-        this.H.put(o8fVar.a, o8fVar);
+    public final int a(long j) {
+        long[] jArr = this.f;
+        if (jArr.length <= 0) {
+            return -1;
+        }
+        int i = 0;
+        if (this.j) {
+            return ojf.f(jArr, j, false);
+        }
+        int[] iArr = this.h;
+        int length = iArr.length - 1;
+        int i2 = -1;
+        while (i <= length) {
+            int h = qm8.h(length, i, 2, i);
+            if (jArr[iArr[h]] <= j) {
+                i = h + 1;
+                i2 = h;
+            } else {
+                length = h - 1;
+            }
+        }
+        if (i2 == -1) {
+            return -1;
+        }
+        long j2 = jArr[iArr[i2]];
+        if (j2 == j) {
+            while (i2 > 0 && jArr[iArr[i2 - 1]] == j2) {
+                i2--;
+            }
+        }
+        return iArr[i2];
     }
 
-    public r8f b() {
-        return new r8f(this);
-    }
-
-    public q8f c() {
-        this.H.clear();
-        return this;
-    }
-
-    public final void d(r8f r8fVar) {
-        this.a = r8fVar.a;
-        this.b = r8fVar.b;
-        this.c = r8fVar.c;
-        this.d = r8fVar.d;
-        this.e = r8fVar.e;
-        this.f = r8fVar.f;
-        this.g = r8fVar.g;
-        this.h = r8fVar.h;
-        this.i = r8fVar.i;
-        this.j = r8fVar.j;
-        this.k = r8fVar.k;
-        this.l = r8fVar.l;
-        this.n = r8fVar.n;
-        this.m = r8fVar.m;
-        this.o = r8fVar.o;
-        this.p = r8fVar.p;
-        this.q = r8fVar.q;
-        this.s = r8fVar.s;
-        this.r = r8fVar.r;
-        this.t = r8fVar.t;
-        this.u = r8fVar.u;
-        this.v = r8fVar.v;
-        this.w = r8fVar.w;
-        this.x = r8fVar.x;
-        this.y = r8fVar.y;
-        this.z = r8fVar.A;
-        this.A = r8fVar.B;
-        this.B = r8fVar.z;
-        this.C = r8fVar.C;
-        this.D = r8fVar.D;
-        this.E = r8fVar.E;
-        this.F = r8fVar.F;
-        this.G = r8fVar.G;
-        this.I = new HashSet(r8fVar.I);
-        this.H = new HashMap(r8fVar.H);
+    public final int b(long j) {
+        long[] jArr = this.f;
+        if (jArr.length <= 0) {
+            return -1;
+        }
+        if (this.j) {
+            return ojf.b(jArr, j, true);
+        }
+        int[] iArr = this.h;
+        int length = iArr.length - 1;
+        int i = 0;
+        int i2 = -1;
+        while (i <= length) {
+            int h = qm8.h(length, i, 2, i);
+            if (jArr[iArr[h]] >= j) {
+                length = h - 1;
+                i2 = h;
+            } else {
+                i = h + 1;
+            }
+        }
+        if (i2 == -1) {
+            return -1;
+        }
+        long j2 = jArr[iArr[i2]];
+        if (j2 == j) {
+            while (i2 < iArr.length - 1) {
+                int i3 = i2 + 1;
+                if (jArr[iArr[i3]] != j2) {
+                    break;
+                }
+                i2 = i3;
+            }
+        }
+        return iArr[i2];
     }
 }

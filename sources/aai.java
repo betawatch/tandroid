@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class aai implements lw7 {
-    public static final aai a = new aai();
+public interface aai {
+    boolean a(Object obj);
 
-    static {
-        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)));
-    }
+    void b(Object obj);
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, fog fogVar);
+
+    boolean d(p0i p0iVar, p0i p0iVar2);
+
+    void e(p0i p0iVar, p0i p0iVar2);
+
+    int f(p0i p0iVar);
+
+    void g(Object obj, cla claVar);
+
+    Object zza();
+
+    int zzb(Object obj);
 }

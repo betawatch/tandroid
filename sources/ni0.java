@@ -1,118 +1,236 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import androidx.media3.decoder.ffmpeg.FfmpegLibrary;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public abstract class ni0 extends pr4 {
-    public int S = -1;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class ni0 implements bj8 {
+    public boolean H;
+    public boolean I;
+    public c17 K;
+    public md3 M;
+    public final byte b;
+    public kb9 d;
+    public int e;
+    public yi8 f;
+    public peb h;
+    public byte n;
+    public ss9 r;
+    public wo4[] s;
+    public long w;
+    public long x;
+    public final Object a = new Object();
+    public final nf3 c = new nf3((byte) 12, false);
+    public long y = Long.MIN_VALUE;
+    public dze J = dze.a;
+    public long L = -9223372036854775807L;
 
-    public final boolean v(int i, String[] strArr, int[] iArr) {
-        if (iArr == null) {
-            iArr = new int[0];
-        }
-        if (strArr == null) {
-            strArr = new String[0];
-        }
-        boolean z = iArr.length > 0 && iArr[0] == 0;
-        if (i == 104) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public ni0(int i) {
+        this.b = i;
+    }
+
+    public final int A(nf3 nf3Var, d93 d93Var, int i) {
+        boolean z = (i & 1) != 0;
+        ss9 ss9Var = this.r;
+        ss9Var.getClass();
+        int o = ss9Var.o(nf3Var, d93Var, i);
+        if (o == -4) {
+            if (d93Var.isEndOfStream()) {
+                if (!z) {
+                    this.y = Long.MIN_VALUE;
+                }
+                return this.H ? -4 : -3;
+            }
+            long j = d93Var.e + this.w;
+            d93Var.e = j;
             if (!z) {
-                y(R.raw.permission_request_camera, rf6.M0(2131742693, null));
-                return true;
+                this.y = Math.max(this.y, j);
+                return o;
             }
-            rd5 rd5Var = rd5.r5;
-            if (rd5Var != null) {
-                rd5Var.q1.callOnClick();
-                return true;
-            }
-        } else {
-            if (i == 4 || i == 151) {
-                if (z) {
-                    sq5.z().e(null);
-                    return true;
-                }
-                y(R.raw.permission_request_folder, i == 151 ? rf6.M0(2131746833, null) : rf6.M0(2131746831, null));
-                return true;
-            }
-            if (i == 5) {
-                if (z) {
-                    uv2.r(this.S).l();
-                    return true;
-                }
-                y(R.raw.permission_request_contacts, rf6.M0(2131746838, null));
-                return false;
-            }
-            if (i == 3 || i == 150) {
-                int min = Math.min(strArr.length, iArr.length);
-                boolean z2 = true;
-                boolean z3 = true;
-                for (int i2 = 0; i2 < min; i2++) {
-                    if ("android.permission.RECORD_AUDIO".equals(strArr[i2])) {
-                        z2 = iArr[i2] == 0;
-                    } else if ("android.permission.CAMERA".equals(strArr[i2])) {
-                        z3 = iArr[i2] == 0;
-                    }
-                }
-                if (i == 150 && (!z2 || !z3)) {
-                    y(R.raw.permission_request_camera, rf6.M0(2131746841, null));
-                    return true;
-                }
-                if (!z2) {
-                    y(R.raw.permission_request_microphone, rf6.M0(2131746843, null));
-                    return true;
-                }
-                if (!z3) {
-                    y(R.raw.permission_request_camera, rf6.M0(2131746840, null));
-                    return true;
-                }
-                if (oia.t0) {
-                    CameraController.getInstance().initCamera(null);
-                }
-                return false;
-            }
-            if (i != 18 && i != 19 && i != 20 && i != 22) {
-                int i3 = ws7.F4;
-                int i4 = ws7.E4;
-                if (i == 2) {
-                    ws7 e = ws7.e();
-                    if (z) {
-                        i3 = i4;
-                    }
-                    e.k(i3, new Object[0]);
-                    return true;
-                }
-                if (i == 211) {
-                    ws7 e2 = ws7.e();
-                    if (z) {
-                        i3 = i4;
-                    }
-                    e2.k(i3, 1);
-                    return true;
-                }
-            } else if (!z) {
-                y(R.raw.permission_request_camera, rf6.M0(2131746840, null));
+        } else if (o == -5) {
+            wo4 wo4Var = (wo4) nf3Var.c;
+            wo4Var.getClass();
+            long j2 = wo4Var.y;
+            if (j2 != Long.MAX_VALUE) {
+                vo4 a = wo4Var.a();
+                a.x = j2 + this.w;
+                nf3Var.c = new wo4(a);
             }
         }
+        return o;
+    }
+
+    public abstract void B(long j, long j2);
+
+    public final void C(wo4[] wo4VarArr, ss9 ss9Var, long j, long j2, c17 c17Var) {
+        d7i.q(!this.H);
+        this.r = ss9Var;
+        this.K = c17Var;
+        J();
+        if (this.y == Long.MIN_VALUE) {
+            this.y = j;
+        }
+        this.s = wo4VarArr;
+        this.w = j2;
+        y(wo4VarArr, j, j2, c17Var);
+    }
+
+    public final void D(long j, boolean z, boolean z2) {
+        this.H = false;
+        this.x = j;
+        this.y = j;
+        if (!z2) {
+            z2 = F(j) != 0;
+        }
+        q(j, z, z2);
+    }
+
+    public final int F(long j) {
+        ss9 ss9Var = this.r;
+        ss9Var.getClass();
+        return ss9Var.n(j - this.w);
+    }
+
+    public int G(wo4 wo4Var) {
+        String str = wo4Var.t;
+        String str2 = FfmpegLibrary.a;
+        return !ch7.m(str) ? s98.b(0, 0, 0, 0) : !FfmpegLibrary.d(str) ? s98.b(1, 0, 0, 0) : wo4Var.X != 0 ? s98.b(2, 0, 0, 0) : jq7.V1;
+    }
+
+    public int H() {
+        return 0;
+    }
+
+    public boolean I(long j) {
+        return false;
+    }
+
+    public final void J() {
+        c17 c17Var;
+        if (this.J.p() || (c17Var = this.K) == null) {
+            this.L = -9223372036854775807L;
+            return;
+        }
+        int b = this.J.b(c17Var.a);
+        if (b == -1) {
+            this.L = -9223372036854775807L;
+            return;
+        }
+        this.L = this.J.f(b, new aze(), false).d;
+        int i = c17Var.b;
+        if (i != -1) {
+            this.L = ha.c.a(i).e[c17Var.c];
+            return;
+        }
+        int i2 = c17Var.e;
+        if (i2 != -1) {
+            ha.c.a(i2).getClass();
+            this.L = 0L;
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0028  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x002a  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final v54 d(Throwable th, wo4 wo4Var, boolean z, int i) {
+        int i2;
+        if (wo4Var != null && !this.I) {
+            this.I = true;
+            try {
+                i2 = G(wo4Var) & 7;
+            } catch (v54 unused) {
+            } finally {
+                this.I = false;
+            }
+            return new v54(1, th, i, j(), this.e, wo4Var, wo4Var != null ? 4 : i2, this.K, z);
+        }
+        i2 = 4;
+        return new v54(1, th, i, j(), this.e, wo4Var, wo4Var != null ? 4 : i2, this.K, z);
+    }
+
+    public long h(long j, long j2) {
+        if (this.n == 1) {
+            return (m() || l()) ? 1000000L : 10000L;
+        }
+        return 10000L;
+    }
+
+    public go6 i() {
+        return null;
+    }
+
+    public String j() {
+        return "FfmpegAudioRenderer";
+    }
+
+    public final boolean k() {
+        return this.y == Long.MIN_VALUE;
+    }
+
+    public boolean l() {
+        return k();
+    }
+
+    public boolean m() {
         return true;
     }
 
-    public final bf x(int i, String str) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this);
-        int i2 = ave.F5;
-        alertDialog$Builder.l(i, 72, ave.v0(null, i2, false), null);
-        alertDialog$Builder.m(i2, null);
-        SpannableStringBuilder X2 = pm.X2(str);
-        bf bfVar = alertDialog$Builder.a;
-        bfVar.X = X2;
-        alertDialog$Builder.j(rf6.M0(2131746832, null), new uf0(this, (byte) 3));
-        alertDialog$Builder.g(rf6.M0(2131751695, null), null);
-        return bfVar;
+    public final boolean n() {
+        if (k()) {
+            return this.H;
+        }
+        ss9 ss9Var = this.r;
+        ss9Var.getClass();
+        return ss9Var.j();
     }
 
-    public final void y(int i, String str) {
-        x(i, str).show();
+    public final void u() {
+        md3 md3Var;
+        synchronized (this.a) {
+            md3Var = this.M;
+        }
+        if (md3Var != null) {
+            md3Var.g.getClass();
+        }
+    }
+
+    public void f() {
+    }
+
+    public void o() {
+    }
+
+    public void s() {
+    }
+
+    public void v() {
+    }
+
+    public void w() {
+    }
+
+    public void x() {
+    }
+
+    public void z() {
+    }
+
+    public void E(float f, float f2) {
+    }
+
+    @Override // bj8
+    public void c(int i, Object obj) {
+    }
+
+    public void p(boolean z, boolean z2) {
+    }
+
+    public void q(long j, boolean z, boolean z2) {
+    }
+
+    public void y(wo4[] wo4VarArr, long j, long j2, c17 c17Var) {
     }
 }

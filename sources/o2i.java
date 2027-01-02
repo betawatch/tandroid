@@ -1,19 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class o2i implements lw7 {
-    public static final o2i a = new o2i();
-
-    static {
-        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)), 3)), 4)));
-    }
-
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class o2i {
+    public static final void a(jqf jqfVar, cq cqVar, j46 j46Var) {
+        AutoCloseable autoCloseable;
+        cqVar.getClass();
+        j46Var.getClass();
+        kqf kqfVar = jqfVar.a;
+        synchronized (kqfVar.a) {
+            autoCloseable = (AutoCloseable) kqfVar.b.get("androidx.lifecycle.savedstate.vm.tag");
         }
-        throw null;
+        jt9 jt9Var = (jt9) autoCloseable;
+        if (jt9Var == null || jt9Var.c) {
+            return;
+        }
+        jt9Var.a(cqVar, j46Var);
+        i46 i46Var = ((t46) j46Var).b;
+        if (i46Var == i46.b || i46Var.compareTo(i46.d) >= 0) {
+            cqVar.g();
+        } else {
+            j46Var.a(new yb3(j46Var, cqVar, (byte) 1));
+        }
     }
 }

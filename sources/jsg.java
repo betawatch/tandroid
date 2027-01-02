@@ -1,16 +1,13 @@
 // default package
 
 /* loaded from: classes.dex */
-public abstract class jsg {
-    public static final Class a;
+public final class jsg {
+    public static final /* synthetic */ int a = 0;
 
     static {
-        Class<?> cls;
         try {
-            cls = Class.forName("com.google.protobuf.ExtensionRegistry");
+            Class.forName("com.google.protobuf.Extension");
         } catch (ClassNotFoundException unused) {
-            cls = null;
         }
-        a = cls;
     }
 }

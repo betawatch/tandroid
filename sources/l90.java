@@ -1,24 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class l90 implements lw7 {
-    public static final l90 a = new l90();
-    public static final hd4 b = hd4.c("rolloutId");
-    public static final hd4 c = hd4.c("parameterKey");
-    public static final hd4 d = hd4.c("parameterValue");
-    public static final hd4 e = hd4.c("variantId");
-    public static final hd4 f = hd4.c("templateVersion");
+public final class l90 {
+    public short a;
+    public short b;
+    public float c;
+    public long d;
+    public long e;
+    public long f;
+    public float g;
+    public int h;
 
-    @Override // u44
-    public final void a(Object obj, Object obj2) {
-        sq9 sq9Var = (sq9) obj;
-        mw7 mw7Var = (mw7) obj2;
-        mw7Var.a(b, ((hc0) sq9Var).b);
-        hc0 hc0Var = (hc0) sq9Var;
-        mw7Var.a(c, hc0Var.c);
-        mw7Var.a(d, hc0Var.d);
-        mw7Var.a(e, hc0Var.e);
-        mw7Var.g(f, hc0Var.f);
+    public final float a(long j) {
+        if (j < this.d) {
+            return 0.0f;
+        }
+        long j2 = this.f;
+        if (j2 < 0 || j < j2) {
+            return e96.b((j - r0) / this.a, 0.0f, 1.0f) * 0.5f;
+        }
+        float f = this.g;
+        return (e96.b((j - j2) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
     }
 }

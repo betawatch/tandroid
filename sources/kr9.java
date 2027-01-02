@@ -1,16 +1,24 @@
 // default package
 
-import android.media.MediaCodec;
-import java.nio.ByteBuffer;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtpReceiver;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final class kr9 {
-    public final ByteBuffer a;
-    public final MediaCodec.BufferInfo b;
+public final /* synthetic */ class kr9 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeDisposer {
+    public final /* synthetic */ RtpReceiver a;
 
-    public kr9(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        this.a = byteBuffer;
-        this.b = bufferInfo;
+    public /* synthetic */ kr9(RtpReceiver rtpReceiver) {
+        this.a = rtpReceiver;
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
+    public final void dispose(long j) {
+        this.a.lambda$dispose$2(j);
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
+    public final void run(long j) {
+        this.a.lambda$SetObserver$3(j);
     }
 }

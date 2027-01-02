@@ -1,38 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public enum d3f extends s3f {
+public enum d3f extends w3f {
     public d3f() {
-        super("DoctypePublicIdentifier_singleQuoted", 57);
+        super("AfterDoctypeName", 53);
     }
 
-    @Override // s3f
-    public final void c(c1f c1fVar, fl1 fl1Var) {
-        t0f t0fVar = c1fVar.m;
-        char d = fl1Var.d();
-        if (d == 0) {
-            c1fVar.m(this);
-            t0fVar.f.append((char) 65533);
+    @Override // w3f
+    public final void c(g1f g1fVar, yk1 yk1Var) {
+        boolean j = yk1Var.j();
+        r1f r1fVar = w3f.a;
+        if (j) {
+            g1fVar.l(this);
+            g1fVar.j();
+            g1fVar.c = r1fVar;
             return;
         }
-        if (d == '\'') {
-            c1fVar.c = s3f.z0;
+        if (yk1Var.n('\t', '\n', '\r', '\f', ' ')) {
+            yk1Var.a();
             return;
         }
-        n1f n1fVar = s3f.a;
-        if (d == '>') {
-            c1fVar.m(this);
-            c1fVar.j();
-            c1fVar.c = n1fVar;
+        if (yk1Var.m('>')) {
+            g1fVar.j();
+            g1fVar.a(r1fVar);
+        } else if (yk1Var.l("PUBLIC")) {
+            g1fVar.c = w3f.v0;
+        } else if (yk1Var.l("SYSTEM")) {
+            g1fVar.c = w3f.B0;
         } else {
-            if (d != 65535) {
-                t0fVar.f.append(d);
-                return;
-            }
-            c1fVar.l(this);
-            c1fVar.j();
-            c1fVar.c = n1fVar;
+            g1fVar.m(this);
+            g1fVar.a(w3f.G0);
         }
     }
 }

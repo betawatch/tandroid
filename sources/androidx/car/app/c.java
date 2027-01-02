@@ -1,8 +1,8 @@
 package androidx.car.app;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class c implements qe9 {
+public final /* synthetic */ class c implements xa9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ CarAppBinder b;
 
@@ -11,7 +11,7 @@ public final /* synthetic */ class c implements qe9 {
         this.b = carAppBinder;
     }
 
-    @Override // qe9
+    @Override // xa9
     public final Object a() {
         Object lambda$onAppPause$3;
         Object lambda$onAppStart$1;

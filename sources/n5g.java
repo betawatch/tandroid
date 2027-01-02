@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class n5g {
-    public final int a;
-    public final long b;
+import android.widget.FrameLayout;
+import java.util.HashSet;
 
-    public n5g(int i, long j) {
-        this.a = i;
-        this.b = j;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class n5g extends FrameLayout implements xue {
+    @Override // xue
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(eve.U6));
     }
 
-    public static n5g a(ec3 ec3Var, h48 h48Var) {
-        ec3Var.f(h48Var.a, 0, 8, false);
-        h48Var.N(0);
-        return new n5g(h48Var.m(), h48Var.r());
+    @Override // xue
+    public final void updateColors() {
     }
 }

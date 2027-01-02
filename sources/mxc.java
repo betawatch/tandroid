@@ -1,149 +1,27 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public class mxc extends fwc {
-    public static final int constructor = 825922887;
-
-    @Override // org.telegram.tgnet.TLObject
-    public String getName() {
-        return "starGift";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.limited = TLObject.hasFlag(readInt32, 1);
-        this.sold_out = TLObject.hasFlag(this.flags, 2);
-        this.birthday = TLObject.hasFlag(this.flags, 4);
-        this.require_premium = TLObject.hasFlag(this.flags, 128);
-        this.limited_per_user = TLObject.hasFlag(this.flags, 256);
-        this.peer_color_available = TLObject.hasFlag(this.flags, 1024);
-        this.auction = TLObject.hasFlag(this.flags, 2048);
-        this.is_new = TLObject.hasFlag(this.flags, TLObject.FLAG_14);
+public final class mxc extends kxc {
+    @Override // kxc, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z) & (-8388605);
         this.id = inputSerializedData.readInt64(z);
-        this.sticker = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.stars = inputSerializedData.readInt64(z);
+        this.title = inputSerializedData.readString(z);
+        this.slug = inputSerializedData.readString(z);
+        this.num = inputSerializedData.readInt32(z);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.availability_remains = inputSerializedData.readInt32(z);
-            this.availability_total = inputSerializedData.readInt32(z);
+            this.owner_id = rci.b(inputSerializedData.readInt64(z));
         }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.availability_resale = inputSerializedData.readInt64(z);
-        }
-        this.convert_stars = inputSerializedData.readInt64(z);
         if (TLObject.hasFlag(this.flags, 2)) {
-            this.first_sale_date = inputSerializedData.readInt32(z);
-            this.last_sale_date = inputSerializedData.readInt32(z);
+            this.owner_name = inputSerializedData.readString(z);
         }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.upgrade_stars = inputSerializedData.readInt64(z);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.resell_min_stars = inputSerializedData.readInt64(z);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.title = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.released_by = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 256)) {
-            this.per_user_total = inputSerializedData.readInt32(z);
-            this.per_user_remains = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 512)) {
-            this.locked_until_date = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 2048)) {
-            this.auction_slug = inputSerializedData.readString(z);
-            this.gifts_per_round = inputSerializedData.readInt32(z);
-            this.auction_start_date = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
-            this.upgrade_variants = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
-            int readInt322 = inputSerializedData.readInt32(z);
-            this.background = (jxc) TLObject.TLdeserialize("starGiftBackground", -1342872680 != readInt322 ? null : new jxc(), inputSerializedData, readInt322, z);
-        }
-        roe.a(this);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(constructor);
-        int flag = TLObject.setFlag(this.flags, 1, this.limited);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.sold_out);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.birthday);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 128, this.require_premium);
-        this.flags = flag4;
-        int flag5 = TLObject.setFlag(flag4, 256, this.limited_per_user);
-        this.flags = flag5;
-        int flag6 = TLObject.setFlag(flag5, 1024, this.peer_color_available);
-        this.flags = flag6;
-        int flag7 = TLObject.setFlag(flag6, 2048, this.auction);
-        this.flags = flag7;
-        int flag8 = TLObject.setFlag(flag7, TLObject.FLAG_14, this.is_new);
-        this.flags = flag8;
-        int flag9 = TLObject.setFlag(flag8, 8, this.can_upgrade);
-        this.flags = flag9;
-        int flag10 = TLObject.setFlag(flag9, TLObject.FLAG_13, this.background != null);
-        this.flags = flag10;
-        outputSerializedData.writeInt32(flag10);
-        outputSerializedData.writeInt64(this.id);
-        this.sticker.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.stars);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.availability_remains);
-            outputSerializedData.writeInt32(this.availability_total);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            outputSerializedData.writeInt64(this.availability_resale);
-        }
-        outputSerializedData.writeInt64(this.convert_stars);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt32(this.first_sale_date);
-            outputSerializedData.writeInt32(this.last_sale_date);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeInt64(this.upgrade_stars);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            outputSerializedData.writeInt64(this.resell_min_stars);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            outputSerializedData.writeString(this.title);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.released_by.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 256)) {
-            outputSerializedData.writeInt32(this.per_user_total);
-            outputSerializedData.writeInt32(this.per_user_remains);
-        }
-        if (TLObject.hasFlag(this.flags, 512)) {
-            outputSerializedData.writeInt32(this.locked_until_date);
-        }
-        if (TLObject.hasFlag(this.flags, 2048)) {
-            outputSerializedData.writeString(this.auction_slug);
-            outputSerializedData.writeInt32(this.gifts_per_round);
-            outputSerializedData.writeInt32(this.auction_start_date);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
-            outputSerializedData.writeInt32(this.upgrade_variants);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
-            this.background.serializeToStream(outputSerializedData);
-        }
+        this.attributes = Vector.deserialize(inputSerializedData, new tbc((byte) 23), z);
+        this.availability_issued = inputSerializedData.readInt32(z);
+        this.availability_total = inputSerializedData.readInt32(z);
     }
 }

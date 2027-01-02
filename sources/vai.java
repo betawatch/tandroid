@@ -1,35 +1,44 @@
 // default package
 
+import android.content.Context;
+import com.google.android.gms.tasks.Task;
 import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class vai {
-    public static HashMap a(be1 be1Var) {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap2.put("number", yai.e((String) be1Var.a));
-        hashMap2.put("cvc", yai.e((String) be1Var.b));
-        hashMap2.put("exp_month", (Integer) be1Var.m);
-        hashMap2.put("exp_year", (Integer) be1Var.n);
-        hashMap2.put("name", yai.e((String) be1Var.c));
-        hashMap2.put("currency", yai.e((String) be1Var.l));
-        hashMap2.put("address_line1", yai.e((String) be1Var.d));
-        hashMap2.put("address_line2", yai.e((String) be1Var.e));
-        hashMap2.put("address_city", yai.e((String) be1Var.f));
-        hashMap2.put("address_zip", yai.e((String) be1Var.h));
-        hashMap2.put("address_state", yai.e((String) be1Var.g));
-        hashMap2.put("address_country", yai.e((String) be1Var.i));
-        Iterator it = new HashSet(hashMap2.keySet()).iterator();
-        while (it.hasNext()) {
-            String str = (String) it.next();
-            if (hashMap2.get(str) == null) {
-                hashMap2.remove(str);
-            }
-        }
-        hashMap.put("card", hashMap2);
-        return hashMap;
+public final class vai {
+    public static qui j;
+    public static final qjg k;
+    public final String a;
+    public final String b;
+    public final cai c;
+    public final dha d;
+    public final Task e;
+    public final Task f;
+    public final String g;
+    public final int h;
+    public final HashMap i = new HashMap();
+
+    static {
+        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
+        objArr[0].getClass();
+        objArr[1].getClass();
+        k = new qjg(objArr);
+    }
+
+    public vai(Context context, dha dhaVar, cai caiVar, String str) {
+        this.a = context.getPackageName();
+        this.b = um2.a(context);
+        this.d = dhaVar;
+        this.c = caiVar;
+        kci.k();
+        this.g = str;
+        pk6.u();
+        this.e = pk6.C(new rh7(this, (byte) 5));
+        pk6.u();
+        dhaVar.getClass();
+        this.f = pk6.C(new kai(dhaVar, (byte) 0));
+        qjg qjgVar = k;
+        this.h = qjgVar.containsKey(str) ? lt3.d(context, (String) qjgVar.get(str), false) : -1;
     }
 }

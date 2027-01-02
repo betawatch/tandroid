@@ -1,19 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class ftg implements lw7 {
-    public static final ftg a = new ftg();
+import java.util.Iterator;
+import java.util.Set;
 
-    static {
-        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)), 3)));
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class ftg extends vrg implements Set, j$.util.Set {
+    public transient msg b;
+
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    return containsAll(set);
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
     }
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // java.util.Collection, java.util.Set
+    public final int hashCode() {
+        Iterator it = iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i += next != null ? next.hashCode() : 0;
         }
-        throw null;
+        return i;
+    }
+
+    @Override // vrg
+    public msg k() {
+        msg msgVar = this.b;
+        if (msgVar != null) {
+            return msgVar;
+        }
+        msg n = n();
+        this.b = n;
+        return n;
+    }
+
+    public msg n() {
+        Object[] array = toArray(vrg.a);
+        asg asgVar = msg.b;
+        return msg.o(array.length, array);
     }
 }

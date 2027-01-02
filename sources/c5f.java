@@ -1,70 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.util.Log;
+import j$.util.Objects;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public abstract class c5f extends View {
-    public final d5f a;
-    public yjf b;
-    public final qca c;
-    public View d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class c5f {
+    public static final Pattern d = Pattern.compile("[a-zA-Z0-9-_.~%]{1,900}");
+    public final String a;
+    public final String b;
+    public final String c;
 
-    public c5f(int i, wue wueVar, Context context) {
-        super(context);
-        qca qcaVar = new qca(wueVar);
-        this.c = qcaVar;
-        d5f d5fVar = new d5f(i, this, wueVar, qcaVar, false);
-        this.a = d5fVar;
-        d5fVar.t = new ocb(this, (byte) 26);
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        ave.H1(this, this.d, this.c);
-        this.a.c(canvas, getWidth(), 0.0f, 0.0f, 0.75f, 1.0f, true);
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.b();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(33.0f), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.a.d(motionEvent, false) || super.onTouchEvent(motionEvent);
-    }
-
-    public void set(z77 z77Var) {
-        d5f d5fVar = this.a;
-        d5fVar.e(z77Var);
-        if (isAttachedToWindow()) {
-            d5fVar.a();
+    public c5f(String str, String str2) {
+        String str3;
+        if (str2 == null || !str2.startsWith("/topics/")) {
+            str3 = str2;
+        } else {
+            Log.w("FirebaseMessaging", "Format /topics/topic-name is deprecated. Only 'topic-name' should be used in " + str + ".");
+            str3 = str2.substring(8);
         }
+        if (str3 == null || !d.matcher(str3).matches()) {
+            ld6.l(tm6.p("Invalid topic name: ", str3, " does not match the allowed format [a-zA-Z0-9-_.~%]{1,900}."));
+            throw null;
+        }
+        this.a = str3;
+        this.b = str;
+        this.c = vd4.s(str, "!", str2);
     }
 
-    public void setOnTopicClickListener(yjf yjfVar) {
-        this.b = yjfVar;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof c5f)) {
+            return false;
+        }
+        c5f c5fVar = (c5f) obj;
+        return this.a.equals(c5fVar.a) && this.b.equals(c5fVar.b);
     }
 
-    public void setServiceBackground(View view) {
-        this.d = view;
+    public final int hashCode() {
+        return Objects.hash(this.b, this.a);
     }
 }

@@ -1,85 +1,42 @@
 // default package
 
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
+import android.os.Trace;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class cs4 {
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public RadialGradient g;
-    public final int i;
-    public int j;
-    public int k;
-    public int l;
-    public float a = -1.0f;
-    public float b = -1.0f;
-    public final Matrix h = new Matrix();
-    public final int m = ave.Gh;
-    public final int n = ave.Hh;
-    public final int o = ave.Ih;
-    public final int p = ave.Jh;
-    public final int q = ave.Rh;
-    public final int r = ave.Sh;
-    public final int s = ave.Th;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class cs4 implements ViewTreeObserver.OnDrawListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ View b;
 
-    public cs4(int i) {
-        this.i = i;
-        a();
+    public /* synthetic */ cs4(View view, byte b) {
+        this.a = b;
+        this.b = view;
     }
 
-    public final void a() {
-        int i = this.i;
-        if (i == 0) {
-            int v0 = ave.v0(null, this.m, false);
-            this.j = v0;
-            int v02 = ave.v0(null, this.n, false);
-            this.k = v02;
-            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{v0, v02}, (float[]) null, Shader.TileMode.CLAMP);
-            return;
-        }
-        if (i == 1) {
-            int v03 = ave.v0(null, this.o, false);
-            this.j = v03;
-            int v04 = ave.v0(null, this.p, false);
-            this.k = v04;
-            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{v03, v04}, (float[]) null, Shader.TileMode.CLAMP);
-            return;
-        }
-        if (i == 3) {
-            int v05 = ave.v0(null, this.q, false);
-            this.j = v05;
-            int v06 = ave.v0(null, this.s, false);
-            this.l = v06;
-            int v07 = ave.v0(null, this.r, false);
-            this.k = v07;
-            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{v05, v06, v07}, new float[]{0.0f, 0.6f, 1.0f}, Shader.TileMode.CLAMP);
-        }
-    }
-
-    public final void b(Paint paint) {
-        int i = this.i;
-        if (i != 0 && i != 1 && i != 3) {
-            paint.setShader(null);
-            paint.setColor(ave.v0(null, ave.Kh, false));
-        } else {
-            if (a3i.e(512)) {
-                paint.setShader(this.g);
+    @Override // android.view.ViewTreeObserver.OnDrawListener
+    public final void onDraw() {
+        byte b = this.a;
+        View view = this.b;
+        switch (b) {
+            case 0:
+                ((es4) view).e.incrementAndGet();
                 return;
-            }
-            paint.setShader(null);
-            int i2 = this.j;
-            int i3 = this.k;
-            if (i == 3) {
-                paint.setColor(en2.f(0.5f, en2.f(0.5f, i2, i3), this.l));
-            } else {
-                paint.setColor(en2.f(0.5f, i2, i3));
-            }
+            default:
+                bd bdVar = (bd) view;
+                Trace.beginSection("OnDraw");
+                try {
+                    Iterator it = ((l99) bdVar.b).iterator();
+                    while (it.hasNext()) {
+                        ((f15) it.next()).a();
+                    }
+                    return;
+                } finally {
+                    Trace.endSection();
+                    bdVar.forceLayout();
+                }
         }
     }
 }

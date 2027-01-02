@@ -1,91 +1,106 @@
 // default package
 
-import android.text.style.CharacterStyle;
-import android.text.style.ClickableSpan;
-import android.text.style.URLSpan;
-import android.view.KeyEvent;
+import android.app.ActivityManager;
+import android.app.Application;
+import android.content.Context;
+import android.os.Build;
+import android.os.Process;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class nq8 implements z96 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class nq8 {
+    public static final nq8 a = new nq8();
 
-    public /* synthetic */ nq8(KeyEvent.Callback callback, byte b) {
-        this.a = b;
-        this.b = callback;
+    public static ArrayList a(Context context) {
+        List<ActivityManager.RunningAppProcessInfo> list;
+        context.getClass();
+        int i = context.getApplicationInfo().uid;
+        String str = context.getApplicationInfo().processName;
+        Object systemService = context.getSystemService("activity");
+        ActivityManager activityManager = systemService instanceof ActivityManager ? (ActivityManager) systemService : null;
+        if (activityManager == null || (list = activityManager.getRunningAppProcesses()) == null) {
+            list = m24.a;
+        }
+        ArrayList arrayList = new ArrayList();
+        for (Object obj : list) {
+            if (obj != null) {
+                arrayList.add(obj);
+            }
+        }
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i2 = 0;
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj2 = arrayList.get(i3);
+            i3++;
+            if (((ActivityManager.RunningAppProcessInfo) obj2).uid == i) {
+                arrayList2.add(obj2);
+            }
+        }
+        ArrayList arrayList3 = new ArrayList(fl2.c(arrayList2, 10));
+        int size2 = arrayList2.size();
+        while (i2 < size2) {
+            Object obj3 = arrayList2.get(i2);
+            i2++;
+            ActivityManager.RunningAppProcessInfo runningAppProcessInfo = (ActivityManager.RunningAppProcessInfo) obj3;
+            sf5 sf5Var = new sf5();
+            String str2 = runningAppProcessInfo.processName;
+            if (str2 == null) {
+                tag.j("Null processName");
+                return null;
+            }
+            sf5Var.e = str2;
+            sf5Var.a = runningAppProcessInfo.pid;
+            byte b = (byte) (sf5Var.d | 1);
+            sf5Var.b = runningAppProcessInfo.importance;
+            sf5Var.d = (byte) (b | 2);
+            sf5Var.c = mt5.a(str2, str);
+            sf5Var.d = (byte) (sf5Var.d | 4);
+            arrayList3.add(sf5Var.a());
+        }
+        return arrayList3;
     }
 
-    @Override // z96
-    public final void a(ClickableSpan clickableSpan) {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                sq8 sq8Var = (sq8) callback;
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(sq8Var.w2);
-                wv0 wv0Var = new wv0(sq8Var, (byte) 10);
-                e eVar = sq8Var.n2;
-                if (eVar != null) {
-                    wv0Var.setParentFragment(eVar);
-                }
-                new fq1(sq8Var, wv0Var, sq8Var.getContext(), sq8Var.K0, arrayList, (byte) 2).show();
+    public final yy2 b(Context context) {
+        Object obj;
+        String str;
+        context.getClass();
+        int myPid = Process.myPid();
+        ArrayList a2 = a(context);
+        int size = a2.size();
+        int i = 0;
+        while (true) {
+            if (i >= size) {
+                obj = null;
                 break;
-            case 1:
-                lre lreVar = (lre) callback;
-                if (!(clickableSpan instanceof URLSpan)) {
-                    clickableSpan.onClick(lreVar.a);
-                    break;
-                } else {
-                    j4h.o(lreVar.getContext(), ((URLSpan) clickableSpan).getURL(), false, null);
-                    break;
-                }
-            case 2:
-                paf pafVar = (paf) callback;
-                if ((clickableSpan instanceof naf) && !pafVar.L) {
-                    try {
-                        pafVar.y1.performHapticFeedback(0, 1);
-                    } catch (Exception unused) {
-                    }
-                    naf nafVar = (naf) clickableSpan;
-                    int i = naf.c;
-                    paf pafVar2 = nafVar.b;
-                    CharacterStyle characterStyle = nafVar.a;
-                    if (!(characterStyle instanceof dff)) {
-                        URLSpan uRLSpan = (URLSpan) characterStyle;
-                        String url = uRLSpan.getURL();
-                        if (!(characterStyle instanceof bff) && (!(characterStyle instanceof eff) || url == null || !url.startsWith("/"))) {
-                            e eVar2 = pafVar2.L1;
-                            if (eVar2 != null) {
-                                faf fafVar = pafVar2.V1;
-                                if (fafVar == null) {
-                                    fafVar = new faf(pafVar2, eVar2, eVar2.getResourceProvider(), new i9b((Object) pafVar2, (byte) 16));
-                                    pafVar2.V1 = fafVar;
-                                }
-                                fafVar.z(pafVar2.y1, pafVar2.X1, pafVar2.Y1, characterStyle);
-                                break;
-                            }
-                        } else if (pafVar2.Z1 != null) {
-                            pafVar2.dismiss();
-                            pafVar2.Z1.a(uRLSpan);
-                            break;
-                        }
-                    } else {
-                        pafVar2.B0((dff) characterStyle);
-                        break;
-                    }
-                }
+            }
+            obj = a2.get(i);
+            i++;
+            if (((za0) ((yy2) obj)).b == myPid) {
                 break;
-            default:
-                zaf zafVar = (zaf) callback;
-                if (clickableSpan != null) {
-                    clickableSpan.onClick(zafVar.b);
-                    break;
-                }
-                break;
+            }
         }
+        yy2 yy2Var = (yy2) obj;
+        if (yy2Var != null) {
+            return yy2Var;
+        }
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 > 33) {
+            str = Process.myProcessName();
+            str.getClass();
+        } else if (i2 < 28 || (str = Application.getProcessName()) == null) {
+            str = "";
+        }
+        sf5 sf5Var = new sf5();
+        sf5Var.e = str;
+        sf5Var.a = myPid;
+        byte b = (byte) (sf5Var.d | 1);
+        sf5Var.b = 0;
+        sf5Var.c = false;
+        sf5Var.d = (byte) (((byte) (b | 2)) | 4);
+        return sf5Var.a();
     }
 }

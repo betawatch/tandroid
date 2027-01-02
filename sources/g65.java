@@ -1,123 +1,125 @@
 // default package
 
 import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
+import android.graphics.BlendMode;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import org.telegram.messenger.Utilities;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import java.util.NoSuchElementException;
+import java.util.concurrent.ExecutorService;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public class g65 {
-    public boolean a;
-    public boolean b;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public Shader i;
-    public boolean m;
-    public final Paint c = new Paint(1);
-    public final RectF h = new RectF();
-    public final Matrix j = new Matrix();
-    public Bitmap k = null;
-    public final int[] l = new int[4];
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class g65 implements j65, i65, ct7, en5, wv4, wk4, te, ct2 {
+    public final /* synthetic */ byte a;
 
-    public final int a() {
-        int i = this.d;
-        int i2 = this.e;
-        if (i2 != 0) {
-            i = en2.f(0.5f, i, i2);
-        }
-        int i3 = this.f;
-        if (i3 != 0) {
-            i = en2.f(0.5f, i, i3);
-        }
-        int i4 = this.g;
-        return i4 != 0 ? en2.f(0.5f, i, i4) : i;
+    public /* synthetic */ g65(byte b) {
+        this.a = b;
     }
 
-    public final void b(float f, float f2, float f3, float f4) {
-        RectF rectF = pm.P;
-        rectF.set(f, f2, f3, f4);
-        c(rectF);
+    public static /* bridge */ /* synthetic */ BlendMode f(Object obj) {
+        return (BlendMode) obj;
     }
 
-    public final void c(RectF rectF) {
-        RectF rectF2 = this.h;
-        if (rectF2.top == rectF.top && rectF2.bottom == rectF.bottom && rectF2.left == rectF.left && rectF2.right == rectF.right) {
-            return;
-        }
-        rectF2.set(rectF);
-        e();
+    public static /* synthetic */ void i() {
+        throw new AssertionError();
     }
 
-    public final void d(int i, int i2, int i3, int i4) {
-        if (this.i != null && this.d == i && this.e == i2 && this.f == i3 && this.g == i4) {
-            return;
-        }
-        this.d = i;
-        int[] iArr = this.l;
-        iArr[0] = i;
-        this.e = i2;
-        iArr[1] = i2;
-        this.f = i3;
-        iArr[2] = i3;
-        this.g = i4;
-        iArr[3] = i4;
-        Paint paint = this.c;
-        if (i2 == 0) {
-            this.i = null;
-            paint.setShader(null);
-            paint.setColor(i);
-        } else if (i3 == 0) {
-            if (this.a && this.b) {
-                LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 80.0f, 80.0f, new int[]{i, i2}, (float[]) null, Shader.TileMode.CLAMP);
-                this.i = linearGradient;
-                paint.setShader(linearGradient);
-            } else {
-                LinearGradient linearGradient2 = new LinearGradient(this.a ? 80.0f : 0.0f, 0.0f, 0.0f, 80.0f, new int[]{i, i2}, (float[]) null, Shader.TileMode.CLAMP);
-                this.i = linearGradient2;
-                paint.setShader(linearGradient2);
-            }
-        } else if (!this.m) {
-            Bitmap bitmap = this.k;
-            if (bitmap == null) {
-                bitmap = Bitmap.createBitmap(60, 80, Bitmap.Config.ARGB_8888);
-                this.k = bitmap;
-            }
-            Utilities.generateGradient(bitmap, 0, 0.0f, iArr);
-            Bitmap bitmap2 = this.k;
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            BitmapShader bitmapShader = new BitmapShader(bitmap2, tileMode, tileMode);
-            this.i = bitmapShader;
-            paint.setShader(bitmapShader);
-        } else if (this.a && this.b) {
-            LinearGradient linearGradient3 = new LinearGradient(0.0f, 0.0f, 80.0f, 80.0f, new int[]{i, i2, i3}, (float[]) null, Shader.TileMode.CLAMP);
-            this.i = linearGradient3;
-            paint.setShader(linearGradient3);
-        } else {
-            LinearGradient linearGradient4 = new LinearGradient(this.a ? 80.0f : 0.0f, 0.0f, 0.0f, 80.0f, new int[]{i, i2, i3}, (float[]) null, Shader.TileMode.CLAMP);
-            this.i = linearGradient4;
-            paint.setShader(linearGradient4);
-        }
-        e();
+    public static /* synthetic */ void k(Object obj, String str) {
+        throw new IllegalStateException((str + obj).toString());
     }
 
-    public void e() {
-        if (this.i == null) {
-            return;
+    public static /* synthetic */ void l(String str, int i, Object obj, int i2) {
+        throw new IndexOutOfBoundsException(str + i + obj + i2);
+    }
+
+    public static /* synthetic */ void o() {
+        throw new NoSuchElementException();
+    }
+
+    public static /* synthetic */ void p(Object obj, String str) {
+        throw new IllegalStateException(str + obj);
+    }
+
+    @Override // j65
+    public final String a(ivd ivdVar) {
+        long j = ivdVar.value;
+        if (j <= 0 || j > 1500000000) {
+            return "WALLET_STAKING_PREPARED_MISMATCH";
         }
-        RectF rectF = this.h;
-        float width = rectF.width() / 60.0f;
-        float height = rectF.height() / 80.0f;
-        Matrix matrix = this.j;
-        matrix.reset();
-        matrix.postTranslate(rectF.left, rectF.top);
-        matrix.preScale(width, height);
-        this.i.setLocalMatrix(matrix);
+        return null;
+    }
+
+    @Override // ct2
+    public final void accept(Object obj) {
+        ((ExecutorService) obj).shutdown();
+    }
+
+    @Override // ct7
+    public final String c(int i) {
+        switch (this.a) {
+        }
+        return String.format("%02d", Integer.valueOf(i));
+    }
+
+    @Override // en5
+    public final boolean d(int i, int i2, int i3, int i4, int i5) {
+        switch (this.a) {
+            case 6:
+                return false;
+            default:
+                return i != 2 ? !(i2 == 65 && i3 == 80 && i4 == 73 && i5 == 67) : !(i2 == 80 && i3 == 73 && i4 == 67);
+        }
+    }
+
+    @Override // wv4
+    public final Object j(Object obj) {
+        switch (this.a) {
+            case 17:
+                int M = pm.M(150.0f);
+                Bitmap createBitmap = Bitmap.createBitmap(pm.M(200.0f), M, Bitmap.Config.ARGB_8888);
+                Canvas canvas = new Canvas(createBitmap);
+                canvas.drawColor(eve.v0(null, eve.X5, false));
+                Paint paint = new Paint(1);
+                paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+                canvas.drawCircle(createBitmap.getWidth() / 2.0f, createBitmap.getHeight() / 2.0f, M / 2.0f, paint);
+                return createBitmap;
+            case 18:
+                Paint paint2 = new Paint(1);
+                paint2.setColor(-14509328);
+                int M2 = pm.M(150.0f);
+                Bitmap createBitmap2 = Bitmap.createBitmap(M2, M2, Bitmap.Config.ARGB_8888);
+                float f = M2 / 2.0f;
+                new Canvas(createBitmap2).drawCircle(f, f, f, paint2);
+                return createBitmap2;
+            default:
+                String str = LaunchActivity.I1;
+                return new dl6();
+        }
+    }
+
+    @Override // te
+    public final void r(bf bfVar, int i) {
+        switch (this.a) {
+            case 24:
+                bfVar.dismiss();
+                break;
+            default:
+                bfVar.dismiss();
+                break;
+        }
+    }
+
+    @Override // wk4
+    public final boolean run() {
+        String str = LaunchActivity.I1;
+        return yda.q.length() > 0 && !yda.y;
+    }
+
+    @Override // i65
+    public final long a(ivd ivdVar) {
+        return 0L;
     }
 }

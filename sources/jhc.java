@@ -1,112 +1,65 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public class jhc extends ihc {
-    public static final int constructor = -575296651;
+public final class jhc extends ihc {
+    public final /* synthetic */ byte a;
 
-    @Override // org.telegram.tgnet.TLObject
-    public String getName() {
-        return "messageReplyHeader";
+    public /* synthetic */ jhc(byte b) {
+        this.a = b;
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.reply_to_scheduled = TLObject.hasFlag(readInt32, 4);
-        this.forum_topic = TLObject.hasFlag(this.flags, 8);
-        this.quote = TLObject.hasFlag(this.flags, 512);
-        this.reply_to_ephemeral = TLObject.hasFlag(this.flags, TLObject.FLAG_13);
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.reply_to_msg_id = inputSerializedData.readInt32(z);
+    public final String getName() {
+        switch (this.a) {
+            case 0:
+                return "inputMessagesFilterChatPhotos";
+            case 1:
+                return "inputMessagesFilterContacts";
+            case 2:
+                return "inputMessagesFilterEmpty";
+            case 3:
+                return "inputMessagesFilterGeo";
+            case 4:
+                return "inputMessagesFilterMyMentions";
+            case 5:
+                return "inputMessagesFilterPinned";
+            case 6:
+                return "inputMessagesFilterRoundVideo";
+            default:
+                return "inputMessagesFilterVoice";
         }
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.reply_to_peer_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.reply_from = jfc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 256)) {
-            this.reply_media = mfc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.reply_to_top_id = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.quote_text = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 128)) {
-            this.quote_entities = Vector.deserialize(inputSerializedData, new u27((byte) 28), z);
-        }
-        if (TLObject.hasFlag(this.flags, 1024)) {
-            this.quote_offset = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 2048)) {
-            this.todo_item_id = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
-            this.poll_option = inputSerializedData.readByteArray(z);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_14)) {
-            this.quote_rich = Vector.deserialize(inputSerializedData, new gp9((byte) 0), z);
-        }
-        kp9.f(this);
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(constructor);
-        int flag = TLObject.setFlag(this.flags, 4, this.reply_to_scheduled);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 8, this.forum_topic);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 512, this.quote);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, TLObject.FLAG_13, this.reply_to_ephemeral);
-        this.flags = flag4;
-        int flag5 = TLObject.setFlag(flag4, TLObject.FLAG_12, this.poll_option != null);
-        this.flags = flag5;
-        int flag6 = TLObject.setFlag(flag5, TLObject.FLAG_14, this.quote_rich != null);
-        this.flags = flag6;
-        outputSerializedData.writeInt32(flag6);
-        if (TLObject.hasFlag(this.flags, 16)) {
-            outputSerializedData.writeInt32(this.reply_to_msg_id);
-        }
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.reply_to_peer_id.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.reply_from.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 256)) {
-            this.reply_media.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt32(this.reply_to_top_id);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            outputSerializedData.writeString(this.quote_text);
-        }
-        if (TLObject.hasFlag(this.flags, 128)) {
-            Vector.serialize(outputSerializedData, this.quote_entities);
-        }
-        if (TLObject.hasFlag(this.flags, 1024)) {
-            outputSerializedData.writeInt32(this.quote_offset);
-        }
-        if (TLObject.hasFlag(this.flags, 2048)) {
-            outputSerializedData.writeInt32(this.todo_item_id);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
-            outputSerializedData.writeByteArray(this.poll_option);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_14)) {
-            Vector.serialize(outputSerializedData, this.quote_rich);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        switch (this.a) {
+            case 0:
+                outputSerializedData.writeInt32(975236280);
+                break;
+            case 1:
+                outputSerializedData.writeInt32(-530392189);
+                break;
+            case 2:
+                outputSerializedData.writeInt32(1474492012);
+                break;
+            case 3:
+                outputSerializedData.writeInt32(-419271411);
+                break;
+            case 4:
+                outputSerializedData.writeInt32(-1040652646);
+                break;
+            case 5:
+                outputSerializedData.writeInt32(464520273);
+                break;
+            case 6:
+                outputSerializedData.writeInt32(-1253451181);
+                break;
+            default:
+                outputSerializedData.writeInt32(1358283666);
+                break;
         }
     }
 }

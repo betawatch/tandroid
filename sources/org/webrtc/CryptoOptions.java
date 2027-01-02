@@ -1,6 +1,6 @@
 package org.webrtc;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
 public final class CryptoOptions {
     private final SFrame sframe;
@@ -23,7 +23,7 @@ public final class CryptoOptions {
         return this.srtp;
     }
 
-    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+    /* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
     public final class SFrame {
         private final boolean requireFrameEncryption;
 
@@ -40,7 +40,7 @@ public final class CryptoOptions {
         }
     }
 
-    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+    /* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
     public static class Builder {
         private boolean enableAes128Sha1_32CryptoCipher;
         private boolean enableAes128Sha1_80CryptoCipher;
@@ -94,7 +94,7 @@ public final class CryptoOptions {
         }
     }
 
-    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+    /* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
     public final class Srtp {
         private final boolean enableAes128Sha1_32CryptoCipher;
         private final boolean enableAes128Sha1_80CryptoCipher;

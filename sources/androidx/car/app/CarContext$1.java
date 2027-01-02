@@ -5,22 +5,22 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 class CarContext$1 extends IOnRequestPermissionsListener.Stub {
     final /* synthetic */ g this$0;
     final /* synthetic */ Executor val$executor;
-    final /* synthetic */ o66 val$lifecycle;
-    final /* synthetic */ fy7 val$listener;
+    final /* synthetic */ j46 val$lifecycle;
+    final /* synthetic */ pv7 val$listener;
 
-    public CarContext$1(g gVar, o66 o66Var, Executor executor, fy7 fy7Var) {
-        this.val$lifecycle = o66Var;
+    public CarContext$1(g gVar, j46 j46Var, Executor executor, pv7 pv7Var) {
+        this.val$lifecycle = j46Var;
         this.val$executor = executor;
     }
 
     @Override // androidx.car.app.IOnRequestPermissionsListener
     public void onRequestPermissionsResult(String[] strArr, String[] strArr2) {
-        if (((y66) this.val$lifecycle).b.compareTo(n66.c) >= 0) {
+        if (((t46) this.val$lifecycle).b.compareTo(i46.c) >= 0) {
             final List asList = Arrays.asList(strArr);
             final List asList2 = Arrays.asList(strArr2);
             this.val$executor.execute(new Runnable() { // from class: androidx.car.app.f
@@ -28,7 +28,7 @@ class CarContext$1 extends IOnRequestPermissionsListener.Stub {
                 public final void run() {
                     List list = asList;
                     List list2 = asList2;
-                    ((fy7) null).a();
+                    ((pv7) null).a();
                 }
             });
         }

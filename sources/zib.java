@@ -1,35 +1,29 @@
 // default package
 
-import org.webrtc.SurfaceTextureHelper;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class zib implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ SurfaceTextureHelper b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class zib extends sib {
+    public int new_value;
+    public int prev_value;
 
-    public /* synthetic */ zib(SurfaceTextureHelper surfaceTextureHelper, byte b) {
-        this.a = b;
-        this.b = surfaceTextureHelper;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channelAdminLogEventActionChangeHistoryTTL";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        SurfaceTextureHelper surfaceTextureHelper = this.b;
-        switch (b) {
-            case 0:
-                surfaceTextureHelper.lambda$stopListening$1();
-                break;
-            case 1:
-                surfaceTextureHelper.lambda$dispose$6();
-                break;
-            case 2:
-                surfaceTextureHelper.lambda$returnTextureFrame$5();
-                break;
-            default:
-                surfaceTextureHelper.lambda$forceFrame$3();
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_value = inputSerializedData.readInt32(z);
+        this.new_value = inputSerializedData.readInt32(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1855199800);
+        outputSerializedData.writeInt32(this.prev_value);
+        outputSerializedData.writeInt32(this.new_value);
     }
 }

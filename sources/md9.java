@@ -1,79 +1,37 @@
 // default package
 
-import android.os.Bundle;
-import android.os.DeadObjectException;
-import android.os.IBinder;
-import android.os.Message;
-import android.os.Messenger;
-import android.os.RemoteException;
-import android.util.Log;
-import android.util.SparseArray;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class md9 implements IBinder.DeathRecipient {
-    public final Messenger a;
-    public final be b;
-    public final Messenger c;
-    public int f;
-    public int h;
-    public final /* synthetic */ sd9 r;
-    public int d = 1;
-    public int e = 1;
-    public final SparseArray n = new SparseArray();
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class md9 extends c8 {
+    public final int e0;
+    public long f0;
+    public sv8 g0;
 
-    public md9(sd9 sd9Var, Messenger messenger) {
-        this.r = sd9Var;
-        this.a = messenger;
-        be beVar = new be(this);
-        this.b = beVar;
-        this.c = new Messenger(beVar);
+    public md9(int i, ave aveVar, Context context) {
+        super(0, aveVar, context, false, false);
+        this.e0 = i;
+        setPadding(pm.M(18.0f), 0, pm.M(18.0f), 0);
+        int i2 = eve.y8;
+        int i3 = eve.z8;
+        c(i2, i3);
+        h(eve.u0(i3, aveVar), PorterDuff.Mode.SRC_IN);
+        this.c.setTranslationX(pm.M(2.0f));
+        a(2);
+        setBackground(null);
+        this.c.addOnAttachStateChangeListener(new ie(this, (byte) 17));
     }
 
-    public final void a(int i) {
-        int i2 = this.d;
-        this.d = i2 + 1;
-        b(5, i2, i, null, null);
-    }
-
-    public final boolean b(int i, int i2, int i3, Object obj, Bundle bundle) {
-        Message obtain = Message.obtain();
-        obtain.what = i;
-        obtain.arg1 = i2;
-        obtain.arg2 = i3;
-        obtain.obj = obj;
-        obtain.setData(bundle);
-        obtain.replyTo = this.c;
-        try {
-            this.a.send(obtain);
-            return true;
-        } catch (DeadObjectException unused) {
-            return false;
-        } catch (RemoteException e) {
-            if (i == 2) {
-                return false;
-            }
-            Log.e("MediaRouteProviderProxy", "Could not send message to service.", e);
-            return false;
+    @Override // c8, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = pm.M(250.0f);
         }
-    }
-
-    @Override // android.os.IBinder.DeathRecipient
-    public final void binderDied() {
-        this.r.s.post(new ld9(this, (byte) 1));
-    }
-
-    public final void c(int i, int i2) {
-        Bundle h = dd8.h(i2, "volume");
-        int i3 = this.d;
-        this.d = i3 + 1;
-        b(7, i3, i, null, h);
-    }
-
-    public final void d(int i, int i2) {
-        Bundle h = dd8.h(i2, "volume");
-        int i3 = this.d;
-        this.d = i3 + 1;
-        b(8, i3, i, null, h);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
     }
 }

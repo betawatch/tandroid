@@ -1,16 +1,28 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ud9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yd9 b;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class ud9 extends e4 {
-    public static final Parcelable.Creator<ud9> CREATOR = new a17((byte) 16);
+    public /* synthetic */ ud9(yd9 yd9Var, byte b) {
+        this.a = b;
+        this.b = yd9Var;
+    }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        o8i.s(parcel, o8i.r(parcel, 20293));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        yd9 yd9Var = this.b;
+        switch (b) {
+            case 0:
+                yd9Var.U0();
+                break;
+            default:
+                yd9Var.g2.O(true);
+                pm.i3(new ud9(yd9Var, (byte) 0), 150L);
+                break;
+        }
     }
 }

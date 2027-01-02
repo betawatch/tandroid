@@ -1,26 +1,34 @@
 // default package
 
-import java.util.ArrayDeque;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class et2 {
-    public final Object a;
-    public final a01 b;
-    public ada d;
-    public jl8 e;
-    public boolean f;
-    public zye h;
-    public t8f i;
-    public final ArrayDeque c = new ArrayDeque();
-    public jl8 g = jl8.b;
+public final /* synthetic */ class et2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pt2 b;
 
-    public et2(Object obj, a01 a01Var, ada adaVar, jl8 jl8Var, zye zyeVar, t8f t8fVar) {
-        this.a = obj;
-        this.b = a01Var;
-        this.d = adaVar;
-        this.e = jl8Var;
-        this.h = zyeVar;
-        this.i = t8fVar;
+    public /* synthetic */ et2(pt2 pt2Var, byte b) {
+        this.a = b;
+        this.b = pt2Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        pt2 pt2Var = this.b;
+        switch (b) {
+            case 0:
+                pt2Var.k0();
+                break;
+            case 1:
+                if (pt2Var.N) {
+                    pt2Var.d.d.requestFocus();
+                    pm.J3(pt2Var.d.d);
+                    break;
+                }
+                break;
+            default:
+                pt2Var.presentFragment(ku1.ra(pt2Var.L), true);
+                break;
+        }
     }
 }

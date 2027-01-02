@@ -1,110 +1,187 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.View;
+import android.os.SystemClock;
+import j$.util.Objects;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Random;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class hb4 extends zef {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class hb4 {
+    public static final Random g = new Random();
+    public final String a;
+    public final hm6 b;
+    public boolean e;
+    public final HashMap c = new HashMap();
+    public ArrayList d = new ArrayList();
+    public long f = SystemClock.uptimeMillis();
 
-    static {
-        zef.h(new hb4());
+    public hb4(cp3 cp3Var, String str, hm6 hm6Var) {
+        this.a = str;
+        this.b = hm6Var;
     }
 
-    @Override // zef
-    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
-        Drawable drawable;
-        jb4 jb4Var = (jb4) view;
-        ib4 ib4Var = (ib4) affVar.H;
-        int i = jb4.V;
-        ArrayList arrayList = jb4Var.d;
-        ArrayList arrayList2 = jb4Var.U;
-        if (arrayList2 != null) {
-            ArrayList arrayList3 = ib4Var.a;
-            if (arrayList2.equals(arrayList3)) {
-                for (int i2 = 0; i2 < arrayList3.size(); i2++) {
-                    hc4 hc4Var = (hc4) arrayList.get(i2);
-                    int i3 = ((cjd) arrayList3.get(i2)).id;
-                    hc4Var.a(ib4Var.b.contains(Integer.valueOf(i3)), true);
-                    hc4Var.setOnClickListener(new v0(ib4Var, i3, (byte) 7));
+    public final void a(gb4 gb4Var, long j) {
+        gb4Var.a(j);
+        gb4Var.f = -1L;
+        cb4 cb4Var = gb4Var.a;
+        this.c.remove(cb4Var.a());
+        eb4 eb4Var = null;
+        if (!gb4Var.h && gb4Var.d >= 300) {
+            ArrayList arrayList = new ArrayList(gb4Var.i);
+            arrayList.add(new float[]{gb4Var.l, gb4Var.m});
+            float f = gb4Var.j;
+            Collections.sort(arrayList, new mz2((byte) 16));
+            int size = arrayList.size();
+            float f2 = 0.0f;
+            int i = 0;
+            float f3 = 0.0f;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                float[] fArr = (float[]) obj;
+                float max = Math.max(fArr[0], f3);
+                float min = Math.min(fArr[1], f);
+                if (min > max) {
+                    f2 = (min - max) + f2;
                 }
+                f3 = Math.max(f3, min);
+            }
+            eb4 eb4Var2 = new eb4(cb4Var.c, cb4Var.e, gb4Var.b, (int) Math.min(gb4Var.d, 300000L), (int) Math.min(gb4Var.e, 300000L), Math.round((gb4Var.j / gb4Var.k) * 1000.0f), Math.round((f2 / gb4Var.j) * 1000.0f), cb4Var.j, gb4Var.q.a);
+            eb4Var2.a = cb4Var.a;
+            eb4Var2.b = cb4Var.b;
+            eb4Var = eb4Var2;
+        }
+        if (eb4Var != null) {
+            hm6 hm6Var = this.b;
+            eb4Var.l = ab4.g(hm6Var.b);
+            ArrayList arrayList2 = (ArrayList) hm6Var.e;
+            if (arrayList2.isEmpty()) {
+                pm.i3((mw3) hm6Var.f, 1000L);
+            }
+            arrayList2.add(eb4Var);
+        }
+    }
+
+    public final void b(boolean z) {
+        if (this.e != z) {
+            this.e = z;
+            if (z) {
+                this.f = SystemClock.uptimeMillis();
+                d(this.d);
                 return;
             }
+            long uptimeMillis = SystemClock.uptimeMillis();
+            ArrayList arrayList = new ArrayList(this.c.values());
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                a((gb4) obj, uptimeMillis);
+            }
         }
-        jb4Var.U = new ArrayList(ib4Var.a);
-        jb4Var.b();
-        ArrayList arrayList4 = ib4Var.a;
-        int size = arrayList4.size();
-        int i4 = 0;
-        while (i4 < size) {
-            Object obj = arrayList4.get(i4);
-            i4++;
-            cjd cjdVar = (cjd) obj;
-            hc4 hc4Var2 = new hc4(jb4Var, jb4Var.getContext());
-            hc4Var2.setTextSize(13.0f);
-            hc4Var2.setTypeface(pm.o());
-            hc4Var2.setIncludeFontPadding(false);
-            hc4Var2.setGravity(17);
-            hc4Var2.setText(cjdVar.title);
-            hc4Var2.setPadding(pm.M(8.0f), 0, pm.M(11.0f), 0);
-            if (cjdVar.emoji_document_id != 0) {
-                cn cnVar = new cn(pm.M(19.0f), hc4Var2);
-                hc4Var2.a = cnVar;
-                cnVar.y = Integer.valueOf(jb4Var.b);
-                hc4Var2.a.j(cjdVar.emoji_document_id, false);
-                drawable = hc4Var2.a;
-            } else {
-                String str = cjdVar.emoji;
-                if (str != null) {
-                    drawable = wx3.g(str);
-                    if (drawable == null) {
-                        drawable = wx3.g(cjdVar.emoji.replace("️", ""));
+    }
+
+    public final void c() {
+        long uptimeMillis = SystemClock.uptimeMillis();
+        HashMap hashMap = this.c;
+        ArrayList arrayList = new ArrayList(hashMap.values());
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            gb4 gb4Var = (gb4) obj;
+            boolean z = !gb4Var.h && gb4Var.f >= 0 && uptimeMillis - gb4Var.c >= 300000;
+            if (z || (gb4Var.f < 0 && uptimeMillis - gb4Var.g >= 300)) {
+                a(gb4Var, uptimeMillis);
+            }
+            if (z) {
+                ArrayList arrayList2 = this.d;
+                int size2 = arrayList2.size();
+                int i2 = 0;
+                while (i2 < size2) {
+                    Object obj2 = arrayList2.get(i2);
+                    i2++;
+                    cb4 cb4Var = (cb4) obj2;
+                    if (cb4Var.a().equals(gb4Var.a.a())) {
+                        gb4Var.h = uptimeMillis - this.f > 15000;
+                        gb4Var.f = uptimeMillis;
+                        hashMap.put(cb4Var.a(), gb4Var.h ? gb4Var : new gb4(this, cb4Var, uptimeMillis));
                     }
-                    if (drawable == null) {
-                        hc4Var2.setText(cjdVar.emoji + " " + cjdVar.title);
-                    }
-                } else {
-                    drawable = null;
                 }
             }
-            if (drawable != null) {
-                drawable.setBounds(0, 0, pm.M(19.0f), pm.M(19.0f));
-                hc4Var2.setCompoundDrawablesRelative(drawable, null, null, null);
-                hc4Var2.setCompoundDrawablePadding(pm.M(5.0f));
-            }
-            hc4Var2.a(ib4Var.b.contains(Integer.valueOf(cjdVar.id)), false);
-            u8i.a(hc4Var2);
-            hc4Var2.setContentDescription(cjdVar.title);
-            hc4Var2.setOnClickListener(new ug3(ib4Var, cjdVar, (byte) 10));
-            arrayList.add(hc4Var2);
-            jb4Var.addView(hc4Var2);
         }
     }
 
-    @Override // zef
-    public final boolean c(aff affVar, aff affVar2) {
-        ib4 ib4Var = (ib4) affVar.H;
-        ib4 ib4Var2 = (ib4) affVar2.H;
-        return ib4Var.a.equals(ib4Var2.a) && ib4Var.b.equals(ib4Var2.b);
+    public final void d(ArrayList arrayList) {
+        this.d = arrayList;
+        if (this.e) {
+            long uptimeMillis = SystemClock.uptimeMillis();
+            HashSet hashSet = new HashSet();
+            int size = arrayList.size();
+            int i = 0;
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                hashSet.add(((cb4) obj).a());
+            }
+            HashMap hashMap = this.c;
+            for (gb4 gb4Var : hashMap.values()) {
+                if (gb4Var.f >= 0 && !hashSet.contains(gb4Var.a.a())) {
+                    gb4Var.a(uptimeMillis);
+                    gb4Var.f = -1L;
+                    gb4Var.g = uptimeMillis;
+                }
+            }
+            int size2 = arrayList.size();
+            while (i < size2) {
+                Object obj2 = arrayList.get(i);
+                i++;
+                cb4 cb4Var = (cb4) obj2;
+                gb4 gb4Var2 = (gb4) hashMap.get(cb4Var.a());
+                if (gb4Var2 != null && !Objects.equals(gb4Var2.a.j, cb4Var.j)) {
+                    a(gb4Var2, uptimeMillis);
+                    gb4Var2 = null;
+                }
+                if (gb4Var2 == null) {
+                    hashMap.put(cb4Var.a(), new gb4(this, cb4Var, uptimeMillis));
+                } else {
+                    if (gb4Var2.f < 0) {
+                        gb4Var2.f = uptimeMillis;
+                    }
+                    gb4Var2.b(cb4Var, uptimeMillis);
+                }
+            }
+        }
     }
 
-    @Override // zef
-    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
-        jb4 jb4Var = new jb4(i, wueVar, context);
-        jb4Var.c.setText(rf6.M0(2131747835, null));
-        return jb4Var;
-    }
-
-    @Override // zef
-    public final boolean e(aff affVar, aff affVar2) {
-        return true;
-    }
-
-    @Override // zef
-    public final boolean f() {
-        return false;
+    public final void e() {
+        long uptimeMillis = SystemClock.uptimeMillis();
+        HashMap hashMap = this.c;
+        Iterator it = hashMap.values().iterator();
+        while (it.hasNext()) {
+            ((gb4) it.next()).a(uptimeMillis);
+        }
+        this.f = uptimeMillis;
+        if (this.e) {
+            ArrayList arrayList = this.d;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                cb4 cb4Var = (cb4) obj;
+                if (hashMap.get(cb4Var.a()) != null && ((gb4) hashMap.get(cb4Var.a())).h) {
+                    hashMap.put(cb4Var.a(), new gb4(this, cb4Var, uptimeMillis));
+                }
+            }
+        }
     }
 }

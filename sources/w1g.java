@@ -1,43 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final class w1g {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
+public final /* synthetic */ class w1g implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y1g b;
 
-    public w1g(float f, float f2, float f3) {
-        this.b = f;
-        this.a = f;
-        this.d = f2;
-        this.e = f3;
+    public /* synthetic */ w1g(y1g y1gVar, byte b) {
+        this.a = b;
+        this.b = y1gVar;
     }
 
-    public final void a(float f) {
-        this.b = f;
-        this.a = f;
-        this.c = 0.0f;
-    }
-
-    public final boolean b(float f) {
-        float sqrt = this.e * 2.0f * ((float) Math.sqrt(this.d));
-        while (f > 0.0f) {
-            float min = Math.min(f, 0.0020833334f);
-            float f2 = this.c;
-            float f3 = -this.d;
-            float f4 = this.a;
-            float f5 = ((((f4 - this.b) * f3) - (sqrt * f2)) * min) + f2;
-            this.c = f5;
-            this.a = (f5 * min) + f4;
-            f -= min;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        y1g y1gVar = this.b;
+        switch (b) {
+            case 0:
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, y1gVar.getResourceProvider(), y1gVar.getParentActivity());
+                alertDialog$Builder.a.X = md6.M0(2131742468, null);
+                b50.v(null, 2131747363, alertDialog$Builder, null);
+                break;
+            default:
+                y1gVar.j0();
+                break;
         }
-        boolean z = Math.abs(this.a - this.b) > 0.002f || Math.abs(this.c) > 0.02f;
-        if (!z) {
-            a(this.b);
-        }
-        return z;
     }
 }

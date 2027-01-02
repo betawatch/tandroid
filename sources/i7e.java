@@ -5,56 +5,26 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
 public final class i7e extends TLMethod {
-    public int button_id;
-    public int flags;
-    public String match_code;
-    public int msg_id;
-    public h4c peer;
-    public boolean share_phone_number;
-    public v7c tonconnect_session;
-    public String url;
-    public boolean write_allowed;
+    public String lang_code;
+    public String lang_pack;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return o8d.a(inputSerializedData, i, z);
+        return e8c.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.acceptUrlAuth";
+        return "langpack.getLangPack";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(417156754);
-        int flag = TLObject.setFlag(this.flags, 1, this.write_allowed);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 8, this.share_phone_number);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.url != null);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 16, this.match_code != null);
-        this.flags = flag4;
-        int flag5 = TLObject.setFlag(flag4, 32, this.tonconnect_session != null);
-        this.flags = flag5;
-        outputSerializedData.writeInt32(flag5);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.msg_id);
-            outputSerializedData.writeInt32(this.button_id);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeString(this.url);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            outputSerializedData.writeString(this.match_code);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.tonconnect_session.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(-219008246);
+        outputSerializedData.writeString(this.lang_pack);
+        outputSerializedData.writeString(this.lang_code);
     }
 }

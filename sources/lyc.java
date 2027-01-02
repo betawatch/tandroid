@@ -3,42 +3,22 @@
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class lyc extends TLObject {
-    public bnc peer;
-
-    public static lyc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tycVar;
-        switch (i) {
-            case -1779253276:
-                tycVar = new tyc();
-                break;
-            case -1269320843:
-                tycVar = new pyc();
-                break;
-            case -670195363:
-                tycVar = new myc();
-                break;
-            case -382740222:
-                tycVar = new qyc();
-                break;
-            case -110658899:
-                tycVar = new nyc();
-                break;
-            case 621656824:
-                tycVar = new syc();
-                break;
-            case 1617438738:
-                tycVar = new oyc();
-                break;
-            case 2069236235:
-                tycVar = new ryc();
-                break;
-            default:
-                tycVar = null;
-                break;
+public final class lyc extends kyc {
+    @Override // kyc, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-241);
+        this.flags = readInt32;
+        this.canceled = TLObject.hasFlag(readInt32, 1);
+        this.can_refulfill = TLObject.hasFlag(this.flags, 2);
+        this.missing_balance = TLObject.hasFlag(this.flags, 4);
+        this.id = inputSerializedData.readString(z);
+        this.peer = ylc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.until_date = inputSerializedData.readInt32(z);
+        this.pricing = jyc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.chat_invite_hash = inputSerializedData.readString(z);
         }
-        return (lyc) TLObject.TLdeserialize("StarsTransactionPeer", tycVar, inputSerializedData, i, z);
     }
 }

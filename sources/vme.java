@@ -5,79 +5,55 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
 public final class vme extends TLMethod {
-    public ArrayList<Integer> albums;
-    public String caption;
-    public ArrayList<fec> entities;
-    public int flags;
-    public h4c fwd_from_id;
-    public int fwd_from_story;
-    public boolean fwd_modified;
-    public v2c media;
-    public ArrayList<r9c> media_areas;
-    public c1c music;
-    public boolean noforwards;
-    public h4c peer;
-    public int period;
-    public boolean pinned;
-    public ArrayList<z4c> privacy_rules;
-    public long random_id;
+    private int flags;
+    public boolean forwards_first;
+    public int id;
+    public int limit;
+    public String offset;
+    public r2c peer;
+    public zpc reaction;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return g8d.a(inputSerializedData, i, z);
+        otd otdVar;
+        if (-1436583780 != i) {
+            otdVar = null;
+        } else {
+            otdVar = new otd();
+            otdVar.reactions = new ArrayList<>();
+            otdVar.chats = new ArrayList<>();
+            otdVar.users = new ArrayList<>();
+        }
+        return (otd) TLObject.TLdeserialize("stories.storyReactionsList", otdVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "stories.sendStory";
+        return "stories.getStoryReactionsList";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1885443944);
-        int flag = TLObject.setFlag(this.flags, 4, this.pinned);
+        outputSerializedData.writeInt32(-1179482081);
+        int flag = TLObject.setFlag(this.flags, 4, this.forwards_first);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 16, this.noforwards);
+        int flag2 = TLObject.setFlag(flag, 1, this.reaction != null);
         this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 128, this.fwd_modified);
+        int flag3 = TLObject.setFlag(flag2, 2, this.offset != null);
         this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 1, this.caption != null);
-        this.flags = flag4;
-        int flag5 = TLObject.setFlag(flag4, 256, this.albums != null);
-        this.flags = flag5;
-        int flag6 = TLObject.setFlag(flag5, 512, this.music != null);
-        this.flags = flag6;
-        outputSerializedData.writeInt32(flag6);
+        outputSerializedData.writeInt32(flag3);
         this.peer.serializeToStream(outputSerializedData);
-        this.media.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 32)) {
-            Vector.serialize(outputSerializedData, this.media_areas);
-        }
+        outputSerializedData.writeInt32(this.id);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.caption);
+            this.reaction.serializeToStream(outputSerializedData);
         }
         if (TLObject.hasFlag(this.flags, 2)) {
-            Vector.serialize(outputSerializedData, this.entities);
+            outputSerializedData.writeString(this.offset);
         }
-        Vector.serialize(outputSerializedData, this.privacy_rules);
-        outputSerializedData.writeInt64(this.random_id);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeInt32(this.period);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.fwd_from_id.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.fwd_from_story);
-        }
-        if (TLObject.hasFlag(this.flags, 256)) {
-            Vector.serializeInt(outputSerializedData, this.albums);
-        }
-        if (TLObject.hasFlag(this.flags, 512)) {
-            this.music.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(this.limit);
     }
 }

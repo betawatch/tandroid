@@ -4,9 +4,9 @@ import j$.util.Objects;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class GridTemplate implements hre {
+public final class GridTemplate implements mre {
     public static final int ITEM_IMAGE_SHAPE_CIRCLE = 2;
     public static final int ITEM_IMAGE_SHAPE_UNSET = 1;
     public static final int ITEM_SIZE_LARGE = 4;
@@ -83,7 +83,7 @@ public final class GridTemplate implements hre {
         return "GridTemplate";
     }
 
-    public GridTemplate(xa5 xa5Var) {
+    public GridTemplate(b95 b95Var) {
         throw null;
     }
 }

@@ -5,31 +5,40 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
 public final class rce extends TLMethod {
-    public boolean approved;
+    public int add_offset;
     private int flags;
-    public h4c peer;
-    public w7c user_id;
+    public int limit;
+    public int max_id;
+    public int min_id;
+    public int offset_id;
+    public r2c peer;
+    public int top_msg_id;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return g8d.a(inputSerializedData, i, z);
+        return und.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.hideChatJoinRequest";
+        return "messages.getUnreadPollVotes";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2145904661);
-        int flag = TLObject.setFlag(this.flags, 1, this.approved);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(1126722802);
+        outputSerializedData.writeInt32(this.flags);
         this.peer.serializeToStream(outputSerializedData);
-        this.user_id.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.top_msg_id);
+        }
+        outputSerializedData.writeInt32(this.offset_id);
+        outputSerializedData.writeInt32(this.add_offset);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(this.max_id);
+        outputSerializedData.writeInt32(this.min_id);
     }
 }

@@ -1,47 +1,74 @@
 // default package
 
-import android.view.View;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.media.MediaCodecInfo;
+import android.text.TextUtils;
+import android.util.Pair;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.concurrent.ExecutionException;
+import org.telegram.tgnet.ConnectionsManager;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnectionFactory;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ra3 implements mb6, hb9, cb9 {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ra3 implements ta3, Continuation, NativeLifecycleLock.NativePointerCallable, q5b {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ String b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ ra3(cl clVar, int i, ml8 ml8Var, ml8 ml8Var2) {
-        this.b = clVar;
-        this.a = i;
+    public /* synthetic */ ra3(ll2 ll2Var, String str) {
+        this.a = (byte) 3;
+        this.b = str;
     }
 
-    @Override // hb9
-    public final boolean f(int i, View view) {
-        b99 b99Var;
-        c99 c99Var = (c99) this.b;
-        if (this.a == 5 || (b99Var = c99Var.k0) == null || !(view instanceof a99)) {
-            return false;
+    @Override // ta3
+    public final int b(MediaCodecInfo mediaCodecInfo) {
+        xt xtVar = f34.a;
+        MediaCodecInfo.EncoderCapabilities encoderCapabilities = mediaCodecInfo.getCapabilitiesForType(this.b).getEncoderCapabilities();
+        encoderCapabilities.getClass();
+        if (encoderCapabilities.isBitrateModeSupported(1)) {
+            return 0;
         }
-        b99Var.o0(c99Var, ((a99) view).e, true, false);
-        return true;
+        return ConnectionsManager.DEFAULT_DATACENTER_ID;
     }
 
-    @Override // mb6
-    public final void invoke(Object obj) {
-        cl clVar = (cl) this.b;
-        dl dlVar = (dl) obj;
-        dlVar.getClass();
-        dlVar.w(clVar, this.a);
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        MediaStream lambda$createLocalMediaStream$1;
+        lambda$createLocalMediaStream$1 = PeerConnectionFactory.lambda$createLocalMediaStream$1(this.b, j);
+        return lambda$createLocalMediaStream$1;
     }
 
-    @Override // cb9
-    public final int run() {
-        asa asaVar = (asa) this.b;
-        return asaVar.a.J1(this.a);
+    @Override // q5b
+    public final Bitmap i(BitmapFactory.Options options) {
+        return BitmapFactory.decodeFile(this.b, options);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ ra3(Object obj, int i) {
-        this.b = obj;
-        this.a = i;
+    @Override // com.google.android.gms.tasks.Continuation
+    public final Object then(Task task) {
+        byte b = this.a;
+        String str = this.b;
+        switch (b) {
+            case 2:
+                if (!task.isSuccessful()) {
+                    throw new ExecutionException(task.getException());
+                }
+                String str2 = (String) task.getResult();
+                if (TextUtils.isEmpty(str2) || !str2.endsWith(str)) {
+                    throw new ExecutionException(new IllegalArgumentException("Unexpected Error: FID NOT matching!"));
+                }
+                return str;
+            default:
+                return !task.isSuccessful() ? Tasks.forException(ll2.r(task)) : Tasks.forResult(new Pair((String) task.getResult(), str));
+        }
+    }
+
+    public /* synthetic */ ra3(String str, byte b) {
+        this.a = b;
+        this.b = str;
     }
 }

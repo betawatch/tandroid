@@ -1,53 +1,35 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.os.Build;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class px8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vx8 b;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class px8 implements b45, k35 {
-    public final en0 a;
-
-    public px8(en0 en0Var) {
-        this.a = en0Var;
+    public /* synthetic */ px8(vx8 vx8Var, byte b) {
+        this.a = b;
+        this.b = vx8Var;
     }
 
-    @Override // k35
-    public final int a() {
-        return ((k35) b()).a();
-    }
-
-    public final b45 b() {
-        a45 f = j35.f();
-        boolean z = f.a;
-        en0 en0Var = this.a;
-        return !z ? en0Var.c : (!f.b || Build.VERSION.SDK_INT < 33) ? en0Var.b : en0Var.a;
-    }
-
-    @Override // k35
-    public final void e(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        ((k35) b()).e(f, f2, i, canvas, rectF);
-    }
-
-    @Override // b45
-    public final void f(float f, float f2, float f3, float f4, Canvas canvas) {
-        b().f(f, f2, f3, f4, canvas);
-    }
-
-    @Override // k35
-    public final int g() {
-        return ((k35) b()).g();
-    }
-
-    @Override // k35
-    public final int h() {
-        return ((k35) b()).h();
-    }
-
-    @Override // k35
-    public final boolean i() {
-        b45 b = b();
-        return (b instanceof k35) && ((k35) b).i();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        vx8 vx8Var = this.b;
+        switch (b) {
+            case 0:
+                vx8Var.h0 = true;
+                break;
+            case 1:
+                vx8Var.w();
+                break;
+            default:
+                if (!vx8Var.n0) {
+                    gv6 gv6Var = vx8Var.M;
+                    gv6Var.getClass();
+                    gv6Var.n(vx8Var);
+                    break;
+                }
+                break;
+        }
     }
 }

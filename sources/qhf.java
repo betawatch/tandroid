@@ -1,102 +1,114 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
-import android.view.View;
-import android.widget.TextView;
+import android.content.Context;
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import java.io.IOException;
+import java.nio.ShortBuffer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class qhf extends ReplacementSpan {
-    public View a;
-    public float d;
-    public boolean e;
-    public long f;
-    public boolean n;
-    public boolean r;
-    public int b = 1;
-    public int c = 2;
-    public final t43 h = new t43(0.0f, 0.5f, 0.5f, 1.0f);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class qhf implements l50, Continuation, h96, eq2, quh {
+    public static final /* synthetic */ qhf b = new qhf(2);
+    public final /* synthetic */ byte a;
 
-    public static CharSequence a(TextView textView, String str) {
-        int i;
-        int i2;
-        SpannableStringBuilder spannableStringBuilder = null;
-        int i3 = 0;
-        while (i3 < str.length()) {
-            if (str.charAt(i3) == 8230) {
-                i2 = 1;
-            } else {
-                if (str.charAt(i3) == '.' && (i = i3 + 2) < str.length() && str.charAt(i3 + 1) == '.' && str.charAt(i) == '.') {
-                    i2 = 3;
-                }
-                i3++;
-            }
-            if (spannableStringBuilder == null) {
-                spannableStringBuilder = new SpannableStringBuilder(str);
-            }
-            qhf qhfVar = new qhf();
-            qhfVar.a = textView;
-            qhfVar.n = false;
-            spannableStringBuilder.setSpan(qhfVar, i3, i3 + i2, 33);
-            i3 += i2 - 1;
-            i3++;
-        }
-        return spannableStringBuilder == null ? str : spannableStringBuilder;
+    public /* synthetic */ qhf(byte b2) {
+        this.a = b2;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float f2;
-        TextPaint textPaint = (TextPaint) paint;
-        float measureText = paint.measureText("…") / 3.0f;
-        float f3 = -(this.r ? textPaint.getFontMetrics().ascent : textPaint.getFontMetrics().top);
-        float f4 = (textPaint.getFontMetrics().bottom - textPaint.getFontMetrics().top) * (this.n ? 0.05f : 0.0365f);
-        float f5 = f3 - f4;
-        if (!this.e) {
-            float f6 = this.d + 0.053333335f;
-            this.d = f6;
-            if (f6 > 1.0f) {
-                this.d = 0.0f;
-                int i6 = this.b - 1;
-                this.b = i6;
-                this.c--;
-                if (i6 < 0) {
-                    this.b = 1;
-                    this.c = 2;
-                    this.e = true;
-                    this.f = System.currentTimeMillis();
-                }
+    public static void a(r9g r9gVar, boolean z) {
+        xs0 xs0Var;
+        yl9 yl9Var;
+        i9g g = l9g.g(r9gVar);
+        StringBuilder sb = new StringBuilder("widget ");
+        sb.append(r9gVar.a);
+        sb.append(": engine process died");
+        s98.q(z ? ", restarting" : "", sb);
+        if (z && g != null && (yl9Var = g.y) != null) {
+            if (!yl9Var.k0 || yl9Var.d0 == null) {
+                return;
             }
-        } else if (System.currentTimeMillis() - this.f > 1000) {
-            this.e = false;
+            yl9Var.t0();
+            yl9Var.s0();
+            return;
         }
-        for (int i7 = 0; i7 < 3; i7++) {
-            float f7 = measureText / 2.0f;
-            float f8 = (i7 * measureText) + f + f7;
-            if (i7 == this.b) {
-                f8 = pm.V1(f8, os2.i(measureText, i7 + 1, f, f7), this.d);
-                float f9 = this.d;
-                f2 = pm.V1(f5, f5 - f7, this.h.getInterpolation(f9 < 0.5f ? f9 / 0.5f : of4.z(f9, 0.5f, 0.5f, 1.0f)));
-            } else {
-                if (i7 == this.c) {
-                    f8 = pm.V1(f8, os2.i(measureText, i7 - 1, f, f7), this.d);
+        if (!z || g == null || (xs0Var = g.p) == null || !xs0Var.J) {
+            return;
+        }
+        xs0Var.g();
+        xs0Var.f();
+    }
+
+    @Override // eq2
+    public final Object G(ll2 ll2Var) {
+        switch (this.a) {
+            case 4:
+                synchronized (xqi.class) {
+                    xqi.a(new ipi());
                 }
-                f2 = f5;
-            }
-            canvas.drawCircle(f8, f2, f4, paint);
-        }
-        View view = this.a;
-        if (view != null) {
-            view.invalidate();
+                return new hjh((byte) 0);
+            default:
+                return new dha((Context) ll2Var.b(Context.class));
         }
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) paint.measureText("…");
+    @Override // quh
+    public final byte[] b(int i, int i2, byte[] bArr) {
+        byte[] bArr2 = new byte[i2];
+        System.arraycopy(bArr, i, bArr2, 0, i2);
+        return bArr2;
+    }
+
+    @Override // l50
+    public final void g(ShortBuffer shortBuffer, int i, ShortBuffer shortBuffer2, int i2, int i3) {
+        if (i > i2) {
+            ld6.l("Illegal use of UpsampleAudioResampler");
+            return;
+        }
+        if (i3 != 1 && i3 != 2) {
+            ld6.l(dja.j(i3, "Illegal use of UpsampleAudioResampler. Channels:"));
+            return;
+        }
+        int remaining = shortBuffer.remaining() / i3;
+        int ceil = ((int) Math.ceil((i2 / i) * remaining)) - remaining;
+        float f = remaining;
+        float f2 = f / f;
+        float f3 = ceil;
+        float f4 = f3 / f3;
+        while (remaining > 0 && ceil > 0) {
+            if (f2 >= f4) {
+                shortBuffer2.put(shortBuffer.get());
+                if (i3 == 2) {
+                    shortBuffer2.put(shortBuffer.get());
+                }
+                remaining--;
+                f2 = remaining / f;
+            } else {
+                shortBuffer2.put(shortBuffer2.get(shortBuffer2.position() - i3));
+                if (i3 == 2) {
+                    shortBuffer2.put(shortBuffer2.get(shortBuffer2.position() - i3));
+                }
+                ceil--;
+                f4 = ceil / f3;
+            }
+        }
+    }
+
+    @Override // h96
+    public final void l(Object obj) {
+        ((n35) obj).getClass();
+    }
+
+    @Override // com.google.android.gms.tasks.Continuation
+    public final /* synthetic */ Object then(Task task) {
+        if (task.isSuccessful()) {
+            return (Bundle) task.getResult();
+        }
+        if (Log.isLoggable("Rpc", 3)) {
+            Log.d("Rpc", "Error making request: ".concat(String.valueOf(task.getException())));
+        }
+        throw new IOException("SERVICE_NOT_AVAILABLE", task.getException());
     }
 }

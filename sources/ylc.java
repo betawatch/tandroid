@@ -1,34 +1,40 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ylc extends TLObject {
-    public urc credit;
-    public urc text;
+public abstract class ylc extends TLObject {
+    public long channel_id;
+    public long chat_id;
+    public long user_id;
 
     public static ylc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (ylc) TLObject.TLdeserialize("pageCaption", 1869903447 != i ? null : new ylc(), inputSerializedData, i, z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "pageCaption";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.text = urc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.credit = urc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1869903447);
-        this.text.serializeToStream(outputSerializedData);
-        this.credit.serializeToStream(outputSerializedData);
+        TLObject vmcVar;
+        switch (i) {
+            case -1649296275:
+                vmcVar = new vmc();
+                break;
+            case -1566230754:
+                vmcVar = new qmc();
+                break;
+            case -1160714821:
+                vmcVar = new tmc();
+                break;
+            case -1109531342:
+                vmcVar = new rmc();
+                break;
+            case 918946202:
+                vmcVar = new smc();
+                break;
+            case 1498486562:
+                vmcVar = new umc();
+                break;
+            default:
+                vmcVar = null;
+                break;
+        }
+        return (ylc) TLObject.TLdeserialize("Peer", vmcVar, inputSerializedData, i, z);
     }
 }

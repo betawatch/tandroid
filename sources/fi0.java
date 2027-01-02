@@ -1,56 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.FrameLayout;
+import java.util.Locale;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class fi0 extends FrameLayout implements z08 {
-    public final wue a;
-    public final rb9 b;
-    public final l86 c;
+public final /* synthetic */ class fi0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h42 b;
+    public final /* synthetic */ String c;
 
-    public fi0(Context context, wue wueVar) {
-        super(context);
-        this.a = wueVar;
-        rb9 rb9Var = new rb9(context, wueVar);
-        this.b = rb9Var;
-        rb9Var.setNestedScrollingEnabled(true);
-        rb9Var.setAdapter(a());
-        l86 l86Var = new l86(1, false);
-        this.c = l86Var;
-        rb9Var.setLayoutManager(l86Var);
-        rb9Var.setClipToPadding(false);
-        addView(rb9Var, g2i.c(-1.0f, -1));
+    public /* synthetic */ fi0(h42 h42Var, String str, byte b) {
+        this.a = b;
+        this.b = h42Var;
+        this.c = str;
     }
 
-    public vb9 a() {
-        return new xc(this, (byte) 6);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        Paint V0 = ave.V0(this.a);
-        if (V0 == null) {
-            V0 = ave.h0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        Locale locale;
+        byte b = 1;
+        switch (this.a) {
+            case 0:
+                h42 h42Var = this.b;
+                String str = this.c;
+                h42Var.getClass();
+                pm.h3(new fi0(h42Var, str, b));
+                break;
+            default:
+                h42 h42Var2 = this.b;
+                String str2 = this.c;
+                Locale locale2 = null;
+                h42Var2.r = null;
+                int i = h42Var2.s + 1;
+                h42Var2.s = i;
+                Locale locale3 = md6.D0().y;
+                if (h42Var2.d) {
+                    if (locale3.getLanguage().contains("en")) {
+                        locale = locale3;
+                        Utilities.e.b(new h87((Object) h42Var2, (Object) locale3, (Object) str2, (Object) locale, i, (byte) 5));
+                        break;
+                    } else {
+                        locale2 = Locale.US;
+                    }
+                }
+                locale = locale2;
+                Utilities.e.b(new h87((Object) h42Var2, (Object) locale3, (Object) str2, (Object) locale, i, (byte) 5));
         }
-        canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, V0);
-    }
-
-    @Override // z08
-    public void setOffset(float f) {
-        if (Math.abs(f / getMeasuredWidth()) == 1.0f) {
-            rb9 rb9Var = this.b;
-            if (rb9Var.N(0) == null || rb9Var.N(0).a.getTop() != rb9Var.getPaddingTop()) {
-                rb9Var.B0(0);
-            }
-        }
-    }
-
-    public void setTopOffset(int i) {
-        this.b.setPadding(0, i, 0, 0);
     }
 }

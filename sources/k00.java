@@ -1,302 +1,209 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.ActionMode;
+import android.view.MotionEvent;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class k00 implements z21 {
-    public final /* synthetic */ byte a;
+public final class k00 extends ou3 {
+    public final /* synthetic */ byte i2;
+    public final /* synthetic */ Object j2;
 
-    public /* synthetic */ k00(byte b) {
-        this.a = b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k00(Context context, ave aveVar, Drawable drawable) {
+        super(context, aveVar);
+        this.i2 = (byte) 0;
+        this.j2 = drawable;
     }
 
-    @Override // z21
-    public final boolean a() {
-        byte b = this.a;
-        return true;
-    }
-
-    @Override // z21
-    public final void b(float f) {
-        byte b = this.a;
-    }
-
-    @Override // z21
-    public final void c(c41 c41Var) {
-        byte b = this.a;
-    }
-
-    @Override // z21
-    public final boolean d() {
-        byte b = this.a;
-        return true;
-    }
-
-    @Override // z21
-    public final int e(int i) {
-        int i2;
-        int M;
-        switch (this.a) {
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.i2) {
             case 0:
-                return pm.M(64.0f);
-            case 1:
-            case 2:
-            case 7:
-            case 12:
-            case 14:
-            case 15:
-            case 16:
-                return 0;
-            case 3:
-                return pm.M(51.0f);
-            case 4:
-                return pm.M(126.0f);
-            case 5:
-                i2 = pm.n;
-                M = pm.M(64.0f);
+                super.dispatchDraw(canvas);
+                Drawable drawable = (Drawable) this.j2;
+                drawable.setBounds(0, pm.M(8.0f), pm.M(20.0f), pm.M(28.0f));
+                drawable.draw(canvas);
                 break;
-            case 6:
-                i2 = pm.n;
-                M = pm.M(60.0f);
-                break;
-            case 8:
-                i2 = pm.n;
-                M = pm.M(16.0f);
-                break;
-            case 9:
-                return pm.M(62.0f);
-            case 10:
-                return pm.M(74.0f);
-            case 11:
-                return pm.M(68.0f);
-            case 13:
-                return pm.M(64.0f);
             default:
-                return pm.M(80.0f);
-        }
-        return M + i2;
-    }
-
-    @Override // z21
-    public final boolean f(int i) {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
-            case 10:
-            case 11:
-            case 12:
-            case 13:
-            case 14:
-            default:
-                return false;
-            case 9:
-            case 15:
-            case 16:
-                return true;
+                super.dispatchDraw(canvas);
+                break;
         }
     }
 
-    @Override // z21
-    public final void g(c41 c41Var) {
-        byte b = this.a;
-    }
-
-    @Override // z21
-    public final int h(int i) {
-        switch (this.a) {
-            case 0:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 8:
-            case 9:
-            case 10:
-            case 11:
-            case 13:
-            case 15:
-            default:
-                return 0;
+    @Override // su3
+    public final int e() {
+        switch (this.i2) {
             case 1:
-                return pm.m;
             case 2:
-                return pm.m;
-            case 7:
-                return pm.m;
-            case 12:
-                return pm.m;
-            case 14:
-                return pm.m;
-            case 16:
-                return pm.M(56.0f);
+                return 3;
+            default:
+                return super.e();
         }
     }
 
-    private final void A(c41 c41Var) {
+    @Override // android.view.View
+    public final void invalidate() {
+        switch (this.i2) {
+            case 3:
+                if (!ek5.b) {
+                    super.invalidate();
+                    break;
+                }
+                break;
+            default:
+                super.invalidate();
+                break;
+        }
     }
 
-    private final void B(c41 c41Var) {
+    @Override // android.widget.TextView, android.view.View
+    public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
+        switch (this.i2) {
+            case 1:
+                InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
+                editorInfo.imeOptions &= -1073741825;
+                return onCreateInputConnection;
+            case 2:
+                InputConnection onCreateInputConnection2 = super.onCreateInputConnection(editorInfo);
+                if (((jk8) this.j2).s) {
+                    editorInfo.imeOptions &= -1073741825;
+                }
+                return onCreateInputConnection2;
+            default:
+                return super.onCreateInputConnection(editorInfo);
+        }
     }
 
-    private final void C(c41 c41Var) {
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final void onFocusChanged(boolean z, int i, Rect rect) {
+        byte b = this.i2;
+        Object obj = this.j2;
+        switch (b) {
+            case 2:
+                super.onFocusChanged(z, i, rect);
+                ((jk8) obj).j(z);
+                break;
+            case 3:
+                if (z) {
+                    ((wz9) obj).J.o();
+                    pm.i3(new r0a(this, (byte) 0), 200L);
+                }
+                super.onFocusChanged(z, i, rect);
+                break;
+            default:
+                super.onFocusChanged(z, i, rect);
+                break;
+        }
     }
 
-    private final void D(c41 c41Var) {
+    @Override // su3, android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        switch (this.i2) {
+            case 1:
+                super.onSizeChanged(i, i2, i3, i4);
+                postOnAnimation(new ap1(this, (byte) 1));
+                break;
+            default:
+                super.onSizeChanged(i, i2, i3, i4);
+                break;
+        }
     }
 
-    private final void E(c41 c41Var) {
+    @Override // ou3, android.widget.EditText, android.widget.TextView
+    public final boolean onTextContextMenuItem(int i) {
+        ClipData primaryClip;
+        switch (this.i2) {
+            case 2:
+                if (i == 16908322 && (primaryClip = ((ClipboardManager) getContext().getSystemService("clipboard")).getPrimaryClip()) != null && primaryClip.getItemCount() == 1 && pm.t(primaryClip.getItemAt(0).getText(), "\n") > 0) {
+                    CharSequence text = primaryClip.getItemAt(0).getText();
+                    ArrayList arrayList = new ArrayList();
+                    StringBuilder sb = new StringBuilder();
+                    for (int i2 = 0; i2 < text.length(); i2++) {
+                        char charAt = text.charAt(i2);
+                        if (charAt == '\n') {
+                            arrayList.add(sb.toString());
+                            sb.setLength(0);
+                        } else {
+                            sb.append(charAt);
+                        }
+                    }
+                    if (!TextUtils.isEmpty(sb)) {
+                        arrayList.add(sb);
+                    }
+                    if (((jk8) this.j2).m(arrayList)) {
+                    }
+                }
+                break;
+        }
+        return super.onTextContextMenuItem(i);
     }
 
-    private final void F(c41 c41Var) {
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        byte b = this.i2;
+        Object obj = this.j2;
+        byte b2 = 1;
+        switch (b) {
+            case 2:
+                if (isEnabled()) {
+                    if (motionEvent.getAction() == 1) {
+                        ((jk8) obj).l(this);
+                    }
+                    break;
+                }
+                break;
+            case 3:
+                if (motionEvent.getAction() != 1 || !((wz9) obj).J.s()) {
+                    break;
+                } else {
+                    pm.i3(new r0a(this, b2), 200L);
+                    break;
+                }
+                break;
+        }
+        return super.onTouchEvent(motionEvent);
     }
 
-    private final void G(c41 c41Var) {
+    @Override // ou3, org.telegram.ui.Components.EditTextBoldCursor, android.view.View
+    public final ActionMode startActionMode(ActionMode.Callback callback, int i) {
+        switch (this.i2) {
+            case 2:
+                ActionMode startActionMode = super.startActionMode(callback, i);
+                ((jk8) this.j2).h(this, startActionMode);
+                return startActionMode;
+            default:
+                return super.startActionMode(callback, i);
+        }
     }
 
-    private final void H(c41 c41Var) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ k00(FrameLayout frameLayout, Context context, ave aveVar, byte b) {
+        super(context, aveVar);
+        this.i2 = b;
+        this.j2 = frameLayout;
     }
 
-    private final void I(c41 c41Var) {
-    }
-
-    private final void J(c41 c41Var) {
-    }
-
-    private final void K(c41 c41Var) {
-    }
-
-    private final void L(c41 c41Var) {
-    }
-
-    private final void M(c41 c41Var) {
-    }
-
-    private final void N(c41 c41Var) {
-    }
-
-    private final void O(c41 c41Var) {
-    }
-
-    private final void P(c41 c41Var) {
-    }
-
-    private final void Q(c41 c41Var) {
-    }
-
-    private final void R(c41 c41Var) {
-    }
-
-    private final void S(c41 c41Var) {
-    }
-
-    private final void T(c41 c41Var) {
-    }
-
-    private final void U(c41 c41Var) {
-    }
-
-    private final void V(c41 c41Var) {
-    }
-
-    private final void W(c41 c41Var) {
-    }
-
-    private final void X(c41 c41Var) {
-    }
-
-    private final void Y(c41 c41Var) {
-    }
-
-    private final void Z(c41 c41Var) {
-    }
-
-    private final void a0(c41 c41Var) {
-    }
-
-    private final void b0(c41 c41Var) {
-    }
-
-    private final void c0(c41 c41Var) {
-    }
-
-    private final void d0(c41 c41Var) {
-    }
-
-    private final void e0(c41 c41Var) {
-    }
-
-    private final void f0(c41 c41Var) {
-    }
-
-    private final void g0(c41 c41Var) {
-    }
-
-    private final void h0(c41 c41Var) {
-    }
-
-    private final void i(float f) {
-    }
-
-    private final void i0(c41 c41Var) {
-    }
-
-    private final void j(float f) {
-    }
-
-    private final void j0(c41 c41Var) {
-    }
-
-    private final void k(float f) {
-    }
-
-    private final void l(float f) {
-    }
-
-    private final void m(float f) {
-    }
-
-    private final void n(float f) {
-    }
-
-    private final void o(float f) {
-    }
-
-    private final void p(float f) {
-    }
-
-    private final void q(float f) {
-    }
-
-    private final void r(float f) {
-    }
-
-    private final void s(float f) {
-    }
-
-    private final void t(float f) {
-    }
-
-    private final void u(float f) {
-    }
-
-    private final void v(float f) {
-    }
-
-    private final void w(float f) {
-    }
-
-    private final void x(float f) {
-    }
-
-    private final void y(float f) {
-    }
-
-    private final void z(float f) {
+    @Override // ou3, org.telegram.ui.Components.EditTextBoldCursor, android.view.View
+    public final ActionMode startActionMode(ActionMode.Callback callback) {
+        switch (this.i2) {
+            case 2:
+                ActionMode startActionMode = super.startActionMode(callback);
+                ((jk8) this.j2).h(this, startActionMode);
+                return startActionMode;
+            default:
+                return super.startActionMode(callback);
+        }
     }
 }

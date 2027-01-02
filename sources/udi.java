@@ -1,41 +1,25 @@
 // default package
 
-import java.util.Map;
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract class udi {
-    public static sdf a(sdf sdfVar, String[] strArr, Map map) {
-        int i = 0;
-        if (sdfVar == null) {
-            if (strArr == null) {
-                return null;
-            }
-            if (strArr.length == 1) {
-                return (sdf) map.get(strArr[0]);
-            }
-            if (strArr.length > 1) {
-                sdf sdfVar2 = new sdf();
-                int length = strArr.length;
-                while (i < length) {
-                    sdfVar2.a((sdf) map.get(strArr[i]));
-                    i++;
-                }
-                return sdfVar2;
-            }
-        } else if (strArr != null) {
-            if (strArr.length == 1) {
-                sdfVar.a((sdf) map.get(strArr[0]));
-                return sdfVar;
-            }
-            if (strArr.length > 1) {
-                int length2 = strArr.length;
-                while (i < length2) {
-                    sdfVar.a((sdf) map.get(strArr[i]));
-                    i++;
-                }
-            }
+    public static final Object a(Task task, xr5 xr5Var) {
+        if (!task.isComplete()) {
+            rb1 rb1Var = new rb1(1, f1i.a(xr5Var));
+            rb1Var.s();
+            task.addOnCompleteListener(ep3.b, new dk8(rb1Var, (byte) 25));
+            return rb1Var.q();
         }
-        return sdfVar;
+        Exception exception = task.getException();
+        if (exception != null) {
+            throw exception;
+        }
+        if (!task.isCanceled()) {
+            return task.getResult();
+        }
+        throw new CancellationException("Task " + task + " was cancelled normally.");
     }
 }

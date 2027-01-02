@@ -1,127 +1,101 @@
 // default package
 
+import android.app.Dialog;
 import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class ah6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ih6 b;
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ eh6 b;
+    public final /* synthetic */ bvb c;
+    public final /* synthetic */ String d;
+    public final /* synthetic */ String e;
+    public final /* synthetic */ TLObject f;
 
-    public /* synthetic */ ah6(ih6 ih6Var, byte b) {
-        this.a = b;
-        this.b = ih6Var;
+    public /* synthetic */ ah6(eh6 eh6Var, bvb bvbVar, String str, String str2, TLObject tLObject) {
+        this.b = eh6Var;
+        this.c = bvbVar;
+        this.d = str;
+        this.e = str2;
+        this.f = tLObject;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
+        int i;
         byte b = this.a;
-        byte b2 = 0;
-        ih6 ih6Var = this.b;
-        byte b3 = 1;
+        TLObject tLObject = this.f;
+        String str = this.e;
+        String str2 = this.d;
+        bvb bvbVar = this.c;
+        eh6 eh6Var = this.b;
         switch (b) {
             case 0:
-                ih6 ih6Var2 = this.b;
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                try {
-                    ArrayList arrayList4 = new ArrayList();
-                    ArrayList arrayList5 = new ArrayList();
-                    SQLiteCursor queryFinalized = ih6Var2.getMessagesStorage().b.queryFinalized("SELECT uid, mid, date, period, message, proximity FROM sharing_locations WHERE 1", new Object[0]);
-                    while (queryFinalized.next()) {
-                        hh6 hh6Var = new hh6();
-                        hh6Var.a = queryFinalized.longValue(0);
-                        hh6Var.b = queryFinalized.intValue(1);
-                        hh6Var.c = queryFinalized.intValue(2);
-                        hh6Var.d = queryFinalized.intValue(3);
-                        hh6Var.f = queryFinalized.intValue(5);
-                        hh6Var.e = ih6Var2.currentAccount;
-                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(4);
-                        if (byteBufferValue != null) {
-                            z77 z77Var = new z77(ih6Var2.currentAccount, fac.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false), false, false);
-                            hh6Var.h = z77Var;
-                            wi7.d(z77Var.k, arrayList4, arrayList5, null);
-                            byteBufferValue.reuse();
-                        }
-                        arrayList.add(hh6Var);
-                        boolean y = nth.y(hh6Var.a);
-                        long j = hh6Var.a;
-                        if (y) {
-                            if (!arrayList5.contains(Long.valueOf(-j))) {
-                                arrayList5.add(Long.valueOf(-hh6Var.a));
-                            }
-                        } else if (nth.D(j) && !arrayList4.contains(Long.valueOf(hh6Var.a))) {
-                            arrayList4.add(Long.valueOf(hh6Var.a));
-                        }
-                    }
-                    queryFinalized.dispose();
-                    if (!arrayList5.isEmpty()) {
-                        ih6Var2.getMessagesStorage().T(TextUtils.join(",", arrayList5), arrayList3);
-                    }
-                    ih6Var2.getMessagesStorage().o0(arrayList4, arrayList2, false);
-                } catch (Exception e) {
-                    qe4.g(e, true);
-                }
-                if (!arrayList.isEmpty()) {
-                    pm.h3(new tb5((Object) ih6Var2, (Object) arrayList2, (Object) arrayList3, (Object) arrayList, (byte) 14));
+                if (bvbVar == null) {
+                    oed oedVar = (oed) tLObject;
+                    eh6Var.s = oedVar;
+                    TwoStepVerificationActivity.l0(oedVar);
+                    eh6Var.n(str2, str);
                     break;
                 }
-                break;
-            case 1:
-                ih6Var.M.clear();
-                ih6Var.N.b();
-                ih6.s();
-                ws7.e().k(ws7.M4, new Object[0]);
-                break;
-            case 2:
-                ih6Var.L = 0L;
-                ih6Var.J.clear();
-                ih6Var.a.b();
-                ih6Var.b.clear();
-                ih6Var.s = null;
-                ih6Var.r(true);
-                break;
-            case 3:
-                ih6Var.O = Boolean.FALSE;
-                try {
-                    ((gfg) ((lh3) ih6Var.Q).b).d();
-                    ih6Var.p();
-                    break;
-                } catch (Throwable unused) {
-                    return;
-                }
-            case 4:
-                ih6 f = ih6.f(ih6Var.getAccountInstance().a);
-                ih6Var.getNotificationCenter().a(f, 1);
-                ih6Var.getNotificationCenter().a(f, 7);
-                ih6Var.getNotificationCenter().a(f, 52);
-                break;
-            case 5:
-                ArrayList arrayList6 = ih6Var.b;
-                for (int i = 0; i < arrayList6.size(); i++) {
-                    hh6 hh6Var2 = (hh6) arrayList6.get(i);
-                    y8e y8eVar = new y8e();
-                    y8eVar.peer = ih6Var.getMessagesController().n1(hh6Var2.a);
-                    y8eVar.id = hh6Var2.b;
-                    w2c w2cVar = new w2c((byte) 1);
-                    y8eVar.media = w2cVar;
-                    w2cVar.stopped = true;
-                    w2cVar.geo_point = new b2c((byte) 1);
-                    ih6Var.getConnectionsManager().sendRequest(y8eVar, new bh6(ih6Var, b2));
-                }
-                arrayList6.clear();
-                ih6Var.a.b();
-                ih6Var.l(null, 2);
-                ih6Var.r(true);
-                pm.h3(new ah6(ih6Var, b3));
                 break;
             default:
-                ih6Var.a(true);
+                pj6 pj6Var = eh6Var.K;
+                byte b2 = 1;
+                if (bvbVar != null && ("SRP_ID_INVALID".equals(bvbVar.text) || "NEW_SALT_INVALID".equals(bvbVar.text))) {
+                    ywd ywdVar = new ywd();
+                    i = ((e) pj6Var).currentAccount;
+                    ConnectionsManager.getInstance(i).sendRequest(ywdVar, new dh6(eh6Var, str2, str, b2), 8);
+                    break;
+                } else {
+                    pj6Var.O1(false, true);
+                    if (!(tLObject instanceof hgd)) {
+                        if (bvbVar != null) {
+                            eh6Var.x = false;
+                            if (!bvbVar.text.startsWith("FLOOD_WAIT")) {
+                                pj6Var.P1(md6.M0(2131745599, null), bvbVar.text);
+                                break;
+                            } else {
+                                int intValue = Utilities.A(bvbVar.text).intValue();
+                                pj6Var.P1(md6.M0(2131745599, null), md6.a0("FloodWaitTime", null, 2131750604, intValue < 60 ? md6.G(intValue, "Seconds", new Object[0]) : md6.G(intValue / 60, "Minutes", new Object[0])));
+                                break;
+                            }
+                        }
+                    } else {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(pj6Var.getParentActivity());
+                        alertDialog$Builder.j(md6.M0(2131751694, null), new ju3(eh6Var, tLObject, (byte) 28));
+                        boolean isEmpty = TextUtils.isEmpty(str2);
+                        bf bfVar = alertDialog$Builder.a;
+                        if (isEmpty) {
+                            bfVar.X = md6.M0(2131742046, null);
+                        } else {
+                            bfVar.X = md6.M0(2131742051, null);
+                        }
+                        bfVar.V = md6.M0(2131743282, null);
+                        Dialog showDialog = pj6Var.showDialog(bfVar);
+                        if (showDialog != null) {
+                            showDialog.setCanceledOnTouchOutside(false);
+                            showDialog.setCancelable(false);
+                            break;
+                        }
+                    }
+                }
                 break;
         }
+    }
+
+    public /* synthetic */ ah6(eh6 eh6Var, bvb bvbVar, TLObject tLObject, String str, String str2) {
+        this.b = eh6Var;
+        this.c = bvbVar;
+        this.f = tLObject;
+        this.d = str;
+        this.e = str2;
     }
 }

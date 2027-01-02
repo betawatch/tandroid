@@ -1,47 +1,30 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class cke extends TLMethod {
-    public c2c call;
-    public int limit;
-    public String offset;
-    public ArrayList<h4c> ids = new ArrayList<>();
-    public ArrayList<Integer> sources = new ArrayList<>();
+    public j0c call;
+    public String title;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        gsd gsdVar;
-        if (-193506890 != i) {
-            gsdVar = null;
-        } else {
-            gsdVar = new gsd();
-            gsdVar.participants = new ArrayList<>();
-            gsdVar.chats = new ArrayList<>();
-            gsdVar.users = new ArrayList<>();
-        }
-        return (gsd) TLObject.TLdeserialize("phone.groupParticipants", gsdVar, inputSerializedData, i, z);
+        return k8d.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "phone.getGroupParticipants";
+        return "phone.editGroupCallTitle";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-984033109);
+        outputSerializedData.writeInt32(480685066);
         this.call.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.ids);
-        Vector.serializeInt(outputSerializedData, this.sources);
-        outputSerializedData.writeString(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeString(this.title);
     }
 }

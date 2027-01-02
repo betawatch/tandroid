@@ -1,65 +1,48 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public class ioc extends znc {
-    int flags;
-    public int start_date;
+public abstract class ioc extends TLObject {
+    public boolean can_view_stats;
+    public int flags;
+    public boolean has_unread_votes;
+    public boolean min;
+    public String solution;
+    public fec solution_media;
+    public int total_voters;
+    public ArrayList<coc> results = new ArrayList<>();
+    public ArrayList<ylc> recent_voters = new ArrayList<>();
+    public ArrayList<wcc> solution_entities = new ArrayList<>();
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "phoneCall";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.p2p_allowed = TLObject.hasFlag(readInt32, 32);
-        this.video = TLObject.hasFlag(this.flags, 64);
-        this.conference_supported = TLObject.hasFlag(this.flags, 256);
-        this.id = inputSerializedData.readInt64(z);
-        this.access_hash = inputSerializedData.readInt64(z);
-        this.date = inputSerializedData.readInt32(z);
-        this.admin_id = inputSerializedData.readInt64(z);
-        this.participant_id = inputSerializedData.readInt64(z);
-        this.g_a_or_b = inputSerializedData.readByteArray(z);
-        this.key_fingerprint = inputSerializedData.readInt64(z);
-        this.protocol = foc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.connections = Vector.deserialize(inputSerializedData, new zgc((byte) 7), z);
-        this.start_date = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 128)) {
-            this.custom_parameters = nub.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    public static ioc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject jocVar;
+        switch (i) {
+            case -1166298786:
+                jocVar = new joc();
+                break;
+            case -1159937629:
+                jocVar = new moc();
+                break;
+            case -932174686:
+                jocVar = new loc();
+                break;
+            case -591909213:
+                jocVar = new noc();
+                break;
+            case 1465219162:
+                jocVar = new koc();
+                break;
+            case 2061444128:
+                jocVar = new ooc();
+                break;
+            default:
+                jocVar = null;
+                break;
         }
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(810769141);
-        int flag = TLObject.setFlag(this.flags, 32, this.p2p_allowed);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 64, this.video);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 256, this.conference_supported);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
-        outputSerializedData.writeInt64(this.id);
-        outputSerializedData.writeInt64(this.access_hash);
-        outputSerializedData.writeInt32(this.date);
-        outputSerializedData.writeInt64(this.admin_id);
-        outputSerializedData.writeInt64(this.participant_id);
-        outputSerializedData.writeByteArray(this.g_a_or_b);
-        outputSerializedData.writeInt64(this.key_fingerprint);
-        this.protocol.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.connections);
-        outputSerializedData.writeInt32(this.start_date);
-        if (TLObject.hasFlag(this.flags, 128)) {
-            this.custom_parameters.serializeToStream(outputSerializedData);
-        }
+        return (ioc) TLObject.TLdeserialize("PollResults", jocVar, inputSerializedData, i, z);
     }
 }

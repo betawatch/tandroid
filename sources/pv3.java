@@ -1,63 +1,56 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.RectShape;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class pv3 extends ShapeDrawable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ EditTextBoldCursor b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class pv3 {
+    public static final pv3 c;
+    public final xp5 a;
+    public final xp5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pv3(EditTextBoldCursor editTextBoldCursor, RectShape rectShape) {
-        super(rectShape);
-        this.b = editTextBoldCursor;
+    static {
+        sn4 sn4Var = xp5.b;
+        da9 da9Var = da9.e;
+        c = new pv3(da9Var, da9Var);
     }
 
-    @Override // android.graphics.drawable.ShapeDrawable, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        switch (b) {
-            case 0:
-                super.draw(canvas);
-                editTextBoldCursor.K0 = true;
-                break;
-            default:
-                if (!editTextBoldCursor.h1) {
-                    super.draw(canvas);
-                    break;
-                } else {
-                    editTextBoldCursor.K0 = true;
-                    break;
-                }
+    public pv3(List list, List list2) {
+        this.a = xp5.q(list);
+        this.b = xp5.q(list2);
+    }
+
+    public final JSONObject a() {
+        JSONObject jSONObject = new JSONObject();
+        xp5 xp5Var = this.a;
+        boolean isEmpty = xp5Var.isEmpty();
+        xp5 xp5Var2 = this.b;
+        if (isEmpty && xp5Var2.isEmpty()) {
+            return jSONObject;
+        }
+        JSONArray jSONArray = new JSONArray();
+        for (int i = 0; i < xp5Var.size(); i++) {
+            jSONArray.put(((k40) xp5Var.get(i)).getClass().getSimpleName());
+        }
+        try {
+            jSONObject.put(MediaStreamTrack.AUDIO_TRACK_KIND, jSONArray);
+            JSONArray jSONArray2 = new JSONArray();
+            for (int i2 = 0; i2 < xp5Var2.size(); i2++) {
+                jSONArray2.put(((ov3) xp5Var2.get(i2)).getClass().getSimpleName());
+            }
+            jSONObject.put(MediaStreamTrack.VIDEO_TRACK_KIND, jSONArray2);
+            return jSONObject;
+        } catch (JSONException e) {
+            dog.h("Effects", "JSON conversion failed.", e);
+            return new JSONObject();
         }
     }
 
-    @Override // android.graphics.drawable.ShapeDrawable, android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 1:
-                return pm.M(this.b.m0 + 20);
-            default:
-                return super.getIntrinsicHeight();
-        }
-    }
-
-    @Override // android.graphics.drawable.ShapeDrawable, android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 1:
-                return pm.M(this.b.I0);
-            default:
-                return super.getIntrinsicWidth();
-        }
-    }
-
-    public pv3(EditTextBoldCursor editTextBoldCursor) {
-        this.b = editTextBoldCursor;
+    public final String toString() {
+        return a().toString();
     }
 }

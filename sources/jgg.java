@@ -1,66 +1,55 @@
 // default package
 
-import android.os.DeadObjectException;
-import android.os.RemoteException;
+import android.content.ActivityNotFoundException;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.os.Build;
 import android.util.Log;
-import com.google.android.gms.common.api.Status;
-import java.util.Map;
+import com.google.android.gms.common.api.GoogleApiActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class jgg extends sgg {
-    public final di0 b;
+public final class jgg implements DialogInterface.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Intent b;
+    public final /* synthetic */ Object c;
 
-    public jgg(int i, di0 di0Var) {
-        super(i);
-        this.b = di0Var;
+    public /* synthetic */ jgg(Intent intent, Object obj, byte b) {
+        this.a = b;
+        this.b = intent;
+        this.c = obj;
     }
 
-    @Override // sgg
-    public final void a(Status status) {
-        try {
-            this.b.o(status);
-        } catch (IllegalStateException e) {
-            Log.w("ApiCallRunner", "Exception reporting failure", e);
-        }
-    }
-
-    @Override // sgg
-    public final void b(RuntimeException runtimeException) {
-        String simpleName = runtimeException.getClass().getSimpleName();
-        String localizedMessage = runtimeException.getLocalizedMessage();
-        try {
-            this.b.o(new Status(10, zo6.q(simpleName, ": ", localizedMessage, new StringBuilder(simpleName.length() + 2 + String.valueOf(localizedMessage).length())), null, null));
-        } catch (IllegalStateException e) {
-            Log.w("ApiCallRunner", "Exception reporting failure", e);
-        }
-    }
-
-    @Override // sgg
-    public final void c(k49 k49Var, boolean z) {
-        Boolean valueOf = Boolean.valueOf(z);
-        Map map = (Map) k49Var.b;
-        di0 di0Var = this.b;
-        map.put(di0Var, valueOf);
-        di0Var.b(new hhg(k49Var, di0Var));
-    }
-
-    @Override // sgg
-    public final void d(ofg ofgVar) {
-        try {
-            di0 di0Var = this.b;
-            try {
-                try {
-                    di0Var.n(ofgVar.b);
-                } catch (DeadObjectException e) {
-                    di0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
-                    throw e;
+    public final void a() {
+        byte b = this.a;
+        Object obj = this.c;
+        Intent intent = this.b;
+        switch (b) {
+            case 0:
+                if (intent != null) {
+                    ((GoogleApiActivity) obj).startActivityForResult(intent, 2);
+                    break;
                 }
-            } catch (RemoteException e2) {
-                di0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
+                break;
+            default:
+                if (intent != null) {
+                    ((p46) obj).startActivityForResult(intent, 2);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        try {
+            try {
+                a();
+            } catch (ActivityNotFoundException e) {
+                Log.e("DialogRedirect", true == Build.FINGERPRINT.contains("generic") ? "Failed to start resolution intent. This may occur when resolving Google Play services connection issues on emulators with Google APIs but not Google Play Store." : "Failed to start resolution intent.", e);
             }
-        } catch (RuntimeException e3) {
-            b(e3);
+        } finally {
+            dialogInterface.dismiss();
         }
     }
 }

@@ -1,51 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.graphics.Bitmap;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class psi extends mki {
-    public static final psi r = new psi(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
+public final class psi extends e4 {
+    public static final Parcelable.Creator<psi> CREATOR = new edi((byte) 28);
+    public final float[] a;
+    public final Bitmap b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int h;
 
-    public psi(int i, Object[] objArr) {
-        super((byte) 2);
-        this.h = objArr;
-        this.n = i;
+    public psi(float[] fArr, Bitmap bitmap, int i, int i2, int i3, int i4, int i5) {
+        this.a = fArr;
+        this.b = bitmap;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
+        this.h = i5;
     }
 
-    @Override // mki, pmg
-    public final int c(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // pmg
-    public final int g() {
-        return this.n;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        xji.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // pmg
-    public final int h() {
-        return 0;
-    }
-
-    @Override // pmg
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9i.r(parcel, 20293);
+        float[] fArr = this.a;
+        if (fArr != null) {
+            int r2 = c9i.r(parcel, 1);
+            parcel.writeFloatArray(fArr);
+            c9i.s(parcel, r2);
+        }
+        c9i.k(parcel, 2, this.b, i);
+        c9i.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        c9i.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        c9i.q(parcel, 5, 4);
+        parcel.writeInt(this.e);
+        c9i.q(parcel, 6, 4);
+        parcel.writeInt(this.f);
+        c9i.q(parcel, 7, 4);
+        parcel.writeInt(this.h);
+        c9i.s(parcel, r);
     }
 }

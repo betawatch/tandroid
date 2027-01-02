@@ -1,117 +1,396 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.util.StateSet;
-import android.view.MotionEvent;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.m;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class lj2 extends xo {
-    public final Rect s;
-    public Drawable w;
-    public boolean x;
+public final class lj2 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public int b;
+    public int c;
+    public final /* synthetic */ Object d;
 
-    public lj2(Context context) {
-        super(context, false, false, false);
-        this.s = new Rect();
+    public lj2(mj2 mj2Var, int i, int i2) {
+        this.a = (byte) 0;
+        this.d = mj2Var;
+        this.b = i;
+        this.c = i2;
     }
 
-    public Rect getClickBounds() {
-        return this.s;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        int length;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        byte b = this.a;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                int i9 = this.c;
+                int i10 = this.b;
+                mj2 mj2Var = (mj2) obj;
+                if (!mj2Var.d && (length = editable.length()) >= 1) {
+                    if (length > 1) {
+                        String obj2 = editable.toString();
+                        mj2Var.d = true;
+                        int i11 = i10;
+                        for (int i12 = 0; i12 < Math.min(i9 - i10, length); i12++) {
+                            if (i12 == 0) {
+                                editable.replace(0, length, obj2.substring(i12, i12 + 1));
+                            } else {
+                                i11++;
+                                int i13 = i10 + i12;
+                                zj2[] zj2VarArr = mj2Var.f;
+                                if (i13 < zj2VarArr.length) {
+                                    zj2VarArr[i13].setText(obj2.substring(i12, i12 + 1));
+                                }
+                            }
+                        }
+                        mj2Var.d = false;
+                        i10 = i11;
+                    }
+                    int i14 = i10 + 1;
+                    if (i14 >= 0) {
+                        zj2[] zj2VarArr2 = mj2Var.f;
+                        if (i14 < zj2VarArr2.length) {
+                            zj2 zj2Var = zj2VarArr2[i14];
+                            zj2Var.setSelection(zj2Var.length());
+                            mj2Var.f[i14].requestFocus();
+                        }
+                    }
+                    if ((i10 == i9 - 1 || (i10 == i9 - 2 && length >= 2)) && mj2Var.getCode().length() == i9) {
+                        mj2Var.a();
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                oj6 oj6Var = (oj6) obj;
+                mj6 mj6Var = oj6Var.b;
+                if (!oj6Var.P) {
+                    int selectionStart = mj6Var.getSelectionStart();
+                    String obj3 = mj6Var.getText().toString();
+                    if (this.b == 3) {
+                        obj3 = obj3.substring(0, this.c).concat(obj3.substring(this.c + 1));
+                        selectionStart--;
+                    }
+                    StringBuilder sb = new StringBuilder(obj3.length());
+                    int i15 = 0;
+                    while (i15 < obj3.length()) {
+                        int i16 = i15 + 1;
+                        String substring = obj3.substring(i15, i16);
+                        if ("0123456789".contains(substring)) {
+                            sb.append(substring);
+                        }
+                        i15 = i16;
+                    }
+                    oj6Var.P = true;
+                    String hintText = mj6Var.getHintText();
+                    if (hintText != null) {
+                        int i17 = 0;
+                        while (true) {
+                            if (i17 < sb.length()) {
+                                if (i17 < hintText.length()) {
+                                    if (hintText.charAt(i17) == ' ') {
+                                        sb.insert(i17, ' ');
+                                        i17++;
+                                        if (selectionStart == i17 && (i2 = this.b) != 2 && i2 != 3) {
+                                            selectionStart++;
+                                        }
+                                    }
+                                    i17++;
+                                } else {
+                                    sb.insert(i17, ' ');
+                                    if (selectionStart == i17 + 1 && (i = this.b) != 2 && i != 3) {
+                                        selectionStart++;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    editable.replace(0, editable.length(), sb);
+                    if (selectionStart >= 0) {
+                        mj6Var.setSelection(Math.min(selectionStart, mj6Var.length()));
+                    }
+                    mj6Var.invalidate();
+                    oj6Var.q();
+                    oj6Var.P = false;
+                    break;
+                }
+                break;
+            case 2:
+                xm7 xm7Var = (xm7) obj;
+                if (!xm7Var.x1) {
+                    int selectionStart2 = xm7Var.I1.getSelectionStart();
+                    String obj4 = xm7Var.I1.getText().toString();
+                    if (this.b == 3) {
+                        obj4 = obj4.substring(0, this.c).concat(obj4.substring(this.c + 1));
+                        selectionStart2--;
+                    }
+                    StringBuilder sb2 = new StringBuilder(obj4.length());
+                    int i18 = 0;
+                    while (i18 < obj4.length()) {
+                        int i19 = i18 + 1;
+                        String substring2 = obj4.substring(i18, i19);
+                        if ("0123456789".contains(substring2)) {
+                            sb2.append(substring2);
+                        }
+                        i18 = i19;
+                    }
+                    xm7Var.x1 = true;
+                    String hintText2 = xm7Var.I1.getHintText();
+                    if (hintText2 != null) {
+                        int i20 = 0;
+                        while (true) {
+                            if (i20 < sb2.length()) {
+                                if (i20 < hintText2.length()) {
+                                    if (hintText2.charAt(i20) == ' ') {
+                                        sb2.insert(i20, ' ');
+                                        i20++;
+                                        if (selectionStart2 == i20 && (i4 = this.b) != 2 && i4 != 3) {
+                                            selectionStart2++;
+                                        }
+                                    }
+                                    i20++;
+                                } else {
+                                    sb2.insert(i20, ' ');
+                                    if (selectionStart2 == i20 + 1 && (i3 = this.b) != 2 && i3 != 3) {
+                                        selectionStart2++;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    editable.replace(0, editable.length(), sb2);
+                    if (selectionStart2 >= 0) {
+                        wm7 wm7Var = xm7Var.I1;
+                        wm7Var.setSelection(Math.min(selectionStart2, wm7Var.length()));
+                    }
+                    xm7Var.I1.invalidate();
+                    xm7Var.x1 = false;
+                    xm7Var.H0();
+                    break;
+                }
+                break;
+            case 3:
+                i48 i48Var = (i48) obj;
+                if (!i48Var.e1) {
+                    th5 th5Var = (th5) i48Var.c0[2];
+                    int selectionStart3 = th5Var.getSelectionStart();
+                    String obj5 = th5Var.getText().toString();
+                    if (this.b == 3) {
+                        obj5 = obj5.substring(0, this.c).concat(obj5.substring(this.c + 1));
+                        selectionStart3--;
+                    }
+                    StringBuilder sb3 = new StringBuilder(obj5.length());
+                    int i21 = 0;
+                    while (i21 < obj5.length()) {
+                        int i22 = i21 + 1;
+                        String substring3 = obj5.substring(i21, i22);
+                        if ("0123456789".contains(substring3)) {
+                            sb3.append(substring3);
+                        }
+                        i21 = i22;
+                    }
+                    i48Var.e1 = true;
+                    String hintText3 = th5Var.getHintText();
+                    if (hintText3 != null) {
+                        int i23 = 0;
+                        while (true) {
+                            if (i23 < sb3.length()) {
+                                if (i23 < hintText3.length()) {
+                                    if (hintText3.charAt(i23) == ' ') {
+                                        sb3.insert(i23, ' ');
+                                        i23++;
+                                        if (selectionStart3 == i23 && (i6 = this.b) != 2 && i6 != 3) {
+                                            selectionStart3++;
+                                        }
+                                    }
+                                    i23++;
+                                } else {
+                                    sb3.insert(i23, ' ');
+                                    if (selectionStart3 == i23 + 1 && (i5 = this.b) != 2 && i5 != 3) {
+                                        selectionStart3++;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    th5Var.setText(sb3);
+                    if (selectionStart3 >= 0) {
+                        th5Var.setSelection(Math.min(selectionStart3, th5Var.length()));
+                    }
+                    th5Var.invalidate();
+                    i48Var.e1 = false;
+                    break;
+                }
+                break;
+            default:
+                m mVar = (m) obj;
+                if (!mVar.r0) {
+                    th5 th5Var2 = (th5) mVar.f[9];
+                    int selectionStart4 = th5Var2.getSelectionStart();
+                    String obj6 = th5Var2.getText().toString();
+                    if (this.b == 3) {
+                        obj6 = obj6.substring(0, this.c).concat(obj6.substring(this.c + 1));
+                        selectionStart4--;
+                    }
+                    StringBuilder sb4 = new StringBuilder(obj6.length());
+                    int i24 = 0;
+                    while (i24 < obj6.length()) {
+                        int i25 = i24 + 1;
+                        String substring4 = obj6.substring(i24, i25);
+                        if ("0123456789".contains(substring4)) {
+                            sb4.append(substring4);
+                        }
+                        i24 = i25;
+                    }
+                    mVar.r0 = true;
+                    String hintText4 = th5Var2.getHintText();
+                    if (hintText4 != null) {
+                        int i26 = 0;
+                        while (true) {
+                            if (i26 < sb4.length()) {
+                                if (i26 < hintText4.length()) {
+                                    if (hintText4.charAt(i26) == ' ') {
+                                        sb4.insert(i26, ' ');
+                                        i26++;
+                                        if (selectionStart4 == i26 && (i8 = this.b) != 2 && i8 != 3) {
+                                            selectionStart4++;
+                                        }
+                                    }
+                                    i26++;
+                                } else {
+                                    sb4.insert(i26, ' ');
+                                    if (selectionStart4 == i26 + 1 && (i7 = this.b) != 2 && i7 != 3) {
+                                        selectionStart4++;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    th5Var2.setText(sb4);
+                    if (selectionStart4 >= 0) {
+                        th5Var2.setSelection(Math.min(selectionStart4, th5Var2.length()));
+                    }
+                    th5Var2.invalidate();
+                    mVar.r0 = false;
+                    break;
+                }
+                break;
+        }
     }
 
-    @Override // xo, android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.w != null) {
-            Rect bounds = getDrawable().getBounds();
-            Rect rect = this.s;
-            rect.set(bounds);
-            int ceil = (int) Math.ceil(getDrawable().c());
-            if (getDrawable().b == 3) {
-                rect.right = rect.left + ceil;
-            } else if (getDrawable().b == 5) {
-                rect.left = rect.right - ceil;
-            } else if (getDrawable().b == 17) {
-                int i = (rect.left + rect.right) / 2;
-                int i2 = ceil / 2;
-                rect.left = i - i2;
-                rect.right = i + i2;
-            }
-            rect.left -= getPaddingLeft();
-            rect.top -= getPaddingTop();
-            rect.right = getPaddingRight() + rect.right;
-            rect.bottom = getPaddingBottom() + rect.bottom;
-            this.w.setBounds(rect);
-            this.w.draw(canvas);
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                break;
+            case 1:
+                if (i2 != 0 || i3 != 1) {
+                    if (i2 != 1 || i3 != 0) {
+                        this.b = -1;
+                        break;
+                    } else if (charSequence.charAt(i) == ' ' && i > 0) {
+                        this.b = 3;
+                        this.c = i - 1;
+                        break;
+                    } else {
+                        this.b = 2;
+                        break;
+                    }
+                } else {
+                    this.b = 1;
+                    break;
+                }
+            case 2:
+                if (i2 != 0 || i3 != 1) {
+                    if (i2 != 1 || i3 != 0) {
+                        this.b = -1;
+                        break;
+                    } else if (charSequence.charAt(i) == ' ' && i > 0) {
+                        this.b = 3;
+                        this.c = i - 1;
+                        break;
+                    } else {
+                        this.b = 2;
+                        break;
+                    }
+                } else {
+                    this.b = 1;
+                    break;
+                }
+            case 3:
+                if (i2 != 0 || i3 != 1) {
+                    if (i2 != 1 || i3 != 0) {
+                        this.b = -1;
+                        break;
+                    } else if (charSequence.charAt(i) == ' ' && i > 0) {
+                        this.b = 3;
+                        this.c = i - 1;
+                        break;
+                    } else {
+                        this.b = 2;
+                        break;
+                    }
+                } else {
+                    this.b = 1;
+                    break;
+                }
+            default:
+                if (i2 != 0 || i3 != 1) {
+                    if (i2 != 1 || i3 != 0) {
+                        this.b = -1;
+                        break;
+                    } else if (charSequence.charAt(i) == ' ' && i > 0) {
+                        this.b = 3;
+                        this.c = i - 1;
+                        break;
+                    } else {
+                        this.b = 2;
+                        break;
+                    }
+                } else {
+                    this.b = 1;
+                    break;
+                }
         }
-        super.onDraw(canvas);
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean contains = getClickBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY());
-        if (motionEvent.getAction() == 0 && contains) {
-            this.x = true;
-            Drawable drawable = this.w;
-            if (drawable != null) {
-                drawable.setHotspot(motionEvent.getX(), motionEvent.getY());
-                this.w.setState(new int[]{R.attr.state_pressed, R.attr.state_enabled});
-            }
-            invalidate();
-            return contains;
-        }
-        if (motionEvent.getAction() == 1) {
-            if (this.x && contains) {
-                callOnClick();
-            }
-            this.x = false;
-            Drawable drawable2 = this.w;
-            if (drawable2 != null) {
-                drawable2.setState(StateSet.NOTHING);
-                return contains;
-            }
-        } else if (motionEvent.getAction() == 3) {
-            this.x = false;
-            Drawable drawable3 = this.w;
-            if (drawable3 != null) {
-                drawable3.setState(StateSet.NOTHING);
-            }
-        }
-        return contains;
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    @Override // android.view.View
-    public void setBackground(Drawable drawable) {
-        Drawable drawable2 = this.w;
-        if (drawable2 != null) {
-            drawable2.setCallback(null);
-        }
-        this.w = drawable;
-        if (drawable != null) {
-            drawable.setCallback(this);
-        }
-        invalidate();
+    public /* synthetic */ lj2(Object obj, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = -1;
     }
 
-    @Override // android.view.View
-    public void setBackgroundDrawable(Drawable drawable) {
-        Drawable drawable2 = this.w;
-        if (drawable2 != null) {
-            drawable2.setCallback(null);
-        }
-        this.w = drawable;
-        if (drawable != null) {
-            drawable.setCallback(this);
-        }
-        invalidate();
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.w || super.verifyDrawable(drawable);
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

@@ -1,144 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.os.SystemClock;
-import android.view.MotionEvent;
-import android.widget.ImageView;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.a;
+import org.telegram.ui.Components.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class vw1 extends ImageView {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ChatActivityEnterView b;
+public final class vw1 implements v69, qk {
+    public final /* synthetic */ ChatActivityEnterView a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ vw1(ChatActivityEnterView chatActivityEnterView, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = chatActivityEnterView;
+    public /* synthetic */ vw1(ChatActivityEnterView chatActivityEnterView) {
+        this.a = chatActivityEnterView;
     }
 
-    @Override // android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                if (getAlpha() < 0.5f || this.b.B1 > 0.0f) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            default:
-                return super.dispatchTouchEvent(motionEvent);
+    public final void a(boolean z) {
+        ChatActivityEnterView chatActivityEnterView = this.a;
+        ud udVar = chatActivityEnterView.Z1;
+        l lVar = chatActivityEnterView.G2;
+        if (lVar != null) {
+            lVar.invalidate();
         }
-    }
-
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                ChatActivityEnterView chatActivityEnterView = this.b;
-                if (chatActivityEnterView.B1 < 1.0f) {
-                    long uptimeMillis = SystemClock.uptimeMillis();
-                    long j = chatActivityEnterView.W8;
-                    if (uptimeMillis >= j) {
-                        if (chatActivityEnterView.B1 <= 0.0f) {
-                            super.draw(canvas);
-                            break;
-                        } else {
-                            int saveLayerAlpha = canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - chatActivityEnterView.B1) * 255.0f));
-                            super.draw(canvas);
-                            canvas.restoreToCount(saveLayerAlpha);
-                            break;
-                        }
-                    } else {
-                        postInvalidateDelayed(Math.max(1L, j - SystemClock.uptimeMillis()));
-                        break;
-                    }
-                }
-                break;
-            default:
-                super.draw(canvas);
-                break;
+        if (z) {
+            return;
         }
-    }
-
-    @Override // android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 1:
-                super.onLayout(z, i, i2, i3, i4);
-                post(new fw1(this.b, (byte) 27));
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
+        cxf cxfVar = chatActivityEnterView.V1;
+        if (cxfVar != null) {
+            w69 w69Var = chatActivityEnterView.l1;
+            cxfVar.c(Math.round(Math.max(1.0f, (w69Var.w - w69Var.s) * w69Var.r)));
         }
+        pm.r(udVar);
+        pm.i3(udVar, 300L);
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 3:
-                if (getAlpha() <= 0.0f) {
-                    return false;
-                }
-                return super.onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        switch (b) {
-            case 1:
-                super.setAlpha(f);
-                dx1 dx1Var = chatActivityEnterView.B2;
-                if (dx1Var != null) {
-                    dx1Var.setTranslationX(dx1Var.a);
-                    break;
-                }
-                break;
-            case 2:
-                super.setAlpha(f);
-                dx1 dx1Var2 = chatActivityEnterView.B2;
-                if (dx1Var2 != null) {
-                    dx1Var2.setTranslationX(dx1Var2.a);
-                    break;
-                }
-                break;
-            case 3:
-                super.setAlpha(f);
-                a aVar = chatActivityEnterView.d1;
-                if (aVar != null) {
-                    aVar.invalidate();
-                    break;
-                }
-                break;
-            default:
-                super.setAlpha(f);
-                break;
-        }
-    }
-
-    @Override // android.widget.ImageView, android.view.View
-    public final void setVisibility(int i) {
-        switch (this.a) {
-            case 3:
-                super.setVisibility(i);
-                a aVar = this.b.d1;
-                if (aVar != null) {
-                    aVar.invalidate();
-                    break;
-                }
-                break;
-            default:
-                super.setVisibility(i);
-                break;
+    @Override // qk
+    public final void y(int i, int i2, boolean z) {
+        ChatActivityEnterView chatActivityEnterView = this.a;
+        chatActivityEnterView.M1(z, i, i2, 0L, true);
+        h77 h77Var = chatActivityEnterView.P0;
+        if (h77Var != null) {
+            h77Var.g();
+            chatActivityEnterView.P0 = null;
         }
     }
 }

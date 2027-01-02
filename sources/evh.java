@@ -1,32 +1,81 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class evh extends e4 {
-    public static final Parcelable.Creator<evh> CREATOR = new avh(13);
-    public final String a;
-    public final String b;
-    public final String c;
-
-    public evh(String str, String str2, String str3) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
+public abstract class evh {
+    public static boolean a(double d) {
+        if (kvh.b(d)) {
+            return d == 0.0d || 52 - Long.numberOfTrailingZeros(kvh.a(d)) <= Math.getExponent(d);
+        }
+        return false;
     }
 
-    public final String toString() {
-        return c50.k(loa.o("DocumentId[packageName=", this.a, ", corpusName=", this.b, ", uri="), this.c, "]");
+    public static boolean b(double d) {
+        if (d > 0.0d && kvh.b(d)) {
+            long a = kvh.a(d);
+            if ((a & (a - 1)) == 0) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.l(parcel, 1, this.a);
-        o8i.l(parcel, 2, this.b);
-        o8i.l(parcel, 3, this.c);
-        o8i.s(parcel, r);
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x0070  */
+    /* JADX WARN: Removed duplicated region for block: B:28:? A[RETURN, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int c(double d) {
+        boolean b;
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        d7i.e("x must be positive and finite", d > 0.0d && kvh.b(d));
+        int exponent = Math.getExponent(d);
+        if (Math.getExponent(d) < -1022) {
+            return c(d * 4.503599627370496E15d) - 52;
+        }
+        switch (kq3.a[roundingMode.ordinal()]) {
+            case 1:
+                n3i.b(b(d));
+                return !r2 ? exponent + 1 : exponent;
+            case 2:
+                if (!r2) {
+                }
+                break;
+            case 3:
+                r2 = !b(d);
+                if (!r2) {
+                }
+                break;
+            case 4:
+                r2 = exponent < 0;
+                b = b(d);
+                r2 &= !b;
+                if (!r2) {
+                }
+                break;
+            case 5:
+                r2 = exponent >= 0;
+                b = b(d);
+                r2 &= !b;
+                if (!r2) {
+                }
+                break;
+            case 6:
+            case 7:
+            case 8:
+                double longBitsToDouble = Double.longBitsToDouble((Double.doubleToRawLongBits(d) & 4503599627370495L) | 4607182418800017408L);
+                if (longBitsToDouble * longBitsToDouble > 2.0d) {
+                    r2 = true;
+                }
+                if (!r2) {
+                }
+                break;
+            default:
+                g65.i();
+                return 0;
+        }
     }
 }

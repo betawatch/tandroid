@@ -1,50 +1,65 @@
 // default package
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.Set;
+import java.util.SortedSet;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract class pai {
-    public static String a(String str, Object... objArr) {
-        int indexOf;
-        String valueOf = String.valueOf(str);
-        StringBuilder sb = new StringBuilder(valueOf.length() + (objArr.length << 4));
-        int i = 0;
-        int i2 = 0;
-        while (i < objArr.length && (indexOf = valueOf.indexOf("%s", i2)) != -1) {
-            sb.append((CharSequence) valueOf, i2, indexOf);
-            sb.append(b(objArr[i]));
-            i2 = indexOf + 2;
-            i++;
+    public static boolean a(Set set, Object obj) {
+        if (set == obj) {
+            return true;
         }
-        sb.append((CharSequence) valueOf, i2, valueOf.length());
-        if (i < objArr.length) {
-            String str2 = " [";
-            while (i < objArr.length) {
-                sb.append(str2);
-                sb.append(b(objArr[i]));
-                i++;
-                str2 = ", ";
+        if (!(obj instanceof Set)) {
+            return false;
+        }
+        Set set2 = (Set) obj;
+        try {
+            if (set.size() == set2.size()) {
+                return set.containsAll(set2);
             }
-            sb.append(']');
+            return false;
+        } catch (ClassCastException | NullPointerException unused) {
+            return false;
         }
-        return sb.toString();
     }
 
-    public static String b(Object obj) {
-        if (obj == null) {
-            return "null";
+    public static haa b(Set set, xl8 xl8Var) {
+        if (set instanceof SortedSet) {
+            Set set2 = (SortedSet) set;
+            if (!(set2 instanceof haa)) {
+                return new iaa(set2, xl8Var);
+            }
+            haa haaVar = (haa) set2;
+            xl8 xl8Var2 = haaVar.b;
+            xl8Var2.getClass();
+            return new iaa((SortedSet) haaVar.a, new yl8(Arrays.asList(xl8Var2, xl8Var)));
         }
-        try {
-            return obj.toString();
-        } catch (Exception e) {
-            String str = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
-            Logger.getLogger("com.google.common.base.Strings").log(Level.WARNING, "Exception during lenientFormat for ".concat(str), (Throwable) e);
-            StringBuilder p = qp8.p("<", str, " threw ");
-            p.append(e.getClass().getName());
-            p.append(">");
-            return p.toString();
+        if (!(set instanceof haa)) {
+            set.getClass();
+            return new haa(set, xl8Var);
         }
+        haa haaVar2 = (haa) set;
+        xl8 xl8Var3 = haaVar2.b;
+        xl8Var3.getClass();
+        return new haa(haaVar2.a, new yl8(Arrays.asList(xl8Var3, xl8Var)));
+    }
+
+    public static int c(Set set) {
+        Iterator it = set.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i = ~(~(i + (next != null ? next.hashCode() : 0)));
+        }
+        return i;
+    }
+
+    public static gaa d(jq5 jq5Var, jq5 jq5Var2) {
+        d7i.l(jq5Var, "set1");
+        d7i.l(jq5Var2, "set2");
+        return new gaa(jq5Var, jq5Var2, (byte) 0);
     }
 }

@@ -18,15 +18,14 @@ import android.view.View;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public class pn extends ReplacementSpan {
     private static boolean lockPositionChanging;
     private boolean animateChanges;
     public int cacheType;
-    public TLRPC.Document document;
+    public dsb document;
     public String documentAbsolutePath;
     public long documentId;
     public String emoji;
@@ -86,9 +85,9 @@ public class pn extends ReplacementSpan {
 
     public static pn cloneSpan(pn pnVar, Paint.FontMetricsInt fontMetricsInt) {
         pn pnVar2;
-        TLRPC.Document document = pnVar.document;
-        if (document != null) {
-            pnVar2 = new pn(document, pnVar.scale, fontMetricsInt != null ? fontMetricsInt : pnVar.fontMetrics);
+        dsb dsbVar = pnVar.document;
+        if (dsbVar != null) {
+            pnVar2 = new pn(dsbVar, pnVar.scale, fontMetricsInt != null ? fontMetricsInt : pnVar.fontMetrics);
         } else {
             pnVar2 = new pn(pnVar.documentId, pnVar.scale, fontMetricsInt != null ? fontMetricsInt : pnVar.fontMetrics);
         }
@@ -135,7 +134,7 @@ public class pn extends ReplacementSpan {
         return charSequence;
     }
 
-    public static void drawAnimatedEmojis(Canvas canvas, Layout layout, ln lnVar, float f, List<ssa> list, float f2, float f3, float f4, float f5, ColorFilter colorFilter) {
+    public static void drawAnimatedEmojis(Canvas canvas, Layout layout, ln lnVar, float f, List<wna> list, float f2, float f3, float f4, float f5, ColorFilter colorFilter) {
         boolean z;
         float f6;
         float f7;
@@ -143,11 +142,11 @@ public class pn extends ReplacementSpan {
             return;
         }
         ArrayList arrayList = lnVar.c;
-        if (wx3.m == 0.0f && f == 0.0f) {
+        if (lw3.m == 0.0f && f == 0.0f) {
             z = false;
         } else {
             canvas.save();
-            canvas.translate(0.0f, wx3.m + pm.M(20.0f * f));
+            canvas.translate(0.0f, lw3.m + pm.M(20.0f * f));
             z = true;
         }
         long currentTimeMillis = System.currentTimeMillis();
@@ -204,7 +203,7 @@ public class pn extends ReplacementSpan {
                                     }
                                 }
                             } else if (enVar2.k != null) {
-                                enVar2.setColorFilter(colorFilter == null ? ave.p3 : colorFilter);
+                                enVar2.setColorFilter(colorFilter == null ? eve.p3 : colorFilter);
                                 knVar.f.p(currentTimeMillis);
                                 float extraScale2 = knVar.d.getExtraScale();
                                 if (extraScale2 != 1.0f || knVar.d.invert) {
@@ -250,10 +249,10 @@ public class pn extends ReplacementSpan {
 
     public static boolean g(Layout layout, int i, int i2) {
         if (layout.getText() instanceof Spanned) {
-            rte[] rteVarArr = (rte[]) ((Spanned) layout.getText()).getSpans(Math.max(0, i), Math.min(layout.getText().length() - 1, i2), rte.class);
-            for (int i3 = 0; rteVarArr != null && i3 < rteVarArr.length; i3++) {
-                rte rteVar = rteVarArr[i3];
-                if (rteVar != null && rteVar.b()) {
+            vte[] vteVarArr = (vte[]) ((Spanned) layout.getText()).getSpans(Math.max(0, i), Math.min(layout.getText().length() - 1, i2), vte.class);
+            for (int i3 = 0; vteVarArr != null && i3 < vteVarArr.length; i3++) {
+                vte vteVar = vteVarArr[i3];
+                if (vteVar != null && vteVar.b()) {
                     return true;
                 }
             }
@@ -267,7 +266,7 @@ public class pn extends ReplacementSpan {
         }
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
         for (CharacterStyle characterStyle : (CharacterStyle[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), CharacterStyle.class)) {
-            if (!(characterStyle instanceof pn) && !(characterStyle instanceof tx3)) {
+            if (!(characterStyle instanceof pn) && !(characterStyle instanceof iw3)) {
                 spannableStringBuilder.removeSpan(characterStyle);
             }
         }
@@ -366,16 +365,16 @@ public class pn extends ReplacementSpan {
                             }
                             if (pnVar.documentAbsolutePath != null) {
                                 i5 = i8;
-                                knVar2.f = en.m(zhf.w0, pnVar.getDocumentId(), pnVar.documentAbsolutePath, i6);
+                                knVar2.f = en.m(yhf.w0, pnVar.getDocumentId(), pnVar.documentAbsolutePath, i6);
                             } else {
                                 i5 = i8;
-                                TLRPC.Document document = pnVar.document;
-                                if (document != null) {
-                                    knVar2.f = en.l(zhf.w0, i6, document);
+                                dsb dsbVar = pnVar.document;
+                                if (dsbVar != null) {
+                                    knVar2.f = en.l(yhf.w0, i6, dsbVar);
                                 } else {
                                     long j = pnVar.documentId;
                                     if (j != 0) {
-                                        knVar2.f = en.m(zhf.w0, j, null, i6);
+                                        knVar2.f = en.m(yhf.w0, j, null, i6);
                                     }
                                 }
                             }
@@ -386,7 +385,7 @@ public class pn extends ReplacementSpan {
                                 if (enVar != null) {
                                     enVar.q(str);
                                 } else {
-                                    knVar2.h = wx3.g(str);
+                                    knVar2.h = lw3.g(str);
                                 }
                             }
                             knVar2.w = g(layout, spanned.getSpanStart(pnVar), spanned.getSpanEnd(pnVar));
@@ -506,7 +505,7 @@ public class pn extends ReplacementSpan {
             ofFloat.addUpdateListener(new in(this, f4, f3, f6, f2, (byte) 0));
             this.moveAnimator.addListener(new jn(this, (byte) 2));
             this.moveAnimator.setDuration(140L);
-            this.moveAnimator.setInterpolator(t43.f);
+            this.moveAnimator.setInterpolator(q33.f);
             this.moveAnimator.start();
             return;
         }
@@ -515,8 +514,8 @@ public class pn extends ReplacementSpan {
     }
 
     public long getDocumentId() {
-        TLRPC.Document document = this.document;
-        return document != null ? document.id : this.documentId;
+        dsb dsbVar = this.document;
+        return dsbVar != null ? dsbVar.id : this.documentId;
     }
 
     public float getExtraScale() {
@@ -556,7 +555,7 @@ public class pn extends ReplacementSpan {
             });
             this.scaleAnimator.addListener(new jn(this, b2));
             this.scaleAnimator.setDuration(130L);
-            this.scaleAnimator.setInterpolator(t43.f);
+            this.scaleAnimator.setInterpolator(q33.f);
             this.scaleAnimator.start();
         } else if (this.isRemoved) {
             this.isRemoved = false;
@@ -590,7 +589,7 @@ public class pn extends ReplacementSpan {
                 }
             });
             this.scaleAnimator.addListener(new jn(this, b));
-            this.scaleAnimator.setInterpolator(t43.f);
+            this.scaleAnimator.setInterpolator(q33.f);
             this.scaleAnimator.setDuration(130L);
             this.scaleAnimator.start();
         }
@@ -765,18 +764,18 @@ public class pn extends ReplacementSpan {
         this.cacheType = i2;
     }
 
-    public pn(TLRPC.Document document, float f, Paint.FontMetricsInt fontMetricsInt) {
-        this(document.id, f, fontMetricsInt);
-        this.document = document;
+    public pn(dsb dsbVar, float f, Paint.FontMetricsInt fontMetricsInt) {
+        this(dsbVar.id, f, fontMetricsInt);
+        this.document = dsbVar;
     }
 
     public pn(long j, Paint.FontMetricsInt fontMetricsInt) {
         this(j, 1.2f, fontMetricsInt);
     }
 
-    public pn(TLRPC.Document document, Paint.FontMetricsInt fontMetricsInt) {
-        this(document.id, 1.2f, fontMetricsInt);
-        this.document = document;
+    public pn(dsb dsbVar, Paint.FontMetricsInt fontMetricsInt) {
+        this(dsbVar.id, 1.2f, fontMetricsInt);
+        this.document = dsbVar;
     }
 
     public static CharSequence cloneSpans(CharSequence charSequence, int i) {
@@ -791,19 +790,19 @@ public class pn extends ReplacementSpan {
         return cloneSpans(charSequence, -1, null);
     }
 
-    public static void drawAnimatedEmojis(Canvas canvas, Layout layout, ln lnVar, float f, List<ssa> list, float f2, float f3, float f4, float f5) {
+    public static void drawAnimatedEmojis(Canvas canvas, Layout layout, ln lnVar, float f, List<wna> list, float f2, float f3, float f4, float f5) {
         drawAnimatedEmojis(canvas, layout, lnVar, f, list, f2, f3, f4, f5, null);
     }
 
-    public static ln update(int i, View view, ln lnVar, ArrayList<w77> arrayList, boolean z) {
+    public static ln update(int i, View view, ln lnVar, ArrayList<k57> arrayList, boolean z) {
         return update(i, view, false, lnVar, arrayList, z);
     }
 
-    public static ln update(int i, View view, boolean z, ln lnVar, ArrayList<w77> arrayList) {
+    public static ln update(int i, View view, boolean z, ln lnVar, ArrayList<k57> arrayList) {
         return update(i, view, z, lnVar, arrayList, false);
     }
 
-    public static ln update(int i, View view, boolean z, ln lnVar, ArrayList<w77> arrayList, boolean z2) {
+    public static ln update(int i, View view, boolean z, ln lnVar, ArrayList<k57> arrayList, boolean z2) {
         Layout[] layoutArr = new Layout[arrayList == null ? 0 : arrayList.size()];
         if (arrayList != null) {
             for (int i2 = 0; i2 < arrayList.size(); i2++) {
@@ -821,7 +820,7 @@ public class pn extends ReplacementSpan {
         return update(i, view, z, lnVar, false, layoutArr);
     }
 
-    public static ln update(int i, View view, ln lnVar, ArrayList<w77> arrayList) {
+    public static ln update(int i, View view, ln lnVar, ArrayList<k57> arrayList) {
         return update(i, view, lnVar, arrayList, false);
     }
 
@@ -865,10 +864,10 @@ public class pn extends ReplacementSpan {
                         i2 = i;
                     }
                 }
-                TLRPC.Document document = pnVar2.document;
-                int i5 = zhf.w0;
-                if (document != null) {
-                    m = en.l(i5, i2, document);
+                dsb dsbVar = pnVar2.document;
+                int i5 = yhf.w0;
+                if (dsbVar != null) {
+                    m = en.l(i5, i2, dsbVar);
                 } else {
                     m = en.m(i5, pnVar2.documentId, null, i2);
                 }
@@ -919,7 +918,7 @@ public class pn extends ReplacementSpan {
                         i2 = i;
                     }
                 }
-                en m = en.m(zhf.w0, pnVar.documentId, null, i2);
+                en m = en.m(yhf.w0, pnVar.documentId, null, i2);
                 m.b(view);
                 longSparseArray.put(pnVar.getDocumentId(), m);
             }

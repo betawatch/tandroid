@@ -1,69 +1,41 @@
 // default package
 
-import android.content.Context;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class h93 extends h71 {
-    public final /* synthetic */ i93 i0;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class h93 {
+    public final String a;
+    public final wo4 b;
+    public final wo4 c;
+    public final byte d;
+    public final int e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h93(i93 i93Var, Context context, int i, int[] iArr, int[] iArr2) {
-        super(context, i, iArr, 1, iArr2);
-        this.i0 = i93Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public h93(String str, wo4 wo4Var, wo4 wo4Var2, int i, int i2) {
+        d7i.f(i == 0 || i2 == 0);
+        d7i.f(!TextUtils.isEmpty(str));
+        this.a = str;
+        wo4Var.getClass();
+        this.b = wo4Var;
+        wo4Var2.getClass();
+        this.c = wo4Var2;
+        this.d = i;
+        this.e = i2;
     }
 
-    @Override // h71
-    public final int b() {
-        return ws7.s3;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || h93.class != obj.getClass()) {
+            return false;
+        }
+        h93 h93Var = (h93) obj;
+        return this.d == h93Var.d && this.e == h93Var.e && this.a.equals(h93Var.a) && this.b.equals(h93Var.b) && this.c.equals(h93Var.c);
     }
 
-    @Override // h71
-    public final void c(int i, boolean z) {
-        int i2;
-        k93 k93Var = (k93) this.i0.e;
-        if (!z) {
-            k93Var.u1();
-            return;
-        }
-        if (i < 0 || i >= k93Var.r3.length) {
-            return;
-        }
-        int i3 = 0;
-        while (true) {
-            j93[] j93VarArr = k93Var.r3;
-            i2 = -1;
-            if (i3 >= j93VarArr.length) {
-                i3 = -1;
-                break;
-            } else if (j93VarArr[i3].d == i) {
-                break;
-            } else {
-                i3++;
-            }
-        }
-        int i4 = 0;
-        while (true) {
-            if (i4 < k93Var.n3.size()) {
-                f93 f93Var = (f93) k93Var.n3.get(i4);
-                if (f93Var != null && f93Var.a == 2 && f93Var.h == i3) {
-                    i2 = i4;
-                    break;
-                }
-                i4++;
-            } else {
-                break;
-            }
-        }
-        if (i2 >= 0) {
-            k93Var.l1(new zf(i2, (byte) 3), 0, true);
-        } else {
-            k93Var.u1();
-        }
-    }
-
-    @Override // h71
-    public final int d() {
-        return 10;
+    public final int hashCode() {
+        return this.c.hashCode() + ((this.b.hashCode() + sr2.k((((527 + this.d) * 31) + this.e) * 31, 31, this.a)) * 31);
     }
 }

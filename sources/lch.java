@@ -1,17 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class lch implements lw7 {
+public final class lch implements vt7 {
     public static final lch a = new lch();
-    public static final hd4 b = new hd4("confidence", c50.o(emg.h(amg.class, new tkg(1))));
-    public static final hd4 c = new hd4("languageCode", c50.o(emg.h(amg.class, new tkg(2))));
+    public static final ob4 b = new ob4("identifiedLanguage", b50.o(zlg.h(vlg.class, new nkg(1))));
 
-    @Override // u44
+    @Override // c34
     public final void a(Object obj, Object obj2) {
-        nzh nzhVar = (nzh) obj;
-        mw7 mw7Var = (mw7) obj2;
-        mw7Var.a(b, nzhVar.a);
-        mw7Var.a(c, nzhVar.b);
+        ((wt7) obj2).a(b, ((j0i) obj).a);
     }
 }

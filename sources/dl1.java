@@ -1,43 +1,15 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class dl1 implements Iterator {
-    public final int a;
-    public boolean b;
-    public int c;
-
-    public dl1(char c, char c2) {
-        this.a = c2;
-        boolean z = lv5.d(c, c2) <= 0;
-        this.b = z;
-        this.c = z ? c : c2;
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        int i = this.c;
-        if (i != this.a) {
-            this.c = i + 1;
-        } else {
-            if (!this.b) {
-                c85.o();
-                return null;
-            }
-            this.b = false;
-        }
-        return Character.valueOf((char) i);
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class dl1 {
+    public long[] a;
+    public u38 b;
+    public String c;
+    public String d;
+    public int g;
+    public long e = 0;
+    public long f = Long.MAX_VALUE;
+    public int h = -16777216;
+    public int i = -1;
 }

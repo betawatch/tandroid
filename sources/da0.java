@@ -1,41 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class da0 extends iz2 {
+public final class da0 extends ky2 {
     public final String a;
     public final String b;
-    public final String c;
 
-    public da0(String str, String str2, String str3) {
+    public da0(String str, String str2) {
         this.a = str;
         this.b = str2;
-        this.c = str3;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof iz2) {
-            da0 da0Var = (da0) ((iz2) obj);
-            if (this.a.equals(da0Var.a) && this.b.equals(da0Var.b) && this.c.equals(da0Var.c)) {
-                return true;
-            }
+        if (!(obj instanceof ky2)) {
+            return false;
         }
-        return false;
+        da0 da0Var = (da0) ((ky2) obj);
+        return this.a.equals(da0Var.a) && this.b.equals(da0Var.b);
     }
 
     public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("BuildIdMappingForArch{arch=");
+        StringBuilder sb = new StringBuilder("CustomAttribute{key=");
         sb.append(this.a);
-        sb.append(", libraryName=");
-        sb.append(this.b);
-        sb.append(", buildId=");
-        return c50.k(sb, this.c, "}");
+        sb.append(", value=");
+        return b50.k(sb, this.b, "}");
     }
 }

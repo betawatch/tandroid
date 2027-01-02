@@ -2,10 +2,11 @@ package org.telegram.tgnet;
 
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
+import java.nio.charset.StandardCharsets;
 import java.util.LinkedList;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public class NativeByteBuffer extends AbstractSerializedData {
     private static final ThreadLocal<LinkedList<NativeByteBuffer>> addressWrappers = new ThreadLocal<LinkedList<NativeByteBuffer>>() { // from class: org.telegram.tgnet.NativeByteBuffer.1
@@ -16,8 +17,6 @@ public class NativeByteBuffer extends AbstractSerializedData {
     };
     protected long address;
     public ByteBuffer buffer;
-    private boolean justCalc;
-    private int len;
     public boolean reused = true;
 
     public NativeByteBuffer(int i) {
@@ -85,7 +84,7 @@ public class NativeByteBuffer extends AbstractSerializedData {
         return b >= 0 ? b : b + ConnectionsManager.USE_IPV4_ONLY;
     }
 
-    @Override // org.telegram.tgnet.AbstractSerializedData, org.telegram.tgnet.InputSerializedData, org.telegram.tgnet.OutputSerializedData
+    @Override // org.telegram.tgnet.InputSerializedData, org.telegram.tgnet.OutputSerializedData
     public int getPosition() {
         return this.buffer.position();
     }
@@ -98,14 +97,14 @@ public class NativeByteBuffer extends AbstractSerializedData {
         try {
             return Utilities.f(readData(Math.min(limit(), 1024), true));
         } catch (Exception e) {
-            qe4.g(e, true);
+            xc4.g(e, true);
             return "<err>";
         }
     }
 
-    @Override // org.telegram.tgnet.AbstractSerializedData, org.telegram.tgnet.InputSerializedData
+    @Override // org.telegram.tgnet.InputSerializedData
     public int length() {
-        return !this.justCalc ? this.buffer.position() : this.len;
+        return this.buffer.position();
     }
 
     public int limit() {
@@ -120,43 +119,43 @@ public class NativeByteBuffer extends AbstractSerializedData {
         this.buffer.put(byteBuffer);
     }
 
-    @Override // org.telegram.tgnet.AbstractSerializedData, org.telegram.tgnet.InputSerializedData
+    @Override // org.telegram.tgnet.InputSerializedData
     public boolean readBool(boolean z) {
         int readInt32 = readInt32(z);
-        if (readInt32 == -1720552011) {
+        if (readInt32 == xfb.b.constructor) {
             return true;
         }
-        if (readInt32 != -1132882121) {
+        if (readInt32 != xfb.a.constructor) {
             if (z) {
-                tk4.h("Not bool value!");
+                zi4.h("Not bool value!");
                 return false;
             }
-            if (n21.a) {
-                qe4.d("Not bool value!");
+            if (i21.a) {
+                xc4.d("Not bool value!");
             }
         }
         return false;
     }
 
-    @Override // org.telegram.tgnet.AbstractSerializedData, org.telegram.tgnet.InputSerializedData
+    @Override // org.telegram.tgnet.InputSerializedData
     public byte readByte(boolean z) {
         try {
             return this.buffer.get();
         } catch (Exception e) {
             if (z) {
-                v8f.h("read byte error", e);
+                o7f.g("read byte error", e);
                 return (byte) 0;
             }
-            if (!n21.a) {
+            if (!i21.a) {
                 return (byte) 0;
             }
-            qe4.d("read byte error");
-            qe4.g(e, true);
+            xc4.d("read byte error");
+            xc4.g(e, true);
             return (byte) 0;
         }
     }
 
-    @Override // org.telegram.tgnet.AbstractSerializedData, org.telegram.tgnet.InputSerializedData
+    @Override // org.telegram.tgnet.InputSerializedData
     public byte[] readByteArray(boolean z) {
         int i;
         try {
@@ -179,18 +178,18 @@ public class NativeByteBuffer extends AbstractSerializedData {
             return bArr;
         } catch (Exception e) {
             if (z) {
-                v8f.h("read byte array error", e);
+                o7f.g("read byte array error", e);
                 return null;
             }
-            if (n21.a) {
-                qe4.d("read byte array error");
-                qe4.g(e, true);
+            if (i21.a) {
+                xc4.d("read byte array error");
+                xc4.g(e, true);
             }
             return new byte[0];
         }
     }
 
-    @Override // org.telegram.tgnet.AbstractSerializedData, org.telegram.tgnet.InputSerializedData
+    @Override // org.telegram.tgnet.InputSerializedData
     public NativeByteBuffer readByteBuffer(boolean z) {
         int i;
         try {
@@ -218,111 +217,75 @@ public class NativeByteBuffer extends AbstractSerializedData {
             return nativeByteBuffer;
         } catch (Exception e) {
             if (z) {
-                v8f.h("read byte array error", e);
+                o7f.g("read byte array error", e);
                 return null;
             }
-            if (n21.a) {
-                qe4.d("read byte array error");
-                qe4.g(e, true);
+            if (i21.a) {
+                xc4.d("read byte array error");
+                xc4.g(e, true);
             }
             return null;
         }
     }
 
-    @Override // org.telegram.tgnet.AbstractSerializedData, org.telegram.tgnet.InputSerializedData
+    @Override // org.telegram.tgnet.InputSerializedData
     public void readBytes(byte[] bArr, boolean z) {
         try {
             this.buffer.get(bArr);
         } catch (Exception e) {
             if (z) {
-                v8f.h("read raw error", e);
-            } else if (n21.a) {
-                qe4.d("read raw error");
-                qe4.g(e, true);
+                o7f.g("read raw error", e);
+            } else if (i21.a) {
+                xc4.d("read raw error");
+                xc4.g(e, true);
             }
         }
     }
 
-    @Override // org.telegram.tgnet.AbstractSerializedData, org.telegram.tgnet.InputSerializedData
+    @Override // org.telegram.tgnet.InputSerializedData
     public byte[] readData(int i, boolean z) {
         byte[] bArr = new byte[i];
         readBytes(bArr, z);
         return bArr;
     }
 
-    @Override // org.telegram.tgnet.AbstractSerializedData, org.telegram.tgnet.InputSerializedData
-    public double readDouble(boolean z) {
-        try {
-            return Double.longBitsToDouble(readInt64(z));
-        } catch (Exception e) {
-            if (z) {
-                v8f.h("read double error", e);
-                return 0.0d;
-            }
-            if (!n21.a) {
-                return 0.0d;
-            }
-            qe4.d("read double error");
-            qe4.g(e, true);
-            return 0.0d;
-        }
-    }
-
-    @Override // org.telegram.tgnet.AbstractSerializedData, org.telegram.tgnet.InputSerializedData
-    public float readFloat(boolean z) {
-        try {
-            return Float.intBitsToFloat(this.buffer.getInt());
-        } catch (Exception e) {
-            if (z) {
-                v8f.h("read float error", e);
-                return 0.0f;
-            }
-            if (!n21.a) {
-                return 0.0f;
-            }
-            qe4.d("read float error");
-            qe4.g(e, true);
-            return 0.0f;
-        }
-    }
-
-    @Override // org.telegram.tgnet.AbstractSerializedData, org.telegram.tgnet.InputSerializedData
+    @Override // org.telegram.tgnet.InputSerializedData
     public int readInt32(boolean z) {
         try {
             return this.buffer.getInt();
         } catch (Exception e) {
             if (z) {
-                v8f.h("read int32 error", e);
+                o7f.g("read int32 error", e);
                 return 0;
             }
-            if (!n21.a) {
+            if (!i21.a) {
                 return 0;
             }
-            qe4.d("read int32 error");
-            qe4.g(e, true);
+            xc4.d("read int32 error");
+            xc4.g(e, true);
             return 0;
         }
     }
 
-    @Override // org.telegram.tgnet.AbstractSerializedData, org.telegram.tgnet.InputSerializedData
+    @Override // org.telegram.tgnet.InputSerializedData
     public long readInt64(boolean z) {
         try {
             return this.buffer.getLong();
         } catch (Exception e) {
             if (z) {
-                v8f.h("read int64 error", e);
+                o7f.g("read int64 error", e);
                 return 0L;
             }
-            if (!n21.a) {
+            if (!i21.a) {
                 return 0L;
             }
-            qe4.d("read int64 error");
-            qe4.g(e, true);
+            xc4.d("read int64 error");
+            xc4.g(e, true);
             return 0L;
         }
     }
 
-    @Override // org.telegram.tgnet.AbstractSerializedData, org.telegram.tgnet.InputSerializedData
+    @Override // org.telegram.tgnet.InputSerializedData
     public String readString(boolean z) {
         int i;
         int position = getPosition();
@@ -346,19 +309,19 @@ public class NativeByteBuffer extends AbstractSerializedData {
             return new String(bArr, "UTF-8");
         } catch (Exception e) {
             if (z) {
-                v8f.h("read string error", e);
+                o7f.g("read string error", e);
                 return null;
             }
-            if (n21.a) {
-                qe4.d("read string error");
-                qe4.g(e, true);
+            if (i21.a) {
+                xc4.d("read string error");
+                xc4.g(e, true);
             }
             position(position);
             return "";
         }
     }
 
-    @Override // org.telegram.tgnet.AbstractSerializedData, org.telegram.tgnet.InputSerializedData
+    @Override // org.telegram.tgnet.InputSerializedData
     public int remaining() {
         return this.buffer.remaining();
     }
@@ -372,220 +335,129 @@ public class NativeByteBuffer extends AbstractSerializedData {
     }
 
     public void rewind() {
-        if (this.justCalc) {
-            this.len = 0;
-        } else {
-            this.buffer.rewind();
-        }
+        this.buffer.rewind();
     }
 
-    @Override // org.telegram.tgnet.AbstractSerializedData, org.telegram.tgnet.InputSerializedData, org.telegram.tgnet.OutputSerializedData
+    @Override // org.telegram.tgnet.InputSerializedData, org.telegram.tgnet.OutputSerializedData
     public void skip(int i) {
         if (i == 0) {
             return;
         }
-        if (this.justCalc) {
-            this.len += i;
-        } else {
-            ByteBuffer byteBuffer = this.buffer;
-            byteBuffer.position(byteBuffer.position() + i);
-        }
+        ByteBuffer byteBuffer = this.buffer;
+        byteBuffer.position(byteBuffer.position() + i);
     }
 
-    @Override // org.telegram.tgnet.AbstractSerializedData, org.telegram.tgnet.OutputSerializedData
-    public void writeBool(boolean z) {
-        if (this.justCalc) {
-            this.len += 4;
-        } else if (z) {
-            writeInt32(-1720552011);
-        } else {
-            writeInt32(-1132882121);
-        }
-    }
-
-    @Override // org.telegram.tgnet.AbstractSerializedData, org.telegram.tgnet.OutputSerializedData
+    @Override // org.telegram.tgnet.OutputSerializedData
     public void writeByte(byte b) {
         try {
-            if (this.justCalc) {
-                this.len++;
-            } else {
-                this.buffer.put(b);
-            }
+            this.buffer.put(b);
         } catch (Exception e) {
-            if (n21.a) {
-                qe4.d("write byte error");
-                qe4.g(e, true);
+            if (i21.a) {
+                xc4.d("write byte error");
+                xc4.g(e, true);
             }
         }
     }
 
-    @Override // org.telegram.tgnet.AbstractSerializedData, org.telegram.tgnet.OutputSerializedData
+    @Override // org.telegram.tgnet.OutputSerializedData
     public void writeByteArray(byte[] bArr) {
         try {
             int length = bArr.length;
-            boolean z = this.justCalc;
+            ByteBuffer byteBuffer = this.buffer;
             if (length <= 253) {
-                if (z) {
-                    this.len++;
-                } else {
-                    this.buffer.put((byte) bArr.length);
-                }
-            } else if (z) {
-                this.len += 4;
+                byteBuffer.put((byte) bArr.length);
             } else {
-                this.buffer.put((byte) -2);
+                byteBuffer.put((byte) -2);
                 this.buffer.put((byte) bArr.length);
                 this.buffer.put((byte) (bArr.length >> 8));
                 this.buffer.put((byte) (bArr.length >> 16));
             }
-            if (this.justCalc) {
-                this.len += bArr.length;
-            } else {
-                this.buffer.put(bArr);
-            }
+            this.buffer.put(bArr);
             for (int i = bArr.length <= 253 ? 1 : 4; (bArr.length + i) % 4 != 0; i++) {
-                if (this.justCalc) {
-                    this.len++;
-                } else {
-                    this.buffer.put((byte) 0);
-                }
+                this.buffer.put((byte) 0);
             }
         } catch (Exception e) {
-            if (n21.a) {
-                qe4.d("write byte array error");
-                qe4.g(e, true);
+            if (i21.a) {
+                xc4.d("write byte array error");
+                xc4.g(e, true);
             }
         }
     }
 
-    @Override // org.telegram.tgnet.AbstractSerializedData, org.telegram.tgnet.OutputSerializedData
+    @Override // org.telegram.tgnet.OutputSerializedData
     public void writeByteBuffer(NativeByteBuffer nativeByteBuffer) {
         try {
             int limit = nativeByteBuffer.limit();
-            boolean z = this.justCalc;
+            ByteBuffer byteBuffer = this.buffer;
             if (limit <= 253) {
-                if (z) {
-                    this.len++;
-                } else {
-                    this.buffer.put((byte) limit);
-                }
-            } else if (z) {
-                this.len += 4;
+                byteBuffer.put((byte) limit);
             } else {
-                this.buffer.put((byte) -2);
+                byteBuffer.put((byte) -2);
                 this.buffer.put((byte) limit);
                 this.buffer.put((byte) (limit >> 8));
                 this.buffer.put((byte) (limit >> 16));
             }
-            if (this.justCalc) {
-                this.len += limit;
-            } else {
-                nativeByteBuffer.rewind();
-                this.buffer.put(nativeByteBuffer.buffer);
-            }
+            nativeByteBuffer.rewind();
+            this.buffer.put(nativeByteBuffer.buffer);
             for (int i = limit <= 253 ? 1 : 4; (limit + i) % 4 != 0; i++) {
-                if (this.justCalc) {
-                    this.len++;
-                } else {
-                    this.buffer.put((byte) 0);
-                }
+                this.buffer.put((byte) 0);
             }
         } catch (Exception e) {
-            qe4.g(e, true);
+            xc4.g(e, true);
         }
     }
 
-    @Override // org.telegram.tgnet.AbstractSerializedData, org.telegram.tgnet.OutputSerializedData
+    @Override // org.telegram.tgnet.OutputSerializedData
     public void writeBytes(byte[] bArr) {
         try {
-            if (this.justCalc) {
-                this.len += bArr.length;
-            } else {
-                this.buffer.put(bArr);
-            }
+            this.buffer.put(bArr);
         } catch (Exception e) {
-            if (n21.a) {
-                qe4.d("write raw error");
-                qe4.g(e, true);
+            if (i21.a) {
+                xc4.d("write raw error");
+                xc4.g(e, true);
             }
         }
     }
 
-    @Override // org.telegram.tgnet.AbstractSerializedData, org.telegram.tgnet.OutputSerializedData
-    public void writeDouble(double d) {
-        try {
-            writeInt64(Double.doubleToRawLongBits(d));
-        } catch (Exception e) {
-            if (n21.a) {
-                qe4.d("write double error");
-                qe4.g(e, true);
-            }
-        }
-    }
-
-    @Override // org.telegram.tgnet.AbstractSerializedData, org.telegram.tgnet.OutputSerializedData
-    public void writeFloat(float f) {
-        try {
-            if (this.justCalc) {
-                this.len += 4;
-            } else {
-                this.buffer.putInt(Float.floatToIntBits(f));
-            }
-        } catch (Exception e) {
-            if (n21.a) {
-                qe4.d("write float error");
-                qe4.g(e, true);
-            }
-        }
-    }
-
-    @Override // org.telegram.tgnet.AbstractSerializedData, org.telegram.tgnet.OutputSerializedData
+    @Override // org.telegram.tgnet.OutputSerializedData
     public void writeInt32(int i) {
         try {
-            if (this.justCalc) {
-                this.len += 4;
-            } else {
-                this.buffer.putInt(i);
-            }
+            this.buffer.putInt(i);
         } catch (Exception e) {
-            if (n21.a) {
-                qe4.d("write int32 error");
-                qe4.g(e, true);
+            if (i21.a) {
+                xc4.d("write int32 error");
+                xc4.g(e, true);
             }
         }
     }
 
-    @Override // org.telegram.tgnet.AbstractSerializedData, org.telegram.tgnet.OutputSerializedData
+    @Override // org.telegram.tgnet.OutputSerializedData
     public void writeInt64(long j) {
         try {
-            if (this.justCalc) {
-                this.len += 8;
-            } else {
-                this.buffer.putLong(j);
-            }
+            this.buffer.putLong(j);
         } catch (Exception e) {
-            if (n21.a) {
-                qe4.d("write int64 error");
-                qe4.g(e, true);
+            if (i21.a) {
+                xc4.d("write int64 error");
+                xc4.g(e, true);
             }
         }
     }
 
-    @Override // org.telegram.tgnet.AbstractSerializedData, org.telegram.tgnet.OutputSerializedData
+    @Override // org.telegram.tgnet.OutputSerializedData
     public void writeString(String str) {
         if (str == null) {
-            if (n21.a) {
-                qe4.d("write string null");
-                qe4.g(new Throwable(), true);
+            if (i21.a) {
+                xc4.d("write string null");
+                xc4.g(new Throwable(), true);
             }
             str = "";
         }
         try {
-            writeByteArray(str.getBytes("UTF-8"));
+            writeByteArray(str.getBytes(StandardCharsets.UTF_8));
         } catch (Exception e) {
-            if (n21.a) {
-                qe4.d("write string error");
-                qe4.g(e, true);
+            if (i21.a) {
+                xc4.d("write string error");
+                xc4.g(e, true);
             }
         }
     }
@@ -598,93 +470,67 @@ public class NativeByteBuffer extends AbstractSerializedData {
         this.buffer.position(i);
     }
 
-    public void readBytes(byte[] bArr, int i, int i2, boolean z) {
-        try {
-            this.buffer.get(bArr, i, i2);
-        } catch (Exception e) {
-            if (!z) {
-                if (n21.a) {
-                    qe4.d("read raw error");
-                    qe4.g(e, true);
-                    return;
-                }
-                return;
-            }
-            v8f.h("read raw error", e);
-        }
-    }
-
-    @Override // org.telegram.tgnet.AbstractSerializedData, org.telegram.tgnet.OutputSerializedData
+    @Override // org.telegram.tgnet.OutputSerializedData
     public void writeByte(int i) {
         writeByte((byte) i);
     }
 
-    @Override // org.telegram.tgnet.AbstractSerializedData, org.telegram.tgnet.OutputSerializedData
+    @Override // org.telegram.tgnet.OutputSerializedData
     public void writeBytes(byte[] bArr, int i, int i2) {
         try {
-            if (!this.justCalc) {
-                this.buffer.put(bArr, i, i2);
-            } else {
-                this.len += i2;
-            }
+            this.buffer.put(bArr, i, i2);
         } catch (Exception e) {
-            if (n21.a) {
-                qe4.d("write raw error");
-                qe4.g(e, true);
+            if (i21.a) {
+                xc4.d("write raw error");
+                xc4.g(e, true);
             }
         }
     }
 
     public void writeBytes(NativeByteBuffer nativeByteBuffer) {
-        if (this.justCalc) {
-            this.len = nativeByteBuffer.limit() + this.len;
-        } else {
-            nativeByteBuffer.rewind();
-            this.buffer.put(nativeByteBuffer.buffer);
+        nativeByteBuffer.rewind();
+        this.buffer.put(nativeByteBuffer.buffer);
+    }
+
+    public void readBytes(byte[] bArr, int i, int i2, boolean z) {
+        try {
+            this.buffer.get(bArr, i, i2);
+        } catch (Exception e) {
+            if (!z) {
+                if (i21.a) {
+                    xc4.d("read raw error");
+                    xc4.g(e, true);
+                    return;
+                }
+                return;
+            }
+            o7f.g("read raw error", e);
         }
     }
 
     private NativeByteBuffer(int i, boolean z) {
     }
 
-    public NativeByteBuffer(boolean z) {
-        this.justCalc = z;
-    }
-
-    @Override // org.telegram.tgnet.AbstractSerializedData, org.telegram.tgnet.OutputSerializedData
+    @Override // org.telegram.tgnet.OutputSerializedData
     public void writeByteArray(byte[] bArr, int i, int i2) {
         try {
-            boolean z = this.justCalc;
+            ByteBuffer byteBuffer = this.buffer;
             if (i2 <= 253) {
-                if (z) {
-                    this.len++;
-                } else {
-                    this.buffer.put((byte) i2);
-                }
-            } else if (z) {
-                this.len += 4;
+                byteBuffer.put((byte) i2);
             } else {
-                this.buffer.put((byte) -2);
+                byteBuffer.put((byte) -2);
                 this.buffer.put((byte) i2);
                 this.buffer.put((byte) (i2 >> 8));
                 this.buffer.put((byte) (i2 >> 16));
             }
-            if (this.justCalc) {
-                this.len += i2;
-            } else {
-                this.buffer.put(bArr, i, i2);
-            }
+            this.buffer.put(bArr, i, i2);
             for (int i3 = i2 <= 253 ? 1 : 4; (i2 + i3) % 4 != 0; i3++) {
-                if (this.justCalc) {
-                    this.len++;
-                } else {
-                    this.buffer.put((byte) 0);
-                }
+                this.buffer.put((byte) 0);
             }
         } catch (Exception e) {
-            if (n21.a) {
-                qe4.d("write byte array error");
-                qe4.g(e, true);
+            if (i21.a) {
+                xc4.d("write byte array error");
+                xc4.g(e, true);
             }
         }
     }

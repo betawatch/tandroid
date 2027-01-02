@@ -4,10 +4,10 @@ import android.os.IBinder;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class BinderWrapper implements Parcelable {
-    public static final Parcelable.Creator<BinderWrapper> CREATOR = new cch(25);
+    public static final Parcelable.Creator<BinderWrapper> CREATOR = new vbh(25);
     public final IBinder a;
 
     public /* synthetic */ BinderWrapper(Parcel parcel) {
@@ -24,7 +24,7 @@ public final class BinderWrapper implements Parcelable {
         parcel.writeStrongBinder(this.a);
     }
 
-    public BinderWrapper(mti mtiVar) {
-        this.a = mtiVar;
+    public BinderWrapper(fti ftiVar) {
+        this.a = ftiVar;
     }
 }

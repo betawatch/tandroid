@@ -1,44 +1,35 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.LaunchActivity;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class z46 implements RequestDelegate {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ Object e;
+public final /* synthetic */ class z46 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c56 b;
+    public final /* synthetic */ b56 c;
 
-    public /* synthetic */ z46(int i, long j, yjf yjfVar, boolean z) {
-        this.b = z;
-        this.c = i;
-        this.d = j;
-        this.e = yjfVar;
+    public /* synthetic */ z46(c56 c56Var, b56 b56Var, byte b) {
+        this.a = b;
+        this.b = c56Var;
+        this.c = b56Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, jxb jxbVar) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        Object obj = this.e;
+        b56 b56Var = this.c;
+        c56 c56Var = this.b;
         switch (b) {
             case 0:
-                String str = LaunchActivity.I1;
-                pm.h3(new fp3((LaunchActivity) obj, tLObject, this.c, this.d, this.b));
+                b56Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                c56Var.invalidate();
                 break;
             default:
-                pm.h3(new fp3(jxbVar, this.b, this.c, this.d, (yjf) obj));
+                c56Var.getClass();
+                b56Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                c56Var.invalidate();
                 break;
         }
-    }
-
-    public /* synthetic */ z46(LaunchActivity launchActivity, int i, long j, boolean z) {
-        this.e = launchActivity;
-        this.c = i;
-        this.d = j;
-        this.b = z;
     }
 }

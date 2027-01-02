@@ -1,48 +1,72 @@
 // default package
 
-import org.telegram.ui.Wallet.c;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ca5 implements ss7 {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class ca5 extends p89 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+    public final /* synthetic */ vb5 b;
 
-    public /* synthetic */ ca5(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+    public /* synthetic */ ca5(vb5 vb5Var, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+        this.b = vb5Var;
     }
 
-    @Override // ss7
-    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
-        byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.d;
-        Object obj3 = this.c;
-        Object obj4 = this.b;
-        switch (b) {
-            case 0:
-                c cVar = (c) obj3;
-                z95 z95Var = (z95) obj2;
-                Runnable[] runnableArr = (Runnable[]) obj;
-                if (((int[]) obj4)[0] == 2 && cVar.C() >= z95Var.c) {
-                    runnableArr[0].run();
-                    break;
+    @Override // p89
+    public final void a(RecyclerView recyclerView, int i) {
+        k79 k79Var;
+        switch (this.a) {
+            case 2:
+                vb5 vb5Var = this.b;
+                mx mxVar = vb5Var.I1;
+                if (i != 0) {
+                    zh5 zh5Var = vb5Var.e2;
+                    if (zh5Var != null) {
+                        zh5Var.a();
+                    }
+                    zh5 zh5Var2 = vb5Var.f2;
+                    if (zh5Var2 != null) {
+                        zh5Var2.a();
+                        break;
+                    }
+                } else {
+                    float M = vb5Var.r2 - pm.M(74.0f);
+                    mxVar.getChildAt(0);
+                    if (M + vb5Var.u0 < a.getCurrentActionBarHeight() && mxVar.canScrollVertically(1) && (k79Var = (k79) mxVar.N(0)) != null) {
+                        View view = k79Var.a;
+                        if (view.getTop() > 0) {
+                            mxVar.C0(0, view.getTop(), null);
+                            break;
+                        }
+                    }
                 }
                 break;
+        }
+    }
+
+    @Override // p89
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        jc2 jc2Var;
+        byte b = this.a;
+        vb5 vb5Var = this.b;
+        switch (b) {
+            case 0:
+                vb5Var.b.invalidate();
+                break;
+            case 1:
+                vb5Var.b.invalidate();
+                vb5Var.S3.invalidate();
+                break;
             default:
-                ws7 ws7Var = (ws7) obj3;
-                ss7[] ss7VarArr = (ss7[]) obj2;
-                Runnable runnable = (Runnable) obj;
-                if (((h85) obj4).d() != null) {
-                    ws7Var.n(ss7VarArr[0], ws7.k4);
-                    runnable.run();
+                if (vb5Var.I1.getChildCount() > 0 && (jc2Var = vb5Var.S2) != null) {
+                    if (!jc2Var.u && !jc2Var.t && vb5Var.Q1.M0() > vb5Var.H1.J - 5) {
+                        vb5Var.S2.l(false);
+                    }
+                    vb5Var.B1();
+                    vb5Var.b.invalidate();
                     break;
                 }
                 break;

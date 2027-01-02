@@ -2,39 +2,39 @@
 
 import android.animation.TypeEvaluator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class ip implements TypeEvaluator {
-    public l78[] a;
+    public w48[] a;
 
     @Override // android.animation.TypeEvaluator
     public final Object evaluate(float f, Object obj, Object obj2) {
-        l78[] l78VarArr = (l78[]) obj;
-        l78[] l78VarArr2 = (l78[]) obj2;
-        if (!f6i.a(l78VarArr, l78VarArr2)) {
-            qf6.j("Can't interpolate between two incompatible pathData");
+        w48[] w48VarArr = (w48[]) obj;
+        w48[] w48VarArr2 = (w48[]) obj2;
+        if (!o6i.a(w48VarArr, w48VarArr2)) {
+            ld6.l("Can't interpolate between two incompatible pathData");
             return null;
         }
-        if (!f6i.a(this.a, l78VarArr)) {
-            this.a = f6i.e(l78VarArr);
+        if (!o6i.a(this.a, w48VarArr)) {
+            this.a = o6i.e(w48VarArr);
         }
         int i = 0;
         while (true) {
-            int length = l78VarArr.length;
-            l78[] l78VarArr3 = this.a;
+            int length = w48VarArr.length;
+            w48[] w48VarArr3 = this.a;
             if (i >= length) {
-                return l78VarArr3;
+                return w48VarArr3;
             }
-            l78 l78Var = l78VarArr3[i];
-            l78 l78Var2 = l78VarArr[i];
-            l78 l78Var3 = l78VarArr2[i];
-            l78Var.getClass();
-            l78Var.a = l78Var2.a;
+            w48 w48Var = w48VarArr3[i];
+            w48 w48Var2 = w48VarArr[i];
+            w48 w48Var3 = w48VarArr2[i];
+            w48Var.getClass();
+            w48Var.a = w48Var2.a;
             int i2 = 0;
             while (true) {
-                float[] fArr = l78Var2.b;
+                float[] fArr = w48Var2.b;
                 if (i2 < fArr.length) {
-                    l78Var.b[i2] = (l78Var3.b[i2] * f) + ((1.0f - f) * fArr[i2]);
+                    w48Var.b[i2] = (w48Var3.b[i2] * f) + ((1.0f - f) * fArr[i2]);
                     i2++;
                 }
             }

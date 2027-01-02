@@ -1,18 +1,31 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class xlc extends wlc {
-    @Override // wlc, org.telegram.tgnet.TLObject
+public final class xlc extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public String id;
+    public String title;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "paymentSavedCredentialsCard";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-5);
-        this.flags = readInt32;
-        this.autoplay = TLObject.hasFlag(readInt32, 1);
-        this.loop = TLObject.hasFlag(this.flags, 2);
-        this.video_id = inputSerializedData.readInt64(z);
-        this.caption = qbi.a(urc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z));
+        this.id = inputSerializedData.readString(z);
+        this.title = inputSerializedData.readString(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-842892769);
+        outputSerializedData.writeString(this.id);
+        outputSerializedData.writeString(this.title);
     }
 }

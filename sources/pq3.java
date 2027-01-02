@@ -1,50 +1,48 @@
 // default package
 
-import java.io.EOFException;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class pq3 implements m8f {
-    public final byte[] a = new byte[TLObject.FLAG_12];
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class pq3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vq3 b;
 
-    @Override // m8f
-    public final void b(h48 h48Var, int i, int i2) {
-        h48Var.O(i);
+    public /* synthetic */ pq3(vq3 vq3Var, byte b) {
+        this.a = b;
+        this.b = vq3Var;
     }
 
-    @Override // m8f
-    public final int c(l73 l73Var, int i, boolean z) {
-        byte[] bArr = this.a;
-        int read = l73Var.read(bArr, 0, Math.min(bArr.length, i));
-        if (read != -1) {
-            return read;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        vq3 vq3Var = this.b;
+        switch (b) {
+            case 0:
+                vq3Var.b();
+                break;
+            case 1:
+                vq3Var.e = false;
+                sq3 sq3Var = vq3Var.s;
+                if (sq3Var != null) {
+                    sq3Var.a(true);
+                    vq3Var.s = null;
+                }
+                uq3 uq3Var = vq3Var.n;
+                if (uq3Var != null) {
+                    uq3Var.a();
+                }
+                vq3Var.c = false;
+                vq3Var.d();
+                break;
+            default:
+                if (vq3Var.c && vq3Var.r != null) {
+                    vq3Var.n.b(R.raw.error, 3500, md6.N0("VideoConvertFail"));
+                    vq3Var.c = false;
+                    vq3Var.d();
+                    break;
+                }
+                break;
         }
-        if (z) {
-            return -1;
-        }
-        throw new EOFException();
-    }
-
-    @Override // m8f
-    public final /* synthetic */ void e(int i, h48 h48Var) {
-        loa.f(this, h48Var, i);
-    }
-
-    @Override // m8f
-    public final int f(l73 l73Var, int i, boolean z) {
-        return c(l73Var, i, z);
-    }
-
-    @Override // m8f
-    public final void d(long j) {
-    }
-
-    @Override // m8f
-    public final void g(qq4 qq4Var) {
-    }
-
-    @Override // m8f
-    public final void a(long j, int i, int i2, int i3, l8f l8fVar) {
     }
 }

@@ -1,104 +1,185 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
-import android.text.Layout;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PointF;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.view.TextureView;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class np9 extends gj9 implements tue, zse {
-    public final wue n;
-    public final gk9 r;
-    public vl9 s;
-    public final ArrayList w;
-    public boolean x;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class np9 extends y34 {
+    public final Bitmap A0;
+    public final Rect B0;
+    public final Rect C0;
+    public float D0;
+    private final Path E0;
+    public boolean F0;
+    public boolean G0;
+    public final un H0;
+    public final int v0;
+    public boolean w0;
+    public final un x0;
+    public final ala y0;
+    public final TextureView z0;
 
-    public np9(Context context, wue wueVar) {
-        super(context);
-        this.w = new ArrayList();
-        this.n = wueVar;
-        g(pm.M(16.0f), pm.M(1.0f), pm.M(16.0f), pm.M(8.0f));
-        gk9 gk9Var = new gk9(context, wueVar);
-        this.r = gk9Var;
-        gk9Var.setPadding(pm.M(2.0f), pm.M(1.0f), pm.M(2.0f), pm.M(1.0f));
-        gk9Var.setAllowNewlines(false);
-        gk9Var.setInputType(147457);
-        gk9Var.setGravity(8388659);
-        gk9Var.setTextSize(1, Math.max(8, oia.S0 - 2));
-        gk9Var.setTypeface(pm.r1("fonts/rmedium.ttf"));
-        gk9Var.setTextColorKey(ave.xi);
-        gk9Var.setAccentHint(true);
-        gk9Var.setHint(rf6.M0(2131753973, null));
-        gk9Var.setListener(new je8(this, (byte) 14));
-        gk9Var.setDelegate(new s09((Object) this, (byte) 17));
-        addView(gk9Var, g2i.e(-1, -2, 51));
-        updateColors();
+    public np9(Context context, PointF pointF, ala alaVar, String str) {
+        super(context, pointF);
+        this.v0 = -1;
+        this.w0 = false;
+        Rect rect = new Rect();
+        this.B0 = rect;
+        this.C0 = new Rect();
+        this.D0 = 1.0f;
+        this.E0 = new Path();
+        this.F0 = true;
+        this.G0 = true;
+        q33 q33Var = q33.h;
+        this.H0 = new un(this, 0L, 350L, q33Var);
+        new Paint(1).setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        setRotation(0.0f);
+        setScale(1.0f);
+        this.y0 = alaVar;
+        Bitmap decodeFile = BitmapFactory.decodeFile(str);
+        this.A0 = decodeFile;
+        if (decodeFile != null) {
+            this.D0 = decodeFile.getWidth() / decodeFile.getHeight();
+            rect.set(0, 0, decodeFile.getWidth(), decodeFile.getHeight());
+        }
+        TextureView textureView = new TextureView(context);
+        this.z0 = textureView;
+        addView(textureView, f2i.c(-1.0f, -1));
+        this.x0 = new un(this, 0L, 500L, q33Var);
+        k();
+        setWillNotDraw(false);
     }
 
-    @Override // tue
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ave.xi));
+    @Override // y34
+    public final x34 a() {
+        return new z49(this, getContext());
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        vl9 vl9Var = this.s;
-        ate textSelectionHelper = vl9Var != null ? vl9Var.a.getTextSelectionHelper() : null;
-        if (textSelectionHelper != null) {
-            ArrayList arrayList = this.w;
-            arrayList.clear();
-            f(arrayList);
-            for (int i = 0; i < arrayList.size(); i++) {
-                kte kteVar = (kte) arrayList.get(i);
-                canvas.save();
-                canvas.translate(kteVar.getX(), kteVar.getY());
-                textSelectionHelper.Y(canvas, this, i);
-                canvas.restore();
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        Rect rect;
+        Bitmap bitmap;
+        if (!this.F0) {
+            return false;
+        }
+        if (view != this.z0) {
+            return super.drawChild(canvas, view, j);
+        }
+        canvas.save();
+        float e = this.x0.e(this.w0);
+        canvas.scale(1.0f - (e * 2.0f), 1.0f, getMeasuredWidth() / 2.0f, 0.0f);
+        canvas.skew(0.0f, vd4.g(1.0f, e, 4.0f * e, 0.25f));
+        float e2 = this.H0.e(this.G0);
+        float width = (view.getWidth() / 2.0f) + view.getX();
+        float height = (view.getHeight() / 2.0f) + view.getY();
+        float min = Math.min(view.getWidth() / 2.0f, view.getHeight() / 2.0f);
+        Rect rect2 = this.B0;
+        Rect rect3 = this.C0;
+        Bitmap bitmap2 = this.A0;
+        if (e2 < 1.0f) {
+            bitmap = bitmap2;
+            rect = rect3;
+            canvas.saveLayerAlpha(view.getX(), view.getY(), view.getX() + view.getWidth(), view.getY() + view.getHeight(), 128, 31);
+            this.E0.rewind();
+            this.E0.addCircle(width, height, min, Path.Direction.CW);
+            canvas.clipPath(this.E0);
+            if (bitmap != null) {
+                rect.set(0, 0, view.getWidth(), view.getHeight());
+                canvas.drawBitmap(bitmap, rect2, rect, (Paint) null);
             }
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // zse
-    public final void f(ArrayList arrayList) {
-        gk9 gk9Var = this.r;
-        Layout layout = gk9Var.getLayout();
-        if (layout == null) {
-            return;
-        }
-        arrayList.add(new lp9(layout, gk9Var.getPaddingLeft() + gk9Var.getLeft(), gk9Var.getPaddingTop() + gk9Var.getTop(), (byte) 0));
-    }
-
-    public hm0 getRow() {
-        return this.a;
-    }
-
-    public final void h() {
-        hm0 hm0Var;
-        vl9 vl9Var = this.s;
-        if (vl9Var == null || (hm0Var = this.a) == null) {
-            return;
-        }
-        long j = hm0Var.t;
-        urc f = eq9.f(this.r.getText());
-        HashMap hashMap = vl9Var.a.x3;
-        if (f == null || (f instanceof isc)) {
-            hashMap.remove(Long.valueOf(j));
+            super.drawChild(canvas, view, j);
+            canvas.restore();
         } else {
-            hashMap.put(Long.valueOf(j), f);
+            rect = rect3;
+            bitmap = bitmap2;
+        }
+        canvas.save();
+        this.E0.rewind();
+        this.E0.addCircle(width, height, min * e2, Path.Direction.CW);
+        canvas.clipPath(this.E0);
+        if (bitmap != null) {
+            rect.set(0, 0, view.getWidth(), view.getHeight());
+            canvas.drawBitmap(bitmap, rect2, rect, (Paint) null);
+        }
+        boolean drawChild = ((getParent() instanceof r34) && ((r34) getParent()).a) ? true : super.drawChild(canvas, view, j);
+        canvas.restore();
+        canvas.restore();
+        return drawChild;
+    }
+
+    public int getAnchor() {
+        return this.v0;
+    }
+
+    public ala getBaseSize() {
+        return this.y0;
+    }
+
+    @Override // y34
+    public z69 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new z69();
+        }
+        float scaleX = viewGroup.getScaleX();
+        float M = (pm.M(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
+        float M2 = (pm.M(64.0f) / scaleX) + (getScale() * getMeasuredHeight());
+        float e = dja.e(M, 2.0f, getPositionX(), scaleX);
+        return new z69(e, dja.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
+    }
+
+    @Override // y34
+    public final void k() {
+        ala alaVar = this.y0;
+        float f = alaVar.a / 2.0f;
+        float f2 = alaVar.b / 2.0f;
+        setX(getPositionX() - f);
+        setY(getPositionY() - f2);
+        m();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        TextureView textureView = this.z0;
+        if (textureView != null) {
+            int measuredHeight = ((i4 - i2) - textureView.getMeasuredHeight()) / 2;
+            int measuredWidth = ((i3 - i) - textureView.getMeasuredWidth()) / 2;
+            textureView.layout(measuredWidth, measuredHeight, textureView.getMeasuredWidth() + measuredWidth, textureView.getMeasuredHeight() + measuredHeight);
         }
     }
 
-    @Override // tue
-    public final void updateColors() {
-        gk9 gk9Var = this.r;
-        gk9Var.updateColors();
-        int i = ave.xi;
-        wue wueVar = this.n;
-        gk9Var.setTextColor(ave.u0(i, wueVar));
-        gk9Var.setHintTextColor(ave.q1(0.5f, ave.u0(i, wueVar)));
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        ala alaVar = this.y0;
+        int i3 = (int) alaVar.a;
+        int i4 = (int) alaVar.b;
+        TextureView textureView = this.z0;
+        if (textureView != null) {
+            float f = this.D0;
+            int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(f >= 1.0f ? (int) (f * i4) : i3, TLObject.FLAG_30);
+            float f2 = this.D0;
+            textureView.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(f2 >= 1.0f ? i4 : (int) (i3 / f2), TLObject.FLAG_30));
+        }
+        setMeasuredDimension(i3, i4);
+    }
+
+    public void setDraw(boolean z) {
+        if (this.F0 != z) {
+            this.F0 = z;
+            invalidate();
+        }
     }
 }

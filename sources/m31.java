@@ -1,65 +1,66 @@
 // default package
 
+import android.app.Activity;
 import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.RectF;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class m31 implements b99 {
-    public final /* synthetic */ n31 a;
+public final class m31 extends FrameLayout {
+    public final un a;
+    public final un b;
+    public final Paint c;
+    public final RectF d;
+    public final long e;
+    public final /* synthetic */ n31 f;
 
-    public m31(n31 n31Var) {
-        this.a = n31Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m31(n31 n31Var, Activity activity) {
+        super(activity);
+        this.f = n31Var;
+        q33 q33Var = q33.h;
+        this.a = new un(320L, this, q33Var);
+        this.b = new un(320L, this, q33Var);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setColor(268435455);
+        paint.setStrokeWidth(pm.M(1.66f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        this.d = new RectF();
+        this.e = System.currentTimeMillis();
     }
 
-    @Override // b99
-    public final boolean C0() {
-        return false;
-    }
-
-    @Override // b99
-    public final boolean O1() {
-        return false;
-    }
-
-    @Override // b99
-    public final void o0(View view, p99 p99Var, boolean z, boolean z2) {
-        n31 n31Var = this.a;
-        e eVar = n31Var.f;
-        if (n31Var.e == null) {
-            return;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        n31 n31Var = this.f;
+        float f = this.a.f(false, n31Var.a);
+        float e = this.b.e(n31Var.a >= 1.0f);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float O = width - pm.O(13.0f);
+        float O2 = height - pm.O(13.0f);
+        float O3 = pm.O(13.0f) + width;
+        float O4 = pm.O(13.0f) + height;
+        RectF rectF = this.d;
+        rectF.set(O, O2, O3, O4);
+        float currentTimeMillis = ((System.currentTimeMillis() - this.e) * 0.45f) % 5400.0f;
+        float max = Math.max(0.0f, ((1520.0f * currentTimeMillis) / 5400.0f) - 20.0f);
+        for (int i = 0; i < 4; i++) {
+            x84 x84Var = qh2.h;
+            x84Var.getInterpolation((currentTimeMillis - (i * 1350)) / 667.0f);
+            max += x84Var.getInterpolation((currentTimeMillis - (r8 + 667)) / 667.0f) * 250.0f;
         }
-        boolean z3 = (eVar instanceof wu1) && ((wu1) eVar).a() == zhf.h(eVar.getCurrentAccount()).e();
-        int i = 0;
-        for (int i2 = 0; i2 < n31Var.e.size(); i2++) {
-            int keyAt = n31Var.e.keyAt(i2);
-            thc thcVar = new thc();
-            thcVar.dialog_id = eVar.getUserConfig().e();
-            thcVar.id = keyAt;
-            z77 z77Var = new z77(eVar.getCurrentAccount(), thcVar, false, false);
-            ArrayList arrayList = new ArrayList();
-            arrayList.add(p99Var);
-            eVar.getSendMessagesHelper().r0(z77Var, arrayList, p99Var, false, false, n31Var.f, null);
-            i = thcVar.id;
+        int q1 = eve.q1((1.0f - e) * 1.0f, -1);
+        Paint paint = this.c;
+        paint.setColor(q1);
+        canvas.drawArc(rectF, (-90.0f) - max, Math.max(0.02f, f) * (-360.0f), false, paint);
+        if (f < 1.0f && e < 1.0f) {
+            invalidate();
         }
-        n31Var.j();
-        c41.e();
-        pm.i3(new l31(this, p99Var, !z3, eVar.getCurrentAccount(), i), 300L);
-    }
-
-    @Override // b99
-    public final boolean p0() {
-        return true;
-    }
-
-    @Override // b99
-    public final void p1() {
-    }
-
-    @Override // b99
-    public final void o1(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+        super.onDraw(canvas);
     }
 }

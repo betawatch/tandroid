@@ -1,41 +1,50 @@
 // default package
 
-import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class es2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ConferenceCall b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ TLObject d;
-    public final /* synthetic */ jxb e;
+public final class es2 extends x7g {
+    public final /* synthetic */ byte b;
 
-    public /* synthetic */ es2(ConferenceCall conferenceCall, long j, TLObject tLObject, jxb jxbVar, byte b) {
-        this.a = b;
-        this.b = conferenceCall;
-        this.c = j;
-        this.d = tLObject;
-        this.e = jxbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ es2(String str, r7g r7gVar, int i, byte b) {
+        super(str, r7gVar, i);
+        this.b = b;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        jxb jxbVar = this.e;
-        TLObject tLObject = this.d;
-        long j = this.c;
-        ConferenceCall conferenceCall = this.b;
+    @Override // x7g
+    public final void a() {
+        byte b = this.b;
+        r7g r7gVar = this.a;
         switch (b) {
             case 0:
-                conferenceCall.lambda$pull_outbound$5(j, tLObject, jxbVar);
-                break;
-            case 1:
-                conferenceCall.lambda$updateParticipants$10(j, tLObject, jxbVar);
-                break;
+                try {
+                    r7gVar.b();
+                    break;
+                } catch (s7g e) {
+                    mi4 mi4Var = r7gVar.d;
+                    mi4Var.i(e);
+                    ArrayList arrayList = (ArrayList) mi4Var.I();
+                    int size = arrayList.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        y65 y65Var = (y65) obj;
+                        try {
+                            try {
+                                pm.h3(new er6((Object) y65Var.c, mi4Var.c, y65Var.a, (Object) "connect error: ".concat(z65.b(e)), (byte) 25));
+                            } catch (Throwable unused) {
+                            }
+                        } catch (Throwable unused2) {
+                            y65Var.getClass();
+                        }
+                    }
+                    return;
+                }
             default:
-                conferenceCall.lambda$kick$12(j, tLObject, jxbVar);
+                r7gVar.d();
                 break;
         }
     }

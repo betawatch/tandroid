@@ -1,39 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.os.Build;
+import android.webkit.WebView;
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class qfi extends asi {
-    private static final esi zzb = new ulf();
-    private static final qfi zzd;
-    private int zze;
-    private String zzf = "";
-    private String zzg = "";
-    private dsi zzh = bsi.d;
-
-    static {
-        qfi qfiVar = new qfi();
-        zzd = qfiVar;
-        asi.e(qfi.class, qfiVar);
-    }
-
-    @Override // asi
-    public final Object h(int i, asi asiVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class qfi {
+    public static InvocationHandler a() {
+        ClassLoader classLoader;
+        if (Build.VERSION.SDK_INT >= 28) {
+            classLoader = up.w();
+        } else {
+            try {
+                Method declaredMethod = WebView.class.getDeclaredMethod("getFactory", null);
+                declaredMethod.setAccessible(true);
+                classLoader = declaredMethod.invoke(null, null).getClass().getClassLoader();
+            } catch (IllegalAccessException | NoSuchMethodException | InvocationTargetException e) {
+                o7f.i(e);
+                return null;
+            }
         }
-        if (i2 == 2) {
-            return new xti(zzd, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", wii.H});
-        }
-        if (i2 == 3) {
-            return new qfi();
-        }
-        if (i2 == 4) {
-            return new fmh(zzd);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzd;
+        return (InvocationHandler) Class.forName("org.chromium.support_lib_glue.SupportLibReflectionUtil", false, classLoader).getDeclaredMethod("createWebViewProviderFactory", null).invoke(null, null);
     }
 }

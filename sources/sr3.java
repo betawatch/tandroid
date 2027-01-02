@@ -1,30 +1,87 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class sr3 extends ll1 {
-    public float[] l;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.NinePatchDrawable;
+import org.telegram.messenger.ImageReceiver;
 
-    @Override // ll1
-    public final void e() {
-        super.e();
-        int size = this.d.size();
-        long j = 0;
-        for (int i = 0; i < size; i++) {
-            long j2 = ((kl1) this.d.get(i)).e;
-            if (j2 > j) {
-                j = j2;
-            }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public abstract class sr3 {
+    public static final Rect a = new Rect();
+
+    public static void a(Canvas canvas, Drawable drawable, float f, float f2, float f3) {
+        float O = f - pm.O(36.0f);
+        float O2 = f2 - pm.O(36.0f);
+        float O3 = f3 / pm.O(72.0f);
+        d(drawable, pm.O(9.66f) + O, pm.O(4.66f) + O2, 53);
+        canvas.save();
+        canvas.scale(O3, O3, f, f2);
+        drawable.draw(canvas);
+        canvas.restore();
+    }
+
+    public static void b(Canvas canvas, Drawable drawable, float f) {
+        if (drawable == null || f == 0.0f) {
+            return;
         }
-        this.l = new float[size];
-        for (int i2 = 0; i2 < size; i2++) {
-            long j3 = ((kl1) this.d.get(i2)).e;
-            float[] fArr = this.l;
-            if (j == j3) {
-                fArr[i2] = 1.0f;
-            } else {
-                fArr[i2] = j / j3;
-            }
+        if (f == 1.0f) {
+            drawable.draw(canvas);
+            return;
+        }
+        canvas.save();
+        canvas.scale(f, f, drawable.getBounds().exactCenterX(), drawable.getBounds().exactCenterY());
+        drawable.draw(canvas);
+        canvas.restore();
+    }
+
+    public static void c(Rect rect, float f, float f2, int i, int i2, int i3) {
+        int i4 = i3 & 7;
+        int round = i4 != 3 ? i4 != 5 ? Math.round(f - (i / 2.0f)) : Math.round(f - i) : Math.round(f);
+        int i5 = i3 & jq7.w1;
+        int round2 = i5 != 48 ? i5 != 80 ? Math.round(f2 - (i2 / 2.0f)) : Math.round(f2 - i2) : Math.round(f2);
+        rect.set(round, round2, i + round, i2 + round2);
+    }
+
+    public static void d(Drawable drawable, float f, float f2, int i) {
+        if (drawable == null) {
+            return;
+        }
+        e(drawable, f, f2, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight(), i);
+    }
+
+    public static void e(Drawable drawable, float f, float f2, int i, int i2, int i3) {
+        if (drawable != null) {
+            Rect rect = a;
+            c(rect, f, f2, i, i2, i3);
+            drawable.setBounds(rect);
+        }
+    }
+
+    public static void f(ImageReceiver imageReceiver, float f, float f2, int i, int i2) {
+        if (imageReceiver != null) {
+            Rect rect = a;
+            c(rect, f, f2, i, i2, 17);
+            imageReceiver.h0(rect);
+        }
+    }
+
+    public static void g(Drawable drawable, int i, int i2, int i3, int i4) {
+        Rect rect = a;
+        if (drawable.getPadding(rect)) {
+            drawable.setBounds(i - rect.left, i2 - rect.top, i3 + rect.right, i4 + rect.bottom);
+        } else {
+            drawable.setBounds(i, i2, i3, i4);
+        }
+    }
+
+    public static void h(NinePatchDrawable ninePatchDrawable, Rect rect) {
+        Rect rect2 = a;
+        if (ninePatchDrawable.getPadding(rect2)) {
+            ninePatchDrawable.setBounds(rect.left - rect2.left, rect.top - rect2.top, rect.right + rect2.right, rect.bottom + rect2.bottom);
+        } else {
+            ninePatchDrawable.setBounds(rect);
         }
     }
 }

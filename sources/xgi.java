@@ -1,30 +1,40 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class xgi {
-    public final ugi a;
-    public final Integer b;
+public final class xgi extends tri {
+    private static final xgi zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private boolean zzh;
+    private int zzi;
 
-    public /* synthetic */ xgi(mqg mqgVar) {
-        this.a = (ugi) mqgVar.a;
-        this.b = (Integer) mqgVar.b;
+    static {
+        xgi xgiVar = new xgi();
+        zzb = xgiVar;
+        tri.e(xgi.class, xgiVar);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // tri
+    public final Object h(int i, tri triVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        if (!(obj instanceof xgi)) {
-            return false;
+        if (i2 == 2) {
+            return new qti(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0005င\u0004", new Object[]{"zzd", "zze", hjh.w, "zzf", fh5.w, "zzg", qh7.w, "zzh", "zzi"});
         }
-        xgi xgiVar = (xgi) obj;
-        return t5i.a(this.a, xgiVar.a) && t5i.a(this.b, xgiVar.b) && t5i.a(null, null) && t5i.a(null, null);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
+        if (i2 == 3) {
+            return new xgi();
+        }
+        if (i2 == 4) {
+            return new ylh(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

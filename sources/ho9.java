@@ -1,237 +1,160 @@
 // default package
 
+import android.animation.ValueAnimator;
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Rect;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextUtils;
-import android.text.style.CharacterStyle;
-import android.view.MotionEvent;
+import android.graphics.RectF;
 import android.view.View;
-import org.telegram.ui.Components.AnimatedArrowDrawable;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import java.io.File;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class ho9 extends bo9 {
-    public final mkc c0;
-    public final ep9 d0;
-    public final ep9[] e0;
-    public final AnimatedArrowDrawable f0;
-    public final Paint g0;
-    public a61 h0;
-    public boolean i0;
-    public float j0;
-    public float k0;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public abstract class ho9 extends FrameLayout {
+    public ValueAnimator H;
+    public float I;
+    public final go9 a;
+    public final File b;
+    public long c;
+    public long d;
+    public final Paint e;
+    public final Paint f;
+    public final eo9 h;
+    public bq0 n;
+    public pc1 r;
+    public float s;
+    public np9 w;
+    public ValueAnimator x;
+    public boolean y;
 
-    public ho9(fp9 fp9Var, Rect rect, int i, mkc mkcVar, SpannableStringBuilder spannableStringBuilder) {
-        super(fp9Var, rect, i);
-        this.g0 = new Paint(1);
-        this.c0 = mkcVar;
-        ep9 ep9Var = new ep9(fp9Var, spannableStringBuilder, c50.d(16.0f, this.c - pm.M(53.0f), 0));
-        this.d0 = ep9Var;
-        this.e0 = new ep9[]{ep9Var};
-        AnimatedArrowDrawable animatedArrowDrawable = new AnimatedArrowDrawable(ave.u0(fp9Var.D() ? ave.nl : ave.ml, fp9Var.D));
-        this.f0 = animatedArrowDrawable;
-        animatedArrowDrawable.setAnimationProgress(mkcVar.open ? 0.0f : 1.0f);
+    public ho9(Context context) {
+        super(context);
+        this.c = -1L;
+        this.d = -1L;
+        this.e = new Paint(1);
+        Paint paint = new Paint(1);
+        this.f = paint;
+        this.h = new eo9(this, (byte) 0);
+        this.s = 1.0f;
+        this.y = false;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        this.b = s5b.w(yhf.w0, "mp4");
+        go9 go9Var = new go9(this, context);
+        this.a = go9Var;
+        go9Var.setScaleX(0.0f);
+        go9Var.setScaleY(0.0f);
+        addView(go9Var);
+        go9Var.setDelegate(new fo9(this));
+        go9Var.initTexture();
+        setWillNotDraw(false);
     }
 
-    @Override // bo9
-    public final void B(int i, Rect rect) {
-        int i2 = (int) this.S;
-        Rect rect2 = this.b;
-        int i3 = i2 + rect2.top;
-        int i4 = rect2.left;
-        fp9 fp9Var = this.a;
-        rect.set(i4 - fp9Var.S, i3, (fp9Var.C + fp9Var.T) - rect2.right, j0() + i3);
-    }
-
-    @Override // bo9
-    public final int C() {
-        return 1;
-    }
-
-    @Override // bo9
-    public final CharSequence D() {
-        return rf6.M0(this.c0.open ? 2131754878 : 2131754888, null);
-    }
-
-    @Override // bo9
-    public final CharSequence E(int i) {
-        StaticLayout staticLayout = this.d0.b;
-        CharSequence i0 = staticLayout != null ? bo9.i0(staticLayout.getText()) : null;
-        return TextUtils.concat(rf6.M0(2131753940, null), ", ", rf6.M0(this.c0.open ? 2131754878 : 2131754888, null), TextUtils.isEmpty(i0) ? "" : TextUtils.concat(", ", i0));
-    }
-
-    @Override // bo9
-    public final int J() {
-        Rect rect = this.b;
-        return j0() + rect.top + rect.bottom;
-    }
-
-    @Override // bo9
-    public final int K() {
-        return L();
-    }
-
-    @Override // bo9
-    public final int L() {
-        Rect rect = this.b;
-        return pm.M(16.0f) + this.d0.r() + pm.M(53.0f) + rect.left + rect.right;
-    }
-
-    @Override // bo9
-    public final kte[] M() {
-        return this.e0;
-    }
-
-    @Override // bo9
-    public final void U() {
-        this.d0.k(this.b0);
-    }
-
-    @Override // bo9
-    public final boolean V(int i, View view) {
-        k0();
-        return true;
-    }
-
-    @Override // bo9
-    public final void W() {
-        this.d0.h(this.b0);
-    }
-
-    @Override // bo9
-    public final void X(Canvas canvas) {
-        a61 a61Var = this.h0;
-        float a = a61Var != null ? a61Var.a(0.02f) : 1.0f;
-        fp9 fp9Var = this.a;
-        float f = -fp9Var.S;
-        int i = fp9Var.C + fp9Var.T;
-        Rect rect = this.b;
-        float f2 = (i - rect.left) - rect.right;
-        if (a != 1.0f) {
-            canvas.save();
-            canvas.scale(a, a, (f + f2) / 2.0f, j0() / 2.0f);
+    public final void a(boolean z) {
+        pc1 pc1Var = this.r;
+        if (pc1Var != null) {
+            pc1Var.run();
+            this.r = null;
         }
-        int u0 = ave.u0(fp9Var.D() ? ave.nl : ave.ml, fp9Var.D);
-        AnimatedArrowDrawable animatedArrowDrawable = this.f0;
-        animatedArrowDrawable.a.setColor(u0);
-        animatedArrowDrawable.invalidateSelf();
-        canvas.save();
-        canvas.translate(pm.O(22.6f) + f, pm.O(21.66f));
-        animatedArrowDrawable.draw(canvas);
-        canvas.restore();
-        canvas.save();
-        canvas.translate(pm.M(53.0f) + f, pm.M(14.0f));
-        ep9 ep9Var = this.d0;
-        ep9Var.d(canvas, ep9Var.W);
-        canvas.restore();
-        if (a != 1.0f) {
+        pm.r(this.h);
+        this.a.destroy(true, null);
+        try {
+            this.b.delete();
+        } catch (Exception unused) {
+        }
+        if (z) {
+            if (getParent() instanceof ViewGroup) {
+                ((ViewGroup) getParent()).removeView(this);
+                return;
+            }
+            return;
+        }
+        ValueAnimator valueAnimator = this.H;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.I, 1.0f);
+        this.H = ofFloat;
+        ofFloat.addUpdateListener(new ds8(this, (byte) 20));
+        this.H.addListener(new yp8((Object) this, (byte) 13));
+        this.H.setInterpolator(q33.h);
+        this.H.setDuration(280L);
+        this.H.start();
+    }
+
+    public final long b() {
+        if (this.c < 0) {
+            return 0L;
+        }
+        long j = this.d;
+        if (j < 0) {
+            j = System.currentTimeMillis();
+        }
+        return Math.min(59500L, j - this.c);
+    }
+
+    public abstract void c();
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        RectF rectF = pm.P;
+        go9 go9Var = this.a;
+        rectF.set(((1.0f - go9Var.getScaleX()) * (go9Var.getWidth() / 2.0f)) + go9Var.getX(), ((1.0f - go9Var.getScaleY()) * (go9Var.getHeight() / 2.0f)) + go9Var.getY(), (go9Var.getX() + go9Var.getWidth()) - ((1.0f - go9Var.getScaleX()) * (go9Var.getWidth() / 2.0f)), (go9Var.getY() + go9Var.getHeight()) - ((1.0f - go9Var.getScaleY()) * (go9Var.getHeight() / 2.0f)));
+        float M = pm.M(2.0f);
+        float M2 = pm.M(0.66f);
+        int q1 = eve.q1(this.s, TLObject.FLAG_29);
+        Paint paint = this.e;
+        paint.setShadowLayer(M, 0.0f, M2, q1);
+        paint.setAlpha((int) (this.s * 255.0f));
+        canvas.drawCircle(rectF.centerX(), rectF.centerY(), Math.min(rectF.width() / 2.0f, rectF.height() / 2.0f) - 1.0f, paint);
+        super.dispatchDraw(canvas);
+        np9 np9Var = this.w;
+        if (np9Var != null && np9Var.getWidth() > 0 && this.w.getHeight() > 0) {
+            canvas.save();
+            canvas.translate(rectF.left, rectF.top);
+            canvas.scale(rectF.width() / this.w.getWidth(), rectF.height() / this.w.getHeight());
+            float alpha = this.w.getAlpha();
+            this.w.setDraw(true);
+            this.w.setAlpha(1.0f - this.s);
+            this.w.draw(canvas);
+            this.w.setAlpha(alpha);
+            this.w.setDraw(false);
             canvas.restore();
         }
-        if (this.c0.open || fp9Var.s) {
-            return;
-        }
-        int u02 = ave.u0(fp9Var.D() ? ave.pl : ave.ol, fp9Var.D);
-        Paint paint = this.g0;
-        paint.setColor(u02);
-        canvas.drawRect(f, j0() - 1.0f, f2, j0(), paint);
-    }
-
-    @Override // bo9
-    public final boolean Z(MotionEvent motionEvent) {
-        View view;
-        int actionMasked = motionEvent.getActionMasked();
-        fp9 fp9Var = this.a;
-        if (actionMasked == 0) {
-            this.i0 = true;
-            a61 a61Var = this.h0;
-            if (a61Var == null && (view = fp9Var.Q) != null) {
-                a61Var = new a61(view);
-                this.h0 = a61Var;
+        if (this.c > 0) {
+            float i = Utilities.i(b() / 59500.0f, 1.0f, 0.0f);
+            float M3 = pm.M(3.33f);
+            Paint paint2 = this.f;
+            paint2.setStrokeWidth(M3);
+            paint2.setColor(eve.q1(this.s, -1090519041));
+            paint2.setShadowLayer(pm.M(1.0f), 0.0f, pm.M(0.33f), eve.q1(this.s, TLObject.FLAG_29));
+            rectF.inset(-pm.M(7.665f), -pm.M(7.665f));
+            canvas.drawArc(rectF, -90.0f, i * 360.0f, false, paint2);
+            if (this.d <= 0) {
+                invalidate();
             }
-            if (a61Var != null) {
-                a61Var.c(true);
-            }
-            return true;
         }
-        if (actionMasked != 1) {
-            if (actionMasked == 3) {
-                this.i0 = false;
-                a61 a61Var2 = this.h0;
-                if (a61Var2 != null) {
-                    a61Var2.c(false);
-                }
-            }
-            return this.i0;
-        }
-        if (!this.i0) {
-            return false;
-        }
-        this.i0 = false;
-        a61 a61Var3 = this.h0;
-        if (a61Var3 != null) {
-            a61Var3.c(false);
-        }
-        View view2 = fp9Var.Q;
-        if (view2 != null) {
-            view2.playSoundEffect(0);
-        }
-        k0();
-        return true;
     }
 
-    @Override // bo9
-    public final void a0(int i, int i2, int i3) {
-        this.Y = i;
-        this.Z = i2;
-        this.a0 = i3;
-        int M = pm.M(53.0f) + (i - this.a.S);
-        ep9 ep9Var = this.d0;
-        ep9Var.c = M - ep9Var.f;
-        ep9Var.d = pm.M(14.0f) + i2;
-        ep9Var.e = i3;
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        go9 go9Var = this.a;
+        int measuredWidth = ((i3 - i) - go9Var.getMeasuredWidth()) - pm.M(16.0f);
+        int M = pm.M(72.0f);
+        go9Var.layout(measuredWidth, M, go9Var.getMeasuredWidth() + measuredWidth, go9Var.getMeasuredHeight() + M);
     }
 
-    public final int j0() {
-        return zo6.f(12.66f, this.d0.b.getHeight() + pm.M(14.0f), pm.M(27.82f));
-    }
-
-    public final void k0() {
-        fp9 fp9Var = this.a;
-        fp9Var.W();
-        mkc mkcVar = this.c0;
-        boolean z = mkcVar.open;
-        mkcVar.open = !z;
-        this.f0.a(!z ? 0.0f : 1.0f);
-        fp9Var.s = true;
-        fp9Var.P();
-        View view = fp9Var.Q;
-        if (view != null) {
-            view.invalidate();
-        }
-        hc2 hc2Var = fp9Var.E;
-        ac2 ac2Var = fp9Var.F;
-        if (hc2Var == null || ac2Var == null) {
-            return;
-        }
-        ac2Var.r1(hc2Var, true, true);
-    }
-
-    @Override // bo9
-    public final void l(SpannableStringBuilder spannableStringBuilder) {
-        bo9.n(spannableStringBuilder, this.d0, this.e0);
-    }
-
-    @Override // bo9
-    public final boolean v(CharacterStyle characterStyle, int i, un9 un9Var) {
-        if (!this.d0.o(characterStyle, un9Var)) {
-            return false;
-        }
-        Rect rect = this.b;
-        un9Var.e = (pm.M(53.0f) + (rect.left - this.a.S)) - r0.f;
-        un9Var.f = pm.M(14.0f) + i + rect.top;
-        return true;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        int min = (int) (Math.min(size, size2) * 0.43f);
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30));
+        setMeasuredDimension(size, size2);
     }
 }

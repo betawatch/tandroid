@@ -6,9 +6,9 @@ import android.graphics.drawable.Drawable;
 import android.util.SparseIntArray;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class xe implements wue {
+public final class xe implements ave {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -17,7 +17,7 @@ public final class xe implements wue {
         this.b = obj;
     }
 
-    @Override // wue
+    @Override // ave
     public final boolean a() {
         byte b = this.a;
         Object obj = this.b;
@@ -26,56 +26,56 @@ public final class xe implements wue {
             case 1:
             case 2:
             default:
-                return ave.I.o();
+                return eve.I.o();
             case 3:
-                return ((w98) obj).W;
+                return ((d78) obj).W;
             case 4:
-                return ((hxe) obj).f.a.a();
+                return ((lxe) obj).f.a.a();
         }
     }
 
-    @Override // wue
+    @Override // ave
     public final ColorFilter b() {
         byte b = this.a;
-        return ave.p3;
+        return eve.p3;
     }
 
-    @Override // wue
+    @Override // ave
     public final Paint c(String str) {
         switch (this.a) {
             case 0:
             case 1:
             case 2:
             default:
-                return ave.W0(str);
+                return eve.W0(str);
             case 3:
-                return ave.W0(str);
+                return eve.W0(str);
             case 4:
-                return ((hxe) this.b).f.a.c(str);
+                return ((lxe) this.b).f.a.c(str);
         }
     }
 
-    @Override // wue
-    public final oca d() {
+    @Override // ave
+    public final b8a d() {
         switch (this.a) {
             case 4:
-                wwe wweVar = ((hxe) this.b).f.a;
-                if (wweVar == null) {
+                axe axeVar = ((lxe) this.b).f.a;
+                if (axeVar == null) {
                     break;
                 } else {
                     break;
                 }
         }
-        return ave.X;
+        return eve.X;
     }
 
-    @Override // wue
+    @Override // ave
     public final boolean e() {
         byte b = this.a;
-        return oia.B0;
+        return yda.B0;
     }
 
-    @Override // wue
+    @Override // ave
     public final int f(int i) {
         byte b = this.a;
         Object obj = this.b;
@@ -85,17 +85,17 @@ public final class xe implements wue {
             case 1:
                 return ((e) obj).getThemedColor(i);
             case 2:
-                return ((wu1) obj).getThemedColor(i);
+                return ((ku1) obj).getThemedColor(i);
             case 3:
                 return h(i);
             case 4:
-                return ((hxe) obj).f.a.h(i);
+                return ((lxe) obj).f.a.h(i);
             default:
-                return ((kgf) obj).I(i);
+                return ((jgf) obj).I(i);
         }
     }
 
-    @Override // wue
+    @Override // ave
     public final boolean g() {
         switch (this.a) {
             case 0:
@@ -104,13 +104,13 @@ public final class xe implements wue {
             case 3:
                 return false;
             case 4:
-                return ((hxe) this.b).f.a.g();
+                return ((lxe) this.b).f.a.g();
             default:
                 return false;
         }
     }
 
-    @Override // wue
+    @Override // ave
     public final Drawable getDrawable(String str) {
         byte b = this.a;
         Object obj = this.b;
@@ -120,37 +120,37 @@ public final class xe implements wue {
             case 2:
                 return null;
             case 3:
-                w98 w98Var = (w98) obj;
+                d78 d78Var = (d78) obj;
                 if (str.equals("drawableMsgIn")) {
-                    return w98Var.x;
+                    return d78Var.x;
                 }
                 if (str.equals("drawableMsgInSelected")) {
-                    return w98Var.y;
+                    return d78Var.y;
                 }
-                wue wueVar = w98Var.s;
-                return wueVar != null ? wueVar.getDrawable(str) : ave.R0(str);
+                ave aveVar = d78Var.s;
+                return aveVar != null ? aveVar.getDrawable(str) : eve.R0(str);
             case 4:
-                kxe kxeVar = ((hxe) obj).f;
+                oxe oxeVar = ((lxe) obj).f;
                 if (str.equals("drawableMsgOut")) {
-                    return kxeVar.W;
+                    return oxeVar.W;
                 }
                 if (str.equals("drawableMsgOutSelected")) {
-                    return kxeVar.X;
+                    return oxeVar.X;
                 }
                 if (str.equals("drawableMsgOutMedia")) {
-                    return kxeVar.Y;
+                    return oxeVar.Y;
                 }
                 if (str.equals("drawableMsgOutMediaSelected")) {
-                    return kxeVar.Z;
+                    return oxeVar.Z;
                 }
-                wwe wweVar = kxeVar.a;
-                return wweVar != null ? wweVar.getDrawable(str) : ave.R0(str);
+                axe axeVar = oxeVar.a;
+                return axeVar != null ? axeVar.getDrawable(str) : eve.R0(str);
             default:
                 return null;
         }
     }
 
-    @Override // wue
+    @Override // ave
     public final int h(int i) {
         byte b = this.a;
         Object obj = this.b;
@@ -160,29 +160,29 @@ public final class xe implements wue {
             case 1:
                 return ((e) obj).getThemedColor(i);
             case 2:
-                return ((wu1) obj).getThemedColor(i);
+                return ((ku1) obj).getThemedColor(i);
             case 3:
-                w98 w98Var = (w98) obj;
-                SparseIntArray sparseIntArray = w98Var.w;
+                d78 d78Var = (d78) obj;
+                SparseIntArray sparseIntArray = d78Var.w;
                 int indexOfKey = sparseIntArray.indexOfKey(i);
                 if (indexOfKey >= 0) {
                     return sparseIntArray.valueAt(indexOfKey);
                 }
-                wue wueVar = w98Var.s;
-                return wueVar != null ? wueVar.h(i) : ave.v0(null, i, false);
+                ave aveVar = d78Var.s;
+                return aveVar != null ? aveVar.h(i) : eve.v0(null, i, false);
             case 4:
-                return ((hxe) obj).f.a.h(i);
+                return ((lxe) obj).f.a.h(i);
             default:
-                return ((kgf) obj).I(i);
+                return ((jgf) obj).I(i);
         }
     }
 
-    @Override // wue
+    @Override // ave
     public final void i(int i, int i2) {
         byte b = this.a;
     }
 
-    @Override // wue
+    @Override // ave
     public final int j(int i) {
         byte b = this.a;
         Object obj = this.b;
@@ -192,13 +192,13 @@ public final class xe implements wue {
             case 1:
                 return ((e) obj).getThemedColor(i);
             case 2:
-                return ((wu1) obj).getThemedColor(i);
+                return ((ku1) obj).getThemedColor(i);
             case 3:
                 return h(i);
             case 4:
-                return ((hxe) obj).f.a.j(i);
+                return ((lxe) obj).f.a.j(i);
             default:
-                return ((kgf) obj).I(i);
+                return ((jgf) obj).I(i);
         }
     }
 

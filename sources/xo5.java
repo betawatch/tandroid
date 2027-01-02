@@ -1,26 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public enum xo5 {
-    c(-15431455, "BLUE"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(-15497247, "BLUE_ALT"),
-    d(-13276952, "BLUE_DEEP"),
-    e(-15431455, "BLUE_LIGHT"),
-    f(-1996271, "ORANGE"),
-    h(-1940716, "ORANGE_DEEP"),
-    n(-14175180, "GREEN"),
-    r(-2148011, "RED"),
-    s(-14836538, "CYAN"),
-    w(-6335009, "PURPLE"),
-    x(-9534569, "GRAY");
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
 
-    public final int a;
-    public final int b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class xo5 {
+    public String a;
+    public final boolean b;
+    public Bitmap c;
+    public Drawable d;
+    public int e;
 
-    xo5(int i, String str) {
-        this.a = r2;
-        this.b = i;
+    public xo5(Bitmap bitmap, String str, int i) {
+        this.c = bitmap;
+        this.a = str;
+        this.e = i;
+        if (str != null) {
+            uo5.z().D(this.a);
+        }
+    }
+
+    public final void a() {
+        Bitmap bitmap;
+        if (this.a == null) {
+            if (this.b && (bitmap = this.c) != null) {
+                bitmap.recycle();
+            }
+            this.c = null;
+            this.d = null;
+            return;
+        }
+        boolean l = uo5.z().l(this.a);
+        if (!uo5.z().F(this.a, false) && l) {
+            Bitmap bitmap2 = this.c;
+            if (bitmap2 != null) {
+                bitmap2.recycle();
+            } else {
+                Drawable drawable = this.d;
+                if (drawable != null) {
+                    if (drawable instanceof n39) {
+                        ((n39) drawable).y(false);
+                    } else if (drawable instanceof tn) {
+                        ((tn) drawable).u();
+                    } else if (drawable instanceof BitmapDrawable) {
+                        ((BitmapDrawable) drawable).getBitmap().recycle();
+                    }
+                }
+            }
+        }
+        this.a = null;
+        this.c = null;
+        this.d = null;
+    }
+
+    public xo5(Bitmap bitmap) {
+        this.c = bitmap;
+        this.b = true;
     }
 }

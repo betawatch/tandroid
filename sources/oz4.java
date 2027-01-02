@@ -1,44 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class oz4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xz4 b;
+    public final /* synthetic */ h05 b;
+    public final /* synthetic */ xjf c;
 
-    public /* synthetic */ oz4(xz4 xz4Var, byte b) {
+    public /* synthetic */ oz4(h05 h05Var, xjf xjfVar, byte b) {
         this.a = b;
-        this.b = xz4Var;
+        this.b = h05Var;
+        this.c = xjfVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        xz4 xz4Var = this.b;
+        xjf xjfVar = this.c;
+        h05 h05Var = this.b;
         switch (b) {
             case 0:
-                xz4Var.n.setVisibility(8);
+                if (xjfVar != null) {
+                    xjfVar.a(Boolean.FALSE);
+                }
+                h05Var.dismiss();
                 break;
             case 1:
-                if (!xz4Var.B) {
-                    xz4Var.o.setVisibility(8);
-                    break;
+                if (xjfVar != null) {
+                    xjfVar.a(Boolean.FALSE);
                 }
-                break;
-            case 2:
-                xz4Var.b.presentFragment(new n2b());
-                break;
-            case 3:
-                xz4Var.b.presentFragment(new zoe());
-                break;
-            case 4:
-                if (!xz4Var.A) {
-                    xz4Var.i.setVisibility(8);
-                }
-                ((uh9) xz4Var.f.b).B0();
+                h05Var.dismiss();
                 break;
             default:
-                xz4Var.f();
+                if (xjfVar != null) {
+                    xjfVar.a(Boolean.FALSE);
+                }
+                h05Var.dismiss();
                 break;
         }
     }

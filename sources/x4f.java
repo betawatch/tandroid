@@ -1,48 +1,53 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class x4f extends q5a {
-    public boolean i2;
-    public final /* synthetic */ y4f j2;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class x4f implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x4f(y4f y4fVar, y4f y4fVar2, Activity activity) {
-        super(y4fVar2, activity, false, null, 3, null);
-        this.j2 = y4fVar;
-        this.i2 = true;
+    public /* synthetic */ x4f(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
-    @Override // q5a
-    public final void n(View view, Long l, TLRPC.Document document, nxc nxcVar, Integer num) {
-        int i;
-        int i2;
-        y4f y4fVar = this.j2;
-        i = ((e) y4fVar).currentAccount;
-        boolean z = false;
-        if (!TextUtils.isEmpty(zhf.h(i).i0)) {
-            cw6 mediaDataController = y4fVar.getMediaDataController();
-            i2 = ((e) y4fVar).currentAccount;
-            dpd p0 = mediaDataController.p0(zhf.h(i2).i0);
-            if ((p0 == null ? 0L : p0.set.id) == cw6.s0(document)) {
-                z = true;
-            }
-        }
-        y4fVar.n0(l, z);
-    }
-
-    @Override // q5a, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.i2) {
-            this.i2 = false;
-            this.j2.f.q(null);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, bvb bvbVar) {
+        switch (this.a) {
+            case 0:
+                pm.h3(new fqa(this.b, (Object) tLObject, (String) this.c, this.d, (byte) 17));
+                break;
+            case 1:
+                TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) this.b;
+                byte[] bArr = (byte[]) this.c;
+                byte[] bArr2 = (byte[]) this.d;
+                if (bvbVar != null) {
+                    pm.h3(new qwe((Object) twoStepVerificationActivity, (Object) bvbVar, (byte) 20));
+                    break;
+                } else {
+                    Utilities.e.b(new fqa((Object) twoStepVerificationActivity, (Object) bArr, tLObject, (Object) bArr2, (byte) 21));
+                    break;
+                }
+            case 2:
+                ((VoIPService) this.b).lambda$startConferenceGroupCall$48((xmc) this.c, (dke) this.d, tLObject, bvbVar);
+                break;
+            case 3:
+                VoIPService.lambda$startConferenceGroupCall$52((ArrayList) this.b, (ArrayList) this.c, (puf) this.d, tLObject, bvbVar);
+                break;
+            default:
+                VoIPService.lambda$startConferenceGroupCall$44((ArrayList) this.b, (ArrayList) this.c, (puf) this.d, tLObject, bvbVar);
+                break;
         }
     }
 }

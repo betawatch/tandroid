@@ -9,11 +9,11 @@ import android.view.DragEvent;
 import android.view.View;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract class er {
     public static boolean a(DragEvent dragEvent, TextView textView, Activity activity) {
-        gw2 gw2Var;
+        iv2 iv2Var;
         activity.requestDragAndDropPermissions(dragEvent);
         int offsetForPosition = textView.getOffsetForPosition(dragEvent.getX(), dragEvent.getY());
         textView.beginBatchEdit();
@@ -21,14 +21,14 @@ public abstract class er {
             Selection.setSelection((Spannable) textView.getText(), offsetForPosition);
             ClipData clipData = dragEvent.getClipData();
             if (Build.VERSION.SDK_INT >= 31) {
-                gw2Var = new fw2(clipData, 3);
+                iv2Var = new hv2(clipData, 3);
             } else {
-                hw2 hw2Var = new hw2();
-                hw2Var.b = clipData;
-                hw2Var.c = (byte) 3;
-                gw2Var = hw2Var;
+                jv2 jv2Var = new jv2();
+                jv2Var.b = clipData;
+                jv2Var.c = (byte) 3;
+                iv2Var = jv2Var;
             }
-            fqf.j(textView, gw2Var.build());
+            eqf.j(textView, iv2Var.build());
             textView.endBatchEdit();
             return true;
         } catch (Throwable th) {
@@ -38,18 +38,18 @@ public abstract class er {
     }
 
     public static boolean b(DragEvent dragEvent, View view, Activity activity) {
-        gw2 gw2Var;
+        iv2 iv2Var;
         activity.requestDragAndDropPermissions(dragEvent);
         ClipData clipData = dragEvent.getClipData();
         if (Build.VERSION.SDK_INT >= 31) {
-            gw2Var = new fw2(clipData, 3);
+            iv2Var = new hv2(clipData, 3);
         } else {
-            hw2 hw2Var = new hw2();
-            hw2Var.b = clipData;
-            hw2Var.c = (byte) 3;
-            gw2Var = hw2Var;
+            jv2 jv2Var = new jv2();
+            jv2Var.b = clipData;
+            jv2Var.c = (byte) 3;
+            iv2Var = jv2Var;
         }
-        fqf.j(view, gw2Var.build());
+        eqf.j(view, iv2Var.build());
         return true;
     }
 }

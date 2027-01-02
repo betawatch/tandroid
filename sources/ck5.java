@@ -1,39 +1,113 @@
 // default package
 
-import android.os.SystemClock;
-import java.util.List;
+import android.graphics.Point;
+import j$.util.concurrent.ConcurrentHashMap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ck5 extends pi0 {
-    public int h;
+public final class ck5 {
+    public final /* synthetic */ byte a;
+    public int b;
+    public String c;
 
-    @Override // r84
-    public final void b(long j, long j2, long j3, List list, lq6[] lq6VarArr) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (a(this.h, elapsedRealtime)) {
-            for (int i = this.b - 1; i >= 0; i--) {
-                if (!a(i, elapsedRealtime)) {
-                    this.h = i;
-                    return;
+    public ck5(String str, byte b) {
+        this.a = b;
+        switch (b) {
+            case 4:
+                this.c = str;
+                this.b = 0;
+                return;
+            default:
+                String[] split = str.split(" +", 3);
+                if (split.length < 2) {
+                    r28.d();
+                    throw null;
                 }
-            }
-            une.a();
+                String str2 = split[0];
+                this.b = Integer.parseInt(split[1]);
+                if (split.length == 3) {
+                    String str3 = split[2];
+                }
+                this.c = str;
+                return;
         }
     }
 
-    @Override // r84
-    public final int d() {
-        return this.h;
+    public static ck5 c(String str) {
+        ConcurrentHashMap concurrentHashMap = q4g.a;
+        Point point = pm.q;
+        int min = Math.min(1440, Math.min(point.x, point.y));
+        if ("fqv01SQemVIBAAAApND8LDRUhRU".equals(str)) {
+            return new ck5("r-default_pattern", min);
+        }
+        StringBuilder sb = new StringBuilder("s-");
+        StringBuilder sb2 = new StringBuilder(str.length());
+        int length = str.length();
+        for (int i = 0; i < length; i++) {
+            char charAt = str.charAt(i);
+            if ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && ((charAt < '0' || charAt > '9') && charAt != '-' && charAt != '_'))) {
+                charAt = '.';
+            }
+            sb2.append(charAt);
+        }
+        sb.append(sb2.toString());
+        return new ck5(sb.toString(), min);
     }
 
-    @Override // r84
-    public final int o() {
-        return 0;
+    public final String a() {
+        StringBuilder sb = new StringBuilder(this.c);
+        sb.append("_w");
+        return dja.k(sb, this.b, "_v1.pgm.gz");
     }
 
-    @Override // r84
-    public final Object r() {
-        return null;
+    public final int b() {
+        String str = this.c;
+        int i = this.b;
+        this.b = i + 1;
+        char charAt = str.charAt(i);
+        if (charAt < 55296) {
+            return charAt;
+        }
+        int i2 = charAt & 8191;
+        int i3 = 13;
+        while (true) {
+            int i4 = this.b;
+            this.b = i4 + 1;
+            char charAt2 = str.charAt(i4);
+            if (charAt2 < 55296) {
+                return i2 | (charAt2 << i3);
+            }
+            i2 |= (charAt2 & 8191) << i3;
+            i3 += 13;
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return this.b + ": " + this.c;
+            case 2:
+                return this.c;
+            default:
+                return super.toString();
+        }
+    }
+
+    public ck5(int i, String str, Object[] objArr) {
+        this.a = (byte) 1;
+        this.c = String.format(str, objArr);
+        this.b = i;
+    }
+
+    public ck5(int i, String str) {
+        this.a = (byte) 0;
+        this.b = i;
+        this.c = str;
+    }
+
+    public ck5(String str, int i) {
+        this.a = (byte) 3;
+        this.c = str;
+        this.b = i;
     }
 }

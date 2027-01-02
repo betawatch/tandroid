@@ -1,128 +1,107 @@
 // default package
 
-import android.graphics.RectF;
-import android.os.Bundle;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.os.Build;
 import android.view.View;
-import java.util.HashSet;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ju8 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
+public final class ju8 {
+    public static final float[] n = new ColorMatrix().getArray();
+    public static final float[] o;
+    public static final fh5 p;
+    public final c15 a;
+    public final b15 b;
+    public final bn0 c;
+    public final bn0 d;
+    public final bn0 e;
+    public final l25 f;
+    public final bn0 g;
+    public final l99 h = new l99(0, false);
+    public final l99 i = new l99(0, false);
+    public int j;
+    public boolean k;
+    public float l;
+    public float m;
 
-    public /* synthetic */ ju8(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+    static {
+        ColorMatrix colorMatrix = new ColorMatrix();
+        pm.i(colorMatrix, 0.65f);
+        pm.p2(colorMatrix, 0.5f);
+        o = colorMatrix.getArray();
+        p = new fh5((byte) 25);
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = ProfileActivity.o7;
-                if (profileActivity.s.getTag() == null) {
-                    profileActivity.u3();
-                    break;
+    public ju8(n15 n15Var, wh0 wh0Var) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            wh0Var.m = true;
+            c15 c15Var = wh0Var.h;
+            this.a = c15Var;
+            this.b = c15Var != null ? c15Var.d(4) : null;
+        } else {
+            this.a = null;
+            this.b = null;
+        }
+        f25 iu8Var = new iu8(this, null);
+        f25 iu8Var2 = new iu8(this, new hu8(wh0Var.c));
+        this.c = a(n15Var, iu8Var);
+        bn0 a = a(n15Var, iu8Var2);
+        this.d = a;
+        a.k = true;
+        l25 l25Var = new l25(iu8Var2, new hu8(wh0Var.g));
+        this.f = l25Var;
+        bn0 a2 = a(n15Var, l25Var);
+        this.e = a2;
+        a2.k = true;
+        this.g = a(n15Var, new hu8(wh0Var.c));
+    }
+
+    public final bn0 a(n15 n15Var, f25 f25Var) {
+        bn0 bn0Var = new bn0(f25Var, f25Var, f25Var);
+        bn0Var.j = n15Var;
+        bn0Var.g = this.h;
+        bn0Var.f = this.i;
+        return bn0Var;
+    }
+
+    public final void b() {
+        Iterator it = this.i.iterator();
+        while (it.hasNext()) {
+            ((zm0) it.next()).updateColors();
+        }
+        Iterator it2 = this.h.iterator();
+        while (it2.hasNext()) {
+            ((View) it2.next()).invalidate();
+        }
+    }
+
+    public final void c(float f) {
+        c15 c15Var;
+        ColorMatrixColorFilter colorMatrixColorFilter;
+        if (this.l != f) {
+            this.l = f;
+            if (Build.VERSION.SDK_INT >= 31 && (c15Var = this.a) != null) {
+                if (f > 0.0f) {
+                    float[] fArr = n;
+                    int length = fArr.length;
+                    float[] fArr2 = new float[length];
+                    for (int i = 0; i < length; i++) {
+                        fArr2[i] = pm.V1(fArr[i], o[i], f);
+                    }
+                    colorMatrixColorFilter = new ColorMatrixColorFilter(fArr2);
+                } else {
+                    colorMatrixColorFilter = null;
                 }
-                break;
-            case 1:
-                RectF rectF2 = ProfileActivity.o7;
-                profileActivity.finishPreviewFragment();
-                break;
-            case 2:
-                RectF rectF3 = ProfileActivity.o7;
-                profileActivity.c4();
-                break;
-            case 3:
-                RectF rectF4 = ProfileActivity.o7;
-                t8d t8dVar = profileActivity.z2;
-                if (t8dVar != null && t8dVar.wallet_card != null && profileActivity.getParentActivity() != null) {
-                    profileActivity.showDialog(new u09(profileActivity, profileActivity.g0, profileActivity.getMessagesController().b2(Long.valueOf(profileActivity.h1)), profileActivity.z2.wallet_card));
-                    break;
-                }
-                break;
-            case 4:
-                RectF rectF5 = ProfileActivity.o7;
-                profileActivity.P2();
-                break;
-            case 5:
-                RectF rectF6 = ProfileActivity.o7;
-                Bundle bundle = new Bundle();
-                bundle.putLong("chat_id", profileActivity.i1);
-                bundle.putLong("user_id", profileActivity.h1);
-                profileActivity.presentFragment(new t49(bundle));
-                break;
-            case 6:
-                RectF rectF7 = ProfileActivity.o7;
-                profileActivity.f3();
-                break;
-            case 7:
-                RectF rectF8 = ProfileActivity.o7;
-                profileActivity.b4();
-                break;
-            case 8:
-                RectF rectF9 = ProfileActivity.o7;
-                profileActivity.b4();
-                break;
-            case 9:
-                RectF rectF10 = ProfileActivity.o7;
-                if (profileActivity.getParentLayout() != null && profileActivity.getParentLayout().getFragmentStack() != null) {
-                    int i = 0;
-                    while (i < profileActivity.getParentLayout().getFragmentStack().size()) {
-                        e eVar = (e) profileActivity.getParentLayout().getFragmentStack().get(i);
-                        if (eVar instanceof jl3) {
-                            jl3 jl3Var = (jl3) eVar;
-                            ek3 ek3Var = jl3Var.K3;
-                            if (ek3Var != null) {
-                                e fragment = ek3Var.getFragment();
-                                if ((fragment instanceof l6f) && (-((l6f) fragment).a) == profileActivity.a()) {
-                                    jl3Var.K3.a();
-                                }
-                            }
-                        } else if (eVar instanceof wu1) {
-                            if (((wu1) eVar).a() == profileActivity.a()) {
-                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
-                                i--;
-                            }
-                        } else if (eVar instanceof l6f) {
-                            if ((-((l6f) eVar).a) == profileActivity.a()) {
-                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
-                                i--;
-                            }
-                        } else if ((eVar instanceof ProfileActivity) && eVar != profileActivity) {
-                            ProfileActivity profileActivity2 = (ProfileActivity) eVar;
-                            if (profileActivity2.a() == profileActivity.a() && profileActivity2.t1) {
-                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
-                                i--;
-                            }
-                        }
-                        i++;
+                if (c15Var.k != colorMatrixColorFilter) {
+                    c15Var.k = colorMatrixColorFilter;
+                    for (int i2 = 0; i2 < c15Var.b; i2++) {
+                        ((a15) c15Var.a.get(i2)).c(colorMatrixColorFilter);
                     }
                 }
-                profileActivity.M1 = (byte) 0;
-                Bundle bundle2 = new Bundle();
-                bundle2.putLong("chat_id", profileActivity.i1);
-                HashSet hashSet = l6f.v1;
-                profileActivity.presentFragment(l6f.N0(profileActivity.getMessagesController(), profileActivity.getMessagesStorage(), bundle2));
-                break;
-            case 10:
-                RectF rectF11 = ProfileActivity.o7;
-                profileActivity.W2();
-                break;
-            case 11:
-                RectF rectF12 = ProfileActivity.o7;
-                profileActivity.a4();
-                break;
-            default:
-                RectF rectF13 = ProfileActivity.o7;
-                profileActivity.t3(view);
-                break;
+            }
+            b();
         }
     }
 }

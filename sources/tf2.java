@@ -1,49 +1,71 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class tf2 implements zd2 {
-    public final /* synthetic */ TLObject a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ ig2 d;
+public final /* synthetic */ class tf2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ag2 b;
 
-    public tf2(ig2 ig2Var, TLObject tLObject, long j, boolean z) {
-        this.d = ig2Var;
-        this.a = tLObject;
-        this.b = j;
-        this.c = z;
+    public /* synthetic */ tf2(ag2 ag2Var, byte b) {
+        this.a = b;
+        this.b = ag2Var;
     }
 
-    @Override // zd2
-    public final void a(s8d s8dVar) {
-        this.d.D0(s8dVar);
-    }
-
-    @Override // zd2
-    public final void b(int i, jqb jqbVar, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
-            channelParticipant.admin_rights = jqbVar;
-            channelParticipant.banned_rights = tL_chatBannedRights;
-            channelParticipant.rank = str;
-        }
-        ig2 ig2Var = this.d;
-        bg2 bg2Var = ig2Var.p1;
-        if (bg2Var != null) {
-            long j = this.b;
-            if (i == 1) {
-                bg2Var.b(j);
-            } else {
-                bg2Var.c(j, tLObject);
-            }
-        }
-        if (this.c) {
-            ig2Var.removeSelfFromStack();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ag2 ag2Var = this.b;
+        switch (b) {
+            case 0:
+                ag2Var.N.manage_stories = !r1.manage_stories;
+                ag2Var.c.j3.O(true);
+                ag2Var.g0(true);
+                break;
+            case 1:
+                bib bibVar = ag2Var.N;
+                bibVar.transfer_stars = true;
+                bibVar.transfer_and_upgrade_gifts = true;
+                bibVar.change_gift_settings = true;
+                bibVar.sell_gifts = true;
+                bibVar.view_gifts = true;
+                ag2Var.c.j3.O(true);
+                ag2Var.g0(true);
+                break;
+            case 2:
+                bib bibVar2 = ag2Var.N;
+                bibVar2.edit_username = true;
+                bibVar2.edit_profile_photo = true;
+                bibVar2.edit_bio = true;
+                bibVar2.edit_name = true;
+                ag2Var.c.j3.O(true);
+                ag2Var.g0(true);
+                break;
+            case 3:
+                ag2Var.c.j3.O(true);
+                ag2Var.g0(true);
+                break;
+            default:
+                String obj = ag2Var.f.getText().toString();
+                String str = ag2Var.H;
+                if (str == null || !TextUtils.equals(str, obj)) {
+                    ag2Var.y = false;
+                    if (!TextUtils.isEmpty(obj)) {
+                        jv9 jv9Var = ag2Var.d;
+                        ag2Var.H = obj;
+                        int i = ag2Var.I;
+                        ag2Var.I = i + 1;
+                        jv9Var.h(obj, true, false, true, false, false, 0L, false, 0, i, 0L, null);
+                        break;
+                    } else {
+                        ag2Var.H = null;
+                        ag2Var.d.b();
+                        ag2Var.c.j3.O(true);
+                        break;
+                    }
+                }
+                break;
         }
     }
 }

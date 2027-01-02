@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class op {
-    public final iv5 a;
+    public final jt5 a;
     public final mp b;
     public final String c;
 
-    public op(String str, iv5 iv5Var, mp mpVar) {
+    public op(String str, jt5 jt5Var, mp mpVar) {
         this.c = str;
-        this.a = iv5Var;
+        this.a = jt5Var;
         this.b = mpVar;
     }
 }

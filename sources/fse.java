@@ -1,25 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class fse {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final int b;
-    public final int c;
+import android.content.Context;
 
-    static {
-        String str = pjf.a;
-        d = "0";
-        e = "1";
-        f = "2";
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class fse extends x76 {
+    public final /* synthetic */ byte P;
+    public final /* synthetic */ gse Q;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ fse(gse gseVar, Context context, ave aveVar, byte b) {
+        super(context, aveVar);
+        this.P = b;
+        this.Q = gseVar;
     }
 
-    public fse(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    @Override // x76
+    public final int c() {
+        byte b = this.P;
+        gse gseVar = this.Q;
+        switch (b) {
+        }
+        return gseVar.a(super.c());
+    }
+
+    @Override // x76
+    public final int d(int i) {
+        byte b = this.P;
+        gse gseVar = this.Q;
+        switch (b) {
+        }
+        return gseVar.a(i);
     }
 }

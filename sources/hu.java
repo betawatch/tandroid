@@ -5,9 +5,9 @@ import android.text.TextUtils;
 import org.telegram.ui.k;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hu implements yjf {
+public final /* synthetic */ class hu implements xjf {
     public final /* synthetic */ byte a;
     public final /* synthetic */ l b;
 
@@ -16,7 +16,7 @@ public final /* synthetic */ class hu implements yjf {
         this.b = lVar;
     }
 
-    @Override // yjf
+    @Override // xjf
     public final void a(Object obj) {
         byte b = this.a;
         l lVar = this.b;
@@ -41,14 +41,14 @@ public final /* synthetic */ class hu implements yjf {
                 String str2 = (String) obj;
                 if (lVar.P != null && str2 != null) {
                     lVar.l0.k(false);
-                    if (!j4h.g(Uri.parse(str2), false, null)) {
-                        if (!j4h.n(lVar.P, str2, false)) {
+                    if (!i4h.g(Uri.parse(str2), false, null)) {
+                        if (!i4h.n(lVar.P, str2, false)) {
                             k kVar = lVar.y0[0];
                             if (kVar != null && kVar.getWebView() != null) {
                                 lVar.y0[0].getWebView().loadUrl(str2);
                                 break;
                             } else {
-                                j4h.p(str2);
+                                i4h.p(str2);
                                 break;
                             }
                         }
@@ -57,21 +57,21 @@ public final /* synthetic */ class hu implements yjf {
                         if (wxVar != null) {
                             wxVar.a(true);
                         }
-                        j4h.m(lVar.P, str2, false, false, null);
+                        i4h.m(lVar.P, str2, false, false, null);
                         break;
                     }
                 }
                 break;
             default:
-                u11 u11Var = (u11) obj;
-                if (lVar.P != null && u11Var != null) {
+                p11 p11Var = (p11) obj;
+                if (lVar.P != null && p11Var != null) {
                     lVar.l0.k(false);
                     k kVar2 = lVar.y0[0];
                     if (kVar2 != null && kVar2.getWebView() != null) {
-                        lVar.y0[0].getWebView().d(u11Var.c, u11Var.d);
+                        lVar.y0[0].getWebView().d(p11Var.c, p11Var.d);
                         break;
                     } else {
-                        j4h.p(u11Var.c);
+                        i4h.p(p11Var.c);
                         break;
                     }
                 }

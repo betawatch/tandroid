@@ -2,33 +2,28 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final class g1e extends TLMethod {
-    public w7c bot;
-    public String lang_code;
-    public v2c media;
-    public v2c new_media;
+    public g6c bot;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return wmb.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new isd((byte) 25));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "bots.editPreviewMedia";
+        return "bots.canSendMessage";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2061148049);
+        outputSerializedData.writeInt32(324662502);
         this.bot.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.lang_code);
-        this.media.serializeToStream(outputSerializedData);
-        this.new_media.serializeToStream(outputSerializedData);
     }
 }

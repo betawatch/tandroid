@@ -1,20 +1,27 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class vyb extends TLObject {
-    public int date;
-    public boolean from_admin;
-    public bnc from_id;
-    public int id;
-    public TLRPC.TL_textWithEntities message;
-    public long paid_message_stars;
+public final class vyb extends TLObject {
+    public int filter_id;
 
-    public static vyb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (vyb) TLObject.TLdeserialize("GroupCallMessage", i != -1870862194 ? i != 445316222 ? null : new wyb() : new TLRPC.TL_groupCallMessage_layer216(), inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "inputChatlistDialogFilter";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.filter_id = inputSerializedData.readInt32(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-203367885);
+        outputSerializedData.writeInt32(this.filter_id);
     }
 }

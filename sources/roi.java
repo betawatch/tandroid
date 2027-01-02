@@ -1,15 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class roi {
-    public final uii a;
-    public final Long b;
-    public final tpi c;
+    public static final roi c = new roi();
+    public volatile Thread a;
+    public volatile roi b;
 
-    public /* synthetic */ roi(qqf qqfVar) {
-        this.a = (uii) qqfVar.b;
-        this.b = (Long) qqfVar.c;
-        this.c = (tpi) qqfVar.d;
+    public roi() {
+        toi.f.d(this, Thread.currentThread());
     }
 }

@@ -4,7 +4,7 @@ import java.net.ConnectException;
 import java.net.Socket;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class zzky implements zzlb {
     private static final boolean zzb(int i) {
@@ -31,7 +31,7 @@ public final class zzky implements zzlb {
             }
             Integer num = (Integer) obj;
             if (num == null) {
-                scg.d(4, 5, null);
+                tag.e(4, 5, null);
                 return null;
             }
             arrayList.add(Integer.valueOf(num.intValue()));

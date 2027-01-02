@@ -1,47 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.nio.ByteBuffer;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class o1i extends ofh {
-    private static final o1i zzb;
-    private int zzd;
-    private mgh zze = ynh.e;
-    private String zzf = "";
-    private boolean zzg;
-
-    static {
-        o1i o1iVar = new o1i();
-        zzb = o1iVar;
-        ofh.k(o1i.class, o1iVar);
+public abstract class o1i {
+    public static void a(ByteBuffer byteBuffer, double d) {
+        int i = (int) (d * 1.073741824E9d);
+        byteBuffer.put((byte) (((-16777216) & i) >> 24));
+        byteBuffer.put((byte) ((16711680 & i) >> 16));
+        byteBuffer.put((byte) ((65280 & i) >> 8));
+        byteBuffer.put((byte) (i & jq7.d4));
     }
 
-    public static /* synthetic */ void n(o1i o1iVar, boolean z) {
-        o1iVar.zzd |= 2;
-        o1iVar.zzg = z;
+    public static void b(ByteBuffer byteBuffer, double d) {
+        int i = (int) (d * 65536.0d);
+        byteBuffer.put((byte) (((-16777216) & i) >> 24));
+        byteBuffer.put((byte) ((16711680 & i) >> 16));
+        byteBuffer.put((byte) ((65280 & i) >> 8));
+        byteBuffer.put((byte) (i & jq7.d4));
     }
 
-    public static o1i o() {
-        return zzb;
+    public static void c(ByteBuffer byteBuffer, double d) {
+        short s = (short) (d * 256.0d);
+        byteBuffer.put((byte) ((65280 & s) >> 8));
+        byteBuffer.put((byte) (s & 255));
     }
 
-    @Override // ofh
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new eoh(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001b\u0002ဈ\u0000\u0003ဇ\u0001", new Object[]{"zzd", "zze", e1i.class, "zzf", "zzg"});
-        }
-        if (i2 == 3) {
-            return new o1i();
-        }
-        if (i2 == 4) {
-            return new o0i(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+    public static void d(int i, ByteBuffer byteBuffer) {
+        f((65535 & i) >> 8, byteBuffer);
+        byteBuffer.put((byte) (i & jq7.d4));
+    }
+
+    public static void e(int i, ByteBuffer byteBuffer) {
+        d((16777215 & i) >> 8, byteBuffer);
+        byteBuffer.put((byte) (i & jq7.d4));
+    }
+
+    public static void f(int i, ByteBuffer byteBuffer) {
+        byteBuffer.put((byte) (i & jq7.d4));
     }
 }

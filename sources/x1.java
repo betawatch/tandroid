@@ -1,37 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract class x1 {
-    public boolean b(cm0 cm0Var) {
-        return this instanceof gm0;
+    public boolean b(zl0 zl0Var) {
+        return this instanceof dm0;
     }
 
     public boolean c() {
-        return this instanceof hpe;
+        return this instanceof mpe;
     }
 
-    public abstract cm0 e();
+    public abstract zl0 e();
 
     public boolean f() {
-        return this instanceof gm0;
+        return this instanceof dm0;
     }
 
-    public yk2 h(mr3 mr3Var) {
+    public ck2 h(cq3 cq3Var) {
         char charAt;
-        int i = mr3Var.e;
-        String str = mr3Var.a;
-        if (mr3Var.g >= 4 || i >= str.length() || str.charAt(i) != '>') {
+        int i = cq3Var.e;
+        String str = cq3Var.a;
+        if (cq3Var.g >= 4 || i >= str.length() || str.charAt(i) != '>') {
             return null;
         }
-        int i2 = mr3Var.c + mr3Var.g;
+        int i2 = cq3Var.c + cq3Var.g;
         int i3 = i2 + 1;
-        String str2 = mr3Var.a;
+        String str2 = cq3Var.a;
         int i4 = i + 1;
         if (i4 < str2.length() && ((charAt = str2.charAt(i4)) == '\t' || charAt == ' ')) {
             i3 = i2 + 2;
         }
-        return new yk2(-1, i3, false);
+        return new ck2(-1, i3, false);
     }
 
     public void d() {
@@ -40,6 +40,6 @@ public abstract class x1 {
     public void a(CharSequence charSequence) {
     }
 
-    public void g(bt5 bt5Var) {
+    public void g(dr5 dr5Var) {
     }
 }

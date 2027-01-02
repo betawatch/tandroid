@@ -1,15 +1,19 @@
 // default package
 
-import java.io.IOException;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class i1h {
-    public static void a(Appendable appendable, char c) {
-        try {
-            appendable.append(c);
-        } catch (IOException e) {
-            une.c(e);
+public final class i1h implements vt7 {
+    public static final i1h a = new i1h();
+
+    static {
+        zlg.o(zlg.h(vlg.class, zlg.l(zlg.h(vlg.class, zlg.l(zlg.h(vlg.class, new nkg(1)), 2)), 3)));
+    }
+
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

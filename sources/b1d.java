@@ -1,56 +1,21 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class b1d extends TLObject {
-    public boolean accepted;
-    public int flags;
-    public xxc price;
-    public boolean rejected;
-    public int schedule_date;
-
-    public static b1d a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (b1d) TLObject.TLdeserialize("suggestedPost", 244201445 != i ? null : new b1d(), inputSerializedData, i, z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "suggestedPost";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
+public final class b1d extends y0d {
+    @Override // y0d, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
+        int readInt32 = inputSerializedData.readInt32(z) & (-25);
         this.flags = readInt32;
-        this.accepted = TLObject.hasFlag(readInt32, 2);
-        this.rejected = TLObject.hasFlag(this.flags, 4);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.price = xxc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.schedule_date = inputSerializedData.readInt32(z);
-        }
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(244201445);
-        int flag = TLObject.setFlag(this.flags, 2, this.accepted);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 4, this.rejected);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 8, this.price != null);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.price.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.schedule_date);
+        this.blocked = TLObject.hasFlag(readInt32, 1);
+        this.blocked_my_stories_from = TLObject.hasFlag(this.flags, 2);
+        this.user_id = inputSerializedData.readInt64(z);
+        this.date = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.reaction = zpc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
     }
 }

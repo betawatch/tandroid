@@ -1,76 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class k4h {
-    public static final k4h b = new k4h(0);
-    public static final k4h c = new k4h(1);
-    public static final k4h d = new k4h(2);
-    public static final k4h e = new k4h(3);
-    public static final k4h f = new k4h(4);
-    public static final k4h g = new k4h(5);
-    public static final k4h h = new k4h(6);
-    public static final k4h i = new k4h(7);
-    public final /* synthetic */ byte a;
+import java.util.ListIterator;
 
-    public /* synthetic */ k4h(byte b2) {
-        this.a = b2;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class k4h extends ugf implements ListIterator {
+    public final int b;
+    public int c;
+    public final s4h d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k4h(s4h s4hVar, int i) {
+        super((byte) 11);
+        int size = s4hVar.size();
+        if (i < 0 || i > size) {
+            cp3.d(uki.c(i, size, "index"));
+            throw null;
+        }
+        this.b = size;
+        this.c = i;
+        this.d = s4hVar;
     }
 
-    public final boolean a(int i2) {
-        switch (this.a) {
-            case 0:
-                switch (i2) {
-                }
-            case 1:
-                switch (i2) {
-                    case 0:
-                    case 1:
-                    case 2:
-                    case 3:
-                    case 4:
-                    case 5:
-                    case 6:
-                    case 7:
-                    case 8:
-                    case 9:
-                    case 10:
-                    case 11:
-                    case 12:
-                    case 13:
-                    case 14:
-                    case 15:
-                        break;
-                    default:
-                        switch (i2) {
-                        }
-                }
-                break;
-            case 2:
-                if (emg.b(i2) != 0) {
-                    break;
-                }
-                break;
-            case 3:
-                if ((i2 != 0 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? null : mxh.e : mxh.d : mxh.c : mxh.b) != null) {
-                    break;
-                }
-                break;
-            case 4:
-                if (i2 == 0 || i2 == 1 || i2 == 2 || i2 == 3) {
-                    break;
-                }
-            case 5:
-                switch (i2) {
-                }
-            case 6:
-                switch (i2) {
-                }
-            default:
-                if (i2 == 0 || i2 == 1) {
-                    break;
-                }
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            g65.o();
+            return null;
         }
-        return true;
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            g65.o();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

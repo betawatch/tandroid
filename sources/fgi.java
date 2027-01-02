@@ -1,43 +1,49 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class fgi {
-    public final String a;
-    public final String b;
-    public final boolean c;
+public final class fgi extends tri {
+    private static final fgi zzb;
+    private int zzd;
+    private int zze;
+    private boolean zzf;
+    private int zzg;
+    private boolean zzh;
+    private bsi zzi;
+    private bsi zzj;
+    private String zzk;
 
-    public fgi(String str, String str2, boolean z) {
-        z6i.f(str);
-        this.a = str;
-        z6i.f(str2);
-        this.b = str2;
-        this.c = z;
+    static {
+        fgi fgiVar = new fgi();
+        zzb = fgiVar;
+        tri.e(fgi.class, fgiVar);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof fgi)) {
-            return false;
-        }
-        fgi fgiVar = (fgi) obj;
-        return t5i.a(this.a, fgiVar.a) && t5i.a(this.b, fgiVar.b) && t5i.a(null, null) && this.c == fgiVar.c;
+    public fgi() {
+        pti ptiVar = pti.d;
+        this.zzi = ptiVar;
+        this.zzj = ptiVar;
+        this.zzk = "";
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, 4225, Boolean.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        String str = this.a;
-        if (str != null) {
-            return str;
+    @Override // tri
+    public final Object h(int i, tri triVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        z6i.h(null);
-        throw null;
+        if (i2 == 2) {
+            return new qti(zzb, "\u0001\u0007\u0000\u0001\u0001\t\u0007\u0000\u0002\u0000\u0001᠌\u0000\u0002ဇ\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0007\u001b\b\u001b\tဈ\u0004", new Object[]{"zzd", "zze", kci.n, "zzf", "zzg", qh7.r, "zzh", "zzi", xli.class, "zzj", xli.class, "zzk"});
+        }
+        if (i2 == 3) {
+            return new fgi();
+        }
+        if (i2 == 4) {
+            return new ylh(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

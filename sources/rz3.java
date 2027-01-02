@@ -1,53 +1,70 @@
 // default package
 
 import android.os.Bundle;
-import android.text.Editable;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-import android.view.inputmethod.InputConnectionWrapper;
-import android.widget.EditText;
+import android.util.SparseIntArray;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class rz3 extends InputConnectionWrapper {
-    public final EditText a;
-    public final fk7 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class rz3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d24 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rz3(EditText editText, InputConnection inputConnection, EditorInfo editorInfo) {
-        super(inputConnection, false);
-        fk7 fk7Var = new fk7((byte) 20);
-        this.a = editText;
-        this.b = fk7Var;
-        if (mz3.j != null) {
-            mz3 a = mz3.a();
-            if (a.b() != 1 || editorInfo == null) {
-                return;
-            }
-            if (editorInfo.extras == null) {
-                editorInfo.extras = new Bundle();
-            }
-            bl blVar = a.e;
-            blVar.getClass();
-            Bundle bundle = editorInfo.extras;
-            mj7 mj7Var = (mj7) ((sca) blVar.c).b;
-            int a2 = mj7Var.a(4);
-            bundle.putInt("android.support.text.emoji.emojiCompat_metadataVersion", a2 != 0 ? mj7Var.b.getInt(a2 + mj7Var.a) : 0);
-            editorInfo.extras.putBoolean("android.support.text.emoji.emojiCompat_replaceAll", false);
+    public /* synthetic */ rz3(d24 d24Var, byte b) {
+        this.a = b;
+        this.b = d24Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        d24 d24Var = this.b;
+        switch (b) {
+            case 0:
+                u04 u04Var = d24Var.V;
+                if (u04Var != null) {
+                    u04Var.F(true);
+                    break;
+                }
+                break;
+            case 1:
+                i14 i14Var = d24Var.x1;
+                if (i14Var != null) {
+                    i14Var.W1(d24Var.V.h);
+                    break;
+                }
+                break;
+            case 2:
+                d24Var.X(false);
+                d24Var.B();
+                break;
+            case 3:
+                ArrayList<x04> emojipacks = d24Var.getEmojipacks();
+                for (int i = 0; i < emojipacks.size(); i++) {
+                    if (emojipacks.get(i).i) {
+                        SparseIntArray sparseIntArray = d24Var.V.s;
+                        char[] cArr = cy3.a;
+                        int i2 = sparseIntArray.get(i + 8);
+                        d24Var.T.I0();
+                        d24Var.U(i2);
+                        d24Var.D(i2, pm.M(-9.0f));
+                        d24Var.j(0, null);
+                    }
+                }
+                break;
+            case 4:
+                i14 i14Var2 = d24Var.x1;
+                if (i14Var2 != null) {
+                    i14Var2.B1();
+                    break;
+                }
+                break;
+            default:
+                d24Var.getClass();
+                Bundle bundle = new Bundle();
+                bundle.putLong("user_id", yhf.h(d24Var.g1).e());
+                d24Var.c2.presentFragment(new o04(bundle));
+                break;
         }
-    }
-
-    @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
-    public final boolean deleteSurroundingText(int i, int i2) {
-        Editable editableText = this.a.getEditableText();
-        this.b.getClass();
-        return nw3.Q(this, editableText, i, i2, false) || super.deleteSurroundingText(i, i2);
-    }
-
-    @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
-    public final boolean deleteSurroundingTextInCodePoints(int i, int i2) {
-        Editable editableText = this.a.getEditableText();
-        this.b.getClass();
-        return nw3.Q(this, editableText, i, i2, true) || super.deleteSurroundingTextInCodePoints(i, i2);
     }
 }

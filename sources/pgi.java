@@ -1,17 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.content.Context;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class pgi {
-    public final boolean equals(Object obj) {
-        return obj == this || (obj instanceof pgi);
+public final class pgi implements zgi {
+    public final ArrayList a;
+
+    public pgi(Context context, igi igiVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        igiVar.getClass();
+        arrayList.add(new shi(context, igiVar));
     }
 
-    public final int hashCode() {
-        return -1705342425;
-    }
-
-    public final String toString() {
-        return "MLKitLoggingOptions{libraryName=play-services-mlkit-image-labeling, enableFirelog=true, firelogEventType=1}";
+    @Override // zgi
+    public final void a(xy xyVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((zgi) obj).a(xyVar);
+        }
     }
 }

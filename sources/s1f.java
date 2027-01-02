@@ -1,39 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public enum s1f extends s3f {
+public enum s1f extends w3f {
     public s1f() {
-        super("ScriptDataEscapedDashDash", 23);
+        super("ScriptDataEscapeStart", 19);
     }
 
-    @Override // s3f
-    public final void c(c1f c1fVar, fl1 fl1Var) {
-        if (fl1Var.j()) {
-            c1fVar.l(this);
-            c1fVar.c = s3f.a;
-            return;
-        }
-        char d = fl1Var.d();
-        q1f q1fVar = s3f.O;
-        if (d == 0) {
-            c1fVar.m(this);
-            c1fVar.f((char) 65533);
-            c1fVar.c = q1fVar;
+    @Override // w3f
+    public final void c(g1f g1fVar, yk1 yk1Var) {
+        if (!yk1Var.m('-')) {
+            g1fVar.c = w3f.f;
         } else {
-            if (d == '-') {
-                c1fVar.f(d);
-                return;
-            }
-            if (d == '<') {
-                c1fVar.c = s3f.R;
-            } else if (d != '>') {
-                c1fVar.f(d);
-                c1fVar.c = q1fVar;
-            } else {
-                c1fVar.f(d);
-                c1fVar.c = s3f.f;
-            }
+            g1fVar.f('-');
+            g1fVar.a(w3f.N);
         }
     }
 }

@@ -1,40 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract /* synthetic */ class bd3 {
-    public static final /* synthetic */ int[] a;
+import android.os.Build;
 
-    static {
-        int[] iArr = new int[m66.values().length];
-        try {
-            iArr[m66.ON_CREATE.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class bd3 implements xl8 {
+    public final /* synthetic */ md3 a;
+    public final /* synthetic */ hd3 b;
+
+    public /* synthetic */ bd3(md3 md3Var, hd3 hd3Var) {
+        this.a = md3Var;
+        this.b = hd3Var;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:33:0x0064, code lost:
+    
+        if (r7.b != false) goto L37;
+     */
+    @Override // xl8
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean apply(Object obj) {
+        Boolean bool;
+        vma vmaVar;
+        wo4 wo4Var = (wo4) obj;
+        md3 md3Var = this.a;
+        md3Var.getClass();
+        if (this.b.A0 && ((bool = md3Var.k) == null || !bool.booleanValue())) {
+            int i = wo4Var.N;
+            if (i != -1 && i > 2) {
+                String str = wo4Var.t;
+                if (str != null) {
+                    switch (str) {
+                        case "audio/eac3-joc":
+                        case "audio/ac3":
+                        case "audio/ac4":
+                        case "audio/eac3":
+                            if (Build.VERSION.SDK_INT >= 32) {
+                                vma vmaVar2 = md3Var.i;
+                                if (vmaVar2 != null) {
+                                    break;
+                                }
+                            }
+                            break;
+                        default:
+                            if (Build.VERSION.SDK_INT >= 32 || (vmaVar = md3Var.i) == null || !vmaVar.b || !vmaVar.c() || !md3Var.i.d() || !md3Var.i.a(md3Var.j, wo4Var)) {
+                                return false;
+                            }
+                            break;
+                    }
+                }
+                if (Build.VERSION.SDK_INT >= 32) {
+                }
+                return false;
+            }
         }
-        try {
-            iArr[m66.ON_START.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            iArr[m66.ON_RESUME.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            iArr[m66.ON_PAUSE.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            iArr[m66.ON_STOP.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            iArr[m66.ON_DESTROY.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            iArr[m66.ON_ANY.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        a = iArr;
+        return true;
     }
 }

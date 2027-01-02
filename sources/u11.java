@@ -1,36 +1,61 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class u11 extends TLObject {
-    public long a;
-    public long b;
-    public String c;
-    public d7g d;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.a = inputSerializedData.readInt64(z);
-        this.b = inputSerializedData.readInt64(z);
-        this.c = inputSerializedData.readString(z);
-        d7g d7gVar = new d7g();
-        this.d = d7gVar;
-        d7gVar.readParams(inputSerializedData, z);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class u11 extends x11 {
+    @Override // x11
+    public final float a() {
+        return 0.7f;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt64(this.a);
-        outputSerializedData.writeInt64(this.b);
-        String str = this.c;
-        if (str == null) {
-            str = "";
+    @Override // x11
+    public final int b() {
+        return -13318311;
+    }
+
+    @Override // x11
+    public final float c() {
+        return 0.5f;
+    }
+
+    @Override // x11
+    public final int d() {
+        return R.raw.photo_neon;
+    }
+
+    @Override // x11
+    public final float f() {
+        return 0.2f;
+    }
+
+    @Override // x11
+    public final float g() {
+        return 1.45f;
+    }
+
+    @Override // x11
+    public final String h(int i) {
+        if (i == 0) {
+            return "blitWithMaskLight";
         }
-        outputSerializedData.writeString(str);
-        this.d.serializeToStream(outputSerializedData);
+        if (i == 1) {
+            return "compositeWithMaskLight";
+        }
+        if (i != 2) {
+            return null;
+        }
+        return "brushLight";
+    }
+
+    @Override // x11
+    public final float j() {
+        return 0.07f;
+    }
+
+    @Override // x11
+    public final int k() {
+        return R.drawable.paint_neon_brush;
     }
 }

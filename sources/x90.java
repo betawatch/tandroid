@@ -1,34 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class x90 extends iq2 {
-    public final sb0 a;
+public final class x90 {
+    public String a;
+    public String b;
+    public int c;
+    public String d;
+    public String e;
+    public String f;
+    public String g;
+    public String h;
+    public String i;
+    public ja0 j;
+    public ea0 k;
+    public ba0 l;
+    public byte m;
 
-    public x90(sb0 sb0Var) {
-        hq2 hq2Var = hq2.a;
-        this.a = sb0Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final y90 a() {
+        if (this.m == 1 && this.a != null && this.b != null && this.d != null && this.h != null && this.i != null) {
+            return new y90(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l);
         }
-        if (!(obj instanceof iq2)) {
-            return false;
+        StringBuilder sb = new StringBuilder();
+        if (this.a == null) {
+            sb.append(" sdkVersion");
         }
-        if (!this.a.equals(((x90) ((iq2) obj)).a)) {
-            return false;
+        if (this.b == null) {
+            sb.append(" gmpAppId");
         }
-        Object obj2 = hq2.a;
-        return obj2.equals(obj2);
-    }
-
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ hq2.a.hashCode();
-    }
-
-    public final String toString() {
-        return "ComplianceData{privacyContext=" + this.a + ", productIdOrigin=" + hq2.a + "}";
+        if ((this.m & 1) == 0) {
+            sb.append(" platform");
+        }
+        if (this.d == null) {
+            sb.append(" installationUuid");
+        }
+        if (this.h == null) {
+            sb.append(" buildVersion");
+        }
+        if (this.i == null) {
+            sb.append(" displayVersion");
+        }
+        fce.b(sr2.o("Missing required properties:", sb));
+        return null;
     }
 }

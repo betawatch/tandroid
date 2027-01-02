@@ -1,13 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public interface shb {
-    public static final ojh E = new ojh(28);
+import org.telegram.tgnet.TLObject;
 
-    int C(qq4 qq4Var);
-
-    boolean l(qq4 qq4Var);
-
-    uhb v(qq4 qq4Var);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public abstract class shb extends TLObject {
+    public boolean can_modify_custom_description;
+    public String company;
+    public h1d custom_description;
+    public long icon;
 }

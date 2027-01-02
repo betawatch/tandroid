@@ -1,54 +1,7 @@
 // default package
 
-import java.io.IOException;
-import java.io.InputStream;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class vh2 extends InputStream {
-    public final t73 a;
-    public final byte[] b = new byte[1];
-    public long c;
-
-    public vh2(t73 t73Var, z73 z73Var) {
-        this.a = t73Var;
-        try {
-            this.c = t73Var.open(z73Var);
-        } catch (IOException e) {
-            une.c(e);
-            throw null;
-        }
-    }
-
-    @Override // java.io.InputStream
-    public final int available() {
-        return (int) this.c;
-    }
-
-    @Override // java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        this.a.close();
-    }
-
-    @Override // java.io.InputStream
-    public final int read() {
-        t73 t73Var = this.a;
-        byte[] bArr = this.b;
-        int read = t73Var.read(bArr, 0, 1);
-        this.c--;
-        if (read == -1) {
-            return -1;
-        }
-        return bArr[0] & 255;
-    }
-
-    @Override // java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
-        }
-        int read = this.a.read(bArr, i, i2);
-        this.c -= read;
-        return read;
-    }
+public interface vh2 extends oy5 {
+    Class a();
 }

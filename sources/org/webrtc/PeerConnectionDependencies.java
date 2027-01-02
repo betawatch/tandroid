@@ -2,7 +2,7 @@ package org.webrtc;
 
 import org.webrtc.PeerConnection;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
 public final class PeerConnectionDependencies {
     private final PeerConnection.Observer observer;
@@ -25,7 +25,7 @@ public final class PeerConnectionDependencies {
         return this.sslCertificateVerifier;
     }
 
-    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+    /* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
     public static class Builder {
         private final PeerConnection.Observer observer;
         private SSLCertificateVerifier sslCertificateVerifier;

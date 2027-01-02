@@ -1,55 +1,37 @@
 // default package
 
-import java.util.ArrayList;
+import j$.util.Objects;
+import java.util.AbstractMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class cq5 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class cq5 extends ugf {
+    public final ugf b;
+    public Object c;
+    public ugf d;
 
-    public /* synthetic */ cq5(int i, String str, boolean z) {
-        this.c = i;
-        this.b = str;
-        this.d = z;
+    public cq5(yp5 yp5Var) {
+        super((byte) 0);
+        this.b = yp5Var.e.entrySet().iterator();
+        this.c = null;
+        this.d = dw5.e;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.d;
-        int i = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                ws7.f(i).k(ws7.X1, str, Boolean.valueOf(z));
-                break;
-            default:
-                n9g n9gVar = (n9g) q9g.a.get(str);
-                if (n9gVar != null && n9gVar.v != null) {
-                    if (!q9g.g.contains(n9gVar)) {
-                        n9gVar.M = i;
-                        n9gVar.N = z;
-                        ArrayList arrayList = q9g.f;
-                        arrayList.remove(n9gVar);
-                        arrayList.add(n9gVar);
-                        q9g.o();
-                        break;
-                    } else {
-                        n9gVar.M = i;
-                        n9gVar.v.m(i);
-                        break;
-                    }
-                }
-                break;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.d.hasNext() || this.b.hasNext();
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (!this.d.hasNext()) {
+            Map.Entry entry = (Map.Entry) this.b.next();
+            this.c = entry.getKey();
+            this.d = ((tp5) entry.getValue()).iterator();
         }
-    }
-
-    public /* synthetic */ cq5(String str, int i, boolean z) {
-        this.b = str;
-        this.c = i;
-        this.d = z;
+        Object obj = this.c;
+        Objects.requireNonNull(obj);
+        return new AbstractMap.SimpleImmutableEntry(obj, this.d.next());
     }
 }

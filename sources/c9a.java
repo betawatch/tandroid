@@ -1,30 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class c9a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hba b;
-    public final /* synthetic */ e5d c;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ c9a(hba hbaVar, e5d e5dVar, byte b) {
-        this.a = b;
-        this.b = hbaVar;
-        this.c = e5dVar;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class c9a extends jw2 {
+    public /* synthetic */ Object a;
+    public final /* synthetic */ d9a b;
+    public int c;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c9a(d9a d9aVar, jw2 jw2Var) {
+        super(jw2Var);
+        this.b = d9aVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        e5d e5dVar = this.c;
-        hba hbaVar = this.b;
-        switch (b) {
-            case 0:
-                hbaVar.getMessagesController().a4(e5dVar.pts, e5dVar.pts_count, e5dVar.message.peer_id.channel_id);
-                break;
-            default:
-                hbaVar.getMessagesController().a4(e5dVar.pts, e5dVar.pts_count, e5dVar.message.peer_id.channel_id);
-                break;
-        }
+    @Override // hh0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= TLObject.FLAG_31;
+        return this.b.a(this);
     }
 }

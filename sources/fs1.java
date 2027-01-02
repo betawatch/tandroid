@@ -1,20 +1,16 @@
 // default package
 
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class fs1 extends by3 {
-    public final /* synthetic */ wu1 R;
+public final class fs1 implements ag7 {
+    public final /* synthetic */ ku1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fs1(wu1 wu1Var, wu1 wu1Var2, FrameLayout frameLayout, jr1 jr1Var, int i, long j, long j2) {
-        super(wu1Var2, frameLayout, jr1Var, i, j, j2);
-        this.R = wu1Var;
+    public fs1(ku1 ku1Var) {
+        this.a = ku1Var;
     }
 
-    @Override // by3
-    public final void h() {
-        this.R.xd();
+    @Override // ag7
+    public final void a(int i) {
+        this.a.w8(i);
     }
 }

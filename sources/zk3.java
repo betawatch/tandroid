@@ -1,40 +1,44 @@
 // default package
 
-import org.telegram.ui.FiltersSetupActivity;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class zk3 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ uh2 b;
-    public final /* synthetic */ mf7 c;
-    public final /* synthetic */ boolean d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class zk3 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ al3 b;
 
-    public /* synthetic */ zk3(uh2 uh2Var, mf7 mf7Var, boolean z) {
-        this.b = uh2Var;
-        this.c = mf7Var;
-        this.d = z;
+    public /* synthetic */ zk3(al3 al3Var, byte b) {
+        this.a = b;
+        this.b = al3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        boolean z = this.d;
-        mf7 mf7Var = this.c;
-        uh2 uh2Var = this.b;
+        al3 al3Var = this.b;
         switch (b) {
             case 0:
-                ((jl3) uh2Var.c).presentFragment(z ? new FiltersSetupActivity() : new yh4(mf7Var, null));
+                Runnable runnable = al3Var.b;
+                if (runnable != null) {
+                    runnable.run();
+                }
+                if (animator == al3Var.e) {
+                    al3Var.e = null;
+                    break;
+                }
                 break;
             default:
-                ((jl3) uh2Var.c).getMessagesController().b5(mf7Var, !z);
+                Runnable runnable2 = al3Var.b;
+                if (runnable2 != null) {
+                    runnable2.run();
+                }
+                if (animator == al3Var.e) {
+                    al3Var.e = null;
+                    break;
+                }
                 break;
         }
-    }
-
-    public /* synthetic */ zk3(uh2 uh2Var, boolean z, mf7 mf7Var) {
-        this.b = uh2Var;
-        this.d = z;
-        this.c = mf7Var;
     }
 }

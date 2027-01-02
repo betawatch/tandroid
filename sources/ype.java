@@ -1,22 +1,31 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public interface ype extends kte {
-    int b();
+public final class ype extends cqe {
+    public int d;
 
-    void d(Canvas canvas, View view);
+    @Override // cqe
+    public final int a(kqe kqeVar, eqe eqeVar, xpe xpeVar, int i, boolean z) {
+        return Math.max(0, this.a - xpeVar.a(eqeVar, i));
+    }
 
-    void h(View view);
+    @Override // cqe
+    public final void b(int i, int i2) {
+        super.b(i, i2);
+        this.d = Math.max(this.d, i + i2);
+    }
 
-    void i(int i);
+    @Override // cqe
+    public final void c() {
+        super.c();
+        this.d = TLObject.FLAG_31;
+    }
 
-    void j(int i);
-
-    void k(View view);
-
-    void l(int i);
+    @Override // cqe
+    public final int d(boolean z) {
+        return Math.max(super.d(z), this.d);
+    }
 }

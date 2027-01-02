@@ -1,31 +1,33 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class ymc extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public String title;
-    public String url;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "paymentFormMethod";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.url = inputSerializedData.readString(z);
-        this.title = inputSerializedData.readString(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1996951013);
-        outputSerializedData.writeString(this.url);
-        outputSerializedData.writeString(this.title);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class ymc extends TLObject {
+    public static ymc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject cncVar;
+        switch (i) {
+            case -2048646399:
+                cncVar = new cnc();
+                break;
+            case -1615072777:
+                cncVar = new bnc();
+                break;
+            case -527056480:
+                cncVar = new anc((byte) 0);
+                break;
+            case -84416311:
+                cncVar = new zmc();
+                break;
+            case 1471006352:
+                cncVar = new anc((byte) 1);
+                break;
+            default:
+                cncVar = null;
+                break;
+        }
+        return (ymc) TLObject.TLdeserialize("PhoneCallDiscardReason", cncVar, inputSerializedData, i, z);
     }
 }

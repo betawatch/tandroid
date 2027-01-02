@@ -1,52 +1,34 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class zy0 {
-    public final dz0 a;
-    public final RectF b = new RectF();
-    public final float[] c = new float[8];
-    private final Path d = new Path();
-    public final Paint e = new Paint(1);
+public final /* synthetic */ class zy0 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hz0 b;
 
-    public zy0(dz0 dz0Var) {
-        this.a = dz0Var;
+    public /* synthetic */ zy0(hz0 hz0Var, byte b) {
+        this.a = b;
+        this.b = hz0Var;
     }
 
-    public final void a(Canvas canvas, boolean z, boolean z2, int i, float f) {
-        dz0 dz0Var = this.a;
-        int i2 = (int) ((z2 ? 0 : (int) dz0Var.K) * f);
-        int M = pm.M(10.0f) * Math.min(1, i2 / pm.M(60.0f));
-        if (i2 <= 0) {
-            return;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        hz0 hz0Var = this.b;
+        switch (b) {
+            case 0:
+                hz0Var.c0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hz0Var.invalidate();
+                break;
+            case 1:
+                hz0Var.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                break;
+            default:
+                hz0Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hz0Var.invalidate();
+                break;
         }
-        float[] fArr = this.c;
-        fArr[3] = 0.0f;
-        fArr[2] = 0.0f;
-        fArr[1] = 0.0f;
-        fArr[0] = 0.0f;
-        float f2 = M;
-        fArr[7] = f2;
-        fArr[6] = f2;
-        fArr[5] = f2;
-        fArr[4] = f2;
-        this.d.rewind();
-        float y = (dz0Var.getY() + dz0Var.getHeight()) - i2;
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, i, y);
-        this.d.addRoundRect(rectF, fArr, Path.Direction.CW);
-        Paint paint = this.e;
-        paint.setAlpha(0);
-        if (z) {
-            paint.setShadowLayer(pm.M(2.0f), 0.0f, pm.M(1.0f), TLObject.FLAG_28);
-            canvas.drawPath(this.d, paint);
-        }
-        canvas.clipPath(this.d);
     }
 }

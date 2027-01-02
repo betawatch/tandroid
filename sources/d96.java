@@ -1,31 +1,13 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public interface d96 {
+    void P(int i, int i2);
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class d96 extends t1 {
-    public final /* synthetic */ byte b = 1;
+    void S(int i, int i2);
 
-    public /* synthetic */ d96(Context context) {
-        super(context, (byte) 12);
-    }
+    void l(int i, int i2);
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.b) {
-            case 0:
-                super.dispatchDraw(canvas);
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                invalidate();
-                break;
-        }
-    }
-
-    public d96(i96 i96Var, Context context) {
-        super(context, (byte) 12);
-    }
+    void z(int i, int i2);
 }

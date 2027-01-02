@@ -1,90 +1,34 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class owe implements RequestDelegate {
+public final /* synthetic */ class owe implements xjf {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kxe b;
+    public final /* synthetic */ oxe b;
 
-    public /* synthetic */ owe(kxe kxeVar, byte b) {
+    public /* synthetic */ owe(oxe oxeVar, byte b) {
         this.a = b;
-        this.b = kxeVar;
+        this.b = oxeVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, jxb jxbVar) {
+    @Override // xjf
+    public final void a(Object obj) {
         byte b = this.a;
-        final kxe kxeVar = this.b;
+        oxe oxeVar = this.b;
         switch (b) {
             case 0:
-                kxeVar.getClass();
-                final byte b2 = 1;
-                pm.h3(new Runnable() { // from class: nwe
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        kxe kxeVar2 = kxeVar;
-                        switch (b3) {
-                            case 0:
-                                kxeVar2.i1(tLObject2);
-                                break;
-                            default:
-                                kxeVar2.getClass();
-                                if (tLObject2 instanceof mbd) {
-                                    mbd mbdVar = (mbd) tLObject2;
-                                    if (mbdVar.pattern) {
-                                        kxeVar2.b1 = mbdVar;
-                                        kxeVar2.o1(false);
-                                        kxeVar2.x1();
-                                        kxeVar2.Z0.add(0, kxeVar2.b1);
-                                        ixe ixeVar = kxeVar2.V0;
-                                        if (ixeVar != null) {
-                                            ixeVar.f();
-                                            break;
-                                        }
-                                    }
-                                }
-                                break;
-                        }
-                    }
-                });
+                oxeVar.s1 = ((Float) obj).floatValue();
+                oxeVar.C0.invalidate();
+                oxeVar.f1();
+                break;
+            case 1:
+                oxeVar.a2 = (usd) obj;
+                oxeVar.Z1 = true;
+                oxeVar.v1(true);
+                oxeVar.Y1 = false;
                 break;
             default:
-                final byte b3 = 0;
-                pm.h3(new Runnable() { // from class: nwe
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        kxe kxeVar2 = kxeVar;
-                        switch (b32) {
-                            case 0:
-                                kxeVar2.i1(tLObject2);
-                                break;
-                            default:
-                                kxeVar2.getClass();
-                                if (tLObject2 instanceof mbd) {
-                                    mbd mbdVar = (mbd) tLObject2;
-                                    if (mbdVar.pattern) {
-                                        kxeVar2.b1 = mbdVar;
-                                        kxeVar2.o1(false);
-                                        kxeVar2.x1();
-                                        kxeVar2.Z0.add(0, kxeVar2.b1);
-                                        ixe ixeVar = kxeVar2.V0;
-                                        if (ixeVar != null) {
-                                            ixeVar.f();
-                                            break;
-                                        }
-                                    }
-                                }
-                                break;
-                        }
-                    }
-                });
+                oxeVar.g1((ph1) obj);
                 break;
         }
     }

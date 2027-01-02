@@ -1,86 +1,40 @@
 // default package
 
+import android.graphics.RectF;
 import java.util.List;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class wr8 implements hca {
-    public final String a;
-    public final vr8 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wr8 implements yf7, ot2 {
+    public final /* synthetic */ ProfileActivity a;
+    public final /* synthetic */ w8d b;
 
-    public wr8(String str, vr8 vr8Var) {
-        vr8Var.getClass();
-        this.a = str;
-        this.b = vr8Var;
+    public /* synthetic */ wr8(ProfileActivity profileActivity, w8d w8dVar) {
+        this.a = profileActivity;
+        this.b = w8dVar;
     }
 
-    @Override // hca
-    public final String a() {
-        return this.a;
+    @Override // ot2
+    public final void c() {
+        RectF rectF = ProfileActivity.o7;
+        this.a.d3(this.b);
     }
 
-    @Override // hca
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // hca
-    public final int d(String str) {
-        str.getClass();
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
-
-    @Override // hca
-    public final z8i e() {
-        return this.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // yf7
+    public final void o(boolean z) {
+        RectF rectF = ProfileActivity.o7;
+        ProfileActivity profileActivity = this.a;
+        if (profileActivity.getParentLayout() != null) {
+            List fragmentStack = profileActivity.getParentLayout().getFragmentStack();
+            if (((fragmentStack == null || fragmentStack.size() < 2) ? null : (e) op1.n(2, fragmentStack)) instanceof ku1) {
+                ((ActionBarLayout) profileActivity.getParentLayout()).a0(fragmentStack.size() - 2);
+            }
         }
-        if (!(obj instanceof wr8)) {
-            return false;
-        }
-        wr8 wr8Var = (wr8) obj;
-        return this.a.equals(wr8Var.a) && lv5.a(this.b, wr8Var.b);
-    }
-
-    @Override // hca
-    public final int f() {
-        return 0;
-    }
-
-    @Override // hca
-    public final String g(int i) {
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
-
-    @Override // hca
-    public final List getAnnotations() {
-        return f44.a;
-    }
-
-    @Override // hca
-    public final List h(int i) {
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
-
-    public final int hashCode() {
-        return (this.b.hashCode() * 31) + this.a.hashCode();
-    }
-
-    @Override // hca
-    public final hca i(int i) {
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
-
-    @Override // hca
-    public final boolean isInline() {
-        return false;
-    }
-
-    public final String toString() {
-        return "PrimitiveDescriptor(" + this.a + ')';
+        profileActivity.Q1 = true;
+        profileActivity.finishFragment();
+        profileActivity.getNotificationCenter().k(jq7.L2, Long.valueOf(profileActivity.l1), this.b, profileActivity.I2, Boolean.valueOf(z));
     }
 }

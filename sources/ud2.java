@@ -1,31 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ud2 implements Runnable {
+public final /* synthetic */ class ud2 implements nxe {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ce2 b;
-    public final /* synthetic */ long c;
+    public final /* synthetic */ f12 b;
+    public final /* synthetic */ rh1 c;
 
-    public /* synthetic */ ud2(ce2 ce2Var, long j, byte b) {
+    public /* synthetic */ ud2(f12 f12Var, rh1 rh1Var, byte b) {
         this.a = b;
-        this.b = ce2Var;
-        this.c = j;
+        this.b = f12Var;
+        this.c = rh1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // nxe
+    public final void a(mbd mbdVar) {
         byte b = this.a;
-        long j = this.c;
-        ce2 ce2Var = this.b;
+        rh1 rh1Var = this.c;
+        f12 f12Var = this.b;
         switch (b) {
             case 0:
-                ce2Var.n = j;
-                ce2Var.r = true;
-                ce2Var.k0();
+                f12Var.d();
+                rh1Var.a(mbdVar);
                 break;
             default:
-                ce2Var.p0(j);
+                f12Var.d();
+                rh1Var.a(mbdVar);
                 break;
         }
     }

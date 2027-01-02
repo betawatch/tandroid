@@ -1,34 +1,23 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class pdc extends hdc {
-    @Override // hdc, org.telegram.tgnet.TLObject
+public final class pdc extends odc {
+    @Override // odc, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-1046529);
-        this.flags = readInt32;
-        this.name_hidden = TLObject.hasFlag(readInt32, 1);
-        this.saved = TLObject.hasFlag(this.flags, 4);
-        this.converted = TLObject.hasFlag(this.flags, 8);
-        this.upgraded = TLObject.hasFlag(this.flags, 32);
-        this.refunded = TLObject.hasFlag(this.flags, 512);
-        this.can_upgrade = TLObject.hasFlag(this.flags, 1024);
-        this.gift = fwc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.message = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.convert_stars = inputSerializedData.readInt64(z);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.upgrade_msg_id = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 256)) {
-            this.upgrade_stars = inputSerializedData.readInt64(z);
-        }
+        this.offset = inputSerializedData.readInt32(z);
+        this.length = inputSerializedData.readInt32(z);
+        this.user_id = inputSerializedData.readInt32(z);
+    }
+
+    @Override // odc, org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(892193368);
+        outputSerializedData.writeInt32(this.offset);
+        outputSerializedData.writeInt32(this.length);
+        outputSerializedData.writeInt32((int) this.user_id);
     }
 }

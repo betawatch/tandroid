@@ -1,37 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class v53 {
-    public static final float[][] a = {new float[]{0.401288f, 0.650173f, -0.051461f}, new float[]{-0.250268f, 1.204414f, 0.045854f}, new float[]{-0.002079f, 0.048952f, 0.953127f}};
-    public static final float[][] b = {new float[]{1.8620678f, -1.0112547f, 0.14918678f}, new float[]{0.38752654f, 0.62144744f, -0.00897398f}, new float[]{-0.0158415f, -0.03412294f, 1.0499644f}};
-    public static final float[] c = {95.047f, 100.0f, 108.883f};
-    public static final float[][] d = {new float[]{0.41233894f, 0.35762063f, 0.18051042f}, new float[]{0.2126f, 0.7152f, 0.0722f}, new float[]{0.01932141f, 0.11916382f, 0.9503448f}};
+import android.animation.AnimatorSet;
+import android.app.Activity;
+import android.text.TextUtils;
+import android.widget.TextView;
+import org.telegram.ui.DataAutoDownloadActivity;
 
-    public static int a(float f) {
-        if (f < 1.0f) {
-            return -16777216;
-        }
-        if (f > 99.0f) {
-            return -1;
-        }
-        float f2 = (f + 16.0f) / 116.0f;
-        float f3 = f > 8.0f ? f2 * f2 * f2 : f / 903.2963f;
-        float f4 = f2 * f2 * f2;
-        if (f4 <= 0.008856452f) {
-            f4 = ((f2 * 116.0f) - 16.0f) / 903.2963f;
-        }
-        float f5 = f4;
-        float[] fArr = c;
-        return en2.e(f5 * fArr[0], f3 * fArr[1], f4 * fArr[2]);
-    }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class v53 extends xn6 {
+    public final /* synthetic */ int e;
+    public final /* synthetic */ mse f;
+    public final /* synthetic */ ase[] h;
+    public final /* synthetic */ AnimatorSet[] n;
+    public final /* synthetic */ DataAutoDownloadActivity r;
 
-    public static float b(int i) {
-        float f = i / 255.0f;
-        return (f <= 0.04045f ? f / 12.92f : (float) Math.pow((f + 0.055f) / 1.055f, 2.4000000953674316d)) * 100.0f;
-    }
-
-    public static float c() {
-        return ((float) Math.pow(0.5689655172413793d, 3.0d)) * 100.0f;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v53(DataAutoDownloadActivity dataAutoDownloadActivity, Activity activity, int i, mse mseVar, ase[] aseVarArr, AnimatorSet[] animatorSetArr) {
+        super(activity);
+        this.r = dataAutoDownloadActivity;
+        this.e = i;
+        this.f = mseVar;
+        this.h = aseVarArr;
+        this.n = animatorSetArr;
+        setWillNotDraw(false);
+        TextView textView = new TextView(activity);
+        this.a = textView;
+        fwe.X(textView, eve.d5, null);
+        qm8.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setGravity((md6.a0 ? 5 : 3) | 48);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setImportantForAccessibility(2);
+        addView(textView, f2i.d(-1, -1.0f, (md6.a0 ? 5 : 3) | 48, 21.0f, 13.0f, 21.0f, 0.0f));
+        TextView textView2 = new TextView(activity);
+        this.b = textView2;
+        fwe.X(textView2, eve.h5, null);
+        qm8.x(textView2, 1, 16.0f, 1, 1);
+        textView2.setSingleLine(true);
+        textView2.setGravity((md6.a0 ? 3 : 5) | 48);
+        textView2.setImportantForAccessibility(2);
+        addView(textView2, f2i.d(-2, -1.0f, (md6.a0 ? 3 : 5) | 48, 21.0f, 13.0f, 21.0f, 0.0f));
+        d01 d01Var = new d01(activity);
+        this.c = d01Var;
+        d01Var.setReportChanges(true);
+        d01Var.setDelegate(new kg4(this));
+        d01Var.setImportantForAccessibility(2);
+        addView(d01Var, f2i.d(-1, 38.0f, 51, 6.0f, 36.0f, 6.0f, 0.0f));
+        setImportantForAccessibility(1);
+        setAccessibilityDelegate(d01Var.getSeekBarAccessibilityDelegate());
     }
 }

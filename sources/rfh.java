@@ -1,19 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class rfh implements lw7 {
-    public static final rfh a = new rfh();
+import com.google.android.gms.common.api.Status;
 
-    static {
-        emg.o(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, new rwg(1)), 2)), 3)));
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class rfh implements ve9 {
+    public final Status a;
+    public final int b;
+
+    public rfh(Status status, int i) {
+        this.a = status;
+        this.b = i;
     }
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // ve9
+    public final Status a() {
+        return this.a;
     }
 }

@@ -1,174 +1,151 @@
 // default package
 
-import android.R;
-import android.app.Activity;
-import android.graphics.Bitmap;
+import android.content.Context;
+import android.graphics.Camera;
 import android.graphics.Canvas;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Point;
+import android.graphics.RectF;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.HashMap;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class rsa {
-    public static HashMap n;
-    public final double a;
-    public final double b;
-    public final boolean c;
-    public final yi8 d;
-    public final iu5 e;
-    public qsa f;
-    public final int g;
-    public final int h;
-    public boolean i;
-    public final ArrayList j = new ArrayList();
-    public final HashMap k = new HashMap();
-    public int l = 0;
-    public final psa m = new psa(this, 0);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class rsa extends View {
+    public float H;
+    public float I;
+    public final Camera J;
+    public final qg2 K;
+    public final RectF L;
+    public msa a;
+    public msa b;
+    public msa c;
+    public float d;
+    public float e;
+    public float f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public lsa s;
+    public lsa w;
+    public lsa x;
+    public float y;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public rsa(int i, yi8 yi8Var, int i2, int i3) {
-        double d = 1.0d / ((int) pm.r);
-        this.a = d;
-        this.b = d * 4.0d;
-        this.c = i;
-        this.g = i2;
-        this.h = i3;
-        this.d = yi8Var;
-        iu5 iu5Var = new iu5((byte) 2, yi8Var.getContext(), this);
-        this.e = iu5Var;
-        iu5Var.setSurfaceTextureListener(new nv5(this, (byte) 4));
-        iu5Var.setOpaque(false);
-        yi8Var.addView(iu5Var);
+    public rsa(Context context) {
+        super(context);
+        this.J = new Camera();
+        this.K = new qg2((byte) 21);
+        this.L = new RectF();
     }
 
-    public static rsa d(int i, View view, ViewGroup viewGroup) {
-        int min;
-        if (view == null) {
-            return null;
-        }
-        HashMap hashMap = n;
-        if (hashMap == null) {
-            hashMap = new HashMap();
-            n = hashMap;
-        }
-        rsa rsaVar = (rsa) hashMap.get(Integer.valueOf(i));
-        if (rsaVar == null) {
-            int o = oia.o();
-            if (o == 1) {
-                Point point = pm.q;
-                min = Math.min(900, (int) (((point.x + point.y) / 2.0f) * 0.8f));
-            } else if (o != 2) {
-                Point point2 = pm.q;
-                min = Math.min(720, (int) (((point2.x + point2.y) / 2.0f) * 0.7f));
-            } else {
-                Point point3 = pm.q;
-                min = Math.min(1280, (int) (((point3.x + point3.y) / 2.0f) * 1.0f));
+    public final void a(Canvas canvas, lsa lsaVar, float f, float f2, float f3, int[] iArr, int[] iArr2, int[] iArr3) {
+        if (lsaVar != null) {
+            Matrix matrix = lsaVar.d;
+            Paint paint = lsaVar.c;
+            float f4 = (f - 0.5f) / 1.5f;
+            float l = Utilities.l(1.0f - Math.abs(f4));
+            float max = Math.max(0.8f * f2, pm.M(180.0f));
+            float f5 = op1.f(f4, max, 1.8f, f2 / 2.0f);
+            float min = Math.min(pm.M(176.0f), f3) / 2.0f;
+            float f6 = f5 - max;
+            float f7 = f5 + max;
+            canvas.saveLayerAlpha(f6, 0.0f, f7, f3, jq7.d4, 31);
+            matrix.reset();
+            matrix.postTranslate(f5, min);
+            lsaVar.e.setLocalMatrix(matrix);
+            paint.setAlpha((int) (l * 255.0f));
+            canvas.drawRect(f6, 0.0f, f7, f3, paint);
+            canvas.save();
+            float M = pm.M(90.0f);
+            RectF rectF = this.L;
+            rectF.set(f6, 0.0f, f6 + M, f3);
+            qg2 qg2Var = this.K;
+            qg2Var.l(canvas, rectF, 0, 1.0f);
+            rectF.set(f7 - M, 0.0f, f7, f3);
+            qg2Var.l(canvas, rectF, 2, 1.0f);
+            canvas.restore();
+            canvas.restore();
+            for (int i = 0; i < iArr.length; i++) {
+                float width = (getWidth() / (iArr.length - 1)) * i;
+                iArr[i] = eve.s(iArr[i], eve.q1(l * ((width < f6 || width > f7) ? 0.0f : Math.min(Utilities.l((width - f6) / max), Utilities.l(1.0f - ((width - (f7 - max)) / max)))), lsaVar.g));
             }
-            if (viewGroup == null) {
-                return null;
+            for (int i2 = 0; i2 < iArr2.length; i2++) {
+                float width2 = (getWidth() / (iArr2.length - 1)) * i2;
+                iArr2[i2] = eve.s(iArr2[i2], eve.q1(l * ((width2 < f6 || width2 > f7) ? 0.0f : Math.min(Utilities.l((width2 - f6) / max), Utilities.l(1.0f - ((width2 - (f7 - max)) / max)))), lsaVar.f));
             }
-            HashMap hashMap2 = n;
-            Integer valueOf = Integer.valueOf(i);
-            yi8 yi8Var = new yi8(viewGroup.getContext(), (byte) 15);
-            viewGroup.addView(yi8Var);
-            rsa rsaVar2 = new rsa(i, yi8Var, min, min);
-            hashMap2.put(valueOf, rsaVar2);
-            rsaVar = rsaVar2;
-        }
-        rsaVar.a(view);
-        return rsaVar;
-    }
-
-    public static rsa e(View view) {
-        Activity X = pm.X(view.getContext());
-        ViewGroup viewGroup = null;
-        if (X != null) {
-            View rootView = X.findViewById(R.id.content).getRootView();
-            if (rootView instanceof ViewGroup) {
-                viewGroup = (ViewGroup) rootView;
-            }
-        }
-        return d(0, view, viewGroup);
-    }
-
-    public static void f(boolean z) {
-        qsa qsaVar;
-        HashMap hashMap = n;
-        if (hashMap != null) {
-            for (rsa rsaVar : hashMap.values()) {
-                if (!rsaVar.c && (qsaVar = rsaVar.f) != null) {
-                    qsaVar.b = z;
-                }
+            for (int i3 = 0; i3 < iArr3.length; i3++) {
+                float width3 = (getWidth() / (iArr2.length - 1)) * i3;
+                iArr3[i3] = eve.s(iArr3[i3], eve.q1(l * ((width3 < f6 || width3 > f7) ? 0.0f : Math.min(Utilities.l((width3 - f6) / max), Utilities.l(1.0f - ((width3 - (f7 - max)) / max)))), lsaVar.h));
             }
         }
     }
 
-    public final void a(View view) {
-        if (this.i) {
+    public final void b(Canvas canvas, msa msaVar, float f, boolean z) {
+        if (msaVar == null) {
             return;
         }
-        ArrayList arrayList = this.j;
-        if (arrayList.contains(view)) {
-            return;
-        }
-        arrayList.add(view);
-        int i = this.l;
-        this.l = i + 1;
-        this.k.put(view, Integer.valueOf(i));
-    }
-
-    public final void b(View view) {
-        this.j.remove(view);
-        this.k.remove(view);
-        if (this.i) {
-            return;
-        }
-        psa psaVar = this.m;
-        pm.r(psaVar);
-        pm.i3(psaVar, 30L);
-    }
-
-    public final void c(Canvas canvas, View view, int i, int i2, float f, boolean z) {
-        if (canvas == null || view == null) {
-            return;
-        }
-        canvas.save();
-        Integer num = (Integer) this.k.get(view);
-        if (num == null) {
-            num = 0;
-        }
-        int i3 = this.g;
-        int i4 = this.h;
-        if (i > i3 || i2 > i4) {
-            float max = Math.max(i / i3, i2 / i4);
-            canvas.scale(max, max);
-        }
-        if (num.intValue() % 4 == 1) {
-            canvas.rotate(180.0f, i3 / 2.0f, i4 / 2.0f);
-        }
-        if (num.intValue() % 4 == 2) {
-            canvas.scale(-1.0f, 1.0f, i3 / 2.0f, i4 / 2.0f);
-        }
-        if (num.intValue() % 4 == 3) {
-            canvas.scale(1.0f, -1.0f, i3 / 2.0f, i4 / 2.0f);
-        }
-        iu5 iu5Var = this.e;
+        ImageReceiver imageReceiver = msaVar.d;
+        float f2 = f;
         if (z) {
-            Bitmap bitmap = iu5Var.getBitmap();
-            if (bitmap != null) {
-                Paint paint = new Paint(7);
-                paint.setColor(-1);
-                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-                bitmap.recycle();
-            }
-        } else {
-            iu5Var.setAlpha(f);
-            iu5Var.draw(canvas);
+            f2 = Math.max(0.5f, f2);
         }
+        float f3 = imageReceiver.O0;
+        float f4 = imageReceiver.P0;
+        float f5 = imageReceiver.Q0;
+        float f6 = imageReceiver.R0;
+        float alpha = imageReceiver.getAlpha();
+        float f7 = (f2 - 0.5f) / 1.5f;
+        float l = Utilities.l(1.0f - Math.abs(f7));
+        float width = (getWidth() / 2.0f) - (pm.M(220.0f) * f7);
+        float M = pm.M(80.0f);
+        float V1 = pm.V1(0.85f, 1.0f, l);
+        float M2 = pm.M(160.0f);
+        canvas.save();
+        float f8 = ((M2 / 2.0f) * f7) + width;
+        canvas.translate(f8, M);
+        Camera camera = this.J;
+        camera.save();
+        camera.rotateY(f7 * (-30.0f));
+        camera.applyToCanvas(canvas);
+        camera.restore();
+        canvas.translate(-f8, -M);
+        float f9 = M2 * V1;
+        float f10 = f9 / 2.0f;
+        imageReceiver.g0(width - f10, M - f10, f9, f9);
+        imageReceiver.setAlpha(l);
+        imageReceiver.g(canvas);
+        imageReceiver.g0(f3, f4, f5, f6);
+        imageReceiver.setAlpha(alpha);
         canvas.restore();
+    }
+
+    public final void c() {
+        boolean z = (this.a == null && this.b == null && this.c == null && this.s == null && this.w == null && this.x == null) ? false : true;
+        this.c = null;
+        this.b = null;
+        this.a = null;
+        this.f = 0.0f;
+        this.e = 0.0f;
+        this.d = 0.0f;
+        this.r = false;
+        this.n = false;
+        this.h = false;
+        this.x = null;
+        this.w = null;
+        this.s = null;
+        this.I = 0.0f;
+        this.H = 0.0f;
+        this.y = 0.0f;
+        if (z) {
+            invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        b(canvas, this.a, this.d, this.h);
+        b(canvas, this.b, this.e, this.n);
+        b(canvas, this.c, this.f, this.r);
     }
 }

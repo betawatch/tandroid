@@ -7,15 +7,15 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class zzaj extends zzg {
     private final List zza;
     private zzqm zzb;
     private final Map zzc;
 
-    public /* synthetic */ zzaj(List list, int i, hb3 hb3Var) {
-        this.zza = am2.b(new zzav(), new zzad(), new zzx(), new zzz(), new zzba(null, null, 3, null));
+    public /* synthetic */ zzaj(List list, int i, ca3 ca3Var) {
+        this.zza = el2.b(new zzav(), new zzad(), new zzx(), new zzz(), new zzba(null, null, 3, null));
         this.zzc = new LinkedHashMap();
     }
 
@@ -25,7 +25,7 @@ public final class zzaj extends zzg {
         List list = (List) this.zzc.remove(str);
         if (list != null) {
             List<zzat> list2 = list;
-            int b = bp6.b(bm2.c(list2, 10));
+            int b = vm6.b(fl2.c(list2, 10));
             if (b < 16) {
                 b = 16;
             }
@@ -34,7 +34,7 @@ public final class zzaj extends zzg {
                 map.put(Integer.valueOf(zzatVar.zzb()), zzatVar);
             }
         } else {
-            map = g44.a;
+            map = n24.a;
         }
         zzyo zzr = zzr(map, str);
         zzxw zzf = zzxx.zzf();
@@ -58,7 +58,7 @@ public final class zzaj extends zzg {
             zzf.zzf(zzdn.zza(zzpp.zzh().zzi(zzd, 0, zzd.length), zzqmVar));
         } else {
             if (!(zzatVar instanceof zzak)) {
-                throw new gq2();
+                throw new kp2();
             }
             zzyt zza2 = ((zzak) zzatVar).zza();
             zzqm zzqmVar3 = this.zzb;
@@ -95,7 +95,7 @@ public final class zzaj extends zzg {
             }
         }
         Collection values = map.values();
-        ArrayList arrayList2 = new ArrayList(bm2.c(values, 10));
+        ArrayList arrayList2 = new ArrayList(fl2.c(values, 10));
         Iterator it = values.iterator();
         while (it.hasNext()) {
             arrayList2.add(zzq((zzat) it.next()));
@@ -105,17 +105,17 @@ public final class zzaj extends zzg {
     }
 
     @Override // com.google.android.recaptcha.internal.zzg
-    public final Object zza(String str, hx2 hx2Var) {
+    public final Object zza(String str, iw2 iw2Var) {
         return zzp(str);
     }
 
     @Override // com.google.android.recaptcha.internal.zzg
-    public final Object zzb(String str, hx2 hx2Var) {
+    public final Object zzb(String str, iw2 iw2Var) {
         return new zzhg(new zzag(this, str, null));
     }
 
     @Override // com.google.android.recaptcha.internal.zzg
-    public final Object zzd(zzxn zzxnVar, hx2 hx2Var) {
+    public final Object zzd(zzxn zzxnVar, iw2 iw2Var) {
         return new zzhg(new zzai(zzxnVar, this, null));
     }
 

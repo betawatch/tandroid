@@ -1,28 +1,27 @@
 // default package
 
-import java.util.concurrent.ThreadFactory;
+import java.util.Set;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class yr2 implements ThreadFactory {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
+public final class yr2 extends mr2 {
+    public Object d;
 
-    public /* synthetic */ yr2(String str, byte b) {
-        this.a = b;
-        this.b = str;
+    public final zr2 u(qg2 qg2Var) {
+        zr2 zr2Var = new zr2(s(), (Set) this.d, this.a, (byte) 0);
+        q(qg2Var, zr2Var);
+        return zr2Var;
     }
 
-    @Override // java.util.concurrent.ThreadFactory
-    public final Thread newThread(Runnable runnable) {
-        byte b = this.a;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                Thread thread = new Thread(runnable, str);
-                thread.setPriority(10);
-                break;
-        }
-        return new Thread(runnable, str);
+    public final zr2 v(qg2 qg2Var) {
+        zr2 zr2Var = new zr2(s(), (Set) this.d, this.a, (byte) 1);
+        q(qg2Var, zr2Var);
+        return zr2Var;
+    }
+
+    public final zr2 w(qg2 qg2Var) {
+        zr2 zr2Var = new zr2(this.a, s(), (String) this.d);
+        q(qg2Var, zr2Var);
+        return zr2Var;
     }
 }

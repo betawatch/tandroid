@@ -1,41 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class q03 extends hv4 implements fu4 {
+public final /* synthetic */ class q03 implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ w03 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ q03(int i, Object obj, Class cls, String str, String str2, int i2, byte b) {
-        super(i, obj, cls, str, str2, i2);
+    public /* synthetic */ q03(w03 w03Var, byte b) {
         this.a = b;
+        this.b = w03Var;
     }
 
-    @Override // fu4
-    public final Object invoke() {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        fgf fgfVar = fgf.a;
+        w03 w03Var = this.b;
         switch (b) {
             case 0:
-                ((r03) this.receiver).getClass();
-                String name = Thread.currentThread().getName();
-                name.getClass();
-                break;
-            case 1:
-                ((r03) this.receiver).getClass();
-                String name2 = Thread.currentThread().getName();
-                name2.getClass();
-                break;
-            case 2:
-                ((r03) this.receiver).getClass();
-                break;
-            case 3:
-                ((tx7) this.receiver).c();
-                break;
+                l13 l13Var = w03Var.f;
+                if (l13Var != null) {
+                    l13Var.B(new b03("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
+                    return;
+                } else {
+                    mt5.e("callback");
+                    throw null;
+                }
             default:
-                ((tx7) this.receiver).c();
-                break;
+                l13 l13Var2 = w03Var.f;
+                if (l13Var2 != null) {
+                    l13Var2.B(new b03("No provider data returned.", (byte) 2));
+                    return;
+                } else {
+                    mt5.e("callback");
+                    throw null;
+                }
         }
-        return fgfVar;
     }
 }

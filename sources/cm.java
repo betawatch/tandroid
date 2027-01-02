@@ -7,7 +7,7 @@ import android.view.View;
 import org.telegram.messenger.a;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class cm extends ClickableSpan {
     public final /* synthetic */ byte a;
@@ -26,41 +26,41 @@ public final class cm extends ClickableSpan {
     public final void onClick(View view) {
         switch (this.a) {
             case 0:
-                qj0 qj0Var = (qj0) this.b;
-                if (qj0Var != null) {
-                    qj0Var.run();
+                pj0 pj0Var = (pj0) this.b;
+                if (pj0Var != null) {
+                    pj0Var.run();
                 }
-                j4h.u(a.b, (String) this.c);
+                i4h.u(a.b, (String) this.c);
                 break;
             case 1:
-                ((gm5) this.b).a((iy) this.c, (ose) this.d);
+                ((ik5) this.b).a((hy) this.c, (tse) this.d);
                 break;
             case 2:
                 bf bfVar = ((bf[]) this.b)[0];
                 if (bfVar != null) {
                     bfVar.dismiss();
                 }
-                j4h.u((Context) this.d, "https://t.me/" + ((String) this.c));
+                i4h.u((Context) this.d, "https://t.me/" + ((String) this.c));
                 break;
             default:
-                sad sadVar = (sad) this.b;
-                boolean z = sadVar.editable;
-                ProfileActivity profileActivity = ((ww8) this.d).e;
+                wad wadVar = (wad) this.b;
+                boolean z = wadVar.editable;
+                ProfileActivity profileActivity = ((qt8) this.d).e;
                 if (!z) {
                     if (profileActivity.x5 != this) {
                         profileActivity.T3(this);
-                        o6e o6eVar = new o6e();
-                        w0c w0cVar = new w0c();
-                        w0cVar.username = sadVar.username;
-                        o6eVar.collectible = w0cVar;
-                        profileActivity.getConnectionsManager().bindRequestToGuid(profileActivity.getConnectionsManager().sendRequest(o6eVar, new pa7(this, sadVar, (byte) 18)), profileActivity.getClassGuid());
+                        t6e t6eVar = new t6e();
+                        bzb bzbVar = new bzb();
+                        bzbVar.username = wadVar.username;
+                        t6eVar.collectible = bzbVar;
+                        profileActivity.getConnectionsManager().bindRequestToGuid(profileActivity.getConnectionsManager().sendRequest(t6eVar, new c87(this, wadVar, (byte) 18)), profileActivity.getClassGuid());
                         break;
                     }
                 } else {
                     profileActivity.T3(null);
                     String str = profileActivity.getMessagesController().S2 + "/" + ((String) this.c);
-                    iqb iqbVar = profileActivity.I2;
-                    if (iqbVar == null || !iqbVar.noforwards) {
+                    jlb jlbVar = profileActivity.I2;
+                    if (jlbVar == null || !jlbVar.noforwards) {
                         pm.g(str);
                         profileActivity.P.j(56, 0L, null);
                         break;
@@ -74,7 +74,7 @@ public final class cm extends ClickableSpan {
     public final void updateDrawState(TextPaint textPaint) {
         switch (this.a) {
             case 0:
-                textPaint.setColor(ave.u0(ave.Rc, (wue) this.d));
+                textPaint.setColor(eve.u0(eve.Rc, (ave) this.d));
                 textPaint.setUnderlineText(false);
                 break;
             case 1:
@@ -99,10 +99,10 @@ public final class cm extends ClickableSpan {
         this.d = obj3;
     }
 
-    public cm(ww8 ww8Var, sad sadVar, String str) {
+    public cm(qt8 qt8Var, wad wadVar, String str) {
         this.a = (byte) 3;
-        this.d = ww8Var;
-        this.b = sadVar;
+        this.d = qt8Var;
+        this.b = wadVar;
         this.c = str;
     }
 }

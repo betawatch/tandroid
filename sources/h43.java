@@ -2,31 +2,36 @@
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class h43 extends AnimatorListenerAdapter {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ k43 e;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j43 b;
 
-    public h43(k43 k43Var, boolean z, boolean z2, boolean z3, boolean z4) {
-        this.e = k43Var;
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
-        this.d = z4;
+    public /* synthetic */ h43(j43 j43Var, byte b) {
+        this.a = b;
+        this.b = j43Var;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
-        k43 k43Var = this.e;
-        k43Var.J = false;
-        if (this.a) {
-            return;
+        byte b = this.a;
+        j43 j43Var = this.b;
+        switch (b) {
+            case 0:
+                j43Var.f();
+                break;
+            default:
+                j43Var.a(false);
+                j43Var.j = 0.0f;
+                o59 o59Var = j43Var.n;
+                o59Var.setCustomEmojiEnterProgress(Utilities.i(0.0f, 1.0f, 0.0f));
+                o59Var.setSkipDraw(false);
+                j43Var.c.setVisibility(8);
+                j43Var.f();
+                break;
         }
-        k43Var.d(this.b, this.c, this.d, true);
     }
 }

@@ -1,15 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public interface aag {
-    void b(boolean z);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class aag {
+    public final c9g a;
+    public final bag[] b;
+    public final double c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final hag g;
+    public final boolean h;
+    public final boolean i;
 
-    void c();
+    public aag(c9g c9gVar, bag[] bagVarArr, double d, int i, int i2, float f, float f2, int i3, int i4, int i5, hag hagVar, boolean z, boolean z2) {
+        this.g = hagVar;
+        this.h = z;
+        this.i = z2;
+        this.a = c9gVar;
+        this.b = bagVarArr;
+        this.c = d;
+        this.d = i;
+        this.e = i2;
+        this.f = i5;
+    }
 
-    void d();
-
-    void k();
-
-    void setCursor(String str);
+    public final boolean a() {
+        if (this.a.e()) {
+            for (bag bagVar : this.b) {
+                if (bagVar.a.e()) {
+                }
+            }
+            return true;
+        }
+        return false;
+    }
 }

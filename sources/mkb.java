@@ -1,26 +1,26 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public abstract class mkb extends TLObject {
-    public long bot_id;
-    public int flags;
-    public boolean has_settings;
-    public boolean inactive;
-    public boolean request_write_access;
-    public String short_name;
-    public boolean show_in_attach_menu;
-    public boolean show_in_side_menu;
-    public boolean side_menu_disclaimer_needed;
-    public ArrayList<wkb> peer_types = new ArrayList<>();
-    public ArrayList<okb> icons = new ArrayList<>();
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class mkb extends sib {
+    public boolean new_value;
 
-    public static mkb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (mkb) TLObject.TLdeserialize("AttachMenuBot", i != -928371502 ? i != -653423106 ? i != -381896846 ? null : new rkb() : new qkb() : new TLRPC.TL_attachMenuBot_layer162(), inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channelAdminLogEventActionToggleForum";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.new_value = inputSerializedData.readBool(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(46949251);
+        outputSerializedData.writeBool(this.new_value);
     }
 }

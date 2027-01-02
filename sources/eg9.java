@@ -1,161 +1,81 @@
 // default package
 
-import android.app.Activity;
-import android.app.Application;
-import android.app.Fragment;
-import android.os.Build;
-import android.os.Bundle;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public class eg9 extends Fragment {
+public final class eg9 extends yef {
     public static final /* synthetic */ int b = 0;
-    public ej4 a;
 
-    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-    public static final class a implements Application.ActivityLifecycleCallbacks {
-        public static final dg9 Companion = new dg9();
-
-        public static final void registerIn(Activity activity) {
-            Companion.getClass();
-            dg9.a(activity);
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityCreated(Activity activity, Bundle bundle) {
-            activity.getClass();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityDestroyed(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPaused(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPostCreated(Activity activity, Bundle bundle) {
-            activity.getClass();
-            int i = eg9.b;
-            cg9.a(activity, m66.ON_CREATE);
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPostResumed(Activity activity) {
-            activity.getClass();
-            int i = eg9.b;
-            cg9.a(activity, m66.ON_RESUME);
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPostStarted(Activity activity) {
-            activity.getClass();
-            int i = eg9.b;
-            cg9.a(activity, m66.ON_START);
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPreDestroyed(Activity activity) {
-            activity.getClass();
-            int i = eg9.b;
-            cg9.a(activity, m66.ON_DESTROY);
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPrePaused(Activity activity) {
-            activity.getClass();
-            int i = eg9.b;
-            cg9.a(activity, m66.ON_PAUSE);
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPreStopped(Activity activity) {
-            activity.getClass();
-            int i = eg9.b;
-            cg9.a(activity, m66.ON_STOP);
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityResumed(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
-            activity.getClass();
-            bundle.getClass();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityStarted(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityStopped(Activity activity) {
-            activity.getClass();
-        }
+    static {
+        yef.h(new eg9());
     }
 
-    public final void a(m66 m66Var) {
-        if (Build.VERSION.SDK_INT < 29) {
-            Activity activity = getActivity();
-            activity.getClass();
-            cg9.a(activity, m66Var);
-        }
-    }
-
-    @Override // android.app.Fragment
-    public final void onActivityCreated(Bundle bundle) {
-        super.onActivityCreated(bundle);
-        a(m66.ON_CREATE);
-    }
-
-    @Override // android.app.Fragment
-    public final void onDestroy() {
-        super.onDestroy();
-        a(m66.ON_DESTROY);
-        this.a = null;
-    }
-
-    @Override // android.app.Fragment
-    public final void onPause() {
-        super.onPause();
-        a(m66.ON_PAUSE);
-    }
-
-    @Override // android.app.Fragment
-    public final void onResume() {
-        super.onResume();
-        ej4 ej4Var = this.a;
-        if (ej4Var != null) {
-            ((tt8) ej4Var.b).a();
-        }
-        a(m66.ON_RESUME);
-    }
-
-    @Override // android.app.Fragment
-    public final void onStart() {
-        super.onStart();
-        ej4 ej4Var = this.a;
-        if (ej4Var != null) {
-            tt8 tt8Var = (tt8) ej4Var.b;
-            int i = tt8Var.a + 1;
-            tt8Var.a = i;
-            if (i == 1 && tt8Var.d) {
-                tt8Var.f.e(m66.ON_START);
-                tt8Var.d = false;
+    @Override // yef
+    public final void b(View view, zef zefVar, boolean z, jgf jgfVar, ogf ogfVar) {
+        n57 n57Var;
+        x17 x17Var;
+        fg9 fg9Var = (fg9) view;
+        em0 em0Var = (em0) zefVar.H;
+        ki9 ki9Var = (ki9) zefVar.I;
+        fg9Var.a = em0Var;
+        fg9Var.W = ki9Var;
+        fg9Var.Q = md6.a0;
+        fg9Var.c(em0Var);
+        fg9Var.J.e();
+        dsb j = fg9Var.j();
+        if (fg9Var.b0 != j) {
+            fg9Var.b0 = j;
+            if (j == null) {
+                n57Var = null;
+            } else {
+                lgc lgcVar = new lgc();
+                lgcVar.out = true;
+                lgcVar.id = -Long.valueOf(j.id).hashCode();
+                lgcVar.peer_id = new umc();
+                umc umcVar = new umc();
+                lgcVar.from_id = umcVar;
+                ylc ylcVar = lgcVar.peer_id;
+                int i = fg9Var.n;
+                long e = yhf.h(i).e();
+                ylcVar.user_id = e;
+                umcVar.user_id = e;
+                lgcVar.date = (int) (System.currentTimeMillis() / 1000);
+                lgcVar.message = "";
+                kec kecVar = new kec();
+                lgcVar.media = kecVar;
+                kecVar.flags |= 3;
+                kecVar.document = j;
+                lgcVar.flags |= 768;
+                em0 em0Var2 = fg9Var.a;
+                if (em0Var2 != null && (x17Var = em0Var2.g) != null && !TextUtils.isEmpty(x17Var.e)) {
+                    lgcVar.attachPath = fg9Var.a.g.e;
+                }
+                n57Var = new n57(i, lgcVar, false, true);
             }
+            fg9Var.a0 = n57Var;
         }
-        a(m66.ON_START);
+        fg9Var.h(j);
+        fg9Var.l();
+        if (fg9Var.R) {
+            fg9Var.m(false);
+        }
+        fg9Var.requestLayout();
+        fg9Var.invalidate();
     }
 
-    @Override // android.app.Fragment
-    public final void onStop() {
-        super.onStop();
-        a(m66.ON_STOP);
+    @Override // yef
+    public final View d(Context context, a89 a89Var, int i, ave aveVar) {
+        fg9 fg9Var = new fg9(i, aveVar, context);
+        fg9Var.setBackground(new zg9(eve.u0(eve.X5, aveVar)));
+        fg9Var.d0 = true;
+        return fg9Var;
+    }
+
+    @Override // yef
+    public final boolean f() {
+        return false;
     }
 }

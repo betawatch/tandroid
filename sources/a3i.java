@@ -8,8 +8,8 @@ import java.util.HashSet;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public abstract class a3i {
     public static int a = 198684;
     public static int b = 204383;
@@ -26,13 +26,13 @@ public abstract class a3i {
     public static volatile boolean m;
     public static HashSet n;
 
-    public static void a(yjf yjfVar) {
+    public static void a(xjf xjfVar) {
         HashSet hashSet = n;
         if (hashSet == null) {
             hashSet = new HashSet();
             n = hashSet;
         }
-        hashSet.add(yjfVar);
+        hashSet.add(xjfVar);
     }
 
     public static int b() {
@@ -40,7 +40,7 @@ public abstract class a3i {
         if (!m && (l == 0 || elapsedRealtime - l > 60000)) {
             m = true;
             l = elapsedRealtime;
-            Utilities.e.b(new hp3((byte) 21));
+            Utilities.e.b(new yn3((byte) 21));
         }
         return k;
     }
@@ -85,13 +85,13 @@ public abstract class a3i {
         }
         int d2 = d(false);
         if ((i2 & 16388) > 0) {
-            i2 = (i2 & (-16389)) | (zhf.n() ? 4 : TLObject.FLAG_14);
+            i2 = (i2 & (-16389)) | (yhf.n() ? 4 : TLObject.FLAG_14);
         }
         if ((i2 & 8200) > 0) {
-            i2 = (i2 & (-8201)) | (zhf.n() ? 8 : TLObject.FLAG_13);
+            i2 = (i2 & (-8201)) | (yhf.n() ? 8 : TLObject.FLAG_13);
         }
         if ((i2 & 4112) > 0) {
-            i2 = (i2 & (-4113)) | (zhf.n() ? 16 : TLObject.FLAG_12);
+            i2 = (i2 & (-4113)) | (yhf.n() ? 16 : TLObject.FLAG_12);
         }
         return (d2 & i2) > 0;
     }
@@ -104,14 +104,14 @@ public abstract class a3i {
     public static void g() {
         int i2 = c;
         int i3 = f;
-        if (oia.o() == 0) {
+        if (yda.o() == 0) {
             i2 = a;
             i3 = d;
-        } else if (oia.o() == 1) {
+        } else if (yda.o() == 1) {
             i2 = b;
             i3 = e;
         }
-        SharedPreferences g1 = gg7.g1();
+        SharedPreferences g1 = rd7.g1();
         if (!g1.contains("lite_mode6")) {
             if (g1.contains("lite_mode5")) {
                 i2 = g1.getInt("lite_mode5", i2) & (-262145);
@@ -132,7 +132,7 @@ public abstract class a3i {
                 }
             } else {
                 if (g1.contains("light_mode")) {
-                    i2 = (g1.getInt("light_mode", oia.o() == 0 ? 1 : 0) & 1) > 0 ? a : c;
+                    i2 = (g1.getInt("light_mode", yda.o() == 0 ? 1 : 0) & 1) > 0 ? a : c;
                 }
                 if (g1.contains("loopStickers")) {
                     i2 = g1.getBoolean("loopStickers", true) ? i2 | 2 : i2 & (-3);
@@ -165,11 +165,11 @@ public abstract class a3i {
             if (intExtra < 0 || intExtra2 <= 0) {
                 return;
             }
-            int b2 = o3i.b(Math.round((intExtra * 100.0f) / intExtra2), 0, 100);
+            int b2 = s3i.b(Math.round((intExtra * 100.0f) / intExtra2), 0, 100);
             l = SystemClock.elapsedRealtime();
             if (k != b2) {
                 k = b2;
-                pm.h3(new hp3((byte) 22));
+                pm.h3(new yn3((byte) 22));
             }
         }
     }
@@ -180,12 +180,12 @@ public abstract class a3i {
             en.s();
         }
         if ((i4 & 32) > 0) {
-            int[] iArr = ijb.t;
-            ijb.z = e(32);
-            ave.t1(true);
+            int[] iArr = aeb.t;
+            aeb.z = e(32);
+            eve.t1(true);
         }
-        if (o3h.a(i4, 256) || o3h.a(i4, 262144)) {
-            j35.f();
+        if (h3h.a(i4, 256) || h3h.a(i4, 262144)) {
+            n15.f();
         }
     }
 
@@ -196,11 +196,11 @@ public abstract class a3i {
             i(0, d(true));
         }
         if (n != null) {
-            pm.h3(new tn3((byte) 3, z));
+            pm.h3(new km3((byte) 3, z));
         }
     }
 
     public static void k() {
-        gg7.g1().edit().putInt("lite_mode6", i).putInt("lite_mode_battery_level", g).apply();
+        rd7.g1().edit().putInt("lite_mode6", i).putInt("lite_mode_battery_level", g).apply();
     }
 }

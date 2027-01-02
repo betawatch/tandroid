@@ -12,9 +12,9 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class uv extends FrameLayout implements zse {
+public final class uv extends FrameLayout implements ete {
     public final pv a;
     public final xs b;
     public gx c;
@@ -24,17 +24,17 @@ public final class uv extends FrameLayout implements zse {
     public int h;
     public int n;
     public boolean r;
-    public jkc s;
+    public bjc s;
     public final tv w;
-    public final iy x;
+    public final hy x;
     public final /* synthetic */ l y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uv(l lVar, Activity activity, iy iyVar) {
+    public uv(l lVar, Activity activity, hy hyVar) {
         super(activity);
         this.y = lVar;
         this.w = new tv(this);
-        this.x = iyVar;
+        this.x = hyVar;
         byte b = 0;
         pv pvVar = new pv(b, activity, this);
         this.a = pvVar;
@@ -46,12 +46,12 @@ public final class uv extends FrameLayout implements zse {
         xs xsVar = new xs(this, b2);
         this.b = xsVar;
         pvVar.setAdapter(xsVar);
-        addView(pvVar, g2i.c(-2.0f, -1));
+        addView(pvVar, f2i.c(-2.0f, -1));
         setWillNotDraw(false);
     }
 
-    @Override // zse
-    public final void f(ArrayList arrayList) {
+    @Override // ete
+    public final void i(ArrayList arrayList) {
         gx gxVar = this.c;
         if (gxVar != null) {
             arrayList.add(gxVar);
@@ -80,11 +80,11 @@ public final class uv extends FrameLayout implements zse {
         super.onDetachedFromWindow();
         gx gxVar = this.c;
         if (gxVar != null) {
-            gxVar.h(this);
+            gxVar.f(this);
         }
         gx gxVar2 = this.d;
         if (gxVar2 != null) {
-            gxVar2.h(this);
+            gxVar2.f(this);
         }
     }
 
@@ -116,7 +116,7 @@ public final class uv extends FrameLayout implements zse {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(rf6.M0(2131754891, null));
+        StringBuilder sb = new StringBuilder(md6.M0(2131754891, null));
         if (this.c != null) {
             sb.append(", ");
             sb.append(this.c.d.getText());
@@ -145,13 +145,13 @@ public final class uv extends FrameLayout implements zse {
         int i4 = 1;
         this.r = true;
         int size = View.MeasureSpec.getSize(i);
-        jkc jkcVar = this.s;
-        if (jkcVar != null) {
-            if (jkcVar.level > 0) {
+        bjc bjcVar = this.s;
+        if (bjcVar != null) {
+            if (bjcVar.level > 0) {
                 int M2 = pm.M(18.0f) + pm.M(r15 * 14);
                 this.e = M2;
                 this.f = M2;
-                i3 = qp8.C(18.0f, M2, size);
+                i3 = qm8.C(18.0f, M2, size);
                 M = i3;
             } else {
                 this.e = 0;
@@ -165,30 +165,30 @@ public final class uv extends FrameLayout implements zse {
             int measuredHeight = pvVar.getMeasuredHeight();
             int M3 = pm.M(8.0f) + measuredHeight;
             this.h = M3;
-            jkc jkcVar2 = this.s;
-            urc urcVar = jkcVar2.caption.text;
+            bjc bjcVar2 = this.s;
+            qrc qrcVar = bjcVar2.caption.text;
             HashSet hashSet = l.g1;
             Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
             l lVar = this.y;
             uvVar = this;
-            gx n = l.n(lVar, uvVar, null, urcVar, M, M3, jkcVar2, alignment, 0, this.x);
+            gx n = l.n(lVar, uvVar, null, qrcVar, M, M3, bjcVar2, alignment, 0, this.x);
             uvVar.c = n;
             if (n != null) {
                 int height = uvVar.c.d.getHeight() + pm.M(4.0f);
                 uvVar.n = height;
-                measuredHeight = dd8.v(4.0f, height, measuredHeight);
+                measuredHeight = s98.u(4.0f, height, measuredHeight);
                 gx gxVar = uvVar.c;
                 gxVar.s = uvVar.f;
                 gxVar.w = uvVar.h;
             } else {
                 uvVar.n = 0;
             }
-            jkc jkcVar3 = uvVar.s;
-            urc urcVar2 = jkcVar3.caption.credit;
+            bjc bjcVar3 = uvVar.s;
+            qrc qrcVar2 = bjcVar3.caption.credit;
             if (uvVar.x.K) {
-                alignment = o3b.a();
+                alignment = pya.a();
             }
-            gx n2 = l.n(lVar, uvVar, null, urcVar2, M, 0, jkcVar3, alignment, 0, uvVar.x);
+            gx n2 = l.n(lVar, uvVar, null, qrcVar2, M, 0, bjcVar3, alignment, 0, uvVar.x);
             uvVar.d = n2;
             if (n2 != null) {
                 measuredHeight += uvVar.d.d.getHeight() + pm.M(4.0f);
@@ -197,8 +197,8 @@ public final class uv extends FrameLayout implements zse {
                 gxVar2.w = uvVar.h + uvVar.n;
             }
             int M4 = pm.M(16.0f) + measuredHeight;
-            jkc jkcVar4 = uvVar.s;
-            i4 = (jkcVar4.level <= 0 || jkcVar4.bottom) ? M4 : pm.M(8.0f) + M4;
+            bjc bjcVar4 = uvVar.s;
+            i4 = (bjcVar4.level <= 0 || bjcVar4.bottom) ? M4 : pm.M(8.0f) + M4;
         } else {
             uvVar = this;
         }

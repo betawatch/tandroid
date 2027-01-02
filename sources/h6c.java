@@ -2,53 +2,25 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class h6c extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public int flags;
-    public String home_mcc_mnc;
-    public int sim_state;
-    public int slot_index;
-    public int subscription_id;
-
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public class h6c extends g6c {
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "inputSimBindDiagnosticSubscription";
+        return "inputUser";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.subscription_id = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.slot_index = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.sim_state = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.home_mcc_mnc = inputSerializedData.readString(z);
-        }
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(619505180);
-        int flag = TLObject.setFlag(this.flags, 4, this.home_mcc_mnc != null);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt32(this.subscription_id);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.slot_index);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt32(this.sim_state);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeString(this.home_mcc_mnc);
-        }
+        outputSerializedData.writeInt32(-233744186);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeInt64(this.access_hash);
     }
 }

@@ -1,67 +1,44 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.text.TextUtils;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ycf extends ig4 {
-    public final /* synthetic */ edf Y;
+public final class ycf extends tv9 {
+    public final /* synthetic */ ddf f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ycf(edf edfVar, int i, mx mxVar) {
-        super(5, i, mxVar);
-        this.Y = edfVar;
+    public ycf(ddf ddfVar, Context context, ave aveVar) {
+        super(context, 14.0f, aveVar);
+        this.f = ddfVar;
     }
 
-    @Override // ig4
-    public final boolean A1() {
-        edf edfVar = this.Y;
-        return edfVar.n.getAdapter() == edfVar.w;
-    }
-
-    @Override // l86
-    public final boolean X0() {
-        return rf6.a0;
-    }
-
-    @Override // va5, l86, cc9
-    public final int n0(int i, xh2 xh2Var, oc9 oc9Var) {
-        int i2;
-        View m;
-        edf edfVar = this.Y;
-        if (edfVar.R) {
-            return super.n0(i, xh2Var, oc9Var);
+    @Override // tv9
+    public final void a(String str) {
+        k2b k2bVar = this.f.w;
+        wq9 wq9Var = k2bVar.W;
+        int i = k2bVar.c;
+        if (k2bVar.R != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(k2bVar.R, true);
+            k2bVar.R = 0;
         }
-        int i3 = 0;
-        if (edfVar.P != null) {
-            return 0;
+        if (k2bVar.S != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(k2bVar.S, true);
+            k2bVar.S = 0;
         }
-        if (edfVar.Q) {
-            while (true) {
-                i2 = 1;
-                if (i3 >= r()) {
-                    break;
-                }
-                mx mxVar = edfVar.n;
-                View q = q(i3);
-                mxVar.getClass();
-                int U = RecyclerView.U(q);
-                if (U < 1) {
-                    i2 = U;
-                    break;
-                }
-                i3++;
-            }
-            if (i2 == 0 && (m = edfVar.r.m(i2)) != null && m.getTop() - i > pm.M(58.0f)) {
-                i = m.getTop() - pm.M(58.0f);
-            }
+        if (TextUtils.isEmpty(str)) {
+            k2bVar.V = null;
+            k2bVar.J.clear();
+            k2bVar.M.clear();
+            k2bVar.I.clear();
+            k2bVar.e.S(false);
+            k2bVar.f();
+        } else {
+            k2bVar.V = str.toLowerCase();
         }
-        return super.n0(i, xh2Var, oc9Var);
-    }
-
-    @Override // va5, l86, cc9
-    public final boolean x0() {
-        return false;
+        pm.r(wq9Var);
+        pm.i3(wq9Var, 300L);
     }
 }

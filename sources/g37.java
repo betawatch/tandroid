@@ -1,92 +1,68 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.Surface;
-import android.view.SurfaceHolder;
+import android.content.DialogInterface;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.Window;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class g37 implements SurfaceHolder {
-    public final Surface a;
-    public final Rect b;
-    public SurfaceHolder.Callback c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class g37 implements DialogInterface.OnKeyListener, DialogInterface.OnClickListener, DialogInterface.OnDismissListener, y37 {
+    public f37 a;
+    public cf b;
+    public u86 c;
 
-    public g37(Surface surface, int i, int i2) {
-        Rect rect = new Rect();
-        this.b = rect;
-        this.a = surface;
-        rect.set(0, 0, i, i2);
+    @Override // y37
+    public final void b(f37 f37Var, boolean z) {
+        cf cfVar;
+        if ((z || f37Var == this.a) && (cfVar = this.b) != null) {
+            cfVar.dismiss();
+        }
     }
 
-    @Override // android.view.SurfaceHolder
-    public final void addCallback(SurfaceHolder.Callback callback) {
-        this.c = callback;
-    }
-
-    @Override // android.view.SurfaceHolder
-    public final Surface getSurface() {
-        return this.a;
-    }
-
-    @Override // android.view.SurfaceHolder
-    public final Rect getSurfaceFrame() {
-        return this.b;
-    }
-
-    @Override // android.view.SurfaceHolder
-    public final boolean isCreating() {
+    @Override // y37
+    public final boolean o1(f37 f37Var) {
         return false;
     }
 
-    @Override // android.view.SurfaceHolder
-    public final Canvas lockCanvas() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // android.view.SurfaceHolder
-    public final void removeCallback(SurfaceHolder.Callback callback) {
-        if (this.c == callback) {
-            this.c = null;
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        f37 f37Var = this.a;
+        u86 u86Var = this.c;
+        t86 t86Var = u86Var.f;
+        if (t86Var == null) {
+            t86Var = new t86(u86Var);
+            u86Var.f = t86Var;
         }
+        f37Var.q(t86Var.getItem(i), null, 0);
     }
 
-    @Override // android.view.SurfaceHolder
-    public final void setFixedSize(int i, int i2) {
-        this.b.set(0, 0, i, i2);
-        SurfaceHolder.Callback callback = this.c;
-        if (callback != null) {
-            callback.surfaceChanged(this, 1, i, i2);
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        this.c.b(this.a, true);
+    }
+
+    @Override // android.content.DialogInterface.OnKeyListener
+    public final boolean onKey(DialogInterface dialogInterface, int i, KeyEvent keyEvent) {
+        Window window;
+        View decorView;
+        KeyEvent.DispatcherState keyDispatcherState;
+        View decorView2;
+        KeyEvent.DispatcherState keyDispatcherState2;
+        f37 f37Var = this.a;
+        if (i == 82 || i == 4) {
+            if (keyEvent.getAction() == 0 && keyEvent.getRepeatCount() == 0) {
+                Window window2 = this.b.getWindow();
+                if (window2 != null && (decorView2 = window2.getDecorView()) != null && (keyDispatcherState2 = decorView2.getKeyDispatcherState()) != null) {
+                    keyDispatcherState2.startTracking(keyEvent, this);
+                    return true;
+                }
+            } else if (keyEvent.getAction() == 1 && !keyEvent.isCanceled() && (window = this.b.getWindow()) != null && (decorView = window.getDecorView()) != null && (keyDispatcherState = decorView.getKeyDispatcherState()) != null && keyDispatcherState.isTracking(keyEvent)) {
+                f37Var.c(true);
+                dialogInterface.dismiss();
+                return true;
+            }
         }
-    }
-
-    @Override // android.view.SurfaceHolder
-    public final Canvas lockCanvas(Rect rect) {
-        throw new UnsupportedOperationException();
-    }
-
-    public g37(Surface surface) {
-        this.b = new Rect();
-        this.a = surface;
-    }
-
-    @Override // android.view.SurfaceHolder
-    public final void setSizeFromLayout() {
-    }
-
-    @Override // android.view.SurfaceHolder
-    public final void setFormat(int i) {
-    }
-
-    @Override // android.view.SurfaceHolder
-    public final void setKeepScreenOn(boolean z) {
-    }
-
-    @Override // android.view.SurfaceHolder
-    public final void setType(int i) {
-    }
-
-    @Override // android.view.SurfaceHolder
-    public final void unlockCanvasAndPost(Canvas canvas) {
+        return f37Var.performShortcut(i, keyEvent, 0);
     }
 }

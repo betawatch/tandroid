@@ -1,34 +1,33 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Bitmap;
-import android.view.View;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public interface pu5 {
-    boolean B();
+public final /* synthetic */ class pu5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ n7 b;
 
-    boolean C(int[] iArr);
+    public /* synthetic */ pu5(n7 n7Var, byte b) {
+        this.a = b;
+        this.b = n7Var;
+    }
 
-    void L(ds6 ds6Var, bmf bmfVar, boolean z, int i, boolean z2, long j);
-
-    boolean N();
-
-    boolean U(int[] iArr);
-
-    void a0(ArrayList arrayList);
-
-    float d();
-
-    int getClassGuid();
-
-    View getFragmentView();
-
-    Activity getParentActivity();
-
-    void u(Bitmap bitmap);
-
-    boolean z();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        n7 n7Var = this.b;
+        switch (b) {
+            case 0:
+                pm.J3(n7Var);
+                break;
+            case 1:
+                pm.J3(n7Var);
+                break;
+            case 2:
+                pm.J3(n7Var);
+                break;
+            default:
+                pm.J3(n7Var);
+                break;
+        }
+    }
 }

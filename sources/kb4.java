@@ -1,27 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class kb4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xb4 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class kb4 extends zl0 {
+    public char g;
+    public int h;
+    public int i;
+    public String j;
+    public String k;
 
-    public /* synthetic */ kb4(xb4 xb4Var, byte b) {
-        this.a = b;
-        this.b = xb4Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xb4 xb4Var = this.b;
-        switch (b) {
-            case 0:
-                xb4Var.C();
-                break;
-            default:
-                xb4Var.requestLayout();
-                break;
-        }
+    @Override // wk6
+    public final void a(fzg fzgVar) {
+        fzgVar.f(this);
     }
 }

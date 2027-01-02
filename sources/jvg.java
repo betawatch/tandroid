@@ -1,37 +1,51 @@
 // default package
 
-import j$.util.Objects;
-import java.util.AbstractMap;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class jvg extends tsg {
-    public final /* synthetic */ qvg c;
+public final class jvg extends ftg {
+    public final transient rkg c;
+    public final transient Object[] d;
+    public final transient int e;
 
-    public jvg(qvg qvgVar) {
-        this.c = qvgVar;
+    public jvg(rkg rkgVar, Object[] objArr, int i) {
+        this.c = rkgVar;
+        this.d = objArr;
+        this.e = i;
     }
 
-    @Override // java.util.List
-    public final /* bridge */ /* synthetic */ Object get(int i) {
-        qvg qvgVar = this.c;
-        bgi.a(i, qvgVar.e);
-        Object[] objArr = qvgVar.d;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        Objects.requireNonNull(obj);
-        Object obj2 = objArr[i2 + 1];
-        Objects.requireNonNull(obj2);
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    @Override // vrg
+    public final int c(Object[] objArr) {
+        return k().c(objArr);
     }
 
-    @Override // csg
-    public final boolean l() {
-        return true;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.c.get(key))) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return k().listIterator(0);
+    }
+
+    @Override // ftg
+    public final msg n() {
+        return new cvg(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final int size() {
-        return this.c.e;
+        return this.e;
     }
 }

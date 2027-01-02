@@ -1,37 +1,29 @@
 // default package
 
-import android.widget.SeekBar;
+import android.media.session.MediaSessionManager;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class oy6 implements SeekBar.OnSeekBarChangeListener {
-    public final js6 a = new js6(this, (byte) 2);
-    public final /* synthetic */ qy6 b;
-
-    public oy6(qy6 qy6Var) {
-        this.b = qy6Var;
-    }
-
-    @Override // android.widget.SeekBar.OnSeekBarChangeListener
-    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
-        if (z) {
-            xz6 xz6Var = (xz6) seekBar.getTag();
-            short s = qy6.J0;
-            xz6Var.j(i);
+public class oy6 extends ny6 {
+    @Override // ny6
+    public final zz6 c() {
+        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
+        zz6 zz6Var = new zz6();
+        String packageName = currentControllerInfo.getPackageName();
+        if (packageName == null) {
+            tag.j("package shouldn't be null");
+            return null;
         }
-    }
-
-    @Override // android.widget.SeekBar.OnSeekBarChangeListener
-    public final void onStartTrackingTouch(SeekBar seekBar) {
-        qy6 qy6Var = this.b;
-        if (qy6Var.g0 != null) {
-            qy6Var.e0.removeCallbacks(this.a);
+        if (TextUtils.isEmpty(packageName)) {
+            ld6.l("packageName should be nonempty");
+            return null;
         }
-        qy6Var.g0 = (xz6) seekBar.getTag();
+        zz6Var.a = new b07(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
+        return zz6Var;
     }
 
-    @Override // android.widget.SeekBar.OnSeekBarChangeListener
-    public final void onStopTrackingTouch(SeekBar seekBar) {
-        this.b.e0.postDelayed(this.a, 500L);
+    @Override // ny6
+    public final void d(zz6 zz6Var) {
     }
 }

@@ -1,148 +1,72 @@
 // default package
 
-import android.content.ActivityNotFoundException;
-import android.content.Intent;
-import android.graphics.RectF;
-import android.net.Uri;
-import android.view.View;
-import java.util.ArrayList;
+import android.os.Bundle;
 import org.telegram.messenger.MediaController;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
-import org.telegram.ui.ExternalActionActivity;
 import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class u20 implements View.OnClickListener {
+public final /* synthetic */ class u20 implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ d40 b;
+    public final /* synthetic */ n57 c;
 
-    public /* synthetic */ u20(byte b) {
+    public /* synthetic */ u20(d40 d40Var, n57 n57Var, byte b) {
         this.a = b;
+        this.b = d40Var;
+        this.c = n57Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        n57 n57Var = this.c;
+        d40 d40Var = this.b;
+        switch (b) {
             case 0:
-                if (!MediaController.x().E0) {
-                    if (!MediaController.x().G()) {
-                        MediaController.x().P(MediaController.x().y0, true);
+                md7 md7Var = d40Var.o2;
+                if (md7Var != null) {
+                    dsb a = md7Var.a();
+                    md7Var.c.remove(n57Var);
+                    if (md7Var.a() != a) {
+                        md7Var.e();
+                    }
+                    if (!d40Var.o2.c.isEmpty()) {
+                        jq7.f(d40Var.a).k(jq7.a4, d40Var.o2);
                         break;
                     } else {
-                        MediaController.x().Q(MediaController.x().y0);
+                        MediaController.x().j();
+                        d40Var.dismiss();
                         break;
                     }
                 }
                 break;
-            case 1:
-                break;
-            case 2:
-                e R = LaunchActivity.R();
-                if (R != null) {
-                    R.presentFragment(new PremiumPreviewFragment(0, "contact"));
-                    break;
-                }
-                break;
-            case 3:
-                i15.c1(false, null);
-                break;
-            case 4:
-                ArrayList arrayList = ExternalActionActivity.y;
-                break;
-            case 5:
-            case 6:
-                break;
-            case 7:
-                float[] fArr = FragmentContextView.Z0;
-                MediaController x = MediaController.x();
-                bof bofVar = x.I0;
-                if (bofVar != null) {
-                    bofVar.r0(false);
-                }
-                x.l0();
-                x.h();
-                z77 z77Var = x.y0;
-                if (z77Var != null) {
-                    ws7 f = ws7.f(z77Var.K1);
-                    z77 z77Var2 = x.y0;
-                    f.k(ws7.i2, Integer.valueOf(z77Var2 != null ? z77Var2.j1() : 0));
-                    break;
-                }
-                break;
-            case 8:
-                PhotoViewer.q0().b(1.0f, 0.0f, 0.0f, false);
-                break;
-            case 9:
-                String str = LaunchActivity.I1;
-                break;
-            case 10:
-                view.setVisibility(8);
-                break;
-            case 11:
-                e T = LaunchActivity.T();
-                if (T != null) {
-                    T.presentFragment(new wzf());
-                    break;
-                }
-                break;
-            case 12:
-                e T2 = LaunchActivity.T();
-                if (T2 != null) {
-                    T2.presentFragment(new wzf());
-                    break;
-                }
-                break;
-            case 13:
-                PhotoViewer.q0().b(1.0f, 0.0f, 0.0f, false);
-                break;
-            case 14:
-                RectF rectF = ProfileActivity.o7;
-                try {
-                    view.getContext().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("https://fragment.com")));
-                    break;
-                } catch (ActivityNotFoundException e) {
-                    qe4.g(e, true);
-                    return;
-                }
-            case 15:
-            case 16:
-                break;
-            case 17:
-                ((bh2) view).c(!r5.b(), true);
-                break;
             default:
-                VoIPService sharedInstance = VoIPService.getSharedInstance();
-                if (sharedInstance == null) {
-                    duf.b();
-                    break;
-                } else {
-                    sharedInstance.hangUp();
-                    break;
+                LaunchActivity launchActivity = d40Var.y2;
+                int i = yhf.w0;
+                int i2 = d40Var.a;
+                if (i != i2) {
+                    launchActivity.P0(i2);
                 }
+                Bundle bundle = new Bundle();
+                long E0 = n57.E0(n57Var.k);
+                if (pth.B(E0)) {
+                    bundle.putInt("enc_id", (int) (E0 & 4294967295L));
+                } else if (pth.D(E0)) {
+                    bundle.putLong("user_id", E0);
+                } else {
+                    jlb O0 = rd7.w1(d40Var.a).O0(Long.valueOf(-E0));
+                    if (O0 != null && O0.migrated_to != null) {
+                        bundle.putLong("migrated_to", E0);
+                        E0 = -O0.migrated_to.channel_id;
+                    }
+                    bundle.putLong("chat_id", -E0);
+                }
+                bundle.putInt("message_id", n57Var.j1());
+                jq7.f(d40Var.a).k(4, new Object[0]);
+                launchActivity.v0(new ku1(bundle), false, false);
+                d40Var.dismiss();
+                break;
         }
-    }
-
-    public /* synthetic */ u20(Object obj, byte b) {
-        this.a = b;
-    }
-
-    private final void a(View view) {
-    }
-
-    private final void b(View view) {
-    }
-
-    private final void c(View view) {
-    }
-
-    private final void d(View view) {
-    }
-
-    private final void e(View view) {
     }
 }

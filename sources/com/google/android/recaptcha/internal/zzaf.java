@@ -4,9 +4,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-final class zzaf extends ajb implements vu4 {
+final class zzaf extends sdb implements bt4 {
     int zza;
     final /* synthetic */ zzaj zzb;
     final /* synthetic */ String zzc;
@@ -14,33 +14,33 @@ final class zzaf extends ajb implements vu4 {
     private /* synthetic */ Object zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzaf(zzaj zzajVar, String str, zzhk zzhkVar, hx2 hx2Var) {
-        super(2, hx2Var);
+    public zzaf(zzaj zzajVar, String str, zzhk zzhkVar, iw2 iw2Var) {
+        super(2, iw2Var);
         this.zzb = zzajVar;
         this.zzc = str;
         this.zzd = zzhkVar;
     }
 
-    @Override // ih0
-    public final hx2 create(Object obj, hx2 hx2Var) {
-        zzaf zzafVar = new zzaf(this.zzb, this.zzc, this.zzd, hx2Var);
+    @Override // hh0
+    public final iw2 create(Object obj, iw2 iw2Var) {
+        zzaf zzafVar = new zzaf(this.zzb, this.zzc, this.zzd, iw2Var);
         zzafVar.zze = obj;
         return zzafVar;
     }
 
-    @Override // vu4
+    @Override // bt4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzaf) create((cy2) obj, (hx2) obj2)).invokeSuspend(fgf.a);
+        return ((zzaf) create((cx2) obj, (iw2) obj2)).invokeSuspend(egf.a);
     }
 
-    @Override // ih0
+    @Override // hh0
     public final Object invokeSuspend(Object obj) {
         zzxx zzp;
         List list;
         int i = this.zza;
-        x7i.b(obj);
+        d8i.b(obj);
         if (i == 0) {
-            cy2 cy2Var = (cy2) this.zze;
+            cx2 cx2Var = (cx2) this.zze;
             ArrayList arrayList = new ArrayList();
             zzaj zzajVar = this.zzb;
             String str = this.zzc;
@@ -55,18 +55,18 @@ final class zzaf extends ajb implements vu4 {
             }
             int size = arrayList3.size();
             for (int i2 = 0; i2 < size; i2++) {
-                arrayList2.add(w4h.b(cy2Var, new zzae(this.zzd, (zzar) arrayList3.get(i2), str, arrayList, null)));
+                arrayList2.add(v4h.b(cx2Var, new zzae(this.zzd, (zzar) arrayList3.get(i2), str, arrayList, null)));
             }
-            xy5[] xy5VarArr = (xy5[]) arrayList2.toArray(new xy5[0]);
-            xy5[] xy5VarArr2 = (xy5[]) Arrays.copyOf(xy5VarArr, xy5VarArr.length);
+            vw5[] vw5VarArr = (vw5[]) arrayList2.toArray(new vw5[0]);
+            vw5[] vw5VarArr2 = (vw5[]) Arrays.copyOf(vw5VarArr, vw5VarArr.length);
             this.zza = 1;
-            Object c = i2h.c(xy5VarArr2, this);
-            dy2 dy2Var = dy2.a;
-            if (c == dy2Var) {
-                return dy2Var;
+            Object c = b2h.c(vw5VarArr2, this);
+            dx2 dx2Var = dx2.a;
+            if (c == dx2Var) {
+                return dx2Var;
             }
         }
         zzp = this.zzb.zzp(this.zzc);
-        return new pi9(zzp);
+        return new ue9(zzp);
     }
 }

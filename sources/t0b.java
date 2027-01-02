@@ -1,87 +1,71 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.ContextThemeWrapper;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class t0b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sy0[] b;
-    public final /* synthetic */ long c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public abstract class t0b extends View {
+    public final Paint a;
+    private final Path b;
 
-    public /* synthetic */ t0b(sy0[] sy0VarArr, long j, byte b) {
-        this.a = b;
-        this.b = sy0VarArr;
-        this.c = j;
+    public t0b(ContextThemeWrapper contextThemeWrapper) {
+        super(contextThemeWrapper);
+        Paint paint = new Paint();
+        this.a = paint;
+        this.b = new Path();
+        paint.setColor(-1);
+        paint.setAlpha(40);
+        setLayerType(2, null);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        sy0[] sy0VarArr = this.b;
-        switch (b) {
-            case 0:
-                sy0VarArr[0].dismiss();
-                e T = LaunchActivity.T();
-                if (T != null) {
-                    T.presentFragment(wu1.ra(j));
-                    break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float M = pm.M(10.0f);
+        float f = M * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        canvas.save();
+        RectF rectF = pm.P;
+        float f2 = M + measuredWidth;
+        rectF.set(M, M, f2, f2);
+        rectF.offset(0.0f, (measuredHeight - rectF.height()) / 2.0f);
+        float f3 = measuredWidth / 7.0f;
+        this.b.rewind();
+        this.b.addRoundRect(rectF, f3, f3, Path.Direction.CW);
+        canvas.clipPath(this.b);
+        int M2 = pm.M(10.0f);
+        canvas.save();
+        canvas.translate(rectF.left, rectF.top);
+        float f4 = M2;
+        int width = ((int) (rectF.width() / f4)) + 1;
+        int height = ((int) (rectF.height() / f4)) + 1;
+        for (int i = 0; i < height; i++) {
+            canvas.save();
+            int i2 = 0;
+            while (i2 < width) {
+                int i3 = i2 % 2;
+                if (!(i3 == 0 && i % 2 == 0) && (i3 == 0 || i % 2 == 0)) {
+                    canvas2 = canvas;
+                } else {
+                    canvas2 = canvas;
+                    canvas2.drawRect(0.0f, 0.0f, f4, f4, this.a);
                 }
-                break;
-            case 1:
-                sy0VarArr[0].dismiss();
-                e T2 = LaunchActivity.T();
-                if (T2 != null) {
-                    T2.presentFragment(new fc(j));
-                    break;
-                }
-                break;
-            case 2:
-                sy0VarArr[0].dismiss();
-                e T3 = LaunchActivity.T();
-                if (T3 != null) {
-                    T3.presentFragment(ProfileActivity.m3(j));
-                    break;
-                }
-                break;
-            case 3:
-                sy0VarArr[0].dismiss();
-                e T4 = LaunchActivity.T();
-                if (T4 != null) {
-                    T4.presentFragment(ProfileActivity.m3(j));
-                    break;
-                }
-                break;
-            case 4:
-                sy0VarArr[0].dismiss();
-                e T5 = LaunchActivity.T();
-                if (T5 != null) {
-                    T5.presentFragment(ProfileActivity.m3(j));
-                    break;
-                }
-                break;
-            case 5:
-                sy0VarArr[0].dismiss();
-                e T6 = LaunchActivity.T();
-                if (T6 != null) {
-                    T6.presentFragment(wu1.ra(j));
-                    break;
-                }
-                break;
-            default:
-                sy0 sy0Var = sy0VarArr[0];
-                if (sy0Var != null) {
-                    sy0Var.dismiss();
-                }
-                e T7 = LaunchActivity.T();
-                if (T7 != null) {
-                    T7.presentFragment(wu1.ra(j));
-                    break;
-                }
-                break;
+                canvas2.translate(f4, 0.0f);
+                i2++;
+                canvas = canvas2;
+            }
+            Canvas canvas3 = canvas;
+            canvas3.restore();
+            canvas3.translate(0.0f, f4);
         }
+        Canvas canvas4 = canvas;
+        canvas4.restore();
+        canvas4.restore();
     }
 }

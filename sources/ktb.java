@@ -1,58 +1,31 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ktb extends gtb {
-    @Override // gtb, org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-2013265921);
-        this.flags = readInt32;
-        this.creator = TLObject.hasFlag(readInt32, 1);
-        this.left = TLObject.hasFlag(this.flags, 4);
-        this.broadcast = TLObject.hasFlag(this.flags, 32);
-        this.verified = TLObject.hasFlag(this.flags, 128);
-        this.megagroup = TLObject.hasFlag(this.flags, 256);
-        this.restricted = TLObject.hasFlag(this.flags, 512);
-        this.signatures = TLObject.hasFlag(this.flags, 2048);
-        this.min = TLObject.hasFlag(this.flags, TLObject.FLAG_12);
-        this.scam = TLObject.hasFlag(this.flags, TLObject.FLAG_19);
-        this.has_link = TLObject.hasFlag(this.flags, TLObject.FLAG_20);
-        this.has_geo = TLObject.hasFlag(this.flags, TLObject.FLAG_21);
-        this.slowmode_enabled = TLObject.hasFlag(this.flags, TLObject.FLAG_22);
-        this.call_active = TLObject.hasFlag(this.flags, TLObject.FLAG_23);
-        this.call_not_empty = TLObject.hasFlag(this.flags, 16777216);
-        this.fake = TLObject.hasFlag(this.flags, 33554432);
-        this.gigagroup = TLObject.hasFlag(this.flags, 67108864);
-        this.id = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
-            this.access_hash = inputSerializedData.readInt64(z);
+public final class ktb extends jtb {
+    public final /* synthetic */ byte a;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        switch (this.a) {
+            case 0:
+                return "emailVerifyPurposeLoginChange";
+            default:
+                return "emailVerifyPurposePassport";
         }
-        this.title = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.username = inputSerializedData.readString(z);
-        }
-        this.photo = wsb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.date = inputSerializedData.readInt32(z);
-        inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 512)) {
-            this.restriction_reason = Vector.deserialize(inputSerializedData, new une((byte) 4), z);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_14)) {
-            this.admin_rights = jqb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 32768)) {
-            this.banned_rights = TLRPC.TL_chatBannedRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 262144)) {
-            this.default_banned_rights = TLRPC.TL_chatBannedRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 131072)) {
-            this.participants_count = inputSerializedData.readInt32(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        switch (this.a) {
+            case 0:
+                outputSerializedData.writeInt32(1383932651);
+                break;
+            default:
+                outputSerializedData.writeInt32(-1141565819);
+                break;
         }
     }
 }

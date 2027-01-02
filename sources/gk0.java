@@ -1,9 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public interface gk0 {
-    fk0 b(ec3 ec3Var, long j);
+public final class gk0 extends c1f {
+    public final int c;
+    public final int d;
 
-    void c();
+    public gk0(c1f c1fVar, int i, int i2) {
+        super(c1fVar);
+        this.c = i;
+        this.d = i2;
+    }
+
+    @Override // c1f
+    public final void a(fl0 fl0Var, byte[] bArr) {
+        int i = 0;
+        while (true) {
+            int i2 = this.d;
+            if (i >= i2) {
+                return;
+            }
+            if (i == 0 || (i == 31 && i2 <= 62)) {
+                fl0Var.b(31, 5);
+                if (i2 > 62) {
+                    fl0Var.b(i2 - 31, 16);
+                } else if (i == 0) {
+                    fl0Var.b(Math.min(i2, 31), 5);
+                } else {
+                    fl0Var.b(i2 - 31, 5);
+                }
+            }
+            fl0Var.b(bArr[this.c + i], 8);
+            i++;
+        }
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("<");
+        sb.append(this.c);
+        sb.append("::");
+        sb.append((r1 + this.d) - 1);
+        sb.append('>');
+        return sb.toString();
+    }
 }

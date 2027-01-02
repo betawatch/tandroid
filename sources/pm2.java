@@ -1,6 +1,126 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public interface pm2 {
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class pm2 extends FrameLayout {
+    public final ImageView a;
+    public final wo b;
+    public final Paint c;
+    public final Paint d;
+    public boolean e;
+    public int f;
+    public float h;
+    public ValueAnimator n;
+
+    public pm2(Context context, sm0 sm0Var) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.h = 1.0f;
+        bai.a(this);
+        wo woVar = new wo(false, true, true);
+        this.b = woVar;
+        woVar.u(-9866632);
+        woVar.w(pm.M(9.0f));
+        woVar.setCallback(this);
+        woVar.x(pm.r1("fonts/num.otf"));
+        woVar.K = true;
+        paint.setColor(-14670806);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        FrameLayout frameLayout = new FrameLayout(context);
+        gbb gbbVar = new gbb();
+        gbbVar.a = sm0Var;
+        gbbVar.a();
+        gbbVar.g.setColor(-14670806);
+        gbbVar.invalidateSelf();
+        gbbVar.f = pm.M(1.0f);
+        frameLayout.setBackground(gbbVar);
+        addView(frameLayout, f2i.e(40, 40, 17));
+        ImageView m = vd4.m(context, R.drawable.menu_comments);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        m.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
+        frameLayout.addView(m, f2i.e(20, 20, 17));
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setImageResource(R.drawable.menu_comments_arrow);
+        imageView.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
+        frameLayout.addView(imageView, f2i.e(20, 20, 17));
+        imageView.setPivotX(pm.M(10.27f));
+        imageView.setPivotY(pm.M(9.58f));
+    }
+
+    public final void a(boolean z, boolean z2) {
+        if (z2 && this.e == z) {
+            return;
+        }
+        this.e = z;
+        ImageView imageView = this.a;
+        if (z2) {
+            qm8.u(imageView.animate().rotation(z ? 0.0f : 180.0f), q33.h, 420L);
+        } else {
+            imageView.setRotation(z ? 0.0f : 180.0f);
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), jq7.d4, 31);
+        super.dispatchDraw(canvas);
+        float f = this.h;
+        wo woVar = this.b;
+        float i = woVar.i() * f;
+        float max = Math.max(pm.M(12.0f), woVar.c() + pm.M(6.0f));
+        canvas.save();
+        RectF rectF = pm.P;
+        rectF.set(getWidth() - max, 0.0f, getWidth(), pm.M(13.0f));
+        canvas.scale(i, i, rectF.centerX(), rectF.centerY());
+        rectF.inset(-pm.M(2.0f), -pm.M(2.0f));
+        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.d);
+        rectF.set(getWidth() - max, 0.0f, getWidth(), pm.M(13.0f));
+        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.c);
+        canvas.translate(((max - woVar.c()) / 2.0f) + rectF.left, pm.M(7.0f));
+        woVar.draw(canvas);
+        canvas.restore();
+        canvas.restore();
+    }
+
+    public void setCount(int i) {
+        this.b.t(i <= 0 ? "" : md6.E(i, ','), true, true);
+        if (this.f != i) {
+            ValueAnimator valueAnimator = this.n;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.n = null;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.n = ofFloat;
+            ofFloat.addUpdateListener(new ds1(this, (byte) 18));
+            this.n.addListener(new ve2((Object) this, (byte) 4));
+            b50.p(2.5f, this.n);
+            this.n.setDuration(200L);
+            this.n.start();
+            this.f = i;
+        }
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.b || super.verifyDrawable(drawable);
+    }
 }

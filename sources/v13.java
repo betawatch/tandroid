@@ -1,44 +1,74 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class v13 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z13 b;
-    public final /* synthetic */ e13 c;
+import android.content.Intent;
+import android.os.Bundle;
+import android.os.CancellationSignal;
+import android.os.Parcel;
+import android.os.ResultReceiver;
+import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
+import java.util.Collections;
+import java.util.LinkedHashSet;
+import java.util.Set;
+import java.util.concurrent.Executor;
 
-    public /* synthetic */ v13(z13 z13Var, e13 e13Var, byte b) {
-        this.a = b;
-        this.b = z13Var;
-        this.c = e13Var;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class v13 {
+    public static final q13 a = new q13();
+    public static final Set b;
+    public static final boolean c;
+    public static final /* synthetic */ int d = 0;
+
+    static {
+        Set set;
+        Integer[] numArr = {7, 20};
+        int length = numArr.length;
+        if (length == 0) {
+            set = p24.a;
+        } else if (length != 1) {
+            set = new LinkedHashSet(vm6.b(numArr.length));
+            for (Integer num : numArr) {
+                set.add(num);
+            }
+        } else {
+            set = Collections.singleton(numArr[0]);
+            set.getClass();
+        }
+        b = set;
+        c = true;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.c;
-        z13 z13Var = this.b;
-        switch (b) {
-            case 0:
-                p23 p23Var = z13Var.f;
-                if (p23Var != null) {
-                    p23Var.f(obj);
-                    return;
-                } else {
-                    lv5.f("callback");
-                    throw null;
-                }
-            default:
-                p23 p23Var2 = z13Var.f;
-                if (p23Var2 == null) {
-                    lv5.f("callback");
-                    throw null;
-                }
-                if (obj == null) {
-                    obj = new d13("No provider data returned", (byte) 2);
-                }
-                p23Var2.f(obj);
-                return;
+    public static void a(ResultReceiver resultReceiver, Intent intent, String str) {
+        resultReceiver.getClass();
+        intent.putExtra("TYPE", str);
+        intent.putExtra("ACTIVITY_REQUEST_CODE", c ? 1 : 0);
+        intent.putExtra("RESULT_RECEIVER", c(resultReceiver));
+        intent.setFlags(65536);
+    }
+
+    public static boolean b(Bundle bundle, bt4 bt4Var, Executor executor, l13 l13Var, CancellationSignal cancellationSignal) {
+        executor.getClass();
+        l13Var.getClass();
+        if (!bundle.getBoolean("FAILURE_RESPONSE")) {
+            return false;
         }
+        Object invoke = bt4Var.invoke(bundle.getString("EXCEPTION_TYPE"), bundle.getString("EXCEPTION_MESSAGE"));
+        CredentialProviderPlayServicesImpl.Companion.getClass();
+        if (j23.a(cancellationSignal)) {
+            return true;
+        }
+        executor.execute(new mu2((Object) l13Var, invoke, (byte) 18));
+        return true;
+    }
+
+    public static ResultReceiver c(ResultReceiver resultReceiver) {
+        Parcel obtain = Parcel.obtain();
+        obtain.getClass();
+        resultReceiver.getClass();
+        resultReceiver.writeToParcel(obtain, 0);
+        obtain.setDataPosition(0);
+        ResultReceiver resultReceiver2 = (ResultReceiver) ResultReceiver.CREATOR.createFromParcel(obtain);
+        obtain.recycle();
+        return resultReceiver2;
     }
 }

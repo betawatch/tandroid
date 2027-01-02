@@ -1,14 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public enum c2f extends s3f {
+public enum c2f extends w3f {
     public c2f() {
-        super("ScriptDataDoubleEscapeEnd", 32);
+        super("CharacterReferenceInData", 1);
     }
 
-    @Override // s3f
-    public final void c(c1f c1fVar, fl1 fl1Var) {
-        s3f.a(c1fVar, fl1Var, s3f.O, s3f.V);
+    @Override // w3f
+    public final void c(g1f g1fVar, yk1 yk1Var) {
+        int[] c = g1fVar.c(null, false);
+        if (c == null) {
+            g1fVar.f('&');
+        } else {
+            g1fVar.h(new String(c, 0, c.length));
+        }
+        g1fVar.c = w3f.a;
     }
 }

@@ -1,108 +1,88 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import j$.util.Objects;
-import java.util.regex.Pattern;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.view.View;
+import com.google.firebase.components.ComponentRegistrar;
+import java.nio.charset.Charset;
+import java.util.List;
+import org.webrtc.JniCommon;
+import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class an2 implements TextWatcher {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class an2 implements wjf, fq2, te, NativeLifecycleLock.NativeDisposer, r9f, t05, j96 {
     public final /* synthetic */ byte a;
-    public final Object b;
-    public Object c;
-    public final /* synthetic */ ViewGroup d;
 
-    public an2(bn2 bn2Var) {
-        this.a = (byte) 0;
-        this.d = bn2Var;
-        this.b = Pattern.compile("^[0-9a-fA-F]*$");
+    @Override // fq2
+    public final List a(ComponentRegistrar componentRegistrar) {
+        return componentRegistrar.getComponents();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:32:0x00d4  */
-    @Override // android.text.TextWatcher
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void afterTextChanged(Editable editable) {
-        long parseLong;
-        int i;
+    @Override // r9f
+    public final Object apply(Object obj) {
+        x73.b.getClass();
+        return lz2.a.X((jz2) obj).getBytes(Charset.forName("UTF-8"));
+    }
+
+    @Override // t05
+    public final void d(kmf kmfVar) {
+        dog.e("DebugViewShaderProgram", "Exception caught by errorListener.", kmfVar);
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
+    public final void dispose(long j) {
+        JniCommon.nativeReleaseRef(j);
+    }
+
+    @Override // wjf
+    public final Boolean f(zef zefVar, View view, Integer num, Float f, Float f2) {
         byte b = this.a;
-        ViewGroup viewGroup = this.d;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                bn2 bn2Var = (bn2) viewGroup;
-                cn2 cn2Var = bn2Var.f;
-                EditTextBoldCursor editTextBoldCursor = bn2Var.d;
-                if (!bn2Var.e && ((String) this.c) != null && editable != null && !TextUtils.isEmpty(editable) && !Objects.equals(((String) this.c).toString(), editable.toString())) {
-                    String obj2 = editable.toString();
-                    if (obj2.length() > 8) {
-                        editTextBoldCursor.setText(obj2.substring(2, 8).toUpperCase());
-                        editTextBoldCursor.setSelection(8);
-                        break;
-                    } else if (((Pattern) obj).matcher(editable).find()) {
-                        int length = obj2.length();
-                        if (length != 3) {
-                            if (length == 6) {
-                                i = ((int) Long.parseLong(obj2, 16)) - 16777216;
-                            } else if (length != 8) {
-                                i = cn2Var.o1;
-                            } else {
-                                parseLong = Long.parseLong(obj2, 16);
-                            }
-                            if (i == cn2Var.o1) {
-                                cn2Var.z0(i, 5);
-                                break;
-                            }
-                        } else {
-                            parseLong = Long.parseLong("FF" + obj2.charAt(0) + obj2.charAt(0) + obj2.charAt(1) + obj2.charAt(1) + obj2.charAt(2) + obj2.charAt(2), 16);
-                        }
-                        i = (int) parseLong;
-                        if (i == cn2Var.o1) {
-                        }
-                    }
-                }
+        return Boolean.FALSE;
+    }
+
+    @Override // j96
+    public final void invoke(Object obj) {
+        dl dlVar = (dl) obj;
+        switch (this.a) {
+            case 21:
+                dlVar.getClass();
+                break;
+            case 22:
+                dlVar.getClass();
+                break;
+            case 23:
+                dlVar.getClass();
+                break;
+            case 24:
+                dlVar.getClass();
+                break;
+            case 25:
+                dlVar.getClass();
+                break;
+            case 26:
+                dlVar.getClass();
+                break;
+            case 27:
+                dlVar.getClass();
+                break;
+            case 28:
+                dlVar.getClass();
                 break;
             default:
-                ((ImageView) obj).setVisibility(editable.length() > 0 ? 0 : 8);
-                ((eu6) this.c).run();
-                ((mk3) viewGroup).scrollTo(0, 0);
+                dlVar.getClass();
                 break;
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
-            case 0:
-                this.c = charSequence.toString();
-                break;
-        }
+    @Override // te
+    public final void r(bf bfVar, int i) {
+        bfVar.dismiss();
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    public /* synthetic */ an2(byte b) {
+        this.a = b;
     }
 
-    public an2(ImageView imageView, eu6 eu6Var, mk3 mk3Var) {
-        this.a = (byte) 1;
-        this.b = imageView;
-        this.c = eu6Var;
-        this.d = mk3Var;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    public /* synthetic */ an2(cl clVar, String str, long j, long j2) {
+        this.a = (byte) 27;
     }
 }

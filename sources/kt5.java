@@ -1,6 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.os.IInterface;
+import com.google.android.gms.tasks.TaskCompletionSource;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public interface kt5 {
+public final class kt5 extends tcg implements IInterface {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ TaskCompletionSource c;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kt5(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 7, false);
+        this.b = b;
+        this.c = taskCompletionSource;
+        attachInterface(this, "com.google.android.gms.identitycredentials.internal.IIdentityCredentialCallbacks");
+    }
 }

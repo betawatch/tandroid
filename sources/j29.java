@@ -1,30 +1,115 @@
 // default package
 
-import android.content.ClipboardManager;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j29 implements ClipboardManager.OnPrimaryClipChangedListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
+public final class j29 extends FrameLayout implements xue {
+    public final md0 a;
+    public final ImageReceiver b;
+    public final TextView c;
+    public final TextView d;
+    public final cg2 e;
+    private final Path f;
+    public final Paint h;
+    public final ave n;
+    public final int[] r;
+    public boolean s;
 
-    public /* synthetic */ j29(e eVar, byte b) {
-        this.a = b;
-        this.b = eVar;
+    public j29(Context context, ave aveVar) {
+        super(context);
+        this.a = new md0((ave) null);
+        this.b = new ImageReceiver(this);
+        this.f = new Path();
+        this.h = new Paint(1);
+        this.r = new int[1];
+        this.n = aveVar;
+        setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setSingleLine();
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        fwe.X(textView, eve.A6, aveVar);
+        textView.setTypeface(pm.o());
+        textView.setTextSize(1, 16.0f);
+        boolean z = md6.a0;
+        addView(textView, f2i.d(-1, -2.0f, 7, z ? 40.0f : 78.0f, 10.33f, z ? 78.0f : 40.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setLines(2);
+        textView2.setEllipsize(truncateAt);
+        fwe.X(textView2, eve.t6, aveVar);
+        textView2.setTextSize(1, 15.0f);
+        boolean z2 = md6.a0;
+        addView(textView2, f2i.d(-1, -2.0f, 7, z2 ? 40.0f : 78.0f, 32.0f, z2 ? 78.0f : 40.0f, 0.0f));
+        cg2 cg2Var = new cg2(21, aveVar, getContext());
+        this.e = cg2Var;
+        cg2Var.b(-1, eve.X5, eve.e7);
+        cg2Var.setDrawUnchecked(false);
+        cg2Var.setDrawBackgroundAsArc(3);
+        addView(cg2Var, f2i.i(24.0f, 24.0f, 8388659, 33.0f, 25.0f, 0.0f, 0.0f));
     }
 
-    @Override // android.content.ClipboardManager.OnPrimaryClipChangedListener
-    public final void onPrimaryClipChanged() {
-        byte b = this.a;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                ((n29) eVar).j0();
-                break;
-            default:
-                ((m3g) eVar).r0(true);
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float measuredWidth = md6.a0 ? getMeasuredWidth() - pm.M(65.0f) : pm.M(9.0f);
+        float M = pm.M(11.33f);
+        float M2 = pm.M(56.0f);
+        float M3 = pm.M(56.0f);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.g0(measuredWidth, M, M2, M3);
+        imageReceiver.g(canvas);
+        super.onDraw(canvas);
+        canvas.drawPath(this.f, this.h);
+        if (this.s) {
+            Paint V0 = eve.V0(this.n);
+            if (V0 == null) {
+                V0 = eve.h0;
+            }
+            canvas.drawRect(pm.M(md6.a0 ? 0.0f : 78.0f), getMeasuredHeight() - 1, getWidth() - pm.M(md6.a0 ? 78.0f : 0.0f), getMeasuredHeight(), V0);
         }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(78.0f) + (this.s ? 1 : 0), TLObject.FLAG_30));
+        Paint.Style style = Paint.Style.STROKE;
+        Paint paint = this.h;
+        paint.setStyle(style);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(pm.O(1.66f));
+        paint.setColor(eve.q1(0.85f, eve.u0(eve.t6, this.n)));
+        this.f.rewind();
+        float measuredHeight = getMeasuredHeight() / 2.0f;
+        float O = md6.a0 ? pm.O(29.66f) : getMeasuredWidth() - pm.O(24.33f);
+        this.f.moveTo(O, measuredHeight - pm.O(5.66f));
+        this.f.lineTo((pm.O(5.33f) * (md6.a0 ? -1 : 1)) + O, measuredHeight);
+        this.f.lineTo(O, pm.O(5.66f) + measuredHeight);
+    }
+
+    @Override // xue
+    public final void updateColors() {
+        try {
+            this.h.setColor(eve.q1(0.85f, eve.u0(eve.t6, this.n)));
+            invalidate();
+        } catch (Exception e) {
+            xc4.g(e, true);
+        }
+    }
+
+    @Override // xue
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

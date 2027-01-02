@@ -1,10 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class v0f extends x0f {
-    @Override // zx5
-    public final String toString() {
-        return "</" + z() + ">";
+public class v0f extends xv5 {
+    public String e;
+
+    @Override // xv5
+    public final xv5 s() {
+        this.e = null;
+        return this;
+    }
+
+    @Override // xv5
+    public String toString() {
+        return this.e;
     }
 }

@@ -1,49 +1,49 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ng6 extends wg6 {
-    public boolean h0;
-    public final /* synthetic */ vg6 i0;
+public final /* synthetic */ class ng6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bi6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ng6(vg6 vg6Var, Context context, int i, long j, wue wueVar, boolean z, boolean z2) {
-        super(context, i, j, false, wueVar, false, z, z2);
-        this.i0 = vg6Var;
-        this.h0 = true;
+    public /* synthetic */ ng6(bi6 bi6Var, byte b) {
+        this.a = b;
+        this.b = bi6Var;
     }
 
-    @Override // wg6
-    public final void J() {
-        this.i0.J0(null);
-    }
-
-    @Override // wg6
-    public final void N(ArrayList arrayList) {
-        int i;
-        vg6 vg6Var = this.i0;
-        z77 z77Var = vg6Var.M0;
-        if (z77Var != null && z77Var.Q3()) {
-            if (arrayList != null) {
-                i = 0;
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    qg6 qg6Var = (qg6) arrayList.get(i2);
-                    if (qg6Var != null && !iif.D(qg6Var.c)) {
-                        i++;
-                    }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        bi6 bi6Var = this.b;
+        switch (b) {
+            case 0:
+                bi6Var.R.m();
+                break;
+            case 1:
+                bi6Var.S = null;
+                bi6Var.T = null;
+                bi6Var.o(true);
+                bi6Var.e.m(null, null, bi6Var.f, null);
+                ti1 ti1Var = bi6Var.n;
+                n39 n39Var = bi6Var.O;
+                ti1Var.setAnimation(n39Var);
+                n39Var.I(0);
+                bi6Var.Q = true;
+                break;
+            case 2:
+                bi6Var.Q = true;
+                break;
+            default:
+                EditTextBoldCursor editTextBoldCursor = bi6Var.c;
+                if (editTextBoldCursor != null) {
+                    editTextBoldCursor.requestFocus();
+                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                    pm.J3(editTextBoldCursor);
+                    break;
                 }
-            } else {
-                i = 0;
-            }
-            if (this.h0 && i == 1) {
-                vg6Var.t0 = ((qg6) arrayList.get(0)).a;
-            }
-            this.h0 = false;
-            vg6Var.Z.setVisibility(i != 1 ? 8 : 0);
+                break;
         }
-        super.N(arrayList);
     }
 }

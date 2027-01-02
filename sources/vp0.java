@@ -1,45 +1,52 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class vp0 extends View {
-    public final /* synthetic */ byte a = 0;
-    public final mi2 b;
+public final class vp0 extends na {
+    public final String c;
+    public final yfb d;
+    public dpc e;
+    public boolean f;
+    public final int g;
 
-    public vp0(Activity activity) {
-        super(activity);
-        this.b = new mi2(pm.M(30.0f), pm.M(3.0f), ave.v0(null, ave.g5, false));
+    public vp0(yfb yfbVar, boolean z, int i) {
+        super(5, true);
+        this.d = yfbVar;
+        this.f = z;
+        this.g = i;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        mi2 mi2Var = this.b;
-        switch (b) {
-            case 0:
-                mi2Var.setBounds(0, 0, getWidth(), getHeight());
-                mi2Var.b(ave.v0(null, ave.g5, false));
-                mi2Var.setAlpha(ws7.d4);
-                mi2Var.draw(canvas);
-                invalidate();
-                super.onDraw(canvas);
-                break;
-            default:
-                int M = pm.M(1.0f);
-                mi2Var.setBounds(M, M, (getWidth() - M) - M, (getHeight() - M) - M);
-                mi2Var.draw(canvas);
-                invalidate();
-                break;
+    public final boolean equals(Object obj) {
+        dpc dpcVar;
+        boolean z = this.f;
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || vp0.class != obj.getClass()) {
+            return false;
+        }
+        vp0 vp0Var = (vp0) obj;
+        yfb yfbVar = vp0Var.d;
+        boolean z2 = vp0Var.f;
+        dpc dpcVar2 = this.e;
+        if (dpcVar2 != null && (dpcVar = vp0Var.e) != null) {
+            return dpcVar2.id == dpcVar.id && z == z2;
+        }
+        yfb yfbVar2 = this.d;
+        if (yfbVar2 == null || yfbVar == null) {
+            return true;
+        }
+        return yfbVar2.id.hashCode() == yfbVar.id.hashCode() && z == z2 && this.g == vp0Var.g;
     }
 
-    public vp0(Context context) {
-        super(context);
-        this.b = new mi2(pm.M(36.0f), pm.M(2.0f), -13522392);
+    public final int hashCode() {
+        return Objects.hash(this.c, this.d, this.e, Boolean.valueOf(this.f), Integer.valueOf(this.g));
+    }
+
+    public vp0(int i, String str) {
+        super(i, false);
+        this.c = str;
     }
 }

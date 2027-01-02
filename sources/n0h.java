@@ -1,42 +1,42 @@
 // default package
 
 import android.os.IBinder;
-import android.os.IInterface;
+import android.os.Messenger;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class n0h extends w45 {
-    @Override // bi0
-    public final /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public final class n0h implements Parcelable {
+    public static final Parcelable.Creator<n0h> CREATOR = new wmg(17);
+    public final Messenger a;
+
+    public n0h(IBinder iBinder) {
+        this.a = new Messenger(iBinder);
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == null) {
+            return false;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cloudmessaging.internal.ICloudMessagingService");
-        return queryLocalInterface instanceof p6h ? (p6h) queryLocalInterface : new p6h(iBinder);
+        try {
+            return this.a.getBinder().equals(((n0h) obj).a.getBinder());
+        } catch (ClassCastException unused) {
+            return false;
+        }
     }
 
-    @Override // bi0
-    public final sa4[] f() {
-        return iyg.b;
+    public final int hashCode() {
+        return this.a.getBinder().hashCode();
     }
 
-    @Override // bi0
-    public final int i() {
-        return 261200000;
-    }
-
-    @Override // bi0
-    public final String l() {
-        return "com.google.android.gms.cloudmessaging.internal.ICloudMessagingService";
-    }
-
-    @Override // bi0
-    public final String n() {
-        return "com.google.android.gms.cloudmessaging.service.START";
-    }
-
-    @Override // bi0
-    public final boolean x() {
-        return true;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeStrongBinder(this.a.getBinder());
     }
 }

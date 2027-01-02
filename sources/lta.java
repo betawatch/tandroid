@@ -1,31 +1,31 @@
 // default package
 
-import android.graphics.Paint;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class lta extends c86 {
-    public final Paint q;
-    public int r;
-    public final wue s;
+public final class lta {
+    public hd7 a;
+    public ave b;
+    public int c;
+    public int d;
+    public float e;
 
-    public lta(kl1 kl1Var, wue wueVar) {
-        super(kl1Var, false, null);
-        Paint paint = new Paint();
-        this.q = paint;
-        this.r = 0;
-        this.s = wueVar;
-        this.c.setStrokeWidth(pm.O(1.0f));
-        Paint paint2 = this.c;
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        paint.setStyle(style);
-        this.c.setAntiAlias(false);
-    }
-
-    @Override // c86
-    public final void a() {
-        super.a();
-        this.r = en2.f(0.3f, ave.u0(ave.X5, this.s), this.m);
+    public final void a(hd7 hd7Var) {
+        this.a = hd7Var;
+        if (hd7Var == null) {
+            this.c = eve.u0(eve.u8, this.b);
+            this.d = eve.u0(eve.m8, this.b);
+            this.c = im2.f(this.e, this.c, 603979776);
+            this.d = im2.f(this.e, this.d, -1);
+            return;
+        }
+        int c = hd7Var.c(eve.I.o());
+        int d = hd7Var.d(eve.I.o());
+        ave aveVar = this.b;
+        int f = im2.f(0.75f, d, c);
+        int u0 = pm.B(f) > 0.721f ? eve.u0(eve.p6, aveVar) : eve.a(0.08f, -0.08f, f);
+        this.c = u0;
+        this.d = pm.B(u0) > 0.721f ? -16777216 : -1;
+        this.c = im2.f(this.e, this.c, 603979776);
+        this.d = im2.f(this.e, this.d, -1);
     }
 }

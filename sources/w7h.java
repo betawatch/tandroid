@@ -1,22 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class w7h {
-    public static final Object a(ux2 ux2Var, Object obj, Object obj2, vu4 vu4Var, hx2 hx2Var) {
-        Object c = hrg.c(ux2Var, obj2);
-        try {
-            mta mtaVar = new mta(hx2Var, ux2Var);
-            pef.a(2, vu4Var);
-            Object invoke = vu4Var.invoke(obj, mtaVar);
-            hrg.a(ux2Var, c);
-            if (invoke == dy2.a) {
-                hx2Var.getClass();
-            }
-            return invoke;
-        } catch (Throwable th) {
-            hrg.a(ux2Var, c);
-            throw th;
+public final class w7h implements vt7 {
+    public static final w7h a = new w7h();
+
+    static {
+        zlg.o(dja.p(skg.class, zlg.k(dja.p(skg.class, zlg.k(dja.p(skg.class, new rjg(1)), 2)), 3)));
+    }
+
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

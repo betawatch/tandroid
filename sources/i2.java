@@ -1,14 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class i2 implements Runnable {
     public final o2 a;
-    public final ib6 b;
+    public final f96 b;
 
-    public i2(o2 o2Var, ib6 ib6Var) {
+    public i2(o2 o2Var, f96 f96Var) {
         this.a = o2Var;
-        this.b = ib6Var;
+        this.b = f96Var;
     }
 
     @Override // java.lang.Runnable

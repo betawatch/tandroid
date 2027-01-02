@@ -1,179 +1,91 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.method.LinkMovementMethod;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.net.Uri;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class wi5 extends FrameLayout {
-    public final ya4 a;
-    public final ui5 b;
-    public final TextView c;
-    public final aa6 d;
-    public final wue e;
-    public final x96 f;
-    public final Paint[] h;
-    public ValueAnimator n;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class wi5 extends xi5 {
+    public static final wi5 o;
+    public final List d;
+    public final List e;
+    public final List f;
+    public final List g;
+    public final List h;
+    public final List i;
+    public final wo4 j;
+    public final List k;
+    public final Map l;
+    public final List m;
+    public final cu3 n;
 
-    public wi5(Context context, wue wueVar) {
-        super(context);
-        this.e = wueVar;
-        LinearLayout j = dd8.j(context, 1);
-        ya4 ya4Var = new ya4(context, 1, 0, (byte) 1);
-        this.a = ya4Var;
-        Bitmap createBitmap = Bitmap.createBitmap(50, 50, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        int i = ave.vk;
-        canvas.drawColor(en2.f(0.5f, ave.u0(i, wueVar), ave.u0(ave.b5, wueVar)));
-        ya4Var.setBackgroundBitmap(createBitmap);
-        lv4 lv4Var = ya4Var.b;
-        lv4Var.z = i;
-        lv4Var.A = ave.uk;
-        lv4Var.b();
-        j.addView(ya4Var, g2i.r(ws7.p2, ws7.p2, 1));
-        ui5 ui5Var = new ui5(this, context);
-        this.b = ui5Var;
-        this.h = new Paint[20];
-        a(0.0f);
-        fya fyaVar = ui5Var.a;
-        fyaVar.q = false;
-        fyaVar.J = false;
-        fyaVar.K = true;
-        fyaVar.H = true;
-        fyaVar.l = new u12(this, (byte) 3);
-        fyaVar.c();
-        ya4Var.setStarParticlesView(ui5Var);
-        TextView textView = new TextView(context);
-        this.c = textView;
-        qp8.w(textView, 1, 22.0f);
-        int i2 = ave.A6;
-        bwe.X(textView, i2, wueVar);
-        textView.setGravity(1);
-        j.addView(textView, g2i.t(-2, -2, 1, 24, -8, 24, 0));
-        x96 x96Var = new x96(this);
-        this.f = x96Var;
-        aa6 aa6Var = new aa6(context, x96Var, wueVar);
-        this.d = aa6Var;
-        aa6Var.setTextSize(1, 15.0f);
-        aa6Var.setGravity(17);
-        bwe.X(aa6Var, i2, wueVar);
-        aa6Var.setMovementMethod(LinkMovementMethod.getInstance());
-        bwe.G(aa6Var, ave.D6, wueVar);
-        aa6Var.setImportantForAccessibility(2);
-        j.addView(aa6Var, g2i.d(-1, -2.0f, 17, 24.0f, 8.0f, 24.0f, 18.0f));
-        setClipChildren(false);
-        addView(ui5Var, g2i.e(-1, 234, 48));
-        addView(j);
-        setWillNotDraw(false);
+    static {
+        List list = Collections.EMPTY_LIST;
+        o = new wi5("", list, list, list, list, list, list, null, list, false, Collections.EMPTY_MAP, list, null);
     }
 
-    public final void a(float f) {
-        int i = ave.uk;
-        wue wueVar = this.e;
-        int u0 = ave.u0(i, wueVar);
-        int u02 = ave.u0(ave.vk, wueVar);
-        int f2 = en2.f(f, u0, -371690);
-        int f3 = en2.f(f, u02, -14281);
-        int i2 = 0;
-        while (true) {
-            Paint[] paintArr = this.h;
-            if (i2 >= paintArr.length) {
-                return;
+    public wi5(String str, List list, List list2, List list3, List list4, List list5, List list6, wo4 wo4Var, List list7, boolean z, Map map, List list8, cu3 cu3Var) {
+        super(str, list, z);
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < list2.size(); i++) {
+            Uri uri = ((vi5) list2.get(i)).a;
+            if (!arrayList.contains(uri)) {
+                arrayList.add(uri);
             }
-            paintArr[i2] = new Paint(1);
-            paintArr[i2].setColorFilter(new PorterDuffColorFilter(en2.f(i2 / (paintArr.length - 1), f2, f3), PorterDuff.Mode.SRC_IN));
-            i2++;
+        }
+        b(arrayList, list3);
+        b(arrayList, list4);
+        b(arrayList, list5);
+        b(arrayList, list6);
+        this.d = DesugarCollections.unmodifiableList(arrayList);
+        this.e = DesugarCollections.unmodifiableList(list2);
+        this.f = DesugarCollections.unmodifiableList(list3);
+        this.g = DesugarCollections.unmodifiableList(list4);
+        this.h = DesugarCollections.unmodifiableList(list5);
+        this.i = DesugarCollections.unmodifiableList(list6);
+        this.j = wo4Var;
+        this.k = list7 != null ? DesugarCollections.unmodifiableList(list7) : null;
+        this.l = DesugarCollections.unmodifiableMap(map);
+        this.m = DesugarCollections.unmodifiableList(list8);
+        this.n = cu3Var;
+    }
+
+    public static void b(ArrayList arrayList, List list) {
+        for (int i = 0; i < list.size(); i++) {
+            Uri uri = ((ui5) list.get(i)).a;
+            if (!arrayList.contains(uri)) {
+                arrayList.add(uri);
+            }
         }
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        x96 x96Var = this.f;
-        if (x96Var != null) {
-            canvas.save();
-            aa6 aa6Var = this.d;
-            canvas.translate(aa6Var.getLeft(), aa6Var.getTop());
-            if (x96Var.g(canvas)) {
-                invalidate();
+    public static ArrayList c(List list, int i, List list2) {
+        ArrayList arrayList = new ArrayList(list2.size());
+        for (int i2 = 0; i2 < list.size(); i2++) {
+            Object obj = list.get(i2);
+            int i3 = 0;
+            while (true) {
+                if (i3 < list2.size()) {
+                    aab aabVar = (aab) list2.get(i3);
+                    if (aabVar.b == i && aabVar.c == i2) {
+                        arrayList.add(obj);
+                        break;
+                    }
+                    i3++;
+                }
             }
-            canvas.restore();
         }
+        return arrayList;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        ya4 ya4Var = this.a;
-        ui5 ui5Var = this.b;
-        ui5Var.setTranslationY(((ya4Var.getMeasuredHeight() / 2.0f) + ya4Var.getTop()) - (ui5Var.getMeasuredHeight() / 2.0f));
-    }
-
-    public void setBoostViaGifsText(iqb iqbVar) {
-        setOutlineProvider(new jk((byte) 5));
-        setClipToOutline(true);
-        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) getLayoutParams();
-        marginLayoutParams.topMargin = -pm.M(6.0f);
-        setLayoutParams(marginLayoutParams);
-        int i = ave.U6;
-        wue wueVar = this.e;
-        bwe.h(i, wueVar, this);
-        this.c.setText(rf6.a0("BoostingBoostsViaGifts", null, 2131753517, new Object[0]));
-        String a0 = rf6.a0(null, null, gd2.V(iqbVar) ? 2131753465 : 2131753460, new Object[0]);
-        aa6 aa6Var = this.d;
-        aa6Var.setText(a0);
-        bwe.X(aa6Var, ave.l5, wueVar);
-    }
-
-    public void setPaused(boolean z) {
-        this.a.setPaused(z);
-        this.b.setPaused(z);
-    }
-
-    public void setStars(final boolean z) {
-        ValueAnimator valueAnimator = this.n;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ya4 ya4Var = this.a;
-        final float f = ya4Var.b.l;
-        final float f2 = z ? 1.0f : 0.0f;
-        this.n = ValueAnimator.ofFloat(0.0f, 1.0f);
-        final float[] fArr = {0.0f};
-        pm.r(ya4Var.i0);
-        ya4Var.a();
-        ya4Var.l();
-        this.n.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: si5
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                wi5 wi5Var = wi5.this;
-                float[] fArr2 = fArr;
-                float f3 = f;
-                float f4 = f2;
-                boolean z2 = z;
-                float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                float f5 = floatValue - fArr2[0];
-                fArr2[0] = floatValue;
-                wi5Var.a.b.l = pm.V1(f3, f4, floatValue);
-                lv4 lv4Var = wi5Var.a.b;
-                lv4Var.f = (f5 * 360.0f * (z2 ? 1 : -1)) + lv4Var.f;
-                wi5Var.a.b.b();
-                wi5Var.a(wi5Var.a.b.l);
-            }
-        });
-        this.n.addListener(new vi5(this, fArr, f, f2, z));
-        this.n.setDuration(680L);
-        this.n.setInterpolator(t43.h);
-        this.n.start();
+    @Override // zg4
+    public final Object a(List list) {
+        ArrayList c = c(this.e, 0, list);
+        List list2 = Collections.EMPTY_LIST;
+        return new wi5(this.a, this.b, c, list2, c(this.g, 1, list), c(this.h, 2, list), list2, this.j, this.k, this.c, this.l, this.m, this.n);
     }
 }

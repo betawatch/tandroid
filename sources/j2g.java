@@ -1,337 +1,291 @@
 // default package
 
-import android.app.Activity;
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.os.Build;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Wallet.c;
+import android.view.animation.LinearInterpolator;
+import java.util.Arrays;
+import java.util.Random;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final class j2g extends mgf implements ss7 {
-    public final ArrayList e = new ArrayList();
-    public boolean f;
+public final class j2g extends View {
+    public ValueAnimator H;
+    public final /* synthetic */ k2g I;
+    public final Paint a;
+    public final char[] b;
+    public final Random c;
+    public final int[] d;
+    public final float[] e;
+    public final float f;
+    public final float h;
+    public final float n;
+    public final float r;
+    public final Paint.FontMetrics s;
+    public String w;
+    public float x;
+    public boolean y;
 
-    public static LinearLayout p0(Activity activity, wue wueVar, int i, String str) {
-        LinearLayout n = of4.n(activity, 0);
-        n.setPadding(0, pm.M(8.0f), 0, pm.M(8.0f));
-        ImageView imageView = new ImageView(activity);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        int i2 = ave.A6;
-        bwe.s(imageView, i2, wueVar, PorterDuff.Mode.SRC_IN);
-        imageView.setImageResource(i);
-        n.addView(imageView, g2i.t(28, 28, 16, 0, 0, 14, 0));
-        TextView textView = new TextView(activity);
-        textView.setTextSize(1, 14.0f);
-        bwe.X(textView, i2, wueVar);
-        textView.setText(pm.X2(str));
-        n.addView(textView, g2i.p(-1, -2, 1.0f, 16));
-        return n;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public j2g(k2g k2gVar, Context context) {
+        super(context);
+        this.I = k2gVar;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new char[1];
+        this.c = new Random();
+        this.d = new int[48];
+        this.e = new float[48];
+        paint.setTypeface(pm.r1("fonts/rmono.ttf"));
+        paint.setTextSize(pm.M(12.0f));
+        this.f = paint.measureText("U");
+        Paint.FontMetrics fontMetrics = paint.getFontMetrics();
+        this.s = fontMetrics;
+        float f = fontMetrics.top;
+        this.n = -f;
+        float f2 = fontMetrics.descent - fontMetrics.ascent;
+        this.h = f2;
+        this.r = (fontMetrics.bottom - f) + f2;
+        setImportantForAccessibility(1);
+        setContentDescription(md6.M0(2131748415, null));
     }
 
-    public static LinearLayout q0(int i, int i2, wue wueVar, Context context, ArrayList arrayList) {
-        LinearLayout j = dd8.j(context, 1);
-        int i3 = i;
-        while (i3 < i2) {
-            LinearLayout linearLayout = new LinearLayout(context);
-            linearLayout.setOrientation(0);
-            linearLayout.setGravity(16);
-            TextView textView = new TextView(context);
-            textView.setTextSize(1, 15.0f);
-            textView.setGravity(8388613);
-            textView.setIncludeFontPadding(false);
-            textView.setLineSpacing(0.0f, 1.0f);
-            bwe.X(textView, ave.t6, wueVar);
-            StringBuilder sb = new StringBuilder();
-            int i4 = i3 + 1;
-            sb.append(i4);
-            sb.append(".");
-            textView.setText(sb.toString());
-            TextView l = dd8.l(linearLayout, textView, g2i.t(26, -2, 8388613, 0, 0, 6, 0), context);
-            l.setTextSize(1, 15.0f);
-            l.setTypeface(pm.o());
-            l.setIncludeFontPadding(false);
-            l.setLineSpacing(0.0f, 1.0f);
-            bwe.X(l, ave.A6, wueVar);
-            l.setText((CharSequence) arrayList.get(i3));
-            linearLayout.addView(l, g2i.o(-2, -2));
-            j.addView(linearLayout, g2i.t(-2, -2, 8388611, 0, i3 != i ? 10 : 0, 0, 0));
-            i3 = i4;
+    public final float a() {
+        String str = this.w;
+        int min = str != null ? Math.min(24, str.length()) : 24;
+        return this.f * (Math.max(0, (min - 1) / 4) + min);
+    }
+
+    public final int b() {
+        int max = Math.max(0, Math.min(24, this.w.length()) - 1);
+        return (((max / 4) + max) * 18) + 560;
+    }
+
+    public final void c(String str, boolean z) {
+        if (TextUtils.isEmpty(str)) {
+            str = null;
         }
-        return j;
-    }
-
-    public static void r0(Activity activity, ArrayList arrayList, wue wueVar, psf psfVar) {
-        sy0 sy0Var;
-        sy0 j = qp8.j(activity, false, 1, wueVar);
-        LinearLayout n = of4.n(activity, 1);
-        LinearLayout linearLayout = new LinearLayout(activity);
-        linearLayout.setOrientation(1);
-        linearLayout.setGravity(1);
-        linearLayout.setPadding(0, pm.M(24.0f), 0, 0);
-        wf0 wf0Var = new wf0(activity);
-        wf0Var.setAspectFit(true);
-        wf0Var.getImageReceiver().d = pm.u0();
-        cw6.e0(pm.u0()).g2(wf0Var, "RestrictedEmoji", "📝", "100_100");
-        linearLayout.addView(wf0Var, g2i.t(100, 100, 1, 0, 0, 0, 12));
-        TextView textView = new TextView(activity);
-        textView.setTextSize(1, 17.0f);
-        textView.setTypeface(pm.o());
-        textView.setGravity(1);
-        qp8.y(textView, ave.A6, wueVar, null, 2131742264);
-        linearLayout.addView(textView, g2i.t(-2, -2, 1, 0, 0, 0, 0));
-        TextView textView2 = new TextView(activity);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setGravity(1);
-        qp8.y(textView2, ave.t6, wueVar, null, 2131742422);
-        textView2.setMaxWidth(pm.M(330.0f));
-        textView2.setPadding(pm.M(12.0f), pm.M(4.0f), pm.M(12.0f), 0);
-        textView2.setGravity(1);
-        linearLayout.addView(textView2, g2i.r(-2, -2, 1));
-        LinearLayout linearLayout2 = new LinearLayout(activity);
-        linearLayout2.setOrientation(1);
-        linearLayout2.setGravity(1);
-        LinearLayout linearLayout3 = new LinearLayout(activity);
-        linearLayout3.setOrientation(0);
-        linearLayout3.setGravity(1);
-        int size = (arrayList.size() + 1) / 2;
-        LinearLayout q0 = q0(0, size, wueVar, activity, arrayList);
-        LinearLayout q02 = q0(size, arrayList.size(), wueVar, activity, arrayList);
-        linearLayout3.addView(q0, g2i.p(0, -2, 1.0f, 48));
-        linearLayout3.addView(new View(activity), g2i.o(10, 0));
-        linearLayout3.addView(q02, g2i.p(0, -2, 1.0f, 48));
-        linearLayout2.addView(linearLayout3, g2i.r(-1, -2, 1));
-        linearLayout.addView(linearLayout2, g2i.k(40.0f, 32.0f, 40.0f, 28.0f, -1, -2));
-        n.addView(linearLayout, g2i.o(-1, -2));
-        k61 k61Var = new k61(wueVar, activity, true);
-        k61Var.setRoundRadius(24);
-        n.addView(k61Var, g2i.d(-1, 48.0f, 1, 14.0f, 14.0f, 14.0f, 14.0f));
-        j.Q = n;
-        j.D();
-        if (psfVar != null) {
-            int i = ave.k7;
-            k61Var.setColor(ave.u0(i, wueVar));
-            if (k61Var.getBackground() != null) {
-                Drawable background = k61Var.getBackground();
-                xve M = bwe.M(i);
-                k61Var.setBackground(background);
-                bwe.j(k61Var, background, M, null, wueVar);
+        if (z || !TextUtils.equals(this.w, str)) {
+            ValueAnimator valueAnimator = this.H;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.H = null;
             }
-            k61Var.setText(rf6.M0(2131742548, null));
-            sy0Var = j;
-            k61Var.setOnClickListener(new vh((Object) activity, (Object) wueVar, (Object) psfVar, (Object) sy0Var, (byte) 20));
-        } else {
-            sy0Var = j;
-            k61Var.setText(rf6.M0(2131742534, null));
-            k61Var.setOnClickListener(new mi(sy0Var, (byte) 7));
+            this.w = str;
+            this.x = 0.0f;
+            Arrays.fill(this.d, -1);
+            String str2 = this.w;
+            this.y = str2 != null;
+            if (str2 == null) {
+                str2 = md6.M0(2131748415, null);
+            }
+            setContentDescription(str2);
+            requestLayout();
+            d();
+            invalidate();
         }
-        sy0Var.show();
     }
 
-    public static void s0(Activity activity, wue wueVar, yjf yjfVar) {
-        sy0 j = qp8.j(activity, false, 1, wueVar);
-        LinearLayout n = of4.n(activity, 1);
-        n.setPadding(0, 0, 0, pm.M(8.0f));
-        LinearLayout n2 = of4.n(activity, 1);
-        n2.setPadding(pm.M(36.0f), 0, pm.M(36.0f), 0);
-        q4f q4fVar = new q4f(activity, wueVar);
-        q4fVar.setPadding(pm.M(0.0f), pm.M(24.0f), pm.M(0.0f), pm.M(4.0f));
-        q4fVar.setEmojiSize(100);
-        wf0 wf0Var = q4fVar.b;
-        wf0Var.getImageReceiver().d = pm.u0();
-        cw6.e0(pm.u0()).g2(wf0Var, "RestrictedEmoji", "📝", "100_100");
-        n2.addView(q4fVar, g2i.r(-1, -2, 7));
-        String M0 = rf6.M0(2131742419, null);
-        aa6 aa6Var = q4fVar.c;
-        CharSequence m = wx3.m(M0, aa6Var.getPaint().getFontMetricsInt(), false, null, 0);
-        String M02 = rf6.M0(2131742420, null);
-        aa6 aa6Var2 = q4fVar.d;
-        q4fVar.a(m, wx3.m(M02, aa6Var2.getPaint().getFontMetricsInt(), false, null, 0));
-        bwe.X(aa6Var, ave.A6, wueVar);
-        bwe.X(aa6Var2, ave.t6, wueVar);
-        ws7.i(aa6Var);
-        ws7.i(aa6Var2);
-        n2.addView(p0(activity, wueVar, R.drawable.wallet_learn_hidden, rf6.M0(2131742418, null)));
-        n2.addView(p0(activity, wueVar, R.drawable.wallet_learn_warn, rf6.M0(2131742423, null)));
-        n2.addView(p0(activity, wueVar, R.drawable.wallet_learn_protected, rf6.M0(2131742417, null)));
-        n.addView(n2, g2i.o(-1, -2));
-        k61 k61Var = new k61(wueVar, activity, true);
-        k61Var.setRoundRadius(24);
-        k61Var.i(rf6.M0(2131742421, null), false, true);
-        n.addView(k61Var, g2i.d(-1, 48.0f, 7, 14.0f, 14.0f, 14.0f, 0.0f));
-        j.Q = n;
-        j.D();
-        k61Var.setOnClickListener(new vh((Object) k61Var, (Object) yjfVar, (Object) j, (Object) wueVar, (byte) 21));
-        j.show();
-    }
-
-    @Override // mgf, org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        this.fragmentView = super.createView(context);
-        this.actionBar.setAdaptiveBackground(this.a);
-        this.a.z1();
-        this.a.setClipToPadding(false);
-        return this.fragmentView;
-    }
-
-    @Override // ss7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        za zaVar;
-        if (i != ws7.i4 || (zaVar = this.a) == null) {
-            return;
-        }
-        zaVar.j3.O(true);
-    }
-
-    @Override // mgf
-    public final CharSequence f0() {
-        return rf6.M0(2131742485, null);
-    }
-
-    @Override // mgf
-    public final void i0(aff affVar, View view) {
-        int i = affVar.d;
-        byte b = 1;
-        if (i == 1) {
-            c F = c.F(this.currentAccount);
-            if (!F.f()) {
-                s0(getParentActivity(), getResourceProvider(), new d2g(this, (byte) 0));
+    public final void d() {
+        if (this.y && isAttachedToWindow() && isShown()) {
+            this.y = false;
+            int b = b();
+            if (Build.VERSION.SDK_INT >= 26 && !ValueAnimator.areAnimatorsEnabled()) {
+                this.x = b;
+                invalidate();
                 return;
             }
-            c2g c2gVar = new c2g();
-            c2gVar.s = F.G();
-            presentFragment(c2gVar);
-            return;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, b);
+            this.H = ofFloat;
+            ofFloat.setDuration(b);
+            this.H.setInterpolator(new LinearInterpolator());
+            this.H.addUpdateListener(new i1g(this, (byte) 1));
+            this.H.start();
         }
-        if (i == 3) {
-            c F2 = c.F(this.currentAccount);
-            bf bfVar = new bf(3, null, getParentActivity());
-            bfVar.r(500L);
-            f2g f2gVar = new f2g(this, bfVar, F2);
-            c.V("emulate disable backup: when ready");
-            hh4 hh4Var = new hh4(F2, f2gVar, (byte) 28);
-            if (!F2.R() || F2.f == null) {
-                F2.y.add(new WeakReference(hh4Var));
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        d();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        ValueAnimator valueAnimator = this.H;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.H = null;
+        }
+        if (this.w != null && !this.y) {
+            this.x = b();
+        }
+        super.onDetachedFromWindow();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        int i;
+        float f;
+        float f2;
+        Paint paint;
+        int i2;
+        float f3;
+        float f4;
+        float f5;
+        int i3;
+        float f6;
+        float cos;
+        float f7;
+        char charAt;
+        float[] fArr;
+        float f8;
+        int i4;
+        int i5;
+        super.onDraw(canvas);
+        int i6 = eve.x6;
+        ave aveVar = this.I.a;
+        int u0 = eve.u0(i6, aveVar);
+        int u02 = eve.u0(eve.A6, aveVar);
+        String str = this.w;
+        int min = str != null ? Math.min(48, str.length()) : 48;
+        int i7 = 0;
+        while (true) {
+            int i8 = i7 << 2;
+            if (i8 >= min) {
                 return;
+            }
+            int i9 = i8 / 24;
+            int i10 = (i7 % 6) * 5;
+            float f9 = this.f;
+            float f10 = i10 * f9;
+            float f11 = i9 * this.h;
+            float f12 = this.n;
+            float f13 = f11 + f12;
+            float max = this.w == null ? 1.0f : 1.0f - Math.max(0.0f, Math.min(1.0f, (this.x - (r1 * 90)) / 180.0f));
+            float f14 = 0.0f;
+            Paint.FontMetrics fontMetrics = this.s;
+            Paint paint2 = this.a;
+            if (max > 0.0f) {
+                paint2.setColor(u0);
+                paint2.setAlpha(Math.round(paint2.getAlpha() * 0.22f * max));
+                i = i10;
+                float y = vd4.y(fontMetrics.ascent, fontMetrics.descent, 2.0f, f13);
+                f = f9;
+                f2 = f12;
+                i2 = i7;
+                f3 = 1.0f;
+                f5 = f13;
+                canvas2 = canvas;
+                canvas2.drawRoundRect(f10, y - pm.M(2.0f), (Math.min(4, min - i8) * f9) + f10, y + pm.M(2.0f), pm.M(2.0f), pm.M(2.0f), paint2);
+                paint = paint2;
+                f4 = f10;
             } else {
-                hh4Var.run();
-                return;
+                canvas2 = canvas;
+                i = i10;
+                f = f9;
+                f2 = f12;
+                paint = paint2;
+                i2 = i7;
+                f3 = 1.0f;
+                f4 = f10;
+                f5 = f13;
             }
-        }
-        byte b2 = 2;
-        if (i == 2) {
-            c F3 = c.F(this.currentAccount);
-            d2g d2gVar = new d2g(this, b);
-            c.V("enable backup: when ready...");
-            F3.H0(new hh4(F3, d2gVar, (byte) 26));
-            return;
-        }
-        if (i != 4) {
-            if (affVar.J(h2g.class)) {
-                String charSequence = affVar.m.toString();
-                s0(getParentActivity(), getResourceProvider(), new qv0((Object) this, (Object) c.F(this.currentAccount), (Object) charSequence, (Object) new l85(this.currentAccount, getParentActivity(), charSequence), (byte) 26));
-                return;
+            if (this.w != null) {
+                int i11 = 0;
+                int i12 = 4;
+                while (i11 < i12) {
+                    int i13 = i8 + i11;
+                    if (i13 < min) {
+                        float f15 = this.x - ((i + i11) * 18);
+                        if (f15 <= f14) {
+                            i5 = i12;
+                            i3 = i8;
+                            f8 = f14;
+                            i4 = i11;
+                        } else {
+                            if (tm6.A(f15, 560.0f, f3, f14) >= f3) {
+                                f6 = f15;
+                                i3 = i8;
+                                cos = 0.0f;
+                            } else {
+                                i3 = i8;
+                                f6 = f15;
+                                cos = (float) (Math.cos(r5 * 12.0f) * Math.exp((-8.0f) * r5));
+                            }
+                            int i14 = (int) (f6 / 50.0f);
+                            boolean z = f6 < 260.0f;
+                            if (z) {
+                                f7 = f6;
+                                charAt = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_".charAt(((i14 * 13) + (i13 * 17)) % 64);
+                            } else {
+                                f7 = f6;
+                                charAt = this.w.charAt(i13);
+                            }
+                            this.b[0] = charAt;
+                            float[] fArr2 = this.e;
+                            if (z) {
+                                int[] iArr = this.d;
+                                fArr = fArr2;
+                                if (iArr[i13] != i14) {
+                                    iArr[i13] = i14;
+                                    fArr[i13] = this.c.nextFloat();
+                                }
+                            } else {
+                                fArr = fArr2;
+                            }
+                            paint.setColor(z ? im2.f(fArr[i13], u0, u02) : (i2 + i9) % 2 == 0 ? u0 : u02);
+                            paint.setAlpha(Math.round(Math.max(0.0f, Math.min(1.0f, f7 / 100.0f)) * paint.getAlpha()));
+                            int save = canvas2.save();
+                            float M = pm.M(1.0f) + f2 + fontMetrics.descent;
+                            float f16 = i9 == 0 ? 0.0f : M;
+                            float width = getWidth();
+                            if (i9 != 0) {
+                                M = getHeight();
+                            }
+                            f8 = 0.0f;
+                            canvas2.clipRect(0.0f, f16, width, M);
+                            i4 = i11;
+                            i5 = 4;
+                            canvas2.drawText(this.b, 0, 1, (i11 * f) + f4, f5 - (pm.M(24.0f) * cos), paint);
+                            canvas2.restoreToCount(save);
+                        }
+                        i11 = i4 + 1;
+                        f14 = f8;
+                        i12 = i5;
+                        i8 = i3;
+                        f3 = 1.0f;
+                    }
+                }
             }
+            i7 = i2 + 1;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.resolveSize((int) Math.ceil(a()), i), View.resolveSize((int) Math.ceil(this.r), i2));
+    }
+
+    @Override // android.view.View
+    public final void onVisibilityChanged(View view, int i) {
+        super.onVisibilityChanged(view, i);
+        if (isShown()) {
+            d();
             return;
         }
-        Activity parentActivity = getParentActivity();
-        String M0 = rf6.M0(2131742544, null);
-        String M02 = rf6.M0(2131742545, null);
-        boolean z = n21.a;
-        bf f0 = sk.f0(parentActivity, M0, M02, null, rf6.M0(2131742547, null), new d2g(this, b2), getResourceProvider(), false);
-        TextView textView = (TextView) f0.d(-1);
-        if (textView != null) {
-            bwe.X(textView, ave.k7, f0.m1);
+        ValueAnimator valueAnimator = this.H;
+        if (valueAnimator != null) {
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.H = null;
+            }
+            this.x = this.w == null ? 0.0f : b();
         }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // mgf
-    public final boolean j0(aff affVar, View view) {
-        return false;
-    }
-
-    public final void k0() {
-        wzf.Y0(this.currentAccount, getResourceProvider(), getParentActivity());
-    }
-
-    public final void l0(Boolean bool) {
-        c F = c.F(this.currentAccount);
-        if (bool.booleanValue()) {
-            boolean z = n21.a;
-        }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
-        alertDialog$Builder.a.V = rf6.M0(2131742415, null);
-        alertDialog$Builder.j(rf6.M0(2131742557, null), new da8((Object) this, (Object) bool, (Object) F, (byte) 22));
-        alertDialog$Builder.g(rf6.M0(2131742497, null), new vtf(this, bool, (byte) 1));
-        alertDialog$Builder.o();
-    }
-
-    public final void m0(yjf yjfVar, l85 l85Var, v75 v75Var) {
-        if (v75Var == null) {
-            yjfVar.a("STORAGE_FAILED");
-            return;
-        }
-        yjfVar.a(null);
-        ArrayList i = v75Var.i();
-        Activity parentActivity = getParentActivity();
-        wue wueVar = this.resourceProvider;
-        boolean z = n21.a;
-        r0(parentActivity, i, wueVar, new psf(this, l85Var, (byte) 26));
-    }
-
-    public final void n0(yjf yjfVar, v75 v75Var, String str) {
-        if (str != null) {
-            yjfVar.a(str);
-        } else if (v75Var == null) {
-            yjfVar.a("WORDS_NULL");
-        } else {
-            yjfVar.a(null);
-            r0(getParentActivity(), v75Var.i(), this.resourceProvider, null);
-        }
-    }
-
-    public final void o0(yjf yjfVar) {
-        c.F(this.currentAccount).H(true, false, false, new cd7(this, yjfVar, (byte) 22));
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, ws7.i4);
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, ws7.i4);
-        this.f = true;
-        ArrayList arrayList = this.e;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((s75) obj).close();
-        }
-        arrayList.clear();
-        super.onFragmentDestroy();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onInsets(int i, int i2, int i3, int i4) {
-        this.a.setPadding(0, 0, 0, i4);
-        this.a.setClipToPadding(false);
     }
 }

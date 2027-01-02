@@ -1,46 +1,45 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
 public final class jne extends TLMethod {
-    public NativeByteBuffer bytes;
-    public long file_id;
-    public int file_part;
-    public int file_total_parts;
+    public String endpoint;
+    private int flags;
+    public String payload;
+    public boolean post;
+    public String query;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void freeResources() {
-        NativeByteBuffer nativeByteBuffer;
-        if (this.disableFree || (nativeByteBuffer = this.bytes) == null) {
-            return;
-        }
-        nativeByteBuffer.reuse();
-        this.bytes = null;
+        return (ttd) TLObject.TLdeserialize("toncenter.apiResponse", -1399980519 != i ? null : new ttd(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "upload.saveBigFilePart";
+        return "toncenter.performApiRequest";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-562337987);
-        outputSerializedData.writeInt64(this.file_id);
-        outputSerializedData.writeInt32(this.file_part);
-        outputSerializedData.writeInt32(this.file_total_parts);
-        outputSerializedData.writeByteBuffer(this.bytes);
+        outputSerializedData.writeInt32(-1921262239);
+        int flag = TLObject.setFlag(this.flags, 1, this.post);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.query != null);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.payload != null);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        outputSerializedData.writeString(this.endpoint);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.query);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.payload);
+        }
     }
 }

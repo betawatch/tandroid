@@ -1,131 +1,44 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.os.Bundle;
-import android.os.SystemClock;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.TimeUnit;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
-import org.webrtc.JniCommon;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ze6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
+    public final /* synthetic */ df6 b;
+    public final /* synthetic */ ArrayList c;
 
-    public /* synthetic */ ze6(byte b, long j) {
+    public /* synthetic */ ze6(df6 df6Var, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = j;
+        this.b = df6Var;
+        this.c = arrayList;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        df6 df6Var = this.b;
+        switch (b) {
             case 0:
-                long j = this.b;
-                ConcurrentHashMap concurrentHashMap = new ConcurrentHashMap();
-                ConcurrentHashMap concurrentHashMap2 = new ConcurrentHashMap();
-                boolean[] zArr = {true};
-                try {
-                    ArrayList arrayList = new ArrayList();
-                    arrayList.add("core");
-                    String[] strArr = cf6.a;
-                    for (int i = 0; i < 82; i++) {
-                        String str = strArr[i];
-                        String[] strArr2 = {str, str + "_in", str + "_out"};
-                        for (int i2 = 0; i2 < 3; i2++) {
-                            String str2 = strArr2[i2];
-                            if (cf6.i(str2)) {
-                                arrayList.add(str2);
-                            }
-                        }
-                    }
-                    ExecutorService newFixedThreadPool = Executors.newFixedThreadPool(4);
-                    int size = arrayList.size();
-                    for (int i3 = 0; i3 < size; i3++) {
-                        newFixedThreadPool.execute(new tb5((String) arrayList.get(i3), (Serializable) concurrentHashMap, (Serializable) concurrentHashMap2, (Object) zArr, (byte) 13));
-                    }
-                    newFixedThreadPool.shutdown();
-                    if (!newFixedThreadPool.awaitTermination(1L, TimeUnit.MINUTES)) {
-                        newFixedThreadPool.shutdownNow();
-                        zArr[0] = false;
-                    }
-                    SharedPreferences.Editor edit = gg7.g1().edit();
-                    for (Map.Entry entry : concurrentHashMap.entrySet()) {
-                        edit.putLong("ltr_size_" + ((String) entry.getKey()), ((Long) entry.getValue()).longValue());
-                    }
-                    if (zArr[0]) {
-                        edit.putLong("ltr_sizes_checked", j);
-                    }
-                    edit.apply();
-                    cf6.h = zArr[0] ? 0L : SystemClock.elapsedRealtime();
-                    synchronized (cf6.class) {
-                        cf6.g = false;
-                    }
-                } catch (Throwable th) {
-                    try {
-                        qe4.g(th, true);
-                        synchronized (cf6.class) {
-                            cf6.g = false;
-                        }
-                    } catch (Throwable th2) {
-                        synchronized (cf6.class) {
-                            cf6.g = false;
-                            throw th2;
-                        }
-                    }
+                ArrayList arrayList2 = df6Var.b;
+                arrayList2.addAll(arrayList);
+                for (int i = 0; i < arrayList2.size(); i++) {
+                    cf6 cf6Var = (cf6) arrayList2.get(i);
+                    df6Var.a.k(cf6Var.a, cf6Var);
                 }
-                pm.h3(new zv5(new HashMap(concurrentHashMap2), (byte) 14));
-                cf6.n();
-                return;
-            case 1:
-                JniCommon.nativeReleaseRef(this.b);
-                return;
-            case 2:
-                long j2 = this.b;
-                e T = LaunchActivity.T();
-                if (T != null) {
-                    T.presentFragment(wu1.ra(j2));
-                    return;
-                }
-                return;
-            case 3:
-                long j3 = this.b;
-                e T2 = LaunchActivity.T();
-                if (T2 != null) {
-                    T2.presentFragment(wu1.ra(j3));
-                    return;
-                }
-                return;
-            case 4:
-                long j4 = this.b;
-                e T3 = LaunchActivity.T();
-                if (T3 != null) {
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("user_id", j4);
-                    bundle.putBoolean("my_profile", true);
-                    bundle.putBoolean("open_gifts", true);
-                    T3.presentFragment(new ProfileActivity(bundle, null));
-                    return;
-                }
-                return;
+                pm.h3(new ze6(df6Var, arrayList, (byte) 1));
+                break;
             default:
-                long j5 = this.b;
-                e T4 = LaunchActivity.T();
-                if (T4 != null) {
-                    T4.presentFragment(wu1.ra(j5));
-                    return;
+                df6Var.M.addAll(arrayList);
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    cf6 cf6Var2 = (cf6) arrayList.get(i2);
+                    df6Var.N.k(cf6Var2.a, cf6Var2);
                 }
-                return;
+                df6.q();
+                jq7.e().k(jq7.M4, new Object[0]);
+                break;
         }
     }
 }

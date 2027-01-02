@@ -1,35 +1,32 @@
 // default package
 
-import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public interface ab5 {
-    void G1(db5 db5Var);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class ab5 implements fq7 {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ l5 c;
 
-    void T();
+    public ab5(long j, LaunchActivity launchActivity, l5 l5Var) {
+        this.a = j;
+        this.b = launchActivity;
+        this.c = l5Var;
+    }
 
-    float W1();
-
-    int b(View view);
-
-    void c1();
-
-    int e2();
-
-    void f1();
-
-    boolean g();
-
-    void h2(int i, boolean z);
-
-    void l0();
-
-    Object n(int i);
-
-    void n0(float f, float f2, int i, int i2);
-
-    boolean t0(float f);
-
-    int x1(Object obj);
+    @Override // fq7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        jc2 jc2Var;
+        lwb lwbVar;
+        if (VoIPService.getSharedInstance() != null) {
+            jq7.e().n(this, jq7.w2);
+            VoIPService sharedInstance = VoIPService.getSharedInstance();
+            if (sharedInstance == null || (jc2Var = sharedInstance.groupCall) == null || (lwbVar = jc2Var.b) == null || lwbVar.id != this.a || this.b.isFinishing()) {
+                return;
+            }
+            vb5.O0(this.b, this.c, null, null, false, null);
+        }
+    }
 }

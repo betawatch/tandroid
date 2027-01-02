@@ -1,35 +1,36 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class qhe extends TLMethod {
-    public h4c boost_peer;
-    private int flags;
+    public String number;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new ctd((byte) 24));
+        cqd cqdVar;
+        if (1042605427 != i) {
+            cqdVar = null;
+        } else {
+            cqdVar = new cqd();
+            cqdVar.open_urls = new ArrayList<>();
+        }
+        return (cqd) TLObject.TLdeserialize("payments.bankCardData", cqdVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "payments.getPremiumGiftCodeOptions";
+        return "payments.getBankCardData";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(660060756);
-        int flag = TLObject.setFlag(this.flags, 1, this.boost_peer != null);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.boost_peer.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(779736953);
+        outputSerializedData.writeString(this.number);
     }
 }

@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 
 /* loaded from: classes.dex */
-public abstract class fu extends o1h {
+public abstract class fu extends h1h {
     public static boolean a(Object[] objArr, Object obj) {
         int i;
         objArr.getClass();
@@ -66,7 +66,7 @@ public abstract class fu extends o1h {
             if (i > 1) {
                 sb.append((CharSequence) ",");
             }
-            agb.a(sb, obj, null);
+            rab.a(sb, obj, null);
         }
         sb.append((CharSequence) "]");
         return sb.toString();
@@ -76,16 +76,16 @@ public abstract class fu extends o1h {
         jArr.getClass();
         int length = jArr.length;
         if (length == 0) {
-            return f44.a;
+            return m24.a;
         }
         int i = 0;
         if (length == 1) {
-            return am2.a(Long.valueOf(jArr[0]));
+            return el2.a(Long.valueOf(jArr[0]));
         }
         ArrayList arrayList = new ArrayList(jArr.length);
         int length2 = jArr.length;
         while (i < length2) {
-            i = emg.f(i, 1, jArr[i], arrayList);
+            i = zlg.f(i, 1, jArr[i], arrayList);
         }
         return arrayList;
     }
@@ -93,6 +93,6 @@ public abstract class fu extends o1h {
     public static List h(Object[] objArr) {
         objArr.getClass();
         int length = objArr.length;
-        return length != 0 ? length != 1 ? new ArrayList(new vt(objArr)) : am2.a(objArr[0]) : f44.a;
+        return length != 0 ? length != 1 ? new ArrayList(new vt(objArr)) : el2.a(objArr[0]) : m24.a;
     }
 }

@@ -1,38 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class rf0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dx4 b;
-    public final /* synthetic */ Object c;
+import java.util.regex.Pattern;
 
-    public /* synthetic */ rf0(dx4 dx4Var, Object obj, byte b) {
-        this.a = b;
-        this.b = dx4Var;
-        this.c = obj;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class rf0 extends gr5 {
+    public static final Pattern e = gn6.m;
+
+    @Override // gr5
+    public final wk6 b() {
+        int i = this.d + 1;
+        this.d = i;
+        gn6 gn6Var = this.a;
+        gn6Var.g = i;
+        if (gn6Var.d() == '\n') {
+            e24 e24Var = new e24((byte) 1);
+            this.d++;
+            return e24Var;
+        }
+        if (this.d < this.c.length()) {
+            String str = this.c;
+            int i2 = this.d;
+            if (e.matcher(str.substring(i2, i2 + 1)).matches()) {
+                String str2 = this.c;
+                int i3 = this.d;
+                this.a.getClass();
+                ure ureVar = new ure(str2.substring(i3, i3 + 1));
+                this.d++;
+                return ureVar;
+            }
+        }
+        return e("\\");
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.c;
-        dx4 dx4Var = this.b;
-        switch (b) {
-            case 0:
-                if (dx4Var.a == 0) {
-                    dx4Var.t(obj);
-                    break;
-                }
-                break;
-            default:
-                int i = dx4Var.a - 1;
-                dx4Var.a = i;
-                if (i == 0) {
-                    dx4Var.t(obj);
-                    break;
-                }
-                break;
-        }
+    @Override // gr5
+    public final char c() {
+        return '\\';
     }
 }

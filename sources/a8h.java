@@ -1,19 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class a8h implements lw7 {
-    public static final a8h a = new a8h();
+public interface a8h {
+    Object a();
 
-    static {
-        emg.o(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, new rwg(1)), 2)), 3)));
-    }
+    void b(Object obj);
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, fog fogVar);
+
+    void d(dwg dwgVar, dwg dwgVar2);
+
+    int e(dwg dwgVar);
+
+    boolean f(dwg dwgVar, dwg dwgVar2);
+
+    boolean g(Object obj);
 }

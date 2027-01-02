@@ -1,14 +1,34 @@
 // default package
 
-import android.view.MotionEvent;
-import androidx.recyclerview.widget.RecyclerView;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gc9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hc9 b;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public interface gc9 {
-    void a(RecyclerView recyclerView, MotionEvent motionEvent);
+    public /* synthetic */ gc9(hc9 hc9Var, byte b) {
+        this.a = b;
+        this.b = hc9Var;
+    }
 
-    boolean b(RecyclerView recyclerView, MotionEvent motionEvent);
-
-    void c(boolean z);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        hc9 hc9Var = this.b;
+        switch (b) {
+            case 0:
+                int i = hc9Var.a;
+                ic9 ic9Var = hc9Var.w;
+                if (i != 0) {
+                    ic9Var.onBackPressed();
+                    break;
+                } else {
+                    ic9Var.dismiss();
+                    break;
+                }
+            default:
+                pm.J3(hc9Var.n.d);
+                break;
+        }
+    }
 }

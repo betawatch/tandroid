@@ -1,35 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class dc0 {
-    public final long a;
-    public final qc0 b;
-    public final ob0 c;
+    public String a;
+    public int b;
+    public String c;
+    public String d;
+    public long e;
+    public long f;
+    public String g;
+    public byte h;
 
-    public dc0(long j, qc0 qc0Var, ob0 ob0Var) {
-        this.a = j;
-        this.b = qc0Var;
-        this.c = ob0Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final ec0 a() {
+        if (this.h == 3 && this.b != 0) {
+            return new ec0(this.a, this.b, this.c, this.d, this.e, this.f, this.g);
         }
-        if (!(obj instanceof dc0)) {
-            return false;
+        StringBuilder sb = new StringBuilder();
+        if (this.b == 0) {
+            sb.append(" registrationStatus");
         }
-        dc0 dc0Var = (dc0) obj;
-        return this.a == dc0Var.a && this.b.equals(dc0Var.b) && this.c.equals(dc0Var.c);
-    }
-
-    public final int hashCode() {
-        long j = this.a;
-        return ((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
-    }
-
-    public final String toString() {
-        return "PersistedEvent{id=" + this.a + ", transportContext=" + this.b + ", event=" + this.c + "}";
+        if ((this.h & 1) == 0) {
+            sb.append(" expiresInSecs");
+        }
+        if ((this.h & 2) == 0) {
+            sb.append(" tokenCreationEpochInSecs");
+        }
+        fce.b(sr2.o("Missing required properties:", sb));
+        return null;
     }
 }

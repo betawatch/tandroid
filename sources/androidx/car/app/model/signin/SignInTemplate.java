@@ -7,16 +7,16 @@ import j$.util.Objects;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class SignInTemplate implements hre {
+public final class SignInTemplate implements mre {
     private final List<Action> mActionList;
     private final ActionStrip mActionStrip;
     private final CarText mAdditionalText;
     private final Action mHeaderAction;
     private final CarText mInstructions;
     private final boolean mIsLoading;
-    private final tna mSignInMethod;
+    private final wia mSignInMethod;
     private final CarText mTitle;
 
     private SignInTemplate() {
@@ -62,10 +62,10 @@ public final class SignInTemplate implements hre {
         return this.mInstructions;
     }
 
-    public tna getSignInMethod() {
-        tna tnaVar = this.mSignInMethod;
-        Objects.requireNonNull(tnaVar);
-        return tnaVar;
+    public wia getSignInMethod() {
+        wia wiaVar = this.mSignInMethod;
+        Objects.requireNonNull(wiaVar);
+        return wiaVar;
     }
 
     public CarText getTitle() {
@@ -84,7 +84,7 @@ public final class SignInTemplate implements hre {
         return "SignInTemplate";
     }
 
-    public SignInTemplate(sna snaVar) {
+    public SignInTemplate(via viaVar) {
         throw null;
     }
 }

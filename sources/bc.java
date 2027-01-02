@@ -4,15 +4,15 @@ import android.content.Context;
 import android.view.View;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class bc extends zef {
+public final class bc extends yef {
     static {
-        zef.h(new bc());
+        yef.h(new bc());
     }
 
-    public static aff i(int i, int i2, CharSequence charSequence, String str) {
-        aff M = aff.M(bc.class);
+    public static zef i(int i, int i2, CharSequence charSequence, String str) {
+        zef M = zef.M(bc.class);
         M.d = i;
         M.A = i2;
         M.k = R.drawable.filled_earn_stars;
@@ -21,13 +21,13 @@ public final class bc extends zef {
         return M;
     }
 
-    @Override // zef
-    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
-        ((cc) view).a(affVar.A, affVar.k, affVar.m, affVar.n);
+    @Override // yef
+    public final void b(View view, zef zefVar, boolean z, jgf jgfVar, ogf ogfVar) {
+        ((cc) view).a(zefVar.A, zefVar.k, zefVar.m, zefVar.n);
     }
 
-    @Override // zef
-    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
-        return new cc(context, wueVar);
+    @Override // yef
+    public final View d(Context context, a89 a89Var, int i, ave aveVar) {
+        return new cc(context, aveVar);
     }
 }

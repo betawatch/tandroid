@@ -1,67 +1,13 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mu0 implements DialogInterface.OnCancelListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-
-    public /* synthetic */ mu0(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-    }
-
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        int i = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                ConnectionsManager.getInstance(((qu0) obj).a).cancelRequest(i, true);
-                break;
-            case 1:
-                ((yf1) obj).o0(i);
-                break;
-            case 2:
-                ((iu1) obj).a.getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 3:
-                float f = ChatActivityEnterView.s9;
-                ((ChatActivityEnterView) obj).H3.getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 4:
-                u92 u92Var = (u92) obj;
-                u92Var.S0 = false;
-                u92Var.b = null;
-                u92Var.getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 5:
-                ConnectionsManager.getInstance(((z24) ((i6) ((uw1) obj).d).b).J.g1).cancelRequest(i, true);
-                break;
-            case 6:
-                ConnectionsManager.getInstance(((rd5) obj).m1.a).cancelRequest(i, true);
-                break;
-            case 7:
-                ((vg6) obj).getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 8:
-                ((t1a) obj).getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 9:
-                ((uxe) obj).k0(i);
-                break;
-            default:
-                zif zifVar = (zif) obj;
-                zifVar.p = false;
-                ConnectionsManager.getInstance(zifVar.b).cancelRequest(i, true);
-                break;
-        }
-    }
+public final class mu0 {
+    public final ArrayList[] a = {new ArrayList(), new ArrayList(), new ArrayList()};
+    public final boolean[] b = new boolean[3];
+    public final String[] c = new String[3];
+    public final boolean[] d = new boolean[3];
+    public final boolean[] e = new boolean[3];
 }

@@ -1,77 +1,63 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-import java.util.ArrayList;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class d72 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k72 b;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class d72 extends in8 {
-    public final /* synthetic */ int J;
-    public final /* synthetic */ st K;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d72(st stVar, Context context, int i, wue wueVar, int i2) {
-        super(context, i, null, wueVar);
-        this.K = stVar;
-        this.J = i2;
+    public /* synthetic */ d72(k72 k72Var, byte b) {
+        this.a = b;
+        this.b = k72Var;
     }
 
-    @Override // in8
-    public final void h(l00 l00Var, ActionMode actionMode) {
-        i72 i72Var = (i72) this.K.e;
-        if (!i72Var.M && this.J == 11 && l00Var.isFocused() && l00Var.hasSelection()) {
-            Menu menu = actionMode.getMenu();
-            if (menu.findItem(R.id.copy) != null) {
-                wu1.M6(menu, ((wu1) i72Var.d.n1).h, false, true, true, true);
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        k72 k72Var = this.b;
+        switch (b) {
+            case 0:
+                k72 k72Var2 = this.b;
+                k72Var2.W(true, 2147483646, 0, 0L, false);
+                h77 h77Var = k72Var2.o0;
+                if (h77Var != null) {
+                    h77Var.f(false);
+                    k72Var2.o0 = null;
+                    break;
+                }
+                break;
+            case 1:
+                k72 k72Var3 = this.b;
+                k72Var3.W(false, 0, 0, 0L, false);
+                h77 h77Var2 = k72Var3.o0;
+                if (h77Var2 != null) {
+                    h77Var2.f(true);
+                    k72Var3.o0 = null;
+                    break;
+                }
+                break;
+            case 2:
+                if (!yhf.h(k72Var.M).p()) {
+                    new gn8(k72Var.d.n1, k72Var.getContext(), k72Var.M, 43, true).show();
+                    break;
+                }
+                break;
+            case 3:
+                if (k72Var.d0 && k72Var.f0 == null && k72Var.g0 == 0) {
+                    k72Var.q0();
+                    break;
+                }
+                break;
+            case 4:
+                si9 si9Var = k72Var.O;
+                if (si9Var != null) {
+                    si9Var.setSendEnabled(k72Var.N.R3());
+                    break;
+                }
+                break;
+            default:
+                k72Var.y0();
+                break;
         }
-    }
-
-    @Override // in8
-    public final void j(boolean z) {
-        i72 i72Var = (i72) this.K.e;
-        t43 t43Var = i72.H1;
-        i72Var.p0(this, z);
-    }
-
-    @Override // in8
-    public final void k(in8 in8Var) {
-        i72 i72Var = (i72) this.K.e;
-        t43 t43Var = i72.H1;
-        i72Var.q0(in8Var);
-    }
-
-    @Override // in8
-    public final void l(l00 l00Var) {
-        ((i72) this.K.e).d.z0(l00Var, true);
-    }
-
-    @Override // in8
-    public final boolean m(ArrayList arrayList) {
-        i72 i72Var = (i72) this.K.e;
-        if (arrayList.isEmpty()) {
-            return false;
-        }
-        l00 l00Var = this.d;
-        l00Var.getText().replace(l00Var.getSelectionStart(), l00Var.getSelectionEnd(), (CharSequence) arrayList.remove(0));
-        int i = 0;
-        while (!arrayList.isEmpty() && i < i72Var.b0) {
-            for (int length = i72Var.c0.length - 1; length > i; length--) {
-                CharSequence[] charSequenceArr = i72Var.c0;
-                charSequenceArr[length] = charSequenceArr[length - 1];
-            }
-            i72Var.c0[i] = (CharSequence) arrayList.remove(0);
-            i72Var.e0++;
-            i++;
-        }
-        t43 t43Var = i72.H1;
-        i72Var.B0();
-        i72Var.z0 = (i72Var.I0 + i) - 1;
-        i72Var.O.setItemAnimator(i72Var.P);
-        i72Var.N.f();
-        return true;
     }
 }

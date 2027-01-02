@@ -5,24 +5,26 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class lwd extends TLMethod {
-    public long hash;
+    public dyb link;
+    public String slug;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ifd.a(inputSerializedData, i, z);
+        return cib.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "account.getChatThemes";
+        return "account.editBusinessChatLink";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-700916087);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(-1942744913);
+        outputSerializedData.writeString(this.slug);
+        this.link.serializeToStream(outputSerializedData);
     }
 }

@@ -1,91 +1,32 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Process;
-import android.os.SystemClock;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class tq3 extends Thread {
-    public volatile Handler a;
-    public final Object b = new Object();
-    public ArrayList c = new ArrayList();
-    public final CountDownLatch d = new CountDownLatch(1);
-    public final int e = -1000;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class tq3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uq3 b;
 
-    public tq3(String str) {
-        setName(str);
-        start();
+    public /* synthetic */ tq3(uq3 uq3Var, byte b) {
+        this.a = b;
+        this.b = uq3Var;
     }
 
-    public final void a(Runnable runnable) {
-        Handler handler = this.a;
-        if (handler != null) {
-            handler.removeCallbacks(runnable);
-            return;
-        }
-        synchronized (this.b) {
-            ArrayList arrayList = this.c;
-            if (arrayList == null) {
-                this.a.removeCallbacks(runnable);
-                return;
-            }
-            for (int size = arrayList.size() - 1; size >= 0; size--) {
-                if (((sq3) this.c.get(size)).b == runnable) {
-                    this.c.remove(size);
-                }
-            }
-        }
-    }
-
-    public final void b(Runnable runnable) {
-        SystemClock.elapsedRealtime();
-        c(runnable, 0L);
-    }
-
-    public final boolean c(Runnable runnable, long j) {
-        Handler handler = this.a;
-        if (handler != null) {
-            return j <= 0 ? handler.post(runnable) : handler.postDelayed(runnable, j);
-        }
-        long max = Math.max(0L, j) + SystemClock.uptimeMillis();
-        synchronized (this.b) {
-            ArrayList arrayList = this.c;
-            if (arrayList == null) {
-                return this.a.postAtTime(runnable, max);
-            }
-            arrayList.add(new sq3(0, max, runnable));
-            return true;
-        }
-    }
-
-    @Override // java.lang.Thread, java.lang.Runnable
+    @Override // java.lang.Runnable
     public final void run() {
-        Looper.prepare();
-        Handler handler = new Handler(Looper.myLooper(), new rq3());
-        synchronized (this.b) {
-            for (int i = 0; i < this.c.size(); i++) {
-                sq3 sq3Var = (sq3) this.c.get(i);
-                boolean z = sq3Var.a;
-                if (!z) {
-                    handler.postAtTime(sq3Var.b, sq3Var.c);
-                } else if (z) {
-                    handler.postAtFrontOfQueue(sq3Var.b);
-                } else {
-                    handler.sendMessageAtTime(null, sq3Var.c);
+        byte b = this.a;
+        uq3 uq3Var = this.b;
+        switch (b) {
+            case 0:
+                if (uq3Var.getParent() instanceof ViewGroup) {
+                    ((ViewGroup) uq3Var.getParent()).removeView(uq3Var);
+                    break;
                 }
-            }
-            this.c = null;
-            this.a = handler;
+                break;
+            default:
+                uq3Var.a();
+                break;
         }
-        this.d.countDown();
-        int i2 = this.e;
-        if (i2 != -1000) {
-            Process.setThreadPriority(i2);
-        }
-        Looper.loop();
     }
 }

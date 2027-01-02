@@ -15,11 +15,11 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class fb extends FrameLayout implements tue {
-    public final wue a;
-    public final wf0 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class fb extends FrameLayout implements xue {
+    public final ave a;
+    public final vf0 b;
     public final LinearLayout c;
     public final FrameLayout.LayoutParams d;
     public final TextView e;
@@ -31,15 +31,15 @@ public final class fb extends FrameLayout implements tue {
     public final Paint w;
     public boolean x;
 
-    public fb(Context context, wue wueVar) {
+    public fb(Context context, ave aveVar) {
         super(context);
         this.w = new Paint(1);
-        this.a = wueVar;
-        u8i.b(this, 0.03f, 1.25f);
-        wf0 wf0Var = new wf0(context);
-        this.b = wf0Var;
-        wf0Var.setRoundRadius(pm.M(6.0f));
-        addView(wf0Var, g2i.d(32, 32.0f, 19, 10.0f, 8.0f, 8.0f, 8.0f));
+        this.a = aveVar;
+        bai.b(this, 0.03f, 1.25f);
+        vf0 vf0Var = new vf0(context);
+        this.b = vf0Var;
+        vf0Var.setRoundRadius(pm.M(6.0f));
+        addView(vf0Var, f2i.d(32, 32.0f, 19, 10.0f, 8.0f, 8.0f, 8.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         this.c = linearLayout;
         linearLayout.setOrientation(1);
@@ -49,14 +49,14 @@ public final class fb extends FrameLayout implements tue {
         textView.setMaxLines(1);
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         textView.setEllipsize(truncateAt);
-        linearLayout.addView(textView, g2i.r(-1, -2, 51));
+        linearLayout.addView(textView, f2i.r(-1, -2, 51));
         TextView textView2 = new TextView(context);
         this.f = textView2;
         textView2.setTextSize(1, 13.0f);
         textView2.setMaxLines(1);
         textView2.setEllipsize(truncateAt);
-        linearLayout.addView(textView2, g2i.t(-1, -2, 51, 0, 3, 0, 0));
-        FrameLayout.LayoutParams d = g2i.d(-1, -2.0f, 19, 64.0f, 0.0f, 70.0f, 0.0f);
+        linearLayout.addView(textView2, f2i.t(-1, -2, 51, 0, 3, 0, 0));
+        FrameLayout.LayoutParams d = f2i.d(-1, -2.0f, 19, 64.0f, 0.0f, 70.0f, 0.0f);
         this.d = d;
         addView(linearLayout, d);
         TextView textView3 = new TextView(context);
@@ -66,24 +66,24 @@ public final class fb extends FrameLayout implements tue {
         textView3.setEllipsize(truncateAt);
         textView3.setGravity(5);
         textView3.setTextAlignment(6);
-        addView(textView3, g2i.d(-2, -2.0f, 21, 64.0f, -10.0f, 12.0f, 0.0f));
+        addView(textView3, f2i.d(-2, -2.0f, 21, 64.0f, -10.0f, 12.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.n = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(R.drawable.attach_arrow_right);
-        addView(imageView, g2i.d(32, 32.0f, 21, 8.0f, 8.0f, 8.0f, 8.0f));
-        cb cbVar = new cb(this, getContext(), wueVar, (byte) 0);
+        addView(imageView, f2i.d(32, 32.0f, 21, 8.0f, 8.0f, 8.0f, 8.0f));
+        cb cbVar = new cb(this, getContext(), aveVar, (byte) 0);
         this.r = cbVar;
-        cbVar.b(-1, ave.X5, ave.e7);
+        cbVar.b(-1, eve.X5, eve.e7);
         cbVar.setDrawUnchecked(false);
         cbVar.setDrawBackgroundAsArc(3);
-        addView(cbVar, g2i.d(24, 24.0f, 19, 26.0f, 12.0f, 0.0f, 0.0f));
+        addView(cbVar, f2i.d(24, 24.0f, 19, 26.0f, 12.0f, 0.0f, 0.0f));
     }
 
-    @Override // tue
+    @Override // xue
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ave.X5));
-        hashSet.add(Integer.valueOf(ave.A6));
+        hashSet.add(Integer.valueOf(eve.X5));
+        hashSet.add(Integer.valueOf(eve.A6));
     }
 
     @Override // android.view.View
@@ -103,18 +103,18 @@ public final class fb extends FrameLayout implements tue {
         this.r.a(z, true);
     }
 
-    @Override // tue
+    @Override // xue
     public final void updateColors() {
-        int i = ave.X5;
-        wue wueVar = this.a;
-        int u0 = ave.u0(i, wueVar);
-        int u02 = ave.u0(ave.A6, wueVar);
+        int i = eve.X5;
+        ave aveVar = this.a;
+        int u0 = eve.u0(i, aveVar);
+        int u02 = eve.u0(eve.A6, aveVar);
         this.s = u02;
         this.e.setTextColor(u02);
-        this.f.setTextColor(ave.s(u0, ave.q1(0.55f, u02)));
-        this.h.setTextColor(ave.q1(0.55f, u02));
-        this.n.setColorFilter(new PorterDuffColorFilter(ave.q1(0.6f, u02), PorterDuff.Mode.SRC_IN));
-        this.w.setColor(ave.q1(0.1f, u02));
+        this.f.setTextColor(eve.s(u0, eve.q1(0.55f, u02)));
+        this.h.setTextColor(eve.q1(0.55f, u02));
+        this.n.setColorFilter(new PorterDuffColorFilter(eve.q1(0.6f, u02), PorterDuff.Mode.SRC_IN));
+        this.w.setColor(eve.q1(0.1f, u02));
         this.b.invalidate();
     }
 }

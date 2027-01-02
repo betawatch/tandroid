@@ -1,83 +1,37 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class f6c extends TLObject {
-    public qtc data;
-    public int flags;
-    public c6c front_side;
-    public ztc plain_data;
-    public c6c reverse_side;
-    public c6c selfie;
-    public suc type;
-    public ArrayList<c6c> translation = new ArrayList<>();
-    public ArrayList<c6c> files = new ArrayList<>();
+    public byte[] body;
+    public byte[] challenge_answer;
+    public ccd proof;
+    public long session_id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "inputSecureValue";
+        return "inputTonConnectOauthSession";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.type = suc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.data = (qtc) TLObject.TLdeserialize("secureData", -1964327229 != readInt32 ? null : new qtc(), inputSerializedData, readInt32, z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.front_side = c6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.reverse_side = c6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.selfie = c6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        byte b = 17;
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.translation = Vector.deserialize(inputSerializedData, new nkb(b), z);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.files = Vector.deserialize(inputSerializedData, new nkb(b), z);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.plain_data = ztc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+        this.session_id = inputSerializedData.readInt64(z);
+        this.challenge_answer = inputSerializedData.readByteArray(z);
+        this.body = inputSerializedData.readByteArray(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.proof = (ccd) TLObject.TLdeserialize("walletOwnershipProof", 1622985485 != readInt32 ? null : new ccd(), inputSerializedData, readInt32, z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-618540889);
-        outputSerializedData.writeInt32(this.flags);
-        this.type.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.data.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.front_side.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.reverse_side.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.selfie.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            Vector.serialize(outputSerializedData, this.translation);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            Vector.serialize(outputSerializedData, this.files);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.plain_data.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(1654613710);
+        outputSerializedData.writeInt64(this.session_id);
+        outputSerializedData.writeByteArray(this.challenge_answer);
+        outputSerializedData.writeByteArray(this.body);
+        this.proof.serializeToStream(outputSerializedData);
     }
 }

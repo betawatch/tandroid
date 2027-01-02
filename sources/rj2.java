@@ -1,82 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class rj2 implements ax9 {
-    public final ax9 a;
-    public final boolean b;
-    public boolean c;
-    public final /* synthetic */ sj2 d;
+import android.text.SpannableString;
+import android.text.style.CharacterStyle;
+import java.lang.reflect.Array;
 
-    public rj2(sj2 sj2Var, ax9 ax9Var, boolean z) {
-        this.d = sj2Var;
-        this.a = ax9Var;
-        this.b = z;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public class rj2 extends SpannableString {
+    public static final /* synthetic */ int b = 0;
+    public volatile boolean a;
+
+    public rj2(CharSequence charSequence) {
+        super(charSequence);
+        this.a = false;
     }
 
-    @Override // ax9
-    public final int a() {
-        int a = this.a.a();
-        if (this.d.s != Long.MIN_VALUE) {
-            a |= 1;
-        }
-        return this.b ? (a & (-3)) | 4 : a;
+    public final int a(CharacterStyle characterStyle) {
+        return super.getSpanEnd(characterStyle);
     }
 
-    @Override // ax9
-    public final void c() {
-        this.a.c();
+    public final int b(CharacterStyle characterStyle) {
+        return super.getSpanStart(characterStyle);
     }
 
-    @Override // ax9
-    public final boolean j() {
-        return !this.d.a() && this.a.j();
+    public final Object[] c(int i, int i2, Class cls) {
+        return super.getSpans(i, i2, cls);
     }
 
-    @Override // ax9
-    public final int n(long j) {
-        if (this.d.a()) {
-            return -3;
+    @Override // android.text.SpannableString, android.text.Spanned
+    public int getSpanEnd(Object obj) {
+        if (this.a) {
+            return super.getSpanEnd(obj);
         }
-        return this.a.n(j);
+        return -1;
     }
 
-    @Override // ax9
-    public final int p(oj3 oj3Var, ia3 ia3Var, int i) {
-        sj2 sj2Var = this.d;
-        if (sj2Var.a()) {
-            return -3;
+    @Override // android.text.SpannableString, android.text.Spanned
+    public int getSpanFlags(Object obj) {
+        if (this.a) {
+            return super.getSpanFlags(obj);
         }
-        boolean z = sj2Var.x;
-        ax9 ax9Var = this.a;
-        if (z) {
-            int p = ax9Var.p(oj3Var, ia3Var, i);
-            if (p != -5) {
-                return p;
-            }
-            sj2.e(oj3Var, sj2Var.r, sj2Var.s);
-            return -5;
+        return 0;
+    }
+
+    @Override // android.text.SpannableString, android.text.Spanned
+    public int getSpanStart(Object obj) {
+        if (this.a) {
+            return super.getSpanStart(obj);
         }
-        if (this.c) {
-            ia3Var.setFlags(4);
-            return -4;
-        }
-        long v = sj2Var.v();
-        int p2 = ax9Var.p(oj3Var, ia3Var, i);
-        if (sj2Var.n != -9223372036854775807L && p2 != -3) {
-            sj2Var.n = -9223372036854775807L;
-        }
-        if (p2 == -5) {
-            sj2.e(oj3Var, sj2Var.r, sj2Var.s);
-            return -5;
-        }
-        long j = sj2Var.s;
-        if (j == Long.MIN_VALUE || ((p2 != -4 || ia3Var.e < j) && !(p2 == -3 && v == Long.MIN_VALUE && !ia3Var.d))) {
-            return p2;
-        }
-        ia3Var.clear();
-        ia3Var.setFlags(4);
-        this.c = true;
-        return -4;
+        return -1;
+    }
+
+    @Override // android.text.SpannableString, android.text.Spanned
+    public Object[] getSpans(int i, int i2, Class cls) {
+        return !this.a ? (Object[]) Array.newInstance((Class<?>) cls, 0) : super.getSpans(i, i2, cls);
+    }
+
+    @Override // android.text.SpannableString, android.text.Spanned
+    public int nextSpanTransition(int i, int i2, Class cls) {
+        return !this.a ? i2 : super.nextSpanTransition(i, i2, cls);
     }
 }

@@ -1,91 +1,53 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class g79 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final RadioButton c;
-    public boolean d;
+public final class g79 extends Drawable {
+    public final Paint a = new Paint(1);
+    public final /* synthetic */ View b;
+    final /* synthetic */ Path c;
+    public final /* synthetic */ RectF d;
+    public final /* synthetic */ a89 e;
 
-    public g79(Context context, boolean z) {
-        super(context);
-        RadioButton radioButton = new RadioButton(context);
-        this.c = radioButton;
-        radioButton.setSize(pm.M(20.0f));
-        if (z) {
-            bwe.O(radioButton, ave.x5, ave.y5, null);
-        } else {
-            bwe.O(radioButton, ave.a7, ave.b7, null);
-        }
-        boolean z2 = rf6.a0;
-        addView(radioButton, g2i.d(22, 22.0f, (z2 ? 5 : 3) | 48, z2 ? 0 : 20, 10.0f, z2 ? 20 : 0, 0.0f));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        if (z) {
-            bwe.X(textView, ave.d5, null);
-        } else {
-            bwe.X(textView, ave.A6, null);
-        }
-        qp8.x(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        textView.setGravity((rf6.a0 ? 5 : 3) | 16);
-        boolean z3 = rf6.a0;
-        addView(textView, g2i.d(-2, -2.0f, (z3 ? 5 : 3) | 48, z3 ? 23 : 61, 10.0f, z3 ? 61 : 23, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        if (z) {
-            bwe.X(textView2, ave.k5, null);
-        } else {
-            bwe.X(textView2, ave.t6, null);
-        }
-        textView2.setTextSize(1, 13.0f);
-        textView2.setGravity(rf6.a0 ? 5 : 3);
-        textView2.setLines(0);
-        textView2.setMaxLines(0);
-        textView2.setSingleLine(false);
-        textView2.setPadding(0, 0, 0, pm.M(12.0f));
-        boolean z4 = rf6.a0;
-        addView(textView2, g2i.d(-2, -2.0f, (z4 ? 5 : 3) | 48, z4 ? 17 : 61, 35.0f, z4 ? 61 : 17, 0.0f));
+    public g79(a89 a89Var, View view, Path path, RectF rectF) {
+        this.e = a89Var;
+        this.b = view;
+        this.c = path;
+        this.d = rectF;
     }
 
-    public final void a(boolean z) {
-        this.c.a(z, true);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        View view = this.b;
+        canvas.translate(-view.getX(), -view.getY());
+        canvas.clipPath(this.c);
+        int u0 = eve.u0(eve.X5, this.e.r2);
+        Paint paint = this.a;
+        paint.setColor(im2.p(u0, paint.getAlpha()));
+        canvas.drawRect(this.d, paint);
+        canvas.restore();
     }
 
-    public final void b(String str, String str2, boolean z, boolean z2) {
-        this.a.setText(str);
-        this.b.setText(str2);
-        this.c.a(z2, false);
-        this.d = z;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.d) {
-            canvas.drawLine(pm.M(rf6.a0 ? 0.0f : 60.0f), getHeight() - 1, getMeasuredWidth() - pm.M(rf6.a0 ? 60.0f : 0.0f), getHeight() - 1, ave.h0);
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.c.f);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), 0);
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

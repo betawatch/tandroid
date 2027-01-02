@@ -1,76 +1,33 @@
 // default package
 
-import android.os.SystemClock;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.play.core.integrity.IntegrityTokenResponse;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class qt2 implements OnSuccessListener, OnFailureListener {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class qt2 implements ag7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ContactsActivity b;
 
-    public /* synthetic */ qt2(int i, long j, String str, int i2) {
-        this.a = i;
-        this.b = j;
-        this.c = i2;
-        this.d = str;
+    public /* synthetic */ qt2(ContactsActivity contactsActivity, byte b) {
+        this.a = b;
+        this.b = contactsActivity;
     }
 
-    public final void a(iab iabVar, boolean z) {
-        String str;
-        qab qabVar = (qab) this.d;
-        String[] strArr = new String[1];
-        boolean[] zArr = new boolean[1];
-        int i = this.a;
-        oh2 oh2Var = null;
-        if (!z && iabVar != null && iabVar.a != null) {
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            try {
-                oh2Var = DictationAsr.C(iabVar.a, strArr, zArr);
-            } catch (Throwable th) {
-                qe4.e("Dictation: captions: can't hear the video", th);
-            }
-            StringBuilder n = loa.n(i, "Dictation: captions: chunk ", " heard in ");
-            n.append(SystemClock.elapsedRealtime() - elapsedRealtime);
-            n.append(" ms (decoded in ");
-            n.append(elapsedRealtime - this.b);
-            n.append(" ms): ");
-            if (oh2Var != null) {
-                StringBuilder sb = new StringBuilder();
-                sb.append(oh2Var);
-                sb.append(zArr[0] ? "" : ", unsure");
-                str = sb.toString();
-            } else {
-                str = strArr[0];
-                if (str == null) {
-                    str = "no verdict";
+    @Override // ag7
+    public final void a(int i) {
+        byte b = this.a;
+        ContactsActivity contactsActivity = this.b;
+        switch (b) {
+            case 0:
+                contactsActivity.b0 = i != 0;
+                if (i != 0) {
+                    contactsActivity.h0(false);
+                    break;
                 }
-            }
-            dd8.q(str, n);
+                break;
+            default:
+                contactsActivity.p0(i);
+                break;
         }
-        pm.h3(new ki7(qabVar, i, z, this.c, oh2Var, zArr, iabVar, strArr));
-    }
-
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        ConnectionsManager.lambda$onIntegrityCheckClassic$23(this.a, this.b, this.c, (String) this.d, exc);
-    }
-
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        ConnectionsManager.lambda$onIntegrityCheckClassic$22(this.a, this.b, this.c, (String) this.d, (IntegrityTokenResponse) obj);
-    }
-
-    public /* synthetic */ qt2(qab qabVar, int i, long j, int i2) {
-        this.d = qabVar;
-        this.a = i;
-        this.b = j;
-        this.c = i2;
     }
 }

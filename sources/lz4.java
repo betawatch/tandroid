@@ -1,82 +1,34 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class lz4 extends LinearLayout {
-    public final gz4 a;
-    public final wf0 b;
-    public final bd c;
-    public final TextView d;
-    public final TextView e;
-    public final TextView f;
-    public final /* synthetic */ nz4 h;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class lz4 extends yef {
+    public static final /* synthetic */ int b = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lz4(nz4 nz4Var, Context context) {
-        super(context);
-        this.h = nz4Var;
-        setOrientation(0);
-        setGravity(16);
-        setOutlineProvider(null);
-        int i = nz4.U1;
-        wue wueVar = nz4Var.K0;
-        int i2 = nz4Var.x1;
-        gz4 gz4Var = new gz4(context, wueVar);
-        this.a = gz4Var;
-        addView(gz4Var, g2i.t(18, 18, 16, 20, 0, 0, 0));
-        FrameLayout frameLayout = new FrameLayout(context);
-        wf0 wf0Var = new wf0(context);
-        this.b = wf0Var;
-        byte b = nz4Var.k1;
-        int i3 = b == 3 ? 24 : 28;
-        frameLayout.addView(wf0Var, g2i.e(i3, i3, 17));
-        bd bdVar = new bd(context, (byte) 5);
-        this.c = bdVar;
-        frameLayout.addView(bdVar, g2i.e(24, 24, 17));
-        if (b == 3) {
-            wf0Var.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
+    static {
+        yef.h(new lz4());
+    }
+
+    @Override // yef
+    public final void b(View view, zef zefVar, boolean z, jgf jgfVar, ogf ogfVar) {
+        p2a p2aVar = (p2a) view;
+        p2aVar.setUser((w8d) zefVar.H);
+        CharSequence charSequence = zefVar.n;
+        if (charSequence != null) {
+            p2aVar.setSubtitle(charSequence);
+            p2aVar.setSubtitleColorKey(eve.l5);
         }
-        addView(frameLayout, g2i.t(28, 28, 16, 14, 0, 0, 0));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setTextSize(1, 15.0f);
-        textView.setTextColor(i2);
-        textView.setSingleLine();
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        if (b == 0) {
-            textView.setTypeface(pm.o());
-        }
-        addView(textView, g2i.q(-2, -2, 0.0f, 16, 10, 0, 0, 0));
-        TextView textView2 = new TextView(context);
-        this.e = textView2;
-        textView2.setTextSize(1, 10.0f);
-        textView2.setTextColor(-14509328);
-        textView2.setGravity(17);
-        textView2.setPadding(pm.M(5.0f), 0, pm.M(5.0f), 0);
-        textView2.setBackground(ave.Z(pm.M(7.0f), ave.q1(0.1f, -14509328)));
-        addView(textView2, g2i.q(-2, 15, 0.0f, 16, 6, 0, 0, 0));
-        addView(new View(context), g2i.l(1.0f, 0, 1));
-        TextView textView3 = new TextView(context);
-        this.f = textView3;
-        textView3.setTextSize(1, 15.0f);
-        textView3.setTypeface(pm.o());
-        textView3.setTextColor(i2);
-        textView3.setSingleLine();
-        Drawable mutate = context.getResources().getDrawable(R.drawable.mini_gram_14_color).mutate();
-        mutate.setBounds(0, 0, pm.M(13.0f), pm.M(13.0f));
-        textView3.setCompoundDrawables(mutate, null, null, null);
-        textView3.setCompoundDrawablePadding(pm.M(3.0f));
-        addView(textView3, g2i.q(-2, -2, 0.0f, 16, 8, 0, 20, 0));
+        p2aVar.setOptions(zefVar.E);
+        p2aVar.setDivider(z);
+    }
+
+    @Override // yef
+    public final View d(Context context, a89 a89Var, int i, ave aveVar) {
+        p2a p2aVar = new p2a(context, false, false, aveVar, false);
+        p2aVar.setCellBackgroundVisible(false);
+        return p2aVar;
     }
 }

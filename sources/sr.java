@@ -3,7 +3,7 @@
 import android.graphics.drawable.Drawable;
 import android.widget.ListAdapter;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public interface sr {
     boolean a();
@@ -16,19 +16,19 @@ public interface sr {
 
     void dismiss();
 
-    Drawable h();
+    Drawable f();
 
-    void i(CharSequence charSequence);
+    void g(CharSequence charSequence);
 
-    void j(Drawable drawable);
+    void i(Drawable drawable);
+
+    void k(int i);
 
     void l(int i);
 
-    void m(int i);
+    void m(int i, int i2);
 
-    void n(int i, int i2);
+    int n();
 
-    int o();
-
-    void p(ListAdapter listAdapter);
+    void o(ListAdapter listAdapter);
 }

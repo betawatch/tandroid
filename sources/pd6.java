@@ -1,154 +1,137 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.SurfaceTexture;
-import android.os.SystemClock;
-import android.view.Surface;
-import android.view.TextureView;
-import android.view.View;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class pd6 extends TextureView implements pv9, TextureView.SurfaceTextureListener {
-    public final b93 a;
-    public volatile Surface b;
-    public volatile boolean c;
-    public int d;
-    public int e;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class pd6 implements qd6 {
+    public static final Locale[] c = new Locale[0];
+    public final Locale[] a;
+    public final String b;
 
-    public pd6(Context context, b93 b93Var) {
-        super(context);
-        this.a = b93Var;
-        setOpaque(false);
-        setSurfaceTextureListener(this);
+    static {
+        new Locale("en", "XA");
+        new Locale("ar", "XB");
+        od6 od6Var = od6.b;
+        String[] split = "en-Latn".split("-", -1);
+        if (split.length > 2) {
+            new Locale(split[0], split[1], split[2]);
+            return;
+        }
+        if (split.length > 1) {
+            new Locale(split[0], split[1]);
+        } else if (split.length == 1) {
+            new Locale(split[0]);
+        } else {
+            ld6.l("Can not parse language tag: [en-Latn]");
+        }
     }
 
-    @Override // pv9
-    public final void a(int i, int i2) {
-        pm.h3(new nu((Object) this, i, i2, (byte) 8));
+    public pd6(Locale... localeArr) {
+        if (localeArr.length == 0) {
+            this.a = c;
+            this.b = "";
+            return;
+        }
+        ArrayList arrayList = new ArrayList();
+        HashSet hashSet = new HashSet();
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < localeArr.length; i++) {
+            Locale locale = localeArr[i];
+            if (locale == null) {
+                tag.j(vd4.q(i, "list[", "] is null"));
+                throw null;
+            }
+            if (!hashSet.contains(locale)) {
+                Locale locale2 = (Locale) locale.clone();
+                arrayList.add(locale2);
+                sb.append(locale2.getLanguage());
+                String country = locale2.getCountry();
+                if (country != null && !country.isEmpty()) {
+                    sb.append('-');
+                    sb.append(locale2.getCountry());
+                }
+                if (i < localeArr.length - 1) {
+                    sb.append(',');
+                }
+                hashSet.add(locale2);
+            }
+        }
+        this.a = (Locale[]) arrayList.toArray(new Locale[0]);
+        this.b = sb.toString();
     }
 
-    @Override // pv9
-    public final boolean b() {
-        return this.c;
-    }
-
-    public final void c() {
-        this.c = isAttachedToWindow() && getWindowVisibility() == 0 && isShown();
-    }
-
-    @Override // pv9
-    public Surface getSurface() {
+    @Override // qd6
+    public final String a() {
         return this.b;
     }
 
-    public int getVideoHeight() {
-        return this.e;
+    @Override // qd6
+    public final Object b() {
+        return null;
     }
 
-    public int getVideoWidth() {
-        return this.d;
-    }
-
-    @Override // android.view.TextureView, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        c();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        c();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int defaultSize = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i);
-        int defaultSize2 = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i2);
-        int i4 = this.d;
-        if (i4 <= 0 || (i3 = this.e) <= 0 || defaultSize <= 0 || defaultSize2 <= 0) {
-            setMeasuredDimension(defaultSize, defaultSize2);
-        } else {
-            float f = i4 / i3;
-            setMeasuredDimension(Math.min(defaultSize, Math.round(defaultSize2 * f)), Math.min(defaultSize2, Math.round(defaultSize / f)));
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        this.b = new Surface(surfaceTexture);
-        ou9.I(this, null);
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        Surface surface = this.b;
-        this.b = null;
-        ou9.I(this, new nd6(surface, surfaceTexture, (byte) 2));
-        return false;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        int i;
-        jd6 jd6Var = (jd6) this.a.a;
-        if (!jd6Var.y) {
-            jd6Var.onFirstFrameRendered();
+        if (!(obj instanceof pd6)) {
+            return false;
         }
-        pd6 pd6Var = jd6Var.e;
-        if (pd6Var != null && pd6Var.isAvailable() && a3i.e(512)) {
-            int videoWidth = jd6Var.e.getVideoWidth();
-            int videoHeight = jd6Var.e.getVideoHeight();
-            if (videoWidth <= 0 || videoHeight <= 0) {
-                return;
-            }
-            if (jd6Var.e.getMeasuredWidth() < jd6Var.getMeasuredWidth() || jd6Var.e.getMeasuredHeight() < jd6Var.getMeasuredHeight()) {
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                if (elapsedRealtime - jd6Var.n >= 100) {
-                    jd6Var.n = elapsedRealtime;
-                    int i2 = 48;
-                    if (videoWidth >= videoHeight) {
-                        i = loa.h(videoHeight * 48, videoWidth, 1);
-                    } else {
-                        i2 = loa.h(videoWidth * 48, videoHeight, 1);
-                        i = 48;
-                    }
-                    Bitmap bitmap = jd6Var.h;
-                    if (bitmap == null || bitmap.getWidth() != i2 || jd6Var.h.getHeight() != i) {
-                        jd6Var.h = Bitmap.createBitmap(i2, i, Bitmap.Config.ARGB_8888);
-                    }
-                    try {
-                        jd6Var.e.getBitmap(jd6Var.h);
-                        Utilities.stackBlurBitmap(jd6Var.h, 3);
-                        i91 i91Var = jd6Var.f;
-                        i91Var.c = jd6Var.h;
-                        i91Var.invalidate();
-                    } catch (Exception e) {
-                        qe4.g(e, true);
-                    }
-                }
+        Locale[] localeArr = ((pd6) obj).a;
+        Locale[] localeArr2 = this.a;
+        if (localeArr2.length != localeArr.length) {
+            return false;
+        }
+        for (int i = 0; i < localeArr2.length; i++) {
+            if (!localeArr2[i].equals(localeArr[i])) {
+                return false;
             }
         }
+        return true;
     }
 
-    @Override // android.view.TextureView, android.view.View
-    public final void onVisibilityChanged(View view, int i) {
-        super.onVisibilityChanged(view, i);
-        c();
+    @Override // qd6
+    public final Locale get(int i) {
+        if (i < 0) {
+            return null;
+        }
+        Locale[] localeArr = this.a;
+        if (i < localeArr.length) {
+            return localeArr[i];
+        }
+        return null;
     }
 
-    @Override // android.view.View
-    public final void onWindowVisibilityChanged(int i) {
-        super.onWindowVisibilityChanged(i);
-        this.c = isAttachedToWindow() && i == 0 && isShown();
+    public final int hashCode() {
+        int i = 1;
+        for (Locale locale : this.a) {
+            i = (i * 31) + locale.hashCode();
+        }
+        return i;
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+    @Override // qd6
+    public final int size() {
+        return this.a.length;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("[");
+        int i = 0;
+        while (true) {
+            Locale[] localeArr = this.a;
+            if (i >= localeArr.length) {
+                sb.append("]");
+                return sb.toString();
+            }
+            sb.append(localeArr[i]);
+            if (i < localeArr.length - 1) {
+                sb.append(',');
+            }
+            i++;
+        }
     }
 }

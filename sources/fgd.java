@@ -1,56 +1,34 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public class fgd extends egd {
-    int flags;
-    public byte[] future_auth_token;
-    public int otherwise_relogin_days;
-    public boolean setup_password_required;
-    public int tmp_sessions;
-    public s8d user;
+public final class fgd extends egd {
+    public long hash;
+    public ArrayList<afb> tones = new ArrayList<>();
+    public ArrayList<w8d> users = new ArrayList<>();
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "auth.authorization";
+        return "aicompose.tones";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.setup_password_required = TLObject.hasFlag(readInt32, 2);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.otherwise_relogin_days = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.tmp_sessions = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.future_auth_token = inputSerializedData.readByteArray(z);
-        }
-        this.user = s8d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt64(z);
+        this.tones = Vector.deserialize(inputSerializedData, new j0d((byte) 27), z);
+        this.users = Vector.deserialize(inputSerializedData, new fce((byte) 20), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(782418132);
-        int flag = TLObject.setFlag(this.flags, 2, this.setup_password_required);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt32(this.otherwise_relogin_days);
-        }
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.tmp_sessions);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeByteArray(this.future_auth_token);
-        }
-        this.user.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1822232318);
+        outputSerializedData.writeInt64(this.hash);
+        Vector.serialize(outputSerializedData, this.tones);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

@@ -1,93 +1,364 @@
 // default package
 
-import java.util.ArrayList;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class cm9 extends ate {
-    public final /* synthetic */ mm9 F0;
-    public final /* synthetic */ om9 G0;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public abstract class cm9 extends FrameLayout {
+    public static long U;
+    public static final /* synthetic */ int V = 0;
+    public float H;
+    public fj3 I;
+    public int J;
+    public int K;
+    public boolean L;
+    public boolean M;
+    public int N;
+    public int O;
+    public VelocityTracker P;
+    public boolean Q;
+    public float R;
+    public float S;
+    public Paint T;
+    public fj3 a;
+    public View b;
+    public nia c;
+    public a d;
+    public float e;
+    public boolean f;
+    public ValueAnimator h;
+    public ep n;
+    public boolean r;
+    public int s;
+    public boolean w;
+    public hm5 x;
+    public eoa y;
 
-    public cm9(om9 om9Var, mm9 mm9Var) {
-        this.G0 = om9Var;
-        this.F0 = mm9Var;
+    public static void f(fj3 fj3Var, fj3 fj3Var2, float f) {
+        int measuredWidth;
+        if (fj3Var != null) {
+            measuredWidth = fj3Var.getFragmentView().getMeasuredWidth();
+        } else if (fj3Var2 == null) {
+            return;
+        } else {
+            measuredWidth = fj3Var2.getFragmentView().getMeasuredWidth();
+        }
+        if (fj3Var != null) {
+            if (fj3Var.getFragmentView() != null) {
+                fj3Var.getFragmentView().setAlpha(1.0f - f);
+                fj3Var.getFragmentView().setTranslationX(measuredWidth * 0.6f * f);
+            }
+            fj3Var.setPreviewOpenedProgress(1.0f - f);
+        }
+        if (fj3Var2 != null) {
+            if (fj3Var2.getFragmentView() != null) {
+                fj3Var2.getFragmentView().setAlpha(1.0f);
+                fj3Var2.getFragmentView().setTranslationX((1.0f - f) * measuredWidth);
+            }
+            fj3Var2.setPreviewReplaceProgress(f);
+        }
     }
 
-    @Override // mte
-    public final boolean B() {
-        om9 om9Var = this.G0;
-        CharSequence q = om9Var.y3.q();
-        if (q == null || q.length() == 0) {
+    public static int getRightPaddingSize() {
+        return yda.l1 ? 74 : 76;
+    }
+
+    public final void a() {
+        if (this.f) {
+            e(false);
+            b();
+        }
+    }
+
+    public final void b() {
+        byte b = 0;
+        this.f = false;
+        if (yda.c()) {
+            this.n.d();
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.e, 0.0f);
+            this.h = ofFloat;
+            ofFloat.addUpdateListener(new zl9(this, (byte) 0));
+            this.h.addListener(new bm9(this, b));
+            this.h.setDuration(250L);
+            this.h.setInterpolator(q33.f);
+            this.h.start();
+            return;
+        }
+        this.e = 0.0f;
+        g();
+        fj3 fj3Var = this.a;
+        if (fj3Var != null) {
+            fj3Var.onPause();
+            this.a.onFragmentDestroy();
+            removeAllViews();
+            this.a = null;
+            jq7.e().k(jq7.A4, new Object[0]);
+        }
+        d(false);
+    }
+
+    public final boolean c() {
+        return this.a != null;
+    }
+
+    public abstract void d(boolean z);
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.w) {
+            f(this.I, this.a, this.H);
+            invalidate();
+        }
+        super.dispatchDraw(canvas);
+        float f = this.e;
+        a aVar = this.d;
+        float alpha = (aVar == null || aVar.getActionMode() == null) ? 0.0f : this.d.getActionMode().getAlpha();
+        a aVar2 = this.d;
+        float max = Math.max(alpha, aVar2 == null ? 0.0f : aVar2.s0) * f;
+        if (this.a == null || this.d == null || max <= 0.0f) {
+            return;
+        }
+        Paint paint = this.T;
+        if (paint == null) {
+            paint = new Paint();
+            this.T = paint;
+        }
+        paint.setColor(eve.v0(null, eve.q8, false));
+        if (max == 1.0f) {
+            canvas.save();
+        } else {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), this.S, (int) (max * 255.0f), 31);
+        }
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.S, this.T);
+        canvas.translate(this.d.getX(), this.d.getY());
+        canvas.save();
+        canvas.translate(this.d.getBackButton().getX(), this.d.getBackButton().getY());
+        this.d.getBackButton().draw(canvas);
+        canvas.restore();
+        if (this.d.getActionMode() != null) {
+            float alpha2 = this.d.getActionMode().getAlpha() * this.e;
+            a aVar3 = this.d;
+            if (max != alpha2) {
+                aVar3.draw(canvas);
+                canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), this.S, (int) (this.d.getActionMode().getAlpha() * 255.0f), 31);
+                this.d.getActionMode().draw(canvas);
+                canvas.restore();
+            } else {
+                aVar3.getActionMode().draw(canvas);
+            }
+        } else {
+            this.d.draw(canvas);
+        }
+        canvas.restore();
+        invalidate();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        a aVar = this.d;
+        if (view == aVar && aVar.getActionMode() != null && this.d.getActionMode().getAlpha() == 1.0f) {
             return true;
         }
-        om9Var.o5(q);
-        return true;
+        return super.drawChild(canvas, view, j);
     }
 
-    @Override // mte
-    public final void C() {
-        om9 om9Var = this.G0;
-        CharSequence q = om9Var.y3.q();
-        if (q != null && q.length() > 0) {
-            om9Var.o5(q);
+    public abstract void e(boolean z);
+
+    public final void g() {
+        if (this.w || !c()) {
+            return;
         }
-        om9Var.J2();
-    }
-
-    @Override // ate, mte
-    public final void E() {
-        super.E();
-        this.F0.w();
-    }
-
-    @Override // mte
-    public final void G() {
-        this.G0.l4();
-    }
-
-    @Override // mte
-    public final boolean I() {
-        if (Z()) {
-            return true;
+        setOpenProgress(this.e);
+        View view = this.b;
+        if (view != null) {
+            view.setTranslationX((1.0f - this.e) * (getMeasuredWidth() - pm.M(getRightPaddingSize())));
         }
-        return this.G0.e5();
+        a aVar = this.d;
+        if (aVar != null) {
+            aVar.setTranslationX((1.0f - this.e) * pm.M(48.0f));
+        }
+        fj3 fj3Var = this.a;
+        if (fj3Var != null) {
+            fj3Var.setPreviewOpenedProgress(this.e);
+        }
+        invalidate();
     }
 
-    @Override // mte
-    public final void J(float f, float f2) {
-        om9 om9Var = this.G0;
-        om9Var.D3 = true;
-        om9Var.E3 = f;
-        om9Var.F3 = f2;
+    public long getCurrentFragmetDialogId() {
+        return U;
     }
 
-    @Override // mte
-    public final boolean i() {
-        int size;
-        om9 om9Var = this.G0;
-        cm9 cm9Var = om9Var.y3;
-        ArrayList arrayList = om9Var.w3;
-        boolean z = false;
-        if (!arrayList.isEmpty() && cm9Var.w() && cm9Var.p0 == 0 && cm9Var.q0 == 0 && cm9Var.r0 <= 0 && cm9Var.s0 == (size = arrayList.size() - 1)) {
-            hm0 hm0Var = (hm0) arrayList.get(size);
-            String l = cq9.n(hm0Var.b) ? eq9.l(cq9.i(hm0Var.b)) : "";
-            boolean z2 = !l.isEmpty();
-            if (cm9Var.t0 == z2) {
-                if (cm9Var.u0 >= (z2 ? l.length() : cq9.y(hm0Var.b).length())) {
-                    z = true;
+    public e getFragment() {
+        return this.a;
+    }
+
+    public View getFragmentView() {
+        return this.b;
+    }
+
+    public abstract boolean getOccupyStatusbar();
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return onTouchEvent(motionEvent);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3 = getOccupyStatusbar() ? pm.m : 0;
+        View view = this.b;
+        if (view != null) {
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) view.getLayoutParams();
+            layoutParams.leftMargin = pm.M(getRightPaddingSize());
+            layoutParams.topMargin = a.getCurrentActionBarHeight() + i3 + this.s;
+        }
+        a aVar = this.d;
+        if (aVar != null) {
+            ((FrameLayout.LayoutParams) aVar.getLayoutParams()).topMargin = i3;
+        }
+        super.onMeasure(i, i2);
+        int measuredWidth = (getMeasuredWidth() + getMeasuredHeight()) << 16;
+        if (this.J != measuredWidth) {
+            this.J = measuredWidth;
+            g();
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        hm5 hm5Var = this.x;
+        if ((hm5Var != null && ((ActionBarLayout) hm5Var).w()) || !c() || !this.Q) {
+            return false;
+        }
+        byte b = 1;
+        if (motionEvent != null) {
+            if (motionEvent.getAction() == 0) {
+                this.K = motionEvent.getPointerId(0);
+                this.L = true;
+                this.N = (int) motionEvent.getX();
+                this.O = (int) motionEvent.getY();
+                VelocityTracker velocityTracker = this.P;
+                if (velocityTracker != null) {
+                    velocityTracker.clear();
+                }
+            } else if (motionEvent.getAction() == 2 && motionEvent.getPointerId(0) == this.K) {
+                if (this.P == null) {
+                    this.P = VelocityTracker.obtain();
+                }
+                int max = Math.max(0, (int) (motionEvent.getX() - this.N));
+                int abs = Math.abs(((int) motionEvent.getY()) - this.O);
+                this.P.addMovement(motionEvent);
+                if (!this.L || this.M || max < pm.d1(true, 0.4f) || Math.abs(max) / 3 <= abs) {
+                    if (this.M) {
+                        float f = max;
+                        this.R = f;
+                        this.e = Utilities.i(1.0f - (f / getMeasuredWidth()), 1.0f, 0.0f);
+                        g();
+                    }
+                } else if (ActionBarLayout.s(this, motionEvent.getX(), motionEvent.getY()) == null) {
+                    this.L = false;
+                    this.M = true;
+                    this.N = (int) motionEvent.getX();
+                    e(false);
+                } else {
+                    this.L = false;
                 }
             }
+            return this.M;
         }
-        return !z;
+        if (motionEvent != null && motionEvent.getPointerId(0) == this.K && (motionEvent.getAction() == 3 || motionEvent.getAction() == 1 || motionEvent.getAction() == 6)) {
+            VelocityTracker velocityTracker2 = this.P;
+            if (velocityTracker2 == null) {
+                velocityTracker2 = VelocityTracker.obtain();
+                this.P = velocityTracker2;
+            }
+            velocityTracker2.computeCurrentVelocity(1000);
+            if (this.M) {
+                float f2 = this.R;
+                float xVelocity = this.P.getXVelocity();
+                float yVelocity = this.P.getYVelocity();
+                if (f2 >= getMeasuredWidth() / 3.0f || (xVelocity >= 3500.0f && xVelocity >= yVelocity)) {
+                    b();
+                } else {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(this.e, 1.0f);
+                    this.h = ofFloat;
+                    ofFloat.addUpdateListener(new zl9(this, (byte) 1));
+                    this.h.addListener(new bm9(this, b));
+                    this.h.setDuration(250L);
+                    this.h.setInterpolator(q33.f);
+                    this.h.start();
+                }
+            }
+            this.L = false;
+            this.M = false;
+            VelocityTracker velocityTracker3 = this.P;
+            if (velocityTracker3 != null) {
+                velocityTracker3.recycle();
+                this.P = null;
+            }
+        } else if (motionEvent == null) {
+            this.L = false;
+            this.M = false;
+            VelocityTracker velocityTracker4 = this.P;
+            if (velocityTracker4 != null) {
+                velocityTracker4.recycle();
+                this.P = null;
+            }
+        }
+        return this.M;
     }
 
-    @Override // mte
-    public final int n() {
-        return this.G0.getPaddingBottom();
+    @Override // android.view.ViewGroup, android.view.ViewManager
+    public final void removeView(View view) {
+        super.removeView(view);
+        if (view == this.b) {
+            a();
+        }
     }
 
-    @Override // mte
-    public final int o() {
-        return this.G0.getPaddingTop();
+    @Override // android.view.ViewGroup
+    public final void removeViewInLayout(View view) {
+        super.removeViewInLayout(view);
+        if (view == this.b) {
+            a();
+        }
+    }
+
+    public void setCurrentTop(int i) {
+        this.S = i;
+        View view = this.b;
+        if (view != null) {
+            view.setTranslationY((i - view.getTop()) + this.s);
+        }
+        nia niaVar = this.c;
+        if (niaVar != null) {
+            niaVar.setTranslationY(i - niaVar.getTop());
+        }
+    }
+
+    public void setFragmentViewPadding(int i) {
+        this.s = i;
+    }
+
+    public void setTransitionPaddingBottom(int i) {
+        fj3 fj3Var = this.a;
+        if (qm8.B(fj3Var)) {
+            float f = i;
+            fj3Var.b1 = f;
+            fj3Var.h.setTranslationY(((-f) - fj3Var.k1) - fj3Var.j1);
+        }
+    }
+
+    public void setOpenProgress(float f) {
     }
 }

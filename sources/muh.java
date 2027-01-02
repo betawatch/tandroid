@@ -1,19 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class muh implements lw7 {
-    public static final muh a = new muh();
-
-    static {
-        emg.o(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, new rwg(3)), 4)), 5)));
-    }
-
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class muh {
+    public static Exception a(h1 h1Var, String str, Exception exc) {
+        if (exc instanceof x03) {
+            return new x03(h1Var, str);
         }
-        throw null;
+        if (exc instanceof nw4) {
+            return new nw4(h1Var, str);
+        }
+        throw new fs4();
     }
 }

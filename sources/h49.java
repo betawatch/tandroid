@@ -1,68 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import org.telegram.messenger.a;
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraView;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class h49 {
+    public final sv4 a;
+    public final String b;
+    public final Object[] c;
+    public final int d;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class h49 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l49 b;
-
-    public /* synthetic */ h49(l49 l49Var, byte b) {
-        this.a = b;
-        this.b = l49Var;
+    public h49(sv4 sv4Var, String str, Object[] objArr) {
+        this.a = sv4Var;
+        this.b = str;
+        this.c = objArr;
+        char charAt = str.charAt(0);
+        if (charAt < 55296) {
+            this.d = charAt;
+            return;
+        }
+        int i = charAt & 8191;
+        int i2 = 13;
+        int i3 = 1;
+        while (true) {
+            int i4 = i3 + 1;
+            char charAt2 = str.charAt(i3);
+            if (charAt2 < 55296) {
+                this.d = i | (charAt2 << i2);
+                return;
+            } else {
+                i |= (charAt2 & 8191) << i2;
+                i2 += 13;
+                i3 = i4;
+            }
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        l49 l49Var = this.b;
-        switch (b) {
-            case 0:
-                l49Var.g();
-                l49Var.a.T(l49Var);
-                break;
-            case 1:
-                tg0 tg0Var = l49Var.m0;
-                if (tg0Var != null) {
-                    tg0Var.d();
-                    l49Var.m0 = null;
-                }
-                Bitmap bitmap = l49Var.o0;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                    l49Var.o0 = null;
-                }
-                l49Var.j0.quitSafely();
-                break;
-            case 2:
-                try {
-                    Context context = a.b;
-                    i5i i5iVar = new i5i();
-                    i5iVar.a = 256;
-                    l49Var.m0 = new tg0(new bpg(context, i5iVar));
-                } catch (Throwable th) {
-                    qe4.g(th, true);
-                }
-                l49Var.n0 = new fx6((byte) 15);
-                break;
-            default:
-                if (!l49Var.c0 && !l49Var.b0 && l49Var.b == null && CameraView.isCameraAllowed()) {
-                    CameraController.getInstance().initCamera(null);
-                    CameraView cameraView = new CameraView(l49Var.getContext(), false);
-                    cameraView.setUseMaxPreview(true);
-                    cameraView.setOptimizeForBarcode(true);
-                    cameraView.setAlpha(0.0f);
-                    cameraView.setDelegate(new ga8((Object) l49Var, (Object) cameraView, (byte) 21));
-                    l49Var.b = cameraView;
-                    l49Var.addView(cameraView, 0, g2i.c(-1.0f, -1));
-                    break;
-                }
-                break;
+    public final int a() {
+        int i = this.d;
+        if ((i & 1) != 0) {
+            return 1;
         }
+        return (i & 4) == 4 ? 3 : 2;
     }
 }

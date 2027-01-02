@@ -1,54 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class nl7 implements gj7 {
-    public final long a;
-    public final long b;
-    public final long c;
+public final class nl7 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final float g;
+    public final int h;
+    public final int i;
+    public final boolean j;
+    public final boolean k;
+    public final int l;
+    public final int m;
+    public final int n;
+    public final boolean o;
+    public final int p;
+    public final int q;
+    public final int r;
+    public final int s;
 
-    public nl7(long j, long j2) {
-        this.a = j;
-        this.b = j2;
-        this.c = -1L;
-    }
-
-    @Override // gj7
-    public final qq4 a() {
-        return null;
-    }
-
-    @Override // gj7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof nl7)) {
-            return false;
-        }
-        nl7 nl7Var = (nl7) obj;
-        return this.a == nl7Var.a && this.b == nl7Var.b && this.c == nl7Var.c;
-    }
-
-    public final int hashCode() {
-        return of4.h(this.c) + ((of4.h(this.b) + ((of4.h(this.a) + 527) * 31)) * 31);
-    }
-
-    public final String toString() {
-        return "Mp4Timestamp: creation time=" + this.a + ", modification time=" + this.b + ", timescale=" + this.c;
-    }
-
-    public nl7(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-    }
-
-    @Override // gj7
-    public final void b(cx6 cx6Var) {
+    public nl7(int i, int i2, int i3, int i4, int i5, int i6, float f, int i7, int i8, boolean z, boolean z2, int i9, int i10, int i11, boolean z3, int i12, int i13, int i14, int i15) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
+        this.g = f;
+        this.h = i7;
+        this.i = i8;
+        this.j = z;
+        this.k = z2;
+        this.l = i9;
+        this.m = i10;
+        this.n = i11;
+        this.o = z3;
+        this.p = i12;
+        this.q = i13;
+        this.r = i14;
+        this.s = i15;
     }
 }

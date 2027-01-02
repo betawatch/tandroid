@@ -1,28 +1,49 @@
 // default package
 
-import java.util.ArrayList;
-import org.webrtc.RendererCommon;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ne5 implements RendererCommon.RendererEvents {
-    public final /* synthetic */ qe5 a;
+public final class ne5 extends r0b {
+    public final /* synthetic */ byte O;
 
-    public ne5(qe5 qe5Var) {
-        this.a = qe5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ne5(Context context, View view, int i, ave aveVar, byte b) {
+        super(context, view, i, aveVar);
+        this.O = b;
     }
 
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFirstFrameRendered() {
-        ArrayList arrayList = this.a.p0;
-        for (int i = 0; i < arrayList.size(); i++) {
-            pm.r((Runnable) arrayList.get(i));
-            ((Runnable) arrayList.get(i)).run();
+    @Override // r0b, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        switch (this.O) {
+            case 0:
+                super.onAttachedToWindow();
+                this.b.getImageReceiver().u0(false);
+                break;
+            case 1:
+                super.onAttachedToWindow();
+                this.b.getImageReceiver().u0(false);
+                break;
+            default:
+                super.onAttachedToWindow();
+                break;
         }
-        arrayList.clear();
     }
 
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+    @Override // r0b, android.view.View
+    public final void setVisibility(int i) {
+        switch (this.O) {
+            case 2:
+                super.setVisibility(i);
+                if (i != 0) {
+                    e(false, false);
+                    break;
+                }
+                break;
+            default:
+                super.setVisibility(i);
+                break;
+        }
     }
 }

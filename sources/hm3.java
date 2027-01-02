@@ -1,201 +1,120 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Point;
-import android.graphics.PorterDuff;
 import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class hm3 extends FrameLayout implements tue {
-    public final LinearLayout a;
-    public final LinearLayout b;
-    public final on c;
-    public final aa6 d;
-    public final ImageView e;
-    public final ImageView f;
-    public final wf0 h;
-    public final de0 n;
-    public boolean r;
+public final /* synthetic */ class hm3 implements qjf {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public hm3(Context context) {
-        super(context);
-        setWillNotDraw(false);
-        setPadding(pm.M(9.0f), pm.M(5.0f), pm.M(9.0f), pm.M(7.0f));
-        de0 de0Var = new de0(context, false);
-        this.n = de0Var;
-        de0Var.setStepFactor(0.56790125f);
-        de0Var.setVisibility(8);
-        de0Var.setCount(0);
-        wf0 wf0Var = new wf0(context);
-        this.h = wf0Var;
-        wf0Var.setVisibility(8);
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.b = linearLayout;
-        linearLayout.setOrientation(1);
-        linearLayout.setPadding(rf6.a0 ? pm.M(24.0f) : 0, 0, rf6.a0 ? 0 : pm.M(24.0f), 0);
-        on onVar = new on(context);
-        this.c = onVar;
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        onVar.setEllipsize(truncateAt);
-        onVar.setTextSize(1, 14.0f);
-        onVar.setTypeface(pm.o());
-        onVar.setMaxLines(5);
-        linearLayout.addView(onVar, g2i.p(-2, -2, 0.0f, (rf6.a0 ? 5 : 3) | 48));
-        aa6 aa6Var = new aa6(context, null);
-        this.d = aa6Var;
-        aa6Var.setTextSize(1, 13.0f);
-        aa6Var.setEllipsize(truncateAt);
-        aa6Var.setMaxLines(5);
-        linearLayout.addView(aa6Var, g2i.p(-1, -2, 0.0f, 48));
-        ws7.i(onVar);
-        ws7.i(aa6Var);
-        LinearLayout linearLayout2 = new LinearLayout(context);
-        this.a = linearLayout2;
-        linearLayout2.setOrientation(0);
-        if (rf6.a0) {
-            linearLayout2.addView(linearLayout, g2i.d(-1, -1.0f, 16, 7.0f, 0.0f, 7.0f, 0.0f));
-            linearLayout2.addView(de0Var, g2i.d(0, -1.0f, 16, 0.0f, 0.0f, -2.0f, 0.0f));
-            linearLayout2.addView(wf0Var, g2i.d(36, 36.0f, 21, 0.0f, 0.0f, -2.0f, 0.0f));
-        } else {
-            linearLayout2.addView(wf0Var, g2i.d(36, 36.0f, 19, -2.0f, 0.0f, 0.0f, 0.0f));
-            linearLayout2.addView(de0Var, g2i.d(0, -1.0f, 16, -2.0f, 0.0f, 0.0f, 0.0f));
-            linearLayout2.addView(linearLayout, g2i.d(-1, -1.0f, 16, 7.0f, 0.0f, 7.0f, 0.0f));
+    public /* synthetic */ hm3(ut6 ut6Var, long j, pxb pxbVar, pxb pxbVar2) {
+        this.c = ut6Var;
+        this.b = j;
+        this.d = pxbVar;
+        this.e = pxbVar2;
+    }
+
+    @Override // qjf
+    public final void a(Object obj, Object obj2) {
+        h1d h1dVar;
+        byte b = this.a;
+        long j = this.b;
+        Object obj3 = this.e;
+        Object obj4 = this.c;
+        Object obj5 = this.d;
+        switch (b) {
+            case 0:
+                boolean[] zArr = (boolean[]) obj5;
+                im3 im3Var = (im3) obj3;
+                dmd dmdVar = (dmd) obj;
+                bvb bvbVar = (bvb) obj2;
+                ((a29) obj4).c = -1;
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    if (dmdVar != null && (h1dVar = dmdVar.result_text) != null && !TextUtils.isEmpty(h1dVar.text)) {
+                        pm.i3(new fe3(im3Var, dmdVar, (byte) 14), Math.max(0L, 900 - (System.currentTimeMillis() - j)));
+                        break;
+                    } else {
+                        im3Var.f(bvbVar, null);
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                ut6 ut6Var = (ut6) obj4;
+                pxb pxbVar = (pxb) obj5;
+                pxb pxbVar2 = (pxb) obj3;
+                bvb bvbVar2 = (bvb) obj2;
+                if (bvbVar2 != null) {
+                    xc4.d("aicompose.setChatStyle failed: " + bvbVar2.text);
+                    ut6Var.l();
+                    if (ut6.k((pxb) ut6Var.u1.f(j), pxbVar)) {
+                        ut6Var.H1(j, pxbVar2);
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                bta btaVar = (bta) obj4;
+                bf bfVar = (bf) obj5;
+                mz4 mz4Var = (mz4) obj3;
+                ird irdVar = (ird) obj;
+                bvb bvbVar3 = (bvb) obj2;
+                if (irdVar != null) {
+                    cu5 cu5Var = new cu5(btaVar, new boolean[1], bfVar, mz4Var, this.b, irdVar);
+                    npa npaVar = new npa((Object) new Runnable[]{c.F(btaVar.a).l(irdVar, new pa7(npaVar, cu5Var, (byte) 13))}, (Object) cu5Var, (byte) 4);
+                    pm.i3(npaVar, 5000L);
+                    break;
+                } else {
+                    bfVar.dismiss();
+                    new d41(mz4Var.c, btaVar.K0).f0(bvbVar3, false);
+                    break;
+                }
+            default:
+                boolean[] zArr2 = (boolean[]) obj5;
+                sa7 sa7Var = (sa7) obj4;
+                r9g r9gVar = (r9g) obj3;
+                sld sldVar = (sld) obj;
+                bvb bvbVar4 = (bvb) obj2;
+                if (!zArr2[0]) {
+                    zArr2[0] = true;
+                    pm.r(sa7Var);
+                    if (sldVar == null) {
+                        String str = bvbVar4 != null ? bvbVar4.text : "";
+                        r9gVar.b("WIDGET_RESPONSE_TIMEOUT".equals(str) ? 1 : (str == null || !str.startsWith("FLOOD_WAIT")) ? 3 : 2, null, j);
+                        break;
+                    } else {
+                        r9gVar.b(0, l9g.C(sldVar.result), j);
+                        break;
+                    }
+                }
+                break;
         }
-        addView(linearLayout2, g2i.c(-1.0f, -1));
-        linearLayout2.setClipChildren(false);
-        linearLayout2.setClipToPadding(false);
-        ImageView imageView = new ImageView(context);
-        this.e = imageView;
-        imageView.setImageResource(R.drawable.arrow_newchat);
-        addView(imageView, g2i.d(16, 16.0f, (rf6.a0 ? 3 : 5) | 16, 4.0f, 0.0f, 4.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.f = imageView2;
-        imageView2.setImageResource(R.drawable.msg_close);
-        imageView2.setPadding(pm.M(6.0f), pm.M(6.0f), pm.M(6.0f), pm.M(6.0f));
-        addView(imageView2, g2i.d(36, 36.0f, (rf6.a0 ? 3 : 5) | 16, -4.0f, 0.0f, -4.0f, 0.0f));
-        imageView2.setVisibility(8);
-        setClipToPadding(false);
-        setClipChildren(false);
-        updateColors();
     }
 
-    public final void a(int i, ArrayList arrayList) {
-        int min = Math.min(3, arrayList == null ? 0 : arrayList.size());
-        de0 de0Var = this.n;
-        boolean z = min != de0Var.a.n;
-        if (min <= 1) {
-            de0Var.setAvatarsTextSize(pm.M(22.0f));
-            de0Var.setSize(pm.M(36.0f));
-        } else {
-            de0Var.setAvatarsTextSize(pm.M(20.0f));
-            de0Var.setSize(pm.M(30.0f));
-        }
-        de0Var.setCount(min);
-        de0Var.setVisibility(min <= 0 ? 8 : 0);
-        de0Var.getLayoutParams().width = min <= 1 ? pm.M(36.0f) : pm.M(vp1.i(min, 1, 18, 30));
-        if (z) {
-            this.a.requestLayout();
-        }
-        if (arrayList != null) {
-            int i2 = 0;
-            while (i2 < 3) {
-                de0Var.b(i2, i, i2 >= arrayList.size() ? null : (TLObject) arrayList.get(i2));
-                i2++;
-            }
-        }
-        de0Var.a(false);
+    public /* synthetic */ hm3(a29 a29Var, boolean[] zArr, long j, im3 im3Var) {
+        this.c = a29Var;
+        this.d = zArr;
+        this.b = j;
+        this.e = im3Var;
     }
 
-    public final void b(CharSequence charSequence, CharSequence charSequence2) {
-        c(charSequence, charSequence2, true, false);
+    public /* synthetic */ hm3(bta btaVar, bf bfVar, mz4 mz4Var, long j) {
+        this.c = btaVar;
+        this.d = bfVar;
+        this.e = mz4Var;
+        this.b = j;
     }
 
-    public final void c(CharSequence charSequence, CharSequence charSequence2, boolean z, boolean z2) {
-        int i;
-        this.r = z2;
-        int i2 = TextUtils.isEmpty(charSequence) ? 8 : 0;
-        on onVar = this.c;
-        onVar.setVisibility(i2);
-        onVar.setText(charSequence);
-        onVar.setCompoundDrawables(null, null, null, null);
-        this.d.setText(charSequence2);
-        this.e.setVisibility(z ? 0 : 8);
-        this.f.setVisibility(8);
-        int M = z ? pm.M(24.0f) : 0;
-        if (rf6.a0) {
-            i = M;
-            M = 0;
-        } else {
-            i = 0;
-        }
-        this.b.setPadding(i, 0, M, 0);
-        updateColors();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        Point point = pm.q;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(point.y, TLObject.FLAG_31));
-        LinearLayout linearLayout = this.b;
-        linearLayout.measure(View.MeasureSpec.makeMeasureSpec(linearLayout.getMeasuredWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(point.y, TLObject.FLAG_31));
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + linearLayout.getMeasuredHeight(), TLObject.FLAG_30));
-        this.f.setTranslationY((getPaddingBottom() - getPaddingTop()) / 2.0f);
-        this.n.setTranslationY((getPaddingBottom() - getPaddingTop()) / 2.0f);
-        this.h.setTranslationY((getPaddingBottom() - getPaddingTop()) / 2.0f);
-        this.e.setTranslationY((getPaddingBottom() - getPaddingTop()) / 2.0f);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (getAlpha() < 0.5f) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.View
-    public void setOnClickListener(View.OnClickListener onClickListener) {
-        super.setOnClickListener(new ug3(this, onClickListener, (byte) 6));
-    }
-
-    public void setOnCloseListener(View.OnClickListener onClickListener) {
-        this.e.setVisibility(4);
-        ImageView imageView = this.f;
-        imageView.setVisibility(0);
-        imageView.setOnClickListener(onClickListener);
-    }
-
-    @Override // tue
-    public final void updateColors() {
-        this.c.setTextColor(ave.v0(null, this.r ? ave.k7 : ave.A6, false));
-        int i = ave.s6;
-        int v0 = ave.v0(null, i, false);
-        aa6 aa6Var = this.d;
-        aa6Var.setTextColor(v0);
-        aa6Var.setLinkTextColor(ave.v0(null, ave.Rc, false));
-        int v02 = ave.v0(null, i, false);
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        this.e.setColorFilter(v02, mode);
-        int v03 = ave.v0(null, i, false);
-        ImageView imageView = this.f;
-        imageView.setColorFilter(v03, mode);
-        imageView.setBackground(sue.c(null, sue.b(ave.v0(null, sue.a, false))));
-    }
-
-    @Override // tue
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    public void setCompact(boolean z) {
+    public /* synthetic */ hm3(boolean[] zArr, sa7 sa7Var, r9g r9gVar, long j) {
+        this.d = zArr;
+        this.c = sa7Var;
+        this.e = r9gVar;
+        this.b = j;
     }
 }

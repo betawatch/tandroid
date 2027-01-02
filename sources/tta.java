@@ -1,88 +1,39 @@
 // default package
 
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.ListIterator;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class tta implements jg3 {
-    public final char a;
-    public int b = 0;
-    public final LinkedList c = new LinkedList();
+public final /* synthetic */ class tta implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nva b;
+    public final /* synthetic */ uqd c;
 
-    public tta(char c) {
-        this.a = c;
+    public /* synthetic */ tta(nva nvaVar, uqd uqdVar, byte b) {
+        this.a = b;
+        this.b = nvaVar;
+        this.c = uqdVar;
     }
 
-    @Override // jg3
-    public final void a(pre preVar, pre preVar2, int i) {
-        jg3 jg3Var;
-        LinkedList linkedList = this.c;
-        Iterator it = linkedList.iterator();
-        while (true) {
-            if (!it.hasNext()) {
-                jg3Var = (jg3) linkedList.getFirst();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        uqd uqdVar = this.c;
+        nva nvaVar = this.b;
+        switch (b) {
+            case 0:
+                rd7.w1(nvaVar.a).d4(uqdVar.updates, false);
                 break;
-            } else {
-                jg3Var = (jg3) it.next();
-                if (jg3Var.c() <= i) {
-                    break;
-                }
-            }
-        }
-        jg3Var.a(preVar, preVar2, i);
-    }
-
-    @Override // jg3
-    public final char b() {
-        return this.a;
-    }
-
-    @Override // jg3
-    public final int c() {
-        return this.b;
-    }
-
-    @Override // jg3
-    public final int d(ig3 ig3Var, ig3 ig3Var2) {
-        jg3 jg3Var;
-        int i = ig3Var.g;
-        LinkedList linkedList = this.c;
-        Iterator it = linkedList.iterator();
-        while (true) {
-            if (!it.hasNext()) {
-                jg3Var = (jg3) linkedList.getFirst();
+            case 1:
+                rd7.w1(nvaVar.a).d4(uqdVar.updates, false);
                 break;
-            }
-            jg3Var = (jg3) it.next();
-            if (jg3Var.c() <= i) {
+            case 2:
+                rd7.w1(nvaVar.a).d4(uqdVar.updates, false);
                 break;
-            }
+            case 3:
+                rd7.w1(nvaVar.a).d4(uqdVar.updates, false);
+                break;
+            default:
+                rd7.w1(nvaVar.a).d4(uqdVar.updates, false);
+                break;
         }
-        return jg3Var.d(ig3Var, ig3Var2);
-    }
-
-    @Override // jg3
-    public final char e() {
-        return this.a;
-    }
-
-    public final void f(jg3 jg3Var) {
-        int c = jg3Var.c();
-        LinkedList linkedList = this.c;
-        ListIterator listIterator = linkedList.listIterator();
-        while (listIterator.hasNext()) {
-            int c2 = ((jg3) listIterator.next()).c();
-            if (c > c2) {
-                listIterator.previous();
-                listIterator.add(jg3Var);
-                return;
-            } else if (c == c2) {
-                throw new IllegalArgumentException("Cannot add two delimiter processors for char '" + this.a + "' and minimum length " + c);
-            }
-        }
-        linkedList.add(jg3Var);
-        this.b = c;
     }
 }

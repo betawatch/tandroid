@@ -1,31 +1,33 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final class cde extends TLMethod {
-    public int max_date;
-    public e1c peer;
+    public g6c bot;
+    public ArrayList<g6c> users;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new isd((byte) 25));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.readEncryptedHistory";
+        return "messages.inviteUsersToBot";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2135648522);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.max_date);
+        outputSerializedData.writeInt32(498593787);
+        this.bot.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

@@ -1,35 +1,66 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.nio.ByteBuffer;
+import java.util.Iterator;
+import java.util.LinkedList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ge4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ le4 b;
-    public final /* synthetic */ TLRPC.Document c;
-    public final /* synthetic */ boolean d;
+public final class ge4 extends y1 {
+    public static final /* synthetic */ ya3 d;
+    public static final /* synthetic */ ya3 e;
+    public String a;
+    public long b;
+    public LinkedList c;
 
-    public /* synthetic */ ge4(le4 le4Var, TLRPC.Document document, boolean z, byte b) {
-        this.a = b;
-        this.b = le4Var;
-        this.c = document;
-        this.d = z;
+    static {
+        u84 u84Var = new u84(ge4.class, "FileTypeBox.java");
+        d = u84Var.e(u84Var.d("getMajorBrand", "com.coremedia.iso.boxes.FileTypeBox", "", "", "java.lang.String"));
+        u84Var.e(u84Var.d("setMajorBrand", "com.coremedia.iso.boxes.FileTypeBox", "java.lang.String", "majorBrand", "void"));
+        u84Var.e(u84Var.d("setMinorVersion", "com.coremedia.iso.boxes.FileTypeBox", "long", "minorVersion", "void"));
+        e = u84Var.e(u84Var.d("getMinorVersion", "com.coremedia.iso.boxes.FileTypeBox", "", "", "long"));
+        u84Var.e(u84Var.d("getCompatibleBrands", "com.coremedia.iso.boxes.FileTypeBox", "", "", "java.util.List"));
+        u84Var.e(u84Var.d("setCompatibleBrands", "com.coremedia.iso.boxes.FileTypeBox", "java.util.List", "compatibleBrands", "void"));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.d;
-        TLRPC.Document document = this.c;
-        le4 le4Var = this.b;
-        switch (b) {
-            case 0:
-                le4Var.g0(document, z);
-                break;
-            default:
-                le4Var.d0(document, z);
-                break;
+    @Override // y1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        this.a = l1i.b(byteBuffer);
+        this.b = l1i.g(byteBuffer);
+        int remaining = byteBuffer.remaining() / 4;
+        this.c = new LinkedList();
+        for (int i = 0; i < remaining; i++) {
+            this.c.add(l1i.b(byteBuffer));
         }
+    }
+
+    @Override // y1
+    public final void getContent(ByteBuffer byteBuffer) {
+        byteBuffer.put(cv5.e(this.a));
+        byteBuffer.putInt((int) this.b);
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            byteBuffer.put(cv5.e((String) it.next()));
+        }
+    }
+
+    @Override // y1
+    public final long getContentSize() {
+        return (this.c.size() << 2) + 8;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("FileTypeBox[majorBrand=");
+        op1.q(u84.b(d, this, this));
+        sb.append(this.a);
+        sb.append(";minorVersion=");
+        op1.q(u84.b(e, this, this));
+        sb.append(this.b);
+        for (String str : this.c) {
+            sb.append(";compatibleBrand=");
+            sb.append(str);
+        }
+        sb.append("]");
+        return sb.toString();
     }
 }

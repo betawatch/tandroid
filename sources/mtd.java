@@ -1,46 +1,35 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public class mtd extends ltd {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class mtd extends TLObject {
+    public ArrayList<jlb> chats;
+    public nmc stories;
+    public ArrayList<w8d> users;
+
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "stories.storyViewsList";
+        return "stories.peerStories";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.count = inputSerializedData.readInt32(z);
-        this.views_count = inputSerializedData.readInt32(z);
-        this.forwards_count = inputSerializedData.readInt32(z);
-        this.reactions_count = inputSerializedData.readInt32(z);
-        this.views = Vector.deserialize(inputSerializedData, new ctd((byte) 4), z);
-        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
-        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.next_offset = inputSerializedData.readString(z);
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.stories = nmc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.chats = Vector.deserialize(inputSerializedData, new j0d((byte) 8), z);
+        this.users = Vector.deserialize(inputSerializedData, new fce((byte) 20), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1507299269);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeInt32(this.count);
-        outputSerializedData.writeInt32(this.views_count);
-        outputSerializedData.writeInt32(this.forwards_count);
-        outputSerializedData.writeInt32(this.reactions_count);
-        Vector.serialize(outputSerializedData, this.views);
+        outputSerializedData.writeInt32(-890861720);
+        this.stories.serializeToStream(outputSerializedData);
         Vector.serialize(outputSerializedData, this.chats);
         Vector.serialize(outputSerializedData, this.users);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.next_offset);
-        }
     }
 }

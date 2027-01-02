@@ -1,32 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class k70 implements lw7 {
+public final class k70 implements vt7 {
     public static final k70 a = new k70();
-    public static final hd4 b = hd4.c("eventTimeMs");
-    public static final hd4 c = hd4.c("eventCode");
-    public static final hd4 d = hd4.c("complianceData");
-    public static final hd4 e = hd4.c("eventUptimeMs");
-    public static final hd4 f = hd4.c("sourceExtension");
-    public static final hd4 g = hd4.c("sourceExtensionJsonProto3");
-    public static final hd4 h = hd4.c("timezoneOffsetSeconds");
-    public static final hd4 i = hd4.c("networkConnectionInfo");
-    public static final hd4 j = hd4.c("experimentIds");
+    public static final ob4 b = ob4.c("requestTimeMs");
+    public static final ob4 c = ob4.c("requestUptimeMs");
+    public static final ob4 d = ob4.c("clientInfo");
+    public static final ob4 e = ob4.c("logSource");
+    public static final ob4 f = ob4.c("logSourceName");
+    public static final ob4 g = ob4.c("logEvent");
+    public static final ob4 h = ob4.c("qosTier");
 
-    @Override // u44
+    @Override // c34
     public final void a(Object obj, Object obj2) {
-        bi6 bi6Var = (bi6) obj;
-        mw7 mw7Var = (mw7) obj2;
-        mw7Var.g(b, ((zb0) bi6Var).a);
-        zb0 zb0Var = (zb0) bi6Var;
-        mw7Var.a(c, zb0Var.b);
-        mw7Var.a(d, zb0Var.c);
-        mw7Var.g(e, zb0Var.d);
-        mw7Var.a(f, zb0Var.e);
-        mw7Var.a(g, zb0Var.f);
-        mw7Var.g(h, zb0Var.g);
-        mw7Var.a(i, zb0Var.h);
-        mw7Var.a(j, zb0Var.i);
+        zf6 zf6Var = (zf6) obj;
+        wt7 wt7Var = (wt7) obj2;
+        wt7Var.g(b, ((zb0) zf6Var).a);
+        zb0 zb0Var = (zb0) zf6Var;
+        wt7Var.g(c, zb0Var.b);
+        wt7Var.a(d, zb0Var.c);
+        wt7Var.a(e, zb0Var.d);
+        wt7Var.a(f, zb0Var.e);
+        wt7Var.a(g, zb0Var.f);
+        wt7Var.a(h, f09.a);
     }
 }

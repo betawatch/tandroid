@@ -1,67 +1,114 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Messenger;
-import android.os.RemoteException;
-import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import j$.util.Objects;
-import java.util.concurrent.atomic.AtomicLong;
+import java.io.Serializable;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class mqg implements tig, Continuation {
-    public Object a;
-    public Object b;
+public final class mqg implements Serializable, Iterable {
+    public static final mqg c = new mqg(mwg.b);
+    public static final zpg d;
+    public int a = 0;
+    public final byte[] b;
 
-    public mqg(IBinder iBinder) {
-        String interfaceDescriptor = iBinder.getInterfaceDescriptor();
-        if (Objects.equals(interfaceDescriptor, "android.os.IMessenger")) {
-            this.a = new Messenger(iBinder);
-            this.b = null;
-        } else {
-            if (!Objects.equals(interfaceDescriptor, "com.google.android.gms.iid.IMessengerCompat")) {
-                Log.w("MessengerIpcClient", "Invalid interface descriptor: ".concat(String.valueOf(interfaceDescriptor)));
-                throw new RemoteException();
+    static {
+        d = wng.a() ? new lqf() : new ulf();
+    }
+
+    public mqg(byte[] bArr) {
+        this.b = bArr;
+    }
+
+    public static mqg g(int i, int i2, byte[] bArr) {
+        return new mqg(d.c(i, i2, bArr));
+    }
+
+    public final int c() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof mqg) || size() != ((mqg) obj).size()) {
+            return false;
+        }
+        if (size() == 0) {
+            return true;
+        }
+        if (!(obj instanceof mqg)) {
+            return obj.equals(this);
+        }
+        mqg mqgVar = (mqg) obj;
+        int i = this.a;
+        int i2 = mqgVar.a;
+        if (i != 0 && i2 != 0 && i != i2) {
+            return false;
+        }
+        int size = size();
+        if (size > mqgVar.size()) {
+            int size2 = size();
+            StringBuilder sb = new StringBuilder(40);
+            sb.append("Length too large: ");
+            sb.append(size);
+            sb.append(size2);
+            throw new IllegalArgumentException(sb.toString());
+        }
+        if (size > mqgVar.size()) {
+            int size3 = mqgVar.size();
+            StringBuilder sb2 = new StringBuilder(59);
+            sb2.append("Ran off end of other: 0, ");
+            sb2.append(size);
+            sb2.append(", ");
+            sb2.append(size3);
+            throw new IllegalArgumentException(sb2.toString());
+        }
+        byte[] bArr = mqgVar.b;
+        int c2 = c() + size;
+        int c3 = c();
+        int c4 = mqgVar.c();
+        while (c3 < c2) {
+            if (this.b[c3] != bArr[c4]) {
+                return false;
             }
-            this.b = new u0h(iBinder);
-            this.a = null;
+            c3++;
+            c4++;
         }
+        return true;
     }
 
-    @Override // tig
-    public final void a(Bitmap bitmap) {
-        rpg rpgVar = (rpg) this.a;
-        rpgVar.c = bitmap;
-        kii kiiVar = (kii) this.b;
-        kiiVar.l = rpgVar;
-        kiiVar.b();
+    public final byte h(int i) {
+        return this.b[i];
     }
 
-    @Override // com.google.android.gms.tasks.Continuation
-    public final Object then(Task task) {
-        bu9 bu9Var = (bu9) this.a;
-        Bundle bundle = (Bundle) this.b;
-        if (!task.isSuccessful()) {
-            return task;
+    public final int hashCode() {
+        int i = this.a;
+        if (i != 0) {
+            return i;
         }
-        Bundle bundle2 = (Bundle) task.getResult();
-        return (bundle2 == null || !bundle2.containsKey("google.messenger")) ? task : bu9Var.d(bundle).onSuccessTask(nq3.d, uxf.a);
+        int size = size();
+        int c2 = c();
+        int i2 = size;
+        for (int i3 = c2; i3 < c2 + size; i3++) {
+            i2 = (i2 * 31) + this.b[i3];
+        }
+        if (i2 == 0) {
+            i2 = 1;
+        }
+        this.a = i2;
+        return i2;
     }
 
-    public mqg(Context context, byte b) {
-        switch (b) {
-            case 8:
-                this.b = new AtomicLong(-1L);
-                this.a = new fd4(context, fd4.o, new gre("mlkit:vision"), y45.c);
-                break;
-            default:
-                this.a = context;
-                break;
-        }
+    @Override // java.lang.Iterable
+    public final /* synthetic */ Iterator iterator() {
+        return new m61(this);
+    }
+
+    public final int size() {
+        return this.b.length;
+    }
+
+    public final String toString() {
+        return String.format("<ByteString@%s size=%d>", Integer.toHexString(System.identityHashCode(this)), Integer.valueOf(size()));
     }
 }

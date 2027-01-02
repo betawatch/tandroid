@@ -1,28 +1,88 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class xoa {
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout a;
-    public final Drawable b;
-    public final Drawable c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class xoa implements gf3 {
+    public final char a;
+    public int b = 0;
+    public final LinkedList c = new LinkedList();
 
-    public xoa(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        this.a = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackground();
-        this.c = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackgroundDrawable();
-        this.d = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackgroundColor();
-        this.e = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingLeft();
-        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingTop();
-        this.g = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingRight();
-        this.h = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingBottom();
+    public xoa(char c) {
+        this.a = c;
+    }
+
+    @Override // gf3
+    public final void a(ure ureVar, ure ureVar2, int i) {
+        gf3 gf3Var;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                gf3Var = (gf3) linkedList.getFirst();
+                break;
+            } else {
+                gf3Var = (gf3) it.next();
+                if (gf3Var.c() <= i) {
+                    break;
+                }
+            }
+        }
+        gf3Var.a(ureVar, ureVar2, i);
+    }
+
+    @Override // gf3
+    public final char b() {
+        return this.a;
+    }
+
+    @Override // gf3
+    public final int c() {
+        return this.b;
+    }
+
+    @Override // gf3
+    public final int d(ff3 ff3Var, ff3 ff3Var2) {
+        gf3 gf3Var;
+        int i = ff3Var.g;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                gf3Var = (gf3) linkedList.getFirst();
+                break;
+            }
+            gf3Var = (gf3) it.next();
+            if (gf3Var.c() <= i) {
+                break;
+            }
+        }
+        return gf3Var.d(ff3Var, ff3Var2);
+    }
+
+    @Override // gf3
+    public final char e() {
+        return this.a;
+    }
+
+    public final void f(gf3 gf3Var) {
+        int c = gf3Var.c();
+        LinkedList linkedList = this.c;
+        ListIterator listIterator = linkedList.listIterator();
+        while (listIterator.hasNext()) {
+            int c2 = ((gf3) listIterator.next()).c();
+            if (c > c2) {
+                listIterator.previous();
+                listIterator.add(gf3Var);
+                return;
+            } else if (c == c2) {
+                throw new IllegalArgumentException("Cannot add two delimiter processors for char '" + this.a + "' and minimum length " + c);
+            }
+        }
+        linkedList.add(gf3Var);
+        this.b = c;
     }
 }

@@ -1,57 +1,44 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.content.Context;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s14 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r34 b;
+public final class s14 extends l0b {
+    public final /* synthetic */ byte K3;
+    public final /* synthetic */ yz3 L3;
 
-    public /* synthetic */ s14(r34 r34Var, byte b) {
-        this.a = b;
-        this.b = r34Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public s14(yz3 yz3Var, Context context, int i, ave aveVar, int i2) {
+        super(i, aveVar, context);
+        this.L3 = yz3Var;
+        this.K3 = i2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        r34 r34Var = this.b;
-        byte b2 = 0;
-        switch (b) {
-            case 0:
-                o14 o14Var = r34Var.x.U.K0;
-                if (!o14Var.J) {
-                    o14Var.d(true);
-                    Utilities.C(new s14(r34Var, (byte) 1), new q34(r34Var, b2));
-                    break;
-                }
-                break;
-            default:
-                ArrayList arrayList = r34Var.r;
-                ArrayList arrayList2 = r34Var.h;
-                s34 s34Var = r34Var.x;
-                w34 w34Var = s34Var.U;
-                if (s34Var.Q == r34Var.b) {
-                    arrayList2.remove(arrayList);
-                    s34Var.I = r34Var.c;
-                    s34Var.J = r34Var.d;
-                    s34Var.K = r34Var.e;
-                    s34Var.L = r34Var.f;
-                    s34Var.M = arrayList2;
-                    s34Var.N = r34Var.n;
-                    s34Var.O = new ArrayList(arrayList);
-                    w34Var.K0.d(false);
-                    vb9 adapter = w34Var.H0.getAdapter();
-                    s34 s34Var2 = w34Var.D0;
-                    if (adapter != s34Var2) {
-                        w34Var.H0.setAdapter(s34Var2);
-                    }
-                    s34Var.f();
-                    break;
-                }
-                break;
+    @Override // l0b
+    public final boolean K1() {
+        return a3i.e(8200);
+    }
+
+    @Override // l0b
+    public final void Q1(int i) {
+        f04 f04Var;
+        ex3 ex3Var;
+        super.Q1(i);
+        yz3 yz3Var = this.L3;
+        d24 d24Var = yz3Var.K;
+        s14 s14Var = yz3Var.r;
+        boolean z = s14Var.getSelectedCategory() == null;
+        int i2 = d24.W2;
+        d24Var.L(z);
+        byte b = this.K3;
+        if (b == 1 && (ex3Var = d24Var.M) != null) {
+            ex3Var.n(s14Var.getSelectedCategory() == null);
+        } else if (b == 0 && (f04Var = d24Var.F0) != null) {
+            f04Var.s0 = s14Var.getSelectedCategory() == null;
+            f04Var.invalidate();
         }
+        yz3Var.g(false);
     }
 }

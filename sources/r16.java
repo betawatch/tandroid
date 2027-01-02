@@ -1,63 +1,35 @@
 // default package
 
-import android.widget.FrameLayout;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r16 implements pu3 {
+public final /* synthetic */ class r16 implements xjf {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ FrameLayout b;
-    public final /* synthetic */ boolean c;
+    public final /* synthetic */ a4a b;
 
-    public /* synthetic */ r16(FrameLayout frameLayout, boolean z, byte b) {
+    public /* synthetic */ r16(a4a a4aVar, byte b) {
         this.a = b;
-        this.b = frameLayout;
-        this.c = z;
+        this.b = a4aVar;
     }
 
-    @Override // pu3
-    public final void a(ata ataVar, boolean z, float f, float f2) {
+    @Override // xjf
+    public final void a(Object obj) {
         byte b = this.a;
-        boolean z2 = this.c;
-        FrameLayout frameLayout = this.b;
+        a4a a4aVar = this.b;
+        String str = (String) obj;
         switch (b) {
             case 0:
-                j26 j26Var = (j26) frameLayout;
-                a28 a28Var = j26Var.Z0;
-                if (ataVar == j26Var.k1) {
-                    j26Var.k1 = null;
-                    if (!z2) {
-                        a28Var.setVisibility(8);
-                    }
-                    a28Var.setMaskProvider(null);
+                String str2 = LaunchActivity.I1;
+                if (a4aVar != null && "paid".equals(str)) {
+                    a4aVar.run();
                     break;
                 }
                 break;
-            case 1:
-                j26 j26Var2 = (j26) frameLayout;
-                w16 w16Var = j26Var2.l1;
-                if (ataVar == j26Var2.r1) {
-                    j26Var2.r1 = null;
-                    if (!z2) {
-                        w16Var.setVisibility(8);
-                        jc8.e(j26Var2.u1).g();
-                        w16Var.getAdapter().f();
-                        break;
-                    }
-                }
-                break;
             default:
-                l57 l57Var = (l57) frameLayout;
-                if (!z) {
-                    l57Var.P = null;
-                    l57Var.setVisibility(z2 ? 8 : 0);
-                    if (l57Var.S && z2) {
-                        l57Var.S = false;
-                        l57Var.b.setLayoutManager(l57Var.getNeededLayoutManager());
-                        l57Var.N = true;
-                        l57Var.o(true);
-                        break;
-                    }
+                if (a4aVar != null && "paid".equals(str)) {
+                    a4aVar.run();
+                    break;
                 }
                 break;
         }

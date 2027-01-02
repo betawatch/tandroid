@@ -2,25 +2,34 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class brc extends arc {
+    private int flags;
+    public byte[] option;
+    public boolean optional;
+
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "recentMeUrlChat";
+        return "reportResultAddComment";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.url = inputSerializedData.readString(z);
-        this.chat_id = inputSerializedData.readInt64(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.optional = TLObject.hasFlag(readInt32, 1);
+        this.option = inputSerializedData.readByteArray(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1294306862);
-        outputSerializedData.writeString(this.url);
-        outputSerializedData.writeInt64(this.chat_id);
+        outputSerializedData.writeInt32(1862904881);
+        int flag = TLObject.setFlag(this.flags, 1, this.optional);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeByteArray(this.option);
     }
 }

@@ -1,33 +1,17 @@
 // default package
 
-import java.util.AbstractMap;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class mrg extends sng {
-    public final /* synthetic */ rrg h;
+public abstract class mrg {
+    public static final a94 a;
+    public static final a94[] b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mrg(rrg rrgVar) {
-        super((byte) 0);
-        this.h = rrgVar;
-    }
-
-    @Override // java.util.List
-    public final /* bridge */ /* synthetic */ Object get(int i) {
-        rrg rrgVar = this.h;
-        hli.a(i, rrgVar.r ? 1 : 0);
-        Object[] objArr = rrgVar.n;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.h.r ? 1 : 0;
+    static {
+        a94 a94Var = new a94(1L, "fpnv_exchange_credential_response_for_phone_number_api", -1, true);
+        a94 a94Var2 = new a94(1L, "fpnv_get_consent_screen_intent", -1, true);
+        a94 a94Var3 = new a94(1L, "fpnv_get_digital_credential_payload_api", -1, true);
+        a94 a94Var4 = new a94(1L, "fpnv_get_verification_support_info", -1, true);
+        a = a94Var4;
+        b = new a94[]{a94Var, a94Var2, a94Var3, a94Var4, new a94(1L, "fpnv_test_sessions", -1, true), new a94(1L, "fpnv_verify_phone_number", -1, true)};
     }
 }

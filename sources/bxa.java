@@ -3,123 +3,95 @@
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
 import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class bxa extends View implements tue {
-    public final nxa a;
-    public final ImageReceiver b;
-    private final Path c;
-    public final Paint d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class bxa extends FrameLayout {
+    public final ave a;
+    public final Drawable b;
+    public final Drawable c;
+    public final TextView d;
+    public final xo e;
+    public SpannableString f;
+    public boolean h;
+    public int n;
+    public final un r;
 
-    public bxa(Context context, fwc fwcVar, TLObject tLObject) {
+    public bxa(Context context, ave aveVar) {
         super(context);
-        Path path = new Path();
-        this.c = path;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        awe aweVar = bwe.a;
-        nxa nxaVar = new nxa(this, fwcVar, 60, 0.27f);
-        this.a = nxaVar;
-        nxaVar.O = (byte) 3;
-        nd0 nd0Var = new nd0((wue) null);
-        nd0Var.n(tLObject);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.b = imageReceiver;
-        imageReceiver.o0(pm.M(30.0f));
-        imageReceiver.S(tLObject, nd0Var, null);
-        paint.setColor(ave.v0(null, ave.y6, false));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(pm.M(2.0f));
-        path.rewind();
-        path.moveTo(0.0f, -pm.M(8.0f));
-        path.lineTo(pm.M(6.166f), 0.0f);
-        path.lineTo(0.0f, pm.M(8.0f));
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.b.H();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.b.J();
+        this.r = new un(this, 0L, 500L, q33.h);
+        this.a = aveVar;
+        Drawable e = b50.e(context, R.drawable.star_small_outline);
+        this.b = e;
+        fwe.x(this, e, eve.b5, aveVar, PorterDuff.Mode.SRC_IN);
+        this.c = b50.e(context, R.drawable.star_small_inner);
+        setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        this.d = textView;
+        qm8.w(textView, 1, 15.0f);
+        fwe.X(textView, eve.A6, aveVar);
+        addView(textView, f2i.i(-2.0f, -2.0f, 8388627, 48.0f, 0.0f, 0.0f, 0.0f));
+        xo xoVar = new xo(context, false, false, false);
+        this.e = xoVar;
+        xoVar.setTextSize(pm.M(15.0f));
+        fwe.U(xoVar, eve.t6, aveVar);
+        xoVar.setGravity(md6.a0 ? 3 : 5);
+        addView(xoVar, f2i.i(-2.0f, 21.0f, 8388629, 0.0f, 0.0f, 19.0f, 0.0f));
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        int width = (getWidth() / 2) - (pm.M(156.0f) / 2);
-        int height = (getHeight() / 2) - pm.M(30.0f);
-        int M = pm.M(60.0f) + width;
-        int M2 = pm.M(60.0f) + height;
-        nxa nxaVar = this.a;
-        nxaVar.setBounds(width, height, M, M2);
-        nxaVar.draw(canvas);
-        canvas.save();
-        canvas.translate((getWidth() / 2.0f) - (pm.M(6.166f) / 2.0f), getHeight() / 2.0f);
-        canvas.drawPath(this.c, this.d);
-        canvas.restore();
-        float M3 = pm.M(60.0f);
-        float M4 = pm.M(60.0f);
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.g0(pm.M(96.0f) + width, height, M3, M4);
-        imageReceiver.g(canvas);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(100.0f), TLObject.FLAG_30));
-    }
-
-    @Override // tue
-    public final void updateColors() {
-        Paint paint = this.d;
-        try {
-            int i = ave.y6;
-            paint.setColor(ave.v0(null, i, false));
-            paint.setColor(ave.v0(null, i, false));
-            invalidate();
-        } catch (Exception e) {
-            qe4.g(e, true);
+        super.onDraw(canvas);
+        float f = this.r.f(false, this.n);
+        float f2 = md6.a0 ? -1.0f : 1.0f;
+        float M = pm.M(24.0f);
+        float M2 = pm.M(24.0f);
+        float M3 = pm.M(2.5f);
+        float width = md6.a0 ? (getWidth() - pm.M(19.0f)) - M : pm.M(19.0f);
+        int ceil = (int) Math.ceil(f);
+        while (true) {
+            ceil--;
+            if (ceil < 0) {
+                break;
+            }
+            float i = Utilities.i(f - ceil, 1.0f, 0.0f);
+            float f3 = (((ceil - 1) - (1.0f - i)) * M3 * f2) + width;
+            float measuredHeight = (getMeasuredHeight() - M2) / 2.0f;
+            int i2 = (int) f3;
+            int i3 = (int) measuredHeight;
+            int i4 = (int) (f3 + M);
+            int i5 = (int) (measuredHeight + M2);
+            Drawable drawable = this.b;
+            drawable.setBounds(i2, i3, i4, i5);
+            int i6 = (int) (i * 255.0f);
+            drawable.setAlpha(i6);
+            drawable.draw(canvas);
+            Drawable drawable2 = this.c;
+            drawable2.setBounds(i2, i3, i4, i5);
+            drawable2.setAlpha(i6);
+            drawable2.draw(canvas);
+        }
+        if (this.h) {
+            ave aveVar = this.a;
+            Paint c = aveVar != null ? aveVar.c("paintDivider") : null;
+            if (c == null) {
+                c = eve.h0;
+            }
+            canvas.drawRect(md6.a0 ? 0.0f : pm.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (md6.a0 ? pm.M(22.0f) : 0), getMeasuredHeight(), c);
         }
     }
 
-    @Override // tue
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    public bxa(Context context, fwc fwcVar) {
-        super(context);
-        Path path = new Path();
-        this.c = path;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        awe aweVar = bwe.a;
-        nxa nxaVar = new nxa(this, fwcVar, 60, 0.27f);
-        this.a = nxaVar;
-        nxaVar.O = (byte) 3;
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.b = imageReceiver;
-        imageReceiver.o0(pm.M(30.0f));
-        imageReceiver.e0(yca.b(60, "fragment"));
-        paint.setColor(ave.v0(null, ave.y6, false));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(pm.M(2.33f));
-        path.rewind();
-        path.moveTo(0.0f, -pm.M(8.0f));
-        path.lineTo(pm.M(6.166f), 0.0f);
-        path.lineTo(0.0f, pm.M(8.0f));
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(48.0f), TLObject.FLAG_30));
     }
 }

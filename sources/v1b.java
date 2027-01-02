@@ -1,43 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.widget.ImageView;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class v1b extends zef {
-    public static final /* synthetic */ int b = 0;
+public final class v1b extends i13 {
+    public final /* synthetic */ StickersActivity b;
 
-    static {
-        zef.h(new v1b());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v1b(StickersActivity stickersActivity) {
+        super((byte) 8);
+        this.b = stickersActivity;
     }
 
-    @Override // zef
-    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
-        w1b w1bVar = (w1b) view;
-        ImageView imageView = w1bVar.b;
-        xo xoVar = w1bVar.a;
-        int i = w1bVar.c;
-        int i2 = affVar.d;
-        boolean z2 = i == i2;
-        w1bVar.c = i2;
-        xoVar.c(affVar.m, z2, true);
-        ave.t0(affVar.r ? ave.i6 : ave.A6);
-        bwe.U(xoVar, affVar.r ? ave.i6 : ave.A6, null);
-        bwe.s(imageView, affVar.r ? ave.i6 : ave.A6, null, PorterDuff.Mode.SRC_IN);
-        if (z2) {
-            imageView.animate().rotation(affVar.f ? 0.0f : 180.0f).setDuration(340L).setInterpolator(t43.h);
-        } else {
-            imageView.setRotation(affVar.f ? 0.0f : 180.0f);
-        }
-        w1bVar.d = z;
-        w1bVar.setWillNotDraw(!z);
+    @Override // i13
+    public final void j(vzc vzcVar, boolean z) {
+        int i;
+        StickersActivity stickersActivity = this.b;
+        i = ((e) stickersActivity).currentAccount;
+        ut6.e0(i).j2(stickersActivity.getParentActivity(), vzcVar, 2, this.b, false, false);
     }
 
-    @Override // zef
-    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
-        return new w1b(context);
+    @Override // i13
+    public final void k(vzc vzcVar) {
+        int i;
+        StickersActivity stickersActivity = this.b;
+        i = ((e) stickersActivity).currentAccount;
+        ut6.e0(i).j2(stickersActivity.getParentActivity(), vzcVar, 0, this.b, false, false);
     }
 }

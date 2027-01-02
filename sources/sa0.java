@@ -2,127 +2,81 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class sa0 extends zz2 {
-    public final ta0 a;
-    public final List b;
-    public final List c;
-    public final Boolean d;
-    public final yz2 e;
+public final class sa0 extends xy2 {
+    public final List a;
+    public final ua0 b;
+    public final jy2 c;
+    public final oy2 d;
+    public final va0 e;
     public final List f;
-    public final int g;
 
-    public sa0(ta0 ta0Var, List list, List list2, Boolean bool, yz2 yz2Var, List list3, int i) {
-        this.a = ta0Var;
-        this.b = list;
-        this.c = list2;
-        this.d = bool;
-        this.e = yz2Var;
-        this.f = list3;
-        this.g = i;
-    }
-
-    public final ra0 a() {
-        ra0 ra0Var = new ra0();
-        ra0Var.a = this.a;
-        ra0Var.b = this.b;
-        ra0Var.c = this.c;
-        ra0Var.d = this.d;
-        ra0Var.e = this.e;
-        ra0Var.f = this.f;
-        ra0Var.g = this.g;
-        ra0Var.h = (byte) 1;
-        return ra0Var;
+    public sa0(List list, ua0 ua0Var, jy2 jy2Var, oy2 oy2Var, va0 va0Var, List list2) {
+        this.a = list;
+        this.b = ua0Var;
+        this.c = jy2Var;
+        this.d = oy2Var;
+        this.e = va0Var;
+        this.f = list2;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof zz2)) {
+        if (!(obj instanceof xy2)) {
             return false;
         }
-        sa0 sa0Var = (sa0) ((zz2) obj);
-        if (!this.a.equals(sa0Var.a)) {
-            return false;
-        }
-        List list = sa0Var.b;
-        List list2 = this.b;
-        if (list2 == null) {
-            if (list != null) {
+        xy2 xy2Var = (xy2) obj;
+        List list = this.a;
+        if (list == null) {
+            if (((sa0) xy2Var).a != null) {
                 return false;
             }
-        } else if (!list2.equals(list)) {
+        } else if (!list.equals(((sa0) xy2Var).a)) {
             return false;
         }
-        List list3 = sa0Var.c;
-        List list4 = this.c;
-        if (list4 == null) {
-            if (list3 != null) {
+        ua0 ua0Var = this.b;
+        if (ua0Var == null) {
+            if (((sa0) xy2Var).b != null) {
                 return false;
             }
-        } else if (!list4.equals(list3)) {
+        } else if (!ua0Var.equals(((sa0) xy2Var).b)) {
             return false;
         }
-        Boolean bool = sa0Var.d;
-        Boolean bool2 = this.d;
-        if (bool2 == null) {
-            if (bool != null) {
+        jy2 jy2Var = this.c;
+        if (jy2Var == null) {
+            if (((sa0) xy2Var).c != null) {
                 return false;
             }
-        } else if (!bool2.equals(bool)) {
+        } else if (!jy2Var.equals(((sa0) xy2Var).c)) {
             return false;
         }
-        yz2 yz2Var = sa0Var.e;
-        yz2 yz2Var2 = this.e;
-        if (yz2Var2 == null) {
-            if (yz2Var != null) {
+        oy2 oy2Var = this.d;
+        if (oy2Var == null) {
+            if (((sa0) xy2Var).d != null) {
                 return false;
             }
-        } else if (!yz2Var2.equals(yz2Var)) {
+        } else if (!oy2Var.equals(((sa0) xy2Var).d)) {
             return false;
         }
-        List list5 = sa0Var.f;
-        List list6 = this.f;
-        if (list6 == null) {
-            if (list5 != null) {
-                return false;
-            }
-        } else if (!list6.equals(list5)) {
-            return false;
-        }
-        return this.g == sa0Var.g;
+        sa0 sa0Var = (sa0) xy2Var;
+        return this.e.equals(sa0Var.e) && this.f.equals(sa0Var.f);
     }
 
     public final int hashCode() {
-        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
-        List list = this.b;
-        int hashCode2 = (hashCode ^ (list == null ? 0 : list.hashCode())) * 1000003;
-        List list2 = this.c;
-        int hashCode3 = (hashCode2 ^ (list2 == null ? 0 : list2.hashCode())) * 1000003;
-        Boolean bool = this.d;
-        int hashCode4 = (hashCode3 ^ (bool == null ? 0 : bool.hashCode())) * 1000003;
-        yz2 yz2Var = this.e;
-        int hashCode5 = (hashCode4 ^ (yz2Var == null ? 0 : yz2Var.hashCode())) * 1000003;
-        List list3 = this.f;
-        return ((hashCode5 ^ (list3 != null ? list3.hashCode() : 0)) * 1000003) ^ this.g;
+        List list = this.a;
+        int hashCode = ((list == null ? 0 : list.hashCode()) ^ 1000003) * 1000003;
+        ua0 ua0Var = this.b;
+        int hashCode2 = (hashCode ^ (ua0Var == null ? 0 : ua0Var.hashCode())) * 1000003;
+        jy2 jy2Var = this.c;
+        int hashCode3 = (hashCode2 ^ (jy2Var == null ? 0 : jy2Var.hashCode())) * 1000003;
+        oy2 oy2Var = this.d;
+        return ((((hashCode3 ^ (oy2Var != null ? oy2Var.hashCode() : 0)) * 1000003) ^ this.e.hashCode()) * 1000003) ^ this.f.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("Application{execution=");
-        sb.append(this.a);
-        sb.append(", customAttributes=");
-        sb.append(this.b);
-        sb.append(", internalKeys=");
-        sb.append(this.c);
-        sb.append(", background=");
-        sb.append(this.d);
-        sb.append(", currentProcessDetails=");
-        sb.append(this.e);
-        sb.append(", appProcessDetails=");
-        sb.append(this.f);
-        sb.append(", uiOrientation=");
-        return loa.l(sb, this.g, "}");
+        return "Execution{threads=" + this.a + ", exception=" + this.b + ", appExitInfo=" + this.c + ", profilingManagerInfo=" + this.d + ", signal=" + this.e + ", binaries=" + this.f + "}";
     }
 }

@@ -1,34 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.graphics.Color;
+import android.os.SystemClock;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class uo3 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ yjf c;
+public final class uo3 extends CharacterStyle implements UpdateAppearance {
+    public final long a;
+    public long b;
+    public final int c;
+    public final int d;
+    public boolean e;
 
-    public /* synthetic */ uo3(yjf yjfVar, String str) {
-        this.c = yjfVar;
-        this.b = str;
+    public uo3(long j, int i, int i2) {
+        this.a = j;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        yjf yjfVar = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                yjfVar.a(str);
-                break;
-            default:
-                pm.h3(new e49(yjfVar, r39.c(str, pm.M(240.0f), x54.c, 0.75f, null), (byte) 9));
-                break;
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        long uptimeMillis = SystemClock.uptimeMillis();
+        textPaint.setColor(im2.f(xo3.b(Math.max(0.0f, Math.min(1.0f, (uptimeMillis - this.a) / 750.0f))), this.c, this.d));
+        if (this.b > 0) {
+            float max = 1.0f - Math.max(0.0f, Math.min(1.0f, (uptimeMillis - r5) / 220.0f));
+            textPaint.setAlpha((int) (Color.alpha(r2) * op1.f(max, max, max, 1.0f)));
         }
-    }
-
-    public /* synthetic */ uo3(String str, yjf yjfVar) {
-        this.b = str;
-        this.c = yjfVar;
     }
 }

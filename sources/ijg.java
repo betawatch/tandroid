@@ -1,32 +1,33 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ijg extends e4 {
-    public static final Parcelable.Creator<ijg> CREATOR = new pig((byte) 11);
-    public final long a;
+public final class ijg extends uo2 {
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ wo2 h;
 
-    public ijg(long j) {
-        this.a = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ijg(wo2 wo2Var, byte b) {
+        super(wo2Var, (byte) 0);
+        this.f = b;
+        this.h = wo2Var;
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof ijg) && this.a == ((ijg) obj).a;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.q(parcel, 1, 8);
-        parcel.writeLong(this.a);
-        o8i.s(parcel, r);
+    @Override // uo2
+    public final Object b(int i) {
+        byte b = this.f;
+        wo2 wo2Var = this.h;
+        switch (b) {
+            case 0:
+                Object[] objArr = wo2Var.d;
+                objArr.getClass();
+                return objArr[i];
+            case 1:
+                return new wkg(wo2Var, i);
+            default:
+                Object[] objArr2 = wo2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
+        }
     }
 }

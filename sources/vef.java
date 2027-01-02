@@ -1,148 +1,53 @@
 // default package
 
-import android.content.ContentResolver;
-import android.content.Context;
-import android.content.res.Resources;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.Typeface;
-import android.graphics.fonts.Font;
-import android.graphics.fonts.FontFamily;
-import android.graphics.fonts.FontStyle;
-import android.os.ParcelFileDescriptor;
-import android.util.Log;
-import java.io.IOException;
-import java.util.List;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class vef extends wdi {
-    public static Font f(FontFamily fontFamily, int i) {
-        FontStyle fontStyle = new FontStyle((i & 1) != 0 ? 700 : 400, (i & 2) != 0 ? 1 : 0);
-        Font font = fontFamily.getFont(0);
-        int h = h(fontStyle, font.getStyle());
-        for (int i2 = 1; i2 < fontFamily.getSize(); i2++) {
-            Font font2 = fontFamily.getFont(i2);
-            int h2 = h(fontStyle, font2.getStyle());
-            if (h2 < h) {
-                font = font2;
-                h = h2;
-            }
-        }
-        return font;
+public final class vef extends ReplacementSpan {
+    public final iy3 b;
+    public final Paint.FontMetricsInt a = new Paint.FontMetricsInt();
+    public float c = 1.0f;
+
+    public vef(iy3 iy3Var) {
+        h7i.a(iy3Var, "metadata cannot be null");
+        this.b = iy3Var;
     }
 
-    public static FontFamily g(mq4[] mq4VarArr, ContentResolver contentResolver) {
-        int i;
-        ParcelFileDescriptor openFileDescriptor;
-        int length = mq4VarArr.length;
-        FontFamily.Builder builder = null;
-        while (i < length) {
-            mq4 mq4Var = mq4VarArr[i];
-            try {
-                openFileDescriptor = contentResolver.openFileDescriptor(mq4Var.a, "r", null);
-            } catch (IOException e) {
-                Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
-            }
-            if (openFileDescriptor == null) {
-                i = openFileDescriptor == null ? i + 1 : 0;
-            } else {
-                try {
-                    Font build = new Font.Builder(openFileDescriptor).setWeight(mq4Var.c).setSlant(mq4Var.d ? 1 : 0).setTtcIndex(mq4Var.b).build();
-                    if (builder == null) {
-                        builder = new FontFamily.Builder(build);
-                    } else {
-                        builder.addFont(build);
-                    }
-                } catch (Throwable th) {
-                    try {
-                        openFileDescriptor.close();
-                    } catch (Throwable th2) {
-                        th.addSuppressed(th2);
-                    }
-                    throw th;
-                }
-            }
-            openFileDescriptor.close();
-        }
-        if (builder == null) {
-            return null;
-        }
-        return builder.build();
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        zx3.a().getClass();
+        iy3 iy3Var = this.b;
+        m7g m7gVar = iy3Var.b;
+        Typeface typeface = (Typeface) m7gVar.e;
+        Typeface typeface2 = paint.getTypeface();
+        paint.setTypeface(typeface);
+        canvas.drawText((char[]) m7gVar.c, iy3Var.a << 1, 2, f, i4, paint);
+        paint.setTypeface(typeface2);
     }
 
-    public static int h(FontStyle fontStyle, FontStyle fontStyle2) {
-        return (Math.abs(fontStyle.getWeight() - fontStyle2.getWeight()) / 100) + (fontStyle.getSlant() == fontStyle2.getSlant() ? 0 : 2);
-    }
-
-    @Override // wdi
-    public final Typeface a(Context context, iq4 iq4Var, Resources resources, int i) {
-        try {
-            FontFamily.Builder builder = null;
-            for (jq4 jq4Var : iq4Var.a) {
-                try {
-                    Font build = new Font.Builder(resources, jq4Var.f).setWeight(jq4Var.b).setSlant(jq4Var.c ? 1 : 0).setTtcIndex(jq4Var.e).setFontVariationSettings(jq4Var.d).build();
-                    if (builder == null) {
-                        builder = new FontFamily.Builder(build);
-                    } else {
-                        builder.addFont(build);
-                    }
-                } catch (IOException unused) {
-                }
-            }
-            if (builder == null) {
-                return null;
-            }
-            FontFamily build2 = builder.build();
-            return new Typeface.CustomFallbackBuilder(build2).setStyle(f(build2, i).getStyle()).build();
-        } catch (Exception e) {
-            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
-            return null;
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        Paint.FontMetricsInt fontMetricsInt2 = this.a;
+        paint.getFontMetricsInt(fontMetricsInt2);
+        float abs = Math.abs(fontMetricsInt2.descent - fontMetricsInt2.ascent) * 1.0f;
+        iy3 iy3Var = this.b;
+        this.c = abs / (iy3Var.b().a(14) != 0 ? r8.b.getShort(r1 + r8.a) : (short) 0);
+        wg7 b = iy3Var.b();
+        int a = b.a(14);
+        if (a != 0) {
+            b.b.getShort(a + b.a);
         }
-    }
-
-    @Override // wdi
-    public final Typeface b(Context context, mq4[] mq4VarArr, int i) {
-        try {
-            FontFamily g = g(mq4VarArr, context.getContentResolver());
-            if (g == null) {
-                return null;
-            }
-            return new Typeface.CustomFallbackBuilder(g).setStyle(f(g, i).getStyle()).build();
-        } catch (Exception e) {
-            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
-            return null;
+        short s = (short) ((iy3Var.b().a(12) != 0 ? r5.b.getShort(r7 + r5.a) : (short) 0) * this.c);
+        if (fontMetricsInt != null) {
+            fontMetricsInt.ascent = fontMetricsInt2.ascent;
+            fontMetricsInt.descent = fontMetricsInt2.descent;
+            fontMetricsInt.top = fontMetricsInt2.top;
+            fontMetricsInt.bottom = fontMetricsInt2.bottom;
         }
-    }
-
-    @Override // wdi
-    public final Typeface c(Context context, List list, int i) {
-        ContentResolver contentResolver = context.getContentResolver();
-        try {
-            FontFamily g = g((mq4[]) list.get(0), contentResolver);
-            if (g == null) {
-                return null;
-            }
-            Typeface.CustomFallbackBuilder customFallbackBuilder = new Typeface.CustomFallbackBuilder(g);
-            for (int i2 = 1; i2 < list.size(); i2++) {
-                FontFamily g2 = g((mq4[]) list.get(i2), contentResolver);
-                if (g2 != null) {
-                    customFallbackBuilder.addCustomFallback(g2);
-                }
-            }
-            return customFallbackBuilder.setStyle(f(g, i).getStyle()).build();
-        } catch (Exception e) {
-            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
-            return null;
-        }
-    }
-
-    @Override // wdi
-    public final Typeface d(Context context, Resources resources, int i, String str, int i2) {
-        try {
-            Font build = new Font.Builder(resources, i).build();
-            return new Typeface.CustomFallbackBuilder(new FontFamily.Builder(build).build()).setStyle(build.getStyle()).build();
-        } catch (Exception e) {
-            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
-            return null;
-        }
+        return s;
     }
 }

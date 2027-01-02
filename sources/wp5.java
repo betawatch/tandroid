@@ -1,34 +1,72 @@
 // default package
 
-import java.util.Arrays;
+import java.util.Iterator;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class wp5 {
-    public static final wp5 b;
-    public final float a;
+public final class wp5 extends xp5 {
+    public final transient int c;
+    public final transient int d;
+    public final /* synthetic */ xp5 e;
 
-    static {
-        dn4 dn4Var = new dn4();
-        dn4Var.a = 0.5f;
-        b = new wp5(dn4Var);
+    public wp5(xp5 xp5Var, int i, int i2) {
+        this.e = xp5Var;
+        this.c = i;
+        this.d = i2;
     }
 
-    public wp5(dn4 dn4Var) {
-        this.a = dn4Var.a;
+    @Override // java.util.List
+    public final Object get(int i) {
+        d7i.j(i, this.d);
+        return this.e.get(i + this.c);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof wp5) {
-            return wp5.class.equals(wp5.class) && Float.compare(this.a, ((wp5) obj).a) == 0 && t5i.a(null, null);
-        }
-        return false;
+    @Override // tp5
+    public final Object[] h() {
+        return this.e.h();
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{wp5.class, Float.valueOf(this.a), null});
+    @Override // xp5, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final Iterator iterator() {
+        return listIterator(0);
+    }
+
+    @Override // tp5
+    public final int k() {
+        return this.e.l() + this.c + this.d;
+    }
+
+    @Override // tp5
+    public final int l() {
+        return this.e.l() + this.c;
+    }
+
+    @Override // xp5, java.util.List
+    public final ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override // tp5
+    public final boolean m() {
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.d;
+    }
+
+    @Override // xp5, java.util.List
+    /* renamed from: y */
+    public final xp5 subList(int i, int i2) {
+        d7i.n(i, i2, this.d);
+        int i3 = this.c;
+        return this.e.subList(i + i3, i2 + i3);
+    }
+
+    @Override // xp5, java.util.List
+    public final /* bridge */ /* synthetic */ ListIterator listIterator(int i) {
+        return listIterator(i);
     }
 }

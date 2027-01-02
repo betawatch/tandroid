@@ -1,34 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class y44 {
-    public final String a;
+    public final double a;
+    public double b;
+    public double c;
 
-    public y44(String str) {
-        if (str != null) {
-            this.a = str;
-        } else {
-            scg.i("name is null");
-            throw null;
-        }
+    public y44(double d) {
+        this.a = d != 0.0d ? Math.exp((-0.6931471805599453d) / d) : 0.0d;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final double a() {
+        double d = this.a;
+        if (d != 0.0d) {
+            double pow = 1.0d - Math.pow(d, this.c);
+            if (pow != 0.0d) {
+                return this.b / pow;
+            }
         }
-        if (!(obj instanceof y44)) {
-            return false;
-        }
-        return this.a.equals(((y44) obj).a);
+        return this.b;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode() ^ 1000003;
-    }
-
-    public final String toString() {
-        return c50.k(new StringBuilder("Encoding{name=\""), this.a, "\"}");
+    public final void b(double d, double d2) {
+        double pow = Math.pow(this.a, d);
+        this.b = (pow * this.b) + ((1.0d - pow) * d2);
+        this.c += d;
     }
 }

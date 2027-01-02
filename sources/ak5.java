@@ -1,42 +1,16 @@
 // default package
 
-import java.util.Arrays;
-import org.telegram.tgnet.TLObject;
+import java.util.Map;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ak5 extends ai2 {
-    public byte[] s;
-    public volatile boolean w;
-    public byte[] x;
+public final class ak5 extends yj5 {
+    public final int c;
+    public final Map d;
 
-    @Override // zd6
-    public final void a() {
-        try {
-            this.r.open(this.b);
-            int i = 0;
-            int i2 = 0;
-            while (i != -1 && !this.w) {
-                byte[] bArr = this.s;
-                if (bArr.length < i2 + TLObject.FLAG_14) {
-                    bArr = Arrays.copyOf(bArr, bArr.length + TLObject.FLAG_14);
-                    this.s = bArr;
-                }
-                i = this.r.read(bArr, i2, TLObject.FLAG_14);
-                if (i != -1) {
-                    i2 += i;
-                }
-            }
-            if (!this.w) {
-                this.x = Arrays.copyOf(this.s, i2);
-            }
-        } finally {
-            fsh.a(this.r);
-        }
-    }
-
-    @Override // zd6
-    public final void b() {
-        this.w = true;
+    public ak5(int i, s63 s63Var, Map map) {
+        super(dja.j(i, "Response code: "), s63Var, 2004);
+        this.c = i;
+        this.d = map;
     }
 }

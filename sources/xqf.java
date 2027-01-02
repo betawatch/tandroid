@@ -1,32 +1,65 @@
 // default package
 
+import android.graphics.Canvas;
 import android.graphics.Outline;
-import android.view.View;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.os.Build;
+import android.os.Looper;
 import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final class xqf extends ViewOutlineProvider {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ boolean e;
+public abstract class xqf {
+    public static final jk a = new jk(23);
+    public static final jk b = new jk(24);
+    private static Path c;
+    public static Outline d;
+    public static Rect e;
 
-    public xqf(int i, boolean z, boolean z2, boolean z3, boolean z4) {
-        this.a = z;
-        this.b = i;
-        this.c = z2;
-        this.d = z3;
-        this.e = z4;
-    }
-
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        int width = view.getWidth();
-        int height = view.getHeight();
-        boolean z = this.a;
-        int i = this.b;
-        outline.setRoundRect(-(z ? 0 : i), -(this.c ? 0 : i), width + (this.d ? 0 : i), height + (this.e ? 0 : i), i);
+    public static void a(Canvas canvas, r68 r68Var, w57 w57Var) {
+        Path path;
+        Outline outline;
+        Rect rect;
+        ViewOutlineProvider outlineProvider = r68Var.getOutlineProvider();
+        if (canvas.isHardwareAccelerated() || Build.VERSION.SDK_INT < 24 || !r68Var.getClipToOutline() || outlineProvider == null) {
+            w57Var.a(canvas);
+            return;
+        }
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            if (c == null) {
+                c = new Path();
+                d = new Outline();
+                e = new Rect();
+            }
+            path = c;
+            outline = d;
+            rect = e;
+            outline.setEmpty();
+            rect.setEmpty();
+        } else {
+            path = new Path();
+            outline = new Outline();
+            rect = new Rect();
+        }
+        Path path2 = path;
+        outlineProvider.getOutline(r68Var, outline);
+        path2.rewind();
+        if (outline.isEmpty() || !outline.getRect(rect)) {
+            w57Var.a(canvas);
+            return;
+        }
+        float radius = outline.getRadius();
+        float f = rect.left;
+        float f2 = rect.top;
+        if (radius > 0.0f) {
+            path2.addRoundRect(f, f2, rect.right, rect.bottom, radius, radius, Path.Direction.CW);
+        } else {
+            path2.addRect(f, f2, rect.right, rect.bottom, Path.Direction.CW);
+        }
+        int save = canvas.save();
+        canvas.clipPath(path2);
+        w57Var.a(canvas);
+        canvas.restoreToCount(save);
     }
 }

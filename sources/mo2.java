@@ -1,78 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class mo2 extends zef {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mo2 implements bg7, yf7 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ fq7 d;
+    public final /* synthetic */ Object e;
 
-    static {
-        zef.h(new mo2());
+    public /* synthetic */ mo2(bf bfVar, e eVar, int i, long j, boolean z) {
+        this.d = bfVar;
+        this.e = eVar;
+        this.a = i;
+        this.b = j;
+        this.c = z;
     }
 
-    @Override // zef
-    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
-        no2 no2Var = (no2) view;
-        lo2 lo2Var = (lo2) affVar.H;
-        s8d s8dVar = lo2Var.b;
-        long j = lo2Var.a;
-        np2 np2Var = (np2) affVar.I;
-        boolean z2 = lo2Var.c;
-        boolean z3 = !affVar.j;
-        int i = no2.L;
-        TextView textView = no2Var.d;
-        no2Var.I = np2Var;
-        no2Var.J = j;
-        no2Var.K = s8dVar.id;
-        int i2 = no2Var.b;
-        iqb O0 = gg7.w1(i2).O0(Long.valueOf(-j));
-        s8d b2 = gg7.w1(i2).b2(Long.valueOf(j));
-        no2Var.f.setText(nth.k(zhf.w0, j));
-        no2Var.h.setText(pm.R2(rf6.a0(null, null, b2 != null ? 2131751821 : gd2.V(O0) ? 2131751820 : 2131751819, nth.t(s8dVar)), ave.Rl, null, new ud((byte) 10), false));
-        if (b2 != null) {
-            textView.setVisibility(8);
-        } else if (O0 == null || O0.participants_count <= 0) {
-            textView.setVisibility(8);
-        } else {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("* ");
-            spannableStringBuilder.setSpan(no2Var.s, 0, 1, 33);
-            long j2 = O0.participants_count;
-            spannableStringBuilder.append((CharSequence) (j2 < 1000000 ? rf6.E(j2, ',') : pm.p0((int) j2, 1000000)));
-            textView.setText(spannableStringBuilder);
-            textView.setVisibility(0);
-        }
-        TextView textView2 = no2Var.n;
-        if (z2) {
-            textView2.setVisibility(0);
-        } else {
-            textView2.setVisibility(8);
-        }
-        no2Var.y = z3;
-        wf0 wf0Var = no2Var.c;
-        if (b2 != null) {
-            wf0Var.g(b2, new nd0(0, b2));
-        } else {
-            wf0Var.g(O0, new nd0(O0));
-        }
-        no2Var.e.g(s8dVar, new nd0(0, s8dVar));
+    @Override // yf7
+    public final void o(boolean z) {
+        dk3 dk3Var = (dk3) this.d;
+        jlb jlbVar = (jlb) this.e;
+        dk3Var.h4(this.a, this.b, jlbVar, this.c, z);
     }
 
-    @Override // zef
-    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
-        no2 no2Var = new no2(i, wueVar, context);
-        no2Var.setLayoutParams(new dc9(-1, -2));
-        no2Var.setClickable(false);
-        return no2Var;
+    @Override // bg7
+    public final void run(long j) {
+        bf bfVar = (bf) this.d;
+        e eVar = (e) this.e;
+        bfVar.dismiss();
+        if (j == 0) {
+            return;
+        }
+        rd7.w1(this.a).b3(-j, this.b, false, this.c, new e00((Object) eVar, j, (byte) 1));
     }
 
-    @Override // zef
-    public final boolean e(aff affVar, aff affVar2) {
-        lo2 lo2Var = (lo2) affVar.H;
-        lo2 lo2Var2 = (lo2) affVar2.H;
-        return lo2Var.a == lo2Var2.a && nth.d(lo2Var.b) == nth.d(lo2Var2.b);
+    public /* synthetic */ mo2(dk3 dk3Var, int i, jlb jlbVar, long j, boolean z) {
+        this.d = dk3Var;
+        this.a = i;
+        this.e = jlbVar;
+        this.b = j;
+        this.c = z;
     }
 }

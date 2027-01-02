@@ -1,70 +1,46 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class yf3 extends epa implements lhb {
-    public final String r;
-    public final uhb s;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class yf3 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fg3 b;
 
-    public yf3(String str, uhb uhbVar) {
-        super(new qhb[2], new rhb[2]);
-        this.r = str;
-        q(1024);
-        this.s = uhbVar;
+    public /* synthetic */ yf3(fg3 fg3Var, byte b) {
+        this.a = b;
+        this.b = fg3Var;
     }
 
-    @Override // epa
-    public final ia3 f() {
-        return new qhb();
-    }
-
-    @Override // epa
-    public final ka3 g() {
-        return new jpa(this);
-    }
-
-    @Override // da3
-    public final String getName() {
-        return this.r;
-    }
-
-    @Override // epa
-    public final ga3 h(Throwable th) {
-        return new mhb("Unexpected decode error", th);
-    }
-
-    @Override // epa
-    public final ga3 i(ia3 ia3Var, ka3 ka3Var, boolean z) {
-        qhb qhbVar = (qhb) ia3Var;
-        rhb rhbVar = (rhb) ka3Var;
-        try {
-            ByteBuffer byteBuffer = qhbVar.c;
-            byteBuffer.getClass();
-            byte[] array = byteBuffer.array();
-            int limit = byteBuffer.limit();
-            uhb uhbVar = this.s;
-            if (z) {
-                uhbVar.reset();
-            }
-            khb g0 = uhbVar.g0(0, limit, array);
-            long j = qhbVar.e;
-            long j2 = qhbVar.r;
-            rhbVar.timeUs = j;
-            rhbVar.a = g0;
-            if (j2 != Long.MAX_VALUE) {
-                j = j2;
-            }
-            rhbVar.b = j;
-            rhbVar.shouldBeSkipped = false;
-            return null;
-        } catch (mhb e) {
-            return e;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        fg3 fg3Var = this.b;
+        switch (b) {
+            case 0:
+                fg3Var.Z3 = 1.0f;
+                fg3Var.c4 = null;
+                fg3Var.d4 = null;
+                fg3Var.e4 = null;
+                fg3Var.invalidate();
+                break;
+            case 1:
+                fg3Var.a4 = 1.0f;
+                fg3Var.invalidate();
+                break;
+            default:
+                int i = (fg3Var.W2 ? 1 : 0) + (fg3Var.U2 ? 2 : 0) + (fg3Var.V2 ? 4 : 0);
+                int i2 = fg3Var.z4;
+                if (i2 != i) {
+                    fg3Var.B(i2, i);
+                } else {
+                    fg3Var.D4 = false;
+                    fg3Var.B4 = i2;
+                }
+                fg3Var.invalidate();
+                break;
         }
-    }
-
-    @Override // lhb
-    public final void b(long j) {
     }
 }

@@ -1,58 +1,27 @@
 // default package
 
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class eh2 extends bz5 {
-    public final xb1 e;
+public abstract class eh2 implements xb6 {
+    public final long a = sb6.h.getAndIncrement();
+    public final v63 b;
+    public final byte c;
+    public final wo4 d;
+    public final int e;
+    public final Object f;
+    public final long h;
+    public final long n;
+    public final wza r;
 
-    public eh2(xb1 xb1Var) {
-        this.e = xb1Var;
-    }
-
-    @Override // bz5
-    public final boolean k() {
-        return true;
-    }
-
-    @Override // bz5
-    public final void l(Throwable th) {
-        Unsafe unsafe;
-        Unsafe unsafe2;
-        lz5 j = j();
-        xb1 xb1Var = this.e;
-        Throwable p = xb1Var.p(j);
-        if (xb1Var.w()) {
-            yq3 yq3Var = (yq3) xb1Var.d;
-            long j2 = yq3.n;
-            loop0: while (true) {
-                Object objectVolatile = jy.a.getObjectVolatile(yq3Var, j2);
-                xt2 xt2Var = pef.b;
-                if (lv5.a(objectVolatile, xt2Var)) {
-                    do {
-                        unsafe = jy.a;
-                        if (unsafe.compareAndSwapObject(yq3Var, yq3.n, xt2Var, p)) {
-                            return;
-                        }
-                    } while (unsafe.getObjectVolatile(yq3Var, j2) == xt2Var);
-                } else {
-                    if (objectVolatile instanceof Throwable) {
-                        return;
-                    }
-                    do {
-                        unsafe2 = jy.a;
-                        if (unsafe2.compareAndSwapObject(yq3Var, yq3.n, objectVolatile, (Object) null)) {
-                            break loop0;
-                        }
-                    } while (unsafe2.getObjectVolatile(yq3Var, j2) == objectVolatile);
-                }
-            }
-        }
-        xb1Var.m(p);
-        if (xb1Var.w()) {
-            return;
-        }
-        xb1Var.n();
+    /* JADX WARN: Multi-variable type inference failed */
+    public eh2(p63 p63Var, v63 v63Var, int i, wo4 wo4Var, int i2, Object obj, long j, long j2, String str) {
+        this.r = new wza(p63Var);
+        this.b = v63Var;
+        this.c = i;
+        this.d = wo4Var;
+        this.e = i2;
+        this.f = obj;
+        this.h = j;
+        this.n = j2;
     }
 }

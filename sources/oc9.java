@@ -1,35 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.net.Uri;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class oc9 {
-    public int a;
-    public int b;
-    public int c;
-    public byte d;
-    public int e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
-    public int l;
-    public long m;
-    public int n;
+public final class oc9 extends pc9 {
+    public final z39 f;
+    public final vm7 h;
 
-    public final void a(int i) {
-        if ((this.d & i) != 0) {
-            return;
-        }
-        throw new IllegalStateException("Layout state should be one of " + Integer.toBinaryString(i) + " but it is " + Integer.toBinaryString(this.d));
+    public oc9(wo4 wo4Var, xp5 xp5Var, ez9 ez9Var, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+        super(wo4Var, xp5Var, ez9Var, arrayList, arrayList2, arrayList3);
+        Uri.parse(((pi0) xp5Var.get(0)).a);
+        long j = ez9Var.e;
+        z39 z39Var = j <= 0 ? null : new z39(ez9Var.d, j, null);
+        this.f = z39Var;
+        this.h = z39Var == null ? new vm7(new z39(0L, -1L, null), (byte) 26) : null;
     }
 
-    public final int b() {
-        return this.g ? this.b - this.c : this.e;
+    @Override // pc9
+    public final String a() {
+        return null;
     }
 
-    public final String toString() {
-        return "State{mTargetPosition=" + this.a + ", mData=null, mItemCount=" + this.e + ", mIsMeasuring=" + this.i + ", mPreviousLayoutItemCount=" + this.b + ", mDeletedInvisibleItemCountSincePreviousLayout=" + this.c + ", mStructureChanged=" + this.f + ", mInPreLayout=" + this.g + ", mRunSimpleAnimations=" + this.j + ", mRunPredictiveAnimations=" + this.k + '}';
+    @Override // pc9
+    public final r53 b() {
+        return this.h;
+    }
+
+    @Override // pc9
+    public final z39 d() {
+        return this.f;
     }
 }

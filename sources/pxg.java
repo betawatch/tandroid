@@ -1,21 +1,19 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class pxg extends po5 {
-    public final /* synthetic */ Boolean b;
-    public final /* synthetic */ TaskCompletionSource c;
+public final class pxg implements vt7 {
+    public static final pxg a = new pxg();
 
-    public pxg(Boolean bool, TaskCompletionSource taskCompletionSource) {
-        this.b = bool;
-        this.c = taskCompletionSource;
+    static {
+        zlg.o(zlg.h(vlg.class, zlg.l(zlg.h(vlg.class, zlg.l(zlg.h(vlg.class, new nkg(1)), 2)), 3)));
     }
 
-    @Override // po5
-    public final void T(Status status) {
-        jci.a(status, this.b, this.c);
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

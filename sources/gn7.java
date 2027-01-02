@@ -1,68 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class gn7 {
-    public int[] a;
-    public int b;
+import android.animation.ValueAnimator;
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof gn7) {
-            gn7 gn7Var = (gn7) obj;
-            int i = gn7Var.b;
-            int i2 = this.b;
-            if (i == i2) {
-                int[] iArr = this.a;
-                int[] iArr2 = gn7Var.a;
-                zu5 a = r7i.a(0, i2);
-                int i3 = a.a;
-                int i4 = a.b;
-                if (i3 > i4) {
-                    return true;
-                }
-                while (iArr[i3] == iArr2[i3]) {
-                    if (i3 == i4) {
-                        return true;
-                    }
-                    i3++;
-                }
-                return false;
-            }
-        }
-        return false;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gn7 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eo7 b;
+
+    public /* synthetic */ gn7(eo7 eo7Var, byte b) {
+        this.a = b;
+        this.b = eo7Var;
     }
 
-    public final int hashCode() {
-        int[] iArr = this.a;
-        int i = this.b;
-        int i2 = 0;
-        for (int i3 = 0; i3 < i; i3++) {
-            i2 += iArr[i3] * 31;
-        }
-        return i2;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[");
-        int[] iArr = this.a;
-        int i = this.b;
-        int i2 = 0;
-        while (true) {
-            if (i2 >= i) {
-                sb.append((CharSequence) "]");
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        eo7 eo7Var = this.b;
+        switch (b) {
+            case 0:
+                eo7Var.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                eo7Var.m2();
                 break;
-            }
-            int i3 = iArr[i2];
-            if (i2 == -1) {
-                sb.append((CharSequence) "...");
+            default:
+                eo7Var.v1();
                 break;
-            }
-            if (i2 != 0) {
-                sb.append((CharSequence) ", ");
-            }
-            sb.append(i3);
-            i2++;
         }
-        return sb.toString();
     }
 }

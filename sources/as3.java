@@ -1,43 +1,29 @@
 // default package
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
 public final /* synthetic */ class as3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ fs3 b;
-    public final /* synthetic */ File c;
+    public final /* synthetic */ cs3 b;
+    public final /* synthetic */ ds3 c;
 
-    public /* synthetic */ as3(fs3 fs3Var, File file, byte b) {
+    public /* synthetic */ as3(cs3 cs3Var, ds3 ds3Var, byte b) {
         this.a = b;
-        this.b = fs3Var;
-        this.c = file;
+        this.b = cs3Var;
+        this.c = ds3Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        byte b2 = 2;
-        File file = this.c;
-        fs3 fs3Var = this.b;
+        ds3 ds3Var = this.c;
+        cs3 cs3Var = this.b;
         switch (b) {
             case 0:
-                if (fs3Var.c && fs3Var.r != null) {
-                    MediaController.b0(file.getAbsolutePath(), fs3Var.getContext(), 1, null, null, new bs3(fs3Var, (byte) 1));
-                    break;
-                }
-                break;
-            case 1:
-                fs3Var.r.c(file);
-                if (fs3Var.c && fs3Var.r != null) {
-                    pm.h3(new as3(fs3Var, file, b2));
-                    break;
-                }
+                ds3Var.J(cs3Var.a, cs3Var.b);
                 break;
             default:
-                MediaController.b0(file.getAbsolutePath(), fs3Var.getContext(), 0, null, null, new bs3(fs3Var, (byte) 2));
+                ds3Var.y(cs3Var.a, cs3Var.b);
                 break;
         }
     }

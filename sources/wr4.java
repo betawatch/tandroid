@@ -1,54 +1,60 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class wr4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ FragmentContextView b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class wr4 implements qy9 {
+    public final SparseArray a;
+    public final SparseArray b;
+    public final long c;
+    public final long d;
+    public final int e;
 
-    public /* synthetic */ wr4(FragmentContextView fragmentContextView, byte b) {
-        this.a = b;
-        this.b = fragmentContextView;
+    public wr4(SparseArray sparseArray, SparseArray sparseArray2, long j, long j2, int i) {
+        this.a = sparseArray;
+        this.b = sparseArray2;
+        this.c = j;
+        this.d = j2;
+        this.e = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        FragmentContextView fragmentContextView = this.b;
-        switch (b) {
-            case 0:
-                e eVar = fragmentContextView.h;
-                if (fragmentContextView.j0 != null && (eVar instanceof wu1)) {
-                    ed2 groupCall = fragmentContextView.n.getGroupCall();
-                    if (groupCall != null && groupCall.k()) {
-                        int currentTime = groupCall.b.schedule_date - eVar.getConnectionsManager().getCurrentTime();
-                        String G = currentTime >= 86400 ? rf6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]) : pm.k0(currentTime);
-                        wo woVar = fragmentContextView.m0;
-                        if (!fragmentContextView.l0) {
-                            G = rf6.M0(2131742848, null);
-                        }
-                        woVar.t(G, true, true);
-                        pm.i3(fragmentContextView.p0, 1000L);
-                        fragmentContextView.r.invalidate();
-                        break;
-                    } else {
-                        fragmentContextView.k0 = false;
-                        fragmentContextView.o0 = false;
-                        break;
-                    }
-                } else {
-                    fragmentContextView.o0 = false;
-                    break;
-                }
-                break;
-            default:
-                float[] fArr = FragmentContextView.Z0;
-                fragmentContextView.f();
-                pm.i3(fragmentContextView.w0, 1000L);
-                break;
+    @Override // qy9
+    public final boolean d() {
+        return true;
+    }
+
+    @Override // qy9
+    public final boolean e() {
+        return false;
+    }
+
+    @Override // qy9
+    public final py9 f(long j) {
+        SparseArray sparseArray = this.a;
+        int i = this.e;
+        long[] jArr = (long[]) sparseArray.get(i);
+        SparseArray sparseArray2 = this.b;
+        long[] jArr2 = (long[]) sparseArray2.get(i);
+        if (jArr == null || jArr2 == null) {
+            jArr = (long[]) sparseArray.get(i);
+            jArr2 = (long[]) sparseArray2.get(i);
+            if (jArr == null || jArr2 == null) {
+                jArr = (long[]) sparseArray.valueAt(0);
+                jArr2 = (long[]) sparseArray2.valueAt(0);
+            }
         }
+        if (jArr.length == 0 || j < jArr[0]) {
+            sy9 sy9Var = new sy9(0L, this.d);
+            return new py9(sy9Var, sy9Var);
+        }
+        int f = ojf.f(jArr, j, true);
+        sy9 sy9Var2 = new sy9(jArr[f], jArr2[f]);
+        return new py9(sy9Var2, sy9Var2);
+    }
+
+    @Override // qy9
+    public final long h() {
+        return this.c;
     }
 }

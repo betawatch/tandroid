@@ -1,91 +1,91 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class hha extends jw3 {
-    public boolean g0;
-    public int h0;
-    public int i0;
-    public ValueAnimator j0;
-    public final /* synthetic */ bia k0;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class hha extends sdb implements dt4 {
+    public /* synthetic */ kha a;
+    public /* synthetic */ tk7 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hha(bia biaVar, Context context, oha ohaVar, wue wueVar) {
-        super(context, ohaVar, null, 1, true, wueVar);
-        this.k0 = biaVar;
+    @Override // dt4
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        hha hhaVar = new hha(3, (iw2) obj3);
+        hhaVar.a = (kha) obj;
+        hhaVar.b = (tk7) obj2;
+        return hhaVar.invokeSuspend(egf.a);
     }
 
-    @Override // jw3
-    public final void c() {
-        this.k0.P0();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.g0) {
-            xv3 editText = this.k0.m1.getEditText();
-            editText.setOffsetY(editText.getOffsetY() - ((this.i0 - editText.getScrollY()) + (this.h0 - editText.getMeasuredHeight())));
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(editText.getOffsetY(), 0.0f);
-            ofFloat.addUpdateListener(new f2a(editText, (byte) 10));
-            ValueAnimator valueAnimator = this.j0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
+    @Override // hh0
+    public final Object invokeSuspend(Object obj) {
+        d8i.b(obj);
+        kha khaVar = this.a;
+        tk7 tk7Var = this.b;
+        Set keySet = tk7Var.a().keySet();
+        ArrayList arrayList = new ArrayList(fl2.c(keySet, 10));
+        Iterator it = keySet.iterator();
+        while (it.hasNext()) {
+            arrayList.add(((hm8) it.next()).a);
+        }
+        Map<String, ?> all = khaVar.a.getAll();
+        all.getClass();
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        Iterator<Map.Entry<String, ?>> it2 = all.entrySet().iterator();
+        while (true) {
+            if (!it2.hasNext()) {
+                break;
             }
-            this.j0 = ofFloat;
-            ofFloat.setDuration(200L);
-            ofFloat.setInterpolator(t43.f);
-            ofFloat.start();
-            this.g0 = false;
+            Map.Entry<String, ?> next = it2.next();
+            String key = next.getKey();
+            LinkedHashSet linkedHashSet = khaVar.b;
+            if (linkedHashSet != null ? linkedHashSet.contains(key) : true) {
+                linkedHashMap.put(next.getKey(), next.getValue());
+            }
         }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // jw3
-    public final void g() {
-        super.g();
-        w34 emojiView = getEmojiView();
-        bia biaVar = this.k0;
-        if (emojiView != null) {
-            emojiView.A0 = false;
-            emojiView.z2 = false;
-            emojiView.setShouldDrawBackground(false);
-            emojiView.setBottomInset(biaVar.A2.d);
+        LinkedHashMap linkedHashMap2 = new LinkedHashMap(vm6.b(linkedHashMap.size()));
+        for (Map.Entry entry : linkedHashMap.entrySet()) {
+            Object key2 = entry.getKey();
+            Object value = entry.getValue();
+            if (value instanceof Set) {
+                value = dl2.m((Iterable) value);
+            }
+            linkedHashMap2.put(key2, value);
         }
-        FrameLayout frameLayout = biaVar.W1;
-        if (frameLayout != null) {
-            frameLayout.bringToFront();
+        LinkedHashMap linkedHashMap3 = new LinkedHashMap();
+        for (Map.Entry entry2 : linkedHashMap2.entrySet()) {
+            if (!arrayList.contains((String) entry2.getKey())) {
+                linkedHashMap3.put(entry2.getKey(), entry2.getValue());
+            }
         }
-        gha ghaVar = biaVar.l1;
-        if (ghaVar != null) {
-            ghaVar.bringToFront();
+        tk7 tk7Var2 = new tk7(new LinkedHashMap(tk7Var.a()), false);
+        for (Map.Entry entry3 : linkedHashMap3.entrySet()) {
+            String str = (String) entry3.getKey();
+            Object value2 = entry3.getValue();
+            if (value2 instanceof Boolean) {
+                str.getClass();
+                tk7Var2.d(new hm8(str), value2);
+            } else if (value2 instanceof Float) {
+                str.getClass();
+                tk7Var2.d(new hm8(str), value2);
+            } else if (value2 instanceof Integer) {
+                str.getClass();
+                tk7Var2.d(new hm8(str), value2);
+            } else if (value2 instanceof Long) {
+                str.getClass();
+                tk7Var2.d(new hm8(str), value2);
+            } else if (value2 instanceof String) {
+                str.getClass();
+                tk7Var2.d(new hm8(str), value2);
+            } else if (value2 instanceof Set) {
+                str.getClass();
+                tk7Var2.d(new hm8(str), (Set) value2);
+            }
         }
-        gha ghaVar2 = biaVar.o1;
-        if (ghaVar2 != null) {
-            ghaVar2.bringToFront();
-        }
-    }
-
-    @Override // jw3
-    public final void t(int i, int i2) {
-        bia biaVar = this.k0;
-        gha ghaVar = biaVar.l1;
-        if (TextUtils.isEmpty(getEditText().getText())) {
-            getEditText().animate().cancel();
-            getEditText().setOffsetY(0.0f);
-            this.g0 = false;
-        } else {
-            this.g0 = true;
-            this.h0 = getEditText().getMeasuredHeight();
-            this.i0 = getEditText().getScrollY();
-            invalidate();
-        }
-        biaVar.p2 = ghaVar.getTop() + biaVar.o2;
-        ghaVar.invalidate();
+        return new tk7(new LinkedHashMap(tk7Var2.a()), true);
     }
 }

@@ -1,23 +1,28 @@
 // default package
 
-import android.app.Dialog;
-import android.content.DialogInterface;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jh3 implements xjf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dk3 b;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class jh3 implements DialogInterface.OnCancelListener {
-    public final /* synthetic */ nh3 a;
-
-    public jh3(nh3 nh3Var) {
-        this.a = nh3Var;
+    public /* synthetic */ jh3(dk3 dk3Var, byte b) {
+        this.a = b;
+        this.b = dk3Var;
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        nh3 nh3Var = this.a;
-        Dialog dialog = nh3Var.z0;
-        if (dialog != null) {
-            nh3Var.onCancel(dialog);
+    @Override // xjf
+    public final void a(Object obj) {
+        byte b = this.a;
+        dk3 dk3Var = this.b;
+        switch (b) {
+            case 0:
+                dk3Var.T1 = (Long) obj;
+                dk3Var.A5();
+                break;
+            default:
+                dk3Var.y4((wfb) obj);
+                break;
         }
     }
 }

@@ -1,133 +1,74 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
 import java.util.concurrent.locks.ReentrantLock;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class afg implements Runnable {
-    public final /* synthetic */ dfg a;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ dfg c;
-    public final Object d;
+public final class afg extends v99 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ afg(dfg dfgVar, Object obj, byte b) {
-        this.b = b;
-        this.c = dfgVar;
-        this.a = dfgVar;
-        this.d = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ afg(Object obj, Looper looper, byte b) {
+        super(looper, (byte) 1);
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a() {
-        pna pnaVar;
-        Set set;
-        byte b = this.b;
-        int i = 0;
-        Object obj = this.d;
-        dfg dfgVar = this.c;
-        switch (b) {
+    @Override // android.os.Handler
+    public final void handleMessage(Message message) {
+        switch (this.a) {
             case 0:
-                b55 b55Var = dfgVar.d;
-                efg efgVar = dfgVar.a.e;
-                Context context = dfgVar.c;
-                k49 k49Var = new k49(b55Var);
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                HashMap hashMap = (HashMap) obj;
-                for (w45 w45Var : hashMap.keySet()) {
-                    if (!w45Var.v() || ((yeg) hashMap.get(w45Var)).c) {
-                        arrayList2.add(w45Var);
-                    } else {
-                        arrayList.add(w45Var);
+                cfg cfgVar = (cfg) this.b;
+                int i = message.what;
+                if (i == 1) {
+                    ReentrantLock reentrantLock = cfgVar.b;
+                    reentrantLock.lock();
+                    try {
+                        if (cfgVar.e()) {
+                            cfgVar.i();
+                        }
+                        return;
+                    } finally {
+                        reentrantLock.unlock();
                     }
                 }
-                int i2 = -1;
-                if (arrayList.isEmpty()) {
-                    int size = arrayList2.size();
-                    while (i < size) {
-                        i2 = k49Var.C0(context, (w45) arrayList2.get(i));
-                        i++;
-                        if (i2 == 0) {
-                        }
-                    }
-                } else {
-                    int size2 = arrayList.size();
-                    while (i < size2) {
-                        i2 = k49Var.C0(context, (w45) arrayList.get(i));
-                        i++;
-                        if (i2 != 0) {
-                        }
-                    }
+                if (i == 2) {
+                    cfgVar.g();
+                    return;
                 }
-                if (i2 != 0) {
-                    efgVar.sendMessage(efgVar.obtainMessage(1, new zeg(this, dfgVar, new gt2(i2, null, null))));
-                    break;
-                } else {
-                    if (dfgVar.y && (pnaVar = dfgVar.w) != null) {
-                        pnaVar.a(new ai0(pnaVar));
-                    }
-                    for (w45 w45Var2 : hashMap.keySet()) {
-                        zh0 zh0Var = (zh0) hashMap.get(w45Var2);
-                        if (!w45Var2.v() || k49Var.C0(context, w45Var2) == 0) {
-                            w45Var2.a(zh0Var);
-                        } else {
-                            efgVar.sendMessage(efgVar.obtainMessage(1, new weg(this, dfgVar, zh0Var)));
-                        }
-                    }
-                    break;
-                }
-                break;
+                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
+                sb.append("Unknown message id: ");
+                sb.append(i);
+                Log.w("GoogleApiClientImpl", sb.toString());
+                return;
             default:
-                lfg lfgVar = dfgVar.a;
-                gfg gfgVar = lfgVar.o;
-                xf4 xf4Var = dfgVar.L;
-                if (xf4Var == null) {
-                    set = Collections.EMPTY_SET;
-                } else {
-                    HashSet hashSet = new HashSet((Set) xf4Var.b);
-                    Map map = (Map) xf4Var.d;
-                    for (op opVar : map.keySet()) {
-                        if (!lfgVar.i.containsKey(opVar.b)) {
-                            map.get(opVar).getClass();
-                            v8f.e();
-                            break;
-                        }
+                int i2 = message.what;
+                if (i2 != 1) {
+                    if (i2 == 2) {
+                        throw ((RuntimeException) message.obj);
                     }
-                    set = hashSet;
+                    StringBuilder sb2 = new StringBuilder(String.valueOf(i2).length() + 20);
+                    sb2.append("Unknown message id: ");
+                    sb2.append(i2);
+                    Log.w("GACStateManager", sb2.toString());
+                    return;
                 }
-                gfgVar.J = set;
-                ArrayList arrayList3 = (ArrayList) obj;
-                int size3 = arrayList3.size();
-                while (i < size3) {
-                    ((w45) arrayList3.get(i)).j(dfgVar.I, lfgVar.o.J);
-                    i++;
+                gfg gfgVar = (gfg) message.obj;
+                hfg hfgVar = (hfg) this.b;
+                gfgVar.getClass();
+                hfgVar.a.lock();
+                try {
+                    if (hfgVar.m == gfgVar.a) {
+                        gfgVar.a();
+                    }
+                    return;
+                } finally {
+                    hfgVar.a.unlock();
                 }
-                break;
-        }
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        dfg dfgVar = this.a;
-        ReentrantLock reentrantLock = dfgVar.b;
-        reentrantLock.lock();
-        try {
-            try {
-                if (!Thread.interrupted()) {
-                    a();
-                }
-            } catch (RuntimeException e) {
-                efg efgVar = dfgVar.a.e;
-                efgVar.sendMessage(efgVar.obtainMessage(2, e));
-            }
-        } finally {
-            reentrantLock.unlock();
         }
     }
 }

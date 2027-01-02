@@ -1,41 +1,79 @@
 // default package
 
-import android.content.Context;
-import j$.util.DesugarCollections;
-import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class wkg {
-    public final Context a;
-    public final String b;
-    public final mjg c;
-    public final ne1 d;
-    public final eqg e;
+public final class wkg extends o3 {
+    public final Object b;
+    public int c;
+    public final /* synthetic */ wo2 d;
 
-    public wkg(Context context, ne1 ne1Var, eqg eqgVar) {
-        String a;
-        boolean isEmpty = DesugarCollections.unmodifiableList(ne1Var.b).isEmpty();
-        String str = ne1Var.a;
-        if (isEmpty) {
-            a = d7h.a(str);
-        } else {
-            List unmodifiableList = DesugarCollections.unmodifiableList(ne1Var.b);
-            if (str == null) {
-                qf6.j("applicationId cannot be null");
-                throw null;
+    public wkg(wo2 wo2Var, int i) {
+        super((byte) 2, false);
+        this.d = wo2Var;
+        Object[] objArr = wo2Var.d;
+        objArr.getClass();
+        this.b = objArr[i];
+        this.c = i;
+    }
+
+    public final void a() {
+        int i = this.c;
+        Object obj = this.b;
+        wo2 wo2Var = this.d;
+        if (i != -1 && i < wo2Var.size()) {
+            int i2 = this.c;
+            Object[] objArr = wo2Var.d;
+            objArr.getClass();
+            if (yki.a(obj, objArr[i2])) {
+                return;
             }
-            if (unmodifiableList == null) {
-                qf6.j("namespaces cannot be null");
-                throw null;
-            }
-            a = rpg.a(new rpg(str, unmodifiableList));
         }
-        this.c = new mjg(this);
-        this.a = context.getApplicationContext();
-        z6i.f(a);
-        this.b = a;
-        this.d = ne1Var;
-        this.e = eqgVar;
+        Object obj2 = wo2.x;
+        this.c = wo2Var.s(obj);
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.b;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        wo2 wo2Var = this.d;
+        Map m = wo2Var.m();
+        if (m != null) {
+            return m.get(this.b);
+        }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            return null;
+        }
+        Object[] objArr = wo2Var.e;
+        objArr.getClass();
+        return objArr[i];
+    }
+
+    @Override // o3, java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        wo2 wo2Var = this.d;
+        Map m = wo2Var.m();
+        Object obj2 = this.b;
+        if (m != null) {
+            return m.put(obj2, obj);
+        }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            wo2Var.put(obj2, obj);
+            return null;
+        }
+        Object[] objArr = wo2Var.e;
+        objArr.getClass();
+        Object obj3 = objArr[i];
+        objArr[i] = obj;
+        return obj3;
     }
 }

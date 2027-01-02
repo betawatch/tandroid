@@ -1,58 +1,43 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class qjg extends e4 {
-    public static final Parcelable.Creator<qjg> CREATOR = new pig(12);
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
+public final class qjg extends rkg {
+    public final transient Object[] e;
 
-    public qjg(int i, int i2, long j, long j2) {
-        this.a = i;
-        this.b = i2;
-        this.c = j;
-        this.d = j2;
+    public qjg(Object[] objArr) {
+        super((byte) 6);
+        this.e = objArr;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof qjg) {
-            qjg qjgVar = (qjg) obj;
-            if (this.a == qjgVar.a && this.b == qjgVar.b && this.c == qjgVar.c && this.d == qjgVar.d) {
-                return true;
+    /* JADX WARN: Removed duplicated region for block: B:7:0x001b A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x001c A[RETURN] */
+    @Override // rkg, java.util.Map
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object get(Object obj) {
+        Object obj2;
+        if (obj != null) {
+            Object[] objArr = this.e;
+            Object obj3 = objArr[0];
+            obj3.getClass();
+            if (obj3.equals(obj)) {
+                obj2 = objArr[1];
+                obj2.getClass();
+                if (obj2 != null) {
+                    return null;
+                }
+                return obj2;
             }
         }
-        return false;
+        obj2 = null;
+        if (obj2 != null) {
+        }
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Long.valueOf(this.d), Long.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        StringBuilder p = os2.p("NetworkLocationStatus: Wifi status: ", this.a, " Cell status: ", this.b, " elapsed time NS: ");
-        p.append(this.d);
-        p.append(" system time ms: ");
-        p.append(this.c);
-        return p.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        o8i.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        o8i.q(parcel, 3, 8);
-        parcel.writeLong(this.c);
-        o8i.q(parcel, 4, 8);
-        parcel.writeLong(this.d);
-        o8i.s(parcel, r);
+    @Override // java.util.Map
+    public final int size() {
+        return 1;
     }
 }

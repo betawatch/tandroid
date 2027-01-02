@@ -1,35 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class uh5 {
-    public final m8f a;
-    public long b;
-    public boolean c;
-    public int d;
-    public long e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public long k;
-    public long l;
-    public boolean m;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 
-    public uh5(m8f m8fVar) {
-        this.a = m8fVar;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class uh5 extends View implements cl4 {
+    public final wo a;
+
+    public uh5(Activity activity) {
+        super(activity);
+        wo woVar = new wo(true, true, true);
+        this.a = woVar;
+        woVar.n(0.35f, 300L, q33.h);
+        woVar.u(-1);
+        woVar.w(pm.M(14.0f));
+        woVar.s(pm.M(1.4f), pm.M(0.4f), 1275068416);
+        woVar.b = 1;
+        woVar.setCallback(this);
+        woVar.N = pm.q.x;
     }
 
-    public final void a(int i) {
-        long j = this.l;
-        if (j != -9223372036854775807L) {
-            long j2 = this.b;
-            long j3 = this.k;
-            if (j2 != j3) {
-                int i2 = (int) (j2 - j3);
-                this.a.a(j, this.m ? 1 : 0, i2, i, null);
-            }
-        }
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        int width = getWidth();
+        int height = getHeight();
+        wo woVar = this.a;
+        woVar.setBounds(0, 0, width, height);
+        woVar.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.N = getMeasuredWidth();
+    }
+
+    @Override // cl4
+    public void setInvert(float f) {
+        this.a.u(im2.f(f, -1, -16777216));
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.a || super.verifyDrawable(drawable);
     }
 }

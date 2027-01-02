@@ -1,102 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.view.MotionEvent;
-import android.view.View;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class tm2 extends View {
-    public final Paint a;
-    public final Paint b;
-    public float c;
-    public final /* synthetic */ cn2 d;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class tm2 {
+    public static final tm2 a;
+    public static final HashMap b;
+    public static final /* synthetic */ tm2[] c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tm2(cn2 cn2Var, Context context) {
-        super(context);
-        this.d = cn2Var;
-        this.a = new Paint(1);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.FILL_AND_STROKE);
-        paint.setStrokeWidth(pm.M(3.0f));
+    /* JADX INFO: Fake field, exist only in values array */
+    tm2 EF0;
+
+    static {
+        tm2 tm2Var = new tm2("X86_32", 0);
+        tm2 tm2Var2 = new tm2("X86_64", 1);
+        tm2 tm2Var3 = new tm2("ARM_UNKNOWN", 2);
+        tm2 tm2Var4 = new tm2("PPC", 3);
+        tm2 tm2Var5 = new tm2("PPC64", 4);
+        tm2 tm2Var6 = new tm2("ARMV6", 5);
+        tm2 tm2Var7 = new tm2("ARMV7", 6);
+        tm2 tm2Var8 = new tm2("UNKNOWN", 7);
+        a = tm2Var8;
+        tm2 tm2Var9 = new tm2("ARMV7S", 8);
+        tm2 tm2Var10 = new tm2("ARM64", 9);
+        c = new tm2[]{tm2Var, tm2Var2, tm2Var3, tm2Var4, tm2Var5, tm2Var6, tm2Var7, tm2Var8, tm2Var9, tm2Var10};
+        HashMap hashMap = new HashMap(4);
+        b = hashMap;
+        hashMap.put("armeabi-v7a", tm2Var7);
+        hashMap.put("armeabi", tm2Var6);
+        hashMap.put("arm64-v8a", tm2Var10);
+        hashMap.put("x86", tm2Var);
     }
 
-    public final void a() {
-        this.a.setShader(new LinearGradient(0.0f, 0.0f, getWidth(), 0.0f, new int[]{0, this.d.o1}, (float[]) null, Shader.TileMode.CLAMP));
+    public static tm2 valueOf(String str) {
+        return (tm2) Enum.valueOf(tm2.class, str);
     }
 
-    public final void b(float f) {
-        float M = pm.M(6.0f);
-        float a = o3i.a(((f - M) + (pm.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
-        this.c = a;
-        cn2 cn2Var = this.d;
-        cn2Var.z0(en2.p(cn2Var.o1, (int) (a * 255.0f)), 1);
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Path path;
-        Path path2;
-        Path path3;
-        super.onDraw(canvas);
-        float height = getHeight() / 2.0f;
-        float M = pm.M(6.0f);
-        RectF rectF = pm.P;
-        float f = height - M;
-        float f2 = height + M;
-        rectF.set(M, f, getWidth() - M, f2);
-        canvas.save();
-        cn2 cn2Var = this.d;
-        path = cn2Var.n1;
-        path.rewind();
-        path2 = cn2Var.n1;
-        path2.addRoundRect(rectF, pm.M(16.0f), pm.M(16.0f), Path.Direction.CW);
-        path3 = cn2Var.n1;
-        canvas.clipPath(path3);
-        i18.I1(canvas, rectF, pm.M(6.0f));
-        canvas.restore();
-        rectF.set(M, f, getWidth() - M, f2);
-        canvas.drawRoundRect(rectF, pm.M(16.0f), pm.M(16.0f), this.a);
-        float M2 = pm.M(13.0f);
-        Paint paint = this.b;
-        float strokeWidth = M2 - (paint.getStrokeWidth() / 2.0f);
-        float max = Math.max(M + strokeWidth, (((getWidth() - (2.0f * M)) * this.c) + M) - strokeWidth);
-        canvas.drawCircle(max, height, M2, paint);
-        i18.J1(max, height, strokeWidth, en2.p(cn2Var.o1, (int) (this.c * 255.0f)), canvas);
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        a();
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked != 0) {
-            if (actionMasked == 1) {
-                b(motionEvent.getX());
-                getParent().requestDisallowInterceptTouchEvent(false);
-            } else if (actionMasked != 2) {
-                if (actionMasked == 3) {
-                    getParent().requestDisallowInterceptTouchEvent(false);
-                }
-            }
-            return true;
-        }
-        getParent().requestDisallowInterceptTouchEvent(true);
-        b(motionEvent.getX());
-        return true;
+    public static tm2[] values() {
+        return (tm2[]) c.clone();
     }
 }

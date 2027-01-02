@@ -1,59 +1,36 @@
 // default package
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class fn0 implements gn0, mb6, m17, zt2, NativeLifecycleLock.NativePointerCallable {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fn0 implements dn0 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ ave b;
 
-    public /* synthetic */ fn0(int i, int i2, byte b) {
+    public /* synthetic */ fn0(ave aveVar, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = i2;
+        this.b = aveVar;
     }
 
-    @Override // zt2
-    public final void accept(Object obj) {
-        switch (this.a) {
-            case 4:
-                ((yl8) obj).J(this.b, this.c);
-                break;
-            default:
-                ((yl8) obj).s0(this.b, this.c);
-                break;
-        }
-    }
-
-    @Override // m17
-    public final void c(k07 k07Var, int i) {
-        k07Var.d(i, this.b, this.c);
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$startAecDump$10;
-        lambda$startAecDump$10 = PeerConnectionFactory.lambda$startAecDump$10(this.b, this.c, j);
-        return lambda$startAecDump$10;
-    }
-
-    @Override // gn0
-    public final int e(wue wueVar, boolean z) {
-        return z ? this.b : this.c;
-    }
-
-    @Override // mb6
-    public final void invoke(Object obj) {
-        switch (this.a) {
+    @Override // dn0
+    public final int g(ave aveVar, boolean z) {
+        byte b = this.a;
+        ave aveVar2 = this.b;
+        switch (b) {
+            case 0:
+                if (n3h.d(yhf.w0, aveVar2)) {
+                    return eve.q1(a3i.e(262144) ? 0.85f : 0.76f, eve.u0(eve.De, aveVar));
+                }
+                return im2.p(eve.u0(eve.De, aveVar), jq7.d4);
             case 1:
-                ((ll8) obj).N(this.b, this.c);
-                break;
+                if (n3h.d(yhf.w0, aveVar2)) {
+                    return eve.q1(a3i.e(262144) ? 0.85f : 0.76f, eve.u0(eve.Ne, aveVar));
+                }
+                return im2.p(eve.u0(z ? eve.m8 : eve.Ne, aveVar), jq7.d4);
             default:
-                ((ll8) obj).N(this.b, this.c);
-                break;
+                if (n3h.d(yhf.w0, aveVar2)) {
+                    return eve.E(eve.q1(a3i.e(262144) ? 0.85f : 0.76f, eve.u0(eve.Ne, aveVar)), aveVar);
+                }
+                return eve.E(im2.p(eve.u0(z ? eve.m8 : eve.Ne, aveVar), jq7.d4), aveVar);
         }
     }
 }

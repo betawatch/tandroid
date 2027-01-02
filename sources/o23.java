@@ -1,31 +1,50 @@
 // default package
 
-import android.os.CancellationSignal;
+import android.content.Context;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class o23 implements hu4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class o23 extends h33 {
+    public final /* synthetic */ byte T;
+    public final /* synthetic */ FrameLayout U;
 
-    public /* synthetic */ o23(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ o23(FrameLayout frameLayout, Context context, byte b) {
+        super(context);
+        this.T = b;
+        this.U = frameLayout;
     }
 
-    @Override // hu4
-    public final Object invoke(Object obj) {
-        byte b = this.a;
-        fgf fgfVar = fgf.a;
-        Object obj2 = this.b;
+    @Override // h33
+    public final int getCurrentHeight() {
+        int currentHeight;
+        int currentHeight2;
+        byte b = this.T;
+        FrameLayout frameLayout = this.U;
         switch (b) {
             case 0:
-                ((CancellationSignal) obj2).cancel();
-                break;
+                currentHeight = ((r23) frameLayout).getCurrentHeight();
+                return currentHeight;
             default:
-                ((xb1) obj2).resumeWith(fgfVar);
-                break;
+                currentHeight2 = ((w23) frameLayout).getCurrentHeight();
+                return currentHeight2;
         }
-        return fgfVar;
+    }
+
+    @Override // h33
+    public final int getCurrentWidth() {
+        int currentWidth;
+        int currentWidth2;
+        byte b = this.T;
+        FrameLayout frameLayout = this.U;
+        switch (b) {
+            case 0:
+                currentWidth = ((r23) frameLayout).getCurrentWidth();
+                return currentWidth;
+            default:
+                currentWidth2 = ((w23) frameLayout).getCurrentWidth();
+                return currentWidth2;
+        }
     }
 }

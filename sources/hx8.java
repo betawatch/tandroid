@@ -1,97 +1,46 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class hx8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lx8 b;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class hx8 extends Drawable {
-    public final wo a;
-    public final Paint b;
-    public int c;
-    public float d;
-    public float e;
-    public final hk1 f;
-    public wl1 g;
-
-    public hx8(String str) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.d = 1.0f;
-        this.e = 1.0f;
-        this.f = new hk1(this);
-        wo woVar = new wo(false, false, false);
-        this.a = woVar;
-        woVar.setCallback(new yo(this, (byte) 7));
-        woVar.t(str, true, true);
-        woVar.w(pm.M(11.0f));
-        woVar.b = 17;
-        paint.setColor(520093696);
+    public /* synthetic */ hx8(lx8 lx8Var, byte b) {
+        this.a = b;
+        this.b = lx8Var;
     }
 
-    public final void a(int i) {
-        Paint paint = this.b;
-        if (paint.getColor() != i) {
-            paint.setColor(i);
-            invalidateSelf();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        lx8 lx8Var = this.b;
+        switch (b) {
+            case 0:
+                if (!lx8Var.W && !lx8Var.V) {
+                    mm0.d(lx8Var.I, lx8Var.h);
+                    lx8Var.J.d();
+                    e0g e0gVar = lx8Var.r;
+                    hx8 hx8Var = new hx8(lx8Var, (byte) 1);
+                    yzf yzfVar = e0gVar.H;
+                    if (yzfVar == null) {
+                        hx8Var.run();
+                        break;
+                    } else if (yzfVar.b == null) {
+                        yzfVar.d = hx8Var;
+                        break;
+                    } else {
+                        hx8Var.run();
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (!lx8Var.W && !lx8Var.V) {
+                    lx8Var.a(1.0f);
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        float f = this.d * this.e;
-        if (f <= 0.0f) {
-            return;
-        }
-        RectF rectF = pm.P;
-        rectF.set(getBounds());
-        canvas.save();
-        float a = this.f.a(0.1f);
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        Paint paint = this.b;
-        int alpha = paint.getAlpha();
-        paint.setAlpha((int) (alpha * f));
-        canvas.drawRoundRect(rectF, pm.M(20.0f), pm.M(20.0f), paint);
-        paint.setAlpha(alpha);
-        int i = this.c;
-        wo woVar = this.a;
-        woVar.u(i);
-        woVar.C = (int) (f * 255.0f);
-        woVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-        woVar.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        return (int) (this.d * 255.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return pm.M(17.33f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return (int) (this.a.d + pm.M(11.0f));
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d = i / 255.0f;
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

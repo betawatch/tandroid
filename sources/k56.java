@@ -1,20 +1,23 @@
 // default package
 
-import j$.util.function.Consumer$-CC;
-import java.util.function.Consumer;
-import org.telegram.ui.LaunchActivity;
+import android.content.Context;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class k56 implements Consumer {
-    @Override // java.util.function.Consumer
-    /* renamed from: accept */
-    public final void x(Object obj) {
-        ((Boolean) obj).getClass();
-        String str = LaunchActivity.I1;
+public final class k56 extends xm8 {
+    public final /* synthetic */ u56 a0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k56(u56 u56Var, Context context, ave aveVar) {
+        super(aveVar, context, true);
+        this.a0 = u56Var;
     }
 
-    public final /* synthetic */ Consumer andThen(Consumer consumer) {
-        return Consumer$-CC.$default$andThen(this, consumer);
+    @Override // android.view.View
+    public final void invalidate() {
+        if (this.a0.Z1) {
+            return;
+        }
+        super.invalidate();
     }
 }

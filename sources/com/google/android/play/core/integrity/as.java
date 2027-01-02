@@ -10,27 +10,27 @@ import com.google.android.gms.tasks.TaskCompletionSource;
 import com.google.android.play.core.common.PlayCoreDialogWrapperActivity;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-final class as extends jeg {
+final class as extends feg {
     final TaskCompletionSource a;
-    final bdg b;
-    private final keg c;
+    final xcg b;
+    private final geg c;
     private final String d;
     private final k e;
     private final Activity f;
 
-    public as(Context context, k kVar, Activity activity, TaskCompletionSource taskCompletionSource, bdg bdgVar) {
+    public as(Context context, k kVar, Activity activity, TaskCompletionSource taskCompletionSource, xcg xcgVar) {
         super("com.google.android.play.core.integrity.protocol.IRequestDialogCallback");
-        this.c = new keg("RequestDialogCallbackImpl");
+        this.c = new geg("RequestDialogCallbackImpl");
         this.d = context.getPackageName();
         this.e = kVar;
         this.a = taskCompletionSource;
         this.f = activity;
-        this.b = bdgVar;
+        this.b = xcgVar;
     }
 
-    @Override // jeg
+    @Override // feg
     public final void b(Bundle bundle) {
         this.b.d(this.a);
         this.c.b("onRequestDialog(%s)", this.d);
@@ -41,11 +41,11 @@ final class as extends jeg {
         }
         PendingIntent pendingIntent = (PendingIntent) bundle.getParcelable("dialog.intent");
         if (pendingIntent == null) {
-            keg kegVar = this.c;
+            geg gegVar = this.c;
             Object[] objArr = {this.d};
-            kegVar.getClass();
+            gegVar.getClass();
             if (Log.isLoggable("PlayCore", 6)) {
-                Log.e("PlayCore", keg.d(kegVar.a, "onRequestDialog(%s): got null dialog intent", objArr));
+                Log.e("PlayCore", geg.d(gegVar.a, "onRequestDialog(%s): got null dialog intent", objArr));
             }
             this.a.trySetResult(0);
             return;
@@ -54,11 +54,11 @@ final class as extends jeg {
         intent.putExtra("confirmation_intent", pendingIntent);
         intent.setFlags(TLObject.FLAG_29);
         intent.putExtra("result_receiver", new ar(this, this.b.a()));
-        keg kegVar2 = this.c;
+        geg gegVar2 = this.c;
         Object[] objArr2 = new Object[0];
-        kegVar2.getClass();
+        gegVar2.getClass();
         if (Log.isLoggable("PlayCore", 3)) {
-            Log.d("PlayCore", keg.d(kegVar2.a, "Starting dialog intent...", objArr2));
+            Log.d("PlayCore", geg.d(gegVar2.a, "Starting dialog intent...", objArr2));
         }
         this.f.startActivityForResult(intent, 0);
     }

@@ -2,39 +2,33 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class mub extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public String currency;
-    public String decimalSeparator;
-    public boolean dropZeros;
-    public int exp;
-    public double rate;
-    public boolean spaceBetween;
-    public String symbol;
-    public boolean symbolLeft;
-    public String thousandsSeparator;
-    public String title;
-    public String translatedTitle;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public class mub extends eub {
+    public int date;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "currencyRate";
+        return "encryptedChatWaiting";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.currency = inputSerializedData.readString(z);
-        this.rate = inputSerializedData.readDouble(z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt32(z);
+        this.access_hash = inputSerializedData.readInt64(z);
+        this.date = inputSerializedData.readInt32(z);
+        this.admin_id = inputSerializedData.readInt64(z);
+        this.participant_id = inputSerializedData.readInt64(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(819557436);
-        outputSerializedData.writeString(this.currency);
-        outputSerializedData.writeDouble(this.rate);
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1722964307);
+        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeInt64(this.access_hash);
+        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeInt64(this.admin_id);
+        outputSerializedData.writeInt64(this.participant_id);
     }
 }

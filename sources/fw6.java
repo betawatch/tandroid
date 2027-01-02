@@ -1,68 +1,109 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.media.MediaDescription;
-import android.net.Uri;
 import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Message;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.PlaybackStateCompat;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class fw6 implements Parcelable {
-    public static final Parcelable.Creator<fw6> CREATOR = new m41((byte) 26);
-    public final String a;
-    public final CharSequence b;
-    public final CharSequence c;
-    public final CharSequence d;
-    public final Bitmap e;
-    public byte[] f;
-    public final Uri h;
-    public final Bundle n;
-    public final Uri r;
-    public MediaDescription s;
+public final class fw6 implements IBinder.DeathRecipient {
+    public final dq6 a = new dq6(this);
+    public ha3 b;
+    public eq6 c;
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ rq e;
 
-    public fw6(String str, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, Bitmap bitmap, Uri uri, Bundle bundle, Uri uri2) {
-        this.a = str;
-        this.b = charSequence;
-        this.c = charSequence2;
-        this.d = charSequence3;
-        this.e = bitmap;
-        this.h = uri;
-        this.n = bundle;
-        this.r = uri2;
+    public fw6(rq rqVar, byte b) {
+        this.d = b;
+        this.e = rqVar;
     }
 
-    public final MediaDescription a() {
-        MediaDescription mediaDescription = this.s;
-        if (mediaDescription != null) {
-            return mediaDescription;
+    public final void a(MediaMetadataCompat mediaMetadataCompat) {
+        byte b = this.d;
+        rq rqVar = this.e;
+        switch (b) {
+            case 0:
+                iw6 iw6Var = (iw6) rqVar;
+                iw6Var.p0 = mediaMetadataCompat != null ? mediaMetadataCompat.a() : null;
+                iw6Var.r();
+                iw6Var.q(false);
+                break;
+            default:
+                dx6 dx6Var = (dx6) rqVar;
+                dx6Var.f0 = mediaMetadataCompat != null ? mediaMetadataCompat.a() : null;
+                dx6Var.f();
+                dx6Var.k();
+                break;
         }
-        MediaDescription.Builder builder = new MediaDescription.Builder();
-        builder.setMediaId(this.a);
-        builder.setTitle(this.b);
-        builder.setSubtitle(this.c);
-        builder.setDescription(this.d);
-        builder.setIconBitmap(this.e);
-        builder.setIconUri(this.h);
-        builder.setExtras(this.n);
-        builder.setMediaUri(this.r);
-        MediaDescription build = builder.build();
-        this.s = build;
-        return build;
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
+    public final void b(PlaybackStateCompat playbackStateCompat) {
+        switch (this.d) {
+            case 0:
+                iw6 iw6Var = (iw6) this.e;
+                iw6Var.o0 = playbackStateCompat;
+                iw6Var.q(false);
+                break;
+        }
     }
 
-    public final String toString() {
-        return ((Object) this.b) + ", " + ((Object) this.c) + ", " + ((Object) this.d);
+    @Override // android.os.IBinder.DeathRecipient
+    public final void binderDied() {
+        e(8, null, null);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        a().writeToParcel(parcel, i);
+    public final void d() {
+        byte b = this.d;
+        rq rqVar = this.e;
+        switch (b) {
+            case 0:
+                iw6 iw6Var = (iw6) rqVar;
+                cu3 cu3Var = iw6Var.m0;
+                if (cu3Var != null) {
+                    cu3Var.S(iw6Var.n0);
+                    iw6Var.m0 = null;
+                    break;
+                }
+                break;
+            default:
+                dx6 dx6Var = (dx6) rqVar;
+                cu3 cu3Var2 = dx6Var.d0;
+                if (cu3Var2 != null) {
+                    cu3Var2.S(dx6Var.e0);
+                    dx6Var.d0 = null;
+                    break;
+                }
+                break;
+        }
+    }
+
+    public final void e(int i, Object obj, Bundle bundle) {
+        ha3 ha3Var = this.b;
+        if (ha3Var != null) {
+            Message obtainMessage = ha3Var.obtainMessage(i, obj);
+            obtainMessage.setData(bundle);
+            obtainMessage.sendToTarget();
+        }
+    }
+
+    public final void f(Handler handler) {
+        if (handler != null) {
+            ha3 ha3Var = new ha3(this, handler.getLooper());
+            this.b = ha3Var;
+            ha3Var.b = true;
+        } else {
+            ha3 ha3Var2 = this.b;
+            if (ha3Var2 != null) {
+                ha3Var2.b = false;
+                ha3Var2.removeCallbacksAndMessages(null);
+                this.b = null;
+            }
+        }
+    }
+
+    public final void c(PlaybackStateCompat playbackStateCompat) {
     }
 }

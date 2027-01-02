@@ -7,7 +7,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.ForkJoinPool;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract /* synthetic */ class b3 {
     public static /* synthetic */ ULocale a(String str) {
@@ -18,24 +18,24 @@ public abstract /* synthetic */ class b3 {
         return new MediaCodec.CryptoInfo.Pattern(0, 0);
     }
 
-    public static void c(vf3 vf3Var) {
-        if ((Build.VERSION.SDK_INT <= 23 || vf3Var != ForkJoinPool.commonPool()) && !vf3Var.a.isTerminated()) {
-            vf3Var.shutdown();
+    public static void c(re3 re3Var) {
+        if ((Build.VERSION.SDK_INT <= 23 || re3Var != ForkJoinPool.commonPool()) && !re3Var.a.isTerminated()) {
+            re3Var.shutdown();
             throw null;
         }
     }
 
-    public static /* synthetic */ void d(wq3 wq3Var) {
+    public static /* synthetic */ void d(np3 np3Var) {
         boolean isTerminated;
-        if ((Build.VERSION.SDK_INT <= 23 || wq3Var != ForkJoinPool.commonPool()) && !(isTerminated = wq3Var.isTerminated())) {
-            wq3Var.shutdown();
+        if ((Build.VERSION.SDK_INT <= 23 || np3Var != ForkJoinPool.commonPool()) && !(isTerminated = np3Var.isTerminated())) {
+            np3Var.shutdown();
             boolean z = false;
             while (!isTerminated) {
                 try {
-                    isTerminated = wq3Var.awaitTermination(1L, TimeUnit.DAYS);
+                    isTerminated = np3Var.awaitTermination(1L, TimeUnit.DAYS);
                 } catch (InterruptedException unused) {
                     if (!z) {
-                        wq3Var.shutdownNow();
+                        np3Var.shutdownNow();
                         z = true;
                     }
                 }
@@ -46,17 +46,17 @@ public abstract /* synthetic */ class b3 {
         }
     }
 
-    public static /* synthetic */ void e(zj7 zj7Var) {
+    public static /* synthetic */ void e(kh7 kh7Var) {
         boolean isTerminated;
-        if ((Build.VERSION.SDK_INT <= 23 || zj7Var != ForkJoinPool.commonPool()) && !(isTerminated = zj7Var.isTerminated())) {
-            zj7Var.shutdown();
+        if ((Build.VERSION.SDK_INT <= 23 || kh7Var != ForkJoinPool.commonPool()) && !(isTerminated = kh7Var.isTerminated())) {
+            kh7Var.shutdown();
             boolean z = false;
             while (!isTerminated) {
                 try {
-                    isTerminated = zj7Var.awaitTermination(1L, TimeUnit.DAYS);
+                    isTerminated = kh7Var.awaitTermination(1L, TimeUnit.DAYS);
                 } catch (InterruptedException unused) {
                     if (!z) {
-                        zj7Var.shutdownNow();
+                        kh7Var.shutdownNow();
                         z = true;
                     }
                 }
@@ -67,18 +67,18 @@ public abstract /* synthetic */ class b3 {
         }
     }
 
-    public static void f(nk7 nk7Var) {
+    public static void f(yh7 yh7Var) {
         boolean isTerminated;
-        ExecutorService executorService = nk7Var.a;
-        if ((Build.VERSION.SDK_INT <= 23 || nk7Var != ForkJoinPool.commonPool()) && !(isTerminated = executorService.isTerminated())) {
-            nk7Var.shutdown();
+        ExecutorService executorService = yh7Var.a;
+        if ((Build.VERSION.SDK_INT <= 23 || yh7Var != ForkJoinPool.commonPool()) && !(isTerminated = executorService.isTerminated())) {
+            yh7Var.shutdown();
             boolean z = false;
             while (!isTerminated) {
                 try {
                     isTerminated = executorService.awaitTermination(1L, TimeUnit.DAYS);
                 } catch (InterruptedException unused) {
                     if (!z) {
-                        nk7Var.shutdownNow();
+                        yh7Var.shutdownNow();
                         z = true;
                     }
                 }
@@ -89,18 +89,18 @@ public abstract /* synthetic */ class b3 {
         }
     }
 
-    public static void g(qk7 qk7Var) {
+    public static void g(bi7 bi7Var) {
         boolean isTerminated;
-        ExecutorService executorService = qk7Var.a;
-        if ((Build.VERSION.SDK_INT <= 23 || qk7Var != ForkJoinPool.commonPool()) && !(isTerminated = executorService.isTerminated())) {
-            qk7Var.shutdown();
+        ExecutorService executorService = bi7Var.a;
+        if ((Build.VERSION.SDK_INT <= 23 || bi7Var != ForkJoinPool.commonPool()) && !(isTerminated = executorService.isTerminated())) {
+            bi7Var.shutdown();
             boolean z = false;
             while (!isTerminated) {
                 try {
                     isTerminated = executorService.awaitTermination(1L, TimeUnit.DAYS);
                 } catch (InterruptedException unused) {
                     if (!z) {
-                        qk7Var.shutdownNow();
+                        bi7Var.shutdownNow();
                         z = true;
                     }
                 }
@@ -132,18 +132,18 @@ public abstract /* synthetic */ class b3 {
         }
     }
 
-    public static void i(spi spiVar) {
+    public static void i(lpi lpiVar) {
         boolean isTerminated;
-        ExecutorService executorService = spiVar.a;
-        if ((Build.VERSION.SDK_INT <= 23 || spiVar != ForkJoinPool.commonPool()) && !(isTerminated = executorService.isTerminated())) {
-            spiVar.shutdown();
+        ExecutorService executorService = lpiVar.a;
+        if ((Build.VERSION.SDK_INT <= 23 || lpiVar != ForkJoinPool.commonPool()) && !(isTerminated = executorService.isTerminated())) {
+            lpiVar.shutdown();
             boolean z = false;
             while (!isTerminated) {
                 try {
                     isTerminated = executorService.awaitTermination(1L, TimeUnit.DAYS);
                 } catch (InterruptedException unused) {
                     if (!z) {
-                        spiVar.shutdownNow();
+                        lpiVar.shutdownNow();
                         z = true;
                     }
                 }
@@ -154,18 +154,18 @@ public abstract /* synthetic */ class b3 {
         }
     }
 
-    public static void j(fqi fqiVar) {
+    public static void j(ypi ypiVar) {
         boolean isTerminated;
-        ExecutorService executorService = fqiVar.a;
-        if ((Build.VERSION.SDK_INT <= 23 || fqiVar != ForkJoinPool.commonPool()) && !(isTerminated = executorService.isTerminated())) {
-            fqiVar.shutdown();
+        ExecutorService executorService = ypiVar.a;
+        if ((Build.VERSION.SDK_INT <= 23 || ypiVar != ForkJoinPool.commonPool()) && !(isTerminated = executorService.isTerminated())) {
+            ypiVar.shutdown();
             boolean z = false;
             while (!isTerminated) {
                 try {
                     isTerminated = executorService.awaitTermination(1L, TimeUnit.DAYS);
                 } catch (InterruptedException unused) {
                     if (!z) {
-                        fqiVar.shutdownNow();
+                        ypiVar.shutdownNow();
                         z = true;
                     }
                 }

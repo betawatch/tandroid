@@ -1,28 +1,34 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.webrtc.SurfaceTextureHelper;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final class rdb implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class rdb implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ neb b;
+    public final /* synthetic */ SurfaceTextureHelper b;
 
-    public /* synthetic */ rdb(neb nebVar, byte b) {
+    public /* synthetic */ rdb(SurfaceTextureHelper surfaceTextureHelper, byte b) {
         this.a = b;
-        this.b = nebVar;
+        this.b = surfaceTextureHelper;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        neb nebVar = this.b;
+        SurfaceTextureHelper surfaceTextureHelper = this.b;
         switch (b) {
             case 0:
-                nebVar.g1.m();
+                surfaceTextureHelper.lambda$stopListening$1();
+                break;
+            case 1:
+                surfaceTextureHelper.lambda$dispose$6();
+                break;
+            case 2:
+                surfaceTextureHelper.lambda$returnTextureFrame$5();
                 break;
             default:
-                nebVar.n0();
+                surfaceTextureHelper.lambda$forceFrame$3();
                 break;
         }
     }

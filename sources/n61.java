@@ -1,80 +1,47 @@
 // default package
 
-import android.net.Uri;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class n61 extends kh0 {
-    public final m61 a;
-    public Uri b;
-    public byte[] c;
-    public int d;
-    public int e;
-    public boolean f;
+public final class n61 extends p61 {
+    public final int e;
+    public final int f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n61(byte[] bArr) {
-        super(false);
-        m61 m61Var = new m61(bArr);
-        this.a = m61Var;
-        a7i.f(bArr.length > 0);
+    public n61(byte[] bArr, int i, int i2) {
+        super(bArr);
+        p61.g(i, i + i2, bArr.length);
+        this.e = i;
+        this.f = i2;
     }
 
-    @Override // t73
-    public final void close() {
-        if (this.f) {
-            this.f = false;
-            transferEnded();
+    @Override // p61
+    public final byte c(int i) {
+        int i2 = this.f;
+        if (((i2 - (i + 1)) | i) >= 0) {
+            return this.b[this.e + i];
         }
-        this.b = null;
-        this.c = null;
+        if (i < 0) {
+            throw new ArrayIndexOutOfBoundsException(dja.j(i, "Index < 0: "));
+        }
+        throw new ArrayIndexOutOfBoundsException(b50.h(i, i2, "Index > length: ", ", "));
     }
 
-    @Override // t73
-    public final Uri getUri() {
-        return this.b;
+    @Override // p61
+    public final void k(int i, byte[] bArr) {
+        System.arraycopy(this.b, this.e, bArr, 0, i);
     }
 
-    @Override // t73
-    public final long open(z73 z73Var) {
-        transferInitializing(z73Var);
-        Uri uri = z73Var.a;
-        long j = z73Var.f;
-        this.b = uri;
-        byte[] bArr = this.a.a;
-        this.c = bArr;
-        long j2 = z73Var.e;
-        if (j2 > bArr.length) {
-            throw new w73(2008);
-        }
-        int i = (int) j2;
-        this.d = i;
-        int length = bArr.length - i;
-        this.e = length;
-        if (j != -1) {
-            this.e = (int) Math.min(length, j);
-        }
-        this.f = true;
-        transferStarted(z73Var);
-        return j != -1 ? j : this.e;
+    @Override // p61
+    public final int l() {
+        return this.e;
     }
 
-    @Override // l73
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
-        }
-        int i3 = this.e;
-        if (i3 == 0) {
-            return -1;
-        }
-        int min = Math.min(i2, i3);
-        byte[] bArr2 = this.c;
-        bArr2.getClass();
-        System.arraycopy(bArr2, this.d, bArr, i, min);
-        this.d += min;
-        this.e -= min;
-        bytesTransferred(min);
-        return min;
+    @Override // p61
+    public final byte m(int i) {
+        return this.b[this.e + i];
+    }
+
+    @Override // p61
+    public final int size() {
+        return this.f;
     }
 }

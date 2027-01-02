@@ -5,7 +5,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 abstract class zzpz extends AbstractList implements zzsu {
     private boolean zza;
@@ -99,7 +99,7 @@ abstract class zzpz extends AbstractList implements zzsu {
         if (this.zza) {
             return;
         }
-        scg.a();
+        tag.b();
     }
 
     @Override // com.google.android.recaptcha.internal.zzsu

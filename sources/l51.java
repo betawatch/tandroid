@@ -1,158 +1,98 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
-import java.util.WeakHashMap;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class l51 extends s12 {
-    public final /* synthetic */ byte Q4;
-    public final /* synthetic */ Object R4;
+public final class l51 extends FrameLayout {
+    public final nka a;
+    public final coa b;
+    public final nka c;
+    public final ave d;
+    public boolean e;
+    public cib f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l51(Context context, e eVar, wue wueVar, ro1 ro1Var) {
-        super(context, eVar, false, false, true, wueVar);
-        this.Q4 = (byte) 2;
-        this.R4 = ro1Var;
+    public l51(Context context, ave aveVar) {
+        super(context);
+        this.d = aveVar;
+        setWillNotDraw(false);
+        ImageView imageView = new ImageView(context);
+        imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        imageView.setImageResource(R.drawable.msg_limit_links);
+        imageView.setPadding(pm.M(9.0f), pm.M(9.0f), pm.M(9.0f), pm.M(9.0f));
+        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        int M = pm.M(36.0f);
+        int i = eve.xi;
+        ShapeDrawable I = eve.I(M, eve.v0(null, i, false));
+        bwe M2 = fwe.M(i);
+        imageView.setBackground(I);
+        fwe.j(imageView, I, M2, null, null);
+        imageView.setOnClickListener(new j1(this, (byte) 28));
+        addView(imageView, f2i.i(36.0f, 36.0f, 8388627, 14.0f, 0.0f, 14.0f, 0.0f));
+        nka nkaVar = new nka(context);
+        this.a = nkaVar;
+        nkaVar.setTextSize(15);
+        fwe.W(nkaVar, eve.A6, null);
+        nkaVar.setGravity(md6.a0 ? 5 : 3);
+        addView(nkaVar, f2i.i(-1.0f, 20.0f, 55, 64.0f, 10.0f, 14.0f, 0.0f));
+        nka nkaVar2 = new nka(context);
+        this.c = nkaVar2;
+        nkaVar2.setTextSize(14);
+        int i2 = eve.t6;
+        fwe.W(nkaVar2, i2, null);
+        nkaVar2.setGravity(md6.a0 ? 3 : 5);
+        addView(nkaVar2, f2i.i(-1.0f, 18.0f, 55, 64.0f, 10.66f, 14.0f, 0.0f));
+        coa coaVar = new coa(context);
+        this.b = coaVar;
+        coaVar.setTextSize(1, 13.0f);
+        coaVar.setMaxLines(1);
+        coaVar.setEllipsize(TextUtils.TruncateAt.END);
+        fwe.X(coaVar, i2, aveVar);
+        coaVar.setGravity(md6.a0 ? 5 : 3);
+        coaVar.r = false;
+        coaVar.setUseAlphaForEmoji(false);
+        jq7.i(coaVar);
+        addView(coaVar, f2i.i(-1.0f, 20.0f, 87, 64.0f, 0.0f, 14.0f, 6.0f));
     }
 
-    @Override // s12, tz
-    public final void d() {
-        int i;
-        int i2;
-        byte b = this.Q4;
-        Object obj = this.R4;
-        switch (b) {
-            case 0:
-                m51 m51Var = (m51) obj;
-                l51 l51Var = m51Var.P;
-                if (l51Var != null && l51Var.isShowing()) {
-                    Activity parentActivity = m51Var.getParentActivity();
-                    i = ((e) m51Var).classGuid;
-                    pm.a3(parentActivity, i);
-                }
-                super.d();
-                break;
-            case 1:
-                wu1 wu1Var = (wu1) obj;
-                l51 l51Var2 = wu1Var.c2;
-                if (l51Var2 != null && (l51Var2.isShowing() || this.G1)) {
-                    Activity parentActivity2 = wu1Var.getParentActivity();
-                    i2 = ((e) wu1Var).classGuid;
-                    pm.a3(parentActivity2, i2);
-                }
-                super.d();
-                wu1Var.ta(false, true);
-                st1 st1Var = wu1Var.q1;
-                if (st1Var != null) {
-                    WeakHashMap weakHashMap = fqf.a;
-                    vpf.c(st1Var);
-                    break;
-                }
-                break;
-            case 2:
-                super.d();
-                ro1 ro1Var = (ro1) obj;
-                if (ro1Var != null) {
-                    ro1Var.run();
-                    break;
-                }
-                break;
-            default:
-                super.d();
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.e) {
+            Paint V0 = eve.V0(this.d);
+            if (V0 == null) {
+                V0 = eve.h0;
+            }
+            canvas.drawRect(pm.M(md6.a0 ? 0.0f : 64.0f), getMeasuredHeight() - 1, getWidth() - pm.M(md6.a0 ? 64.0f : 0.0f), getMeasuredHeight(), V0);
         }
     }
 
-    @Override // tz
-    public final void p() {
-        int i;
-        int i2;
-        xr1 xr1Var;
-        byte b = this.Q4;
-        Object obj = this.R4;
-        switch (b) {
-            case 0:
-                m51 m51Var = (m51) obj;
-                l51 l51Var = m51Var.P;
-                if (l51Var != null) {
-                    l51Var.u(false, false);
-                }
-                l51 l51Var2 = m51Var.P;
-                if (l51Var2 != null && l51Var2.isShowing()) {
-                    Activity parentActivity = m51Var.getParentActivity();
-                    i = ((e) m51Var).classGuid;
-                    pm.a3(parentActivity, i);
-                    break;
-                }
-                break;
-            case 1:
-                wu1 wu1Var = (wu1) obj;
-                boolean z = this.G1;
-                boolean Y = this.K1.Y();
-                if (!Y) {
-                    wu1Var.W3 = false;
-                    xr1 xr1Var2 = wu1Var.e0;
-                    if (xr1Var2 != null) {
-                        if (!z) {
-                            xr1Var2.W();
-                        }
-                        if (wu1Var.e0.getEditField() != null) {
-                            wu1Var.e0.getEditField().clearFocus();
-                        }
-                    }
-                }
-                if (!z) {
-                    l51 l51Var3 = wu1Var.c2;
-                    if (l51Var3 != null) {
-                        l51Var3.u(false, false);
-                    }
-                    if (Y && (xr1Var = wu1Var.e0) != null && xr1Var.getEditField() != null) {
-                        wu1Var.e0.getEditField().requestFocus();
-                    }
-                    l51 l51Var4 = wu1Var.c2;
-                    if (l51Var4 != null && l51Var4.isShowing()) {
-                        Activity parentActivity2 = wu1Var.getParentActivity();
-                        i2 = ((e) wu1Var).classGuid;
-                        pm.a3(parentActivity2, i2);
-                    }
-                    wu1Var.ta(false, false);
-                    st1 st1Var = wu1Var.q1;
-                    if (st1Var != null) {
-                        WeakHashMap weakHashMap = fqf.a;
-                        vpf.c(st1Var);
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                xb8 xb8Var = (xb8) obj;
-                l51 l51Var5 = xb8Var.m2;
-                if (l51Var5 != null) {
-                    l51Var5.u(false, false);
-                }
-                wa8 wa8Var = xb8Var.F1;
-                if (wa8Var != null && wa8Var.getEditField() != null) {
-                    xb8Var.F1.getEditField().requestFocus();
-                    break;
-                }
-                break;
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        boolean z2 = md6.a0;
+        nka nkaVar = this.c;
+        nka nkaVar2 = this.a;
+        if (z2) {
+            nkaVar2.setPadding(nkaVar.getTextWidth(), 0, 0, 0);
+        } else {
+            nkaVar2.setPadding(0, 0, nkaVar.getTextWidth(), 0);
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ l51(e eVar, Activity activity, e eVar2, wue wueVar, byte b) {
-        super(activity, eVar2, false, false, true, wueVar);
-        this.Q4 = b;
-        this.R4 = eVar;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l51(xb8 xb8Var, Context context, j63 j63Var) {
-        super(context, null, false, false, true, j63Var);
-        this.Q4 = (byte) 3;
-        this.R4 = xb8Var;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(56.0f) + (this.e ? 1 : 0), TLObject.FLAG_30));
     }
 }

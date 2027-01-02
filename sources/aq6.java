@@ -1,90 +1,10 @@
 // default package
 
-import android.util.SparseArray;
-import java.util.Arrays;
-import java.util.List;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class aq6 implements a3a {
-    public final bi2 a;
-    public final SparseArray b;
-    public final long c;
-    public final int d;
-
-    public aq6(SparseArray sparseArray, long j, int i, long j2, long j3) {
-        bi2 bi2Var;
-        int i2;
-        this.b = sparseArray;
-        this.c = j;
-        this.d = i;
-        List list = (List) sparseArray.get(i);
-        if (list == null || list.isEmpty()) {
-            bi2Var = null;
-        } else {
-            int size = list.size();
-            int[] iArr = new int[size];
-            long[] jArr = new long[size];
-            long[] jArr2 = new long[size];
-            long[] jArr3 = new long[size];
-            int i3 = 0;
-            for (int i4 = 0; i4 < size; i4++) {
-                zp6 zp6Var = (zp6) list.get(i4);
-                jArr3[i4] = zp6Var.a;
-                jArr[i4] = zp6Var.b;
-            }
-            while (true) {
-                i2 = size - 1;
-                if (i3 >= i2) {
-                    break;
-                }
-                int i5 = i3 + 1;
-                iArr[i3] = (int) (jArr[i5] - jArr[i3]);
-                jArr2[i3] = jArr3[i5] - jArr3[i3];
-                i3 = i5;
-            }
-            int i6 = i2;
-            while (i6 > 0 && jArr3[i6] >= j) {
-                i6--;
-            }
-            iArr[i6] = (int) ((j2 + j3) - jArr[i6]);
-            jArr2[i6] = j - jArr3[i6];
-            if (i6 < i2) {
-                log.g("MatroskaExtractor", "Discarding trailing cue points with timestamps greater than total duration.");
-                int i7 = i6 + 1;
-                iArr = Arrays.copyOf(iArr, i7);
-                jArr = Arrays.copyOf(jArr, i7);
-                jArr2 = Arrays.copyOf(jArr2, i7);
-                jArr3 = Arrays.copyOf(jArr3, i7);
-            }
-            bi2Var = new bi2(iArr, jArr, jArr2, jArr3);
-        }
-        this.a = bi2Var;
-    }
-
-    @Override // a3a
-    public final boolean d() {
-        List list = (List) this.b.get(this.d);
-        return (list == null || list.isEmpty()) ? false : true;
-    }
-
-    @Override // a3a
-    public final boolean e() {
-        return false;
-    }
-
-    @Override // a3a
-    public final z2a f(long j) {
-        bi2 bi2Var = this.a;
-        if (bi2Var != null) {
-            return bi2Var.f(j);
-        }
-        c3a c3aVar = c3a.c;
-        return new z2a(c3aVar, c3aVar);
-    }
-
-    @Override // a3a
-    public final long h() {
-        return this.c;
-    }
+public final class aq6 {
+    public n57 a;
+    public bmf b;
+    public int c;
+    public boolean d;
 }

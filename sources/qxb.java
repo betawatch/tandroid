@@ -1,30 +1,30 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class qxb extends TLObject {
-    public String html;
-    public String link;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "exportedMessageLink";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.link = inputSerializedData.readString(z);
-        this.html = inputSerializedData.readString(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1571494644);
-        outputSerializedData.writeString(this.link);
-        outputSerializedData.writeString(this.html);
+public abstract class qxb extends TLObject {
+    public static qxb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject sxbVar;
+        switch (i) {
+            case 125026432:
+                sxbVar = new sxb();
+                break;
+            case 235681199:
+                sxbVar = new txb();
+                break;
+            case 530584407:
+                sxbVar = new uxb();
+                break;
+            case 535407039:
+                sxbVar = new rxb();
+                break;
+            default:
+                sxbVar = null;
+                break;
+        }
+        return (qxb) TLObject.TLdeserialize("InputAiComposeTone", sxbVar, inputSerializedData, i, z);
     }
 }

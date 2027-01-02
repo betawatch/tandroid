@@ -1,290 +1,204 @@
 // default package
 
-import android.text.Editable;
-import android.text.SpannableStringBuilder;
-import java.lang.reflect.Array;
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class ora extends SpannableStringBuilder {
-    public final Class a;
-    public final ArrayList b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class ora extends View {
+    public final TextPaint a;
+    public final n76 b;
+    public final Paint c;
+    public final Paint d;
+    public StaticLayout e;
+    public boolean f;
+    public int h;
+    public int n;
+    public BitmapShader r;
+    public Matrix s;
+    public Matrix w;
+    public CharSequence x;
 
-    public ora(Class cls, CharSequence charSequence) {
-        super(charSequence);
-        this.b = new ArrayList();
-        e7i.a(cls, "watcherClass cannot be null");
-        this.a = cls;
+    public ora(Context context) {
+        super(context);
+        this.h = pm.M(6.0f);
+        this.n = pm.M(2.0f);
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        textPaint.setColor(-1);
+        textPaint.setTextSize(pm.M(13.0f));
+        Paint paint = new Paint(1);
+        this.c = paint;
+        paint.setPathEffect(new CornerPathEffect(pm.M(9.66f)));
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        paint2.setPathEffect(new CornerPathEffect(pm.M(9.66f)));
+        this.b = new n76(true);
     }
 
-    public final void a() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                return;
-            }
-            ((nra) arrayList.get(i)).b.incrementAndGet();
-            i++;
+    public final void a(int i, btc btcVar) {
+        if (btcVar == null || btcVar.from_id == null || !(btcVar.gift instanceof kxc)) {
+            setVisibility(8);
+            return;
         }
-    }
-
-    @Override // android.text.SpannableStringBuilder, android.text.Editable, java.lang.Appendable
-    public final Editable append(CharSequence charSequence) {
-        super.append(charSequence);
-        return this;
-    }
-
-    public final void b() {
-        e();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                return;
-            }
-            ((nra) arrayList.get(i)).onTextChanged(this, 0, length(), length());
-            i++;
-        }
-    }
-
-    public final nra c(Object obj) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                return null;
-            }
-            nra nraVar = (nra) arrayList.get(i);
-            if (nraVar.a == obj) {
-                return nraVar;
-            }
-            i++;
-        }
-    }
-
-    public final boolean d(Object obj) {
-        if (obj != null) {
-            return this.a == obj.getClass();
-        }
-        return false;
-    }
-
-    @Override // android.text.SpannableStringBuilder, android.text.Editable
-    public final Editable delete(int i, int i2) {
-        super.delete(i, i2);
-        return this;
-    }
-
-    public final void e() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                return;
-            }
-            ((nra) arrayList.get(i)).b.decrementAndGet();
-            i++;
-        }
-    }
-
-    @Override // android.text.SpannableStringBuilder, android.text.Spanned
-    public final int getSpanEnd(Object obj) {
-        nra c;
-        if (d(obj) && (c = c(obj)) != null) {
-            obj = c;
-        }
-        return super.getSpanEnd(obj);
-    }
-
-    @Override // android.text.SpannableStringBuilder, android.text.Spanned
-    public final int getSpanFlags(Object obj) {
-        nra c;
-        if (d(obj) && (c = c(obj)) != null) {
-            obj = c;
-        }
-        return super.getSpanFlags(obj);
-    }
-
-    @Override // android.text.SpannableStringBuilder, android.text.Spanned
-    public final int getSpanStart(Object obj) {
-        nra c;
-        if (d(obj) && (c = c(obj)) != null) {
-            obj = c;
-        }
-        return super.getSpanStart(obj);
-    }
-
-    @Override // android.text.SpannableStringBuilder, android.text.Spanned
-    public final Object[] getSpans(int i, int i2, Class cls) {
-        if (this.a != cls) {
-            return super.getSpans(i, i2, cls);
-        }
-        nra[] nraVarArr = (nra[]) super.getSpans(i, i2, nra.class);
-        Object[] objArr = (Object[]) Array.newInstance((Class<?>) cls, nraVarArr.length);
-        for (int i3 = 0; i3 < nraVarArr.length; i3++) {
-            objArr[i3] = nraVarArr[i3].a;
-        }
-        return objArr;
-    }
-
-    @Override // android.text.SpannableStringBuilder, android.text.Editable
-    public final Editable insert(int i, CharSequence charSequence) {
-        super.insert(i, charSequence);
-        return this;
-    }
-
-    @Override // android.text.SpannableStringBuilder, android.text.Spanned
-    public final int nextSpanTransition(int i, int i2, Class cls) {
-        if (cls == null || this.a == cls) {
-            cls = nra.class;
-        }
-        return super.nextSpanTransition(i, i2, cls);
-    }
-
-    @Override // android.text.SpannableStringBuilder, android.text.Spannable
-    public final void removeSpan(Object obj) {
-        nra nraVar;
-        if (d(obj)) {
-            nraVar = c(obj);
-            if (nraVar != null) {
-                obj = nraVar;
-            }
+        setVisibility(0);
+        long e = yhf.h(i).e();
+        long n = pth.n(btcVar.from_id);
+        long n2 = pth.n(btcVar.gift.owner_id);
+        if (e == n) {
+            set(pm.X2(md6.a0(null, null, btcVar.gift.crafted ? 2131749297 : 2131749298, md6.r(btcVar.date, false))));
+        } else if (e == n2) {
+            set(pm.X2(md6.a0(null, null, 2131749264, pth.r(i, n), md6.r(btcVar.date, false))));
         } else {
-            nraVar = null;
-        }
-        super.removeSpan(obj);
-        if (nraVar != null) {
-            this.b.remove(nraVar);
+            set(pm.X2(md6.a0(null, null, 2131749263, pth.r(i, n), pth.r(i, n2), md6.r(btcVar.date, false))));
         }
     }
 
-    @Override // android.text.SpannableStringBuilder, android.text.Editable
-    public final SpannableStringBuilder replace(int i, int i2, CharSequence charSequence) {
-        a();
-        super.replace(i, i2, charSequence);
-        e();
-        return this;
-    }
-
-    @Override // android.text.SpannableStringBuilder, android.text.Spannable
-    public final void setSpan(Object obj, int i, int i2, int i3) {
-        if (d(obj)) {
-            nra nraVar = new nra(obj);
-            this.b.add(nraVar);
-            obj = nraVar;
+    public final void b(int i, CharSequence charSequence) {
+        if (i <= 0) {
+            this.x = charSequence;
+            return;
         }
-        super.setSpan(obj, i, i2, i3);
+        this.e = new StaticLayout(charSequence, this.a, i - pm.M(18.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+        n76 n76Var = this.b;
+        n76Var.rewind();
+        int i2 = this.h;
+        int i3 = this.n;
+        n76Var.e = i2;
+        n76Var.f = i3;
+        if (this.f) {
+            n76Var.e(null, 0, 0.0f, 0.0f);
+            float width = this.e.getWidth();
+            float f = Float.MIN_VALUE;
+            float f2 = 0.0f;
+            for (int i4 = 0; i4 < this.e.getLineCount(); i4++) {
+                width = Math.min(width, this.e.getLineLeft(i4));
+                f = Math.min(f, this.e.getLineTop(i4));
+                f2 = Math.max(f2, this.e.getLineRight(i4));
+                this.e.getLineBottom(i4);
+            }
+            this.b.addRect(width, f, f2, this.e.getHeight(), Path.Direction.CW);
+        } else {
+            n76Var.e(this.e, 0, 0.0f, 0.0f);
+            StaticLayout staticLayout = this.e;
+            staticLayout.getSelectionPath(0, staticLayout.getText().length(), n76Var);
+            n76Var.a();
+        }
+        invalidate();
     }
 
-    @Override // android.text.SpannableStringBuilder, java.lang.CharSequence
-    public final CharSequence subSequence(int i, int i2) {
-        return new ora(this.a, this, i, i2);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Matrix matrix;
+        super.onDraw(canvas);
+        if (this.e != null) {
+            canvas.save();
+            canvas.translate((getWidth() - this.e.getWidth()) / 2.0f, pm.M(16.0f));
+            Matrix matrix2 = this.s;
+            if (matrix2 != null) {
+                matrix2.reset();
+                this.w.reset();
+                View view = this;
+                while (true) {
+                    matrix = this.w;
+                    if (view == null) {
+                        break;
+                    }
+                    matrix.postConcat(view.getMatrix());
+                    view = view.getParent() instanceof View ? (View) view.getParent() : null;
+                }
+                matrix.invert(this.s);
+                this.s.preTranslate((-this.h) / 2, -pm.M(16.0f));
+                this.s.preScale(12.0f, 12.0f);
+                this.r.setLocalMatrix(this.s);
+            }
+            Paint paint = this.c;
+            n76 n76Var = this.b;
+            canvas.drawPath(n76Var, paint);
+            int q1 = eve.q1(0.35f, -16777216);
+            Paint paint2 = this.d;
+            paint2.setColor(q1);
+            canvas.drawPath(n76Var, paint2);
+            this.e.draw(canvas);
+            canvas.restore();
+        }
     }
 
-    @Override // android.text.SpannableStringBuilder, android.text.Editable, java.lang.Appendable
-    public final SpannableStringBuilder append(CharSequence charSequence) {
-        super.append(charSequence);
-        return this;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        CharSequence charSequence = this.x;
+        if (charSequence != null) {
+            b(size, charSequence);
+        }
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
+        StaticLayout staticLayout = this.e;
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(staticLayout == null ? 0 : staticLayout.getHeight() + pm.M(32.0f), TLObject.FLAG_30));
+        setPivotX(getMeasuredWidth() / 2.0f);
+        setPivotY(getMeasuredHeight());
     }
 
-    @Override // android.text.SpannableStringBuilder, android.text.Editable
-    public final SpannableStringBuilder delete(int i, int i2) {
-        super.delete(i, i2);
-        return this;
+    public void set(n57 n57Var) {
+        a9c a9cVar;
+        if (n57Var == null || (a9cVar = n57Var.k) == null || a9cVar.action == null) {
+            setVisibility(8);
+            return;
+        }
+        int i = n57Var.K1;
+        long e = yhf.h(i).e();
+        b9c b9cVar = n57Var.k.action;
+        if (b9cVar instanceof ccc) {
+            setVisibility(8);
+            return;
+        }
+        if (!(b9cVar instanceof gcc)) {
+            setVisibility(8);
+            return;
+        }
+        gcc gccVar = (gcc) b9cVar;
+        ylc ylcVar = gccVar.from_id;
+        if (ylcVar == null) {
+            setVisibility(8);
+            return;
+        }
+        long n = pth.n(ylcVar);
+        long n2 = pth.n(gccVar.peer);
+        if (e == n) {
+            set(pm.X2(md6.a0(null, null, (gccVar.craft || gccVar.gift.crafted) ? 2131749297 : 2131749298, md6.r(n57Var.k.date, false))));
+        } else if (e == n2) {
+            set(pm.X2(md6.a0(null, null, 2131749264, pth.r(i, n), md6.r(n57Var.k.date, false))));
+        } else {
+            set(pm.X2(md6.a0(null, null, 2131749263, pth.r(i, n), pth.r(i, n2), md6.r(n57Var.k.date, false))));
+        }
+        setVisibility(0);
     }
 
-    @Override // android.text.SpannableStringBuilder, android.text.Editable
-    public final SpannableStringBuilder insert(int i, CharSequence charSequence) {
-        super.insert(i, charSequence);
-        return this;
+    public void setFullRect(boolean z) {
+        this.f = z;
     }
 
-    @Override // android.text.SpannableStringBuilder, android.text.Editable, java.lang.Appendable
-    public final Appendable append(CharSequence charSequence) {
-        super.append(charSequence);
-        return this;
+    public void setRoundRadius(float f) {
+        this.c.setPathEffect(new CornerPathEffect(f));
+        this.d.setPathEffect(new CornerPathEffect(f));
     }
 
-    @Override // android.text.SpannableStringBuilder, android.text.Editable
-    public final Editable insert(int i, CharSequence charSequence, int i2, int i3) {
-        super.insert(i, charSequence, i2, i3);
-        return this;
+    @Override // android.view.View
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+        invalidate();
     }
 
-    @Override // android.text.SpannableStringBuilder, android.text.Editable, java.lang.Appendable
-    public final Editable append(char c) {
-        super.append(c);
-        return this;
-    }
-
-    @Override // android.text.SpannableStringBuilder, android.text.Editable
-    public final SpannableStringBuilder insert(int i, CharSequence charSequence, int i2, int i3) {
-        super.insert(i, charSequence, i2, i3);
-        return this;
-    }
-
-    @Override // android.text.SpannableStringBuilder, android.text.Editable, java.lang.Appendable
-    public final SpannableStringBuilder append(char c) {
-        super.append(c);
-        return this;
-    }
-
-    @Override // android.text.SpannableStringBuilder, android.text.Editable, java.lang.Appendable
-    public final Appendable append(char c) {
-        super.append(c);
-        return this;
-    }
-
-    @Override // android.text.SpannableStringBuilder, android.text.Editable, java.lang.Appendable
-    public final Editable append(CharSequence charSequence, int i, int i2) {
-        super.append(charSequence, i, i2);
-        return this;
-    }
-
-    @Override // android.text.SpannableStringBuilder, android.text.Editable, java.lang.Appendable
-    public final SpannableStringBuilder append(CharSequence charSequence, int i, int i2) {
-        super.append(charSequence, i, i2);
-        return this;
-    }
-
-    @Override // android.text.SpannableStringBuilder, android.text.Editable
-    public final /* bridge */ /* synthetic */ Editable replace(int i, int i2, CharSequence charSequence, int i3, int i4) {
-        replace(i, i2, charSequence, i3, i4);
-        return this;
-    }
-
-    @Override // android.text.SpannableStringBuilder, android.text.Editable, java.lang.Appendable
-    public final Appendable append(CharSequence charSequence, int i, int i2) {
-        super.append(charSequence, i, i2);
-        return this;
-    }
-
-    @Override // android.text.SpannableStringBuilder, android.text.Editable
-    public final /* bridge */ /* synthetic */ Editable replace(int i, int i2, CharSequence charSequence) {
-        replace(i, i2, charSequence);
-        return this;
-    }
-
-    @Override // android.text.SpannableStringBuilder
-    public final SpannableStringBuilder append(CharSequence charSequence, Object obj, int i) {
-        super.append(charSequence, obj, i);
-        return this;
-    }
-
-    @Override // android.text.SpannableStringBuilder, android.text.Editable
-    public final SpannableStringBuilder replace(int i, int i2, CharSequence charSequence, int i3, int i4) {
-        a();
-        super.replace(i, i2, charSequence, i3, i4);
-        e();
-        return this;
-    }
-
-    public ora(Class cls, ora oraVar, int i, int i2) {
-        super(oraVar, i, i2);
-        this.b = new ArrayList();
-        e7i.a(cls, "watcherClass cannot be null");
-        this.a = cls;
+    public void set(CharSequence charSequence) {
+        b(getMeasuredWidth(), charSequence);
     }
 }

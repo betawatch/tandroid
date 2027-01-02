@@ -4,58 +4,48 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final class wad extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public xad data;
+    public boolean active;
+    public boolean deletable;
+    public boolean editable;
+    public boolean expired;
     private int flags;
-    public boolean instant;
-    public long pts;
+    public String username;
+
+    public static wad a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (wad) TLObject.TLdeserialize("username", -1274595769 != i ? null : new wad(), inputSerializedData, i, z);
+    }
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "videoMessageTrackEvent";
+        return "username";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        TLObject abdVar;
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.instant = TLObject.hasFlag(readInt32, 1);
-        this.pts = inputSerializedData.readInt64(z);
-        int readInt322 = inputSerializedData.readInt32(z);
-        switch (readInt322) {
-            case -789430660:
-                abdVar = new abd();
-                break;
-            case -324598041:
-                abdVar = new cbd();
-                break;
-            case 395493234:
-                abdVar = new bbd();
-                break;
-            case 606318265:
-                abdVar = new zad();
-                break;
-            case 1444392330:
-                abdVar = new yad();
-                break;
-            default:
-                abdVar = null;
-                break;
-        }
-        this.data = (xad) TLObject.TLdeserialize("VideoMessageTrackEventData", abdVar, inputSerializedData, readInt322, z);
+        this.editable = TLObject.hasFlag(readInt32, 1);
+        this.active = TLObject.hasFlag(this.flags, 2);
+        this.deletable = TLObject.hasFlag(this.flags, 4);
+        this.expired = TLObject.hasFlag(this.flags, 8);
+        this.username = inputSerializedData.readString(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1083010565);
-        int flag = TLObject.setFlag(this.flags, 1, this.instant);
+        outputSerializedData.writeInt32(-1274595769);
+        int flag = TLObject.setFlag(this.flags, 1, this.editable);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.pts);
-        this.data.serializeToStream(outputSerializedData);
+        int flag2 = TLObject.setFlag(flag, 2, this.active);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.deletable);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 8, this.expired);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
+        outputSerializedData.writeString(this.username);
     }
 }

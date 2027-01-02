@@ -15,9 +15,9 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.k;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class jx extends ei8 {
+public final class jx extends kf8 {
     public final int[] a = new int[2];
     public final List b;
     public final /* synthetic */ l c;
@@ -27,13 +27,13 @@ public final class jx extends ei8 {
         this.b = list;
     }
 
-    @Override // ei8, ki8
+    @Override // kf8, qf8
     public final void C() {
         this.c.k();
     }
 
-    @Override // ei8, ki8
-    public final li8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+    @Override // kf8, qf8
+    public final rf8 M(n57 n57Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
         if (i < 0) {
             return null;
         }
@@ -43,36 +43,36 @@ public final class jx extends ei8 {
         }
         l lVar = this.c;
         mx mxVar = lVar.y0[0].b;
-        wjc wjcVar = (wjc) list.get(i);
+        oic oicVar = (oic) list.get(i);
         int[] iArr = this.a;
-        ImageReceiver e0 = e0(mxVar, wjcVar, iArr);
+        ImageReceiver e0 = e0(mxVar, oicVar, iArr);
         if (e0 == null) {
             return null;
         }
-        li8 li8Var = new li8();
-        li8Var.b = iArr[0];
-        li8Var.c = iArr[1];
-        li8Var.d = lVar.y0[0].b;
-        li8Var.a = e0;
-        li8Var.e = e0.o();
-        li8Var.h = e0.y();
-        li8Var.j = lVar.N0;
-        return li8Var;
+        rf8 rf8Var = new rf8();
+        rf8Var.b = iArr[0];
+        rf8Var.c = iArr[1];
+        rf8Var.d = lVar.y0[0].b;
+        rf8Var.a = e0;
+        rf8Var.e = e0.o();
+        rf8Var.h = e0.y();
+        rf8Var.j = lVar.N0;
+        return rf8Var;
     }
 
     /* JADX WARN: Removed duplicated region for block: B:20:0x0067  */
     /* JADX WARN: Removed duplicated region for block: B:34:0x00c2  */
     /* JADX WARN: Removed duplicated region for block: B:46:0x0049 A[EDGE_INSN: B:46:0x0049->B:14:0x0049 BREAK  A[LOOP:0: B:7:0x0034->B:44:0x0046], SYNTHETIC] */
     /* JADX WARN: Removed duplicated region for block: B:8:0x0036  */
-    @Override // ei8, ki8
+    @Override // kf8, qf8
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void Z(int i) {
-        wjc wjcVar;
-        bof bofVar;
+        oic oicVar;
+        aof aofVar;
         TextureView textureView;
-        bm6 bm6Var;
+        xj6 xj6Var;
         int i2;
         int childCount;
         dx dxVar;
@@ -83,13 +83,13 @@ public final class jx extends ei8 {
         if (i >= 0) {
             List list = this.b;
             if (i < list.size()) {
-                wjcVar = (wjc) list.get(i);
-                bofVar = PhotoViewer.q0().J2;
-                textureView = PhotoViewer.q0().F2;
-                SurfaceView surfaceView = PhotoViewer.q0().G2;
+                oicVar = (oic) list.get(i);
+                aofVar = PhotoViewer.s0().J2;
+                textureView = PhotoViewer.s0().F2;
+                SurfaceView surfaceView = PhotoViewer.s0().G2;
                 l lVar = this.c;
                 k[] kVarArr = lVar.y0;
-                bm6Var = lVar.H;
+                xj6Var = lVar.H;
                 i2 = 0;
                 mx mxVar = kVarArr[0].b;
                 childCount = mxVar.getChildCount();
@@ -100,17 +100,17 @@ public final class jx extends ei8 {
                     View childAt = mxVar.getChildAt(i2);
                     if (childAt instanceof cx) {
                         cx cxVar2 = (cx) childAt;
-                        if (cxVar2.P == wjcVar) {
+                        if (cxVar2.P == oicVar) {
                             cxVar = cxVar2;
                             break;
                         }
                     }
                     i2++;
                 }
-                if (cxVar != null && bofVar != null && textureView != null) {
+                if (cxVar != null && aofVar != null && textureView != null) {
                     long j = cxVar.P.video_id;
                     dx dxVar3 = new dx();
-                    dxVar3.a = bofVar.S();
+                    dxVar3.a = aofVar.S();
                     if (textureView.getSurfaceTexture() != null) {
                         if (Build.VERSION.SDK_INT >= 24) {
                             Surface surface = new Surface(textureView.getSurfaceTexture());
@@ -123,24 +123,24 @@ public final class jx extends ei8 {
                         }
                     }
                     cxVar.c(dxVar3);
-                    bm6Var.k(j, dxVar3);
+                    xj6Var.k(j, dxVar3);
                     cxVar.n.setAlpha(0.0f);
                     dxVar2 = cxVar.Q;
                     if (dxVar2 != null && (bitmap2 = dxVar2.b) != null) {
                         cxVar.e.d0(bitmap2);
                     }
                 }
-                if (cxVar != null && bofVar != null && surfaceView != null) {
+                if (cxVar != null && aofVar != null && surfaceView != null) {
                     long j2 = cxVar.P.video_id;
                     dx dxVar4 = new dx();
-                    dxVar4.a = bofVar.S();
+                    dxVar4.a = aofVar.S();
                     if (Build.VERSION.SDK_INT >= 24) {
                         Bitmap createBitmap2 = Bitmap.createBitmap(surfaceView.getMeasuredWidth(), surfaceView.getMeasuredHeight(), Bitmap.Config.ARGB_8888);
                         pm.A0(surfaceView, createBitmap2);
                         dxVar4.b = createBitmap2;
                     }
                     cxVar.c(dxVar4);
-                    bm6Var.k(j2, dxVar4);
+                    xj6Var.k(j2, dxVar4);
                     cxVar.n.setAlpha(0.0f);
                     dxVar = cxVar.Q;
                     if (dxVar != null && (bitmap = dxVar.b) != null) {
@@ -150,13 +150,13 @@ public final class jx extends ei8 {
                 lVar.k();
             }
         }
-        wjcVar = null;
-        bofVar = PhotoViewer.q0().J2;
-        textureView = PhotoViewer.q0().F2;
-        SurfaceView surfaceView2 = PhotoViewer.q0().G2;
+        oicVar = null;
+        aofVar = PhotoViewer.s0().J2;
+        textureView = PhotoViewer.s0().F2;
+        SurfaceView surfaceView2 = PhotoViewer.s0().G2;
         l lVar2 = this.c;
         k[] kVarArr2 = lVar2.y0;
-        bm6Var = lVar2.H;
+        xj6Var = lVar2.H;
         i2 = 0;
         mx mxVar2 = kVarArr2[0].b;
         childCount = mxVar2.getChildCount();
@@ -168,11 +168,11 @@ public final class jx extends ei8 {
         if (cxVar != null) {
             long j3 = cxVar.P.video_id;
             dx dxVar32 = new dx();
-            dxVar32.a = bofVar.S();
+            dxVar32.a = aofVar.S();
             if (textureView.getSurfaceTexture() != null) {
             }
             cxVar.c(dxVar32);
-            bm6Var.k(j3, dxVar32);
+            xj6Var.k(j3, dxVar32);
             cxVar.n.setAlpha(0.0f);
             dxVar2 = cxVar.Q;
             if (dxVar2 != null) {
@@ -182,11 +182,11 @@ public final class jx extends ei8 {
         if (cxVar != null) {
             long j22 = cxVar.P.video_id;
             dx dxVar42 = new dx();
-            dxVar42.a = bofVar.S();
+            dxVar42.a = aofVar.S();
             if (Build.VERSION.SDK_INT >= 24) {
             }
             cxVar.c(dxVar42);
-            bm6Var.k(j22, dxVar42);
+            xj6Var.k(j22, dxVar42);
             cxVar.n.setAlpha(0.0f);
             dxVar = cxVar.Q;
             if (dxVar != null) {
@@ -196,10 +196,10 @@ public final class jx extends ei8 {
         lVar2.k();
     }
 
-    public final ImageReceiver e0(ViewGroup viewGroup, wjc wjcVar, int[] iArr) {
+    public final ImageReceiver e0(ViewGroup viewGroup, oic oicVar, int[] iArr) {
         int childCount = viewGroup.getChildCount();
         for (int i = 0; i < childCount; i++) {
-            ImageReceiver f0 = f0(viewGroup.getChildAt(i), wjcVar, iArr);
+            ImageReceiver f0 = f0(viewGroup.getChildAt(i), oicVar, iArr);
             if (f0 != null) {
                 return f0;
             }
@@ -207,14 +207,14 @@ public final class jx extends ei8 {
         return null;
     }
 
-    public final ImageReceiver f0(View view, wjc wjcVar, int[] iArr) {
-        bb9 bb9Var;
+    public final ImageReceiver f0(View view, oic oicVar, int[] iArr) {
+        k79 k79Var;
         ImageReceiver f0;
         ImageReceiver f02;
         VideoPlayerHolderBase videoPlayerHolderBase;
         if (view instanceof kw) {
             kw kwVar = (kw) view;
-            if (kwVar.R != wjcVar) {
+            if (kwVar.R != oicVar) {
                 return null;
             }
             view.getLocationInWindow(iArr);
@@ -224,7 +224,7 @@ public final class jx extends ei8 {
             cx cxVar = (cx) view;
             ImageReceiver imageReceiver = cxVar.e;
             TextureView textureView = cxVar.n;
-            if (cxVar.P != wjcVar) {
+            if (cxVar.P != oicVar) {
                 return null;
             }
             view.getLocationInWindow(iArr);
@@ -244,27 +244,27 @@ public final class jx extends ei8 {
             return imageReceiver;
         }
         if (view instanceof uv) {
-            ImageReceiver e0 = e0(((uv) view).a, wjcVar, iArr);
+            ImageReceiver e0 = e0(((uv) view).a, oicVar, iArr);
             if (e0 != null) {
                 return e0;
             }
             return null;
         }
         if (view instanceof vw) {
-            ImageReceiver e02 = e0(((vw) view).b, wjcVar, iArr);
+            ImageReceiver e02 = e0(((vw) view).b, oicVar, iArr);
             if (e02 != null) {
                 return e02;
             }
             return null;
         }
         if (view instanceof fw) {
-            bb9 bb9Var2 = ((fw) view).d;
-            if (bb9Var2 == null || (f02 = f0(bb9Var2.a, wjcVar, iArr)) == null) {
+            k79 k79Var2 = ((fw) view).d;
+            if (k79Var2 == null || (f02 = f0(k79Var2.a, oicVar, iArr)) == null) {
                 return null;
             }
             return f02;
         }
-        if (!(view instanceof iw) || (bb9Var = ((iw) view).d) == null || (f0 = f0(bb9Var.a, wjcVar, iArr)) == null) {
+        if (!(view instanceof iw) || (k79Var = ((iw) view).d) == null || (f0 = f0(k79Var.a, oicVar, iArr)) == null) {
             return null;
         }
         return f0;

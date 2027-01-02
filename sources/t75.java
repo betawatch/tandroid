@@ -1,168 +1,85 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.io.ByteArrayOutputStream;
 import java.util.ArrayList;
-import java.util.List;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final class t75 {
-    public final String a;
-    public final long b;
-    public final byte[] c;
-    public final byte[] d;
-    public final int e;
-    public t75 f;
-    public List g;
-    public pbd h;
-    public fwc i;
-    public boolean j;
-    public zbd k;
-    public long l;
-    public volatile boolean m;
+public final /* synthetic */ class t75 implements qjf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e85 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Object e;
 
-    public t75(String str, long j, byte[] bArr, byte[] bArr2, int i) {
-        this.a = str;
-        this.b = j;
-        this.c = bArr;
-        this.d = bArr2;
-        this.e = i;
+    public /* synthetic */ t75(e85 e85Var, Object obj, long j, int i, byte b) {
+        this.a = b;
+        this.b = e85Var;
+        this.e = obj;
+        this.c = j;
+        this.d = i;
     }
 
-    public static t75 a(grd grdVar) {
-        byte[] bArr;
-        int[] iArr;
-        frd frdVar = grdVar.init_state;
-        so6 so6Var = null;
-        if (frdVar != null) {
-            byte[] bArr2 = frdVar.code;
-            byte[] bArr3 = frdVar.data;
-            so6 b = (bArr2 == null || bArr2.length <= 0) ? null : adi.b(bArr2);
-            if (bArr3 != null && bArr3.length > 0) {
-                so6Var = adi.b(bArr3);
-            }
-            ArrayList arrayList = new ArrayList();
-            u3f u3fVar = new u3f();
-            arrayList.add(u3fVar);
-            ArrayList arrayList2 = new ArrayList();
-            if (b != null) {
-                arrayList2.add(Integer.valueOf(adi.a(arrayList, b)));
-            }
-            if (so6Var != null) {
-                arrayList2.add(Integer.valueOf(adi.a(arrayList, so6Var)));
-            }
-            u3fVar.c = new byte[]{(byte) ((((b != null ? 4 : 0) | (so6Var != null ? 2 : 0)) << 3) | 4)};
-            u3fVar.d = new int[arrayList2.size()];
-            int i = 0;
-            while (true) {
-                iArr = u3fVar.d;
-                if (i >= iArr.length) {
-                    break;
-                }
-                iArr[i] = ((Integer) arrayList2.get(i)).intValue();
-                i++;
-            }
-            u3fVar.a = iArr.length;
-            u3fVar.b = 1;
-            int size = arrayList.size();
-            int i2 = 1;
-            while (i2 < 4 && (size >>> (i2 << 3)) != 0) {
-                i2++;
-            }
-            int size2 = arrayList.size();
-            int i3 = 0;
-            int i4 = 0;
-            while (i4 < size2) {
-                Object obj = arrayList.get(i4);
-                i4++;
-                u3f u3fVar2 = (u3f) obj;
-                i3 += (u3fVar2.d.length * i2) + u3fVar2.c.length + 2;
-            }
-            int i5 = 1;
-            while (i5 < 4 && (i3 >>> (i5 << 3)) != 0) {
-                i5++;
-            }
-            int max = Math.max(1, i5);
-            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-            adi.d(byteArrayOutputStream, -1242653582, 4);
-            byteArrayOutputStream.write(i2 | 64);
-            byteArrayOutputStream.write(max);
-            adi.d(byteArrayOutputStream, arrayList.size(), i2);
-            adi.d(byteArrayOutputStream, 1, i2);
-            adi.d(byteArrayOutputStream, 0, i2);
-            adi.d(byteArrayOutputStream, i3, max);
-            adi.d(byteArrayOutputStream, 0, i2);
-            int size3 = arrayList.size();
-            int i6 = 0;
-            while (i6 < size3) {
-                Object obj2 = arrayList.get(i6);
-                i6++;
-                u3f u3fVar3 = (u3f) obj2;
-                byteArrayOutputStream.write(u3fVar3.a);
-                byteArrayOutputStream.write(u3fVar3.b);
-                byte[] bArr4 = u3fVar3.c;
-                byteArrayOutputStream.write(bArr4, 0, bArr4.length);
-                for (int i7 : u3fVar3.d) {
-                    adi.d(byteArrayOutputStream, i7, i2);
-                }
-            }
-            byte[] byteArray = byteArrayOutputStream.toByteArray();
-            if (adi.a == null) {
-                int[] iArr2 = new int[256];
-                for (int i8 = 0; i8 < 256; i8++) {
-                    int i9 = i8;
-                    for (int i10 = 0; i10 < 8; i10++) {
-                        int i11 = i9 & 1;
-                        i9 >>>= 1;
-                        if (i11 != 0) {
-                            i9 ^= -2097792136;
+    @Override // qjf
+    public final void a(Object obj, Object obj2) {
+        long j;
+        int i;
+        x1d x1dVar;
+        y1d y1dVar;
+        byte b = this.a;
+        Object obj3 = this.e;
+        switch (b) {
+            case 0:
+                k75 k75Var = (k75) obj3;
+                kvd kvdVar = (kvd) obj;
+                bvb bvbVar = (bvb) obj2;
+                e85 e85Var = this.b;
+                c cVar = e85Var.b;
+                if (bvbVar == null && kvdVar != null) {
+                    ArrayList<x1d> arrayList = kvdVar.requests;
+                    int size = arrayList.size();
+                    int i2 = 0;
+                    while (true) {
+                        j = this.c;
+                        i = this.d;
+                        if (i2 < size) {
+                            x1d x1dVar2 = arrayList.get(i2);
+                            i2++;
+                            x1d x1dVar3 = x1dVar2;
+                            if (x1dVar3.session_id == j && x1dVar3.msg_id == i) {
+                                x1dVar = x1dVar3;
+                            }
+                        } else {
+                            x1dVar = null;
                         }
                     }
-                    iArr2[i8] = i9;
+                    if (x1dVar != null && (y1dVar = kvdVar.session) != null && y1dVar.id == j && x1dVar.expires > e85Var.f.getCurrentTime()) {
+                        cVar.H(true, false, false, new u75(e85Var, k75Var, kvdVar, x1dVar, cVar.A(), cVar.G() != null ? (byte[]) cVar.G().clone() : null, j, i));
+                        break;
+                    } else {
+                        e85Var.h = false;
+                        k75Var.a(null, "This request has expired or has already been answered");
+                        break;
+                    }
+                } else {
+                    e85Var.h = false;
+                    k75Var.a(null, e85.z(bvbVar, "getPending"));
+                    break;
                 }
-                adi.a = iArr2;
-            }
-            int i12 = -1;
-            for (byte b2 : byteArray) {
-                i12 = (i12 >>> 8) ^ adi.a[(b2 ^ i12) & ws7.d4];
-            }
-            int i13 = ~i12;
-            byte[] bArr5 = new byte[byteArray.length + 4];
-            System.arraycopy(byteArray, 0, bArr5, 0, byteArray.length);
-            bArr5[byteArray.length] = (byte) i13;
-            bArr5[byteArray.length + 1] = (byte) (i13 >>> 8);
-            bArr5[byteArray.length + 2] = (byte) (i13 >>> 16);
-            bArr5[byteArray.length + 3] = (byte) (i13 >>> 24);
-            bArr = bArr5;
-        } else {
-            bArr = null;
+                break;
+            default:
+                xjf xjfVar = (xjf) obj3;
+                TLEnumObject tLEnumObject = (TLEnumObject) obj;
+                bvb bvbVar2 = (bvb) obj2;
+                if (bvbVar2 != null || !dja.b(xfb.b, tLEnumObject)) {
+                    xjfVar.a(e85.z(bvbVar2, "closeSession"));
+                    break;
+                } else {
+                    this.b.d(this.d, this.c, xjfVar);
+                    break;
+                }
+                break;
         }
-        return new t75(grdVar.destination, grdVar.value, grdVar.body, bArr, grdVar.mode);
-    }
-
-    public static t75 b(ArrayList arrayList) {
-        if (arrayList == null || arrayList.isEmpty() || arrayList.size() > 255) {
-            qf6.j("Invalid prepared message count");
-            return null;
-        }
-        if (arrayList.size() == 1) {
-            return a((grd) arrayList.get(0));
-        }
-        ArrayList arrayList2 = new ArrayList(arrayList.size());
-        int size = arrayList.size();
-        long j = 0;
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            t75 a = a((grd) obj);
-            arrayList2.add(a);
-            j += a.b;
-        }
-        t75 t75Var = (t75) arrayList2.get(0);
-        t75 t75Var2 = new t75(t75Var.a, j, t75Var.c, t75Var.d, t75Var.e);
-        t75Var2.g = DesugarCollections.unmodifiableList(arrayList2);
-        return t75Var2;
     }
 }

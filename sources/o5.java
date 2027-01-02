@@ -3,40 +3,40 @@
 import android.text.SpannableStringBuilder;
 import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class o5 extends zef {
+public final class o5 extends yef {
     public static final /* synthetic */ int b = 0;
 
     static {
-        zef.h(new o5());
+        yef.h(new o5());
     }
 
-    @Override // zef
-    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+    @Override // yef
+    public final void b(View view, zef zefVar, boolean z, jgf jgfVar, ogf ogfVar) {
         p5 p5Var = (p5) view;
-        ny4 ny4Var = (ny4) affVar.I;
-        bxc bxcVar = (bxc) affVar.H;
-        View.OnClickListener onClickListener = affVar.E;
+        tw4 tw4Var = (tw4) zefVar.I;
+        ywc ywcVar = (ywc) zefVar.H;
+        View.OnClickListener onClickListener = zefVar.E;
         int i = p5.c;
         p5Var.removeAllViews();
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("*");
-        spannableStringBuilder.setSpan(new pn(ny4Var.c, ave.m2.getFontMetricsInt()), 0, spannableStringBuilder.length(), 33);
+        spannableStringBuilder.setSpan(new pn(tw4Var.c, eve.m2.getFontMetricsInt()), 0, spannableStringBuilder.length(), 33);
         spannableStringBuilder.append(' ');
-        spannableStringBuilder.append((CharSequence) rf6.a0(null, null, 2131750189, ny4Var.d.title, Integer.valueOf(bxcVar.gift_num), Integer.valueOf(bxcVar.round)));
-        spannableStringBuilder.setSpan(new xef(pm.o()), 0, spannableStringBuilder.length(), 33);
+        spannableStringBuilder.append((CharSequence) md6.a0(null, null, 2131750189, tw4Var.d.title, Integer.valueOf(ywcVar.gift_num), Integer.valueOf(ywcVar.round)));
+        spannableStringBuilder.setSpan(new wef(pm.o()), 0, spannableStringBuilder.length(), 33);
         SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
-        spannableStringBuilder2.append((CharSequence) n2b.j1(false, "⭐️".concat(rf6.E(bxcVar.bid_amount, ',')), 0.75f, null));
-        String a0 = rf6.a0(null, null, 2131750188, Integer.valueOf(bxcVar.pos));
-        mqe mqeVar = new mqe(p5Var.getContext(), p5Var.a);
-        mqeVar.b(spannableStringBuilder).setFilled(true);
-        mqeVar.o(rf6.M0(2131750191, null), p5Var.b, nth.n(bxcVar.peer), new cf2(p5Var, onClickListener, (byte) 17));
-        mqeVar.h(bxcVar.date, rf6.M0(2131750195, null));
-        mqeVar.f(rf6.M0(2131750196, null), spannableStringBuilder2, a0, null, null);
-        p5Var.addView(mqeVar, g2i.c(-2.0f, -1));
+        spannableStringBuilder2.append((CharSequence) oxa.j1(false, "⭐️".concat(md6.E(ywcVar.bid_amount, ',')), 0.75f, null));
+        String a0 = md6.a0(null, null, 2131750188, Integer.valueOf(ywcVar.pos));
+        rqe rqeVar = new rqe(p5Var.getContext(), p5Var.a);
+        rqeVar.b(spannableStringBuilder).setFilled(true);
+        rqeVar.o(md6.M0(2131750191, null), p5Var.b, pth.n(ywcVar.peer), new he2(p5Var, onClickListener, (byte) 17));
+        rqeVar.h(ywcVar.date, md6.M0(2131750195, null));
+        rqeVar.f(md6.M0(2131750196, null), spannableStringBuilder2, a0, null, null);
+        p5Var.addView(rqeVar, f2i.c(-2.0f, -1));
     }
 
-    @Override // zef
+    @Override // yef
     public final boolean f() {
         return false;
     }

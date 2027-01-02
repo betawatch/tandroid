@@ -1,78 +1,131 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.animation.LinearInterpolator;
-import android.widget.LinearLayout;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.os.SystemClock;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+import org.webrtc.JniCommon;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class uc6 extends LinearLayout {
-    public y2b a;
-    final Path b;
-    public final Paint c;
-    public long d;
-    public final un e;
-    public final /* synthetic */ xc6 f;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class uc6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uc6(xc6 xc6Var, Context context) {
-        super(context);
-        this.f = xc6Var;
-        this.b = new Path();
-        this.c = new Paint(1);
-        this.d = 0L;
-        this.e = new un(this, 0L, 1000L, new LinearInterpolator());
+    public /* synthetic */ uc6(byte b, long j) {
+        this.a = b;
+        this.b = j;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        this.b.rewind();
-        RectF rectF = pm.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        this.b.addRoundRect(rectF, pm.M(13.0f), pm.M(13.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.b);
-        xc6 xc6Var = this.f;
-        zc6 zc6Var = xc6Var.f;
-        if (zc6Var != null) {
-            int b = pj5.b(zc6Var.a, zc6Var.b(), 3);
-            zc6 zc6Var2 = xc6Var.f;
-            int b2 = pj5.b(zc6Var2.a, zc6Var2.b(), 5);
-            canvas.drawColor(b);
-            long j = this.d;
-            zc6 zc6Var3 = xc6Var.f;
-            long j2 = zc6Var3.b;
-            un unVar = this.e;
-            if (j != j2) {
-                unVar.f(true, zc6Var3.a());
-            }
-            float f = unVar.f(false, xc6Var.f.a());
-            this.d = xc6Var.f.b;
-            Paint paint = this.c;
-            paint.setColor(b2);
-            paint.setAlpha(ws7.K1);
-            canvas2 = canvas;
-            canvas2.drawRect(getWidth() * f, 0.0f, getWidth(), getHeight(), paint);
-        } else {
-            canvas2 = canvas;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                long j = this.b;
+                ConcurrentHashMap concurrentHashMap = new ConcurrentHashMap();
+                ConcurrentHashMap concurrentHashMap2 = new ConcurrentHashMap();
+                boolean[] zArr = {true};
+                try {
+                    ArrayList arrayList = new ArrayList();
+                    arrayList.add("core");
+                    String[] strArr = xc6.a;
+                    for (int i = 0; i < 82; i++) {
+                        String str = strArr[i];
+                        String[] strArr2 = {str, str + "_in", str + "_out"};
+                        for (int i2 = 0; i2 < 3; i2++) {
+                            String str2 = strArr2[i2];
+                            if (xc6.i(str2)) {
+                                arrayList.add(str2);
+                            }
+                        }
+                    }
+                    ExecutorService newFixedThreadPool = Executors.newFixedThreadPool(4);
+                    int size = arrayList.size();
+                    for (int i3 = 0; i3 < size; i3++) {
+                        newFixedThreadPool.execute(new x95((String) arrayList.get(i3), (Serializable) concurrentHashMap, (Serializable) concurrentHashMap2, (Object) zArr, (byte) 13));
+                    }
+                    newFixedThreadPool.shutdown();
+                    if (!newFixedThreadPool.awaitTermination(1L, TimeUnit.MINUTES)) {
+                        newFixedThreadPool.shutdownNow();
+                        zArr[0] = false;
+                    }
+                    SharedPreferences.Editor edit = rd7.g1().edit();
+                    for (Map.Entry entry : concurrentHashMap.entrySet()) {
+                        edit.putLong("ltr_size_" + ((String) entry.getKey()), ((Long) entry.getValue()).longValue());
+                    }
+                    if (zArr[0]) {
+                        edit.putLong("ltr_sizes_checked", j);
+                    }
+                    edit.apply();
+                    xc6.h = zArr[0] ? 0L : SystemClock.elapsedRealtime();
+                    synchronized (xc6.class) {
+                        xc6.g = false;
+                    }
+                } catch (Throwable th) {
+                    try {
+                        xc4.g(th, true);
+                        synchronized (xc6.class) {
+                            xc6.g = false;
+                        }
+                    } catch (Throwable th2) {
+                        synchronized (xc6.class) {
+                            xc6.g = false;
+                            throw th2;
+                        }
+                    }
+                }
+                pm.h3(new rw5(new HashMap(concurrentHashMap2), (byte) 13));
+                xc6.n();
+                return;
+            case 1:
+                JniCommon.nativeReleaseRef(this.b);
+                return;
+            case 2:
+                long j2 = this.b;
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    T.presentFragment(ku1.ra(j2));
+                    return;
+                }
+                return;
+            case 3:
+                long j3 = this.b;
+                e T2 = LaunchActivity.T();
+                if (T2 != null) {
+                    T2.presentFragment(ku1.ra(j3));
+                    return;
+                }
+                return;
+            case 4:
+                long j4 = this.b;
+                e T3 = LaunchActivity.T();
+                if (T3 != null) {
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("user_id", j4);
+                    bundle.putBoolean("my_profile", true);
+                    bundle.putBoolean("open_gifts", true);
+                    T3.presentFragment(new ProfileActivity(bundle, null));
+                    return;
+                }
+                return;
+            default:
+                long j5 = this.b;
+                e T4 = LaunchActivity.T();
+                if (T4 != null) {
+                    T4.presentFragment(ku1.ra(j5));
+                    return;
+                }
+                return;
         }
-        y2b y2bVar = this.a;
-        if (y2bVar == null) {
-            y2bVar = new y2b(1, ws7.Y3);
-            this.a = y2bVar;
-        }
-        y2bVar.f(0, 0, getWidth(), getHeight());
-        y2b y2bVar2 = this.a;
-        y2bVar2.h = 30.0f;
-        y2bVar2.d();
-        this.a.b(canvas2, -1, 0.85f);
-        invalidate();
-        canvas2.restore();
-        super.dispatchDraw(canvas2);
     }
 }

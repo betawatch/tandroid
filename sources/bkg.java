@@ -1,51 +1,77 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.content.Context;
+import android.os.Looper;
+import android.os.Parcel;
+import android.util.Log;
+import j$.util.DesugarCollections;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class bkg extends jkg {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ jkg w;
+public final class bkg extends tcg {
+    public static final dg6 d = new dg6("AppVisibilityProxy", null);
+    public static final boolean e = true;
+    public final Set b;
+    public byte c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bkg(jkg jkgVar, int i, int i2) {
-        super((byte) 2);
-        this.w = jkgVar;
-        this.r = i;
-        this.s = i2;
+    public bkg() {
+        super("com.google.android.gms.cast.framework.IAppVisibilityListener", (byte) 4);
+        this.b = DesugarCollections.synchronizedSet(new HashSet());
+        this.c = e ? (byte) 1 : (byte) 0;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        imi.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override // edg
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override // edg
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // edg
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override // jkg, java.util.List
-    /* renamed from: y, reason: merged with bridge method [inline-methods] */
-    public final jkg subList(int i, int i2) {
-        imi.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    @Override // tcg
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        if (i == 1) {
+            xt7 xt7Var = new xt7(this);
+            parcel2.writeNoException();
+            rtg.d(parcel2, xt7Var);
+            return true;
+        }
+        Set set = this.b;
+        dg6 dg6Var = d;
+        byte b = 0;
+        if (i == 2) {
+            Log.i(dg6Var.a, dg6Var.d("onAppEnteredForeground", new Object[0]));
+            this.c = (byte) 1;
+            Iterator it = set.iterator();
+            while (it.hasNext()) {
+                ((bog) it.next()).a.m();
+            }
+            parcel2.writeNoException();
+            return true;
+        }
+        if (i != 3) {
+            if (i != 4) {
+                return false;
+            }
+            parcel2.writeNoException();
+            parcel2.writeInt(12451000);
+            return true;
+        }
+        Log.i(dg6Var.a, dg6Var.d("onAppEnteredBackground", new Object[0]));
+        this.c = (byte) 2;
+        Iterator it2 = set.iterator();
+        while (it2.hasNext()) {
+            eog eogVar = ((bog) it2.next()).a;
+            eog.f.b("Stopping RouteDiscovery.", new Object[0]);
+            eogVar.c.clear();
+            if (Looper.myLooper() == Looper.getMainLooper()) {
+                slg slgVar = eogVar.e;
+                sx6 sx6Var = (sx6) slgVar.b;
+                if (sx6Var == null) {
+                    sx6Var = sx6.d((Context) slgVar.a);
+                    slgVar.b = sx6Var;
+                }
+                sx6Var.h(eogVar);
+            } else {
+                new v99(Looper.getMainLooper(), (byte) 3).post(new ing(eogVar, b));
+            }
+        }
+        parcel2.writeNoException();
+        return true;
     }
 }

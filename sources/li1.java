@@ -1,82 +1,102 @@
 // default package
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.ViewParent;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.util.SparseIntArray;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class li1 extends FrameLayout implements tue {
-    public final wue a;
-    public final pve b;
-    public final l86 c;
-    public final int d;
-    public int e;
+public final class li1 implements ave {
+    public final /* synthetic */ mi1 a;
 
-    public li1(int i, wue wueVar, Activity activity) {
-        super(activity);
-        this.d = i;
-        this.a = wueVar;
-        pve pveVar = new pve(activity, wueVar, (byte) 1);
-        this.b = pveVar;
-        pveVar.setPadding(pm.M(6.0f), pm.M(5.0f), pm.M(6.0f), 0);
-        pveVar.setClipToPadding(false);
-        pveVar.setAdapter(new ji1(this, activity, wueVar, i));
-        l86 l86Var = new l86();
-        this.c = l86Var;
-        l86Var.i1(0);
-        pveVar.setLayoutManager(l86Var);
-        addView(pveVar, g2i.c(-1.0f, -1));
+    public li1(mi1 mi1Var) {
+        this.a = mi1Var;
     }
 
-    public final void a(int i, boolean z) {
-        a01 a01Var = gg7.w1(this.d).K3;
-        int i2 = 0;
-        if (a01Var != null) {
-            ArrayList arrayList = (ArrayList) a01Var.d;
-            int i3 = 0;
-            while (true) {
-                if (i3 >= arrayList.size()) {
-                    break;
-                }
-                if (((wf7) arrayList.get(i3)).c == i) {
-                    i2 = i3;
-                    break;
-                }
-                i3++;
-            }
+    @Override // ave
+    public final boolean a() {
+        return this.a.N;
+    }
+
+    @Override // ave
+    public final ColorFilter b() {
+        return eve.p3;
+    }
+
+    @Override // ave
+    public final Paint c(String str) {
+        return str.equals("paintDivider") ? this.a.C0 : eve.W0(str);
+    }
+
+    @Override // ave
+    public final b8a d() {
+        return eve.X;
+    }
+
+    @Override // ave
+    public final boolean e() {
+        return yda.B0;
+    }
+
+    @Override // ave
+    public final int f(int i) {
+        return h(i);
+    }
+
+    @Override // ave
+    public final boolean g() {
+        return false;
+    }
+
+    @Override // ave
+    public final Drawable getDrawable(String str) {
+        mi1 mi1Var = this.a;
+        Drawable drawable = mi1Var.B0;
+        Drawable drawable2 = mi1Var.A0;
+        if (str.equals("drawableMsgIn")) {
+            return mi1Var.w0;
         }
-        if (i2 != this.e) {
-            this.e = i2;
-            if (!z) {
-                this.c.g1(i2, (pm.q.x - pm.M(56.0f)) / 2);
-            }
-            pm.e0(this.b, new va(this, z, (byte) 1));
+        if (str.equals("drawableMsgInSelected")) {
+            return mi1Var.x0;
         }
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (getParent() != null) {
-            ViewParent parent = getParent();
-            boolean z = true;
-            if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
-                z = false;
-            }
-            parent.requestDisallowInterceptTouchEvent(z);
+        if (str.equals("drawableMsgOut")) {
+            return mi1Var.y0;
         }
-        return super.onInterceptTouchEvent(motionEvent);
+        if (str.equals("drawableMsgOutSelected")) {
+            return mi1Var.z0;
+        }
+        if (str.equals("drawableMsgOutCheckRead")) {
+            drawable2.setColorFilter(h(eve.wb), PorterDuff.Mode.MULTIPLY);
+            return drawable2;
+        }
+        if (str.equals("drawableMsgOutHalfCheck")) {
+            drawable.setColorFilter(h(eve.wb), PorterDuff.Mode.MULTIPLY);
+            return drawable;
+        }
+        ave aveVar = mi1Var.u0;
+        return aveVar != null ? aveVar.getDrawable(str) : eve.R0(str);
     }
 
-    @Override // tue
-    public final void updateColors() {
-        pm.e0(this.b, new x0(this, gg7.w1(this.d).K3, (byte) 17));
+    @Override // ave
+    public final int h(int i) {
+        mi1 mi1Var = this.a;
+        SparseIntArray sparseIntArray = mi1Var.v0;
+        int indexOfKey = sparseIntArray.indexOfKey(i);
+        if (indexOfKey >= 0) {
+            return sparseIntArray.valueAt(indexOfKey);
+        }
+        ave aveVar = mi1Var.u0;
+        return aveVar != null ? aveVar.h(i) : eve.v0(null, i, false);
     }
 
-    @Override // tue
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // ave
+    public final int j(int i) {
+        return h(i);
+    }
+
+    @Override // ave
+    public final void i(int i, int i2) {
     }
 }

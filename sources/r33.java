@@ -1,50 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
+import android.graphics.Bitmap;
+import android.text.Layout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class r33 extends k43 {
-    public final /* synthetic */ byte T;
-    public final /* synthetic */ FrameLayout U;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class r33 {
+    public CharSequence a = null;
+    public Bitmap b = null;
+    public Layout.Alignment c = null;
+    public Layout.Alignment d = null;
+    public float e = -3.4028235E38f;
+    public int f = TLObject.FLAG_31;
+    public int g = TLObject.FLAG_31;
+    public float h = -3.4028235E38f;
+    public int i = TLObject.FLAG_31;
+    public int j = TLObject.FLAG_31;
+    public float k = -3.4028235E38f;
+    public float l = -3.4028235E38f;
+    public final float m = -3.4028235E38f;
+    public final boolean n = false;
+    public final int o = -16777216;
+    public int p = TLObject.FLAG_31;
+    public float q;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ r33(FrameLayout frameLayout, Context context, byte b) {
-        super(context);
-        this.T = b;
-        this.U = frameLayout;
-    }
-
-    @Override // k43
-    public final int getCurrentHeight() {
-        int currentHeight;
-        int currentHeight2;
-        byte b = this.T;
-        FrameLayout frameLayout = this.U;
-        switch (b) {
-            case 0:
-                currentHeight = ((u33) frameLayout).getCurrentHeight();
-                return currentHeight;
-            default:
-                currentHeight2 = ((z33) frameLayout).getCurrentHeight();
-                return currentHeight2;
-        }
-    }
-
-    @Override // k43
-    public final int getCurrentWidth() {
-        int currentWidth;
-        int currentWidth2;
-        byte b = this.T;
-        FrameLayout frameLayout = this.U;
-        switch (b) {
-            case 0:
-                currentWidth = ((u33) frameLayout).getCurrentWidth();
-                return currentWidth;
-            default:
-                currentWidth2 = ((z33) frameLayout).getCurrentWidth();
-                return currentWidth2;
-        }
+    public final s33 a() {
+        return new s33(this.a, this.c, this.d, this.b, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q, 0);
     }
 }

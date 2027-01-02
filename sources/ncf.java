@@ -1,44 +1,25 @@
 // default package
 
-import java.util.HashMap;
+import java.util.Set;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ncf {
-    public final qc0 a;
-    public final String b;
-    public final y44 c;
-    public final q9f d;
-    public final ocf e;
+public final class ncf implements mcf {
+    public final Set a;
+    public final pc0 b;
+    public final pcf c;
 
-    public ncf(qc0 qc0Var, String str, y44 y44Var, q9f q9fVar, ocf ocfVar) {
-        this.a = qc0Var;
-        this.b = str;
-        this.c = y44Var;
-        this.d = q9fVar;
-        this.e = ocfVar;
+    public ncf(Set set, pc0 pc0Var, pcf pcfVar) {
+        this.a = set;
+        this.b = pc0Var;
+        this.c = pcfVar;
     }
 
-    public final void a(mb0 mb0Var, pcf pcfVar) {
-        q9f q9fVar = this.d;
-        if (q9fVar == null) {
-            scg.i("Null transformer");
-            return;
+    public final ocf a(String str, g34 g34Var, r9f r9fVar) {
+        Set set = this.a;
+        if (set.contains(g34Var)) {
+            return new ocf(this.b, str, g34Var, r9fVar, this.c);
         }
-        ocf ocfVar = this.e;
-        td3 td3Var = ocfVar.c;
-        qc0 b = this.a.b(mb0Var.c);
-        nb0 nb0Var = new nb0();
-        nb0Var.h = new HashMap();
-        nb0Var.f = Long.valueOf(ocfVar.a.a());
-        nb0Var.g = Long.valueOf(ocfVar.b.a());
-        nb0Var.a = this.b;
-        nb0Var.e = new r44(this.c, (byte[]) q9fVar.apply(mb0Var.b));
-        nb0Var.c = mb0Var.a;
-        gc0 gc0Var = mb0Var.d;
-        if (gc0Var != null) {
-            nb0Var.d = gc0Var.a;
-        }
-        td3Var.b.execute(new wo1(td3Var, b, pcfVar, nb0Var.b(), (byte) 12));
+        throw new IllegalArgumentException(String.format("%s is not supported byt this factory. Supported encodings are: %s.", g34Var, set));
     }
 }

@@ -1,40 +1,39 @@
 // default package
 
-import android.util.SparseArray;
-import java.util.HashMap;
+import android.graphics.RectF;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class yr8 {
-    public static final SparseArray a = new SparseArray();
-    public static final HashMap b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class yr8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w8d b;
 
-    static {
-        HashMap hashMap = new HashMap();
-        b = hashMap;
-        hashMap.put(xr8.a, 0);
-        hashMap.put(xr8.b, 1);
-        hashMap.put(xr8.c, 2);
-        for (xr8 xr8Var : hashMap.keySet()) {
-            a.append(((Integer) b.get(xr8Var)).intValue(), xr8Var);
-        }
+    public /* synthetic */ yr8(w8d w8dVar, byte b) {
+        this.a = b;
+        this.b = w8dVar;
     }
 
-    public static int a(xr8 xr8Var) {
-        Integer num = (Integer) b.get(xr8Var);
-        if (num != null) {
-            return num.intValue();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        w8d w8dVar = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.o7;
+                pm.g("@" + hif.p(w8dVar));
+                break;
+            case 1:
+                fo8.c1(new ArrayList(Arrays.asList(w8dVar)));
+                break;
+            case 2:
+                fo8.c1(new ArrayList(Arrays.asList(w8dVar)));
+                break;
+            default:
+                fo8.c1(new ArrayList(Arrays.asList(w8dVar)));
+                break;
         }
-        tk4.g(xr8Var, "PriorityMapping is missing known Priority value ");
-        return 0;
-    }
-
-    public static xr8 b(int i) {
-        xr8 xr8Var = (xr8) a.get(i);
-        if (xr8Var != null) {
-            return xr8Var;
-        }
-        qf6.j(loa.k(i, "Unknown Priority for value "));
-        return null;
     }
 }

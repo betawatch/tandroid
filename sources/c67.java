@@ -1,92 +1,60 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.view.Display;
-import android.view.Gravity;
-import android.view.View;
-import android.view.WindowManager;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class c67 extends oa2 {
+    public int W;
+    public Runnable X;
+    public final /* synthetic */ f67 Y;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public class c67 {
-    public final Context a;
-    public final p57 b;
-    public final boolean c;
-    public final int d;
-    public View e;
-    public boolean g;
-    public i67 h;
-    public z57 i;
-    public a67 j;
-    public int f = 8388611;
-    public final a67 k = new a67(this);
-
-    public c67(Context context, p57 p57Var, View view, boolean z, int i, int i2) {
-        this.a = context;
-        this.b = p57Var;
-        this.e = view;
-        this.c = z;
-        this.d = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c67(f67 f67Var, pv pvVar, ave aveVar) {
+        super(null, pvVar, aveVar);
+        this.Y = f67Var;
+        this.W = -1;
     }
 
-    public final z57 a() {
-        z57 z57Var = this.i;
-        if (z57Var == null) {
-            Context context = this.a;
-            Display defaultDisplay = ((WindowManager) context.getSystemService("window")).getDefaultDisplay();
-            Point point = new Point();
-            b67.a(defaultDisplay, point);
-            int min = Math.min(point.x, point.y);
-            int dimensionPixelSize = context.getResources().getDimensionPixelSize(R.dimen.abc_cascading_menus_min_smallest_width);
-            Context context2 = this.a;
-            if (min >= dimensionPixelSize) {
-                z57Var = new he1(context2, this.e, this.d, this.c);
-            } else {
-                z57Var = new yta(context2, this.b, this.e, this.d, this.c);
-            }
-            z57Var.l(this.b);
-            z57Var.r(this.k);
-            z57Var.n(this.e);
-            z57Var.h(this.h);
-            z57Var.o(this.g);
-            z57Var.p(this.f);
-            this.i = z57Var;
+    @Override // oa2, wb3
+    public final void N() {
+        super.N();
+        Runnable runnable = this.X;
+        if (runnable != null) {
+            pm.r(runnable);
         }
-        return z57Var;
-    }
-
-    public final boolean b() {
-        z57 z57Var = this.i;
-        return z57Var != null && z57Var.a();
-    }
-
-    public void c() {
-        this.i = null;
-        a67 a67Var = this.j;
-        if (a67Var != null) {
-            a67Var.onDismiss();
+        b67 b67Var = new b67(this, (byte) 0);
+        this.X = b67Var;
+        pm.h3(b67Var);
+        f67 f67Var = this.Y;
+        if (f67Var.c0) {
+            f67Var.c0 = false;
+            pm.h3(new b67(this, (byte) 1));
         }
     }
 
-    public final void d(int i, int i2, boolean z, boolean z2) {
-        z57 a = a();
-        a.s(z2);
-        if (z) {
-            int i3 = this.f;
-            View view = this.e;
-            WeakHashMap weakHashMap = fqf.a;
-            if ((Gravity.getAbsoluteGravity(i3, view.getLayoutDirection()) & 7) == 5) {
-                i -= this.e.getWidth();
-            }
-            a.q(i);
-            a.t(i2);
-            int i4 = (int) ((this.a.getResources().getDisplayMetrics().density * 48.0f) / 2.0f);
-            a.a = new Rect(i - i4, i2 - i4, i + i4, i2 + i4);
+    @Override // oa2
+    public final void W() {
+        k67 k67Var = this.Y.g0;
+        pm.r(k67Var.H);
+        k67Var.H.run();
+        if (this.W == -1) {
+            this.W = jq7.f(k67Var.x).p(null, this.W, false);
         }
-        a.e();
+        Runnable runnable = this.X;
+        if (runnable != null) {
+            pm.r(runnable);
+            this.X = null;
+        }
+    }
+
+    @Override // oa2, wb3, i89
+    public final void g() {
+        super.g();
+        Runnable runnable = this.X;
+        if (runnable != null) {
+            pm.r(runnable);
+        }
+        b67 b67Var = new b67(this, (byte) 2);
+        this.X = b67Var;
+        pm.h3(b67Var);
     }
 }

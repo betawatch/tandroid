@@ -1,68 +1,87 @@
 // default package
 
+import java.util.concurrent.TimeUnit;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLParseException;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class rff implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sff b;
-    public final /* synthetic */ TLObject c;
-    public final /* synthetic */ p71 d;
-    public final /* synthetic */ jxb e;
+public final class rff extends TLObject {
+    public final boolean a;
+    public final long b;
+    public final long c;
+    public final int d;
+    public final String e;
+    public final String f;
+    public final /* synthetic */ sff i;
 
-    public /* synthetic */ rff(sff sffVar, TLObject tLObject, p71 p71Var, jxb jxbVar) {
-        this.a = (byte) 1;
-        this.b = sffVar;
-        this.c = tLObject;
-        this.d = p71Var;
-        this.e = jxbVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        flb flbVar = flb.b;
-        jxb jxbVar = this.e;
-        TLObject tLObject = this.c;
-        p71 p71Var = this.d;
-        sff sffVar = this.b;
-        switch (b) {
-            case 0:
-                tff tffVar = sffVar.i;
-                if (!loa.d(flbVar, tLObject) || jxbVar != null) {
-                    tffVar.getClass();
-                    r2 = false;
-                }
-                p71Var.a(Boolean.valueOf(r2));
-                tffVar.getClass();
-                break;
-            case 1:
-                tff tffVar2 = sffVar.i;
-                boolean z = tLObject instanceof g8d;
-                if (z) {
-                    gg7.w1(tffVar2.a).d4((g8d) tLObject, false);
-                }
-                e51.a(tffVar2.a).b();
-                p71Var.a(Boolean.valueOf(z && jxbVar == null));
-                break;
-            default:
-                tff tffVar3 = sffVar.i;
-                if (!loa.d(flbVar, tLObject) || jxbVar != null) {
-                    tffVar3.getClass();
-                    r2 = false;
-                }
-                p71Var.a(Boolean.valueOf(r2));
-                tffVar3.getClass();
-                break;
+    public rff(sff sffVar, NativeByteBuffer nativeByteBuffer) {
+        this.i = sffVar;
+        int readInt32 = nativeByteBuffer.readInt32(true);
+        if (readInt32 == 2058772876) {
+            this.b = nativeByteBuffer.readInt64(true);
+            this.d = nativeByteBuffer.readInt32(true);
+            this.e = nativeByteBuffer.readString(true);
+            this.f = nativeByteBuffer.readString(true);
+            return;
         }
+        if (readInt32 != 2058772877) {
+            TLParseException.doThrowOrLog(nativeByteBuffer, "UnconfirmedAuth", readInt32, true);
+            return;
+        }
+        this.a = true;
+        long readInt64 = nativeByteBuffer.readInt64(true);
+        this.c = readInt64;
+        this.b = readInt64;
+        this.d = nativeByteBuffer.readInt32(true);
+        this.e = nativeByteBuffer.readString(true);
+        this.f = nativeByteBuffer.readString(true);
     }
 
-    public /* synthetic */ rff(sff sffVar, p71 p71Var, TLObject tLObject, jxb jxbVar, byte b) {
-        this.a = b;
-        this.b = sffVar;
-        this.d = p71Var;
-        this.c = tLObject;
-        this.e = jxbVar;
+    public final long a() {
+        return (rd7.w1(this.i.a).r4.A3.g(TimeUnit.SECONDS) + ConnectionsManager.getInstance(r0.a).getCurrentTime()) - this.d;
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z = this.a;
+        String str = this.f;
+        String str2 = this.e;
+        int i = this.d;
+        if (z) {
+            outputSerializedData.writeInt32(2058772877);
+            outputSerializedData.writeInt64(this.c);
+            outputSerializedData.writeInt32(i);
+            outputSerializedData.writeString(str2);
+            outputSerializedData.writeString(str);
+            return;
+        }
+        outputSerializedData.writeInt32(2058772876);
+        outputSerializedData.writeInt64(this.b);
+        outputSerializedData.writeInt32(i);
+        outputSerializedData.writeString(str2);
+        outputSerializedData.writeString(str);
+    }
+
+    public rff(sff sffVar, g5d g5dVar) {
+        this.i = sffVar;
+        this.b = g5dVar.hash;
+        this.d = g5dVar.date;
+        this.e = g5dVar.device;
+        this.f = g5dVar.location;
+    }
+
+    public rff(sff sffVar, h5d h5dVar) {
+        this.i = sffVar;
+        this.a = true;
+        long j = h5dVar.bot_id;
+        this.c = j;
+        this.b = j;
+        this.d = h5dVar.date;
+        this.e = h5dVar.device;
+        this.f = h5dVar.location;
     }
 }

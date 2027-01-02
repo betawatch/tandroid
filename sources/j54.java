@@ -1,23 +1,26 @@
 // default package
 
-import java.util.regex.Pattern;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class j54 extends et5 {
-    public static final Pattern e = Pattern.compile("^&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
+public final class j54 {
+    public final char a;
+    public final String b;
+    public final byte c;
+    public final int d;
 
-    @Override // et5
-    public final an6 b() {
-        String a = a(e);
-        if (a != null) {
-            return e(ol5.a(a));
-        }
-        return null;
+    /* JADX WARN: Multi-variable type inference failed */
+    public j54(String str, int i, int i2) {
+        this.b = str;
+        this.a = i;
+        this.c = i2;
+        this.d = -1;
     }
 
-    @Override // et5
-    public final char c() {
-        return '&';
+    /* JADX WARN: Multi-variable type inference failed */
+    public j54(int i, int i2, int i3, String str) {
+        this.b = str;
+        this.a = i;
+        this.c = i2;
+        this.d = i3;
     }
 }

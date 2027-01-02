@@ -1,84 +1,15 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class qc6 {
+    public final String[] a;
+    public final Runnable b;
+    public final Runnable c;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class qc6 extends ReplacementSpan {
-    public final /* synthetic */ byte a;
-    public final Object b;
-    public final Paint c;
-    public final ore d;
-
-    public qc6(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new RectF();
-                this.c = new Paint(1);
-                this.d = new ore(rf6.M0(2131748461, null), 9.0f, pm.o());
-                break;
-            default:
-                this.b = new RectF();
-                this.c = new Paint(1);
-                this.d = new ore(rf6.M0(2131748461, null), 8.0f, pm.o());
-                break;
-        }
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        byte b = this.a;
-        ore oreVar = this.d;
-        Object obj = this.b;
-        Paint paint2 = this.c;
-        switch (b) {
-            case 0:
-                float M = ((i3 + i5) / 2.0f) + pm.M(0.0f);
-                RectF rectF = (RectF) obj;
-                rectF.set(f, M - pm.M(6.0f), oreVar.j() + f + pm.M(8.0f), pm.M(6.0f) + M);
-                paint2.setColor(-572850);
-                canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint2);
-                this.d.c(pm.M(4.0f) + f, M, 1.0f, -1, canvas);
-                break;
-            case 1:
-                float M2 = ((i3 + i5) / 2.0f) + pm.M(1.33f);
-                RectF rectF2 = (RectF) obj;
-                rectF2.set(f, M2 - pm.M(7.0f), oreVar.j() + f + pm.M(12.0f), pm.M(7.0f) + M2);
-                paint2.setColor(-572850);
-                canvas.drawRoundRect(rectF2, rectF2.height() / 2.0f, rectF2.height() / 2.0f, paint2);
-                this.d.c(pm.M(6.0f) + f, M2, 1.0f, -1, canvas);
-                break;
-            default:
-                float M3 = ((i3 + i5) / 2.0f) + pm.M(1.0f);
-                paint2.setColor(ave.u0(ave.xi, (wue) obj));
-                RectF rectF3 = pm.P;
-                rectF3.set(f, M3 - pm.M(9.0f), pm.M(16.0f) + f + oreVar.c, pm.M(9.0f) + M3);
-                canvas.drawRoundRect(rectF3, pm.M(9.0f), pm.M(9.0f), paint2);
-                this.d.c(f + pm.M(8.0f), M3, 1.0f, -1, canvas);
-                break;
-        }
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                return (int) (this.d.j() + pm.M(8.0f));
-            case 1:
-                return (int) (this.d.j() + pm.M(12.0f));
-            default:
-                return (int) (pm.M(16.0f) + this.d.c);
-        }
-    }
-
-    public qc6(wue wueVar) {
-        this.a = (byte) 2;
-        this.b = wueVar;
-        this.d = new ore(rf6.M0(2131744655, null), 12.0f, pm.o());
-        this.c = new Paint(1);
+    public qc6(String[] strArr, Runnable runnable, Runnable runnable2) {
+        this.a = strArr;
+        this.b = runnable;
+        this.c = runnable2;
     }
 }

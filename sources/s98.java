@@ -1,75 +1,171 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
+import android.content.Context;
+import android.os.Bundle;
+import android.text.TextPaint;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class s98 extends ReplacementSpan {
-    public final /* synthetic */ byte a;
-    public int b;
-    public final Object c;
-
-    public s98(int i) {
-        this.a = (byte) 1;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.b = i;
-        paint.setColor(ave.q1(0.3f, ave.v0(null, ave.Yd, false)));
-    }
-
-    public final void a(int i) {
-        p98 p98Var = (p98) this.c;
-        if (p98Var != null) {
-            p98Var.a = i / 2.0f;
-            p98Var.d();
-            this.b = i;
-        }
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                p98 p98Var = (p98) obj;
-                if (p98Var != null) {
-                    int i6 = (i3 + i5) / 2;
-                    int i7 = this.b;
-                    p98Var.setBounds((int) (pm.M(3.0f) + f), i6 - this.b, (int) (f + pm.M(5.0f) + i7), i6 + i7);
-                    p98Var.draw(canvas);
-                    break;
-                }
-                break;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public abstract /* synthetic */ class s98 {
+    public static /* synthetic */ String A(int i) {
+        switch (i) {
+            case 1:
+                return "IDLE";
+            case 2:
+                return "STARTING";
+            case 3:
+                return "RECORDING";
+            case 4:
+                return "PAUSING";
+            case 5:
+                return "PREVIEWING";
+            case 6:
+                return "RESUMING";
+            case 7:
+                return "FINISHING";
+            case 8:
+                return "COMPLETED";
+            case 9:
+                return "ERROR";
+            case 10:
+                return "RELEASED";
             default:
-                float M = ((i3 + i5) / 2.0f) + pm.M(1.33f);
-                float M2 = pm.M(6.66f);
-                RectF rectF = pm.P;
-                float f2 = M2 / 2.0f;
-                rectF.set(f, M - f2, this.b + f, M + f2);
-                Paint paint2 = (Paint) obj;
-                paint2.setColor(ave.q1(0.3f, ave.v0(null, ave.Yd, false)));
-                canvas.drawRoundRect(rectF, f2, f2, paint2);
-                break;
+                return "null";
         }
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                return pm.M(3.0f) + pm.M(3.0f) + this.b;
-            default:
-                return this.b;
+    public static void a(RecyclerView recyclerView) {
+        recyclerView.I0();
+        k89 layoutManager = recyclerView.getLayoutManager();
+        if (layoutManager instanceof h66) {
+            ((h66) layoutManager).g1(0, 0);
+        } else {
+            recyclerView.B0(0);
         }
     }
 
-    public s98(boolean z, int i, int i2) {
-        this.a = (byte) 0;
-        this.b = pm.M(21.0f);
-        this.c = z ? p98.c(i, i2) : p98.a(i, i2);
+    public static int b(int i, int i2, int i3, int i4) {
+        return i | i2 | i3 | 128 | i4;
+    }
+
+    public static boolean c(int i, boolean z) {
+        int i2 = i & 7;
+        if (i2 != 4) {
+            return z && i2 == 3;
+        }
+        return true;
+    }
+
+    public static float d(float f, float f2, float f3, float f4) {
+        return Math.min(f4, (f / f2) + f3);
+    }
+
+    public static int e(float f, int i, int i2) {
+        return i2 - (i - pm.M(f));
+    }
+
+    public static int f(int i, int i2, int i3, int i4) {
+        return ((i * i2) / i3) + i4;
+    }
+
+    public static ny0 g(int i, ave aveVar, Context context, boolean z) {
+        ny0 ny0Var = new ny0(i, aveVar, context, z);
+        ny0Var.D();
+        return ny0Var;
+    }
+
+    public static Bundle h(int i, String str) {
+        Bundle bundle = new Bundle();
+        bundle.putInt(str, i);
+        return bundle;
+    }
+
+    public static Bundle i(long j, String str) {
+        Bundle bundle = new Bundle();
+        bundle.putLong(str, j);
+        return bundle;
+    }
+
+    public static LinearLayout j(Context context, int i) {
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(i);
+        return linearLayout;
+    }
+
+    public static TextView k(Context context, int i, float f) {
+        TextView textView = new TextView(context);
+        textView.setTextSize(i, f);
+        return textView;
+    }
+
+    public static void l(float f, int i, int i2, TextView textView, String str) {
+        textView.setTextSize(i, f);
+        textView.setText(md6.M0(i2, str));
+    }
+
+    public static void m(int i, String str, ArrayList arrayList) {
+        arrayList.add(new tc9(i, str));
+    }
+
+    public static void n(TextPaint textPaint, float f) {
+        textPaint.setTextSize(f);
+        textPaint.setTypeface(pm.o());
+    }
+
+    public static void o(TextView textView, int i, String str, int i2) {
+        textView.setGravity(i);
+        textView.setText(md6.M0(i2, str));
+    }
+
+    public static void p(String str, String str2, int i, Object[] objArr, TextView textView) {
+        textView.setText(pm.X2(md6.a0(str, str2, i, objArr)));
+    }
+
+    public static void q(String str, StringBuilder sb) {
+        sb.append(str);
+        xc4.b(sb.toString());
+    }
+
+    public static void r(StringBuilder sb, String str, String str2, String str3, String str4) {
+        sb.append(str);
+        sb.append(str2);
+        sb.append(str3);
+        sb.append(str4);
+    }
+
+    public static /* synthetic */ boolean s(w1c w1cVar) {
+        return w1cVar != null;
+    }
+
+    public static float t(float f, float f2, float f3, float f4) {
+        return f4 - ((f - f2) * f3);
+    }
+
+    public static int u(float f, int i, int i2) {
+        return pm.M(f) + i + i2;
+    }
+
+    public static int v(int i, int i2, int i3, int i4) {
+        return Math.max(i4, Math.min(Math.max(i, i2), i3));
+    }
+
+    public static int w(float f, int i, int i2) {
+        return (pm.M(f) * i) + i2;
+    }
+
+    public static int x(int i, int i2, int i3, int i4) {
+        return Math.max(i4, Math.min(Math.min(i, i2), i3));
+    }
+
+    public static /* synthetic */ String y(int i) {
+        return i != 1 ? i != 2 ? i != 3 ? "null" : "SCREEN" : "TORCH" : "NONE";
+    }
+
+    public static /* synthetic */ String z(int i) {
+        return i != 1 ? i != 2 ? i != 3 ? i != 4 ? "null" : "ERROR" : "CANCELLED" : "AUDIO_REMOVED" : "TRIMMED";
     }
 }

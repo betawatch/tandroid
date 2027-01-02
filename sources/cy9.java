@@ -1,60 +1,23 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class cy9 implements yjf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ey9 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class cy9 extends TLObject {
+    public final dy9 a;
+    public final ktc b;
+    public final String c;
+    public zzb d;
+    public final byte[] e;
+    public final byte[] f;
+    public byte i;
 
-    public /* synthetic */ cy9(ey9 ey9Var, byte b) {
-        this.a = b;
-        this.b = ey9Var;
-    }
-
-    @Override // yjf
-    public final void a(Object obj) {
-        byte b = this.a;
-        ey9 ey9Var = this.b;
-        switch (b) {
-            case 0:
-                dy9 dy9Var = (dy9) obj;
-                ey9Var.L = null;
-                ey9Var.I = dy9Var;
-                ey9Var.H = dy9Var != null;
-                ey9Var.a();
-                ey9Var.invalidate();
-                xcb xcbVar = ey9Var.b;
-                if (xcbVar != null) {
-                    xcbVar.run();
-                    break;
-                }
-                break;
-            default:
-                e eVar = (e) obj;
-                dy9 dy9Var2 = ey9Var.I;
-                if (dy9Var2 != null || eVar == null) {
-                    switch (dy9Var2.b) {
-                        case 0:
-                            s8d s8dVar = (s8d) dy9Var2.c;
-                            if (s8dVar.id != zhf.h(zhf.w0).e()) {
-                                eVar.presentFragment(ProfileActivity.m3(s8dVar.id));
-                                break;
-                            } else {
-                                Bundle bundle = new Bundle();
-                                bundle.putLong("user_id", s8dVar.id);
-                                bundle.putBoolean("my_profile", true);
-                                eVar.presentFragment(new ProfileActivity(bundle, null));
-                                break;
-                            }
-                        default:
-                            eVar.presentFragment(wu1.ra(-((iqb) dy9Var2.c).id));
-                            break;
-                    }
-                }
-        }
+    public cy9(dy9 dy9Var, ktc ktcVar, String str, byte[] bArr, byte[] bArr2) {
+        this.a = dy9Var;
+        this.b = ktcVar;
+        this.c = str;
+        this.f = bArr;
+        this.e = bArr2;
     }
 }

@@ -1,40 +1,37 @@
 // default package
 
-import android.content.Context;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.Choreographer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class eg5 extends zs4 {
-    public final /* synthetic */ mg5 r;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class eg5 {
+    private static volatile Choreographer choreographer;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public eg5(mg5 mg5Var, Context context, int i) {
-        super(context, i);
-        this.r = mg5Var;
-    }
-
-    @Override // zs4
-    public final void a(sg5 sg5Var) {
-        super.a(sg5Var);
-        this.r.C0();
-    }
-
-    @Override // zs4
-    public final void b() {
-        super.b();
-        this.r.C0();
-    }
-
-    @Override // zs4
-    public final void c(sg5 sg5Var) {
-        mg5 mg5Var = this.r;
-        if (sg5Var == mg5Var.b0) {
-            mg5Var.b0 = null;
+    static {
+        Object te9Var;
+        try {
+            te9Var = new dg5(a(Looper.getMainLooper()), false);
+        } catch (Throwable th) {
+            te9Var = new te9(th);
         }
-        if (sg5Var == mg5Var.c0) {
-            mg5Var.c0 = null;
+        if (te9Var instanceof te9) {
+            te9Var = null;
         }
-        super.c(sg5Var);
-        mg5Var.C0();
+    }
+
+    public static final Handler a(Looper looper) {
+        if (Build.VERSION.SDK_INT < 28) {
+            try {
+                return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
+            } catch (NoSuchMethodException unused) {
+                return new Handler(looper);
+            }
+        }
+        Object invoke = Handler.class.getDeclaredMethod("createAsync", Looper.class).invoke(null, looper);
+        invoke.getClass();
+        return (Handler) invoke;
     }
 }

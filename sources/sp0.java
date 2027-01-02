@@ -1,49 +1,45 @@
 // default package
 
-import java.util.concurrent.CountDownLatch;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sp0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zp0 b;
+public final class sp0 extends View {
+    public final /* synthetic */ byte a = 0;
+    public final qh2 b;
 
-    public /* synthetic */ sp0(zp0 zp0Var, byte b) {
-        this.a = b;
-        this.b = zp0Var;
+    public sp0(Activity activity) {
+        super(activity);
+        this.b = new qh2(pm.M(30.0f), pm.M(3.0f), eve.v0(null, eve.g5, false));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
         byte b = this.a;
-        byte b2 = 0;
-        zp0 zp0Var = this.b;
+        qh2 qh2Var = this.b;
         switch (b) {
             case 0:
-                zp0Var.k0 = false;
-                zp0Var.R0(true);
-                break;
-            case 1:
-                CountDownLatch countDownLatch = new CountDownLatch(2);
-                zp0Var.N0(countDownLatch, null);
-                zp0Var.O0(countDownLatch, null);
-                try {
-                    countDownLatch.await();
-                } catch (InterruptedException unused) {
-                }
-                ws7.f(zp0Var.W).d(new sp0(zp0Var, (byte) 4));
-                break;
-            case 2:
-                zp0Var.k0 = false;
-                zp0Var.R0(true);
-                break;
-            case 3:
-                zp0Var.k0 = false;
-                zp0Var.R0(true);
+                qh2Var.setBounds(0, 0, getWidth(), getHeight());
+                qh2Var.b(eve.v0(null, eve.g5, false));
+                qh2Var.setAlpha(jq7.d4);
+                qh2Var.draw(canvas);
+                invalidate();
+                super.onDraw(canvas);
                 break;
             default:
-                pm.h3(new sp0(zp0Var, b2));
+                int M = pm.M(1.0f);
+                qh2Var.setBounds(M, M, (getWidth() - M) - M, (getHeight() - M) - M);
+                qh2Var.draw(canvas);
+                invalidate();
                 break;
         }
+    }
+
+    public sp0(Context context) {
+        super(context);
+        this.b = new qh2(pm.M(36.0f), pm.M(2.0f), -13522392);
     }
 }

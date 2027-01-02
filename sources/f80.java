@@ -1,24 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class f80 implements lw7 {
+public final class f80 implements vt7 {
     public static final f80 a = new f80();
-    public static final hd4 b = hd4.c("pc");
-    public static final hd4 c = hd4.c("symbol");
-    public static final hd4 d = hd4.c("file");
-    public static final hd4 e = hd4.c("offset");
-    public static final hd4 f = hd4.c("importance");
+    public static final ob4 b = ob4.c("processName");
+    public static final ob4 c = ob4.c("pid");
+    public static final ob4 d = ob4.c("importance");
+    public static final ob4 e = ob4.c("defaultProcess");
 
-    @Override // u44
+    @Override // c34
     public final void a(Object obj, Object obj2) {
-        vz2 vz2Var = (vz2) obj;
-        mw7 mw7Var = (mw7) obj2;
-        mw7Var.g(b, ((za0) vz2Var).a);
-        za0 za0Var = (za0) vz2Var;
-        mw7Var.a(c, za0Var.b);
-        mw7Var.a(d, za0Var.c);
-        mw7Var.g(e, za0Var.d);
-        mw7Var.e(f, za0Var.e);
+        yy2 yy2Var = (yy2) obj;
+        wt7 wt7Var = (wt7) obj2;
+        wt7Var.a(b, ((za0) yy2Var).a);
+        za0 za0Var = (za0) yy2Var;
+        wt7Var.e(c, za0Var.b);
+        wt7Var.e(d, za0Var.c);
+        wt7Var.d(e, za0Var.d);
     }
 }

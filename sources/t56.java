@@ -1,78 +1,50 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
-import java.util.Arrays;
-import java.util.Locale;
-import java.util.regex.Pattern;
+import android.opengl.GLES20;
+import java.io.Serializable;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.FloatBuffer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class t56 extends e4 {
-    public static final Parcelable.Creator<t56> CREATOR = new bng((byte) 26);
-    public final boolean a;
-    public final String b;
-    public final boolean c;
-    public final o33 d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class t56 {
+    public int a;
+    public int b;
+    public int c;
+    public Serializable d;
+    public Comparable e = ByteBuffer.allocateDirect(2048).order(ByteOrder.nativeOrder());
+    public Comparable f;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r1v0, types: [int[], java.io.Serializable] */
     public t56() {
-        this(false, r1.toString(), false, null);
-        Locale locale = Locale.getDefault();
-        Pattern pattern = se1.a;
-        StringBuilder sb = new StringBuilder(20);
-        sb.append(locale.getLanguage());
-        String country = locale.getCountry();
-        if (!TextUtils.isEmpty(country)) {
-            sb.append('-');
-            sb.append(country);
+        ?? r1 = new int[1];
+        this.d = r1;
+        int m = ao9.m(ao9.n(35633, "attribute vec4 aPosition;\nvarying vec2 vLocal;\nvoid main() {\n    gl_Position = aPosition;\n    vLocal = vec2(aPosition.x, -aPosition.y);\n}\n"), ao9.n(35632, "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 vLocal;\nuniform sampler2D uRadii;\nuniform float uEdge;\nfloat shapeSample(sampler2D t, float k) {\n    vec2 rg = texture2D(t, vec2((k + 0.5) / 512.0, 0.5)).rg;\n    return (rg.r * 65280.0 + rg.g * 255.0) / 65535.0;\n}\nfloat shapeRadius(sampler2D t, vec2 p) {\n    float u = fract(atan(p.y, p.x) / 6.28318531 + 1.0);\n    float x = u * 512.0 - 0.5;\n    float i = floor(x);\n    float f = x - i;\n    float r0 = shapeSample(t, i - 1.0), r1 = shapeSample(t, i), r2 = shapeSample(t, i + 1.0), r3 = shapeSample(t, i + 2.0);\n    return 0.5 * (2.0 * r1 + (r2 - r0) * f + (2.0 * r0 - 5.0 * r1 + 4.0 * r2 - r3) * f * f + (3.0 * r1 - r0 - 3.0 * r2 + r3) * f * f * f);\n}\nvoid main() {\n    float r = shapeRadius(uRadii, vLocal);\n    float outside = smoothstep(r - uEdge, r + uEdge, length(vLocal));\n    if (outside <= 0.0) discard;\n    gl_FragColor = vec4(0.0, 0.0, 0.0, outside);\n}\n"));
+        this.a = m;
+        this.b = GLES20.glGetUniformLocation(m, "uRadii");
+        this.c = GLES20.glGetUniformLocation(m, "uEdge");
+        FloatBuffer m2 = b50.m(ByteBuffer.allocateDirect(32));
+        this.f = m2;
+        m2.put(new float[]{-1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f}).position(0);
+        GLES20.glGenTextures(1, r1, 0);
+        GLES20.glBindTexture(3553, r1[0]);
+        GLES20.glTexParameteri(3553, 10241, 9729);
+        GLES20.glTexParameteri(3553, 10240, 9729);
+        GLES20.glTexParameteri(3553, 10242, 10497);
+        GLES20.glTexParameteri(3553, 10243, 33071);
+    }
+
+    public final void a(float[] fArr) {
+        ByteBuffer byteBuffer = (ByteBuffer) this.e;
+        byteBuffer.position(0);
+        for (int i = 0; i < 512; i++) {
+            int max = Math.max(0, Math.min(65535, Math.round(fArr[i] * 65535.0f)));
+            byteBuffer.put((byte) (max >> 8)).put((byte) (max & jq7.d4)).put((byte) 0).put((byte) -1);
         }
-        String variant = locale.getVariant();
-        if (!TextUtils.isEmpty(variant)) {
-            sb.append('-');
-            sb.append(variant);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof t56)) {
-            return false;
-        }
-        t56 t56Var = (t56) obj;
-        return this.a == t56Var.a && se1.d(this.b, t56Var.b) && this.c == t56Var.c && se1.d(this.d, t56Var.d);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b, Boolean.valueOf(this.c), this.d});
-    }
-
-    public final String toString() {
-        return "LaunchOptions(relaunchIfRunning=" + this.a + ", language=" + this.b + ", androidReceiverCompatible: " + this.c + ")";
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.q(parcel, 2, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        o8i.l(parcel, 3, this.b);
-        o8i.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        o8i.k(parcel, 5, this.d, i);
-        o8i.s(parcel, r);
-    }
-
-    public t56(boolean z, String str, boolean z2, o33 o33Var) {
-        this.a = z;
-        this.b = str;
-        this.c = z2;
-        this.d = o33Var;
+        byteBuffer.position(0);
+        GLES20.glBindTexture(3553, ((int[]) this.d)[0]);
+        GLES20.glTexImage2D(3553, 0, 6408, 512, 1, 0, 6408, 5121, (ByteBuffer) this.e);
     }
 }

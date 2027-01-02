@@ -10,56 +10,56 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class m5 extends FrameLayout {
-    public final kpa a;
+    public final nka a;
     public final TextView b;
-    public final wf0 c;
+    public final vf0 c;
     public final ImageView d;
-    public final nd0 e;
+    public final md0 e;
     public int f;
 
     public m5(Activity activity, boolean z) {
         super(activity);
         setMinimumWidth(pm.M(196.0f));
-        nd0 nd0Var = new nd0((wue) null);
-        this.e = nd0Var;
-        nd0Var.s(pm.M(12.0f));
-        wf0 wf0Var = new wf0(activity);
-        this.c = wf0Var;
-        wf0Var.setRoundRadius(pm.M(18.0f));
-        addView(wf0Var, g2i.d(36, 36.0f, 51, 10.0f, 10.0f, 0.0f, 0.0f));
-        kpa kpaVar = new kpa(activity);
-        this.a = kpaVar;
-        kpaVar.setTextSize(15);
-        kpaVar.setTypeface(pm.o());
-        kpaVar.setEllipsizeByGradient(true);
-        kpaVar.setMaxLines(1);
-        kpaVar.setGravity(19);
+        md0 md0Var = new md0((ave) null);
+        this.e = md0Var;
+        md0Var.s(pm.M(12.0f));
+        vf0 vf0Var = new vf0(activity);
+        this.c = vf0Var;
+        vf0Var.setRoundRadius(pm.M(18.0f));
+        addView(vf0Var, f2i.d(36, 36.0f, 51, 10.0f, 10.0f, 0.0f, 0.0f));
+        nka nkaVar = new nka(activity);
+        this.a = nkaVar;
+        nkaVar.setTextSize(15);
+        nkaVar.setTypeface(pm.o());
+        nkaVar.setEllipsizeByGradient(true);
+        nkaVar.setMaxLines(1);
+        nkaVar.setGravity(19);
         if (!z) {
-            addView(kpaVar, g2i.d(-1, -1.0f, 51, 61.0f, 0.0f, 52.0f, 0.0f));
-            bwe.W(kpaVar, ave.y8, null);
+            addView(nkaVar, f2i.d(-1, -1.0f, 51, 61.0f, 0.0f, 52.0f, 0.0f));
+            fwe.W(nkaVar, eve.y8, null);
             ImageView imageView = new ImageView(activity);
             this.d = imageView;
             imageView.setImageResource(R.drawable.account_check);
             imageView.setScaleType(ImageView.ScaleType.CENTER);
-            bwe.s(imageView, ave.B9, null, PorterDuff.Mode.MULTIPLY);
-            addView(imageView, g2i.d(40, -1.0f, 53, 0.0f, 0.0f, 6.0f, 0.0f));
+            fwe.s(imageView, eve.B9, null, PorterDuff.Mode.MULTIPLY);
+            addView(imageView, f2i.d(40, -1.0f, 53, 0.0f, 0.0f, 6.0f, 0.0f));
             return;
         }
-        addView(kpaVar, g2i.d(-2, -2.0f, 51, 61.0f, 7.0f, 8.0f, 0.0f));
-        bwe.W(kpaVar, ave.Wg, null);
-        kpaVar.l(rf6.M0(2131742794, null), false);
+        addView(nkaVar, f2i.d(-2, -2.0f, 51, 61.0f, 7.0f, 8.0f, 0.0f));
+        fwe.W(nkaVar, eve.Wg, null);
+        nkaVar.l(md6.M0(2131742732, null), false);
         TextView textView = new TextView(activity);
         this.b = textView;
-        bwe.X(textView, ave.Xg, null);
-        qp8.x(textView, 1, 15.0f, 1, 1);
+        fwe.X(textView, eve.Xg, null);
+        qm8.x(textView, 1, 15.0f, 1, 1);
         textView.setSingleLine(true);
         textView.setMaxWidth(pm.M(320.0f));
         textView.setGravity(51);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, g2i.d(-2, -2.0f, 51, 61.0f, 27.0f, 8.0f, 0.0f));
+        addView(textView, f2i.d(-2, -2.0f, 51, 61.0f, 27.0f, 8.0f, 0.0f));
     }
 
     public int getAccountNumber() {
@@ -70,7 +70,7 @@ public final class m5 extends FrameLayout {
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         if (this.b == null) {
-            bwe.W(this.a, ave.A9, null);
+            fwe.W(this.a, eve.A9, null);
         }
     }
 
@@ -88,25 +88,25 @@ public final class m5 extends FrameLayout {
         }
         float M = pm.M(196.0f);
         float M2 = pm.M((imageView != null ? 50 : 0) + 69);
-        kpa kpaVar = this.a;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) Math.max(M, Math.max(kpaVar.getTextPaint().measureText(kpaVar.getText().toString()), textView != null ? qp8.e(textView, textView.getPaint()) : 0.0f) + M2), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(pm.M(56.0f), TLObject.FLAG_30));
+        nka nkaVar = this.a;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) Math.max(M, Math.max(nkaVar.getTextPaint().measureText(nkaVar.getText().toString()), textView != null ? qm8.e(textView, textView.getPaint()) : 0.0f) + M2), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(pm.M(56.0f), TLObject.FLAG_30));
     }
 
     public void setObject(TLObject tLObject) {
-        boolean z = tLObject instanceof s8d;
-        wf0 wf0Var = this.c;
+        boolean z = tLObject instanceof w8d;
+        vf0 vf0Var = this.c;
         TextView textView = this.b;
-        nd0 nd0Var = this.e;
+        md0 md0Var = this.e;
         if (z) {
-            s8d s8dVar = (s8d) tLObject;
-            nd0Var.p(s8dVar);
-            textView.setText(uv2.m(0, s8dVar.first_name, s8dVar.last_name));
-            wf0Var.g(s8dVar, nd0Var);
+            w8d w8dVar = (w8d) tLObject;
+            md0Var.p(w8dVar);
+            textView.setText(wu2.m(0, w8dVar.first_name, w8dVar.last_name));
+            vf0Var.h(w8dVar, md0Var);
             return;
         }
-        iqb iqbVar = (iqb) tLObject;
-        nd0Var.o(iqbVar);
-        textView.setText(iqbVar == null ? "" : iqbVar.title);
-        wf0Var.g(iqbVar, nd0Var);
+        jlb jlbVar = (jlb) tLObject;
+        md0Var.o(jlbVar);
+        textView.setText(jlbVar == null ? "" : jlbVar.title);
+        vf0Var.h(jlbVar, md0Var);
     }
 }

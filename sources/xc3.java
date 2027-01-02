@@ -1,77 +1,29 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import java.lang.reflect.InvocationTargetException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class xc3 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yc3 b;
-    public final /* synthetic */ ViewPropertyAnimator c;
-    public final /* synthetic */ View d;
-    public final /* synthetic */ ad3 e;
+public final class xc3 extends rdi {
+    public final Object a = new Object();
+    public final ExecutorService b = Executors.newFixedThreadPool(4, new wc3());
+    public volatile Handler c;
 
-    public /* synthetic */ xc3(ad3 ad3Var, yc3 yc3Var, ViewPropertyAnimator viewPropertyAnimator, View view, byte b) {
-        this.a = b;
-        this.e = ad3Var;
-        this.b = yc3Var;
-        this.c = viewPropertyAnimator;
-        this.d = view;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ad3 ad3Var = this.e;
-        View view = this.d;
-        ViewPropertyAnimator viewPropertyAnimator = this.c;
-        yc3 yc3Var = this.b;
-        switch (b) {
-            case 0:
-                viewPropertyAnimator.setListener(null);
-                view.setAlpha(1.0f);
-                if (ad3Var.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                }
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                rc9 rc9Var = yc3Var.a;
-                ad3Var.O();
-                ad3Var.d(yc3Var.a);
-                ad3Var.B.remove(yc3Var.a);
-                ad3Var.G();
-                break;
-            default:
-                viewPropertyAnimator.setListener(null);
-                view.setAlpha(1.0f);
-                if (ad3Var.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                }
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                rc9 rc9Var2 = yc3Var.b;
-                ad3Var.O();
-                ad3Var.d(yc3Var.b);
-                ad3Var.B.remove(yc3Var.b);
-                ad3Var.G();
-                break;
+    public static Handler a(Looper looper) {
+        if (Build.VERSION.SDK_INT >= 28) {
+            return up.d(looper);
         }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                rc9 rc9Var = this.b.a;
-                break;
-            default:
-                rc9 rc9Var2 = this.b.b;
-                break;
+        try {
+            return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
+        } catch (IllegalAccessException | InstantiationException | NoSuchMethodException unused) {
+            return new Handler(looper);
+        } catch (InvocationTargetException unused2) {
+            return new Handler(looper);
         }
     }
 }

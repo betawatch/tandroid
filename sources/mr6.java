@@ -1,97 +1,109 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLitePreparedStatement;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class mr6 implements RequestDelegate {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mr6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ ss7 d;
+    public final /* synthetic */ ut6 b;
+    public final /* synthetic */ String c;
 
-    public /* synthetic */ mr6(ss7 ss7Var, int i, int i2, byte b) {
+    public /* synthetic */ mr6(ut6 ut6Var, String str, byte b) {
         this.a = b;
-        this.d = ss7Var;
-        this.b = i;
-        this.c = i2;
+        this.b = ut6Var;
+        this.c = str;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, jxb jxbVar) {
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x00b8  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x00c0  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        int i;
+        int i2;
+        fae faeVar;
         byte b = this.a;
-        ss7 ss7Var = this.d;
+        String str = this.c;
+        ut6 ut6Var = this.b;
         switch (b) {
             case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                pm.h3(new o01(ss7Var, this.b, (Object) jxbVar, (Object) tLObject, this.c, (byte) 2));
-                break;
-            case 1:
-                gg7 gg7Var = (gg7) ss7Var;
-                LongSparseIntArray longSparseIntArray = gg7Var.U0;
-                int i = 0;
-                if (jxbVar == null) {
-                    utd utdVar = (utd) tLObject;
-                    if (utdVar instanceof ytd) {
-                        pm.h3(new rq1((Object) gg7Var, (Object) utdVar, this.b, this.c, (byte) 7));
-                        break;
-                    } else {
-                        if (utdVar instanceof xtd) {
-                            ztd ztdVar = utdVar.intermediate_state;
-                            gg7Var.a1(ztdVar.pts, ztdVar.date, ztdVar.qts, true);
-                        }
-                        bm6 bm6Var = new bm6();
-                        bm6 bm6Var2 = new bm6();
-                        for (int i2 = 0; i2 < utdVar.users.size(); i2++) {
-                            s8d s8dVar = utdVar.users.get(i2);
-                            bm6Var.k(s8dVar.id, s8dVar);
-                        }
-                        for (int i3 = 0; i3 < utdVar.chats.size(); i3++) {
-                            iqb iqbVar = utdVar.chats.get(i3);
-                            bm6Var2.k(iqbVar.id, iqbVar);
-                        }
-                        ArrayList arrayList = new ArrayList();
-                        if (!utdVar.other_updates.isEmpty()) {
-                            while (i < utdVar.other_updates.size()) {
-                                a2d a2dVar = utdVar.other_updates.get(i);
-                                if (a2dVar instanceof v4d) {
-                                    arrayList.add((v4d) a2dVar);
-                                    utdVar.other_updates.remove(i);
-                                } else {
-                                    if (gg7.Z1(a2dVar) == 2) {
-                                        long W1 = gg7.W1(a2dVar);
-                                        int i4 = longSparseIntArray.get(W1);
-                                        if (i4 == 0 && (i4 = gg7Var.getMessagesStorage().Q(W1)) != 0) {
-                                            longSparseIntArray.put(W1, i4);
-                                        }
-                                        if (i4 != 0 && gg7.X1(a2dVar) <= i4) {
-                                            utdVar.other_updates.remove(i);
-                                        }
-                                    }
-                                    i++;
-                                }
-                                i--;
-                                i++;
+                ut6 ut6Var2 = this.b;
+                String str2 = this.c;
+                String str3 = null;
+                try {
+                    SQLiteCursor queryFinalized = ut6Var2.getMessagesStorage().b.queryFinalized("SELECT alias, version, date FROM emoji_keywords_info_v2 WHERE lang = ?", str2);
+                    if (queryFinalized.next()) {
+                        str3 = queryFinalized.stringValue(0);
+                        i = queryFinalized.intValue(1);
+                        try {
+                            queryFinalized.longValue(2);
+                        } catch (Exception e) {
+                            e = e;
+                            xc4.g(e, true);
+                            String str4 = str3;
+                            i2 = i;
+                            boolean z = i21.a;
+                            if (i2 != -1) {
                             }
+                            ut6Var2.getConnectionsManager().sendRequest(faeVar, new wi((Object) ut6Var2, i2, (Object) str4, (Object) str2, (byte) 5));
+                            return;
                         }
-                        pm.h3(new a27(gg7Var, utdVar, (byte) 6));
-                        gg7Var.getMessagesStorage().a.b(new t05((Object) gg7Var, (Object) utdVar, (Object) arrayList, (Object) bm6Var, (Object) bm6Var2, (byte) 23));
-                        break;
+                    } else {
+                        i = -1;
                     }
-                } else {
-                    gg7Var.d2 = false;
-                    gg7Var.getConnectionsManager().setIsUpdating(false);
-                    qe4.b("received: isUpdating = false");
-                    break;
+                    queryFinalized.dispose();
+                } catch (Exception e2) {
+                    e = e2;
+                    i = -1;
                 }
+                String str42 = str3;
+                i2 = i;
+                boolean z2 = i21.a;
+                if (i2 != -1) {
+                    eae eaeVar = new eae();
+                    eaeVar.lang_code = str2;
+                    faeVar = eaeVar;
+                } else {
+                    fae faeVar2 = new fae();
+                    faeVar2.lang_code = str2;
+                    faeVar2.from_version = i2;
+                    faeVar = faeVar2;
+                }
+                ut6Var2.getConnectionsManager().sendRequest(faeVar, new wi((Object) ut6Var2, i2, (Object) str42, (Object) str2, (byte) 5));
+            case 1:
+                try {
+                    SQLitePreparedStatement executeFast = ut6Var.getMessagesStorage().b.executeFast("DELETE FROM emoji_keywords_info_v2 WHERE lang = ?");
+                    executeFast.bindString(1, str);
+                    executeFast.step();
+                    executeFast.dispose();
+                    pm.h3(new mr6(ut6Var, str, (byte) 3));
+                    break;
+                } catch (Exception e3) {
+                    xc4.g(e3, true);
+                    return;
+                }
+            case 2:
+                ut6Var.F1.remove(str);
+                ut6Var.G1.add(str);
+                ut6Var.getNotificationCenter().k(jq7.r3, new Object[0]);
+                break;
+            case 3:
+                ut6Var.F1.remove(str);
+                ut6Var.G1.add(str);
+                ut6Var.P(new String[]{str}, false);
+                ut6Var.getNotificationCenter().k(jq7.r3, new Object[0]);
+                break;
+            case 4:
+                ut6Var.F1.remove(str);
+                ut6Var.getNotificationCenter().k(jq7.M2, str);
                 break;
             default:
-                pm.h3(new aja((tla) ss7Var, jxbVar, this.b, this.c, tLObject, (byte) 0));
+                ut6Var.W.remove(str);
                 break;
         }
     }

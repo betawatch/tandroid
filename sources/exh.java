@@ -1,37 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class exh extends ofh {
-    private static final exh zzb;
+public final class exh implements vt7 {
+    public static final exh a = new exh();
 
     static {
-        exh exhVar = new exh();
-        zzb = exhVar;
-        ofh.k(exh.class, exhVar);
+        zlg.o(zlg.i(ovg.class, new jtg(1)));
     }
 
-    public static exh n() {
-        return zzb;
-    }
-
-    @Override // ofh
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new eoh(zzb, "\u0004\u0000", null);
-        }
-        if (i2 == 3) {
-            return new exh();
-        }
-        if (i2 == 4) {
-            return new q2h(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
         throw null;
     }

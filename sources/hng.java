@@ -1,154 +1,117 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.text.TextUtils;
-import android.util.Log;
-import com.google.android.gms.cast.CastDevice;
-import java.util.ArrayList;
+import android.os.Looper;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class hng extends sz6 {
-    public static final ii6 b = new ii6("MediaRouterCallback", null);
-    public final cmg a;
+public final class hng {
+    public static final Object i = new Object();
+    public final dg6 a;
+    public final int b;
+    public final String c;
+    public smg g;
+    public g9g h;
+    public long e = -1;
+    public long f = 0;
+    public final v99 d = new v99(Looper.getMainLooper(), (byte) 3);
 
-    public hng(cmg cmgVar) {
-        z6i.h(cmgVar);
-        this.a = cmgVar;
+    public hng(long j, String str) {
+        this.b = (int) j;
+        this.c = str;
+        this.a = new dg6("RequestTracker", str);
     }
 
-    @Override // sz6
-    public final void d(xz6 xz6Var) {
-        try {
-            cmg cmgVar = this.a;
-            String str = xz6Var.c;
-            Bundle bundle = xz6Var.s;
-            Parcel R = cmgVar.R();
-            R.writeString(str);
-            ytg.c(R, bundle);
-            cmgVar.V(R, 1);
-        } catch (RemoteException e) {
-            b.a(e, "Unable to call %s on %s.", "onRouteAdded", cmg.class.getSimpleName());
+    public final void a(long j, smg smgVar) {
+        smg smgVar2;
+        long j2;
+        long j3;
+        long currentTimeMillis = System.currentTimeMillis();
+        Object obj = i;
+        synchronized (obj) {
+            smgVar2 = this.g;
+            j2 = this.e;
+            j3 = this.f;
+            this.e = j;
+            this.g = smgVar;
+            this.f = currentTimeMillis;
+        }
+        if (smgVar2 != null) {
+            smgVar2.m(this.c, j2, j3, currentTimeMillis);
+        }
+        synchronized (obj) {
+            g9g g9gVar = this.h;
+            if (g9gVar != null) {
+                this.d.removeCallbacks(g9gVar);
+            }
+            g9g g9gVar2 = new g9g(this, (byte) 9);
+            this.h = g9gVar2;
+            this.d.postDelayed(g9gVar2, this.b);
         }
     }
 
-    @Override // sz6
-    public final void e(xz6 xz6Var) {
-        try {
-            cmg cmgVar = this.a;
-            String str = xz6Var.c;
-            Bundle bundle = xz6Var.s;
-            Parcel R = cmgVar.R();
-            R.writeString(str);
-            ytg.c(R, bundle);
-            cmgVar.V(R, 2);
-        } catch (RemoteException e) {
-            b.a(e, "Unable to call %s on %s.", "onRouteChanged", cmg.class.getSimpleName());
-        }
-    }
-
-    @Override // sz6
-    public final void f(xz6 xz6Var) {
-        try {
-            cmg cmgVar = this.a;
-            String str = xz6Var.c;
-            Bundle bundle = xz6Var.s;
-            Parcel R = cmgVar.R();
-            R.writeString(str);
-            ytg.c(R, bundle);
-            cmgVar.V(R, 3);
-        } catch (RemoteException e) {
-            b.a(e, "Unable to call %s on %s.", "onRouteRemoved", cmg.class.getSimpleName());
-        }
-    }
-
-    @Override // sz6
-    public final void h(zz6 zz6Var, xz6 xz6Var, int i) {
-        CastDevice b2;
-        String str;
-        CastDevice b3;
-        cmg cmgVar = this.a;
-        Integer valueOf = Integer.valueOf(i);
-        String str2 = xz6Var.c;
-        ii6 ii6Var = b;
-        Log.i(ii6Var.a, ii6Var.d("onRouteSelected with reason = %d, routeId = %s", valueOf, str2));
-        if (xz6Var.l != 1) {
-            return;
-        }
-        if (str2 != null) {
-            try {
-                if (str2.endsWith("-groupRoute") && (b2 = CastDevice.b(xz6Var.s)) != null) {
-                    String str3 = b2.a;
-                    if (str3.startsWith("__cast_nearby__")) {
-                        str3 = str3.substring(16);
-                    }
-                    zz6.b();
-                    ArrayList arrayList = zz6.c().j;
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        Object obj = arrayList.get(i2);
-                        i2++;
-                        xz6 xz6Var2 = (xz6) obj;
-                        str = xz6Var2.c;
-                        if (str != null && !str.endsWith("-groupRoute") && (b3 = CastDevice.b(xz6Var2.s)) != null) {
-                            String str4 = b3.a;
-                            if (str4.startsWith("__cast_nearby__")) {
-                                str4 = str4.substring(16);
-                            }
-                            if (TextUtils.equals(str4, str3)) {
-                                ii6Var.b("routeId is changed from %s to %s", str2, str);
-                                break;
-                            }
-                        }
-                    }
-                }
-            } catch (RemoteException e) {
-                ii6Var.a(e, "Unable to call %s on %s.", "onRouteSelected", cmg.class.getSimpleName());
-                return;
+    public final void b(long j, int i2, rhf rhfVar) {
+        synchronized (i) {
+            if (c(j)) {
+                Locale locale = Locale.ROOT;
+                e(i2, rhfVar, "request " + j + " completed");
             }
         }
-        str = str2;
-        Parcel T = cmgVar.T(cmgVar.R(), 7);
-        int readInt = T.readInt();
-        T.recycle();
-        Bundle bundle = xz6Var.s;
-        if (readInt < 220400000) {
-            Parcel R = cmgVar.R();
-            R.writeString(str);
-            ytg.c(R, bundle);
-            cmgVar.V(R, 4);
-            return;
-        }
-        Parcel R2 = cmgVar.R();
-        R2.writeString(str);
-        R2.writeString(str2);
-        ytg.c(R2, bundle);
-        cmgVar.V(R2, 8);
     }
 
-    @Override // sz6
-    public final void j(zz6 zz6Var, xz6 xz6Var, int i) {
-        Integer valueOf = Integer.valueOf(i);
-        String str = xz6Var.c;
-        ii6 ii6Var = b;
-        Log.i(ii6Var.a, ii6Var.d("onRouteUnselected with reason = %d, routeId = %s", valueOf, str));
-        if (xz6Var.l != 1) {
-            ii6Var.b("skip route unselection for non-cast route", new Object[0]);
-            return;
+    public final boolean c(long j) {
+        boolean z;
+        synchronized (i) {
+            long j2 = this.e;
+            z = false;
+            if (j2 != -1 && j2 == j) {
+                z = true;
+            }
         }
-        try {
-            cmg cmgVar = this.a;
-            Bundle bundle = xz6Var.s;
-            Parcel R = cmgVar.R();
-            R.writeString(str);
-            ytg.c(R, bundle);
-            R.writeInt(i);
-            cmgVar.V(R, 6);
-        } catch (RemoteException e) {
-            ii6Var.a(e, "Unable to call %s on %s.", "onRouteUnselected", cmg.class.getSimpleName());
+        return z;
+    }
+
+    public final boolean d() {
+        boolean z;
+        synchronized (i) {
+            z = this.e != -1;
+        }
+        return z;
+    }
+
+    public final void e(int i2, rhf rhfVar, String str) {
+        this.a.b(str, new Object[0]);
+        Object obj = i;
+        synchronized (obj) {
+            if (this.g != null) {
+                long currentTimeMillis = System.currentTimeMillis();
+                smg smgVar = this.g;
+                c7i.h(smgVar);
+                smgVar.f(this.c, this.e, i2, rhfVar, this.f, currentTimeMillis);
+            }
+            this.e = -1L;
+            this.g = null;
+            synchronized (obj) {
+                try {
+                    g9g g9gVar = this.h;
+                    if (g9gVar != null) {
+                        this.d.removeCallbacks(g9gVar);
+                        this.h = null;
+                    }
+                } finally {
+                }
+            }
+        }
+    }
+
+    public final boolean f(int i2) {
+        synchronized (i) {
+            if (!d()) {
+                return false;
+            }
+            Locale locale = Locale.ROOT;
+            e(i2, null, "clearing request " + this.e);
+            return true;
         }
     }
 }

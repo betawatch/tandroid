@@ -1,37 +1,27 @@
 // default package
 
-import android.view.animation.Interpolator;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class abg {
-    public final int a;
-    public float b;
-    public final Interpolator c;
-    public final short d;
-
-    /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
-    public abg(int i, Interpolator interpolator, long j) {
-        this.a = i;
-        this.c = interpolator;
-        this.d = (int) j;
+public class abg extends zag {
+    public abg() {
     }
 
-    public long a() {
-        return this.d;
+    @Override // cbg
+    public void c(int i, wr5 wr5Var) {
+        this.c.setInsets(kbg.a(i), wr5Var.d());
     }
 
-    public float b() {
-        float f = this.b;
-        Interpolator interpolator = this.c;
-        return interpolator != null ? interpolator.getInterpolation(f) : f;
+    @Override // cbg
+    public void d(int i, wr5 wr5Var) {
+        this.c.setInsetsIgnoringVisibility(kbg.a(i), wr5Var.d());
     }
 
-    public int c() {
-        return this.a;
+    @Override // cbg
+    public void j(int i, boolean z) {
+        this.c.setVisible(kbg.a(i), z);
     }
 
-    public void d(float f) {
-        this.b = f;
+    public abg(mbg mbgVar) {
+        super(mbgVar);
     }
 }

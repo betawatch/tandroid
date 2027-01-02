@@ -6,18 +6,18 @@ import android.view.View;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class yc extends EditTextBoldCursor {
     public final /* synthetic */ byte Q1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yc(d0a d0aVar, Context context) {
+    public yc(tv9 tv9Var, Context context) {
         super(context);
         this.Q1 = (byte) 6;
     }
 
-    @Override // bw3, android.view.View
+    @Override // su3, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         switch (this.Q1) {
             case 5:
@@ -27,7 +27,7 @@ public final class yc extends EditTextBoldCursor {
         }
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, bw3, android.view.View
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, su3, android.view.View
     public final void onDetachedFromWindow() {
         switch (this.Q1) {
             case 1:

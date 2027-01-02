@@ -1,73 +1,57 @@
 // default package
 
-import java.util.Random;
+import android.text.TextUtils;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class rcg extends Random {
-    public long a;
-    public long b;
+public abstract class rcg {
+    public static final String[] a = {"bluestacks", "memuhyperv", "virtualbox"};
 
-    @Override // java.util.Random
-    public final int next(int i) {
-        return ((int) nextLong()) >>> (32 - i);
-    }
-
-    @Override // java.util.Random
-    public final boolean nextBoolean() {
-        return nextLong() >= 0;
-    }
-
-    @Override // java.util.Random
-    public final void nextBytes(byte[] bArr) {
-        int length = bArr.length;
-        int i = 0;
-        while (i < length) {
-            long nextLong = (int) nextLong();
-            int min = Math.min(length - i, 8);
-            while (true) {
-                int i2 = min - 1;
-                if (min > 0) {
-                    bArr[i] = (byte) nextLong;
-                    nextLong >>>= 8;
-                    i++;
-                    min = i2;
+    public static boolean a() {
+        File file = new File("/proc/bus/input/devices");
+        ArrayList arrayList = null;
+        if (file.canRead()) {
+            try {
+                ArrayList arrayList2 = new ArrayList();
+                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(new FileInputStream(file)));
+                while (true) {
+                    String readLine = bufferedReader.readLine();
+                    if (readLine == null) {
+                        break;
+                    }
+                    if (readLine.startsWith("N: Name=\"")) {
+                        String substring = readLine.substring(9, readLine.length() - 1);
+                        if (!TextUtils.isEmpty(substring)) {
+                            arrayList2.add(substring);
+                        }
+                    }
+                }
+                bufferedReader.close();
+                arrayList = arrayList2;
+            } catch (IOException e) {
+                xc4.g(e, true);
+            }
+        }
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                String str = (String) obj;
+                for (int i2 = 0; i2 < 3; i2++) {
+                    if (str.toLowerCase().contains(a[i2])) {
+                        return true;
+                    }
                 }
             }
         }
-    }
-
-    @Override // java.util.Random
-    public final double nextDouble() {
-        return (nextLong() >>> 11) * 1.1102230246251565E-16d;
-    }
-
-    @Override // java.util.Random
-    public final float nextFloat() {
-        return (((int) nextLong()) >>> 8) * 5.9604645E-8f;
-    }
-
-    @Override // java.util.Random
-    public final int nextInt() {
-        return (int) nextLong();
-    }
-
-    @Override // java.util.Random
-    public final long nextLong() {
-        long j = this.a;
-        long j2 = this.b;
-        long j3 = j + j2;
-        long j4 = j2 ^ j;
-        this.a = (Long.rotateLeft(j, 55) ^ j4) ^ (j4 << 14);
-        this.b = Long.rotateLeft(j4, 36);
-        return j3;
-    }
-
-    @Override // java.util.Random
-    public final void setSeed(long j) {
-        if (this.a == 0 && this.b == 0) {
-            return;
-        }
-        tk4.h("No seed set");
+        return false;
     }
 }

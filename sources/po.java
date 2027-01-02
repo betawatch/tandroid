@@ -9,76 +9,72 @@ import java.util.Iterator;
 import java.util.List;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.PasskeysActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class po implements uo, vj0, te, ni7, zt2, gr5, f39, hb9 {
+public final /* synthetic */ class po implements uo, uj0, te, yf7, ct2, ip5, wz8, q79 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ int c;
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ po(int i, ft1 ft1Var, fo5 fo5Var, hr5 hr5Var) {
+    public /* synthetic */ po(int i, ws1 ws1Var, hm5 hm5Var, jp5 jp5Var) {
         this.a = (byte) 7;
         this.c = i;
-        this.d = ft1Var;
-        this.b = fo5Var;
-        this.e = hr5Var;
+        this.d = ws1Var;
+        this.b = hm5Var;
+        this.e = jp5Var;
     }
 
-    @Override // gr5
+    @Override // ip5
     public final boolean A() {
         return false;
     }
 
-    @Override // gr5
-    public final void D(final k1c k1cVar, final k1c k1cVar2, final double d, String str, final TLRPC.PhotoSize photoSize, final TLRPC.PhotoSize photoSize2, boolean z, final dbd dbdVar) {
-        final ft1 ft1Var = (ft1) this.d;
-        final fo5 fo5Var = (fo5) this.b;
-        final hr5 hr5Var = (hr5) this.e;
+    @Override // ip5
+    public final void N(final qzb qzbVar, final qzb qzbVar2, final double d, String str, final qnc qncVar, final qnc qncVar2, boolean z, final hbd hbdVar) {
+        final ws1 ws1Var = (ws1) this.d;
+        final hm5 hm5Var = (hm5) this.b;
+        final jp5 jp5Var = (jp5) this.e;
         final int i = this.c;
-        pm.h3(new Runnable() { // from class: ye8
+        pm.h3(new Runnable() { // from class: fc8
             @Override // java.lang.Runnable
             public final void run() {
-                cle cleVar = new cle();
-                k1c k1cVar3 = k1c.this;
-                if (k1cVar3 != null) {
-                    cleVar.file = k1cVar3;
-                    cleVar.flags |= 1;
+                kle kleVar = new kle();
+                qzb qzbVar3 = qzb.this;
+                if (qzbVar3 != null) {
+                    kleVar.file = qzbVar3;
                 }
-                k1c k1cVar4 = k1cVar2;
-                if (k1cVar4 != null) {
-                    cleVar.video = k1cVar4;
-                    int i2 = cleVar.flags;
-                    cleVar.video_start_ts = d;
-                    cleVar.flags = i2 | 6;
+                qzb qzbVar4 = qzbVar2;
+                if (qzbVar4 != null) {
+                    kleVar.video = qzbVar4;
+                    kleVar.video_start_ts = d;
+                    kleVar.flags |= 4;
                 }
-                dbd dbdVar2 = dbdVar;
-                if (dbdVar2 != null) {
-                    cleVar.video_emoji_markup = dbdVar2;
-                    cleVar.flags |= 16;
+                hbd hbdVar2 = hbdVar;
+                if (hbdVar2 != null) {
+                    kleVar.video_emoji_markup = hbdVar2;
                 }
-                int i3 = i;
-                ConnectionsManager.getInstance(i3).sendRequest(cleVar, new kv0(i3, photoSize2, photoSize, ft1Var, fo5Var, (byte) 9));
-                hr5Var.i();
+                int i2 = i;
+                ConnectionsManager.getInstance(i2).sendRequest(kleVar, new gv0(i2, qncVar2, qncVar, ws1Var, hm5Var, (byte) 9));
+                jp5Var.i();
             }
         });
     }
 
-    @Override // f39
-    public final void a(zj0 zj0Var, List list) {
-        pm.h3(new rg((Object) zj0Var, this.d, (Object) list, this.c, this.b, this.e, (byte) 11));
+    @Override // wz8
+    public final void a(yj0 yj0Var, List list) {
+        pm.h3(new ug((Object) yj0Var, this.d, (Object) list, this.c, this.b, this.e, (byte) 11));
     }
 
-    @Override // zt2
+    @Override // ct2
     public final void accept(Object obj) {
         yq yqVar = (yq) this.d;
-        ((o37) obj).O(yqVar.b, (k37) yqVar.c, (ud6) this.b, (ax6) this.e, this.c);
+        ((g17) obj).O(yqVar.b, (c17) yqVar.c, (sb6) this.b, (tu6) this.e, this.c);
     }
 
     @Override // uo
@@ -99,60 +95,55 @@ public final /* synthetic */ class po implements uo, vj0, te, ni7, zt2, gr5, f39
         woVar.g(toVar2);
     }
 
-    @Override // vj0
-    public final void d(zj0 zj0Var, List list) {
+    @Override // uj0
+    public final void d(yj0 yj0Var, List list) {
         ArrayList arrayList = (ArrayList) this.b;
-        iqb iqbVar = (iqb) this.d;
-        yjf yjfVar = (yjf) this.e;
+        jlb jlbVar = (jlb) this.d;
+        xjf xjfVar = (xjf) this.e;
         Iterator it = list.iterator();
         while (it.hasNext()) {
-            zt8 zt8Var = (zt8) it.next();
-            wt8 a = zt8Var.a();
+            wq8 wq8Var = (wq8) it.next();
+            tq8 a = wq8Var.a();
             int size = arrayList.size();
             int i = 0;
             while (true) {
                 if (i < size) {
                     Object obj = arrayList.get(i);
                     i++;
-                    qpc qpcVar = (qpc) obj;
-                    String str = qpcVar.store_product;
-                    if (str != null && str.equals(zt8Var.c)) {
-                        qpcVar.amount = (long) (Math.pow(10.0d, wj0.h().g(qpcVar.currency)) * (a.b / 1000000.0d));
-                        qpcVar.currency = a.c;
+                    zoc zocVar = (zoc) obj;
+                    String str = zocVar.store_product;
+                    if (str != null && str.equals(wq8Var.c)) {
+                        zocVar.amount = (long) (Math.pow(10.0d, vj0.h().g(zocVar.currency)) * (a.b / 1000000.0d));
+                        zocVar.currency = a.c;
                         break;
                     }
                 }
             }
         }
-        pm.h3(new yo0(iqbVar, this.c, arrayList, yjfVar, (byte) 0));
+        pm.h3(new vo0(jlbVar, this.c, arrayList, xjfVar, (byte) 0));
     }
 
-    @Override // gr5
-    public final boolean e() {
-        return true;
-    }
-
-    @Override // hb9
+    @Override // q79
     public final boolean f(int i, View view) {
-        n0a n0aVar = (n0a) this.d;
+        dw9 dw9Var = (dw9) this.d;
         e eVar = (e) this.b;
-        wue wueVar = (wue) this.e;
-        ArrayList arrayList = n0aVar.r;
+        ave aveVar = (ave) this.e;
+        ArrayList arrayList = dw9Var.r;
         if (i >= 0 && i < arrayList.size()) {
             int i2 = this.c;
-            if (zhf.h(i2).p()) {
-                if (!zhf.h(i2).p()) {
-                    new gq8(eVar, 24, true).show();
+            if (yhf.h(i2).p()) {
+                if (!yhf.h(i2).p()) {
+                    new gn8(eVar, 24, true).show();
                     return true;
                 }
-                l0a l0aVar = ((m0a) view).a;
-                if (l0aVar != null) {
-                    l0aVar.q();
+                bw9 bw9Var = ((cw9) view).a;
+                if (bw9Var != null) {
+                    bw9Var.q();
                 }
-                k0a k0aVar = (k0a) arrayList.get(i);
-                wx5 K = wx5.K(eVar, view);
+                aw9 aw9Var = (aw9) arrayList.get(i);
+                uv5 K = uv5.K(eVar, view);
                 K.i = (byte) 3;
-                K.b(R.drawable.menu_tag_rename, rf6.M0(TextUtils.isEmpty(k0aVar.c) ? 2131745410 : 2131745398, null), new l76((Object) n0aVar, i2, (Object) k0aVar, (Object) wueVar, (byte) 27), false);
+                K.b(R.drawable.menu_tag_rename, md6.M0(TextUtils.isEmpty(aw9Var.c) ? 2131745410 : 2131745398, null), new g56((Object) dw9Var, i2, (Object) aw9Var, (Object) aveVar, (byte) 27), false);
                 K.c0();
                 return true;
             }
@@ -160,21 +151,43 @@ public final /* synthetic */ class po implements uo, vj0, te, ni7, zt2, gr5, f39
         return false;
     }
 
-    @Override // gr5
-    public final li8 getCloseIntoObject() {
+    @Override // ip5
+    public final boolean g() {
+        return true;
+    }
+
+    @Override // ip5
+    public final rf8 getCloseIntoObject() {
         return null;
     }
 
-    @Override // gr5
+    @Override // ip5
     public final String getInitialSearchString() {
         return null;
     }
 
+    @Override // yf7
+    public final void o(boolean z) {
+        dk3 dk3Var = (dk3) this.d;
+        ArrayList arrayList = (ArrayList) this.b;
+        HashSet hashSet = (HashSet) this.e;
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        UndoView D3 = dk3Var.D3();
+        int i = this.c;
+        if (D3 != null) {
+            D3.n(arrayList2, i == 102 ? 27 : 26, null, null, new qh3(dk3Var, i, arrayList2, z, hashSet), null);
+        }
+        dk3Var.H3(i == 103);
+    }
+
     /* JADX WARN: Multi-variable type inference failed */
     @Override // te
-    public final void q(bf bfVar, int i) {
+    public final void r(bf bfVar, int i) {
         int i2;
-        v1e v1eVar;
+        a2e a2eVar;
         byte b = this.a;
         int i3 = this.c;
         Object obj = this.e;
@@ -183,85 +196,68 @@ public final /* synthetic */ class po implements uo, vj0, te, ni7, zt2, gr5, f39
         byte b2 = 1;
         switch (b) {
             case 2:
-                qf1 qf1Var = (qf1) obj3;
-                sad sadVar = (sad) obj2;
+                kf1 kf1Var = (kf1) obj3;
+                wad wadVar = (wad) obj2;
                 View view = (View) obj;
-                boolean z = sadVar.active;
-                String str = sadVar.username;
+                boolean z = wadVar.active;
+                String str = wadVar.username;
                 boolean z2 = !z;
-                yf1 yf1Var = (yf1) qf1Var.b;
-                long j = yf1Var.y;
+                sf1 sf1Var = (sf1) kf1Var.b;
+                long j = sf1Var.y;
                 if (j == 0) {
-                    syd sydVar = new syd();
-                    sydVar.username = str;
-                    sydVar.active = z2;
-                    v1eVar = sydVar;
+                    xyd xydVar = new xyd();
+                    xydVar.username = str;
+                    xydVar.active = z2;
+                    a2eVar = xydVar;
                 } else {
-                    v1e v1eVar2 = new v1e();
-                    i2 = ((e) yf1Var).currentAccount;
-                    v1eVar2.bot = gg7.w1(i2).s1(j);
-                    v1eVar2.username = str;
-                    v1eVar2.active = z2;
-                    v1eVar = v1eVar2;
+                    a2e a2eVar2 = new a2e();
+                    i2 = ((e) sf1Var).currentAccount;
+                    a2eVar2.bot = rd7.w1(i2).s1(j);
+                    a2eVar2.username = str;
+                    a2eVar2.active = z2;
+                    a2eVar = a2eVar2;
                 }
-                yf1Var.getConnectionsManager().sendRequest(v1eVar, new of1(qf1Var, str, this.c, z2, sadVar, z));
-                yf1Var.x.add(sadVar.username);
-                ((uf1) view).setLoading(true);
+                sf1Var.getConnectionsManager().sendRequest(a2eVar, new if1(kf1Var, str, this.c, z2, wadVar, z));
+                sf1Var.x.add(wadVar.username);
+                ((of1) view).setLoading(true);
                 break;
             case 3:
-                g23 g23Var = (g23) obj3;
-                k61 k61Var = (k61) obj2;
-                bke bkeVar = (bke) obj;
-                if (!k61Var.U) {
-                    k61Var.setLoading(true);
-                    bkeVar.revoke = true;
-                    ConnectionsManager.getInstance(i3).sendRequest(bkeVar, new e23(g23Var, k61Var, b2));
+                d13 d13Var = (d13) obj3;
+                e61 e61Var = (e61) obj2;
+                jke jkeVar = (jke) obj;
+                if (!e61Var.U) {
+                    e61Var.setLoading(true);
+                    jkeVar.revoke = true;
+                    ConnectionsManager.getInstance(i3).sendRequest(jkeVar, new b13(d13Var, e61Var, b2));
                     break;
                 }
                 break;
             case 4:
             case 5:
             default:
-                tla tlaVar = (tla) obj3;
-                z77 z77Var = (z77) obj;
-                bf[] bfVarArr = {new bf(3, (wue) obj2, tlaVar.getContext())};
-                y8e y8eVar = new y8e();
-                hgc hgcVar = (hgc) z77Var.k.media;
-                i3c i3cVar = new i3c();
-                hpc hpcVar = new hpc();
-                i3cVar.poll = hpcVar;
-                soc socVar = hgcVar.poll;
-                hpcVar.id = socVar.id;
-                hpcVar.question = socVar.question;
-                hpcVar.answers = socVar.answers;
-                hpcVar.closed = true;
-                y8eVar.media = i3cVar;
+                yga ygaVar = (yga) obj3;
+                n57 n57Var = (n57) obj;
+                bf[] bfVarArr = {new bf(3, (ave) obj2, ygaVar.getContext())};
+                d9e d9eVar = new d9e();
+                bfc bfcVar = (bfc) n57Var.k.media;
+                r1c r1cVar = new r1c();
+                poc pocVar = new poc();
+                r1cVar.poll = pocVar;
+                aoc aocVar = bfcVar.poll;
+                pocVar.id = aocVar.id;
+                pocVar.question = aocVar.question;
+                pocVar.answers = aocVar.answers;
+                pocVar.closed = true;
+                d9eVar.media = r1cVar;
                 int i4 = this.c;
-                y8eVar.peer = gg7.w1(i4).n1(tlaVar.c1);
-                y8eVar.id = z77Var.j1();
-                pm.i3(new qja(bfVarArr, i4, ConnectionsManager.getInstance(i4).sendRequest(y8eVar, new xi((Object) tlaVar, (Object) bfVarArr, i4, (Object) y8eVar, (byte) 9)), b2), 500L);
+                d9eVar.peer = rd7.w1(i4).n1(ygaVar.c1);
+                d9eVar.id = n57Var.j1();
+                pm.i3(new afa(bfVarArr, i4, ConnectionsManager.getInstance(i4).sendRequest(d9eVar, new wi((Object) ygaVar, (Object) bfVarArr, i4, (Object) d9eVar, (byte) 9)), b2), 500L);
                 break;
             case 6:
-                ((PasskeysActivity) obj3).j0((tmc) obj2, (String) obj, i3);
+                ((PasskeysActivity) obj3).i0((qlc) obj2, (String) obj, i3);
                 break;
         }
-    }
-
-    @Override // ni7
-    public final void s(boolean z) {
-        jl3 jl3Var = (jl3) this.d;
-        ArrayList arrayList = (ArrayList) this.b;
-        HashSet hashSet = (HashSet) this.e;
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        UndoView D3 = jl3Var.D3();
-        int i = this.c;
-        if (D3 != null) {
-            D3.n(arrayList2, i == 102 ? 27 : 26, null, null, new ti3(jl3Var, i, arrayList2, z, hashSet), null);
-        }
-        jl3Var.H3(i == 103);
     }
 
     public /* synthetic */ po(Object obj, int i, Object obj2, Object obj3, byte b) {
@@ -288,23 +284,23 @@ public final /* synthetic */ class po implements uo, vj0, te, ni7, zt2, gr5, f39
         this.c = i;
     }
 
-    public /* synthetic */ po(ArrayList arrayList, iqb iqbVar, int i, yjf yjfVar) {
+    public /* synthetic */ po(ArrayList arrayList, jlb jlbVar, int i, xjf xjfVar) {
         this.a = (byte) 1;
         this.b = arrayList;
-        this.d = iqbVar;
+        this.d = jlbVar;
         this.c = i;
-        this.e = yjfVar;
+        this.e = xjfVar;
     }
 
-    @Override // gr5
+    @Override // ip5
     public final void b0() {
     }
 
-    @Override // gr5
+    @Override // ip5
     public final void M(float f) {
     }
 
-    @Override // gr5
+    @Override // ip5
     public final void V(boolean z, boolean z2) {
     }
 }

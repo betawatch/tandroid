@@ -1,53 +1,17 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class d21 {
-    private int flags;
+public final /* synthetic */ class d21 extends nt4 implements bt4 {
+    public static final d21 a = new d21(2, e21.class, "createSegment", "createSegment(JLkotlinx/coroutines/channels/ChannelSegment;)Lkotlinx/coroutines/channels/ChannelSegment;", 1);
 
-    public final void addFlag(int i) {
-        this.flags |= i;
-    }
-
-    public void clear() {
-        this.flags = 0;
-    }
-
-    public final void clearFlag(int i) {
-        this.flags &= ~i;
-    }
-
-    public final boolean getFlag(int i) {
-        return (this.flags & i) == i;
-    }
-
-    public final boolean hasSupplementalData() {
-        return getFlag(TLObject.FLAG_28);
-    }
-
-    public final boolean isEndOfStream() {
-        return getFlag(4);
-    }
-
-    public final boolean isFirstSample() {
-        return getFlag(TLObject.FLAG_27);
-    }
-
-    public final boolean isKeyFrame() {
-        return getFlag(1);
-    }
-
-    public final boolean isLastSample() {
-        return getFlag(TLObject.FLAG_29);
-    }
-
-    public final boolean notDependedOn() {
-        return getFlag(67108864);
-    }
-
-    public final void setFlags(int i) {
-        this.flags = i;
+    @Override // bt4
+    public final Object invoke(Object obj, Object obj2) {
+        long longValue = ((Number) obj).longValue();
+        gk1 gk1Var = (gk1) obj2;
+        gk1 gk1Var2 = e21.a;
+        c21 c21Var = gk1Var.g;
+        c21Var.getClass();
+        return new gk1(longValue, gk1Var, c21Var, 0);
     }
 }

@@ -3,9 +3,9 @@ package org.telegram.ui.Components;
 import android.content.Context;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class w extends rb9 {
+public final class w extends a89 {
     public final /* synthetic */ ThemeEditorView.EditorAlert i3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -14,7 +14,7 @@ public final class w extends rb9 {
         this.i3 = editorAlert;
     }
 
-    @Override // rb9
+    @Override // a89
     public final boolean L0(float f) {
         return f >= ((float) ((pm.M(48.0f) + this.i3.x1) + pm.m));
     }

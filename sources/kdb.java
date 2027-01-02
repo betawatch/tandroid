@@ -1,33 +1,44 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.view.MenuItem;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class kdb extends dn7 {
-    private final Path R;
-    public final /* synthetic */ neb S;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class kdb implements MenuItem.OnMenuItemClickListener {
+    public static final Class[] d = {MenuItem.class};
+    public final /* synthetic */ byte a = 0;
+    public Object b;
+    public Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kdb(neb nebVar, Activity activity, j63 j63Var, nn0 nn0Var) {
-        super(activity, j63Var, nn0Var);
-        this.S = nebVar;
-        this.R = new Path();
+    public kdb(n37 n37Var, MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
+        this.c = n37Var;
+        this.b = onMenuItemClickListener;
     }
 
-    @Override // dn7
-    public final void a(rn0 rn0Var, Canvas canvas, RectF rectF, float f) {
-        if (canvas.isHardwareAccelerated()) {
-            canvas.save();
-            this.R.rewind();
-            this.R.addRoundRect(rectF, f, f, Path.Direction.CW);
-            canvas.clipPath(this.R);
-            canvas.translate(0.0f, 0.0f);
-            rn0Var.b(canvas, true);
-            canvas.restore();
+    @Override // android.view.MenuItem.OnMenuItemClickListener
+    public final boolean onMenuItemClick(MenuItem menuItem) {
+        switch (this.a) {
+            case 0:
+                Object obj = this.b;
+                Method method = (Method) this.c;
+                boolean z = false;
+                try {
+                    if (method.getReturnType() == Boolean.TYPE) {
+                        z = ((Boolean) method.invoke(obj, menuItem)).booleanValue();
+                    } else {
+                        method.invoke(obj, menuItem);
+                        z = true;
+                    }
+                } catch (Exception e) {
+                    o7f.i(e);
+                }
+                return z;
+            default:
+                return ((MenuItem.OnMenuItemClickListener) this.b).onMenuItemClick(((n37) this.c).f(menuItem));
         }
+    }
+
+    public /* synthetic */ kdb() {
     }
 }

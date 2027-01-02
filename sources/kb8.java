@@ -1,102 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class kb8 implements vjf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sb8 b;
-    public final /* synthetic */ vb8 c;
+import android.graphics.Matrix;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
 
-    public /* synthetic */ kb8(sb8 sb8Var, vb8 vb8Var, byte b) {
-        this.a = b;
-        this.b = sb8Var;
-        this.c = vb8Var;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class kb8 implements TextureView.SurfaceTextureListener {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ kn0 b;
+    public final /* synthetic */ ob8 c;
+
+    public kb8(ob8 ob8Var, boolean z, kn0 kn0Var) {
+        this.c = ob8Var;
+        this.a = z;
+        this.b = kn0Var;
     }
 
-    @Override // vjf
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
-        byte b = this.a;
-        vb8 vb8Var = this.c;
-        sb8 sb8Var = this.b;
-        switch (b) {
-            case 0:
-                Long l = (Long) obj;
-                Runnable runnable = (Runnable) obj2;
-                Boolean bool = (Boolean) obj3;
-                long currentTimeMillis = System.currentTimeMillis();
-                xb8 xb8Var = sb8Var.x;
-                y40 y40Var = xb8Var.q2;
-                dfb dfbVar = (dfb) y40Var.c;
-                if (dfbVar != null) {
-                    dfbVar.firstFrameRendered = false;
-                    y40Var.a = false;
-                    dfbVar.setOnReadyListener(new pa8(runnable, currentTimeMillis, (byte) 1));
-                    ((web) xb8Var.u1).g(false);
-                    d79 d79Var = xb8Var.d0;
-                    if (d79Var != null) {
-                        d79Var.setAnimation(vb8Var.u);
-                    }
-                    if (xb8Var.v2 > 0 && l.longValue() > xb8Var.v2 - 1400) {
-                        l = 0L;
-                    }
-                    xb8Var.I0(l.longValue(), true);
-                    xb8Var.x3 = false;
-                    pm.i3(runnable, 400L);
-                    if (bool.booleanValue()) {
-                        xb8Var.W0(false);
-                        break;
-                    }
-                } else {
-                    ((web) xb8Var.u1).g(false);
-                    xb8Var.setActive(true);
-                    xb8Var.x3 = false;
-                    xb8Var.M0 = new mt2(runnable, (byte) 5);
-                    if (bool.booleanValue()) {
-                        xb8Var.W0(false);
-                    }
-                    pm.i3(runnable, 400L);
-                    break;
-                }
-                break;
-            default:
-                Long l2 = (Long) obj;
-                Runnable runnable2 = (Runnable) obj2;
-                Boolean bool2 = (Boolean) obj3;
-                long currentTimeMillis2 = System.currentTimeMillis();
-                xb8 xb8Var2 = sb8Var.x;
-                y40 y40Var2 = xb8Var2.q2;
-                dfb dfbVar2 = (dfb) y40Var2.c;
-                if (dfbVar2 != null) {
-                    dfbVar2.firstFrameRendered = false;
-                    y40Var2.a = false;
-                    dfbVar2.setOnReadyListener(new pa8(runnable2, currentTimeMillis2, (byte) 2));
-                    ((web) xb8Var2.u1).g(false);
-                    d79 d79Var2 = xb8Var2.d0;
-                    if (d79Var2 != null) {
-                        d79Var2.setAnimation(vb8Var.u);
-                    }
-                    if (xb8Var2.v2 > 0 && l2.longValue() > xb8Var2.v2 - 1400) {
-                        l2 = 0L;
-                    }
-                    xb8Var2.I0(l2.longValue(), true);
-                    xb8Var2.x3 = false;
-                    pm.i3(runnable2, 400L);
-                    if (bool2.booleanValue()) {
-                        xb8Var2.W0(false);
-                        break;
-                    }
-                } else {
-                    ((web) xb8Var2.u1).g(false);
-                    xb8Var2.setActive(true);
-                    xb8Var2.x3 = false;
-                    xb8Var2.M0 = new mt2(runnable2, (byte) 6);
-                    if (bool2.booleanValue()) {
-                        xb8Var2.W0(false);
-                    }
-                    pm.i3(runnable2, 400L);
-                    break;
-                }
-                break;
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        ob8 ob8Var = this.c;
+        TextureView textureView = ob8Var.m0;
+        if (ob8Var.p0 != null || surfaceTexture == null) {
+            return;
         }
+        jg4 jg4Var = new jg4(surfaceTexture, ob8Var.G0, ob8Var.L0, ob8Var.A0, this.a, this.b, i, i2);
+        ob8Var.p0 = jg4Var;
+        if (!this.a) {
+            jg4Var.f(ob8Var.N0, ob8Var.O0);
+            jg4 jg4Var2 = ob8Var.p0;
+            Matrix transform = textureView.getTransform(null);
+            int width = textureView.getWidth();
+            int height = textureView.getHeight();
+            pn0 pn0Var = jg4Var2.M;
+            if (pn0Var != null) {
+                Matrix matrix = pn0Var.v;
+                transform.invert(matrix);
+                float f = width;
+                float f2 = height;
+                matrix.preScale(f, f2);
+                matrix.postScale(1.0f / f, 1.0f / f2);
+                pn0Var.c(matrix);
+                jg4Var2.b(false, false, false);
+            }
+        }
+        ob8Var.p0.c(ob8Var);
+        jg4 jg4Var3 = ob8Var.p0;
+        jg4Var3.getClass();
+        jg4Var3.postRunnable(new gg4(jg4Var3, i, i2, (byte) 1));
+        ob8Var.p0.b(true, true, false);
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        ob8 ob8Var = this.c;
+        jg4 jg4Var = ob8Var.p0;
+        if (jg4Var == null) {
+            return true;
+        }
+        jg4Var.postRunnable(new hg4(jg4Var, (byte) 0));
+        ob8Var.p0 = null;
+        return true;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        ob8 ob8Var = this.c;
+        jg4 jg4Var = ob8Var.p0;
+        if (jg4Var != null) {
+            jg4Var.postRunnable(new gg4(jg4Var, i, i2, (byte) 1));
+            ob8Var.p0.b(false, true, false);
+            ob8Var.p0.postRunnable(new xp7(this, (byte) 27));
+        }
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

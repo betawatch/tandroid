@@ -1,69 +1,84 @@
 // default package
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class h30 extends FrameLayout {
+public final class h30 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ e40 b;
+    public final /* synthetic */ i30 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ h30(e40 e40Var, Activity activity, byte b) {
-        super(activity);
+    public /* synthetic */ h30(i30 i30Var, byte b) {
         this.a = b;
-        this.b = e40Var;
+        this.b = i30Var;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        TextView textView;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        e40 e40Var = this.b;
+        i30 i30Var = this.b;
         switch (b) {
             case 0:
-                View[] viewArr = e40Var.f2;
-                int E = qp8.E(248.0f, i3 - i, 4);
-                for (int i5 = 0; i5 < 5; i5++) {
-                    int M = (E * i5) + pm.M((i5 * 48) + 4);
-                    int M2 = pm.M(9.0f);
-                    View view = viewArr[i5];
-                    view.layout(M, M2, view.getMeasuredWidth() + M, viewArr[i5].getMeasuredHeight() + M2);
-                }
-                break;
-            case 1:
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-            case 2:
-                super.onLayout(z, i, i2, i3, i4);
-                t7 t7Var = e40Var.N1;
-                if (t7Var != null && (textView = e40Var.S1) != null) {
-                    int left = (textView.getLeft() - pm.M(4.0f)) - t7Var.getMeasuredWidth();
-                    t7Var.layout(left, t7Var.getTop(), t7Var.getMeasuredWidth() + left, t7Var.getBottom());
+                int i = i30Var.w + 1;
+                i30Var.w = i;
+                if (i != 1) {
+                    if (i == 2) {
+                        pm.i3(this, 2000L);
+                        break;
+                    }
+                } else {
+                    d40 d40Var = i30Var.L;
+                    d40Var.z2 = -1;
+                    d40Var.A2 = MediaController.x().y0.b0;
+                    i30Var.x = System.currentTimeMillis();
+                    pm.i3(this, 2000L);
+                    pm.h3(i30Var.I);
                     break;
                 }
                 break;
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 1:
-                e40 e40Var = this.b;
-                if (e40Var.a2.getTag() != null) {
-                    e40Var.M0(false, true);
-                }
-                return true;
-            case 2:
-                return true;
             default:
-                return super.onTouchEvent(motionEvent);
+                d40 d40Var2 = i30Var.L;
+                aof aofVar = MediaController.x().m0;
+                long U = aofVar == null ? 0L : aofVar.U();
+                if (U != 0 && U != -9223372036854775807L) {
+                    float f = d40Var2.A2;
+                    long currentTimeMillis = System.currentTimeMillis();
+                    long j = currentTimeMillis - i30Var.x;
+                    i30Var.x = currentTimeMillis;
+                    long j2 = currentTimeMillis - i30Var.y;
+                    int i2 = i30Var.w;
+                    float f2 = ((long) ((f * r2) - (j * (i2 == 1 ? 3L : i2 == 2 ? 6L : 12L)))) / U;
+                    if (f2 < 0.0f) {
+                        f2 = 0.0f;
+                    }
+                    d40Var2.A2 = f2;
+                    n57 n57Var = MediaController.x().y0;
+                    if (n57Var != null && n57Var.W3()) {
+                        d40Var2.S0(n57Var, false);
+                    }
+                    if (d40Var2.z2 == -1 && i30Var.w > 0) {
+                        if (j2 > 200 || d40Var2.A2 == 0.0f) {
+                            i30Var.y = currentTimeMillis;
+                            if (d40Var2.A2 == 0.0f) {
+                                MediaController.x().f0(MediaController.x().y0, 0.0f);
+                                aof aofVar2 = MediaController.x().m0;
+                                if (aofVar2 != null) {
+                                    aofVar2.f0();
+                                }
+                            } else {
+                                MediaController.x().f0(MediaController.x().y0, f2);
+                            }
+                        }
+                        if (i30Var.w > 0 && d40Var2.A2 > 0.0f) {
+                            pm.i3(i30Var.I, 16L);
+                            break;
+                        }
+                    }
+                } else {
+                    i30Var.x = System.currentTimeMillis();
+                    break;
+                }
+                break;
         }
     }
 }

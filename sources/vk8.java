@@ -1,157 +1,69 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.animation.AnimationUtils;
+import android.app.Activity;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class vk8 extends Drawable {
-    public final Paint a;
-    public final int b;
-    public boolean c;
-    public float d;
-    public long e;
-    public View f;
-    public int g = ws7.d4;
-    public float h = 300.0f;
+public final class vk8 extends nz0 {
+    public jgf R1;
+    public final hza S1;
+    public boolean T1;
+    public int U1;
 
-    public vk8(int i) {
-        this.b = pm.M(i);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(-1);
+    public vk8(Activity activity, ave aveVar, zsd zsdVar) {
+        super(activity, null, true, false, 2, aveVar);
+        p0(eve.u0(eve.U6, aveVar));
+        this.w = true;
+        this.h = false;
+        this.E1 = false;
+        this.D1 = pm.M(12.0f);
+        this.S1 = tza.m0(zsdVar.votes_graph, md6.M0(2131746650, null), 2, false);
+        a89 a89Var = this.m1;
+        int i = this.v0;
+        a89Var.setPadding(i, 0, i, pm.n);
+        this.m1.setClipToPadding(false);
+        this.m1.setSections(true);
+        t6 y = this.n1.y();
+        y.a(-1, R.drawable.ic_close_white);
+        y.setTranslationX(-pm.M(5.0f));
+        this.R1.O(false);
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (this.c != z) {
-            this.c = z;
-            if (!z2) {
-                this.d = z ? 1.0f : 0.0f;
+    public static int U0(int i, long j, int i2, x0 x0Var) {
+        sle sleVar = new sle();
+        sleVar.peer = rd7.w1(i).n1(j);
+        sleVar.msg_id = i2;
+        return ConnectionsManager.getInstance(i).sendRequestTyped(sleVar, new mc((byte) 0), new uk8(x0Var, (byte) 1));
+    }
+
+    @Override // nz0
+    public final z79 C0(a89 a89Var) {
+        jgf jgfVar = new jgf(a89Var, getContext(), this.a, 0, true, new uk8(this, (byte) 0), this.K0);
+        this.R1 = jgfVar;
+        jgfVar.r = false;
+        return jgfVar;
+    }
+
+    @Override // nz0
+    public final CharSequence F0() {
+        return md6.M0(2131746651, null);
+    }
+
+    @Override // ny0
+    public final void m0() {
+        super.m0();
+        try {
+            int u0 = eve.u0(eve.U6, this.K0);
+            if (this.T1 && u0 == this.U1) {
+                return;
             }
-            this.e = AnimationUtils.currentAnimationTimeMillis();
-            invalidateSelf();
+            this.T1 = true;
+            this.U1 = u0;
+            p0(u0);
+        } catch (Exception e) {
+            xc4.g(e, true);
         }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0062  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x009e  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x00e3  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x00a8  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0067  */
-    @Override // android.graphics.drawable.Drawable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        int i;
-        Canvas canvas2;
-        k78 k78Var;
-        long currentAnimationTimeMillis = AnimationUtils.currentAnimationTimeMillis();
-        long j = currentAnimationTimeMillis - this.e;
-        this.e = currentAnimationTimeMillis;
-        if (j > 18) {
-            j = 16;
-        }
-        boolean z = this.c;
-        if (z) {
-            float f = this.d;
-            if (f < 1.0f) {
-                float f2 = (j / this.h) + f;
-                this.d = f2;
-                if (f2 >= 1.0f) {
-                    this.d = 1.0f;
-                } else {
-                    View view = this.f;
-                    if (view != null) {
-                        view.invalidate();
-                    }
-                    invalidateSelf();
-                }
-                Rect bounds = getBounds();
-                i = this.g;
-                if (i != 255) {
-                    canvas.save();
-                    canvas2 = canvas;
-                } else {
-                    canvas2 = canvas;
-                    canvas2.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, i, 31);
-                }
-                canvas2.translate(of4.A(1.0f, this.d, pm.M(1.0f), bounds.centerX()), bounds.centerY());
-                float f3 = this.d * 500.0f;
-                float interpolation = f3 >= 100.0f ? t43.j.getInterpolation(f3 / 100.0f) * (-5.0f) : f3 < 484.0f ? (t43.j.getInterpolation((f3 - 100.0f) / 384.0f) * 95.0f) - 5.0f : 90.0f;
-                int i2 = this.b;
-                canvas2.scale((i2 * 1.45f) / pm.M(28.0f), (i2 * 1.5f) / pm.M(28.0f));
-                canvas2.rotate(interpolation);
-                k78Var = ave.r3;
-                if (k78Var != null) {
-                    Paint paint = this.a;
-                    k78Var.b(canvas2, paint, f3);
-                    canvas2.scale(1.0f, -1.0f);
-                    ave.r3.b(canvas2, paint, f3);
-                }
-                canvas2.restore();
-            }
-        }
-        if (!z) {
-            float f4 = this.d;
-            if (f4 > 0.0f) {
-                float f5 = f4 - (j / this.h);
-                this.d = f5;
-                if (f5 <= 0.0f) {
-                    this.d = 0.0f;
-                } else {
-                    View view2 = this.f;
-                    if (view2 != null) {
-                        view2.invalidate();
-                    }
-                    invalidateSelf();
-                }
-            }
-        }
-        Rect bounds2 = getBounds();
-        i = this.g;
-        if (i != 255) {
-        }
-        canvas2.translate(of4.A(1.0f, this.d, pm.M(1.0f), bounds2.centerX()), bounds2.centerY());
-        float f32 = this.d * 500.0f;
-        if (f32 >= 100.0f) {
-        }
-        int i22 = this.b;
-        canvas2.scale((i22 * 1.45f) / pm.M(28.0f), (i22 * 1.5f) / pm.M(28.0f));
-        canvas2.rotate(interpolation);
-        k78Var = ave.r3;
-        if (k78Var != null) {
-        }
-        canvas2.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return this.b;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return this.b;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.g = i;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
     }
 }

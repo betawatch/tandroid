@@ -1,44 +1,68 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Shader;
 import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ll3 extends View {
-    public final Paint a;
-    public final Matrix b;
-    public LinearGradient c;
-    public int d;
-    public float e;
-    public float f;
+public final /* synthetic */ class ll3 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Runnable b;
 
-    public ll3(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new Matrix();
+    public /* synthetic */ ll3(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.e + this.f, this.a);
-    }
-
-    public void setColor(int i) {
-        if (this.d != i) {
-            this.d = i;
-            int alpha = Color.alpha(i);
-            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{en2.p(i, (alpha * ws7.I3) / ws7.d4), en2.p(i, (alpha * ws7.V2) / ws7.d4), en2.p(i, (alpha * ws7.Z1) / ws7.d4), en2.p(i, 0)}, (float[]) null, Shader.TileMode.CLAMP);
-            this.c = linearGradient;
-            this.a.setShader(linearGradient);
-            this.c.setLocalMatrix(this.b);
-            invalidate();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        Runnable runnable = this.b;
+        switch (b) {
+            case 0:
+                runnable.run();
+                break;
+            case 1:
+                runnable.run();
+                break;
+            case 2:
+                runnable.run();
+                break;
+            case 3:
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+            case 4:
+                runnable.run();
+                break;
+            case 5:
+                runnable.run();
+                break;
+            case 6:
+                runnable.run();
+                break;
+            case 7:
+                runnable.run();
+                break;
+            case 8:
+                runnable.run();
+                break;
+            case 9:
+                runnable.run();
+                break;
+            case 10:
+                runnable.run();
+                break;
+            case 11:
+                runnable.run();
+                break;
+            case 12:
+                runnable.run();
+                break;
+            default:
+                runnable.run();
+                break;
         }
     }
 }

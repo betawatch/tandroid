@@ -1,48 +1,55 @@
 // default package
 
-import android.os.Bundle;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class s79 {
-    public static final String a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class s79 implements Runnable {
+    public final /* synthetic */ View a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ t79 e;
 
-    static {
-        String str = pjf.a;
-        a = "0";
+    public s79(t79 t79Var, View view, int i, float f, float f2) {
+        this.e = t79Var;
+        this.a = view;
+        this.b = i;
+        this.c = f;
+        this.d = f2;
     }
 
-    public static s79 a(Bundle bundle) {
-        String str = a;
-        int i = bundle.getInt(str, -1);
-        if (i == 0) {
-            String str2 = gj5.d;
-            a7i.f(bundle.getInt(str, -1) == 0);
-            return bundle.getBoolean(gj5.d, false) ? new gj5(bundle.getBoolean(gj5.e, false)) : new gj5();
+    @Override // java.lang.Runnable
+    public final void run() {
+        vv5 vv5Var = this.e.b;
+        a89 a89Var = (a89) vv5Var.b;
+        if (this == a89Var.U1) {
+            a89Var.U1 = null;
         }
-        if (i == 1) {
-            String str3 = dc8.c;
-            a7i.f(bundle.getInt(str, -1) == 1);
-            float f = bundle.getFloat(dc8.c, -1.0f);
-            return f == -1.0f ? new dc8() : new dc8(f);
+        View view = this.a;
+        if (view != null) {
+            a89Var.s1(view, 0.0f, 0.0f, false);
+            if (((a89) vv5Var.b).T1) {
+                return;
+            }
+            try {
+                view.playSoundEffect(0);
+            } catch (Exception unused) {
+            }
+            view.sendAccessibilityEvent(1);
+            int i = this.b;
+            if (i != -1) {
+                a89 a89Var2 = (a89) vv5Var.b;
+                o79 o79Var = a89Var2.X0;
+                if (o79Var != null) {
+                    o79Var.f(i, view);
+                    return;
+                }
+                p79 p79Var = a89Var2.Y0;
+                if (p79Var != null) {
+                    p79Var.g(this.c - view.getX(), this.d - view.getY(), i, view);
+                }
+            }
         }
-        if (i == 2) {
-            String str4 = hya.d;
-            a7i.f(bundle.getInt(str, -1) == 2);
-            int i2 = bundle.getInt(hya.d, 5);
-            float f2 = bundle.getFloat(hya.e, -1.0f);
-            return f2 == -1.0f ? new hya(i2) : new hya(i2, f2);
-        }
-        if (i != 3) {
-            qf6.j(loa.k(i, "Unknown RatingType: "));
-            return null;
-        }
-        String str5 = fye.d;
-        a7i.f(bundle.getInt(str, -1) == 3);
-        return bundle.getBoolean(fye.d, false) ? new fye(bundle.getBoolean(fye.e, false)) : new fye();
     }
-
-    public abstract boolean b();
-
-    public abstract Bundle c();
 }

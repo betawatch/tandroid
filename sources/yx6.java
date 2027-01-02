@@ -1,33 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.media.MediaRouter;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class yx6 extends pz6 {
-    public final String a;
-    public final xx6 b;
-
-    public yx6(String str, xx6 xx6Var) {
-        this.a = str;
-        this.b = xx6Var;
-    }
-
-    @Override // pz6
-    public final void f(int i) {
-        xx6 xx6Var;
-        String str = this.a;
-        if (str == null || (xx6Var = this.b) == null) {
-            return;
-        }
-        xx6Var.q(i, str);
-    }
-
-    @Override // pz6
-    public final void i(int i) {
-        xx6 xx6Var;
-        String str = this.a;
-        if (str == null || (xx6Var = this.b) == null) {
-            return;
-        }
-        xx6Var.r(i, str);
+public abstract class yx6 {
+    public static MediaRouter.VolumeCallback a(wx6 wx6Var) {
+        return new xx6(wx6Var);
     }
 }

@@ -1,38 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class i71 implements x06 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k71 b;
-    public final /* synthetic */ c71 c;
+import org.telegram.messenger.Utilities;
 
-    public /* synthetic */ i71(k71 k71Var, c71 c71Var, byte b) {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class i71 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b81 b;
+    public final /* synthetic */ p c;
+    public final /* synthetic */ q71 d;
+
+    public /* synthetic */ i71(b81 b81Var, p pVar, q71 q71Var, byte b) {
         this.a = b;
-        this.b = k71Var;
-        this.c = c71Var;
+        this.b = b81Var;
+        this.c = pVar;
+        this.d = q71Var;
     }
 
-    @Override // x06
-    public final void a(int i) {
-        byte b = this.a;
-        c71 c71Var = this.c;
-        k71 k71Var = this.b;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                c71Var.b = i;
-                k71Var.getMessagesController().n4.h(k71Var.e, k71Var.d);
-                pm.a4(k71Var.b);
+                Utilities.e.b(new i71(this.b, this.c, this.d, (byte) 1));
                 break;
             default:
-                if (i == 4) {
-                    k71Var.d.remove(c71Var);
-                    k71Var.e0();
-                } else {
-                    c71Var.b = i;
-                    pm.a4(k71Var.b);
-                }
-                k71Var.getMessagesController().n4.h(k71Var.e, k71Var.d);
+                this.b.m0(this.c, this.d);
                 break;
         }
     }

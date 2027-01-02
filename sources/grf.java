@@ -1,141 +1,61 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.animation.ValueAnimator;
 import android.view.View;
-import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class grf extends urf {
-    public boolean c0;
-    private final Path d0;
-    public final /* synthetic */ hrf e0;
+public final /* synthetic */ class grf implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ srf b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public grf(hrf hrfVar, Context context) {
-        super(context, null);
-        this.e0 = hrfVar;
-        this.d0 = new Path();
+    public /* synthetic */ grf(srf srfVar, byte b) {
+        this.a = b;
+        this.b = srfVar;
     }
 
-    @Override // urf
-    public final boolean d(MotionEvent motionEvent) {
-        Object j0 = ((hn6) this.e0).j0();
-        if (j0 instanceof gn6) {
-            return ((gn6) j0).c0(motionEvent, false);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        srf srfVar = this.b;
+        switch (b) {
+            case 0:
+                srfVar.getClass();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View[] viewArr = srfVar.e;
+                View view = viewArr[1];
+                if (view != null) {
+                    if (srfVar.H) {
+                        srfVar.F(view, (1.0f - floatValue) * viewArr[0].getMeasuredWidth());
+                        srfVar.F(viewArr[0], (-r0.getMeasuredWidth()) * floatValue);
+                    } else {
+                        srfVar.F(view, (1.0f - floatValue) * (-viewArr[0].getMeasuredWidth()));
+                        srfVar.F(viewArr[0], r0.getMeasuredWidth() * floatValue);
+                    }
+                    srfVar.c = floatValue;
+                    srfVar.x(true);
+                    irf irfVar = srfVar.Q;
+                    if (irfVar != null) {
+                        irfVar.w.invalidate();
+                        srfVar.Q.w.n1();
+                        srfVar.Q.invalidate();
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                srfVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                break;
+            case 2:
+                srfVar.R.onAnimationUpdate(valueAnimator);
+                srfVar.Q.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                srfVar.Q.w.n1();
+                srfVar.Q.invalidate();
+                break;
+            default:
+                srfVar.getClass();
+                srfVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                break;
         }
-        return false;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.c0) {
-            this.d0.rewind();
-            float O = pm.O(24.0f);
-            RectF rectF = pm.P;
-            rectF.set(0.0f, pm.m, getWidth(), getHeight());
-            this.d0.addRoundRect(rectF, O, O, Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(this.d0);
-        }
-        super.dispatchDraw(canvas);
-        if (this.c0) {
-            canvas.restore();
-        }
-    }
-
-    @Override // urf
-    public final boolean f(MotionEvent motionEvent) {
-        Object j0 = ((hn6) this.e0).j0();
-        if (j0 instanceof gn6) {
-            return ((gn6) j0).c0(motionEvent, true);
-        }
-        return false;
-    }
-
-    @Override // urf
-    public float getAvailableTranslationX() {
-        return getMeasuredWidth();
-    }
-
-    @Override // urf
-    public long getManualScrollDuration() {
-        return 320L;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-    }
-
-    @Override // urf
-    public final void r(View view, View view2, int i, int i2) {
-        this.e0.e0();
-    }
-
-    @Override // urf
-    public final void s() {
-        jl3 jl3Var;
-        hrf hrfVar = this.e0;
-        hn6 hn6Var = (hn6) hrfVar;
-        if (hn6Var.M != null) {
-            hn6Var.B0(hn6Var.c.getCurrentPosition(), true);
-            hn6Var.C0(false, 0.0f);
-        }
-        hn6Var.k0();
-        grf grfVar = hn6Var.c;
-        if (grfVar != null) {
-            int currentPosition = grfVar.getCurrentPosition();
-            hn6Var.p0(true);
-            if (currentPosition != 3) {
-                hn6Var.i0(3);
-            }
-            Integer num = hn6Var.P;
-            if (num != null && currentPosition == hn6Var.w && (jl3Var = hn6Var.Q) != null) {
-                jl3Var.Y4(num.intValue());
-                hn6Var.P = null;
-            }
-        }
-        if (hn6Var.y) {
-            hn6Var.y = false;
-            pm.h3(new cn6(hn6Var, (byte) 7));
-        }
-        hrfVar.e0();
-    }
-
-    @Override // android.view.View
-    public void setLayoutParams(ViewGroup.LayoutParams layoutParams) {
-        super.setLayoutParams(layoutParams);
-    }
-
-    public void setTabletLayout(boolean z) {
-        if (this.c0 == z) {
-            return;
-        }
-        this.c0 = z;
-        invalidate();
-    }
-
-    @Override // urf
-    public final void u(boolean z) {
-        hrf hrfVar = this.e0;
-        hn6 hn6Var = (hn6) hrfVar;
-        boolean z2 = !z;
-        if (hn6Var.M != null) {
-            float positionAnimated = hn6Var.c.getPositionAnimated();
-            hn6Var.C0(z2, positionAnimated);
-            if (!z) {
-                hn6Var.B0(Math.round(positionAnimated), true);
-            }
-        }
-        hn6Var.q0();
-        hn6Var.k0();
-        hn6Var.b.invalidate();
-        hrfVar.e0();
-        hrfVar.checkSystemBarColors();
     }
 }

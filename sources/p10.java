@@ -1,62 +1,121 @@
 // default package
 
-import android.media.AudioRecord;
-import android.os.SystemClock;
-import org.telegram.utils.recorder.audio.d;
+import android.util.JsonReader;
+import android.util.Log;
+import j$.util.DesugarArrays;
+import j$.util.Optional;
+import j$.util.function.Function$-CC;
+import java.io.File;
+import java.io.IOException;
+import java.io.StringReader;
+import java.util.function.Function;
+import java.util.regex.Pattern;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class p10 implements Runnable {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class p10 implements Function {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ d b;
 
-    public /* synthetic */ p10(d dVar, byte b) {
+    public /* synthetic */ p10(byte b) {
         this.a = b;
-        this.b = dVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    public final /* synthetic */ Function andThen(Function function) {
+        byte b = this.a;
+        return Function$-CC.$default$andThen(this, function);
+    }
+
+    @Override // java.util.function.Function
+    public final Object apply(Object obj) {
+        String lambda$poll$9;
+        int[] array;
+        long j;
         switch (this.a) {
             case 0:
-                d dVar = this.b;
-                try {
-                    if (dVar.n) {
-                        dVar.f(null);
-                        return;
-                    }
-                    byte b = 2;
-                    int minBufferSize = AudioRecord.getMinBufferSize(48000, 16, 2);
-                    if (minBufferSize <= 0) {
-                        minBufferSize = 7680;
-                    }
-                    int max = Math.max(minBufferSize << 1, 7680);
-                    AudioRecord audioRecord = new AudioRecord(0, 48000, 16, 2, max);
-                    dVar.p = audioRecord;
-                    if (audioRecord.getState() != 1) {
-                        throw new IllegalStateException("Unable to initialize AudioRecord");
-                    }
-                    dVar.p.startRecording();
-                    if (dVar.p.getRecordingState() != 3) {
-                        throw new IllegalStateException("Unable to start AudioRecord");
-                    }
-                    dVar.f.b("AudioRecord started: minBufferBytes=" + minBufferSize + ", bufferBytes=" + max + ", sessionId=" + dVar.p.getAudioSessionId());
-                    dVar.r = SystemClock.elapsedRealtime();
-                    i40 i40Var = dVar.g;
-                    ((e50) i40Var.c).i.post(new uu(i40Var, i40Var.a, (byte) 1));
-                    dVar.i.post(new p10(dVar, b));
-                    return;
-                } catch (Throwable th) {
-                    dVar.f(d.a(th));
-                    return;
-                }
+                return Integer.valueOf(Integer.bitCount(((Integer) obj).intValue()));
             case 1:
-                this.b.f(null);
-                return;
+                return Long.valueOf(pth.n((ylc) obj));
             case 2:
+                return Long.valueOf(((n57) obj).d1());
+            case 3:
+                lambda$poll$9 = ConferenceCall.lambda$poll$9((ConferenceCall.CallParticipant) obj);
+                return lambda$poll$9;
+            case 4:
+                String name = ((File) obj).getName();
+                name.getClass();
+                if (name.equals("trigger-type-anomaly")) {
+                    return 8;
+                }
+                return !name.equals("trigger-type-oom") ? 0 : 7;
+            case 5:
+                File file = (File) obj;
+                try {
+                    lz2 lz2Var = nz2.g;
+                    String f = nz2.f(file);
+                    lz2Var.getClass();
+                    try {
+                        JsonReader jsonReader = new JsonReader(new StringReader(f));
+                        try {
+                            ga0 h = lz2.h(jsonReader);
+                            jsonReader.close();
+                            return Optional.of(h);
+                        } catch (Throwable th) {
+                            try {
+                                jsonReader.close();
+                            } catch (Throwable th2) {
+                                th.addSuppressed(th2);
+                            }
+                            throw th;
+                        }
+                    } catch (IllegalStateException e) {
+                        throw new IOException(e);
+                    }
+                } catch (IOException e2) {
+                    Log.w("FirebaseCrashlytics", "Unable to read the Profiling Manager file ", e2);
+                    return Optional.empty();
+                }
+            case 6:
+                return Integer.valueOf(((n57) obj).j1());
+            case 7:
+                TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) obj;
+                if (channelParticipant == null) {
+                    return null;
+                }
+                return channelParticipant.banned_rights;
+            case 8:
+                return Long.valueOf(pth.n(((pwb) obj).peer));
+            case 9:
+                return Long.valueOf(pth.n(((pwb) obj).peer));
+            case 10:
+                return ((ox2) obj).a;
+            case 11:
+                array = DesugarArrays.stream(((String) obj).split(",")).mapToInt(new vn((byte) 8)).toArray();
+                return array;
+            case 12:
+                return String.valueOf((Long) obj);
+            case 13:
+                return rd7.X2((int[]) obj);
+            case 14:
+                String str = (String) obj;
+                Pattern pattern = Utilities.a;
+                try {
+                    j = Long.parseLong(str);
+                } catch (Exception unused) {
+                    j = 0;
+                }
+                return Long.valueOf(j);
+            case 15:
+                return ((ox2) obj).a;
             default:
-                this.b.c();
-                return;
+                return ((ybf) obj).b;
         }
+    }
+
+    public final /* synthetic */ Function compose(Function function) {
+        byte b = this.a;
+        return Function$-CC.$default$compose(this, function);
     }
 }

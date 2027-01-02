@@ -1,45 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ini extends asi {
-    private static final ini zzb;
-    private int zzd;
-    private String zze = "";
-    private isi zzf;
-    private isi zzg;
-    private boolean zzh;
-
-    static {
-        ini iniVar = new ini();
-        zzb = iniVar;
-        asi.e(ini.class, iniVar);
+public abstract class ini {
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = uoi.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    tag.d(String.valueOf(i2).length() + 15, i2, "negative size: ");
+                    return;
+                }
+                a = uoi.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            }
+            throw new IndexOutOfBoundsException(a);
+        }
     }
 
-    public ini() {
-        wti wtiVar = wti.d;
-        this.zzf = wtiVar;
-        this.zzg = wtiVar;
+    public static void b(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : uoi.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+        }
     }
 
-    @Override // asi
-    public final Object h(int i, asi asiVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return uoi.a("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
-        if (i2 == 2) {
-            return new xti(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001ဈ\u0000\u0002\u001b\u0003\u001b\u0004ဇ\u0001", new Object[]{"zzd", "zze", "zzf", lki.class, "zzg", pji.class, "zzh"});
+        if (i2 >= 0) {
+            return uoi.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
         }
-        if (i2 == 3) {
-            return new ini();
-        }
-        if (i2 == 4) {
-            return new bmi(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        tag.d(String.valueOf(i2).length() + 15, i2, "negative size: ");
+        return null;
     }
 }

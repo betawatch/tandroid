@@ -1,44 +1,37 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.ComposeShader;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.Shader;
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class jr2 extends gr2 {
-    public final gga d;
-    public final gga e;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class jr2 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ConferenceCall b;
+    public final /* synthetic */ long c;
 
-    public jr2() {
-        super((byte) 0);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        this.d = new gga(tileMode);
-        this.e = new gga(tileMode);
+    public /* synthetic */ jr2(ConferenceCall conferenceCall, long j, byte b) {
+        this.a = b;
+        this.b = conferenceCall;
+        this.c = j;
     }
 
-    @Override // x4g
-    public final void o0(Canvas canvas, l4g l4gVar) {
-        Paint paint = (Paint) this.a;
-        boolean r = r(l4gVar.k, l4gVar);
-        Bitmap bitmap = l4gVar.h;
-        gga ggaVar = this.d;
-        boolean c = r | ggaVar.c(bitmap);
-        Bitmap d = l4gVar.d();
-        gga ggaVar2 = this.e;
-        boolean c2 = c | ggaVar2.c(d);
-        BitmapShader bitmapShader = ggaVar.d;
-        Matrix matrix = l4gVar.c;
-        bitmapShader.setLocalMatrix(matrix);
-        ggaVar2.d.setLocalMatrix(matrix);
-        if (c2 || paint.getShader() == null) {
-            paint.setShader(new ComposeShader(ggaVar.d, new ComposeShader(ggaVar2.d, ((gga) this.b).d, PorterDuff.Mode.DST_IN), PorterDuff.Mode.SRC_OVER));
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, bvb bvbVar) {
+        byte b = this.a;
+        long j = this.c;
+        ConferenceCall conferenceCall = this.b;
+        switch (b) {
+            case 0:
+                conferenceCall.lambda$updateParticipants$11(j, tLObject, bvbVar);
+                break;
+            case 1:
+                conferenceCall.lambda$pull_outbound$6(j, tLObject, bvbVar);
+                break;
+            default:
+                conferenceCall.lambda$kick$13(j, tLObject, bvbVar);
+                break;
         }
-        c(canvas, l4gVar);
     }
 }

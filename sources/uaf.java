@@ -1,155 +1,63 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public class uaf extends FrameLayout implements tue {
-    public final wue a;
-    public final LinearLayout b;
-    public final TextView c;
-    public final TextView d;
-    public final TextView e;
-    public final ImageView f;
-    public final LinearLayout h;
-    public final xg2 n;
-    public final LinearLayout r;
-    public final ImageView s;
-    public final TextView w;
-
-    public uaf(Context context, wue wueVar) {
-        super(context);
-        this.a = wueVar;
-        setClipToPadding(false);
-        setPadding(pm.M(20.0f), pm.M(12.0f), pm.M(20.0f), pm.M(6.0f));
-        LinearLayout j = dd8.j(context, 0);
-        addView(j, g2i.e(-2, -2, 19));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(pm.r1("fonts/rextrabold.ttf"));
-        j.addView(textView, g2i.t(-2, -2, 19, 0, 0, 0, 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.b = linearLayout;
-        linearLayout.setOrientation(0);
-        linearLayout.setPadding(pm.M(6.0f), pm.M(1.0f), pm.M(2.0f), pm.M(1.0f));
-        u8i.a(linearLayout);
-        j.addView(linearLayout, g2i.d(-2, -2.0f, 19, -6.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTypeface(pm.r1("fonts/rextrabold.ttf"));
-        linearLayout.addView(textView2, g2i.t(-2, -2, 19, 0, 0, 0, 0));
-        ImageView imageView = new ImageView(context);
-        this.f = imageView;
-        imageView.setImageResource(R.drawable.arrows_select);
-        linearLayout.addView(imageView, g2i.t(16, 16, 19, 1, 0, 0, 0));
-        imageView.setTranslationY(pm.M(1.0f));
-        TextView textView3 = new TextView(context);
-        this.e = textView3;
-        textView3.setTextSize(1, 14.0f);
-        textView3.setTypeface(pm.r1("fonts/rextrabold.ttf"));
-        j.addView(textView3, g2i.t(-2, -2, 19, -6, 0, 0, 0));
-        LinearLayout linearLayout2 = new LinearLayout(context);
-        this.h = linearLayout2;
-        linearLayout2.setPadding(pm.M(4.0f), pm.M(3.0f), pm.M(4.0f), pm.M(3.0f));
-        linearLayout2.setClipToPadding(false);
-        linearLayout2.setOrientation(0);
-        xg2 xg2Var = new xg2(20, wueVar, context);
-        this.n = xg2Var;
-        xg2Var.b(ave.b7, ave.d7, ave.e7);
-        xg2Var.setDrawUnchecked(true);
-        xg2Var.a(false, false);
-        xg2Var.setDrawBackgroundAsArc(10);
-        linearLayout2.addView(xg2Var, g2i.t(22, 22, 16, 0, 0, 0, 0));
-        TextView textView4 = new TextView(context);
-        of4.x(textView4, ave.d5, wueVar, 1, 14.0f);
-        textView4.setText(rf6.M0(2131754992, null));
-        linearLayout2.addView(textView4, g2i.t(-2, -2, 16, 3, -1, 2, 0));
-        addView(linearLayout2, g2i.d(-2, -2.0f, 21, 0.0f, -3.0f, -6.0f, -3.0f));
-        u8i.b(linearLayout2, 0.025f, 1.5f);
-        LinearLayout linearLayout3 = new LinearLayout(context);
-        this.r = linearLayout3;
-        linearLayout3.setPadding(pm.M(6.0f), pm.M(3.0f), pm.M(6.0f), pm.M(3.0f));
-        linearLayout3.setOrientation(0);
-        linearLayout3.setVisibility(8);
-        addView(linearLayout3, g2i.d(-2, -2.0f, 53, 0.0f, 0.0f, -6.0f, 0.0f));
-        u8i.b(linearLayout3, 0.025f, 1.5f);
-        ImageView imageView2 = new ImageView(context);
-        this.s = imageView2;
-        imageView2.setImageResource(R.drawable.mini_replace2);
-        linearLayout3.addView(imageView2, g2i.t(-2, -2, 16, 0, 0, 4, 0));
-        TextView textView5 = new TextView(context);
-        this.w = textView5;
-        textView5.setTextSize(1, 14.0f);
-        textView5.setTypeface(pm.o());
-        textView5.setText(rf6.M0(2131755000, null));
-        linearLayout3.addView(textView5, g2i.r(-2, -2, 16));
-        updateColors();
+public final class uaf extends yef {
+    static {
+        yef.h(new uaf());
     }
 
-    public final void a(CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, View.OnClickListener onClickListener, boolean z, View.OnClickListener onClickListener2, View.OnClickListener onClickListener3) {
-        this.c.setText(charSequence);
-        this.d.setText(charSequence2);
-        this.e.setText(charSequence3);
-        this.f.setVisibility(onClickListener != null ? 0 : 8);
-        LinearLayout linearLayout = this.b;
-        linearLayout.setOnClickListener(onClickListener);
-        linearLayout.setClickable(onClickListener != null);
-        this.n.a(z, false);
-        int i = onClickListener2 != null ? 0 : 8;
-        LinearLayout linearLayout2 = this.h;
-        linearLayout2.setVisibility(i);
-        linearLayout2.setOnClickListener(onClickListener2);
-        int i2 = onClickListener3 != null ? 0 : 8;
-        LinearLayout linearLayout3 = this.r;
-        linearLayout3.setVisibility(i2);
-        linearLayout3.setOnClickListener(new kpe(this, onClickListener3, (byte) 6));
-        updateColors();
+    public static zef i(int i, String str, String str2, String str3, saf safVar) {
+        return j(i, str, str2, str3, safVar, false, null, null);
     }
 
-    @Override // tue
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ave.A6));
-        hashSet.add(Integer.valueOf(ave.F6));
-        hashSet.add(Integer.valueOf(ave.c6));
-        hashSet.add(Integer.valueOf(ave.xi));
+    public static zef j(int i, String str, String str2, String str3, View.OnClickListener onClickListener, boolean z, View.OnClickListener onClickListener2, a0 a0Var) {
+        zef M = zef.M(uaf.class);
+        M.d = i;
+        M.m = str;
+        M.n = str2;
+        M.o = str3;
+        M.E = onClickListener;
+        M.e = z;
+        M.F = onClickListener2;
+        M.H = a0Var;
+        return M;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    @Override // yef
+    public final void b(View view, zef zefVar, boolean z, jgf jgfVar, ogf ogfVar) {
+        vaf vafVar = (vaf) view;
+        CharSequence charSequence = zefVar.m;
+        CharSequence charSequence2 = zefVar.n;
+        CharSequence charSequence3 = zefVar.o;
+        View.OnClickListener onClickListener = zefVar.E;
+        boolean z2 = zefVar.e;
+        View.OnClickListener onClickListener2 = zefVar.F;
+        Object obj = zefVar.H;
+        vafVar.a(charSequence, charSequence2, charSequence3, onClickListener, z2, onClickListener2, obj instanceof View.OnClickListener ? (View.OnClickListener) obj : null);
     }
 
-    public void updateColors() {
-        int i = ave.A6;
-        wue wueVar = this.a;
-        this.c.setTextColor(ave.u0(i, wueVar));
-        int i2 = ave.F6;
-        this.d.setTextColor(ave.u0(i2, wueVar));
-        this.e.setTextColor(ave.u0(i, wueVar));
-        this.f.setColorFilter(new PorterDuffColorFilter(ave.u0(i2, wueVar), PorterDuff.Mode.MULTIPLY));
-        LinearLayout linearLayout = this.b;
-        linearLayout.setBackground(linearLayout.isClickable() ? ave.W(ave.q1(0.1f, ave.v0(null, i2, false)), pm.M(10.0f), pm.M(10.0f)) : null);
-        if (linearLayout.isClickable()) {
-            u8i.a(linearLayout);
-        } else {
-            linearLayout.setStateListAnimator(null);
-        }
-        this.h.setBackground(ave.W(ave.u0(ave.c6, wueVar), 24, 24));
-        int i3 = ave.xi;
-        this.s.setColorFilter(new PorterDuffColorFilter(ave.u0(i3, wueVar), PorterDuff.Mode.SRC_IN));
-        this.w.setTextColor(ave.u0(i3, wueVar));
-        this.r.setBackground(ave.W(ave.q1(0.1f, ave.u0(i3, wueVar)), pm.M(8.0f), pm.M(8.0f)));
+    @Override // yef
+    public final boolean c(zef zefVar, zef zefVar2) {
+        return TextUtils.equals(zefVar.m, zefVar2.m) && TextUtils.equals(zefVar.n, zefVar2.n) && TextUtils.equals(zefVar.o, zefVar2.o) && zefVar.F == zefVar2.F;
+    }
+
+    @Override // yef
+    public final View d(Context context, a89 a89Var, int i, ave aveVar) {
+        return new vaf(context, aveVar);
+    }
+
+    @Override // yef
+    public final boolean e(zef zefVar, zef zefVar2) {
+        return zefVar.d == zefVar2.d;
+    }
+
+    @Override // yef
+    public final boolean f() {
+        return false;
     }
 }

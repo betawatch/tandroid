@@ -1,42 +1,42 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class o9b implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class o9b extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ v9b b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
+    public final /* synthetic */ g9b b;
 
-    public /* synthetic */ o9b(v9b v9bVar, float f, float f2, byte b) {
+    public /* synthetic */ o9b(g9b g9bVar, byte b) {
         this.a = b;
-        this.b = v9bVar;
-        this.c = f;
-        this.d = f2;
+        this.b = g9bVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        float f = this.d;
-        float f2 = this.c;
-        v9b v9bVar = this.b;
+        g9b g9bVar = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                v9bVar.setScrollY((int) pm.V1(f2, 0.0f, floatValue));
-                u9b u9bVar = v9bVar.e0;
-                u9bVar.x = pm.V1(f, 0.0f, floatValue);
-                u9bVar.invalidate();
+                super.onAnimationEnd(animator);
+                v9b v9bVar = g9bVar.b;
+                ef9 ef9Var = v9bVar.x1;
+                if (ef9Var != null) {
+                    ef9Var.b();
+                    v9bVar.w.removeView(v9bVar.x1);
+                }
+                v9bVar.x1 = null;
+                v9bVar.U();
                 break;
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                v9bVar.setScrollY((int) pm.V1(f2, Math.min((v9bVar.getMeasuredHeight() - v9bVar.x0) - pm.M(64.0f), v9bVar.u0.getBottom() - v9bVar.getMeasuredHeight()), floatValue2));
-                u9b u9bVar2 = v9bVar.e0;
-                u9bVar2.x = pm.V1(f, 1.0f, floatValue2);
-                u9bVar2.invalidate();
+                super.onAnimationEnd(animator);
+                ef9 ef9Var2 = g9bVar.b.x1;
+                if (ef9Var2 != null) {
+                    ef9Var2.a(true);
+                    break;
+                }
                 break;
         }
     }

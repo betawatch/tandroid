@@ -1,63 +1,67 @@
 // default package
 
-import android.app.Activity;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import org.telegram.messenger.beta.R;
+import android.os.SystemClock;
+import android.view.View;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class tw1 extends jz1 {
-    public final /* synthetic */ ChatActivityEnterView J;
+public final class tw1 extends npf {
+    public long n0;
+    public final /* synthetic */ ChatActivityEnterView o0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tw1(ChatActivityEnterView chatActivityEnterView, Activity activity) {
-        super(activity);
-        this.J = chatActivityEnterView;
+    public tw1(ChatActivityEnterView chatActivityEnterView, Context context) {
+        super(context);
+        this.o0 = chatActivityEnterView;
     }
 
-    @Override // jz1, android.widget.ImageView, android.view.View
+    @Override // npf, android.view.View
     public final void onDraw(Canvas canvas) {
-        ChatActivityEnterView chatActivityEnterView = this.J;
-        Paint paint = chatActivityEnterView.I2;
-        float[] fArr = chatActivityEnterView.f7;
-        float[] fArr2 = chatActivityEnterView.e7;
-        float f = ChatActivityEnterView.s9;
-        if (!chatActivityEnterView.s0()) {
-            super.onDraw(canvas);
-            if (getTag() == null || chatActivityEnterView.h2 == null || chatActivityEnterView.a1 || this.x || cw6.e0(chatActivityEnterView.U).y0[0].isEmpty() || paint == null) {
-                return;
+        Canvas canvas2;
+        int i;
+        ChatActivityEnterView chatActivityEnterView = this.o0;
+        boolean q3 = chatActivityEnterView.q3();
+        this.a0 = q3;
+        if (q3) {
+            this.b0 = chatActivityEnterView.G2;
+            if (getVideoLength() > 1000) {
+                setMinProgressDiff(1000.0f / getVideoLength());
             }
-            canvas.drawCircle(pm.M(9.0f) + (getWidth() / 2), (getHeight() / 2) - pm.M(8.0f), pm.M(5.0f), paint);
+        }
+        if (!this.a0) {
+            this.n0 = 0L;
+            super.onDraw(canvas);
             return;
         }
-        if (chatActivityEnterView.d7 == null) {
-            a79 a79Var = new a79(R.raw.chat_audio_record_delete_outline, pm.M(28.0f), pm.M(28.0f), false, null);
-            chatActivityEnterView.d7 = a79Var;
-            a79Var.F(true);
-            chatActivityEnterView.d7.q0 = false;
-            int M0 = chatActivityEnterView.M0(ave.Pf);
-            a79 a79Var2 = chatActivityEnterView.d7;
-            a79Var2.d0 = true;
-            a79Var2.M(M0, "Cup Grey");
-            chatActivityEnterView.d7.M(M0, "Box_Grey 2");
-            chatActivityEnterView.d7.M(M0, "Box Grey");
-            chatActivityEnterView.d7.j();
-            chatActivityEnterView.d7.N(this);
-            chatActivityEnterView.d7.P(true, 0.0f);
+        long uptimeMillis = SystemClock.uptimeMillis();
+        if (this.n0 == 0 || getAlpha() <= 0.0f) {
+            this.n0 = uptimeMillis;
         }
-        a79 a79Var3 = chatActivityEnterView.d7;
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float scaleX = getScaleX() != 0.0f ? getScaleX() : 1.0f;
-        float scaleY = getScaleY() != 0.0f ? getScaleY() : 1.0f;
-        if (chatActivityEnterView.m0(chatActivityEnterView.d2, fArr2) && chatActivityEnterView.m0(this, fArr)) {
-            width = vp1.x(fArr2[0], fArr[0], scaleX, width);
+        float interpolation = q33.g.getInterpolation(Utilities.i((uptimeMillis - this.n0) / 180.0f, 1.0f, 0.0f));
+        if (interpolation < 1.0f) {
+            canvas2 = canvas;
+            i = canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (interpolation * 255.0f));
+        } else {
+            canvas2 = canvas;
+            i = -1;
         }
-        float M = pm.M(14.0f) / scaleX;
-        float M2 = pm.M(14.0f) / scaleY;
-        a79Var3.setBounds(Math.round(width - M), Math.round(height - M2), Math.round(width + M), Math.round(height + M2));
-        a79Var3.draw(canvas);
+        super.onDraw(canvas2);
+        chatActivityEnterView.B0(canvas2, this);
+        if (i >= 0) {
+            canvas2.restoreToCount(i);
+            invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onVisibilityChanged(View view, int i) {
+        super.onVisibilityChanged(view, i);
+        if (i != 0) {
+            this.n0 = 0L;
+        }
     }
 }

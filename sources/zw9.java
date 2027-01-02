@@ -1,72 +1,29 @@
 // default package
 
-import java.nio.ByteBuffer;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class zw9 extends g2 {
-    public static final /* synthetic */ lh3 n;
-    public static final /* synthetic */ lh3 r;
-    public static final /* synthetic */ lh3 s;
-    public static final /* synthetic */ lh3 w;
-    public long e;
-    public long[] f;
-    public int h;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class zw9 extends p89 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qo0 b;
 
-    static {
-        ma4 ma4Var = new ma4(zw9.class, "SampleSizeBox.java");
-        n = ma4Var.e(ma4Var.d("getSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
-        ma4Var.e(ma4Var.d("setSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "long", "sampleSize", "void"));
-        ma4Var.e(ma4Var.d("getSampleSizeAtIndex", "com.coremedia.iso.boxes.SampleSizeBox", "int", "index", "long"));
-        r = ma4Var.e(ma4Var.d("getSampleCount", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
-        ma4Var.e(ma4Var.d("getSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "[J"));
-        s = ma4Var.e(ma4Var.d("setSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "[J", "sampleSizes", "void"));
-        w = ma4Var.e(ma4Var.d("toString", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "java.lang.String"));
+    public /* synthetic */ zw9(qo0 qo0Var, byte b) {
+        this.a = b;
+        this.b = qo0Var;
     }
 
-    @Override // g2, y1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        this.e = i1i.g(byteBuffer);
-        int a = j7h.a(i1i.g(byteBuffer));
-        this.h = a;
-        if (this.e == 0) {
-            this.f = new long[a];
-            for (int i = 0; i < this.h; i++) {
-                this.f[i] = i1i.g(byteBuffer);
-            }
+    @Override // p89
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        qo0 qo0Var = this.b;
+        switch (b) {
+            case 0:
+                ((mj3) qo0Var.c).T();
+                break;
+            default:
+                ((mj3) qo0Var.c).T();
+                break;
         }
-    }
-
-    @Override // g2, y1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt((int) this.e);
-        if (this.e != 0) {
-            byteBuffer.putInt(this.h);
-            return;
-        }
-        byteBuffer.putInt(this.f.length);
-        long[] jArr = this.f;
-        for (long j : jArr) {
-            byteBuffer.putInt((int) j);
-        }
-    }
-
-    @Override // y1
-    public final long getContentSize() {
-        return (this.e == 0 ? this.f.length << 2 : 0) + 12;
-    }
-
-    public final String toString() {
-        sca b = ma4.b(w, this, this);
-        ng9.a().getClass();
-        ng9.b(b);
-        StringBuilder sb = new StringBuilder("SampleSizeBox[sampleSize=");
-        vp1.q(ma4.b(n, this, this));
-        sb.append(this.e);
-        sb.append(";sampleCount=");
-        vp1.q(ma4.b(r, this, this));
-        return zo6.r(sb, this.e > 0 ? this.h : this.f.length, "]");
     }
 }

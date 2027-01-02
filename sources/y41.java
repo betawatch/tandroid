@@ -1,21 +1,83 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final class y41 {
-    public final Object a;
-    public final String b;
+    public static volatile y41[] g = new y41[4];
+    public static final Object[] h = new Object[4];
+    public final int a;
+    public long b;
+    public ded c;
+    public final ArrayList d = new ArrayList();
+    public boolean e;
+    public boolean f;
 
-    public y41(Object obj, String str) {
-        this.a = obj;
-        this.b = str;
+    static {
+        for (int i = 0; i < 4; i++) {
+            h[i] = new Object();
+        }
     }
 
-    public final String a() {
-        return "[" + this.b + ", " + b51.i(this.a.getClass()) + "]";
+    public y41(int i) {
+        this.a = i;
     }
 
-    public final String toString() {
-        return a();
+    public static y41 a(int i) {
+        y41 y41Var;
+        y41 y41Var2 = g[i];
+        if (y41Var2 != null) {
+            return y41Var2;
+        }
+        synchronized (h[i]) {
+            y41Var = g[i];
+            if (y41Var == null) {
+                y41[] y41VarArr = g;
+                y41 y41Var3 = new y41(i);
+                y41VarArr[i] = y41Var3;
+                y41Var = y41Var3;
+            }
+        }
+        return y41Var;
+    }
+
+    public final void b() {
+        this.f = false;
+        c(null);
+    }
+
+    public final void c(xjf xjfVar) {
+        boolean z;
+        if (xjfVar != null) {
+            this.d.add(xjfVar);
+        }
+        if (this.e) {
+            return;
+        }
+        if (System.currentTimeMillis() - this.b > 60000 || !(z = this.f)) {
+            this.e = true;
+            ConnectionsManager.getInstance(this.a).sendRequest(new jwd((byte) 5), new jg(this, (byte) 8));
+        } else if (z) {
+            d();
+        }
+    }
+
+    public final void d() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i >= arrayList.size()) {
+                arrayList.clear();
+                jq7.f(this.a).k(jq7.h4, new Object[0]);
+                return;
+            } else {
+                if (arrayList.get(i) != null) {
+                    ((xjf) arrayList.get(i)).a(this.c);
+                }
+                i++;
+            }
+        }
     }
 }

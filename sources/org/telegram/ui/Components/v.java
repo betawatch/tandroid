@@ -10,7 +10,7 @@ import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class v extends FrameLayout {
     public boolean a;
@@ -63,26 +63,26 @@ public final class v extends FrameLayout {
         drawable.draw(canvas);
         RectF rectF = this.b;
         if (f != 1.0f) {
-            ave.q0.setColor(-1);
+            eve.q0.setColor(-1);
             rectF.set(editorAlert.v0, editorAlert.u0 + M2, getMeasuredWidth() - editorAlert.v0, pm.M(24.0f) + editorAlert.u0 + M2);
-            canvas.drawRoundRect(rectF, pm.M(12.0f) * f, pm.M(12.0f) * f, ave.q0);
+            canvas.drawRoundRect(rectF, pm.M(12.0f) * f, pm.M(12.0f) * f, eve.q0);
         }
         int M4 = pm.M(36.0f);
         rectF.set((getMeasuredWidth() - M4) / 2, M, (getMeasuredWidth() + M4) / 2, pm.M(4.0f) + M);
-        ave.q0.setColor(-1973016);
-        ave.q0.setAlpha((int) (editorAlert.l1.getAlpha() * 255.0f));
-        canvas.drawRoundRect(rectF, pm.M(2.0f), pm.M(2.0f), ave.q0);
+        eve.q0.setColor(-1973016);
+        eve.q0.setAlpha((int) (editorAlert.l1.getAlpha() * 255.0f));
+        canvas.drawRoundRect(rectF, pm.M(2.0f), pm.M(2.0f), eve.q0);
         if (i > 0) {
-            ave.q0.setColor(ave.v0(null, ave.b5, false));
-            canvas.drawRect(editorAlert.v0, pm.m - i, getMeasuredWidth() - editorAlert.v0, pm.m, ave.q0);
+            eve.q0.setColor(eve.v0(null, eve.b5, false));
+            canvas.drawRect(editorAlert.v0, pm.m - i, getMeasuredWidth() - editorAlert.v0, pm.m, eve.q0);
         }
         boolean z = i > pm.m / 2;
         Boolean bool = this.c;
         if (bool == null || bool.booleanValue() != z) {
-            int i9 = ave.b5;
+            int i9 = eve.b5;
             int i10 = ThemeEditorView.EditorAlert.F1;
-            boolean z2 = pm.B(ave.u0(i9, editorAlert.K0)) > 0.721f;
-            boolean z3 = pm.B(ave.s(ave.u0(ave.m8, editorAlert.K0), 855638016)) > 0.721f;
+            boolean z2 = pm.B(eve.u0(i9, editorAlert.K0)) > 0.721f;
+            boolean z3 = pm.B(eve.s(eve.u0(eve.m8, editorAlert.K0), 855638016)) > 0.721f;
             this.c = Boolean.valueOf(z);
             if (!z) {
                 z2 = z3;
@@ -107,7 +107,7 @@ public final class v extends FrameLayout {
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         int i5 = ThemeEditorView.EditorAlert.F1;
-        this.d.B0();
+        this.d.C0();
     }
 
     @Override // android.widget.FrameLayout, android.view.View

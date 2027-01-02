@@ -1,104 +1,205 @@
 // default package
 
-import java.lang.reflect.Array;
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.LinkedList;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.view.View;
+import android.widget.HorizontalScrollView;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class mj5 {
-    public static final String[] a = {"UPPER", "LOWER", "DIGIT", "MIXED", "PUNCT"};
-    public static final int[][] b = {new int[]{0, 327708, 327710, 327709, 656318}, new int[]{590318, 0, 327710, 327709, 656318}, new int[]{262158, 590300, 0, 590301, 932798}, new int[]{327709, 327708, 656318, 0, 327710}, new int[]{327711, 656380, 656382, 656381, 0}};
-    public static final int[][] c;
-    public static final int[][] d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class mj5 extends HorizontalScrollView {
+    public static final RectF w = new RectF();
+    public final ave a;
+    public final un b;
+    public final un c;
+    public final LinearLayout d;
+    public final Paint e;
+    public final TextPaint f;
+    public boolean h;
+    public int n;
+    private final Path r;
+    private final Path s;
 
-    static {
-        int[][] iArr;
-        int[][] iArr2;
-        int[][] iArr3;
-        Class cls = Integer.TYPE;
-        int[][] iArr4 = (int[][]) Array.newInstance((Class<?>) cls, 5, 256);
-        c = iArr4;
-        iArr4[0][32] = 1;
-        int i = 65;
-        while (true) {
-            iArr = c;
-            if (i > 90) {
-                break;
+    public mj5(Context context, ave aveVar) {
+        super(context);
+        final byte b = 1;
+        this.e = new Paint(1);
+        TextPaint textPaint = new TextPaint(1);
+        this.f = textPaint;
+        this.r = new Path();
+        this.s = new Path();
+        this.a = aveVar;
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.d = linearLayout;
+        final byte b2 = 0;
+        linearLayout.setLayerType(0, null);
+        linearLayout.setOrientation(0);
+        addView(linearLayout, f2i.x(-1, -1, 8388611));
+        textPaint.setTextSize(pm.M(13.0f));
+        textPaint.setTypeface(pm.o());
+        un unVar = new un(new Runnable(this) { // from class: lj5
+            public final /* synthetic */ mj5 b;
+
+            {
+                this.b = this;
             }
-            iArr[0][i] = i - 63;
-            i++;
-        }
-        iArr[1][32] = 1;
-        int i2 = 97;
-        while (true) {
-            iArr2 = c;
-            if (i2 > 122) {
-                break;
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b3 = b2;
+                int i = 0;
+                mj5 mj5Var = this.b;
+                switch (b3) {
+                    case 0:
+                        mj5Var.invalidate();
+                        LinearLayout linearLayout2 = mj5Var.d;
+                        linearLayout2.invalidate();
+                        while (i < linearLayout2.getChildCount()) {
+                            linearLayout2.getChildAt(i).invalidate();
+                            i++;
+                        }
+                        break;
+                    default:
+                        mj5Var.invalidate();
+                        LinearLayout linearLayout3 = mj5Var.d;
+                        linearLayout3.invalidate();
+                        while (i < linearLayout3.getChildCount()) {
+                            linearLayout3.getChildAt(i).invalidate();
+                            i++;
+                        }
+                        break;
+                }
             }
-            iArr2[1][i2] = i2 - 95;
-            i2++;
-        }
-        iArr2[2][32] = 1;
-        int i3 = 48;
-        while (true) {
-            iArr3 = c;
-            if (i3 > 57) {
-                break;
+        });
+        this.b = unVar;
+        unVar.g = 180L;
+        un unVar2 = new un(new Runnable(this) { // from class: lj5
+            public final /* synthetic */ mj5 b;
+
+            {
+                this.b = this;
             }
-            iArr3[2][i3] = i3 - 46;
-            i3++;
-        }
-        int[] iArr5 = iArr3[2];
-        iArr5[44] = 12;
-        iArr5[46] = 13;
-        int[] iArr6 = {0, 32, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 27, 28, 29, 30, 31, 64, 92, 94, 95, 96, ws7.H1, ws7.J1, ws7.K1};
-        for (int i4 = 0; i4 < 28; i4++) {
-            c[3][iArr6[i4]] = i4;
-        }
-        int[] iArr7 = {0, 13, 0, 0, 0, 0, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 58, 59, 60, 61, 62, 63, 91, 93, 123, ws7.I1};
-        for (int i5 = 0; i5 < 31; i5++) {
-            int i6 = iArr7[i5];
-            if (i6 > 0) {
-                c[4][i6] = i5;
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b3 = b;
+                int i = 0;
+                mj5 mj5Var = this.b;
+                switch (b3) {
+                    case 0:
+                        mj5Var.invalidate();
+                        LinearLayout linearLayout2 = mj5Var.d;
+                        linearLayout2.invalidate();
+                        while (i < linearLayout2.getChildCount()) {
+                            linearLayout2.getChildAt(i).invalidate();
+                            i++;
+                        }
+                        break;
+                    default:
+                        mj5Var.invalidate();
+                        LinearLayout linearLayout3 = mj5Var.d;
+                        linearLayout3.invalidate();
+                        while (i < linearLayout3.getChildCount()) {
+                            linearLayout3.getChildAt(i).invalidate();
+                            i++;
+                        }
+                        break;
+                }
             }
-        }
-        int[][] iArr8 = (int[][]) Array.newInstance((Class<?>) cls, 6, 6);
-        d = iArr8;
-        for (int[] iArr9 : iArr8) {
-            Arrays.fill(iArr9, -1);
-        }
-        int[][] iArr10 = d;
-        iArr10[0][4] = 0;
-        int[] iArr11 = iArr10[1];
-        iArr11[4] = 0;
-        iArr11[0] = 28;
-        iArr10[3][4] = 0;
-        int[] iArr12 = iArr10[2];
-        iArr12[4] = 0;
-        iArr12[0] = 15;
+        });
+        this.c = unVar2;
+        unVar2.g = 180L;
+        setVerticalScrollBarEnabled(false);
+        setHorizontalScrollBarEnabled(false);
     }
 
-    public static LinkedList a(LinkedList linkedList) {
-        LinkedList linkedList2 = new LinkedList();
-        Iterator it = linkedList.iterator();
-        while (it.hasNext()) {
-            h3b h3bVar = (h3b) it.next();
-            Iterator it2 = linkedList2.iterator();
-            while (true) {
-                if (!it2.hasNext()) {
-                    linkedList2.addFirst(h3bVar);
-                    break;
-                }
-                h3b h3bVar2 = (h3b) it2.next();
-                if (!h3bVar2.c(h3bVar)) {
-                    if (h3bVar.c(h3bVar2)) {
-                        it2.remove();
-                    }
-                }
+    public final void a(int i, boolean z) {
+        this.n = i;
+        LinearLayout linearLayout = this.d;
+        boolean z2 = !z;
+        this.b.f(z2, linearLayout.getChildAt(i).getLeft());
+        this.c.f(z2, linearLayout.getChildAt(i).getRight());
+    }
+
+    public final void b(ArrayList arrayList, ag7 ag7Var) {
+        LinearLayout linearLayout = this.d;
+        linearLayout.removeAllViews();
+        for (int i = 0; i < arrayList.size(); i++) {
+            CharSequence charSequence = (CharSequence) arrayList.get(i);
+            wb wbVar = new wb(getContext(), (byte) 18);
+            wbVar.setDrawingCacheEnabled(false);
+            wbVar.setOnClickListener(new ag((Object) this, i, (Object) ag7Var, (byte) 8));
+            wbVar.setPadding(pm.M(12.0f), pm.M(5.0f), pm.M(12.0f), pm.M(5.0f));
+            LinearLayout.LayoutParams o = f2i.o(-2, -2);
+            if (i < arrayList.size() - 1) {
+                o.rightMargin = pm.M(4.0f);
+            }
+            wbVar.b = new tre(charSequence, this.f);
+            linearLayout.addView(wbVar, o);
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float c = this.b.c();
+        float c2 = this.c.c();
+        float measuredHeight = getMeasuredHeight();
+        RectF rectF = w;
+        rectF.set(c, 0.0f, c2, measuredHeight);
+        this.r.rewind();
+        Path path = this.r;
+        float M = pm.M(13.0f);
+        float M2 = pm.M(13.0f);
+        Path.Direction direction = Path.Direction.CW;
+        path.addRoundRect(rectF, M, M2, direction);
+        this.r.close();
+        this.s.rewind();
+        Path path2 = this.s;
+        LinearLayout linearLayout = this.d;
+        path2.addRect(0.0f, 0.0f, linearLayout.getMeasuredWidth(), getMeasuredHeight(), direction);
+        this.s.addRoundRect(rectF, pm.M(13.0f), pm.M(13.0f), Path.Direction.CCW);
+        this.s.close();
+        boolean z = this.h;
+        ave aveVar = this.a;
+        int q1 = z ? eve.q1(0.1f, eve.u0(eve.xi, aveVar)) : eve.u0(eve.s6, aveVar) & 520093695;
+        Paint paint = this.e;
+        paint.setColor(q1);
+        canvas.drawPath(this.r, paint);
+        int u0 = eve.u0(eve.s6, aveVar);
+        TextPaint textPaint = this.f;
+        textPaint.setColor(u0);
+        canvas.save();
+        canvas.clipPath(this.s);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+        textPaint.setColor(this.h ? eve.u0(eve.xi, aveVar) : eve.u0(eve.S8, aveVar));
+        canvas.save();
+        canvas.clipPath(this.r);
+        for (int i = 0; i < linearLayout.getChildCount(); i++) {
+            View childAt = linearLayout.getChildAt(i);
+            if (rectF.right >= childAt.getLeft() && rectF.left <= childAt.getRight()) {
+                canvas.save();
+                canvas.translate(childAt.getLeft(), childAt.getTop());
+                childAt.draw(canvas);
+                canvas.restore();
             }
         }
-        return linkedList2;
+        canvas.restore();
+    }
+
+    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        a(this.n, false);
+    }
+
+    public void setAccent(boolean z) {
+        this.h = z;
     }
 }

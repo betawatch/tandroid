@@ -1,69 +1,147 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.messenger.Utilities;
+import android.media.MediaCodec;
+import android.media.MediaFormat;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.view.Surface;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class oeb implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ efb b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class oeb implements io6 {
+    public final MediaCodec a;
+    public final dk6 b;
 
-    public /* synthetic */ oeb(efb efbVar, byte b) {
-        this.a = b;
-        this.b = efbVar;
+    public oeb(MediaCodec mediaCodec, dk6 dk6Var) {
+        this.a = mediaCodec;
+        this.b = dk6Var;
+        if (Build.VERSION.SDK_INT < 35 || dk6Var == null) {
+            return;
+        }
+        dk6Var.a(mediaCodec);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        efb efbVar = this.b;
-        switch (b) {
-            case 0:
-                efbVar.Y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                efbVar.l();
-                teb tebVar = efbVar.s;
-                if (tebVar != null) {
-                    tebVar.invalidate();
-                }
-                id6 id6Var = efbVar.E0;
-                if (id6Var != null) {
-                    id6Var.F((1.0f - efbVar.Z) * efbVar.Y);
-                    break;
-                }
-                break;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                efbVar.Y = floatValue;
-                ueb uebVar = efbVar.w;
-                if (uebVar != null && floatValue > 0.6f && dm5.c && uebVar.a) {
-                    uebVar.a(false);
-                }
-                id6 id6Var2 = efbVar.E0;
-                if (id6Var2 != null) {
-                    id6Var2.F((1.0f - efbVar.Z) * efbVar.Y);
-                }
-                efbVar.l();
-                teb tebVar2 = efbVar.s;
-                if (tebVar2 != null) {
-                    tebVar2.invalidate();
-                    break;
-                }
-                break;
-            case 2:
-                efbVar.d0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                efbVar.h0 = Utilities.i(efbVar.d0 / pm.M(200.0f), 1.0f, 0.0f);
-                veb vebVar = efbVar.r0;
-                xb8 currentPeerView = vebVar == null ? null : vebVar.getCurrentPeerView();
-                if (currentPeerView != null) {
-                    currentPeerView.invalidate();
-                    break;
-                }
-                break;
-            default:
-                efbVar.i0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                efbVar.w.invalidate();
-                break;
+    @Override // io6
+    public final void c(int i, m33 m33Var, long j, int i2) {
+        this.a.queueSecureInputBuffer(i, 0, m33Var.i, j, i2);
+    }
+
+    @Override // io6
+    public final void d(int i, int i2, int i3, long j) {
+        this.a.queueInputBuffer(i, 0, i2, j, i3);
+    }
+
+    @Override // io6
+    public final void e(int i) {
+        this.a.releaseOutputBuffer(i, false);
+    }
+
+    @Override // io6
+    public final void f() {
+        this.a.detachOutputSurface();
+    }
+
+    @Override // io6
+    public final void flush() {
+        this.a.flush();
+    }
+
+    @Override // io6
+    public final void g(int i, long j) {
+        this.a.releaseOutputBuffer(i, j);
+    }
+
+    @Override // io6
+    public final ByteBuffer getInputBuffer(int i) {
+        return this.a.getInputBuffer(i);
+    }
+
+    @Override // io6
+    public final ByteBuffer getOutputBuffer(int i) {
+        return this.a.getOutputBuffer(i);
+    }
+
+    @Override // io6
+    public final MediaFormat getOutputFormat() {
+        return this.a.getOutputFormat();
+    }
+
+    @Override // io6
+    public final int h() {
+        return this.a.dequeueInputBuffer(0L);
+    }
+
+    @Override // io6
+    public final int i(MediaCodec.BufferInfo bufferInfo) {
+        int dequeueOutputBuffer;
+        do {
+            dequeueOutputBuffer = this.a.dequeueOutputBuffer(bufferInfo, 0L);
+        } while (dequeueOutputBuffer == -3);
+        return dequeueOutputBuffer;
+    }
+
+    @Override // io6
+    public final boolean j(se3 se3Var) {
+        return false;
+    }
+
+    @Override // io6
+    public final void k(iye iyeVar) {
+        iyeVar.run();
+    }
+
+    @Override // io6
+    public final void l(int i) {
+        this.a.setVideoScalingMode(i);
+    }
+
+    @Override // io6
+    public final void m(Surface surface) {
+        this.a.setOutputSurface(surface);
+    }
+
+    @Override // io6
+    public final void n(ArrayList arrayList) {
+        this.a.subscribeToVendorParameters(arrayList);
+    }
+
+    @Override // io6
+    public final void o(zo6 zo6Var, Handler handler) {
+        this.a.setOnFrameRenderedListener(new vy(this, zo6Var, (byte) 1), handler);
+    }
+
+    @Override // io6
+    public final void p(ArrayList arrayList) {
+        this.a.unsubscribeFromVendorParameters(arrayList);
+    }
+
+    @Override // io6
+    public final void release() {
+        dk6 dk6Var = this.b;
+        MediaCodec mediaCodec = this.a;
+        try {
+            int i = Build.VERSION.SDK_INT;
+            if (i >= 30 && i < 33) {
+                mediaCodec.stop();
+            }
+            if (i >= 35 && dk6Var != null) {
+                dk6Var.c(mediaCodec);
+            }
+            mediaCodec.release();
+        } catch (Throwable th) {
+            if (Build.VERSION.SDK_INT >= 35 && dk6Var != null) {
+                dk6Var.c(mediaCodec);
+            }
+            mediaCodec.release();
+            throw th;
         }
+    }
+
+    @Override // io6
+    public final void setParameters(Bundle bundle) {
+        this.a.setParameters(bundle);
     }
 }

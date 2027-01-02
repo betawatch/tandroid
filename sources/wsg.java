@@ -1,51 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.io.Serializable;
+import java.util.Comparator;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class wsg extends dqg {
-    public static final wsg r = new wsg(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
+public final class wsg extends ryg implements Serializable {
+    public final Comparator a;
 
-    public wsg(int i, Object[] objArr) {
-        super((byte) 1);
-        this.h = objArr;
-        this.n = i;
+    public wsg(Comparator comparator) {
+        comparator.getClass();
+        this.a = comparator;
     }
 
-    @Override // dqg, pmg
-    public final int c(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj, obj2);
     }
 
-    @Override // pmg
-    public final int g() {
-        return this.n;
+    @Override // java.util.Comparator
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof wsg) {
+            return this.a.equals(((wsg) obj).a);
+        }
+        return false;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        hmi.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
-    @Override // pmg
-    public final int h() {
-        return 0;
-    }
-
-    @Override // pmg
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    public final String toString() {
+        return this.a.toString();
     }
 }

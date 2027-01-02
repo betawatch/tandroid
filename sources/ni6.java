@@ -1,31 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ni6 implements te {
+public final /* synthetic */ class ni6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ tl6 b;
+    public final /* synthetic */ ui6 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ ni6(tl6 tl6Var, byte b) {
+    public /* synthetic */ ni6(ui6 ui6Var, int i, byte b) {
         this.a = b;
-        this.b = tl6Var;
+        this.b = ui6Var;
+        this.c = i;
     }
 
-    @Override // te
-    public final void q(bf bfVar, int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        tl6 tl6Var = this.b;
+        int i = this.c;
+        ui6 ui6Var = this.b;
         switch (b) {
             case 0:
-                tl6Var.b[tl6Var.a].d();
-                tl6Var.O1(true, true);
+                pm.h3(new ni6(ui6Var, i, (byte) 1));
+                break;
+            case 1:
+                ui6Var.z(i);
                 break;
             default:
-                tl6Var.r0 = true;
-                if (tl6Var.a != 0) {
-                    tl6Var.a2(0, true, null, true);
-                    break;
-                }
+                ui6Var.f.f[i].E(1.0f);
                 break;
         }
     }

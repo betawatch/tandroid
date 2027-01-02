@@ -1,34 +1,39 @@
 // default package
 
-import android.content.DialogInterface;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class hdb implements fdb {
+    public final Object a = new Object();
+    public volatile fdb b;
+    public Object c;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class hdb implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ neb b;
-
-    public /* synthetic */ hdb(neb nebVar, byte b) {
-        this.a = b;
-        this.b = nebVar;
+    public hdb(fdb fdbVar) {
+        this.b = fdbVar;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        neb nebVar = this.b;
-        switch (b) {
-            case 0:
-                nebVar.b1.x(3, false);
-                nebVar.u0 = null;
-                break;
-            default:
-                deb debVar = nebVar.b1;
-                if (debVar != null) {
-                    debVar.x(4, false);
-                    break;
+    @Override // fdb
+    public final Object get() {
+        if (this.b != null) {
+            synchronized (this.a) {
+                if (this.b != null) {
+                    Object obj = this.b.get();
+                    this.c = obj;
+                    this.b = null;
+                    return obj;
                 }
-                break;
+            }
         }
+        return this.c;
+    }
+
+    public final String toString() {
+        Object obj = this.b;
+        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
+        if (obj == null) {
+            obj = "<supplier that returned " + this.c + ">";
+        }
+        sb.append(obj);
+        sb.append(")");
+        return sb.toString();
     }
 }

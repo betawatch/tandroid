@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.math.MathContext;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class wk {
     public final xk a;
@@ -44,24 +44,24 @@ public final class wk {
     public static wk k(double d, xk xkVar) {
         xk xkVar2 = xk.b;
         if (xkVar == xkVar2) {
-            return new wk((long) ((d / gg7.w1(zhf.w0).r4.k.i) * 1.0E9d), xkVar2).o(2);
+            return new wk((long) ((d / rd7.w1(yhf.w0).r4.k.i) * 1.0E9d), xkVar2).o(2);
         }
         xk xkVar3 = xk.a;
-        return xkVar == xkVar3 ? new wk((long) (((d * 100000.0d) / gg7.w1(zhf.w0).r4.J3.i) * 1.0E9d), xkVar3).o(0) : h(0L, xkVar);
+        return xkVar == xkVar3 ? new wk((long) (((d * 100000.0d) / rd7.w1(yhf.w0).r4.J3.i) * 1.0E9d), xkVar3).o(0) : h(0L, xkVar);
     }
 
-    public static wk m(xxc xxcVar) {
-        if (xxcVar instanceof yxc) {
-            return j((xxcVar.amount * 1000000000) + xxcVar.nanos, xk.a);
+    public static wk m(ayc aycVar) {
+        if (aycVar instanceof byc) {
+            return j((aycVar.amount * 1000000000) + aycVar.nanos, xk.a);
         }
-        if (xxcVar instanceof zxc) {
-            return j(xxcVar.amount, xk.b);
+        if (aycVar instanceof cyc) {
+            return j(aycVar.amount, xk.b);
         }
         return null;
     }
 
-    public static wk n(xxc xxcVar) {
-        wk m = m(xxcVar);
+    public static wk n(ayc aycVar) {
+        wk m = m(aycVar);
         return m != null ? m : j(0L, xk.a);
     }
 
@@ -79,7 +79,7 @@ public final class wk {
     }
 
     public final String d() {
-        StringBuilder sb = new StringBuilder(rf6.E(a(), ','));
+        StringBuilder sb = new StringBuilder(md6.E(a(), ','));
         long j = this.b % 1000000000;
         if (j == 0) {
             return sb.toString();
@@ -113,10 +113,10 @@ public final class wk {
     public final double f() {
         xk xkVar = this.a;
         if (xkVar == xk.a) {
-            return ((c() / 1000.0d) * gg7.w1(zhf.w0).r4.J3.i) / 100.0d;
+            return ((c() / 1000.0d) * rd7.w1(yhf.w0).r4.J3.i) / 100.0d;
         }
         if (xkVar == xk.b) {
-            return c() * gg7.w1(zhf.w0).r4.k.i;
+            return c() * rd7.w1(yhf.w0).r4.k.i;
         }
         return 0.0d;
     }
@@ -126,10 +126,10 @@ public final class wk {
         xk xkVar = this.a;
         if (j == 0) {
             int ordinal = xkVar.ordinal();
-            return ordinal != 0 ? ordinal == 1 ? rf6.H(' ', "TonCount", (int) a()) : "" : rf6.H(' ', "StarsCount", (int) a());
+            return ordinal != 0 ? ordinal == 1 ? md6.H(' ', "TonCount", (int) a()) : "" : md6.H(' ', "StarsCount", (int) a());
         }
         int ordinal2 = xkVar.ordinal();
-        return ordinal2 != 0 ? ordinal2 != 1 ? "" : rf6.a0(null, null, 2131743461, b()) : rf6.a0(null, null, 2131744531, b());
+        return ordinal2 != 0 ? ordinal2 != 1 ? "" : md6.a0(null, null, 2131743399, b()) : md6.a0(null, null, 2131744530, b());
     }
 
     public final boolean l() {
@@ -160,21 +160,21 @@ public final class wk {
         return j(o.b + j, this.a);
     }
 
-    public final xxc q() {
+    public final ayc q() {
         xk xkVar = xk.a;
         long j = this.b;
         xk xkVar2 = this.a;
         if (xkVar2 == xkVar) {
-            yxc yxcVar = new yxc();
-            yxcVar.amount = j / 1000000000;
-            yxcVar.nanos = (int) (j % 1000000000);
-            return yxcVar;
+            byc bycVar = new byc();
+            bycVar.amount = j / 1000000000;
+            bycVar.nanos = (int) (j % 1000000000);
+            return bycVar;
         }
         if (xkVar2 != xk.b) {
             return null;
         }
-        zxc zxcVar = new zxc();
-        zxcVar.amount = j;
-        return zxcVar;
+        cyc cycVar = new cyc();
+        cycVar.amount = j;
+        return cycVar;
     }
 }

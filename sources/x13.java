@@ -1,35 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class x13 extends hv4 implements vu4 {
+public final /* synthetic */ class x13 implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ a23 b;
+    public final /* synthetic */ Throwable c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ x13(int i, Object obj, Class cls, String str, String str2, int i2, byte b) {
-        super(i, obj, cls, str, str2, i2);
+    public /* synthetic */ x13(a23 a23Var, Throwable th, byte b) {
         this.a = b;
+        this.b = a23Var;
+        this.c = th;
     }
 
-    @Override // vu4
-    public final Object invoke(Object obj, Object obj2) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Throwable th = this.c;
+        a23 a23Var = this.b;
+        switch (b) {
             case 0:
-                ((t23) this.receiver).getClass();
-                break;
-            case 1:
-                ((t23) this.receiver).getClass();
-                break;
-            case 2:
-                ((t23) this.receiver).getClass();
-                break;
-            case 3:
-                ((t23) this.receiver).getClass();
-                break;
+                l13 l13Var = a23Var.f;
+                if (l13Var != null) {
+                    l13Var.B(new x03(new h1((byte) 26), th.getMessage()));
+                    return;
+                } else {
+                    mt5.e("callback");
+                    throw null;
+                }
             default:
-                ((t23) this.receiver).getClass();
-                break;
+                l13 l13Var2 = a23Var.f;
+                if (l13Var2 != null) {
+                    l13Var2.B(new b03(th.getMessage(), (byte) 2));
+                    return;
+                } else {
+                    mt5.e("callback");
+                    throw null;
+                }
         }
-        return t23.b((String) obj, (String) obj2);
     }
 }

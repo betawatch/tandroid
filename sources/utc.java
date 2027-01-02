@@ -1,18 +1,24 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class utc extends stc {
-    @Override // stc, org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = inputSerializedData.readInt64(z);
-        this.access_hash = inputSerializedData.readInt64(z);
-        this.size = inputSerializedData.readInt32(z);
-        this.dc_id = inputSerializedData.readInt32(z);
-        this.date = inputSerializedData.readInt32(z);
-        this.file_hash = inputSerializedData.readByteArray(z);
-        this.secret = inputSerializedData.readByteArray(z);
+public abstract class utc extends TLObject {
+    /* JADX WARN: Multi-variable type inference failed */
+    public static utc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        vtc vtcVar;
+        if (i == -2103600678) {
+            vtcVar = new vtc();
+        } else if (i != 41187252) {
+            vtcVar = null;
+        } else {
+            wtc wtcVar = new wtc();
+            wtcVar.types = new ArrayList<>();
+            vtcVar = wtcVar;
+        }
+        return (utc) TLObject.TLdeserialize("SecureRequiredType", vtcVar, inputSerializedData, i, z);
     }
 }

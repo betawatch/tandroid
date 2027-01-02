@@ -1,19 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.content.Context;
+import android.util.Log;
+import org.telegram.messenger.beta.R;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class dwh implements lw7 {
-    public static final dwh a = new dwh();
-
-    static {
-        emg.o(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, new rwg(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class dwh {
+    public static String a(Context context, int i) {
+        if (context == null) {
+            return "";
         }
-        throw null;
+        if (i == 1) {
+            return context.getString(R.string.fingerprint_error_hw_not_available);
+        }
+        if (i != 7) {
+            switch (i) {
+                case 9:
+                    break;
+                case 10:
+                    return context.getString(R.string.fingerprint_error_user_canceled);
+                case 11:
+                    return context.getString(R.string.fingerprint_error_no_fingerprints);
+                case 12:
+                    return context.getString(R.string.fingerprint_error_hw_not_present);
+                default:
+                    Log.e("BiometricUtils", "Unknown error code: " + i);
+                    return context.getString(R.string.default_error_msg);
+            }
+        }
+        return context.getString(R.string.fingerprint_error_lockout);
     }
 }

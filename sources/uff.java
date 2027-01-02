@@ -1,74 +1,127 @@
 // default package
 
 import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.Space;
 import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class uff extends TextView {
-    public boolean a;
-    public final un b;
-    public mi2 c;
+public final class uff extends FrameLayout implements xue {
+    public final LinearLayout a;
+    public final TextView b;
+    public final TextView c;
+    public final tff d;
+    public final tff e;
+    public int f;
+    public int h;
 
     public uff(Activity activity) {
         super(activity);
-        this.b = new un(this, 0L, 350L, t43.h);
+        setClickable(true);
+        LinearLayout linearLayout = new LinearLayout(activity);
+        this.a = linearLayout;
+        linearLayout.setOrientation(1);
+        TextView textView = new TextView(activity);
+        this.b = textView;
+        textView.setGravity(17);
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(pm.o());
+        textView.setText(md6.M0(2131743242, null));
+        linearLayout.addView(textView, f2i.q(-1, -2, 0.0f, 55, 28, 8, 28, 0));
+        TextView textView2 = new TextView(activity);
+        this.c = textView2;
+        textView2.setGravity(17);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setLineSpacing(pm.O(2.0f), 1.0f);
+        linearLayout.addView(textView2, f2i.q(-1, -2, 0.0f, 55, 28, 2, 28, 0));
+        LinearLayout linearLayout2 = new LinearLayout(activity);
+        linearLayout2.setOrientation(0);
+        linearLayout2.setGravity(17);
+        linearLayout2.addView(new Space(activity), f2i.p(-2, 1, 17.0f, 1));
+        tff tffVar = new tff(activity);
+        this.d = tffVar;
+        tffVar.setPadding(pm.M(10.0f), pm.M(5.0f), pm.M(10.0f), pm.M(7.0f));
+        tffVar.setTypeface(pm.o());
+        tffVar.setTextSize(1, 14.22f);
+        tffVar.setText(md6.M0(2131743261, null));
+        linearLayout2.addView(tffVar, f2i.o(-2, 30));
+        linearLayout2.addView(new Space(activity), f2i.p(-2, 1, 17.0f, 1));
+        tff tffVar2 = new tff(activity);
+        this.e = tffVar2;
+        tffVar2.setPadding(pm.M(10.0f), pm.M(5.0f), pm.M(10.0f), pm.M(7.0f));
+        tffVar2.setTypeface(pm.o());
+        tffVar2.setTextSize(1, 14.22f);
+        tffVar2.setText(md6.M0(2131743251, null));
+        linearLayout2.addView(tffVar2, f2i.o(-2, 30));
+        linearLayout2.addView(new Space(activity), f2i.p(-2, 1, 17.0f, 1));
+        linearLayout.addView(linearLayout2, f2i.k(28.0f, 4.0f, 28.0f, 8.0f, -1, -2));
+        addView(linearLayout, f2i.e(-1, -1, jq7.D1));
+        updateColors();
     }
 
-    public final void a(boolean z, boolean z2) {
-        this.a = z;
-        boolean z3 = true;
-        if (!z2) {
-            this.b.g(z, true);
+    public static String a(rff rffVar) {
+        if (rffVar == null) {
+            return "";
         }
-        if (!isPressed() && !z) {
-            z3 = false;
+        String str = rffVar.f;
+        String valueOf = String.valueOf(rffVar.e);
+        if (!TextUtils.isEmpty(str) && !valueOf.isEmpty()) {
+            valueOf = valueOf.concat(", ");
         }
-        super.setPressed(z3);
-        invalidate();
+        return b50.i(valueOf, str);
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float e = this.b.e(this.a);
-        if (e <= 0.0f) {
-            super.onDraw(canvas);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (size <= 0) {
+            size = pm.q.x;
+        }
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((size - getPaddingLeft()) - getPaddingRight(), TLObject.FLAG_30);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(pm.q.y, TLObject.FLAG_31);
+        LinearLayout linearLayout = this.a;
+        linearLayout.measure(makeMeasureSpec, makeMeasureSpec2);
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + linearLayout.getMeasuredHeight() + 1, TLObject.FLAG_30));
+    }
+
+    @Override // xue
+    public final void updateColors() {
+        TextView textView;
+        tff tffVar;
+        tff tffVar2;
+        TextView textView2 = this.b;
+        if (textView2 == null || (textView = this.c) == null || (tffVar = this.d) == null || (tffVar2 = this.e) == null) {
             return;
         }
-        if (e < 1.0f) {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - e) * 255.0f), 31);
-            float f = 1.0f - (0.2f * e);
-            canvas2.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
-            canvas2.translate(0.0f, pm.M(-12.0f) * e);
-            super.onDraw(canvas2);
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
+        textView2.setTextColor(eve.v0(null, eve.A6, false));
+        textView.setTextColor(eve.v0(null, eve.s6, false));
+        int i = eve.C6;
+        tffVar.setTextColor(eve.v0(null, i, false));
+        int q1 = eve.q1(eve.I.o() ? 0.3f : 0.15f, eve.v0(null, i, false));
+        if (tffVar.getBackground() == null) {
+            tffVar.setBackground(eve.d0(q1, 7, pm.M(8.0f)));
+        } else if (q1 != this.f) {
+            eve.G1(tffVar.getBackground(), q1, true);
         }
-        if (this.c == null) {
-            mi2 mi2Var = new mi2(pm.M(16.0f), pm.M(2.0f), getCurrentTextColor());
-            this.c = mi2Var;
-            mi2Var.setCallback(this);
+        int i2 = eve.k7;
+        tffVar2.setTextColor(eve.v0(null, i2, false));
+        int q12 = eve.q1(eve.I.o() ? 0.3f : 0.15f, eve.v0(null, i2, false));
+        if (tffVar2.getBackground() == null) {
+            tffVar2.setBackground(eve.d0(q12, 7, pm.M(8.0f)));
+        } else if (q12 != this.h) {
+            eve.G1(tffVar2.getBackground(), q12, true);
         }
-        this.c.b(getCurrentTextColor());
-        float f2 = 1.0f - e;
-        this.c.setBounds(getWidth() / 2, (getHeight() / 2) + ((int) (pm.M(12.0f) * f2)), getWidth() / 2, (getHeight() / 2) + ((int) (f2 * pm.M(12.0f))));
-        this.c.setAlpha((int) (e * 255.0f));
-        this.c.draw(canvas2);
-        invalidate();
+        this.f = q1;
+        this.h = q12;
     }
 
-    @Override // android.view.View
-    public final void setPressed(boolean z) {
-        super.setPressed(z || this.a);
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.c == drawable || super.verifyDrawable(drawable);
+    @Override // xue
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,200 +1,137 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.content.Context;
 import android.view.View;
-import java.io.File;
 import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ut1 implements hi8 {
-    public final trc a;
-    public final ArrayList b;
-    public final z77 c;
+public final class ut1 extends lda {
+    public final /* synthetic */ byte T2 = 1;
+    public final /* synthetic */ Object U2;
+    public final /* synthetic */ Object V2;
 
-    public ut1(trc trcVar, ArrayList arrayList, z77 z77Var) {
-        this.a = trcVar;
-        this.b = arrayList;
-        this.c = z77Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ut1(wt1 wt1Var, Activity activity, ku1 ku1Var, ArrayList arrayList, boolean z, boolean z2, ave aveVar, boolean z3, n57 n57Var) {
+        super(activity, ku1Var, arrayList, null, null, z, null, null, false, false, z2, null, aveVar);
+        this.V2 = wt1Var;
+        this.U2 = n57Var;
+        this.U1 = z3;
     }
 
-    @Override // hi8
-    public final boolean a(int i) {
-        if (i < 0) {
-            return false;
+    @Override // lda, ny0
+    public final void C() {
+        int i;
+        switch (this.T2) {
+            case 0:
+                ku1 ku1Var = ((wt1) this.V2).a;
+                Activity parentActivity = ku1Var.getParentActivity();
+                i = ((e) ku1Var).classGuid;
+                pm.a3(parentActivity, i);
+                super.C();
+                if (ku1Var.e0.getVisibility() == 0) {
+                    ku1Var.fragmentView.requestLayout();
+                    break;
+                }
+                break;
+            default:
+                super.C();
+                break;
         }
-        ArrayList arrayList = this.b;
-        if (i >= arrayList.size()) {
-            return false;
-        }
-        wjc wjcVar = (wjc) arrayList.get(i);
-        if (!(wjcVar instanceof wlc)) {
-            return false;
-        }
-        TLRPC.Document a = hy.a(this.a, ((wlc) wjcVar).video_id);
-        if (a != null) {
-            return z77.Y4(a);
-        }
-        return false;
     }
 
-    @Override // hi8
-    public final File b(int i) {
-        TLRPC.Document a;
-        TLRPC.PhotoSize y;
-        if (i >= 0) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                wjc wjcVar = (wjc) arrayList.get(i);
-                boolean z = wjcVar instanceof jlc;
-                trc trcVar = this.a;
-                if (z) {
-                    TLRPC.Photo e = hy.e(trcVar, ((jlc) wjcVar).photo_id);
-                    if (e != null && (y = le4.y(e.sizes, pm.b1(false), false, null, false)) != null) {
-                        return hy.c(y);
+    @Override // lda
+    public final void H0(xj6 xj6Var, int i, xvb xvbVar, boolean z) {
+        int i2;
+        d41 b0;
+        byte b = this.T2;
+        Object obj = this.V2;
+        switch (b) {
+            case 0:
+                ku1 ku1Var = ((wt1) obj).a;
+                int i3 = ku1.Yd;
+                ku1Var.o6();
+                if (ku1Var.R3 != null && z) {
+                    if (xj6Var.m() != 1) {
+                        ku1Var.R3.k(0L, 53, Integer.valueOf(i), Integer.valueOf(xj6Var.m()), null, null);
+                        break;
+                    } else {
+                        if (((krb) xj6Var.n(0)).id == ku1Var.getUserConfig().e()) {
+                            i2 = i;
+                            if (d41.b0(ku1Var).h0(i2, ((krb) xj6Var.n(0)).id)) {
+                            }
+                        } else {
+                            i2 = i;
+                        }
+                        ku1Var.R3.k(((krb) xj6Var.n(0)).id, 53, Integer.valueOf(i2), xvbVar, null, null);
+                        break;
                     }
-                } else if ((wjcVar instanceof wlc) && (a = hy.a(trcVar, ((wlc) wjcVar).video_id)) != null) {
-                    return hy.c(a);
                 }
-            }
-        }
-        return null;
-    }
-
-    @Override // hi8
-    public final String c(int i) {
-        TLObject d = d(i);
-        if (d instanceof TLRPC.Photo) {
-            d = le4.y(((TLRPC.Photo) d).sizes, pm.b1(false), false, null, false);
-        }
-        return le4.t(null, d);
-    }
-
-    @Override // hi8
-    public final TLObject d(int i) {
-        if (i < 0) {
-            return null;
-        }
-        ArrayList arrayList = this.b;
-        if (i >= arrayList.size()) {
-            return null;
-        }
-        wjc wjcVar = (wjc) arrayList.get(i);
-        boolean z = wjcVar instanceof jlc;
-        trc trcVar = this.a;
-        if (z) {
-            return hy.e(trcVar, ((jlc) wjcVar).photo_id);
-        }
-        if (wjcVar instanceof wlc) {
-            return hy.a(trcVar, ((wlc) wjcVar).video_id);
-        }
-        return null;
-    }
-
-    @Override // hi8
-    public final boolean e(int i) {
-        return false;
-    }
-
-    @Override // hi8
-    public final TLRPC.PhotoSize f(TLObject tLObject, int[] iArr) {
-        if (tLObject instanceof TLRPC.Photo) {
-            TLRPC.PhotoSize y = le4.y(((TLRPC.Photo) tLObject).sizes, pm.b1(false), false, null, false);
-            if (y == null) {
-                iArr[0] = -1;
-                return null;
-            }
-            int i = y.size;
-            iArr[0] = i;
-            if (i == 0) {
-                iArr[0] = -1;
-            }
-            return y;
-        }
-        if (tLObject instanceof TLRPC.Document) {
-            TLRPC.Document document = (TLRPC.Document) tLObject;
-            TLRPC.PhotoSize y2 = le4.y(document.thumbs, ws7.q5, false, null, true);
-            if (y2 == null) {
-                y2 = le4.y(document.thumbs, 90, false, null, false);
-            }
-            if (y2 != null) {
-                int i2 = y2.size;
-                iArr[0] = i2;
-                if (i2 == 0) {
-                    iArr[0] = -1;
-                }
-                return y2;
-            }
-            iArr[0] = -1;
-        }
-        return null;
-    }
-
-    @Override // hi8
-    public final Object g() {
-        return this.c;
-    }
-
-    @Override // hi8
-    public final wjc get(int i) {
-        return (wjc) this.b.get(i);
-    }
-
-    @Override // hi8
-    public final List getAll() {
-        return this.b;
-    }
-
-    @Override // hi8
-    public final void h(wjc wjcVar) {
-        fp9 fp9Var = this.c.z2;
-        if (fp9Var != null) {
-            ArrayList arrayList = fp9Var.g;
-            if (wjcVar != null) {
-                for (int i = 0; i < arrayList.size(); i++) {
-                    bo9 bo9Var = (bo9) arrayList.get(i);
-                    if (bo9Var instanceof so9) {
-                        so9 so9Var = (so9) bo9Var;
-                        ArrayList arrayList2 = so9Var.d0;
-                        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                            if (((vn9) arrayList2.get(i2)).b == wjcVar) {
-                                int max = Math.max(0, Math.min(i2, arrayList2.size() - 1));
-                                ValueAnimator valueAnimator = so9Var.q0;
-                                if (valueAnimator != null) {
-                                    valueAnimator.cancel();
-                                    so9Var.q0 = null;
-                                }
-                                if (so9Var.g0 == max && so9Var.h0 == 0.0f) {
-                                    return;
-                                }
-                                so9Var.g0 = max;
-                                so9Var.h0 = 0.0f;
-                                so9Var.i0 = false;
-                                so9Var.j0 = false;
-                                View view = so9Var.b0;
-                                if (view != null) {
-                                    view.invalidate();
-                                    return;
-                                }
-                                return;
+                break;
+            default:
+                if (z && (b0 = d41.b0((e) this.U2)) != null) {
+                    if (xj6Var.m() == 1) {
+                        long j = xj6Var.j(0);
+                        if (j == yhf.h(this.a).n) {
+                            w31 G = b0.G(R.raw.saved_messages, 5000, pm.X2(md6.a0(null, null, 2131749668, new Object[0])));
+                            G.s = false;
+                            G.j();
+                        } else {
+                            int i4 = this.a;
+                            if (j < 0) {
+                                w31 G2 = b0.G(R.raw.forward, 5000, pm.X2(md6.a0(null, null, 2131749672, xvbVar != null ? xvbVar.title : rd7.w1(i4).O0(Long.valueOf(-j)).title)));
+                                G2.s = false;
+                                G2.j();
+                            } else {
+                                w31 G3 = b0.G(R.raw.forward, 5000, pm.X2(md6.a0(null, null, 2131749672, rd7.w1(i4).b2(Long.valueOf(j)).first_name)));
+                                G3.s = false;
+                                G3.j();
                             }
                         }
+                    } else {
+                        w31 Q = b0.Q(R.raw.forward, 36, pm.X2(md6.G(xj6Var.m(), "GiftCollectionSharedToManyChats", Integer.valueOf(xj6Var.m()))));
+                        Q.s = false;
+                        Q.j();
+                    }
+                    try {
+                        ((cfa) obj).performHapticFeedback(3);
+                        break;
+                    } catch (Exception unused) {
+                        return;
                     }
                 }
-            }
+                break;
         }
     }
 
-    @Override // hi8
-    public final CharSequence i(int i) {
-        return null;
+    @Override // lda
+    public final void I0(View view) {
+        switch (this.T2) {
+            case 0:
+                ku1 ku1Var = ((wt1) this.V2).a;
+                n57 n57Var = (n57) this.U2;
+                y8b b = view instanceof oda ? a9b.b((oda) view) : null;
+                ArrayList arrayList = new ArrayList();
+                i57 i57Var = n57Var.h1() != 0 ? (i57) ku1Var.U6.f(n57Var.h1()) : null;
+                if (i57Var != null) {
+                    arrayList.addAll(i57Var.d);
+                } else {
+                    arrayList.add(n57Var);
+                }
+                e9b D = e9b.D(ku1Var.getParentActivity(), this.a);
+                D.V = new st1(this, D, view, (byte) 0);
+                D.U(b, s5b.x(arrayList));
+                break;
+        }
     }
 
-    @Override // hi8
-    public final int j() {
-        return this.b.size();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ut1(cfa cfaVar, Context context, String str, String str2, ave aveVar, e eVar) {
+        super(context, null, str, false, str2, false, aveVar);
+        this.V2 = cfaVar;
+        this.U2 = eVar;
     }
 }

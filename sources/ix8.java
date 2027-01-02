@@ -1,36 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class ix8 extends TextView implements tue {
-    public final /* synthetic */ ProfileActivity a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ix8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e b;
+    public final /* synthetic */ tud c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ix8(ProfileActivity profileActivity, Context context) {
-        super(context);
-        this.a = profileActivity;
-        updateColors();
+    public /* synthetic */ ix8(e eVar, tud tudVar, byte b) {
+        this.a = b;
+        this.b = eVar;
+        this.c = tudVar;
     }
 
-    @Override // tue
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ave.A6));
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    @Override // tue
-    public final void updateColors() {
-        setTextColor(ave.u0(ave.A6, this.a.D0));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        tud tudVar = this.c;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                eVar.presentFragment(new b3g(eVar.getCurrentAccount(), tudVar.address));
+                break;
+            default:
+                eVar.presentFragment(new b3g(eVar.getCurrentAccount(), tudVar.address));
+                break;
+        }
     }
 }

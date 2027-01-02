@@ -8,9 +8,8 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class no extends View {
     public final byte a;
@@ -30,47 +29,47 @@ public final class no extends View {
         this.c = (byte) 60;
     }
 
-    public final void a(p99 p99Var) {
-        blb blbVar;
-        TLRPC.Document document;
+    public final void a(a69 a69Var) {
+        tfb tfbVar;
+        dsb dsbVar;
         en l;
         String W;
-        blb blbVar2 = p99Var.f != null ? (blb) cw6.e0(zhf.w0).r.get(p99Var.f) : null;
-        if (blbVar2 == null) {
-            document = en.e(zhf.w0, p99Var.g);
-            if (document != null && (W = z77.W(document, null, null)) != null) {
-                blbVar2 = (blb) cw6.e0(zhf.w0).r.get(W);
+        tfb tfbVar2 = a69Var.f != null ? (tfb) ut6.e0(yhf.w0).r.get(a69Var.f) : null;
+        if (tfbVar2 == null) {
+            dsbVar = en.e(yhf.w0, a69Var.g);
+            if (dsbVar != null && (W = n57.W(dsbVar, null, null)) != null) {
+                tfbVar2 = (tfb) ut6.e0(yhf.w0).r.get(W);
             }
-            blbVar = blbVar2;
+            tfbVar = tfbVar2;
         } else {
-            blbVar = blbVar2;
-            document = null;
+            tfbVar = tfbVar2;
+            dsbVar = null;
         }
         ArrayList arrayList = this.e;
-        if (document != null) {
-            l = en.l(2, zhf.w0, document);
+        if (dsbVar != null) {
+            l = en.l(2, yhf.w0, dsbVar);
         } else {
-            if (blbVar != null) {
+            if (tfbVar != null) {
                 ImageReceiver imageReceiver = new ImageReceiver(null);
                 imageReceiver.n0(this);
                 int i = this.d;
                 this.d = i + 1;
                 imageReceiver.y1 = Integer.toString(i);
-                tq5 c = tq5.c(blbVar.around_animation);
+                vo5 b = vo5.b(tfbVar.around_animation);
                 StringBuilder sb = new StringBuilder();
-                byte b = this.b;
-                sb.append((int) b);
+                byte b2 = this.b;
+                sb.append((int) b2);
                 sb.append("_");
-                sb.append((int) b);
+                sb.append((int) b2);
                 sb.append("_nolimit");
-                imageReceiver.b0(c, sb.toString(), null, "tgs", blbVar, 1);
+                imageReceiver.b0(b, sb.toString(), null, "tgs", tfbVar, 1);
                 imageReceiver.L(0);
                 imageReceiver.H();
                 arrayList.add(imageReceiver);
                 invalidate();
                 return;
             }
-            l = en.m(2, p99Var.g, null, zhf.w0);
+            l = en.m(2, a69Var.g, null, yhf.w0);
         }
         if (this.n != null) {
             l.setColorFilter(new PorterDuffColorFilter(this.n.intValue(), PorterDuff.Mode.MULTIPLY));

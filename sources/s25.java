@@ -1,23 +1,39 @@
 // default package
 
-import java.util.concurrent.Executor;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public interface s25 {
-    void b();
+public abstract class s25 extends FrameLayout {
+    public final LinearLayout a;
+    public float b;
+    public final Rect c;
+    public final Rect d;
+    public final Paint e;
 
-    void c(m25 m25Var, t25 t25Var, long j);
+    public s25(Context context) {
+        super(context);
+        this.c = new Rect();
+        this.d = new Rect();
+        this.e = new Paint(1);
+        setPadding(pm.M(8.0f), pm.M(8.0f), pm.M(8.0f), pm.M(8.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.a = linearLayout;
+        linearLayout.setOrientation(0);
+        addView(linearLayout, f2i.c(-1.0f, -1));
+    }
 
-    void d(t25 t25Var);
-
-    void e(Executor executor, ye3 ye3Var);
-
-    void f(f17 f17Var);
-
-    void flush();
-
-    void g(q25 q25Var);
-
-    void release();
+    public void setLensVisibility(float f) {
+        this.b = f;
+        int M = pm.M(f * 7.0f);
+        Rect rect = this.c;
+        Rect rect2 = this.d;
+        rect2.set(rect);
+        int i = -M;
+        rect2.inset(i, i);
+    }
 }

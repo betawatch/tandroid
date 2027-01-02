@@ -1,6 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class bl1 extends xk1 {
+public abstract class bl1 {
+    public static final Charset a;
+
+    static {
+        Charset charset = StandardCharsets.US_ASCII;
+        Charset charset2 = StandardCharsets.ISO_8859_1;
+        a = StandardCharsets.UTF_8;
+        Charset charset3 = StandardCharsets.UTF_16BE;
+        Charset charset4 = StandardCharsets.UTF_16LE;
+        Charset charset5 = StandardCharsets.UTF_16;
+    }
 }

@@ -1,55 +1,57 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.List;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class dx9 extends g2 {
-    public static final /* synthetic */ lh3 f;
-    public static final /* synthetic */ lh3 h;
-    public static final /* synthetic */ lh3 n;
-    public List e;
+public final /* synthetic */ class dx9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jx9 b;
+    public final /* synthetic */ long c;
 
-    static {
-        ma4 ma4Var = new ma4(dx9.class, "SampleToChunkBox.java");
-        f = ma4Var.e(ma4Var.d("getEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.util.List"));
-        h = ma4Var.e(ma4Var.d("setEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "java.util.List", "entries", "void"));
-        n = ma4Var.e(ma4Var.d("toString", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.lang.String"));
-        ma4Var.e(ma4Var.d("blowup", "com.coremedia.iso.boxes.SampleToChunkBox", "int", "chunkCount", "[J"));
+    public /* synthetic */ dx9(jx9 jx9Var, long j, byte b) {
+        this.a = b;
+        this.b = jx9Var;
+        this.c = j;
     }
 
-    @Override // g2, y1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = j7h.a(i1i.g(byteBuffer));
-        this.e = new ArrayList(a);
-        for (int i = 0; i < a; i++) {
-            this.e.add(new cx9(i1i.g(byteBuffer), i1i.g(byteBuffer), i1i.g(byteBuffer)));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 2;
+        long j = this.c;
+        byte b3 = 1;
+        jx9 jx9Var = this.b;
+        switch (b) {
+            case 0:
+                xj6 xj6Var = jx9Var.getMessagesController().W;
+                long j2 = this.c;
+                krb krbVar = (krb) xj6Var.f(j2);
+                if (krbVar != null) {
+                    krbVar.unread_count = 0;
+                    jx9Var.getMessagesController().X.l(krbVar.id);
+                }
+                jx9Var.getMessagesStorage().a.b(new dx9(jx9Var, j2, b3));
+                hg7 messagesStorage = jx9Var.getMessagesStorage();
+                messagesStorage.a.b(new ie7(messagesStorage, 1, j2, (byte) 0));
+                jx9Var.getNotificationCenter().k(3, new Object[0]);
+                jx9Var.getNotificationCenter().k(44, Long.valueOf(j2), Boolean.FALSE, null);
+                break;
+            case 1:
+                pm.h3(new dx9(jx9Var, j, b2));
+                break;
+            case 2:
+                is7 notificationsController = jx9Var.getNotificationsController();
+                long j3 = this.c;
+                notificationsController.Q(null, j3, 0, ConnectionsManager.DEFAULT_DATACENTER_ID, false);
+                LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
+                longSparseIntArray.put(j3, 0);
+                jx9Var.getNotificationsController().O(longSparseIntArray);
+                break;
+            default:
+                jx9Var.getMessagesController().V(0, j, false);
+                break;
         }
-    }
-
-    @Override // g2, y1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.e.size());
-        for (cx9 cx9Var : this.e) {
-            byteBuffer.putInt((int) cx9Var.a);
-            byteBuffer.putInt((int) cx9Var.b);
-            byteBuffer.putInt((int) cx9Var.c);
-        }
-    }
-
-    @Override // y1
-    public final long getContentSize() {
-        return (this.e.size() * 12) + 8;
-    }
-
-    public final String toString() {
-        sca b = ma4.b(n, this, this);
-        ng9.a().getClass();
-        ng9.b(b);
-        return "SampleToChunkBox[entryCount=" + this.e.size() + "]";
     }
 }

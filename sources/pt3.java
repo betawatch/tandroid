@@ -1,21 +1,39 @@
 // default package
 
-import android.os.Looper;
+import android.graphics.SurfaceTexture;
+import android.opengl.EGLContext;
+import android.opengl.EGLDisplay;
+import android.opengl.EGLSurface;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public interface pt3 {
-    public static final jri u = new jri(19);
+public final class pt3 implements SurfaceTexture.OnFrameAvailableListener, Runnable {
+    public static final int[] h = {12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 0, 12327, 12344, 12339, 4, 12344};
+    public final Handler a;
+    public final int[] b = new int[1];
+    public EGLDisplay c;
+    public EGLContext d;
+    public EGLSurface e;
+    public SurfaceTexture f;
 
-    void a();
+    public pt3(Handler handler) {
+        this.a = handler;
+    }
 
-    jt3 b(mt3 mt3Var, qq4 qq4Var);
+    @Override // android.graphics.SurfaceTexture.OnFrameAvailableListener
+    public final void onFrameAvailable(SurfaceTexture surfaceTexture) {
+        this.a.post(this);
+    }
 
-    ot3 e(mt3 mt3Var, qq4 qq4Var);
-
-    void r(Looper looper, sl8 sl8Var);
-
-    void release();
-
-    int z(qq4 qq4Var);
+    @Override // java.lang.Runnable
+    public final void run() {
+        SurfaceTexture surfaceTexture = this.f;
+        if (surfaceTexture != null) {
+            try {
+                surfaceTexture.updateTexImage();
+            } catch (RuntimeException unused) {
+            }
+        }
+    }
 }

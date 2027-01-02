@@ -2,31 +2,30 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class i0e extends TLMethod {
-    public long form_id;
-    public String phone_code_hash;
-    public String phone_number;
+    public qxb tone;
+    public boolean unsave;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ngd.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new isd((byte) 25));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "auth.checkPaidAuth";
+        return "aicompose.saveTone";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1457889180);
-        outputSerializedData.writeString(this.phone_number);
-        outputSerializedData.writeString(this.phone_code_hash);
-        outputSerializedData.writeInt64(this.form_id);
+        outputSerializedData.writeInt32(394447793);
+        this.tone.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.unsave);
     }
 }

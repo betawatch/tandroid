@@ -1,105 +1,43 @@
 // default package
 
-import java.net.URI;
-import java.security.SecureRandom;
+import android.content.pm.PackageInfo;
+import android.os.Build;
+import java.lang.reflect.InvocationTargetException;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import javax.net.SocketFactory;
-import javax.net.ssl.SSLSocketFactory;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class a8g {
-    public final wii a = new wii();
-    public short b;
+public final class a8g extends sp {
+    public final Pattern d;
 
-    public final x7g a(String str) {
-        String str2;
-        boolean z;
-        String str3;
-        Matcher matcher;
-        Matcher matcher2;
-        short s = this.b;
-        if (str == null) {
-            qf6.j("The given URI is null.");
-            return null;
+    public a8g() {
+        super("ALGORITHMIC_DARKENING", "ALGORITHMIC_DARKENING");
+        this.d = Pattern.compile("\\A\\d+");
+    }
+
+    @Override // sp
+    public final boolean b() {
+        int i;
+        PackageInfo packageInfo;
+        boolean b = super.b();
+        if (!b || (i = Build.VERSION.SDK_INT) >= 29) {
+            return b;
         }
-        if (s < 0) {
-            qf6.j("The given timeout value is negative.");
-            return null;
-        }
-        URI create = URI.create(str);
-        if (create == null) {
-            qf6.j("The given URI is null.");
-            return null;
-        }
-        if (s < 0) {
-            qf6.j("The given timeout value is negative.");
-            return null;
-        }
-        String scheme = create.getScheme();
-        String userInfo = create.getUserInfo();
-        SecureRandom secureRandom = vj7.a;
-        String host = create.getHost();
-        if (host == null) {
-            String rawAuthority = create.getRawAuthority();
-            host = (rawAuthority == null || (matcher2 = Pattern.compile("^(.*@)?([^:]+)(:\\d+)?$").matcher(rawAuthority)) == null || !matcher2.matches()) ? null : matcher2.group(2);
-            if (host == null) {
-                String uri = create.toString();
-                if (uri == null || (matcher = Pattern.compile("^\\w+://([^@/]*@)?([^:/]+)(:\\d+)?(/.*)?$").matcher(uri)) == null || !matcher.matches()) {
-                    str2 = null;
-                    int port = create.getPort();
-                    String rawPath = create.getRawPath();
-                    String rawQuery = create.getRawQuery();
-                    if (scheme != null || scheme.length() == 0) {
-                        qf6.j("The scheme part is empty.");
-                        return null;
-                    }
-                    if ("wss".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme)) {
-                        z = true;
-                    } else {
-                        if (!"ws".equalsIgnoreCase(scheme) && !"http".equalsIgnoreCase(scheme)) {
-                            qf6.j("Bad scheme: ".concat(scheme));
-                            return null;
-                        }
-                        z = false;
-                    }
-                    if (str2 == null || str2.length() == 0) {
-                        qf6.j("The host part is empty.");
-                        return null;
-                    }
-                    if (rawPath == null || rawPath.length() == 0) {
-                        str3 = "/";
-                    } else {
-                        if (!rawPath.startsWith("/")) {
-                            rawPath = "/".concat(rawPath);
-                        }
-                        str3 = rawPath;
-                    }
-                    int i = port >= 0 ? port : z ? 443 : 80;
-                    this.a.getClass();
-                    cra craVar = new cra(z ? SSLSocketFactory.getDefault() : SocketFactory.getDefault(), new ua(str2, i), s, null, null);
-                    craVar.d = 1;
-                    craVar.e = (short) 250;
-                    craVar.f = true;
-                    if (port >= 0) {
-                        str2 = str2 + ":" + port;
-                    }
-                    if (rawQuery != null) {
-                        str3 = zo6.o(str3, "?", rawQuery);
-                    }
-                    return new x7g(z, userInfo, str2, str3, craVar);
-                }
-                host = matcher.group(2);
+        boolean z = z7g.a;
+        if (i >= 26) {
+            packageInfo = zr5.c();
+        } else {
+            try {
+                packageInfo = z7g.b();
+            } catch (ClassNotFoundException | IllegalAccessException | NoSuchMethodException | InvocationTargetException unused) {
+                packageInfo = null;
             }
         }
-        str2 = host;
-        int port2 = create.getPort();
-        String rawPath2 = create.getRawPath();
-        String rawQuery2 = create.getRawQuery();
-        if (scheme != null) {
+        if (packageInfo == null) {
+            return false;
         }
-        qf6.j("The scheme part is empty.");
-        return null;
+        Matcher matcher = this.d.matcher(packageInfo.versionName);
+        return matcher.find() && Integer.parseInt(packageInfo.versionName.substring(matcher.start(), matcher.end())) >= 105;
     }
 }

@@ -1,49 +1,68 @@
 // default package
 
-import org.telegram.ui.Components.UndoView;
+import android.app.Activity;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class au1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ iu1 b;
-    public final /* synthetic */ z77 c;
+public final class au1 extends TextView implements xue {
+    public final km9 a;
+    public int b;
+    public boolean c;
+    public final /* synthetic */ ku1 d;
 
-    public /* synthetic */ au1(iu1 iu1Var, z77 z77Var, byte b) {
-        this.a = b;
-        this.b = iu1Var;
-        this.c = z77Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public au1(ku1 ku1Var, Activity activity) {
+        super(activity);
+        this.d = ku1Var;
+        setSingleLine(true);
+        setLines(1);
+        setMaxLines(1);
+        setEllipsize(TextUtils.TruncateAt.END);
+        fwe.X(this, eve.Bi, ku1Var.getResourceProvider());
+        int themedColor = ku1Var.getThemedColor(eve.xi);
+        this.b = themedColor;
+        km9 e = wue.e(themedColor, 16.0f);
+        this.a = e;
+        setBackground(e);
+        setTextSize(1, 14.0f);
+        setTypeface(pm.o());
+        setGravity(17);
+        setPadding(pm.M(14.0f), 0, pm.M(14.0f), 0);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        z77 z77Var = this.c;
-        iu1 iu1Var = this.b;
-        switch (b) {
-            case 0:
-                wu1 wu1Var = iu1Var.a;
-                wu1Var.o6();
-                UndoView undoView = wu1Var.R3;
-                if (undoView != null) {
-                    undoView.k(0L, (wu1Var.e0.getVisibility() != 0 || wu1Var.X.getVisibility() == 0) ? 17 : 16, z77Var.F0(), null, null, new au1(iu1Var, z77Var, (byte) 2));
-                    break;
-                }
-                break;
-            case 1:
-                wu1 wu1Var2 = iu1Var.a;
-                wu1Var2.Gc = z77Var.j1();
-                wu1Var2.Hc = 0;
-                break;
-            default:
-                wu1 wu1Var3 = iu1Var.a;
-                if (wu1Var3.y5()) {
-                    fba d = fba.d(z77Var.F0(), wu1Var3.q6, wu1Var3.K5, wu1Var3.q4, null, false, null, null, null, true, 0, 0, null, false);
-                    d.K = wu1Var3.h7();
-                    wu1Var3.getSendMessagesHelper().q0(d);
-                    break;
-                }
-                break;
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), (int) (pm.q.x * 0.45f)), TLObject.FLAG_31), i2);
+    }
+
+    @Override // xue
+    public final void updateColors() {
+        try {
+            int themedColor = this.d.getThemedColor(eve.xi);
+            if (themedColor == this.b && this.c == eve.I.o()) {
+                return;
+            }
+            Drawable background = getBackground();
+            km9 km9Var = this.a;
+            if (background == km9Var) {
+                this.c = eve.I.o();
+                eve.G1(km9Var, themedColor, false);
+                eve.G1(km9Var, wue.b(themedColor), true);
+                this.b = themedColor;
+                invalidate();
+            }
+        } catch (Exception e) {
+            xc4.g(e, true);
         }
+    }
+
+    @Override // xue
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

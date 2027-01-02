@@ -8,7 +8,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class gt extends BroadcastReceiver {
     public final /* synthetic */ byte a;
@@ -28,7 +28,7 @@ public final class gt extends BroadcastReceiver {
                 boolean p = a.p();
                 for (int i = 0; i < 4; i++) {
                     ConnectionsManager.getInstance(i).checkConnection();
-                    le4.N.b(new yhf(le4.I(i), p, (byte) 17));
+                    sc4.N.b(new xhf(sc4.I(i), p, (byte) 17));
                 }
                 break;
             case 1:
@@ -42,22 +42,22 @@ public final class gt extends BroadcastReceiver {
                 break;
             case 3:
                 if (intent.getAction().equals("android.intent.action.SCREEN_OFF")) {
-                    if (n21.a) {
-                        qe4.b("screen off");
+                    if (i21.a) {
+                        xc4.b("screen off");
                     }
-                    ConnectionsManager.getInstance(zhf.w0).setAppPaused(true, true);
+                    ConnectionsManager.getInstance(yhf.w0).setAppPaused(true, true);
                     a.w = false;
                 } else if (intent.getAction().equals("android.intent.action.SCREEN_ON")) {
-                    if (n21.a) {
-                        qe4.b("screen on");
+                    if (i21.a) {
+                        xc4.b("screen on");
                     }
-                    ConnectionsManager.getInstance(zhf.w0).setAppPaused(false, true);
+                    ConnectionsManager.getInstance(yhf.w0).setAppPaused(false, true);
                     a.w = true;
                 }
-                ws7.e().k(ws7.T4, new Object[0]);
+                jq7.e().k(jq7.T4, new Object[0]);
                 break;
             default:
-                Utilities.d.b(new doa((byte) 1));
+                Utilities.d.b(new hja((byte) 1));
                 break;
         }
     }

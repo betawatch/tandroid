@@ -1,149 +1,109 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import java.nio.charset.StandardCharsets;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class h42 extends EditTextBoldCursor {
-    public final /* synthetic */ byte Q1 = 2;
-    public final tm R1;
-    public int S1;
-    public final wo T1;
-    public final /* synthetic */ ss7 U1;
+public final class h42 extends hi0 {
+    public final /* synthetic */ byte H;
+    public final /* synthetic */ fq7 I;
+    public final Context x;
+    public final ave y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h42(e3g e3gVar, Activity activity) {
-        super(activity);
-        this.U1 = e3gVar;
-        this.S1 = 960;
-        this.R1 = new tm(this);
-        wo woVar = new wo(false, true, true);
-        this.T1 = woVar;
-        woVar.n(0.2f, 160L, t43.h);
-        woVar.w(pm.M(15.33f));
-        woVar.b = 5;
-        woVar.setCallback(this);
+    public h42(ave aveVar, Context context, boolean z, boolean z2) {
+        super(z, z2);
+        this.x = context;
+        this.y = aveVar;
+        new fl4(context, null).setIsSingleCell(true);
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        byte b = this.Q1;
-        ss7 ss7Var = this.U1;
-        tm tmVar = this.R1;
-        wo woVar = this.T1;
+    public final gfc H(int i) {
+        int i2;
+        ArrayList arrayList = this.f;
+        if (arrayList.isEmpty() || i - 1 < 0 || i2 >= arrayList.size()) {
+            return null;
+        }
+        return (gfc) arrayList.get(i2);
+    }
+
+    @Override // d89
+    public final int b() {
+        ArrayList arrayList = this.f;
+        return arrayList.isEmpty() ? this.w ? 3 : 0 : arrayList.size() + 1;
+    }
+
+    @Override // d89
+    public final int d(int i) {
+        return (i != 0 || this.f.isEmpty()) ? 0 : 1;
+    }
+
+    @Override // d89
+    public final void f() {
+        byte b = this.H;
+        fq7 fq7Var = this.I;
         switch (b) {
             case 0:
-                super.dispatchDraw(canvas);
-                woVar.u(tmVar.a(ave.u0(this.S1 <= 0 ? ave.j7 : ave.J5, ((j42) ss7Var).c), false));
-                int M = pm.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
-                int height = getHeight() + getScrollY();
-                woVar.setBounds(M - pm.M(48.0f), height - Math.min(pm.M(44.0f), getHeight()), M, height);
-                woVar.draw(canvas);
-                break;
-            case 1:
-                super.dispatchDraw(canvas);
-                woVar.u(tmVar.a(ave.u0(this.S1 < 0 ? ave.j7 : ave.J5, ((ug6) ss7Var).getResourceProvider()), false));
-                woVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-                woVar.draw(canvas);
+                k42 k42Var = (k42) fq7Var;
+                h42 h42Var = k42Var.l0;
+                zja zjaVar = k42Var.Q;
+                if (zjaVar != null) {
+                    zjaVar.setShowSearchProgress(h42Var.w);
+                }
+                TextView textView = k42Var.P;
+                if (textView != null) {
+                    textView.setText(md6.a0(null, null, 2131747701, h42Var.h));
+                }
+                super.f();
                 break;
             default:
-                super.dispatchDraw(canvas);
-                woVar.u(tmVar.a(ave.u0(this.S1 <= 0 ? ave.j7 : ave.J5, ((e3g) ss7Var).getResourceProvider()), false));
-                int M2 = pm.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
-                int height2 = getHeight() + getScrollY();
-                woVar.setBounds(M2 - pm.M(48.0f), height2 - Math.min(pm.M(44.0f), getHeight()), M2, height2);
-                woVar.draw(canvas);
+                qe6 qe6Var = (qe6) fq7Var;
+                zja zjaVar2 = qe6Var.r;
+                if (zjaVar2 != null) {
+                    zjaVar2.setShowSearchProgress(qe6Var.W.w);
+                }
+                TextView textView2 = qe6Var.n;
+                if (textView2 != null) {
+                    textView2.setText(md6.a0(null, null, 2131747701, qe6Var.W.h));
+                }
+                super.f();
                 break;
         }
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, bw3, android.widget.TextView
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.Q1;
-        wo woVar = this.T1;
-        switch (b) {
-            case 0:
-                super.onTextChanged(charSequence, i, i2, i3);
-                if (woVar != null) {
-                    this.S1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
-                    woVar.a();
-                    int i4 = this.S1;
-                    woVar.t(i4 <= 100 ? Integer.toString(i4) : "", isAttachedToWindow(), true);
-                    invalidate();
-                    break;
-                }
-                break;
-            case 1:
-                super.onTextChanged(charSequence, i, i2, i3);
-                if (woVar != null) {
-                    this.S1 = 96 - charSequence.length();
-                    woVar.a();
-                    woVar.t(this.S1 <= 12 ? String.valueOf(this.S1) : "", true, true);
-                    break;
-                }
-                break;
-            default:
-                super.onTextChanged(charSequence, i, i2, i3);
-                if (woVar != null) {
-                    this.S1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
-                    woVar.a();
-                    int i5 = this.S1;
-                    woVar.t(i5 <= 100 ? Integer.toString(i5) : "", isAttachedToWindow(), true);
-                    invalidate();
-                    break;
-                }
-                break;
+    @Override // d89
+    public final void t(z89 z89Var, int i) {
+        int i2 = z89Var.f;
+        View view = z89Var.a;
+        if (i2 == 0) {
+            gfc H = H(i);
+            ((te6) view).a(H, H != null ? 2 : i, i != b() - 1, false);
+        } else if (i2 == 1) {
+            ((u85) view).setText(md6.M0(2131748358, null));
         }
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        switch (this.Q1) {
-            case 0:
-                if (drawable == this.T1 || super.verifyDrawable(drawable)) {
-                }
-                break;
-            case 1:
-                if (drawable == this.T1 || super.verifyDrawable(drawable)) {
-                }
-                break;
-            default:
-                if (drawable == this.T1 || super.verifyDrawable(drawable)) {
-                }
-                break;
-        }
-        return true;
+    @Override // d89
+    public final z89 x(ViewGroup viewGroup, int i) {
+        ave aveVar = this.y;
+        Context context = this.x;
+        return new k79(i == 0 ? new te6(context, aveVar) : new u85(context, aveVar));
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h42(j42 j42Var, Context context) {
-        super(context);
-        this.U1 = j42Var;
-        this.S1 = 960;
-        this.R1 = new tm(this);
-        wo woVar = new wo(false, true, true);
-        this.T1 = woVar;
-        woVar.n(0.2f, 160L, t43.h);
-        woVar.w(pm.M(15.33f));
-        woVar.b = 5;
-        woVar.setCallback(this);
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public h42(k42 k42Var, Context context, ave aveVar, boolean z) {
+        this(aveVar, context, z, false);
+        this.H = (byte) 0;
+        this.I = k42Var;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h42(ug6 ug6Var, Activity activity) {
-        super(activity);
-        this.U1 = ug6Var;
-        this.R1 = new tm(this);
-        wo woVar = new wo(false, true, true);
-        this.T1 = woVar;
-        woVar.n(0.2f, 160L, t43.h);
-        woVar.w(pm.M(15.33f));
-        woVar.setCallback(this);
-        woVar.b = 5;
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public h42(qe6 qe6Var, Context context, ave aveVar, boolean z) {
+        this(aveVar, context, false, z);
+        this.H = (byte) 1;
+        this.I = qe6Var;
     }
 }

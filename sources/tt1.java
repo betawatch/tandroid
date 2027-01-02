@@ -1,168 +1,146 @@
 // default package
 
-import android.animation.Animator;
-import android.os.Bundle;
-import android.util.SparseArray;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class tt1 extends bte {
-    public wu1 w0;
+public final class tt1 extends o11 {
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ ah0 e;
+    public final /* synthetic */ Object f;
 
-    @Override // mte
-    public final void H(int i, int i2, z77 z77Var) {
-        a aVar;
-        a aVar2;
-        u77 d7;
-        wu1 wu1Var = this.w0;
-        if (wu1Var != null) {
-            int min = Math.min(i2, wu1Var.getMessagesController().r4.f2.f() + i);
-            if (z77Var.h1() != 0 && (d7 = this.w0.d7(z77Var.h1())) != null && !d7.i) {
-                z77Var = d7.h;
-            }
-            if (z77Var != null) {
-                nu1 b = nu1.b(i, min, z77Var);
-                if (b.i != null) {
-                    xr1 xr1Var = this.w0.e0;
-                    if (xr1Var != null && xr1Var.getVisibility() == 0) {
-                        aVar = ((e) this.w0).actionBar;
-                        if (aVar != null) {
-                            aVar2 = ((e) this.w0).actionBar;
-                            if (aVar2.D()) {
-                                this.w0.S5(false);
-                            }
-                        }
-                        this.w0.vc(z77Var, b);
-                        xr1 xr1Var2 = this.w0.e0;
-                        if (xr1Var2 != null) {
-                            xr1Var2.v1();
-                            return;
-                        }
-                        return;
-                    }
-                    wu1 wu1Var2 = this.w0;
-                    wu1Var2.I5 = b;
-                    wu1Var2.K5 = z77Var;
-                    wu1Var2.C5 = new d87(wu1Var2.h != null, wu1Var2.i8(), gd2.p0(this.w0.e));
-                    wu1 wu1Var3 = this.w0;
-                    wu1Var3.C5.f(wu1Var3.K5, wu1Var3.d7(z77Var.h1()), this.w0.a(), this.w0.I5);
-                    Bundle l = of4.l(3, "onlySelect", "dialogsType", true);
-                    l.putBoolean("quote", true);
-                    l.putInt("messagesCount", 1);
-                    l.putBoolean("canSelectTopics", true);
-                    jl3 jl3Var = new jl3(l);
-                    wu1 wu1Var4 = this.w0;
-                    jl3Var.H2 = wu1Var4;
-                    wu1Var4.presentFragment(jl3Var);
+    public /* synthetic */ tt1(Object obj, ah0 ah0Var, byte b) {
+        this.d = b;
+        this.f = obj;
+        this.e = ah0Var;
+    }
+
+    @Override // o11
+    public final void c(boolean z) {
+        byte b = this.d;
+        Object obj = this.f;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    pm.i3(new mp1(((wt1) obj).a, (byte) 9), 250L);
+                    break;
                 }
-            }
-        }
-    }
-
-    @Override // mte
-    public final boolean a() {
-        wu1 wu1Var;
-        wu1 wu1Var2 = this.w0;
-        if ((wu1Var2 != null && wu1Var2.a() == 489000) || (wu1Var = this.w0) == null) {
-            return true;
-        }
-        if (!nth.B(wu1Var.a()) && this.w0.i8()) {
-            return false;
-        }
-        hte hteVar = this.W;
-        return hteVar == null || ((hc2) hteVar).getMessageObject() == null || ((hc2) this.W).getMessageObject().k == null || !((hc2) this.W).getMessageObject().k.noforwards;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x009c, code lost:
-    
-        if (android.text.TextUtils.equals(r3.message, r3.voiceTranscription) != false) goto L42;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x00cc, code lost:
-    
-        if (r3.D9.q0 == false) goto L50;
-     */
-    @Override // mte
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean d() {
-        hte hteVar;
-        wu1 wu1Var;
-        iqb iqbVar;
-        wu1 wu1Var2 = this.w0;
-        if (wu1Var2 == null || wu1Var2.a() != 489000) {
-            wu1 wu1Var3 = this.w0;
-            boolean z = (wu1Var3 != null && wu1Var3.i8()) || !((hteVar = this.W) == null || ((hc2) hteVar).getMessageObject() == null || ((hc2) this.W).getMessageObject().k == null || !((hc2) this.W).getMessageObject().k.noforwards);
-            if (!this.s0 && (wu1Var = this.w0) != null && wu1Var.h == null) {
-                hte hteVar2 = this.W;
-                if (hteVar2 != null) {
-                    if (((hc2) hteVar2).getMessageObject() != null && ((hc2) this.W).getMessageObject().D != 23) {
-                        if (((hc2) this.W).getMessageObject().h5()) {
-                            z77 messageObject = ((hc2) this.W).getMessageObject();
-                            if (z77.K2(messageObject.k) && !messageObject.M2 && messageObject.h5()) {
-                                fac facVar = messageObject.k;
-                            }
-                        }
-                        if (!((hc2) this.W).getMessageObject().N3() && (((hc2) this.W).getMessageObject().z2 == null || kp9.c(((hc2) this.W).getMessageObject()))) {
-                            wu1Var = this.w0;
-                        }
-                    }
+                break;
+            case 1:
+                if (!z) {
+                    pm.i3(new mp1(((wt1) obj).a, (byte) 9), 250L);
+                    break;
                 }
-                if (!wu1Var.getMessagesController().o4.F(this.w0.q6) && !iif.C(this.w0.q6) && (!z || (iqbVar = this.w0.e) == null || gd2.B(iqbVar))) {
-                    return true;
+                break;
+            case 2:
+                if (!z) {
+                    pm.i3(new mp1(((wt1) obj).a, (byte) 9), 250L);
+                    break;
                 }
-            }
+                break;
+            case 3:
+                if (!z) {
+                    pm.i3(new mp1(((wt1) obj).a, (byte) 9), 250L);
+                    break;
+                }
+                break;
+            case 4:
+                if (!z) {
+                    pm.i3(new mp1(((wt1) obj).a, (byte) 9), 250L);
+                    break;
+                }
+                break;
+            case 5:
+                if (!z) {
+                    pm.i3(new mp1(((wt1) obj).a, (byte) 9), 250L);
+                    break;
+                }
+                break;
+            case 6:
+                if (!z) {
+                    pm.i3(new mp1(((wt1) obj).a, (byte) 9), 250L);
+                    break;
+                }
+                break;
+            default:
+                if (!z) {
+                    pm.i3(new qi1(this, (pl1) this.e, (byte) 22), 250L);
+                    break;
+                }
+                break;
         }
-        return false;
     }
 
-    public final void d0(wu1 wu1Var) {
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.p0;
-            if (i >= sparseArray.size()) {
-                sparseArray.clear();
-                e(false);
-                this.C = null;
-                this.w0 = wu1Var;
-                return;
-            }
-            ((Animator) sparseArray.get(sparseArray.keyAt(i))).cancel();
-            i++;
+    @Override // o11
+    public final void d() {
+        byte b = this.d;
+        ah0 ah0Var = this.e;
+        Object obj = this.f;
+        switch (b) {
+            case 0:
+                ku1 ku1Var = ((wt1) obj).a;
+                nb2 nb2Var = (nb2) ah0Var;
+                ku1Var.Gc = nb2Var.getMessageObject().j1();
+                ku1Var.Hc = 2;
+                ku1Var.Ic = null;
+                nb2Var.invalidate();
+                break;
+            case 1:
+                ku1 ku1Var2 = ((wt1) obj).a;
+                nb2 nb2Var2 = (nb2) ah0Var;
+                ku1Var2.Gc = nb2Var2.getMessageObject().j1();
+                ku1Var2.Hc = 2;
+                ku1Var2.Ic = null;
+                nb2Var2.invalidate();
+                break;
+            case 2:
+                ku1 ku1Var3 = ((wt1) obj).a;
+                nb2 nb2Var3 = (nb2) ah0Var;
+                ku1Var3.Gc = nb2Var3.getMessageObject().j1();
+                ku1Var3.Hc = 2;
+                ku1Var3.Ic = null;
+                nb2Var3.invalidate();
+                break;
+            case 3:
+                ku1 ku1Var4 = ((wt1) obj).a;
+                nb2 nb2Var4 = (nb2) ah0Var;
+                ku1Var4.Gc = nb2Var4.getMessageObject().j1();
+                ku1Var4.Hc = 2;
+                ku1Var4.Ic = null;
+                nb2Var4.invalidate();
+                break;
+            case 4:
+                ku1 ku1Var5 = ((wt1) obj).a;
+                nb2 nb2Var5 = (nb2) ah0Var;
+                ku1Var5.Gc = nb2Var5.getMessageObject().j1();
+                ku1Var5.Hc = 2;
+                ku1Var5.Ic = null;
+                nb2Var5.invalidate();
+                break;
+            case 5:
+                ku1 ku1Var6 = ((wt1) obj).a;
+                nb2 nb2Var6 = (nb2) ah0Var;
+                ku1Var6.Gc = nb2Var6.getMessageObject().j1();
+                ku1Var6.Hc = 2;
+                ku1Var6.Ic = null;
+                nb2Var6.invalidate();
+                break;
+            case 6:
+                ku1 ku1Var7 = ((wt1) obj).a;
+                nb2 nb2Var7 = (nb2) ah0Var;
+                ku1Var7.Gc = nb2Var7.getMessageObject().j1();
+                ku1Var7.Hc = 2;
+                ku1Var7.Ic = null;
+                nb2Var7.invalidate();
+                break;
+            default:
+                et1 et1Var = ((ys1) obj).a;
+                pl1 pl1Var = (pl1) ah0Var;
+                et1Var.U.Gc = pl1Var.getMessageObject().j1();
+                ku1 ku1Var8 = et1Var.U;
+                ku1Var8.Hc = 4;
+                ku1Var8.Ic = null;
+                pl1Var.getMessageObject().r = true;
+                pl1Var.invalidate();
+                break;
         }
-    }
-
-    @Override // mte
-    public final int n() {
-        wu1 wu1Var = this.w0;
-        if (wu1Var == null) {
-            return 0;
-        }
-        return wu1Var.kb;
-    }
-
-    @Override // mte
-    public final int o() {
-        wu1 wu1Var = this.w0;
-        if (wu1Var == null) {
-            return 0;
-        }
-        return (int) wu1Var.Y9;
-    }
-
-    @Override // mte
-    public final wue p() {
-        wu1 wu1Var = this.w0;
-        if (wu1Var != null) {
-            return wu1Var.Na;
-        }
-        return null;
-    }
-
-    @Override // mte
-    public final int s(int i) {
-        return ave.u0(i, this.w0.Na);
     }
 }

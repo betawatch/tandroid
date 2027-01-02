@@ -1,120 +1,96 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.Drawable;
-import android.view.animation.DecelerateInterpolator;
+import java.io.File;
+import java.util.ArrayList;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.Crop.CropAreaView;
-import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hy1 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ Object d;
+public final class hy1 extends kf8 {
+    public boolean a;
+    public final /* synthetic */ vp6 b;
+    public final /* synthetic */ File c;
+    public final /* synthetic */ hx1 d;
 
-    public /* synthetic */ hy1(Object obj, float f, float f2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = f;
-        this.c = f2;
+    public hy1(hx1 hx1Var, vp6 vp6Var, File file) {
+        this.d = hx1Var;
+        this.b = vp6Var;
+        this.c = file;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.c;
-        float f2 = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ChatActivityEnterView chatActivityEnterView = ((iy1) obj).d;
-                chatActivityEnterView.K = f2 * floatValue;
-                chatActivityEnterView.J2();
-                chatActivityEnterView.U0.setTranslationX(f * floatValue);
-                break;
-            case 1:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                lv4 lv4Var = ((on3) obj).a;
-                lv4Var.d = f2 * floatValue2;
-                lv4Var.i = f * floatValue2;
-                break;
-            case 2:
-                x04 x04Var = (x04) obj;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                x04Var.O = floatValue3;
-                x04Var.N = pm.V1(f2, f, floatValue3);
-                x04Var.b.invalidate();
-                break;
-            case 3:
-                la4 la4Var = (la4) obj;
-                if (la4Var.h) {
-                    DecelerateInterpolator decelerateInterpolator = jp.a;
-                    float animatedFraction = valueAnimator.getAnimatedFraction();
-                    la4Var.d((f * animatedFraction) + f2, animatedFraction);
-                    break;
-                }
-                break;
-            case 4:
-                ((xz4) obj).w.a(pm.V1(f2, f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
-                break;
-            case 5:
-                bb5 bb5Var = (bb5) obj;
-                if (bb5Var.e == 2) {
-                    bb5Var.o(true, (float) Math.exp((((Float) valueAnimator.getAnimatedValue()).floatValue() * (f - f2)) + f2));
-                    break;
-                }
-                break;
-            case 6:
-                ((ex7) obj).g(((Float) valueAnimator.getAnimatedValue()).floatValue(), f2, f);
-                break;
-            case 7:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                Drawable[] drawableArr = PhotoViewer.m9;
-                CropAreaView cropAreaView = photoViewer.G1.b.a;
-                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue() * f2;
-                float f3 = photoViewer.c6;
-                float f4 = ((photoViewer.g6 - f3) * photoViewer.n6) + f3;
-                cropAreaView.r0 = floatValue4;
-                cropAreaView.s0 = f4;
-                cropAreaView.t0 = 0.0f;
-                cropAreaView.u0 = 0.0f;
-                cropAreaView.invalidate();
-                photoViewer.G1.c.b(pm.V1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
-                break;
-            case 8:
-                itf itfVar = (itf) obj;
-                itfVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float M = f2 + pm.M(28.0f);
-                float M2 = f + pm.M(52.0f);
-                float f5 = itfVar.H;
-                itfVar.K = M - (M * f5);
-                itfVar.L = M2 - (f5 * M2);
-                itfVar.invalidate();
-                break;
-            case 9:
-                neb nebVar = (neb) obj;
-                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nebVar.r.setTranslationY(f2 * floatValue5);
-                nebVar.r.b(f * floatValue5);
-                break;
-            case 10:
-                dyf dyfVar = (dyf) obj;
-                float floatValue6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                dyfVar.A = (f2 * floatValue6) + dyfVar.p();
-                dyfVar.B = (f * floatValue6) + (dyfVar.k.I * 0.14f);
-                dyfVar.D = floatValue6 > 0.0f;
-                dyfVar.a.invalidate();
-                break;
-            default:
-                c0g c0gVar = (c0g) obj;
-                float floatValue7 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                c0gVar.R = f2 * floatValue7;
-                c0gVar.S = f * floatValue7;
-                break;
+    @Override // kf8, qf8
+    public final void F() {
+        if (this.a) {
+            return;
         }
+        try {
+            this.c.delete();
+        } catch (Throwable unused) {
+        }
+    }
+
+    @Override // kf8, qf8
+    public final void L(int i, bmf bmfVar, boolean z, int i2, int i3, boolean z2) {
+        n57 threadMessage;
+        String str;
+        ku1 ku1Var;
+        ChatActivityEnterView chatActivityEnterView = this.d.j2;
+        bu1 bu1Var = chatActivityEnterView.N3;
+        if (bu1Var != null && (ku1Var = chatActivityEnterView.H3) != null && bu1Var.f) {
+            ku1Var.Lc();
+            return;
+        }
+        ArrayList arrayList = new ArrayList();
+        t6a t6aVar = new t6a();
+        vp6 vp6Var = this.b;
+        if (vp6Var.b || (str = vp6Var.h) == null) {
+            String str2 = vp6Var.I;
+            if (str2 != null) {
+                t6aVar.c = str2;
+            }
+        } else {
+            t6aVar.c = str;
+        }
+        t6aVar.e = vp6Var.c;
+        t6aVar.p = vp6Var.d();
+        t6aVar.o = vp6Var.b;
+        t6aVar.q = vp6Var.i();
+        t6aVar.z = vp6Var.m;
+        t6aVar.A = vp6Var.P;
+        CharSequence charSequence = vp6Var.a;
+        t6aVar.d = charSequence != null ? charSequence.toString() : null;
+        t6aVar.i = vp6Var.n;
+        t6aVar.j = vp6Var.r;
+        t6aVar.h = vp6Var.x;
+        t6aVar.k = bmfVar;
+        t6aVar.r = true;
+        arrayList.add(t6aVar);
+        vp6Var.e();
+        this.a = true;
+        boolean h = u6a.h(t6aVar.d);
+        l5 l5Var = chatActivityEnterView.V;
+        s77 s77Var = null;
+        long j = chatActivityEnterView.I3;
+        n57 n57Var = chatActivityEnterView.L3;
+        threadMessage = chatActivityEnterView.getThreadMessage();
+        bu1 bu1Var2 = chatActivityEnterView.N3;
+        n57 n57Var2 = chatActivityEnterView.R2;
+        ku1 ku1Var2 = chatActivityEnterView.H3;
+        j4a h7 = ku1Var2 != null ? ku1Var2.h7() : null;
+        long sendMonoForumPeerId = chatActivityEnterView.getSendMonoForumPeerId();
+        ku1 ku1Var3 = chatActivityEnterView.H3;
+        if (ku1Var3 != null) {
+            s77Var = ku1Var3.D5;
+        }
+        u6a.W(l5Var, arrayList, j, n57Var, threadMessage, null, bu1Var2, false, false, n57Var2, null, z, i2, i3, h, null, h7, 0L, false, 0L, sendMonoForumPeerId, s77Var, null, false);
+        iy1 iy1Var = chatActivityEnterView.R3;
+        if (iy1Var != null) {
+            iy1Var.P(null, true, i2, i3, 0L);
+        }
+    }
+
+    @Override // kf8, qf8
+    public final boolean h() {
+        return false;
     }
 }

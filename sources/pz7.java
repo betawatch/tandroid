@@ -1,42 +1,30 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class pz7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qz7 b;
+    public final /* synthetic */ j8b b;
 
-    public /* synthetic */ pz7(qz7 qz7Var, byte b) {
+    public /* synthetic */ pz7(j8b j8bVar, byte b) {
         this.a = b;
-        this.b = qz7Var;
+        this.b = j8bVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        qz7 qz7Var = this.b;
+        j8b j8bVar = this.b;
         switch (b) {
             case 0:
-                EditTextBoldCursor editTextBoldCursor = qz7Var.q1;
-                editTextBoldCursor.requestFocus();
-                pm.J3(editTextBoldCursor);
-                break;
-            case 1:
-                rua ruaVar = qz7Var.m1;
-                if (ruaVar != null) {
-                    ruaVar.run();
+                h08 h08Var = j8bVar.U1;
+                if (h08Var != null) {
+                    h08Var.E0();
+                    break;
                 }
-                qz7Var.dismiss();
                 break;
             default:
-                int i = qz7Var.a;
-                String str = qz7Var.k1.slug;
-                HashMap hashMap = uy7.a;
-                wi7 c0 = wi7.c0(i);
-                c0.a.b(new zf7(c0, str, (byte) 14));
+                j8bVar.k2.t1.setVisibility(8);
                 break;
         }
     }

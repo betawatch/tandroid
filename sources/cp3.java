@@ -1,97 +1,158 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.graphics.Color;
-import java.util.ArrayList;
+import android.util.Log;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.concurrent.ExecutorsRegistrar;
+import java.io.IOException;
+import java.util.concurrent.ScheduledExecutorService;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.Vector;
+import org.webrtc.DtmfSender;
+import org.webrtc.EglThread;
+import org.webrtc.JniCommon;
+import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public abstract class cp3 {
-    public static boolean d;
-    public static int e;
-    public static final String[] a = {"hue", "chroma", "light", "haloW", "haloS", "lift", "rimW", "rimB", "speed", "spread", "buttonLean", "iconTint"};
-    public static final float[] b = {150.0f, 0.26f, 0.82f, 1.0f, 1.1f, 0.6f, 1.0f, 1.15f, 1.0f, 40.0f, 0.0f, 0.25f};
-    public static int c = 1;
-    public static final float[] f = new float[12];
-    public static final ArrayList g = new ArrayList();
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class cp3 implements es3, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeDisposer, EglThread.ReleaseMonitor, kt4, wv4, Vector.TLDeserializer, r9f, eq2, j96, k96, te, Continuation {
+    public final /* synthetic */ byte a;
 
-    public static int a(float f2, float f3, float f4) {
-        float f5 = ((f4 % 360.0f) + 360.0f) % 360.0f;
-        float f6 = (f5 < 70.0f || f5 > 135.0f) ? 0.0f : f5 < 85.0f ? (f5 - 70.0f) / 15.0f : f5 > 120.0f ? (135.0f - f5) / 15.0f : 1.0f;
-        return f6 <= 0.0f ? g(f2, f3, f4) : g(f2 - (0.04f * f6), loa.B(f6, 0.4f, 1.0f, f3), (f6 * 12.0f) + f4);
+    public /* synthetic */ cp3(byte b) {
+        this.a = b;
     }
 
-    public static int b(double d2) {
-        double max = Math.max(0.0d, Math.min(1.0d, d2));
-        return (int) Math.round((max <= 0.0031308d ? max * 12.92d : (Math.pow(max, 0.4166666666666667d) * 1.055d) - 0.055d) * 255.0d);
+    public static /* synthetic */ void c(Object obj, String str) {
+        throw new IOException(str + obj);
     }
 
-    public static float c(int i) {
-        f();
-        return f[i];
+    public static /* synthetic */ void d(String str) {
+        throw new IndexOutOfBoundsException(str);
     }
 
-    public static float d(float f2) {
-        float f3 = ((f2 % 360.0f) + 360.0f) % 360.0f;
-        return f2 - (((f3 < 145.0f || f3 > 205.0f) ? 0.0f : f3 < 160.0f ? (f3 - 145.0f) / 15.0f : f3 > 190.0f ? (205.0f - f3) / 15.0f : 1.0f) * 14.0f);
+    public static /* synthetic */ void e(String str, Throwable th) {
+        throw new IllegalStateException(str, th);
     }
 
-    public static double e(double d2) {
-        return d2 <= 0.04045d ? d2 / 12.92d : Math.pow((d2 + 0.055d) / 1.055d, 2.4d);
-    }
-
-    public static void f() {
-        if (d) {
-            return;
-        }
-        d = true;
-        SharedPreferences g1 = gg7.g1();
-        e = g1.getInt("dict_glow_day2_preset", 0);
-        g1.getBoolean("dict_glow_day2_contrast", true);
-        c = g1.getInt("dict_glow_day2_rimMode", 1);
-        for (int i = 0; i < 12; i++) {
-            f[i] = g1.getFloat("dict_glow_day2_" + a[i], b[i]);
+    @Override // eq2
+    public final Object G(ll2 ll2Var) {
+        switch (this.a) {
+            case 16:
+                return (ScheduledExecutorService) ExecutorsRegistrar.a.get();
+            case 17:
+                return (ScheduledExecutorService) ExecutorsRegistrar.c.get();
+            case 18:
+                return (ScheduledExecutorService) ExecutorsRegistrar.b.get();
+            default:
+                r36 r36Var = ExecutorsRegistrar.a;
+                return jff.a;
         }
     }
 
-    public static int g(float f2, float f3, float f4) {
-        double radians = Math.toRadians(((f4 % 360.0f) + 360.0f) % 360.0f);
-        double d2 = f3;
-        for (int i = 0; i < 24; i++) {
-            double cos = Math.cos(radians) * d2;
-            double sin = Math.sin(radians) * d2;
-            double d3 = f2;
-            double d4 = (0.2158037573d * sin) + (0.3963377774d * cos) + d3;
-            double d5 = (d3 - (0.1055613458d * cos)) - (0.0638541728d * sin);
-            double d6 = (d3 - (cos * 0.0894841775d)) - (sin * 1.291485548d);
-            double d7 = d4 * d4 * d4;
-            double d8 = d5 * d5 * d5;
-            double d9 = d6 * d6 * d6;
-            double d10 = (0.2309699292d * d9) + ((4.0767416621d * d7) - (3.3077115913d * d8));
-            double d11 = ((2.6097574011d * d8) + ((-1.2684380046d) * d7)) - (0.3413193965d * d9);
-            double d12 = (d9 * 1.707614701d) + ((d7 * (-0.0041960863d)) - (d8 * 0.7034186147d));
-            if (d10 >= -0.001d && d10 <= 1.001d && d11 >= -0.001d && d11 <= 1.001d && d12 >= -0.001d && d12 <= 1.001d) {
-                return Color.rgb(b(d10), b(d11), b(d12));
-            }
-            d2 *= 0.9d;
+    @Override // kt4
+    public final w31 a(d41 d41Var) {
+        return d41Var.k(false);
+    }
+
+    @Override // r9f
+    public final Object apply(Object obj) {
+        z8a z8aVar = (z8a) obj;
+        String X = a9a.b.X(z8aVar);
+        X.getClass();
+        z8aVar.getClass();
+        Log.d("FirebaseSessions", "Session Event Type: SESSION_START");
+        byte[] bytes = X.getBytes(al1.a);
+        bytes.getClass();
+        return bytes;
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$canInsertDtmf$0;
+        String lambda$tones$2;
+        Integer lambda$duration$3;
+        Integer lambda$interToneGap$4;
+        switch (this.a) {
+            case 2:
+                lambda$canInsertDtmf$0 = DtmfSender.lambda$canInsertDtmf$0(j);
+                return lambda$canInsertDtmf$0;
+            case 3:
+                lambda$tones$2 = DtmfSender.lambda$tones$2(j);
+                return lambda$tones$2;
+            case 4:
+                lambda$duration$3 = DtmfSender.lambda$duration$3(j);
+                return lambda$duration$3;
+            default:
+                lambda$interToneGap$4 = DtmfSender.lambda$interToneGap$4(j);
+                return lambda$interToneGap$4;
         }
-        int b2 = b(f2 * f2 * f2);
-        return Color.rgb(b2, b2, b2);
     }
 
-    public static float h(int i) {
-        float[] i2 = i(i);
-        float degrees = (float) Math.toDegrees(Math.atan2(i2[2], i2[1]));
-        return degrees < 0.0f ? degrees + 360.0f : degrees;
+    @Override // org.telegram.tgnet.Vector.TLDeserializer
+    public final Object deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        return agc.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public static float[] i(int i) {
-        double e2 = e(Color.red(i) / 255.0d);
-        double e3 = e(Color.green(i) / 255.0d);
-        double e4 = e(Color.blue(i) / 255.0d);
-        double cbrt = Math.cbrt((0.0514459929d * e4) + (0.5363325363d * e3) + (0.4122214708d * e2));
-        double cbrt2 = Math.cbrt((0.1073969566d * e4) + (0.6806995451d * e3) + (0.2119034982d * e2));
-        double cbrt3 = Math.cbrt((e4 * 0.6299787005d) + (e3 * 0.2817188376d) + (e2 * 0.0883024619d));
-        return new float[]{(float) (((0.793617785d * cbrt2) + (0.2104542553d * cbrt)) - (0.0040720468d * cbrt3)), (float) ((0.4505937099d * cbrt3) + ((1.9779984951d * cbrt) - (2.428592205d * cbrt2))), (float) (((cbrt2 * 0.7827717662d) + (cbrt * 0.0259040371d)) - (cbrt3 * 0.808675766d))};
+    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
+    public final void dispose(long j) {
+        JniCommon.nativeReleaseRef(j);
+    }
+
+    @Override // k96
+    public final void h(Object obj, xk4 xk4Var) {
+        ((ri8) obj).k(new qi8(xk4Var));
+    }
+
+    @Override // j96
+    public final void invoke(Object obj) {
+        ri8 ri8Var = (ri8) obj;
+        switch (this.a) {
+            case 21:
+                ri8Var.F(new v54(2, new x64(1), 1003));
+                break;
+            default:
+                ri8Var.onRenderedFirstFrame();
+                break;
+        }
+    }
+
+    @Override // wv4
+    public final Object j(Object obj) {
+        int i = d24.W2;
+        return 0;
+    }
+
+    @Override // org.webrtc.EglThread.ReleaseMonitor
+    public final boolean onRelease(EglThread eglThread) {
+        boolean lambda$create$1;
+        lambda$create$1 = EglThread.lambda$create$1(eglThread);
+        return lambda$create$1;
+    }
+
+    @Override // te
+    public final void r(bf bfVar, int i) {
+        bfVar.dismiss();
+    }
+
+    @Override // com.google.android.gms.tasks.Continuation
+    public final Object then(Task task) {
+        int i;
+        switch (this.a) {
+            case 25:
+                i = 403;
+                break;
+            default:
+                i = -1;
+                break;
+        }
+        return Integer.valueOf(i);
+    }
+
+    public /* synthetic */ cp3(Object obj, byte b) {
+        this.a = b;
+    }
+
+    @Override // es3
+    public final void release() {
     }
 }

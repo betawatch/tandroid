@@ -1,57 +1,44 @@
 // default package
 
+import java.io.File;
 import java.util.ArrayList;
-import java.util.IdentityHashMap;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ip9 {
-    public final fp9 a;
-    public final ArrayList b;
-    public final int c;
-    public final int d;
-    public final jp9 e;
-    public int f;
-    public int g;
-    public jp9 h;
+public abstract class ip9 {
+    public static final HashMap a = new HashMap();
+    public static final HashSet b = new HashSet();
+    public static final HashMap c = new HashMap();
 
-    public ip9(fp9 fp9Var, ArrayList arrayList, int i, int i2, jp9 jp9Var, int i3, int i4, jp9 jp9Var2) {
-        this.a = fp9Var;
-        this.b = arrayList;
-        this.c = i;
-        this.d = i2;
-        this.e = jp9Var;
-        this.f = i3;
-        this.g = i4;
-        this.h = jp9Var2;
+    public static int a(long j) {
+        long[] jArr = (long[]) a.get(Long.valueOf(j));
+        if (jArr != null) {
+            return (int) jArr[0];
+        }
+        return 0;
     }
 
-    public final urc a(int i) {
-        int i2 = i == this.c ? this.d : 0;
-        int i3 = i == this.f ? this.g : Integer.MAX_VALUE;
-        return (i2 == 0 && i3 == Integer.MAX_VALUE) ? (urc) this.b.get(i) : b(i).b(i2, i3);
-    }
-
-    public final jp9 b(int i) {
-        if (i == this.c) {
-            return this.e;
+    public static void b(long j, File file, Runnable runnable) {
+        if (a.containsKey(Long.valueOf(j))) {
+            return;
         }
-        int i2 = this.f;
-        ArrayList arrayList = this.b;
-        fp9 fp9Var = this.a;
-        if (i != i2) {
-            urc urcVar = (urc) arrayList.get(i);
-            IdentityHashMap identityHashMap = new IdentityHashMap();
-            return new jp9(urcVar, identityHashMap, fp9Var.o(urcVar, 0, identityHashMap).length(), 0);
+        HashMap hashMap = c;
+        ArrayList arrayList = (ArrayList) hashMap.get(Long.valueOf(j));
+        if (arrayList == null) {
+            Long valueOf = Long.valueOf(j);
+            ArrayList arrayList2 = new ArrayList();
+            hashMap.put(valueOf, arrayList2);
+            arrayList = arrayList2;
         }
-        jp9 jp9Var = this.h;
-        if (jp9Var != null) {
-            return jp9Var;
+        if (!arrayList.contains(runnable)) {
+            arrayList.add(runnable);
         }
-        urc urcVar2 = (urc) arrayList.get(i);
-        IdentityHashMap identityHashMap2 = new IdentityHashMap();
-        jp9 jp9Var2 = new jp9(urcVar2, identityHashMap2, fp9Var.o(urcVar2, 0, identityHashMap2).length(), 0);
-        this.h = jp9Var2;
-        return jp9Var2;
+        if (file == null || !b.add(Long.valueOf(j))) {
+            return;
+        }
+        Utilities.e.b(new po9(file, j, (byte) 1));
     }
 }

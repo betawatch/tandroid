@@ -2,65 +2,73 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.view.View;
+import android.graphics.Paint;
+import android.text.Layout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ks0 extends lla {
-    public final /* synthetic */ qs0 u3;
+public final class ks0 extends TextView {
+    public final /* synthetic */ byte a;
+    public final Paint b;
+    public final /* synthetic */ ave c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ks0(qs0 qs0Var, Context context) {
-        super(context, null);
-        this.u3 = qs0Var;
+    public ks0(Context context, ave aveVar, byte b) {
+        super(context);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.c = aveVar;
+                super(context);
+                this.b = new Paint(1);
+                break;
+            default:
+                this.c = aveVar;
+                this.b = new Paint(1);
+                break;
+        }
     }
 
-    @Override // lla, rb9, android.view.ViewGroup, android.view.View
+    @Override // android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        float f;
-        int i;
-        super.dispatchDraw(canvas);
-        qs0 qs0Var = this.u3;
-        bb5 bb5Var = qs0Var.h;
-        os0 os0Var = qs0Var.I;
-        int i2 = 0;
-        os0Var.setVisibility(qs0Var.n.b() > 0 ? 0 : 8);
-        if (bb5Var == null || !bb5Var.g()) {
-            int i3 = 0;
-            while (i2 < getChildCount()) {
-                int bottom = getChildAt(i2).getBottom() - getPaddingTop();
-                if (bottom > i3) {
-                    i3 = bottom;
+        byte b = this.a;
+        ave aveVar = this.c;
+        switch (b) {
+            case 0:
+                int M = pm.M(1.0f) + (getHeight() / 2);
+                int max = Math.max(1, pm.M(0.66f));
+                Layout layout = getLayout();
+                if (layout != null) {
+                    int q1 = eve.q1(0.45f, eve.u0(eve.s6, aveVar));
+                    Paint paint = this.b;
+                    paint.setColor(q1);
+                    float f = M;
+                    float f2 = max / 2.0f;
+                    float f3 = f - f2;
+                    float f4 = f + f2;
+                    canvas.drawRect(0.0f, f3, (getWidth() - (layout.getLineWidth(0) + pm.M(16.0f))) / 2.0f, f4, paint);
+                    canvas.drawRect(((layout.getLineWidth(0) + getWidth()) + pm.M(16.0f)) / 2.0f, f3, getWidth(), f4, paint);
                 }
-                i2++;
-            }
-            f = i3;
-        } else {
-            db5 db5Var = bb5Var.c;
-            int c = db5Var.c(0);
-            if (c < 1) {
-                i = 0;
-            } else {
-                i = ((((db5Var.q(c) ? 1 : 0) + (((db5Var.k ? 1 : 0) + db5Var.l) + (db5Var.j ? 1 : 0))) + c) - 1) / c;
-            }
-            float a = ((i * db5Var.F) + db5Var.a(0)) - (i > 0 ? db5Var.D : 0.0f);
-            int c2 = db5Var.c(1);
-            if (c2 >= 1) {
-                i2 = ((((db5Var.q(c2) ? 1 : 0) + (((db5Var.k ? 1 : 0) + db5Var.l) + (db5Var.j ? 1 : 0))) + c2) - 1) / c2;
-            }
-            f = ((((((i2 * db5Var.F) + db5Var.a(1)) - (i2 > 0 ? db5Var.D : 0.0f)) - a) * db5Var.G) + a) - getPaddingTop();
+                super.dispatchDraw(canvas);
+                break;
+            default:
+                int q12 = eve.q1(0.8f, eve.u0(eve.t6, aveVar));
+                Paint paint2 = this.b;
+                paint2.setColor(q12);
+                paint2.setStyle(Paint.Style.STROKE);
+                paint2.setStrokeWidth(1.0f);
+                float height = getHeight() / 2.0f;
+                Layout layout2 = getLayout();
+                int i = 0;
+                for (int i2 = 0; i2 < layout2.getLineCount(); i2++) {
+                    i = Math.max(i, (int) layout2.getLineWidth(i2));
+                }
+                float f5 = i / 2.0f;
+                canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - f5) - pm.M(8.0f), height, paint2);
+                canvas.drawLine((getWidth() / 2.0f) + f5 + pm.M(8.0f), height, getWidth(), height, paint2);
+                super.dispatchDraw(canvas);
+                break;
         }
-        os0Var.setTranslationY(f);
-    }
-
-    @Override // rb9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        qs0 qs0Var = this.u3;
-        bb5 bb5Var = qs0Var.h;
-        if (bb5Var != null && getMeasuredWidth() > 0 && View.MeasureSpec.getSize(i) != getMeasuredWidth()) {
-            bb5Var.c();
-        }
-        qs0Var.d(View.MeasureSpec.getSize(i));
-        super.onMeasure(i, i2);
     }
 }

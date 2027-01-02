@@ -1,32 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class mda {
-    public final sda a;
-    public final ft b;
+import android.widget.FrameLayout;
 
-    public mda(sda sdaVar, ft ftVar) {
-        this.a = sdaVar;
-        this.b = ftVar;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class mda extends md0 {
+    public final /* synthetic */ byte M;
+    public final /* synthetic */ FrameLayout N;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ mda(FrameLayout frameLayout, ave aveVar, byte b) {
+        super(aveVar);
+        this.M = b;
+        this.N = frameLayout;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        byte b = this.M;
+        FrameLayout frameLayout = this.N;
+        switch (b) {
+            case 0:
+                super.invalidateSelf();
+                ((oda) frameLayout).a.invalidate();
+                break;
+            default:
+                super.invalidateSelf();
+                ((uda) frameLayout).a.invalidate();
+                break;
         }
-        if (!(obj instanceof mda)) {
-            return false;
-        }
-        mda mdaVar = (mda) obj;
-        return this.a.equals(mdaVar.a) && this.b.equals(mdaVar.b);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + ((this.a.hashCode() + (p64.b.hashCode() * 31)) * 31);
-    }
-
-    public final String toString() {
-        return "SessionEvent(eventType=" + p64.b + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
     }
 }

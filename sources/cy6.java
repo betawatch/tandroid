@@ -1,147 +1,76 @@
 // default package
 
-import android.widget.SeekBar;
-import j$.util.DesugarCollections;
+import android.os.Bundle;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class cy6 extends sz6 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rq b;
+public final class cy6 {
+    public static final n8a f;
+    public static final n8a g;
+    public static final pi8 h;
+    public static final pi8 i;
+    public final n8a a;
+    public final pi8 b;
+    public final xp5 c;
+    public final xp5 d;
+    public final Bundle e;
 
-    public /* synthetic */ cy6(rq rqVar, byte b) {
-        this.a = b;
-        this.b = rqVar;
+    static {
+        int i2;
+        HashSet hashSet = new HashSet();
+        da9 da9Var = m8a.d;
+        int i3 = 0;
+        while (true) {
+            int i4 = da9Var.d;
+            i2 = da9Var.d;
+            if (i3 >= i4) {
+                break;
+            }
+            hashSet.add(new m8a(((Integer) da9Var.get(i3)).intValue()));
+            i3++;
+        }
+        da9 da9Var2 = m8a.e;
+        for (int i5 = 0; i5 < da9Var2.d; i5++) {
+            hashSet.add(new m8a(((Integer) da9Var2.get(i5)).intValue()));
+        }
+        f = new n8a(hashSet);
+        HashSet hashSet2 = new HashSet();
+        for (int i6 = 0; i6 < i2; i6++) {
+            hashSet2.add(new m8a(((Integer) da9Var.get(i6)).intValue()));
+        }
+        g = new n8a(hashSet2);
+        vm7 vm7Var = new vm7((byte) 22);
+        da9 da9Var3 = m8a.f;
+        vm7Var.k0(da9Var3);
+        vm7Var.k0(m8a.g);
+        vm7Var.k0(m8a.d);
+        vm7Var.k0(m8a.e);
+        new n8a((HashSet) vm7Var.b);
+        HashSet hashSet3 = new HashSet();
+        for (int i7 = 0; i7 < da9Var3.d; i7++) {
+            hashSet3.add(new m8a(((Integer) da9Var3.get(i7)).intValue()));
+        }
+        for (int i8 = 0; i8 < i2; i8++) {
+            hashSet3.add(new m8a(((Integer) da9Var.get(i8)).intValue()));
+        }
+        new n8a(hashSet3);
+        oi8 oi8Var = new oi8();
+        xk4 xk4Var = oi8.b;
+        n41 n41Var = oi8Var.a;
+        n41Var.e(xk4Var);
+        n41Var.e(oi8.c);
+        h = oi8Var.b();
+        oi8 oi8Var2 = new oi8();
+        oi8Var2.a.e(xk4Var);
+        i = oi8Var2.b();
     }
 
-    @Override // sz6
-    public final void d(xz6 xz6Var) {
-        byte b = this.a;
-        rq rqVar = this.b;
-        switch (b) {
-            case 0:
-                ((fy6) rqVar).f();
-                break;
-            case 2:
-                ((az6) rqVar).e();
-                break;
-            case 3:
-                ((lz6) rqVar).n();
-                break;
-        }
-    }
-
-    @Override // sz6
-    public final void e(xz6 xz6Var) {
-        ej4 b;
-        nz6 nz6Var;
-        byte b2 = this.a;
-        rq rqVar = this.b;
-        switch (b2) {
-            case 0:
-                ((fy6) rqVar).f();
-                break;
-            case 1:
-                ((qy6) rqVar).q(true);
-                break;
-            case 2:
-                ((az6) rqVar).e();
-                break;
-            default:
-                lz6 lz6Var = (lz6) rqVar;
-                if (xz6Var == lz6Var.r && xz6.a() != null) {
-                    wz6 wz6Var = xz6Var.a;
-                    zz6.b();
-                    for (xz6 xz6Var2 : DesugarCollections.unmodifiableList(wz6Var.b)) {
-                        if (!DesugarCollections.unmodifiableList(lz6Var.r.v).contains(xz6Var2) && (b = lz6Var.r.b(xz6Var2)) != null && (nz6Var = (nz6) b.b) != null && nz6Var.d && !lz6Var.w.contains(xz6Var2)) {
-                            lz6Var.o();
-                            lz6Var.l();
-                            break;
-                        }
-                    }
-                }
-                lz6Var.n();
-                break;
-        }
-    }
-
-    @Override // sz6
-    public final void f(xz6 xz6Var) {
-        byte b = this.a;
-        rq rqVar = this.b;
-        switch (b) {
-            case 0:
-                ((fy6) rqVar).f();
-                break;
-            case 2:
-                ((az6) rqVar).e();
-                break;
-            case 3:
-                ((lz6) rqVar).n();
-                break;
-        }
-    }
-
-    @Override // sz6
-    public final void g(xz6 xz6Var) {
-        byte b = this.a;
-        rq rqVar = this.b;
-        switch (b) {
-            case 0:
-                ((fy6) rqVar).dismiss();
-                break;
-            case 2:
-                ((az6) rqVar).dismiss();
-                break;
-            case 3:
-                lz6 lz6Var = (lz6) rqVar;
-                lz6Var.r = xz6Var;
-                lz6Var.o();
-                lz6Var.l();
-                break;
-        }
-    }
-
-    @Override // sz6
-    public final void i() {
-        byte b = this.a;
-        rq rqVar = this.b;
-        switch (b) {
-            case 1:
-                ((qy6) rqVar).q(false);
-                break;
-            case 3:
-                ((lz6) rqVar).n();
-                break;
-        }
-    }
-
-    @Override // sz6
-    public final void k(xz6 xz6Var) {
-        dz6 dz6Var;
-        byte b = this.a;
-        rq rqVar = this.b;
-        switch (b) {
-            case 1:
-                qy6 qy6Var = (qy6) rqVar;
-                SeekBar seekBar = (SeekBar) qy6Var.l0.get(xz6Var);
-                int i = xz6Var.p;
-                short s = qy6.J0;
-                if (seekBar != null && qy6Var.g0 != xz6Var) {
-                    seekBar.setProgress(i);
-                    break;
-                }
-                break;
-            case 3:
-                int i2 = lz6.n0;
-                lz6 lz6Var = (lz6) rqVar;
-                if (lz6Var.Q != xz6Var && (dz6Var = (dz6) lz6Var.P.get(xz6Var.c)) != null) {
-                    int i3 = dz6Var.v.p;
-                    dz6Var.u(i3 == 0);
-                    dz6Var.x.setProgress(i3);
-                    break;
-                }
-                break;
-        }
+    public cy6(n8a n8aVar, pi8 pi8Var, xp5 xp5Var, xp5 xp5Var2, Bundle bundle) {
+        this.a = n8aVar;
+        this.b = pi8Var;
+        this.c = xp5Var;
+        this.d = xp5Var2;
+        this.e = bundle;
     }
 }

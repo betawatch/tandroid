@@ -1,69 +1,47 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class y20 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wx5 b;
-    public final /* synthetic */ wx5 c;
+    public final /* synthetic */ d40 b;
+    public final /* synthetic */ uv5 c;
 
-    public /* synthetic */ y20(wx5 wx5Var, wx5 wx5Var2, byte b) {
+    public /* synthetic */ y20(d40 d40Var, uv5 uv5Var, byte b) {
         this.a = b;
-        this.b = wx5Var;
-        this.c = wx5Var2;
+        this.b = d40Var;
+        this.c = uv5Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        wx5 wx5Var = this.c;
-        wx5 wx5Var2 = this.b;
+        uv5 uv5Var = this.c;
+        d40 d40Var = this.b;
         switch (b) {
             case 0:
-                wx5Var2.N(wx5Var);
+                uv5Var.v();
+                d40Var.F0(1);
                 break;
             case 1:
-                wx5Var2.N(wx5Var);
+                uv5Var.v();
+                d40Var.F0(2);
                 break;
             case 2:
-                wx5Var2.N(wx5Var);
+                uv5Var.v();
+                d40Var.F0(4);
                 break;
             case 3:
-                wx5Var2.N(wx5Var);
-                break;
-            case 4:
-                wx5Var2.N(wx5Var);
-                break;
-            case 5:
-                wx5Var2.N(wx5Var);
-                break;
-            case 6:
-                wx5Var2.N(wx5Var);
-                break;
-            case 7:
-                wx5Var2.N(wx5Var);
-                break;
-            case 8:
-                Drawable[] drawableArr = PhotoViewer.m9;
-                wx5Var2.N(wx5Var);
-                break;
-            case 9:
-                wx5Var2.N(wx5Var);
-                break;
-            case 10:
-                wx5Var2.N(wx5Var);
-                break;
-            case 11:
-                wx5Var2.N(wx5Var);
-                break;
-            case 12:
-                wx5Var2.N(wx5Var);
+                uv5Var.v();
+                d40Var.F0(7);
                 break;
             default:
-                wx5Var2.N(wx5Var);
+                d40Var.K0(true);
+                sr2.u(null, 2131753866, new d41((FrameLayout) d40Var.b, d40Var.K0), R.raw.saved_messages, 36);
+                uv5Var.v();
                 break;
         }
     }

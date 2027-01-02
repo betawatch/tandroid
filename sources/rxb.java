@@ -1,18 +1,26 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class rxb extends TLObject {
-    public int expires;
-    public int flags;
-    public String token;
-    public String url;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class rxb extends qxb {
+    public String tone;
 
-    public static rxb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (rxb) TLObject.TLdeserialize("ExportedNoPaidMessagesToken", i != -1635682142 ? i != -816773698 ? i != 1767755842 ? null : new sxb() : new TLRPC.TL_exportedNoPaidMessagesToken_layer232() : new TLRPC.TL_exportedNoPaidMessagesToken_legacy(), inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "inputAiComposeToneDefault";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.tone = inputSerializedData.readString(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(535407039);
+        outputSerializedData.writeString(this.tone);
     }
 }

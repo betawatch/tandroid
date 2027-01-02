@@ -1,170 +1,103 @@
 // default package
 
-import android.os.Trace;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.concurrent.TimeUnit;
+import android.content.Intent;
+import android.net.Uri;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class fx4 implements Runnable {
-    public static final ThreadLocal e = new ThreadLocal();
-    public static final ey6 f = new ey6((byte) 7);
-    public ArrayList a;
-    public long b;
-    public long c;
-    public ArrayList d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class fx4 extends nz0 {
+    public final gqd R1;
+    public final boolean S1;
+    public ex4 T1;
+    public final String U1;
 
-    public static rc9 c(RecyclerView recyclerView, int i, long j) {
-        int N = recyclerView.e.N();
-        for (int i2 = 0; i2 < N; i2++) {
-            rc9 X = RecyclerView.X(recyclerView.e.M(i2));
-            if (X.c == i && !X.h()) {
-                return null;
-            }
-        }
-        xh2 xh2Var = recyclerView.b;
-        try {
-            recyclerView.m0();
-            rc9 k = xh2Var.k(i, j);
-            if (k != null) {
-                if (!k.g() || k.h()) {
-                    xh2Var.a(k, false);
-                } else {
-                    xh2Var.h(k.a);
-                }
-            }
-            return k;
-        } catch (Exception e2) {
-            qe4.g(e2, true);
-            pm.h3(new lj4(recyclerView, (byte) 19));
-            return null;
-        } finally {
-            recyclerView.n0(false);
-        }
+    public fx4(e eVar, gqd gqdVar, String str) {
+        super(eVar, true);
+        this.S1 = gqdVar.used_date == 0;
+        this.R1 = gqdVar;
+        this.U1 = str;
+        this.w0 = false;
+        this.x0 = false;
+        D();
+        S0();
+        ex4 ex4Var = this.T1;
+        ey0 ey0Var = this.c;
+        ex4Var.getClass();
+        ex4Var.d = gqdVar.used_date == 0;
+        ex4Var.e = eVar;
+        ex4Var.f = gqdVar;
+        ex4Var.h = str;
+        ex4Var.n = ey0Var;
     }
 
-    public final void a(RecyclerView recyclerView, int i, int i2) {
-        if (recyclerView.K && this.b == 0) {
-            this.b = recyclerView.getNanoTime();
-            recyclerView.post(this);
+    public static boolean U0(Intent intent, o11 o11Var) {
+        String scheme;
+        String path;
+        Uri data = intent.getData();
+        if (data == null || (scheme = data.getScheme()) == null) {
+            return false;
         }
-        ep epVar = recyclerView.x0;
-        epVar.c = i;
-        epVar.d = i2;
+        if (!scheme.equals("http") && !scheme.equals("https")) {
+            if (!scheme.equals("tg")) {
+                return false;
+            }
+            String uri = data.toString();
+            String lastPathSegment = data.getLastPathSegment();
+            if ((!uri.startsWith("tg:giftcode") && !uri.startsWith("tg://giftcode")) || lastPathSegment == null) {
+                return false;
+            }
+            V0(LaunchActivity.R(), lastPathSegment, o11Var);
+            return true;
+        }
+        String lowerCase = data.getHost().toLowerCase();
+        if ((!lowerCase.equals("telegram.me") && !lowerCase.equals("t.me") && !lowerCase.equals("telegram.dog")) || (path = data.getPath()) == null) {
+            return false;
+        }
+        String lastPathSegment2 = data.getLastPathSegment();
+        if (!path.startsWith("/giftcode") || lastPathSegment2 == null) {
+            return false;
+        }
+        V0(LaunchActivity.R(), lastPathSegment2, o11Var);
+        return true;
     }
 
-    public final void b(long j) {
-        ex4 ex4Var;
-        RecyclerView recyclerView;
-        RecyclerView recyclerView2;
-        ex4 ex4Var2;
-        ArrayList arrayList = this.d;
-        ArrayList arrayList2 = this.a;
-        int size = arrayList2.size();
-        int i = 0;
-        for (int i2 = 0; i2 < size; i2++) {
-            RecyclerView recyclerView3 = (RecyclerView) arrayList2.get(i2);
-            int windowVisibility = recyclerView3.getWindowVisibility();
-            ep epVar = recyclerView3.x0;
-            if (windowVisibility == 0) {
-                epVar.c(recyclerView3, false);
-                i += epVar.e;
-            }
+    public static void V0(e eVar, String str, o11 o11Var) {
+        if (eVar == null) {
+            return;
         }
-        arrayList.ensureCapacity(i);
-        int i3 = 0;
-        for (int i4 = 0; i4 < size; i4++) {
-            RecyclerView recyclerView4 = (RecyclerView) arrayList2.get(i4);
-            if (recyclerView4.getWindowVisibility() == 0) {
-                ep epVar2 = recyclerView4.x0;
-                int abs = Math.abs(epVar2.d) + Math.abs(epVar2.c);
-                for (int i5 = 0; i5 < (epVar2.e << 1); i5 += 2) {
-                    if (i3 >= arrayList.size()) {
-                        ex4Var2 = new ex4();
-                        arrayList.add(ex4Var2);
-                    } else {
-                        ex4Var2 = (ex4) arrayList.get(i3);
-                    }
-                    int[] iArr = epVar2.b;
-                    int i6 = iArr[i5 + 1];
-                    ex4Var2.a = i6 <= abs;
-                    ex4Var2.b = abs;
-                    ex4Var2.c = i6;
-                    ex4Var2.d = recyclerView4;
-                    ex4Var2.e = iArr[i5];
-                    i3++;
-                }
-            }
+        AtomicBoolean atomicBoolean = new AtomicBoolean(false);
+        byte b = 1;
+        if (o11Var != null) {
+            o11Var.d();
+            o11Var.b = new ko0(atomicBoolean, (byte) 1);
         }
-        Collections.sort(arrayList, f);
-        for (int i7 = 0; i7 < arrayList.size() && (recyclerView = (ex4Var = (ex4) arrayList.get(i7)).d) != null; i7++) {
-            rc9 c = c(recyclerView, ex4Var.e, ex4Var.a ? Long.MAX_VALUE : j);
-            if (c != null && c.b != null && c.g() && !c.h() && (recyclerView2 = (RecyclerView) c.b.get()) != null) {
-                if (recyclerView2.U && recyclerView2.e.N() != 0) {
-                    recyclerView2.u0();
-                }
-                ep epVar3 = recyclerView2.x0;
-                epVar3.c(recyclerView2, true);
-                if (epVar3.e != 0) {
-                    try {
-                        int i8 = b8f.a;
-                        Trace.beginSection("RV Nested Prefetch");
-                        oc9 oc9Var = recyclerView2.y0;
-                        vb9 vb9Var = recyclerView2.x;
-                        oc9Var.d = (byte) 1;
-                        oc9Var.e = vb9Var.b();
-                        oc9Var.g = false;
-                        oc9Var.h = false;
-                        oc9Var.i = false;
-                        for (int i9 = 0; i9 < (epVar3.e << 1); i9 += 2) {
-                            c(recyclerView2, epVar3.b[i9], j);
-                        }
-                        Trace.endSection();
-                    } catch (Throwable th) {
-                        int i10 = b8f.a;
-                        Trace.endSection();
-                        throw th;
-                    }
-                } else {
-                    continue;
-                }
-            }
-            ex4Var.a = false;
-            ex4Var.b = 0;
-            ex4Var.c = 0;
-            ex4Var.d = null;
-            ex4Var.e = 0;
-        }
+        mv0 mv0Var = new mv0((Object) atomicBoolean, (Object) eVar, (Object) str, (Object) o11Var, (byte) 10);
+        eo0 eo0Var = new eo0(atomicBoolean, o11Var, b);
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(yhf.w0);
+        rd7 w1 = rd7.w1(yhf.w0);
+        che cheVar = new che();
+        cheVar.slug = str;
+        connectionsManager.sendRequest(cheVar, new to0(w1, mv0Var, eo0Var));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ArrayList arrayList = this.a;
-        try {
-            int i = b8f.a;
-            Trace.beginSection("RV Prefetch");
-            if (!arrayList.isEmpty()) {
-                int size = arrayList.size();
-                long j = 0;
-                for (int i2 = 0; i2 < size; i2++) {
-                    RecyclerView recyclerView = (RecyclerView) arrayList.get(i2);
-                    if (recyclerView.getWindowVisibility() == 0) {
-                        j = Math.max(recyclerView.getDrawingTime(), j);
-                    }
-                }
-                if (j != 0) {
-                    b(TimeUnit.MILLISECONDS.toNanos(j) + this.c);
-                }
-            }
-            this.b = 0L;
-            Trace.endSection();
-        } catch (Throwable th) {
-            this.b = 0L;
-            int i3 = b8f.a;
-            Trace.endSection();
-            throw th;
-        }
+    @Override // nz0
+    public final z79 C0(a89 a89Var) {
+        ex4 ex4Var = new ex4(this, this.K0);
+        this.T1 = ex4Var;
+        return ex4Var;
+    }
+
+    @Override // nz0
+    public final CharSequence F0() {
+        return this.S1 ? md6.M0(2131753455, null) : md6.M0(2131753128, null);
+    }
+
+    @Override // nz0
+    public final void L0(gla glaVar) {
+        w31.a(this.c, new j00((byte) 7));
     }
 }

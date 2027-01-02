@@ -8,15 +8,15 @@ import android.view.View;
 import java.util.ArrayList;
 import java.util.List;
 import org.telegram.tgnet.AbstractSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.RLottieNative;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class zlf {
     public boolean A;
-    public TLRPC.Document B;
+    public dsb B;
     public Object C;
     public RLottieNative D;
     public float E;
@@ -28,9 +28,9 @@ public final class zlf {
     public tn K;
     public boolean L;
     public Canvas M;
-    public r9c N;
-    public mfc O;
-    public a6g P;
+    public m8c N;
+    public fec O;
+    public w5g P;
     public float Q;
     public long R;
     public long S;
@@ -42,7 +42,7 @@ public final class zlf {
     public int Y;
     public int Z;
     public byte a;
-    public r96 a0;
+    public o76 a0;
     public byte b;
     public float c;
     public float d;
@@ -55,14 +55,14 @@ public final class zlf {
     public ArrayList k;
     public int l;
     public int m;
-    public y18 n;
+    public iz7 n;
     public String o;
     public int p;
     public int q;
     public int r;
     public float s;
     public String t;
-    public wr6 u;
+    public op6 u;
     public float v;
     public float w;
     public float x;
@@ -70,7 +70,7 @@ public final class zlf {
     public float z;
 
     public zlf(AbstractSerializedData abstractSerializedData, boolean z, boolean z2) {
-        y18 y18Var;
+        iz7 iz7Var;
         int readInt32;
         this.j = "";
         this.k = new ArrayList();
@@ -98,19 +98,19 @@ public final class zlf {
         this.p = abstractSerializedData.readInt32(z2);
         String readString = abstractSerializedData.readString(z2);
         this.o = readString;
-        y18 y18Var2 = y18.e;
-        r96 r96Var = null;
+        iz7 iz7Var2 = iz7.e;
+        o76 o76Var = null;
         if (readString != null && !TextUtils.isEmpty(readString)) {
-            List a = y18.a();
+            List a = iz7.a();
             for (int i2 = 0; i2 < a.size(); i2++) {
-                y18Var = (y18) a.get(i2);
-                if (y18Var != null && TextUtils.equals(readString, y18Var.a)) {
+                iz7Var = (iz7) a.get(i2);
+                if (iz7Var != null && TextUtils.equals(readString, iz7Var.a)) {
                     break;
                 }
             }
         }
-        y18Var = null;
-        this.n = y18Var;
+        iz7Var = null;
+        this.n = iz7Var;
         this.v = abstractSerializedData.readFloat(z2);
         this.w = abstractSerializedData.readFloat(z2);
         this.x = abstractSerializedData.readFloat(z2);
@@ -121,39 +121,39 @@ public final class zlf {
             if (readInt323 == 1450380236) {
                 this.B = null;
             } else {
-                this.B = TLRPC.Document.TLdeserialize(abstractSerializedData, readInt323, z2);
+                this.B = dsb.TLdeserialize(abstractSerializedData, readInt323, z2);
             }
         }
         byte b = this.a;
         if (b == 3) {
             this.Q = abstractSerializedData.readFloat(z2);
-            this.N = r9c.a(abstractSerializedData, abstractSerializedData.readInt32(z2), z2);
-            this.O = mfc.TLdeserialize(abstractSerializedData, abstractSerializedData.readInt32(z2), z2);
+            this.N = m8c.a(abstractSerializedData, abstractSerializedData.readInt32(z2), z2);
+            this.O = fec.TLdeserialize(abstractSerializedData, abstractSerializedData.readInt32(z2), z2);
             if (abstractSerializedData.remaining() <= 0 || abstractSerializedData.readInt32(z2) != -559038737) {
                 return;
             }
             String readString2 = abstractSerializedData.readString(z2);
-            mfc mfcVar = this.O;
-            if (mfcVar instanceof mgc) {
-                ((mgc) mfcVar).emoji = readString2;
+            fec fecVar = this.O;
+            if (fecVar instanceof gfc) {
+                ((gfc) fecVar).emoji = readString2;
                 return;
             }
             return;
         }
         if (b == 7) {
             this.Q = abstractSerializedData.readFloat(z2);
-            this.N = r9c.a(abstractSerializedData, abstractSerializedData.readInt32(z2), z2);
+            this.N = m8c.a(abstractSerializedData, abstractSerializedData.readInt32(z2), z2);
             int readInt324 = abstractSerializedData.readInt32(z2);
             if (-625858389 != readInt324) {
-                int i3 = r96.j;
+                int i3 = o76.j;
             } else {
-                r96Var = new r96();
+                o76Var = new o76();
             }
-            this.a0 = (r96) TLObject.TLdeserialize((Class<r96>) r96.class, r96Var, abstractSerializedData, readInt324, z2);
+            this.a0 = (o76) TLObject.TLdeserialize((Class<o76>) o76.class, o76Var, abstractSerializedData, readInt324, z2);
             return;
         }
         if (b == 4) {
-            this.N = r9c.a(abstractSerializedData, abstractSerializedData.readInt32(z2), z2);
+            this.N = m8c.a(abstractSerializedData, abstractSerializedData.readInt32(z2), z2);
             return;
         }
         if (b == 5) {
@@ -178,20 +178,20 @@ public final class zlf {
         if (b == 2) {
             this.t = abstractSerializedData.readString(z2);
             if (abstractSerializedData.readInt32(z2) == 1151577037) {
-                wr6 wr6Var = new wr6();
-                this.u = wr6Var;
-                wr6Var.readParams(abstractSerializedData, z2);
+                op6 op6Var = new op6();
+                this.u = op6Var;
+                op6Var.readParams(abstractSerializedData, z2);
                 return;
             }
             return;
         }
         if (b == 8 && abstractSerializedData.readInt32(z2) == 132805945) {
-            a6g a6gVar = new a6g();
-            a6gVar.a = abstractSerializedData.readDouble(false);
-            a6gVar.b = abstractSerializedData.readDouble(false);
-            a6gVar.c = abstractSerializedData.readString(false);
-            a6gVar.d = abstractSerializedData.readFloat(false);
-            this.P = a6gVar;
+            w5g w5gVar = new w5g();
+            w5gVar.a = abstractSerializedData.readDouble(false);
+            w5gVar.b = abstractSerializedData.readDouble(false);
+            w5gVar.c = abstractSerializedData.readString(false);
+            w5gVar.d = abstractSerializedData.readFloat(false);
+            this.P = w5gVar;
         }
     }
 
@@ -251,118 +251,118 @@ public final class zlf {
         return zlfVar;
     }
 
-    public final void b(AbstractSerializedData abstractSerializedData, boolean z) {
+    public final void b(OutputSerializedData outputSerializedData, boolean z) {
         String str;
-        abstractSerializedData.writeByte(this.a);
-        abstractSerializedData.writeByte(this.b);
-        abstractSerializedData.writeFloat(this.c);
-        abstractSerializedData.writeFloat(this.d);
-        abstractSerializedData.writeFloat(this.e);
-        abstractSerializedData.writeFloat(this.f);
-        abstractSerializedData.writeFloat(this.g);
-        abstractSerializedData.writeString(this.j);
-        abstractSerializedData.writeInt32(this.k.size());
+        outputSerializedData.writeByte(this.a);
+        outputSerializedData.writeByte(this.b);
+        outputSerializedData.writeFloat(this.c);
+        outputSerializedData.writeFloat(this.d);
+        outputSerializedData.writeFloat(this.e);
+        outputSerializedData.writeFloat(this.f);
+        outputSerializedData.writeFloat(this.g);
+        outputSerializedData.writeString(this.j);
+        outputSerializedData.writeInt32(this.k.size());
         for (int i = 0; i < this.k.size(); i++) {
-            ((ylf) this.k.get(i)).serializeToStream(abstractSerializedData);
+            ((ylf) this.k.get(i)).serializeToStream(outputSerializedData);
         }
-        abstractSerializedData.writeInt32(this.l);
-        abstractSerializedData.writeInt32(this.m);
-        abstractSerializedData.writeInt32(this.q);
-        abstractSerializedData.writeInt32(this.r);
-        abstractSerializedData.writeInt32(this.p);
-        y18 y18Var = this.n;
-        if (y18Var == null) {
+        outputSerializedData.writeInt32(this.l);
+        outputSerializedData.writeInt32(this.m);
+        outputSerializedData.writeInt32(this.q);
+        outputSerializedData.writeInt32(this.r);
+        outputSerializedData.writeInt32(this.p);
+        iz7 iz7Var = this.n;
+        if (iz7Var == null) {
             str = this.o;
             if (str == null) {
                 str = "";
             }
         } else {
-            str = y18Var.a;
+            str = iz7Var.a;
         }
-        abstractSerializedData.writeString(str);
-        abstractSerializedData.writeFloat(this.v);
-        abstractSerializedData.writeFloat(this.w);
-        abstractSerializedData.writeFloat(this.x);
-        abstractSerializedData.writeFloat(this.y);
-        abstractSerializedData.writeFloat(this.z);
+        outputSerializedData.writeString(str);
+        outputSerializedData.writeFloat(this.v);
+        outputSerializedData.writeFloat(this.w);
+        outputSerializedData.writeFloat(this.x);
+        outputSerializedData.writeFloat(this.y);
+        outputSerializedData.writeFloat(this.z);
         if (z) {
-            TLRPC.Document document = this.B;
-            if (document == null) {
-                abstractSerializedData.writeInt32(1450380236);
+            dsb dsbVar = this.B;
+            if (dsbVar == null) {
+                outputSerializedData.writeInt32(1450380236);
             } else {
-                document.serializeToStream(abstractSerializedData);
+                dsbVar.serializeToStream(outputSerializedData);
             }
         }
         byte b = this.a;
         if (b == 3) {
-            abstractSerializedData.writeFloat(this.Q);
-            this.N.serializeToStream(abstractSerializedData);
-            mfc mfcVar = this.O;
-            if (mfcVar.provider == null) {
-                mfcVar.provider = "";
+            outputSerializedData.writeFloat(this.Q);
+            this.N.serializeToStream(outputSerializedData);
+            fec fecVar = this.O;
+            if (fecVar.provider == null) {
+                fecVar.provider = "";
             }
-            if (mfcVar.venue_id == null) {
-                mfcVar.venue_id = "";
+            if (fecVar.venue_id == null) {
+                fecVar.venue_id = "";
             }
-            if (mfcVar.venue_type == null) {
-                mfcVar.venue_type = "";
+            if (fecVar.venue_type == null) {
+                fecVar.venue_type = "";
             }
-            mfcVar.serializeToStream(abstractSerializedData);
-            mfc mfcVar2 = this.O;
-            if (!(mfcVar2 instanceof mgc) || ((mgc) mfcVar2).emoji == null) {
-                abstractSerializedData.writeInt32(1450380236);
+            fecVar.serializeToStream(outputSerializedData);
+            fec fecVar2 = this.O;
+            if (!(fecVar2 instanceof gfc) || ((gfc) fecVar2).emoji == null) {
+                outputSerializedData.writeInt32(1450380236);
                 return;
             } else {
-                abstractSerializedData.writeInt32(-559038737);
-                abstractSerializedData.writeString(((mgc) this.O).emoji);
+                outputSerializedData.writeInt32(-559038737);
+                outputSerializedData.writeString(((gfc) this.O).emoji);
                 return;
             }
         }
         if (b == 7) {
-            abstractSerializedData.writeFloat(this.Q);
-            this.N.serializeToStream(abstractSerializedData);
-            this.a0.serializeToStream(abstractSerializedData);
+            outputSerializedData.writeFloat(this.Q);
+            this.N.serializeToStream(outputSerializedData);
+            this.a0.serializeToStream(outputSerializedData);
             return;
         }
         if (b == 4) {
-            this.N.serializeToStream(abstractSerializedData);
+            this.N.serializeToStream(outputSerializedData);
             return;
         }
         if (b == 5) {
-            abstractSerializedData.writeInt64(this.R);
-            abstractSerializedData.writeInt64(this.S);
-            abstractSerializedData.writeInt64(this.T);
-            abstractSerializedData.writeInt64(this.U);
+            outputSerializedData.writeInt64(this.R);
+            outputSerializedData.writeInt64(this.S);
+            outputSerializedData.writeInt64(this.T);
+            outputSerializedData.writeInt64(this.U);
             return;
         }
         if (b == 11) {
-            abstractSerializedData.writeInt64(this.V);
-            abstractSerializedData.writeInt64(this.W);
+            outputSerializedData.writeInt64(this.V);
+            outputSerializedData.writeInt64(this.W);
             int[] iArr = this.X;
             int length = (iArr == null || iArr.length > 4096) ? 0 : iArr.length;
-            abstractSerializedData.writeInt32(length);
+            outputSerializedData.writeInt32(length);
             for (int i2 = 0; i2 < length; i2++) {
-                abstractSerializedData.writeInt32(this.X[i2]);
+                outputSerializedData.writeInt32(this.X[i2]);
             }
             return;
         }
         if (b == 2) {
-            abstractSerializedData.writeString(this.t);
-            wr6 wr6Var = this.u;
-            if (wr6Var != null) {
-                wr6Var.serializeToStream(abstractSerializedData);
+            outputSerializedData.writeString(this.t);
+            op6 op6Var = this.u;
+            if (op6Var != null) {
+                op6Var.serializeToStream(outputSerializedData);
                 return;
             } else {
-                abstractSerializedData.writeInt32(1450380236);
+                outputSerializedData.writeInt32(1450380236);
                 return;
             }
         }
         if (b == 8) {
             if (this.P == null) {
-                abstractSerializedData.writeInt32(-559038737);
+                outputSerializedData.writeInt32(-559038737);
             } else {
-                abstractSerializedData.writeInt32(132805945);
-                this.P.serializeToStream(abstractSerializedData);
+                outputSerializedData.writeInt32(132805945);
+                this.P.serializeToStream(outputSerializedData);
             }
         }
     }

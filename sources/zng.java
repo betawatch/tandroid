@@ -1,34 +1,18 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class zng extends e4 {
-    public static final Parcelable.Creator<zng> CREATOR = new bng((byte) 7);
-    public final String a;
+public final class zng {
+    public final /* synthetic */ byte a;
 
-    public zng(String str) {
-        this.a = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof zng) {
-            return t5i.a(this.a, ((zng) obj).a);
+    public final long a() {
+        switch (this.a) {
+            case 0:
+                return SystemClock.elapsedRealtimeNanos();
+            default:
+                return SystemClock.elapsedRealtime() * 1000000;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.l(parcel, 1, this.a);
-        o8i.s(parcel, r);
     }
 }

@@ -2,30 +2,25 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class gzb extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public long client_id;
-    public long user_id;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class gzb extends dzb {
+    public int folder_id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "importedContact";
+        return "inputDialogPeerFolder";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.user_id = inputSerializedData.readInt64(z);
-        this.client_id = inputSerializedData.readInt64(z);
+        this.folder_id = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1052885936);
-        outputSerializedData.writeInt64(this.user_id);
-        outputSerializedData.writeInt64(this.client_id);
+        outputSerializedData.writeInt32(1684014375);
+        outputSerializedData.writeInt32(this.folder_id);
     }
 }

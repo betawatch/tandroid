@@ -1,14 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class lk5 extends ok5 {
-    public final boolean x;
-    public final boolean y;
+import android.os.Binder;
 
-    public lk5(String str, nk5 nk5Var, long j, int i, long j2, ht3 ht3Var, String str2, String str3, long j3, long j4, boolean z, boolean z2, boolean z3) {
-        super(str, nk5Var, j, i, j2, ht3Var, str2, str3, j3, j4, z);
-        this.x = z2;
-        this.y = z3;
-    }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class lk5 extends Binder implements mk5 {
+    public static final /* synthetic */ int a = 0;
 }

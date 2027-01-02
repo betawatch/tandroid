@@ -1,69 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import j$.util.DesugarCollections;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.logging.Level;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class ql7 {
-    public int a;
-    public String b;
-    public int c;
-    public int d;
-    public byte e;
-    public int f;
-    public int g;
+    public final ArrayList a;
 
-    public final boolean a(int i) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        if ((i & (-2097152)) != -2097152 || (i2 = (i >>> 19) & 3) == 1 || (i3 = (i >>> 17) & 3) == 0 || (i4 = (i >>> 12) & 15) == 0 || i4 == 15 || (i5 = (i >>> 10) & 3) == 3) {
-            return false;
-        }
-        this.a = i2;
-        this.b = tog.c[3 - i3];
-        int i6 = tog.d[i5];
-        this.d = i6;
-        if (i2 == 2) {
-            i6 /= 2;
-            this.d = i6;
-        } else if (i2 == 0) {
-            i6 /= 4;
-            this.d = i6;
-        }
-        int i7 = (i >>> 9) & 1;
-        int i8 = 1152;
-        if (i3 != 1) {
-            if (i3 != 2) {
-                if (i3 != 3) {
-                    h58.d();
-                    return false;
+    public ql7(byte b) {
+        switch (b) {
+            case 1:
+                this.a = new ArrayList();
+                break;
+            default:
+                File file = new File(System.getProperty("java.io.tmpdir"));
+                if (!file.exists()) {
+                    file.mkdirs();
                 }
-                i8 = 384;
-            }
-        } else if (i2 != 3) {
-            i8 = 576;
+                this.a = new ArrayList();
+                break;
         }
-        this.g = i8;
-        if (i3 == 3) {
-            int i9 = i2 == 3 ? tog.e[i4 - 1] : tog.f[i4 - 1];
-            this.f = i9;
-            this.c = dd8.f(i9, 12, i6, i7) << 2;
-        } else {
-            int i10 = ws7.Z1;
-            if (i2 == 3) {
-                int i11 = i3 == 2 ? tog.g[i4 - 1] : tog.h[i4 - 1];
-                this.f = i11;
-                this.c = dd8.f(i11, ws7.Z1, i6, i7);
+    }
+
+    public final void a() {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj != null) {
+                o7f.e();
+                return;
             } else {
-                int i12 = tog.i[i4 - 1];
-                this.f = i12;
-                if (i3 == 1) {
-                    i10 = 72;
+                try {
+                    throw null;
+                } catch (Exception e) {
+                    ul7.d.log(Level.WARNING, "could not delete file ", (Throwable) e);
                 }
-                this.c = dd8.f(i10, i12, i6, i7);
             }
         }
-        this.e = ((i >> 6) & 3) == 3 ? (byte) 1 : (byte) 2;
-        return true;
+        arrayList.clear();
+    }
+
+    public final synchronized List b() {
+        return DesugarCollections.unmodifiableList(new ArrayList(this.a));
     }
 }

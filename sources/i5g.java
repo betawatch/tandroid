@@ -1,214 +1,232 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.WallpapersListActivity;
+import android.util.Pair;
+import java.nio.ByteOrder;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class i5g extends qb9 {
-    public d5g H;
-    public final /* synthetic */ WallpapersListActivity I;
-    public final Context c;
-    public final ArrayList d = new ArrayList();
-    public final HashMap e = new HashMap();
-    public boolean f = true;
-    public String h;
-    public String n;
-    public String r;
-    public int s;
-    public int w;
-    public boolean x;
-    public String y;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class i5g implements e84 {
+    public g84 a;
+    public p8f b;
+    public byte c;
+    public long d;
+    public g5g e;
+    public int f;
+    public long g;
 
-    public i5g(WallpapersListActivity wallpapersListActivity, Context context) {
-        this.I = wallpapersListActivity;
-        this.c = context;
-    }
-
-    @Override // qb9
-    public final boolean D(rc9 rc9Var) {
-        return rc9Var.f != 2;
-    }
-
-    public final void E(String str, boolean z) {
-        int i;
-        if (str != null && this.n != null) {
-            str = zo6.q(this.n, " ", str, new StringBuilder("#color"));
-        }
-        d5g d5gVar = this.H;
-        if (d5gVar != null) {
-            pm.r(d5gVar);
-            this.H = null;
-        }
-        boolean isEmpty = TextUtils.isEmpty(str);
-        HashMap hashMap = this.e;
-        ArrayList arrayList = this.d;
-        byte b = 1;
-        WallpapersListActivity wallpapersListActivity = this.I;
-        if (isEmpty) {
-            arrayList.clear();
-            hashMap.clear();
-            this.f = true;
-            this.h = null;
-            if (this.s != 0) {
-                i = ((e) wallpapersListActivity).currentAccount;
-                ConnectionsManager.getInstance(i).cancelRequest(this.s, true);
-                this.s = 0;
-            }
-            wallpapersListActivity.O.c();
-        } else {
-            wallpapersListActivity.O.b();
-            if (z) {
-                arrayList.clear();
-                hashMap.clear();
-                this.f = true;
-                F(str, "", true);
-                this.h = str;
-                f();
-            } else {
-                d5g d5gVar2 = new d5g(this, str, b);
-                this.H = d5gVar2;
-                pm.i3(d5gVar2, 500L);
-            }
-        }
-        f();
-    }
-
-    public final void F(String str, String str2, boolean z) {
+    /* JADX WARN: Removed duplicated region for block: B:59:0x01ca  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x01d7  */
+    /* JADX WARN: Removed duplicated region for block: B:74:0x022b  */
+    /* JADX WARN: Removed duplicated region for block: B:75:0x0241  */
+    @Override // e84
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int b(f84 f84Var, y21 y21Var) {
+        byte[] bArr;
         int i;
         int i2;
+        int H;
         int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10 = this.s;
-        WallpapersListActivity wallpapersListActivity = this.I;
-        if (i10 != 0) {
-            i9 = ((e) wallpapersListActivity).currentAccount;
-            ConnectionsManager.getInstance(i9).cancelRequest(this.s, true);
-            this.s = 0;
-        }
-        this.y = str;
-        i = ((e) wallpapersListActivity).currentAccount;
-        gg7 w1 = gg7.w1(i);
-        i2 = ((e) wallpapersListActivity).currentAccount;
-        TLObject g2 = w1.g2(gg7.w1(i2).v3);
-        if (!(g2 instanceof s8d)) {
-            if (!z || this.x) {
-                return;
+        this.b.getClass();
+        String str = ojf.a;
+        byte b = this.c;
+        if (b == 0) {
+            d7i.q(((ab3) f84Var).d == 0);
+            int i4 = this.f;
+            if (i4 != -1) {
+                ((ab3) f84Var).h(i4, false);
+                this.c = (byte) 4;
+                return 0;
             }
-            this.x = true;
-            n5e n5eVar = new n5e();
-            i7 = ((e) wallpapersListActivity).currentAccount;
-            n5eVar.username = gg7.w1(i7).v3;
-            i8 = ((e) wallpapersListActivity).currentAccount;
-            ConnectionsManager.getInstance(i8).sendRequest(n5eVar, new oka(this, (byte) 25));
-            return;
+            ab3 ab3Var = (ab3) f84Var;
+            if (!drg.a(ab3Var)) {
+                throw u18.a("Unsupported or unrecognized wav file type.", null);
+            }
+            ab3Var.h((int) (ab3Var.k() - ab3Var.d), false);
+            this.c = (byte) 1;
+            return 0;
         }
-        sae saeVar = new sae();
-        saeVar.query = c50.i("#wallpaper ", str);
-        i3 = ((e) wallpapersListActivity).currentAccount;
-        saeVar.bot = gg7.w1(i3).u1((s8d) g2);
-        saeVar.offset = str2;
-        saeVar.peer = new p4c();
-        int i11 = this.w + 1;
-        this.w = i11;
-        i4 = ((e) wallpapersListActivity).currentAccount;
-        this.s = ConnectionsManager.getInstance(i4).sendRequest(saeVar, new f22(this, i11, (byte) 10));
-        i5 = ((e) wallpapersListActivity).currentAccount;
-        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i5);
-        int i12 = this.s;
-        i6 = ((e) wallpapersListActivity).classGuid;
-        connectionsManager.bindRequestToGuid(i12, i6);
-    }
-
-    @Override // vb9
-    public final int b() {
-        if (TextUtils.isEmpty(this.h)) {
-            return 2;
+        long j = -1;
+        if (b == 1) {
+            r18 r18Var = new r18(8);
+            j5g a = j5g.a((ab3) f84Var, r18Var);
+            if (a.a != 1685272116) {
+                ((ab3) f84Var).f = 0;
+            } else {
+                ab3 ab3Var2 = (ab3) f84Var;
+                ab3Var2.a(8, false);
+                r18Var.N(0);
+                ab3Var2.j(r18Var.a, 0, 8, false);
+                j = r18Var.p();
+                ab3Var2.h(((int) a.b) + 8, false);
+            }
+            this.d = j;
+            this.c = (byte) 2;
+            return 0;
         }
-        return (int) Math.ceil(this.d.size() / this.I.R);
-    }
-
-    @Override // vb9
-    public final int d(int i) {
-        if (TextUtils.isEmpty(this.h)) {
-            return i == 0 ? 2 : 1;
+        if (b != 2) {
+            if (b != 3) {
+                if (b != 4) {
+                    fce.a();
+                    return 0;
+                }
+                d7i.q(this.g != -1);
+                long j2 = this.g - ((ab3) f84Var).d;
+                g5g g5gVar = this.e;
+                g5gVar.getClass();
+                return g5gVar.a((ab3) f84Var, j2) ? -1 : 0;
+            }
+            ((ab3) f84Var).f = 0;
+            ab3 ab3Var3 = (ab3) f84Var;
+            j5g b2 = drg.b(1684108385, ab3Var3, new r18(8));
+            ab3Var3.h(8, false);
+            Pair create = Pair.create(Long.valueOf(ab3Var3.d), Long.valueOf(b2.b));
+            this.f = ((Long) create.first).intValue();
+            long longValue = ((Long) create.second).longValue();
+            long j3 = this.d;
+            if (j3 != -1 && longValue == 4294967295L) {
+                longValue = j3;
+            }
+            long j4 = this.f + longValue;
+            this.g = j4;
+            long j5 = ab3Var3.c;
+            if (j5 != -1 && j4 > j5) {
+                dog.g("WavExtractor", "Data exceeds input length: " + this.g + ", " + j5);
+                this.g = j5;
+            }
+            g5g g5gVar2 = this.e;
+            g5gVar2.getClass();
+            g5gVar2.c(this.f, this.g);
+            this.c = (byte) 4;
+            return 0;
         }
+        r18 r18Var2 = new r18(16);
+        long j6 = drg.b(1718449184, (ab3) f84Var, r18Var2).b;
+        d7i.q(j6 >= 16);
+        ab3 ab3Var4 = (ab3) f84Var;
+        ab3Var4.j(r18Var2.a, 0, 16, false);
+        r18Var2.N(0);
+        int t = r18Var2.t();
+        int t2 = r18Var2.t();
+        int s = r18Var2.s();
+        r18Var2.s();
+        int t3 = r18Var2.t();
+        int t4 = r18Var2.t();
+        int i5 = ((int) j6) - 16;
+        if (i5 > 0) {
+            bArr = new byte[i5];
+            ab3Var4.j(bArr, 0, i5, false);
+            if (t == 65534 && i5 == 24) {
+                r18 r18Var3 = new r18(bArr);
+                r18Var3.t();
+                int t5 = r18Var3.t();
+                if (t5 != 0 && t5 != t4) {
+                    throw u18.d("validBits ( " + t5 + ")  != bitsPerSample( " + t4 + ") are not supported");
+                }
+                i = r18Var3.s();
+                if ((i >> 18) != 0 || (i != 0 && Integer.bitCount(i) != t2)) {
+                    throw u18.d("Channel mask " + i + " is invalid or does not match channel count " + t2);
+                }
+                int t6 = r18Var3.t();
+                byte[] bArr2 = new byte[14];
+                r18Var3.k(0, 14, bArr2);
+                if (!Arrays.equals(bArr2, drg.a) && !Arrays.equals(bArr2, drg.b)) {
+                    throw u18.d("invalid wav format extension guid");
+                }
+                t = t6;
+                i2 = t;
+                ab3Var4.h((int) (ab3Var4.k() - ab3Var4.d), false);
+                ml2 ml2Var = new ml2();
+                ml2Var.a = t2;
+                ml2Var.b = s;
+                ml2Var.c = t3;
+                ml2Var.d = t4;
+                ml2Var.e = bArr;
+                ml2Var.f = i;
+                if (i2 != 17) {
+                    this.e = new f5g(this.a, this.b, ml2Var);
+                } else if (i2 == 6) {
+                    this.e = new h5g(this.a, this.b, ml2Var, "audio/g711-alaw", -1);
+                } else if (i2 == 7) {
+                    this.e = new h5g(this.a, this.b, ml2Var, "audio/g711-mlaw", -1);
+                } else {
+                    if (i2 != 1) {
+                        if (i2 == 3) {
+                            H = ojf.E(t4, ByteOrder.LITTLE_ENDIAN);
+                            i3 = H;
+                            if (i3 == 0) {
+                            }
+                        } else if (i2 != 65534) {
+                            i3 = 0;
+                            if (i3 == 0) {
+                                throw u18.d("Unsupported WAV format type: " + i2);
+                            }
+                            this.e = new h5g(this.a, this.b, ml2Var, "audio/raw", i3);
+                        }
+                    }
+                    H = ojf.H(t4, ByteOrder.LITTLE_ENDIAN);
+                    i3 = H;
+                    if (i3 == 0) {
+                    }
+                }
+                this.c = (byte) 3;
+                return 0;
+            }
+        } else {
+            bArr = ojf.b;
+        }
+        i = 0;
+        i2 = t;
+        ab3Var4.h((int) (ab3Var4.k() - ab3Var4.d), false);
+        ml2 ml2Var2 = new ml2();
+        ml2Var2.a = t2;
+        ml2Var2.b = s;
+        ml2Var2.c = t3;
+        ml2Var2.d = t4;
+        ml2Var2.e = bArr;
+        ml2Var2.f = i;
+        if (i2 != 17) {
+        }
+        this.c = (byte) 3;
         return 0;
     }
 
-    @Override // vb9
-    public final void t(rc9 rc9Var, int i) {
-        int i2 = rc9Var.f;
-        View view = rc9Var.a;
-        if (i2 != 0) {
-            if (i2 == 2) {
-                ((qa5) view).setText(rf6.M0(2131745344, null));
-                return;
-            }
-            return;
-        }
-        i4g i4gVar = (i4g) view;
-        WallpapersListActivity wallpapersListActivity = this.I;
-        int i3 = i * wallpapersListActivity.R;
-        ArrayList arrayList = this.d;
-        int ceil = (int) Math.ceil(arrayList.size() / wallpapersListActivity.R);
-        byte b = wallpapersListActivity.R;
-        i4gVar.d(b, i3 == 0, i3 / b == ceil - 1);
-        for (int i4 = 0; i4 < wallpapersListActivity.R; i4++) {
-            int i5 = i3 + i4;
-            i4gVar.e(i5 < arrayList.size() ? arrayList.get(i5) : null, wallpapersListActivity.r ? 1 : 0, i4, "");
+    @Override // e84
+    public final boolean c(f84 f84Var) {
+        return drg.a((ab3) f84Var);
+    }
+
+    @Override // e84
+    public final void d(long j, long j2) {
+        this.c = j == 0 ? (byte) 0 : (byte) 4;
+        g5g g5gVar = this.e;
+        if (g5gVar != null) {
+            g5gVar.b(j2);
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v10 */
-    /* JADX WARN: Type inference failed for: r2v9 */
-    /* JADX WARN: Type inference failed for: r3v0, types: [android.view.View, android.view.ViewGroup, androidx.recyclerview.widget.RecyclerView, pve, rb9] */
-    /* JADX WARN: Type inference failed for: r6v5, types: [qa5] */
-    @Override // vb9
-    public final rc9 x(ViewGroup viewGroup, int i) {
-        p22 p22Var;
-        byte b = 2;
-        Context context = this.c;
-        if (i != 0) {
-            p22Var = null;
-            if (i == 1) {
-                ?? pveVar = new pve(context, 0 == true ? 1 : 0, (byte) 14);
-                pveVar.setItemAnimator(null);
-                pveVar.setLayoutAnimation(null);
-                nt ntVar = new nt((byte) 20);
-                pveVar.setPadding(pm.M(7.0f), 0, pm.M(7.0f), 0);
-                pveVar.setClipToPadding(false);
-                ntVar.i1(0);
-                pveVar.setLayoutManager(ntVar);
-                pveVar.setAdapter(new xc(this, (byte) 24));
-                pveVar.setOnItemClickListener(new bef(this, b));
-                p22Var = pveVar;
-            } else if (i == 2) {
-                p22Var = new qa5(context, null);
-            }
-        } else {
-            p22Var = new p22(this, context, b);
-            p22Var.setTag(-33024);
-        }
-        if (i == 1) {
-            p22Var.setLayoutParams(new dc9(-1, pm.M(60.0f)));
-        } else {
-            p22Var.setLayoutParams(new dc9(-1, -2));
-        }
-        return new bb9(p22Var);
+    @Override // e84
+    public final List e() {
+        sn4 sn4Var = xp5.b;
+        return da9.e;
+    }
+
+    @Override // e84
+    public final void f(g84 g84Var) {
+        this.a = g84Var;
+        this.b = g84Var.D1(0, 1);
+        g84Var.J0();
+    }
+
+    @Override // e84
+    public final e84 a() {
+        return this;
+    }
+
+    @Override // e84
+    public final void release() {
     }
 }

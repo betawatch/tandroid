@@ -1,52 +1,168 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class l47 implements RequestDelegate {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class l47 extends Drawable {
+    public Paint a;
+    public Paint b;
+    public long c;
+    public float d;
+    public boolean e;
+    public boolean f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public long l;
+    public nb2 m;
 
-    public /* synthetic */ l47(i47 i47Var, boolean z, k47 k47Var, String str, boolean z2) {
-        this.d = i47Var;
-        this.b = z;
-        this.e = k47Var;
-        this.f = str;
-        this.c = z2;
+    public final void a() {
+        Rect bounds = getBounds();
+        float centerX = bounds.centerX();
+        float centerY = bounds.centerY();
+        int i = bounds.left;
+        float f = (i - centerX) * (i - centerX);
+        int i2 = bounds.top;
+        this.g = (float) Math.ceil(Math.sqrt(vd4.A(i2, centerY, i2 - centerY, f)));
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, jxb jxbVar) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        switch (b) {
-            case 0:
-                i47 i47Var = (i47) obj3;
-                i47Var.getClass();
-                pm.h3(new vu6(i47Var, this.b, (k47) obj2, (String) obj, jxbVar, tLObject, this.c));
-                break;
-            default:
-                zxa zxaVar = (zxa) obj3;
-                zxaVar.getClass();
-                pm.h3(new vu6(zxaVar, tLObject, this.b, (TLRPC.Document) obj2, this.c, jxbVar, (tie) obj));
-                break;
+    public final float b() {
+        float f = this.d;
+        return (f <= 0.0f || f >= 1.0f) ? f : this.e ? q33.h.getInterpolation(f) : 1.0f - q33.h.getInterpolation(1.0f - f);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:39:0x0049, code lost:
+    
+        if (r7 < 0.0f) goto L18;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:47:0x0055, code lost:
+    
+        if (r7 < 0.0f) goto L22;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x00b4  */
+    /* JADX WARN: Removed duplicated region for block: B:26:? A[RETURN, SYNTHETIC] */
+    @Override // android.graphics.drawable.Drawable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        float f;
+        nb2 nb2Var;
+        Paint paint = this.a;
+        float f2 = this.d;
+        if (f2 == 1.0f) {
+            Rect bounds = getBounds();
+            Paint paint2 = this.b;
+            if (paint2 != null) {
+                paint = paint2;
+            }
+            canvas.drawRect(bounds, paint);
+        } else if (f2 != 0.0f) {
+            float interpolation = this.e ? q33.h.getInterpolation(f2) : 1.0f - q33.h.getInterpolation(1.0f - f2);
+            Rect bounds2 = getBounds();
+            float centerX = bounds2.centerX();
+            float centerY = bounds2.centerY();
+            float f3 = this.j;
+            if (f3 >= 0.0f) {
+                f = this.k;
+            }
+            f3 = this.h;
+            if (f3 >= 0.0f) {
+                f = this.i;
+            }
+            f = centerY;
+            f3 = centerX;
+            float f4 = 1.0f - interpolation;
+            float A = vd4.A(f3, centerX, f4, centerX);
+            float A2 = vd4.A(f, centerY, f4, centerY);
+            float f5 = this.g * interpolation;
+            Paint paint3 = this.b;
+            if (paint3 != null) {
+                paint = paint3;
+            }
+            canvas.drawCircle(A, A2, f5, paint);
+        }
+        if (!this.f) {
+            return;
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = elapsedRealtime - this.c;
+        if (j > 20) {
+            j = 17;
+        }
+        this.c = elapsedRealtime;
+        boolean z = this.e;
+        float f6 = this.d;
+        if (z) {
+            float f7 = (j / 240.0f) + f6;
+            this.d = f7;
+            if (f7 >= 1.0f) {
+                this.d = 1.0f;
+                this.h = -1.0f;
+                this.i = -1.0f;
+                this.j = -1.0f;
+                this.k = -1.0f;
+                this.f = false;
+            }
+            nb2Var = this.m;
+            if (nb2Var == null) {
+                nb2Var.invalidate();
+                if (nb2Var.getParent() != null) {
+                    ((ViewGroup) nb2Var.getParent()).invalidate();
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        float f8 = f6 - (j / 240.0f);
+        this.d = f8;
+        if (f8 <= 0.0f) {
+            this.d = 0.0f;
+            this.h = -1.0f;
+            this.i = -1.0f;
+            this.j = -1.0f;
+            this.k = -1.0f;
+            this.f = false;
+        }
+        nb2Var = this.m;
+        if (nb2Var == null) {
         }
     }
 
-    public /* synthetic */ l47(zxa zxaVar, boolean z, TLRPC.Document document, boolean z2, tie tieVar) {
-        this.d = zxaVar;
-        this.b = z;
-        this.e = document;
-        this.c = z2;
-        this.f = tieVar;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        a();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(Rect rect) {
+        super.setBounds(rect);
+        a();
     }
 }

@@ -1,96 +1,147 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.graphics.Typeface;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.NativeByteBuffer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ge7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
+    public final /* synthetic */ hg7 b;
+    public final /* synthetic */ eub c;
 
-    public /* synthetic */ ge7(gg7 gg7Var, jxb jxbVar, e eVar, g2e g2eVar, boolean z, boolean z2) {
-        this.a = (byte) 0;
-        this.e = gg7Var;
-        this.f = jxbVar;
-        this.d = eVar;
-        this.h = g2eVar;
-        this.b = z;
-        this.c = z2;
+    public /* synthetic */ ge7(hg7 hg7Var, eub eubVar, byte b) {
+        this.a = b;
+        this.b = hg7Var;
+        this.c = eubVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
+        byte[] bArr;
         byte b = this.a;
-        boolean z = this.c;
-        boolean z2 = this.b;
-        Object obj = this.h;
-        Object obj2 = this.d;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        switch (b) {
-            case 0:
-                sk.c0(((gg7) obj4).currentAccount, (jxb) obj3, (e) obj2, (g2e) obj, Boolean.valueOf(z2), Boolean.valueOf(z));
-                break;
-            case 1:
-                ActionBarLayout actionBarLayout = (ActionBarLayout) obj4;
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) obj3;
-                e eVar = (e) obj2;
-                e eVar2 = (e) obj;
-                Drawable drawable = ActionBarLayout.z1;
-                if (z2) {
-                    actionBarLayout.h = true;
-                    actionBarLayout.N = actionBarPopupWindow$ActionBarPopupWindowLayout;
-                    actionBarLayout.e0 = false;
-                    actionBarLayout.s.setScaleX(1.0f);
-                    actionBarLayout.s.setScaleY(1.0f);
-                } else {
-                    actionBarLayout.V(eVar, z);
-                    actionBarLayout.s.setTranslationX(0.0f);
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        eub eubVar = this.c;
+        hg7 hg7Var = this.b;
+        try {
+            try {
+                switch (b) {
+                    case 0:
+                        try {
+                            try {
+                                byte[] bArr2 = eubVar.key_hash;
+                                if ((bArr2 == null || bArr2.length < 16) && (bArr = eubVar.auth_key) != null) {
+                                    Typeface typeface = pm.a;
+                                    byte[] bArr3 = new byte[16];
+                                    System.arraycopy(Utilities.n(bArr), 0, bArr3, 0, 16);
+                                    eubVar.key_hash = bArr3;
+                                }
+                                sQLitePreparedStatement = hg7Var.b.executeFast("UPDATE enc_chats SET data = ?, g = ?, authkey = ?, ttl = ?, layer = ?, seq_in = ?, seq_out = ?, use_count = ?, exchange_id = ?, key_date = ?, fprint = ?, fauthkey = ?, khash = ?, in_seq_no = ?, admin_id = ?, mtproto_seq = ? WHERE uid = ?");
+                                NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(eubVar.getObjectSize());
+                                byte[] bArr4 = eubVar.a_or_b;
+                                NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(bArr4 != null ? bArr4.length : 1);
+                                byte[] bArr5 = eubVar.auth_key;
+                                NativeByteBuffer nativeByteBuffer3 = new NativeByteBuffer(bArr5 != null ? bArr5.length : 1);
+                                byte[] bArr6 = eubVar.future_auth_key;
+                                NativeByteBuffer nativeByteBuffer4 = new NativeByteBuffer(bArr6 != null ? bArr6.length : 1);
+                                byte[] bArr7 = eubVar.key_hash;
+                                NativeByteBuffer nativeByteBuffer5 = new NativeByteBuffer(bArr7 != null ? bArr7.length : 1);
+                                eubVar.serializeToStream(nativeByteBuffer);
+                                sQLitePreparedStatement.bindByteBuffer(1, nativeByteBuffer);
+                                byte[] bArr8 = eubVar.a_or_b;
+                                if (bArr8 != null) {
+                                    nativeByteBuffer2.writeBytes(bArr8);
+                                }
+                                byte[] bArr9 = eubVar.auth_key;
+                                if (bArr9 != null) {
+                                    nativeByteBuffer3.writeBytes(bArr9);
+                                }
+                                byte[] bArr10 = eubVar.future_auth_key;
+                                if (bArr10 != null) {
+                                    nativeByteBuffer4.writeBytes(bArr10);
+                                }
+                                byte[] bArr11 = eubVar.key_hash;
+                                if (bArr11 != null) {
+                                    nativeByteBuffer5.writeBytes(bArr11);
+                                }
+                                sQLitePreparedStatement.bindByteBuffer(2, nativeByteBuffer2);
+                                sQLitePreparedStatement.bindByteBuffer(3, nativeByteBuffer3);
+                                sQLitePreparedStatement.bindInteger(4, eubVar.ttl);
+                                sQLitePreparedStatement.bindInteger(5, eubVar.layer);
+                                sQLitePreparedStatement.bindInteger(6, eubVar.seq_in);
+                                sQLitePreparedStatement.bindInteger(7, eubVar.seq_out);
+                                sQLitePreparedStatement.bindInteger(8, (eubVar.key_use_count_in << 16) | eubVar.key_use_count_out);
+                                sQLitePreparedStatement.bindLong(9, eubVar.exchange_id);
+                                sQLitePreparedStatement.bindInteger(10, eubVar.key_create_date);
+                                sQLitePreparedStatement.bindLong(11, eubVar.future_key_fingerprint);
+                                sQLitePreparedStatement.bindByteBuffer(12, nativeByteBuffer4);
+                                sQLitePreparedStatement.bindByteBuffer(13, nativeByteBuffer5);
+                                sQLitePreparedStatement.bindInteger(14, eubVar.in_seq_no);
+                                sQLitePreparedStatement.bindLong(15, eubVar.admin_id);
+                                sQLitePreparedStatement.bindInteger(16, eubVar.mtproto_seq);
+                                sQLitePreparedStatement.bindInteger(17, eubVar.id);
+                                sQLitePreparedStatement.step();
+                                nativeByteBuffer.reuse();
+                                nativeByteBuffer2.reuse();
+                                nativeByteBuffer3.reuse();
+                                nativeByteBuffer4.reuse();
+                                nativeByteBuffer5.reuse();
+                            } catch (Exception e) {
+                                hg7Var.p(e, true);
+                                if (sQLitePreparedStatement == null) {
+                                    return;
+                                }
+                            }
+                            sQLitePreparedStatement.dispose();
+                            return;
+                        } catch (Throwable th) {
+                            if (sQLitePreparedStatement != null) {
+                                sQLitePreparedStatement.dispose();
+                            }
+                            throw th;
+                        }
+                    case 1:
+                        try {
+                            sQLitePreparedStatement = hg7Var.b.executeFast("UPDATE enc_chats SET ttl = ? WHERE uid = ?");
+                            sQLitePreparedStatement.bindInteger(1, eubVar.ttl);
+                            sQLitePreparedStatement.bindInteger(2, eubVar.id);
+                            sQLitePreparedStatement.step();
+                        } catch (Exception e2) {
+                            hg7Var.p(e2, true);
+                            if (sQLitePreparedStatement == null) {
+                                return;
+                            }
+                        }
+                        sQLitePreparedStatement.dispose();
+                        return;
+                    default:
+                        try {
+                            sQLitePreparedStatement = hg7Var.b.executeFast("UPDATE enc_chats SET layer = ? WHERE uid = ?");
+                            sQLitePreparedStatement.bindInteger(1, eubVar.layer);
+                            sQLitePreparedStatement.bindInteger(2, eubVar.id);
+                            sQLitePreparedStatement.step();
+                        } catch (Exception e3) {
+                            hg7Var.p(e3, true);
+                            if (sQLitePreparedStatement == null) {
+                                return;
+                            }
+                        }
+                        sQLitePreparedStatement.dispose();
+                        return;
                 }
-                if (eVar != null) {
-                    eVar.onTransitionAnimationEnd(false, false);
+            } catch (Throwable th2) {
+                if (sQLitePreparedStatement != null) {
+                    sQLitePreparedStatement.dispose();
                 }
-                eVar2.onTransitionAnimationEnd(true, false);
-                eVar2.onBecomeFullyVisible();
-                break;
-            case 2:
-                ((vu7) obj4).G((ArrayList) obj3, (ArrayList) obj2, this.b, this.c, (CountDownLatch) obj);
-                break;
-            default:
-                ((TwoStepVerificationActivity) obj4).s0((jxb) obj3, (TLObject) obj2, this.b, this.c, (Runnable) obj);
-                break;
+                throw th2;
+            }
+        } catch (Throwable th3) {
+            if (sQLitePreparedStatement != null) {
+                sQLitePreparedStatement.dispose();
+            }
+            throw th3;
         }
-    }
-
-    public /* synthetic */ ge7(ss7 ss7Var, Object obj, Object obj2, boolean z, boolean z2, Object obj3, byte b) {
-        this.a = b;
-        this.e = ss7Var;
-        this.f = obj;
-        this.d = obj2;
-        this.b = z;
-        this.c = z2;
-        this.h = obj3;
-    }
-
-    public /* synthetic */ ge7(ActionBarLayout actionBarLayout, boolean z, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, boolean z2, e eVar, e eVar2) {
-        this.a = (byte) 1;
-        this.e = actionBarLayout;
-        this.b = z;
-        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.c = z2;
-        this.d = eVar;
-        this.h = eVar2;
     }
 }

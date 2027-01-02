@@ -1,372 +1,258 @@
 // default package
 
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Process;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class oh3 extends bh0 {
-    public boolean H;
-    public int I;
-    public boolean J;
-    public int K;
-    public arc e;
-    public ImageReceiver f;
-    public nd0 h;
-    public int n;
-    public StaticLayout r;
-    public int s;
-    public int w;
-    public int x;
-    public StaticLayout y;
+public final /* synthetic */ class oh3 implements p79, q79, hh4, te, j15, vu7, k15, sda, e79 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dk3 b;
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.f.H();
+    public /* synthetic */ oh3(dk3 dk3Var, byte b) {
+        this.a = b;
+        this.b = dk3Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.f.J();
+    @Override // p79
+    public final boolean H(View view) {
+        byte b = this.a;
+        return false;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        if (this.J) {
-            canvas2 = canvas;
-            canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), ave.r0);
+    @Override // e79
+    public final void b() {
+        dk3 dk3Var = this.b;
+        dk3Var.U = true;
+        dk3Var.fragmentView.invalidate();
+    }
+
+    public final void e(int i) {
+        qi3 qi3Var = this.b.G1;
+        if (qi3Var == null) {
+            return;
+        }
+        if (i == 0) {
+            qi3Var.V0(true);
         } else {
-            canvas2 = canvas;
+            qi3Var.t2(true, false);
         }
-        if (this.r != null) {
-            canvas2.save();
-            canvas2.translate(this.n, pm.M(13.0f));
-            this.r.draw(canvas2);
-            canvas2.restore();
-        }
-        if (this.y != null) {
-            canvas2.save();
-            canvas2.translate(this.x, this.w);
-            try {
-                this.y.draw(canvas2);
-            } catch (Exception e) {
-                qe4.g(e, true);
-            }
-            canvas2.restore();
-        }
-        if (this.H) {
-            bh0.q(this.s, pm.M(16.5f), ave.c1);
-            bh0.q(this.s, pm.M(16.5f), ave.g1);
-            ave.c1.draw(canvas2);
-            ave.g1.draw(canvas2);
-        }
-        this.f.g(canvas2);
     }
 
-    /* JADX WARN: Can't wrap try/catch for region: R(29:3|(3:5|(1:7)(1:119)|8)(2:120|(4:122|(1:124)(1:134)|(3:126|(2:128|(1:130)(1:131))|132)|133)(28:135|(3:137|(1:139)(1:141)|140)(2:142|(6:144|(1:146)(1:155)|147|(1:149)(1:154)|150|(1:152)(1:153))(2:156|(3:158|(1:160)(1:162)|161)(1:163)))|10|(1:12)|13|(1:15)(1:118)|16|17|(2:19|(1:21))|22|23|24|25|26|27|28|29|30|31|(3:33|(1:35)(1:103)|36)(3:104|(1:106)(1:108)|107)|37|38|39|40|41|42|43|(4:45|(4:49|(1:51)|52|(2:54|(1:56)))|57|(1:69)(2:63|(2:65|66)(1:68)))(3:(4:75|(2:77|(1:79))|80|(1:82))|83|(1:94)(2:89|(2:91|92)(1:93)))))|9|10|(0)|13|(0)(0)|16|17|(0)|22|23|24|25|26|27|28|29|30|31|(0)(0)|37|38|39|40|41|42|43|(0)(0)) */
-    /* JADX WARN: Code restructure failed: missing block: B:101:0x02da, code lost:
-    
-        r0 = e;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:102:0x02db, code lost:
-    
-        r2 = r16;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:110:0x024d, code lost:
-    
-        r0 = e;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:111:0x0255, code lost:
-    
-        qe4.g(r0, true);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:113:0x024f, code lost:
-    
-        r0 = e;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:114:0x0250, code lost:
-    
-        r7 = r13;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:116:0x0252, code lost:
-    
-        r0 = e;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:117:0x0253, code lost:
-    
-        r7 = r13;
-        r6 = r15;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:98:0x02d8, code lost:
-    
-        r0 = e;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:99:0x02dd, code lost:
-    
-        qe4.g(r0, true);
-     */
-    /* JADX WARN: Removed duplicated region for block: B:104:0x0281  */
-    /* JADX WARN: Removed duplicated region for block: B:118:0x01f1  */
-    /* JADX WARN: Removed duplicated region for block: B:12:0x01d9  */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x01e4  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0206  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x026a  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x02e6  */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x0359  */
-    @Override // android.view.ViewGroup, android.view.View
+    @Override // q79
+    public final boolean f(int i, View view) {
+        this.b.V3(i);
+        return false;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:36:0x00b7 A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x009b A[SYNTHETIC] */
+    @Override // p79
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        String str;
-        String str2;
-        int measuredWidth;
-        int M;
-        int measuredWidth2;
-        boolean z2;
-        if (!z) {
-            return;
-        }
-        int i5 = this.K;
-        ImageReceiver imageReceiver = this.f;
-        nd0 nd0Var = this.h;
-        TextPaint textPaint = ave.y0[0];
-        TextPaint textPaint2 = ave.C0[0];
-        this.H = false;
-        arc arcVar = this.e;
-        if (arcVar instanceof brc) {
-            iqb O0 = gg7.w1(i5).O0(Long.valueOf(this.e.chat_id));
-            this.H = O0.verified;
-            if (rf6.a0) {
-                getMeasuredWidth();
-                pm.M(pm.C);
-                this.n = pm.M(14.0f);
-            } else {
-                this.n = pm.M(pm.C + 4);
-            }
-            str2 = O0.title;
-            nd0Var.o(O0);
-            imageReceiver.S(O0, nd0Var, this.e);
-        } else {
-            if (!(arcVar instanceof frc)) {
-                if (arcVar instanceof drc) {
-                    if (rf6.a0) {
-                        this.n = pm.M(14.0f);
-                    } else {
-                        this.n = pm.M(pm.C);
+    public final void g(float f, float f2, int i, View view) {
+        jlb jlbVar;
+        byte b = this.a;
+        dk3 dk3Var = this.b;
+        switch (b) {
+            case 0:
+                zef G = dk3Var.G0.p0.G(i);
+                Object obj = G != null ? G.H : null;
+                if (!(obj instanceof jlb)) {
+                    if (obj instanceof n57) {
+                        n57 n57Var = (n57) obj;
+                        Bundle bundle = new Bundle();
+                        long E0 = n57.E0(n57Var.k);
+                        a9c a9cVar = n57Var.k;
+                        if (E0 >= 0) {
+                            bundle.putLong("user_id", n57.E0(a9cVar));
+                        } else {
+                            bundle.putLong("chat_id", -n57.E0(a9cVar));
+                        }
+                        bundle.putInt("message_id", n57Var.j1());
+                        ku1 ku1Var = new ku1(bundle);
+                        dk3.J3(ku1Var, n57Var);
+                        dk3Var.presentFragment(ku1Var);
+                        break;
                     }
-                    String str3 = this.e.set.set.title;
-                    nd0Var.j(5L, str3, null, null);
-                    str = null;
-                    imageReceiver.b0(tq5.c(this.e.set.cover), null, nd0Var, null, this.e, 0);
-                    str2 = str3;
                 } else {
-                    str = null;
-                    if (arcVar instanceof crc) {
-                        if (rf6.a0) {
-                            this.n = pm.M(14.0f);
+                    Bundle bundle2 = new Bundle();
+                    bundle2.putLong("chat_id", ((jlb) obj).id);
+                    ku1 ku1Var2 = new ku1(bundle2);
+                    ww9 ww9Var = dk3Var.G0.p0;
+                    ww9Var.getClass();
+                    ArrayList arrayList = new ArrayList();
+                    while (true) {
+                        i++;
+                        if (i >= ww9Var.H.size()) {
+                            ku1Var2.jc = arrayList;
+                            dk3Var.presentFragment(ku1Var2);
+                            break;
                         } else {
-                            this.n = pm.M(pm.C);
-                        }
-                        bsb bsbVar = this.e.chat_invite;
-                        iqb iqbVar = bsbVar.chat;
-                        if (iqbVar != null) {
-                            nd0Var.o(iqbVar);
-                            arc arcVar2 = this.e;
-                            iqb iqbVar2 = arcVar2.chat_invite.chat;
-                            str2 = iqbVar2.title;
-                            this.H = iqbVar2.verified;
-                            imageReceiver.S(iqbVar2, nd0Var, arcVar2);
-                        } else {
-                            String str4 = bsbVar.title;
-                            nd0Var.j(5L, str4, null, null);
-                            imageReceiver.b0(tq5.j(le4.y(this.e.chat_invite.photo.sizes, 50, false, null, false), this.e.chat_invite.photo), "50_50", nd0Var, null, this.e, 0);
-                            str2 = str4;
-                        }
-                        if (rf6.a0) {
-                            getMeasuredWidth();
-                            pm.M(pm.C);
-                            this.n = pm.M(14.0f);
-                        } else {
-                            this.n = pm.M(pm.C + 4);
-                        }
-                    } else if (arcVar instanceof erc) {
-                        if (rf6.a0) {
-                            this.n = pm.M(14.0f);
-                        } else {
-                            this.n = pm.M(pm.C);
-                        }
-                        imageReceiver.b0(null, null, nd0Var, null, this.e, 0);
-                        str2 = "Url";
-                    } else {
-                        imageReceiver.b0(null, null, nd0Var, null, arcVar, 0);
-                        str2 = "";
-                    }
-                }
-                String str5 = gg7.w1(i5).S2 + "/" + this.e.url;
-                if (TextUtils.isEmpty(str2)) {
-                    str2 = rf6.M0(2131748970, str);
-                }
-                if (rf6.a0) {
-                    measuredWidth = getMeasuredWidth() - this.n;
-                    M = pm.M(14.0f);
-                } else {
-                    measuredWidth = getMeasuredWidth() - this.n;
-                    M = pm.M(pm.C);
-                }
-                int i6 = measuredWidth - M;
-                if (this.H) {
-                    int intrinsicWidth = ave.c1.getIntrinsicWidth() + pm.M(6.0f);
-                    i6 -= intrinsicWidth;
-                    if (rf6.a0) {
-                        this.n += intrinsicWidth;
-                    }
-                }
-                int max = Math.max(pm.M(12.0f), i6);
-                CharSequence ellipsize = TextUtils.ellipsize(str2.replace('\n', ' '), textPaint, max - pm.M(12.0f), TextUtils.TruncateAt.END);
-                TextPaint textPaint3 = textPaint2;
-                int i7 = max;
-                this.r = new StaticLayout(ellipsize, textPaint, max, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                int measuredWidth3 = getMeasuredWidth();
-                byte b = pm.C;
-                int M2 = measuredWidth3 - pm.M(b + 16);
-                if (rf6.a0) {
-                    this.x = pm.M(16.0f);
-                    measuredWidth2 = getMeasuredWidth() - pm.M(pm.S1() ? 65.0f : 61.0f);
-                } else {
-                    this.x = pm.M(b);
-                    measuredWidth2 = pm.M(pm.S1() ? 13.0f : 9.0f);
-                }
-                imageReceiver.g0(measuredWidth2, this.I, pm.M(52.0f), pm.M(52.0f));
-                int max2 = Math.max(pm.M(12.0f), M2);
-                int i8 = max2;
-                this.y = new StaticLayout(TextUtils.ellipsize(str5, textPaint3, max2 - pm.M(12.0f), TextUtils.TruncateAt.END), textPaint3, max2, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                z2 = rf6.a0;
-                StaticLayout staticLayout = this.r;
-                if (z2) {
-                    if (staticLayout != null && staticLayout.getLineCount() > 0) {
-                        float lineRight = this.r.getLineRight(0);
-                        if (lineRight == i7) {
-                            double ceil = Math.ceil(this.r.getLineWidth(0));
-                            double d = i7;
-                            if (ceil < d) {
-                                this.n = (int) (this.n - (d - ceil));
+                            zef G2 = ww9Var.G(i);
+                            if (G2 != null) {
+                                Object obj2 = G2.H;
+                                if (obj2 instanceof jlb) {
+                                    jlbVar = (jlb) obj2;
+                                    if (jlbVar == null) {
+                                        arrayList.add(jlbVar);
+                                    }
+                                }
+                            }
+                            jlbVar = null;
+                            if (jlbVar == null) {
                             }
                         }
-                        if (this.H) {
-                            this.s = (int) (this.n + lineRight + pm.M(6.0f));
+                    }
+                }
+                break;
+            case 1:
+                dk3Var.U3(i);
+                break;
+            default:
+                Object I = dk3Var.G0.h0.I(i);
+                if (!(I instanceof bwc)) {
+                    if (view instanceof ww8) {
+                        ww8 ww8Var = (ww8) view;
+                        if (ww8Var.r0) {
+                            dk3Var.r5(ww8Var.getDialogId(), view);
+                            break;
                         }
                     }
-                    StaticLayout staticLayout2 = this.y;
-                    if (staticLayout2 == null || staticLayout2.getLineCount() <= 0 || this.y.getLineRight(0) != i8) {
-                        return;
-                    }
-                    double ceil2 = Math.ceil(this.y.getLineWidth(0));
-                    double d2 = i8;
-                    if (ceil2 < d2) {
-                        this.x = (int) (this.x - (d2 - ceil2));
-                        return;
-                    }
-                    return;
-                }
-                if (staticLayout != null && staticLayout.getLineCount() > 0) {
-                    float lineLeft = this.r.getLineLeft(0);
-                    double ceil3 = Math.ceil(this.r.getLineWidth(0));
-                    if (this.H) {
-                        this.s = (int) ((((i7 - ceil3) + this.n) - pm.M(6.0f)) - ave.c1.getIntrinsicWidth());
-                    }
-                    if (lineLeft == 0.0f) {
-                        double d3 = i7;
-                        if (ceil3 < d3) {
-                            this.n = (int) ((d3 - ceil3) + this.n);
-                        }
-                    }
-                }
-                StaticLayout staticLayout3 = this.y;
-                if (staticLayout3 == null || staticLayout3.getLineCount() <= 0 || this.y.getLineLeft(0) != 0.0f) {
-                    return;
-                }
-                double ceil4 = Math.ceil(this.y.getLineWidth(0));
-                double d4 = i8;
-                if (ceil4 < d4) {
-                    this.x = (int) ((d4 - ceil4) + this.x);
-                    return;
-                }
-                return;
-            }
-            s8d b2 = gg7.w1(i5).b2(Long.valueOf(this.e.user_id));
-            if (rf6.a0) {
-                this.n = pm.M(14.0f);
-            } else {
-                this.n = pm.M(pm.C);
-            }
-            if (b2 != null) {
-                if (b2.bot) {
-                    if (rf6.a0) {
-                        getMeasuredWidth();
-                        pm.M(pm.C);
-                        this.n = pm.M(14.0f);
+                    int i2 = dk3Var.W0;
+                    mj3 mj3Var = dk3Var.G0;
+                    if (i2 != 10) {
+                        dk3Var.K4(view, i, mj3Var.h0);
+                        break;
                     } else {
-                        this.n = pm.M(pm.C + 4);
+                        b78 b78Var = mj3Var.e0;
+                        dk3Var.L4(view, i, f, mj3Var.h0);
+                        break;
                     }
+                } else {
+                    bwc bwcVar = (bwc) I;
+                    dk3Var.presentFragment(ku1.ra(pth.n(bwcVar.peer)));
+                    uw9 uw9Var = dk3Var.G0.h0;
+                    uw9Var.getClass();
+                    x7e x7eVar = new x7e();
+                    x7eVar.random_id = bwcVar.random_id;
+                    ConnectionsManager.getInstance(uw9Var.w0).sendRequest(x7eVar, null);
+                    break;
                 }
-                this.H = b2.verified;
+        }
+    }
+
+    public final void h(boolean z, ArrayList arrayList, ArrayList arrayList2, boolean z2) {
+        this.b.D5(z, arrayList, arrayList2, z2, true);
+    }
+
+    @Override // k15
+    public final int j() {
+        return this.b.getThemedColor(eve.X5);
+    }
+
+    @Override // p79
+    public final void q(View view, float f, float f2) {
+        byte b = this.a;
+    }
+
+    @Override // te
+    public final void r(bf bfVar, int i) {
+        byte b = this.a;
+        dk3 dk3Var = this.b;
+        switch (b) {
+            case 5:
+                dk3Var.o4();
+                break;
+            case 6:
+            case 7:
+            default:
+                dk3Var.getMessagesController().k2();
+                dk3Var.H3(false);
+                break;
+            case 8:
+                Intent intent = new Intent("miui.intent.action.APP_PERM_EDITOR");
+                intent.setPackage("com.miui.securitycenter");
+                intent.putExtra("extra_package_uid", Process.myUid());
+                intent.putExtra("extra_pkgname", a.b.getPackageName());
+                try {
+                    try {
+                        dk3Var.getParentActivity().startActivity(intent);
+                        break;
+                    } catch (Exception unused) {
+                        Intent intent2 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                        intent2.setData(Uri.parse("package:" + a.b.getPackageName()));
+                        dk3Var.getParentActivity().startActivity(intent2);
+                        return;
+                    }
+                } catch (Exception e) {
+                    xc4.g(e, true);
+                    return;
+                }
+            case 9:
+                Intent intent3 = new Intent("android.settings.MANAGE_APP_USE_FULL_SCREEN_INTENT");
+                intent3.setData(Uri.parse("package:" + a.b.getPackageName()));
+                try {
+                    dk3Var.getParentActivity().startActivity(intent3);
+                    break;
+                } catch (Exception e2) {
+                    xc4.g(e2, true);
+                    return;
+                }
+        }
+    }
+
+    @Override // vu7
+    public final mbg r2(View view, mbg mbgVar) {
+        dk3 dk3Var = this.b;
+        dk3Var.w.j(mbgVar);
+        wr5 J0 = pm.J0(mbgVar, false);
+        dk3Var.o4 = J0.b;
+        dk3Var.p4 = J0.d;
+        int i = mbgVar.a.f(8).d;
+        if (dk3Var.q4 != i) {
+            dk3Var.q4 = i;
+            dk3Var.fragmentView.requestLayout();
+        }
+        dk3Var.J0.setPadding(0, dk3Var.o4, 0, 0);
+        dk3Var.E5();
+        for (UndoView undoView : dk3Var.C0) {
+            if (undoView != null) {
+                int i2 = dk3Var.p4 + dk3Var.r4;
+                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) undoView.getLayoutParams();
+                if (marginLayoutParams != null && marginLayoutParams.bottomMargin != i2) {
+                    marginLayoutParams.bottomMargin = i2;
+                    undoView.setLayoutParams(marginLayoutParams);
+                }
             }
-            str2 = iif.r(b2);
-            nd0Var.p(b2);
-            imageReceiver.S(b2, nd0Var, this.e);
         }
-        str = null;
-        String str52 = gg7.w1(i5).S2 + "/" + this.e.url;
-        if (TextUtils.isEmpty(str2)) {
+        aj3 aj3Var = dk3Var.K3;
+        if (aj3Var != null) {
+            eqf.b(aj3Var, mbgVar);
         }
-        if (rf6.a0) {
-        }
-        int i62 = measuredWidth - M;
-        if (this.H) {
-        }
-        int max3 = Math.max(pm.M(12.0f), i62);
-        CharSequence ellipsize2 = TextUtils.ellipsize(str2.replace('\n', ' '), textPaint, max3 - pm.M(12.0f), TextUtils.TruncateAt.END);
-        TextPaint textPaint32 = textPaint2;
-        int i72 = max3;
-        this.r = new StaticLayout(ellipsize2, textPaint, max3, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        int measuredWidth32 = getMeasuredWidth();
-        byte b3 = pm.C;
-        int M22 = measuredWidth32 - pm.M(b3 + 16);
-        if (rf6.a0) {
-        }
-        imageReceiver.g0(measuredWidth2, this.I, pm.M(52.0f), pm.M(52.0f));
-        int max22 = Math.max(pm.M(12.0f), M22);
-        int i82 = max22;
-        this.y = new StaticLayout(TextUtils.ellipsize(str52, textPaint32, max22 - pm.M(12.0f), TextUtils.TruncateAt.END), textPaint32, max22, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        z2 = rf6.a0;
-        StaticLayout staticLayout4 = this.r;
-        if (z2) {
-        }
+        return mbg.b;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), pm.M(72.0f));
+    @Override // j15
+    public final void s(int i) {
+        this.b.K3(i);
     }
 
-    public void setDialogSelected(boolean z) {
-        if (this.J != z) {
-            invalidate();
-        }
-        this.J = z;
+    private final void a(View view, float f, float f2) {
     }
 
-    public void setRecentMeUrl(arc arcVar) {
-        this.e = arcVar;
-        requestLayout();
+    private final void c(View view, float f, float f2) {
+    }
+
+    private final void d(View view, float f, float f2) {
     }
 }

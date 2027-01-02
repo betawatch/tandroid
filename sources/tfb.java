@@ -1,7 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class tfb implements i94 {
-    public final /* synthetic */ byte a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class tfb extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public dsb activate_animation;
+    public dsb appear_animation;
+    public dsb around_animation;
+    public dsb center_icon;
+    public dsb effect_animation;
+    private int flags;
+    public boolean inactive;
+    public int positionInList;
+    public boolean premium;
+    public String reaction;
+    public dsb select_animation;
+    public dsb static_icon;
+    public String title;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "availableReaction";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.inactive = TLObject.hasFlag(readInt32, 1);
+        this.premium = TLObject.hasFlag(this.flags, 4);
+        this.reaction = inputSerializedData.readString(z);
+        this.title = inputSerializedData.readString(z);
+        this.static_icon = dsb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.appear_animation = dsb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.select_animation = dsb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.activate_animation = dsb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.effect_animation = dsb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.around_animation = dsb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.center_icon = dsb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1065882623);
+        int flag = TLObject.setFlag(this.flags, 1, this.inactive);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 4, this.premium);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeString(this.reaction);
+        outputSerializedData.writeString(this.title);
+        this.static_icon.serializeToStream(outputSerializedData);
+        this.appear_animation.serializeToStream(outputSerializedData);
+        this.select_animation.serializeToStream(outputSerializedData);
+        this.activate_animation.serializeToStream(outputSerializedData);
+        this.effect_animation.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.around_animation.serializeToStream(outputSerializedData);
+            this.center_icon.serializeToStream(outputSerializedData);
+        }
+    }
 }

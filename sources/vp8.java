@@ -1,78 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class vp8 extends kna {
+    public final /* synthetic */ byte a;
+    public final long b;
+    public final long c;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class vp8 extends xo {
-    public final /* synthetic */ byte s;
-    public final /* synthetic */ xp8 w;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ vp8(xp8 xp8Var, Context context, byte b) {
-        super(context, true, true, true);
-        this.s = b;
-        this.w = xp8Var;
-    }
-
-    @Override // xo, android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.s;
-        xp8 xp8Var = this.w;
+    public vp8(long j, long j2, byte b) {
+        this.a = b;
         switch (b) {
-            case 0:
-                if (xp8Var.U > 0.0f) {
-                    if (xp8Var.T == null) {
-                        xp8Var.T = new mi2(xp8Var.n.getTextColor());
-                    }
-                    int M = (int) ((1.0f - xp8Var.U) * pm.M(24.0f));
-                    xp8Var.T.setBounds(0, M, getWidth(), getHeight() + M);
-                    xp8Var.T.setAlpha((int) (xp8Var.U * 255.0f));
-                    xp8Var.T.draw(canvas);
-                    invalidate();
-                }
-                float f = xp8Var.U;
-                if (f < 1.0f) {
-                    if (f == 0.0f) {
-                        super.onDraw(canvas);
-                        break;
-                    } else {
-                        canvas.save();
-                        canvas.translate(0.0f, (int) (xp8Var.U * pm.M(-24.0f)));
-                        canvas.scale(1.0f, 1.0f - (xp8Var.U * 0.4f));
-                        super.onDraw(canvas);
-                        canvas.restore();
-                        break;
-                    }
-                }
+            case 1:
+                this.b = j;
+                this.c = j2;
                 break;
             default:
-                if (xp8Var.U > 0.0f) {
-                    if (xp8Var.T == null) {
-                        xp8Var.T = new mi2(xp8Var.n.getTextColor());
-                    }
-                    int M2 = (int) ((1.0f - xp8Var.U) * pm.M(24.0f));
-                    xp8Var.T.setBounds(0, M2, getWidth(), getHeight() + M2);
-                    xp8Var.T.setAlpha((int) (xp8Var.U * 255.0f));
-                    xp8Var.T.draw(canvas);
-                    invalidate();
-                }
-                float f2 = xp8Var.U;
-                if (f2 < 1.0f) {
-                    if (f2 == 0.0f) {
-                        super.onDraw(canvas);
-                        break;
-                    } else {
-                        canvas.save();
-                        canvas.translate(0.0f, (int) (xp8Var.U * pm.M(-24.0f)));
-                        canvas.scale(1.0f, 1.0f - (xp8Var.U * 0.4f));
-                        super.onDraw(canvas);
-                        canvas.restore();
-                        break;
-                    }
-                }
+                this.b = j2;
+                this.c = j;
                 break;
+        }
+    }
+
+    public static long d(long j, r18 r18Var) {
+        long A = r18Var.A();
+        if ((128 & A) != 0) {
+            return ((((A & 1) << 32) | r18Var.C()) + j) & 8589934591L;
+        }
+        return -9223372036854775807L;
+    }
+
+    @Override // kna
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder("SCTE-35 PrivateCommand { ptsAdjustment=");
+                sb.append(this.b);
+                sb.append(", identifier= ");
+                return tm6.s(sb, this.c, " }");
+            default:
+                StringBuilder sb2 = new StringBuilder("SCTE-35 TimeSignalCommand { ptsTime=");
+                sb2.append(this.b);
+                sb2.append(", playbackPositionUs= ");
+                return tm6.s(sb2, this.c, " }");
         }
     }
 }

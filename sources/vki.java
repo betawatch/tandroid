@@ -1,111 +1,63 @@
 // default package
 
-import android.content.ContentResolver;
-import android.content.Context;
-import android.net.Uri;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-import java.util.HashMap;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class vki {
-    public static final Charset b = Charset.forName("UTF-8");
-    public static final qqf c;
-    public static final qqf d;
-    public static final ConcurrentHashMap e;
-    public static final HashMap f;
-    public static Boolean g;
-    public static Long h;
-    public static final hlg i;
-    public final Context a;
-
-    static {
-        qqf qqfVar = new qqf(Uri.parse("content://com.google.android.gms.phenotype/com.google.android.gms.clearcut.public"), "gms:playlog:service:samplingrules_", "LogSamplingRules__", (byte) 7);
-        c = qqfVar;
-        d = new qqf(Uri.parse("content://com.google.android.gms.phenotype/com.google.android.gms.clearcut.public"), "gms:playlog:service:sampling_", "LogSampling__", (byte) 7);
-        e = new ConcurrentHashMap();
-        f = new HashMap();
-        g = null;
-        h = null;
-        i = new hlg(qqfVar, "enable_log_sampling_rules", Boolean.FALSE, (byte) 0);
-    }
-
-    public vki(Context context) {
-        this.a = context;
-        if (context != null) {
-            yjg.b(context);
-        }
-    }
-
-    public static long a(long j, String str) {
-        if (str == null || str.isEmpty()) {
-            return pli.c(ByteBuffer.allocate(8).putLong(j).array());
-        }
-        byte[] bytes = str.getBytes(b);
-        ByteBuffer allocate = ByteBuffer.allocate(bytes.length + 8);
-        allocate.put(bytes);
-        allocate.putLong(j);
-        return pli.c(allocate.array());
-    }
-
-    public static boolean b(long j, long j2, long j3) {
-        if (j2 < 0 || j3 <= 0) {
-            return true;
-        }
-        if (j < 0) {
-            j = ((j & Long.MAX_VALUE) % j3) + (Long.MAX_VALUE % j3) + 1;
-        }
-        return j % j3 < j2;
-    }
-
-    public static boolean c(Context context) {
-        Boolean bool = g;
-        if (bool == null) {
-            bool = Boolean.valueOf(kcg.a(context).a.checkCallingOrSelfPermission("com.google.android.providers.gsf.permission.READ_GSERVICES") == 0);
-            g = bool;
-        }
-        return bool.booleanValue();
-    }
-
-    public static long d(Context context) {
-        Object obj;
-        long j = 0;
-        Long l = 0L;
-        Long l2 = h;
-        if (l2 != null) {
-            l = l2;
-        } else {
-            if (context == null) {
-                return 0L;
+public abstract class vki {
+    public static String a(String str, Object... objArr) {
+        int length;
+        int length2;
+        int indexOf;
+        String sb;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            length = objArr.length;
+            if (i2 >= length) {
+                break;
             }
-            if (c(context)) {
-                ContentResolver contentResolver = context.getContentResolver();
-                Uri uri = vui.a;
-                synchronized (vui.class) {
-                    vui.c(contentResolver);
-                    obj = vui.k;
+            Object obj = objArr[i2];
+            if (obj == null) {
+                sb = "null";
+            } else {
+                try {
+                    sb = obj.toString();
+                } catch (Exception e) {
+                    String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
+                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(str2), (Throwable) e);
+                    StringBuilder p = qm8.p("<", str2, " threw ");
+                    p.append(e.getClass().getName());
+                    p.append(">");
+                    sb = p.toString();
                 }
-                HashMap hashMap = vui.i;
-                Long l3 = (Long) vui.a(hashMap, "android_id", l);
-                if (l3 != null) {
-                    j = l3.longValue();
-                } else {
-                    String b2 = vui.b(contentResolver, "android_id");
-                    if (b2 != null) {
-                        try {
-                            long parseLong = Long.parseLong(b2);
-                            l3 = Long.valueOf(parseLong);
-                            j = parseLong;
-                        } catch (NumberFormatException unused) {
-                        }
-                    }
-                    vui.e(obj, hashMap, "android_id", l3);
-                }
-                l = Long.valueOf(j);
             }
-            h = l;
+            objArr[i2] = sb;
+            i2++;
         }
-        return l.longValue();
+        StringBuilder sb2 = new StringBuilder(str.length() + (length << 4));
+        int i3 = 0;
+        while (true) {
+            length2 = objArr.length;
+            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
+                break;
+            }
+            sb2.append((CharSequence) str, i3, indexOf);
+            sb2.append(objArr[i]);
+            i++;
+            i3 = indexOf + 2;
+        }
+        sb2.append((CharSequence) str, i3, str.length());
+        if (i < length2) {
+            sb2.append(" [");
+            sb2.append(objArr[i]);
+            for (int i4 = i + 1; i4 < objArr.length; i4++) {
+                sb2.append(", ");
+                sb2.append(objArr[i4]);
+            }
+            sb2.append(']');
+        }
+        return sb2.toString();
     }
 }

@@ -1,37 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class bb0 {
-    public Double a;
-    public int b;
-    public boolean c;
-    public int d;
-    public long e;
-    public long f;
-    public byte g;
+public final class bb0 extends az2 {
+    public final Double a;
+    public final int b;
+    public final boolean c;
+    public final int d;
+    public final long e;
+    public final long f;
 
-    public final cb0 a() {
-        if (this.g == 31) {
-            return new cb0(this.a, this.b, this.c, this.d, this.e, this.f);
+    public bb0(Double d, int i, boolean z, int i2, long j, long j2) {
+        this.a = d;
+        this.b = i;
+        this.c = z;
+        this.d = i2;
+        this.e = j;
+        this.f = j2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if ((this.g & 1) == 0) {
-            sb.append(" batteryVelocity");
+        if (obj instanceof az2) {
+            az2 az2Var = (az2) obj;
+            Double d = this.a;
+            if (d != null ? d.equals(((bb0) az2Var).a) : ((bb0) az2Var).a == null) {
+                bb0 bb0Var = (bb0) az2Var;
+                if (this.b == bb0Var.b && this.c == bb0Var.c && this.d == bb0Var.d && this.e == bb0Var.e && this.f == bb0Var.f) {
+                    return true;
+                }
+            }
         }
-        if ((this.g & 2) == 0) {
-            sb.append(" proximityOn");
-        }
-        if ((this.g & 4) == 0) {
-            sb.append(" orientation");
-        }
-        if ((this.g & 8) == 0) {
-            sb.append(" ramUsed");
-        }
-        if ((this.g & 16) == 0) {
-            sb.append(" diskUsed");
-        }
-        une.b(os2.o("Missing required properties:", sb));
-        return null;
+        return false;
+    }
+
+    public final int hashCode() {
+        Double d = this.a;
+        int hashCode = ((((((((d == null ? 0 : d.hashCode()) ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ (this.c ? 1231 : 1237)) * 1000003) ^ this.d) * 1000003;
+        long j = this.e;
+        long j2 = this.f;
+        return ((hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2));
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Device{batteryLevel=");
+        sb.append(this.a);
+        sb.append(", batteryVelocity=");
+        sb.append(this.b);
+        sb.append(", proximityOn=");
+        sb.append(this.c);
+        sb.append(", orientation=");
+        sb.append(this.d);
+        sb.append(", ramUsed=");
+        sb.append(this.e);
+        sb.append(", diskUsed=");
+        return tm6.s(sb, this.f, "}");
     }
 }

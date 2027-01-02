@@ -1,66 +1,40 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class ye9 implements TextureView.SurfaceTextureListener {
-    public final /* synthetic */ nn0 a;
-    public final /* synthetic */ cf9 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class ye9 extends Binder implements nm5 {
+    public static final /* synthetic */ int b = 0;
+    public final /* synthetic */ ze9 a;
 
-    public ye9(cf9 cf9Var, nn0 nn0Var) {
-        this.b = cf9Var;
-        this.a = nn0Var;
+    public ye9(ze9 ze9Var) {
+        this.a = ze9Var;
+        attachInterface(this, nm5.h);
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        if (surfaceTexture != null) {
-            cf9 cf9Var = this.b;
-            if (cf9Var.d == null) {
-                af9 af9Var = new af9(cf9Var, surfaceTexture, this.a);
-                cf9Var.d = af9Var;
-                af9Var.n = i;
-                af9Var.r = i2;
-                cf9Var.i();
-                cf9Var.post(new xe9(this, (byte) 1));
-                q38 q38Var = cf9Var.c;
-                if (q38Var.v) {
-                    q38Var.f.f(new o38(q38Var, q38Var.w, (byte) 0));
-                    q38Var.w = null;
-                    q38Var.v = false;
-                }
-            }
+    @Override // android.os.Binder
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        String str = nm5.h;
+        if (i >= 1 && i <= 16777215) {
+            parcel.enforceInterface(str);
         }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        cf9 cf9Var = this.b;
-        if (cf9Var.d != null && !cf9Var.H) {
-            q38 q38Var = cf9Var.c;
-            q38Var.f.f(new dr7(q38Var, new xe9(this, (byte) 2), (byte) 20));
+        if (i == 1598968902) {
+            parcel2.writeString(str);
+            return true;
         }
+        if (i != 1) {
+            return super.onTransact(i, parcel, parcel2, i2);
+        }
+        this.a.a(parcel.readInt(), (Bundle) (parcel.readInt() != 0 ? Bundle.CREATOR.createFromParcel(parcel) : null));
         return true;
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        cf9 cf9Var = this.b;
-        af9 af9Var = cf9Var.d;
-        if (af9Var == null) {
-            return;
-        }
-        af9Var.n = i;
-        af9Var.r = i2;
-        cf9Var.i();
-        af9 af9Var2 = cf9Var.d;
-        af9Var2.postRunnable(af9Var2.x);
-        cf9Var.d.postRunnable(new xe9(this, (byte) 0));
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this;
     }
 }

@@ -1,11 +1,81 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public interface ro4 {
-    void a(int i, int i2, int i3);
+import android.os.Bundle;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
-    void b(int i, int i2, int i3);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class ro4 {
+    public final /* synthetic */ byte a;
+    public final List b;
+    public final boolean c;
 
-    int c(int i, int i2);
+    public ro4(ArrayList arrayList, boolean z) {
+        this.a = (byte) 1;
+        if (arrayList.isEmpty()) {
+            this.b = Collections.EMPTY_LIST;
+        } else {
+            this.b = DesugarCollections.unmodifiableList(new ArrayList(arrayList));
+        }
+        this.c = z;
+    }
+
+    public static ro4 a(Bundle bundle) {
+        if (bundle == null) {
+            return null;
+        }
+        ArrayList arrayList = new ArrayList();
+        ArrayList parcelableArrayList = bundle.getParcelableArrayList("routes");
+        if (parcelableArrayList != null) {
+            for (int i = 0; i < parcelableArrayList.size(); i++) {
+                Bundle bundle2 = (Bundle) parcelableArrayList.get(i);
+                arrayList.add(bundle2 != null ? new lw6(bundle2) : null);
+            }
+        }
+        return new ro4(arrayList, bundle.getBoolean("supportsDynamicGroupRoute", false));
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                StringBuilder sb = new StringBuilder("MediaRouteProviderDescriptor{ routes=");
+                List list = this.b;
+                sb.append(Arrays.toString(list.toArray()));
+                sb.append(", isValid=");
+                int size = list.size();
+                boolean z = false;
+                int i = 0;
+                while (true) {
+                    if (i >= size) {
+                        z = true;
+                    } else {
+                        lw6 lw6Var = (lw6) list.get(i);
+                        if (lw6Var != null && lw6Var.e()) {
+                            i++;
+                        }
+                    }
+                }
+                sb.append(z);
+                sb.append(" }");
+                return sb.toString();
+            default:
+                return super.toString();
+        }
+    }
+
+    public ro4() {
+        this.a = (byte) 0;
+        this.c = true;
+        this.b = Collections.singletonList(null);
+    }
+
+    public ro4(ArrayList arrayList) {
+        this.a = (byte) 0;
+        this.c = false;
+        this.b = arrayList;
+    }
 }

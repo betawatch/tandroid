@@ -1,48 +1,68 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.widget.FrameLayout;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class xp1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wu1 b;
+public final class xp1 extends kf8 {
+    public final /* synthetic */ ku1 a;
 
-    public /* synthetic */ xp1(wu1 wu1Var, byte b) {
-        this.a = b;
-        this.b = wu1Var;
+    public xp1(ku1 ku1Var) {
+        this.a = ku1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        xz1 xz1Var;
-        FrameLayout frameLayout;
-        byte b = this.a;
-        wu1 wu1Var = this.b;
-        switch (b) {
-            case 0:
-                if (wu1Var.h3 == this && (xz1Var = wu1Var.f1) != null && (frameLayout = wu1Var.g3) != null) {
-                    xz1Var.j(frameLayout, false, true);
-                    break;
-                }
-                break;
-            case 1:
-                z77 z77Var = wu1Var.A5;
-                if (z77Var != null && wu1Var.u9 != null) {
-                    int max = Math.max(0, z77Var.k.ttl_period - (wu1Var.getConnectionsManager().getCurrentTime() - wu1Var.A5.k.date));
-                    wu1Var.u9.setSubtext(rf6.a0(null, null, 2131753807, max < 86400 ? pm.h0(max, false, true) : rf6.G(Math.round(max / 86400.0f), "Days", new Object[0])));
-                    pm.i3(wu1Var.v9, 1000L);
-                    break;
-                }
-                break;
-            default:
-                AnimatorSet animatorSet = wu1Var.Ea;
-                if (animatorSet != null && !animatorSet.isRunning()) {
-                    wu1Var.Ea.start();
-                    break;
-                }
-                break;
+    @Override // kf8, qf8
+    public final void L(int i, bmf bmfVar, boolean z, int i2, int i3, boolean z2) {
+        if (i >= 0) {
+            ku1 ku1Var = this.a;
+            if (i < ku1Var.rb.size()) {
+                ku1Var.Kb((ghb) ku1Var.rb.get(i), z, i2, 0L);
+            }
         }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0075 A[LOOP:0: B:10:0x0029->B:17:0x0075, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x004a A[SYNTHETIC] */
+    @Override // kf8, qf8
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final rf8 M(n57 n57Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        jr1 jr1Var;
+        ImageReceiver imageReceiver;
+        if (i >= 0) {
+            ku1 ku1Var = this.a;
+            if (i < ku1Var.rb.size() && (jr1Var = ku1Var.b2) != null && jr1Var.getListView() != null) {
+                int childCount = ku1Var.b2.getListView().getChildCount();
+                Object obj = ku1Var.rb.get(i);
+                for (int i2 = 0; i2 < childCount; i2++) {
+                    View childAt = ku1Var.b2.getListView().getChildAt(i2);
+                    if (childAt instanceof ew2) {
+                        ew2 ew2Var = (ew2) childAt;
+                        if (ew2Var.getResult() == obj) {
+                            imageReceiver = ew2Var.getPhotoImage();
+                            if (imageReceiver == null) {
+                                int[] iArr = new int[2];
+                                childAt.getLocationInWindow(iArr);
+                                rf8 rf8Var = new rf8();
+                                rf8Var.b = iArr[0];
+                                rf8Var.c = iArr[1];
+                                rf8Var.d = ku1Var.b2.getListView();
+                                rf8Var.a = imageReceiver;
+                                rf8Var.e = imageReceiver.o();
+                                rf8Var.h = imageReceiver.y();
+                                return rf8Var;
+                            }
+                        }
+                    }
+                    imageReceiver = null;
+                    if (imageReceiver == null) {
+                    }
+                }
+            }
+        }
+        return null;
     }
 }

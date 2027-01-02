@@ -1,36 +1,41 @@
 // default package
 
-import java.util.concurrent.Executor;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.Premium.LimitPreviewView;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class oq3 implements Executor {
-    public static final oq3 a;
-    public static final /* synthetic */ oq3[] b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class oq3 extends LinearLayout {
+    public final TextView a;
+    public final TextView b;
+    public final LimitPreviewView c;
 
-    static {
-        oq3 oq3Var = new oq3("INSTANCE", 0);
-        a = oq3Var;
-        b = new oq3[]{oq3Var};
+    public oq3(Context context, ave aveVar) {
+        super(context);
+        setOrientation(1);
+        setPadding(pm.M(6.0f), 0, pm.M(6.0f), 0);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        sr2.s(textView, 1, 15.0f);
+        fwe.X(textView, eve.A6, aveVar);
+        addView(textView, f2i.q(-1, -2, 0.0f, 0, 16, 0, 16, 0));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        fwe.X(textView2, eve.s6, aveVar);
+        textView2.setTextSize(1, 14.0f);
+        addView(textView2, f2i.q(-1, -2, 0.0f, 0, 16, 1, 16, 0));
+        LimitPreviewView limitPreviewView = new LimitPreviewView(context, 0, 10, 20, aveVar);
+        this.c = limitPreviewView;
+        addView(limitPreviewView, f2i.q(-1, -2, 0.0f, 0, 0, 8, 0, 21));
     }
 
-    public static oq3 valueOf(String str) {
-        return (oq3) Enum.valueOf(oq3.class, str);
-    }
-
-    public static oq3[] values() {
-        return (oq3[]) b.clone();
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        runnable.run();
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "DirectExecutor";
+    public final void a(nq3 nq3Var) {
+        this.a.setText(nq3Var.a);
+        this.b.setText(nq3Var.b);
+        LimitPreviewView limitPreviewView = this.c;
+        limitPreviewView.w.setText(String.format("%d", Integer.valueOf(nq3Var.d)));
+        limitPreviewView.x.setText(String.format("%d", Integer.valueOf(nq3Var.c)));
     }
 }

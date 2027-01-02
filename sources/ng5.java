@@ -1,71 +1,57 @@
 // default package
 
-import android.graphics.RectF;
-import android.location.Location;
-import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ng5 implements gb9, rg6 {
-    public final /* synthetic */ qg5 a;
+public final class ng5 extends FrameLayout {
+    public final int a;
+    public final ave b;
+    public ArrayList c;
+    public final FrameLayout d;
+    public final ogf e;
+    public final jgf f;
+    public xjf h;
 
-    public /* synthetic */ ng5(qg5 qg5Var) {
-        this.a = qg5Var;
+    public ng5(int i, ave aveVar, Activity activity) {
+        super(activity);
+        this.a = i;
+        this.b = aveVar;
+        ogf ogfVar = new ogf(activity, i, 0, false, new zu4((Object) this, (byte) 11), new mg5(this), new mg5(this), aveVar);
+        this.e = ogfVar;
+        ogfVar.setClipToPadding(false);
+        jgf jgfVar = (jgf) ogfVar.getAdapter();
+        this.f = jgfVar;
+        jgfVar.r = false;
+        addView(ogfVar, -1, -1);
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.d = frameLayout;
+        ImageView imageView = new ImageView(activity);
+        int i2 = eve.g6;
+        fwe.s(imageView, i2, aveVar, PorterDuff.Mode.MULTIPLY);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.large_hashtags);
+        frameLayout.addView(imageView, f2i.e(56, 56, 49));
+        TextView textView = new TextView(activity);
+        fwe.X(textView, i2, aveVar);
+        textView.setText(md6.M0(2131748995, null));
+        textView.setGravity(17);
+        frameLayout.addView(textView, f2i.d(-2, -2.0f, 81, 0.0f, 56.0f, 0.0f, 0.0f));
+        addView(frameLayout, f2i.e(jq7.n3, -2, 17));
+        ogfVar.setEmptyView(frameLayout);
     }
 
-    @Override // rg6
-    public final void c(mfc mfcVar, int i, boolean z, int i2, long j) {
-        qg5 qg5Var = this.a;
-        Location location = qg5Var.W;
-        location.setLatitude(mfcVar.geo.lat);
-        location.setLongitude(mfcVar.geo._long);
-        qg5Var.V = mfcVar.address;
+    public void setOnHashtagClickListener(xjf xjfVar) {
+        this.h = xjfVar;
     }
 
-    @Override // gb9
-    public final void e(float f, float f2, int i, View view) {
-        RectF rectF;
-        boolean z = view instanceof pte;
-        qg5 qg5Var = this.a;
-        if (z) {
-            if (!pm.L1(qg5Var)) {
-                return;
-            }
-            vg6 vg6Var = new vg6(4);
-            vg6Var.p0 = 0L;
-            vg6Var.P0 = new ng5(qg5Var);
-            qg5Var.presentFragment(vg6Var);
-        }
-        if (!(view instanceof rre) || qg5Var.R == 5) {
-            return;
-        }
-        rre rreVar = (rre) view;
-        x80 x80Var = new x80(qg5Var.getParentActivity(), null, new ej4(qg5Var, (byte) 7), false, 1, qg5Var.getResourceProvider());
-        x80Var.L(qg5Var.Y);
-        xo xoVar = rreVar.c;
-        float d = xoVar.d();
-        float height = rreVar.getHeight();
-        float M = pm.M(12.0f);
-        float max = Math.max(height, (M * 2.0f) + d);
-        float height2 = xoVar.getHeight() / 2.0f;
-        if (rf6.a0) {
-            float f3 = -M;
-            float f4 = height / 2.0f;
-            rectF = new RectF(f3, height2 - f4, max + f3, height2 + f4);
-        } else {
-            float f5 = height / 2.0f;
-            rectF = new RectF((xoVar.getWidth() + M) - max, height2 - f5, xoVar.getWidth() + M, height2 + f5);
-        }
-        qg5Var.showSimpleMenu(xoVar, rectF, -pm.M(8.0f), pm.M(8.0f), (ActionBarPopupWindow$ActionBarPopupWindowLayout) x80Var.b, true, null);
-    }
-
-    @Override // gb9
-    public final boolean u(View view) {
-        return false;
-    }
-
-    @Override // gb9
-    public final void o(View view, float f, float f2) {
+    public void setOnScrollListener(p89 p89Var) {
+        this.e.l(p89Var);
     }
 }

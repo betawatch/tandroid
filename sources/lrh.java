@@ -1,44 +1,28 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class lrh extends bth {
-    public final boolean a;
+public abstract class lrh {
+    public static final Class a;
+    public static final boolean b;
 
-    public lrh(boolean z) {
-        this.a = z;
-    }
-
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
-        bth bthVar = (bth) obj;
-        int zza = bthVar.zza();
-        int c = bth.c((byte) -32);
-        if (c != zza) {
-            return c - bthVar.zza();
+    static {
+        Class<?> cls;
+        Class<?> cls2 = null;
+        try {
+            cls = Class.forName("libcore.io.Memory");
+        } catch (Throwable unused) {
+            cls = null;
         }
-        return (true != this.a ? 20 : 21) - (true != ((lrh) bthVar).a ? 20 : 21);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        a = cls;
+        try {
+            cls2 = Class.forName("org.robolectric.Robolectric");
+        } catch (Throwable unused2) {
         }
-        return obj != null && lrh.class == obj.getClass() && this.a == ((lrh) obj).a;
+        b = cls2 != null;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(bth.c((byte) -32)), Boolean.valueOf(this.a)});
-    }
-
-    public final String toString() {
-        return Boolean.toString(this.a);
-    }
-
-    @Override // bth
-    public final int zza() {
-        return bth.c((byte) -32);
+    public static boolean a() {
+        return (a == null || b) ? false : true;
     }
 }

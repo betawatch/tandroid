@@ -1,13 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class p84 extends RuntimeException {
-    public final byte a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class p84 {
+    public final int a;
+    public final long b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public p84(int i) {
-        super(i != 1 ? i != 2 ? i != 3 ? "Undefined timeout." : "Detaching surface timed out." : "Setting foreground mode timed out." : "Player release timed out.");
+    public p84(long j, int i, long j2) {
         this.a = i;
+        this.b = j2;
+    }
+
+    public final int hashCode() {
+        long j = this.b;
+        return (int) (j ^ (j >>> 32));
     }
 }

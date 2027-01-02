@@ -1,36 +1,75 @@
 // default package
 
-import android.graphics.Canvas;
-import org.telegram.ui.PhotoViewer;
+import android.webkit.JavascriptInterface;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class cg8 implements b45, dn0 {
-    public final rn0 a;
-    public final /* synthetic */ PhotoViewer b;
+public final class cg8 {
+    public final /* synthetic */ af8 a;
 
-    public cg8(PhotoViewer photoViewer) {
-        this.b = photoViewer;
-        this.a = new rn0(photoViewer.f0, photoViewer.i0, 0, false);
+    public cg8(af8 af8Var) {
+        this.a = af8Var;
     }
 
-    @Override // dn0
-    public final cn0 b() {
-        cn0 cn0Var = new cn0(this, this, this);
-        this.b.d0.add(cn0Var);
-        return cn0Var;
+    @JavascriptInterface
+    public void onPlayerError(String str) {
+        pm.h3(new ff7((Object) this, Integer.parseInt(str), (byte) 10));
     }
 
-    @Override // b45
-    public final void f(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(f, f2, f3, f4);
-        this.b.O(canvas, this.a, -14277082, 855638016, false, true, true);
-        canvas.drawColor(637534208);
-        canvas.restore();
+    @JavascriptInterface
+    public void onPlayerLoaded() {
+        pm.h3(new ag8(this, (byte) 0));
     }
 
-    @Override // dn0
-    public final void c(cn0 cn0Var) {
+    @JavascriptInterface
+    public void onPlayerNotifyBufferedPosition(float f) {
+        this.a.N = f;
+    }
+
+    @JavascriptInterface
+    public void onPlayerNotifyCurrentPosition(int i) {
+        this.a.M = i * 1000;
+    }
+
+    @JavascriptInterface
+    public void onPlayerNotifyDuration(int i) {
+        af8 af8Var = this.a;
+        af8Var.L = i * 1000;
+        String str = af8Var.s;
+        if (str != null) {
+            af8Var.f(str);
+            af8Var.s = null;
+        }
+    }
+
+    @JavascriptInterface
+    public void onPlayerStateChange(String str) {
+        int i;
+        int parseInt = Integer.parseInt(str);
+        af8 af8Var = this.a;
+        boolean z = af8Var.K;
+        boolean z2 = false;
+        byte b = 1;
+        af8Var.K = parseInt == 1 || parseInt == 3;
+        af8Var.a(z);
+        if (parseInt != 0) {
+            if (parseInt != 1) {
+                i = 2;
+                if (parseInt == 2) {
+                    i = 3;
+                } else if (parseInt != 3) {
+                    i = 1;
+                }
+            } else {
+                i = 3;
+            }
+            z2 = true;
+        } else {
+            i = 4;
+        }
+        if (i == 3 && af8Var.h.getVisibility() != 4) {
+            pm.i3(new ag8(this, b), 300L);
+        }
+        pm.h3(new gt6(this, z2, i, b));
     }
 }

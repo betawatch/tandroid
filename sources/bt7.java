@@ -1,12 +1,24 @@
 // default package
 
-import android.app.Notification;
-import android.graphics.drawable.Icon;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class bt7 extends jy9 {
+    public final /* synthetic */ gt7 d;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class bt7 {
-    public static void a(Notification.BigPictureStyle bigPictureStyle, Icon icon) {
-        bigPictureStyle.bigLargeIcon(icon);
+    public bt7(gt7 gt7Var) {
+        this.d = gt7Var;
+    }
+
+    @Override // jy9
+    public final void c(boolean z) {
+        this.d.a(!z);
+    }
+
+    @Override // jy9
+    public final CharSequence d() {
+        gt7 gt7Var = this.d;
+        yjf yjfVar = gt7Var.y0;
+        int i = gt7Var.L;
+        return yjfVar != null ? (CharSequence) yjfVar.a(Integer.valueOf(i)) : gt7Var.d(i);
     }
 }

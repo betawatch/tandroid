@@ -1,33 +1,61 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oja implements te, ui7 {
-    public final /* synthetic */ tla a;
-    public final /* synthetic */ e0d b;
+public final /* synthetic */ class oja implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sja b;
 
-    public /* synthetic */ oja(tla tlaVar, e0d e0dVar) {
-        this.a = tlaVar;
-        this.b = e0dVar;
+    public /* synthetic */ oja(sja sjaVar, byte b) {
+        this.a = b;
+        this.b = sjaVar;
     }
 
-    @Override // ui7
-    public final void a(String str) {
-        this.a.F0(this.b, str);
-    }
-
-    @Override // te
-    public final void q(bf bfVar, int i) {
-        ArrayList arrayList = new ArrayList(1);
-        arrayList.add(this.b);
-        tla tlaVar = this.a;
-        e eVar = tlaVar.k1;
-        eVar.getMessagesController().S1().r(arrayList, tlaVar.c1);
-        j41.b0(eVar).Q(R.raw.ic_delete, 36, rf6.G(1, "StoriesDeleted", new Object[0])).j();
-        tlaVar.E(false);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        sja sjaVar = this.b;
+        switch (b) {
+            case 0:
+                if (!sjaVar.R && sjaVar.Q) {
+                    sjaVar.y(true);
+                    break;
+                } else {
+                    e6 e6Var = sjaVar.n0;
+                    if (e6Var != null) {
+                        e6Var.b(-1);
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                if (sjaVar.s.length() != 0) {
+                    sjaVar.s.setText("");
+                } else if (sjaVar.L()) {
+                    while (sjaVar.L()) {
+                        sjaVar.W();
+                    }
+                } else if (sjaVar.Q()) {
+                    sjaVar.v();
+                }
+                sjaVar.s.requestFocus();
+                pm.J3(sjaVar.s);
+                break;
+            default:
+                if (sjaVar.s.length() == 0) {
+                    if (!sjaVar.Q()) {
+                        sjaVar.y(true);
+                        break;
+                    } else {
+                        sjaVar.v();
+                        break;
+                    }
+                } else {
+                    sjaVar.s.setText("");
+                    break;
+                }
+        }
     }
 }

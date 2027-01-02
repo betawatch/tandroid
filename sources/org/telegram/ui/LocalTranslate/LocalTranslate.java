@@ -11,11 +11,10 @@ import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.LinkedList;
 import java.util.Locale;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public abstract class LocalTranslate {
     public static int a = -1;
@@ -24,12 +23,12 @@ public abstract class LocalTranslate {
     public static long e;
     public static String f;
     public static boolean g;
-    public static id1 j;
+    public static cd1 j;
     public static long l;
     public static final LinkedList b = new LinkedList();
     public static final LinkedHashSet h = new LinkedHashSet();
     public static final ArrayList i = new ArrayList();
-    public static final hp3 k = new hp3((byte) 23);
+    public static final yn3 k = new yn3((byte) 23);
 
     public static void a(LinkedHashSet linkedHashSet, String str) {
         if (str == null || "core".equals(str)) {
@@ -39,7 +38,7 @@ public abstract class LocalTranslate {
         if (indexOf > 0) {
             str = str.substring(0, indexOf);
         }
-        String[] strArr = cf6.a;
+        String[] strArr = xc6.a;
         for (int i2 = 0; i2 < 82; i2++) {
             if (strArr[i2].equals(str)) {
                 linkedHashSet.add(str);
@@ -48,11 +47,11 @@ public abstract class LocalTranslate {
         }
     }
 
-    public static void b(rjf rjfVar, String str) {
+    public static void b(qjf qjfVar, String str) {
         if (TextUtils.isEmpty(str)) {
-            rjfVar.a(null, Float.valueOf(0.0f));
+            qjfVar.a(null, Float.valueOf(0.0f));
         } else {
-            t26.c(str, new sv3(str, rjfVar, (byte) 22), new ne6(rjfVar), false);
+            q06.c(str, new ju3(str, qjfVar, (byte) 22), new lc6(qjfVar), false);
         }
     }
 
@@ -64,9 +63,9 @@ public abstract class LocalTranslate {
             if (sb.length() > 0) {
                 sb.append(", ");
             }
-            sb.append(paf.A0(paf.H0(str, null, null)));
+            sb.append(qaf.B0(qaf.H0(str, null, null)));
         }
-        return rf6.a0(null, null, linkedHashSet.size() > 1 ? 2131744125 : 2131744126, sb.toString());
+        return md6.a0(null, null, linkedHashSet.size() > 1 ? 2131744090 : 2131744091, sb.toString());
     }
 
     public static void d(String str, String str2, Runnable runnable, Runnable runnable2) {
@@ -76,20 +75,20 @@ public abstract class LocalTranslate {
             runnable2.run();
             return;
         }
-        String[] o = cf6.o(i2, i3);
-        if (cf6.b(o)) {
+        String[] o = xc6.o(i2, i3);
+        if (xc6.b(o)) {
             runnable.run();
             return;
         }
-        if (cf6.e()) {
+        if (xc6.e()) {
             LinkedHashSet linkedHashSet = h;
             boolean isEmpty = linkedHashSet.isEmpty();
-            linkedHashSet.addAll(Arrays.asList(cf6.l(o)));
-            i.add(new te6(o, runnable, runnable2));
+            linkedHashSet.addAll(Arrays.asList(xc6.l(o)));
+            i.add(new qc6(o, runnable, runnable2));
             if (isEmpty) {
-                cf6.a(k);
+                xc6.a(k);
             }
-            cf6.g(o, new un0((byte) 17));
+            xc6.g(o, new rn0((byte) 17));
             n();
             return;
         }
@@ -99,31 +98,31 @@ public abstract class LocalTranslate {
             l = currentTimeMillis;
             e T = LaunchActivity.T();
             if (T != null) {
-                boolean b2 = cf6.b(cf6.s(i2));
-                boolean b3 = cf6.b(cf6.u(i3));
-                if (T instanceof ute) {
-                    ute uteVar = (ute) T;
+                boolean b2 = xc6.b(xc6.s(i2));
+                boolean b3 = xc6.b(xc6.u(i3));
+                if (T instanceof yte) {
+                    yte yteVar = (yte) T;
                     if (b2) {
                         i2 = null;
                     }
-                    uteVar.h = i2;
-                    uteVar.k0();
+                    yteVar.h = i2;
+                    yteVar.j0();
                     if (b3) {
                         return;
                     }
-                    T.presentFragment(new hcf(i3));
+                    T.presentFragment(new icf(i3));
                     return;
                 }
-                ute uteVar2 = new ute();
+                yte yteVar2 = new yte();
                 if (!b2) {
-                    uteVar2.h = i2;
-                    uteVar2.k0();
+                    yteVar2.h = i2;
+                    yteVar2.j0();
                 }
                 if (b3) {
-                    T.presentFragment(uteVar2);
+                    T.presentFragment(yteVar2);
                 } else {
-                    T.presentFragment(uteVar2, false, true);
-                    pm.i3(new b36(uteVar2, i3, (byte) 23), 50L);
+                    T.presentFragment(yteVar2, false, true);
+                    pm.i3(new y06(yteVar2, i3, (byte) 23), 50L);
                 }
             }
         }
@@ -182,7 +181,7 @@ public abstract class LocalTranslate {
     }
 
     public static boolean g() {
-        return h() && gg7.g1().getBoolean("translate_on_device", false);
+        return h() && rd7.g1().getBoolean("translate_on_device", false);
     }
 
     public static boolean h() {
@@ -203,12 +202,12 @@ public abstract class LocalTranslate {
         if (TextUtils.isEmpty(str)) {
             return null;
         }
-        String[] strArr = cf6.a;
+        String[] strArr = xc6.a;
         if (str == null || str.isEmpty()) {
             return null;
         }
         String replace = str.toLowerCase(Locale.ROOT).replace('_', '-');
-        HashMap hashMap = cf6.b;
+        HashMap hashMap = xc6.b;
         String str2 = (String) hashMap.get(replace);
         if (str2 != null) {
             return str2;
@@ -221,7 +220,7 @@ public abstract class LocalTranslate {
         if (str3 != null) {
             replace = str3;
         }
-        String[] strArr2 = cf6.a;
+        String[] strArr2 = xc6.a;
         for (int i2 = 0; i2 < 82; i2++) {
             if (strArr2[i2].equals(replace)) {
                 return replace;
@@ -250,20 +249,20 @@ public abstract class LocalTranslate {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static String k(re6 re6Var) {
+    public static String k(oc6 oc6Var) {
         String str;
         byte[] nativeStreamNext;
-        String str2 = re6Var.a;
-        if (str2 != null && (str = re6Var.b) != null) {
+        String str2 = oc6Var.a;
+        if (str2 != null && (str = oc6Var.b) != null) {
             if (str2.equals(str)) {
-                return re6Var.c;
+                return oc6Var.c;
             }
-            String str3 = re6Var.a;
-            String str4 = re6Var.b;
-            String s = of4.s(str3, ">", str4);
+            String str3 = oc6Var.a;
+            String str4 = oc6Var.b;
+            String s = vd4.s(str3, ">", str4);
             long j2 = 0;
             if (!s.equals(f) || e == 0) {
-                if (cf6.b(cf6.o(str3, str4))) {
+                if (xc6.b(xc6.o(str3, str4))) {
                     long j3 = e;
                     if (j3 != 0) {
                         nativeFree(j3);
@@ -271,31 +270,31 @@ public abstract class LocalTranslate {
                         f = null;
                     }
                     if (d == 0) {
-                        long nativeCoreLoad = nativeCoreLoad(cf6.h("core").getAbsolutePath());
+                        long nativeCoreLoad = nativeCoreLoad(xc6.h("core").getAbsolutePath());
                         d = nativeCoreLoad;
                     }
                     long currentTimeMillis = System.currentTimeMillis();
-                    long nativeLoad = nativeLoad(d, cf6.h(str3).getAbsolutePath(), cf6.h(str3 + "_in").getAbsolutePath(), cf6.h(str4).getAbsolutePath(), cf6.h(str4 + "_out").getAbsolutePath());
+                    long nativeLoad = nativeLoad(d, xc6.h(str3).getAbsolutePath(), xc6.h(str3 + "_in").getAbsolutePath(), xc6.h(str4).getAbsolutePath(), xc6.h(str4 + "_out").getAbsolutePath());
                     e = nativeLoad;
                     if (nativeLoad != 0) {
                         f = s;
-                        StringBuilder p = qp8.p("LocalTranslate: ", s, " loaded in ");
+                        StringBuilder p = qm8.p("LocalTranslate: ", s, " loaded in ");
                         p.append(System.currentTimeMillis() - currentTimeMillis);
                         p.append(" ms");
-                        qe4.b(p.toString());
+                        xc4.b(p.toString());
                     }
                 }
             }
             try {
-                long nativeStreamNew = nativeStreamNew(e, re6Var.c.getBytes(StandardCharsets.UTF_8), true, 4, re6Var.d);
+                long nativeStreamNew = nativeStreamNew(e, oc6Var.c.getBytes(StandardCharsets.UTF_8), true, 4, oc6Var.d);
                 String str5 = "";
                 if (nativeStreamNew != 0) {
-                    while (!re6Var.f && (nativeStreamNext = nativeStreamNext(nativeStreamNew)) != null) {
+                    while (!oc6Var.f && (nativeStreamNext = nativeStreamNext(nativeStreamNew)) != null) {
                         try {
                             str5 = new String(nativeStreamNext, StandardCharsets.UTF_8);
                             long currentTimeMillis2 = System.currentTimeMillis();
                             if (currentTimeMillis2 - j2 >= 70) {
-                                pm.h3(new me6(re6Var, str5, (byte) 0));
+                                pm.h3(new kc6(oc6Var, str5, (byte) 0));
                                 j2 = currentTimeMillis2;
                             }
                         } catch (Throwable th) {
@@ -304,47 +303,47 @@ public abstract class LocalTranslate {
                         }
                     }
                     nativeStreamFree(nativeStreamNew);
-                    if (!re6Var.f) {
+                    if (!oc6Var.f) {
                         return str5;
                     }
-                } else if (TextUtils.isEmpty(re6Var.c.trim())) {
+                } else if (TextUtils.isEmpty(oc6Var.c.trim())) {
                     return "";
                 }
             } catch (Throwable th2) {
-                qe4.g(th2, true);
+                xc4.g(th2, true);
             }
         }
         return null;
     }
 
-    public static zv5 l(String str, String str2, String str3, boolean z, pe6 pe6Var) {
-        cf6.q();
-        re6 re6Var = new re6(i(str), i(str2), str3, pe6Var);
+    public static rw5 l(String str, String str2, String str3, boolean z, mc6 mc6Var) {
+        xc6.q();
+        oc6 oc6Var = new oc6(i(str), i(str2), str3, mc6Var);
         LinkedList linkedList = b;
         synchronized (linkedList) {
             if (z) {
-                linkedList.addFirst(re6Var);
+                linkedList.addFirst(oc6Var);
             } else {
-                linkedList.addLast(re6Var);
+                linkedList.addLast(oc6Var);
             }
             if (c == null) {
-                Thread thread = new Thread(new hp3((byte) 25), "LocalTranslate");
+                Thread thread = new Thread(new yn3((byte) 25), "LocalTranslate");
                 c = thread;
                 thread.setPriority(5);
                 c.start();
             }
             linkedList.notifyAll();
         }
-        return new zv5(re6Var, (byte) 13);
+        return new rw5(oc6Var, (byte) 12);
     }
 
-    public static b36 m(TLRPC.TL_textWithEntities tL_textWithEntities, String str, String str2, boolean z, se6 se6Var) {
+    public static y06 m(h1d h1dVar, String str, String str2, boolean z, pc6 pc6Var) {
         ArrayList arrayList = new ArrayList();
-        String n = ye6.n(tL_textWithEntities.text, tL_textWithEntities.entities, arrayList);
+        String n = d3i.n(h1dVar.text, h1dVar.entities, arrayList);
         String i2 = i(str);
         String i3 = i(str2);
-        qe6 qe6Var = new qe6(tL_textWithEntities, arrayList, i2, i3, se6Var);
-        return new b36(qe6Var, l(i2, i3, n, z, new oe6(qe6Var, se6Var)), (byte) 24);
+        nc6 nc6Var = new nc6(h1dVar, arrayList, i2, i3, pc6Var);
+        return new y06(nc6Var, l(i2, i3, n, z, new cu3(nc6Var, pc6Var, false, (byte) 16)), (byte) 24);
     }
 
     public static void n() {
@@ -353,27 +352,27 @@ public abstract class LocalTranslate {
             return;
         }
         String[] strArr = (String[]) linkedHashSet.toArray(new String[0]);
-        if (cf6.d(strArr)) {
-            id1 id1Var = j;
-            if (id1Var == null) {
+        if (xc6.d(strArr)) {
+            cd1 cd1Var = j;
+            if (cd1Var == null) {
                 e T = LaunchActivity.T();
                 if (T == null || T.getContext() == null) {
                     return;
                 }
-                hp3 hp3Var = new hp3((byte) 24);
+                yn3 yn3Var = new yn3((byte) 24);
                 Dialog visibleDialog = T.getVisibleDialog();
-                if ((visibleDialog instanceof sy0) && visibleDialog.isShowing()) {
-                    sy0 sy0Var = (sy0) visibleDialog;
-                    if (sy0Var.H != null) {
-                        id1 id1Var2 = new id1(sy0Var.getContext(), sy0Var.H, T.getResourceProvider(), null, hp3Var);
-                        id1Var2.b = false;
-                        j = id1Var2;
-                        id1Var = id1Var2;
+                if ((visibleDialog instanceof ny0) && visibleDialog.isShowing()) {
+                    ny0 ny0Var = (ny0) visibleDialog;
+                    if (ny0Var.H != null) {
+                        cd1 cd1Var2 = new cd1(ny0Var.getContext(), ny0Var.H, T.getResourceProvider(), null, yn3Var);
+                        cd1Var2.b = false;
+                        j = cd1Var2;
+                        cd1Var = cd1Var2;
                     }
                 }
-                id1 id1Var3 = new id1(T, null, hp3Var);
-                j = id1Var3;
-                id1Var = id1Var3;
+                cd1 cd1Var3 = new cd1(T, null, yn3Var);
+                j = cd1Var3;
+                cd1Var = cd1Var3;
             }
             LinkedHashSet linkedHashSet2 = new LinkedHashSet();
             for (String str : strArr) {
@@ -386,18 +385,18 @@ public abstract class LocalTranslate {
                 while (i2 < size) {
                     Object obj = arrayList.get(i2);
                     i2++;
-                    for (String str2 : ((te6) obj).a) {
+                    for (String str2 : ((qc6) obj).a) {
                         a(linkedHashSet2, str2);
                     }
                 }
             }
             String c2 = c(linkedHashSet2);
-            id1Var.g = c2;
-            w31 w31Var = (w31) id1Var.i;
-            if (w31Var != null) {
-                w31Var.setMultilineTitle(c2);
+            cd1Var.g = c2;
+            q31 q31Var = (q31) cd1Var.i;
+            if (q31Var != null) {
+                q31Var.setMultilineTitle(c2);
             }
-            long[] p = cf6.p(strArr);
+            long[] p = xc6.p(strArr);
             j.f(p[0], p[1], true);
         }
     }

@@ -1,51 +1,31 @@
 // default package
 
-import android.graphics.RectF;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.ProfileActivity;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ev8 implements q7, w80 {
-    public final /* synthetic */ ProfileActivity a;
+public final /* synthetic */ class ev8 implements s84, rjf {
+    public final /* synthetic */ cfa a;
 
-    public /* synthetic */ ev8(ProfileActivity profileActivity) {
-        this.a = profileActivity;
+    public /* synthetic */ ev8(cfa cfaVar) {
+        this.a = cfaVar;
     }
 
-    @Override // w80
-    public final void J0(int i, int i2) {
-        RectF rectF = ProfileActivity.o7;
-        ProfileActivity profileActivity = this.a;
-        long a = profileActivity.a();
-        profileActivity.getMessagesController().a5(i, a);
-        if (profileActivity.z2 == null && profileActivity.y2 == null) {
-            return;
+    @Override // s84
+    public final void K(int i, float f, float f2, t84 t84Var) {
+        this.a.o();
+    }
+
+    @Override // rjf
+    public final Object h(Integer num, Object obj) {
+        cfa cfaVar = this.a;
+        cfaVar.j();
+        if (num.intValue() != -1) {
+            return Boolean.FALSE;
         }
-        UndoView undoView = profileActivity.P;
-        s8d b2 = profileActivity.getMessagesController().b2(Long.valueOf(a));
-        t8d t8dVar = profileActivity.z2;
-        undoView.k(a, i2, b2, Integer.valueOf(t8dVar != null ? t8dVar.ttl_period : profileActivity.y2.ttl_period), null, null);
+        cfaVar.i(new fv8(cfaVar, (byte) 1), null);
+        return Boolean.TRUE;
     }
 
-    @Override // q7
-    public final void V() {
-        RectF rectF = ProfileActivity.o7;
-        ny9.d(new un8(this.a, (byte) 5));
-    }
-
-    @Override // w80, xc2
-    public final void dismiss() {
-        this.a.W0.V(null, null);
-    }
-
-    @Override // w80
-    public final void p1() {
-        this.a.presentFragment(new t80());
-        dismiss();
-    }
-
-    @Override // q7
-    public final void x() {
+    @Override // s84
+    public final void f0(float f, int i) {
     }
 }

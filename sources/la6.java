@@ -1,29 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class la6 {
-    public final ia6 a;
-    public final jkf b = new jkf(0.0f);
-    public final jkf c = new jkf(0.0f);
-    public final jkf d = new jkf(0.0f);
-    public final jkf e = new jkf(0.0f);
-    public final jkf f = new jkf(0.0f);
-    public final jkf g = new jkf(0.0f);
+import android.view.View;
 
-    public la6(ma6 ma6Var, ia6 ia6Var) {
-        this.a = ia6Var;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class la6 extends wb3 {
+    public final /* synthetic */ y78 F;
+
+    public la6(y78 y78Var) {
+        this.F = y78Var;
     }
 
-    public final void a(int i, boolean z) {
-        jkf jkfVar = this.c;
-        jkf jkfVar2 = this.b;
-        if (z) {
-            jkfVar2.c = i;
-            jkfVar.c = i > 0 ? 1.0f : 0.0f;
-        } else {
-            jkfVar2.d(i);
-            jkfVar.d(i > 0 ? 1.0f : 0.0f);
-        }
+    @Override // wb3
+    public final float A(View view) {
+        return 0.5f;
+    }
+
+    @Override // wb3
+    public final void M() {
+        this.F.c.invalidate();
+    }
+
+    @Override // wb3
+    public final void P(z89 z89Var) {
+        this.F.c.invalidate();
     }
 }

@@ -1,63 +1,17 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class dqb extends cqb {
-    public final /* synthetic */ byte a;
-
-    public /* synthetic */ dqb(byte b) {
-        this.a = b;
-    }
-
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class dqb extends ypb {
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        switch (this.a) {
-            case 0:
-                return "channelParticipantsAdmins";
-            case 1:
-                return "channelParticipantsBanned";
-            case 2:
-                return "channelParticipantsKicked";
-            default:
-                return "channelParticipantsRecent";
-        }
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        switch (this.a) {
-            case 1:
-                this.q = inputSerializedData.readString(z);
-                break;
-            case 2:
-                this.q = inputSerializedData.readString(z);
-                break;
-            default:
-                super.readParams(inputSerializedData, z);
-                break;
-        }
+        return "decryptedMessageActionFlushHistory";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        switch (this.a) {
-            case 0:
-                outputSerializedData.writeInt32(-1268741783);
-                break;
-            case 1:
-                outputSerializedData.writeInt32(338142689);
-                outputSerializedData.writeString(this.q);
-                break;
-            case 2:
-                outputSerializedData.writeInt32(-1548400251);
-                outputSerializedData.writeString(this.q);
-                break;
-            default:
-                outputSerializedData.writeInt32(-566281095);
-                break;
-        }
+        outputSerializedData.writeInt32(1729750108);
     }
 }

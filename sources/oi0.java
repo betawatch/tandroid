@@ -1,236 +1,184 @@
 // default package
 
-import androidx.media3.decoder.ffmpeg.FfmpegLibrary;
+import android.os.SystemClock;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class oi0 implements vl8 {
-    public boolean H;
-    public boolean I;
-    public k37 K;
-    public qe3 M;
-    public final byte b;
-    public df9 d;
-    public int e;
-    public sl8 f;
-    public xjb h;
-    public byte n;
-    public ax9 r;
-    public qq4[] s;
-    public long w;
-    public long x;
-    public final Object a = new Object();
-    public final oj3 c = new oj3(11, false);
-    public long y = Long.MIN_VALUE;
-    public zye J = zye.a;
-    public long L = -9223372036854775807L;
+public abstract class oi0 implements z64 {
+    public static final wa g = new wa(7);
+    public final l8f a;
+    public final int b;
+    public final int[] c;
+    public final wo4[] d;
+    public final long[] e;
+    public int f;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public oi0(int i) {
-        this.b = i;
-    }
-
-    public final int A(oj3 oj3Var, ia3 ia3Var, int i) {
-        boolean z = (i & 1) != 0;
-        ax9 ax9Var = this.r;
-        ax9Var.getClass();
-        int p = ax9Var.p(oj3Var, ia3Var, i);
-        if (p == -4) {
-            if (ia3Var.isEndOfStream()) {
-                if (!z) {
-                    this.y = Long.MIN_VALUE;
-                }
-                return this.H ? -4 : -3;
+    public oi0(int i, l8f l8fVar, int[] iArr) {
+        wo4[] wo4VarArr;
+        int i2 = 0;
+        d7i.q(iArr.length > 0);
+        l8fVar.getClass();
+        this.a = l8fVar;
+        int length = iArr.length;
+        this.b = length;
+        this.d = new wo4[length];
+        int i3 = 0;
+        while (true) {
+            int length2 = iArr.length;
+            wo4VarArr = this.d;
+            if (i3 >= length2) {
+                break;
             }
-            long j = ia3Var.e + this.w;
-            ia3Var.e = j;
-            if (!z) {
-                this.y = Math.max(this.y, j);
-                return p;
-            }
-        } else if (p == -5) {
-            qq4 qq4Var = (qq4) oj3Var.c;
-            qq4Var.getClass();
-            long j2 = qq4Var.y;
-            if (j2 != Long.MAX_VALUE) {
-                pq4 a = qq4Var.a();
-                a.x = j2 + this.w;
-                oj3Var.c = new qq4(a);
+            wo4VarArr[i3] = l8fVar.d[iArr[i3]];
+            i3++;
+        }
+        Arrays.sort(wo4VarArr, g);
+        this.c = new int[this.b];
+        while (true) {
+            int i4 = this.b;
+            if (i2 >= i4) {
+                this.e = new long[i4];
+                return;
+            } else {
+                this.c[i2] = l8fVar.a(this.d[i2]);
+                i2++;
             }
         }
-        return p;
     }
 
-    public abstract void B(long j, long j2);
+    @Override // z64
+    public final boolean a(int i, long j) {
+        return this.e[i] > j;
+    }
 
-    public final void C(qq4[] qq4VarArr, ax9 ax9Var, long j, long j2, k37 k37Var) {
-        a7i.q(!this.H);
-        this.r = ax9Var;
-        this.K = k37Var;
-        J();
-        if (this.y == Long.MIN_VALUE) {
-            this.y = j;
+    @Override // z64
+    public final l8f c() {
+        return this.a;
+    }
+
+    @Override // z64
+    public final int e(wo4 wo4Var) {
+        for (int i = 0; i < this.b; i++) {
+            if (this.d[i] == wo4Var) {
+                return i;
+            }
         }
-        this.s = qq4VarArr;
-        this.w = j2;
-        y(qq4VarArr, j, j2, k37Var);
+        return -1;
     }
 
-    public final void D(long j, boolean z, boolean z2) {
-        this.H = false;
-        this.x = j;
-        this.y = j;
-        if (!z2) {
-            z2 = F(j) != 0;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        r(j, z, z2);
-    }
-
-    public final int F(long j) {
-        ax9 ax9Var = this.r;
-        ax9Var.getClass();
-        return ax9Var.n(j - this.w);
-    }
-
-    public int G(qq4 qq4Var) {
-        String str = qq4Var.t;
-        String str2 = FfmpegLibrary.a;
-        return !rj7.m(str) ? dd8.b(0, 0, 0, 0) : !FfmpegLibrary.d(str) ? dd8.b(1, 0, 0, 0) : qq4Var.X != 0 ? dd8.b(2, 0, 0, 0) : ws7.V1;
-    }
-
-    public int H() {
-        return 0;
-    }
-
-    public boolean I(long j) {
+        if (obj != null && getClass() == obj.getClass()) {
+            oi0 oi0Var = (oi0) obj;
+            if (this.a.equals(oi0Var.a) && Arrays.equals(this.c, oi0Var.c)) {
+                return true;
+            }
+        }
         return false;
     }
 
-    public final void J() {
-        k37 k37Var;
-        if (this.J.p() || (k37Var = this.K) == null) {
-            this.L = -9223372036854775807L;
-            return;
+    @Override // z64
+    public final void f() {
+        Arrays.fill(this.e, 0L);
+    }
+
+    @Override // z64
+    public final boolean g(long j, eh2 eh2Var, List list) {
+        return false;
+    }
+
+    public final int hashCode() {
+        int i = this.f;
+        if (i != 0) {
+            return i;
         }
-        int b = this.J.b(k37Var.a);
-        if (b == -1) {
-            this.L = -9223372036854775807L;
-            return;
+        int hashCode = Arrays.hashCode(this.c) + (System.identityHashCode(this.a) * 31);
+        this.f = hashCode;
+        return hashCode;
+    }
+
+    @Override // z64
+    public final wo4 i(int i) {
+        return this.d[i];
+    }
+
+    @Override // z64
+    public final int j(int i) {
+        return this.c[i];
+    }
+
+    @Override // z64
+    public int k(long j, List list) {
+        return list.size();
+    }
+
+    @Override // z64
+    public final int length() {
+        return this.c.length;
+    }
+
+    @Override // z64
+    public final int m() {
+        return this.c[d()];
+    }
+
+    @Override // z64
+    public final wo4 n() {
+        return this.d[d()];
+    }
+
+    @Override // z64
+    public final boolean p(int i, long j) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean a = a(i, elapsedRealtime);
+        int i2 = 0;
+        while (i2 < this.b && !a) {
+            a = (i2 == i || a(i2, elapsedRealtime)) ? false : true;
+            i2++;
         }
-        this.L = this.J.f(b, new wye(), false).d;
-        int i = k37Var.b;
-        if (i != -1) {
-            this.L = ha.c.a(i).e[k37Var.c];
-            return;
+        if (!a) {
+            return false;
         }
-        int i2 = k37Var.e;
-        if (i2 != -1) {
-            ha.c.a(i2).getClass();
-            this.L = 0L;
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:11:0x0028  */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x002a  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final n74 e(Throwable th, qq4 qq4Var, boolean z, int i) {
-        int i2;
-        if (qq4Var != null && !this.I) {
-            this.I = true;
-            try {
-                i2 = G(qq4Var) & 7;
-            } catch (n74 unused) {
-            } finally {
-                this.I = false;
-            }
-            return new n74(1, th, i, i(), this.e, qq4Var, qq4Var != null ? 4 : i2, this.K, z);
-        }
-        i2 = 4;
-        return new n74(1, th, i, i(), this.e, qq4Var, qq4Var != null ? 4 : i2, this.K, z);
-    }
-
-    public long g(long j, long j2) {
-        if (this.n == 1) {
-            return (m() || l()) ? 1000000L : 10000L;
-        }
-        return 10000L;
-    }
-
-    public mq6 h() {
-        return null;
-    }
-
-    public String i() {
-        return "FfmpegAudioRenderer";
-    }
-
-    public final boolean k() {
-        return this.y == Long.MIN_VALUE;
-    }
-
-    public boolean l() {
-        return k();
-    }
-
-    public boolean m() {
+        long[] jArr = this.e;
+        jArr[i] = Math.max(jArr[i], ojf.a(elapsedRealtime, j));
         return true;
     }
 
-    public final boolean n() {
-        if (k()) {
-            return this.H;
+    @Override // z64
+    public final int u(int i) {
+        for (int i2 = 0; i2 < this.b; i2++) {
+            if (this.c[i2] == i) {
+                return i2;
+            }
         }
-        ax9 ax9Var = this.r;
-        ax9Var.getClass();
-        return ax9Var.j();
+        return -1;
     }
 
-    public final void u() {
-        qe3 qe3Var;
-        synchronized (this.a) {
-            qe3Var = this.M;
-        }
-        if (qe3Var != null) {
-            qe3Var.g.getClass();
-        }
+    @Override // z64
+    public void enable() {
     }
 
-    public void f() {
+    @Override // z64
+    public void l() {
     }
 
-    public void o() {
+    @Override // z64
+    public final void s() {
     }
 
-    public void t() {
+    @Override // z64
+    public final void t() {
     }
 
-    public void v() {
+    @Override // z64
+    public final void h(boolean z) {
     }
 
-    public void w() {
-    }
-
-    public void x() {
-    }
-
-    public void z() {
-    }
-
-    public void E(float f, float f2) {
-    }
-
-    @Override // vl8
-    public void d(int i, Object obj) {
-    }
-
-    public void p(boolean z, boolean z2) {
-    }
-
-    public void r(long j, boolean z, boolean z2) {
-    }
-
-    public void y(qq4[] qq4VarArr, long j, long j2, k37 k37Var) {
+    @Override // z64
+    public void q(float f) {
     }
 }

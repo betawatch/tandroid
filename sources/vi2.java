@@ -1,32 +1,82 @@
 // default package
 
-import java.lang.reflect.Method;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class vi2 {
-    public final byte a;
-    public final Method b;
+public final class vi2 implements ss9 {
+    public final ss9 a;
+    public final boolean b;
+    public boolean c;
+    public final /* synthetic */ wi2 d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public vi2(int i, Method method) {
-        this.a = i;
-        this.b = method;
-        method.setAccessible(true);
+    public vi2(wi2 wi2Var, ss9 ss9Var, boolean z) {
+        this.d = wi2Var;
+        this.a = ss9Var;
+        this.b = z;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // ss9
+    public final int a() {
+        int a = this.a.a();
+        if (this.d.s != Long.MIN_VALUE) {
+            a |= 1;
         }
-        if (!(obj instanceof vi2)) {
-            return false;
-        }
-        vi2 vi2Var = (vi2) obj;
-        return this.a == vi2Var.a && this.b.getName().equals(vi2Var.b.getName());
+        return this.b ? (a & (-3)) | 4 : a;
     }
 
-    public final int hashCode() {
-        return this.b.getName().hashCode() + (this.a * 31);
+    @Override // ss9
+    public final void e() {
+        this.a.e();
+    }
+
+    @Override // ss9
+    public final boolean j() {
+        return !this.d.c() && this.a.j();
+    }
+
+    @Override // ss9
+    public final int n(long j) {
+        if (this.d.c()) {
+            return -3;
+        }
+        return this.a.n(j);
+    }
+
+    @Override // ss9
+    public final int o(nf3 nf3Var, d93 d93Var, int i) {
+        wi2 wi2Var = this.d;
+        if (wi2Var.c()) {
+            return -3;
+        }
+        boolean z = wi2Var.x;
+        ss9 ss9Var = this.a;
+        if (z) {
+            int o = ss9Var.o(nf3Var, d93Var, i);
+            if (o != -5) {
+                return o;
+            }
+            wi2.j(nf3Var, wi2Var.r, wi2Var.s);
+            return -5;
+        }
+        if (this.c) {
+            d93Var.setFlags(4);
+            return -4;
+        }
+        long t = wi2Var.t();
+        int o2 = ss9Var.o(nf3Var, d93Var, i);
+        if (wi2Var.n != -9223372036854775807L && o2 != -3) {
+            wi2Var.n = -9223372036854775807L;
+        }
+        if (o2 == -5) {
+            wi2.j(nf3Var, wi2Var.r, wi2Var.s);
+            return -5;
+        }
+        long j = wi2Var.s;
+        if (j == Long.MIN_VALUE || ((o2 != -4 || d93Var.e < j) && !(o2 == -3 && t == Long.MIN_VALUE && !d93Var.d))) {
+            return o2;
+        }
+        d93Var.clear();
+        d93Var.setFlags(4);
+        this.c = true;
+        return -4;
     }
 }

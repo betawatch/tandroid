@@ -1,160 +1,207 @@
 // default package
 
+import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.text.SpannableString;
+import android.os.Build;
 import android.text.TextUtils;
-import android.view.ViewGroup;
+import android.util.Property;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.Locale;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class bh5 extends qb9 {
-    public final Context c;
-    public ArrayList d = new ArrayList();
-    public ArrayList e = new ArrayList();
-    public b85 f;
-    public String h;
-    public int n;
-    public final /* synthetic */ ch5 r;
-
-    public bh5(ch5 ch5Var, Context context) {
-        this.r = ch5Var;
-        this.c = context;
-        C(true);
-    }
-
-    @Override // qb9
-    public final boolean D(rc9 rc9Var) {
-        return d(rc9Var.b()) == 0;
-    }
-
-    public final void E(String str) {
-        ch5 ch5Var = this.r;
-        if (ch5Var.R) {
-            boolean isEmpty = TextUtils.isEmpty(str);
-            rb9 rb9Var = ch5Var.d;
-            if (isEmpty) {
-                rb9Var.setBackground(null);
-            } else {
-                bwe.h(ave.X5, ch5Var.getResourceProvider(), rb9Var);
-            }
-        }
-        if (this.n != 0) {
-            ch5Var.getConnectionsManager().cancelRequest(this.n, true);
-            this.n = 0;
-        }
-        b85 b85Var = this.f;
-        if (b85Var != null) {
-            pm.r(b85Var);
-            this.f = null;
-        }
-        this.h = null;
-        int b = b();
-        if (b > 0) {
-            this.d.clear();
-            this.e.clear();
-            q(0, b);
-        }
-        boolean isEmpty2 = TextUtils.isEmpty(str);
-        r5b r5bVar = ch5Var.b;
-        if (isEmpty2) {
-            r5bVar.setVisibility(8);
-            ch5Var.b.e(false, true);
-            return;
-        }
-        int visibility = r5bVar.getVisibility();
-        r5b r5bVar2 = ch5Var.b;
-        if (visibility != 0) {
-            r5bVar2.setVisibility(0);
-            ch5Var.b.e(true, false);
-        } else {
-            r5bVar2.e(true, true);
-        }
-        b85 b85Var2 = new b85(this, str, (byte) 11);
-        this.f = b85Var2;
-        pm.i3(b85Var2, 300L);
-    }
-
-    @Override // vb9
-    public final int b() {
-        return this.e.size() + this.d.size() + (!this.e.isEmpty() ? 1 : 0);
-    }
-
-    @Override // vb9
-    public final long c(int i) {
-        if (d(i) != 0) {
-            return -1L;
-        }
-        ArrayList arrayList = i > this.d.size() ? this.e : this.d;
-        if (i > this.d.size()) {
-            i = (i - this.d.size()) - 1;
-        }
-        return ((dpd) arrayList.get(i)).set.id;
-    }
-
-    @Override // vb9
-    public final int d(int i) {
-        return this.d.size() == i ? 1 : 0;
-    }
-
-    @Override // vb9
-    public final void t(rc9 rc9Var, int i) {
-        ArrayList arrayList;
-        if (d(i) != 0) {
-            return;
-        }
-        boolean z = i > this.d.size();
-        if (z) {
-            arrayList = this.e;
-            i = (i - this.d.size()) - 1;
-        } else {
-            arrayList = this.d;
-        }
-        j6b j6bVar = (j6b) rc9Var.a;
-        dpd dpdVar = (dpd) arrayList.get(i);
-        j6bVar.d(dpdVar, i != arrayList.size() - 1, !z);
-        String str = this.h;
-        String lowerCase = str != null ? str.toLowerCase(Locale.ROOT) : "";
-        ch5 ch5Var = this.r;
-        wue resourceProvider = ch5Var.getResourceProvider();
-        rzc rzcVar = dpdVar.set;
-        String str2 = rzcVar.title;
-        Locale locale = Locale.ROOT;
-        int indexOf = str2.toLowerCase(locale).indexOf(lowerCase);
-        if (indexOf != -1) {
-            SpannableString spannableString = new SpannableString(rzcVar.title);
-            spannableString.setSpan(new nq4(ave.k6, resourceProvider), indexOf, lowerCase.length() + indexOf, 0);
-            j6bVar.b.setText(spannableString);
-        }
-        int indexOf2 = rzcVar.short_name.toLowerCase(locale).indexOf(lowerCase);
-        if (indexOf2 != -1) {
-            String str3 = rzcVar.emojis ? "t.me/addemoji/" : "t.me/addstickers/";
-            int length = str3.length() + indexOf2;
-            SpannableString spannableString2 = new SpannableString(str3 + rzcVar.short_name);
-            spannableString2.setSpan(new nq4(ave.k6, resourceProvider), length, lowerCase.length() + length, 0);
-            j6bVar.c.setText(spannableString2);
-        }
-        dpd dpdVar2 = ch5Var.r;
-        j6bVar.b(dpdVar.set.id == (dpdVar2 != null ? dpdVar2.set.id : ch5Var.k0(ch5Var.w) != null ? ch5Var.k0(ch5Var.w).id : 0L), false);
-    }
+public class bh5 extends FrameLayout {
+    public int a;
+    public final byte b;
+    public final byte c;
+    public final TextView d;
+    public final xo e;
+    public final nka f;
+    public int h;
+    public final boolean n;
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // vb9
-    public final rc9 x(ViewGroup viewGroup, int i) {
-        j6b j6bVar;
-        if (i != 0) {
-            int i2 = ave.v6;
-            ch5 ch5Var = this.r;
-            xi5 xi5Var = new xi5(this.c, i2, 21, 0, 0, false, false, ch5Var.getResourceProvider());
-            xi5Var.setText(rf6.M0(ch5Var.R ? 2131752042 : 2131752041, null));
-            j6bVar = xi5Var;
+    public bh5(Context context, int i, int i2, int i3, int i4, boolean z, boolean z2, ave aveVar) {
+        super(context);
+        this.h = 40;
+        this.b = i2;
+        this.c = i4;
+        this.n = z2;
+        if (z2) {
+            xo xoVar = new xo(getContext(), false, false, false);
+            this.e = xoVar;
+            xoVar.setTextSize(pm.M(14.0f));
+            xoVar.setTypeface(pm.o());
+            xoVar.setGravity((md6.a0 ? 5 : 3) | 16);
+            fwe.U(xoVar, i, aveVar);
+            xoVar.setTag(Integer.valueOf(i));
+            xoVar.getDrawable().r(true, false);
+            float f = i2;
+            addView(xoVar, f2i.d(-1, this.h - i3, (md6.a0 ? 5 : 3) | 48, f, i3, f, z ? 0.0f : i4));
         } else {
-            j6b j6bVar2 = new j6b(this.c, 3);
-            bwe.h(ave.X5, null, j6bVar2);
-            j6bVar = j6bVar2;
+            TextView textView = new TextView(getContext());
+            this.d = textView;
+            sr2.s(textView, 1, 14.0f);
+            textView.setEllipsize(TextUtils.TruncateAt.END);
+            textView.setGravity((md6.a0 ? 5 : 3) | 16);
+            textView.setMinHeight(pm.M(this.h - i3));
+            fwe.X(textView, i, aveVar);
+            textView.setTag(Integer.valueOf(i));
+            float f2 = i2;
+            addView(textView, f2i.d(-1, -1.0f, (md6.a0 ? 5 : 3) | 48, f2, i3, f2, z ? 0.0f : i4));
         }
-        j6bVar.setLayoutParams(new dc9(-1, -2));
-        return new bb9(j6bVar);
+        if (z) {
+            nka nkaVar = new nka(getContext());
+            this.f = nkaVar;
+            nkaVar.setTextSize(13);
+            nkaVar.setGravity((md6.a0 ? 3 : 5) | 48);
+            float f3 = i2;
+            addView(nkaVar, f2i.d(-1, -1.0f, (md6.a0 ? 3 : 5) | 48, f3, 21.0f, f3, i4));
+        }
+        WeakHashMap weakHashMap = eqf.a;
+        new spf(R.id.tag_accessibility_heading, Boolean.class, 0, 28, (byte) 2).a(this, Boolean.TRUE);
+    }
+
+    public final void a(ArrayList arrayList, boolean z) {
+        TextView textView = this.d;
+        if (arrayList != null) {
+            arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) View.ALPHA, z ? 1.0f : 0.5f));
+        } else {
+            textView.setAlpha(z ? 1.0f : 0.5f);
+        }
+    }
+
+    public final void b(boolean z) {
+        super.setEnabled(z);
+        this.d.animate().alpha(z ? 1.0f : 0.5f).start();
+    }
+
+    public final void c(CharSequence charSequence, boolean z) {
+        int i;
+        boolean z2 = md6.a0;
+        if (this.n) {
+            i = z2 ? 5 : 3;
+            xo xoVar = this.e;
+            xoVar.setGravity(i | 16);
+            xoVar.c(charSequence, z, true);
+            return;
+        }
+        i = z2 ? 5 : 3;
+        TextView textView = this.d;
+        textView.setGravity(i | 16);
+        textView.setText(charSequence);
+    }
+
+    public float getAnimatedWidth() {
+        return this.e.getDrawable().c();
+    }
+
+    public TextView getTextView() {
+        return this.d;
+    }
+
+    public nka getTextView2() {
+        return this.f;
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (Build.VERSION.SDK_INT >= 28) {
+            accessibilityNodeInfo.setHeading(true);
+        } else {
+            AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo = accessibilityNodeInfo.getCollectionItemInfo();
+            if (collectionItemInfo != null) {
+                accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo.getRowIndex(), collectionItemInfo.getRowSpan(), collectionItemInfo.getColumnIndex(), collectionItemInfo.getColumnSpan(), true));
+            }
+        }
+        accessibilityNodeInfo.setEnabled(true);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), 0);
+    }
+
+    public void setBottomMargin(int i) {
+        float f = i;
+        ((FrameLayout.LayoutParams) this.d.getLayoutParams()).bottomMargin = pm.M(f);
+        nka nkaVar = this.f;
+        if (nkaVar != null) {
+            ((FrameLayout.LayoutParams) nkaVar.getLayoutParams()).bottomMargin = pm.M(f);
+        }
+    }
+
+    public void setHeight(int i) {
+        this.h = i;
+        int M = pm.M(i);
+        TextView textView = this.d;
+        int i2 = M - ((FrameLayout.LayoutParams) textView.getLayoutParams()).topMargin;
+        if (textView.getMinHeight() != i2) {
+            textView.setMinHeight(i2);
+            requestLayout();
+        }
+    }
+
+    public void setOnWidthUpdateListener(Runnable runnable) {
+        this.e.setOnWidthUpdatedListener(runnable);
+    }
+
+    public void setText(CharSequence charSequence) {
+        c(charSequence, false);
+    }
+
+    public void setText2(CharSequence charSequence) {
+        nka nkaVar = this.f;
+        if (nkaVar == null) {
+            return;
+        }
+        nkaVar.l(charSequence, false);
+    }
+
+    public void setTextColor(int i) {
+        TextView textView = this.d;
+        if (textView != null) {
+            textView.setTextColor(i);
+        }
+        xo xoVar = this.e;
+        if (xoVar != null) {
+            xoVar.setTextColor(i);
+        }
+    }
+
+    public void setTextSize(float f) {
+        if (!this.n) {
+            this.d.setTextSize(1, f);
+        } else {
+            this.e.setTextSize(pm.M(f));
+        }
+    }
+
+    public void setTopMargin(int i) {
+        ((FrameLayout.LayoutParams) this.d.getLayoutParams()).topMargin = pm.M(i);
+        setHeight(this.h);
+    }
+
+    public bh5(Context context, ave aveVar) {
+        this(context, eve.F6, 20, 7, false, aveVar);
+    }
+
+    public bh5(Context context, int i) {
+        this(context, eve.F6, i, 7, false, null);
+    }
+
+    public bh5(Context context, int i, int i2, int i3, boolean z, ave aveVar) {
+        this(context, i, i2, i3, 0, z, false, aveVar);
+    }
+
+    public bh5(Context context) {
+        this(context, eve.F6, 20, 7, false, null);
     }
 }

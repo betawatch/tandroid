@@ -2,7 +2,7 @@ package com.google.mlkit.nl.languageid;
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class IdentifiedLanguage {
     public final String a;
@@ -37,19 +37,19 @@ public final class IdentifiedLanguage {
     }
 
     public final String toString() {
-        qqf qqfVar = new qqf("IdentifiedLanguage", (byte) 21);
-        byte b = 15;
-        qqf qqfVar2 = new qqf(b);
-        ((qqf) qqfVar.d).d = qqfVar2;
-        qqfVar.d = qqfVar2;
-        qqfVar2.c = this.a;
-        qqfVar2.b = "languageTag";
+        mlf mlfVar = new mlf("IdentifiedLanguage", (byte) 23);
+        byte b = 17;
+        mlf mlfVar2 = new mlf(b);
+        ((mlf) mlfVar.d).d = mlfVar2;
+        mlfVar.d = mlfVar2;
+        mlfVar2.c = this.a;
+        mlfVar2.b = "languageTag";
         String valueOf = String.valueOf(this.b);
-        jug jugVar = new jug(b);
-        ((qqf) qqfVar.d).d = jugVar;
-        qqfVar.d = jugVar;
-        jugVar.c = valueOf;
-        jugVar.b = "confidence";
-        return qqfVar.toString();
+        cug cugVar = new cug(b);
+        ((mlf) mlfVar.d).d = cugVar;
+        mlfVar.d = cugVar;
+        cugVar.c = valueOf;
+        cugVar.b = "confidence";
+        return mlfVar.toString();
     }
 }

@@ -1,77 +1,281 @@
 // default package
 
-import android.os.SystemClock;
+import j$.util.Objects;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ia9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ka9 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class ia9 extends bq5 {
+    public static final ia9 h = new ia9(null, new Object[0], 0);
+    public final transient Object d;
+    public final transient Object[] e;
+    public final transient int f;
 
-    public /* synthetic */ ia9(ka9 ka9Var, byte b) {
-        this.a = b;
-        this.b = ka9Var;
+    public ia9(Object obj, Object[] objArr, int i) {
+        this.d = obj;
+        this.e = objArr;
+        this.f = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ka9 ka9Var = this.b;
-        switch (b) {
-            case 0:
-                ka9Var.v0 = false;
-                ka9Var.D0 = false;
-                ka9Var.z0 = SystemClock.elapsedRealtime();
-                ka9Var.y0 = true;
-                ka9Var.A0 = false;
-                ka9Var.N.c(false);
-                ka9Var.O.c(false);
-                ka9Var.P.c(false);
-                ((odb) ka9Var.a).e(true);
-                break;
-            case 1:
-                ka9Var.U = System.currentTimeMillis();
-                ka9Var.V = 0L;
-                ka9Var.v0 = true;
-                ((odb) ka9Var.a).a.N0.a(0L, true);
-                break;
-            case 2:
-                if (!ka9Var.v0 && !ka9Var.b()) {
-                    if (!((odb) ka9Var.a).a.Z()) {
-                        ka9Var.A0 = false;
-                        ka9Var.N.c(false);
-                        ka9Var.O.c(false);
-                        ka9Var.P.c(false);
-                        break;
-                    } else {
-                        ka9Var.D0 = true;
-                        ka9Var.E0 = true;
-                        ((odb) ka9Var.a).f(new ia9(ka9Var, (byte) 4), true);
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                if (!ka9Var.v0 && !ka9Var.b()) {
-                    tdb tdbVar = ((odb) ka9Var.a).a.F0;
-                    if (tdbVar != null) {
-                        tdbVar.toggleDual();
-                    }
-                    ka9Var.d(360.0f);
-                    ka9Var.A0 = false;
-                    ka9Var.N.c(false);
-                    ka9Var.O.c(false);
-                    ka9Var.P.c(false);
-                    break;
-                }
-                break;
-            default:
-                ka9Var.U = System.currentTimeMillis();
-                ka9Var.v0 = true;
-                ja9 ja9Var = ka9Var.a;
-                ka9Var.V = 0L;
-                ((odb) ja9Var).a.N0.a(0L, true);
-                break;
+    public static ia9 j(int i, Object[] objArr, yq yqVar) {
+        if (i == 0) {
+            return h;
         }
+        if (i == 1) {
+            Objects.requireNonNull(objArr[0]);
+            Objects.requireNonNull(objArr[1]);
+            return new ia9(null, objArr, 1);
+        }
+        d7i.m(i, objArr.length >> 1);
+        Object k = k(objArr, i, jq5.o(i), 0);
+        if (k instanceof Object[]) {
+            Object[] objArr2 = (Object[]) k;
+            aq5 aq5Var = (aq5) objArr2[2];
+            if (yqVar == null) {
+                throw aq5Var.a();
+            }
+            yqVar.d = aq5Var;
+            Object obj = objArr2[0];
+            int intValue = ((Integer) objArr2[1]).intValue();
+            objArr = Arrays.copyOf(objArr, intValue << 1);
+            k = obj;
+            i = intValue;
+        }
+        return new ia9(k, objArr, i);
+    }
+
+    public static Object k(Object[] objArr, int i, int i2, int i3) {
+        int i4;
+        aq5 aq5Var = null;
+        int i5 = 1;
+        if (i == 1) {
+            Objects.requireNonNull(objArr[i3]);
+            Objects.requireNonNull(objArr[i3 ^ 1]);
+            return null;
+        }
+        int i6 = i2 - 1;
+        if (i2 <= 128) {
+            byte[] bArr = new byte[i2];
+            Arrays.fill(bArr, (byte) -1);
+            int i7 = 0;
+            for (int i8 = 0; i8 < i; i8++) {
+                int i9 = (i8 << 1) + i3;
+                int i10 = (i7 << 1) + i3;
+                Object obj = objArr[i9];
+                Objects.requireNonNull(obj);
+                Object obj2 = objArr[i9 ^ 1];
+                Objects.requireNonNull(obj2);
+                int a = syh.a(obj.hashCode());
+                while (true) {
+                    int i11 = a & i6;
+                    int i12 = bArr[i11] & 255;
+                    if (i12 == 255) {
+                        bArr[i11] = (byte) i10;
+                        if (i7 < i8) {
+                            objArr[i10] = obj;
+                            objArr[i10 ^ 1] = obj2;
+                        }
+                        i7++;
+                    } else {
+                        if (obj.equals(objArr[i12])) {
+                            int i13 = i12 ^ 1;
+                            Object obj3 = objArr[i13];
+                            Objects.requireNonNull(obj3);
+                            aq5Var = new aq5(obj, obj2, obj3);
+                            objArr[i13] = obj2;
+                            break;
+                        }
+                        a = i11 + 1;
+                    }
+                }
+            }
+            return i7 == i ? bArr : new Object[]{bArr, Integer.valueOf(i7), aq5Var};
+        }
+        if (i2 <= 32768) {
+            short[] sArr = new short[i2];
+            Arrays.fill(sArr, (short) -1);
+            int i14 = 0;
+            for (int i15 = 0; i15 < i; i15++) {
+                int i16 = (i15 << 1) + i3;
+                int i17 = (i14 << 1) + i3;
+                Object obj4 = objArr[i16];
+                Objects.requireNonNull(obj4);
+                Object obj5 = objArr[i16 ^ 1];
+                Objects.requireNonNull(obj5);
+                int a2 = syh.a(obj4.hashCode());
+                while (true) {
+                    int i18 = a2 & i6;
+                    int i19 = sArr[i18] & 65535;
+                    if (i19 == 65535) {
+                        sArr[i18] = (short) i17;
+                        if (i14 < i15) {
+                            objArr[i17] = obj4;
+                            objArr[i17 ^ 1] = obj5;
+                        }
+                        i14++;
+                    } else {
+                        if (obj4.equals(objArr[i19])) {
+                            int i20 = i19 ^ 1;
+                            Object obj6 = objArr[i20];
+                            Objects.requireNonNull(obj6);
+                            aq5Var = new aq5(obj4, obj5, obj6);
+                            objArr[i20] = obj5;
+                            break;
+                        }
+                        a2 = i18 + 1;
+                    }
+                }
+            }
+            return i14 == i ? sArr : new Object[]{sArr, Integer.valueOf(i14), aq5Var};
+        }
+        int[] iArr = new int[i2];
+        Arrays.fill(iArr, -1);
+        int i21 = 0;
+        int i22 = 0;
+        while (i21 < i) {
+            int i23 = (i21 << 1) + i3;
+            int i24 = (i22 << 1) + i3;
+            Object obj7 = objArr[i23];
+            Objects.requireNonNull(obj7);
+            Object obj8 = objArr[i23 ^ i5];
+            Objects.requireNonNull(obj8);
+            int a3 = syh.a(obj7.hashCode());
+            while (true) {
+                int i25 = a3 & i6;
+                int i26 = iArr[i25];
+                if (i26 == -1) {
+                    iArr[i25] = i24;
+                    if (i22 < i21) {
+                        objArr[i24] = obj7;
+                        objArr[i24 ^ 1] = obj8;
+                    }
+                    i22++;
+                    i4 = i5;
+                } else {
+                    i4 = i5;
+                    if (obj7.equals(objArr[i26])) {
+                        int i27 = i26 ^ 1;
+                        Object obj9 = objArr[i27];
+                        Objects.requireNonNull(obj9);
+                        aq5Var = new aq5(obj7, obj8, obj9);
+                        objArr[i27] = obj8;
+                        break;
+                    }
+                    a3 = i25 + 1;
+                    i5 = i4;
+                }
+            }
+            i21++;
+            i5 = i4;
+        }
+        int i28 = i5;
+        if (i22 == i) {
+            return iArr;
+        }
+        Integer valueOf = Integer.valueOf(i22);
+        Object[] objArr2 = new Object[3];
+        objArr2[0] = iArr;
+        objArr2[i28] = valueOf;
+        objArr2[2] = aq5Var;
+        return objArr2;
+    }
+
+    public static Object l(Object obj, Object[] objArr, int i, int i2, Object obj2) {
+        if (obj2 == null) {
+            return null;
+        }
+        if (i == 1) {
+            Object obj3 = objArr[i2];
+            Objects.requireNonNull(obj3);
+            if (!obj3.equals(obj2)) {
+                return null;
+            }
+            Object obj4 = objArr[i2 ^ 1];
+            Objects.requireNonNull(obj4);
+            return obj4;
+        }
+        if (obj == null) {
+            return null;
+        }
+        if (obj instanceof byte[]) {
+            byte[] bArr = (byte[]) obj;
+            int length = bArr.length - 1;
+            int a = syh.a(obj2.hashCode());
+            while (true) {
+                int i3 = a & length;
+                int i4 = bArr[i3] & 255;
+                if (i4 == 255) {
+                    return null;
+                }
+                if (obj2.equals(objArr[i4])) {
+                    return objArr[i4 ^ 1];
+                }
+                a = i3 + 1;
+            }
+        } else if (obj instanceof short[]) {
+            short[] sArr = (short[]) obj;
+            int length2 = sArr.length - 1;
+            int a2 = syh.a(obj2.hashCode());
+            while (true) {
+                int i5 = a2 & length2;
+                int i6 = sArr[i5] & 65535;
+                if (i6 == 65535) {
+                    return null;
+                }
+                if (obj2.equals(objArr[i6])) {
+                    return objArr[i6 ^ 1];
+                }
+                a2 = i5 + 1;
+            }
+        } else {
+            int[] iArr = (int[]) obj;
+            int length3 = iArr.length - 1;
+            int a3 = syh.a(obj2.hashCode());
+            while (true) {
+                int i7 = a3 & length3;
+                int i8 = iArr[i7];
+                if (i8 == -1) {
+                    return null;
+                }
+                if (obj2.equals(objArr[i8])) {
+                    return objArr[i8 ^ 1];
+                }
+                a3 = i7 + 1;
+            }
+        }
+    }
+
+    @Override // bq5
+    public final jq5 c() {
+        return new fa9(this, this.e, 0, this.f);
+    }
+
+    @Override // bq5
+    public final jq5 d() {
+        return new ga9(this, new ha9(0, this.f, this.e));
+    }
+
+    @Override // bq5
+    public final tp5 e() {
+        return new ha9(1, this.f, this.e);
+    }
+
+    @Override // bq5
+    public final boolean g() {
+        return false;
+    }
+
+    @Override // bq5, java.util.Map
+    public final Object get(Object obj) {
+        Object l = l(this.d, this.e, this.f, 0, obj);
+        if (l == null) {
+            return null;
+        }
+        return l;
+    }
+
+    @Override // java.util.Map
+    public final int size() {
+        return this.f;
     }
 }

@@ -1,167 +1,71 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.SessionsActivity;
+import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gea implements RequestDelegate {
+public final /* synthetic */ class gea implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ SessionsActivity b;
+    public final /* synthetic */ yga b;
 
-    public /* synthetic */ gea(SessionsActivity sessionsActivity, byte b) {
+    public /* synthetic */ gea(yga ygaVar, byte b) {
         this.a = b;
-        this.b = sessionsActivity;
+        this.b = ygaVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final jxb jxbVar) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        final byte b2 = 0;
-        final SessionsActivity sessionsActivity = this.b;
+        yga ygaVar = this.b;
         switch (b) {
             case 0:
-                pm.h3(new d5a(sessionsActivity, (byte) 14));
+                ygaVar.E(true);
                 break;
             case 1:
-                final byte b3 = 2;
-                pm.h3(new Runnable() { // from class: iea
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b4 = b3;
-                        flb flbVar = flb.b;
-                        TLObject tLObject2 = tLObject;
-                        jxb jxbVar2 = jxbVar;
-                        SessionsActivity sessionsActivity2 = sessionsActivity;
-                        switch (b4) {
-                            case 0:
-                                if (sessionsActivity2.getParentActivity() != null) {
-                                    if (jxbVar2 == null && loa.d(flbVar, tLObject2)) {
-                                        os2.v(null, 2131754238, j41.b0(sessionsActivity2), R.raw.contact_check, 36);
-                                    } else {
-                                        os2.v(null, 2131743292, j41.b0(sessionsActivity2), R.raw.error, 36);
-                                    }
-                                    sessionsActivity2.w0(false);
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (sessionsActivity2.getParentActivity() != null && jxbVar2 == null && loa.d(flbVar, tLObject2)) {
-                                    os2.v(null, 2131754243, j41.b0(sessionsActivity2), R.raw.contact_check, 36);
-                                    sessionsActivity2.w0(false);
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (sessionsActivity2.getParentActivity() != null && jxbVar2 == null && loa.d(flbVar, tLObject2)) {
-                                    os2.v(null, 2131754243, j41.b0(sessionsActivity2), R.raw.contact_check, 36);
-                                    sessionsActivity2.w0(false);
-                                    break;
-                                }
-                                break;
-                        }
+                if (ygaVar.h0.getAlpha() >= 0.1f) {
+                    cfa cfaVar = ygaVar.O;
+                    if (cfaVar != null && cfaVar.h()) {
+                        cfaVar.j();
                     }
-                });
-                for (int i = 0; i < 4; i++) {
-                    zhf h = zhf.h(i);
-                    if (h.o()) {
-                        h.d = false;
-                        h.u(false);
-                        gg7.w1(i).p4(oia.e, oia.f);
-                        ConnectionsManager.getInstance(i).setUserId(h.e());
+                    efa efaVar = ygaVar.P;
+                    if (efaVar != null && efaVar.f) {
+                        ygaVar.x1(true);
+                        break;
                     }
                 }
                 break;
             case 2:
-                final byte b4 = 1;
-                pm.h3(new Runnable() { // from class: iea
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b42 = b4;
-                        flb flbVar = flb.b;
-                        TLObject tLObject2 = tLObject;
-                        jxb jxbVar2 = jxbVar;
-                        SessionsActivity sessionsActivity2 = sessionsActivity;
-                        switch (b42) {
-                            case 0:
-                                if (sessionsActivity2.getParentActivity() != null) {
-                                    if (jxbVar2 == null && loa.d(flbVar, tLObject2)) {
-                                        os2.v(null, 2131754238, j41.b0(sessionsActivity2), R.raw.contact_check, 36);
-                                    } else {
-                                        os2.v(null, 2131743292, j41.b0(sessionsActivity2), R.raw.error, 36);
-                                    }
-                                    sessionsActivity2.w0(false);
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (sessionsActivity2.getParentActivity() != null && jxbVar2 == null && loa.d(flbVar, tLObject2)) {
-                                    os2.v(null, 2131754243, j41.b0(sessionsActivity2), R.raw.contact_check, 36);
-                                    sessionsActivity2.w0(false);
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (sessionsActivity2.getParentActivity() != null && jxbVar2 == null && loa.d(flbVar, tLObject2)) {
-                                    os2.v(null, 2131754243, j41.b0(sessionsActivity2), R.raw.contact_check, 36);
-                                    sessionsActivity2.w0(false);
-                                    break;
-                                }
-                                break;
-                        }
+                e eVar = ygaVar.k1;
+                eVar.getMessagesController().d4.edit().putBoolean("story_keep", true).apply();
+                e9b.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
+                break;
+            case 3:
+                int closestTab = ygaVar.getClosestTab();
+                uv5 K = uv5.K(ygaVar.k1, view);
+                K.Q = false;
+                if (ygaVar.M(closestTab, new vm7(K, (byte) 25))) {
+                    if (closestTab == 13 || closestTab == 11) {
+                        K.d0(0.0f, -pm.M(52.0f));
+                    } else {
+                        K.q0 = true;
                     }
-                });
-                for (int i2 = 0; i2 < 4; i2++) {
-                    zhf h2 = zhf.h(i2);
-                    if (h2.o()) {
-                        h2.d = false;
-                        h2.u(false);
-                        gg7.w1(i2).p4(oia.e, oia.f);
-                        ConnectionsManager.getInstance(i2).setUserId(h2.e());
-                    }
+                    K.s = (short) 0;
+                    K.c0();
+                    break;
                 }
                 break;
             default:
-                pm.h3(new Runnable() { // from class: iea
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b42 = b2;
-                        flb flbVar = flb.b;
-                        TLObject tLObject2 = tLObject;
-                        jxb jxbVar2 = jxbVar;
-                        SessionsActivity sessionsActivity2 = sessionsActivity;
-                        switch (b42) {
-                            case 0:
-                                if (sessionsActivity2.getParentActivity() != null) {
-                                    if (jxbVar2 == null && loa.d(flbVar, tLObject2)) {
-                                        os2.v(null, 2131754238, j41.b0(sessionsActivity2), R.raw.contact_check, 36);
-                                    } else {
-                                        os2.v(null, 2131743292, j41.b0(sessionsActivity2), R.raw.error, 36);
-                                    }
-                                    sessionsActivity2.w0(false);
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (sessionsActivity2.getParentActivity() != null && jxbVar2 == null && loa.d(flbVar, tLObject2)) {
-                                    os2.v(null, 2131754243, j41.b0(sessionsActivity2), R.raw.contact_check, 36);
-                                    sessionsActivity2.w0(false);
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (sessionsActivity2.getParentActivity() != null && jxbVar2 == null && loa.d(flbVar, tLObject2)) {
-                                    os2.v(null, 2131754243, j41.b0(sessionsActivity2), R.raw.contact_check, 36);
-                                    sessionsActivity2.w0(false);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
+                zja zjaVar = ygaVar.h;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = zjaVar.b;
+                if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.d();
+                }
+                if (ygaVar.M(ygaVar.getClosestTab(), new jfa(ygaVar))) {
+                    zjaVar.V(null, null);
+                    break;
+                }
                 break;
         }
     }

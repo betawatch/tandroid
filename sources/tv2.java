@@ -1,10 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class tv2 {
-    public String a;
-    public String b;
-    public String c;
-    public String d;
+import android.view.ViewGroup;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class tv2 extends o8 {
+    public final /* synthetic */ o1 p;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tv2(o1 o1Var, ViewGroup viewGroup) {
+        super(viewGroup, -2, -2);
+        this.p = o1Var;
+    }
+
+    @Override // o8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        aw2 aw2Var = (aw2) this.p.b;
+        aw2Var.k = null;
+        aw2Var.K = false;
+        if (aw2Var.R) {
+            aw2Var.b();
+        }
+    }
 }

@@ -1,95 +1,86 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ms0 extends zm4 {
-    public final /* synthetic */ byte b0 = 0;
-    public final Object c0;
-    public final /* synthetic */ FrameLayout d0;
+public final class ms0 extends n57 {
+    public final /* synthetic */ byte D3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ms0(qs0 qs0Var, Context context) {
-        super(context, null);
-        this.d0 = qs0Var;
-        this.c0 = new Paint();
+    public /* synthetic */ ms0(int i, a9c a9cVar, n57 n57Var, boolean z, boolean z2) {
+        super(i, a9cVar, n57Var, z, z2);
+        this.D3 = (byte) 12;
     }
 
-    @Override // zm4
-    public final int getColumnsCount() {
-        byte b = this.b0;
-        FrameLayout frameLayout = this.d0;
-        switch (b) {
-            case 0:
-                return ((qs0) frameLayout).b;
+    @Override // n57
+    public final boolean A5() {
+        switch (this.D3) {
+            case 10:
+            case 11:
+            case 12:
+                return false;
             default:
-                return ((tla) frameLayout).f1[tla.n0(((vja) this.c0).y) ? 1 : 0];
+                return super.A5();
         }
     }
 
-    @Override // zm4
-    public final int getViewType() {
-        switch (this.b0) {
-            case 0:
-                setIsSingleCell(false);
-                return 27;
+    @Override // n57
+    public final boolean E5() {
+        switch (this.D3) {
+            case 5:
+                return false;
             default:
-                setIsSingleCell(false);
-                int i = ((vja) this.c0).y;
-                if (i == 0 || i == 5) {
-                    return 2;
-                }
-                if (i == 1) {
-                    return 3;
-                }
-                if (i != 2 && i != 4) {
-                    if (i == 3) {
-                        return 5;
-                    }
-                    if (i != 7) {
-                        if (i == 6) {
-                            if (((tla) this.d0).z0.getTabsCount() == 1) {
-                                setIsSingleCell(true);
-                            }
-                        } else if (tla.n0(i)) {
-                            return 27;
-                        }
-                        return 1;
-                    }
-                }
-                return 6;
+                return super.E5();
         }
     }
 
-    @Override // zm4, android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.b0;
-        FrameLayout frameLayout = this.d0;
-        switch (b) {
+    @Override // n57
+    public final float L1() {
+        switch (this.D3) {
             case 0:
-                Paint paint = (Paint) this.c0;
-                paint.setColor(ave.u0(ave.X5, ((qs0) frameLayout).J.c));
-                canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
-                super.onDraw(canvas);
-                break;
+                return this.m.h;
+            case 9:
+                return this.m.h;
             default:
-                tla tlaVar = (tla) frameLayout;
-                Paint paint2 = tlaVar.K0;
-                paint2.setColor(tlaVar.e0(ave.X5));
-                canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint2);
-                super.onDraw(canvas);
-                break;
+                return super.L1();
+        }
+    }
+
+    @Override // n57
+    public final boolean c4() {
+        switch (this.D3) {
+            case 5:
+                return true;
+            default:
+                return super.c4();
+        }
+    }
+
+    @Override // n57
+    public final boolean s(boolean z, jlb jlbVar) {
+        switch (this.D3) {
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 6:
+            case 7:
+            case 8:
+                return false;
+            case 5:
+            default:
+                return super.s(z, jlbVar);
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ms0(tla tlaVar, Context context, wue wueVar, vja vjaVar) {
-        super(context, wueVar);
-        this.d0 = tlaVar;
-        this.c0 = vjaVar;
+    public /* synthetic */ ms0(int i, a9c a9cVar, boolean z, boolean z2, byte b) {
+        super(i, a9cVar, z, z2);
+        this.D3 = b;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ms0(int i, i0d i0dVar, byte b) {
+        super(i, i0dVar);
+        this.D3 = b;
     }
 }

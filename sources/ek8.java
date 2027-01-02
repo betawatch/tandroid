@@ -1,109 +1,233 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.text.TextUtils;
-import java.io.File;
+import android.R;
+import android.content.Context;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class ek8 {
-    public static uq3 a;
-    public static final iw4 b = new iw4(25165824, (byte) 3);
-    public static final eu4 c = new eu4(16, 0.75f, true, (byte) 3);
-    public static final HashMap d = new HashMap();
-    public static final HashSet e = new HashSet();
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class ek8 extends jk8 {
+    public final /* synthetic */ byte J;
+    public final /* synthetic */ st K;
 
-    public static int a(Bitmap bitmap) {
-        if (bitmap == null) {
-            return 0;
-        }
-        return bitmap.getAllocationByteCount();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ek8(st stVar, Context context, int i, byte b) {
+        super(context, i, null, null);
+        this.J = b;
+        this.K = stVar;
     }
 
-    public static void b(final int i, final z77 z77Var, Runnable runnable) {
-        TLRPC.Document I0 = z77Var.I0();
-        if (I0 != null) {
-            final long j = I0.id;
-            if (gg7.w1(i).r4.M0.f || b.get(Long.valueOf(j)) != null || c.containsKey(Long.valueOf(j))) {
-                return;
-            }
-            HashMap hashMap = d;
-            ArrayList arrayList = (ArrayList) hashMap.get(Long.valueOf(j));
-            if (arrayList != null) {
-                if (runnable != null) {
-                    arrayList.add(runnable);
+    @Override // jk8
+    public final boolean f() {
+        switch (this.J) {
+            case 2:
+                gk8 gk8Var = (gk8) this.K.e;
+                tve tveVar = gk8Var.c;
+                View I = tveVar.I(this);
+                z89 W = I == null ? null : tveVar.W(I);
+                if (W == null) {
+                    return true;
                 }
-                e.add(Long.valueOf(j));
-                return;
-            }
-            ArrayList arrayList2 = new ArrayList();
-            if (runnable != null) {
-                arrayList2.add(runnable);
-            }
-            hashMap.put(Long.valueOf(j), arrayList2);
-            final fac facVar = z77Var.k;
-            final String language = rf6.D0().y.getLanguage();
-            final float f = pm.p;
-            uq3 uq3Var = a;
-            if (uq3Var == null) {
-                uq3Var = new uq3("pkpass", true);
-                a = uq3Var;
-            }
-            uq3Var.postRunnable(new Runnable() { // from class: dk8
-                /* JADX WARN: Code restructure failed: missing block: B:6:0x001c, code lost:
-                
-                    if (r4.exists() == false) goto L8;
-                 */
-                @Override // java.lang.Runnable
-                /*
-                    Code decompiled incorrectly, please refer to instructions dump.
-                */
-                public final void run() {
-                    File file;
-                    Bitmap copy;
-                    String str = language;
-                    float f2 = f;
-                    fac facVar2 = fac.this;
-                    zj8 zj8Var = null;
-                    if (facVar2 != null && !TextUtils.isEmpty(facVar2.attachPath)) {
-                        file = new File(facVar2.attachPath);
-                    }
-                    file = null;
-                    int i2 = i;
-                    if (file == null) {
-                        le4.I(i2);
-                        File P = le4.P(facVar2, false, true);
-                        if (P != null && P.exists()) {
-                            file = P;
-                        }
-                    }
-                    long j2 = j;
-                    if (file == null) {
-                        pm.h3(new gy1(i2, j2, z77Var));
-                        return;
-                    }
-                    try {
-                        zj8 e2 = gk8.e(file, str, f2);
-                        Bitmap bitmap = e2.n;
-                        if (bitmap != null && (copy = bitmap.copy(Bitmap.Config.ARGB_8888, true)) != null) {
-                            Utilities.stackBlurBitmap(copy, Math.max(4, Math.max(copy.getWidth(), copy.getHeight()) / 24));
-                            e2.n.recycle();
-                            e2.n = copy;
-                        }
-                        zj8Var = e2;
-                    } catch (fk8 e3) {
-                        qe4.b("pkpass: " + e3.getMessage());
-                    } catch (Throwable th) {
-                        qe4.g(th, true);
-                    }
-                    pm.h3(new uu(zj8Var, j2, (byte) 27));
-                }
-            });
+                int b = W.b();
+                int i = gk8Var.H;
+                return (i == gk8Var.n && b == (gk8Var.r0 + i) - 1) ? false : true;
+            default:
+                return super.f();
         }
+    }
+
+    @Override // jk8
+    public final boolean g(jk8 jk8Var) {
+        int b;
+        switch (this.J) {
+            case 2:
+                gk8 gk8Var = (gk8) this.K.e;
+                tve tveVar = gk8Var.c;
+                View I = tveVar.I(jk8Var);
+                z89 W = I == null ? null : tveVar.W(I);
+                if (W == null || (b = W.b()) == -1) {
+                    return false;
+                }
+                return gk8Var.x[b - gk8Var.r0];
+            default:
+                return super.g(jk8Var);
+        }
+    }
+
+    @Override // jk8
+    public final void h(k00 k00Var, ActionMode actionMode) {
+        byte b = this.J;
+        st stVar = this.K;
+        switch (b) {
+            case 0:
+                break;
+            case 1:
+                if (k00Var.isFocused() && k00Var.hasSelection()) {
+                    Menu menu = actionMode.getMenu();
+                    if (menu.findItem(R.id.copy) != null) {
+                        ku1.M6(menu, ((gk8) stVar.e).f.h, false, true, true, true);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (k00Var.isFocused() && k00Var.hasSelection()) {
+                    Menu menu2 = actionMode.getMenu();
+                    if (menu2.findItem(R.id.copy) != null) {
+                        ku1.M6(menu2, ((gk8) stVar.e).f.h, false, true, true, true);
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // jk8
+    public final void i(jk8 jk8Var, boolean z) {
+        int b;
+        switch (this.J) {
+            case 2:
+                gk8 gk8Var = (gk8) this.K.e;
+                gk8Var.c.getChildCount();
+                if (z && gk8Var.P) {
+                    Arrays.fill(gk8Var.x, false);
+                    for (int i = gk8Var.r0; i < gk8Var.r0 + gk8Var.H; i++) {
+                        z89 N = gk8Var.c.N(i);
+                        if (N != null) {
+                            View view = N.a;
+                            if (view instanceof jk8) {
+                                ((jk8) view).r.a(false, true);
+                            }
+                        }
+                    }
+                }
+                super.i(jk8Var, z);
+                tve tveVar = gk8Var.c;
+                View I = tveVar.I(jk8Var);
+                z89 W = I == null ? null : tveVar.W(I);
+                if (W != null && (b = W.b()) != -1) {
+                    gk8Var.x[b - gk8Var.r0] = z;
+                }
+                gk8Var.s0();
+                break;
+            default:
+                super.i(jk8Var, z);
+                break;
+        }
+    }
+
+    @Override // jk8
+    public final void j(boolean z) {
+        byte b = this.J;
+        st stVar = this.K;
+        switch (b) {
+            case 0:
+                ((gk8) stVar.e).w0(this, z);
+                break;
+            case 1:
+                ((gk8) stVar.e).w0(this, z);
+                break;
+            default:
+                ((gk8) stVar.e).w0(this, z);
+                break;
+        }
+    }
+
+    @Override // jk8
+    public final void k(jk8 jk8Var) {
+        byte b = this.J;
+        st stVar = this.K;
+        switch (b) {
+            case 0:
+                ((gk8) stVar.e).x0(jk8Var);
+                break;
+            case 1:
+                ((gk8) stVar.e).x0(jk8Var);
+                break;
+            default:
+                ((gk8) stVar.e).x0(jk8Var);
+                break;
+        }
+    }
+
+    @Override // jk8
+    public final boolean m(ArrayList arrayList) {
+        byte b = this.J;
+        st stVar = this.K;
+        k00 k00Var = this.d;
+        switch (b) {
+            case 0:
+                gk8 gk8Var = (gk8) stVar.e;
+                if (arrayList.isEmpty()) {
+                    return false;
+                }
+                k00Var.getText().replace(k00Var.getSelectionStart(), k00Var.getSelectionEnd(), (CharSequence) arrayList.remove(0));
+                int i = 0;
+                while (!arrayList.isEmpty() && i < gk8Var.n) {
+                    for (int length = gk8Var.w.length - 1; length > i; length--) {
+                        CharSequence[] charSequenceArr = gk8Var.w;
+                        charSequenceArr[length] = charSequenceArr[length - 1];
+                    }
+                    gk8Var.w[i] = (CharSequence) arrayList.remove(0);
+                    gk8Var.H++;
+                    i++;
+                }
+                gk8Var.D0();
+                gk8Var.k0 = (gk8Var.r0 + i) - 1;
+                gk8Var.b.f();
+                return true;
+            case 1:
+            default:
+                return super.m(arrayList);
+            case 2:
+                gk8 gk8Var2 = (gk8) stVar.e;
+                if (!arrayList.isEmpty()) {
+                    gk8Var2.c.getClass();
+                    int U = RecyclerView.U(this) - gk8Var2.r0;
+                    if (U >= 0) {
+                        k00Var.getText().replace(k00Var.getSelectionStart(), k00Var.getSelectionEnd(), (CharSequence) arrayList.remove(0));
+                        int i2 = U + 1;
+                        while (!arrayList.isEmpty() && i2 < gk8Var2.n) {
+                            for (int length2 = gk8Var2.w.length - 1; length2 > i2; length2--) {
+                                CharSequence[] charSequenceArr2 = gk8Var2.w;
+                                charSequenceArr2[length2] = charSequenceArr2[length2 - 1];
+                            }
+                            gk8Var2.w[i2] = (CharSequence) arrayList.remove(0);
+                            gk8Var2.H++;
+                            i2++;
+                        }
+                        gk8Var2.D0();
+                        gk8Var2.k0 = (gk8Var2.r0 + i2) - 1;
+                        gk8Var2.b.f();
+                        return true;
+                    }
+                }
+                return false;
+        }
+    }
+
+    @Override // jk8
+    public final boolean p() {
+        switch (this.J) {
+            case 2:
+                return ((gk8) this.K.e).P;
+            default:
+                return super.p();
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ek8(st stVar, Context context, int i, gl6 gl6Var) {
+        super(context, i, gl6Var, null);
+        this.J = (byte) 2;
+        this.K = stVar;
+    }
+
+    private final void q(k00 k00Var, ActionMode actionMode) {
     }
 }

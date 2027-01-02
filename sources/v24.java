@@ -3,25 +3,25 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class v24 extends pgf {
-    public v24(Context context, int i, rjf rjfVar, wjf wjfVar, wue wueVar) {
-        super(context, i, -1, false, rjfVar, wjfVar, null, wueVar, -1, 0);
-        this.C2 = true;
-        setOverScrollMode(2);
+public final class v24 extends yef {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        yef.h(new v24());
     }
 
-    public final void U1(View view) {
-        if (view != null) {
-            float M = pm.M(92.0f);
-            float width = getWidth() - M;
-            float x = view.getX();
-            float width2 = view.getWidth() + x;
-            int i = x < M ? (int) (x - M) : width2 > width ? (int) (width2 - width) : 0;
-            if (i != 0) {
-                pm.K(this, new rg7((Object) this, (Object) view, i, (byte) 29));
-            }
-        }
+    @Override // yef
+    public final void b(View view, zef zefVar, boolean z, jgf jgfVar, ogf ogfVar) {
+        w24 w24Var = (w24) view;
+        w24Var.n = (xjf) zefVar.H;
+        w24Var.r = zefVar;
+        w24Var.b(zefVar.A, false);
+    }
+
+    @Override // yef
+    public final View d(Context context, a89 a89Var, int i, ave aveVar) {
+        return new w24(context, aveVar);
     }
 }

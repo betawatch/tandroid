@@ -5,7 +5,7 @@ import org.jni_zero.JniTestInstanceHolder;
 import org.webrtc.NetworkChangeDetector;
 import org.webrtc.NetworkMonitor;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
 class NetworkMonitorJni implements NetworkMonitor.Natives {
     static final /* synthetic */ boolean $assertionsDisabled = false;

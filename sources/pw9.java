@@ -1,37 +1,26 @@
 // default package
 
-import java.io.Serializable;
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+import android.app.Activity;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class pw9 implements v56, Serializable {
-    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(pw9.class, Object.class, "b");
-    public volatile fu4 a;
-    public volatile Object b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class pw9 extends vk3 {
+    public final /* synthetic */ mj3 o0;
 
-    @Override // v56
-    public final Object getValue() {
-        Object obj = this.b;
-        ojh ojhVar = ojh.d;
-        if (obj != ojhVar) {
-            return obj;
-        }
-        fu4 fu4Var = this.a;
-        if (fu4Var != null) {
-            Object invoke = fu4Var.invoke();
-            AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = c;
-            while (!atomicReferenceFieldUpdater.compareAndSet(this, ojhVar, invoke)) {
-                if (atomicReferenceFieldUpdater.get(this) != ojhVar) {
-                }
-            }
-            this.a = null;
-            return invoke;
-        }
-        return this.b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pw9(mj3 mj3Var, a89 a89Var, Activity activity, int i, int i2) {
+        super(a89Var, activity, i, i2, false, null);
+        this.o0 = mj3Var;
     }
 
-    public final String toString() {
-        return this.b != ojh.d ? String.valueOf(getValue()) : "Lazy value not initialized yet.";
+    @Override // jgf
+    public final void O(boolean z) {
+        ArrayList arrayList;
+        super.O(z);
+        ow9 ow9Var = this.o0.r0;
+        ow9Var.e(this.f0 || this.g0 || (arrayList = this.Z) == null || !arrayList.isEmpty(), z);
+        ow9Var.d.setText(md6.M0(2131747703, null));
+        ow9Var.e.setVisibility(8);
     }
 }

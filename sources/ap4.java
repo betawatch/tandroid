@@ -1,25 +1,148 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.util.SparseArray;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* loaded from: classes.dex */
-public final class ap4 extends ix2 {
-    public /* synthetic */ Object a;
-    public int b;
-    public final /* synthetic */ nw3 c;
-    public nw3 d;
-    public uo4 e;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class ap4 extends Drawable {
+    public static aeb j;
+    public static final int[] k = {7322096, 16766590, 13338331, 9367192, 16749490, 16478047};
+    public static final SparseArray l;
+    public final aeb a;
+    public LinearGradient b;
+    public int e;
+    public final Paint f;
+    public final Paint g;
+    public int[] h;
+    public final Matrix c = new Matrix();
+    public final ArrayList d = new ArrayList();
+    public int i = -1;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ap4(nw3 nw3Var, hx2 hx2Var) {
-        super(hx2Var);
-        this.c = nw3Var;
+    static {
+        SparseArray sparseArray = new SparseArray();
+        l = sparseArray;
+        sparseArray.put(7322096, new int[]{-16687423, -11814913});
+        sparseArray.put(16766590, new int[]{-1419264, -9380});
+        sparseArray.put(13338331, new int[]{-6014789, -1737985});
+        sparseArray.put(9367192, new int[]{-15617007, -6823116});
+        sparseArray.put(16749490, new int[]{-1826470, -34407});
+        sparseArray.put(16478047, new int[]{-3795707, -36532});
     }
 
-    @Override // ih0
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.b |= TLObject.FLAG_31;
-        return this.c.o(null, this);
+    public ap4(int i) {
+        aeb aebVar = j;
+        if (aebVar == null) {
+            aebVar = beb.g(R.raw.topic_bubble, -1);
+            j = aebVar;
+        }
+        aeb clone = aebVar.clone();
+        SparseArray sparseArray = clone.q;
+        this.a = clone;
+        ArrayList arrayList = clone.a;
+        arrayList.add(arrayList.get(0));
+        Paint paint = new Paint(1);
+        this.g = paint;
+        Paint paint2 = new Paint(1);
+        this.f = paint2;
+        paint2.setStrokeWidth(pm.M(1.0f));
+        paint2.setStyle(Paint.Style.STROKE);
+        sparseArray.put(1, paint);
+        sparseArray.put(2, paint2);
+        b(i);
+    }
+
+    public static int a(int i, int i2) {
+        return Math.abs(Color.blue(i) - Color.blue(i2)) + Math.abs(Color.green(i) - Color.green(i2)) + Math.abs(Color.red(i) - Color.red(i2));
+    }
+
+    public final void b(int i) {
+        int i2 = this.i;
+        if (i2 == i && i2 == -1) {
+            return;
+        }
+        this.i = i;
+        int[] iArr = k;
+        int a = a(iArr[0], i);
+        this.e = 0;
+        for (int i3 = 0; i3 < 6; i3++) {
+            int a2 = a(iArr[i3], i);
+            if (a2 < a) {
+                this.e = i3;
+                a = a2;
+            }
+        }
+        int[] iArr2 = (int[]) l.get(iArr[this.e]);
+        int[] iArr3 = eve.I.o() ? new int[]{im2.f(0.2f, iArr2[0], -1), im2.f(0.2f, iArr2[1], -1)} : iArr2;
+        this.h = iArr3;
+        Paint paint = new Paint(1);
+        LinearGradient linearGradient = new LinearGradient(0.0f, 100.0f, 0.0f, 0.0f, iArr3, (float[]) null, Shader.TileMode.CLAMP);
+        this.b = linearGradient;
+        linearGradient.setLocalMatrix(this.c);
+        paint.setShader(this.b);
+        this.a.q.put(0, paint);
+        this.g.setColor(im2.f(0.1f, iArr3[1], -1));
+        this.f.setColor(im2.f(0.1f, iArr3[0], -16777216));
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Matrix matrix = this.c;
+        matrix.reset();
+        matrix.setScale(1.0f, getBounds().height() / 100.0f);
+        this.b.setLocalMatrix(matrix);
+        Rect bounds = getBounds();
+        aeb aebVar = this.a;
+        aebVar.setBounds(bounds);
+        aebVar.draw(canvas);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return pm.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return pm.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i >= arrayList.size()) {
+                return;
+            }
+            ((View) arrayList.get(i)).invalidate();
+            i++;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,169 +1,300 @@
 // default package
 
+import android.animation.ValueAnimator;
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.Path;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.ContextThemeWrapper;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.w;
+import android.graphics.Shader;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class wg8 extends uc1 {
-    private final Path w1;
-    public final /* synthetic */ PhotoViewer x1;
+public final class wg8 extends View {
+    public float H;
+    public ValueAnimator I;
+    public final Paint J;
+    public final Paint K;
+    public final Paint L;
+    public final Paint M;
+    public int N;
+    public int O;
+    public final ave P;
+    public boolean Q;
+    public int a;
+    public int b;
+    public int c;
+    public float d;
+    public int e;
+    public int f;
+    public boolean h;
+    public boolean n;
+    public float r;
+    public float s;
+    public int w;
+    public int x;
+    public final RectF y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wg8(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper, w wVar, cqa cqaVar, FrameLayout frameLayout, wue wueVar, nn0 nn0Var, ef8 ef8Var) {
-        super(contextThemeWrapper, wVar, cqaVar, frameLayout, wueVar, nn0Var, ef8Var);
-        this.x1 = photoViewer;
-        this.w1 = new Path();
+    public wg8(Activity activity, ave aveVar) {
+        super(activity);
+        this.a = -1;
+        this.b = 0;
+        this.y = new RectF();
+        Paint paint = new Paint(1);
+        this.L = paint;
+        Paint paint2 = new Paint(1);
+        this.M = paint2;
+        this.N = -1;
+        this.P = aveVar;
+        Paint.Style style = Paint.Style.FILL;
+        paint.setStyle(style);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint.setStrokeCap(cap);
+        paint2.setStyle(style);
+        paint2.setStrokeCap(cap);
+        Paint paint3 = new Paint();
+        this.J = paint3;
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        paint3.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, pm.M(6.0f), new int[]{-1, 0}, new float[]{0.0f, 1.0f}, tileMode));
+        PorterDuff.Mode mode = PorterDuff.Mode.DST_OUT;
+        paint3.setXfermode(new PorterDuffXfermode(mode));
+        Paint paint4 = new Paint();
+        this.K = paint4;
+        paint4.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, pm.M(6.0f), new int[]{0, -1}, new float[]{0.0f, 1.0f}, tileMode));
+        paint4.setXfermode(new PorterDuffXfermode(mode));
+        d();
     }
 
-    @Override // uc1
-    public final void A() {
-        Drawable[] drawableArr = PhotoViewer.m9;
-        this.x1.w2();
-    }
-
-    @Override // uc1
-    public final void B() {
-        z();
-        vg8 vg8Var = this.x1.Y1;
-        if (vg8Var != null) {
-            vg8Var.z();
+    public final void a() {
+        boolean z = (this.n ? Math.max(this.e, this.f) : this.b) > 3;
+        int i = z ? 2 : 0;
+        if (getLayerType() != i) {
+            setLayerType(i, null);
+            invalidate();
         }
+        this.Q = z;
     }
 
-    @Override // uc1
-    public final boolean G() {
-        ki8 ki8Var = this.x1.d;
-        return ki8Var != null && ki8Var.l();
-    }
-
-    @Override // qc1
-    public final boolean e() {
-        PhotoViewer photoViewer = this.x1;
-        c41 c41Var = photoViewer.A7;
-        if (c41Var == null || c41.x != c41Var) {
-            return photoViewer.d2(photoViewer.i0);
+    public final void b(int i) {
+        if (this.n) {
+            this.N = i;
+            return;
         }
-        return false;
-    }
-
-    @Override // qc1
-    public final boolean g() {
-        return true;
-    }
-
-    @Override // qc1
-    public final void h(rn0 rn0Var, Canvas canvas, RectF rectF, float f, boolean z, float f2, float f3, boolean z2) {
-        canvas.save();
-        this.w1.rewind();
-        this.w1.addRoundRect(rectF, f, f, Path.Direction.CW);
-        canvas.clipPath(this.w1);
-        PhotoViewer photoViewer = this.x1;
-        if (z2) {
-            canvas.translate(((-getX()) - photoViewer.c2.getX()) + f2, ((-getY()) - photoViewer.c2.getY()) + f3);
+        if (!this.h) {
+            this.d = this.a;
         } else {
-            canvas.translate(f2, f3);
+            if (this.c == i) {
+                return;
+            }
+            ValueAnimator valueAnimator = this.I;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            float f = this.d;
+            float f2 = this.H;
+            this.d = (this.c * f2) + ((1.0f - f2) * f);
         }
-        int q1 = ave.q1(1.0f, z ? -8882056 : -14277082);
-        boolean z3 = false;
-        int q12 = ave.q1(1.0f, z2 ? z ? 0 : 855638016 : 1140850688);
-        boolean z4 = !z;
-        if (!z && z2) {
-            z3 = true;
+        if (i != this.a) {
+            this.c = i;
+            this.h = true;
+            this.H = 0.0f;
+            invalidate();
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.I = ofFloat;
+            ofFloat.addUpdateListener(new ug8(this, (byte) 1));
+            this.I.addListener(new vg8(this, (byte) 0));
+            this.I.setInterpolator(q33.f);
+            this.I.setDuration(220L);
+            this.I.start();
         }
-        photoViewer.O(canvas, rn0Var, q1, q12, false, z4, z3);
-        canvas.restore();
+    }
+
+    public final void c(int i, int i2, boolean z) {
+        int i3 = this.a;
+        if (i3 < 0 || i2 == 0 || this.b == 0) {
+            z = false;
+        }
+        if (!z) {
+            ValueAnimator valueAnimator = this.I;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            this.a = i;
+            this.b = i2;
+            invalidate();
+        } else if (this.b == i2 && (Math.abs(i3 - i) <= 2 || this.h || this.n)) {
+            b(i);
+        } else {
+            ValueAnimator valueAnimator2 = this.I;
+            if (valueAnimator2 != null) {
+                this.N = 0;
+                valueAnimator2.cancel();
+            }
+            int M = pm.M(8.0f);
+            int i4 = M << 1;
+            this.w = (getMeasuredHeight() - i4) / Math.min(this.b, 3);
+            this.x = (getMeasuredHeight() - i4) / Math.min(i2, 3);
+            float f = (this.a - 1) * this.w;
+            this.r = f;
+            if (f < 0.0f) {
+                this.r = 0.0f;
+            } else {
+                float i5 = op1.i(this.b, 1, r4, M) - f;
+                int measuredHeight = getMeasuredHeight() - M;
+                int i6 = this.w;
+                if (i5 < measuredHeight - i6) {
+                    this.r = op1.i(this.b, 1, i6, M) - ((getMeasuredHeight() - M) - this.w);
+                }
+            }
+            float f2 = (i - 1) * this.x;
+            this.s = f2;
+            if (f2 < 0.0f) {
+                this.s = 0.0f;
+            } else {
+                int i7 = i2 - 1;
+                float f3 = ((r4 * i7) + M) - f2;
+                int measuredHeight2 = getMeasuredHeight() - M;
+                int i8 = this.x;
+                if (f3 < measuredHeight2 - i8) {
+                    this.s = ((i7 * i8) + M) - ((getMeasuredHeight() - M) - this.x);
+                }
+            }
+            this.d = this.a;
+            this.c = i;
+            this.a = i;
+            this.e = this.b;
+            this.f = i2;
+            this.b = i2;
+            this.n = true;
+            this.h = true;
+            this.H = 0.0f;
+            invalidate();
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.I = ofFloat;
+            ofFloat.addUpdateListener(new ug8(this, (byte) 0));
+            this.I.addListener(new vg8(this, (byte) 1));
+            this.I.setInterpolator(q33.f);
+            this.I.setDuration(220L);
+            this.I.start();
+        }
+        a();
+    }
+
+    public final void d() {
+        int u0 = eve.u0(eve.Pe, this.P);
+        this.O = u0;
+        this.L.setColor(im2.p(u0, (int) ((Color.alpha(u0) / 255.0f) * 112.0f)));
+        this.M.setColor(this.O);
     }
 
     @Override // android.view.View
-    public final void invalidate() {
-        byte b;
-        if (oia.X && ((b = this.x1.p4) == 1 || b == 2 || b == 3)) {
+    public final void onDraw(Canvas canvas) {
+        float measuredHeight;
+        float f;
+        RectF rectF;
+        float f2;
+        super.onDraw(canvas);
+        if (this.a < 0 || this.b == 0) {
             return;
         }
-        super.invalidate();
-    }
-
-    @Override // qc1
-    public final boolean l(float f, float f2) {
-        return (this.s0 || this.x1.w4 == 0) ? false : true;
-    }
-
-    @Override // qc1
-    public final void w() {
-        this.Q.setReversed(true);
-        this.Q.getAdapter().c = false;
-        this.Q.getAdapter().d = false;
-        this.Q.getAdapter().e = false;
-        PhotoViewer photoViewer = this.x1;
-        wu1 wu1Var = photoViewer.n4;
-        mc1 mc1Var = this.Q;
-        if (wu1Var != null) {
-            mc1Var.getAdapter().q0 = false;
-            this.Q.getAdapter().V(photoViewer.n4.y8);
-            this.Q.getAdapter().i0 = photoViewer.n4.e != null;
+        int M = pm.M(8.0f);
+        float f3 = 1.0f;
+        if (this.n) {
+            float f4 = this.w;
+            float f5 = this.H;
+            measuredHeight = (this.x * f5) + ((1.0f - f5) * f4);
+        } else if (this.b == 0) {
+            return;
         } else {
-            mc1Var.getAdapter().q0 = true;
-            this.Q.getAdapter().V(null);
-            this.Q.getAdapter().i0 = false;
+            measuredHeight = (getMeasuredHeight() - (M << 1)) / Math.min(this.b, 3);
         }
-        this.Q.getAdapter().j0 = false;
-        this.Q.setLayoutParams(g2i.e(-1, -1, 51));
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0037  */
-    /* JADX WARN: Removed duplicated region for block: B:21:? A[RETURN, SYNTHETIC] */
-    @Override // uc1, qc1
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void x(int i) {
-        float f;
-        boolean z;
-        PhotoViewer photoViewer = this.x1;
-        super.x(i - photoViewer.w2.bottom);
-        ViewPropertyAnimator animate = photoViewer.J.animate();
-        if (photoViewer.N) {
-            uc1 c0 = photoViewer.c0();
-            wg8 wg8Var = photoViewer.Z1;
-            if (c0 != wg8Var || !wg8Var.P.c()) {
-                f = 1.0f;
-                animate.alpha(f).start();
-                if (photoViewer.T0.getVisibility() != 0) {
-                    if (photoViewer.N) {
-                        uc1 c02 = photoViewer.c0();
-                        wg8 wg8Var2 = photoViewer.Z1;
-                        if (c02 != wg8Var2 || !wg8Var2.P.c()) {
-                            z = true;
-                            photoViewer.A2(z);
-                            return;
+        if (measuredHeight != 0.0f) {
+            float O = pm.O(0.7f);
+            if (this.n) {
+                float f6 = this.r;
+                float f7 = this.H;
+                f = (this.s * f7) + ((1.0f - f7) * f6);
+            } else {
+                if (this.h) {
+                    float f8 = (this.d - 1.0f) * measuredHeight;
+                    float f9 = this.H;
+                    f = ((this.c - 1) * measuredHeight * f9) + ((1.0f - f9) * f8);
+                } else {
+                    f = (this.a - 1) * measuredHeight;
+                }
+                if (f < 0.0f) {
+                    f = 0.0f;
+                } else {
+                    float f10 = M;
+                    if ((((this.b - 1) * measuredHeight) + f10) - f < (getMeasuredHeight() - M) - measuredHeight) {
+                        f = (((this.b - 1) * measuredHeight) + f10) - ((getMeasuredHeight() - M) - measuredHeight);
+                    }
+                }
+            }
+            float measuredWidth = getMeasuredWidth() / 2.0f;
+            float f11 = M;
+            int max = Math.max(0, (int) (((f11 + f) / measuredHeight) - 1.0f));
+            int min = Math.min(max + 6, this.n ? Math.max(this.e, this.f) : this.b);
+            while (true) {
+                rectF = this.y;
+                if (max >= min) {
+                    break;
+                }
+                float f12 = ((max * measuredHeight) + f11) - f;
+                float f13 = f12 + measuredHeight;
+                if (f13 < 0.0f || f12 > getMeasuredHeight()) {
+                    f2 = f3;
+                } else {
+                    rectF.set(0.0f, f12 + O, getMeasuredWidth(), f13 - O);
+                    boolean z = this.n;
+                    Paint paint = this.L;
+                    if (!z) {
+                        f2 = f3;
+                    } else if (max >= this.f) {
+                        f2 = f3;
+                        paint.setColor(im2.p(this.O, (int) ((f2 - this.H) * (Color.alpha(r12) / 255.0f) * 76.0f)));
+                        canvas.drawRoundRect(rectF, measuredWidth, measuredWidth, paint);
+                        paint.setColor(im2.p(this.O, (int) ((Color.alpha(r4) / 255.0f) * 76.0f)));
+                    } else {
+                        f2 = f3;
+                        if (max >= this.e) {
+                            paint.setColor(im2.p(this.O, (int) ((Color.alpha(r4) / 255.0f) * 76.0f * this.H)));
+                            canvas.drawRoundRect(rectF, measuredWidth, measuredWidth, paint);
+                            paint.setColor(im2.p(this.O, (int) ((Color.alpha(r4) / 255.0f) * 76.0f)));
                         }
                     }
-                    z = false;
-                    photoViewer.A2(z);
-                    return;
+                    canvas.drawRoundRect(rectF, measuredWidth, measuredWidth, paint);
                 }
-                return;
+                max++;
+                f3 = f2;
             }
-        }
-        f = 0.0f;
-        animate.alpha(f).start();
-        if (photoViewer.T0.getVisibility() != 0) {
-        }
-    }
-
-    @Override // qc1
-    public final void y() {
-        mc1 mc1Var = this.Q;
-        if (mc1Var != null) {
-            mc1Var.setTranslationY(getEditTextHeight());
+            float f14 = f3;
+            boolean z2 = this.h;
+            Paint paint2 = this.M;
+            if (z2) {
+                float f15 = this.d;
+                float f16 = this.H;
+                float f17 = ((((this.c * f16) + ((f14 - f16) * f15)) * measuredHeight) + f11) - f;
+                rectF.set(0.0f, f17 + O, getMeasuredWidth(), (f17 + measuredHeight) - O);
+                canvas.drawRoundRect(rectF, measuredWidth, measuredWidth, paint2);
+            } else {
+                float f18 = ((this.a * measuredHeight) + f11) - f;
+                rectF.set(0.0f, f18 + O, getMeasuredWidth(), (f18 + measuredHeight) - O);
+                canvas.drawRoundRect(rectF, measuredWidth, measuredWidth, paint2);
+            }
+            if (this.Q) {
+                float measuredWidth2 = getMeasuredWidth();
+                float M2 = pm.M(6.0f);
+                Paint paint3 = this.J;
+                canvas.drawRect(0.0f, 0.0f, measuredWidth2, M2, paint3);
+                canvas.drawRect(0.0f, getMeasuredHeight() - pm.M(6.0f), getMeasuredWidth(), getMeasuredHeight(), paint3);
+                canvas.translate(0.0f, getMeasuredHeight() - pm.M(6.0f));
+                canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), pm.M(6.0f), this.K);
+            }
         }
     }
 }

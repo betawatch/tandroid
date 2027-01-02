@@ -1,39 +1,32 @@
 // default package
 
-import android.text.TextUtils;
-import j$.util.Objects;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public class m27 {
-    public final String a;
-    public final int b;
-    public final int c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class m27 implements rt6, dw2 {
+    public final /* synthetic */ u27 a;
 
-    public m27(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
+    public /* synthetic */ m27(u27 u27Var) {
+        this.a = u27Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof m27)) {
-            return false;
-        }
-        m27 m27Var = (m27) obj;
-        int i = m27Var.c;
-        String str = m27Var.a;
-        int i2 = m27Var.b;
-        int i3 = this.c;
-        String str2 = this.a;
-        int i4 = this.b;
-        return (i4 < 0 || i2 < 0) ? TextUtils.equals(str2, str) && i3 == i : TextUtils.equals(str2, str) && i4 == i2 && i3 == i;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.c));
+    @Override // rt6
+    public final void c(String str, ArrayList arrayList) {
+        u27 u27Var = this.a;
+        u27Var.R = arrayList;
+        u27Var.M = null;
+        u27Var.E0 = null;
+        u27Var.y = null;
+        u27Var.H = null;
+        u27Var.N = null;
+        u27Var.U = null;
+        u27Var.Q = null;
+        u27Var.O = null;
+        u27Var.T = null;
+        u27Var.f();
+        cu3 cu3Var = u27Var.Z;
+        ArrayList arrayList2 = u27Var.R;
+        cu3Var.B((arrayList2 == null || arrayList2.isEmpty()) ? false : true);
     }
 }

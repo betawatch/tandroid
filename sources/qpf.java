@@ -1,34 +1,17 @@
 // default package
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.VideoSink;
-import org.webrtc.VideoTrack;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class qpf implements NativeLifecycleLock.NativePointerRunnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VideoTrack b;
-    public final /* synthetic */ VideoSink c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public interface qpf {
+    int B(View view);
 
-    public /* synthetic */ qpf(VideoTrack videoTrack, VideoSink videoSink, byte b) {
-        this.a = b;
-        this.b = videoTrack;
-        this.c = videoSink;
-    }
+    View G1(int i);
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
-    public final void run(long j) {
-        byte b = this.a;
-        VideoSink videoSink = this.c;
-        VideoTrack videoTrack = this.b;
-        switch (b) {
-            case 0:
-                videoTrack.lambda$removeSink$1(videoSink, j);
-                break;
-            default:
-                videoTrack.lambda$addSink$0(videoSink, j);
-                break;
-        }
-    }
+    int L1(View view);
+
+    int N();
+
+    int t0();
 }

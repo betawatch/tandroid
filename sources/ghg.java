@@ -1,72 +1,41 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
+import android.content.Context;
+import android.content.Intent;
 import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ghg extends e4 {
-    public static final Parcelable.Creator<ghg> CREATOR = new veg((byte) 15);
-    public final int a;
-    public final IBinder b;
-    public final gt2 c;
-    public final boolean d;
-    public final boolean e;
+public final class ghg extends d35 {
+    public static final op m = new op("Auth.Api.Identity.SignIn.API", new jt5(8), new mp());
+    public final String l;
 
-    public ghg(int i, IBinder iBinder, gt2 gt2Var, boolean z, boolean z2) {
-        this.a = i;
-        this.b = iBinder;
-        this.c = gt2Var;
-        this.d = z;
-        this.e = z2;
+    public ghg(Context context, aig aigVar) {
+        super(context, m, aigVar, c35.c);
+        this.l = ihg.a();
     }
 
-    public final boolean equals(Object obj) {
-        Object priVar;
-        if (obj == null) {
-            return false;
+    public static tia f(Intent intent) {
+        Status status = Status.h;
+        if (intent == null) {
+            throw new pp(status);
         }
-        if (this == obj) {
-            return true;
+        Parcelable.Creator<Status> creator = Status.CREATOR;
+        byte[] byteArrayExtra = intent.getByteArrayExtra("status");
+        Status status2 = (Status) (byteArrayExtra == null ? null : d9i.a(byteArrayExtra, creator));
+        if (status2 == null) {
+            throw new pp(Status.r);
         }
-        if (!(obj instanceof ghg)) {
-            return false;
+        if (!status2.b()) {
+            throw new pp(status2);
         }
-        ghg ghgVar = (ghg) obj;
-        if (!this.c.equals(ghgVar.c)) {
-            return false;
+        Parcelable.Creator<tia> creator2 = tia.CREATOR;
+        byte[] byteArrayExtra2 = intent.getByteArrayExtra("sign_in_credential");
+        tia tiaVar = (tia) (byteArrayExtra2 != null ? d9i.a(byteArrayExtra2, creator2) : null);
+        if (tiaVar != null) {
+            return tiaVar;
         }
-        Object obj2 = null;
-        IBinder iBinder = this.b;
-        if (iBinder == null) {
-            priVar = null;
-        } else {
-            int i = h5.b;
-            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
-            priVar = queryLocalInterface instanceof fm5 ? (fm5) queryLocalInterface : new pri(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
-        }
-        IBinder iBinder2 = ghgVar.b;
-        if (iBinder2 != null) {
-            int i2 = h5.b;
-            IInterface queryLocalInterface2 = iBinder2.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
-            obj2 = queryLocalInterface2 instanceof fm5 ? (fm5) queryLocalInterface2 : new pri(iBinder2, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
-        }
-        return t5i.a(priVar, obj2);
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        o8i.f(parcel, 2, this.b);
-        o8i.k(parcel, 3, this.c, i);
-        o8i.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        o8i.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        o8i.s(parcel, r);
+        throw new pp(status);
     }
 }

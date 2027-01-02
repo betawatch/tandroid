@@ -1,31 +1,74 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
+import android.content.ComponentName;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.util.Log;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class av9 extends cn0 {
-    public final RectF m0;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class av9 implements ServiceConnection {
+    public qm5 a;
+    public final /* synthetic */ bv9 b;
 
     public av9(bv9 bv9Var) {
-        super(bv9Var, bv9Var, bv9Var);
-        this.m0 = new RectF();
+        this.b = bv9Var;
     }
 
-    @Override // cn0, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        Rect rect = this.V.m;
-        if (rect.isEmpty() || this.c == 0) {
-            return;
+    public final boolean a() {
+        return this.a != null;
+    }
+
+    public final boolean b(Intent intent, Bundle bundle) {
+        qm5 qm5Var = this.a;
+        if (qm5Var != null) {
+            om5 om5Var = (om5) qm5Var;
+            Parcel obtain = Parcel.obtain();
+            obtain.writeInterfaceToken("com.google.android.search.verification.api.ISearchActionVerificationService");
+            int i = ek2.a;
+            if (intent == null) {
+                obtain.writeInt(0);
+            } else {
+                obtain.writeInt(1);
+                intent.writeToParcel(obtain, 0);
+            }
+            obtain.writeInt(1);
+            bundle.writeToParcel(obtain, 0);
+            Parcel a = om5Var.a(obtain, 1);
+            boolean z = a.readInt() != 0;
+            a.recycle();
+            if (z) {
+                return true;
+            }
         }
-        RectF rectF = this.m0;
-        rectF.set(rect);
-        canvas.save();
-        canvas.clipPath(m());
-        g49.c(canvas, rectF, 0.0f, this.c / 255.0f);
-        canvas.restore();
+        return false;
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        qm5 om5Var;
+        if (this.b.a) {
+            Log.d("SAVerificationClientS", "onServiceConnected");
+        }
+        int i = pm5.a;
+        if (iBinder == null) {
+            om5Var = null;
+        } else {
+            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.search.verification.api.ISearchActionVerificationService");
+            om5Var = queryLocalInterface instanceof qm5 ? (qm5) queryLocalInterface : new om5(iBinder);
+        }
+        this.a = om5Var;
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
+        this.a = null;
+        if (this.b.a) {
+            Log.d("SAVerificationClientS", "onServiceDisconnected");
+        }
     }
 }

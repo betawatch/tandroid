@@ -1,23 +1,40 @@
 // default package
 
-import android.view.ContentInfo;
+import android.util.SparseArray;
 import android.view.View;
-import j$.util.Objects;
+import android.view.ViewGroup;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class dqf {
-    public static String[] a(View view) {
-        return view.getReceiveContentMimeTypes();
-    }
+public final class dqf {
+    public static final ArrayList d = new ArrayList();
+    public WeakHashMap a;
+    public SparseArray b;
+    public WeakReference c;
 
-    public static kw2 b(View view, kw2 kw2Var) {
-        ContentInfo e = kw2Var.a.e();
-        Objects.requireNonNull(e);
-        ContentInfo performReceiveContent = view.performReceiveContent(e);
-        if (performReceiveContent == null) {
-            return null;
+    public final View a(View view) {
+        int size;
+        WeakHashMap weakHashMap = this.a;
+        if (weakHashMap != null && weakHashMap.containsKey(view)) {
+            if (view instanceof ViewGroup) {
+                ViewGroup viewGroup = (ViewGroup) view;
+                for (int childCount = viewGroup.getChildCount() - 1; childCount >= 0; childCount--) {
+                    View a = a(viewGroup.getChildAt(childCount));
+                    if (a != null) {
+                        return a;
+                    }
+                }
+            }
+            ArrayList arrayList = (ArrayList) view.getTag(R.id.tag_unhandled_key_listeners);
+            if (arrayList != null && arrayList.size() - 1 >= 0) {
+                arrayList.get(size).getClass();
+                o7f.e();
+            }
         }
-        return performReceiveContent == e ? kw2Var : new kw2(new iw2(performReceiveContent));
+        return null;
     }
 }

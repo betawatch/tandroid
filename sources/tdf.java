@@ -1,40 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class tdf {
-    public static tdf d;
-    public long a;
-    public long b;
-    public boolean c;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 
-    public final void a(double d2, double d3, long j) {
-        double d4 = (0.01720197f * ((j - 946728000000L) / 8.64E7f)) + 6.24006f;
-        double sin = (Math.sin(r3 * 3.0f) * 5.236000106378924E-6d) + (Math.sin(2.0f * r3) * 3.4906598739326E-4d) + (Math.sin(d4) * 0.03341960161924362d) + d4 + 1.796593063d + 3.141592653589793d;
-        double sin2 = (Math.sin(2.0d * sin) * (-0.0069d)) + (Math.sin(d4) * 0.0053d) + Math.round((r2 - 9.0E-4f) - r6) + 9.0E-4f + ((-d3) / 360.0d);
-        double asin = Math.asin(Math.sin(sin) * 0.3979486262630266d);
-        double d5 = d2 * 0.01745329238474369d;
-        double sin3 = ((-0.10452846616578243d) - (Math.sin(asin) * Math.sin(d5))) / (Math.cos(asin) * Math.cos(d5));
-        if (sin3 >= 1.0d) {
-            this.c = true;
-            this.a = -1L;
-            this.b = -1L;
-        } else {
-            if (sin3 <= -1.0d) {
-                this.c = false;
-                this.a = -1L;
-                this.b = -1L;
-                return;
-            }
-            double acos = (float) (Math.acos(sin3) / 6.283185307179586d);
-            this.a = Math.round((sin2 + acos) * 8.64E7d) + 946728000000L;
-            long round = Math.round((sin2 - acos) * 8.64E7d) + 946728000000L;
-            this.b = round;
-            if (round >= j || this.a <= j) {
-                this.c = true;
-            } else {
-                this.c = false;
-            }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class tdf extends kq2 {
+    public final /* synthetic */ byte d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ tdf(byte b) {
+        super((byte) 3);
+        this.d = b;
+    }
+
+    @Override // v4g
+    public final void L(Canvas canvas, i4g i4gVar) {
+        byte b = this.d;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                Bitmap a = i4gVar.a();
+                Paint paint = (Paint) this.a;
+                paint.setAlpha(i4gVar.a);
+                canvas.save();
+                canvas.concat(i4gVar.c);
+                canvas.drawBitmap(a, 0.0f, 0.0f, paint);
+                canvas.restore();
+                b(canvas, i4gVar.c(), i4gVar);
+                break;
+            case 1:
+                Paint paint2 = (Paint) obj;
+                paint2.setColor(i4gVar.b());
+                paint2.setAlpha(i4gVar.a);
+                canvas.drawRect(i4gVar.b, paint2);
+                b(canvas, i4gVar.c(), i4gVar);
+                break;
+            default:
+                Paint paint3 = (Paint) obj;
+                paint3.setColor(i4gVar.j);
+                paint3.setAlpha(i4gVar.a);
+                canvas.drawRect(i4gVar.b, paint3);
+                Paint paint4 = (Paint) this.c;
+                paint4.setShader(null);
+                paint4.setColor(i4gVar.e());
+                Bitmap bitmap = i4gVar.k;
+                paint4.setAlpha(i4gVar.a);
+                canvas.save();
+                canvas.concat(i4gVar.d);
+                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint4);
+                canvas.restore();
+                break;
         }
     }
 }

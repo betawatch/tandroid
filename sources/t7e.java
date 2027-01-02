@@ -4,46 +4,25 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class t7e extends TLMethod {
-    public boolean emojify;
-    private int flags;
-    public boolean proofread;
-    public TLRPC.TL_textWithEntities text;
-    public lzb tone;
-    public String translate_to_lang;
+    public r2c peer;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (zld) TLObject.TLdeserialize("messages.composedMessageWithAI", -1864913414 != i ? null : new zld(), inputSerializedData, i, z);
+        return (cmd) TLObject.TLdeserialize("messages.checkedHistoryImportPeer", -1571952873 != i ? null : new cmd(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.composeMessageWithAI";
+        return "messages.checkHistoryImportPeer";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-622017143);
-        int flag = TLObject.setFlag(this.flags, 1, this.proofread);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 8, this.emojify);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 2, this.translate_to_lang != null);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 4, this.tone != null);
-        this.flags = flag4;
-        outputSerializedData.writeInt32(flag4);
-        this.text.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.translate_to_lang);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.tone.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(1573261059);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

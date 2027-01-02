@@ -1,34 +1,46 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class uxa extends AnimatorListenerAdapter {
-    public final /* synthetic */ vxa a;
+public final class uxa extends cya {
+    public final /* synthetic */ boolean q0;
+    public final /* synthetic */ int r0;
+    public final /* synthetic */ fya s0;
 
-    public uxa(vxa vxaVar) {
-        this.a = vxaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uxa(fya fyaVar, Context context, ave aveVar, boolean z, int i) {
+        super(context, aveVar);
+        this.s0 = fyaVar;
+        this.q0 = z;
+        this.r0 = i;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        vxa vxaVar = this.a;
-        jva jvaVar = vxaVar.t0;
-        vxaVar.D0 = vxaVar.C0;
-        vxaVar.d(vxaVar.f0);
-        vwc[] vwcVarArr = vxaVar.e;
-        int i = 2 - vxaVar.C0;
-        vwcVarArr[i] = (vwc) vxaVar.h0.f;
-        n2b.n1(vxaVar.d[i].getImageReceiver(), vwcVarArr[2 - vxaVar.C0].document, ws7.p2);
-        zwc zwcVar = (zwc) vxaVar.i0.f;
-        if (zwcVar != null) {
-            en l = en.l(zhf.w0, 7, zwcVar.document);
-            l.m = true;
-            l.t();
+    @Override // cya
+    public final void e(int i) {
+        long j = i;
+        fya fyaVar = this.s0;
+        fyaVar.E0(j);
+        e61 e61Var = fyaVar.v1;
+        if (e61Var != null) {
+            e61Var.i(oxa.h1(false, md6.a0(null, null, 2131744461, md6.E(j, ',')), fyaVar.L1), true, true);
         }
-        pm.r(jvaVar);
-        pm.i3(jvaVar, 2500L);
+        if (this.q0) {
+            wa6 wa6Var = fyaVar.z1;
+            wa6Var.g = j;
+            fyaVar.A1.set(wa6Var);
+            int i2 = this.r0;
+            f(czh.b(i2, i, 3), czh.b(i2, i, 4), true);
+        }
+    }
+
+    @Override // cya
+    public final void setValue(int i) {
+        super.setValue(i);
+        if (this.q0) {
+            int i2 = this.r0;
+            f(czh.b(i2, i, 3), czh.b(i2, i, 4), true);
+        }
     }
 }

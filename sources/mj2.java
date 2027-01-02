@@ -1,52 +1,215 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class mj2 extends e4 {
-    public static final Parcelable.Creator<mj2> CREATOR = new a17((byte) 28);
-    public final int a;
-    public final String b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public abstract class mj2 extends LinearLayout {
+    public final Paint a;
+    public final Paint b;
+    public float c;
+    public boolean d;
+    public boolean e;
+    public zj2[] f;
 
-    public mj2(int i, String str) {
-        this.a = i;
-        this.b = str;
+    public mj2(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        paint.setStyle(Paint.Style.STROKE);
+        setOrientation(0);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
+    public abstract void a();
+
+    public final void b(int i, int i2) {
+        int i3;
+        int i4;
+        int i5;
+        zj2[] zj2VarArr = this.f;
+        int i6 = 0;
+        if (zj2VarArr != null) {
+            if (zj2VarArr.length != i) {
+                for (zj2 zj2Var : zj2VarArr) {
+                    removeView(zj2Var);
+                }
+            } else {
+                while (true) {
+                    zj2[] zj2VarArr2 = this.f;
+                    if (i6 >= zj2VarArr2.length) {
+                        return;
+                    }
+                    zj2VarArr2[i6].setText("");
+                    i6++;
+                }
+            }
+        }
+        this.f = new zj2[i];
+        int i7 = 0;
+        while (i7 < i) {
+            this.f[i7] = new kj2(this, getContext(), i7, i);
+            this.f[i7].setImeOptions(268435461);
+            this.f[i7].setTextSize(1, 20.0f);
+            this.f[i7].setMaxLines(1);
+            this.f[i7].setTypeface(pm.o());
+            this.f[i7].setPadding(0, 0, 0, 0);
+            this.f[i7].setGravity(17);
+            zj2[] zj2VarArr3 = this.f;
+            if (i2 == 3) {
+                zj2VarArr3[i7].setEnabled(false);
+                this.f[i7].setInputType(0);
+                this.f[i7].setVisibility(8);
+            } else {
+                zj2VarArr3[i7].setInputType(3);
+            }
+            byte b = 10;
+            if (i2 == 10) {
+                i5 = 42;
+                i4 = 47;
+                i3 = 10;
+            } else if (i2 == 11) {
+                i3 = 5;
+                i5 = 28;
+                i4 = 34;
+            } else {
+                i3 = 7;
+                i4 = 42;
+                i5 = 34;
+            }
+            addView(this.f[i7], f2i.t(i5, i4, 1, 0, 0, i7 != i + (-1) ? i3 : 0, 0));
+            this.f[i7].addTextChangedListener(new lj2(this, i7, i));
+            this.f[i7].setOnEditorActionListener(new u6(this, b));
+            i7++;
+        }
+    }
+
+    public final void c(String str, boolean z) {
+        if (this.f != null) {
+            int i = 0;
+            if (z) {
+                int i2 = 0;
+                while (true) {
+                    zj2[] zj2VarArr = this.f;
+                    if (i2 >= zj2VarArr.length) {
+                        break;
+                    }
+                    if (zj2VarArr[i2].isFocused()) {
+                        i = i2;
+                        break;
+                    }
+                    i2++;
+                }
+            }
+            for (int i3 = i; i3 < Math.min(this.f.length, str.length() + i); i3++) {
+                this.f[i3].setText(Character.toString(str.charAt(i3 - i)));
+            }
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        for (int i = 0; i < getChildCount(); i++) {
+            View childAt = getChildAt(i);
+            if (childAt instanceof zj2) {
+                zj2 zj2Var = (zj2) childAt;
+                if (!this.e) {
+                    if (childAt.isFocused()) {
+                        zj2Var.C(1.0f);
+                    } else if (!childAt.isFocused()) {
+                        zj2Var.C(0.0f);
+                    }
+                }
+                float successProgress = zj2Var.getSuccessProgress();
+                int f = im2.f(successProgress, im2.f(zj2Var.getErrorProgress(), im2.f(zj2Var.getFocusedProgress(), eve.v0(null, eve.e6, false), eve.v0(null, eve.f6, false)), eve.v0(null, eve.k7, false)), eve.v0(null, eve.c7, false));
+                Paint paint = this.a;
+                paint.setColor(f);
+                RectF rectF = pm.P;
+                rectF.set(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom());
+                float f2 = this.c;
+                rectF.inset(f2, f2);
+                if (successProgress != 0.0f) {
+                    float f3 = -Math.max(0.0f, (zj2Var.getSuccessScaleProgress() - 1.0f) * this.c);
+                    rectF.inset(f3, f3);
+                }
+                canvas.drawRoundRect(rectF, pm.M(4.0f), pm.M(4.0f), paint);
+            }
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (!(view instanceof zj2)) {
+            return super.drawChild(canvas, view, j);
+        }
+        zj2 zj2Var = (zj2) view;
+        canvas.save();
+        float f = zj2Var.Z1;
+        RectF rectF = pm.P;
+        rectF.set(view.getX(), view.getY(), view.getX() + view.getMeasuredWidth(), view.getY() + view.getMeasuredHeight());
+        float f2 = this.c;
+        rectF.inset(f2, f2);
+        canvas.clipRect(rectF);
+        if (zj2Var.b2) {
+            float f3 = (f * 0.5f) + 0.5f;
+            view.setAlpha(f);
+            canvas.scale(f3, f3, (zj2Var.getMeasuredWidth() / 2.0f) + zj2Var.getX(), (zj2Var.getMeasuredHeight() / 2.0f) + zj2Var.getY());
+        } else {
+            view.setAlpha(1.0f);
+            canvas.translate(0.0f, (1.0f - f) * view.getMeasuredHeight());
+        }
+        super.drawChild(canvas, view, j);
+        canvas.restore();
+        float f4 = zj2Var.a2;
+        if (f4 >= 1.0f) {
             return true;
         }
-        if (!(obj instanceof mj2)) {
-            return false;
+        canvas.save();
+        float f5 = 1.0f - f4;
+        float f6 = (f5 * 0.5f) + 0.5f;
+        canvas.scale(f6, f6, (zj2Var.getMeasuredWidth() / 2.0f) + zj2Var.getX(), (zj2Var.getMeasuredHeight() / 2.0f) + zj2Var.getY());
+        Paint paint = this.b;
+        paint.setAlpha((int) (f5 * 255.0f));
+        canvas.drawBitmap(zj2Var.c2, zj2Var.getX(), zj2Var.getY(), paint);
+        canvas.restore();
+        return true;
+    }
+
+    public String getCode() {
+        if (this.f == null) {
+            return "";
         }
-        mj2 mj2Var = (mj2) obj;
-        return mj2Var.a == this.a && t5i.a(mj2Var.b, this.b);
+        StringBuilder sb = new StringBuilder();
+        int i = 0;
+        while (true) {
+            zj2[] zj2VarArr = this.f;
+            if (i >= zj2VarArr.length) {
+                return sb.toString();
+            }
+            sb.append(x98.i(zj2VarArr[i].getText().toString(), false));
+            i++;
+        }
     }
 
-    public final int hashCode() {
-        return this.a;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        float M = pm.M(1.5f);
+        this.c = M;
+        this.a.setStrokeWidth(M);
     }
 
-    public final String toString() {
-        int i = this.a;
-        int length = String.valueOf(i).length();
-        String str = this.b;
-        StringBuilder sb = new StringBuilder(length + 1 + String.valueOf(str).length());
-        sb.append(i);
-        sb.append(":");
-        sb.append(str);
-        return sb.toString();
+    public void setCode(String str) {
+        this.f[0].setText(str);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        o8i.l(parcel, 2, this.b);
-        o8i.s(parcel, r);
+    public void setText(String str) {
+        c(str, false);
     }
 }

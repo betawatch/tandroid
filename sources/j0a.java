@@ -1,50 +1,79 @@
 // default package
 
-import android.view.KeyEvent;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.text.TextUtils;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class j0a implements TextView.OnEditorActionListener {
-    public final /* synthetic */ q51 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ qqc c;
-    public final /* synthetic */ bf[] d;
-    public final /* synthetic */ View e;
+public final class j0a extends FrameLayout {
+    public final TextView a;
+    public final p39 b;
+    public final ImageView c;
+    public float d;
+    public ValueAnimator e;
+    public final /* synthetic */ d1a f;
 
-    public j0a(q51 q51Var, int i, qqc qqcVar, bf[] bfVarArr, View view) {
-        this.a = q51Var;
-        this.b = i;
-        this.c = qqcVar;
-        this.d = bfVarArr;
-        this.e = view;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public j0a(d1a d1aVar, Context context, boolean z) {
+        super(context);
+        this.f = d1aVar;
+        LinearLayout j = s98.j(context, 0);
+        addView(j, f2i.e(-2, -2, z ? 3 : 17));
+        p39 p39Var = new p39(context);
+        this.b = p39Var;
+        p39Var.f(R.raw.unlock_icon, 20, 20, null);
+        int i = eve.Ff;
+        ave aveVar = d1aVar.d1;
+        fwe.s(p39Var, i, aveVar, PorterDuff.Mode.SRC_ATOP);
+        j.addView(p39Var, f2i.o(20, 20));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        fwe.X(textView, i, aveVar);
+        textView.setTypeface(pm.o());
+        textView.setTextSize(1, 14.0f);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setLines(1);
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        j.addView(textView, f2i.r(-2, -2, 17));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setImageResource(R.drawable.msg_close);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        fwe.s(imageView, eve.Hf, aveVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, f2i.e(24, 24, 21));
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        if (i != 6) {
-            return false;
+    public final void a(String str, boolean z) {
+        this.a.setText(str);
+        b(z);
+    }
+
+    public final void b(boolean z) {
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.e = null;
         }
-        q51 q51Var = this.a;
-        String obj = q51Var.getText().toString();
-        if (obj.length() > 12) {
-            pm.E3(q51Var);
-            return true;
-        }
-        gg7.w1(this.b).B4(p99.e(this.c), obj);
-        bf[] bfVarArr = this.d;
-        bf bfVar = bfVarArr[0];
-        if (bfVar != null) {
-            bfVar.dismiss();
-        }
-        if (bfVarArr[0] == n0a.L) {
-            n0a.L = null;
-        }
-        View view = this.e;
-        if (view != null) {
-            view.requestFocus();
-        }
-        return true;
+        this.d = z ? 1.0f : 0.0f;
+        float M = (1.0f - this.d) * pm.M(-8.0f);
+        p39 p39Var = this.b;
+        p39Var.setTranslationX(M);
+        this.a.setTranslationX((1.0f - this.d) * pm.M(-8.0f));
+        p39Var.setAlpha(this.d);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(30.0f), TLObject.FLAG_30));
     }
 }

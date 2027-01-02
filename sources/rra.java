@@ -1,115 +1,82 @@
 // default package
 
-import android.content.Context;
-import android.media.AudioFormat;
-import android.media.AudioManager;
-import android.media.Spatializer;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import j$.util.Objects;
-import java.util.List;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class rra {
-    public final Spatializer a;
-    public final boolean b;
-    public final Handler c;
-    public final qra d;
+public final /* synthetic */ class rra implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dsa b;
 
-    public rra(Context context, Runnable runnable, Boolean bool) {
-        AudioManager e = context == null ? null : f20.e(context);
-        if (e == null || (bool != null && bool.booleanValue())) {
-            this.a = null;
-            this.b = false;
-            this.c = null;
-            this.d = null;
-            return;
-        }
-        Spatializer spatializer = e.getSpatializer();
-        this.a = spatializer;
-        this.b = spatializer.getImmersiveAudioLevel() != 0;
-        Looper myLooper = Looper.myLooper();
-        myLooper.getClass();
-        Handler handler = new Handler(myLooper);
-        this.c = handler;
-        qra qraVar = new qra(runnable);
-        this.d = qraVar;
-        spatializer.addOnSpatializerStateChangedListener(new f60(handler, (byte) 0), qraVar);
+    public /* synthetic */ rra(dsa dsaVar, byte b) {
+        this.a = b;
+        this.b = dsaVar;
     }
 
-    public final boolean a(i10 i10Var, qq4 qq4Var) {
-        int i;
-        if (this.a == null || !this.b || !c() || !d()) {
-            return false;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        bsa bsaVar;
+        byte b = this.a;
+        dsa dsaVar = this.b;
+        switch (b) {
+            case 0:
+                if (dsaVar.T.getAlpha() >= 1.0f) {
+                    dsaVar.k0.run();
+                    break;
+                }
+                break;
+            case 1:
+                if (dsaVar.T.getAlpha() >= 1.0f) {
+                    dsaVar.k0.run();
+                    break;
+                }
+                break;
+            case 2:
+                dsaVar.c((tra) view);
+                break;
+            case 3:
+                dsaVar.c((tra) view);
+                break;
+            default:
+                bsa bsaVar2 = (bsa) view;
+                if (!bsaVar2.n) {
+                    cwc cwcVar = bsaVar2.r;
+                    if (cwcVar == null) {
+                        cwcVar = null;
+                    }
+                    boolean z = true;
+                    if (cwcVar != null && !bsaVar2.s) {
+                        bsaVar2.a(null, true);
+                        dsaVar.e(true);
+                        break;
+                    } else {
+                        int i = 0;
+                        while (true) {
+                            bsa[] bsaVarArr = dsaVar.n;
+                            if (i < bsaVarArr.length && (bsaVar = bsaVarArr[i]) != view) {
+                                if (bsaVar != null) {
+                                    cwc cwcVar2 = bsaVar.r;
+                                    if (cwcVar2 == null) {
+                                        cwcVar2 = null;
+                                    }
+                                    if (cwcVar2 != null) {
+                                        z = false;
+                                    }
+                                }
+                                i++;
+                            }
+                        }
+                        dsaVar.j0.a(new qe9(dsaVar, bsaVar2, (byte) 17), Boolean.valueOf(z));
+                        break;
+                    }
+                } else {
+                    Runnable runnable = dsaVar.l0;
+                    if (runnable != null) {
+                        runnable.run();
+                        break;
+                    }
+                }
+                break;
         }
-        String str = qq4Var.t;
-        int i2 = qq4Var.N;
-        if (Objects.equals(str, "audio/eac3-joc")) {
-            if (i2 == 16) {
-                i = 12;
-            }
-            i = i2;
-        } else if (Objects.equals(str, "audio/iamf")) {
-            if (i2 == -1) {
-                i = 6;
-            }
-            i = i2;
-        } else {
-            if (Objects.equals(str, "audio/ac4") && (i2 == 18 || i2 == 21)) {
-                i = 24;
-            }
-            i = i2;
-        }
-        int i3 = qq4Var.O;
-        if (i3 == -1 || i2 != i) {
-            i3 = pjf.v(i);
-        }
-        if (i3 == 0) {
-            return false;
-        }
-        AudioFormat.Builder channelMask = new AudioFormat.Builder().setEncoding(2).setChannelMask(i3);
-        int i4 = qq4Var.P;
-        if (i4 != -1) {
-            channelMask.setSampleRate(i4);
-        }
-        Spatializer spatializer = this.a;
-        spatializer.getClass();
-        return spatializer.canBeSpatialized(i10Var.b(), channelMask.build());
-    }
-
-    public final List b() {
-        if (this.a == null || !this.b || !c() || !d()) {
-            mp4 mp4Var = vr5.b;
-            return wd9.e;
-        }
-        if (Build.VERSION.SDK_INT < 36) {
-            return vr5.u(Integer.valueOf(ws7.a4));
-        }
-        Spatializer spatializer = this.a;
-        spatializer.getClass();
-        return spatializer.getSpatializedChannelMasks();
-    }
-
-    public final boolean c() {
-        Spatializer spatializer = this.a;
-        return spatializer != null && spatializer.isAvailable();
-    }
-
-    public final boolean d() {
-        Spatializer spatializer = this.a;
-        return spatializer != null && spatializer.isEnabled();
-    }
-
-    public final void e() {
-        qra qraVar;
-        Handler handler;
-        Spatializer spatializer = this.a;
-        if (spatializer == null || (qraVar = this.d) == null || (handler = this.c) == null) {
-            return;
-        }
-        spatializer.removeOnSpatializerStateChangedListener(qraVar);
-        handler.removeCallbacksAndMessages(null);
     }
 }

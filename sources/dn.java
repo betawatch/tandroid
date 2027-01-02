@@ -4,13 +4,13 @@ import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public class dn extends Drawable {
     public final Drawable a;
     public final int b;
     public final int c;
-    public int d = ws7.d4;
+    public int d = jq7.d4;
 
     public dn(int i, int i2, Drawable drawable) {
         this.a = drawable;

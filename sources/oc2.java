@@ -3,95 +3,130 @@
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.HashSet;
+import android.text.Layout;
+import android.text.Spannable;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class oc2 extends View implements tue {
-    public final ghf a;
-    public final qca b;
-    public int c;
-    public int d;
-    public ac2 e;
-    public float f;
-    public int h;
+public final class oc2 extends pl1 {
+    public StaticLayout B0;
+    public int C0;
+    public final RectF D0;
 
-    public oc2(Context context, wue wueVar) {
-        super(context);
-        this.b = new qca(wueVar);
-        ghf ghfVar = new ghf();
-        this.a = ghfVar;
-        ghfVar.setCallback(this);
-        ghfVar.n = rf6.M0(2131743240, null);
-        ghfVar.o = rf6.M0(2131743241, null);
-        ghfVar.p = rf6.M0(2131743239, null);
-        ghfVar.j = new p92(this, (byte) 1);
+    public oc2(ave aveVar, Context context, boolean z) {
+        super(aveVar, context, z);
+        this.D0 = new RectF();
     }
 
-    public final void a(Canvas canvas) {
-        float measuredWidth = getMeasuredWidth();
-        float f = this.h;
-        float f2 = this.f;
-        qca qcaVar = this.b;
-        qcaVar.c(measuredWidth, f, 0.0f, f2);
-        RectF rectF = pm.P;
-        rectF.set(pm.M(18.0f), pm.M(6.0f), pm.M(18.0f) + this.c, pm.M(6.0f) + this.d);
-        canvas.drawRoundRect(rectF, pm.M(18.0f), pm.M(18.0f), qcaVar.b(1.0f, 1));
+    public static CharSequence i0(CharSequence charSequence, TextPaint textPaint) {
+        if (charSequence instanceof Spannable) {
+            Spannable spannable = (Spannable) charSequence;
+            for (iw3 iw3Var : (iw3[]) spannable.getSpans(0, spannable.length(), iw3.class)) {
+                spannable.removeSpan(iw3Var);
+            }
+        }
+        return lw3.n(charSequence, textPaint.getFontMetricsInt(), false, null, 0, 0.85f, 0);
     }
 
-    public final void b(float f, int i) {
-        this.f = f;
-        this.h = i;
+    @Override // pl1
+    public final StaticLayout A(int i, TextPaint textPaint, CharSequence charSequence) {
+        this.B0 = null;
+        this.C0 = 0;
+        if (!this.i0) {
+            return super.A(i, textPaint, charSequence);
+        }
+        CharSequence i0 = i0(charSequence, textPaint);
+        StaticLayout staticLayout = new StaticLayout(lw3.n(pm.X2(md6.M0(2131743717, null)), textPaint.getFontMetricsInt(), false, null, 0, 1.0f, 0), textPaint, i, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+        this.B0 = staticLayout;
+        this.C0 = pm.M(12.0f) + staticLayout.getHeight();
+        return new StaticLayout(i0, textPaint, i, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int M = pm.M(18.0f);
-        int M2 = pm.M(6.0f);
-        int M3 = pm.M(18.0f) + this.c;
-        int M4 = pm.M(6.0f) + this.d;
-        ghf ghfVar = this.a;
-        ghfVar.setBounds(M, M2, M3, M4);
-        ghfVar.draw(canvas);
+    @Override // pl1
+    public final void C(Canvas canvas) {
+        if (this.B0 == null) {
+            return;
+        }
+        canvas.save();
+        canvas.translate((getLayoutWidth() - this.B0.getWidth()) / 2, getTextY() - this.C0);
+        this.B0.draw(canvas);
+        canvas.restore();
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int M = size - pm.M(36.0f);
-        this.c = M;
-        int a = this.a.a(M);
-        this.d = a;
-        setMeasuredDimension(size, pm.M(12.0f) + a);
+    @Override // pl1
+    public final RectF L(int i) {
+        if (this.B0 == null) {
+            return null;
+        }
+        float measuredWidth = getMeasuredWidth() / 2;
+        float textWidth = (measuredWidth - (getTextWidth() / 2.0f)) - pm.M(17.0f);
+        float f = i;
+        float textWidth2 = (getTextWidth() / 2.0f) + measuredWidth + pm.M(17.0f);
+        float M = pm.M(28.0f) + getTextHeight() + i + this.C0;
+        RectF rectF = this.D0;
+        rectF.set(textWidth, f, textWidth2, M);
+        return rectF;
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.a.i.a(this, motionEvent);
+    @Override // pl1
+    public final int O(int i) {
+        if (this.i0) {
+            return Math.min(i - pm.M(this.L ? 28.0f : 82.0f), pm.M(272.0f));
+        }
+        return i;
     }
 
-    public void setDelegate(ac2 ac2Var) {
-        this.e = ac2Var;
+    @Override // pl1
+    public ImageReceiver getAvatarImage() {
+        return null;
     }
 
-    @Override // tue
-    public final void updateColors() {
-        this.a.b();
+    @Override // pl1
+    public int getCardExtraHeight() {
+        if (this.B0 == null) {
+            return 0;
+        }
+        return pm.M(24.0f) + this.C0;
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return super.verifyDrawable(drawable) || drawable == this.a;
+    @Override // pl1, am5
+    public float getCheckBoxTranslation() {
+        return 0.0f;
     }
 
-    @Override // tue
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // pl1
+    public f57 getCurrentPosition() {
+        return null;
     }
 
-    @Override // android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+    @Override // pl1
+    public s92 getItemType() {
+        return s92.O;
+    }
+
+    @Override // pl1
+    public int getLayoutHeight() {
+        return getMeasuredHeight();
+    }
+
+    @Override // pl1, am5
+    public float getSlidingOffsetX() {
+        return 0.0f;
+    }
+
+    @Override // pl1
+    public TextPaint getTextLayoutPaint() {
+        return this.i0 ? (TextPaint) P("paintChatActionText3") : super.getTextLayoutPaint();
+    }
+
+    @Override // pl1
+    public int getTextTopOffset() {
+        if (this.B0 == null) {
+            return 0;
+        }
+        return pm.M(11.0f) + this.C0;
     }
 }

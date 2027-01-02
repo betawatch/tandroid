@@ -1,83 +1,89 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.ImageView;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import android.graphics.drawable.BitmapDrawable;
+import android.net.Uri;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class ta8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ xb8 c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class ta8 extends e {
+    public Bitmap a;
+    public BitmapDrawable b;
+    public jp5 c;
+    public sa8 d;
+    public boolean e;
+    public boolean f;
 
-    public /* synthetic */ ta8(xb8 xb8Var, boolean z, byte b) {
-        this.a = b;
-        this.c = xb8Var;
-        this.b = z;
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        this.actionBar.setBackgroundColor(-13421773);
+        this.actionBar.L(-12763843, false);
+        this.actionBar.setTitleColor(-1);
+        this.actionBar.M(-1, false);
+        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.actionBar.setAllowOverlayTitle(true);
+        this.actionBar.setTitle(md6.M0(2131751621, null));
+        this.actionBar.setActionBarMenuOnItemClick(new kn5(this, (byte) 25));
+        this.actionBar.y().g(1, R.drawable.ic_ab_done, pm.M(56.0f), md6.M0(2131751277, null));
+        sa8 sa8Var = new sa8(this, context);
+        this.d = sa8Var;
+        this.fragmentView = sa8Var;
+        sa8Var.K = getArguments().getBoolean("freeform", false);
+        this.fragmentView.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
+        return this.fragmentView;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        float hideInterfaceAlpha;
-        byte b = this.a;
-        boolean z = this.b;
-        xb8 xb8Var = this.c;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    xb8Var.V2.setVisibility(8);
-                    xb8Var.V2.k();
-                    break;
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        int max;
+        if (this.a == null) {
+            String string = getArguments().getString("photoPath");
+            Uri uri = (Uri) getArguments().getParcelable("photoUri");
+            if (string == null) {
+                if (uri == null) {
+                    return false;
                 }
-                break;
-            default:
-                ucb ucbVar = xb8Var.g0;
-                c6 c6Var = xb8Var.c0;
-                ImageView imageView = xb8Var.b0;
-                ImageView imageView2 = xb8Var.a0;
-                ub8 ub8Var = xb8Var.S0;
-                xb8Var.H3 = z ? 1.0f : 0.0f;
-                ub8Var.setTranslationY((-pm.M(8.0f)) * xb8Var.H3);
-                ub8Var.setAlpha(1.0f - xb8Var.H3);
-                imageView2.setTranslationY((-pm.M(8.0f)) * xb8Var.H3);
-                imageView2.setAlpha(1.0f - xb8Var.H3);
-                imageView.setTranslationY((-pm.M(8.0f)) * xb8Var.H3);
-                imageView.setAlpha(1.0f - xb8Var.H3);
-                c6Var.setTranslationY((-pm.M(8.0f)) * xb8Var.H3);
-                c6Var.setAlpha((1.0f - xb8Var.H3) * xb8Var.I2);
-                za8 za8Var = xb8Var.A1;
-                if (za8Var != null) {
-                    za8Var.setTranslationY(pm.M(8.0f) * xb8Var.H3);
-                    xb8Var.A1.setAlpha(1.0f - xb8Var.H3);
-                }
-                if (ucbVar != null) {
-                    ucbVar.setTranslationY((-pm.M(8.0f)) * xb8Var.H3);
-                    ucbVar.setAlpha(1.0f - xb8Var.H3);
-                }
-                xb8Var.o0.setAlpha(1.0f - xb8Var.H3);
-                tb8 tb8Var = xb8Var.u1;
-                float f = tb8Var != null ? ((web) tb8Var).d.Z : 0.0f;
-                hideInterfaceAlpha = xb8Var.getHideInterfaceAlpha();
-                za8 za8Var2 = xb8Var.h0;
-                if (za8Var2 != null) {
-                    za8Var2.setAlpha((1.0f - xb8Var.H3) * (1.0f - f) * hideInterfaceAlpha);
-                }
-                ImageView imageView3 = xb8Var.r0;
-                if (imageView3 != null) {
-                    imageView3.setAlpha((1.0f - xb8Var.H3) * (1.0f - f) * hideInterfaceAlpha);
-                }
-                za8 za8Var3 = xb8Var.t0;
-                if (za8Var3 != null) {
-                    za8Var3.setAlpha((1.0f - xb8Var.H3) * (1.0f - f) * hideInterfaceAlpha);
-                }
-                wa8 wa8Var = xb8Var.F1;
-                if (wa8Var != null) {
-                    wa8Var.setAlpha(1.0f - xb8Var.H3);
-                    xb8Var.invalidate();
-                }
-                xb8Var.G0.invalidate();
-                break;
+            } else if (!op1.u(string)) {
+                return false;
+            }
+            if (pm.S1()) {
+                max = pm.M(520.0f);
+            } else {
+                Point point = pm.q;
+                max = Math.max(point.x, point.y);
+            }
+            float f = max;
+            Bitmap H = uo5.H(string, uri, f, f, true);
+            this.a = H;
+            if (H == null) {
+                return false;
+            }
         }
+        this.b = new BitmapDrawable(this.a);
+        super.onFragmentCreate();
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        Bitmap bitmap = this.a;
+        if (bitmap != null && !this.e) {
+            bitmap.recycle();
+            this.a = null;
+        }
+        this.b = null;
     }
 }

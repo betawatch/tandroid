@@ -1,30 +1,53 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.os.Build;
+import java.util.Locale;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class f21 {
-    public static final f21 a;
-    public static final f21 b;
-    public static final f21 c;
-    public static final /* synthetic */ f21[] d;
+public abstract class f21 {
+    public static final /* synthetic */ int a = 0;
 
     static {
-        f21 f21Var = new f21("SUSPEND", 0);
-        a = f21Var;
-        f21 f21Var2 = new f21("DROP_OLDEST", 1);
-        b = f21Var2;
-        f21 f21Var3 = new f21("DROP_LATEST", 2);
-        c = f21Var3;
-        d = new f21[]{f21Var, f21Var2, f21Var3};
+        if (Build.VERSION.SDK_INT >= 30) {
+            fia.g(30);
+            fia.g(31);
+            fia.g(33);
+            fia.g(1000000);
+        }
     }
 
-    public static f21 valueOf(String str) {
-        return (f21) Enum.valueOf(f21.class, str);
-    }
-
-    public static f21[] values() {
-        return (f21[]) d.clone();
+    public static final boolean a() {
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 33) {
+            return true;
+        }
+        if (i >= 32) {
+            String str = Build.VERSION.CODENAME;
+            str.getClass();
+            if (!"REL".equals(str)) {
+                Locale locale = Locale.ROOT;
+                String upperCase = str.toUpperCase(locale);
+                upperCase.getClass();
+                Integer num = upperCase.equals("BAKLAVA") ? r1 : null;
+                String upperCase2 = "Tiramisu".toUpperCase(locale);
+                upperCase2.getClass();
+                r1 = upperCase2.equals("BAKLAVA") ? 0 : null;
+                if (num != null) {
+                    if (r1 == null || num.intValue() >= r1.intValue()) {
+                        return true;
+                    }
+                } else if (r1 == null) {
+                    String upperCase3 = str.toUpperCase(locale);
+                    upperCase3.getClass();
+                    String upperCase4 = "Tiramisu".toUpperCase(locale);
+                    upperCase4.getClass();
+                    if (upperCase3.compareTo(upperCase4) >= 0) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 }

@@ -1,110 +1,61 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import android.net.Uri;
+import android.text.TextUtils;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class no7 extends sy0 {
-    public final tr1 k1;
-    public final ArrayList l1;
-    public boolean m1;
-    public FrameLayout n1;
-    public Integer o1;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class no7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m7g b;
+    public final /* synthetic */ String c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public no7(Context context, wue wueVar, View... viewArr) {
-        super(1, wueVar, context, true);
-        List asList = Arrays.asList(viewArr);
-        ArrayList arrayList = new ArrayList();
-        this.l1 = arrayList;
-        if (asList != null) {
-            arrayList.addAll(asList);
-        }
-        lo7 lo7Var = new lo7(this, context);
-        this.b = lo7Var;
-        tr1 tr1Var = new tr1((byte) 4, context, this);
-        this.k1 = tr1Var;
-        int i = this.v0;
-        tr1Var.setPadding(i, 0, i, pm.n);
-        lo7Var.addView(tr1Var, g2i.e(-1, -1, ws7.D1));
+    public /* synthetic */ no7(m7g m7gVar, String str, byte b) {
+        this.a = b;
+        this.b = m7gVar;
+        this.c = str;
     }
 
-    public final void A0(LinearLayout linearLayout) {
-        FrameLayout frameLayout = this.n1;
-        if (frameLayout == null) {
-            FrameLayout frameLayout2 = new FrameLayout(getContext());
-            this.n1 = frameLayout2;
-            frameLayout2.setClipChildren(false);
-            this.n1.setClipToPadding(false);
-            this.b.addView(this.n1, g2i.e(-1, -2, 80));
-        } else {
-            frameLayout.removeAllViews();
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                this.b.V(new b3g(this.c));
+                break;
+            case 1:
+                m7g m7gVar = this.b;
+                String str = this.c;
+                String str2 = (String) m7gVar.s().r4.Y1.g;
+                if (TextUtils.isEmpty(str2)) {
+                    str2 = "https://tonviewer.com/";
+                } else if (!str2.endsWith("/")) {
+                    str2 = str2.concat("/");
+                }
+                i4h.w(((e) m7gVar.b).getContext(), str2 + Uri.encode(str), false);
+                break;
+            case 2:
+                m7g m7gVar2 = this.b;
+                String str3 = this.c;
+                m7gVar2.n();
+                i4h.u(((e) m7gVar2.b).getContext(), "https://fragment.com/username/".concat(str3));
+                break;
+            case 3:
+                i4h.u(((e) this.b.b).getContext(), "tel:".concat(this.c));
+                break;
+            case 4:
+                m7g m7gVar3 = this.b;
+                pm.g(this.c);
+                m7gVar3.p().i(md6.M0(2131746827, null)).j();
+                break;
+            case 5:
+                i4h.u(((e) this.b.b).getContext(), "tel:".concat(this.c));
+                break;
+            default:
+                m7g m7gVar4 = this.b;
+                pm.g(this.c);
+                m7gVar4.p().i(md6.M0(2131746827, null)).j();
+                break;
         }
-        this.n1.addView(linearLayout, g2i.e(-1, -2, 80));
-        tr1 tr1Var = this.k1;
-        int i = this.v0;
-        tr1Var.setPadding(i, 0, i, 0);
-        ((lo7) this.b).requestLayout();
-    }
-
-    @Override // sy0
-    public final boolean B(MotionEvent motionEvent) {
-        return this.k1.getCurrentPosition() == 0;
-    }
-
-    @Override // sy0, android.app.Dialog
-    public final void onBackPressed() {
-        tr1 tr1Var = this.k1;
-        if (tr1Var.getCurrentPosition() <= 0) {
-            super.onBackPressed();
-            return;
-        }
-        for (View view : tr1Var.getViewPages()) {
-            if (view != null) {
-                pm.x1(view);
-            }
-        }
-        tr1Var.C(tr1Var.getCurrentPosition() - 1);
-    }
-
-    @Override // sy0, android.app.Dialog
-    public final void show() {
-        if (!this.m1) {
-            this.m1 = true;
-            this.k1.setAdapter(new vm2(this, (byte) 3));
-        }
-        super.show();
-        Integer num = this.o1;
-        if (num != null) {
-            t0(num.intValue());
-        }
-    }
-
-    public final void y0(mo7 mo7Var) {
-        this.l1.add(mo7Var);
-        if (this.m1) {
-            tr1 tr1Var = this.k1;
-            tr1Var.B(false);
-            tr1Var.l(false);
-        }
-    }
-
-    @Override // sy0
-    public final boolean z() {
-        return this.k1.getCurrentPosition() == 0;
-    }
-
-    public final void z0(int i) {
-        this.o1 = Integer.valueOf(i);
-        o0(i);
-        E(i);
-        ((lo7) this.b).invalidate();
     }
 }

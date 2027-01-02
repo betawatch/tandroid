@@ -1,32 +1,52 @@
 // default package
 
-import android.content.Context;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public abstract class qi2 extends erf {
-    public pi2 A0;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class qi2 extends e4 {
+    public static final Parcelable.Creator<qi2> CREATOR = new ty6((byte) 28);
+    public final int a;
+    public final String b;
 
-    public qi2(Context context) {
-        super(context);
-        b(new oi2((ey8) this, (byte) 0));
+    public qi2(int i, String str) {
+        this.a = i;
+        this.b = str;
     }
 
-    public void setAdapter(pi2 pi2Var) {
-        this.A0 = pi2Var;
-        super.setAdapter((y08) pi2Var);
-        if (pi2Var != null) {
-            x(pi2Var.j(), false);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (!(obj instanceof qi2)) {
+            return false;
+        }
+        qi2 qi2Var = (qi2) obj;
+        return qi2Var.a == this.a && y5i.a(qi2Var.b, this.b);
     }
 
-    @Override // erf
-    @Deprecated
-    public void setAdapter(y08 y08Var) {
-        if (y08Var instanceof pi2) {
-            setAdapter((pi2) y08Var);
-        } else {
-            h58.d();
-        }
+    public final int hashCode() {
+        return this.a;
+    }
+
+    public final String toString() {
+        int i = this.a;
+        int length = String.valueOf(i).length();
+        String str = this.b;
+        StringBuilder sb = new StringBuilder(length + 1 + String.valueOf(str).length());
+        sb.append(i);
+        sb.append(":");
+        sb.append(str);
+        return sb.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9i.r(parcel, 20293);
+        c9i.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        c9i.l(parcel, 2, this.b);
+        c9i.s(parcel, r);
     }
 }

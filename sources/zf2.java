@@ -1,66 +1,35 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class zf2 implements bg2 {
-    public final /* synthetic */ ig2 a;
+public final class zf2 extends qh2 {
+    public final /* synthetic */ byte i = 1;
 
-    public zf2(ig2 ig2Var) {
-        this.a = ig2Var;
+    public /* synthetic */ zf2(float f, float f2, int i) {
+        super(f, f2, i);
     }
 
-    @Override // bg2
-    public final void a(s8d s8dVar) {
-        this.a.D0(s8dVar);
-    }
-
-    @Override // bg2
-    public final void b(long j) {
-        ig2 ig2Var = this.a;
-        gg7 messagesController = ig2Var.getMessagesController();
-        ArrayList arrayList = ig2Var.I;
-        bm6 bm6Var = ig2Var.N;
-        s8d b2 = messagesController.b2(Long.valueOf(j));
-        if (b2 != null) {
-            pm.i3(new sa2(this, b2, (byte) 16), 200L);
-        }
-        if (bm6Var.f(j) == null) {
-            cg2 I0 = ig2Var.I0();
-            TLRPC.TL_channelParticipantAdmin tL_channelParticipantAdmin = new TLRPC.TL_channelParticipantAdmin();
-            wnc wncVar = new wnc();
-            tL_channelParticipantAdmin.peer = wncVar;
-            wncVar.user_id = b2.id;
-            tL_channelParticipantAdmin.date = ig2Var.getConnectionsManager().getCurrentTime();
-            tL_channelParticipantAdmin.promoted_by = zhf.h(ig2Var.getAccountInstance().a).n;
-            arrayList.add(tL_channelParticipantAdmin);
-            bm6Var.k(b2.id, tL_channelParticipantAdmin);
-            Collections.sort(arrayList, new wa((byte) 26));
-            ig2Var.L0(I0);
+    @Override // qh2, android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        switch (this.i) {
+            case 0:
+                return (int) ((this.b * 2.0f) + this.a);
+            default:
+                return pm.M(26.0f);
         }
     }
 
-    @Override // bg2
-    public final void c(long j, TLObject tLObject) {
-        if (tLObject != null) {
-            ig2 ig2Var = this.a;
-            bm6 bm6Var = ig2Var.N;
-            ArrayList arrayList = ig2Var.I;
-            if (bm6Var.f(j) == null) {
-                cg2 I0 = ig2Var.I0();
-                arrayList.add(tLObject);
-                ig2Var.N.k(j, tLObject);
-                Collections.sort(arrayList, new wa((byte) 26));
-                ig2Var.L0(I0);
-            }
+    @Override // qh2, android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        switch (this.i) {
+            case 0:
+                return (int) ((this.b * 2.0f) + this.a);
+            default:
+                return pm.M(26.0f);
         }
     }
 
-    @Override // bg2
-    public final void d(long j) {
+    public /* synthetic */ zf2(int i) {
+        super(i);
     }
 }

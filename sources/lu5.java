@@ -1,60 +1,71 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.Components.s;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class lu5 extends qu5 {
-    public ImageReceiver a;
-    public float b;
-    public final /* synthetic */ s c;
+public final class lu5 extends FrameLayout implements xue {
+    public final ImageView a;
+    public final TextView b;
+    public final TextView c;
+    public int d;
+    public int e;
+    public final /* synthetic */ ou5 f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lu5(s sVar, Context context) {
+    public lu5(ou5 ou5Var, Context context) {
         super(context);
-        this.c = sVar;
-        setWillNotDraw(false);
+        this.f = ou5Var;
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setBackground(eve.J(46, eve.v0(null, eve.L7, false), eve.v0(null, eve.S7, false)));
+        imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        imageView.setImageResource(R.drawable.large_income);
+        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        addView(imageView, f2i.d(46, 46.0f, 19, 13.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        sr2.s(textView, 1, 16.0f);
+        fwe.X(textView, eve.A6, null);
+        addView(textView, f2i.d(-1, -2.0f, 51, 72.0f, 9.0f, 0.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        textView2.setTextSize(1, 14.0f);
+        fwe.X(textView2, eve.s6, null);
+        addView(textView2, f2i.d(-1, -2.0f, 51, 72.0f, 32.0f, 0.0f, 0.0f));
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        s sVar = this.c;
-        ju5 ju5Var = sVar.I;
-        ms9 ms9Var = sVar.H;
-        iu5 iu5Var = sVar.J;
-        super.dispatchDraw(canvas);
-        if (this.a == null) {
-            return;
-        }
-        float f = this.b;
-        if (f < 1.0f) {
-            this.b = Math.min(1.0f, f + 0.064f);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(58.0f), TLObject.FLAG_30));
+    }
+
+    @Override // xue
+    public final void updateColors() {
+        int v0 = eve.v0(null, eve.L7, false);
+        int v02 = eve.v0(null, eve.S7, false);
+        ImageView imageView = this.a;
+        if (imageView != null) {
+            if (v0 == this.d && v02 == this.e) {
+                return;
+            }
+            this.d = v0;
+            this.e = v02;
+            imageView.setBackground(eve.J(46, v0, v02));
             invalidate();
         }
-        canvas.save();
-        canvas.translate(iu5Var.getLeft() + ju5Var.getLeft() + ms9Var.getLeft(), iu5Var.getTop() + ju5Var.getTop() + ms9Var.getTop());
-        if (this.a.Q0 != iu5Var.getWidth()) {
-            float width = iu5Var.getWidth() / this.a.Q0;
-            canvas.scale(width, width);
-        }
-        ImageReceiver imageReceiver = this.a;
-        canvas.translate(-imageReceiver.O0, -imageReceiver.P0);
-        float alpha = this.a.getAlpha();
-        this.a.setAlpha(this.b);
-        this.a.g(canvas);
-        this.a.setAlpha(alpha);
-        canvas.restore();
     }
 
-    @Override // qu5
-    public final void setImageReceiver(ImageReceiver imageReceiver) {
-        if (this.a == null) {
-            this.b = 0.0f;
-        }
-        this.a = imageReceiver;
-        invalidate();
+    @Override // xue
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

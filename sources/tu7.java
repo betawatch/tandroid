@@ -1,15 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class tu7 {
-    public final long a;
-    public final long b;
-    public final boolean c;
+public interface tu7 {
+    long f(ab3 ab3Var);
 
-    public tu7(long j, long j2, boolean z) {
-        this.a = j;
-        this.b = j2;
-        this.c = z;
-    }
+    qy9 h();
+
+    void i(long j);
 }

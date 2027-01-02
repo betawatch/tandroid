@@ -1,244 +1,76 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Rect;
-import android.os.Build;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.Arrays;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
+import android.text.TextUtils;
+import j$.util.Objects;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class hqa extends FrameLayout implements tue {
-    public final wue a;
-    public final xo b;
-    public final xo c;
-    public final xo d;
-    public final i01 e;
-    public int f;
-    public int h;
-    public yjf n;
-    public gqa r;
-    public CharSequence s;
-    public float w;
-    public float x;
-    public ValueAnimator y;
+public final /* synthetic */ class hqa implements xjf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bta b;
+    public final /* synthetic */ bx7[] c;
+    public final /* synthetic */ kxc d;
 
-    public hqa(Context context, wue wueVar) {
-        super(context);
-        this.h = TLObject.FLAG_31;
-        this.x = -1.0f;
-        this.a = wueVar;
-        xo xoVar = new xo(context, true, true, true);
-        this.b = xoVar;
-        t43 t43Var = t43.h;
-        xoVar.b(0.3f, 220L, t43Var);
-        xoVar.setTextSize(pm.M(13.0f));
-        int i = ave.s6;
-        bwe.U(xoVar, i, wueVar);
-        xoVar.setGravity(3);
-        xoVar.setEmojiCacheType(19);
-        xoVar.setEmojiColor(-1);
-        xoVar.setImportantForAccessibility(2);
-        addView(xoVar, g2i.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
-        xo xoVar2 = new xo(context, false, true, true);
-        this.c = xoVar2;
-        xoVar2.b(0.3f, 220L, t43Var);
-        xoVar2.setTextSize(pm.M(13.0f));
-        xoVar2.setGravity(17);
-        bwe.U(xoVar2, ave.C6, wueVar);
-        xoVar2.setEmojiColor(-1);
-        xoVar2.setEmojiCacheType(19);
-        xoVar2.setImportantForAccessibility(2);
-        addView(xoVar2, g2i.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
-        xo xoVar3 = new xo(context, true, true, true);
-        this.d = xoVar3;
-        xoVar3.b(0.3f, 220L, t43Var);
-        xoVar3.setTextSize(pm.M(13.0f));
-        xoVar3.setGravity(5);
-        xoVar3.setTextColor(ave.u0(i, wueVar));
-        xoVar3.setEmojiColor(-1);
-        xoVar3.setEmojiCacheType(19);
-        xoVar3.setImportantForAccessibility(2);
-        addView(xoVar3, g2i.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
-        i01 i01Var = new i01(context, false, wueVar, (byte) 2);
-        this.e = i01Var;
-        i01Var.setReportChanges(true);
-        i01Var.setDelegate(new m59(this, (byte) 15));
-        addView(i01Var, g2i.d(-1, 38.0f, 55, 6.0f, 30.0f, 6.0f, 0.0f));
+    public /* synthetic */ hqa(bta btaVar, bx7[] bx7VarArr, kxc kxcVar, byte b) {
+        this.a = b;
+        this.b = btaVar;
+        this.c = bx7VarArr;
+        this.d = kxcVar;
     }
 
-    public static int[] a(int[] iArr, int i) {
-        boolean z = false;
-        int i2 = 0;
-        for (int i3 : iArr) {
-            if (i3 <= i) {
-                i2++;
-                if (i3 == i) {
-                    z = true;
-                }
-            }
-        }
-        if (!z) {
-            i2++;
-        }
-        if (i2 == iArr.length) {
-            return iArr;
-        }
-        int[] iArr2 = new int[i2];
-        int i4 = 0;
-        for (int i5 : iArr) {
-            if (i5 <= i) {
-                iArr2[i4] = i5;
-                i4++;
-            }
-        }
-        if (!z) {
-            iArr2[i4] = i;
-        }
-        return iArr2;
-    }
-
-    public final float b(int i) {
-        gqa gqaVar = this.r;
-        if (gqaVar.c != null) {
-            int i2 = 1;
-            while (true) {
-                gqa gqaVar2 = this.r;
-                int[] iArr = gqaVar2.c;
-                if (i2 >= iArr.length) {
-                    gqaVar = gqaVar2;
+    @Override // xjf
+    public final void a(Object obj) {
+        byte b = this.a;
+        bx7[] bx7VarArr = this.c;
+        bta btaVar = this.b;
+        byte b2 = 8;
+        Long l = (Long) obj;
+        switch (b) {
+            case 0:
+                bx7VarArr[0].dismiss();
+                Context context = btaVar.getContext();
+                int i = btaVar.a;
+                long longValue = l.longValue();
+                ave aveVar = btaVar.K0;
+                e61 e61Var = btaVar.e2;
+                Objects.requireNonNull(e61Var);
+                w57 w57Var = new w57(e61Var, (byte) 8);
+                d41 j = btaVar.j();
+                opa opaVar = new opa(btaVar, b2);
+                HashMap hashMap = ww7.a;
+                kxc kxcVar = this.d;
+                if (kxcVar != null && !TextUtils.isEmpty(kxcVar.slug)) {
+                    kje kjeVar = new kje();
+                    kjeVar.slug = kxcVar.slug;
+                    kjeVar.amount = longValue;
+                    String j2 = ww7.j(kxcVar);
+                    ww7.s(context, i, kjeVar, kxcVar.onchain_sale ? Boolean.valueOf(kxcVar.fixed_sale) : null, aveVar, w57Var, j, new mw7(longValue, kxcVar, context, i, aveVar, j2, opaVar), null);
                     break;
                 }
-                int i3 = iArr[i2 - 1];
-                int i4 = iArr[i2];
-                if (i >= i3 && i <= i4) {
-                    return (1.0f / (iArr.length - 1)) * ((Math.round(((i - i3) / (i4 - i3)) * gqaVar2.d) / this.r.d) + r4);
-                }
-                i2++;
-            }
-        }
-        return Utilities.l((i - gqaVar.b()) / (this.r.a() - this.r.b()));
-    }
-
-    public final int c(int i) {
-        if (this.r.c != null) {
-            int i2 = 1;
-            while (true) {
-                int[] iArr = this.r.c;
-                if (i2 >= iArr.length) {
+                break;
+            default:
+                bx7VarArr[0].dismiss();
+                Context context2 = btaVar.getContext();
+                int i2 = btaVar.a;
+                long longValue2 = l.longValue();
+                ave aveVar2 = btaVar.K0;
+                e61 e61Var2 = btaVar.e2;
+                Objects.requireNonNull(e61Var2);
+                w57 w57Var2 = new w57(e61Var2, (byte) 8);
+                d41 j3 = btaVar.j();
+                opa opaVar2 = new opa(btaVar, (byte) 9);
+                HashMap hashMap2 = ww7.a;
+                kxc kxcVar2 = this.d;
+                if (!TextUtils.isEmpty(kxcVar2.slug)) {
+                    kje kjeVar2 = new kje();
+                    kjeVar2.slug = kxcVar2.slug;
+                    kjeVar2.amount = longValue2;
+                    ww7.s(context2, i2, kjeVar2, Boolean.TRUE, aveVar2, w57Var2, j3, new mw7(kxcVar2, longValue2, context2, i2, aveVar2, ww7.j(kxcVar2), opaVar2), null);
                     break;
                 }
-                int i3 = i2 - 1;
-                int i4 = iArr[i3];
-                int i5 = iArr[i2];
-                if (i >= i4 && i <= i5) {
-                    return i3;
-                }
-                i2++;
-            }
+                break;
         }
-        return i;
-    }
-
-    public final void d(int i, gqa gqaVar, yjf yjfVar) {
-        this.f = i;
-        this.r = gqaVar;
-        this.n = yjfVar;
-        this.e.e(false, b(i));
-        e(i, false);
-    }
-
-    public final void e(int i, boolean z) {
-        gqa gqaVar = this.r;
-        if (gqaVar == null || gqaVar.e == null) {
-            return;
-        }
-        xo xoVar = this.b;
-        xoVar.a();
-        xo xoVar2 = this.d;
-        xoVar2.a();
-        xo xoVar3 = this.c;
-        xoVar3.a();
-        xoVar3.c((CharSequence) this.r.e.h(0, Integer.valueOf(i)), z, true);
-        xoVar.c((CharSequence) this.r.e.h(-1, Integer.valueOf(this.r.b())), z, true);
-        xoVar2.c((CharSequence) this.r.e.h(1, Integer.valueOf(this.r.a())), z, true);
-        xoVar2.c.v(ave.u0(i >= this.r.a() ? ave.C6 : ave.s6, this.a), z);
-        xoVar2.invalidate();
-        float f = i >= this.r.a() ? 1.0f : 0.0f;
-        if (Math.abs(this.x - f) >= 0.01f) {
-            ValueAnimator valueAnimator = this.y;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.y = null;
-            }
-            this.x = f;
-            if (z) {
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(this.w, f);
-                this.y = ofFloat;
-                ofFloat.addUpdateListener(new f2a(this, (byte) 15));
-                this.y.addListener(new v7(this, f, (byte) 7));
-                this.y.setDuration(240L);
-                this.y.start();
-                return;
-            }
-            ColorMatrix colorMatrix = new ColorMatrix();
-            this.w = f;
-            colorMatrix.setSaturation(f);
-            if (ave.I.o()) {
-                pm.h(colorMatrix, (1.0f - this.w) * (-0.3f));
-            }
-            xoVar2.setEmojiColorFilter(new ColorMatrixColorFilter(colorMatrix));
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(75.0f), TLObject.FLAG_30));
-        if (Build.VERSION.SDK_INT >= 29) {
-            setSystemGestureExclusionRects(Arrays.asList(new Rect(0, 0, pm.M(80.0f), getMeasuredHeight()), new Rect(getMeasuredWidth() - pm.M(80.0f), 0, getMeasuredWidth(), getMeasuredHeight())));
-        }
-    }
-
-    public void setLabel(CharSequence charSequence) {
-        this.s = charSequence;
-    }
-
-    public void setMinValueAllowed(int i) {
-        this.h = i;
-        if (this.f < i) {
-            this.f = i;
-        }
-        if (this.r == null) {
-            return;
-        }
-        this.e.setMinProgress(b(i));
-        e(this.f, false);
-        invalidate();
-    }
-
-    @Override // tue
-    public final void updateColors() {
-        xo xoVar;
-        try {
-            gqa gqaVar = this.r;
-            if (gqaVar == null || (xoVar = this.d) == null) {
-                return;
-            }
-            xoVar.c.v(ave.u0(this.f >= gqaVar.a() ? ave.C6 : ave.s6, this.a), false);
-            xoVar.invalidate();
-        } catch (Exception e) {
-            qe4.g(e, true);
-        }
-    }
-
-    @Override // tue
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

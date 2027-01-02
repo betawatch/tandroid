@@ -1,46 +1,42 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class puf implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ VoIPService b;
-    public final /* synthetic */ TLObject c;
-    public final /* synthetic */ jxb d;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ ArrayList e;
+    public final /* synthetic */ String f;
 
-    public /* synthetic */ puf(jxb jxbVar, VoIPService voIPService, TLObject tLObject) {
-        this.a = (byte) 1;
+    public /* synthetic */ puf(VoIPService voIPService, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, String str, byte b) {
+        this.a = b;
         this.b = voIPService;
-        this.c = tLObject;
-        this.d = jxbVar;
+        this.c = arrayList;
+        this.d = arrayList2;
+        this.e = arrayList3;
+        this.f = str;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TLObject tLObject = this.c;
-        jxb jxbVar = this.d;
+        String str = this.f;
+        ArrayList arrayList = this.e;
+        ArrayList arrayList2 = this.d;
+        ArrayList arrayList3 = this.c;
         VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$acceptIncomingCall$98(jxbVar, tLObject);
-                break;
-            case 1:
-                voIPService.lambda$startGroupCheckShortpoll$64(tLObject, jxbVar);
+                voIPService.lambda$startConferenceGroupCall$50(arrayList3, arrayList2, arrayList, str);
                 break;
             default:
-                voIPService.lambda$processAcceptedCall$22(jxbVar, tLObject);
+                voIPService.lambda$startConferenceGroupCall$42(arrayList3, arrayList2, arrayList, str);
                 break;
         }
-    }
-
-    public /* synthetic */ puf(VoIPService voIPService, jxb jxbVar, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.d = jxbVar;
-        this.c = tLObject;
     }
 }

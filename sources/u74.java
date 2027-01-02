@@ -1,28 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class u74 implements mb6 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e84 b;
+import java.util.Collections;
+import java.util.Map;
 
-    public /* synthetic */ u74(e84 e84Var, byte b) {
-        this.a = b;
-        this.b = e84Var;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class u74 {
+    public static volatile u74 a;
+    public static final u74 b;
+
+    static {
+        u74 u74Var = new u74();
+        Map map = Collections.EMPTY_MAP;
+        b = u74Var;
     }
 
-    @Override // mb6
-    public final void invoke(Object obj) {
-        byte b = this.a;
-        e84 e84Var = this.b;
-        ll8 ll8Var = (ll8) obj;
-        switch (b) {
-            case 2:
-                ll8Var.L(e84Var.P);
-                break;
-            default:
-                ll8Var.C(e84Var.R);
-                break;
+    public static u74 a() {
+        u74 u74Var;
+        hy8 hy8Var = hy8.c;
+        u74 u74Var2 = a;
+        if (u74Var2 != null) {
+            return u74Var2;
         }
+        synchronized (u74.class) {
+            u74Var = a;
+            if (u74Var == null) {
+                Class cls = t74.a;
+                u74 u74Var3 = null;
+                if (cls != null) {
+                    try {
+                        u74Var3 = (u74) cls.getDeclaredMethod("getEmptyRegistry", null).invoke(null, null);
+                    } catch (Exception unused) {
+                    }
+                }
+                u74Var = u74Var3 != null ? u74Var3 : b;
+                a = u74Var;
+            }
+        }
+        return u74Var;
     }
 }

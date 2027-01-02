@@ -1,55 +1,90 @@
 // default package
 
-import android.graphics.Point;
+import android.graphics.Bitmap;
 import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.RemoteException;
+import android.util.Log;
+import android.util.SparseArray;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class sg0 extends e4 {
-    public static final Parcelable.Creator<sg0> CREATOR = new bng((byte) 14);
-    public kg0 H;
-    public byte[] I;
-    public boolean J;
-    public int a;
-    public String b;
-    public String c;
-    public int d;
-    public Point[] e;
-    public lg0 f;
-    public og0 h;
-    public pg0 n;
-    public rg0 r;
-    public qg0 s;
-    public mg0 w;
-    public ig0 x;
-    public jg0 y;
+public final class sg0 extends i13 {
+    public final wog b;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        int i2 = this.a;
-        o8i.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        o8i.l(parcel, 3, this.b);
-        o8i.l(parcel, 4, this.c);
-        int i3 = this.d;
-        o8i.q(parcel, 5, 4);
-        parcel.writeInt(i3);
-        o8i.o(parcel, 6, this.e, i);
-        o8i.k(parcel, 7, this.f, i);
-        o8i.k(parcel, 8, this.h, i);
-        o8i.k(parcel, 9, this.n, i);
-        o8i.k(parcel, 10, this.r, i);
-        o8i.k(parcel, 11, this.s, i);
-        o8i.k(parcel, 12, this.w, i);
-        o8i.k(parcel, 13, this.x, i);
-        o8i.k(parcel, 14, this.y, i);
-        o8i.k(parcel, 15, this.H, i);
-        o8i.c(parcel, 16, this.I);
-        boolean z = this.J;
-        o8i.q(parcel, 17, 4);
-        parcel.writeInt(z ? 1 : 0);
-        o8i.s(parcel, r);
+    public sg0(wog wogVar) {
+        super((byte) 2);
+        this.b = wogVar;
+    }
+
+    @Override // i13
+    public final void l() {
+        super.l();
+        this.b.l();
+    }
+
+    public final SparseArray q(qg2 qg2Var) {
+        rg0[] rg0VarArr;
+        if (qg2Var == null) {
+            ld6.l("No frame supplied.");
+            return null;
+        }
+        tpi b = tpi.b(qg2Var);
+        Bitmap bitmap = (Bitmap) qg2Var.d;
+        wog wogVar = this.b;
+        if (bitmap != null) {
+            if (wogVar.k()) {
+                try {
+                    xt7 xt7Var = new xt7(bitmap);
+                    bii biiVar = (bii) wogVar.m();
+                    c7i.h(biiVar);
+                    Parcel a = biiVar.a();
+                    int i = j0h.a;
+                    a.writeStrongBinder(xt7Var);
+                    j0h.a(a, b);
+                    Parcel S = biiVar.S(a, 2);
+                    rg0[] rg0VarArr2 = (rg0[]) S.createTypedArray(rg0.CREATOR);
+                    S.recycle();
+                    rg0VarArr = rg0VarArr2;
+                } catch (RemoteException e) {
+                    Log.e("BarcodeNativeHandle", "Error calling native barcode detector", e);
+                    rg0VarArr = new rg0[0];
+                }
+            } else {
+                rg0VarArr = new rg0[0];
+            }
+            if (rg0VarArr == null) {
+                ld6.l("Internal barcode detector error; check logcat output.");
+                return null;
+            }
+        } else {
+            ByteBuffer u = qg2Var.u();
+            c7i.h(u);
+            if (wogVar.k()) {
+                try {
+                    xt7 xt7Var2 = new xt7(u);
+                    bii biiVar2 = (bii) wogVar.m();
+                    c7i.h(biiVar2);
+                    Parcel a2 = biiVar2.a();
+                    int i2 = j0h.a;
+                    a2.writeStrongBinder(xt7Var2);
+                    j0h.a(a2, b);
+                    Parcel S2 = biiVar2.S(a2, 1);
+                    rg0[] rg0VarArr3 = (rg0[]) S2.createTypedArray(rg0.CREATOR);
+                    S2.recycle();
+                    rg0VarArr = rg0VarArr3;
+                } catch (RemoteException e2) {
+                    Log.e("BarcodeNativeHandle", "Error calling native barcode detector", e2);
+                    rg0VarArr = new rg0[0];
+                }
+            } else {
+                rg0VarArr = new rg0[0];
+            }
+        }
+        SparseArray sparseArray = new SparseArray(rg0VarArr.length);
+        for (rg0 rg0Var : rg0VarArr) {
+            sparseArray.append(rg0Var.b.hashCode(), rg0Var);
+        }
+        return sparseArray;
     }
 }

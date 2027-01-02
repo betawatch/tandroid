@@ -1,69 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class vr9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zr9 b;
+import android.os.Parcel;
+import android.os.ParcelFileDescriptor;
+import android.os.Parcelable;
+import com.google.android.gms.common.data.DataHolder;
 
-    public /* synthetic */ vr9(zr9 zr9Var, byte b) {
-        this.a = b;
-        this.b = zr9Var;
-    }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class vr9 extends e4 {
+    public static final Parcelable.Creator<vr9> CREATOR = new tuh((byte) 8);
+    public String a;
+    public DataHolder b;
+    public ParcelFileDescriptor c;
+    public long d;
+    public byte[] e;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        zr9 zr9Var = this.b;
-        switch (b) {
-            case 0:
-                if (zr9Var.W0) {
-                    try {
-                        if (zr9Var.Z == null) {
-                            zr9Var.Z = new y76();
-                        }
-                        if (zr9Var.p && zr9Var.Y == null) {
-                            zr9Var.Y = new ks9();
-                        }
-                        if (zr9Var.a0 == null) {
-                            zr9Var.a0 = new vt9();
-                            break;
-                        }
-                    } catch (RuntimeException e) {
-                        zr9Var.z(e);
-                        return;
-                    }
-                }
-                break;
-            case 1:
-                zr9Var.j();
-                break;
-            case 2:
-                zr9Var.L1 = 0L;
-                zr9Var.I();
-                break;
-            case 3:
-                zr9Var.j2 = false;
-                if (zr9Var.W0) {
-                    if (zr9Var.N0 && zr9Var.z0 != 0) {
-                        zr9Var.j();
-                        break;
-                    } else if (zr9Var.d0 != 0) {
-                        zr9Var.g();
-                        zr9Var.s();
-                        break;
-                    }
-                }
-                break;
-            case 4:
-                zr9Var.I();
-                break;
-            default:
-                if (zr9Var.z0 != 0) {
-                    zr9Var.y0 = true;
-                    break;
-                }
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9i.r(parcel, 20293);
+        c9i.l(parcel, 2, this.a);
+        c9i.k(parcel, 3, this.b, i);
+        c9i.k(parcel, 4, this.c, i);
+        long j = this.d;
+        c9i.q(parcel, 5, 8);
+        parcel.writeLong(j);
+        c9i.c(parcel, 6, this.e);
+        c9i.s(parcel, r);
+        this.c = null;
     }
 }

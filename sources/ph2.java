@@ -1,20 +1,57 @@
 // default package
 
-import android.content.ComponentName;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ph2 implements Comparable {
-    public final wma a;
-    public final ComponentName b;
+public final class ph2 {
+    public final RectF a = new RectF();
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public int[] i;
+    public int j;
+    public float k;
+    public float l;
+    public float m;
+    public boolean n;
+    Path o;
+    public float p;
+    public float q;
+    public int r;
+    public int s;
+    public int t;
+    public int u;
 
-    public ph2(wma wmaVar, ComponentName componentName) {
-        this.a = wmaVar;
-        this.b = componentName;
+    public ph2() {
+        Paint paint = new Paint();
+        this.b = paint;
+        Paint paint2 = new Paint();
+        this.c = paint2;
+        Paint paint3 = new Paint();
+        this.d = paint3;
+        this.e = 0.0f;
+        this.f = 0.0f;
+        this.g = 0.0f;
+        this.h = 5.0f;
+        this.p = 1.0f;
+        this.t = jq7.d4;
+        paint.setStrokeCap(Paint.Cap.SQUARE);
+        paint.setAntiAlias(true);
+        paint.setStyle(Paint.Style.STROKE);
+        paint2.setStyle(Paint.Style.FILL);
+        paint2.setAntiAlias(true);
+        paint3.setColor(0);
     }
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        return this.a.m - ((ph2) obj).a.m;
+    public final void a(int i) {
+        this.j = i;
+        this.u = this.i[i];
     }
 }

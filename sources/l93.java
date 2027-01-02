@@ -1,66 +1,116 @@
 // default package
 
-import android.content.res.Configuration;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class l93 implements j96 {
+    public final /* synthetic */ byte a;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class l93 extends View implements tue {
-    Path a;
-    public Paint b;
-    public boolean c;
-
-    @Override // android.view.View
-    public final void onConfigurationChanged(Configuration configuration) {
-        super.onConfigurationChanged(configuration);
-        requestLayout();
+    public /* synthetic */ l93(cl clVar) {
+        this.a = (byte) 13;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.drawPath(this.a, this.b);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(13.0f), TLObject.FLAG_30));
-        setTop(this.c);
-    }
-
-    public void setTop(boolean z) {
-        this.a.rewind();
-        this.c = z;
-        if (z) {
-            float M = pm.M(14.0f);
-            RectF rectF = pm.P;
-            rectF.set(0.0f, pm.M(4.0f), getMeasuredWidth(), pm.M(4.0f) + (getMeasuredHeight() << 1));
-            this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
-            return;
+    @Override // j96
+    public final void invoke(Object obj) {
+        dl dlVar = (dl) obj;
+        switch (this.a) {
+            case 0:
+                dlVar.getClass();
+                break;
+            case 1:
+                dlVar.getClass();
+                break;
+            case 2:
+                dlVar.getClass();
+                break;
+            case 3:
+                dlVar.getClass();
+                break;
+            case 4:
+                dlVar.getClass();
+                break;
+            case 5:
+                dlVar.getClass();
+                break;
+            case 6:
+                dlVar.getClass();
+                break;
+            case 7:
+                dlVar.getClass();
+                break;
+            case 8:
+                dlVar.getClass();
+                break;
+            case 9:
+                dlVar.getClass();
+                break;
+            case 10:
+                dlVar.getClass();
+                break;
+            case 11:
+                dlVar.getClass();
+                break;
+            case 12:
+                dlVar.getClass();
+                break;
+            case 13:
+                dlVar.getClass();
+                break;
+            case 14:
+                dlVar.getClass();
+                break;
+            case 15:
+                dlVar.getClass();
+                break;
+            case 16:
+                dlVar.getClass();
+                break;
+            case 17:
+                dlVar.getClass();
+                break;
+            case 18:
+                dlVar.getClass();
+                break;
+            case 19:
+                dlVar.getClass();
+                break;
+            case 20:
+                dlVar.getClass();
+                break;
+            case 21:
+                dlVar.getClass();
+                break;
+            case 22:
+                dlVar.getClass();
+                break;
+            case 23:
+                dlVar.getClass();
+                break;
+            case 24:
+                dlVar.getClass();
+                break;
+            case 25:
+                dlVar.getClass();
+                break;
+            case 26:
+                dlVar.getClass();
+                break;
+            case 27:
+                dlVar.getClass();
+                break;
+            case 28:
+                dlVar.getClass();
+                break;
+            default:
+                dlVar.getClass();
+                break;
         }
-        float M2 = pm.M(8.0f);
-        RectF rectF2 = pm.P;
-        rectF2.set(0.0f, ((-getMeasuredHeight()) << 1) - pm.M(4.0f), getMeasuredWidth(), getMeasuredHeight() - pm.M(4.0f));
-        this.a.addRoundRect(rectF2, M2, M2, Path.Direction.CW);
     }
 
-    @Override // tue
-    public final void updateColors() {
-        try {
-            this.b.setColor(ave.v0(null, ave.X5, false));
-            invalidate();
-        } catch (Exception e) {
-            qe4.g(e, true);
-        }
+    public /* synthetic */ l93(cl clVar, int i, byte b) {
+        this.a = b;
     }
 
-    @Override // tue
-    public final void addColorKeys(HashSet hashSet) {
+    public /* synthetic */ l93(cl clVar, String str, long j, long j2) {
+        this.a = (byte) 10;
     }
 }

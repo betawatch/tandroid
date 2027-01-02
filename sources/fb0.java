@@ -1,45 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class fb0 extends d03 {
-    public final gb0 a;
+public final class fb0 extends cz2 {
+    public final String a;
     public final String b;
-    public final String c;
-    public final long d;
 
-    public fb0(gb0 gb0Var, String str, String str2, long j) {
-        this.a = gb0Var;
-        this.b = str;
-        this.c = str2;
-        this.d = j;
+    public fb0(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof d03)) {
-            return false;
+        if (obj instanceof cz2) {
+            fb0 fb0Var = (fb0) ((cz2) obj);
+            if (this.a.equals(fb0Var.a) && this.b.equals(fb0Var.b)) {
+                return true;
+            }
         }
-        fb0 fb0Var = (fb0) ((d03) obj);
-        return this.a.equals(fb0Var.a) && this.b.equals(fb0Var.b) && this.c.equals(fb0Var.c) && this.d == fb0Var.d;
+        return false;
     }
 
     public final int hashCode() {
-        int hashCode = (((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003;
-        long j = this.d;
-        return hashCode ^ ((int) ((j >>> 32) ^ j));
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("RolloutAssignment{rolloutVariant=");
+        StringBuilder sb = new StringBuilder("RolloutVariant{rolloutId=");
         sb.append(this.a);
-        sb.append(", parameterKey=");
-        sb.append(this.b);
-        sb.append(", parameterValue=");
-        sb.append(this.c);
-        sb.append(", templateVersion=");
-        return zo6.r(sb, this.d, "}");
+        sb.append(", variantId=");
+        return b50.k(sb, this.b, "}");
     }
 }

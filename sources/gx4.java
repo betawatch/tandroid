@@ -1,86 +1,99 @@
 // default package
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.graphics.BlendMode;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.RecordingCanvas;
+import android.graphics.RenderNode;
+import android.graphics.RuntimeShader;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class gx4 {
-    public static final Pattern c = Pattern.compile("^ [0-9a-fA-F]{8} ([0-9a-fA-F]{8}) ([0-9a-fA-F]{8})");
-    public int a = -1;
-    public int b = -1;
+    public static String f;
+    public final Paint a;
+    public final Paint b;
+    public final RuntimeShader c;
+    public final RuntimeShader d;
+    public final RenderNode e;
 
-    public final boolean a(String str) {
-        Matcher matcher = c.matcher(str);
-        if (!matcher.find()) {
-            return false;
-        }
+    public gx4(RuntimeShader runtimeShader, RuntimeShader runtimeShader2) {
+        BlendMode blendMode;
+        Paint paint = new Paint();
+        this.a = paint;
+        Paint paint2 = new Paint();
+        this.b = paint2;
+        this.e = new RenderNode("giftClub");
+        this.c = runtimeShader;
+        this.d = runtimeShader2;
+        paint.setShader(runtimeShader);
+        paint2.setShader(runtimeShader2);
+        blendMode = BlendMode.PLUS;
+        paint2.setBlendMode(blendMode);
+    }
+
+    public static gx4 a() {
         try {
-            String group = matcher.group(1);
-            String str2 = pjf.a;
-            int parseInt = Integer.parseInt(group, 16);
-            int parseInt2 = Integer.parseInt(matcher.group(2), 16);
-            if (parseInt <= 0 && parseInt2 <= 0) {
-                return false;
+            if (f == null) {
+                f = pm.z2(null, R.raw.gift_light);
             }
-            this.a = parseInt;
-            this.b = parseInt2;
-            return true;
-        } catch (NumberFormatException unused) {
-            return false;
+            gd.c();
+            RuntimeShader e = gd.e(f);
+            gd.c();
+            RuntimeShader e2 = gd.e(f);
+            e.setFloatUniform("mode", 0.0f);
+            e2.setFloatUniform("mode", 1.0f);
+            RuntimeShader[] runtimeShaderArr = {e, e2};
+            for (int i = 0; i < 2; i++) {
+                RuntimeShader runtimeShader = runtimeShaderArr[i];
+                runtimeShader.setFloatUniform("music", 0.0f, 0.0f);
+                runtimeShader.setFloatUniform("fallback", 1.0f, 1.0f, 1.0f);
+                runtimeShader.setFloatUniform("dropCount", 0.0f);
+            }
+            return new gx4(e, e2);
+        } catch (Exception e3) {
+            xc4.g(e3, true);
+            return null;
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:30:0x007e, code lost:
-    
-        if (r0.apply(r6) == false) goto L25;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(ij7 ij7Var) {
-        gj7 gj7Var;
-        ij7Var.getClass();
-        tr5 p = vr5.p();
-        gj7[] gj7VarArr = ij7Var.a;
-        int length = gj7VarArr.length;
-        int i = 0;
-        while (true) {
-            gj7 gj7Var2 = null;
-            if (i >= length) {
-                break;
-            }
-            gj7 gj7Var3 = gj7VarArr[i];
-            if (mn2.class.isAssignableFrom(gj7Var3.getClass())) {
-                gj7 gj7Var4 = (gj7) mn2.class.cast(gj7Var3);
-                if (((mn2) gj7Var4).c.equals("iTunSMPB")) {
-                    gj7Var2 = gj7Var4;
-                }
-            }
-            if (gj7Var2 != null) {
-                p.c(gj7Var2);
-            }
-            i++;
+    public final void b(Canvas canvas, float f2, float f3, float f4) {
+        int ceil = (int) Math.ceil(f2 * 0.25f);
+        int ceil2 = (int) Math.ceil(f3 * 0.25f);
+        if (ceil <= 0 || ceil2 <= 0) {
+            return;
         }
-        mp4 listIterator = p.g().listIterator(0);
-        while (listIterator.hasNext()) {
-            if (a(((mn2) listIterator.next()).d)) {
-                return;
-            }
-        }
-        x10 x10Var = new x10((byte) 5);
-        tr5 p2 = vr5.p();
-        for (gj7 gj7Var5 : ij7Var.a) {
-            if (hv5.class.isAssignableFrom(gj7Var5.getClass())) {
-                gj7Var = (gj7) hv5.class.cast(gj7Var5);
-            }
-            gj7Var = null;
-            if (gj7Var != null) {
-                p2.c(gj7Var);
-            }
-        }
-        mp4 listIterator2 = p2.g().listIterator(0);
-        while (listIterator2.hasNext() && !a(((hv5) listIterator2.next()).d)) {
-        }
+        this.e.setPosition(0, 0, ceil, ceil2);
+        this.e.setUseCompositingLayer(true, null);
+        RecordingCanvas beginRecording = this.e.beginRecording(ceil, ceil2);
+        float f5 = 0.25f * f4;
+        beginRecording.scale(f5, f5);
+        beginRecording.drawRect(0.0f, 0.0f, f2 / f4, f3 / f4, this.a);
+        this.e.endRecording();
+        canvas.save();
+        canvas.scale(4.0f, 4.0f);
+        canvas.drawRenderNode(this.e);
+        canvas.restore();
+    }
+
+    public final void c(float f2, float f3, float f4, float f5, float f6, float f7, int i, float[] fArr, int i2) {
+        this.c.setFloatUniform("avatar", f2, f3, f4, f5);
+        this.c.setFloatUniform("music", f6, f7);
+        this.c.setFloatUniform("fallback", Color.red(i) / 255.0f, Color.green(i) / 255.0f, Color.blue(i) / 255.0f);
+        this.c.setFloatUniform("drops", fArr);
+        this.c.setFloatUniform("dropCount", i2);
+        this.a.setShader(this.c);
+    }
+
+    public final void d(float f2, float f3, float f4, float f5, int i, float[] fArr) {
+        this.d.setFloatUniform("avatar", f2, f3, f4, 0.0f);
+        this.d.setFloatUniform("drops", fArr);
+        this.d.setFloatUniform("dropCount", i);
+        RuntimeShader runtimeShader = this.d;
+        Paint paint = this.b;
+        paint.setShader(runtimeShader);
+        paint.setAlpha((int) (f5 * 255.0f));
     }
 }

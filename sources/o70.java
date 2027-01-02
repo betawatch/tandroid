@@ -1,32 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class o70 implements lw7 {
+public final class o70 implements vt7 {
     public static final o70 a = new o70();
-    public static final hd4 b = hd4.c("pid");
-    public static final hd4 c = hd4.c("processName");
-    public static final hd4 d = hd4.c("reasonCode");
-    public static final hd4 e = hd4.c("importance");
-    public static final hd4 f = hd4.c("pss");
-    public static final hd4 g = hd4.c("rss");
-    public static final hd4 h = hd4.c("timestamp");
-    public static final hd4 i = hd4.c("traceFile");
-    public static final hd4 j = hd4.c("buildIdMappingForArch");
+    public static final ob4 b = ob4.c("key");
+    public static final ob4 c = ob4.c("value");
 
-    @Override // u44
+    @Override // c34
     public final void a(Object obj, Object obj2) {
-        jz2 jz2Var = (jz2) obj;
-        mw7 mw7Var = (mw7) obj2;
-        mw7Var.e(b, ((ca0) jz2Var).a);
-        ca0 ca0Var = (ca0) jz2Var;
-        mw7Var.a(c, ca0Var.b);
-        mw7Var.e(d, ca0Var.c);
-        mw7Var.e(e, ca0Var.d);
-        mw7Var.g(f, ca0Var.e);
-        mw7Var.g(g, ca0Var.f);
-        mw7Var.g(h, ca0Var.g);
-        mw7Var.a(i, ca0Var.h);
-        mw7Var.a(j, ca0Var.i);
+        ky2 ky2Var = (ky2) obj;
+        wt7 wt7Var = (wt7) obj2;
+        wt7Var.a(b, ((da0) ky2Var).a);
+        wt7Var.a(c, ((da0) ky2Var).b);
     }
 }

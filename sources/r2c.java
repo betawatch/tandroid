@@ -1,52 +1,61 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class r2c extends g2c {
-    private int flags;
-    public TLRPC.TL_textWithEntities message;
-    public boolean show_name;
-    public String slug;
-    public h4c to_id;
-    public boolean ton;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public abstract class r2c extends TLObject {
+    public long access_hash;
+    public long channel_id;
+    public long chat_id;
+    public int msg_id;
+    public r2c peer;
+    public long user_id;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "inputInvoiceStarGiftResale";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.ton = TLObject.hasFlag(readInt32, 1);
-        this.show_name = TLObject.hasFlag(this.flags, 4);
-        this.slug = inputSerializedData.readString(z);
-        this.to_id = h4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.message = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    public static r2c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject v2cVar;
+        switch (i) {
+            case -1667893317:
+                v2cVar = new v2c();
+                break;
+            case -1468331492:
+                v2cVar = new c3c();
+                break;
+            case -1121318848:
+                v2cVar = new u2c();
+                break;
+            case -571955892:
+                v2cVar = new b3c();
+                break;
+            case 396093539:
+                v2cVar = new y2c();
+                break;
+            case 398123750:
+                v2cVar = new d3c();
+                break;
+            case 548253432:
+                v2cVar = new w2c();
+                break;
+            case 666680316:
+                v2cVar = new t2c();
+                break;
+            case 900291769:
+                v2cVar = new x2c();
+                break;
+            case 2072935910:
+                v2cVar = new e3c();
+                break;
+            case 2107670217:
+                v2cVar = new a3c();
+                break;
+            case 2134579434:
+                v2cVar = new z2c();
+                break;
+            default:
+                v2cVar = null;
+                break;
         }
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-374290856);
-        int flag = TLObject.setFlag(this.flags, 1, this.ton);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 4, this.show_name);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 2, this.message != null);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
-        outputSerializedData.writeString(this.slug);
-        this.to_id.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.message.serializeToStream(outputSerializedData);
-        }
+        return (r2c) TLObject.TLdeserialize("InputPeer", v2cVar, inputSerializedData, i, z);
     }
 }

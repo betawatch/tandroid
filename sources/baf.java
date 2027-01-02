@@ -1,34 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class baf extends ad3 {
-    public final /* synthetic */ paf F;
+public final /* synthetic */ class baf implements p06, o06 {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ qjf c;
 
-    public baf(paf pafVar) {
-        this.F = pafVar;
+    public /* synthetic */ baf(qjf qjfVar, String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = qjfVar;
     }
 
-    @Override // ad3
-    public final void O() {
-        this.F.b.invalidate();
+    @Override // p06
+    public final void a(String str) {
+        qaf.z0(this.a, str, this.b, this.c);
     }
 
-    @Override // ad3
-    public final void P(rc9 rc9Var) {
-        this.F.b.invalidate();
-    }
-
-    @Override // ad3, ipa
-    public final boolean q(rc9 rc9Var, rc9 rc9Var2, n59 n59Var, int i, int i2, int i3, int i4) {
-        paf pafVar = this.F;
-        yi8 yi8Var = pafVar.x1;
-        qfb qfbVar = pafVar.Q1;
-        if (qfbVar == null || rc9Var == rc9Var2 || rc9Var2.a != yi8Var || qfbVar.getParent() != yi8Var || pafVar.Q1.getVisibility() != 0) {
-            return super.q(rc9Var, rc9Var2, n59Var, i, i2, i3, i4);
-        }
-        d(rc9Var);
-        d(rc9Var2);
-        return false;
+    @Override // o06
+    public final void k(Exception exc) {
+        qaf.z0(this.a, "en", this.b, this.c);
     }
 }

@@ -1,74 +1,146 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.content.Context;
+import android.content.res.Resources;
+import android.net.Uri;
+import android.os.ParcelFileDescriptor;
+import android.os.Process;
+import android.os.StrictMode;
+import android.util.Log;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.MappedByteBuffer;
+import java.nio.channels.FileChannel;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public enum sei {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4),
-    h(5),
-    n(6),
-    r(7),
-    s(8),
-    w(9),
-    x(10),
-    y(11),
-    H(12),
-    I(13),
-    J(14),
-    K(15),
-    L(16),
-    M(17),
-    N(18),
-    O(19),
-    P(20),
-    Q(21),
-    R(22),
-    S(23),
-    T(24),
-    U(25),
-    V(26),
-    W(27),
-    X(28),
-    Y(29),
-    Z(30),
-    a0(31),
-    b0(32),
-    c0(33),
-    d0(34),
-    e0(35),
-    f0(36),
-    g0(37),
-    h0(38),
-    i0(39),
-    j0(40),
-    k0(41),
-    l0(42),
-    m0(43),
-    n0(44),
-    o0(45),
-    p0(46),
-    q0(47),
-    r0(48),
-    s0(49),
-    t0(50),
-    u0(51),
-    v0(52),
-    w0(53),
-    x0(54),
-    y0(55);
-
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    sei(int i) {
-        this.a = i;
+public abstract class sei {
+    public static boolean a(File file, Resources resources, int i) {
+        InputStream inputStream;
+        try {
+            inputStream = resources.openRawResource(i);
+        } catch (Throwable th) {
+            th = th;
+            inputStream = null;
+        }
+        try {
+            boolean b = b(file, inputStream);
+            if (inputStream != null) {
+                try {
+                    inputStream.close();
+                } catch (IOException unused) {
+                }
+            }
+            return b;
+        } catch (Throwable th2) {
+            th = th2;
+            if (inputStream != null) {
+                try {
+                    inputStream.close();
+                } catch (IOException unused2) {
+                }
+            }
+            throw th;
+        }
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return Integer.toString(this.a);
+    public static boolean b(File file, InputStream inputStream) {
+        FileOutputStream fileOutputStream;
+        StrictMode.ThreadPolicy allowThreadDiskWrites = StrictMode.allowThreadDiskWrites();
+        FileOutputStream fileOutputStream2 = null;
+        try {
+            try {
+                fileOutputStream = new FileOutputStream(file, false);
+            } catch (IOException e) {
+                e = e;
+            }
+        } catch (Throwable th) {
+            th = th;
+        }
+        try {
+            byte[] bArr = new byte[1024];
+            while (true) {
+                int read = inputStream.read(bArr);
+                if (read != -1) {
+                    fileOutputStream.write(bArr, 0, read);
+                } else {
+                    try {
+                        break;
+                    } catch (IOException unused) {
+                    }
+                }
+            }
+            fileOutputStream.close();
+            StrictMode.setThreadPolicy(allowThreadDiskWrites);
+            return true;
+        } catch (IOException e2) {
+            e = e2;
+            fileOutputStream2 = fileOutputStream;
+            Log.e("TypefaceCompatUtil", "Error copying resource contents to temp file: " + e.getMessage());
+            if (fileOutputStream2 != null) {
+                try {
+                    fileOutputStream2.close();
+                } catch (IOException unused2) {
+                }
+            }
+            StrictMode.setThreadPolicy(allowThreadDiskWrites);
+            return false;
+        } catch (Throwable th2) {
+            th = th2;
+            fileOutputStream2 = fileOutputStream;
+            if (fileOutputStream2 != null) {
+                try {
+                    fileOutputStream2.close();
+                } catch (IOException unused3) {
+                }
+            }
+            StrictMode.setThreadPolicy(allowThreadDiskWrites);
+            throw th;
+        }
+    }
+
+    public static File c(Context context) {
+        File cacheDir = context.getCacheDir();
+        if (cacheDir == null) {
+            return null;
+        }
+        String str = ".font" + Process.myPid() + "-" + Process.myTid() + "-";
+        for (int i = 0; i < 100; i++) {
+            File file = new File(cacheDir, dja.j(i, str));
+            if (file.createNewFile()) {
+                return file;
+            }
+        }
+        return null;
+    }
+
+    public static MappedByteBuffer d(Context context, Uri uri) {
+        ParcelFileDescriptor openFileDescriptor;
+        try {
+            openFileDescriptor = context.getContentResolver().openFileDescriptor(uri, "r", null);
+        } catch (IOException unused) {
+        }
+        if (openFileDescriptor == null) {
+            if (openFileDescriptor != null) {
+                openFileDescriptor.close();
+                return null;
+            }
+            return null;
+        }
+        try {
+            FileInputStream fileInputStream = new FileInputStream(openFileDescriptor.getFileDescriptor());
+            try {
+                FileChannel channel = fileInputStream.getChannel();
+                MappedByteBuffer map = channel.map(FileChannel.MapMode.READ_ONLY, 0L, channel.size());
+                fileInputStream.close();
+                openFileDescriptor.close();
+                return map;
+            } finally {
+            }
+        } finally {
+        }
     }
 }

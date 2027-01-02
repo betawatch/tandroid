@@ -1,27 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class eq5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fq5 b;
+import j$.util.Objects;
 
-    public /* synthetic */ eq5(fq5 fq5Var, byte b) {
-        this.a = b;
-        this.b = fq5Var;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class eq5 extends ugf {
+    public int b;
+    public Object c;
+    public final /* synthetic */ ugf d;
+
+    public eq5(ugf ugfVar) {
+        super((byte) 0);
+        this.d = ugfVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        fq5 fq5Var = this.b;
-        switch (b) {
-            case 0:
-                fq5Var.e.Q(true);
-                break;
-            default:
-                fq5Var.e.Q(true);
-                break;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b > 0 || this.d.hasNext();
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        int i = this.b;
+        if (i <= 0) {
+            rt7 rt7Var = (rt7) this.d.next();
+            this.c = rt7Var.a;
+            i = rt7Var.a();
+            this.b = i;
         }
+        this.b = i - 1;
+        Object obj = this.c;
+        Objects.requireNonNull(obj);
+        return obj;
     }
 }

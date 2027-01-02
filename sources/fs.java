@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class fs extends tm6 {
+public final class fs extends pk6 {
     public final /* synthetic */ gs f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -11,13 +11,13 @@ public final class fs extends tm6 {
         this.f = gsVar;
     }
 
-    @Override // tm6, es
-    public final void f(int i) {
+    @Override // pk6, es
+    public final void b(int i) {
         super/*android.widget.TextView*/.setLastBaselineToBottomHeight(i);
     }
 
-    @Override // tm6, es
-    public final void h(int i) {
+    @Override // pk6, es
+    public final void d(int i) {
         super/*android.widget.TextView*/.setFirstBaselineToTopHeight(i);
     }
 }

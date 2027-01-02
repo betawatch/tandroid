@@ -1,56 +1,179 @@
 // default package
 
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class rm8 extends sv4 {
+    public static final int BOOLEAN_FIELD_NUMBER = 1;
+    public static final int BYTES_FIELD_NUMBER = 8;
+    private static final rm8 DEFAULT_INSTANCE;
+    public static final int DOUBLE_FIELD_NUMBER = 7;
+    public static final int FLOAT_FIELD_NUMBER = 2;
+    public static final int INTEGER_FIELD_NUMBER = 3;
+    public static final int LONG_FIELD_NUMBER = 4;
+    private static volatile t18 PARSER = null;
+    public static final int STRING_FIELD_NUMBER = 5;
+    public static final int STRING_SET_FIELD_NUMBER = 6;
+    private int valueCase_ = 0;
+    private Object value_;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class rm8 extends jm8 {
-    public final z77 b;
-    public final RadialProgress2 c;
+    static {
+        rm8 rm8Var = new rm8();
+        DEFAULT_INSTANCE = rm8Var;
+        sv4.j(rm8.class, rm8Var);
+    }
 
-    public rm8(z77 z77Var) {
-        this.b = z77Var;
-        RadialProgress2 radialProgress2 = new RadialProgress2(null, null);
-        this.c = radialProgress2;
-        TLRPC.Document I0 = z77Var.I0();
-        if (z77.k3(I0)) {
-            TLRPC.PhotoSize y = le4.y(I0.thumbs, pm.M(22.0f), true, null, false);
-            radialProgress2.i(le4.y(I0.thumbs, pm.M(44.0f), true, y, true), y, I0, z77Var);
-        } else {
-            String u0 = z77.u0(I0, true);
-            if (TextUtils.isEmpty(u0)) {
-                radialProgress2.h(null, null, null);
-            } else {
-                radialProgress2.g(u0);
-            }
+    public static rm8 n() {
+        return DEFAULT_INSTANCE;
+    }
+
+    public static pm8 v() {
+        return (pm8) ((qv4) DEFAULT_INSTANCE.c(5));
+    }
+
+    public final void A(int i) {
+        this.valueCase_ = 3;
+        this.value_ = Integer.valueOf(i);
+    }
+
+    public final void B(long j) {
+        this.valueCase_ = 4;
+        this.value_ = Long.valueOf(j);
+    }
+
+    public final void C(String str) {
+        this.valueCase_ = 5;
+        this.value_ = str;
+    }
+
+    public final void D(om8 om8Var) {
+        this.value_ = om8Var;
+        this.valueCase_ = 6;
+    }
+
+    @Override // sv4
+    public final Object c(int i) {
+        t18 t18Var;
+        switch (qm8.F(i)) {
+            case 0:
+                return (byte) 1;
+            case 1:
+                return null;
+            case 2:
+                return new h49(DEFAULT_INSTANCE, "\u0001\b\u0001\u0000\u0001\b\b\u0000\u0000\u0000\u0001:\u0000\u00024\u0000\u00037\u0000\u00045\u0000\u0005;\u0000\u0006<\u0000\u00073\u0000\b=\u0000", new Object[]{"value_", "valueCase_", om8.class});
+            case 3:
+                return new rm8();
+            case 4:
+                return new pm8(DEFAULT_INSTANCE);
+            case 5:
+                return DEFAULT_INSTANCE;
+            case 6:
+                t18 t18Var2 = PARSER;
+                if (t18Var2 != null) {
+                    return t18Var2;
+                }
+                synchronized (rm8.class) {
+                    t18Var = PARSER;
+                    if (t18Var == null) {
+                        t18Var = new rv4();
+                        PARSER = t18Var;
+                    }
+                }
+                return t18Var;
+            default:
+                tag.b();
+                return null;
         }
-        radialProgress2.f(ave.Te, ave.Ue, ave.fd, ave.gd);
     }
 
-    @Override // jm8
-    public final void a(View view) {
-        super.a(view);
-        RadialProgress2 radialProgress2 = this.c;
-        radialProgress2.l(view);
-        radialProgress2.d();
-        radialProgress2.setIcon(0, false, false);
+    public final boolean l() {
+        if (this.valueCase_ == 1) {
+            return ((Boolean) this.value_).booleanValue();
+        }
+        return false;
     }
 
-    @Override // jm8
-    public final void b() {
-        super.b();
-        this.c.e();
+    public final p61 m() {
+        return this.valueCase_ == 8 ? (p61) this.value_ : p61.c;
     }
 
-    @Override // jm8
-    public final void c(Canvas canvas, int i, int i2) {
-        RadialProgress2 radialProgress2 = this.c;
-        radialProgress2.setCircleRadius(i / 2);
-        radialProgress2.o(0, 0, i, i2);
-        radialProgress2.draw(canvas);
+    public final double o() {
+        if (this.valueCase_ == 7) {
+            return ((Double) this.value_).doubleValue();
+        }
+        return 0.0d;
+    }
+
+    public final float p() {
+        if (this.valueCase_ == 2) {
+            return ((Float) this.value_).floatValue();
+        }
+        return 0.0f;
+    }
+
+    public final int q() {
+        if (this.valueCase_ == 3) {
+            return ((Integer) this.value_).intValue();
+        }
+        return 0;
+    }
+
+    public final long r() {
+        if (this.valueCase_ == 4) {
+            return ((Long) this.value_).longValue();
+        }
+        return 0L;
+    }
+
+    public final String s() {
+        return this.valueCase_ == 5 ? (String) this.value_ : "";
+    }
+
+    public final om8 t() {
+        return this.valueCase_ == 6 ? (om8) this.value_ : om8.m();
+    }
+
+    public final int u() {
+        switch (this.valueCase_) {
+            case 0:
+                return 9;
+            case 1:
+                return 1;
+            case 2:
+                return 2;
+            case 3:
+                return 3;
+            case 4:
+                return 4;
+            case 5:
+                return 5;
+            case 6:
+                return 6;
+            case 7:
+                return 7;
+            case 8:
+                return 8;
+            default:
+                return 0;
+        }
+    }
+
+    public final void w(boolean z) {
+        this.valueCase_ = 1;
+        this.value_ = Boolean.valueOf(z);
+    }
+
+    public final void x(p61 p61Var) {
+        this.valueCase_ = 8;
+        this.value_ = p61Var;
+    }
+
+    public final void y(double d) {
+        this.valueCase_ = 7;
+        this.value_ = Double.valueOf(d);
+    }
+
+    public final void z(float f) {
+        this.valueCase_ = 2;
+        this.value_ = Float.valueOf(f);
     }
 }

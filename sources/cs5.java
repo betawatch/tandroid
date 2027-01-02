@@ -1,36 +1,58 @@
 // default package
 
-import j$.util.Objects;
+import android.os.SystemClock;
+import android.view.animation.OvershootInterpolator;
+import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class cs5 extends vgf {
-    public int b;
-    public Object c;
-    public final /* synthetic */ vgf d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class cs5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s b;
 
-    public cs5(vgf vgfVar) {
-        super((byte) 0);
-        this.d = vgfVar;
+    public /* synthetic */ cs5(s sVar, byte b) {
+        this.a = b;
+        this.b = sVar;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b > 0 || this.d.hasNext();
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        int i = this.b;
-        if (i <= 0) {
-            hw7 hw7Var = (hw7) this.d.next();
-            this.c = hw7Var.a;
-            i = hw7Var.a();
-            this.b = i;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        s sVar = this.b;
+        switch (b) {
+            case 0:
+                ms5 ms5Var = sVar.y;
+                if (sVar.p0 && sVar.getVisibility() == 0 && !sVar.R(true)) {
+                    ms5Var.setAlpha(1.0f);
+                    ms5Var.setScaleX(1.0f);
+                    ms5Var.setScaleY(1.0f);
+                    sVar.L.setAlpha(1.0f);
+                    break;
+                }
+                break;
+            case 1:
+                ap9 ap9Var = sVar.b0;
+                if (ap9Var != null && ap9Var.a == 3) {
+                    long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
+                    long j = sVar.L0;
+                    if (j == 0 || elapsedRealtimeNanos - j >= 70000000) {
+                        sVar.d0();
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                OvershootInterpolator overshootInterpolator = s.T2;
+                sVar.b0();
+                break;
+            case 3:
+                OvershootInterpolator overshootInterpolator2 = s.T2;
+                sVar.r();
+                break;
+            default:
+                OvershootInterpolator overshootInterpolator3 = s.T2;
+                sVar.E();
+                break;
         }
-        this.b = i - 1;
-        Object obj = this.c;
-        Objects.requireNonNull(obj);
-        return obj;
     }
 }

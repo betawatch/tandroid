@@ -1,13 +1,15 @@
 // default package
 
-import android.view.animation.DecelerateInterpolator;
+import android.media.MediaRouter;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
 public final class yh8 {
-    public static final yh8 e = new yh8();
-    public DecelerateInterpolator b;
-    public short a = 200;
-    public boolean c = true;
-    public boolean d = true;
+    public final qx6 a;
+    public final MediaRouter.UserRouteInfo b;
+
+    public yh8(qx6 qx6Var, MediaRouter.UserRouteInfo userRouteInfo) {
+        this.a = qx6Var;
+        this.b = userRouteInfo;
+    }
 }

@@ -3,7 +3,7 @@
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract class w1 implements Parcelable {
     public final Parcelable a;
@@ -14,7 +14,7 @@ public abstract class w1 implements Parcelable {
         if (parcelable != null) {
             this.a = parcelable == b ? null : parcelable;
         } else {
-            qf6.j("superState must not be null");
+            ld6.l("superState must not be null");
             throw null;
         }
     }

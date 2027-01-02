@@ -1,17 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class oyh {
-    public static final fyh a = new fyh();
-    public static final fyh b;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
 
-    static {
-        fyh fyhVar = null;
-        try {
-            fyhVar = (fyh) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        b = fyhVar;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public abstract class oyh {
+    public abstract void b();
+
+    public abstract void c(Canvas canvas);
+
+    public boolean d() {
+        return false;
+    }
+
+    public abstract void e(float f);
+
+    public void a(Rect rect, RectF rectF) {
     }
 }

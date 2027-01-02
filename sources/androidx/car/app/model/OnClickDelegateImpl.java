@@ -5,19 +5,19 @@ import androidx.car.app.IOnDoneCallback;
 import androidx.car.app.model.IOnClickListener;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public class OnClickDelegateImpl implements wx7 {
+public class OnClickDelegateImpl implements gv7 {
     private final boolean mIsParkedOnly;
     private final IOnClickListener mListener;
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+    /* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
     static class OnClickListenerStub extends IOnClickListener.Stub {
-        private final xx7 mOnClickListener;
+        private final hv7 mOnClickListener;
 
-        public OnClickListenerStub(xx7 xx7Var) {
-            this.mOnClickListener = xx7Var;
+        public OnClickListenerStub(hv7 hv7Var) {
+            this.mOnClickListener = hv7Var;
         }
 
         /* JADX INFO: Access modifiers changed from: private */
@@ -32,27 +32,27 @@ public class OnClickDelegateImpl implements wx7 {
         }
     }
 
-    private OnClickDelegateImpl(xx7 xx7Var, boolean z) {
-        this.mListener = new OnClickListenerStub(xx7Var);
+    private OnClickDelegateImpl(hv7 hv7Var, boolean z) {
+        this.mListener = new OnClickListenerStub(hv7Var);
         this.mIsParkedOnly = z;
     }
 
-    public static wx7 create(xx7 xx7Var) {
-        return new OnClickDelegateImpl(xx7Var, xx7Var instanceof ParkedOnlyOnClickListener);
+    public static gv7 create(hv7 hv7Var) {
+        return new OnClickDelegateImpl(hv7Var, hv7Var instanceof ParkedOnlyOnClickListener);
     }
 
-    @Override // wx7
+    @Override // gv7
     public boolean isParkedOnly() {
         return this.mIsParkedOnly;
     }
 
-    public void sendClick(ay7 ay7Var) {
+    public void sendClick(kv7 kv7Var) {
         try {
             IOnClickListener iOnClickListener = this.mListener;
             Objects.requireNonNull(iOnClickListener);
             iOnClickListener.onClick(androidx.car.app.utils.e.a());
         } catch (RemoteException e) {
-            une.c(e);
+            o7f.i(e);
         }
     }
 

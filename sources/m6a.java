@@ -1,64 +1,40 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.List;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m6a implements yjf {
+public final class m6a implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ q6a b;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ m6a(q6a q6aVar, byte b) {
+    public /* synthetic */ m6a(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = q6aVar;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // yjf
-    public final void a(Object obj) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, bvb bvbVar) {
         byte b = this.a;
-        q6a q6aVar = this.b;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                String str = (String) obj;
-                ArrayList arrayList = q6aVar.a2;
-                o6a o6aVar = q6aVar.p2;
-                q6aVar.h2 = str;
-                byte b2 = q6aVar.l2;
-                if (b2 == 1) {
-                    pm.r(o6aVar);
-                    pm.i3(o6aVar, 350L);
-                    break;
-                } else if (b2 == 2) {
-                    if (!TextUtils.isEmpty(str)) {
-                        pm.r(o6aVar);
-                        pm.i3(o6aVar, 350L);
-                        break;
-                    } else {
-                        pm.r(o6aVar);
-                        arrayList.clear();
-                        arrayList.addAll(fp0.f(q6aVar.k2.id));
-                        q6aVar.d1(false, true);
-                        q6aVar.a1(true);
-                        break;
-                    }
-                } else if (b2 == 3) {
-                    q6aVar.d1(false, true);
-                    q6aVar.a1(true);
-                    break;
-                }
+                pm.h3(new mr8((Object) this, tLObject, obj, bvbVar, (byte) 18));
+                break;
+            case 1:
+                pm.h3(new iy9((Object) this, obj, (byte) 7));
+                break;
+            case 2:
+                pm.h3(new qv8(this, bvbVar, (vfe) obj, (byte) 27));
+                break;
+            case 3:
+                pm.h3(new qv8(this, tLObject, (Runnable) obj, (byte) 28));
                 break;
             default:
-                List list = (List) obj;
-                ArrayList arrayList2 = q6aVar.a2;
-                if (!TextUtils.isEmpty(q6aVar.h2)) {
-                    arrayList2.clear();
-                    arrayList2.addAll(list);
-                    q6aVar.e1(true, true);
-                    q6aVar.a1(true);
-                    break;
-                }
+                pm.h3(new mr8(this, bvbVar, (zle) obj, tLObject));
                 break;
         }
     }

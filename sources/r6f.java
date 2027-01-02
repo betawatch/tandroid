@@ -1,61 +1,47 @@
 // default package
 
-import j$.util.Objects;
-import java.util.ArrayList;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r6f implements tjf {
-    public final /* synthetic */ b7f a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ Boolean d;
+public final /* synthetic */ class r6f implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d7f b;
 
-    public /* synthetic */ r6f(b7f b7fVar, String str, long j, Boolean bool) {
-        this.a = b7fVar;
-        this.b = str;
-        this.c = j;
-        this.d = bool;
+    public /* synthetic */ r6f(d7f d7fVar, byte b) {
+        this.a = b;
+        this.b = d7fVar;
     }
 
-    @Override // tjf
-    public final void a(Object obj, Object obj2, Object obj3) {
-        ArrayList arrayList = (ArrayList) obj;
-        q5f q5fVar = (q5f) obj2;
-        b7f b7fVar = this.a;
-        ArrayList arrayList2 = b7fVar.Q;
-        b7fVar.R = 0;
-        if (this.b.equals(b7fVar.P)) {
-            if (this.c == b7fVar.b0) {
-                if (Objects.equals(this.d, b7fVar.c0)) {
-                    int size = arrayList.size();
-                    boolean z = false;
-                    int i = 0;
-                    while (i < size) {
-                        Object obj4 = arrayList.get(i);
-                        i++;
-                        fyb fybVar = (fyb) obj4;
-                        int size2 = arrayList2.size();
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 >= size2) {
-                                arrayList2.add(fybVar);
-                                z = true;
-                                break;
-                            } else {
-                                Object obj5 = arrayList2.get(i2);
-                                i2++;
-                                if (((fyb) obj5).id == fybVar.id) {
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                    b7fVar.T = q5fVar;
-                    b7fVar.U = q5fVar == null || !z;
-                    b7fVar.n();
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        d7f d7fVar = this.b;
+        switch (b) {
+            case 0:
+                d7fVar.b(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                d7fVar.d0 = floatValue;
+                tve tveVar = d7fVar.V;
+                tveVar.setVisibility(floatValue > 0.0f ? 0 : 8);
+                tveVar.setAlpha(floatValue);
+                tveVar.setTranslationY((1.0f - floatValue) * (-pm.M(8.0f)));
+                d7fVar.b(floatValue);
+                int M = pm.M(100.0f) + pm.m + ((int) (pm.M(36.0f) * floatValue));
+                ((FrameLayout.LayoutParams) d7fVar.r.getLayoutParams()).topMargin = M;
+                View view = d7fVar.I;
+                if (view != null) {
+                    ((FrameLayout.LayoutParams) view.getLayoutParams()).topMargin = M;
                 }
-            }
+                d7fVar.h.requestLayout();
+                break;
+            default:
+                d7fVar.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
         }
     }
 }

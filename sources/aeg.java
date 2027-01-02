@@ -1,50 +1,64 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.IBinder;
+import android.os.IInterface;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.Set;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class aeg extends ndg {
-    @Override // ndg
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i == 2) {
-            Parcelable.Creator creator = Bundle.CREATOR;
-            Bundle bundle = (Bundle) sdg.a(parcel);
-            sdg.b(parcel);
-            e(bundle);
-            return true;
+public final class aeg extends a35 {
+    @Override // ai0
+    public final IInterface b(IBinder iBinder) {
+        iBinder.getClass();
+        int i = jeg.b;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.firebase.pnv.internal.IFpnvService");
+        return queryLocalInterface instanceof leg ? (leg) queryLocalInterface : new heg(iBinder);
+    }
+
+    @Override // ai0
+    public final void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        if (fileDescriptor == null || strArr == null) {
+            return;
         }
-        if (i == 3) {
-            Parcelable.Creator creator2 = Bundle.CREATOR;
-            Bundle bundle2 = (Bundle) sdg.a(parcel);
-            sdg.b(parcel);
-            c(bundle2);
-            return true;
+        super.e(str, fileDescriptor, printWriter, strArr);
+    }
+
+    @Override // ai0
+    public final a94[] f() {
+        return mrg.b;
+    }
+
+    @Override // ai0
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override // ai0
+    public final void j(hk5 hk5Var, Set set) {
+        if (set != null) {
+            super.j(hk5Var, set);
         }
-        if (i == 4) {
-            Parcelable.Creator creator3 = Bundle.CREATOR;
-            Bundle bundle3 = (Bundle) sdg.a(parcel);
-            sdg.b(parcel);
-            d(bundle3);
-            return true;
-        }
-        if (i != 5) {
-            return false;
-        }
-        Parcelable.Creator creator4 = Bundle.CREATOR;
-        Bundle bundle4 = (Bundle) sdg.a(parcel);
-        sdg.b(parcel);
-        b(bundle4);
+    }
+
+    @Override // ai0
+    public final String l() {
+        return "com.google.firebase.pnv.internal.IFpnvService";
+    }
+
+    @Override // ai0
+    public final String n() {
+        return "com.google.android.gms.firebase.fpnv.service.START";
+    }
+
+    @Override // ai0
+    public final boolean p() {
         return true;
     }
 
-    public abstract void b(Bundle bundle);
-
-    public abstract void c(Bundle bundle);
-
-    public abstract void d(Bundle bundle);
-
-    public abstract void e(Bundle bundle);
+    @Override // ai0
+    public final boolean x() {
+        return true;
+    }
 }

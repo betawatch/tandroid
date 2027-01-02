@@ -1,104 +1,39 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.UsersSelectActivity;
+import android.os.Looper;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class fg5 implements View.OnKeyListener {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class fg5 implements Executor {
     public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ e c;
+    public final Object b;
 
-    public /* synthetic */ fg5(e eVar, byte b) {
-        this.a = b;
-        this.c = eVar;
+    public fg5(Looper looper) {
+        this.a = (byte) 0;
+        this.b = new v99(looper, (byte) 4);
     }
 
-    @Override // android.view.View.OnKeyListener
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
         byte b = this.a;
-        e eVar = this.c;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                mg5 mg5Var = (mg5) eVar;
-                if (i == 67) {
-                    if (keyEvent.getAction() != 0) {
-                        if (keyEvent.getAction() == 1 && this.b && !mg5Var.e0.isEmpty()) {
-                            mg5Var.h.c((sg5) c50.g(1, mg5Var.e0));
-                            mg5Var.E0();
-                            mg5Var.t0();
-                            break;
-                        }
-                    } else {
-                        this.b = mg5Var.f.r.length() == 0;
-                    }
-                }
+                ((v99) obj).post(runnable);
+                break;
+            case 1:
+                ((ExecutorService) obj).execute(new fs9(runnable, (byte) 0));
                 break;
             default:
-                UsersSelectActivity usersSelectActivity = (UsersSelectActivity) eVar;
-                ArrayList arrayList = usersSelectActivity.T;
-                if (i == 67) {
-                    if (keyEvent.getAction() != 0) {
-                        if (keyEvent.getAction() == 1 && this.b && !arrayList.isEmpty()) {
-                            sg5 sg5Var = (sg5) c50.g(1, arrayList);
-                            usersSelectActivity.b.b(sg5Var);
-                            if (usersSelectActivity.y == 2) {
-                                if (sg5Var.getUid() == -9223372036854775800L) {
-                                    usersSelectActivity.O &= -2;
-                                } else if (sg5Var.getUid() == -9223372036854775799L) {
-                                    usersSelectActivity.O &= -3;
-                                } else if (sg5Var.getUid() == Long.MIN_VALUE) {
-                                    usersSelectActivity.O &= -5;
-                                } else if (sg5Var.getUid() == -9223372036854775807L) {
-                                    usersSelectActivity.O &= -9;
-                                }
-                            } else if (sg5Var.getUid() == Long.MIN_VALUE) {
-                                int i2 = usersSelectActivity.O;
-                                int i3 = gg7.A5;
-                                usersSelectActivity.O = i2 & (-2);
-                            } else if (sg5Var.getUid() == -9223372036854775807L) {
-                                int i4 = usersSelectActivity.O;
-                                int i5 = gg7.A5;
-                                usersSelectActivity.O = i4 & (-3);
-                            } else if (sg5Var.getUid() == -9223372036854775806L) {
-                                int i6 = usersSelectActivity.O;
-                                int i7 = gg7.A5;
-                                usersSelectActivity.O = i6 & (-5);
-                            } else if (sg5Var.getUid() == -9223372036854775805L) {
-                                int i8 = usersSelectActivity.O;
-                                int i9 = gg7.A5;
-                                usersSelectActivity.O = i8 & (-9);
-                            } else if (sg5Var.getUid() == -9223372036854775804L) {
-                                int i10 = usersSelectActivity.O;
-                                int i11 = gg7.A5;
-                                usersSelectActivity.O = i10 & (-17);
-                            } else if (sg5Var.getUid() == -9223372036854775803L) {
-                                int i12 = usersSelectActivity.O;
-                                int i13 = gg7.A5;
-                                usersSelectActivity.O = i12 & (-33);
-                            } else if (sg5Var.getUid() == -9223372036854775802L) {
-                                int i14 = usersSelectActivity.O;
-                                int i15 = gg7.A5;
-                                usersSelectActivity.O = i14 & (-65);
-                            } else if (sg5Var.getUid() == -9223372036854775801L) {
-                                int i16 = usersSelectActivity.O;
-                                int i17 = gg7.A5;
-                                usersSelectActivity.O = i16 & (-129);
-                            }
-                            usersSelectActivity.k0();
-                            usersSelectActivity.f0();
-                            break;
-                        }
-                    } else {
-                        this.b = usersSelectActivity.c.length() == 0;
-                    }
-                }
+                ((v99) obj).post(runnable);
                 break;
         }
-        return true;
+    }
+
+    public /* synthetic */ fg5(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

@@ -1,98 +1,207 @@
 // default package
 
-import android.view.ViewGroup;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.Build;
+import android.os.IBinder;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.util.Log;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class z99 extends sz0 {
-    public final ArrayList R1;
-    public final ArrayList S1;
-    public final iqb T1;
-    public final a65 U1;
-    public y99 V1;
-    public w99 W1;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class z99 extends ix6 implements ServiceConnection {
+    public static final /* synthetic */ int K = 0;
+    public t99 H;
+    public boolean I;
+    public jx8 J;
+    public final ComponentName r;
+    public final v99 s;
+    public final ArrayList w;
+    public boolean x;
+    public boolean y;
 
-    public z99(e eVar, psd psdVar, iqb iqbVar) {
-        super(eVar, false);
-        this.R1 = new ArrayList();
-        this.S1 = new ArrayList();
-        this.t1 = 0.3f;
-        this.T1 = iqbVar;
-        ArrayList<djc> arrayList = psdVar.my_boosts;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            djc djcVar = arrayList.get(i);
-            i++;
-            djc djcVar2 = djcVar;
-            bnc bncVar = djcVar2.peer;
-            if (bncVar != null && nth.n(bncVar) != (-iqbVar.id)) {
-                this.S1.add(djcVar2);
+    static {
+        Log.isLoggable("MediaRouteProviderProxy", 3);
+    }
+
+    public z99(Context context, ComponentName componentName) {
+        super(context, new se3((Object) componentName, (byte) 25));
+        this.w = new ArrayList();
+        this.r = componentName;
+        this.s = new v99();
+    }
+
+    @Override // ix6
+    public final gx6 c(String str) {
+        if (str == null) {
+            ld6.l("initialMemberRouteId cannot be null.");
+            return null;
+        }
+        ro4 ro4Var = (ro4) this.n;
+        if (ro4Var != null) {
+            List list = ro4Var.b;
+            int size = list.size();
+            for (int i = 0; i < size; i++) {
+                if (((lw6) list.get(i)).d().equals(str)) {
+                    x99 x99Var = new x99(this, str);
+                    this.w.add(x99Var);
+                    if (this.I) {
+                        x99Var.b(this.H);
+                    }
+                    r();
+                    return x99Var;
+                }
             }
         }
-        os0 os0Var = new os0(getContext(), this.K0, this.m1);
-        os0Var.setClickable(true);
-        os0Var.setOrientation(1);
-        os0Var.setPadding(pm.M(8.0f), pm.M(8.0f), pm.M(8.0f), pm.M(8.0f));
-        bwe.h(ave.b5, this.K0, os0Var);
-        a65 a65Var = new a65(getContext(), this.K0);
-        this.U1 = a65Var;
-        a65Var.k();
-        a65Var.setCounterColor(-6785796);
-        a65Var.setOnClickListener(new su8(this, iqbVar, (byte) 5));
-        os0Var.addView(a65Var, g2i.r(-1, 48, 87));
-        ViewGroup viewGroup = this.b;
-        int i2 = this.v0;
-        viewGroup.addView(os0Var, g2i.f(-2.0f, -1, 87, i2, 0, i2, 0));
-        rb9 rb9Var = this.m1;
-        int i3 = this.v0;
-        rb9Var.setPadding(i3, 0, i3, pm.M(64.0f));
-        this.m1.setOnItemClickListener(new k0(this, iqbVar, (byte) 20));
-        D();
-        S0();
-        U0(false);
-        c41.a(this.c, new k00((byte) 12));
+        return null;
     }
 
-    @Override // sz0
-    public final qb9 B0(rb9 rb9Var) {
-        return new xc(this, (byte) 17);
-    }
-
-    @Override // sz0
-    public final CharSequence E0() {
-        return rf6.M0(2131753276, null);
-    }
-
-    public final void U0(boolean z) {
-        a65 a65Var = this.U1;
-        a65Var.setShowZero(false);
-        ArrayList arrayList = this.R1;
-        if (arrayList.size() > 1) {
-            a65Var.i(rf6.M0(2131753271, null), z, true);
-        } else {
-            a65Var.i(rf6.M0(2131753276, null), z, true);
+    @Override // ix6
+    public final hx6 d(String str) {
+        if (str != null) {
+            return o(str, null);
         }
-        a65Var.c(arrayList.size(), z);
-        a65Var.setEnabled(arrayList.size() > 0);
+        ld6.l("routeId cannot be null");
+        return null;
     }
 
-    @Override // sy0
-    public final void i0() {
-        this.W1.start();
+    @Override // ix6
+    public final hx6 e(String str, String str2) {
+        if (str == null) {
+            ld6.l("routeId cannot be null");
+            return null;
+        }
+        if (str2 != null) {
+            return o(str, str2);
+        }
+        ld6.l("routeGroupId cannot be null");
+        return null;
     }
 
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.W1 = new w99(this);
+    @Override // ix6
+    public final void f(nw6 nw6Var) {
+        if (this.I) {
+            t99 t99Var = this.H;
+            int i = t99Var.d;
+            t99Var.d = i + 1;
+            t99Var.b(10, i, 0, nw6Var != null ? nw6Var.a : null, null);
+        }
+        r();
     }
 
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.W1.cancel();
+    public final void n() {
+        if (this.y) {
+            return;
+        }
+        Intent intent = new Intent("android.media.MediaRouteProviderService");
+        intent.setComponent(this.r);
+        try {
+            this.y = this.a.bindService(intent, this, Build.VERSION.SDK_INT >= 29 ? 4097 : 1);
+        } catch (SecurityException unused) {
+        }
+    }
+
+    public final y99 o(String str, String str2) {
+        ro4 ro4Var = (ro4) this.n;
+        if (ro4Var == null) {
+            return null;
+        }
+        List list = ro4Var.b;
+        int size = list.size();
+        for (int i = 0; i < size; i++) {
+            if (((lw6) list.get(i)).d().equals(str)) {
+                y99 y99Var = new y99(this, str, str2);
+                this.w.add(y99Var);
+                if (this.I) {
+                    y99Var.b(this.H);
+                }
+                r();
+                return y99Var;
+            }
+        }
+        return null;
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        if (this.y) {
+            p();
+            Messenger messenger = iBinder != null ? new Messenger(iBinder) : null;
+            if (messenger != null) {
+                try {
+                    if (messenger.getBinder() != null) {
+                        t99 t99Var = new t99(this, messenger);
+                        int i = t99Var.d;
+                        t99Var.d = i + 1;
+                        t99Var.h = i;
+                        if (t99Var.b(1, i, 4, null, null)) {
+                            try {
+                                t99Var.a.getBinder().linkToDeath(t99Var, 0);
+                                this.H = t99Var;
+                                return;
+                            } catch (RemoteException unused) {
+                                t99Var.binderDied();
+                                return;
+                            }
+                        }
+                        return;
+                    }
+                } catch (NullPointerException unused2) {
+                }
+            }
+            Log.e("MediaRouteProviderProxy", this + ": Service returned invalid messenger binder");
+        }
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
+        p();
+    }
+
+    public final void p() {
+        if (this.H != null) {
+            g(null);
+            this.I = false;
+            ArrayList arrayList = this.w;
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                ((u99) arrayList.get(i)).c();
+            }
+            t99 t99Var = this.H;
+            t99Var.b(2, 0, 0, null, null);
+            t99Var.b.b.clear();
+            t99Var.a.getBinder().unlinkToDeath(t99Var, 0);
+            t99Var.r.s.post(new s99(t99Var, (byte) 0));
+            this.H = null;
+        }
+    }
+
+    public final void q() {
+        if (this.y) {
+            this.y = false;
+            p();
+            try {
+                this.a.unbindService(this);
+            } catch (IllegalArgumentException e) {
+                Log.e("MediaRouteProviderProxy", this + ": unbindService failed", e);
+            }
+        }
+    }
+
+    public final void r() {
+        if (!this.x || (((nw6) this.h) == null && this.w.isEmpty())) {
+            q();
+        } else {
+            n();
+        }
+    }
+
+    public final String toString() {
+        return "Service connection " + this.r.flattenToShortString();
     }
 }

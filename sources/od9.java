@@ -1,31 +1,16 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public enum od9 {
+    b(2131745667, "BY_PRICE"),
+    c(2131745667, "BY_PRICE_DESC"),
+    d(2131745671, "BY_DATE"),
+    e(2131745669, "BY_NUMBER");
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public class od9 extends Handler {
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public od9(Looper looper, byte b) {
-        super(looper);
-        switch (b) {
-            case 3:
-                super(looper);
-                Looper.getMainLooper();
-                break;
-            case 4:
-                super(looper);
-                Looper.getMainLooper();
-                break;
-            default:
-                Looper.getMainLooper();
-                break;
-        }
-    }
+    public final int a;
 
-    public od9(Looper looper, Handler.Callback callback) {
-        super(looper, callback);
-        Looper.getMainLooper();
+    od9(int i, String str) {
+        this.a = r2;
     }
 }

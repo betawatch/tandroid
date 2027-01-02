@@ -3,9 +3,9 @@
 import java.security.PrivilegedExceptionAction;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class s2 extends bzg {
+public final class s2 extends uyg {
     public static final Unsafe a;
     public static final long b;
     public static final long c;
@@ -34,14 +34,14 @@ public final class s2 extends bzg {
                 f = unsafe.objectFieldOffset(t2.class.getDeclaredField("b"));
                 a = unsafe;
             } catch (NoSuchFieldException e2) {
-                une.c(e2);
+                o7f.i(e2);
             }
         } catch (Exception e3) {
-            v8f.h("Could not initialize intrinsics", e3);
+            o7f.g("Could not initialize intrinsics", e3);
         }
     }
 
-    @Override // bzg
+    @Override // uyg
     public final boolean a(o2 o2Var, l2 l2Var, l2 l2Var2) {
         while (true) {
             Unsafe unsafe = a;
@@ -61,7 +61,7 @@ public final class s2 extends bzg {
         }
     }
 
-    @Override // bzg
+    @Override // uyg
     public final boolean b(u2 u2Var, Object obj, Object obj2) {
         while (true) {
             Unsafe unsafe = a;
@@ -81,7 +81,7 @@ public final class s2 extends bzg {
         }
     }
 
-    @Override // bzg
+    @Override // uyg
     public final boolean c(u2 u2Var, t2 t2Var, t2 t2Var2) {
         while (true) {
             Unsafe unsafe = a;
@@ -101,7 +101,7 @@ public final class s2 extends bzg {
         }
     }
 
-    @Override // bzg
+    @Override // uyg
     public final l2 d(o2 o2Var) {
         l2 l2Var;
         l2 l2Var2 = l2.d;
@@ -114,7 +114,7 @@ public final class s2 extends bzg {
         return l2Var;
     }
 
-    @Override // bzg
+    @Override // uyg
     public final t2 e(o2 o2Var) {
         t2 t2Var;
         t2 t2Var2 = t2.c;
@@ -127,12 +127,12 @@ public final class s2 extends bzg {
         return t2Var;
     }
 
-    @Override // bzg
+    @Override // uyg
     public final void f(t2 t2Var, t2 t2Var2) {
         a.putObject(t2Var, f, t2Var2);
     }
 
-    @Override // bzg
+    @Override // uyg
     public final void g(t2 t2Var, Thread thread) {
         a.putObject(t2Var, e, thread);
     }

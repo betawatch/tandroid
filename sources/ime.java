@@ -1,37 +1,31 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class ime extends TLMethod {
-    public h4c peer;
+    public int album_id;
+    public r2c peer;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        htd htdVar;
-        if (-890861720 != i) {
-            htdVar = null;
-        } else {
-            htdVar = new htd();
-            htdVar.chats = new ArrayList<>();
-            htdVar.users = new ArrayList<>();
-        }
-        return (htd) TLObject.TLdeserialize("stories.peerStories", htdVar, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new isd((byte) 25));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "stories.getPeerStories";
+        return "stories.deleteAlbum";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(743103056);
+        outputSerializedData.writeInt32(-1925949744);
         this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.album_id);
     }
 }

@@ -1,9 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.os.Build;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class gth extends IllegalArgumentException {
-    public gth(int i, int i2) {
-        super(c50.h(i, i2, "Unpaired surrogate at index ", " of "));
+public abstract class gth {
+    public static boolean a(int i) {
+        if (i == 8 || i == 7) {
+            return true;
+        }
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 < 31 || !(i == 26 || i == 27)) {
+            return i2 >= 33 && i == 30;
+        }
+        return true;
     }
 }

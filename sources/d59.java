@@ -1,21 +1,24 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class d59 {
-    public final long[] a = new long[TLObject.FLAG_12];
-    public final boolean[] b = new boolean[TLObject.FLAG_12];
-    public final float[] c = new float[TLObject.FLAG_12];
-    public final float[] d = new float[TLObject.FLAG_12];
-    public final float[] e = new float[TLObject.FLAG_12];
-    public final float[] f = new float[TLObject.FLAG_12];
-    public final float[] g = new float[TLObject.FLAG_12];
-    public final float[] h = new float[TLObject.FLAG_12];
-    public final float[] i = new float[TLObject.FLAG_12];
-    public final float[] j = new float[TLObject.FLAG_12];
-    public final int[] k = new int[TLObject.FLAG_12];
-    public final int[] l = new int[TLObject.FLAG_12];
-    public int m;
+public final class d59 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ float a;
+    public final /* synthetic */ o59 b;
+
+    public d59(o59 o59Var, float f) {
+        this.b = o59Var;
+        this.a = f;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        o59 o59Var = this.b;
+        o59Var.s0 = floatValue;
+        o59Var.r0 = (1.0f - floatValue) * this.a;
+        o59Var.invalidate();
+    }
 }

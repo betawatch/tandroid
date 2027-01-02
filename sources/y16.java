@@ -1,24 +1,187 @@
 // default package
 
-import android.content.Context;
+import android.os.Bundle;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class y16 extends fz3 {
-    public final /* synthetic */ j26 C1;
+public final /* synthetic */ class y16 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ byte[] c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Integer e;
+    public final /* synthetic */ String f;
+    public final /* synthetic */ int h;
+    public final /* synthetic */ long n;
+    public final /* synthetic */ Object r;
+    public final /* synthetic */ Object s;
+    public final /* synthetic */ Object w;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y16(j26 j26Var, Context context, k16 k16Var) {
-        super(k16Var, context, false, false);
-        this.C1 = j26Var;
+    public /* synthetic */ y16(LaunchActivity launchActivity, Bundle bundle, byte[] bArr, int i, Integer num, String str, int i2, long j, fv fvVar, e eVar) {
+        this.b = launchActivity;
+        this.r = bundle;
+        this.c = bArr;
+        this.d = i;
+        this.e = num;
+        this.f = str;
+        this.h = i2;
+        this.n = j;
+        this.s = fvVar;
+        this.w = eVar;
     }
 
-    @Override // fz3
-    public final boolean z0(Integer num) {
-        if (num.intValue() != 6) {
-            return num.intValue() == 2;
+    /* JADX WARN: Removed duplicated region for block: B:35:0x00d0  */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x0111  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        a9c a9cVar;
+        byte b = this.a;
+        Object obj = this.w;
+        Object obj2 = this.s;
+        Object obj3 = this.r;
+        switch (b) {
+            case 0:
+                TLObject tLObject = (TLObject) obj3;
+                Integer num = (Integer) obj2;
+                Runnable runnable = (Runnable) obj;
+                String str = LaunchActivity.I1;
+                if (tLObject instanceof und) {
+                    ArrayList<a9c> arrayList = ((und) tLObject).messages;
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        if (arrayList.get(i) != null && arrayList.get(i).id == this.e.intValue()) {
+                            a9cVar = arrayList.get(i);
+                            LaunchActivity launchActivity = this.b;
+                            long j = this.n;
+                            if (a9cVar == null) {
+                                int i2 = launchActivity.S;
+                                Integer valueOf = Integer.valueOf(a9cVar.id);
+                                int i3 = launchActivity.S;
+                                launchActivity.A0(i2, null, valueOf, null, Long.valueOf(n57.j2(i3, a9cVar, rd7.w1(i3).z2(n57.E0(a9cVar)), false)), num, this.c, rd7.w1(launchActivity.S).O0(Long.valueOf(-j)), runnable, this.f, this.d, this.h);
+                                break;
+                            } else {
+                                Bundle bundle = new Bundle();
+                                bundle.putLong("chat_id", -j);
+                                launchActivity.u0(n6f.O0(launchActivity, bundle));
+                                if (runnable != null) {
+                                    runnable.run();
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+                a9cVar = null;
+                LaunchActivity launchActivity2 = this.b;
+                long j2 = this.n;
+                if (a9cVar == null) {
+                }
+                break;
+            default:
+                final Bundle bundle2 = (Bundle) obj3;
+                final fv fvVar = (fv) obj2;
+                final e eVar = (e) obj;
+                String str2 = LaunchActivity.I1;
+                final LaunchActivity launchActivity3 = this.b;
+                launchActivity3.getClass();
+                final ku1 ku1Var = new ku1(bundle2);
+                final byte[] bArr = this.c;
+                final int i4 = this.d;
+                final Integer num2 = this.e;
+                final String str3 = this.f;
+                final int i5 = this.h;
+                if (bArr != null) {
+                    ku1Var.q8 = bArr;
+                    ku1Var.k8 = i4;
+                } else if (num2 != null) {
+                    ku1Var.p8 = num2;
+                    ku1Var.k8 = i4;
+                } else {
+                    ku1Var.Yb(i4, i5, str3);
+                }
+                if (!((ActionBarLayout) (pm.S1() ? launchActivity3.u0 : launchActivity3.O())).S(ku1Var)) {
+                    final long j3 = this.n;
+                    if (j3 < 0) {
+                        w2e w2eVar = new w2e();
+                        iyb iybVar = new iyb();
+                        iybVar.channel_id = -j3;
+                        w2eVar.id.add(iybVar);
+                        fvVar.b = new wz2(launchActivity3, ConnectionsManager.getInstance(launchActivity3.S).sendRequest(w2eVar, new RequestDelegate() { // from class: l26
+                            @Override // org.telegram.tgnet.RequestDelegate
+                            public final void run(final TLObject tLObject2, bvb bvbVar) {
+                                String str4 = LaunchActivity.I1;
+                                final LaunchActivity launchActivity4 = LaunchActivity.this;
+                                launchActivity4.getClass();
+                                final fv fvVar2 = fvVar;
+                                final long j4 = j3;
+                                final int i6 = i4;
+                                final Integer num3 = num2;
+                                final byte[] bArr2 = bArr;
+                                final e eVar2 = eVar;
+                                final Bundle bundle3 = bundle2;
+                                final ku1 ku1Var2 = ku1Var;
+                                final String str5 = str3;
+                                final int i7 = i5;
+                                pm.h3(new Runnable() { // from class: m26
+                                    @Override // java.lang.Runnable
+                                    public final void run() {
+                                        String str6 = LaunchActivity.I1;
+                                        LaunchActivity launchActivity5 = LaunchActivity.this;
+                                        launchActivity5.getClass();
+                                        fvVar2.c(false);
+                                        TLObject tLObject3 = tLObject2;
+                                        if (tLObject3 instanceof amd) {
+                                            amd amdVar = (amd) tLObject3;
+                                            if (!amdVar.chats.isEmpty()) {
+                                                rd7.w1(launchActivity5.S).h4(amdVar.chats, false);
+                                                jlb jlbVar = amdVar.chats.get(0);
+                                                int i8 = i6;
+                                                if (jlbVar != null && jlbVar.forum) {
+                                                    launchActivity5.m0(-j4, Integer.valueOf(i8), null, num3, bArr2, null, 0, -1);
+                                                }
+                                                e eVar3 = eVar2;
+                                                Bundle bundle4 = bundle3;
+                                                if (eVar3 == null || rd7.w1(launchActivity5.S).C(bundle4, eVar3, null, null)) {
+                                                    ku1 ku1Var3 = new ku1(bundle4);
+                                                    ku1Var2.Yb(i8, i7, str5);
+                                                    ((ActionBarLayout) launchActivity5.O()).S(ku1Var3);
+                                                    return;
+                                                }
+                                                return;
+                                            }
+                                        }
+                                        launchActivity5.G0(sk.E(launchActivity5, md6.M0(2131751377, null), md6.M0(2131748531, null)));
+                                    }
+                                });
+                            }
+                        }), (byte) 19);
+                        break;
+                    }
+                }
+                fvVar.c(false);
+                break;
         }
-        hd1 hd1Var = this.C1.E1;
-        return hd1Var != null && hd1Var.c();
+    }
+
+    public /* synthetic */ y16(LaunchActivity launchActivity, TLObject tLObject, Integer num, Integer num2, byte[] bArr, long j, Runnable runnable, String str, int i, int i2) {
+        this.b = launchActivity;
+        this.r = tLObject;
+        this.e = num;
+        this.s = num2;
+        this.c = bArr;
+        this.n = j;
+        this.w = runnable;
+        this.f = str;
+        this.d = i;
+        this.h = i2;
     }
 }

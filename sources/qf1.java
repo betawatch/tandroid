@@ -1,142 +1,139 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import android.widget.ScrollView;
+import android.content.Context;
+import android.graphics.Canvas;
 import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class qf1 implements fb9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class qf1 extends x76 {
+    public final /* synthetic */ byte P;
+    public final /* synthetic */ Object Q;
 
-    public /* synthetic */ qf1(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ qf1(byte b, Context context, Object obj) {
+        super(context, null);
+        this.P = b;
+        this.Q = obj;
     }
 
-    @Override // fb9
-    public final void f(int i, View view) {
-        sad sadVar;
-        byte b = this.a;
-        Object obj = this.b;
-        boolean z = false;
-        switch (b) {
-            case 0:
-                yf1 yf1Var = (yf1) obj;
-                if (!(view instanceof uf1)) {
-                    if (view instanceof sf1) {
-                        yf1Var.k0(true);
-                        break;
-                    }
+    @Override // x76
+    public final int a() {
+        switch (this.P) {
+            case 4:
+                return ((UndoView) this.Q).a;
+            default:
+                return super.a();
+        }
+    }
+
+    @Override // x76
+    public final int c() {
+        switch (this.P) {
+            case 3:
+                Integer num = ((mse) this.Q).d;
+                if (num == null) {
+                    break;
                 } else {
-                    uf1 uf1Var = (uf1) view;
-                    sad sadVar2 = uf1Var.w;
-                    if (sadVar2 != null && !uf1Var.r) {
-                        if (!sadVar2.editable || yf1Var.y != 0) {
-                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, yf1Var.getResourceProvider(), yf1Var.getParentActivity());
-                            String M0 = sadVar2.active ? rf6.M0(2131743077, null) : rf6.M0(2131743084, null);
-                            bf bfVar = alertDialog$Builder.a;
-                            bfVar.V = M0;
-                            bfVar.X = rf6.M0(sadVar2.active ? 2131743075 : 2131743082, null);
-                            alertDialog$Builder.j(sadVar2.active ? rf6.M0(2131748967, null) : rf6.M0(2131744876, null), new po((Object) this, (Object) sadVar2, i, (Object) view, (byte) 2));
-                            alertDialog$Builder.g(rf6.M0(2131752532, null), new jn0((byte) 22));
-                            alertDialog$Builder.o();
-                            break;
-                        } else {
-                            yf1Var.b.E0(0);
-                            yf1Var.k0(true);
-                            break;
-                        }
-                    }
+                    break;
                 }
-                break;
-            case 1:
-                fa2 fa2Var = (fa2) obj;
-                ga2 ga2Var = fa2Var.l3;
-                if ((view instanceof uf1) && (sadVar = ((uf1) view).w) != null) {
-                    if (!sadVar.editable) {
-                        AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, ga2Var.getResourceProvider(), fa2Var.getContext());
-                        String M02 = sadVar.active ? rf6.M0(2131743077, null) : rf6.M0(2131743084, null);
-                        bf bfVar2 = alertDialog$Builder2.a;
-                        bfVar2.V = M02;
-                        bfVar2.X = rf6.M0(sadVar.active ? 2131743076 : 2131743083, null);
-                        alertDialog$Builder2.j(sadVar.active ? rf6.M0(2131748967, null) : rf6.M0(2131744876, null), new cg((Object) this, (Object) sadVar, (Object) view, (byte) 27));
-                        alertDialog$Builder2.g(rf6.M0(2131752532, null), new zw1((byte) 12));
-                        alertDialog$Builder2.o();
-                        break;
-                    } else {
-                        if (ga2Var.fragmentView instanceof ScrollView) {
-                            ga2Var.a.smoothScrollTo(0, ga2Var.H.getTop() - pm.M(128.0f));
-                        }
-                        ga2Var.b.requestFocus();
-                        pm.J3(ga2Var.b);
-                        break;
-                    }
-                }
-                break;
+        }
+        return super.c();
+    }
+
+    @Override // x76, android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.P;
+        Object obj = this.Q;
+        switch (b) {
             case 2:
-                s87 s87Var = (s87) obj;
-                if (s87Var.a == 1 && s87Var.r.f.size() > 1) {
-                    int j1 = ((z77) s87Var.r.f.get(i)).j1();
-                    boolean z2 = s87Var.r.g.get(j1, false);
-                    boolean z3 = !z2;
-                    if (s87Var.r.g.size() != 1 || !z2) {
-                        b87 b87Var = s87Var.r;
-                        if (z2) {
-                            b87Var.g.delete(j1);
-                        } else {
-                            b87Var.g.put(j1, z3);
-                        }
-                        if (view instanceof hc2) {
-                            ((hc2) view).D3(z3, z3, true);
-                        }
-                        s87Var.l(true);
-                        break;
-                    }
-                }
+                super.onDraw(canvas);
+                ((gg2) obj).f();
+                break;
+            case 3:
+                mse mseVar = (mse) obj;
+                mseVar.b();
+                super.onDraw(canvas);
+                mseVar.a();
                 break;
             default:
-                o6f o6fVar = (o6f) obj;
-                ArrayList arrayList = o6fVar.d;
-                if (((n6f) arrayList.get(i)).a == 1) {
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("chat_id", -o6fVar.c);
-                    bundle.putBoolean("for_select", true);
-                    l6f l6fVar = new l6f(bundle);
-                    l6fVar.E0 = o6fVar.e;
-                    l6fVar.w = new m6f(this);
-                    o6fVar.presentFragment(l6fVar);
-                }
-                if (((n6f) arrayList.get(i)).a == 2) {
-                    fyb fybVar = ((n6f) arrayList.get(i)).c;
-                    Bundle bundle2 = new Bundle();
-                    bundle2.putLong("dialog_id", o6fVar.c);
-                    bundle2.putLong("topic_id", fybVar.id);
-                    bundle2.putBoolean("exception", false);
-                    d09 d09Var = new d09(bundle2, null);
-                    d09Var.s = new k49(this, fybVar, z, (byte) 15);
-                    o6fVar.presentFragment(d09Var);
-                }
-                if (((n6f) arrayList.get(i)).a == 4) {
-                    AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(o6fVar.getParentActivity());
-                    String M03 = rf6.M0(2131747445, null);
-                    bf bfVar3 = alertDialog$Builder3.a;
-                    bfVar3.V = M03;
-                    bfVar3.X = rf6.M0(2131747446, null);
-                    alertDialog$Builder3.j(rf6.M0(2131751521, null), new m6f(this));
-                    alertDialog$Builder3.g(rf6.M0(2131752532, null), null);
-                    o6fVar.showDialog(bfVar3);
-                    TextView textView = (TextView) bfVar3.d(-1);
-                    if (textView != null) {
-                        bwe.X(textView, ave.k7, null);
-                        break;
-                    }
-                }
+                super.onDraw(canvas);
                 break;
         }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r8v0, types: [android.widget.TextView, java.lang.Object, qf1, x76] */
+    /* JADX WARN: Type inference failed for: r9v0, types: [java.lang.CharSequence] */
+    /* JADX WARN: Type inference failed for: r9v1, types: [java.lang.CharSequence] */
+    /* JADX WARN: Type inference failed for: r9v3, types: [android.text.SpannableStringBuilder] */
+    /* JADX WARN: Type inference failed for: r9v4, types: [java.lang.CharSequence] */
+    /* JADX WARN: Type inference failed for: r9v6, types: [android.text.SpannableStringBuilder] */
+    @Override // x76, android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        byte b = this.P;
+        Object obj = this.Q;
+        int i = 0;
+        switch (b) {
+            case 0:
+                if (charSequence != 0) {
+                    charSequence = pm.X2(charSequence.toString());
+                    int indexOf = charSequence.toString().indexOf(10);
+                    if (indexOf >= 0) {
+                        charSequence.replace(indexOf, indexOf + 1, " ");
+                        charSequence.setSpan(new to4(eve.j7, ((rf1) obj).e.getResourceProvider()), 0, indexOf, 33);
+                    }
+                    wef[] wefVarArr = (wef[]) charSequence.getSpans(0, charSequence.length(), wef.class);
+                    while (i < wefVarArr.length) {
+                        charSequence.setSpan(new a41(this, (byte) 1), charSequence.getSpanStart(wefVarArr[i]), charSequence.getSpanEnd(wefVarArr[i]), 33);
+                        charSequence.removeSpan(wefVarArr[i]);
+                        i++;
+                    }
+                }
+                super.setText(charSequence, bufferType);
+                break;
+            case 1:
+                xi1 xi1Var = (xi1) obj;
+                if (charSequence != 0) {
+                    charSequence = pm.X2(charSequence.toString());
+                    int indexOf2 = charSequence.toString().indexOf(10);
+                    if (indexOf2 >= 0) {
+                        charSequence.replace(indexOf2, indexOf2 + 1, " ");
+                        charSequence.setSpan(new to4(eve.j7, xi1Var.getResourceProvider()), 0, indexOf2, 33);
+                    }
+                    wef[] wefVarArr2 = (wef[]) charSequence.getSpans(0, charSequence.length(), wef.class);
+                    EditTextBoldCursor editTextBoldCursor = xi1Var.x;
+                    String obj2 = (editTextBoldCursor == null || editTextBoldCursor.getText() == null) ? "" : xi1Var.x.getText().toString();
+                    while (i < wefVarArr2.length) {
+                        charSequence.setSpan(new q1((Object) this, (Object) obj2, (byte) 2), charSequence.getSpanStart(wefVarArr2[i]), charSequence.getSpanEnd(wefVarArr2[i]), 33);
+                        charSequence.removeSpan(wefVarArr2[i]);
+                        i++;
+                    }
+                }
+                super.setText(charSequence, bufferType);
+                break;
+            case 2:
+                super.setText(lw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            default:
+                super.setText(charSequence, bufferType);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qf1(mse mseVar, Context context, u76 u76Var, ave aveVar) {
+        super(context, u76Var, aveVar);
+        this.P = (byte) 3;
+        this.Q = mseVar;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qf1(UndoView undoView, Context context, ave aveVar) {
+        super(context, aveVar);
+        this.P = (byte) 4;
+        this.Q = undoView;
     }
 }

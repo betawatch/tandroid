@@ -1,48 +1,66 @@
 // default package
 
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class y98 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public String e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class y98 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeCallable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PeerConnection b;
-    public final /* synthetic */ MediaStream c;
-
-    public /* synthetic */ y98(PeerConnection peerConnection, MediaStream mediaStream, byte b) {
-        this.a = b;
-        this.b = peerConnection;
-        this.c = mediaStream;
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
-    public final Object call() {
-        Boolean lambda$addStream$17;
-        lambda$addStream$17 = this.b.lambda$addStream$17(this.c);
-        return lambda$addStream$17;
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
-    public final void run() {
-        byte b = this.a;
-        MediaStream mediaStream = this.c;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 0:
-                peerConnection.lambda$removeStream$19(mediaStream);
-                break;
-            default:
-                peerConnection.lambda$dispose$47(mediaStream);
-                break;
+    public final String a(String str, String str2, String str3) {
+        StringBuilder sb = new StringBuilder(20);
+        boolean z = false;
+        int i = 0;
+        boolean z2 = false;
+        boolean z3 = false;
+        for (int i2 = 0; i2 < this.e.length(); i2++) {
+            char charAt = this.e.charAt(i2);
+            if (charAt != '#') {
+                if (charAt != '(') {
+                    if (charAt == 'c') {
+                        if (str2 != null) {
+                            sb.append(str2);
+                        }
+                        z = true;
+                    } else if (charAt == 'n') {
+                        if (str3 != null) {
+                            sb.append(str3);
+                        }
+                        z2 = true;
+                    }
+                } else if (i < str.length()) {
+                    z3 = true;
+                }
+                if (charAt == ' ' && i2 > 0) {
+                    int i3 = i2 - 1;
+                    if (this.e.charAt(i3) == 'n') {
+                        if (str3 == null) {
+                        }
+                    }
+                    if (this.e.charAt(i3) == 'c' && str2 == null) {
+                    }
+                }
+                if (i < str.length() || (z3 && charAt == ')')) {
+                    sb.append(this.e.substring(i2, i2 + 1));
+                    if (charAt == ')') {
+                        z3 = false;
+                    }
+                }
+            } else if (i < str.length()) {
+                int i4 = i + 1;
+                sb.append(str.substring(i, i4));
+                i = i4;
+            } else if (z3) {
+                sb.append(" ");
+            }
         }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$addStream$16;
-        lambda$addStream$16 = this.b.lambda$addStream$16(this.c, j);
-        return lambda$addStream$16;
+        if (str2 != null && !z) {
+            sb.insert(0, str2.concat(" "));
+        } else if (str3 != null && !z2) {
+            sb.insert(0, str3);
+        }
+        return sb.toString();
     }
 }

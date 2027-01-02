@@ -1,35 +1,49 @@
 // default package
 
-import android.content.Context;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class og6 extends tla {
-    public final /* synthetic */ vg6 n2;
+public final class og6 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pj6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public og6(vg6 vg6Var, Context context, nla nlaVar, vg6 vg6Var2, bn3 bn3Var, wue wueVar) {
-        super(context, 0L, nlaVar, 0, null, null, null, 8, 0, vg6Var2, bn3Var, 0, wueVar, null);
-        this.n2 = vg6Var;
+    public /* synthetic */ og6(pj6 pj6Var, byte b) {
+        this.a = b;
+        this.b = pj6Var;
     }
 
-    @Override // tla
-    public final boolean I() {
-        return true;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        pj6 pj6Var = this.b;
+        switch (b) {
+            case 0:
+                if (pj6Var.d == animator) {
+                    pj6Var.d = null;
+                    break;
+                }
+                break;
+            default:
+                pj6Var.c.setVisibility(8);
+                if (pj6Var.d == animator) {
+                    pj6Var.d = null;
+                    break;
+                }
+                break;
+        }
     }
 
-    @Override // tla
-    public final int P0() {
-        return 32;
-    }
-
-    @Override // tla
-    public final int g1() {
-        return 3;
-    }
-
-    @Override // tla
-    public final r9c getStoriesArea() {
-        return this.n2.W0;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                this.b.c.setVisibility(0);
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
+        }
     }
 }

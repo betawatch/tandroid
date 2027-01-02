@@ -1,30 +1,33 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.animation.ValueAnimator;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class v7f {
-    public static final v7f a;
-    public static final v7f b;
-    public static final v7f c;
-    public static final /* synthetic */ v7f[] d;
+public final /* synthetic */ class v7f implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ x7f b;
 
-    static {
-        v7f v7fVar = new v7f("TOP", 0);
-        a = v7fVar;
-        v7f v7fVar2 = new v7f("LEFT", 1);
-        b = v7fVar2;
-        v7f v7fVar3 = new v7f("BOTTOM", 2);
-        c = v7fVar3;
-        d = new v7f[]{v7fVar, v7fVar2, v7fVar3};
+    public /* synthetic */ v7f(x7f x7fVar, byte b) {
+        this.a = b;
+        this.b = x7fVar;
     }
 
-    public static v7f valueOf(String str) {
-        return (v7f) Enum.valueOf(v7f.class, str);
-    }
-
-    public static v7f[] values() {
-        return (v7f[]) d.clone();
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        x7f x7fVar = this.b;
+        switch (b) {
+            case 0:
+                bd bdVar = x7fVar.f;
+                bdVar.setScaleX(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                bdVar.setScaleY(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                bdVar.invalidate();
+                break;
+            default:
+                x7fVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                x7fVar.h();
+                break;
+        }
     }
 }

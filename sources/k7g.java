@@ -1,27 +1,20 @@
 // default package
 
-import android.view.TextureView;
-import android.view.View;
-import android.view.ViewGroup;
+import org.telegram.tgnet.RequestTimeDelegate;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public interface k7g {
-    void a(boolean z, g7g g7gVar, float f, boolean z2);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class k7g implements RequestTimeDelegate {
+    public final /* synthetic */ m7g a;
+    public final /* synthetic */ l7g b;
 
-    TextureView b(View view, boolean z, float f, int i, boolean z2);
+    public /* synthetic */ k7g(m7g m7gVar, l7g l7gVar) {
+        this.a = m7gVar;
+        this.b = l7gVar;
+    }
 
-    void c();
-
-    void d(float f);
-
-    void e();
-
-    TextureView f(View view, boolean z, int i, int i2, boolean z2);
-
-    void g(n7g n7gVar, boolean z);
-
-    ViewGroup h();
-
-    boolean i();
+    @Override // org.telegram.tgnet.RequestTimeDelegate
+    public final void run(long j) {
+        pm.h3(new ft9((Object) this.a, (Object) this.b, j, (byte) 21));
+    }
 }

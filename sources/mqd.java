@@ -1,79 +1,25 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class mqd extends lqd {
-    private int flags;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "payments.paymentReceipt";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.date = inputSerializedData.readInt32(z);
-        this.bot_id = inputSerializedData.readInt64(z);
-        this.provider_id = inputSerializedData.readInt64(z);
-        this.title = inputSerializedData.readString(z);
-        this.description = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.photo = ocd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        this.invoice = p8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.info = zmc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.shipping = (zvc) TLObject.TLdeserialize("shippingOption", -1239335713 != readInt32 ? null : new zvc(), inputSerializedData, readInt32, z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.tip_amount = inputSerializedData.readInt64(z);
-        }
-        this.currency = inputSerializedData.readString(z);
-        this.total_amount = inputSerializedData.readInt64(z);
-        this.credentials_title = inputSerializedData.readString(z);
-        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1891958275);
-        int flag = TLObject.setFlag(this.flags, 4, this.photo != null);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 1, this.info != null);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 2, this.shipping != null);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
-        outputSerializedData.writeInt32(this.date);
-        outputSerializedData.writeInt64(this.bot_id);
-        outputSerializedData.writeInt64(this.provider_id);
-        outputSerializedData.writeString(this.title);
-        outputSerializedData.writeString(this.description);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.photo.serializeToStream(outputSerializedData);
-        }
-        this.invoice.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.info.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.shipping.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeInt64(this.tip_amount);
-        }
-        outputSerializedData.writeString(this.currency);
-        outputSerializedData.writeInt64(this.total_amount);
-        outputSerializedData.writeString(this.credentials_title);
-        Vector.serialize(outputSerializedData, this.users);
-    }
+public abstract class mqd extends TLObject {
+    public long bot_id;
+    public boolean can_save_credentials;
+    public String description;
+    public long form_id;
+    public z6c invoice;
+    public vpb native_params;
+    public String native_provider;
+    public boolean password_missing;
+    public scd photo;
+    public long provider_id;
+    public wlc saved_info;
+    public String title;
+    public String url;
+    public ArrayList<vlc> additional_methods = new ArrayList<>();
+    public ArrayList<xlc> saved_credentials = new ArrayList<>();
+    public ArrayList<w8d> users = new ArrayList<>();
 }

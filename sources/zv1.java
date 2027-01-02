@@ -1,37 +1,44 @@
 // default package
 
+import android.content.DialogInterface;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zv1 implements Runnable {
+public final /* synthetic */ class zv1 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ChatActivityEnterView b;
-    public final /* synthetic */ wj5 c;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ fq7 c;
 
-    public /* synthetic */ zv1(ChatActivityEnterView chatActivityEnterView, wj5 wj5Var, byte b) {
+    public /* synthetic */ zv1(fq7 fq7Var, boolean z, byte b) {
         this.a = b;
-        this.b = chatActivityEnterView;
-        this.c = wj5Var;
+        this.c = fq7Var;
+        this.b = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        wj5 wj5Var = this.c;
-        ChatActivityEnterView chatActivityEnterView = this.b;
+        boolean z = this.b;
+        fq7 fq7Var = this.c;
+        byte b2 = 0;
         switch (b) {
             case 0:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) fq7Var;
                 float f = ChatActivityEnterView.s9;
-                pm.F2(wj5Var);
-                if (chatActivityEnterView.I6 == wj5Var) {
-                    chatActivityEnterView.I6 = null;
+                boolean z2 = qd.b(chatActivityEnterView.U, chatActivityEnterView.m()) != null;
+                if (z2 || z) {
+                    pm.i3(new hv1(chatActivityEnterView, z2, b2), 180L);
                     break;
                 }
-                break;
             default:
-                float f2 = ChatActivityEnterView.s9;
-                chatActivityEnterView.removeView(wj5Var);
+                e9b e9bVar = (e9b) fq7Var;
+                e9bVar.E2 = false;
+                e9bVar.b1.x(7, true);
+                if (z) {
+                    e9bVar.p(true);
+                    break;
+                }
                 break;
         }
     }

@@ -1,260 +1,93 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.os.Build;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class qfb extends View {
-    public final TextPaint a;
-    public final pfb b;
-    public CharSequence c;
-    public Runnable d;
-    public boolean e;
-    public boolean f;
-    public CharSequence h;
-    public StaticLayout n;
+public final class qfb extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public int api_id;
+    public String app_name;
+    public String app_version;
+    public boolean call_requests_disabled;
+    public String country;
+    public boolean current;
+    public int date_active;
+    public int date_created;
+    public String device_model;
+    public boolean encrypted_requests_disabled;
+    public int flags;
+    public long hash;
+    public String ip;
+    public boolean official_app;
+    public boolean password_pending;
+    public String platform;
+    public String region;
+    public boolean sim_bind_primary;
+    public String system_version;
+    public boolean unconfirmed;
 
-    public qfb(Context context) {
-        super(context);
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.b = new pfb(this, textPaint);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "authorization";
     }
 
-    public final int a() {
-        if (this.e) {
-            return getPaddingBottom() + getPaddingTop() + (getWidth() > 0 ? b().getHeight() : 0);
-        }
-        return getPaddingBottom() + getPaddingTop() + ((int) Math.ceil(this.b.B.a()));
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.current = TLObject.hasFlag(readInt32, 1);
+        this.official_app = TLObject.hasFlag(this.flags, 2);
+        this.password_pending = TLObject.hasFlag(this.flags, 4);
+        this.encrypted_requests_disabled = TLObject.hasFlag(this.flags, 8);
+        this.call_requests_disabled = TLObject.hasFlag(this.flags, 16);
+        this.unconfirmed = TLObject.hasFlag(this.flags, 32);
+        this.sim_bind_primary = TLObject.hasFlag(this.flags, 64);
+        this.hash = inputSerializedData.readInt64(z);
+        this.device_model = inputSerializedData.readString(z);
+        this.platform = inputSerializedData.readString(z);
+        this.system_version = inputSerializedData.readString(z);
+        this.api_id = inputSerializedData.readInt32(z);
+        this.app_name = inputSerializedData.readString(z);
+        this.app_version = inputSerializedData.readString(z);
+        this.date_created = inputSerializedData.readInt32(z);
+        this.date_active = inputSerializedData.readInt32(z);
+        this.ip = inputSerializedData.readString(z);
+        this.country = inputSerializedData.readString(z);
+        this.region = inputSerializedData.readString(z);
     }
 
-    public final StaticLayout b() {
-        int max = Math.max(1, (getWidth() - getPaddingLeft()) - getPaddingRight());
-        CharSequence charSequence = this.h;
-        if (charSequence == null) {
-            charSequence = "";
-        }
-        StaticLayout staticLayout = this.n;
-        if (staticLayout == null || staticLayout.getText() != charSequence || this.n.getWidth() != max) {
-            this.n = StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), this.a, max).build();
-        }
-        return this.n;
-    }
-
-    public final void c(CharSequence charSequence, int i, int i2, int i3, int i4, boolean z) {
-        int i5;
-        this.h = charSequence;
-        CharSequence charSequence2 = this.c;
-        boolean z2 = charSequence2 != null && i2 >= 0 && i4 > i2 && i4 <= charSequence2.length();
-        this.f = !z2;
-        if (!this.e) {
-            try {
-                if (z2) {
-                    this.b.j(charSequence, i, this.c.subSequence(i2, i4), Math.max(i2, Math.min(i3, i4)) - i2, z);
-                } else {
-                    pfb pfbVar = this.b;
-                    pfbVar.getClass();
-                    pfbVar.j(charSequence, charSequence.length(), null, 0, z);
-                }
-            } catch (Exception e) {
-                qe4.g(e, true);
-                this.e = true;
-                this.n = null;
-            }
-        }
-        try {
-            i5 = a();
-        } catch (Exception unused) {
-            i5 = -1;
-        }
-        if (getMeasuredHeight() == 0 || i5 != getMeasuredHeight()) {
-            requestLayout();
-        }
-        invalidate();
-    }
-
-    public final void d(aa6 aa6Var) {
-        float lineSpacingExtra = aa6Var.getLineSpacingExtra();
-        float lineSpacingMultiplier = aa6Var.getLineSpacingMultiplier();
-        pfb pfbVar = this.b;
-        pfbVar.m = lineSpacingExtra;
-        pfbVar.n = lineSpacingMultiplier;
-        if (Build.VERSION.SDK_INT >= 28) {
-            pfbVar.o = aa6Var.isFallbackLineSpacing();
-        }
-        this.a.setLetterSpacing(aa6Var.getLetterSpacing());
-    }
-
-    public TextPaint getPaint() {
-        return this.a;
-    }
-
-    public CharSequence getText() {
-        return this.b.q;
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        try {
-            pfb pfbVar = this.b;
-            View view = pfbVar.a;
-            StaticLayout staticLayout = pfbVar.r;
-            if (staticLayout != null) {
-                pfbVar.C = pn.update(0, view, pfbVar.C, staticLayout);
-            }
-            StaticLayout staticLayout2 = pfbVar.u;
-            if (staticLayout2 != null) {
-                pfbVar.D = pn.update(0, view, pfbVar.D, staticLayout2);
-            }
-        } catch (Exception e) {
-            qe4.g(e, true);
-            this.e = true;
-            this.n = null;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        try {
-            pfb pfbVar = this.b;
-            pfbVar.e.b = -1L;
-            View view = pfbVar.a;
-            pn.release(view, pfbVar.C);
-            pn.release(view, pfbVar.D);
-            pfbVar.D = null;
-            pfbVar.C = null;
-        } catch (Exception e) {
-            qe4.g(e, true);
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0042 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0071  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0078 A[Catch: Exception -> 0x0082, TryCatch #4 {Exception -> 0x0082, blocks: (B:23:0x0074, B:25:0x0078, B:34:0x007b), top: B:22:0x0074 }] */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x007b A[Catch: Exception -> 0x0082, TRY_LEAVE, TryCatch #4 {Exception -> 0x0082, blocks: (B:23:0x0074, B:25:0x0078, B:34:0x007b), top: B:22:0x0074 }] */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        int measuredHeight;
-        boolean z;
-        Runnable runnable;
-        if (this.e) {
-            canvas2 = canvas;
-        } else {
-            int save = canvas.save();
-            try {
-                canvas2 = canvas;
-            } catch (Exception e) {
-                e = e;
-                canvas2 = canvas;
-            }
-            try {
-                this.b.b(getPaddingLeft(), getPaddingTop(), -1.0f, (getWidth() - getPaddingLeft()) - getPaddingRight(), canvas2);
-            } catch (Exception e2) {
-                e = e2;
-                qe4.g(e, true);
-                this.e = true;
-                this.n = null;
-                canvas2.restoreToCount(save);
-                if (this.e) {
-                }
-                measuredHeight = a();
-                if (getMeasuredHeight() != measuredHeight) {
-                }
-                if (!this.e) {
-                }
-                runnable = this.d;
-                if (runnable == null) {
-                } else {
-                    return;
-                }
-            }
-            canvas2.restoreToCount(save);
-        }
-        if (this.e) {
-            try {
-                canvas2.save();
-                canvas2.translate(getPaddingLeft(), getPaddingTop());
-                b().draw(canvas2);
-                canvas2.restore();
-            } catch (Exception e3) {
-                qe4.g(e3, true);
-            }
-        }
-        try {
-            measuredHeight = a();
-        } catch (Exception unused) {
-            measuredHeight = getMeasuredHeight();
-        }
-        if (getMeasuredHeight() != measuredHeight) {
-            requestLayout();
-        }
-        try {
-            z = !this.e ? this.f : this.b.f();
-        } catch (Exception e4) {
-            qe4.g(e4, true);
-            z = this.f;
-        }
-        runnable = this.d;
-        if (runnable == null && z) {
-            this.d = null;
-            post(runnable);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int paddingTop;
-        int size = View.MeasureSpec.getSize(i);
-        if (!this.e) {
-            try {
-                this.b.k((size - getPaddingLeft()) - getPaddingRight());
-            } catch (Exception e) {
-                qe4.g(e, true);
-                this.e = true;
-                this.n = null;
-            }
-        }
-        try {
-            paddingTop = a();
-        } catch (Exception e2) {
-            qe4.g(e2, true);
-            paddingTop = getPaddingTop() + getPaddingBottom();
-        }
-        setMeasuredDimension(size, paddingTop);
-    }
-
-    public void setLinkColor(int i) {
-        this.a.linkColor = i;
-    }
-
-    public void setOnSettled(Runnable runnable) {
-        this.d = runnable;
-    }
-
-    public void setOriginal(CharSequence charSequence) {
-        this.c = charSequence;
-    }
-
-    public void setTextColor(int i) {
-        TextPaint textPaint = this.a;
-        textPaint.setColor(i);
-        textPaint.linkColor = i;
-        this.b.e.g(ave.q1(0.03f, i), ave.q1(0.175f, i), ave.q1(0.2f, i), ave.q1(0.45f, i));
-        invalidate();
-    }
-
-    public void setUntranslatedAlpha(float f) {
-        this.b.k = f;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1392388579);
+        int flag = TLObject.setFlag(this.flags, 1, this.current);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.official_app);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.password_pending);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 8, this.encrypted_requests_disabled);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 16, this.call_requests_disabled);
+        this.flags = flag5;
+        int flag6 = TLObject.setFlag(flag5, 32, this.unconfirmed);
+        this.flags = flag6;
+        int flag7 = TLObject.setFlag(flag6, 64, this.sim_bind_primary);
+        this.flags = flag7;
+        outputSerializedData.writeInt32(flag7);
+        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeString(this.device_model);
+        outputSerializedData.writeString(this.platform);
+        outputSerializedData.writeString(this.system_version);
+        outputSerializedData.writeInt32(this.api_id);
+        outputSerializedData.writeString(this.app_name);
+        outputSerializedData.writeString(this.app_version);
+        outputSerializedData.writeInt32(this.date_created);
+        outputSerializedData.writeInt32(this.date_active);
+        outputSerializedData.writeString(this.ip);
+        outputSerializedData.writeString(this.country);
+        outputSerializedData.writeString(this.region);
     }
 }

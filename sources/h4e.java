@@ -6,33 +6,38 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class h4e extends TLMethod {
-    public q0c chatlist;
+    public String slug;
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        vhd vhdVar;
-        if (279670215 != i) {
-            vhdVar = null;
+        uhd uhdVar;
+        if (i == -250687953) {
+            uhdVar = new uhd();
+        } else if (i != -91752871) {
+            uhdVar = i != 500007837 ? null : new whd();
         } else {
-            vhdVar = new vhd();
-            vhdVar.invites = new ArrayList<>();
+            vhd vhdVar = new vhd();
+            vhdVar.missing_peers = new ArrayList<>();
+            vhdVar.already_peers = new ArrayList<>();
             vhdVar.chats = new ArrayList<>();
             vhdVar.users = new ArrayList<>();
+            uhdVar = vhdVar;
         }
-        return (vhd) TLObject.TLdeserialize("chatlists.exportedInvites", vhdVar, inputSerializedData, i, z);
+        return (thd) TLObject.TLdeserialize("chatlists.ChatlistInvite", uhdVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "chatlists.getExportedInvites";
+        return "chatlists.checkChatlistInvite";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-838608253);
-        this.chatlist.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1103171583);
+        outputSerializedData.writeString(this.slug);
     }
 }

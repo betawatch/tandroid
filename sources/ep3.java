@@ -1,92 +1,35 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.io.File;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.TimeUnit;
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.ui.Dictation.DictationLid;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ep3 implements Runnable {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class ep3 implements Executor {
+    public static final ep3 b = new ep3(0);
+    public static final /* synthetic */ ep3 c = new ep3(1);
+    public static final /* synthetic */ ep3 d = new ep3(2);
+    public static final /* synthetic */ ep3 e = new ep3(3);
     public final /* synthetic */ byte a;
-    public final /* synthetic */ File b;
 
-    public /* synthetic */ ep3(File file, byte b) {
-        this.a = b;
-        this.b = file;
+    public /* synthetic */ ep3(byte b2) {
+        this.a = b2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int c;
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        switch (this.a) {
             case 0:
-                ExecutorService executorService = DictationLid.a;
-                SharedPreferences g1 = gg7.g1();
-                boolean z = true;
-                long[] jArr = {0};
-                try {
-                    CountDownLatch e = np3.e();
-                    if (e != null) {
-                        try {
-                            e.await(20000L, TimeUnit.MILLISECONDS);
-                        } catch (InterruptedException unused) {
-                        }
-                    }
-                    y1d f = np3.f(np3.a(), "tinylid");
-                    if (f == null && !file.exists()) {
-                        qe4.b("Dictation: tinylid: not on the server");
-                    }
-                    if (np3.i(f, file)) {
-                        qe4.b("Dictation: tinylid: a newer model on the server, updating");
-                    }
-                    c = np3.c(f, file, true, new mm2(jArr, (byte) 29));
-                    if (c >= 0) {
-                        g1.edit().putLong("tinylid_checked", System.currentTimeMillis()).apply();
-                    }
-                } catch (Throwable th) {
-                    th = th;
-                    z = false;
-                }
-                if (c > 0) {
-                    DictationLid.e = true;
-                    DictationLid.g = true;
-                    try {
-                        DictationLid.a.execute(new ep3(file, (byte) 2));
-                    } catch (Throwable th2) {
-                        th = th2;
-                        try {
-                            qe4.e("Dictation: tinylid: download failed", th);
-                            break;
-                        } finally {
-                            if (!z) {
-                                DictationLid.h = false;
-                            }
-                            DictationLid.f = false;
-                            DictationLid.h();
-                            DictationAsr.g0("tinylid.bin");
-                        }
-                    }
-                    return;
-                }
-                return;
+                runnable.run();
+                break;
             case 1:
-                DictationLid.g(file);
-                return;
+                runnable.run();
+                break;
             case 2:
-                DictationLid.g(file);
-                DictationLid.h = false;
-                DictationLid.h();
-                return;
+                runnable.run();
+                break;
             default:
-                OpusDred.lambda$loadDocument$10(file);
-                return;
+                runnable.run();
+                break;
         }
     }
 }

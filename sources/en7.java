@@ -1,503 +1,233 @@
 // default package
 
-import android.content.Intent;
-import android.os.Bundle;
-import android.text.TextUtils;
-import android.view.KeyEvent;
-import com.google.android.gms.cast.framework.media.MediaIntentReceiver;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.MusicPlayerService;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class en7 extends r07 {
-    public final /* synthetic */ byte g;
-    public final /* synthetic */ Object h;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class en7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eo7 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ en7(Object obj, byte b) {
-        super((byte) 1);
-        this.g = b;
-        this.h = obj;
+    public /* synthetic */ en7(eo7 eo7Var, byte b) {
+        this.a = b;
+        this.b = eo7Var;
     }
 
-    @Override // r07
-    public final void A(String str, Bundle bundle) {
-        switch (this.g) {
-            case 1:
-                t(str);
-                break;
-            default:
-                super.A(str, bundle);
-                break;
-        }
-    }
-
-    @Override // r07
-    public final void G(long j) {
-        byte b = this.g;
-        Object obj = this.h;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:113:0x01a0  */
+    /* JADX WARN: Removed duplicated region for block: B:127:0x01c4 A[SYNTHETIC] */
+    /* JADX WARN: Type inference failed for: r12v1, types: [android.view.View, android.view.ViewGroup, zn7] */
+    /* JADX WARN: Type inference failed for: r15v2, types: [int] */
+    /* JADX WARN: Type inference failed for: r15v4 */
+    /* JADX WARN: Type inference failed for: r15v5 */
+    /* JADX WARN: Type inference failed for: r16v0 */
+    /* JADX WARN: Type inference failed for: r16v1 */
+    /* JADX WARN: Type inference failed for: r16v2 */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        int i;
+        dl6 dl6Var;
+        boolean z;
+        fo7 ad;
+        byte b = this.a;
+        boolean z2 = false;
+        boolean z3 = true;
+        eo7 eo7Var = this.b;
         switch (b) {
             case 0:
-                z77 z77Var = MediaController.x().y0;
-                if (z77Var != null) {
-                    MediaController.x().f0(z77Var, (j / 1000) / ((float) z77Var.P0()));
-                    boolean z = MusicPlayerService.s;
-                    ((MusicPlayerService) obj).f(j);
-                    break;
-                }
+                eo7Var.E0();
                 break;
             case 1:
-                z77 z77Var2 = MediaController.x().y0;
-                if (z77Var2 != null) {
-                    MediaController.x().f0(z77Var2, (float) ((j / 1000.0d) / z77Var2.P0()));
+                eo7Var.V = null;
+                eo7Var.y1(2, true);
+                break;
+            case 2:
+                LaunchActivity launchActivity = LaunchActivity.N1;
+                jag jagVar = launchActivity != null ? launchActivity.j1 : null;
+                if ((jagVar == null || jagVar.c <= 0) && eo7Var.S != (i = eo7Var.T)) {
+                    eo7Var.S = i;
+                    eo7Var.h2(false);
                     break;
                 }
                 break;
-            default:
-                pti.v.b("onSeekTo %d", Long.valueOf(j));
-                ie9 ie9Var = ((pti) obj).n;
-                if (ie9Var != null) {
-                    ie9Var.q(new g07(j));
+            case 3:
+                eo7Var.m2();
+                eo7Var.d2(1);
+                eo7Var.j2(1, true);
+                eo7Var.J1(1);
+                eo7Var.H1(1);
+                break;
+            case 4:
+                eo7Var.a2();
+                break;
+            case 5:
+                eo7Var.r1();
+                break;
+            case 6:
+                eo7Var.getClass();
+                eo7Var.showDialog(new gn8((e) eo7Var, 3, true));
+                break;
+            case 7:
+                eo7Var.O0();
+                break;
+            case 8:
+                ao7[] ao7VarArr = eo7Var.b;
+                if (eo7Var.C0) {
+                    eo7Var.C0 = false;
+                    eo7Var.g2(ao7VarArr[0]);
+                    eo7Var.g2(ao7VarArr[1]);
                     break;
                 }
                 break;
-        }
-    }
-
-    @Override // r07
-    public final void M(int i) {
-        byte b = this.g;
-        Object obj = this.h;
-        int i2 = 0;
-        int i3 = 1;
-        switch (b) {
-            case 0:
-                MusicPlayerService musicPlayerService = (MusicPlayerService) obj;
-                if (i == 1) {
-                    i3 = 2;
-                } else if (i != 2 && i != 3) {
-                    i3 = 0;
-                }
-                oia.F(i3);
-                MusicPlayerService.g();
-                z77 z77Var = MediaController.x().y0;
-                if (z77Var != null) {
-                    musicPlayerService.a(z77Var, false);
+            case 9:
+                eo7Var.t1();
+                break;
+            case 10:
+                eo7Var.t0(false);
+                break;
+            case 11:
+                if (eo7Var.w0) {
+                    eo7Var.w0 = false;
+                    eo7Var.v0 = false;
+                    eo7Var.g2(eo7Var.b[0]);
                     break;
                 }
                 break;
-            case 1:
-                if (i == 1) {
-                    i2 = 2;
-                } else if (i == 2 || i == 3) {
-                    i2 = 1;
-                }
-                oia.F(i2);
-                ((bre) obj).f();
-                pm.h3(new ocb(this, (byte) 12));
-                break;
-            default:
-                super.M(i);
-                break;
-        }
-    }
-
-    @Override // r07
-    public final void P(int i) {
-        byte b = this.g;
-        Object obj = this.h;
-        boolean z = true;
-        switch (b) {
-            case 0:
-                MusicPlayerService musicPlayerService = (MusicPlayerService) obj;
-                if (i == 1 || i == 2) {
-                    if (!oia.J0) {
-                        MediaController.x().j0(2);
-                    }
-                } else if (oia.J0) {
-                    MediaController.x().j0(0);
-                }
-                f17 f17Var = MusicPlayerService.w;
-                if (f17Var != null) {
-                    f17Var.v0(oia.J0 ? 1 : 0);
-                }
-                z77 z77Var = MediaController.x().y0;
-                if (z77Var != null) {
-                    musicPlayerService.a(z77Var, false);
-                    break;
-                }
-                break;
-            case 1:
-                if (i != 1 && i != 2) {
-                    z = false;
-                }
-                if (z != oia.J0) {
-                    MediaController.x().j0(z ? 2 : 0);
-                }
-                ((bre) obj).b.v0(oia.J0 ? 1 : 0);
-                pm.h3(new ocb(this, (byte) 12));
-                break;
-            default:
-                super.P(i);
-                break;
-        }
-    }
-
-    @Override // r07
-    public final void S() {
-        switch (this.g) {
-            case 0:
-                z77 z77Var = MediaController.x().y0;
-                if (z77Var != null && z77Var.W3()) {
-                    MediaController.x().S(false);
-                    break;
-                }
-                break;
-            case 1:
-                z77 z77Var2 = MediaController.x().y0;
-                if (z77Var2 != null && z77Var2.W3()) {
-                    MediaController.x().S(false);
-                    break;
-                }
-                break;
-            default:
-                pti.v.b("onSkipToNext", new Object[0]);
-                ie9 ie9Var = ((pti) this.h).n;
-                if (ie9Var != null) {
-                    z6i.e("Must be called from the main thread.");
-                    if (!ie9Var.w()) {
-                        ie9.t();
-                        break;
-                    } else {
-                        ie9.x(new sjg(ie9Var, (byte) 2));
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // r07
-    public final void V() {
-        switch (this.g) {
-            case 0:
-                z77 z77Var = MediaController.x().y0;
-                if (z77Var != null && z77Var.W3()) {
-                    MediaController.x().T();
-                    break;
-                }
-                break;
-            case 1:
-                z77 z77Var2 = MediaController.x().y0;
-                if (z77Var2 != null && z77Var2.W3()) {
-                    MediaController.x().T();
-                    break;
-                }
-                break;
-            default:
-                pti.v.b("onSkipToPrevious", new Object[0]);
-                ie9 ie9Var = ((pti) this.h).n;
-                if (ie9Var != null) {
-                    z6i.e("Must be called from the main thread.");
-                    if (!ie9Var.w()) {
-                        ie9.t();
-                        break;
-                    } else {
-                        ie9.x(new sjg(ie9Var, (byte) 1));
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // r07
-    public final void Y(long j) {
-        switch (this.g) {
-            case 1:
-                MediaController.x().R((int) j);
-                break;
-            default:
-                super.Y(j);
-                break;
-        }
-    }
-
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
-    @Override // r07
-    public final void f(String str) {
-        byte b = this.g;
-        Object obj = this.h;
-        switch (b) {
-            case 0:
-                MusicPlayerService musicPlayerService = (MusicPlayerService) obj;
-                if ("org.telegram.android.musicplayer.repeat".equals(str)) {
-                    oia.F((oia.O0 + 1) % 3);
-                    MusicPlayerService.g();
-                    e40 e40Var = e40.R2;
-                    if (e40Var != null) {
-                        e40Var.T0();
-                    }
-                } else if ("org.telegram.android.musicplayer.shuffle".equals(str)) {
-                    if (oia.J0) {
-                        MediaController.x().j0(0);
-                    } else {
-                        MediaController.x().j0(2);
-                    }
-                    f17 f17Var = MusicPlayerService.w;
-                    if (f17Var != null) {
-                        f17Var.v0(oia.J0 ? 1 : 0);
-                    }
-                    e40 e40Var2 = e40.R2;
-                    if (e40Var2 != null) {
-                        e40Var2.T0();
-                    }
-                }
-                z77 z77Var = MediaController.x().y0;
-                if (z77Var != null) {
-                    boolean z = MusicPlayerService.s;
-                    musicPlayerService.a(z77Var, false);
-                    break;
-                }
-                break;
-            case 1:
-                bre breVar = (bre) obj;
-                if (!"org.telegram.android.musicplayer.repeat".equals(str)) {
-                    if ("org.telegram.android.musicplayer.shuffle".equals(str)) {
-                        MediaController.x().j0(oia.J0 ? 0 : 2);
-                        breVar.b.v0(oia.J0 ? 1 : 0);
-                        break;
+            case 12:
+                jb4 jb4Var = eo7Var.e0;
+                ao7[] ao7VarArr2 = eo7Var.b;
+                hm6[] hm6VarArr = eo7Var.c0;
+                if (eo7Var.getParentLayout() != null) {
+                    dl6Var = null;
+                    for (e eVar : eo7Var.getParentLayout().getFragmentStack()) {
+                        if (eVar instanceof dl6) {
+                            dl6Var = (dl6) eVar;
+                        }
                     }
                 } else {
-                    oia.F((oia.O0 + 1) % 3);
-                    breVar.f();
-                    break;
+                    dl6Var = null;
                 }
-                break;
-            default:
-                pti ptiVar = (pti) obj;
-                pti.v.b("onCustomAction with action = %s", str);
-                switch (str.hashCode()) {
-                    case -1699820260:
-                        if (str.equals(MediaIntentReceiver.ACTION_REWIND)) {
-                            long j = -ptiVar.e.c;
-                            ie9 ie9Var = ptiVar.n;
-                            if (ie9Var != null) {
-                                long min = Math.min(ie9Var.g(), Math.max(0L, ie9Var.a() + j));
-                                ie9 ie9Var2 = ptiVar.n;
-                                if (ie9Var2 != null) {
-                                    ie9Var2.q(new g07(min));
-                                    break;
-                                }
-                            }
+                boolean z4 = dl6Var != null && dl6Var.u0() == eo7Var;
+                boolean z5 = ab4.e(dl6Var) && !ab4.b(eo7Var);
+                boolean z6 = z4 && z5;
+                jb4Var.c(z5, z6, PhotoViewer.D0() && PhotoViewer.s0().W0(), ab4.l(eo7Var));
+                if (!z4 && eo7Var.g0) {
+                    jb4Var.b();
+                }
+                if (z4 && !eo7Var.g0) {
+                    for (nja njaVar : eo7Var.y0) {
+                        if (njaVar != null) {
+                            njaVar.g = false;
                         }
-                        break;
-                    case -668151673:
-                        if (str.equals(MediaIntentReceiver.ACTION_STOP_CASTING)) {
-                            tda tdaVar = ptiVar.d;
-                            if (tdaVar != null) {
-                                tdaVar.b(true);
-                                break;
-                            }
-                        }
-                        break;
-                    case -124479363:
-                        if (str.equals(MediaIntentReceiver.ACTION_DISCONNECT)) {
-                            tda tdaVar2 = ptiVar.d;
-                            if (tdaVar2 != null) {
-                                tdaVar2.b(false);
-                                break;
-                            }
-                        }
-                        break;
-                    case 1362116196:
-                        if (str.equals(MediaIntentReceiver.ACTION_FORWARD)) {
-                            long j2 = ptiVar.e.c;
-                            ie9 ie9Var3 = ptiVar.n;
-                            if (ie9Var3 != null) {
-                                long min2 = Math.min(ie9Var3.g(), Math.max(0L, ie9Var3.a() + j2));
-                                ie9 ie9Var4 = ptiVar.n;
-                                if (ie9Var4 != null) {
-                                    ie9Var4.q(new g07(min2));
-                                    break;
-                                }
-                            }
-                        }
-                        break;
+                    }
                 }
-                Intent intent = new Intent(str);
-                intent.setComponent(ptiVar.g);
-                ptiVar.a.sendBroadcast(intent);
-                break;
-        }
-    }
-
-    @Override // r07
-    public final boolean i(Intent intent) {
-        ie9 ie9Var;
-        switch (this.g) {
-            case 2:
-                pti.v.b("onMediaButtonEvent", new Object[0]);
-                KeyEvent keyEvent = (KeyEvent) intent.getParcelableExtra("android.intent.extra.KEY_EVENT");
-                if (keyEvent == null) {
-                    return true;
-                }
-                if ((keyEvent.getKeyCode() != 127 && keyEvent.getKeyCode() != 126) || (ie9Var = ((pti) this.h).n) == null) {
-                    return true;
-                }
-                ie9Var.r();
-                return true;
-            default:
-                return super.i(intent);
-        }
-    }
-
-    @Override // r07
-    public final void k() {
-        switch (this.g) {
-            case 0:
-                MediaController.x().P(MediaController.x().y0, true);
-                break;
-            case 1:
-                MediaController.x().P(MediaController.x().y0, true);
-                break;
-            default:
-                pti.v.b("onPause", new Object[0]);
-                ie9 ie9Var = ((pti) this.h).n;
-                if (ie9Var != null) {
-                    ie9Var.r();
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // r07
-    public final void n() {
-        byte b = this.g;
-        Object obj = this.h;
-        switch (b) {
-            case 0:
-                MediaController.x().Q(MediaController.x().y0);
-                break;
-            case 1:
-                bre breVar = (bre) obj;
-                z77 z77Var = MediaController.x().y0;
-                if (z77Var != null) {
-                    MediaController.x().Q(z77Var);
-                    break;
-                } else if (breVar.d != 0) {
-                    q(zo6.r(new StringBuilder(), breVar.d, "_0"), null);
-                    break;
-                }
-                break;
-            default:
-                pti.v.b("onPlay", new Object[0]);
-                ie9 ie9Var = ((pti) obj).n;
-                if (ie9Var != null) {
-                    ie9Var.r();
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // r07
-    public final void q(String str, Bundle bundle) {
-        switch (this.g) {
-            case 1:
-                bre breVar = (bre) this.h;
-                f17 f17Var = breVar.b;
-                if (!TextUtils.isEmpty(str)) {
-                    String[] split = str.split("_");
-                    if (split.length == 2) {
-                        try {
-                            long parseLong = Long.parseLong(split[0]);
-                            int parseInt = Integer.parseInt(split[1]);
-                            ArrayList arrayList = (ArrayList) breVar.j.f(parseLong);
-                            if (arrayList != null) {
-                                ArrayList arrayList2 = (ArrayList) breVar.k.f(parseLong);
-                                if (parseInt >= 0 && parseInt < arrayList.size()) {
-                                    breVar.d = parseLong;
-                                    gg7.w1(breVar.c).c4.edit().putLong("auto_lastSelectedDialog", parseLong).apply();
-                                    MediaController.x().m0(arrayList, (z77) arrayList.get(parseInt), 0L, false, null, 0L);
-                                    f17Var.s0(arrayList2);
-                                    if (!nth.D(parseLong)) {
-                                        iqb iqbVar = (iqb) breVar.i.f(-parseLong);
-                                        ((s07) f17Var.b).a.setQueueTitle(iqbVar != null ? iqbVar.title : "DELETED CHAT");
-                                        break;
-                                    } else {
-                                        s8d s8dVar = (s8d) breVar.h.f(parseLong);
-                                        ((s07) f17Var.b).a.setQueueTitle(s8dVar != null ? uv2.m(0, s8dVar.first_name, s8dVar.last_name) : "DELETED USER");
-                                        break;
+                eo7Var.g0 = z4;
+                int i2 = 0;
+                boolean z7 = false;
+                while (i2 < hm6VarArr.length) {
+                    boolean z8 = (z5 && ab4.d(ao7VarArr2[i2].h)) ? z3 : z2;
+                    z7 |= z8;
+                    if (z8) {
+                        nja m0 = eo7Var.m0(i2);
+                        ?? r12 = ao7VarArr2[i2].h;
+                        if (m0 != null && r12 != 0) {
+                            int paddingTop = r12.getPaddingTop();
+                            int height = r12.getHeight() - r12.getPaddingBottom();
+                            boolean z9 = z2;
+                            z = z9;
+                            for (?? r15 = z9; r15 < r12.getChildCount(); r15++) {
+                                View childAt = r12.getChildAt(r15);
+                                if ((childAt instanceof o94) && childAt.getHeight() > 0) {
+                                    o94 o94Var = (o94) childAt;
+                                    boolean z10 = z3;
+                                    if (!o94Var.S && ((Math.min(height, childAt.getBottom()) - Math.max(paddingTop, childAt.getTop())) << 1) >= childAt.getHeight() && (ad = o94Var.getAd()) != null && !ad.k) {
+                                        ad.k = z10;
+                                        sge sgeVar = new sge();
+                                        sgeVar.random_id = ad.b.random_id;
+                                        ConnectionsManager.getInstance(m0.a).sendRequest(sgeVar, null);
                                     }
                                 }
-                            } else {
-                                breVar.e(new w7b((Object) this, (Object) str, (Object) bundle, (byte) 11), parseLong);
-                                break;
+                                z3 = true;
                             }
-                        } catch (Exception e) {
-                            qe4.g(e, true);
-                            return;
-                        }
-                    }
-                }
-                break;
-            default:
-                super.q(str, bundle);
-                break;
-        }
-    }
-
-    @Override // r07
-    public final void t(String str) {
-        String str2;
-        switch (this.g) {
-            case 1:
-                bre breVar = (bre) this.h;
-                ArrayList arrayList = breVar.g;
-                if (str != null && str.length() != 0) {
-                    String lowerCase = str.toLowerCase();
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        long longValue = ((Long) arrayList.get(i)).longValue();
-                        if (!nth.D(longValue)) {
-                            iqb iqbVar = (iqb) breVar.i.f(-longValue);
-                            if (iqbVar != null && (str2 = iqbVar.title) != null && str2.toLowerCase().contains(lowerCase)) {
-                                q(longValue + "_0", null);
-                                break;
-                            }
-                        } else {
-                            s8d s8dVar = (s8d) breVar.h.f(longValue);
-                            if (s8dVar != null) {
-                                String str3 = s8dVar.first_name;
-                                String lowerCase2 = str3 != null ? str3.toLowerCase() : null;
-                                String str4 = s8dVar.last_name;
-                                String lowerCase3 = str4 != null ? str4.toLowerCase() : null;
-                                if ((lowerCase2 != null && lowerCase2.contains(lowerCase)) || (lowerCase3 != null && lowerCase3.contains(lowerCase))) {
-                                    q(longValue + "_0", null);
-                                    break;
+                            if (i2 != 0) {
+                                boolean z11 = eo7Var.j0;
+                                if (z8) {
+                                    if (!z11) {
+                                        eo7Var.j0 = true;
+                                        eo7Var.G1();
+                                    }
+                                    if (eo7.X0(ao7VarArr2[z])) {
+                                        eo7Var.i0 = System.currentTimeMillis();
+                                    }
+                                } else if (z11) {
+                                    eo7Var.j0 = z;
+                                    eo7Var.R1();
                                 }
+                            }
+                            eo7Var.l2(i2);
+                            ((hb4) hm6VarArr[i2].c).b(z8);
+                            ((hb4) hm6VarArr[i2].c).c();
+                            i2++;
+                            z2 = false;
+                            z3 = true;
+                        }
+                    }
+                    z = z2;
+                    if (i2 != 0) {
+                    }
+                    eo7Var.l2(i2);
+                    ((hb4) hm6VarArr[i2].c).b(z8);
+                    ((hb4) hm6VarArr[i2].c).c();
+                    i2++;
+                    z2 = false;
+                    z3 = true;
+                }
+                pm.i3(eo7Var.d0, (z7 || z6) ? 100L : 400L);
+                break;
+            case 13:
+                eo7Var.getClass();
+                eo7Var.presentFragment(new cp7(new se3((Object) eo7Var, (byte) 28)));
+                break;
+            case 14:
+                eo7Var.s0(true);
+                break;
+            case 15:
+                eo7Var.s0(false);
+                break;
+            case 16:
+                ao7[] ao7VarArr3 = eo7Var.b;
+                if (eo7Var.n0 != 0) {
+                    eo7Var.n0 = (byte) 0;
+                    eo7Var.g2(ao7VarArr3[1]);
+                    HashSet hashSet = eo7Var.s0;
+                    if (hashSet != null) {
+                        if (hashSet.equals(eo7Var.c2())) {
+                            eo7Var.s0 = null;
+                            break;
+                        } else {
+                            zn7 zn7Var = ao7VarArr3[1].h;
+                            if (zn7Var == null) {
+                                eo7Var.s0 = null;
+                                break;
                             } else {
-                                continue;
+                                zn7Var.animate().cancel();
+                                zn7Var.animate().alpha(0.0f).setDuration(160L).setInterpolator(q33.g).withEndAction(new kd7(eo7Var, zn7Var, (byte) 26)).start();
+                                break;
                             }
                         }
                     }
-                    break;
                 }
                 break;
-        }
-    }
-
-    @Override // r07
-    public final void x(String str, Bundle bundle) {
-        switch (this.g) {
-            case 1:
-                q(str, bundle);
-                break;
             default:
-                super.x(str, bundle);
+                eo7Var.L.setVisibility(8);
                 break;
         }
     }

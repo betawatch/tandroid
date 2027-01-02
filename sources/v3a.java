@@ -1,47 +1,29 @@
 // default package
 
-import android.animation.ValueAnimator;
+import java.util.concurrent.atomic.AtomicReferenceArray;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class v3a implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q5a b;
-    public final /* synthetic */ boolean c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class v3a extends zy9 {
+    public final /* synthetic */ AtomicReferenceArray g;
 
-    public /* synthetic */ v3a(q5a q5aVar, boolean z, byte b) {
-        this.a = b;
-        this.b = q5aVar;
-        this.c = z;
+    public v3a(long j, v3a v3aVar, int i) {
+        super(j, v3aVar, i);
+        this.g = new AtomicReferenceArray(u3a.f);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        boolean z = this.c;
-        q5a q5aVar = this.b;
-        switch (b) {
-            case 0:
-                n4a n4aVar = q5aVar.l0;
-                d4a d4aVar = q5aVar.m0;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!z) {
-                    floatValue = 1.0f - floatValue;
-                }
-                float f = 1.0f - floatValue;
-                n4aVar.setAlpha(f);
-                n4aVar.setTranslationY(pm.M(8.0f) * floatValue);
-                d4aVar.setAlpha(floatValue);
-                d4aVar.setTranslationY(pm.M(8.0f) * f);
-                q5aVar.n0.setAlpha(d4aVar.getAlpha() * floatValue);
-                break;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!z) {
-                    floatValue2 = 1.0f - floatValue2;
-                }
-                q5aVar.n0.setAlpha(q5aVar.m0.getAlpha() * floatValue2);
-                break;
-        }
+    @Override // zy9
+    public final int g() {
+        return u3a.f;
+    }
+
+    @Override // zy9
+    public final void h(int i, uw2 uw2Var) {
+        this.g.set(i, u3a.e);
+        i();
+    }
+
+    public final String toString() {
+        return "SemaphoreSegment[id=" + this.d + ", hashCode=" + hashCode() + ']';
     }
 }

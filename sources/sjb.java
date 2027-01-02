@@ -1,77 +1,29 @@
 // default package
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.net.Uri;
-import android.os.Build;
-import android.util.Log;
-import com.google.firebase.messaging.FirebaseMessaging;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class sjb extends BroadcastReceiver {
-    public final /* synthetic */ byte a = 0;
-    public Context b;
-    public Object c;
+public final class sjb extends sib {
+    public cvb new_invite;
+    public cvb prev_invite;
 
-    public sjb(jfi jfiVar) {
-        this.c = jfiVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channelAdminLogEventActionExportedInviteEdit";
     }
 
-    public final void a() {
-        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-            Log.d("FirebaseMessaging", "Connectivity change received registered");
-        }
-        IntentFilter intentFilter = new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE");
-        xs0 xs0Var = (xs0) this.c;
-        if (xs0Var != null) {
-            Context context = ((FirebaseMessaging) xs0Var.d).b;
-            this.b = context;
-            context.registerReceiver(this, intentFilter);
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_invite = cvb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.new_invite = cvb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
-    public final synchronized void b() {
-        Context context = this.b;
-        if (context != null) {
-            context.unregisterReceiver(this);
-        }
-        this.b = null;
-    }
-
-    @Override // android.content.BroadcastReceiver
-    public final void onReceive(Context context, Intent intent) {
-        switch (this.a) {
-            case 0:
-                xs0 xs0Var = (xs0) this.c;
-                if (xs0Var != null && xs0Var.a()) {
-                    if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-                        Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
-                    }
-                    xs0 xs0Var2 = (xs0) this.c;
-                    Object obj = xs0Var2.d;
-                    FirebaseMessaging.b(xs0Var2, 0L);
-                    Context context2 = this.b;
-                    if (context2 != null) {
-                        context2.unregisterReceiver(this);
-                    }
-                    this.c = null;
-                    break;
-                }
-                break;
-            default:
-                Uri data = intent.getData();
-                if ("com.google.android.gms".equals(data != null ? data.getSchemeSpecificPart() : null)) {
-                    ((jfi) this.c).a();
-                    b();
-                    break;
-                }
-                break;
-        }
-    }
-
-    public /* synthetic */ sjb() {
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-384910503);
+        this.prev_invite.serializeToStream(outputSerializedData);
+        this.new_invite.serializeToStream(outputSerializedData);
     }
 }

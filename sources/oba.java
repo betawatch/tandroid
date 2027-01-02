@@ -1,46 +1,53 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
-import android.text.TextUtils;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.os.Bundle;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class oba extends LinearLayout {
-    public final apa a;
-    public final TextView b;
-    public final TextView c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class oba extends e {
+    public final /* synthetic */ byte a;
 
-    public oba(Context context, wue wueVar) {
-        super(context);
-        setLayoutParams(new dc9(-1, -2));
-        setOrientation(0);
-        setGravity(16);
-        int M = pm.M(14.0f);
-        int i = M / 2;
-        setPadding(M, i, M, i);
-        apa apaVar = new apa(context);
-        this.a = apaVar;
-        addView(apaVar, g2i.c(40.0f, 40));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, g2i.m(1.0f, 0, -1, 12, 0, 0));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        int i2 = ave.y8;
-        bwe.X(textView, i2, wueVar);
-        textView.setTextSize(1, 16.0f);
-        textView.setTag(textView);
-        textView.setMaxLines(1);
-        linearLayout.addView(textView);
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        bwe.Y(textView2, bwe.g(i2, ws7.m1), wueVar);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTag(textView2);
-        textView2.setMaxLines(1);
-        textView2.setEllipsize(TextUtils.TruncateAt.END);
-        linearLayout.addView(textView2);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ oba(Bundle bundle, byte b) {
+        super(bundle);
+        this.a = b;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final Context getContext() {
+        switch (this.a) {
+        }
+        return pm.X(LaunchActivity.N1);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final int getCurrentAccount() {
+        switch (this.a) {
+        }
+        return this.currentAccount;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e, qs5
+    public final Activity getParentActivity() {
+        switch (this.a) {
+            case 0:
+                Activity X = pm.X(a.b);
+                if (X == null) {
+                    break;
+                }
+                break;
+            default:
+                Activity X2 = pm.X(a.b);
+                if (X2 == null) {
+                    break;
+                }
+                break;
+        }
+        return LaunchActivity.N1;
     }
 }

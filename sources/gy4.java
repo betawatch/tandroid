@@ -1,28 +1,29 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class gy4 implements m3b {
-    public final TaskCompletionSource a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gy4 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ iy4 b;
 
-    public gy4(TaskCompletionSource taskCompletionSource) {
-        this.a = taskCompletionSource;
+    public /* synthetic */ gy4(iy4 iy4Var, byte b) {
+        this.a = b;
+        this.b = iy4Var;
     }
 
-    @Override // m3b
-    public final boolean a(Exception exc) {
-        return false;
-    }
-
-    @Override // m3b
-    public final boolean b(fc0 fc0Var) {
-        int i = fc0Var.b;
-        if (i != 3 && i != 4 && i != 5) {
-            return false;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        iy4 iy4Var = this.b;
+        switch (b) {
+            case 0:
+                iy4Var.c(null);
+                break;
+            default:
+                iy4Var.d();
+                break;
         }
-        this.a.trySetResult(fc0Var.a);
-        return true;
     }
 }

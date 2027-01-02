@@ -3,7 +3,7 @@ package androidx.car.app.hardware.info;
 import androidx.car.app.hardware.common.CarValue;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class TollCard {
     public static final int TOLLCARD_STATE_INVALID = 2;
@@ -12,8 +12,8 @@ public final class TollCard {
     public static final int TOLLCARD_STATE_VALID = 1;
     private final CarValue<Integer> mCardState;
 
-    public TollCard(t3f t3fVar) {
-        t3fVar.getClass();
+    public TollCard(x3f x3fVar) {
+        x3fVar.getClass();
         throw null;
     }
 

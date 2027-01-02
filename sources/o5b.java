@@ -1,63 +1,70 @@
 // default package
 
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
-import org.telegram.messenger.ImageReceiver;
+import android.media.MediaExtractor;
+import android.media.MediaFormat;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class o5b extends ImageReceiver {
-    public final /* synthetic */ byte Q1 = 0;
-    public final /* synthetic */ Object R1;
-    public final /* synthetic */ Object S1;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class o5b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s5b b;
+    public final /* synthetic */ w57 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o5b(p5b p5bVar, wue wueVar) {
-        super(null);
-        this.S1 = p5bVar;
-        this.R1 = wueVar;
+    public /* synthetic */ o5b(s5b s5bVar, w57 w57Var, byte b) {
+        this.a = b;
+        this.b = s5bVar;
+        this.c = w57Var;
     }
 
-    @Override // org.telegram.messenger.ImageReceiver
-    public final boolean f0(Drawable drawable, String str, int i, boolean z, int i2) {
-        byte b = this.Q1;
-        Object obj = this.S1;
-        Object obj2 = this.R1;
+    @Override // java.lang.Runnable
+    public final void run() {
+        o5b o5bVar;
+        byte b = this.a;
+        w57 w57Var = this.c;
+        s5b s5bVar = this.b;
         switch (b) {
             case 0:
-                wue wueVar = (wue) obj2;
-                p5b p5bVar = (p5b) obj;
-                ImageView imageView = p5bVar.N;
-                if ((drawable instanceof BitmapDrawable) && p5bVar.O == 0) {
-                    int K0 = pm.K0(((BitmapDrawable) drawable).getBitmap());
-                    p5bVar.O = K0;
-                    if (K0 == -1 || K0 == 0) {
-                        int i3 = ave.k5;
-                        p5bVar.O = ave.u0(i3, wueVar);
-                        bwe.B(imageView, ave.Z(pm.M(12.0f), p5bVar.O), bwe.M(i3), wueVar);
-                    } else {
-                        imageView.setBackground(ave.Z(pm.M(12.0f), p5bVar.O));
-                    }
-                    invalidate();
-                }
-                return super.f0(drawable, str, i, z, i2);
+                w57Var.a(s5bVar.d1);
+                return;
             default:
-                boolean f0 = super.f0(drawable, str, i, z, i2);
-                Runnable runnable = ((Runnable[]) obj2)[0];
-                if (runnable != null) {
-                    pm.r(runnable);
-                    ((q8b) ((uw0) obj).d).run();
+                s5bVar.getClass();
+                byte b2 = 0;
+                try {
+                    try {
+                        r5b r5bVar = s5bVar.d1;
+                        if (r5bVar == null) {
+                            r5bVar = new r5b();
+                            s5bVar.d1 = r5bVar;
+                        }
+                        MediaExtractor mediaExtractor = new MediaExtractor();
+                        mediaExtractor.setDataSource(s5bVar.L.getAbsolutePath());
+                        int r = MediaController.r(mediaExtractor, false);
+                        mediaExtractor.selectTrack(r);
+                        MediaFormat trackFormat = mediaExtractor.getTrackFormat(r);
+                        if (trackFormat.containsKey("color-transfer")) {
+                            r5bVar.b = trackFormat.getInteger("color-transfer");
+                        }
+                        if (trackFormat.containsKey("color-standard")) {
+                            r5bVar.a = trackFormat.getInteger("color-standard");
+                        }
+                        if (trackFormat.containsKey("color-range")) {
+                            trackFormat.getInteger("color-range");
+                        }
+                        s5bVar.d1 = s5bVar.d1;
+                        o5bVar = new o5b(s5bVar, w57Var, b2);
+                    } catch (Exception e) {
+                        xc4.g(e, true);
+                        s5bVar.d1 = s5bVar.d1;
+                        o5bVar = new o5b(s5bVar, w57Var, b2);
+                    }
+                    pm.h3(o5bVar);
+                    return;
+                } catch (Throwable th) {
+                    s5bVar.d1 = s5bVar.d1;
+                    pm.h3(new o5b(s5bVar, w57Var, b2));
+                    throw th;
                 }
-                pm.h3(new jva(this, (byte) 23));
-                return f0;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o5b(Runnable[] runnableArr, uw0 uw0Var) {
-        super(null);
-        this.R1 = runnableArr;
-        this.S1 = uw0Var;
     }
 }

@@ -1,30 +1,32 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class n8e extends TLMethod {
-    public h4c peer;
-    public int top_msg_id;
+    public ArrayList<Integer> id;
+    public int shortcut_id;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return wkd.a(inputSerializedData, i, z);
+        return k8d.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.deleteTopicHistory";
+        return "messages.deleteQuickReplyMessages";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-763269360);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.top_msg_id);
+        outputSerializedData.writeInt32(-519706352);
+        outputSerializedData.writeInt32(this.shortcut_id);
+        Vector.serializeInt(outputSerializedData, this.id);
     }
 }

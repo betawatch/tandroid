@@ -1,60 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.TextView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ia2 extends TextView {
-    public fya a;
-    private final Path b;
+public final class ia2 extends AnimatorListenerAdapter {
+    public final /* synthetic */ nb2 a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ float e;
+    public final /* synthetic */ oa2 f;
 
-    public ia2(Context context) {
-        super(context);
-        this.b = new Path();
+    public ia2(oa2 oa2Var, nb2 nb2Var, float f, float f2, float f3, float f4) {
+        this.f = oa2Var;
+        this.a = nb2Var;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
+        this.e = f4;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.a != null) {
-            canvas.save();
-            canvas.clipPath(this.b);
-            this.a.d(canvas);
-            canvas.restore();
-            invalidate();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        nb2 nb2Var = this.a;
+        nb2Var.getTransitionParams().e();
+        nb2Var.getPhotoImage().g0(this.b, this.c, this.d, this.e);
+        q92 q92Var = this.f.P;
+        if (q92Var != null) {
+            q92Var.h.setAlpha(1.0f);
         }
-        super.onDraw(canvas);
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        fya fyaVar = new fya(10);
-        this.a = fyaVar;
-        fyaVar.N = 100;
-        fyaVar.I = false;
-        fyaVar.L = true;
-        fyaVar.G = false;
-        fyaVar.J = true;
-        fyaVar.H = true;
-        fyaVar.r = (byte) 1;
-        fyaVar.w = 0.98f;
-        fyaVar.v = 0.98f;
-        fyaVar.u = 0.98f;
-        fyaVar.g = false;
-        fyaVar.o = 0.0f;
-        fyaVar.x = (short) 750;
-        fyaVar.y = (short) 750;
-        fyaVar.c();
-        RectF rectF = pm.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        this.a.a.set(rectF);
-        this.a.b.set(rectF);
-        this.a.f();
-        this.b.reset();
-        this.b.addRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, Path.Direction.CW);
+        nb2Var.invalidate();
     }
 }

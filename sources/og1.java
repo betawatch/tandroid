@@ -1,43 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.view.View;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class og1 extends jb2 {
-    public int W;
-    public ct0 X;
-    public final /* synthetic */ vg1 Y;
+public final class og1 extends x7i {
+    public n57 a;
+    public int b = 0;
+    public boolean c = true;
+    public int d = 0;
+    public int e;
+    public final /* synthetic */ pg1 f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public og1(vg1 vg1Var, rb9 rb9Var, wue wueVar) {
-        super(null, rb9Var, wueVar);
-        this.Y = vg1Var;
-        this.W = -1;
+    public og1(pg1 pg1Var) {
+        this.f = pg1Var;
     }
 
-    @Override // jb2, ad3
-    public final void N() {
-        super.N();
-        ct0 ct0Var = this.X;
-        if (ct0Var != null) {
-            pm.r(ct0Var);
+    @Override // x7i
+    public final void a() {
+        n57 n57Var = this.a;
+        pg1 pg1Var = this.f;
+        if (n57Var != null) {
+            int indexOf = pg1Var.t0.indexOf(n57Var) + pg1Var.I.f;
+            if (indexOf >= 0) {
+                pg1Var.y.h1(indexOf, this.e, false);
+            }
+        } else {
+            pg1Var.y.h1(this.b, this.d, this.c);
         }
-        ct0 ct0Var2 = new ct0(this, (byte) 27);
-        this.X = ct0Var2;
-        pm.h3(ct0Var2);
+        this.a = null;
+        pg1Var.Z = true;
+        pg1Var.q1();
+        pm.h3(new zs0(this, (byte) 28));
     }
 
-    @Override // jb2
-    public final void W() {
-        if (this.W == -1) {
-            this.W = this.Y.getNotificationCenter().p(vg1.V0, this.W, false);
-        }
-        ct0 ct0Var = this.X;
-        if (ct0Var != null) {
-            pm.r(ct0Var);
-            this.X = null;
-        }
-        if (n21.a) {
-            qe4.b("admin logs chatItemAnimator disable notifications");
+    @Override // x7i
+    public final void c() {
+        pg1 pg1Var = this.f;
+        pg1Var.O0 = pg1Var.getNotificationCenter().p(pg1.V0, pg1Var.O0, true);
+    }
+
+    @Override // x7i
+    public final void d(View view) {
+        if (view instanceof nb2) {
+            this.f.h.add((nb2) view);
         }
     }
 }

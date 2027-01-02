@@ -1,36 +1,37 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class tn6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zn6 b;
-    public final /* synthetic */ kxb c;
-    public final /* synthetic */ jxb d;
-    public final /* synthetic */ TLObject e;
-    public final /* synthetic */ boolean f;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class tn6 implements Comparable {
+    public final long a;
+    public final long b;
+    public final long c;
 
-    public /* synthetic */ tn6(zn6 zn6Var, kxb kxbVar, jxb jxbVar, TLObject tLObject, boolean z, byte b) {
-        this.a = b;
-        this.b = zn6Var;
-        this.c = kxbVar;
-        this.d = jxbVar;
-        this.e = tLObject;
-        this.f = z;
+    public tn6(long j, long j2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                zn6 zn6Var = this.b;
-                zn6Var.getNotificationCenter().d(new tn6(zn6Var, this.c, this.d, this.e, this.f, (byte) 1));
-                break;
-            default:
-                this.b.o0(this.c, this.d, this.e, this.f);
-                break;
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        return Long.compare(this.a, ((tn6) obj).a);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof tn6)) {
+            return false;
+        }
+        tn6 tn6Var = (tn6) obj;
+        return this.a == tn6Var.a && this.b == tn6Var.b && this.c == tn6Var.c;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Long.valueOf(this.c));
     }
 }

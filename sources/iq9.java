@@ -1,48 +1,40 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class iq9 extends AnimatorListenerAdapter {
+public final /* synthetic */ class iq9 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jq9 b;
+    public final /* synthetic */ vq9 b;
 
-    public /* synthetic */ iq9(jq9 jq9Var, byte b) {
+    public /* synthetic */ iq9(vq9 vq9Var, byte b) {
         this.a = b;
-        this.b = jq9Var;
+        this.b = vq9Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        jq9 jq9Var = this.b;
+        vq9 vq9Var = this.b;
         switch (b) {
             case 0:
-                if (jq9Var.h != null) {
-                    jq9Var.h = null;
-                    jq9Var.e = 0.0f;
-                    jq9Var.g();
-                    jq9Var.n.e();
-                    lk3 lk3Var = jq9Var.a;
-                    if (lk3Var != null) {
-                        lk3Var.onPause();
-                        jq9Var.a.onFragmentDestroy();
-                        jq9Var.removeAllViews();
-                        jq9Var.a = null;
-                        ws7.e().k(ws7.A4, new Object[0]);
-                    }
-                    jq9Var.d(false);
+                vq9Var.n(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 1:
+                vq9Var.A0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sja sjaVar = vq9Var.I;
+                if (sjaVar.getTitleTextView() != null) {
+                    sjaVar.getTitleTextView().invalidate();
                     break;
                 }
                 break;
+            case 2:
+                vq9Var.a(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
             default:
-                if (jq9Var.h != null) {
-                    jq9Var.h = null;
-                    jq9Var.d(true);
-                    break;
-                }
+                vq9Var.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                vq9Var.f.requestLayout();
                 break;
         }
     }

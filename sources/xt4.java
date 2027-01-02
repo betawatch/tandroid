@@ -1,45 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public enum xt4 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(0, "unknown delay"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF17(1, "input"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF27(2, "animation"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF37(3, "layout"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF47(4, "draw"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF57(5, "sync"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF67(6, "cmd issue"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF81(7, "swap buffers"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF96(31, "GPU_DURATION", "gpu"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF115(8, "total");
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
 
-    public final byte a;
-    public final String b;
-    public final byte c;
-    public long d;
-    public double e;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class xt4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bu4 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    xt4(int i, String str, String str2) {
-        this.d = Long.MIN_VALUE;
-        this.e = 0.0d;
-        this.a = r4;
-        this.b = str2;
-        this.c = i;
+    public /* synthetic */ xt4(bu4 bu4Var, byte b) {
+        this.a = b;
+        this.b = bu4Var;
     }
 
-    xt4(int i, String str) {
-        this(24, r7, str);
+    @Override // java.lang.Runnable
+    public final void run() {
+        ValueAnimator valueAnimator;
+        byte b = this.a;
+        bu4 bu4Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = bu4Var.h0;
+                if ((animatorSet != null && animatorSet.isRunning()) || ((valueAnimator = bu4Var.g0) != null && valueAnimator.isRunning())) {
+                    bu4Var.j(bu4Var.P);
+                    break;
+                } else {
+                    bu4Var.n();
+                    break;
+                }
+                break;
+            default:
+                bu4Var.l();
+                break;
+        }
     }
 }

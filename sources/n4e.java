@@ -4,38 +4,26 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
 public final class n4e extends TLMethod {
-    public String about;
-    private int flags;
-    public boolean hidden;
-    public h4c peer;
-    public String title;
+    public vyb chatlist;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return g8d.a(inputSerializedData, i, z);
+        return Vector.TLDeserialize(inputSerializedData, i, z, new m07((byte) 26));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "communities.create";
+        return "chatlists.getLeaveChatlistSuggestions";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1506256404);
-        int flag = TLObject.setFlag(this.flags, 2, this.hidden);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 1, this.about != null);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeString(this.title);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.about);
-        }
-        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-37955820);
+        this.chatlist.serializeToStream(outputSerializedData);
     }
 }

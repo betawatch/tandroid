@@ -1,30 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ht5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jt5 b;
-    public final /* synthetic */ e78 c;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
 
-    public /* synthetic */ ht5(jt5 jt5Var, e78 e78Var, byte b) {
-        this.a = b;
-        this.b = jt5Var;
-        this.c = e78Var;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class ht5 {
+    public static final Charset a;
+    public static final byte[] b;
+
+    static {
+        Charset.forName("US-ASCII");
+        a = Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        try {
+            new fk2(bArr, 0, 0, false).e(0);
+        } catch (tt5 e) {
+            throw new IllegalArgumentException(e);
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        e78 e78Var = this.c;
-        jt5 jt5Var = this.b;
-        switch (b) {
-            case 0:
-                pm.h3(new ht5(jt5Var, e78Var, (byte) 1));
-                break;
-            default:
-                jt5Var.i = e78Var.a;
-                break;
+    public static void a(Object obj, String str) {
+        if (obj != null) {
+            return;
         }
+        tag.j(str);
+    }
+
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

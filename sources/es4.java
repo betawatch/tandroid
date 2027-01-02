@@ -1,114 +1,302 @@
 // default package
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.util.AttributeSet;
-import android.util.Log;
-import android.view.LayoutInflater;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.os.Build;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.os.Looper;
+import android.view.Choreographer;
+import android.view.FrameMetrics;
 import android.view.View;
-import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
+import android.view.Window;
+import android.view.WindowManager;
+import java.util.Locale;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class es4 implements LayoutInflater.Factory2 {
-    public final os4 a;
+public final class es4 extends View {
+    public View H;
+    public cs4 I;
+    public final AtomicBoolean J;
+    public final AtomicBoolean K;
+    public final Handler L;
+    public final zq3 M;
+    public int a;
+    public long b;
+    public int c;
+    public my1 d;
+    public final AtomicInteger e;
+    public int f;
+    public final Paint h;
+    public final Paint n;
+    public WindowManager r;
+    public WindowManager.LayoutParams s;
+    public Window w;
+    public HandlerThread x;
+    public bs4 y;
 
-    public es4(os4 os4Var) {
-        this.a = os4Var;
+    public es4(LaunchActivity launchActivity) {
+        super(launchActivity.getApplicationContext());
+        this.a = 0;
+        this.b = 0L;
+        this.c = 0;
+        this.e = new AtomicInteger(0);
+        this.f = 0;
+        Paint paint = new Paint(1);
+        this.h = paint;
+        Paint paint2 = new Paint(1);
+        this.n = paint2;
+        this.J = new AtomicBoolean(false);
+        this.K = new AtomicBoolean(false);
+        this.L = new Handler(Looper.getMainLooper());
+        this.M = new zq3(this, (byte) 14);
+        paint.setColor(-1342177280);
+        paint2.setColor(-1);
+        paint2.setTextSize(pm.M(9.0f));
+        paint2.setFakeBoldText(true);
+        paint2.setTypeface(pm.r1("fonts/rmono.ttf"));
+        setWillNotDraw(false);
     }
 
-    @Override // android.view.LayoutInflater.Factory2
-    public final View onCreateView(View view, String str, Context context, AttributeSet attributeSet) {
-        boolean z;
-        bt4 g;
-        boolean equals = qr4.class.getName().equals(str);
-        os4 os4Var = this.a;
-        if (equals) {
-            return new qr4(context, attributeSet, os4Var);
+    public static es4 a(LaunchActivity launchActivity, ks5 ks5Var) {
+        es4 es4Var = new es4(launchActivity);
+        es4Var.setObservedView(ks5Var);
+        es4Var.r = (WindowManager) launchActivity.getSystemService("window");
+        es4Var.w = launchActivity.getWindow();
+        WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams(-2, -2, 2, 792, -3);
+        es4Var.s = layoutParams;
+        layoutParams.gravity = 8388627;
+        int M = pm.M(12.0f);
+        WindowManager.LayoutParams layoutParams2 = es4Var.s;
+        layoutParams2.x = M;
+        layoutParams2.y = M;
+        layoutParams2.width = pm.M(260.0f);
+        es4Var.r.addView(es4Var, es4Var.s);
+        byte b = 1;
+        es4Var.K.set(true);
+        if (es4Var.J.getAndSet(true)) {
+            return es4Var;
         }
-        if ("fragment".equals(str)) {
-            String attributeValue = attributeSet.getAttributeValue(null, "class");
-            TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, t69.a);
-            if (attributeValue == null) {
-                attributeValue = obtainStyledAttributes.getString(0);
-            }
-            int resourceId = obtainStyledAttributes.getResourceId(1, -1);
-            String string = obtainStyledAttributes.getString(2);
-            obtainStyledAttributes.recycle();
-            if (attributeValue != null) {
-                try {
-                    z = mr4.class.isAssignableFrom(is4.b(context.getClassLoader(), attributeValue));
-                } catch (ClassNotFoundException unused) {
-                    z = false;
-                }
-                if (z) {
-                    int id = view != null ? view.getId() : 0;
-                    if (id == -1 && resourceId == -1 && string == null) {
-                        throw new IllegalArgumentException(attributeSet.getPositionDescription() + ": Must specify unique android:id, android:tag, or have a parent with an id for " + attributeValue);
-                    }
-                    mr4 C = resourceId != -1 ? os4Var.C(resourceId) : null;
-                    if (C == null && string != null) {
-                        C = os4Var.D(string);
-                    }
-                    if (C == null && id != -1) {
-                        C = os4Var.C(id);
-                    }
-                    if (C == null) {
-                        is4 H = os4Var.H();
-                        context.getClassLoader();
-                        C = H.a(attributeValue);
-                        C.H = true;
-                        C.R = resourceId != 0 ? resourceId : id;
-                        C.S = id;
-                        C.T = string;
-                        C.I = true;
-                        C.N = os4Var;
-                        or4 or4Var = os4Var.w;
-                        C.O = or4Var;
-                        Context context2 = or4Var.b;
-                        C.Y = true;
-                        if ((or4Var == null ? null : or4Var.a) != null) {
-                            C.Y = true;
-                        }
-                        g = os4Var.a(C);
-                        if (os4.K(2)) {
-                            Log.v("FragmentManager", "Fragment " + C + " has been inflated via the <fragment> tag: id=0x" + Integer.toHexString(resourceId));
-                        }
-                    } else {
-                        if (C.I) {
-                            throw new IllegalArgumentException(attributeSet.getPositionDescription() + ": Duplicate id 0x" + Integer.toHexString(resourceId) + ", tag " + string + ", or parent id 0x" + Integer.toHexString(id) + " with another fragment for " + attributeValue);
-                        }
-                        C.I = true;
-                        C.N = os4Var;
-                        or4 or4Var2 = os4Var.w;
-                        C.O = or4Var2;
-                        Context context3 = or4Var2.b;
-                        C.Y = true;
-                        if ((or4Var2 == null ? null : or4Var2.a) != null) {
-                            C.Y = true;
-                        }
-                        g = os4Var.g(C);
-                        if (os4.K(2)) {
-                            Log.v("FragmentManager", "Retained Fragment " + C + " has been re-attached via the <fragment> tag: id=0x" + Integer.toHexString(resourceId));
-                        }
-                    }
-                    ViewGroup viewGroup = (ViewGroup) view;
-                    ct4 ct4Var = dt4.a;
-                    dt4.b(new ts4(C, "Attempting to use <fragment> tag to add fragment " + C + " to container " + viewGroup));
-                    dt4.a(C).getClass();
-                    C.Z = viewGroup;
-                    g.j();
-                    g.i();
-                    une.b(zo6.o("Fragment ", attributeValue, " did not create a view."));
-                    return null;
-                }
+        HandlerThread handlerThread = new HandlerThread("FrameMetrics");
+        es4Var.x = handlerThread;
+        handlerThread.start();
+        Handler handler = new Handler(es4Var.x.getLooper());
+        bs4 bs4Var = new bs4();
+        es4Var.y = bs4Var;
+        es4Var.w.addOnFrameMetricsAvailableListener(bs4Var, handler);
+        es4Var.d = new my1(es4Var, b);
+        Choreographer.getInstance().postFrameCallback(es4Var.d);
+        View view = es4Var.H;
+        if (view != null) {
+            es4Var.I = new cs4(es4Var, (byte) 0);
+            ViewTreeObserver viewTreeObserver = view.getViewTreeObserver();
+            if (viewTreeObserver.isAlive()) {
+                viewTreeObserver.addOnDrawListener(es4Var.I);
             }
         }
-        return null;
+        es4Var.L.post(es4Var.M);
+        return es4Var;
     }
 
-    @Override // android.view.LayoutInflater.Factory
-    public final View onCreateView(String str, Context context, AttributeSet attributeSet) {
-        return onCreateView(null, str, context, attributeSet);
+    public static void c(FrameMetrics frameMetrics) {
+        for (ds4 ds4Var : ds4.values()) {
+            if (Build.VERSION.SDK_INT >= ds4Var.c) {
+                long metric = frameMetrics.getMetric(ds4Var.a);
+                ds4Var.d = metric;
+                if (metric >= 0) {
+                    double d = metric / 1000000.0d;
+                    double d2 = ds4Var.e;
+                    if (d2 != 0.0d) {
+                        d = ((d - d2) * 0.05d) + d2;
+                    }
+                    ds4Var.e = d;
+                }
+            } else {
+                ds4Var.d = Long.MIN_VALUE;
+            }
+        }
+    }
+
+    public final void b() {
+        bs4 bs4Var;
+        this.J.set(false);
+        this.L.removeCallbacks(this.M);
+        Window window = this.w;
+        if (window != null && (bs4Var = this.y) != null) {
+            window.removeOnFrameMetricsAvailableListener(bs4Var);
+        }
+        if (this.d != null) {
+            Choreographer.getInstance().removeFrameCallback(this.d);
+            this.d = null;
+        }
+        View view = this.H;
+        if (view != null && this.I != null) {
+            ViewTreeObserver viewTreeObserver = view.getViewTreeObserver();
+            if (viewTreeObserver.isAlive()) {
+                viewTreeObserver.removeOnDrawListener(this.I);
+            }
+            this.I = null;
+        }
+        HandlerThread handlerThread = this.x;
+        if (handlerThread != null) {
+            handlerThread.quitSafely();
+        }
+        if (this.r != null && this.K.getAndSet(false)) {
+            try {
+                this.r.removeViewImmediate(this);
+            } catch (Throwable unused) {
+            }
+        }
+        this.r = null;
+        this.s = null;
+        this.w = null;
+    }
+
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        String format;
+        double d;
+        es4 es4Var = this;
+        float M = pm.M(8.0f);
+        float M2 = pm.M(11.0f);
+        canvas.drawRoundRect(0.0f, 0.0f, es4Var.getWidth() > 0 ? es4Var.getWidth() : pm.M(260.0f), ((ds4.values().length + 9) * M2) + (2.0f * M), pm.M(10.0f), pm.M(10.0f), es4Var.h);
+        float f = M + M2;
+        ds4[] values = ds4.values();
+        int length = values.length;
+        double d2 = 0.0d;
+        double d3 = 0.0d;
+        double d4 = 0.0d;
+        double d5 = 0.0d;
+        float f2 = M2;
+        long j = 0;
+        int i = 0;
+        long j2 = 0;
+        long j3 = 0;
+        long j4 = 0;
+        while (true) {
+            float f3 = f2;
+            Paint paint = es4Var.n;
+            if (i >= length) {
+                long j5 = j4;
+                long max = Math.max(j, Math.max(j2, j3));
+                double d6 = d4;
+                long j6 = j3;
+                double d7 = d5;
+                long j7 = j2;
+                double d8 = d3;
+                double max2 = Math.max(d8, Math.max(d7, d6));
+                float f4 = f + f3;
+                Locale locale = Locale.US;
+                canvas.drawText(String.format(locale, "%-16s : %5.2f / %5.2f ms", "ui", Double.valueOf(j / 1000000.0d), Double.valueOf(d8)), M, f4, paint);
+                float f5 = f4 + f3;
+                canvas.drawText(String.format(locale, "%-16s : %5.2f / %5.2f ms", "rt", Double.valueOf(j7 / 1000000.0d), Double.valueOf(d7)), M, f5, paint);
+                float f6 = f5 + f3;
+                canvas.drawText(String.format(locale, "%-16s : %5.2f / %5.2f ms", "gpu", Double.valueOf(j6 / 1000000.0d), Double.valueOf(d6)), M, f6, paint);
+                float f7 = f6 + f3;
+                canvas.drawText(String.format(locale, "%-16s : %5.2f / %5.2f ms", "other", Double.valueOf(j5 / 1000000.0d), Double.valueOf(d2)), M, f7, paint);
+                float f8 = f7 + f3;
+                canvas.drawText(String.format(locale, "%-16s : %5.2f / %5.2f ms", "frame", Double.valueOf(max / 1000000.0d), Double.valueOf(max2)), M, f8, paint);
+                float f9 = f8 + f3 + f3;
+                canvas.drawText(String.format(locale, "%-16s : %d /s", "vsync", Integer.valueOf(this.c)), M, f9, paint);
+                canvas.drawText(String.format(locale, "%-16s : %d /s", this.H != null ? "onDraw" : "onDraw (none)", Integer.valueOf(this.f)), M, f9 + f3, paint);
+                return;
+            }
+            int i2 = length;
+            ds4 ds4Var = values[i];
+            int i3 = i;
+            boolean z = Build.VERSION.SDK_INT >= ds4Var.c;
+            String str = ds4Var.b;
+            long j8 = j4;
+            if (z) {
+                long j9 = ds4Var.d;
+                if (j9 >= 0) {
+                    format = String.format(Locale.US, "%-16s : %5.2f / %5.2f ms", str, Double.valueOf(j9 / 1000000.0d), Double.valueOf(ds4Var.e));
+                    switch (ds4Var.ordinal()) {
+                        case 0:
+                        case 7:
+                            j4 = j8 + ds4Var.d;
+                            d2 += ds4Var.e;
+                            break;
+                        case 1:
+                        case 2:
+                        case 3:
+                        case 4:
+                            j += ds4Var.d;
+                            d3 += ds4Var.e;
+                            j4 = j8;
+                            break;
+                        case 5:
+                            long j10 = ds4Var.d;
+                            j += j10;
+                            d = ds4Var.e;
+                            d3 += d;
+                            j2 += j10;
+                            d5 += d;
+                            j4 = j8;
+                            break;
+                        case 6:
+                            j2 += ds4Var.d;
+                            d = ds4Var.e;
+                            d5 += d;
+                            j4 = j8;
+                            break;
+                        case 8:
+                            j3 += ds4Var.d;
+                            d4 += ds4Var.e;
+                            j4 = j8;
+                            break;
+                        default:
+                            j4 = j8;
+                            break;
+                    }
+                    canvas.drawText(format, M, f, paint);
+                    f += f3;
+                    i = i3 + 1;
+                    es4Var = this;
+                    f2 = f3;
+                    length = i2;
+                }
+            }
+            format = String.format(Locale.US, "%-16s : n/a", str);
+            j4 = j8;
+            canvas.drawText(format, M, f, paint);
+            f += f3;
+            i = i3 + 1;
+            es4Var = this;
+            f2 = f3;
+            length = i2;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(pm.M(210.0f), ((ds4.values().length + 9) * pm.M(11.0f)) + (pm.M(8.0f) << 1));
+    }
+
+    public void setObservedView(View view) {
+        View view2;
+        View view3 = this.H;
+        if (view3 != null && this.I != null) {
+            ViewTreeObserver viewTreeObserver = view3.getViewTreeObserver();
+            if (viewTreeObserver.isAlive()) {
+                viewTreeObserver.removeOnDrawListener(this.I);
+            }
+            this.I = null;
+        }
+        this.H = view;
+        if (!this.J.get() || (view2 = this.H) == null) {
+            return;
+        }
+        this.I = new cs4(this, (byte) 0);
+        ViewTreeObserver viewTreeObserver2 = view2.getViewTreeObserver();
+        if (viewTreeObserver2.isAlive()) {
+            viewTreeObserver2.addOnDrawListener(this.I);
+        }
     }
 }

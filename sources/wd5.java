@@ -1,133 +1,70 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import android.content.Context;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class wd5 extends qb9 {
-    public ed2 c;
-    public final int d;
-    public ArrayList h;
-    public dc5 n;
-    public final rd5 r;
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public boolean s = false;
+public final class wd5 extends nka {
+    public float R0;
+    public final /* synthetic */ int S0;
+    public final /* synthetic */ zd5 T0;
 
-    public wd5(ed2 ed2Var, int i, rd5 rd5Var) {
-        this.c = ed2Var;
-        this.d = i;
-        this.r = rd5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wd5(zd5 zd5Var, Context context, int i) {
+        super(context);
+        this.T0 = zd5Var;
+        this.S0 = i;
     }
 
-    @Override // qb9
-    public final boolean D(rc9 rc9Var) {
-        return false;
+    @Override // android.view.View
+    public final float getAlpha() {
+        return this.R0;
     }
 
-    public final void E(ArrayList arrayList, dc5 dc5Var) {
-        this.h = arrayList;
-        this.n = dc5Var;
-    }
-
-    public final void F(pv pvVar, boolean z) {
-        this.s = z;
-        for (int i = 0; i < pvVar.getChildCount(); i++) {
-            View childAt = pvVar.getChildAt(i);
-            if (childAt instanceof vd5) {
-                vd5 vd5Var = (vd5) childAt;
-                if (vd5Var.getVideoParticipant() != null) {
-                    vd5Var.b(z);
-                }
-            }
-        }
-    }
-
-    public final void G(rb9 rb9Var, boolean z) {
-        if (this.c == null) {
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        this.R0 = f;
+        zd5 zd5Var = this.T0;
+        nka[] nkaVarArr = zd5Var.d;
+        if (this.S0 != 4) {
+            super.setAlpha((1.0f - nkaVarArr[4].getFullAlpha()) * f);
             return;
         }
-        ArrayList arrayList = this.e;
-        ArrayList arrayList2 = this.f;
-        if (!z) {
-            arrayList2.clear();
-            ed2 ed2Var = this.c;
-            if (!ed2Var.b.rtmp_stream) {
-                arrayList2.addAll(ed2Var.g);
+        float fullAlpha = nkaVarArr[4].getFullAlpha();
+        if (zd5Var.c()) {
+            float f2 = zd5Var.i0;
+            if (f2 > 0.0f) {
+                super.setAlpha(1.0f - f2);
+                return;
             }
-            arrayList.clear();
-            ed2 ed2Var2 = this.c;
-            if (!ed2Var2.b.rtmp_stream) {
-                arrayList.addAll(ed2Var2.f);
-            }
-            f();
-            return;
         }
-        ArrayList arrayList3 = new ArrayList(arrayList2);
-        ArrayList arrayList4 = new ArrayList(arrayList);
-        arrayList2.clear();
-        ed2 ed2Var3 = this.c;
-        if (!ed2Var3.b.rtmp_stream) {
-            arrayList2.addAll(ed2Var3.g);
-        }
-        arrayList.clear();
-        ed2 ed2Var4 = this.c;
-        if (!ed2Var4.b.rtmp_stream) {
-            arrayList.addAll(ed2Var4.f);
-        }
-        f48.a(new td5(this, arrayList4, arrayList3), true).c(this);
-        pm.a4(rb9Var);
-    }
-
-    @Override // vb9
-    public final int b() {
-        return this.f.size() + this.e.size();
-    }
-
-    @Override // vb9
-    public final void t(rc9 rc9Var, int i) {
-        xyb xybVar;
-        fd2 fd2Var;
-        vd5 vd5Var = (vd5) rc9Var.a;
-        fd2 fd2Var2 = vd5Var.f;
-        ArrayList arrayList = this.e;
-        if (i < arrayList.size()) {
-            fd2Var = (fd2) arrayList.get(i);
-            xybVar = ((fd2) arrayList.get(i)).a;
+        if (fullAlpha > 0.0f) {
+            super.setAlpha(Math.max(f, fullAlpha));
         } else {
-            int size = i - arrayList.size();
-            ArrayList arrayList2 = this.f;
-            if (size >= arrayList2.size()) {
-                return;
-            }
-            xybVar = (xyb) arrayList2.get(i - arrayList.size());
-            fd2Var = null;
-        }
-        vd5Var.e(fd2Var, xybVar);
-        if (fd2Var2 != null && !fd2Var2.equals(fd2Var) && vd5Var.O && vd5Var.getRenderer() != null) {
-            vd5Var.b(false);
-            if (fd2Var != null) {
-                vd5Var.b(true);
-                return;
-            }
-            return;
-        }
-        if (vd5Var.O) {
-            if (vd5Var.getRenderer() == null && fd2Var != null && this.s) {
-                vd5Var.b(true);
-            } else {
-                if (vd5Var.getRenderer() == null || fd2Var != null) {
-                    return;
-                }
-                vd5Var.b(false);
-            }
+            super.setAlpha(f);
         }
     }
 
-    @Override // vb9
-    public final rc9 x(ViewGroup viewGroup, int i) {
-        return new bb9(new vd5(this, viewGroup.getContext()));
+    @Override // nka
+    public final void setFullAlpha(float f) {
+        super.setFullAlpha(f);
+        int i = 0;
+        while (true) {
+            nka[] nkaVarArr = this.T0.d;
+            if (i >= nkaVarArr.length) {
+                return;
+            }
+            nka nkaVar = nkaVarArr[i];
+            nkaVar.setAlpha(nkaVar.getAlpha());
+            i++;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        if (this.S0 == 4 && getFullAlpha() > 0.0f) {
+            f = 0.0f;
+        }
+        super.setTranslationY(f);
     }
 }

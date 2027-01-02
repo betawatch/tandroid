@@ -1,75 +1,33 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import org.telegram.ui.m;
+import android.content.Context;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class l88 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ m c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class l88 extends k6b {
+    public final /* synthetic */ v9b L;
+    public final /* synthetic */ f98 M;
 
-    public /* synthetic */ l88(m mVar, boolean z, byte b) {
-        this.a = b;
-        this.c = mVar;
-        this.b = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public l88(f98 f98Var, Context context, m88 m88Var, e53 e53Var, v9b v9bVar) {
+        super(context, m88Var, e53Var);
+        this.M = f98Var;
+        this.L = v9bVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        m mVar = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = mVar.w;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    mVar.w = null;
-                    break;
-                }
-                break;
-            default:
-                AnimatorSet animatorSet2 = mVar.w;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    mVar.w = null;
-                    break;
-                }
-                break;
+    @Override // k6b
+    public final void b(boolean z) {
+        b98 b98Var = this.M.u1;
+        if (b98Var != null) {
+            v9b v9bVar = ((n9b) b98Var).d;
+            v9bVar.l1 = z;
+            v9bVar.U();
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        boolean z = this.b;
-        m mVar = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = mVar.w;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    if (!z) {
-                        mVar.r.setVisibility(4);
-                        break;
-                    } else {
-                        mVar.n.getContentView().setVisibility(4);
-                        break;
-                    }
-                }
-                break;
-            default:
-                AnimatorSet animatorSet2 = mVar.w;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    if (!z) {
-                        mVar.s.setVisibility(4);
-                        break;
-                    } else {
-                        mVar.Y.setVisibility(4);
-                        break;
-                    }
-                }
-                break;
-        }
+    @Override // k6b
+    public final Bitmap getPlayingBitmap() {
+        return this.M.getPlayingBitmap();
     }
 }

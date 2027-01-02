@@ -1,39 +1,19 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Comparator;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class dtg extends yyg implements Serializable {
-    public final Comparator a;
+public final class dtg implements vt7 {
+    public static final dtg a = new dtg();
 
-    public dtg(Comparator comparator) {
-        comparator.getClass();
-        this.a = comparator;
+    static {
+        zlg.o(dja.p(skg.class, zlg.k(dja.p(skg.class, zlg.k(dja.p(skg.class, zlg.k(dja.p(skg.class, zlg.k(dja.p(skg.class, new rjg(1)), 2)), 3)), 4)), 5)));
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj, obj2);
-    }
-
-    @Override // java.util.Comparator
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (obj instanceof dtg) {
-            return this.a.equals(((dtg) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+        throw null;
     }
 }

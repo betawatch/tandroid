@@ -1,33 +1,48 @@
 // default package
 
-import android.graphics.Canvas;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class y39 extends rb9 {
-    public cz2 i3;
-    public n49 j3;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class y39 extends k61 {
+    public final long d;
 
-    @Override // rb9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        int i;
-        if (this.j3 != null) {
-            canvas2 = canvas;
-            i = canvas2.saveLayer(0.0f, 0.0f, getWidth(), getHeight(), null);
-        } else {
-            canvas2 = canvas;
-            i = -1;
+    public y39(InputStream inputStream, long j, long j2) {
+        super(inputStream, j);
+        this.d = j + j2;
+    }
+
+    public final long f() {
+        return this.d - this.b;
+    }
+
+    @Override // k61, java.io.FilterInputStream, java.io.InputStream
+    public final int read(byte[] bArr, int i, int i2) {
+        long j = this.b;
+        long j2 = i2 + j;
+        long j3 = this.d;
+        if (j2 <= j3 || (i2 = (int) (j3 - j)) != 0) {
+            return super.read(bArr, i, i2);
         }
-        cz2 cz2Var = this.i3;
-        if (cz2Var != null) {
-            cz2Var.x(canvas2);
+        return -1;
+    }
+
+    @Override // k61, java.io.FilterInputStream, java.io.InputStream
+    public final long skip(long j) {
+        long j2 = this.b;
+        long j3 = j2 + j;
+        long j4 = this.d;
+        if (j3 > j4) {
+            j = (int) (j4 - j2);
         }
-        super.dispatchDraw(canvas2);
-        n49 n49Var = this.j3;
-        if (n49Var != null) {
-            n49Var.x(canvas2);
-            canvas2.restoreToCount(i);
+        return super.skip(j);
+    }
+
+    @Override // k61, java.io.FilterInputStream, java.io.InputStream
+    public final int read() {
+        if (this.b == this.d) {
+            return -1;
         }
+        return super.read();
     }
 }

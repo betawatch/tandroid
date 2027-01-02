@@ -1,19 +1,25 @@
 // default package
 
-import java.util.LinkedHashSet;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.style.ImageSpan;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class sf4 {
-    public static final LinkedHashSet d = new LinkedHashSet();
-    public static final Object e = new Object();
-    public final lca a;
-    public final hu4 b;
-    public final fu4 c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class sf4 extends ImageSpan {
+    public int a;
 
-    public sf4(lca lcaVar, hu4 hu4Var, fu4 fu4Var) {
-        this.a = lcaVar;
-        this.b = hu4Var;
-        this.c = fu4Var;
+    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        if (paint.getColor() != this.a && getDrawable() != null) {
+            Drawable drawable = getDrawable();
+            int color = paint.getColor();
+            this.a = color;
+            drawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.MULTIPLY));
+        }
+        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
     }
 }

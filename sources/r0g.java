@@ -1,117 +1,145 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BlurMaskFilter;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
+import android.content.Context;
 import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
+import android.graphics.SurfaceTexture;
+import android.view.Choreographer;
+import android.view.MotionEvent;
+import android.view.Surface;
+import android.view.TextureView;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class r0g extends Drawable {
-    public static float[] k;
-    public static Bitmap l;
-    public static Bitmap m;
-    public final int b;
-    public final int c;
-    public final Drawable d;
-    public float f;
-    public float g;
-    public static final float[] j = {0.2126f, 0.7152f, 0.0722f};
-    public static final int[] n = new int[2];
-    public static final int[] o = new int[2];
-    public final Paint a = new Paint(3);
-    public float e = -1.0f;
-    public int h = ws7.d4;
-    public float i = 1.0f;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public abstract class r0g extends TextureView implements TextureView.SurfaceTextureListener, Choreographer.FrameCallback {
+    public static final o0g[] y = new o0g[3];
+    public final o0g a;
+    public final Rect b;
+    public final Runnable c;
+    public final short d;
+    public q0g e;
+    public boolean f;
+    public boolean h;
+    public boolean n;
+    public float r;
+    public float s;
+    public boolean w;
+    public boolean x;
 
-    public r0g(int i, int i2) {
-        this.b = i;
-        this.c = i2;
-        Drawable e = c50.e(a.b, R.drawable.wallet_card_diamond);
-        this.d = e;
-        if (l != null) {
+    public r0g(Context context, Runnable runnable, int i) {
+        super(context);
+        this.b = new Rect();
+        this.h = true;
+        this.c = runnable;
+        o0g[] o0gVarArr = y;
+        if (o0gVarArr[i] == null) {
+            o0gVarArr[i] = new o0g(context.getApplicationContext(), i);
+        }
+        o0g o0gVar = o0gVarArr[i];
+        this.a = o0gVar;
+        o0gVar.getClass();
+        this.d = (short) 378;
+        setOpaque(false);
+        setSurfaceTextureListener(this);
+    }
+
+    public abstract void a();
+
+    @Override // android.view.Choreographer.FrameCallback
+    public final void doFrame(long j) {
+        if (!this.f || this.h) {
             return;
         }
-        Bitmap createBitmap = Bitmap.createBitmap(84, 84, Bitmap.Config.ARGB_8888);
-        e.setBounds(0, 0, 84, 84);
-        e.draw(new Canvas(createBitmap));
-        Paint paint = new Paint();
-        BlurMaskFilter.Blur blur = BlurMaskFilter.Blur.NORMAL;
-        paint.setMaskFilter(new BlurMaskFilter(15.0f, blur));
-        l = createBitmap.extractAlpha(paint, n);
-        paint.setMaskFilter(new BlurMaskFilter(4.5f, blur));
-        m = createBitmap.extractAlpha(paint, o);
-        createBitmap.recycle();
-    }
-
-    public static float[] a(float f, float f2, float f3) {
-        float max = Math.max(f, Math.max(f2, f3));
-        float min = max - Math.min(f, Math.min(f2, f3));
-        float f4 = 0.55f * max;
-        if (min > f4) {
-            float f5 = f4 / min;
-            f = of4.A(f, max, f5, max);
-            f2 = of4.A(f2, max, f5, max);
-            f3 = of4.A(f3, max, f5, max);
+        this.c.run();
+        if (this.e != null) {
+            boolean z = isShown() && getWindowVisibility() == 0 && getGlobalVisibleRect(this.b);
+            this.e.e = z ? new p0g(this.r, this.s, this.w, this.x) : null;
+            this.a.c();
         }
-        return new float[]{f, f2, f3};
+        Choreographer.getInstance().postFrameCallback(this);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        if (this.h <= 0 || this.e < 0.0f) {
+    @Override // android.view.TextureView, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.f = true;
+        setPaused(this.h);
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        this.n = false;
+        this.f = false;
+        Choreographer.getInstance().removeFrameCallback(this);
+        super.onDetachedFromWindow();
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        this.n = false;
+        short s = this.d;
+        surfaceTexture.setDefaultBufferSize(s, s);
+        q0g q0gVar = new q0g(this, new Surface(surfaceTexture), this.d);
+        this.e = q0gVar;
+        o0g o0gVar = this.a;
+        o0gVar.e.add(q0gVar);
+        o0gVar.f = (q0g[]) o0gVar.e.toArray(new q0g[0]);
+        o0gVar.c();
+        setPaused(this.h);
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        this.n = false;
+        q0g q0gVar = this.e;
+        this.e = null;
+        if (q0gVar == null) {
+            return true;
+        }
+        o0g o0gVar = this.a;
+        o0gVar.getClass();
+        q0gVar.c = false;
+        o0gVar.e.remove(q0gVar);
+        o0gVar.f = (q0g[]) o0gVar.e.toArray(new q0g[0]);
+        o0gVar.b.post(new nsf(o0gVar, q0gVar, (byte) 24));
+        return true;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        short s = this.d;
+        surfaceTexture.setDefaultBufferSize(s, s);
+    }
+
+    public void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        q0g q0gVar;
+        short s = this.d;
+        surfaceTexture.setDefaultBufferSize(s, s);
+        if (this.n || (q0gVar = this.e) == null || !q0gVar.d) {
             return;
         }
-        Rect bounds = getBounds();
-        if (this.i > 0.0f) {
-            float width = bounds.width() / 84.0f;
-            canvas.save();
-            canvas.translate(bounds.left, bounds.top);
-            canvas.scale(width, bounds.height() / 84.0f);
-            Paint paint = this.a;
-            paint.setColor(-16777216);
-            paint.setAlpha((int) (this.h * 0.35f * this.i));
-            Bitmap bitmap = l;
-            int[] iArr = n;
-            canvas.drawBitmap(bitmap, iArr[0], (pm.M(1.0f) / width) + iArr[1], paint);
-            paint.setAlpha((int) (this.h * 0.55f * this.i));
-            Bitmap bitmap2 = m;
-            int[] iArr2 = o;
-            canvas.drawBitmap(bitmap2, iArr2[0], iArr2[1], paint);
-            canvas.restore();
+        this.n = true;
+        if (getParent() instanceof View) {
+            ((View) getParent()).invalidate();
         }
-        Drawable drawable = this.d;
-        drawable.setBounds(bounds);
-        drawable.setAlpha(this.h);
-        drawable.draw(canvas);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return this.c;
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return this.b;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.h = i;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public void setPaused(boolean z) {
+        this.h = z;
+        Choreographer.getInstance().removeFrameCallback(this);
+        if (this.f && !z) {
+            Choreographer.getInstance().postFrameCallback(this);
+            return;
+        }
+        q0g q0gVar = this.e;
+        if (q0gVar != null) {
+            q0gVar.e = null;
+            this.a.c();
+        }
     }
 }

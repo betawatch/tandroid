@@ -1,27 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class nq9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pq9 b;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
 
-    public /* synthetic */ nq9(pq9 pq9Var, byte b) {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class nq9 implements TextView.OnEditorActionListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bf b;
+
+    public /* synthetic */ nq9(bf bfVar, byte b) {
         this.a = b;
-        this.b = pq9Var;
+        this.b = bfVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
         byte b = this.a;
-        pq9 pq9Var = this.b;
+        bf bfVar = this.b;
         switch (b) {
             case 0:
-                pq9Var.g(false);
-                break;
+                pm.x1(textView);
+                View d = bfVar.d(-1);
+                if (d != null) {
+                    d.callOnClick();
+                }
+                return false;
             default:
-                ws7.f(pq9Var.c).k(ws7.n5, new Object[0]);
-                break;
+                if (i != 6) {
+                    return false;
+                }
+                bfVar.d(-1).callOnClick();
+                return true;
         }
     }
 }

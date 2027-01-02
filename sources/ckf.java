@@ -1,25 +1,51 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.regex.Pattern;
+import android.os.Looper;
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicLong;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ckf {
-    public static final Pattern b = Pattern.compile("\\AA[\\w-]{38}\\z");
-    public static ckf c;
-    public final jri a;
+public abstract class ckf {
+    public static final ExecutorService a;
 
-    public ckf(jri jriVar) {
-        this.a = jriVar;
+    static {
+        wc3 wc3Var = new wc3(new AtomicLong(1L), (byte) 1);
+        ThreadPoolExecutor.DiscardPolicy discardPolicy = new ThreadPoolExecutor.DiscardPolicy();
+        ExecutorService unconfigurableExecutorService = Executors.unconfigurableExecutorService(new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), wc3Var, discardPolicy));
+        Runtime.getRuntime().addShutdownHook(new Thread(new f54(unconfigurableExecutorService, (byte) 1), "Crashlytics Shutdown Hook for awaitEvenIfOnMainThread task continuation executor"));
+        a = unconfigurableExecutorService;
     }
 
-    public final boolean a(fc0 fc0Var) {
-        if (TextUtils.isEmpty(fc0Var.c)) {
-            return true;
+    public static void a(Task task) {
+        CountDownLatch countDownLatch = new CountDownLatch(1);
+        task.continueWith(a, new d4b((Object) countDownLatch, (byte) 26));
+        Looper mainLooper = Looper.getMainLooper();
+        Looper myLooper = Looper.myLooper();
+        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+        if (mainLooper == myLooper) {
+            countDownLatch.await(3000L, timeUnit);
+        } else {
+            countDownLatch.await(4000L, timeUnit);
         }
-        long j = fc0Var.f + fc0Var.e;
-        this.a.getClass();
-        return j < (System.currentTimeMillis() / 1000) + 3600;
+        if (task.isSuccessful()) {
+            task.getResult();
+        } else {
+            if (task.isCanceled()) {
+                throw new CancellationException("Task is already canceled");
+            }
+            if (!task.isComplete()) {
+                throw new TimeoutException();
+            }
+            d7a.q(task.getException());
+        }
     }
 }

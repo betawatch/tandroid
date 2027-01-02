@@ -1,164 +1,49 @@
 // default package
 
-import j$.lang.Iterable$-CC;
-import j$.util.Collection;
-import j$.util.Spliterator;
-import j$.util.Spliterators;
-import j$.util.stream.Stream;
-import java.io.Serializable;
-import java.util.AbstractCollection;
-import java.util.Arrays;
-import java.util.Spliterator;
-import java.util.function.Consumer;
-import java.util.function.IntFunction;
-import java.util.function.Predicate;
-import java.util.stream.Stream;
+import android.content.ClipDescription;
+import android.net.Uri;
+import android.view.inputmethod.InputContentInfo;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class rr5 extends AbstractCollection implements Serializable, Collection {
-    public static final Object[] a = new Object[0];
+public final class rr5 implements sr5 {
+    public final InputContentInfo a;
 
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
+    public rr5(Uri uri, ClipDescription clipDescription, Uri uri2) {
+        this.a = new InputContentInfo(uri, clipDescription, uri2);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean addAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
+    @Override // sr5
+    public final Uri a() {
+        return this.a.getContentUri();
     }
 
-    public vr5 c() {
-        if (isEmpty()) {
-            mp4 mp4Var = vr5.b;
-            return wd9.e;
-        }
-        Object[] array = toArray(a);
-        mp4 mp4Var2 = vr5.b;
-        return vr5.o(array.length, array);
+    @Override // sr5
+    public final void b() {
+        this.a.requestPermission();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final void clear() {
-        throw new UnsupportedOperationException();
+    @Override // sr5
+    public final Uri c() {
+        return this.a.getLinkUri();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public boolean contains(Object obj) {
-        return ((ce9) this).e.b(obj) > 0;
+    @Override // sr5
+    public final Object d() {
+        return this.a;
     }
 
-    @Override // java.lang.Iterable, j$.util.Collection
-    public final /* synthetic */ void forEach(Consumer consumer) {
-        Iterable$-CC.$default$forEach(this, consumer);
+    @Override // sr5
+    public final void e() {
+        this.a.releasePermission();
     }
 
-    public int g(int i, Object[] objArr) {
-        vgf it = iterator();
-        while (it.hasNext()) {
-            objArr[i] = it.next();
-            i++;
-        }
-        return i;
+    @Override // sr5
+    public final ClipDescription getDescription() {
+        return this.a.getDescription();
     }
 
-    public Object[] h() {
-        return null;
-    }
-
-    public int k() {
-        throw new UnsupportedOperationException();
-    }
-
-    public int l() {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract boolean m();
-
-    /* renamed from: n */
-    public abstract vgf iterator();
-
-    @Override // java.util.Collection
-    public final /* synthetic */ Stream parallelStream() {
-        return Stream.Wrapper.convert(parallelStream());
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean removeAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ boolean removeIf(Predicate predicate) {
-        return Collection.-CC.$default$removeIf(this, predicate);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean retainAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Collection, java.lang.Iterable
-    public final /* synthetic */ Spliterator spliterator() {
-        return Spliterator.Wrapper.convert(spliterator());
-    }
-
-    @Override // java.util.Collection
-    public final /* synthetic */ java.util.stream.Stream stream() {
-        return Stream.Wrapper.convert(stream());
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final Object[] toArray(Object[] objArr) {
-        objArr.getClass();
-        int size = size();
-        if (objArr.length < size) {
-            Object[] h = h();
-            if (h != null) {
-                return Arrays.copyOfRange(h, l(), k(), objArr.getClass());
-            }
-            if (objArr.length != 0) {
-                objArr = Arrays.copyOf(objArr, 0);
-            }
-            objArr = Arrays.copyOf(objArr, size);
-        } else if (objArr.length > size) {
-            objArr[size] = null;
-        }
-        g(0, objArr);
-        return objArr;
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ j$.util.stream.Stream parallelStream() {
-        return Collection.-CC.$default$parallelStream(this);
-    }
-
-    @Override // java.util.Collection, java.lang.Iterable, j$.util.Collection
-    public final j$.util.Spliterator spliterator() {
-        return Spliterators.spliterator(this, 1296);
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ j$.util.stream.Stream stream() {
-        return Collection.-CC.$default$stream(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final Object[] toArray() {
-        return toArray(a);
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ Object[] toArray(IntFunction intFunction) {
-        Object[] array;
-        array = toArray((Object[]) intFunction.apply(0));
-        return array;
+    public rr5(Object obj) {
+        this.a = (InputContentInfo) obj;
     }
 }

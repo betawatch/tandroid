@@ -1,109 +1,224 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.ColorDrawable;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.CheckBox;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class f4g {
-    public static final Rect h = new Rect();
-    public vk7 c;
-    public ina d;
-    public final g45 a = new g45();
-    public final f45 b = new f45();
-    public final f17 e = new f17(new v8f((byte) 25));
-    public final f17 f = new f17(new v8f((byte) 26));
-    public final f17 g = new f17(new v8f((byte) 27));
+public abstract class f4g extends FrameLayout implements xue {
+    public int a;
+    public boolean b;
+    public final e4g[] c;
+    public byte d;
+    public boolean e;
+    public boolean f;
+    public boolean h;
+    public final Paint n;
+    public final Paint r;
+    public final Paint s;
+    public final Drawable w;
 
-    public final int a(b45 b45Var) {
-        if (b45Var instanceof g45) {
-            return ((g45) b45Var).b;
+    public f4g(Context context, int i) {
+        super(context);
+        this.b = true;
+        this.d = (byte) 3;
+        this.c = new e4g[i];
+        final int i2 = 0;
+        while (true) {
+            e4g[] e4gVarArr = this.c;
+            if (i2 >= e4gVarArr.length) {
+                Paint paint = new Paint();
+                this.n = paint;
+                paint.setColor(855638016);
+                this.r = new Paint(1);
+                this.w = b50.e(context, R.drawable.background_selected);
+                Paint paint2 = new Paint();
+                this.s = paint2;
+                paint2.setColor(eve.v0(null, eve.ui, false));
+                return;
+            }
+            final e4g e4gVar = new e4g(this, context);
+            e4gVarArr[i2] = e4gVar;
+            e4gVar.setClipToOutline(true);
+            addView(e4gVar);
+            e4gVar.setOnClickListener(new ag((Object) this, (Object) e4gVar, i2, (byte) 22));
+            e4gVar.setOnLongClickListener(new View.OnLongClickListener() { // from class: d4g
+                @Override // android.view.View.OnLongClickListener
+                public final boolean onLongClick(View view) {
+                    int i3 = i2;
+                    return f4g.this.b(e4gVar.h, i3);
+                }
+            });
+            i2++;
         }
-        if (b45Var instanceof f45) {
-            return ((Integer) this.f.D(((f45) b45Var).f)).intValue();
-        }
-        if (b45Var instanceof l45) {
-            return a(((l45) b45Var).a);
-        }
-        return 0;
     }
 
-    public final int b(b45 b45Var) {
-        if (b45Var instanceof g45) {
-            return ((g45) b45Var).b;
-        }
-        if (b45Var instanceof f45) {
-            return ((Integer) this.g.D(((f45) b45Var).f)).intValue();
-        }
-        if (b45Var instanceof l45) {
-            return b(((l45) b45Var).a);
-        }
-        return 0;
+    public abstract void a(int i, Object obj);
+
+    public boolean b(Object obj, int i) {
+        return false;
     }
 
-    public final b45 c(Drawable drawable) {
-        boolean z = drawable instanceof ColorDrawable;
-        g45 g45Var = this.a;
-        if (z) {
-            g45Var.a(((ColorDrawable) drawable).getColor());
-            return g45Var;
+    public final void c(int i, boolean z, boolean z2) {
+        e4g e4gVar = this.c[i];
+        id0 id0Var = e4gVar.a;
+        CheckBox checkBox = e4gVar.c;
+        if (checkBox.getVisibility() != 0) {
+            checkBox.setVisibility(0);
         }
-        boolean z2 = drawable instanceof vk7;
-        e45 e45Var = f45.s;
-        f45 f45Var = this.b;
+        checkBox.b(z, z2);
+        AnimatorSet animatorSet = e4gVar.f;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            e4gVar.f = null;
+        }
         if (z2) {
-            vk7 vk7Var = (vk7) drawable;
-            if (vk7Var.s < 0) {
-                g45Var.a(-16777216);
-                return g45Var;
-            }
-            f45Var.b(vk7Var.h);
-            if (this.c != vk7Var) {
-                this.c = vk7Var;
-                int i = cqa.W;
-                this.d = new ina((Object) vk7Var, (byte) 1);
-            }
-            e45 e45Var2 = this.d;
-            if (e45Var2 != null) {
-                e45Var = e45Var2;
-            }
-            f45Var.d = e45Var;
-            return f45Var;
+            AnimatorSet animatorSet2 = new AnimatorSet();
+            e4gVar.f = animatorSet2;
+            animatorSet2.playTogether(ObjectAnimator.ofFloat(id0Var, "scaleX", z ? 0.8875f : 1.0f), ObjectAnimator.ofFloat(id0Var, "scaleY", z ? 0.8875f : 1.0f));
+            e4gVar.f.setDuration(200L);
+            e4gVar.f.addListener(new qfa(e4gVar, z, (byte) 13));
+            e4gVar.f.start();
+        } else {
+            id0Var.setScaleX(z ? 0.8875f : 1.0f);
+            id0Var.setScaleY(z ? 0.8875f : 1.0f);
         }
-        boolean z3 = drawable instanceof BitmapDrawable;
-        f17 f17Var = this.e;
-        if (z3) {
-            f45Var.b((Bitmap) f17Var.D(((BitmapDrawable) drawable).getBitmap()));
-            f45Var.d = e45Var;
-            return f45Var;
-        }
-        if (drawable instanceof p82) {
-            return c(((p82) drawable).c(false));
-        }
-        if (drawable != null) {
-            Bitmap bitmap = f45Var.r;
-            if (bitmap == null || bitmap.isRecycled() || f45Var.r.getWidth() != 120 || f45Var.r.getHeight() != 120) {
-                f45Var.r = Bitmap.createBitmap(ws7.E1, ws7.E1, Bitmap.Config.ARGB_8888);
+        e4gVar.invalidate();
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void d(int i, boolean z, boolean z2) {
+        boolean z3;
+        boolean z4;
+        this.d = i;
+        this.e = z;
+        this.f = z2;
+        int i2 = 0;
+        while (true) {
+            e4g[] e4gVarArr = this.c;
+            if (i2 >= e4gVarArr.length) {
+                return;
+            }
+            wqf wqfVar = null;
+            if ((z || z2) && (i2 == 0 || i2 == i - 1)) {
+                e4g e4gVar = e4gVarArr[i2];
+                int M = pm.M(16.0f);
+                boolean z5 = i2 == 0;
+                boolean z6 = i2 == i + (-1);
+                jk jkVar = xqf.a;
+                if ((z5 || z6) && (z || z2)) {
+                    z3 = z;
+                    z4 = z2;
+                    wqfVar = new wqf(M, z5, z3, z6, z4);
+                } else {
+                    z3 = z;
+                    z4 = z2;
+                }
+                e4gVar.setOutlineProvider(wqfVar);
             } else {
-                f45Var.r.eraseColor(0);
+                e4gVarArr[i2].setOutlineProvider(null);
+                z3 = z;
+                z4 = z2;
             }
-            Canvas canvas = new Canvas(f45Var.r);
-            canvas.scale(1.0f, 1.3333334f);
-            Rect bounds = drawable.getBounds();
-            Rect rect = h;
-            rect.set(bounds);
-            drawable.setBounds(0, 0, ws7.E1, ws7.p2);
-            drawable.draw(canvas);
-            drawable.setBounds(rect);
-            f45Var.b(f45Var.r);
-            f45Var.r = null;
-            f45Var.b((Bitmap) f17Var.D(f45Var.f));
-            f45Var.d = e45Var;
+            e4gVarArr[i2].setVisibility(i2 < i ? 0 : 8);
+            e4gVarArr[i2].clearAnimation();
+            i2++;
+            z = z3;
+            z2 = z4;
         }
-        return f45Var;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void e(Object obj, int i, int i2, Object obj2) {
+        this.h = i;
+        e4g[] e4gVarArr = this.c;
+        if (obj == null) {
+            e4gVarArr[i2].setVisibility(8);
+            e4gVarArr[i2].clearAnimation();
+        } else {
+            e4gVarArr[i2].setVisibility(0);
+            e4gVarArr[i2].a(obj, obj2);
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        for (int i = 0; i < this.d; i++) {
+            this.c[i].invalidate();
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        if (this.d == 1) {
+            super.onLayout(z, i, i2, i3, i4);
+            return;
+        }
+        int M = pm.M(12.0f);
+        int M2 = this.e ? pm.M(12.0f) : 0;
+        for (int i5 = 0; i5 < this.d; i5++) {
+            e4g[] e4gVarArr = this.c;
+            int measuredWidth = e4gVarArr[i5].getMeasuredWidth();
+            e4g e4gVar = e4gVarArr[i5];
+            e4gVar.layout(M, M2, M + measuredWidth, e4gVar.getMeasuredHeight() + M2);
+            M = s98.u(3.0f, measuredWidth, M);
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3 = 0;
+        if (this.d == 1) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(3.0f) + this.a, TLObject.FLAG_30));
+            setPadding(0, 0, 0, pm.M(3.0f));
+            return;
+        }
+        int size = View.MeasureSpec.getSize(i);
+        int M = size - pm.M(op1.i(this.d, 1, 3, 24));
+        int i4 = M / this.d;
+        boolean z = this.h;
+        int M2 = (z == 0 || z == 2 || z == 3) ? pm.M(180.0f) : i4;
+        setMeasuredDimension(size, pm.M(this.f ? 12.0f : 3.0f) + (this.e ? pm.M(12.0f) : 0) + M2);
+        while (true) {
+            byte b = this.d;
+            if (i3 >= b) {
+                return;
+            }
+            this.c[i3].measure(View.MeasureSpec.makeMeasureSpec(i3 == b + (-1) ? M : i4, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(M2, TLObject.FLAG_30));
+            M -= i4;
+            i3++;
+        }
+    }
+
+    public void setSize(int i) {
+        if (this.a != i) {
+            this.a = i;
+            requestLayout();
+        }
+    }
+
+    @Override // xue
+    public final void updateColors() {
+        try {
+            this.s.setColor(eve.v0(null, eve.ui, false));
+            invalidate();
+        } catch (Exception e) {
+            xc4.g(e, true);
+        }
+    }
+
+    @Override // xue
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

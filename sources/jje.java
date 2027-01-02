@@ -7,26 +7,46 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class jje extends TLMethod {
-    public c2c call;
-    public ArrayList<Integer> sources = new ArrayList<>();
+    public int collection_id;
+    public int flags;
+    public r2c peer;
+    public String title;
+    public ArrayList<i4c> delete_stargift = new ArrayList<>();
+    public ArrayList<i4c> add_stargift = new ArrayList<>();
+    public ArrayList<i4c> order = new ArrayList<>();
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserializeInt(inputSerializedData, i, z);
+        return hxc.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "phone.checkGroupCall";
+        return "payments.updateStarGiftCollection";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1248003721);
-        this.call.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.sources);
+        outputSerializedData.writeInt32(1339932391);
+        int flag = TLObject.setFlag(this.flags, 1, this.title != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.collection_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.title);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            Vector.serialize(outputSerializedData, this.delete_stargift);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            Vector.serialize(outputSerializedData, this.add_stargift);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            Vector.serialize(outputSerializedData, this.order);
+        }
     }
 }

@@ -1,67 +1,99 @@
 // default package
 
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
+import java.util.Hashtable;
+import java.util.StringTokenizer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
 public final class u84 {
-    public boolean a;
-    public StaticLayout b;
-    public StaticLayout c;
-    public int d;
-    public int e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
+    public static final Hashtable b;
+    public static final Object[] c;
+    public static /* synthetic */ Class d;
+    public final ClassLoader a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void a(hc2 hc2Var) {
-        fac facVar;
-        String str;
-        SpannableStringBuilder e = h9b.e(new Object[0], 2131750797, false);
-        z77 messageObject = hc2Var.getMessageObject();
-        if (messageObject != null && (facVar = messageObject.k) != null) {
-            mfc mfcVar = facVar.media;
-            if (mfcVar instanceof jgc) {
-                s8d b2 = gg7.w1(hc2Var.g6).b2(Long.valueOf(((jgc) mfcVar).user_id));
-                String str2 = b2 == null ? "DELETED" : b2.first_name;
-                int S0 = (int) ((pm.S1() ? pm.S0() : hc2Var.getParentWidth()) * 0.4f);
-                int ceil = (int) Math.ceil(ave.R2.measureText(rf6.M0(2131750388, null).concat(" ")));
-                if (str2 == null) {
-                    str2 = "";
-                }
-                String str3 = (String) TextUtils.ellipsize(str2.replace('\n', ' '), ave.S2, S0 - ceil, TextUtils.TruncateAt.END);
-                String M0 = rf6.M0(2131750384, null);
-                int indexOf = M0.indexOf("%1$s");
-                String format = String.format(M0, str3);
-                if (indexOf >= 0) {
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(format);
-                    spannableStringBuilder.setSpan(new xef(pm.o()), indexOf, str3.length() + indexOf, 33);
-                    str = spannableStringBuilder;
-                } else {
-                    str = format;
-                }
-                TextPaint textPaint = ave.T2;
-                int M = pm.M(10.0f) + ((int) (textPaint.measureText(e, 0, e.length()) + 1.0f));
-                Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-                this.b = new StaticLayout(e, textPaint, M, alignment, 1.0f, 0.0f, false);
-                this.c = new StaticLayout(str, textPaint, pm.M(10.0f) + ((int) (textPaint.measureText((CharSequence) str, 0, str.length()) + 1.0f)), alignment, 1.0f, 0.0f, false);
-                this.e = 0;
-                this.h = pm.M(4.0f);
-                this.i = pm.M(12.0f);
-                this.e = (int) os2.i(this.h, 2.0f, pm.M(4.0f) + this.c.getHeight() + pm.M(2.0f) + this.b.getHeight() + pm.M(4.0f), this.e);
-                this.d = hc2Var.getExtraTextX() + pm.M(20.0f) + pm.M(12.0f) + Math.max(this.b.getWidth(), this.c.getWidth());
-                return;
-            }
+    static {
+        Hashtable hashtable = new Hashtable();
+        b = hashtable;
+        hashtable.put("void", Void.TYPE);
+        hashtable.put("boolean", Boolean.TYPE);
+        hashtable.put("byte", Byte.TYPE);
+        hashtable.put("char", Character.TYPE);
+        hashtable.put("short", Short.TYPE);
+        hashtable.put("int", Integer.TYPE);
+        hashtable.put("long", Long.TYPE);
+        hashtable.put("float", Float.TYPE);
+        hashtable.put("double", Double.TYPE);
+        c = new Object[0];
+    }
+
+    public u84(Class cls, String str) {
+        this.a = cls.getClassLoader();
+    }
+
+    /* JADX WARN: Unreachable blocks removed: 3, instructions: 5 */
+    public static Class a(ClassLoader classLoader, String str) {
+        if (str.equals("*")) {
+            return null;
         }
-        this.h = pm.M(4.0f);
-        this.i = pm.M(12.0f);
-        this.e = 0;
-        this.d = 0;
+        Class cls = (Class) b.get(str);
+        if (cls != null) {
+            return cls;
+        }
+        try {
+            return classLoader == null ? Class.forName(str) : Class.forName(str, false, classLoader);
+        } catch (ClassNotFoundException unused) {
+            Class<ClassNotFoundException> cls2 = d;
+            if (cls2 == null) {
+                cls2 = ClassNotFoundException.class;
+                d = cls2;
+            }
+            return cls2;
+        }
+    }
+
+    public static m7g b(ya3 ya3Var, Object obj, Object obj2) {
+        boolean z = false;
+        return new m7g(ya3Var, obj, obj2, c, z, (byte) 8);
+    }
+
+    public static m7g c(ya3 ya3Var, Object obj, Object obj2, Object obj3) {
+        return new m7g(ya3Var, obj, obj2, new Object[]{obj3}, false, (byte) 8);
+    }
+
+    public final la d(String str, String str2, String str3, String str4, String str5) {
+        ClassLoader classLoader = this.a;
+        Class a = a(classLoader, str2);
+        StringTokenizer stringTokenizer = new StringTokenizer(str3, ":");
+        int countTokens = stringTokenizer.countTokens();
+        Class[] clsArr = new Class[countTokens];
+        for (int i = 0; i < countTokens; i++) {
+            clsArr[i] = a(classLoader, stringTokenizer.nextToken());
+        }
+        StringTokenizer stringTokenizer2 = new StringTokenizer(str4, ":");
+        int countTokens2 = stringTokenizer2.countTokens();
+        String[] strArr = new String[countTokens2];
+        for (int i2 = 0; i2 < countTokens2; i2++) {
+            strArr[i2] = stringTokenizer2.nextToken();
+        }
+        StringTokenizer stringTokenizer3 = new StringTokenizer("", ":");
+        int countTokens3 = stringTokenizer3.countTokens();
+        Class[] clsArr2 = new Class[countTokens3];
+        for (int i3 = 0; i3 < countTokens3; i3++) {
+            clsArr2[i3] = a(classLoader, stringTokenizer3.nextToken());
+        }
+        Class a2 = a(classLoader, str5);
+        la laVar = new la((byte) 2);
+        laVar.b = 1;
+        laVar.c = str;
+        laVar.e = a;
+        laVar.g = clsArr;
+        laVar.h = a2;
+        return laVar;
+    }
+
+    public final ya3 e(la laVar) {
+        ya3 ya3Var = new ya3((byte) 18, false);
+        ya3Var.b = laVar;
+        return ya3Var;
     }
 }

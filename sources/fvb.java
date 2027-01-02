@@ -1,33 +1,102 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class fvb extends qub {
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "dialogCommunity";
+public final class fvb extends evb {
+    public final /* synthetic */ byte a;
+
+    public fvb() {
+        this.a = (byte) 0;
+        this.admin_id = 0L;
+        this.date = 0;
     }
 
-    @Override // org.telegram.tgnet.TLObject
+    @Override // evb, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.pinned = TLObject.hasFlag(readInt32, 4);
-        this.community_id = inputSerializedData.readInt64(z);
-        this.notify_settings = knc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        switch (this.a) {
+            case 0:
+                this.link = inputSerializedData.readString(z);
+                break;
+            case 1:
+                int readInt32 = inputSerializedData.readInt32(z) & (-1985);
+                this.flags = readInt32;
+                this.revoked = TLObject.hasFlag(readInt32, 1);
+                this.permanent = TLObject.hasFlag(this.flags, 32);
+                this.link = inputSerializedData.readString(z);
+                this.admin_id = inputSerializedData.readInt32(z);
+                this.date = inputSerializedData.readInt32(z);
+                if (TLObject.hasFlag(this.flags, 16)) {
+                    this.start_date = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 2)) {
+                    this.expire_date = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 4)) {
+                    this.usage_limit = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 8)) {
+                    this.usage = inputSerializedData.readInt32(z);
+                    break;
+                }
+                break;
+            case 2:
+                int readInt322 = inputSerializedData.readInt32(z) & (-1985);
+                this.flags = readInt322;
+                this.revoked = TLObject.hasFlag(readInt322, 1);
+                this.permanent = TLObject.hasFlag(this.flags, 32);
+                this.link = inputSerializedData.readString(z);
+                this.admin_id = inputSerializedData.readInt64(z);
+                this.date = inputSerializedData.readInt32(z);
+                if (TLObject.hasFlag(this.flags, 16)) {
+                    this.start_date = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 2)) {
+                    this.expire_date = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 4)) {
+                    this.usage_limit = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 8)) {
+                    this.usage = inputSerializedData.readInt32(z);
+                    break;
+                }
+                break;
+            default:
+                int readInt323 = inputSerializedData.readInt32(z) & (-1537);
+                this.flags = readInt323;
+                this.revoked = TLObject.hasFlag(readInt323, 1);
+                this.permanent = TLObject.hasFlag(this.flags, 32);
+                this.request_needed = TLObject.hasFlag(this.flags, 64);
+                this.link = inputSerializedData.readString(z);
+                this.admin_id = inputSerializedData.readInt64(z);
+                this.date = inputSerializedData.readInt32(z);
+                if (TLObject.hasFlag(this.flags, 16)) {
+                    this.start_date = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 2)) {
+                    this.expire_date = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 4)) {
+                    this.usage_limit = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 8)) {
+                    this.usage = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 128)) {
+                    this.requested = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 256)) {
+                    this.title = inputSerializedData.readString(z);
+                    break;
+                }
+                break;
+        }
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-141948557);
-        int flag = TLObject.setFlag(this.flags, 4, this.pinned);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.community_id);
-        this.notify_settings.serializeToStream(outputSerializedData);
+    public /* synthetic */ fvb(byte b) {
+        this.a = b;
     }
 }

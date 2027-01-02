@@ -1,81 +1,238 @@
 // default package
 
-import android.app.AppOpsManager;
-import android.app.Notification;
-import android.app.NotificationManager;
-import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.os.Build;
-import android.os.Bundle;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.HashSet;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class bu7 {
-    public static String d;
-    public static au7 g;
-    public final Context a;
-    public final NotificationManager b;
-    public static final Object c = new Object();
-    public static HashSet e = new HashSet();
-    public static final Object f = new Object();
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final boolean j;
+    public final int k;
+    public final boolean l;
+    public final boolean m;
+    public final boolean n;
+    public final boolean o;
+    public final boolean p;
+    public final int q;
 
-    public bu7(Context context) {
-        this.a = context;
-        this.b = (NotificationManager) context.getSystemService("notification");
-    }
-
-    public static bu7 c(Context context) {
-        return new bu7(context);
-    }
-
-    public final boolean a() {
-        Method method;
-        Integer num;
-        if (Build.VERSION.SDK_INT >= 24) {
-            return ej0.a(this.b);
-        }
-        Context context = this.a;
-        AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService("appops");
-        ApplicationInfo applicationInfo = context.getApplicationInfo();
-        String packageName = context.getApplicationContext().getPackageName();
-        int i = applicationInfo.uid;
-        try {
-            Class<?> cls = Class.forName(AppOpsManager.class.getName());
-            Class<?> cls2 = Integer.TYPE;
-            method = cls.getMethod("checkOpNoThrow", cls2, cls2, String.class);
-            num = (Integer) cls.getDeclaredField("OP_POST_NOTIFICATION").get(Integer.class);
-            num.getClass();
-        } catch (ClassNotFoundException | IllegalAccessException | NoSuchFieldException | NoSuchMethodException | RuntimeException | InvocationTargetException unused) {
-        }
-        return ((Integer) method.invoke(appOpsManager, num, Integer.valueOf(i), packageName)).intValue() == 0;
-    }
-
-    public final void b(int i, String str) {
-        this.b.cancel(str, i);
-    }
-
-    public final void d(int i, Notification notification) {
-        e(null, i, notification);
-    }
-
-    public final void e(String str, int i, Notification notification) {
-        Bundle bundle = notification.extras;
-        if (bundle == null || !bundle.getBoolean("android.support.useSideChannel")) {
-            this.b.notify(str, i, notification);
-            return;
-        }
-        xt7 xt7Var = new xt7(this.a.getPackageName(), i, str, notification);
-        synchronized (f) {
-            au7 au7Var = g;
-            if (au7Var == null) {
-                au7Var = new au7(this.a.getApplicationContext());
-                g = au7Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r8v4, types: [int] */
+    /* JADX WARN: Type inference failed for: r8v5 */
+    /* JADX WARN: Type inference failed for: r8v6 */
+    public bu7(au7 au7Var) {
+        int i;
+        int i2;
+        boolean z;
+        ?? r8;
+        boolean z2;
+        boolean e;
+        boolean z3;
+        boolean z4;
+        byte b;
+        byte b2;
+        byte b3;
+        boolean z5;
+        byte b4 = au7Var.a;
+        ByteBuffer byteBuffer = au7Var.b;
+        boolean z6 = true;
+        d7i.f(b4 == 1);
+        int remaining = byteBuffer.remaining();
+        byte[] bArr = new byte[remaining];
+        byteBuffer.asReadOnlyBuffer().get(bArr);
+        ue1 ue1Var = new ue1(remaining, bArr);
+        this.g = ue1Var.f(3);
+        ue1Var.m();
+        boolean e2 = ue1Var.e();
+        this.a = e2;
+        if (e2) {
+            i2 = ue1Var.f(5);
+            this.b = false;
+            this.j = false;
+            r8 = 0;
+            i = 0;
+        } else {
+            if (ue1Var.e()) {
+                ue1Var.n(64);
+                if (ue1Var.e()) {
+                    int i3 = 0;
+                    while (!ue1Var.e()) {
+                        i3++;
+                    }
+                    if (i3 < 32) {
+                        ue1Var.n(i3);
+                    }
+                }
+                boolean e3 = ue1Var.e();
+                this.b = e3;
+                if (e3) {
+                    ue1Var.n(47);
+                }
+            } else {
+                this.b = false;
             }
-            au7Var.b.obtainMessage(0, xt7Var).sendToTarget();
+            this.j = ue1Var.e();
+            int f = ue1Var.f(5);
+            int i4 = 0;
+            int i5 = 0;
+            boolean z7 = false;
+            i = 0;
+            while (i5 <= f) {
+                ue1Var.n(12);
+                if (i5 == 0) {
+                    i4 = ue1Var.f(5);
+                    z = z7;
+                    if (i4 > 7) {
+                        z = ue1Var.e();
+                    }
+                } else {
+                    z = z7;
+                    if (ue1Var.f(5) > 7) {
+                        ue1Var.m();
+                        z = z7;
+                    }
+                }
+                if (this.b) {
+                    ue1Var.m();
+                }
+                if (this.j && ue1Var.e()) {
+                    if (i5 == 0) {
+                        i = ue1Var.f(4);
+                    } else {
+                        ue1Var.n(4);
+                    }
+                }
+                i5++;
+                z7 = z;
+            }
+            i2 = i4;
+            r8 = z7;
         }
-        this.b.cancel(str, i);
+        int f2 = ue1Var.f(4);
+        int f3 = ue1Var.f(4);
+        ue1Var.n(f2 + 1);
+        ue1Var.n(f3 + 1);
+        if (this.a) {
+            this.c = false;
+            z2 = false;
+        } else {
+            z2 = ue1Var.e();
+            this.c = z2;
+        }
+        if (z2) {
+            ue1Var.n(4);
+            ue1Var.n(3);
+        }
+        ue1Var.n(3);
+        if (this.a) {
+            this.e = true;
+            this.d = true;
+            this.f = 0;
+        } else {
+            ue1Var.n(4);
+            boolean e4 = ue1Var.e();
+            if (e4) {
+                ue1Var.n(2);
+            }
+            if (ue1Var.e()) {
+                this.d = true;
+                e = true;
+            } else {
+                e = ue1Var.e();
+                this.d = e;
+            }
+            if (!e) {
+                this.e = true;
+            } else if (ue1Var.e()) {
+                this.e = true;
+            } else {
+                this.e = ue1Var.e();
+            }
+            if (e4) {
+                this.f = ue1Var.f(3) + 1;
+            } else {
+                this.f = 0;
+            }
+        }
+        this.h = i2;
+        this.i = r8;
+        this.k = i;
+        ue1Var.n(3);
+        boolean e5 = ue1Var.e();
+        this.l = e5;
+        if (this.g == 2 && e5) {
+            z3 = ue1Var.e();
+            this.m = z3;
+        } else {
+            this.m = false;
+            z3 = false;
+        }
+        if (this.g != 1) {
+            z4 = ue1Var.e();
+            this.n = z4;
+        } else {
+            this.n = false;
+            z4 = false;
+        }
+        if (ue1Var.e()) {
+            b2 = (byte) ue1Var.f(8);
+            b3 = (byte) ue1Var.f(8);
+            b = (byte) ue1Var.f(8);
+        } else {
+            b = 0;
+            b2 = 0;
+            b3 = 0;
+        }
+        if (z4) {
+            ue1Var.m();
+            this.o = false;
+            this.p = false;
+            this.q = 0;
+        } else if (b2 == 1 && b3 == 13 && b == 0) {
+            this.o = false;
+            this.p = false;
+            this.q = 0;
+        } else {
+            ue1Var.m();
+            int i6 = this.g;
+            if (i6 == 0) {
+                this.o = true;
+                this.p = true;
+                z5 = true;
+            } else if (i6 == 1) {
+                this.o = false;
+                this.p = false;
+                z5 = false;
+                z6 = false;
+            } else {
+                if (z3) {
+                    z6 = ue1Var.e();
+                    this.o = z6;
+                    if (z6) {
+                        z5 = ue1Var.e();
+                        this.p = z5;
+                    } else {
+                        this.p = false;
+                    }
+                } else {
+                    this.o = true;
+                    this.p = false;
+                }
+                z5 = false;
+            }
+            if (z6 && z5) {
+                this.q = ue1Var.f(2);
+            } else {
+                this.q = 0;
+            }
+        }
+        ue1Var.m();
     }
 }

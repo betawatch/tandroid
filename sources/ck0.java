@@ -1,42 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ck0 implements a3a {
-    public final ek0 a;
+public final class ck0 {
+    public final long a;
     public final long b;
     public final long c;
-    public final long d;
-    public final long e;
-    public final long f;
+    public long d = 0;
+    public long e;
+    public long f;
+    public long g;
+    public long h;
 
-    public ck0(ek0 ek0Var, long j, long j2, long j3, long j4, long j5) {
-        this.a = ek0Var;
-        this.b = j;
-        this.c = j2;
-        this.d = j3;
-        this.e = j4;
-        this.f = j5;
+    public ck0(long j, long j2, long j3, long j4, long j5, long j6) {
+        this.a = j;
+        this.b = j2;
+        this.e = j3;
+        this.f = j4;
+        this.g = j5;
+        this.c = j6;
+        this.h = a(j2, 0L, j3, j4, j5, j6);
     }
 
-    @Override // a3a
-    public final boolean d() {
-        return true;
-    }
-
-    @Override // a3a
-    public final boolean e() {
-        return false;
-    }
-
-    @Override // a3a
-    public final z2a f(long j) {
-        c3a c3aVar = new c3a(j, dk0.a(this.a.h(j), 0L, this.c, this.d, this.e, this.f));
-        return new z2a(c3aVar, c3aVar);
-    }
-
-    @Override // a3a
-    public final long h() {
-        return this.b;
+    public static long a(long j, long j2, long j3, long j4, long j5, long j6) {
+        if (j4 + 1 >= j5 || j2 + 1 >= j3) {
+            return j4;
+        }
+        long j7 = (long) ((j - j2) * ((j5 - j4) / (j3 - j2)));
+        return ojf.k(((j7 + j4) - j6) - (j7 / 20), j4, j5 - 1);
     }
 }

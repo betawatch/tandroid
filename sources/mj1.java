@@ -1,65 +1,83 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.view.KeyEvent;
+import java.util.HashSet;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mj1 implements Runnable {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class mj1 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gk1 b;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ mj1(gk1 gk1Var, byte b) {
-        this.a = b;
-        this.b = gk1Var;
+    public /* synthetic */ mj1(zw3 zw3Var, boolean z, xae xaeVar, String str) {
+        this.a = (byte) 4;
+        this.c = zw3Var;
+        this.b = z;
+        this.d = xaeVar;
+        this.e = str;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, bvb bvbVar) {
         byte b = this.a;
-        Object[] objArr = 0;
-        gk1 gk1Var = this.b;
+        Object obj = this.d;
+        Object obj2 = this.e;
+        Object obj3 = this.c;
         switch (b) {
             case 0:
-                j4h.u(gk1Var.getContext(), rf6.M0(2131748005, null));
+                pm.h3(new d6a((KeyEvent.Callback) obj3, bvbVar, obj, obj2, this.b, tLObject, (byte) 2));
                 break;
             case 1:
-                j4h.u(gk1Var.getContext(), rf6.M0(2131747971, null));
+                pm.h3(new fb7(obj3, obj, (Object) tLObject, obj2, this.b, (byte) 7));
                 break;
             case 2:
-                pgf pgfVar = gk1Var.a1;
-                if (pgfVar != null) {
-                    boolean z = gk1Var.i0;
-                    pgfVar.j3.O((gk1Var.U0 != -1) == gk1Var.d1.a());
-                    if (z && gk1Var.U0 != -1) {
-                        gk1Var.a();
-                        break;
-                    }
-                }
+                pm.h3(new d6a((kf1) obj3, (b4e) obj, tLObject, (wad) obj2, this.b, bvbVar));
                 break;
             case 3:
-                int i = gk1Var.r0;
-                pm.r(gk1Var.v1);
-                if (gk1Var.m1 != gk1Var.n1) {
-                    g3e g3eVar = new g3e();
-                    g3eVar.channel = gg7.w1(i).j1(-gk1Var.s0);
-                    g3eVar.restricted = gk1Var.m1;
-                    ConnectionsManager.getInstance(i).sendRequest(g3eVar, new qj1(gk1Var, objArr == true ? 1 : 0));
-                    break;
-                }
+                pm.h3(new d6a((o03) obj3, tLObject, (e61) obj, this.b, (HashSet) obj2, bvbVar));
                 break;
             case 4:
-                gk1Var.n1 = gk1Var.m1;
+                pm.h3(new fb7(obj3, (Object) tLObject, this.b, obj, obj2, (byte) 11));
                 break;
             case 5:
-                gk1Var.b1.setVisibility(8);
+                pm.h3(new fb7(obj3, obj, this.b, obj2, (Object) tLObject, (byte) 12));
                 break;
             case 6:
-                gk1Var.M0.setLoading(false);
+                pm.h3(new fb7(obj3, (Object) tLObject, obj, this.b, obj2, (byte) 13));
                 break;
             default:
-                gk1Var.b1.setVisibility(8);
+                pm.h3(new d6a((KeyEvent.Callback) obj3, bvbVar, obj2, obj, this.b, tLObject, (byte) 14));
                 break;
         }
+    }
+
+    public /* synthetic */ mj1(bta btaVar, w75 w75Var, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
+        this.a = (byte) 7;
+        this.c = btaVar;
+        this.e = w75Var;
+        this.d = twoStepVerificationActivity;
+        this.b = z;
+    }
+
+    public /* synthetic */ mj1(Object obj, Object obj2, Object obj3, boolean z, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = z;
+    }
+
+    public /* synthetic */ mj1(Object obj, Object obj2, boolean z, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = z;
+        this.e = obj3;
     }
 }

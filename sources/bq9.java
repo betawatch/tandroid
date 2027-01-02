@@ -1,31 +1,65 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import j$.util.Objects;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final class bq9 extends zef {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class bq9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fq9 b;
 
-    static {
-        zef.h(new bq9());
+    public /* synthetic */ bq9(fq9 fq9Var, byte b) {
+        this.a = b;
+        this.b = fq9Var;
     }
 
-    @Override // zef
-    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
-        ((cq9) view).d((hm0) affVar.H, (yl9) affVar.I, affVar.s);
-    }
-
-    @Override // zef
-    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
-        cq9 cq9Var = new cq9(context, wueVar);
-        cq9Var.setBackground(new wk9(ave.u0(ave.X5, wueVar)));
-        return cq9Var;
-    }
-
-    @Override // zef
-    public final boolean f() {
-        return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        fq9 fq9Var = this.b;
+        switch (b) {
+            case 0:
+                fq9Var.T = null;
+                fq9Var.J();
+                break;
+            default:
+                boolean z = fq9Var.w;
+                if (!z) {
+                    ir9 ir9Var = fq9Var.R;
+                    if (ir9Var == null) {
+                        fq9Var.S = false;
+                        if (!z && ir9Var == null) {
+                            byte b2 = 3;
+                            if (!fq9Var.J) {
+                                fq9Var.J = true;
+                                pm.h3(new eb6(fq9Var, (byte) 3));
+                            }
+                            ir9 ir9Var2 = new ir9(fq9Var.e, fq9Var.f, fq9Var.k(), new mq6((Object) fq9Var, (byte) 23));
+                            fq9Var.R = ir9Var2;
+                            hr9 hr9Var = fq9Var.X;
+                            eq9 eq9Var = hr9Var != null ? new eq9(fq9Var, hr9Var) : null;
+                            fq9Var.Y = eq9Var;
+                            ir9Var2.l(eq9Var, null);
+                            ir9 ir9Var3 = fq9Var.R;
+                            float f = fq9Var.K;
+                            ir9Var3.getClass();
+                            ir9Var3.b.post(new tu(ir9Var3, f, (byte) 6));
+                            fq9Var.R.k(a.o());
+                            ir9 ir9Var4 = fq9Var.R;
+                            ir9Var4.getClass();
+                            ir9Var4.b.post(new dq9(ir9Var4, b2));
+                            break;
+                        }
+                    } else if (fq9Var.S) {
+                        fq9Var.S = false;
+                        z01 z01Var = ir9Var.e;
+                        Objects.requireNonNull(z01Var);
+                        ir9Var.b.post(new i01(z01Var, (byte) 7));
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

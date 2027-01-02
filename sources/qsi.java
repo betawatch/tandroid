@@ -1,20 +1,13 @@
 // default package
 
-import android.os.Parcel;
+import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class qsi extends ycg {
-    public final ysi Z(nw7 nw7Var, ksi ksiVar) {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        int i = lug.a;
-        obtain.writeStrongBinder(nw7Var);
-        obtain.writeInt(1);
-        ksiVar.writeToParcel(obtain, 0);
-        Parcel T = T(obtain, 3);
-        ysi createFromParcel = T.readInt() == 0 ? null : ysi.CREATOR.createFromParcel(T);
-        T.recycle();
-        return createFromParcel;
-    }
+public interface qsi extends List {
+    Object b(int i);
+
+    qsi zzd();
+
+    List zzh();
 }

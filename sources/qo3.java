@@ -1,51 +1,51 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import org.telegram.ui.Components.e;
+import android.os.SystemClock;
+import org.telegram.ui.Dictation.DictationLid;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qo3 implements yo3, c05 {
+public final class qo3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xo3 b;
+    public final /* synthetic */ so3 b;
 
-    public /* synthetic */ qo3(xo3 xo3Var, byte b) {
+    public /* synthetic */ qo3(so3 so3Var, byte b) {
         this.a = b;
-        this.b = xo3Var;
+        this.b = so3Var;
     }
 
-    public final int a(float f, float f2) {
-        xo3 xo3Var = this.b;
-        RectF rectF = xo3Var.y;
-        if (xo3Var.p(rectF)) {
-            return xo3Var.x.a(f, f2, rectF);
-        }
-        return 0;
-    }
-
-    @Override // c05
-    public final void b(Canvas canvas) {
-        byte b = this.a;
-        xo3 xo3Var = this.b;
-        switch (b) {
-            case 3:
-                e eVar = xo3Var.f;
-                eVar.a.e2.getLocationInWindow(new int[2]);
-                xo3Var.w.getLocationInWindow(new int[2]);
-                canvas.save();
-                canvas.translate(r0[0] - r3[0], r0[1] - r3[1]);
-                eVar.a(canvas);
-                canvas.restore();
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                so3 so3Var = this.b;
+                if (!so3Var.i && !so3Var.h) {
+                    so3Var.f.postDelayed(this, 700L);
+                    if (!so3Var.v && DictationLid.c != 0) {
+                        int c = so3Var.l.c();
+                        if (c - so3Var.y >= 16000) {
+                            so3Var.y = c;
+                            so3Var.v = true;
+                            byte[] b = so3Var.l.b(0, c);
+                            DictationLid.a.execute(new fe3(b, new aw1(this, b, (byte) 16), (byte) 21));
+                            break;
+                        }
+                    }
+                }
                 break;
             default:
-                e eVar2 = xo3Var.f;
-                eVar2.a.e2.getLocationInWindow(new int[2]);
-                xo3Var.w.getLocationInWindow(new int[2]);
-                canvas.save();
-                canvas.translate(r0[0] - r3[0], r0[1] - r3[1]);
-                eVar2.a(canvas);
-                canvas.restore();
+                so3 so3Var2 = this.b;
+                if (!so3Var2.i) {
+                    long elapsedRealtime = SystemClock.elapsedRealtime();
+                    double d = elapsedRealtime - so3Var2.M;
+                    float sin = (((float) Math.sin(d / 90.0d)) * 0.03f) + 0.04f;
+                    if (elapsedRealtime < so3Var2.K) {
+                        sin = (((float) Math.random()) * 0.12f) + (((float) Math.sin(d / 61.0d)) * 0.28f * ((float) Math.sin((d / 173.0d) + 1.3d))) + 0.45f;
+                    }
+                    so3Var2.d.h(Math.max(0.0f, Math.min(1.0f, sin)));
+                    so3Var2.f.postDelayed(this, 50L);
+                    break;
+                }
                 break;
         }
     }

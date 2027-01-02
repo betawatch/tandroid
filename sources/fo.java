@@ -7,21 +7,21 @@ import android.text.TextPaint;
 import java.util.ArrayList;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class fo {
     public static final eo h = new eo("progress", (byte) 0);
     public final TextPaint c;
     public ObjectAnimator d;
-    public final hc2 g;
+    public final nb2 g;
     public final ArrayList a = new ArrayList();
     public final ArrayList b = new ArrayList();
     public float e = 0.0f;
     public int f = 1;
 
-    public fo(hc2 hc2Var, TextPaint textPaint) {
+    public fo(nb2 nb2Var, TextPaint textPaint) {
         this.c = textPaint;
-        this.g = hc2Var;
+        this.g = nb2Var;
     }
 
     public final int a() {

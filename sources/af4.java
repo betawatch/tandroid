@@ -1,27 +1,41 @@
 // default package
 
-import java.io.FileInputStream;
-import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class af4 extends ix2 {
-    public Object a;
-    public FileInputStream b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ bf4 d;
-    public int e;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class af4 implements te {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ EditTextBoldCursor b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public af4(bf4 bf4Var, ix2 ix2Var) {
-        super(ix2Var);
-        this.d = bf4Var;
+    public /* synthetic */ af4(EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.b = editTextBoldCursor;
     }
 
-    @Override // ih0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return bf4.a(this.d, this);
+    @Override // te
+    public final void r(bf bfVar, int i) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        switch (b) {
+            case 0:
+                pm.x1(editTextBoldCursor);
+                break;
+            case 1:
+                pm.x1(editTextBoldCursor);
+                break;
+            case 2:
+                pm.x1(editTextBoldCursor);
+                break;
+            case 3:
+                pm.x1(editTextBoldCursor);
+                break;
+            case 4:
+                pm.x1(editTextBoldCursor);
+                break;
+            default:
+                pm.x1(editTextBoldCursor);
+                break;
+        }
     }
 }

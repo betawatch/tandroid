@@ -1,90 +1,132 @@
 // default package
 
-import java.util.Arrays;
+import java.nio.charset.StandardCharsets;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class hl0 implements Cloneable {
-    public static final int[] c = new int[0];
-    public int b = 0;
-    public int[] a = c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class hl0 {
+    public final byte[] a;
+    public int b;
+    public int c;
 
-    public final void a(boolean z) {
-        c(this.b + 1);
-        if (z) {
-            int[] iArr = this.a;
-            int i = this.b;
-            int i2 = i >>> 5;
-            iArr[i2] = iArr[i2] | (1 << (i & 31));
-        }
-        this.b++;
+    public hl0(byte[] bArr, int i, int i2) {
+        this.a = bArr;
+        this.b = i;
+        this.c = i2;
     }
 
-    public final void b(int i, int i2) {
-        if (i2 < 0 || i2 > 32) {
-            qf6.j("Num bits must be between 0 and 32");
+    public final int a() {
+        return ((this.a.length - this.b) << 3) - this.c;
+    }
+
+    public final int b() {
+        int i = this.b;
+        byte[] bArr = this.a;
+        int i2 = (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+        this.b = i + 4;
+        return i2;
+    }
+
+    public final int[] c() {
+        int g = (int) g();
+        int i = this.b + g;
+        int[] iArr = new int[Math.max(4, g)];
+        int i2 = 0;
+        while (this.b < i) {
+            iArr[i2] = (int) g();
+            i2++;
+        }
+        int[] iArr2 = new int[i2];
+        System.arraycopy(iArr, 0, iArr2, 0, i2);
+        return iArr2;
+    }
+
+    public final int d(int i) {
+        int i2 = 0;
+        if (i < 1 || i > 32 || i > a()) {
+            ld6.l(String.valueOf(i));
+            return 0;
+        }
+        int i3 = this.c;
+        byte[] bArr = this.a;
+        if (i3 > 0) {
+            int i4 = 8 - i3;
+            int min = Math.min(i, i4);
+            int i5 = i4 - min;
+            int i6 = (jq7.d4 >> (8 - min)) << i5;
+            int i7 = this.b;
+            int i8 = (bArr[i7] & i6) >> i5;
+            i -= min;
+            int i9 = this.c + min;
+            this.c = i9;
+            if (i9 == 8) {
+                this.c = 0;
+                this.b = i7 + 1;
+            }
+            i2 = i8;
+        }
+        if (i <= 0) {
+            return i2;
+        }
+        while (i >= 8) {
+            int i10 = this.b;
+            i2 = (i2 << 8) | (bArr[i10] & 255);
+            this.b = i10 + 1;
+            i -= 8;
+        }
+        if (i <= 0) {
+            return i2;
+        }
+        int i11 = 8 - i;
+        int i12 = (i2 << i) | ((bArr[this.b] & ((jq7.d4 >> i11) << i11)) >> i11);
+        this.c += i;
+        return i12;
+    }
+
+    public final void e(int i) {
+        if (i == 0) {
+            g();
             return;
         }
-        int i3 = this.b;
-        c(i3 + i2);
-        for (int i4 = i2 - 1; i4 >= 0; i4--) {
-            if (((1 << i4) & i) != 0) {
-                int[] iArr = this.a;
-                int i5 = i3 >>> 5;
-                iArr[i5] = iArr[i5] | (1 << (i3 & 31));
+        if (i == 1) {
+            this.b += 8;
+            return;
+        }
+        if (i == 2) {
+            this.b += (int) g();
+        } else if (i == 5) {
+            this.b += 4;
+        } else {
+            ld6.o(dja.j(i, "wire type "));
+        }
+    }
+
+    public final String f() {
+        int g = (int) g();
+        String str = new String(this.a, this.b, g, StandardCharsets.UTF_8);
+        this.b += g;
+        return str;
+    }
+
+    public final long g() {
+        int i = 0;
+        long j = 0;
+        while (true) {
+            int i2 = this.b;
+            if (i2 >= this.c) {
+                ld6.o("truncated varint");
+                return 0L;
             }
-            i3++;
-        }
-        this.b = i3;
-    }
-
-    public final void c(int i) {
-        if (i > (this.a.length << 5)) {
-            int[] iArr = new int[(((int) Math.ceil(i / 0.75f)) + 31) / 32];
-            int[] iArr2 = this.a;
-            System.arraycopy(iArr2, 0, iArr, 0, iArr2.length);
-            this.a = iArr;
-        }
-    }
-
-    public final Object clone() {
-        int[] iArr = (int[]) this.a.clone();
-        int i = this.b;
-        hl0 hl0Var = new hl0();
-        hl0Var.a = iArr;
-        hl0Var.b = i;
-        return hl0Var;
-    }
-
-    public final boolean d(int i) {
-        return (this.a[i >>> 5] & (1 << (i & 31))) != 0;
-    }
-
-    public final int e() {
-        return (this.b + 7) / 8;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof hl0)) {
-            return false;
-        }
-        hl0 hl0Var = (hl0) obj;
-        return this.b == hl0Var.b && Arrays.equals(this.a, hl0Var.a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.a) + (this.b * 31);
-    }
-
-    public final String toString() {
-        int i = this.b;
-        StringBuilder sb = new StringBuilder((i / 8) + i + 1);
-        for (int i2 = 0; i2 < this.b; i2++) {
-            if ((i2 & 7) == 0) {
-                sb.append(' ');
+            this.b = i2 + 1;
+            j |= (r5 & Byte.MAX_VALUE) << i;
+            if ((this.a[i2] & 128) == 0) {
+                return j;
             }
-            sb.append(d(i2) ? 'X' : '.');
+            i += 7;
         }
-        return sb.toString();
+    }
+
+    public hl0(byte[] bArr) {
+        this.a = bArr;
     }
 }

@@ -1,12 +1,11 @@
 // default package
 
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.PrivacyControlActivity;
+import org.telegram.messenger.beta.R;
 import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class aif implements Runnable {
+public final /* synthetic */ class aif implements xjf {
     public final /* synthetic */ byte a;
     public final /* synthetic */ UserInfoActivity b;
 
@@ -15,26 +14,33 @@ public final /* synthetic */ class aif implements Runnable {
         this.b = userInfoActivity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // xjf
+    public final void a(Object obj) {
         byte b = this.a;
         UserInfoActivity userInfoActivity = this.b;
         switch (b) {
             case 0:
-                userInfoActivity.presentFragment(new PrivacyControlActivity(9, true));
-                break;
-            case 1:
+                userInfoActivity.N = (wfb) obj;
                 za zaVar = userInfoActivity.y;
                 if (zaVar != null) {
                     zaVar.j3.O(true);
-                    break;
                 }
-                break;
-            case 2:
-                userInfoActivity.presentFragment(new PrivacyControlActivity(11, false));
+                userInfoActivity.l0(true);
                 break;
             default:
-                userInfoActivity.presentFragment(new PremiumPreviewFragment(0, "add_account"));
+                jlb jlbVar = (jlb) obj;
+                if (userInfoActivity.O != jlbVar) {
+                    userInfoActivity.O = jlbVar;
+                    if (jlbVar != null) {
+                        sr2.u(null, 2131751156, d41.b0(userInfoActivity), R.raw.contact_check, 36);
+                    }
+                    userInfoActivity.l0(true);
+                    za zaVar2 = userInfoActivity.y;
+                    if (zaVar2 != null) {
+                        zaVar2.j3.O(true);
+                        break;
+                    }
+                }
                 break;
         }
     }

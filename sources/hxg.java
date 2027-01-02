@@ -1,90 +1,88 @@
 // default package
 
-import java.security.AccessController;
-import java.security.PrivilegedActionException;
-import sun.misc.Unsafe;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class hxg extends uhi {
-    public static final Unsafe a;
-    public static final long b;
-    public static final long c;
-    public static final long d;
-    public static final long e;
-    public static final long f;
+public abstract class hxg implements e0h {
+    public static final Object d = new Object();
+    public static final s36 e = new s36(y1h.class, (byte) 3);
+    public static final boolean f;
+    public static final xji h;
+    public volatile Object a;
+    public volatile twg b;
+    public volatile bxg c;
 
     static {
-        Unsafe unsafe;
+        boolean z;
+        xji zwgVar;
+        Throwable th;
+        Throwable th2;
         try {
+            z = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
+        } catch (SecurityException unused) {
+            z = false;
+        }
+        f = z;
+        String property = System.getProperty("java.runtime.name", "");
+        Throwable th3 = null;
+        if (property == null || property.contains("Android")) {
             try {
-                unsafe = Unsafe.getUnsafe();
-            } catch (SecurityException unused) {
-                unsafe = (Unsafe) AccessController.doPrivileged(new ahf((byte) 1));
+                zwgVar = new axg();
+            } catch (Error | Exception e2) {
+                try {
+                    zwgVar = new ywg();
+                } catch (Error | Exception e3) {
+                    th3 = e3;
+                    zwgVar = new zwg();
+                }
+                th = th3;
+                th2 = e2;
             }
+        } else {
             try {
-                c = unsafe.objectFieldOffset(oxg.class.getDeclaredField("c"));
-                b = unsafe.objectFieldOffset(oxg.class.getDeclaredField("b"));
-                d = unsafe.objectFieldOffset(oxg.class.getDeclaredField("a"));
-                e = unsafe.objectFieldOffset(ixg.class.getDeclaredField("a"));
-                f = unsafe.objectFieldOffset(ixg.class.getDeclaredField("b"));
-                a = unsafe;
-            } catch (NoSuchFieldException e2) {
-                une.c(e2);
+                zwgVar = new ywg();
+            } catch (NoClassDefFoundError unused2) {
+                zwgVar = new zwg();
             }
-        } catch (PrivilegedActionException e3) {
-            v8f.h("Could not initialize intrinsics", e3.getCause());
+        }
+        th = null;
+        th2 = null;
+        h = zwgVar;
+        if (th != null) {
+            s36 s36Var = e;
+            Logger c = s36Var.c();
+            Level level = Level.SEVERE;
+            c.logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "UnsafeAtomicHelper is broken!", th2);
+            s36Var.c().logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "AtomicReferenceFieldUpdaterAtomicHelper is broken!", th);
         }
     }
 
-    @Override // uhi
-    public final axg a(f2h f2hVar) {
-        axg axgVar;
-        axg axgVar2 = axg.d;
-        do {
-            axgVar = f2hVar.b;
-            if (axgVar2 == axgVar) {
-                break;
+    public final void a(bxg bxgVar) {
+        bxgVar.a = null;
+        while (true) {
+            bxg bxgVar2 = this.c;
+            if (bxgVar2 != bxg.c) {
+                bxg bxgVar3 = null;
+                while (bxgVar2 != null) {
+                    bxg bxgVar4 = bxgVar2.b;
+                    if (bxgVar2.a != null) {
+                        bxgVar3 = bxgVar2;
+                    } else if (bxgVar3 != null) {
+                        bxgVar3.b = bxgVar4;
+                        if (bxgVar3.a == null) {
+                            break;
+                        }
+                    } else if (h.g(this, bxgVar2, bxgVar4)) {
+                    }
+                    bxgVar2 = bxgVar4;
+                }
+                return;
             }
-        } while (!e(f2hVar, axgVar, axgVar2));
-        return axgVar;
+            return;
+        }
     }
 
-    @Override // uhi
-    public final ixg b(f2h f2hVar) {
-        ixg ixgVar;
-        ixg ixgVar2 = ixg.c;
-        do {
-            ixgVar = f2hVar.c;
-            if (ixgVar2 == ixgVar) {
-                break;
-            }
-        } while (!g(f2hVar, ixgVar, ixgVar2));
-        return ixgVar;
-    }
-
-    @Override // uhi
-    public final void c(ixg ixgVar, ixg ixgVar2) {
-        a.putObject(ixgVar, f, ixgVar2);
-    }
-
-    @Override // uhi
-    public final void d(ixg ixgVar, Thread thread) {
-        a.putObject(ixgVar, e, thread);
-    }
-
-    @Override // uhi
-    public final boolean e(f2h f2hVar, axg axgVar, axg axgVar2) {
-        return zhi.a(a, f2hVar, b, axgVar, axgVar2);
-    }
-
-    @Override // uhi
-    public final boolean f(oxg oxgVar, Object obj, Object obj2) {
-        return zhi.a(a, oxgVar, d, obj, obj2);
-    }
-
-    @Override // uhi
-    public final boolean g(oxg oxgVar, ixg ixgVar, ixg ixgVar2) {
-        return zhi.a(a, oxgVar, c, ixgVar, ixgVar2);
-    }
+    public abstract Throwable d();
 }

@@ -12,11 +12,11 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.SerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public class ShareActivity extends Activity {
     public static final /* synthetic */ int b = 0;
-    public bia a;
+    public lda a;
 
     @Override // android.app.Activity
     public final void onCreate(Bundle bundle) {
@@ -47,24 +47,24 @@ public class ShareActivity extends Activity {
             return;
         }
         SerializedData serializedData = new SerializedData(Utilities.w(string));
-        fac TLdeserialize = fac.TLdeserialize(serializedData, serializedData.readInt32(false), false);
+        a9c TLdeserialize = a9c.TLdeserialize(serializedData, serializedData.readInt32(false), false);
         if (TLdeserialize == null) {
             finish();
             return;
         }
-        kvd.b(TLdeserialize, serializedData, 0L);
+        pvd.b(TLdeserialize, serializedData, 0L);
         serializedData.cleanup();
         String string2 = sharedPreferences.getString(queryParameter + "_link", null);
-        z77 z77Var = new z77(zhf.w0, TLdeserialize, false, true);
-        z77Var.k.with_my_score = true;
+        n57 n57Var = new n57(yhf.w0, TLdeserialize, false, true);
+        n57Var.k.with_my_score = true;
         try {
-            bia B0 = bia.B0(this, z77Var, null, false, string2);
-            this.a = B0;
-            B0.setCanceledOnTouchOutside(true);
-            this.a.setOnDismissListener(new of8(this, (byte) 8));
+            lda C0 = lda.C0(this, n57Var, null, false, string2);
+            this.a = C0;
+            C0.setCanceledOnTouchOutside(true);
+            this.a.setOnDismissListener(new vc8(this, (byte) 8));
             this.a.show();
         } catch (Exception e) {
-            qe4.g(e, true);
+            xc4.g(e, true);
             finish();
         }
     }
@@ -73,14 +73,14 @@ public class ShareActivity extends Activity {
     public final void onPause() {
         super.onPause();
         try {
-            bia biaVar = this.a;
-            if (biaVar == null || !biaVar.isShowing()) {
+            lda ldaVar = this.a;
+            if (ldaVar == null || !ldaVar.isShowing()) {
                 return;
             }
             this.a.dismiss();
             this.a = null;
         } catch (Exception e) {
-            qe4.g(e, true);
+            xc4.g(e, true);
         }
     }
 }

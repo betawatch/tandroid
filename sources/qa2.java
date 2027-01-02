@@ -1,35 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qa2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wa2 b;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadialProgressView;
 
-    public /* synthetic */ qa2(wa2 wa2Var, byte b) {
-        this.a = b;
-        this.b = wa2Var;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class qa2 extends FrameLayout implements xue {
+    public final ey9 a;
+    public final RadialProgressView b;
+    public final ave c;
+    public final d8a d;
+    public float e;
+    public int f;
+
+    public qa2(Context context, ave aveVar) {
+        super(context);
+        this.c = aveVar;
+        this.d = new d8a(aveVar);
+        ey9 ey9Var = new ey9(this, context);
+        this.a = ey9Var;
+        ey9Var.setWillNotDraw(false);
+        addView(ey9Var, f2i.e(36, 36, 17));
+        RadialProgressView radialProgressView = new RadialProgressView(context, aveVar);
+        this.b = radialProgressView;
+        radialProgressView.setSize(pm.M(28.0f));
+        radialProgressView.setProgressColor(eve.u0(eve.h1(aveVar) ? eve.Ea : eve.Tc, aveVar));
+        ey9Var.addView(radialProgressView, f2i.e(32, 32, 17));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        wa2 wa2Var = this.b;
-        switch (b) {
-            case 0:
-                wa2Var.getMessagesController().h3(0, wa2Var.I, true);
-                break;
-            case 1:
-                wa2Var.getMessagesController().h3(0, wa2Var.I, true);
-                break;
-            default:
-                bf bfVar = wa2Var.r;
-                if (bfVar != null) {
-                    bfVar.setOnCancelListener(new kt0(wa2Var, (byte) 7));
-                    wa2Var.showDialog(wa2Var.r);
-                    break;
-                }
-                break;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(44.0f), TLObject.FLAG_30));
+    }
+
+    public void setProgressVisible(boolean z) {
+        this.a.setVisibility(z ? 0 : 4);
+    }
+
+    @Override // xue
+    public final void updateColors() {
+        ave aveVar = this.c;
+        try {
+            this.b.setProgressColor(eve.u0(eve.h1(aveVar) ? eve.Ea : eve.Tc, aveVar));
+            invalidate();
+        } catch (Exception e) {
+            xc4.g(e, true);
         }
+    }
+
+    @Override // xue
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,28 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class o63 {
-    public final int[] a;
-    public final int b;
-    public final byte c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final qq4 i;
+import java.io.Closeable;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public o63(int i, int i2, int[] iArr, int i3, int i4, int i5, int i6, int i7, qq4 qq4Var) {
-        this.b = i;
-        this.a = iArr;
-        this.c = i2;
-        this.e = i3;
-        this.f = i4;
-        this.g = i5;
-        this.h = i6;
-        this.d = i7;
-        this.i = qq4Var;
-    }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public interface o63 extends Closeable {
+    long position();
+
+    void position();
 }

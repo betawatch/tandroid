@@ -1,86 +1,38 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class vx3 extends sx3 {
-    public static final Paint e = new Paint(2);
-    public static final Rect f = new Rect();
-    public rx3 c;
-    public boolean d;
+public final class vx3 extends vvh {
+    public final /* synthetic */ bl a;
 
-    @Override // sx3
-    public final boolean a() {
-        Bitmap[][] bitmapArr = wx3.f;
-        rx3 rx3Var = this.c;
-        return bitmapArr[rx3Var.a][rx3Var.b] != null;
+    public vx3(bl blVar) {
+        this.a = blVar;
     }
 
-    @Override // sx3
-    public final void b() {
-        if (a()) {
-            return;
-        }
-        rx3 rx3Var = this.c;
-        wx3.i(rx3Var.a, rx3Var.b);
+    @Override // vvh
+    public final void a(Throwable th) {
+        ((zx3) this.a.b).d(th);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds;
-        boolean z = this.d;
-        rx3 rx3Var = this.c;
-        if (!a()) {
-            wx3.i(rx3Var.a, rx3Var.b);
-            Paint paint = wx3.d;
-            paint.setColor(this.b);
-            Rect bounds2 = getBounds();
-            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
-            return;
+    @Override // vvh
+    public final void b(m7g m7gVar) {
+        bl blVar = this.a;
+        blVar.c = m7gVar;
+        blVar.a = new nf3((m7g) blVar.c, new fh5((byte) 20), ((zx3) blVar.b).h);
+        zx3 zx3Var = (zx3) blVar.b;
+        ArrayList arrayList = new ArrayList();
+        zx3Var.a.writeLock().lock();
+        try {
+            zx3Var.c = (byte) 1;
+            arrayList.addAll(zx3Var.b);
+            zx3Var.b.clear();
+            zx3Var.a.writeLock().unlock();
+            zx3Var.d.post(new xx3(arrayList, zx3Var.c, null));
+        } catch (Throwable th) {
+            zx3Var.a.writeLock().unlock();
+            throw th;
         }
-        if (this.a) {
-            Rect bounds3 = getBounds();
-            int centerX = bounds3.centerX();
-            int centerY = bounds3.centerY();
-            boolean z2 = this.a;
-            int i = z2 ? wx3.c : wx3.b;
-            bounds = f;
-            bounds.left = centerX - (i / 2);
-            bounds.right = ((z2 ? wx3.c : wx3.b) / 2) + centerX;
-            bounds.top = centerY - ((z2 ? wx3.c : wx3.b) / 2);
-            bounds.bottom = ((z2 ? wx3.c : wx3.b) / 2) + centerY;
-        } else {
-            bounds = getBounds();
-        }
-        if (canvas.quickReject(bounds.left, bounds.top, bounds.right, bounds.bottom, Canvas.EdgeType.AA)) {
-            return;
-        }
-        if (z) {
-            canvas.save();
-            canvas.scale(-1.0f, 1.0f, bounds.centerX(), bounds.centerY());
-        }
-        canvas.drawBitmap(wx3.f[rx3Var.a][rx3Var.b], (Rect) null, bounds, e);
-        if (z) {
-            canvas.restore();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        e.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

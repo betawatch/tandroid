@@ -1,28 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class hih extends vgf {
-    public boolean b;
-    public final /* synthetic */ Object c;
+public final class hih implements vt7 {
+    public static final hih a = new hih();
 
-    public hih(Object obj) {
-        super((byte) 12);
-        this.c = obj;
+    static {
+        zlg.o(zlg.h(vlg.class, zlg.l(zlg.h(vlg.class, zlg.l(zlg.h(vlg.class, zlg.l(zlg.h(vlg.class, zlg.l(zlg.h(vlg.class, zlg.l(zlg.h(vlg.class, new nkg(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return !this.b;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (this.b) {
-            c85.o();
-            return null;
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        this.b = true;
-        return this.c;
+        throw null;
     }
 }

@@ -1,48 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract /* synthetic */ class jp8 {
-    public static final /* synthetic */ int[] a;
+import org.telegram.ui.PrivacyControlActivity;
 
-    static {
-        int[] iArr = new int[qp8.G(9).length];
-        try {
-            iArr[0] = 1;
-        } catch (NoSuchFieldError unused) {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jp8 implements te {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PrivacyControlActivity b;
+
+    public /* synthetic */ jp8(PrivacyControlActivity privacyControlActivity, byte b) {
+        this.a = b;
+        this.b = privacyControlActivity;
+    }
+
+    @Override // te
+    public final void r(bf bfVar, int i) {
+        byte b = this.a;
+        PrivacyControlActivity privacyControlActivity = this.b;
+        switch (b) {
+            case 0:
+                privacyControlActivity.R0();
+                break;
+            case 1:
+                privacyControlActivity.finishFragment();
+                break;
+            default:
+                privacyControlActivity.finishFragment();
+                break;
         }
-        try {
-            iArr[1] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            iArr[6] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            iArr[2] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            iArr[3] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            iArr[4] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            iArr[5] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        try {
-            iArr[7] = 8;
-        } catch (NoSuchFieldError unused8) {
-        }
-        try {
-            iArr[8] = 9;
-        } catch (NoSuchFieldError unused9) {
-        }
-        a = iArr;
     }
 }

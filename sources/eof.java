@@ -2,39 +2,33 @@
 
 import org.telegram.messenger.video.VideoPlayerHolderBase;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class eof implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ VideoPlayerHolderBase b;
+    public final /* synthetic */ float c;
 
-    public /* synthetic */ eof(VideoPlayerHolderBase videoPlayerHolderBase, byte b) {
+    public /* synthetic */ eof(VideoPlayerHolderBase videoPlayerHolderBase, float f, byte b) {
         this.a = b;
         this.b = videoPlayerHolderBase;
+        this.c = f;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
+        float f = this.c;
         VideoPlayerHolderBase videoPlayerHolderBase = this.b;
         switch (b) {
             case 0:
-                videoPlayerHolderBase.lambda$new$13();
+                videoPlayerHolderBase.lambda$setSpeed$5(f);
                 break;
             case 1:
-                videoPlayerHolderBase.lambda$start$1();
-                break;
-            case 2:
-                videoPlayerHolderBase.lambda$new$14();
-                break;
-            case 3:
-                videoPlayerHolderBase.lambda$play$6();
-                break;
-            case 4:
-                videoPlayerHolderBase.lambda$pause$4();
+                videoPlayerHolderBase.lambda$play$7(f);
                 break;
             default:
-                videoPlayerHolderBase.lambda$loopBack$9();
+                videoPlayerHolderBase.lambda$setVolume$10(f);
                 break;
         }
     }

@@ -1,44 +1,76 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.util.Log;
+import java.util.List;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class xti {
-    public final oqi a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
+    public final Context a;
+    public int b;
+    public byte c = 0;
 
-    public xti(oqi oqiVar, String str, Object[] objArr) {
-        this.a = oqiVar;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
-        }
-        int i = charAt & 8191;
-        int i2 = 1;
-        int i3 = 13;
-        while (true) {
-            int i4 = i2 + 1;
-            char charAt2 = str.charAt(i2);
-            if (charAt2 < 55296) {
-                this.d = i | (charAt2 << i3);
-                return;
-            } else {
-                i |= (charAt2 & 8191) << i3;
-                i3 += 13;
-                i2 = i4;
-            }
-        }
+    public xti(Context context) {
+        this.a = context;
     }
 
-    public final int a() {
-        int i = this.d;
-        if ((i & 1) != 0) {
-            return 1;
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0049, code lost:
+    
+        if (r0.isEmpty() == false) goto L23;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final synchronized int a() {
+        byte b = this.c;
+        if (b != 0) {
+            return b;
         }
-        return (i & 4) == 4 ? 3 : 2;
+        Context context = this.a;
+        PackageManager packageManager = context.getPackageManager();
+        if (hcg.a(context).a.getPackageManager().checkPermission("com.google.android.c2dm.permission.SEND", "com.google.android.gms") == -1) {
+            Log.e("Metadata", "Google Play services missing or without correct permission.");
+            return 0;
+        }
+        if (!x6i.a()) {
+            Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
+            intent.setPackage("com.google.android.gms");
+            List<ResolveInfo> queryIntentServices = packageManager.queryIntentServices(intent, 0);
+            if (queryIntentServices != null) {
+            }
+        }
+        Intent intent2 = new Intent("com.google.iid.TOKEN_REQUEST");
+        intent2.setPackage("com.google.android.gms");
+        List<ResolveInfo> queryBroadcastReceivers = packageManager.queryBroadcastReceivers(intent2, 0);
+        if (queryBroadcastReceivers != null && !queryBroadcastReceivers.isEmpty()) {
+            r2 = 2;
+            this.c = r2;
+            return r2;
+        }
+        Log.w("Metadata", "Failed to resolve IID implementation package, falling back");
+        r2 = true == x6i.a() ? (byte) 2 : (byte) 1;
+        this.c = r2;
+        return r2;
+    }
+
+    public final synchronized int b() {
+        PackageInfo packageInfo;
+        if (this.b == 0) {
+            try {
+                packageInfo = hcg.a(this.a).e(0, "com.google.android.gms");
+            } catch (PackageManager.NameNotFoundException e) {
+                Log.w("Metadata", "Failed to find package ".concat(e.toString()));
+                packageInfo = null;
+            }
+            if (packageInfo != null) {
+                this.b = packageInfo.versionCode;
+            }
+        }
+        return this.b;
     }
 }

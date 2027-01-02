@@ -9,7 +9,7 @@ import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.text.TextPaint;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class imf extends Drawable {
     public static final int[] r = {10, 7, 26, 16, 10, 25};
@@ -105,7 +105,7 @@ public final class imf extends Drawable {
         Rect bounds = getBounds();
         int width = ((bounds.width() - pm.M(32.0f)) / 2) + bounds.left;
         int height = ((bounds.height() - pm.M(32.0f)) / 2) + bounds.top;
-        int e = this.d ? dd8.e(16.0f, bounds.width() / 4, width) : dd8.v(16.0f, bounds.width() / 4, width);
+        int e = this.d ? s98.e(16.0f, bounds.width() / 4, width) : s98.u(16.0f, bounds.width() / 4, width);
         canvas.save();
         if (this.e) {
             Path path = this.f;
@@ -158,7 +158,7 @@ public final class imf extends Drawable {
         canvas.translate(f3, f4);
         float f5 = this.h;
         if (f5 <= 0.6f) {
-            int min = f5 < 0.4f ? Math.min(ws7.d4, (int) ((f5 * 255.0f) / 0.2f)) : (int) ((1.0f - ((f5 - 0.4f) / 0.2f)) * 255.0f);
+            int min = f5 < 0.4f ? Math.min(jq7.d4, (int) ((f5 * 255.0f) / 0.2f)) : (int) ((1.0f - ((f5 - 0.4f) / 0.2f)) * 255.0f);
             if (!this.k) {
                 min = (int) (min * this.i);
             }
@@ -169,7 +169,7 @@ public final class imf extends Drawable {
         float f6 = this.h;
         if (f6 >= 0.2f && f6 <= 0.8f) {
             float f7 = f6 - 0.2f;
-            int min2 = f7 < 0.4f ? Math.min(ws7.d4, (int) ((f7 * 255.0f) / 0.2f)) : (int) ((1.0f - ((f7 - 0.4f) / 0.2f)) * 255.0f);
+            int min2 = f7 < 0.4f ? Math.min(jq7.d4, (int) ((f7 * 255.0f) / 0.2f)) : (int) ((1.0f - ((f7 - 0.4f) / 0.2f)) * 255.0f);
             if (!this.k) {
                 min2 = (int) (min2 * this.i);
             }
@@ -180,7 +180,7 @@ public final class imf extends Drawable {
         float f8 = this.h;
         if (f8 >= 0.4f && f8 <= 1.0f) {
             float f9 = f8 - 0.4f;
-            int min3 = f9 < 0.4f ? Math.min(ws7.d4, (int) ((f9 * 255.0f) / 0.2f)) : (int) ((1.0f - ((f9 - 0.4f) / 0.2f)) * 255.0f);
+            int min3 = f9 < 0.4f ? Math.min(jq7.d4, (int) ((f9 * 255.0f) / 0.2f)) : (int) ((1.0f - ((f9 - 0.4f) / 0.2f)) * 255.0f);
             if (!this.k) {
                 min3 = (int) (min3 * this.i);
             }
@@ -241,7 +241,7 @@ public final class imf extends Drawable {
     public final void e(long j) {
         this.o = j;
         if (j >= 1000) {
-            this.p = rf6.G((int) (j / 1000), "Seconds", new Object[0]);
+            this.p = md6.G((int) (j / 1000), "Seconds", new Object[0]);
         } else {
             this.p = null;
         }

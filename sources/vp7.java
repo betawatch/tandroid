@@ -1,190 +1,330 @@
 // default package
 
-import android.text.TextUtils;
-import java.io.File;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vp7 implements Runnable {
-    public final /* synthetic */ byte a = 3;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object n;
+public abstract class vp7 {
+    public static final wv6 a = new wv6((byte) 5);
 
-    public /* synthetic */ vp7(int i, k61 k61Var, fyc fycVar, TLObject tLObject, boolean z, boolean z2, sy0[] sy0VarArr) {
-        this.e = k61Var;
-        this.h = sy0VarArr;
-        this.d = i;
-        this.b = z;
-        this.n = fycVar;
-        this.c = z2;
-        this.f = tLObject;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:59:0x01a0  */
-    /* JADX WARN: Removed duplicated region for block: B:61:0x01a5  */
-    @Override // java.lang.Runnable
+    /* JADX WARN: Code restructure failed: missing block: B:100:0x016c, code lost:
+    
+        r14 = new bp3();
+        r14.a = r10;
+        r14.b = r10 - r5;
+        r14.c = r0 - r10;
+        r14.d = r11;
+        r14.e = r18;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:102:0x0181, code lost:
+    
+        r0 = r26 + 2;
+        r18 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:107:0x015c, code lost:
+    
+        r26 = r0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:109:0x0138, code lost:
+    
+        r10 = r23[(r19 + r5) - 1];
+        r11 = false;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:111:0x0186, code lost:
+    
+        r8 = r8 + 1;
+        r0 = r20;
+        r10 = r21;
+        r5 = r22;
+        r2 = r23;
+        r11 = r25;
+        r18 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:17:0x0094, code lost:
+    
+        if (r5[r21 - 1] < r22[r21 + 1]) goto L24;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:76:0x010b, code lost:
+    
+        r23 = r2;
+        r22 = r5;
+        r21 = r10;
+        r25 = r11;
+        r0 = r6;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:78:0x0115, code lost:
+    
+        if (r0 > r8) goto L114;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:79:0x0117, code lost:
+    
+        r5 = r0 + r15;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:80:0x011b, code lost:
+    
+        if (r5 == (r8 + r15)) goto L52;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:82:0x011f, code lost:
+    
+        if (r5 == (r6 + r15)) goto L51;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:83:0x0121, code lost:
+    
+        r10 = r19 + r5;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:84:0x012b, code lost:
+    
+        if (r23[r10 - 1] < r23[r10 + 1]) goto L52;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:85:0x012d, code lost:
+    
+        r10 = r23[(r19 + r5) + 1] - 1;
+        r11 = r18;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:86:0x013f, code lost:
+    
+        r16 = r10 - r5;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:87:0x0141, code lost:
+    
+        if (r10 <= 0) goto L119;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:88:0x0143, code lost:
+    
+        if (r16 <= 0) goto L121;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:89:0x0145, code lost:
+    
+        r26 = r0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:90:0x0153, code lost:
+    
+        if (r28.b((r21 + r10) - 1, (r12 + r16) - 1) == false) goto L120;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:91:0x0155, code lost:
+    
+        r10 = r10 - 1;
+        r16 = r16 - 1;
+        r0 = r26;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:93:0x015e, code lost:
+    
+        r0 = r19 + r5;
+        r23[r0] = r10;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:94:0x0162, code lost:
+    
+        if (r20 != 0) goto L115;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:95:0x0164, code lost:
+    
+        if (r5 < r6) goto L116;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:96:0x0166, code lost:
+    
+        if (r5 > r8) goto L117;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:97:0x0168, code lost:
+    
+        r0 = r22[r0];
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:98:0x016a, code lost:
+    
+        if (r0 < r10) goto L118;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x00cb A[LOOP:3: B:20:0x00b9->B:24:0x00cb, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00d4 A[EDGE_INSN: B:25:0x00d4->B:26:0x00d4 BREAK  A[LOOP:3: B:20:0x00b9->B:24:0x00cb], SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x0208  */
+    /* JADX WARN: Removed duplicated region for block: B:56:0x0225  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void run() {
-        File file;
-        ds9 ds9Var;
-        File file2;
-        switch (this.a) {
-            case 0:
-                ((rq7) this.e).n1((TLObject) this.f, (nq7) this.h, this.d, this.b, (String) this.n, this.c);
-                return;
-            case 1:
-                kt9 kt9Var = (kt9) this.e;
-                ds9 ds9Var2 = (ds9) this.f;
-                boolean z = this.b;
-                File file3 = (File) this.h;
-                boolean z2 = this.c;
-                int i = this.d;
-                ht9 ht9Var = (ht9) this.n;
-                kt9Var.getClass();
-                long nanoTime = System.nanoTime();
-                try {
-                    ds9Var2.g();
-                    kt9Var.o.b("preview output finalized: size=" + ds9Var2.a.length() + ", replace=" + z + ", elapsedMs=" + kt9.i(nanoTime));
-                    kt9Var.k();
-                    if (z) {
-                        kt9Var.D(file3, ds9Var2, kt9Var.S, kt9Var.T, z2, i);
-                        file = file3;
-                        ds9Var = ds9Var2;
-                    } else {
-                        file = file3;
-                        ds9Var = ds9Var2;
-                        try {
-                            try {
-                                File file4 = ds9Var.a;
-                                long j = kt9Var.W;
-                                if (j <= 0) {
-                                    j = kt9Var.N;
-                                }
-                                kt9Var.d(ht9Var, file4, j, true);
-                            } catch (Exception e) {
-                                e = e;
-                                kt9Var.i.post(new ws9(kt9Var, e, (byte) 0));
-                                if (file != null) {
-                                    i8i.c(file);
-                                }
-                                if (z) {
-                                    file2 = ds9Var.a;
-                                    i8i.c(file2);
-                                    return;
-                                }
-                                return;
-                            }
-                        } catch (Throwable th) {
-                            th = th;
-                            if (file != null) {
-                                i8i.c(file);
-                            }
-                            if (z) {
-                                i8i.c(ds9Var.a);
-                            }
-                            throw th;
+    public static nm2 a(yth ythVar, boolean z) {
+        int i;
+        int[] iArr;
+        int[] iArr2;
+        bp3 bp3Var;
+        int i2;
+        boolean z2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int d = ythVar.d();
+        int c = ythVar.c();
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        ap3 ap3Var = new ap3();
+        int i8 = 0;
+        ap3Var.a = 0;
+        ap3Var.b = d;
+        ap3Var.c = 0;
+        ap3Var.d = c;
+        arrayList2.add(ap3Var);
+        int abs = Math.abs(d - c) + d + c;
+        int i9 = abs << 1;
+        int[] iArr3 = new int[i9];
+        int[] iArr4 = new int[i9];
+        ArrayList arrayList3 = new ArrayList();
+        while (!arrayList2.isEmpty()) {
+            ap3 ap3Var2 = (ap3) vd4.o(1, arrayList2);
+            int i10 = ap3Var2.a;
+            int i11 = ap3Var2.b;
+            int i12 = ap3Var2.c;
+            int i13 = i11 - i10;
+            int i14 = ap3Var2.d - i12;
+            if (i13 >= 1 && i14 >= 1) {
+                int i15 = i13 - i14;
+                int i16 = ((i13 + i14) + 1) / 2;
+                boolean z3 = true;
+                int i17 = (abs - i16) - 1;
+                i = abs;
+                int i18 = abs + i16 + 1;
+                Arrays.fill(iArr3, i17, i18, i8);
+                Arrays.fill(iArr4, i17 + i15, i18 + i15, i13);
+                int i19 = i15 % 2 != 0 ? 1 : i8;
+                int i20 = i8;
+                while (i20 <= i16) {
+                    int i21 = -i20;
+                    int i22 = i19;
+                    int i23 = i21;
+                    while (true) {
+                        if (i23 > i20) {
+                            break;
                         }
+                        if (i23 != i21) {
+                            if (i23 != i20) {
+                                int i24 = i + i23;
+                                iArr = iArr4;
+                                iArr2 = iArr3;
+                            } else {
+                                iArr = iArr4;
+                                iArr2 = iArr3;
+                            }
+                            i2 = iArr2[(i + i23) - 1] + 1;
+                            z2 = z3;
+                            i3 = i10;
+                            i4 = i2 - i23;
+                            while (i2 < i13 && i4 < i14) {
+                                i7 = i4;
+                                i5 = i13;
+                                if (ythVar.b(i3 + i2, i12 + i7)) {
+                                    break;
+                                }
+                                i2++;
+                                i4 = i7 + 1;
+                                i13 = i5;
+                            }
+                            i5 = i13;
+                            int i25 = i + i23;
+                            iArr2[i25] = i2;
+                            if (i22 == 0 && i23 >= (i15 - i20) + 1 && i23 <= (i15 + i20) - 1 && i2 >= (i6 = iArr[i25])) {
+                                bp3Var = new bp3();
+                                bp3Var.a = i6;
+                                bp3Var.b = i6 - i23;
+                                bp3Var.c = i2 - i6;
+                                bp3Var.d = z2;
+                                bp3Var.e = false;
+                                break;
+                            }
+                            i23 += 2;
+                            i10 = i3;
+                            iArr3 = iArr2;
+                            iArr4 = iArr;
+                            i13 = i5;
+                        } else {
+                            iArr = iArr4;
+                            iArr2 = iArr3;
+                        }
+                        i2 = iArr2[i + i23 + 1];
+                        z2 = false;
+                        i3 = i10;
+                        i4 = i2 - i23;
+                        while (i2 < i13) {
+                            i7 = i4;
+                            i5 = i13;
+                            if (ythVar.b(i3 + i2, i12 + i7)) {
+                            }
+                        }
+                        i5 = i13;
+                        int i252 = i + i23;
+                        iArr2[i252] = i2;
+                        if (i22 == 0) {
+                        }
+                        i23 += 2;
+                        i10 = i3;
+                        iArr3 = iArr2;
+                        iArr4 = iArr;
+                        i13 = i5;
                     }
-                    kt9Var.d0 = null;
-                    if (file != null) {
-                        i8i.c(file);
+                }
+                fce.b("DiffUtil hit an unexpected case while trying to calculate the optimal path. Please make sure your data is not changing during the diff calculation.");
+                return null;
+            }
+            i = abs;
+            iArr = iArr4;
+            iArr2 = iArr3;
+            bp3Var = null;
+            if (bp3Var != null) {
+                if (bp3Var.c > 0) {
+                    arrayList.add(bp3Var);
+                }
+                bp3Var.a += ap3Var2.a;
+                bp3Var.b += ap3Var2.c;
+                ap3 ap3Var3 = arrayList3.isEmpty() ? new ap3() : (ap3) vd4.o(1, arrayList3);
+                ap3Var3.a = ap3Var2.a;
+                ap3Var3.c = ap3Var2.c;
+                if (bp3Var.e) {
+                    ap3Var3.b = bp3Var.a;
+                    ap3Var3.d = bp3Var.b;
+                } else {
+                    boolean z4 = bp3Var.d;
+                    int i26 = bp3Var.a;
+                    if (z4) {
+                        ap3Var3.b = i26 - 1;
+                        ap3Var3.d = bp3Var.b;
+                    } else {
+                        ap3Var3.b = i26;
+                        ap3Var3.d = bp3Var.b - 1;
+                        arrayList2.add(ap3Var3);
+                        if (bp3Var.e) {
+                            int i27 = bp3Var.a;
+                            int i28 = bp3Var.c;
+                            ap3Var2.a = i27 + i28;
+                            ap3Var2.c = bp3Var.b + i28;
+                        } else {
+                            boolean z5 = bp3Var.d;
+                            int i29 = bp3Var.a;
+                            int i30 = bp3Var.c;
+                            int i31 = i29 + i30;
+                            if (z5) {
+                                ap3Var2.a = i31 + 1;
+                                ap3Var2.c = bp3Var.b + i30;
+                            } else {
+                                ap3Var2.a = i31;
+                                ap3Var2.c = bp3Var.b + i30 + 1;
+                            }
+                        }
+                        arrayList2.add(ap3Var2);
                     }
-                } catch (Exception e2) {
-                    e = e2;
-                    file = file3;
-                    ds9Var = ds9Var2;
-                } catch (Throwable th2) {
-                    th = th2;
-                    file = file3;
-                    ds9Var = ds9Var2;
-                    if (file != null) {
-                    }
-                    if (z) {
-                    }
-                    throw th;
                 }
-                if (z) {
-                    file2 = ds9Var.a;
-                    i8i.c(file2);
-                    return;
+                arrayList2.add(ap3Var3);
+                if (bp3Var.e) {
                 }
-                return;
-            case 2:
-                hba hbaVar = (hba) this.e;
-                boolean z3 = this.b;
-                fac facVar = (fac) this.f;
-                ArrayList arrayList = (ArrayList) this.h;
-                boolean z4 = this.c;
-                ArrayList arrayList2 = (ArrayList) this.n;
-                int i2 = this.d;
-                hbaVar.getMessagesController().Z(arrayList, null, null, facVar.dialog_id, false, z4 ? 1 : 0, false, 0L, null, 0, !z4 && z3, (!z3 || facVar == null) ? 0 : facVar.id);
-                hbaVar.getMessagesController().E5(z3 ? 1 : 0, facVar.dialog_id, arrayList2);
-                hbaVar.getMediaDataController().y0(facVar.dialog_id);
-                hbaVar.c0(i2);
-                hbaVar.h0(i2, z4);
-                return;
-            default:
-                k61 k61Var = (k61) this.e;
-                sy0[] sy0VarArr = (sy0[]) this.h;
-                int i3 = this.d;
-                boolean z5 = this.b;
-                fyc fycVar = (fyc) this.n;
-                boolean z6 = this.c;
-                TLObject tLObject = (TLObject) this.f;
-                k61Var.setLoading(false);
-                sy0 sy0Var = sy0VarArr[0];
-                if (sy0Var != null) {
-                    sy0Var.dismiss();
-                }
-                l0b.v(i3, false).P();
-                e T = LaunchActivity.T();
-                if (T != null) {
-                    j41.b0(T).V(Collections.singletonList(tLObject), rf6.M0(2131744415, null), pm.X2((!z5 || TextUtils.isEmpty(fycVar.title)) ? (!z6 || TextUtils.isEmpty(fycVar.title)) ? rf6.a0(null, null, 2131744414, rf6.u(fycVar.until_date, false)) : rf6.a0(null, null, 2131744417, rf6.u(fycVar.until_date, false), fycVar.title) : rf6.a0(null, null, 2131744418, rf6.u(fycVar.until_date, false), fycVar.title)), null).k(false);
-                    return;
-                }
-                return;
+                arrayList2.add(ap3Var2);
+            } else {
+                arrayList3.add(ap3Var2);
+            }
+            abs = i;
+            iArr3 = iArr2;
+            iArr4 = iArr;
+            i8 = 0;
         }
-    }
-
-    public /* synthetic */ vp7(rq7 rq7Var, TLObject tLObject, nq7 nq7Var, int i, boolean z, String str, boolean z2) {
-        this.e = rq7Var;
-        this.f = tLObject;
-        this.h = nq7Var;
-        this.d = i;
-        this.b = z;
-        this.n = str;
-        this.c = z2;
-    }
-
-    public /* synthetic */ vp7(kt9 kt9Var, ds9 ds9Var, boolean z, File file, boolean z2, int i, ht9 ht9Var) {
-        this.e = kt9Var;
-        this.f = ds9Var;
-        this.b = z;
-        this.h = file;
-        this.c = z2;
-        this.d = i;
-        this.n = ht9Var;
-    }
-
-    public /* synthetic */ vp7(hba hbaVar, boolean z, fac facVar, ArrayList arrayList, boolean z2, ArrayList arrayList2, int i) {
-        this.e = hbaVar;
-        this.b = z;
-        this.f = facVar;
-        this.h = arrayList;
-        this.c = z2;
-        this.n = arrayList2;
-        this.d = i;
+        int[] iArr5 = iArr3;
+        Collections.sort(arrayList, a);
+        return new nm2(ythVar, arrayList, iArr5, iArr4, z);
     }
 }

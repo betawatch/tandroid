@@ -1,29 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class uk7 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public boolean f;
+import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
 
-    public final void a(float f, float f2, float f3, float f4) {
-        this.a = f;
-        this.d = f3;
-        this.b = f - Math.max(0.0f, Math.min(f2, Math.max(0.0f, f3 - f4)));
-        this.c = Math.max(f, f3);
-        this.f = this.b <= f4 + 0.5f;
-        this.e = 0.0f;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class uk7 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vk7 b;
+
+    public /* synthetic */ uk7(vk7 vk7Var, byte b) {
+        this.a = b;
+        this.b = vk7Var;
     }
 
-    public final float b() {
-        if (this.f) {
-            return this.c;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        vk7 vk7Var = this.b;
+        switch (b) {
+            case 0:
+                vk7Var.d.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            default:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                vk7Var.n = floatValue;
+                View view = vk7Var.b;
+                view.setAlpha(1.0f - floatValue);
+                view.setScaleX(1.0f - vk7Var.n);
+                view.setScaleY(1.0f - vk7Var.n);
+                vk7Var.c.setColorFilter(new PorterDuffColorFilter(im2.f(vk7Var.n, -1, -2960428), PorterDuff.Mode.SRC_IN));
+                vk7Var.a.invalidate();
+                break;
         }
-        float f = this.b;
-        return ((this.c - f) * this.e) + f;
     }
 }

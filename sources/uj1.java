@@ -1,51 +1,46 @@
 // default package
 
-import java.io.Serializable;
+import android.app.Activity;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class uj1 implements te, wjf, jna {
-    public final /* synthetic */ gk1 a;
+public final class uj1 extends FrameLayout {
+    public final ogf a;
+    public final ave b;
+    public final int c;
+    public final int d;
+    public final ze e;
+    public final /* synthetic */ wj1 f;
 
-    public /* synthetic */ uj1(gk1 gk1Var) {
-        this.a = gk1Var;
-    }
-
-    @Override // jna
-    public final int b() {
-        return this.a.U0;
-    }
-
-    @Override // wjf
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        gk1 gk1Var = this.a;
-        mj1 mj1Var = gk1Var.v1;
-        int i = gk1Var.r0;
-        long j = gk1Var.s0;
-        int i2 = ((aff) obj).d;
-        if (i2 != 1) {
-            if (i2 == 4) {
-                gk1Var.p0.presentFragment(new mh1(j));
-            }
-        } else {
-            if (gk1Var.u0 >= gg7.w1(i).r4.l2.f()) {
-                gk1Var.m1 = !gk1Var.m1;
-                pm.r(mj1Var);
-                pm.i3(mj1Var, 1000L);
-                gk1Var.a1.j3.O(true);
-                return;
-            }
-            if (gk1Var.t0 != null) {
-                z76 z76Var = new z76(30, gk1Var.r0, gk1Var.q0, gk1Var.getContext(), gk1Var.p0);
-                z76Var.o1(j);
-                z76Var.m1(gk1Var.t0, true);
-                gg7.w1(i).I0().G(j, gk1Var.t0, new x0(gk1Var, z76Var, (byte) 18));
-            }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uj1(wj1 wj1Var, Activity activity, int i, int i2, int i3, ze zeVar, ave aveVar) {
+        super(activity);
+        this.f = wj1Var;
+        this.d = i;
+        this.c = i2;
+        this.b = aveVar;
+        this.e = zeVar;
+        ogf ogfVar = new ogf(activity, i2, i3, true, new d(this, (byte) 25), new rc1((Object) this, (byte) 5), null, aveVar);
+        this.a = ogfVar;
+        setClipChildren(false);
+        setClipToPadding(false);
+        ogfVar.setClipToPadding(false);
+        ogfVar.A1(pm.M(12.0f), pm.M(16.0f), false);
+        ogfVar.j3.r = false;
+        ogfVar.setCaptureSectionsDecoratorAllowed(true);
+        ogfVar.setOverScrollMode(0);
+        addView(ogfVar, f2i.c(-1.0f, -1));
+        ogfVar.setOnScrollListener(new tj1(this, zeVar, (byte) 0));
+        n15 n15Var = wj1Var.y.g1;
+        if (n15Var != null) {
+            n15Var.b(ogfVar);
         }
     }
 
-    @Override // te
-    public final void q(bf bfVar, int i) {
-        this.a.p0.presentFragment(new nef(6, null));
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.j3.O(false);
     }
 }

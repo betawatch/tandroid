@@ -1,55 +1,60 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.concurrent.Callable;
+import java.util.concurrent.RunnableFuture;
+import java.util.concurrent.locks.LockSupport;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class cqi extends e4 {
-    public static final Parcelable.Creator<cqi> CREATOR = new kdi((byte) 24);
-    public final boolean a;
-    public final ArrayList b;
+public final class cqi extends toi implements RunnableFuture {
+    public volatile hdf n;
 
-    public cqi(ArrayList arrayList, boolean z) {
-        this.a = z;
-        this.b = arrayList;
+    public cqi(Callable callable) {
+        this.n = new hdf(this, callable);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || cqi.class != obj.getClass()) {
-            return false;
-        }
-        cqi cqiVar = (cqi) obj;
-        if (this.a != cqiVar.a) {
-            return false;
-        }
-        Object obj2 = cqiVar.b;
-        ArrayList arrayList = this.b;
-        if (arrayList != obj2) {
-            return arrayList != null && arrayList.equals(obj2);
-        }
-        return true;
+    @Override // toi
+    public final String a() {
+        hdf hdfVar = this.n;
+        return hdfVar != null ? tm6.p("task=[", hdfVar.toString(), "]") : super.a();
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
+    @Override // toi
+    public final void d() {
+        hdf hdfVar;
+        Object obj = this.a;
+        if ((obj instanceof loi) && ((loi) obj).a && (hdfVar = this.n) != null) {
+            yw ywVar = hdf.h;
+            yw ywVar2 = hdf.f;
+            Runnable runnable = (Runnable) hdfVar.get();
+            if (runnable instanceof Thread) {
+                hpi hpiVar = new hpi(hdfVar);
+                hpiVar.setExclusiveOwnerThread(Thread.currentThread());
+                if (hdfVar.compareAndSet(runnable, hpiVar)) {
+                    try {
+                        Thread thread = (Thread) runnable;
+                        thread.interrupt();
+                        if (((Runnable) hdfVar.getAndSet(ywVar2)) == ywVar) {
+                            LockSupport.unpark(thread);
+                        }
+                    } catch (Throwable th) {
+                        if (((Runnable) hdfVar.getAndSet(ywVar2)) == ywVar) {
+                            LockSupport.unpark((Thread) runnable);
+                        }
+                        throw th;
+                    }
+                }
+            }
+        }
+        this.n = null;
     }
 
-    public final String toString() {
-        return "AppWearDetailsParcelable{isWatchface=" + this.a + ", watchfaceCategories=" + String.valueOf(this.b) + "}";
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        o8i.n(parcel, 2, this.b);
-        o8i.s(parcel, r);
+    @Override // java.util.concurrent.RunnableFuture, java.lang.Runnable
+    public final void run() {
+        hdf hdfVar = this.n;
+        if (hdfVar != null) {
+            hdfVar.run();
+        }
+        this.n = null;
     }
 }

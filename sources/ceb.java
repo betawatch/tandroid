@@ -1,16 +1,19 @@
 // default package
 
-import android.app.Activity;
-import android.widget.FrameLayout;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class ceb {
+    public int a;
+    public float b;
+    public float c;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class ceb extends rl2 {
-    public final /* synthetic */ neb B0;
+    public ceb(float f, float f2, int i) {
+        this.a = i;
+        this.b = f;
+        this.c = f2;
+    }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ceb(neb nebVar, Activity activity, nn0 nn0Var, FrameLayout frameLayout, j63 j63Var) {
-        super(activity, nn0Var, frameLayout, j63Var);
-        this.B0 = nebVar;
+    public final Object clone() {
+        return new ceb(this.b, this.c, this.a);
     }
 }

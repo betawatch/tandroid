@@ -1,19 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class d94 {
-    public final long a;
-    public final qq4 b;
-    public final qq4 c;
-    public final String d;
-    public final String e;
+import android.widget.FrameLayout;
 
-    public d94(long j, qq4 qq4Var, qq4 qq4Var2, String str, String str2) {
-        this.a = j;
-        this.b = qq4Var;
-        this.c = qq4Var2;
-        this.d = str;
-        this.e = str2;
-    }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public abstract class d94 extends FrameLayout implements xue {
 }

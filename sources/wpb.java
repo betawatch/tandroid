@@ -4,105 +4,68 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class wpb extends TLObject {
-    public boolean ban;
-    public boolean delete;
-    public boolean demote;
-    public boolean edit;
-    public boolean edit_rank;
+    public static final /* synthetic */ int a = 0;
+    public boolean cdn;
     private int flags;
-    public boolean forums;
-    public boolean group_call;
-    public boolean info;
-    public boolean invite;
-    public boolean invites;
-    public boolean join;
-    public boolean kick;
-    public boolean leave;
-    public boolean pinned;
-    public boolean promote;
-    public boolean send;
-    public boolean settings;
-    public boolean sub_extend;
-    public boolean unban;
-    public boolean unkick;
+    public int id;
+    public String ip_address;
+    public boolean ipv6;
+    public boolean isStatic;
+    public boolean media_only;
+    public int port;
+    public byte[] secret;
+    public boolean tcpo_only;
+    public boolean this_port_only;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "channelAdminLogEventsFilter";
+        return "dcOption";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.join = TLObject.hasFlag(readInt32, 1);
-        this.leave = TLObject.hasFlag(this.flags, 2);
-        this.invite = TLObject.hasFlag(this.flags, 4);
-        this.ban = TLObject.hasFlag(this.flags, 8);
-        this.unban = TLObject.hasFlag(this.flags, 16);
-        this.kick = TLObject.hasFlag(this.flags, 32);
-        this.unkick = TLObject.hasFlag(this.flags, 64);
-        this.promote = TLObject.hasFlag(this.flags, 128);
-        this.demote = TLObject.hasFlag(this.flags, 256);
-        this.info = TLObject.hasFlag(this.flags, 512);
-        this.settings = TLObject.hasFlag(this.flags, 1024);
-        this.pinned = TLObject.hasFlag(this.flags, 2048);
-        this.edit = TLObject.hasFlag(this.flags, TLObject.FLAG_12);
-        this.delete = TLObject.hasFlag(this.flags, TLObject.FLAG_13);
-        this.group_call = TLObject.hasFlag(this.flags, TLObject.FLAG_14);
-        this.invites = TLObject.hasFlag(this.flags, 32768);
-        this.send = TLObject.hasFlag(this.flags, 65536);
-        this.forums = TLObject.hasFlag(this.flags, 131072);
-        this.sub_extend = TLObject.hasFlag(this.flags, 262144);
-        this.edit_rank = TLObject.hasFlag(this.flags, TLObject.FLAG_19);
+        this.ipv6 = TLObject.hasFlag(readInt32, 1);
+        this.media_only = TLObject.hasFlag(this.flags, 2);
+        this.tcpo_only = TLObject.hasFlag(this.flags, 4);
+        this.cdn = TLObject.hasFlag(this.flags, 8);
+        this.isStatic = TLObject.hasFlag(this.flags, 16);
+        this.this_port_only = TLObject.hasFlag(this.flags, 32);
+        this.id = inputSerializedData.readInt32(z);
+        this.ip_address = inputSerializedData.readString(z);
+        this.port = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            this.secret = inputSerializedData.readByteArray(z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-368018716);
-        int flag = TLObject.setFlag(this.flags, 1, this.join);
+        outputSerializedData.writeInt32(414687501);
+        int flag = TLObject.setFlag(this.flags, 1, this.ipv6);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.leave);
+        int flag2 = TLObject.setFlag(flag, 2, this.media_only);
         this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.invite);
+        int flag3 = TLObject.setFlag(flag2, 4, this.tcpo_only);
         this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 8, this.ban);
+        int flag4 = TLObject.setFlag(flag3, 8, this.cdn);
         this.flags = flag4;
-        int flag5 = TLObject.setFlag(flag4, 16, this.unban);
+        int flag5 = TLObject.setFlag(flag4, 16, this.isStatic);
         this.flags = flag5;
-        int flag6 = TLObject.setFlag(flag5, 32, this.kick);
+        int flag6 = TLObject.setFlag(flag5, 32, this.this_port_only);
         this.flags = flag6;
-        int flag7 = TLObject.setFlag(flag6, 64, this.unkick);
+        int flag7 = TLObject.setFlag(flag6, 1024, this.secret != null);
         this.flags = flag7;
-        int flag8 = TLObject.setFlag(flag7, 128, this.promote);
-        this.flags = flag8;
-        int flag9 = TLObject.setFlag(flag8, 256, this.demote);
-        this.flags = flag9;
-        int flag10 = TLObject.setFlag(flag9, 512, this.info);
-        this.flags = flag10;
-        int flag11 = TLObject.setFlag(flag10, 1024, this.settings);
-        this.flags = flag11;
-        int flag12 = TLObject.setFlag(flag11, 2048, this.pinned);
-        this.flags = flag12;
-        int flag13 = TLObject.setFlag(flag12, TLObject.FLAG_12, this.edit);
-        this.flags = flag13;
-        int flag14 = TLObject.setFlag(flag13, TLObject.FLAG_13, this.delete);
-        this.flags = flag14;
-        int flag15 = TLObject.setFlag(flag14, TLObject.FLAG_14, this.group_call);
-        this.flags = flag15;
-        int flag16 = TLObject.setFlag(flag15, 32768, this.invites);
-        this.flags = flag16;
-        int flag17 = TLObject.setFlag(flag16, 65536, this.send);
-        this.flags = flag17;
-        int flag18 = TLObject.setFlag(flag17, 131072, this.forums);
-        this.flags = flag18;
-        int flag19 = TLObject.setFlag(flag18, 262144, this.sub_extend);
-        this.flags = flag19;
-        int flag20 = TLObject.setFlag(flag19, TLObject.FLAG_19, this.edit_rank);
-        this.flags = flag20;
-        outputSerializedData.writeInt32(flag20);
+        outputSerializedData.writeInt32(flag7);
+        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeString(this.ip_address);
+        outputSerializedData.writeInt32(this.port);
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            outputSerializedData.writeByteArray(this.secret);
+        }
     }
 }

@@ -1,112 +1,84 @@
 // default package
 
-import java.util.LinkedList;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.WindowManager;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f31 implements pu3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public final class f31 extends o59 {
+    public final /* synthetic */ byte q1 = 1;
+    public final /* synthetic */ Object r1;
 
-    public /* synthetic */ f31(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f31(aw2 aw2Var, Context context, int i, ave aveVar) {
+        super(4, i, aveVar, context, null);
+        this.r1 = aw2Var;
     }
 
-    @Override // pu3
-    public final void a(ata ataVar, boolean z, float f, float f2) {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
+    @Override // o59, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        w31 w31Var;
+        switch (this.q1) {
             case 0:
-                ct0 ct0Var = (ct0) obj;
-                ((h31) obj2).setInOutOffset(0.0f);
-                if (!z) {
-                    ct0Var.run();
-                    break;
-                }
-                break;
-            case 1:
-                s12 s12Var = (s12) obj2;
-                is0 is0Var = (is0) obj;
-                if (s12Var.C2 == ataVar) {
-                    s12Var.K1.D(1.0f);
-                    s12Var.L1.D(1.0f);
-                    s12Var.K1.u();
-                    s12Var.L1.u();
-                    s12Var.d.invalidate();
-                    is0Var.run();
-                    break;
-                }
-                break;
-            case 2:
-                l22 l22Var = (l22) obj2;
-                Runnable runnable = (Runnable) obj;
-                if (ataVar == l22Var.K) {
-                    l22Var.K = null;
-                    if (runnable != null) {
-                        runnable.run();
+                h31 h31Var = (h31) this.r1;
+                if (motionEvent.getAction() == 0) {
+                    w31 w31Var2 = h31Var.n;
+                    if (w31Var2 != null) {
+                        w31Var2.i(false);
                     }
-                    Runnable runnable2 = l22Var.I;
-                    if (runnable2 != null) {
-                        runnable2.run();
-                    }
-                    float f3 = l22Var.h;
-                    if (f3 != -1.0f) {
-                        boolean z2 = l22Var.s;
-                        l22Var.s = true;
-                        l22Var.setOffsetY(f3);
-                        l22Var.h = -1.0f;
-                        l22Var.s = z2;
-                    }
-                    l22Var.n = -2.1474836E9f;
-                    break;
+                } else if (motionEvent.getAction() == 1 && (w31Var = h31Var.n) != null) {
+                    w31Var.i(true);
                 }
                 break;
-            case 3:
-                ((d05) obj2).b(0.0f);
-                ((lj4) obj).run();
-                break;
-            case 4:
-                g58 g58Var = (g58) obj2;
-                vk7 vk7Var = (vk7) obj;
-                LinkedList linkedList = g58Var.b0;
-                g58Var.a0 = null;
-                vk7Var.A = null;
-                vk7Var.A();
-                if (!z) {
-                    vk7Var.f = 1.0f;
-                    vk7Var.A();
-                    if (!linkedList.isEmpty()) {
-                        ((Runnable) linkedList.poll()).run();
-                        g58Var.c0.poll();
-                        break;
-                    }
-                }
-                break;
-            case 5:
-                pba pbaVar = (pba) obj2;
-                ata ataVar2 = (ata) obj;
-                if (!z) {
-                    pbaVar.A.remove(ataVar2);
-                    ataVar.d();
-                    break;
-                }
-                break;
-            default:
-                kx1 kx1Var = (kx1) obj2;
-                ata ataVar3 = (ata) obj;
-                if (!z) {
-                    kx1Var.A.remove(ataVar3);
-                    ataVar.d();
-                    break;
-                } else {
-                    kx1Var.getClass();
-                    break;
-                }
         }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // o59
+    public final void g() {
+        switch (this.q1) {
+            case 1:
+                super.g();
+                aw2 aw2Var = (aw2) this.r1;
+                boolean z = getReactionsWindow() != null;
+                WindowManager.LayoutParams layoutParams = aw2Var.x;
+                if (z) {
+                    layoutParams.flags &= -131073;
+                    layoutParams.softInputMode = 16;
+                } else {
+                    layoutParams.flags |= 131072;
+                }
+                try {
+                    ((WindowManager) aw2Var.w.getSystemService("window")).updateViewLayout(aw2Var.y, aw2Var.x);
+                    break;
+                } catch (Exception e) {
+                    xc4.g(e, true);
+                    return;
+                }
+            default:
+                super.g();
+                break;
+        }
+    }
+
+    @Override // o59
+    public final void j() {
+        switch (this.q1) {
+            case 0:
+                w31 w31Var = w31.x;
+                if (w31Var != null) {
+                    w31Var.i(false);
+                }
+                ((h31) this.r1).d.getReactionsWindow().c.setOnClickListener(new j1(this, (byte) 25));
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f31(h31 h31Var, e eVar, Context context, int i, ave aveVar) {
+        super(3, i, aveVar, context, eVar);
+        this.r1 = h31Var;
     }
 }

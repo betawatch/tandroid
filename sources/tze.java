@@ -1,24 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public class tze {
-    public final String c;
-    public int d;
-    public final /* synthetic */ uze e;
-    public long b = -1;
-    public final long a = System.currentTimeMillis();
+public final class tze extends jp4 {
+    public final pu6 f;
 
-    public tze(uze uzeVar, String str) {
-        this.e = uzeVar;
-        this.c = str;
-        uzeVar.a++;
+    public tze(dze dzeVar, pu6 pu6Var) {
+        super(dzeVar);
+        this.f = pu6Var;
     }
 
-    public String toString() {
-        StringBuilder sb = new StringBuilder(this.c);
-        sb.append(": ");
-        sb.append(this.b < 0 ? "not done" : zo6.r(new StringBuilder(), this.b - this.a, "ms"));
-        return sb.toString();
+    @Override // jp4, dze
+    public final cze m(int i, cze czeVar, long j) {
+        super.m(i, czeVar, j);
+        pu6 pu6Var = this.f;
+        czeVar.b = pu6Var;
+        ku6 ku6Var = pu6Var.b;
+        return czeVar;
     }
 }

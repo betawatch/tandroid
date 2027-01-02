@@ -1,46 +1,63 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
+import java.util.AbstractCollection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.SortedSet;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract class p1i {
-    public static final Charset a = Charset.forName("UTF-8");
-    public static final byte[] b;
-
-    static {
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        int length = bArr.length;
-        try {
-            if (length < 0) {
-                throw p2i.b();
+    public static boolean a(Iterable iterable, xl8 xl8Var) {
+        Iterator it = iterable.iterator();
+        d7i.l(xl8Var, "predicate");
+        int i = 0;
+        while (true) {
+            if (!it.hasNext()) {
+                i = -1;
+                break;
             }
-            if (length > Integer.MAX_VALUE) {
-                throw p2i.a();
+            if (xl8Var.apply(it.next())) {
+                break;
             }
-        } catch (p2i e) {
-            throw new IllegalArgumentException(e);
+            i++;
         }
+        return i != -1;
     }
 
-    public static int a(long j) {
-        return (int) (j ^ (j >>> 32));
+    public static Object b(AbstractCollection abstractCollection, Object obj) {
+        Iterator it = abstractCollection.iterator();
+        return it.hasNext() ? it.next() : obj;
     }
 
-    public static w0i b(Object obj, Object obj2) {
-        w0i w0iVar = (w0i) ((zqh) obj);
-        s0i s0iVar = (s0i) w0iVar.d(5);
-        s0iVar.a(w0iVar);
-        zqh zqhVar = (zqh) obj2;
-        if (s0iVar.a.getClass().isInstance(zqhVar)) {
-            s0iVar.a((w0i) zqhVar);
-            return s0iVar.e();
+    public static Object c(Iterable iterable) {
+        Object next;
+        if (iterable instanceof List) {
+            List list = (List) iterable;
+            if (!list.isEmpty()) {
+                return op1.n(1, list);
+            }
+            g65.o();
+            return null;
         }
-        qf6.j("mergeFrom(MessageLite) can only merge messages of the same type.");
-        return null;
+        if (iterable instanceof SortedSet) {
+            return ((SortedSet) iterable).last();
+        }
+        Iterator it = iterable.iterator();
+        do {
+            next = it.next();
+        } while (it.hasNext());
+        return next;
+    }
+
+    public static void d(List list, xl8 xl8Var, int i, int i2) {
+        for (int size = list.size() - 1; size > i2; size--) {
+            if (xl8Var.apply(list.get(size))) {
+                list.remove(size);
+            }
+        }
+        for (int i3 = i2 - 1; i3 >= i; i3--) {
+            list.remove(i3);
+        }
     }
 }

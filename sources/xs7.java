@@ -1,63 +1,47 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
-import java.util.ArrayList;
+import android.net.Uri;
+import android.text.TextUtils;
+import java.io.File;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final class xs7 {
-    public final IconCompat a;
-    public final CharSequence b;
-    public final PendingIntent c;
-    public boolean d;
-    public final Bundle e;
-    public ArrayList f;
-    public byte g;
-    public boolean h;
+    public boolean a;
+    public boolean b;
+    public int c;
+    public int d;
+    public dsb e;
+    public String f;
+    public String g;
 
-    public xs7(int i, PendingIntent pendingIntent, String str) {
-        IconCompat e = i == 0 ? null : IconCompat.e(null, "", i);
-        Bundle bundle = new Bundle();
-        this.d = true;
-        this.h = true;
-        this.a = e;
-        this.b = jt7.c(str);
-        this.c = pendingIntent;
-        this.e = bundle;
-        this.f = null;
-        this.d = true;
-        this.g = (byte) 0;
-        this.h = true;
-    }
-
-    public final void a(ge9 ge9Var) {
-        ArrayList arrayList = this.f;
-        if (arrayList == null) {
-            arrayList = new ArrayList();
-            this.f = arrayList;
+    public final Uri a(int i) {
+        if (!TextUtils.isEmpty(this.g)) {
+            return Uri.fromFile(new File(this.g));
         }
-        arrayList.add(ge9Var);
-    }
-
-    public final ys7 b() {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        ArrayList arrayList3 = this.f;
-        if (arrayList3 != null) {
-            int size = arrayList3.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList3.get(i);
-                i++;
-                ge9 ge9Var = (ge9) obj;
-                ge9Var.getClass();
-                arrayList2.add(ge9Var);
+        dsb dsbVar = this.e;
+        if (dsbVar == null) {
+            return null;
+        }
+        String str = dsbVar.file_name_fixed;
+        String C = sc4.C(dsbVar);
+        if (C == null) {
+            return null;
+        }
+        String lowerCase = C.toLowerCase();
+        if (!str.endsWith(lowerCase)) {
+            str = tm6.p(str, ".", lowerCase);
+        }
+        File file = new File(pm.F0(), str);
+        if (!file.exists()) {
+            try {
+                sc4.I(i);
+                pm.E(sc4.L(this.e), file);
+            } catch (IOException e) {
+                e.printStackTrace();
             }
         }
-        if (!arrayList.isEmpty()) {
-        }
-        return new ys7(this.a, this.b, this.c, this.e, arrayList2.isEmpty() ? null : (ge9[]) arrayList2.toArray(new ge9[arrayList2.size()]), this.d, this.g, this.h);
+        return Uri.fromFile(file);
     }
 }

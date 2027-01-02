@@ -1,59 +1,32 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class rub extends TLObject {
-    public boolean bots;
-    public boolean broadcasts;
-    public int color;
-    public boolean contacts;
-    public boolean exclude_archived;
-    public boolean exclude_muted;
-    public boolean exclude_read;
-    public int flags;
-    public boolean groups;
-    public boolean has_my_invites;
-    public int id;
-    public boolean non_contacts;
-    public boolean title_noanimate;
-    public TLRPC.TL_textWithEntities title = new TLRPC.TL_textWithEntities();
-    public ArrayList<h4c> pinned_peers = new ArrayList<>();
-    public ArrayList<h4c> include_peers = new ArrayList<>();
-    public ArrayList<h4c> exclude_peers = new ArrayList<>();
+public class rub extends qub {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "encryptedFile";
+    }
 
-    public static rub a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject uubVar;
-        switch (i) {
-            case -1772913705:
-                uubVar = new uub();
-                break;
-            case -1612542300:
-                uubVar = new wub();
-                break;
-            case -1438177711:
-                uubVar = new tub();
-                break;
-            case -699792216:
-                uubVar = new vub();
-                break;
-            case 909284270:
-                uubVar = new xub();
-                break;
-            case 1605718587:
-                uubVar = new zub();
-                break;
-            case 1949890536:
-                uubVar = new yub();
-                break;
-            default:
-                uubVar = null;
-                break;
-        }
-        return (rub) TLObject.TLdeserialize("DialogFilter", uubVar, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
+        this.size = inputSerializedData.readInt64(z);
+        this.dc_id = inputSerializedData.readInt32(z);
+        this.key_fingerprint = inputSerializedData.readInt32(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1476358952);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt64(this.access_hash);
+        outputSerializedData.writeInt64(this.size);
+        outputSerializedData.writeInt32(this.dc_id);
+        outputSerializedData.writeInt32(this.key_fingerprint);
     }
 }

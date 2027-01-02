@@ -1,97 +1,63 @@
 // default package
 
-import android.app.Activity;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicReference;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LocalTranslate.LocalTranslate;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dp1 implements s26, ni7 {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object n;
-    public final /* synthetic */ Object r;
+public final /* synthetic */ class dp1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ku1 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ TLObject d;
+    public final /* synthetic */ bvb e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ n57 h;
+    public final /* synthetic */ cae n;
+    public final /* synthetic */ jlb r;
+    public final /* synthetic */ int s;
+    public final /* synthetic */ n57 w;
 
-    public /* synthetic */ dp1(wu1 wu1Var, String[] strArr, String str, String str2, boolean z, boolean z2, c8 c8Var, AtomicBoolean atomicBoolean, AtomicReference atomicReference) {
-        this.d = wu1Var;
-        this.e = strArr;
-        this.a = str;
-        this.f = str2;
-        this.b = z;
-        this.c = z2;
-        this.h = c8Var;
-        this.n = atomicBoolean;
-        this.r = atomicReference;
+    public /* synthetic */ dp1(ku1 ku1Var, int i, TLObject tLObject, bvb bvbVar, int i2, n57 n57Var, cae caeVar, jlb jlbVar, int i3, n57 n57Var2, byte b) {
+        this.a = b;
+        this.b = ku1Var;
+        this.c = i;
+        this.d = tLObject;
+        this.e = bvbVar;
+        this.f = i2;
+        this.h = n57Var;
+        this.n = caeVar;
+        this.r = jlbVar;
+        this.s = i3;
+        this.w = n57Var2;
     }
 
-    @Override // s26
-    public final void a(String str) {
-        iqb iqbVar;
-        boolean z;
-        wu1 wu1Var = (wu1) this.d;
-        String[] strArr = (String[]) this.e;
-        String str2 = (String) this.f;
-        c8 c8Var = (c8) this.h;
-        AtomicBoolean atomicBoolean = (AtomicBoolean) this.n;
-        AtomicReference atomicReference = (AtomicReference) this.r;
-        strArr[0] = str;
-        if (str != null) {
-            String str3 = this.a;
-            if ((!str.equals(str3) || !strArr[0].equals(str2) || strArr[0].equals("und")) && (((this.b && !mi9.j0().contains(strArr[0])) || ((((iqbVar = wu1Var.e) != null && (iqbVar.has_link || gd2.t0(iqbVar))) || wu1Var.A5.k.fwd_from != null) && ("uk".equals(strArr[0]) || "ru".equals(strArr[0])))) && (!(z = this.c) || LocalTranslate.i(strArr[0]) != null))) {
-                c8Var.setVisibility(0);
-                if (z) {
-                    String str4 = strArr[0];
-                    if (!str4.equals(str3)) {
-                        str2 = str3;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                ku1 ku1Var = this.b;
+                ku1Var.G6(new dp1(ku1Var, this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, (byte) 1));
+                break;
+            default:
+                ku1 ku1Var2 = this.b;
+                if (this.c == ku1Var2.vd) {
+                    ku1Var2.xd = -1;
+                    TLObject tLObject = this.d;
+                    if (tLObject == null) {
+                        if ("CHANNEL_PRIVATE".equals(this.e.text)) {
+                            rd7.k5(md6.M0(2131752381, null), ku1Var2);
+                            ku1Var2.yd = 0;
+                            ku1Var2.zd = false;
+                            ku1Var2.E0.n1();
+                            break;
+                        }
+                    } else {
+                        ku1Var2.Cd = (und) tLObject;
                     }
-                    wu1Var.ec(c8Var, str4, str2);
+                    ku1Var2.ab(ku1Var2.Bd, ku1Var2.Cd, this.f, this.h, this.n, this.r, this.s, this.w);
+                    break;
                 }
-            }
+                break;
         }
-        atomicBoolean.set(false);
-        if (atomicReference.get() != null) {
-            ((Runnable) atomicReference.get()).run();
-            atomicReference.set(null);
-        }
-    }
-
-    @Override // ni7
-    public final void s(boolean z) {
-        Activity activity = (Activity) this.d;
-        iqb iqbVar = (iqb) this.e;
-        s8d s8dVar = (s8d) this.f;
-        h4c h4cVar = (h4c) this.h;
-        e eVar = (e) this.n;
-        l5 l5Var = (l5) this.r;
-        String str = this.a;
-        boolean z2 = this.b;
-        boolean z3 = this.c;
-        if (z || str == null) {
-            pei.b(s8dVar, iqbVar, str, h4cVar, !z, z2, z3, false, activity, eVar, l5Var, false, false, false);
-            return;
-        }
-        wtf wtfVar = new wtf(activity, iqbVar, s8dVar, iqbVar, str, h4cVar, z2, z3, activity, eVar, l5Var);
-        if (eVar != null) {
-            eVar.showDialog(wtfVar);
-        }
-    }
-
-    public /* synthetic */ dp1(String str, Activity activity, iqb iqbVar, s8d s8dVar, h4c h4cVar, boolean z, boolean z2, e eVar, l5 l5Var) {
-        this.a = str;
-        this.d = activity;
-        this.e = iqbVar;
-        this.f = s8dVar;
-        this.h = h4cVar;
-        this.b = z;
-        this.c = z2;
-        this.n = eVar;
-        this.r = l5Var;
     }
 }

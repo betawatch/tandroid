@@ -1,87 +1,121 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.RectF;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class er8 extends sq8 {
-    public static er8 M2;
-    public final p8 K2;
-    public final String L2;
+public final /* synthetic */ class er8 implements xjf {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ fq7 d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
 
-    public er8(e eVar, int i, s8d s8dVar, y05 y05Var, String str, boolean z, wue wueVar) {
-        super(eVar, i, s8dVar, y05Var, null, wueVar);
-        this.L2 = str;
-        c41.a((FrameLayout) this.b, new k00((byte) 11));
-        if (!z) {
-            rb9 rb9Var = this.m1;
-            int i2 = this.v0;
-            rb9Var.setPadding(i2, 0, i2, pm.M(68.0f));
-            p8 p8Var = new p8(getContext(), this.K0);
-            this.K2 = p8Var;
-            p8Var.setOnClickListener(new bo8(this, (byte) 3));
-            p8 p8Var2 = this.K2;
-            p8Var2.e = true;
-            k61 k61Var = p8Var2.a;
-            k61Var.setEnabled(true);
-            k61Var.i(rf6.M0(2131749364, null), false, true);
-            bwe.h(ave.b5, p8Var2.c, p8Var2.b);
-            this.b.addView(this.K2, g2i.d(-1, 68.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+    public /* synthetic */ er8(d1a d1aVar, boolean z, LinkedHashSet linkedHashSet, String str, HashMap hashMap, ArrayList arrayList) {
+        this.d = d1aVar;
+        this.b = z;
+        this.e = linkedHashSet;
+        this.c = str;
+        this.f = hashMap;
+        this.g = arrayList;
+    }
+
+    @Override // xjf
+    public final void a(Object obj) {
+        ArrayList<dsb> arrayList;
+        ArrayList<dsb> arrayList2;
+        byte b = this.a;
+        Object obj2 = this.c;
+        Object obj3 = this.g;
+        Object obj4 = this.f;
+        Object obj5 = this.e;
+        fq7 fq7Var = this.d;
+        switch (b) {
+            case 0:
+                ProfileActivity profileActivity = (ProfileActivity) fq7Var;
+                TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) obj5;
+                w8d w8dVar = (w8d) obj4;
+                qnb qnbVar = (qnb) obj3;
+                String str = (String) obj2;
+                Integer num = (Integer) obj;
+                RectF rectF = ProfileActivity.o7;
+                boolean z = this.b;
+                if (channelParticipant != null) {
+                    profileActivity.B3(num.intValue(), w8dVar, qnbVar, channelParticipant.admin_rights, channelParticipant.banned_rights, channelParticipant.rank, z);
+                    break;
+                } else {
+                    profileActivity.B3(num.intValue(), w8dVar, qnbVar, null, null, str, z);
+                    break;
+                }
+            case 1:
+                d1a d1aVar = (d1a) fq7Var;
+                LinkedHashSet linkedHashSet = (LinkedHashSet) obj5;
+                String str2 = (String) obj2;
+                HashMap hashMap = (HashMap) obj4;
+                ArrayList arrayList3 = (ArrayList) obj3;
+                Runnable runnable = (Runnable) obj;
+                int i = d1aVar.c0;
+                if (this.b) {
+                    ArrayList u0 = ut6.e0(i).u0(5);
+                    for (int i2 = 0; i2 < u0.size(); i2++) {
+                        if (((jpd) u0.get(i2)).documents != null && (arrayList2 = ((jpd) u0.get(i2)).documents) != null) {
+                            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+                                String W = n57.W(arrayList2.get(i3), null, null);
+                                long j = arrayList2.get(i3).id;
+                                if (W != null && !linkedHashSet.contains(Long.valueOf(j)) && str2.contains(W.toLowerCase())) {
+                                    linkedHashSet.add(Long.valueOf(j));
+                                }
+                            }
+                        }
+                    }
+                    ArrayList arrayList4 = ut6.e0(i).w0[1];
+                    for (int i4 = 0; i4 < arrayList4.size(); i4++) {
+                        if ((arrayList4.get(i4) instanceof xzc) && ((xzc) arrayList4.get(i4)).keywords != null && (arrayList = ((xzc) arrayList4.get(i4)).documents) != null) {
+                            for (int i5 = 0; i5 < arrayList.size(); i5++) {
+                                String W2 = n57.W(arrayList.get(i5), null, null);
+                                long j2 = arrayList.get(i5).id;
+                                if (W2 != null && !linkedHashSet.contains(Long.valueOf(j2)) && str2.contains(W2)) {
+                                    linkedHashSet.add(Long.valueOf(j2));
+                                }
+                            }
+                        }
+                    }
+                    runnable.run();
+                    break;
+                } else {
+                    ut6.e0(i).Y(d1a.f2, str2, false, new ti(d1aVar, linkedHashSet, hashMap, arrayList3, runnable), true, d1aVar.d0 == 3, false, false, 30);
+                    break;
+                }
+                break;
+            default:
+                ((u6a) fq7Var).O((TLMethod) obj, (ArrayList) obj5, (ArrayList) obj4, (ArrayList) obj3, (k6a) obj2, this.b);
+                break;
         }
-        D();
     }
 
-    @Override // sy0
-    public final void C() {
-        super.C();
-        M2 = null;
+    public /* synthetic */ er8(u6a u6aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, k6a k6aVar, boolean z) {
+        this.d = u6aVar;
+        this.e = arrayList;
+        this.f = arrayList2;
+        this.g = arrayList3;
+        this.c = k6aVar;
+        this.b = z;
     }
 
-    @Override // sq8
-    public final int W0() {
-        return 6;
-    }
-
-    @Override // sq8
-    public final void X0(View view) {
-        ((y86) view).setSlug(this.L2);
-    }
-
-    @Override // sq8
-    public final View Y0(Context context, int i) {
-        if (i != 6) {
-            return null;
-        }
-        y86 y86Var = new y86(context, this.K0);
-        y86Var.setPadding(0, 0, 0, pm.M(8.0f));
-        return y86Var;
-    }
-
-    @Override // sq8
-    public final void a1(boolean z) {
-        super.a1(z);
-        this.J2.setLineSpacing(pm.M(2.0f), 1.0f);
-        ((ViewGroup.MarginLayoutParams) this.J2.getLayoutParams()).bottomMargin = pm.M(14.0f);
-        ((ViewGroup.MarginLayoutParams) this.J2.getLayoutParams()).topMargin = pm.M(12.0f);
-        this.J2.setText(pm.L2(pm.S2(rf6.M0(2131749368, "GiftPremiumAboutThisLink"), ave.Rc, 0, new cr8(this, (byte) 0), null), pm.X2(rf6.M0(2131749367, "GiftPremiumAboutThisLinkEnd")), "%1$s"));
-    }
-
-    @Override // sq8
-    public final void b1() {
-        int i = this.Z1;
-        this.a2 = i;
-        this.b2 = i + 1;
-        int i2 = i + 2;
-        this.Z1 = i2;
-        this.c2 = i2;
-        this.d2 = i2;
-        int size = this.R1.size() + i2;
-        this.e2 = size;
-        this.Z1 = size + 1;
-        this.f2 = size;
+    public /* synthetic */ er8(ProfileActivity profileActivity, TLRPC.ChannelParticipant channelParticipant, w8d w8dVar, qnb qnbVar, boolean z, String str) {
+        this.d = profileActivity;
+        this.e = channelParticipant;
+        this.f = w8dVar;
+        this.g = qnbVar;
+        this.b = z;
+        this.c = str;
     }
 }

@@ -1,83 +1,93 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.window.BackEvent;
+import android.window.OnBackAnimationCallback;
+import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j36 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ LaunchActivity b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ b36 d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object i;
+public final class j36 implements OnBackAnimationCallback {
+    public boolean b;
+    public boolean e;
+    public final /* synthetic */ LaunchActivity f;
+    public final ep a = new ep((int[]) null);
+    public boolean c = false;
+    public boolean d = false;
 
-    public /* synthetic */ j36(LaunchActivity launchActivity, b36 b36Var, int i, tdd tddVar, iwd iwdVar, String str, String str2, String str3) {
-        this.a = (byte) 0;
-        this.b = launchActivity;
-        this.d = b36Var;
-        this.c = i;
-        this.i = tddVar;
-        this.e = iwdVar;
-        this.f = str;
-        this.g = str2;
-        this.h = str3;
+    public j36(LaunchActivity launchActivity) {
+        this.f = launchActivity;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, jxb jxbVar) {
-        byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.g;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        Object obj5 = this.i;
-        switch (b) {
-            case 0:
-                String str = LaunchActivity.I1;
-                pm.h3(new ey1(this.b, this.d, tLObject, this.c, (tdd) obj5, (iwd) obj4, (String) obj3, (String) obj2, (String) obj, (byte) 3));
-                break;
-            case 1:
-                int[] iArr = (int[]) obj5;
-                iwd iwdVar = (iwd) obj4;
-                String str2 = (String) obj3;
-                String str3 = (String) obj2;
-                String str4 = (String) obj;
-                String str5 = LaunchActivity.I1;
-                tdd tddVar = (tdd) tLObject;
-                LaunchActivity launchActivity = this.b;
-                b36 b36Var = this.d;
-                if (tddVar == null) {
-                    pm.h3(new vv5(launchActivity, b36Var, jxbVar, (byte) 6));
-                    break;
-                } else {
-                    twd twdVar = new twd();
-                    int i = this.c;
-                    iArr[0] = ConnectionsManager.getInstance(i).sendRequest(twdVar, new j36(launchActivity, b36Var, i, tddVar, iwdVar, str2, str3, str4));
-                    break;
-                }
-            default:
-                String str6 = LaunchActivity.I1;
-                pm.h3(new ey1(this.b, tLObject, (int[]) obj5, this.c, this.d, (Integer) obj4, (Integer) obj3, (Long) obj2, (Integer) obj, (byte) 2));
-                break;
+    public final void onBackCancelled() {
+        ActionBarLayout actionBarLayout;
+        this.c = false;
+        this.d = false;
+        if (this.b) {
+            this.a.e();
+            this.b = false;
+        }
+        if (pm.S1() || (actionBarLayout = this.f.s0) == null || !actionBarLayout.m1) {
+            return;
+        }
+        actionBarLayout.m1 = false;
+        actionBarLayout.d(true);
+    }
+
+    public final void onBackInvoked() {
+        this.d = true;
+        if (this.b) {
+            this.a.e();
+            this.b = false;
+        }
+        boolean S1 = pm.S1();
+        LaunchActivity launchActivity = this.f;
+        if (S1) {
+            launchActivity.onBackPressed();
+            return;
+        }
+        if (launchActivity.e0(true)) {
+            ActionBarLayout actionBarLayout = launchActivity.s0;
+            if (actionBarLayout == null) {
+                launchActivity.onBackPressed();
+            } else if (!actionBarLayout.m1) {
+                actionBarLayout.F();
+            } else {
+                actionBarLayout.m1 = false;
+                actionBarLayout.d(false);
+            }
         }
     }
 
-    public /* synthetic */ j36(LaunchActivity launchActivity, int[] iArr, int i, b36 b36Var, Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = launchActivity;
-        this.i = iArr;
-        this.c = i;
-        this.d = b36Var;
-        this.e = obj;
-        this.f = obj2;
-        this.g = obj3;
-        this.h = obj4;
+    public final void onBackProgressed(BackEvent backEvent) {
+        ActionBarLayout actionBarLayout;
+        ActionBarLayout actionBarLayout2;
+        if (this.c && this.d) {
+            return;
+        }
+        float progress = backEvent.getProgress();
+        boolean z = this.e;
+        LaunchActivity launchActivity = this.f;
+        if (!z && progress > 0.015f) {
+            this.e = true;
+            if (!pm.S1() && launchActivity.e0(false) && (actionBarLayout2 = launchActivity.s0) != null && actionBarLayout2.G(backEvent.getTouchX(), backEvent.getTouchY()) && !this.b) {
+                this.a.d();
+                this.b = true;
+            }
+        }
+        float max = Math.max(0.0f, progress - 0.015f) / 0.985f;
+        if (pm.S1() || (actionBarLayout = launchActivity.s0) == null || !actionBarLayout.m1) {
+            return;
+        }
+        float interpolation = q33.l.getInterpolation(max) * pm.M(56.0f);
+        actionBarLayout.o1 = max > 0.0f;
+        actionBarLayout.s.setTranslationX(interpolation);
+        actionBarLayout.setInnerTranslationX(interpolation);
+    }
+
+    public final void onBackStarted(BackEvent backEvent) {
+        this.c = true;
+        this.d = false;
+        this.e = false;
     }
 }

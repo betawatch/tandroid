@@ -1,28 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public abstract class f8i {
-    public static void a(int i, int i2, int i3, int[] iArr) {
-        iArr[0] = 0;
-        if (i == 0) {
-            iArr[1] = i3 - i2;
-            iArr[2] = i2;
-        } else {
-            iArr[1] = 0;
-            iArr[2] = Math.round((i2 * ws7.A3) / 480.0f);
-        }
-    }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class f8i implements vt7 {
+    public static final f8i a = new f8i();
+    public static final ob4 b = new ob4("errorCode", b50.o(zlg.i(ovg.class, new jtg(1))));
+    public static final ob4 c = new ob4("durationMs", b50.o(zlg.i(ovg.class, new jtg(2))));
+    public static final ob4 d = new ob4("subjectSegmenterOptions", b50.o(zlg.i(ovg.class, new jtg(3))));
 
-    public static uad b(int i, int i2, int i3) {
-        uad uadVar = new uad();
-        hrc hrcVar = new hrc();
-        uadVar.rect = hrcVar;
-        hrcVar.x = i * 10;
-        hrcVar.y = i2 * 10;
-        int i4 = i3 * 10;
-        hrcVar.w = i4;
-        hrcVar.h = i4;
-        return uadVar;
+    @Override // c34
+    public final void a(Object obj, Object obj2) {
+        koi koiVar = (koi) obj;
+        wt7 wt7Var = (wt7) obj2;
+        wt7Var.a(b, koiVar.a);
+        wt7Var.a(c, koiVar.b);
+        wt7Var.a(d, koiVar.c);
     }
 }

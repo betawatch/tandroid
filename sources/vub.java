@@ -1,24 +1,34 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class vub extends uub {
-    @Override // uub, org.telegram.tgnet.TLObject
+    public long random_id;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "encryptedMessage";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-402653185);
-        this.flags = readInt32;
-        this.has_my_invites = TLObject.hasFlag(readInt32, 67108864);
-        this.id = inputSerializedData.readInt32(z);
-        this.title = toe.a(inputSerializedData.readString(z));
-        if (TLObject.hasFlag(this.flags, 33554432)) {
-            this.emoticon = inputSerializedData.readString(z);
-        }
-        byte b = 9;
-        this.pinned_peers = Vector.deserialize(inputSerializedData, new nkb(b), z);
-        this.include_peers = Vector.deserialize(inputSerializedData, new nkb(b), z);
+        this.random_id = inputSerializedData.readInt64(z);
+        this.chat_id = inputSerializedData.readInt32(z);
+        this.date = inputSerializedData.readInt32(z);
+        this.bytes = inputSerializedData.readByteArray(z);
+        this.file = qub.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-317144808);
+        outputSerializedData.writeInt64(this.random_id);
+        outputSerializedData.writeInt32(this.chat_id);
+        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeByteArray(this.bytes);
+        this.file.serializeToStream(outputSerializedData);
     }
 }

@@ -9,7 +9,7 @@ import org.webrtc.EglBase;
 import org.webrtc.TextureBufferImpl;
 import org.webrtc.VideoFrame;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
 public class SurfaceTextureHelper {
     private static final String TAG = "SurfaceTextureHelper";
@@ -31,7 +31,7 @@ public class SurfaceTextureHelper {
     private final TimestampAligner timestampAligner;
     private final YuvConverter yuvConverter;
 
-    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+    /* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
     public interface FrameRefMonitor {
         void onDestroyBuffer(VideoFrame.TextureBuffer textureBuffer);
 
@@ -80,7 +80,7 @@ public class SurfaceTextureHelper {
             }
         };
         if (handler.getLooper().getThread() != Thread.currentThread()) {
-            une.b("SurfaceTextureHelper must be created on the handler thread");
+            fce.b("SurfaceTextureHelper must be created on the handler thread");
             throw null;
         }
         this.handler = handler;
@@ -96,7 +96,7 @@ public class SurfaceTextureHelper {
             this.oesTextureId = generateTexture;
             SurfaceTexture surfaceTexture = new SurfaceTexture(generateTexture);
             this.surfaceTexture = surfaceTexture;
-            surfaceTexture.setOnFrameAvailableListener(new rb1(this, (byte) 3), handler);
+            surfaceTexture.setOnFrameAvailableListener(new lb1(this, (byte) 3), handler);
         } catch (RuntimeException e) {
             this.eglBase.release();
             handler.getLooper().quit();
@@ -175,11 +175,11 @@ public class SurfaceTextureHelper {
 
     private void release() {
         if (this.handler.getLooper().getThread() != Thread.currentThread()) {
-            une.b("Wrong thread.");
+            fce.b("Wrong thread.");
             return;
         }
         if (this.isTextureInUse || !this.isQuitting) {
-            une.b("Unexpected release.");
+            fce.b("Unexpected release.");
             return;
         }
         this.yuvConverter.release();
@@ -195,12 +195,12 @@ public class SurfaceTextureHelper {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void returnTextureFrame() {
-        this.handler.post(new zib(this, (byte) 2));
+        this.handler.post(new rdb(this, (byte) 2));
     }
 
     private void tryDeliverTextureFrame() {
         if (this.handler.getLooper().getThread() != Thread.currentThread()) {
-            une.b("Wrong thread.");
+            fce.b("Wrong thread.");
             return;
         }
         if (this.isQuitting || !this.hasPendingTexture || this.isTextureInUse || this.listener == null) {
@@ -243,11 +243,11 @@ public class SurfaceTextureHelper {
 
     public void dispose() {
         Logging.d(TAG, "dispose()");
-        ThreadUtils.invokeAtFrontUninterruptibly(this.handler, new zib(this, (byte) 1));
+        ThreadUtils.invokeAtFrontUninterruptibly(this.handler, new rdb(this, (byte) 1));
     }
 
     public void forceFrame() {
-        this.handler.post(new zib(this, (byte) 3));
+        this.handler.post(new rdb(this, (byte) 3));
     }
 
     public Handler getHandler() {
@@ -263,14 +263,14 @@ public class SurfaceTextureHelper {
     }
 
     public void setFrameRotation(int i) {
-        this.handler.post(new uh7((Object) this, i, (byte) 28));
+        this.handler.post(new ff7((Object) this, i, (byte) 28));
     }
 
     public void setTextureSize(int i, int i2) {
         if (i <= 0) {
-            qf6.j(loa.k(i, "Texture width must be positive, but was "));
+            ld6.l(dja.j(i, "Texture width must be positive, but was "));
         } else if (i2 <= 0) {
-            qf6.j(loa.k(i2, "Texture height must be positive, but was "));
+            ld6.l(dja.j(i2, "Texture height must be positive, but was "));
         } else {
             this.surfaceTexture.setDefaultBufferSize(i, i2);
             this.handler.post(new nu((Object) this, i, i2, (byte) 15));
@@ -279,7 +279,7 @@ public class SurfaceTextureHelper {
 
     public void startListening(VideoSink videoSink) {
         if (this.listener != null || this.pendingListener != null) {
-            une.b("SurfaceTextureHelper listener has already been set.");
+            fce.b("SurfaceTextureHelper listener has already been set.");
         } else {
             this.pendingListener = videoSink;
             this.handler.post(this.setListenerRunnable);
@@ -289,7 +289,7 @@ public class SurfaceTextureHelper {
     public void stopListening() {
         Logging.d(TAG, "stopListening()");
         this.handler.removeCallbacks(this.setListenerRunnable);
-        ThreadUtils.invokeAtFrontUninterruptibly(this.handler, new zib(this, (byte) 0));
+        ThreadUtils.invokeAtFrontUninterruptibly(this.handler, new rdb(this, (byte) 0));
     }
 
     @Deprecated

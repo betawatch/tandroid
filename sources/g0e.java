@@ -5,24 +5,26 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class g0e extends TLMethod {
-    public byte[] token;
+    public int num;
+    public qxb tone;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (ykb) TLObject.TLdeserialize("authorization", -1392388579 != i ? null : new ykb(), inputSerializedData, i, z);
+        return (bfb) TLObject.TLdeserialize("aiComposeToneExample", -237623060 != i ? null : new bfb(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "auth.acceptLoginToken";
+        return "aicompose.getToneExample";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-392909491);
-        outputSerializedData.writeByteArray(this.token);
+        outputSerializedData.writeInt32(-776688876);
+        this.tone.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.num);
     }
 }

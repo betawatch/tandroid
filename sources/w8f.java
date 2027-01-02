@@ -1,21 +1,59 @@
 // default package
 
-import android.graphics.LinearGradient;
-import android.graphics.Shader;
-import android.graphics.drawable.ShapeDrawable;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class w8f {
+    public static final w8f b;
+    public static final String c;
+    public final xp5 a;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class w8f extends ShapeDrawable.ShaderFactory {
-    public final /* synthetic */ xo5 a;
-
-    public w8f(xo5 xo5Var) {
-        this.a = xo5Var;
+    static {
+        sn4 sn4Var = xp5.b;
+        b = new w8f(da9.e);
+        String str = ojf.a;
+        c = "0";
     }
 
-    @Override // android.graphics.drawable.ShapeDrawable.ShaderFactory
-    public final Shader resize(int i, int i2) {
-        xo5 xo5Var = this.a;
-        return new LinearGradient(0.0f, 0.0f, 0.0f, i2, xo5Var.a, xo5Var.b, Shader.TileMode.CLAMP);
+    public w8f(da9 da9Var) {
+        this.a = xp5.q(da9Var);
+    }
+
+    public final boolean a(int i) {
+        int i2 = 0;
+        while (true) {
+            xp5 xp5Var = this.a;
+            if (i2 >= xp5Var.size()) {
+                return false;
+            }
+            v8f v8fVar = (v8f) xp5Var.get(i2);
+            boolean[] zArr = v8fVar.e;
+            int length = zArr.length;
+            int i3 = 0;
+            while (true) {
+                if (i3 >= length) {
+                    break;
+                }
+                if (!zArr[i3]) {
+                    i3++;
+                } else if (v8fVar.b.c == i) {
+                    return true;
+                }
+            }
+            i2++;
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || w8f.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((w8f) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

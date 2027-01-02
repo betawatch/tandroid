@@ -1,113 +1,115 @@
 // default package
 
 import android.content.Context;
-import android.content.Intent;
-import android.content.LocusId;
-import android.content.pm.ShortcutInfo;
+import android.media.AudioFormat;
+import android.media.AudioManager;
+import android.media.Spatializer;
 import android.os.Build;
-import android.os.PersistableBundle;
-import android.text.TextUtils;
-import java.util.Arrays;
+import android.os.Handler;
+import android.os.Looper;
+import j$.util.Objects;
+import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class vma {
-    public final wma a;
+    public final Spatializer a;
+    public final boolean b;
+    public final Handler c;
+    public final uma d;
 
-    public vma(Context context, ShortcutInfo shortcutInfo) {
-        kc8[] kc8VarArr;
-        String string;
-        wma wmaVar = new wma();
-        this.a = wmaVar;
-        wmaVar.a = context;
-        wmaVar.b = shortcutInfo.getId();
-        shortcutInfo.getPackage();
-        Intent[] intents = shortcutInfo.getIntents();
-        wmaVar.c = (Intent[]) Arrays.copyOf(intents, intents.length);
-        wmaVar.d = shortcutInfo.getActivity();
-        wmaVar.e = shortcutInfo.getShortLabel();
-        wmaVar.f = shortcutInfo.getLongLabel();
-        wmaVar.g = shortcutInfo.getDisabledMessage();
-        if (Build.VERSION.SDK_INT >= 28) {
-            shortcutInfo.getDisabledReason();
-        } else {
-            shortcutInfo.isEnabled();
+    public vma(Context context, Runnable runnable, Boolean bool) {
+        AudioManager e = context == null ? null : e20.e(context);
+        if (e == null || (bool != null && bool.booleanValue())) {
+            this.a = null;
+            this.b = false;
+            this.c = null;
+            this.d = null;
+            return;
         }
-        wmaVar.j = shortcutInfo.getCategories();
-        PersistableBundle extras = shortcutInfo.getExtras();
-        zh6 zh6Var = null;
-        if (extras == null || !extras.containsKey("extraPersonCount")) {
-            kc8VarArr = null;
-        } else {
-            int i = extras.getInt("extraPersonCount");
-            kc8VarArr = new kc8[i];
-            int i2 = 0;
-            while (i2 < i) {
-                StringBuilder sb = new StringBuilder("extraPerson_");
-                int i3 = i2 + 1;
-                sb.append(i3);
-                PersistableBundle persistableBundle = extras.getPersistableBundle(sb.toString());
-                String string2 = persistableBundle.getString("name");
-                String string3 = persistableBundle.getString("uri");
-                String string4 = persistableBundle.getString("key");
-                boolean z = persistableBundle.getBoolean("isBot");
-                boolean z2 = persistableBundle.getBoolean("isImportant");
-                kc8 kc8Var = new kc8();
-                kc8Var.a = string2;
-                kc8Var.b = null;
-                kc8Var.c = string3;
-                kc8Var.d = string4;
-                kc8Var.e = z;
-                kc8Var.f = z2;
-                kc8VarArr[i2] = kc8Var;
-                i2 = i3;
-            }
-        }
-        wmaVar.i = kc8VarArr;
-        shortcutInfo.getUserHandle();
-        shortcutInfo.getLastChangedTimestamp();
-        int i4 = Build.VERSION.SDK_INT;
-        if (i4 >= 30) {
-            shortcutInfo.isCached();
-        }
-        shortcutInfo.isDynamic();
-        shortcutInfo.isPinned();
-        shortcutInfo.isDeclaredInManifest();
-        shortcutInfo.isImmutable();
-        shortcutInfo.isEnabled();
-        shortcutInfo.hasKeyFieldsOnly();
-        wma wmaVar2 = this.a;
-        if (i4 < 29) {
-            PersistableBundle extras2 = shortcutInfo.getExtras();
-            if (extras2 != null && (string = extras2.getString("extraLocusId")) != null) {
-                zh6Var = new zh6(string);
-            }
-        } else if (shortcutInfo.getLocusId() != null) {
-            LocusId locusId = shortcutInfo.getLocusId();
-            e7i.a(locusId, "locusId cannot be null");
-            String id = locusId.getId();
-            if (TextUtils.isEmpty(id)) {
-                qf6.j("id cannot be empty");
-                throw null;
-            }
-            zh6Var = new zh6(id);
-        }
-        wmaVar2.k = zh6Var;
-        this.a.m = shortcutInfo.getRank();
-        this.a.n = shortcutInfo.getExtras();
+        Spatializer spatializer = e.getSpatializer();
+        this.a = spatializer;
+        this.b = spatializer.getImmersiveAudioLevel() != 0;
+        Looper myLooper = Looper.myLooper();
+        myLooper.getClass();
+        Handler handler = new Handler(myLooper);
+        this.c = handler;
+        uma umaVar = new uma(runnable);
+        this.d = umaVar;
+        spatializer.addOnSpatializerStateChangedListener(new e60(handler, (byte) 0), umaVar);
     }
 
-    public final wma a() {
-        wma wmaVar = this.a;
-        if (TextUtils.isEmpty(wmaVar.e)) {
-            qf6.j("Shortcut must have a non-empty label");
-            return null;
+    public final boolean a(h10 h10Var, wo4 wo4Var) {
+        int i;
+        if (this.a == null || !this.b || !c() || !d()) {
+            return false;
         }
-        Intent[] intentArr = wmaVar.c;
-        if (intentArr != null && intentArr.length != 0) {
-            return wmaVar;
+        String str = wo4Var.t;
+        int i2 = wo4Var.N;
+        if (Objects.equals(str, "audio/eac3-joc")) {
+            if (i2 == 16) {
+                i = 12;
+            }
+            i = i2;
+        } else if (Objects.equals(str, "audio/iamf")) {
+            if (i2 == -1) {
+                i = 6;
+            }
+            i = i2;
+        } else {
+            if (Objects.equals(str, "audio/ac4") && (i2 == 18 || i2 == 21)) {
+                i = 24;
+            }
+            i = i2;
         }
-        qf6.j("Shortcut must have an intent");
-        return null;
+        int i3 = wo4Var.O;
+        if (i3 == -1 || i2 != i) {
+            i3 = ojf.v(i);
+        }
+        if (i3 == 0) {
+            return false;
+        }
+        AudioFormat.Builder channelMask = new AudioFormat.Builder().setEncoding(2).setChannelMask(i3);
+        int i4 = wo4Var.P;
+        if (i4 != -1) {
+            channelMask.setSampleRate(i4);
+        }
+        Spatializer spatializer = this.a;
+        spatializer.getClass();
+        return spatializer.canBeSpatialized(h10Var.b(), channelMask.build());
+    }
+
+    public final List b() {
+        if (this.a == null || !this.b || !c() || !d()) {
+            sn4 sn4Var = xp5.b;
+            return da9.e;
+        }
+        if (Build.VERSION.SDK_INT < 36) {
+            return xp5.u(Integer.valueOf(jq7.a4));
+        }
+        Spatializer spatializer = this.a;
+        spatializer.getClass();
+        return spatializer.getSpatializedChannelMasks();
+    }
+
+    public final boolean c() {
+        Spatializer spatializer = this.a;
+        return spatializer != null && spatializer.isAvailable();
+    }
+
+    public final boolean d() {
+        Spatializer spatializer = this.a;
+        return spatializer != null && spatializer.isEnabled();
+    }
+
+    public final void e() {
+        uma umaVar;
+        Handler handler;
+        Spatializer spatializer = this.a;
+        if (spatializer == null || (umaVar = this.d) == null || (handler = this.c) == null) {
+            return;
+        }
+        spatializer.removeOnSpatializerStateChangedListener(umaVar);
+        handler.removeCallbacksAndMessages(null);
     }
 }

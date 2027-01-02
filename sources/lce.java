@@ -5,40 +5,26 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final class lce extends TLMethod {
-    public int add_offset;
-    private int flags;
-    public int limit;
-    public int max_id;
-    public int min_id;
-    public int offset_id;
-    public h4c peer;
-    public int top_msg_id;
+    public int hash;
+    public a5c stickerset;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return pnd.a(inputSerializedData, i, z);
+        return jpd.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.getUnreadPollVotes";
+        return "messages.getStickerSet";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1126722802);
-        outputSerializedData.writeInt32(this.flags);
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.top_msg_id);
-        }
-        outputSerializedData.writeInt32(this.offset_id);
-        outputSerializedData.writeInt32(this.add_offset);
-        outputSerializedData.writeInt32(this.limit);
-        outputSerializedData.writeInt32(this.max_id);
-        outputSerializedData.writeInt32(this.min_id);
+        outputSerializedData.writeInt32(-928977804);
+        this.stickerset.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

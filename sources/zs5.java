@@ -1,50 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class zs5 extends ai2 {
-    public final u41 s;
-    public e17 w;
-    public long x;
-    public volatile boolean y;
+public final class zs5 implements Iterator {
+    public final int a;
+    public final int b;
+    public boolean c;
+    public int d;
 
-    public zs5(t73 t73Var, z73 z73Var, qq4 qq4Var, int i, Object obj, u41 u41Var) {
-        super(t73Var, z73Var, 2, qq4Var, i, obj, -9223372036854775807L, -9223372036854775807L, null);
-        this.s = u41Var;
+    public zs5(int i, int i2, int i3) {
+        this.a = i3;
+        this.b = i2;
+        boolean z = false;
+        if (i3 <= 0 ? i >= i2 : i <= i2) {
+            z = true;
+        }
+        this.c = z;
+        this.d = z ? i : i2;
     }
 
-    @Override // zd6
-    public final void a() {
-        if (this.x == 0) {
-            this.s.b(this.w, -9223372036854775807L, -9223372036854775807L);
-        }
-        try {
-            z73 b = this.b.b(this.x);
-            w4b w4bVar = this.r;
-            ec3 ec3Var = new ec3(w4bVar, b.e, w4bVar.open(b));
-            while (!this.y) {
-                try {
-                    int b2 = this.s.a.b(ec3Var, u41.s);
-                    boolean z = false;
-                    a7i.q(b2 != 1);
-                    if (b2 == 0) {
-                        z = true;
-                    }
-                    if (!z) {
-                        break;
-                    }
-                } finally {
-                    this.x = ec3Var.d - this.b.e;
-                    this.s.a();
-                }
-            }
-        } finally {
-            fsh.a(this.r);
-        }
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.c;
     }
 
-    @Override // zd6
-    public final void b() {
-        this.y = true;
+    @Override // java.util.Iterator
+    public final /* bridge */ /* synthetic */ Object next() {
+        return Integer.valueOf(nextInt());
+    }
+
+    public final int nextInt() {
+        int i = this.d;
+        if (i != this.b) {
+            this.d = this.a + i;
+            return i;
+        }
+        if (this.c) {
+            this.c = false;
+            return i;
+        }
+        g65.o();
+        return 0;
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

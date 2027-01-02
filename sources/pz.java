@@ -1,654 +1,661 @@
 // default package
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.content.res.Configuration;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.os.Build;
+import android.util.Property;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
 import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.ContactsActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class pz implements z21 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class pz extends FrameLayout implements xue {
+    public final a29 a;
+    public final Paint b;
+    public AnimatorSet c;
+    public boolean d;
+    public int e;
+    public boolean f;
+    public boolean h;
+    public boolean n;
+    public float r;
+    public boolean s;
+    public final /* synthetic */ sz w;
 
-    public /* synthetic */ pz(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pz(sz szVar, Context context) {
+        super(context);
+        this.w = szVar;
+        this.b = new Paint();
+        this.e = -1;
+        this.a = new a29((byte) 4);
+        setWillNotDraw(false);
     }
 
-    @Override // z21
-    public final boolean a() {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 8:
-            case 9:
-            case 10:
-            case 11:
-            case 12:
-            case 13:
-            case 14:
-            case 15:
-            case 16:
-            case 17:
-            case 18:
-            case 19:
-            case 20:
-            case 21:
-            case 22:
-            case 23:
-            case 24:
-            default:
-                return true;
-            case 7:
-                return false;
+    public final void a() {
+        sz szVar = this.w;
+        float translationY = szVar.d.getTranslationY();
+        float d1 = pm.d1(false, 0.8f);
+        b();
+        this.d = false;
+        this.c = new AnimatorSet();
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        ofFloat.addUpdateListener(new f0(this, (byte) 11));
+        this.c.playTogether(ObjectAnimator.ofFloat(szVar.d, (Property<p02, Float>) View.TRANSLATION_Y, 0.0f), ofFloat);
+        this.c.setDuration((int) (Math.min(1.0f, Math.max(0.0f, translationY) / d1) * 250.0f));
+        this.c.setInterpolator(q33.f);
+        this.c.addListener(new g0(this, (byte) 16));
+        jq7.e().k(jq7.l1, 512);
+        this.c.start();
+    }
+
+    public final void b() {
+        AnimatorSet animatorSet = this.c;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.c = null;
         }
     }
 
-    @Override // z21
-    public final void b(float f) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 5:
-                la1 la1Var = (la1) obj;
-                la1Var.U = Math.max(0.0f, (f - la1Var.V) - la1Var.T);
-                la1Var.i0();
-                break;
-            case 8:
-                ContactsActivity contactsActivity = (ContactsActivity) obj;
-                contactsActivity.n0 = Math.max(0.0f, (f - contactsActivity.o0) - contactsActivity.m0);
-                contactsActivity.k0();
-                break;
-            case 10:
-                jl3 jl3Var = (jl3) obj;
-                UndoView undoView = jl3Var.C0[0];
-                if (undoView == null || undoView.getVisibility() != 0) {
-                    jl3Var.z1 = Math.max(0.0f, (f - jl3Var.p4) - jl3Var.s4);
-                    jl3Var.E5();
-                    break;
-                }
-                break;
+    public final boolean c(MotionEvent motionEvent) {
+        sz szVar = this.w;
+        if (szVar.Q) {
+            return false;
         }
-    }
-
-    @Override // z21
-    public final void c(c41 c41Var) {
-        tb8 tb8Var;
-        switch (this.a) {
-            case 16:
-                if (c41Var.a == 2 && (tb8Var = ((eb8) this.b).y.u1) != null) {
-                    efb efbVar = ((web) tb8Var).d;
-                    efbVar.b1 = false;
-                    efbVar.U();
-                    break;
+        f12 f12Var = (f12) szVar;
+        if (!f12Var.K1.v(motionEvent)) {
+            if (f12Var.K1.d() && motionEvent != null && ((motionEvent.getAction() == 0 || motionEvent.getAction() == 2) && !this.d && motionEvent.getPointerCount() == 1)) {
+                if (!szVar.n(motionEvent.getX(), motionEvent.getY())) {
+                    this.e = motionEvent.getPointerId(0);
+                    this.d = true;
+                    b();
+                    return true;
                 }
-                break;
-        }
-    }
-
-    @Override // z21
-    public final boolean d() {
-        switch (this.a) {
-            case 19:
-                if (((ProfileActivity) this.b).H5 != null) {
+                if (f12Var.K1.z()) {
+                    f12Var.dismiss();
+                    return true;
                 }
-                break;
+            } else if (motionEvent == null || (motionEvent.getPointerId(0) == this.e && (motionEvent.getAction() == 3 || motionEvent.getAction() == 1 || motionEvent.getAction() == 6))) {
+                this.d = false;
+                this.e = -1;
+                if (!szVar.Q && this.c == null && szVar.y == null && szVar.d.getTranslationY() > 0.0f) {
+                    a();
+                }
+            }
         }
         return true;
     }
 
-    @Override // z21
-    public final int e(int i) {
-        int i2;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        sz szVar = this.w;
+        if (szVar.d == null || Build.VERSION.SDK_INT >= 26) {
+            return;
+        }
+        rz rzVar = szVar.W;
+        if (rzVar.g != 0 || rzVar.e <= 0) {
+            return;
+        }
+        Paint paint = this.b;
+        paint.setColor(-16777216);
+        canvas.drawRect(0.0f, getMeasuredHeight() - szVar.W.e, getMeasuredWidth(), getMeasuredHeight(), paint);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchKeyEventPreIme(KeyEvent keyEvent) {
+        if (super.dispatchKeyEventPreIme(keyEvent)) {
+            return true;
+        }
+        byte b = 4;
+        if (keyEvent.getKeyCode() == 4) {
+            if (keyEvent.getAction() == 0) {
+                if (keyEvent.getRepeatCount() == 0) {
+                    this.s = true;
+                    return false;
+                }
+            } else if (keyEvent.getAction() == 1) {
+                if (this.s && !keyEvent.isCanceled()) {
+                    sz szVar = this.w;
+                    if (szVar.r(true)) {
+                        post(new iz(szVar, b));
+                    }
+                }
+                this.s = false;
+            }
+        }
+        return false;
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        try {
+            return super.drawChild(canvas, view, j);
+        } catch (Exception e) {
+            xc4.g(e, true);
+            return true;
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public int getNestedScrollAxes() {
+        return this.a.d();
+    }
+
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        setTag(R.id.bulletin_delegate_tag, new oz(this, (byte) 0));
+    }
+
+    @Override // android.view.View
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        requestApplyInsets();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        setTag(R.id.bulletin_delegate_tag, null);
+        sz szVar = this.w;
+        szVar.s();
+        VelocityTracker velocityTracker = szVar.p0;
+        if (velocityTracker != null) {
+            velocityTracker.recycle();
+            szVar.p0 = null;
+        }
+        szVar.q0 = -1;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        sz szVar = this.w;
+        p02 p02Var = szVar.d;
+        if (p02Var != null) {
+            float left = p02Var.getLeft() + szVar.w;
+            float right = szVar.d.getRight() - szVar.w;
+            if (left > 0.0f) {
+                canvas2 = canvas;
+                szVar.e(0.0f, 0.0f, left, getMeasuredHeight(), canvas2);
+            } else {
+                canvas2 = canvas;
+            }
+            if (right < getMeasuredWidth()) {
+                szVar.e(right, 0.0f, getMeasuredWidth(), getMeasuredHeight(), canvas2);
+            }
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        o1 o1Var;
+        boolean z2;
+        boolean z3;
+        int i5;
+        int i6;
+        int i7;
+        int M;
+        int measuredWidth;
+        sz szVar = this.w;
+        Rect rect = szVar.m0;
+        boolean z4 = true;
+        szVar.T--;
+        p02 p02Var = szVar.d;
+        boolean z5 = false;
+        if (p02Var != null) {
+            int measuredHeight = (i4 - i2) - p02Var.getMeasuredHeight();
+            rz rzVar = szVar.W;
+            int i8 = rzVar.b;
+            int i9 = i3 - i;
+            int measuredWidth2 = ((((i9 - i8) - rzVar.d) - szVar.d.getMeasuredWidth()) / 2) + i8;
+            if (szVar.g(rect) && rect.width() < i9) {
+                measuredWidth2 = s3i.b(rect.centerX() - (szVar.d.getMeasuredWidth() / 2), 0, Math.max(0, i9 - szVar.d.getMeasuredWidth()));
+            }
+            p02 p02Var2 = szVar.d;
+            p02Var2.layout(measuredWidth2, measuredHeight, p02Var2.getMeasuredWidth() + measuredWidth2, szVar.d.getMeasuredHeight() + measuredHeight);
+        }
+        int childCount = getChildCount();
+        int i10 = 0;
+        while (i10 < childCount) {
+            View childAt = getChildAt(i10);
+            if (childAt.getVisibility() == 8 || childAt == szVar.d) {
+                z2 = z4;
+                z3 = z5;
+            } else {
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((f12) szVar).s1;
+                qcg qcgVar = chatAttachAlertPhotoLayout.A0;
+                ke keVar = chatAttachAlertPhotoLayout.y0;
+                a52 a52Var = chatAttachAlertPhotoLayout.N;
+                TextView textView = chatAttachAlertPhotoLayout.E0;
+                int i11 = i3 - i;
+                int i12 = i4 - i2;
+                boolean z6 = i11 < i12 ? z4 : z5;
+                rz rzVar2 = chatAttachAlertPhotoLayout.d.W;
+                int i13 = rzVar2.e;
+                int i14 = !z6 ? i3 - rzVar2.d : i3;
+                if (childAt == keVar) {
+                    if (z6) {
+                        if (a52Var.getVisibility() == 0) {
+                            keVar.layout(0, tm6.B(222.0f, i4, i13), i11, tm6.B(96.0f, i4, i13));
+                        } else {
+                            keVar.layout(0, tm6.B(126.0f, i4, i13), i11, i4 - i13);
+                        }
+                    } else if (a52Var.getVisibility() == 0) {
+                        keVar.layout(tm6.B(222.0f, i14, i13), 0, i14 - pm.M(96.0f), i12 - i13);
+                    } else {
+                        keVar.layout(tm6.B(126.0f, i14, i13), 0, i14, i12 - i13);
+                    }
+                } else if (childAt == qcgVar) {
+                    if (z6) {
+                        if (a52Var.getVisibility() == 0) {
+                            qcgVar.layout(0, tm6.B(310.0f, i4, i13), i11, tm6.B(260.0f, i4, i13));
+                        } else {
+                            qcgVar.layout(0, tm6.B(176.0f, i4, i13), i11, tm6.B(126.0f, i4, i13));
+                        }
+                    } else if (a52Var.getVisibility() == 0) {
+                        qcgVar.layout(tm6.B(310.0f, i14, i13), 0, i14 - pm.M(260.0f), i12 - i13);
+                    } else {
+                        qcgVar.layout(tm6.B(176.0f, i14, i13), 0, i14 - pm.M(126.0f), i12 - i13);
+                    }
+                } else if (childAt == textView) {
+                    if (z6) {
+                        M = (i11 - textView.getMeasuredWidth()) / 2;
+                        int M2 = i4 - pm.M(167.0f);
+                        textView.setRotation(0.0f);
+                        if (a52Var.getVisibility() == 0) {
+                            M2 -= pm.M(96.0f);
+                        }
+                        measuredWidth = M2 - i13;
+                    } else {
+                        M = i14 - pm.M(167.0f);
+                        measuredWidth = (textView.getMeasuredWidth() / 2) + (i12 / 2);
+                        textView.setRotation(-90.0f);
+                        if (a52Var.getVisibility() == 0) {
+                            M -= pm.M(96.0f);
+                        }
+                    }
+                    textView.layout(M, measuredWidth, textView.getMeasuredWidth() + M, textView.getMeasuredHeight() + measuredWidth);
+                } else if (childAt == a52Var) {
+                    if (z6) {
+                        int B = tm6.B(88.0f, i12, i13);
+                        z3 = false;
+                        childAt.layout(0, B, childAt.getMeasuredWidth(), childAt.getMeasuredHeight() + B);
+                    } else {
+                        z3 = false;
+                        int M3 = (i + i11) - pm.M(88.0f);
+                        childAt.layout(M3, 0, childAt.getMeasuredWidth() + M3, childAt.getMeasuredHeight());
+                    }
+                    z2 = true;
+                } else {
+                    z3 = false;
+                    FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
+                    int measuredWidth3 = childAt.getMeasuredWidth();
+                    int measuredHeight2 = childAt.getMeasuredHeight();
+                    int i15 = layoutParams.gravity;
+                    if (i15 == -1) {
+                        i15 = 51;
+                    }
+                    int i16 = i15 & 7;
+                    z2 = true;
+                    int i17 = i16 != 1 ? i16 != 5 ? layoutParams.leftMargin : (i3 - measuredWidth3) - layoutParams.rightMargin : (((i11 - measuredWidth3) / 2) + layoutParams.leftMargin) - layoutParams.rightMargin;
+                    int i18 = i15 & jq7.w1;
+                    if (i18 == 16) {
+                        i5 = ((i12 - measuredHeight2) / 2) + layoutParams.topMargin;
+                        i6 = layoutParams.bottomMargin;
+                    } else if (i18 != 80) {
+                        i7 = layoutParams.topMargin;
+                        childAt.layout(i17, i7, measuredWidth3 + i17, measuredHeight2 + i7);
+                    } else {
+                        i5 = i12 - measuredHeight2;
+                        i6 = layoutParams.bottomMargin;
+                    }
+                    i7 = i5 - i6;
+                    childAt.layout(i17, i7, measuredWidth3 + i17, measuredHeight2 + i7);
+                }
+                z3 = false;
+                z2 = true;
+            }
+            i10++;
+            z4 = z2;
+            z5 = z3;
+        }
+        if (szVar.T != 0 || (o1Var = szVar.R) == null) {
+            return;
+        }
+        pm.r(o1Var);
+        o1Var.run();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
         int i3;
-        ut5 ut5Var;
-        ki8 ki8Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return 0;
-            case 1:
-                return ((s30) obj).e.w1.getHeight();
-            case 2:
-                ww0 ww0Var = (ww0) obj;
-                if (!(ww0Var.getParent() instanceof l22)) {
-                    return 0;
-                }
-                l22 l22Var = (l22) ww0Var.getParent();
-                return (int) ((l22Var.getSwipeOffsetY() + l22Var.getOffsetY()) - l22Var.getTopActionBarOffsetY());
-            case 3:
-                return ((jy0) obj).L.J();
-            case 4:
-                return 0;
-            case 5:
-                la1 la1Var = (la1) obj;
-                i2 = la1Var.V;
-                i3 = la1Var.T;
-                break;
-            case 6:
-                return ((ti1) obj).S.getMeasuredHeight();
-            case 7:
-                wu1 wu1Var = (wu1) obj;
-                kz kzVar = wu1Var.w;
-                if (i != 1) {
-                    return (i != 1313167187 || wu1Var.h1 == null) ? Math.round(wu1Var.Y.getInputBubbleHeight() + pm.M(16.0f) + wu1Var.C7(v7f.c) + kzVar.d()) : Math.round(kzVar.d() + pm.M(59.0f));
-                }
-                return 0;
-            case 8:
-                ContactsActivity contactsActivity = (ContactsActivity) obj;
-                i2 = contactsActivity.o0;
-                i3 = contactsActivity.m0;
-                break;
-            case 9:
-                return (int) ((n53) ((o2a) obj).c).v;
-            case 10:
-                jl3 jl3Var = (jl3) obj;
-                return jl3Var.d3 != 0 ? pm.M(60.0f) + jl3Var.p4 : jl3Var.M2();
-            case 11:
-                k61 k61Var = (k61) obj;
-                if (k61Var.getVisibility() == 0) {
-                    return pm.M(14.0f) + k61Var.getHeight();
-                }
-                return 0;
-            case 12:
-                return 0;
-            case 13:
-                i3 = ((hn6) obj).S;
-                i2 = pm.M(64.0f);
-                break;
-            case 14:
-                ut5Var = ((e) ((jq6) obj)).mSystemInsets;
-                i3 = ut5Var.d;
-                i2 = pm.M(72.0f);
-                break;
-            case 15:
-                rq7 rq7Var = (rq7) obj;
-                return pm.M((rq7Var.P0() != 0 ? 60 : 0) + 72) + rq7Var.K;
-            case 16:
-                if (((eb8) obj).y.b2) {
-                    return 0;
-                }
-                return pm.M(64.0f);
-            case 17:
-                PhotoViewer photoViewer = ((gi8) obj).i0;
-                if (!photoViewer.T4) {
-                    c6 c6Var = photoViewer.m0;
-                    if (c6Var != null && c6Var.getVisibility() == 0) {
-                        r6 = (int) ((photoViewer.m0.getAlpha() * photoViewer.m0.getHeight()) + 0.0f);
-                    }
-                    kh5 kh5Var = photoViewer.p1;
-                    return (kh5Var == null || !kh5Var.c()) ? r6 : (pm.S1() || photoViewer.i0.getMeasuredHeight() > photoViewer.i0.getMeasuredWidth()) ? (int) ((photoViewer.p1.getAlpha() * photoViewer.p1.getHeight()) + r6) : r6;
-                }
-                vg8 vg8Var = photoViewer.Y1;
-                if (vg8Var != null) {
-                    r6 = vg8Var.P.l;
-                    if (vg8Var.getVisibility() == 0 && ((ki8Var = photoViewer.d) == null || !ki8Var.z())) {
-                        r6 = dd8.v(12.0f, photoViewer.Y1.getEditTextHeight(), r6);
-                    }
-                }
-                xp0 xp0Var = photoViewer.T0;
-                if (xp0Var == null || xp0Var.getVisibility() != 0) {
-                    return r6;
-                }
-                vg8 vg8Var2 = photoViewer.Y1;
-                return (vg8Var2 == null || !vg8Var2.P.c()) ? r6 + photoViewer.T0.getHeight() : r6;
-            case 18:
-                return ((PremiumPreviewFragment) obj).s0.d;
-            case 19:
-                ProfileActivity profileActivity = (ProfileActivity) obj;
-                int M = profileActivity.H5 == null ? profileActivity.e7 + profileActivity.d7 : ((int) (((pm.M(52.0f) - profileActivity.H5.getTranslationY()) - (((1.0f - profileActivity.I5[1].getAlpha()) * pm.M(72.0f)) * profileActivity.R.d0(9, false))) - (((1.0f - profileActivity.I5[0].getAlpha()) * pm.M(72.0f)) * profileActivity.R.d0(8, true)))) + profileActivity.e7 + profileActivity.d7;
-                dv8 dv8Var = profileActivity.R;
-                float d0 = (dv8Var == null || dv8Var.O == null) ? 0.0f : dv8Var.d0(14, false);
-                if (d0 <= 0.0f) {
-                    return M;
-                }
-                sja sjaVar = profileActivity.R.O;
-                View view = profileActivity.fragmentView;
-                FrameLayout frameLayout = sjaVar.r;
-                if (view != null && frameLayout != null && frameLayout.getVisibility() == 0 && frameLayout.getAlpha() > 0.0f) {
-                    view.getLocationInWindow(new int[2]);
-                    frameLayout.getLocationInWindow(new int[2]);
-                    r6 = Math.max(0, (int) (frameLayout.getAlpha() * ((view.getHeight() + r5[1]) - r3[1])));
-                }
-                return pm.Y1(Math.min(1.0f, d0), M, Math.max(M, r6));
-            case 20:
-                return ((u7a) obj).r.getPaddingBottom();
-            case 21:
-                axa axaVar = (axa) obj;
-                return pm.M(10.0f) + ((axaVar.getHeight() - axaVar.getPaddingBottom()) - axaVar.K.getTop());
-            case 22:
-                return 0;
-            case 23:
-                FrameLayout frameLayout2 = ((l7b) obj).u1;
-                if (frameLayout2 != null) {
-                    return frameLayout2.getHeight();
-                }
-                return 0;
-            case 24:
-                i3 = ((neb) obj).g1.getEditTextHeight();
-                i2 = pm.M(12.0f);
-                break;
-            default:
-                l6f l6fVar = (l6f) obj;
-                yi8 yi8Var = l6fVar.s0;
-                if (yi8Var == null || yi8Var.getVisibility() != 0) {
-                    return 0;
-                }
-                return l6fVar.s0.getMeasuredHeight();
+        pz pzVar = this;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        sz szVar = pzVar.w;
+        Rect rect = szVar.m0;
+        int i4 = szVar.j0;
+        boolean z = (i4 == 0 || (i4 == size && szVar.k0 == size2)) ? false : true;
+        szVar.j0 = size;
+        szVar.k0 = size2;
+        if (z) {
+            f12 f12Var = (f12) szVar;
+            f12Var.E3 = 0;
+            f12Var.F3 = 0;
+            t02 t02Var = f12Var.K1;
+            if (t02Var != null) {
+                t02Var.S();
+            }
+            t02 t02Var2 = f12Var.L1;
+            if (t02Var2 != null && t02Var2 != f12Var.K1) {
+                t02Var2.S();
+            }
+            f12Var.I();
         }
-        return i2 + i3;
-    }
-
-    @Override // z21
-    public final boolean f(int i) {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
-            case 9:
-            case 10:
-            case 11:
-            case 12:
-            case 13:
-            case 14:
-            case 15:
-            case 17:
-            case 18:
-            case 19:
-            case 20:
-            case 21:
-            case 22:
-            case 23:
-            case 24:
-            default:
-                return false;
-            case 4:
-                return ((k00) this.b) != null;
-            case 16:
-                return i == 1 || i == 2 || i == 3;
+        pzVar.setMeasuredDimension(size, size2);
+        rz rzVar = szVar.W;
+        int i5 = (size - rzVar.b) - rzVar.d;
+        boolean z2 = i5 < size2;
+        if (szVar.d != null) {
+            if (szVar.m()) {
+                i3 = (int) Math.min(pm.M(500.0f), Math.min(size, size2) * 0.8f);
+            } else {
+                if (!z2) {
+                    i5 = (int) Math.max(i5 * 0.8f, Math.min(pm.M(480.0f), i5));
+                }
+                i3 = i5;
+            }
+            if (szVar.g(rect) && rect.width() < size) {
+                i3 = Math.min(i3, rect.width());
+            }
+            szVar.d.measure(View.MeasureSpec.makeMeasureSpec(i3 + (szVar.w << 1), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
         }
-    }
-
-    @Override // z21
-    public final void g(c41 c41Var) {
-        hn0 c;
-        tb8 tb8Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 7:
-                h31 h31Var = c41Var.e;
-                wu1 wu1Var = (wu1) obj;
-                cn0 c2 = wu1Var.P.c(h31Var, null, true);
-                boolean z = c41Var.l;
-                uu1 uu1Var = wu1Var.Na;
-                if (z) {
-                    c = new hn0(uu1Var);
-                    c.e = new jn0((byte) 27);
-                    c.f(536870911, 536870911);
-                    c.e(536870911, 536870911);
-                    float O = pm.O(0.66f);
-                    float O2 = pm.O(0.66f);
-                    c.f = O;
-                    c.h = O2;
-                    c.d(TLObject.FLAG_29, TLObject.FLAG_29);
-                    float M = pm.M(6.0f);
-                    float M2 = pm.M(2.0f);
-                    c.n = M;
-                    c.r = M2;
+        int childCount = pzVar.getChildCount();
+        int i6 = 0;
+        while (i6 < childCount) {
+            View childAt = pzVar.getChildAt(i6);
+            if (childAt.getVisibility() != 8 && childAt != szVar.d) {
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((f12) szVar).s1;
+                p52 p52Var = chatAttachAlertPhotoLayout.P;
+                a52 a52Var = chatAttachAlertPhotoLayout.N;
+                nt ntVar = chatAttachAlertPhotoLayout.O;
+                boolean z3 = size < size2;
+                k52 k52Var = chatAttachAlertPhotoLayout.h0;
+                if (childAt == k52Var) {
+                    if (chatAttachAlertPhotoLayout.q0 && !chatAttachAlertPhotoLayout.s0) {
+                        k52Var.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+                    }
+                    pzVar.measureChildWithMargins(childAt, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), 0, View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30), 0);
                 } else {
-                    c = u3h.c(uu1Var);
+                    ke keVar = chatAttachAlertPhotoLayout.y0;
+                    if (childAt != keVar) {
+                        qcg qcgVar = chatAttachAlertPhotoLayout.A0;
+                        if (childAt != qcgVar) {
+                            if (childAt == a52Var) {
+                                chatAttachAlertPhotoLayout.Y0 = true;
+                                if (z3) {
+                                    a52Var.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(80.0f), TLObject.FLAG_30));
+                                    if (ntVar.o) {
+                                        a52Var.setPadding(pm.M(8.0f), 0, pm.M(8.0f), 0);
+                                        ntVar.i1(0);
+                                        p52Var.f();
+                                    }
+                                } else {
+                                    a52Var.measure(View.MeasureSpec.makeMeasureSpec(pm.M(80.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+                                    if (!ntVar.o) {
+                                        a52Var.setPadding(0, pm.M(8.0f), 0, pm.M(8.0f));
+                                        ntVar.i1(1);
+                                        p52Var.f();
+                                    }
+                                }
+                                chatAttachAlertPhotoLayout.Y0 = false;
+                            }
+                            pzVar.measureChildWithMargins(childAt, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), 0, View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30), 0);
+                        } else if (z3) {
+                            qcgVar.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(50.0f), TLObject.FLAG_30));
+                        } else {
+                            qcgVar.measure(View.MeasureSpec.makeMeasureSpec(pm.M(50.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+                        }
+                    } else if (z3) {
+                        keVar.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(126.0f), TLObject.FLAG_30));
+                    } else {
+                        keVar.measure(View.MeasureSpec.makeMeasureSpec(pm.M(126.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+                    }
                 }
-                c2.q(c);
-                c2.s(pm.M(c41Var.l ? 24.0f : 16.0f));
-                h31Var.setCustomBackground(c2);
-                break;
-            case 10:
-                UndoView[] undoViewArr = ((jl3) obj).C0;
-                UndoView undoView = undoViewArr[0];
-                if (undoView != null && undoView.getVisibility() == 0) {
-                    undoViewArr[0].d(true, 2);
-                    break;
-                }
-                break;
-            case 12:
-                h31 h31Var2 = c41Var.e;
-                q05 q05Var = (q05) obj;
-                cn0 c3 = q05Var.n1.c(h31Var2, null, true);
-                c3.q(u3h.c(q05Var.K0));
-                c3.s(pm.M(16.0f));
-                h31Var2.setCustomBackground(c3);
-                break;
-            case 16:
-                if (c41Var.a == 2 && (tb8Var = ((eb8) obj).y.u1) != null) {
-                    efb efbVar = ((web) tb8Var).d;
-                    efbVar.b1 = true;
-                    efbVar.U();
-                    break;
-                }
-                break;
+            }
+            i6++;
+            pzVar = this;
         }
     }
 
-    @Override // z21
-    public final int h(int i) {
-        a aVar;
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final boolean onNestedFling(View view, float f, float f2, boolean z) {
+        return false;
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final boolean onNestedPreFling(View view, float f, float f2) {
+        sz szVar = this.w;
+        return !szVar.Q && ((f12) szVar).O3 && f2 < 0.0f;
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void onNestedPreScroll(View view, int i, int i2, int[] iArr) {
+        t02 t02Var;
+        int currentItemTop;
         int max;
-        int max2;
-        a aVar2;
-        a aVar3;
-        a aVar4;
-        int i2;
-        a aVar5;
-        byte b = this.a;
-        Object obj = this.b;
-        int i3 = 0;
-        switch (b) {
-            case 0:
-                return ((qz) obj).w.W.c;
-            case 1:
-            case 2:
-                return 0;
-            case 3:
-                return pm.m;
-            case 4:
-                if (((k00) obj) == null) {
-                    return pm.m;
+        sz szVar = this.w;
+        if (!szVar.Q && i2 != 0) {
+            f12 f12Var = (f12) szVar;
+            int i3 = 0;
+            if (i2 < 0) {
+                if (f12Var.O3) {
+                    i3 = i2;
+                } else if (f12Var.y0(view) && (currentItemTop = (t02Var = f12Var.K1).getCurrentItemTop()) != Integer.MAX_VALUE && (-i2) > (max = Math.max(0, f12Var.o0(t02Var) - currentItemTop))) {
+                    f12Var.u0();
+                    i3 = i2 + max;
                 }
-                return 0;
-            case 5:
-            case 6:
-                return 0;
-            case 7:
-                int currentActionBarHeight = a.getCurrentActionBarHeight() + pm.m;
-                wu1 wu1Var = (wu1) obj;
-                aVar = ((e) wu1Var).actionBar;
-                if (aVar != null) {
-                    aVar2 = ((e) wu1Var).actionBar;
-                    int measuredHeight = aVar2.getMeasuredHeight();
-                    aVar3 = ((e) wu1Var).actionBar;
-                    i3 = aVar3.getTop() + measuredHeight;
-                }
-                max = Math.max(currentActionBarHeight, i3);
-                max2 = (int) Math.max(0.0f, wu1Var.Z9);
-                break;
-            case 8:
-            case 9:
-                return 0;
-            case 10:
-                jl3 jl3Var = (jl3) obj;
-                aVar4 = ((e) jl3Var).actionBar;
-                if (aVar4 != null) {
-                    aVar5 = ((e) jl3Var).actionBar;
-                    i2 = aVar5.getMeasuredHeight();
-                } else {
-                    i2 = 0;
-                }
-                yk3 yk3Var = jl3Var.D0;
-                int measuredHeight2 = i2 + ((yk3Var == null || yk3Var.getVisibility() != 0) ? 0 : jl3Var.D0.getMeasuredHeight());
-                ml3 ml3Var = jl3Var.O1;
-                int height = measuredHeight2 + (ml3Var != null ? ml3Var.getHeight() : 0);
-                bk3 bk3Var = jl3Var.I0;
-                if (bk3Var != null && jl3Var.K0) {
-                    i3 = (int) ((1.0f - bk3Var.getCollapsedProgress()) * pm.M(81.0f));
-                }
-                return pm.M(48.0f) + height + i3;
-            case 11:
-                return 0;
-            case 12:
-                return pm.m;
-            case 13:
-            case 14:
-            case 15:
-                return 0;
-            case 16:
-                return pm.M(58.0f);
-            case 17:
-                return a.getCurrentActionBarHeight() + pm.m + ((int) (((gi8) obj).i0.Z1.getAlpha() * r2.Z1.getEditTextHeight()));
-            case 18:
-                return 0;
-            case 19:
-                max2 = pm.m;
-                max = a.getCurrentActionBarHeight();
-                break;
-            case 20:
-            case 21:
-                return 0;
-            case 22:
-                return (int) (((vz4) obj).b + pm.M(58.0f));
-            case 23:
-            case 24:
-            default:
-                return 0;
+            }
+            if (i3 != 0) {
+                iArr[1] = i3;
+                return;
+            }
         }
-        return max + max2;
-    }
-
-    private final void A(float f) {
-    }
-
-    private final void B(float f) {
-    }
-
-    private final void C(float f) {
-    }
-
-    private final void D(float f) {
-    }
-
-    private final void E(float f) {
-    }
-
-    private final void F(c41 c41Var) {
-    }
-
-    private final void G(c41 c41Var) {
-    }
-
-    private final void H(c41 c41Var) {
-    }
-
-    private final void I(c41 c41Var) {
-    }
-
-    private final void J(c41 c41Var) {
-    }
-
-    private final void K(c41 c41Var) {
-    }
-
-    private final void L(c41 c41Var) {
-    }
-
-    private final void M(c41 c41Var) {
-    }
-
-    private final void N(c41 c41Var) {
-    }
-
-    private final void O(c41 c41Var) {
-    }
-
-    private final void P(c41 c41Var) {
-    }
-
-    private final void Q(c41 c41Var) {
-    }
-
-    private final void R(c41 c41Var) {
-    }
-
-    private final void S(c41 c41Var) {
-    }
-
-    private final void T(c41 c41Var) {
-    }
-
-    private final void U(c41 c41Var) {
-    }
-
-    private final void V(c41 c41Var) {
-    }
-
-    private final void W(c41 c41Var) {
-    }
-
-    private final void X(c41 c41Var) {
-    }
-
-    private final void Y(c41 c41Var) {
-    }
-
-    private final void Z(c41 c41Var) {
-    }
-
-    private final void a0(c41 c41Var) {
-    }
-
-    private final void b0(c41 c41Var) {
-    }
-
-    private final void c0(c41 c41Var) {
-    }
-
-    private final void d0(c41 c41Var) {
-    }
-
-    private final void e0(c41 c41Var) {
-    }
-
-    private final void f0(c41 c41Var) {
-    }
-
-    private final void g0(c41 c41Var) {
-    }
-
-    private final void h0(c41 c41Var) {
-    }
-
-    private final void i(float f) {
-    }
-
-    private final void i0(c41 c41Var) {
-    }
-
-    private final void j(float f) {
-    }
-
-    private final void j0(c41 c41Var) {
-    }
-
-    private final void k(float f) {
-    }
-
-    private final void k0(c41 c41Var) {
-    }
-
-    private final void l(float f) {
-    }
-
-    private final void l0(c41 c41Var) {
-    }
-
-    private final void m(float f) {
-    }
-
-    private final void m0(c41 c41Var) {
-    }
-
-    private final void n(float f) {
-    }
-
-    private final void n0(c41 c41Var) {
-    }
-
-    private final void o(float f) {
-    }
-
-    private final void o0(c41 c41Var) {
-    }
-
-    private final void p(float f) {
-    }
-
-    private final void p0(c41 c41Var) {
-    }
-
-    private final void q(float f) {
-    }
-
-    private final void q0(c41 c41Var) {
-    }
-
-    private final void r(float f) {
-    }
-
-    private final void r0(c41 c41Var) {
-    }
-
-    private final void s(float f) {
-    }
-
-    private final void s0(c41 c41Var) {
-    }
-
-    private final void t(float f) {
-    }
-
-    private final void t0(c41 c41Var) {
-    }
-
-    private final void u(float f) {
-    }
-
-    private final void u0(c41 c41Var) {
-    }
-
-    private final void v(float f) {
-    }
-
-    private final void v0(c41 c41Var) {
-    }
-
-    private final void w(float f) {
-    }
-
-    private final void w0(c41 c41Var) {
-    }
-
-    private final void x(float f) {
-    }
-
-    private final void x0(c41 c41Var) {
-    }
-
-    private final void y(float f) {
-    }
-
-    private final void y0(c41 c41Var) {
-    }
-
-    private final void z(float f) {
-    }
-
-    private final void z0(c41 c41Var) {
+        if (szVar.Q || !szVar.M) {
+            return;
+        }
+        b();
+        if (szVar.d.getTranslationY() <= 0.0f || i2 <= 0) {
+            return;
+        }
+        iArr[1] = i2;
+        ((f12) szVar).c0();
+        if (!this.n) {
+            this.n = true;
+            this.r = szVar.d.getTranslationY();
+        }
+        p02 p02Var = szVar.d;
+        p02Var.setTranslationY(Math.max(0.0f, p02Var.getTranslationY() - i2));
+        invalidate();
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
+        int i5;
+        sz szVar = this.w;
+        if (szVar.Q) {
+            return;
+        }
+        if (i4 < 0 && szVar.d.getTranslationY() == 0.0f) {
+            int i6 = -i4;
+            f12 f12Var = (f12) szVar;
+            if (f12Var.O3 || f12Var.y0(view)) {
+                if (!f12Var.O3) {
+                    f12Var.u0();
+                }
+                i5 = i6;
+            } else {
+                i5 = 0;
+            }
+            i4 += Math.max(0, Math.min(i6, i5));
+        }
+        if (!szVar.M || this.f) {
+            return;
+        }
+        b();
+        if (i4 != 0) {
+            ((f12) szVar).c0();
+            if (!this.n) {
+                this.n = true;
+                this.r = szVar.d.getTranslationY();
+            }
+            p02 p02Var = szVar.d;
+            p02Var.setTranslationY(Math.max(0.0f, p02Var.getTranslationY() - i4));
+            invalidate();
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void onNestedScrollAccepted(View view, View view2, int i) {
+        this.a.b = i;
+        sz szVar = this.w;
+        f12 f12Var = (f12) szVar;
+        f12Var.O3 = false;
+        this.f = !szVar.Q && f12Var.y0(view2);
+        this.h = false;
+        this.n = false;
+        if (szVar.Q || !szVar.M) {
+            return;
+        }
+        this.h = this.c != null;
+        b();
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final boolean onStartNestedScroll(View view, View view2, int i) {
+        sz szVar = this.w;
+        if (szVar.Q) {
+            return false;
+        }
+        if (!szVar.M) {
+            f12 f12Var = (f12) szVar;
+            if (!f12Var.O3 && !f12Var.y0(view2)) {
+                return false;
+            }
+        }
+        return i == 2;
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void onStopNestedScroll(View view) {
+        this.a.b = 0;
+        boolean z = this.f;
+        sz szVar = this.w;
+        float f = 0.0f;
+        if (z) {
+            this.f = false;
+            if (!this.h || szVar.Q || !szVar.M || szVar.d.getTranslationY() <= 0.0f) {
+                return;
+            }
+            a();
+            return;
+        }
+        if (szVar.Q || !szVar.M) {
+            return;
+        }
+        if (!this.n) {
+            if (szVar.y == null && this.c == null && szVar.d.getTranslationY() > 0.0f) {
+                a();
+                return;
+            }
+            return;
+        }
+        float translationY = szVar.d.getTranslationY() - this.r;
+        float d1 = pm.d1(false, 0.8f);
+        VelocityTracker velocityTracker = szVar.p0;
+        if (velocityTracker != null) {
+            velocityTracker.computeCurrentVelocity(1000);
+            int i = szVar.q0;
+            VelocityTracker velocityTracker2 = szVar.p0;
+            f = i >= 0 ? velocityTracker2.getYVelocity(i) : velocityTracker2.getYVelocity();
+        }
+        boolean z2 = !szVar.r0 && f >= ((float) pm.M(700.0f)) && translationY >= ((float) pm.M(24.0f));
+        if (f <= (-pm.M(400.0f)) || (translationY < d1 && !z2)) {
+            a();
+            return;
+        }
+        boolean z3 = szVar.N;
+        szVar.N = false;
+        szVar.dismiss();
+        szVar.N = z3;
+        if (szVar.Q) {
+            return;
+        }
+        a();
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return c(motionEvent);
+    }
+
+    @Override // android.view.View
+    public final void onWindowFocusChanged(boolean z) {
+        super.onWindowFocusChanged(z);
+        if (z) {
+            return;
+        }
+        this.s = false;
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void requestDisallowInterceptTouchEvent(boolean z) {
+        if (this.d) {
+            c(null);
+        }
+        super.requestDisallowInterceptTouchEvent(z);
+    }
+
+    @Override // xue
+    public final void updateColors() {
+        f12 f12Var = (f12) this.w;
+        try {
+            f12Var.N();
+            f12Var.o1();
+            int u0 = eve.u0(eve.d5, f12Var.a);
+            t7 t7Var = f12Var.z2;
+            if (t7Var == null || u0 == f12Var.Y3) {
+                return;
+            }
+            f12Var.Y3 = u0;
+            t7Var.setIconColor(u0);
+        } catch (Exception e) {
+            xc4.g(e, true);
+        }
+    }
+
+    @Override // xue
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

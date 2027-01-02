@@ -1,103 +1,51 @@
 // default package
 
-import android.text.Editable;
-import android.text.Html;
-import java.util.ArrayDeque;
-import org.xml.sax.Attributes;
-import org.xml.sax.ContentHandler;
-import org.xml.sax.Locator;
-import org.xml.sax.XMLReader;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class nx2 implements Html.TagHandler, ContentHandler {
-    public ContentHandler a;
-    public Editable b;
-    public final ArrayDeque c = new ArrayDeque();
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class nx2 extends ReplacementSpan {
+    public final /* synthetic */ byte a;
 
-    public nx2(wii wiiVar) {
+    public /* synthetic */ nx2(byte b) {
+        this.a = b;
     }
 
-    public static String a(String str, Attributes attributes) {
-        int length = attributes.getLength();
-        for (int i = 0; i < length; i++) {
-            if (str.equals(attributes.getLocalName(i))) {
-                return attributes.getValue(i);
-            }
-        }
-        return null;
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        byte b = this.a;
     }
 
-    @Override // org.xml.sax.ContentHandler
-    public final void characters(char[] cArr, int i, int i2) {
-        this.a.characters(cArr, i, i2);
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void endDocument() {
-        this.a.endDocument();
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void endElement(String str, String str2, String str3) {
-        if (!((Boolean) this.c.removeLast()).booleanValue()) {
-            this.a.endElement(str, str2, str3);
-        }
-        wii.o(false, str2, this.b, null);
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void endPrefixMapping(String str) {
-        this.a.endPrefixMapping(str);
-    }
-
-    @Override // android.text.Html.TagHandler
-    public final void handleTag(boolean z, String str, Editable editable, XMLReader xMLReader) {
-        if (this.a == null) {
-            this.b = editable;
-            this.a = xMLReader.getContentHandler();
-            xMLReader.setContentHandler(this);
-            this.c.addLast(Boolean.FALSE);
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                return pm.M(16.0f);
+            case 1:
+                return (int) paint.measureText(charSequence, i, i2);
+            case 2:
+                return pm.M(12.0f);
+            case 3:
+                return pm.M(12.0f);
+            default:
+                return pm.M(16.0f);
         }
     }
 
-    @Override // org.xml.sax.ContentHandler
-    public final void ignorableWhitespace(char[] cArr, int i, int i2) {
-        this.a.ignorableWhitespace(cArr, i, i2);
+    private final void a(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 
-    @Override // org.xml.sax.ContentHandler
-    public final void processingInstruction(String str, String str2) {
-        this.a.processingInstruction(str, str2);
+    private final void b(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 
-    @Override // org.xml.sax.ContentHandler
-    public final void setDocumentLocator(Locator locator) {
-        this.a.setDocumentLocator(locator);
+    private final void c(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 
-    @Override // org.xml.sax.ContentHandler
-    public final void skippedEntity(String str) {
-        this.a.skippedEntity(str);
+    private final void d(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 
-    @Override // org.xml.sax.ContentHandler
-    public final void startDocument() {
-        this.a.startDocument();
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void startElement(String str, String str2, String str3, Attributes attributes) {
-        boolean o = wii.o(true, str2, this.b, attributes);
-        this.c.addLast(Boolean.valueOf(o));
-        if (o) {
-            return;
-        }
-        this.a.startElement(str, str2, str3, attributes);
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void startPrefixMapping(String str, String str2) {
-        this.a.startPrefixMapping(str, str2);
+    private final void e(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 }

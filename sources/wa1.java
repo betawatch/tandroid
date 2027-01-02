@@ -1,20 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class wa1 extends d4 {
-    public final /* synthetic */ xa1 n;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.camera.CameraSession;
 
-    public wa1(xa1 xa1Var) {
-        this.n = xa1Var;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class wa1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ CameraController b;
+    public final /* synthetic */ CameraSession c;
+
+    public /* synthetic */ wa1(CameraController cameraController, CameraSession cameraSession, byte b) {
+        this.a = b;
+        this.b = cameraController;
+        this.c = cameraSession;
     }
 
-    @Override // d4
-    public final String i() {
-        va1 va1Var = (va1) this.n.a.get();
-        if (va1Var == null) {
-            return "Completer object has been garbage collected, future will fail soon";
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        CameraSession cameraSession = this.c;
+        CameraController cameraController = this.b;
+        switch (b) {
+            case 0:
+                cameraController.lambda$stopPreview$8(cameraSession);
+                break;
+            default:
+                cameraController.lambda$startPreview$7(cameraSession);
+                break;
         }
-        return "tag=[" + va1Var.a + "]";
     }
 }

@@ -1,38 +1,91 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
+import j$.util.Objects;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class iq5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jq5 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
+public final class iq5 extends rp5 {
+    public Object[] d;
+    public int e;
 
-    public /* synthetic */ iq5(jq5 jq5Var, long j, long j2, byte b) {
-        this.a = b;
-        this.b = jq5Var;
-        this.c = j;
-        this.d = j2;
+    @Override // sp5
+    public final /* bridge */ /* synthetic */ sp5 a(Object obj) {
+        f(obj);
+        return this;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                jq5 jq5Var = this.b;
-                ConcurrentHashMap concurrentHashMap = jq5Var.i.u;
-                String str = jq5Var.a;
-                long j = this.c;
-                long j2 = this.d;
-                concurrentHashMap.put(str, new long[]{j, j2});
-                pm.h3(new iq5(jq5Var, j, j2, (byte) 1));
-                break;
-            default:
-                jq5 jq5Var2 = this.b;
-                ws7.f(jq5Var2.h).k(ws7.Z1, jq5Var2.a, Long.valueOf(this.c), Long.valueOf(this.d));
-                break;
+    public final void f(Object obj) {
+        obj.getClass();
+        if (this.d != null) {
+            int o = jq5.o(this.b);
+            Object[] objArr = this.d;
+            if (o <= objArr.length) {
+                int length = objArr.length - 1;
+                int hashCode = obj.hashCode();
+                int a = syh.a(hashCode);
+                while (true) {
+                    int i = a & length;
+                    Object[] objArr2 = this.d;
+                    Object obj2 = objArr2[i];
+                    if (obj2 == null) {
+                        objArr2[i] = obj;
+                        this.e += hashCode;
+                        c(obj);
+                        return;
+                    } else if (obj2.equals(obj)) {
+                        return;
+                    } else {
+                        a = i + 1;
+                    }
+                }
+            }
         }
+        this.d = null;
+        c(obj);
+    }
+
+    public final void g(Collection collection) {
+        collection.getClass();
+        if (this.d == null) {
+            d(collection);
+            return;
+        }
+        Iterator it = collection.iterator();
+        while (it.hasNext()) {
+            f(it.next());
+        }
+    }
+
+    public final jq5 h() {
+        jq5 p;
+        int i = this.b;
+        if (i == 0) {
+            int i2 = jq5.c;
+            return ka9.s;
+        }
+        if (i == 1) {
+            Object obj = this.a[0];
+            Objects.requireNonNull(obj);
+            int i3 = jq5.c;
+            return new yka(obj);
+        }
+        if (this.d == null || jq5.o(i) != this.d.length) {
+            p = jq5.p(this.b, this.a);
+            this.b = p.size();
+        } else {
+            int i4 = this.b;
+            Object[] objArr = this.a;
+            int length = objArr.length;
+            if (i4 < (length >> 1) + (length >> 2)) {
+                objArr = Arrays.copyOf(objArr, i4);
+            }
+            p = new ka9(this.e, r9.length - 1, this.b, objArr, this.d);
+        }
+        this.c = true;
+        this.d = null;
+        return p;
     }
 }

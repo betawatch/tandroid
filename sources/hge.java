@@ -1,37 +1,61 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final class hge extends TLMethod {
-    private int flags;
-    public qqc reaction;
-    public String title;
+    public int flags;
+    public r2c peer;
+    public String ref;
+    public String to_lang;
+    public String tone;
+    public ArrayList<Integer> id = new ArrayList<>();
+    public ArrayList<g4c> text = new ArrayList<>();
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
+        upd updVar;
+        if (1107532175 != i) {
+            updVar = null;
+        } else {
+            updVar = new upd();
+            updVar.result = new ArrayList<>();
+        }
+        return (upd) TLObject.TLdeserialize("messages.translatedRichMessage", updVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.updateSavedReactionTag";
+        return "messages.translateRichMessage";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1613331948);
-        int flag = TLObject.setFlag(this.flags, 1, this.title != null);
+        outputSerializedData.writeInt32(262611257);
+        int flag = TLObject.setFlag(this.flags, 4, this.tone != null);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.reaction.serializeToStream(outputSerializedData);
+        int flag2 = TLObject.setFlag(flag, 8, this.ref != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.title);
+            this.peer.serializeToStream(outputSerializedData);
+            Vector.serializeInt(outputSerializedData, this.id);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            Vector.serialize(outputSerializedData, this.text);
+        }
+        outputSerializedData.writeString(this.to_lang);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.tone);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.ref);
         }
     }
 }

@@ -1,51 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.util.AbstractMap;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class xui extends osi {
-    public static final xui r = new xui(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
+public final class xui extends hsi {
+    public final /* synthetic */ rig h;
 
-    public xui(int i, Object[] objArr) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xui(rig rigVar) {
         super((byte) 3);
-        this.h = objArr;
-        this.n = i;
-    }
-
-    @Override // osi, pmg
-    public final int c(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // pmg
-    public final int g() {
-        return this.n;
+        this.h = rigVar;
     }
 
     @Override // java.util.List
-    public final Object get(int i) {
-        nli.a(i, this.n);
-        Object obj = this.h[i];
+    public final /* synthetic */ Object get(int i) {
+        rig rigVar = this.h;
+        vmi.a(i, rigVar.r ? 1 : 0);
+        int i2 = i << 1;
+        Object[] objArr = rigVar.n;
+        Object obj = objArr[i2];
         obj.getClass();
-        return obj;
-    }
-
-    @Override // pmg
-    public final int h() {
-        return 0;
-    }
-
-    @Override // pmg
-    public final Object[] k() {
-        return this.h;
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public final int size() {
-        return this.n;
+        return this.h.r ? 1 : 0;
     }
 }

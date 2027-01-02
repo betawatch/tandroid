@@ -1,39 +1,85 @@
 // default package
 
-import android.text.TextUtils;
-import j$.util.Objects;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public class k27 {
-    public final String a;
-    public final int b;
-    public final int c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class k27 extends TextView {
+    public final /* synthetic */ byte a;
 
-    public k27(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ k27(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 5:
+                if (getPaddingLeft() > 0) {
+                    canvas.drawCircle((getPaddingLeft() - pm.M(2.5f)) / 2.0f, pm.M(10.0f), pm.M(2.5f), getPaint());
+                }
+                super.dispatchDraw(canvas);
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
         }
-        if (!(obj instanceof k27)) {
-            return false;
-        }
-        k27 k27Var = (k27) obj;
-        int i = k27Var.c;
-        String str = k27Var.a;
-        int i2 = k27Var.b;
-        int i3 = this.c;
-        String str2 = this.a;
-        int i4 = this.b;
-        return (i4 < 0 || i2 < 0) ? TextUtils.equals(str2, str) && i3 == i : TextUtils.equals(str2, str) && i4 == i2 && i3 == i;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.c));
+    @Override // android.widget.TextView, android.view.View
+    public final CharSequence getAccessibilityClassName() {
+        switch (this.a) {
+            case 4:
+                return Button.class.getName();
+            default:
+                return super.getAccessibilityClassName();
+        }
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(100.0f), TLObject.FLAG_31));
+                break;
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(100.0f), TLObject.FLAG_31));
+                break;
+            case 6:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(pm.M(26.0f)), TLObject.FLAG_30));
+                break;
+            case 8:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        switch (this.a) {
+            case 0:
+                super.setText(lw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            case 7:
+                super.setText(lw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            case 9:
+                super.setText(lw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            default:
+                super.setText(charSequence, bufferType);
+                break;
+        }
     }
 }

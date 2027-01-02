@@ -1,67 +1,68 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.m;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class p88 extends FrameLayout {
-    public final Paint a;
-    public float b;
-    public ata c;
-    public final /* synthetic */ m d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class p88 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ v9b b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p88(m mVar, Context context) {
-        super(context);
-        this.d = mVar;
-        this.a = new Paint(1);
-        setWillNotDraw(false);
+    public /* synthetic */ p88(v9b v9bVar, byte b) {
+        this.a = b;
+        this.b = v9bVar;
     }
 
-    public final void a(boolean z, boolean z2) {
-        ata ataVar = this.c;
-        if (ataVar != null) {
-            ataVar.d();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 0;
+        v9b v9bVar = this.b;
+        switch (b) {
+            case 0:
+                v9bVar.U();
+                break;
+            case 1:
+                v9bVar.g0 = true;
+                v9bVar.k(true);
+                break;
+            case 2:
+                if (v9bVar.J != null) {
+                    l9b l9bVar = v9bVar.w;
+                    if (l9bVar != null) {
+                        fk5.c = true;
+                        l9bVar.setLayerType(2, null);
+                    }
+                    v9bVar.J.addListener(new g9b(v9bVar, b2));
+                    v9bVar.J.setDuration(320L);
+                    v9bVar.J.setInterpolator(q33.h);
+                    v9bVar.J.start();
+                    break;
+                }
+                break;
+            case 3:
+                v9bVar.z0 = null;
+                v9bVar.U();
+                break;
+            case 4:
+                v9bVar.P(true);
+                break;
+            case 5:
+                v9bVar.W();
+                s9b s9bVar = v9bVar.w0;
+                ImageReceiver imageReceiver = s9bVar.b;
+                if (imageReceiver != null) {
+                    imageReceiver.t0(false, true);
+                }
+                ImageReceiver imageReceiver2 = s9bVar.c;
+                if (imageReceiver2 != null) {
+                    imageReceiver2.t0(false, true);
+                    break;
+                }
+                break;
+            default:
+                v9bVar.f();
+                break;
         }
-        float f = z ? 1.0f : 0.0f;
-        if (!z2) {
-            this.b = f;
-            TextView textView = this.d.Y;
-            if (textView != null) {
-                textView.setAlpha((f * 0.2f) + 0.8f);
-            }
-            invalidate();
-            return;
-        }
-        float f2 = this.b;
-        if (f2 == f) {
-            return;
-        }
-        ata ataVar2 = new ata(new dn4(f2 * 100.0f));
-        bta btaVar = new bta(f * 100.0f);
-        btaVar.b(z ? 500.0f : 650.0f);
-        btaVar.a(1.0f);
-        ataVar2.m = btaVar;
-        this.c = ataVar2;
-        ataVar2.b(new e30(this, (byte) 10));
-        this.c.a(new nx0(this, (byte) 7));
-        this.c.h();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int i = ave.I6;
-        m mVar = this.d;
-        canvas.drawColor(mVar.getThemedColor(i));
-        int themedColor = mVar.getThemedColor(ave.Ni);
-        Paint paint = this.a;
-        paint.setColor(themedColor);
-        canvas.drawCircle(rf6.a0 ? getWidth() - pm.M(28.0f) : pm.M(28.0f), -pm.M(28.0f), Math.max(getWidth(), getHeight()) * this.b, paint);
     }
 }

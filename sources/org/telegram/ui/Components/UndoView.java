@@ -33,10 +33,10 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 @Deprecated
 /* loaded from: classes2.dex */
-public class UndoView extends FrameLayout implements tue {
+public class UndoView extends FrameLayout implements xue {
     public static final /* synthetic */ int m0 = 0;
     public final TextPaint H;
     public final Paint I;
@@ -56,18 +56,18 @@ public class UndoView extends FrameLayout implements tue {
     public CharSequence W;
     public byte a;
     public int a0;
-    public final wf1 b;
+    public final qf1 b;
     public final ShapeDrawable b0;
     public final TextView c;
-    public final wue c0;
+    public final ave c0;
     public final TextView d;
     public boolean d0;
     public final ImageView e;
     public final ArrayList e0;
-    public final d79 f;
+    public final p39 f;
     public final ArrayList f0;
     public final ArrayList g0;
-    public final wf0 h;
+    public final vf0 h;
     public int h0;
     public StaticLayout i0;
     public StaticLayout j0;
@@ -80,10 +80,10 @@ public class UndoView extends FrameLayout implements tue {
     public Object x;
     public final int y;
 
-    public UndoView(Context context, org.telegram.ui.ActionBar.e eVar, boolean z, wue wueVar) {
+    public UndoView(Context context, org.telegram.ui.ActionBar.e eVar, boolean z, ave aveVar) {
         super(context);
         this.a = (byte) 0;
-        this.y = zhf.w0;
+        this.y = yhf.w0;
         this.O = -1;
         this.a0 = 1;
         this.e0 = new ArrayList();
@@ -91,32 +91,32 @@ public class UndoView extends FrameLayout implements tue {
         this.g0 = new ArrayList();
         this.h0 = pm.M(8.0f);
         this.k0 = 1.0f;
-        this.c0 = wueVar;
+        this.c0 = aveVar;
         this.s = eVar;
         this.V = z;
-        wf1 wf1Var = new wf1(this, context, wueVar);
-        this.b = wf1Var;
-        wf1Var.setTextSize(1, 15.0f);
-        int i = ave.qj;
-        bwe.X(wf1Var, i, wueVar);
-        int i2 = ave.pj;
-        bwe.G(wf1Var, i2, wueVar);
-        wf1Var.setMovementMethod(new cgf(this));
-        addView(wf1Var, g2i.d(-2, -2.0f, 51, 45.0f, 13.0f, 0.0f, 0.0f));
+        qf1 qf1Var = new qf1(this, context, aveVar);
+        this.b = qf1Var;
+        qf1Var.setTextSize(1, 15.0f);
+        int i = eve.qj;
+        fwe.X(qf1Var, i, aveVar);
+        int i2 = eve.pj;
+        fwe.G(qf1Var, i2, aveVar);
+        qf1Var.setMovementMethod(new bgf(this));
+        addView(qf1Var, f2i.d(-2, -2.0f, 51, 45.0f, 13.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         this.c = textView;
         textView.setTextSize(1, 13.0f);
-        bwe.X(textView, i, wueVar);
-        bwe.G(textView, i2, wueVar);
+        fwe.X(textView, i, aveVar);
+        fwe.G(textView, i2, aveVar);
         textView.setHighlightColor(0);
         textView.setSingleLine(true);
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setMovementMethod(new lm((byte) 0));
-        addView(textView, g2i.d(-2, -2.0f, 51, 58.0f, 27.0f, 8.0f, 0.0f));
-        d79 d79Var = new d79(context);
-        this.f = d79Var;
-        d79Var.setScaleType(ImageView.ScaleType.CENTER);
-        int i3 = ave.oj;
+        addView(textView, f2i.d(-2, -2.0f, 51, 58.0f, 27.0f, 8.0f, 0.0f));
+        p39 p39Var = new p39(context);
+        this.f = p39Var;
+        p39Var.setScaleType(ImageView.ScaleType.CENTER);
+        int i3 = eve.oj;
         i(i3, "info1", true);
         i(i3, "info2", true);
         i(i, "luc12", false);
@@ -132,42 +132,42 @@ public class UndoView extends FrameLayout implements tue {
         i(i, "luc2", false);
         i(i, "luc1", false);
         i(i, "Oval", false);
-        addView(d79Var, g2i.d(54, -2.0f, 19, 3.0f, 0.0f, 0.0f, 0.0f));
-        wf0 wf0Var = new wf0(context);
-        this.h = wf0Var;
-        wf0Var.setRoundRadius(pm.M(15.0f));
-        addView(wf0Var, g2i.d(30, 30.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f));
+        addView(p39Var, f2i.d(54, -2.0f, 19, 3.0f, 0.0f, 0.0f, 0.0f));
+        vf0 vf0Var = new vf0(context);
+        this.h = vf0Var;
+        vf0Var.setRoundRadius(pm.M(15.0f));
+        addView(vf0Var, f2i.d(30, 30.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         this.n = linearLayout;
         linearLayout.setOrientation(0);
-        linearLayout.setBackground(ave.W(ave.u0(i2, wueVar) & 587202559, pm.M(2.0f), pm.M(2.0f)));
-        addView(linearLayout, g2i.d(-2, -2.0f, 21, 0.0f, 0.0f, 11.0f, 0.0f));
-        linearLayout.setOnClickListener(new agf(this, (byte) 0));
+        linearLayout.setBackground(eve.W(eve.u0(i2, aveVar) & 587202559, pm.M(2.0f), pm.M(2.0f)));
+        addView(linearLayout, f2i.d(-2, -2.0f, 21, 0.0f, 0.0f, 11.0f, 0.0f));
+        linearLayout.setOnClickListener(new zff(this, (byte) 0));
         ImageView imageView = new ImageView(context);
         this.e = imageView;
         imageView.setImageResource(R.drawable.chats_undo);
-        bwe.s(imageView, i2, wueVar, PorterDuff.Mode.MULTIPLY);
-        linearLayout.addView(imageView, g2i.t(-2, -2, 19, 4, 4, 0, 4));
+        fwe.s(imageView, i2, aveVar, PorterDuff.Mode.MULTIPLY);
+        linearLayout.addView(imageView, f2i.t(-2, -2, 19, 4, 4, 0, 4));
         TextView textView2 = new TextView(context);
         this.d = textView2;
-        os2.t(textView2, 1, 14.0f);
-        qp8.y(textView2, i2, wueVar, null, 2131743298);
-        linearLayout.addView(textView2, g2i.t(-2, -2, 19, 6, 4, 8, 4));
+        sr2.s(textView2, 1, 14.0f);
+        qm8.y(textView2, i2, aveVar, null, 2131743236);
+        linearLayout.addView(textView2, f2i.t(-2, -2, 19, 6, 4, 8, 4));
         this.J = new RectF(pm.M(15.0f), pm.M(15.0f), pm.M(33.0f), pm.M(33.0f));
         Paint paint = new Paint(1);
         this.I = paint;
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(pm.M(2.0f));
         paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setColor(ave.u0(i, wueVar));
+        paint.setColor(eve.u0(i, aveVar));
         TextPaint textPaint = new TextPaint(1);
         this.H = textPaint;
         textPaint.setTextSize(pm.M(12.0f));
         textPaint.setTypeface(pm.o());
-        textPaint.setColor(ave.u0(i, wueVar));
+        textPaint.setColor(eve.u0(i, aveVar));
         setWillNotDraw(false);
-        this.b0 = ave.Z(pm.M(10.0f), ave.u0(i3, wueVar));
-        setOnTouchListener(new n42((byte) 29));
+        this.b0 = eve.Z(pm.M(10.0f), eve.u0(i3, aveVar));
+        setOnTouchListener(new a42((byte) 29));
         setVisibility(4);
     }
 
@@ -175,9 +175,9 @@ public class UndoView extends FrameLayout implements tue {
         return true;
     }
 
-    @Override // tue
+    @Override // xue
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ave.oj));
+        hashSet.add(Integer.valueOf(eve.oj));
     }
 
     public final boolean c() {
@@ -187,7 +187,7 @@ public class UndoView extends FrameLayout implements tue {
         if (i2 == 11 || i2 == 24 || i2 == 6 || i2 == 3 || i2 == 5 || i2 == 13 || i2 == 14 || i2 == 74) {
             return true;
         }
-        if ((i2 == 7 && gg7.w1(this.y).L0.isEmpty()) || (i = this.O) == 83 || i == 85) {
+        if ((i2 == 7 && rd7.w1(this.y).L0.isEmpty()) || (i = this.O) == 83 || i == 85) {
             return true;
         }
         return i == 88 && (obj = this.x) != null && ((Integer) obj).intValue() > 0;
@@ -216,22 +216,22 @@ public class UndoView extends FrameLayout implements tue {
             if (i2 == 0 || i2 == 1 || i2 == 95 || i2 == 26 || i2 == 27) {
                 for (int i3 = 0; i3 < this.P.size(); i3++) {
                     long longValue = ((Long) this.P.get(i3)).longValue();
-                    gg7 w1 = gg7.w1(this.y);
+                    rd7 w1 = rd7.w1(this.y);
                     int i4 = this.O;
                     boolean z2 = i4 == 0 || i4 == 26;
-                    qub qubVar = (qub) w1.W.f(longValue);
-                    if (qubVar != null) {
+                    krb krbVar = (krb) w1.W.f(longValue);
+                    if (krbVar != null) {
                         if (z2) {
                             w1.A0.l(longValue);
                         } else {
                             w1.z0.l(longValue);
                             if (!z) {
-                                w1.y.add(qubVar);
+                                w1.y.add(krbVar);
                                 w1.m5(null);
                             }
                         }
                         if (!z) {
-                            w1.getNotificationCenter().k(ws7.r, Boolean.TRUE);
+                            w1.getNotificationCenter().k(jq7.r, Boolean.TRUE);
                         }
                     }
                     g(longValue, this.O);
@@ -252,7 +252,7 @@ public class UndoView extends FrameLayout implements tue {
                 animatorSet.setDuration(180L);
             }
             animatorSet.setInterpolator(new DecelerateInterpolator());
-            animatorSet.addListener(new msa(this, (byte) 24));
+            animatorSet.addListener(new qna(this, (byte) 24));
             animatorSet.start();
         }
     }
@@ -301,16 +301,16 @@ public class UndoView extends FrameLayout implements tue {
 
     public final void h(int i, int i2) {
         this.d0 = true;
-        ave.B1(-115203550, this.b0);
-        wf1 wf1Var = this.b;
-        bwe.q(wf1Var);
-        int i3 = ave.pj;
-        wue wueVar = this.c0;
-        bwe.G(wf1Var, i3, wueVar);
+        eve.B1(-115203550, this.b0);
+        qf1 qf1Var = this.b;
+        fwe.q(qf1Var);
+        int i3 = eve.pj;
+        ave aveVar = this.c0;
+        fwe.G(qf1Var, i3, aveVar);
         TextView textView = this.c;
-        bwe.q(textView);
-        bwe.G(textView, i3, wueVar);
-        wf1Var.setTextColor(-1);
+        fwe.q(textView);
+        fwe.G(textView, i3, aveVar);
+        qf1Var.setTextColor(-1);
         textView.setTextColor(-1);
         ArrayList arrayList = this.e0;
         int indexOf = arrayList.indexOf("info1");
@@ -327,9 +327,9 @@ public class UndoView extends FrameLayout implements tue {
             arrayList3.remove(indexOf2);
             arrayList2.remove(indexOf2);
         }
-        d79 d79Var = this.f;
-        d79Var.h(-14540254, "info1");
-        d79Var.h(-14540254, "info2");
+        p39 p39Var = this.f;
+        p39Var.h(-14540254, "info1");
+        p39Var.h(-14540254, "info2");
     }
 
     public final void i(int i, String str, boolean z) {
@@ -345,7 +345,7 @@ public class UndoView extends FrameLayout implements tue {
             arrayList3.add(Integer.valueOf(i));
             arrayList2.add(Boolean.valueOf(z));
         }
-        int u0 = ave.u0(i, this.c0);
+        int u0 = eve.u0(i, this.c0);
         if (z) {
             u0 |= -16777216;
         }
@@ -392,7 +392,7 @@ public class UndoView extends FrameLayout implements tue {
     */
     public final void n(ArrayList arrayList, int i, Object obj, Object obj2, Runnable runnable, Runnable runnable2) {
         MovementMethod movementMethod;
-        wf1 wf1Var;
+        qf1 qf1Var;
         TextView textView;
         int i2;
         boolean z;
@@ -426,45 +426,45 @@ public class UndoView extends FrameLayout implements tue {
         this.w = obj;
         this.x = obj2;
         this.S = SystemClock.elapsedRealtime();
-        String L02 = rf6.L0(2131743298);
+        String L02 = md6.L0(2131743236);
         TextView textView2 = this.d;
         textView2.setText(L02);
         ImageView imageView = this.e;
         imageView.setVisibility(0);
-        d79 d79Var = this.f;
-        d79Var.setPadding(0, 0, 0, 0);
-        d79Var.setScaleX(1.0f);
-        d79Var.setScaleY(1.0f);
-        wf1 wf1Var2 = this.b;
-        wf1Var2.setTextSize(1, 15.0f);
-        wf0 wf0Var = this.h;
-        wf0Var.setVisibility(8);
-        wf1Var2.setGravity(51);
+        p39 p39Var = this.f;
+        p39Var.setPadding(0, 0, 0, 0);
+        p39Var.setScaleX(1.0f);
+        p39Var.setScaleY(1.0f);
+        qf1 qf1Var2 = this.b;
+        qf1Var2.setTextSize(1, 15.0f);
+        vf0 vf0Var = this.h;
+        vf0Var.setVisibility(8);
+        qf1Var2.setGravity(51);
         TextView textView3 = this.c;
         ((FrameLayout.LayoutParams) textView3.getLayoutParams()).leftMargin = pm.M(58.0f);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) wf1Var2.getLayoutParams();
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) qf1Var2.getLayoutParams();
         layoutParams.height = -2;
         layoutParams.topMargin = pm.M(13.0f);
         layoutParams.bottomMargin = 0;
-        d79Var.setScaleType(ImageView.ScaleType.CENTER);
-        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) d79Var.getLayoutParams();
+        p39Var.setScaleType(ImageView.ScaleType.CENTER);
+        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) p39Var.getLayoutParams();
         layoutParams2.gravity = 19;
         layoutParams2.bottomMargin = 0;
         layoutParams2.topMargin = 0;
         layoutParams2.leftMargin = pm.M(3.0f);
         layoutParams2.width = pm.M(54.0f);
         layoutParams2.height = -2;
-        wf1Var2.setMinHeight(0);
+        qf1Var2.setMinHeight(0);
         if ((runnable == null && runnable2 == null) || i == 83) {
-            setOnClickListener(new agf(this, (byte) 1));
+            setOnClickListener(new zff(this, (byte) 1));
             movementMethod = null;
             setOnTouchListener(null);
         } else {
             setOnClickListener(null);
-            setOnTouchListener(new bgf((byte) 0));
+            setOnTouchListener(new agf((byte) 0));
             movementMethod = null;
         }
-        wf1Var2.setMovementMethod(movementMethod);
+        qf1Var2.setMovementMethod(movementMethod);
         boolean f = f();
         LinearLayout linearLayout = this.n;
         int i8 = this.y;
@@ -472,125 +472,125 @@ public class UndoView extends FrameLayout implements tue {
         if (f) {
             if (i == 83) {
                 textView3.setSingleLine(false);
-                X2 = rf6.L0(2131744774);
-                CharSequence U2 = pm.U2(rf6.L0(2131744773), runnable);
+                X2 = md6.L0(2131744773);
+                CharSequence U2 = pm.U2(md6.L0(2131744772), runnable);
                 this.Q = null;
                 this.K = 4000L;
                 L0 = U2;
                 i4 = R.raw.sound_download;
             } else if (i == 74) {
                 textView3.setSingleLine(false);
-                X2 = rf6.L0(2131745751);
-                L0 = rf6.Y(2131745736, "ReportSentInfo", new Object[0]);
+                X2 = md6.L0(2131745751);
+                L0 = md6.Y(2131745736, "ReportSentInfo", new Object[0]);
                 this.K = 4000L;
                 i4 = R.raw.ic_admin;
             } else {
                 if (i == 34) {
-                    s8d s8dVar = (s8d) obj;
-                    SpannableStringBuilder X22 = gd2.W((iqb) obj2) ? pm.X2(rf6.Y(2131742887, "VoipChannelInvitedUser", iif.j(s8dVar))) : pm.X2(rf6.Y(2131742779, "VoipGroupInvitedUser", iif.j(s8dVar)));
-                    nd0 nd0Var = new nd0();
-                    nd0Var.s(pm.M(12.0f));
-                    nd0Var.p(s8dVar);
-                    wf0Var.g(s8dVar, nd0Var);
-                    wf0Var.setVisibility(0);
+                    w8d w8dVar = (w8d) obj;
+                    SpannableStringBuilder X22 = lc2.W((jlb) obj2) ? pm.X2(md6.Y(2131742825, "VoipChannelInvitedUser", hif.j(w8dVar))) : pm.X2(md6.Y(2131742717, "VoipGroupInvitedUser", hif.j(w8dVar)));
+                    md0 md0Var = new md0();
+                    md0Var.s(pm.M(12.0f));
+                    md0Var.p(w8dVar);
+                    vf0Var.h(w8dVar, md0Var);
+                    vf0Var.setVisibility(0);
                     this.K = 3000L;
                     X2 = X22;
                 } else if (i == 44) {
-                    iqb iqbVar = (iqb) obj2;
-                    if (obj instanceof s8d) {
-                        s8d s8dVar2 = (s8d) obj;
-                        X2 = gd2.W(iqbVar) ? pm.X2(rf6.Z(2131742858, iif.j(s8dVar2))) : pm.X2(rf6.Z(2131742835, iif.j(s8dVar2)));
-                    } else if (obj instanceof iqb) {
-                        boolean W = gd2.W(iqbVar);
-                        String str2 = ((iqb) obj).title;
-                        X2 = W ? pm.X2(rf6.Z(2131742895, str2)) : pm.X2(rf6.Z(2131742852, str2));
+                    jlb jlbVar = (jlb) obj2;
+                    if (obj instanceof w8d) {
+                        w8d w8dVar2 = (w8d) obj;
+                        X2 = lc2.W(jlbVar) ? pm.X2(md6.Z(2131742796, hif.j(w8dVar2))) : pm.X2(md6.Z(2131742773, hif.j(w8dVar2)));
+                    } else if (obj instanceof jlb) {
+                        boolean W = lc2.W(jlbVar);
+                        String str2 = ((jlb) obj).title;
+                        X2 = W ? pm.X2(md6.Z(2131742833, str2)) : pm.X2(md6.Z(2131742790, str2));
                     } else {
                         X2 = "";
                     }
-                    nd0 nd0Var2 = new nd0();
-                    nd0Var2.s(pm.M(12.0f));
+                    md0 md0Var2 = new md0();
+                    md0Var2.s(pm.M(12.0f));
                     TLObject tLObject = (TLObject) obj;
-                    nd0Var2.q(tLObject);
-                    wf0Var.g(tLObject, nd0Var2);
-                    wf0Var.setVisibility(0);
+                    md0Var2.q(tLObject);
+                    vf0Var.h(tLObject, md0Var2);
+                    vf0Var.setVisibility(0);
                     this.K = 3000L;
                 } else if (i == 37) {
-                    nd0 nd0Var3 = new nd0();
-                    nd0Var3.s(pm.M(12.0f));
-                    if (obj instanceof s8d) {
-                        s8d s8dVar3 = (s8d) obj;
-                        nd0Var3.p(s8dVar3);
-                        wf0Var.g(s8dVar3, nd0Var3);
-                        str = uv2.o(s8dVar3.first_name, s8dVar3.last_name);
+                    md0 md0Var3 = new md0();
+                    md0Var3.s(pm.M(12.0f));
+                    if (obj instanceof w8d) {
+                        w8d w8dVar3 = (w8d) obj;
+                        md0Var3.p(w8dVar3);
+                        vf0Var.h(w8dVar3, md0Var3);
+                        str = wu2.o(w8dVar3.first_name, w8dVar3.last_name);
                     } else {
-                        iqb iqbVar2 = (iqb) obj;
-                        nd0Var3.o(iqbVar2);
-                        wf0Var.g(iqbVar2, nd0Var3);
-                        str = iqbVar2.title;
+                        jlb jlbVar2 = (jlb) obj;
+                        md0Var3.o(jlbVar2);
+                        vf0Var.h(jlbVar2, md0Var3);
+                        str = jlbVar2.title;
                     }
-                    if (gd2.W((iqb) obj2)) {
+                    if (lc2.W((jlb) obj2)) {
                         i5 = 0;
-                        X2 = pm.X2(rf6.Y(2131742859, "VoipChannelUserChanged", str));
+                        X2 = pm.X2(md6.Y(2131742797, "VoipChannelUserChanged", str));
                     } else {
                         i5 = 0;
-                        X2 = pm.X2(rf6.Y(2131742720, "VoipGroupUserChanged", str));
+                        X2 = pm.X2(md6.Y(2131742658, "VoipGroupUserChanged", str));
                     }
-                    wf0Var.setVisibility(i5);
+                    vf0Var.setVisibility(i5);
                     this.K = 3000L;
                 } else {
                     if (i == 33) {
-                        X2 = rf6.L0(2131742797);
+                        X2 = md6.L0(2131742735);
                         this.K = 3000L;
-                        wf1Var = wf1Var2;
+                        qf1Var = qf1Var2;
                         i4 = R.raw.voip_invite;
                     } else {
                         byte b = 9;
                         if (i == 77) {
                             X2 = (CharSequence) obj;
                             this.K = 5000L;
-                            if (this.s == null || !(obj2 instanceof fac)) {
-                                wf1Var = wf1Var2;
+                            if (this.s == null || !(obj2 instanceof a9c)) {
+                                qf1Var = qf1Var2;
                             } else {
                                 setOnTouchListener(null);
-                                wf1Var = wf1Var2;
-                                wf1Var.setMovementMethod(null);
-                                setOnClickListener(new kpe(this, (fac) obj2, b));
+                                qf1Var = qf1Var2;
+                                qf1Var.setMovementMethod(null);
+                                setOnClickListener(new ppe(this, (a9c) obj2, b));
                             }
                             i4 = R.raw.payment_success;
                         } else {
-                            wf1Var = wf1Var2;
+                            qf1Var = qf1Var2;
                             if (i == 30) {
-                                X2 = pm.X2(rf6.Y(2131742722, "VoipGroupUserCantNowSpeak", obj instanceof s8d ? iif.j((s8d) obj) : ((iqb) obj).title));
+                                X2 = pm.X2(md6.Y(2131742660, "VoipGroupUserCantNowSpeak", obj instanceof w8d ? hif.j((w8d) obj) : ((jlb) obj).title));
                                 this.K = 3000L;
                             } else if (i == 35) {
-                                X2 = pm.X2(rf6.Y(2131742721, "VoipGroupUserCantNowSpeakForYou", obj instanceof s8d ? iif.j((s8d) obj) : obj instanceof iqb ? ((iqb) obj).title : ""));
+                                X2 = pm.X2(md6.Y(2131742659, "VoipGroupUserCantNowSpeakForYou", obj instanceof w8d ? hif.j((w8d) obj) : obj instanceof jlb ? ((jlb) obj).title : ""));
                                 this.K = 3000L;
                             } else {
                                 if (i == 31) {
-                                    X2 = pm.X2(rf6.Y(2131742724, "VoipGroupUserCanNowSpeak", obj instanceof s8d ? iif.j((s8d) obj) : ((iqb) obj).title));
+                                    X2 = pm.X2(md6.Y(2131742662, "VoipGroupUserCanNowSpeak", obj instanceof w8d ? hif.j((w8d) obj) : ((jlb) obj).title));
                                     this.K = 3000L;
                                 } else if (i == 38) {
-                                    X2 = obj instanceof iqb ? pm.X2(rf6.Y(2131742712, "VoipGroupYouCanNowSpeakIn", ((iqb) obj).title)) : pm.X2(rf6.L0(2131742713));
+                                    X2 = obj instanceof jlb ? pm.X2(md6.Y(2131742650, "VoipGroupYouCanNowSpeakIn", ((jlb) obj).title)) : pm.X2(md6.L0(2131742651));
                                     this.K = 3000L;
                                     i4 = R.raw.voip_allow_talk;
                                 } else if (i == 42) {
-                                    X2 = gd2.W((iqb) obj) ? pm.X2(rf6.L0(2131742868)) : pm.X2(rf6.L0(2131742743));
+                                    X2 = lc2.W((jlb) obj) ? pm.X2(md6.L0(2131742806)) : pm.X2(md6.L0(2131742681));
                                     this.K = 3000L;
                                     i4 = R.raw.ic_mute;
                                 } else if (i == 43) {
-                                    X2 = gd2.W((iqb) obj) ? pm.X2(rf6.L0(2131742867)) : pm.X2(rf6.L0(2131742742));
+                                    X2 = lc2.W((jlb) obj) ? pm.X2(md6.L0(2131742805)) : pm.X2(md6.L0(2131742680));
                                     this.K = 3000L;
                                     i4 = R.raw.ic_unmute;
                                 } else {
                                     int i10 = this.O;
                                     if (i10 == 39 || i10 == 100) {
-                                        X2 = pm.X2(rf6.L0(i10 == 39 ? 2131742805 : 2131742716));
+                                        X2 = pm.X2(md6.L0(i10 == 39 ? 2131742743 : 2131742654));
                                         this.K = 3000L;
                                         i4 = R.raw.voip_record_start;
                                     } else if (i10 == 40 || i10 == 101) {
-                                        String L03 = rf6.L0(i10 == 40 ? 2131742806 : 2131742717);
+                                        String L03 = md6.L0(i10 == 40 ? 2131742744 : 2131742655);
                                         this.K = 4000L;
-                                        wf1Var.setMovementMethod(new lm((byte) 0));
+                                        qf1Var.setMovementMethod(new lm((byte) 0));
                                         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(L03);
                                         int indexOf = L03.indexOf("**");
                                         int lastIndexOf = L03.lastIndexOf("**");
@@ -598,84 +598,84 @@ public class UndoView extends FrameLayout implements tue {
                                             spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 2, (CharSequence) "");
                                             spannableStringBuilder.replace(indexOf, indexOf + 2, (CharSequence) "");
                                             try {
-                                                spannableStringBuilder.setSpan(new eff("tg://openmessage?user_id=" + zhf.h(i8).e()), indexOf, lastIndexOf - 2, 33);
+                                                spannableStringBuilder.setSpan(new dff("tg://openmessage?user_id=" + yhf.h(i8).e()), indexOf, lastIndexOf - 2, 33);
                                             } catch (Exception e) {
-                                                qe4.f(e);
+                                                xc4.f(e);
                                             }
                                         }
                                         i4 = R.raw.voip_record_saved;
                                         X2 = spannableStringBuilder;
                                     } else if (i == 36) {
-                                        X2 = pm.X2(rf6.Y(2131742723, "VoipGroupUserCanNowSpeakForYou", obj instanceof s8d ? iif.j((s8d) obj) : ((iqb) obj).title));
+                                        X2 = pm.X2(md6.Y(2131742661, "VoipGroupUserCanNowSpeakForYou", obj instanceof w8d ? hif.j((w8d) obj) : ((jlb) obj).title));
                                         this.K = 3000L;
                                     } else if (i == 32 || i == 102) {
-                                        String j2 = obj instanceof s8d ? iif.j((s8d) obj) : ((iqb) obj).title;
-                                        X2 = i == 102 ? pm.X2(rf6.Z(2131742832, j2)) : pm.X2(rf6.Z(2131742752, j2));
+                                        String j2 = obj instanceof w8d ? hif.j((w8d) obj) : ((jlb) obj).title;
+                                        X2 = i == 102 ? pm.X2(md6.Z(2131742770, j2)) : pm.X2(md6.Z(2131742690, j2));
                                         this.K = 3000L;
                                         i4 = R.raw.ic_ban;
                                     } else if (i == 9 || i == 10) {
-                                        s8d s8dVar4 = (s8d) obj;
-                                        X2 = i == 9 ? pm.X2(rf6.Y(2131751218, "EditAdminTransferChannelToast", iif.j(s8dVar4))) : pm.X2(rf6.Y(2131751217, "EditAdminTransferGroupToast", iif.j(s8dVar4)));
+                                        w8d w8dVar4 = (w8d) obj;
+                                        X2 = i == 9 ? pm.X2(md6.Y(2131751218, "EditAdminTransferChannelToast", hif.j(w8dVar4))) : pm.X2(md6.Y(2131751217, "EditAdminTransferGroupToast", hif.j(w8dVar4)));
                                         i4 = R.raw.contact_check;
                                     } else {
                                         if (i == 8) {
-                                            X2 = rf6.Y(2131747366, "NowInContacts", iif.j((s8d) obj));
+                                            X2 = md6.Y(2131747366, "NowInContacts", hif.j((w8d) obj));
                                         } else if (i == 87) {
-                                            X2 = rf6.Z(2131746141, new Object[0]);
+                                            X2 = md6.Z(2131746141, new Object[0]);
                                         } else if (i == 22) {
-                                            if (nth.D(longValue)) {
-                                                X2 = obj == null ? rf6.L0(2131748316) : rf6.L0(2131748315);
+                                            if (pth.D(longValue)) {
+                                                X2 = obj == null ? md6.L0(2131748316) : md6.L0(2131748315);
                                             } else {
-                                                iqb O0 = gg7.w1(zhf.w0).O0(Long.valueOf(-longValue));
-                                                X2 = (!gd2.T(O0) || O0.megagroup) ? obj == null ? rf6.L0(2131748318) : rf6.L0(2131748317) : obj == null ? rf6.L0(2131748320) : rf6.L0(2131748319);
+                                                jlb O0 = rd7.w1(yhf.w0).O0(Long.valueOf(-longValue));
+                                                X2 = (!lc2.T(O0) || O0.megagroup) ? obj == null ? md6.L0(2131748318) : md6.L0(2131748317) : obj == null ? md6.L0(2131748320) : md6.L0(2131748319);
                                             }
                                         } else if (i == 23) {
-                                            X2 = rf6.L0(2131752118);
+                                            X2 = md6.L0(2131752118);
                                         } else {
                                             if (i == 6) {
-                                                X2 = rf6.L0(2131754122);
-                                                L0 = rf6.L0(2131754121);
+                                                X2 = md6.L0(2131754122);
+                                                L0 = md6.L0(2131754121);
                                                 i4 = R.raw.chats_swipearchive;
                                                 i9 = 48;
                                             } else {
                                                 if (i10 == 13) {
-                                                    X2 = rf6.L0(2131745975);
-                                                    L0 = rf6.L0(2131745974);
+                                                    X2 = md6.L0(2131745975);
+                                                    L0 = md6.L0(2131745974);
                                                     i4 = R.raw.wallet_congrats;
                                                 } else {
                                                     if (i10 != 14) {
                                                         if (i == 7) {
-                                                            X2 = rf6.L0(2131754105);
-                                                            if (gg7.w1(i8).L0.isEmpty()) {
-                                                                L0 = rf6.L0(2131754104);
+                                                            X2 = md6.L0(2131754105);
+                                                            if (rd7.w1(i8).L0.isEmpty()) {
+                                                                L0 = md6.L0(2131754104);
                                                                 i4 = R.raw.chats_infotip;
                                                             }
                                                             L0 = null;
                                                             i4 = R.raw.chats_infotip;
                                                         } else if (i == 20 || i == 21) {
-                                                            mf7 mf7Var = (mf7) obj2;
-                                                            Spannable Q5 = z77.Q5(wx3.l(mf7Var.b, wf1Var.getPaint().getFontMetricsInt(), false), mf7Var.c, wf1Var.getPaint().getFontMetricsInt(), false);
-                                                            this.a = mf7Var.n ? (byte) 26 : (byte) 0;
+                                                            xc7 xc7Var = (xc7) obj2;
+                                                            Spannable Q5 = n57.Q5(lw3.l(xc7Var.b, qf1Var.getPaint().getFontMetricsInt(), false), xc7Var.c, qf1Var.getPaint().getFontMetricsInt(), false);
+                                                            this.a = xc7Var.n ? (byte) 26 : (byte) 0;
                                                             if (longValue != 0) {
-                                                                if (nth.B(longValue)) {
-                                                                    longValue = gg7.w1(i8).c1(Integer.valueOf(nth.h(longValue))).user_id;
+                                                                if (pth.B(longValue)) {
+                                                                    longValue = rd7.w1(i8).c1(Integer.valueOf(pth.h(longValue))).user_id;
                                                                 }
-                                                                if (nth.D(longValue)) {
-                                                                    s8d b2 = gg7.w1(i8).b2(Long.valueOf(longValue));
-                                                                    String j3 = iif.j(b2);
-                                                                    if (iif.D(b2)) {
-                                                                        j3 = rf6.L0(2131745430);
-                                                                    } else if (iif.B(b2)) {
-                                                                        j3 = rf6.L0(2131745795);
+                                                                if (pth.D(longValue)) {
+                                                                    w8d b2 = rd7.w1(i8).b2(Long.valueOf(longValue));
+                                                                    String j3 = hif.j(b2);
+                                                                    if (hif.D(b2)) {
+                                                                        j3 = md6.L0(2131745430);
+                                                                    } else if (hif.B(b2)) {
+                                                                        j3 = md6.L0(2131745795);
                                                                     }
-                                                                    W22 = i == 20 ? pm.W2(rf6.U(2131750616, j3, Q5)) : pm.W2(rf6.U(2131750615, j3, Q5));
+                                                                    W22 = i == 20 ? pm.W2(md6.U(2131750616, j3, Q5)) : pm.W2(md6.U(2131750615, j3, Q5));
                                                                 } else {
-                                                                    iqb O02 = gg7.w1(i8).O0(Long.valueOf(-longValue));
-                                                                    W22 = i == 20 ? pm.W2(rf6.U(2131750722, O02.title, Q5)) : pm.W2(rf6.U(2131750721, O02.title, Q5));
+                                                                    jlb O02 = rd7.w1(i8).O0(Long.valueOf(-longValue));
+                                                                    W22 = i == 20 ? pm.W2(md6.U(2131750722, O02.title, Q5)) : pm.W2(md6.U(2131750721, O02.title, Q5));
                                                                 }
                                                                 W2 = W22;
                                                             } else {
-                                                                W2 = i == 20 ? pm.W2(rf6.U(2131750718, rf6.G(((Integer) obj).intValue(), "ChatsSelected", new Object[0]), Q5)) : pm.W2(rf6.U(2131750717, rf6.G(((Integer) obj).intValue(), "ChatsSelected", new Object[0]), Q5));
+                                                                W2 = i == 20 ? pm.W2(md6.U(2131750718, md6.G(((Integer) obj).intValue(), "ChatsSelected", new Object[0]), Q5)) : pm.W2(md6.U(2131750717, md6.G(((Integer) obj).intValue(), "ChatsSelected", new Object[0]), Q5));
                                                             }
                                                             i4 = i == 20 ? R.raw.folder_in : R.raw.folder_out;
                                                             X2 = W2;
@@ -683,26 +683,26 @@ public class UndoView extends FrameLayout implements tue {
                                                             X2 = this.W;
                                                             i4 = R.raw.ic_delete;
                                                         } else if (i == 82) {
-                                                            X2 = rf6.L0(((ds6) obj).b ? 2131753907 : 2131753912);
+                                                            X2 = md6.L0(((vp6) obj).b ? 2131753907 : 2131753912);
                                                             i4 = 0;
                                                         } else if (i == 78 || i == 79) {
                                                             int intValue = ((Integer) obj).intValue();
-                                                            X2 = i == 78 ? rf6.G(intValue, "PinnedDialogsCount", new Object[0]) : rf6.G(intValue, "UnpinnedDialogsCount", new Object[0]);
+                                                            X2 = i == 78 ? md6.G(intValue, "PinnedDialogsCount", new Object[0]) : md6.G(intValue, "UnpinnedDialogsCount", new Object[0]);
                                                             i4 = this.O == 78 ? R.raw.ic_pin : R.raw.ic_unpin;
                                                             if (obj2 instanceof Integer) {
                                                                 this.K = ((Integer) obj2).intValue();
                                                             }
                                                         } else {
-                                                            X2 = i == 3 ? rf6.L0(2131752170) : rf6.L0(2131752104);
-                                                            if (gg7.w1(i8).L0.isEmpty()) {
-                                                                L0 = rf6.L0(2131752169);
+                                                            X2 = i == 3 ? md6.L0(2131752170) : md6.L0(2131752104);
+                                                            if (rd7.w1(i8).L0.isEmpty()) {
+                                                                L0 = md6.L0(2131752169);
                                                                 i4 = R.raw.chats_infotip;
                                                             }
                                                             L0 = null;
                                                             i4 = R.raw.chats_infotip;
                                                         }
                                                         StringBuilder sb = new StringBuilder();
-                                                        sb.append((Object) wf1Var.getText());
+                                                        sb.append((Object) qf1Var.getText());
                                                         sb.append(textView3.getVisibility() == 0 ? ". " + ((Object) textView3.getText()) : "");
                                                         pm.k2(sb.toString());
                                                         if (!e()) {
@@ -710,7 +710,7 @@ public class UndoView extends FrameLayout implements tue {
                                                             if (measuredWidth == 0) {
                                                                 measuredWidth = pm.q.x;
                                                             }
-                                                            measureChildWithMargins(textView3, qp8.g(16.0f, measuredWidth, TLObject.FLAG_30), 0, 0, 0);
+                                                            measureChildWithMargins(textView3, qm8.g(16.0f, measuredWidth, TLObject.FLAG_30), 0, 0, 0);
                                                             this.r = pm.M(37.0f) + textView3.getMeasuredHeight();
                                                         } else if (c()) {
                                                             this.r = pm.M(52.0f);
@@ -720,8 +720,8 @@ public class UndoView extends FrameLayout implements tue {
                                                             if (measuredWidth2 <= 0) {
                                                                 measuredWidth2 = pm.q.x;
                                                             }
-                                                            View view = wf1Var;
-                                                            measureChildWithMargins(view, qp8.g(16.0f, measuredWidth2, TLObject.FLAG_30), 0, 0, 0);
+                                                            View view = qf1Var;
+                                                            measureChildWithMargins(view, qm8.g(16.0f, measuredWidth2, TLObject.FLAG_30), 0, 0, 0);
                                                             int measuredHeight = view.getMeasuredHeight();
                                                             int i11 = this.O;
                                                             int M2 = pm.M((i11 == 16 || i11 == 17 || i11 == 18 || i11 == 84 || i11 == 86) ? 14.0f : 28.0f) + measuredHeight;
@@ -748,23 +748,23 @@ public class UndoView extends FrameLayout implements tue {
                                                         }
                                                         return;
                                                     }
-                                                    X2 = rf6.L0(2131745973);
-                                                    L0 = rf6.L0(2131745972);
+                                                    X2 = md6.L0(2131745973);
+                                                    L0 = md6.L0(2131745972);
                                                     i4 = R.raw.wallet_science;
                                                 }
                                                 i9 = 44;
                                             }
-                                            wf1Var.setText(X2);
+                                            qf1Var.setText(X2);
                                             if (i4 == 0) {
-                                                d79Var.e(i4, i9, i9);
-                                                a79 animatedDrawable = d79Var.getAnimatedDrawable();
+                                                p39Var.e(i4, i9, i9);
+                                                n39 animatedDrawable = p39Var.getAnimatedDrawable();
                                                 animatedDrawable.h = false;
                                                 animatedDrawable.L(animatedDrawable.o());
-                                                d79Var.setVisibility(0);
-                                                d79Var.setProgress(0.0f);
-                                                d79Var.d();
+                                                p39Var.setVisibility(0);
+                                                p39Var.setProgress(0.0f);
+                                                p39Var.d();
                                             } else {
-                                                d79Var.setVisibility(8);
+                                                p39Var.setVisibility(8);
                                             }
                                             if (L0 == null) {
                                                 layoutParams.leftMargin = pm.M(58.0f);
@@ -773,8 +773,8 @@ public class UndoView extends FrameLayout implements tue {
                                                 ((FrameLayout.LayoutParams) textView3.getLayoutParams()).rightMargin = pm.M(8.0f);
                                                 textView3.setText(L0);
                                                 textView3.setVisibility(0);
-                                                wf1Var.setTextSize(1, 14.0f);
-                                                wf1Var.setTypeface(pm.o());
+                                                qf1Var.setTextSize(1, 14.0f);
+                                                qf1Var.setTypeface(pm.o());
                                                 i6 = 8;
                                             } else {
                                                 layoutParams.leftMargin = pm.M(58.0f);
@@ -782,8 +782,8 @@ public class UndoView extends FrameLayout implements tue {
                                                 layoutParams.rightMargin = pm.M(8.0f);
                                                 i6 = 8;
                                                 textView3.setVisibility(8);
-                                                wf1Var.setTextSize(1, 15.0f);
-                                                wf1Var.setTypeface(Typeface.DEFAULT);
+                                                qf1Var.setTextSize(1, 15.0f);
+                                                qf1Var.setTypeface(Typeface.DEFAULT);
                                             }
                                             linearLayout.setVisibility(i6);
                                         }
@@ -797,85 +797,85 @@ public class UndoView extends FrameLayout implements tue {
                         }
                     }
                     L0 = null;
-                    wf1Var.setText(X2);
+                    qf1Var.setText(X2);
                     if (i4 == 0) {
                     }
                     if (L0 == null) {
                     }
                     linearLayout.setVisibility(i6);
                 }
-                wf1Var = wf1Var2;
+                qf1Var = qf1Var2;
                 i4 = 0;
                 L0 = null;
-                wf1Var.setText(X2);
+                qf1Var.setText(X2);
                 if (i4 == 0) {
                 }
                 if (L0 == null) {
                 }
                 linearLayout.setVisibility(i6);
             }
-            wf1Var = wf1Var2;
-            wf1Var.setText(X2);
+            qf1Var = qf1Var2;
+            qf1Var.setText(X2);
             if (i4 == 0) {
             }
             if (L0 == null) {
             }
             linearLayout.setVisibility(i6);
         } else {
-            wf1Var = wf1Var2;
+            qf1Var = qf1Var2;
             int i13 = this.O;
-            wue wueVar = this.c0;
+            ave aveVar = this.c0;
             if (i13 == 45 || i13 == 46 || i13 == 47 || i13 == 52 || i13 == 53 || i13 == 54 || i13 == 55 || i13 == 56 || i13 == 57 || i13 == 58 || i13 == 59 || i13 == 60 || i13 == 71 || i13 == 70 || i13 == 75 || i13 == 76 || i13 == 41 || i13 == 78 || i13 == 79 || i13 == 61 || i13 == 80) {
                 imageView.setVisibility(8);
-                d79Var.setVisibility(0);
-                wf1Var.setTypeface(Typeface.DEFAULT);
+                p39Var.setVisibility(0);
+                qf1Var.setTypeface(Typeface.DEFAULT);
                 int i14 = this.O;
                 long j4 = -1;
                 if (i14 == 76) {
-                    wf1Var.setText(rf6.L0(2131752824));
-                    d79Var.e(R.raw.gigagroup_convert, 36, 36);
+                    qf1Var.setText(md6.L0(2131752824));
+                    p39Var.e(R.raw.gigagroup_convert, 36, 36);
                     layoutParams.topMargin = pm.M(9.0f);
                     z = true;
-                    wf1Var.setTextSize(1, 14.0f);
+                    qf1Var.setTextSize(1, 14.0f);
                 } else if (i14 == 75) {
-                    wf1Var.setText(rf6.L0(2131749218));
-                    d79Var.e(R.raw.chats_infotip, 36, 36);
+                    qf1Var.setText(md6.L0(2131749218));
+                    p39Var.e(R.raw.chats_infotip, 36, 36);
                     layoutParams.topMargin = pm.M(9.0f);
-                    wf1Var.setTextSize(1, 14.0f);
+                    qf1Var.setTextSize(1, 14.0f);
                     z = true;
                 } else {
                     if (i == 70) {
                         int intValue2 = ((Integer) obj2).intValue();
                         textView3.setSingleLine(false);
-                        wf1Var.setText(rf6.Y(2131753808, "AutoDeleteHintOnText", rf6.c0(intValue2)));
-                        d79Var.e(R.raw.fire_on, 36, 36);
+                        qf1Var.setText(md6.Y(2131753808, "AutoDeleteHintOnText", md6.c0(intValue2)));
+                        p39Var.e(R.raw.fire_on, 36, 36);
                         layoutParams.topMargin = pm.M(9.0f);
                         this.K = 4000L;
-                        d79Var.setPadding(0, 0, 0, pm.M(3.0f));
+                        p39Var.setPadding(0, 0, 0, pm.M(3.0f));
                     } else {
                         if (i14 == 71) {
-                            wf1Var.setText(rf6.L0(2131753809));
-                            d79Var.e(R.raw.fire_off, 36, 36);
-                            wf1Var.setTextSize(1, 14.0f);
+                            qf1Var.setText(md6.L0(2131753809));
+                            p39Var.e(R.raw.fire_off, 36, 36);
+                            qf1Var.setTextSize(1, 14.0f);
                             this.K = 3000L;
-                            d79Var.setPadding(0, 0, 0, pm.M(4.0f));
+                            p39Var.setPadding(0, 0, 0, pm.M(4.0f));
                         } else if (i14 == 45) {
-                            wf1Var.setText(rf6.L0(2131748886));
-                            d79Var.e(R.raw.error, 36, 36);
+                            qf1Var.setText(md6.L0(2131748886));
+                            p39Var.e(R.raw.error, 36, 36);
                             layoutParams.topMargin = pm.M(9.0f);
-                            wf1Var.setTextSize(1, 14.0f);
+                            qf1Var.setTextSize(1, 14.0f);
                             z = true;
                         } else if (i14 == 46) {
-                            wf1Var.setText(rf6.L0(2131748885));
-                            d79Var.e(R.raw.error, 36, 36);
+                            qf1Var.setText(md6.L0(2131748885));
+                            p39Var.e(R.raw.error, 36, 36);
                             layoutParams.topMargin = pm.M(9.0f);
-                            wf1Var.setTextSize(1, 14.0f);
+                            qf1Var.setTextSize(1, 14.0f);
                         } else if (i14 == 47) {
-                            wf1Var.setText(rf6.L0(2131748863));
-                            d79Var.e(R.raw.imported, 36, 36);
-                            d79Var.setPadding(0, 0, 0, pm.M(5.0f));
+                            qf1Var.setText(md6.L0(2131748863));
+                            p39Var.e(R.raw.imported, 36, 36);
+                            p39Var.setPadding(0, 0, 0, pm.M(5.0f));
                             layoutParams.topMargin = pm.M(9.0f);
-                            wf1Var.setTextSize(1, 14.0f);
+                            qf1Var.setTextSize(1, 14.0f);
                         } else {
                             if (i14 == 52 || i14 == 56 || i14 == 57 || i14 == 58 || i14 == 59 || i14 == 60 || i14 == 80) {
                                 textView = textView2;
@@ -884,114 +884,114 @@ public class UndoView extends FrameLayout implements tue {
                                 }
                                 int i15 = this.O;
                                 if (i15 == 80) {
-                                    wf1Var.setText(rf6.L0(2131751126));
+                                    qf1Var.setText(md6.L0(2131751126));
                                 } else if (i15 == 60) {
-                                    wf1Var.setText(rf6.L0(2131746827));
+                                    qf1Var.setText(md6.L0(2131746827));
                                 } else if (i15 == 56) {
-                                    wf1Var.setText(rf6.L0(2131743078));
+                                    qf1Var.setText(md6.L0(2131743016));
                                 } else if (i15 == 57) {
-                                    wf1Var.setText(rf6.L0(2131749004));
+                                    qf1Var.setText(md6.L0(2131749004));
                                 } else if (i15 == 52) {
-                                    wf1Var.setText(rf6.L0(2131748195));
+                                    qf1Var.setText(md6.L0(2131748195));
                                 } else if (i15 == 59) {
-                                    wf1Var.setText(rf6.L0(2131748557));
+                                    qf1Var.setText(md6.L0(2131748557));
                                     i2 = R.raw.voip_invite;
-                                    d79Var.e(i2, 30, 30);
+                                    p39Var.e(i2, 30, 30);
                                     this.K = 3000L;
-                                    wf1Var.setTextSize(1, 15.0f);
+                                    qf1Var.setTextSize(1, 15.0f);
                                 } else {
-                                    wf1Var.setText(rf6.L0(2131743607));
+                                    qf1Var.setText(md6.L0(2131743545));
                                 }
                                 i2 = R.raw.copy;
-                                d79Var.e(i2, 30, 30);
+                                p39Var.e(i2, 30, 30);
                                 this.K = 3000L;
-                                wf1Var.setTextSize(1, 15.0f);
+                                qf1Var.setTextSize(1, 15.0f);
                             } else if (i14 == 54) {
-                                wf1Var.setText(rf6.L0(2131752267));
-                                d79Var.e(R.raw.silent_unmute, 30, 30);
+                                qf1Var.setText(md6.L0(2131752267));
+                                p39Var.e(R.raw.silent_unmute, 30, 30);
                                 this.K = 3000L;
-                                wf1Var.setTextSize(1, 15.0f);
+                                qf1Var.setTextSize(1, 15.0f);
                             } else {
                                 textView = textView2;
                                 if (i14 == 55) {
-                                    wf1Var.setText(rf6.L0(2131752268));
-                                    d79Var.e(R.raw.silent_mute, 30, 30);
+                                    qf1Var.setText(md6.L0(2131752268));
+                                    p39Var.e(R.raw.silent_mute, 30, 30);
                                     this.K = 3000L;
-                                    wf1Var.setTextSize(1, 15.0f);
+                                    qf1Var.setTextSize(1, 15.0f);
                                 } else if (i14 == 41) {
                                     if (obj2 != null) {
-                                        wf1Var.setText(pm.X2(rf6.Y(2131748829, "InvLinkToChats", rf6.G(((Integer) obj2).intValue(), "Chats", new Object[0]))));
-                                    } else if (longValue == zhf.h(i8).n) {
-                                        wf1Var.setText(pm.X2(rf6.L0(2131748827)));
-                                    } else if (nth.y(longValue)) {
-                                        wf1Var.setText(pm.X2(rf6.Y(2131748828, "InvLinkToGroup", gg7.w1(i8).O0(Long.valueOf(-longValue)).title)));
+                                        qf1Var.setText(pm.X2(md6.Y(2131748829, "InvLinkToChats", md6.G(((Integer) obj2).intValue(), "Chats", new Object[0]))));
+                                    } else if (longValue == yhf.h(i8).n) {
+                                        qf1Var.setText(pm.X2(md6.L0(2131748827)));
+                                    } else if (pth.y(longValue)) {
+                                        qf1Var.setText(pm.X2(md6.Y(2131748828, "InvLinkToGroup", rd7.w1(i8).O0(Long.valueOf(-longValue)).title)));
                                     } else {
-                                        wf1Var.setText(pm.X2(rf6.Y(2131748826, "InvLinkToUser", iif.j(gg7.w1(i8).b2(l)))));
+                                        qf1Var.setText(pm.X2(md6.Y(2131748826, "InvLinkToUser", hif.j(rd7.w1(i8).b2(l)))));
                                     }
-                                    d79Var.e(R.raw.contact_check, 36, 36);
+                                    p39Var.e(R.raw.contact_check, 36, 36);
                                     this.K = 3000L;
                                 } else if (i14 == 53) {
                                     Integer num = (Integer) obj;
-                                    if (obj2 != null && !(obj2 instanceof fyb)) {
+                                    if (obj2 != null && !(obj2 instanceof xvb)) {
                                         int intValue3 = ((Integer) obj2).intValue();
                                         if (num.intValue() == 1) {
-                                            wf1Var.setText(pm.X2(rf6.G(intValue3, "FwdMessageToManyChats", new Object[0])));
+                                            qf1Var.setText(pm.X2(md6.G(intValue3, "FwdMessageToManyChats", new Object[0])));
                                         } else {
-                                            wf1Var.setText(pm.X2(rf6.G(intValue3, "FwdMessagesToManyChats", new Object[0])));
+                                            qf1Var.setText(pm.X2(md6.G(intValue3, "FwdMessagesToManyChats", new Object[0])));
                                         }
-                                        d79Var.e(R.raw.forward, 30, 30);
-                                    } else if (longValue == zhf.h(i8).n) {
+                                        p39Var.e(R.raw.forward, 30, 30);
+                                    } else if (longValue == yhf.h(i8).n) {
                                         if (num.intValue() == 1) {
-                                            wf1Var.setText(pm.U2(rf6.L0(2131750378), new ud((byte) 15)));
+                                            qf1Var.setText(pm.U2(md6.L0(2131750378), new ud((byte) 15)));
                                         } else {
-                                            wf1Var.setText(pm.U2(rf6.L0(2131750371), new ud((byte) 15)));
+                                            qf1Var.setText(pm.U2(md6.L0(2131750371), new ud((byte) 15)));
                                         }
-                                        d79Var.e(R.raw.saved_messages, 30, 30);
+                                        p39Var.e(R.raw.saved_messages, 30, 30);
                                         this.K = 3000L;
                                     } else {
-                                        if (nth.y(longValue)) {
-                                            iqb O03 = gg7.w1(i8).O0(Long.valueOf(-longValue));
-                                            fyb fybVar = (fyb) obj2;
-                                            String i16 = gd2.p0(O03) ? xq4.i(i8, O03, false) : null;
+                                        if (pth.y(longValue)) {
+                                            jlb O03 = rd7.w1(i8).O0(Long.valueOf(-longValue));
+                                            xvb xvbVar = (xvb) obj2;
+                                            String i16 = lc2.p0(O03) ? dp4.i(i8, O03, false) : null;
                                             if (num.intValue() == 1) {
                                                 if (i16 == null) {
-                                                    i16 = fybVar != null ? fybVar.title : O03.title;
+                                                    i16 = xvbVar != null ? xvbVar.title : O03.title;
                                                 }
-                                                wf1Var.setText(pm.X2(rf6.Y(2131750382, "FwdMessageToGroup", i16)));
+                                                qf1Var.setText(pm.X2(md6.Y(2131750382, "FwdMessageToGroup", i16)));
                                             } else {
                                                 if (i16 == null) {
-                                                    i16 = fybVar != null ? fybVar.title : O03.title;
+                                                    i16 = xvbVar != null ? xvbVar.title : O03.title;
                                                 }
-                                                wf1Var.setText(pm.X2(rf6.Y(2131750375, "FwdMessagesToGroup", i16)));
+                                                qf1Var.setText(pm.X2(md6.Y(2131750375, "FwdMessagesToGroup", i16)));
                                             }
                                         } else {
-                                            s8d b22 = gg7.w1(i8).b2(l);
+                                            w8d b22 = rd7.w1(i8).b2(l);
                                             if (num.intValue() == 1) {
-                                                wf1Var.setText(pm.X2(rf6.Y(2131750377, "FwdMessageToUser", iif.j(b22))));
+                                                qf1Var.setText(pm.X2(md6.Y(2131750377, "FwdMessageToUser", hif.j(b22))));
                                             } else {
-                                                wf1Var.setText(pm.X2(rf6.Y(2131750370, "FwdMessagesToUser", iif.j(b22))));
+                                                qf1Var.setText(pm.X2(md6.Y(2131750370, "FwdMessagesToUser", hif.j(b22))));
                                             }
                                         }
-                                        d79Var.e(R.raw.forward, 30, 30);
+                                        p39Var.e(R.raw.forward, 30, 30);
                                     }
                                     j4 = 300;
                                     this.K = 3000L;
                                 } else if (i14 == 61) {
                                     if (obj2 != null) {
-                                        wf1Var.setText(pm.X2(rf6.Y(2131753691, "BackgroundToChats", rf6.G(((Integer) obj2).intValue(), "Chats", new Object[0]))));
-                                        d79Var.e(R.raw.forward, 30, 30);
-                                    } else if (longValue == zhf.h(i8).n) {
-                                        wf1Var = wf1Var;
-                                        wf1Var.setText(pm.X2(rf6.L0(2131753689)));
-                                        d79Var.e(R.raw.saved_messages, 30, 30);
+                                        qf1Var.setText(pm.X2(md6.Y(2131753691, "BackgroundToChats", md6.G(((Integer) obj2).intValue(), "Chats", new Object[0]))));
+                                        p39Var.e(R.raw.forward, 30, 30);
+                                    } else if (longValue == yhf.h(i8).n) {
+                                        qf1Var = qf1Var;
+                                        qf1Var.setText(pm.X2(md6.L0(2131753689)));
+                                        p39Var.e(R.raw.saved_messages, 30, 30);
                                     } else {
-                                        wf1Var = wf1Var;
-                                        if (nth.y(longValue)) {
-                                            wf1Var.setText(pm.X2(rf6.Y(2131753690, "BackgroundToGroup", gg7.w1(i8).O0(Long.valueOf(-longValue)).title)));
+                                        qf1Var = qf1Var;
+                                        if (pth.y(longValue)) {
+                                            qf1Var.setText(pm.X2(md6.Y(2131753690, "BackgroundToGroup", rd7.w1(i8).O0(Long.valueOf(-longValue)).title)));
                                         } else {
-                                            wf1Var.setText(pm.X2(rf6.Y(2131753688, "BackgroundToUser", iif.j(gg7.w1(i8).b2(l)))));
+                                            qf1Var.setText(pm.X2(md6.Y(2131753688, "BackgroundToUser", hif.j(rd7.w1(i8).b2(l)))));
                                         }
-                                        d79Var.e(R.raw.forward, 30, 30);
+                                        p39Var.e(R.raw.forward, 30, 30);
                                     }
                                     this.K = 3000L;
                                 }
@@ -1000,17 +1000,17 @@ public class UndoView extends FrameLayout implements tue {
                             i3 = 8;
                             z = false;
                             textView3.setVisibility(i3);
-                            bwe.X(textView, ave.pj, wueVar);
+                            fwe.X(textView, eve.pj, aveVar);
                             linearLayout.setVisibility(i3);
                             layoutParams.leftMargin = pm.M(58.0f);
                             layoutParams.rightMargin = pm.M(8.0f);
-                            d79Var.setProgress(0.0f);
-                            d79Var.d();
+                            p39Var.setProgress(0.0f);
+                            p39Var.d();
                             if (j > 0) {
-                                d79Var.postDelayed(new u8f(this, (byte) 12), j);
+                                p39Var.postDelayed(new t9f(this, (byte) 11), j);
                             }
                             StringBuilder sb2 = new StringBuilder();
-                            sb2.append((Object) wf1Var.getText());
+                            sb2.append((Object) qf1Var.getText());
                             if (textView3.getVisibility() == 0) {
                             }
                             sb2.append(textView3.getVisibility() == 0 ? ". " + ((Object) textView3.getText()) : "");
@@ -1025,16 +1025,16 @@ public class UndoView extends FrameLayout implements tue {
                         i3 = 8;
                         z = false;
                         textView3.setVisibility(i3);
-                        bwe.X(textView, ave.pj, wueVar);
+                        fwe.X(textView, eve.pj, aveVar);
                         linearLayout.setVisibility(i3);
                         layoutParams.leftMargin = pm.M(58.0f);
                         layoutParams.rightMargin = pm.M(8.0f);
-                        d79Var.setProgress(0.0f);
-                        d79Var.d();
+                        p39Var.setProgress(0.0f);
+                        p39Var.d();
                         if (j > 0) {
                         }
                         StringBuilder sb22 = new StringBuilder();
-                        sb22.append((Object) wf1Var.getText());
+                        sb22.append((Object) qf1Var.getText());
                         if (textView3.getVisibility() == 0) {
                         }
                         sb22.append(textView3.getVisibility() == 0 ? ". " + ((Object) textView3.getText()) : "");
@@ -1049,16 +1049,16 @@ public class UndoView extends FrameLayout implements tue {
                     i3 = 8;
                     z = true;
                     textView3.setVisibility(i3);
-                    bwe.X(textView, ave.pj, wueVar);
+                    fwe.X(textView, eve.pj, aveVar);
                     linearLayout.setVisibility(i3);
                     layoutParams.leftMargin = pm.M(58.0f);
                     layoutParams.rightMargin = pm.M(8.0f);
-                    d79Var.setProgress(0.0f);
-                    d79Var.d();
+                    p39Var.setProgress(0.0f);
+                    p39Var.d();
                     if (j > 0) {
                     }
                     StringBuilder sb222 = new StringBuilder();
-                    sb222.append((Object) wf1Var.getText());
+                    sb222.append((Object) qf1Var.getText());
                     if (textView3.getVisibility() == 0) {
                     }
                     sb222.append(textView3.getVisibility() == 0 ? ". " + ((Object) textView3.getText()) : "");
@@ -1072,16 +1072,16 @@ public class UndoView extends FrameLayout implements tue {
                 j = -1;
                 i3 = 8;
                 textView3.setVisibility(i3);
-                bwe.X(textView, ave.pj, wueVar);
+                fwe.X(textView, eve.pj, aveVar);
                 linearLayout.setVisibility(i3);
                 layoutParams.leftMargin = pm.M(58.0f);
                 layoutParams.rightMargin = pm.M(8.0f);
-                d79Var.setProgress(0.0f);
-                d79Var.d();
+                p39Var.setProgress(0.0f);
+                p39Var.d();
                 if (j > 0) {
                 }
                 StringBuilder sb2222 = new StringBuilder();
-                sb2222.append((Object) wf1Var.getText());
+                sb2222.append((Object) qf1Var.getText());
                 if (textView3.getVisibility() == 0) {
                 }
                 sb2222.append(textView3.getVisibility() == 0 ? ". " + ((Object) textView3.getText()) : "");
@@ -1092,83 +1092,83 @@ public class UndoView extends FrameLayout implements tue {
                 }
             } else if (i13 == 24 || i13 == 25) {
                 int intValue4 = ((Integer) obj).intValue();
-                s8d s8dVar5 = (s8d) obj2;
+                w8d w8dVar5 = (w8d) obj2;
                 imageView.setVisibility(8);
-                d79Var.setVisibility(0);
+                p39Var.setVisibility(0);
                 if (intValue4 != 0) {
-                    wf1Var.setTypeface(pm.o());
-                    wf1Var.setTextSize(1, 14.0f);
-                    d79Var.a.clear();
-                    int i17 = ave.qj;
+                    qf1Var.setTypeface(pm.o());
+                    qf1Var.setTextSize(1, 14.0f);
+                    p39Var.a.clear();
+                    int i17 = eve.qj;
                     i(i17, "BODY", false);
                     i(i17, "Wibe Big", false);
                     i(i17, "Wibe Big 3", false);
                     i(i17, "Wibe Small", false);
-                    wf1Var.setText(rf6.L0(2131746147));
-                    d79Var.e(R.raw.ic_unmute, 28, 28);
+                    qf1Var.setText(md6.L0(2131746147));
+                    p39Var.e(R.raw.ic_unmute, 28, 28);
                     textView3.setVisibility(0);
                     textView3.setSingleLine(false);
                     textView3.setMaxLines(3);
-                    if (s8dVar5 != null) {
-                        textView3.setText(rf6.Y(2131746145, "ProximityAlertSetInfoUser", iif.j(s8dVar5), rf6.y(intValue4, 2, null)));
+                    if (w8dVar5 != null) {
+                        textView3.setText(md6.Y(2131746145, "ProximityAlertSetInfoUser", hif.j(w8dVar5), md6.y(intValue4, 2, null)));
                     } else {
-                        textView3.setText(rf6.Y(2131746146, "ProximityAlertSetInfoGroup2", rf6.y(intValue4, 2, null)));
+                        textView3.setText(md6.Y(2131746146, "ProximityAlertSetInfoGroup2", md6.y(intValue4, 2, null)));
                     }
                     linearLayout.setVisibility(8);
                     layoutParams.topMargin = pm.M(6.0f);
                 } else {
-                    wf1Var.setTypeface(Typeface.DEFAULT);
-                    wf1Var.setTextSize(1, 15.0f);
-                    d79Var.a.clear();
-                    int i18 = ave.qj;
+                    qf1Var.setTypeface(Typeface.DEFAULT);
+                    qf1Var.setTextSize(1, 15.0f);
+                    p39Var.a.clear();
+                    int i18 = eve.qj;
                     i(i18, "Body Main", false);
                     i(i18, "Body Top", false);
                     i(i18, "Line", false);
                     i(i18, "Curve Big", false);
                     i(i18, "Curve Small", false);
                     layoutParams.topMargin = pm.M(14.0f);
-                    wf1Var.setText(rf6.L0(2131746148));
-                    d79Var.e(R.raw.ic_mute, 28, 28);
+                    qf1Var.setText(md6.L0(2131746148));
+                    p39Var.e(R.raw.ic_mute, 28, 28);
                     textView3.setVisibility(8);
-                    bwe.X(textView2, ave.pj, wueVar);
+                    fwe.X(textView2, eve.pj, aveVar);
                     linearLayout.setVisibility(0);
                 }
                 layoutParams.leftMargin = pm.M(58.0f);
-                d79Var.setProgress(0.0f);
-                d79Var.d();
+                p39Var.setProgress(0.0f);
+                p39Var.d();
             } else if (i13 == 11) {
-                wf1Var.setText(rf6.L0(2131753840));
-                d79Var.e(R.raw.contact_check, 36, 36);
+                qf1Var.setText(md6.L0(2131753840));
+                p39Var.e(R.raw.contact_check, 36, 36);
                 layoutParams.leftMargin = pm.M(58.0f);
                 layoutParams.topMargin = pm.M(6.0f);
-                textView3.setText(((ykb) obj).app_name);
+                textView3.setText(((qfb) obj).app_name);
                 textView3.setVisibility(0);
-                wf1Var.setTextSize(1, 14.0f);
-                wf1Var.setTypeface(pm.o());
-                bwe.X(textView2, ave.j7, wueVar);
+                qf1Var.setTextSize(1, 14.0f);
+                qf1Var.setTypeface(pm.o());
+                fwe.X(textView2, eve.j7, aveVar);
                 imageView.setVisibility(8);
                 linearLayout.setVisibility(0);
-                d79Var.setVisibility(0);
-                d79Var.setProgress(0.0f);
-                d79Var.d();
+                p39Var.setVisibility(0);
+                p39Var.setProgress(0.0f);
+                p39Var.d();
             } else if (i13 == 15) {
                 this.K = 10000L;
-                textView2.setText(rf6.L0(2131747349));
-                wf1Var.setText(rf6.L0(2131750725));
-                d79Var.e(R.raw.filter_new, 36, 36);
-                int M3 = pm.M(26.0f) + ((int) Math.ceil(qp8.e(textView2, textView2.getPaint())));
+                textView2.setText(md6.L0(2131747349));
+                qf1Var.setText(md6.L0(2131750725));
+                p39Var.e(R.raw.filter_new, 36, 36);
+                int M3 = pm.M(26.0f) + ((int) Math.ceil(qm8.e(textView2, textView2.getPaint())));
                 layoutParams.leftMargin = pm.M(58.0f);
                 layoutParams.rightMargin = M3;
                 layoutParams.topMargin = pm.M(6.0f);
                 ((FrameLayout.LayoutParams) textView3.getLayoutParams()).rightMargin = M3;
-                String L04 = rf6.L0(2131750726);
+                String L04 = md6.L0(2131750726);
                 SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(L04);
                 int indexOf2 = L04.indexOf(42);
                 int lastIndexOf2 = L04.lastIndexOf(42);
                 if (indexOf2 >= 0 && lastIndexOf2 >= 0 && indexOf2 != lastIndexOf2) {
                     spannableStringBuilder2.replace(lastIndexOf2, lastIndexOf2 + 1, (CharSequence) "");
                     spannableStringBuilder2.replace(indexOf2, indexOf2 + 1, (CharSequence) "");
-                    spannableStringBuilder2.setSpan(new eff("tg://settings/folders"), indexOf2, lastIndexOf2 - 1, 33);
+                    spannableStringBuilder2.setSpan(new dff("tg://settings/folders"), indexOf2, lastIndexOf2 - 1, 33);
                 }
                 textView3.setText(spannableStringBuilder2);
                 textView3.setVisibility(0);
@@ -1176,42 +1176,42 @@ public class UndoView extends FrameLayout implements tue {
                 textView3.setMaxLines(2);
                 linearLayout.setVisibility(0);
                 imageView.setVisibility(8);
-                d79Var.setVisibility(0);
-                d79Var.setProgress(0.0f);
-                d79Var.d();
+                p39Var.setVisibility(0);
+                p39Var.setProgress(0.0f);
+                p39Var.d();
             } else if (i13 == 16 || i13 == 17) {
                 this.K = 4000L;
-                wf1Var.setTextSize(1, 14.0f);
-                wf1Var.setGravity(16);
-                wf1Var.setMinHeight(pm.M(30.0f));
+                qf1Var.setTextSize(1, 14.0f);
+                qf1Var.setGravity(16);
+                qf1Var.setMinHeight(pm.M(30.0f));
                 String str3 = (String) obj;
                 if ("🎲".equals(str3)) {
-                    wf1Var.setText(pm.X2(rf6.L0(2131751373)));
-                    d79Var.setImageResource(R.drawable.dice);
+                    qf1Var.setText(pm.X2(md6.L0(2131751373)));
+                    p39Var.setImageResource(R.drawable.dice);
                 } else {
                     if ("🎯".equals(str3)) {
-                        wf1Var.setText(pm.X2(rf6.L0(2131751601)));
+                        qf1Var.setText(pm.X2(md6.L0(2131751601)));
                     } else {
-                        String K0 = rf6.K0("DiceEmojiInfo_" + str3);
+                        String K0 = md6.K0("DiceEmojiInfo_" + str3);
                         if (TextUtils.isEmpty(K0)) {
-                            wf1Var.setText(wx3.l(rf6.Y(2131751374, "DiceEmojiInfo", str3), wf1Var.getPaint().getFontMetricsInt(), false));
+                            qf1Var.setText(lw3.l(md6.Y(2131751374, "DiceEmojiInfo", str3), qf1Var.getPaint().getFontMetricsInt(), false));
                         } else {
-                            wf1Var.setText(wx3.l(K0, wf1Var.getPaint().getFontMetricsInt(), false));
+                            qf1Var.setText(lw3.l(K0, qf1Var.getPaint().getFontMetricsInt(), false));
                         }
                     }
-                    d79Var.setImageDrawable(wx3.g(str3));
-                    d79Var.setScaleType(ImageView.ScaleType.FIT_XY);
+                    p39Var.setImageDrawable(lw3.g(str3));
+                    p39Var.setScaleType(ImageView.ScaleType.FIT_XY);
                     layoutParams.topMargin = pm.M(14.0f);
                     layoutParams.bottomMargin = pm.M(14.0f);
                     layoutParams2.leftMargin = pm.M(14.0f);
                     layoutParams2.width = pm.M(26.0f);
                     layoutParams2.height = pm.M(26.0f);
                 }
-                textView2.setText(rf6.L0(2131745150));
+                textView2.setText(md6.L0(2131745150));
                 if (this.O == 16) {
-                    M = pm.M(26.0f) + ((int) Math.ceil(qp8.e(textView2, textView2.getPaint())));
+                    M = pm.M(26.0f) + ((int) Math.ceil(qm8.e(textView2, textView2.getPaint())));
                     textView2.setVisibility(0);
-                    bwe.X(textView2, ave.pj, wueVar);
+                    fwe.X(textView2, eve.pj, aveVar);
                     imageView.setVisibility(8);
                     linearLayout.setVisibility(0);
                 } else {
@@ -1225,12 +1225,12 @@ public class UndoView extends FrameLayout implements tue {
                 layoutParams.bottomMargin = pm.M(7.0f);
                 layoutParams.height = -1;
                 textView3.setVisibility(8);
-                d79Var.setVisibility(0);
+                p39Var.setVisibility(0);
             } else if (i13 == 18) {
                 this.K = Math.max(4000, Math.min((r0.length() / 50) * 1600, 10000));
-                wf1Var.setTextSize(1, 14.0f);
-                wf1Var.setGravity(16);
-                wf1Var.setText((CharSequence) obj);
+                qf1Var.setTextSize(1, 14.0f);
+                qf1Var.setGravity(16);
+                qf1Var.setText((CharSequence) obj);
                 textView2.setVisibility(8);
                 linearLayout.setVisibility(8);
                 layoutParams.leftMargin = pm.M(58.0f);
@@ -1242,26 +1242,26 @@ public class UndoView extends FrameLayout implements tue {
                 int M4 = pm.M(8.0f);
                 layoutParams2.bottomMargin = M4;
                 layoutParams2.topMargin = M4;
-                d79Var.setVisibility(0);
-                d79Var.e(R.raw.chats_infotip, 36, 36);
-                d79Var.setProgress(0.0f);
-                d79Var.d();
-                wf1Var.setMovementMethod(new lm((byte) 0));
+                p39Var.setVisibility(0);
+                p39Var.e(R.raw.chats_infotip, 36, 36);
+                p39Var.setProgress(0.0f);
+                p39Var.d();
+                qf1Var.setMovementMethod(new lm((byte) 0));
             } else if (i13 == 12) {
-                wf1Var.setText(rf6.L0(2131751933));
-                d79Var.setImageResource(R.drawable.toast_pallete);
+                qf1Var.setText(md6.L0(2131751933));
+                p39Var.setImageResource(R.drawable.toast_pallete);
                 layoutParams.leftMargin = pm.M(58.0f);
                 layoutParams.rightMargin = pm.M(48.0f);
                 layoutParams.topMargin = pm.M(6.0f);
                 ((FrameLayout.LayoutParams) textView3.getLayoutParams()).rightMargin = pm.M(48.0f);
-                String L05 = rf6.L0(2131751932);
+                String L05 = md6.L0(2131751932);
                 SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(L05);
                 int indexOf3 = L05.indexOf(42);
                 int lastIndexOf3 = L05.lastIndexOf(42);
                 if (indexOf3 >= 0 && lastIndexOf3 >= 0 && indexOf3 != lastIndexOf3) {
                     spannableStringBuilder3.replace(lastIndexOf3, lastIndexOf3 + 1, (CharSequence) "");
                     spannableStringBuilder3.replace(indexOf3, indexOf3 + 1, (CharSequence) "");
-                    spannableStringBuilder3.setSpan(new eff("tg://settings/themes"), indexOf3, lastIndexOf3 - 1, 33);
+                    spannableStringBuilder3.setSpan(new dff("tg://settings/themes"), indexOf3, lastIndexOf3 - 1, 33);
                 }
                 textView3.setText(spannableStringBuilder3);
                 textView3.setVisibility(0);
@@ -1269,73 +1269,73 @@ public class UndoView extends FrameLayout implements tue {
                 textView3.setMaxLines(2);
                 textView2.setVisibility(8);
                 linearLayout.setVisibility(0);
-                d79Var.setVisibility(0);
+                p39Var.setVisibility(0);
             } else if (i13 == 84) {
-                wf1Var.setVisibility(0);
-                wf1Var.setTextSize(1, 15.0f);
-                wf1Var.setTypeface(Typeface.DEFAULT);
-                wf1Var.setText(pm.X2(rf6.L0(2131743268)));
-                d79Var.setVisibility(0);
-                d79Var.e(R.raw.voice_to_text, 36, 36);
-                d79Var.setProgress(0.0f);
-                d79Var.d();
-                textView2.setText(rf6.L0(2131746566));
+                qf1Var.setVisibility(0);
+                qf1Var.setTextSize(1, 15.0f);
+                qf1Var.setTypeface(Typeface.DEFAULT);
+                qf1Var.setText(pm.X2(md6.L0(2131743206)));
+                p39Var.setVisibility(0);
+                p39Var.e(R.raw.voice_to_text, 36, 36);
+                p39Var.setProgress(0.0f);
+                p39Var.d();
+                textView2.setText(md6.L0(2131746566));
                 layoutParams.leftMargin = pm.M(58.0f);
-                layoutParams.rightMargin = pm.M(26.0f) + ((int) Math.ceil(qp8.e(textView2, textView2.getPaint())));
+                layoutParams.rightMargin = pm.M(26.0f) + ((int) Math.ceil(qm8.e(textView2, textView2.getPaint())));
                 int M5 = pm.M(6.0f);
                 layoutParams.bottomMargin = M5;
                 layoutParams.topMargin = M5;
                 layoutParams.height = -2;
-                wf0Var.setVisibility(8);
+                vf0Var.setVisibility(8);
                 textView3.setVisibility(8);
                 textView2.setVisibility(0);
                 linearLayout.setVisibility(0);
                 imageView.setVisibility(8);
             } else if (i13 == 85) {
-                wf1Var.setVisibility(0);
-                wf1Var.setTextSize(1, 15.0f);
-                wf1Var.setTypeface(pm.o());
-                wf1Var.setText(rf6.L0(2131743719));
-                d79Var.setVisibility(0);
-                d79Var.e(R.raw.hint_swipe_reply, 64, 64);
-                d79Var.setProgress(0.0f);
-                d79Var.d();
+                qf1Var.setVisibility(0);
+                qf1Var.setTextSize(1, 15.0f);
+                qf1Var.setTypeface(pm.o());
+                qf1Var.setText(md6.L0(2131743657));
+                p39Var.setVisibility(0);
+                p39Var.e(R.raw.hint_swipe_reply, 64, 64);
+                p39Var.setProgress(0.0f);
+                p39Var.d();
                 textView3.setVisibility(0);
-                textView3.setText(rf6.L0(2131743718));
+                textView3.setText(md6.L0(2131743656));
                 layoutParams.leftMargin = pm.M(58.0f);
-                layoutParams.rightMargin = pm.M(26.0f) + ((int) Math.ceil(qp8.e(textView2, textView2.getPaint())));
+                layoutParams.rightMargin = pm.M(26.0f) + ((int) Math.ceil(qm8.e(textView2, textView2.getPaint())));
                 layoutParams.topMargin = pm.M(6.0f);
                 layoutParams.height = -2;
-                wf0Var.setVisibility(8);
+                vf0Var.setVisibility(8);
                 linearLayout.setVisibility(8);
             } else if (i13 == 90 || i13 == 91 || i13 == 92 || i13 == 93 || i13 == 94) {
                 switch (i13) {
-                    case ws7.a1 /* 90 */:
-                        wf1Var.setText(rf6.G((int) fp0.g(), "BoostingSelectUpToWarningChannelsGroupsPlural", new Object[0]));
+                    case jq7.a1 /* 90 */:
+                        qf1Var.setText(md6.G((int) cp0.g(), "BoostingSelectUpToWarningChannelsGroupsPlural", new Object[0]));
                         break;
-                    case ws7.b1 /* 91 */:
-                        wf1Var.setText(rf6.L0(2131753227));
+                    case jq7.b1 /* 91 */:
+                        qf1Var.setText(md6.L0(2131753227));
                         break;
-                    case ws7.c1 /* 92 */:
-                        wf1Var.setText(rf6.G((int) fp0.i(), "BoostingSelectUpToWarningCountriesPlural", new Object[0]));
+                    case jq7.c1 /* 92 */:
+                        qf1Var.setText(md6.G((int) cp0.i(), "BoostingSelectUpToWarningCountriesPlural", new Object[0]));
                         break;
-                    case ws7.d1 /* 93 */:
-                        wf1Var.setText(pm.X2(rf6.G(fp0.b(), "BoostingWaitWarningPlural", new Object[0])));
+                    case jq7.d1 /* 93 */:
+                        qf1Var.setText(pm.X2(md6.G(cp0.b(), "BoostingWaitWarningPlural", new Object[0])));
                         break;
-                    case ws7.e1 /* 94 */:
-                        wf1Var.setText(rf6.L0(2131753288));
+                    case jq7.e1 /* 94 */:
+                        qf1Var.setText(md6.L0(2131753288));
                         break;
                 }
                 layoutParams.leftMargin = pm.M(58.0f);
                 layoutParams.rightMargin = pm.M(8.0f);
-                wf1Var.setTextSize(1, 15.0f);
+                qf1Var.setTextSize(1, 15.0f);
                 linearLayout.setVisibility(8);
-                wf1Var.setTypeface(Typeface.DEFAULT);
+                qf1Var.setTypeface(Typeface.DEFAULT);
                 textView3.setVisibility(8);
-                d79Var.setVisibility(0);
-                d79Var.e(R.raw.chats_infotip, 36, 36);
-                d79Var.setProgress(0.0f);
-                d79Var.d();
+                p39Var.setVisibility(0);
+                p39Var.e(R.raw.chats_infotip, 36, 36);
+                p39Var.setProgress(0.0f);
+                p39Var.d();
             } else {
                 int i19 = 2;
                 if (i13 != 2) {
@@ -1343,98 +1343,98 @@ public class UndoView extends FrameLayout implements tue {
                         i19 = 2;
                     } else if (i == 82) {
                         layoutParams.leftMargin = pm.M(58.0f);
-                        ds6 ds6Var = (ds6) obj;
-                        wf1Var.setText(rf6.L0(ds6Var.b ? 2131753907 : 2131753912));
+                        vp6 vp6Var = (vp6) obj;
+                        qf1Var.setText(md6.L0(vp6Var.b ? 2131753907 : 2131753912));
                         linearLayout.setVisibility(0);
-                        wf1Var.setTextSize(1, 15.0f);
-                        wf1Var.setTypeface(Typeface.DEFAULT);
+                        qf1Var.setTextSize(1, 15.0f);
+                        qf1Var.setTypeface(Typeface.DEFAULT);
                         textView3.setVisibility(8);
-                        wf0Var.setVisibility(0);
-                        wf0Var.setRoundRadius(pm.M(2.0f));
-                        String str4 = ds6Var.c;
+                        vf0Var.setVisibility(0);
+                        vf0Var.setRoundRadius(pm.M(2.0f));
+                        String str4 = vp6Var.c;
                         if (str4 != null) {
-                            wf0Var.p(str4, null, ave.L4);
-                        } else if (ds6Var.I != null) {
-                            wf0Var.s(ds6Var.J, ds6Var.K, true);
-                            boolean z3 = ds6Var.b;
-                            int i20 = ds6Var.C;
+                            vf0Var.p(str4, null, eve.L4);
+                        } else if (vp6Var.I != null) {
+                            vf0Var.s(vp6Var.J, vp6Var.K, true);
+                            boolean z3 = vp6Var.b;
+                            int i20 = vp6Var.C;
                             if (z3) {
-                                StringBuilder n = loa.n(i20, "vthumb://", ":");
-                                n.append(ds6Var.I);
-                                wf0Var.p(n.toString(), null, ave.L4);
+                                StringBuilder m = dja.m(i20, "vthumb://", ":");
+                                m.append(vp6Var.I);
+                                vf0Var.p(m.toString(), null, eve.L4);
                             } else {
-                                StringBuilder n2 = loa.n(i20, "thumb://", ":");
-                                n2.append(ds6Var.I);
-                                wf0Var.p(n2.toString(), null, ave.L4);
+                                StringBuilder m2 = dja.m(i20, "thumb://", ":");
+                                m2.append(vp6Var.I);
+                                vf0Var.p(m2.toString(), null, eve.L4);
                             }
                         } else {
-                            wf0Var.setImageDrawable(ave.L4);
+                            vf0Var.setImageDrawable(eve.L4);
                         }
                     } else {
                         layoutParams.leftMargin = pm.M(45.0f);
                         layoutParams.topMargin = pm.M(13.0f);
                         layoutParams.rightMargin = 0;
-                        wf1Var.setTextSize(1, 15.0f);
+                        qf1Var.setTextSize(1, 15.0f);
                         linearLayout.setVisibility(0);
                         Typeface typeface = Typeface.DEFAULT;
-                        wf1Var.setTypeface(typeface);
+                        qf1Var.setTypeface(typeface);
                         textView3.setVisibility(8);
-                        d79Var.setVisibility(8);
+                        p39Var.setVisibility(8);
                         int i21 = this.O;
                         if (i21 == 88) {
                             String str5 = (String) obj;
                             int intValue5 = ((Integer) obj2).intValue();
                             if (intValue5 > 0) {
-                                int M6 = pm.M(26.0f) + ((int) Math.ceil(qp8.e(textView2, textView2.getPaint())));
+                                int M6 = pm.M(26.0f) + ((int) Math.ceil(qm8.e(textView2, textView2.getPaint())));
                                 layoutParams.leftMargin = pm.M(48.0f);
                                 layoutParams.rightMargin = M6;
                                 layoutParams.topMargin = pm.M(6.0f);
                                 FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) textView3.getLayoutParams();
                                 layoutParams3.leftMargin = pm.M(48.0f);
                                 layoutParams3.rightMargin = M6;
-                                wf1Var.setText(rf6.Y(2131750581, "FolderLinkDeletedTitle", str5));
-                                wf1Var.setTypeface(pm.o());
+                                qf1Var.setText(md6.Y(2131750581, "FolderLinkDeletedTitle", str5));
+                                qf1Var.setTypeface(pm.o());
                                 textView3.setVisibility(0);
-                                textView3.setText(rf6.G(intValue5, "FolderLinkDeletedSubtitle", new Object[0]));
+                                textView3.setText(md6.G(intValue5, "FolderLinkDeletedSubtitle", new Object[0]));
                             } else {
-                                wf1Var.setTypeface(typeface);
+                                qf1Var.setTypeface(typeface);
                                 if (str5 == null) {
                                     str5 = "";
                                 }
-                                wf1Var.setText(pm.X2(rf6.Y(2131750585, "FolderLinkDeleted", str5.replace('*', (char) 10033))));
+                                qf1Var.setText(pm.X2(md6.Y(2131750585, "FolderLinkDeleted", str5.replace('*', (char) 10033))));
                             }
                         } else if (i21 == 81 || i21 == 0 || i21 == 26) {
-                            wf1Var.setText(rf6.L0(2131748935));
+                            qf1Var.setText(md6.L0(2131748935));
                         } else if (i21 == 27) {
-                            wf1Var.setText(rf6.L0(2131752103));
+                            qf1Var.setText(md6.L0(2131752103));
                         } else if (i21 == 95) {
-                            if (nth.y(longValue)) {
-                                iqb O04 = gg7.w1(i8).O0(Long.valueOf(-longValue));
-                                if (gd2.p0(O04)) {
-                                    wf1Var.setText(rf6.L0(2131747950));
-                                } else if (!gd2.T(O04) || O04.megagroup) {
-                                    wf1Var.setText(rf6.L0(2131749072));
+                            if (pth.y(longValue)) {
+                                jlb O04 = rd7.w1(i8).O0(Long.valueOf(-longValue));
+                                if (lc2.p0(O04)) {
+                                    qf1Var.setText(md6.L0(2131747950));
+                                } else if (!lc2.T(O04) || O04.megagroup) {
+                                    qf1Var.setText(md6.L0(2131749072));
                                 } else {
-                                    wf1Var.setText(rf6.L0(2131752319));
+                                    qf1Var.setText(md6.L0(2131752319));
                                 }
                             } else {
-                                wf1Var.setText(rf6.L0(2131752166));
+                                qf1Var.setText(md6.L0(2131752166));
                             }
-                        } else if (nth.y(longValue)) {
-                            iqb O05 = gg7.w1(i8).O0(Long.valueOf(-longValue));
-                            if (gd2.p0(O05)) {
-                                wf1Var.setText(rf6.L0(2131747950));
-                            } else if (!gd2.T(O05) || O05.megagroup) {
-                                wf1Var.setText(rf6.L0(2131749091));
+                        } else if (pth.y(longValue)) {
+                            jlb O05 = rd7.w1(i8).O0(Long.valueOf(-longValue));
+                            if (lc2.p0(O05)) {
+                                qf1Var.setText(md6.L0(2131747950));
+                            } else if (!lc2.T(O05) || O05.megagroup) {
+                                qf1Var.setText(md6.L0(2131749091));
                             } else {
-                                wf1Var.setText(rf6.L0(2131752350));
+                                qf1Var.setText(md6.L0(2131752350));
                             }
                         } else {
-                            wf1Var.setText(rf6.L0(2131752166));
+                            qf1Var.setText(md6.L0(2131752166));
                         }
                         if (this.O != 81) {
                             for (int i22 = 0; i22 < arrayList.size(); i22++) {
-                                gg7 w1 = gg7.w1(i8);
+                                rd7 w1 = rd7.w1(i8);
                                 long longValue2 = ((Long) arrayList.get(i22)).longValue();
                                 int i23 = this.O;
                                 w1.a(longValue2, i23 == 0 || i23 == 26);
@@ -1443,26 +1443,26 @@ public class UndoView extends FrameLayout implements tue {
                     }
                 }
                 if (i == i19) {
-                    wf1Var.setText(rf6.L0(2131752170));
+                    qf1Var.setText(md6.L0(2131752170));
                 } else {
-                    wf1Var.setText(rf6.L0(2131752104));
+                    qf1Var.setText(md6.L0(2131752104));
                 }
                 layoutParams.leftMargin = pm.M(58.0f);
                 layoutParams.topMargin = pm.M(13.0f);
                 layoutParams.rightMargin = 0;
-                wf1Var.setTextSize(1, 15.0f);
+                qf1Var.setTextSize(1, 15.0f);
                 linearLayout.setVisibility(0);
-                wf1Var.setTypeface(Typeface.DEFAULT);
+                qf1Var.setTypeface(Typeface.DEFAULT);
                 textView3.setVisibility(8);
-                d79Var.setVisibility(0);
-                d79Var.e(R.raw.chats_archived, 36, 36);
-                d79Var.setProgress(0.0f);
-                d79Var.d();
+                p39Var.setVisibility(0);
+                p39Var.e(R.raw.chats_archived, 36, 36);
+                p39Var.setProgress(0.0f);
+                p39Var.d();
             }
         }
         z = false;
         StringBuilder sb22222 = new StringBuilder();
-        sb22222.append((Object) wf1Var.getText());
+        sb22222.append((Object) qf1Var.getText());
         if (textView3.getVisibility() == 0) {
         }
         sb22222.append(textView3.getVisibility() == 0 ? ". " + ((Object) textView3.getText()) : "");
@@ -1535,7 +1535,7 @@ public class UndoView extends FrameLayout implements tue {
                     textPaint.setAlpha((int) (alpha * f5));
                 }
                 canvas.save();
-                canvas.translate(rectF.centerX() - (this.N / 2), dd8.u(1.0f, this.k0, pm.M(10.0f), pm.M(17.2f)));
+                canvas.translate(rectF.centerX() - (this.N / 2), s98.t(1.0f, this.k0, pm.M(10.0f), pm.M(17.2f)));
                 this.i0.draw(canvas);
                 if (this.k0 != 1.0f) {
                     textPaint.setAlpha(alpha);
@@ -1590,9 +1590,9 @@ public class UndoView extends FrameLayout implements tue {
         this.W = charSequence;
     }
 
-    @Override // tue
+    @Override // xue
     public final void updateColors() {
-        wue wueVar;
+        ave aveVar;
         ArrayList arrayList = this.e0;
         try {
             if (this.d0) {
@@ -1601,31 +1601,31 @@ public class UndoView extends FrameLayout implements tue {
             int i = 0;
             while (true) {
                 int size = arrayList.size();
-                wueVar = this.c0;
+                aveVar = this.c0;
                 if (i >= size) {
                     break;
                 }
-                int u0 = ave.u0(((Integer) this.f0.get(i)).intValue(), wueVar);
-                d79 d79Var = this.f;
+                int u0 = eve.u0(((Integer) this.f0.get(i)).intValue(), aveVar);
+                p39 p39Var = this.f;
                 String str = (String) arrayList.get(i);
                 if (((Boolean) this.g0.get(i)).booleanValue()) {
                     u0 |= -16777216;
                 }
-                d79Var.h(u0, str);
+                p39Var.h(u0, str);
                 i++;
             }
             Paint paint = this.I;
-            int i2 = ave.qj;
-            paint.setColor(ave.u0(i2, wueVar));
-            this.H.setColor(ave.u0(i2, wueVar));
-            ave.B1(ave.u0(ave.oj, wueVar), this.b0);
+            int i2 = eve.qj;
+            paint.setColor(eve.u0(i2, aveVar));
+            this.H.setColor(eve.u0(i2, aveVar));
+            eve.B1(eve.u0(eve.oj, aveVar), this.b0);
             invalidate();
             LinearLayout linearLayout = this.n;
             if (linearLayout != null) {
-                ave.G1(linearLayout.getBackground(), ave.u0(ave.pj, wueVar) & 587202559, true);
+                eve.G1(linearLayout.getBackground(), eve.u0(eve.pj, aveVar) & 587202559, true);
             }
         } catch (Exception e) {
-            qe4.g(e, true);
+            xc4.g(e, true);
         }
     }
 
@@ -1635,8 +1635,8 @@ public class UndoView extends FrameLayout implements tue {
     public void g(long j, int i) {
     }
 
-    public UndoView(kxe kxeVar, Context context) {
-        this(context, kxeVar, false, null);
+    public UndoView(oxe oxeVar, Context context) {
+        this(context, oxeVar, false, null);
     }
 
     public UndoView(Context context) {

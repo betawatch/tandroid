@@ -1,51 +1,89 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class g2a extends FrameLayout {
-    private final Path a;
-    public final /* synthetic */ i2a b;
+public final class g2a extends zg0 {
+    public final cg2 s;
+    public ujd w;
+    public final TextPaint x;
+    public final j1a y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g2a(i2a i2aVar, Activity activity) {
-        super(activity);
-        this.b = i2aVar;
-        this.a = new Path();
+    public g2a(Context context, ave aveVar) {
+        super(context, aveVar);
+        TextPaint textPaint = new TextPaint();
+        this.x = textPaint;
+        this.y = new j1a(this, (byte) 2);
+        textPaint.setTextSize(pm.M(20.0f));
+        this.f.setVisibility(8);
+        this.c.setVisibility(8);
+        cg2 cg2Var = new cg2(21, aveVar, context);
+        this.s = cg2Var;
+        cg2Var.b(eve.v5, eve.d7, eve.w5);
+        cg2Var.setDrawUnchecked(true);
+        cg2Var.setDrawBackgroundAsArc(10);
+        addView(cg2Var);
+        cg2Var.a(false, false);
+        cg2Var.setLayoutParams(f2i.d(24, 24.0f, (md6.a0 ? 5 : 3) | 16, 13.0f, 0.0f, 14.0f, 0.0f));
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        i2a i2aVar = this.b;
-        RectF rectF = i2aVar.V;
-        if (view == i2aVar.R || view == i2aVar.y) {
-            canvas.save();
-            canvas.clipRect(0.0f, pm.V1(i2aVar.Y, 0.0f, i2aVar.s), getWidth(), pm.V1(i2aVar.Z, getHeight(), i2aVar.s));
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.restore();
-            return drawChild;
+    @Override // zg0
+    public final int a() {
+        return 22;
+    }
+
+    @Override // zg0
+    public final boolean b() {
+        return true;
+    }
+
+    @Override // zg0
+    public final void c(boolean z, boolean z2) {
+        cg2 cg2Var = this.s;
+        if (cg2Var.getVisibility() == 0) {
+            cg2Var.a(z, z2);
         }
-        if (view != i2aVar.T) {
-            return super.drawChild(canvas, view, j);
+    }
+
+    @Override // zg0
+    public final void d() {
+        boolean z = md6.a0;
+        this.d.setLayoutParams(f2i.d(-1, -2.0f, (z ? 5 : 3) | 16, z ? 20.0f : 52.0f, 0.0f, z ? 52.0f : 20.0f, 0.0f));
+        boolean z2 = md6.a0;
+        this.e.setLayoutParams(f2i.d(-1, -2.0f, (z2 ? 5 : 3) | 16, z2 ? 20.0f : 52.0f, 0.0f, z2 ? 52.0f : 20.0f, 0.0f));
+        boolean z3 = md6.a0;
+        this.f.setLayoutParams(f2i.d(22, 22.0f, (z3 ? 5 : 3) | 16, z3 ? 15.0f : 20.0f, 0.0f, z3 ? 20.0f : 15.0f, 0.0f));
+    }
+
+    public final void f() {
+        ujd ujdVar = this.w;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        CharSequence p = lw3.p(md6.E0(ujdVar.iso2), this.x.getFontMetricsInt(), 0, this.y);
+        if (p != null) {
+            spannableStringBuilder.append(p).append((CharSequence) " ");
+            spannableStringBuilder.setSpan(new f2a(16), p.length(), p.length() + 1, 0);
+        } else {
+            spannableStringBuilder.append((CharSequence) " ");
+            spannableStringBuilder.setSpan(new f2a(34), 0, 1, 0);
         }
-        canvas.save();
-        if (i2aVar.X == null) {
-            this.a.rewind();
-            this.a.addCircle(rectF.centerX() + i2aVar.R.getX(), rectF.centerY() + i2aVar.R.getY(), rectF.width() / 2.0f, Path.Direction.CW);
-            canvas.clipPath(this.a);
+        String i0 = md6.i0(2131750439, ujdVar.iso2);
+        if (TextUtils.isEmpty(i0)) {
+            i0 = ujdVar.default_name;
         }
-        canvas.clipRect(0.0f, pm.V1(i2aVar.Y, 0.0f, i2aVar.s), getWidth(), pm.V1(i2aVar.Z, getHeight(), i2aVar.s));
-        canvas.translate(-i2aVar.T.getX(), -i2aVar.T.getY());
-        canvas.translate(i2aVar.R.getX() + rectF.left, i2aVar.R.getY() + rectF.top);
-        canvas.scale(rectF.width() / i2aVar.T.getMeasuredWidth(), rectF.height() / i2aVar.T.getMeasuredHeight(), i2aVar.T.getX(), i2aVar.T.getY());
-        boolean drawChild2 = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild2;
+        spannableStringBuilder.append((CharSequence) i0);
+        this.d.k(spannableStringBuilder);
+    }
+
+    public ujd getCountry() {
+        return this.w;
+    }
+
+    @Override // zg0
+    public int getFullHeight() {
+        return 44;
     }
 }

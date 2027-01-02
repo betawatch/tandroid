@@ -1,53 +1,84 @@
 // default package
 
-import android.util.Log;
+import java.net.InetAddress;
+import java.net.Socket;
+import java.net.UnknownHostException;
+import java.util.Arrays;
+import javax.net.SocketFactory;
+import javax.net.ssl.SSLSocket;
+import javax.net.ssl.SSLSocketFactory;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class gma extends ajb implements xu4 {
-    public boolean a;
-    public /* synthetic */ uo4 b;
-    public /* synthetic */ Throwable c;
-    public final /* synthetic */ lma d;
+public final class gma {
+    public final SocketFactory a;
+    public final ua b;
+    public final short c;
+    public int d = 1;
+    public short e = 250;
+    public boolean f;
+    public Socket g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gma(lma lmaVar, hx2 hx2Var) {
-        super(3, hx2Var);
-        this.d = lmaVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public gma(SocketFactory socketFactory, ua uaVar, int i, l7i l7iVar, SSLSocketFactory sSLSocketFactory) {
+        this.a = socketFactory;
+        this.b = uaVar;
+        this.c = i;
     }
 
-    @Override // xu4
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        gma gmaVar = new gma(this.d, (hx2) obj3);
-        gmaVar.b = (uo4) obj;
-        gmaVar.c = (Throwable) obj2;
-        return gmaVar.invokeSuspend(fgf.a);
-    }
-
-    @Override // ih0
-    public final Object invokeSuspend(Object obj) {
-        boolean z = this.a;
-        if (!z) {
-            x7i.b(obj);
-            uo4 uo4Var = this.b;
-            Throwable th = this.c;
-            kda a = this.d.b.a(null);
-            gda gdaVar = new gda(a, null, null);
-            Log.d("FirebaseSessions", "Init session datastore failed with exception message: " + th.getMessage() + ". Emit fallback session " + a.a);
-            this.b = null;
-            this.a = true;
-            Object c = uo4Var.c(gdaVar, this);
-            dy2 dy2Var = dy2.a;
-            if (c == dy2Var) {
-                return dy2Var;
+    /* JADX WARN: Removed duplicated region for block: B:34:0x00aa  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a() {
+        InetAddress[] inetAddressArr;
+        String str = "";
+        int i = this.d;
+        short s = this.e;
+        SocketFactory socketFactory = this.a;
+        ua uaVar = this.b;
+        ima imaVar = new ima(socketFactory, uaVar, this.c, i, s);
+        UnknownHostException unknownHostException = null;
+        try {
+            inetAddressArr = InetAddress.getAllByName(uaVar.a);
+            try {
+                Arrays.sort(inetAddressArr, new wv6((byte) 11));
+            } catch (UnknownHostException e) {
+                e = e;
+                unknownHostException = e;
+                if (inetAddressArr != null) {
+                }
+                if (unknownHostException == null) {
+                }
+                throw new s7g(44, "Failed to resolve hostname " + uaVar + ": " + unknownHostException.getMessage(), unknownHostException);
             }
-        } else {
-            if (!z) {
-                une.b("call to 'resume' before 'invoke' with coroutine");
-                return null;
-            }
-            x7i.b(obj);
+        } catch (UnknownHostException e2) {
+            e = e2;
+            inetAddressArr = null;
         }
-        return fgf.a;
+        if (inetAddressArr != null || inetAddressArr.length <= 0) {
+            if (unknownHostException == null) {
+                unknownHostException = new UnknownHostException("No IP addresses found");
+            }
+            throw new s7g(44, "Failed to resolve hostname " + uaVar + ": " + unknownHostException.getMessage(), unknownHostException);
+        }
+        try {
+            Socket a = imaVar.a(inetAddressArr);
+            this.g = a;
+            if (a instanceof SSLSocket) {
+                SSLSocket sSLSocket = (SSLSocket) a;
+                String str2 = uaVar.a;
+                if (!this.f || uu7.a.verify(str2, sSLSocket.getSession())) {
+                    return;
+                }
+                try {
+                    str = " (" + sSLSocket.getSession().getPeerPrincipal().toString() + ")";
+                } catch (Exception unused) {
+                }
+                throw new pj5(49, b50.j("The certificate of the peer", str, " does not match the expected hostname (", str2, ")"));
+            }
+        } catch (Exception e3) {
+            throw new s7g(44, "Failed to connect to '" + uaVar + "': " + e3.getMessage(), e3);
+        }
     }
 }

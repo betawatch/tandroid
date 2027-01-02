@@ -1,173 +1,72 @@
 // default package
 
-import android.text.TextUtils;
-import java.math.RoundingMode;
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-import java.util.List;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class x8g implements w94 {
-    public static final Pattern i = Pattern.compile("LOCAL:([^,]+)");
-    public static final Pattern j = Pattern.compile("MPEGTS:(-?\\d+)");
-    public final String a;
-    public final yze b;
-    public final jri d;
-    public final boolean e;
-    public y94 f;
-    public int h;
-    public final h48 c = new h48();
-    public byte[] g = new byte[1024];
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class x8g {
+    public final ByteBuffer a;
+    public final int b;
+    public final boolean c;
+    public final int d;
+    public final int[] e;
+    public final int[] f;
+    public final String[] g;
 
-    public x8g(String str, yze yzeVar, jri jriVar, boolean z) {
-        this.a = str;
-        this.b = yzeVar;
-        this.d = jriVar;
-        this.e = z;
+    public x8g(ByteBuffer byteBuffer, int i, boolean z, int i2, int[] iArr, int[] iArr2) {
+        this.a = byteBuffer;
+        this.b = i;
+        this.c = z;
+        this.d = i2;
+        this.e = iArr;
+        this.f = iArr2;
+        this.g = new String[iArr.length];
     }
 
-    @Override // w94
-    public final int b(x94 x94Var, d31 d31Var) {
-        String n;
-        this.f.getClass();
-        int i2 = (int) ((ec3) x94Var).c;
-        int i3 = this.h;
-        byte[] bArr = this.g;
-        if (i3 == bArr.length) {
-            bArr = Arrays.copyOf(bArr, ((i2 != -1 ? i2 : bArr.length) * 3) / 2);
-            this.g = bArr;
+    public static IllegalArgumentException a() {
+        return new IllegalArgumentException("Display list");
+    }
+
+    public static x8g b(byte[] bArr) {
+        if (bArr.length < 24 || (bArr.length & 3) != 0) {
+            throw a();
         }
-        int i4 = this.h;
-        int read = ((ec3) x94Var).read(bArr, i4, bArr.length - i4);
-        if (read != -1) {
-            int i5 = this.h + read;
-            this.h = i5;
-            if (i2 == -1 || i5 != i2) {
-                return 0;
+        ByteBuffer order = ByteBuffer.wrap(bArr).order(ByteOrder.LITTLE_ENDIAN);
+        if (order.getInt(0) != 1279547220 || order.getInt(4) != 1) {
+            throw a();
+        }
+        int i = order.getInt(8);
+        int i2 = order.getInt(12);
+        long j = order.getInt(16) << 2;
+        if (i < 0 || i > 200000 || j < 20 || 4 + j > bArr.length) {
+            throw a();
+        }
+        int i3 = (int) j;
+        int i4 = order.getInt(i3);
+        int i5 = i3 + 4;
+        if (i4 < 0 || i4 > i || i4 > (bArr.length - i5) / 4) {
+            throw a();
+        }
+        int[] iArr = new int[i4];
+        int i6 = i5;
+        int[] iArr2 = new int[i4];
+        for (int i7 = 0; i7 < i4; i7++) {
+            int i8 = i6 + 4;
+            if (i8 > bArr.length) {
+                throw a();
             }
-        }
-        h48 h48Var = new h48(this.g);
-        y8g.d(h48Var);
-        String n2 = h48Var.n(StandardCharsets.UTF_8);
-        long j2 = 0;
-        long j3 = 0;
-        while (true) {
-            Matcher matcher = null;
-            if (TextUtils.isEmpty(n2)) {
-                while (true) {
-                    String n3 = h48Var.n(StandardCharsets.UTF_8);
-                    if (n3 == null) {
-                        break;
-                    }
-                    if (y8g.a.matcher(n3).matches()) {
-                        do {
-                            n = h48Var.n(StandardCharsets.UTF_8);
-                            if (n != null) {
-                            }
-                        } while (!n.isEmpty());
-                    } else {
-                        Matcher matcher2 = w8g.a.matcher(n3);
-                        if (matcher2.matches()) {
-                            matcher = matcher2;
-                            break;
-                        }
-                    }
-                }
-                if (matcher == null) {
-                    g(0L);
-                    return -1;
-                }
-                String group = matcher.group(1);
-                group.getClass();
-                long c = y8g.c(group);
-                String str = pjf.a;
-                long b = this.b.b(pjf.g0((j2 + c) - j3, 90000L, 1000000L, RoundingMode.DOWN) % 8589934592L);
-                m8f g = g(b - c);
-                byte[] bArr2 = this.g;
-                int i6 = this.h;
-                h48 h48Var2 = this.c;
-                h48Var2.L(i6, bArr2);
-                g.e(this.h, h48Var2);
-                g.a(b, 1, this.h, 0, null);
-                return -1;
+            int i9 = order.getInt(i6);
+            if (i9 < 0 || i9 > (bArr.length - i6) - 4) {
+                throw a();
             }
-            if (n2.startsWith("X-TIMESTAMP-MAP")) {
-                Matcher matcher3 = i.matcher(n2);
-                if (!matcher3.find()) {
-                    throw k48.a("X-TIMESTAMP-MAP doesn't contain local timestamp: ".concat(n2), null);
-                }
-                Matcher matcher4 = j.matcher(n2);
-                if (!matcher4.find()) {
-                    throw k48.a("X-TIMESTAMP-MAP doesn't contain media timestamp: ".concat(n2), null);
-                }
-                String group2 = matcher3.group(1);
-                group2.getClass();
-                j3 = y8g.c(group2);
-                String group3 = matcher4.group(1);
-                group3.getClass();
-                long parseLong = Long.parseLong(group3);
-                String str2 = pjf.a;
-                j2 = pjf.g0(parseLong, 1000000L, 90000L, RoundingMode.DOWN);
-            }
-            n2 = h48Var.n(StandardCharsets.UTF_8);
+            iArr[i7] = i8;
+            iArr2[i7] = i9;
+            i6 += ((i9 + 3) & (-4)) + 4;
         }
-    }
-
-    @Override // w94
-    public final boolean c(x94 x94Var) {
-        ec3 ec3Var = (ec3) x94Var;
-        ec3Var.f(this.g, 0, 6, false);
-        byte[] bArr = this.g;
-        h48 h48Var = this.c;
-        h48Var.L(6, bArr);
-        if (y8g.a(h48Var)) {
-            return true;
+        if (i6 <= bArr.length) {
+            return new x8g(order, i, (i2 & 1) != 0, i3, iArr, iArr2);
         }
-        ec3Var.f(this.g, 6, 3, false);
-        h48Var.L(9, this.g);
-        return y8g.a(h48Var);
-    }
-
-    @Override // w94
-    public final void d(long j2, long j3) {
-        throw new IllegalStateException();
-    }
-
-    @Override // w94
-    public final List e() {
-        mp4 mp4Var = vr5.b;
-        return wd9.e;
-    }
-
-    @Override // w94
-    public final void f(y94 y94Var) {
-        if (this.e) {
-            y94Var = new gk4(y94Var, this.d);
-        }
-        this.f = y94Var;
-        y94Var.S1(new ke0(-9223372036854775807L));
-    }
-
-    public final m8f g(long j2) {
-        m8f D1 = this.f.D1(0, 3);
-        pq4 pq4Var = new pq4();
-        pq4Var.s = rj7.n("text/vtt");
-        pq4Var.d = this.a;
-        pq4Var.x = j2;
-        loa.t(pq4Var, D1);
-        this.f.O0();
-        return D1;
-    }
-
-    @Override // w94
-    public final w94 a() {
-        return this;
-    }
-
-    @Override // w94
-    public final void release() {
+        throw a();
     }
 }

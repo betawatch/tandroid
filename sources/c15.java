@@ -1,292 +1,303 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Dialog;
-import android.content.Context;
-import android.content.Intent;
-import android.os.Bundle;
-import android.view.View;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Scope;
+import android.graphics.Canvas;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.RecordingCanvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.RenderNode;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.LinkedHashMap;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Components.CheckBoxBase;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.LanguageSelectActivity;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class c15 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class c15 {
+    public static final ColorMatrixColorFilter v = new ColorMatrixColorFilter(new ColorMatrix());
+    public int b;
+    public jk5 c;
+    public FrameLayout d;
+    public boolean j;
+    public ColorMatrixColorFilter k;
+    public boolean l;
+    public int p;
+    public int q;
+    public int r;
+    public int s;
+    public int t;
+    public int u;
+    public final ArrayList a = new ArrayList();
+    public final RenderNode e = mu1.q();
+    public final b15 f = new b15(this, 1);
+    public final b15 g = new b15(this, 2);
+    public final b15 h = new b15(this, 3);
+    public final b15 i = new b15(this, 4);
+    public byte m = 1;
+    public byte n = 1;
+    public int o = 1;
 
-    public /* synthetic */ c15(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public static int a(int i, int i2) {
+        int i3 = i % i2;
+        return i3 > i2 / 2 ? i3 - i2 : i3 < (-i2) / 2 ? i3 + i2 : i3;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        byte b2 = 2;
-        Object[] objArr = 0;
-        Object[] objArr2 = 0;
-        char c = 1;
-        char c2 = 1;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                i15 i15Var = (i15) obj;
-                LinkedHashMap linkedHashMap = i15Var.Y1;
-                if (!linkedHashMap.isEmpty()) {
-                    ArrayList arrayList = new ArrayList(linkedHashMap.values());
-                    i15Var.dismiss();
-                    ((xr0) i15Var.T1.d).a(arrayList);
-                    break;
+    public final void b(int i, Canvas canvas, RectF rectF, int i2, float f, float f2) {
+        for (int i3 = 0; i3 < this.b; i3++) {
+            a15 a15Var = (a15) this.a.get(i3);
+            if (RectF.intersects(a15Var.a, rectF)) {
+                RectF rectF2 = vd4.d(i) ? a15Var.d : a15Var.c;
+                byte b = vd4.d(i) ? a15Var.p : a15Var.o;
+                canvas.save();
+                float f3 = i2 << 1;
+                RectF rectF3 = a15Var.a;
+                float f4 = i2;
+                canvas.clipRect(((rectF3.left - f3) - f) / f4, ((rectF3.top - f3) - f2) / f4, ((rectF3.right + f3) - f) / f4, ((rectF3.bottom + f3) - f2) / f4);
+                canvas.translate((rectF2.left - f) / f4, (rectF2.top - f2) / f4);
+                if (b != i2) {
+                    float f5 = b / f4;
+                    canvas.scale(f5, f5);
                 }
-                break;
-            case 1:
-                ct1 ct1Var = (ct1) obj;
-                switch (ct1Var.k1) {
-                    case 0:
-                        wu1 wu1Var = (wu1) ct1Var.l1;
-                        wu1Var.o6();
-                        UndoView undoView = wu1Var.R3;
-                        if (undoView != null) {
-                            undoView.j(75, 0L, null);
-                            wu1Var.getMessagesController().A4(wu1Var.q6, "CONVERT_GIGAGROUP");
-                            break;
-                        }
-                        break;
+                canvas.drawRenderNode(a15Var.a(i));
+                canvas.restore();
+            }
+        }
+    }
+
+    public final void c(float f, float f2, float f3, float f4, int i, Canvas canvas) {
+        for (int i2 = 0; i2 < this.b; i2++) {
+            a15 a15Var = (a15) this.a.get(i2);
+            if (a15Var.a.intersects(f, f2, f3, f4)) {
+                RectF rectF = vd4.d(i) ? a15Var.d : a15Var.c;
+                byte b = vd4.d(i) ? a15Var.p : a15Var.o;
+                RenderNode a = a15Var.a(i);
+                canvas.save();
+                canvas.clipRect(a15Var.a);
+                canvas.translate(rectF.left, rectF.top);
+                float f5 = b;
+                canvas.scale(f5, f5);
+                canvas.drawRenderNode(a);
+                canvas.restore();
+            }
+        }
+    }
+
+    public final b15 d(int i) {
+        int F = qm8.F(i);
+        if (F == 0) {
+            return this.f;
+        }
+        if (F == 1) {
+            return this.g;
+        }
+        if (F == 2) {
+            return this.h;
+        }
+        if (F == 3) {
+            this.j = true;
+            return this.i;
+        }
+        ld6.l("Unknown source index: ".concat(vd4.B(i)));
+        return null;
+    }
+
+    public final void e() {
+        int i;
+        int ceil;
+        a15 a15Var;
+        int i2 = 0;
+        while (true) {
+            int i3 = this.b;
+            ArrayList arrayList = this.a;
+            if (i2 >= i3) {
+                this.e.setPosition(0, 0, this.d.getWidth(), this.d.getHeight());
+                RecordingCanvas beginRecording = this.e.beginRecording();
+                for (int i4 = 0; i4 < this.b; i4++) {
+                    a15 a15Var2 = (a15) arrayList.get(i4);
+                    beginRecording.save();
+                    RectF rectF = a15Var2.a;
+                    RectF rectF2 = a15Var2.c;
+                    beginRecording.clipRect(rectF);
+                    beginRecording.translate(rectF2.left, rectF2.top);
+                    float f = a15Var2.o;
+                    beginRecording.scale(f, f);
+                    beginRecording.drawRenderNode(a15Var2.e);
+                    beginRecording.restore();
+                    beginRecording.drawRect(a15Var2.a, eve.Bm);
+                    beginRecording.drawRect(rectF2, eve.Am);
                 }
-                ct1Var.dismiss();
-                break;
-            case 2:
-                ((ed5) obj).dismiss();
-                break;
-            case 3:
-                qe5 qe5Var = (qe5) obj;
-                if (VoIPService.getSharedInstance() != null) {
-                    VoIPService.getSharedInstance().stopScreenCapture();
+                this.e.endRecording();
+                return;
+            }
+            a15 a15Var3 = (a15) arrayList.get(i2);
+            jk5 jk5Var = this.c;
+            boolean z = this.j;
+            int width = this.d.getWidth();
+            int height = this.d.getHeight();
+            RectF rectF3 = a15Var3.c;
+            RectF rectF4 = a15Var3.d;
+            float f2 = a15Var3.s;
+            byte b = a15Var3.o;
+            if (f2 <= 0.0f) {
+                i = i2;
+                ceil = 0;
+            } else {
+                i = i2;
+                ceil = ((int) Math.ceil(dja.z(f2, 0.57735f, 0.5f, 3.0f))) * b;
+            }
+            int ceil2 = (a15Var3.q / 2) + (a15Var3.t <= 0.0f ? 0 : ((int) Math.ceil(dja.z(r2, 0.57735f, 0.5f, 3.0f))) * a15Var3.p) + ceil + 1;
+            RectF rectF5 = a15Var3.r;
+            rectF5.set(a15Var3.a);
+            float f3 = -ceil2;
+            rectF5.inset(f3, f3);
+            Rect rect = a15Var3.b;
+            int i5 = a15Var3.q;
+            if (i5 <= 0) {
+                ld6.l("n must be positive");
+                return;
+            }
+            float f4 = i5;
+            rect.left = ((int) Math.floor(rectF5.left / f4)) * i5;
+            rect.top = ((int) Math.floor(rectF5.top / f4)) * i5;
+            rect.right = ((int) Math.ceil(rectF5.right / f4)) * i5;
+            rect.bottom = ((int) Math.ceil(rectF5.bottom / f4)) * i5;
+            rectF3.set(rect);
+            rectF3.offset(a15Var3.u, a15Var3.v);
+            rectF4.set(rect);
+            rectF4.offset(a15Var3.w, a15Var3.x);
+            byte b2 = a15Var3.p;
+            float f5 = rectF4.left;
+            if (f5 < 0.0f) {
+                a15Var = a15Var3;
+                rectF4.left = (((float) Math.ceil((-f5) / r13)) * b2) + f5;
+            } else {
+                a15Var = a15Var3;
+            }
+            float f6 = rectF4.top;
+            if (f6 < 0.0f) {
+                rectF4.top = (((float) Math.ceil((-f6) / r11)) * b2) + f6;
+            }
+            if (width > 0) {
+                float f7 = rectF4.right;
+                if (f7 > width) {
+                    rectF4.right = f7 - (((float) Math.ceil((f7 - r3) / r6)) * b2);
                 }
-                qe5Var.R.animate().alpha(0.0f).scaleX(0.0f).scaleY(0.0f).setDuration(180L).start();
-                break;
-            case 4:
-                ((we5) obj).f(false);
-                break;
-            case 5:
-                ye5 ye5Var = (ye5) obj;
-                if (VoIPService.getSharedInstance() != null) {
-                    Intent action = new Intent(ye5Var.getContext(), (Class<?>) LaunchActivity.class).setAction("voip_chat");
-                    action.putExtra("currentAccount", VoIPService.getSharedInstance().getAccount());
-                    ye5Var.getContext().startActivity(action);
-                    break;
+            }
+            if (height > 0) {
+                float f8 = rectF4.bottom;
+                if (f8 > height) {
+                    rectF4.bottom = f8 - (((float) Math.ceil((f8 - r3) / r6)) * b2);
                 }
-                break;
-            case 6:
-                uc5 uc5Var = (uc5) obj;
-                uc5Var.y0(uc5Var.p1);
-                uc5Var.dismiss();
-                break;
-            case 7:
-                xg2 xg2Var = (xg2) obj;
-                CheckBoxBase checkBoxBase = xg2Var.a;
-                xg2Var.a(!checkBoxBase.q, true);
-                gg7.g1().edit().putBoolean("callmiconstart", checkBoxBase.q).apply();
-                break;
-            case 8:
-                vf5 vf5Var = (vf5) obj;
-                vf5Var.d(vf5Var);
-                break;
-            case 9:
-                ((xf5) obj).b.i1(19);
-                break;
-            case 10:
-                mg5 mg5Var = ((kg5) obj).M;
-                mg5Var.b0 = null;
-                mg5Var.d0.b();
-                mg5Var.h.b();
-                mg5Var.t0();
-                mg5Var.D0();
-                break;
-            case 11:
-                qg5 qg5Var = (qg5) obj;
-                qg5Var.P.n(qg5Var.x != null, new u65(qg5Var, (byte) 16), new n1(qg5Var, (byte) 24), 0);
-                qg5Var.T.I(0);
-                qg5Var.T.L(43);
-                qg5Var.f.d();
-                break;
-            case 12:
-                ((ch5) ((st) obj).e).p0(null);
-                break;
-            case 13:
-                ((lh5) obj).dismiss();
-                break;
-            case 14:
-                hi5 hi5Var = (hi5) obj;
-                hi5Var.f0(!hi5Var.H, true);
-                jg7 jg7Var = hi5Var.r;
-                boolean z = hi5Var.H;
-                ValueAnimator valueAnimator = jg7Var.f;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
+            }
+            a15Var.k = rect.width() / a15Var.o;
+            a15Var.l = rect.height() / a15Var.o;
+            a15Var.m = dja.f(rectF4.width(), a15Var.p, 1);
+            a15Var.n = dja.f(rectF4.height(), a15Var.p, 1);
+            a15Var.e.setPosition(0, 0, a15Var.k, a15Var.l);
+            RecordingCanvas beginRecording2 = a15Var.e.beginRecording();
+            beginRecording2.save();
+            float f9 = 1.0f / a15Var.o;
+            beginRecording2.scale(f9, f9, 0.0f, 0.0f);
+            beginRecording2.translate(-rectF3.left, -rectF3.top);
+            jk5Var.e(beginRecording2, rectF3);
+            beginRecording2.restore();
+            a15Var.e.endRecording();
+            a15Var.f.setPosition(0, 0, a15Var.k, a15Var.l);
+            a15Var.f.beginRecording().drawRenderNode(a15Var.e);
+            a15Var.f.endRecording();
+            a15Var.g.setPosition(0, 0, a15Var.m, a15Var.n);
+            RecordingCanvas beginRecording3 = a15Var.g.beginRecording();
+            float f10 = rectF3.left - rectF4.left;
+            float f11 = a15Var.p;
+            beginRecording3.translate(f10 / f11, (rectF3.top - rectF4.top) / f11);
+            byte b3 = a15Var.o;
+            byte b4 = a15Var.p;
+            if (b3 != b4) {
+                float f12 = b3 / b4;
+                beginRecording3.scale(f12, f12);
+            }
+            beginRecording3.drawRenderNode(a15Var.f);
+            a15Var.g.endRecording();
+            if (z) {
+                a15Var.h.setPosition(0, 0, a15Var.k, a15Var.l);
+                a15Var.h.beginRecording().drawRenderNode(a15Var.e);
+                a15Var.h.endRecording();
+                a15Var.i.setPosition(0, 0, a15Var.m, a15Var.n);
+                RecordingCanvas beginRecording4 = a15Var.i.beginRecording();
+                float f13 = rectF3.left - rectF4.left;
+                float f14 = a15Var.p;
+                beginRecording4.translate(f13 / f14, (rectF3.top - rectF4.top) / f14);
+                byte b5 = a15Var.o;
+                byte b6 = a15Var.p;
+                if (b5 != b6) {
+                    float f15 = b5 / b6;
+                    beginRecording4.scale(f15, f15);
                 }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(jg7Var.e, z ? 1.0f : 0.0f);
-                jg7Var.f = ofFloat;
-                ofFloat.addUpdateListener(new vf0(jg7Var, (byte) 8));
-                jg7Var.f.addListener(new ij4(jg7Var, z, (byte) 14));
-                jg7Var.f.setDuration(320L);
-                jg7Var.f.setInterpolator(t43.h);
-                jg7Var.f.start();
+                beginRecording4.drawRenderNode(a15Var.h);
+                a15Var.i.endRecording();
+            }
+            i2 = i + 1;
+        }
+    }
+
+    public final void f(boolean z) {
+        if (this.l == z) {
+            return;
+        }
+        this.l = z;
+        byte b = z ? (byte) 5 : (byte) 1;
+        this.m = b;
+        byte b2 = z ? (byte) 10 : (byte) 1;
+        this.n = b2;
+        this.o = Math.max((int) b, (int) b2);
+        for (int i = 0; i < this.b; i++) {
+            ((a15) this.a.get(i)).b(this.m, this.n, this.o);
+        }
+        h();
+    }
+
+    public final void g(x15 x15Var) {
+        ArrayList arrayList;
+        this.b = x15Var.b;
+        while (true) {
+            int i = this.b;
+            arrayList = this.a;
+            if (i <= arrayList.size()) {
                 break;
-            case 15:
-                ((ks5) obj).dismiss();
-                break;
-            case 16:
-                ((bw5) obj).m0();
-                break;
-            case 17:
-                ((ax5) obj).performClick();
-                break;
-            case 18:
-                oz5 oz5Var = (oz5) obj;
-                oz5Var.x1 = gg7.w1(oz5Var.a).n1(z77.G1(oz5Var.v1));
-                oz5Var.y1 = true;
-                oz5Var.dismiss();
-                break;
-            case 19:
-                qz5 qz5Var = (qz5) obj;
-                qz5Var.k1 = true;
-                qz5Var.dismiss();
-                break;
-            case 20:
-                ((wz5) obj).dismiss();
-                break;
-            case 21:
-                ((t85) obj).run();
-                break;
-            case 22:
-                LaunchActivity launchActivity = (LaunchActivity) obj;
-                String str = LaunchActivity.I1;
-                ArrayList arrayList2 = launchActivity.G0;
-                launchActivity.J0 = null;
-                launchActivity.u0(new LanguageSelectActivity());
-                for (int i = 0; i < arrayList2.size(); i++) {
-                    if (((Dialog) arrayList2.get(i)).isShowing()) {
-                        ((Dialog) arrayList2.get(i)).dismiss();
-                    }
-                }
-                arrayList2.clear();
-                break;
-            case 23:
-                ((aa6) obj).performClick();
-                break;
-            case 24:
-                i96 i96Var = (i96) obj;
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(i96Var.getParentActivity());
-                String M0 = rf6.M0(2131745554, null);
-                bf bfVar = alertDialog$Builder.a;
-                bfVar.X = M0;
-                bfVar.V = rf6.M0(2131745551, null);
-                alertDialog$Builder.j(rf6.M0(2131745552, null), new z86(i96Var, c == true ? 1 : 0));
-                alertDialog$Builder.g(rf6.M0(2131752532, null), null);
-                i96Var.showDialog(bfVar);
-                break;
-            case 25:
-                ((ra8) obj).p(!r0.j0, true);
-                break;
-            case 26:
-                ((wg6) obj).J();
-                break;
-            case 27:
-                final yj6 yj6Var = (yj6) obj;
-                tl6 tl6Var = yj6Var.H;
-                AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(tl6Var.getParentActivity());
-                String M02 = rf6.M0(2131745599, "RestorePasswordNoEmailTitle");
-                bf bfVar2 = alertDialog$Builder2.a;
-                bfVar2.V = M02;
-                bfVar2.X = rf6.M0(2131745603, "RestoreEmailTroubleText");
-                String M03 = rf6.M0(2131747363, null);
-                final Object[] objArr3 = objArr == true ? 1 : 0;
-                alertDialog$Builder2.j(M03, new te() { // from class: xj6
-                    @Override // te
-                    public final void q(bf bfVar3, int i2) {
-                        byte b3 = objArr3;
-                        yj6 yj6Var2 = yj6Var;
-                        switch (b3) {
-                            case 0:
-                                yj6Var2.H.a2(6, true, new Bundle(), true);
-                                break;
-                            default:
-                                yj6Var2.H.f2(yj6Var2.r, yj6Var2.s, yj6Var2.w);
-                                break;
-                        }
-                    }
-                });
-                String M04 = rf6.M0(2131745645, null);
-                final char c3 = c2 == true ? 1 : 0;
-                alertDialog$Builder2.g(M04, new te() { // from class: xj6
-                    @Override // te
-                    public final void q(bf bfVar3, int i2) {
-                        byte b3 = c3;
-                        yj6 yj6Var2 = yj6Var;
-                        switch (b3) {
-                            case 0:
-                                yj6Var2.H.a2(6, true, new Bundle(), true);
-                                break;
-                            default:
-                                yj6Var2.H.f2(yj6Var2.r, yj6Var2.s, yj6Var2.w);
-                                break;
-                        }
-                    }
-                });
-                Dialog showDialog = tl6Var.showDialog(bfVar2);
-                if (showDialog != null) {
-                    showDialog.setCanceledOnTouchOutside(false);
-                    showDialog.setCancelable(false);
-                    break;
-                }
-                break;
-            case 28:
-                hk6 hk6Var = (hk6) obj;
-                tl6 tl6Var2 = hk6Var.K;
-                if (tl6Var2.Z.getTag() == null) {
-                    AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(tl6Var2.getParentActivity());
-                    String M05 = rf6.M0(2131745627, "ResetMyAccountWarning");
-                    bf bfVar3 = alertDialog$Builder3.a;
-                    bfVar3.V = M05;
-                    bfVar3.X = rf6.M0(2131745625, "ResetMyAccountWarningText");
-                    alertDialog$Builder3.j(rf6.M0(2131745626, "ResetMyAccountWarningReset"), new q56(hk6Var, (byte) 4));
-                    alertDialog$Builder3.g(rf6.M0(2131752532, "Cancel"), null);
-                    tl6Var2.showDialog(bfVar3);
-                    break;
-                }
-                break;
-            default:
-                kk6 kk6Var = (kk6) obj;
-                ws7.e().a(new vd0(kk6Var, b2), ws7.l5);
-                Context context = kk6Var.getContext();
-                HashSet hashSet = new HashSet();
-                HashMap hashMap = new HashMap();
-                String str2 = n21.h;
-                z6i.f(str2);
-                hashSet.add(GoogleSignInOptions.x);
-                if (hashSet.contains(GoogleSignInOptions.I)) {
-                    Scope scope = GoogleSignInOptions.H;
-                    if (hashSet.contains(scope)) {
-                        hashSet.remove(scope);
-                    }
-                }
-                hashSet.add(GoogleSignInOptions.y);
-                fd4 a = ryh.a(context, new GoogleSignInOptions(3, new ArrayList(hashSet), null, true, false, false, str2, null, hashMap, null));
-                a.k().addOnCompleteListener(new jk6(kk6Var, a, objArr2 == true ? 1 : 0));
-                break;
+            } else {
+                arrayList.add(new a15(arrayList.size()));
+            }
+        }
+        for (int i2 = 0; i2 < this.b; i2++) {
+            a15 a15Var = (a15) arrayList.get(i2);
+            a15Var.a.set(x15Var.c(i2));
+            a15Var.b(this.m, this.n, this.o);
+            a15Var.c(this.k);
+            int i3 = this.p;
+            int i4 = this.q;
+            int i5 = this.r;
+            int i6 = this.s;
+            a15Var.u = i3;
+            a15Var.v = i4;
+            a15Var.w = i5;
+            a15Var.x = i6;
+        }
+    }
+
+    public final void h() {
+        this.p = -a(this.t, this.m);
+        this.q = -a(this.u, this.m);
+        this.r = -a(this.t, this.n);
+        this.s = -a(this.u, this.n);
+        for (int i = 0; i < this.b; i++) {
+            a15 a15Var = (a15) this.a.get(i);
+            int i2 = this.p;
+            int i3 = this.q;
+            int i4 = this.r;
+            int i5 = this.s;
+            a15Var.u = i2;
+            a15Var.v = i3;
+            a15Var.w = i4;
+            a15Var.x = i5;
         }
     }
 }

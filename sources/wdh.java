@@ -1,31 +1,19 @@
 // default package
 
-import java.lang.ref.WeakReference;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class wdh extends WeakReference {
-    public final int a;
+public final class wdh implements vt7 {
+    public static final wdh a = new wdh();
 
-    public wdh(Exception exc) {
-        super(exc, null);
-        this.a = System.identityHashCode(exc);
+    static {
+        zlg.o(zlg.h(vlg.class, zlg.l(zlg.h(vlg.class, zlg.l(zlg.h(vlg.class, zlg.l(zlg.h(vlg.class, zlg.l(zlg.h(vlg.class, zlg.l(zlg.h(vlg.class, new nkg(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != null && obj.getClass() == wdh.class) {
-            if (this == obj) {
-                return true;
-            }
-            wdh wdhVar = (wdh) obj;
-            if (this.a == wdhVar.a && get() == wdhVar.get()) {
-                return true;
-            }
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a;
+        throw null;
     }
 }

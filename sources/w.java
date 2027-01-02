@@ -1,16 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class w extends ad3 {
+public final class w extends wb3 {
     public final /* synthetic */ a1 F;
 
     public w(a1 a1Var) {
         this.F = a1Var;
     }
 
-    @Override // ad3
-    public final void P(rc9 rc9Var) {
+    @Override // wb3
+    public final void P(z89 z89Var) {
         this.F.b.invalidate();
     }
 }

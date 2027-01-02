@@ -1,45 +1,91 @@
 // default package
 
-import com.google.android.gms.tasks.OnFailureListener;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.KeyEvent;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class gc1 implements OnFailureListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ic1 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class gc1 extends b37 {
+    public final /* synthetic */ byte c0;
+    public final /* synthetic */ KeyEvent.Callback d0;
 
-    public /* synthetic */ gc1(ic1 ic1Var, byte b) {
-        this.a = b;
-        this.b = ic1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ gc1(KeyEvent.Callback callback, Context context, long j, e eVar, ave aveVar, byte b) {
+        super(context, j, 0L, eVar, aveVar);
+        this.c0 = b;
+        this.d0 = callback;
     }
 
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        byte b = this.a;
-        String str = "MSG_NULL";
-        ic1 ic1Var = this.b;
-        switch (b) {
+    @Override // b37
+    public final void f(Canvas canvas, Rect rect, float f) {
+        switch (this.c0) {
             case 0:
-                qe4.e("CaptchaController: getTasksClient failure", exc);
-                StringBuilder sb = new StringBuilder("RECAPTCHA_FAILED_GETCLIENT_EXCEPTION_");
-                if (exc == null) {
-                    str = "NULL";
-                } else if (exc.getMessage() != null) {
-                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
+                kc1 kc1Var = (kc1) this.d0;
+                Paint paint = kc1Var.e;
+                RectF rectF = kc1Var.C0;
+                rectF.set(rect);
+                boolean g = kc1Var.g();
+                on0 on0Var = kc1Var.a0;
+                if (!g) {
+                    Paint c = on0Var.c(1.0f);
+                    if (c != null) {
+                        canvas.drawRoundRect(rectF, f, f, c);
+                        paint.setAlpha(80);
+                        canvas.drawRoundRect(rectF, f, f, paint);
+                        break;
+                    } else {
+                        paint.setAlpha(128);
+                        canvas.drawRoundRect(rectF, f, f, paint);
+                        break;
+                    }
+                } else {
+                    kc1Var.h(on0Var, canvas, kc1Var.C0, f, false, -kc1Var.Q.getX(), -kc1Var.Q.getY(), false);
+                    break;
                 }
-                sb.append(str);
-                ic1Var.a(sb.toString());
-                break;
             default:
-                qe4.e("CaptchaController: executeTask failure", exc);
-                StringBuilder sb2 = new StringBuilder("RECAPTCHA_FAILED_TASK_EXCEPTION_");
-                if (exc == null) {
-                    str = "NULL";
-                } else if (exc.getMessage() != null) {
-                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
+                super.f(canvas, rect, f);
+                break;
+        }
+    }
+
+    @Override // b37
+    public final boolean h() {
+        switch (this.c0) {
+            case 0:
+                return true;
+            default:
+                return super.h();
+        }
+    }
+
+    @Override // b37
+    public final void i() {
+        switch (this.c0) {
+            case 1:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((f12) this.d0).s1;
+                if (chatAttachAlertPhotoLayout != null) {
+                    chatAttachAlertPhotoLayout.m0();
+                    break;
                 }
-                sb2.append(str);
-                ic1Var.a(sb2.toString());
+                break;
+        }
+    }
+
+    @Override // b37
+    public final void n(boolean z) {
+        switch (this.c0) {
+            case 1:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((f12) this.d0).s1;
+                if (chatAttachAlertPhotoLayout != null) {
+                    chatAttachAlertPhotoLayout.m0();
+                    break;
+                }
                 break;
         }
     }

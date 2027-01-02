@@ -1,19 +1,116 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.app.ActionBar;
+import android.app.Activity;
+import android.app.Dialog;
+import android.content.DialogInterface;
+import android.os.Build;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.Window;
+import java.lang.reflect.Field;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class z1i implements lw7 {
-    public static final z1i a = new z1i();
+public abstract class z1i {
+    public static boolean a = false;
+    public static Method b = null;
+    public static boolean c = false;
+    public static Field d;
 
-    static {
-        emg.o(emg.i(vvg.class, new qtg(1)));
-    }
-
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    /* JADX WARN: Removed duplicated region for block: B:55:0x00b7  */
+    /* JADX WARN: Removed duplicated region for block: B:62:? A[RETURN, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static boolean a(zy5 zy5Var, View view, Window.Callback callback, KeyEvent keyEvent) {
+        DialogInterface.OnKeyListener onKeyListener;
+        Window window;
+        boolean z = false;
+        if (zy5Var != null) {
+            if (Build.VERSION.SDK_INT >= 28) {
+                return zy5Var.i(keyEvent);
+            }
+            if (callback instanceof Activity) {
+                Activity activity = (Activity) callback;
+                activity.onUserInteraction();
+                Window window2 = activity.getWindow();
+                if (window2.hasFeature(8)) {
+                    ActionBar actionBar = activity.getActionBar();
+                    if (keyEvent.getKeyCode() == 82 && actionBar != null) {
+                        if (!a) {
+                            try {
+                                b = actionBar.getClass().getMethod("onMenuKeyEvent", KeyEvent.class);
+                            } catch (NoSuchMethodException unused) {
+                            }
+                            a = true;
+                        }
+                        Method method = b;
+                        if (method != null) {
+                            try {
+                                Object invoke = method.invoke(actionBar, keyEvent);
+                                if (invoke != null) {
+                                    z = ((Boolean) invoke).booleanValue();
+                                }
+                            } catch (IllegalAccessException | InvocationTargetException unused2) {
+                            }
+                        }
+                        if (z) {
+                            return true;
+                        }
+                    }
+                }
+                if (window2.superDispatchKeyEvent(keyEvent)) {
+                    return true;
+                }
+                View decorView = window2.getDecorView();
+                if (eqf.c(decorView, keyEvent)) {
+                    return true;
+                }
+                return keyEvent.dispatch(activity, decorView != null ? decorView.getKeyDispatcherState() : null, activity);
+            }
+            if (callback instanceof Dialog) {
+                Dialog dialog = (Dialog) callback;
+                if (!c) {
+                    try {
+                        Field declaredField = Dialog.class.getDeclaredField("mOnKeyListener");
+                        d = declaredField;
+                        declaredField.setAccessible(true);
+                    } catch (NoSuchFieldException unused3) {
+                    }
+                    c = true;
+                }
+                Field field = d;
+                if (field != null) {
+                    try {
+                        onKeyListener = (DialogInterface.OnKeyListener) field.get(dialog);
+                    } catch (IllegalAccessException unused4) {
+                    }
+                    if (onKeyListener == null && onKeyListener.onKey(dialog, keyEvent.getKeyCode(), keyEvent)) {
+                        return true;
+                    }
+                    window = dialog.getWindow();
+                    if (!window.superDispatchKeyEvent(keyEvent)) {
+                        return true;
+                    }
+                    View decorView2 = window.getDecorView();
+                    if (eqf.c(decorView2, keyEvent)) {
+                        return true;
+                    }
+                    return keyEvent.dispatch(dialog, decorView2 != null ? decorView2.getKeyDispatcherState() : null, dialog);
+                }
+                onKeyListener = null;
+                if (onKeyListener == null) {
+                }
+                window = dialog.getWindow();
+                if (!window.superDispatchKeyEvent(keyEvent)) {
+                }
+            } else if ((view != null && eqf.c(view, keyEvent)) || zy5Var.i(keyEvent)) {
+                return true;
+            }
         }
-        throw null;
+        return false;
     }
 }

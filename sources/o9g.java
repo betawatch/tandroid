@@ -1,33 +1,112 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.ComponentName;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
+import android.os.SystemClock;
+import android.util.Log;
+import org.telegram.utils.twidget.n;
+import org.telegram.utils.twidget.o;
+import org.telegram.utils.twidget.x;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final class o9g {
-    public final ArrayList a = new ArrayList();
+public final class o9g implements ServiceConnection, IBinder.DeathRecipient {
+    public final /* synthetic */ x H;
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+    public volatile um5 d;
+    public int e;
+    public int f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public long s;
+    public volatile int w;
+    public final long x = SystemClock.uptimeMillis();
+    public final e5g y = new e5g(this, (byte) 8);
 
-    public final synchronized boolean a(int i, int i2, boolean z) {
-        int i3 = 0;
-        while (true) {
-            if (i3 >= this.a.size()) {
-                break;
+    public o9g(x xVar, int i, boolean z, boolean z2) {
+        this.H = xVar;
+        this.a = i;
+        this.b = z;
+        this.c = z2;
+    }
+
+    @Override // android.os.IBinder.DeathRecipient
+    public final void binderDied() {
+        this.H.r(this, "died");
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onBindingDied(ComponentName componentName) {
+        this.H.r(this, "died");
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onNullBinding(ComponentName componentName) {
+        this.H.r(this, "no binding");
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r1v8, types: [um5] */
+    @Override // android.content.ServiceConnection
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        tm5 tm5Var;
+        synchronized (this.H.a) {
+            if (this.n) {
+                return;
             }
-            int[] iArr = (int[]) this.a.get(i3);
-            if (iArr[0] != i) {
-                i3++;
-            } else {
-                if (iArr[1] == i2 && iArr[2] == z && i3 == 0) {
-                    return false;
+            try {
+                iBinder.linkToDeath(this, 0);
+                int i = n.b;
+                IInterface queryLocalInterface = iBinder.queryLocalInterface("org.telegram.utils.twidget.IWidgetEngine");
+                if (queryLocalInterface == null || !(queryLocalInterface instanceof um5)) {
+                    tm5 tm5Var2 = new tm5();
+                    tm5Var2.a = iBinder;
+                    tm5Var = tm5Var2;
+                } else {
+                    tm5Var = (um5) queryLocalInterface;
                 }
-                this.a.remove(i3);
+                try {
+                    try {
+                        tm5Var.v(o.b());
+                        this.d = tm5Var;
+                        if (i21.a) {
+                            StringBuilder sb = new StringBuilder("process ");
+                            sb.append(this.a);
+                            sb.append(" up in ");
+                            sb.append(SystemClock.uptimeMillis() - this.x);
+                            sb.append(" ms");
+                            sb.append(this.b ? " (app zygote)" : "");
+                            Log.d("WidgetEngine", sb.toString());
+                        }
+                        if (this.r) {
+                            try {
+                                tm5Var.L();
+                            } catch (RemoteException unused) {
+                            }
+                        }
+                        this.H.a.notifyAll();
+                    } catch (RuntimeException e) {
+                        String message = e.getMessage();
+                        if (message != null && message.startsWith("Widget engine: libtwidget did not load")) {
+                            this.H.t("Widget engine: libtwidget did not load", message);
+                        }
+                        this.H.p(this);
+                    }
+                } catch (RemoteException unused2) {
+                }
+            } catch (RemoteException unused3) {
             }
         }
-        this.a.add(0, new int[]{i, i2, z ? 1 : 0});
-        while (this.a.size() > 4) {
-            ArrayList arrayList = this.a;
-            arrayList.remove(arrayList.size() - 1);
-        }
-        return true;
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
+        this.H.r(this, "died");
     }
 }

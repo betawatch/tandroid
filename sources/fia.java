@@ -1,201 +1,686 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.content.Intent;
+import android.content.IntentSender;
+import android.content.pm.ActivityInfo;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.content.pm.ShortcutInfo;
+import android.content.pm.ShortcutManager;
+import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.drawable.Icon;
+import android.media.MediaRoute2Info;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.ext.SdkExtensions;
+import android.text.TextUtils;
+import android.util.Log;
+import android.view.Surface;
+import android.view.View;
+import android.view.Window;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.view.WindowManager;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.inputmethod.EditorInfo;
+import androidx.core.graphics.drawable.IconCompat;
+import j$.util.Objects;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class fia extends Drawable {
-    public long a = 0;
-    public final float[] b = {0.0f, -0.5f};
-    public final Drawable c;
-    public final Drawable d;
-    public final Drawable e;
-    public final byte f;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class fia {
+    public static volatile cia a;
+    public static volatile ArrayList b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public fia(Context context, int i) {
-        this.f = i;
-        if (i == 4) {
-            this.c = c50.e(context, R.drawable.filled_extend_location);
-            this.d = c50.e(context, R.drawable.smallanimationpinleft);
-            this.e = c50.e(context, R.drawable.smallanimationpinright);
-        } else if (i == 5) {
-            this.c = c50.e(context, R.drawable.filled_stop_location);
-            this.d = c50.e(context, R.drawable.smallanimationpinleft);
-            this.e = c50.e(context, R.drawable.smallanimationpinright);
-        } else if (i == 1) {
-            this.c = c50.e(context, R.drawable.smallanimationpin);
-            this.d = c50.e(context, R.drawable.smallanimationpinleft);
-            this.e = c50.e(context, R.drawable.smallanimationpinright);
-        } else {
-            this.c = c50.e(context, R.drawable.animationpin);
-            this.d = c50.e(context, R.drawable.animationpinleft);
-            this.e = c50.e(context, R.drawable.animationpinright);
+    public static void A(Context context, List list) {
+        List q = q(list);
+        int i = Build.VERSION.SDK_INT;
+        if (i <= 29) {
+            c(context, q);
+        }
+        if (i >= 25) {
+            ArrayList arrayList = new ArrayList();
+            Iterator it = q.iterator();
+            while (it.hasNext()) {
+                arrayList.add(((aia) it.next()).c());
+            }
+            if (!((ShortcutManager) context.getSystemService(ShortcutManager.class)).updateShortcuts(arrayList)) {
+                return;
+            }
+        }
+        k(context).a(q);
+        Iterator it2 = ((ArrayList) j(context)).iterator();
+        if (it2.hasNext()) {
+            throw tm6.m(it2);
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:20:0x016d  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x016f  */
-    @Override // android.graphics.drawable.Drawable
+    public static void a(Context context, ArrayList arrayList) {
+        List q = q(arrayList);
+        int i = Build.VERSION.SDK_INT;
+        if (i <= 29) {
+            c(context, q);
+        }
+        if (i >= 25) {
+            ArrayList arrayList2 = new ArrayList();
+            Iterator it = q.iterator();
+            while (it.hasNext()) {
+                arrayList2.add(((aia) it.next()).c());
+            }
+            if (!((ShortcutManager) context.getSystemService(ShortcutManager.class)).addDynamicShortcuts(arrayList2)) {
+                return;
+            }
+        }
+        k(context).a(q);
+        Iterator it2 = ((ArrayList) j(context)).iterator();
+        if (it2.hasNext()) {
+            throw tm6.m(it2);
+        }
+    }
+
+    public static boolean b(Context context, aia aiaVar) {
+        Bitmap decodeStream;
+        IconCompat c;
+        IconCompat iconCompat = aiaVar.h;
+        if (iconCompat == null) {
+            return false;
+        }
+        int i = iconCompat.a;
+        if (i != 6 && i != 4) {
+            return true;
+        }
+        InputStream k = iconCompat.k(context);
+        if (k == null || (decodeStream = BitmapFactory.decodeStream(k)) == null) {
+            return false;
+        }
+        if (i == 6) {
+            c = new IconCompat(5);
+            c.b = decodeStream;
+        } else {
+            c = IconCompat.c(decodeStream);
+        }
+        aiaVar.h = c;
+        return true;
+    }
+
+    public static void c(Context context, List list) {
+        ArrayList arrayList = new ArrayList(list);
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            aia aiaVar = (aia) obj;
+            if (!b(context, aiaVar)) {
+                list.remove(aiaVar);
+            }
+        }
+    }
+
+    public static Icon d(Uri uri) {
+        return Icon.createWithAdaptiveBitmapContentUri(uri);
+    }
+
+    public static void e(WindowManager.LayoutParams layoutParams) {
+        layoutParams.setFitInsetsTypes(0);
+    }
+
+    public static List f(Context context) {
+        if (Build.VERSION.SDK_INT < 25) {
+            try {
+                return k(context).b();
+            } catch (Exception unused) {
+                return new ArrayList();
+            }
+        }
+        List<ShortcutInfo> dynamicShortcuts = d7a.f(context.getSystemService(d7a.l())).getDynamicShortcuts();
+        ArrayList arrayList = new ArrayList(dynamicShortcuts.size());
+        Iterator<ShortcutInfo> it = dynamicShortcuts.iterator();
+        while (it.hasNext()) {
+            arrayList.add(new zha(context, it.next()).a());
+        }
+        return arrayList;
+    }
+
+    public static void g(int i) {
+        SdkExtensions.getExtensionVersion(i);
+    }
+
+    public static int h(Context context) {
+        context.getClass();
+        if (Build.VERSION.SDK_INT >= 25) {
+            return d7a.f(context.getSystemService(d7a.l())).getMaxShortcutCountPerActivity();
+        }
+        return 5;
+    }
+
+    public static ArrayList i(List list) {
+        if (list == null) {
+            return new ArrayList();
+        }
+        ArrayList arrayList = new ArrayList();
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            MediaRoute2Info mediaRoute2Info = (MediaRoute2Info) it.next();
+            if (mediaRoute2Info != null) {
+                arrayList.add(mediaRoute2Info.getId());
+            }
+        }
+        return arrayList;
+    }
+
+    public static List j(Context context) {
+        Bundle bundle;
+        String string;
+        if (b == null) {
+            ArrayList arrayList = new ArrayList();
+            PackageManager packageManager = context.getPackageManager();
+            Intent intent = new Intent("androidx.core.content.pm.SHORTCUT_LISTENER");
+            intent.setPackage(context.getPackageName());
+            Iterator<ResolveInfo> it = packageManager.queryIntentActivities(intent, 128).iterator();
+            while (it.hasNext()) {
+                ActivityInfo activityInfo = it.next().activityInfo;
+                if (activityInfo != null && (bundle = activityInfo.metaData) != null && (string = bundle.getString("androidx.core.content.pm.shortcut_listener_impl")) != null) {
+                    try {
+                        if (Class.forName(string, false, fia.class.getClassLoader()).getMethod("getInstance", Context.class).invoke(null, context) != null) {
+                            throw new ClassCastException();
+                        }
+                        arrayList.add(null);
+                    } catch (Exception unused) {
+                        continue;
+                    }
+                }
+            }
+            if (b == null) {
+                b = arrayList;
+            }
+        }
+        return b;
+    }
+
+    public static cia k(Context context) {
+        if (a == null) {
+            try {
+                a = (cia) Class.forName("androidx.sharetarget.ShortcutInfoCompatSaverImpl", false, fia.class.getClassLoader()).getMethod("getInstance", Context.class).invoke(null, context);
+            } catch (Exception unused) {
+            }
+            if (a == null) {
+                a = new bia();
+            }
+        }
+        return a;
+    }
+
+    public static List l(Context context, int i) {
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 >= 30) {
+            return aia.a(context, d7a.f(context.getSystemService(d7a.l())).getShortcuts(i));
+        }
+        if (i2 < 25) {
+            if ((i & 2) != 0) {
+                try {
+                    return k(context).b();
+                } catch (Exception unused) {
+                }
+            }
+            return Collections.EMPTY_LIST;
+        }
+        ShortcutManager f = d7a.f(context.getSystemService(d7a.l()));
+        ArrayList arrayList = new ArrayList();
+        if ((i & 2) != 0) {
+            arrayList.addAll(f.getDynamicShortcuts());
+        }
+        if ((i & 4) != 0) {
+            arrayList.addAll(f.getPinnedShortcuts());
+        }
+        return aia.a(context, arrayList);
+    }
+
+    public static CharSequence m(AccessibilityNodeInfo accessibilityNodeInfo) {
+        return accessibilityNodeInfo.getStateDescription();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x00d6, code lost:
+    
+        if (r0.next() != null) goto L55;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:30:0x0117, code lost:
+    
+        java.util.Collections.singletonList(r12);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:31:0x011a, code lost:
+    
+        throw null;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:33:0x0113, code lost:
+    
+        o7f.e();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:34:0x0116, code lost:
+    
+        return;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:41:0x0111, code lost:
+    
+        if (r0.next() != null) goto L55;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:46:0x00ee, code lost:
+    
+        if (r1.next() != null) goto L55;
+     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void draw(Canvas canvas) {
-        float[] fArr;
-        int M;
-        int M2;
-        int M3;
-        int M4;
-        int h;
-        int i;
-        int i2;
-        int M5;
-        Drawable drawable = this.c;
-        int intrinsicWidth = drawable.getIntrinsicWidth();
-        int intrinsicHeight = drawable.getIntrinsicHeight();
-        byte b = 3;
-        byte b2 = 5;
-        byte b3 = 1;
-        byte b4 = 2;
-        byte b5 = this.f;
-        byte b6 = 4;
-        int M6 = (b5 == 4 || b5 == 5) ? pm.M(24.0f) : b5 == 3 ? pm.M(44.0f) : b5 == 2 ? pm.M(32.0f) : b5 == 1 ? pm.M(30.0f) : pm.M(120.0f);
-        int intrinsicHeight2 = ((getIntrinsicHeight() - M6) / 2) + getBounds().top;
-        int intrinsicWidth2 = ((getIntrinsicWidth() - M6) / 2) + getBounds().left;
-        int i3 = intrinsicWidth + intrinsicWidth2;
-        drawable.setBounds(intrinsicWidth2, intrinsicHeight2, i3, intrinsicHeight2 + intrinsicHeight);
-        drawable.draw(canvas);
-        int i4 = 0;
-        while (true) {
-            fArr = this.b;
-            if (i4 >= b4) {
-                break;
+    public static void n(Context context, aia aiaVar) {
+        context.getClass();
+        aiaVar.getClass();
+        int i = Build.VERSION.SDK_INT;
+        int h = h(context);
+        if (h != 0) {
+            if (i <= 29) {
+                b(context, aiaVar);
             }
-            float f = fArr[i4];
-            if (f >= 0.0f) {
-                float f2 = (f * 0.5f) + 0.5f;
-                if (b5 == b6 || b5 == b2) {
-                    M = pm.M(2.5f * f2);
-                    M2 = pm.M(f2 * 6.5f);
-                    int M7 = pm.M(fArr[i4] * 6.0f);
-                    M3 = (pm.M(3.0f) + intrinsicWidth2) - M7;
-                    M4 = ((intrinsicHeight / 2) + intrinsicHeight2) - pm.M(2.0f);
-                    h = vp1.h(3.0f, i3, M7);
-                } else {
-                    if (b5 == b) {
-                        M5 = pm.M(5.0f * f2);
-                        M2 = pm.M(f2 * 18.0f);
-                        int M8 = pm.M(fArr[i4] * 15.0f);
-                        M3 = (pm.M(2.0f) + intrinsicWidth2) - M8;
-                        M4 = ((intrinsicHeight / 2) + intrinsicHeight2) - pm.M(7.0f);
-                        i2 = vp1.h(2.0f, i3, M8);
-                    } else if (b5 == b4) {
-                        M5 = pm.M(5.0f * f2);
-                        M2 = pm.M(f2 * 18.0f);
-                        int M9 = pm.M(fArr[i4] * 15.0f);
-                        M3 = (pm.M(2.0f) + intrinsicWidth2) - M9;
-                        M4 = (intrinsicHeight / 2) + intrinsicHeight2;
-                        i2 = vp1.h(2.0f, i3, M9);
-                    } else if (b5 == b3) {
-                        M = pm.M(2.5f * f2);
-                        M2 = pm.M(f2 * 6.5f);
-                        int M10 = pm.M(fArr[i4] * 6.0f);
-                        M3 = (pm.M(7.0f) + intrinsicWidth2) - M10;
-                        M4 = (intrinsicHeight / 2) + intrinsicHeight2;
-                        h = vp1.h(7.0f, i3, M10);
-                    } else {
-                        M5 = pm.M(5.0f * f2);
-                        M2 = pm.M(f2 * 18.0f);
-                        int M11 = pm.M(fArr[i4] * 15.0f);
-                        M3 = (pm.M(42.0f) + intrinsicWidth2) - M11;
-                        M4 = ((intrinsicHeight / 2) + intrinsicHeight2) - pm.M(7.0f);
-                        i2 = vp1.h(42.0f, i3, M11);
-                    }
-                    i = M5;
-                    float f3 = fArr[i4];
-                    int z = (int) ((f3 >= 0.5f ? f3 / 0.5f : of4.z(f3, 0.5f, 0.5f, 1.0f)) * 255.0f);
-                    Drawable drawable2 = this.d;
-                    drawable2.setAlpha(z);
-                    int i5 = M4 - M2;
-                    int i6 = M4 + M2;
-                    drawable2.setBounds(M3 - i, i5, M3 + i, i6);
-                    drawable2.draw(canvas);
-                    Drawable drawable3 = this.e;
-                    drawable3.setAlpha(z);
-                    drawable3.setBounds(i2 - i, i5, i2 + i, i6);
-                    drawable3.draw(canvas);
+            int i2 = -1;
+            if (i >= 30) {
+                ((ShortcutManager) context.getSystemService(ShortcutManager.class)).pushDynamicShortcut(aiaVar.c());
+            } else if (i >= 25) {
+                ShortcutManager shortcutManager = (ShortcutManager) context.getSystemService(ShortcutManager.class);
+                if (shortcutManager.isRateLimitingActive()) {
+                    return;
                 }
-                int i7 = h;
-                i = M;
-                i2 = i7;
-                float f32 = fArr[i4];
-                int z2 = (int) ((f32 >= 0.5f ? f32 / 0.5f : of4.z(f32, 0.5f, 0.5f, 1.0f)) * 255.0f);
-                Drawable drawable22 = this.d;
-                drawable22.setAlpha(z2);
-                int i52 = M4 - M2;
-                int i62 = M4 + M2;
-                drawable22.setBounds(M3 - i, i52, M3 + i, i62);
-                drawable22.draw(canvas);
-                Drawable drawable32 = this.e;
-                drawable32.setAlpha(z2);
-                drawable32.setBounds(i2 - i, i52, i2 + i, i62);
-                drawable32.draw(canvas);
+                List<ShortcutInfo> dynamicShortcuts = shortcutManager.getDynamicShortcuts();
+                if (dynamicShortcuts.size() >= h) {
+                    int i3 = -1;
+                    String str = null;
+                    for (ShortcutInfo shortcutInfo : dynamicShortcuts) {
+                        if (shortcutInfo.getRank() > i3) {
+                            str = shortcutInfo.getId();
+                            i3 = shortcutInfo.getRank();
+                        }
+                    }
+                    shortcutManager.removeDynamicShortcuts(Arrays.asList(str));
+                }
+                shortcutManager.addDynamicShortcuts(Arrays.asList(aiaVar.c()));
             }
-            i4++;
-            b = 3;
-            b2 = 5;
-            b3 = 1;
-            b4 = 2;
-            b6 = 4;
-        }
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = currentTimeMillis - this.a;
-        this.a = currentTimeMillis;
-        if (j > 16) {
-            j = 16;
-        }
-        for (int i8 = 0; i8 < 2; i8++) {
-            if (fArr[i8] >= 1.0f) {
-                fArr[i8] = 0.0f;
+            cia k = k(context);
+            try {
+                List<aia> b2 = k.b();
+                if (b2.size() >= h) {
+                    String str2 = null;
+                    for (aia aiaVar2 : b2) {
+                        int i4 = aiaVar2.m;
+                        if (i4 > i2) {
+                            str2 = aiaVar2.b;
+                            i2 = i4;
+                        }
+                    }
+                    k.d(Arrays.asList(str2));
+                }
+                k.a(Arrays.asList(aiaVar));
+                Iterator it = ((ArrayList) j(context)).iterator();
+                if (it.hasNext()) {
+                }
+            } catch (Exception unused) {
+                Iterator it2 = ((ArrayList) j(context)).iterator();
+                if (it2.hasNext()) {
+                }
+            } catch (Throwable th) {
+                Iterator it3 = ((ArrayList) j(context)).iterator();
+                if (!it3.hasNext()) {
+                    r(context, aiaVar.b);
+                    throw th;
+                }
             }
-            float f4 = (j / 1300.0f) + fArr[i8];
-            fArr[i8] = f4;
-            if (f4 > 1.0f) {
-                fArr[i8] = 1.0f;
+            r(context, aiaVar.b);
+        }
+    }
+
+    public static void o(Context context) {
+        if (Build.VERSION.SDK_INT >= 25) {
+            d7a.f(context.getSystemService(d7a.l())).removeAllDynamicShortcuts();
+        }
+        k(context).c();
+        Iterator it = ((ArrayList) j(context)).iterator();
+        if (it.hasNext()) {
+            throw tm6.m(it);
+        }
+    }
+
+    public static void p(Context context, ArrayList arrayList) {
+        if (Build.VERSION.SDK_INT >= 25) {
+            ((ShortcutManager) context.getSystemService(ShortcutManager.class)).removeDynamicShortcuts(arrayList);
+        }
+        k(context).d(arrayList);
+        Iterator it = ((ArrayList) j(context)).iterator();
+        if (it.hasNext()) {
+            throw tm6.m(it);
+        }
+    }
+
+    public static List q(List list) {
+        Objects.requireNonNull(list);
+        if (Build.VERSION.SDK_INT > 32) {
+            return list;
+        }
+        ArrayList arrayList = new ArrayList(list);
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            ((aia) it.next()).getClass();
+        }
+        return arrayList;
+    }
+
+    public static void r(Context context, String str) {
+        context.getClass();
+        str.getClass();
+        if (Build.VERSION.SDK_INT >= 25) {
+            d7a.f(context.getSystemService(d7a.l())).reportShortcutUsed(str);
+        }
+        Iterator it = ((ArrayList) j(context)).iterator();
+        if (it.hasNext()) {
+            if (it.next() != null) {
+                o7f.e();
+            } else {
+                Collections.singletonList(str);
+                throw null;
             }
         }
-        invalidateSelf();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        byte b = this.f;
-        return (b == 4 || b == 5) ? pm.M(42.0f) : b == 3 ? pm.M(100.0f) : b == 2 ? pm.M(74.0f) : b == 1 ? pm.M(40.0f) : pm.M(180.0f);
+    public static void s(Context context, aia aiaVar, IntentSender intentSender) {
+        boolean z;
+        Bitmap bitmap;
+        Object obj;
+        Resources resources;
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 26) {
+            ((ShortcutManager) context.getSystemService(ShortcutManager.class)).requestPinShortcut(aiaVar.c(), intentSender);
+            return;
+        }
+        if (i >= 26) {
+            z = ((ShortcutManager) context.getSystemService(ShortcutManager.class)).isRequestPinShortcutSupported();
+        } else {
+            if (re.b(context, "com.android.launcher.permission.INSTALL_SHORTCUT") == 0) {
+                Iterator<ResolveInfo> it = context.getPackageManager().queryBroadcastReceivers(new Intent("com.android.launcher.action.INSTALL_SHORTCUT"), 0).iterator();
+                while (it.hasNext()) {
+                    String str = it.next().activityInfo.permission;
+                    if (TextUtils.isEmpty(str) || "com.android.launcher.permission.INSTALL_SHORTCUT".equals(str)) {
+                        z = true;
+                        break;
+                    }
+                }
+            }
+            z = false;
+        }
+        if (z) {
+            Intent intent = new Intent("com.android.launcher.action.INSTALL_SHORTCUT");
+            Intent[] intentArr = aiaVar.c;
+            intent.putExtra("android.intent.extra.shortcut.INTENT", intentArr[intentArr.length - 1]).putExtra("android.intent.extra.shortcut.NAME", aiaVar.e.toString());
+            IconCompat iconCompat = aiaVar.h;
+            if (iconCompat != null) {
+                Context context2 = aiaVar.a;
+                if (iconCompat.a == 2 && (obj = iconCompat.b) != null) {
+                    String str2 = (String) obj;
+                    if (str2.contains(":")) {
+                        String str3 = str2.split(":", -1)[1];
+                        String str4 = str3.split("/", -1)[0];
+                        String str5 = str3.split("/", -1)[1];
+                        String str6 = str2.split(":", -1)[0];
+                        if ("0_resource_name_obfuscated".equals(str5)) {
+                            Log.i("IconCompat", "Found obfuscated resource, not trying to update resource id for it");
+                        } else {
+                            String h = iconCompat.h();
+                            if ("android".equals(h)) {
+                                resources = Resources.getSystem();
+                            } else {
+                                PackageManager packageManager = context2.getPackageManager();
+                                try {
+                                    ApplicationInfo applicationInfo = packageManager.getApplicationInfo(h, TLObject.FLAG_13);
+                                    if (applicationInfo != null) {
+                                        resources = packageManager.getResourcesForApplication(applicationInfo);
+                                    }
+                                } catch (PackageManager.NameNotFoundException e) {
+                                    Log.e("IconCompat", "Unable to find pkg=" + h + " for icon", e);
+                                }
+                                resources = null;
+                            }
+                            int identifier = resources.getIdentifier(str5, str4, str6);
+                            if (iconCompat.e != identifier) {
+                                Log.i("IconCompat", "Id has changed for " + h + " " + str2);
+                                iconCompat.e = identifier;
+                            }
+                        }
+                    }
+                }
+                int i2 = iconCompat.a;
+                if (i2 == 1) {
+                    bitmap = (Bitmap) iconCompat.b;
+                } else if (i2 == 2) {
+                    try {
+                        intent.putExtra("android.intent.extra.shortcut.ICON_RESOURCE", Intent.ShortcutIconResource.fromContext(context2.createPackageContext(iconCompat.h(), 0), iconCompat.e));
+                    } catch (PackageManager.NameNotFoundException e2) {
+                        throw new IllegalArgumentException("Can't find package " + iconCompat.b, e2);
+                    }
+                } else {
+                    if (i2 != 5) {
+                        ld6.l("Icon type not supported for intent shortcuts");
+                        return;
+                    }
+                    bitmap = IconCompat.b((Bitmap) iconCompat.b, true);
+                }
+                intent.putExtra("android.intent.extra.shortcut.ICON", bitmap);
+            }
+            if (intentSender == null) {
+                context.sendBroadcast(intent);
+            } else {
+                context.sendOrderedBroadcast(intent, null, new il(intentSender, (byte) 12), null, -1, null, null);
+            }
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        byte b = this.f;
-        return (b == 4 || b == 5) ? pm.M(42.0f) : b == 3 ? pm.M(100.0f) : b == 2 ? pm.M(74.0f) : b == 1 ? pm.M(40.0f) : pm.M(120.0f);
+    public static void t(Window window) {
+        View decorView = window.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | 256);
+        window.setDecorFitsSystemWindows(false);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    public static void u(Window window) {
+        window.setDecorFitsSystemWindows(false);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        this.d.setColorFilter(colorFilter);
-        this.e.setColorFilter(colorFilter);
+    public static void v(EditorInfo editorInfo, CharSequence charSequence) {
+        editorInfo.setInitialSurroundingSubText(charSequence, 0);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
+    public static void w(AccessibilityNodeInfo accessibilityNodeInfo, CharSequence charSequence) {
+        accessibilityNodeInfo.setStateDescription(charSequence);
+    }
+
+    public static void x(Surface surface, float f) {
+        try {
+            surface.setFrameRate(f, f == 0.0f ? 0 : 1);
+        } catch (IllegalStateException e) {
+            dog.e("VideoFrameReleaseHelper", "Failed to call Surface.setFrameRate", e);
+        }
+    }
+
+    public static boolean y(View view, b1 b1Var) {
+        WindowInsets rootWindowInsets = view.getRootWindowInsets();
+        WindowInsetsController windowInsetsController = view.getWindowInsetsController();
+        if (rootWindowInsets == null || windowInsetsController == null || !rootWindowInsets.isVisible(WindowInsets.Type.ime())) {
+            return false;
+        }
+        view.setWindowInsetsAnimationCallback(new se(view, b1Var));
+        windowInsetsController.hide(WindowInsets.Type.ime());
+        return true;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:37:0x00da  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x00e9  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x0116  */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x0124  */
+    /* JADX WARN: Removed duplicated region for block: B:56:0x013e  */
+    /* JADX WARN: Removed duplicated region for block: B:60:0x011a  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static lw6 z(MediaRoute2Info mediaRoute2Info) {
+        int i;
+        CharSequence description;
+        Uri iconUri;
+        Bundle extras;
+        Bundle bundle;
+        ArrayList parcelableArrayList;
+        if (mediaRoute2Info != null) {
+            kw6 kw6Var = new kw6(mediaRoute2Info.getId(), mediaRoute2Info.getName().toString());
+            int connectionState = mediaRoute2Info.getConnectionState();
+            Bundle bundle2 = kw6Var.a;
+            bundle2.putInt("connectionState", connectionState);
+            bundle2.putInt("volumeHandling", mediaRoute2Info.getVolumeHandling());
+            bundle2.putInt("volumeMax", mediaRoute2Info.getVolumeMax());
+            bundle2.putInt("volume", mediaRoute2Info.getVolume());
+            Bundle extras2 = mediaRoute2Info.getExtras();
+            if (extras2 == null) {
+                bundle2.putBundle("extras", null);
+            } else {
+                bundle2.putBundle("extras", new Bundle(extras2));
+            }
+            bundle2.putBoolean("enabled", true);
+            bundle2.putBoolean("canDisconnect", false);
+            if (Build.VERSION.SDK_INT >= 34) {
+                bundle2.putStringArrayList("deduplicationIds", new ArrayList<>(rx6.b(mediaRoute2Info)));
+                int c = rx6.c(mediaRoute2Info);
+                i = 2;
+                if (c == 2) {
+                    i = 12;
+                } else if (c == 3) {
+                    i = 13;
+                } else if (c == 4) {
+                    i = 14;
+                } else if (c == 22) {
+                    i = 20;
+                } else if (c == 23) {
+                    i = 21;
+                } else if (c == 26) {
+                    i = 22;
+                } else if (c == 29) {
+                    i = 24;
+                } else if (c != 2000) {
+                    switch (c) {
+                        case 8:
+                            i = 3;
+                            break;
+                        case 9:
+                            i = 16;
+                            break;
+                        case 10:
+                            i = 23;
+                            break;
+                        case 11:
+                            i = 17;
+                            break;
+                        case 12:
+                            i = 18;
+                            break;
+                        case 13:
+                            i = 19;
+                            break;
+                        default:
+                            switch (c) {
+                                case 1001:
+                                    i = 1;
+                                    break;
+                                case 1003:
+                                    i = 4;
+                                    break;
+                                case 1004:
+                                    i = 5;
+                                    break;
+                                case 1005:
+                                    i = 6;
+                                    break;
+                                case 1006:
+                                    i = 7;
+                                    break;
+                                case 1007:
+                                    i = 8;
+                                    break;
+                                case 1008:
+                                    i = 9;
+                                    break;
+                                case 1009:
+                                    i = 10;
+                                    break;
+                                case 1010:
+                                    i = 11;
+                                    break;
+                            }
+                    }
+                } else {
+                    i = 1000;
+                }
+                description = mediaRoute2Info.getDescription();
+                if (description != null) {
+                    bundle2.putString("status", description.toString());
+                }
+                iconUri = mediaRoute2Info.getIconUri();
+                if (iconUri != null) {
+                    bundle2.putString("iconUri", iconUri.toString());
+                }
+                extras = mediaRoute2Info.getExtras();
+                if (extras != null && extras.containsKey("androidx.mediarouter.media.KEY_EXTRAS") && extras.containsKey("androidx.mediarouter.media.KEY_DEVICE_TYPE") && extras.containsKey("androidx.mediarouter.media.KEY_CONTROL_FILTERS")) {
+                    bundle = extras.getBundle("androidx.mediarouter.media.KEY_EXTRAS");
+                    if (bundle != null) {
+                        bundle2.putBundle("extras", null);
+                    } else {
+                        bundle2.putBundle("extras", new Bundle(bundle));
+                    }
+                    if (i == 0) {
+                        i = extras.getInt("androidx.mediarouter.media.KEY_DEVICE_TYPE", 0);
+                    }
+                    bundle2.putInt("deviceType", i);
+                    bundle2.putInt("playbackType", extras.getInt("androidx.mediarouter.media.KEY_PLAYBACK_TYPE", 1));
+                    parcelableArrayList = extras.getParcelableArrayList("androidx.mediarouter.media.KEY_CONTROL_FILTERS");
+                    if (parcelableArrayList != null) {
+                        kw6Var.a(parcelableArrayList);
+                    }
+                    return kw6Var.b();
+                }
+            }
+            i = 0;
+            description = mediaRoute2Info.getDescription();
+            if (description != null) {
+            }
+            iconUri = mediaRoute2Info.getIconUri();
+            if (iconUri != null) {
+            }
+            extras = mediaRoute2Info.getExtras();
+            if (extras != null) {
+                bundle = extras.getBundle("androidx.mediarouter.media.KEY_EXTRAS");
+                if (bundle != null) {
+                }
+                if (i == 0) {
+                }
+                bundle2.putInt("deviceType", i);
+                bundle2.putInt("playbackType", extras.getInt("androidx.mediarouter.media.KEY_PLAYBACK_TYPE", 1));
+                parcelableArrayList = extras.getParcelableArrayList("androidx.mediarouter.media.KEY_CONTROL_FILTERS");
+                if (parcelableArrayList != null) {
+                }
+                return kw6Var.b();
+            }
+        }
+        return null;
     }
 }

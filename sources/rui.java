@@ -1,87 +1,30 @@
 // default package
 
-import android.text.TextUtils;
-import com.google.android.gms.cast.CastDevice;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class rui {
-    public static final ii6 n = new ii6("SessionFlowSummary", null);
-    public static final String o = "21.4.0";
-    public static long p = System.currentTimeMillis();
-    public final ax2 a;
-    public final List b;
-    public final List c;
-    public final List d;
-    public final Map e;
-    public final rjh f;
-    public final String g;
-    public final long h;
-    public final long i;
-    public oe1 j;
-    public String k;
-    public String l;
-    public String m;
+public final class rui extends gki {
+    public final transient Object[] h;
+    public final transient boolean n;
+    public final transient boolean r;
 
-    public rui(rjh rjhVar, String str) {
-        wii wiiVar = wii.I;
-        ax2 ax2Var = new ax2((byte) 2);
-        ax2Var.c = wiiVar;
-        this.a = ax2Var;
-        this.b = DesugarCollections.synchronizedList(new ArrayList());
-        this.c = DesugarCollections.synchronizedList(new ArrayList());
-        this.d = DesugarCollections.synchronizedList(new ArrayList());
-        this.e = DesugarCollections.synchronizedMap(new HashMap());
-        this.f = rjhVar;
-        this.g = str;
-        this.h = System.currentTimeMillis();
-        long j = p;
-        p = 1 + j;
-        this.i = j;
+    /* JADX WARN: Multi-variable type inference failed */
+    public rui(int i, Object[] objArr) {
+        super((byte) 2);
+        this.h = objArr;
+        this.n = i;
+        this.r = true;
     }
 
-    public final void a(oe1 oe1Var) {
-        if (oe1Var == null) {
-            b(2);
-            return;
-        }
-        z6i.e("Must be called from the main thread.");
-        CastDevice castDevice = oe1Var.k;
-        if (castDevice == null) {
-            b(3);
-            return;
-        }
-        this.j = oe1Var;
-        String str = this.l;
-        String str2 = castDevice.x;
-        if (str == null) {
-            this.l = str2;
-            this.m = castDevice.e;
-            oe1Var.e();
-        } else {
-            if (TextUtils.equals(str, str2)) {
-                return;
-            }
-            b(5);
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        eli.a(i, this.r ? 1 : 0);
+        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
+        obj.getClass();
+        return obj;
     }
 
-    public final void b(int i) {
-        Integer valueOf = Integer.valueOf(i - 1);
-        Map map = this.e;
-        ujg ujgVar = (ujg) map.get(valueOf);
-        if (ujgVar != null) {
-            ujgVar.d.incrementAndGet();
-            ujgVar.b = System.currentTimeMillis();
-        } else {
-            ujg ujgVar2 = new ujg(new u10(i));
-            ujgVar2.c = this.h;
-            map.put(valueOf, ujgVar2);
-        }
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

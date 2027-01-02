@@ -1,66 +1,39 @@
 // default package
 
-import android.net.Uri;
-import android.os.Bundle;
-import j$.util.Objects;
+import android.widget.SeekBar;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class cx6 {
-    public CharSequence A;
-    public CharSequence B;
-    public CharSequence C;
-    public Integer D;
-    public Integer E;
-    public CharSequence F;
-    public CharSequence G;
-    public CharSequence H;
-    public Integer I;
-    public Bundle J;
-    public vr5 K;
-    public CharSequence a;
-    public CharSequence b;
-    public CharSequence c;
-    public CharSequence d;
-    public CharSequence e;
-    public CharSequence f;
-    public CharSequence g;
-    public Long h;
-    public s79 i;
-    public s79 j;
-    public byte[] k;
-    public r41 l;
-    public Integer m;
-    public Uri n;
-    public Integer o;
-    public Integer p;
-    public Integer q;
-    public Boolean r;
-    public Boolean s;
-    public Integer t;
-    public Integer u;
-    public Integer v;
-    public Integer w;
-    public Integer x;
-    public Integer y;
-    public CharSequence z;
+public final class cx6 implements SeekBar.OnSeekBarChangeListener {
+    public final /* synthetic */ dx6 a;
 
-    public cx6() {
-        mp4 mp4Var = vr5.b;
-        this.K = wd9.e;
+    public cx6(dx6 dx6Var) {
+        this.a = dx6Var;
     }
 
-    public final void a(int i, byte[] bArr) {
-        if (this.k == null || i == 3 || !Objects.equals(this.m, 3)) {
-            this.k = (byte[]) bArr.clone();
-            this.l = null;
-            this.m = Integer.valueOf(i);
+    @Override // android.widget.SeekBar.OnSeekBarChangeListener
+    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
+        if (z) {
+            qx6 qx6Var = (qx6) seekBar.getTag();
+            vw6 vw6Var = (vw6) this.a.P.get(qx6Var.c);
+            if (vw6Var != null) {
+                vw6Var.u(i == 0);
+            }
+            qx6Var.j(i);
         }
     }
 
-    public final void b(byte[] bArr, Integer num) {
-        this.k = bArr == null ? null : (byte[]) bArr.clone();
-        this.l = null;
-        this.m = num;
+    @Override // android.widget.SeekBar.OnSeekBarChangeListener
+    public final void onStartTrackingTouch(SeekBar seekBar) {
+        dx6 dx6Var = this.a;
+        if (dx6Var.Q != null) {
+            dx6Var.L.removeMessages(2);
+        }
+        dx6Var.Q = (qx6) seekBar.getTag();
+    }
+
+    @Override // android.widget.SeekBar.OnSeekBarChangeListener
+    public final void onStopTrackingTouch(SeekBar seekBar) {
+        this.a.L.sendEmptyMessageDelayed(2, 500L);
     }
 }

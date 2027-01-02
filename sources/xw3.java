@@ -1,303 +1,238 @@
 // default package
 
-import android.hardware.DataSpace;
-import android.media.metrics.EditingEndedEvent;
-import android.media.metrics.EditingSession;
-import android.media.metrics.MediaItemInfo;
-import android.os.SystemClock;
-import android.util.Size;
-import android.util.SparseIntArray;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.util.SparseArray;
+import android.view.View;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class xw3 {
-    public static final SparseIntArray f;
-    public static final SparseIntArray g;
-    public static final SparseIntArray h;
-    public static final SparseIntArray i;
-    public final long a = SystemClock.elapsedRealtime();
-    public final boolean b;
-    public final boolean c;
-    public final String d;
-    public final ww3 e;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class xw3 extends a89 {
+    public static final /* synthetic */ int r3 = 0;
+    public ox6 i3;
+    public boolean j3;
+    public float k3;
+    public float l3;
+    public boolean m3;
+    public final SparseArray n3;
+    public final ArrayList o3;
+    public final yq p3;
+    public final PorterDuffColorFilter q3;
 
-    static {
-        SparseIntArray sparseIntArray = new SparseIntArray();
-        f = sparseIntArray;
-        SparseIntArray sparseIntArray2 = new SparseIntArray();
-        g = sparseIntArray2;
-        SparseIntArray sparseIntArray3 = new SparseIntArray();
-        h = sparseIntArray3;
-        SparseIntArray sparseIntArray4 = new SparseIntArray();
-        i = sparseIntArray4;
-        sparseIntArray.put(1000, 1);
-        sparseIntArray.put(1001, 2);
-        sparseIntArray.put(2000, 3);
-        sparseIntArray.put(2001, 4);
-        sparseIntArray.put(2002, 5);
-        sparseIntArray.put(2003, 3);
-        sparseIntArray.put(2004, 6);
-        sparseIntArray.put(2005, 7);
-        sparseIntArray.put(2006, 8);
-        sparseIntArray.put(2007, 9);
-        sparseIntArray.put(2008, 10);
-        sparseIntArray.put(3001, 11);
-        sparseIntArray.put(3002, 12);
-        sparseIntArray.put(3003, 13);
-        sparseIntArray.put(4001, 14);
-        sparseIntArray.put(4002, 15);
-        sparseIntArray.put(4003, 16);
-        sparseIntArray.put(5001, 17);
-        sparseIntArray.put(6001, 18);
-        sparseIntArray.put(7001, 19);
-        sparseIntArray.put(7002, 2);
-        sparseIntArray2.put(-1, 0);
-        sparseIntArray2.put(2, 131072);
-        sparseIntArray2.put(1, 65536);
-        sparseIntArray2.put(6, 393216);
-        sparseIntArray3.put(-1, 0);
-        sparseIntArray3.put(2, TLObject.FLAG_28);
-        sparseIntArray3.put(1, TLObject.FLAG_27);
-        sparseIntArray4.put(-1, 0);
-        sparseIntArray4.put(1, TLObject.FLAG_22);
-        sparseIntArray4.put(3, 12582912);
-        sparseIntArray4.put(2, TLObject.FLAG_23);
-        sparseIntArray4.put(10, 16777216);
-        sparseIntArray4.put(6, 29360128);
-        sparseIntArray4.put(7, 33554432);
+    public xw3(Context context) {
+        super(context, null);
+        this.m3 = false;
+        this.n3 = new SparseArray();
+        this.o3 = new ArrayList();
+        this.p3 = new yq((a89) this, (byte) 4);
+        this.q3 = new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN);
     }
 
-    public xw3(ww3 ww3Var, String str, boolean z, boolean z2) {
-        this.e = ww3Var;
-        this.d = str;
-        this.b = z;
-        this.c = z2;
-    }
-
-    public static long b(String str) {
-        long j = rj7.i(str) ? 4L : 0L;
-        if (rj7.m(str)) {
-            j |= 2;
+    public final void I1(int i, int i2) {
+        if (this.i3 == null || !(getLayoutManager() instanceof z85)) {
+            return;
         }
-        return rj7.k(str) ? j | 1 : j;
+        z85 z85Var = (z85) getLayoutManager();
+        View m = z85Var.m(i);
+        int K0 = z85Var.K0();
+        if ((m == null && Math.abs(i - K0) > z85Var.J * 9.0f) || !yda.c()) {
+            this.i3.b = z85Var.K0() < i ? 0 : 1;
+            this.i3.g(i, i2, false, false);
+        } else {
+            vw3 vw3Var = new vw3((byte) 0, getContext(), this);
+            vw3Var.a = i;
+            vw3Var.p = i2;
+            z85Var.v0(vw3Var);
+        }
     }
 
-    public static ArrayList c(wd9 wd9Var) {
-        ArrayList arrayList = new ArrayList();
-        for (int i2 = 0; i2 < wd9Var.d; i2++) {
-            d94 d94Var = (d94) wd9Var.get(i2);
-            MediaItemInfo.Builder a = vw3.a();
-            a.setClipDurationMillis(pjf.n0(d94Var.a));
-            String str = d94Var.e;
-            if (str != null) {
-                a.addCodecName(str);
+    @Override // a89, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        SparseArray sparseArray;
+        ArrayList arrayList;
+        int i;
+        yq yqVar;
+        ArrayList arrayList2;
+        en enVar;
+        if (getVisibility() != 0) {
+            return;
+        }
+        int saveCount = canvas.getSaveCount();
+        canvas.save();
+        float f = 0.0f;
+        canvas.clipRect(0.0f, this.k3, getWidth(), this.l3);
+        if (!this.j3) {
+            super.dispatchDraw(canvas);
+            canvas.restore();
+            return;
+        }
+        Rect rect = this.I1;
+        if (!rect.isEmpty()) {
+            this.F1.setBounds(rect);
+            canvas.save();
+            dt2 dt2Var = this.q2;
+            if (dt2Var != null) {
+                dt2Var.accept(canvas);
             }
-            String str2 = d94Var.d;
-            if (str2 != null) {
-                a.addCodecName(str2);
+            this.F1.draw(canvas);
+            canvas.restore();
+        }
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            sparseArray = this.n3;
+            int size = sparseArray.size();
+            arrayList = this.o3;
+            if (i3 >= size) {
+                break;
             }
-            qq4 qq4Var = d94Var.c;
-            if (qq4Var != null) {
-                String str3 = qq4Var.t;
-                String str4 = qq4Var.s;
-                if (str4 != null) {
-                    a.setContainerMimeType(str4);
-                }
-                if (str3 != null) {
-                    a.addSampleMimeType(str3);
-                    a.addDataType(b(str3));
-                }
-                float f2 = qq4Var.F;
-                if (f2 != -1.0f) {
-                    a.setVideoFrameRate(f2);
-                }
-                int i3 = qq4Var.A;
-                if (i3 == -1) {
-                    i3 = -1;
-                }
-                int i4 = qq4Var.B;
-                if (i4 == -1) {
-                    i4 = -1;
-                }
-                a.setVideoSize(new Size(i3, i4));
-                jm2 jm2Var = qq4Var.L;
-                if (jm2Var != null) {
-                    a.setVideoDataSpace(DataSpace.pack(g.get(jm2Var.a, 0), i.get(jm2Var.c, 0), h.get(jm2Var.b, 0)));
+            ArrayList arrayList3 = (ArrayList) sparseArray.valueAt(i3);
+            arrayList3.clear();
+            arrayList.add(arrayList3);
+            i3++;
+        }
+        sparseArray.clear();
+        int i4 = 0;
+        while (true) {
+            i = 1;
+            if (i4 >= getChildCount()) {
+                break;
+            }
+            View childAt = getChildAt(i4);
+            if (childAt instanceof ww3) {
+                ww3 ww3Var = (ww3) childAt;
+                if (ww3Var.getY() < this.l3 && ww3Var.getY() + ww3Var.getHeight() > this.k3) {
+                    int y = this.m3 ? (int) ww3Var.getY() : ww3Var.getTop();
+                    ArrayList arrayList4 = (ArrayList) sparseArray.get(y);
+                    if (arrayList4 == null) {
+                        arrayList4 = !arrayList.isEmpty() ? (ArrayList) vd4.o(1, arrayList) : new ArrayList();
+                        sparseArray.put(y, arrayList4);
+                    }
+                    arrayList4.add(ww3Var);
                 }
             }
-            qq4 qq4Var2 = d94Var.b;
-            if (qq4Var2 != null) {
-                String str5 = qq4Var2.t;
-                if (str5 != null) {
-                    a.addSampleMimeType(str5);
-                    a.addDataType(b(str5));
-                }
-                int i5 = qq4Var2.N;
-                if (i5 != -1) {
-                    a.setAudioChannelCount(i5);
-                }
-                int i6 = qq4Var2.P;
-                if (i6 != -1) {
-                    a.setAudioSampleRateHz(i6);
+            i4++;
+        }
+        canvas.save();
+        canvas.clipRect(0, getPaddingTop(), getWidth(), getHeight() - getPaddingBottom());
+        int i5 = 0;
+        while (true) {
+            int size2 = sparseArray.size();
+            yqVar = this.p3;
+            if (i5 >= size2) {
+                break;
+            }
+            ArrayList arrayList5 = (ArrayList) sparseArray.valueAt(i5);
+            ww3 ww3Var2 = (ww3) arrayList5.get(i2);
+            yqVar.c = arrayList5;
+            canvas.save();
+            canvas.translate(ww3Var2.getLeft(), ww3Var2.getY());
+            yqVar.b = ww3Var2.getLeft();
+            int measuredWidth = getMeasuredWidth() - (ww3Var2.getLeft() << i);
+            int measuredHeight = ww3Var2.getMeasuredHeight();
+            if (measuredWidth > 0 && measuredHeight > 0) {
+                float alpha = getAlpha();
+                PorterDuffColorFilter porterDuffColorFilter = ((xw3) yqVar.d).q3;
+                if (((ArrayList) yqVar.c) != null) {
+                    long currentTimeMillis = System.currentTimeMillis();
+                    int i6 = i2;
+                    while (true) {
+                        int size3 = ((ArrayList) yqVar.c).size();
+                        arrayList2 = (ArrayList) yqVar.c;
+                        if (i6 >= size3) {
+                            break;
+                        }
+                        ww3 ww3Var3 = (ww3) arrayList2.get(i6);
+                        ww3Var3.getClass();
+                        en enVar2 = ww3Var3.d;
+                        ImageReceiver imageReceiver = enVar2 != null ? enVar2.k : ww3Var3.f;
+                        if (imageReceiver != null) {
+                            imageReceiver.setAlpha(ww3Var3.getAlpha());
+                            en enVar3 = ww3Var3.d;
+                            if (enVar3 != null) {
+                                enVar3.setColorFilter(porterDuffColorFilter);
+                            }
+                            ww3Var3.n = imageReceiver;
+                            if (imageReceiver.x() != null) {
+                                ww3Var3.n.x().R(currentTimeMillis);
+                            }
+                            if (ww3Var3.n.l() != null) {
+                                ww3Var3.n.l().D(currentTimeMillis);
+                            }
+                        }
+                        i6++;
+                    }
+                    if (arrayList2 != null) {
+                        canvas.save();
+                        canvas.translate(-yqVar.b, f);
+                        int i7 = 0;
+                        while (i7 < ((ArrayList) yqVar.c).size()) {
+                            ww3 ww3Var4 = (ww3) ((ArrayList) yqVar.c).get(i7);
+                            ww3Var4.getClass();
+                            float scale = ww3Var4.getScale();
+                            float alpha2 = ww3Var4.getAlpha() * alpha;
+                            Rect rect2 = pm.Q;
+                            int i8 = i7;
+                            rect2.set(ww3Var4.getPaddingLeft() + ((int) ww3Var4.getX()), ww3Var4.getPaddingTop(), (ww3Var4.getWidth() + ((int) ww3Var4.getX())) - ww3Var4.getPaddingRight(), ww3Var4.getHeight() - ww3Var4.getPaddingBottom());
+                            en enVar4 = ww3Var4.d;
+                            if (enVar4 != null) {
+                                enVar4.setBounds(rect2);
+                            }
+                            ImageReceiver imageReceiver2 = ww3Var4.f;
+                            if (imageReceiver2 != null) {
+                                imageReceiver2.h0(rect2);
+                            }
+                            if (porterDuffColorFilter != null && (enVar = ww3Var4.d) != null) {
+                                enVar.setColorFilter(porterDuffColorFilter);
+                            }
+                            if (scale != 1.0f) {
+                                canvas.save();
+                                canvas.scale(scale, scale, rect2.centerX(), rect2.centerY());
+                                yq.o(canvas, enVar4, ww3Var4, alpha2);
+                                canvas.restore();
+                            } else {
+                                yq.o(canvas, enVar4, ww3Var4, alpha2);
+                            }
+                            i7 = i8 + 1;
+                        }
+                        canvas.restore();
+                    }
                 }
             }
-            arrayList.add(a.build());
+            canvas.restore();
+            i5++;
+            i2 = 0;
+            f = 0.0f;
+            i = 1;
         }
-        return arrayList;
-    }
-
-    public static MediaItemInfo d(e94 e94Var) {
-        MediaItemInfo.Builder a = vw3.a();
-        long j = e94Var.a;
-        String str = e94Var.n;
-        String str2 = e94Var.g;
-        if (j != -9223372036854775807L) {
-            a.setDurationMillis(j);
-        }
-        if (str2 != null) {
-            a.addSampleMimeType(str2);
-            a.addDataType(b(str2));
-        }
-        if (str != null) {
-            a.addSampleMimeType(str);
-            a.addDataType(b(str));
-        }
-        int i2 = e94Var.d;
-        if (i2 != -1) {
-            a.setAudioChannelCount(i2);
-        }
-        int i3 = e94Var.e;
-        if (i3 != -2147483647) {
-            a.setAudioSampleRateHz(i3);
-        }
-        String str3 = e94Var.f;
-        if (str3 != null) {
-            a.addCodecName(str3);
-        }
-        String str4 = e94Var.m;
-        if (str4 != null) {
-            a.addCodecName(str4);
-        }
-        a.setVideoSampleCount(e94Var.l);
-        int i4 = e94Var.k;
-        if (i4 == -1) {
-            i4 = -1;
-        }
-        int i5 = e94Var.j;
-        a.setVideoSize(new Size(i4, i5 != -1 ? i5 : -1));
-        jm2 jm2Var = e94Var.i;
-        if (jm2Var != null) {
-            a.setVideoDataSpace(DataSpace.pack(g.get(jm2Var.a, 0), i.get(jm2Var.c, 0), h.get(jm2Var.b, 0)));
-        }
-        return a.build();
-    }
-
-    public final EditingEndedEvent.Builder a(int i2) {
-        EditingEndedEvent.Builder exporterName = new EditingEndedEvent.Builder(i2).setTimeSinceCreatedMillis(SystemClock.elapsedRealtime() - this.a).setExporterName("androidx.media3:media3-transformer:1.11.1");
-        String str = this.d;
-        if (str != null) {
-            exporterName.setMuxerName(str);
-        }
-        return exporterName;
-    }
-
-    public final void e(int i2) {
-        EditingSession editingSession;
-        EditingEndedEvent.Builder a = a(2);
-        if (i2 != -1) {
-            a.setFinalProgressPercent(i2);
-        }
-        if (this.b) {
-            a.addOperationType(8L);
-        }
-        if (this.c) {
-            a.addOperationType(4L);
-        }
-        EditingEndedEvent build = a.build();
-        ww3 ww3Var = this.e;
-        if (!ww3Var.b && (editingSession = ww3Var.a) != null) {
-            editingSession.reportEditingEndedEvent(build);
-            ww3Var.b = true;
-        }
-        try {
-            os2.s(ww3Var);
-        } catch (Exception e) {
-            log.e("EditingMetricsCollector", "error while closing the metrics reporter", e);
-        }
-    }
-
-    public final void f(int i2, b94 b94Var, e94 e94Var) {
-        EditingSession editingSession;
-        EditingEndedEvent.Builder errorCode = a(3).setErrorCode(f.get(b94Var.a, 1));
-        if (i2 != -1) {
-            errorCode.setFinalProgressPercent(i2);
-        }
-        h(errorCode, e94Var);
-        ArrayList c = c(e94Var.q);
-        for (int i3 = 0; i3 < c.size(); i3++) {
-            errorCode.addInputMediaItemInfo((MediaItemInfo) c.get(i3));
-        }
-        errorCode.setOutputMediaItemInfo(d(e94Var));
-        EditingEndedEvent build = errorCode.build();
-        ww3 ww3Var = this.e;
-        if (!ww3Var.b && (editingSession = ww3Var.a) != null) {
-            editingSession.reportEditingEndedEvent(build);
-            ww3Var.b = true;
-        }
-        try {
-            os2.s(ww3Var);
-        } catch (Exception e) {
-            log.e("EditingMetricsCollector", "error while closing the metrics reporter", e);
-        }
-    }
-
-    public final void g(e94 e94Var) {
-        EditingSession editingSession;
-        EditingEndedEvent.Builder finalProgressPercent = a(1).setFinalProgressPercent(100.0f);
-        h(finalProgressPercent, e94Var);
-        ArrayList c = c(e94Var.q);
-        for (int i2 = 0; i2 < c.size(); i2++) {
-            finalProgressPercent.addInputMediaItemInfo((MediaItemInfo) c.get(i2));
-        }
-        finalProgressPercent.setOutputMediaItemInfo(d(e94Var));
-        EditingEndedEvent build = finalProgressPercent.build();
-        ww3 ww3Var = this.e;
-        if (!ww3Var.b && (editingSession = ww3Var.a) != null) {
-            editingSession.reportEditingEndedEvent(build);
-            ww3Var.b = true;
-        }
-        try {
-            os2.s(ww3Var);
-        } catch (Exception e) {
-            log.e("EditingMetricsCollector", "error while closing the metrics reporter", e);
-        }
-    }
-
-    public final void h(EditingEndedEvent.Builder builder, e94 e94Var) {
-        wd9 wd9Var = e94Var.q;
-        boolean a = m1i.a(wd9Var, new x10((byte) 3));
-        boolean a2 = m1i.a(wd9Var, new x10((byte) 4));
-        if (a) {
-            if (e94Var.f != null) {
-                builder.addOperationType(2L);
-            } else {
-                builder.addOperationType(32L);
+        yqVar.c = null;
+        for (int i9 = 0; i9 < getChildCount(); i9++) {
+            View childAt2 = getChildAt(i9);
+            if (childAt2 != null && !(childAt2 instanceof ww3) && childAt2.getY() <= getHeight() - getPaddingBottom() && childAt2.getY() + childAt2.getHeight() >= getPaddingTop()) {
+                canvas.save();
+                canvas.translate((int) childAt2.getX(), (int) childAt2.getY());
+                childAt2.draw(canvas);
+                canvas.restore();
             }
         }
-        if (a2) {
-            if (e94Var.m != null) {
-                builder.addOperationType(1L);
-            } else {
-                builder.addOperationType(16L);
-            }
-        }
-        if (this.b) {
-            builder.addOperationType(8L);
-        }
-        if (this.c) {
-            builder.addOperationType(4L);
+        canvas.restore();
+        canvas.restoreToCount(saveCount);
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void setLayoutManager(k89 k89Var) {
+        super.setLayoutManager(k89Var);
+        this.i3 = null;
+        if (k89Var instanceof h66) {
+            ox6 ox6Var = new ox6(this, (h66) k89Var);
+            this.i3 = ox6Var;
+            ox6Var.d = new uw3(this, (byte) 0);
+            ox6Var.i = new ur3(this, (byte) 4);
         }
     }
 }

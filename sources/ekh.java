@@ -1,30 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ekh extends ghh {
-    public final transient Object[] r;
-    public final transient boolean s;
-    public final transient int w;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public ekh(int i, int i2, Object[] objArr) {
-        super((byte) 5);
-        this.r = objArr;
-        this.s = i;
-        this.w = i2;
+public final class ekh extends pkh {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public ekh(String str, String str2) {
+        super(new sjh(str, r3), (Character) '=');
+        char[] charArray = str2.toCharArray();
+        if (charArray.length == 64) {
+            return;
+        }
+        r28.d();
+        throw null;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        vji.a(i, this.w);
-        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.w;
+    @Override // pkh
+    public final void a(StringBuilder sb, byte[] bArr, int i) {
+        int i2 = 0;
+        kji.b(0, i, bArr.length);
+        for (int i3 = i; i3 >= 3; i3 -= 3) {
+            int i4 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8) | (bArr[i2 + 2] & 255);
+            sjh sjhVar = this.a;
+            char[] cArr = sjhVar.b;
+            char[] cArr2 = sjhVar.b;
+            sb.append(cArr[i4 >>> 18]);
+            sb.append(cArr2[(i4 >>> 12) & 63]);
+            sb.append(cArr2[(i4 >>> 6) & 63]);
+            sb.append(cArr2[i4 & 63]);
+            i2 += 3;
+        }
+        if (i2 < i) {
+            b(i2, i - i2, sb, bArr);
+        }
     }
 }

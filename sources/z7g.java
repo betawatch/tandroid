@@ -1,34 +1,48 @@
 // default package
 
-import java.util.LinkedHashMap;
-import java.util.Map;
+import android.content.pm.PackageInfo;
+import android.net.Uri;
+import android.webkit.WebView;
+import java.util.Set;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public class z7g {
-    public final String a;
-    public final LinkedHashMap b;
+public abstract class z7g {
+    public static final boolean a;
+    public static final WeakHashMap b;
 
-    public z7g(String str) {
-        if (!xci.a(str)) {
-            qf6.j("'name' is not a valid token.");
-            throw null;
-        }
-        this.a = str;
-        this.b = new LinkedHashMap();
+    static {
+        Uri.parse("*");
+        Uri.parse("");
+        a = true;
+        b = new WeakHashMap();
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(this.a);
-        for (Map.Entry entry : this.b.entrySet()) {
-            sb.append("; ");
-            sb.append((String) entry.getKey());
-            String str = (String) entry.getValue();
-            if (str != null && str.length() != 0) {
-                sb.append("=");
-                sb.append(str);
-            }
+    public static void a(WebView webView, String str, Set set, y7g y7gVar) {
+        if (!c8g.c.b()) {
+            o4g.c("This method is not supported by the current version of the framework and the current WebView APK");
+            return;
         }
-        return sb.toString();
+        e8g c = c(webView);
+        c.a.addWebMessageListener(str, (String[]) set.toArray(new String[0]), new oz0(new pcb(y7gVar, (byte) 7)));
+    }
+
+    public static PackageInfo b() {
+        return (PackageInfo) Class.forName("android.webkit.WebViewFactory").getMethod("getLoadedPackageInfo", null).invoke(null, null);
+    }
+
+    public static e8g c(WebView webView) {
+        if (!c8g.e.b() || !a) {
+            return new e8g(d8g.a.createWebView(webView));
+        }
+        WeakHashMap weakHashMap = b;
+        e8g e8gVar = (e8g) weakHashMap.get(webView);
+        if (e8gVar != null) {
+            return e8gVar;
+        }
+        e8g e8gVar2 = new e8g(d8g.a.createWebView(webView));
+        weakHashMap.put(webView, e8gVar2);
+        return e8gVar2;
     }
 }

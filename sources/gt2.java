@@ -1,147 +1,54 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gt2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pt2 b;
+    public final /* synthetic */ w8d c;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class gt2 extends e4 {
-    public final int a;
-    public final int b;
-    public final PendingIntent c;
-    public final String d;
-    public final Integer e;
-    public static final gt2 f = new gt2(0, null, null);
-    public static final Parcelable.Creator<gt2> CREATOR = new pig(2);
-
-    public gt2(int i, int i2, PendingIntent pendingIntent, String str, Integer num) {
-        this.a = i;
-        this.b = i2;
-        this.c = pendingIntent;
-        this.d = str;
-        this.e = num;
+    public /* synthetic */ gt2(pt2 pt2Var, w8d w8dVar, byte b) {
+        this.a = b;
+        this.b = pt2Var;
+        this.c = w8dVar;
     }
 
-    public static String e(int i) {
-        if (i == 99) {
-            return "UNFINISHED";
-        }
-        if (i == 1500) {
-            return "DRIVE_EXTERNAL_STORAGE_REQUIRED";
-        }
-        switch (i) {
-            case -1:
-                return "UNKNOWN";
+    @Override // java.lang.Runnable
+    public final void run() {
+        String str;
+        byte b = this.a;
+        w8d w8dVar = this.c;
+        pt2 pt2Var = this.b;
+        switch (b) {
             case 0:
-                return "SUCCESS";
-            case 1:
-                return "SERVICE_MISSING";
-            case 2:
-                return "SERVICE_VERSION_UPDATE_REQUIRED";
-            case 3:
-                return "SERVICE_DISABLED";
-            case 4:
-                return "SIGN_IN_REQUIRED";
-            case 5:
-                return "INVALID_ACCOUNT";
-            case 6:
-                return "RESOLUTION_REQUIRED";
-            case 7:
-                return "NETWORK_ERROR";
-            case 8:
-                return "INTERNAL_ERROR";
-            case 9:
-                return "SERVICE_INVALID";
-            case 10:
-                return "DEVELOPER_ERROR";
-            case 11:
-                return "LICENSE_CHECK_FAILED";
-            default:
-                switch (i) {
-                    case 13:
-                        return "CANCELED";
-                    case 14:
-                        return "TIMEOUT";
-                    case 15:
-                        return "INTERRUPTED";
-                    case 16:
-                        return "API_UNAVAILABLE";
-                    case 17:
-                        return "SIGN_IN_FAILED";
-                    case 18:
-                        return "SERVICE_UPDATING";
-                    case 19:
-                        return "SERVICE_MISSING_PERMISSION";
-                    case 20:
-                        return "RESTRICTED_PROFILE";
-                    case 21:
-                        return "API_VERSION_UPDATE_REQUIRED";
-                    case 22:
-                        return "RESOLUTION_ACTIVITY_NOT_FOUND";
-                    case 23:
-                        return "API_DISABLED";
-                    case 24:
-                        return "API_DISABLED_FOR_CONNECTION";
-                    case 25:
-                        return "API_INSTALL_REQUIRED";
-                    default:
-                        StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
-                        sb.append("UNKNOWN_ERROR_CODE(");
-                        sb.append(i);
-                        sb.append(")");
-                        return sb.toString();
+                if (w8dVar != null && pt2Var.Q == null && pt2Var.R == null) {
+                    if (w8dVar.phone == null && (str = pt2Var.P) != null) {
+                        w8dVar.phone = x98.i(str, false);
+                    }
+                    pt2Var.b.setText(w8dVar.first_name);
+                    pu3 pu3Var = pt2Var.b.d;
+                    pu3Var.setSelection(pu3Var.length());
+                    pt2Var.c.setText(w8dVar.last_name);
                 }
+                x8d c2 = pt2Var.getMessagesController().c2(pt2Var.L);
+                if (c2 != null) {
+                    h1d h1dVar = c2.note;
+                    qu3 qu3Var = pt2Var.d;
+                    if (h1dVar != null) {
+                        qu3Var.setText(h1dVar);
+                    } else {
+                        qu3Var.setText("");
+                    }
+                }
+                if (pt2Var.N) {
+                    pt2Var.d.d.requestFocus();
+                    pm.J3(pt2Var.d.d);
+                    break;
+                }
+                break;
+            default:
+                pt2Var.j0(w8dVar);
+                break;
         }
-    }
-
-    public final boolean b() {
-        return (this.b == 0 || this.c == null) ? false : true;
-    }
-
-    public final boolean d() {
-        return this.b == 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof gt2)) {
-            return false;
-        }
-        gt2 gt2Var = (gt2) obj;
-        return this.b == gt2Var.b && t5i.a(this.c, gt2Var.c) && t5i.a(this.d, gt2Var.d) && t5i.a(this.e, gt2Var.e);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), this.c, this.d, this.e});
-    }
-
-    public final String toString() {
-        nw3 nw3Var = new nw3(this);
-        nw3Var.j(e(this.b), "statusCode");
-        nw3Var.j(this.c, "resolution");
-        nw3Var.j(this.d, "message");
-        nw3Var.j(this.e, "clientMethodKey");
-        return nw3Var.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        o8i.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        o8i.k(parcel, 3, this.c, i);
-        o8i.l(parcel, 4, this.d);
-        o8i.i(parcel, 5, this.e);
-        o8i.s(parcel, r);
-    }
-
-    public gt2(int i, PendingIntent pendingIntent, String str) {
-        this(1, i, pendingIntent, str, null);
     }
 }

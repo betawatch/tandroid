@@ -1,162 +1,59 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.view.View;
-import android.view.ViewParent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class pve extends rb9 {
-    public final /* synthetic */ byte i3;
+public final class pve extends View {
+    public static final /* synthetic */ int c = 0;
+    public final Paint a;
+    public int[] b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ pve(Context context) {
+    public pve(Context context) {
         super(context);
-        this.i3 = (byte) 12;
+        this.a = new Paint(1);
+        this.b = new int[7];
     }
 
-    @Override // rb9
-    public final Integer d1(int i) {
-        switch (this.i3) {
-            case 1:
-                return 0;
-            case 2:
-                return 0;
-            case 5:
-                return 0;
-            case 8:
-                return 0;
-            case 13:
-                return 0;
-            default:
-                return super.d1(i);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float measuredWidth = getMeasuredWidth() * 0.5f;
+        float measuredHeight = getMeasuredHeight() * 0.5f;
+        float M = pm.M(5.0f);
+        float M2 = pm.M(20.0f) - M;
+        Paint.Style style = Paint.Style.FILL;
+        Paint paint = this.a;
+        paint.setStyle(style);
+        int i = 0;
+        paint.setColor(this.b[0]);
+        canvas.drawCircle(measuredWidth, measuredHeight, M, paint);
+        double d = 0.0d;
+        while (i < 6) {
+            float sin = (((float) Math.sin(d)) * M2) + measuredWidth;
+            float cos = measuredHeight - (((float) Math.cos(d)) * M2);
+            i++;
+            paint.setColor(this.b[i]);
+            canvas.drawCircle(sin, cos, M, paint);
+            d += 1.0471975511965976d;
         }
     }
 
-    @Override // rb9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.i3) {
-            case 0:
-                if (getParent() != null && getParent().getParent() != null) {
-                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
-                }
-                break;
-            case 6:
-                if (getParent() != null && getParent().getParent() != null) {
-                    ViewParent parent = getParent().getParent();
-                    boolean z = true;
-                    if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
-                        z = false;
-                    }
-                    parent.requestDisallowInterceptTouchEvent(z);
-                }
-                break;
-            case 11:
-                if (getParent() != null && getParent().getParent() != null) {
-                    ViewParent parent2 = getParent().getParent();
-                    boolean z2 = true;
-                    if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
-                        z2 = false;
-                    }
-                    parent2.requestDisallowInterceptTouchEvent(z2);
-                }
-                break;
-            case 14:
-                if (getParent() != null && getParent().getParent() != null) {
-                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
-                }
-                break;
-        }
-        return super.onInterceptTouchEvent(motionEvent);
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setText(md6.M0(2131751938, "ColorPickerMainColor"));
+        accessibilityNodeInfo.setClassName(Button.class.getName());
+        accessibilityNodeInfo.setEnabled(true);
     }
 
-    @Override // rb9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        switch (this.i3) {
-            case 4:
-                int size = View.MeasureSpec.getSize(i2);
-                int b = (getAdapter().b() * pm.M(50.0f)) + pm.M(4.0f);
-                if (b <= size) {
-                    size = b;
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
-                break;
-            case 9:
-                int size2 = View.MeasureSpec.getSize(i2);
-                int b2 = (getAdapter().b() * pm.M(50.0f)) + pm.M(4.0f);
-                if (b2 <= size2) {
-                    size2 = b2;
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // rb9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.i3) {
-            case 12:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                break;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.ViewParent
-    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
-        switch (this.i3) {
-            case 3:
-                rect.bottom = pm.M(60.0f) + rect.bottom;
-                break;
-            case 10:
-                rect.bottom = pm.M(60.0f) + rect.bottom;
-                break;
-        }
-        return super.requestChildRectangleOnScreen(view, rect, z);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean requestFocus(int i, Rect rect) {
-        switch (this.i3) {
-            case 7:
-                return false;
-            default:
-                return super.requestFocus(i, rect);
-        }
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void x0(View view, View view2) {
-        switch (this.i3) {
-            case 3:
-                if (view instanceof in8) {
-                    super.x0(view, view2);
-                    break;
-                }
-                break;
-            case 10:
-                if (view instanceof in8) {
-                    super.x0(view, view2);
-                    break;
-                }
-                break;
-            default:
-                super.x0(view, view2);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ pve(Context context, wue wueVar, byte b) {
-        super(context, wueVar);
-        this.i3 = b;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(pm.M(62.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(62.0f), TLObject.FLAG_30));
     }
 }

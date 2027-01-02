@@ -2,7 +2,7 @@ package com.google.android.recaptcha.internal;
 
 import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 class zzqk extends zzqj {
     protected final byte[] zza;
@@ -35,11 +35,11 @@ class zzqk extends zzqj {
         }
         int zzd = zzd();
         if (zzd > zzqkVar.zzd()) {
-            scg.b(zzd, zzd());
+            tag.c(zzd, zzd());
             return false;
         }
         if (zzd > zzqkVar.zzd()) {
-            qf6.j(c50.h(zzd, zzqkVar.zzd(), "Ran off end of other: 0, ", ", "));
+            ld6.l(b50.h(zzd, zzqkVar.zzd(), "Ran off end of other: 0, ", ", "));
             return false;
         }
         byte[] bArr = this.zza;

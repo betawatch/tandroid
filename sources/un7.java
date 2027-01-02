@@ -1,61 +1,38 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class un7 {
-    public final short a;
-    public boolean b;
-    public boolean c;
-    public byte[] d;
-    public int e;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class un7 extends View implements sv5 {
+    public final Paint a;
+    public int b;
+    public int c;
+    public final /* synthetic */ eo7 d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public un7(int i) {
-        this.a = i;
-        byte[] bArr = new byte[ws7.O1];
-        this.d = bArr;
-        bArr[2] = 1;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public un7(eo7 eo7Var, Context context) {
+        super(context);
+        this.d = eo7Var;
+        this.a = new Paint();
     }
 
-    public final void a(int i, int i2, byte[] bArr) {
-        if (this.b) {
-            int i3 = i2 - i;
-            byte[] bArr2 = this.d;
-            int length = bArr2.length;
-            int i4 = this.e + i3;
-            if (length < i4) {
-                bArr2 = Arrays.copyOf(bArr2, i4 << 1);
-                this.d = bArr2;
-            }
-            System.arraycopy(bArr, i, bArr2, this.e, i3);
-            this.e += i3;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int themedColor = this.d.getThemedColor(eve.X5);
+        Paint paint = this.a;
+        if (paint.getShader() == null || this.b != themedColor || this.c != getHeight()) {
+            this.b = themedColor;
+            this.c = getHeight();
+            int alpha = Color.alpha(themedColor);
+            paint.setShader(new LinearGradient(0.0f, b50.d(60.0f, getHeight(), 0), 0.0f, getHeight(), new int[]{im2.p(themedColor, (alpha * jq7.I3) / jq7.H4), im2.p(themedColor, (alpha * jq7.F2) / jq7.H4), im2.p(themedColor, (alpha * 96) / jq7.H4), im2.p(themedColor, 0)}, (float[]) null, Shader.TileMode.CLAMP));
         }
-    }
-
-    public final boolean b(int i) {
-        if (!this.b) {
-            return false;
-        }
-        this.e -= i;
-        this.b = false;
-        this.c = true;
-        return true;
-    }
-
-    public final void c() {
-        this.b = false;
-        this.c = false;
-    }
-
-    public final void d(int i) {
-        a7i.q(!this.b);
-        boolean z = i == this.a;
-        this.b = z;
-        if (z) {
-            this.e = 3;
-            this.c = false;
-        }
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
     }
 }

@@ -1,40 +1,28 @@
 // default package
 
-import android.text.Layout;
-import android.view.View;
+import android.content.Context;
+import java.io.File;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class to9 implements em7 {
-    public final uo9 a;
-    public final zpe b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class to9 {
+    public final Context a;
+    public final js5 b;
+    public File c;
+    public vo9 d;
+    public zo9 e;
+    public wo9 f;
+    public xo9 g;
+    public int h;
+    public boolean i = true;
+    public boolean j;
+    public boolean k;
+    public ya3 l;
+    public jre m;
+    public ds5 n;
 
-    public to9(uo9 uo9Var, zpe zpeVar) {
-        this.a = uo9Var;
-        this.b = zpeVar;
-    }
-
-    @Override // em7
-    public final Layout a() {
-        ype ypeVar = this.b.b;
-        if (ypeVar == null) {
-            return null;
-        }
-        return ypeVar.a();
-    }
-
-    @Override // em7
-    public final boolean e() {
-        return this.a.Q;
-    }
-
-    @Override // em7
-    public final View f() {
-        return null;
-    }
-
-    @Override // em7
-    public final String g() {
-        return this.a.P;
+    public to9(Context context, js5 js5Var) {
+        this.a = context;
+        this.b = js5Var;
     }
 }

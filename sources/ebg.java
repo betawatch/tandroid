@@ -1,27 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+import android.view.WindowInsets;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public class ebg extends dbg {
-    public ebg() {
+    public wr5 n;
+
+    public ebg(mbg mbgVar, WindowInsets windowInsets) {
+        super(mbgVar, windowInsets);
+        this.n = null;
     }
 
-    @Override // gbg
-    public void c(int i, ut5 ut5Var) {
-        this.c.setInsets(obg.a(i), ut5Var.d());
+    @Override // jbg
+    public mbg b() {
+        return mbg.h(null, this.c.consumeStableInsets());
     }
 
-    @Override // gbg
-    public void d(int i, ut5 ut5Var) {
-        this.c.setInsetsIgnoringVisibility(obg.a(i), ut5Var.d());
+    @Override // jbg
+    public mbg c() {
+        return mbg.h(null, this.c.consumeSystemWindowInsets());
     }
 
-    @Override // gbg
-    public void j(int i, boolean z) {
-        this.c.setVisible(obg.a(i), z);
+    @Override // jbg
+    public final wr5 i() {
+        wr5 wr5Var = this.n;
+        if (wr5Var != null) {
+            return wr5Var;
+        }
+        WindowInsets windowInsets = this.c;
+        wr5 b = wr5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
+        this.n = b;
+        return b;
     }
 
-    public ebg(qbg qbgVar) {
-        super(qbgVar);
+    @Override // jbg
+    public boolean n() {
+        return this.c.isConsumed();
+    }
+
+    @Override // jbg
+    public void s(wr5 wr5Var) {
+        this.n = wr5Var;
     }
 }

@@ -1,56 +1,37 @@
 // default package
 
-import java.util.regex.Pattern;
+import android.content.Intent;
+import android.content.IntentSender;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class et5 {
-    public mp6 a;
-    public an6 b;
-    public String c;
-    public int d;
+public final class et5 implements Parcelable {
+    public static final Parcelable.Creator<et5> CREATOR = new g41((byte) 23);
+    public final IntentSender a;
+    public final Intent b;
+    public final int c;
+    public final int d;
 
-    public final String a(Pattern pattern) {
-        mp6 mp6Var = this.a;
-        mp6Var.g = this.d;
-        String c = mp6Var.c(pattern);
-        this.d = this.a.g;
-        return c;
+    public et5(IntentSender intentSender, Intent intent, int i, int i2) {
+        this.a = intentSender;
+        this.b = intent;
+        this.c = i;
+        this.d = i2;
     }
 
-    public an6 b() {
-        String a = a(rc0.e);
-        String str = null;
-        byte b = 1;
-        if (a != null) {
-            String n = os2.n(1, 1, a);
-            mp5 mp5Var = new mp5("mailto:".concat(n), str, b);
-            mp5Var.b(new pre(n));
-            return mp5Var;
-        }
-        String a2 = a(rc0.f);
-        if (a2 == null) {
-            return null;
-        }
-        String n2 = os2.n(1, 1, a2);
-        mp5 mp5Var2 = new mp5(n2, str, b);
-        mp5Var2.b(new pre(n2));
-        return mp5Var2;
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    public char c() {
-        return '<';
-    }
-
-    public final void d() {
-        mp6 mp6Var = this.a;
-        mp6Var.g = this.d;
-        mp6Var.c(mp6.k);
-        this.d = this.a.g;
-    }
-
-    public final pre e(String str) {
-        this.a.getClass();
-        return new pre(str);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        parcel.writeParcelable(this.a, i);
+        parcel.writeParcelable(this.b, i);
+        parcel.writeInt(this.c);
+        parcel.writeInt(this.d);
     }
 }

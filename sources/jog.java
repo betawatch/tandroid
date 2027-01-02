@@ -1,160 +1,73 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.Looper;
-import android.util.Log;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
-import java.util.Map;
-import java.util.Set;
+import android.opengl.Matrix;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class jog extends sz6 {
-    public static final ii6 f = new ii6("MRDiscoveryCallback", null);
-    public final mqg e;
-    public final Map c = DesugarCollections.synchronizedMap(new HashMap());
-    public final LinkedHashSet d = new LinkedHashSet();
-    public final Set b = DesugarCollections.synchronizedSet(new LinkedHashSet());
-    public final gog a = new gog(this);
+public abstract /* synthetic */ class jog {
+    public static final float[][] a = {new float[]{1.0f, 0.0f, 0.0f, 1.0f}, new float[]{-1.0f, 0.0f, 0.0f, 1.0f}, new float[]{0.0f, 1.0f, 0.0f, 1.0f}, new float[]{0.0f, -1.0f, 0.0f, 1.0f}, new float[]{0.0f, 0.0f, 1.0f, 1.0f}, new float[]{0.0f, 0.0f, -1.0f, 1.0f}};
 
-    public jog(Context context) {
-        this.e = new mqg(context, (byte) 0);
+    public static float[] a(float[] fArr, float[] fArr2, float[] fArr3, float[] fArr4) {
+        d7i.e("Expecting 4 plane parameters", fArr2.length == 4);
+        float f = fArr[0];
+        float f2 = fArr3[0];
+        float f3 = fArr2[0];
+        float f4 = fArr[1];
+        float f5 = fArr3[1];
+        float f6 = fArr2[1];
+        float f7 = fArr[2];
+        float f8 = fArr3[2];
+        float f9 = fArr2[2];
+        float f10 = ((f7 - f8) * f9) + ((f4 - f5) * f6) + ((f - f2) * f3);
+        float f11 = fArr4[0] - f2;
+        float f12 = fArr4[1] - f5;
+        float f13 = fArr4[2] - f8;
+        float f14 = f10 / ((f9 * f13) + ((f6 * f12) + (f3 * f11)));
+        return new float[]{(f11 * f14) + f2, (f12 * f14) + f5, (f13 * f14) + f8, 1.0f};
     }
 
-    @Override // sz6
-    public final void d(xz6 xz6Var) {
-        f.b("MediaRouterDiscoveryCallback.onRouteAdded.", new Object[0]);
-        o(xz6Var, true);
-    }
-
-    @Override // sz6
-    public final void e(xz6 xz6Var) {
-        f.b("MediaRouterDiscoveryCallback.onRouteChanged.", new Object[0]);
-        o(xz6Var, true);
-    }
-
-    @Override // sz6
-    public final void f(xz6 xz6Var) {
-        f.b("MediaRouterDiscoveryCallback.onRouteRemoved.", new Object[0]);
-        o(xz6Var, false);
-    }
-
-    public final void m() {
-        ii6 ii6Var = f;
-        ii6Var.b(of4.q(this.d.size(), "Starting RouteDiscovery with ", " IDs"), new Object[0]);
-        ii6Var.b("appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(this.c.keySet())), new Object[0]);
-        if (Looper.myLooper() == Looper.getMainLooper()) {
-            n();
-        } else {
-            new od9(Looper.getMainLooper(), (byte) 3).post(new nng(this, (byte) 1));
+    public static bla b(List list, int i, int i2) {
+        d7i.e("inputWidth must be positive", i > 0);
+        d7i.e("inputHeight must be positive", i2 > 0);
+        bla blaVar = new bla(i, i2);
+        for (int i3 = 0; i3 < list.size(); i3++) {
+            blaVar = ((rn6) list.get(i3)).e(blaVar.a, blaVar.b);
         }
+        return blaVar;
     }
 
-    public final void n() {
-        mqg mqgVar = this.e;
-        zz6 zz6Var = (zz6) mqgVar.b;
-        if (zz6Var == null) {
-            zz6Var = zz6.d((Context) mqgVar.a);
-            mqgVar.b = zz6Var;
-        }
-        zz6Var.h(this);
-        synchronized (this.d) {
-            Iterator it = this.d.iterator();
-            while (it.hasNext()) {
-                String str = (String) it.next();
-                String a = d7h.a(str);
-                ArrayList<String> arrayList = new ArrayList<>();
-                if (!arrayList.contains(a)) {
-                    arrayList.add(a);
-                }
-                Bundle bundle = new Bundle();
-                bundle.putStringArrayList("controlCategories", arrayList);
-                rz6 rz6Var = new rz6(bundle, arrayList);
-                if (((aog) this.c.get(str)) == null) {
-                    this.c.put(str, new aog(rz6Var));
-                }
-                f.b("Adding mediaRouter callback for control category " + d7h.a(str), new Object[0]);
-                mqg mqgVar2 = this.e;
-                zz6 zz6Var2 = (zz6) mqgVar2.b;
-                if (zz6Var2 == null) {
-                    zz6Var2 = zz6.d((Context) mqgVar2.a);
-                    mqgVar2.b = zz6Var2;
-                }
-                zz6Var2.a(rz6Var, this, 4);
+    public static boolean c(float[] fArr, float[] fArr2) {
+        d7i.e("Expecting 4 plane parameters", fArr2.length == 4);
+        return (fArr2[2] * fArr[2]) + ((fArr2[1] * fArr[1]) + (fArr2[0] * fArr[0])) <= fArr2[3];
+    }
+
+    public static da9 d(float[] fArr, da9 da9Var) {
+        inh.b(4, "initialCapacity");
+        Object[] objArr = new Object[4];
+        int i = 0;
+        int i2 = 0;
+        while (i < da9Var.d) {
+            float[] fArr2 = new float[4];
+            float[] fArr3 = fArr;
+            Matrix.multiplyMV(fArr2, 0, fArr3, 0, (float[]) da9Var.get(i), 0);
+            float f = fArr2[0];
+            float f2 = fArr2[3];
+            fArr2[0] = f / f2;
+            fArr2[1] = fArr2[1] / f2;
+            fArr2[2] = fArr2[2] / f2;
+            fArr2[3] = 1.0f;
+            int i3 = i2 + 1;
+            int b = sp5.b(objArr.length, i3);
+            if (b > objArr.length) {
+                objArr = Arrays.copyOf(objArr, b);
             }
+            objArr[i2] = fArr2;
+            i++;
+            i2 = i3;
+            fArr = fArr3;
         }
-        f.b("appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(this.c.keySet())), new Object[0]);
-    }
-
-    public final void o(xz6 xz6Var, boolean z) {
-        boolean z2;
-        Set z3;
-        boolean remove;
-        ii6 ii6Var = f;
-        ii6Var.b("MediaRouterDiscoveryCallback.updateRouteToAppIds (add=%b) route %s", Boolean.valueOf(z), xz6Var);
-        synchronized (this.c) {
-            ii6Var.b("appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(this.c.keySet())), new Object[0]);
-            z2 = false;
-            for (Map.Entry entry : this.c.entrySet()) {
-                String str = (String) entry.getKey();
-                aog aogVar = (aog) entry.getValue();
-                if (xz6Var.h(aogVar.b)) {
-                    ii6 ii6Var2 = f;
-                    if (z) {
-                        ii6Var2.b("Adding/updating route for appId " + str, new Object[0]);
-                        remove = aogVar.a.add(xz6Var);
-                        if (!remove) {
-                            Log.w(ii6Var2.a, ii6Var2.d("Route " + String.valueOf(xz6Var) + " already exists for appId " + str, new Object[0]));
-                        }
-                    } else {
-                        ii6Var2.b("Removing route for appId " + str, new Object[0]);
-                        remove = aogVar.a.remove(xz6Var);
-                        if (!remove) {
-                            Log.w(ii6Var2.a, ii6Var2.d("Route " + String.valueOf(xz6Var) + " already removed from appId " + str, new Object[0]));
-                        }
-                    }
-                    z2 = remove;
-                }
-            }
-        }
-        if (z2) {
-            f.b("Invoking callback.onRouteUpdated.", new Object[0]);
-            synchronized (this.b) {
-                HashMap hashMap = new HashMap();
-                synchronized (this.c) {
-                    try {
-                        for (String str2 : this.c.keySet()) {
-                            aog aogVar2 = (aog) this.c.get(sji.a(str2));
-                            if (aogVar2 == null) {
-                                int i = cih.r;
-                                z3 = qkh.J;
-                            } else {
-                                LinkedHashSet linkedHashSet = aogVar2.a;
-                                int i2 = cih.r;
-                                Object[] array = linkedHashSet.toArray();
-                                z3 = cih.z(array.length, array);
-                            }
-                            if (!z3.isEmpty()) {
-                                hashMap.put(str2, z3);
-                            }
-                        }
-                    } finally {
-                    }
-                }
-                xkg.b(hashMap.entrySet());
-                Iterator it = this.b.iterator();
-                if (it.hasNext()) {
-                    if (it.next() != null) {
-                        throw new ClassCastException();
-                    }
-                    throw null;
-                }
-            }
-        }
+        return xp5.o(i2, objArr);
     }
 }

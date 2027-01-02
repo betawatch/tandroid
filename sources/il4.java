@@ -1,34 +1,71 @@
 // default package
 
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import android.os.Bundle;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class il4 implements OnSuccessListener, OnFailureListener {
-    public final /* synthetic */ ol3 a;
+public abstract class il4 extends jy9 {
+    public final boolean d;
 
-    public /* synthetic */ il4(ol3 ol3Var) {
-        this.a = ol3Var;
+    public il4(boolean z) {
+        this.d = z;
     }
 
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        qe4.g(exc, true);
-        this.a.a(Collections.EMPTY_LIST);
+    @Override // jy9
+    public final boolean a() {
+        return k() > j();
     }
 
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        ArrayList arrayList = new ArrayList();
-        for (glf glfVar : (List) obj) {
-            if (glfVar.c == 1) {
-                arrayList.add(glfVar);
-            }
+    @Override // jy9
+    public final boolean b() {
+        return k() < i();
+    }
+
+    @Override // jy9
+    public final void c(boolean z) {
+        float h = h();
+        if (z) {
+            h *= -1.0f;
         }
-        this.a.a(arrayList);
+        l(Math.min(i(), Math.max(j(), k() + h)));
     }
+
+    @Override // jy9
+    public final void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.e(view, accessibilityNodeInfo);
+        if (this.d) {
+            accessibilityNodeInfo.addAction((AccessibilityNodeInfo.AccessibilityAction) u4.j.a);
+            accessibilityNodeInfo.setRangeInfo(AccessibilityNodeInfo.RangeInfo.obtain(1, j(), i(), k()));
+        }
+    }
+
+    @Override // jy9
+    public final boolean g(View view, int i, Bundle bundle) {
+        if (super.g(view, i, bundle)) {
+            return true;
+        }
+        if (i != u4.j.a()) {
+            return false;
+        }
+        l(bundle.getFloat("android.view.accessibility.action.ARGUMENT_PROGRESS_VALUE"));
+        return true;
+    }
+
+    public float h() {
+        return 0.05f;
+    }
+
+    public float i() {
+        return 1.0f;
+    }
+
+    public float j() {
+        return 0.0f;
+    }
+
+    public abstract float k();
+
+    public abstract void l(float f);
 }

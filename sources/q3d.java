@@ -1,28 +1,26 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class q3d extends a2d {
-    public ArrayList<Integer> order;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class q3d extends e2d {
+    public int shortcut_id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateDialogFilterOrder";
+        return "updateDeleteQuickReply";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.order = Vector.deserializeInt(inputSerializedData, z);
+        this.shortcut_id = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1512627963);
-        Vector.serializeInt(outputSerializedData, this.order);
+        outputSerializedData.writeInt32(1407644140);
+        outputSerializedData.writeInt32(this.shortcut_id);
     }
 }

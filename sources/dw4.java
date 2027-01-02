@@ -1,29 +1,34 @@
 // default package
 
-import android.animation.ValueAnimator;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class dw4 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wn0 b;
+public final class dw4 implements nya {
+    public final bkf a;
+    public final TaskCompletionSource b;
 
-    public /* synthetic */ dw4(wn0 wn0Var, byte b) {
-        this.a = b;
-        this.b = wn0Var;
+    public dw4(bkf bkfVar, TaskCompletionSource taskCompletionSource) {
+        this.a = bkfVar;
+        this.b = taskCompletionSource;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        wn0 wn0Var = this.b;
-        switch (b) {
-            case 0:
-                ((nw4) wn0Var.c).invalidate();
-                break;
-            default:
-                ((nw4) wn0Var.c).invalidate();
-                break;
+    @Override // nya
+    public final boolean a(Exception exc) {
+        this.b.trySetException(exc);
+        return true;
+    }
+
+    @Override // nya
+    public final boolean b(ec0 ec0Var) {
+        if (ec0Var.b == 4 && !this.a.a(ec0Var)) {
+            String str = ec0Var.c;
+            if (str != null) {
+                this.b.setResult(new vb0(ec0Var.e, ec0Var.f, str));
+                return true;
+            }
+            tag.j("Null token");
         }
+        return false;
     }
 }

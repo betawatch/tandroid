@@ -1,18 +1,42 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
 public final class fsa {
-    public int g;
-    public final RectF a = new RectF();
-    public final RectF b = new RectF();
-    public final Paint c = new Paint();
-    public final ArrayList e = new ArrayList();
-    public float f = 1.0f;
-    public final float h = 1000.0f / pm.r;
-    public final float[] d = new float[800];
+    public final byte a;
+    public final byte b;
+    public float c;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public fsa(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
+
+    public final float a(int i) {
+        byte b = this.b;
+        byte b2 = this.a;
+        if (b == i) {
+            if (b2 == i) {
+                return 1.0f;
+            }
+            return this.c;
+        }
+        if (b2 == i) {
+            return 1.0f - this.c;
+        }
+        return 0.0f;
+    }
+
+    public final boolean b(int i) {
+        return this.a == i || this.b == i;
+    }
+
+    public final boolean c(int i) {
+        return this.b == i;
+    }
+
+    public final boolean d(int i) {
+        return this.b == i;
+    }
 }

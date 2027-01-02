@@ -1,38 +1,73 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class hmi {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = umi.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    qf6.j(loa.k(i2, "negative size: "));
-                    return;
-                }
-                a = umi.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-            }
-            throw new IndexOutOfBoundsException(a);
-        }
+public final class hmi extends cre implements di0 {
+    public TaskCompletionSource d;
+    public final /* synthetic */ nug[] e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hmi(nug[] nugVarArr) {
+        super(null, false, 9004);
+        this.e = nugVarArr;
     }
 
-    public static void b(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : umi.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+    @Override // di0
+    public final void a(ve9 ve9Var) {
+        Exception yi4Var;
+        Status status = (Status) ve9Var;
+        boolean b = status.b();
+        TaskCompletionSource taskCompletionSource = this.d;
+        if (b) {
+            taskCompletionSource.setResult(null);
+            return;
         }
+        String str = status.b;
+        if (str == null || str.isEmpty()) {
+            str = "User Action indexing error, please try again.";
+        }
+        switch (status.a) {
+            case 17510:
+                yi4Var = new yi4(str);
+                break;
+            case 17511:
+                yi4Var = new yi4(str);
+                break;
+            case 17512:
+            default:
+                yi4Var = new ti4(str);
+                break;
+            case 17513:
+                yi4Var = new yi4(str);
+                break;
+            case 17514:
+                yi4Var = new oig(str);
+                break;
+        }
+        taskCompletionSource.setException(yi4Var);
     }
 
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return umi.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+    @Override // cre
+    public final void c(a35 a35Var, TaskCompletionSource taskCompletionSource) {
+        this.d = taskCompletionSource;
+        wig wigVar = (wig) ((ujg) a35Var).k();
+        t43 t43Var = new t43(this);
+        Parcel obtain = Parcel.obtain();
+        obtain.writeInterfaceToken("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
+        int i = xtg.a;
+        obtain.writeStrongBinder(t43Var);
+        obtain.writeTypedArray(this.e, 0);
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            wigVar.a.transact(7, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain.recycle();
+            obtain2.recycle();
         }
-        if (i2 >= 0) {
-            return umi.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        qf6.j(loa.k(i2, "negative size: "));
-        return null;
     }
 }

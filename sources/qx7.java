@@ -1,17 +1,11 @@
 // default package
 
-import android.window.OnBackInvokedCallback;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class qx7 {
-    public static final qx7 a = new qx7();
-
-    public final OnBackInvokedCallback a(hu4 hu4Var, hu4 hu4Var2, fu4 fu4Var, fu4 fu4Var2) {
-        hu4Var.getClass();
-        hu4Var2.getClass();
-        fu4Var.getClass();
-        fu4Var2.getClass();
-        return new px7(hu4Var, hu4Var2, fu4Var, fu4Var2);
+public abstract class qx7 implements Comparator {
+    public qx7 a() {
+        return new ff9(this);
     }
 }

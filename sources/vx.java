@@ -11,9 +11,9 @@ import org.telegram.messenger.Utilities;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class vx extends cqa implements kz0 {
+public final class vx extends gla implements fz0 {
     public final Paint a0;
     public final Paint b0;
     public final Paint c0;
@@ -36,7 +36,7 @@ public final class vx extends cqa implements kz0 {
         this.c0 = new Paint(1);
         this.d0 = new Paint(1);
         new Paint(1);
-        this.e0 = new un(this, 0L, 420L, t43.h);
+        this.e0 = new un(this, 0L, 420L, q33.h);
         this.g0 = new Path();
         this.h0 = new RectF();
         this.i0 = new RectF();
@@ -90,7 +90,7 @@ public final class vx extends cqa implements kz0 {
             i = 0;
             z = z2;
             f = 0.0f;
-            paint2.setShadowLayer(pm.M(18.0f), 0.0f, -pm.M(3.0f), ave.q1(min * 0.26f, -16777216));
+            paint2.setShadowLayer(pm.M(18.0f), 0.0f, -pm.M(3.0f), eve.q1(min * 0.26f, -16777216));
             canvas.drawRoundRect(rectF, M2, M2, paint2);
         } else {
             z = z2;
@@ -118,7 +118,7 @@ public final class vx extends cqa implements kz0 {
             canvas.save();
             float Y12 = pm.Y1(e, pm.M(20.0f) + y + 1, i);
             canvas.translate(0.0f, Y12);
-            lVar.l0.a(dd8.v(20.0f, y, 1) - Y12, e, canvas, true);
+            lVar.l0.a(s98.u(20.0f, y, 1) - Y12, e, canvas, true);
             canvas.restore();
         }
         canvas.translate(0.0f, -max);
@@ -127,7 +127,7 @@ public final class vx extends cqa implements kz0 {
         }
         canvas.translate(0.0f, max);
         if (e < 1.0f) {
-            int f4 = en2.f(e, ave.q1(0.15f, pm.B(wxVar.v()) < 0.721f ? -1 : -16777216), -16777216);
+            int f4 = im2.f(e, eve.q1(0.15f, pm.B(wxVar.v()) < 0.721f ? -1 : -16777216), -16777216);
             Paint paint4 = this.d0;
             paint4.setColor(f4);
             paint4.setAlpha((int) (paint4.getAlpha() * f3));
@@ -153,7 +153,7 @@ public final class vx extends cqa implements kz0 {
         return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // kz0
+    @Override // fz0
     public RectF getRect() {
         wx wxVar = this.l0;
         float max = (Math.max(1.0f - wxVar.x, wxVar.y) * wxVar.x()) + (wxVar.J ? 0 : wxVar.y() - pm.M(20.0f));
@@ -177,15 +177,15 @@ public final class vx extends cqa implements kz0 {
         l lVar = wxVar.O;
         if (!lVar.T0.w()) {
             if (!(lVar.y0[0].b() ? !r2.b.canScrollVertically(-1) : false) || f2 >= -1000.0f) {
-                wxVar.m(false, null);
+                wxVar.n(false, null);
             } else {
                 wxVar.a(true);
             }
         }
         if (f != 0.0f || f2 != 0.0f) {
-            ate ateVar = lVar.T0;
-            pm.r(ateVar.f0);
-            ateVar.z = false;
+            fte fteVar = lVar.T0;
+            pm.r(fteVar.f0);
+            fteVar.z = false;
         }
         this.k0 = true;
         return onNestedPreFling;
@@ -207,9 +207,9 @@ public final class vx extends cqa implements kz0 {
         if (i == 0 && i2 == 0) {
             return;
         }
-        ate ateVar = lVar.T0;
-        pm.r(ateVar.f0);
-        ateVar.z = false;
+        fte fteVar = lVar.T0;
+        pm.r(fteVar.f0);
+        fteVar.z = false;
     }
 
     @Override // android.view.ViewGroup, android.view.ViewParent
@@ -226,13 +226,13 @@ public final class vx extends cqa implements kz0 {
             if (wxVar.y > 0.25f) {
                 wxVar.a(true);
             } else {
-                wxVar.m(false, null);
+                wxVar.n(false, null);
             }
         }
         super.onStopNestedScroll(view);
     }
 
-    @Override // kz0
+    @Override // fz0
     public void setDrawingFromOverlay(boolean z) {
         if (this.f0 != z) {
             this.f0 = z;
@@ -240,7 +240,7 @@ public final class vx extends cqa implements kz0 {
         }
     }
 
-    @Override // kz0
+    @Override // fz0
     public final float y(Canvas canvas, RectF rectF, float f, RectF rectF2, float f2) {
         rectF2.set(getRect());
         pm.Z1(f, rectF2, rectF, rectF2);
@@ -253,7 +253,7 @@ public final class vx extends cqa implements kz0 {
         paint.setAlpha((int) ((1.0f - wxVar.M) * min * f3 * 96.0f));
         canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
         float Y1 = pm.Y1(f, pm.M(16.0f), pm.M(18.0f));
-        int v0 = ave.v0(null, ave.X5, false);
+        int v0 = eve.v0(null, eve.X5, false);
         Paint paint2 = this.c0;
         paint2.setColor(v0);
         this.j0.rewind();

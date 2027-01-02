@@ -1,77 +1,49 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.view.Surface;
-import android.view.TextureView;
+import android.os.Build;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class od6 implements pv9, TextureView.SurfaceTextureListener {
-    public final wj8 a;
-    public volatile Surface b;
-    public boolean c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class od6 {
+    public static final od6 b = a(new Locale[0]);
+    public final qd6 a;
 
-    public od6(wj8 wj8Var) {
-        this.a = wj8Var;
-        wj8Var.setSurfaceTextureListener(this);
-        SurfaceTexture surfaceTexture = wj8Var.getSurfaceTexture();
-        if (surfaceTexture != null) {
-            this.b = new Surface(surfaceTexture);
+    public od6(qd6 qd6Var) {
+        this.a = qd6Var;
+    }
+
+    public static od6 a(Locale... localeArr) {
+        return Build.VERSION.SDK_INT >= 24 ? new od6(new rd6(dj0.g(localeArr))) : new od6(new pd6(localeArr));
+    }
+
+    public static od6 b(String str) {
+        if (str == null || str.isEmpty()) {
+            return b;
         }
-    }
-
-    @Override // pv9
-    public final boolean b() {
-        return true;
-    }
-
-    public final void c(SurfaceTexture surfaceTexture) {
-        if (this.c) {
-            if (surfaceTexture != null) {
-                ou9.I(this, new zv5(surfaceTexture, (byte) 12));
-            }
-        } else {
-            this.c = true;
-            Surface surface = this.b;
-            this.b = null;
-            ou9.I(this, new nd6(surface, surfaceTexture, (byte) 1));
+        String[] split = str.split(",", -1);
+        int length = split.length;
+        Locale[] localeArr = new Locale[length];
+        for (int i = 0; i < length; i++) {
+            String str2 = split[i];
+            int i2 = nd6.a;
+            localeArr[i] = Locale.forLanguageTag(str2);
         }
+        return a(localeArr);
     }
 
-    @Override // pv9
-    public final Surface getSurface() {
-        return this.b;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        if (this.c) {
-            return;
+    public final boolean equals(Object obj) {
+        if (obj instanceof od6) {
+            return this.a.equals(((od6) obj).a);
         }
-        this.b = new Surface(surfaceTexture);
-        ou9.I(this, null);
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        if (this.c) {
-            return false;
-        }
-        Surface surface = this.b;
-        this.b = null;
-        ou9.I(this, new nd6(surface, surfaceTexture, (byte) 0));
         return false;
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
-    @Override // pv9
-    public final void a(int i, int i2) {
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+    public final String toString() {
+        return this.a.toString();
     }
 }

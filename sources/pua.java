@@ -1,36 +1,36 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class pua implements te {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pua implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zxa b;
-    public final /* synthetic */ nxc c;
+    public final /* synthetic */ ProfileActivity b;
 
-    public /* synthetic */ pua(zxa zxaVar, nxc nxcVar, byte b) {
+    public /* synthetic */ pua(ProfileActivity profileActivity, byte b) {
         this.a = b;
-        this.b = zxaVar;
-        this.c = nxcVar;
+        this.b = profileActivity;
     }
 
-    @Override // te
-    public final void q(bf bfVar, int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        nxc nxcVar = this.c;
-        zxa zxaVar = this.b;
+        ProfileActivity profileActivity = this.b;
         switch (b) {
             case 0:
-                j4h.w(zxaVar.getContext(), "https://fragment.com/gift/" + nxcVar.slug, false);
+                as8 as8Var = profileActivity.R;
+                if (as8Var != null) {
+                    as8Var.m1(14);
+                    profileActivity.H3(false);
+                    break;
+                }
                 break;
             default:
-                t11 h = bfVar.h(-1, true, true);
-                h.d();
-                dje djeVar = new dje();
-                djeVar.stargift = zxaVar.u1();
-                djeVar.resell_amount = zbi.b(0L);
-                ConnectionsManager.getInstance(zxaVar.a).sendRequest(djeVar, new z78((Object) zxaVar, (Object) h, (Object) nxcVar, (byte) 19));
+                RectF rectF = ProfileActivity.o7;
+                profileActivity.getClass();
+                profileActivity.presentFragment(new sf1(null));
                 break;
         }
     }

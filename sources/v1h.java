@@ -1,23 +1,19 @@
 // default package
 
-import java.nio.charset.Charset;
-
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class v1h {
-    public static final hwg b = new hwg((byte) 1);
-    public final j2h a;
+public final class v1h implements vt7 {
+    public static final v1h a = new v1h();
 
-    public v1h() {
-        b4h b4hVar;
-        try {
-            b4hVar = (b4h) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
-        } catch (Exception unused) {
-            b4hVar = b;
+    static {
+        zlg.o(zlg.h(vlg.class, zlg.l(zlg.h(vlg.class, zlg.l(zlg.h(vlg.class, new nkg(1)), 2)), 3)));
+    }
+
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        b4h[] b4hVarArr = {hwg.b, b4hVar};
-        j2h j2hVar = new j2h();
-        j2hVar.a = b4hVarArr;
-        Charset charset = twg.a;
-        this.a = j2hVar;
+        throw null;
     }
 }

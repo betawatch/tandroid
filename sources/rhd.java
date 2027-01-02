@@ -5,36 +5,27 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class rhd extends phd {
-    public ArrayList<bnc> already_peers;
-    public ArrayList<iqb> chats;
-    public int filter_id;
-    public ArrayList<bnc> missing_peers;
-    public ArrayList<s8d> users;
+    public ArrayList<awc> options;
+    public String title;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "chatlists.chatlistInviteAlready";
+        return "channels.sponsoredMessageReportResultChooseOption";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.filter_id = inputSerializedData.readInt32(z);
-        this.missing_peers = Vector.deserialize(inputSerializedData, new u27((byte) 26), z);
-        this.already_peers = Vector.deserialize(inputSerializedData, new u27((byte) 26), z);
-        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
-        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
+        this.title = inputSerializedData.readString(z);
+        this.options = Vector.deserialize(inputSerializedData, new lhd((byte) 2), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-91752871);
-        outputSerializedData.writeInt32(this.filter_id);
-        Vector.serialize(outputSerializedData, this.missing_peers);
-        Vector.serialize(outputSerializedData, this.already_peers);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(-2073059774);
+        outputSerializedData.writeString(this.title);
+        Vector.serialize(outputSerializedData, this.options);
     }
 }

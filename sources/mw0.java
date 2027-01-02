@@ -1,41 +1,24 @@
 // default package
 
-import android.content.DialogInterface;
-import android.webkit.JsResult;
+import android.webkit.WebView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class mw0 implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ JsResult c;
+public final class mw0 implements WebView.FindListener {
+    public final /* synthetic */ ow0 a;
 
-    public /* synthetic */ mw0(boolean[] zArr, JsResult jsResult, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = jsResult;
+    public mw0(ow0 ow0Var) {
+        this.a = ow0Var;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        JsResult jsResult = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.cancel();
-                    break;
-                }
-                break;
-            default:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.cancel();
-                    break;
-                }
-                break;
+    @Override // android.webkit.WebView.FindListener
+    public final void onFindResultReceived(int i, int i2, boolean z) {
+        ow0 ow0Var = this.a;
+        ow0Var.K = i;
+        ow0Var.L = i2;
+        Runnable runnable = ow0Var.M;
+        if (runnable != null) {
+            runnable.run();
         }
     }
 }

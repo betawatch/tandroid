@@ -1,67 +1,83 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class gn2 implements vu4 {
-    public final /* synthetic */ byte a;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-    public /* synthetic */ gn2(byte b) {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gn2 implements qjf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kn2 b;
+
+    public /* synthetic */ gn2(kn2 kn2Var, byte b) {
         this.a = b;
+        this.b = kn2Var;
     }
 
-    @Override // vu4
-    public final Object invoke(Object obj, Object obj2) {
-        hn2 hn2Var;
-        switch (this.a) {
+    @Override // qjf
+    public final void a(Object obj, Object obj2) {
+        ArrayList<kpb> arrayList;
+        cob cobVar;
+        byte b = this.a;
+        int i = 0;
+        kn2 kn2Var = this.b;
+        switch (b) {
             case 0:
-                String str = (String) obj;
-                sx2 sx2Var = (sx2) obj2;
-                str.getClass();
-                sx2Var.getClass();
-                if (str.length() == 0) {
-                    return sx2Var.toString();
+                bvb bvbVar = (bvb) obj2;
+                if (bvbVar != null) {
+                    d41.b0(kn2Var).f0(bvbVar, false);
+                    break;
                 }
-                return str + ", " + sx2Var;
-            case 1:
-                ux2 ux2Var = (ux2) obj;
-                sx2 sx2Var2 = (sx2) obj2;
-                ux2Var.getClass();
-                sx2Var2.getClass();
-                ux2 minusKey = ux2Var.minusKey(sx2Var2.getKey());
-                c44 c44Var = c44.a;
-                if (minusKey == c44Var) {
-                    return sx2Var2;
-                }
-                bj5 bj5Var = bj5.b;
-                xx2 xx2Var = (xx2) minusKey.get(bj5Var);
-                if (xx2Var == null) {
-                    hn2Var = new hn2(sx2Var2, minusKey);
-                } else {
-                    ux2 minusKey2 = minusKey.minusKey(bj5Var);
-                    if (minusKey2 == c44Var) {
-                        return new hn2(xx2Var, sx2Var2);
-                    }
-                    hn2Var = new hn2(xx2Var, new hn2(sx2Var2, minusKey2));
-                }
-                return hn2Var;
-            case 2:
-                return Boolean.valueOf(((Boolean) obj).booleanValue());
-            case 3:
-                return ((ux2) obj).plus((sx2) obj2);
-            case 4:
-                return ((ux2) obj).plus((sx2) obj2);
-            case 5:
-                return Integer.valueOf(((Integer) obj).intValue() + 1);
-            case 6:
-                return obj;
-            case 7:
-                if (obj == null) {
-                    return null;
-                }
-                v8f.e();
-                return null;
+                break;
             default:
-                return (aye) obj;
+                ArrayList arrayList2 = (ArrayList) obj;
+                arrayList2.add(zef.l(jq7.V1, kn2Var.s));
+                if (lc2.y(1, kn2Var.M)) {
+                    jlb jlbVar = kn2Var.M;
+                    zef c = zef.c(jq7.W1, R.drawable.outline_profile_photo, md6.M0((jlbVar == null || (cobVar = jlbVar.photo) == null || (cobVar instanceof eob)) ? 2131751774 : 2131751775, null));
+                    c.r = true;
+                    arrayList2.add(c);
+                    arrayList2.add(zef.G(2, pm.M(14.0f)));
+                    arrayList2.add(zef.u(0, md6.M0(2131751797, null)));
+                    arrayList2.add(zef.j(7, kn2Var.r));
+                    arrayList2.add(zef.G(1, pm.M(14.0f)));
+                }
+                if (lc2.w(2, kn2Var.M)) {
+                    arrayList2.add(zef.u(3, md6.M0(2131751795, null)));
+                    zef z = zef.z(jq7.f2, md6.M0(2131751766, null), md6.M0(2131751765, null));
+                    z.N(kn2Var.n);
+                    arrayList2.add(z);
+                    zef z2 = zef.z(jq7.g2, md6.M0(2131751764, null), md6.M0(2131751763, null));
+                    z2.N(!kn2Var.n);
+                    arrayList2.add(z2);
+                    arrayList2.add(zef.G(4, pm.M(14.0f)));
+                }
+                if (lc2.N(kn2Var.M)) {
+                    String M0 = md6.M0(2131751888, null);
+                    nlb nlbVar = kn2Var.N;
+                    arrayList2.add(zef.d(jq7.X1, R.drawable.msg_admins, M0, nlbVar != null ? Integer.toString(nlbVar.admins_count) : ""));
+                    String M02 = md6.M0(2131751818, null);
+                    nlb nlbVar2 = kn2Var.N;
+                    arrayList2.add(zef.d(jq7.Y1, R.drawable.community_requests_outline_24, M02, nlbVar2 != null ? Integer.toString(nlbVar2.requests_pending) : ""));
+                    String M03 = md6.M0(2131751804, null);
+                    nlb nlbVar3 = kn2Var.N;
+                    arrayList2.add(zef.d(jq7.Z1, R.drawable.msg_user_remove, M03, nlbVar3 != null ? Integer.toString(nlbVar3.kicked_count) : ""));
+                }
+                arrayList2.add(zef.G(5, pm.M(14.0f)));
+                zef c2 = zef.c(jq7.b2, R.drawable.msg_groups_create, md6.M0(2131751841, null));
+                c2.r = true;
+                arrayList2.add(c2);
+                nlb nlbVar4 = kn2Var.N;
+                if (nlbVar4 != null && (arrayList = nlbVar4.linked_peers) != null) {
+                    int size = arrayList.size();
+                    while (i < size) {
+                        kpb kpbVar = arrayList.get(i);
+                        i++;
+                        arrayList2.add(zef.x(kn2Var.getMessagesController().f2(pth.n(kpbVar.peer))));
+                    }
+                    break;
+                }
+                break;
         }
     }
 }

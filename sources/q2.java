@@ -1,9 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class q2 extends bzg {
-    @Override // bzg
+public final class q2 extends uyg {
+    @Override // uyg
     public final boolean a(o2 o2Var, l2 l2Var, l2 l2Var2) {
         synchronized (o2Var) {
             if (o2Var.b != l2Var) {
@@ -14,7 +14,7 @@ public final class q2 extends bzg {
         }
     }
 
-    @Override // bzg
+    @Override // uyg
     public final boolean b(u2 u2Var, Object obj, Object obj2) {
         synchronized (u2Var) {
             if (u2Var.a != obj) {
@@ -25,7 +25,7 @@ public final class q2 extends bzg {
         }
     }
 
-    @Override // bzg
+    @Override // uyg
     public final boolean c(u2 u2Var, t2 t2Var, t2 t2Var2) {
         synchronized (u2Var) {
             if (u2Var.c != t2Var) {
@@ -36,7 +36,7 @@ public final class q2 extends bzg {
         }
     }
 
-    @Override // bzg
+    @Override // uyg
     public final l2 d(o2 o2Var) {
         l2 l2Var;
         l2 l2Var2 = l2.d;
@@ -49,7 +49,7 @@ public final class q2 extends bzg {
         return l2Var;
     }
 
-    @Override // bzg
+    @Override // uyg
     public final t2 e(o2 o2Var) {
         t2 t2Var;
         t2 t2Var2 = t2.c;
@@ -62,12 +62,12 @@ public final class q2 extends bzg {
         return t2Var;
     }
 
-    @Override // bzg
+    @Override // uyg
     public final void f(t2 t2Var, t2 t2Var2) {
         t2Var.b = t2Var2;
     }
 
-    @Override // bzg
+    @Override // uyg
     public final void g(t2 t2Var, Thread thread) {
         t2Var.a = thread;
     }

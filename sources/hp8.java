@@ -1,27 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class hp8 {
-    public final String a;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.PrivacyControlActivity;
 
-    public hp8(String str) {
-        str.getClass();
-        this.a = str;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hp8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PrivacyControlActivity b;
+
+    public /* synthetic */ hp8(PrivacyControlActivity privacyControlActivity, byte b) {
+        this.a = b;
+        this.b = privacyControlActivity;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof hp8)) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        PrivacyControlActivity privacyControlActivity = this.b;
+        switch (b) {
+            case 0:
+                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                break;
+            case 1:
+                privacyControlActivity.O0();
+                break;
+            case 2:
+                privacyControlActivity.getClass();
+                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                break;
+            default:
+                privacyControlActivity.getClass();
+                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                break;
         }
-        return lv5.a(this.a, ((hp8) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a;
     }
 }

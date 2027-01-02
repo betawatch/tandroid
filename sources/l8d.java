@@ -2,32 +2,25 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class l8d extends g8d {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class l8d extends k8d {
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updates";
+        return "updateShort";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.updates = Vector.deserialize(inputSerializedData, new zgc((byte) 26), z);
-        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
-        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
+        this.update = e2d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         this.date = inputSerializedData.readInt32(z);
-        this.seq = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1957577280);
-        Vector.serialize(outputSerializedData, this.updates);
-        Vector.serialize(outputSerializedData, this.users);
-        Vector.serialize(outputSerializedData, this.chats);
+        outputSerializedData.writeInt32(2027216577);
+        this.update.serializeToStream(outputSerializedData);
         outputSerializedData.writeInt32(this.date);
-        outputSerializedData.writeInt32(this.seq);
     }
 }

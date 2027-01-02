@@ -1,43 +1,141 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import j$.util.DesugarCollections;
+import java.util.AbstractList;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
+
 /* loaded from: classes.dex */
-public abstract class lzg {
-    public boolean a(d4 d4Var, y3 y3Var, y3 y3Var2) {
-        synchronized (d4Var) {
-            if (d4Var.b != y3Var) {
-                return false;
-            }
-            d4Var.b = y3Var2;
-            return true;
+public final class lzg extends qng implements vzg, RandomAccess {
+    public final ArrayList b;
+
+    static {
+        new lzg(10).a = false;
+    }
+
+    public lzg(int i) {
+        this(new ArrayList(i));
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final /* synthetic */ void add(int i, Object obj) {
+        c();
+        this.b.add(i, (String) obj);
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // qng, java.util.AbstractList, java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        c();
+        if (collection instanceof vzg) {
+            collection = ((vzg) collection).d();
         }
+        boolean addAll = this.b.addAll(i, collection);
+        ((AbstractList) this).modCount++;
+        return addAll;
     }
 
-    public boolean b(d4 d4Var, Object obj, Object obj2) {
-        synchronized (d4Var) {
-            if (d4Var.a != obj) {
-                return false;
-            }
-            d4Var.a = obj2;
-            return true;
+    @Override // qng, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final void clear() {
+        c();
+        this.b.clear();
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // vzg
+    public final List d() {
+        return DesugarCollections.unmodifiableList(this.b);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0053, code lost:
+    
+        if (qdh.a.b(r0, 0, r0.length) != false) goto L17;
+     */
+    @Override // java.util.AbstractList, java.util.List
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object get(int i) {
+        String str;
+        ArrayList arrayList = this.b;
+        Object obj = arrayList.get(i);
+        if (obj instanceof String) {
+            return (String) obj;
         }
-    }
-
-    public boolean c(d4 d4Var, c4 c4Var, c4 c4Var2) {
-        synchronized (d4Var) {
-            if (d4Var.c != c4Var) {
-                return false;
+        if (obj instanceof mqg) {
+            mqg mqgVar = (mqg) obj;
+            str = mqgVar.size() == 0 ? "" : new String(mqgVar.b, mqgVar.c(), mqgVar.size(), mwg.a);
+            int c = mqgVar.c();
+            if (!qdh.a.b(mqgVar.b, c, mqgVar.size() + c)) {
+                return str;
             }
-            d4Var.c = c4Var2;
-            return true;
+        } else {
+            byte[] bArr = (byte[]) obj;
+            str = new String(bArr, mwg.a);
         }
+        arrayList.set(i, str);
+        return str;
     }
 
-    public void d(c4 c4Var, c4 c4Var2) {
-        c4Var.b = c4Var2;
+    @Override // txg
+    public final txg i(int i) {
+        ArrayList arrayList = this.b;
+        if (i < arrayList.size()) {
+            r28.d();
+            return null;
+        }
+        ArrayList arrayList2 = new ArrayList(i);
+        arrayList2.addAll(arrayList);
+        return new lzg(arrayList2);
     }
 
-    public void e(c4 c4Var, Thread thread) {
-        c4Var.a = thread;
+    @Override // vzg
+    public final vzg j() {
+        return this.a ? new jch(this) : this;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object remove(int i) {
+        c();
+        Object remove = this.b.remove(i);
+        ((AbstractList) this).modCount++;
+        if (remove instanceof String) {
+            return (String) remove;
+        }
+        if (!(remove instanceof mqg)) {
+            return new String((byte[]) remove, mwg.a);
+        }
+        mqg mqgVar = (mqg) remove;
+        return mqgVar.size() == 0 ? "" : new String(mqgVar.b, mqgVar.c(), mqgVar.size(), mwg.a);
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object set(int i, Object obj) {
+        c();
+        Object obj2 = this.b.set(i, (String) obj);
+        if (obj2 instanceof String) {
+            return (String) obj2;
+        }
+        if (!(obj2 instanceof mqg)) {
+            return new String((byte[]) obj2, mwg.a);
+        }
+        mqg mqgVar = (mqg) obj2;
+        return mqgVar.size() == 0 ? "" : new String(mqgVar.b, mqgVar.c(), mqgVar.size(), mwg.a);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.b.size();
+    }
+
+    public lzg(ArrayList arrayList) {
+        this.b = arrayList;
+    }
+
+    @Override // qng, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean addAll(Collection collection) {
+        return addAll(this.b.size(), collection);
     }
 }

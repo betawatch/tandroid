@@ -1,35 +1,20 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class kkg extends e4 {
-    public static final Parcelable.Creator<kkg> CREATOR = new pig((byte) 18);
-    public final String a;
+public final class kkg {
+    public static final kkg a;
+    public static final /* synthetic */ kkg[] b;
 
-    public kkg(String str) {
-        z6i.h(str);
-        this.a = str;
+    static {
+        kkg kkgVar = new kkg("DEFAULT", 0);
+        a = kkgVar;
+        b = new kkg[]{kkgVar, new kkg("SIGNED", 1), new kkg("FIXED", 2)};
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof kkg) {
-            return this.a.equals(((kkg) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.l(parcel, 1, this.a);
-        o8i.s(parcel, r);
+    public static kkg[] values() {
+        return (kkg[]) b.clone();
     }
 }

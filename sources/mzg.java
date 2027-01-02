@@ -1,88 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.os.Parcel;
+import com.google.android.gms.location.LocationResult;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class mzg {
-    public abstract void a(em0 em0Var);
+public final class mzg extends tcg implements zni {
+    public static final /* synthetic */ int c = 0;
+    public final xy b;
 
-    public abstract void b(o21 o21Var);
-
-    public void c(fk2 fk2Var) {
-        v(fk2Var);
+    public mzg(xy xyVar) {
+        super("com.google.android.gms.location.ILocationCallback", (byte) 8);
+        this.b = xyVar;
     }
 
-    public void d(o53 o53Var) {
-        v(o53Var);
+    public final void T() {
+        this.b.j().a(new abb((Object) this, (byte) 16));
     }
 
-    public void e(x34 x34Var) {
-        v(x34Var);
-    }
-
-    public void f(dd4 dd4Var) {
-        v(dd4Var);
-    }
-
-    public void g(zi5 zi5Var) {
-        v(zi5Var);
-    }
-
-    public void h(pl5 pl5Var) {
-        v(pl5Var);
-    }
-
-    public void i(mp5 mp5Var) {
-        v(mp5Var);
-    }
-
-    public void j(ss5 ss5Var) {
-        v(ss5Var);
-    }
-
-    public abstract void k(na6 na6Var);
-
-    public void l(ua6 ua6Var) {
-        v(ua6Var);
-    }
-
-    public abstract void m(f08 f08Var);
-
-    public abstract void n(d48 d48Var);
-
-    public void o(pre preVar) {
-        v(preVar);
-    }
-
-    public void p(kue kueVar) {
-        v(kueVar);
-    }
-
-    public void q(fk2 fk2Var) {
-        v(fk2Var);
-    }
-
-    public void r(x34 x34Var) {
-        v(x34Var);
-    }
-
-    public void s(mp5 mp5Var) {
-        v(mp5Var);
-    }
-
-    public void t(x34 x34Var) {
-        v(x34Var);
-    }
-
-    public void u(x34 x34Var) {
-        v(x34Var);
-    }
-
-    public final void v(an6 an6Var) {
-        an6 an6Var2 = (an6) an6Var.c;
-        while (an6Var2 != null) {
-            an6 an6Var3 = (an6) an6Var2.f;
-            an6Var2.a(this);
-            an6Var2 = an6Var3;
+    public final void U(i96 i96Var) {
+        xy xyVar = this.b;
+        synchronized (xyVar) {
+            i96 i96Var2 = (i96) xyVar.c;
+            if (i96Var2 != i96Var) {
+                i96Var2.b = null;
+                xyVar.c = i96Var;
+            }
         }
+    }
+
+    @Override // tcg
+    public final boolean e(Parcel parcel, int i) {
+        xy xyVar = this.b;
+        if (i == 1) {
+            LocationResult locationResult = (LocationResult) ztg.a(parcel, LocationResult.CREATOR);
+            ztg.b(parcel);
+            xyVar.j().a(new cla(locationResult, (byte) 19));
+            return true;
+        }
+        byte b = 3;
+        if (i != 2) {
+            if (i != 3) {
+                return false;
+            }
+            T();
+            return true;
+        }
+        ztg.b(parcel);
+        xyVar.j().a(new qhf(b));
+        return true;
     }
 }

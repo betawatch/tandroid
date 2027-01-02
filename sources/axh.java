@@ -1,73 +1,19 @@
 // default package
 
-import android.app.KeyguardManager;
-import android.graphics.Typeface;
-import android.security.keystore.KeyPermanentlyInvalidatedException;
-import java.security.KeyPairGenerator;
-import java.security.KeyStore;
-import java.security.KeyStoreException;
-import javax.crypto.Cipher;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class axh {
-    public static KeyStore a;
-    public static KeyPairGenerator b;
-    public static Boolean c;
+public final class axh implements vt7 {
+    public static final axh a = new axh();
 
-    public static boolean a() {
-        Boolean bool = c;
-        if (bool != null) {
-            return bool.booleanValue();
-        }
-        try {
-            Cipher.getInstance("RSA/ECB/OAEPWithSHA-256AndMGF1Padding").init(2, a.getKey("tmessages_passcode", null));
-            c = Boolean.FALSE;
-            return false;
-        } catch (KeyPermanentlyInvalidatedException unused) {
-            c = Boolean.TRUE;
-            return true;
-        } catch (Exception e) {
-            qe4.g(e, true);
-            c = Boolean.FALSE;
-            return false;
-        }
+    static {
+        zlg.o(zlg.i(ovg.class, zlg.m(zlg.i(ovg.class, new jtg(1)), 2)));
     }
 
-    public static void b(boolean z) {
-        if (d()) {
-            return;
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        Typeface typeface = pm.a;
-        if (((KeyguardManager) a.b.getSystemService("keyguard")).isKeyguardSecure() && mk4.b(a.b) && mk4.a(a.b)) {
-            Utilities.e.b(new tn3((byte) 1, z));
-        }
-    }
-
-    public static KeyStore c() {
-        KeyStore keyStore = a;
-        if (keyStore != null) {
-            return keyStore;
-        }
-        try {
-            KeyStore keyStore2 = KeyStore.getInstance("AndroidKeyStore");
-            a = keyStore2;
-            keyStore2.load(null);
-            return a;
-        } catch (Exception e) {
-            qe4.g(e, true);
-            return null;
-        }
-    }
-
-    public static boolean d() {
-        try {
-            return c().containsAlias("tmessages_passcode");
-        } catch (KeyStoreException e) {
-            qe4.g(e, true);
-            return false;
-        }
+        throw null;
     }
 }

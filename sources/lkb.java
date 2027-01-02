@@ -3,28 +3,24 @@
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class lkb extends ikb {
-    public String tone;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class lkb extends sib {
+    public boolean new_value;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "aiComposeToneDefault";
+        return "channelAdminLogEventActionToggleAutotranslation";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.tone = inputSerializedData.readString(z);
-        this.emoji_id = inputSerializedData.readInt64(z);
-        this.title = inputSerializedData.readString(z);
+        this.new_value = inputSerializedData.readBool(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1683135468);
-        outputSerializedData.writeString(this.tone);
-        outputSerializedData.writeInt64(this.emoji_id);
-        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeInt32(-988285058);
+        outputSerializedData.writeBool(this.new_value);
     }
 }

@@ -1,17 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class dg1 implements va9, f35 {
-    public final /* synthetic */ vg1 a;
+import android.content.Context;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.e;
 
-    @Override // va9
-    public final void b() {
-        this.a.p1();
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class dg1 extends jd2 {
+    public final /* synthetic */ byte s;
+    public final /* synthetic */ e w;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dg1(e eVar, Context context, byte b) {
+        super(context);
+        this.s = b;
+        this.w = eVar;
+        setOrientation(1);
     }
 
-    @Override // f35
-    public final void r(int i) {
-        this.a.Z0(i);
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        eg1 eg1Var;
+        byte b = this.s;
+        e eVar = this.w;
+        switch (b) {
+            case 0:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (eg1Var = ((pg1) eVar).K0) != null) {
+                    eg1Var.dismiss();
+                }
+                break;
+            default:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
+                    ((ku1) eVar).T5(true);
+                }
+                break;
+        }
+        return super.dispatchKeyEvent(keyEvent);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        eg1 eg1Var;
+        byte b = this.s;
+        e eVar = this.w;
+        switch (b) {
+            case 0:
+                boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
+                if (motionEvent.getAction() == 0 && !dispatchTouchEvent && (eg1Var = ((pg1) eVar).K0) != null) {
+                    eg1Var.dismiss();
+                }
+                return dispatchTouchEvent;
+            default:
+                boolean dispatchTouchEvent2 = super.dispatchTouchEvent(motionEvent);
+                if (motionEvent.getAction() == 0 && !dispatchTouchEvent2) {
+                    ((ku1) eVar).T5(true);
+                }
+                return dispatchTouchEvent2;
+        }
     }
 }

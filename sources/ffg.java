@@ -1,22 +1,21 @@
 // default package
 
-import java.lang.ref.WeakReference;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ffg extends jfi {
-    public final WeakReference a;
+public interface ffg {
+    void a();
 
-    public ffg(gfg gfgVar) {
-        this.a = new WeakReference(gfgVar);
-    }
+    ci0 b(ci0 ci0Var);
 
-    @Override // jfi
-    public final void a() {
-        gfg gfgVar = (gfg) this.a.get();
-        if (gfgVar == null) {
-            return;
-        }
-        gfgVar.g();
-    }
+    void d(Bundle bundle);
+
+    void q(int i);
+
+    boolean t();
+
+    void v(ks2 ks2Var, op opVar, boolean z);
+
+    void y();
 }

@@ -1,141 +1,260 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicBoolean;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.os.Build;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class hab implements fo3 {
-    public final long H;
-    public int I;
-    public boolean J;
-    public long K;
-    public final fab a;
-    public float[] b;
-    public int c;
-    public final long d;
-    public final long e;
-    public final long f;
-    public final long h;
-    public final Long n;
-    public final long[] r;
-    public final long[] s;
-    public final AtomicBoolean w;
-    public long x;
-    public final float[] y;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class hab extends View {
+    public final TextPaint a;
+    public final gab b;
+    public CharSequence c;
+    public Runnable d;
+    public boolean e;
+    public boolean f;
+    public CharSequence h;
+    public StaticLayout n;
 
-    public hab(fab fabVar, float[] fArr, long j, long j2, long j3, Long l, long j4, long[] jArr, long[] jArr2, AtomicBoolean atomicBoolean) {
-        this.K = Long.MAX_VALUE;
-        this.a = fabVar;
-        this.b = fArr;
-        this.d = j;
-        this.e = j2;
-        this.f = j3;
-        this.n = l;
-        this.h = j4;
-        this.r = jArr;
-        this.s = jArr2;
-        this.w = atomicBoolean;
-        this.H = j3 - 2000;
-        this.y = l == null ? new float[64000] : null;
-        if (l != null) {
-            this.J = true;
-            this.K = Math.max(0L, ((l.longValue() + 1500) - j) << 4);
-        }
+    public hab(Context context) {
+        super(context);
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        this.b = new gab(this, textPaint);
     }
 
-    public final void a(boolean z) {
-        int i;
-        if (this.J) {
-            return;
+    public final int a() {
+        if (this.e) {
+            return getPaddingBottom() + getPaddingTop() + (getWidth() > 0 ? b().getHeight() : 0);
         }
-        this.J = true;
-        long j = this.x / 16;
-        long j2 = this.d;
-        long j3 = j + j2;
-        long[] jArr = this.s;
-        if (z && j3 < this.h - 1000) {
-            jArr[0] = j3;
+        return getPaddingBottom() + getPaddingTop() + ((int) Math.ceil(this.b.B.a()));
+    }
+
+    public final StaticLayout b() {
+        int max = Math.max(1, (getWidth() - getPaddingLeft()) - getPaddingRight());
+        CharSequence charSequence = this.h;
+        if (charSequence == null) {
+            charSequence = "";
         }
-        long j4 = jArr[0];
-        long j5 = this.f;
-        if (j4 > 2000 + j5) {
-            Long l = this.n;
-            if (l != null) {
-                j4 = l.longValue();
-            } else {
-                j4 = (this.y == null || (i = this.I) <= 0) ? j5 : (qab.s(0, i, r13) / 16) + this.H;
+        StaticLayout staticLayout = this.n;
+        if (staticLayout == null || staticLayout.getText() != charSequence || this.n.getWidth() != max) {
+            this.n = StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), this.a, max).build();
+        }
+        return this.n;
+    }
+
+    public final void c(CharSequence charSequence, int i, int i2, int i3, int i4, boolean z) {
+        int i5;
+        this.h = charSequence;
+        CharSequence charSequence2 = this.c;
+        boolean z2 = charSequence2 != null && i2 >= 0 && i4 > i2 && i4 <= charSequence2.length();
+        this.f = !z2;
+        if (!this.e) {
+            try {
+                if (z2) {
+                    this.b.j(charSequence, i, this.c.subSequence(i2, i4), Math.max(i2, Math.min(i3, i4)) - i2, z);
+                } else {
+                    gab gabVar = this.b;
+                    gabVar.getClass();
+                    gabVar.j(charSequence, charSequence.length(), null, 0, z);
+                }
+            } catch (Exception e) {
+                xc4.g(e, true);
+                this.e = true;
+                this.n = null;
             }
         }
-        long max = Math.max(this.e, Math.min(j3, j4));
-        this.r[0] = max;
-        this.K = Math.max(0L, ((max + 1500) - j2) << 4);
+        try {
+            i5 = a();
+        } catch (Exception unused) {
+            i5 = -1;
+        }
+        if (getMeasuredHeight() == 0 || i5 != getMeasuredHeight()) {
+            requestLayout();
+        }
+        invalidate();
     }
 
-    public final void b(int i, int i2, float[] fArr) {
-        float[] fArr2 = this.y;
-        if (fArr2 == null || this.J) {
-            return;
+    public final void d(x76 x76Var) {
+        float lineSpacingExtra = x76Var.getLineSpacingExtra();
+        float lineSpacingMultiplier = x76Var.getLineSpacingMultiplier();
+        gab gabVar = this.b;
+        gabVar.m = lineSpacingExtra;
+        gabVar.n = lineSpacingMultiplier;
+        if (Build.VERSION.SDK_INT >= 28) {
+            gabVar.o = x76Var.isFallbackLineSpacing();
         }
-        long j = this.x;
-        long j2 = (this.H - this.d) << 4;
-        long length = fArr2.length + j2;
-        long max = Math.max(j, j2);
-        long j3 = i2 + j;
-        long min = Math.min(j3, length);
-        if (min > max) {
-            int i3 = i + ((int) (max - j));
-            int i4 = (int) (max - j2);
-            int i5 = (int) (min - max);
-            System.arraycopy(fArr, i3, fArr2, i4, i5);
-            this.I = Math.max(this.I, i4 + i5);
-        }
-        if (j3 >= length) {
-            a(false);
+        this.a.setLetterSpacing(x76Var.getLetterSpacing());
+    }
+
+    public TextPaint getPaint() {
+        return this.a;
+    }
+
+    public CharSequence getText() {
+        return this.b.q;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        try {
+            gab gabVar = this.b;
+            View view = gabVar.a;
+            StaticLayout staticLayout = gabVar.r;
+            if (staticLayout != null) {
+                gabVar.C = pn.update(0, view, gabVar.C, staticLayout);
+            }
+            StaticLayout staticLayout2 = gabVar.u;
+            if (staticLayout2 != null) {
+                gabVar.D = pn.update(0, view, gabVar.D, staticLayout2);
+            }
+        } catch (Exception e) {
+            xc4.g(e, true);
+            this.e = true;
+            this.n = null;
         }
     }
 
-    @Override // fo3
-    public final int c(int i, int i2, float[] fArr) {
-        int i3;
-        if (!this.w.get()) {
-            long j = this.x;
-            long j2 = this.K;
-            if (j < j2) {
-                int min = (int) Math.min(i2, j2 - j);
-                float[] fArr2 = this.b;
-                if (fArr2 != null && (i3 = this.c) < fArr2.length) {
-                    int min2 = Math.min(min, fArr2.length - i3);
-                    System.arraycopy(this.b, this.c, fArr, i, min2);
-                    int i4 = this.c + min2;
-                    this.c = i4;
-                    if (i4 >= this.b.length) {
-                        this.b = null;
-                    }
-                    b(i, min2, fArr);
-                    this.x += min2;
-                    return min2;
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        try {
+            gab gabVar = this.b;
+            gabVar.e.b = -1L;
+            View view = gabVar.a;
+            pn.release(view, gabVar.C);
+            pn.release(view, gabVar.D);
+            gabVar.D = null;
+            gabVar.C = null;
+        } catch (Exception e) {
+            xc4.g(e, true);
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:12:0x0042 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:21:0x0071  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x0078 A[Catch: Exception -> 0x0082, TryCatch #4 {Exception -> 0x0082, blocks: (B:23:0x0074, B:25:0x0078, B:34:0x007b), top: B:22:0x0074 }] */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x007b A[Catch: Exception -> 0x0082, TRY_LEAVE, TryCatch #4 {Exception -> 0x0082, blocks: (B:23:0x0074, B:25:0x0078, B:34:0x007b), top: B:22:0x0074 }] */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        int measuredHeight;
+        boolean z;
+        Runnable runnable;
+        if (this.e) {
+            canvas2 = canvas;
+        } else {
+            int save = canvas.save();
+            try {
+                canvas2 = canvas;
+            } catch (Exception e) {
+                e = e;
+                canvas2 = canvas;
+            }
+            try {
+                this.b.b(getPaddingLeft(), getPaddingTop(), -1.0f, (getWidth() - getPaddingLeft()) - getPaddingRight(), canvas2);
+            } catch (Exception e2) {
+                e = e2;
+                xc4.g(e, true);
+                this.e = true;
+                this.n = null;
+                canvas2.restoreToCount(save);
+                if (this.e) {
                 }
-                int c = this.a.c(i, min, fArr);
-                if (c <= 0) {
-                    a(true);
-                    return 0;
+                measuredHeight = a();
+                if (getMeasuredHeight() != measuredHeight) {
                 }
-                b(i, c, fArr);
-                long j3 = this.x + c;
-                this.x = j3;
-                long j4 = this.K;
-                if (j3 <= j4) {
-                    return c;
+                if (!this.e) {
                 }
-                this.x = j4;
-                return Math.max(0, c - ((int) (j3 - j4)));
+                runnable = this.d;
+                if (runnable == null) {
+                } else {
+                    return;
+                }
+            }
+            canvas2.restoreToCount(save);
+        }
+        if (this.e) {
+            try {
+                canvas2.save();
+                canvas2.translate(getPaddingLeft(), getPaddingTop());
+                b().draw(canvas2);
+                canvas2.restore();
+            } catch (Exception e3) {
+                xc4.g(e3, true);
             }
         }
-        return 0;
+        try {
+            measuredHeight = a();
+        } catch (Exception unused) {
+            measuredHeight = getMeasuredHeight();
+        }
+        if (getMeasuredHeight() != measuredHeight) {
+            requestLayout();
+        }
+        try {
+            z = !this.e ? this.f : this.b.f();
+        } catch (Exception e4) {
+            xc4.g(e4, true);
+            z = this.f;
+        }
+        runnable = this.d;
+        if (runnable == null && z) {
+            this.d = null;
+            post(runnable);
+        }
     }
 
-    @Override // java.lang.AutoCloseable
-    public final void close() {
-        this.a.close();
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int paddingTop;
+        int size = View.MeasureSpec.getSize(i);
+        if (!this.e) {
+            try {
+                this.b.k((size - getPaddingLeft()) - getPaddingRight());
+            } catch (Exception e) {
+                xc4.g(e, true);
+                this.e = true;
+                this.n = null;
+            }
+        }
+        try {
+            paddingTop = a();
+        } catch (Exception e2) {
+            xc4.g(e2, true);
+            paddingTop = getPaddingTop() + getPaddingBottom();
+        }
+        setMeasuredDimension(size, paddingTop);
+    }
+
+    public void setLinkColor(int i) {
+        this.a.linkColor = i;
+    }
+
+    public void setOnSettled(Runnable runnable) {
+        this.d = runnable;
+    }
+
+    public void setOriginal(CharSequence charSequence) {
+        this.c = charSequence;
+    }
+
+    public void setTextColor(int i) {
+        TextPaint textPaint = this.a;
+        textPaint.setColor(i);
+        textPaint.linkColor = i;
+        this.b.e.g(eve.q1(0.03f, i), eve.q1(0.175f, i), eve.q1(0.2f, i), eve.q1(0.45f, i));
+        invalidate();
+    }
+
+    public void setUntranslatedAlpha(float f) {
+        this.b.k = f;
     }
 }

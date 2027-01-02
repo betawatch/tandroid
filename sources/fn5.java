@@ -1,6 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public interface fn5 {
+public final class fn5 {
+    public final short a;
+    public final boolean b;
+    public final int c;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public fn5(int i, int i2, boolean z) {
+        this.a = i;
+        this.b = z;
+        this.c = i2;
+    }
 }

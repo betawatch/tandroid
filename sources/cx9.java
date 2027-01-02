@@ -1,38 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class cx9 {
-    public final long a;
-    public final long b;
-    public final long c;
+public final /* synthetic */ class cx9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jx9 b;
+    public final /* synthetic */ eub c;
 
-    public cx9(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
+    public /* synthetic */ cx9(jx9 jx9Var, eub eubVar, byte b) {
+        this.a = b;
+        this.b = jx9Var;
+        this.c = eubVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        eub eubVar = this.c;
+        jx9 jx9Var = this.b;
+        switch (b) {
+            case 0:
+                jx9Var.getNotificationCenter().k(38, eubVar);
+                break;
+            case 1:
+                jx9Var.getNotificationCenter().k(38, eubVar);
+                jx9Var.w(eubVar, null);
+                break;
+            default:
+                jx9Var.getNotificationCenter().k(38, eubVar);
+                jx9Var.w(eubVar, null);
+                break;
         }
-        if (obj == null || cx9.class != obj.getClass()) {
-            return false;
-        }
-        cx9 cx9Var = (cx9) obj;
-        return this.a == cx9Var.a && this.c == cx9Var.c && this.b == cx9Var.b;
-    }
-
-    public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        int i = ((((int) (j ^ (j >>> 32))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31;
-        long j3 = this.c;
-        return i + ((int) (j3 ^ (j3 >>> 32)));
-    }
-
-    public final String toString() {
-        return "Entry{firstChunk=" + this.a + ", samplesPerChunk=" + this.b + ", sampleDescriptionIndex=" + this.c + '}';
     }
 }

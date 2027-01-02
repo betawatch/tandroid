@@ -1,29 +1,10 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicBoolean;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class no0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ AtomicBoolean b;
-
-    public /* synthetic */ no0(AtomicBoolean atomicBoolean, byte b) {
-        this.a = b;
-        this.b = atomicBoolean;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        AtomicBoolean atomicBoolean = this.b;
-        switch (b) {
-            case 0:
-                atomicBoolean.set(true);
-                break;
-            default:
-                atomicBoolean.set(true);
-                break;
-        }
+public final class no0 extends gt7 {
+    @Override // gt7
+    public final CharSequence d(int i) {
+        return md6.G(i, "Minutes", new Object[0]);
     }
 }

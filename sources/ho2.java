@@ -1,125 +1,69 @@
 // default package
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
+import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class ho2 extends sz0 {
-    public final /* synthetic */ byte R1 = 1;
-    public Object S1;
-    public Object T1;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public abstract class ho2 extends FrameLayout {
+    public a a;
+    public final xy1 b;
+    public final FrameLayout c;
+    public ogf d;
+    public boolean e;
+    public final /* synthetic */ jo2 f;
 
-    public ho2(Context context, iqb iqbVar, Runnable runnable) {
-        super(2, 0, (wue) null, context, false);
-        this.D1 = pm.M(30.0f);
-        rb9 rb9Var = this.m1;
-        int i = this.v0;
-        rb9Var.setPadding(i, 0, i, pm.M(130.0f) + pm.n);
-        this.m1.setClipToPadding(false);
-        k61 k61Var = new k61(this.K0, context, true);
-        k61Var.setText(rf6.M0(2131752532, null));
-        k61Var.e();
-        k61Var.f();
-        k61Var.setOnClickListener(new d81(this, (byte) 20));
-        boolean V = gd2.V(iqbVar);
-        k61 k61Var2 = new k61(this.K0, context, true);
-        k61Var2.setText(rf6.M0(V ? 2131751847 : 2131751845, null));
-        k61Var2.f();
-        k61Var2.setOnClickListener(new sc1((Object) this, (Object) runnable, (byte) 22));
-        ah2 ah2Var = new ah2(context, (byte) 3);
-        TextView textView = (TextView) ah2Var.d;
-        TextView textView2 = (TextView) ah2Var.c;
-        this.S1 = ah2Var;
-        ah2Var.setPadding(pm.M(20.0f), 0, pm.M(20.0f), pm.M(17.0f));
-        ((wf0) ah2Var.b).g(iqbVar, new nd0(iqbVar));
-        textView2.setText(nth.l(iqbVar));
-        int i2 = ave.A6;
-        bwe.X(textView2, i2, this.K0);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) "* ");
-        spannableStringBuilder.setSpan(new fn2(R.drawable.mini_ephemeral_hidden_14, 0), 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) rf6.M0(V ? 2131751848 : 2131751846, null));
-        bwe.X(textView, i2, this.K0);
-        textView.setText(spannableStringBuilder);
-        this.b.addView(k61Var2, g2i.f(48.0f, -1, 80, pm.M(12.0f) + this.v0, 0, pm.M(12.0f) + this.v0, pm.M(70.0f) + pm.n));
-        this.b.addView(k61Var, g2i.f(48.0f, -1, 80, pm.M(12.0f) + this.v0, 0, pm.M(12.0f) + this.v0, pm.M(12.0f) + pm.n));
-        ((kgf) this.T1).O(false);
-    }
-
-    @Override // sz0
-    public final qb9 B0(rb9 rb9Var) {
-        switch (this.R1) {
-            case 0:
-                kgf kgfVar = new kgf(this.m1, getContext(), this.a, 0, true, new z82(this, (byte) 8), this.K0);
-                this.T1 = kgfVar;
-                kgfVar.r = false;
-                return kgfVar;
-            default:
-                v84 v84Var = new v84(rb9Var, getContext(), this.a, 0, true, new z82(this, (byte) 28), this.K0, (byte) 0);
-                this.S1 = v84Var;
-                return v84Var;
-        }
-    }
-
-    @Override // sz0
-    public final CharSequence E0() {
-        switch (this.R1) {
-            case 0:
-                return null;
-            default:
-                return rf6.M0(2131750783, null);
-        }
-    }
-
-    public ho2(Context context) {
-        super(context, (e) null, false, false, (wue) null);
-        this.t1 = 0.1f;
-        D();
-        rb9 rb9Var = this.m1;
-        int i = this.v0;
-        rb9Var.setPadding(i, 0, i, 0);
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.T1 = linearLayout;
-        linearLayout.setOrientation(1);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ho2(jo2 jo2Var, Context context) {
+        super(context);
+        this.f = jo2Var;
         FrameLayout frameLayout = new FrameLayout(context);
-        frameLayout.setClipChildren(false);
-        frameLayout.setClipToPadding(false);
-        t1b t1bVar = new t1b(context, 70, 0);
-        frameLayout.addView(t1bVar, g2i.c(-1.0f, -1));
-        vv4 vv4Var = new vv4(context, 1, 2);
-        lv4 lv4Var = vv4Var.b;
-        lv4Var.z = ave.Ok;
-        lv4Var.A = ave.Pk;
-        lv4Var.b();
-        vv4Var.setStarParticlesView(t1bVar);
-        frameLayout.addView(vv4Var, g2i.d(ws7.z2, 170.0f, 17, 0.0f, 32.0f, 0.0f, 24.0f));
-        vv4Var.setPaused(false);
-        linearLayout.addView(frameLayout, g2i.c(150.0f, -1));
-        TextView textView = new TextView(context);
-        os2.t(textView, 1, 20.0f);
-        int i2 = ave.d5;
-        bwe.X(textView, i2, this.K0);
-        dd8.o(textView, 17, null, 2131750783);
-        TextView l = dd8.l(linearLayout, textView, g2i.t(-2, -2, 1, 0, 2, 0, 0), context);
-        l.setTextSize(1, 14.0f);
-        bwe.X(l, i2, this.K0);
-        dd8.o(l, 17, null, 2131750782);
-        linearLayout.addView(l, g2i.t(-1, -2, 1, 16, 9, 16, 18));
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        k61 k61Var = new k61(this.K0, context, true);
-        k61Var.i(rf6.M0(2131750792, null), false, true);
-        k61Var.setOnClickListener(new dg3(this, (byte) 11));
-        frameLayout2.addView(k61Var, g2i.d(-1, 48.0f, ws7.D1, 10.0f, 10.0f, 10.0f, 10.0f));
-        int i3 = this.v0;
-        frameLayout2.setPadding(i3, 0, i3, 0);
-        bwe.h(ave.b5, null, frameLayout2);
-        this.b.addView(frameLayout2, g2i.e(-1, -2, 87));
-        ((v84) this.S1).O(false);
+        this.c = frameLayout;
+        frameLayout.setPadding(0, 0, 0, 0);
+        frameLayout.setClipToPadding(true);
+        addView(frameLayout, f2i.e(-1, -1, jq7.D1));
+        xy1 xy1Var = new xy1(getContext());
+        this.b = xy1Var;
+        xy1Var.setupColorKey(eve.U6);
+        xy1Var.setFadeZoneBottom(pm.M(72.0f) + pm.n);
+        xy1Var.setFadeHeightBottom(pm.M(24.0f));
+        xy1Var.setFadeZoneTop(pm.M(64.0f) + pm.m);
+        xy1Var.a.b(-pm.M(20.0f), false);
+        frameLayout.addView(xy1Var, f2i.g());
+    }
+
+    public final void a() {
+        this.d.l(new un2(this, (byte) 2));
+        go2 go2Var = new go2(this);
+        go2Var.n(350L);
+        go2Var.o(q33.h);
+        go2Var.C = false;
+        go2Var.m = false;
+        this.d.setItemAnimator(go2Var);
+    }
+
+    public float b() {
+        float f = pm.q.y;
+        for (int i = 0; i < this.d.getChildCount(); i++) {
+            View childAt = this.d.getChildAt(i);
+            z89 W = this.d.W(childAt);
+            if (W != null) {
+                zef G = this.d.j3.G(W.b());
+                if (G != null && G.d != 99) {
+                    f = Math.min(childAt.getY() + this.c.getPaddingTop(), f);
+                }
+            }
+        }
+        return f;
+    }
+
+    public void c() {
+        float b = b();
+        a aVar = this.a;
+        if (aVar != null) {
+            aVar.setTranslationY(Math.max(pm.m, b));
+        }
     }
 }

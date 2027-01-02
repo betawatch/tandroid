@@ -1,27 +1,92 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class roa {
-    public static final roa a;
-    public static final roa b;
-    public static final /* synthetic */ roa[] c;
+public final class roa extends el1 {
+    public long[] l;
+    public long[][] m;
+    public int n;
 
-    static {
-        roa roaVar = new roa("GLASS", 0);
-        a = roaVar;
-        roa roaVar2 = new roa("ACCENT", 1);
-        b = roaVar2;
-        c = new roa[]{roaVar, roaVar2};
+    public roa(el1 el1Var, long j) {
+        this.d = new ArrayList();
+        this.e = 0L;
+        this.f = Long.MAX_VALUE;
+        this.g = 0.0f;
+        this.h = 0.0f;
+        this.i = 0;
+        this.j = 0;
+        int binarySearch = Arrays.binarySearch(el1Var.a, j);
+        int i = binarySearch - 4;
+        int i2 = binarySearch + 4;
+        if (i < 0) {
+            i2 += -i;
+            i = 0;
+        }
+        long[] jArr = el1Var.a;
+        if (i2 > jArr.length - 1) {
+            i -= i2 - jArr.length;
+            i2 = jArr.length - 1;
+        }
+        i = i < 0 ? 0 : i;
+        int i3 = (i2 - i) + 1;
+        this.a = new long[i3];
+        this.b = new float[i3];
+        this.d = new ArrayList();
+        for (int i4 = 0; i4 < el1Var.d.size(); i4++) {
+            dl1 dl1Var = new dl1();
+            dl1Var.a = new long[i3];
+            dl1Var.c = ((dl1) el1Var.d.get(i4)).c;
+            dl1Var.d = ((dl1) el1Var.d.get(i4)).d;
+            dl1Var.g = ((dl1) el1Var.d.get(i4)).g;
+            dl1Var.h = ((dl1) el1Var.d.get(i4)).h;
+            dl1Var.i = ((dl1) el1Var.d.get(i4)).i;
+            this.d.add(dl1Var);
+        }
+        int i5 = 0;
+        while (i <= i2) {
+            this.a[i5] = el1Var.a[i];
+            for (int i6 = 0; i6 < this.d.size(); i6++) {
+                ((dl1) this.d.get(i6)).a[i5] = ((dl1) el1Var.d.get(i6)).a[i];
+            }
+            i5++;
+            i++;
+        }
+        this.k = 86400000L;
+        e();
     }
 
-    public static roa valueOf(String str) {
-        return (roa) Enum.valueOf(roa.class, str);
-    }
-
-    public static roa[] values() {
-        return (roa[]) c.clone();
+    @Override // el1
+    public final void e() {
+        super.e();
+        this.n = 0;
+        int length = this.b.length;
+        int size = this.d.size();
+        int f = dja.f(length, 140.0f, 1);
+        int i = length / f;
+        this.m = (long[][]) Array.newInstance((Class<?>) Long.TYPE, size, i);
+        long[] jArr = new long[size];
+        for (int i2 = 0; i2 < length; i2++) {
+            for (int i3 = 0; i3 < size; i3++) {
+                long j = ((dl1) this.d.get(i3)).a[i2];
+                if (j > jArr[i3]) {
+                    jArr[i3] = j;
+                }
+            }
+            if (i2 % f == 0) {
+                for (int i4 = 0; i4 < size; i4++) {
+                    this.m[i4][this.n] = jArr[i4];
+                    jArr[i4] = 0;
+                }
+                int i5 = this.n + 1;
+                this.n = i5;
+                if (i5 >= i) {
+                    return;
+                }
+            }
+        }
     }
 }

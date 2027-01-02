@@ -1,121 +1,84 @@
 // default package
 
-import android.content.Context;
 import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
 import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.messenger.voip.VoIPGroupNotification;
-import org.telegram.tgnet.TLObject;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class we7 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object n;
-    public final /* synthetic */ Object r;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hg7 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ long e;
 
-    public /* synthetic */ we7(gg7 gg7Var, long j, int i, int i2, long j2, wkd wkdVar, boolean z, zn1 zn1Var) {
-        this.h = gg7Var;
-        this.c = j;
-        this.b = i;
-        this.e = i2;
-        this.d = j2;
-        this.n = wkdVar;
-        this.f = z;
-        this.r = zn1Var;
+    public /* synthetic */ we7(hg7 hg7Var, ArrayList arrayList, int i, long j) {
+        this.a = (byte) 2;
+        this.b = hg7Var;
+        this.d = arrayList;
+        this.c = i;
+        this.e = j;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x008b, code lost:
-    
-        if (0 == 0) goto L20;
-     */
     @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void run() {
         byte b = this.a;
-        Object obj = this.r;
-        Object obj2 = this.n;
-        Object obj3 = this.h;
+        long j = this.e;
+        int i = this.c;
+        ArrayList arrayList = this.d;
+        hg7 hg7Var = this.b;
         switch (b) {
             case 0:
-                final gg7 gg7Var = (gg7) obj3;
-                final long j = this.c;
-                final int i = this.b;
-                final int i2 = this.e;
-                final wkd wkdVar = (wkd) obj2;
-                final zn1 zn1Var = (zn1) obj;
-                wi7 messagesStorage = gg7Var.getMessagesStorage();
-                messagesStorage.getClass();
-                final ArrayList arrayList = new ArrayList();
-                SQLiteCursor sQLiteCursor = null;
-                try {
-                    try {
-                        SQLiteDatabase sQLiteDatabase = messagesStorage.b;
-                        Locale locale = Locale.US;
-                        sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT mid FROM messages_v2 WHERE uid = " + j + " AND date >= " + i + " AND date <= " + i2, new Object[0]);
-                        while (sQLiteCursor.next()) {
-                            try {
-                                arrayList.add(Integer.valueOf(sQLiteCursor.intValue(0)));
-                            } catch (Exception e) {
-                                messagesStorage.p(e, true);
-                            }
-                        }
-                        sQLiteCursor.dispose();
-                    } catch (Throwable th) {
-                        if (0 != 0) {
-                            sQLiteCursor.dispose();
-                        }
-                        throw th;
-                    }
-                } catch (Exception e2) {
-                    messagesStorage.p(e2, true);
-                    break;
-                }
-                sQLiteCursor.dispose();
-                gg7Var.getMessagesStorage().U0(j, arrayList, false, true, 0, 0);
-                gg7Var.getMessagesStorage().Y1(j, 0L, arrayList, null);
-                final long j2 = this.d;
-                final boolean z = this.f;
-                pm.h3(new Runnable() { // from class: ye7
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        gg7 gg7Var2 = gg7.this;
-                        ws7 notificationCenter = gg7Var2.getNotificationCenter();
-                        long j3 = j2;
-                        notificationCenter.k(ws7.v, arrayList, Long.valueOf(j3), Boolean.FALSE);
-                        int i3 = wkdVar.offset;
-                        zn1 zn1Var2 = zn1Var;
-                        if (i3 > 0) {
-                            gg7Var2.b0(j, j3, i, i2, z, zn1Var2);
-                        } else {
-                            zn1Var2.run();
-                        }
-                    }
-                });
+                hg7Var.getMessagesController().C4(i, j, arrayList);
+                return;
+            case 1:
+                hg7Var.getMessagesController().c(null, this.c, -1, this.d, this.e);
                 return;
             default:
-                VoIPGroupNotification.lambda$request$0((TLObject) obj3, this.b, this.c, this.d, this.e, this.f, (Context) obj2, (String) obj);
-                return;
+                SQLiteDatabase sQLiteDatabase = hg7Var.b;
+                SQLitePreparedStatement sQLitePreparedStatement = null;
+                try {
+                    try {
+                        sQLiteDatabase.executeFast("DELETE FROM star_gifts2").stepThis().dispose();
+                        if (arrayList != null) {
+                            sQLitePreparedStatement = sQLiteDatabase.executeFast("REPLACE INTO star_gifts2 VALUES(?, ?, ?, ?, ?)");
+                            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                                cwc cwcVar = (cwc) arrayList.get(i2);
+                                sQLitePreparedStatement.requery();
+                                sQLitePreparedStatement.bindLong(1, cwcVar.id);
+                                NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(cwcVar.getObjectSize());
+                                cwcVar.serializeToStream(nativeByteBuffer);
+                                sQLitePreparedStatement.bindByteBuffer(2, nativeByteBuffer);
+                                sQLitePreparedStatement.bindLong(3, i);
+                                sQLitePreparedStatement.bindLong(4, j);
+                                sQLitePreparedStatement.bindInteger(5, i2);
+                                sQLitePreparedStatement.step();
+                                nativeByteBuffer.reuse();
+                            }
+                        }
+                        if (sQLitePreparedStatement == null) {
+                            return;
+                        }
+                    } catch (Exception e) {
+                        xc4.g(e, true);
+                        if (sQLitePreparedStatement == null) {
+                            return;
+                        }
+                    }
+                    sQLitePreparedStatement.dispose();
+                    return;
+                } finally {
+                }
         }
     }
 
-    public /* synthetic */ we7(TLObject tLObject, int i, long j, long j2, int i2, boolean z, Context context, String str) {
-        this.h = tLObject;
-        this.b = i;
-        this.c = j;
-        this.d = j2;
-        this.e = i2;
-        this.f = z;
-        this.n = context;
-        this.r = str;
+    public /* synthetic */ we7(hg7 hg7Var, int i, ArrayList arrayList, long j, byte b) {
+        this.a = b;
+        this.b = hg7Var;
+        this.c = i;
+        this.d = arrayList;
+        this.e = j;
     }
 }

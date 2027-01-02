@@ -1,93 +1,51 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class i44 implements Set, Serializable {
-    public static final i44 a = new i44();
+public final class i44 implements zr3 {
+    public final yr3 a;
 
-    @Override // java.util.Set, java.util.Collection
-    public final /* bridge */ /* synthetic */ boolean add(Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public i44(yr3 yr3Var) {
+        this.a = yr3Var;
     }
 
-    @Override // java.util.Set, java.util.Collection
-    public final boolean addAll(Collection collection) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    @Override // zr3
+    public final UUID a() {
+        return q61.b;
     }
 
-    @Override // java.util.Set, java.util.Collection
-    public final void clear() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final /* bridge */ boolean contains(Object obj) {
+    @Override // zr3
+    public final boolean b() {
         return false;
     }
 
-    @Override // java.util.Set, java.util.Collection
-    public final boolean containsAll(Collection collection) {
-        collection.getClass();
-        return collection.isEmpty();
+    @Override // zr3
+    public final int e() {
+        return 1;
     }
 
-    @Override // java.util.Set, java.util.Collection
-    public final boolean equals(Object obj) {
-        return (obj instanceof Set) && ((Set) obj).isEmpty();
+    @Override // zr3
+    public final boolean f(String str) {
+        return false;
     }
 
-    @Override // java.util.Set, java.util.Collection
-    public final int hashCode() {
-        return 0;
+    @Override // zr3
+    public final yr3 g() {
+        return this.a;
     }
 
-    @Override // java.util.Set, java.util.Collection
-    public final boolean isEmpty() {
-        return true;
+    @Override // zr3
+    public final gs4 h() {
+        return null;
     }
 
-    @Override // java.util.Set, java.util.Collection, java.lang.Iterable
-    public final Iterator iterator() {
-        return e44.a;
+    @Override // zr3
+    public final void c(cs3 cs3Var) {
     }
 
-    @Override // java.util.Set, java.util.Collection
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final boolean removeAll(Collection collection) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final boolean retainAll(Collection collection) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final int size() {
-        return 0;
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final Object[] toArray(Object[] objArr) {
-        objArr.getClass();
-        return of3.d(this, objArr);
-    }
-
-    public final String toString() {
-        return "[]";
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final Object[] toArray() {
-        return of3.c(this);
+    @Override // zr3
+    public final void d(cs3 cs3Var) {
     }
 }

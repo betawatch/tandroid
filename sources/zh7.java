@@ -1,60 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class zh7 implements Runnable {
-    public final /* synthetic */ int H;
-    public final /* synthetic */ boolean I;
-    public final /* synthetic */ int J;
-    public final /* synthetic */ long K;
-    public final /* synthetic */ int L;
-    public final /* synthetic */ boolean M;
-    public final /* synthetic */ int N;
-    public final /* synthetic */ boolean O;
-    public final /* synthetic */ boolean P;
-    public final /* synthetic */ uze Q;
-    public final /* synthetic */ wi7 a;
-    public final /* synthetic */ rnd b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ int h;
-    public final /* synthetic */ int n;
-    public final /* synthetic */ int r;
-    public final /* synthetic */ int s;
-    public final /* synthetic */ int w;
-    public final /* synthetic */ int x;
-    public final /* synthetic */ int y;
+import java.util.concurrent.Delayed;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
-    public /* synthetic */ zh7(wi7 wi7Var, rnd rndVar, int i, long j, long j2, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, boolean z, int i11, long j3, int i12, boolean z2, int i13, boolean z3, boolean z4, uze uzeVar) {
-        this.a = wi7Var;
-        this.b = rndVar;
-        this.c = i;
-        this.d = j;
-        this.e = j2;
-        this.f = i2;
-        this.h = i3;
-        this.n = i4;
-        this.r = i5;
-        this.s = i6;
-        this.w = i7;
-        this.x = i8;
-        this.y = i9;
-        this.H = i10;
-        this.I = z;
-        this.J = i11;
-        this.K = j3;
-        this.L = i12;
-        this.M = z2;
-        this.N = i13;
-        this.O = z3;
-        this.P = z4;
-        this.Q = uzeVar;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class zh7 extends dyh implements ScheduledFuture, f96, Future {
+    public final o2 b;
+    public final ScheduledFuture c;
+
+    public zh7(o2 o2Var, ScheduledFuture scheduledFuture) {
+        this.b = o2Var;
+        this.c = scheduledFuture;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        this.a.getMessagesController().Z3(this.b, this.c, this.d, this.e, this.f, this.h, this.n, true, this.r, this.s, this.w, this.x, this.y, this.H, this.I, this.J, this.K, this.L, this.M, this.N, this.O, this.P, this.Q);
+    @Override // f96
+    public final void b(Runnable runnable, Executor executor) {
+        this.b.b(runnable, executor);
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean cancel(boolean z) {
+        boolean e = e(z);
+        if (e) {
+            this.c.cancel(z);
+        }
+        return e;
+    }
+
+    @Override // java.lang.Comparable
+    public final int compareTo(Delayed delayed) {
+        return this.c.compareTo(delayed);
+    }
+
+    @Override // dyh
+    public final Object d() {
+        return this.b;
+    }
+
+    public final boolean e(boolean z) {
+        return this.b.cancel(z);
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get() {
+        return this.b.get();
+    }
+
+    @Override // java.util.concurrent.Delayed
+    public final long getDelay(TimeUnit timeUnit) {
+        return this.c.getDelay(timeUnit);
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return this.b.isCancelled();
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isDone() {
+        return this.b.isDone();
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
     }
 }

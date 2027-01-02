@@ -3,7 +3,7 @@ package com.google.android.recaptcha.internal;
 import java.math.RoundingMode;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 final class zzpk {
     final int zza;
@@ -37,7 +37,7 @@ final class zzpk {
             this.zzh = zArr;
             this.zzi = false;
         } catch (ArithmeticException e) {
-            throw new IllegalArgumentException(loa.k(cArr.length, "Illegal alphabet length "), e);
+            throw new IllegalArgumentException(dja.j(cArr.length, "Illegal alphabet length "), e);
         }
     }
 

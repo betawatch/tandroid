@@ -8,34 +8,34 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ListView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ExpandedMenuView extends ListView implements o57, m67, AdapterView.OnItemClickListener {
+public final class ExpandedMenuView extends ListView implements e37, c47, AdapterView.OnItemClickListener {
     public static final int[] b = {R.attr.background, R.attr.divider};
-    public p57 a;
+    public f37 a;
 
     public ExpandedMenuView(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
         setOnItemClickListener(this);
-        c27 I = c27.I(context, attributeSet, b, R.attr.listViewStyle);
-        TypedArray typedArray = (TypedArray) I.c;
+        lu6 J0 = lu6.J0(context, attributeSet, b, R.attr.listViewStyle);
+        TypedArray typedArray = (TypedArray) J0.c;
         if (typedArray.hasValue(0)) {
-            setBackgroundDrawable(I.B(0));
+            setBackgroundDrawable(J0.D0(0));
         }
         if (typedArray.hasValue(1)) {
-            setDivider(I.B(1));
+            setDivider(J0.D0(1));
         }
-        I.N();
+        J0.O0();
     }
 
-    @Override // o57
-    public final boolean a(t57 t57Var) {
-        return this.a.q(t57Var, null, 0);
+    @Override // e37
+    public final boolean a(j37 j37Var) {
+        return this.a.q(j37Var, null, 0);
     }
 
-    @Override // m67
-    public final void b(p57 p57Var) {
-        this.a = p57Var;
+    @Override // c47
+    public final void b(f37 f37Var) {
+        this.a = f37Var;
     }
 
     public int getWindowAnimations() {
@@ -50,6 +50,6 @@ public final class ExpandedMenuView extends ListView implements o57, m67, Adapte
 
     @Override // android.widget.AdapterView.OnItemClickListener
     public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        a((t57) getAdapter().getItem(i));
+        a((j37) getAdapter().getItem(i));
     }
 }

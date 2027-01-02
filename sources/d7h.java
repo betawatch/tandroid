@@ -1,16 +1,26 @@
 // default package
 
-import java.util.List;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class d7h {
-    public static String a(String str) {
-        List list = null;
-        if (str != null) {
-            return rpg.a(new rpg(str, list));
-        }
-        qf6.j("applicationId cannot be null");
-        return null;
+public final class d7h extends e4 {
+    public static final Parcelable.Creator<d7h> CREATOR = new w2h((byte) 20);
+    public final int a;
+    public final String b;
+
+    public d7h(int i, String str) {
+        this.a = i;
+        this.b = str;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9i.r(parcel, 20293);
+        c9i.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        c9i.l(parcel, 3, this.b);
+        c9i.s(parcel, r);
     }
 }

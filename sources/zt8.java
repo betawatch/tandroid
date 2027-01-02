@@ -1,112 +1,57 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final class zt8 {
     public final String a;
-    public final JSONObject b;
+    public final Runnable b;
     public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String g;
-    public final ArrayList h;
-    public final ArrayList i;
+    public final String[] d;
+    public final int e;
+    public final short f;
+    public int g;
+    public String h;
 
-    public zt8(String str) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public zt8(int i, String str, String str2, String str3, String str4, int i2, Runnable runnable) {
+        this.f = i;
         this.a = str;
-        JSONObject jSONObject = new JSONObject(str);
-        this.b = jSONObject;
-        String optString = jSONObject.optString("productId");
-        this.c = optString;
-        String optString2 = jSONObject.optString(TeXSymbolParser.TYPE_ATTR);
-        this.d = optString2;
-        if (TextUtils.isEmpty(optString)) {
-            qf6.j("Product id cannot be empty.");
-            throw null;
-        }
-        if (TextUtils.isEmpty(optString2)) {
-            qf6.j("Product type cannot be empty.");
-            throw null;
-        }
-        this.e = jSONObject.optString("title");
-        jSONObject.optString("name");
-        jSONObject.optString("description");
-        jSONObject.optString("packageDisplayName");
-        jSONObject.optString("iconUrl");
-        this.f = jSONObject.optString("skuDetailsToken");
-        this.g = jSONObject.optString("serializedDocid");
-        JSONArray optJSONArray = jSONObject.optJSONArray("subscriptionOfferDetails");
-        if (optJSONArray != null) {
-            ArrayList arrayList = new ArrayList();
-            for (int i = 0; i < optJSONArray.length(); i++) {
-                arrayList.add(new yt8(optJSONArray.getJSONObject(i)));
+        this.c = str2;
+        this.b = runnable;
+        this.e = i2;
+        if (str3 != null) {
+            if (str4 != null) {
+                this.d = new String[]{str3, str4};
+            } else {
+                this.d = new String[]{str3};
             }
-            this.h = arrayList;
-        } else {
-            this.h = (optString2.equals("subs") || optString2.equals("play_pass_subs")) ? new ArrayList() : null;
         }
-        JSONObject optJSONObject = this.b.optJSONObject("oneTimePurchaseOfferDetails");
-        JSONArray optJSONArray2 = this.b.optJSONArray("oneTimePurchaseOfferDetailsList");
-        ArrayList arrayList2 = new ArrayList();
-        if (optJSONArray2 != null) {
-            for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
-                arrayList2.add(new wt8(optJSONArray2.getJSONObject(i2)));
-            }
-            this.i = arrayList2;
-            return;
-        }
-        if (optJSONObject == null) {
-            this.i = null;
-        } else {
-            arrayList2.add(new wt8(optJSONObject));
-            this.i = arrayList2;
-        }
-    }
-
-    public final wt8 a() {
-        ArrayList arrayList = this.i;
-        if (arrayList == null || arrayList.isEmpty()) {
-            return null;
-        }
-        return (wt8) arrayList.get(0);
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof zt8) {
-            return TextUtils.equals(this.a, ((zt8) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+        return (obj instanceof zt8) && this.f == ((zt8) obj).f;
     }
 
     public final String toString() {
-        String obj = this.b.toString();
-        String valueOf = String.valueOf(this.h);
-        StringBuilder sb = new StringBuilder("ProductDetails{jsonString='");
-        dd8.r(sb, this.a, "', parsedJson=", obj, ", productId='");
-        sb.append(this.c);
-        sb.append("', productType='");
-        sb.append(this.d);
-        sb.append("', title='");
-        sb.append(this.e);
-        sb.append("', productDetailsToken='");
-        sb.append(this.f);
-        sb.append("', subscriptionOfferDetails=");
-        sb.append(valueOf);
-        sb.append("}");
-        return sb.toString();
+        SerializedData serializedData = new SerializedData();
+        serializedData.writeInt32(this.g);
+        serializedData.writeInt32(1);
+        serializedData.writeInt32(this.f);
+        return Utilities.f(serializedData.toByteArray());
+    }
+
+    public zt8(int i, String str, String str2, int i2, Runnable runnable) {
+        this(i, str, null, str2, null, i2, runnable);
+    }
+
+    public zt8(int i, String str, String str2, String str3, int i2, Runnable runnable) {
+        this(i, str, str2, str3, null, i2, runnable);
+    }
+
+    public zt8(int i, String str, int i2, Runnable runnable) {
+        this(i, str, null, null, null, i2, runnable);
     }
 }

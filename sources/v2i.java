@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract class v2i {
     /* JADX WARN: Removed duplicated region for block: B:23:0x0077 A[RETURN] */
@@ -24,7 +24,7 @@ public abstract class v2i {
                 }
                 if (charAt == '\\') {
                     int i2 = i + 1;
-                    if (z5i.a(i2, charSequence)) {
+                    if (l6i.a(i2, charSequence)) {
                         i = i2;
                     }
                 }
@@ -43,7 +43,7 @@ public abstract class v2i {
             }
             if (charAt2 == '\\') {
                 int i5 = i4 + 1;
-                if (z5i.a(i5, charSequence)) {
+                if (l6i.a(i5, charSequence)) {
                     i4 = i5;
                 }
             } else if (charAt2 == '(') {
@@ -70,17 +70,17 @@ public abstract class v2i {
     public static int b(int i, CharSequence charSequence) {
         while (i < charSequence.length()) {
             switch (charSequence.charAt(i)) {
-                case ws7.b1 /* 91 */:
+                case jq7.b1 /* 91 */:
                     return -1;
-                case ws7.c1 /* 92 */:
+                case jq7.c1 /* 92 */:
                     int i2 = i + 1;
-                    if (!z5i.a(i2, charSequence)) {
+                    if (!l6i.a(i2, charSequence)) {
                         break;
                     } else {
                         i = i2;
                         break;
                     }
-                case ws7.d1 /* 93 */:
+                case jq7.d1 /* 93 */:
                     return i;
             }
             i++;
@@ -115,7 +115,7 @@ public abstract class v2i {
             char charAt = charSequence.charAt(i);
             if (charAt == '\\') {
                 int i2 = i + 1;
-                if (z5i.a(i2, charSequence)) {
+                if (l6i.a(i2, charSequence)) {
                     i = i2;
                     i++;
                 }

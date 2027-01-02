@@ -1,57 +1,73 @@
 // default package
 
-import java.util.Iterator;
-import java.util.regex.Pattern;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class m06 {
-    static {
-        Pattern.compile("\\\\.");
-        Pattern.compile("[\\\\\"/\b\f\n\r\t]");
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class m06 extends FrameLayout {
+    public final RadioButton a;
+    public final TextView b;
+    public final TextView c;
+    public boolean d;
+    public jd6 e;
+    public final byte f;
+
+    public m06(Context context) {
+        super(context);
+        this.f = (byte) 62;
+        if (eve.h0 == null) {
+            eve.O(context);
+        }
+        setWillNotDraw(false);
+        RadioButton radioButton = new RadioButton(context);
+        this.a = radioButton;
+        radioButton.setSize(pm.M(20.0f));
+        fwe.O(radioButton, eve.x5, eve.y5, null);
+        boolean z = md6.a0;
+        addView(radioButton, f2i.d(22, 22.0f, (z ? 5 : 3) | 16, z ? 0 : 20, 0.0f, z ? 20 : 0, 0.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        fwe.X(textView, eve.d5, null);
+        textView.setTextSize(1, 16.0f);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setGravity((md6.a0 ? 5 : 3) | 16);
+        boolean z2 = md6.a0;
+        addView(textView, f2i.d(-1, -1.0f, (z2 ? 5 : 3) | 48, z2 ? 23.0f : 62.0f, 0.0f, z2 ? 62.0f : 23.0f, 17.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        fwe.X(textView2, eve.l5, null);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        textView2.setGravity((md6.a0 ? 5 : 3) | 16);
+        boolean z3 = md6.a0;
+        addView(textView2, f2i.d(-1, -1.0f, (z3 ? 5 : 3) | 48, z3 ? 23.0f : 62.0f, 20.0f, z3 ? 62.0f : 23.0f, 0.0f));
     }
 
-    public static boolean a(Object obj, Object obj2) {
-        int i;
-        if (obj == null) {
-            return obj2 == null;
+    public jd6 getCurrentLocale() {
+        return this.e;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.d) {
+            boolean z = md6.a0;
+            byte b = this.f;
+            canvas.drawLine(z ? 0.0f : pm.M(b - 3), getMeasuredHeight() - 1, getMeasuredWidth() - (md6.a0 ? pm.M(b - 3) : 0), getMeasuredHeight() - 1, eve.h0);
         }
-        if (obj2 != null) {
-            try {
-                if ((obj instanceof JSONObject) && (obj2 instanceof JSONObject)) {
-                    JSONObject jSONObject = (JSONObject) obj;
-                    JSONObject jSONObject2 = (JSONObject) obj2;
-                    if (jSONObject.length() == jSONObject2.length()) {
-                        Iterator<String> keys = jSONObject.keys();
-                        while (keys.hasNext()) {
-                            String next = keys.next();
-                            if (jSONObject2.has(next)) {
-                                z6i.h(next);
-                                if (a(jSONObject.get(next), jSONObject2.get(next))) {
-                                }
-                            }
-                        }
-                        return true;
-                    }
-                } else {
-                    if (!(obj instanceof JSONArray) || !(obj2 instanceof JSONArray)) {
-                        return obj.equals(obj2);
-                    }
-                    JSONArray jSONArray = (JSONArray) obj;
-                    JSONArray jSONArray2 = (JSONArray) obj2;
-                    if (jSONArray.length() == jSONArray2.length()) {
-                        for (0; i < jSONArray.length(); i + 1) {
-                            i = a(jSONArray.get(i), jSONArray2.get(i)) ? i + 1 : 0;
-                        }
-                        return true;
-                    }
-                }
-            } catch (JSONException unused) {
-            }
-        }
-        return false;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(60.0f) + (this.d ? 1 : 0), TLObject.FLAG_30));
     }
 }

@@ -2,13 +2,18 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class pmc extends TLObject {
-    public h4c peer;
-
-    public static pmc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (pmc) TLObject.TLdeserialize("PaidReactionPrivacy", i != -596837136 ? i != 520887001 ? i != 543872158 ? null : new rmc() : new qmc() : new smc(), inputSerializedData, i, z);
+public final class pmc extends omc {
+    @Override // omc, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.peer = rci.b(inputSerializedData.readInt64(z));
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.max_read_id = inputSerializedData.readInt32(z);
+        }
+        this.stories = Vector.deserialize(inputSerializedData, new tbc((byte) 13), z);
     }
 }

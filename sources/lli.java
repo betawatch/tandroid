@@ -1,37 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class lli extends asi {
-    private static final lli zzb;
-    private int zzd;
-    private String zze = "";
-    private String zzf = "";
+public abstract class lli {
+    public final /* synthetic */ byte a = 1;
 
-    static {
-        lli lliVar = new lli();
-        zzb = lliVar;
-        asi.e(lli.class, lliVar);
-    }
-
-    @Override // asi
-    public final Object h(int i, asi asiVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return ((npi) this).b.toString();
+            default:
+                return super.toString();
         }
-        if (i2 == 2) {
-            return new xti(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
-        }
-        if (i2 == 3) {
-            return new lli();
-        }
-        if (i2 == 4) {
-            return new fmh(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
     }
 }

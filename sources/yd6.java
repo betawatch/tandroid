@@ -1,192 +1,86 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import android.os.SystemClock;
-import android.os.Trace;
-import java.io.IOException;
+import android.text.TextUtils;
+import java.io.Serializable;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class yd6 extends Handler implements Runnable {
-    public final int a;
-    public final zd6 b;
-    public final long c;
-    public wd6 d;
-    public IOException e;
-    public int f;
-    public Thread h;
-    public boolean n;
-    public volatile boolean r;
-    public final /* synthetic */ f17 s;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class yd6 implements vjf, te {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pe6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yd6(f17 f17Var, Looper looper, zd6 zd6Var, wd6 wd6Var, int i, long j) {
-        super(looper);
-        this.s = f17Var;
-        this.b = zd6Var;
-        this.d = wd6Var;
-        this.a = i;
-        this.c = j;
+    public /* synthetic */ yd6(pe6 pe6Var, byte b) {
+        this.a = b;
+        this.b = pe6Var;
     }
 
-    public final void a(boolean z) {
-        this.r = z;
-        this.e = null;
-        if (hasMessages(1)) {
-            this.n = true;
-            removeMessages(1);
-            if (!z) {
-                sendEmptyMessage(2);
+    @Override // vjf
+    public final void l(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        pe6 pe6Var = this.b;
+        zef zefVar = (zef) obj;
+        int i = zefVar.d;
+        byte b = 3;
+        if (i != 1 && zefVar.c != pe6Var.f) {
+            if (i == 2) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(pe6Var.getParentActivity());
+                alertDialog$Builder.a.V = md6.M0(2131752637, null);
+                alertDialog$Builder.a.X = md6.M0(2131752638, null);
+                alertDialog$Builder.j(md6.M0(2131745852, null), new yd6(pe6Var, b));
+                alertDialog$Builder.g(md6.M0(2131752532, null), null);
+                pe6Var.showDialog(alertDialog$Builder.a);
+                return;
             }
-        } else {
-            synchronized (this) {
-                this.n = true;
-                this.b.b();
-                Thread thread = this.h;
-                if (thread != null) {
-                    thread.interrupt();
-                }
-            }
-        }
-        if (z) {
-            this.s.c = null;
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            wd6 wd6Var = this.d;
-            wd6Var.getClass();
-            wd6Var.t(this.b, elapsedRealtime, elapsedRealtime - this.c, true);
-            this.d = null;
-        }
-    }
-
-    public final void b() {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.c;
-        wd6 wd6Var = this.d;
-        wd6Var.getClass();
-        wd6Var.Q(this.b, elapsedRealtime, j, this.f);
-        this.e = null;
-        f17 f17Var = this.s;
-        ee9 ee9Var = (ee9) f17Var.b;
-        yd6 yd6Var = (yd6) f17Var.c;
-        yd6Var.getClass();
-        ee9Var.execute(yd6Var);
-    }
-
-    @Override // android.os.Handler
-    public final void handleMessage(Message message) {
-        if (this.r) {
             return;
         }
-        int i = message.what;
-        if (i == 1) {
-            b();
+        if (pe6Var.x != null && zefVar.c != pe6Var.f) {
+            pe6Var.x = null;
+            pe6Var.a.j3.O(true);
             return;
         }
-        if (i == 4) {
-            throw ((Error) message.obj);
+        qe6 qe6Var = new qe6(8);
+        dwb dwbVar = pe6Var.x;
+        if (dwbVar != null) {
+            zkb zkbVar = new zkb();
+            zkbVar.address = pe6Var.y;
+            dwb dwbVar2 = pe6Var.x;
+            zkbVar.geo_point = dwbVar2;
+            qe6Var.L0 = zkbVar;
+            dwbVar = dwbVar2;
         }
-        this.s.c = null;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.c;
-        wd6 wd6Var = this.d;
-        wd6Var.getClass();
-        if (this.n) {
-            wd6Var.t(this.b, elapsedRealtime, j, false);
+        qe6Var.P0 = new ju3(pe6Var, qe6Var, (byte) 26);
+        if (dwbVar != null || TextUtils.isEmpty(pe6Var.y)) {
+            pe6Var.presentFragment(qe6Var);
             return;
         }
-        int i2 = message.what;
-        if (i2 == 2) {
-            try {
-                wd6Var.A(this.b, elapsedRealtime, j);
-                return;
-            } catch (RuntimeException e) {
-                log.e("LoadTask", "Unexpected exception handling load completed", e);
-                this.s.d = new be6(e);
-                return;
-            }
-        }
-        if (i2 == 3) {
-            IOException iOException = (IOException) message.obj;
-            this.e = iOException;
-            int i3 = this.f + 1;
-            this.f = i3;
-            xd6 g0 = wd6Var.g0(this.b, elapsedRealtime, j, iOException, i3);
-            byte b = g0.a;
-            if (b == 3) {
-                this.s.d = this.e;
-                return;
-            }
-            if (b != 2) {
-                if (b == 1) {
-                    this.f = 1;
-                }
-                long j2 = g0.b;
-                if (j2 == -9223372036854775807L) {
-                    j2 = Math.min((this.f - 1) * 1000, 5000);
-                }
-                f17 f17Var = this.s;
-                a7i.q(((yd6) f17Var.c) == null);
-                f17Var.c = this;
-                if (j2 > 0) {
-                    sendEmptyMessageDelayed(1, j2);
-                } else {
-                    b();
-                }
-            }
-        }
+        bf bfVar = new bf(3, null, pe6Var.getParentActivity());
+        bfVar.m0 = false;
+        bfVar.r(200L);
+        Utilities.g.b(new zd6(pe6Var, qe6Var, bfVar));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        boolean z;
-        try {
-            synchronized (this) {
-                z = this.n;
-                this.h = Thread.currentThread();
-            }
-            if (!z) {
-                Trace.beginSection("load:".concat(this.b.getClass().getSimpleName()));
-                try {
-                    this.b.a();
-                    Trace.endSection();
-                } catch (Throwable th) {
-                    Trace.endSection();
-                    throw th;
+    @Override // te
+    public final void r(bf bfVar, int i) {
+        byte b = this.a;
+        pe6 pe6Var = this.b;
+        switch (b) {
+            case 1:
+                pe6Var.h0();
+                break;
+            case 2:
+                pe6Var.finishFragment();
+                break;
+            default:
+                pe6Var.b.b(true);
+                x8d c2 = pe6Var.getMessagesController().c2(pe6Var.getUserConfig().e());
+                ezd ezdVar = new ezd();
+                if (c2 != null) {
+                    c2.business_location = null;
+                    c2.flags2 &= -3;
                 }
-            }
-            synchronized (this) {
-                this.h = null;
-                Thread.interrupted();
-            }
-            if (this.r) {
-                return;
-            }
-            sendEmptyMessage(2);
-        } catch (IOException e) {
-            if (this.r) {
-                return;
-            }
-            obtainMessage(3, e).sendToTarget();
-        } catch (Error e2) {
-            if (!this.r) {
-                log.e("LoadTask", "Unexpected error loading stream", e2);
-                obtainMessage(4, e2).sendToTarget();
-            }
-            throw e2;
-        } catch (Exception e3) {
-            if (this.r) {
-                return;
-            }
-            log.e("LoadTask", "Unexpected exception loading stream", e3);
-            obtainMessage(3, new be6(e3)).sendToTarget();
-        } catch (OutOfMemoryError e4) {
-            if (this.r) {
-                return;
-            }
-            log.e("LoadTask", "OutOfMemory error loading stream", e4);
-            obtainMessage(3, new be6(e4)).sendToTarget();
+                pe6Var.getConnectionsManager().sendRequest(ezdVar, new fe6(pe6Var, (byte) 1));
+                break;
         }
     }
 }

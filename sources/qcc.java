@@ -1,36 +1,43 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class qcc extends ncc {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class qcc extends b9c {
+    public int icon_color;
+    public long icon_emoji_id;
+    public boolean title_missing;
 
-    public /* synthetic */ qcc(byte b) {
-        this.a = b;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messageActionTopicCreate";
     }
 
-    @Override // ncc, org.telegram.tgnet.TLObject
+    @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        switch (this.a) {
-            case 0:
-                this.currency = inputSerializedData.readString(z);
-                this.total_amount = inputSerializedData.readInt64(z);
-                break;
-            default:
-                int readInt32 = inputSerializedData.readInt32(z) & (-17);
-                this.flags = readInt32;
-                this.recurring_init = TLObject.hasFlag(readInt32, 4);
-                this.recurring_used = TLObject.hasFlag(this.flags, 8);
-                this.currency = inputSerializedData.readString(z);
-                this.total_amount = inputSerializedData.readInt64(z);
-                if (TLObject.hasFlag(this.flags, 1)) {
-                    this.invoice_slug = inputSerializedData.readString(z);
-                    break;
-                }
-                break;
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.title_missing = TLObject.hasFlag(readInt32, 2);
+        this.title = inputSerializedData.readString(z);
+        this.icon_color = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.icon_emoji_id = inputSerializedData.readInt64(z);
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(228168278);
+        int flag = TLObject.setFlag(this.flags, 2, this.title_missing);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeInt32(this.icon_color);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt64(this.icon_emoji_id);
         }
     }
 }

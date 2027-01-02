@@ -1,46 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class lof implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ xc9 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lq8 b;
+    public final /* synthetic */ a93 c;
 
-    public /* synthetic */ lof(xc9 xc9Var, int i, long j) {
-        this.b = xc9Var;
-        this.d = i;
-        this.c = j;
+    public /* synthetic */ lof(lq8 lq8Var, a93 a93Var, byte b) {
+        this.a = b;
+        this.b = lq8Var;
+        this.c = a93Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        long j = this.c;
-        xc9 xc9Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                nof nofVar = (nof) xc9Var.c;
-                String str = pjf.a;
-                ua3 ua3Var = ((y74) nofVar).a.s;
-                cl R = ua3Var.R((k37) ua3Var.d.e);
-                ua3Var.V(R, 1018, new qa3(R, i, j));
+                lq8 lq8Var = this.b;
+                a93 a93Var = this.c;
+                mof mofVar = (mof) lq8Var.c;
+                String str = ojf.a;
+                p93 p93Var = ((g64) mofVar).a.s;
+                cl U = p93Var.U();
+                p93Var.V(U, 1015, new l93(U, a93Var, (byte) 28));
                 break;
             default:
-                nof nofVar2 = (nof) xc9Var.c;
-                String str2 = pjf.a;
-                ua3 ua3Var2 = ((y74) nofVar2).a.s;
-                cl R2 = ua3Var2.R((k37) ua3Var2.d.e);
-                ua3Var2.V(R2, 1021, new qa3(R2, j, i));
+                lq8 lq8Var2 = this.b;
+                a93 a93Var2 = this.c;
+                synchronized (a93Var2) {
+                }
+                mof mofVar2 = (mof) lq8Var2.c;
+                String str2 = ojf.a;
+                m64 m64Var = ((g64) mofVar2).a;
+                p93 p93Var2 = m64Var.s;
+                cl R = p93Var2.R((c17) p93Var2.d.e);
+                p93Var2.V(R, 1020, new ql2(R, a93Var2, (byte) 18));
+                m64Var.S = null;
                 break;
         }
-    }
-
-    public /* synthetic */ lof(xc9 xc9Var, long j, int i) {
-        this.b = xc9Var;
-        this.c = j;
-        this.d = i;
     }
 }

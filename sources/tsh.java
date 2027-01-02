@@ -1,18 +1,19 @@
 // default package
 
-import java.util.Calendar;
-import java.util.Locale;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class tsh implements vt7 {
+    public static final tsh a = new tsh();
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public abstract class tsh {
-    public static int a(int i) {
-        if (i >= 100 || i < 0) {
-            return i;
+    static {
+        zlg.o(zlg.i(ovg.class, new jtg(1)));
+    }
+
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (bj5.I == null) {
-            bj5.I = new bj5((byte) 16);
-        }
-        return Integer.parseInt(String.format(Locale.US, "%s%02d", os2.n(2, 0, String.valueOf(Calendar.getInstance().get(1))), Integer.valueOf(i)));
+        throw null;
     }
 }

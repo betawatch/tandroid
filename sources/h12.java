@@ -1,67 +1,117 @@
 // default package
 
-import android.content.Context;
-import android.widget.TextView;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.style.URLSpan;
+import android.util.SparseIntArray;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class h12 extends j12 {
-    public s8d b;
-    public mkb c;
-    public final /* synthetic */ s12 d;
+public final /* synthetic */ class h12 implements yjf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h12(s12 s12Var, Context context) {
-        super(context);
-        this.d = s12Var;
-        setWillNotDraw(false);
-        setFocusable(true);
-        setFocusableInTouchMode(true);
-        wue wueVar = s12Var.a;
-        n45 n45Var = new n45(context);
-        n45Var.d = wueVar;
-        n45Var.a0 = true;
-        TextView textView = n45Var.a;
-        textView.setTextSize(1, 11.0f);
-        textView.setPadding(pm.M(8.0f), 0, pm.M(8.0f), 0);
-        n45Var.b.setVisibility(8);
-        n45Var.b(false);
-        wf0 wf0Var = new wf0(context);
-        n45Var.c = wf0Var;
-        n45Var.addView(wf0Var, g2i.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
-        n45Var.x = ave.u0(ave.Ll, wueVar);
-        n45Var.s = ave.u0(ave.Jl, wueVar);
-        n45Var.w = ave.u0(ave.Kl, wueVar);
-        n45Var.a();
-        this.a = n45Var;
-        n45Var.getBackupImageView().a.k1 = new zw1((byte) 2);
-        addView(this.a, g2i.c(-1.0f, -1));
+    public /* synthetic */ h12(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a(boolean z) {
-        boolean z2 = this.c != null && (-this.b.id) == this.d.i2;
-        this.a.f(z2, z);
-        a79 x = this.a.getBackupImageView().getImageReceiver().x();
-        if (!z) {
-            if (x != null) {
-                x.stop();
-                x.P(false, 0.0f);
-                return;
-            }
-            return;
+    @Override // yjf
+    public final Object a(Object obj) {
+        bd1 bd1Var;
+        byte b = this.a;
+        byte b2 = 6;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                n57 n57Var = (n57) obj;
+                ((p12) obj2).g0 = n57Var;
+                return Boolean.valueOf(MediaController.x().m0(tm6.u(n57Var), n57Var, 0L, true, null, 0L));
+            case 1:
+                vj8 vj8Var = (vj8) obj2;
+                View view = (View) obj;
+                ImageReceiver imageReceiver = new ImageReceiver(view);
+                aeb c = iuh.c((eve.I.o() ? (byte) 3 : (byte) 6) * 0.12f, eve.Ac);
+                c.s = true;
+                c.l = eve.bf;
+                imageReceiver.Y(vo5.p(k6g.b(vj8Var.b.geo, jq7.W4, jq7.x2, 15, Math.min(2, (int) Math.ceil(pm.p)))), null, null, null, new ui2(c), null, 0);
+                view.addOnAttachStateChangeListener(new uj8(imageReceiver, (byte) 0));
+                imageReceiver.o0(pm.M(14.0f));
+                return new ub1(imageReceiver, view.getContext().getResources().getDrawable(R.drawable.map_pin).mutate(), r6, (byte) 4);
+            case 2:
+                return ((View) obj).getParent() != ((i45) obj2).c ? Boolean.FALSE : Boolean.valueOf(!jgf.K(r0.W(r1).f));
+            case 3:
+                Paint[] paintArr = ((ah5) obj2).h;
+                return paintArr[((Integer) obj).intValue() % paintArr.length];
+            case 4:
+                g06 g06Var = (g06) obj2;
+                Integer num = (Integer) obj;
+                if (num.intValue() == 2) {
+                    f12 f12Var = new f12(g06Var.getContext(), new bh1(g06Var), false, false, false, g06Var.v1);
+                    f12Var.Y0(md6.M0(2131754421, null));
+                    f12Var.g3 = new nf3((Object) g06Var, (Object) f12Var, (byte) 17);
+                    f12Var.setOnDismissListener(new j5((byte) 5));
+                    f12Var.X0(1, false);
+                    f12Var.v0();
+                    MediaController.Q1 = true;
+                    f12Var.s1.getClass();
+                    ChatAttachAlertPhotoLayout.D0();
+                    f12Var.show();
+                } else if (num.intValue() == 6 && (bd1Var = g06Var.E1) != null) {
+                    bd1Var.a();
+                }
+                return Boolean.TRUE;
+            case 5:
+                zi6 zi6Var = (zi6) obj2;
+                bvb bvbVar = (bvb) obj;
+                if (bvbVar == null || !"PHONE_CODE_EXPIRED".equalsIgnoreCase(bvbVar.text)) {
+                    return Boolean.FALSE;
+                }
+                pm.h3(new vi6(zi6Var, r3));
+                return Boolean.TRUE;
+            case 6:
+                hw7 hw7Var = (hw7) obj2;
+                if (!"STARGIFT_ONCHAIN_PRICE_CHANGED".equals((String) obj)) {
+                    return Boolean.FALSE;
+                }
+                hw7Var.run();
+                return Boolean.TRUE;
+            case 7:
+                ProfileActivity profileActivity = (ProfileActivity) obj2;
+                URLSpan uRLSpan = (URLSpan) obj;
+                RectF rectF = ProfileActivity.o7;
+                profileActivity.getClass();
+                if (uRLSpan == null) {
+                    return Boolean.FALSE;
+                }
+                profileActivity.C3(uRLSpan.getURL(), null);
+                return Boolean.TRUE;
+            case 8:
+                int i = ((SparseIntArray) obj2).get(((Integer) obj).intValue(), -1);
+                if (i == -1) {
+                    return Boolean.TRUE;
+                }
+                return Boolean.valueOf(i == 1);
+            case 9:
+                n57 n57Var2 = (n57) obj;
+                ((h1a) obj2).j2 = n57Var2;
+                return Boolean.valueOf(MediaController.x().m0(tm6.u(n57Var2), n57Var2, 0L, true, null, 0L));
+            case 10:
+                uwa uwaVar = (uwa) obj2;
+                return uwaVar.r[((Integer) obj).intValue() % uwaVar.r.length];
+            case 11:
+                cpe cpeVar = (cpe) obj2;
+                return cpeVar.r[((Integer) obj).intValue() % cpeVar.r.length];
+            case 12:
+                return ((View) obj).getParent() != ((ogf) obj2) ? Boolean.FALSE : Boolean.valueOf(!jgf.K(r0.W(r1).f));
+            default:
+                return new i2g((gv) obj2, (Integer) obj, b2);
         }
-        if (!z2 || x == null) {
-            return;
-        }
-        x.G(0);
-        x.L(-1);
-        x.P(false, 0.0f);
-        x.start();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a(false);
     }
 }

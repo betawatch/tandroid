@@ -1,29 +1,76 @@
 // default package
 
-import java.util.HashMap;
+import android.graphics.Bitmap;
+import android.graphics.BlurMaskFilter;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class m19 {
-    public static final t19 a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class m19 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ v19 b;
+    public final /* synthetic */ int c;
 
-    static {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap.put(m19.class, h90.a);
-        hashMap2.remove(m19.class);
-        hashMap.put(pj2.class, a90.a);
-        hashMap2.remove(pj2.class);
-        hashMap.put(tye.class, j90.a);
-        hashMap2.remove(tye.class);
-        hashMap.put(fi6.class, d90.a);
-        hashMap2.remove(fi6.class);
-        hashMap.put(di6.class, c90.a);
-        hashMap2.remove(di6.class);
-        hashMap.put(u45.class, b90.a);
-        hashMap2.remove(u45.class);
-        hashMap.put(t7b.class, i90.a);
-        hashMap2.remove(t7b.class);
-        a = new t19(new HashMap(hashMap), new HashMap(hashMap2));
+    public /* synthetic */ m19(v19 v19Var, int i, byte b) {
+        this.a = b;
+        this.b = v19Var;
+        this.c = i;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte[] bArr;
+        switch (this.a) {
+            case 0:
+                v19 v19Var = this.b;
+                int i = this.c;
+                synchronized (v19.class) {
+                    if (v19.V9 != null) {
+                        bArr = v19.V9;
+                    } else {
+                        float M = pm.M(30.0f) / 4.0f;
+                        int ceil = (int) Math.ceil(3.0f * r0);
+                        int ceil2 = ((int) Math.ceil(M)) + ceil + 1;
+                        int i2 = (ceil2 << 1) + 2;
+                        Bitmap createBitmap = Bitmap.createBitmap(i2, i2, Bitmap.Config.ARGB_8888);
+                        Paint paint = new Paint(1);
+                        paint.setMaskFilter(new BlurMaskFilter(sr2.C(((pm.M(24.0f) * 0.57735f) + 0.5f) / 4.0f, 0.5f, 0.57735f, 0.1f), BlurMaskFilter.Blur.NORMAL));
+                        float f = ceil;
+                        float f2 = i2 - ceil;
+                        new Canvas(createBitmap).drawRoundRect(f, f, f2, f2, M, M, paint);
+                        Bitmap extractAlpha = createBitmap.extractAlpha();
+                        createBitmap.recycle();
+                        int rowBytes = extractAlpha.getRowBytes();
+                        byte[] bArr2 = new byte[rowBytes * i2];
+                        byte[] bArr3 = new byte[i2 * i2];
+                        extractAlpha.copyPixelsToBuffer(ByteBuffer.wrap(bArr2));
+                        extractAlpha.recycle();
+                        for (int i3 = 0; i3 < i2; i3++) {
+                            System.arraycopy(bArr2, i3 * rowBytes, bArr3, i3 * i2, i2);
+                        }
+                        v19.W9 = i2;
+                        v19.X9 = ceil;
+                        v19.Y9 = ceil2;
+                        v19.V9 = bArr3;
+                        bArr = bArr3;
+                    }
+                }
+                int i4 = v19.W9;
+                Bitmap createBitmap2 = Bitmap.createBitmap(i4, i4, Bitmap.Config.ARGB_8888);
+                int[] iArr = new int[i4 * i4];
+                v19.s(iArr, bArr, i);
+                createBitmap2.setPixels(iArr, 0, i4, 0, 0, i4, i4);
+                createBitmap2.prepareToDraw();
+                pm.h3(new g56((Object) v19Var, (Object) createBitmap2, (Object) iArr, i, (byte) 23));
+                return;
+            case 1:
+                this.b.F0(this.c);
+                return;
+            default:
+                this.b.F0(this.c);
+                return;
+        }
     }
 }

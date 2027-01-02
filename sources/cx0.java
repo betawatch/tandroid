@@ -1,30 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.view.View;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class cx0 implements k22, qx4, te {
-    public final /* synthetic */ cy0 a;
+public final /* synthetic */ class cx0 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xx0 b;
 
-    public /* synthetic */ cx0(cy0 cy0Var) {
-        this.a = cy0Var;
+    public /* synthetic */ cx0(xx0 xx0Var, byte b) {
+        this.a = b;
+        this.b = xx0Var;
     }
 
-    @Override // k22
-    public final void d(boolean z) {
-        cy0 cy0Var = this.a;
-        if (cy0Var.i0 && z) {
-            return;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        xx0 xx0Var = this.b;
+        switch (b) {
+            case 0:
+                ow0 webView = xx0Var.H.getWebView();
+                if (webView != null) {
+                    webView.reload();
+                    break;
+                }
+                break;
+            default:
+                xx0Var.w();
+                break;
         }
-        cy0Var.m(true);
-    }
-
-    @Override // qx4
-    public final Object k(Object obj) {
-        return Boolean.valueOf(this.a.f.getKeyboardHeight() >= pm.M(20.0f));
-    }
-
-    @Override // te
-    public final void q(bf bfVar, int i) {
-        this.a.m(false);
     }
 }

@@ -1,11 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public interface zka {
-    c8 A(String str);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class zka {
+    public static final zka b;
+    public final dh2 a = new dh2((byte) 1);
 
-    c8 p0(int i, Runnable runnable, String str, boolean z, boolean z2);
-
-    void t();
+    static {
+        zka zkaVar = new zka();
+        synchronized (zka.class) {
+            b = zkaVar;
+        }
+    }
 }

@@ -1,19 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class go6 {
-    public static final fo6 a;
-    public static final fo6 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public interface go6 {
+    void e(di8 di8Var);
 
-    static {
-        q19 q19Var = q19.c;
-        fo6 fo6Var = null;
-        try {
-            fo6Var = (fo6) Class.forName("androidx.datastore.preferences.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        a = fo6Var;
-        b = new fo6();
-    }
+    di8 g();
+
+    long r();
+
+    boolean t();
 }

@@ -7,10 +7,10 @@ import android.os.SystemClock;
 import android.view.Choreographer;
 import android.view.Surface;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class umf {
-    public final gr6 a;
+    public final ap6 a;
     public final zmf b;
     public final short c;
     public boolean d;
@@ -22,11 +22,11 @@ public final class umf {
     public long f = -9223372036854775807L;
     public long h = -9223372036854775807L;
     public float j = 1.0f;
-    public xjb k = xjb.a;
+    public peb k = peb.a;
 
     /* JADX WARN: Type inference failed for: r2v1, types: [int, short] */
-    public umf(Context context, gr6 gr6Var, long j) {
-        this.a = gr6Var;
+    public umf(Context context, ap6 ap6Var, long j) {
+        this.a = ap6Var;
         this.c = (int) j;
         this.b = new zmf(context);
     }
@@ -42,7 +42,7 @@ public final class umf {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final int a(long j, long j2, long j3, long j4, boolean z, boolean z2, long j5, long j6, wz0 wz0Var) {
+    public final int a(long j, long j2, long j3, long j4, boolean z, boolean z2, long j5, long j6, rz0 rz0Var) {
         long j7;
         boolean z3;
         long j8;
@@ -51,8 +51,8 @@ public final class umf {
         long j11;
         float f;
         float f2;
-        wz0Var.a = -9223372036854775807L;
-        wz0Var.b = -9223372036854775807L;
+        rz0Var.a = -9223372036854775807L;
+        rz0Var.b = -9223372036854775807L;
         boolean z4 = this.d;
         if (z4 && this.f == -9223372036854775807L) {
             this.f = j2;
@@ -60,9 +60,9 @@ public final class umf {
         long j12 = (long) ((j - j2) / this.j);
         if (z4) {
             this.k.getClass();
-            j12 -= pjf.X(SystemClock.elapsedRealtime()) - j3;
+            j12 -= ojf.X(SystemClock.elapsedRealtime()) - j3;
         }
-        wz0Var.a = j12;
+        rz0Var.a = j12;
         if (!z || z2) {
             if (this.l) {
                 if (this.h == -9223372036854775807L || this.i) {
@@ -74,12 +74,12 @@ public final class umf {
                             j7 = -9223372036854775807L;
                         } else {
                             if (i != 3) {
-                                une.a();
+                                fce.a();
                                 return 0;
                             }
                             this.k.getClass();
                             j7 = -9223372036854775807L;
-                            long X = pjf.X(SystemClock.elapsedRealtime()) - this.g;
+                            long X = ojf.X(SystemClock.elapsedRealtime()) - this.g;
                             if (this.d) {
                                 long j13 = this.f;
                                 if (j13 != -9223372036854775807L) {
@@ -109,7 +109,7 @@ public final class umf {
                 this.k.getClass();
                 long nanoTime = System.nanoTime();
                 zmf zmfVar = this.b;
-                long j14 = (wz0Var.a * 1000) + nanoTime;
+                long j14 = (rz0Var.a * 1000) + nanoTime;
                 long j15 = zmfVar.n;
                 if (j != j15) {
                     zmfVar.o = zmfVar.l;
@@ -182,20 +182,20 @@ public final class umf {
                         j14 = j20 - ((j10 * 80) / 100);
                     }
                 }
-                wz0Var.b = j14;
+                rz0Var.b = j14;
                 long j24 = (j14 - nanoTime) / 1000;
-                wz0Var.a = j24;
+                rz0Var.a = j24;
                 boolean z5 = (this.h == j7 || this.i) ? false : true;
                 if (this.a.U0(j24, j2, z2, z5)) {
                     return 4;
                 }
-                long j25 = wz0Var.a;
+                long j25 = rz0Var.a;
                 return (j25 >= -30000 || z2) ? j25 <= 50000 ? 1 : 5 : z5 ? 3 : 2;
             }
             if (this.a.U0(j12, j2, z2, true)) {
                 return 4;
             }
-            if (!this.d || wz0Var.a >= 30000) {
+            if (!this.d || rz0Var.a >= 30000) {
                 this.m = true;
                 return 5;
             }
@@ -235,7 +235,7 @@ public final class umf {
     public final void d() {
         this.d = true;
         this.k.getClass();
-        this.g = pjf.X(SystemClock.elapsedRealtime());
+        this.g = ojf.X(SystemClock.elapsedRealtime());
         zmf zmfVar = this.b;
         zmfVar.d = true;
         zmfVar.b();
@@ -247,7 +247,7 @@ public final class umf {
                     Choreographer choreographer = Choreographer.getInstance();
                     wmfVar = Build.VERSION.SDK_INT >= 33 ? new ymf(choreographer, displayManager) : new xmf(choreographer, displayManager);
                 } catch (RuntimeException e) {
-                    log.h("VideoFrameReleaseHelper", "Vsync sampling disabled due to platform error", e);
+                    dog.h("VideoFrameReleaseHelper", "Vsync sampling disabled due to platform error", e);
                 }
             }
             zmfVar.c = wmfVar;
@@ -267,7 +267,7 @@ public final class umf {
             this.e = 0;
         } else {
             if (i != 2) {
-                une.a();
+                fce.a();
                 return;
             }
             this.e = Math.min(this.e, 2);
@@ -288,7 +288,7 @@ public final class umf {
     }
 
     public final void g(float f) {
-        a7i.f(f > 0.0f);
+        d7i.f(f > 0.0f);
         if (f == this.j) {
             return;
         }

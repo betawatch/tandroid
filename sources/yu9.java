@@ -1,15 +1,29 @@
 // default package
 
-import android.view.View;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class yu9 extends en0 {
-    @Override // en0
-    public final cn0 c(View view, um0 um0Var, boolean z) {
-        cn0 c = super.c(view, um0Var, z);
-        c.S = new w35(pm.O(1.1f), (Math.round(68.85f) << 24) | 16777215, pm.O(1.05f), (Math.round(58.65f) << 24) | 16777215, pm.O(1.15f), -16777216, 0.02f, 0.03f, 0.33f, 3.8f);
-        c.invalidateSelf();
-        return c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class yu9 {
+    public static final yu9 b;
+    public final jq5 a;
+
+    static {
+        vm7 vm7Var = new vm7((byte) 20);
+        vm7Var.b = jq5.p(2, 1, 5);
+        b = new yu9(vm7Var);
+    }
+
+    public yu9(vm7 vm7Var) {
+        this.a = (jq5) vm7Var.b;
+    }
+
+    public final boolean equals(Object obj) {
+        return (obj instanceof yu9) && this.a.equals(((yu9) obj).a);
+    }
+
+    public final int hashCode() {
+        Boolean bool = Boolean.TRUE;
+        return Objects.hash(this.a, null, null, bool, bool, bool, bool, bool);
     }
 }

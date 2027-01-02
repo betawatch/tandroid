@@ -1,26 +1,13 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.Build;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class rgg extends e4 {
-    public static final Parcelable.Creator<rgg> CREATOR = new veg((byte) 11);
-    public final int a;
-    public final ehg b;
+public abstract class rgg {
+    public static final int a;
 
-    public rgg(int i, ehg ehgVar) {
-        this.a = i;
-        this.b = ehgVar;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        o8i.k(parcel, 2, this.b, i);
-        o8i.s(parcel, r);
+    static {
+        a = Build.VERSION.SDK_INT >= 31 ? 33554432 : 0;
     }
 }

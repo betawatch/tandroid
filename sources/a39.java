@@ -1,56 +1,84 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class a39 extends e4 {
-    public static final Parcelable.Creator<a39> CREATOR = new bng(2);
-    public final znh a;
-    public final String b;
-    public final String c;
-    public final String d;
+public final class a39 extends Drawable {
+    public final View a;
+    public final Paint b;
+    private final Path c;
+    public int d;
+    public boolean e;
+    public final un f;
 
-    public a39(String str, byte[] bArr, String str2, String str3) {
-        z6i.h(bArr);
-        this.a = znh.o(bArr.length, bArr);
-        z6i.h(str);
-        this.b = str;
-        this.c = str2;
-        z6i.h(str3);
-        this.d = str3;
+    public a39(View view) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Path path = new Path();
+        this.c = path;
+        this.d = jq7.d4;
+        this.a = view;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(pm.M(1.0f));
+        this.f = new un(view, 0L, 350L, q33.h);
+        float O = pm.O(4.66f);
+        float O2 = pm.O(2.16f);
+        path.rewind();
+        path.moveTo(O / 2.0f, 0.0f);
+        float f = (-O) / 2.0f;
+        path.lineTo(f, 0.0f);
+        float f2 = f + O2;
+        path.lineTo(f2, -O2);
+        path.moveTo(f, 0.0f);
+        path.lineTo(f2, O2);
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof a39)) {
-            return false;
-        }
-        a39 a39Var = (a39) obj;
-        return t5i.a(this.a, a39Var.a) && t5i.a(this.b, a39Var.b) && t5i.a(this.c, a39Var.c) && t5i.a(this.d, a39Var.d);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int centerX = getBounds().centerX();
+        int centerY = getBounds().centerY();
+        float e = this.f.e(this.e);
+        float O = pm.O(2.51f);
+        canvas.save();
+        canvas.translate(centerX, centerY);
+        canvas.save();
+        canvas.translate(O, O);
+        canvas.rotate(45.0f);
+        canvas.scale(pm.V1(-1.0f, 1.0f, e), 1.0f);
+        Path path = this.c;
+        Paint paint = this.b;
+        canvas.drawPath(path, paint);
+        canvas.restore();
+        canvas.save();
+        float f = -O;
+        canvas.translate(f, f);
+        canvas.rotate(225.0f);
+        canvas.scale(pm.V1(-1.0f, 1.0f, e), 1.0f);
+        canvas.drawPath(this.c, paint);
+        canvas.restore();
+        canvas.restore();
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d});
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    public final String toString() {
-        StringBuilder p = qp8.p("PublicKeyCredentialUserEntity{\n id=", u2h.b(this.a.p()), ", \n name='");
-        p.append(this.b);
-        p.append("', \n icon='");
-        p.append(this.c);
-        p.append("', \n displayName='");
-        return c50.k(p, this.d, "'}");
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.d = i;
+        this.b.setAlpha(i);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.c(parcel, 2, this.a.p());
-        o8i.l(parcel, 3, this.b);
-        o8i.l(parcel, 4, this.c);
-        o8i.l(parcel, 5, this.d);
-        o8i.s(parcel, r);
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,144 +1,72 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import org.telegram.messenger.Utilities;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class jz8 implements lz8 {
-    public Bitmap a;
-    public Canvas b;
-    public final Paint c;
-    public final Paint d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public final /* synthetic */ mz8 i;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class jz8 extends e4 {
+    public static final Parcelable.Creator<jz8> CREATOR = new jig(24);
+    public final String a;
+    public final String b;
+    public final tnh c;
+    public final x60 d;
+    public final w60 e;
+    public final y60 f;
+    public final u60 h;
+    public final String n;
 
-    public jz8(mz8 mz8Var) {
-        this.i = mz8Var;
-        Paint paint = new Paint();
-        this.c = paint;
-        Paint paint2 = new Paint();
-        this.d = paint2;
-        paint.setFlags(7);
-        paint.setFilterBitmap(true);
-        paint2.setFlags(7);
-        paint2.setFilterBitmap(true);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP));
-        paint.setColorFilter(new ColorMatrixColorFilter(new float[]{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 60.0f, -7500.0f}));
+    public jz8(String str, String str2, byte[] bArr, x60 x60Var, w60 w60Var, y60 y60Var, u60 u60Var, String str3) {
+        tnh o = bArr == null ? null : tnh.o(bArr.length, bArr);
+        boolean z = false;
+        c7i.a("Must provide a response object.", (x60Var != null && w60Var == null && y60Var == null) || (x60Var == null && w60Var != null && y60Var == null) || (x60Var == null && w60Var == null && y60Var != null));
+        if (y60Var != null || (str != null && o != null)) {
+            z = true;
+        }
+        c7i.a("Must provide id and rawId if not an error response.", z);
+        this.a = str;
+        this.b = str2;
+        this.c = o;
+        this.d = x60Var;
+        this.e = w60Var;
+        this.f = y60Var;
+        this.h = u60Var;
+        this.n = str3;
     }
 
-    @Override // lz8
-    public final void c(kv7 kv7Var, Canvas canvas) {
-        Canvas canvas2;
-        int i;
-        int i2;
-        mz8 mz8Var = (mz8) kv7Var.b;
-        mz8 mz8Var2 = this.i;
-        Paint paint = mz8Var2.a;
-        Bitmap bitmap = this.a;
-        if (bitmap == null || bitmap.isRecycled()) {
-            return;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof jz8)) {
+            return false;
         }
-        int a = (int) ((1.0f - ((o3i.a(mz8Var2.f, 0.2f, 0.3f) - 0.2f) / 0.10000001f)) * 255.0f);
-        float width = (mz8Var2.getWidth() - this.f) / 2.0f;
-        canvas.save();
-        canvas.translate(0.0f, -pm.M(32.0f));
-        if (a != 255) {
-            this.a.eraseColor(0);
-            this.b.save();
-            this.b.scale(this.a.getWidth() / this.g, this.a.getHeight() / this.h);
-            float f = -width;
-            this.b.translate(f, 0.0f);
-            mz8Var.b(this.b);
-            this.b.restore();
-            this.b.save();
-            this.b.scale(this.a.getWidth() / this.g, this.a.getHeight() / this.h);
-            gs7 gs7Var = mz8Var2.n;
-            Canvas canvas3 = this.b;
-            if (gs7Var != null) {
-                canvas3.save();
-                this.b.translate(f, pm.M(32.0f));
-                gs7 gs7Var2 = mz8Var2.n;
-                if (gs7Var2.c) {
-                    float min = Math.min(gs7Var2.e.width(), mz8Var2.n.e.height()) / 2.0f;
-                    Canvas canvas4 = this.b;
-                    float centerX = mz8Var2.n.e.centerX();
-                    RectF rectF = mz8Var2.n.e;
-                    canvas4.drawCircle(centerX, rectF.bottom - (rectF.width() / 2.0f), min, paint);
-                } else if (gs7Var2.b) {
-                    this.b.drawPath(gs7Var2.d, paint);
-                } else {
-                    float max = Math.max(gs7Var2.e.width(), mz8Var2.n.e.height()) / 2.0f;
-                    this.b.drawRoundRect(mz8Var2.n.e, max, max, paint);
-                }
-                this.b.restore();
-            } else {
-                canvas3.drawRect(0.0f, 0.0f, this.f, pm.M(32.0f), paint);
-            }
-            this.b.restore();
-            Utilities.stackBlurBitmap(this.a, (int) ((mz8Var2.d * 2.0f) / 6.0f));
-            canvas.save();
-            canvas.translate(width, 0.0f);
-            i = 255;
-            canvas2 = canvas;
-            canvas2.saveLayer(0.0f, 0.0f, this.g, this.h, null);
-            canvas2.scale(this.g / this.a.getWidth(), this.h / this.a.getHeight());
-            canvas2.drawBitmap(this.a, 0.0f, 0.0f, this.c);
-            canvas2.drawBitmap(this.a, 0.0f, 0.0f, this.d);
-            canvas2.restore();
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
-            i = 255;
-        }
-        if (a != 0) {
-            if (a != i) {
-                Canvas canvas5 = canvas2;
-                i2 = a;
-                canvas5.saveLayerAlpha(width, 0.0f, width + this.f, this.e, i2);
-                canvas2 = canvas5;
-            } else {
-                i2 = a;
-            }
-            mz8Var.b(canvas2);
-            if (i2 != i) {
-                canvas2.restore();
-            }
-        }
-        canvas2.restore();
+        jz8 jz8Var = (jz8) obj;
+        return y5i.a(this.a, jz8Var.a) && y5i.a(this.b, jz8Var.b) && y5i.a(this.c, jz8Var.c) && y5i.a(this.d, jz8Var.d) && y5i.a(this.e, jz8Var.e) && y5i.a(this.f, jz8Var.f) && y5i.a(this.h, jz8Var.h) && y5i.a(this.n, jz8Var.n);
     }
 
-    @Override // lz8
-    public final void d(int i, int i2) {
-        Bitmap bitmap = this.a;
-        if (bitmap != null) {
-            bitmap.recycle();
-            this.a = null;
-        }
-        this.f = Math.min(pm.M(120.0f), i);
-        int min = Math.min(pm.M(220.0f), i2);
-        this.e = min;
-        this.g = this.f;
-        int M = pm.M(32.0f) + min;
-        this.h = M;
-        this.a = Bitmap.createBitmap((int) (this.g / 6.0f), (int) (M / 6.0f), Bitmap.Config.ARGB_8888);
-        this.b = new Canvas(this.a);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.e, this.d, this.f, this.h, this.n});
     }
 
-    @Override // lz8
-    public final void a(float f) {
+    public final String toString() {
+        tnh tnhVar = this.c;
+        String b = n2h.b(tnhVar == null ? null : tnhVar.p());
+        String valueOf = String.valueOf(this.d);
+        String valueOf2 = String.valueOf(this.e);
+        String valueOf3 = String.valueOf(this.f);
+        String valueOf4 = String.valueOf(this.h);
+        StringBuilder n = dja.n("PublicKeyCredential{\n id='", this.a, "', \n type='", this.b, "', \n rawId=");
+        s98.r(n, b, ", \n registerResponse=", valueOf, ", \n signResponse=");
+        s98.r(n, valueOf2, ", \n errorResponse=", valueOf3, ", \n extensionsClientOutputs=");
+        n.append(valueOf4);
+        n.append(", \n authenticatorAttachment='");
+        n.append(this.n);
+        n.append("'}");
+        return n.toString();
     }
 
-    @Override // lz8
-    public final void b(float f) {
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        pvh.a.a();
+        throw null;
     }
 }

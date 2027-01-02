@@ -1,26 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vo0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kp0 b;
+    public final /* synthetic */ jlb b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ xjf e;
 
-    public /* synthetic */ vo0(kp0 kp0Var, byte b) {
+    public /* synthetic */ vo0(jlb jlbVar, int i, ArrayList arrayList, xjf xjfVar, byte b) {
         this.a = b;
-        this.b = kp0Var;
+        this.b = jlbVar;
+        this.c = i;
+        this.d = arrayList;
+        this.e = xjfVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        kp0 kp0Var = this.b;
+        xjf xjfVar = this.e;
+        ArrayList arrayList = this.d;
+        int i = this.c;
+        jlb jlbVar = this.b;
         switch (b) {
             case 0:
-                kp0Var.a(null);
+                if (jlbVar == null) {
+                    cp0.o(i, arrayList);
+                }
+                xjfVar.a(arrayList);
                 break;
             default:
-                pm.h3(new vo0(kp0Var, (byte) 0));
+                if (jlbVar == null) {
+                    cp0.o(i, arrayList);
+                }
+                xjfVar.a(arrayList);
                 break;
         }
     }

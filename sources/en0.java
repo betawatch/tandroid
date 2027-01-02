@@ -1,98 +1,104 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import java.lang.ref.WeakReference;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public class en0 {
-    public final b45 a;
-    public final b45 b;
-    public final b45 c;
-    public int d;
-    public int e;
-    public ed9 f;
-    public ed9 g;
-    public xrf h;
-    public ViewGroup i;
-    public j35 j;
-    public boolean k;
+public class en0 implements rm0 {
+    public final ave a;
+    public dn0 b;
+    public dn0 c;
+    public dn0 d;
+    public dn0 e;
+    public float f;
+    public float h;
+    public float n;
+    public float r;
 
-    public en0(b45 b45Var, b45 b45Var2, b45 b45Var3) {
-        this.a = b45Var;
-        this.b = b45Var2;
-        this.c = b45Var3;
+    public en0(ave aveVar) {
+        this.a = aveVar;
+        float O = pm.O(1.0f);
+        float O2 = pm.O(0.33333334f);
+        this.n = O;
+        this.r = O2;
+        float O3 = pm.O(1.0f);
+        float O4 = pm.O(0.6666667f);
+        this.f = O3;
+        this.h = O4;
     }
 
-    public final cn0 a(View view) {
-        return c(view, null, false);
+    @Override // rm0
+    public final float M0() {
+        return -1.0f;
     }
 
-    public final cn0 b(View view, um0 um0Var) {
-        return c(view, um0Var, false);
+    @Override // rm0
+    public final float N0() {
+        return -1.0f;
     }
 
-    public cn0 c(View view, um0 um0Var, boolean z) {
-        cn0 cn0Var;
-        b45 b45Var = this.c;
-        b45 b45Var2 = this.a;
-        b45 b45Var3 = this.b;
-        if (b45Var2 == b45Var3 && b45Var3 == b45Var) {
-            cn0Var = b45Var2 instanceof dn0 ? ((dn0) b45Var2).b() : new cn0(b45Var2, b45Var2, b45Var2);
-        } else {
-            cn0 cn0Var2 = new cn0(b45Var2, b45Var3, b45Var);
-            if (b45Var2 instanceof dn0) {
-                ((dn0) b45Var2).c(cn0Var2);
-            }
-            if (b45Var3 != b45Var2 && (b45Var3 instanceof dn0)) {
-                ((dn0) b45Var3).c(cn0Var2);
-            }
-            if (b45Var != b45Var2 && b45Var != b45Var3 && (b45Var instanceof dn0)) {
-                ((dn0) b45Var).c(cn0Var2);
-            }
-            cn0Var = cn0Var2;
-        }
-        if (this.k && !cn0Var.b0) {
-            cn0Var.b0 = true;
-            cn0Var.e0 = true;
-        }
-        cn0Var.q(um0Var);
-        int i = this.d;
-        int i2 = this.e;
-        cn0Var.O = i;
-        cn0Var.P = i2;
-        ed9 ed9Var = this.g;
-        if (ed9Var != null && view != null) {
-            ed9Var.add(view);
-        }
-        j35 j35Var = this.j;
-        if (j35Var != null && view != null) {
-            j35Var.c.add(new i35(view, cn0Var));
-        }
-        if (this.h != null && this.i != null && view != null) {
-            this.h.d(view, this.i, new n(cn0Var, new WeakReference(view), (byte) 17), z);
-        }
-        ed9 ed9Var2 = this.f;
-        if (ed9Var2 != null) {
-            ed9Var2.add(cn0Var);
-        }
-        return cn0Var;
+    @Override // rm0
+    public float R0() {
+        return 0.0f;
     }
 
-    public final void d() {
-        ed9 ed9Var = this.g;
-        if (ed9Var != null) {
-            Iterator it = ed9Var.iterator();
-            while (it.hasNext()) {
-                ((View) it.next()).invalidate();
-            }
-        }
+    @Override // rm0
+    public int T() {
+        return a(this.c);
     }
 
-    public final void e(xrf xrfVar, ViewGroup viewGroup) {
-        this.h = xrfVar;
-        this.i = viewGroup;
+    public final int a(dn0 dn0Var) {
+        boolean z = false;
+        if (dn0Var == null) {
+            return 0;
+        }
+        ave aveVar = this.a;
+        if ((aveVar instanceof e53) || (aveVar == null ? eve.I.o() : aveVar.a())) {
+            z = true;
+        }
+        return dn0Var.g(aveVar, z);
+    }
+
+    @Override // rm0
+    public int a1() {
+        return 0;
+    }
+
+    public float b() {
+        return this.r;
+    }
+
+    public float c() {
+        return this.n;
+    }
+
+    public final void d(int i, int i2) {
+        this.b = new cn0(i2, i, (byte) 0);
+    }
+
+    public final void e(int i, int i2) {
+        this.d = new cn0(i2, i, (byte) 0);
+    }
+
+    public final void f(int i, int i2) {
+        this.c = new cn0(i2, i, (byte) 0);
+    }
+
+    @Override // rm0
+    public int l0() {
+        return 0;
+    }
+
+    @Override // rm0
+    public final int m() {
+        return a(this.e);
+    }
+
+    @Override // rm0
+    public int r0() {
+        return a(this.d);
+    }
+
+    @Override // rm0
+    public int w1() {
+        return a(this.b);
     }
 }

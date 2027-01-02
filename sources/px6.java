@@ -1,25 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.content.ComponentName;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public interface px6 extends bca {
-    long b(long j);
+public final class px6 {
+    public final ix6 a;
+    public final ArrayList b = new ArrayList();
+    public final boolean c;
+    public final se3 d;
+    public ro4 e;
 
-    long f(r84[] r84VarArr, boolean[] zArr, ax9[] ax9VarArr, boolean[] zArr2, long j);
+    public px6(ix6 ix6Var, boolean z) {
+        this.a = ix6Var;
+        this.d = (se3) ix6Var.d;
+        this.c = z;
+    }
 
-    void g();
+    public final qx6 a(String str) {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            qx6 qx6Var = (qx6) obj;
+            if (qx6Var.b.equals(str)) {
+                return qx6Var;
+            }
+        }
+        return null;
+    }
 
-    long i(long j, b3a b3aVar);
-
-    void k();
-
-    long l(long j);
-
-    void m(long j);
-
-    long o();
-
-    void q(ox6 ox6Var, long j);
-
-    j8f s();
+    public final String toString() {
+        return "MediaRouter.RouteProviderInfo{ packageName=" + ((ComponentName) this.d.b).getPackageName() + " }";
+    }
 }

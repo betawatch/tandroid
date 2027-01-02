@@ -1,147 +1,72 @@
 // default package
 
-import android.accounts.Account;
-import android.accounts.AccountManager;
-import android.provider.ContactsContract;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
+import org.telegram.messenger.voip.VoIPPendingCall;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class yu2 implements Runnable {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class yu2 implements fq7 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ uv2 b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ yu2(uv2 uv2Var, byte b) {
+    public /* synthetic */ yu2(Object obj, byte b) {
         this.a = b;
-        this.b = uv2Var;
+        this.b = obj;
     }
 
-    private final void a() {
-        uv2 uv2Var = this.b;
-        if (uv2Var.i0.isEmpty() && !uv2Var.h) {
-            uv2Var.A(0L, true);
-            return;
-        }
-        synchronized (uv2Var.c) {
-            uv2Var.b = false;
-        }
-    }
-
-    private final void b() {
-        uv2 uv2Var = this.b;
-        synchronized (uv2Var.c) {
-            uv2Var.b = false;
-        }
-        uv2Var.getNotificationCenter().k(ws7.N, new Object[0]);
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        boolean z = true;
-        byte b = 0;
-        switch (this.a) {
+    @Override // fq7
+    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
+        za zaVar;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                uv2 uv2Var = this.b;
-                AccountManager accountManager = AccountManager.get(a.b);
-                try {
-                    Account[] accountsByType = accountManager.getAccountsByType("org.telegram.messenger");
-                    for (int i = 0; i < accountsByType.length; i++) {
-                        Account account = accountsByType[i];
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 < 4) {
-                                s8d f = zhf.h(i2).f();
-                                if (f != null) {
-                                    if (account.name.equals("" + f.id)) {
-                                        if (i2 == uv2Var.currentAccount) {
-                                            uv2Var.a = account;
-                                        }
-                                    }
-                                }
-                                i2++;
-                            } else {
-                                try {
-                                    accountManager.removeAccount(accountsByType[i], null, null);
-                                } catch (Exception unused) {
-                                }
-                            }
-                        }
-                    }
-                } catch (Throwable unused2) {
+                x40 x40Var = (x40) obj;
+                if (i == 25) {
+                    x40Var.o(false);
+                    break;
                 }
-                if (uv2Var.getUserConfig().o()) {
-                    synchronized (uv2Var.c) {
-                        if (!uv2Var.b) {
-                            uv2Var.b = true;
-                            Utilities.d.b(new yu2(uv2Var, (byte) 5));
-                        }
-                    }
-                    if (uv2Var.a == null) {
-                        try {
-                            Account account2 = new Account("" + uv2Var.getUserConfig().e(), "org.telegram.messenger");
-                            uv2Var.a = account2;
-                            accountManager.addAccountExplicitly(account2, "", null);
-                            return;
-                        } catch (Exception unused3) {
-                            return;
-                        }
-                    }
-                    return;
-                }
-                return;
+                break;
             case 1:
-                uv2 uv2Var2 = this.b;
-                if (n21.a) {
-                    qe4.b("force import contacts");
+                tte tteVar = (tte) obj;
+                if (i == 269) {
+                    tteVar.getTextView().invalidate();
+                    break;
                 }
-                uv2Var2.F(new HashMap(), true, true, true, true, false, false);
-                return;
+                break;
             case 2:
-                this.b.A(0L, false);
-                return;
+                l65 l65Var = (l65) obj;
+                if (l65Var.p >= 0 && l65Var.i()) {
+                    l65Var.r();
+                    break;
+                }
+                break;
             case 3:
-                uv2 uv2Var3 = this.b;
-                if (uv2Var3.e()) {
-                    if (n21.a) {
-                        qe4.b("detected contacts change");
-                    }
-                    uv2Var3.F(uv2.q(uv2Var3.c0), true, false, true, false, true, false);
-                    return;
-                }
-                return;
+                ((fy0) obj).invalidate();
+                break;
             case 4:
-                uv2 uv2Var4 = this.b;
-                uv2Var4.s = false;
-                uv2Var4.q0 = 0;
-                return;
-            case 5:
-                a();
-                return;
-            case 6:
-                uv2 uv2Var5 = this.b;
-                try {
-                    if (uv2.w()) {
-                        a.b.getContentResolver().registerContentObserver(ContactsContract.Contacts.CONTENT_URI, true, new sv2(uv2Var5));
-                        return;
-                    }
-                    return;
-                } catch (Throwable unused4) {
-                    return;
+                v19 v19Var = (v19) obj;
+                if (objArr.length > 1 && objArr[1] == v19Var.n2) {
+                    v19Var.y0();
+                    break;
                 }
-            case 7:
-                b();
-                return;
-            case 8:
-                wi7 messagesStorage = this.b.getMessagesStorage();
-                messagesStorage.a.b(new wh7(messagesStorage, z, b));
-                return;
+                break;
+            case 5:
+                gre greVar = (gre) obj;
+                if (i == 263) {
+                    pm.h3(new x7b(greVar, (byte) 10));
+                    break;
+                }
+                break;
+            case 6:
+                ((VoIPPendingCall) obj).lambda$new$0(i, i2, objArr);
+                break;
             default:
-                uv2 uv2Var6 = this.b;
-                uv2Var6.n = true;
-                uv2Var6.getNotificationCenter().k(25, new Object[0]);
-                return;
+                j3g j3gVar = (j3g) obj;
+                if (!j3gVar.r && (zaVar = j3gVar.a) != null) {
+                    zaVar.j3.O(true);
+                    break;
+                }
+                break;
         }
     }
 }

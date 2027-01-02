@@ -1,105 +1,35 @@
 // default package
 
-import android.R;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.content.SharedPreferences;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class gm8 extends vm8 implements ka4 {
-    public final zn0 d;
-    public final int[] e;
-    public final Drawable f;
-    public final TextPaint h;
-    public StaticLayout n;
-    public int r;
-    public int s;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class gm8 extends k06 implements ls4 {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ Object d;
 
-    public gm8(Context context, wue wueVar) {
-        super(wueVar);
-        this.d = new zn0(0, this, t43.h, 320L, false);
-        this.e = new int[]{R.attr.state_enabled, R.attr.state_pressed};
-        this.f = c50.e(context, org.telegram.messenger.beta.R.drawable.outline_poll_add_24);
-        this.h = new TextPaint(ave.J2);
-        int u0 = ave.u0(ave.c6, wueVar);
-        if (this.b != u0) {
-            ave.G1(this.a, u0, false);
-            this.b = u0;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ gm8(byte b, Context context, Object obj) {
+        super(0);
+        this.b = b;
+        this.c = context;
+        this.d = obj;
+    }
+
+    @Override // ls4
+    public final Object invoke() {
+        byte b = this.b;
+        Object obj = this.d;
+        Context context = this.c;
+        switch (b) {
+            case 0:
+                return msh.a(context, ((String) ((s36) obj).a).concat(".preferences_pb"));
+            default:
+                SharedPreferences sharedPreferences = context.getSharedPreferences((String) obj, 0);
+                sharedPreferences.getClass();
+                return sharedPreferences;
         }
-        b();
-        c();
-    }
-
-    @Override // ka4
-    public final void Q(int i, float f, float f2, la4 la4Var) {
-        b();
-        c();
-        invalidateSelf();
-    }
-
-    @Override // vm8
-    public final void a(int i) {
-        this.a.setAlpha(i);
-        b();
-        c();
-    }
-
-    public final void b() {
-        this.f.setAlpha((int) ((1.0f - this.d.e) * this.c));
-    }
-
-    public final void c() {
-        this.h.setAlpha((int) ((1.0f - this.d.e) * this.c));
-    }
-
-    public final void d(boolean z, boolean z2) {
-        this.d.a(z, z2);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        this.a.draw(canvas);
-        ct3.b(canvas, this.f, 1.0f - this.d.e);
-        if (this.n != null) {
-            canvas.save();
-            canvas.translate(pm.M(44.0f) + bounds.left, pm.M(13.66f) + bounds.top);
-            this.n.draw(canvas);
-            canvas.restore();
-        }
-    }
-
-    public final void e(int i) {
-        if (this.s != i) {
-            this.s = i;
-            this.h.setColor(i);
-            this.f.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
-            c();
-        }
-    }
-
-    @Override // vm8, android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        float exactCenterY = rect.exactCenterY();
-        float M = pm.M(22.33f) + rect.left;
-        pm.M(27.0f);
-        ct3.d(this.f, M, exactCenterY, 17);
-        int width = rect.width() - pm.M(56.0f);
-        if (this.n == null || this.r != width) {
-            this.r = width;
-            this.n = new StaticLayout(rf6.M0(2131746715, null), this.h, width, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        }
-    }
-
-    @Override // ka4
-    public final void G0(float f, int i) {
     }
 }

@@ -1,31 +1,43 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.camera.CameraController;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class d8b implements RequestDelegate {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class d8b implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ t8b c;
-    public final /* synthetic */ yjf d;
+    public final /* synthetic */ f8b b;
 
-    public /* synthetic */ d8b(t8b t8bVar, long j, yjf yjfVar, byte b) {
+    public /* synthetic */ d8b(f8b f8bVar, byte b) {
         this.a = b;
-        this.c = t8bVar;
-        this.b = j;
-        this.d = yjfVar;
+        this.b = f8bVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, jxb jxbVar) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        f8b f8bVar = this.b;
+        switch (b) {
             case 0:
-                pm.h3(new a69((Object) this, (Object) tLObject, this.b, this.d, (byte) 11));
+                e9b e9bVar = f8bVar.a;
+                e09 e09Var = e9bVar.G0;
+                if (e09Var != null) {
+                    e09Var.f(false);
+                }
+                if (e9bVar.U1 && e9bVar.V1 && e9bVar.F0 != null) {
+                    e9bVar.j0(false);
+                    CameraController.getInstance().stopVideoRecording(e9bVar.F0.getCameraSessionRecording(), false, false);
+                    break;
+                }
+                break;
+            case 1:
+                f8bVar.a.J(1, true);
+                break;
+            case 2:
+                f8bVar.a.J(1, true);
                 break;
             default:
-                pm.h3(new a69((Object) this, (Object) tLObject, this.b, (Object) this.d, (byte) 12));
+                f8bVar.a.J(1, true);
                 break;
         }
     }

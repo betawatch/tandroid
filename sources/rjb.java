@@ -1,49 +1,26 @@
 // default package
 
-import java.nio.ByteBuffer;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class rjb extends g2 {
-    public static final /* synthetic */ lh3 f;
-    public static final /* synthetic */ lh3 h;
-    public long[] e;
+public final class rjb extends sib {
+    public cvb invite;
 
-    static {
-        ma4 ma4Var = new ma4(rjb.class, "SyncSampleBox.java");
-        ma4Var.e(ma4Var.d("getSampleNumber", "com.coremedia.iso.boxes.SyncSampleBox", "", "", "[J"));
-        f = ma4Var.e(ma4Var.d("toString", "com.coremedia.iso.boxes.SyncSampleBox", "", "", "java.lang.String"));
-        h = ma4Var.e(ma4Var.d("setSampleNumber", "com.coremedia.iso.boxes.SyncSampleBox", "[J", "sampleNumber", "void"));
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channelAdminLogEventActionExportedInviteDelete";
     }
 
-    @Override // g2, y1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = j7h.a(i1i.g(byteBuffer));
-        this.e = new long[a];
-        for (int i = 0; i < a; i++) {
-            this.e[i] = i1i.g(byteBuffer);
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.invite = cvb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
-    @Override // g2, y1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.e.length);
-        for (long j : this.e) {
-            byteBuffer.putInt((int) j);
-        }
-    }
-
-    @Override // y1
-    public final long getContentSize() {
-        return (this.e.length << 2) + 8;
-    }
-
-    public final String toString() {
-        sca b = ma4.b(f, this, this);
-        ng9.a().getClass();
-        ng9.b(b);
-        return loa.l(new StringBuilder("SyncSampleBox[entryCount="), this.e.length, "]");
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1515256996);
+        this.invite.serializeToStream(outputSerializedData);
     }
 }

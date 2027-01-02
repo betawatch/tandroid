@@ -21,11 +21,11 @@ import android.widget.Spinner;
 import android.widget.SpinnerAdapter;
 import android.widget.ThemedSpinnerAdapter;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class tr extends Spinner {
     public static final int[] r = {R.attr.spinnerMode};
-    public final dx4 a;
+    public final jv4 a;
     public final Context b;
     public final hr c;
     public SpinnerAdapter d;
@@ -46,14 +46,14 @@ public final class tr extends Spinner {
         super(context, attributeSet, org.telegram.messenger.beta.R.attr.spinnerStyle);
         TypedArray typedArray;
         this.n = new Rect();
-        xxe.a(getContext(), this);
-        int[] iArr = v69.v;
-        c27 I = c27.I(context, attributeSet, iArr, org.telegram.messenger.beta.R.attr.spinnerStyle);
-        TypedArray typedArray2 = (TypedArray) I.c;
-        this.a = new dx4(this);
+        bye.a(getContext(), this);
+        int[] iArr = i39.v;
+        lu6 J0 = lu6.J0(context, attributeSet, iArr, org.telegram.messenger.beta.R.attr.spinnerStyle);
+        TypedArray typedArray2 = (TypedArray) J0.c;
+        this.a = new jv4(this);
         int resourceId = typedArray2.getResourceId(4, 0);
         if (resourceId != 0) {
-            this.b = new gx2(context, resourceId);
+            this.b = new hw2(context, resourceId);
         } else {
             this.b = context;
         }
@@ -94,11 +94,11 @@ public final class tr extends Spinner {
             mrVar.c = typedArray2.getString(2);
         } else if (i == 1) {
             qr qrVar = new qr(this, this.b, attributeSet);
-            c27 I2 = c27.I(this.b, attributeSet, iArr, org.telegram.messenger.beta.R.attr.spinnerStyle);
-            this.h = ((TypedArray) I2.c).getLayoutDimension(3, -2);
-            qrVar.j(I2.B(1));
+            lu6 J02 = lu6.J0(this.b, attributeSet, iArr, org.telegram.messenger.beta.R.attr.spinnerStyle);
+            this.h = ((TypedArray) J02.c).getLayoutDimension(3, -2);
+            qrVar.i(J02.D0(1));
             qrVar.W = typedArray2.getString(2);
-            I2.N();
+            J02.O0();
             this.f = qrVar;
             this.c = new hr(this, this, qrVar);
         }
@@ -108,7 +108,7 @@ public final class tr extends Spinner {
             arrayAdapter.setDropDownViewResource(org.telegram.messenger.beta.R.layout.support_simple_spinner_dropdown_item);
             setAdapter((SpinnerAdapter) arrayAdapter);
         }
-        I.N();
+        J0.O0();
         this.e = true;
         SpinnerAdapter spinnerAdapter = this.d;
         if (spinnerAdapter != null) {
@@ -153,9 +153,9 @@ public final class tr extends Spinner {
     @Override // android.view.ViewGroup, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        dx4 dx4Var = this.a;
-        if (dx4Var != null) {
-            dx4Var.b();
+        jv4 jv4Var = this.a;
+        if (jv4Var != null) {
+            jv4Var.b();
         }
     }
 
@@ -168,7 +168,7 @@ public final class tr extends Spinner {
     @Override // android.widget.Spinner
     public int getDropDownVerticalOffset() {
         sr srVar = this.f;
-        return srVar != null ? srVar.o() : super.getDropDownVerticalOffset();
+        return srVar != null ? srVar.n() : super.getDropDownVerticalOffset();
     }
 
     @Override // android.widget.Spinner
@@ -183,7 +183,7 @@ public final class tr extends Spinner {
     @Override // android.widget.Spinner
     public Drawable getPopupBackground() {
         sr srVar = this.f;
-        return srVar != null ? srVar.h() : super.getPopupBackground();
+        return srVar != null ? srVar.f() : super.getPopupBackground();
     }
 
     @Override // android.widget.Spinner
@@ -198,17 +198,17 @@ public final class tr extends Spinner {
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        dx4 dx4Var = this.a;
-        if (dx4Var != null) {
-            return dx4Var.f();
+        jv4 jv4Var = this.a;
+        if (jv4Var != null) {
+            return jv4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        dx4 dx4Var = this.a;
-        if (dx4Var != null) {
-            return dx4Var.g();
+        jv4 jv4Var = this.a;
+        if (jv4Var != null) {
+            return jv4Var.g();
         }
         return null;
     }
@@ -269,7 +269,7 @@ public final class tr extends Spinner {
         if (srVar.a()) {
             return true;
         }
-        srVar.n(kr.b(this), kr.a(this));
+        srVar.m(kr.b(this), kr.a(this));
         return true;
     }
 
@@ -295,25 +295,25 @@ public final class tr extends Spinner {
             if (theme != null && (spinnerAdapter instanceof ThemedSpinnerAdapter)) {
                 lr.a((ThemedSpinnerAdapter) spinnerAdapter, theme);
             }
-            srVar.p(nrVar);
+            srVar.o(nrVar);
         }
     }
 
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        dx4 dx4Var = this.a;
-        if (dx4Var != null) {
-            dx4Var.i();
+        jv4 jv4Var = this.a;
+        if (jv4Var != null) {
+            jv4Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        dx4 dx4Var = this.a;
-        if (dx4Var != null) {
-            dx4Var.j(i);
+        jv4 jv4Var = this.a;
+        if (jv4Var != null) {
+            jv4Var.j(i);
         }
     }
 
@@ -323,7 +323,7 @@ public final class tr extends Spinner {
         if (srVar == null) {
             super.setDropDownHorizontalOffset(i);
         } else {
-            srVar.m(i);
+            srVar.l(i);
             srVar.c(i);
         }
     }
@@ -332,7 +332,7 @@ public final class tr extends Spinner {
     public void setDropDownVerticalOffset(int i) {
         sr srVar = this.f;
         if (srVar != null) {
-            srVar.l(i);
+            srVar.k(i);
         } else {
             super.setDropDownVerticalOffset(i);
         }
@@ -351,7 +351,7 @@ public final class tr extends Spinner {
     public void setPopupBackgroundDrawable(Drawable drawable) {
         sr srVar = this.f;
         if (srVar != null) {
-            srVar.j(drawable);
+            srVar.i(drawable);
         } else {
             super.setPopupBackgroundDrawable(drawable);
         }
@@ -359,30 +359,30 @@ public final class tr extends Spinner {
 
     @Override // android.widget.Spinner
     public void setPopupBackgroundResource(int i) {
-        setPopupBackgroundDrawable(h1h.a(getPopupContext(), i));
+        setPopupBackgroundDrawable(a1h.a(getPopupContext(), i));
     }
 
     @Override // android.widget.Spinner
     public void setPrompt(CharSequence charSequence) {
         sr srVar = this.f;
         if (srVar != null) {
-            srVar.i(charSequence);
+            srVar.g(charSequence);
         } else {
             super.setPrompt(charSequence);
         }
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        dx4 dx4Var = this.a;
-        if (dx4Var != null) {
-            dx4Var.p(colorStateList);
+        jv4 jv4Var = this.a;
+        if (jv4Var != null) {
+            jv4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        dx4 dx4Var = this.a;
-        if (dx4Var != null) {
-            dx4Var.q(mode);
+        jv4 jv4Var = this.a;
+        if (jv4Var != null) {
+            jv4Var.q(mode);
         }
     }
 }

@@ -11,7 +11,7 @@ import java.util.concurrent.TimeoutException;
 import java.util.concurrent.locks.LockSupport;
 import java.util.logging.Level;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract class o2 extends u2 {
     public static void h(o2 o2Var, boolean z) {
@@ -85,11 +85,11 @@ public abstract class o2 extends u2 {
         return obj;
     }
 
-    public static Object k(ib6 ib6Var) {
+    public static Object k(f96 f96Var) {
         Object obj;
         Throwable d;
-        if (ib6Var instanceof m2) {
-            Object obj2 = ((o2) ib6Var).a;
+        if (f96Var instanceof m2) {
+            Object obj2 = ((o2) f96Var).a;
             if (obj2 instanceof h2) {
                 h2 h2Var = (h2) obj2;
                 if (h2Var.a) {
@@ -99,10 +99,10 @@ public abstract class o2 extends u2 {
             Objects.requireNonNull(obj2);
             return obj2;
         }
-        if ((ib6Var instanceof u2) && (d = ((u2) ib6Var).d()) != null) {
+        if ((f96Var instanceof u2) && (d = ((u2) f96Var).d()) != null) {
             return new k2(d);
         }
-        boolean isCancelled = ib6Var.isCancelled();
+        boolean isCancelled = f96Var.isCancelled();
         boolean z = true;
         if ((!u2.f) && isCancelled) {
             h2 h2Var2 = h2.d;
@@ -113,7 +113,7 @@ public abstract class o2 extends u2 {
         while (true) {
             try {
                 try {
-                    obj = ib6Var.get();
+                    obj = f96Var.get();
                     break;
                 } catch (InterruptedException unused) {
                     z2 = z;
@@ -130,12 +130,12 @@ public abstract class o2 extends u2 {
                 if (isCancelled) {
                     return new h2(false, e2);
                 }
-                return new k2(new IllegalArgumentException("get() threw CancellationException, despite reporting isCancelled() == false: " + ib6Var, e2));
+                return new k2(new IllegalArgumentException("get() threw CancellationException, despite reporting isCancelled() == false: " + f96Var, e2));
             } catch (ExecutionException e3) {
                 if (!isCancelled) {
                     return new k2(e3.getCause());
                 }
-                return new h2(false, new IllegalArgumentException("get() did not throw CancellationException, despite reporting isCancelled() == true: " + ib6Var, e3));
+                return new h2(false, new IllegalArgumentException("get() did not throw CancellationException, despite reporting isCancelled() == true: " + f96Var, e3));
             } catch (Exception e4) {
                 e = e4;
                 return new k2(e);
@@ -147,14 +147,14 @@ public abstract class o2 extends u2 {
         if (!isCancelled) {
             return obj == null ? u2.d : obj;
         }
-        return new h2(false, new IllegalArgumentException("get() did not throw CancellationException, despite reporting isCancelled() == true: " + ib6Var));
+        return new h2(false, new IllegalArgumentException("get() did not throw CancellationException, despite reporting isCancelled() == true: " + f96Var));
     }
 
-    @Override // ib6
+    @Override // f96
     public final void b(Runnable runnable, Executor executor) {
         l2 l2Var;
         l2 l2Var2 = l2.d;
-        a7i.l(executor, "Executor was null.");
+        d7i.l(executor, "Executor was null.");
         if (!isDone() && (l2Var = this.b) != l2Var2) {
             l2 l2Var3 = new l2(runnable, executor);
             do {
@@ -189,12 +189,12 @@ public abstract class o2 extends u2 {
                 if (!(obj instanceof i2)) {
                     break;
                 }
-                ib6 ib6Var = ((i2) obj).b;
-                if (!(ib6Var instanceof m2)) {
-                    ib6Var.cancel(z);
+                f96 f96Var = ((i2) obj).b;
+                if (!(f96Var instanceof m2)) {
+                    f96Var.cancel(z);
                     break;
                 }
-                this = (o2) ib6Var;
+                this = (o2) f96Var;
                 obj = this.a;
                 if (!(obj == null) && !(obj instanceof i2)) {
                     break;
@@ -303,10 +303,10 @@ public abstract class o2 extends u2 {
                 t2 t2Var3 = new t2();
                 z = true;
                 while (true) {
-                    bzg bzgVar = u2.h;
-                    bzgVar.f(t2Var3, t2Var2);
+                    uyg uygVar = u2.h;
+                    uygVar.f(t2Var3, t2Var2);
                     j2 = j3;
-                    if (!bzgVar.c(this, t2Var2, t2Var3)) {
+                    if (!uygVar.c(this, t2Var2, t2Var3)) {
                         t2Var2 = this.c;
                         if (t2Var2 == t2Var) {
                             break;
@@ -338,7 +338,7 @@ public abstract class o2 extends u2 {
                     String obj3 = timeUnit.toString();
                     Locale locale = Locale.ROOT;
                     String lowerCase = obj3.toLowerCase(locale);
-                    StringBuilder o = qp8.o(j, "Waited ", " ");
+                    StringBuilder o = qm8.o(j, "Waited ", " ");
                     o.append(timeUnit.toString().toLowerCase(locale));
                     String sb = o.toString();
                     if (nanos + 1000 < j2) {
@@ -355,14 +355,14 @@ public abstract class o2 extends u2 {
                             concat = str.concat(" ");
                         }
                         if (z2) {
-                            concat = qp8.n(nanos2, concat, " nanoseconds ");
+                            concat = qm8.n(nanos2, concat, " nanoseconds ");
                         }
                         sb = concat.concat("delay)");
                     }
                     if (isDone()) {
                         throw new TimeoutException(sb.concat(" but future completed as timeout expired"));
                     }
-                    throw new TimeoutException(zo6.o(sb, " for ", o2Var));
+                    throw new TimeoutException(tm6.p(sb, " for ", o2Var));
                 }
                 Object obj4 = this.a;
                 if ((obj4 != null ? z : false) && (!(obj4 instanceof i2))) {
@@ -423,22 +423,22 @@ public abstract class o2 extends u2 {
         return true;
     }
 
-    public final boolean o(ib6 ib6Var) {
+    public final boolean o(f96 f96Var) {
         k2 k2Var;
-        ib6Var.getClass();
+        f96Var.getClass();
         Object obj = this.a;
         if (obj == null) {
-            if (ib6Var.isDone()) {
-                if (u2.h.b(this, null, k(ib6Var))) {
+            if (f96Var.isDone()) {
+                if (u2.h.b(this, null, k(f96Var))) {
                     h(this, false);
                     return true;
                 }
                 return false;
             }
-            i2 i2Var = new i2(this, ib6Var);
+            i2 i2Var = new i2(this, f96Var);
             if (u2.h.b(this, null, i2Var)) {
                 try {
-                    ib6Var.b(i2Var, mq3.a);
+                    f96Var.b(i2Var, dp3.a);
                     return true;
                 } catch (Throwable th) {
                     try {
@@ -453,7 +453,7 @@ public abstract class o2 extends u2 {
             obj = this.a;
         }
         if (obj instanceof h2) {
-            ib6Var.cancel(((h2) obj).a);
+            f96Var.cancel(((h2) obj).a);
         }
         return false;
     }
@@ -486,12 +486,12 @@ public abstract class o2 extends u2 {
             Object obj = this.a;
             if (obj instanceof i2) {
                 sb.append(", setFuture=[");
-                ib6 ib6Var = ((i2) obj).b;
+                f96 f96Var = ((i2) obj).b;
                 try {
-                    if (ib6Var == this) {
+                    if (f96Var == this) {
                         sb.append("this future");
                     } else {
-                        sb.append(ib6Var);
+                        sb.append(f96Var);
                     }
                 } catch (Throwable th) {
                     if ((th instanceof Error) && !(th instanceof StackOverflowError)) {
@@ -514,7 +514,7 @@ public abstract class o2 extends u2 {
                     str = "Exception thrown from implementation: " + th2.getClass();
                 }
                 if (str != null) {
-                    qp8.A(", info=[", str, "]", sb);
+                    qm8.A(", info=[", str, "]", sb);
                 }
             }
             if (isDone()) {
@@ -542,9 +542,9 @@ public abstract class o2 extends u2 {
             if (t2Var2 != t2Var) {
                 t2 t2Var3 = new t2();
                 do {
-                    bzg bzgVar = u2.h;
-                    bzgVar.f(t2Var3, t2Var2);
-                    if (bzgVar.c(this, t2Var2, t2Var3)) {
+                    uyg uygVar = u2.h;
+                    uygVar.f(t2Var3, t2Var2);
+                    if (uygVar.c(this, t2Var2, t2Var3)) {
                         do {
                             LockSupport.park(this);
                             if (!Thread.interrupted()) {

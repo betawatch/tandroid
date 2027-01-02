@@ -8,7 +8,7 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class amf extends TLObject {
     public static final /* synthetic */ int C = 0;
@@ -25,36 +25,36 @@ public final class amf extends TLObject {
     public int l;
     public int m;
     public long o;
-    public hl2 r;
+    public lk2 r;
     public FloatBuffer s;
     public FloatBuffer t;
     public tn u;
     public float v;
     public SurfaceTexture z;
 
-    public static ArrayList a(bbb bbbVar) {
-        if (bbbVar == null || bbbVar.T == null) {
+    public static ArrayList a(s5b s5bVar) {
+        if (s5bVar == null || s5bVar.T == null) {
             return null;
         }
         ArrayList arrayList = new ArrayList();
-        for (int i = 0; i < bbbVar.T.size(); i++) {
-            bbb bbbVar2 = (bbb) bbbVar.T.get(i);
+        for (int i = 0; i < s5bVar.T.size(); i++) {
+            s5b s5bVar2 = (s5b) s5bVar.T.get(i);
             amf amfVar = new amf();
             amfVar.e = 1.0f;
             amfVar.f = 0L;
             amfVar.i = true;
-            amfVar.b = bbbVar2.K;
-            amfVar.c = bbbVar2.Y;
-            amfVar.d = bbbVar2.L.getAbsolutePath();
-            amfVar.e = bbbVar2.P;
-            amfVar.i = bbbVar2.U;
-            amfVar.f = bbbVar2.X;
-            amfVar.j = bbbVar2.V;
-            amfVar.k = bbbVar2.W;
-            amfVar.l = bbbVar2.k0;
-            amfVar.m = bbbVar2.l0;
-            amfVar.o = bbbVar2.h0;
-            amfVar.r = (hl2) bbbVar.S.e.get(i);
+            amfVar.b = s5bVar2.K;
+            amfVar.c = s5bVar2.Y;
+            amfVar.d = s5bVar2.L.getAbsolutePath();
+            amfVar.e = s5bVar2.P;
+            amfVar.i = s5bVar2.U;
+            amfVar.f = s5bVar2.X;
+            amfVar.j = s5bVar2.V;
+            amfVar.k = s5bVar2.W;
+            amfVar.l = s5bVar2.k0;
+            amfVar.m = s5bVar2.l0;
+            amfVar.o = s5bVar2.h0;
+            amfVar.r = (lk2) s5bVar.S.e.get(i);
             arrayList.add(amfVar);
         }
         return arrayList;

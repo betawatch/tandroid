@@ -1,44 +1,63 @@
 // default package
 
-import android.os.Handler;
-import j$.util.Objects;
+import android.os.SystemClock;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.LaunchActivity;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class zq9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jr9 b;
-    public final /* synthetic */ et9 c;
-    public final /* synthetic */ long d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class zq9 extends FrameLayout {
+    public final fvf a;
+    public boolean b;
+    public boolean c;
+    public final long d;
+    public final wq9 e;
+    public final /* synthetic */ ar9 f;
 
-    public /* synthetic */ zq9(jr9 jr9Var, et9 et9Var, long j, byte b) {
-        this.a = b;
-        this.b = jr9Var;
-        this.c = et9Var;
-        this.d = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zq9(ar9 ar9Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.f = ar9Var;
+        this.c = true;
+        this.d = SystemClock.elapsedRealtime();
+        this.e = new wq9(this, (byte) 1);
+        setBackgroundColor(-16777216);
+        ha1 ha1Var = new ha1(launchActivity);
+        addView(ha1Var, f2i.c(-1.0f, -1));
+        fvf fvfVar = new fvf(launchActivity, false, false, false, false);
+        this.a = fvfVar;
+        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
+        evf evfVar = fvfVar.d;
+        evfVar.setScalingType(scalingType);
+        fvfVar.e0 = (byte) 0;
+        evfVar.setRotateTextureWithScreen(true);
+        evfVar.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
+        View view = fvfVar.h;
+        if (view != null) {
+            view.setVisibility(8);
+        }
+        addView(fvfVar, f2i.c(-1.0f, -1));
+        jc2 c = ar9.c();
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (c == null || sharedInstance == null || sharedInstance.getChat() == null) {
+            return;
+        }
+        sharedInstance.getAccount();
+        ha1Var.a(sharedInstance.getChat());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                jr9 jr9Var = this.b;
-                jr9Var.c.post(new zq9(jr9Var, this.c, this.d, (byte) 1));
-                break;
-            default:
-                jr9 jr9Var2 = this.b;
-                et9 et9Var = this.c;
-                long j = this.d;
-                if (jr9Var2.V && jr9Var2.F == et9Var) {
-                    jr9Var2.j.b("camera switch first preview frame: path=DUAL_ACTIVE, totalElapsedMs=" + jr9.y(j));
-                    kt9 kt9Var = (kt9) jr9Var2.k.b;
-                    Handler handler = kt9Var.i;
-                    lh3 lh3Var = kt9Var.d;
-                    Objects.requireNonNull(lh3Var);
-                    handler.post(new bt9(lh3Var, (byte) 0));
-                    break;
-                }
-                break;
+    public final void a() {
+        boolean a = this.f.b.a(this.d);
+        if (this.c == a) {
+            return;
         }
+        this.c = a;
+        fvf fvfVar = this.a;
+        fvfVar.animate().cancel();
+        qm8.t(fvfVar.animate(), a ? 1.0f : 0.0f, 200L);
     }
 }

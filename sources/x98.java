@@ -1,113 +1,591 @@
 // default package
 
+import android.net.Uri;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.Serializable;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.RtcCertificatePem;
-import org.webrtc.SessionDescription;
+import java.util.Locale;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class x98 implements NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativePointerRunnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PeerConnection b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class x98 {
+    public static volatile x98 j;
+    public final boolean a;
+    public final HashMap b;
+    public final HashMap c;
+    public final HashMap d;
+    public final Object e;
+    public Object f;
+    public Serializable g;
+    public Serializable h;
+    public Serializable i;
 
-    public /* synthetic */ x98(PeerConnection peerConnection, byte b) {
-        this.a = b;
-        this.b = peerConnection;
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
-    public final Object call() {
-        PeerConnection.PeerConnectionState lambda$connectionState$43;
-        PeerConnection.IceConnectionState lambda$iceConnectionState$42;
-        SessionDescription lambda$getRemoteDescription$1;
-        Long lambda$getNativePeerConnection$49;
-        List lambda$getSenders$21;
-        PeerConnection.SignalingState lambda$signalingState$41;
-        List lambda$getTransceivers$23;
-        PeerConnection.IceGatheringState lambda$iceGatheringState$44;
-        List lambda$getReceivers$22;
-        SessionDescription lambda$getLocalDescription$0;
-        RtcCertificatePem lambda$getCertificate$2;
-        byte b = this.a;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 0:
-                lambda$connectionState$43 = peerConnection.lambda$connectionState$43();
-                return lambda$connectionState$43;
-            case 1:
-            case 2:
-            case 6:
-            case 7:
-            default:
-                lambda$getCertificate$2 = peerConnection.lambda$getCertificate$2();
-                return lambda$getCertificate$2;
-            case 3:
-                lambda$iceConnectionState$42 = peerConnection.lambda$iceConnectionState$42();
-                return lambda$iceConnectionState$42;
-            case 4:
-                lambda$getRemoteDescription$1 = peerConnection.lambda$getRemoteDescription$1();
-                return lambda$getRemoteDescription$1;
-            case 5:
-                lambda$getNativePeerConnection$49 = peerConnection.lambda$getNativePeerConnection$49();
-                return lambda$getNativePeerConnection$49;
-            case 8:
-                lambda$getSenders$21 = peerConnection.lambda$getSenders$21();
-                return lambda$getSenders$21;
-            case 9:
-                lambda$signalingState$41 = peerConnection.lambda$signalingState$41();
-                return lambda$signalingState$41;
-            case 10:
-                lambda$getTransceivers$23 = peerConnection.lambda$getTransceivers$23();
-                return lambda$getTransceivers$23;
-            case 11:
-                lambda$iceGatheringState$44 = peerConnection.lambda$iceGatheringState$44();
-                return lambda$iceGatheringState$44;
-            case 12:
-                lambda$getReceivers$22 = peerConnection.lambda$getReceivers$22();
-                return lambda$getReceivers$22;
-            case 13:
-                lambda$getLocalDescription$0 = peerConnection.lambda$getLocalDescription$0();
-                return lambda$getLocalDescription$0;
+    public x98() {
+        InputStream inputStream;
+        ByteArrayOutputStream byteArrayOutputStream;
+        this.a = false;
+        ByteArrayOutputStream byteArrayOutputStream2 = null;
+        try {
+            inputStream = a.b.getAssets().open("PhoneFormats.dat");
+            try {
+                try {
+                    byteArrayOutputStream = new ByteArrayOutputStream();
+                } catch (Exception e) {
+                    e = e;
+                }
+            } catch (Throwable th) {
+                th = th;
+            }
+            try {
+                byte[] bArr = new byte[1024];
+                while (true) {
+                    int read = inputStream.read(bArr, 0, 1024);
+                    if (read == -1) {
+                        break;
+                    } else {
+                        byteArrayOutputStream.write(bArr, 0, read);
+                    }
+                }
+                byte[] byteArray = byteArrayOutputStream.toByteArray();
+                this.e = byteArray;
+                ByteBuffer wrap = ByteBuffer.wrap(byteArray);
+                this.f = wrap;
+                wrap.order(ByteOrder.LITTLE_ENDIAN);
+                try {
+                    byteArrayOutputStream.close();
+                } catch (Exception e2) {
+                    xc4.g(e2, true);
+                }
+                try {
+                    inputStream.close();
+                } catch (Exception e3) {
+                    xc4.g(e3, true);
+                }
+                this.g = Locale.getDefault().getCountry().toLowerCase();
+                this.b = new HashMap(jq7.d4);
+                this.c = new HashMap(jq7.d4);
+                this.d = new HashMap(10);
+                this.i = new HashMap(jq7.d4);
+                int l = l(0);
+                int i = 4;
+                int i2 = (l * 12) + 4;
+                for (int i3 = 0; i3 < l; i3++) {
+                    String m = m(i);
+                    String m2 = m(i + 4);
+                    int l2 = l(i + 8) + i2;
+                    i += 12;
+                    if (m2.equals((String) this.g)) {
+                        this.h = m;
+                    }
+                    ((HashMap) this.i).put(m2, m);
+                    this.b.put(m, Integer.valueOf(l2));
+                    ArrayList arrayList = (ArrayList) this.c.get(m);
+                    if (arrayList == null) {
+                        arrayList = new ArrayList();
+                        this.c.put(m, arrayList);
+                    }
+                    arrayList.add(m2);
+                }
+                String str = (String) this.h;
+                if (str != null) {
+                    a(str);
+                }
+                this.a = true;
+            } catch (Exception e4) {
+                e = e4;
+                byteArrayOutputStream2 = byteArrayOutputStream;
+                e.printStackTrace();
+                if (byteArrayOutputStream2 != null) {
+                    try {
+                        byteArrayOutputStream2.close();
+                    } catch (Exception e5) {
+                        xc4.g(e5, true);
+                    }
+                }
+                if (inputStream != null) {
+                    try {
+                        inputStream.close();
+                    } catch (Exception e6) {
+                        xc4.g(e6, true);
+                    }
+                }
+            } catch (Throwable th2) {
+                th = th2;
+                byteArrayOutputStream2 = byteArrayOutputStream;
+                if (byteArrayOutputStream2 != null) {
+                    try {
+                        byteArrayOutputStream2.close();
+                    } catch (Exception e7) {
+                        xc4.g(e7, true);
+                    }
+                }
+                if (inputStream == null) {
+                    throw th;
+                }
+                try {
+                    inputStream.close();
+                    throw th;
+                } catch (Exception e8) {
+                    xc4.g(e8, true);
+                    throw th;
+                }
+            }
+        } catch (Exception e9) {
+            e = e9;
+            inputStream = null;
+        } catch (Throwable th3) {
+            th = th3;
+            inputStream = null;
         }
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
-    public final void run() {
-        byte b = this.a;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 1:
-                peerConnection.lambda$stopRtcEventLog$40();
+    public static x98 g() {
+        x98 x98Var;
+        x98 x98Var2 = j;
+        if (x98Var2 != null) {
+            return x98Var2;
+        }
+        synchronized (x98.class) {
+            x98Var = j;
+            if (x98Var == null) {
+                x98Var = new x98();
+                j = x98Var;
+            }
+        }
+        return x98Var;
+    }
+
+    public static String i(String str, boolean z) {
+        if (str == null) {
+            return null;
+        }
+        StringBuilder sb = new StringBuilder(str);
+        String str2 = z ? "0123456789+" : "0123456789";
+        for (int length = sb.length() - 1; length >= 0; length--) {
+            if (!str2.contains(sb.substring(length, length + 1))) {
+                sb.deleteCharAt(length);
+            }
+        }
+        return sb.toString();
+    }
+
+    public static void j(String str, String str2, HashMap hashMap) {
+        if (!hashMap.containsKey(str) || str2.equals(hashMap.get(str))) {
+            hashMap.put(str, str2);
+            return;
+        }
+        throw u18.b("The group ID " + str + " is associated with more than one pathway from variants", null);
+    }
+
+    public final sa1 a(String str) {
+        Integer num;
+        x98 x98Var = this;
+        HashMap hashMap = x98Var.d;
+        sa1 sa1Var = (sa1) hashMap.get(str);
+        if (sa1Var != null || (num = (Integer) x98Var.b.get(str)) == null) {
+            return sa1Var;
+        }
+        byte[] bArr = (byte[]) x98Var.e;
+        int intValue = num.intValue();
+        sa1 sa1Var2 = new sa1();
+        sa1Var2.a = new ArrayList();
+        sa1Var2.b = "";
+        sa1Var2.c = new ArrayList();
+        sa1Var2.d = new ArrayList();
+        sa1Var2.e = new ArrayList();
+        sa1Var2.b = str;
+        sa1Var2.a = (ArrayList) x98Var.c.get(str);
+        hashMap.put(str, sa1Var2);
+        short k = x98Var.k(intValue);
+        short k2 = x98Var.k(intValue + 4);
+        short k3 = x98Var.k(intValue + 8);
+        int i = intValue + 12;
+        ArrayList arrayList = new ArrayList(5);
+        while (true) {
+            String m = x98Var.m(i);
+            if (m.length() == 0) {
                 break;
-            case 6:
-                peerConnection.lambda$close$45();
+            }
+            arrayList.add(m);
+            i += m.length() + 1;
+        }
+        sa1Var2.c = arrayList;
+        int i2 = i + 1;
+        ArrayList arrayList2 = new ArrayList(5);
+        while (true) {
+            String m2 = x98Var.m(i2);
+            if (m2.length() == 0) {
                 break;
-            default:
-                peerConnection.lambda$restartIce$9();
+            }
+            arrayList2.add(m2);
+            i2 += m2.length() + 1;
+        }
+        sa1Var2.d = arrayList2;
+        ArrayList arrayList3 = new ArrayList(k3);
+        int i3 = intValue + k;
+        int i4 = i3;
+        int i5 = 0;
+        while (i5 < k3) {
+            or9 or9Var = new or9();
+            or9Var.b = new ArrayList();
+            or9Var.a = x98Var.k(i4);
+            short k4 = x98Var.k(i4 + 2);
+            i4 += 4;
+            ArrayList arrayList4 = new ArrayList(k4);
+            int i6 = 0;
+            while (i6 < k4) {
+                y98 y98Var = new y98();
+                y98Var.a = x98Var.l(i4);
+                y98Var.b = x98Var.l(i4 + 4);
+                byte b = bArr[i4 + 8];
+                y98Var.c = bArr[i4 + 9];
+                byte b2 = bArr[i4 + 10];
+                byte b3 = bArr[i4 + 11];
+                y98Var.d = bArr[i4 + 12];
+                byte b4 = bArr[i4 + 13];
+                short k5 = x98Var.k(i4 + 14);
+                i4 += 16;
+                String m3 = x98Var.m(i3 + k2 + k5);
+                y98Var.e = m3;
+                int indexOf = m3.indexOf("[[");
+                if (indexOf != -1) {
+                    y98Var.e = y98Var.e.substring(0, indexOf).concat(y98Var.e.substring(y98Var.e.indexOf("]]") + 2));
+                }
+                arrayList4.add(y98Var);
+                i6++;
+                x98Var = this;
+            }
+            or9Var.b = arrayList4;
+            arrayList3.add(or9Var);
+            i5++;
+            x98Var = this;
+        }
+        sa1Var2.e = arrayList3;
+        return sa1Var2;
+    }
+
+    public final xp5 b(List list, HashMap hashMap) {
+        boolean z;
+        x98 x98Var;
+        ArrayList arrayList = new ArrayList();
+        HashMap hashMap2 = new HashMap();
+        HashMap hashMap3 = new HashMap();
+        int i = 0;
+        while (true) {
+            int size = list.size();
+            z = this.a;
+            String str = null;
+            if (i >= size) {
                 break;
+            }
+            ui5 ui5Var = (ui5) list.get(i);
+            Uri uri = ui5Var.a;
+            cj5 cj5Var = new cj5(ui5Var.b, ui5Var.e, ui5Var.d);
+            if (z && (str = (String) hashMap.get(ui5Var.c)) == null) {
+                x98Var = this;
+            } else {
+                Uri uri2 = ui5Var.a;
+                x98Var = this;
+                x98Var.h(uri2, str, i, arrayList, cj5Var, hashMap2, hashMap3);
+            }
+            i++;
+            this = x98Var;
+        }
+        x98 x98Var2 = this;
+        if (z) {
+            dj5 dj5Var = (dj5) ((xp5) x98Var2.f).get(0);
+            dj5Var.getClass();
+            jq5 a = dj5Var.a();
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                if (!((dj5) arrayList.get(i2)).a().equals(a)) {
+                    throw u18.b("The set of available pathway IDs of a rendition redundant group is inconsistent with variant redundant groups", null);
+                }
+            }
+        }
+        return xp5.q(arrayList);
+    }
+
+    public final xp5 c(int i) {
+        wi5 wi5Var = (wi5) this.e;
+        d();
+        if (i == 1) {
+            xp5 xp5Var = (xp5) this.g;
+            if (xp5Var != null) {
+                return xp5Var;
+            }
+            xp5 b = b(wi5Var.f, this.b);
+            this.g = b;
+            return b;
+        }
+        if (i == 2) {
+            xp5 xp5Var2 = (xp5) this.h;
+            if (xp5Var2 != null) {
+                return xp5Var2;
+            }
+            xp5 b2 = b(wi5Var.g, this.c);
+            this.h = b2;
+            return b2;
+        }
+        if (i != 3) {
+            ld6.l("Invalid type for creating rendition redundant group list");
+            return null;
+        }
+        xp5 xp5Var3 = (xp5) this.i;
+        if (xp5Var3 != null) {
+            return xp5Var3;
+        }
+        xp5 b3 = b(wi5Var.h, this.d);
+        this.i = b3;
+        return b3;
+    }
+
+    public final void d() {
+        boolean z;
+        wi5 wi5Var = (wi5) this.e;
+        if (((xp5) this.f) == null) {
+            ArrayList arrayList = new ArrayList();
+            HashMap hashMap = new HashMap();
+            HashMap hashMap2 = new HashMap();
+            int i = 0;
+            while (true) {
+                int size = wi5Var.e.size();
+                z = this.a;
+                if (i >= size) {
+                    break;
+                }
+                vi5 vi5Var = (vi5) wi5Var.e.get(i);
+                x98 x98Var = this;
+                String h = x98Var.h(vi5Var.a, vi5Var.g, i, arrayList, new cj5(vi5Var.b, vi5Var.h, null), hashMap, hashMap2);
+                if (z) {
+                    String str = vi5Var.c;
+                    if (str != null) {
+                        j(str, h, x98Var.b);
+                    }
+                    String str2 = vi5Var.d;
+                    if (str2 != null) {
+                        j(str2, h, x98Var.c);
+                    }
+                    String str3 = vi5Var.e;
+                    if (str3 != null) {
+                        j(str3, h, x98Var.d);
+                    }
+                }
+                i++;
+                this = x98Var;
+            }
+            x98 x98Var2 = this;
+            xp5 q = xp5.q(arrayList);
+            x98Var2.f = q;
+            if (z) {
+                dj5 dj5Var = (dj5) q.get(0);
+                dj5Var.getClass();
+                jq5 a = dj5Var.a();
+                for (int i2 = 1; i2 < ((xp5) x98Var2.f).size(); i2++) {
+                    if (!((dj5) ((xp5) x98Var2.f).get(i2)).a().equals(a)) {
+                        throw u18.b("The set of available pathway IDs is inconsistent among variant redundant groups", null);
+                    }
+                }
+            }
         }
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
-    public final void run(long j) {
-        byte b = this.a;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 14:
-                peerConnection.lambda$dispose$46(j);
+    public final sa1 e(String str) {
+        sa1 sa1Var = null;
+        int i = 0;
+        while (i < 3 && i < str.length()) {
+            i++;
+            sa1Var = a(str.substring(0, i));
+            if (sa1Var != null) {
                 break;
-            default:
-                peerConnection.lambda$removeStream$18(j);
-                break;
+            }
+        }
+        return sa1Var;
+    }
+
+    public final String f(String str) {
+        String str2;
+        if (this.a) {
+            try {
+                StringBuilder sb = new StringBuilder(str);
+                for (int length = sb.length() - 1; length >= 0; length--) {
+                    if (!"0123456789+*#".contains(sb.substring(length, length + 1))) {
+                        sb.deleteCharAt(length);
+                    }
+                }
+                String sb2 = sb.toString();
+                if (sb2.startsWith("+")) {
+                    String substring = sb2.substring(1);
+                    sa1 e = e(substring);
+                    if (e != null) {
+                        return "+" + e.a(substring);
+                    }
+                } else {
+                    sa1 a = a((String) this.h);
+                    if (a != null) {
+                        ArrayList arrayList = a.d;
+                        int size = arrayList.size();
+                        int i = 0;
+                        while (true) {
+                            if (i >= size) {
+                                str2 = null;
+                                break;
+                            }
+                            Object obj = arrayList.get(i);
+                            i++;
+                            str2 = (String) obj;
+                            if (sb2.startsWith(str2)) {
+                                break;
+                            }
+                        }
+                        if (str2 == null) {
+                            return a.a(sb2);
+                        }
+                        String substring2 = sb2.substring(str2.length());
+                        sa1 e2 = e(substring2);
+                        if (e2 != null) {
+                            substring2 = e2.a(substring2);
+                        }
+                        if (substring2.length() == 0) {
+                            return str2;
+                        }
+                        return str2 + " " + substring2;
+                    }
+                }
+            } catch (Exception e3) {
+                xc4.g(e3, true);
+                return str;
+            }
+        }
+        return str;
+    }
+
+    public final String h(Uri uri, String str, int i, ArrayList arrayList, cj5 cj5Var, HashMap hashMap, HashMap hashMap2) {
+        int i2;
+        String str2;
+        Integer num = (Integer) hashMap.get(cj5Var);
+        int i3 = 1;
+        if (num == null) {
+            if (str == null) {
+                hashMap2.put(cj5Var, 1);
+                str = ".";
+            } else {
+                hashMap2.put(cj5Var, 0);
+            }
+            dj5 dj5Var = new dj5(cj5Var, str, uri, i);
+            hashMap.put(cj5Var, Integer.valueOf(arrayList.size()));
+            arrayList.add(dj5Var);
+            return str;
+        }
+        if (str == null) {
+            Integer num2 = (Integer) hashMap2.get(cj5Var);
+            num2.getClass();
+            int intValue = num2.intValue();
+            if (this.a && intValue >= 1) {
+                throw u18.b("At most one playlist URL within an HlsRedundantGroup can have an undefined pathway when Content Steering is enabled", null);
+            }
+            int i4 = intValue + 1;
+            if (i4 <= 1) {
+                d7i.c(i4, "invalid count: %s", i4 >= 0);
+                str2 = i4 == 0 ? "" : ".";
+            } else {
+                long j2 = i4;
+                int i5 = (int) j2;
+                if (i5 != j2) {
+                    throw new ArrayIndexOutOfBoundsException(tm6.o(j2, "Required array size too large: "));
+                }
+                char[] cArr = new char[i5];
+                ".".getChars(0, 1, cArr, 0);
+                while (true) {
+                    i2 = i5 - i3;
+                    if (i3 >= i2) {
+                        break;
+                    }
+                    System.arraycopy(cArr, 0, cArr, i3, i3);
+                    i3 <<= 1;
+                }
+                System.arraycopy(cArr, 0, cArr, i3, i2);
+                str2 = new String(cArr);
+            }
+            hashMap2.put(cj5Var, Integer.valueOf(i4));
+            str = str2;
+        }
+        dj5 dj5Var2 = (dj5) arrayList.get(num.intValue());
+        Uri uri2 = (Uri) dj5Var2.b.get(str);
+        if (uri2 == null || uri.equals(uri2)) {
+            dj5Var2.b.put(str, uri);
+            if (i != -1) {
+                dj5Var2.c.add(Integer.valueOf(i));
+            }
+            return str;
+        }
+        throw u18.b("Different playlist URLs are found for pathway ID " + str + " within the HlsRedundantGroup", null);
+    }
+
+    public final short k(int i) {
+        if (i + 2 > ((byte[]) this.e).length) {
+            return (short) 0;
+        }
+        ((ByteBuffer) this.f).position(i);
+        return ((ByteBuffer) this.f).getShort();
+    }
+
+    public final int l(int i) {
+        if (i + 4 > ((byte[]) this.e).length) {
+            return 0;
+        }
+        ((ByteBuffer) this.f).position(i);
+        return ((ByteBuffer) this.f).getInt();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x000f, code lost:
+    
+        if (r5 != r1) goto L10;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0011, code lost:
+    
+        return "";
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:14:0x0017, code lost:
+    
+        return new java.lang.String(r2, r5, r1);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:9:0x000e, code lost:
+    
+        r1 = r1 - r5;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final String m(int i) {
+        int i2 = i;
+        while (true) {
+            try {
+                byte[] bArr = (byte[]) this.e;
+                if (i2 >= bArr.length) {
+                    return "";
+                }
+                if (bArr[i2] == 0) {
+                    break;
+                }
+                i2++;
+            } catch (Exception e) {
+                e.printStackTrace();
+                return "";
+            }
         }
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$removeTrack$26;
-        lambda$removeTrack$26 = this.b.lambda$removeTrack$26(j);
-        return lambda$removeTrack$26;
+    public x98(wi5 wi5Var) {
+        this.e = wi5Var;
+        this.a = wi5Var.n != null;
+        this.b = new HashMap();
+        this.c = new HashMap();
+        this.d = new HashMap();
     }
 }

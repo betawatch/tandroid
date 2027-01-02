@@ -1,53 +1,41 @@
 // default package
 
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class tki extends ycg {
-    public final jo5 Z(nw7 nw7Var, String str, int i) {
-        Parcel R = R();
-        bug.b(R, nw7Var);
-        R.writeString(str);
-        R.writeInt(i);
-        Parcel P = P(R, 2);
-        jo5 T = nw7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+public final class tki extends tri {
+    private static final tki zzb;
+    private int zzd;
+    private bsi zze = pti.d;
+    private boolean zzf;
+    private boolean zzg;
+    private long zzh;
+    private long zzi;
+    private long zzj;
+
+    static {
+        tki tkiVar = new tki();
+        zzb = tkiVar;
+        tri.e(tki.class, tkiVar);
     }
 
-    public final jo5 a0(nw7 nw7Var, String str, int i) {
-        Parcel R = R();
-        bug.b(R, nw7Var);
-        R.writeString(str);
-        R.writeInt(i);
-        Parcel P = P(R, 4);
-        jo5 T = nw7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
-    }
-
-    public final jo5 b0(nw7 nw7Var, String str, boolean z, long j) {
-        Parcel R = R();
-        bug.b(R, nw7Var);
-        R.writeString(str);
-        R.writeInt(z ? 1 : 0);
-        R.writeLong(j);
-        Parcel P = P(R, 7);
-        jo5 T = nw7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
-    }
-
-    public final jo5 c0(nw7 nw7Var, String str, int i, nw7 nw7Var2) {
-        Parcel R = R();
-        bug.b(R, nw7Var);
-        R.writeString(str);
-        R.writeInt(i);
-        bug.b(R, nw7Var2);
-        Parcel P = P(R, 8);
-        jo5 T = nw7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+    @Override // tri
+    public final Object h(int i, tri triVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new qti(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0001\u0000\u0001\u001b\u0002ဇ\u0000\u0003ဇ\u0001\u0004ဂ\u0002\u0005ဂ\u0003\u0006ဂ\u0004", new Object[]{"zzd", "zze", wji.class, "zzf", "zzg", "zzh", "zzi", "zzj"});
+        }
+        if (i2 == 3) {
+            return new tki();
+        }
+        if (i2 == 4) {
+            return new ylh(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

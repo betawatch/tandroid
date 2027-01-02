@@ -1,54 +1,58 @@
 // default package
 
-import android.app.Notification;
-import android.os.Parcel;
+import android.os.IBinder;
+import android.os.IInterface;
+import java.lang.reflect.Field;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class xt7 {
-    public final String a;
-    public final int b;
-    public final String c;
-    public final Notification d;
+public final class xt7 extends tcg implements lm5 {
+    public final Object b;
 
-    public xt7(String str, int i, String str2, Notification notification) {
-        this.a = str;
-        this.b = i;
-        this.c = str2;
-        this.d = notification;
+    public xt7(Object obj) {
+        super("com.google.android.gms.dynamic.IObjectWrapper", (byte) 6);
+        this.b = obj;
     }
 
-    public final void a(io5 io5Var) {
-        String str = this.a;
-        int i = this.b;
-        String str2 = this.c;
-        go5 go5Var = (go5) io5Var;
-        go5Var.getClass();
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken(io5.g);
-            obtain.writeString(str);
-            obtain.writeInt(i);
-            obtain.writeString(str2);
-            Notification notification = this.d;
-            if (notification != null) {
-                obtain.writeInt(1);
-                notification.writeToParcel(obtain, 0);
-            } else {
-                obtain.writeInt(0);
-            }
-            go5Var.a.transact(1, obtain, null, 1);
-        } finally {
-            obtain.recycle();
+    public static lm5 T(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.dynamic.IObjectWrapper");
+        return queryLocalInterface instanceof lm5 ? (lm5) queryLocalInterface : new cpg(iBinder, "com.google.android.gms.dynamic.IObjectWrapper", (byte) 4);
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("NotifyTask[packageName:");
-        sb.append(this.a);
-        sb.append(", id:");
-        sb.append(this.b);
-        sb.append(", tag:");
-        return c50.k(sb, this.c, "]");
+    public static Object U(lm5 lm5Var) {
+        if (lm5Var instanceof xt7) {
+            return ((xt7) lm5Var).b;
+        }
+        IBinder asBinder = lm5Var.asBinder();
+        Field[] declaredFields = asBinder.getClass().getDeclaredFields();
+        Field field = null;
+        int i = 0;
+        for (Field field2 : declaredFields) {
+            if (!field2.isSynthetic()) {
+                i++;
+                field = field2;
+            }
+        }
+        if (i != 1) {
+            int length = declaredFields.length;
+            tag.d(String.valueOf(length).length() + 53, length, "Unexpected number of IObjectWrapper declared fields: ");
+            return null;
+        }
+        c7i.h(field);
+        if (field.isAccessible()) {
+            ld6.l("IObjectWrapper declared field not private!");
+            return null;
+        }
+        field.setAccessible(true);
+        try {
+            return field.get(asBinder);
+        } catch (IllegalAccessException e) {
+            throw new IllegalArgumentException("Could not access the field in remoteBinder.", e);
+        } catch (NullPointerException e2) {
+            throw new IllegalArgumentException("Binder object is null.", e2);
+        }
     }
 }

@@ -1,38 +1,66 @@
 // default package
 
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.PrivacyControlActivity;
+import android.content.Context;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ks8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PrivacyControlActivity b;
+public final class ks8 extends sm {
+    public final /* synthetic */ ProfileActivity Z0;
 
-    public /* synthetic */ ks8(PrivacyControlActivity privacyControlActivity, byte b) {
-        this.a = b;
-        this.b = privacyControlActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ks8(ProfileActivity profileActivity, Context context) {
+        super(context);
+        this.Z0 = profileActivity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        PrivacyControlActivity privacyControlActivity = this.b;
-        switch (b) {
-            case 0:
-                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
-                break;
-            case 1:
-                privacyControlActivity.O0();
-                break;
-            case 2:
-                privacyControlActivity.getClass();
-                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
-                break;
-            default:
-                privacyControlActivity.getClass();
-                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "settings"));
-                break;
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        super.setAlpha(f);
+        RectF rectF = ProfileActivity.o7;
+        this.Z0.V1();
+    }
+
+    @Override // nka
+    public final void setTextColor(int i) {
+        int q1;
+        ProfileActivity profileActivity = this.Z0;
+        profileActivity.V5 = i;
+        int f = im2.f(profileActivity.R5, i, eve.u0(eve.s6, profileActivity.D0));
+        super.setTextColor(f);
+        bu8 bu8Var = profileActivity.U6;
+        if (bu8Var == null || bu8Var.c == (q1 = eve.q1(1.4f, eve.a(-0.02f, 0.15f, f)))) {
+            return;
+        }
+        bu8Var.c = q1;
+        bu8Var.invalidateSelf();
+    }
+
+    @Override // android.view.View
+    public final void setTranslationX(float f) {
+        super.setTranslationX(f);
+        RectF rectF = ProfileActivity.o7;
+        ProfileActivity profileActivity = this.Z0;
+        profileActivity.B2();
+        nta ntaVar = profileActivity.W;
+        if (ntaVar != null) {
+            ntaVar.setTranslationX(f - profileActivity.B2());
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        RectF rectF = ProfileActivity.o7;
+        ProfileActivity profileActivity = this.Z0;
+        if (profileActivity.W != null) {
+            pm.M(3.0f);
+            profileActivity.W.getVisibilityFactor();
+        }
+        nta ntaVar = profileActivity.W;
+        if (ntaVar != null) {
+            ntaVar.setTranslationY(f - pm.M(7.0f));
         }
     }
 }

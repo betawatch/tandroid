@@ -1,121 +1,48 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.StaticLayout;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
 public final class jj5 {
-    public boolean a;
-    public float b;
-    public float c;
-    public int d;
-    public StaticLayout e;
-    public Bitmap f;
-    public int g;
-    public int h;
-    public int i;
-    public long j;
-    public float k;
-    public float l;
-    public final /* synthetic */ kj5 m;
+    public final int a;
+    public final int b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
 
-    public jj5(kj5 kj5Var) {
-        this.m = kj5Var;
+    public jj5(int i, String str, int i2, String str2, String str3, String str4) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = str2;
+        this.e = str3;
+        this.f = str4;
     }
 
-    public final void a(int i, boolean z) {
-        ArrayList arrayList;
-        kj5 kj5Var = this.m;
-        ArrayList arrayList2 = kj5Var.g;
-        HashMap hashMap = kj5Var.c;
-        RectF rectF = kj5Var.d;
-        rcg rcgVar = Utilities.c;
-        this.j = Math.abs(rcgVar.nextLong() % 2250) + 2250;
-        this.k = (Math.abs(rcgVar.nextFloat()) * 0.45f) + 0.6f;
-        String str = xng.a[Math.abs(((int) rcgVar.nextLong()) % 49)];
-        if (str.length() > 7) {
-            this.k *= 0.6f;
-        } else if (str.length() > 5) {
-            this.k *= 0.75f;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        StaticLayout staticLayout = new StaticLayout(str, kj5Var.a, pm.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        this.e = staticLayout;
-        if (staticLayout.getLineCount() <= 0) {
-            this.i = 0;
-            this.h = 0;
-            this.g = 0;
-        } else {
-            this.g = (int) this.e.getLineLeft(0);
-            this.h = (int) this.e.getLineWidth(0);
-            this.i = this.e.getHeight();
-        }
-        Bitmap bitmap = (Bitmap) hashMap.get(str);
-        this.f = bitmap;
-        if (bitmap == null) {
-            this.f = Bitmap.createBitmap(Math.max(1, this.h - Math.max(0, this.g)), Math.max(1, this.i), Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(this.f);
-            canvas.translate(-this.g, 0.0f);
-            this.e.draw(canvas);
-            hashMap.put(str, this.f);
-        }
-        float f = this.h / 4.0f;
-        float f2 = rectF.left + f;
-        float f3 = rectF.right - f;
-        if (i % 2 == 0) {
-            f3 = rectF.centerX() - (this.h / 2.0f);
-        } else {
-            f2 = rectF.centerX() + (this.h / 2.0f);
-        }
-        float f4 = f3 - f2;
-        float abs = Math.abs(((int) rcgVar.nextLong()) % f4) + f2;
-        float abs2 = Math.abs(((int) rcgVar.nextLong()) % rectF.height()) + rectF.top;
-        int i2 = 0;
-        float f5 = 0.0f;
-        while (i2 < 10) {
-            rcg rcgVar2 = Utilities.c;
-            float abs3 = Math.abs(((int) rcgVar2.nextLong()) % f4) + f2;
-            float abs4 = Math.abs(((int) rcgVar2.nextLong()) % rectF.height()) + rectF.top;
-            float f6 = 2.1474836E9f;
-            int i3 = 0;
-            while (i3 < arrayList2.size()) {
-                jj5 jj5Var = (jj5) arrayList2.get(i3);
-                if (jj5Var.a) {
-                    arrayList = arrayList2;
-                    float min = Math.min(Math.abs(((((this.k / kj5Var.b) * jj5Var.h) * 1.1f) + jj5Var.b) - abs3), Math.abs(jj5Var.b - abs3));
-                    float f7 = jj5Var.c - abs4;
-                    float f8 = (f7 * f7) + (min * min);
-                    if (f8 < f6) {
-                        f6 = f8;
-                    }
-                } else {
-                    arrayList = arrayList2;
-                }
-                i3++;
-                arrayList2 = arrayList;
+        if (obj != null && jj5.class == obj.getClass()) {
+            jj5 jj5Var = (jj5) obj;
+            if (this.a == jj5Var.a && this.b == jj5Var.b && TextUtils.equals(this.c, jj5Var.c) && TextUtils.equals(this.d, jj5Var.d) && TextUtils.equals(this.e, jj5Var.e) && TextUtils.equals(this.f, jj5Var.f)) {
+                return true;
             }
-            ArrayList arrayList3 = arrayList2;
-            if (f6 > f5) {
-                abs2 = abs4;
-                f5 = f6;
-                abs = abs3;
-            }
-            i2++;
-            arrayList2 = arrayList3;
         }
-        this.b = abs;
-        this.c = abs2;
-        rectF.centerX();
-        rectF.centerY();
-        rcg rcgVar3 = Utilities.c;
-        this.d = (int) (((rcgVar3.nextInt(50) + 50) / 100.0f) * 255.0f);
-        this.l = z ? Math.abs((rcgVar3.nextFloat() % 1.0f) * 0.9f) : 0.0f;
-        this.a = true;
+        return false;
+    }
+
+    public final int hashCode() {
+        int i = ((this.a * 31) + this.b) * 31;
+        String str = this.c;
+        int hashCode = (i + (str != null ? str.hashCode() : 0)) * 31;
+        String str2 = this.d;
+        int hashCode2 = (hashCode + (str2 != null ? str2.hashCode() : 0)) * 31;
+        String str3 = this.e;
+        int hashCode3 = (hashCode2 + (str3 != null ? str3.hashCode() : 0)) * 31;
+        String str4 = this.f;
+        return hashCode3 + (str4 != null ? str4.hashCode() : 0);
     }
 }

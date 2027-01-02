@@ -1,73 +1,78 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-import java.util.concurrent.atomic.AtomicReferenceArray;
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class icg {
-    public static final /* synthetic */ AtomicIntegerFieldUpdater b;
-    public static final /* synthetic */ AtomicIntegerFieldUpdater c;
-    public static final /* synthetic */ long d;
-    public static final /* synthetic */ long e;
-    public static final /* synthetic */ long f;
-    public static final /* synthetic */ long g;
-    public final AtomicReferenceArray a = new AtomicReferenceArray(128);
-    private volatile /* synthetic */ int blockingTasksInBuffer$volatile;
-    private volatile /* synthetic */ int consumerIndex$volatile;
-    private volatile /* synthetic */ Object lastScheduledTask$volatile;
-    private volatile /* synthetic */ int producerIndex$volatile;
+public abstract class icg extends sq2 {
+    public final ki0 k;
 
-    static {
-        Unsafe unsafe = jy.a;
-        f = unsafe.objectFieldOffset(icg.class.getDeclaredField("lastScheduledTask$volatile"));
-        b = AtomicIntegerFieldUpdater.newUpdater(icg.class, "producerIndex$volatile");
-        g = unsafe.objectFieldOffset(icg.class.getDeclaredField("producerIndex$volatile"));
-        e = unsafe.objectFieldOffset(icg.class.getDeclaredField("consumerIndex$volatile"));
-        c = AtomicIntegerFieldUpdater.newUpdater(icg.class, "blockingTasksInBuffer$volatile");
-        d = unsafe.objectFieldOffset(icg.class.getDeclaredField("blockingTasksInBuffer$volatile"));
+    public icg(ki0 ki0Var) {
+        this.k = ki0Var;
     }
 
-    public final int a() {
-        return jy.a.getIntVolatile(this, g) - jy.a.getIntVolatile(this, e);
+    public void A(dze dzeVar) {
+        n(new ak6(dzeVar, (byte) 0));
     }
 
-    public final vqe b() {
-        vqe vqeVar;
-        while (true) {
-            Unsafe unsafe = jy.a;
-            long j = e;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile - unsafe.getIntVolatile(this, g) == 0) {
-                return null;
-            }
-            int i = intVolatile & ws7.K1;
-            icg icgVar = this;
-            if (unsafe.compareAndSwapInt(icgVar, j, intVolatile, intVolatile + 1) && (vqeVar = (vqe) icgVar.a.getAndSet(i, null)) != null) {
-                if (vqeVar.b) {
-                    c.decrementAndGet(icgVar);
-                }
-                return vqeVar;
-            }
-            this = icgVar;
-        }
+    public void B() {
+        y(null, this.k);
     }
 
-    public final vqe c(int i, boolean z) {
-        int i2 = i & ws7.K1;
-        AtomicReferenceArray atomicReferenceArray = this.a;
-        vqe vqeVar = (vqe) atomicReferenceArray.get(i2);
-        if (vqeVar != null && vqeVar.b == z) {
-            while (!atomicReferenceArray.compareAndSet(i2, vqeVar, null)) {
-                if (atomicReferenceArray.get(i2) != vqeVar) {
-                }
-            }
-            if (z) {
-                c.decrementAndGet(this);
-            }
-            return vqeVar;
-        }
-        return null;
+    @Override // ki0
+    public boolean a(pu6 pu6Var) {
+        return this.k.a(pu6Var);
+    }
+
+    @Override // ki0
+    public dze h() {
+        return this.k.h();
+    }
+
+    @Override // ki0
+    public final pu6 i() {
+        return this.k.i();
+    }
+
+    @Override // ki0
+    public boolean j() {
+        return this.k.j();
+    }
+
+    @Override // ki0
+    public final void m(m9f m9fVar) {
+        this.j = ojf.r(null);
+        B();
+    }
+
+    @Override // ki0
+    public void t(pu6 pu6Var) {
+        this.k.t(pu6Var);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // sq2
+    public final c17 u(Integer num, c17 c17Var) {
+        return z(c17Var);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // sq2
+    public final long v(long j, Integer num) {
+        return j;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // sq2
+    public final int w(int i, Integer num) {
+        return i;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // sq2
+    public final void x(Integer num, ki0 ki0Var, dze dzeVar) {
+        A(dzeVar);
+    }
+
+    public c17 z(c17 c17Var) {
+        return c17Var;
     }
 }

@@ -1,51 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class fii extends mki {
-    public final transient int h;
-    public final transient int n;
-    public final /* synthetic */ mki r;
+public final /* synthetic */ class fii implements kx7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a94[] b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fii(mki mkiVar, int i, int i2) {
-        super((byte) 2);
-        this.r = mkiVar;
-        this.h = i;
-        this.n = i2;
+    public /* synthetic */ fii(a94[] a94VarArr, byte b) {
+        this.a = b;
+        this.b = a94VarArr;
     }
 
-    @Override // pmg
-    public final int g() {
-        return this.r.h() + this.h + this.n;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        xji.a(i, this.n);
-        return this.r.get(i + this.h);
-    }
-
-    @Override // pmg
-    public final int h() {
-        return this.r.h() + this.h;
-    }
-
-    @Override // pmg
-    public final Object[] k() {
-        return this.r.k();
-    }
-
-    @Override // mki, java.util.List
-    /* renamed from: l, reason: merged with bridge method [inline-methods] */
-    public final mki subList(int i, int i2) {
-        xji.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    @Override // kx7
+    public final a94[] a() {
+        byte b = this.a;
+        a94[] a94VarArr = this.b;
+        switch (b) {
+            case 0:
+                a94[] a94VarArr2 = lx7.a;
+                break;
+            default:
+                a94[] a94VarArr3 = lx7.a;
+                break;
+        }
+        return a94VarArr;
     }
 }

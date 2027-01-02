@@ -1,51 +1,36 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.Parcel;
-import android.os.Parcelable;
+import j$.util.DesugarCollections;
+import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class wsi extends e4 {
-    public static final Parcelable.Creator<wsi> CREATOR = new kdi((byte) 28);
-    public final float[] a;
-    public final Bitmap b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int h;
+public abstract class wsi {
+    public static final ssi a = new ssi();
+    public static final usi b = new usi();
 
-    public wsi(float[] fArr, Bitmap bitmap, int i, int i2, int i3, int i4, int i5) {
-        this.a = fArr;
-        this.b = bitmap;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
-        this.h = i5;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        float[] fArr = this.a;
-        if (fArr != null) {
-            int r2 = o8i.r(parcel, 1);
-            parcel.writeFloatArray(fArr);
-            o8i.s(parcel, r2);
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) eui.g(obj, j);
+        if (list instanceof qsi) {
+            unmodifiableList = ((qsi) list).zzd();
+        } else {
+            if (ssi.c.isAssignableFrom(list.getClass())) {
+                return;
+            }
+            if ((list instanceof nti) && (list instanceof bsi)) {
+                jqi jqiVar = (jqi) ((bsi) list);
+                boolean z = jqiVar.a;
+                if (z && z) {
+                    jqiVar.a = false;
+                    return;
+                }
+                return;
+            }
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
         }
-        o8i.k(parcel, 2, this.b, i);
-        o8i.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        o8i.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        o8i.q(parcel, 5, 4);
-        parcel.writeInt(this.e);
-        o8i.q(parcel, 6, 4);
-        parcel.writeInt(this.f);
-        o8i.q(parcel, 7, 4);
-        parcel.writeInt(this.h);
-        o8i.s(parcel, r);
+        eui.i(obj, j, unmodifiableList);
     }
+
+    public abstract void b(long j, Object obj, Object obj2);
 }

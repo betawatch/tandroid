@@ -1,53 +1,109 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class a15 implements yjf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i15 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class a15 {
+    public final RenderNode e;
+    public final RenderNode f;
+    public final RenderNode g;
+    public final RenderNode h;
+    public final RenderNode i;
+    public ColorMatrixColorFilter j;
+    public int k;
+    public int l;
+    public int m;
+    public int n;
+    public byte o;
+    public byte p;
+    public float s;
+    public float t;
+    public int u;
+    public int v;
+    public int w;
+    public int x;
+    public final RectF a = new RectF();
+    public final Rect b = new Rect();
+    public final RectF c = new RectF();
+    public final RectF d = new RectF();
+    public int q = 1;
+    public final RectF r = new RectF();
 
-    public /* synthetic */ a15(i15 i15Var, byte b) {
-        this.a = b;
-        this.b = i15Var;
+    public a15(int i) {
+        mu1.l();
+        RenderNode renderNode = new RenderNode("cap-" + i);
+        this.e = renderNode;
+        renderNode.setUseCompositingLayer(true, null);
+        mu1.l();
+        RenderNode renderNode2 = new RenderNode("glass-" + i);
+        this.f = renderNode2;
+        renderNode2.setRenderEffect(qz.o());
+        mu1.l();
+        this.g = new RenderNode("glass-frosted-" + i);
+        mu1.l();
+        RenderNode renderNode3 = new RenderNode("filtered-" + i);
+        this.h = renderNode3;
+        renderNode3.setRenderEffect(RenderEffect.createColorFilterEffect(c15.v));
+        mu1.l();
+        this.i = new RenderNode("frosted-filtered-" + i);
     }
 
-    @Override // yjf
-    public final void a(Object obj) {
-        elb elbVar;
-        byte b = this.a;
-        i15 i15Var = this.b;
-        switch (b) {
-            case 0:
-                elb elbVar2 = (elb) obj;
-                vyd vydVar = new vyd();
-                vydVar.birthday = elbVar2;
-                t8d c2 = gg7.w1(i15Var.a).c2(zhf.h(i15Var.a).e());
-                if (c2 != null) {
-                    elbVar = c2.birthday;
-                    c2.flags2 |= 32;
-                    c2.birthday = elbVar2;
-                } else {
-                    elbVar = null;
-                }
-                ConnectionsManager.getInstance(i15Var.a).sendRequest(vydVar, new wo0((Object) i15Var, (Object) c2, (Object) elbVar, (byte) 27), 1024);
-                gg7.w1(i15Var.a).n2();
-                gg7.w1(i15Var.a).A4(0L, "BIRTHDAY_SETUP");
-                ws7.f(i15Var.a).k(ws7.u1, new Object[0]);
-                i15Var.h2.O(true);
-                break;
-            case 1:
-                ArrayList arrayList = i15Var.g2;
-                arrayList.clear();
-                arrayList.addAll((List) obj);
-                break;
-            default:
-                ((Boolean) obj).getClass();
-                i15Var.dismiss();
-                break;
+    public final RenderNode a(int i) {
+        int F = qm8.F(i);
+        if (F == 0) {
+            return this.e;
+        }
+        if (F == 1) {
+            return this.f;
+        }
+        if (F == 2) {
+            return this.g;
+        }
+        if (F == 3) {
+            return this.i;
+        }
+        ld6.l("Unknown source index: ".concat(vd4.B(i)));
+        return null;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void b(int i, int i2, int i3) {
+        if (this.o != i) {
+            this.o = i;
+            float O = pm.O(7.0f);
+            float max = O <= 0.0f ? 0.0f : Math.max(0.0f, ((((O * 0.57735f) + 0.5f) / i) - 0.5f) / 0.57735f);
+            this.s = max;
+            this.e.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
+        }
+        if (this.p != i2) {
+            this.p = i2;
+            float O2 = pm.O(36.0f);
+            float max2 = O2 > 0.0f ? Math.max(0.0f, ((((O2 * 0.57735f) + 0.5f) / i2) - 0.5f) / 0.57735f) : 0.0f;
+            this.t = max2;
+            RenderNode renderNode = this.g;
+            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+            renderNode.setRenderEffect(RenderEffect.createBlurEffect(max2, max2, tileMode));
+            RenderNode renderNode2 = this.i;
+            float f = this.t;
+            renderNode2.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
+        }
+        this.q = i3;
+    }
+
+    public final void c(ColorMatrixColorFilter colorMatrixColorFilter) {
+        if (this.j != colorMatrixColorFilter) {
+            this.j = colorMatrixColorFilter;
+            RenderNode renderNode = this.h;
+            if (colorMatrixColorFilter == null) {
+                colorMatrixColorFilter = c15.v;
+            }
+            renderNode.setRenderEffect(RenderEffect.createColorFilterEffect(colorMatrixColorFilter));
         }
     }
 }

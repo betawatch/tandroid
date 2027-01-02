@@ -1,82 +1,44 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.KeyEvent;
-import android.view.View;
+import android.animation.ValueAnimator;
+import android.view.ViewTreeObserver;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class vx1 implements View.OnKeyListener {
-    public final /* synthetic */ ChatActivityEnterView a;
+public final class vx1 implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ hx1 a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ ChatActivityEnterView d;
 
-    public vx1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    public vx1(ChatActivityEnterView chatActivityEnterView, hx1 hx1Var, float f, float f2) {
+        this.d = chatActivityEnterView;
+        this.a = hx1Var;
+        this.b = f;
+        this.c = f2;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:63:0x00d3, code lost:
-    
-        if (r7.getAction() != 0) goto L70;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:65:0x00d7, code lost:
-    
-        if (r4.R2 != null) goto L70;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:66:0x00d9, code lost:
-    
-        r4.L1();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:67:0x00dc, code lost:
-    
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        f7a f7aVar;
+        hx1 hx1Var = this.a;
+        hx1Var.getViewTreeObserver().removeOnPreDrawListener(this);
+        ChatActivityEnterView chatActivityEnterView = this.d;
+        hw1 hw1Var = chatActivityEnterView.U0;
+        if (chatActivityEnterView.I0 == hx1Var && (f7aVar = chatActivityEnterView.t0) != null && f7aVar.getVisibility() != 0) {
+            float left = (this.b - hx1Var.getLeft()) - chatActivityEnterView.L;
+            float left2 = this.c - hw1Var.getLeft();
+            ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(150L);
+            duration.setInterpolator(q33.f);
+            duration.addUpdateListener(new ux1(this, left, left2, (byte) 0));
+            duration.addListener(new w5(this, duration, (byte) 14));
+            chatActivityEnterView.t0.setTag(duration);
+            chatActivityEnterView.K = left;
+            chatActivityEnterView.J2();
+            hw1Var.setTranslationX(left2);
+            duration.start();
+        }
         return true;
-     */
-    @Override // android.view.View.OnKeyListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        if (keyEvent != null) {
-            chatActivityEnterView.H0 = keyEvent.isShiftPressed();
-            chatActivityEnterView.G0 = keyEvent.isCtrlPressed();
-        }
-        if (i == 4 && !chatActivityEnterView.r3 && chatActivityEnterView.a1() && keyEvent.getAction() == 1) {
-            if (zw2.g0 != null && zw2.e().E) {
-                zw2.e().c();
-                return true;
-            }
-            if (chatActivityEnterView.X2 != 1 || chatActivityEnterView.e3 == null) {
-                if (keyEvent.getAction() == 1) {
-                    if (chatActivityEnterView.X2 == 1 && chatActivityEnterView.e3 != null) {
-                        gg7.w1(chatActivityEnterView.U).d4.edit().putInt("hidekeyboard_" + chatActivityEnterView.I3, chatActivityEnterView.e3.j1()).commit();
-                    }
-                    if (chatActivityEnterView.J2 != 0) {
-                        chatActivityEnterView.g2(0, true);
-                        ny1 ny1Var = chatActivityEnterView.Y0;
-                        if (ny1Var != null) {
-                            ny1Var.r(true);
-                        }
-                        chatActivityEnterView.I0.requestFocus();
-                        return true;
-                    }
-                    if (chatActivityEnterView.r4) {
-                        chatActivityEnterView.h2(false, true, false, true);
-                        return true;
-                    }
-                    if (chatActivityEnterView.t4 == null) {
-                        if (chatActivityEnterView.e3 != null && chatActivityEnterView.X2 != 1 && TextUtils.isEmpty(chatActivityEnterView.I0.getTextToUse())) {
-                            chatActivityEnterView.p2(1, 1, true, true);
-                            return true;
-                        }
-                        chatActivityEnterView.p2(0, 0, true, false);
-                    }
-                }
-                return true;
-            }
-        } else if (i == 66 && !keyEvent.isShiftPressed()) {
-            if (chatActivityEnterView.t3) {
-            }
-        }
-        return false;
     }
 }

@@ -1,40 +1,107 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
+import android.app.Fragment;
 import android.content.Intent;
 import android.os.Bundle;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
-import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
 import java.util.Iterator;
-import java.util.Set;
+import java.util.Map;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class cig {
-    public static final fj0 a = new fj0("GoogleSignInCommon", new String[0]);
+public final class cig extends Fragment implements p46 {
+    public static final WeakHashMap b = new WeakHashMap();
+    public final eh8 a = new eh8();
 
-    public static Intent a(Context context, GoogleSignInOptions googleSignInOptions) {
-        a.a("getSignInIntent()", new Object[0]);
-        SignInConfiguration signInConfiguration = new SignInConfiguration(context.getPackageName(), googleSignInOptions);
-        Intent intent = new Intent("com.google.android.gms.auth.GOOGLE_SIGN_IN");
-        intent.setPackage(context.getPackageName());
-        intent.setClass(context, SignInHubActivity.class);
-        Bundle bundle = new Bundle();
-        bundle.putParcelable("config", signInConfiguration);
-        intent.putExtra("config", bundle);
-        return intent;
+    @Override // p46
+    public final void a(String str, l46 l46Var) {
+        this.a.a(str, l46Var);
     }
 
-    public static void b(Context context) {
-        dig.r2(context).s2();
-        Set set = e55.a;
-        synchronized (set) {
-        }
-        Iterator it = set.iterator();
+    @Override // p46
+    public final l46 b(Class cls, String str) {
+        return (l46) cls.cast(((Map) this.a.b).get(str));
+    }
+
+    @Override // android.app.Fragment
+    public final void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        super.dump(str, fileDescriptor, printWriter, strArr);
+        Iterator it = ((Map) this.a.b).values().iterator();
         while (it.hasNext()) {
-            ((e55) it.next()).b();
+            ((l46) it.next()).dump(str, fileDescriptor, printWriter, strArr);
         }
-        f55.a();
+    }
+
+    @Override // p46
+    public final Activity e() {
+        return getActivity();
+    }
+
+    @Override // android.app.Fragment
+    public final void onActivityResult(int i, int i2, Intent intent) {
+        super.onActivityResult(i, i2, intent);
+        Iterator it = ((Map) this.a.b).values().iterator();
+        while (it.hasNext()) {
+            ((l46) it.next()).onActivityResult(i, i2, intent);
+        }
+    }
+
+    @Override // android.app.Fragment
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        this.a.b(bundle);
+    }
+
+    @Override // android.app.Fragment
+    public final void onDestroy() {
+        super.onDestroy();
+        eh8 eh8Var = this.a;
+        eh8Var.a = (byte) 5;
+        Iterator it = ((Map) eh8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((l46) it.next()).onDestroy();
+        }
+    }
+
+    @Override // android.app.Fragment
+    public final void onResume() {
+        super.onResume();
+        eh8 eh8Var = this.a;
+        eh8Var.a = (byte) 3;
+        Iterator it = ((Map) eh8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((l46) it.next()).onResume();
+        }
+    }
+
+    @Override // android.app.Fragment
+    public final void onSaveInstanceState(Bundle bundle) {
+        super.onSaveInstanceState(bundle);
+        this.a.c(bundle);
+    }
+
+    @Override // android.app.Fragment
+    public final void onStart() {
+        super.onStart();
+        eh8 eh8Var = this.a;
+        eh8Var.a = (byte) 2;
+        Iterator it = ((Map) eh8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((l46) it.next()).onStart();
+        }
+    }
+
+    @Override // android.app.Fragment
+    public final void onStop() {
+        super.onStop();
+        eh8 eh8Var = this.a;
+        eh8Var.a = (byte) 4;
+        Iterator it = ((Map) eh8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((l46) it.next()).onStop();
+        }
     }
 }

@@ -1,32 +1,103 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.text.Editable;
+import android.text.Html;
+import java.util.ArrayDeque;
+import org.xml.sax.Attributes;
+import org.xml.sax.ContentHandler;
+import org.xml.sax.Locator;
+import org.xml.sax.XMLReader;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ow2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class ow2 implements Html.TagHandler, ContentHandler {
+    public ContentHandler a;
+    public Editable b;
+    public final ArrayDeque c = new ArrayDeque();
 
-    public /* synthetic */ ow2(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, byte b) {
-        this.a = b;
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
+    public ow2(qii qiiVar) {
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
-        switch (b) {
-            case 0:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
-                break;
-            default:
-                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
-                    break;
-                }
-                break;
+    public static String a(String str, Attributes attributes) {
+        int length = attributes.getLength();
+        for (int i = 0; i < length; i++) {
+            if (str.equals(attributes.getLocalName(i))) {
+                return attributes.getValue(i);
+            }
         }
+        return null;
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void characters(char[] cArr, int i, int i2) {
+        this.a.characters(cArr, i, i2);
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void endDocument() {
+        this.a.endDocument();
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void endElement(String str, String str2, String str3) {
+        if (!((Boolean) this.c.removeLast()).booleanValue()) {
+            this.a.endElement(str, str2, str3);
+        }
+        qii.n(false, str2, this.b, null);
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void endPrefixMapping(String str) {
+        this.a.endPrefixMapping(str);
+    }
+
+    @Override // android.text.Html.TagHandler
+    public final void handleTag(boolean z, String str, Editable editable, XMLReader xMLReader) {
+        if (this.a == null) {
+            this.b = editable;
+            this.a = xMLReader.getContentHandler();
+            xMLReader.setContentHandler(this);
+            this.c.addLast(Boolean.FALSE);
+        }
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void ignorableWhitespace(char[] cArr, int i, int i2) {
+        this.a.ignorableWhitespace(cArr, i, i2);
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void processingInstruction(String str, String str2) {
+        this.a.processingInstruction(str, str2);
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void setDocumentLocator(Locator locator) {
+        this.a.setDocumentLocator(locator);
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void skippedEntity(String str) {
+        this.a.skippedEntity(str);
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void startDocument() {
+        this.a.startDocument();
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void startElement(String str, String str2, String str3, Attributes attributes) {
+        boolean n = qii.n(true, str2, this.b, attributes);
+        this.c.addLast(Boolean.valueOf(n));
+        if (n) {
+            return;
+        }
+        this.a.startElement(str, str2, str3, attributes);
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void startPrefixMapping(String str, String str2) {
+        this.a.startPrefixMapping(str, str2);
     }
 }

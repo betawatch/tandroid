@@ -1,97 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class rzg implements vt7 {
+    public static final rzg a = new rzg();
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public abstract class rzg {
-    public static boolean a;
-
-    public static boolean a(int i, s8d s8dVar) {
-        String p;
-        if (s8dVar != null && (p = iif.p(s8dVar)) != null) {
-            try {
-                Matcher matcher = Pattern.compile("t\\.me/([a-zA-Z0-9]+)/?").matcher((String) gg7.w1(i).r4.r3.g);
-                if (matcher.find()) {
-                    if (p.equalsIgnoreCase(matcher.group(1))) {
-                        return true;
-                    }
-                }
-            } catch (Exception e) {
-                qe4.g(e, true);
-                return false;
-            }
-        }
-        return false;
+    static {
+        zlg.o(dja.p(skg.class, zlg.k(dja.p(skg.class, zlg.k(dja.p(skg.class, zlg.k(dja.p(skg.class, new rjg(1)), 2)), 3)), 4)));
     }
 
-    public static void b(int i) {
-        if (a || zhf.w0 != i) {
-            return;
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        Context context = LaunchActivity.N1;
-        if (context == null) {
-            context = a.b;
-        }
-        if (context == null) {
-            return;
-        }
-        e T = LaunchActivity.T();
-        c(i, T != null ? T.getResourceProvider() : null, context);
-    }
-
-    public static void c(int i, wue wueVar, Context context) {
-        if (a) {
-            return;
-        }
-        byte b = 1;
-        byte b2 = 0;
-        sy0 g = dd8.g(1, wueVar, context, false);
-        rg7 rg7Var = new rg7(i, context, r5, b);
-        LinearLayout j = dd8.j(context, 1);
-        j.setPadding(pm.M(16.0f), pm.M(20.0f), pm.M(16.0f), pm.M(8.0f));
-        j.setClipChildren(false);
-        j.setClipToPadding(false);
-        d79 d79Var = new d79(context);
-        d79Var.f(R.raw.media_forbidden, pm.M(115.0f), pm.M(115.0f), null);
-        d79Var.d();
-        j.addView(d79Var, g2i.t(ws7.z1, ws7.z1, 17, 0, 0, 0, 9));
-        TextView textView = new TextView(context);
-        qp8.w(textView, 1, 20.0f);
-        qp8.y(textView, ave.A6, wueVar, null, 2131754691);
-        textView.setGravity(17);
-        j.addView(textView, g2i.t(-1, -2, 17, 0, 0, 0, 23));
-        x84 x84Var = new x84(1, wueVar, context);
-        x84Var.a(R.drawable.msg_block2, rf6.M0(2131754702, null), rf6.M0(2131754703, null));
-        j.addView(x84Var, g2i.t(-1, -2, 17, 0, 0, 0, 0));
-        x84 x84Var2 = new x84(1, wueVar, context);
-        x84Var2.a(R.drawable.menu_privacy, rf6.M0(2131754700, null), rf6.M0(2131754701, null));
-        j.addView(x84Var2, g2i.t(-1, -2, 17, 0, 0, 0, 0));
-        x84 x84Var3 = new x84(1, wueVar, context);
-        x84Var3.a(R.drawable.menu_feature_hourglass, rf6.M0(2131754698, null), pm.S2(rf6.a0(null, null, 2131754699, rf6.f0(gg7.w1(i).r4.q3.f())), -1, 0, new b1(rg7Var, (byte) 2), null));
-        j.addView(x84Var3, g2i.t(-1, -2, 17, 0, 0, 0, 0));
-        k61 k61Var = new k61(wueVar, context, true);
-        k61Var.i(rf6.M0(2131754693, null), false, true);
-        k61Var.setOnClickListener(new j1(rg7Var, b));
-        j.addView(k61Var, g2i.t(-1, 48, 7, 0, 13, 0, 4));
-        k61 k61Var2 = new k61(wueVar, context, false);
-        k61Var2.i(rf6.M0(2131754692, null), false, true);
-        k61Var2.setOnClickListener(new i5(r5, b2));
-        j.addView(k61Var2, g2i.t(-1, 48, 7, 0, 0, 0, 0));
-        g.Q = j;
-        sy0[] sy0VarArr = {g};
-        g.U0 = false;
-        g.D();
-        a = true;
-        sy0VarArr[0].show();
-        sy0VarArr[0].setOnDismissListener(new j5(b2));
+        throw null;
     }
 }

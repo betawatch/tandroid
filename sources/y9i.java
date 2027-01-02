@@ -1,31 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class y9i {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final psi e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 
-    public /* synthetic */ y9i(rlf rlfVar) {
-        this.a = rlfVar.a;
-        this.b = (String) rlfVar.b;
-        this.c = (String) rlfVar.c;
-        this.d = (String) rlfVar.d;
-        this.e = (psi) rlfVar.e;
-        this.f = (String) rlfVar.f;
-        this.g = (Boolean) rlfVar.g;
-        this.h = (Boolean) rlfVar.h;
-        this.i = (Boolean) rlfVar.i;
-        this.j = (Integer) rlfVar.j;
-        this.k = (Integer) rlfVar.k;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class y9i {
+    public static it9 a(Bundle bundle, Bundle bundle2) {
+        if (bundle == null) {
+            if (bundle2 == null) {
+                return new it9();
+            }
+            HashMap hashMap = new HashMap();
+            for (String str : bundle2.keySet()) {
+                str.getClass();
+                hashMap.put(str, bundle2.get(str));
+            }
+            return new it9(hashMap);
+        }
+        ClassLoader classLoader = it9.class.getClassLoader();
+        classLoader.getClass();
+        bundle.setClassLoader(classLoader);
+        ArrayList parcelableArrayList = bundle.getParcelableArrayList("keys");
+        ArrayList parcelableArrayList2 = bundle.getParcelableArrayList("values");
+        if (parcelableArrayList == null || parcelableArrayList2 == null || parcelableArrayList.size() != parcelableArrayList2.size()) {
+            fce.b("Invalid bundle passed as restored state");
+            return null;
+        }
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        int size = parcelableArrayList.size();
+        for (int i = 0; i < size; i++) {
+            Object obj = parcelableArrayList.get(i);
+            obj.getClass();
+            linkedHashMap.put((String) obj, parcelableArrayList2.get(i));
+        }
+        return new it9(linkedHashMap);
     }
 }

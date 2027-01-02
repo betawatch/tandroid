@@ -1,122 +1,48 @@
 // default package
 
-import android.os.Handler;
-import java.util.ArrayList;
+import android.os.SystemClock;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class xq9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jr9 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class xq9 implements VideoSink {
+    public volatile zg8 a;
+    public volatile evf b;
+    public volatile int c;
+    public volatile int d;
+    public volatile long e;
+    public final vf9 f = new vf9(this, (byte) 16);
+    public final /* synthetic */ ar9 h;
 
-    public /* synthetic */ xq9(jr9 jr9Var, byte b) {
-        this.a = b;
-        this.b = jr9Var;
+    public xq9(ar9 ar9Var) {
+        this.h = ar9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        zr9 zr9Var;
-        byte b = this.a;
-        jr9 jr9Var = this.b;
-        switch (b) {
-            case 0:
-                jr9Var.V = false;
-                jr9Var.f();
-                lr9 lr9Var = jr9Var.w;
-                if (lr9Var != null) {
-                    long r = lr9Var.r();
-                    zr9 zr9Var2 = jr9Var.v;
-                    if (zr9Var2 != null && r != Long.MAX_VALUE) {
-                        zr9Var2.A = Math.max(0L, r) * 1000;
-                        Handler handler = zr9Var2.E;
-                        if (handler != null) {
-                            handler.removeCallbacks(zr9Var2.d1);
-                        }
-                    }
-                }
-                ArrayList P = jr9Var.P();
-                lr9 lr9Var2 = jr9Var.w;
-                if (lr9Var2 != null) {
-                    lr9Var2.w();
-                    jr9Var.w = null;
-                }
-                jr9Var.Z = false;
-                kt9 kt9Var = (kt9) jr9Var.k.b;
-                kt9Var.i.post(new vs9(kt9Var, (byte) 3));
-                jr9Var.m(P);
-                break;
-            case 1:
-                jr9Var.K();
-                break;
-            case 2:
-                jr9Var.r();
-                break;
-            case 3:
-                int x = jr9Var.x();
-                if (x != jr9Var.F0 && (zr9Var = jr9Var.v) != null) {
-                    jr9Var.F0 = x;
-                    zr9Var.X0 = x;
-                    Handler handler2 = zr9Var.E;
-                    if (zr9Var.W0 && handler2 != null) {
-                        handler2.post(new uh7((Object) zr9Var, x, (byte) 19));
-                    }
-                    jr9Var.j.b("display rotation applied: degrees=" + x);
-                    break;
-                }
-                break;
-            case 4:
-                jr9Var.f0();
-                break;
-            case 5:
-                jr9Var.e0 = true;
-                Handler handler3 = jr9Var.n;
-                if (handler3 != null) {
-                    handler3.post(new xq9(jr9Var, (byte) 6));
-                    break;
-                }
-                break;
-            case 6:
-                jr9Var.Z();
-                break;
-            case 7:
-                lr9 lr9Var3 = jr9Var.x;
-                if (jr9Var.V && !jr9Var.Z && lr9Var3 != null && jr9Var.w == lr9Var3) {
-                    jr9Var.x = null;
-                    jr9Var.R(new IllegalStateException("Timed out waiting for synchronized audio and video start"));
-                    break;
-                }
-                break;
-            case 8:
-                if (jr9Var.V && !jr9Var.Z && !jr9Var.e0 && jr9Var.z != null) {
-                    jr9Var.j.b("active camera first frame timeout: dualActive=" + jr9Var.n0 + ", captureFrames=" + jr9Var.b1 + ", retried=" + jr9Var.f0 + ", segmentElapsedMs=" + jr9.y(jr9Var.G0));
-                    if (!jr9Var.f0) {
-                        jr9Var.f0 = true;
-                        if (!jr9Var.n0) {
-                            jr9Var.j("active camera delivered no frames", null);
-                            break;
-                        } else {
-                            jr9Var.z("active camera delivered no frames", null, false);
-                            break;
-                        }
-                    } else {
-                        jr9Var.R(new IllegalStateException("The camera delivered no frames"));
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (jr9Var.n0 && jr9Var.M > 0.0f) {
-                    if (jr9Var.V && !jr9Var.W && jr9Var.z != null && jr9Var.p0) {
-                        jr9Var.o0 = true;
-                        jr9Var.w("zoom requested", null, 5);
-                        break;
-                    }
-                } else {
-                    jr9Var.a();
-                    break;
-                }
-                break;
+    public final boolean a(long j) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        return this.e < j ? elapsedRealtime - j < 700 : elapsedRealtime - this.e < 5000;
+    }
+
+    @Override // org.webrtc.VideoSink
+    public final void onFrame(VideoFrame videoFrame) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z = elapsedRealtime - this.e > 5000;
+        this.e = elapsedRealtime;
+        int rotatedWidth = videoFrame.getRotatedWidth();
+        int rotatedHeight = videoFrame.getRotatedHeight();
+        if (rotatedWidth != this.c || rotatedHeight != this.d || z) {
+            this.c = rotatedWidth;
+            this.d = rotatedHeight;
+            pm.h3(this.f);
+        }
+        zg8 zg8Var = this.a;
+        evf evfVar = this.b;
+        if (zg8Var != null) {
+            zg8Var.onFrame(videoFrame);
+        }
+        if (evfVar != null) {
+            evfVar.onFrame(videoFrame);
         }
     }
 }

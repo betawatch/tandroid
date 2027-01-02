@@ -1,299 +1,141 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.util.Property;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class sh3 extends FrameLayout {
-    public int a;
-    public boolean b;
-    public boolean c;
-    public int d;
-    public int e;
-    public VelocityTracker f;
-    public boolean h;
-    public final /* synthetic */ uh3 n;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class sh3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
+    public final /* synthetic */ Object r;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sh3(uh3 uh3Var, Context context) {
-        super(context);
-        this.n = uh3Var;
+    public /* synthetic */ sh3(dk3 dk3Var, bf bfVar, TLObject tLObject, w8d w8dVar, jlb jlbVar, long j, bvb bvbVar, t7e t7eVar) {
+        this.a = (byte) 0;
+        this.c = dk3Var;
+        this.d = bfVar;
+        this.e = tLObject;
+        this.f = w8dVar;
+        this.h = jlbVar;
+        this.b = j;
+        this.n = bvbVar;
+        this.r = t7eVar;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:13:0x005f  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean a() {
-        AnimatorSet animatorSet;
-        uh3 uh3Var = this.n;
-        th3[] th3VarArr = uh3Var.f;
-        if (!uh3Var.n) {
-            return false;
-        }
-        if (!uh3Var.s) {
-            if (Math.abs(th3VarArr[1].getTranslationX()) < 1.0f) {
-                th3VarArr[0].setTranslationX(r1.getMeasuredWidth() * (uh3Var.r ? -1 : 1));
-                th3VarArr[1].setTranslationX(0.0f);
-                animatorSet = uh3Var.h;
-                if (animatorSet != null) {
-                }
-                uh3Var.n = false;
-            }
-            return uh3Var.n;
-        }
-        if (Math.abs(th3VarArr[0].getTranslationX()) < 1.0f) {
-            th3VarArr[0].setTranslationX(0.0f);
-            th3VarArr[1].setTranslationX(th3VarArr[0].getMeasuredWidth() * (uh3Var.r ? 1 : -1));
-            animatorSet = uh3Var.h;
-            if (animatorSet != null) {
-                animatorSet.cancel();
-                uh3Var.h = null;
-            }
-            uh3Var.n = false;
-        }
-        return uh3Var.n;
-    }
-
-    public final boolean b(MotionEvent motionEvent, boolean z) {
-        a aVar;
-        uh3 uh3Var = this.n;
-        th3[] th3VarArr = uh3Var.f;
-        ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = uh3Var.e;
-        int i = scrollSlidingTextTabStrip.S.get(scrollSlidingTextTabStrip.n + (z ? 1 : -1), -1);
-        if (i < 0) {
-            return false;
-        }
-        getParent().requestDisallowInterceptTouchEvent(true);
-        this.c = false;
-        this.b = true;
-        this.d = (int) motionEvent.getX();
-        aVar = ((e) uh3Var).actionBar;
-        aVar.setEnabled(false);
-        uh3Var.e.setEnabled(false);
-        th3 th3Var = th3VarArr[1];
-        th3Var.f = i;
-        th3Var.setVisibility(0);
-        uh3Var.r = z;
-        uh3Var.y0(true);
-        if (z) {
-            th3VarArr[1].setTranslationX(th3VarArr[0].getMeasuredWidth());
-            return true;
-        }
-        th3VarArr[1].setTranslationX(-th3VarArr[0].getMeasuredWidth());
-        return true;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        fo5 fo5Var;
-        fo5 fo5Var2;
-        a aVar;
-        a aVar2;
-        super.dispatchDraw(canvas);
-        uh3 uh3Var = this.n;
-        fo5Var = ((e) uh3Var).parentLayout;
-        if (fo5Var != null) {
-            fo5Var2 = ((e) uh3Var).parentLayout;
-            aVar = ((e) uh3Var).actionBar;
-            int measuredHeight = aVar.getMeasuredHeight();
-            aVar2 = ((e) uh3Var).actionBar;
-            ((ActionBarLayout) fo5Var2).o(canvas, ws7.d4, measuredHeight + ((int) aVar2.getTranslationY()));
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        a aVar;
-        a aVar2;
-        uh3 uh3Var = this.n;
-        Paint paint = uh3Var.d;
-        paint.setColor(ave.v0(null, ave.X5, false));
-        aVar = ((e) uh3Var).actionBar;
-        float measuredHeight = aVar.getMeasuredHeight();
-        aVar2 = ((e) uh3Var).actionBar;
-        canvas.drawRect(0.0f, aVar2.getTranslationY() + measuredHeight, getMeasuredWidth(), getMeasuredHeight(), paint);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return a() || this.n.e.L || onTouchEvent(motionEvent);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        a aVar;
-        a aVar2;
-        a aVar3;
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        uh3 uh3Var = this.n;
-        th3[] th3VarArr = uh3Var.f;
-        aVar = ((e) uh3Var).actionBar;
-        measureChildWithMargins(aVar, i, 0, i2, 0);
-        aVar2 = ((e) uh3Var).actionBar;
-        int measuredHeight = aVar2.getMeasuredHeight();
-        this.h = true;
-        for (int i3 = 0; i3 < th3VarArr.length; i3++) {
-            th3 th3Var = th3VarArr[i3];
-            if (th3Var != null) {
-                rb9 rb9Var = th3Var.d;
-                if (rb9Var != null) {
-                    th3VarArr[i3].d.setPadding(0, measuredHeight - ((ViewGroup.MarginLayoutParams) rb9Var.getLayoutParams()).topMargin, 0, 0);
-                }
-                u98 u98Var = th3VarArr[i3].e;
-                if (u98Var != null) {
-                    u98Var.setPadding(0, measuredHeight, 0, 0);
-                }
-            }
-        }
-        jl3 jl3Var = uh3Var.a;
-        jl3Var.t4 = measuredHeight;
-        jl3Var.j3(true);
-        this.h = false;
-        int childCount = getChildCount();
-        for (int i4 = 0; i4 < childCount; i4++) {
-            View childAt = getChildAt(i4);
-            if (childAt != null && childAt.getVisibility() != 8) {
-                aVar3 = ((e) uh3Var).actionBar;
-                if (childAt != aVar3) {
-                    measureChildWithMargins(childAt, i, 0, i2, 0);
-                }
-            }
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        fo5 fo5Var;
-        float f;
-        float f2;
-        a aVar;
-        float measuredWidth;
-        uh3 uh3Var = this.n;
-        th3[] th3VarArr = uh3Var.f;
-        fo5Var = ((e) uh3Var).parentLayout;
-        if (((ActionBarLayout) fo5Var).i() || a()) {
-            return false;
-        }
-        if (motionEvent != null) {
-            VelocityTracker velocityTracker = this.f;
-            if (velocityTracker == null) {
-                velocityTracker = VelocityTracker.obtain();
-                this.f = velocityTracker;
-            }
-            velocityTracker.addMovement(motionEvent);
-        }
-        if (motionEvent != null && motionEvent.getAction() == 0 && !this.b && !this.c) {
-            this.a = motionEvent.getPointerId(0);
-            this.c = true;
-            this.d = (int) motionEvent.getX();
-            this.e = (int) motionEvent.getY();
-            this.f.clear();
-        } else if (motionEvent != null && motionEvent.getAction() == 2 && motionEvent.getPointerId(0) == this.a) {
-            int x = (int) (motionEvent.getX() - this.d);
-            int abs = Math.abs(((int) motionEvent.getY()) - this.e);
-            if (this.b && (!uh3Var.r ? x < 0 : x > 0)) {
-                if (!b(motionEvent, x < 0)) {
-                    this.c = true;
-                    this.b = false;
-                    th3VarArr[0].setTranslationX(0.0f);
-                    th3VarArr[1].setTranslationX(uh3Var.r ? th3VarArr[0].getMeasuredWidth() : -th3VarArr[0].getMeasuredWidth());
-                    uh3Var.e.j(0.0f, th3VarArr[1].f);
-                }
-            }
-            if (!this.c || this.b) {
-                if (this.b) {
-                    th3VarArr[0].setTranslationX(x);
-                    if (uh3Var.r) {
-                        th3VarArr[1].setTranslationX(th3VarArr[0].getMeasuredWidth() + x);
-                    } else {
-                        th3VarArr[1].setTranslationX(x - th3VarArr[0].getMeasuredWidth());
-                    }
-                    uh3Var.e.j(Math.abs(x) / th3VarArr[0].getMeasuredWidth(), th3VarArr[1].f);
-                }
-            } else if (Math.abs(x) >= pm.d1(true, 0.3f) && Math.abs(x) > abs) {
-                b(motionEvent, x < 0);
-            }
-        } else if (motionEvent == null || (motionEvent.getPointerId(0) == this.a && (motionEvent.getAction() == 3 || motionEvent.getAction() == 1 || motionEvent.getAction() == 6))) {
-            this.f.computeCurrentVelocity(1000, uh3Var.w);
-            if (motionEvent == null || motionEvent.getAction() == 3) {
-                f = 0.0f;
-                f2 = 0.0f;
-            } else {
-                f = this.f.getXVelocity();
-                f2 = this.f.getYVelocity();
-                if (!this.b && Math.abs(f) >= 3000.0f && Math.abs(f) > Math.abs(f2)) {
-                    b(motionEvent, f < 0.0f);
-                }
-            }
-            if (this.b) {
-                float x2 = th3VarArr[0].getX();
-                uh3Var.h = new AnimatorSet();
-                boolean z = Math.abs(x2) < ((float) th3VarArr[0].getMeasuredWidth()) / 3.0f && (Math.abs(f) < 3500.0f || Math.abs(f) < Math.abs(f2));
-                uh3Var.s = z;
-                Property property = View.TRANSLATION_X;
-                if (z) {
-                    measuredWidth = Math.abs(x2);
-                    boolean z2 = uh3Var.r;
-                    AnimatorSet animatorSet = uh3Var.h;
-                    if (z2) {
-                        animatorSet.playTogether(ObjectAnimator.ofFloat(th3VarArr[0], (Property<th3, Float>) property, 0.0f), ObjectAnimator.ofFloat(th3VarArr[1], (Property<th3, Float>) property, r1.getMeasuredWidth()));
-                    } else {
-                        animatorSet.playTogether(ObjectAnimator.ofFloat(th3VarArr[0], (Property<th3, Float>) property, 0.0f), ObjectAnimator.ofFloat(th3VarArr[1], (Property<th3, Float>) property, -r1.getMeasuredWidth()));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.r;
+        Object obj2 = this.n;
+        Object obj3 = this.h;
+        Object obj4 = this.f;
+        Object obj5 = this.e;
+        Object obj6 = this.d;
+        Object obj7 = this.c;
+        switch (b) {
+            case 0:
+                ((dk3) obj7).a4((bf) obj6, (TLObject) obj5, (w8d) obj4, (jlb) obj3, this.b, (bvb) obj2, (t7e) obj);
+                break;
+            case 1:
+                Context context = (Context) obj6;
+                ave aveVar = (ave) obj5;
+                ic9 ic9Var = new ic9(context, aveVar, this.b, (byte[]) obj4);
+                ic9Var.F0((rhd) obj7);
+                ic9Var.t1 = new ll2((Runnable) obj3, (d41) obj2, context, aveVar, (Runnable) obj, (byte) 14);
+                ic9Var.show();
+                break;
+            case 2:
+                bta btaVar = (bta) obj7;
+                kxc kxcVar = (kxc) obj3;
+                bvb bvbVar = (bvb) obj2;
+                CharSequence charSequence = (CharSequence) obj;
+                btaVar.getClass();
+                byte b2 = 0;
+                ((o11) obj4).c(false);
+                ((bf) obj6).dismiss();
+                if (!(((TLObject) obj5) instanceof uqd)) {
+                    if (bvbVar != null) {
+                        if (!"BALANCE_TOO_LOW".equalsIgnoreCase(bvbVar.text)) {
+                            btaVar.j().f0(bvbVar, false);
+                            break;
+                        } else {
+                            new dxa(btaVar.getContext(), btaVar.K0, this.b, 16, null, new npa((Object) btaVar, (Object) charSequence, (byte) 3), 0L).show();
+                            break;
+                        }
                     }
                 } else {
-                    measuredWidth = th3VarArr[0].getMeasuredWidth() - Math.abs(x2);
-                    boolean z3 = uh3Var.r;
-                    AnimatorSet animatorSet2 = uh3Var.h;
-                    if (z3) {
-                        animatorSet2.playTogether(ObjectAnimator.ofFloat(th3VarArr[0], (Property<th3, Float>) property, -r7.getMeasuredWidth()), ObjectAnimator.ofFloat(th3VarArr[1], (Property<th3, Float>) property, 0.0f));
-                    } else {
-                        animatorSet2.playTogether(ObjectAnimator.ofFloat(th3VarArr[0], (Property<th3, Float>) property, r7.getMeasuredWidth()), ObjectAnimator.ofFloat(th3VarArr[1], (Property<th3, Float>) property, 0.0f));
+                    int i = 0;
+                    while (i < kxcVar.attributes.size()) {
+                        if (kxcVar.attributes.get(i) instanceof uwc) {
+                            kxcVar.attributes.remove(i);
+                            i--;
+                        }
+                        i++;
                     }
+                    btc btcVar = btaVar.C2;
+                    btaVar.o2(kxcVar, btcVar != null ? btcVar.refunded : false, null, null);
+                    pm.h3(new npa(btaVar, kxcVar, b2));
+                    break;
                 }
-                uh3Var.h.setInterpolator(uh3.y);
-                int measuredWidth2 = getMeasuredWidth();
-                float f3 = measuredWidth2 / 2;
-                float J = (pm.J(Math.min(1.0f, (measuredWidth * 1.0f) / measuredWidth2)) * f3) + f3;
-                uh3Var.h.setDuration(Math.max(ws7.f2, Math.min(Math.abs(f) > 0.0f ? Math.round(Math.abs(J / r6) * 1000.0f) << 2 : (int) (((measuredWidth / getMeasuredWidth()) + 1.0f) * 100.0f), 600)));
-                uh3Var.h.addListener(new qf2(this, (byte) 9));
-                uh3Var.h.start();
-                uh3Var.n = true;
-                this.b = false;
-            } else {
-                this.c = false;
-                aVar = ((e) uh3Var).actionBar;
-                aVar.setEnabled(true);
-                uh3Var.e.setEnabled(true);
-            }
-            VelocityTracker velocityTracker2 = this.f;
-            if (velocityTracker2 != null) {
-                velocityTracker2.recycle();
-                this.f = null;
-            }
+                break;
+            case 3:
+                fcf fcfVar = (fcf) obj7;
+                n57 n57Var = (n57) obj6;
+                y21 y21Var = (y21) obj2;
+                fcfVar.getClass();
+                a9c a9cVar = n57Var.k;
+                a9cVar.translatedToLanguage = (String) obj5;
+                a9cVar.translatedText = qaf.L0((h1d) obj4, (h1d) obj3);
+                fcfVar.getMessagesStorage().e2(y21Var.a, n57Var.k);
+                fcfVar.V.remove(y21Var);
+                pm.i3((bd8) obj, Math.max(0L, 400 - (System.currentTimeMillis() - this.b)));
+                break;
+            default:
+                ((WalletEngine2) obj7).lambda$prepareSend$53((byte[]) obj6, (String) obj5, this.b, (byte[]) obj4, (byte[]) obj3, (String) obj2, (sjf) obj);
+                break;
         }
-        return this.b;
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.h) {
-            return;
-        }
-        super.requestLayout();
+    public /* synthetic */ sh3(bta btaVar, o11 o11Var, bf bfVar, TLObject tLObject, kxc kxcVar, bvb bvbVar, long j, CharSequence charSequence) {
+        this.a = (byte) 2;
+        this.c = btaVar;
+        this.f = o11Var;
+        this.d = bfVar;
+        this.e = tLObject;
+        this.h = kxcVar;
+        this.n = bvbVar;
+        this.b = j;
+        this.r = charSequence;
+    }
+
+    public /* synthetic */ sh3(fcf fcfVar, n57 n57Var, String str, h1d h1dVar, h1d h1dVar2, y21 y21Var, bd8 bd8Var, long j) {
+        this.a = (byte) 3;
+        this.c = fcfVar;
+        this.d = n57Var;
+        this.e = str;
+        this.f = h1dVar;
+        this.h = h1dVar2;
+        this.n = y21Var;
+        this.r = bd8Var;
+        this.b = j;
+    }
+
+    public /* synthetic */ sh3(Object obj, Object obj2, Object obj3, long j, byte[] bArr, Object obj4, Object obj5, Object obj6, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = j;
+        this.f = bArr;
+        this.h = obj4;
+        this.n = obj5;
+        this.r = obj6;
     }
 }

@@ -1,20 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class yk2 {
-    public static final yk2 d = new yk2(0, 0 == true ? 1 : 0, 0 == true ? 1 : 0);
-    public final int a;
-    public final int b;
-    public final boolean c;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
 
-    public /* synthetic */ yk2(int i, int i2, boolean z) {
-        this.c = z;
-        this.a = i;
-        this.b = i2;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class yk2 extends CharacterStyle {
+    public final /* synthetic */ byte a;
+
+    public yk2(n47 n47Var) {
+        this.a = (byte) 2;
     }
 
-    public static yk2 a(int i) {
-        return new yk2(i, -1, false);
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                textPaint.setAlpha((int) (textPaint.getAlpha() * 0.65f));
+                break;
+            case 1:
+                textPaint.baselineShift = Math.round(textPaint.getTextSize() * 0.0375f) + textPaint.baselineShift;
+                break;
+            case 2:
+                textPaint.setTypeface(pm.o());
+                int alpha = textPaint.getAlpha();
+                textPaint.setColor(eve.v0(null, eve.h6, false));
+                textPaint.setAlpha(alpha);
+                break;
+            case 3:
+                textPaint.setTextSize(textPaint.getTextSize() * 0.8f);
+                textPaint.setColor(eve.N2.getColor());
+                break;
+            case 4:
+                textPaint.setColor(eve.i2.linkColor);
+                break;
+            case 5:
+                textPaint.setColor(eve.i2.linkColor);
+                break;
+            case 6:
+                break;
+            case 7:
+                textPaint.setAlpha((int) (textPaint.getAlpha() * 0.66f));
+                break;
+            default:
+                textPaint.setAlpha(128);
+                break;
+        }
+    }
+
+    public /* synthetic */ yk2(byte b) {
+        this.a = b;
+    }
+
+    private final void a(TextPaint textPaint) {
     }
 }

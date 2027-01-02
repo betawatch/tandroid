@@ -1,104 +1,40 @@
 // default package
 
-import android.os.Build;
-import android.text.PrecomputedText;
-import android.text.TextDirectionHeuristic;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import j$.util.Objects;
+import android.util.SparseArray;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class vo8 {
-    public final TextPaint a;
-    public final TextDirectionHeuristic b;
-    public final int c;
-    public final int d;
+public abstract class vo8 {
+    public static final SparseArray a = new SparseArray();
+    public static final HashMap b;
 
-    public vo8(TextPaint textPaint, TextDirectionHeuristic textDirectionHeuristic, int i, int i2) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            new PrecomputedText.Params.Builder(textPaint).setBreakStrategy(i).setHyphenationFrequency(i2).setTextDirection(textDirectionHeuristic).build();
+    static {
+        HashMap hashMap = new HashMap();
+        b = hashMap;
+        hashMap.put(uo8.a, 0);
+        hashMap.put(uo8.b, 1);
+        hashMap.put(uo8.c, 2);
+        for (uo8 uo8Var : hashMap.keySet()) {
+            a.append(((Integer) b.get(uo8Var)).intValue(), uo8Var);
         }
-        this.a = textPaint;
-        this.b = textDirectionHeuristic;
-        this.c = i;
-        this.d = i2;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public static int a(uo8 uo8Var) {
+        Integer num = (Integer) b.get(uo8Var);
+        if (num != null) {
+            return num.intValue();
         }
-        if (!(obj instanceof vo8)) {
-            return false;
-        }
-        vo8 vo8Var = (vo8) obj;
-        int i = vo8Var.c;
-        TextPaint textPaint = vo8Var.a;
-        if (this.c != i || this.d != vo8Var.d) {
-            return false;
-        }
-        TextPaint textPaint2 = this.a;
-        if (textPaint2.getTextSize() != textPaint.getTextSize() || textPaint2.getTextScaleX() != textPaint.getTextScaleX() || textPaint2.getTextSkewX() != textPaint.getTextSkewX() || textPaint2.getLetterSpacing() != textPaint.getLetterSpacing() || !TextUtils.equals(textPaint2.getFontFeatureSettings(), textPaint.getFontFeatureSettings()) || textPaint2.getFlags() != textPaint.getFlags()) {
-            return false;
-        }
-        if (Build.VERSION.SDK_INT >= 24) {
-            if (!textPaint2.getTextLocales().equals(textPaint.getTextLocales())) {
-                return false;
-            }
-        } else if (!textPaint2.getTextLocale().equals(textPaint.getTextLocale())) {
-            return false;
-        }
-        if (textPaint2.getTypeface() == null) {
-            if (textPaint.getTypeface() != null) {
-                return false;
-            }
-        } else if (!textPaint2.getTypeface().equals(textPaint.getTypeface())) {
-            return false;
-        }
-        return this.b == vo8Var.b;
+        zi4.g(uo8Var, "PriorityMapping is missing known Priority value ");
+        return 0;
     }
 
-    public final int hashCode() {
-        int i = Build.VERSION.SDK_INT;
-        TextDirectionHeuristic textDirectionHeuristic = this.b;
-        int i2 = this.d;
-        int i3 = this.c;
-        TextPaint textPaint = this.a;
-        return i >= 24 ? Objects.hash(Float.valueOf(textPaint.getTextSize()), Float.valueOf(textPaint.getTextScaleX()), Float.valueOf(textPaint.getTextSkewX()), Float.valueOf(textPaint.getLetterSpacing()), Integer.valueOf(textPaint.getFlags()), textPaint.getTextLocales(), textPaint.getTypeface(), Boolean.valueOf(textPaint.isElegantTextHeight()), textDirectionHeuristic, Integer.valueOf(i3), Integer.valueOf(i2)) : Objects.hash(Float.valueOf(textPaint.getTextSize()), Float.valueOf(textPaint.getTextScaleX()), Float.valueOf(textPaint.getTextSkewX()), Float.valueOf(textPaint.getLetterSpacing()), Integer.valueOf(textPaint.getFlags()), textPaint.getTextLocale(), textPaint.getTypeface(), Boolean.valueOf(textPaint.isElegantTextHeight()), textDirectionHeuristic, Integer.valueOf(i3), Integer.valueOf(i2));
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("{");
-        StringBuilder sb2 = new StringBuilder("textSize=");
-        TextPaint textPaint = this.a;
-        sb2.append(textPaint.getTextSize());
-        sb.append(sb2.toString());
-        sb.append(", textScaleX=" + textPaint.getTextScaleX());
-        sb.append(", textSkewX=" + textPaint.getTextSkewX());
-        sb.append(", letterSpacing=" + textPaint.getLetterSpacing());
-        sb.append(", elegantTextHeight=" + textPaint.isElegantTextHeight());
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 24) {
-            sb.append(", textLocale=" + textPaint.getTextLocales());
-        } else {
-            sb.append(", textLocale=" + textPaint.getTextLocale());
+    public static uo8 b(int i) {
+        uo8 uo8Var = (uo8) a.get(i);
+        if (uo8Var != null) {
+            return uo8Var;
         }
-        sb.append(", typeface=" + textPaint.getTypeface());
-        if (i >= 26) {
-            sb.append(", variationSettings=" + textPaint.getFontVariationSettings());
-        }
-        sb.append(", textDir=" + this.b);
-        sb.append(", breakStrategy=" + this.c);
-        sb.append(", hyphenationFrequency=" + this.d);
-        sb.append("}");
-        return sb.toString();
-    }
-
-    public vo8(PrecomputedText.Params params) {
-        this.a = params.getTextPaint();
-        this.b = params.getTextDirection();
-        this.c = params.getBreakStrategy();
-        this.d = params.getHyphenationFrequency();
+        ld6.l(dja.j(i, "Unknown Priority for value "));
+        return null;
     }
 }

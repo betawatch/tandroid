@@ -1,16 +1,14 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class emi {
-    public static /* synthetic */ boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, api apiVar, Object obj, Object obj2) {
-        while (!atomicReferenceFieldUpdater.compareAndSet(apiVar, obj, obj2)) {
-            if (atomicReferenceFieldUpdater.get(apiVar) != obj && atomicReferenceFieldUpdater.get(apiVar) != obj) {
-                return false;
-            }
-        }
-        return true;
+public final class emi extends tcg {
+    public final /* synthetic */ vdh b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public emi(vdh vdhVar) {
+        super((byte) 11, false);
+        this.b = vdhVar;
+        attachInterface(this, "com.google.android.gms.safetynet.internal.ISafetyNetCallbacks");
     }
 }

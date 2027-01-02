@@ -1,45 +1,284 @@
 // default package
 
-import android.content.Context;
-import j$.util.function.IntConsumer$-CC;
-import java.lang.ref.WeakReference;
-import java.util.function.IntConsumer;
+import android.graphics.SurfaceTexture;
+import android.opengl.GLES20;
+import android.view.Surface;
+import java.util.LinkedHashMap;
+import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class d84 {
-    public final WeakReference a;
-    public final b84 b;
-    public final /* synthetic */ e84 c;
+public final class d84 extends kq2 {
+    public static final int[] Q = {2, 3, 6, 7, 8, 9, 11, 14};
+    public static final int[] R = {1920, 1088};
+    public static final short S;
+    public int H;
+    public boolean I;
+    public as4 J;
+    public as4 K;
+    public boolean L;
+    public ScheduledFuture M;
+    public CountDownLatch N;
+    public volatile boolean O;
+    public volatile RuntimeException P;
+    public final q05 d;
+    public sc3 e;
+    public final int f;
+    public final Surface h;
+    public final SurfaceTexture n;
+    public final float[] r;
+    public final ConcurrentLinkedQueue s;
+    public final ScheduledExecutorService w;
+    public final boolean x;
+    public int y;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v1, types: [b84, java.util.function.IntConsumer] */
-    public d84(e84 e84Var, Context context) {
-        this.c = e84Var;
-        this.a = new WeakReference(context);
-        ?? r0 = new IntConsumer() { // from class: b84
-            @Override // java.util.function.IntConsumer
-            public final void accept(int i) {
-                e84 e84Var2 = d84.this.c;
-                if (e84Var2.i0) {
-                    return;
-                }
-                e84Var2.n1(1, 19, Integer.valueOf(i));
-            }
-
-            public final /* synthetic */ IntConsumer andThen(IntConsumer intConsumer) {
-                return IntConsumer$-CC.$default$andThen(this, intConsumer);
-            }
-        };
-        this.b = r0;
-        context.registerDeviceIdChangeListener(new c84(e84Var.v.a(e84Var.t, null), (byte) 0), r0);
+    /* JADX WARN: Type inference failed for: r0v7, types: [int, short] */
+    static {
+        S = (int) (ojf.S() ? 20000L : 500L);
     }
 
-    public final void a() {
-        Context context = (Context) this.a.get();
-        if (context == null) {
+    public d84(q05 q05Var, final pmf pmfVar, boolean z, boolean z2) {
+        super(pmfVar);
+        this.d = q05Var;
+        this.L = z;
+        this.x = z2;
+        try {
+            int[] iArr = new int[1];
+            GLES20.glGenTextures(1, iArr, 0);
+            kng.d();
+            int i = iArr[0];
+            kng.b(36197, i, 9729);
+            this.f = i;
+            SurfaceTexture surfaceTexture = new SurfaceTexture(i);
+            this.n = surfaceTexture;
+            this.r = new float[16];
+            this.s = new ConcurrentLinkedQueue();
+            this.w = Executors.newSingleThreadScheduledExecutor(new cr2("ExtTexMgr:Timer", (byte) 2));
+            surfaceTexture.setOnFrameAvailableListener(new SurfaceTexture.OnFrameAvailableListener() { // from class: c84
+                @Override // android.graphics.SurfaceTexture.OnFrameAvailableListener
+                public final void onFrameAvailable(SurfaceTexture surfaceTexture2) {
+                    pmfVar.f(new b84(d84.this, (byte) 3), false);
+                }
+            });
+            this.h = new Surface(surfaceTexture);
+        } catch (z05 e) {
+            throw new kmf(e);
+        }
+    }
+
+    public static float v(float f, int i) {
+        int i2 = i;
+        for (int i3 = 2; i3 <= 256; i3 <<= 1) {
+            int i4 = (((i + i3) - 1) / i3) * i3;
+            if (z(f, i4, i) < z(f, i2, i)) {
+                i2 = i4;
+            }
+        }
+        for (int i5 = 0; i5 < 2; i5++) {
+            int i6 = R[i5];
+            if (i6 >= i && z(f, i6, i) < z(f, i2, i)) {
+                i2 = i6;
+            }
+        }
+        return z(f, i2, i) > 1.0E-9f ? f : i / i2;
+    }
+
+    public static float z(float f, int i, int i2) {
+        float f2 = 1.0f;
+        for (int i3 = 0; i3 <= 2; i3++) {
+            float f3 = ((i2 - i3) / i) - f;
+            if (Math.abs(f3) < f2) {
+                f2 = Math.abs(f3);
+            }
+        }
+        return f2;
+    }
+
+    @Override // kq2
+    public final void d() {
+        this.O = true;
+    }
+
+    @Override // kq2
+    public final void e() {
+        this.y = 0;
+        this.J = null;
+        this.s.clear();
+        this.K = null;
+        super.e();
+    }
+
+    @Override // kq2
+    public final Surface f() {
+        return this.h;
+    }
+
+    @Override // kq2
+    public final int g() {
+        return this.s.size();
+    }
+
+    @Override // u05
+    public final void j() {
+        ((pmf) this.a).f(new bf1(this, this.e, (byte) 2), true);
+    }
+
+    @Override // kq2
+    public final void l(as4 as4Var) {
+        this.K = as4Var;
+        if (!this.L) {
+            this.s.add(as4Var);
+        }
+        ((pmf) this.a).f(new b84(this, (byte) 0), true);
+    }
+
+    @Override // kq2
+    public final void m() {
+        this.n.release();
+        this.h.release();
+        this.w.shutdownNow();
+    }
+
+    @Override // kq2
+    public final void n() {
+        CountDownLatch countDownLatch = new CountDownLatch(1);
+        this.N = countDownLatch;
+        ((pmf) this.a).f(new b84(this, (byte) 2), true);
+        try {
+            if (!countDownLatch.await(S, TimeUnit.MILLISECONDS)) {
+                dog.g("ExtTexMgr", "Timeout reached while waiting for latch to be unblocked.");
+            }
+        } catch (InterruptedException unused) {
+            Thread.currentThread().interrupt();
+            dog.g("ExtTexMgr", "Interrupted when waiting for MediaCodec frames to arrive.");
+        }
+        this.N = null;
+        if (this.P != null) {
+            throw this.P;
+        }
+    }
+
+    @Override // kq2
+    public final void o(as4 as4Var, boolean z) {
+        this.L = z;
+        if (z) {
+            this.K = as4Var;
+            wo4 wo4Var = as4Var.a;
+            this.n.setDefaultBufferSize(wo4Var.A, wo4Var.B);
+        }
+    }
+
+    @Override // kq2
+    public final void r(sc3 sc3Var) {
+        this.y = 0;
+        this.e = sc3Var;
+    }
+
+    @Override // kq2
+    public final void t() {
+        ((pmf) this.a).f(new b84(this, (byte) 1), true);
+    }
+
+    public final void w() {
+        if (this.y == 0 || this.H == 0 || this.J != null) {
             return;
         }
-        context.unregisterDeviceIdChangeListener(this.b);
+        this.n.updateTexImage();
+        this.H--;
+        as4 as4Var = (as4) this.s.element();
+        this.J = as4Var;
+        this.y--;
+        this.n.getTransformMatrix(this.r);
+        long timestamp = (this.n.getTimestamp() / 1000) + as4Var.b;
+        if (this.x) {
+            float[] fArr = this.r;
+            wo4 wo4Var = as4Var.a;
+            int i = wo4Var.A;
+            int i2 = wo4Var.B;
+            int i3 = fArr.length != 16 ? 1 : 0;
+            int[] iArr = Q;
+            for (int i4 = 0; i4 < 8; i4++) {
+                i3 |= Math.abs(fArr[iArr[i4]]) > 1.0E-9f ? 1 : 0;
+            }
+            int i5 = i3 | (Math.abs(fArr[10] - 1.0f) > 1.0E-9f ? 1 : 0) | (Math.abs(fArr[15] - 1.0f) > 1.0E-9f ? 1 : 0);
+            char c = '\r';
+            char c2 = '\f';
+            char c3 = 4;
+            if (Math.abs(fArr[0]) > 1.0E-9f && Math.abs(fArr[5]) > 1.0E-9f) {
+                r2 = (Math.abs(fArr[4]) <= 1.0E-9f ? 0 : 1) | i5 | (Math.abs(fArr[1]) > 1.0E-9f ? 1 : 0);
+                c2 = '\r';
+                c = '\f';
+                c3 = 5;
+            } else if (Math.abs(fArr[1]) <= 1.0E-9f || Math.abs(fArr[4]) <= 1.0E-9f) {
+                r11 = -1;
+                c = 65535;
+                c2 = 65535;
+                c3 = 65535;
+            } else {
+                r11 = 1;
+                r2 = i5 | (Math.abs(fArr[0]) > 1.0E-9f ? 1 : 0) | (Math.abs(fArr[5]) > 1.0E-9f ? 1 : 0);
+            }
+            if (r2 != 0) {
+                LinkedHashMap linkedHashMap = t83.a;
+                synchronized (t83.class) {
+                }
+            } else {
+                float f = fArr[r11];
+                float f2 = fArr[c];
+                if (Math.abs(f) + 1.0E-9f < 1.0f) {
+                    float copySign = Math.copySign(v(Math.abs(f), i), f);
+                    t83.b();
+                    fArr[r11] = copySign;
+                    fArr[c] = ((f - copySign) * 0.5f) + f2;
+                }
+                float f3 = fArr[c3];
+                float f4 = fArr[c2];
+                if (Math.abs(f3) + 1.0E-9f < 1.0f) {
+                    float copySign2 = Math.copySign(v(Math.abs(f3), i2), f3);
+                    t83.b();
+                    fArr[c3] = copySign2;
+                    fArr[c2] = ((f3 - copySign2) * 0.5f) + f4;
+                }
+            }
+        }
+        sc3 sc3Var = this.e;
+        sc3Var.getClass();
+        sc3Var.h.h("uTexTransformationMatrix", this.r);
+        sc3 sc3Var2 = this.e;
+        sc3Var2.getClass();
+        q05 q05Var = this.d;
+        int i6 = this.f;
+        wo4 wo4Var2 = as4Var.a;
+        sc3Var2.c(q05Var, new x05(i6, -1, wo4Var2.A, wo4Var2.B), timestamp);
+        ((as4) this.s.remove()).getClass();
+        t83.c();
+    }
+
+    public final void x() {
+        ConcurrentLinkedQueue concurrentLinkedQueue;
+        while (true) {
+            int i = this.H;
+            concurrentLinkedQueue = this.s;
+            if (i <= 0) {
+                break;
+            }
+            this.H = i - 1;
+            this.n.updateTexImage();
+            concurrentLinkedQueue.remove();
+        }
+        if (this.N == null || !concurrentLinkedQueue.isEmpty()) {
+            return;
+        }
+        this.N.countDown();
+    }
+
+    @Override // kq2, u05
+    public final void y(x05 x05Var) {
+        ((pmf) this.a).f(new b84(this, (byte) 4), true);
     }
 }

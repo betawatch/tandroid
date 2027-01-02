@@ -1,20 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public enum y1f extends s3f {
+public enum y1f extends w3f {
     public y1f() {
-        super("CharacterReferenceInData", 1);
+        super("ScriptDataEscapedEndTagOpen", 25);
     }
 
-    @Override // s3f
-    public final void c(c1f c1fVar, fl1 fl1Var) {
-        int[] c = c1fVar.c(null, false);
-        if (c == null) {
-            c1fVar.f('&');
-        } else {
-            c1fVar.h(new String(c, 0, c.length));
+    @Override // w3f
+    public final void c(g1f g1fVar, yk1 yk1Var) {
+        if (!yk1Var.o()) {
+            g1fVar.h("</");
+            g1fVar.c = w3f.O;
+            return;
         }
-        c1fVar.c = s3f.a;
+        g1fVar.d(false);
+        b1f b1fVar = g1fVar.i;
+        char i = yk1Var.i();
+        b1fVar.getClass();
+        b1fVar.y(String.valueOf(i));
+        g1fVar.h.append(yk1Var.i());
+        g1fVar.a(w3f.T);
     }
 }

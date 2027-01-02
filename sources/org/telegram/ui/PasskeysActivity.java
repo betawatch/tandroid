@@ -12,10 +12,10 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public class PasskeysActivity extends org.telegram.ui.ActionBar.e {
-    public pgf a;
+    public ogf a;
     public int addPasskeyRow;
     public final ArrayList b;
 
@@ -24,36 +24,36 @@ public class PasskeysActivity extends org.telegram.ui.ActionBar.e {
         this.b = arrayList;
     }
 
-    public static void m0(int i, wue wueVar, Context context, boolean z) {
-        sy0 g = dd8.g(1, wueVar, context, false);
-        LinearLayout j = dd8.j(context, 1);
+    public static void l0(int i, ave aveVar, Context context, boolean z) {
+        ny0 g = s98.g(1, aveVar, context, false);
+        LinearLayout j = s98.j(context, 1);
         j.setPadding(pm.M(16.0f), 0, pm.M(16.0f), pm.M(8.0f));
         g.Q = j;
-        d79 d79Var = new d79(context);
-        d79Var.f(R.raw.passkey, pm.M(115.0f), pm.M(115.0f), null);
-        d79Var.d();
-        j.addView(d79Var, g2i.t(ws7.z1, ws7.z1, 17, 0, 0, 0, 9));
-        int i2 = ave.d5;
-        TextView b = nci.b(context, 18.0f, i2, true, wueVar);
-        dd8.o(b, 17, null, 2131747168);
-        j.addView(b, g2i.k(32.0f, 0.0f, 32.0f, 6.0f, -1, -2));
-        TextView b2 = nci.b(context, 14.0f, i2, false, wueVar);
-        dd8.o(b2, 17, null, 2131747169);
-        j.addView(b2, g2i.k(32.0f, 0.0f, 32.0f, 24.0f, -1, -2));
-        x84 x84Var = new x84(1, wueVar, context);
-        x84Var.a(R.drawable.msg2_permissions, rf6.M0(2131747175, null), rf6.M0(2131747176, null));
-        j.addView(x84Var, g2i.k(0.0f, 0.0f, 0.0f, 8.0f, -1, -2));
-        x84 x84Var2 = new x84(1, wueVar, context);
-        x84Var2.a(R.drawable.menu_face, rf6.M0(2131747173, null), rf6.M0(2131747174, null));
-        j.addView(x84Var2, g2i.k(0.0f, 0.0f, 0.0f, 8.0f, -1, -2));
-        x84 x84Var3 = new x84(1, wueVar, context);
-        x84Var3.a(R.drawable.menu_privacy, rf6.M0(2131747171, null), rf6.M0(2131747172, null));
-        j.addView(x84Var3, g2i.k(0.0f, 0.0f, 0.0f, 8.0f, -1, -2));
-        k61 i3 = loa.i(24, wueVar, context, true);
-        i3.i(rf6.M0(2131747170, null), false, true);
-        i3.setOnClickListener(new ch((Object) i3, (Object) context, i, (Object) g, (byte) 5));
+        p39 p39Var = new p39(context);
+        p39Var.f(R.raw.passkey, pm.M(115.0f), pm.M(115.0f), null);
+        p39Var.d();
+        j.addView(p39Var, f2i.t(jq7.z1, jq7.z1, 17, 0, 0, 0, 9));
+        int i2 = eve.d5;
+        TextView b = wdi.b(context, 18.0f, i2, true, aveVar);
+        s98.o(b, 17, null, 2131747168);
+        j.addView(b, f2i.k(32.0f, 0.0f, 32.0f, 6.0f, -1, -2));
+        TextView b2 = wdi.b(context, 14.0f, i2, false, aveVar);
+        s98.o(b2, 17, null, 2131747169);
+        j.addView(b2, f2i.k(32.0f, 0.0f, 32.0f, 24.0f, -1, -2));
+        f74 f74Var = new f74(1, aveVar, context);
+        f74Var.a(R.drawable.msg2_permissions, md6.M0(2131747175, null), md6.M0(2131747176, null));
+        j.addView(f74Var, f2i.k(0.0f, 0.0f, 0.0f, 8.0f, -1, -2));
+        f74 f74Var2 = new f74(1, aveVar, context);
+        f74Var2.a(R.drawable.menu_face, md6.M0(2131747173, null), md6.M0(2131747174, null));
+        j.addView(f74Var2, f2i.k(0.0f, 0.0f, 0.0f, 8.0f, -1, -2));
+        f74 f74Var3 = new f74(1, aveVar, context);
+        f74Var3.a(R.drawable.menu_privacy, md6.M0(2131747171, null), md6.M0(2131747172, null));
+        j.addView(f74Var3, f2i.k(0.0f, 0.0f, 0.0f, 8.0f, -1, -2));
+        e61 g2 = dja.g(24, aveVar, context, true);
+        g2.i(md6.M0(2131747170, null), false, true);
+        g2.setOnClickListener(new eh((Object) g2, (Object) context, i, (Object) g, (byte) 5));
         if (z) {
-            j.addView(i3, g2i.k(0.0f, 16.0f, 0.0f, 8.0f, -1, 48));
+            j.addView(g2, f2i.k(0.0f, 16.0f, 0.0f, 8.0f, -1, 48));
         }
         g.D();
         g.show();
@@ -63,46 +63,46 @@ public class PasskeysActivity extends org.telegram.ui.ActionBar.e {
     public final View createView(Context context) {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(rf6.M0(2131747183, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new uv5(this, (byte) 19));
+        this.simpleActionBar.setTitle(md6.M0(2131747183, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new kn5(this, (byte) 20));
         FrameLayout frameLayout = new FrameLayout(context);
-        pgf pgfVar = new pgf(this, new k58(this, (byte) 0), new kv7(this, (byte) 10), null);
-        this.a = pgfVar;
-        pgfVar.z1();
+        ogf ogfVar = new ogf(this, new u28(this, (byte) 0), new ws7(this, (byte) 10), null);
+        this.a = ogfVar;
+        ogfVar.z1();
         this.a.setSectionsDrawBackground(true);
-        pgf pgfVar2 = this.a;
-        pgfVar2.j3.r = false;
-        frameLayout.addView(pgfVar2, g2i.c(-1.0f, -1));
+        ogf ogfVar2 = this.a;
+        ogfVar2.j3.r = false;
+        frameLayout.addView(ogfVar2, f2i.c(-1.0f, -1));
         this.fragmentView = frameLayout;
         return frameLayout;
     }
 
-    public final void e0(tmc tmcVar) {
-        kgf kgfVar;
-        this.b.add(tmcVar);
-        pgf pgfVar = this.a;
-        if (pgfVar != null && (kgfVar = pgfVar.j3) != null) {
-            kgfVar.O(true);
+    public final void e0(qlc qlcVar) {
+        jgf jgfVar;
+        this.b.add(qlcVar);
+        ogf ogfVar = this.a;
+        if (ogfVar != null && (jgfVar = ogfVar.j3) != null) {
+            jgfVar.O(true);
         }
-        c41 I = j41.b0(this).I(R.raw.passcode_lock_close, rf6.M0(2131747180, null), rf6.a0(null, null, 2131747181, tmcVar.name));
+        w31 I = d41.b0(this).I(R.raw.passcode_lock_close, md6.M0(2131747180, null), md6.a0(null, null, 2131747181, qlcVar.name));
         I.j = 5000;
         I.k(true);
     }
 
-    public final void f0() {
-        m0(this.currentAccount, this.resourceProvider, getParentActivity(), this.b.size() + 1 <= getMessagesController().r4.M.f());
+    public final void g0() {
+        l0(this.currentAccount, this.resourceProvider, getParentActivity(), this.b.size() + 1 <= getMessagesController().r4.M.f());
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final rb9 getListViewForSimpleGlass() {
+    public final a89 getListViewForSimpleGlass() {
         return this.a;
     }
 
-    public final void i0(tmc tmcVar, String str) {
+    public final void h0(qlc qlcVar, String str) {
         if (str == null) {
-            if (tmcVar != null) {
-                gg7.w1(this.currentAccount).A4(0L, "SETUP_PASSKEY");
-                e0(tmcVar);
+            if (qlcVar != null) {
+                rd7.w1(this.currentAccount).A4(0L, "SETUP_PASSKEY");
+                e0(qlcVar);
                 return;
             }
             return;
@@ -111,15 +111,23 @@ public class PasskeysActivity extends org.telegram.ui.ActionBar.e {
             return;
         }
         if (!"EMPTY".equalsIgnoreCase(str)) {
-            j41.b0(this).g0(str, true);
+            d41.b0(this).g0(str, true);
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = rf6.M0(2131747164, null);
+        String M0 = md6.M0(2131747164, null);
         bf bfVar = alertDialog$Builder.a;
         bfVar.V = M0;
-        bfVar.X = rf6.M0(2131747165, null);
-        c50.v(null, 2131747363, alertDialog$Builder, null);
+        bfVar.X = md6.M0(2131747165, null);
+        b50.v(null, 2131747363, alertDialog$Builder, null);
+    }
+
+    public final void i0(qlc qlcVar, String str, int i) {
+        this.b.remove(qlcVar);
+        this.a.j3.O(true);
+        hwd hwdVar = new hwd();
+        hwdVar.id = str;
+        ConnectionsManager.getInstance(this.currentAccount).sendRequestTyped(hwdVar, new mc((byte) 0), new co1(this, i, qlcVar, (byte) 2));
     }
 
     @Override // org.telegram.ui.ActionBar.e
@@ -127,38 +135,30 @@ public class PasskeysActivity extends org.telegram.ui.ActionBar.e {
         return true;
     }
 
-    public final void j0(tmc tmcVar, String str, int i) {
-        this.b.remove(tmcVar);
-        this.a.j3.O(true);
-        cwd cwdVar = new cwd();
-        cwdVar.id = str;
-        ConnectionsManager.getInstance(this.currentAccount).sendRequestTyped(cwdVar, new mc((byte) 0), new jo1(this, i, tmcVar, (byte) 2));
-    }
-
-    public final void k0(aff affVar, View view) {
-        if (affVar.d == -1) {
-            up.c(getParentActivity(), this.currentAccount, new k58(this, (byte) 1));
-        } else if (affVar.H != null) {
-            l0(view);
+    public final void j0(zef zefVar, View view) {
+        if (zefVar.d == -1) {
+            up.c(getParentActivity(), this.currentAccount, new u28(this, (byte) 1));
+        } else if (zefVar.H != null) {
+            k0(view);
         }
     }
 
-    public final void l0(View view) {
+    public final void k0(View view) {
         ArrayList arrayList;
         boolean z = view instanceof ImageView;
         ViewParent viewParent = view;
         if (z) {
             viewParent = view.getParent();
         }
-        m58 m58Var = (m58) viewParent;
-        String str = m58Var.w;
+        w28 w28Var = (w28) viewParent;
+        String str = w28Var.w;
         int i = 0;
         while (true) {
             arrayList = this.b;
             if (i >= arrayList.size()) {
                 i = -1;
                 break;
-            } else if (str.equals(((tmc) arrayList.get(i)).id)) {
+            } else if (str.equals(((qlc) arrayList.get(i)).id)) {
                 break;
             } else {
                 i++;
@@ -168,10 +168,10 @@ public class PasskeysActivity extends org.telegram.ui.ActionBar.e {
         if (i2 < 0 || i2 >= arrayList.size()) {
             return;
         }
-        tmc tmcVar = (tmc) arrayList.get(i2);
-        wx5 K = wx5.K(this, m58Var);
-        K.b(R.drawable.msg_delete, rf6.M0(2131751521, null), new l76((Object) this, (Object) tmcVar, (Object) str, i2, (byte) 17), true);
-        K.Z(this.a.c1(m58Var, false));
+        qlc qlcVar = (qlc) arrayList.get(i2);
+        uv5 K = uv5.K(this, w28Var);
+        K.b(R.drawable.msg_delete, md6.M0(2131751521, null), new g56((Object) this, (Object) qlcVar, (Object) str, i2, (byte) 17), true);
+        K.Z(this.a.c1(w28Var, false));
         K.c0();
     }
 

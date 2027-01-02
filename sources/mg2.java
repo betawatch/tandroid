@@ -1,276 +1,501 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.drawable.GradientDrawable;
-import android.text.TextUtils;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.content.SharedPreferences;
+import android.graphics.Matrix;
+import android.graphics.RectF;
+import android.media.MediaCodec;
+import android.media.MediaFormat;
+import android.os.Bundle;
+import android.util.SparseLongArray;
+import com.google.android.gms.tasks.OnFailureListener;
+import j$.util.DesugarCollections;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicLong;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class mg2 extends sz0 {
-    public static final int e2 = -2;
-    public final hub R1;
-    public final s8d S1;
-    public final z51 T1;
-    public final LinearLayout U1;
-    public final FrameLayout V1;
-    public final k61 W1;
-    public final k61 X1;
-    public kgf Y1;
-    public boolean Z1;
-    public Boolean a2;
-    public int b2;
-    public int c2;
-    public int d2;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class mg2 implements r53, i25, cc2, lp9, smf, f84, g84, go6, OnFailureListener {
+    public final /* synthetic */ byte a;
+    public long b;
+    public Object c;
 
-    public mg2(Activity activity, hub hubVar, uh7 uh7Var, wue wueVar) {
-        super(2, wueVar, (Context) activity, false);
-        this.R1 = hubVar;
-        s8d b2 = gg7.w1(this.a).b2(Long.valueOf(hubVar.bot_id));
-        this.S1 = b2;
-        this.D1 = pm.M(36.0f);
-        this.t1 = 0.15f;
-        z51 z51Var = new z51(activity, this.a, new p92(this, (byte) 6), wueVar);
-        this.T1 = z51Var;
-        jnb jnbVar = hubVar.recipients;
-        this.Z1 = jnbVar.exclude_selected;
-        z51Var.i(jnbVar);
-        LinearLayout linearLayout = new LinearLayout(activity);
-        this.U1 = linearLayout;
-        linearLayout.setOrientation(1);
-        nd0 nd0Var = new nd0((wue) null);
-        wf0 wf0Var = new wf0(activity);
-        wf0Var.setRoundRadius(pm.M(40.0f));
-        nd0Var.p(b2);
-        wf0Var.g(b2, nd0Var);
-        linearLayout.addView(wf0Var, g2i.t(80, 80, 1, 0, 0, 0, 0));
-        TextView textView = new TextView(activity);
-        textView.setTextSize(1, 20.0f);
-        bwe.X(textView, ave.A6, wueVar);
-        textView.setGravity(17);
-        textView.setTypeface(pm.o());
-        textView.setText(iif.r(b2));
-        linearLayout.addView(textView, g2i.s(-1, -2, 1, 32.0f, 15.66f, 32.0f, 3.66f));
-        this.n1.setTitle(iif.r(b2));
-        TextView textView2 = new TextView(activity);
-        textView2.setTextSize(1, 14.0f);
-        bwe.X(textView2, ave.s6, wueVar);
-        dd8.o(textView2, 17, null, 2131745083);
-        linearLayout.addView(textView2, g2i.s(-1, -2, 1, 32.0f, 0.0f, 32.0f, 3.66f));
-        String p = iif.p(b2);
-        if (!TextUtils.isEmpty(p)) {
-            TextView textView3 = new TextView(activity);
-            textView3.setTextSize(1, 14.0f);
-            bwe.X(textView3, ave.Rc, wueVar);
-            textView3.setText("@" + p);
-            textView3.setGravity(17);
-            linearLayout.addView(textView3, g2i.t(-1, -2, 1, 32, 0, 32, 18));
-        }
-        int i = ave.U6;
-        o0(ave.u0(i, this.K0));
-        F(i);
-        this.b2 = this.I0;
-        rb9 rb9Var = this.m1;
-        int i2 = this.v0;
-        rb9Var.setPadding(i2, 0, i2, pm.M(72.0f));
-        this.m1.z1();
-        this.m1.setOnItemClickListener(new t(this, (byte) 14));
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.V1 = frameLayout;
-        frameLayout.setPadding(pm.M(12.0f), pm.M(6.0f), pm.M(12.0f), pm.M(12.0f));
-        frameLayout.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{ave.q1(0.0f, ave.u0(i, this.K0)), ave.u0(i, this.K0), ave.u0(i, this.K0)}));
-        k61 k61Var = new k61(wueVar, activity, true);
-        k61Var.setRoundRadius(24);
-        this.W1 = k61Var;
-        int u0 = ave.u0(ave.fk, this.K0);
-        this.d2 = u0;
-        k61Var.setColor(u0);
-        k61Var.setText(rf6.M0(2131743618, null));
-        k61Var.setOnClickListener(new b0(this, hubVar, uh7Var, (byte) 23));
-        frameLayout.addView(k61Var, g2i.d(-1, 48.0f, 87, 0.0f, 0.0f, 0.0f, 0.0f));
-        k61 k61Var2 = new k61(wueVar, activity, true);
-        k61Var2.setRoundRadius(24);
-        this.X1 = k61Var2;
-        k61Var2.setText(rf6.M0(2131752728, null));
-        k61Var2.setOnClickListener(new sc1((Object) this, (Object) hubVar, (byte) 20));
-        frameLayout.addView(k61Var2, g2i.d(-1, 48.0f, 87, 0.0f, 0.0f, 0.0f, 0.0f));
-        U0(false);
-        FrameLayout.LayoutParams e = g2i.e(-1, -2, 80);
-        int i3 = e.leftMargin;
-        int i4 = this.v0;
-        e.leftMargin = i3 + i4;
-        e.rightMargin += i4;
-        this.b.addView(frameLayout, e);
-        ad3 ad3Var = new ad3();
-        ad3Var.m = false;
-        ad3Var.C = false;
-        ad3Var.o(t43.h);
-        ad3Var.n(350L);
-        this.m1.setItemAnimator(ad3Var);
-        kgf kgfVar = this.Y1;
-        if (kgfVar != null) {
-            kgfVar.O(false);
+    public mg2(byte b) {
+        this.a = b;
+        switch (b) {
+            case 2:
+                break;
+            case 3:
+                this.c = new Matrix();
+                break;
+            case 5:
+                this.c = DesugarCollections.synchronizedList(new ArrayList());
+                break;
+            case 11:
+                this.c = new SparseLongArray();
+                break;
+            default:
+                this.b = 0L;
+                break;
         }
     }
 
-    @Override // sy0
-    public final boolean A() {
-        z51 z51Var = this.T1;
-        if (z51Var == null || !z51Var.g()) {
-            return this.f0;
-        }
-        return false;
-    }
-
-    @Override // sz0
-    public final qb9 B0(rb9 rb9Var) {
-        kgf kgfVar = new kgf(rb9Var, getContext(), this.a, 0, true, new z82(this, (byte) 4), this.K0);
-        this.Y1 = kgfVar;
-        kgfVar.r = false;
-        return kgfVar;
-    }
-
-    @Override // sz0
-    public final CharSequence E0() {
-        return null;
-    }
-
-    @Override // sz0
-    public final void H0(float f) {
-        kpa titleTextView = this.n1.getTitleTextView();
-        if (titleTextView != null) {
-            titleTextView.setAlpha(f);
+    public final void A() {
+        if (((mg2) this.c) == null) {
+            this.c = new mg2((byte) 0);
         }
     }
 
-    public final void U0(boolean z) {
-        final byte b = 1;
-        z51 z51Var = this.T1;
-        final boolean z2 = z51Var != null && z51Var.g();
-        Boolean bool = this.a2;
-        if (bool == null || bool.booleanValue() != z2) {
-            this.a2 = Boolean.valueOf(z2);
-            k61 k61Var = this.X1;
-            k61 k61Var2 = this.W1;
-            if (z) {
-                k61Var.setVisibility(0);
-                ViewPropertyAnimator duration = k61Var.animate().alpha(z2 ? 1.0f : 0.0f).scaleX(z2 ? 1.0f : 0.8f).scaleY(z2 ? 1.0f : 0.8f).setDuration(320L);
-                t43 t43Var = t43.h;
-                duration.setInterpolator(t43Var).withEndAction(new Runnable(this) { // from class: lg2
-                    public final /* synthetic */ mg2 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b2 = r3;
-                        boolean z3 = z2;
-                        mg2 mg2Var = this.b;
-                        switch (b2) {
-                            case 0:
-                                if (!z3) {
-                                    mg2Var.X1.setVisibility(8);
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (z3) {
-                                    mg2Var.W1.setVisibility(8);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                }).start();
-                k61Var2.setVisibility(0);
-                k61Var2.animate().alpha(z2 ? 0.0f : 1.0f).scaleX(!z2 ? 1.0f : 0.8f).scaleY(z2 ? 0.8f : 1.0f).setDuration(320L).setInterpolator(t43Var).withEndAction(new Runnable(this) { // from class: lg2
-                    public final /* synthetic */ mg2 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b2 = b;
-                        boolean z3 = z2;
-                        mg2 mg2Var = this.b;
-                        switch (b2) {
-                            case 0:
-                                if (!z3) {
-                                    mg2Var.X1.setVisibility(8);
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (z3) {
-                                    mg2Var.W1.setVisibility(8);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                }).start();
-                return;
-            }
-            k61Var.setVisibility(z2 ? 0 : 8);
-            k61Var.animate().cancel();
-            k61Var.setAlpha(z2 ? 1.0f : 0.0f);
-            k61Var.setScaleX(z2 ? 1.0f : 0.8f);
-            k61Var.setScaleY(z2 ? 1.0f : 0.8f);
-            k61Var2.setVisibility(z2 ? (byte) 8 : (byte) 0);
-            k61Var2.animate().cancel();
-            k61Var2.setAlpha(z2 ? 0.0f : 1.0f);
-            k61Var2.setScaleX(!z2 ? 1.0f : 0.8f);
-            k61Var2.setScaleY(z2 ? 0.8f : 1.0f);
-        }
+    public final void B(ol7 ol7Var) {
+        this.b++;
+        Thread thread = new Thread(ol7Var);
+        thread.setDaemon(true);
+        thread.setName("NanoHttpd Request Processor (#" + this.b + ")");
+        ((List) this.c).add(ol7Var);
+        thread.start();
     }
 
-    @Override // sy0
-    public final void l0() {
+    public final boolean C(int i) {
+        if (i < 64) {
+            return (this.b & (1 << i)) != 0;
+        }
+        A();
+        return ((mg2) this.c).C(i - 64);
+    }
+
+    @Override // cc2
+    public final void D() {
         int i;
-        try {
-            super.l0();
-            int i2 = ave.U6;
-            int u0 = ave.u0(i2, this.K0);
-            if (u0 != this.c2) {
-                this.c2 = u0;
-                o0(u0);
-                FrameLayout frameLayout = this.V1;
-                if (frameLayout != null) {
-                    frameLayout.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{ave.q1(0.0f, u0), u0, u0}));
-                }
-            }
-            int u02 = ave.u0(ave.fk, this.K0);
-            k61 k61Var = this.W1;
-            if (k61Var != null && u02 != this.d2) {
-                this.d2 = u02;
-                k61Var.setColor(u02);
-            }
-            int u03 = ave.u0(i2, this.K0);
-            if (this.H0 >= 0 || (i = this.I0) != this.b2 || u03 == i) {
-                return;
-            }
-            this.I0 = u03;
-            this.b2 = u03;
-            t0(u03);
-        } catch (Exception e) {
-            qe4.g(e, true);
+        ProfileActivity profileActivity = (ProfileActivity) this.c;
+        i = ((e) profileActivity).currentAccount;
+        SharedPreferences sharedPreferences = rd7.w1(i).c4;
+        StringBuilder sb = new StringBuilder("sound_enabled_");
+        long j = this.b;
+        sb.append(is7.r(j, profileActivity.j1, false));
+        boolean z = sharedPreferences.getBoolean(sb.toString(), true);
+        boolean z2 = !z;
+        sharedPreferences.edit().putBoolean("sound_enabled_" + is7.r(j, profileActivity.j1, false), z2).apply();
+        if (d41.a(profileActivity)) {
+            d41.S(z ? 1 : 0, profileActivity.D0, profileActivity).j();
         }
     }
 
-    @Override // sz0, sy0
-    public final boolean z() {
-        z51 z51Var = this.T1;
-        if (z51Var != null) {
-            z51Var.g();
+    @Override // g84
+    public final p8f D1(int i, int i2) {
+        return ((g84) this.c).D1(i, i2);
+    }
+
+    @Override // i25
+    public final void E(int i, int i2, float f, float f2, Matrix matrix) {
+        matrix.set((Matrix) this.c);
+    }
+
+    @Override // cc2
+    public final void F(int i) {
+        ProfileActivity profileActivity = (ProfileActivity) this.c;
+        if (i == 0) {
+            if (profileActivity.getMessagesController().t2(this.b, profileActivity.j1, null)) {
+                y();
+            }
+            if (d41.a(profileActivity)) {
+                d41.z(profileActivity, 4, i, profileActivity.D0).j();
+                return;
+            }
+            return;
         }
+        RectF rectF = ProfileActivity.o7;
+        profileActivity.getNotificationsController().M(this.b, i, profileActivity.j1);
+        if (d41.a(profileActivity)) {
+            d41.z(profileActivity, 5, i, profileActivity.D0).j();
+        }
+        profileActivity.m4();
+        profileActivity.y4(true);
+    }
+
+    public final void G(int i, boolean z) {
+        if (i >= 64) {
+            A();
+            ((mg2) this.c).G(i - 64, z);
+            return;
+        }
+        long j = this.b;
+        boolean z2 = (Long.MIN_VALUE & j) != 0;
+        long j2 = (1 << i) - 1;
+        this.b = (j & j2) | ((j & (~j2)) << 1);
+        if (z) {
+            J(i);
+        } else {
+            a(i);
+        }
+        if (z2 || ((mg2) this.c) != null) {
+            A();
+            ((mg2) this.c).G(0, z2);
+        }
+    }
+
+    public final boolean H(int i) {
+        if (i >= 64) {
+            A();
+            return ((mg2) this.c).H(i - 64);
+        }
+        long j = 1 << i;
+        long j2 = this.b;
+        boolean z = (j2 & j) != 0;
+        long j3 = j2 & (~j);
+        this.b = j3;
+        long j4 = j - 1;
+        this.b = (j3 & j4) | Long.rotateRight(j3 & (~j4), 1);
+        mg2 mg2Var = (mg2) this.c;
+        if (mg2Var != null) {
+            if (mg2Var.C(0)) {
+                J(63);
+            }
+            ((mg2) this.c).H(0);
+        }
+        return z;
+    }
+
+    public final void I() {
+        this.b = 0L;
+        mg2 mg2Var = (mg2) this.c;
+        if (mg2Var != null) {
+            mg2Var.I();
+        }
+    }
+
+    @Override // g84
+    public final void I1(qy9 qy9Var) {
+        ((g84) this.c).I1(new gya(this, qy9Var, qy9Var));
+    }
+
+    public final void J(int i) {
+        if (i < 64) {
+            this.b |= 1 << i;
+        } else {
+            A();
+            ((mg2) this.c).J(i - 64);
+        }
+    }
+
+    @Override // g84
+    public final void J0() {
+        ((g84) this.c).J0();
+    }
+
+    public final void K(int i, long j) {
+        SparseLongArray sparseLongArray = (SparseLongArray) this.c;
+        long j2 = sparseLongArray.get(i, -9223372036854775807L);
+        if (j2 == -9223372036854775807L || j > j2) {
+            sparseLongArray.put(i, j);
+            if (j2 == -9223372036854775807L || j2 == this.b) {
+                String str = ojf.a;
+                if (sparseLongArray.size() == 0) {
+                    g65.o();
+                    return;
+                }
+                long j3 = Long.MAX_VALUE;
+                for (int i2 = 0; i2 < sparseLongArray.size(); i2++) {
+                    j3 = Math.min(j3, sparseLongArray.valueAt(i2));
+                }
+                this.b = j3;
+            }
+        }
+    }
+
+    @Override // r53
+    public final long T(long j, long j2) {
+        fh2 fh2Var = (fh2) this.c;
+        return ojf.f(fh2Var.e, j + this.b, true);
+    }
+
+    public final void a(int i) {
+        if (i < 64) {
+            this.b &= ~(1 << i);
+            return;
+        }
+        mg2 mg2Var = (mg2) this.c;
+        if (mg2Var != null) {
+            mg2Var.a(i - 64);
+        }
+    }
+
+    @Override // f84
+    public final void b(int i, int i2, byte[] bArr) {
+        ((ab3) this.c).j(bArr, i, i2, false);
+    }
+
+    @Override // smf
+    public final void b0() {
+        ((pka) this.c).e.execute(new j1a(this, (byte) 25));
+    }
+
+    @Override // r53
+    public final long c(long j) {
+        return ((fh2) this.c).e[(int) j] - this.b;
+    }
+
+    @Override // smf
+    public final void d(kmf kmfVar) {
+        ((pka) this.c).e.execute(new iy9((Object) this, (Object) kmfVar, (byte) 26));
+    }
+
+    @Override // lp9
+    public final void d0(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
+        ((vn9) this.c).r(true, byteBuffer, bufferInfo, -this.b);
+    }
+
+    @Override // r53
+    public final boolean e0() {
+        return true;
+    }
+
+    @Override // f84
+    public final boolean f(byte[] bArr, int i, int i2, boolean z) {
+        return ((ab3) this.c).f(bArr, 0, i2, z);
+    }
+
+    @Override // go6
+    public final di8 g() {
+        return di8.d;
+    }
+
+    @Override // r53
+    public final long g0() {
+        return 0L;
+    }
+
+    @Override // f84
+    public final long getLength() {
+        return ((ab3) this.c).c - this.b;
+    }
+
+    @Override // f84
+    public final long getPosition() {
+        return ((ab3) this.c).d - this.b;
+    }
+
+    @Override // smf
+    public final void h(int i, int i2) {
+        ((pka) this.c).e.execute(new nu((Object) this, i, i2, (byte) 14));
+    }
+
+    @Override // r53
+    public final long h0(long j) {
+        return ((fh2) this.c).a;
+    }
+
+    @Override // smf
+    public final void i(long j, boolean z) {
+        if (j == 0) {
+            ((pka) this.c).k = true;
+        }
+        this.b = j;
+        ((pka) this.c).e.execute(new po2((Object) this, j, z, (byte) 3));
+    }
+
+    @Override // f84
+    public final boolean j(byte[] bArr, int i, int i2, boolean z) {
+        return ((ab3) this.c).j(bArr, i, i2, z);
+    }
+
+    @Override // r53
+    public final long j0(long j, long j2) {
+        return ((fh2) this.c).a;
+    }
+
+    @Override // f84
+    public final long k() {
+        return ((ab3) this.c).k() - this.b;
+    }
+
+    @Override // r53
+    public final long l(long j, long j2) {
+        return ((fh2) this.c).d[(int) j];
+    }
+
+    @Override // smf
+    public final void m(float f) {
+        ((pka) this.c).e.execute(new tu(this, f, (byte) 7));
+    }
+
+    @Override // r53
+    public final long n(long j, long j2) {
+        return 0L;
+    }
+
+    @Override // i25
+    public final long o() {
+        return this.b;
+    }
+
+    @Override // lp9
+    public final void o0(MediaFormat mediaFormat) {
+        ((vn9) this.c).o(mediaFormat, true);
+    }
+
+    @Override // com.google.android.gms.tasks.OnFailureListener
+    public final void onFailure(Exception exc) {
+        switch (this.a) {
+            case 12:
+                int statusCode = exc instanceof pp ? ((pp) exc).getStatusCode() : 13;
+                long j = this.b;
+                Iterator it = ((pa9) ((mlf) this.c).d).c.d.iterator();
+                while (it.hasNext()) {
+                    ((hng) it.next()).b(j, statusCode, null);
+                }
+                break;
+            case 13:
+                ((cbi) this.c).b.set(this.b);
+                break;
+            case 14:
+                ((cbi) this.c).b.set(this.b);
+                break;
+            default:
+                ((AtomicLong) ((slg) this.c).b).set(this.b);
+                break;
+        }
+    }
+
+    @Override // r53
+    public final long p(long j, long j2) {
+        return -9223372036854775807L;
+    }
+
+    @Override // f84
+    public final void q(int i) {
+        ((ab3) this.c).a(i, false);
+    }
+
+    @Override // go6
+    public final long r() {
+        return this.b;
+    }
+
+    @Override // h63
+    public final int read(byte[] bArr, int i, int i2) {
+        return ((ab3) this.c).read(bArr, i, i2);
+    }
+
+    @Override // f84
+    public final void readFully(byte[] bArr, int i, int i2) {
+        ((ab3) this.c).f(bArr, i, i2, false);
+    }
+
+    @Override // r53
+    public final z39 s(long j) {
+        return new z39(((fh2) this.c).c[(int) j], r6.b[r7], null);
+    }
+
+    @Override // go6
+    public final boolean t() {
         return false;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                if (((mg2) this.c) == null) {
+                    return Long.toBinaryString(this.b);
+                }
+                return ((mg2) this.c).toString() + "xx" + Long.toBinaryString(this.b);
+            default:
+                return super.toString();
+        }
+    }
+
+    @Override // f84
+    public final void u() {
+        ((ab3) this.c).f = 0;
+    }
+
+    @Override // f84
+    public final void v(int i) {
+        ((ab3) this.c).h(i, false);
+    }
+
+    @Override // cc2
+    public final void w() {
+        Bundle bundle = new Bundle();
+        bundle.putLong("dialog_id", this.b);
+        q6f q6fVar = new q6f(bundle);
+        q6fVar.d = new ArrayList();
+        ProfileActivity profileActivity = (ProfileActivity) this.c;
+        q6fVar.e = profileActivity.w5;
+        profileActivity.presentFragment(q6fVar);
+    }
+
+    public final int x(int i) {
+        mg2 mg2Var = (mg2) this.c;
+        if (mg2Var == null) {
+            long j = this.b;
+            return i >= 64 ? Long.bitCount(j) : Long.bitCount(j & ((1 << i) - 1));
+        }
+        if (i < 64) {
+            return Long.bitCount(this.b & ((1 << i) - 1));
+        }
+        return Long.bitCount(this.b) + mg2Var.x(i - 64);
+    }
+
+    @Override // cc2
+    public final void y() {
+        ProfileActivity profileActivity = (ProfileActivity) this.c;
+        boolean z = !profileActivity.getMessagesController().t2(this.b, profileActivity.j1, null);
+        profileActivity.getNotificationsController().L(this.b, profileActivity.j1, z);
+        if (profileActivity.fragmentView != null) {
+            d41.A(profileActivity, z, null).j();
+        }
+        profileActivity.m4();
+        profileActivity.y4(true);
+    }
+
+    @Override // cc2
+    public final void z() {
+        ProfileActivity profileActivity = (ProfileActivity) this.c;
+        long j = this.b;
+        if (j != 0) {
+            Bundle i = s98.i(j, "dialog_id");
+            i.putLong("topic_id", profileActivity.j1);
+            profileActivity.presentFragment(new uw8(i, profileActivity.D0));
+        }
+    }
+
+    @Override // smf
+    public final void N() {
+    }
+
+    @Override // cc2
+    public final void dismiss() {
+    }
+
+    @Override // go6
+    public final void e(di8 di8Var) {
+    }
+
+    public /* synthetic */ mg2(Object obj, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
+    }
+
+    public mg2(ab3 ab3Var, long j) {
+        this.a = (byte) 9;
+        this.c = ab3Var;
+        d7i.f(ab3Var.d >= j);
+        this.b = j;
+    }
+
+    public mg2(pka pkaVar) {
+        this.a = (byte) 8;
+        this.c = pkaVar;
+    }
+
+    public /* synthetic */ mg2(long j, Object obj, byte b) {
+        this.a = b;
+        this.b = j;
+        this.c = obj;
     }
 }

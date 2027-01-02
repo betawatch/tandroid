@@ -1,42 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class noi extends asi {
-    private static final esi zzb = new ntf();
-    private static final noi zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzi;
-    private long zzk;
-    private dsi zzh = bsi.d;
-    private isi zzj = wti.d;
+import java.util.concurrent.Executor;
 
-    static {
-        noi noiVar = new noi();
-        zzd = noiVar;
-        asi.e(noi.class, noiVar);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class noi {
+    public static final noi d = new noi();
+    public final Runnable a;
+    public final Executor b;
+    public noi c;
+
+    public noi() {
+        this.a = null;
+        this.b = null;
     }
 
-    @Override // asi
-    public final Object h(int i, asi asiVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new xti(zzd, "\u0001\u0006\u0000\u0001\u0001\u0007\u0006\u0000\u0002\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003ࠞ\u0005᠌\u0002\u0006\u001b\u0007ဂ\u0003", new Object[]{"zze", "zzf", rfi.y, "zzg", fk7.r, "zzh", qci.H, "zzi", qci.r, "zzj", coi.class, "zzk"});
-        }
-        if (i2 == 3) {
-            return new noi();
-        }
-        if (i2 == 4) {
-            return new bmi(zzd);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzd;
+    public noi(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

@@ -1,24 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class fd9 {
-    public static final gd9 a;
+import android.content.Context;
+import android.view.View;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class fd9 extends yef {
+    public static final /* synthetic */ int b = 0;
 
     static {
-        gd9 gd9Var = null;
-        try {
-            gd9Var = (gd9) Class.forName("kotlin.reflect.jvm.internal.ReflectionFactoryImpl").newInstance();
-        } catch (ClassCastException | ClassNotFoundException | IllegalAccessException | InstantiationException unused) {
-        }
-        if (gd9Var == null) {
-            gd9Var = new gd9();
-        }
-        a = gd9Var;
+        yef.h(new fd9());
     }
 
-    public static ti2 a(Class cls) {
-        a.getClass();
-        return new ti2(cls);
+    @Override // yef
+    public final void b(View view, zef zefVar, boolean z, jgf jgfVar, ogf ogfVar) {
+        ((gd9) view).set(zefVar.m);
+    }
+
+    @Override // yef
+    public final View d(Context context, a89 a89Var, int i, ave aveVar) {
+        return new gd9(context, aveVar);
     }
 }

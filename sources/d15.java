@@ -1,58 +1,63 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class d15 extends ReplacementSpan {
-    public final TextPaint a;
-    public final Paint b;
-    public final RectF c;
-    public final boolean d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public abstract class d15 extends Drawable {
+    public final Rect a = new Rect();
+    public e25 b = n15.f();
+    public int c = jq7.d4;
+    public float d;
+    public float e;
 
-    public d15(int i, boolean z) {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new RectF();
-        this.d = z;
-        textPaint.setTypeface(pm.r1("fonts/rmono.ttf"));
-        textPaint.setTextSize(pm.M(13.0f));
-        textPaint.setColor(i);
-        paint.setColor(ave.q1(0.08f, i));
+    public abstract void a();
+
+    public void b(Rect rect) {
+        rect.set(getBounds());
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        TextPaint textPaint = this.a;
-        float measureText = textPaint.measureText(charSequence, i, i2);
-        float f2 = (i3 + i5) / 2.0f;
-        RectF rectF = this.c;
-        rectF.set(f, f2 - pm.M(9.5f), f + measureText + pm.M(8.0f), pm.M(9.5f) + f2);
-        canvas.drawRoundRect(rectF, pm.M(6.0f), pm.M(6.0f), this.b);
-        if (this.d) {
-            int color = textPaint.getColor();
-            int q1 = ave.q1(0.0f, color);
-            float M = f + pm.M(4.0f);
-            textPaint.setShader(new LinearGradient(M, 0.0f, M + measureText, 0.0f, new int[]{color, q1, q1, color}, new float[]{0.17f, 0.41f, 0.59f, 0.87f}, Shader.TileMode.CLAMP));
-        }
-        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
-        canvas.drawText(charSequence, i, i2, f + pm.M(4.0f), os2.B(fontMetrics.ascent, fontMetrics.descent, 2.0f, f2), textPaint);
-        textPaint.setShader(null);
+    public int c() {
+        return 0;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            paint.getFontMetricsInt(fontMetricsInt);
+    public int d() {
+        return 0;
+    }
+
+    public abstract boolean e();
+
+    public abstract void f(int i);
+
+    public abstract void g(e25 e25Var);
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getAlpha() {
+        return this.c;
+    }
+
+    public final void i(float f, float f2) {
+        if (this.d == f && this.e == f2) {
+            return;
         }
-        return pm.M(11.0f) + ((int) Math.ceil(this.a.measureText(charSequence, i, i2)));
+        this.d = f;
+        this.e = f2;
+        h();
+    }
+
+    public abstract boolean j();
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        if (this.c != i) {
+            this.c = i;
+            f(i);
+        }
+    }
+
+    public abstract void updateColors();
+
+    public void h() {
     }
 }

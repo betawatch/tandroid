@@ -1,42 +1,72 @@
 // default package
 
-import android.content.DialogInterface;
-import android.content.SharedPreferences;
-import org.telegram.ui.DataSettingsActivity;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class p73 extends sdb implements ns4 {
+    public Throwable a;
+    public byte b;
+    public final /* synthetic */ w73 c;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class p73 implements DialogInterface.OnClickListener {
-    public final /* synthetic */ DataSettingsActivity a;
-    public final /* synthetic */ SharedPreferences b;
-    public final /* synthetic */ int c;
-
-    public /* synthetic */ p73(DataSettingsActivity dataSettingsActivity, SharedPreferences sharedPreferences, int i) {
-        this.a = dataSettingsActivity;
-        this.b = sharedPreferences;
-        this.c = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p73(w73 w73Var, iw2 iw2Var) {
+        super(1, iw2Var);
+        this.c = w73Var;
     }
 
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        int i2;
-        DataSettingsActivity dataSettingsActivity = this.a;
-        dataSettingsActivity.getClass();
-        if (i != 0) {
-            i2 = 3;
-            if (i != 1) {
-                i2 = i != 2 ? i != 3 ? -1 : 2 : 1;
+    @Override // hh0
+    public final iw2 create(iw2 iw2Var) {
+        return new p73(this.c, iw2Var);
+    }
+
+    @Override // ns4
+    public final Object invoke(Object obj) {
+        return ((p73) create((iw2) obj)).invokeSuspend(egf.a);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0028, code lost:
+    
+        if (r7 != r4) goto L14;
+     */
+    @Override // hh0
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object invokeSuspend(Object obj) {
+        Throwable th;
+        jya jyaVar;
+        byte b = this.b;
+        w73 w73Var = this.c;
+        dx2 dx2Var = dx2.a;
+        try {
+        } catch (Throwable th2) {
+            ft5 c = w73Var.c();
+            this.a = th2;
+            this.b = (byte) 2;
+            Object b2 = c.b(this);
+            if (b2 != dx2Var) {
+                obj = b2;
+                th = th2;
             }
+            return dx2Var;
+        }
+        if (b == 0) {
+            d8i.b(obj);
+            this.b = (byte) 1;
+            obj = w73Var.h(true, this);
         } else {
-            i2 = 0;
+            if (b != 1) {
+                if (b != 2) {
+                    fce.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                th = this.a;
+                d8i.b(obj);
+                jyaVar = new d69(((Number) obj).intValue(), th);
+                return new e18(jyaVar, Boolean.TRUE);
+            }
+            d8i.b(obj);
         }
-        if (i2 != -1) {
-            this.b.edit().putInt("VoipDataSaving", i2).commit();
-            dataSettingsActivity.Y = true;
-        }
-        st stVar = dataSettingsActivity.a;
-        if (stVar != null) {
-            stVar.g(this.c);
-        }
+        jyaVar = (jya) obj;
+        return new e18(jyaVar, Boolean.TRUE);
     }
 }

@@ -1,90 +1,155 @@
 // default package
 
-import android.os.Build;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class a52 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ChatAttachAlertPhotoLayout b;
+public final class a52 extends a89 {
+    public final /* synthetic */ byte i3;
+    public final /* synthetic */ ChatAttachAlertPhotoLayout j3;
 
-    public /* synthetic */ a52(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, byte b) {
-        this.a = b;
-        this.b = chatAttachAlertPhotoLayout;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ a52(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, Context context, ave aveVar, byte b) {
+        super(context, aveVar);
+        this.i3 = b;
+        this.j3 = chatAttachAlertPhotoLayout;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
-        switch (b) {
-            case 0:
-                boolean z = ChatAttachAlertPhotoLayout.T1;
-                chatAttachAlertPhotoLayout.Q.setVisibility(8);
-                break;
+    @Override // a89
+    public final void Q0(Canvas canvas, RectF rectF, long j) {
+        switch (this.i3) {
             case 1:
-                boolean z2 = ChatAttachAlertPhotoLayout.T1;
-                chatAttachAlertPhotoLayout.S0(false);
-                chatAttachAlertPhotoLayout.C0 = null;
-                break;
-            case 2:
-                boolean z3 = ChatAttachAlertPhotoLayout.T1;
-                chatAttachAlertPhotoLayout.S0(false);
-                chatAttachAlertPhotoLayout.C0 = null;
-                break;
-            case 3:
-                boolean z4 = ChatAttachAlertPhotoLayout.T1;
-                chatAttachAlertPhotoLayout.V.f();
-                break;
-            case 4:
-                boolean z5 = ChatAttachAlertPhotoLayout.T1;
-                chatAttachAlertPhotoLayout.h0();
-                break;
-            case 5:
-                boolean z6 = ChatAttachAlertPhotoLayout.T1;
-                poa poaVar = chatAttachAlertPhotoLayout.d.k2;
-                ActionBarPopupWindow$ActionBarPopupWindowLayout popupLayout = chatAttachAlertPhotoLayout.Q.getPopupLayout();
-                yoa menuOverlay = poaVar.getMenuOverlay();
-                if (menuOverlay != null && poaVar.c.a[0] != null && poaVar.getTitlesAlpha() > 0.0f) {
-                    if (!menuOverlay.g(poaVar) || !menuOverlay.L) {
-                        menuOverlay.h(poaVar, null, popupLayout);
-                        break;
-                    } else {
-                        menuOverlay.a(true);
-                        break;
+                boolean z = ChatAttachAlertPhotoLayout.T1;
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.j3;
+                if (chatAttachAlertPhotoLayout.C0()) {
+                    int itemDecorationCount = getItemDecorationCount();
+                    for (int i = 0; i < itemDecorationCount; i++) {
+                        Object b0 = b0(i);
+                        if (b0 instanceof jk5) {
+                            ((jk5) b0).e(canvas, rectF);
+                        }
                     }
-                }
-                break;
-            case 6:
-                boolean z7 = ChatAttachAlertPhotoLayout.T1;
-                s12 s12Var = chatAttachAlertPhotoLayout.d;
-                if (re.b(s12Var.n1.getParentActivity(), "android.permission.CAMERA") == 0) {
-                    chatAttachAlertPhotoLayout.H0();
+                    chatAttachAlertPhotoLayout.e1.a(canvas, rectF, j);
                     break;
                 } else {
-                    try {
-                        s12Var.n1.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 18);
-                        break;
-                    } catch (Exception unused) {
-                        return;
-                    }
+                    super.Q0(canvas, rectF, j);
+                    break;
                 }
             default:
-                boolean z8 = ChatAttachAlertPhotoLayout.T1;
-                try {
-                    int i = Build.VERSION.SDK_INT;
-                    s12 s12Var2 = chatAttachAlertPhotoLayout.d;
-                    if (i >= 33) {
-                        s12Var2.n1.getParentActivity().requestPermissions(new String[]{"android.permission.READ_MEDIA_VIDEO", "android.permission.READ_MEDIA_IMAGES"}, 4);
-                    } else {
-                        s12Var2.n1.getParentActivity().requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, 4);
-                    }
+                super.Q0(canvas, rectF, j);
+                break;
+        }
+    }
+
+    @Override // a89, jk5
+    public final void b(lcb lcbVar, RectF rectF) {
+        switch (this.i3) {
+            case 1:
+                boolean z = ChatAttachAlertPhotoLayout.T1;
+                if (!this.j3.C0()) {
+                    super.b(lcbVar, rectF);
                     break;
-                } catch (Exception unused2) {
-                    return;
+                } else {
+                    lcbVar.b = true;
+                    break;
                 }
+            default:
+                super.b(lcbVar, rectF);
+                break;
+        }
+    }
+
+    @Override // a89, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.i3) {
+            case 1:
+                super.dispatchDraw(canvas);
+                j95 j95Var = this.j3.e1;
+                if (j95Var != null) {
+                    j95Var.a(canvas, null, getDrawingTime());
+                    break;
+                }
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // a89, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.i3) {
+            case 1:
+                j95 j95Var = this.j3.e1;
+                if (j95Var == null || j95Var.d || !j95Var.b.g() || !(view.getLayoutParams() instanceof l89)) {
+                    break;
+                }
+                break;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override // a89, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.i3) {
+            case 1:
+                if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.j3.d.i3.b[0] - pm.M(80.0f)) {
+                    break;
+                }
+                break;
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // a89, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.i3) {
+            case 1:
+                super.onLayout(z, i, i2, i3, i4);
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.j3;
+                f95 f95Var = chatAttachAlertPhotoLayout.d1;
+                if (f95Var != null) {
+                    f95Var.i();
+                }
+                chatAttachAlertPhotoLayout.W0();
+                PhotoViewer.s0().s();
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // a89, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.i3) {
+            case 1:
+                if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.j3.d.i3.b[0] - pm.M(80.0f)) {
+                    break;
+                }
+                break;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // a89, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        switch (this.i3) {
+            case 0:
+                if (!this.j3.Y0) {
+                    super.requestLayout();
+                    break;
+                }
+                break;
+            default:
+                super.requestLayout();
+                break;
         }
     }
 }

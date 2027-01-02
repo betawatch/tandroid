@@ -2,9 +2,9 @@
 
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class z3 extends lzg {
+public final class z3 extends ezg {
     public final AtomicReferenceFieldUpdater a;
     public final AtomicReferenceFieldUpdater b;
     public final AtomicReferenceFieldUpdater c;
@@ -19,7 +19,7 @@ public final class z3 extends lzg {
         this.e = atomicReferenceFieldUpdater5;
     }
 
-    @Override // lzg
+    @Override // ezg
     public final boolean a(d4 d4Var, y3 y3Var, y3 y3Var2) {
         AtomicReferenceFieldUpdater atomicReferenceFieldUpdater;
         do {
@@ -31,7 +31,7 @@ public final class z3 extends lzg {
         return false;
     }
 
-    @Override // lzg
+    @Override // ezg
     public final boolean b(d4 d4Var, Object obj, Object obj2) {
         AtomicReferenceFieldUpdater atomicReferenceFieldUpdater;
         do {
@@ -43,7 +43,7 @@ public final class z3 extends lzg {
         return false;
     }
 
-    @Override // lzg
+    @Override // ezg
     public final boolean c(d4 d4Var, c4 c4Var, c4 c4Var2) {
         AtomicReferenceFieldUpdater atomicReferenceFieldUpdater;
         do {
@@ -55,12 +55,12 @@ public final class z3 extends lzg {
         return false;
     }
 
-    @Override // lzg
+    @Override // ezg
     public final void d(c4 c4Var, c4 c4Var2) {
         this.b.lazySet(c4Var, c4Var2);
     }
 
-    @Override // lzg
+    @Override // ezg
     public final void e(c4 c4Var, Thread thread) {
         this.a.lazySet(c4Var, thread);
     }

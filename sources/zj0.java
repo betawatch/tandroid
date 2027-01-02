@@ -1,24 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class zj0 {
-    public int a;
-    public int b;
-    public String c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
 
-    public static g1 a() {
-        g1 g1Var = new g1();
-        g1Var.b = 0;
-        g1Var.c = "";
-        return g1Var;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class zj0 extends TLObject {
+    public int a;
+    public long b;
+    public r5c c;
+
+    public static zj0 a(int i, SerializedData serializedData) {
+        return (zj0) TLObject.TLdeserialize((Class<zj0>) zj0.class, i != 495638674 ? null : new zj0(), (InputSerializedData) serializedData, i, true);
     }
 
-    public final String toString() {
-        int i = this.a;
-        int i2 = mug.a;
-        fwg fwgVar = xog.c;
-        Integer valueOf = Integer.valueOf(i);
-        return zo6.p("Response Code: ", (!fwgVar.containsKey(valueOf) ? xog.b : (xog) fwgVar.get(valueOf)).toString(), ", Debug Message: ", this.c);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.a = inputSerializedData.readInt32(z);
+        this.b = inputSerializedData.readInt64(z);
+        if ((this.a & 1) != 0) {
+            this.c = r5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(495638674);
+        outputSerializedData.writeInt32(this.a);
+        outputSerializedData.writeInt64(this.b);
+        if ((this.a & 1) != 0) {
+            this.c.serializeToStream(outputSerializedData);
+        }
     }
 }

@@ -1,30 +1,66 @@
 // default package
 
-import org.json.JSONObject;
+import android.graphics.Canvas;
+import android.graphics.RecordingCanvas;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class sq9 {
-    public static final bn3 a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class sq9 implements f25, an0 {
+    public final RenderNode a;
+    public final jx8 b;
+    public boolean c;
 
-    static {
-        h06 h06Var = new h06();
-        l90 l90Var = l90.a;
-        h06Var.a(sq9.class, l90Var);
-        h06Var.a(hc0.class, l90Var);
-        a = new bn3((Object) h06Var, (byte) 14);
+    public sq9(jx8 jx8Var) {
+        RenderNode renderNode = new RenderNode("rtmpStreamGlass");
+        this.a = renderNode;
+        this.b = jx8Var;
+        float max = Math.max(0.0f, ((((pm.O(9.0f) * 0.57735f) + 0.5f) / 5.0f) - 0.5f) / 0.57735f);
+        renderNode.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
+        renderNode.setPivotX(0.0f);
+        renderNode.setPivotY(0.0f);
+        renderNode.setScaleX(5.0f);
+        renderNode.setScaleY(5.0f);
     }
 
-    public static hc0 a(String str) {
-        JSONObject jSONObject = new JSONObject(str);
-        String string = jSONObject.getString("rolloutId");
-        String string2 = jSONObject.getString("parameterKey");
-        String string3 = jSONObject.getString("parameterValue");
-        String string4 = jSONObject.getString("variantId");
-        long j = jSONObject.getLong("templateVersion");
-        if (string3.length() > 256) {
-            string3 = string3.substring(0, 256);
+    public final void a(int i, int i2) {
+        if (this.c || i <= 0 || i2 <= 0 || !n15.f().a) {
+            return;
         }
-        return new hc0(string, string2, string3, string4, j);
+        int i3 = (i + 4) / 5;
+        int i4 = (i2 + 4) / 5;
+        this.a.setPosition(0, 0, i3, i4);
+        this.c = true;
+        RecordingCanvas beginRecording = this.a.beginRecording(i3, i4);
+        try {
+            beginRecording.scale(0.2f, 0.2f);
+            this.b.b(beginRecording);
+        } finally {
+            this.a.endRecording();
+            this.c = false;
+        }
+    }
+
+    @Override // an0
+    public final zm0 b() {
+        return new rq9(this);
+    }
+
+    @Override // f25
+    public final void f(float f, float f2, float f3, float f4, Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(f, f2, f3, f4);
+        if (n15.f().a && canvas.isHardwareAccelerated()) {
+            canvas.drawRenderNode(this.a);
+        } else {
+            canvas.drawColor(-14933463);
+        }
+        canvas.restore();
+    }
+
+    @Override // an0
+    public final void c(zm0 zm0Var) {
     }
 }

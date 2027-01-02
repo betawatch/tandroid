@@ -1,120 +1,116 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.beta.R;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class kx1 extends pba {
-    public final /* synthetic */ ChatActivityEnterView I;
+public final class kx1 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ ViewGroup c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kx1(ChatActivityEnterView chatActivityEnterView, final Context context, final wu1 wu1Var, gg7 gg7Var, final boolean z, bnc bncVar, khd khdVar, final cg cgVar, wue wueVar) {
-        super(context);
-        this.I = chatActivityEnterView;
+    public kx1(ChatActivityEnterView chatActivityEnterView) {
+        this.a = (byte) 0;
+        this.c = chatActivityEnterView;
         this.b = true;
-        this.c = (short) 150;
-        this.f = -1L;
-        this.j = new ep((int[]) null);
-        e();
-        this.A = new ArrayList();
-        this.H = new ArrayList();
-        this.s = bncVar;
-        this.t = khdVar;
-        ju5 ju5Var = new ju5((byte) 27, context, this);
-        this.u = ju5Var;
-        ju5Var.setLayoutParams(g2i.c(-2.0f, -2));
-        setContentView(ju5Var);
-        setWidth(-2);
-        setHeight(-2);
-        setBackgroundDrawable(null);
-        Drawable mutate = context.getDrawable(R.drawable.popup_fixed_alert4).mutate();
-        bwe.x(ju5Var, mutate, ave.A8, wueVar, PorterDuff.Mode.MULTIPLY);
-        ju5Var.setBackground(mutate);
-        Rect rect = new Rect();
-        mutate.getPadding(rect);
-        ju5Var.setPadding(rect.left, rect.top, rect.right, rect.bottom);
-        int width = (int) ((wu1Var == null ? pm.q.x : wu1Var.q1.getWidth()) * 0.75f);
-        lba lbaVar = new lba(context, width, pm.M(450.0f));
-        this.p = lbaVar;
-        lbaVar.setOrientation(1);
-        TextView textView = new TextView(context);
-        this.q = textView;
-        bwe.X(textView, ave.g5, wueVar);
-        textView.setTextSize(1, 16.0f);
-        textView.setText(rf6.M0(2131745123, null));
-        textView.setTypeface(pm.o(), 1);
-        int M = pm.M(18.0f);
-        textView.setPadding(M, pm.M(12.0f), M, pm.M(12.0f));
-        lbaVar.addView(textView);
-        FrameLayout frameLayout = new FrameLayout(context);
-        final ArrayList<tuc> arrayList = khdVar.peers;
-        rb9 rb9Var = new rb9(context, null);
-        this.w = rb9Var;
-        l86 l86Var = new l86();
-        this.x = l86Var;
-        rb9Var.setLayoutManager(l86Var);
-        rb9Var.setAdapter(new mba(wueVar, arrayList, gg7Var, width, bncVar));
-        rb9Var.l(new q87(this, (byte) 28));
-        rb9Var.setOnItemClickListener(new fb9(arrayList, context, wu1Var, z, cgVar) { // from class: kba
-            public final /* synthetic */ List b;
-            public final /* synthetic */ Context c;
-            public final /* synthetic */ wu1 d;
-            public final /* synthetic */ cg e;
-
-            {
-                this.e = cgVar;
-            }
-
-            @Override // fb9
-            public final void f(int i, View view) {
-                kx1.this.k(this.b, this.c, this.d, this.e, view, i);
-            }
-        });
-        rb9Var.setOverScrollMode(2);
-        frameLayout.addView(rb9Var);
-        View view = new View(context);
-        this.v = view;
-        Drawable drawable = context.getDrawable(R.drawable.header_shadow);
-        drawable.setAlpha(ws7.i2);
-        view.setBackground(drawable);
-        view.setAlpha(0.0f);
-        frameLayout.addView(view, g2i.c(4.0f, -1));
-        lbaVar.addView(frameLayout, g2i.c(-2.0f, -1));
-        ju5Var.addView(lbaVar);
     }
 
-    @Override // pba, o8, android.widget.PopupWindow
-    public final void dismiss() {
-        ArrayList arrayList = this.A;
-        ChatActivityEnterView chatActivityEnterView = this.I;
-        if (chatActivityEnterView.u0 != this) {
-            super.dismiss();
-            return;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        hx1 hx1Var;
+        ku1 ku1Var;
+        int j;
+        byte b = this.a;
+        ViewGroup viewGroup = this.c;
+        switch (b) {
+            case 0:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) viewGroup;
+                if (this.b && !chatActivityEnterView.J3 && chatActivityEnterView.K3 <= 0 && (hx1Var = chatActivityEnterView.I0) != null && hx1Var.hasFocus() && editable != null && !TextUtils.isEmpty(editable.toString().trim()) && (ku1Var = chatActivityEnterView.H3) != null && !ku1Var.B() && !chatActivityEnterView.n6 && chatActivityEnterView.m() != 0 && qd.b(chatActivityEnterView.U, chatActivityEnterView.m()) != null) {
+                    pm.i3(new ko1(this, (byte) 16), 250L);
+                    break;
+                }
+                break;
+            case 1:
+                eh6 eh6Var = (eh6) viewGroup;
+                ImageView imageView = eh6Var.f;
+                if (this.b) {
+                    if (imageView.getVisibility() != 0 && !TextUtils.isEmpty(editable)) {
+                        if (eh6Var.H) {
+                            imageView.callOnClick();
+                        }
+                        pm.Y3(imageView, true, 0.1f, true, true);
+                        break;
+                    } else if (imageView.getVisibility() != 8 && TextUtils.isEmpty(editable)) {
+                        pm.Y3(imageView, false, 0.1f, true, true);
+                        break;
+                    }
+                }
+                break;
+            default:
+                wse wseVar = (wse) viewGroup;
+                use useVar = wseVar.v0;
+                if (this.b && wseVar.B0 > 0 && wseVar.C0 > 0 && !wseVar.E0 && useVar.getLayout() != null) {
+                    int height = useVar.getLayout().getHeight();
+                    float f = pm.q.y / 3.0f;
+                    float f2 = height;
+                    if (f2 > f && (j = Utilities.j((int) ((f / f2) * wseVar.getBaseFontSize()), wseVar.C0, wseVar.B0)) != wseVar.getBaseFontSize()) {
+                        wseVar.setBaseFontSize(j);
+                        Runnable runnable = wseVar.D0;
+                        if (runnable != null) {
+                            runnable.run();
+                        }
+                    }
+                }
+                wseVar.t();
+                break;
         }
-        chatActivityEnterView.u0 = null;
-        int i = 0;
-        if (!this.r) {
-            l(new ata[0]);
-            chatActivityEnterView.t0.a(true, true, 0.0f);
-            return;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                this.b = charSequence == null || TextUtils.isEmpty(charSequence.toString().trim());
+                break;
+            case 1:
+                break;
+            default:
+                this.b = i3 > 3;
+                break;
         }
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((ata) obj).d();
-        }
-        arrayList.clear();
-        super.dismiss();
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    public kx1(eh6 eh6Var, boolean z) {
+        this.a = (byte) 1;
+        this.c = eh6Var;
+        this.b = z;
+    }
+
+    public kx1(wse wseVar) {
+        this.a = (byte) 2;
+        this.c = wseVar;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

@@ -1,33 +1,32 @@
 // default package
 
-import android.util.SparseArray;
+import android.app.Activity;
+import android.app.FragmentManager;
+import android.os.Build;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class jc9 {
-    public final SparseArray a = new SparseArray();
-    public int b = 0;
-
-    public final void a() {
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.a;
-            if (i >= sparseArray.size()) {
-                return;
+public abstract class jc9 {
+    /* JADX WARN: Multi-variable type inference failed */
+    public static void a(Activity activity, h46 h46Var) {
+        h46Var.getClass();
+        if (activity instanceof r46) {
+            t46 m = ((r46) activity).m();
+            if (qm8.B(m)) {
+                m.e(h46Var);
             }
-            ((ic9) sparseArray.valueAt(i)).a.clear();
-            i++;
         }
     }
 
-    public final ic9 b(int i) {
-        SparseArray sparseArray = this.a;
-        ic9 ic9Var = (ic9) sparseArray.get(i);
-        if (ic9Var != null) {
-            return ic9Var;
+    public static void b(Activity activity) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            a.Companion.getClass();
+            kc9.a(activity);
         }
-        ic9 ic9Var2 = new ic9();
-        sparseArray.put(i, ic9Var2);
-        return ic9Var2;
+        FragmentManager fragmentManager = activity.getFragmentManager();
+        if (fragmentManager.findFragmentByTag("androidx.lifecycle.LifecycleDispatcher.report_fragment_tag") == null) {
+            fragmentManager.beginTransaction().add(new lc9(), "androidx.lifecycle.LifecycleDispatcher.report_fragment_tag").commit();
+            fragmentManager.executePendingTransactions();
+        }
     }
 }

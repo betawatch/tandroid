@@ -1,101 +1,97 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.graphics.Rect;
+import android.view.View;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class bz5 extends vh6 implements er3, ps5 {
-    public lz5 d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public class bz5 {
+    public final View a;
+    public View b;
+    public final xjf c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public final Rect h = new Rect();
+    public final fl1 i;
+    public final p75 j;
+    public int k;
+    public int l;
 
-    @Override // ps5
-    public final cs7 b() {
-        return null;
+    public bz5(View view, boolean z, xjf xjfVar) {
+        fl1 fl1Var = new fl1(this, (byte) 7);
+        this.i = fl1Var;
+        p75 p75Var = new p75(this, (byte) 1);
+        this.j = p75Var;
+        this.a = view;
+        this.c = xjfVar;
+        this.b = view;
+        if (view.isAttachedToWindow()) {
+            view.getViewTreeObserver().addOnGlobalLayoutListener(p75Var);
+            view.addOnLayoutChangeListener(fl1Var);
+        }
+        view.addOnAttachStateChangeListener(new az5(this, z, view));
     }
 
-    @Override // er3
-    public final void dispose() {
-        bz5 bz5Var;
-        Unsafe unsafe;
-        long j;
-        lz5 j2 = j();
-        while (true) {
-            Object v = j2.v();
-            if (v instanceof bz5) {
-                if (v != this) {
-                    return;
-                }
-                do {
-                    unsafe = jy.a;
-                    j = lz5.b;
-                    if (unsafe.compareAndSwapObject(j2, j, v, hog.g)) {
-                        return;
-                    }
-                } while (unsafe.getObjectVolatile(j2, j) == v);
+    public final void a() {
+        if (this.e) {
+            if (this.l < pm.M(20.0f) + pm.n) {
+                return;
             } else {
-                if (!(v instanceof ps5) || ((ps5) v).b() == null) {
-                    return;
-                }
-                while (true) {
-                    Object f = this.f();
-                    if (f instanceof se9) {
-                        return;
-                    }
-                    if (f == this) {
-                        return;
-                    }
-                    f.getClass();
-                    vh6 vh6Var = (vh6) f;
-                    Unsafe unsafe2 = jy.a;
-                    long j3 = vh6.c;
-                    se9 se9Var = (se9) unsafe2.getObjectVolatile(vh6Var, j3);
-                    if (se9Var == null) {
-                        se9Var = new se9(vh6Var);
-                        unsafe2.putObjectVolatile(vh6Var, j3, se9Var);
-                    }
-                    se9 se9Var2 = se9Var;
-                    while (true) {
-                        Unsafe unsafe3 = jy.a;
-                        long j4 = vh6.a;
-                        bz5Var = this;
-                        if (unsafe3.compareAndSwapObject(bz5Var, j4, f, se9Var2)) {
-                            vh6Var.d();
-                            return;
-                        } else if (unsafe3.getObjectVolatile(bz5Var, j4) != f) {
-                            break;
-                        } else {
-                            this = bz5Var;
-                        }
-                    }
-                    this = bz5Var;
-                }
+                this.e = false;
             }
         }
-    }
-
-    @Override // ps5
-    public final boolean isActive() {
-        return true;
-    }
-
-    public final lz5 j() {
-        lz5 lz5Var = this.d;
-        if (lz5Var != null) {
-            return lz5Var;
+        xjf xjfVar = this.c;
+        if (xjfVar != null) {
+            xjfVar.a(Integer.valueOf(this.l));
         }
-        lv5.f("job");
-        throw null;
     }
 
-    public boolean k() {
-        return false;
+    public void b(boolean z) {
+        this.d = z;
+        d();
     }
 
-    public void l(Throwable th) {
-        throw null;
+    public final boolean c() {
+        return this.l > pm.M(20.0f) + pm.n || this.e;
     }
 
-    @Override // vh6
-    public final String toString() {
-        return getClass().getSimpleName() + '@' + x93.a(this) + "[job@" + x93.a(j()) + ']';
+    public final void d() {
+        int height;
+        if (this.d) {
+            return;
+        }
+        boolean z = this.f;
+        View view = this.a;
+        if (z) {
+            View view2 = this.b;
+            if (view2 != null) {
+                view = view2;
+            }
+            WeakHashMap weakHashMap = eqf.a;
+            mbg a = xpf.a(view);
+            height = a != null ? a.a.f(8).d : 0;
+            this.l = height;
+        } else {
+            Rect rect = this.h;
+            view.getWindowVisibleDisplayFrame(rect);
+            View view3 = this.b;
+            if (view3 != null) {
+                view = view3;
+            }
+            height = view.getHeight() - rect.bottom;
+            this.l = height;
+        }
+        if (this.g) {
+            height = Math.max(0, height - pm.n);
+            this.l = height;
+        }
+        boolean z2 = this.k != height;
+        this.k = height;
+        if (z2) {
+            a();
+        }
     }
 }

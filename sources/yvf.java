@@ -1,25 +1,39 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class yvf extends View {
-    public bra a;
-    public boolean b;
+public final /* synthetic */ class yvf implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bwf b;
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        bra braVar;
-        if (this.b || (braVar = this.a) == null) {
-            return;
-        }
-        braVar.b(canvas, this);
+    public /* synthetic */ yvf(bwf bwfVar, byte b) {
+        this.a = b;
+        this.b = bwfVar;
     }
 
-    public void setState(boolean z) {
-        this.b = z;
-        invalidate();
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        bwf bwfVar = this.b;
+        switch (b) {
+            case 0:
+                bwfVar.K = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bwfVar.invalidate();
+                break;
+            case 1:
+                bwfVar.x = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                bwfVar.invalidate();
+                break;
+            case 2:
+                bwfVar.s = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                bwfVar.invalidate();
+                break;
+            default:
+                bwfVar.r = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                bwfVar.invalidate();
+                break;
+        }
     }
 }

@@ -1,54 +1,28 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class h3g implements te, gn3 {
-    public final /* synthetic */ m3g a;
+public final /* synthetic */ class h3g implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j3g b;
 
-    public /* synthetic */ h3g(m3g m3gVar) {
-        this.a = m3gVar;
+    public /* synthetic */ h3g(j3g j3gVar, byte b) {
+        this.a = b;
+        this.b = j3gVar;
     }
 
-    @Override // gn3
-    public final void a(bm6 bm6Var, ArrayList arrayList) {
-        m3g m3gVar = this.a;
-        ArrayList arrayList2 = m3gVar.s;
-        if (m3gVar.r) {
-            return;
-        }
-        arrayList2.clear();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            hn3 hn3Var = (hn3) obj;
-            TLObject tLObject = hn3Var.a;
-            if ((tLObject instanceof s8d) && m3g.l0((s8d) tLObject)) {
-                arrayList2.add((s8d) hn3Var.a);
-            }
-        }
-        za zaVar = m3gVar.a;
-        if (zaVar != null) {
-            zaVar.j3.O(true);
-        }
-    }
-
-    @Override // te
-    public final void q(bf bfVar, int i) {
-        m3g m3gVar = this.a;
-        try {
-            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-            m3gVar.getParentActivity().startActivity(intent);
-        } catch (Exception e) {
-            qe4.g(e, true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        j3g j3gVar = this.b;
+        switch (b) {
+            case 0:
+                j3gVar.h0 = null;
+                break;
+            default:
+                j3gVar.getClass();
+                d41.b0(j3gVar).O(md6.M0(2131745390, null), md6.M0(2131751028, null)).j();
+                break;
         }
     }
 }

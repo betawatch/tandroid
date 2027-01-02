@@ -1,38 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final class c3a {
-    public static final c3a c = new c3a(0, 0);
-    public final long a;
-    public final long b;
+    public final byte a;
+    public final x0d b;
+    public final t0d c;
 
-    public c3a(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+    public c3a(x0d x0dVar) {
+        this.a = (byte) 1;
+        this.b = x0dVar;
+        this.c = null;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && c3a.class == obj.getClass()) {
-            c3a c3aVar = (c3a) obj;
-            if (this.a == c3aVar.a && this.b == c3aVar.b) {
-                return true;
-            }
-        }
-        return false;
+    /* JADX WARN: Multi-variable type inference failed */
+    public c3a(int i) {
+        this.a = i;
+        this.b = null;
+        this.c = null;
     }
 
-    public final int hashCode() {
-        return (((int) this.a) * 31) + ((int) this.b);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[timeUs=");
-        sb.append(this.a);
-        sb.append(", position=");
-        return zo6.r(sb, this.b, "]");
+    public c3a(t0d t0dVar) {
+        this.a = (byte) 1;
+        this.b = null;
+        this.c = t0dVar;
     }
 }

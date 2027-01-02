@@ -1,21 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.os.IBinder;
+import android.os.IInterface;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public interface yti {
-    void a(Object obj);
+public final class yti extends a35 {
+    @Override // ai0
+    public final /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
+        return queryLocalInterface instanceof oph ? (oph) queryLocalInterface : new oph(iBinder);
+    }
 
-    boolean b(asi asiVar, asi asiVar2);
+    @Override // ai0
+    public final a94[] f() {
+        return trg.b;
+    }
 
-    void c(Object obj, Object obj2);
+    @Override // ai0
+    public final int i() {
+        return 12451000;
+    }
 
-    void d(Object obj, w6b w6bVar);
+    @Override // ai0
+    public final String l() {
+        return "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService";
+    }
 
-    int e(asi asiVar);
+    @Override // ai0
+    public final String n() {
+        return "com.google.android.gms.auth.api.phone.service.SmsRetrieverApiService.START";
+    }
 
-    int f(asi asiVar);
-
-    boolean g(Object obj);
-
-    asi zzc();
+    @Override // ai0
+    public final boolean x() {
+        return true;
+    }
 }

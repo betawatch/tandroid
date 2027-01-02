@@ -1,72 +1,122 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class s29 extends e4 {
-    public static final Parcelable.Creator<s29> CREATOR = new pig(24);
-    public final String a;
-    public final String b;
-    public final znh c;
-    public final y60 d;
-    public final x60 e;
-    public final z60 f;
-    public final v60 h;
-    public final String n;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class s29 implements ValueAnimator.AnimatorUpdateListener {
+    public final v29 a;
+    public final nb2 b;
+    public final ImageReceiver c;
+    public final long d;
+    public qm0 e;
+    public qm0 f;
+    public Paint g;
+    public final StaticLayout h;
+    public float i;
+    public float j;
+    public ValueAnimator k;
+    public float l;
+    public boolean m;
+    public ValueAnimator n;
+    public float o;
+    public boolean p;
 
-    public s29(String str, String str2, byte[] bArr, y60 y60Var, x60 x60Var, z60 z60Var, v60 v60Var, String str3) {
-        znh o = bArr == null ? null : znh.o(bArr.length, bArr);
-        boolean z = false;
-        z6i.a("Must provide a response object.", (y60Var != null && x60Var == null && z60Var == null) || (y60Var == null && x60Var != null && z60Var == null) || (y60Var == null && x60Var == null && z60Var != null));
-        if (z60Var != null || (str != null && o != null)) {
-            z = true;
+    public s29(v29 v29Var, long j) {
+        ImageReceiver imageReceiver;
+        String str;
+        String str2;
+        md0 md0Var = new md0((ave) null);
+        int i = yhf.w0;
+        this.l = 1.0f;
+        this.m = true;
+        this.o = 0.0f;
+        this.p = false;
+        ImageReceiver imageReceiver2 = new ImageReceiver(v29Var.a);
+        this.c = imageReceiver2;
+        this.a = v29Var;
+        nb2 nb2Var = v29Var.H;
+        this.b = nb2Var;
+        this.d = j;
+        md0Var.p = 1.0f;
+        if (pth.D(j)) {
+            w8d b2 = rd7.w1(i).b2(Long.valueOf(j));
+            md0Var.p(b2);
+            if (hif.D(b2)) {
+                str2 = md6.M0(2131745430, null);
+                md0Var.f(1);
+                md0Var.p = 0.75f;
+                imageReceiver = imageReceiver2;
+                imageReceiver.X(null, null, null, null, md0Var, 0L, null, b2, 0);
+                imageReceiver.o0(pm.M(21.0f));
+                imageReceiver.g0(0.0f, 0.0f, pm.M(42.0f), pm.M(42.0f));
+                Paint j2 = nb2Var.j2("paintChatActionText");
+                if (str2 != null || j2 == null) {
+                }
+                int M = pm.q.x - pm.M(48.0f);
+                TextPaint textPaint = new TextPaint(j2);
+                this.h = new StaticLayout(TextUtils.ellipsize(str2, textPaint, M, TextUtils.TruncateAt.END), textPaint, (int) Math.ceil(textPaint.measureText(r5, 0, r5.length())), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                return;
+            }
+            imageReceiver = imageReceiver2;
+            str = b2 != null ? wu2.m(0, b2.first_name, b2.last_name) : "";
+            imageReceiver.S(b2, md0Var, null);
+        } else {
+            imageReceiver = imageReceiver2;
+            jlb O0 = rd7.w1(i).O0(Long.valueOf(-j));
+            str = O0 != null ? O0.title : "";
+            md0Var.o(O0);
+            imageReceiver.S(O0, md0Var, null);
         }
-        z6i.a("Must provide id and rawId if not an error response.", z);
-        this.a = str;
-        this.b = str2;
-        this.c = o;
-        this.d = y60Var;
-        this.e = x60Var;
-        this.f = z60Var;
-        this.h = v60Var;
-        this.n = str3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof s29)) {
-            return false;
+        str2 = str;
+        imageReceiver.o0(pm.M(21.0f));
+        imageReceiver.g0(0.0f, 0.0f, pm.M(42.0f), pm.M(42.0f));
+        Paint j22 = nb2Var.j2("paintChatActionText");
+        if (str2 != null) {
         }
-        s29 s29Var = (s29) obj;
-        return t5i.a(this.a, s29Var.a) && t5i.a(this.b, s29Var.b) && t5i.a(this.c, s29Var.c) && t5i.a(this.d, s29Var.d) && t5i.a(this.e, s29Var.e) && t5i.a(this.f, s29Var.f) && t5i.a(this.h, s29Var.h) && t5i.a(this.n, s29Var.n);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.e, this.d, this.f, this.h, this.n});
+    public static float b(float f, float f2, float f3, float f4) {
+        float f5 = f2 / 2.0f;
+        float f6 = f - f5;
+        float f7 = f + f5;
+        float f8 = f4 - f3;
+        if (f2 <= f8) {
+            return f6 < f3 ? f3 + f5 : f7 > f4 ? f4 - f5 : f;
+        }
+        float f9 = (f3 + f4) / 2.0f;
+        float f10 = f2 - f8;
+        float max = Math.max(0.0f, f3 - f6);
+        float max2 = Math.max(0.0f, f7 - f4);
+        float f11 = max + max2;
+        return f11 < 0.1f ? f9 : b50.B(f10, 2.0f, (max - max2) / f11, f9);
     }
 
-    public final String toString() {
-        znh znhVar = this.c;
-        String b = u2h.b(znhVar == null ? null : znhVar.p());
-        String valueOf = String.valueOf(this.d);
-        String valueOf2 = String.valueOf(this.e);
-        String valueOf3 = String.valueOf(this.f);
-        String valueOf4 = String.valueOf(this.h);
-        StringBuilder o = loa.o("PublicKeyCredential{\n id='", this.a, "', \n type='", this.b, "', \n rawId=");
-        dd8.r(o, b, ", \n registerResponse=", valueOf, ", \n signResponse=");
-        dd8.r(o, valueOf2, ", \n errorResponse=", valueOf3, ", \n extensionsClientOutputs=");
-        o.append(valueOf4);
-        o.append(", \n authenticatorAttachment='");
-        o.append(this.n);
-        o.append("'}");
-        return o.toString();
+    public final void a(float f, float f2, float f3, float f4, Canvas canvas) {
+        canvas.save();
+        canvas.translate(f - f3, f2 - f3);
+        canvas.scale(f3 / pm.M(21.0f), f3 / pm.M(21.0f));
+        float f5 = ((this.l * 0.25f) + 0.75f) * f4;
+        ImageReceiver imageReceiver = this.c;
+        imageReceiver.setAlpha(f5);
+        imageReceiver.g(canvas);
+        canvas.restore();
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        wvh.a.b();
-        throw null;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        if (valueAnimator == this.n) {
+            this.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        } else if (valueAnimator == this.k) {
+            this.l = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        }
+        this.a.invalidateSelf();
     }
 }

@@ -1,32 +1,29 @@
 // default package
 
-import android.media.AudioManager;
-import org.telegram.messenger.voip.VoIPService;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class bvf implements Runnable {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class bvf extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
-    public final /* synthetic */ AudioManager c;
+    public final /* synthetic */ cvf b;
 
-    public /* synthetic */ bvf(VoIPService voIPService, AudioManager audioManager, byte b) {
+    public /* synthetic */ bvf(cvf cvfVar, byte b) {
         this.a = b;
-        this.b = voIPService;
-        this.c = audioManager;
+        this.b = cvfVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        AudioManager audioManager = this.c;
-        VoIPService voIPService = this.b;
+        cvf cvfVar = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$configureDeviceForCall$108(audioManager);
+                cvfVar.b.setVisibility(8);
                 break;
             default:
-                voIPService.lambda$configureDeviceForCall$109(audioManager);
+                cvfVar.c.setVisibility(8);
                 break;
         }
     }

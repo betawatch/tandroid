@@ -5,20 +5,20 @@ import java.nio.ByteBuffer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract class e2 extends g2 {
     public static final Logger f;
-    public static final /* synthetic */ lh3 h;
+    public static final /* synthetic */ ya3 h;
     public ByteBuffer e;
 
     static {
-        ma4 ma4Var = new ma4(e2.class, "AbstractDescriptorBox.java");
-        ma4Var.e(ma4Var.d("getData", "com.googlecode.mp4parser.boxes.mp4.AbstractDescriptorBox", "", "", "java.nio.ByteBuffer"));
-        ma4Var.e(ma4Var.d("getDescriptor", "com.googlecode.mp4parser.boxes.mp4.AbstractDescriptorBox", "", "", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.BaseDescriptor"));
-        ma4Var.e(ma4Var.d("getDescriptorAsString", "com.googlecode.mp4parser.boxes.mp4.AbstractDescriptorBox", "", "", "java.lang.String"));
-        ma4Var.e(ma4Var.d("setDescriptor", "com.googlecode.mp4parser.boxes.mp4.AbstractDescriptorBox", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.BaseDescriptor", "descriptor", "void"));
-        h = ma4Var.e(ma4Var.d("setData", "com.googlecode.mp4parser.boxes.mp4.AbstractDescriptorBox", "java.nio.ByteBuffer", "data", "void"));
+        u84 u84Var = new u84(e2.class, "AbstractDescriptorBox.java");
+        u84Var.e(u84Var.d("getData", "com.googlecode.mp4parser.boxes.mp4.AbstractDescriptorBox", "", "", "java.nio.ByteBuffer"));
+        u84Var.e(u84Var.d("getDescriptor", "com.googlecode.mp4parser.boxes.mp4.AbstractDescriptorBox", "", "", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.BaseDescriptor"));
+        u84Var.e(u84Var.d("getDescriptorAsString", "com.googlecode.mp4parser.boxes.mp4.AbstractDescriptorBox", "", "", "java.lang.String"));
+        u84Var.e(u84Var.d("setDescriptor", "com.googlecode.mp4parser.boxes.mp4.AbstractDescriptorBox", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.BaseDescriptor", "descriptor", "void"));
+        h = u84Var.e(u84Var.d("setData", "com.googlecode.mp4parser.boxes.mp4.AbstractDescriptorBox", "java.nio.ByteBuffer", "data", "void"));
         f = Logger.getLogger(e2.class.getName());
     }
 
@@ -30,7 +30,7 @@ public abstract class e2 extends g2 {
         byteBuffer.position(byteBuffer.remaining() + byteBuffer.position());
         try {
             this.e.rewind();
-            kw7.a(-1, this.e);
+            ut7.a(-1, this.e);
         } catch (IOException e) {
             logger.log(Level.WARNING, "Error parsing ObjectDescriptor", (Throwable) e);
         } catch (IndexOutOfBoundsException e2) {

@@ -1,39 +1,36 @@
 // default package
 
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.graphics.Canvas;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public class jd8 extends Path {
-    public int a;
-    public int b;
-    public int c;
+public final class jd8 implements f25, an0 {
+    public final on0 a;
+    public final /* synthetic */ PhotoViewer b;
 
-    public final void a(int i, int i2, int i3) {
-        if (this.a == i && this.b == i2 && this.c == i3) {
-            return;
-        }
-        rewind();
-        RectF rectF = pm.P;
-        float f = i - i3;
-        float f2 = i2 + i3;
-        rectF.set(f, i2 - i3, i + i3, f2);
-        arcTo(rectF, -180.0f, 270.0f, false);
-        float f3 = i3 / 81.0f;
-        float f4 = i;
-        float f5 = f2 - (3.0f * f3);
-        cubicTo(f4 - (13.0f * f3), f2, f4 - (25.0f * f3), f5, f4 - (36.0f * f3), f2 - (8.42f * f3));
-        float f6 = f2 - f3;
-        cubicTo(f4 - (52.0f * f3), f6, f4 - (56.5f * f3), f6, f4 - (78.02f * f3), f6);
-        cubicTo(f4 - (80.0f * f3), f6, f4 - (81.0f * f3), f5, f4 - (79.52f * f3), f2 - (4.5f * f3));
-        float f7 = f4 - (63.73f * f3);
-        cubicTo(f4 - (78.0f * f3), f2 - (6.0f * f3), f7, f2 - (15.0f * f3), f7, f2 - (31.0f * f3));
-        float f8 = i2;
-        cubicTo(f4 - (74.5f * f3), f2 - (44.75f * f3), f, (f3 * 18.87f) + f8, f, f8);
-        close();
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    public jd8(PhotoViewer photoViewer) {
+        this.b = photoViewer;
+        this.a = new on0(photoViewer.f0, photoViewer.i0, 0, false);
+    }
+
+    @Override // an0
+    public final zm0 b() {
+        zm0 zm0Var = new zm0(this, this, this);
+        this.b.d0.add(zm0Var);
+        return zm0Var;
+    }
+
+    @Override // f25
+    public final void f(float f, float f2, float f3, float f4, Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(f, f2, f3, f4);
+        this.b.Q(canvas, this.a, -14277082, 855638016, false, true, true);
+        canvas.drawColor(637534208);
+        canvas.restore();
+    }
+
+    @Override // an0
+    public final void c(zm0 zm0Var) {
     }
 }

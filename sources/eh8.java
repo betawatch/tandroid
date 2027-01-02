@@ -1,39 +1,54 @@
 // default package
 
-import org.telegram.ui.PhotoViewer;
+import android.os.Bundle;
+import android.os.Looper;
+import j$.util.DesugarCollections;
+import java.util.Map;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class eh8 extends cn4 {
-    public final /* synthetic */ ag8 e;
-    public final /* synthetic */ PhotoViewer f;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class eh8 {
+    public byte a;
+    public Object b;
+    public Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public eh8(PhotoViewer photoViewer, ag8 ag8Var) {
-        super(false);
-        this.f = photoViewer;
-        this.e = ag8Var;
+    public eh8() {
+        this.b = DesugarCollections.synchronizedMap(new cu(0));
+        this.a = (byte) 0;
     }
 
-    @Override // t2a
-    public final CharSequence d() {
-        PhotoViewer photoViewer = this.f;
-        int[] iArr = photoViewer.p3;
-        String str = rf6.G(iArr[0], "Minutes", new Object[0]) + ' ' + rf6.G(iArr[1], "Seconds", new Object[0]);
-        int[] iArr2 = photoViewer.q3;
-        return rf6.a0("AccDescrPlayerDuration", null, 2131754801, str, rf6.G(iArr2[0], "Minutes", new Object[0]) + ' ' + rf6.G(iArr2[1], "Seconds", new Object[0]));
+    public final void a(String str, l46 l46Var) {
+        Map map = (Map) this.b;
+        if (map.containsKey(str)) {
+            ld6.l(tm6.r("LifecycleCallback with tag ", str, " already added to this fragment.", new StringBuilder(str.length() + 59)));
+            return;
+        }
+        map.put(str, l46Var);
+        if (this.a > 0) {
+            new v99(Looper.getMainLooper(), (byte) 4).post(new gy1(this, l46Var, str, (byte) 4));
+        }
     }
 
-    @Override // cn4
-    public final float k() {
-        return this.f.t3.c();
+    public final void b(Bundle bundle) {
+        this.a = (byte) 1;
+        this.c = bundle;
+        for (Map.Entry entry : ((Map) this.b).entrySet()) {
+            ((l46) entry.getValue()).onCreate(bundle != null ? bundle.getBundle((String) entry.getKey()) : null);
+        }
     }
 
-    @Override // cn4
-    public final void l(float f) {
-        this.e.g(f);
-        PhotoViewer photoViewer = this.f;
-        photoViewer.t3.h(false, f);
-        photoViewer.u3.invalidate();
+    public final void c(Bundle bundle) {
+        if (bundle != null) {
+            for (Map.Entry entry : ((Map) this.b).entrySet()) {
+                Bundle bundle2 = new Bundle();
+                ((l46) entry.getValue()).onSaveInstanceState(bundle2);
+                bundle.putBundle((String) entry.getKey(), bundle2);
+            }
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public eh8(int i) {
+        this.a = i;
     }
 }

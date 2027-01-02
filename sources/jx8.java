@@ -1,318 +1,397 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.RadialGradient;
 import android.graphics.RectF;
-import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
+import android.view.TextureView;
 import android.view.View;
 import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.function.IntSupplier;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.ProxyListActivity;
+import org.webrtc.FrameDecryptor;
+import org.webrtc.FrameEncryptor;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtpParameters;
+import org.webrtc.RtpReceiver;
+import org.webrtc.RtpSender;
+import org.webrtc.RtpTransceiver;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class jx8 extends FrameLayout {
-    public static final /* synthetic */ int V = 0;
-    public RadialGradient H;
-    public final Matrix I;
-    public final Paint J;
-    public int K;
-    public int L;
-    public final cn M;
-    public final un N;
-    public boolean O;
-    public boolean P;
-    public final Paint Q;
-    public final RectF R;
-    public boolean S;
-    public boolean T;
-    public final /* synthetic */ ProfileActivity U;
-    public int a;
-    public final Paint b;
-    public boolean c;
-    public final un d;
-    public int e;
-    public int f;
-    public final tm h;
-    public final tm n;
-    public int r;
-    public int s;
-    public int w;
-    public float x;
-    public float y;
+public final /* synthetic */ class jx8 implements vu7, te, pm0, b49, q79, vjf, mu3, wf9, xj3, gy9, ol9, uh0, dn0, zo5, NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeDisposer {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jx8(ProfileActivity profileActivity, Context context) {
-        super(context);
-        this.U = profileActivity;
-        this.b = new Paint();
-        t43 t43Var = t43.h;
-        this.d = new un(350L, this, t43Var);
-        this.h = new tm(this, 350L, t43Var);
-        this.n = new tm(this, 350L, t43Var);
-        this.I = new Matrix();
-        this.J = new Paint(1);
-        this.M = new cn(pm.M(20.0f), 13, this, false);
-        this.N = new un(this, 0L, 440L, t43Var);
-        new un(this, 0L, 440L, t43Var);
-        this.Q = new Paint();
-        this.R = new RectF();
-        setWillNotDraw(false);
+    public /* synthetic */ jx8(pf3 pf3Var, z99 z99Var) {
+        this.a = (byte) 8;
+        this.b = pf3Var;
     }
 
-    public final void a(wf7 wf7Var, boolean z) {
-        ProfileActivity profileActivity = this.U;
-        if (wf7Var != null) {
-            this.c = true;
-            this.e = wf7Var.c(ave.I.o());
-            int d = wf7Var.d(ave.I.o());
-            this.f = d;
-            profileActivity.f1 = en2.f(0.25f, this.e, d);
-            int i = wf7Var.a;
-            if (i != 0) {
-                this.K = i;
-                this.L = ave.q1(0.45f, i);
-            } else {
-                this.K = w98.H0(this.e);
-                this.L = ave.q1(0.15f, w98.H0(this.e));
-            }
-        } else {
-            profileActivity.f1 = this.a;
-            this.c = false;
-            int i2 = ave.m8;
-            if (pm.B(ave.u0(i2, profileActivity.D0)) > 0.8f) {
-                this.K = -1;
-                this.L = -1;
-            } else {
-                float B = pm.B(ave.u0(i2, profileActivity.D0));
-                wue wueVar = profileActivity.D0;
-                if (B < 0.2f) {
-                    this.K = ave.q1(0.5f, ave.a(0.02f, 0.25f, ave.u0(i2, wueVar)));
-                    this.L = ave.q1(0.35f, ave.a(0.02f, 0.25f, ave.u0(i2, profileActivity.D0)));
-                } else {
-                    this.K = w98.H0(ave.u0(i2, wueVar));
-                    this.L = ave.q1(0.15f, w98.H0(ave.u0(i2, profileActivity.D0)));
+    @Override // xj3
+    public final boolean I() {
+        return false;
+    }
+
+    public final void a(int i) {
+        lf9 lf9Var = (lf9) this.b;
+        lf9Var.c = i;
+        lf9Var.e(i);
+    }
+
+    public final void b(Canvas canvas) {
+        uq9 uq9Var = (uq9) this.b;
+        Paint paint = uq9Var.N;
+        RectF rectF = uq9Var.d;
+        uq9Var.d(canvas);
+        vq9 vq9Var = uq9Var.S;
+        FrameLayout frameLayout = vq9Var.h;
+        TextureView textureView = vq9Var.n;
+        if (frameLayout.getVisibility() != 0 || frameLayout.getWidth() <= 0) {
+            return;
+        }
+        canvas.save();
+        canvas.translate(frameLayout.getLeft(), frameLayout.getTop());
+        canvas.concat(frameLayout.getMatrix());
+        float M = (1.0f - vq9Var.X) * pm.M(12.0f);
+        rectF.set(0.0f, 0.0f, frameLayout.getWidth(), frameLayout.getHeight());
+        canvas.clipRect(rectF);
+        paint.setColor(-16777216);
+        canvas.drawRoundRect(rectF, M, M, paint);
+        if (textureView.isAvailable() && textureView.isAttachedToWindow()) {
+            canvas.translate(textureView.getLeft(), textureView.getTop());
+            canvas.concat(textureView.getMatrix());
+            textureView.draw(canvas);
+        }
+        canvas.restore();
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$setParameters$4;
+        Boolean lambda$setDirection$5;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 27:
+                lambda$setParameters$4 = RtpSender.lambda$setParameters$4((RtpParameters) obj, j);
+                return lambda$setParameters$4;
+            default:
+                lambda$setDirection$5 = RtpTransceiver.lambda$setDirection$5((RtpTransceiver.RtpTransceiverDirection) obj, j);
+                return lambda$setDirection$5;
+        }
+    }
+
+    @Override // wf9
+    public final uv5 d(kg9 kg9Var) {
+        return uv5.K((ch9) ((i88) this.b).b, kg9Var);
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
+    public final void dispose(long j) {
+        ((RtpSender) this.b).lambda$dispose$8(j);
+    }
+
+    @Override // gy9
+    public final void e(float f) {
+        n57 n57Var = ((vj9) this.b).c0;
+        if (n57Var == null) {
+            return;
+        }
+        n57Var.b0 = f;
+        MediaController.x().f0(n57Var, f);
+    }
+
+    @Override // q79
+    public final boolean f(int i, View view) {
+        v49 v49Var;
+        w49 w49Var = (w49) this.b;
+        ArrayList arrayList = w49Var.n;
+        if (w49Var.f.d(i) != 0 || (v49Var = w49Var.J) == null) {
+            return true;
+        }
+        v49Var.g(n57.G1(((lfc) arrayList.get(i)).peer_id), (lfc) arrayList.get(i));
+        return true;
+    }
+
+    @Override // dn0
+    public final int g(ave aveVar, boolean z) {
+        return ((IntSupplier) this.b).getAsInt();
+    }
+
+    @Override // mu3
+    public final void i() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 11:
+                zf9 zf9Var = (zf9) obj;
+                kg9 kg9Var = zf9Var.d;
+                em0 em0Var = zf9Var.f;
+                if (em0Var != null) {
+                    em0Var.s = true;
+                    em0Var.r = kg9Var.u2;
                 }
-            }
-        }
-        if (!z) {
-            this.h.a(this.e, true);
-            this.n.a(this.f, true);
-        }
-        invalidate();
-    }
-
-    public final void b(long j, boolean z) {
-        cn cnVar = this.M;
-        boolean z2 = true;
-        cnVar.j(j, true);
-        cnVar.k(Integer.valueOf(this.K));
-        if (!this.O && (j == 0 || j == -1)) {
-            z2 = false;
-        }
-        this.O = z2;
-        invalidate();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.M.a();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.M.b();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        a aVar;
-        Canvas canvas2;
-        float f;
-        dv8 dv8Var;
-        float f2;
-        a aVar2;
-        a aVar3;
-        float f3;
-        float f4;
-        float f5;
-        a aVar4;
-        a aVar5;
-        vm vmVar;
-        j35 j35Var;
-        boolean z = this.S;
-        ProfileActivity profileActivity = this.U;
-        if (!z && !this.T) {
-            j35Var = ((e) profileActivity).glassEngine;
-            j35Var.g();
-        }
-        int currentActionBarHeight = a.getCurrentActionBarHeight();
-        aVar = ((e) profileActivity).actionBar;
-        float f6 = currentActionBarHeight + (aVar.getOccupyStatusBar() ? pm.m : 0) + profileActivity.T1 + profileActivity.X1;
-        int i = (int) ((1.0f - profileActivity.i6) * f6);
-        boolean z2 = true;
-        boolean z3 = profileActivity.R5 > 0.0f && i != 0;
-        if (z3) {
-            canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), i, (int) ((1.0f - profileActivity.R5) * 255.0f));
-        }
-        if (i != 0) {
-            int i2 = this.a;
-            Paint paint = this.b;
-            paint.setColor(i2);
-            int a = this.h.a(this.e, false);
-            int a2 = this.n.a(this.f, false);
-            du8 du8Var = profileActivity.d0;
-            if (du8Var != null) {
-                int i3 = this.L;
-                boolean z4 = this.c;
-                f2 = 1.0f;
-                if (du8Var.T == null || du8Var.R != i3 || du8Var.S != z4) {
-                    du8Var.R = i3;
-                    du8Var.S = z4;
-                    du8Var.g();
+                if (em0Var != null) {
+                    oic oicVar = em0Var.b;
+                    if (oicVar instanceof ejc) {
+                        ((ejc) oicVar).title = gqg.f(kg9Var.getText());
+                    }
                 }
-            } else {
-                f2 = 1.0f;
-            }
-            yz8 yz8Var = profileActivity.f0;
-            if (yz8Var != null) {
-                yz8Var.d(this.L, this.c);
-            }
-            rx8 rx8Var = profileActivity.a6;
-            if (rx8Var != null) {
-                int i4 = this.L;
-                boolean z5 = this.c;
-                if (rx8Var.j != i4 || rx8Var.k != z5) {
-                    rx8Var.j = i4;
-                    rx8Var.k = z5;
-                    rx8Var.b();
+                zh9 zh9Var = zf9Var.h;
+                if (zh9Var != null && zf9Var.f != null) {
+                    zh9Var.a.f4();
+                    break;
                 }
-            }
-            int width = getWidth() / 2;
-            RadialGradient radialGradient = this.H;
-            f = 0.0f;
-            Paint paint2 = this.J;
-            if (radialGradient != null && this.r == a && this.s == a2 && this.w == width) {
-                f3 = 2.0f;
-            } else {
-                this.x = pm.M(96.0f) << 1;
-                aVar2 = ((e) profileActivity).actionBar;
-                float currentActionBarHeight2 = (a.getCurrentActionBarHeight() + (aVar2.getOccupyStatusBar() ? pm.m : 0)) - (pm.p * 21.0f);
-                aVar3 = ((e) profileActivity).actionBar;
-                this.y = aVar3.getTranslationY() + currentActionBarHeight2;
-                this.w = width;
-                float f7 = this.y;
-                f3 = 2.0f;
-                float f8 = this.x;
-                this.s = a2;
-                this.r = a;
-                RadialGradient radialGradient2 = new RadialGradient(width, (f8 / 2.0f) + f7, f8, new int[]{a2, a}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-                this.H = radialGradient2;
-                radialGradient2.setLocalMatrix(this.I);
-                paint2.setShader(this.H);
-            }
-            float e = this.d.e(this.c) * (profileActivity.M1 == 0 ? f2 : profileActivity.W1);
-            if (e < f2) {
-                f4 = 255.0f;
-                f5 = f3;
-                canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), i, paint);
-            } else {
-                f4 = 255.0f;
-                f5 = f3;
-            }
-            if (e > 0.0f) {
-                paint2.setAlpha((int) (e * f4));
-                canvas2 = canvas;
-                canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), i, paint2);
-            } else {
-                canvas2 = canvas;
-            }
-            if (this.O && !this.S) {
-                boolean z6 = this.P;
-                cn cnVar = this.M;
-                if (!z6) {
-                    if (cnVar != null) {
-                        Drawable drawable = cnVar.f[0];
-                        if ((drawable instanceof en) && (vmVar = ((en) drawable).k) != null && vmVar.B()) {
-                            this.P = true;
+                break;
+            case 17:
+                ((hl9) obj).h();
+                break;
+            default:
+                nl9 nl9Var = (nl9) obj;
+                em0 em0Var2 = nl9Var.a;
+                if (em0Var2 != null) {
+                    em0Var2.s = true;
+                    em0Var2.r = nl9Var.r.u2;
+                }
+                nl9Var.w();
+                yh9 yh9Var = nl9Var.I;
+                if (yh9Var != null && nl9Var.a != null) {
+                    yh9Var.a.f4();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // vjf
+    public final void l(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        byte b = this.a;
+        Object obj3 = this.b;
+        switch (b) {
+            case 7:
+                ((a89) obj3).V0(((Float) number).floatValue(), ((Float) serializable).floatValue(), ((Float) serializable2).floatValue(), (Canvas) obj, (RectF) obj2);
+                break;
+            case 8:
+            default:
+                View view = (View) obj2;
+                if (((ni9[]) obj3)[0] != null && (view instanceof wl9)) {
+                    ((wl9) view).A();
+                    break;
+                }
+                break;
+            case 9:
+                hc9 hc9Var = (hc9) obj3;
+                zef zefVar = (zef) obj;
+                ic9 ic9Var = hc9Var.w;
+                if (zefVar.a == 30) {
+                    rhd rhdVar = hc9Var.b;
+                    if (rhdVar == null) {
+                        crc crcVar = hc9Var.c;
+                        if (crcVar == null) {
+                            brc brcVar = hc9Var.d;
+                            if (brcVar == null) {
+                                CharSequence charSequence = zefVar.m;
+                                int i = ic9.u1;
+                                ic9Var.G0(charSequence, null, null);
+                                break;
+                            } else {
+                                byte[] bArr = brcVar.option;
+                                if (bArr != null) {
+                                    int i2 = ic9.u1;
+                                    ic9Var.G0(null, bArr, null);
+                                    break;
+                                }
+                            }
+                        } else {
+                            jgc jgcVar = crcVar.options.get(zefVar.d);
+                            if (jgcVar != null) {
+                                String str = jgcVar.text;
+                                byte[] bArr2 = jgcVar.option;
+                                int i3 = ic9.u1;
+                                ic9Var.G0(str, bArr2, null);
+                                break;
+                            }
+                        }
+                    } else {
+                        awc awcVar = rhdVar.options.get(zefVar.d);
+                        if (awcVar != null) {
+                            String str2 = awcVar.text;
+                            byte[] bArr3 = awcVar.option;
+                            int i4 = ic9.u1;
+                            ic9Var.G0(str2, bArr3, null);
+                            break;
                         }
                     }
-                    z2 = false;
                 }
-                float e2 = this.N.e(z2);
-                if ((!profileActivity.J1 || profileActivity.M1 != 2) && e2 > 0.0f && profileActivity.b0 != null) {
-                    canvas2.save();
-                    canvas2.clipRect(0, 0, getMeasuredWidth(), i);
-                    aVar4 = ((e) profileActivity).actionBar;
-                    float f9 = aVar4.getOccupyStatusBar() ? pm.m : 0.0f;
-                    aVar5 = ((e) profileActivity).actionBar;
-                    float x = vp1.x(aVar5.getHeight(), f9, f5, profileActivity.s2() + f9);
-                    int measuredWidth = getMeasuredWidth();
-                    float Q1 = profileActivity.Q1();
-                    ju5 ju5Var = profileActivity.b0;
-                    float[][] fArr = aua.a;
-                    RectF rectF = pm.P;
-                    rectF.set(ju5Var.getX(), ju5Var.getY(), (ju5Var.getScaleX() * ju5Var.getWidth()) + ju5Var.getX(), (ju5Var.getScaleY() * ju5Var.getHeight()) + ju5Var.getY());
-                    canvas2 = canvas;
-                    aua.c(canvas2, cnVar, measuredWidth, x, Q1, rectF, 1.0f);
-                    canvas2.restore();
-                }
-            }
-            Object obj = profileActivity.v5;
-            if (obj != null) {
-                a actionBar = ((e) obj).getActionBar();
-                t6 t6Var = actionBar.I;
-                View view = (View) actionBar.getParent();
-                if (t6Var != null && view != null) {
-                    RectF rectF2 = this.R;
-                    if (xrf.c(t6Var, view, rectF2)) {
-                        int save = canvas2.save();
-                        canvas2.translate(rectF2.left, rectF2.top);
-                        canvas2.saveLayerAlpha(0.0f, 0.0f, t6Var.getMeasuredWidth(), t6Var.getMeasuredHeight(), (int) ((f2 - profileActivity.W1) * f4), 31);
-                        t6Var.draw(canvas2);
-                        canvas2.restoreToCount(save);
-                    }
-                }
-            }
-        } else {
-            canvas2 = canvas;
-            f = 0.0f;
-        }
-        if (z3) {
-            canvas2.restore();
-        }
-        if (profileActivity.i6 > f) {
-            float f10 = i;
-            if (f10 >= f6 || (dv8Var = profileActivity.R) == null || !dv8Var.isAttachedToWindow()) {
-                return;
-            }
-            float y = (profileActivity.R.getY() + profileActivity.a.getY()) - profileActivity.m6;
-            if (y > f10) {
-                int u0 = ave.u0(ave.U6, profileActivity.D0);
-                Paint paint3 = this.Q;
-                paint3.setColor(u0);
-                canvas.drawRect(0.0f, f10, getMeasuredWidth(), Math.min(f6, y), paint3);
-            }
+                break;
         }
     }
 
-    @Override // android.view.View
-    public final void setBackgroundColor(int i) {
-        if (i != this.a) {
-            this.a = i;
-            this.b.setColor(i);
-            invalidate();
-            if (this.c) {
-                return;
-            }
-            this.U.f1 = this.a;
+    @Override // pm0
+    public final void n(Canvas canvas, int i) {
+        v29 v29Var = (v29) this.b;
+        canvas.save();
+        RectF rectF = v29Var.r;
+        canvas.translate(-rectF.left, (-rectF.top) + pm.M(30.0f));
+        v29Var.f(canvas, true, i);
+        canvas.restore();
+    }
+
+    @Override // te
+    public final void r(bf bfVar, int i) {
+        int i2;
+        int i3;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 2:
+                ProxyListActivity proxyListActivity = (ProxyListActivity) ((wq1) obj).c;
+                ArrayList arrayList = proxyListActivity.I;
+                int size = arrayList.size();
+                int i4 = 0;
+                while (i4 < size) {
+                    Object obj2 = arrayList.get(i4);
+                    i4++;
+                    yda.i((xda) obj2);
+                }
+                if (yda.x1 == null) {
+                    proxyListActivity.d = false;
+                }
+                jq7.e().n(proxyListActivity, jq7.J4);
+                jq7.e().k(jq7.J4, new Object[0]);
+                jq7.e().b(proxyListActivity, jq7.J4);
+                proxyListActivity.n0(true);
+                st stVar = proxyListActivity.a;
+                if (stVar != null) {
+                    if (yda.x1 == null) {
+                        i2 = proxyListActivity.useProxyRow;
+                        stVar.h(i2, 0);
+                    }
+                    proxyListActivity.a.F();
+                    break;
+                }
+                break;
+            case 3:
+                l29 l29Var = (l29) ((yk8) obj).b;
+                i3 = ((e) l29Var).currentAccount;
+                p29 f = p29.f(i3);
+                ArrayList arrayList2 = l29Var.b;
+                int i5 = f.a;
+                int i6 = 0;
+                while (i6 < arrayList2.size()) {
+                    if (f.c(((Integer) arrayList2.get(i6)).intValue()) == null) {
+                        arrayList2.remove(i6);
+                        i6--;
+                    }
+                    i6++;
+                }
+                if (!arrayList2.isEmpty()) {
+                    for (int i7 = 0; i7 < arrayList2.size(); i7++) {
+                        o29 c = f.c(((Integer) arrayList2.get(i7)).intValue());
+                        f.b.remove(c);
+                        f.a(c.b);
+                        o8e o8eVar = new o8e();
+                        o8eVar.shortcut_id = c.a;
+                        ConnectionsManager.getInstance(i5).sendRequest(o8eVar, new gf1((byte) 8));
+                        if ("hello".equals(c.b)) {
+                            ConnectionsManager.getInstance(i5).sendRequest(new czd(), null);
+                            x8d c2 = rd7.w1(i5).c2(yhf.h(i5).e());
+                            if (c2 != null) {
+                                c2.flags2 &= -5;
+                                c2.business_greeting_message = null;
+                                hg7.c0(i5).r2(c2, true);
+                            }
+                        } else if ("away".equals(c.b)) {
+                            ConnectionsManager.getInstance(i5).sendRequest(new bzd(), null);
+                            x8d c22 = rd7.w1(i5).c2(yhf.h(i5).e());
+                            if (c22 != null) {
+                                c22.flags2 &= -9;
+                                c22.business_away_message = null;
+                                hg7.c0(i5).r2(c22, true);
+                            }
+                        }
+                    }
+                    f.l();
+                    hg7 c0 = hg7.c0(i5);
+                    c0.a.b(new q51(c0, arrayList2, (byte) 24));
+                    jq7.f(i5).k(jq7.H1, new Object[0]);
+                }
+                l29Var.k0();
+                break;
+            default:
+                ((uc7) obj).run();
+                break;
         }
+    }
+
+    @Override // vu7
+    public final mbg r2(View view, mbg mbgVar) {
+        lx8 lx8Var = (lx8) this.b;
+        lx8Var.L = mbgVar.a.f(647);
+        lx8Var.h.requestLayout();
+        return mbg.b;
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
+    public final void run(long j) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 25:
+                RtpReceiver.lambda$setFrameDecryptor$5((FrameDecryptor) obj, j);
+                break;
+            default:
+                RtpSender.lambda$setFrameEncryptor$7((FrameEncryptor) obj, j);
+                break;
+        }
+    }
+
+    @Override // xj3
+    public final boolean s(dk3 dk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, n6f n6fVar) {
+        yi9 yi9Var = (yi9) this.b;
+        if (arrayList.isEmpty() || ((gg7) arrayList.get(0)).a <= 0) {
+            return false;
+        }
+        yi9Var.run(((gg7) arrayList.get(0)).a);
+        dk3Var.finishFragment();
+        return true;
+    }
+
+    @Override // xj3
+    public final boolean w(dk3 dk3Var) {
+        return false;
+    }
+
+    @Override // zo5
+    public final void y0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        yq9 yq9Var = (yq9) this.b;
+        if (!z || z2) {
+            return;
+        }
+        yq9Var.a();
+    }
+
+    public /* synthetic */ jx8(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // zo5
+    public final void b0(ImageReceiver imageReceiver) {
+    }
+
+    @Override // gy9
+    public final void h(float f) {
+    }
+
+    @Override // zo5
+    public final void P0(int i, Drawable drawable) {
     }
 }

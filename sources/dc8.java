@@ -1,49 +1,33 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class dc8 extends s79 {
-    public static final String c;
-    public final float b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class dc8 extends FrameLayout {
+    public wb8 a;
+    public FrameLayout b;
+    public a c;
+    public a89 d;
+    public int e;
+    public final /* synthetic */ ec8 f;
 
-    static {
-        String str = pjf.a;
-        c = "1";
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dc8(ec8 ec8Var, Context context) {
+        super(context);
+        this.f = ec8Var;
     }
 
-    public dc8(float f) {
-        a7i.e("percent must be in the range of [0, 100]", f >= 0.0f && f <= 100.0f);
-        this.b = f;
-    }
-
-    @Override // s79
-    public final boolean b() {
-        return this.b != -1.0f;
-    }
-
-    @Override // s79
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(s79.a, 1);
-        bundle.putFloat(c, this.b);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof dc8) {
-            return this.b == ((dc8) obj).b;
+    @Override // android.view.View
+    public final void setTranslationX(float f) {
+        dc8 dc8Var;
+        super.setTranslationX(f);
+        ec8 ec8Var = this.f;
+        dc8[] dc8VarArr = ec8Var.n;
+        if (ec8Var.s && (dc8Var = dc8VarArr[0]) == this) {
+            ec8Var.h.j(Math.abs(dc8Var.getTranslationX()) / dc8VarArr[0].getMeasuredWidth(), dc8VarArr[1].e);
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Float.valueOf(this.b));
-    }
-
-    public dc8() {
-        this.b = -1.0f;
     }
 }

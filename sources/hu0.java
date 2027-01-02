@@ -1,96 +1,93 @@
 // default package
 
-import java.util.HashMap;
+import java.util.ArrayList;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class hu0 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qu0 b;
-    public final /* synthetic */ long c;
+    public final /* synthetic */ nu0 b;
 
-    public /* synthetic */ hu0(qu0 qu0Var, long j, byte b) {
+    public /* synthetic */ hu0(nu0 nu0Var, byte b) {
         this.a = b;
-        this.b = qu0Var;
-        this.c = j;
+        this.b = nu0Var;
     }
 
     @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, jxb jxbVar) {
-        switch (this.a) {
+    public final void run(final TLObject tLObject, bvb bvbVar) {
+        byte b = this.a;
+        final nu0 nu0Var = this.b;
+        switch (b) {
             case 0:
-                final byte b = 1;
-                final qu0 qu0Var = this.b;
-                final long j = this.c;
-                pm.h3(new Runnable() { // from class: ju0
+                final byte b2 = 1;
+                pm.h3(new Runnable() { // from class: fu0
                     @Override // java.lang.Runnable
                     public final void run() {
-                        byte b2 = b;
-                        long j2 = j;
+                        byte b3 = b2;
                         TLObject tLObject2 = tLObject;
-                        qu0 qu0Var2 = qu0Var;
-                        switch (b2) {
+                        nu0 nu0Var2 = nu0Var;
+                        switch (b3) {
                             case 0:
-                                boolean z = tLObject2 instanceof rrd;
-                                HashMap hashMap = qu0Var2.c;
-                                if (z) {
-                                    hashMap.put(Long.valueOf(j2), (rrd) tLObject2);
-                                } else {
-                                    hashMap.put(Long.valueOf(j2), null);
+                                nu0Var2.j = new ArrayList();
+                                nu0Var2.i = false;
+                                if (tLObject2 instanceof Vector) {
+                                    Vector vector = (Vector) tLObject2;
+                                    for (int i = 0; i < vector.objects.size(); i++) {
+                                        nu0Var2.j.add((w8d) vector.objects.get(i));
+                                    }
+                                    rd7.w1(nu0Var2.a).o4(nu0Var2.j, false);
+                                    break;
                                 }
-                                qu0Var2.b.put(Long.valueOf(j2), Long.valueOf(System.currentTimeMillis()));
-                                ws7.f(qu0Var2.a).k(ws7.I3, Long.valueOf(j2));
                                 break;
                             default:
-                                boolean z2 = tLObject2 instanceof rrd;
-                                HashMap hashMap2 = qu0Var2.e;
-                                if (z2) {
-                                    hashMap2.put(Long.valueOf(j2), (rrd) tLObject2);
-                                } else {
-                                    hashMap2.put(Long.valueOf(j2), null);
+                                int i2 = nu0Var2.a;
+                                nu0Var2.l = new ArrayList();
+                                nu0Var2.k = false;
+                                if (tLObject2 instanceof zld) {
+                                    zld zldVar = (zld) tLObject2;
+                                    rd7.w1(i2).h4(zldVar.chats, false);
+                                    nu0Var2.l.addAll(zldVar.chats);
                                 }
-                                qu0Var2.d.put(Long.valueOf(j2), Long.valueOf(System.currentTimeMillis()));
-                                ws7.f(qu0Var2.a).k(ws7.I3, Long.valueOf(j2));
+                                jq7.f(i2).k(jq7.T3, new Object[0]);
                                 break;
                         }
                     }
                 });
                 break;
             default:
-                final byte b2 = 0;
-                final qu0 qu0Var2 = this.b;
-                final long j2 = this.c;
-                pm.h3(new Runnable() { // from class: ju0
+                final byte b3 = 0;
+                pm.h3(new Runnable() { // from class: fu0
                     @Override // java.lang.Runnable
                     public final void run() {
-                        byte b22 = b2;
-                        long j22 = j2;
+                        byte b32 = b3;
                         TLObject tLObject2 = tLObject;
-                        qu0 qu0Var22 = qu0Var2;
-                        switch (b22) {
+                        nu0 nu0Var2 = nu0Var;
+                        switch (b32) {
                             case 0:
-                                boolean z = tLObject2 instanceof rrd;
-                                HashMap hashMap = qu0Var22.c;
-                                if (z) {
-                                    hashMap.put(Long.valueOf(j22), (rrd) tLObject2);
-                                } else {
-                                    hashMap.put(Long.valueOf(j22), null);
+                                nu0Var2.j = new ArrayList();
+                                nu0Var2.i = false;
+                                if (tLObject2 instanceof Vector) {
+                                    Vector vector = (Vector) tLObject2;
+                                    for (int i = 0; i < vector.objects.size(); i++) {
+                                        nu0Var2.j.add((w8d) vector.objects.get(i));
+                                    }
+                                    rd7.w1(nu0Var2.a).o4(nu0Var2.j, false);
+                                    break;
                                 }
-                                qu0Var22.b.put(Long.valueOf(j22), Long.valueOf(System.currentTimeMillis()));
-                                ws7.f(qu0Var22.a).k(ws7.I3, Long.valueOf(j22));
                                 break;
                             default:
-                                boolean z2 = tLObject2 instanceof rrd;
-                                HashMap hashMap2 = qu0Var22.e;
-                                if (z2) {
-                                    hashMap2.put(Long.valueOf(j22), (rrd) tLObject2);
-                                } else {
-                                    hashMap2.put(Long.valueOf(j22), null);
+                                int i2 = nu0Var2.a;
+                                nu0Var2.l = new ArrayList();
+                                nu0Var2.k = false;
+                                if (tLObject2 instanceof zld) {
+                                    zld zldVar = (zld) tLObject2;
+                                    rd7.w1(i2).h4(zldVar.chats, false);
+                                    nu0Var2.l.addAll(zldVar.chats);
                                 }
-                                qu0Var22.d.put(Long.valueOf(j22), Long.valueOf(System.currentTimeMillis()));
-                                ws7.f(qu0Var22.a).k(ws7.I3, Long.valueOf(j22));
+                                jq7.f(i2).k(jq7.T3, new Object[0]);
                                 break;
                         }
                     }

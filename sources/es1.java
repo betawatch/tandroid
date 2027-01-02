@@ -1,32 +1,67 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.ViewGroup;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class es1 extends mj8 {
-    @Override // mj8
-    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
-        if (f > 0.0f) {
-            ViewGroup viewGroup = this.e;
-            if (viewGroup instanceof hc2) {
-                hc2 hc2Var = (hc2) viewGroup;
-                int max = (int) Math.max(f4, f3);
-                int min = (int) Math.min(f5, hc2Var.getMeasuredHeight() + f3);
-                RectF rectF = pm.P;
-                rectF.set(f2, max, hc2Var.getMeasuredWidth() + f2, min);
-                canvas.saveLayerAlpha(rectF, (int) (f * 255.0f), 31);
-                canvas.translate(f2, f3 + hc2Var.getPaddingTop());
-                hc2Var.zc = true;
-                hc2Var.l1(canvas);
-                if (hc2Var.c4() && hc2Var.getCurrentMessagesGroup() == null) {
-                    hc2Var.D1(1.0f, canvas, false);
-                }
-                hc2Var.zc = false;
-                canvas.restore();
+public final class es1 extends o59 {
+    public final int[] q1;
+    public ValueAnimator r1;
+    public boolean s1;
+    public final /* synthetic */ ku1 t1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public es1(ku1 ku1Var, ku1 ku1Var2, Activity activity, int i, ave aveVar) {
+        super(3, i, aveVar, activity, ku1Var2);
+        this.t1 = ku1Var;
+        this.q1 = new int[2];
+        this.s1 = true;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        a aVar;
+        super.onLayout(z, i, i2, i3, i4);
+        aVar = ((e) this.t1).actionBar;
+        t7 i5 = aVar.v(null).i(28);
+        if (i5 != null) {
+            int[] iArr = this.q1;
+            getLocationInWindow(iArr);
+            float x = getX();
+            float width = getWidth() + x;
+            i5.getLocationInWindow(iArr);
+            float width2 = (i5.getWidth() / 2.0f) + iArr[0];
+            int M = pm.M(20.0f);
+            boolean z2 = md6.a0;
+            float f = width2 + (M * (z2 ? -1 : 1));
+            boolean z3 = this.s1;
+            if (z2) {
+                q(!z3, f - x);
+            } else {
+                q(!z3, f - width);
             }
+            this.s1 = false;
         }
+    }
+
+    public final void q(boolean z, float f) {
+        ValueAnimator valueAnimator = this.r1;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.r1 = null;
+        }
+        if (!z) {
+            setBubbleOffset(f);
+            return;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.Y0, f);
+        this.r1 = ofFloat;
+        ofFloat.addUpdateListener(new ds1(this, (byte) 0));
+        this.r1.setInterpolator(q33.h);
+        this.r1.setDuration(420L);
+        this.r1.start();
     }
 }

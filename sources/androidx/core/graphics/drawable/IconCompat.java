@@ -24,7 +24,7 @@ import java.io.InputStream;
 import java.lang.reflect.InvocationTargetException;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public class IconCompat extends CustomVersionedParcelable {
     public static final PorterDuff.Mode k = PorterDuff.Mode.SRC_IN;
@@ -127,7 +127,7 @@ public class IconCompat extends CustomVersionedParcelable {
     public static IconCompat e(Resources resources, String str, int i) {
         str.getClass();
         if (i == 0) {
-            qf6.j("Drawable resource ID must not be 0");
+            ld6.l("Drawable resource ID must not be 0");
             return null;
         }
         IconCompat iconCompat = new IconCompat(2);
@@ -136,7 +136,7 @@ public class IconCompat extends CustomVersionedParcelable {
             try {
                 iconCompat.b = resources.getResourceName(i);
             } catch (Resources.NotFoundException unused) {
-                qf6.j("Icon resource cannot be found");
+                ld6.l("Icon resource cannot be found");
                 return null;
             }
         } else {
@@ -161,7 +161,7 @@ public class IconCompat extends CustomVersionedParcelable {
         if (i == 5) {
             return b((Bitmap) this.b, true);
         }
-        tk4.g(this, "called getBitmap() on ");
+        zi4.g(this, "called getBitmap() on ");
         return null;
     }
 
@@ -171,7 +171,7 @@ public class IconCompat extends CustomVersionedParcelable {
             if (i == 2) {
                 return this.e;
             }
-            tk4.g(this, "called getResId() on ");
+            zi4.g(this, "called getResId() on ");
             return 0;
         }
         Object obj = this.b;
@@ -199,7 +199,7 @@ public class IconCompat extends CustomVersionedParcelable {
                 String str = this.j;
                 return (str == null || TextUtils.isEmpty(str)) ? ((String) this.b).split(":", -1)[0] : this.j;
             }
-            tk4.g(this, "called getResPackage() on ");
+            zi4.g(this, "called getResPackage() on ");
             return null;
         }
         Object obj = this.b;
@@ -249,7 +249,7 @@ public class IconCompat extends CustomVersionedParcelable {
             if (i == 4 || i == 6) {
                 return Uri.parse((String) this.b);
             }
-            tk4.g(this, "called getUri() on ");
+            zi4.g(this, "called getUri() on ");
             return null;
         }
         Object obj = this.b;
@@ -297,7 +297,7 @@ public class IconCompat extends CustomVersionedParcelable {
                 break;
             case 0:
             default:
-                qf6.j("Invalid icon");
+                ld6.l("Invalid icon");
                 return null;
             case 1:
             case 5:

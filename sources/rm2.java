@@ -1,16 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
+import java.lang.reflect.Field;
+import java.util.Collections;
+import java.util.Map;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class rm2 extends xj8 {
-    public final /* synthetic */ cn2 H;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class rm2 {
+    public static final Map a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rm2(cn2 cn2Var, Context context, Bitmap bitmap) {
-        super(context, bitmap);
-        this.H = cn2Var;
+    static {
+        Map map;
+        try {
+            Field declaredField = qj5.class.getDeclaredField("a");
+            declaredField.setAccessible(true);
+            map = (Map) declaredField.get(null);
+        } catch (Throwable th) {
+            Map map2 = Collections.EMPTY_MAP;
+            th.printStackTrace();
+            map = map2;
+        }
+        a = map;
     }
 }

@@ -1,36 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class r64 {
-    public final double a;
-    public final q64 b = new q64(9.0d);
-    public final q64 c = new q64(3.0d);
-    public final q64 d = new q64(9.0d);
+    public final ArrayList a;
+    public final jia b;
+    public final int c;
+    public final long d;
 
-    public r64(double d) {
-        this.a = d;
-    }
-
-    public final double a() {
-        q64 q64Var = this.c;
-        return q64Var.c >= 0.001d ? Math.min(q64Var.a(), this.b.a()) : this.a;
-    }
-
-    public final double b() {
-        q64 q64Var = this.d;
-        if (q64Var.c >= 0.001d) {
-            return q64Var.a();
-        }
-        return 100.0d;
-    }
-
-    public final void c(double d, long j) {
-        if (j <= 0) {
-            return;
-        }
-        double max = (j * 8.0d) / (Math.max(d, 50.0d) / 1000.0d);
-        this.c.b(1.0d, max);
-        this.b.b(1.0d, max);
+    public r64(ArrayList arrayList, jia jiaVar, int i, long j) {
+        this.a = arrayList;
+        this.b = jiaVar;
+        this.c = i;
+        this.d = j;
     }
 }

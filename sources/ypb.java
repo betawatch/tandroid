@@ -1,29 +1,62 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class ypb extends xpb {
-    public String address;
-    public lyb geo_point;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class ypb extends TLObject {
+    public long exchange_id;
+    public long key_fingerprint;
+    public ArrayList<Long> random_ids = new ArrayList<>();
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "channelLocation";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.geo_point = lyb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.address = inputSerializedData.readString(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(547062491);
-        this.geo_point.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.address);
+    public static ypb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject jqbVar;
+        switch (i) {
+            case -1967000459:
+                jqbVar = new jqb();
+                break;
+            case -1586283796:
+                jqbVar = new kqb();
+                break;
+            case -1473258141:
+                jqbVar = new eqb();
+                break;
+            case -860719551:
+                jqbVar = new lqb();
+                break;
+            case -586814357:
+                jqbVar = new zpb();
+                break;
+            case -332526693:
+                jqbVar = new bqb();
+                break;
+            case -217806717:
+                jqbVar = new fqb();
+                break;
+            case -204906213:
+                jqbVar = new hqb();
+                break;
+            case 206520510:
+                jqbVar = new gqb();
+                break;
+            case 1360072880:
+                jqbVar = new iqb();
+                break;
+            case 1700872964:
+                jqbVar = new cqb();
+                break;
+            case 1729750108:
+                jqbVar = new dqb();
+                break;
+            case 1877046107:
+                jqbVar = new aqb();
+                break;
+            default:
+                jqbVar = null;
+                break;
+        }
+        return (ypb) TLObject.TLdeserialize("DecryptedMessageAction", jqbVar, inputSerializedData, i, z);
     }
 }

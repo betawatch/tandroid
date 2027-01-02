@@ -1,52 +1,45 @@
 // default package
 
-import android.os.IBinder;
-import android.os.Parcel;
+import android.graphics.Bitmap;
+import android.os.Build;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class qn5 implements sn5 {
-    public IBinder a;
+public final class qn5 implements pt4 {
+    public final /* synthetic */ rn5 a;
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+    public qn5(rn5 rn5Var) {
+        this.a = rn5Var;
     }
 
-    @Override // sn5
-    public final void g(int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
-            obtain.writeInt(i);
-            this.a.transact(9, obtain, null, 1);
-        } finally {
-            obtain.recycle();
+    @Override // pt4
+    public final void m0(Throwable th) {
+        this.a.d.a(j74.a(2000, th));
+    }
+
+    @Override // pt4
+    public final void onSuccess(Object obj) {
+        wo4 wo4Var;
+        Bitmap bitmap = (Bitmap) obj;
+        this.a.i = (byte) 50;
+        vo4 vo4Var = new vo4();
+        vo4Var.A = bitmap.getHeight();
+        vo4Var.z = bitmap.getWidth();
+        vo4Var.s = ch7.n("image/raw");
+        vo4Var.K = nl2.i;
+        wo4 wo4Var2 = new wo4(vo4Var);
+        if (this.a.e && Build.VERSION.SDK_INT >= 34 && bitmap.hasGainmap()) {
+            vo4 a = wo4Var2.a();
+            a.s = ch7.n("image/jpeg_r");
+            wo4Var = new wo4(a);
+        } else {
+            wo4Var = wo4Var2;
         }
-    }
-
-    @Override // sn5
-    public final void i(int i) {
-        Parcel obtain = Parcel.obtain();
         try {
-            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
-            obtain.writeInt(i);
-            this.a.transact(12, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    @Override // sn5
-    public final void j(bl8 bl8Var) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
-            obtain.writeInt(1);
-            bl8Var.writeToParcel(obtain, 0);
-            this.a.transact(3, obtain, null, 1);
-        } finally {
-            obtain.recycle();
+            this.a.d.g(2, wo4Var2);
+            this.a.f.submit(new pf4((Object) this, (Object) bitmap, (Object) wo4Var, (byte) 26));
+        } catch (RuntimeException e) {
+            this.a.d.a(j74.a(1000, e));
         }
     }
 }

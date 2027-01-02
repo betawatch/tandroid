@@ -1,110 +1,205 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.text.Editable;
 import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.text.TextWatcher;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.m;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class m58 extends FrameLayout implements tue {
+public final class m58 implements TextWatcher {
     public boolean a;
-    public int b;
-    public final int c;
-    public final wue d;
-    public final FrameLayout e;
-    public final wf0 f;
-    public final TextView h;
-    public final TextView n;
-    public final ImageView r;
-    public boolean s;
-    public String w;
+    public String b;
+    public boolean c;
+    public int d;
+    public int e;
+    public boolean f;
+    public final char[] h = {',', '.', 1643, 12289, 11841, 65040, 65041, 65104, 65105, 65292, 65380, 699};
+    public final /* synthetic */ m n;
 
-    public m58(int i, wue wueVar, Context context) {
-        super(context);
-        this.c = i;
-        this.d = wueVar;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.e = frameLayout;
-        addView(frameLayout, g2i.d(36, 36.0f, 19, 18.5f, 0.0f, 0.0f, 0.0f));
-        wf0 wf0Var = new wf0(context);
-        this.f = wf0Var;
-        wf0Var.setImageResource(R.drawable.msg2_permissions);
-        a();
-        frameLayout.addView(wf0Var, g2i.e(36, 36, 17));
-        TextView b = nci.b(context, 15.0f, ave.A6, true, null);
-        this.h = b;
-        b.setSingleLine();
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        b.setEllipsize(truncateAt);
-        addView(b, g2i.d(-1, -2.0f, 55, 72.0f, 8.0f, 46.0f, 0.0f));
-        int i2 = ave.s6;
-        TextView b2 = nci.b(context, 13.0f, i2, false, null);
-        this.n = b2;
-        b2.setSingleLine();
-        b2.setEllipsize(truncateAt);
-        addView(b2, g2i.d(-1, -2.0f, 55, 72.0f, 31.0f, 46.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.r = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(R.drawable.ic_ab_other);
-        bwe.s(imageView, i2, null, PorterDuff.Mode.SRC_IN);
-        int i3 = ave.c6;
-        rq9 d0 = ave.d0(ave.u0(i3, wueVar), 1, -1);
-        xve M = bwe.M(i3);
-        imageView.setBackground(d0);
-        bwe.j(imageView, d0, null, M, wueVar);
-        addView(imageView, g2i.d(32, 32.0f, 21, 0.0f, 0.0f, 13.0f, 0.0f));
+    public m58(m mVar) {
+        this.n = mVar;
     }
 
-    public final void a() {
-        this.b = ave.q1(0.3f, ave.u0(ave.A6, this.d));
-        this.a = true;
-        this.f.setColorFilter(new PorterDuffColorFilter(this.b, PorterDuff.Mode.SRC_IN));
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.s) {
-            Paint V0 = ave.V0(this.d);
-            if (V0 == null) {
-                V0 = ave.h0;
+    public final int a(String str) {
+        int i = 0;
+        while (true) {
+            char[] cArr = this.h;
+            if (i >= cArr.length) {
+                return -1;
             }
-            canvas.drawRect(pm.M(rf6.a0 ? 0.0f : 72.0f), getMeasuredHeight() - 1, getWidth() - pm.M(rf6.a0 ? 72.0f : 0.0f), getMeasuredHeight(), V0);
+            int indexOf = str.indexOf(cArr[i]);
+            if (indexOf >= 0) {
+                return indexOf;
+            }
+            i++;
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(56.0f), TLObject.FLAG_30));
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        int i;
+        String str;
+        String str2;
+        m mVar = this.n;
+        if (mVar.q0) {
+            return;
+        }
+        Long l = mVar.L0;
+        long longValue = l != null ? l.longValue() : 0L;
+        String str3 = this.b;
+        if (str3 == null) {
+            str3 = md6.n(editable.toString());
+        }
+        int a = a(str3);
+        boolean z = a >= 0;
+        String str4 = mVar.G0.invoice.currency;
+        str4.getClass();
+        i = 10;
+        switch (str4) {
+            case "BHD":
+            case "IQD":
+            case "JOD":
+            case "KWD":
+            case "LYD":
+            case "OMR":
+            case "TND":
+                i = 1000;
+                break;
+            case "BIF":
+            case "BYR":
+            case "CLP":
+            case "CVE":
+            case "DJF":
+            case "GNF":
+            case "ISK":
+            case "JPY":
+            case "KMF":
+            case "KRW":
+            case "MGA":
+            case "PYG":
+            case "RWF":
+            case "UGX":
+            case "UYI":
+            case "VND":
+            case "VUV":
+            case "XAF":
+            case "XOF":
+            case "XPF":
+                i = 1;
+                break;
+            case "CLF":
+                i = 10000;
+                break;
+            case "MRO":
+                break;
+            default:
+                i = 100;
+                break;
+        }
+        String str5 = "";
+        if (a >= 0) {
+            str = str3.substring(0, a);
+            str2 = str3.substring(a + 1);
+        } else {
+            str = str3;
+            str2 = "";
+        }
+        long longValue2 = Utilities.B(x98.i(str, false)).longValue() * i;
+        long longValue3 = Utilities.B(x98.i(str2, false)).longValue();
+        String valueOf = String.valueOf(longValue3);
+        String valueOf2 = String.valueOf(i - 1);
+        if (a > 0 && valueOf.length() > valueOf2.length()) {
+            longValue3 = Utilities.B(this.e - a < valueOf.length() ? valueOf.substring(0, valueOf2.length()) : valueOf.substring(valueOf.length() - valueOf2.length())).longValue();
+        }
+        Long valueOf3 = Long.valueOf(longValue2 + longValue3);
+        mVar.L0 = valueOf3;
+        if (mVar.G0.invoice.max_tip_amount != 0) {
+            long longValue4 = valueOf3.longValue();
+            long j = mVar.G0.invoice.max_tip_amount;
+            if (longValue4 > j) {
+                mVar.L0 = Long.valueOf(j);
+            }
+        }
+        int selectionStart = mVar.f[0].getSelectionStart();
+        mVar.q0 = true;
+        long longValue5 = mVar.L0.longValue();
+        EditTextBoldCursor[] editTextBoldCursorArr = mVar.f;
+        if (longValue5 == 0) {
+            editTextBoldCursorArr[0].setText("");
+        } else {
+            EditTextBoldCursor editTextBoldCursor = editTextBoldCursorArr[0];
+            str5 = md6.D0().q(mVar.L0.longValue(), false, z, true, mVar.G0.invoice.currency);
+            editTextBoldCursor.setText(str5);
+        }
+        if (longValue < mVar.L0.longValue() && longValue != 0 && this.a && selectionStart >= 0) {
+            EditTextBoldCursor editTextBoldCursor2 = mVar.f[0];
+            editTextBoldCursor2.setSelection(Math.min(selectionStart, editTextBoldCursor2.length()));
+        } else if (this.c && this.d != mVar.f[0].length()) {
+            EditTextBoldCursor editTextBoldCursor3 = mVar.f[0];
+            editTextBoldCursor3.setSelection(Math.max(0, Math.min(selectionStart, editTextBoldCursor3.length())));
+        } else if (this.f || !z || a < 0) {
+            EditTextBoldCursor editTextBoldCursor4 = mVar.f[0];
+            editTextBoldCursor4.setSelection(editTextBoldCursor4.length());
+        } else {
+            int a2 = a(str5);
+            EditTextBoldCursor[] editTextBoldCursorArr2 = mVar.f;
+            if (a2 > 0) {
+                editTextBoldCursorArr2[0].setSelection(a2 + 1);
+            } else {
+                EditTextBoldCursor editTextBoldCursor5 = editTextBoldCursorArr2[0];
+                editTextBoldCursor5.setSelection(editTextBoldCursor5.length());
+            }
+        }
+        this.f = z;
+        mVar.Z0();
+        this.b = null;
+        mVar.q0 = false;
     }
 
-    @Override // tue
-    public final void updateColors() {
-        wf0 wf0Var;
-        int q1;
-        try {
-            if (!this.a || (wf0Var = this.f) == null || (q1 = ave.q1(0.3f, ave.u0(ave.A6, this.d))) == this.b) {
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        if (this.n.q0) {
+            return;
+        }
+        this.a = !TextUtils.isEmpty(charSequence);
+        this.b = null;
+        this.d = charSequence == null ? 0 : charSequence.length();
+        this.e = i;
+        boolean z = i2 == 1 && i3 == 0;
+        this.c = z;
+        if (!z) {
+            return;
+        }
+        String n = md6.n(charSequence);
+        char charAt = n.charAt(i);
+        int a = a(n);
+        String substring = a >= 0 ? n.substring(a + 1) : "";
+        long longValue = Utilities.B(x98.i(substring, false)).longValue();
+        if ((charAt >= '0' && charAt <= '9') || (substring.length() != 0 && longValue == 0)) {
+            if (a <= 0 || i <= a || longValue != 0) {
                 return;
             }
-            this.b = q1;
-            wf0Var.setColorFilter(new PorterDuffColorFilter(q1, PorterDuff.Mode.SRC_IN));
-        } catch (Exception e) {
-            qe4.g(e, true);
+            this.b = n.substring(0, a - 1);
+            return;
+        }
+        while (true) {
+            int i4 = i - 1;
+            if (i4 < 0) {
+                return;
+            }
+            char charAt2 = n.charAt(i4);
+            if (charAt2 >= '0' && charAt2 <= '9') {
+                this.b = n.substring(0, i4).concat(n.substring(i));
+                return;
+            }
+            i = i4;
         }
     }
 
-    @Override // tue
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

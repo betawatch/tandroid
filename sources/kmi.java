@@ -1,14 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class kmi extends xcg {
-    public final /* synthetic */ ceh b;
+import android.os.Parcel;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kmi(ceh cehVar) {
-        super((byte) 11, false);
-        this.b = cehVar;
-        attachInterface(this, "com.google.android.gms.safetynet.internal.ISafetyNetCallbacks");
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class kmi extends ucg {
+    public final lm5 Z(xt7 xt7Var, String str, int i, xt7 xt7Var2) {
+        Parcel R = R();
+        utg.b(R, xt7Var);
+        R.writeString(str);
+        R.writeInt(i);
+        utg.b(R, xt7Var2);
+        Parcel P = P(R, 2);
+        lm5 T = xt7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
+    }
+
+    public final lm5 a0(xt7 xt7Var, String str, int i, xt7 xt7Var2) {
+        Parcel R = R();
+        utg.b(R, xt7Var);
+        R.writeString(str);
+        R.writeInt(i);
+        utg.b(R, xt7Var2);
+        Parcel P = P(R, 3);
+        lm5 T = xt7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
     }
 }

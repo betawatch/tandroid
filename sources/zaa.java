@@ -1,79 +1,101 @@
 // default package
 
-import android.os.SystemClock;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class zaa {
-    public String a;
-    public h4c g;
-    public long h;
-    public long i;
-    public long j;
-    public long k;
-    public int l;
-    public double m;
-    public long n;
-    public long o;
-    public final /* synthetic */ hba q;
-    public ArrayList b = new ArrayList();
-    public final HashSet c = new HashSet();
-    public final HashMap d = new HashMap();
-    public final HashMap e = new HashMap();
-    public final ArrayList f = new ArrayList();
-    public int p = ConnectionsManager.DEFAULT_DATACENTER_ID;
+public final class zaa extends sdb implements bt4 {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ bba c;
 
-    public zaa(hba hbaVar) {
-        this.q = hbaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ zaa(bba bbaVar, iw2 iw2Var, byte b) {
+        super(2, iw2Var);
+        this.a = b;
+        this.c = bbaVar;
     }
 
-    public final void a(String str, long j, float f) {
-        this.d.put(str, Float.valueOf(f));
-        Long valueOf = Long.valueOf(j);
-        HashMap hashMap = this.e;
-        hashMap.put(str, valueOf);
-        this.i = 0L;
-        Iterator it = hashMap.entrySet().iterator();
-        while (it.hasNext()) {
-            this.i = ((Long) ((Map.Entry) it.next()).getValue()).longValue() + this.i;
+    @Override // hh0
+    public final iw2 create(Object obj, iw2 iw2Var) {
+        byte b = this.a;
+        bba bbaVar = this.c;
+        switch (b) {
+            case 0:
+                return new zaa(bbaVar, iw2Var, (byte) 0);
+            default:
+                return new zaa(bbaVar, iw2Var, (byte) 1);
         }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (!str.equals(this.a)) {
-            long j2 = this.i;
-            if (j2 != this.o) {
-                if (elapsedRealtime != this.n) {
-                    double d = (j2 - r2) / ((elapsedRealtime - r4) / 1000.0d);
-                    double d2 = this.m;
-                    if (d2 == 0.0d) {
-                        this.m = d;
-                    } else {
-                        d = (d * 0.01d) + (0.99d * d2);
-                        this.m = d;
+    }
+
+    @Override // bt4
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        egf egfVar = egf.a;
+        cx2 cx2Var = (cx2) obj;
+        iw2 iw2Var = (iw2) obj2;
+        switch (b) {
+        }
+        return ((zaa) create(cx2Var, iw2Var)).invokeSuspend(egfVar);
+    }
+
+    @Override // hh0
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        bba bbaVar = this.c;
+        dx2 dx2Var = dx2.a;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (!z) {
+                    d8i.b(obj);
+                    zm4 data = bbaVar.b.getData();
+                    final AtomicReference atomicReference = bbaVar.c;
+                    an4 an4Var = new an4() { // from class: yaa
+                        @Override // an4
+                        public final Object c(Object obj2, iw2 iw2Var) {
+                            atomicReference.set((q8a) obj2);
+                            return egf.a;
+                        }
+
+                        public final boolean equals(Object obj2) {
+                            if ((obj2 instanceof an4) && (obj2 instanceof yaa)) {
+                                return new ja(atomicReference).equals(new ja(atomicReference));
+                            }
+                            return false;
+                        }
+
+                        public final int hashCode() {
+                            return ((((((((((AtomicReference.class.hashCode() + ((atomicReference != null ? r1.hashCode() : 0) * 31)) * 31) + 113762) * 31) - 869290769) * 31) + 1237) * 31) + 2) * 31) + 2;
+                        }
+                    };
+                    this.b = true;
+                    if (data.q(an4Var, this) == dx2Var) {
+                        return dx2Var;
                     }
-                    this.p = (int) (((this.h - j2) * 1000) / d);
-                    this.o = j2;
-                    this.n = elapsedRealtime;
+                } else {
+                    if (!z) {
+                        fce.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    d8i.b(obj);
                 }
-            }
+                return egf.a;
+            default:
+                boolean z2 = this.b;
+                if (z2) {
+                    if (z2) {
+                        d8i.b(obj);
+                        return obj;
+                    }
+                    fce.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                d8i.b(obj);
+                zm4 data2 = bbaVar.b.getData();
+                this.b = true;
+                Object a = vxh.a(data2, this);
+                return a == dx2Var ? dx2Var : a;
         }
-        int i = (int) ((this.i / this.h) * 100.0f);
-        if (this.l != i) {
-            this.l = i;
-            this.q.getNotificationCenter().k(ws7.x1, Long.valueOf(this.j));
-        }
-    }
-
-    public final void b(int i) {
-        hba hbaVar = this.q;
-        if (i == 100) {
-            hbaVar.H.l(this.j);
-        }
-        hbaVar.getNotificationCenter().k(ws7.x1, Long.valueOf(this.j));
     }
 }

@@ -1,77 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.HorizontalScrollView;
+import java.lang.annotation.Annotation;
+import java.util.Collections;
+import java.util.Map;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class ob4 extends HorizontalScrollView {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class ob4 {
+    public final String a;
+    public final Map b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ob4(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public ob4(String str, Map map) {
+        this.a = str;
+        this.b = map;
     }
 
-    @Override // android.widget.HorizontalScrollView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                return (canScrollHorizontally(1) || canScrollHorizontally(-1)) && super.onInterceptTouchEvent(motionEvent);
-            default:
-                return super.onInterceptTouchEvent(motionEvent);
-        }
+    public static cu3 a(String str) {
+        return new cu3(str);
     }
 
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                int mode = View.MeasureSpec.getMode(i);
-                int size = View.MeasureSpec.getSize(i);
-                if (mode != 1073741824) {
-                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 0), i2);
-                    int measuredWidth = getMeasuredWidth();
-                    if (mode == Integer.MIN_VALUE) {
-                        measuredWidth = Math.min(measuredWidth, size);
-                    }
-                    setMeasuredDimension(measuredWidth, getMeasuredHeight());
-                    break;
-                } else {
-                    super.onMeasure(i, i2);
-                    break;
-                }
-            case 2:
-                int mode2 = View.MeasureSpec.getMode(i);
-                int size2 = View.MeasureSpec.getSize(i);
-                if (mode2 != 1073741824) {
-                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(size2, 0), i2);
-                    int measuredWidth2 = getMeasuredWidth();
-                    if (mode2 == Integer.MIN_VALUE) {
-                        measuredWidth2 = Math.min(measuredWidth2, size2);
-                    }
-                    setMeasuredDimension(measuredWidth2, getMeasuredHeight());
-                    break;
-                } else {
-                    super.onMeasure(i, i2);
-                    break;
-                }
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
+    public static ob4 c(String str) {
+        return new ob4(str, Collections.EMPTY_MAP);
     }
 
-    @Override // android.widget.HorizontalScrollView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                return (canScrollHorizontally(1) || canScrollHorizontally(-1)) && super.onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
+    public final Annotation b(Class cls) {
+        return (Annotation) this.b.get(cls);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof ob4)) {
+            return false;
+        }
+        ob4 ob4Var = (ob4) obj;
+        return this.a.equals(ob4Var.a) && this.b.equals(ob4Var.b);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
+    }
+
+    public final String toString() {
+        return "FieldDescriptor{name=" + this.a + ", properties=" + this.b.values() + "}";
     }
 }

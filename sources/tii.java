@@ -1,41 +1,23 @@
 // default package
 
-import android.os.StrictMode;
-import java.util.concurrent.Callable;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class tii {
-    public static gci a;
+public final class tii {
+    public final zpi a;
+    public final rii b;
+    public final xhi c;
+    public final wni d;
+    public final koi e;
+    public final hoi f;
+    public final y5h g;
 
-    public static Object a(Callable callable) {
-        StrictMode.ThreadPolicy threadPolicy = StrictMode.getThreadPolicy();
-        try {
-            StrictMode.setThreadPolicy(StrictMode.ThreadPolicy.LAX);
-            return callable.call();
-        } finally {
-            StrictMode.setThreadPolicy(threadPolicy);
-        }
-    }
-
-    public static synchronized hhi b(pgi pgiVar) {
-        hhi hhiVar;
-        synchronized (tii.class) {
-            gci gciVar = a;
-            if (gciVar == null) {
-                gciVar = new gci((byte) 2);
-                a = gciVar;
-            }
-            hhiVar = (hhi) gciVar.c(pgiVar);
-        }
-        return hhiVar;
-    }
-
-    public static synchronized hhi c() {
-        hhi b;
-        synchronized (tii.class) {
-            b = b(new pgi());
-        }
-        return b;
+    public /* synthetic */ tii(s4f s4fVar) {
+        this.a = (zpi) s4fVar.b;
+        this.b = (rii) s4fVar.c;
+        this.c = (xhi) s4fVar.d;
+        this.d = (wni) s4fVar.e;
+        this.e = (koi) s4fVar.f;
+        this.f = (hoi) s4fVar.g;
+        this.g = (y5h) s4fVar.h;
     }
 }

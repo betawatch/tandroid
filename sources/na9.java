@@ -1,22 +1,44 @@
 // default package
 
+import android.app.RemoteInput;
+import android.os.Build;
 import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
+import java.util.HashSet;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class na9 implements wx9 {
-    public final LinkedHashSet a = new LinkedHashSet();
+public final class na9 {
+    public final String a;
+    public final Bundle b;
+    public final HashSet c;
 
-    public na9(cq cqVar) {
-        cqVar.f("androidx.savedstate.Restarter", this);
+    public na9(String str, Bundle bundle, HashSet hashSet) {
+        this.a = str;
+        this.b = bundle;
+        this.c = hashSet;
     }
 
-    @Override // wx9
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putStringArrayList("classes_to_restore", new ArrayList<>(this.a));
-        return bundle;
+    public static RemoteInput[] a(na9[] na9VarArr) {
+        if (na9VarArr == null) {
+            return null;
+        }
+        RemoteInput[] remoteInputArr = new RemoteInput[na9VarArr.length];
+        for (int i = 0; i < na9VarArr.length; i++) {
+            na9 na9Var = na9VarArr[i];
+            na9Var.getClass();
+            RemoteInput.Builder addExtras = new RemoteInput.Builder("extra_voice_reply").setLabel(na9Var.a).setChoices(null).setAllowFreeFormInput(true).addExtras(na9Var.b);
+            if (Build.VERSION.SDK_INT >= 26) {
+                Iterator it = na9Var.c.iterator();
+                while (it.hasNext()) {
+                    e20.j(addExtras, (String) it.next());
+                }
+            }
+            if (Build.VERSION.SDK_INT >= 29) {
+                re.C(addExtras);
+            }
+            remoteInputArr[i] = addExtras.build();
+        }
+        return remoteInputArr;
     }
 }

@@ -1,35 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.wearable.ConnectionConfiguration;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class q7h extends l8h {
-    public final int d;
+public final class q7h extends e4 {
+    public static final Parcelable.Creator<q7h> CREATOR = new w2h((byte) 21);
+    public final int a;
+    public final ConnectionConfiguration b;
 
-    public q7h(int i, byte[] bArr) {
-        super(bArr);
-        l8h.k(0, i, bArr.length);
-        this.d = i;
+    public q7h(int i, ConnectionConfiguration connectionConfiguration) {
+        this.a = i;
+        this.b = connectionConfiguration;
     }
 
-    @Override // l8h
-    public final byte c(int i) {
-        int i2 = this.d;
-        if (((i2 - (i + 1)) | i) >= 0) {
-            return this.b[i];
-        }
-        if (i < 0) {
-            throw new ArrayIndexOutOfBoundsException(loa.k(i, "Index < 0: "));
-        }
-        throw new ArrayIndexOutOfBoundsException(c50.h(i, i2, "Index > length: ", ", "));
-    }
-
-    @Override // l8h
-    public final byte g(int i) {
-        return this.b[i];
-    }
-
-    @Override // l8h
-    public final int h() {
-        return this.d;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9i.r(parcel, 20293);
+        c9i.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        c9i.k(parcel, 3, this.b, i);
+        c9i.s(parcel, r);
     }
 }

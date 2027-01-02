@@ -1,28 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public class t76 {
-    public final int a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public final int e;
-    public boolean f;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class t76 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ u76 b;
+    public final /* synthetic */ y76 c;
 
-    public t76(int i, int i2, int i3, String str, String str2) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = str2;
-        this.e = i3;
+    public /* synthetic */ t76(u76 u76Var, y76 y76Var, byte b) {
+        this.a = b;
+        this.b = u76Var;
+        this.c = y76Var;
     }
 
-    public static t76 a(int i, int i2) {
-        return new t76(i, i2, -1, null, null);
-    }
-
-    public static t76 b(int i, int i2, String str) {
-        return new t76(i, -1, i2, null, str);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        y76 y76Var = this.c;
+        u76 u76Var = this.b;
+        switch (b) {
+            case 0:
+                u76Var.m(y76Var, false);
+                break;
+            default:
+                u76Var.m(y76Var, false);
+                break;
+        }
     }
 }

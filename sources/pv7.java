@@ -1,47 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class pv7 implements t06 {
-    public final t06 a;
-    public final ica b;
-
-    public pv7(t06 t06Var) {
-        t06Var.getClass();
-        this.a = t06Var;
-        this.b = new ica(t06Var.d());
-    }
-
-    @Override // t06
-    public final void b(y40 y40Var, Object obj) {
-        if (obj != null) {
-            y40Var.j(this.a, obj);
-        } else {
-            y40Var.g();
-        }
-    }
-
-    @Override // t06
-    public final Object c(nti ntiVar) {
-        if (ntiVar.i()) {
-            return ntiVar.l(this.a);
-        }
-        return null;
-    }
-
-    @Override // t06
-    public final hca d() {
-        return this.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        return obj != null && pv7.class == obj.getClass() && lv5.a(this.a, ((pv7) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
+public interface pv7 {
+    void a();
 }

@@ -8,7 +8,7 @@ import java.lang.ref.WeakReference;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class in implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -44,21 +44,21 @@ public final /* synthetic */ class in implements ValueAnimator.AnimatorUpdateLis
                 pnVar.lastDrawnCx = pm.V1(f2, f, floatValue);
                 break;
             case 1:
-                rl1 rl1Var = (rl1) obj;
+                kl1 kl1Var = (kl1) obj;
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                rl1Var.k = of4.A(f3, f4, floatValue2, f4);
-                rl1Var.l = of4.A(f, f2, floatValue2, f2);
-                rl1Var.a.a(f3, f, false);
+                kl1Var.k = vd4.A(f3, f4, floatValue2, f4);
+                kl1Var.l = vd4.A(f, f2, floatValue2, f2);
+                kl1Var.a.a(f3, f, false);
                 break;
             case 2:
                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                lv4 lv4Var = ((on3) ((nn3) obj).b).a;
-                lv4Var.d = of4.A(f3, f4, floatValue3, f4);
-                lv4Var.i = of4.A(f, f2, floatValue3, f2);
+                rt4 rt4Var = ((gm3) ((fm3) obj).b).a;
+                rt4Var.d = vd4.A(f3, f4, floatValue3, f4);
+                rt4Var.i = vd4.A(f, f2, floatValue3, f2);
                 break;
             case 3:
                 s sVar = (s) obj;
-                nve nveVar = sVar.L;
+                rve rveVar = sVar.L;
                 float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 View view = sVar.P2;
                 view.setAlpha(((f3 - f4) * floatValue4) + f4);
@@ -69,16 +69,16 @@ public final /* synthetic */ class in implements ValueAnimator.AnimatorUpdateLis
                 if (chatActivityEnterView != null) {
                     chatActivityEnterView.W2();
                 }
-                for (int i = 0; i < nveVar.getChildCount(); i++) {
-                    View childAt = nveVar.getChildAt(i);
-                    if (childAt.getBackground() instanceof cn0) {
-                        ((cn0) childAt.getBackground()).updateColors();
+                for (int i = 0; i < rveVar.getChildCount(); i++) {
+                    View childAt = rveVar.getChildAt(i);
+                    if (childAt.getBackground() instanceof zm0) {
+                        ((zm0) childAt.getBackground()).updateColors();
                     }
                     childAt.invalidate();
                 }
-                cn0 cn0Var = sVar.Q2;
-                if (cn0Var != null) {
-                    cn0Var.updateColors();
+                zm0 zm0Var = sVar.Q2;
+                if (zm0Var != null) {
+                    zm0Var.updateColors();
                 }
                 sVar.S1.invalidate();
                 Activity parentActivity = sVar.f.getParentActivity();
@@ -98,17 +98,17 @@ public final /* synthetic */ class in implements ValueAnimator.AnimatorUpdateLis
                 }
                 break;
             default:
-                yc1 yc1Var = (yc1) obj;
+                sc1 sc1Var = (sc1) obj;
                 float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ps9 ps9Var = yc1Var.a;
-                ps9Var.setScaleX(pm.V1(f4, f3, floatValue5));
-                ps9Var.setScaleY(pm.V1(f4, f3, floatValue5));
-                ps9Var.setTranslationX(f2 * floatValue5);
-                ps9Var.setTranslationY(f * floatValue5);
+                go9 go9Var = sc1Var.a;
+                go9Var.setScaleX(pm.V1(f4, f3, floatValue5));
+                go9Var.setScaleY(pm.V1(f4, f3, floatValue5));
+                go9Var.setTranslationX(f2 * floatValue5);
+                go9Var.setTranslationY(f * floatValue5);
                 float f5 = 1.0f - floatValue5;
-                ps9Var.setAlpha(f5);
-                yc1Var.s = f5;
-                yc1Var.invalidate();
+                go9Var.setAlpha(f5);
+                sc1Var.s = f5;
+                sc1Var.invalidate();
                 break;
         }
     }

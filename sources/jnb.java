@@ -1,64 +1,104 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class jnb extends TLObject {
-    public boolean contacts;
-    public boolean exclude_selected;
-    public boolean existing_chats;
+public class jnb extends hnb {
+    public phb bot_verification;
+    public boolean broadcast;
     public int flags;
-    public boolean new_chats;
-    public boolean non_contacts;
-    public ArrayList<Long> users = new ArrayList<>();
-    public ArrayList<Long> exclude_users = new ArrayList<>();
+    public boolean isPublic;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "businessBotRecipients";
+        return "chatInvite";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.existing_chats = TLObject.hasFlag(readInt32, 1);
-        this.new_chats = TLObject.hasFlag(this.flags, 2);
-        this.contacts = TLObject.hasFlag(this.flags, 4);
-        this.non_contacts = TLObject.hasFlag(this.flags, 8);
-        this.exclude_selected = TLObject.hasFlag(this.flags, 32);
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.users = Vector.deserializeLong(inputSerializedData, z);
+        this.channel = TLObject.hasFlag(readInt32, 1);
+        this.broadcast = TLObject.hasFlag(this.flags, 2);
+        this.isPublic = TLObject.hasFlag(this.flags, 4);
+        this.megagroup = TLObject.hasFlag(this.flags, 8);
+        this.request_needed = TLObject.hasFlag(this.flags, 64);
+        this.verified = TLObject.hasFlag(this.flags, 128);
+        this.scam = TLObject.hasFlag(this.flags, 256);
+        this.fake = TLObject.hasFlag(this.flags, 512);
+        this.can_refulfill_subscription = TLObject.hasFlag(this.flags, 2048);
+        this.title = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.about = inputSerializedData.readString(z);
         }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.exclude_users = Vector.deserializeLong(inputSerializedData, z);
+        this.photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.participants_count = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.participants = Vector.deserialize(inputSerializedData, new fce((byte) 20), z);
+        }
+        this.color = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            this.subscription_pricing = jyc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
+            this.subscription_form_id = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
+            this.bot_verification = phb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1198722189);
-        int flag = TLObject.setFlag(this.flags, 1, this.existing_chats);
+        outputSerializedData.writeInt32(1553807106);
+        int flag = TLObject.setFlag(this.flags, 1, this.channel);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.new_chats);
+        int flag2 = TLObject.setFlag(flag, 2, this.broadcast);
         this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.contacts);
+        int flag3 = TLObject.setFlag(flag2, 4, this.isPublic);
         this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 8, this.non_contacts);
+        int flag4 = TLObject.setFlag(flag3, 8, this.megagroup);
         this.flags = flag4;
-        int flag5 = TLObject.setFlag(flag4, 32, this.exclude_selected);
+        int flag5 = TLObject.setFlag(flag4, 64, this.request_needed);
         this.flags = flag5;
-        outputSerializedData.writeInt32(flag5);
-        if (TLObject.hasFlag(this.flags, 16)) {
-            Vector.serializeLong(outputSerializedData, this.users);
+        int flag6 = TLObject.setFlag(flag5, 128, this.verified);
+        this.flags = flag6;
+        int flag7 = TLObject.setFlag(flag6, 256, this.scam);
+        this.flags = flag7;
+        int flag8 = TLObject.setFlag(flag7, 512, this.fake);
+        this.flags = flag8;
+        int flag9 = TLObject.setFlag(flag8, 2048, this.can_refulfill_subscription);
+        this.flags = flag9;
+        int flag10 = TLObject.setFlag(flag9, 32, this.about != null);
+        this.flags = flag10;
+        int flag11 = TLObject.setFlag(flag10, 1024, this.subscription_pricing != null);
+        this.flags = flag11;
+        int flag12 = TLObject.setFlag(flag11, TLObject.FLAG_13, this.bot_verification != null);
+        this.flags = flag12;
+        outputSerializedData.writeInt32(flag12);
+        outputSerializedData.writeString(this.title);
+        if (TLObject.hasFlag(this.flags, 32)) {
+            outputSerializedData.writeString(this.about);
         }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            Vector.serializeLong(outputSerializedData, this.exclude_users);
+        this.photo.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.participants_count);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            Vector.serialize(outputSerializedData, this.participants);
+        }
+        outputSerializedData.writeInt32(this.color);
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            this.subscription_pricing.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
+            outputSerializedData.writeInt64(this.subscription_form_id);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
+            this.bot_verification.serializeToStream(outputSerializedData);
         }
     }
 }

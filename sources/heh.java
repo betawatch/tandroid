@@ -1,40 +1,52 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.ref.Reference;
-import java.lang.ref.ReferenceQueue;
-import java.util.List;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class heh extends bki {
-    public final mqg a;
+public final class heh extends p0i {
+    private static final heh zzd;
+    private static volatile g9i zze;
+    private n2i zzc = x9i.d;
 
-    public heh() {
-        mqg mqgVar = new mqg();
-        mqgVar.a = new ConcurrentHashMap(16, 0.75f, 10);
-        mqgVar.b = new ReferenceQueue();
-        this.a = mqgVar;
+    static {
+        heh hehVar = new heh();
+        zzd = hehVar;
+        p0i.g(heh.class, hehVar);
     }
 
-    @Override // bki
-    public final void a(Exception exc) {
-        exc.printStackTrace();
-        mqg mqgVar = this.a;
-        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) mqgVar.a;
-        ReferenceQueue referenceQueue = (ReferenceQueue) mqgVar.b;
-        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
-            concurrentHashMap.remove(poll);
-        }
-        List<Throwable> list = (List) concurrentHashMap.get(new wdh(exc));
-        if (list == null) {
-            return;
-        }
-        synchronized (list) {
-            for (Throwable th : list) {
-                System.err.print("Suppressed: ");
-                th.printStackTrace();
-            }
+    /* JADX WARN: Type inference failed for: r2v12, types: [g9i, java.lang.Object] */
+    @Override // p0i
+    public final Object d(int i) {
+        g9i g9iVar;
+        switch (qfh.a[i - 1]) {
+            case 1:
+                return new heh();
+            case 2:
+                return new eeh(zzd);
+            case 3:
+                return new v9i(zzd, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzc", zeh.class});
+            case 4:
+                return zzd;
+            case 5:
+                g9i g9iVar2 = zze;
+                if (g9iVar2 != null) {
+                    return g9iVar2;
+                }
+                synchronized (heh.class) {
+                    g9i g9iVar3 = zze;
+                    g9iVar = g9iVar3;
+                    if (g9iVar3 == null) {
+                        ?? k0iVar = new k0i();
+                        zze = k0iVar;
+                        g9iVar = k0iVar;
+                    }
+                }
+                return g9iVar;
+            case 6:
+                return (byte) 1;
+            default:
+                tag.b();
+            case 7:
+                return null;
         }
     }
 }

@@ -1,31 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class kk1 extends lk1 {
-    public final Throwable a;
+import java.util.Arrays;
 
-    public kk1(Throwable th) {
-        this.a = th;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class kk1 extends hn5 {
+    public final String b;
+    public final boolean c;
+    public final boolean d;
+    public final String[] e;
+    public final hn5[] f;
+
+    public kk1(String str, boolean z, boolean z2, String[] strArr, hn5[] hn5VarArr) {
+        super("CTOC");
+        this.b = str;
+        this.c = z;
+        this.d = z2;
+        this.e = strArr;
+        this.f = hn5VarArr;
     }
 
     public final boolean equals(Object obj) {
-        if (obj instanceof kk1) {
-            return lv5.a(this.a, ((kk1) obj).a);
+        if (this == obj) {
+            return true;
         }
-        return false;
+        if (obj == null || kk1.class != obj.getClass()) {
+            return false;
+        }
+        kk1 kk1Var = (kk1) obj;
+        return this.c == kk1Var.c && this.d == kk1Var.d && this.b.equals(kk1Var.b) && Arrays.equals(this.e, kk1Var.e) && Arrays.equals(this.f, kk1Var.f);
     }
 
     public final int hashCode() {
-        Throwable th = this.a;
-        if (th != null) {
-            return th.hashCode();
-        }
-        return 0;
-    }
-
-    @Override // lk1
-    public final String toString() {
-        return "Closed(" + this.a + ')';
+        return this.b.hashCode() + ((((527 + (this.c ? 1 : 0)) * 31) + (this.d ? 1 : 0)) * 31);
     }
 }

@@ -1,21 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class yqh implements lw7 {
-    public static final yqh a = new yqh();
-    public static final hd4 b = new hd4("imageFormat", c50.o(emg.i(vvg.class, new qtg(1))));
-    public static final hd4 c = new hd4("originalImageSize", c50.o(emg.i(vvg.class, new qtg(2))));
-    public static final hd4 d = new hd4("compressedImageSize", c50.o(emg.i(vvg.class, new qtg(3))));
-    public static final hd4 e = new hd4("isOdmlImage", c50.o(emg.i(vvg.class, new qtg(4))));
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-    @Override // u44
-    public final void a(Object obj, Object obj2) {
-        xgi xgiVar = (xgi) obj;
-        mw7 mw7Var = (mw7) obj2;
-        mw7Var.a(b, xgiVar.a);
-        mw7Var.a(c, xgiVar.b);
-        mw7Var.a(d, null);
-        mw7Var.a(e, null);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class yqh extends e4 {
+    public static final Parcelable.Creator<yqh> CREATOR = new vbh((byte) 28);
+    public final int a;
+    public final long b;
+    public final ArrayList c;
+
+    public yqh(int i, long j, ArrayList arrayList) {
+        this.a = i;
+        this.b = j;
+        this.c = arrayList;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9i.r(parcel, 20293);
+        c9i.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        c9i.q(parcel, 3, 8);
+        parcel.writeLong(this.b);
+        c9i.p(parcel, 4, this.c);
+        c9i.s(parcel, r);
     }
 }

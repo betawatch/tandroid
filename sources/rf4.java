@@ -1,46 +1,32 @@
 // default package
 
-import java.io.File;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class rf4 extends n26 implements fu4 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class rf4 extends FrameLayout {
+    public ImageView a;
+    public TextView b;
+    public int c;
+    public boolean d;
+    public Boolean e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ rf4(Object obj, byte b) {
-        super(0);
-        this.b = b;
-        this.c = obj;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        TextView textView = this.b;
+        super.onDraw(canvas);
+        if (this.d) {
+            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), eve.h0);
+        }
     }
 
-    @Override // fu4
-    public final Object invoke() {
-        switch (this.b) {
-            case 0:
-                Object obj = sf4.e;
-                File file = (File) this.c;
-                synchronized (obj) {
-                    sf4.d.remove(file.getAbsolutePath());
-                }
-                return fgf.a;
-            case 1:
-                ((yh5) this.c).dispose();
-                return fgf.a;
-            case 2:
-                File file2 = (File) ((gp8) this.c).invoke();
-                String name = file2.getName();
-                name.getClass();
-                int lastIndexOf = name.lastIndexOf(46, name.length() - 1);
-                if ((lastIndexOf != -1 ? name.substring(lastIndexOf + 1, name.length()) : "").equals("preferences_pb")) {
-                    File absoluteFile = file2.getAbsoluteFile();
-                    absoluteFile.getClass();
-                    return absoluteFile;
-                }
-                throw new IllegalStateException(("File extension for file: " + file2 + " does not match required extension for Preferences file: preferences_pb").toString());
-            default:
-                return pqg.c((sqf) this.c);
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(48.0f), TLObject.FLAG_30));
     }
 }

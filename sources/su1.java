@@ -1,95 +1,72 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Bitmap;
-import android.util.Pair;
-import java.util.Random;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class su1 implements ResultCallback, te {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+public abstract class su1 extends FrameLayout {
+    public final bh1 a;
+    public final hm5 b;
+    public View c;
+    public int d;
+    public boolean e;
 
-    public /* synthetic */ su1(uu1 uu1Var, e14 e14Var, boolean z, vk7 vk7Var, int i) {
-        this.c = uu1Var;
-        this.d = e14Var;
-        this.b = z;
-        this.e = vk7Var;
-        this.a = i;
+    public su1(Context context, hm5 hm5Var, Bundle bundle) {
+        super(context);
+        this.e = true;
+        this.b = hm5Var;
+        bh1 bh1Var = new bh1(this, bundle);
+        this.a = bh1Var;
+        bh1Var.yb = true;
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onComplete(Object obj) {
-        uu1 uu1Var = (uu1) this.c;
-        e14 e14Var = (e14) this.d;
-        vk7 vk7Var = (vk7) this.e;
-        Pair pair = (Pair) obj;
-        if (pair != null) {
-            long longValue = ((Long) pair.first).longValue();
-            Bitmap bitmap = ((e4g) pair.second).a;
-            e14 e14Var2 = uu1Var.f;
-            if (e14Var2 == null || longValue != e14Var2.i(uu1Var.j ? 1 : 0) || bitmap == null) {
-                return;
+    public void a() {
+        int i;
+        bh1 bh1Var = this.a;
+        if (bh1Var.onFragmentCreate()) {
+            this.c = bh1Var.fragmentView;
+            bh1Var.setParentLayout(this.b);
+            View view = this.c;
+            if (view == null) {
+                this.c = bh1Var.createView(getContext());
+            } else {
+                ViewGroup viewGroup = (ViewGroup) view.getParent();
+                if (viewGroup != null) {
+                    bh1Var.onRemoveFromParent();
+                    viewGroup.removeView(this.c);
+                }
             }
-            ValueAnimator valueAnimator = uu1Var.i;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
+            cr1 cr1Var = bh1Var.E0;
+            if (cr1Var != null && (i = this.d) != 0) {
+                cr1Var.setPadding(0, i, 0, 0);
             }
-            int i = e14Var.k(this.b ? 1 : 0).settings.intensity;
-            vk7Var.J = ((e4g) pair.second).b;
-            vk7Var.i();
-            long j = uu1Var.B.Ab;
-            if (vk7Var.J != null) {
-                vk7Var.K = new Random(j).nextInt(vk7Var.J.size());
-                vk7Var.i();
+            bh1Var.Ra();
+            addView(this.c, f2i.c(-1.0f, -1));
+            if (this.e) {
+                bh1Var.onResume();
             }
-            vk7Var.v(i, bitmap);
-            vk7Var.w(this.a);
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            uu1Var.i = ofFloat;
-            ofFloat.addUpdateListener(new qu1(vk7Var, (byte) 2));
-            uu1Var.i.setDuration(250L);
-            uu1Var.i.start();
         }
     }
 
-    @Override // te
-    public final void q(bf bfVar, int i) {
-        ia4 ia4Var = (ia4) this.c;
-        ea4 ea4Var = (ea4) this.d;
-        z77 z77Var = (z77) this.e;
-        if (ea4Var.getText().toString().length() > this.a) {
-            pm.E3(ea4Var);
-            return;
-        }
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        CharSequence[] charSequenceArr = {ea4Var.getText()};
-        tL_textWithEntities.entities = cw6.e0(ia4Var.a).Z(charSequenceArr, true, true);
-        CharSequence charSequence = charSequenceArr[0];
-        tL_textWithEntities.text = charSequence == null ? "" : charSequence.toString();
-        ia4Var.a(z77Var, tL_textWithEntities, this.b);
-        bfVar.dismiss();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(Throwable th) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
     }
 
-    public /* synthetic */ su1(ia4 ia4Var, ea4 ea4Var, int i, z77 z77Var, boolean z) {
-        this.c = ia4Var;
-        this.d = ea4Var;
-        this.a = i;
-        this.e = z77Var;
-        this.b = z;
+    public void setTopPadding(int i) {
+        this.d = i;
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(jxb jxbVar) {
+    public void b(boolean z) {
     }
 }

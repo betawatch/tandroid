@@ -1,64 +1,79 @@
 // default package
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.content.res.XmlResourceParser;
-import android.graphics.drawable.Drawable;
-import android.util.AttributeSet;
-import android.util.Log;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class bi9 {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class bi9 implements nj9 {
+    public final /* synthetic */ x17 a;
+    public final /* synthetic */ em0 b;
+    public final /* synthetic */ ni9 c;
 
-    public /* synthetic */ bi9(byte b) {
-        this.a = b;
+    public /* synthetic */ bi9(ni9 ni9Var, x17 x17Var, em0 em0Var) {
+        this.c = ni9Var;
+        this.a = x17Var;
+        this.b = em0Var;
     }
 
-    public final Drawable a(Context context, XmlResourceParser xmlResourceParser, AttributeSet attributeSet, Resources.Theme theme) {
-        switch (this.a) {
-            case 0:
-                String classAttribute = attributeSet.getClassAttribute();
-                if (classAttribute != null) {
-                    try {
-                        Drawable drawable = (Drawable) bi9.class.getClassLoader().loadClass(classAttribute).asSubclass(Drawable.class).getDeclaredConstructor(null).newInstance(null);
-                        aq2.c(drawable, context.getResources(), xmlResourceParser, attributeSet, theme);
-                        break;
-                    } catch (Exception e) {
-                        Log.e("DrawableDelegate", "Exception while inflating <drawable>", e);
-                        return null;
-                    }
-                }
-                break;
-            case 1:
-                try {
-                    break;
-                } catch (Exception e2) {
-                    Log.e("AsldcInflateDelegate", "Exception while inflating <animated-selector>", e2);
-                    return null;
-                }
-            case 2:
-                try {
-                    Resources resources = context.getResources();
-                    bp bpVar = new bp(context);
-                    bpVar.inflate(resources, xmlResourceParser, attributeSet, theme);
-                    break;
-                } catch (Exception e3) {
-                    Log.e("AvdcInflateDelegate", "Exception while inflating <animated-vector>", e3);
-                    return null;
-                }
-            default:
-                try {
-                    Resources resources2 = context.getResources();
-                    zkf zkfVar = new zkf();
-                    zkfVar.inflate(resources2, xmlResourceParser, attributeSet, theme);
-                    break;
-                } catch (Exception e4) {
-                    Log.e("VdcInflateDelegate", "Exception while inflating <vector>", e4);
-                    return null;
-                }
+    @Override // nj9
+    public final void d() {
+        x17 x17Var = this.a;
+        x17Var.a = (byte) 3;
+        ni9 ni9Var = this.c;
+        ni9Var.k4.remove(x17Var);
+        ArrayList arrayList = ni9Var.w3;
+        int indexOf = arrayList.indexOf(this.b);
+        if (indexOf >= 0) {
+            arrayList.remove(indexOf);
+            ni9Var.j3.O(true);
         }
-        return null;
+        ni9Var.s3.onContentChanged();
+    }
+
+    @Override // nj9
+    public final void h(float f) {
+        this.a.f = f;
+        em0 em0Var = this.b;
+        ni9 ni9Var = this.c;
+        View L1 = ni9Var.L1(em0Var);
+        if (L1 instanceof kf9) {
+            ((kf9) L1).n(false);
+            L1.invalidate();
+        }
+        ni9Var.s3.onContentChanged();
+    }
+
+    @Override // nj9
+    public final void k(dsb dsbVar) {
+        x17 x17Var = this.a;
+        x17Var.h = dsbVar;
+        x17Var.i = dsbVar;
+        x17Var.a = (byte) 2;
+        oic oicVar = this.b.b;
+        if (oicVar instanceof ric) {
+            ((ric) oicVar).audio_id = dsbVar.id;
+        }
+        ni9 ni9Var = this.c;
+        ni9Var.k4.remove(x17Var);
+        ni9Var.j3.O(false);
+        ni9Var.s3.onContentChanged();
+    }
+
+    @Override // nj9
+    public final void e(TLRPC.Photo photo) {
+    }
+
+    @Override // nj9
+    public final void g(dsb dsbVar) {
+    }
+
+    @Override // nj9
+    public final void j(dsb dsbVar) {
+    }
+
+    @Override // nj9
+    public final void c(int i, int i2) {
     }
 }

@@ -1,86 +1,99 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextPaint;
 import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class n02 extends View {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s12 b;
+public final class n02 extends gp {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ f12 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ n02(s12 s12Var, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = s12Var;
+    public n02(f12 f12Var, byte b) {
+        super("translation", (byte) 0);
+        this.b = b;
+        switch (b) {
+            case 1:
+                this.c = f12Var;
+                super("openProgress", (byte) 0);
+                break;
+            default:
+                this.c = f12Var;
+                break;
+        }
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
+    @Override // gp
+    public final void c(Object obj, float f) {
+        float f2;
+        byte b = this.b;
+        f12 f12Var = this.c;
+        switch (b) {
             case 0:
-                super.draw(canvas);
-                s12 s12Var = this.b;
-                p35 p35Var = s12Var.f1;
-                if (p35Var != null) {
-                    canvas.save();
-                    canvas.translate(-getLeft(), -getTop());
-                    s12Var.e4.a(canvas, s12Var.i3);
-                    canvas.translate(getLeft(), getTop());
-                    p35Var.draw(canvas);
-                    s12Var.g1.draw(canvas);
-                    canvas.restore();
+                f12Var.l1 = f;
+                t02 t02Var = f12Var.L1;
+                if (t02Var != null) {
+                    if ((t02Var instanceof x52) || (f12Var.K1 instanceof x52)) {
+                        int max = Math.max(t02Var.getWidth(), f12Var.K1.getWidth());
+                        boolean z = f12Var.L1 instanceof x52;
+                        t02 t02Var2 = f12Var.K1;
+                        if (z) {
+                            t02Var2.setTranslationX((-max) * f);
+                            f12Var.L1.setTranslationX((1.0f - f) * max);
+                        } else {
+                            t02Var2.setTranslationX(max * f);
+                            f12Var.L1.setTranslationX((1.0f - f) * (-max));
+                        }
+                    } else {
+                        t02Var.setAlpha(f);
+                        f12Var.K1.setAlpha(1.0f - f);
+                        f12Var.L1.D(f);
+                        f12Var.K1.D(1.0f - Math.min(1.0f, f / 0.7f));
+                        tz tzVar = f12Var.i3;
+                        if (tzVar.m) {
+                            tzVar.n = f;
+                            tzVar.o = f;
+                        }
+                    }
+                    f12Var.d.invalidate();
                     break;
                 }
                 break;
             default:
-                super.draw(canvas);
+                d02 d02Var = f12Var.F2;
+                int childCount = d02Var.getChildCount();
+                for (int i = 0; i < childCount; i++) {
+                    float f3 = (3 - i) * 32.0f;
+                    View childAt = d02Var.getChildAt(i);
+                    if (f > f3) {
+                        float f4 = f - f3;
+                        if (f4 <= 200.0f) {
+                            float f5 = f4 / 200.0f;
+                            f2 = q33.g.getInterpolation(f5) * 1.1f;
+                            childAt.setAlpha(q33.j.getInterpolation(f5));
+                        } else {
+                            childAt.setAlpha(1.0f);
+                            float f6 = f4 - 200.0f;
+                            f2 = f6 <= 100.0f ? 1.1f - (q33.i.getInterpolation(f6 / 100.0f) * 0.1f) : 1.0f;
+                        }
+                    } else {
+                        f2 = 0.0f;
+                    }
+                    if (childAt instanceof w02) {
+                        ((w02) childAt).a.setAttachScale(f2);
+                    }
+                }
                 break;
         }
     }
 
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        switch (this.a) {
+    @Override // android.util.Property
+    public final Object get(Object obj) {
+        switch (this.b) {
             case 0:
-                return false;
+                return Float.valueOf(this.c.l1);
             default:
-                return super.hasOverlappingRendering();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                s12 s12Var = this.b;
-                String format = String.format("%d", Integer.valueOf(Math.max(1, s12Var.K1.getSelectedItemsCount())));
-                TextPaint textPaint = s12Var.V1;
-                int max = Math.max(pm.M(16.0f) + ((int) Math.ceil(textPaint.measureText(format))), pm.M(24.0f));
-                int measuredWidth = getMeasuredWidth() / 2;
-                int i = ave.w5;
-                wue wueVar = s12Var.a;
-                textPaint.setColor(en2.p(ave.u0(i, wueVar), (int) (((s12Var.h2 * 0.42d) + 0.58d) * Color.alpha(r6))));
-                Paint paint = s12Var.X1;
-                paint.setColor(ave.u0(ave.b5, wueVar));
-                RectF rectF = s12Var.W1;
-                int i2 = max / 2;
-                rectF.set(measuredWidth - i2, 0.0f, i2 + measuredWidth, getMeasuredHeight());
-                canvas.drawRoundRect(rectF, pm.M(12.0f), pm.M(12.0f), paint);
-                paint.setColor(ave.u0(ave.Q9, wueVar));
-                rectF.set(pm.M(2.0f) + r8, pm.M(2.0f), r4 - pm.M(2.0f), getMeasuredHeight() - pm.M(2.0f));
-                canvas.drawRoundRect(rectF, pm.M(10.0f), pm.M(10.0f), paint);
-                canvas.drawText(format, measuredWidth - (r3 / 2), pm.M(16.2f), textPaint);
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
+                return Float.valueOf(0.0f);
         }
     }
 }

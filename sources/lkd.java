@@ -1,26 +1,37 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class lkd extends jkd {
-    @Override // jkd, org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = (inputSerializedData.readInt32(z) & (-17)) | 8;
-        this.flags = readInt32;
-        this.proxy = TLObject.hasFlag(readInt32, 1);
-        this.expires = inputSerializedData.readInt32(z);
-        this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
-        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.psa_type = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.psa_message = inputSerializedData.readString(z);
-        }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public class lkd extends kkd {
+    public static final int constructor = 1395946908;
+
+    @Override // org.telegram.tgnet.TLObject
+    public String getName() {
+        return "help.premiumPromo";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.status_text = inputSerializedData.readString(z);
+        this.status_entities = Vector.deserialize(inputSerializedData, new m07((byte) 28), z);
+        this.video_sections = Vector.deserializeString(inputSerializedData, z);
+        this.videos = Vector.deserialize(inputSerializedData, new fce((byte) 19), z);
+        this.period_options = Vector.deserialize(inputSerializedData, new lhd((byte) 18), z);
+        this.users = Vector.deserialize(inputSerializedData, new fce((byte) 20), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(constructor);
+        outputSerializedData.writeString(this.status_text);
+        Vector.serialize(outputSerializedData, this.status_entities);
+        Vector.serializeString(outputSerializedData, this.video_sections);
+        Vector.serialize(outputSerializedData, this.videos);
+        Vector.serialize(outputSerializedData, this.period_options);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

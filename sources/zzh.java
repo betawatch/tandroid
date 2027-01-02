@@ -1,37 +1,27 @@
 // default package
 
+import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class zzh extends e4 {
-    public static final Parcelable.Creator<zzh> CREATOR = new avh((byte) 14);
-    public final int a;
-    public final float b;
-    public final int c;
-
-    public zzh(int i, int i2, float f, int i3) {
-        if (i != 1) {
-            qf6.j("Unknown language.");
-            throw null;
-        }
-        this.a = i2;
-        this.b = f;
-        this.c = i3;
-    }
+    public static final Parcelable.Creator<zzh> CREATOR = new tuh((byte) 17);
+    public Bundle a;
+    public a94[] b;
+    public int c;
+    public ms2 d;
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.q(parcel, 2, 4);
-        parcel.writeInt(1);
-        o8i.q(parcel, 3, 4);
-        parcel.writeInt(this.a);
-        o8i.q(parcel, 4, 4);
-        parcel.writeFloat(this.b);
-        o8i.q(parcel, 5, 4);
-        parcel.writeInt(this.c);
-        o8i.s(parcel, r);
+        int r = c9i.r(parcel, 20293);
+        c9i.b(parcel, 1, this.a);
+        c9i.o(parcel, 2, this.b, i);
+        int i2 = this.c;
+        c9i.q(parcel, 3, 4);
+        parcel.writeInt(i2);
+        c9i.k(parcel, 4, this.d, i);
+        c9i.s(parcel, r);
     }
 }

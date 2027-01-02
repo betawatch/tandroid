@@ -1,17 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class iu3 {
-    public final int a;
-    public final boolean b;
-    public final byte[] c;
-    public final byte[] d;
+import android.text.Editable;
 
-    public iu3(int i, boolean z, byte[] bArr, byte[] bArr2) {
-        this.a = i;
-        this.b = z;
-        this.c = bArr;
-        this.d = bArr2;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class iu3 implements xjf {
+    public final /* synthetic */ ou3 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+
+    public /* synthetic */ iu3(ou3 ou3Var, int i, int i2) {
+        this.a = ou3Var;
+        this.b = i;
+        this.c = i2;
+    }
+
+    @Override // xjf
+    public final void a(Object obj) {
+        CharSequence charSequence = (CharSequence) obj;
+        ou3 ou3Var = this.a;
+        Editable text = ou3Var.getText();
+        int i = this.b;
+        text.replace(i, this.c, charSequence);
+        ou3Var.setSelection(i, charSequence.length() + i);
     }
 }

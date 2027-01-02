@@ -1,45 +1,58 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Paint;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class zw0 implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zw0 implements fla {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ cy0 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ zw0(cy0 cy0Var, int i, int i2, byte b) {
+    public /* synthetic */ zw0(Object obj, byte b) {
         this.a = b;
-        this.b = cy0Var;
-        this.c = i;
-        this.d = i2;
+        this.b = obj;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // fla
+    public final void R(int i, boolean z) {
+        fj6 fj6Var;
+        z18 z18Var;
         byte b = this.a;
-        int i = this.d;
-        int i2 = this.c;
-        cy0 cy0Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                Paint paint = cy0Var.U;
-                paint.setColor(en2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
-                cy0Var.F();
-                cy0Var.f.invalidate();
-                hx hxVar = cy0Var.c1;
-                if (hxVar != null) {
-                    hxVar.b(pm.B(paint.getColor()) <= 0.721f, false);
-                    cy0Var.c1.setBackgroundColor(paint.getColor());
+                px0 px0Var = ((xx0) obj).x;
+                if (i > pm.M(20.0f)) {
+                    px0Var.d(px0Var.getTopActionBarOffsetY() + (-px0Var.getOffsetY()));
+                    break;
                 }
-                cy0Var.K();
+                break;
+            case 1:
+                pj6 pj6Var = (pj6) obj;
+                if (i > pm.M(20.0f) && pj6Var.H1()) {
+                    pm.x1(pj6Var.fragmentView);
+                }
+                if (i <= pm.M(20.0f) && (fj6Var = pj6Var.X) != null) {
+                    fj6Var.run();
+                    pj6Var.X = null;
+                    break;
+                }
+                break;
+            case 2:
+                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
+                if (i >= pm.M(20.0f) && (z18Var = passcodeActivity.X) != null) {
+                    z18Var.run();
+                    passcodeActivity.X = null;
+                    break;
+                }
                 break;
             default:
-                cy0Var.W = en2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
-                cy0Var.h();
+                u3g u3gVar = (u3g) obj;
+                if (i <= pm.M(20.0f)) {
+                    i = 0;
+                }
+                u3gVar.n = i;
+                u3gVar.onInsets(u3gVar.r, u3gVar.s, u3gVar.w, u3gVar.x);
                 break;
         }
     }

@@ -1,115 +1,76 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.Components.ClippingImageView;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.widget.ImageView;
 import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.w;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lf8 implements qk, te, s38, xq5, lx7 {
-    public final /* synthetic */ PhotoViewer a;
+public final class lf8 extends ImageView {
+    public static final /* synthetic */ int r = 0;
+    public int a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public aof e;
+    public final q33 f;
+    public ValueAnimator h;
+    public final /* synthetic */ PhotoViewer n;
 
-    public /* synthetic */ lf8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lf8(Context context, PhotoViewer photoViewer) {
+        super(context);
+        this.n = photoViewer;
+        this.a = 0;
+        this.b = false;
+        this.c = false;
+        this.d = false;
+        this.f = q33.i;
+        setAlpha(0.0f);
     }
 
-    @Override // qk
-    public final void B(int i, int i2, boolean z) {
-        Drawable[] drawableArr = PhotoViewer.m9;
-        this.a.G1(z, i, i2, false, false, false);
-    }
-
-    @Override // xq5
-    public final void T(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        ki8 ki8Var;
-        int i;
-        Bitmap m;
-        int i2;
-        Drawable[] drawableArr = PhotoViewer.m9;
-        PhotoViewer photoViewer = this.a;
-        if (imageReceiver == photoViewer.E4 && z && !z2) {
-            if (!photoViewer.v1 && ((photoViewer.w4 == 1 || (i2 = photoViewer.g2) == 1 || i2 == 11) && photoViewer.G1 != null && (m = imageReceiver.m()) != null)) {
-                pd8 pd8Var = photoViewer.G1;
-                int i3 = imageReceiver.Y;
-                int i4 = photoViewer.g2;
-                pd8Var.b(m, i3, (i4 == 1 || i4 == 11) ? false : true, true, photoViewer.H1, null, null);
+    public final void a() {
+        PhotoViewer photoViewer = this.n;
+        aof aofVar = photoViewer.J2;
+        if (aofVar == null || aofVar.U() == -9223372036854775807L) {
+            ValueAnimator valueAnimator = this.h;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.h = null;
             }
-            if (photoViewer.A4.getVisibility() == 0) {
-                photoViewer.i0.requestLayout();
-            }
-            photoViewer.L();
-        }
-        if (imageReceiver != photoViewer.E4 || !z || (ki8Var = photoViewer.d) == null || !ki8Var.J() || photoViewer.m5 || (i = photoViewer.g2) == 1 || i == 11) {
+            setAlpha(0.0f);
             return;
         }
-        if (photoViewer.V5) {
-            photoViewer.X1();
-        } else {
-            photoViewer.W5 = true;
-        }
-    }
-
-    @Override // lx7
-    public final qbg V0(View view, qbg qbgVar) {
-        Drawable[] drawableArr = PhotoViewer.m9;
-        PhotoViewer photoViewer = this.a;
-        ef8 ef8Var = photoViewer.x4;
-        Rect rect = photoViewer.w2;
-        Rect rect2 = new Rect(rect);
-        ut5 J0 = pm.J0(qbgVar, false);
-        int i = qbgVar.a.f(647).d;
-        int i2 = J0.a;
-        int i3 = J0.b;
-        int i4 = J0.c;
-        rect.set(i2, i3, i4, i);
-        if (!rect2.equals(rect)) {
-            byte b = photoViewer.p4;
-            if (b == 1 || b == 3) {
-                ClippingImageView clippingImageView = photoViewer.l0;
-                clippingImageView.setTranslationX(clippingImageView.getTranslationX() - rect.left);
-                photoViewer.m4[0][2] = photoViewer.l0.getTranslationX();
+        long max = Math.max(0L, photoViewer.J2.U() - photoViewer.J2.S());
+        float max2 = 1.0f - Math.max(Math.min(max / 250.0f, 1.0f), 0.0f);
+        if (max2 <= 0.0f) {
+            ValueAnimator valueAnimator2 = this.h;
+            if (valueAnimator2 != null) {
+                valueAnimator2.cancel();
+                this.h = null;
             }
-            w wVar = photoViewer.k0;
-            if (wVar != null) {
-                wVar.requestLayout();
+            setAlpha(0.0f);
+            return;
+        }
+        boolean c0 = photoViewer.J2.c0();
+        ValueAnimator valueAnimator3 = this.h;
+        if (!c0) {
+            if (valueAnimator3 != null) {
+                valueAnimator3.cancel();
+                this.h = null;
             }
+            setAlpha(max2);
+            return;
         }
-        View view2 = photoViewer.n0;
-        if (view2 != null) {
-            photoViewer.o0 = rect.bottom;
-            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view2.getLayoutParams();
-            int i5 = photoViewer.o0;
-            marginLayoutParams.height = i5;
-            marginLayoutParams.bottomMargin = (-i5) / 2;
-            photoViewer.n0.setLayoutParams(marginLayoutParams);
+        if (valueAnimator3 == null) {
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(max2, 1.0f);
+            this.h = ofFloat;
+            ofFloat.addUpdateListener(new x46(this, (byte) 21));
+            this.h.setDuration(max);
+            this.h.setInterpolator(this.f);
+            this.h.start();
+            setAlpha(max2);
         }
-        photoViewer.i0.setPadding(i2, 0, i4, 0);
-        if (photoViewer.J != null) {
-            pm.r(ef8Var);
-            if (photoViewer.e && photoViewer.p4 == 0) {
-                pm.i3(ef8Var, 200L);
-            }
-        }
-        return qbg.b;
-    }
-
-    @Override // te
-    public final void q(bf bfVar, int i) {
-        Drawable[] drawableArr = PhotoViewer.m9;
-        this.a.p2(0);
-    }
-
-    @Override // xq5
-    public final void I(ImageReceiver imageReceiver) {
-    }
-
-    @Override // xq5
-    public final void t0(int i, Drawable drawable) {
     }
 }

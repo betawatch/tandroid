@@ -10,9 +10,9 @@ import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public class RadialProgressView extends View implements tue {
+public class RadialProgressView extends View implements xue {
     public float H;
     public float I;
     public int J;
@@ -20,7 +20,7 @@ public class RadialProgressView extends View implements tue {
     public boolean L;
     public float M;
     public boolean N;
-    public final wue O;
+    public final ave O;
     public int P;
     public int Q;
     public long a;
@@ -37,15 +37,15 @@ public class RadialProgressView extends View implements tue {
     public final Paint x;
     public int y;
 
-    public RadialProgressView(Context context, wue wueVar) {
+    public RadialProgressView(Context context, ave aveVar) {
         super(context);
         this.f = new RectF();
         this.N = true;
-        int i = ave.b6;
+        int i = eve.b6;
         this.P = i;
-        this.O = wueVar;
+        this.O = aveVar;
         this.y = pm.M(40.0f);
-        this.r = ave.u0(i, wueVar);
+        this.r = eve.u0(i, aveVar);
         this.s = new DecelerateInterpolator();
         this.w = new AccelerateInterpolator();
         Paint paint = new Paint(1);
@@ -74,7 +74,7 @@ public class RadialProgressView extends View implements tue {
         b(j);
     }
 
-    @Override // tue
+    @Override // xue
     public final void addColorKeys(HashSet hashSet) {
         hashSet.add(Integer.valueOf(this.P));
     }
@@ -221,7 +221,7 @@ public class RadialProgressView extends View implements tue {
 
     public void setProgressColorKey(int i) {
         this.P = i;
-        setProgressColor(ave.u0(i, this.O));
+        setProgressColor(eve.u0(i, this.O));
         this.Q = this.r;
     }
 
@@ -238,13 +238,13 @@ public class RadialProgressView extends View implements tue {
         this.h = z;
     }
 
-    @Override // tue
+    @Override // xue
     public final void updateColors() {
         Paint paint = this.x;
         if (paint != null) {
             try {
                 if (this.r == this.Q) {
-                    int u0 = ave.u0(this.P, this.O);
+                    int u0 = eve.u0(this.P, this.O);
                     this.Q = u0;
                     if (u0 != this.r) {
                         int alpha = paint.getAlpha();
@@ -257,7 +257,7 @@ public class RadialProgressView extends View implements tue {
                     }
                 }
             } catch (Exception e) {
-                qe4.g(e, true);
+                xc4.g(e, true);
             }
         }
     }

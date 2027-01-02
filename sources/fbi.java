@@ -1,87 +1,23 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class fbi {
-    /* JADX WARN: Removed duplicated region for block: B:40:0x0092  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00d0  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static final long a(String str, long j, long j2, long j3) {
-        String str2;
-        Long l;
-        boolean z;
-        int i = ekb.a;
-        try {
-            str2 = System.getProperty(str);
-        } catch (SecurityException unused) {
-            str2 = null;
-        }
-        if (str2 == null) {
-            return j;
-        }
-        str2.getClass();
-        int length = str2.length();
-        if (length != 0) {
-            int i2 = 0;
-            char charAt = str2.charAt(0);
-            long j4 = -9223372036854775807L;
-            if (lv5.d(charAt, 48) < 0) {
-                z = true;
-                if (length != 1) {
-                    if (charAt == '+') {
-                        z = false;
-                        i2 = 1;
-                    } else if (charAt == '-') {
-                        j4 = Long.MIN_VALUE;
-                        i2 = 1;
-                    }
-                }
-            } else {
-                z = false;
-            }
-            long j5 = 0;
-            long j6 = -256204778801521550L;
-            while (i2 < length) {
-                int digit = Character.digit((int) str2.charAt(i2), 10);
-                if (digit >= 0) {
-                    if (j5 < j6) {
-                        if (j6 == -256204778801521550L) {
-                            j6 = j4 / 10;
-                            if (j5 < j6) {
-                            }
-                        }
-                    }
-                    long j7 = j5 * 10;
-                    int i3 = length;
-                    int i4 = i2;
-                    long j8 = digit;
-                    if (j7 >= j4 + j8) {
-                        j5 = j7 - j8;
-                        i2 = i4 + 1;
-                        length = i3;
-                    }
-                }
-            }
-            l = z ? Long.valueOf(j5) : Long.valueOf(-j5);
-            if (l != null) {
-                throw new IllegalStateException(("System property '" + str + "' has unrecognized value '" + str2 + '\'').toString());
-            }
-            long longValue = l.longValue();
-            if (j2 <= longValue && longValue <= j3) {
-                return longValue;
-            }
-            throw new IllegalStateException(("System property '" + str + "' should be in range " + j2 + ".." + j3 + ", but is '" + longValue + '\'').toString());
-        }
-        l = null;
-        if (l != null) {
-        }
-    }
+public final class fbi implements vt7 {
+    public static final fbi a = new fbi();
+    public static final ob4 b = new ob4("isForegroundConfidenceMaskEnabled", b50.o(zlg.i(ovg.class, new jtg(1))));
+    public static final ob4 c = new ob4("isForegroundBitmapEnabled", b50.o(zlg.i(ovg.class, new jtg(2))));
+    public static final ob4 d = new ob4("isMultipleSubjectsEnabled", b50.o(zlg.i(ovg.class, new jtg(3))));
+    public static final ob4 e = new ob4("isSubjectConfidenceMaskEnabled", b50.o(zlg.i(ovg.class, new jtg(4))));
+    public static final ob4 f = new ob4("isSubjectBitmapEnabled", b50.o(zlg.i(ovg.class, new jtg(5))));
 
-    public static int b(int i, int i2, String str) {
-        return (int) a(str, i, 1L, (i2 & 8) != 0 ? ConnectionsManager.DEFAULT_DATACENTER_ID : 2097150);
+    @Override // c34
+    public final void a(Object obj, Object obj2) {
+        mpi mpiVar = (mpi) obj;
+        wt7 wt7Var = (wt7) obj2;
+        wt7Var.a(b, mpiVar.a);
+        wt7Var.a(c, mpiVar.b);
+        wt7Var.a(d, mpiVar.c);
+        wt7Var.a(e, mpiVar.d);
+        wt7Var.a(f, mpiVar.e);
     }
 }

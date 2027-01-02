@@ -1,53 +1,74 @@
 // default package
 
-import java.util.List;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public interface r84 {
-    boolean a(int i, long j);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class r84 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ Object d;
 
-    void b(long j, long j2, long j3, List list, lq6[] lq6VarArr);
+    public /* synthetic */ r84(Object obj, float f, float f2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = f;
+        this.c = f2;
+    }
 
-    i8f c();
+    public final void a() {
+        t84 t84Var = (t84) this.d;
+        if (t84Var.h) {
+            t84Var.d(this.b + this.c, 1.0f);
+            if (t84Var.h) {
+                t84Var.h = false;
+            }
+            t84Var.b.f0(t84Var.f, t84Var.a);
+        }
+    }
 
-    int d();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 0:
+                a();
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
+        }
+    }
 
-    int e(qq4 qq4Var);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        switch (this.a) {
+            case 0:
+                a();
+                break;
+            default:
+                usf usfVar = (usf) this.d;
+                usfVar.S = false;
+                usfVar.Q = true;
+                usfVar.d0 = this.b;
+                usfVar.e0 = this.c;
+                usfVar.requestLayout();
+                break;
+        }
+    }
 
-    void enable();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
+        }
+    }
 
-    void f();
-
-    boolean g(long j, ai2 ai2Var, List list);
-
-    void h(boolean z);
-
-    qq4 i(int i);
-
-    int j(int i);
-
-    int k(long j, List list);
-
-    void l();
-
-    int length();
-
-    int m();
-
-    qq4 n();
-
-    int o();
-
-    boolean p(int i, long j);
-
-    void q(float f);
-
-    Object r();
-
-    void s();
-
-    void t();
-
-    int u(int i);
+    private final void b(Animator animator) {
+    }
 }

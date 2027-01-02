@@ -6,35 +6,35 @@ import android.os.Handler;
 import java.util.HashSet;
 import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ProcessLifecycleInitializer implements at5 {
-    @Override // at5
+public final class ProcessLifecycleInitializer implements cr5 {
+    @Override // cr5
     public final List a() {
-        return f44.a;
+        return m24.a;
     }
 
-    @Override // at5
+    @Override // cr5
     public final Object b(Context context) {
         context.getClass();
-        f17 K = f17.K(context);
-        K.getClass();
-        if (!((HashSet) K.c).contains(ProcessLifecycleInitializer.class)) {
-            une.b("ProcessLifecycleInitializer cannot be initialized lazily.\n               Please ensure that you have:\n               <meta-data\n                   android:name='androidx.lifecycle.ProcessLifecycleInitializer'\n                   android:value='androidx.startup' />\n               under InitializationProvider in your AndroidManifest.xml");
+        yy6 M = yy6.M(context);
+        M.getClass();
+        if (!((HashSet) M.c).contains(ProcessLifecycleInitializer.class)) {
+            fce.b("ProcessLifecycleInitializer cannot be initialized lazily.\n               Please ensure that you have:\n               <meta-data\n                   android:name='androidx.lifecycle.ProcessLifecycleInitializer'\n                   android:value='androidx.startup' />\n               under InitializationProvider in your AndroidManifest.xml");
             return null;
         }
-        if (!s66.a.getAndSet(true)) {
+        if (!n46.a.getAndSet(true)) {
             Context applicationContext = context.getApplicationContext();
             applicationContext.getClass();
-            ((Application) applicationContext).registerActivityLifecycleCallbacks(new r66());
+            ((Application) applicationContext).registerActivityLifecycleCallbacks(new m46());
         }
-        tt8 tt8Var = tt8.r;
-        tt8Var.getClass();
-        tt8Var.e = new Handler();
-        tt8Var.f.e(m66.ON_CREATE);
+        qq8 qq8Var = qq8.r;
+        qq8Var.getClass();
+        qq8Var.e = new Handler();
+        qq8Var.f.e(h46.ON_CREATE);
         Context applicationContext2 = context.getApplicationContext();
         applicationContext2.getClass();
-        ((Application) applicationContext2).registerActivityLifecycleCallbacks(new st8(tt8Var));
-        return tt8Var;
+        ((Application) applicationContext2).registerActivityLifecycleCallbacks(new pq8(qq8Var));
+        return qq8Var;
     }
 }

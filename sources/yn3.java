@@ -1,115 +1,325 @@
 // default package
 
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.BatteryManager;
+import android.os.Looper;
+import android.os.Process;
+import android.os.SystemClock;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Iterator;
-import java.util.concurrent.Callable;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.Future;
-import java.util.concurrent.TimeUnit;
-import org.telegram.ui.Dictation.DictationAsr;
+import java.util.LinkedList;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.messenger.KeepAliveJob;
+import org.telegram.messenger.LocationSharingService;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.support.JobIntentService;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Dictation.DictationLid;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.LocalTranslate.LocalTranslate;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.webrtc.EglBase10Impl;
+import org.webrtc.EglBase14Impl;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class yn3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ io3 c;
 
-    public /* synthetic */ yn3(boolean z, io3 io3Var, byte b) {
-        this.a = b;
-        this.b = z;
-        this.c = io3Var;
+    public /* synthetic */ yn3(g36 g36Var) {
+        this.a = (byte) 20;
     }
 
+    private final void d() {
+        LinkedList linkedList;
+        boolean z;
+        oc6 oc6Var;
+        String str;
+        int i = LocalTranslate.a;
+        byte b = 1;
+        try {
+            Process.setThreadPriority(9);
+        } catch (Exception e) {
+            xc4.g(e, true);
+        }
+        while (true) {
+            synchronized (LocalTranslate.b) {
+                while (true) {
+                    linkedList = LocalTranslate.b;
+                    boolean isEmpty = linkedList.isEmpty();
+                    z = LocalTranslate.g;
+                    if (!isEmpty) {
+                        break;
+                    }
+                    if (z) {
+                        LocalTranslate.e();
+                        LocalTranslate.g = false;
+                    }
+                    try {
+                        linkedList.wait(30000L);
+                    } catch (InterruptedException unused) {
+                    }
+                    if (LocalTranslate.b.isEmpty()) {
+                        LocalTranslate.e();
+                    }
+                }
+                if (z) {
+                    LocalTranslate.e();
+                    LocalTranslate.g = false;
+                }
+                oc6Var = (oc6) linkedList.removeFirst();
+            }
+            if (!oc6Var.f) {
+                try {
+                    str = LocalTranslate.k(oc6Var);
+                } catch (Throwable th) {
+                    xc4.e("LocalTranslate: translation failed", th);
+                    str = null;
+                }
+                if (!oc6Var.f) {
+                    pm.h3(new kc6(oc6Var, str, b));
+                }
+            }
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:148:0x020f  */
+    /* JADX WARN: Removed duplicated region for block: B:151:0x0214  */
     @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void run() {
-        int i;
-        CountDownLatch e;
-        int i2 = 0;
-        boolean z = false;
-        boolean z2 = false;
+        byte b = 0;
+        int i = 0;
         switch (this.a) {
             case 0:
-                boolean z3 = this.b;
-                io3 io3Var = this.c;
-                io3[] io3VarArr = DictationAsr.a;
-                if (z3 == (io3Var.f != 0)) {
-                    ArrayList arrayList = new ArrayList(io3Var.o);
-                    io3Var.o.clear();
-                    int size = arrayList.size();
-                    while (i2 < size) {
-                        Object obj = arrayList.get(i2);
-                        i2++;
-                        ((jo3) obj).a(z3);
-                    }
+                DictationLid.c();
+                return;
+            case 1:
+                return;
+            case 2:
+                EglBase10Impl.EglConnection.lambda$new$1();
+                return;
+            case 3:
+                EglBase14Impl.EglConnection.lambda$new$1();
+                return;
+            case 4:
+                jq7.e().k(jq7.r4, new Object[0]);
+                return;
+            case 5:
+                yda.z1 = !yda.z1;
+                a.b.getSharedPreferences("mainconfig", 0).edit().putBoolean("drawActionBarShadow", yda.z1);
+                pm.d0(LaunchActivity.N1.B0.getRootView(), new rn0((byte) 12));
+                return;
+            case 6:
+                String str = "Dark Blue";
+                SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
+                String str2 = "Blue";
+                String string = sharedPreferences.getString("lastDayTheme", "Blue");
+                if (eve.Q0(string) == null || eve.Q0(string).o()) {
+                    string = "Blue";
+                }
+                String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
+                if (eve.Q0(string2) == null || !eve.Q0(string2).o()) {
+                    string2 = "Dark Blue";
+                }
+                dve dveVar = eve.I;
+                if (!string.equals(string2)) {
+                    str = string2;
+                } else if (dveVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
+                    str = string2;
+                    pm.i3(new rl4(eve.I.o() ? eve.Q0(str) : eve.Q0(str2), b), 200L);
+                    return;
+                }
+                str2 = string;
+                pm.i3(new rl4(eve.I.o() ? eve.Q0(str) : eve.Q0(str2), b), 200L);
+                return;
+            case 7:
+                e R = LaunchActivity.R();
+                if (R != null) {
+                    th0 th0Var = new th0();
+                    th0Var.a = true;
+                    R.showAsSheet(new PremiumPreviewFragment(0, "gifts"), th0Var);
                     return;
                 }
                 return;
-            default:
-                final boolean z4 = this.b;
-                io3 io3Var2 = this.c;
-                DictationAsr.D().mkdirs();
-                if (np3.d() && (e = np3.e()) != null) {
-                    try {
-                        e.await(20000L, TimeUnit.MILLISECONDS);
-                    } catch (InterruptedException unused) {
+            case 8:
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    w31 I = d41.b0(T).I(R.raw.contact_check, md6.M0(2131742536, null), md6.M0(2131742534, null));
+                    I.j = 5000;
+                    I.j();
+                    return;
+                }
+                return;
+            case 9:
+                CopyOnWriteArrayList copyOnWriteArrayList = p65.j;
+                Iterator it = copyOnWriteArrayList.iterator();
+                while (it.hasNext()) {
+                    WeakReference weakReference = (WeakReference) it.next();
+                    Runnable runnable = (Runnable) weakReference.get();
+                    if (runnable == null) {
+                        copyOnWriteArrayList.remove(weakReference);
+                    } else {
+                        runnable.run();
                     }
                 }
-                final ArrayList a = np3.a();
-                Future submit = DictationAsr.g.submit(new Callable() { // from class: co3
-                    @Override // java.util.concurrent.Callable
-                    public final Object call() {
-                        ArrayList arrayList2 = a;
-                        boolean z5 = z4;
-                        io3[] io3VarArr2 = DictationAsr.a;
-                        return Integer.valueOf(DictationAsr.G("silero_vad.onnx", np3.f(arrayList2, "silero-vad"), null, z5));
-                    }
-                });
-                int G = DictationAsr.G(io3Var2.b(), np3.f(a, io3Var2.c), io3Var2, z4);
+                return;
+            case 10:
+                vb5 vb5Var = vb5.r5;
+                if (vb5Var != null) {
+                    vb5Var.show();
+                    return;
+                }
+                return;
+            case 11:
+                if (VoIPService.getSharedInstance() != null) {
+                    VoIPService.getSharedInstance().setMicMute(false, true, false);
+                    return;
+                }
+                return;
+            case 12:
+                jq7.e().k(jq7.G2, new Object[0]);
+                return;
+            case 13:
+                if (VoIPService.getSharedInstance() == null || !VoIPService.getSharedInstance().isMicMute()) {
+                    return;
+                }
+                VoIPService.getSharedInstance().setMicMute(false, true, false);
+                return;
+            case 14:
+                tw0.g();
+                return;
+            case 15:
+                return;
+            case 16:
+                KeepAliveJob.a();
+                return;
+            case 17:
+                if (KeepAliveJob.b || KeepAliveJob.a != null) {
+                    return;
+                }
                 try {
-                    i = ((Integer) submit.get()).intValue();
-                } catch (Exception unused2) {
-                    i = -1;
-                }
-                int[] iArr = {i, G};
-                boolean z5 = true;
-                int i3 = 0;
-                boolean z6 = false;
-                while (i3 < 2) {
-                    int i4 = iArr[i3];
-                    boolean z7 = z5;
-                    if (i4 < 0) {
-                        z7 = false;
+                    if (i21.a) {
+                        xc4.b("starting keep-alive job");
                     }
-                    if (i4 > 0) {
-                        z6 = true;
+                    synchronized (KeepAliveJob.c) {
+                        KeepAliveJob.b = true;
                     }
-                    i3++;
-                    z5 = z7;
-                    z6 = z6;
+                    JobIntentService.enqueueWork(a.b, KeepAliveJob.class, 1000, new Intent());
+                    return;
+                } catch (Exception unused) {
+                    return;
                 }
-                io3Var2.m = false;
-                if (z5) {
-                    gg7.g1().edit().putLong("tinyasr_checked_" + io3Var2.a, System.currentTimeMillis()).apply();
+            case 18:
+                Looper myLooper = Looper.myLooper();
+                if (myLooper != null) {
+                    myLooper.quit();
+                    return;
                 }
-                boolean N = DictationAsr.N(io3Var2);
-                synchronized (io3Var2.p) {
-                    if (N) {
-                        Iterator it = io3Var2.p.iterator();
-                        while (it.hasNext()) {
-                            DictationAsr.f0((String) it.next());
-                        }
+                return;
+            case 19:
+                String str3 = LaunchActivity.I1;
+                a.I = false;
+                a.K = System.currentTimeMillis();
+                return;
+            case 20:
+                return;
+            case 21:
+                int i2 = -1;
+                try {
+                    BatteryManager batteryManager = (BatteryManager) a.b.getSystemService("batterymanager");
+                    if (batteryManager != null) {
+                        i2 = batteryManager.getIntProperty(4);
                     }
-                    io3Var2.p.clear();
+                } catch (Throwable th) {
+                    xc4.g(th, true);
                 }
-                if (!N) {
-                    pm.h3(new yn3(z2 ? 1 : 0, io3Var2, z ? 1 : 0));
-                } else if (z6 || io3Var2.f == 0) {
-                    io3Var2.l = true;
-                    DictationAsr.e.execute(new do3(io3Var2, (byte) 0));
+                a3i.l = SystemClock.elapsedRealtime();
+                a3i.m = false;
+                if (i2 < 0 || i2 > 100) {
+                    return;
                 }
-                DictationAsr.v();
+                a3i.l = SystemClock.elapsedRealtime();
+                if (a3i.k != i2) {
+                    a3i.k = i2;
+                    pm.h3(new yn3((byte) 22));
+                    return;
+                }
+                return;
+            case 22:
+                a3i.d(false);
+                return;
+            case 23:
+                LocalTranslate.n();
+                return;
+            case 24:
+                LocalTranslate.j = null;
+                ArrayList arrayList = LocalTranslate.i;
+                ArrayList arrayList2 = new ArrayList(arrayList);
+                arrayList.clear();
+                LocalTranslate.h.clear();
+                xc6.m.remove(LocalTranslate.k);
+                cd1 cd1Var = LocalTranslate.j;
+                if (cd1Var != null) {
+                    cd1Var.b();
+                    LocalTranslate.j = null;
+                }
+                int size = arrayList2.size();
+                while (b < size) {
+                    ((qc6) arrayList2.get(b)).c.run();
+                    b++;
+                }
+                return;
+            case 25:
+                d();
+                return;
+            case 26:
+                ArrayList arrayList3 = new ArrayList(xc6.m);
+                int size2 = arrayList3.size();
+                while (i < size2) {
+                    Object obj = arrayList3.get(i);
+                    i++;
+                    ((Runnable) obj).run();
+                }
+                return;
+            case 27:
+                jq7.e().k(jq7.G4, new Object[0]);
+                return;
+            case 28:
+                jq7.e().k(jq7.N4, new Object[0]);
+                return;
+            default:
+                int i3 = LocationSharingService.d;
+                for (int i4 = 0; i4 < 4; i4++) {
+                    df6.f(i4).t();
+                }
                 return;
         }
+    }
+
+    public /* synthetic */ yn3(byte b) {
+        this.a = b;
+    }
+
+    public /* synthetic */ yn3(View view, y76 y76Var, ClickableSpan clickableSpan, byte b) {
+        this.a = b;
+    }
+
+    private final void a() {
+    }
+
+    private final void b() {
+    }
+
+    private final void c() {
     }
 }

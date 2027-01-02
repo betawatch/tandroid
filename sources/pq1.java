@@ -1,47 +1,46 @@
 // default package
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pq1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qq1 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ c99 e;
-    public final /* synthetic */ float f;
-    public final /* synthetic */ float h;
-    public final /* synthetic */ p99 n;
+public final class pq1 extends AnimatorListenerAdapter {
+    public int a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ ku1 d;
 
-    public /* synthetic */ pq1(qq1 qq1Var, int i, boolean z, c99 c99Var, float f, float f2, p99 p99Var, byte b) {
-        this.a = b;
-        this.b = qq1Var;
-        this.c = i;
-        this.d = z;
-        this.e = c99Var;
-        this.f = f;
-        this.h = f2;
-        this.n = p99Var;
+    public pq1(ku1 ku1Var, boolean z, Runnable runnable) {
+        this.d = ku1Var;
+        this.b = z;
+        this.c = runnable;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        switch (this.a) {
-            case 0:
-                pm.i3(new pq1(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 1), 50L);
-                break;
-            default:
-                wu1 wu1Var = this.b.s;
-                bh0 U6 = wu1Var.U6(this.c, true);
-                if (this.d) {
-                    i = ((e) wu1Var).currentAccount;
-                    l99.d(wu1Var, this.e, U6, null, this.f, this.h, this.n, i, 1);
-                    l99.f();
-                    break;
-                }
-                break;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        a aVar;
+        ku1 ku1Var = this.d;
+        ku1Var.l6 = true;
+        ((e) ku1Var).fragmentBeginToShow = true;
+        ku1Var.Ea = null;
+        if (this.b) {
+            ku1Var.Ta = false;
         }
+        aVar = ((e) ku1Var).actionBar;
+        aVar.invalidate();
+        ku1Var.q1.invalidate();
+        pm.i3(new ko1(this, (byte) 6), 32L);
+        this.c.run();
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        int i;
+        super.onAnimationStart(animator);
+        i = ((e) this.d).currentAccount;
+        this.a = jq7.f(i).p(null, this.a, true);
     }
 }

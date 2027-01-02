@@ -1,31 +1,17 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class rhc extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public byte[] option;
-    public String text;
-
+public final class rhc extends ihc {
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messageReportOption";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.text = inputSerializedData.readString(z);
-        this.option = inputSerializedData.readByteArray(z);
+        return "inputMessagesFilterRoundVoice";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2030298073);
-        outputSerializedData.writeString(this.text);
-        outputSerializedData.writeByteArray(this.option);
+        outputSerializedData.writeInt32(2054952868);
     }
 }

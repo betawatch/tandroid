@@ -1,79 +1,67 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.e;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class u02 extends jw3 {
-    public final /* synthetic */ s12 g0;
+public final class u02 extends w02 {
+    public w8d b;
+    public efb c;
+    public final /* synthetic */ f12 d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u02(s12 s12Var, Context context, c12 c12Var, wue wueVar) {
-        super(context, c12Var, null, 1, true, wueVar);
-        this.g0 = s12Var;
+    public u02(f12 f12Var, Context context) {
+        super(context);
+        this.d = f12Var;
+        setWillNotDraw(false);
+        setFocusable(true);
+        setFocusableInTouchMode(true);
+        ave aveVar = f12Var.a;
+        r25 r25Var = new r25(context);
+        r25Var.d = aveVar;
+        r25Var.a0 = true;
+        TextView textView = r25Var.a;
+        textView.setTextSize(1, 11.0f);
+        textView.setPadding(pm.M(8.0f), 0, pm.M(8.0f), 0);
+        r25Var.b.setVisibility(8);
+        r25Var.b(false);
+        vf0 vf0Var = new vf0(context);
+        r25Var.c = vf0Var;
+        r25Var.addView(vf0Var, f2i.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        r25Var.x = eve.u0(eve.Ll, aveVar);
+        r25Var.s = eve.u0(eve.Jl, aveVar);
+        r25Var.w = eve.u0(eve.Kl, aveVar);
+        r25Var.a();
+        this.a = r25Var;
+        r25Var.getBackupImageView().a.k1 = new nw1((byte) 2);
+        addView(this.a, f2i.c(-1.0f, -1));
     }
 
-    @Override // jw3
-    public final void g() {
-        super.g();
-        w34 emojiView = getEmojiView();
-        if (emojiView != null) {
-            emojiView.A0 = false;
-            emojiView.z2 = false;
-            emojiView.setShouldDrawBackground(false);
-            emojiView.setBottomInset(this.g0.W.e);
-        }
-    }
-
-    @Override // jw3
-    public final void j(ActionMode actionMode, Menu menu) {
-        e eVar = this.g0.n1;
-        if (eVar instanceof wu1) {
-            wu1.M6(menu, ((wu1) eVar).h, true, true, true, true);
-        }
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        s12 s12Var = this.g0;
-        u02 u02Var = s12Var.b2;
-        if (!s12Var.D2) {
-            if (motionEvent.getX() <= u02Var.getEditText().getLeft() || motionEvent.getX() >= u02Var.getEditText().getRight() || motionEvent.getY() <= u02Var.getEditText().getTop() || motionEvent.getY() >= u02Var.getEditText().getBottom()) {
-                s12Var.z0(u02Var.getEditText(), false);
-            } else {
-                s12Var.z0(u02Var.getEditText(), true);
+    public final void a(boolean z) {
+        boolean z2 = this.c != null && (-this.b.id) == this.d.i2;
+        this.a.f(z2, z);
+        n39 x = this.a.getBackupImageView().getImageReceiver().x();
+        if (!z) {
+            if (x != null) {
+                x.stop();
+                x.P(false, 0.0f);
+                return;
             }
+            return;
         }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.g0.w1();
-    }
-
-    @Override // jw3
-    public final void r() {
-        this.g0.i1();
-    }
-
-    @Override // jw3
-    public final void t(int i, int i2) {
-        s12 s12Var = this.g0;
-        s12Var.w1();
-        if (s12Var.k1) {
-            s12Var.Z0(i2 > 2 && !TextUtils.isEmpty(getEditText().getText().toString().trim()));
+        if (!z2 || x == null) {
+            return;
         }
+        x.G(0);
+        x.L(-1);
+        x.P(false, 0.0f);
+        x.start();
     }
 
-    @Override // jw3
-    public final void x() {
-        this.g0.t3 = true;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a(false);
     }
 }

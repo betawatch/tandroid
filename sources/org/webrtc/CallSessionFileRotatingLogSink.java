@@ -2,12 +2,12 @@ package org.webrtc;
 
 import org.webrtc.Logging;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
 public class CallSessionFileRotatingLogSink {
     private final NativeLifecycleLock lifecycleLock;
 
-    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+    /* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
     interface Natives {
         long addSink(String str, int i, int i2);
 
@@ -20,7 +20,7 @@ public class CallSessionFileRotatingLogSink {
         if (str != null) {
             this.lifecycleLock = new NativeLifecycleLock("CallSessionFileRotatingLogSink", CallSessionFileRotatingLogSinkJni.get().addSink(str, i, severity.ordinal()));
         } else {
-            qf6.j("dirPath may not be null.");
+            ld6.l("dirPath may not be null.");
             throw null;
         }
     }
@@ -29,7 +29,7 @@ public class CallSessionFileRotatingLogSink {
         if (str != null) {
             return CallSessionFileRotatingLogSinkJni.get().getLogData(str);
         }
-        qf6.j("dirPath may not be null.");
+        ld6.l("dirPath may not be null.");
         return null;
     }
 
@@ -39,6 +39,6 @@ public class CallSessionFileRotatingLogSink {
     }
 
     public void dispose() {
-        this.lifecycleLock.dispose(new jn0((byte) 19));
+        this.lifecycleLock.dispose(new gn0((byte) 19));
     }
 }

@@ -1,50 +1,26 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vz9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b0a b;
+public final class vz9 extends z0a {
+    public final /* synthetic */ View U;
+    public final /* synthetic */ kxc V;
+    public final /* synthetic */ hm6 W;
 
-    public /* synthetic */ vz9(b0a b0aVar, byte b) {
-        this.a = b;
-        this.b = b0aVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vz9(hm6 hm6Var, Context context, t0a t0aVar, View view, n0a n0aVar, ave aveVar, View view2, kxc kxcVar) {
+        super((d1a) hm6Var.f, context, t0aVar, view, n0aVar, aveVar);
+        this.W = hm6Var;
+        this.U = view2;
+        this.V = kxcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        b0a b0aVar = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                ArrayList arrayList4 = new ArrayList();
-                int i = b0aVar.d;
-                le4.I(i).A(arrayList);
-                le4.I(i).S(arrayList2);
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    le4.I(i);
-                    if (le4.P(((z77) arrayList.get(i2)).k, false, true).exists()) {
-                        arrayList3.add((z77) arrayList.get(i2));
-                    }
-                }
-                for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                    le4.I(i);
-                    if (!le4.P(((z77) arrayList2.get(i3)).k, false, true).exists()) {
-                        arrayList4.add((z77) arrayList2.get(i3));
-                    }
-                }
-                pm.h3(new yy8(b0aVar, arrayList3, arrayList4, (byte) 22));
-                break;
-            default:
-                e eVar = b0aVar.K;
-                eVar.showDialog(new gq8(eVar, 2, false));
-                break;
-        }
+    @Override // z0a, android.app.Dialog, android.content.DialogInterface
+    public final void dismiss() {
+        super.dismiss();
+        ((d1a) this.W.f).b1 = null;
     }
 }

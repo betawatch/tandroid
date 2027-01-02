@@ -1,17 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class jl1 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public int d;
-    public int e = ws7.d4;
+public interface jl1 {
+    void a(float f, float f2, boolean z);
 
-    public jl1(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-    }
+    void invalidate();
 }

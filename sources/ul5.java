@@ -1,22 +1,13 @@
 // default package
 
-import java.util.Map;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class ul5 {
-    public final String a;
-    public final int b;
-    public final Map c;
-    public int d = -1;
+public interface ul5 extends IInterface {
+    void g(int i);
 
-    public ul5(int i, String str, Map map) {
-        this.a = str;
-        this.b = i;
-        this.c = map;
-    }
+    void i(int i);
 
-    public Map a() {
-        return this.c;
-    }
+    void j(hi8 hi8Var);
 }

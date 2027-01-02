@@ -1,13 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class kvg extends xcg {
-    public final oki b;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public kvg(oki okiVar) {
-        super((byte) 3, false);
-        attachInterface(this, "com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideServiceCallback");
-        this.b = okiVar;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class kvg extends e4 {
+    public static final Parcelable.Creator<kvg> CREATOR = new qtg((byte) 10);
+    public final int a;
+
+    public kvg(int i) {
+        this.a = i;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9i.r(parcel, 20293);
+        c9i.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        c9i.s(parcel, r);
     }
 }

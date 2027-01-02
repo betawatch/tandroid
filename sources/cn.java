@@ -8,13 +8,12 @@ import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.view.animation.OvershootInterpolator;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public class cn extends Drawable implements mn {
     public boolean H;
-    public y2b I;
+    public zxa I;
     public Integer J;
     public int K;
     public PorterDuffColorFilter L;
@@ -29,7 +28,7 @@ public class cn extends Drawable implements mn {
     public final un e;
     public final Drawable[] f;
     public View h;
-    public q5a n;
+    public d1a n;
     public final boolean r;
     public final int s;
     public int w;
@@ -40,13 +39,13 @@ public class cn extends Drawable implements mn {
     public cn(int i, int i2, View view, boolean z) {
         this.a = false;
         this.c = new OvershootInterpolator(2.0f);
-        t43 t43Var = t43.g;
-        un unVar = new un(300L, (View) null, t43Var);
+        q33 q33Var = q33.g;
+        un unVar = new un(300L, (View) null, q33Var);
         this.d = unVar;
-        un unVar2 = new un(300L, (View) null, t43Var);
+        un unVar2 = new un(300L, (View) null, q33Var);
         this.e = unVar2;
         this.f = new Drawable[2];
-        this.w = ws7.d4;
+        this.w = jq7.d4;
         this.O = new Rect();
         this.P = new b1(this, (byte) 19);
         unVar.a = view;
@@ -106,16 +105,16 @@ public class cn extends Drawable implements mn {
         float e = this.e.e(this.H);
         b1 b1Var = this.P;
         if (e > 0.0f) {
-            y2b y2bVar = this.I;
-            y2bVar.c.set(rect);
-            y2bVar.e();
+            zxa zxaVar = this.I;
+            zxaVar.c.set(rect);
+            zxaVar.e();
             this.I.d();
-            y2b y2bVar2 = this.I;
+            zxa zxaVar2 = this.I;
             Integer num = this.J;
-            y2bVar2.a(canvas, ave.q1(e, num == null ? -1 : num.intValue()));
-            sh2.e().a(15, b1Var);
+            zxaVar2.a(canvas, eve.q1(e, num == null ? -1 : num.intValue()));
+            wg2.e().a(15, b1Var);
         } else {
-            sh2.e().h(b1Var);
+            wg2.e().h(b1Var);
         }
         Drawable[] drawableArr = this.f;
         Drawable drawable = drawableArr[1];
@@ -200,7 +199,76 @@ public class cn extends Drawable implements mn {
         vmVar.u0(false);
     }
 
-    public final void g(Drawable drawable, boolean z) {
+    public final void g(dsb dsbVar, int i, boolean z) {
+        Drawable[] drawableArr = this.f;
+        Drawable drawable = drawableArr[0];
+        if ((drawable instanceof en) && dsbVar != null && ((en) drawable).h() == dsbVar.id) {
+            return;
+        }
+        un unVar = this.d;
+        if (z) {
+            unVar.f(true, 0.0f);
+            Drawable drawable2 = drawableArr[1];
+            if (drawable2 != null) {
+                if (drawable2 instanceof en) {
+                    ((en) drawable2).n(this);
+                }
+                drawableArr[1] = null;
+            }
+            drawableArr[1] = drawableArr[0];
+            if (dsbVar != null) {
+                Integer num = this.y;
+                en l = en.l(num != null ? num.intValue() : yhf.w0, i, dsbVar);
+                drawableArr[0] = l;
+                if (this.x) {
+                    l.a(this);
+                }
+            } else {
+                drawableArr[0] = null;
+            }
+        } else {
+            unVar.f(true, 1.0f);
+            boolean z2 = this.x;
+            if (z2) {
+                b();
+            }
+            if (dsbVar != null) {
+                Integer num2 = this.y;
+                drawableArr[0] = en.l(num2 != null ? num2.intValue() : yhf.w0, i, dsbVar);
+            } else {
+                drawableArr[0] = null;
+            }
+            if (z2) {
+                a();
+            }
+        }
+        this.J = null;
+        this.L = null;
+        this.K = 0;
+        f();
+        invalidate();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.s;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.s;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    public final void h(dsb dsbVar, boolean z) {
+        g(dsbVar, this.b, z);
+    }
+
+    public final void i(Drawable drawable, boolean z) {
         Drawable[] drawableArr = this.f;
         if (drawableArr[0] == drawable) {
             return;
@@ -235,75 +303,6 @@ public class cn extends Drawable implements mn {
         invalidate();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return this.s;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return this.s;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    public final void h(TLRPC.Document document, int i, boolean z) {
-        Drawable[] drawableArr = this.f;
-        Drawable drawable = drawableArr[0];
-        if ((drawable instanceof en) && document != null && ((en) drawable).h() == document.id) {
-            return;
-        }
-        un unVar = this.d;
-        if (z) {
-            unVar.f(true, 0.0f);
-            Drawable drawable2 = drawableArr[1];
-            if (drawable2 != null) {
-                if (drawable2 instanceof en) {
-                    ((en) drawable2).n(this);
-                }
-                drawableArr[1] = null;
-            }
-            drawableArr[1] = drawableArr[0];
-            if (document != null) {
-                Integer num = this.y;
-                en l = en.l(num != null ? num.intValue() : zhf.w0, i, document);
-                drawableArr[0] = l;
-                if (this.x) {
-                    l.a(this);
-                }
-            } else {
-                drawableArr[0] = null;
-            }
-        } else {
-            unVar.f(true, 1.0f);
-            boolean z2 = this.x;
-            if (z2) {
-                b();
-            }
-            if (document != null) {
-                Integer num2 = this.y;
-                drawableArr[0] = en.l(num2 != null ? num2.intValue() : zhf.w0, i, document);
-            } else {
-                drawableArr[0] = null;
-            }
-            if (z2) {
-                a();
-            }
-        }
-        this.J = null;
-        this.L = null;
-        this.K = 0;
-        f();
-        invalidate();
-    }
-
-    public final void i(TLRPC.Document document, boolean z) {
-        h(document, this.b, z);
-    }
-
     @Override // mn
     public void invalidate() {
         View view = this.h;
@@ -314,9 +313,9 @@ public class cn extends Drawable implements mn {
                 this.h.invalidate();
             }
         }
-        q5a q5aVar = this.n;
-        if (q5aVar != null) {
-            q5aVar.invalidate();
+        d1a d1aVar = this.n;
+        if (d1aVar != null) {
+            d1aVar.invalidate();
         }
         invalidateSelf();
     }
@@ -340,7 +339,7 @@ public class cn extends Drawable implements mn {
             }
             drawableArr[1] = drawableArr[0];
             Integer num = this.y;
-            en m = en.m(num != null ? num.intValue() : zhf.w0, j, null, b);
+            en m = en.m(num != null ? num.intValue() : yhf.w0, j, null, b);
             drawableArr[0] = m;
             if (this.x) {
                 m.a(this);
@@ -352,7 +351,7 @@ public class cn extends Drawable implements mn {
                 b();
             }
             Integer num2 = this.y;
-            drawableArr[0] = en.m(num2 != null ? num2.intValue() : zhf.w0, j, null, b);
+            drawableArr[0] = en.m(num2 != null ? num2.intValue() : yhf.w0, j, null, b);
             if (z2) {
                 a();
             }
@@ -401,19 +400,19 @@ public class cn extends Drawable implements mn {
         }
         if (z2) {
             if (this.I == null) {
-                this.I = new y2b(1, 8);
+                this.I = new zxa(1, 8);
             }
             this.H = z;
             invalidate();
             return;
         }
         this.H = z;
-        y2b y2bVar = this.I;
+        zxa zxaVar = this.I;
         if (z) {
-            if (y2bVar == null) {
-                this.I = new y2b(1, 8);
+            if (zxaVar == null) {
+                this.I = new zxa(1, 8);
             }
-        } else if (y2bVar != null) {
+        } else if (zxaVar != null) {
             this.I = null;
         }
         this.e.g(z, true);

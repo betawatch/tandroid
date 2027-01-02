@@ -1,107 +1,68 @@
 // default package
 
-import java.math.RoundingMode;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class yze {
-    public long a;
-    public long b;
-    public long c;
-    public final ThreadLocal d = new ThreadLocal();
+    public final String b;
+    public int a = 0;
+    public final ArrayList d = new ArrayList();
+    public final long c = System.currentTimeMillis();
 
-    public yze(long j) {
-        g(j);
+    public yze(String str) {
+        this.b = str;
     }
 
-    public final synchronized long a(long j) {
-        if (j == -9223372036854775807L) {
-            return -9223372036854775807L;
-        }
-        if (!f()) {
-            long j2 = this.a;
-            if (j2 == 9223372036854775806L) {
-                Long l = (Long) this.d.get();
-                l.getClass();
-                j2 = l.longValue();
+    public static void a(xze xzeVar) {
+        if (xzeVar != null) {
+            if (xzeVar.b < 0) {
+                yze yzeVar = xzeVar.e;
+                int i = yzeVar.a;
+                yzeVar.a = i - 1;
+                xzeVar.d = i;
             }
-            this.b = j2 - j;
-            notifyAll();
+            xzeVar.b = System.currentTimeMillis();
         }
-        this.c = j;
-        return j + this.b;
     }
 
-    public final synchronized long b(long j) {
-        if (j == -9223372036854775807L) {
-            return -9223372036854775807L;
-        }
-        long j2 = this.c;
-        if (j2 != -9223372036854775807L) {
-            String str = pjf.a;
-            long g0 = pjf.g0(j2, 90000L, 1000000L, RoundingMode.DOWN);
-            long j3 = (4294967296L + g0) / 8589934592L;
-            long j4 = ((j3 - 1) * 8589934592L) + j;
-            long j5 = (j3 * 8589934592L) + j;
-            j = Math.abs(j4 - g0) < Math.abs(j5 - g0) ? j4 : j5;
-        }
-        long j6 = j;
-        String str2 = pjf.a;
-        return a(pjf.g0(j6, 1000000L, 90000L, RoundingMode.DOWN));
-    }
-
-    public final synchronized long c(long j) {
-        if (j == -9223372036854775807L) {
-            return -9223372036854775807L;
-        }
-        long j2 = this.c;
-        if (j2 != -9223372036854775807L) {
-            String str = pjf.a;
-            long g0 = pjf.g0(j2, 90000L, 1000000L, RoundingMode.DOWN);
-            long j3 = g0 / 8589934592L;
-            Long.signum(j3);
-            long j4 = (j3 * 8589934592L) + j;
-            j = j4 >= g0 ? j4 : ((j3 + 1) * 8589934592L) + j;
-        }
-        long j5 = j;
-        String str2 = pjf.a;
-        return a(pjf.g0(j5, 1000000L, 90000L, RoundingMode.DOWN));
-    }
-
-    public final synchronized long d() {
-        long j;
-        j = this.a;
-        if (j == Long.MAX_VALUE || j == 9223372036854775806L) {
-            j = -9223372036854775807L;
-        }
-        return j;
-    }
-
-    public final synchronized long e() {
-        return this.b;
-    }
-
-    public final synchronized boolean f() {
-        return this.b != -9223372036854775807L;
-    }
-
-    public final synchronized void g(long j) {
-        this.a = j;
-        this.b = j == Long.MAX_VALUE ? 0L : -9223372036854775807L;
-        this.c = -9223372036854775807L;
-    }
-
-    public final synchronized void h(long j, boolean z) {
-        a7i.q(this.a == 9223372036854775806L);
-        if (f()) {
-            return;
-        }
-        if (z) {
-            this.d.set(Long.valueOf(j));
-        } else {
-            while (!f()) {
-                wait();
+    public static void b(yze yzeVar) {
+        if (yzeVar != null) {
+            ArrayList arrayList = yzeVar.d;
+            long currentTimeMillis = System.currentTimeMillis() - yzeVar.c;
+            StringBuilder sb = new StringBuilder(yzeVar.b);
+            sb.append(" total=");
+            sb.append(currentTimeMillis);
+            sb.append("ms\n");
+            for (int i = 0; i < arrayList.size(); i++) {
+                if (arrayList.get(i) != null) {
+                    sb.append("#");
+                    sb.append(i);
+                    int i2 = ((xze) arrayList.get(i)).d;
+                    for (int i3 = 0; i3 < i2; i3++) {
+                        sb.append(" ");
+                    }
+                    sb.append(" ");
+                    sb.append(arrayList.get(i));
+                    sb.append("\n");
+                }
             }
+            xc4.b(sb.toString());
         }
+    }
+
+    public static void c(yze yzeVar, String str) {
+        if (yzeVar != null) {
+            yzeVar.d.add(new wze(yzeVar, str));
+        }
+    }
+
+    public static xze d(yze yzeVar, String str) {
+        if (yzeVar == null) {
+            return null;
+        }
+        xze xzeVar = new xze(yzeVar, str);
+        yzeVar.d.add(xzeVar);
+        return xzeVar;
     }
 }

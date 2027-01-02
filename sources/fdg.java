@@ -1,80 +1,94 @@
 // default package
 
-import java.util.ListIterator;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class fdg extends vgf implements ListIterator {
-    public final int b;
-    public int c;
-    public final hdg d;
+public final class fdg extends adg implements Set, j$.util.Set {
+    public static final Object[] w;
+    public static final fdg x;
+    public transient edg n;
+    public final transient Object[] r;
+    public final transient Object[] s;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fdg(hdg hdgVar, int i) {
-        super((byte) 1);
-        int size = hdgVar.size();
-        if (i < 0 || i > size) {
-            lq3.d(gfi.c(i, size, "index"));
-            throw null;
+    static {
+        Object[] objArr = new Object[0];
+        w = objArr;
+        x = new fdg(objArr, objArr);
+    }
+
+    public fdg(Object[] objArr, Object[] objArr2) {
+        super((byte) 0);
+        this.r = objArr;
+        this.s = objArr2;
+    }
+
+    @Override // adg
+    public final int c(Object[] objArr) {
+        System.arraycopy(this.r, 0, objArr, 0, 0);
+        return 0;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj == null) {
+            return false;
         }
-        this.b = size;
-        this.c = i;
-        this.d = hdgVar;
+        int length = this.s.length;
+        return false;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            c85.o();
-            return null;
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            c85.o();
-            return null;
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (set.size() == 0) {
+                    return containsAll(set);
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
         }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
+        return false;
     }
 
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
+    @Override // adg
+    public final int g() {
+        return 0;
     }
 
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // adg
+    public final int h() {
+        return 0;
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return 0;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        edg edgVar = this.n;
+        if (edgVar == null) {
+            bdg bdgVar = ddg.n;
+            edgVar = edg.s;
+            this.n = edgVar;
+        }
+        return edgVar.listIterator(0);
+    }
+
+    @Override // adg
+    public final Object[] k() {
+        return this.r;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return 0;
     }
 }

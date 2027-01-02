@@ -1,39 +1,47 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class s5c extends n5c {
-    @Override // n5c, org.telegram.tgnet.TLObject
+public final class s5c extends r5c {
+    public long amount;
+    public String currency;
+    private int flags;
+    public String phone_code_hash;
+    public String phone_number;
+    public int premium_days;
+    public boolean restore;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "inputStorePaymentAuthCode";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z) & (-257);
-        this.reply_to_msg_id = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.top_msg_id = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.reply_to_peer_id = h4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.quote_text = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.quote_entities = Vector.deserialize(inputSerializedData, new u27((byte) 28), z);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.quote_offset = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.monoforum_peer_id = h4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.todo_item_id = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 128)) {
-            this.poll_option = inputSerializedData.readByteArray(z);
-        }
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.restore = TLObject.hasFlag(readInt32, 1);
+        this.phone_number = inputSerializedData.readString(z);
+        this.phone_code_hash = inputSerializedData.readString(z);
+        this.premium_days = inputSerializedData.readInt32(z);
+        this.currency = inputSerializedData.readString(z);
+        this.amount = inputSerializedData.readInt64(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1069645911);
+        int flag = TLObject.setFlag(this.flags, 1, this.restore);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.phone_number);
+        outputSerializedData.writeString(this.phone_code_hash);
+        outputSerializedData.writeInt32(this.premium_days);
+        outputSerializedData.writeString(this.currency);
+        outputSerializedData.writeInt64(this.amount);
     }
 }

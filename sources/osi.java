@@ -1,153 +1,172 @@
 // default package
 
+import j$.util.DesugarCollections;
+import java.nio.charset.Charset;
+import java.util.AbstractList;
+import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Iterator;
+import java.util.Collections;
 import java.util.List;
-import java.util.ListIterator;
 import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class osi extends pmg implements List, RandomAccess {
-    public static final xpi f = new xpi(xui.r, 0);
+public final class osi extends jqi implements RandomAccess, qsi {
+    public final List b;
 
-    public static xui m(int i, Object[] objArr) {
-        return i == 0 ? xui.r : new xui(i, objArr);
+    static {
+        new osi();
     }
 
-    @Override // java.util.List
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public osi(int i) {
+        super(true);
+        ArrayList arrayList = new ArrayList(i);
+        this.b = arrayList;
     }
 
-    @Override // java.util.List
+    @Override // java.util.AbstractList, java.util.List
+    public final /* bridge */ /* synthetic */ void add(int i, Object obj) {
+        c();
+        this.b.add(i, (String) obj);
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // jqi, java.util.AbstractList, java.util.List
     public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
+        c();
+        if (collection instanceof qsi) {
+            collection = ((qsi) collection).zzh();
+        }
+        boolean addAll = this.b.addAll(i, collection);
+        ((AbstractList) this).modCount++;
+        return addAll;
     }
 
-    @Override // pmg
-    public int c(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
+    @Override // qsi
+    public final Object b(int i) {
+        return this.b.get(i);
+    }
+
+    @Override // jqi, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final void clear() {
+        c();
+        this.b.clear();
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    /* renamed from: g, reason: merged with bridge method [inline-methods] */
+    public final String get(int i) {
+        String str;
+        List list = this.b;
+        Object obj = list.get(i);
+        if (obj instanceof String) {
+            return (String) obj;
         }
-        return size;
+        if (!(obj instanceof vqi)) {
+            byte[] bArr = (byte[]) obj;
+            String str2 = new String(bArr, csi.a);
+            njf njfVar = gui.a;
+            int length = bArr.length;
+            njfVar.getClass();
+            if (njf.a(length, bArr)) {
+                list.set(i, str2);
+            }
+            return str2;
+        }
+        vqi vqiVar = (vqi) obj;
+        Charset charset = csi.a;
+        if (vqiVar.h() == 0) {
+            str = "";
+        } else {
+            str = new String(vqiVar.b, 0, vqiVar.h(), charset);
+        }
+        int h = vqiVar.h();
+        byte[] bArr2 = vqiVar.b;
+        gui.a.getClass();
+        if (njf.a(h, bArr2)) {
+            list.set(i, str);
+        }
+        return str;
+    }
+
+    @Override // jqi, java.util.AbstractList, java.util.List
+    public final Object remove(int i) {
+        c();
+        Object remove = this.b.remove(i);
+        ((AbstractList) this).modCount++;
+        if (remove instanceof String) {
+            return (String) remove;
+        }
+        if (!(remove instanceof vqi)) {
+            return new String((byte[]) remove, csi.a);
+        }
+        vqi vqiVar = (vqi) remove;
+        Charset charset = csi.a;
+        if (vqiVar.h() == 0) {
+            return "";
+        }
+        return new String(vqiVar.b, 0, vqiVar.h(), charset);
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object set(int i, Object obj) {
+        c();
+        Object obj2 = this.b.set(i, (String) obj);
+        if (obj2 instanceof String) {
+            return (String) obj2;
+        }
+        if (!(obj2 instanceof vqi)) {
+            return new String((byte[]) obj2, csi.a);
+        }
+        vqi vqiVar = (vqi) obj2;
+        Charset charset = csi.a;
+        if (vqiVar.h() == 0) {
+            return "";
+        }
+        return new String(vqiVar.b, 0, vqiVar.h(), charset);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return indexOf(obj) >= 0;
+    public final int size() {
+        return this.b.size();
     }
 
-    @Override // java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        Object next;
-        Object next2;
-        int i;
-        if (obj == this) {
-            return true;
+    @Override // qsi
+    public final qsi zzd() {
+        return this.a ? new cui(this) : this;
+    }
+
+    @Override // bsi
+    public final bsi zzg(int i) {
+        List list = this.b;
+        if (i < list.size()) {
+            r28.d();
+            return null;
         }
-        if (obj instanceof List) {
-            List list = (List) obj;
-            int size = size();
-            if (size == list.size()) {
-                if (list instanceof RandomAccess) {
-                    for (0; i < size; i + 1) {
-                        Object obj2 = get(i);
-                        Object obj3 = list.get(i);
-                        i = (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) ? i + 1 : 0;
-                    }
-                    return true;
-                }
-                xpi listIterator = listIterator(0);
-                Iterator it = list.iterator();
-                while (true) {
-                    if (listIterator.hasNext()) {
-                        if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
-                            break;
-                        }
-                    } else if (!it.hasNext()) {
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
+        ArrayList arrayList = new ArrayList(i);
+        arrayList.addAll(list);
+        return new osi(arrayList);
     }
 
-    @Override // java.util.Collection, java.util.List
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
+    @Override // qsi
+    public final List zzh() {
+        return DesugarCollections.unmodifiableList(this.b);
     }
 
-    @Override // java.util.List
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
-        }
-        return -1;
+    public osi(ArrayList arrayList) {
+        super(true);
+        this.b = arrayList;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final /* synthetic */ Iterator iterator() {
-        return listIterator(0);
+    public osi() {
+        super(false);
+        this.b = Collections.EMPTY_LIST;
     }
 
-    @Override // java.util.List
-    /* renamed from: l */
-    public osi subList(int i, int i2) {
-        nli.b(i, i2, size());
-        int i3 = i2 - i;
-        return i3 == size() ? this : i3 == 0 ? xui.r : new qri(this, i, i3);
-    }
-
-    @Override // java.util.List
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    @Override // java.util.List
-    public final /* synthetic */ ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    /* renamed from: n, reason: merged with bridge method [inline-methods] */
-    public final xpi listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            return isEmpty() ? f : new xpi(this, i);
-        }
-        lq3.d(nli.c(i, size, "index"));
-        return null;
-    }
-
-    @Override // java.util.List
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // jqi, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean addAll(Collection collection) {
+        return addAll(this.b.size(), collection);
     }
 }

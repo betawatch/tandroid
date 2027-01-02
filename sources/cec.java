@@ -1,68 +1,55 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class cec extends gac {
-    public boolean accepted;
-    public String dapp_name;
-    public boolean declined;
-    public int expires;
-    public long session_id;
-    public String topic;
-    public String trace_id;
+public abstract class cec extends TLObject {
+    public int channel_post;
+    public int date;
+    public int flags;
+    public ylc from_id;
+    public String from_name;
+    public boolean imported;
+    public String post_author;
+    public String psa_type;
+    public int saved_date;
+    public ylc saved_from_id;
+    public int saved_from_msg_id;
+    public String saved_from_name;
+    public ylc saved_from_peer;
+    public boolean saved_out;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "messageActionWalletTonConnectRequest";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.accepted = TLObject.hasFlag(readInt32, 4);
-        this.declined = TLObject.hasFlag(this.flags, 8);
-        this.session_id = inputSerializedData.readInt64(z);
-        this.expires = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.topic = inputSerializedData.readString(z);
+    public static cec TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tL_messageFwdHeader_layer68;
+        switch (i) {
+            case TLRPC.TL_messageFwdHeader_layer68.constructor /* -947462709 */:
+                tL_messageFwdHeader_layer68 = new TLRPC.TL_messageFwdHeader_layer68();
+                break;
+            case TLRPC.TL_messageFwdHeader_layer112.constructor /* -332168592 */:
+                tL_messageFwdHeader_layer68 = new TLRPC.TL_messageFwdHeader_layer112();
+                break;
+            case TLRPC.TL_messageFwdHeader_layer72.constructor /* -85986132 */:
+                tL_messageFwdHeader_layer68 = new TLRPC.TL_messageFwdHeader_layer72();
+                break;
+            case TLRPC.TL_messageFwdHeader_layer118.constructor /* 893020267 */:
+                tL_messageFwdHeader_layer68 = new TLRPC.TL_messageFwdHeader_layer118();
+                break;
+            case dec.constructor /* 1313731771 */:
+                tL_messageFwdHeader_layer68 = new dec();
+                break;
+            case TLRPC.TL_messageFwdHeader_layer96.constructor /* 1436466797 */:
+                tL_messageFwdHeader_layer68 = new TLRPC.TL_messageFwdHeader_layer96();
+                break;
+            case 1601666510:
+                tL_messageFwdHeader_layer68 = new eec();
+                break;
+            default:
+                tL_messageFwdHeader_layer68 = null;
+                break;
         }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.trace_id = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.dapp_name = inputSerializedData.readString(z);
-        }
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1773716671);
-        int flag = TLObject.setFlag(this.flags, 4, this.accepted);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 8, this.declined);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 1, this.topic != null);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 2, this.trace_id != null);
-        this.flags = flag4;
-        int flag5 = TLObject.setFlag(flag4, 16, this.dapp_name != null);
-        this.flags = flag5;
-        outputSerializedData.writeInt32(flag5);
-        outputSerializedData.writeInt64(this.session_id);
-        outputSerializedData.writeInt32(this.expires);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.topic);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.trace_id);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            outputSerializedData.writeString(this.dapp_name);
-        }
+        return (cec) TLObject.TLdeserialize("MessageFwdHeader", tL_messageFwdHeader_layer68, inputSerializedData, i, z);
     }
 }

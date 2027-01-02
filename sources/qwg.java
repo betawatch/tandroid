@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class qwg implements lw7 {
-    public static final qwg a = new qwg();
+public final class qwg {
+    public static final qwg c;
+    public static final qwg d;
+    public final boolean a;
+    public final RuntimeException b;
 
     static {
-        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)), 3)));
+        if (hxg.f) {
+            d = null;
+            c = null;
+        } else {
+            d = new qwg(false, null);
+            c = new qwg(true, null);
+        }
     }
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public qwg(boolean z, RuntimeException runtimeException) {
+        this.a = z;
+        this.b = runtimeException;
     }
 }

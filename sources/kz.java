@@ -2,34 +2,48 @@
 
 import android.os.Build;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class kz extends ybg {
-    public final /* synthetic */ byte M;
-    public final /* synthetic */ Object N;
+public final class kz extends jag {
+    public final /* synthetic */ sz g;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ kz(Object obj, Runnable runnable, byte b) {
-        super(runnable);
-        this.M = b;
-        this.N = obj;
+    public kz(sz szVar, pz pzVar) {
+        super(pzVar);
+        this.g = szVar;
     }
 
-    @Override // ybg
-    public final qbg b(qbg qbgVar) {
-        byte b = this.M;
-        Object obj = this.N;
-        switch (b) {
-            case 0:
-                if (qbgVar == null || ((tz) obj).i(qbgVar)) {
-                    return qbgVar;
-                }
-                int i = Build.VERSION.SDK_INT;
-                gbg fbgVar = i >= 34 ? new fbg(qbgVar) : i >= 30 ? new ebg(qbgVar) : i >= 29 ? new dbg(qbgVar) : new cbg(qbgVar);
-                fbgVar.c(8, ut5.e);
-                return fbgVar.b();
-            default:
-                return ((wu1) obj).a7(qbgVar);
+    @Override // jag
+    public final void b(xag xagVar) {
+        if ((xagVar.a.c() & 8) != 0) {
+            sz szVar = this.g;
+            szVar.X = false;
+            szVar.b.removeCallbacks(szVar.Y);
         }
+        super.b(xagVar);
+    }
+
+    @Override // jag
+    public final void c(xag xagVar) {
+        sz szVar = this.g;
+        iz izVar = szVar.Y;
+        pz pzVar = szVar.b;
+        if (Build.VERSION.SDK_INT < 30 || (xagVar.a.c() & 8) == 0) {
+            return;
+        }
+        szVar.X = true;
+        pzVar.removeCallbacks(izVar);
+        pzVar.postDelayed(izVar, 150L);
+    }
+
+    @Override // jag
+    public final lq8 e(xag xagVar, lq8 lq8Var) {
+        if ((xagVar.a.c() & 8) != 0) {
+            sz szVar = this.g;
+            szVar.X = false;
+            szVar.b.removeCallbacks(szVar.Y);
+        }
+        super.e(xagVar, lq8Var);
+        return lq8Var;
     }
 }

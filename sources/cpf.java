@@ -1,56 +1,18 @@
 // default package
 
-import android.view.Surface;
-import java.util.List;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public interface cpf {
-    Surface a();
+public final class cpf extends i13 {
+    public final r18 b;
+    public final r18 c;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public int g;
 
-    void b();
-
-    void c(float f);
-
-    boolean d();
-
-    void e();
-
-    void f(Surface surface, ypa ypaVar);
-
-    boolean g(long j, apf apfVar);
-
-    void h();
-
-    void i();
-
-    void j(long j);
-
-    void k(int i);
-
-    void l();
-
-    boolean m(qq4 qq4Var);
-
-    void n(boolean z);
-
-    void o(List list);
-
-    void p(long j, long j2);
-
-    void q(boolean z);
-
-    boolean r(boolean z);
-
-    void release();
-
-    void s(jmf jmfVar);
-
-    boolean t();
-
-    void u(int i, long j, qq4 qq4Var, List list);
-
-    void v();
-
-    void w(ej4 ej4Var);
+    public cpf(p8f p8fVar) {
+        super(p8fVar);
+        this.b = new r18(dpg.a);
+        this.c = new r18(4);
+    }
 }

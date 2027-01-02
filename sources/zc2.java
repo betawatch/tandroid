@@ -1,32 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zc2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ed2 b;
+    public final /* synthetic */ hd2 b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ zc2(ed2 ed2Var, byte b) {
+    public /* synthetic */ zc2(hd2 hd2Var, long j, byte b) {
         this.a = b;
-        this.b = ed2Var;
+        this.b = hd2Var;
+        this.c = j;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ed2 ed2Var = this.b;
+        long j = this.c;
+        hd2 hd2Var = this.b;
         switch (b) {
             case 0:
-                ws7.f(ed2Var.C.a).k(ws7.x2, Long.valueOf(ed2Var.c), Long.valueOf(ed2Var.b.id), Boolean.FALSE);
+                hd2Var.n = j;
+                hd2Var.r = true;
+                hd2Var.j0();
                 break;
-            case 1:
-                ed2Var.E = false;
-                ed2Var.d();
-                ws7.f(ed2Var.C.a).k(ws7.D2, new Object[0]);
-                break;
-            case 2:
             default:
-                ed2Var.e();
+                hd2Var.p0(j);
                 break;
         }
     }

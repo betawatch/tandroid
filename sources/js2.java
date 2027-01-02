@@ -1,31 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class js2 extends is2 {
-    public double d;
-    public double e;
-    public double f;
-    public double g;
+import android.os.Bundle;
 
-    public final ks2 u(oh2 oh2Var) {
-        double d = this.d;
-        r(d >= this.e && d <= this.f, Double.valueOf(d));
-        ks2 ks2Var = new ks2(s(), this.d, this.e, this.f, this.g, this.a);
-        q(oh2Var, ks2Var);
-        return ks2Var;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class js2 {
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public final int a;
+    public final int b;
+    public final String c;
+    public final int d;
+    public final Bundle e;
+
+    static {
+        String str = ojf.a;
+        f = "0";
+        g = "1";
+        h = "2";
+        i = "3";
+        j = "4";
+        k = "5";
     }
 
-    public final void v(double d) {
-        if (d >= 0.0d) {
-            this.g = d;
-        } else {
-            throw new IllegalArgumentException("precision " + d);
+    public js2(int i2, int i3, String str, int i4, Bundle bundle, int i5) {
+        this.a = i2;
+        this.b = i3;
+        this.c = str;
+        this.d = i4;
+        this.e = bundle;
+    }
+
+    public static js2 a(Bundle bundle) {
+        int i2 = bundle.getInt(f, 0);
+        int i3 = bundle.getInt(j, 0);
+        String string = bundle.getString(g);
+        string.getClass();
+        String str = h;
+        d7i.f(bundle.containsKey(str));
+        int i4 = bundle.getInt(str);
+        Bundle bundle2 = bundle.getBundle(i);
+        int i5 = bundle.getInt(k, 0);
+        if (bundle2 == null) {
+            bundle2 = Bundle.EMPTY;
         }
-    }
-
-    public final void w() {
-        this.e = 0.0d;
-        this.f = Double.MAX_VALUE;
+        return new js2(i2, i3, string, i4, bundle2, i5);
     }
 }

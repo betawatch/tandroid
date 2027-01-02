@@ -1,28 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class w0g implements qu3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b1g b;
+import android.content.Context;
+import android.view.MotionEvent;
 
-    public /* synthetic */ w0g(b1g b1gVar, byte b) {
-        this.a = b;
-        this.b = b1gVar;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class w0g extends gm3 {
+    public final /* synthetic */ x0g P;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w0g(x0g x0gVar, Context context) {
+        super(context);
+        this.P = x0gVar;
     }
 
-    @Override // qu3
-    public final void a(ata ataVar, float f, float f2) {
-        byte b = this.a;
-        b1g b1gVar = this.b;
-        switch (b) {
-            case 0:
-                b1gVar.c.setScaleX(f);
-                b1gVar.c.setScaleY(f);
-                break;
-            default:
-                b1gVar.T = f2;
-                break;
-        }
+    @Override // gm3, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return !this.P.y && super.onTouchEvent(motionEvent);
     }
 }

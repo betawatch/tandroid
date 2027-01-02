@@ -1,15 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class ofb {
-    public final int a;
-    public final CharSequence b;
-    public final int c;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnum;
+import org.telegram.tgnet.TLObject;
 
-    public ofb(int i, int i2, CharSequence charSequence) {
-        this.a = i;
-        this.b = charSequence;
-        this.c = i2;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public enum ofb implements TLEnum {
+    a(-1020528102),
+    b(2080104188),
+    c(84480319),
+    d(-247016673),
+    e(2104224014);
+
+    public final int constructor;
+
+    ofb(int i) {
+        this.constructor = i;
+    }
+
+    @Override // org.telegram.tgnet.TLEnum
+    public final /* synthetic */ boolean is(TLObject tLObject) {
+        return dja.b(this, tLObject);
+    }
+
+    @Override // org.telegram.tgnet.TLEnum
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

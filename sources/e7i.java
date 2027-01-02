@@ -1,12 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class e7i {
-    public static void a(Object obj, String str) {
+public final class e7i implements vt7 {
+    public static final e7i a = new e7i();
+
+    static {
+        zlg.o(zlg.i(ovg.class, zlg.m(zlg.i(ovg.class, zlg.m(zlg.i(ovg.class, zlg.m(zlg.i(ovg.class, zlg.m(zlg.i(ovg.class, new jtg(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
         if (obj != null) {
-            return;
+            throw new ClassCastException();
         }
-        scg.i(str);
+        throw null;
     }
 }

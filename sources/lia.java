@@ -1,56 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class lia extends zef {
-    public static final /* synthetic */ int b = 0;
+public final class lia {
+    public static final lia a;
+    public static final lia b;
+    public static final /* synthetic */ lia[] c;
 
     static {
-        zef.h(new lia());
+        lia liaVar = new lia("DEFAULT", 0);
+        a = liaVar;
+        lia liaVar2 = new lia("RECORDING", 1);
+        b = liaVar2;
+        c = new lia[]{liaVar, liaVar2};
     }
 
-    public static aff i(vr6 vr6Var, zjf zjfVar) {
-        aff M = aff.M(lia.class);
-        M.H = vr6Var;
-        M.I = zjfVar;
-        return M;
+    public static lia valueOf(String str) {
+        return (lia) Enum.valueOf(lia.class, str);
     }
 
-    @Override // zef
-    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
-        mia miaVar = (mia) view;
-        Object obj = affVar.H;
-        if (obj instanceof z77) {
-            miaVar.f((z77) obj, z);
-        } else if (obj instanceof vr6) {
-            vr6 vr6Var = (vr6) obj;
-            miaVar.setTag(vr6Var);
-            miaVar.f(vr6Var.e, z);
-        }
-        Object obj2 = affVar.I;
-        if (obj2 instanceof zjf) {
-            miaVar.setNeedPlayMessageListener((zjf) obj2);
-        }
-        miaVar.e(affVar.e, false);
-    }
-
-    @Override // zef
-    public final boolean c(aff affVar, aff affVar2) {
-        return affVar.d == affVar2.d && affVar.H == affVar2.H;
-    }
-
-    @Override // zef
-    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
-        mia miaVar = new mia(0, wueVar, context);
-        miaVar.setCheckForButtonPress(true);
-        return miaVar;
-    }
-
-    @Override // zef
-    public final boolean e(aff affVar, aff affVar2) {
-        return affVar.d == affVar2.d && affVar.H == affVar2.H;
+    public static lia[] values() {
+        return (lia[]) c.clone();
     }
 }

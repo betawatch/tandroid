@@ -1,21 +1,21 @@
 // default package
 
-import java.util.concurrent.locks.AbstractOwnableSynchronizer;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class opi extends AbstractOwnableSynchronizer implements Runnable {
-    public final idf a;
+public final class opi implements IInterface {
+    public final IBinder a;
+    public final String b;
 
-    public /* synthetic */ opi(idf idfVar) {
-        this.a = idfVar;
+    public opi(IBinder iBinder, String str) {
+        this.a = iBinder;
+        this.b = str;
     }
 
-    public final String toString() {
-        return this.a.toString();
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

@@ -3,9 +3,9 @@
 import j$.util.Objects;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class xp extends fp5 {
+public final class xp extends hn5 {
     public final String b;
     public final String c;
     public final short d;
@@ -20,9 +20,9 @@ public final class xp extends fp5 {
         this.e = bArr;
     }
 
-    @Override // fp5, gj7
-    public final void b(cx6 cx6Var) {
-        cx6Var.a(this.d, this.e);
+    @Override // hn5, rg7
+    public final void b(vu6 vu6Var) {
+        vu6Var.a(this.d, this.e);
     }
 
     public final boolean equals(Object obj) {
@@ -37,12 +37,12 @@ public final class xp extends fp5 {
     }
 
     public final int hashCode() {
-        int k = os2.k((527 + this.d) * 31, 31, this.b);
+        int k = sr2.k((527 + this.d) * 31, 31, this.b);
         String str = this.c;
         return Arrays.hashCode(this.e) + ((k + (str != null ? str.hashCode() : 0)) * 31);
     }
 
-    @Override // fp5
+    @Override // hn5
     public final String toString() {
         return this.a + ": mimeType=" + this.b + ", description=" + this.c;
     }

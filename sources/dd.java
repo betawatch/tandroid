@@ -10,9 +10,9 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class dd implements y57 {
+public final class dd implements o37 {
     public final zc H;
     public String I;
     public final ArrayList J;
@@ -30,9 +30,9 @@ public final class dd implements y57 {
     public final ArrayList V;
     public final int a;
     public final View b;
-    public final yoa c;
-    public final wue d;
-    public final hm2 e;
+    public final bka c;
+    public final ave d;
+    public final ll2 e;
     public final ActionBarPopupWindow$ActionBarPopupWindowLayout f;
     public boolean h;
     public Drawable n;
@@ -42,13 +42,13 @@ public final class dd implements y57 {
     public ViewTreeObserver x;
     public final oc y;
 
-    public dd(int i, View view, hm2 hm2Var, wue wueVar) {
+    public dd(int i, View view, ll2 ll2Var, ave aveVar) {
         this.a = i;
         this.b = view;
-        this.e = hm2Var;
-        this.c = (yoa) hm2Var.b;
-        this.d = wueVar;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(0, 4, wueVar, view.getContext());
+        this.e = ll2Var;
+        this.c = (bka) ll2Var.b;
+        this.d = aveVar;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(0, 4, aveVar, view.getContext());
         this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
         this.J = new ArrayList();
         this.K = "";
@@ -60,34 +60,34 @@ public final class dd implements y57 {
         this.y = oc.c(i);
         zc zcVar = new zc(this, view.getContext());
         this.H = zcVar;
-        actionBarPopupWindow$ActionBarPopupWindowLayout.a(zcVar, g2i.o(ws7.m4, -2));
+        actionBarPopupWindow$ActionBarPopupWindowLayout.a(zcVar, f2i.o(jq7.m4, -2));
     }
 
-    public static tfd e(String str, ArrayList arrayList) {
+    public static wfd e(String str, ArrayList arrayList) {
         for (int i = 0; i < arrayList.size(); i++) {
-            if (TextUtils.equals(((tfd) arrayList.get(i)).id, str)) {
-                return (tfd) arrayList.get(i);
+            if (TextUtils.equals(((wfd) arrayList.get(i)).id, str)) {
+                return (wfd) arrayList.get(i);
             }
         }
         return null;
     }
 
-    @Override // y57
+    @Override // o37
     public final boolean a() {
         return false;
     }
 
-    @Override // y57
-    public final void b(yoa yoaVar, t7 t7Var) {
+    @Override // o37
+    public final void b(bka bkaVar, t7 t7Var) {
         boolean z;
         boolean z2 = this.h;
-        boolean z3 = yoaVar != null;
+        boolean z3 = bkaVar != null;
         this.h = z3;
         float f = z3 ? 0.0f : 1.0f;
         View view = this.b;
         view.setAlpha(f);
         int i = wc.h;
-        if (ave.q1(0.06f, ave.u0(ave.Fe, this.d)) != 0 && (z = this.h) != z2) {
+        if (eve.q1(0.06f, eve.u0(eve.Fe, this.d)) != 0 && (z = this.h) != z2) {
             if (z) {
                 this.n = view.getBackground();
                 view.setBackground(null);
@@ -125,148 +125,148 @@ public final class dd implements y57 {
         zcVar.a.clearFocus();
     }
 
-    @Override // y57
+    @Override // o37
     public final boolean c(t7 t7Var, RectF rectF) {
         View view = this.b;
         rectF.set(0.0f, 0.0f, view.getWidth(), view.getHeight());
         return true;
     }
 
-    @Override // y57
+    @Override // o37
     public final boolean d() {
         return true;
     }
 
-    @Override // y57
+    @Override // o37
     public final boolean f() {
         return false;
     }
 
-    @Override // y57
+    @Override // o37
     public final boolean g(t7 t7Var) {
         return false;
     }
 
-    @Override // y57
+    @Override // o37
     public final int getButtonsGlassBackgroundColor() {
-        return ((ar1) this.e.f).j();
+        return ((tq1) this.e.f).m();
     }
 
-    @Override // y57
-    public final um0 getButtonsGlassColorProvider() {
-        return (ar1) this.e.f;
+    @Override // o37
+    public final rm0 getButtonsGlassColorProvider() {
+        return (tq1) this.e.f;
     }
 
-    @Override // y57
+    @Override // o37
     public final int getMenuAnchorTint() {
         int i = wc.h;
-        return ave.q1(0.06f, ave.u0(ave.Fe, this.d));
+        return eve.q1(0.06f, eve.u0(eve.Fe, this.d));
     }
 
-    @Override // y57
+    @Override // o37
     public final int getMenuDimAlpha() {
         return 51;
     }
 
-    @Override // y57
+    @Override // o37
     public final int getMenuExtraBelow() {
         return 0;
     }
 
-    @Override // y57
-    public final um0 getMenuGlassColorProvider() {
-        return (um0) this.e.e;
+    @Override // o37
+    public final rm0 getMenuGlassColorProvider() {
+        return (rm0) this.e.e;
     }
 
-    @Override // y57
+    @Override // o37
     public final View getMenuHostView() {
         return this.b;
     }
 
-    @Override // y57
+    @Override // o37
     public final int getMenuLiftedClipTop() {
         return 0;
     }
 
-    @Override // y57
+    @Override // o37
     public final View getMenuLiftedView() {
         return null;
     }
 
-    @Override // y57
+    @Override // o37
     public final int getMenuMaxHeight() {
         return 0;
     }
 
-    @Override // y57
-    public final wue getMenuResourcesProvider() {
+    @Override // o37
+    public final ave getMenuResourcesProvider() {
         return this.d;
     }
 
-    @Override // y57
+    @Override // o37
     public final int getMenuRise() {
         return 0;
     }
 
-    @Override // y57
+    @Override // o37
     public final int getMenuShiftX() {
         return 0;
     }
 
-    @Override // y57
+    @Override // o37
     public final int getMenuShiftY() {
         return 0;
     }
 
-    @Override // y57
+    @Override // o37
     public final View getMenuView() {
         return this.b;
     }
 
-    @Override // y57
-    public final yoa getOpenMenuOverlay() {
+    @Override // o37
+    public final bka getOpenMenuOverlay() {
         if (this.h) {
             return this.c;
         }
         return null;
     }
 
-    @Override // y57
+    @Override // o37
     public final boolean h() {
         return true;
     }
 
-    @Override // y57
+    @Override // o37
     public final boolean i() {
         return false;
     }
 
-    @Override // y57
+    @Override // o37
     public final /* synthetic */ float j(RectF rectF) {
-        zo6.b(this, rectF);
+        tm6.b(this, rectF);
         return 0.0f;
     }
 
-    @Override // y57
+    @Override // o37
     public final boolean k() {
         return true;
     }
 
-    @Override // y57
+    @Override // o37
     public final boolean l(t7 t7Var) {
         return true;
     }
 
-    @Override // y57
-    public final cn0 m(yoa yoaVar) {
-        hm2 hm2Var = this.e;
-        cn0 c = ((en0) hm2Var.c).c(yoaVar, null, false);
-        c.q((um0) hm2Var.e);
-        qp8.s(c, pm.M(22.0f), 6.0f);
+    @Override // o37
+    public final zm0 m(bka bkaVar) {
+        ll2 ll2Var = this.e;
+        zm0 c = ((bn0) ll2Var.c).c(bkaVar, null, false);
+        c.q((rm0) ll2Var.e);
+        qm8.s(c, pm.M(22.0f), 6.0f);
         return c;
     }
 
-    @Override // y57
+    @Override // o37
     public final boolean n() {
         return false;
     }
@@ -303,26 +303,26 @@ public final class dd implements y57 {
         this.N = true;
         String str2 = this.K;
         String str3 = this.L;
-        ye2 ye2Var = new ye2((Object) this, (Object) str2, (byte) 2);
+        de2 de2Var = new de2((Object) this, (Object) str2, (byte) 2);
         oc ocVar = this.y;
         ocVar.getClass();
-        tzd tzdVar = new tzd();
-        tzdVar.provider = str;
+        yzd yzdVar = new yzd();
+        yzdVar.provider = str;
         if (TextUtils.isEmpty(str2)) {
             str2 = null;
         }
-        tzdVar.query = str2;
-        tzdVar.offset = TextUtils.isEmpty(str3) ? null : str3;
-        tzdVar.limit = 20;
-        this.O = ConnectionsManager.getInstance(ocVar.a).sendRequestTyped(tzdVar, new mc(b), ye2Var);
+        yzdVar.query = str2;
+        yzdVar.offset = TextUtils.isEmpty(str3) ? null : str3;
+        yzdVar.limit = 20;
+        this.O = ConnectionsManager.getInstance(ocVar.a).sendRequestTyped(yzdVar, new mc(b), de2Var);
         zcVar.c();
     }
 
-    @Override // y57
+    @Override // o37
     public final void setMenuGlassFrostedProgress(float f) {
-        h45 h45Var = (h45) this.e.d;
-        if (h45Var != null) {
-            h45Var.l(f);
+        l25 l25Var = (l25) this.e.d;
+        if (l25Var != null) {
+            l25Var.l(f);
         }
     }
 }

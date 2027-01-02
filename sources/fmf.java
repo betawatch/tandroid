@@ -3,7 +3,7 @@
 import org.telegram.messenger.MediaController;
 import org.telegram.messenger.VideoEncodingService;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class fmf implements Runnable {
     public final /* synthetic */ byte a;
@@ -25,12 +25,12 @@ public final /* synthetic */ class fmf implements Runnable {
                 break;
             default:
                 VideoEncodingService videoEncodingService3 = VideoEncodingService.e;
-                is6 is6Var = MediaController.x().e0;
-                if (is6Var == null) {
+                aq6 aq6Var = MediaController.x().e0;
+                if (aq6Var == null) {
                     videoEncodingService.stopSelf();
                     break;
                 } else {
-                    videoEncodingService.a(is6Var);
+                    videoEncodingService.a(aq6Var);
                     break;
                 }
         }

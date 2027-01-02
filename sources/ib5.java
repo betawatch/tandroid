@@ -1,91 +1,106 @@
 // default package
 
-import android.graphics.Typeface;
-import android.provider.Settings;
-import org.telegram.messenger.voip.VoIPService;
+import android.animation.ValueAnimator;
+import android.app.Dialog;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import org.telegram.messenger.beta.R;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ib5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rd5 b;
+public final class ib5 extends Dialog {
+    public final bd a;
+    public final wb b;
+    public Bitmap c;
+    public Paint d;
+    public BitmapShader e;
+    public final Matrix f;
+    public float h;
+    public ValueAnimator n;
+    public boolean r;
 
-    public /* synthetic */ ib5(rd5 rd5Var, byte b) {
-        this.a = b;
-        this.b = rd5Var;
+    public ib5(LaunchActivity launchActivity, wb wbVar) {
+        super(launchActivity, R.style.TransparentDialog);
+        this.f = new Matrix();
+        this.b = wbVar;
+        wbVar.setVisibility(4);
+        pm.n2(new m55((Object) this, (Object) wbVar, (byte) 8), 14.0f);
+        bd bdVar = new bd(this, launchActivity, wbVar);
+        this.a = bdVar;
+        bdVar.setOnClickListener(new gz4(this, (byte) 2));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        rd5 rd5Var = this.b;
-        switch (b) {
-            case 0:
-                if (!rd5Var.e1()) {
-                    LaunchActivity launchActivity = rd5Var.a2;
-                    Typeface typeface = pm.a;
-                    if (Settings.canDrawOverlays(launchActivity)) {
-                        we5.j0 = false;
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                rd5Var.K0();
-                break;
-            case 2:
-                if (rd5Var.S2 != null && rd5Var.J3 && VoIPService.getSharedInstance() != null) {
-                    try {
-                        rd5Var.u1.performHapticFeedback(3, 2);
-                    } catch (Exception unused) {
-                    }
-                    rd5Var.D1(1, true);
-                    pm.i3(rd5Var.o4, 80L);
-                    rd5Var.J3 = false;
-                    rd5Var.K3 = true;
-                    break;
-                }
-                break;
-            case 3:
-                int i = rd5Var.L3;
-                if (i == 1 || i == 2 || i == 6 || i == 5) {
-                    rd5Var.H1(true, false);
-                    break;
-                }
-            case 4:
-                rd5Var.dismiss();
-                break;
-            case 5:
-                rd5Var.E1();
-                pm.i3(rd5Var.w3, 1000L);
-                break;
-            case 6:
-                v vVar = rd5Var.j2;
-                if (vVar != null) {
-                    vVar.show();
-                    break;
-                }
-                break;
-            case 7:
-                rd5Var.K0();
-                rd5Var.H0();
-                rd5Var.F0();
-                rd5Var.x1.setTranslationY((-rd5Var.v3.d()) + rd5Var.b.getPaddingBottom());
-                rd5Var.y1.invalidate();
-                rd5Var.L0();
-                rd5Var.b.invalidate();
-                break;
-            case 8:
-                gg7.w1(rd5Var.m1.a).k0(null);
-                break;
-            case 9:
-                rd5Var.l1();
-                break;
-            default:
-                rd5Var.l5 = null;
-                rd5Var.z1(true);
-                break;
+    public final void a(float f, hb5 hb5Var) {
+        ValueAnimator valueAnimator = this.n;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.n = null;
         }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.h, f);
+        this.n = ofFloat;
+        ofFloat.addUpdateListener(new v94((Object) this, (byte) 18));
+        this.n.addListener(new al4(this, f, hb5Var, (byte) 1));
+        this.n.setDuration(420L);
+        this.n.setInterpolator(q33.h);
+        this.n.start();
+    }
+
+    public final /* synthetic */ void b() {
+        super.dismiss();
+    }
+
+    @Override // android.app.Dialog, android.content.DialogInterface
+    public final void dismiss() {
+        if (this.r) {
+            return;
+        }
+        this.r = true;
+        a(0.0f, new hb5(this, (byte) 0));
+        try {
+            WindowManager.LayoutParams attributes = getWindow().getAttributes();
+            attributes.flags |= 16;
+            getWindow().setAttributes(attributes);
+        } catch (Exception e) {
+            xc4.g(e, true);
+        }
+    }
+
+    @Override // android.app.Dialog
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        window.setWindowAnimations(R.style.DialogNoAnimation);
+        setContentView(this.a, new ViewGroup.LayoutParams(-1, -1));
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.height = -1;
+        attributes.gravity = jq7.D1;
+        attributes.dimAmount = 0.0f;
+        int i = attributes.flags & (-3);
+        attributes.softInputMode = 48;
+        attributes.flags = (-2013069056) | i;
+        boolean z = i21.a;
+        attributes.flags = i | (-2013060864);
+        pm.j2();
+        attributes.flags |= 1152;
+        if (Build.VERSION.SDK_INT >= 28) {
+            attributes.layoutInDisplayCutoutMode = 1;
+        }
+        window.setAttributes(attributes);
+    }
+
+    @Override // android.app.Dialog
+    public final void show() {
+        super.show();
+        a(1.0f, null);
+        pm.i3(new hb5(this, (byte) 1), 16L);
     }
 }

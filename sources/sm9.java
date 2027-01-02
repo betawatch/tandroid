@@ -1,61 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
+import android.os.Handler;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final class sm9 extends HorizontalScrollView {
+public final /* synthetic */ class sm9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ FrameLayout b;
+    public final /* synthetic */ cn9 b;
+    public final /* synthetic */ vo9 c;
+    public final /* synthetic */ long d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ sm9(FrameLayout frameLayout, Context context, byte b) {
-        super(context);
+    public /* synthetic */ sm9(cn9 cn9Var, vo9 vo9Var, long j, byte b) {
         this.a = b;
-        this.b = frameLayout;
+        this.b = cn9Var;
+        this.c = vo9Var;
+        this.d = j;
     }
 
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         switch (this.a) {
             case 0:
-                int mode = View.MeasureSpec.getMode(i);
-                if (mode != 1073741824) {
-                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
-                    int measuredWidth = getMeasuredWidth();
-                    int i3 = ((tm9) this.b).O;
-                    if (mode == Integer.MIN_VALUE) {
-                        i3 = Math.min(i3, View.MeasureSpec.getSize(i));
-                    }
-                    setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
-                    break;
-                } else {
-                    super.onMeasure(i, i2);
-                    break;
-                }
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        ate textSelectionHelper;
-        switch (this.a) {
-            case 1:
-                super.onScrollChanged(i, i2, i3, i4);
-                wl9 wl9Var = ((tp9) this.b).I;
-                if (wl9Var != null && (textSelectionHelper = wl9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w()) {
-                    textSelectionHelper.v();
-                }
-                invalidate();
+                cn9 cn9Var = this.b;
+                cn9Var.c.post(new sm9(cn9Var, this.c, this.d, (byte) 1));
                 break;
             default:
-                super.onScrollChanged(i, i2, i3, i4);
+                cn9 cn9Var2 = this.b;
+                vo9 vo9Var = this.c;
+                long j = this.d;
+                if (cn9Var2.V && cn9Var2.F == vo9Var) {
+                    cn9Var2.j.b("camera switch first preview frame: path=DUAL_ACTIVE, totalElapsedMs=" + cn9.y(j));
+                    bp9 bp9Var = (bp9) cn9Var2.k.b;
+                    Handler handler = bp9Var.i;
+                    ya3 ya3Var = bp9Var.d;
+                    Objects.requireNonNull(ya3Var);
+                    handler.post(new so9(ya3Var, (byte) 0));
+                    break;
+                }
                 break;
         }
     }

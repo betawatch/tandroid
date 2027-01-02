@@ -1,129 +1,61 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.style.ImageSpan;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class o67 implements x43 {
-    public static final xr2 b = new xr2(new l61(new v41((byte) 14), ko7.b), new l61(new v41((byte) 15), ko7.c));
-    public final ArrayList a = new ArrayList();
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class o67 {
+    public SpannableStringBuilder a;
+    public int b;
+    public Drawable c;
+    public float d;
+    public final int e;
+    public final int f;
+    public int g = -1;
+    public int h = -1;
+    public float i = 4.66f;
 
-    @Override // x43
-    public final void clear() {
-        this.a.clear();
+    public o67(int i, int i2) {
+        this.e = i;
+        this.f = i2;
     }
 
-    @Override // x43
-    public final long e(long j) {
-        int i = 0;
-        long j2 = -9223372036854775807L;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i >= arrayList.size()) {
-                break;
+    public final CharSequence a(Context context, ave aveVar) {
+        SpannableStringBuilder spannableStringBuilder = this.a;
+        int i = this.f;
+        if (spannableStringBuilder != null && this.c != null && pm.p == this.d) {
+            if (this.b != eve.u0(i, aveVar)) {
+                Drawable drawable = this.c;
+                int u0 = eve.u0(i, aveVar);
+                this.b = u0;
+                drawable.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
             }
-            long j3 = ((y43) arrayList.get(i)).b;
-            long j4 = ((y43) arrayList.get(i)).d;
-            if (j < j3) {
-                j2 = j2 == -9223372036854775807L ? j3 : Math.min(j2, j3);
-            } else {
-                if (j < j4) {
-                    j2 = j2 == -9223372036854775807L ? j4 : Math.min(j2, j4);
-                }
-                i++;
-            }
+            return this.a;
         }
-        if (j2 != -9223372036854775807L) {
-            return j2;
+        if (context == null) {
+            return null;
         }
-        return Long.MIN_VALUE;
-    }
-
-    @Override // x43
-    public final boolean g(y43 y43Var, long j) {
-        long j2 = y43Var.b;
-        a7i.f(j2 != -9223372036854775807L);
-        a7i.f(y43Var.c != -9223372036854775807L);
-        boolean z = j2 <= j && j < y43Var.d;
-        ArrayList arrayList = this.a;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (j2 >= ((y43) arrayList.get(size)).b) {
-                arrayList.add(size + 1, y43Var);
-                return z;
-            }
-        }
-        arrayList.add(0, y43Var);
-        return z;
-    }
-
-    @Override // x43
-    public final vr5 m(long j) {
-        ArrayList arrayList = this.a;
-        if (!arrayList.isEmpty()) {
-            if (j >= ((y43) arrayList.get(0)).b) {
-                ArrayList arrayList2 = new ArrayList();
-                for (int i = 0; i < arrayList.size(); i++) {
-                    y43 y43Var = (y43) arrayList.get(i);
-                    if (j >= y43Var.b && j < y43Var.d) {
-                        arrayList2.add(y43Var);
-                    }
-                    if (j < y43Var.b) {
-                        break;
-                    }
-                }
-                wd9 x = vr5.x(b, arrayList2);
-                tr5 p = vr5.p();
-                for (int i2 = 0; i2 < x.d; i2++) {
-                    p.d(((y43) x.get(i2)).a);
-                }
-                return p.g();
-            }
-        }
-        mp4 mp4Var = vr5.b;
-        return wd9.e;
-    }
-
-    @Override // x43
-    public final long o(long j) {
-        ArrayList arrayList = this.a;
-        if (arrayList.isEmpty()) {
-            return -9223372036854775807L;
-        }
-        if (j < ((y43) arrayList.get(0)).b) {
-            return -9223372036854775807L;
-        }
-        long j2 = ((y43) arrayList.get(0)).b;
-        for (int i = 0; i < arrayList.size(); i++) {
-            long j3 = ((y43) arrayList.get(i)).b;
-            long j4 = ((y43) arrayList.get(i)).d;
-            if (j4 > j) {
-                if (j3 > j) {
-                    break;
-                }
-                j2 = Math.max(j2, j3);
-            } else {
-                j2 = Math.max(j2, j4);
-            }
-        }
-        return j2;
-    }
-
-    @Override // x43
-    public final void x(long j) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i >= arrayList.size()) {
-                return;
-            }
-            long j2 = ((y43) arrayList.get(i)).b;
-            if (j > j2 && j > ((y43) arrayList.get(i)).d) {
-                arrayList.remove(i);
-                i--;
-            } else if (j < j2) {
-                return;
-            }
-            i++;
-        }
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("v ");
+        this.d = pm.p;
+        Drawable mutate = context.getResources().getDrawable(this.e).mutate();
+        this.c = mutate;
+        int u02 = eve.u0(i, aveVar);
+        this.b = u02;
+        mutate.setColorFilter(new PorterDuffColorFilter(u02, PorterDuff.Mode.SRC_IN));
+        int i2 = this.g;
+        int intrinsicWidth = i2 <= 0 ? this.c.getIntrinsicWidth() : pm.M(i2);
+        int i3 = this.h;
+        int intrinsicHeight = i3 <= 0 ? this.c.getIntrinsicHeight() : pm.M(i3);
+        int M = pm.M(this.i);
+        this.c.setBounds(0, M, intrinsicWidth, intrinsicHeight + M);
+        spannableStringBuilder2.setSpan(new ImageSpan(this.c, 2), 0, 1, 33);
+        spannableStringBuilder2.setSpan(new dg3(pm.M(2.0f)), 1, 2, 33);
+        this.a = spannableStringBuilder2;
+        return spannableStringBuilder2;
     }
 }

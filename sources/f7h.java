@@ -1,101 +1,18 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.nio.charset.Charset;
-
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class f7h {
-    public static final f7h c = new f7h();
-    public final v1h a;
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
+public final class f7h implements vt7 {
+    public static final f7h a = new f7h();
+    public static final ob4 b = new ob4("identifyLanguageConfidenceThreshold", b50.o(zlg.h(vlg.class, new nkg(1))));
+    public static final ob4 c = new ob4("identifyAllLanguagesConfidenceThreshold", b50.o(zlg.h(vlg.class, new nkg(2))));
+    public static final ob4 d = new ob4("confidenceThreshold", b50.o(zlg.h(vlg.class, new nkg(3))));
 
-    public f7h() {
-        String[] strArr = {"com.google.protobuf.AndroidProto3SchemaFactory"};
-        v1h v1hVar = null;
-        for (int i = 0; i <= 0; i++) {
-            try {
-                v1hVar = (v1h) Class.forName(strArr[0]).getConstructor(null).newInstance(null);
-            } catch (Throwable unused) {
-                v1hVar = null;
-            }
-            if (v1hVar != null) {
-                break;
-            }
-        }
-        this.a = v1hVar == null ? new v1h() : v1hVar;
-    }
-
-    public final h8h a(Class cls) {
-        b6h b6hVar;
-        g0h g0hVar;
-        vbh vbhVar;
-        ysg ysgVar;
-        k3h k3hVar;
-        h8h n;
-        Class cls2;
-        Charset charset = twg.a;
-        if (cls == null) {
-            scg.i("messageType");
-            return null;
-        }
-        ConcurrentHashMap concurrentHashMap = this.b;
-        h8h h8hVar = (h8h) concurrentHashMap.get(cls);
-        if (h8hVar != null) {
-            return h8hVar;
-        }
-        v1h v1hVar = this.a;
-        v1hVar.getClass();
-        Class cls3 = s8h.a;
-        if (!kwg.class.isAssignableFrom(cls) && (cls2 = s8h.a) != null && !cls2.isAssignableFrom(cls)) {
-            qf6.j("Message classes must extend GeneratedMessage or GeneratedMessageLite");
-            return null;
-        }
-        r7h zzb = v1hVar.a.zzb(cls);
-        if (!((zzb.b.d & 2) == 2)) {
-            if (kwg.class.isAssignableFrom(cls)) {
-                int i = zzb.b.d & 1;
-                b6hVar = i6h.b;
-                if (i == 1) {
-                    g0hVar = g0h.b;
-                    vbhVar = s8h.d;
-                    ysgVar = itg.a;
-                } else {
-                    g0hVar = g0h.b;
-                    vbhVar = s8h.d;
-                    ysgVar = null;
-                }
-                k3hVar = q3h.b;
-            } else {
-                if ((zzb.b.d & 1) == 1) {
-                    b6hVar = i6h.a;
-                    g0hVar = g0h.a;
-                    vbhVar = s8h.b;
-                    ysgVar = itg.b;
-                    if (ysgVar == null) {
-                        une.b("Protobuf runtime is not correctly loaded.");
-                        return null;
-                    }
-                } else {
-                    b6hVar = i6h.a;
-                    g0hVar = g0h.a;
-                    vbhVar = s8h.c;
-                    ysgVar = null;
-                }
-                k3hVar = q3h.a;
-            }
-            n = y4h.n(zzb, b6hVar, g0hVar, vbhVar, ysgVar, k3hVar);
-        } else if (kwg.class.isAssignableFrom(cls)) {
-            n = new k5h(s8h.d, itg.a, zzb.a);
-        } else {
-            vbh vbhVar2 = s8h.b;
-            ysg ysgVar2 = itg.b;
-            if (ysgVar2 == null) {
-                une.b("Protobuf runtime is not correctly loaded.");
-                return null;
-            }
-            n = new k5h(vbhVar2, ysgVar2, zzb.a);
-        }
-        h8h h8hVar2 = (h8h) concurrentHashMap.putIfAbsent(cls, n);
-        return h8hVar2 != null ? h8hVar2 : n;
+    @Override // c34
+    public final void a(Object obj, Object obj2) {
+        wt7 wt7Var = (wt7) obj2;
+        wt7Var.a(b, null);
+        wt7Var.a(c, null);
+        wt7Var.a(d, ((oth) obj).a);
     }
 }

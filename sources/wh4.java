@@ -1,93 +1,53 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public class wh4 extends ReplacementSpan {
-    public final TextPaint a;
-    public final Paint b;
-    public StaticLayout c;
-    public float d;
-    public float e;
-    public int f;
-    public final int h;
-    public boolean n;
-    public int r;
-    public wue s;
-    public String w;
+public final class wh4 extends na {
+    public CharSequence c;
+    public xc7 d;
+    public mrb e;
 
-    public wh4(int i) {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.w = "NEW";
-        this.h = i;
-        textPaint.setTypeface(pm.o());
-        paint.setStyle(Paint.Style.FILL);
-        textPaint.setTextSize(pm.M(i < 0 ? 12.0f : i));
-    }
-
-    public final void a() {
-        if (this.c == null) {
-            StaticLayout staticLayout = new StaticLayout(this.w, this.a, pm.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            this.c = staticLayout;
-            this.d = staticLayout.getLineWidth(0);
-            this.e = this.c.getHeight();
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        a();
-        if (this.n) {
-            this.f = ave.u0(this.r, this.s);
+        if (!(obj instanceof wh4)) {
+            return false;
         }
-        int i6 = this.f;
-        if (i6 == 0) {
-            i6 = paint.getColor();
+        wh4 wh4Var = (wh4) obj;
+        int i = wh4Var.a;
+        int i2 = this.a;
+        if (i != i2) {
+            return false;
         }
-        Paint paint2 = this.b;
-        paint2.setColor(i6);
-        int i7 = pm.B(i6) > 0.721f ? -16777216 : -1;
-        TextPaint textPaint = this.a;
-        textPaint.setColor(i7);
-        paint2.setAlpha((int) (paint2.getAlpha() * 1.0f));
-        textPaint.setAlpha((int) (textPaint.getAlpha() * 1.0f));
-        float M = f + pm.M(2.0f);
-        float M2 = (i4 - this.e) + pm.M(1.0f);
-        RectF rectF = pm.P;
-        rectF.set(M, M2, this.d + M, this.e + M2);
-        float M3 = pm.M(4.4f);
-        rectF.inset(pm.M(-4.0f), pm.M(this.h == 8 ? -3.66f : -2.33f));
-        canvas.drawRoundRect(rectF, M3, M3, paint2);
-        canvas.save();
-        canvas.translate(M, M2);
-        this.c.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        a();
-        return (int) (pm.M(10.0f) + this.d);
-    }
-
-    public wh4() {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.w = "NEW";
-        textPaint.setTypeface(pm.o());
-        paint.setStyle(Paint.Style.FILL);
-        textPaint.setTextSize(pm.M(10.0f));
+        if ((i2 == 0 || i2 == 4 || i2 == 3 || i2 == 6) && !TextUtils.equals(this.c, wh4Var.c)) {
+            return false;
+        }
+        int i3 = this.a;
+        if (i3 == 2) {
+            xc7 xc7Var = this.d;
+            boolean z = xc7Var == null;
+            xc7 xc7Var2 = wh4Var.d;
+            if (z != (xc7Var2 == null)) {
+                return false;
+            }
+            if (xc7Var != null && xc7Var.a != xc7Var2.a) {
+                return false;
+            }
+        }
+        if (i3 == 5) {
+            mrb mrbVar = this.e;
+            boolean z2 = mrbVar == null;
+            mrb mrbVar2 = wh4Var.e;
+            if (z2 != (mrbVar2 == null)) {
+                return false;
+            }
+            if (mrbVar != null && mrbVar.filter.id != mrbVar2.filter.id) {
+                return false;
+            }
+        }
+        return true;
     }
 }

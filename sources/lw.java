@@ -3,7 +3,7 @@
 import android.view.View;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class lw implements View.OnScrollChangeListener {
     public final /* synthetic */ byte a;
@@ -20,25 +20,25 @@ public final /* synthetic */ class lw implements View.OnScrollChangeListener {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ate ateVar = ((l) ((gm5) obj)).T0;
-                if (ateVar != null && ateVar.w()) {
-                    ateVar.v();
+                fte fteVar = ((l) ((ik5) obj)).T0;
+                if (fteVar != null && fteVar.w()) {
+                    fteVar.v();
                     break;
                 }
                 break;
             default:
-                xb4 xb4Var = (xb4) obj;
-                float f = xb4Var.h0;
+                ea4 ea4Var = (ea4) obj;
+                float f = ea4Var.h0;
                 if (f <= 0.0f || f >= 1.0f) {
                     if (f >= 1.0f) {
-                        for (int i5 = 0; i5 < xb4Var.e0; i5++) {
-                            if (xb4Var.p(i5)) {
+                        for (int i5 = 0; i5 < ea4Var.e0; i5++) {
+                            if (ea4Var.p(i5)) {
                             }
                         }
                         break;
                     }
                 }
-                xb4Var.requestLayout();
+                ea4Var.requestLayout();
                 break;
         }
     }

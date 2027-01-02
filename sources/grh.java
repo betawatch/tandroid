@@ -1,106 +1,58 @@
 // default package
 
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Iterator;
+import android.os.Bundle;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class grh extends bth {
-    public final czg a;
-    public final int b;
-
-    public grh(czg czgVar) {
-        czgVar.getClass();
-        this.a = czgVar;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            czg czgVar2 = this.a;
-            if (i >= czgVar2.s) {
-                break;
-            }
-            int a = ((bth) czgVar2.get(i)).a();
-            if (i2 < a) {
-                i2 = a;
-            }
-            i++;
-        }
-        int i3 = i2 + 1;
-        this.b = i3;
-        if (i3 > 8) {
-            throw new el2("Exceeded cutoff limit for max depth of cbor value");
-        }
-    }
-
-    @Override // bth
-    public final int a() {
-        return this.b;
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        czg czgVar = this.a;
-        int i = czgVar.s;
-        bth bthVar = (bth) obj;
-        int zza = bthVar.zza();
-        int c = bth.c(Byte.MIN_VALUE);
-        if (c != zza) {
-            return c - bthVar.zza();
-        }
-        czg czgVar2 = ((grh) bthVar).a;
-        int i2 = czgVar2.s;
-        if (i != i2) {
-            return i - i2;
-        }
-        for (int i3 = 0; i3 < i; i3++) {
-            int compareTo = ((bth) czgVar.get(i3)).compareTo((bth) czgVar2.get(i3));
-            if (compareTo != 0) {
-                return compareTo;
-            }
-        }
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || grh.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((grh) obj).a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(bth.c(Byte.MIN_VALUE)), this.a});
-    }
-
-    public final String toString() {
-        czg czgVar = this.a;
-        if (czgVar.isEmpty()) {
-            return "[]";
-        }
-        ArrayList arrayList = new ArrayList();
-        int i = czgVar.s;
-        for (int i2 = 0; i2 < i; i2++) {
-            arrayList.add(((bth) czgVar.get(i2)).toString().replace("\n", "\n  "));
-        }
-        StringBuilder sb = new StringBuilder("[\n  ");
-        Iterator it = arrayList.iterator();
+public abstract class grh {
+    public static j03 a(String str, Bundle bundle) {
+        str.getClass();
+        bundle.getClass();
         try {
-            if (it.hasNext()) {
-                sb.append(yof.a(it.next()));
-                while (it.hasNext()) {
-                    sb.append((CharSequence) ",\n  ");
-                    sb.append(yof.a(it.next()));
+            int hashCode = str.hashCode();
+            if (hashCode != -1678407252) {
+                if (hashCode != -543568185) {
+                    if (hashCode == -95037569 && str.equals("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL")) {
+                        try {
+                            String string = bundle.getString("androidx.credentials.BUNDLE_KEY_REGISTRATION_RESPONSE_JSON");
+                            string.getClass();
+                            return new z03(string, bundle);
+                        } catch (Exception unused) {
+                            throw new fs4();
+                        }
+                    }
+                } else if (str.equals("android.credentials.TYPE_PASSWORD_CREDENTIAL")) {
+                    return new k03("android.credentials.TYPE_PASSWORD_CREDENTIAL", bundle);
+                }
+                throw new fs4();
+            }
+            if (str.equals("androidx.credentials.TYPE_DIGITAL_CREDENTIAL")) {
+                try {
+                    String string2 = bundle.getString("androidx.credentials.BUNDLE_KEY_RESPONSE_JSON");
+                    string2.getClass();
+                    Bundle bundle2 = new Bundle();
+                    bundle2.putString("androidx.credentials.BUNDLE_KEY_RESPONSE_JSON", string2);
+                    k03 k03Var = new k03("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", bundle2);
+                    if (string2.length() != 0) {
+                        try {
+                            new JSONObject(string2);
+                            return k03Var;
+                        } catch (Exception unused2) {
+                        }
+                    }
+                    throw new IllegalArgumentException("responseJson must not be empty, and must be a valid JSON");
+                } catch (Exception unused3) {
+                    throw new fs4();
                 }
             }
-            sb.append("\n]");
-            return sb.toString();
-        } catch (IOException e) {
-            xi7.j(e);
+            throw new fs4();
+        } catch (fs4 unused4) {
+            k03 k03Var2 = new k03(str, bundle);
+            if (str.length() > 0) {
+                return k03Var2;
+            }
+            ld6.l("type should not be empty");
             return null;
         }
     }

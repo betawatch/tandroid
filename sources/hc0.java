@@ -1,61 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class hc0 extends sq9 {
-    public final String b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final long f;
+import java.util.HashMap;
 
-    public hc0(String str, String str2, String str3, String str4, long j) {
-        if (str == null) {
-            scg.i("Null rolloutId");
-            throw null;
-        }
-        this.b = str;
-        if (str2 == null) {
-            scg.i("Null parameterKey");
-            throw null;
-        }
-        this.c = str2;
-        this.d = str3;
-        if (str4 == null) {
-            scg.i("Null variantId");
-            throw null;
-        }
-        this.e = str4;
-        this.f = j;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class hc0 {
+    public final aj2 a;
+    public final HashMap b;
+
+    public hc0(aj2 aj2Var, HashMap hashMap) {
+        this.a = aj2Var;
+        this.b = hashMap;
+    }
+
+    public final long a(uo8 uo8Var, long j, int i) {
+        long a = j - this.a.a();
+        ic0 ic0Var = (ic0) this.b.get(uo8Var);
+        long j2 = ic0Var.a;
+        return Math.min(Math.max((long) (Math.pow(3.0d, i - 1) * j2 * Math.max(1.0d, 9.210340371976184d / Math.log((j2 > 1 ? j2 : 2L) * r12))), a), ic0Var.b);
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof sq9)) {
+        if (!(obj instanceof hc0)) {
             return false;
         }
-        hc0 hc0Var = (hc0) ((sq9) obj);
-        return this.b.equals(hc0Var.b) && this.c.equals(hc0Var.c) && this.d.equals(hc0Var.d) && this.e.equals(hc0Var.e) && this.f == hc0Var.f;
+        hc0 hc0Var = (hc0) obj;
+        return this.a.equals(hc0Var.a) && this.b.equals(hc0Var.b);
     }
 
     public final int hashCode() {
-        int hashCode = (((((((this.b.hashCode() ^ 1000003) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e.hashCode()) * 1000003;
-        long j = this.f;
-        return hashCode ^ ((int) ((j >>> 32) ^ j));
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("RolloutAssignment{rolloutId=");
-        sb.append(this.b);
-        sb.append(", parameterKey=");
-        sb.append(this.c);
-        sb.append(", parameterValue=");
-        sb.append(this.d);
-        sb.append(", variantId=");
-        sb.append(this.e);
-        sb.append(", templateVersion=");
-        return zo6.r(sb, this.f, "}");
+        return "SchedulerConfig{clock=" + this.a + ", values=" + this.b + "}";
     }
 }

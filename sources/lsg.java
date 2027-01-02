@@ -1,27 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class lsg {
-    public static final sa4 a;
-    public static final sa4 b;
-    public static final sa4 c;
-    public static final sa4 d;
-    public static final sa4[] e;
+public final class lsg implements vt7 {
+    public static final lsg a = new lsg();
 
     static {
-        sa4 sa4Var = new sa4("client_side_logging", 1L);
-        sa4 sa4Var2 = new sa4("cxless_client_minimal", 1L);
-        a = sa4Var2;
-        sa4 sa4Var3 = new sa4("cxless_caf_control", 1L);
-        sa4 sa4Var4 = new sa4("module_flag_control", 1L);
-        b = sa4Var4;
-        sa4 sa4Var5 = new sa4("discovery_hint_supply", 1L);
-        sa4 sa4Var6 = new sa4("relay_casting_set_active_account", 1L);
-        sa4 sa4Var7 = new sa4("analytics_proto_enum_translation", 1L);
-        c = sa4Var7;
-        sa4 sa4Var8 = new sa4("integer_to_integer_map", 1L);
-        d = sa4Var8;
-        e = new sa4[]{sa4Var, sa4Var2, sa4Var3, sa4Var4, sa4Var5, sa4Var6, sa4Var7, sa4Var8, new sa4("relay_casting_set_remote_casting_mode", 1L), new sa4("get_relay_access_token", 1L), new sa4("get_cast_settings", 1L), new sa4("set_bundle_setting", 1L), new sa4("get_client_updated_info", 1L)};
+        zlg.o(dja.p(skg.class, zlg.k(dja.p(skg.class, zlg.k(dja.p(skg.class, zlg.k(dja.p(skg.class, zlg.k(dja.p(skg.class, zlg.k(dja.p(skg.class, zlg.k(dja.p(skg.class, new rjg(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

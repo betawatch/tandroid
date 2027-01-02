@@ -2,33 +2,30 @@
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class kod extends TLObject {
-    /* JADX WARN: Multi-variable type inference failed */
-    public static kod a(InputSerializedData inputSerializedData, int i, boolean z) {
-        mod modVar;
-        if (i == -1071681560) {
-            modVar = new mod();
-        } else if (i == -130358751) {
-            lod lodVar = new lod();
-            lodVar.dialogs = new ArrayList<>();
-            lodVar.messages = new ArrayList<>();
-            lodVar.chats = new ArrayList<>();
-            lodVar.users = new ArrayList<>();
-            modVar = lodVar;
-        } else if (i != 1153080793) {
-            modVar = null;
-        } else {
-            nod nodVar = new nod();
-            nodVar.dialogs = new ArrayList<>();
-            nodVar.messages = new ArrayList<>();
-            nodVar.chats = new ArrayList<>();
-            nodVar.users = new ArrayList<>();
-            modVar = nodVar;
-        }
-        return (kod) TLObject.TLdeserialize("messages.SavedDialogs", modVar, inputSerializedData, i, z);
+public final class kod extends jod {
+    public long hash;
+    public ArrayList<zpc> reactions;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.reactions";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt64(z);
+        this.reactions = Vector.deserialize(inputSerializedData, new ffb((byte) 6), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-352454890);
+        outputSerializedData.writeInt64(this.hash);
+        Vector.serialize(outputSerializedData, this.reactions);
     }
 }

@@ -1,44 +1,30 @@
 // default package
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
+import android.app.Application;
+import android.content.Context;
+import android.util.Log;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class uj4 extends ad3 {
-    @Override // ad3
-    public final void D(rc9 rc9Var) {
-        View view = rc9Var.a;
-        ViewPropertyAnimator animate = view.animate();
-        this.A.add(rc9Var);
-        animate.setDuration(this.d).alpha(0.0f).scaleX(0.0f).scaleY(0.0f).setListener(new z02(this, rc9Var, animate, view, (byte) 3)).start();
-    }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class uj4 {
+    public final xi4 a;
+    public final faa b;
 
-    @Override // ad3
-    public final long K(long j, long j2, long j3) {
-        return 0L;
-    }
-
-    @Override // ad3
-    public final long L() {
-        return 0L;
-    }
-
-    @Override // ac9
-    public final long h() {
-        return 220L;
-    }
-
-    @Override // ac9
-    public final long j() {
-        return 220L;
-    }
-
-    @Override // ad3, ipa
-    public final void p(rc9 rc9Var) {
-        super.p(rc9Var);
-        View view = rc9Var.a;
-        view.setScaleX(0.0f);
-        view.setScaleY(0.0f);
+    public uj4(xi4 xi4Var, faa faaVar, uw2 uw2Var, daa daaVar) {
+        xi4Var.getClass();
+        faaVar.getClass();
+        uw2Var.getClass();
+        daaVar.getClass();
+        this.a = xi4Var;
+        this.b = faaVar;
+        Log.d("FirebaseSessions", "Initializing Firebase Sessions 3.0.8.");
+        xi4Var.a();
+        Context applicationContext = xi4Var.a.getApplicationContext();
+        if (applicationContext instanceof Application) {
+            ((Application) applicationContext).registerActivityLifecycleCallbacks(daaVar);
+            v4h.b(uqh.a(uw2Var), new tj4(this, daaVar, null, (byte) 0));
+        } else {
+            Log.e("FirebaseSessions", "Failed to register lifecycle callbacks, unexpected context " + applicationContext.getClass() + '.');
+        }
     }
 }

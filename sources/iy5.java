@@ -1,42 +1,9 @@
 // default package
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
-
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class iy5 implements Iterator {
-    public static final iy5 a;
-    public static final /* synthetic */ iy5[] b;
-
-    static {
-        iy5 iy5Var = new iy5("INSTANCE", 0);
-        a = iy5Var;
-        b = new iy5[]{iy5Var};
-    }
-
-    public static iy5 valueOf(String str) {
-        return (iy5) Enum.valueOf(iy5.class, str);
-    }
-
-    public static iy5[] values() {
-        return (iy5[]) b.clone();
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return false;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        throw new NoSuchElementException();
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        a7i.p("no calls to next() since the last call to remove()", false);
+public class iy5 extends x7a {
+    public iy5(int i) {
+        super(dja.j(i, "An unknown field for index "));
     }
 }

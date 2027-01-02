@@ -1,37 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class gzh extends ofh {
-    private static final gzh zzb;
-    private int zzd;
-    private boolean zze;
-    private boolean zzf;
+public final class gzh {
+    public final Float a;
+    public final String b;
 
-    static {
-        gzh gzhVar = new gzh();
-        zzb = gzhVar;
-        ofh.k(gzh.class, gzhVar);
-    }
-
-    @Override // ofh
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new eoh(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001", new Object[]{"zzd", "zze", "zzf"});
-        }
-        if (i2 == 3) {
-            return new gzh();
-        }
-        if (i2 == 4) {
-            return new q2h(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+    public /* synthetic */ gzh(slg slgVar) {
+        this.a = (Float) slgVar.a;
+        this.b = (String) slgVar.b;
     }
 }

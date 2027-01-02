@@ -1,55 +1,59 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class hw7 {
-    public final Object a;
-    public int b;
-    public final /* synthetic */ iw7 c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hw7 implements Runnable {
+    public final /* synthetic */ cqa H;
+    public final /* synthetic */ Context a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ kxc c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ ave e;
+    public final /* synthetic */ xjf f;
+    public final /* synthetic */ d41 h;
+    public final /* synthetic */ long n;
+    public final /* synthetic */ h1d r;
+    public final /* synthetic */ boolean s;
+    public final /* synthetic */ Runnable w;
+    public final /* synthetic */ Runnable x;
+    public final /* synthetic */ xs8 y;
 
-    public hw7(iw7 iw7Var, int i) {
-        this.c = iw7Var;
-        this.a = iw7Var.a[i];
+    public /* synthetic */ hw7(Context context, int i, kxc kxcVar, long j, ave aveVar, xjf xjfVar, d41 d41Var, long j2, h1d h1dVar, boolean z, Runnable runnable, Runnable runnable2, xs8 xs8Var, cqa cqaVar) {
+        this.a = context;
         this.b = i;
+        this.c = kxcVar;
+        this.d = j;
+        this.e = aveVar;
+        this.f = xjfVar;
+        this.h = d41Var;
+        this.n = j2;
+        this.r = h1dVar;
+        this.s = z;
+        this.w = runnable;
+        this.x = runnable2;
+        this.y = xs8Var;
+        this.H = cqaVar;
     }
 
-    public final int a() {
+    @Override // java.lang.Runnable
+    public final void run() {
+        Context context = this.a;
         int i = this.b;
-        Object obj = this.a;
-        iw7 iw7Var = this.c;
-        if (i == -1 || i >= iw7Var.c || !Objects.equals(obj, iw7Var.a[i])) {
-            this.b = iw7Var.c(obj);
-        }
-        int i2 = this.b;
-        if (i2 == -1) {
-            return 0;
-        }
-        return iw7Var.b[i2];
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof hw7) {
-            hw7 hw7Var = (hw7) obj;
-            if (a() == hw7Var.a() && Objects.equals(this.a, hw7Var.a)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        Object obj = this.a;
-        return (obj == null ? 0 : obj.hashCode()) ^ a();
-    }
-
-    public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        int a = a();
-        if (a == 1) {
-            return valueOf;
-        }
-        return valueOf + " x " + a;
+        long j = this.n;
+        h1d h1dVar = this.r;
+        boolean z = this.s;
+        ave aveVar = this.e;
+        xjf xjfVar = this.f;
+        d41 d41Var = this.h;
+        kw7 kw7Var = new kw7(context, i, j, h1dVar, z, aveVar, xjfVar, d41Var, this.w, this.x, this.y, this.H);
+        kxc kxcVar = this.c;
+        Boolean valueOf = Boolean.valueOf(kxcVar.fixed_sale);
+        xjfVar.a(Boolean.TRUE);
+        vie vieVar = new vie();
+        vieVar.slug = kxcVar.slug;
+        ConnectionsManager.getInstance(i).sendRequest(vieVar, new n45(xjfVar, i, context, aveVar, d41Var, valueOf, this.d, kw7Var));
     }
 }

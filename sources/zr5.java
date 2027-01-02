@@ -1,202 +1,102 @@
 // default package
 
-import j$.util.Map;
-import java.io.Serializable;
-import java.util.Map;
-import java.util.Set;
-import java.util.SortedMap;
-import java.util.function.BiConsumer;
-import java.util.function.BiFunction;
-import java.util.function.Function;
+import android.app.Notification;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.pm.PackageInfo;
+import android.hardware.display.DisplayManager;
+import android.view.Display;
+import android.view.ViewConfiguration;
+import android.webkit.WebView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class zr5 implements Map, Serializable, j$.util.Map {
-    public transient hs5 a;
-    public transient hs5 b;
-    public transient rr5 c;
+public abstract class zr5 {
+    public static Context a;
+    public static Boolean b;
 
-    public static zr5 b(Map map) {
-        if ((map instanceof zr5) && !(map instanceof SortedMap)) {
-            zr5 zr5Var = (zr5) map;
-            if (!zr5Var.g()) {
-                return zr5Var;
+    public static Notification.Builder a(Context context, String str) {
+        return new Notification.Builder(context, str);
+    }
+
+    public static boolean b(Context context) {
+        Display.HdrCapabilities hdrCapabilities;
+        DisplayManager displayManager = (DisplayManager) context.getSystemService("display");
+        Display display = displayManager != null ? displayManager.getDisplay(0) : null;
+        if (display == null || !display.isHdr() || (hdrCapabilities = display.getHdrCapabilities()) == null) {
+            return false;
+        }
+        for (int i : hdrCapabilities.getSupportedHdrTypes()) {
+            if (i == 1) {
+                return true;
             }
         }
-        Set entrySet = map.entrySet();
-        yq yqVar = new yq(entrySet != null ? entrySet.size() : 4, (byte) 6);
-        yqVar.z(entrySet);
-        return yqVar.e(true);
-    }
-
-    public abstract hs5 c();
-
-    @Override // java.util.Map
-    public final void clear() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object compute(Object obj, BiFunction biFunction) {
-        return Map.-CC.$default$compute(this, obj, biFunction);
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object computeIfAbsent(Object obj, Function function) {
-        return Map.-CC.$default$computeIfAbsent(this, obj, function);
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object computeIfPresent(Object obj, BiFunction biFunction) {
-        return Map.-CC.$default$computeIfPresent(this, obj, biFunction);
-    }
-
-    @Override // java.util.Map
-    public final boolean containsKey(Object obj) {
-        return get(obj) != null;
-    }
-
-    @Override // java.util.Map
-    public final boolean containsValue(Object obj) {
-        return values().contains(obj);
-    }
-
-    public abstract hs5 d();
-
-    public rr5 e() {
-        throw new AssertionError("should never be called");
-    }
-
-    @Override // java.util.Map
-    public final boolean equals(Object obj) {
-        return h3i.b(this, obj);
-    }
-
-    @Override // java.util.Map
-    /* renamed from: f, reason: merged with bridge method [inline-methods] */
-    public final hs5 entrySet() {
-        hs5 hs5Var = this.a;
-        if (hs5Var != null) {
-            return hs5Var;
-        }
-        hs5 c = c();
-        this.a = c;
-        return c;
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ void forEach(BiConsumer biConsumer) {
-        Map.-CC.$default$forEach(this, biConsumer);
-    }
-
-    public boolean g() {
         return false;
     }
 
-    @Override // java.util.Map
-    public abstract Object get(Object obj);
-
-    @Override // java.util.Map, j$.util.Map
-    public final Object getOrDefault(Object obj, Object obj2) {
-        Object obj3 = get(obj);
-        return obj3 != null ? obj3 : obj2;
+    public static PackageInfo c() {
+        return WebView.getCurrentWebViewPackage();
     }
 
-    @Override // java.util.Map
-    /* renamed from: h, reason: merged with bridge method [inline-methods] */
-    public final hs5 keySet() {
-        hs5 hs5Var = this.b;
-        if (hs5Var != null) {
-            return hs5Var;
-        }
-        hs5 d = d();
-        this.b = d;
-        return d;
+    public static float d(ViewConfiguration viewConfiguration) {
+        return viewConfiguration.getScaledHorizontalScrollFactor();
     }
 
-    @Override // java.util.Map
-    public final int hashCode() {
-        return d9i.c(entrySet());
+    public static float e(ViewConfiguration viewConfiguration) {
+        return viewConfiguration.getScaledVerticalScrollFactor();
     }
 
-    @Override // java.util.Map
-    /* renamed from: i, reason: merged with bridge method [inline-methods] */
-    public rr5 values() {
-        rr5 rr5Var = this.c;
-        if (rr5Var != null) {
-            return rr5Var;
-        }
-        rr5 e = e();
-        this.c = e;
-        return e;
-    }
-
-    @Override // java.util.Map
-    public final boolean isEmpty() {
-        return size() == 0;
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object merge(Object obj, Object obj2, BiFunction biFunction) {
-        return Map.-CC.$default$merge(this, obj, obj2, biFunction);
-    }
-
-    @Override // java.util.Map
-    public final Object put(Object obj, Object obj2) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Map
-    public final void putAll(java.util.Map map) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object putIfAbsent(Object obj, Object obj2) {
-        return Map.-CC.$default$putIfAbsent(this, obj, obj2);
-    }
-
-    @Override // java.util.Map
-    public final Object remove(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object replace(Object obj, Object obj2) {
-        return Map.-CC.$default$replace(this, obj, obj2);
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ void replaceAll(BiFunction biFunction) {
-        Map.-CC.$default$replaceAll(this, biFunction);
-    }
-
-    public final String toString() {
-        int size = size();
-        knh.b(size, "size");
-        StringBuilder sb = new StringBuilder((int) Math.min(size << 3, 1073741824L));
-        sb.append('{');
-        boolean z = true;
-        for (Map.Entry entry : entrySet()) {
-            if (!z) {
-                sb.append(", ");
+    public static synchronized boolean f(Context context) {
+        Boolean bool;
+        Boolean bool2;
+        synchronized (zr5.class) {
+            Context applicationContext = context.getApplicationContext();
+            Context context2 = a;
+            if (context2 != null && (bool2 = b) != null && context2 == applicationContext) {
+                return bool2.booleanValue();
             }
-            sb.append(entry.getKey());
-            sb.append('=');
-            sb.append(entry.getValue());
-            z = false;
+            b = null;
+            if (x6i.a()) {
+                bool = Boolean.valueOf(applicationContext.getPackageManager().isInstantApp());
+                b = bool;
+            } else {
+                try {
+                    context.getClassLoader().loadClass("com.google.android.instantapps.supervisor.InstantAppsRuntime");
+                    bool = Boolean.TRUE;
+                    b = bool;
+                } catch (ClassNotFoundException unused) {
+                    bool = Boolean.FALSE;
+                    b = bool;
+                }
+            }
+            a = applicationContext;
+            return bool.booleanValue();
         }
-        sb.append('}');
-        return sb.toString();
     }
 
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ boolean replace(Object obj, Object obj2, Object obj3) {
-        return Map.-CC.$default$replace(this, obj, obj2, obj3);
+    public static Intent g(Context context, BroadcastReceiver broadcastReceiver, IntentFilter intentFilter, int i) {
+        return context.registerReceiver(broadcastReceiver, intentFilter, null, null, i);
     }
 
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ boolean remove(Object obj, Object obj2) {
-        return Map.-CC.$default$remove(this, obj, obj2);
+    public static void h(Notification.Builder builder) {
+        builder.setBadgeIconType(0);
+    }
+
+    public static void i(Notification.Builder builder, int i) {
+        builder.setGroupAlertBehavior(i);
+    }
+
+    public static void j(Notification.Builder builder) {
+        builder.setSettingsText(null);
+    }
+
+    public static void k(Notification.Builder builder, String str) {
+        builder.setShortcutId(str);
+    }
+
+    public static void l(Notification.Builder builder, long j) {
+        builder.setTimeoutAfter(j);
     }
 }

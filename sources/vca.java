@@ -1,32 +1,57 @@
 // default package
 
+import android.graphics.Rect;
+import android.view.MotionEvent;
 import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class vca implements View.OnClickListener {
+public final class vca implements View.OnTouchListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ykb b;
-    public final /* synthetic */ jb1 c;
+    public final Rect b;
+    public final /* synthetic */ lda c;
 
-    public /* synthetic */ vca(jb1 jb1Var, ykb ykbVar, byte b) {
+    public vca(lda ldaVar, byte b) {
         this.a = b;
-        this.c = jb1Var;
-        this.b = ykbVar;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        ykb ykbVar = this.b;
-        jb1 jb1Var = this.c;
         switch (b) {
-            case 0:
-                jb1Var.y0(ykbVar.country);
+            case 1:
+                this.c = ldaVar;
+                this.b = new Rect();
                 break;
             default:
-                jb1Var.y0(ykbVar.ip);
+                this.c = ldaVar;
+                this.b = new Rect();
                 break;
         }
+    }
+
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        o8 o8Var;
+        o8 o8Var2;
+        byte b = this.a;
+        lda ldaVar = this.c;
+        Rect rect = this.b;
+        switch (b) {
+            case 0:
+                if (motionEvent.getActionMasked() == 0 && (o8Var = ldaVar.D2) != null && o8Var.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        ldaVar.D2.d(true);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (motionEvent.getActionMasked() == 0 && (o8Var2 = ldaVar.D2) != null && o8Var2.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        ldaVar.D2.d(true);
+                        break;
+                    }
+                }
+                break;
+        }
+        return false;
     }
 }

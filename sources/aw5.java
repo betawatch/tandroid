@@ -1,143 +1,77 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.util.Property;
-import android.view.View;
-import android.view.ViewGroup;
+import java.util.AbstractCollection;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import java.util.HashMap;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class aw5 extends ViewGroup {
-    public AnimatorSet a;
-    public boolean b;
-    public final ArrayList c;
-    public sg5 d;
-    public int e;
-    public final /* synthetic */ bw5 f;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class aw5 implements Iterable {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public final Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public aw5(bw5 bw5Var, Context context) {
-        super(context);
-        this.f = bw5Var;
+    public aw5(HashMap hashMap) {
+        this.a = (byte) 1;
+        this.b = new HashMap();
         this.c = new ArrayList();
-    }
-
-    public final void a(sg5 sg5Var) {
-        bw5 bw5Var = this.f;
-        bw5Var.H.remove(sg5Var.getKey());
-        bw5Var.I.remove(sg5Var);
-        sg5Var.setOnClickListener(null);
-        AnimatorSet animatorSet = this.a;
-        if (animatorSet != null && animatorSet.isRunning()) {
-            this.a.setupEndValues();
-            this.a.cancel();
-        }
-        this.b = false;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.a = animatorSet2;
-        animatorSet2.addListener(new w5((Object) this, (Object) sg5Var, (byte) 28));
-        this.a.setInterpolator(t43.h);
-        this.a.setDuration(320L);
-        this.d = sg5Var;
-        ArrayList arrayList = this.c;
-        arrayList.clear();
-        arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<sg5, Float>) View.SCALE_X, 1.0f, 0.75f));
-        arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<sg5, Float>) View.SCALE_Y, 1.0f, 0.75f));
-        arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<sg5, Float>) View.ALPHA, 1.0f, 0.0f));
-        requestLayout();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        ArrayList arrayList;
-        int i3;
-        int childCount = getChildCount();
-        int size = View.MeasureSpec.getSize(i);
-        int M = pm.M(8.0f);
-        int i4 = size - (M << 1);
-        int i5 = M;
-        int i6 = i5;
-        int i7 = 0;
-        int i8 = 0;
-        int i9 = 0;
-        int i10 = 0;
-        while (true) {
-            arrayList = this.c;
-            if (i7 >= childCount) {
-                break;
+        String str = (String) hashMap.get("cookie");
+        if (str != null) {
+            for (String str2 : str.split(";")) {
+                String[] split = str2.trim().split("=");
+                if (split.length == 2) {
+                    ((HashMap) this.b).put(split[0], split[1]);
+                }
             }
-            View childAt = getChildAt(i7);
-            if (childAt instanceof sg5) {
-                childAt.measure(View.MeasureSpec.makeMeasureSpec(i4, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(pm.M(28.0f), TLObject.FLAG_30));
-                if (childAt != this.d && childAt.getMeasuredWidth() + i9 > i4) {
-                    i6 += pm.M(34.0f);
-                    i9 = 0;
-                }
-                if (childAt.getMeasuredWidth() + i10 > i4) {
-                    i5 += pm.M(34.0f);
-                    i10 = 0;
-                }
-                int i11 = M + i9;
-                if (!this.b) {
-                    sg5 sg5Var = this.d;
-                    if (childAt == sg5Var) {
-                        childAt.setTranslationX(M + i10);
-                        childAt.setTranslationY(i5);
-                    } else if (sg5Var != null) {
-                        float f = i11;
-                        if (childAt.getTranslationX() != f) {
-                            i3 = 1;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_X, f));
-                        } else {
-                            i3 = 1;
-                        }
-                        float f2 = i6;
-                        if (childAt.getTranslationY() != f2) {
-                            float[] fArr = new float[i3];
-                            fArr[0] = f2;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_Y, fArr));
-                        }
-                    } else {
-                        childAt.setTranslationX(i11);
-                        childAt.setTranslationY(i6);
+        }
+    }
+
+    public final void c() {
+        Iterator it = ((ArrayList) this.c).iterator();
+        if (it.hasNext()) {
+            throw tm6.m(it);
+        }
+    }
+
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                Iterator it = ((AbstractCollection) obj).iterator();
+                xl8 xl8Var = (xl8) this.c;
+                it.getClass();
+                return new bw5(it, xl8Var);
+            default:
+                return ((HashMap) obj).keySet().iterator();
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                Iterator it = iterator();
+                StringBuilder sb = new StringBuilder("[");
+                boolean z = true;
+                while (it.hasNext()) {
+                    if (!z) {
+                        sb.append(", ");
                     }
+                    sb.append(it.next());
+                    z = false;
                 }
-                if (childAt != this.d) {
-                    int v = dd8.v(6.0f, childAt.getMeasuredWidth(), i9);
-                    i8 = Math.max(i8, i6);
-                    i9 = v;
-                }
-                i10 = dd8.v(6.0f, childAt.getMeasuredWidth(), i10);
-            }
-            i7++;
+                sb.append(']');
+                return sb.toString();
+            default:
+                return super.toString();
         }
-        int v2 = dd8.v(28.0f, i8, M);
-        if (!this.b) {
-            AnimatorSet animatorSet = this.a;
-            if (animatorSet != null) {
-                this.e = v2;
-                animatorSet.playTogether(arrayList);
-                this.a.start();
-                this.b = true;
-            } else {
-                this.e = Math.max(v2, pm.M(28.0f) + i5 + M);
-            }
-        }
-        bw5 bw5Var = this.f;
-        bw5Var.a.a(bw5Var.I.isEmpty() ? 0.0f : Math.min(v2, bw5Var.x));
-        setMeasuredDimension(size, this.e);
+    }
+
+    public aw5(AbstractCollection abstractCollection, xl8 xl8Var) {
+        this.a = (byte) 0;
+        this.b = abstractCollection;
+        this.c = xl8Var;
     }
 }

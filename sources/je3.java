@@ -1,19 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class je3 implements Comparable {
-    public final boolean a;
-    public final boolean b;
-
-    public je3(int i, qq4 qq4Var) {
-        this.a = (qq4Var.e & 1) != 0;
-        this.b = dd8.c(i, false);
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        je3 je3Var = (je3) obj;
-        return wp2.a.d(this.b, je3Var.b).d(this.a, je3Var.a).f();
-    }
+public final class je3 extends b2 implements ie3 {
 }

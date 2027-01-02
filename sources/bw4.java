@@ -1,85 +1,51 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.ViewConfiguration;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class bw4 implements Comparator {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ArrayList b;
+public final class bw4 {
+    public static final int w = ViewConfiguration.getTapTimeout();
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final cw4 f;
+    public final cw4 g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public MotionEvent m;
+    public MotionEvent n;
+    public boolean o;
+    public float p;
+    public float q;
+    public float r;
+    public float s;
+    public boolean t;
+    public VelocityTracker v;
+    public long u = ViewConfiguration.getLongPressTimeout();
+    public final c1 e = new c1(this, (byte) 5);
 
-    public /* synthetic */ bw4(ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = arrayList;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x0069, code lost:
-    
-        if (r8.a != 0) goto L35;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x006e, code lost:
-    
-        if (r8.a != 0) goto L31;
-     */
-    @Override // java.util.Comparator
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        ArrayList arrayList = this.b;
-        switch (b) {
-            case 0:
-                ur6 ur6Var = (ur6) obj;
-                ur6 ur6Var2 = (ur6) obj2;
-                if (ur6Var.a != 0) {
-                    break;
-                } else {
-                    break;
-                }
-                int indexOf = arrayList.indexOf(ur6Var);
-                int indexOf2 = arrayList.indexOf(ur6Var2);
-                if (indexOf <= indexOf2) {
-                    if (indexOf >= indexOf2) {
-                        return 0;
-                    }
-                    return -1;
-                }
-                return 1;
-            case 1:
-                int indexOf3 = arrayList.indexOf(Long.valueOf(((dpd) obj).set.id));
-                int indexOf4 = arrayList.indexOf(Long.valueOf(((dpd) obj2).set.id));
-                if (indexOf3 > indexOf4) {
-                    return 1;
-                }
-                return indexOf3 < indexOf4 ? -1 : 0;
-            default:
-                yv6 yv6Var = (yv6) obj;
-                yv6 yv6Var2 = (yv6) obj2;
-                int indexOf5 = arrayList.indexOf(yv6Var.a);
-                int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                if (indexOf5 < 0) {
-                    indexOf5 = Integer.MAX_VALUE;
-                }
-                int indexOf6 = arrayList.indexOf(yv6Var2.a);
-                if (indexOf6 >= 0) {
-                    i = indexOf6;
-                }
-                if (indexOf5 >= i) {
-                    if (indexOf5 <= i) {
-                        int length = yv6Var.b.length();
-                        int length2 = yv6Var2.b.length();
-                        if (length >= length2) {
-                            if (length <= length2) {
-                                return 0;
-                            }
-                        }
-                    }
-                    return 1;
-                }
-                return -1;
+    public bw4(Context context, cw4 cw4Var) {
+        this.f = cw4Var;
+        this.g = cw4Var;
+        if (context == null) {
+            ld6.l("Context must not be null");
+            throw null;
         }
+        this.t = true;
+        ViewConfiguration viewConfiguration = ViewConfiguration.get(context);
+        int scaledTouchSlop = viewConfiguration.getScaledTouchSlop();
+        int scaledDoubleTapSlop = viewConfiguration.getScaledDoubleTapSlop();
+        this.c = viewConfiguration.getScaledMinimumFlingVelocity();
+        this.d = viewConfiguration.getScaledMaximumFlingVelocity();
+        this.a = scaledTouchSlop * scaledTouchSlop;
+        this.b = scaledDoubleTapSlop * scaledDoubleTapSlop;
     }
 }

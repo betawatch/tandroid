@@ -6,7 +6,7 @@ import android.content.res.TypedArray;
 import android.text.Layout;
 import android.util.AttributeSet;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public class DialogTitle extends gs {
     public DialogTitle(Context context) {
@@ -23,7 +23,7 @@ public class DialogTitle extends gs {
         }
         setSingleLine(false);
         setMaxLines(2);
-        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(null, v69.w, R.attr.textAppearanceMedium, R.style.TextAppearance.Medium);
+        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(null, i39.w, R.attr.textAppearanceMedium, R.style.TextAppearance.Medium);
         int dimensionPixelSize = obtainStyledAttributes.getDimensionPixelSize(0, 0);
         if (dimensionPixelSize != 0) {
             setTextSize(0, dimensionPixelSize);

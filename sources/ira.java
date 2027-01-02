@@ -1,43 +1,37 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public interface ira {
-    void a(int i, ByteBuffer byteBuffer);
+public final class ira extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hu7 b;
+    public final /* synthetic */ bta c;
 
-    Object b();
+    /* JADX WARN: Multi-variable type inference failed */
+    public ira(bta btaVar, int i, hu7 hu7Var) {
+        this.c = btaVar;
+        this.a = i;
+        this.b = hu7Var;
+    }
 
-    void c(int i, ByteBuffer byteBuffer);
-
-    void d(int i, int i2);
-
-    void e(int i, int i2);
-
-    int f(int i, int i2, int i3);
-
-    void flush();
-
-    void g();
-
-    Object h();
-
-    void i(int i);
-
-    boolean j();
-
-    void k(long j, int i, long j2);
-
-    Object l();
-
-    void m(int i, int i2, int i3, int i4, int i5);
-
-    void n(int i);
-
-    int o();
-
-    void p(int i);
-
-    int q(int i, int i2);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        bta btaVar = this.c;
+        btaVar.P1();
+        nra nraVar = btaVar.a2;
+        byte b = this.a;
+        nraVar.setVisibility(b == 0 ? 0 : 8);
+        btaVar.p2.setVisibility(b == 1 ? 0 : 8);
+        btaVar.y2.setVisibility(b == 2 ? 0 : 8);
+        btaVar.A2.setVisibility(b == 3 ? 0 : 8);
+        btaVar.G2();
+        btaVar.d3 = null;
+        hu7 hu7Var = this.b;
+        if (hu7Var != null) {
+            hu7Var.run();
+        }
+    }
 }

@@ -1,22 +1,22 @@
 package androidx.media;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public class AudioAttributesImplBaseParcelizer {
-    public static AudioAttributesImplBase read(jlf jlfVar) {
+    public static AudioAttributesImplBase read(ilf ilfVar) {
         AudioAttributesImplBase audioAttributesImplBase = new AudioAttributesImplBase();
-        audioAttributesImplBase.a = jlfVar.f(audioAttributesImplBase.a, 1);
-        audioAttributesImplBase.b = jlfVar.f(audioAttributesImplBase.b, 2);
-        audioAttributesImplBase.c = jlfVar.f(audioAttributesImplBase.c, 3);
-        audioAttributesImplBase.d = jlfVar.f(audioAttributesImplBase.d, 4);
+        audioAttributesImplBase.a = ilfVar.f(audioAttributesImplBase.a, 1);
+        audioAttributesImplBase.b = ilfVar.f(audioAttributesImplBase.b, 2);
+        audioAttributesImplBase.c = ilfVar.f(audioAttributesImplBase.c, 3);
+        audioAttributesImplBase.d = ilfVar.f(audioAttributesImplBase.d, 4);
         return audioAttributesImplBase;
     }
 
-    public static void write(AudioAttributesImplBase audioAttributesImplBase, jlf jlfVar) {
-        jlfVar.getClass();
-        jlfVar.j(audioAttributesImplBase.a, 1);
-        jlfVar.j(audioAttributesImplBase.b, 2);
-        jlfVar.j(audioAttributesImplBase.c, 3);
-        jlfVar.j(audioAttributesImplBase.d, 4);
+    public static void write(AudioAttributesImplBase audioAttributesImplBase, ilf ilfVar) {
+        ilfVar.getClass();
+        ilfVar.j(audioAttributesImplBase.a, 1);
+        ilfVar.j(audioAttributesImplBase.b, 2);
+        ilfVar.j(audioAttributesImplBase.c, 3);
+        ilfVar.j(audioAttributesImplBase.d, 4);
     }
 }

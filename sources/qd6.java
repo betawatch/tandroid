@@ -1,19 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class qd6 {
-    public final sl8 a;
-    public final zye b;
-    public final k37 c;
-    public final long d;
-    public final float e;
+import java.util.Locale;
 
-    public qd6(sl8 sl8Var, zye zyeVar, k37 k37Var, long j, float f, boolean z, long j2) {
-        this.a = sl8Var;
-        this.b = zyeVar;
-        this.c = k37Var;
-        this.d = j;
-        this.e = f;
-    }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public interface qd6 {
+    String a();
+
+    Object b();
+
+    Locale get(int i);
+
+    int size();
 }

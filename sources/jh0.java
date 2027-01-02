@@ -1,91 +1,79 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Map;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class jh0 {
-    protected final int currentAccount;
-    private l5 parentAccountInstance;
+public abstract class jh0 implements p63 {
+    private v63 dataSpec;
+    private final boolean isNetwork;
+    private int listenerCount;
+    private final ArrayList<m9f> listeners = new ArrayList<>(1);
 
-    public jh0(int i) {
-        this.parentAccountInstance = l5.a(i);
-        this.currentAccount = i;
+    public jh0(boolean z) {
+        this.isNetwork = z;
     }
 
-    public final l5 getAccountInstance() {
-        return this.parentAccountInstance;
+    @Override // p63
+    public final void addTransferListener(m9f m9fVar) {
+        m9fVar.getClass();
+        if (this.listeners.contains(m9fVar)) {
+            return;
+        }
+        this.listeners.add(m9fVar);
+        this.listenerCount++;
     }
 
-    public final us getAppGlobalConfig() {
-        return getMessagesController().r4;
+    /* JADX WARN: Code restructure failed: missing block: B:14:0x001f, code lost:
+    
+        if ((r0.h & 8) != 8) goto L11;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void bytesTransferred(int i) {
+        v63 v63Var = this.dataSpec;
+        String str = ojf.a;
+        for (int i2 = 0; i2 < this.listenerCount; i2++) {
+            m9f m9fVar = this.listeners.get(i2);
+            boolean z = this.isNetwork;
+            aa3 aa3Var = (aa3) m9fVar;
+            synchronized (aa3Var) {
+                if (z) {
+                    if (v63Var != null) {
+                    }
+                    aa3Var.i += i;
+                }
+            }
+        }
     }
 
-    public final jc8 getColorPalette() {
-        return jc8.e(this.parentAccountInstance.a);
+    @Override // p63
+    public Map getResponseHeaders() {
+        return Collections.EMPTY_MAP;
     }
 
-    public final ConnectionsManager getConnectionsManager() {
-        return ConnectionsManager.getInstance(this.parentAccountInstance.a);
+    public final void transferEnded() {
+        v63 v63Var = this.dataSpec;
+        String str = ojf.a;
+        for (int i = 0; i < this.listenerCount; i++) {
+            ((aa3) this.listeners.get(i)).g(v63Var, this.isNetwork);
+        }
+        this.dataSpec = null;
     }
 
-    public final uv2 getContactsController() {
-        return uv2.r(this.parentAccountInstance.a);
+    public final void transferInitializing(v63 v63Var) {
+        for (int i = 0; i < this.listenerCount; i++) {
+            this.listeners.get(i).getClass();
+        }
     }
 
-    public final ls3 getDownloadController() {
-        return ls3.q(this.parentAccountInstance.a);
-    }
-
-    public final le4 getFileLoader() {
-        return le4.I(this.parentAccountInstance.a);
-    }
-
-    public final nf4 getFileRefController() {
-        return nf4.n(this.parentAccountInstance.a);
-    }
-
-    public final ih6 getLocationController() {
-        return ih6.f(this.parentAccountInstance.a);
-    }
-
-    public final cw6 getMediaDataController() {
-        return cw6.e0(this.parentAccountInstance.a);
-    }
-
-    public final j47 getMemberRequestsController() {
-        return j47.a(this.parentAccountInstance.a);
-    }
-
-    public final gg7 getMessagesController() {
-        return gg7.w1(this.parentAccountInstance.a);
-    }
-
-    public final wi7 getMessagesStorage() {
-        return wi7.c0(this.parentAccountInstance.a);
-    }
-
-    public final ws7 getNotificationCenter() {
-        return ws7.f(this.parentAccountInstance.a);
-    }
-
-    public final vu7 getNotificationsController() {
-        return vu7.o(this.parentAccountInstance.a);
-    }
-
-    public final t1a getSecretChatHelper() {
-        return t1a.i(this.parentAccountInstance.a);
-    }
-
-    public final hba getSendMessagesHelper() {
-        return hba.B(this.parentAccountInstance.a);
-    }
-
-    public final v4b getStatsController() {
-        return v4b.c(this.parentAccountInstance.a);
-    }
-
-    public final zhf getUserConfig() {
-        return zhf.h(this.parentAccountInstance.a);
+    public final void transferStarted(v63 v63Var) {
+        this.dataSpec = v63Var;
+        for (int i = 0; i < this.listenerCount; i++) {
+            ((aa3) this.listeners.get(i)).h(v63Var, this.isNetwork);
+        }
     }
 }

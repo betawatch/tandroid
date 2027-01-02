@@ -1,48 +1,40 @@
 // default package
 
-import android.media.AudioFocusRequest;
-import android.media.AudioManager;
-import android.os.Build;
-import android.os.Handler;
-import j$.util.Objects;
+import java.util.Map;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class w10 {
-    public final byte a;
-    public final AudioManager.OnAudioFocusChangeListener b;
-    public final Handler c;
-    public final i10 d;
-    public final boolean e;
-    public final Object f;
+public final /* synthetic */ class w10 implements xl8 {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public w10(int i, AudioManager.OnAudioFocusChangeListener onAudioFocusChangeListener, Handler handler, i10 i10Var, boolean z, boolean z2) {
-        this.a = i;
-        this.c = handler;
-        this.d = i10Var;
-        this.e = z;
-        if (Build.VERSION.SDK_INT < 26) {
-            this.b = new v10(onAudioFocusChangeListener, handler);
-            this.f = null;
-        } else {
-            this.b = onAudioFocusChangeListener;
-            this.f = new AudioFocusRequest.Builder(i).setAudioAttributes(i10Var.b()).setWillPauseWhenDucked(z).setOnAudioFocusChangeListener(onAudioFocusChangeListener, handler).setAcceptsDelayedFocusGain(z2).build();
-        }
+    public /* synthetic */ w10(byte b) {
+        this.a = b;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // xl8
+    public final boolean apply(Object obj) {
+        switch (this.a) {
+            case 0:
+                return !((x10) obj).a.m;
+            case 1:
+                return ((Map.Entry) obj).getKey() != null;
+            case 2:
+                return ((String) obj) != null;
+            case 3:
+                return ((l74) obj).b != null;
+            case 4:
+                return ((l74) obj).c != null;
+            case 5:
+                it5 it5Var = (it5) obj;
+                return it5Var.b.equals("com.apple.iTunes") && it5Var.c.equals("iTunSMPB");
+            case 6:
+                return p1i.a(((jv3) obj).a, new w10((byte) 9));
+            case 7:
+                return p1i.a(((jv3) obj).a, new w10((byte) 8));
+            case 8:
+                return !((iv3) obj).f.b.isEmpty();
+            default:
+                return !((iv3) obj).f.a.isEmpty();
         }
-        if (!(obj instanceof w10)) {
-            return false;
-        }
-        w10 w10Var = (w10) obj;
-        return this.a == w10Var.a && this.e == w10Var.e && Objects.equals(this.b, w10Var.b) && this.c.equals(w10Var.c) && Objects.equals(this.d, w10Var.d);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), this.b, this.c, this.d, Boolean.valueOf(this.e));
     }
 }

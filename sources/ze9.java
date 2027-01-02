@@ -1,45 +1,32 @@
 // default package
 
-import android.os.Looper;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ze9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ af9 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public class ze9 implements Parcelable {
+    public static final Parcelable.Creator<ze9> CREATOR = new ty6(18);
+    public nm5 a;
 
-    public /* synthetic */ ze9(af9 af9Var, byte b) {
-        this.a = b;
-        this.b = af9Var;
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        af9 af9Var = this.b;
-        switch (b) {
-            case 0:
-                js6 js6Var = af9Var.x;
-                ze9 ze9Var = af9Var.s;
-                if (ze9Var != null) {
-                    af9Var.cancelRunnable(ze9Var);
-                    af9Var.s = null;
-                }
-                af9Var.cancelRunnable(js6Var);
-                af9Var.postRunnable(js6Var);
-                break;
-            case 1:
-                af9Var.finish();
-                Looper myLooper = Looper.myLooper();
-                if (myLooper != null) {
-                    myLooper.quit();
-                    break;
-                }
-                break;
-            default:
-                af9Var.s = null;
-                af9Var.x.run();
-                break;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        synchronized (this) {
+            nm5 nm5Var = this.a;
+            if (nm5Var == null) {
+                nm5Var = new ye9(this);
+                this.a = nm5Var;
+            }
+            parcel.writeStrongBinder(nm5Var.asBinder());
         }
+    }
+
+    public void a(int i, Bundle bundle) {
     }
 }

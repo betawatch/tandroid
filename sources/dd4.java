@@ -1,16 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class dd4 extends cm0 {
-    public char g;
-    public int h;
-    public int i;
-    public String j;
-    public String k;
+import java.util.HashSet;
 
-    @Override // an6
-    public final void a(mzg mzgVar) {
-        mzgVar.f(this);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class dd4 {
+    public final long a;
+    public final HashSet b;
+
+    public dd4(long j, HashSet hashSet) {
+        this.a = j;
+        this.b = hashSet;
     }
 }

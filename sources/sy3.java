@@ -1,218 +1,342 @@
 // default package
 
-import android.os.Bundle;
-import android.util.Pair;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.tgnet.RequestDelegate;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.regex.Pattern;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.ui.FiltersSetupActivity;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sy3 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public final class sy3 extends FrameLayout {
+    public final x76 a;
+    public final TextView b;
+    public final TextView c;
+    public final TextView d;
+    public final xm8 e;
+    public final t7 f;
+    public final boolean h;
+    public final sv0 n;
+    public jpd r;
+    public boolean s;
+    public float w;
+    public ValueAnimator x;
+    public final /* synthetic */ wy3 y;
 
-    public /* synthetic */ sy3(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sy3(wy3 wy3Var, Context context, boolean z) {
+        super(context);
+        float f;
+        float f2;
+        float f3;
+        this.y = wy3Var;
+        this.n = new sv0(this, (byte) 4);
+        final byte b = 0;
+        this.s = false;
+        this.w = 0.0f;
+        this.h = z;
+        final byte b2 = 1;
+        if (z) {
+            f = 32.0f;
+        } else {
+            Pattern pattern = wy3.O1;
+            float f4 = 8.0f;
+            if (yhf.h(wy3Var.a).p()) {
+                f2 = 28.0f;
+                f3 = 16.0f;
+            } else {
+                f3 = 16.0f;
+                f2 = 28.0f;
+                xm8 xm8Var = new xm8(pm.M(4.0f), wy3Var.K0, context, false);
+                this.e = xm8Var;
+                xm8Var.b(md6.M0(2131743227, null), new View.OnClickListener(this) { // from class: ry3
+                    public final /* synthetic */ sy3 b;
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, jxb jxbVar) {
-        String str;
-        int i;
-        byte b = 29;
-        byte b2 = 18;
-        byte b3 = 7;
-        byte b4 = 11;
-        byte b5 = 2;
-        switch (this.a) {
-            case 0:
-                pm.h3(new ov2((ty3) this.b, (String) this.c, tLObject, (byte) 19));
-                return;
-            case 1:
-                ug ugVar = (ug) this.b;
-                ArrayList arrayList = (ArrayList) this.c;
-                if (jxbVar != null) {
-                    str = jxbVar.text;
-                    i = jxbVar.code;
-                } else {
-                    str = null;
-                    i = 0;
-                }
-                boolean d = loa.d(flb.b, tLObject);
-                int i2 = -3;
-                if (str == null) {
-                    if (d) {
-                        i2 = -1;
+                    {
+                        this.b = this;
                     }
-                } else if (str.equals("ACCESS_DENIED")) {
-                    i2 = -2;
-                } else {
-                    if (i == 420) {
-                        try {
-                            i2 = Math.max(0, Integer.parseInt(str.substring(str.lastIndexOf(95) + 1)));
-                        } catch (NumberFormatException unused) {
+
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view) {
+                        byte b3 = b;
+                        sy3 sy3Var = this.b;
+                        switch (b3) {
+                            case 0:
+                                wy3 wy3Var2 = sy3Var.y;
+                                wy3Var2.J1 = SystemClock.elapsedRealtime();
+                                wy3Var2.D0();
+                                break;
+                            case 1:
+                                wy3.A0(sy3Var.n, sy3Var.r, true, null, null);
+                                sy3Var.a(true, true);
+                                break;
+                            case 2:
+                                sv0 sv0Var = sy3Var.n;
+                                jpd jpdVar = sy3Var.r;
+                                mw3 mw3Var = new mw3(sy3Var, (byte) 6);
+                                Pattern pattern2 = wy3.O1;
+                                if (sv0Var != null && jpdVar != null && sv0Var.getFragmentView() != null) {
+                                    ut6.e0(sv0Var.getCurrentAccount()).k2(sv0Var.getFragmentView().getContext(), jpdVar, null, 0, sv0Var, null, true, true, mw3Var, true);
+                                }
+                                sy3Var.a(false, true);
+                                break;
+                            default:
+                                sy3Var.f.V(null, null);
+                                break;
                         }
                     }
-                    if (i < 0 || i >= 500 || str.contains("TIMEOUT") || str.equals("ENGINE_SWITCHED") || str.equals("TL_VERIFICATION_ERROR")) {
-                        i2 = -4;
+                }, false);
+                xm8Var.setIcon(R.raw.unlock_icon);
+                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) xm8Var.getIconView().getLayoutParams();
+                marginLayoutParams.leftMargin = pm.M(1.0f);
+                marginLayoutParams.topMargin = pm.M(1.0f);
+                int M = pm.M(20.0f);
+                marginLayoutParams.height = M;
+                marginLayoutParams.width = M;
+                ((ViewGroup.MarginLayoutParams) xm8Var.getTextView().getLayoutParams()).leftMargin = pm.M(3.0f);
+                xm8Var.getChildAt(0).setPadding(pm.M(8.0f), 0, pm.M(8.0f), 0);
+                addView(xm8Var, f2i.i(-2.0f, 28.0f, 8388661, 0.0f, 15.66f, 5.66f, 0.0f));
+                xm8Var.measure(-2147383649, View.MeasureSpec.makeMeasureSpec(pm.M(28.0f), TLObject.FLAG_30));
+                f4 = (pm.M(16.0f) + xm8Var.getMeasuredWidth()) / pm.p;
+            }
+            float f5 = f4;
+            TextView textView = new TextView(context);
+            this.c = textView;
+            textView.setTypeface(pm.o());
+            fwe.X(textView, eve.Bi, wy3Var.K0);
+            int i = eve.xi;
+            km9 e = wue.e(eve.u0(i, wy3Var.K0), 14.0f);
+            bwe M2 = fwe.M(i);
+            bwe e2 = fwe.e(i);
+            ave aveVar = wy3Var.K0;
+            textView.setBackground(e);
+            fwe.j(textView, e, M2, e2, aveVar);
+            textView.setText(md6.M0(2131754479, null));
+            textView.setPadding(pm.M(18.0f), 0, pm.M(18.0f), 0);
+            textView.setGravity(17);
+            textView.setOnClickListener(new View.OnClickListener(this) { // from class: ry3
+                public final /* synthetic */ sy3 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    byte b3 = b2;
+                    sy3 sy3Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            wy3 wy3Var2 = sy3Var.y;
+                            wy3Var2.J1 = SystemClock.elapsedRealtime();
+                            wy3Var2.D0();
+                            break;
+                        case 1:
+                            wy3.A0(sy3Var.n, sy3Var.r, true, null, null);
+                            sy3Var.a(true, true);
+                            break;
+                        case 2:
+                            sv0 sv0Var = sy3Var.n;
+                            jpd jpdVar = sy3Var.r;
+                            mw3 mw3Var = new mw3(sy3Var, (byte) 6);
+                            Pattern pattern2 = wy3.O1;
+                            if (sv0Var != null && jpdVar != null && sv0Var.getFragmentView() != null) {
+                                ut6.e0(sv0Var.getCurrentAccount()).k2(sv0Var.getFragmentView().getContext(), jpdVar, null, 0, sv0Var, null, true, true, mw3Var, true);
+                            }
+                            sy3Var.a(false, true);
+                            break;
+                        default:
+                            sy3Var.f.V(null, null);
+                            break;
                     }
                 }
-                sc4.e.postRunnable(new rg7((Object) ugVar, i2, (Object) arrayList, (byte) 25), 0L);
-                return;
-            case 2:
-                pm.h3(new ly3((yg4) this.b, (bf) this.c, b));
-                return;
-            case 3:
-                pm.h3(new hh4((yh4) this.b, (bf) this.c, (byte) 3));
-                return;
-            case 4:
-                pm.h3(new ih4((oh4) this.b, jxbVar, (uh4) this.c, b5));
-                return;
-            case 5:
-                FiltersSetupActivity filtersSetupActivity = (FiltersSetupActivity) this.b;
-                qfe qfeVar = (qfe) this.c;
-                filtersSetupActivity.getClass();
-                pm.h3(new hh4(filtersSetupActivity, qfeVar, b3));
-                return;
-            case 6:
-                pm.h3(new wo1((vp4) this.b, jxbVar, tLObject, (yjf) this.c, (byte) 18));
-                return;
-            case 7:
-                pm.h3(new hh4((vp4) this.b, (Pair) this.c, b2));
-                return;
-            case 8:
-                pm.h3(new ih4((mw4) this.b, tLObject, (gg7) this.c));
-                return;
-            case 9:
-                pm.h3(new ih4((i15) this.b, (String) this.c, tLObject, b4));
-                return;
-            case 10:
-                pm.h3(new tb5(this.b, (Object) jxbVar, (Object) tLObject, this.c, (byte) 2));
-                return;
-            case 11:
-                ez4 ez4Var = (ez4) this.b;
-                if (Objects.equals(((ah5) ez4Var.b).e, (String) this.c)) {
-                    pm.h3(new b85(ez4Var, tLObject, (byte) 9));
-                    return;
+            });
+            addView(textView, f2i.i(-2.0f, 28.0f, 8388661, 0.0f, 15.66f, 5.66f, 0.0f));
+            textView.measure(-2147383649, View.MeasureSpec.makeMeasureSpec(pm.M(f2), TLObject.FLAG_30));
+            float max = Math.max(f5, (pm.M(f3) + textView.getMeasuredWidth()) / pm.p);
+            TextView textView2 = new TextView(context);
+            this.d = textView2;
+            textView2.setTypeface(pm.o());
+            fwe.X(textView2, i, wy3Var.K0);
+            km9 W = eve.W(eve.u0(i, wy3Var.K0) & 268435455, 4, 4);
+            bwe g = fwe.g(i, 15);
+            ave aveVar2 = wy3Var.K0;
+            textView2.setBackground(W);
+            fwe.j(textView2, W, null, g, aveVar2);
+            textView2.setText(md6.M0(2131744238, null));
+            textView2.setPadding(pm.M(12.0f), 0, pm.M(12.0f), 0);
+            textView2.setGravity(17);
+            final byte b3 = 2;
+            textView2.setOnClickListener(new View.OnClickListener(this) { // from class: ry3
+                public final /* synthetic */ sy3 b;
+
+                {
+                    this.b = this;
                 }
-                return;
-            case 12:
-                pm.h3(new tb5(this.b, (Object) jxbVar, (Object) tLObject, this.c, (byte) 5));
-                return;
-            case 13:
-                pv5 pv5Var = (pv5) this.b;
-                String str2 = (String) this.c;
-                if (tLObject instanceof Vector) {
-                    Vector vector = (Vector) tLObject;
-                    if (vector.objects.isEmpty()) {
-                        return;
+
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    byte b32 = b3;
+                    sy3 sy3Var = this.b;
+                    switch (b32) {
+                        case 0:
+                            wy3 wy3Var2 = sy3Var.y;
+                            wy3Var2.J1 = SystemClock.elapsedRealtime();
+                            wy3Var2.D0();
+                            break;
+                        case 1:
+                            wy3.A0(sy3Var.n, sy3Var.r, true, null, null);
+                            sy3Var.a(true, true);
+                            break;
+                        case 2:
+                            sv0 sv0Var = sy3Var.n;
+                            jpd jpdVar = sy3Var.r;
+                            mw3 mw3Var = new mw3(sy3Var, (byte) 6);
+                            Pattern pattern2 = wy3.O1;
+                            if (sv0Var != null && jpdVar != null && sv0Var.getFragmentView() != null) {
+                                ut6.e0(sv0Var.getCurrentAccount()).k2(sv0Var.getFragmentView().getContext(), jpdVar, null, 0, sv0Var, null, true, true, mw3Var, true);
+                            }
+                            sy3Var.a(false, true);
+                            break;
+                        default:
+                            sy3Var.f.V(null, null);
+                            break;
                     }
-                    l9c l9cVar = (l9c) vector.objects.get(0);
-                    if (l9cVar instanceof m9c) {
-                        pm.h3(new ih4(pv5Var, (m9c) l9cVar, str2, b));
-                        return;
-                    }
-                    return;
                 }
-                return;
-            case 14:
-                bf bfVar = (bf) this.b;
-                x8 x8Var = (x8) this.c;
-                String str3 = LaunchActivity.I1;
-                pm.h3(new tb5((Object) bfVar, (Object) tLObject, (Object) x8Var, (Object) jxbVar, (byte) 9));
-                return;
-            case 15:
-                LaunchActivity launchActivity = (LaunchActivity) this.b;
-                zue zueVar = (zue) this.c;
-                String str4 = LaunchActivity.I1;
-                pm.h3(new vv5(launchActivity, tLObject, zueVar, (byte) 12));
-                return;
-            case 16:
-                pm.h3(new tb5(this.b, this.c, (Object) jxbVar, (Object) tLObject, (byte) 10));
-                return;
-            case 17:
-                pm.h3(new vv5((p96) this.b, tLObject, (String) this.c, (byte) 14));
-                return;
-            case 18:
-                pm.h3(new vv5((n96) this.b, tLObject, (s8d) this.c, b2));
-                return;
-            case 19:
-                pm.h3(new tb5((n96) this.b, tLObject, (HashSet) this.c, jxbVar));
-                return;
-            case 20:
-                tl6 tl6Var = (tl6) this.b;
-                Bundle bundle = (Bundle) this.c;
-                if (tLObject == null || (((ngd) tLObject).type instanceof sgd)) {
-                    pm.h3(new ji6(tl6Var, b5));
-                    return;
-                } else {
-                    pm.h3(new vv5(tl6Var, bundle, tLObject, (byte) 27));
-                    return;
-                }
-            case 21:
-                pm.h3(new tb5((yj6) this.b, tLObject, (String) this.c, jxbVar));
-                return;
-            case 22:
-                pm.h3(new dk6((yk6) this.b, jxbVar, (uvd) this.c, b5));
-                return;
-            case 23:
-                pm.h3(new dk6((sl6) this.b, tLObject, (HashMap) this.c, b3));
-                return;
-            case 24:
-                pm.h3(new tb5(this.b, (Object) jxbVar, (Object) tLObject, this.c, (byte) 21));
-                return;
-            case 25:
-                ko6 ko6Var = (ko6) this.b;
-                io6 io6Var = (io6) this.c;
-                synchronized (ko6Var) {
-                    if (tLObject instanceof Vector) {
-                        ko6Var.a(((Vector) tLObject).objects);
-                    } else {
-                        ko6Var.k = false;
-                    }
-                    ko6Var.h(io6Var);
-                }
-                return;
-            case 26:
-                cw6 cw6Var = (cw6) this.b;
-                jee jeeVar = (jee) this.c;
-                if (jxbVar == null || !nf4.r(jxbVar.text)) {
-                    return;
-                }
-                cw6Var.getFileRefController().u(new Object[]{jeeVar}, "gif");
-                return;
-            case 27:
-                pm.h3(new dk6((cw6) this.b, tLObject, (TLRPC.Document) this.c, b4));
-                return;
-            case 28:
-                cw6 cw6Var2 = (cw6) this.b;
-                t05 t05Var = (t05) this.c;
-                int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
-                if (tLObject instanceof vkb) {
-                    cw6Var2.y1(null, 0L, currentTimeMillis, false);
-                } else if (tLObject instanceof ukb) {
-                    ukb ukbVar = (ukb) tLObject;
-                    cw6Var2.y1(ukbVar, ukbVar.hash, currentTimeMillis, false);
-                }
-                if (t05Var != null) {
-                    pm.h3(t05Var);
-                    return;
-                }
-                return;
-            default:
-                pm.h3(new dk6((d57) this.b, (String) this.c, tLObject, (byte) 21));
-                return;
+            });
+            textView2.setClickable(false);
+            addView(textView2, f2i.i(-2.0f, 28.0f, 8388661, 0.0f, 15.66f, 5.66f, 0.0f));
+            textView2.setScaleX(0.0f);
+            textView2.setScaleY(0.0f);
+            textView2.setAlpha(0.0f);
+            textView2.measure(-2147383649, View.MeasureSpec.makeMeasureSpec(pm.M(f2), TLObject.FLAG_30));
+            f = Math.max(max, (pm.M(f3) + textView2.getMeasuredWidth()) / pm.p);
         }
+        float f6 = f;
+        Pattern pattern2 = wy3.O1;
+        x76 x76Var = new x76(context, wy3Var.K0);
+        this.a = x76Var;
+        x76Var.setPadding(pm.M(2.0f), 0, pm.M(2.0f), 0);
+        x76Var.setTypeface(pm.o());
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        x76Var.setEllipsize(truncateAt);
+        x76Var.setSingleLine(true);
+        x76Var.setLines(1);
+        fwe.G(x76Var, eve.D6, wy3Var.K0);
+        fwe.X(x76Var, eve.d5, wy3Var.K0);
+        if (!z) {
+            x76Var.setTextSize(1, 17.0f);
+            addView(x76Var, f2i.i(-1.0f, -2.0f, 8388659, 6.0f, 10.0f, f6, 0.0f));
+            TextView textView3 = new TextView(context);
+            this.b = textView3;
+            textView3.setTextSize(1, 13.0f);
+            fwe.X(textView3, eve.k5, wy3Var.K0);
+            textView3.setEllipsize(truncateAt);
+            textView3.setSingleLine(true);
+            textView3.setLines(1);
+            addView(textView3, f2i.i(-1.0f, -2.0f, 8388659, 8.0f, 31.66f, f6, 0.0f));
+            return;
+        }
+        x76Var.setTextSize(1, 20.0f);
+        addView(x76Var, f2i.i(-1.0f, -2.0f, 8388659, 12.0f, 11.0f, f6, 0.0f));
+        t7 t7Var = new t7(context, null, 0, eve.u0(eve.sj, wy3Var.K0), false, wy3Var.K0);
+        this.f = t7Var;
+        t7Var.setLongClickEnabled(false);
+        t7Var.setSubMenuOpenSide(2);
+        t7Var.setIcon(R.drawable.ic_ab_other);
+        int i2 = eve.wj;
+        km9 d0 = eve.d0(eve.u0(i2, wy3Var.K0), 1, -1);
+        bwe M3 = fwe.M(i2);
+        ave aveVar3 = wy3Var.K0;
+        t7Var.setBackground(d0);
+        fwe.j(t7Var, d0, null, M3, aveVar3);
+        addView(t7Var, f2i.d(40, 40.0f, 53, 0.0f, 5.0f, 5.0f - (wy3Var.v0 / pm.p), 0.0f));
+        t7Var.e(1, R.drawable.msg_share, md6.M0(2131744229, null));
+        t7Var.e(2, R.drawable.msg_link, md6.M0(2131751685, null));
+        final byte b4 = 3;
+        t7Var.setOnClickListener(new View.OnClickListener(this) { // from class: ry3
+            public final /* synthetic */ sy3 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b32 = b4;
+                sy3 sy3Var = this.b;
+                switch (b32) {
+                    case 0:
+                        wy3 wy3Var2 = sy3Var.y;
+                        wy3Var2.J1 = SystemClock.elapsedRealtime();
+                        wy3Var2.D0();
+                        break;
+                    case 1:
+                        wy3.A0(sy3Var.n, sy3Var.r, true, null, null);
+                        sy3Var.a(true, true);
+                        break;
+                    case 2:
+                        sv0 sv0Var = sy3Var.n;
+                        jpd jpdVar = sy3Var.r;
+                        mw3 mw3Var = new mw3(sy3Var, (byte) 6);
+                        Pattern pattern22 = wy3.O1;
+                        if (sv0Var != null && jpdVar != null && sv0Var.getFragmentView() != null) {
+                            ut6.e0(sv0Var.getCurrentAccount()).k2(sv0Var.getFragmentView().getContext(), jpdVar, null, 0, sv0Var, null, true, true, mw3Var, true);
+                        }
+                        sy3Var.a(false, true);
+                        break;
+                    default:
+                        sy3Var.f.V(null, null);
+                        break;
+                }
+            }
+        });
+        t7Var.setDelegate(new ur3(wy3Var, (byte) 5));
+        t7Var.setContentDescription(md6.M0(2131754834, null));
+    }
+
+    public final void a(boolean z, boolean z2) {
+        TextView textView;
+        if (this.s != z) {
+            this.s = z;
+            ValueAnimator valueAnimator = this.x;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.x = null;
+            }
+            TextView textView2 = this.c;
+            if (textView2 == null || (textView = this.d) == null) {
+                return;
+            }
+            textView2.setClickable(!z);
+            textView.setClickable(z);
+            if (z2) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(this.w, z ? 1.0f : 0.0f);
+                this.x = ofFloat;
+                ofFloat.addUpdateListener(new ds1(this, (byte) 25));
+                this.x.setInterpolator(q33.h);
+                this.x.setDuration(250L);
+                this.x.start();
+                return;
+            }
+            this.w = z ? 1.0f : 0.0f;
+            textView2.setScaleX(z ? 0.0f : 1.0f);
+            textView2.setScaleY(z ? 0.0f : 1.0f);
+            textView2.setAlpha(z ? 0.0f : 1.0f);
+            textView.setScaleX(z ? 1.0f : 0.0f);
+            textView.setScaleY(z ? 1.0f : 0.0f);
+            textView.setAlpha(z ? 1.0f : 0.0f);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(this.h ? 42.0f : 56.0f), TLObject.FLAG_30));
     }
 }

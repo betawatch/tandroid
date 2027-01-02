@@ -1,87 +1,29 @@
 // default package
 
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnum;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public abstract class dcd extends TLObject {
-    public String address;
-    public long channel_id;
-    public String domain;
-    public long user_id;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public enum dcd implements TLEnum {
+    a(1438248251),
+    b(253279603),
+    c(887385256);
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0020, code lost:
-    
-        if (android.text.TextUtils.equals(r7.address, r8.address) != false) goto L49;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0092, code lost:
-    
-        r7 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x003c, code lost:
-    
-        if (android.text.TextUtils.equals(r7.address, r8.address) != false) goto L49;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x004f, code lost:
-    
-        if (android.text.TextUtils.equals(r7.address, r8.address) != false) goto L49;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x0062, code lost:
-    
-        if (((jcd) r7).own_profile == ((jcd) r8).own_profile) goto L49;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x0079, code lost:
-    
-        if (j$.util.Objects.equals(((gcd) r7).action, ((gcd) r8).action) != false) goto L49;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:47:0x0090, code lost:
-    
-        if (j$.util.Objects.equals(((icd) r7).action, ((icd) r8).action) != false) goto L49;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean equals(Object obj) {
-        boolean z;
-        if (obj instanceof dcd) {
-            dcd dcdVar = (dcd) obj;
-            if (dcdVar instanceof lcd) {
-                if (this instanceof lcd) {
-                    if (this.user_id == dcdVar.user_id) {
-                    }
-                }
-                z = false;
-            } else if (dcdVar instanceof fcd) {
-                if (this instanceof fcd) {
-                    if (this.channel_id == dcdVar.channel_id) {
-                    }
-                }
-                z = false;
-            } else if (dcdVar instanceof ecd) {
-                if (this instanceof ecd) {
-                }
-                z = false;
-            } else if (dcdVar instanceof jcd) {
-                if (this instanceof jcd) {
-                }
-                z = false;
-            } else if (dcdVar instanceof gcd) {
-                if (this instanceof gcd) {
-                }
-                z = false;
-            } else {
-                if (dcdVar instanceof icd) {
-                    if (this instanceof icd) {
-                    }
-                } else if (dcdVar instanceof kcd) {
-                    z = this instanceof kcd;
-                }
-                z = false;
-            }
-            if (z) {
-                return true;
-            }
-        }
-        return false;
+    public final int constructor;
+
+    dcd(int i) {
+        this.constructor = i;
+    }
+
+    @Override // org.telegram.tgnet.TLEnum
+    public final /* synthetic */ boolean is(TLObject tLObject) {
+        return dja.b(this, tLObject);
+    }
+
+    @Override // org.telegram.tgnet.TLEnum
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

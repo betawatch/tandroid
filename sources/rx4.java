@@ -1,42 +1,61 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Arrays;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class rx4 extends fp5 {
-    public final String b;
-    public final String c;
-    public final String d;
-    public final byte[] e;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class rx4 extends FrameLayout {
+    public final lx4 a;
+    public final nx4 b;
+    public final /* synthetic */ sx4 c;
 
-    public rx4(String str, byte[] bArr, String str2, String str3) {
-        super("GEOB");
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-        this.e = bArr;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rx4(sx4 sx4Var, Context context) {
+        super(context);
+        int i = sx4Var.y1;
+        this.c = sx4Var;
+        int i2 = sx4.U1;
+        lx4 lx4Var = new lx4(context, sx4Var.K0);
+        this.a = lx4Var;
+        addView(lx4Var, f2i.d(18, 18.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 16.0f);
+        textView.setTextColor(sx4Var.x1);
+        textView.setText(md6.M0(2131745193, null));
+        addView(textView, f2i.d(-2, -2.0f, 19, 54.0f, 0.0f, 0.0f, 0.0f));
+        byte b = sx4Var.k1;
+        if (b != 0 && sx4Var.o1 != Integer.MAX_VALUE) {
+            lx4Var.setVisibility(8);
+            textView.setVisibility(8);
         }
-        if (obj == null || rx4.class != obj.getClass()) {
-            return false;
+        TextView textView2 = new TextView(context);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setTextColor(i);
+        textView2.setGravity(16);
+        textView2.setPadding(pm.M(8.0f), 0, pm.M(14.0f), 0);
+        textView2.setText(md6.M0(2131745666, null));
+        textView2.setOnClickListener(new af3(this, (byte) 28));
+        addView(textView2, f2i.d(-2, -1.0f, 5, 0.0f, 0.0f, 6.0f, 0.0f));
+        textView2.setVisibility(b == 0 ? 0 : 8);
+        nx4 nx4Var = this.b;
+        if (nx4Var != null) {
+            nx4Var.b(sx4Var.w1, false);
+            return;
         }
-        rx4 rx4Var = (rx4) obj;
-        return Objects.equals(this.b, rx4Var.b) && this.c.equals(rx4Var.c) && this.d.equals(rx4Var.d) && Arrays.equals(this.e, rx4Var.e);
+        nx4 nx4Var2 = new nx4(i);
+        this.b = nx4Var2;
+        nx4Var2.b(sx4Var.w1, false);
+        this.b.setBounds(0, 0, pm.M(18.0f), pm.M(18.0f));
+        textView2.setCompoundDrawables(null, null, this.b, null);
+        textView2.setCompoundDrawablePadding(pm.M(2.0f));
     }
 
-    public final int hashCode() {
-        String str = this.b;
-        return Arrays.hashCode(this.e) + os2.k(os2.k((527 + (str != null ? str.hashCode() : 0)) * 31, 31, this.c), 31, this.d);
-    }
-
-    @Override // fp5
-    public final String toString() {
-        return this.a + ": mimeType=" + this.b + ", filename=" + this.c + ", description=" + this.d;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 }

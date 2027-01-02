@@ -1,28 +1,27 @@
 // default package
 
-import java.nio.charset.CharsetEncoder;
+import java.io.FileOutputStream;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class sj7 {
-    public final int a;
-    public final byte b;
-    public final boolean c;
-    public final int d;
-    public final sj7 e;
-    public final int f;
+public final class sj7 extends jw2 {
+    public FileOutputStream a;
+    public long b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ qii d;
+    public int e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public sj7(String str, int i, int i2, xu3 xu3Var, int i3, sj7 sj7Var) {
-        CharsetEncoder[] charsetEncoderArr = xu3Var.a;
-        this.a = i;
-        this.b = i2;
-        boolean z = i2 == 1 && str.charAt(i) == 65535;
-        this.c = z;
-        this.d = i3;
-        this.e = sj7Var;
-        int length = z ? 1 : i2 == 2 ? str.substring(i, i + 2).getBytes(charsetEncoderArr[i3].charset()).length : String.valueOf(str.charAt(i)).getBytes(charsetEncoderArr[i3].charset()).length;
-        length = (sj7Var != null ? sj7Var.d : 0) != i3 ? length + 3 : length;
-        this.f = sj7Var != null ? length + sj7Var.f : length;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sj7(qii qiiVar, iw2 iw2Var) {
+        super(iw2Var);
+        this.d = qiiVar;
+    }
+
+    @Override // hh0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.k(null, this);
     }
 }

@@ -1,16 +1,19 @@
 // default package
 
-import android.text.Spannable;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class hai {
-    public static void a(Spannable spannable, Object obj, int i, int i2) {
-        for (Object obj2 : spannable.getSpans(i, i2, obj.getClass())) {
-            if (spannable.getSpanStart(obj2) == i && spannable.getSpanEnd(obj2) == i2 && spannable.getSpanFlags(obj2) == 33) {
-                spannable.removeSpan(obj2);
-            }
+public final class hai implements vt7 {
+    public static final hai a = new hai();
+
+    static {
+        zlg.o(zlg.i(ovg.class, zlg.m(zlg.i(ovg.class, zlg.m(zlg.i(ovg.class, zlg.m(zlg.i(ovg.class, zlg.m(zlg.i(ovg.class, new jtg(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        spannable.setSpan(obj, i, i2, 33);
+        throw null;
     }
 }

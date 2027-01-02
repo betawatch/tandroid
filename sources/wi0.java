@@ -1,142 +1,71 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class wi0 extends Drawable {
-    public TextPaint a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public final float e;
-    public float f;
-    public float g;
-    public final RectF h;
-    public ValueAnimator i;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class wi0 extends e4 {
+    public static final Parcelable.Creator<wi0> CREATOR = new reg((byte) 19);
+    public final boolean a;
+    public final String b;
+    public final String c;
+    public final boolean d;
+    public final String e;
+    public final ArrayList f;
+    public final boolean h;
 
-    public wi0() {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new Paint(1);
-        this.d = new Paint(1);
-        this.e = 1.0f;
-        this.f = 0.0f;
-        this.g = 1.0f;
-        this.h = new RectF();
-        paint.setStyle(Paint.Style.STROKE);
-    }
-
-    public final void a(boolean z, float f) {
-        float max = Math.max(Math.min(f, 1.0f), 0.0f);
-        ValueAnimator valueAnimator = this.i;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.i = null;
+    public wi0(boolean z, String str, String str2, boolean z2, String str3, ArrayList arrayList, boolean z3) {
+        boolean z4 = true;
+        if (z2 && z3) {
+            z4 = false;
         }
-        if (!z) {
-            this.g = max;
-            invalidateSelf();
-            return;
+        c7i.a("filterByAuthorizedAccounts and requestVerifiedPhoneNumber must not both be true; the Verified Phone Number feature only works in sign-ups.", z4);
+        this.a = z;
+        if (z) {
+            c7i.i(str, "serverClientId must be provided if Google ID tokens are requested");
         }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.g, max);
-        this.i = ofFloat;
-        ofFloat.addUpdateListener(new f0(this, (byte) 15));
-        this.i.addListener(new v7(this, max, (byte) 1));
-        this.i.setInterpolator(t43.h);
-        this.i.setDuration(200L);
-        this.i.start();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        if (getBounds() != null) {
-            int i = getBounds().left;
-            int i2 = getBounds().top + ((int) this.f);
-            int width = getBounds().width();
-            int height = getBounds().height();
-            int centerX = getBounds().centerX();
-            int centerY = getBounds().centerY() + ((int) this.f);
-            TextPaint textPaint = this.a;
-            Paint paint = this.d;
-            Paint paint2 = this.c;
-            Paint paint3 = this.b;
-            if (textPaint != null) {
-                int color = textPaint.getColor();
-                paint3.setColor(color);
-                paint2.setColor(color);
-                paint.setColor(color);
-            }
-            float f = this.e;
-            if (f != 1.0f) {
-                canvas.save();
-                canvas.scale(f, f, centerX, centerY);
-            }
-            paint3.setStrokeWidth(pm.O(1.1f));
-            float f2 = i;
-            float f3 = width;
-            float O = (((f3 - pm.O(16.33f)) / 2.0f) + f2) - pm.O(1.33f);
-            float f4 = i2;
-            float f5 = height;
-            float O2 = ((f5 - pm.O(10.33f)) / 2.0f) + f4;
-            float O3 = (((pm.O(16.33f) + f3) / 2.0f) + f2) - pm.O(1.33f);
-            float O4 = ((pm.O(10.33f) + f5) / 2.0f) + f4;
-            RectF rectF = this.h;
-            rectF.set(O, O2, O3, O4);
-            canvas.drawRoundRect(rectF, pm.O(2.33f), pm.O(2.33f), paint3);
-            rectF.set((((f3 - pm.O(13.0f)) / 2.0f) + f2) - pm.O(1.66f), ((f5 - pm.O(7.33f)) / 2.0f) + f4, Math.max(pm.O(1.1f), pm.O(13.0f) * this.g) + ((((f3 - pm.O(13.0f)) / 2.0f) + f2) - pm.O(1.66f)), ((pm.O(7.33f) + f5) / 2.0f) + f4);
-            canvas.drawRoundRect(rectF, pm.O(0.83f), pm.O(0.83f), paint);
-            float f6 = centerY;
-            rectF.set((((pm.O(17.5f) + f3) - pm.O(4.66f)) / 2.0f) + f2, f6 - pm.O(2.65f), ((pm.O(4.66f) + (pm.O(17.5f) + f3)) / 2.0f) + f2, pm.O(2.65f) + f6);
-            canvas.drawArc(rectF, -90.0f, 180.0f, false, paint2);
-            if (f != 1.0f) {
-                canvas.restore();
-            }
+        this.b = str;
+        this.c = str2;
+        this.d = z2;
+        ArrayList arrayList2 = null;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            arrayList2 = new ArrayList(arrayList);
+            Collections.sort(arrayList2);
         }
+        this.f = arrayList2;
+        this.e = str3;
+        this.h = z3;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return pm.M(this.e * 24.0f);
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof wi0)) {
+            return false;
+        }
+        wi0 wi0Var = (wi0) obj;
+        return this.a == wi0Var.a && y5i.a(this.b, wi0Var.b) && y5i.a(this.c, wi0Var.c) && this.d == wi0Var.d && y5i.a(this.e, wi0Var.e) && y5i.a(this.f, wi0Var.f) && this.h == wi0Var.h;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return pm.M(this.e * 24.0f);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b, this.c, Boolean.valueOf(this.d), this.e, this.f, Boolean.valueOf(this.h)});
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-        this.c.setAlpha(i);
-        this.d.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.b.setColorFilter(colorFilter);
-        this.c.setColorFilter(colorFilter);
-        this.d.setColorFilter(colorFilter);
-    }
-
-    public wi0(float f, int i) {
-        this();
-        a(false, f);
-        this.b.setColor(-1);
-        this.c.setColor(-1);
-        this.d.setColor(i);
-        this.e = 1.3f;
-        invalidateSelf();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9i.r(parcel, 20293);
+        c9i.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        c9i.l(parcel, 2, this.b);
+        c9i.l(parcel, 3, this.c);
+        c9i.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        c9i.l(parcel, 5, this.e);
+        c9i.n(parcel, 6, this.f);
+        c9i.q(parcel, 7, 4);
+        parcel.writeInt(this.h ? 1 : 0);
+        c9i.s(parcel, r);
     }
 }

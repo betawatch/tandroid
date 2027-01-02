@@ -1,43 +1,73 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class aqa extends FrameLayout {
-    public final zpa a;
-    public float b;
-    public float c;
-    public boolean d;
-    public final /* synthetic */ cqa e;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class aqa implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ bta b;
+    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ TwoStepVerificationActivity d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ bvb f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public aqa(cqa cqaVar, Context context) {
-        super(context);
-        this.e = cqaVar;
-        setVisibility(4);
-        zpa zpaVar = new zpa(cqaVar, context, (byte) 1);
-        this.a = zpaVar;
-        addView(zpaVar, new FrameLayout.LayoutParams(0, 0, 51));
+    public /* synthetic */ aqa(bta btaVar, bvb bvbVar, TwoStepVerificationActivity twoStepVerificationActivity, TLObject tLObject, boolean z) {
+        this.b = btaVar;
+        this.f = bvbVar;
+        this.d = twoStepVerificationActivity;
+        this.c = tLObject;
+        this.e = z;
     }
 
-    public final void a() {
-        if (this.e.P == null) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        bvb bvbVar = this.f;
+        boolean z = this.e;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+        TLObject tLObject = this.c;
+        bta btaVar = this.b;
+        switch (b) {
+            case 0:
+                if (bvbVar == null && twoStepVerificationActivity != null) {
+                    oed oedVar = (oed) tLObject;
+                    twoStepVerificationActivity.H = oedVar;
+                    TwoStepVerificationActivity.l0(oedVar);
+                    yyb k0 = twoStepVerificationActivity.k0();
+                    gxd gxdVar = new gxd();
+                    gxdVar.password = k0;
+                    gxdVar.period = 600;
+                    ConnectionsManager.getInstance(btaVar.a).sendRequest(gxdVar, new tpa(btaVar, twoStepVerificationActivity, z, (byte) 1));
+                    break;
+                } else {
+                    if (twoStepVerificationActivity != null) {
+                        twoStepVerificationActivity.B0();
+                    }
+                    d41.d0(bvbVar != null ? bvbVar.text : "NULL_ERROR");
+                    break;
+                }
+            default:
+                if (!(tLObject instanceof ofd)) {
+                    btaVar.Q1(bvbVar, twoStepVerificationActivity, z);
+                    break;
+                } else {
+                    ofd ofdVar = (ofd) tLObject;
+                    yhf.h(btaVar.a).y = ofdVar;
+                    yhf.h(btaVar.a).u(false);
+                    btaVar.D1(ofdVar.tmp_password, twoStepVerificationActivity, z, null);
+                    break;
+                }
         }
-        setTranslationX((r1.getLeft() + this.b) - ((getWidth() / 2.0f) + getLeft()));
-        setTranslationY((r0.P.getTop() + this.c) - ((getHeight() / 2.0f) + getTop()));
     }
 
-    public final void b() {
-        zpa zpaVar;
-        setVisibility(((!this.d || (zpaVar = this.e.P) == null) ? 4 : zpaVar.getVisibility()) == 0 ? 0 : 4);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        a();
+    public /* synthetic */ aqa(bta btaVar, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, bvb bvbVar) {
+        this.b = btaVar;
+        this.c = tLObject;
+        this.d = twoStepVerificationActivity;
+        this.e = z;
+        this.f = bvbVar;
     }
 }

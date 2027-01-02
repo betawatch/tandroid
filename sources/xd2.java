@@ -1,11 +1,31 @@
 // default package
 
-import android.content.DialogInterface;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class xd2 implements nxe {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t25 b;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class xd2 implements DialogInterface.OnClickListener {
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
+    public /* synthetic */ xd2(t25 t25Var, byte b) {
+        this.a = b;
+        this.b = t25Var;
+    }
+
+    @Override // nxe
+    public final void a(mbd mbdVar) {
+        byte b = this.a;
+        t25 t25Var = this.b;
+        switch (b) {
+            case 0:
+                be2 be2Var = (be2) t25Var.a;
+                be2Var.Q1.d();
+                be2Var.dismiss();
+                break;
+            default:
+                be2 be2Var2 = (be2) t25Var.a;
+                be2Var2.Q1.d();
+                be2Var2.dismiss();
+                break;
+        }
     }
 }

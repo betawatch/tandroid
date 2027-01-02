@@ -1,35 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class st6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cw6 b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ int d;
+import j$.util.Objects;
 
-    public /* synthetic */ st6(cw6 cw6Var, boolean z, int i, byte b) {
-        this.a = b;
-        this.b = cw6Var;
-        this.c = z;
-        this.d = i;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class st6 {
+    public final boolean a;
+    public final String b;
+    public final String c;
+
+    public st6(String str, String str2, boolean z) {
+        this.a = z;
+        this.b = str;
+        this.c = str2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        boolean z = this.c;
-        cw6 cw6Var = this.b;
-        switch (b) {
-            case 0:
-                cw6Var.u0[z ? 1 : 0] = i;
-                break;
-            default:
-                cw6Var.A0[z ? 1 : 0] = false;
-                cw6Var.B0[z ? 1 : 0] = true;
-                cw6Var.u0[z ? 1 : 0] = i;
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || st6.class != obj.getClass()) {
+            return false;
+        }
+        st6 st6Var = (st6) obj;
+        return this.a == st6Var.a && Objects.equals(this.b, st6Var.b) && Objects.equals(this.c, st6Var.c);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.a), this.b, this.c);
     }
 }

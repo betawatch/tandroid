@@ -1,37 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class g50 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ e17 b;
-    public final /* synthetic */ Exception c;
+    public final /* synthetic */ xy6 b;
+    public final /* synthetic */ a93 c;
 
-    public /* synthetic */ g50(e17 e17Var, Exception exc, byte b) {
+    public /* synthetic */ g50(xy6 xy6Var, a93 a93Var, byte b) {
         this.a = b;
-        this.b = e17Var;
-        this.c = exc;
+        this.b = xy6Var;
+        this.c = a93Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        Exception exc = this.c;
-        e17 e17Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                l50 l50Var = (l50) e17Var.c;
-                String str = pjf.a;
-                ua3 ua3Var = ((y74) l50Var).a.s;
-                cl U = ua3Var.U();
-                ua3Var.V(U, 1029, new qa3(U, exc, (byte) 9));
+                xy6 xy6Var = this.b;
+                a93 a93Var = this.c;
+                synchronized (a93Var) {
+                }
+                k50 k50Var = (k50) xy6Var.c;
+                String str = ojf.a;
+                p93 p93Var = ((g64) k50Var).a.s;
+                cl R = p93Var.R((c17) p93Var.d.e);
+                p93Var.V(R, 1013, new l93(R, a93Var, (byte) 19));
                 break;
             default:
-                l50 l50Var2 = (l50) e17Var.c;
-                String str2 = pjf.a;
-                ua3 ua3Var2 = ((y74) l50Var2).a.s;
-                cl U2 = ua3Var2.U();
-                ua3Var2.V(U2, 1014, new ta3(U2, exc, (byte) 1));
+                xy6 xy6Var2 = this.b;
+                a93 a93Var2 = this.c;
+                k50 k50Var2 = (k50) xy6Var2.c;
+                String str2 = ojf.a;
+                p93 p93Var2 = ((g64) k50Var2).a.s;
+                cl U = p93Var2.U();
+                p93Var2.V(U, 1007, new l93(U, a93Var2, (byte) 14));
                 break;
         }
     }

@@ -1,90 +1,92 @@
 // default package
 
-import android.util.Pair;
-import java.util.HashMap;
+import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class j81 {
-    public final long a;
-    public HashMap b;
-    public HashMap c;
-    public HashMap d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class j81 extends krf {
+    public o8 a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ n15 c;
+    public final /* synthetic */ e d;
+    public final /* synthetic */ ria e;
+    public final /* synthetic */ y81 f;
 
-    public j81() {
-        this(240000);
+    public j81(y81 y81Var, Context context, n15 n15Var, e eVar, ria riaVar) {
+        this.f = y81Var;
+        this.b = context;
+        this.c = n15Var;
+        this.d = eVar;
+        this.e = riaVar;
     }
 
-    public final void a(Pair pair, Object obj) {
-        if (j(pair.second)) {
-            HashMap hashMap = this.b;
-            if (hashMap == null) {
-                hashMap = new HashMap();
-                this.b = hashMap;
-            }
-            hashMap.put(pair, obj);
-        }
-    }
-
-    public boolean b(Object obj) {
-        return false;
-    }
-
-    public final void c(int i, Object obj, yjf yjfVar) {
-        Pair pair = new Pair(Integer.valueOf(i), obj);
-        HashMap hashMap = this.c;
-        byte b = 10;
-        if (hashMap != null && hashMap.get(pair) != null) {
-            pm.h3(new zv0(this, pair, yjfVar, b));
-            return;
-        }
-        HashMap hashMap2 = this.b;
-        Object obj2 = hashMap2 == null ? null : hashMap2.get(pair);
-        if (obj2 != null && !i(pair)) {
-            yjfVar.a(obj2);
+    @Override // krf
+    public final void b(View view, int i, int i2) {
+        y81 y81Var = this.f;
+        a89 a = y81Var.a(view);
+        ArrayList arrayList = y81Var.f;
+        a.setAdapter(((w81) arrayList.get(i)).c);
+        if (((w81) arrayList.get(i)).b == 1 || ((w81) arrayList.get(i)).b == 4) {
+            view.getContext();
+            a.setLayoutManager(new z85(3));
         } else {
-            pm.h3(new zv0(this, pair, yjfVar, b));
-            e(i, obj, new e((Object) this, (Object) pair, obj, i, (byte) 4));
+            view.getContext();
+            a.setLayoutManager(new h66());
+        }
+        a.setTag(Integer.valueOf(((w81) arrayList.get(i)).b));
+        view.setTag(Integer.valueOf(((w81) arrayList.get(i)).b));
+        if (this.e != null) {
+            ((b89) y81Var.n).L(view);
         }
     }
 
-    public final void d(int i, Integer num) {
-        if (this.d != null) {
-            Pair pair = new Pair(Integer.valueOf(i), num);
-            this.d.remove(pair);
-            if (this instanceof ff7) {
-                h(pair.hashCode(), 0L);
-            }
+    @Override // krf
+    public final View d(int i) {
+        Context context = this.b;
+        a89 a89Var = new a89(context, null);
+        n15 n15Var = this.c;
+        if (n15Var != null) {
+            n15Var.b(a89Var);
         }
-    }
-
-    public void e(int i, Object obj, rjf rjfVar) {
-        ((e) rjfVar).a(0L, null);
-    }
-
-    public abstract void f(int i, Object obj, long j, i81 i81Var);
-
-    public final boolean i(Pair pair) {
-        HashMap hashMap = this.d;
-        Long l = hashMap != null ? (Long) hashMap.get(pair) : null;
-        if ((this instanceof ff7) && l == null) {
-            int hashCode = pair.hashCode();
-            l = Long.valueOf(((ff7) this).e.d4.getLong("effects_last_" + hashCode, 0L));
+        wb3 wb3Var = (wb3) a89Var.getItemAnimator();
+        wb3Var.C = false;
+        wb3Var.m = false;
+        a89Var.setClipToPadding(false);
+        if (i != 1 && i != 4 && n15Var != null) {
+            a89Var.setSections(false);
         }
-        return l == null || System.currentTimeMillis() - l.longValue() >= this.a;
+        a89Var.setCaptureSectionsDecoratorAllowed(true);
+        y81 y81Var = this.f;
+        if (i == 1) {
+            a89Var.setPadding(pm.M(2.0f), 0, 0, y81Var.w);
+        } else {
+            a89Var.setPadding(0, 0, 0, y81Var.w);
+        }
+        a89Var.setOnItemClickListener(new i81(this, a89Var));
+        a89Var.setOnItemLongClickListener(new eg((Object) this, (Object) a89Var, (Object) this.d, (byte) 9));
+        return this.e == null ? a89Var : new x81(a89Var, context);
     }
 
-    public boolean j(Object obj) {
-        return true;
+    @Override // krf
+    public final int e() {
+        return this.f.f.size();
     }
 
-    public j81(int i) {
-        this.a = i;
+    @Override // krf
+    public final int f(int i) {
+        return ((w81) this.f.f.get(i)).b;
     }
 
-    public void h(int i, long j) {
+    @Override // krf
+    public final CharSequence g(int i) {
+        return ((w81) this.f.f.get(i)).a;
     }
 
-    public void g(int i, Object obj, Object obj2) {
+    @Override // krf
+    public final int h(int i) {
+        return ((w81) this.f.f.get(i)).b;
     }
 }

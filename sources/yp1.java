@@ -1,29 +1,46 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class yp1 extends AnimatorListenerAdapter {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ wu1 d;
+public final class yp1 extends wy3 {
+    public final /* synthetic */ byte P1;
+    public final /* synthetic */ Object Q1;
 
-    public yp1(wu1 wu1Var, boolean z, boolean z2, boolean z3) {
-        this.d = wu1Var;
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ yp1(Object obj, e eVar, Context context, ave aveVar, ArrayList arrayList, byte b) {
+        super(eVar, context, aveVar, arrayList);
+        this.P1 = b;
+        this.Q1 = obj;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        wu1 wu1Var = this.d;
-        wu1Var.f3 = null;
-        wu1Var.c3.setVisibility(this.a ? 0 : 4);
-        wu1Var.e3.setVisibility(this.b ? 0 : 4);
-        wu1Var.d3.setVisibility(this.c ? 0 : 4);
+    @Override // wy3
+    public final void C0() {
+        byte b = this.P1;
+        Object obj = this.Q1;
+        switch (b) {
+            case 1:
+                ((wy3) obj).dismiss();
+                break;
+            case 2:
+                ((sn8) obj).dismiss();
+                break;
+        }
+    }
+
+    @Override // wy3, ny0, android.app.Dialog, android.content.DialogInterface, sh0
+    public final void dismiss() {
+        switch (this.P1) {
+            case 0:
+                super.dismiss();
+                ((zp1) this.Q1).p.F6(false, true, 0.0f);
+                break;
+            default:
+                super.dismiss();
+                break;
+        }
     }
 }

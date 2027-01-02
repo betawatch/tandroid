@@ -1,20 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class r3g implements yjf {
-    public final /* synthetic */ t3g a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ long c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-    public /* synthetic */ r3g(t3g t3gVar, boolean z, long j) {
-        this.a = t3gVar;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class r3g extends Drawable {
+    public final Paint a = new Paint(1);
+    public final boolean b;
+    public final int c;
+
+    public r3g(int i, boolean z) {
         this.b = z;
-        this.c = j;
+        this.c = i;
     }
 
-    @Override // yjf
-    public final void a(Object obj) {
-        this.a.r0(this.c, (String) obj, this.b);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float exactCenterX = bounds.exactCenterX();
+        float exactCenterY = bounds.exactCenterY();
+        float min = Math.min(bounds.width(), bounds.height()) / 2.0f;
+        Paint paint = this.a;
+        paint.setColor(-1);
+        canvas.drawCircle(exactCenterX, exactCenterY, min, paint);
+        paint.setColor(this.c);
+        float f = 0.5927778f * min;
+        float f2 = min * 0.14833334f;
+        canvas.drawRoundRect(exactCenterX - f, exactCenterY - f2, exactCenterX + f, exactCenterY + f2, f2, f2, paint);
+        if (this.b) {
+            canvas.drawRoundRect(exactCenterX - f2, exactCenterY - f, exactCenterX + f2, exactCenterY + f, f2, f2, paint);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return pm.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return pm.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

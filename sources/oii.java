@@ -1,33 +1,121 @@
 // default package
 
-import android.content.Context;
-import android.util.Log;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class oii {
-    public static final z0h a;
-    public static final z0h b;
-    public static Context c;
+public enum oii implements bvg {
+    b(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF5(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF9(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF11(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF14(8),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(9),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(100),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF8(101),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF10(jq7.m1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF12(jq7.n1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF13(jq7.o1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(jq7.p1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(jq7.q1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(jq7.r1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(jq7.s1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(jq7.t1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(jq7.u1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(jq7.v1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(jq7.w1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(jq7.x1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(jq7.y1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(jq7.z1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(jq7.A1),
+    c(jq7.e3),
+    d(jq7.f3),
+    e(203),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(jq7.h3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(jq7.i3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(jq7.j3),
+    f(jq7.k3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF452(jq7.X4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF465(jq7.Y4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF478(jq7.Z4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF491(jq7.a5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF504(jq7.b5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF517(400),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF530(401),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF543(402),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF556(403),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF569(404),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF582(405),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF595(406),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF608(407),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF621(500),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF634(501),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF647(600),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF660(601),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF673(602),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF686(603),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF699(9999);
 
-    static {
-        new z0h(f0i.U("0\u0082\u0005È0\u0082\u0003° \u0003\u0002\u0001\u0002\u0002\u0014\u007f¢fú§p\u0085xb±"), (byte) 0);
-        new z0h(f0i.U("0\u0082\u0006\u00040\u0082\u0003ì \u0003\u0002\u0001\u0002\u0002\u0014QÕÛ\u0004÷XçB\u0086<"), (byte) 1);
-        new z0h(f0i.U("0\u0082\u0005È0\u0082\u0003° \u0003\u0002\u0001\u0002\u0002\u0014\u0010\u008ae\bsù/\u008eQí"), (byte) 2);
-        new z0h(f0i.U("0\u0082\u0006\u00040\u0082\u0003ì \u0003\u0002\u0001\u0002\u0002\u0014\u0003£²\u00ad×árÊkì"), (byte) 3);
-        a = new z0h(f0i.U("0\u0082\u0004C0\u0082\u0003+ \u0003\u0002\u0001\u0002\u0002\t\u0000Âà\u0087FdJ0\u008d0"), (byte) 4);
-        b = new z0h(f0i.U("0\u0082\u0004¨0\u0082\u0003\u0090 \u0003\u0002\u0001\u0002\u0002\t\u0000Õ\u0085¸l}ÓNõ0"), (byte) 5);
+    public final short a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    oii(int i) {
+        this.a = i;
     }
 
-    public static synchronized void a(Context context) {
-        synchronized (oii.class) {
-            if (c != null) {
-                Log.w("GoogleCertificates", "GoogleCertificates has been initialized already");
-            } else {
-                if (context != null) {
-                    c = context.getApplicationContext();
-                }
-            }
-        }
+    @Override // bvg
+    public final int zza() {
+        return this.a;
     }
 }

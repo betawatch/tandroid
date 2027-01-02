@@ -1,48 +1,30 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final class see extends TLMethod {
-    public NativeByteBuffer data;
-    private int flags;
-    public e1c peer;
-    public long random_id;
-    public boolean silent;
+    public String emoticon;
+    public long hash;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return xod.a(inputSerializedData, i, z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void freeResources() {
-        NativeByteBuffer nativeByteBuffer;
-        if (this.disableFree || (nativeByteBuffer = this.data) == null) {
-            return;
-        }
-        nativeByteBuffer.reuse();
-        this.data = null;
+        return utb.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.sendEncrypted";
+        return "messages.searchCustomEmoji";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1157265941);
-        int flag = TLObject.setFlag(this.flags, 1, this.silent);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.random_id);
-        outputSerializedData.writeByteBuffer(this.data);
+        outputSerializedData.writeInt32(739360983);
+        outputSerializedData.writeString(this.emoticon);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

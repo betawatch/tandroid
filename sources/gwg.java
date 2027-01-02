@@ -1,39 +1,83 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class gwg extends e4 {
-    public static final Parcelable.Creator<gwg> CREATOR = new xtg((byte) 13);
-    public final int a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
+public abstract /* synthetic */ class gwg {
+    public static final /* synthetic */ int a = 0;
 
-    public gwg(int i, boolean z, boolean z2, boolean z3, boolean z4) {
-        this.a = i;
-        this.b = z;
-        this.c = z2;
-        this.d = z3;
-        this.e = z4;
+    static {
+        int i = lwg.G;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        o8i.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        o8i.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        o8i.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        o8i.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        o8i.s(parcel, r);
+    public static String a(Exception exc) {
+        if (exc == null) {
+            return null;
+        }
+        try {
+            String simpleName = exc.getClass().getSimpleName();
+            String message = exc.getMessage();
+            if (message == null) {
+                message = "";
+            }
+            String str = simpleName + ":" + message;
+            int i = fug.a;
+            return str.length() > 40 ? str.substring(0, 40) : str;
+        } catch (Throwable th) {
+            fug.i("BillingLogger", "Unable to get truncated exception info", th);
+            return null;
+        }
+    }
+
+    public static huh b(int i, int i2, yj0 yj0Var, String str, fxh fxhVar) {
+        try {
+            ovh s = hwh.s();
+            int i3 = yj0Var.a;
+            s.b();
+            hwh.r((hwh) s.b, i3);
+            String str2 = yj0Var.c;
+            s.b();
+            hwh.o((hwh) s.b, str2);
+            int i4 = yj0Var.b;
+            if (i4 != 0) {
+                s.b();
+                hwh.p((hwh) s.b, i4);
+            }
+            if (i != 0) {
+                s.b();
+                hwh.q((hwh) s.b, i);
+            }
+            if (str != null) {
+                s.b();
+                hwh.n((hwh) s.b, str);
+            }
+            vth u = huh.u();
+            u.c(s);
+            u.b();
+            huh.t((huh) u.b, i2);
+            if (!fxhVar.equals(fxh.b)) {
+                u.b();
+                huh.p((huh) u.b, fxhVar);
+            }
+            return (huh) u.a();
+        } catch (Throwable th) {
+            fug.i("BillingLogger", "Unable to create logging payload", th);
+            return null;
+        }
+    }
+
+    public static hvh c(int i, fxh fxhVar) {
+        try {
+            puh s = hvh.s();
+            s.b();
+            hvh.r((hvh) s.b, i);
+            if (!fxhVar.equals(fxh.b)) {
+                s.b();
+                hvh.o((hvh) s.b, fxhVar);
+            }
+            return (hvh) s.a();
+        } catch (Exception e) {
+            fug.i("BillingLogger", "Unable to create logging payload", e);
+            return null;
+        }
     }
 }

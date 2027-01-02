@@ -1,28 +1,22 @@
 // default package
 
-import android.graphics.Bitmap;
-import java.util.ArrayList;
+import android.content.Context;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class zs1 extends ei8 {
-    public final /* synthetic */ Bitmap a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ wu1 c;
+public final class zs1 extends pr0 {
+    public final /* synthetic */ et1 R;
 
-    public zs1(wu1 wu1Var, Bitmap bitmap, ArrayList arrayList) {
-        this.c = wu1Var;
-        this.a = bitmap;
-        this.b = arrayList;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zs1(et1 et1Var, Context context, int i, ave aveVar) {
+        super(i, aveVar, context);
+        this.R = et1Var;
     }
 
-    @Override // ei8, ki8
-    public final void L(int i, bmf bmfVar, boolean z, int i2, int i3, boolean z2) {
-        this.c.L((ds6) this.b.get(0), bmfVar, z, i2, z2, 0L);
-    }
-
-    @Override // ei8, ki8
-    public final vq5 k(int i) {
-        return new vq5(this.a, null, 0);
+    @Override // pr0
+    public final int getSideMenuWidth() {
+        ku1 ku1Var = this.R.U;
+        int i = ku1.Yd;
+        return ku1Var.x7();
     }
 }

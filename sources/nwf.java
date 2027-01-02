@@ -1,96 +1,86 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.c;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class nwf implements yjf {
+public final class nwf implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vwf b;
+    public final /* synthetic */ twf b;
 
-    public /* synthetic */ nwf(vwf vwfVar, byte b) {
+    public /* synthetic */ nwf(twf twfVar, byte b) {
         this.a = b;
-        this.b = vwfVar;
+        this.b = twfVar;
     }
 
-    @Override // yjf
-    public final void a(Object obj) {
-        ywf ywfVar;
-        int M0;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        byte b2 = 0;
-        vwf vwfVar = this.b;
+        twf twfVar = this.b;
         switch (b) {
             case 0:
-                String str = (String) obj;
-                if (vwfVar.c == 3 && (ywfVar = vwfVar.h) != null) {
-                    ywfVar.setBusy(false);
-                    if (str != null && !str.trim().isEmpty()) {
-                        vwfVar.n = str;
-                        vwfVar.h.r(str);
+                if (twfVar.c == 3) {
+                    if (twfVar.b.c()) {
+                        pm.i3(this, 300L);
+                        break;
+                    } else {
+                        twfVar.i("draft gone", true);
                         break;
                     }
                 }
                 break;
-            default:
-                if (!vwfVar.n.trim().isEmpty()) {
-                    c cVar = vwfVar.b;
-                    String trim = vwfVar.n.trim();
-                    if (!trim.isEmpty() && vwfVar.h != null) {
-                        pm.r(vwfVar.s0);
-                        pm.r(vwfVar.r0);
-                        Drawable drawable = null;
-                        if (rei.a == vwfVar) {
-                            rei.a = null;
-                        }
-                        bq3 bq3Var = vwfVar.f;
-                        if (bq3Var != null) {
-                            bq3Var.c();
-                            vwfVar.f = null;
-                        }
-                        oo3 oo3Var = vwfVar.d;
-                        if (oo3Var != null) {
-                            oo3Var.d();
-                            vwfVar.d = null;
-                        }
-                        vwfVar.e = null;
-                        vwfVar.c = (byte) 3;
-                        qe4.b("VoiceLive: review: voice paused, restyling " + trim.length() + " chars");
-                        vwfVar.h.setListening(false);
-                        cVar.e();
-                        if (vwfVar.N == null) {
-                            vwfVar.N = trim;
-                        }
-                        boolean z = obj instanceof rn3;
-                        vwfVar.h.setStyleLabel(z ? ((rn3) obj).a() : null);
-                        ywf ywfVar2 = vwfVar.h;
-                        ChatActivityEnterView chatActivityEnterView = cVar.a;
-                        if (z) {
-                            rn3 rn3Var = (rn3) obj;
-                            long j = rn3Var.b;
-                            if (j != 0) {
-                                drawable = en.m(chatActivityEnterView.U, j, null, 2);
-                            } else if (rn3Var.d) {
-                                drawable = new sd(chatActivityEnterView.getContext());
-                                if (ave.I.o()) {
-                                    M0 = -1;
-                                } else {
-                                    int i = ave.A6;
-                                    float f = ChatActivityEnterView.s9;
-                                    M0 = chatActivityEnterView.M0(i);
+            case 1:
+                float[] fArr = twfVar.c0;
+                if (twfVar.c == 4) {
+                    if (twfVar.b.b(fArr)) {
+                        float f = fArr[0];
+                        float f2 = fArr[1];
+                        boolean z = fArr[2] > 0.5f;
+                        if (Math.abs(f - twfVar.W) > 5.0E-4f || Math.abs(f2 - twfVar.X) > 5.0E-4f || z != twfVar.a0) {
+                            if (z && !twfVar.a0) {
+                                twfVar.Y = twfVar.W;
+                                twfVar.Z = twfVar.X;
+                            }
+                            if (z != twfVar.a0) {
+                                StringBuilder sb = new StringBuilder("VoiceLive: field: trim ");
+                                sb.append(z ? "drag" : "release");
+                                sb.append(" l=");
+                                sb.append(f);
+                                sb.append(" r=");
+                                sb.append(f2);
+                                sb.append(" total=");
+                                sb.append(twfVar.V);
+                                sb.append(" frozen=");
+                                sb.append(twfVar.m0 != null);
+                                xc4.b(sb.toString());
+                            }
+                            twfVar.W = f;
+                            twfVar.X = f2;
+                            twfVar.a0 = z;
+                            twfVar.r();
+                            if (!z) {
+                                int i = 0;
+                                for (boolean z2 : twfVar.e(twfVar.a(), twfVar.W, twfVar.X)) {
+                                    if (z2) {
+                                        i++;
+                                    }
                                 }
-                                drawable.setColorFilter(new PorterDuffColorFilter(M0, PorterDuff.Mode.SRC_IN));
+                                StringBuilder m = dja.m(i, "VoiceLive: field: trim applied, ", " of ");
+                                m.append(twfVar.a().size());
+                                m.append(" words cut, text ");
+                                m.append(twfVar.n.length());
+                                m.append(" chars");
+                                xc4.b(m.toString());
                             }
                         }
-                        ywfVar2.setStyleIcon(drawable);
-                        vwfVar.h.setReview(true);
-                        vwfVar.h.setBusy(true);
-                        cVar.f(obj, vwfVar.N, new nwf(vwfVar, b2));
-                        pm.i3(vwfVar.O, 400L);
+                    }
+                    pm.i3(this, 50L);
+                    break;
+                }
+                break;
+            default:
+                if (twfVar.c != 0) {
+                    twfVar.w();
+                    if (twfVar.c != 0) {
+                        pm.i3(this, 250L);
                         break;
                     }
                 }

@@ -1,42 +1,34 @@
 // default package
 
-import java.util.concurrent.TimeUnit;
+import android.util.Log;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class sqg {
-    public static final /* synthetic */ int[] a;
+public final /* synthetic */ class sqg implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ grg b;
 
-    static {
-        int[] iArr = new int[TimeUnit.values().length];
-        a = iArr;
-        try {
-            iArr[TimeUnit.NANOSECONDS.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            a[TimeUnit.MICROSECONDS.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[TimeUnit.MILLISECONDS.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            a[TimeUnit.SECONDS.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[TimeUnit.MINUTES.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[TimeUnit.HOURS.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[TimeUnit.DAYS.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
+    public /* synthetic */ sqg(grg grgVar, byte b) {
+        this.a = b;
+        this.b = grgVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        grg grgVar = this.b;
+        switch (b) {
+            case 0:
+                dg6 dg6Var = grg.i;
+                Log.i(dg6Var.a, dg6Var.d("transfer with type = %d has timed out", Integer.valueOf(grgVar.e)));
+                grgVar.b(101);
+                break;
+            default:
+                pcb pcbVar = new pcb(grgVar, (byte) 13);
+                g9a g9aVar = grgVar.f;
+                c7i.h(g9aVar);
+                g9aVar.a(pcbVar);
+                break;
         }
     }
 }

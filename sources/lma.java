@@ -1,214 +1,209 @@
 // default package
 
-import android.util.Log;
-import j$.util.Objects;
-import java.util.Map;
-import org.telegram.tgnet.TLObject;
+import java.nio.ByteBuffer;
+import java.nio.FloatBuffer;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class lma {
-    public final rea a;
-    public final rda b;
-    public final qda c;
-    public final qye d;
-    public final a83 e;
-    public final nt8 f;
-    public final ux2 g;
-    public gda h;
-    public boolean i;
-    public boolean j;
-    public String k;
+public final class lma implements mma {
+    public final float[] a;
+    public float[] b;
+    public float[] c;
+    public float[] d;
+    public double e;
+    public double f;
+    public double g;
+    public final /* synthetic */ oma h;
 
-    public lma(rea reaVar, rda rdaVar, qda qdaVar, qye qyeVar, a83 a83Var, nt8 nt8Var, ux2 ux2Var) {
-        reaVar.getClass();
-        rdaVar.getClass();
-        qdaVar.getClass();
-        qyeVar.getClass();
-        a83Var.getClass();
-        nt8Var.getClass();
-        ux2Var.getClass();
-        this.a = reaVar;
-        this.b = rdaVar;
-        this.c = qdaVar;
-        this.d = qyeVar;
-        this.e = a83Var;
-        this.f = nt8Var;
-        this.g = ux2Var;
-        this.k = "";
-        w4h.b(arh.a(ux2Var), new hma(this, null, (byte) 0));
+    public lma(oma omaVar) {
+        this.h = omaVar;
+        int i = omaVar.h;
+        this.a = new float[i];
+        int i2 = i * omaVar.b;
+        this.b = new float[i2];
+        this.c = new float[i2];
+        this.d = new float[i2];
     }
 
-    public final void a() {
-        this.i = false;
-        if (this.h == null) {
-            Log.d("FirebaseSessions", "App backgrounded, but local SessionData not initialized");
-            return;
-        }
-        Log.d("FirebaseSessions", "App backgrounded on " + this.f.a());
-        w4h.b(arh.a(this.g), new hma(this, null, (byte) 1));
+    @Override // mma
+    public final void a(int i, ByteBuffer byteBuffer) {
+        FloatBuffer asFloatBuffer = byteBuffer.asFloatBuffer();
+        float[] fArr = this.b;
+        oma omaVar = this.h;
+        asFloatBuffer.get(fArr, omaVar.j * omaVar.b, i / 4);
+        byteBuffer.position(byteBuffer.position() + i);
     }
 
-    public final void b() {
-        byte b = 1;
-        this.i = true;
-        gda gdaVar = this.h;
-        if (gdaVar == null) {
-            this.j = true;
-            Log.d("FirebaseSessions", "App foregrounded, but local SessionData not initialized");
-            return;
-        }
-        hx2 hx2Var = null;
-        if (gdaVar == null) {
-            lv5.f("localSessionData");
-            throw null;
-        }
-        Log.d("FirebaseSessions", "App foregrounded on " + this.f.a());
-        if (d(gdaVar) || c(gdaVar)) {
-            w4h.b(arh.a(this.g), new nl4(this, gdaVar, hx2Var, b));
+    @Override // mma
+    public final Object b() {
+        return this.b;
+    }
+
+    @Override // mma
+    public final void c(int i, ByteBuffer byteBuffer) {
+        FloatBuffer asFloatBuffer = byteBuffer.asFloatBuffer();
+        float[] fArr = this.c;
+        int i2 = this.h.b;
+        asFloatBuffer.put(fArr, 0, i * i2);
+        byteBuffer.position(((i << 2) * i2) + byteBuffer.position());
+    }
+
+    @Override // mma
+    public final void d(int i, int i2) {
+        for (int i3 = 0; i3 < this.h.b * i2; i3++) {
+            this.b[i + i3] = 0.0f;
         }
     }
 
-    public final boolean c(gda gdaVar) {
-        Map map = gdaVar.c;
-        boolean z = true;
-        nt8 nt8Var = this.f;
-        if (map == null) {
-            Log.d("FirebaseSessions", "No process data for " + nt8Var.a());
-            return true;
+    @Override // mma
+    public final void e(int i, int i2) {
+        oma omaVar = this.h;
+        int i3 = omaVar.h / i2;
+        int i4 = omaVar.b;
+        int i5 = i2 * i4;
+        int i6 = i * i4;
+        for (int i7 = 0; i7 < i3; i7++) {
+            double d = 0.0d;
+            for (int i8 = 0; i8 < i5; i8++) {
+                d += this.b[(i7 * i5) + i6 + i8];
+            }
+            this.a[i7] = (float) (d / i5);
         }
-        nt8Var.getClass();
-        lt8 lt8Var = (lt8) map.get(nt8Var.a());
-        if (lt8Var != null && lt8Var.a == nt8Var.c && lv5.a(lt8Var.b, (String) nt8Var.d.getValue())) {
-            z = false;
-        }
-        if (z) {
-            Log.d("FirebaseSessions", "Process " + nt8Var.a() + " is stale");
-        }
-        return z;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x004b, code lost:
-    
-        if (bu3.c(r8) == false) goto L17;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0037, code lost:
-    
-        if (bu3.c(r8) == false) goto L17;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean d(gda gdaVar) {
-        long c;
-        mye myeVar = gdaVar.b;
-        kda kdaVar = gdaVar.a;
-        if (myeVar == null) {
-            Log.d("FirebaseSessions", "Session " + kdaVar.a + " has not backgrounded yet");
-            return false;
+    @Override // mma
+    public final int f(int i, int i2, int i3) {
+        return s(i, i2, i3, this.b);
+    }
+
+    @Override // mma
+    public final void flush() {
+        this.g = 0.0d;
+        this.e = 0.0d;
+        this.f = 0.0d;
+    }
+
+    @Override // mma
+    public final void g() {
+        this.g = this.e;
+    }
+
+    @Override // mma
+    public final Object h() {
+        return this.c;
+    }
+
+    @Override // mma
+    public final void i(int i) {
+        this.c = r(this.h.k, i, this.c);
+    }
+
+    @Override // mma
+    public final boolean j() {
+        double d = this.e;
+        return d != 0.0d && this.h.p != 0 && this.f <= d * 3.0d && d * 2.0d > this.g * 3.0d;
+    }
+
+    @Override // mma
+    public final void k(long j, int i, long j2) {
+        int i2 = 0;
+        while (true) {
+            oma omaVar = this.h;
+            int i3 = omaVar.b;
+            if (i2 >= i3) {
+                return;
+            }
+            float[] fArr = this.c;
+            int i4 = (omaVar.k * i3) + i2;
+            float[] fArr2 = this.d;
+            int i5 = (i * i3) + i2;
+            float f = fArr2[i5];
+            float f2 = fArr2[i5 + i3];
+            long j3 = omaVar.n * j;
+            long j4 = (r1 + 1) * j2;
+            long j5 = j4 - j3;
+            fArr[i4] = (((r10 - j5) * f2) + (j5 * f)) / (j4 - (omaVar.m * j2));
+            i2++;
         }
-        this.d.getClass();
-        mye a = qye.a();
-        int i = bu3.d;
-        long d = lvh.d(a.a - myeVar.a, fu3.c);
-        rea reaVar = this.a;
-        bu3 c2 = reaVar.a.c();
-        if (c2 != null) {
-            c = c2.a;
-            if (c > 0) {
+    }
+
+    @Override // mma
+    public final Object l() {
+        return this.d;
+    }
+
+    @Override // mma
+    public final void m(int i, int i2, int i3, int i4, int i5) {
+        float[] fArr = this.c;
+        float[] fArr2 = this.b;
+        for (int i6 = 0; i6 < i2; i6++) {
+            int i7 = (i3 * i2) + i6;
+            int i8 = (i5 * i2) + i6;
+            int i9 = (i4 * i2) + i6;
+            for (int i10 = 0; i10 < i; i10++) {
+                fArr[i7] = ((fArr2[i8] * i10) + (fArr2[i9] * (i - i10))) / i;
+                i7 += i2;
+                i9 += i2;
+                i8 += i2;
             }
         }
-        bu3 c3 = reaVar.b.c();
-        if (c3 != null) {
-            c = c3.a;
-            if (c > 0) {
-            }
-        }
-        c = lvh.c(30, fu3.e);
-        boolean z = bu3.b(d, c) > 0;
-        if (z) {
-            Log.d("FirebaseSessions", "Session " + kdaVar.a + " is expired");
-        }
-        return z;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0063  */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x0032  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0022  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object e(String str, ima imaVar, hx2 hx2Var) {
-        kma kmaVar;
-        int i;
-        String str2;
-        if (hx2Var instanceof kma) {
-            kmaVar = (kma) hx2Var;
-            int i2 = kmaVar.e;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                kmaVar.e = i2 - TLObject.FLAG_31;
-                Object obj = kmaVar.c;
-                dy2 dy2Var = dy2.a;
-                i = kmaVar.e;
-                if (i != 0) {
-                    x7i.b(obj);
-                    if (lv5.a(this.k, str)) {
-                        return fgf.a;
-                    }
-                    this.k = str;
-                    ul4 ul4Var = ul4.a;
-                    kmaVar.a = str;
-                    kmaVar.b = imaVar;
-                    kmaVar.e = 1;
-                    obj = ul4Var.b(kmaVar);
-                    if (obj == dy2Var) {
-                        return dy2Var;
-                    }
-                } else {
-                    if (i != 1) {
-                        une.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    imaVar = kmaVar.b;
-                    str = kmaVar.a;
-                    x7i.b(obj);
-                }
-                for (bz2 bz2Var : ((Map) obj).values()) {
-                    bea beaVar = new bea(str);
-                    bz2Var.getClass();
-                    String str3 = "App Quality Sessions session changed: " + beaVar;
-                    if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                        Log.d("FirebaseCrashlytics", str3, null);
-                    }
-                    f17 f17Var = bz2Var.b;
-                    synchronized (f17Var) {
-                        if (!Objects.equals((String) f17Var.d, str)) {
-                            f17.e0((xf4) f17Var.b, (String) f17Var.c, str);
-                            f17Var.d = str;
-                        }
-                    }
-                    int ordinal = imaVar.ordinal();
-                    if (ordinal == 0) {
-                        str2 = "Notified " + aea.a + " of new session " + str;
-                    } else {
-                        if (ordinal != 1) {
-                            throw new gq2();
-                        }
-                        str2 = "Notified " + aea.a + " of new fallback session " + str;
-                    }
-                    Log.d("FirebaseSessions", str2);
-                }
-                return fgf.a;
+    @Override // mma
+    public final void n(int i) {
+        this.d = r(this.h.l, i, this.d);
+    }
+
+    @Override // mma
+    public final int o() {
+        return 4;
+    }
+
+    @Override // mma
+    public final void p(int i) {
+        this.b = r(this.h.j, i, this.b);
+    }
+
+    @Override // mma
+    public final int q(int i, int i2) {
+        return s(0, i, i2, this.a);
+    }
+
+    public final float[] r(int i, int i2, float[] fArr) {
+        int length = fArr.length;
+        int i3 = this.h.b;
+        int i4 = length / i3;
+        return i + i2 <= i4 ? fArr : Arrays.copyOf(fArr, (((i4 * 3) / 2) + i2) * i3);
+    }
+
+    public final int s(int i, int i2, int i3, float[] fArr) {
+        int i4 = this.h.b * i;
+        double d = 1.0d;
+        int i5 = 0;
+        double d2 = 0.0d;
+        int i6 = 255;
+        int i7 = i2;
+        while (i7 <= i3) {
+            double d3 = 0.0d;
+            for (int i8 = 0; i8 < i7; i8++) {
+                d3 += Math.abs(fArr[i4 + i8] - fArr[(i4 + i7) + i8]);
             }
+            int i9 = i4;
+            double d4 = i7;
+            if (i5 * d3 < d * d4) {
+                i5 = i7;
+                d = d3;
+            }
+            if (i6 * d3 > d4 * d2) {
+                i6 = i7;
+                d2 = d3;
+            }
+            i7++;
+            i4 = i9;
         }
-        kmaVar = new kma(this, hx2Var);
-        Object obj2 = kmaVar.c;
-        dy2 dy2Var2 = dy2.a;
-        i = kmaVar.e;
-        if (i != 0) {
-        }
-        while (r5.hasNext()) {
-        }
-        return fgf.a;
+        this.e = d / i5;
+        this.f = d2 / i6;
+        return i5;
     }
 }

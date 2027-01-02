@@ -1,33 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fue implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hue b;
-    public final /* synthetic */ gue c;
+import org.telegram.messenger.voip.OrientationHelper;
 
-    public /* synthetic */ fue(hue hueVar, gue gueVar, byte b) {
-        this.a = b;
-        this.b = hueVar;
-        this.c = gueVar;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class fue extends OrientationHelper {
+    public final /* synthetic */ hue a;
+
+    public fue(hue hueVar) {
+        this.a = hueVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        gue gueVar = this.c;
-        hue hueVar = this.b;
-        switch (b) {
-            case 0:
-                hueVar.a(gueVar);
-                break;
-            case 1:
-                hueVar.a(gueVar);
-                break;
-            default:
-                hueVar.a(gueVar);
-                break;
+    @Override // org.telegram.messenger.voip.OrientationHelper
+    public final void onOrientationUpdate(int i) {
+        hue hueVar = this.a;
+        if (hueVar.x) {
+            return;
         }
+        hueVar.f();
     }
 }

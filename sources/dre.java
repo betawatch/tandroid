@@ -1,21 +1,31 @@
 // default package
 
-import java.io.File;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class dre extends are {
+    public final Runnable c;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class dre {
-    public final File a;
-    public long b;
-    public long c;
-    public boolean d;
-    public boolean e;
-    public k1c f;
-    public f1c g;
-    public byte[] h;
-    public byte[] i;
+    public dre(long j, boolean z, Runnable runnable) {
+        super(j, z);
+        this.c = runnable;
+    }
 
-    public dre(File file) {
-        this.a = file;
+    @Override // java.lang.Runnable
+    public final void run() {
+        this.c.run();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Task[");
+        Runnable runnable = this.c;
+        sb.append(runnable.getClass().getSimpleName());
+        sb.append('@');
+        sb.append(s83.a(runnable));
+        sb.append(", ");
+        sb.append(this.a);
+        sb.append(", ");
+        sb.append(this.b ? "Blocking" : "Non-blocking");
+        sb.append(']');
+        return sb.toString();
     }
 }

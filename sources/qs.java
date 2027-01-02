@@ -6,7 +6,7 @@ import android.util.AttributeSet;
 import android.view.View;
 import java.lang.reflect.Constructor;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class qs {
     public static final Class[] b = {Context.class, AttributeSet.class};
@@ -15,13 +15,13 @@ public final class qs {
     public static final int[] e = {R.attr.accessibilityPaneTitle};
     public static final int[] f = {R.attr.screenReaderFocusable};
     public static final String[] g = {"android.widget.", "android.view.", "android.webkit."};
-    public static final zoa h = new zoa(0);
+    public static final cka h = new cka(0);
     public final Object[] a = new Object[2];
 
     public final View a(Context context, String str, String str2) {
         String concat;
-        zoa zoaVar = h;
-        Constructor constructor = (Constructor) zoaVar.get(str);
+        cka ckaVar = h;
+        Constructor constructor = (Constructor) ckaVar.get(str);
         if (constructor == null) {
             if (str2 != null) {
                 try {
@@ -33,7 +33,7 @@ public final class qs {
                 concat = str;
             }
             constructor = Class.forName(concat, false, context.getClassLoader()).asSubclass(View.class).getConstructor(b);
-            zoaVar.put(str, constructor);
+            ckaVar.put(str, constructor);
         }
         constructor.setAccessible(true);
         return (View) constructor.newInstance(this.a);

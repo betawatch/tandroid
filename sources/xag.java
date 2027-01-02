@@ -1,85 +1,18 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.AccelerateInterpolator;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.PathInterpolator;
-import java.util.List;
-import org.telegram.messenger.beta.R;
+import android.os.Build;
+import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class xag extends abg {
-    public static final PathInterpolator e = new PathInterpolator(0.0f, 1.1f, 0.0f, 1.0f);
-    public static final pa4 f = new pa4((byte) 0);
-    public static final DecelerateInterpolator g = new DecelerateInterpolator(1.5f);
-    public static final AccelerateInterpolator h = new AccelerateInterpolator(1.5f);
+public final class xag {
+    public wag a;
 
-    public static void e(View view, bbg bbgVar) {
-        oag i = i(view);
-        if (i != null) {
-            i.b(bbgVar);
-            return;
+    public xag(int i, Interpolator interpolator, long j) {
+        if (Build.VERSION.SDK_INT >= 30) {
+            this.a = new vag(uc3.b(i, interpolator, j));
+        } else {
+            this.a = new sag(i, interpolator, j);
         }
-        if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                e(viewGroup.getChildAt(i2), bbgVar);
-            }
-        }
-    }
-
-    public static void f(View view, bbg bbgVar, qbg qbgVar, boolean z) {
-        oag i = i(view);
-        if (i != null) {
-            i.a = qbgVar;
-            if (!z) {
-                i.c(bbgVar);
-                z = true;
-            }
-        }
-        if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                f(viewGroup.getChildAt(i2), bbgVar, qbgVar, z);
-            }
-        }
-    }
-
-    public static void g(View view, qbg qbgVar, List list) {
-        oag i = i(view);
-        if (i != null) {
-            i.d(qbgVar, list);
-            return;
-        }
-        if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                g(viewGroup.getChildAt(i2), qbgVar, list);
-            }
-        }
-    }
-
-    public static void h(View view, bbg bbgVar, xc9 xc9Var) {
-        oag i = i(view);
-        if (i != null) {
-            i.e(bbgVar, xc9Var);
-            return;
-        }
-        if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                h(viewGroup.getChildAt(i2), bbgVar, xc9Var);
-            }
-        }
-    }
-
-    public static oag i(View view) {
-        Object tag = view.getTag(R.id.tag_window_insets_animation_callback);
-        if (tag instanceof wag) {
-            return ((wag) tag).a;
-        }
-        return null;
     }
 }

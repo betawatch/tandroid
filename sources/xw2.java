@@ -1,94 +1,64 @@
 // default package
 
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class xw2 extends c2 implements sw2 {
+    public static final ww2 b = new ww2(fh5.b, new vw2((byte) 0));
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public interface xw2 {
-    void B1(CharSequence charSequence, String str, mw1 mw1Var);
+    public xw2() {
+        super(fh5.b);
+    }
 
-    void C0(TLRPC.Document document);
+    public void d(uw2 uw2Var, Runnable runnable) {
+        nb3.d.d(uw2Var, runnable);
+    }
 
-    void C1();
+    public boolean e(uw2 uw2Var) {
+        return !(this instanceof nff);
+    }
 
-    boolean D0();
+    public xw2 f(int i) {
+        u2i.a(i);
+        return new v56(this, i);
+    }
 
-    void E(String str);
+    @Override // c2, uw2
+    public final sw2 get(tw2 tw2Var) {
+        sw2 sw2Var;
+        tw2Var.getClass();
+        if (!(tw2Var instanceof ww2)) {
+            if (fh5.b == tw2Var) {
+                return this;
+            }
+            return null;
+        }
+        ww2 ww2Var = (ww2) tw2Var;
+        tw2 tw2Var2 = this.a;
+        if ((tw2Var2 == ww2Var || ww2Var.b == tw2Var2) && (sw2Var = (sw2) ww2Var.a.invoke(this)) != null) {
+            return sw2Var;
+        }
+        return null;
+    }
 
-    void F(TLRPC.Document document);
+    @Override // c2, uw2
+    public final uw2 minusKey(tw2 tw2Var) {
+        tw2Var.getClass();
+        if (tw2Var instanceof ww2) {
+            ww2 ww2Var = (ww2) tw2Var;
+            tw2 tw2Var2 = this.a;
+            if (tw2Var2 != ww2Var && ww2Var.b != tw2Var2) {
+                return this;
+            }
+            if (((sw2) ww2Var.a.invoke(this)) == null) {
+                return this;
+            }
+        } else if (fh5.b != tw2Var) {
+            return this;
+        }
+        return j24.a;
+    }
 
-    boolean H0(TLRPC.Document document);
-
-    boolean I();
-
-    void J0(rzc rzcVar, String str);
-
-    void L(TLRPC.Document document);
-
-    void O1();
-
-    void Q();
-
-    void T();
-
-    void T0(TLRPC.Document document);
-
-    String V0(boolean z);
-
-    boolean V1(TLRPC.Document document);
-
-    void W1(String str);
-
-    long a();
-
-    boolean b();
-
-    void b1(TLRPC.Document document);
-
-    Boolean b2(TLRPC.Document document);
-
-    boolean c1();
-
-    boolean e();
-
-    boolean e2();
-
-    hgc f();
-
-    wx5 f1(ViewGroup viewGroup);
-
-    void g0(TLRPC.Document document);
-
-    boolean h0();
-
-    boolean j(TLRPC.Document document);
-
-    void k1(bba bbaVar);
-
-    boolean l();
-
-    toc n();
-
-    void o0(Object obj, Object obj2, boolean z, int i, int i2);
-
-    void o1(Object obj, Object obj2);
-
-    boolean p();
-
-    boolean p1();
-
-    boolean r();
-
-    void t0(String str);
-
-    boolean v(int i);
-
-    void y(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2);
-
-    z77 y0();
-
-    void z(q6c q6cVar, boolean z);
-
-    boolean z0();
+    public String toString() {
+        return getClass().getSimpleName() + '@' + s83.a(this);
+    }
 }

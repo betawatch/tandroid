@@ -1,163 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class f97 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rd7 b;
+    public final /* synthetic */ ufd c;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class f97 extends FrameLayout implements ss7, tue {
-    public static final c97 n;
-    public static final c97 r;
-    public final int a;
-    public final wf0 b;
-    public final kpa c;
-    public final TextView d;
-    public final nd0 e;
-    public final k49 f;
-    public TLObject h;
-
-    static {
-        int i = ave.s6;
-        n = new c97(R.drawable.msg_mini_checks, i);
-        r = new c97(R.drawable.mini_checklist_done_outline, i);
+    public /* synthetic */ f97(rd7 rd7Var, ufd ufdVar, byte b) {
+        this.a = b;
+        this.b = rd7Var;
+        this.c = ufdVar;
     }
 
-    public f97(Context context) {
-        super(context);
-        this.a = zhf.w0;
-        this.e = new nd0((wue) null);
-        wf0 wf0Var = new wf0(context);
-        this.b = wf0Var;
-        wf0Var.setRoundRadius(pm.M(18.0f));
-        kpa kpaVar = new kpa(context);
-        this.c = kpaVar;
-        kpaVar.setTextSize(16);
-        kpaVar.setEllipsizeByGradient(!rf6.a0);
-        kpaVar.setImportantForAccessibility(2);
-        bwe.W(kpaVar, ave.y8, null);
-        kpaVar.setGravity(rf6.a0 ? 5 : 3);
-        this.f = new k49(this);
-        kpaVar.setDrawablePadding(pm.M(3.0f));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setTextSize(1, 13.0f);
-        textView.setLines(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setImportantForAccessibility(2);
-        bwe.X(textView, ave.s6, null);
-        textView.setGravity(rf6.a0 ? 5 : 3);
-        if (rf6.a0) {
-            addView(wf0Var, g2i.d(34, 34.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
-            addView(kpaVar, g2i.d(-2, -2.0f, 53, 8.0f, 5.33f, 55.0f, 0.0f));
-            addView(textView, g2i.d(-2, -2.0f, 53, 13.0f, 19.0f, 55.0f, 0.0f));
-        } else {
-            addView(wf0Var, g2i.d(34, 34.0f, 19, 10.0f, 0.0f, 0.0f, 0.0f));
-            addView(kpaVar, g2i.d(-2, -2.0f, 51, 55.0f, 5.33f, 8.0f, 0.0f));
-            addView(textView, g2i.d(-2, -2.0f, 51, 55.0f, 19.0f, 13.0f, 0.0f));
-        }
-    }
-
-    public final void a(TLObject tLObject, int i, boolean z) {
-        this.h = tLObject;
-        cn y0 = this.f.y0(tLObject, ave.v0(null, ave.t9, false), false);
-        kpa kpaVar = this.c;
-        kpaVar.i(y0);
-        if (tLObject != null) {
-            nd0 nd0Var = this.e;
-            nd0Var.q(tLObject);
-            this.b.n(tq5.m(this.a, 1, tLObject), "50_50", nd0Var, tLObject);
-            kpaVar.l(uv2.p(tLObject), false);
-        }
-        TextView textView = this.d;
-        if (i <= 0) {
-            textView.setVisibility(8);
-            kpaVar.setTranslationY(pm.M(9.0f));
-        } else {
-            textView.setText(TextUtils.concat((z ? r : n).a(getContext(), null), rf6.O(i)));
-            textView.setVisibility(0);
-            kpaVar.setTranslationY(0.0f);
-        }
-    }
-
-    @Override // tue
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ave.t9));
-    }
-
-    @Override // ss7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ws7.v5) {
-            s8d s8dVar = (s8d) objArr[0];
-            TLObject tLObject = this.h;
-            s8d s8dVar2 = tLObject instanceof s8d ? (s8d) tLObject : null;
-            if (s8dVar2 == null || s8dVar == null || s8dVar2.id != s8dVar.id) {
-                return;
-            }
-            this.h = s8dVar;
-            this.c.i(this.f.y0(s8dVar, ave.v0(null, ave.t9, false), true));
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ((cn) this.f.b).a();
-        ws7.f(this.a).b(this, ws7.v5);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ((cn) this.f.b).b();
-        ws7.f(this.a).n(this, ws7.v5);
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        String a0 = rf6.a0("AccDescrPersonHasSeen", null, 2131754807, this.c.getText());
-        TextView textView = this.d;
-        if (textView.getVisibility() == 0) {
-            StringBuilder l = c50.l(a0, " ");
-            l.append((Object) textView.getText());
-            a0 = l.toString();
-        }
-        accessibilityNodeInfo.setText(a0);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(48.0f), TLObject.FLAG_30));
-    }
-
-    @Override // tue
-    public final void updateColors() {
-        k49 k49Var = this.f;
-        if (k49Var != null) {
-            try {
-                cn cnVar = (cn) k49Var.b;
-                if (cnVar != null) {
-                    int v0 = ave.v0(null, ave.t9, false);
-                    Integer num = cnVar.J;
-                    if (num == null || num.intValue() == v0) {
-                        return;
-                    }
-                    cnVar.k(Integer.valueOf(v0));
-                    kpa kpaVar = this.c;
-                    if (kpaVar != null) {
-                        kpaVar.invalidate();
-                    }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ufd ufdVar = this.c;
+        rd7 rd7Var = this.b;
+        switch (b) {
+            case 0:
+                if (ufdVar != null) {
+                    rd7Var.w5 = ufdVar;
+                    rd7Var.getNotificationCenter().k(jq7.a6, new Object[0]);
+                    break;
                 }
-            } catch (Exception e) {
-                qe4.g(e, true);
-            }
+                break;
+            default:
+                vb7 vb7Var = rd7Var.v5;
+                if (ufdVar != null) {
+                    rd7Var.w5 = ufdVar;
+                    rd7Var.getNotificationCenter().k(jq7.a6, new Object[0]);
+                }
+                pm.r(vb7Var);
+                pm.i3(vb7Var, 3600010L);
+                break;
         }
     }
 }

@@ -7,26 +7,26 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
 public final class oae extends TLMethod {
-    public h4c peer;
-    public ArrayList<Integer> topics = new ArrayList<>();
+    public ArrayList<Integer> msg_id;
+    public r2c peer;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (bnd) TLObject.TLdeserialize("messages.forumTopics", -1446089067 != i ? null : new bnd(), inputSerializedData, i, z);
+        return Vector.TLDeserialize(inputSerializedData, i, z, new isd((byte) 28));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.getForumTopicsByID";
+        return "messages.getFactCheck";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1358280184);
+        outputSerializedData.writeInt32(-1177696786);
         this.peer.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.topics);
+        Vector.serializeInt(outputSerializedData, this.msg_id);
     }
 }

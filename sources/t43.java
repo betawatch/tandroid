@@ -1,93 +1,89 @@
 // default package
 
-import android.graphics.PointF;
-import android.view.animation.Interpolator;
-import android.view.animation.PathInterpolator;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class t43 implements Interpolator {
-    public static final t43 f = new t43(0.25d, 0.1d, 0.25d, 1.0d);
-    public static final t43 g = new t43(0.0d, 0.0d, 0.58d, 1.0d);
-    public static final t43 h = new t43(0.23d, 1.0d, 0.32d, 1.0d);
-    public static final t43 i = new t43(0.42d, 0.0d, 1.0d, 1.0d);
-    public static final t43 j = new t43(0.42d, 0.0d, 0.58d, 1.0d);
-    public static final t43 k = new t43(0.34d, 1.56d, 0.64d, 1.0d);
-    public static final PathInterpolator l;
-    public final PointF a;
-    public final PointF b;
-    public final PointF c;
-    public final PointF d;
-    public final PointF e;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class t43 extends Binder implements IInterface {
+    public final /* synthetic */ byte a = 0;
+    public final Object b;
 
-    static {
-        new PathInterpolator(f6i.d("M 0,0 C 0.05, 0, 0.133333, 0.06, 0.166666, 0.4 C 0.208333, 0.82, 0.25, 1, 1, 1"));
-        new PathInterpolator(0.05f, 0.7f, 0.1f, 1.0f);
-        new PathInterpolator(0.3f, 0.0f, 0.8f, 0.15f);
-        l = new PathInterpolator(0.0f, 0.0f, 0.0f, 1.0f);
+    public t43(fh5 fh5Var) {
+        attachInterface(this, "android.support.customtabs.ICustomTabsCallback");
+        this.b = new Handler(Looper.getMainLooper());
     }
 
-    public t43(float f2, float f3, float f4, float f5) {
-        PointF pointF = new PointF(f2, f3);
-        PointF pointF2 = new PointF(f4, f5);
-        this.c = new PointF();
-        this.d = new PointF();
-        this.e = new PointF();
-        float f6 = pointF.x;
-        if (f6 < 0.0f || f6 > 1.0f) {
-            qf6.j("startX value must be in the range [0, 1]");
-            throw null;
-        }
-        float f7 = pointF2.x;
-        if (f7 < 0.0f || f7 > 1.0f) {
-            qf6.j("endX value must be in the range [0, 1]");
-            throw null;
-        }
-        this.a = pointF;
-        this.b = pointF2;
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        byte b = this.a;
+        return this;
     }
 
-    @Override // android.animation.TimeInterpolator
-    public final float getInterpolation(float f2) {
-        PointF pointF;
-        PointF pointF2;
-        PointF pointF3;
-        PointF pointF4;
-        PointF pointF5;
-        int i2 = 1;
-        float f3 = f2;
-        while (true) {
-            pointF = this.b;
-            pointF2 = this.a;
-            pointF3 = this.c;
-            pointF4 = this.d;
-            pointF5 = this.e;
-            if (i2 >= 14) {
+    @Override // android.os.Binder
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        byte b = 4;
+        switch (this.a) {
+            case 0:
+                Handler handler = (Handler) this.b;
+                if (i == 2) {
+                    parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
+                    handler.post(new yw(this, parcel.readInt(), parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null));
+                    parcel2.writeNoException();
+                    break;
+                } else {
+                    byte b2 = 3;
+                    if (i == 3) {
+                        parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
+                        handler.post(new yw(this, parcel.readString(), parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null, b2));
+                        parcel2.writeNoException();
+                        break;
+                    } else if (i == 4) {
+                        parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
+                        handler.post(new yw(this, parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null, b));
+                        parcel2.writeNoException();
+                        break;
+                    } else {
+                        byte b3 = 5;
+                        if (i == 5) {
+                            parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
+                            handler.post(new yw(this, parcel.readString(), parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null, b3));
+                            parcel2.writeNoException();
+                            break;
+                        } else if (i == 1598968902) {
+                            parcel2.writeString("android.support.customtabs.ICustomTabsCallback");
+                            break;
+                        } else {
+                            break;
+                        }
+                    }
+                }
+            default:
+                if (i <= 16777215) {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                } else if (super.onTransact(i, parcel, parcel2, i2)) {
+                }
+                if (i == 1) {
+                    ((hmi) this.b).a((Status) xtg.a(parcel, Status.CREATOR));
+                    break;
+                } else if (i == 2) {
+                    break;
+                } else if (i == 4) {
+                    break;
+                }
                 break;
-            }
-            float f4 = pointF2.x * 3.0f;
-            pointF5.x = f4;
-            float f5 = ((pointF.x - pointF2.x) * 3.0f) - f4;
-            pointF4.x = f5;
-            float f6 = (1.0f - pointF5.x) - f5;
-            pointF3.x = f6;
-            float f7 = (((((f6 * f3) + pointF4.x) * f3) + pointF5.x) * f3) - f2;
-            if (Math.abs(f7) < 0.001d) {
-                break;
-            }
-            f3 -= f7 / (((((pointF3.x * 3.0f) * f3) + (pointF4.x * 2.0f)) * f3) + pointF5.x);
-            i2++;
         }
-        float f8 = pointF2.y * 3.0f;
-        pointF5.y = f8;
-        float f9 = ((pointF.y - pointF2.y) * 3.0f) - f8;
-        pointF4.y = f9;
-        float f10 = (1.0f - pointF5.y) - f9;
-        pointF3.y = f10;
-        return ((((f10 * f3) + pointF4.y) * f3) + pointF5.y) * f3;
+        return true;
     }
 
-    public t43(double d, double d2, double d3, double d4) {
-        this((float) d, (float) d2, (float) d3, (float) d4);
+    public t43(hmi hmiVar) {
+        attachInterface(this, "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearchCallbacks");
+        this.b = hmiVar;
     }
 }

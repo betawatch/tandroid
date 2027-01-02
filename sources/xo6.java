@@ -1,27 +1,30 @@
 // default package
 
-import java.util.Map;
+import android.os.Trace;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class xo6 extends o3 {
-    public final /* synthetic */ Map.Entry b;
-    public final /* synthetic */ q56 c;
+public final class xo6 implements yof {
+    public final /* synthetic */ io6 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ ap6 c;
 
-    public xo6(Map.Entry entry, q56 q56Var) {
-        super((byte) 0);
-        this.b = entry;
-        this.c = q56Var;
+    public xo6(ap6 ap6Var, io6 io6Var, int i, long j) {
+        this.c = ap6Var;
+        this.a = io6Var;
+        this.b = i;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b.getKey();
+    @Override // yof
+    public final void a(long j) {
+        this.c.S0(this.a, this.b, j);
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        Map.Entry entry = this.b;
-        return this.c.l(entry.getKey(), entry.getValue());
+    @Override // yof
+    public final void b() {
+        Trace.beginSection("dropVideoBuffer");
+        this.a.e(this.b);
+        Trace.endSection();
+        this.c.Y0(0, 1);
     }
 }

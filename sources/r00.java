@@ -1,26 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class r00 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a10 b;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ProfileActivity;
 
-    public /* synthetic */ r00(a10 a10Var, byte b) {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class r00 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ay0 b;
+
+    public /* synthetic */ r00(ay0 ay0Var, byte b) {
         this.a = b;
-        this.b = a10Var;
+        this.b = ay0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        a10 a10Var = this.b;
+        ay0 ay0Var = this.b;
         switch (b) {
             case 0:
-                a10Var.onBackPressed();
+                ay0Var.run();
                 break;
             default:
-                a10Var.W0();
+                RectF rectF = ProfileActivity.o7;
+                ay0Var.run();
                 break;
         }
     }

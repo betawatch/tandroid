@@ -1,455 +1,149 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.view.View;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import android.os.SystemClock;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class fb5 {
-    public final rb9 a;
-    public final bb5 b;
-    public final eb5 c;
-    public boolean d;
-    public final float[] e = new float[2];
-    public final float[] f = new float[4];
-    public final float[] g = new float[3];
-    private Path h;
-    public int i;
-    public Paint j;
-    public Paint k;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class fb5 extends nka {
+    public LinearGradient R0;
+    public int S0;
+    public final Matrix T0;
+    public float U0;
+    public float V0;
+    public float W0;
+    public float X0;
+    public float Y0;
+    public long Z0;
+    public final /* synthetic */ vb5 a1;
 
-    public fb5(rb9 rb9Var, bb5 bb5Var, eb5 eb5Var) {
-        this.a = rb9Var;
-        this.b = bb5Var;
-        this.c = eb5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fb5(vb5 vb5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.a1 = vb5Var;
+        this.T0 = new Matrix();
+        this.U0 = -1.0f;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r21v0 */
-    /* JADX WARN: Type inference failed for: r9v2 */
-    /* JADX WARN: Type inference failed for: r9v3 */
-    /* JADX WARN: Type inference failed for: r9v7 */
-    public final void a(Canvas canvas, RectF rectF, long j) {
-        boolean z;
-        int i;
-        int i2;
-        int i3;
-        float f;
-        char c;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        eb5 eb5Var;
-        Canvas canvas2;
-        int i4;
-        int i5;
-        int i6;
-        fb5 fb5Var = this;
-        RectF rectF2 = rectF;
-        bb5 bb5Var = fb5Var.b;
-        db5 db5Var = bb5Var.c;
-        if (!bb5Var.g()) {
-            return;
-        }
-        bb5Var.n();
-        int i7 = 0;
-        int i8 = 0;
-        while (true) {
-            int i9 = 1;
-            if (i8 > 1) {
-                return;
-            }
-            int i10 = 1;
-            ?? r9 = i7;
-            while (i10 <= 3) {
-                db5Var.getClass();
-                float f6 = i10 != i9 ? i10 != 2 ? i10 != 3 ? 0.0f : db5Var.G : 1.0f - db5Var.G : 1.0f;
-                if (f6 > 0.0f) {
-                    float f7 = db5Var.B;
-                    float f8 = db5Var.C;
-                    boolean z2 = db5Var.j;
-                    float[] fArr = fb5Var.e;
-                    if (z2 && db5Var.d(i8, -1) == i10 && db5Var.l(i8, -1, fArr)) {
-                        f2 = fArr[r9];
-                        f4 = fArr[i9];
-                        f3 = f2 + f7;
-                        f = 1.0f;
-                        c = 2;
-                        f5 = (db5Var.C * 2.0f) + db5Var.D + f4;
-                    } else {
-                        f = 1.0f;
-                        c = 2;
-                        f2 = Float.MAX_VALUE;
-                        f3 = -3.4028235E38f;
-                        f4 = Float.MAX_VALUE;
-                        f5 = -3.4028235E38f;
-                    }
-                    rb9 rb9Var = fb5Var.a;
-                    ?? r21 = r9;
-                    int childCount = rb9Var.getChildCount();
-                    float f9 = f4;
-                    boolean z3 = i9;
-                    float f10 = f9;
-                    float f11 = f6;
-                    float f12 = f3;
-                    int i11 = r21;
-                    while (true) {
-                        eb5Var = fb5Var.c;
-                        if (i11 >= childCount) {
-                            break;
-                        }
-                        float f13 = f7;
-                        int b = eb5Var.b(rb9Var.getChildAt(i11));
-                        if (b != Integer.MIN_VALUE && b != -1 && db5Var.d(i8, b) == i10 && db5Var.l(i8, b, fArr)) {
-                            boolean z4 = b == -2 ? z3 ? 1 : 0 : r21;
-                            float min = Math.min(f2, z4 != 0 ? 0.0f : fArr[r21]);
-                            f10 = Math.min(f10, fArr[z3 ? 1 : 0]);
-                            f12 = Math.max(f12, z4 != 0 ? rb9Var.getWidth() : fArr[r21] + f13);
-                            f5 = Math.max(f5, fArr[z3 ? 1 : 0] + (z4 != 0 ? r5.getHeight() : f8));
-                            f2 = min;
-                        }
-                        i11++;
-                        f7 = f13;
-                    }
-                    float max = Math.max(f2, 0.0f);
-                    float[] fArr2 = fb5Var.f;
-                    fArr2[r21] = max;
-                    fArr2[z3 ? 1 : 0] = Math.max(f10, rectF2 != null ? rectF2.top : 0.0f);
-                    fArr2[c] = Math.min(f12, rb9Var.getWidth());
-                    float min2 = Math.min(f5, rectF2 != null ? rectF2.bottom : rb9Var.getHeight());
-                    fArr2[3] = min2;
-                    if (fArr2[r21] >= fArr2[c] || fArr2[z3 ? 1 : 0] >= min2) {
-                        i = i8;
-                        i3 = i10;
-                        i2 = z3 ? 1 : 0;
-                        z = r21;
-                    } else {
-                        int saveCount = canvas.getSaveCount();
-                        if (f11 < f) {
-                            canvas2 = canvas;
-                            canvas2.saveLayerAlpha(fArr2[r21], fArr2[z3 ? 1 : 0], fArr2[c], fArr2[3], (int) (255.0f * f11));
-                            i = i8;
-                            i3 = i10;
-                            fb5Var.c(canvas2, j, i, i3, rectF2);
-                            fb5Var.b(canvas2, z3, i);
-                            i2 = z3 ? 1 : 0;
-                        } else {
-                            canvas2 = canvas;
-                            int i12 = i8;
-                            i3 = i10;
-                            if (eb5Var.j() == 0) {
-                                int t = eb5Var.t();
-                                if (t > 0) {
-                                    float[] fArr3 = fb5Var.g;
-                                    db5Var.e(i12, fArr3);
-                                    float f14 = fArr3[z3 ? 1 : 0];
-                                    float f15 = fArr2[3];
-                                    if (f14 < f15) {
-                                        float f16 = t + f14;
-                                        float f17 = fArr2[z3 ? 1 : 0];
-                                        if (f16 > f17) {
-                                            float max2 = Math.max(f17, f14);
-                                            float min3 = Math.min(f15, fArr3[z3 ? 1 : 0] + eb5Var.t());
-                                            if (f17 >= max2) {
-                                                i4 = i12;
-                                            } else {
-                                                canvas2.save();
-                                                canvas2.clipRect(fArr2[r21], f17, fArr2[c], max2);
-                                                i4 = i12;
-                                                fb5Var.c(canvas2, j, i4, i3, rectF);
-                                                canvas2.restore();
-                                            }
-                                            if (min3 >= f15) {
-                                                i5 = i4;
-                                                i6 = i3;
-                                            } else {
-                                                canvas2.save();
-                                                canvas2.clipRect(fArr2[r21], min3, fArr2[c], f15);
-                                                c(canvas2, j, i4, i3, rectF);
-                                                i5 = i4;
-                                                i6 = i3;
-                                                canvas2.restore();
-                                            }
-                                            int save = canvas2.save();
-                                            canvas2.clipRect(fArr2[r21], max2, fArr2[c], min3);
-                                            canvas.saveLayerAlpha(fArr2[r21], max2, fArr2[c], min3, ws7.d4);
-                                            canvas2 = canvas;
-                                            i = i5;
-                                            i3 = i6;
-                                            fb5Var = this;
-                                            fb5Var.c(canvas2, j, i, i3, rectF);
-                                            i2 = 1;
-                                            fb5Var.b(canvas2, true, i);
-                                            canvas2.restoreToCount(save);
-                                        }
-                                    }
-                                }
-                                i = i12;
-                                i2 = z3 ? 1 : 0;
-                            } else {
-                                i2 = z3 ? 1 : 0;
-                                i = i12;
-                            }
-                            fb5Var.c(canvas2, j, i, i3, rectF);
-                            z = r21;
-                            fb5Var.b(canvas2, z, i);
-                            canvas2.restoreToCount(saveCount);
-                        }
-                        z = r21;
-                        canvas2.restoreToCount(saveCount);
-                    }
-                } else {
-                    z = r9;
-                    i = i8;
-                    i2 = i9;
-                    i3 = i10;
-                }
-                i10 = i3 + 1;
-                r9 = z;
-                i8 = i;
-                i9 = i2;
-                rectF2 = rectF;
-            }
-            i8++;
-            rectF2 = rectF;
-            i7 = r9;
+    @Override // nka
+    public final void d(int i) {
+        super.d(i);
+        int textWidth = getTextWidth();
+        if (textWidth != this.S0) {
+            float f = textWidth;
+            this.Y0 = 1.3f * f;
+            float textHeight = getTextHeight();
+            float f2 = f * 2.0f;
+            int v0 = eve.v0(null, eve.Rh, false);
+            int v02 = eve.v0(null, eve.Th, false);
+            int i2 = eve.Sh;
+            this.R0 = new LinearGradient(0.0f, textHeight, f2, 0.0f, new int[]{v0, v02, eve.v0(null, i2, false), eve.v0(null, i2, false)}, new float[]{0.0f, 0.38f, 0.76f, 1.0f}, Shader.TileMode.CLAMP);
+            getPaint().setShader(this.R0);
+            this.S0 = textWidth;
         }
     }
 
-    public final void b(Canvas canvas, boolean z, int i) {
-        Paint paint;
-        eb5 eb5Var = this.c;
-        int t = eb5Var.t();
-        if (t > 0) {
-            db5 db5Var = this.b.c;
-            float[] fArr = this.g;
-            db5Var.e(i, fArr);
-            float f = fArr[1];
-            float f2 = t;
-            if (f + f2 < 0.0f || f > this.a.getHeight()) {
-                return;
-            }
-            if (this.h == null || this.i != t) {
-                this.i = t;
-                Path path = new Path();
-                this.h = path;
-                path.moveTo(0.0f, 0.0f);
-                this.h.lineTo(f2, 0.0f);
-                float f3 = t << 1;
-                this.h.arcTo(new RectF(0.0f, 0.0f, f3, f3), 270.0f, -90.0f, false);
-                this.h.close();
-            }
-            if (z) {
-                if (this.k == null) {
-                    Paint paint2 = new Paint(1);
-                    this.k = paint2;
-                    paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-                }
-                paint = this.k;
-            } else {
-                paint = this.j;
-                if (paint == null) {
-                    paint = new Paint(1);
-                    this.j = paint;
-                }
-                paint.setColor(eb5Var.j());
-            }
-            float f4 = db5Var.f();
-            int[] iArr = db5Var.h;
-            float i2 = db5.i(iArr[db5Var.v], iArr[db5Var.w], db5Var.G) + f4;
-            float max = Math.max(fArr[0], f4);
-            float min = Math.min(fArr[2], i2);
-            canvas.save();
-            canvas.translate(max, f);
-            canvas.drawPath(this.h, paint);
-            canvas.restore();
-            canvas.save();
-            canvas.translate(min, f);
-            canvas.scale(-1.0f, 1.0f);
-            canvas.drawPath(this.h, paint);
-            canvas.restore();
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x00a7  */
-    /* JADX WARN: Type inference failed for: r16v0 */
-    /* JADX WARN: Type inference failed for: r16v1 */
-    /* JADX WARN: Type inference failed for: r16v2 */
-    /* JADX WARN: Type inference failed for: r6v10, types: [boolean] */
-    /* JADX WARN: Type inference failed for: r6v11 */
-    /* JADX WARN: Type inference failed for: r6v2 */
-    /* JADX WARN: Type inference failed for: r6v3 */
-    /* JADX WARN: Type inference failed for: r6v5 */
-    /* JADX WARN: Type inference failed for: r6v9, types: [boolean] */
+    /* JADX WARN: Removed duplicated region for block: B:12:0x0060  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x00bc  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x008e  */
+    @Override // nka, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void c(Canvas canvas, long j, int i, int i2, RectF rectF) {
-        float height;
+    public final void onDraw(Canvas canvas) {
         float f;
-        float[] fArr;
+        long j;
         float f2;
-        int i3;
         float f3;
+        float i;
         float f4;
-        float f5;
-        int i4;
-        Canvas canvas2;
-        int childCount;
-        int i5;
-        int i6;
-        float f6;
-        boolean z;
-        ?? r6;
-        float[] fArr2;
-        boolean z2;
-        int i7 = i;
-        int i8 = i2;
-        db5 db5Var = this.b.c;
-        float f7 = db5Var.B;
-        float f8 = db5Var.C;
-        rb9 rb9Var = this.a;
-        if (rectF != null) {
-            float f9 = rectF.top;
-            height = rectF.bottom;
-            f = f9;
-        } else {
-            height = rb9Var.getHeight();
-            f = 0.0f;
-        }
-        float f10 = height;
-        float f11 = db5Var.f();
-        int[] iArr = db5Var.h;
-        float i9 = db5.i(iArr[db5Var.v], iArr[db5Var.w], db5Var.G) + f11;
-        boolean z3 = db5Var.j;
-        eb5 eb5Var = this.c;
-        float[] fArr3 = this.e;
-        ?? r16 = 1;
-        if (z3 && db5Var.d(i7, -1) == i8 && db5Var.l(i7, -1, fArr3)) {
-            float f12 = db5Var.D + (db5Var.C * 2.0f);
-            float f13 = fArr3[1];
-            if (f13 < f10 && f13 + f12 > f) {
-                float f14 = fArr3[0];
-                fArr = fArr3;
-                if (rectF != null) {
-                    i3 = 0;
-                    z2 = true;
-                } else {
-                    z2 = false;
-                    i3 = 0;
+        if (this.R0 != null) {
+            vb5 vb5Var = this.a1;
+            jc2 jc2Var = vb5Var.S2;
+            if (jc2Var != null && jc2Var.k()) {
+                long currentTimeMillis = (vb5Var.S2.b.schedule_date * 1000) - ConnectionsManager.getInstance(vb5Var.m1.a).getCurrentTimeMillis();
+                if (currentTimeMillis < 0) {
+                    f = 1.0f;
+                } else if (currentTimeMillis < 5000) {
+                    f = 1.0f - (currentTimeMillis / 5000.0f);
                 }
-                f2 = f8;
-                f5 = i9;
-                f4 = f11;
-                f3 = f;
-                i4 = -1;
-                canvas2 = canvas;
-                eb5Var.d(canvas2, f14, f13, f7, f12, z2);
-                childCount = rb9Var.getChildCount();
-                i5 = i3;
-                while (i5 < childCount) {
-                    View childAt = rb9Var.getChildAt(i5);
-                    int b = eb5Var.b(childAt);
-                    int i10 = childCount;
-                    if (b == Integer.MIN_VALUE || b == i4 || childAt.getWidth() <= 0 || db5Var.d(i7, b) != i8) {
-                        i6 = i5;
-                        f6 = f7;
-                        z = r16;
-                        r6 = i3;
-                        fArr2 = fArr;
-                    } else {
-                        float[] fArr4 = fArr;
-                        if (db5Var.l(i7, b, fArr4)) {
-                            float f15 = fArr4[i3];
-                            float f16 = fArr4[r16];
-                            canvas2.save();
-                            fArr2 = fArr4;
-                            if (b != -2) {
-                                float max = Math.max(f15, f4);
-                                float min = Math.min(f15 + f7, f5);
-                                if (f16 <= f10) {
-                                    i6 = i5;
-                                    float f17 = f16 + f2;
-                                    if (f17 >= f3 && min > max) {
-                                        f6 = f7;
-                                        float width = f6 / childAt.getWidth();
-                                        float height2 = childAt.getHeight() > 0 ? f2 / childAt.getHeight() : width;
-                                        canvas2.clipRect(max, f16, min, f17);
-                                        canvas2.translate(f15, f16);
-                                        canvas2.scale(width, height2);
-                                        canvas2.translate(-childAt.getLeft(), -childAt.getTop());
-                                    }
-                                } else {
-                                    i6 = i5;
-                                }
-                                f6 = f7;
-                                z = r16;
-                                r6 = i3;
-                                canvas2.restore();
-                            } else if (f16 > f10 || childAt.getHeight() + f16 < f3) {
-                                canvas2.restore();
-                            } else {
-                                canvas2.translate(0.0f, f16 - childAt.getTop());
-                                i6 = i5;
-                                f6 = f7;
-                            }
-                            z = r16;
-                            this.d = z;
-                            try {
-                                eb5Var.v(canvas2, childAt, j);
-                                r6 = i3;
-                                this.d = r6;
-                                canvas2.restore();
-                            } catch (Throwable th) {
-                                this.d = i3;
-                                throw th;
-                            }
-                        } else {
-                            fArr2 = fArr4;
-                        }
-                        i6 = i5;
-                        f6 = f7;
-                        z = r16;
-                        r6 = i3;
+                Matrix matrix = this.T0;
+                matrix.reset();
+                matrix.postTranslate((-this.S0) * 0.7f * f, 0.0f);
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                j = elapsedRealtime - this.Z0;
+                if (j > 20) {
+                    j = 17;
+                }
+                this.Z0 = elapsedRealtime;
+                f2 = this.W0;
+                if (f2 != 0.0f || this.X0 >= f2) {
+                    SecureRandom secureRandom = Utilities.b;
+                    this.W0 = secureRandom.nextInt(jq7.d3) + 1500;
+                    this.X0 = 0.0f;
+                    f3 = this.U0;
+                    if (f3 == -1.0f) {
+                        f3 = ((secureRandom.nextInt(100) - 50) * 0.2f) / 50.0f;
+                        this.U0 = f3;
                     }
-                    i8 = i2;
-                    childCount = i10;
-                    r16 = z;
-                    i3 = r6;
-                    i5 = i6 + 1;
-                    fArr = fArr2;
-                    f7 = f6;
-                    i4 = -1;
-                    i7 = i;
+                    this.V0 = f3;
+                    this.U0 = ((secureRandom.nextInt(100) - 50) * 0.2f) / 50.0f;
                 }
+                float f5 = j;
+                i = sr2.i(f5 * 0.02f, vb5Var.H2, 1.0f * f5, this.X0);
+                this.X0 = i;
+                f4 = this.W0;
+                if (i > f4) {
+                    this.X0 = f4;
+                    i = f4;
+                }
+                float interpolation = q33.g.getInterpolation(i / f4);
+                float f6 = this.Y0;
+                float f7 = this.V0;
+                matrix.postTranslate(((((this.U0 - f7) * interpolation) + f7) * f6) - (f6 / 2.0f), 0.0f);
+                this.R0.setLocalMatrix(matrix);
+                invalidate();
             }
-            fArr = fArr3;
-            f2 = f8;
-            i3 = 0;
-            f3 = f;
-            i4 = -1;
-            f4 = f11;
-            f5 = i9;
-        } else {
-            fArr = fArr3;
-            f2 = f8;
-            i3 = 0;
-            f3 = f;
-            f4 = f11;
-            f5 = i9;
-            i4 = -1;
+            f = 0.0f;
+            Matrix matrix2 = this.T0;
+            matrix2.reset();
+            matrix2.postTranslate((-this.S0) * 0.7f * f, 0.0f);
+            long elapsedRealtime2 = SystemClock.elapsedRealtime();
+            j = elapsedRealtime2 - this.Z0;
+            if (j > 20) {
+            }
+            this.Z0 = elapsedRealtime2;
+            f2 = this.W0;
+            if (f2 != 0.0f) {
+            }
+            SecureRandom secureRandom2 = Utilities.b;
+            this.W0 = secureRandom2.nextInt(jq7.d3) + 1500;
+            this.X0 = 0.0f;
+            f3 = this.U0;
+            if (f3 == -1.0f) {
+            }
+            this.V0 = f3;
+            this.U0 = ((secureRandom2.nextInt(100) - 50) * 0.2f) / 50.0f;
+            float f52 = j;
+            i = sr2.i(f52 * 0.02f, vb5Var.H2, 1.0f * f52, this.X0);
+            this.X0 = i;
+            f4 = this.W0;
+            if (i > f4) {
+            }
+            float interpolation2 = q33.g.getInterpolation(i / f4);
+            float f62 = this.Y0;
+            float f72 = this.V0;
+            matrix2.postTranslate(((((this.U0 - f72) * interpolation2) + f72) * f62) - (f62 / 2.0f), 0.0f);
+            this.R0.setLocalMatrix(matrix2);
+            invalidate();
         }
-        canvas2 = canvas;
-        childCount = rb9Var.getChildCount();
-        i5 = i3;
-        while (i5 < childCount) {
-        }
+        super.onDraw(canvas);
     }
 }

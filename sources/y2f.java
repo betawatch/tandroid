@@ -1,41 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public enum y2f extends s3f {
+public enum y2f extends w3f {
     public y2f() {
-        super("DoctypeName", 52);
+        super("CharacterReferenceInRcdata", 3);
     }
 
-    @Override // s3f
-    public final void c(c1f c1fVar, fl1 fl1Var) {
-        t0f t0fVar = c1fVar.m;
-        if (fl1Var.o()) {
-            t0fVar.e.append(fl1Var.e());
-            return;
+    @Override // w3f
+    public final void c(g1f g1fVar, yk1 yk1Var) {
+        int[] c = g1fVar.c(null, false);
+        if (c == null) {
+            g1fVar.f('&');
+        } else {
+            g1fVar.h(new String(c, 0, c.length));
         }
-        char d = fl1Var.d();
-        if (d == 0) {
-            c1fVar.m(this);
-            t0fVar.e.append((char) 65533);
-            return;
-        }
-        if (d != ' ') {
-            n1f n1fVar = s3f.a;
-            if (d == '>') {
-                c1fVar.j();
-                c1fVar.c = n1fVar;
-                return;
-            } else if (d == 65535) {
-                c1fVar.l(this);
-                c1fVar.j();
-                c1fVar.c = n1fVar;
-                return;
-            } else if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                t0fVar.e.append(d);
-                return;
-            }
-        }
-        c1fVar.c = s3f.u0;
+        g1fVar.c = w3f.c;
     }
 }

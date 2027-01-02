@@ -1,7 +1,651 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public interface j7b {
-    void l();
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.graphics.drawable.BitmapDrawable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Map;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class j7b extends ny0 implements fq7 {
+    public static final /* synthetic */ int W1 = 0;
+    public int A1;
+    public int B1;
+    public final ArrayList C1;
+    public boolean D1;
+    public boolean E1;
+    public int F1;
+    public int G1;
+    public boolean H1;
+    public HashMap I1;
+    public int J1;
+    public final Paint K1;
+    public ArrayList L1;
+    public s6b M1;
+    public xjf N1;
+    public w6b O1;
+    public xjf P1;
+    public o7b Q1;
+    public final boolean R1;
+    public boolean S1;
+    public boolean T1;
+    public BitmapDrawable U1;
+    public n7b V1;
+    public lr1 k1;
+    public r2c l1;
+    public final ArrayList m1;
+    public final HashMap n1;
+    public int o1;
+    public final ArrayList p1;
+    public final ArrayList q1;
+    public final HashMap r1;
+    public int s1;
+    public final HashSet t1;
+    public boolean u1;
+    public boolean v1;
+    public boolean w1;
+    public boolean x1;
+    public boolean y1;
+    public boolean z1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r14v0 */
+    /* JADX WARN: Type inference failed for: r14v1, types: [int] */
+    /* JADX WARN: Type inference failed for: r14v6 */
+    /* JADX WARN: Type inference failed for: r23v1, types: [boolean] */
+    /* JADX WARN: Type inference failed for: r2v20, types: [android.content.SharedPreferences] */
+    /* JADX WARN: Type inference failed for: r5v15 */
+    /* JADX WARN: Type inference failed for: r5v16, types: [int] */
+    /* JADX WARN: Type inference failed for: r5v20 */
+    public j7b(Context context, int i, e53 e53Var) {
+        super(1, (ave) e53Var, context, true);
+        boolean z;
+        char c;
+        boolean z2 = true;
+        ArrayList arrayList = new ArrayList();
+        this.m1 = arrayList;
+        HashMap hashMap = new HashMap();
+        this.n1 = hashMap;
+        char c2 = 0;
+        this.o1 = 0;
+        ArrayList arrayList2 = new ArrayList();
+        this.p1 = arrayList2;
+        ArrayList arrayList3 = new ArrayList();
+        this.q1 = arrayList3;
+        HashMap hashMap2 = new HashMap();
+        this.r1 = hashMap2;
+        this.s1 = 0;
+        this.t1 = new HashSet();
+        this.u1 = true;
+        this.v1 = true;
+        this.w1 = false;
+        this.x1 = true;
+        this.y1 = true;
+        this.z1 = false;
+        this.A1 = 0;
+        this.B1 = 1;
+        this.C1 = new ArrayList();
+        this.F1 = 1;
+        this.G1 = 4;
+        this.I1 = new HashMap();
+        this.J1 = 86400;
+        this.K1 = new Paint(1);
+        this.R1 = true;
+        this.S1 = false;
+        this.J1 = i;
+        String string = rd7.w1(this.a).d4.getString("story_prv_contacts", null);
+        if (string != null) {
+            String[] split = string.split(",");
+            arrayList3.clear();
+            for (String str : split) {
+                try {
+                    arrayList3.add(Long.valueOf(Long.parseLong(str)));
+                } catch (Exception unused) {
+                }
+            }
+        }
+        String string2 = rd7.w1(this.a).d4.getString("story_prv_grpcontacts", null);
+        if (string2 != null) {
+            String[] split2 = string2.split(";");
+            hashMap2.clear();
+            int i2 = 0;
+            while (i2 < split2.length) {
+                String[] split3 = split2[i2].split(",");
+                if (split3.length > 0) {
+                    try {
+                        long parseLong = Long.parseLong(split3[c2]);
+                        z = z2;
+                        ArrayList arrayList4 = new ArrayList();
+                        c = c2;
+                        for (?? r5 = z; r5 < split3.length; r5++) {
+                            arrayList4.add(Long.valueOf(Long.parseLong(split3[r5])));
+                        }
+                        hashMap2.put(Long.valueOf(parseLong), arrayList4);
+                    } catch (Exception unused2) {
+                    }
+                    i2++;
+                    c2 = c;
+                    z2 = z;
+                }
+                z = z2;
+                c = c2;
+                i2++;
+                c2 = c;
+                z2 = z;
+            }
+        }
+        boolean z3 = z2;
+        ?? r23 = c2;
+        String string3 = rd7.w1(this.a).d4.getString("story_prv_everyoneexcept", null);
+        if (string3 != null) {
+            String[] split4 = string3.split(",");
+            arrayList.clear();
+            for (int i3 = r23 == true ? 1 : 0; i3 < split4.length; i3++) {
+                try {
+                    arrayList.add(Long.valueOf(Long.parseLong(split4[i3])));
+                } catch (Exception unused3) {
+                }
+            }
+        }
+        String string4 = rd7.w1(this.a).d4.getString("story_prv_grpeveryoneexcept", null);
+        if (string4 != null) {
+            String[] split5 = string4.split(";");
+            hashMap.clear();
+            for (int i4 = r23 == true ? 1 : 0; i4 < split5.length; i4++) {
+                String[] split6 = split5[i4].split(",");
+                if (split6.length > 0) {
+                    try {
+                        long parseLong2 = Long.parseLong(split6[r23 == true ? 1 : 0]);
+                        ArrayList arrayList5 = new ArrayList();
+                        for (?? r14 = z3; r14 < split6.length; r14++) {
+                            arrayList5.add(Long.valueOf(Long.parseLong(split6[r14])));
+                        }
+                        hashMap.put(Long.valueOf(parseLong2), arrayList5);
+                    } catch (Exception unused4) {
+                    }
+                }
+            }
+        }
+        String string5 = rd7.w1(this.a).d4.getString("story_prv_excluded", null);
+        if (string5 != null) {
+            String[] split7 = string5.split(",");
+            arrayList2.clear();
+            for (int i5 = r23 == true ? 1 : 0; i5 < split7.length; i5++) {
+                try {
+                    arrayList2.add(Long.valueOf(Long.parseLong(split7[i5])));
+                } catch (Exception unused5) {
+                }
+            }
+        }
+        this.s1 = I0(arrayList3, hashMap2).size();
+        this.o1 = I0(arrayList, hashMap).size();
+        this.v1 = !rd7.w1(this.a).d4.getBoolean("story_noforwards", r23);
+        this.w1 = rd7.w1(this.a).d4.getBoolean("story_keep", z3);
+        G0(context);
+        this.k1.setAdapter(new o6b(this, context, (byte) 0));
+        hg7 c0 = hg7.c0(this.a);
+        c0.a.b(new l3b(this, c0, (byte) 19));
+        rd7.w1(this.a).S1().R();
+        rd7.w1(this.a).S1().T();
+    }
+
+    public static HashSet I0(ArrayList arrayList, HashMap hashMap) {
+        HashSet hashSet = new HashSet();
+        if (arrayList != null) {
+            hashSet.addAll(arrayList);
+        }
+        if (hashMap != null) {
+            Iterator it = hashMap.values().iterator();
+            while (it.hasNext()) {
+                hashSet.addAll((ArrayList) it.next());
+            }
+        }
+        return hashSet;
+    }
+
+    public final void A0(boolean z) {
+        this.x1 = z;
+        lr1 lr1Var = this.k1;
+        if (lr1Var != null) {
+            for (View view : lr1Var.getViewPages()) {
+                if (view instanceof e7b) {
+                    ((e7b) view).f(false);
+                }
+            }
+        }
+    }
+
+    public final void B0() {
+        y6b y6bVar;
+        for (View view : this.k1.getViewPages()) {
+            if ((view instanceof e7b) && (y6bVar = ((e7b) view).y) != null) {
+                pm.x1(y6bVar.b);
+            }
+        }
+    }
+
+    @Override // ny0
+    public final void C() {
+        jq7.f(this.a).n(this, jq7.N);
+        jq7.f(this.a).n(this, jq7.d3);
+        jq7.f(this.a).n(this, jq7.f3);
+        super.C();
+    }
+
+    public final void C0(h7b h7bVar, Runnable runnable, boolean z) {
+        ArrayList arrayList = new ArrayList();
+        if (this.L1 != null) {
+            rd7 w1 = rd7.w1(this.a);
+            for (int i = 0; i < this.L1.size(); i++) {
+                String str = (String) this.L1.get(i);
+                TLObject g2 = w1.g2(str);
+                if (g2 instanceof w8d) {
+                    w8d w8dVar = (w8d) g2;
+                    w8d b2 = w1.b2(Long.valueOf(w8dVar.id));
+                    if (b2 != null) {
+                        w8dVar = b2;
+                    }
+                    if (!w8dVar.bot && !h7bVar.b(w8dVar)) {
+                        arrayList.add(str);
+                    }
+                }
+            }
+        }
+        if (arrayList.isEmpty() || z) {
+            View view = this.k1.getViewPages()[0];
+            e61 e61Var = view instanceof e7b ? ((e7b) view).w : null;
+            if (e61Var != null) {
+                e61Var.setLoading(true);
+            }
+            s6b s6bVar = this.M1;
+            if (s6bVar != null) {
+                s6bVar.c(h7bVar, this.u1, this.v1, this.w1, this.z1, this.l1, this.A1, new l3b(e61Var, runnable, (byte) 21), new kqa((Object) e61Var, (byte) 28));
+                return;
+            } else {
+                runnable.run();
+                return;
+            }
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        for (int i2 = 0; i2 < Math.min(2, arrayList.size()); i2++) {
+            if (i2 > 0) {
+                spannableStringBuilder.append((CharSequence) ", ");
+            }
+            SpannableString spannableString = new SpannableString("@" + ((String) arrayList.get(i2)));
+            spannableString.setSpan(new wef(pm.o()), 0, spannableString.length(), 33);
+            spannableStringBuilder.append((CharSequence) spannableString);
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.K0, getContext());
+        String M0 = md6.M0(2131743850, null);
+        bf bfVar = alertDialog$Builder.a;
+        bfVar.V = M0;
+        bfVar.X = pm.L2(md6.M0(2131743849, null), spannableStringBuilder, "%s");
+        alertDialog$Builder.j(md6.M0(2131746276, null), new k78((Object) this, (Object) h7bVar, (Object) runnable, (byte) 16));
+        qm8.z(null, 2131752532, alertDialog$Builder, null);
+    }
+
+    public final ArrayList D0() {
+        ArrayList E0 = E0();
+        int i = 0;
+        while (i < E0.size()) {
+            TLObject tLObject = (TLObject) E0.get(i);
+            if ((tLObject instanceof w8d) && !((w8d) tLObject).close_friend) {
+                E0.remove(i);
+                i--;
+            }
+            i++;
+        }
+        return E0;
+    }
+
+    public final ArrayList E0() {
+        w8d b2;
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = wu2.r(this.a).i0;
+        if (arrayList2 == null || arrayList2.isEmpty()) {
+            wu2.r(this.a).A(0L, false);
+        }
+        rd7 w1 = rd7.w1(this.a);
+        if (arrayList2 != null) {
+            for (int i = 0; i < arrayList2.size(); i++) {
+                ppb ppbVar = (ppb) arrayList2.get(i);
+                if (ppbVar != null && (b2 = w1.b2(Long.valueOf(ppbVar.user_id))) != null && !hif.D(b2) && !b2.bot && b2.id != 777000) {
+                    arrayList.add(b2);
+                }
+            }
+        }
+        return arrayList;
+    }
+
+    public final int F0(jlb jlbVar) {
+        Integer num;
+        int i;
+        nlb P0 = rd7.w1(this.a).P0(jlbVar.id);
+        if (P0 != null && (i = P0.participants_count) > 0) {
+            return i;
+        }
+        HashMap hashMap = this.I1;
+        return (hashMap == null || (num = (Integer) hashMap.get(Long.valueOf(jlbVar.id))) == null) ? jlbVar.participants_count : num.intValue();
+    }
+
+    public final void G0(Context context) {
+        w31.a(this.c, new j00((byte) 14));
+        jq7.f(this.a).b(this, jq7.N);
+        jq7.f(this.a).b(this, jq7.d3);
+        jq7.f(this.a).b(this, jq7.f3);
+        int i = eve.b5;
+        this.K1.setColor(eve.u0(i, this.K0));
+        G(i);
+        this.b = new r6b(this, context);
+        lr1 lr1Var = new lr1((byte) 10, context, this);
+        this.k1 = lr1Var;
+        int i2 = this.v0;
+        lr1Var.setPadding(i2, 0, i2, 0);
+        this.b.addView(this.k1, f2i.e(-1, -1, jq7.D1));
+    }
+
+    public final void H0(boolean z) {
+        this.S1 = z;
+        lr1 lr1Var = this.k1;
+        if (lr1Var != null) {
+            for (View view : lr1Var.getViewPages()) {
+                if (view instanceof e7b) {
+                    e7b e7bVar = (e7b) view;
+                    e7bVar.h(false);
+                    e7bVar.f(false);
+                }
+            }
+        }
+    }
+
+    public final void J0(int i) {
+        this.B1 = i;
+        lr1 lr1Var = this.k1;
+        if (lr1Var != null) {
+            for (View view : lr1Var.getViewPages()) {
+                if (view instanceof e7b) {
+                    ((e7b) view).f(false);
+                }
+            }
+        }
+    }
+
+    public final void K0(Bitmap bitmap) {
+        this.U1 = bitmap == null ? null : new BitmapDrawable(bitmap);
+        lr1 lr1Var = this.k1;
+        if (lr1Var != null) {
+            for (View view : lr1Var.getViewPages()) {
+                if (view instanceof e7b) {
+                    e7b e7bVar = (e7b) view;
+                    e7bVar.h(false);
+                    e7bVar.f(false);
+                }
+            }
+        }
+    }
+
+    public final void L0() {
+        this.D1 = true;
+        View[] viewPages = this.k1.getViewPages();
+        View view = viewPages[0];
+        if (view instanceof e7b) {
+            e7b e7bVar = (e7b) view;
+            e7bVar.b(e7bVar.a);
+        }
+        View view2 = viewPages[1];
+        if (view2 instanceof e7b) {
+            e7b e7bVar2 = (e7b) view2;
+            e7bVar2.b(e7bVar2.a);
+        }
+    }
+
+    public final void M0(r2c r2cVar) {
+        this.l1 = r2cVar;
+        this.t1.clear();
+        View[] viewPages = this.k1.getViewPages();
+        View view = viewPages[0];
+        if (view instanceof e7b) {
+            e7b e7bVar = (e7b) view;
+            e7bVar.b(e7bVar.a);
+        }
+        View view2 = viewPages[1];
+        if (view2 instanceof e7b) {
+            e7b e7bVar2 = (e7b) view2;
+            e7bVar2.b(e7bVar2.a);
+        }
+    }
+
+    public final void N0(h7b h7bVar) {
+        if (h7bVar != null) {
+            HashMap hashMap = h7bVar.d;
+            int i = h7bVar.a;
+            ArrayList arrayList = h7bVar.c;
+            this.G1 = i;
+            if (i == 2) {
+                ArrayList arrayList2 = this.p1;
+                arrayList2.clear();
+                arrayList2.addAll(arrayList);
+            } else if (i == 3) {
+                ArrayList arrayList3 = this.q1;
+                arrayList3.clear();
+                arrayList3.addAll(arrayList);
+                HashMap hashMap2 = this.r1;
+                hashMap2.clear();
+                hashMap2.putAll(hashMap);
+                this.s1 = I0(arrayList3, hashMap2).size();
+            } else if (i == 4) {
+                ArrayList arrayList4 = this.m1;
+                arrayList4.clear();
+                arrayList4.addAll(arrayList);
+                HashMap hashMap3 = this.n1;
+                hashMap3.clear();
+                hashMap3.putAll(hashMap);
+                this.o1 = I0(arrayList4, hashMap3).size();
+            }
+            if (i == 5) {
+                this.H1 = true;
+                this.F1 = 5;
+                ArrayList arrayList5 = this.C1;
+                arrayList5.clear();
+                arrayList5.addAll(h7bVar.f);
+                this.k1.setPosition(1);
+            }
+            View[] viewPages = this.k1.getViewPages();
+            View view = viewPages[0];
+            if (view instanceof e7b) {
+                e7b e7bVar = (e7b) view;
+                e7bVar.b(e7bVar.a);
+            }
+            View view2 = viewPages[1];
+            if (view2 instanceof e7b) {
+                e7b e7bVar2 = (e7b) view2;
+                e7bVar2.b(e7bVar2.a);
+            }
+        }
+    }
+
+    @Override // fq7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        lr1 lr1Var = this.k1;
+        if (lr1Var != null) {
+            int i3 = 0;
+            if (i == jq7.N) {
+                View[] viewPages = lr1Var.getViewPages();
+                View view = viewPages[0];
+                if (view instanceof e7b) {
+                    ((e7b) view).h(true);
+                }
+                View view2 = viewPages[1];
+                if (view2 instanceof e7b) {
+                    ((e7b) view2).h(true);
+                    return;
+                }
+                return;
+            }
+            if (i != jq7.d3) {
+                if (i == jq7.f3) {
+                    View[] viewPages2 = lr1Var.getViewPages();
+                    while (i3 < viewPages2.length) {
+                        View view3 = viewPages2[i3];
+                        if (view3 instanceof e7b) {
+                            e7b e7bVar = (e7b) view3;
+                            if (e7bVar.a == 0) {
+                                e7bVar.h(true);
+                            }
+                        }
+                        i3++;
+                    }
+                    return;
+                }
+                return;
+            }
+            View[] viewPages3 = lr1Var.getViewPages();
+            while (i3 < viewPages3.length) {
+                View view4 = viewPages3[i3];
+                if (view4 instanceof e7b) {
+                    e7b e7bVar2 = (e7b) view4;
+                    int i4 = e7bVar2.a;
+                    if (i4 == 6) {
+                        e7bVar2.a(true);
+                    } else if (i4 == 0) {
+                        e7bVar2.h(true);
+                    }
+                }
+                i3++;
+            }
+        }
+    }
+
+    @Override // ny0, android.app.Dialog, android.content.DialogInterface, sh0
+    public final void dismiss() {
+        h7b h7bVar;
+        xjf xjfVar = this.N1;
+        ArrayList arrayList = this.p1;
+        HashMap hashMap = this.n1;
+        ArrayList arrayList2 = this.m1;
+        HashMap hashMap2 = this.r1;
+        ArrayList arrayList3 = this.q1;
+        if (xjfVar != null) {
+            int i = this.G1;
+            if (i == 3) {
+                h7bVar = new h7b(this.G1, this.a, new ArrayList(I0(arrayList3, hashMap2)));
+                ArrayList arrayList4 = h7bVar.c;
+                arrayList4.clear();
+                arrayList4.addAll(arrayList3);
+                HashMap hashMap3 = h7bVar.d;
+                hashMap3.clear();
+                hashMap3.putAll(hashMap2);
+            } else if (i == 4) {
+                h7bVar = new h7b(this.G1, this.a, new ArrayList(I0(arrayList2, hashMap)));
+                ArrayList arrayList5 = h7bVar.c;
+                arrayList5.clear();
+                arrayList5.addAll(arrayList2);
+                HashMap hashMap4 = h7bVar.d;
+                hashMap4.clear();
+                hashMap4.putAll(hashMap);
+            } else {
+                int i2 = this.a;
+                h7bVar = i == 2 ? new h7b(i, i2, arrayList) : new h7b(i, i2, (ArrayList) null);
+            }
+            this.N1.a(h7bVar);
+            this.N1 = null;
+        }
+        w31.h(this.c);
+        StringBuilder sb = new StringBuilder();
+        for (Map.Entry entry : hashMap2.entrySet()) {
+            if (sb.length() > 0) {
+                sb.append(";");
+            }
+            sb.append(entry.getKey());
+            sb.append(",");
+            sb.append(TextUtils.join(",", (Iterable) entry.getValue()));
+        }
+        StringBuilder sb2 = new StringBuilder();
+        for (Map.Entry entry2 : hashMap.entrySet()) {
+            if (sb2.length() > 0) {
+                sb2.append(";");
+            }
+            sb2.append(entry2.getKey());
+            sb2.append(",");
+            sb2.append(TextUtils.join(",", (Iterable) entry2.getValue()));
+        }
+        rd7.w1(this.a).d4.edit().putString("story_prv_everyoneexcept", TextUtils.join(",", arrayList2)).putString("story_prv_grpeveryoneexcept", sb2.toString()).putString("story_prv_contacts", TextUtils.join(",", arrayList3)).putString("story_prv_grpcontacts", sb.toString()).putString("story_prv_excluded", TextUtils.join(",", arrayList)).putBoolean("story_noforwards", !this.v1).putBoolean("story_keep", this.w1).apply();
+        super.dismiss();
+    }
+
+    @Override // ny0
+    public final void m0() {
+        super.m0();
+        try {
+            this.K1.setColor(eve.u0(eve.b5, this.K0));
+            ViewGroup viewGroup = this.b;
+            if (viewGroup != null) {
+                viewGroup.invalidate();
+            }
+        } catch (Exception e) {
+            xc4.g(e, true);
+        }
+    }
+
+    @Override // ny0, android.app.Dialog
+    public final void onBackPressed() {
+        if (this.k1.getCurrentPosition() <= 0) {
+            super.onBackPressed();
+            return;
+        }
+        B0();
+        this.k1.E(r1.getCurrentPosition() - 1);
+    }
+
+    @Override // ny0
+    public final boolean z() {
+        View currentView = this.k1.getCurrentView();
+        if (currentView instanceof e7b) {
+            return ((e7b) currentView).W;
+        }
+        return true;
+    }
+
+    public j7b(Context context, ave aveVar) {
+        super(1, aveVar, context, true);
+        this.m1 = new ArrayList();
+        this.n1 = new HashMap();
+        this.o1 = 0;
+        this.p1 = new ArrayList();
+        this.q1 = new ArrayList();
+        this.r1 = new HashMap();
+        this.s1 = 0;
+        this.t1 = new HashSet();
+        this.u1 = true;
+        this.v1 = true;
+        this.w1 = false;
+        this.x1 = true;
+        this.y1 = true;
+        this.z1 = false;
+        this.A1 = 0;
+        this.B1 = 1;
+        this.C1 = new ArrayList();
+        this.F1 = 1;
+        this.G1 = 4;
+        this.I1 = new HashMap();
+        this.J1 = 86400;
+        this.K1 = new Paint(1);
+        this.R1 = true;
+        this.S1 = false;
+        G0(context);
+        this.k1.setAdapter(new o6b(this, context, (byte) 1));
+    }
 }

@@ -1,38 +1,116 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class dd5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ed5 b;
+import android.graphics.Matrix;
+import android.graphics.RadialGradient;
+import android.graphics.Shader;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
 
-    public /* synthetic */ dd5(ed5 ed5Var, byte b) {
-        this.a = b;
-        this.b = ed5Var;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class dd5 {
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public RadialGradient g;
+    public final int i;
+    public int j;
+    public int k;
+    public int l;
+    public float a = -1.0f;
+    public float b = -1.0f;
+    public final Matrix h = new Matrix();
+
+    public dd5(int i) {
+        this.i = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ed5 ed5Var = this.b;
-        switch (b) {
-            case 0:
-                wb wbVar = ed5Var.b;
-                if (wbVar != null) {
-                    wbVar.setVisibility(0);
-                }
-                pm.i3(new dd5(ed5Var, (byte) 2), 16L);
-                break;
-            case 1:
-                wb wbVar2 = ed5Var.b;
-                if (wbVar2 != null) {
-                    wbVar2.setVisibility(4);
-                    break;
-                }
-                break;
-            default:
-                ed5Var.b();
-                break;
+    public final void a(float f) {
+        int i = this.i;
+        if (i == 0) {
+            int i2 = this.j;
+            int i3 = eve.Ch;
+            if (i2 != eve.v0(null, i3, false) || this.k != eve.v0(null, eve.Dh, false)) {
+                int v0 = eve.v0(null, i3, false);
+                this.j = v0;
+                int v02 = eve.v0(null, eve.Dh, false);
+                this.k = v02;
+                this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{v0, v02}, (float[]) null, Shader.TileMode.CLAMP);
+            }
+        } else if (i == 1) {
+            int i4 = this.j;
+            int i5 = eve.Eh;
+            if (i4 != eve.v0(null, i5, false) || this.k != eve.v0(null, eve.Fh, false)) {
+                int v03 = eve.v0(null, i5, false);
+                this.j = v03;
+                int v04 = eve.v0(null, eve.Fh, false);
+                this.k = v04;
+                this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{v03, v04}, (float[]) null, Shader.TileMode.CLAMP);
+            }
+        } else {
+            if (i != 3) {
+                return;
+            }
+            int i6 = this.j;
+            int i7 = eve.Rh;
+            if (i6 != eve.v0(null, i7, false) || this.k != eve.v0(null, eve.Sh, false) || this.l != eve.v0(null, eve.Th, false)) {
+                int v05 = eve.v0(null, eve.Sh, false);
+                this.k = v05;
+                int v06 = eve.v0(null, eve.Th, false);
+                this.l = v06;
+                int v07 = eve.v0(null, i7, false);
+                this.j = v07;
+                this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{v05, v06, v07}, (float[]) null, Shader.TileMode.CLAMP);
+            }
+        }
+        int M = pm.M(130.0f);
+        float f2 = this.e;
+        if (f2 == 0.0f || this.f >= f2) {
+            this.e = Utilities.b.nextInt(700) + 500;
+            this.f = 0.0f;
+            if (this.a == -1.0f) {
+                b();
+            }
+            this.c = this.a;
+            this.d = this.b;
+            b();
+        }
+        float i8 = sr2.i(0.32f, f, 16.0f, this.f);
+        this.f = i8;
+        float f3 = this.e;
+        if (i8 > f3) {
+            this.f = f3;
+            i8 = f3;
+        }
+        float interpolation = q33.g.getInterpolation(i8 / f3);
+        float f4 = M;
+        float f5 = this.c;
+        float f6 = ((((this.a - f5) * interpolation) + f5) * f4) - 200.0f;
+        float f7 = this.d;
+        float f8 = ((((this.b - f7) * interpolation) + f7) * f4) - 200.0f;
+        float f9 = (f4 / 400.0f) * (i == 3 ? 2.0f : 1.5f);
+        Matrix matrix = this.h;
+        matrix.reset();
+        matrix.postTranslate(f6, f8);
+        matrix.postScale(f9, f9, f6 + 200.0f, f8 + 200.0f);
+        this.g.setLocalMatrix(matrix);
+    }
+
+    public final void b() {
+        int i = this.i;
+        if (i == 0) {
+            SecureRandom secureRandom = Utilities.b;
+            this.a = tm6.f(secureRandom.nextInt(100), 0.1f, 100.0f, 0.2f);
+            this.b = tm6.f(secureRandom.nextInt(100), 0.1f, 100.0f, 0.7f);
+        } else if (i == 3) {
+            SecureRandom secureRandom2 = Utilities.b;
+            this.a = tm6.f(secureRandom2.nextInt(100), 0.1f, 100.0f, 0.6f);
+            this.b = (secureRandom2.nextInt(100) * 0.1f) / 100.0f;
+        } else {
+            SecureRandom secureRandom3 = Utilities.b;
+            this.a = b50.B(secureRandom3.nextInt(100), 100.0f, 0.2f, 0.8f);
+            this.b = secureRandom3.nextInt(100) / 100.0f;
         }
     }
 }

@@ -1,48 +1,78 @@
 // default package
 
-import android.os.SystemClock;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class sgb {
-    public final int a;
-    public int b;
-    public boolean c;
-    public long d;
-    public final /* synthetic */ nb0 e;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public abstract class sgb extends TLObject {
+    public ArrayList<wcc> entities = new ArrayList<>();
+    public dwb geo;
+    public boolean invert_media;
+    public String message;
+    public boolean no_webpage;
+    public rqc reply_markup;
+    public String title;
 
-    public sgb(nb0 nb0Var, int i) {
-        this.e = nb0Var;
-        this.a = i;
-    }
-
-    public final void a() {
-        nb0 nb0Var = this.e;
-        zjb zjbVar = (zjb) nb0Var.f;
-        e84 e84Var = (e84) nb0Var.a;
-        int v0 = e84Var.v0();
-        if (!e84Var.s() || e84Var.h() == 1 || e84Var.h() == 4 || v0 == 0 || v0 == 1) {
-            if (this.c) {
-                zjbVar.i(4);
-            }
-            this.c = false;
-            return;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r1v4, types: [ahb, sgb] */
+    public static sgb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject chbVar;
+        wgb wgbVar;
+        switch (i) {
+            case -2137335386:
+                chbVar = new chb();
+                break;
+            case -1970903652:
+                chbVar = new ahb();
+                break;
+            case -1937807902:
+                chbVar = new ehb();
+                break;
+            case -1222451611:
+                chbVar = new ygb((byte) 0);
+                break;
+            case -1163823052:
+                chbVar = new fhb();
+                break;
+            case 85477117:
+                chbVar = new xgb();
+                break;
+            case 174161531:
+                chbVar = new dhb();
+                break;
+            case 175419739:
+                chbVar = new ugb();
+                break;
+            case 416402882:
+                chbVar = new vgb();
+                break;
+            case 894081801:
+                chbVar = new zgb();
+                break;
+            case 904770772:
+                wgb wgbVar2 = new wgb();
+                wgbVar2.vcard = "";
+                wgbVar = wgbVar2;
+                chbVar = wgbVar;
+                break;
+            case 982505656:
+                chbVar = new ygb((byte) 1);
+                break;
+            case 1130767150:
+                ?? bhbVar = new bhb();
+                bhbVar.venue_type = "";
+                wgbVar = bhbVar;
+                chbVar = wgbVar;
+                break;
+            case 1984755728:
+                chbVar = new tgb();
+                break;
+            default:
+                chbVar = null;
+                break;
         }
-        ((xjb) nb0Var.d).getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean z = this.c;
-        int i = this.a;
-        if (z && this.b == v0) {
-            if (elapsedRealtime - this.d >= i) {
-                ((y74) nb0Var.c).a.w1(new n74(2, new tgb(4, i), 1003));
-                return;
-            }
-            return;
-        }
-        this.c = true;
-        this.d = elapsedRealtime;
-        this.b = v0;
-        zjbVar.i(4);
-        zjbVar.k(4, i);
+        return (sgb) TLObject.TLdeserialize("BotInlineMessage", chbVar, inputSerializedData, i, z);
     }
 }

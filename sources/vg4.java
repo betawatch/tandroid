@@ -1,39 +1,55 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vg4 implements DialogInterface.OnShowListener {
+public final class vg4 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ EditTextBoldCursor b;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ View d;
 
-    public /* synthetic */ vg4(EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.b = editTextBoldCursor;
+    public vg4(cya cyaVar, float f, int i) {
+        this.a = (byte) 1;
+        this.d = cyaVar;
+        this.b = f;
+        this.c = i;
     }
 
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
+        float f = this.b;
+        int i = this.c;
+        View view = this.d;
         switch (b) {
             case 0:
-                pm.h3(new k(editTextBoldCursor, (byte) 1));
+                wg4 wg4Var = (wg4) view;
+                wg4Var.b(i == 5 ? 0.0f : -f, i + 1);
+                wg4Var.H = 0.0f;
+                wg4Var.invalidate();
                 break;
             case 1:
-                editTextBoldCursor.requestFocus();
-                pm.J3(editTextBoldCursor);
-                editTextBoldCursor.setSelection(0, editTextBoldCursor.length());
-                break;
-            case 2:
-                editTextBoldCursor.requestFocus();
-                pm.J3(editTextBoldCursor);
+                cya cyaVar = (cya) view;
+                cyaVar.g0 = f;
+                if (cyaVar.getValue() != i) {
+                    cyaVar.e(cyaVar.getValue());
+                }
+                cyaVar.invalidate();
                 break;
             default:
-                pm.h3(new k(editTextBoldCursor, (byte) 7));
+                ((f6g) view).c(i, f, false);
                 break;
         }
+    }
+
+    public /* synthetic */ vg4(View view, int i, float f, byte b) {
+        this.a = b;
+        this.d = view;
+        this.c = i;
+        this.b = f;
     }
 }

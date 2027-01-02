@@ -1,32 +1,34 @@
 // default package
 
-import android.os.Build;
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class f6f extends hc9 {
+public final /* synthetic */ class f6f implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ l6f b;
+    public final /* synthetic */ g6f b;
 
-    public /* synthetic */ f6f(l6f l6fVar, byte b) {
+    public /* synthetic */ f6f(g6f g6fVar, byte b) {
         this.a = b;
-        this.b = l6fVar;
+        this.b = g6fVar;
     }
 
-    @Override // hc9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        ts3 ts3Var;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        l6f l6fVar = this.b;
+        g6f g6fVar = this.b;
         switch (b) {
             case 0:
-                l6fVar.H0();
+                g6fVar.F = null;
+                if (g6fVar.G != -1) {
+                    g6fVar.H.getNotificationCenter().j(g6fVar.G);
+                    g6fVar.G = -1;
+                    break;
+                }
                 break;
             default:
-                if (Build.VERSION.SDK_INT >= 31 && (ts3Var = l6fVar.l1) != null) {
-                    ts3Var.f(i, i2);
-                    l6fVar.F0();
+                g6fVar.F = null;
+                if (g6fVar.G != -1) {
+                    g6fVar.H.getNotificationCenter().j(g6fVar.G);
+                    g6fVar.G = -1;
                     break;
                 }
                 break;

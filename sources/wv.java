@@ -12,26 +12,26 @@ import java.util.ArrayList;
 import org.telegram.ui.Components.AnimatedArrowDrawable;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class wv extends View implements Drawable.Callback, zse {
-    public final gm5 a;
-    public final iy b;
+public final class wv extends View implements Drawable.Callback, ete {
+    public final ik5 a;
+    public final hy b;
     public gx c;
     public int d;
     public int e;
     public final AnimatedArrowDrawable f;
-    public mkc h;
+    public ejc h;
 
-    public wv(Activity activity, gm5 gm5Var, iy iyVar) {
+    public wv(Activity activity, ik5 ik5Var, hy hyVar) {
         super(activity);
-        this.a = gm5Var;
-        this.b = iyVar;
-        this.f = new AnimatedArrowDrawable(ave.v0(null, ave.s6, false), true);
+        this.a = ik5Var;
+        this.b = hyVar;
+        this.f = new AnimatedArrowDrawable(eve.v0(null, eve.s6, false), true);
     }
 
-    @Override // zse
-    public final void f(ArrayList arrayList) {
+    @Override // ete
+    public final void i(ArrayList arrayList) {
         gx gxVar = this.c;
         if (gxVar != null) {
             arrayList.add(gxVar);
@@ -57,7 +57,7 @@ public final class wv extends View implements Drawable.Callback, zse {
         super.onDetachedFromWindow();
         gx gxVar = this.c;
         if (gxVar != null) {
-            gxVar.h(this);
+            gxVar.f(this);
         }
     }
 
@@ -67,15 +67,15 @@ public final class wv extends View implements Drawable.Callback, zse {
             return;
         }
         canvas.save();
-        gm5 gm5Var = this.a;
-        gm5Var.getClass();
+        ik5 ik5Var = this.a;
+        ik5Var.getClass();
         canvas.translate(pm.M(18.0f), ((getMeasuredHeight() - pm.M(13.0f)) - 1) / 2);
         this.f.draw(canvas);
         canvas.restore();
         if (this.c != null) {
             canvas.save();
             canvas.translate(this.d, this.e);
-            l.s(gm5Var, canvas, this, 0);
+            l.s(ik5Var, canvas, this, 0);
             this.c.d(canvas, this);
             canvas.restore();
         }
@@ -94,9 +94,9 @@ public final class wv extends View implements Drawable.Callback, zse {
         if (gxVar != null && (g = l.g(this.a, this.b, gxVar)) != null) {
             spannableStringBuilder.append(g).append((CharSequence) ", ");
         }
-        spannableStringBuilder.append((CharSequence) rf6.M0(2131754864, null)).append((CharSequence) ", ");
-        mkc mkcVar = this.h;
-        spannableStringBuilder.append((CharSequence) rf6.M0((mkcVar == null || !mkcVar.open) ? 2131754865 : 2131754861, null));
+        spannableStringBuilder.append((CharSequence) md6.M0(2131754864, null)).append((CharSequence) ", ");
+        ejc ejcVar = this.h;
+        spannableStringBuilder.append((CharSequence) md6.M0((ejcVar == null || !ejcVar.open) ? 2131754865 : 2131754861, null));
         accessibilityNodeInfo.setText(spannableStringBuilder);
     }
 
@@ -107,15 +107,15 @@ public final class wv extends View implements Drawable.Callback, zse {
         int M = pm.M(39.0f);
         this.d = pm.M(50.0f);
         this.e = pm.M(11.0f) + 1;
-        mkc mkcVar = this.h;
-        if (mkcVar != null) {
-            urc urcVar = mkcVar.title;
-            gm5 gm5Var = this.a;
-            int i3 = qp8.i(gm5Var, 54.0f, size);
-            mkc mkcVar2 = this.h;
-            iy iyVar = this.b;
+        ejc ejcVar = this.h;
+        if (ejcVar != null) {
+            qrc qrcVar = ejcVar.title;
+            ik5 ik5Var = this.a;
+            int i3 = qm8.i(ik5Var, 54.0f, size);
+            ejc ejcVar2 = this.h;
+            hy hyVar = this.b;
             wvVar = this;
-            gx n = l.n(gm5Var, wvVar, null, urcVar, i3, 0, mkcVar2, (iyVar == null || !iyVar.K) ? Layout.Alignment.ALIGN_NORMAL : o3b.a(), 0, this.b);
+            gx n = l.n(ik5Var, wvVar, null, qrcVar, i3, 0, ejcVar2, (hyVar == null || !hyVar.K) ? Layout.Alignment.ALIGN_NORMAL : pya.a(), 0, this.b);
             wvVar.c = n;
             if (n != null) {
                 M = Math.max(M, wvVar.c.d.getHeight() + pm.M(21.0f));
@@ -136,9 +136,9 @@ public final class wv extends View implements Drawable.Callback, zse {
         return l.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) || super.onTouchEvent(motionEvent);
     }
 
-    public void setBlock(mkc mkcVar) {
-        this.h = mkcVar;
-        float f = mkcVar.open ? 0.0f : 1.0f;
+    public void setBlock(ejc ejcVar) {
+        this.h = ejcVar;
+        float f = ejcVar.open ? 0.0f : 1.0f;
         AnimatedArrowDrawable animatedArrowDrawable = this.f;
         animatedArrowDrawable.setAnimationProgress(f);
         animatedArrowDrawable.setCallback(this);

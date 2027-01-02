@@ -1,104 +1,35 @@
 // default package
 
-import android.opengl.GLES20;
-import android.opengl.GLES30;
-import android.util.AtomicFile;
-import java.io.DataInputStream;
-import java.io.DataOutputStream;
-import java.io.FileOutputStream;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.widget.LinearLayout;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public abstract class lyh {
-    public static int a(int i, String str) {
-        int glCreateShader = GLES20.glCreateShader(i);
-        GLES20.glShaderSource(glCreateShader, str);
-        GLES20.glCompileShader(glCreateShader);
-        int[] iArr = new int[1];
-        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
-        if (iArr[0] != 0) {
-            return glCreateShader;
-        }
-        String glGetShaderInfoLog = GLES20.glGetShaderInfoLog(glCreateShader);
-        GLES20.glDeleteShader(glCreateShader);
-        une.b(glGetShaderInfoLog);
-        return 0;
+    public static boolean a(LinearLayout linearLayout, MotionEvent motionEvent, int i) {
+        float f = i;
+        return motionEvent.getX() >= f && motionEvent.getY() >= f && motionEvent.getX() <= ((float) (linearLayout.getWidth() - i)) && motionEvent.getY() <= ((float) (linearLayout.getHeight() - i));
     }
 
-    public static boolean b(int i, AtomicFile atomicFile) {
-        DataInputStream dataInputStream;
-        if (!atomicFile.getBaseFile().isFile()) {
-            return false;
-        }
-        try {
-            dataInputStream = new DataInputStream(atomicFile.openRead());
-            try {
-            } finally {
-            }
-        } catch (Exception unused) {
-        }
-        if (dataInputStream.readInt() != 1145524273) {
-            throw new IllegalStateException("Invalid program cache");
-        }
-        int readInt = dataInputStream.readInt();
-        int readInt2 = dataInputStream.readInt();
-        if (readInt2 <= 0 || readInt2 > 16777216) {
-            throw new IllegalStateException("Invalid binary length");
-        }
-        int[] iArr = new int[1];
-        byte[] bArr = new byte[readInt2];
-        dataInputStream.readFully(bArr);
-        if (dataInputStream.read() != -1) {
-            throw new IllegalStateException("Invalid binary size");
-        }
-        ByteBuffer order = ByteBuffer.allocateDirect(readInt2).order(ByteOrder.nativeOrder());
-        order.put(bArr).position(0);
-        while (GLES20.glGetError() != 0) {
-        }
-        GLES30.glProgramBinary(i, readInt, order, readInt2);
-        int glGetError = GLES20.glGetError();
-        GLES20.glGetProgramiv(i, 35714, iArr, 0);
-        if (glGetError == 0 && iArr[0] != 0) {
-            dataInputStream.close();
+    public static boolean b(String str, String str2) {
+        if (TextUtils.isEmpty(str2)) {
             return true;
         }
-        dataInputStream.close();
-        atomicFile.delete();
-        return false;
-    }
-
-    public static void c(int i, AtomicFile atomicFile) {
-        FileOutputStream fileOutputStream = null;
-        try {
-            int[] iArr = new int[1];
-            int[] iArr2 = new int[1];
-            GLES20.glGetProgramiv(i, 34625, iArr, 0);
-            int i2 = iArr[0];
-            if (i2 <= 0 || i2 > 16777216) {
-                return;
+        if (str != null) {
+            Locale locale = Locale.ROOT;
+            String lowerCase = str.toLowerCase(locale);
+            String trim = (str2 == null ? "" : str2.toLowerCase(locale)).trim();
+            if (trim.isEmpty()) {
+                return true;
             }
-            ByteBuffer order = ByteBuffer.allocateDirect(i2).order(ByteOrder.nativeOrder());
-            GLES30.glGetProgramBinary(i, iArr[0], iArr, 0, iArr2, 0, order);
-            int i3 = iArr[0];
-            if (i3 > 0) {
-                byte[] bArr = new byte[i3];
-                order.position(0);
-                order.get(bArr);
-                fileOutputStream = atomicFile.startWrite();
-                DataOutputStream dataOutputStream = new DataOutputStream(fileOutputStream);
-                dataOutputStream.writeInt(1145524273);
-                dataOutputStream.writeInt(iArr2[0]);
-                dataOutputStream.writeInt(i3);
-                dataOutputStream.write(bArr);
-                dataOutputStream.flush();
-                atomicFile.finishWrite(fileOutputStream);
-            }
-        } catch (Exception unused) {
-            if (fileOutputStream != null) {
-                atomicFile.failWrite(fileOutputStream);
+            for (int i = 0; i < lowerCase.length(); i++) {
+                if ((i == 0 || Character.isWhitespace(lowerCase.charAt(i - 1))) && lowerCase.startsWith(trim, i)) {
+                    return true;
+                }
             }
         }
+        return false;
     }
 }

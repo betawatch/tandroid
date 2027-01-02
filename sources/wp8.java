@@ -1,69 +1,54 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class wp8 extends FrameLayout {
-    public final /* synthetic */ byte a = 1;
-    public final xp8 b;
+public final class wp8 implements brf {
+    public int a = 0;
+    public byte b;
+    public final /* synthetic */ zp8 c;
 
-    public wp8(Context context, wue wueVar) {
-        super(context);
-        LinearLayout linearLayout = new LinearLayout(context);
-        addView(linearLayout, g2i.e(-1, -2, 80));
-        linearLayout.setOrientation(1);
-        TextView textView = new TextView(context);
-        bwe.Y(textView, bwe.g(ave.A6, 100), wueVar);
-        textView.setTextSize(1, 13.0f);
-        dd8.o(textView, 17, null, 2131743269);
-        linearLayout.addView(textView, g2i.t(-1, -2, 0, 16, 17, 17, 16));
-        xp8 xp8Var = new xp8(wueVar, context, false);
-        this.b = xp8Var;
-        String M0 = rf6.M0(2131743270, null);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) "d ").setSpan(new fn2(0, context.getDrawable(R.drawable.msg_premium_normal)), 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) M0);
-        xp8Var.n.setText(spannableStringBuilder);
-        linearLayout.addView(xp8Var, g2i.t(-1, 48, 0, 16, 0, 16, 16));
+    public wp8(zp8 zp8Var) {
+        this.c = zp8Var;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        vp8 vp8Var;
-        vp8 vp8Var2;
-        switch (this.a) {
-            case 0:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setClassName("android.widget.Button");
-                xp8 xp8Var = this.b;
-                CharSequence text = (!xp8Var.w || (vp8Var2 = xp8Var.r) == null) ? null : vp8Var2.getText();
-                if (text == null && (vp8Var = xp8Var.n) != null) {
-                    text = vp8Var.getText();
-                }
-                if (text != null) {
-                    accessibilityNodeInfo.setText(text);
-                    if (getContentDescription() == null) {
-                        accessibilityNodeInfo.setContentDescription(text);
-                        break;
-                    }
-                }
-                break;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                break;
+    /* JADX WARN: Type inference failed for: r2v0, types: [boolean] */
+    @Override // brf
+    public final void a(int i) {
+        int i2 = this.a;
+        zp8 zp8Var = this.c;
+        ?? r2 = zp8Var.H;
+        if (i2 == 0) {
+            if (i <= r2) {
+                zp8Var.n = (byte) 1;
+            } else {
+                zp8Var.n = (byte) 2;
+            }
+            zp8Var.b();
+            return;
+        }
+        if (i <= r2) {
+            this.b = (byte) 1;
+        } else {
+            this.b = (byte) 2;
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wp8(xp8 xp8Var, Context context) {
-        super(context);
-        this.b = xp8Var;
+    @Override // brf
+    public final void b(float f, int i, int i2) {
+        zp8 zp8Var = this.c;
+        zp8Var.y = i;
+        zp8Var.x = f;
+        zp8Var.d();
+    }
+
+    @Override // brf
+    public final void c(int i) {
+        this.a = i;
+        if (i == 0) {
+            byte b = this.b;
+            zp8 zp8Var = this.c;
+            zp8Var.n = b;
+            zp8Var.b();
+        }
     }
 }

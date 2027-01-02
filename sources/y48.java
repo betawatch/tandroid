@@ -1,48 +1,51 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class y48 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z48 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public class y48 extends e4 {
+    public static final Parcelable.Creator<y48> CREATOR = new tuh(7);
+    public final int a;
+    public final Float b;
 
-    public /* synthetic */ y48(z48 z48Var, byte b) {
-        this.a = b;
-        this.b = z48Var;
+    public y48(int i, Float f) {
+        boolean z = true;
+        if (i != 1 && (f == null || f.floatValue() < 0.0f)) {
+            z = false;
+        }
+        c7i.a("Invalid PatternItem: type=" + i + " length=" + f, z);
+        this.a = i;
+        this.b = f;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        EditTextBoldCursor editTextBoldCursor;
-        byte b = this.a;
-        z48 z48Var = this.b;
-        switch (b) {
-            case 0:
-                g58 g58Var = z48Var.d;
-                if (!g58Var.T) {
-                    g58Var.e0 = 1.0f;
-                    g58Var.h(1.0f);
-                    break;
-                }
-                break;
-            default:
-                g58 g58Var2 = z48Var.d;
-                if (!g58Var2.T) {
-                    b36 b36Var = z48Var.c;
-                    if (b36Var != null) {
-                        b36Var.run();
-                    }
-                    if (oia.p == 1 && g58Var2.y.getVisibility() != 0 && (editTextBoldCursor = g58Var2.r) != null) {
-                        editTextBoldCursor.requestFocus();
-                        pm.J3(g58Var2.r);
-                        break;
-                    }
-                }
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof y48)) {
+            return false;
+        }
+        y48 y48Var = (y48) obj;
+        return this.a == y48Var.a && y5i.a(this.b, y48Var.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.b});
+    }
+
+    public String toString() {
+        return "[PatternItem: type=" + this.a + " length=" + this.b + "]";
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9i.r(parcel, 20293);
+        c9i.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        c9i.e(parcel, 3, this.b);
+        c9i.s(parcel, r);
     }
 }

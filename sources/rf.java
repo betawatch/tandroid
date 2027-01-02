@@ -1,17 +1,20 @@
 // default package
 
-import android.app.ApplicationExitInfo;
-import android.system.OsConstants;
+import android.view.View;
 import j$.util.function.Predicate$-CC;
+import java.util.Map;
 import java.util.function.Predicate;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class rf implements Predicate {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
 
-    public /* synthetic */ rf(byte b) {
+    public /* synthetic */ rf(byte b, long j) {
         this.a = b;
+        this.b = j;
     }
 
     public final /* synthetic */ Predicate and(Predicate predicate) {
@@ -31,39 +34,35 @@ public final /* synthetic */ class rf implements Predicate {
 
     @Override // java.util.function.Predicate
     public final boolean test(Object obj) {
-        switch (this.a) {
+        byte b = this.a;
+        long j = this.b;
+        switch (b) {
             case 0:
+                TLObject tLObject = (TLObject) obj;
+                if (!(tLObject instanceof w8d)) {
+                    if (tLObject instanceof jlb) {
+                        break;
+                    }
+                } else if (((w8d) tLObject).id != j) {
+                }
                 break;
             case 1:
+                if (((w8d) obj).id != j) {
+                    break;
+                }
                 break;
             case 2:
-                if (((String) obj) != null) {
-                    break;
-                }
-                break;
-            case 3:
-                if (((Integer) obj).intValue() != 0) {
-                    break;
-                }
-                break;
-            case 4:
-                break;
-            case 5:
-                break;
-            case 6:
-                if (((ApplicationExitInfo) obj).getReason() == 6) {
+                if (((w8d) obj).id != j) {
                     break;
                 }
                 break;
             default:
-                ApplicationExitInfo applicationExitInfo = (ApplicationExitInfo) obj;
-                boolean z = applicationExitInfo.getReason() == 3 && applicationExitInfo.getDescription() != null && applicationExitInfo.getDescription().contains("OOM");
-                boolean z2 = applicationExitInfo.getReason() == 2 && applicationExitInfo.getStatus() == OsConstants.SIGKILL;
-                if (z || z2) {
+                Map.Entry entry = (Map.Entry) obj;
+                if (((View) entry.getKey()).isAttachedToWindow() && ((View) entry.getKey()).isShown() && ((View) entry.getKey()).getWindowVisibility() == 0 && j - ((Long) entry.getValue()).longValue() <= 300) {
                     break;
                 }
                 break;
         }
-        return true;
+        return false;
     }
 }

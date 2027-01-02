@@ -1,98 +1,125 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class xk9 extends Drawable {
-    public final Context a;
-    public final Drawable b;
-    public Drawable c;
-    public int d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class xk9 extends MetricAffectingSpan {
+    public final al9 a;
+    public final int b;
+    public final boolean c;
+    public boolean d;
     public int e;
-    public Drawable f;
-    public boolean g;
 
-    public xk9(Context context, int i) {
-        Drawable e = c50.e(context, i);
-        this.d = ave.X5;
-        this.g = true;
-        this.a = context;
-        this.b = e;
+    public xk9(al9 al9Var, int i, boolean z) {
+        this.a = al9Var;
+        this.b = i;
+        this.c = z;
     }
 
-    public final void a(boolean z) {
-        if (this.g == z) {
-            return;
+    public final void a(TextPaint textPaint) {
+        Typeface r1;
+        int M;
+        int u0;
+        int i = this.b;
+        int i2 = i & 15;
+        if (i2 == 8) {
+            r1 = Typeface.MONOSPACE;
+        } else if (i2 == 11) {
+            r1 = pm.o();
+        } else if (i2 >= 1 && i2 <= 6) {
+            r1 = TLObject.hasFlag(i, 32) ? pm.r1("fonts/rmediumitalic.ttf") : pm.o();
+        } else if (TLObject.hasFlag(i, 256)) {
+            r1 = Typeface.MONOSPACE;
+        } else {
+            boolean hasFlag = TLObject.hasFlag(i, 16);
+            boolean z = TLObject.hasFlag(i, 32) || i2 == 12;
+            r1 = hasFlag ? z ? pm.r1("fonts/rmediumitalic.ttf") : pm.o() : z ? pm.r1("fonts/ritalic.ttf") : null;
         }
-        this.g = z;
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        int centerX = bounds.centerX();
-        int centerY = bounds.centerY();
-        Drawable drawable = this.b;
-        drawable.setBounds(vp1.z(2, centerX, drawable), vp1.y(2, centerY, drawable), vp1.w(2, centerX, drawable), vp1.j(2, centerY, drawable));
-        drawable.draw(canvas);
-        if (this.g) {
-            int M = pm.M(9.0f) + centerX;
-            int M2 = pm.M(9.0f) + centerY;
-            int v0 = ave.v0(null, this.d, false);
-            Drawable drawable2 = this.c;
-            Context context = this.a;
-            if (drawable2 == null) {
-                Drawable e = c50.e(context, R.drawable.star_premium_cutout);
-                this.c = e;
-                this.e = v0;
-                e.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
+        if (r1 != null) {
+            textPaint.setTypeface(r1);
+        }
+        int i3 = yda.S0;
+        if (i2 != 14 || !this.d) {
+            switch (i2) {
+                case 1:
+                    M = pm.M(i3 + 4);
+                    break;
+                case 2:
+                    M = pm.M(i3 + 2);
+                    break;
+                case 3:
+                    M = pm.M(i3 + 1);
+                    break;
+                case 4:
+                case 5:
+                case 6:
+                    M = pm.M(i3);
+                    break;
+                case 7:
+                case 13:
+                    M = pm.M(i3 - 2);
+                    break;
+                case 8:
+                    int i4 = i3 - 2;
+                    M = pm.M(Math.max(Math.min(10, i4), i4 - this.e));
+                    break;
+                case 9:
+                case 11:
+                case 12:
+                    M = pm.M(i3 - 2);
+                    break;
+                case 10:
+                    M = pm.M(i3 - 2);
+                    break;
+                case 14:
+                    M = pm.M(Math.max(8, i3 - 2));
+                    break;
+                case 15:
+                    M = pm.M(i3 - 2);
+                    break;
+                default:
+                    M = pm.M(i3);
+                    break;
             }
-            if (v0 != this.e) {
-                Drawable drawable3 = this.c;
-                this.e = v0;
-                drawable3.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
+        } else {
+            M = pm.M(i3);
+        }
+        if (TLObject.hasFlag(i, 6144)) {
+            M -= pm.M(4.0f);
+        }
+        textPaint.setTextSize(M);
+        if (!this.c) {
+            textPaint.setFlags(TLObject.setFlag(TLObject.setFlag(textPaint.getFlags(), 8, TLObject.hasFlag(i, 64)), 16, TLObject.hasFlag(i, 128)));
+            if (i2 != 8) {
+                al9 al9Var = this.a;
+                if (i2 == 11) {
+                    u0 = eve.u0(al9Var.D() ? eve.Nb : eve.Hd, al9Var.D);
+                } else if (i2 == 10) {
+                    u0 = eve.q1(0.5f, eve.u0(al9Var.D() ? eve.Qc : eve.Pc, al9Var.D));
+                } else {
+                    u0 = eve.u0(al9Var.D() ? eve.Qc : eve.Pc, al9Var.D);
+                }
+                textPaint.setColor(u0);
             }
-            if (this.f == null) {
-                this.f = c50.e(context, R.drawable.star_premium);
-            }
-            this.c.setBounds(M - pm.M(9.0f), M2 - pm.M(9.0f), pm.M(9.0f) + M, pm.M(9.0f) + M2);
-            this.c.draw(canvas);
-            this.f.setBounds(M - pm.M(9.0f), M2 - pm.M(9.0f), pm.M(9.0f) + M, pm.M(9.0f) + M2);
-            this.f.draw(canvas);
+        }
+        if (TLObject.hasFlag(i, TLObject.FLAG_12)) {
+            textPaint.baselineShift -= pm.M(6.0f);
+        } else if (TLObject.hasFlag(i, 2048)) {
+            textPaint.baselineShift = pm.M(2.0f) + textPaint.baselineShift;
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return Math.max(pm.M(38.0f), this.b.getIntrinsicHeight());
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        a(textPaint);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return Math.max(pm.M(38.0f), this.b.getIntrinsicWidth());
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return this.b.getOpacity();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.b.setColorFilter(colorFilter);
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        a(textPaint);
     }
 }

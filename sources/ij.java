@@ -5,9 +5,9 @@ import android.graphics.Canvas;
 import android.graphics.Path;
 import android.graphics.Region;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final class ij extends wf0 {
+public final class ij extends vf0 {
     final Path K;
 
     public ij(Context context) {
@@ -15,7 +15,7 @@ public final class ij extends wf0 {
         this.K = new Path();
     }
 
-    @Override // wf0, android.view.View
+    @Override // vf0, android.view.View
     public final void onDraw(Canvas canvas) {
         canvas.save();
         this.K.rewind();

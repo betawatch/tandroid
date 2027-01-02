@@ -1,27 +1,29 @@
 // default package
 
-import android.os.RemoteException;
-import com.google.android.gms.common.api.Status;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class sgg {
-    public final byte a;
+public final class sgg extends e4 {
+    public static final Parcelable.Creator<sgg> CREATOR = new reg((byte) 12);
+    public final int a;
+    public final ks2 b;
+    public final bhg c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public sgg(int i) {
+    public sgg(int i, ks2 ks2Var, bhg bhgVar) {
         this.a = i;
+        this.b = ks2Var;
+        this.c = bhgVar;
     }
 
-    public static Status e(RemoteException remoteException) {
-        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage(), null, null);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9i.r(parcel, 20293);
+        c9i.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        c9i.k(parcel, 2, this.b, i);
+        c9i.k(parcel, 3, this.c, i);
+        c9i.s(parcel, r);
     }
-
-    public abstract void a(Status status);
-
-    public abstract void b(RuntimeException runtimeException);
-
-    public abstract void c(k49 k49Var, boolean z);
-
-    public abstract void d(ofg ofgVar);
 }

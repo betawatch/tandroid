@@ -1,79 +1,22 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class d10 extends x15 {
-    public final RectF B0;
-    public final RectF C0;
-    Path D0;
-    public final /* synthetic */ g10 E0;
+public final class d10 extends View {
+    public final /* synthetic */ float a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d10(g10 g10Var, Context context, int i, wue wueVar) {
-        super(i, wueVar, context);
-        this.E0 = g10Var;
-        this.B0 = new RectF();
-        this.C0 = new RectF();
-        this.D0 = new Path();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        g10 g10Var = this.E0;
-        c10 c10Var = g10Var.U1;
-        boolean drawChild = super.drawChild(canvas, view, j);
-        FrameLayout frameLayout = this.d;
-        if (view == frameLayout) {
-            FrameLayout frameLayout2 = c10Var.b;
-            b10 b10Var = g10Var.S1;
-            RectF rectF = this.B0;
-            if (!xrf.c(frameLayout2, b10Var, rectF)) {
-                return true;
-            }
-            RectF rectF2 = this.C0;
-            if (!xrf.c(frameLayout, this, rectF2)) {
-                return true;
-            }
-            float centerX = rectF2.centerX() - pm.M(40.0f);
-            float centerY = rectF2.centerY() - pm.M(40.0f);
-            if (!rectF.isEmpty()) {
-                canvas.save();
-                canvas.clipPath(this.D0);
-                canvas.scale(0.6f, 0.6f, rectF2.centerX(), rectF2.centerY());
-                loa.r(c10Var.getHeight(), 2.0f, rectF2.centerY(), rectF2.centerX() - (c10Var.getWidth() / 2.0f), canvas);
-                c10Var.b(c10Var.getWidth() / 2.0f, pm.M(104.0f), c10Var.getWidth(), c10Var.getHeight(), canvas);
-                c10Var.c(c10Var.getWidth() / 2.0f, pm.M(104.0f), c10Var.getWidth(), c10Var.getHeight(), canvas);
-                canvas.restore();
-                canvas.save();
-                canvas.translate(centerX, centerY);
-                canvas.scale(pm.M(80.0f) / rectF.width(), pm.M(80.0f) / rectF.height());
-                c10Var.b.draw(canvas);
-                canvas.restore();
-            }
-        }
-        return drawChild;
+    public d10(Context context, float f) {
+        super(context);
+        this.a = f;
     }
 
     @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.D0.rewind();
-        RectF rectF = this.B0;
-        rectF.set(0.0f, 0.0f, i, i2);
-        rectF.inset(pm.M(3.33f), pm.M(4.0f));
-        this.D0.addRoundRect(rectF, pm.M(11.0f), pm.M(11.0f), Path.Direction.CW);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (View.MeasureSpec.getSize(i) * this.a), TLObject.FLAG_30), i2);
     }
 }

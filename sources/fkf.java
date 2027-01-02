@@ -2,61 +2,43 @@
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashSet;
-import org.json.JSONArray;
-import org.json.JSONException;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class fkf extends e4 {
-    public static final Parcelable.Creator<fkf> CREATOR = new bng((byte) 22);
-    public final ArrayList a;
+    public static final Parcelable.Creator<fkf> CREATOR = new wmg((byte) 23);
+    public final int a;
+    public final short b;
+    public final short c;
 
-    public fkf(ArrayList arrayList) {
-        this.a = arrayList;
-    }
-
-    public final JSONArray b() {
-        try {
-            JSONArray jSONArray = new JSONArray();
-            ArrayList arrayList = this.a;
-            if (arrayList != null) {
-                for (int i = 0; i < arrayList.size(); i++) {
-                    gkf gkfVar = (gkf) arrayList.get(i);
-                    JSONArray jSONArray2 = new JSONArray();
-                    jSONArray2.put((int) gkfVar.c);
-                    jSONArray2.put((int) gkfVar.b);
-                    jSONArray2.put((int) gkfVar.c);
-                    jSONArray.put(i, jSONArray2);
-                }
-            }
-            return jSONArray;
-        } catch (JSONException e) {
-            v8f.h("Error encoding UvmEntries to JSON object", e);
-            return null;
-        }
+    public fkf(int i, short s, short s2) {
+        this.a = i;
+        this.b = s;
+        this.c = s2;
     }
 
     public final boolean equals(Object obj) {
         if (!(obj instanceof fkf)) {
             return false;
         }
-        ArrayList arrayList = ((fkf) obj).a;
-        ArrayList arrayList2 = this.a;
-        return arrayList2 == null ? arrayList == null : arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2);
+        fkf fkfVar = (fkf) obj;
+        return this.a == fkfVar.a && this.b == fkfVar.b && this.c == fkfVar.c;
     }
 
     public final int hashCode() {
-        ArrayList arrayList = this.a;
-        return Arrays.hashCode(new Object[]{arrayList == null ? null : new HashSet(arrayList)});
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Short.valueOf(this.b), Short.valueOf(this.c)});
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.p(parcel, 1, this.a);
-        o8i.s(parcel, r);
+        int r = c9i.r(parcel, 20293);
+        c9i.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        c9i.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        c9i.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        c9i.s(parcel, r);
     }
 }

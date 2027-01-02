@@ -1,221 +1,298 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Color;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
 import android.graphics.RectF;
 import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.widget.ImageView;
 import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class s30 extends FrameLayout {
-    public final RectF a;
-    public boolean b;
-    public int c;
-    public int d;
-    public final /* synthetic */ e40 e;
+public final class s30 extends a {
+    public final /* synthetic */ byte L1;
+    public final /* synthetic */ Object M1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s30(e40 e40Var, Activity activity) {
-        super(activity);
-        this.e = e40Var;
-        this.a = new RectF();
-        this.b = false;
+    public /* synthetic */ s30(byte b, Context context, Object obj) {
+        super(context, null);
+        this.L1 = b;
+        this.M1 = obj;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        setTag(R.id.bulletin_delegate_tag, new pz(this, (byte) 1));
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        setTag(R.id.bulletin_delegate_tag, null);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        e40 e40Var = this.e;
-        m30 m30Var = e40Var.q1;
-        t30 t30Var = e40Var.l1;
-        boolean z = e40Var.m2;
-        if (e40Var.p2.size() <= 1) {
-            e40Var.t0.setBounds(0, (getMeasuredHeight() - e40Var.w1.getMeasuredHeight()) - e40Var.u0, getMeasuredWidth(), getMeasuredHeight());
-            e40Var.t0.draw(canvas);
-            if (z) {
-                t30Var.setVisibility(8);
-                return;
-            }
-            return;
-        }
-        if (m30Var.getVisibility() == 0) {
-            int M = pm.M(13.0f);
-            int translationY = (int) (m30Var.getTranslationY() + ((e40Var.s2 - e40Var.u0) - M));
-            if (z) {
-                translationY = (translationY - a.getCurrentActionBarHeight()) + pm.M(10.0f);
-            }
-            int M2 = pm.M(20.0f) + translationY;
-            int M3 = pm.M(15.0f) + getMeasuredHeight();
-            int i = e40Var.u0;
-            int i2 = M3 + i;
-            if (z || i + translationY >= a.getCurrentActionBarHeight()) {
-                f = 0.0f;
-                f2 = 1.0f;
-            } else {
-                float M4 = pm.M(4.0f) + M;
-                f = Math.min(1.0f, ((a.getCurrentActionBarHeight() - translationY) - e40Var.u0) / M4);
-                int currentActionBarHeight = (int) ((a.getCurrentActionBarHeight() - M4) * f);
-                translationY -= currentActionBarHeight;
-                M2 -= currentActionBarHeight;
-                i2 += currentActionBarHeight;
-                f2 = 1.0f - f;
-            }
-            int i3 = (int) ((1.0f - f) * pm.m);
-            int i4 = translationY + i3;
-            int i5 = M2 + i3;
-            e40Var.t0.setBounds(0, i4, getMeasuredWidth(), i2);
-            e40Var.t0.draw(canvas);
-            RectF rectF = this.a;
-            if (z || f2 == 1.0f) {
-                f3 = 20.0f;
-                f4 = 4.0f;
-            } else {
-                f3 = 20.0f;
-                ave.q0.setColor(ave.u0(ave.b5, e40Var.K0));
-                f4 = 4.0f;
-                rectF.set(e40Var.v0, e40Var.u0 + i4, getMeasuredWidth() - e40Var.v0, pm.M(24.0f) + e40Var.u0 + i4);
-                canvas.drawRoundRect(rectF, pm.M(12.0f) * f2, pm.M(12.0f) * f2, ave.q0);
-            }
-            if (!z && f2 != 0.0f) {
-                int M5 = pm.M(36.0f);
-                rectF.set((getMeasuredWidth() - M5) / 2, i5, (getMeasuredWidth() + M5) / 2, pm.M(f4) + i5);
-                int u0 = ave.u0(ave.rj, e40Var.K0);
-                int alpha = Color.alpha(u0);
-                ave.q0.setColor(u0);
-                ave.q0.setAlpha((int) (alpha * 1.0f * f2));
-                canvas.drawRoundRect(rectF, pm.M(2.0f), pm.M(2.0f), ave.q0);
-            }
-            if (z) {
-                t30Var.setVisibility(0);
-                float max = Math.max(0.0f, of4.A(1.0f, e40Var.J2, pm.M(6.0f), pm.M(f3) + ((i4 - pm.m) - e40Var.u0)) - t30Var.getTop());
-                t30Var.setTranslationY(max);
-                e40Var.m1.setTranslationY(max);
-            }
+    @Override // org.telegram.ui.ActionBar.a
+    public final void C() {
+        switch (this.L1) {
+            case 1:
+                super.C();
+                ((dk3) this.M1).h.a(false, true);
+                break;
+            default:
+                super.C();
+                break;
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x002f, code lost:
-    
-        if (r5.getY() < (pm.M(12.0f) + r0.s2)) goto L21;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0055, code lost:
-    
-        r0.dismiss();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x0059, code lost:
-    
-        return true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x0053, code lost:
-    
-        if (r5.getY() < (getMeasuredHeight() - pm.M(((r0.D0() || r0.r2) ? 0 : 52) + ws7.U2))) goto L21;
-     */
-    @Override // android.view.ViewGroup
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            e40 e40Var = this.e;
-            if (e40Var.s2 != 0 && e40Var.l1.getAlpha() == 0.0f) {
-                if (e40Var.s1.b() > 0) {
+    @Override // org.telegram.ui.ActionBar.a
+    public final boolean F() {
+        switch (this.L1) {
+            case 1:
+                aj3 aj3Var = ((dk3) this.M1).K3;
+                return aj3Var != null && aj3Var.c();
+            default:
+                return super.F();
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.a
+    public final void G(boolean z) {
+        switch (this.L1) {
+            case 1:
+                aj3 aj3Var = ((dk3) this.M1).K3;
+                if (aj3Var != null && aj3Var.c() && getBackButton() != null) {
+                    getBackButton().animate().alpha(z ? 1.0f : 0.0f).start();
                 }
-            }
+                super.G(z);
+                break;
+            default:
+                super.G(z);
+                break;
         }
-        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    @Override // org.telegram.ui.ActionBar.a
+    public final void I(String str) {
+        switch (this.L1) {
+            case 1:
+                ((dk3) this.M1).c0.b(true);
+                setSearchFieldText("");
+                break;
+            default:
+                super.I(str);
+                break;
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.a
+    public final void M(int i, boolean z) {
+        ImageView imageView;
+        switch (this.L1) {
+            case 6:
+                ProfileActivity profileActivity = (ProfileActivity) this.M1;
+                super.M(i, z);
+                if (!z) {
+                    profileActivity.T5 = i;
+                    profileActivity.t4();
+                    ImageView imageView2 = profileActivity.b1;
+                    if (imageView2 != null) {
+                        imageView2.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+                    }
+                }
+                if (profileActivity.M0 && (imageView = this.e) != null) {
+                    imageView.setColorFilter(i, PorterDuff.Mode.SRC_IN);
+                    break;
+                }
+                break;
+            default:
+                super.M(i, z);
+                break;
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.a
+    public final boolean V(View view) {
+        switch (this.L1) {
+            case 1:
+                return super.V(view) || view == ((dk3) this.M1).q0;
+            default:
+                return super.V(view);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.a
+    public final void W(View[] viewArr, boolean[] zArr) {
+        switch (this.L1) {
+            case 1:
+                super.W(viewArr, zArr);
+                ((dk3) this.M1).h.a(true, true);
+                break;
+            default:
+                super.W(viewArr, zArr);
+                break;
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.a, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.L1) {
+            case 1:
+                dk3 dk3Var = (dk3) this.M1;
+                rj3 rj3Var = dk3Var.b0;
+                if (rj3Var == null || rj3Var.getAlpha() <= 0.0f || !dk3Var.b.f) {
+                    break;
+                }
+                break;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // org.telegram.ui.ActionBar.a, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        e40 e40Var = this.e;
-        e40Var.Q0();
-        e40Var.P0();
+        switch (this.L1) {
+            case 6:
+                super.onLayout(z, i, i2, i3, i4);
+                ProfileActivity profileActivity = (ProfileActivity) this.M1;
+                RectF rectF = ProfileActivity.o7;
+                profileActivity.F4(false);
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                break;
+        }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int M;
-        e40 e40Var = this.e;
-        h30 h30Var = e40Var.w1;
-        h30 h30Var2 = e40Var.a2;
-        m30 m30Var = e40Var.q1;
-        int size = View.MeasureSpec.getSize(i2);
-        int size2 = View.MeasureSpec.getSize(i);
-        if (size != this.c || size2 != this.d) {
-            if (h30Var2.getTag() != null) {
-                e40Var.M0(false, false);
-            }
-            this.d = size2;
-            this.c = size;
+    @Override // org.telegram.ui.ActionBar.a, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.L1) {
+            case 6:
+                ProfileActivity profileActivity = (ProfileActivity) this.M1;
+                ks5 ks5Var = profileActivity.b0;
+                Rect rect = profileActivity.P2;
+                ks5Var.getHitRect(rect);
+                if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                    break;
+                }
+                break;
         }
-        this.b = true;
-        h30Var.setVisibility((e40Var.o1 || e40Var.d) ? 4 : 0);
-        e40Var.n1.setVisibility(h30Var.getVisibility());
-        int paddingTop = size - getPaddingTop();
-        ((FrameLayout.LayoutParams) m30Var.getLayoutParams()).topMargin = a.getCurrentActionBarHeight() + pm.m;
-        ((FrameLayout.LayoutParams) e40Var.m1.getLayoutParams()).topMargin = a.getCurrentActionBarHeight() + pm.m;
-        ((FrameLayout.LayoutParams) h30Var2.getLayoutParams()).topMargin = -getPaddingTop();
-        int M2 = pm.M(ws7.I2 + ((e40Var.D0() || e40Var.r2) ? 0 : 52));
-        if (e40Var.p2.size() > 1) {
-            M2 += (pm.M(56.0f) * e40Var.p2.size()) + e40Var.u0;
-        }
-        if (e40Var.p1 || e40Var.d) {
-            M = pm.M(8.0f);
-        } else {
-            if (M2 >= paddingTop) {
-                M2 = (int) ((paddingTop / 5) * 3.5f);
-            }
-            M = pm.M(8.0f) + (paddingTop - M2);
-            if (M > paddingTop - pm.M(((e40Var.D0() || e40Var.r2) ? 0 : 52) + ws7.z5)) {
-                M = paddingTop - pm.M(((e40Var.D0() || e40Var.r2) ? 0 : 52) + ws7.z5);
-            }
-            if (M < 0) {
-                M = 0;
-            }
-        }
-        if (e40Var.n2) {
-            M = 0;
-        }
-        if (m30Var.getPaddingTop() != M) {
-            m30Var.setPadding(0, M, 0, (e40Var.p1 && e40Var.d) ? 0 : m30Var.getPaddingBottom());
-        }
-        this.b = false;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
-        getMeasuredHeight();
+        return super.onTouchEvent(motionEvent);
     }
 
     @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.e.L && super.onTouchEvent(motionEvent);
+    public final void setAlpha(float f) {
+        byte b = this.L1;
+        Object obj = this.M1;
+        switch (b) {
+            case 0:
+                super.setAlpha(f);
+                ((d40) obj).b.invalidate();
+                break;
+            case 1:
+            case 6:
+            default:
+                super.setAlpha(f);
+                break;
+            case 2:
+                super.setAlpha(f);
+                ((ea8) obj).b.invalidate();
+                break;
+            case 3:
+                super.setAlpha(f);
+                ((PhotoViewer) obj).i0.invalidate();
+                break;
+            case 4:
+                super.setAlpha(f);
+                ((el8) obj).b.invalidate();
+                break;
+            case 5:
+                if (getAlpha() != f) {
+                    super.setAlpha(f);
+                    ((gn8) obj).b.invalidate();
+                    break;
+                }
+                break;
+            case 7:
+                super.setAlpha(f);
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) obj;
+                secretMediaViewer.r.setAlpha(f);
+                secretMediaViewer.n.setAlpha(f);
+                break;
+        }
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.b) {
-            return;
+    @Override // org.telegram.ui.ActionBar.a
+    public final void setSearchFieldText(String str) {
+        switch (this.L1) {
+            case 1:
+                dk3 dk3Var = (dk3) this.M1;
+                dk3Var.b0.r.setText(str);
+                n7 n7Var = dk3Var.b0.r;
+                n7Var.setSelection(n7Var.length());
+                break;
+            default:
+                super.setSearchFieldText(str);
+                break;
         }
-        super.requestLayout();
+    }
+
+    @Override // android.view.View
+    public final void setTag(Object obj) {
+        switch (this.L1) {
+            case 5:
+                super.setTag(obj);
+                gn8 gn8Var = (gn8) this.M1;
+                s30 s30Var = gn8Var.G1;
+                if (s30Var != null && s30Var.getTag() != null) {
+                    pm.q3(gn8Var, im2.h(eve.u0(eve.b5, gn8Var.K0)) > 0.699999988079071d);
+                    break;
+                } else {
+                    e eVar = gn8Var.k1;
+                    if (eVar != null) {
+                        pm.q3(gn8Var, eVar.isLightStatusBar());
+                        break;
+                    }
+                }
+                break;
+            default:
+                super.setTag(obj);
+                break;
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.a, android.view.View
+    public final void setTranslationY(float f) {
+        View view;
+        switch (this.L1) {
+            case 1:
+                if (f != getTranslationY() && (view = ((dk3) this.M1).fragmentView) != null) {
+                    view.invalidate();
+                }
+                super.setTranslationY(f);
+                break;
+            default:
+                super.setTranslationY(f);
+                break;
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.a
+    public final void t(boolean z) {
+        switch (this.L1) {
+            case 1:
+                dk3 dk3Var = (dk3) this.M1;
+                dk3Var.b0.r.getText().clear();
+                if (z && dk3Var.b0.r.isFocused()) {
+                    pm.x1(dk3Var.b0.r);
+                }
+                dk3Var.b0.r.clearFocus();
+                dk3Var.c0.b(false);
+                break;
+            default:
+                super.t(z);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ s30(fq7 fq7Var, Context context, ave aveVar, byte b) {
+        super(context, aveVar);
+        this.L1 = b;
+        this.M1 = fq7Var;
     }
 }

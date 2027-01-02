@@ -1,15 +1,22 @@
 // default package
 
-import java.util.HashSet;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class c63 {
-    public final mq2 a;
-    public final HashSet b = new HashSet();
-    public final HashSet c = new HashSet();
+public final class c63 extends g2 {
+    public static final /* synthetic */ ya3 e;
 
-    public c63(mq2 mq2Var) {
-        this.a = mq2Var;
+    static {
+        u84 u84Var = new u84(c63.class, "DataEntryUrlBox.java");
+        e = u84Var.e(u84Var.d("toString", "com.coremedia.iso.boxes.DataEntryUrlBox", "", "", "java.lang.String"));
+    }
+
+    @Override // y1
+    public final long getContentSize() {
+        return 4L;
+    }
+
+    public final String toString() {
+        op1.q(u84.b(e, this, this));
+        return "DataEntryUrlBox[]";
     }
 }

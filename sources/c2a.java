@@ -1,65 +1,44 @@
 // default package
 
-import org.telegram.messenger.MediaController;
+import android.util.Pair;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c2a implements Runnable {
+public final /* synthetic */ class c2a implements xjf {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ i2a b;
+    public final /* synthetic */ e2a b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ c2a(i2a i2aVar, byte b) {
+    public /* synthetic */ c2a(e2a e2aVar, boolean z, byte b) {
         this.a = b;
-        this.b = i2aVar;
+        this.b = e2aVar;
+        this.c = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // xjf
+    public final void a(Object obj) {
         byte b = this.a;
-        i2a i2aVar = this.b;
+        boolean z = this.c;
+        e2a e2aVar = this.b;
         switch (b) {
             case 0:
-                c2a c2aVar = i2aVar.e0;
-                if (i2aVar.x != null) {
-                    i2aVar.f0 = r1.S() / i2aVar.x.U();
-                    h2a h2aVar = i2aVar.R;
-                    if (h2aVar != null) {
-                        h2aVar.nd = (i2aVar.x.U() - i2aVar.x.S()) / 1000;
-                        i2aVar.R.s4();
-                        y2a seekBarWaveform = i2aVar.R.getSeekBarWaveform();
-                        if (seekBarWaveform != null) {
-                            float f = i2aVar.f0;
-                            seekBarWaveform.J = true;
-                            seekBarWaveform.K = f;
-                            hc2 hc2Var = seekBarWaveform.n;
-                            if (hc2Var != null) {
-                                hc2Var.invalidate();
-                            }
-                        }
-                    }
-                    if (i2aVar.x.c0()) {
-                        pm.r(c2aVar);
-                        pm.i3(c2aVar, 16L);
-                        break;
-                    }
+                List list = (List) obj;
+                ArrayList arrayList = e2aVar.a2;
+                if (z) {
+                    e2aVar.b2.addAll(list);
                 }
-                break;
-            case 1:
-                i2aVar.c();
-                break;
-            case 2:
-                i2aVar.b();
+                if (e2aVar.l2 == 1) {
+                    arrayList.clear();
+                    arrayList.addAll(list);
+                    e2aVar.e1(true, true);
+                    e2aVar.a1(true);
+                    break;
+                }
                 break;
             default:
-                if (i2aVar.d == null) {
-                    pm.h3(new c2a(i2aVar, (byte) 2));
-                    hc2 hc2Var2 = i2aVar.S;
-                    if (hc2Var2 != null) {
-                        hc2Var2.setVisibility(0);
-                        i2aVar.S.invalidate();
-                    }
-                }
-                MediaController.x().D0();
+                e2aVar.V0(z, (Pair) obj);
                 break;
         }
     }

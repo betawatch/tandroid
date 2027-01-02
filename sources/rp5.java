@@ -1,96 +1,52 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import java.io.Closeable;
-import java.io.InputStream;
-import java.net.URL;
-import java.net.URLConnection;
-import java.util.ArrayDeque;
-import java.util.concurrent.Future;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class rp5 implements Closeable {
-    public final URL a;
-    public volatile Future b;
-    public Task c;
+public abstract class rp5 extends sp5 {
+    public Object[] a;
+    public int b;
+    public boolean c;
 
-    public rp5(URL url) {
-        this.a = url;
+    public rp5(int i) {
+        inh.b(i, "initialCapacity");
+        this.a = new Object[i];
+        this.b = 0;
     }
 
-    public final Bitmap a() {
-        byte[] a;
-        boolean isLoggable = Log.isLoggable("FirebaseMessaging", 4);
-        URL url = this.a;
-        if (isLoggable) {
-            Log.i("FirebaseMessaging", "Starting download of: " + url);
+    public final void c(Object obj) {
+        obj.getClass();
+        e(1);
+        Object[] objArr = this.a;
+        int i = this.b;
+        this.b = i + 1;
+        objArr[i] = obj;
+    }
+
+    public final void d(Iterable iterable) {
+        if (iterable instanceof Collection) {
+            Collection collection = (Collection) iterable;
+            e(collection.size());
+            if (collection instanceof tp5) {
+                this.b = ((tp5) collection).g(this.b, this.a);
+                return;
+            }
         }
-        URLConnection openConnection = url.openConnection();
-        if (openConnection.getContentLength() > 1048576) {
-            qf6.o("Content-Length exceeds max size of 1048576");
-            return null;
-        }
-        InputStream inputStream = openConnection.getInputStream();
-        try {
-            q61 q61Var = new q61(inputStream);
-            ArrayDeque arrayDeque = new ArrayDeque(20);
-            int i = 128;
-            int i2 = 0;
-            loop0: while (true) {
-                if (i2 < 2147483639) {
-                    int min = Math.min(i, 2147483639 - i2);
-                    byte[] bArr = new byte[min];
-                    arrayDeque.add(bArr);
-                    int i3 = 0;
-                    while (i3 < min) {
-                        int read = q61Var.read(bArr, i3, min - i3);
-                        if (read == -1) {
-                            a = i5h.a(arrayDeque, i2);
-                            break loop0;
-                        }
-                        i3 += read;
-                        i2 += read;
-                    }
-                    long j = i * (i < 4096 ? 4 : 2);
-                    i = j > 2147483647L ? ConnectionsManager.DEFAULT_DATACENTER_ID : j < -2147483648L ? TLObject.FLAG_31 : (int) j;
-                } else {
-                    if (q61Var.read() != -1) {
-                        throw new OutOfMemoryError("input is too large to fit in a byte array");
-                    }
-                    a = i5h.a(arrayDeque, 2147483639);
-                }
-            }
-            if (inputStream != null) {
-                inputStream.close();
-            }
-            if (Log.isLoggable("FirebaseMessaging", 2)) {
-                Log.v("FirebaseMessaging", "Downloaded " + a.length + " bytes from " + url);
-            }
-            if (a.length > 1048576) {
-                qf6.o("Image exceeds max size of 1048576");
-                return null;
-            }
-            Bitmap decodeByteArray = BitmapFactory.decodeByteArray(a, 0, a.length);
-            if (decodeByteArray == null) {
-                fz.c(url, "Failed to decode image: ");
-                return null;
-            }
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "Successfully downloaded image: " + url);
-            }
-            return decodeByteArray;
-        } finally {
+        Iterator it = iterable.iterator();
+        while (it.hasNext()) {
+            a(it.next());
         }
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        this.b.cancel(true);
+    public final void e(int i) {
+        Object[] objArr = this.a;
+        int b = sp5.b(objArr.length, this.b + i);
+        if (b > objArr.length || this.c) {
+            this.a = Arrays.copyOf(this.a, b);
+            this.c = false;
+        }
     }
 }

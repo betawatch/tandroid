@@ -1,18 +1,31 @@
 // default package
 
-import android.graphics.Path;
+import android.view.Menu;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public class dte extends Path {
-    private Path a;
+public final /* synthetic */ class dte implements p06, o06 {
+    public final /* synthetic */ lu3 a;
+    public final /* synthetic */ Menu b;
 
-    public dte(Path path) {
-        this.a = path;
+    public /* synthetic */ dte(lu3 lu3Var, Menu menu) {
+        this.a = lu3Var;
+        this.b = menu;
     }
 
-    @Override // android.graphics.Path
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        this.a.addRect(f, f2, f3, f4, direction);
+    @Override // p06
+    public final void a(String str) {
+        lu3 lu3Var = this.a;
+        lu3Var.b = str;
+        lu3Var.b(this.b);
+    }
+
+    @Override // o06
+    public final void k(Exception exc) {
+        xc4.d("mlkit: failed to detect language in selection");
+        xc4.g(exc, true);
+        lu3 lu3Var = this.a;
+        lu3Var.b = null;
+        lu3Var.b(this.b);
     }
 }

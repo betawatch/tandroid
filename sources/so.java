@@ -10,7 +10,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.s;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class so extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -27,11 +27,11 @@ public final class so extends AnimatorListenerAdapter {
     public final void onAnimationCancel(Animator animator) {
         switch (this.a) {
             case 2:
-                sy0 sy0Var = (sy0) this.c;
-                AnimatorSet animatorSet = sy0Var.B0;
+                ny0 ny0Var = (ny0) this.c;
+                AnimatorSet animatorSet = ny0Var.B0;
                 if (animatorSet != null && animatorSet.equals(animator)) {
-                    sy0Var.B0 = null;
-                    sy0Var.C0 = (byte) 0;
+                    ny0Var.B0 = null;
+                    ny0Var.C0 = (byte) 0;
                     break;
                 }
                 break;
@@ -52,55 +52,55 @@ public final class so extends AnimatorListenerAdapter {
                 ((wo) obj).u(i);
                 break;
             case 1:
-                cy0 cy0Var = (cy0) obj;
-                Paint paint = cy0Var.U;
+                xx0 xx0Var = (xx0) obj;
+                Paint paint = xx0Var.U;
                 paint.setColor(i);
-                cy0Var.F();
-                cy0Var.f.invalidate();
-                hx hxVar = cy0Var.c1;
+                xx0Var.F();
+                xx0Var.f.invalidate();
+                hx hxVar = xx0Var.c1;
                 if (hxVar != null) {
                     hxVar.b(pm.B(paint.getColor()) <= 0.721f, false);
-                    cy0Var.c1.setBackgroundColor(paint.getColor());
+                    xx0Var.c1.setBackgroundColor(paint.getColor());
                 }
-                cy0Var.K();
+                xx0Var.K();
                 break;
             case 2:
-                sy0 sy0Var = (sy0) obj;
-                AnimatorSet animatorSet = sy0Var.B0;
+                ny0 ny0Var = (ny0) obj;
+                AnimatorSet animatorSet = ny0Var.B0;
                 if (animatorSet != null && animatorSet.equals(animator)) {
-                    sy0Var.B0 = null;
-                    sy0Var.C0 = (byte) 0;
-                    DialogInterface.OnClickListener onClickListener = sy0Var.N;
+                    ny0Var.B0 = null;
+                    ny0Var.C0 = (byte) 0;
+                    DialogInterface.OnClickListener onClickListener = ny0Var.N;
                     if (onClickListener != null) {
-                        onClickListener.onClick(sy0Var, i);
+                        onClickListener.onClick(ny0Var, i);
                     }
-                    pm.h3(new ct0(this, (byte) 8));
+                    pm.h3(new zs0(this, (byte) 8));
                 }
-                ws7.e().k(ws7.m1, 512);
+                jq7.e().k(jq7.m1, 512);
                 break;
             case 3:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
-                cqa cqaVar = chatActivityEnterView.e2;
+                gla glaVar = chatActivityEnterView.e2;
                 chatActivityEnterView.s4 = false;
                 chatActivityEnterView.t4 = null;
-                ny1 ny1Var = chatActivityEnterView.Y0;
-                if (ny1Var != null) {
+                ay1 ay1Var = chatActivityEnterView.Y0;
+                if (ay1Var != null) {
                     if (chatActivityEnterView.d9 == null) {
-                        ny1Var.getLayoutParams().height = i;
+                        ay1Var.getLayoutParams().height = i;
                     }
                     chatActivityEnterView.Y0.setLayerType(0, null);
                 }
-                if (cqaVar != null) {
-                    cqaVar.requestLayout();
-                    cqaVar.setForeground(null);
-                    cqaVar.setWillNotDraw(false);
+                if (glaVar != null) {
+                    glaVar.requestLayout();
+                    glaVar.setForeground(null);
+                    glaVar.setWillNotDraw(false);
                 }
                 if (chatActivityEnterView.r3 && chatActivityEnterView.a1()) {
                     chatActivityEnterView.p2(0, chatActivityEnterView.X2, true, true);
                 }
-                jv1 jv1Var = chatActivityEnterView.v0;
-                if (jv1Var != null) {
-                    jv1Var.run();
+                xu1 xu1Var = chatActivityEnterView.v0;
+                if (xu1Var != null) {
+                    xu1Var.run();
                     chatActivityEnterView.v0 = null;
                 }
                 chatActivityEnterView.C4.e();
@@ -113,7 +113,7 @@ public final class so extends AnimatorListenerAdapter {
                     StringBuilder sb = new StringBuilder("RoundVideo camera flip visual animation completed: elapsedMs=");
                     cameraFlipElapsedMs = sVar.getCameraFlipElapsedMs();
                     sb.append(cameraFlipElapsedMs);
-                    qe4.b(sb.toString());
+                    xc4.b(sb.toString());
                     sVar.B();
                     break;
                 }
@@ -122,45 +122,45 @@ public final class so extends AnimatorListenerAdapter {
                 ((LaunchActivity) obj).E0(i);
                 break;
             case 6:
-                it8 it8Var = (it8) obj;
-                it8Var.y = -1;
-                it8Var.w = i;
-                it8Var.s = 0.0f;
-                it8Var.b0 = null;
-                it8Var.e();
+                fq8 fq8Var = (fq8) obj;
+                fq8Var.y = -1;
+                fq8Var.w = i;
+                fq8Var.s = 0.0f;
+                fq8Var.b0 = null;
+                fq8Var.e();
                 break;
             case 7:
-                zx8 zx8Var = (zx8) obj;
-                zx8Var.L = null;
-                zx8Var.T.h1.delete(i);
+                ru8 ru8Var = (ru8) obj;
+                ru8Var.L = null;
+                ru8Var.T.h1.delete(i);
                 break;
             case 8:
-                wa9 wa9Var = (wa9) ((v32) obj).d;
-                wa9Var.b.remove(i);
-                wa9Var.d = true;
-                wa9Var.a.invalidate();
+                f79 f79Var = (f79) ((i32) obj).d;
+                f79Var.b.remove(i);
+                f79Var.d = true;
+                f79Var.a.invalidate();
                 break;
             case 9:
-                ln9 ln9Var = (ln9) obj;
-                ln9Var.d0 = i;
-                ln9Var.e0 = 0.0f;
-                ln9Var.requestLayout();
-                ln9Var.invalidate();
+                ij9 ij9Var = (ij9) obj;
+                ij9Var.d0 = i;
+                ij9Var.e0 = 0.0f;
+                ij9Var.requestLayout();
+                ij9Var.invalidate();
                 break;
             case 10:
-                so9 so9Var = (so9) obj;
-                so9Var.g0 = i;
-                so9Var.h0 = 0.0f;
-                View view = so9Var.b0;
+                nk9 nk9Var = (nk9) obj;
+                nk9Var.g0 = i;
+                nk9Var.h0 = 0.0f;
+                View view = nk9Var.b0;
                 if (view != null) {
                     view.invalidate();
                     break;
                 }
                 break;
             default:
-                ika ikaVar = (ika) obj;
-                ikaVar.e.F1.remove(i);
-                ikaVar.a.invalidate();
+                sfa sfaVar = (sfa) obj;
+                sfaVar.e.F1.remove(i);
+                sfaVar.a.invalidate();
                 break;
         }
     }

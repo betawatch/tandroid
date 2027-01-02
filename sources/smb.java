@@ -1,63 +1,35 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class smb extends pmb {
-    private int flags;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "botInlineResult";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
+public final class smb extends rmb {
+    @Override // rmb, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.id = inputSerializedData.readString(z);
-        this.type = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.title = inputSerializedData.readString(z);
-        }
+        int readInt32 = (inputSerializedData.readInt32(z) & (-4182017)) | TLObject.FLAG_13;
+        this.flags = readInt32;
+        this.can_set_username = TLObject.hasFlag(readInt32, 128);
+        this.has_scheduled = TLObject.hasFlag(this.flags, 256);
+        this.id = inputSerializedData.readInt32(z);
+        this.about = inputSerializedData.readString(z);
+        this.participants = xnb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         if (TLObject.hasFlag(this.flags, 4)) {
-            this.description = inputSerializedData.readString(z);
+            this.chat_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
+        this.notify_settings = hmc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.exported_invite = cvb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         if (TLObject.hasFlag(this.flags, 8)) {
-            this.url = inputSerializedData.readString(z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new fce((byte) 14), z);
         }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.thumb = ocd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.pinned_msg_id = inputSerializedData.readInt32(z);
         }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.content = ocd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            this.folder_id = inputSerializedData.readInt32(z);
         }
-        this.send_message = amb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(295067450);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeString(this.id);
-        outputSerializedData.writeString(this.type);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.title);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeString(this.description);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeString(this.url);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.thumb.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.content.serializeToStream(outputSerializedData);
-        }
-        this.send_message.serializeToStream(outputSerializedData);
     }
 }

@@ -1,31 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class lei {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final wsg e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
+import android.os.Build;
+import android.os.Trace;
+import android.util.Log;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 
-    public /* synthetic */ lei(rlf rlfVar) {
-        this.a = rlfVar.a;
-        this.b = (String) rlfVar.b;
-        this.c = (String) rlfVar.c;
-        this.d = (String) rlfVar.d;
-        this.e = (wsg) rlfVar.e;
-        this.f = (String) rlfVar.f;
-        this.g = (Boolean) rlfVar.g;
-        this.h = (Boolean) rlfVar.h;
-        this.i = (Boolean) rlfVar.i;
-        this.j = (Integer) rlfVar.j;
-        this.k = (Integer) rlfVar.k;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class lei {
+    public static long a;
+    public static Method b;
+
+    public static void a(String str) {
+        if (str.length() > 127) {
+            str = str.substring(0, jq7.K1);
+        }
+        Trace.beginSection(str);
+    }
+
+    public static boolean b() {
+        if (Build.VERSION.SDK_INT >= 29) {
+            return d8f.a();
+        }
+        try {
+            Method method = b;
+            if (method == null) {
+                a = Trace.class.getField("TRACE_TAG_APP").getLong(null);
+                method = Trace.class.getMethod("isTagEnabled", Long.TYPE);
+                b = method;
+            }
+            return ((Boolean) method.invoke(null, Long.valueOf(a))).booleanValue();
+        } catch (Exception e) {
+            if (!(e instanceof InvocationTargetException)) {
+                Log.v("Trace", "Unable to call isTagEnabled via reflection", e);
+                return false;
+            }
+            Throwable cause = e.getCause();
+            if (cause instanceof RuntimeException) {
+                throw ((RuntimeException) cause);
+            }
+            o7f.i(cause);
+            return false;
+        }
     }
 }

@@ -12,29 +12,21 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class mv extends View implements zse, ix {
-    public final gm5 a;
-    public final iy b;
+public final class mv extends View implements ete, ix {
+    public final ik5 a;
+    public final hy b;
     public gx c;
     public int d;
     public final int e;
-    public bkc f;
+    public tic f;
 
-    public mv(Activity activity, gm5 gm5Var, iy iyVar) {
+    public mv(Activity activity, ik5 ik5Var, hy hyVar) {
         super(activity);
         this.e = pm.M(8.0f);
-        this.a = gm5Var;
-        this.b = iyVar;
-    }
-
-    @Override // zse
-    public final void f(ArrayList arrayList) {
-        gx gxVar = this.c;
-        if (gxVar != null) {
-            arrayList.add(gxVar);
-        }
+        this.a = ik5Var;
+        this.b = hyVar;
     }
 
     @Override // ix
@@ -43,7 +35,7 @@ public final class mv extends View implements zse, ix {
         if (gxVar == null) {
             return -1;
         }
-        return qp8.i(this.a, 18.0f, gxVar.m() + gxVar.s);
+        return qm8.i(this.a, 18.0f, gxVar.m() + gxVar.s);
     }
 
     @Override // ix
@@ -52,7 +44,7 @@ public final class mv extends View implements zse, ix {
         if (gxVar == null) {
             return -1;
         }
-        return qp8.D(this.a, 18.0f, gxVar.n() + gxVar.s);
+        return qm8.D(this.a, 18.0f, gxVar.n() + gxVar.s);
     }
 
     @Override // ix
@@ -61,11 +53,19 @@ public final class mv extends View implements zse, ix {
         if (gxVar == null) {
             return -1;
         }
-        return qp8.D(this.a, 18.0f, gxVar.o() + gxVar.s);
+        return qm8.D(this.a, 18.0f, gxVar.o() + gxVar.s);
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return qp8.a(this);
+        return qm8.a(this);
+    }
+
+    @Override // ete
+    public final void i(ArrayList arrayList) {
+        gx gxVar = this.c;
+        if (gxVar != null) {
+            arrayList.add(gxVar);
+        }
     }
 
     @Override // android.view.View
@@ -82,7 +82,7 @@ public final class mv extends View implements zse, ix {
         super.onDetachedFromWindow();
         gx gxVar = this.c;
         if (gxVar != null) {
-            gxVar.h(this);
+            gxVar.f(this);
         }
     }
 
@@ -127,13 +127,13 @@ public final class mv extends View implements zse, ix {
         int indexOf;
         int M;
         int size = View.MeasureSpec.getSize(i);
-        bkc bkcVar = this.f;
+        tic ticVar = this.f;
         int i4 = 1;
-        if (bkcVar != null) {
-            urc urcVar = bkcVar.author;
+        if (ticVar != null) {
+            qrc qrcVar = ticVar.author;
             HashSet hashSet = l.g1;
-            iy iyVar = this.b;
-            CharSequence z = l.z(this.a, iyVar != null ? iyVar.I : null, this, urcVar, urcVar, bkcVar, size);
+            hy hyVar = this.b;
+            CharSequence z = l.z(this.a, hyVar != null ? hyVar.I : null, this, qrcVar, qrcVar, ticVar, size);
             i3 = size;
             if (z instanceof Spannable) {
                 spannable = (Spannable) z;
@@ -142,7 +142,7 @@ public final class mv extends View implements zse, ix {
                 spannable = null;
                 metricAffectingSpanArr = null;
             }
-            CharSequence a0 = (this.f.published_date == 0 || TextUtils.isEmpty(z)) ? !TextUtils.isEmpty(z) ? rf6.a0(null, null, 2131754009, z) : rf6.D0().h0().format(this.f.published_date * 1000) : rf6.a0(null, null, 2131753993, rf6.D0().h0().format(this.f.published_date * 1000), z);
+            CharSequence a0 = (this.f.published_date == 0 || TextUtils.isEmpty(z)) ? !TextUtils.isEmpty(z) ? md6.a0(null, null, 2131754009, z) : md6.D0().h0().format(this.f.published_date * 1000) : md6.a0(null, null, 2131753993, md6.D0().h0().format(this.f.published_date * 1000), z);
             if (metricAffectingSpanArr != null) {
                 try {
                     if (metricAffectingSpanArr.length > 0 && (indexOf = TextUtils.indexOf((CharSequence) a0, z)) != -1) {
@@ -153,14 +153,14 @@ public final class mv extends View implements zse, ix {
                         }
                     }
                 } catch (Exception e) {
-                    qe4.g(e, true);
+                    xc4.g(e, true);
                 }
             }
             gx m = l.m(this.a, this, a0, null, i3 - pm.M(36.0f), this.e, this.f, this.b);
             this.c = m;
             if (m != null) {
                 int height = this.c.d.getHeight() + pm.M(16.0f);
-                if (iyVar == null || !iyVar.K) {
+                if (hyVar == null || !hyVar.K) {
                     M = pm.M(18.0f);
                     this.d = M;
                 } else {
@@ -185,8 +185,8 @@ public final class mv extends View implements zse, ix {
         return l.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) || super.onTouchEvent(motionEvent);
     }
 
-    public void setBlock(bkc bkcVar) {
-        this.f = bkcVar;
+    public void setBlock(tic ticVar) {
+        this.f = ticVar;
         requestLayout();
     }
 }

@@ -1,132 +1,108 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.animation.DecelerateInterpolator;
+import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class b86 extends View {
-    public static DecelerateInterpolator w;
-    public static Paint x;
-    public long a;
-    public float b;
-    public float c;
-    public long d;
-    public float e;
-    public float f;
-    public int h;
-    public int n;
-    public final RectF r;
-    public gf1 s;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class b86 implements u7a {
+    public final u7a a;
+    public final u7a b;
 
-    public b86(Context context) {
-        super(context);
-        this.f = 1.0f;
-        this.r = new RectF();
-        if (w == null) {
-            w = new DecelerateInterpolator();
-            Paint paint = new Paint(1);
-            x = paint;
-            paint.setStrokeCap(Paint.Cap.ROUND);
-            x.setStrokeWidth(pm.M(2.0f));
-        }
+    public b86(u7a u7aVar, u7a u7aVar2) {
+        u7aVar.getClass();
+        u7aVar2.getClass();
+        this.a = u7aVar;
+        this.b = u7aVar2;
     }
 
-    public final void a(boolean z, float f) {
-        if (z) {
-            this.c = this.e;
-        } else {
-            this.e = f;
-            this.c = f;
-        }
-        if (f != 1.0f) {
-            this.f = 1.0f;
-        }
-        this.b = f;
-        this.d = 0L;
-        this.a = System.currentTimeMillis();
-        invalidate();
+    @Override // u7a
+    public final String a() {
+        return "kotlin.collections.LinkedHashMap";
     }
 
-    public float getCurrentProgress() {
-        return this.b;
+    @Override // u7a
+    public final boolean c() {
+        return false;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i = this.h;
-        RectF rectF = this.r;
-        if (i != 0 && this.e != 1.0f) {
-            x.setColor(i);
-            x.setAlpha((int) (this.f * 255.0f));
-            getWidth();
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            canvas.drawRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, x);
+    @Override // u7a
+    public final int d(String str) {
+        str.getClass();
+        Integer b = xab.b(str);
+        if (b != null) {
+            return b.intValue();
         }
-        x.setColor(this.n);
-        x.setAlpha((int) (this.f * 255.0f));
-        rectF.set(0.0f, 0.0f, getWidth() * this.e, getHeight());
-        canvas.drawRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, x);
-        if (this.f > 0.0f) {
-            gf1 gf1Var = this.s;
-            if (gf1Var == null) {
-                gf1Var = new gf1(ws7.p2, 0);
-                this.s = gf1Var;
-                gf1Var.k = false;
-                gf1Var.n = 0.8f;
-                gf1Var.m = 1.2f;
-            }
-            gf1Var.f = getMeasuredWidth();
-            this.s.a(getHeight() / 2.0f, canvas, rectF, null);
-            invalidate();
-        }
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = currentTimeMillis - this.a;
-        this.a = currentTimeMillis;
-        float f = this.e;
-        if (f != 1.0f) {
-            float f2 = this.b;
-            if (f != f2) {
-                float f3 = this.c;
-                float f4 = f2 - f3;
-                if (f4 > 0.0f) {
-                    long j2 = this.d + j;
-                    this.d = j2;
-                    if (j2 >= 300) {
-                        this.e = f2;
-                        this.c = f2;
-                        this.d = 0L;
-                    } else {
-                        this.e = (w.getInterpolation(j2 / 300.0f) * f4) + f3;
-                    }
-                }
-                invalidate();
-            }
-        }
-        float f5 = this.e;
-        if (f5 < 1.0f || f5 != 1.0f) {
-            return;
-        }
-        float f6 = this.f;
-        if (f6 != 0.0f) {
-            float f7 = f6 - (j / 200.0f);
-            this.f = f7;
-            if (f7 <= 0.0f) {
-                this.f = 0.0f;
-            }
-            invalidate();
-        }
+        ld6.l(str.concat(" is not a valid map index"));
+        return 0;
     }
 
-    public void setBackColor(int i) {
-        this.h = i;
+    @Override // u7a
+    public final lai e() {
+        return hbb.d;
     }
 
-    public void setProgressColor(int i) {
-        this.n = i;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof b86)) {
+            return false;
+        }
+        b86 b86Var = (b86) obj;
+        return mt5.a(this.a, b86Var.a) && mt5.a(this.b, b86Var.b);
+    }
+
+    @Override // u7a
+    public final int f() {
+        return 2;
+    }
+
+    @Override // u7a
+    public final String g(int i) {
+        return String.valueOf(i);
+    }
+
+    @Override // u7a
+    public final List getAnnotations() {
+        return m24.a;
+    }
+
+    @Override // u7a
+    public final List h(int i) {
+        if (i >= 0) {
+            return m24.a;
+        }
+        d7a.n(vd4.q(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
+        return null;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + ((this.a.hashCode() + 710441009) * 31);
+    }
+
+    @Override // u7a
+    public final u7a i(int i) {
+        if (i < 0) {
+            d7a.n(vd4.q(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
+            return null;
+        }
+        int i2 = i % 2;
+        if (i2 == 0) {
+            return this.a;
+        }
+        if (i2 == 1) {
+            return this.b;
+        }
+        fce.b("Unreached");
+        return null;
+    }
+
+    @Override // u7a
+    public final boolean isInline() {
+        return false;
+    }
+
+    public final String toString() {
+        return "kotlin.collections.LinkedHashMap(" + this.a + ", " + this.b + ')';
     }
 }

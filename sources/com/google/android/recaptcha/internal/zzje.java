@@ -2,7 +2,7 @@ package com.google.android.recaptcha.internal;
 
 import java.lang.reflect.Array;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class zzje implements zzjt {
     public static final zzje zza = new zzje();
@@ -13,7 +13,7 @@ public final class zzje implements zzjt {
     @Override // com.google.android.recaptcha.internal.zzjt
     public final void zza(int i, zziz zzizVar, zzzt... zzztVarArr) {
         if (zzztVarArr.length != 3) {
-            scg.d(4, 3, null);
+            tag.e(4, 3, null);
             return;
         }
         Object zza2 = zzizVar.zzc().zza(zzztVarArr[0]);
@@ -21,7 +21,7 @@ public final class zzje implements zzjt {
             zza2 = null;
         }
         if (zza2 == null) {
-            scg.d(4, 5, null);
+            tag.e(4, 5, null);
             return;
         }
         Object zza3 = zzizVar.zzc().zza(zzztVarArr[1]);
@@ -30,7 +30,7 @@ public final class zzje implements zzjt {
         }
         Integer num = (Integer) zza3;
         if (num == null) {
-            scg.d(4, 5, null);
+            tag.e(4, 5, null);
             return;
         }
         int intValue = num.intValue();
@@ -39,16 +39,16 @@ public final class zzje implements zzjt {
             zza4 = null;
         }
         if (zza4 == null) {
-            scg.d(4, 5, null);
+            tag.e(4, 5, null);
             return;
         }
         try {
             Array.set(zza2, intValue, zza4);
         } catch (Exception e) {
             if (e instanceof ArrayIndexOutOfBoundsException) {
-                scg.d(4, 22, e);
+                tag.e(4, 22, e);
             } else {
-                scg.d(4, 25, e);
+                tag.e(4, 25, e);
             }
         }
     }

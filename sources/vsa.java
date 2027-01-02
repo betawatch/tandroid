@@ -1,76 +1,40 @@
 // default package
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.ArrayList;
+import android.animation.ValueAnimator;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class vsa extends GestureDetector.SimpleOnGestureListener {
-    public final /* synthetic */ View a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ wsa c;
-    public final /* synthetic */ im0 d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class vsa implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xsa b;
 
-    public vsa(im0 im0Var, View view, ArrayList arrayList, wsa wsaVar) {
-        this.d = im0Var;
-        this.a = view;
-        this.b = arrayList;
-        this.c = wsaVar;
+    public /* synthetic */ vsa(xsa xsaVar, byte b) {
+        this.a = b;
+        this.b = xsaVar;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        int x = (int) motionEvent.getX();
-        int y = (int) motionEvent.getY();
-        View view = this.a;
-        int scrollY = view.getScrollY() + y;
-        int paddingLeft = x - view.getPaddingLeft();
-        int paddingTop = scrollY - view.getPaddingTop();
-        im0 im0Var = this.d;
-        int i = paddingLeft - im0Var.b;
-        int i2 = paddingTop - im0Var.c;
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            if (((ssa) obj).getBounds().contains(i, i2)) {
-                im0Var.a = true;
-                return true;
-            }
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        xsa xsaVar = this.b;
+        switch (b) {
+            case 0:
+                xsaVar.D0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xsaVar.d(xsaVar.f0);
+                break;
+            case 1:
+                float y = b50.y((float) Math.pow((r5 * 2.0f) - 2.0f, 2.0d), 0.075f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
+                xsaVar.E0 = y;
+                FrameLayout frameLayout = xsaVar.b;
+                frameLayout.setScaleX(y);
+                frameLayout.setScaleY(xsaVar.E0);
+                xsaVar.invalidate();
+                break;
+            default:
+                xsaVar.D0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xsaVar.d(xsaVar.f0);
+                break;
         }
-        return false;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        im0 im0Var = this.d;
-        if (im0Var.a) {
-            View view = this.a;
-            view.playSoundEffect(0);
-            im0Var.a = false;
-            int x = (int) motionEvent.getX();
-            int scrollY = view.getScrollY() + ((int) motionEvent.getY());
-            int paddingLeft = x - view.getPaddingLeft();
-            int paddingTop = scrollY - view.getPaddingTop();
-            int i = paddingLeft - im0Var.b;
-            int i2 = paddingTop - im0Var.c;
-            ArrayList arrayList = this.b;
-            int size = arrayList.size();
-            int i3 = 0;
-            while (i3 < size) {
-                Object obj = arrayList.get(i3);
-                i3++;
-                ssa ssaVar = (ssa) obj;
-                if (ssaVar.getBounds().contains(i, i2)) {
-                    this.c.k(ssaVar, i, i2);
-                    return true;
-                }
-            }
-        }
-        return false;
     }
 }

@@ -1,33 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class y5h implements lw7 {
-    public static final y5h a = new y5h();
-    public static final hd4 b = new hd4("durationMs", c50.o(emg.h(amg.class, new tkg(1))));
-    public static final hd4 c = new hd4("errorCode", c50.o(emg.h(amg.class, new tkg(2))));
-    public static final hd4 d = new hd4("isColdCall", c50.o(emg.h(amg.class, new tkg(3))));
-    public static final hd4 e = new hd4("autoManageModelOnBackground", c50.o(emg.h(amg.class, new tkg(4))));
-    public static final hd4 f = new hd4("autoManageModelOnLowMemory", c50.o(emg.h(amg.class, new tkg(5))));
-    public static final hd4 g = new hd4("isNnApiEnabled", c50.o(emg.h(amg.class, new tkg(6))));
-    public static final hd4 h = new hd4("eventsCount", c50.o(emg.h(amg.class, new tkg(7))));
-    public static final hd4 i = new hd4("otherErrors", c50.o(emg.h(amg.class, new tkg(8))));
-    public static final hd4 j = new hd4("remoteConfigValueForAcceleration", c50.o(emg.h(amg.class, new tkg(9))));
-    public static final hd4 k = new hd4("isAccelerated", c50.o(emg.h(amg.class, new tkg(10))));
+public final class y5h {
+    public final o5h a;
+    public final Integer b;
+    public final egi c;
 
-    @Override // u44
-    public final void a(Object obj, Object obj2) {
-        ssh sshVar = (ssh) obj;
-        mw7 mw7Var = (mw7) obj2;
-        mw7Var.a(b, sshVar.a);
-        mw7Var.a(c, sshVar.b);
-        mw7Var.a(d, sshVar.c);
-        mw7Var.a(e, null);
-        mw7Var.a(f, null);
-        mw7Var.a(g, null);
-        mw7Var.a(h, null);
-        mw7Var.a(i, null);
-        mw7Var.a(j, null);
-        mw7Var.a(k, null);
+    public /* synthetic */ y5h(mlf mlfVar) {
+        this.a = (o5h) mlfVar.b;
+        this.b = (Integer) mlfVar.c;
+        this.c = (egi) mlfVar.d;
     }
 }

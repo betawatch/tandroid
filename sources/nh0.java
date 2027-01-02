@@ -1,30 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class nh0 extends ph0 {
-    public final char[] e;
-
-    public nh0(mh0 mh0Var) {
-        super(mh0Var, (Character) null);
-        this.e = new char[512];
-        char[] cArr = mh0Var.b;
-        a7i.f(cArr.length == 16);
-        for (int i = 0; i < 256; i++) {
-            char[] cArr2 = this.e;
-            cArr2[i] = cArr[i >>> 4];
-            cArr2[i | 256] = cArr[i & 15];
-        }
+public final class nh0 extends oh0 {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public nh0(String str, String str2) {
+        super(new lh0(str, r3), (Character) '=');
+        char[] charArray = str2.toCharArray();
+        d7i.f(charArray.length == 64);
     }
 
-    @Override // ph0
+    @Override // oh0
     public final void b(StringBuilder sb, byte[] bArr, int i) {
-        a7i.n(0, i, bArr.length);
-        for (int i2 = 0; i2 < i; i2++) {
-            int i3 = bArr[i2] & 255;
-            char[] cArr = this.e;
-            sb.append(cArr[i3]);
-            sb.append(cArr[i3 | 256]);
+        int i2 = 0;
+        d7i.n(0, i, bArr.length);
+        for (int i3 = i; i3 >= 3; i3 -= 3) {
+            int i4 = i2 + 2;
+            int i5 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8);
+            i2 += 3;
+            int i6 = i5 | (bArr[i4] & 255);
+            lh0 lh0Var = this.a;
+            char[] cArr = lh0Var.b;
+            char[] cArr2 = lh0Var.b;
+            sb.append(cArr[i6 >>> 18]);
+            sb.append(cArr2[(i6 >>> 12) & 63]);
+            sb.append(cArr2[(i6 >>> 6) & 63]);
+            sb.append(cArr2[i6 & 63]);
+        }
+        if (i2 < i) {
+            a(i2, i - i2, sb, bArr);
         }
     }
 }

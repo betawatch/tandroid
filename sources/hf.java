@@ -16,7 +16,7 @@ import android.view.animation.AnimationUtils;
 import android.widget.FrameLayout;
 import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class hf extends bf {
     public static final int[] y1 = {R.attr.windowEnterAnimation, R.attr.windowExitAnimation};
@@ -31,8 +31,8 @@ public final class hf extends bf {
     public short w1;
     public final b1 x1;
 
-    public hf(int i, wue wueVar, Context context) {
-        super(i, wueVar, context);
+    public hf(int i, ave aveVar, Context context) {
+        super(i, aveVar, context);
         this.v1 = false;
         this.w1 = (short) 0;
         this.x1 = new b1(this, (byte) 13);
@@ -70,7 +70,7 @@ public final class hf extends bf {
             try {
                 animation = AnimationUtils.loadAnimation(getContext(), i);
             } catch (Resources.NotFoundException e) {
-                qe4.g(e, true);
+                xc4.g(e, true);
             }
             this.r1.clearAnimation();
             if (animation == null) {
@@ -133,7 +133,7 @@ public final class hf extends bf {
         frameLayout.setOnClickListener(new j1(this, (byte) 9));
         View view = new View(getContext());
         this.s1 = view;
-        view.setBackgroundColor(ave.q1(attributes.dimAmount, -16777216));
+        view.setBackgroundColor(eve.q1(attributes.dimAmount, -16777216));
         frameLayout.addView(this.s1, new FrameLayout.LayoutParams(-1, -1));
         FrameLayout frameLayout2 = new FrameLayout(getContext());
         frameLayout2.addView(this.r1, new FrameLayout.LayoutParams(-1, -2, 17));
@@ -141,9 +141,9 @@ public final class hf extends bf {
         this.q1 = frameLayout;
         u().addView(this.q1);
         FrameLayout frameLayout3 = this.q1;
-        WeakHashMap weakHashMap = fqf.a;
-        vpf.c(frameLayout3);
-        xpf.i(this.q1, new df(frameLayout2, (byte) 0));
+        WeakHashMap weakHashMap = eqf.a;
+        upf.c(frameLayout3);
+        wpf.i(this.q1, new df(frameLayout2, (byte) 0));
         this.q1.setVisibility(4);
         long j = this.w1;
         b1 b1Var = this.x1;

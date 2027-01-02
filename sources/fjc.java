@@ -1,30 +1,17 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class fjc extends TLObject {
-    public static fjc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject hjcVar;
-        switch (i) {
-            case -2096391452:
-                hjcVar = new hjc();
-                break;
-            case -1746354498:
-                hjcVar = new gjc();
-                break;
-            case -9666487:
-                hjcVar = new jjc();
-                break;
-            case 1863070943:
-                hjcVar = new ijc();
-                break;
-            default:
-                hjcVar = null;
-                break;
-        }
-        return (fjc) TLObject.TLdeserialize("NotificationSound", hjcVar, inputSerializedData, i, z);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class fjc extends oic {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "pageBlockDivider";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-618614392);
     }
 }

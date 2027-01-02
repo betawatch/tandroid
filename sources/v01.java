@@ -1,28 +1,22 @@
 // default package
 
-import java.util.HashMap;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
 public final class v01 {
-    public final byte a;
-    public final byte[] b;
-    public final int c;
-    public final long d;
+    public final long a;
+    public final int b;
+    public final byte[] c;
+    public final int d;
     public final int e;
-    public final HashMap f;
+    public final ArrayList f = new ArrayList();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public v01(int i, byte[] bArr, int i2, long j, int i3, HashMap hashMap) {
-        this.a = i;
-        this.b = bArr;
-        this.c = i2;
-        this.d = j;
+    public v01(long j, int i, byte[] bArr, int i2, int i3) {
+        this.a = j;
+        this.b = i;
+        this.c = bArr;
+        this.d = i2;
         this.e = i3;
-        this.f = hashMap;
-    }
-
-    public v01(long j, byte[] bArr, int i, int i2) {
-        this(i, bArr, i2, j, 0, null);
     }
 }

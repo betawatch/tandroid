@@ -1,23 +1,23 @@
 // default package
 
-import org.webrtc.RendererCommon;
+import android.content.Context;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class gtf implements RendererCommon.RendererEvents {
-    public final /* synthetic */ mtf a;
+public final class gtf extends fq8 {
+    public final /* synthetic */ ktf c0;
 
-    public gtf(mtf mtfVar) {
-        this.a = mtfVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gtf(ktf ktfVar, Context context, float f, float f2) {
+        super(context, f, f2);
+        this.c0 = ktfVar;
     }
 
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFirstFrameRendered() {
-        pm.h3(new tof(this, (byte) 5));
-    }
-
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
-        pm.h3(new doa((byte) 16));
+    @Override // fq8
+    public final int[] getFloatingViewLocation() {
+        int[] iArr = new int[2];
+        ktf ktfVar = this.c0;
+        ktfVar.c0.getLocationOnScreen(iArr);
+        return new int[]{iArr[0], iArr[1], ktfVar.c0.getMeasuredWidth()};
     }
 }

@@ -3,7 +3,7 @@ package org.telegram.ui;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class c extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a = 1;
@@ -27,9 +27,9 @@ public final class c extends AnimatorListenerAdapter {
                 lVar.y0[1].a();
                 lVar.y0[1].setVisibility(8);
                 lVar.T0.Q(lVar.y0[0].b);
-                ate ateVar = lVar.T0;
+                fte fteVar = lVar.T0;
                 k[] kVarArr = lVar.y0;
-                ateVar.z0 = kVarArr[0].d;
+                fteVar.z0 = kVarArr[0].d;
                 kVarArr[z ? 1 : 0].setBackgroundDrawable(null);
                 lVar.y0[z ? 1 : 0].setLayerType(0, null);
                 lVar.z0 = null;
@@ -52,11 +52,11 @@ public final class c extends AnimatorListenerAdapter {
                         if (wxVar != null) {
                             wxVar.z();
                         }
-                        obj2 = of4.o(1, lVar2.h0);
+                        obj2 = vd4.o(1, lVar2.h0);
                         lVar2.T0.Q(lVar2.y0[0].b);
-                        ate ateVar2 = lVar2.T0;
-                        ateVar2.z0 = lVar2.y0[0].d;
-                        ateVar2.e(true);
+                        fte fteVar2 = lVar2.T0;
+                        fteVar2.z0 = lVar2.y0[0].d;
+                        fteVar2.e(true);
                         lVar2.g0(false);
                         lVar2.d0();
                     }
@@ -65,8 +65,8 @@ public final class c extends AnimatorListenerAdapter {
                     if (obj2 instanceof ex) {
                         ((ex) obj2).a();
                     }
-                    if (obj2 instanceof tcd) {
-                        x6g.o((tcd) obj2);
+                    if (obj2 instanceof xcd) {
+                        t6g.o((xcd) obj2);
                     }
                 } else if (!z) {
                     wx wxVar2 = lVar2.O;

@@ -6,30 +6,54 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class tpd extends TLObject {
-    public ArrayList<iqb> chats;
-    public mfc media;
-    public ArrayList<s8d> users;
+    public int flags;
+    public boolean pending;
+    public String text;
+    public ArrayList<d2d> timestamps;
+    public long transcription_id;
+    public int trial_remains_num;
+    public int trial_remains_until_date;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.webPagePreview";
+        return "messages.transcribedAudio";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.media = mfc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
-        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.pending = TLObject.hasFlag(readInt32, 1);
+        this.transcription_id = inputSerializedData.readInt64(z);
+        this.text = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.trial_remains_num = inputSerializedData.readInt32(z);
+            this.trial_remains_until_date = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.timestamps = Vector.deserialize(inputSerializedData, new ffb((byte) 3), z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1936029524);
-        this.media.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(523819625);
+        int flag = TLObject.setFlag(this.flags, 1, this.pending);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 4, this.timestamps != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt64(this.transcription_id);
+        outputSerializedData.writeString(this.text);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.trial_remains_num);
+            outputSerializedData.writeInt32(this.trial_remains_until_date);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            Vector.serialize(outputSerializedData, this.timestamps);
+        }
     }
 }

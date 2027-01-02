@@ -1,28 +1,28 @@
 // default package
 
-import android.view.View;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class vl6 implements b57 {
+    public b57[] a;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vl6 implements gb9, te {
-    public final /* synthetic */ wl6 a;
-
-    @Override // gb9
-    public final void e(float f, float f2, int i, View view) {
-        this.a.e0(i);
+    @Override // b57
+    public final h49 a(Class cls) {
+        for (b57 b57Var : this.a) {
+            if (b57Var.b(cls)) {
+                return b57Var.a(cls);
+            }
+        }
+        o4g.c("No factory is available for message type: ".concat(cls.getName()));
+        return null;
     }
 
-    @Override // te
-    public final void q(bf bfVar, int i) {
-        this.a.i0();
-    }
-
-    @Override // gb9
-    public final boolean u(View view) {
+    @Override // b57
+    public final boolean b(Class cls) {
+        for (b57 b57Var : this.a) {
+            if (b57Var.b(cls)) {
+                return true;
+            }
+        }
         return false;
-    }
-
-    @Override // gb9
-    public final void o(View view, float f, float f2) {
     }
 }

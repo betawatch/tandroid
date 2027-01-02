@@ -13,26 +13,26 @@ import org.telegram.ui.ArticleViewer$WindowView;
 import org.telegram.ui.k;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class x extends hc9 {
+public final class x extends p89 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
-    public x(vg1 vg1Var) {
+    public x(pg1 pg1Var) {
         this.a = (byte) 14;
-        this.b = vg1Var;
+        this.b = pg1Var;
         Typeface typeface = pm.a;
     }
 
-    @Override // hc9
+    @Override // p89
     public final void a(RecyclerView recyclerView, int i) {
-        bb9 bb9Var;
-        bb9 bb9Var2;
-        bb9 bb9Var3;
+        k79 k79Var;
+        k79 k79Var2;
+        k79 k79Var3;
         int top;
-        bb9 bb9Var4;
-        bb9 bb9Var5;
+        k79 k79Var4;
+        k79 k79Var5;
         int top2;
         byte b = this.a;
         Object obj = this.b;
@@ -50,56 +50,56 @@ public final class x extends hc9 {
                 }
                 break;
             case 6:
-                e40 e40Var = (e40) obj;
-                m30 m30Var = e40Var.q1;
+                d40 d40Var = (d40) obj;
+                l30 l30Var = d40Var.q1;
                 if (i != 0) {
                     if (i == 1) {
-                        pm.x1(e40Var.getCurrentFocus());
+                        pm.x1(d40Var.getCurrentFocus());
                         break;
                     }
                 } else {
                     int M = pm.M(13.0f);
-                    int i2 = e40Var.s2;
-                    int i3 = e40Var.u0;
-                    if (((i2 - i3) - M) + i3 < a.getCurrentActionBarHeight() && m30Var.canScrollVertically(1) && (bb9Var = (bb9) m30Var.N(e40Var.n2 ? 1 : 0)) != null) {
-                        View view = bb9Var.a;
+                    int i2 = d40Var.s2;
+                    int i3 = d40Var.u0;
+                    if (((i2 - i3) - M) + i3 < a.getCurrentActionBarHeight() && l30Var.canScrollVertically(1) && (k79Var = (k79) l30Var.N(d40Var.n2 ? 1 : 0)) != null) {
+                        View view = k79Var.a;
                         if (view.getTop() > pm.M(7.0f)) {
-                            m30Var.C0(0, view.getTop() - pm.M(7.0f), null);
+                            l30Var.C0(0, view.getTop() - pm.M(7.0f), null);
                             break;
                         }
                     }
                 }
                 break;
             case 14:
-                vg1 vg1Var = (vg1) obj;
+                pg1 pg1Var = (pg1) obj;
                 if (i != 1) {
                     if (i == 0) {
-                        vg1Var.W = false;
-                        vg1Var.Z = false;
-                        vg1Var.Y0(true);
+                        pg1Var.W = false;
+                        pg1Var.Z = false;
+                        pg1Var.Y0(true);
                         break;
                     }
                 } else {
-                    vg1Var.W = true;
-                    vg1Var.Z = true;
+                    pg1Var.W = true;
+                    pg1Var.Z = true;
                     break;
                 }
                 break;
             case 16:
                 if (i == 1) {
-                    pm.x1(((wu1) obj).q1);
+                    pm.x1(((ku1) obj).q1);
                     break;
                 }
                 break;
             case 19:
-                q22 q22Var = (q22) obj;
-                pv pvVar = q22Var.M;
-                s12 s12Var = q22Var.d;
+                d22 d22Var = (d22) obj;
+                pv pvVar = d22Var.M;
+                f12 f12Var = d22Var.d;
                 if (i == 0) {
-                    int p0 = s12Var.p0();
-                    int i4 = s12Var.s;
-                    if (((s12Var.i3.b[0] - i4) - p0) + i4 < s12Var.N0() && (bb9Var2 = (bb9) pvVar.N(0)) != null) {
-                        View view2 = bb9Var2.a;
+                    int q0 = f12Var.q0();
+                    int i4 = f12Var.s;
+                    if (((f12Var.i3.b[0] - i4) - q0) + i4 < f12Var.N0() && (k79Var2 = (k79) pvVar.N(0)) != null) {
+                        View view2 = k79Var2.a;
                         if (view2.getTop() > pm.M(7.0f)) {
                             pvVar.C0(0, view2.getTop() - pm.M(7.0f), null);
                             break;
@@ -108,64 +108,64 @@ public final class x extends hc9 {
                 }
                 break;
             case 21:
-                y32 y32Var = (y32) obj;
-                m32 m32Var = y32Var.N;
-                s12 s12Var2 = y32Var.d;
+                l32 l32Var = (l32) obj;
+                z22 z22Var = l32Var.N;
+                f12 f12Var2 = l32Var.d;
                 if (i == 0) {
-                    int p02 = s12Var2.p0();
-                    int i5 = s12Var2.s;
-                    if (((s12Var2.i3.b[0] - i5) - p02) + i5 < s12Var2.N0() && (bb9Var3 = (bb9) m32Var.N(0)) != null && (top = (bb9Var3.a.getTop() - s12Var2.W.c) - s12Var2.N0()) > 0) {
-                        m32Var.C0(0, top, null);
+                    int q02 = f12Var2.q0();
+                    int i5 = f12Var2.s;
+                    if (((f12Var2.i3.b[0] - i5) - q02) + i5 < f12Var2.N0() && (k79Var3 = (k79) z22Var.N(0)) != null && (top = (k79Var3.a.getTop() - f12Var2.W.c) - f12Var2.N0()) > 0) {
+                        z22Var.C0(0, top, null);
                     }
                 }
-                if (i == 1 && y32Var.q0 && m32Var.getAdapter() == y32Var.S) {
-                    s12Var2.j(s12Var2.getCurrentFocus());
+                if (i == 1 && l32Var.q0 && z22Var.getAdapter() == l32Var.S) {
+                    f12Var2.j(f12Var2.getCurrentFocus());
                 }
-                y32Var.m0 = i != 0;
+                l32Var.m0 = i != 0;
                 break;
             case 22:
-                z32 z32Var = (z32) obj;
-                rb9 rb9Var = z32Var.N;
-                s12 s12Var3 = z32Var.d;
+                m32 m32Var = (m32) obj;
+                a89 a89Var = m32Var.N;
+                f12 f12Var3 = m32Var.d;
                 if (i == 0) {
-                    int p03 = s12Var3.p0();
-                    int i6 = s12Var3.s;
-                    if (((s12Var3.i3.b[0] - i6) - p03) + i6 < s12Var3.N0() && (bb9Var4 = (bb9) rb9Var.N(0)) != null) {
-                        View view3 = bb9Var4.a;
+                    int q03 = f12Var3.q0();
+                    int i6 = f12Var3.s;
+                    if (((f12Var3.i3.b[0] - i6) - q03) + i6 < f12Var3.N0() && (k79Var4 = (k79) a89Var.N(0)) != null) {
+                        View view3 = k79Var4.a;
                         if (view3.getTop() > pm.M(7.0f)) {
-                            rb9Var.C0(0, view3.getTop() - pm.M(7.0f), null);
+                            a89Var.C0(0, view3.getTop() - pm.M(7.0f), null);
                             break;
                         }
                     }
                 }
                 break;
             case 23:
-                i72 i72Var = (i72) obj;
-                pve pveVar = i72Var.O;
-                s12 s12Var4 = i72Var.d;
+                s62 s62Var = (s62) obj;
+                tve tveVar = s62Var.O;
+                f12 f12Var4 = s62Var.d;
                 if (i == 0) {
-                    int p04 = s12Var4.p0();
-                    int i7 = s12Var4.s;
-                    if (((s12Var4.i3.b[0] - i7) - p04) + i7 < s12Var4.N0() && (bb9Var5 = (bb9) pveVar.N(1)) != null && (top2 = (bb9Var5.a.getTop() - s12Var4.W.c) - pm.M(65.0f)) > 0) {
-                        pveVar.C0(0, top2, null);
+                    int q04 = f12Var4.q0();
+                    int i7 = f12Var4.s;
+                    if (((f12Var4.i3.b[0] - i7) - q04) + i7 < f12Var4.N0() && (k79Var5 = (k79) tveVar.N(1)) != null && (top2 = (k79Var5.a.getTop() - f12Var4.W.c) - pm.M(65.0f)) > 0) {
+                        tveVar.C0(0, top2, null);
                     }
-                    int i8 = i72Var.l1;
+                    int i8 = s62Var.l1;
                     if (i8 >= 0) {
-                        i72Var.y0(i8);
-                        i72Var.l1 = -1;
+                        s62Var.z0(i8);
+                        s62Var.l1 = -1;
                         break;
                     }
                 }
                 break;
             case 26:
                 if (i == 1) {
-                    pm.x1(((ce2) obj).getParentActivity().getCurrentFocus());
+                    pm.x1(((hd2) obj).getParentActivity().getCurrentFocus());
                     break;
                 }
                 break;
             case 29:
                 if (i == 1) {
-                    pm.x1(((ig2) obj).getParentActivity().getCurrentFocus());
+                    pm.x1(((nf2) obj).getParentActivity().getCurrentFocus());
                     break;
                 }
                 break;
@@ -174,18 +174,18 @@ public final class x extends hc9 {
 
     /* JADX WARN: Code restructure failed: missing block: B:130:0x022f, code lost:
     
-        if (r0.M() != false) goto L111;
+        if (r0.N() != false) goto L111;
      */
-    @Override // hc9
+    @Override // p89
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void b(RecyclerView recyclerView, int i, int i2) {
-        poa poaVar;
+        sja sjaVar;
         int i3;
         int i4;
-        yj4 yj4Var;
-        xj5 xj5Var;
+        ei4 ei4Var;
+        zh5 zh5Var;
         byte b = this.a;
         int i5 = 0;
         boolean z = false;
@@ -195,7 +195,7 @@ public final class x extends hc9 {
                 ((a1) obj).f1(true);
                 break;
             case 1:
-                ((cf2) obj).run();
+                ((he2) obj).run();
                 break;
             case 2:
                 ((zc) obj).a();
@@ -203,7 +203,7 @@ public final class x extends hc9 {
             case 3:
                 tt ttVar = (tt) obj;
                 if (!ttVar.M && !ttVar.r && ttVar.d.M0() > ttVar.I - 2) {
-                    ttVar.i0();
+                    ttVar.h0();
                     break;
                 }
                 break;
@@ -237,19 +237,19 @@ public final class x extends hc9 {
                 }
                 break;
             case 6:
-                e40 e40Var = (e40) obj;
-                l86 l86Var = e40Var.r1;
-                e40Var.Q0();
-                e40Var.P0();
-                if (!e40Var.o1) {
-                    int K0 = l86Var.K0();
-                    if (e40Var.n2) {
+                d40 d40Var = (d40) obj;
+                h66 h66Var = d40Var.r1;
+                d40Var.Q0();
+                d40Var.P0();
+                if (!d40Var.o1) {
+                    int K0 = h66Var.K0();
+                    if (d40Var.n2) {
                         K0 = Math.max(0, K0 - 1);
                     }
-                    int abs = K0 != -1 ? Math.abs(l86Var.M0() - K0) + 1 : 0;
+                    int abs = K0 != -1 ? Math.abs(h66Var.M0() - K0) + 1 : 0;
                     int b2 = recyclerView.getAdapter().b();
                     MediaController.x();
-                    if (!oia.K0) {
+                    if (!yda.K0) {
                         if (K0 + abs > b2 - 10) {
                             MediaController.x().N();
                             break;
@@ -261,200 +261,200 @@ public final class x extends hc9 {
                 }
                 break;
             case 7:
-                xn0 xn0Var = (xn0) obj;
-                if (!xn0Var.a.canScrollVertically(1)) {
-                    if (TextUtils.isEmpty(xn0Var.w)) {
-                        xn0Var.e.d();
+                un0 un0Var = (un0) obj;
+                if (!un0Var.a.canScrollVertically(1)) {
+                    if (TextUtils.isEmpty(un0Var.w)) {
+                        un0Var.e.d();
                     } else {
-                        gb gbVar = xn0Var.f;
+                        gb gbVar = un0Var.f;
                         if (gbVar != null) {
                             gbVar.d();
                         }
                     }
                 }
-                if (xn0Var.a.M1) {
-                    pm.x1(xn0Var.fragmentView);
+                if (un0Var.a.M1) {
+                    pm.x1(un0Var.fragmentView);
                     break;
                 }
                 break;
             case 8:
-                sx1 sx1Var = (sx1) obj;
-                View m = sx1Var.c.getLayoutManager().m(0);
+                gx1 gx1Var = (gx1) obj;
+                View m = gx1Var.c.getLayoutManager().m(0);
                 float y = m != null ? m.getY() : 0.0f;
-                sx1Var.h = y >= 0.0f ? y : 0.0f;
-                sx1Var.b();
+                gx1Var.h = y >= 0.0f ? y : 0.0f;
+                gx1Var.b();
                 break;
             case 9:
-                fu0 fu0Var = (fu0) obj;
-                ct0 ct0Var = fu0Var.n;
+                cu0 cu0Var = (cu0) obj;
+                zs0 zs0Var = cu0Var.n;
                 if (!recyclerView.canScrollVertically(1)) {
-                    fu0Var.removeCallbacks(ct0Var);
-                    fu0Var.post(ct0Var);
+                    cu0Var.removeCallbacks(zs0Var);
+                    cu0Var.post(zs0Var);
                     break;
                 }
                 break;
             case 10:
-                ((cqa) obj).invalidate();
+                ((gla) obj).invalidate();
                 break;
             case 11:
-                ((m51) obj).t0();
+                ((g51) obj).u0();
                 break;
             case 12:
-                h81 h81Var = (h81) obj;
-                if (!h81Var.b.canScrollVertically(-1)) {
-                    poaVar = ((e) h81Var).simpleActionBar;
+                b81 b81Var = (b81) obj;
+                if (!b81Var.b.canScrollVertically(-1)) {
+                    sjaVar = ((e) b81Var).simpleActionBar;
                     break;
                 }
                 z = true;
-                zn0 zn0Var = h81Var.W;
-                if (zn0Var != null) {
-                    zn0Var.a(z, true);
+                wn0 wn0Var = b81Var.W;
+                if (wn0Var != null) {
+                    wn0Var.a(z, true);
                     break;
                 }
                 break;
             case 13:
-                ((q91) obj).B0();
+                ((k91) obj).C0();
                 break;
             case 14:
-                vg1 vg1Var = (vg1) obj;
-                vg1Var.w.invalidate();
-                if (i2 != 0 && vg1Var.W && !vg1Var.U && vg1Var.Q.getTag() == null) {
-                    AnimatorSet animatorSet = vg1Var.V;
+                pg1 pg1Var = (pg1) obj;
+                pg1Var.w.invalidate();
+                if (i2 != 0 && pg1Var.W && !pg1Var.U && pg1Var.Q.getTag() == null) {
+                    AnimatorSet animatorSet = pg1Var.V;
                     if (animatorSet != null) {
                         animatorSet.cancel();
                     }
-                    vg1Var.Q.setTag(1);
+                    pg1Var.Q.setTag(1);
                     AnimatorSet animatorSet2 = new AnimatorSet();
-                    vg1Var.V = animatorSet2;
+                    pg1Var.V = animatorSet2;
                     animatorSet2.setDuration(150L);
-                    vg1Var.V.playTogether(ObjectAnimator.ofFloat(vg1Var.Q, "alpha", 1.0f));
-                    vg1Var.V.addListener(new hz0(this, (byte) 4));
-                    vg1Var.V.start();
+                    pg1Var.V.playTogether(ObjectAnimator.ofFloat(pg1Var.Q, "alpha", 1.0f));
+                    pg1Var.V.addListener(new cz0(this, (byte) 4));
+                    pg1Var.V.start();
                 }
-                vg1Var.T0(true);
-                vg1Var.p1();
+                pg1Var.T0(true);
+                pg1Var.p1();
                 break;
             case 15:
-                mh1 mh1Var = (mh1) obj;
-                long j = mh1Var.V;
+                gh1 gh1Var = (gh1) obj;
+                long j = gh1Var.V;
                 while (true) {
-                    if (i5 < mh1Var.c.getChildCount()) {
-                        if (!(mh1Var.c.getChildAt(i5) instanceof zm4)) {
+                    if (i5 < gh1Var.c.getChildCount()) {
+                        if (!(gh1Var.c.getChildAt(i5) instanceof fl4)) {
                             i5++;
                         }
                     } else if (recyclerView.canScrollVertically(1)) {
                     }
                 }
-                i3 = ((e) mh1Var).currentAccount;
-                qu0.g(i3).d(j).a();
-                i4 = ((e) mh1Var).currentAccount;
-                qu0.g(i4).e(j).a();
+                i3 = ((e) gh1Var).currentAccount;
+                nu0.g(i3).d(j).a();
+                i4 = ((e) gh1Var).currentAccount;
+                nu0.g(i4).e(j).a();
                 break;
             case 17:
-                s12 s12Var = (s12) obj;
-                g12 g12Var = s12Var.K1;
-                if (i2 < 0 && recyclerView.getScrollState() == 2 && s12Var.V0 && s12Var.x0(recyclerView) && s12Var.H3 == null) {
-                    int currentItemTop = g12Var.getCurrentItemTop();
-                    int n0 = s12Var.n0(g12Var);
-                    if (currentItemTop != Integer.MAX_VALUE && currentItemTop > n0) {
+                f12 f12Var = (f12) obj;
+                t02 t02Var = f12Var.K1;
+                if (i2 < 0 && recyclerView.getScrollState() == 2 && f12Var.V0 && f12Var.y0(recyclerView) && f12Var.H3 == null) {
+                    int currentItemTop = t02Var.getCurrentItemTop();
+                    int o0 = f12Var.o0(t02Var);
+                    if (currentItemTop != Integer.MAX_VALUE && currentItemTop > o0) {
                         recyclerView.I0();
-                        recyclerView.scrollBy(0, currentItemTop - n0);
+                        recyclerView.scrollBy(0, currentItemTop - o0);
                         break;
                     }
                 }
                 break;
             case 18:
-                c22 c22Var = (c22) obj;
-                c22Var.d.q1(c22Var, i2);
+                p12 p12Var = (p12) obj;
+                p12Var.d.q1(p12Var, i2);
                 break;
             case 19:
-                q22 q22Var = (q22) obj;
-                if (q22Var.M.getChildCount() > 0) {
-                    q22Var.d.q1(q22Var, i2);
+                d22 d22Var = (d22) obj;
+                if (d22Var.M.getChildCount() > 0) {
+                    d22Var.d.q1(d22Var, i2);
                     break;
                 }
                 break;
             case 20:
-                f32 f32Var = (f32) obj;
-                f32Var.d.q1(f32Var, i2);
-                f32Var.g0();
+                s22 s22Var = (s22) obj;
+                s22Var.d.q1(s22Var, i2);
+                s22Var.h0();
                 break;
             case 21:
-                y32 y32Var = (y32) obj;
-                u22 u22Var = y32Var.T;
-                y32Var.d.q1(y32Var, i2);
-                y32Var.m0();
-                vb9 adapter = y32Var.N.getAdapter();
-                x32 x32Var = y32Var.S;
-                if (adapter == x32Var) {
-                    int K02 = u22Var.K0();
-                    int M0 = u22Var.M0();
+                l32 l32Var = (l32) obj;
+                h22 h22Var = l32Var.T;
+                l32Var.d.q1(l32Var, i2);
+                l32Var.n0();
+                d89 adapter = l32Var.N.getAdapter();
+                k32 k32Var = l32Var.S;
+                if (adapter == k32Var) {
+                    int K02 = h22Var.K0();
+                    int M0 = h22Var.M0();
                     int abs2 = Math.abs(M0 - K02) + 1;
                     int b3 = recyclerView.getAdapter().b();
                     if (abs2 > 0 && M0 >= b3 - 10) {
-                        x32 x32Var2 = x32Var.b0.S;
-                        if (!x32Var2.W && !x32Var2.Z && (yj4Var = x32Var.H) != null) {
-                            x32Var.Z(x32Var.y, x32Var.I, x32Var.J, yj4Var, x32Var.N, false);
+                        k32 k32Var2 = k32Var.b0.S;
+                        if (!k32Var2.W && !k32Var2.Z && (ei4Var = k32Var.H) != null) {
+                            k32Var.Z(k32Var.y, k32Var.I, k32Var.J, ei4Var, k32Var.N, false);
                             break;
                         }
                     }
                 }
                 break;
             case 22:
-                z32 z32Var = (z32) obj;
-                z32Var.d.q1(z32Var, i2);
-                z32Var.P.setTranslationY(Math.max(0, z32Var.getCurrentItemTop()));
+                m32 m32Var = (m32) obj;
+                m32Var.d.q1(m32Var, i2);
+                m32Var.P.setTranslationY(Math.max(0, m32Var.getCurrentItemTop()));
                 break;
             case 23:
-                i72 i72Var = (i72) obj;
-                u22 u22Var2 = i72Var.Q;
-                i72Var.d.q1(i72Var, i2);
-                a72 a72Var = i72Var.R;
-                if (a72Var != null && a72Var.s) {
-                    zhb delegate = a72Var.getDelegate();
-                    if (delegate instanceof in8) {
-                        pve pveVar = i72Var.O;
-                        View I = pveVar.I((in8) delegate);
-                        rc9 W = I == null ? null : pveVar.W(I);
+                s62 s62Var = (s62) obj;
+                h22 h22Var2 = s62Var.Q;
+                s62Var.d.q1(s62Var, i2);
+                l62 l62Var = s62Var.R;
+                if (l62Var != null && l62Var.s) {
+                    rcb delegate = l62Var.getDelegate();
+                    if (delegate instanceof jk8) {
+                        tve tveVar = s62Var.O;
+                        View I = tveVar.I((jk8) delegate);
+                        z89 W = I == null ? null : tveVar.W(I);
                         if (W != null) {
                             View view = W.a;
                             int b4 = W.b();
-                            if (a72Var.getDirection() == 0) {
-                                a72Var.setTranslationY((view.getY() - pm.M(166.0f)) + view.getMeasuredHeight());
+                            if (l62Var.getDirection() == 0) {
+                                l62Var.setTranslationY((view.getY() - pm.M(166.0f)) + view.getMeasuredHeight());
                             } else {
-                                a72Var.setTranslationY(view.getY());
+                                l62Var.setTranslationY(view.getY());
                             }
-                            if (b4 < u22Var2.K0() || b4 > u22Var2.M0()) {
-                                a72Var.f();
+                            if (b4 < h22Var2.K0() || b4 > h22Var2.M0()) {
+                                l62Var.f();
                             }
                         } else {
-                            a72Var.f();
+                            l62Var.f();
                         }
                     } else {
-                        a72Var.f();
+                        l62Var.f();
                     }
                 }
-                if (i2 != 0 && (xj5Var = i72Var.S) != null) {
-                    xj5Var.a();
+                if (i2 != 0 && (zh5Var = s62Var.S) != null) {
+                    zh5Var.a();
                     break;
                 }
                 break;
             case 24:
-                n72 n72Var = (n72) obj;
-                n72Var.d.q1(n72Var, i2);
-                n72Var.e0();
+                x62 x62Var = (x62) obj;
+                x62Var.d.q1(x62Var, i2);
+                x62Var.e0();
                 break;
             case 25:
-                c82 c82Var = (c82) obj;
-                c82Var.d.q1(c82Var, i2);
+                l72 l72Var = (l72) obj;
+                l72Var.d.q1(l72Var, i2);
                 break;
             case 27:
-                ((ie2) obj).c(true);
+                ((nd2) obj).c(true);
                 break;
             case 28:
-                we2 we2Var = (we2) obj;
-                if (we2Var.v1.L0() + 10 >= we2Var.p1.b()) {
-                    we2Var.F0();
+                be2 be2Var = (be2) obj;
+                if (be2Var.v1.L0() + 10 >= be2Var.p1.b()) {
+                    be2Var.G0();
                     break;
                 }
                 break;

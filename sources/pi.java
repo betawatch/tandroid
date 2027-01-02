@@ -1,58 +1,49 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.Components.FragmentContextView;
-import org.telegram.ui.PhotoViewer;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pi implements Runnable {
+public final /* synthetic */ class pi implements te {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wj5 b;
+    public final /* synthetic */ Context b;
 
-    public /* synthetic */ pi(wj5 wj5Var, byte b) {
+    public /* synthetic */ pi(Context context, byte b) {
         this.a = b;
-        this.b = wj5Var;
+        this.b = context;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // te
+    public final void r(bf bfVar, int i) {
         byte b = this.a;
-        wj5 wj5Var = this.b;
+        Context context = this.b;
         switch (b) {
             case 0:
-                pm.F2(wj5Var);
+                i4h.u(context, i21.g);
                 break;
             case 1:
-                pm.F2(wj5Var);
-                break;
+                try {
+                    context.startActivity(new Intent("android.settings.MANAGE_UNKNOWN_APP_SOURCES", Uri.parse("package:" + context.getPackageName())));
+                    break;
+                } catch (Exception e) {
+                    xc4.g(e, true);
+                }
             case 2:
-                pm.F2(wj5Var);
-                break;
-            case 3:
-                float[] fArr = FragmentContextView.Z0;
-                pm.F2(wj5Var);
-                break;
-            case 4:
-            case 7:
-                wj5Var.f(true);
-                break;
-            case 5:
-                wj5Var.B();
-                break;
-            case 6:
-                Drawable[] drawableArr = PhotoViewer.m9;
-                pm.F2(wj5Var);
-                break;
-            case 8:
-                pm.F2(wj5Var);
-                break;
-            case 9:
-                pm.F2(wj5Var);
-                break;
+                try {
+                    context.startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
+                    break;
+                } catch (Exception unused) {
+                    return;
+                }
             default:
-                pm.F2(wj5Var);
-                break;
+                try {
+                    context.startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
+                    break;
+                } catch (Exception unused2) {
+                    return;
+                }
         }
     }
 }

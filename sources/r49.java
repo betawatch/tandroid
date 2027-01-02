@@ -1,48 +1,65 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class r49 extends d49 {
-    public final /* synthetic */ t49 Q;
+public final class r49 extends d89 {
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Context d;
+    public final /* synthetic */ ave e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ w49 h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r49(t49 t49Var, Activity activity, int i, q49 q49Var) {
-        super(activity, i, q49Var);
-        this.Q = t49Var;
+    public r49(w49 w49Var, int i, Context context, ave aveVar, boolean z) {
+        this.h = w49Var;
+        this.c = i;
+        this.d = context;
+        this.e = aveVar;
+        this.f = z;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float height = getHeight();
-        t49 t49Var = this.Q;
-        float min = Math.min(height, t49Var.w - (getTranslationY() + getTop()));
-        n04 n04Var = t49Var.y;
-        if (n04Var != null) {
-            n04Var.K = min;
-        }
-        t49Var.O = min;
-        if (n04Var != null) {
-            n04Var.b0 = t49Var.s - n04Var.getLeft();
-        }
-        super.dispatchDraw(canvas);
+    @Override // d89
+    public final int b() {
+        w49 w49Var = this.h;
+        return w49Var.n.size() + ((w49Var.L.isEmpty() || rd7.w1(this.c).R3()) ? 0 : 1);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        t49 t49Var = this.Q;
-        h59 h59Var = t49Var.d;
-        if (h59Var == null || (h59Var.p1 <= 0.5f && h59Var.o1 <= 0.5f)) {
-            return super.dispatchTouchEvent(motionEvent);
+    @Override // d89
+    public final int d(int i) {
+        return i < this.h.n.size() ? 0 : 1;
+    }
+
+    @Override // d89
+    public final void t(z89 z89Var, int i) {
+        if (z89Var.f == 0) {
+            ((p49) z89Var.a).setUserReaction((lfc) this.h.n.get(i));
         }
-        if (motionEvent.getActionMasked() == 1) {
-            h59 h59Var2 = t49Var.d;
-            h59Var2.p1 = 0.0f;
-            h59Var2.invalidate();
+    }
+
+    @Override // d89
+    public final z89 x(ViewGroup viewGroup, int i) {
+        FrameLayout p49Var;
+        if (i != 0) {
+            w49 w49Var = this.h;
+            n47 n47Var = w49Var.N;
+            if (n47Var == null) {
+                w49Var.e();
+            } else if (n47Var.getParent() != null) {
+                ((ViewGroup) w49Var.N.getParent()).removeView(w49Var.N);
+            }
+            Context context = this.d;
+            p49Var = new FrameLayout(context);
+            View view = new View(context);
+            fwe.i(view, fwe.K(0.06f, eve.y8), this.e);
+            p49Var.addView(view, f2i.c(8.0f, -1));
+            p49Var.addView(w49Var.N, f2i.d(-1, -1.0f, 0, 0.0f, 8.0f, 0.0f, 0.0f));
+        } else {
+            p49Var = new p49(0, this.c, this.e, this.d, true, this.f);
         }
-        return true;
+        return new k79(p49Var);
     }
 }

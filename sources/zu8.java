@@ -1,40 +1,68 @@
 // default package
 
-import android.graphics.RectF;
-import java.util.List;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class zu8 {
+    public final double[] a = new double[16];
+    public final double[] b = new double[16];
+    public final double[] c = new double[16];
+    public final double[] d = new double[16];
+    public final double[] e = new double[16];
+    public final double[] f = new double[16];
+    public final double[] g = new double[16];
+    public final double[] h = new double[16];
+    public final double[] i = new double[16];
+    public final double[] j = new double[16];
+    public final boolean[] k = new boolean[16];
+    public final boolean[] l = new boolean[16];
+    public final double[] m = new double[16];
+    public final double[] n = new double[16];
+    public boolean o;
+    public double p;
+    public double q;
+    public double r;
+    public double s;
+    public double t;
+    public double u;
+    public double v;
+    public long w;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zu8 implements ni7, mu2 {
-    public final /* synthetic */ ProfileActivity a;
-    public final /* synthetic */ s8d b;
-
-    public /* synthetic */ zu8(ProfileActivity profileActivity, s8d s8dVar) {
-        this.a = profileActivity;
-        this.b = s8dVar;
-    }
-
-    @Override // mu2
-    public final void b() {
-        RectF rectF = ProfileActivity.o7;
-        this.a.d3(this.b);
-    }
-
-    @Override // ni7
-    public final void s(boolean z) {
-        RectF rectF = ProfileActivity.o7;
-        ProfileActivity profileActivity = this.a;
-        if (profileActivity.getParentLayout() != null) {
-            List fragmentStack = profileActivity.getParentLayout().getFragmentStack();
-            if (((fragmentStack == null || fragmentStack.size() < 2) ? null : (e) vp1.n(2, fragmentStack)) instanceof wu1) {
-                ((ActionBarLayout) profileActivity.getParentLayout()).a0(fragmentStack.size() - 2);
+    public zu8(long j) {
+        double a;
+        double d;
+        this.w = j;
+        for (int i = 0; i < 16; i++) {
+            double a2 = a() * 2.0d * 3.141592653589793d;
+            double sqrt = (Math.sqrt(a()) * 0.62d) + 0.15d;
+            boolean z = true;
+            boolean z2 = a() < 0.3d;
+            this.a[i] = Math.cos(a2) * sqrt;
+            this.b[i] = Math.sin(a2) * sqrt;
+            double[] dArr = this.e;
+            if (z2) {
+                a = a() * 0.03d;
+                d = 0.085d;
+            } else {
+                a = a() * 0.025d;
+                d = 0.055d;
             }
+            dArr[i] = a + d;
+            this.f[i] = a() * 2.0d * 3.141592653589793d;
+            this.g[i] = (a() - 0.5d) * 0.9d;
+            this.h[i] = (a() - 0.5d) * 0.5d;
+            this.i[i] = (a() * 0.5d) + 0.5d;
+            this.k[i] = i % 3 != 0;
+            this.j[i] = z2 ? 1.3d : 0.9d;
+            boolean[] zArr = this.l;
+            if (i % 2 != 0) {
+                z = false;
+            }
+            zArr[i] = z;
         }
-        profileActivity.Q1 = true;
-        profileActivity.finishFragment();
-        profileActivity.getNotificationCenter().k(ws7.L2, Long.valueOf(profileActivity.l1), this.b, profileActivity.I2, Boolean.valueOf(z));
+    }
+
+    public final double a() {
+        this.w = (this.w * 6364136223846793005L) + 1442695040888963407L;
+        return (r0 >>> 11) / 9.007199254740992E15d;
     }
 }

@@ -1,29 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class db0 extends b03 {
-    public final String a;
+public final class db0 {
+    public fb0 a;
+    public String b;
+    public String c;
+    public long d;
+    public byte e;
 
-    public db0(String str) {
-        this.a = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final eb0 a() {
+        fb0 fb0Var;
+        String str;
+        String str2;
+        if (this.e == 1 && (fb0Var = this.a) != null && (str = this.b) != null && (str2 = this.c) != null) {
+            return new eb0(fb0Var, str, str2, this.d);
         }
-        if (!(obj instanceof b03)) {
-            return false;
+        StringBuilder sb = new StringBuilder();
+        if (this.a == null) {
+            sb.append(" rolloutVariant");
         }
-        return this.a.equals(((db0) ((b03) obj)).a);
-    }
-
-    public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
-    }
-
-    public final String toString() {
-        return c50.k(new StringBuilder("Log{content="), this.a, "}");
+        if (this.b == null) {
+            sb.append(" parameterKey");
+        }
+        if (this.c == null) {
+            sb.append(" parameterValue");
+        }
+        if ((this.e & 1) == 0) {
+            sb.append(" templateVersion");
+        }
+        fce.b(sr2.o("Missing required properties:", sb));
+        return null;
     }
 }

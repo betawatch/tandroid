@@ -1,39 +1,52 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class kgc extends mfc {
-    public ArrayList<m1d> completions = new ArrayList<>();
-    public q1d todo;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class kgc extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public int flags;
+    public int forwards;
+    public xfc replies;
+    public int views;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messageMediaToDo";
+        return "messageViews";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
         int readInt32 = inputSerializedData.readInt32(z);
-        this.todo = (q1d) TLObject.TLdeserialize("todoList", 1236871718 != readInt32 ? null : new q1d(), inputSerializedData, readInt32, z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.completions = Vector.deserialize(inputSerializedData, new nkb((byte) 28), z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.views = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.forwards = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.replies = xfc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1974226924);
-        outputSerializedData.writeInt32(this.flags);
-        this.todo.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1163625789);
+        int flag = TLObject.setFlag(this.flags, 4, this.replies != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
         if (TLObject.hasFlag(this.flags, 1)) {
-            Vector.serialize(outputSerializedData, this.completions);
+            outputSerializedData.writeInt32(this.views);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.forwards);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.replies.serializeToStream(outputSerializedData);
         }
     }
 }

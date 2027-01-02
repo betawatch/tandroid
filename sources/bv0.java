@@ -1,70 +1,40 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ShapeDrawable;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class bv0 {
-    /* JADX WARN: Multi-variable type inference failed */
-    public static void a(Activity activity, int i, long j, long j2, bnb bnbVar, wu0 wu0Var) {
-        String str;
-        iqb iqbVar;
-        if (j2 >= 0) {
-            s8d b2 = gg7.w1(i).b2(Long.valueOf(j2));
-            str = iif.l(b2);
-            iqbVar = b2;
-        } else {
-            iqb O0 = gg7.w1(i).O0(Long.valueOf(-j2));
-            if (O0 == null) {
-                str = "";
-                iqbVar = O0;
-            } else {
-                str = O0.title;
-                iqbVar = O0;
-            }
+public final /* synthetic */ class bv0 implements xjf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sw0 b;
+    public final /* synthetic */ qw0 c;
+
+    public /* synthetic */ bv0(sw0 sw0Var, qw0 qw0Var, byte b) {
+        this.a = b;
+        this.b = sw0Var;
+        this.c = qw0Var;
+    }
+
+    @Override // xjf
+    public final void a(Object obj) {
+        byte b = this.a;
+        qw0 qw0Var = this.c;
+        sw0 sw0Var = this.b;
+        switch (b) {
+            case 0:
+                sw0Var.u(qw0Var, "location_requested", (JSONObject) obj);
+                break;
+            case 1:
+                sw0Var.u(qw0Var, "location_requested", (JSONObject) obj);
+                break;
+            default:
+                if (!((Boolean) obj).booleanValue()) {
+                    sw0Var.u(qw0Var, "home_screen_failed", sw0.x("UNSUPPORTED", "error"));
+                    break;
+                } else {
+                    sw0Var.u(qw0Var, "home_screen_added", null);
+                    break;
+                }
         }
-        FrameLayout frameLayout = new FrameLayout(activity);
-        FrameLayout frameLayout2 = new FrameLayout(activity);
-        int M = pm.M(28.0f);
-        int M2 = pm.M(28.0f);
-        int i2 = ave.Li;
-        ShapeDrawable a0 = ave.a0(M, M2, ave.v0(null, i2, false));
-        xve M3 = bwe.M(i2);
-        frameLayout2.setBackground(a0);
-        bwe.j(frameLayout2, a0, M3, null, null);
-        wf0 wf0Var = new wf0(activity);
-        wf0Var.setRoundRadius(pm.M(28.0f));
-        nd0 nd0Var = new nd0((wue) null);
-        nd0Var.n(iqbVar);
-        wf0Var.g(iqbVar, nd0Var);
-        frameLayout2.addView(wf0Var, g2i.e(28, 28, 51));
-        wf0 wf0Var2 = new wf0(activity);
-        wf0Var2.setEmojiColorFilter(new PorterDuffColorFilter(ave.v0(null, ave.t9, false), PorterDuff.Mode.SRC_IN));
-        wf0Var2.setAnimatedEmojiDrawable(en.m(i, bnbVar.icon, null, 3));
-        frameLayout2.addView(wf0Var2, g2i.d(20, 20.0f, 19, 34.0f, 0.0f, 0.0f, 0.0f));
-        kpa kpaVar = new kpa(activity);
-        bwe.W(kpaVar, ave.d5, null);
-        kpaVar.setTextSize(13);
-        kpaVar.setEllipsizeByGradient(true);
-        kpaVar.l(str, false);
-        kpaVar.setWidthWrapContent(true);
-        frameLayout2.addView(kpaVar, g2i.d(-2, -2.0f, 19, 57.0f, 0.0f, 10.0f, 0.0f));
-        frameLayout.addView(frameLayout2, g2i.d(-2, -2.0f, 17, 16.0f, 0.0f, 16.0f, 0.0f));
-        boolean[] zArr = new boolean[1];
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-        String M0 = rf6.M0(2131752940, null);
-        bf bfVar = alertDialog$Builder.a;
-        bfVar.V = M0;
-        bfVar.X = rf6.M0(j2 >= 0 ? 2131752941 : 2131752942, null);
-        alertDialog$Builder.n(frameLayout);
-        alertDialog$Builder.g(rf6.M0(2131752532, null), null);
-        alertDialog$Builder.j(rf6.M0(2131745852, null), new zu0(zArr, i, j, j2, wu0Var));
-        alertDialog$Builder.c(-1);
-        alertDialog$Builder.o();
     }
 }

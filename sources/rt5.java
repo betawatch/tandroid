@@ -1,67 +1,242 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.SystemClock;
-import com.google.android.gms.tasks.Task;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
+import j$.lang.Iterable$-CC;
+import j$.util.Collection;
+import j$.util.List;
+import j$.util.Spliterator;
+import j$.util.Spliterators;
+import j$.util.stream.Stream;
+import java.io.Serializable;
+import java.util.AbstractList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.RandomAccess;
+import java.util.function.Consumer;
+import java.util.function.IntFunction;
+import java.util.function.Predicate;
+import java.util.function.UnaryOperator;
+import java.util.stream.Stream;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class rt5 {
-    public volatile Bitmap a;
+public final class rt5 extends AbstractList implements RandomAccess, Serializable, List {
+    public final int[] a;
     public final int b;
     public final int c;
-    public final int d;
 
-    public rt5(int i, Bitmap bitmap) {
-        z6i.h(bitmap);
-        this.a = bitmap;
-        this.b = bitmap.getWidth();
-        this.c = bitmap.getHeight();
-        boolean z = true;
-        if (i != 0 && i != 90 && i != 180 && i != 270) {
-            z = false;
-        }
-        z6i.a("Invalid rotation. Only 0, 90, 180, 270 are supported currently.", z);
-        this.d = i;
+    public rt5(int i, int i2, int[] iArr) {
+        this.a = iArr;
+        this.b = i;
+        this.c = i2;
     }
 
-    public static rt5 a(int i, Bitmap bitmap) {
-        nei b;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        rt5 rt5Var = new rt5(i, bitmap);
-        int height = bitmap.getHeight();
-        int width = bitmap.getWidth();
-        int allocationByteCount = bitmap.getAllocationByteCount();
-        synchronized (ifi.class) {
-            b = ifi.b(new sdi());
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        if (!(obj instanceof Integer)) {
+            return false;
         }
-        long elapsedRealtime2 = SystemClock.elapsedRealtime() - elapsedRealtime;
-        dzh dzhVar = dzh.b;
-        Task task = b.e;
-        long elapsedRealtime3 = SystemClock.elapsedRealtime();
-        HashMap hashMap = b.i;
-        if (hashMap.get(dzhVar) != null && elapsedRealtime3 - ((Long) hashMap.get(dzhVar)).longValue() <= 30000) {
-            return rt5Var;
+        int intValue = ((Integer) obj).intValue();
+        int i = this.b;
+        while (true) {
+            if (i >= this.c) {
+                i = -1;
+                break;
+            }
+            if (this.a[i] == intValue) {
+                break;
+            }
+            i++;
         }
-        hashMap.put(dzhVar, Long.valueOf(elapsedRealtime3));
-        xf4 xf4Var = new xf4();
-        xf4Var.c = wwh.b;
-        xf4Var.b = xxh.b;
-        xf4Var.d = Integer.valueOf(allocationByteCount & ConnectionsManager.DEFAULT_DATACENTER_ID);
-        xf4Var.f = Integer.valueOf(height & ConnectionsManager.DEFAULT_DATACENTER_ID);
-        xf4Var.e = Integer.valueOf(width & ConnectionsManager.DEFAULT_DATACENTER_ID);
-        xf4Var.a = Long.valueOf(elapsedRealtime2 & Long.MAX_VALUE);
-        xf4Var.h = Integer.valueOf(i & ConnectionsManager.DEFAULT_DATACENTER_ID);
-        gyh gyhVar = new gyh(xf4Var);
-        qqf qqfVar = new qqf((byte) 23);
-        qqfVar.d = gyhVar;
-        mqg mqgVar = new mqg();
-        mqgVar.b = new rlf();
-        mqgVar.a = qqfVar;
-        rfi.k();
-        emg.a(1, new ty1(b, mqgVar, task.isSuccessful() ? (String) task.getResult() : j66.c.a(b.g)));
-        return rt5Var;
+        return i != -1;
+    }
+
+    @Override // java.util.AbstractList, java.util.Collection, java.util.List
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof rt5)) {
+            return super.equals(obj);
+        }
+        rt5 rt5Var = (rt5) obj;
+        int size = size();
+        if (rt5Var.size() != size) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            if (this.a[this.b + i] != rt5Var.a[rt5Var.b + i]) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // java.lang.Iterable, j$.util.Collection
+    public final /* synthetic */ void forEach(Consumer consumer) {
+        Iterable$-CC.$default$forEach(this, consumer);
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object get(int i) {
+        d7i.j(i, size());
+        return Integer.valueOf(this.a[this.b + i]);
+    }
+
+    @Override // java.util.AbstractList, java.util.Collection, java.util.List
+    public final int hashCode() {
+        int i = 1;
+        for (int i2 = this.b; i2 < this.c; i2++) {
+            i = (i * 31) + this.a[i2];
+        }
+        return i;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final int indexOf(Object obj) {
+        if (obj instanceof Integer) {
+            int intValue = ((Integer) obj).intValue();
+            int i = this.b;
+            int i2 = i;
+            while (true) {
+                if (i2 >= this.c) {
+                    i2 = -1;
+                    break;
+                }
+                if (this.a[i2] == intValue) {
+                    break;
+                }
+                i2++;
+            }
+            if (i2 >= 0) {
+                return i2 - i;
+            }
+        }
+        return -1;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean isEmpty() {
+        return false;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final int lastIndexOf(Object obj) {
+        int i;
+        if (obj instanceof Integer) {
+            int intValue = ((Integer) obj).intValue();
+            int i2 = this.c;
+            while (true) {
+                i2--;
+                i = this.b;
+                if (i2 < i) {
+                    i2 = -1;
+                    break;
+                }
+                if (this.a[i2] == intValue) {
+                    break;
+                }
+            }
+            if (i2 >= 0) {
+                return i2 - i;
+            }
+        }
+        return -1;
+    }
+
+    @Override // java.util.Collection
+    public final /* synthetic */ Stream parallelStream() {
+        return Stream.Wrapper.convert(parallelStream());
+    }
+
+    @Override // java.util.Collection, j$.util.Collection
+    public final /* synthetic */ boolean removeIf(Predicate predicate) {
+        return Collection.-CC.$default$removeIf(this, predicate);
+    }
+
+    @Override // java.util.List, j$.util.List
+    public final /* synthetic */ void replaceAll(UnaryOperator unaryOperator) {
+        List.-CC.$default$replaceAll(this, unaryOperator);
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object set(int i, Object obj) {
+        Integer num = (Integer) obj;
+        d7i.j(i, size());
+        int i2 = this.b + i;
+        int[] iArr = this.a;
+        int i3 = iArr[i2];
+        num.getClass();
+        iArr[i2] = num.intValue();
+        return Integer.valueOf(i3);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c - this.b;
+    }
+
+    @Override // java.util.List, j$.util.List
+    public final /* synthetic */ void sort(Comparator comparator) {
+        List.-CC.$default$sort(this, comparator);
+    }
+
+    @Override // java.util.Collection, java.lang.Iterable, java.util.List, j$.util.List, j$.util.Collection
+    public final Spliterator spliterator() {
+        return Spliterators.spliterator(this.a, this.b, this.c, 0);
+    }
+
+    @Override // java.util.Collection
+    public final /* synthetic */ java.util.stream.Stream stream() {
+        return Stream.Wrapper.convert(stream());
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final java.util.List subList(int i, int i2) {
+        d7i.n(i, i2, size());
+        if (i == i2) {
+            return Collections.EMPTY_LIST;
+        }
+        int i3 = this.b;
+        return new rt5(i + i3, i3 + i2, this.a);
+    }
+
+    @Override // java.util.Collection, j$.util.Collection
+    public final /* synthetic */ Object[] toArray(IntFunction intFunction) {
+        Object[] array;
+        array = toArray((Object[]) intFunction.apply(0));
+        return array;
+    }
+
+    @Override // java.util.AbstractCollection
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(size() * 5);
+        sb.append('[');
+        int[] iArr = this.a;
+        int i = this.b;
+        sb.append(iArr[i]);
+        while (true) {
+            i++;
+            if (i >= this.c) {
+                sb.append(']');
+                return sb.toString();
+            }
+            sb.append(", ");
+            sb.append(iArr[i]);
+        }
+    }
+
+    @Override // java.util.Collection, j$.util.Collection
+    public final /* synthetic */ j$.util.stream.Stream parallelStream() {
+        return Collection.-CC.$default$parallelStream(this);
+    }
+
+    @Override // java.util.Collection, j$.util.Collection
+    public final /* synthetic */ j$.util.stream.Stream stream() {
+        return Collection.-CC.$default$stream(this);
+    }
+
+    @Override // java.util.Collection, java.lang.Iterable, java.util.List
+    public final /* synthetic */ java.util.Spliterator spliterator() {
+        return Spliterator.Wrapper.convert(spliterator());
     }
 }

@@ -1,51 +1,30 @@
 // default package
 
-import android.database.DataSetObservable;
-import android.database.DataSetObserver;
-import android.view.View;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class y08 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a18 b;
+    public final /* synthetic */ xy c;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class y08 {
-    public final DataSetObservable a = new DataSetObservable();
-    public DataSetObserver b;
-
-    public void a(erf erfVar, Object obj) {
-        erfVar.removeView((View) obj);
+    public /* synthetic */ y08(a18 a18Var, xy xyVar, byte b) {
+        this.a = b;
+        this.b = a18Var;
+        this.c = xyVar;
     }
 
-    public abstract int b();
-
-    public int c(Object obj) {
-        return -1;
-    }
-
-    public CharSequence d(int i) {
-        return null;
-    }
-
-    public abstract Object e(erf erfVar, int i);
-
-    public boolean f(View view, Object obj) {
-        return view == obj;
-    }
-
-    public void g() {
-        synchronized (this) {
-            DataSetObserver dataSetObserver = this.b;
-            if (dataSetObserver != null) {
-                dataSetObserver.onChanged();
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        xy xyVar = this.c;
+        a18 a18Var = this.b;
+        switch (b) {
+            case 0:
+                a18Var.p(xyVar, true);
+                break;
+            default:
+                a18Var.f.f(new y08(a18Var, xyVar, (byte) 0));
+                break;
         }
-        this.a.notifyChanged();
-    }
-
-    public final void i(DataSetObserver dataSetObserver) {
-        synchronized (this) {
-            this.b = dataSetObserver;
-        }
-    }
-
-    public void h(int i) {
     }
 }

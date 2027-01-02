@@ -1,93 +1,58 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ir6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Object e;
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ ut6 b;
+    public final /* synthetic */ gg7 c;
+    public final /* synthetic */ a9c d;
 
-    public /* synthetic */ ir6(Object obj, int i, long j, int i2, byte b) {
-        this.a = b;
-        this.e = obj;
-        this.b = i;
-        this.c = j;
-        this.d = i2;
+    public /* synthetic */ ir6(ut6 ut6Var, gg7 gg7Var, a9c a9cVar) {
+        this.b = ut6Var;
+        this.c = gg7Var;
+        this.d = a9cVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        a9c a9cVar = this.d;
+        gg7 gg7Var = this.c;
+        ut6 ut6Var = this.b;
+        switch (b) {
             case 0:
-                MediaController mediaController = (MediaController) this.e;
-                int i = this.b;
-                long j = this.c;
-                int i2 = this.d;
-                ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                mediaController.A1 = null;
-                if (mediaController.B1) {
-                    MediaController.h0(true);
-                    TLRPC.TL_document tL_document = new TLRPC.TL_document();
-                    mediaController.h1 = tL_document;
-                    tL_document.file_reference = new byte[0];
-                    tL_document.dc_id = TLObject.FLAG_31;
-                    tL_document.id = oia.p();
-                    mediaController.h1.user_id = zhf.h(i).e();
-                    mediaController.h1.mime_type = "audio/ogg";
-                    oia.z();
-                    try {
-                        mediaController.z1 = new q40(a.b, le4.B(1), new pr6(mediaController));
-                        e50 e50Var = mediaController.z1.b;
-                        e50Var.getClass();
-                        e50.s();
-                        if (e50Var.G != 1 || !e50Var.g()) {
-                            throw new IllegalStateException("Unable to start AudioRecorderV2");
-                        }
-                        e50Var.h.b("start requested");
-                        e50Var.d();
-                        e50Var.u(2);
-                        e50Var.w(0L, -1L, null);
-                        if (n21.a) {
-                            qe4.b("AudioRecorderV2 selected: account=" + i + ", dialog=" + j + ", guid=" + i2);
-                            return;
-                        }
-                        return;
-                    } catch (Exception e) {
-                        qe4.e("AudioRecorderV2 failed", e);
-                        ws7.f(mediaController.j1).k(ws7.o2, Integer.valueOf(mediaController.i1));
-                        mediaController.s(false);
-                        return;
-                    }
-                }
-                return;
-            case 1:
-                wi7 wi7Var = (wi7) this.e;
-                int i3 = this.b;
-                long j2 = this.c;
-                int i4 = this.d;
-                try {
-                    SQLiteDatabase sQLiteDatabase = wi7Var.b;
-                    Locale locale = Locale.US;
-                    sQLiteDatabase.executeFast("UPDATE OR REPLACE widget_state SET mid = " + i3 + " WHERE uid = " + j2 + " AND mid = " + i4).stepThis().dispose();
-                    wi7Var.b.executeFast("UPDATE OR REPLACE widget_heights SET mid = " + i3 + " WHERE uid = " + j2 + " AND mid = " + i4).stepThis().dispose();
-                    return;
-                } catch (Exception e2) {
-                    wi7Var.p(e2, true);
-                    return;
-                }
+                ut6Var.getNotificationCenter().k(72, a9cVar, gg7Var);
+                break;
             default:
-                ((bze) this.e).e(this.b, this.d, this.c);
-                return;
+                xj6 xj6Var = ut6Var.E1;
+                HashMap hashMap = ut6Var.D1;
+                a9c a9cVar2 = (a9c) hashMap.get(gg7Var);
+                hashMap.put(gg7Var, a9cVar);
+                xj6 xj6Var2 = ut6Var.C1;
+                ArrayList arrayList = (ArrayList) xj6Var2.f(gg7Var.a);
+                if (arrayList == null) {
+                    arrayList = new ArrayList();
+                }
+                arrayList.add(a9cVar);
+                xj6Var2.k(gg7Var.a, arrayList);
+                if (n57.w0(a9cVar) == 0) {
+                    if (a9cVar2 != null) {
+                        xj6Var.e(a9cVar2.id);
+                    }
+                    xj6Var.k(a9cVar.id, gg7Var);
+                }
+                ut6Var.getNotificationCenter().k(72, a9cVar, gg7Var);
+                break;
         }
+    }
+
+    public /* synthetic */ ir6(ut6 ut6Var, a9c a9cVar, gg7 gg7Var) {
+        this.b = ut6Var;
+        this.d = a9cVar;
+        this.c = gg7Var;
     }
 }

@@ -7,52 +7,30 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class ane extends TLMethod {
-    public ArrayList<Integer> add_stories;
-    public int album_id;
-    public ArrayList<Integer> delete_stories;
-    private int flags;
-    public ArrayList<Integer> order;
-    public h4c peer;
-    public String title;
+    public ArrayList<Integer> id = new ArrayList<>();
+    public String message;
+    public byte[] option;
+    public r2c peer;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return c0d.a(inputSerializedData, i, z);
+        return arc.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "stories.updateAlbum";
+        return "stories.report";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1582455222);
-        int flag = TLObject.setFlag(this.flags, 1, this.title != null);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.delete_stories != null);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.add_stories != null);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 8, this.order != null);
-        this.flags = flag4;
-        outputSerializedData.writeInt32(flag4);
+        outputSerializedData.writeInt32(433646405);
         this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.album_id);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.title);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            Vector.serializeInt(outputSerializedData, this.delete_stories);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            Vector.serializeInt(outputSerializedData, this.add_stories);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            Vector.serializeInt(outputSerializedData, this.order);
-        }
+        Vector.serializeInt(outputSerializedData, this.id);
+        outputSerializedData.writeByteArray(this.option);
+        outputSerializedData.writeString(this.message);
     }
 }

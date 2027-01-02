@@ -16,13 +16,12 @@ import java.util.ArrayList;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.video.VideoPlayerHolderBase;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.RadialProgress2;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class cx extends FrameLayout implements js3, zse {
+public final class cx extends FrameLayout implements ar3, ete {
     public static final /* synthetic */ int c0 = 0;
     public int H;
     public int I;
@@ -32,23 +31,23 @@ public final class cx extends FrameLayout implements js3, zse {
     public int M;
     public boolean N;
     public final int O;
-    public wlc P;
+    public okc P;
     public dx Q;
-    public wjc R;
-    public TLRPC.Document S;
+    public oic R;
+    public dsb S;
     public boolean T;
     public boolean U;
     public boolean V;
     public boolean W;
-    public final gm5 a;
-    public r77 a0;
-    public final iy b;
+    public final ik5 a;
+    public f57 a0;
+    public final hy b;
     public boolean b0;
     public gx c;
     public gx d;
     public final ImageReceiver e;
     public final FrameLayout f;
-    public final ny h;
+    public final my h;
     public final TextureView n;
     public final RadialProgress2 r;
     public final ov s;
@@ -57,10 +56,10 @@ public final class cx extends FrameLayout implements js3, zse {
     public int y;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public cx(Context context, gm5 gm5Var, iy iyVar, int i) {
+    public cx(Context context, ik5 ik5Var, hy hyVar, int i) {
         super(context);
-        this.a = gm5Var;
-        this.b = iyVar;
+        this.a = ik5Var;
+        this.b = hyVar;
         setWillNotDraw(false);
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.e = imageReceiver;
@@ -71,21 +70,21 @@ public final class cx extends FrameLayout implements js3, zse {
         this.r = radialProgress2;
         radialProgress2.d = -1;
         radialProgress2.setColors(1711276032, 2130706432, -1, -2500135);
-        this.O = ls3.q(((l) gm5Var).b0).k();
-        ov ovVar = new ov(context, gm5Var, iyVar, 1);
+        this.O = cr3.q(((l) ik5Var).b0).k();
+        ov ovVar = new ov(context, ik5Var, hyVar, 1);
         this.s = ovVar;
-        ny nyVar = new ny(context);
-        this.h = nyVar;
-        nyVar.setResizeMode(0);
+        my myVar = new my(context);
+        this.h = myVar;
+        myVar.setResizeMode(0);
         TextureView textureView = new TextureView(context);
         this.n = textureView;
         textureView.setOpaque(false);
         FrameLayout frameLayout = new FrameLayout(getContext());
         this.f = frameLayout;
-        nyVar.addView(textureView, g2i.e(-1, -2, 1));
-        frameLayout.addView(nyVar, g2i.e(-1, -1, 17));
-        addView(frameLayout, g2i.c(-2.0f, -1));
-        addView(ovVar, g2i.c(-2.0f, -1));
+        myVar.addView(textureView, f2i.e(-1, -2, 1));
+        frameLayout.addView(myVar, f2i.e(-1, -1, 17));
+        addView(frameLayout, f2i.c(-2.0f, -1));
+        addView(ovVar, f2i.c(-2.0f, -1));
     }
 
     private int getIconForCurrentState() {
@@ -102,13 +101,13 @@ public final class cx extends FrameLayout implements js3, zse {
         return i == 3 ? 0 : 4;
     }
 
-    @Override // js3
-    public final void G(boolean z) {
+    @Override // ar3
+    public final void F(boolean z) {
         e(false);
     }
 
-    @Override // js3
-    public final void S(String str) {
+    @Override // ar3
+    public final void T(String str) {
         this.r.n(true, 1.0f);
         if (!this.T) {
             e(true);
@@ -127,11 +126,11 @@ public final class cx extends FrameLayout implements js3, zse {
             this.W = false;
             radialProgress2.n(false, 0.0f);
             boolean z = this.T;
-            iy iyVar = this.b;
+            hy hyVar = this.b;
             if (z) {
-                imageReceiver.X(tq5.c(this.S), null, tq5.d(le4.y(this.S.thumbs, 40, false, null, false), this.S), "80_80_b", null, this.S.size, null, iyVar.I, 1);
+                imageReceiver.X(vo5.b(this.S), null, vo5.c(sc4.y(this.S.thumbs, 40, false, null, false), this.S), "80_80_b", null, this.S.size, null, hyVar.I, 1);
             } else {
-                le4.I(i).a0(this.S, iyVar.I, 1, 1);
+                sc4.I(i).a0(this.S, hyVar.I, 1, 1);
             }
             this.M = 1;
             radialProgress2.setIcon(getIconForCurrentState(), true, true);
@@ -152,37 +151,37 @@ public final class cx extends FrameLayout implements js3, zse {
         if (this.T) {
             imageReceiver.c();
         } else {
-            le4.I(i).g(this.S);
+            sc4.I(i).g(this.S);
         }
         this.M = 0;
         radialProgress2.setIcon(getIconForCurrentState(), false, true);
         invalidate();
     }
 
-    public final void b(wlc wlcVar, dx dxVar, boolean z, boolean z2) {
-        gm5 gm5Var;
+    public final void b(okc okcVar, dx dxVar, boolean z, boolean z2) {
+        ik5 ik5Var;
         VideoPlayerHolderBase videoPlayerHolderBase;
-        wlc wlcVar2 = this.P;
-        if (wlcVar2 != null && (videoPlayerHolderBase = (gm5Var = this.a).x) != null && gm5Var.y == this) {
-            bm6 bm6Var = gm5Var.H;
-            long j = wlcVar2.video_id;
+        okc okcVar2 = this.P;
+        if (okcVar2 != null && (videoPlayerHolderBase = (ik5Var = this.a).x) != null && ik5Var.y == this) {
+            xj6 xj6Var = ik5Var.H;
+            long j = okcVar2.video_id;
             dx a = dx.a(videoPlayerHolderBase, this);
             this.Q = a;
-            bm6Var.k(j, a);
+            xj6Var.k(j, a);
         }
-        this.P = wlcVar;
+        this.P = okcVar;
         this.Q = dxVar;
-        TLRPC.Document document = null;
+        dsb dsbVar = null;
         this.R = null;
         this.U = z;
-        iy iyVar = this.b;
-        if (iyVar != null) {
-            document = hy.b(iyVar.I, wlcVar.video_id);
-            this.S = document;
+        hy hyVar = this.b;
+        if (hyVar != null) {
+            dsbVar = gy.b(hyVar.I, okcVar.video_id);
+            this.S = dsbVar;
         } else {
             this.S = null;
         }
-        this.T = z77.Y4(document) || z77.G3(this.S, false);
+        this.T = n57.Y4(dsbVar) || n57.F3(this.S, false);
         this.x = z2;
         this.s.setVisibility(4);
         e(false);
@@ -221,17 +220,17 @@ public final class cx extends FrameLayout implements js3, zse {
         }
         if (this.b0) {
             this.b0 = false;
-            wlc wlcVar = this.P;
-            gm5 gm5Var = this.a;
-            if (wlcVar != null && (videoPlayerHolderBase = gm5Var.x) != null && gm5Var.y == this) {
-                bm6 bm6Var = gm5Var.H;
-                long j = wlcVar.video_id;
+            okc okcVar = this.P;
+            ik5 ik5Var = this.a;
+            if (okcVar != null && (videoPlayerHolderBase = ik5Var.x) != null && ik5Var.y == this) {
+                xj6 xj6Var = ik5Var.H;
+                long j = okcVar.video_id;
                 dx a = dx.a(videoPlayerHolderBase, this);
                 c(a);
-                bm6Var.k(j, a);
+                xj6Var.k(j, a);
             }
             imageReceiver.J();
-            ls3.q(((l) gm5Var).b0).v(this);
+            cr3.q(((l) ik5Var).b0).v(this);
         }
     }
 
@@ -242,12 +241,12 @@ public final class cx extends FrameLayout implements js3, zse {
 
     public final void e(boolean z) {
         int i = ((l) this.a).b0;
-        String t = le4.t(null, this.S);
-        le4.I(i);
-        File L = le4.L(this.S);
-        le4.I(i);
+        String t = sc4.t(null, this.S);
+        sc4.I(i);
+        File L = sc4.L(this.S);
+        sc4.I(i);
         boolean z2 = true;
-        boolean z3 = L.exists() || le4.M(this.S, null, true, true).exists();
+        boolean z3 = L.exists() || sc4.M(this.S, null, true, true).exists();
         boolean isEmpty = TextUtils.isEmpty(t);
         RadialProgress2 radialProgress2 = this.r;
         if (isEmpty) {
@@ -255,7 +254,7 @@ public final class cx extends FrameLayout implements js3, zse {
             return;
         }
         if (z3) {
-            ls3.q(i).v(this);
+            cr3.q(i).v(this);
             if (this.T) {
                 this.M = -1;
             } else {
@@ -263,13 +262,13 @@ public final class cx extends FrameLayout implements js3, zse {
             }
             radialProgress2.setIcon(getIconForCurrentState(), false, z);
         } else {
-            ls3.q(i).a(t, null, this);
+            cr3.q(i).a(t, null, this);
             dx dxVar = this.Q;
             float f = 0.0f;
             if (dxVar == null || dxVar.b == null) {
-                if (le4.I(i).V(t)) {
+                if (sc4.I(i).V(t)) {
                     this.M = 1;
-                    Float s = sq5.z().s(t);
+                    Float s = uo5.z().s(t);
                     if (s != null) {
                         f = s.floatValue();
                     }
@@ -290,15 +289,11 @@ public final class cx extends FrameLayout implements js3, zse {
         invalidate();
     }
 
-    @Override // zse
-    public final void f(ArrayList arrayList) {
-        gx gxVar = this.c;
-        if (gxVar != null) {
-            arrayList.add(gxVar);
-        }
-        gx gxVar2 = this.d;
-        if (gxVar2 != null) {
-            arrayList.add(gxVar2);
+    @Override // ar3
+    public final void f(long j, long j2) {
+        this.r.n(true, Math.min(1.0f, j / j2));
+        if (this.M != 1) {
+            e(true);
         }
     }
 
@@ -306,7 +301,7 @@ public final class cx extends FrameLayout implements js3, zse {
         return this.s;
     }
 
-    public wlc getCurrentBlock() {
+    public okc getCurrentBlock() {
         return this.P;
     }
 
@@ -314,7 +309,7 @@ public final class cx extends FrameLayout implements js3, zse {
         return this.e;
     }
 
-    @Override // js3
+    @Override // ar3
     public int getObserverTag() {
         return this.O;
     }
@@ -323,11 +318,15 @@ public final class cx extends FrameLayout implements js3, zse {
         return this.n;
     }
 
-    @Override // js3
-    public final void i(long j, long j2) {
-        this.r.n(true, Math.min(1.0f, j / j2));
-        if (this.M != 1) {
-            e(true);
+    @Override // ete
+    public final void i(ArrayList arrayList) {
+        gx gxVar = this.c;
+        if (gxVar != null) {
+            arrayList.add(gxVar);
+        }
+        gx gxVar2 = this.d;
+        if (gxVar2 != null) {
+            arrayList.add(gxVar2);
         }
     }
 
@@ -351,11 +350,11 @@ public final class cx extends FrameLayout implements js3, zse {
         d();
         gx gxVar = this.c;
         if (gxVar != null) {
-            gxVar.h(this);
+            gxVar.f(this);
         }
         gx gxVar2 = this.d;
         if (gxVar2 != null) {
-            gxVar2.h(this);
+            gxVar2.f(this);
         }
     }
 
@@ -368,12 +367,12 @@ public final class cx extends FrameLayout implements js3, zse {
             }
             imageReceiver.g(canvas);
             gx gxVar = this.c;
-            gm5 gm5Var = this.a;
+            ik5 ik5Var = this.a;
             int i = 0;
             if (gxVar != null) {
                 canvas.save();
                 canvas.translate(this.y, this.H);
-                l.s(gm5Var, canvas, this, 0);
+                l.s(ik5Var, canvas, this, 0);
                 this.c.d(canvas, this);
                 canvas.restore();
                 i = 1;
@@ -381,11 +380,11 @@ public final class cx extends FrameLayout implements js3, zse {
             if (this.d != null) {
                 canvas.save();
                 canvas.translate(this.y, this.H + this.I);
-                l.s(gm5Var, canvas, this, i);
+                l.s(ik5Var, canvas, this, i);
                 this.d.d(canvas, this);
                 canvas.restore();
             }
-            l.r(canvas, gm5Var, this.P, getMeasuredHeight());
+            l.r(canvas, ik5Var, this.P, getMeasuredHeight());
             super.onDraw(canvas);
             if (imageReceiver.U0) {
                 this.r.draw(canvas);
@@ -397,7 +396,7 @@ public final class cx extends FrameLayout implements js3, zse {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(rf6.M0(2131753886, null));
+        StringBuilder sb = new StringBuilder(md6.M0(2131753886, null));
         if (this.c != null) {
             sb.append(", ");
             sb.append(this.c.d.getText());
@@ -414,12 +413,12 @@ public final class cx extends FrameLayout implements js3, zse {
     public final void onMeasure(int i, int i2) {
         int i3;
         int i4;
-        wlc wlcVar;
+        okc okcVar;
         int M;
         int i5;
         int i6;
         int i7;
-        iy iyVar;
+        hy hyVar;
         boolean z;
         float f;
         int i8;
@@ -443,10 +442,10 @@ public final class cx extends FrameLayout implements js3, zse {
                 i3 = size;
                 i4 = 0;
                 int i13 = ((l) this.a).b0;
-                wlcVar = this.P;
+                okcVar = this.P;
                 ImageReceiver imageReceiver = this.e;
-                if (wlcVar != null) {
-                    if (b != 0 || (i11 = wlcVar.level) <= 0) {
+                if (okcVar != null) {
+                    if (b != 0 || (i11 = okcVar.level) <= 0) {
                         this.y = pm.M(18.0f);
                         M = i3 - pm.M(36.0f);
                         i5 = 0;
@@ -454,14 +453,14 @@ public final class cx extends FrameLayout implements js3, zse {
                     } else {
                         i5 = pm.M(18.0f) + pm.M(i11 * 14);
                         this.y = i5;
-                        i6 = qp8.C(18.0f, i5, i3);
+                        i6 = qm8.C(18.0f, i5, i3);
                         M = i6;
                     }
-                    TLRPC.Document document = this.S;
-                    iy iyVar2 = this.b;
-                    if (document != null) {
+                    dsb dsbVar = this.S;
+                    hy hyVar2 = this.b;
+                    if (dsbVar != null) {
                         int M2 = pm.M(48.0f);
-                        TLRPC.PhotoSize y = le4.y(this.S.thumbs, 48, false, null, false);
+                        qnc y = sc4.y(this.S.thumbs, 48, false, null, false);
                         if (b == 0) {
                             int size2 = this.S.attributes.size();
                             int i14 = 0;
@@ -472,7 +471,7 @@ public final class cx extends FrameLayout implements js3, zse {
                                     break;
                                 }
                                 char c2 = c;
-                                if (this.S.attributes.get(i14) instanceof qvb) {
+                                if (this.S.attributes.get(i14) instanceof psb) {
                                     i4 = (int) ((i6 / r13.w) * r13.h);
                                     z2 = true;
                                     break;
@@ -491,7 +490,7 @@ public final class cx extends FrameLayout implements js3, zse {
                             if (!z2) {
                                 i4 = (int) ((i6 / f2) * f3);
                             }
-                            if (this.R instanceof lkc) {
+                            if (this.R instanceof djc) {
                                 i4 = Math.min(i4, i6);
                                 f4 = 100.0f;
                             } else {
@@ -527,17 +526,17 @@ public final class cx extends FrameLayout implements js3, zse {
                                         if (this.T) {
                                             dx dxVar = this.Q;
                                             if (dxVar == null || (bitmap = dxVar.b) == null) {
-                                                this.V = ls3.q(i13).c(4, this.S.size);
-                                                le4.I(i13);
-                                                File L = le4.L(this.S);
-                                                le4.I(i13);
-                                                File M3 = le4.M(this.S, null, true, true);
+                                                this.V = cr3.q(i13).c(4, this.S.size);
+                                                sc4.I(i13);
+                                                File L = sc4.L(this.S);
+                                                sc4.I(i13);
+                                                File M3 = sc4.M(this.S, null, true, true);
                                                 if (this.V || L.exists() || M3.exists()) {
                                                     imageReceiver.R = null;
-                                                    imageReceiver.W(null, null, tq5.c(this.S), "200_200_pframe", tq5.d(y, this.S), "80_80_b", null, this.S.size, null, iyVar2.I, 1);
+                                                    imageReceiver.W(null, null, vo5.b(this.S), "200_200_pframe", vo5.c(y, this.S), "80_80_b", null, this.S.size, null, hyVar2.I, 1);
                                                 } else {
-                                                    imageReceiver.R = tq5.c(this.S);
-                                                    imageReceiver.W(null, null, null, null, tq5.d(y, this.S), "80_80_b", null, this.S.size, null, iyVar2.I, 1);
+                                                    imageReceiver.R = vo5.b(this.S);
+                                                    imageReceiver.W(null, null, null, null, vo5.c(y, this.S), "80_80_b", null, this.S.size, null, hyVar2.I, 1);
                                                 }
                                             } else {
                                                 imageReceiver.R = null;
@@ -545,15 +544,15 @@ public final class cx extends FrameLayout implements js3, zse {
                                             }
                                         } else {
                                             imageReceiver.R = null;
-                                            imageReceiver.X(null, null, tq5.d(y, this.S), "80_80_b", null, 0L, null, iyVar2 != null ? iyVar2.I : null, 1);
+                                            imageReceiver.X(null, null, vo5.c(y, this.S), "80_80_b", null, 0L, null, hyVar2 != null ? hyVar2.I : null, 1);
                                         }
                                     }
                                     imageReceiver.V0 = true;
                                     float f5 = M2;
                                     float f6 = f;
-                                    int x = (int) vp1.x(imageReceiver.Q0, f5, f6, imageReceiver.O0);
+                                    int x = (int) op1.x(imageReceiver.Q0, f5, f6, imageReceiver.O0);
                                     this.J = x;
-                                    int x2 = (int) vp1.x(imageReceiver.R0, f5, f6, imageReceiver.P0);
+                                    int x2 = (int) op1.x(imageReceiver.R0, f5, f6, imageReceiver.P0);
                                     this.K = x2;
                                     this.r.o(x, x2, x + M2, M2 + x2);
                                     i7 = i8;
@@ -570,9 +569,9 @@ public final class cx extends FrameLayout implements js3, zse {
                         imageReceiver.V0 = true;
                         float f52 = M2;
                         float f62 = f;
-                        int x3 = (int) vp1.x(imageReceiver.Q0, f52, f62, imageReceiver.O0);
+                        int x3 = (int) op1.x(imageReceiver.Q0, f52, f62, imageReceiver.O0);
                         this.J = x3;
-                        int x22 = (int) vp1.x(imageReceiver.R0, f52, f62, imageReceiver.P0);
+                        int x22 = (int) op1.x(imageReceiver.R0, f52, f62, imageReceiver.P0);
                         this.K = x22;
                         this.r.o(x3, x22, x3 + M2, M2 + x22);
                         i7 = i8;
@@ -582,21 +581,21 @@ public final class cx extends FrameLayout implements js3, zse {
                     int M4 = (int) (imageReceiver.P0 + imageReceiver.R0 + pm.M(8.0f));
                     this.H = M4;
                     if (b == 0) {
-                        wlc wlcVar2 = this.P;
-                        gx m = l.m(this.a, this, null, wlcVar2.caption.text, M, M4, wlcVar2, this.b);
+                        okc okcVar2 = this.P;
+                        gx m = l.m(this.a, this, null, okcVar2.caption.text, M, M4, okcVar2, this.b);
                         this.c = m;
                         if (m != null) {
                             int height = this.c.d.getHeight() + pm.M(4.0f);
                             this.I = height;
-                            i7 = dd8.v(4.0f, height, i7);
+                            i7 = s98.u(4.0f, height, i7);
                             gx gxVar = this.c;
                             gxVar.s = this.y;
                             gxVar.w = this.H;
                         }
                         int i16 = i7;
-                        wlc wlcVar3 = this.P;
-                        iyVar = iyVar2;
-                        gx n = l.n(this.a, this, null, wlcVar3.caption.credit, M, 0, wlcVar3, (iyVar2 == null || !iyVar2.K) ? Layout.Alignment.ALIGN_NORMAL : o3b.a(), 0, this.b);
+                        okc okcVar3 = this.P;
+                        hyVar = hyVar2;
+                        gx n = l.n(this.a, this, null, okcVar3.caption.credit, M, 0, okcVar3, (hyVar2 == null || !hyVar2.K) ? Layout.Alignment.ALIGN_NORMAL : pya.a(), 0, this.b);
                         this.d = n;
                         if (n != null) {
                             i7 = this.d.d.getHeight() + pm.M(4.0f) + i16;
@@ -607,14 +606,14 @@ public final class cx extends FrameLayout implements js3, zse {
                             i7 = i16;
                         }
                     } else {
-                        iyVar = iyVar2;
+                        hyVar = hyVar2;
                     }
                     if (!this.x && b == 0 && this.P.level <= 0) {
                         i7 += pm.M(8.0f);
                     }
-                    if ((this.R instanceof lkc) && iyVar != null) {
-                        ArrayList arrayList = iyVar.e;
-                        if (arrayList.size() > 1 && (arrayList.get(1) instanceof ikc)) {
+                    if ((this.R instanceof djc) && hyVar != null) {
+                        ArrayList arrayList = hyVar.e;
+                        if (arrayList.size() > 1 && (arrayList.get(1) instanceof ajc)) {
                             z = true;
                             i12 = (b != 2 || z) ? i7 : pm.M(8.0f) + i7;
                         }
@@ -639,9 +638,9 @@ public final class cx extends FrameLayout implements js3, zse {
         }
         i3 = size;
         int i132 = ((l) this.a).b0;
-        wlcVar = this.P;
+        okcVar = this.P;
         ImageReceiver imageReceiver2 = this.e;
-        if (wlcVar != null) {
+        if (okcVar != null) {
         }
         ov ovVar2 = this.s;
         ovVar2.measure(i, i2);
@@ -667,7 +666,7 @@ public final class cx extends FrameLayout implements js3, zse {
         float y = motionEvent.getY();
         ov ovVar = this.s;
         int visibility = ovVar.getVisibility();
-        iy iyVar = this.b;
+        hy hyVar = this.b;
         if (visibility != 0 || y <= ovVar.getTranslationY() || y >= ovVar.getTranslationY() + pm.M(39.0f)) {
             if (motionEvent.getAction() == 0 && this.e.G(x, y)) {
                 if (this.M != -1) {
@@ -684,7 +683,7 @@ public final class cx extends FrameLayout implements js3, zse {
             } else if (motionEvent.getAction() == 1) {
                 if (this.L) {
                     this.L = false;
-                    this.a.b(iyVar, this.P);
+                    this.a.b(hyVar, this.P);
                 } else if (this.N) {
                     this.N = false;
                     playSoundEffect(0);
@@ -701,7 +700,7 @@ public final class cx extends FrameLayout implements js3, zse {
                     }
                 }
             }
-        } else if (iyVar != null && iyVar.J != null) {
+        } else if (hyVar != null && hyVar.J != null) {
             motionEvent.getAction();
             return true;
         }
@@ -714,7 +713,7 @@ public final class cx extends FrameLayout implements js3, zse {
         d();
     }
 
-    @Override // js3
-    public final void m(long j, long j2) {
+    @Override // ar3
+    public final void o(long j, long j2) {
     }
 }

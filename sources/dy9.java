@@ -1,26 +1,13 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
 public final class dy9 {
-    public final String a;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ TLObject c;
+    public final byte[] a;
+    public final byte[] b;
 
-    public dy9(String str, TLObject tLObject, byte b) {
-        this.b = b;
-        this.c = tLObject;
-        this.a = str;
-    }
-
-    public final String a() {
-        switch (this.b) {
-            case 0:
-                return rf6.M0(2131742955, null);
-            default:
-                return rf6.M0(2131754814, null);
-        }
+    public dy9(byte[] bArr, byte[] bArr2) {
+        this.a = bArr;
+        this.b = bArr2;
     }
 }

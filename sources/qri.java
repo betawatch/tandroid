@@ -1,51 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.content.Context;
+import android.os.SystemClock;
+import com.google.android.gms.tasks.Task;
+import java.util.ArrayList;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class qri extends osi {
-    public final transient int h;
-    public final transient int n;
-    public final /* synthetic */ osi r;
+public final class qri {
+    public static crg k;
+    public static final urg l;
+    public final String a;
+    public final String b;
+    public final lri c;
+    public final dha d;
+    public final Task e;
+    public final Task f;
+    public final String g;
+    public final int h;
+    public final HashMap i = new HashMap();
+    public final HashMap j = new HashMap();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qri(osi osiVar, int i, int i2) {
-        super((byte) 3);
-        this.r = osiVar;
-        this.h = i;
-        this.n = i2;
+    static {
+        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
+        objArr[0].getClass();
+        objArr[1].getClass();
+        l = new urg(objArr);
     }
 
-    @Override // pmg
-    public final int g() {
-        return this.r.h() + this.h + this.n;
+    public qri(Context context, dha dhaVar, lri lriVar) {
+        this.a = context.getPackageName();
+        this.b = um2.a(context);
+        this.d = dhaVar;
+        this.c = lriVar;
+        asi.q0();
+        this.g = "subject-segmentation";
+        pk6.u();
+        this.e = pk6.C(new rh7(this, (byte) 9));
+        pk6.u();
+        dhaVar.getClass();
+        this.f = pk6.C(new kai(dhaVar, (byte) 4));
+        urg urgVar = l;
+        this.h = urgVar.containsKey("subject-segmentation") ? lt3.d(context, (String) urgVar.get("subject-segmentation"), false) : -1;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        nli.a(i, this.n);
-        return this.r.get(i + this.h);
+    public static long a(ArrayList arrayList, double d) {
+        return ((Long) arrayList.get(Math.max(((int) Math.ceil((d / 100.0d) * arrayList.size())) - 1, 0))).longValue();
     }
 
-    @Override // pmg
-    public final int h() {
-        return this.r.h() + this.h;
+    public final void b(ori oriVar, rii riiVar) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (d(riiVar, elapsedRealtime)) {
+            this.i.put(riiVar, Long.valueOf(elapsedRealtime));
+            zlg.a(1, new zd1(this, oriVar.zza(), riiVar, c(), (byte) 5));
+        }
     }
 
-    @Override // pmg
-    public final Object[] k() {
-        return this.r.k();
+    public final String c() {
+        Task task = this.e;
+        if (task.isSuccessful()) {
+            return (String) task.getResult();
+        }
+        return e46.c.a(this.g);
     }
 
-    @Override // osi, java.util.List
-    /* renamed from: l, reason: merged with bridge method [inline-methods] */
-    public final osi subList(int i, int i2) {
-        nli.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    public final boolean d(rii riiVar, long j) {
+        HashMap hashMap = this.i;
+        return hashMap.get(riiVar) == null || j - ((Long) hashMap.get(riiVar)).longValue() > 30000;
     }
 }

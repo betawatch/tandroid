@@ -1,119 +1,88 @@
 // default package
 
-import android.graphics.Point;
-import android.text.SpannableStringBuilder;
-import java.util.Arrays;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wu0 implements yjf {
+public final /* synthetic */ class wu0 implements te {
     public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ long d;
     public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ wu0(int i, long j, ibd ibdVar, yjf yjfVar) {
-        this.d = yjfVar;
-        this.e = ibdVar;
-        this.b = i;
-        this.c = j;
+    public /* synthetic */ wu0(long j, xjf xjfVar, int i, long j2, jw7 jw7Var) {
+        this.b = j;
+        this.e = xjfVar;
+        this.c = i;
+        this.d = j2;
+        this.f = jw7Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // yjf
-    public final void a(Object obj) {
-        String str;
-        iqb iqbVar;
+    @Override // te
+    public final void r(bf bfVar, int i) {
         byte b = this.a;
-        int i = this.b;
-        long j = this.c;
+        Object obj = this.f;
         Object obj2 = this.e;
-        Object obj3 = this.d;
         switch (b) {
             case 0:
-                l6f l6fVar = (l6f) obj3;
-                jl3 jl3Var = (jl3) obj2;
-                Boolean bool = (Boolean) obj;
-                if (l6fVar != null) {
-                    l6fVar.finishFragment();
-                    jl3Var.removeSelfFromStack();
-                } else {
-                    jl3Var.finishFragment();
-                }
-                e T = LaunchActivity.T();
-                if (T != null) {
-                    if (j >= 0) {
-                        s8d b2 = gg7.w1(i).b2(Long.valueOf(j));
-                        str = iif.l(b2);
-                        iqbVar = b2;
-                    } else {
-                        iqb O0 = gg7.w1(i).O0(Long.valueOf(-j));
-                        if (O0 == null) {
-                            str = "";
-                            iqbVar = O0;
-                        } else {
-                            str = O0.title;
-                            iqbVar = O0;
-                        }
-                    }
-                    j41 b0 = j41.b0(T);
-                    SpannableStringBuilder X2 = pm.X2(rf6.a0(null, null, bool.booleanValue() ? 2131752931 : 2131752930, str));
-                    b0.getClass();
-                    b0.V(Arrays.asList(iqbVar), X2, null, null).k(false);
+                boolean[] zArr = (boolean[]) obj2;
+                tu0 tu0Var = (tu0) obj;
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    y1e y1eVar = new y1e();
+                    y1eVar.enabled = false;
+                    int i2 = this.c;
+                    y1eVar.bot = rd7.w1(i2).s1(this.b);
+                    y1eVar.peer = rd7.w1(i2).n1(this.d);
+                    ConnectionsManager.getInstance(i2).sendRequest(y1eVar, new ym(zArr, tu0Var, (byte) 7));
                     break;
                 }
                 break;
-            case 1:
-                yjf yjfVar = (yjf) obj3;
-                ibd ibdVar = (ibd) obj2;
-                e4g e4gVar = (e4g) obj;
-                if (e4gVar == null) {
-                    tq5 c = tq5.c(ibdVar.document);
-                    ImageReceiver imageReceiver = new ImageReceiver(null);
-                    imageReceiver.C1 = false;
-                    Point point = pm.q;
-                    imageReceiver.b0(c, (Math.min(point.x, point.y) / pm.p) + "_" + (Math.max(point.x, point.y) / pm.p) + "_f", null, ".jpg", ibdVar, 1);
-                    imageReceiver.k1 = new eh((Object) yjfVar, this.b, this.c, (byte) 3);
-                    sq5.z().J(imageReceiver, null);
-                    break;
-                } else {
-                    yjfVar.a(e4gVar);
-                    break;
-                }
             default:
-                String str2 = (String) obj3;
-                idc idcVar = (idc) obj2;
-                if (!((Boolean) obj).booleanValue()) {
-                    uy7.g(j);
-                    uy7.d.remove(uy7.a(i, j));
-                    uy7.c();
-                    uy7.s(2131749432, idcVar.gift);
-                    break;
-                } else {
-                    c41 G = uy7.h().G(R.raw.contact_check, 3, rf6.a0(null, null, 2131749472, str2));
-                    G.u = true;
-                    G.j();
+                final xjf xjfVar = (xjf) obj2;
+                final jw7 jw7Var = (jw7) obj;
+                final e T = LaunchActivity.T();
+                if (T != null) {
+                    final TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
+                    final long j = this.b;
+                    final int i3 = this.c;
+                    final long j2 = this.d;
+                    cef cefVar = new cef() { // from class: s45
+                        @Override // cef
+                        public final void e(yyb yybVar) {
+                            xjf xjfVar2 = xjfVar;
+                            int i4 = i3;
+                            long j3 = j2;
+                            e eVar = e.this;
+                            s00 s00Var = new s00(xjfVar2, i4, j3, eVar, jw7Var, (byte) 4);
+                            int currentAccount = eVar.getCurrentAccount();
+                            boolean[] zArr2 = u45.a;
+                            if (zArr2[currentAccount]) {
+                                return;
+                            }
+                            zArr2[currentAccount] = true;
+                            u45.b(eVar, j, yybVar, twoStepVerificationActivity, null, s00Var);
+                        }
+                    };
+                    twoStepVerificationActivity.c0 = (byte) 1;
+                    twoStepVerificationActivity.e0 = cefVar;
+                    twoStepVerificationActivity.F0(new m45(T, twoStepVerificationActivity, (byte) 1));
                     break;
                 }
+                break;
         }
     }
 
-    public /* synthetic */ wu0(l6f l6fVar, jl3 jl3Var, long j, int i) {
-        this.d = l6fVar;
-        this.e = jl3Var;
-        this.c = j;
-        this.b = i;
-    }
-
-    public /* synthetic */ wu0(String str, long j, int i, idc idcVar) {
-        this.d = str;
-        this.c = j;
-        this.b = i;
-        this.e = idcVar;
+    public /* synthetic */ wu0(boolean[] zArr, int i, long j, long j2, tu0 tu0Var) {
+        this.e = zArr;
+        this.c = i;
+        this.b = j;
+        this.d = j2;
+        this.f = tu0Var;
     }
 }

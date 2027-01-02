@@ -4,34 +4,30 @@ import android.view.View;
 import android.view.ViewTreeObserver;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class ie implements View.OnAttachStateChangeListener {
     public final /* synthetic */ byte a;
     public Object b;
-
-    public /* synthetic */ ie() {
-        this.a = (byte) 8;
-    }
 
     @Override // android.view.View.OnAttachStateChangeListener
     public final void onViewAttachedToWindow(View view) {
         int i = 0;
         switch (this.a) {
             case 0:
-                ((vz) this.b).c(null);
+                ((uz) this.b).c(null);
                 break;
             case 1:
-                ((az8) this.b).b(view);
+                ((sv8) this.b).b(view);
                 break;
             case 2:
-                ((ae0) this.b).b.H();
+                ((zd0) this.b).b.H();
                 break;
             case 3:
-                nn0 nn0Var = (nn0) this.b;
-                ArrayList arrayList = nn0Var.c;
+                kn0 kn0Var = (kn0) this.b;
+                ArrayList arrayList = kn0Var.c;
                 arrayList.clear();
-                for (View view2 = nn0Var.b; view2 != null; view2 = (View) view2.getParent()) {
+                for (View view2 = kn0Var.b; view2 != null; view2 = (View) view2.getParent()) {
                     arrayList.add(0, view2);
                     if (!(view2.getParent() instanceof View)) {
                         break;
@@ -43,99 +39,102 @@ public final class ie implements View.OnAttachStateChangeListener {
                 break;
             case 6:
                 ViewTreeObserver viewTreeObserver = view.getViewTreeObserver();
-                s12 s12Var = (s12) this.b;
-                viewTreeObserver.addOnPreDrawListener(s12Var.d4);
-                s12Var.S0(true);
+                f12 f12Var = (f12) this.b;
+                viewTreeObserver.addOnPreDrawListener(f12Var.d4);
+                f12Var.S0(true);
                 break;
             case 7:
-                ((yp2) this.b).a();
+                ((cp2) this.b).a();
                 break;
             case 8:
-                ws7.e().b((wv2) this.b, ws7.r4);
+                jq7.e().b((yu2) this.b, jq7.r4);
                 break;
             case 9:
-                ((fd7) this.b).run();
+                ((sa7) this.b).run();
                 break;
             case 10:
-                ((u15) this.b).l.a();
+                ((yz4) this.b).l.a();
                 break;
             case 11:
-                ((ar5) this.b).b.H();
+                ((cp5) this.b).b.H();
                 break;
             case 12:
-                ((d18) this.b).f.H();
+                ((ny7) this.b).f.H();
                 break;
             case 13:
-                cn cnVar = ((p98) this.b).i;
+                cn cnVar = ((w68) this.b).i;
                 if (cnVar != null) {
                     cnVar.a();
                     break;
                 }
                 break;
             case 14:
-                pf9 pf9Var = (pf9) this.b;
-                cn cnVar2 = pf9Var.t;
+                ((qj8) this.b).c.d();
+                break;
+            case 15:
+                wb9 wb9Var = (wb9) this.b;
+                cn cnVar2 = wb9Var.t;
                 if (cnVar2 != null) {
                     cnVar2.a();
                 }
-                cn cnVar3 = pf9Var.u;
+                cn cnVar3 = wb9Var.u;
                 if (cnVar3 != null) {
                     cnVar3.a();
                     break;
                 }
                 break;
-            case 15:
-                eh9 eh9Var = (eh9) this.b;
-                ch9 ch9Var = eh9Var.g0;
-                if (ch9Var != null) {
-                    ch9Var.b(eh9Var.c);
-                    break;
-                }
-                break;
             case 16:
-                hh9 hh9Var = (hh9) this.b;
-                fh9 fh9Var = hh9Var.g0;
-                if (fh9Var != null) {
-                    fh9Var.b(hh9Var.c);
+                kd9 kd9Var = (kd9) this.b;
+                sv8 sv8Var = kd9Var.g0;
+                if (sv8Var != null) {
+                    sv8Var.b(kd9Var.c);
                     break;
                 }
                 break;
             case 17:
+                md9 md9Var = (md9) this.b;
+                sv8 sv8Var2 = md9Var.g0;
+                if (sv8Var2 != null) {
+                    sv8Var2.b(md9Var.c);
+                    break;
+                }
                 break;
             case 18:
-                efa efaVar = (efa) this.b;
-                efaVar.h.a();
-                efaVar.n.a();
                 break;
             case 19:
+                saa saaVar = (saa) this.b;
+                saaVar.h.a();
+                saaVar.n.a();
                 break;
             case 20:
-                ArrayList arrayList2 = ((lxa) this.b).e;
+                break;
+            case 21:
+                ArrayList arrayList2 = ((osa) this.b).e;
                 int size = arrayList2.size();
                 while (i < size) {
                     Object obj = arrayList2.get(i);
                     i++;
-                    jxa jxaVar = (jxa) obj;
-                    if (jxaVar.c) {
-                        jxaVar.d.H();
+                    msa msaVar = (msa) obj;
+                    if (msaVar.c) {
+                        msaVar.d.H();
                     }
                 }
                 break;
             default:
-                qqf qqfVar = (qqf) this.b;
-                xrf xrfVar = (xrf) qqfVar.c;
-                ViewTreeObserver viewTreeObserver2 = ((View) qqfVar.b).getViewTreeObserver();
-                ViewTreeObserver viewTreeObserver3 = (ViewTreeObserver) qqfVar.d;
+                mlf mlfVar = (mlf) this.b;
+                vrf vrfVar = (vrf) mlfVar.b;
+                ViewTreeObserver viewTreeObserver2 = ((View) mlfVar.d).getViewTreeObserver();
+                ViewTreeObserver viewTreeObserver3 = (ViewTreeObserver) mlfVar.c;
                 if (viewTreeObserver3 != viewTreeObserver2) {
                     if (viewTreeObserver3 != null) {
                         if (viewTreeObserver3.isAlive()) {
-                            ((ViewTreeObserver) qqfVar.d).removeOnPreDrawListener(xrfVar);
+                            ((ViewTreeObserver) mlfVar.c).removeOnPreDrawListener(vrfVar);
                         }
-                        qqfVar.d = null;
+                        mlfVar.c = null;
                     }
-                    qqfVar.d = viewTreeObserver2;
+                    mlfVar.c = viewTreeObserver2;
                     if (viewTreeObserver2.isAlive()) {
-                        viewTreeObserver2.addOnPreDrawListener(xrfVar);
+                        viewTreeObserver2.addOnPreDrawListener(vrfVar);
                         break;
                     }
                 }
@@ -148,128 +147,131 @@ public final class ie implements View.OnAttachStateChangeListener {
         int i = 0;
         switch (this.a) {
             case 0:
-                ((vz) this.b).b(null);
+                ((uz) this.b).b(null);
                 break;
             case 1:
-                ((az8) this.b).o(view);
+                ((sv8) this.b).o(view);
                 break;
             case 2:
-                ((ae0) this.b).b.J();
+                ((zd0) this.b).b.J();
                 break;
             case 3:
-                ((nn0) this.b).c.clear();
+                ((kn0) this.b).c.clear();
                 break;
             case 4:
-                c41 c41Var = (c41) this.b;
-                c41Var.e.removeOnAttachStateChangeListener(this);
-                c41Var.c(0L, false);
+                w31 w31Var = (w31) this.b;
+                w31Var.e.removeOnAttachStateChangeListener(this);
+                w31Var.c(0L, false);
                 break;
             case 5:
-                he1 he1Var = (he1) this.b;
-                ViewTreeObserver viewTreeObserver = he1Var.R;
+                be1 be1Var = (be1) this.b;
+                ViewTreeObserver viewTreeObserver = be1Var.R;
                 if (viewTreeObserver != null) {
                     if (!viewTreeObserver.isAlive()) {
-                        he1Var.R = view.getViewTreeObserver();
+                        be1Var.R = view.getViewTreeObserver();
                     }
-                    he1Var.R.removeGlobalOnLayoutListener(he1Var.r);
+                    be1Var.R.removeGlobalOnLayoutListener(be1Var.r);
                 }
                 view.removeOnAttachStateChangeListener(this);
                 break;
             case 6:
                 ViewTreeObserver viewTreeObserver2 = view.getViewTreeObserver();
-                s12 s12Var = (s12) this.b;
-                viewTreeObserver2.removeOnPreDrawListener(s12Var.d4);
-                s12Var.S0(false);
+                f12 f12Var = (f12) this.b;
+                viewTreeObserver2.removeOnPreDrawListener(f12Var.d4);
+                f12Var.S0(false);
                 break;
             case 7:
-                ((yp2) this.b).b();
+                ((cp2) this.b).b();
                 break;
             case 8:
-                ws7.e().n((wv2) this.b, ws7.r4);
+                jq7.e().n((yu2) this.b, jq7.r4);
                 break;
             case 9:
                 break;
             case 10:
-                ((u15) this.b).l.b();
+                ((yz4) this.b).l.b();
                 break;
             case 11:
-                ((ar5) this.b).b.J();
+                ((cp5) this.b).b.J();
                 break;
             case 12:
-                ((d18) this.b).f.J();
+                ((ny7) this.b).f.J();
                 break;
             case 13:
-                cn cnVar = ((p98) this.b).i;
+                cn cnVar = ((w68) this.b).i;
                 if (cnVar != null) {
                     cnVar.b();
                     break;
                 }
                 break;
             case 14:
-                pf9 pf9Var = (pf9) this.b;
-                cn cnVar2 = pf9Var.t;
+                ((qj8) this.b).c.e();
+                break;
+            case 15:
+                wb9 wb9Var = (wb9) this.b;
+                cn cnVar2 = wb9Var.t;
                 if (cnVar2 != null) {
                     cnVar2.b();
                 }
-                cn cnVar3 = pf9Var.u;
+                cn cnVar3 = wb9Var.u;
                 if (cnVar3 != null) {
                     cnVar3.a();
                     break;
                 }
                 break;
-            case 15:
-                eh9 eh9Var = (eh9) this.b;
-                ch9 ch9Var = eh9Var.g0;
-                if (ch9Var != null) {
-                    ch9Var.o(eh9Var.c);
-                    break;
-                }
-                break;
             case 16:
-                hh9 hh9Var = (hh9) this.b;
-                fh9 fh9Var = hh9Var.g0;
-                if (fh9Var != null) {
-                    fh9Var.o(hh9Var.c);
+                kd9 kd9Var = (kd9) this.b;
+                sv8 sv8Var = kd9Var.g0;
+                if (sv8Var != null) {
+                    sv8Var.o(kd9Var.c);
                     break;
                 }
                 break;
             case 17:
-                view.removeCallbacks((Runnable) ((t2a) this.b).a.remove(view));
-                view.removeOnAttachStateChangeListener(this);
+                md9 md9Var = (md9) this.b;
+                sv8 sv8Var2 = md9Var.g0;
+                if (sv8Var2 != null) {
+                    sv8Var2.o(md9Var.c);
+                    break;
+                }
                 break;
             case 18:
-                efa efaVar = (efa) this.b;
-                efaVar.h.b();
-                efaVar.n.b();
+                view.removeCallbacks((Runnable) ((jy9) this.b).a.remove(view));
+                view.removeOnAttachStateChangeListener(this);
                 break;
             case 19:
-                yta ytaVar = (yta) this.b;
-                ViewTreeObserver viewTreeObserver3 = ytaVar.I;
+                saa saaVar = (saa) this.b;
+                saaVar.h.b();
+                saaVar.n.b();
+                break;
+            case 20:
+                cpa cpaVar = (cpa) this.b;
+                ViewTreeObserver viewTreeObserver3 = cpaVar.I;
                 if (viewTreeObserver3 != null) {
                     if (!viewTreeObserver3.isAlive()) {
-                        ytaVar.I = view.getViewTreeObserver();
+                        cpaVar.I = view.getViewTreeObserver();
                     }
-                    ytaVar.I.removeGlobalOnLayoutListener(ytaVar.r);
+                    cpaVar.I.removeGlobalOnLayoutListener(cpaVar.r);
                 }
                 view.removeOnAttachStateChangeListener(this);
                 break;
-            case 20:
-                ArrayList arrayList = ((lxa) this.b).e;
+            case 21:
+                ArrayList arrayList = ((osa) this.b).e;
                 int size = arrayList.size();
                 while (i < size) {
                     Object obj = arrayList.get(i);
                     i++;
-                    ((jxa) obj).a();
+                    ((msa) obj).a();
                 }
                 break;
             default:
-                qqf qqfVar = (qqf) this.b;
-                ViewTreeObserver viewTreeObserver4 = (ViewTreeObserver) qqfVar.d;
+                mlf mlfVar = (mlf) this.b;
+                ViewTreeObserver viewTreeObserver4 = (ViewTreeObserver) mlfVar.c;
                 if (viewTreeObserver4 != null) {
                     if (viewTreeObserver4.isAlive()) {
-                        ((ViewTreeObserver) qqfVar.d).removeOnPreDrawListener((xrf) qqfVar.c);
+                        ((ViewTreeObserver) mlfVar.c).removeOnPreDrawListener((vrf) mlfVar.b);
                     }
-                    qqfVar.d = null;
+                    mlfVar.c = null;
                     break;
                 }
                 break;

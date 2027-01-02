@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class pdh implements lw7 {
-    public static final pdh a = new pdh();
+import java.lang.ref.WeakReference;
 
-    static {
-        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class pdh extends WeakReference {
+    public final int a;
+
+    public pdh(Exception exc) {
+        super(exc, null);
+        this.a = System.identityHashCode(exc);
     }
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final boolean equals(Object obj) {
+        if (obj != null && obj.getClass() == pdh.class) {
+            if (this == obj) {
+                return true;
+            }
+            pdh pdhVar = (pdh) obj;
+            if (this.a == pdhVar.a && get() == pdhVar.get()) {
+                return true;
+            }
         }
-        throw null;
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
     }
 }

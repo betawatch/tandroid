@@ -1,55 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class uja extends j09 {
-    public final /* synthetic */ tla y;
+public final class uja {
+    public static final uja a;
+    public static final uja b;
+    public static final /* synthetic */ uja[] c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uja(tla tlaVar, Context context, h8b h8bVar, sca scaVar, wue wueVar) {
-        super(context, h8bVar, scaVar, wueVar);
-        this.y = tlaVar;
+    static {
+        uja ujaVar = new uja("GLASS", 0);
+        a = ujaVar;
+        uja ujaVar2 = new uja("ACCENT", 1);
+        b = ujaVar2;
+        c = new uja[]{ujaVar, ujaVar2};
     }
 
-    @Override // j09
-    public final void c() {
-        yja yjaVar;
-        int measuredWidth = getMeasuredWidth();
-        int visualHeight = (int) getVisualHeight();
-        Rect rect = this.w;
-        rect.set(0, 0, measuredWidth, visualHeight);
-        setClipBounds(rect);
-        invalidate();
-        tla tlaVar = this.y;
-        wka[] wkaVarArr = tlaVar.b0;
-        if (wkaVarArr != null) {
-            for (wka wkaVar : wkaVarArr) {
-                if (wkaVar != null && (yjaVar = wkaVar.h) != null) {
-                    int paddingTop = yjaVar.getPaddingTop();
-                    yja yjaVar2 = wkaVar.h;
-                    int paddingLeft = yjaVar2.getPaddingLeft();
-                    int V = tlaVar.V(wkaVar.y);
-                    int paddingRight = wkaVar.h.getPaddingRight();
-                    yja yjaVar3 = wkaVar.h;
-                    int U = tlaVar.U(tlaVar.z0());
-                    yjaVar3.l3 = U;
-                    yjaVar2.setPadding(paddingLeft, V, paddingRight, U);
-                    int paddingTop2 = paddingTop - wkaVar.h.getPaddingTop();
-                    if (paddingTop2 != 0) {
-                        pm.K(wkaVar.h, new zia(wkaVar, paddingTop2, (byte) 2));
-                    }
-                }
-                if (wkaVar != null && wkaVar.n != null) {
-                    tlaVar.O1(wkaVar);
-                }
-            }
-        }
-        ml3 ml3Var = tlaVar.G0;
-        if (ml3Var != null) {
-            ml3Var.setTranslationY(tlaVar.B1);
-        }
+    public static uja valueOf(String str) {
+        return (uja) Enum.valueOf(uja.class, str);
+    }
+
+    public static uja[] values() {
+        return (uja[]) c.clone();
     }
 }

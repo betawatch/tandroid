@@ -1,20 +1,31 @@
 // default package
 
-import android.os.Bundle;
+import android.os.CancellationSignal;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class k13 {
-    public final Bundle a;
-    public final Bundle b;
-    public final i13 c;
+public final class k13 implements ns4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public k13(Bundle bundle, Bundle bundle2, i13 i13Var) {
-        this.a = bundle;
-        this.b = bundle2;
-        this.c = i13Var;
-        bundle.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", false);
-        bundle.putBoolean("androidx.credentials.BUNDLE_KEY_PREFER_IMMEDIATELY_AVAILABLE_CREDENTIALS", false);
-        bundle2.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", false);
+    public /* synthetic */ k13(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // ns4
+    public final Object invoke(Object obj) {
+        byte b = this.a;
+        egf egfVar = egf.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                ((CancellationSignal) obj2).cancel();
+                break;
+            default:
+                ((rb1) obj2).resumeWith(egfVar);
+                break;
+        }
+        return egfVar;
     }
 }

@@ -1,20 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public enum l1f extends s3f {
+public enum l1f extends w3f {
     public l1f() {
-        super("ScriptDataEndTagOpen", 17);
+        super("RawtextLessthanSign", 13);
     }
 
-    @Override // s3f
-    public final void c(c1f c1fVar, fl1 fl1Var) {
-        if (fl1Var.o()) {
-            c1fVar.d(false);
-            c1fVar.c = s3f.L;
+    @Override // w3f
+    public final void c(g1f g1fVar, yk1 yk1Var) {
+        if (yk1Var.m('/')) {
+            g1fVar.e();
+            g1fVar.a(w3f.H);
         } else {
-            c1fVar.h("</");
-            c1fVar.c = s3f.f;
+            g1fVar.f('<');
+            g1fVar.c = w3f.e;
         }
     }
 }

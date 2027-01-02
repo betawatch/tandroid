@@ -4,9 +4,9 @@ import android.content.Context;
 import android.net.Uri;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class j extends ww0 {
+public final class j extends sw0 {
     public final /* synthetic */ k X0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -15,7 +15,7 @@ public final class j extends ww0 {
         this.X0 = kVar;
     }
 
-    @Override // ww0
+    @Override // sw0
     public final void B(boolean z, String str) {
         k kVar = this.X0;
         if (z) {
@@ -23,21 +23,21 @@ public final class j extends ww0 {
                 nx nxVar = kVar.e;
                 hx hxVar = new hx(kVar.getContext());
                 kVar.r = hxVar;
-                nxVar.addView(hxVar, g2i.c(-1.0f, -1));
+                nxVar.addView(hxVar, f2i.c(-1.0f, -1));
                 kVar.r.h.setOnClickListener(new j1(kVar, (byte) 13));
                 pm.Y3(kVar.r, kVar.n, 1.0f, true, false);
             }
             hx hxVar2 = kVar.r;
             String url = getWebView() != null ? getWebView().getUrl() : null;
             TextView textView = hxVar2.e;
-            hxVar2.d.setText(rf6.M0(2131742231, null));
-            String r = ww0.r(url);
-            textView.setText(wx3.m(pm.X2((r == null || Uri.parse(r) == null || Uri.parse(r).getAuthority() == null) ? rf6.M0(2131742234, null) : rf6.a0(null, null, 2131742232, Uri.parse(r).getAuthority())), textView.getPaint().getFontMetricsInt(), false, null, 0));
+            hxVar2.d.setText(md6.M0(2131742169, null));
+            String r = sw0.r(url);
+            textView.setText(lw3.m(pm.X2((r == null || Uri.parse(r) == null || Uri.parse(r).getAuthority() == null) ? md6.M0(2131742172, null) : md6.a0(null, null, 2131742170, Uri.parse(r).getAuthority())), textView.getPaint().getFontMetricsInt(), false, null, 0));
             hxVar2.f.setText(str);
             hx hxVar3 = kVar.r;
-            int i = ave.yl;
-            hxVar3.b(pm.B(ave.v0(null, i, false)) <= 0.721f, false);
-            bwe.h(i, null, kVar.r);
+            int i = eve.yl;
+            hxVar3.b(pm.B(eve.v0(null, i, false)) <= 0.721f, false);
+            fwe.h(i, null, kVar.r);
         }
         hx hxVar4 = kVar.r;
         kVar.n = z;
@@ -45,12 +45,12 @@ public final class j extends ww0 {
         invalidate();
     }
 
-    @Override // ww0
+    @Override // sw0
     public final void F() {
         this.X0.P.g0(true);
     }
 
-    @Override // ww0
+    @Override // sw0
     public final void G(boolean z, boolean z2) {
         k kVar = this.X0;
         kVar.s = !z;
@@ -84,17 +84,17 @@ public final class j extends ww0 {
         }
     }
 
-    @Override // ww0
-    public final void H(sw0 sw0Var) {
-        this.X0.e.setWebView(sw0Var);
+    @Override // sw0
+    public final void H(ow0 ow0Var) {
+        this.X0.e.setWebView(ow0Var);
     }
 
-    @Override // ww0
+    @Override // sw0
     public final void S(String str, boolean z) {
-        v6g v6gVar;
+        r6g r6gVar;
         k kVar = this.X0;
         l lVar = kVar.P;
-        if (lVar.l0 != null && kVar == lVar.y0[0] && (v6gVar = kVar.I) != null && v6gVar.b() == null) {
+        if (lVar.l0 != null && kVar == lVar.y0[0] && (r6gVar = kVar.I) != null && r6gVar.b() == null) {
             kVar.I.d(getWebView());
         }
         super.S(str, z);

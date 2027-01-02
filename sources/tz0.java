@@ -1,29 +1,94 @@
 // default package
 
-import java.lang.reflect.InvocationHandler;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import org.chromium.support_lib_boundary.FeatureFlagHolderBoundaryInterface;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class tz0 implements InvocationHandler {
-    public final FeatureFlagHolderBoundaryInterface a;
+public final class tz0 implements tu7 {
+    public long a;
+    public long b;
+    public Object c;
+    public Object d;
 
-    public tz0(FeatureFlagHolderBoundaryInterface featureFlagHolderBoundaryInterface) {
-        this.a = featureFlagHolderBoundaryInterface;
+    public tz0(long j, int i) {
+        d7i.q(((vk) this.c) == null);
+        this.a = j;
+        this.b = j + i;
     }
 
-    @Override // java.lang.reflect.InvocationHandler
-    public final Object invoke(Object obj, Method method, Object[] objArr) {
-        FeatureFlagHolderBoundaryInterface featureFlagHolderBoundaryInterface = this.a;
-        try {
-            return Class.forName(method.getDeclaringClass().getName(), true, featureFlagHolderBoundaryInterface.getClass().getClassLoader()).getDeclaredMethod(method.getName(), method.getParameterTypes()).invoke(featureFlagHolderBoundaryInterface, objArr);
-        } catch (InvocationTargetException e) {
-            throw e.getTargetException();
-        } catch (ReflectiveOperationException e2) {
-            gp9.c("Reflection failed for method ", method, e2);
-            return null;
+    public final bb4 a(int i, long j) {
+        boolean z = j != 0 && j == this.a;
+        for (int i2 : (int[]) this.d) {
+            z |= i2 == i;
         }
+        bb4 bb4Var = (bb4) this.c;
+        return new bb4(bb4Var.a, bb4Var.b, z ? "opened" : "neighbour");
+    }
+
+    public final void b(Exception exc) {
+        boolean z;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (((Exception) this.c) == null) {
+            this.c = exc;
+        }
+        if (this.a == -9223372036854775807L) {
+            ((j60) ((y93) this.d).r).getClass();
+            synchronized (h60.s) {
+                z = h60.u > 0;
+            }
+            if (!z) {
+                this.a = 200 + elapsedRealtime;
+            }
+        }
+        long j = this.a;
+        if (j == -9223372036854775807L || elapsedRealtime < j) {
+            this.b = elapsedRealtime + 50;
+            return;
+        }
+        Exception exc2 = (Exception) this.c;
+        if (exc2 != exc) {
+            exc2.addSuppressed(exc);
+        }
+        Exception exc3 = (Exception) this.c;
+        this.c = null;
+        this.a = -9223372036854775807L;
+        this.b = -9223372036854775807L;
+        throw exc3;
+    }
+
+    @Override // tu7
+    public final long f(ab3 ab3Var) {
+        long j = this.b;
+        if (j < 0) {
+            return -1L;
+        }
+        long j2 = -(j + 2);
+        this.b = -1L;
+        return j2;
+    }
+
+    @Override // tu7
+    public final qy9 h() {
+        d7i.q(this.a != -1);
+        return new je0((tk4) this.c, this.a, (byte) 1);
+    }
+
+    @Override // tu7
+    public final void i(long j) {
+        long[] jArr = (long[]) ((cu3) this.d).b;
+        this.b = jArr[ojf.f(jArr, j, true)];
+    }
+
+    public /* synthetic */ tz0(Object obj, Object obj2, long j, long j2) {
+        this.c = obj;
+        this.d = obj2;
+        this.a = j;
+        this.b = j2;
+    }
+
+    public tz0(y93 y93Var) {
+        this.d = y93Var;
+        this.a = -9223372036854775807L;
+        this.b = -9223372036854775807L;
     }
 }

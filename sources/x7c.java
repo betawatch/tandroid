@@ -1,26 +1,13 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public class x7c extends w7c {
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "inputUser";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.user_id = inputSerializedData.readInt64(z);
-        this.access_hash = inputSerializedData.readInt64(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-233744186);
-        outputSerializedData.writeInt64(this.user_id);
-        outputSerializedData.writeInt64(this.access_hash);
+public final class x7c extends y7c {
+    @Override // y7c, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.buttons = Vector.deserialize(inputSerializedData, new ffb((byte) 27), z);
     }
 }

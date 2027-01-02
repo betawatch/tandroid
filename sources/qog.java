@@ -1,73 +1,57 @@
 // default package
 
-import android.opengl.Matrix;
-import java.util.Arrays;
-import java.util.List;
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class qog {
-    public static final float[][] a = {new float[]{1.0f, 0.0f, 0.0f, 1.0f}, new float[]{-1.0f, 0.0f, 0.0f, 1.0f}, new float[]{0.0f, 1.0f, 0.0f, 1.0f}, new float[]{0.0f, -1.0f, 0.0f, 1.0f}, new float[]{0.0f, 0.0f, 1.0f, 1.0f}, new float[]{0.0f, 0.0f, -1.0f, 1.0f}};
-
-    public static float[] a(float[] fArr, float[] fArr2, float[] fArr3, float[] fArr4) {
-        a7i.e("Expecting 4 plane parameters", fArr2.length == 4);
-        float f = fArr[0];
-        float f2 = fArr3[0];
-        float f3 = fArr2[0];
-        float f4 = fArr[1];
-        float f5 = fArr3[1];
-        float f6 = fArr2[1];
-        float f7 = fArr[2];
-        float f8 = fArr3[2];
-        float f9 = fArr2[2];
-        float f10 = ((f7 - f8) * f9) + ((f4 - f5) * f6) + ((f - f2) * f3);
-        float f11 = fArr4[0] - f2;
-        float f12 = fArr4[1] - f5;
-        float f13 = fArr4[2] - f8;
-        float f14 = f10 / ((f9 * f13) + ((f6 * f12) + (f3 * f11)));
-        return new float[]{(f11 * f14) + f2, (f12 * f14) + f5, (f13 * f14) + f8, 1.0f};
-    }
-
-    public static ypa b(List list, int i, int i2) {
-        a7i.e("inputWidth must be positive", i > 0);
-        a7i.e("inputHeight must be positive", i2 > 0);
-        ypa ypaVar = new ypa(i, i2);
-        for (int i3 = 0; i3 < list.size(); i3++) {
-            ypaVar = ((xp6) list.get(i3)).e(ypaVar.a, ypaVar.b);
+public abstract class qog extends Binder implements IInterface {
+    @Override // android.os.Binder
+    public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i <= 16777215) {
+            parcel.enforceInterface(getInterfaceDescriptor());
+        } else if (super.onTransact(i, parcel, parcel2, i2)) {
+            return true;
         }
-        return ypaVar;
-    }
-
-    public static boolean c(float[] fArr, float[] fArr2) {
-        a7i.e("Expecting 4 plane parameters", fArr2.length == 4);
-        return (fArr2[2] * fArr[2]) + ((fArr2[1] * fArr[1]) + (fArr2[0] * fArr[0])) <= fArr2[3];
-    }
-
-    public static wd9 d(float[] fArr, wd9 wd9Var) {
-        knh.b(4, "initialCapacity");
-        Object[] objArr = new Object[4];
-        int i = 0;
-        int i2 = 0;
-        while (i < wd9Var.d) {
-            float[] fArr2 = new float[4];
-            float[] fArr3 = fArr;
-            Matrix.multiplyMV(fArr2, 0, fArr3, 0, (float[]) wd9Var.get(i), 0);
-            float f = fArr2[0];
-            float f2 = fArr2[3];
-            fArr2[0] = f / f2;
-            fArr2[1] = fArr2[1] / f2;
-            fArr2[2] = fArr2[2] / f2;
-            fArr2[3] = 1.0f;
-            int i3 = i2 + 1;
-            int b = qr5.b(objArr.length, i3);
-            if (b > objArr.length) {
-                objArr = Arrays.copyOf(objArr, b);
-            }
-            objArr[i2] = fArr2;
-            i++;
-            i2 = i3;
-            fArr = fArr3;
+        w0h w0hVar = (w0h) this;
+        if (i == 1) {
+            w0hVar.init(xt7.T(parcel.readStrongBinder()));
+            parcel2.writeNoException();
+            return true;
         }
-        return vr5.o(i2, objArr);
+        if (i == 2) {
+            String readString = parcel.readString();
+            int i3 = wtg.a;
+            boolean booleanFlagValue = w0hVar.getBooleanFlagValue(readString, parcel.readInt() != 0, parcel.readInt());
+            parcel2.writeNoException();
+            parcel2.writeInt(booleanFlagValue ? 1 : 0);
+            return true;
+        }
+        if (i == 3) {
+            int intFlagValue = w0hVar.getIntFlagValue(parcel.readString(), parcel.readInt(), parcel.readInt());
+            parcel2.writeNoException();
+            parcel2.writeInt(intFlagValue);
+            return true;
+        }
+        if (i == 4) {
+            long longFlagValue = w0hVar.getLongFlagValue(parcel.readString(), parcel.readLong(), parcel.readInt());
+            parcel2.writeNoException();
+            parcel2.writeLong(longFlagValue);
+            return true;
+        }
+        if (i != 5) {
+            return false;
+        }
+        String stringFlagValue = w0hVar.getStringFlagValue(parcel.readString(), parcel.readString(), parcel.readInt());
+        parcel2.writeNoException();
+        parcel2.writeString(stringFlagValue);
+        return true;
+    }
+
+    @Override // android.os.IInterface
+    public IBinder asBinder() {
+        return this;
     }
 }

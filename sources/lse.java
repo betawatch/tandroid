@@ -1,70 +1,60 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.content.Context;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
-import android.text.style.ReplacementSpan;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class lse extends ReplacementSpan {
-    public ImageReceiver a;
-    public int b;
-    public int c;
-    public final boolean d;
-    public final int e;
+public final class lse extends mse {
+    public Drawable H;
+    public int I;
+    public boolean J;
+    public final ave x;
+    public ColorDrawable y;
 
-    public lse(View view, Bitmap bitmap, int i, int i2, int i3, int i4) {
-        this.b = i;
-        this.c = i2;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.a = imageReceiver;
-        imageReceiver.N0 = true;
-        imageReceiver.d0(bitmap);
-        imageReceiver.r1 = new PorterDuffColorFilter(i3, PorterDuff.Mode.SRC_IN);
-        this.e = i4;
-        this.d = true;
+    public lse(Context context, ave aveVar) {
+        super(context, aveVar);
+        this.x = aveVar;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int i6 = this.b;
-        int i7 = this.c;
-        ImageReceiver imageReceiver = this.a;
-        canvas.save();
-        if (this.d) {
-            imageReceiver.g0((int) f, i4 - (i7 - this.e), i6, i7);
-        } else {
-            imageReceiver.g0((int) f, qp8.h(zo6.A(4.0f, i5, i3), i7, 2, i3), i6, i7);
-        }
-        imageReceiver.g(canvas);
-        canvas.restore();
+    public void setBackground(boolean z) {
+        Context context = getContext();
+        int i = z ? R.drawable.greydivider_bottom : R.drawable.greydivider;
+        int i2 = eve.V6;
+        ave aveVar = this.x;
+        Drawable X0 = eve.X0(context, i, eve.u0(i2, aveVar));
+        ColorDrawable colorDrawable = new ColorDrawable(eve.u0(eve.U6, aveVar));
+        this.y = colorDrawable;
+        this.H = X0;
+        mm2 mm2Var = new mm2(colorDrawable, X0, 0, 0);
+        mm2Var.x = true;
+        setBackground(mm2Var);
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        int i3 = this.c;
-        if (fontMetricsInt != null) {
-            if (this.d) {
-                int i4 = this.e;
-                int i5 = -(i3 - i4);
-                fontMetricsInt.ascent = i5;
-                fontMetricsInt.top = i5;
-                fontMetricsInt.descent = i4;
-                fontMetricsInt.bottom = i4;
-            } else {
-                int M = ((-i3) / 2) - pm.M(4.0f);
-                fontMetricsInt.ascent = M;
-                fontMetricsInt.top = M;
-                int M2 = (i3 - (i3 / 2)) - pm.M(4.0f);
-                fontMetricsInt.descent = M2;
-                fontMetricsInt.bottom = M2;
+    @Override // mse, xue
+    public final void updateColors() {
+        super.updateColors();
+        try {
+            ColorDrawable colorDrawable = this.y;
+            ave aveVar = this.x;
+            if (colorDrawable != null) {
+                colorDrawable.setColor(eve.u0(eve.U6, aveVar));
             }
+            if (this.H != null) {
+                int u0 = eve.u0(eve.V6, aveVar);
+                if (u0 == this.I && this.J) {
+                    return;
+                }
+                this.I = u0;
+                this.J = true;
+                this.H.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
+            }
+        } catch (Exception e) {
+            xc4.g(e, true);
         }
-        return this.b;
     }
 }

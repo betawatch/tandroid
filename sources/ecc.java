@@ -2,25 +2,43 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class ecc extends gac {
-    public long bot_id;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class ecc extends b9c {
+    public boolean accepted;
+    public boolean declined;
+    public int expires_at;
+    public cwc gift;
+    public ayc price;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messageActionManagedBotCreated";
+        return "messageActionStarGiftPurchaseOffer";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.bot_id = inputSerializedData.readInt64(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.accepted = TLObject.hasFlag(readInt32, 1);
+        this.declined = TLObject.hasFlag(this.flags, 2);
+        this.gift = cwc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.price = ayc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.expires_at = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(375414334);
-        outputSerializedData.writeInt64(this.bot_id);
+        outputSerializedData.writeInt32(2000845012);
+        int flag = TLObject.setFlag(this.flags, 1, this.accepted);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.declined);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.gift.serializeToStream(outputSerializedData);
+        this.price.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.expires_at);
     }
 }

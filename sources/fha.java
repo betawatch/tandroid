@@ -1,50 +1,25 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class fha extends hc9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bia b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class fha extends jw2 {
+    public gha a;
+    public /* synthetic */ Object b;
+    public final /* synthetic */ gha c;
+    public int d;
 
-    public /* synthetic */ fha(bia biaVar, byte b) {
-        this.a = b;
-        this.b = biaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fha(gha ghaVar, jw2 jw2Var) {
+        super(jw2Var);
+        this.c = ghaVar;
     }
 
-    @Override // hc9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        h31 h31Var;
-        byte b = this.a;
-        bia biaVar = this.b;
-        switch (b) {
-            case 0:
-                if (i2 != 0) {
-                    biaVar.Q0();
-                    biaVar.k2 = biaVar.j2;
-                }
-                c41 c41Var = c41.x;
-                if (c41Var != null && (h31Var = c41Var.e) != null && (h31Var.getParent() instanceof View) && ((View) c41.x.e.getParent()).getParent() == biaVar.v1) {
-                    c41.e();
-                    break;
-                }
-                break;
-            case 1:
-                if (i2 != 0) {
-                    biaVar.Q0();
-                    biaVar.k2 = biaVar.j2;
-                    break;
-                }
-                break;
-            default:
-                if (i2 != 0) {
-                    biaVar.Q0();
-                    biaVar.k2 = biaVar.j2;
-                    break;
-                }
-                break;
-        }
+    @Override // hh0
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= TLObject.FLAG_31;
+        return this.c.a(null, this);
     }
 }

@@ -1,238 +1,110 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RadialGradient;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.Typeface;
-import android.view.TextureView;
-import android.view.animation.LinearInterpolator;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class h2a extends hc2 {
-    public boolean Ye;
-    public final RectF Ze;
-    public final RectF af;
-    public final RectF bf;
-    public RadialGradient cf;
-    public Paint df;
-    public Matrix ef;
-    private Path ff;
-    public Paint gf;
-    public final Paint hf;
-    public xze jf;
-    public final un kf;
-    public final /* synthetic */ int lf;
-    public final /* synthetic */ int mf;
-    public final /* synthetic */ i2a nf;
+public class h2a extends FrameLayout implements xue {
+    public int a;
+    public final ave b;
+    public final ImageView c;
+    public final TextView d;
+    public Runnable e;
+    public final ye0 f;
+    public final Paint h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h2a(i2a i2aVar, Context context, int i, wue wueVar, int i2, int i3) {
-        super(context, i, false, null, wueVar);
-        this.nf = i2aVar;
-        this.lf = i2;
-        this.mf = i3;
-        this.Ye = false;
-        this.Ze = new RectF();
-        this.af = new RectF();
-        this.bf = new RectF();
-        this.ff = new Path();
-        this.hf = new Paint(1);
-        this.kf = new un(0.0f, this, 0L, 120L, new LinearInterpolator());
+    public h2a(Context context, ave aveVar) {
+        super(context);
+        this.h = new Paint(1);
+        this.b = aveVar;
+        TextView textView = new TextView(context);
+        this.d = textView;
+        qm8.w(textView, 1, 20.0f);
+        textView.setGravity(md6.a0 ? 5 : 3);
+        int i = eve.d5;
+        fwe.X(textView, i, aveVar);
+        boolean z = md6.a0;
+        addView(textView, f2i.d(-1, -2.0f, 23, z ? 16.0f : 53.0f, 0.0f, z ? 53.0f : 16.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        ye0 ye0Var = new ye0(false);
+        this.f = ye0Var;
+        imageView.setImageDrawable(ye0Var);
+        int u0 = eve.u0(i, aveVar);
+        this.a = u0;
+        ye0Var.a(u0);
+        ye0Var.b(eve.u0(i, aveVar));
+        ye0Var.k = 220.0f;
+        addView(imageView, f2i.d(24, 24.0f, (md6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
+        imageView.setOnClickListener(new cl8(this, (byte) 28));
     }
 
-    @Override // hc2
-    public final void D1(float f, Canvas canvas, boolean z) {
-        canvas.save();
-        i2a i2aVar = this.nf;
-        if (i2aVar.W) {
-            int i = this.ia;
-            z77 z77Var = i2aVar.Q;
-            int i2 = 0;
-            if (z77Var != null && z77Var.c4()) {
-                z77 z77Var2 = i2aVar.Q;
-                if (z77Var2 != null && z77Var2.D == 19) {
-                    i2 = 4;
-                }
-                i2 += 20;
-            }
-            canvas.translate(((this.af.right - (pm.M(8 + i2) + i)) - this.ka) * i2aVar.s, 0.0f);
-        }
-        super.D1(f, canvas, z);
-        canvas.restore();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int u0 = eve.u0(eve.X6, this.b);
+        Paint paint = this.h;
+        paint.setColor(u0);
+        canvas.drawRect(0.0f, getHeight() - pm.i1(), getWidth(), getHeight(), paint);
     }
 
-    @Override // hc2
-    public final void O0(Canvas canvas) {
-        Paint paint = this.df;
-        i2a i2aVar = this.nf;
-        if (paint != null) {
-            float f = i2aVar.s;
-            RectF rectF = i2aVar.V;
-            if (f > 0.0f) {
-                if (i2aVar.U) {
-                    if (this.Fd) {
-                        Bitmap bitmap = i2aVar.T.getBitmap();
-                        if (bitmap != null) {
-                            canvas.save();
-                            this.ff.rewind();
-                            this.ff.addCircle(rectF.centerX(), rectF.centerY(), rectF.width() / 2.0f, Path.Direction.CW);
-                            canvas.clipPath(this.ff);
-                            canvas.scale(rectF.width() / bitmap.getWidth(), rectF.height() / bitmap.getHeight());
-                            canvas.translate(rectF.left, rectF.top);
-                            canvas.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
-                            canvas.restore();
-                            bitmap.recycle();
-                        }
-                    } else {
-                        float centerX = rectF.centerX();
-                        float centerY = rectF.centerY();
-                        float width = rectF.width() / 2.0f;
-                        if (this.gf == null) {
-                            Paint paint2 = new Paint(1);
-                            this.gf = paint2;
-                            paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-                        }
-                        canvas.drawCircle(centerX, centerY, width, this.gf);
-                    }
-                    getPhotoImage().setAlpha(Math.max(1.0f - this.kf.e(i2aVar.U), 1.0f - i2aVar.s));
-                    getPhotoImage().g(canvas);
-                } else {
-                    getPhotoImage().g(canvas);
-                }
-            }
-            this.ef.reset();
-            float width2 = (rectF.width() / 76.8f) * i2aVar.w;
-            this.ef.postScale(width2, width2);
-            this.ef.postTranslate(rectF.centerX(), rectF.centerY());
-            this.cf.setLocalMatrix(this.ef);
-            canvas.saveLayerAlpha(rectF, ws7.d4, 31);
-            super.O0(canvas);
-            canvas.save();
-            canvas.drawRect(rectF, this.df);
-            canvas.restore();
-            canvas.restore();
-        } else {
-            super.O0(canvas);
-        }
-        canvas.saveLayerAlpha(i2aVar.V, (int) (i2aVar.w * 178.0f), 31);
-        Paint.Style style = Paint.Style.STROKE;
-        Paint paint3 = this.hf;
-        paint3.setStyle(style);
-        paint3.setStrokeWidth(pm.M(3.33f));
-        paint3.setColor(-1);
-        paint3.setStrokeCap(Paint.Cap.ROUND);
-        RectF rectF2 = pm.P;
-        rectF2.set(i2aVar.V);
-        rectF2.inset(pm.M(7.0f), pm.M(7.0f));
-        canvas.drawArc(rectF2, -90.0f, (1.0f - i2aVar.f0) * (-360.0f), false, paint3);
-        if (this.jf == null) {
-            xze xzeVar = new xze(ws7.E1);
-            this.jf = xzeVar;
-            xzeVar.b = true;
-        }
-        paint3.setStrokeWidth(pm.M(2.8f));
-        this.jf.a((1.0f - i2aVar.f0) * (-360.0f), 1.0f, canvas, paint3, rectF2);
-        canvas.restore();
+    public int getHeaderHeight() {
+        return pm.M(56.0f);
     }
 
-    @Override // hc2
-    public final void P0(Canvas canvas) {
-        float f = this.nf.w;
-        Typeface typeface = pm.a;
-        super.P0(canvas);
-    }
-
-    @Override // hc2, bh0
-    public final int getBoundsLeft() {
-        return 0;
-    }
-
-    @Override // hc2, bh0
-    public final int getBoundsRight() {
-        return getWidth();
-    }
-
-    @Override // hc2, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        i2a i2aVar = this.nf;
-        boolean z = i2aVar.W;
-        RectF rectF = i2aVar.V;
-        if (z) {
-            boolean z2 = this.Ye;
-            RectF rectF2 = this.af;
-            RectF rectF3 = this.Ze;
-            if (!z2) {
-                rectF3.set(getPhotoImage().O0, getPhotoImage().P0, getPhotoImage().v(), getPhotoImage().w());
-                float min = Math.min(getMeasuredWidth(), getMeasuredHeight()) * 0.92f;
-                rectF2.set((getMeasuredWidth() - min) / 2.0f, (getMeasuredHeight() - min) / 2.0f, (getMeasuredWidth() + min) / 2.0f, (getMeasuredHeight() + min) / 2.0f);
-                this.Ye = true;
-                this.cf = new RadialGradient(0.0f, 0.0f, 48.0f, new int[]{-1, -1, 0}, new float[]{0.0f, 0.8f, 1.0f}, Shader.TileMode.CLAMP);
-                Paint paint = new Paint(1);
-                this.df = paint;
-                paint.setShader(this.cf);
-                this.df.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-                this.ef = new Matrix();
-            }
-            pm.Z1(i2aVar.s, rectF3, rectF2, rectF);
-            RectF rectF4 = this.bf;
-            if (!rectF4.equals(rectF)) {
-                rectF4.set(rectF);
-                i2aVar.c.invalidate();
-            }
-            M3(rectF.left, rectF.top, rectF.width(), rectF.height());
-            getPhotoImage().o0((int) rectF.width());
-            if (i2aVar.s <= 0.0f || !i2aVar.U) {
-                canvas2 = canvas;
-            } else {
-                canvas2 = canvas;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ws7.d4, 31);
-            }
-            this.ve = 1.0f - i2aVar.s;
-        } else {
-            canvas2 = canvas;
-        }
-        f1(canvas2);
-        if (i2aVar.W && i2aVar.s > 0.0f && i2aVar.U) {
-            canvas2.restore();
-        }
-    }
-
-    @Override // hc2, android.view.View
+    @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(this.lf, this.mf);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getHeaderHeight(), TLObject.FLAG_30));
     }
 
-    @Override // hc2
-    public final void s1(Canvas canvas, float f, Integer num) {
-        canvas.save();
-        int i = -this.R.b;
-        i2a i2aVar = this.nf;
-        canvas.translate(pm.Y1(i2aVar.s, 0, i), pm.Y1(i2aVar.s, i2aVar.S.getBackgroundDrawableBottom() - getBackgroundDrawableBottom(), r0.n));
-        super.s1(canvas, (1.0f - i2aVar.s) * f, num);
-        canvas.restore();
+    public void setBackImage(int i) {
+        this.c.setImageResource(i);
     }
 
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        TextureView textureView = this.nf.T;
-        if (textureView == null || i != 8) {
-            return;
+    public void setCloseImageVisible(boolean z) {
+        this.c.setVisibility(z ? 0 : 8);
+        boolean z2 = md6.a0;
+        this.d.setLayoutParams(f2i.d(-1, -2.0f, 23, (z2 || !z) ? 22.0f : 53.0f, 0.0f, (z2 && z) ? 53.0f : 22.0f, 0.0f));
+    }
+
+    public void setOnCloseClickListener(Runnable runnable) {
+        this.e = runnable;
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.d.setText(charSequence);
+    }
+
+    @Override // xue
+    public final void updateColors() {
+        ye0 ye0Var = this.f;
+        if (ye0Var != null) {
+            try {
+                int u0 = eve.u0(eve.d5, this.b);
+                if (u0 != this.a) {
+                    this.a = u0;
+                    ye0Var.a(u0);
+                    ye0Var.b(u0);
+                    ImageView imageView = this.c;
+                    if (imageView != null) {
+                        imageView.invalidate();
+                    }
+                }
+            } catch (Exception e) {
+                xc4.g(e, true);
+            }
         }
-        textureView.setVisibility(i);
     }
 
-    @Override // hc2, android.view.View
-    public final void setPressed(boolean z) {
+    @Override // xue
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

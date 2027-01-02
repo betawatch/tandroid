@@ -19,14 +19,14 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class x8 extends e {
-    public j96 H;
+    public g76 H;
     public final int[] I;
     public int J;
     public boolean K;
-    public d79 a;
+    public p39 a;
     public GradientDrawable b;
     public w8 c;
     public TextView d;
@@ -38,7 +38,7 @@ public final class x8 extends e {
     public int[] s;
     public final byte w;
     public boolean x;
-    public sv3 y;
+    public ju3 y;
 
     /* JADX WARN: Multi-variable type inference failed */
     public x8(int i) {
@@ -58,30 +58,30 @@ public final class x8 extends e {
         final byte b = 1;
         final byte b2 = 0;
         if (aVar != null) {
-            bwe.h(ave.X5, null, aVar);
+            fwe.h(eve.X5, null, aVar);
             this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
-            bwe.l(this.actionBar, 1, ave.p8, null);
-            bwe.l(this.actionBar, 3, ave.n8, null);
+            fwe.l(this.actionBar, 1, eve.p8, null);
+            fwe.l(this.actionBar, 3, eve.n8, null);
             this.actionBar.setCastShadows(false);
             this.actionBar.setAddToContainer(false);
             this.actionBar.setActionBarMenuOnItemClick(new u8(this, b2));
         }
         v8 v8Var = new v8(this, context, b2);
         this.fragmentView = v8Var;
-        bwe.h(ave.X5, null, v8Var);
+        fwe.h(eve.X5, null, v8Var);
         ViewGroup viewGroup = (ViewGroup) this.fragmentView;
         viewGroup.setOnTouchListener(new s8((byte) 0));
         a aVar2 = this.actionBar;
         if (aVar2 != null) {
             viewGroup.addView(aVar2);
         }
-        d79 d79Var = new d79(context);
-        this.a = d79Var;
-        viewGroup.addView(d79Var);
+        p39 p39Var = new p39(context);
+        this.a = p39Var;
+        viewGroup.addView(p39Var);
         TextView textView = new TextView(context);
         this.e = textView;
-        int i2 = ave.A6;
-        bwe.X(textView, i2, null);
+        int i2 = eve.A6;
+        fwe.X(textView, i2, null);
         this.e.setGravity(1);
         this.e.setPadding(pm.M(32.0f), 0, pm.M(32.0f), 0);
         this.e.setTextSize(1, 24.0f);
@@ -90,9 +90,9 @@ public final class x8 extends e {
         this.d = textView2;
         byte b3 = this.w;
         if (b3 == 3) {
-            i2 = ave.xi;
+            i2 = eve.xi;
         }
-        bwe.X(textView2, i2, null);
+        fwe.X(textView2, i2, null);
         this.d.setGravity(1);
         float f4 = 15.0f;
         this.d.setTextSize(1, 15.0f);
@@ -103,7 +103,7 @@ public final class x8 extends e {
         viewGroup.addView(this.d);
         TextView textView3 = new TextView(context);
         this.f = textView3;
-        bwe.X(textView3, ave.x6, null);
+        fwe.X(textView3, eve.x6, null);
         this.f.setGravity(1);
         this.f.setLineSpacing(pm.M(2.0f), 1.0f);
         this.f.setTextSize(1, 15.0f);
@@ -125,33 +125,33 @@ public final class x8 extends e {
             linearLayout.setOrientation(1);
             f3 = 2.0f;
             this.h.setPadding(pm.M(f2), 0, pm.M(f2), 0);
-            this.h.setGravity(rf6.a0 ? 5 : 3);
+            this.h.setGravity(md6.a0 ? 5 : 3);
             viewGroup.addView(this.h);
             int i5 = 0;
             while (i5 < i) {
-                LinearLayout j = dd8.j(context, 0);
-                this.h.addView(j, g2i.k(0.0f, 0.0f, 0.0f, i5 != i3 ? 7.0f : 0.0f, -2, -2));
+                LinearLayout j = s98.j(context, 0);
+                this.h.addView(j, f2i.k(0.0f, 0.0f, 0.0f, i5 != i3 ? 7.0f : 0.0f, -2, -2));
                 int i6 = i5 << 1;
                 TextView textView4 = new TextView(context);
                 TextView[] textViewArr = this.n;
                 textViewArr[i6] = textView4;
-                int i7 = ave.A6;
-                bwe.X(textView4, i7, null);
-                textViewArr[i6].setGravity(rf6.a0 ? i4 : 3);
+                int i7 = eve.A6;
+                fwe.X(textView4, i7, null);
+                textViewArr[i6].setGravity(md6.a0 ? i4 : 3);
                 textViewArr[i6].setTextSize(1, f4);
                 int i8 = i5 + 1;
-                textViewArr[i6].setText(String.format(rf6.a0 ? ".%d" : "%d.", Integer.valueOf(i8)));
+                textViewArr[i6].setText(String.format(md6.a0 ? ".%d" : "%d.", Integer.valueOf(i8)));
                 textViewArr[i6].setTypeface(pm.o());
                 int i9 = i6 + 1;
                 TextView textView5 = new TextView(context);
                 textViewArr[i9] = textView5;
-                bwe.X(textView5, i7, null);
-                textViewArr[i9].setGravity(rf6.a0 ? 5 : 3);
+                fwe.X(textView5, i7, null);
+                textViewArr[i9].setGravity(md6.a0 ? 5 : 3);
                 textViewArr[i9].setTextSize(1, f4);
                 if (i5 == 0) {
-                    bwe.G(textViewArr[i9], ave.D6, null);
-                    bwe.C(textViewArr[i9], ave.E6, null);
-                    String M0 = rf6.M0(2131753846, null);
+                    fwe.G(textViewArr[i9], eve.D6, null);
+                    fwe.C(textViewArr[i9], eve.E6, null);
+                    String M0 = md6.M0(2131753846, null);
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
                     int indexOf = M0.indexOf(42);
                     int lastIndexOf = M0.lastIndexOf(42);
@@ -159,21 +159,21 @@ public final class x8 extends e {
                         textViewArr[i9].setMovementMethod(new lm(b2));
                         spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 1, (CharSequence) "");
                         spannableStringBuilder.replace(indexOf, indexOf + 1, (CharSequence) "");
-                        spannableStringBuilder.setSpan(new eff(rf6.M0(2131753847, null), (qte) null), indexOf, lastIndexOf - 1, 33);
+                        spannableStringBuilder.setSpan(new dff(md6.M0(2131753847, null), (ute) null), indexOf, lastIndexOf - 1, 33);
                     }
                     textViewArr[i9].setText(spannableStringBuilder);
                 } else if (i5 == 1) {
-                    textViewArr[i9].setText(rf6.M0(2131753845, null));
+                    textViewArr[i9].setText(md6.M0(2131753845, null));
                 } else {
-                    textViewArr[i9].setText(rf6.M0(2131753844, null));
+                    textViewArr[i9].setText(md6.M0(2131753844, null));
                 }
-                if (rf6.a0) {
+                if (md6.a0) {
                     j.setGravity(5);
-                    j.addView(textViewArr[i9], g2i.l(1.0f, 0, -2));
-                    j.addView(textViewArr[i6], g2i.k(4.0f, 0.0f, 0.0f, 0.0f, -2, -2));
+                    j.addView(textViewArr[i9], f2i.l(1.0f, 0, -2));
+                    j.addView(textViewArr[i6], f2i.k(4.0f, 0.0f, 0.0f, 0.0f, -2, -2));
                 } else {
-                    j.addView(textViewArr[i6], g2i.k(0.0f, 0.0f, 4.0f, 0.0f, -2, -2));
-                    j.addView(textViewArr[i9], g2i.o(-2, -2));
+                    j.addView(textViewArr[i6], f2i.k(0.0f, 0.0f, 4.0f, 0.0f, -2, -2));
+                    j.addView(textViewArr[i9], f2i.o(-2, -2));
                 }
                 i5 = i8;
                 i = 3;
@@ -187,7 +187,7 @@ public final class x8 extends e {
         }
         TextView textView6 = new TextView(context);
         this.r = textView6;
-        bwe.X(textView6, ave.x6, null);
+        fwe.X(textView6, eve.x6, null);
         this.r.setGravity(1);
         this.r.setLineSpacing(pm.M(f3), 1.0f);
         this.r.setTextSize(1, 13.0f);
@@ -197,17 +197,17 @@ public final class x8 extends e {
         this.b = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, null);
         w8 w8Var = new w8(this, context);
         this.c = w8Var;
-        u8i.b(w8Var, 0.02f, 1.2f);
+        bai.b(w8Var, 0.02f, 1.2f);
         this.c.setPadding(pm.M(34.0f), 0, pm.M(34.0f), 0);
         this.c.setGravity(17);
-        bwe.X(this.c, ave.Bi, null);
+        fwe.X(this.c, eve.Bi, null);
         this.c.setTextSize(1, 14.0f);
         this.c.setTypeface(pm.o());
         w8 w8Var2 = this.c;
         int M = pm.M(f2);
-        int i10 = ave.zi;
-        int v0 = ave.v0(null, i10, false);
-        bwe.R(w8Var2, ave.h0(M, M, M, M, 0, v0, v0), null, bwe.M(i10), null);
+        int i10 = eve.zi;
+        int v0 = eve.v0(null, i10, false);
+        fwe.R(w8Var2, eve.h0(M, M, M, M, 0, v0, v0), null, fwe.M(i10), null);
         viewGroup.addView(this.c);
         this.c.setOnClickListener(new View.OnClickListener(this) { // from class: t8
             public final /* synthetic */ x8 b;
@@ -225,20 +225,20 @@ public final class x8 extends e {
                         if (x8Var.getParentActivity() != null) {
                             byte b5 = x8Var.w;
                             if (b5 == 0) {
-                                x8Var.presentFragment(new ej1(dd8.h(0, "step")), true);
+                                x8Var.presentFragment(new xi1(s98.h(0, "step")), true);
                                 break;
                             } else if (b5 == 3) {
                                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(x8Var.getParentActivity());
-                                alertDialog$Builder.a.V = rf6.M0(2131746819, null);
-                                alertDialog$Builder.a.X = rf6.M0(2131746821, null);
-                                alertDialog$Builder.j(rf6.M0(2131752495, null), new r8(x8Var, (byte) 1));
-                                alertDialog$Builder.g(rf6.M0(2131752532, null), null);
+                                alertDialog$Builder.a.V = md6.M0(2131746819, null);
+                                alertDialog$Builder.a.X = md6.M0(2131746821, null);
+                                alertDialog$Builder.j(md6.M0(2131752495, null), new r8(x8Var, (byte) 1));
+                                alertDialog$Builder.g(md6.M0(2131752532, null), null);
                                 x8Var.showDialog(alertDialog$Builder.a);
                                 break;
                             } else if (b5 == 5) {
                                 if (x8Var.getParentActivity() != null) {
                                     if (x8Var.getParentActivity().checkSelfPermission("android.permission.CAMERA") == 0) {
-                                        nb1.q0(x8Var.getParentActivity(), 1, new dig(x8Var));
+                                        hb1.r0(x8Var.getParentActivity(), 1, new yhg(x8Var, (byte) 3));
                                         break;
                                     } else {
                                         x8Var.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 34);
@@ -247,9 +247,9 @@ public final class x8 extends e {
                                 }
                             } else if (b5 == 6) {
                                 x8Var.presentFragment(new PasscodeActivity(1), true);
-                                j96 j96Var = x8Var.H;
-                                if (j96Var != null) {
-                                    pm.h3(j96Var);
+                                g76 g76Var = x8Var.H;
+                                if (g76Var != null) {
+                                    pm.h3(g76Var);
                                     x8Var.H = null;
                                     break;
                                 }
@@ -278,16 +278,16 @@ public final class x8 extends e {
         });
         if (b3 == 0) {
             this.a.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            this.a.f(R.raw.channel_create, ws7.d3, ws7.d3, null);
-            this.e.setText(rf6.M0(2131752405, null));
-            this.f.setText(rf6.M0(2131752406, null));
-            this.c.setText(rf6.M0(2131752407, null));
+            this.a.f(R.raw.channel_create, jq7.d3, jq7.d3, null);
+            this.e.setText(md6.M0(2131752405, null));
+            this.f.setText(md6.M0(2131752406, null));
+            this.c.setText(md6.M0(2131752407, null));
             this.a.d();
             this.x = true;
         } else if (b3 == 3) {
             this.d.setVisibility(0);
             this.a.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            this.a.f(R.raw.utyan_change_number, ws7.d3, ws7.d3, null);
+            this.a.f(R.raw.utyan_change_number, jq7.d3, jq7.d3, null);
             final byte b4 = 2;
             this.a.setOnClickListener(new View.OnClickListener(this) { // from class: t8
                 public final /* synthetic */ x8 b;
@@ -305,20 +305,20 @@ public final class x8 extends e {
                             if (x8Var.getParentActivity() != null) {
                                 byte b5 = x8Var.w;
                                 if (b5 == 0) {
-                                    x8Var.presentFragment(new ej1(dd8.h(0, "step")), true);
+                                    x8Var.presentFragment(new xi1(s98.h(0, "step")), true);
                                     break;
                                 } else if (b5 == 3) {
                                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(x8Var.getParentActivity());
-                                    alertDialog$Builder.a.V = rf6.M0(2131746819, null);
-                                    alertDialog$Builder.a.X = rf6.M0(2131746821, null);
-                                    alertDialog$Builder.j(rf6.M0(2131752495, null), new r8(x8Var, (byte) 1));
-                                    alertDialog$Builder.g(rf6.M0(2131752532, null), null);
+                                    alertDialog$Builder.a.V = md6.M0(2131746819, null);
+                                    alertDialog$Builder.a.X = md6.M0(2131746821, null);
+                                    alertDialog$Builder.j(md6.M0(2131752495, null), new r8(x8Var, (byte) 1));
+                                    alertDialog$Builder.g(md6.M0(2131752532, null), null);
                                     x8Var.showDialog(alertDialog$Builder.a);
                                     break;
                                 } else if (b5 == 5) {
                                     if (x8Var.getParentActivity() != null) {
                                         if (x8Var.getParentActivity().checkSelfPermission("android.permission.CAMERA") == 0) {
-                                            nb1.q0(x8Var.getParentActivity(), 1, new dig(x8Var));
+                                            hb1.r0(x8Var.getParentActivity(), 1, new yhg(x8Var, (byte) 3));
                                             break;
                                         } else {
                                             x8Var.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 34);
@@ -327,9 +327,9 @@ public final class x8 extends e {
                                     }
                                 } else if (b5 == 6) {
                                     x8Var.presentFragment(new PasscodeActivity(1), true);
-                                    j96 j96Var = x8Var.H;
-                                    if (j96Var != null) {
-                                        pm.h3(j96Var);
+                                    g76 g76Var = x8Var.H;
+                                    if (g76Var != null) {
+                                        pm.h3(g76Var);
                                         x8Var.H = null;
                                         break;
                                     }
@@ -356,13 +356,13 @@ public final class x8 extends e {
                     }
                 }
             });
-            zhf userConfig = getUserConfig();
-            s8d b22 = getMessagesController().b2(Long.valueOf(userConfig.n));
+            yhf userConfig = getUserConfig();
+            w8d b22 = getMessagesController().b2(Long.valueOf(userConfig.n));
             if (b22 == null) {
                 b22 = userConfig.f();
             }
             if (b22 != null) {
-                this.d.setText(rf6.a0("PhoneNumberKeepButton", null, 2131746816, loa.m(new StringBuilder("+"), b22.phone, oc8.g())));
+                this.d.setText(md6.a0("PhoneNumberKeepButton", null, 2131746816, dja.l(new StringBuilder("+"), b22.phone, x98.g())));
             }
             final byte b5 = 3;
             this.d.setOnClickListener(new View.OnClickListener(this) { // from class: t8
@@ -381,20 +381,20 @@ public final class x8 extends e {
                             if (x8Var.getParentActivity() != null) {
                                 byte b52 = x8Var.w;
                                 if (b52 == 0) {
-                                    x8Var.presentFragment(new ej1(dd8.h(0, "step")), true);
+                                    x8Var.presentFragment(new xi1(s98.h(0, "step")), true);
                                     break;
                                 } else if (b52 == 3) {
                                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(x8Var.getParentActivity());
-                                    alertDialog$Builder.a.V = rf6.M0(2131746819, null);
-                                    alertDialog$Builder.a.X = rf6.M0(2131746821, null);
-                                    alertDialog$Builder.j(rf6.M0(2131752495, null), new r8(x8Var, (byte) 1));
-                                    alertDialog$Builder.g(rf6.M0(2131752532, null), null);
+                                    alertDialog$Builder.a.V = md6.M0(2131746819, null);
+                                    alertDialog$Builder.a.X = md6.M0(2131746821, null);
+                                    alertDialog$Builder.j(md6.M0(2131752495, null), new r8(x8Var, (byte) 1));
+                                    alertDialog$Builder.g(md6.M0(2131752532, null), null);
                                     x8Var.showDialog(alertDialog$Builder.a);
                                     break;
                                 } else if (b52 == 5) {
                                     if (x8Var.getParentActivity() != null) {
                                         if (x8Var.getParentActivity().checkSelfPermission("android.permission.CAMERA") == 0) {
-                                            nb1.q0(x8Var.getParentActivity(), 1, new dig(x8Var));
+                                            hb1.r0(x8Var.getParentActivity(), 1, new yhg(x8Var, (byte) 3));
                                             break;
                                         } else {
                                             x8Var.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 34);
@@ -403,9 +403,9 @@ public final class x8 extends e {
                                     }
                                 } else if (b52 == 6) {
                                     x8Var.presentFragment(new PasscodeActivity(1), true);
-                                    j96 j96Var = x8Var.H;
-                                    if (j96Var != null) {
-                                        pm.h3(j96Var);
+                                    g76 g76Var = x8Var.H;
+                                    if (g76Var != null) {
+                                        pm.h3(g76Var);
                                         x8Var.H = null;
                                         break;
                                     }
@@ -432,22 +432,22 @@ public final class x8 extends e {
                     }
                 }
             });
-            this.e.setText(rf6.M0(2131746820, null));
-            this.f.setText(pm.X2(rf6.M0(2131746817, null)));
-            this.c.setText(rf6.M0(2131746820, null));
+            this.e.setText(md6.M0(2131746820, null));
+            this.f.setText(pm.X2(md6.M0(2131746817, null)));
+            this.c.setText(md6.M0(2131746820, null));
             this.a.d();
             this.x = true;
         } else if (b3 == 5) {
             int[] iArr = new int[8];
             this.s = iArr;
-            this.a.f(R.raw.qr_login, ws7.E5, ws7.E5, iArr);
+            this.a.f(R.raw.qr_login, jq7.E5, jq7.E5, iArr);
             this.a.setScaleType(ImageView.ScaleType.CENTER);
-            this.e.setText(rf6.M0(2131753848, null));
-            this.c.setText(rf6.M0(2131753839, null));
+            this.e.setText(md6.M0(2131753848, null));
+            this.c.setText(md6.M0(2131753839, null));
             this.a.d();
         } else if (b3 == 6) {
             this.a.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            this.a.f(R.raw.utyan_passcode, ws7.d3, ws7.d3, null);
+            this.a.f(R.raw.utyan_passcode, jq7.d3, jq7.d3, null);
             this.a.setFocusable(false);
             this.a.setOnClickListener(new View.OnClickListener(this) { // from class: t8
                 public final /* synthetic */ x8 b;
@@ -465,20 +465,20 @@ public final class x8 extends e {
                             if (x8Var.getParentActivity() != null) {
                                 byte b52 = x8Var.w;
                                 if (b52 == 0) {
-                                    x8Var.presentFragment(new ej1(dd8.h(0, "step")), true);
+                                    x8Var.presentFragment(new xi1(s98.h(0, "step")), true);
                                     break;
                                 } else if (b52 == 3) {
                                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(x8Var.getParentActivity());
-                                    alertDialog$Builder.a.V = rf6.M0(2131746819, null);
-                                    alertDialog$Builder.a.X = rf6.M0(2131746821, null);
-                                    alertDialog$Builder.j(rf6.M0(2131752495, null), new r8(x8Var, (byte) 1));
-                                    alertDialog$Builder.g(rf6.M0(2131752532, null), null);
+                                    alertDialog$Builder.a.V = md6.M0(2131746819, null);
+                                    alertDialog$Builder.a.X = md6.M0(2131746821, null);
+                                    alertDialog$Builder.j(md6.M0(2131752495, null), new r8(x8Var, (byte) 1));
+                                    alertDialog$Builder.g(md6.M0(2131752532, null), null);
                                     x8Var.showDialog(alertDialog$Builder.a);
                                     break;
                                 } else if (b52 == 5) {
                                     if (x8Var.getParentActivity() != null) {
                                         if (x8Var.getParentActivity().checkSelfPermission("android.permission.CAMERA") == 0) {
-                                            nb1.q0(x8Var.getParentActivity(), 1, new dig(x8Var));
+                                            hb1.r0(x8Var.getParentActivity(), 1, new yhg(x8Var, (byte) 3));
                                             break;
                                         } else {
                                             x8Var.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 34);
@@ -487,9 +487,9 @@ public final class x8 extends e {
                                     }
                                 } else if (b52 == 6) {
                                     x8Var.presentFragment(new PasscodeActivity(1), true);
-                                    j96 j96Var = x8Var.H;
-                                    if (j96Var != null) {
-                                        pm.h3(j96Var);
+                                    g76 g76Var = x8Var.H;
+                                    if (g76Var != null) {
+                                        pm.h3(g76Var);
                                         x8Var.H = null;
                                         break;
                                     }
@@ -516,9 +516,9 @@ public final class x8 extends e {
                     }
                 }
             });
-            this.e.setText(rf6.M0(2131747189, null));
-            this.f.setText(rf6.M0(2131752485, null));
-            this.c.setText(rf6.M0(2131751078, null));
+            this.e.setText(md6.M0(2131747189, null));
+            this.f.setText(md6.M0(2131752485, null));
+            this.c.setText(md6.M0(2131751078, null));
             this.a.d();
             this.x = true;
         }
@@ -526,7 +526,7 @@ public final class x8 extends e {
             this.c.setPadding(pm.M(34.0f), pm.M(8.0f), pm.M(34.0f), pm.M(8.0f));
             this.c.setTextSize(1, 15.0f);
         }
-        l0();
+        k0();
         return this.fragmentView;
     }
 
@@ -535,26 +535,26 @@ public final class x8 extends e {
         ArrayList arrayList = new ArrayList();
         TextView[] textViewArr = this.n;
         TextView textView = textViewArr[0];
-        int i = ave.A6;
-        arrayList.add(new dwe(textView, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (cwe) null, i));
-        arrayList.add(new dwe(textViewArr[1], 4, (Class[]) null, (Paint) null, (Drawable[]) null, (cwe) null, i));
-        arrayList.add(new dwe(textViewArr[1], 2, (Class[]) null, (Paint) null, (Drawable[]) null, (cwe) null, ave.D6));
-        arrayList.add(new dwe(textViewArr[2], 4, (Class[]) null, (Paint) null, (Drawable[]) null, (cwe) null, i));
-        arrayList.add(new dwe(textViewArr[3], 4, (Class[]) null, (Paint) null, (Drawable[]) null, (cwe) null, i));
-        arrayList.add(new dwe(textViewArr[4], 4, (Class[]) null, (Paint) null, (Drawable[]) null, (cwe) null, i));
-        arrayList.add(new dwe(textViewArr[5], 4, (Class[]) null, (Paint) null, (Drawable[]) null, (cwe) null, i));
+        int i = eve.A6;
+        arrayList.add(new hwe(textView, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (gwe) null, i));
+        arrayList.add(new hwe(textViewArr[1], 4, (Class[]) null, (Paint) null, (Drawable[]) null, (gwe) null, i));
+        arrayList.add(new hwe(textViewArr[1], 2, (Class[]) null, (Paint) null, (Drawable[]) null, (gwe) null, eve.D6));
+        arrayList.add(new hwe(textViewArr[2], 4, (Class[]) null, (Paint) null, (Drawable[]) null, (gwe) null, i));
+        arrayList.add(new hwe(textViewArr[3], 4, (Class[]) null, (Paint) null, (Drawable[]) null, (gwe) null, i));
+        arrayList.add(new hwe(textViewArr[4], 4, (Class[]) null, (Paint) null, (Drawable[]) null, (gwe) null, i));
+        arrayList.add(new hwe(textViewArr[5], 4, (Class[]) null, (Paint) null, (Drawable[]) null, (gwe) null, i));
         return arrayList;
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final boolean isLightStatusBar() {
-        return en2.h(ave.v0(null, ave.X5, true)) > 0.699999988079071d;
+        return im2.h(eve.v0(null, eve.X5, true)) > 0.699999988079071d;
     }
 
-    public final void l0() {
-        int i = ave.xi;
+    public final void k0() {
+        int i = eve.xi;
         int themedColor = getThemedColor(i);
-        int themedColor2 = getThemedColor(ave.yi);
+        int themedColor2 = getThemedColor(eve.yi);
         boolean z = this.K;
         int[] iArr = this.I;
         if (!z || iArr[0] != themedColor || iArr[1] != themedColor2) {
@@ -563,14 +563,14 @@ public final class x8 extends e {
             this.K = true;
             this.b.setColors(iArr);
         }
-        this.c.setTextColor(ave.v0(null, ave.Bi, false));
-        int v0 = ave.v0(null, ave.zi, false);
+        this.c.setTextColor(eve.v0(null, eve.Bi, false));
+        int v0 = eve.v0(null, eve.zi, false);
         if (this.c.getBackground() == null) {
             w8 w8Var = this.c;
             int M = pm.M(24.0f);
-            w8Var.setBackground(ave.h0(M, M, M, M, 0, v0, v0));
+            w8Var.setBackground(eve.h0(M, M, M, M, 0, v0, v0));
         } else if (v0 != this.J) {
-            ave.G1(this.c.getBackground(), v0, true);
+            eve.G1(this.c.getBackground(), v0, true);
         }
         this.J = v0;
         int[] iArr2 = this.s;
@@ -578,23 +578,23 @@ public final class x8 extends e {
             return;
         }
         iArr2[0] = 3355443;
-        iArr2[1] = ave.v0(null, ave.A6, false);
+        iArr2[1] = eve.v0(null, eve.A6, false);
         int[] iArr3 = this.s;
         iArr3[2] = 16777215;
-        int i2 = ave.X5;
-        iArr3[3] = ave.v0(null, i2, false);
+        int i2 = eve.X5;
+        iArr3[3] = eve.v0(null, i2, false);
         int[] iArr4 = this.s;
         iArr4[4] = 5285866;
-        iArr4[5] = ave.v0(null, i, false);
+        iArr4[5] = eve.v0(null, i, false);
         int[] iArr5 = this.s;
         iArr5[6] = 2170912;
-        iArr5[7] = ave.v0(null, i2, false);
-        d79 d79Var = this.a;
+        iArr5[7] = eve.v0(null, i2, false);
+        p39 p39Var = this.a;
         int[] iArr6 = this.s;
-        a79 a79Var = d79Var.b;
-        if (a79Var != null) {
-            a79Var.n = iArr6;
-            a79Var.C();
+        n39 n39Var = p39Var.b;
+        if (n39Var != null) {
+            n39Var.n = iArr6;
+            n39Var.C();
         }
     }
 
@@ -605,15 +605,15 @@ public final class x8 extends e {
         }
         byte b = 0;
         if (iArr.length > 0 && iArr[0] == 0) {
-            nb1.q0(getParentActivity(), 1, new dig(this));
+            hb1.r0(getParentActivity(), 1, new yhg(this, (byte) 3));
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        alertDialog$Builder.a.X = pm.X2(rf6.M0(2131746034, null));
-        alertDialog$Builder.j(rf6.M0(2131746832, null), new r8(this, b));
-        alertDialog$Builder.g(rf6.M0(2131751695, null), null);
-        int i2 = ave.F5;
-        alertDialog$Builder.l(R.raw.permission_request_camera, 72, ave.v0(null, i2, false), null);
+        alertDialog$Builder.a.X = pm.X2(md6.M0(2131746034, null));
+        alertDialog$Builder.j(md6.M0(2131746832, null), new r8(this, b));
+        alertDialog$Builder.g(md6.M0(2131751695, null), null);
+        int i2 = eve.F5;
+        alertDialog$Builder.l(R.raw.permission_request_camera, 72, eve.v0(null, i2, false), null);
         alertDialog$Builder.m(i2, null);
         alertDialog$Builder.o();
     }
@@ -621,6 +621,6 @@ public final class x8 extends e {
     @Override // org.telegram.ui.ActionBar.e
     public final void onThemeColorsChanged() {
         super.onThemeColorsChanged();
-        l0();
+        k0();
     }
 }

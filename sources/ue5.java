@@ -2,413 +2,619 @@
 
 import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
+import android.app.Dialog;
 import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.Point;
+import android.content.Intent;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.location.Location;
+import android.os.Bundle;
+import android.text.InputFilter;
+import android.text.TextUtils;
 import android.util.Property;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewParent;
-import android.view.WindowManager;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import org.telegram.messenger.a;
-import org.telegram.messenger.voip.VoIPService;
+import android.widget.ImageView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ue5 extends FrameLayout {
-    public float a;
-    public float b;
-    public boolean c;
-    public AnimatorSet d;
-    public final bt3 e;
-    public final hp3 f;
-    public final /* synthetic */ float h;
-    public final /* synthetic */ we5 n;
+public final class ue5 extends e implements fq7, ip5 {
+    public qzb H;
+    public qzb I;
+    public hbd J;
+    public String K;
+    public double L;
+    public ArrayList M;
+    public boolean N;
+    public boolean O;
+    public jp5 P;
+    public String Q;
+    public final int R;
+    public final boolean S;
+    public n39 T;
+    public final boolean U;
+    public String V;
+    public final Location W;
+    public int X;
+    public int Y;
+    public h66 Z;
+    public ci1 a;
+    public te5 a0;
+    public a89 b;
+    public vi1 c;
+    public id0 d;
+    public c91 e;
+    public ti1 f;
+    public AnimatorSet h;
+    public ui1 n;
+    public final md0 r;
+    public FrameLayout s;
+    public vja w;
+    public TLRPC.FileLocation x;
+    public TLRPC.FileLocation y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ue5(we5 we5Var, Context context, float f) {
-        super(context);
-        this.n = we5Var;
-        this.h = f;
-        this.e = new bt3(this, (byte) 16);
-        this.f = new hp3((byte) 13);
+    public ue5(Bundle bundle) {
+        super(bundle);
+        this.R = bundle.getInt("chatType", 0);
+        this.r = new md0((ave) null);
+        this.V = bundle.getString("address");
+        this.W = (Location) bundle.getParcelable("location");
+        this.U = bundle.getBoolean("forImport", false);
+        this.Q = bundle.getString("title", null);
+        this.S = bundle.getBoolean("canToggleTopics", true);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        Point point = pm.q;
-        int i3 = point.x;
-        we5 we5Var = this.n;
-        if (i3 == we5Var.N && we5Var.O == point.y) {
+    @Override // ip5
+    public final boolean A() {
+        return false;
+    }
+
+    @Override // ip5
+    public final void M(float f) {
+        ui1 ui1Var = this.n;
+        if (ui1Var == null) {
             return;
         }
-        we5Var.N = i3;
-        we5Var.O = point.y;
-        if (we5Var.P < 0.0f) {
-            SharedPreferences sharedPreferences = a.b.getSharedPreferences("groupcallpipconfig", 0);
-            this.n.P = sharedPreferences.getFloat("relativeX", 1.0f);
-            this.n.Q = sharedPreferences.getFloat("relativeY", 0.4f);
-        }
-        we5 we5Var2 = we5.i0;
-        if (we5Var2 != null) {
-            we5 we5Var3 = this.n;
-            float f = we5Var3.P;
-            float f2 = we5Var3.Q;
-            float f3 = -pm.M(36.0f);
-            we5Var2.s.x = (int) of4.A(point.x - (2.0f * f3), pm.M(105.0f), f, f3);
-            we5Var2.s.y = (int) ((point.y - pm.M(105.0f)) * f2);
-            we5Var2.i();
-            ue5 ue5Var = we5Var2.a;
-            if (ue5Var.getParent() != null) {
-                we5Var2.n.updateViewLayout(ue5Var, we5Var2.s);
-            }
-        }
+        ui1Var.setProgress(f);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0024, code lost:
-    
-        if (r5 != 3) goto L65;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x012a  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x0136  */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x0139  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0175  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x0196  */
-    @Override // android.view.View
+    @Override // ip5
+    public final void N(qzb qzbVar, qzb qzbVar2, double d, String str, qnc qncVar, qnc qncVar2, boolean z, hbd hbdVar) {
+        pm.h3(new ni1((e) this, qzbVar, qzbVar2, hbdVar, str, d, qncVar2, qncVar, (byte) 4));
+    }
+
+    @Override // ip5
+    public final void V(boolean z, boolean z2) {
+        ui1 ui1Var = this.n;
+        if (ui1Var == null) {
+            return;
+        }
+        ui1Var.setProgress(0.0f);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(eve.B6));
+        hashSet.add(Integer.valueOf(eve.A6));
+        hashSet.add(Integer.valueOf(eve.O7));
+        hashSet.add(Integer.valueOf(eve.N7));
+        hashSet.add(Integer.valueOf(eve.M7));
+        hashSet.add(Integer.valueOf(eve.L7));
+        hashSet.add(Integer.valueOf(eve.K7));
+        hashSet.add(Integer.valueOf(eve.J7));
+        hashSet.add(Integer.valueOf(eve.I7));
+        hashSet.add(Integer.valueOf(eve.D7));
+        hashSet.add(Integer.valueOf(eve.s6));
+        hashSet.add(Integer.valueOf(eve.h6));
+        hashSet.add(Integer.valueOf(eve.F6));
+        hashSet.add(Integer.valueOf(eve.V6));
+        hashSet.add(Integer.valueOf(eve.X6));
+        hashSet.add(Integer.valueOf(eve.c6));
+        hashSet.add(Integer.valueOf(eve.n8));
+        hashSet.add(Integer.valueOf(eve.u8));
+        hashSet.add(Integer.valueOf(eve.p8));
+        hashSet.add(Integer.valueOf(eve.m8));
+        hashSet.add(Integer.valueOf(eve.X5));
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:64:0x02bd  */
+    @Override // org.telegram.ui.ActionBar.e
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        float f;
-        boolean z;
-        boolean z2;
-        we5 we5Var;
-        we5 we5Var2;
-        af5 af5Var;
-        ValueAnimator valueAnimator;
-        boolean z3 = false;
-        if (we5.i0 == null) {
-            return false;
+    public final View createView(Context context) {
+        vi1 vi1Var = this.c;
+        if (vi1Var != null) {
+            vi1Var.q();
         }
-        float rawX = motionEvent.getRawX();
-        float rawY = motionEvent.getRawY();
-        ViewParent parent = getParent();
-        int action = motionEvent.getAction();
-        if (action == 0) {
-            getLocationOnScreen(this.n.L);
-            we5 we5Var3 = this.n;
-            int i = we5Var3.L[0];
-            WindowManager.LayoutParams layoutParams = we5Var3.s;
-            we5Var3.V = i - layoutParams.x;
-            we5Var3.W = r5[1] - layoutParams.y;
-            this.a = rawX;
-            this.b = rawY;
-            System.currentTimeMillis();
-            pm.i3(this.e, 300L);
-            we5 we5Var4 = this.n;
-            WindowManager.LayoutParams layoutParams2 = we5Var4.s;
-            we5Var4.T = layoutParams2.x;
-            we5Var4.U = layoutParams2.y;
-            we5Var4.c0 = true;
-            we5Var4.a();
-            return true;
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setTitle(md6.M0(2131747874, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new yf2(this, (byte) 26));
+        this.w = this.simpleActionBar.D(1, md6.M0(2131751676, null), null, null);
+        jz0 jz0Var = new jz0(this, context, (byte) 3);
+        this.fragmentView = jz0Var;
+        jz0Var.setLayoutParams(new ViewGroup.LayoutParams(-1, -1));
+        this.fragmentView.setOnTouchListener(new a42((byte) 8));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.s = frameLayout;
+        frameLayout.setLayoutParams(new l89(-1, -2));
+        byte b = 5;
+        id0 id0Var = new id0(b, context, this);
+        this.d = id0Var;
+        int i = this.R;
+        id0Var.setRoundRadius(pm.M(i == 5 ? 16.0f : 32.0f));
+        md0 md0Var = this.r;
+        md0Var.j(5L, null, null, null);
+        this.d.setImageDrawable(md0Var);
+        this.d.setContentDescription(md6.M0(2131752046, null));
+        FrameLayout frameLayout2 = this.s;
+        id0 id0Var2 = this.d;
+        boolean z = md6.a0;
+        frameLayout2.addView(id0Var2, f2i.d(64, 64.0f, (z ? 5 : 3) | 48, z ? 0.0f : 16.0f, 12.0f, z ? 16.0f : 0.0f, 12.0f));
+        Paint paint = new Paint(1);
+        paint.setColor(1426063360);
+        c91 c91Var = new c91((Object) this, context, (Object) paint, (byte) 9);
+        this.e = c91Var;
+        FrameLayout frameLayout3 = this.s;
+        boolean z2 = md6.a0;
+        frameLayout3.addView(c91Var, f2i.d(64, 64.0f, (z2 ? 5 : 3) | 48, z2 ? 0.0f : 16.0f, 12.0f, z2 ? 16.0f : 0.0f, 12.0f));
+        this.e.setOnClickListener(new gz4(this, (byte) 11));
+        this.T = new n39(R.raw.camera, pm.M(60.0f), pm.M(60.0f), false, null);
+        ti1 ti1Var = new ti1((byte) 4, context, this);
+        this.f = ti1Var;
+        ti1Var.setScaleType(ImageView.ScaleType.CENTER);
+        this.f.setAnimation(this.T);
+        this.f.setEnabled(false);
+        this.f.setClickable(false);
+        this.f.setPadding(pm.M(0.0f), 0, 0, pm.M(1.0f));
+        FrameLayout frameLayout4 = this.s;
+        ti1 ti1Var2 = this.f;
+        boolean z3 = md6.a0;
+        frameLayout4.addView(ti1Var2, f2i.d(64, 64.0f, (z3 ? 5 : 3) | 48, z3 ? 0.0f : 15.0f, 12.0f, z3 ? 15.0f : 0.0f, 12.0f));
+        ui1 ui1Var = new ui1(this, context, r8);
+        this.n = ui1Var;
+        ui1Var.setSize(pm.M(30.0f));
+        this.n.setProgressColor(-1);
+        this.n.setNoProgress(false);
+        FrameLayout frameLayout5 = this.s;
+        ui1 ui1Var2 = this.n;
+        boolean z4 = md6.a0;
+        frameLayout5.addView(ui1Var2, f2i.d(64, 64.0f, (z4 ? 5 : 3) | 48, z4 ? 0.0f : 16.0f, 12.0f, z4 ? 16.0f : 0.0f, 12.0f));
+        k0(false, false);
+        vi1 vi1Var2 = new vi1(context, jz0Var, this, 0, false, null, (byte) 1);
+        this.c = vi1Var2;
+        vi1Var2.N = true;
+        vi1Var2.setHint(md6.M0((i == 0 || i == 4 || i == 5) ? 2131751045 : 2131751044, null));
+        String str = this.Q;
+        if (str != null) {
+            this.c.setText(str);
+            vi1 vi1Var3 = this.c;
+            vi1Var3.setSelection(vi1Var3.getText().length());
+            this.Q = null;
         }
-        if (action != 1) {
-            if (action == 2) {
-                float f2 = rawX - this.a;
-                float f3 = rawY - this.b;
-                if (!this.n.b0) {
-                    float f4 = (f3 * f3) + (f2 * f2);
-                    float f5 = this.h;
-                    if (f4 > f5 * f5) {
-                        if (parent != null) {
-                            parent.requestDisallowInterceptTouchEvent(true);
-                        }
-                        pm.r(this.e);
-                        we5 we5Var5 = this.n;
-                        we5Var5.b0 = true;
-                        we5Var5.g(true);
-                        this.n.f(false);
-                        this.a = rawX;
-                        this.b = rawY;
-                        f2 = 0.0f;
-                        f3 = 0.0f;
-                    }
-                }
-                we5 we5Var6 = this.n;
-                if (we5Var6.b0) {
-                    we5Var6.T += f2;
-                    we5Var6.U += f3;
-                    this.a = rawX;
-                    this.b = rawY;
-                    we5Var6.j();
-                    float measuredWidth = (getMeasuredWidth() / 2.0f) + this.n.T;
-                    float measuredHeight = (getMeasuredHeight() / 2.0f) + this.n.U;
-                    float measuredWidth2 = (r1.b.getMeasuredWidth() / 2.0f) + (r1.S - this.n.V);
-                    float measuredHeight2 = (r5.b.getMeasuredHeight() / 2.0f) + (r5.R - this.n.W);
-                    float f6 = measuredWidth - measuredWidth2;
-                    float f7 = measuredHeight - measuredHeight2;
-                    float f8 = (f7 * f7) + (f6 * f6);
-                    if (f8 < pm.M(80.0f) * pm.M(80.0f)) {
-                        f = 0.0f;
-                        this.n.Z.setRemoveAngle((((measuredWidth <= measuredWidth2 || measuredHeight >= measuredHeight2) && (measuredWidth >= measuredWidth2 || measuredHeight >= measuredHeight2)) ? 90.0d : 270.0d) - Math.toDegrees(Math.atan(f6 / f7)));
-                        if (f8 < pm.M(50.0f) * pm.M(50.0f)) {
-                            z = true;
-                        } else {
-                            z = false;
-                            z2 = true;
-                            we5Var = this.n;
-                            if (!we5Var.K && we5Var.f0 != z) {
-                                we5Var.f0 = z;
-                                valueAnimator = we5Var.h0;
-                                if (valueAnimator != null) {
-                                    valueAnimator.removeAllListeners();
-                                    we5Var.h0.cancel();
-                                }
-                                ValueAnimator ofFloat = ValueAnimator.ofFloat(we5Var.g0, !z ? 1.0f : f);
-                                we5Var.h0 = ofFloat;
-                                ofFloat.addUpdateListener(new nb4((Object) we5Var, (byte) 20));
-                                we5Var.h0.addListener(new ij4(we5Var, z, (byte) 4));
-                                we5Var.h0.setDuration(250L);
-                                we5Var.h0.setInterpolator(t43.f);
-                                we5Var.h0.start();
-                            }
-                            we5Var2 = this.n;
-                            af5Var = we5Var2.Z;
-                            if (we5Var2.I != z2) {
-                                we5Var2.I = z2;
-                                we5Var2.c.invalidate();
-                                if (!we5Var2.K) {
-                                    we5Var2.x.L(z2 ? 33 : 0);
-                                    we5Var2.a0.d();
-                                }
-                                if (z2) {
-                                    try {
-                                        af5Var.performHapticFeedback(3, 2);
-                                    } catch (Exception unused) {
-                                    }
-                                }
-                            }
-                            if (af5Var.s != z2) {
-                                af5Var.invalidate();
-                            }
-                            af5Var.s = z2;
-                        }
-                    } else {
-                        f = 0.0f;
-                        z = false;
-                    }
-                    z2 = z;
-                    we5Var = this.n;
-                    if (!we5Var.K) {
-                        we5Var.f0 = z;
-                        valueAnimator = we5Var.h0;
-                        if (valueAnimator != null) {
-                        }
-                        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(we5Var.g0, !z ? 1.0f : f);
-                        we5Var.h0 = ofFloat2;
-                        ofFloat2.addUpdateListener(new nb4((Object) we5Var, (byte) 20));
-                        we5Var.h0.addListener(new ij4(we5Var, z, (byte) 4));
-                        we5Var.h0.setDuration(250L);
-                        we5Var.h0.setInterpolator(t43.f);
-                        we5Var.h0.start();
-                    }
-                    we5Var2 = this.n;
-                    af5Var = we5Var2.Z;
-                    if (we5Var2.I != z2) {
-                    }
-                    if (af5Var.s != z2) {
-                    }
-                    af5Var.s = z2;
-                }
+        w8d f = getUserConfig().f();
+        int size = this.M.size() + 1;
+        if (size >= 2 && size <= 5 && TextUtils.isEmpty(this.c.getText())) {
+            String str2 = "";
+            try {
+            } catch (Exception e) {
+                xc4.g(e, true);
             }
-            return true;
-        }
-        pm.r(this.f);
-        pm.r(this.e);
-        we5 we5Var7 = this.n;
-        if (!we5Var7.I) {
-            we5Var7.c0 = false;
-            we5Var7.a();
-            if (this.c) {
-                if (VoIPService.getSharedInstance() != null) {
-                    VoIPService.getSharedInstance().setMicMute(true, false, false);
-                    try {
-                        performHapticFeedback(3, 2);
-                    } catch (Exception unused2) {
-                    }
+            if (size == 2) {
+                str2 = md6.a0("GroupCreateMembersTwo", null, 2131749092, f.first_name, i0(0));
+            } else if (size == 3) {
+                str2 = md6.a0("GroupCreateMembersThree", null, 2131749093, f.first_name, i0(0), i0(1));
+            } else if (size != 4) {
+                if (size == 5) {
+                    str2 = md6.a0("GroupCreateMembersFive", null, 2131749095, f.first_name, i0(0), i0(1), i0(2), i0(3));
                 }
-                this.c = false;
+                if (!TextUtils.isEmpty(str2)) {
+                    this.c.setText(str2);
+                    vi1 vi1Var4 = this.c;
+                    vi1Var4.A(0, vi1Var4.getText().length());
+                }
             } else {
-                if (motionEvent.getAction() == 1 && !this.n.b0) {
-                    if (VoIPService.getSharedInstance() == null) {
-                        return false;
+                str2 = md6.a0("GroupCreateMembersFour", null, 2131749094, f.first_name, i0(0), i0(1), i0(2));
+            }
+            if (!TextUtils.isEmpty(str2)) {
+            }
+        }
+        this.c.setFilters(new InputFilter[]{new InputFilter.LengthFilter(100)});
+        this.c.getEditText().addTextChangedListener(new jx4(this, b));
+        this.w.a(this.c.a.length() > 0, false);
+        FrameLayout frameLayout6 = this.s;
+        vi1 vi1Var5 = this.c;
+        boolean z5 = md6.a0;
+        frameLayout6.addView(vi1Var5, f2i.d(-1, -2.0f, 16, z5 ? 5.0f : 96.0f, 0.0f, z5 ? 96.0f : 5.0f, 0.0f));
+        a89 a89Var = new a89(context, null);
+        this.b = a89Var;
+        a89Var.z1();
+        this.b.setSectionsDrawBackground(true);
+        this.Z = new h66(1, false);
+        a89 a89Var2 = this.b;
+        ci1 ci1Var = new ci1(this, context);
+        this.a = ci1Var;
+        a89Var2.setAdapter(ci1Var);
+        this.b.setLayoutManager(this.Z);
+        this.b.setVerticalScrollBarEnabled(false);
+        this.b.setVerticalScrollbarPosition(md6.a0 ? (byte) 1 : (byte) 2);
+        jz0Var.addView(this.b, 0, f2i.c(-1.0f, -1));
+        this.b.setOnScrollListener(new un2(this, (byte) 22));
+        this.b.setOnItemClickListener(new re5(this));
+        return this.fragmentView;
+    }
+
+    @Override // fq7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == 2) {
+            if (this.b != null) {
+                int intValue = ((Integer) objArr[0]).intValue();
+                int i3 = rd7.A5;
+                if ((intValue & 2) == 0 && (intValue & 1) == 0 && (intValue & 4) == 0) {
+                    return;
+                }
+                int childCount = this.b.getChildCount();
+                for (int i4 = 0; i4 < childCount; i4++) {
+                    View childAt = this.b.getChildAt(i4);
+                    if (childAt instanceof xe5) {
+                        ((xe5) childAt).f(intValue);
                     }
-                    this.n.f(!r0.y);
-                    return false;
                 }
-                z3 = false;
+                return;
             }
-            if (parent != null && this.n.b0) {
-                parent.requestDisallowInterceptTouchEvent(z3);
-                Point point = pm.q;
-                int i2 = point.x;
-                int i3 = point.y;
-                float f9 = this.n.s.x;
-                float measuredWidth3 = getMeasuredWidth() + f9;
-                float f10 = this.n.s.y;
-                float measuredHeight3 = getMeasuredHeight() + f10;
-                this.d = new AnimatorSet();
-                float f11 = -pm.M(36.0f);
-                if (f9 < f11) {
-                    ValueAnimator ofFloat3 = ValueAnimator.ofFloat(this.n.s.x, f11);
-                    ofFloat3.addUpdateListener(this.n.X);
-                    this.d.playTogether(ofFloat3);
-                    f9 = f11;
-                } else if (measuredWidth3 > i2 - f11) {
-                    float measuredWidth4 = (i2 - getMeasuredWidth()) - f11;
-                    ValueAnimator ofFloat4 = ValueAnimator.ofFloat(this.n.s.x, measuredWidth4);
-                    ofFloat4.addUpdateListener(this.n.X);
-                    this.d.playTogether(ofFloat4);
-                    f9 = measuredWidth4;
-                }
-                int M = pm.M(36.0f) + i3;
-                if (f10 < pm.m - pm.M(36.0f)) {
-                    float f12 = this.n.s.y;
-                    f10 = pm.m - pm.M(36.0f);
-                    ValueAnimator ofFloat5 = ValueAnimator.ofFloat(f12, f10);
-                    ofFloat5.addUpdateListener(this.n.Y);
-                    this.d.playTogether(ofFloat5);
-                } else if (measuredHeight3 > M) {
-                    float f13 = this.n.s.y;
-                    f10 = M - getMeasuredHeight();
-                    ValueAnimator ofFloat6 = ValueAnimator.ofFloat(f13, f10);
-                    ofFloat6.addUpdateListener(this.n.Y);
-                    this.d.playTogether(ofFloat6);
-                }
-                this.d.setDuration(150L).setInterpolator(t43.f);
-                this.d.start();
-                we5 we5Var8 = this.n;
-                if (we5Var8.P >= 0.0f) {
-                    float[] fArr = we5Var8.M;
-                    float f14 = point.x;
-                    float f15 = point.y;
-                    float f16 = -pm.M(36.0f);
-                    fArr[0] = (f9 - f16) / ((f14 - (f16 * 2.0f)) - pm.M(105.0f));
-                    fArr[1] = f10 / (f15 - pm.M(105.0f));
-                    fArr[0] = Math.min(1.0f, Math.max(0.0f, fArr[0]));
-                    fArr[1] = Math.min(1.0f, Math.max(0.0f, fArr[1]));
-                    SharedPreferences.Editor edit = a.b.getSharedPreferences("groupcallpipconfig", 0).edit();
-                    we5 we5Var9 = this.n;
-                    float f17 = we5Var9.M[0];
-                    we5Var9.P = f17;
-                    SharedPreferences.Editor putFloat = edit.putFloat("relativeX", f17);
-                    we5 we5Var10 = this.n;
-                    float f18 = we5Var10.M[1];
-                    we5Var10.Q = f18;
-                    putFloat.putFloat("relativeY", f18).apply();
-                }
+            return;
+        }
+        if (i == jq7.U) {
+            this.X = 0;
+            this.O = false;
+            vja vjaVar = this.w;
+            if (vjaVar != null) {
+                vjaVar.b(false);
             }
-            we5 we5Var11 = this.n;
-            we5Var11.b0 = false;
-            we5Var11.g(false);
-            return true;
+            vi1 vi1Var = this.c;
+            if (vi1Var != null) {
+                vi1Var.setEnabled(true);
+                return;
+            }
+            return;
         }
-        if (this.c && VoIPService.getSharedInstance() != null) {
-            VoIPService.getSharedInstance().setMicMute(true, false, false);
+        if (i == jq7.T) {
+            this.X = 0;
+            long longValue = ((Long) objArr[0]).longValue();
+            te5 te5Var = this.a0;
+            if (te5Var != null) {
+                te5Var.d(this, longValue);
+            } else {
+                jq7.f(this.currentAccount).k(jq7.s, new Object[0]);
+                Bundle bundle = new Bundle();
+                bundle.putLong("chat_id", longValue);
+                bundle.putBoolean("just_created_chat", true);
+                presentFragment(new ku1(bundle), true);
+            }
+            if (this.H == null && this.I == null && this.J == null) {
+                return;
+            }
+            getMessagesController().z(longValue, null, this.H, this.I, this.J, this.L, this.K, this.x, this.y, null);
         }
-        this.c = false;
-        we5 we5Var12 = this.n;
-        d79 d79Var = we5Var12.a0;
-        a79 a79Var = we5Var12.x;
-        ke keVar = we5Var12.b;
-        ue5 ue5Var = we5Var12.a;
-        i91 i91Var = we5Var12.c;
-        we5 we5Var13 = we5.i0;
-        if (we5Var13 == null) {
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void dismissCurrentDialog() {
+        if (this.P.f(this.visibleDialog)) {
+            return;
+        }
+        super.dismissCurrentDialog();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean dismissDialogOnPause(Dialog dialog) {
+        return dialog != this.P.c && super.dismissDialogOnPause(dialog);
+    }
+
+    @Override // ip5
+    public final boolean g() {
+        return true;
+    }
+
+    @Override // ip5
+    public final rf8 getCloseIntoObject() {
+        return null;
+    }
+
+    @Override // ip5
+    public final String getInitialSearchString() {
+        return this.c.getText().toString();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final a89 getListViewForSimpleGlass() {
+        return this.b;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ArrayList getThemeDescriptions() {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(new hwe(this.b, 33554432, (Class[]) null, (Paint) null, (Drawable[]) null, (gwe) null, eve.f7));
+        arrayList.add(new hwe(this.b, 33554432, (Class[]) null, (Paint) null, (Drawable[]) null, (gwe) null, eve.g7));
+        arrayList.add(new hwe(this.b, 33554432, (Class[]) null, (Paint) null, (Drawable[]) null, (gwe) null, eve.h7));
+        arrayList.add(new hwe(this.c, TLObject.FLAG_23, (Class[]) null, (Paint) null, (Drawable[]) null, (gwe) null, eve.Gi));
+        arrayList.add(new hwe(this.c, 16777216, (Class[]) null, (Paint) null, (Drawable[]) null, (gwe) null, eve.Hi));
+        arrayList.add(new hwe(this.c, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (gwe) null, eve.e6));
+        arrayList.add(new hwe(this.c, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (gwe) null, eve.f6));
+        arrayList.add(new hwe(this.b, 4, new Class[]{xe5.class}, new String[]{"textView"}, (Drawable[]) null, (gwe) null, eve.Ji));
+        return arrayList;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean hideKeyboardOnShow() {
+        return false;
+    }
+
+    public final String i0(int i) {
+        return getMessagesController().b2((Long) this.M.get(i)).first_name;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    public final /* synthetic */ void j0(ArrayList arrayList, ArrayList arrayList2, CountDownLatch countDownLatch) {
+        arrayList.addAll(hg7.c0(this.currentAccount).m0(arrayList2));
+        countDownLatch.countDown();
+    }
+
+    public final void k0(boolean z, boolean z2) {
+        if (this.f == null) {
+            return;
+        }
+        AnimatorSet animatorSet = this.h;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.h = null;
+        }
+        if (!z2) {
+            ti1 ti1Var = this.f;
+            if (z) {
+                ti1Var.setAlpha(1.0f);
+                this.f.setVisibility(4);
+                this.n.setAlpha(1.0f);
+                this.n.setVisibility(0);
+                return;
+            }
+            ti1Var.setAlpha(1.0f);
+            this.f.setVisibility(0);
+            this.n.setAlpha(0.0f);
+            this.n.setVisibility(4);
+            return;
+        }
+        this.h = new AnimatorSet();
+        if (z) {
+            this.n.setVisibility(0);
+            AnimatorSet animatorSet2 = this.h;
+            ti1 ti1Var2 = this.f;
+            Property property = View.ALPHA;
+            animatorSet2.playTogether(ObjectAnimator.ofFloat(ti1Var2, (Property<ti1, Float>) property, 0.0f), ObjectAnimator.ofFloat(this.n, (Property<ui1, Float>) property, 1.0f));
+        } else {
+            this.f.setVisibility(0);
+            AnimatorSet animatorSet3 = this.h;
+            ti1 ti1Var3 = this.f;
+            Property property2 = View.ALPHA;
+            animatorSet3.playTogether(ObjectAnimator.ofFloat(ti1Var3, (Property<ti1, Float>) property2, 1.0f), ObjectAnimator.ofFloat(this.n, (Property<ui1, Float>) property2, 0.0f));
+        }
+        this.h.setDuration(180L);
+        this.h.addListener(new ph4(this, z, (byte) 5));
+        this.h.start();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onActivityResultFragment(int i, int i2, Intent intent) {
+        this.P.h(i, i2, intent);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onBackPressed(boolean z) {
+        vi1 vi1Var = this.c;
+        if (vi1Var == null || !vi1Var.e) {
+            return super.onBackPressed(z);
+        }
+        if (!z) {
             return false;
         }
-        we5Var12.K = true;
-        we5.j0 = true;
-        we5Var12.Z.L = true;
-        we5Var13.f(false);
-        float measuredWidth5 = (ue5Var.getMeasuredWidth() / 2.0f) + we5Var12.s.x;
-        float measuredWidth6 = ((keVar.getMeasuredWidth() / 2.0f) + (we5Var12.S - we5Var12.V)) - measuredWidth5;
-        float measuredHeight4 = ((keVar.getMeasuredHeight() / 2.0f) + (we5Var12.R - we5Var12.W)) - ((ue5Var.getMeasuredHeight() / 2.0f) + we5Var12.s.y);
-        we5 we5Var14 = we5.i0;
-        WindowManager windowManager = we5Var14.n;
-        ue5 ue5Var2 = we5Var14.a;
-        ke keVar2 = we5Var14.b;
-        FrameLayout frameLayout = we5Var14.d;
-        h91 h91Var = we5Var14.e;
-        we5Var12.e();
-        we5.i0 = null;
-        AnimatorSet animatorSet = new AnimatorSet();
-        int i4 = a79Var.e0;
-        long n = i4 < 33 ? (long) (((1.0f - (i4 / 33.0f)) * a79Var.n()) / 2.0f) : 0L;
-        float f19 = we5Var12.s.x;
-        ValueAnimator ofFloat7 = ValueAnimator.ofFloat(f19, measuredWidth6 + f19);
-        ofFloat7.addUpdateListener(we5Var12.X);
-        ValueAnimator duration = ofFloat7.setDuration(250L);
-        t43 t43Var = t43.f;
-        duration.setInterpolator(t43Var);
-        animatorSet.playTogether(ofFloat7);
-        float f20 = we5Var12.s.y;
-        ValueAnimator ofFloat8 = ValueAnimator.ofFloat(f20, (f20 + measuredHeight4) - pm.M(30.0f), we5Var12.s.y + measuredHeight4);
-        ofFloat8.addUpdateListener(we5Var12.Y);
-        ofFloat8.setDuration(250L).setInterpolator(t43Var);
-        animatorSet.playTogether(ofFloat8);
-        float[] fArr2 = {ue5Var2.getScaleX(), 0.1f};
-        Property property = View.SCALE_X;
-        animatorSet.playTogether(ObjectAnimator.ofFloat(ue5Var2, (Property<ue5, Float>) property, fArr2).setDuration(180L));
-        float[] fArr3 = {ue5Var2.getScaleY(), 0.1f};
-        Property property2 = View.SCALE_Y;
-        animatorSet.playTogether(ObjectAnimator.ofFloat(ue5Var2, (Property<ue5, Float>) property2, fArr3).setDuration(180L));
-        Property property3 = View.ALPHA;
-        ObjectAnimator ofFloat9 = ObjectAnimator.ofFloat(ue5Var2, (Property<ue5, Float>) property3, 1.0f, 0.0f);
-        ofFloat9.setStartDelay(245L);
-        ofFloat9.setDuration(105L);
-        animatorSet.playTogether(ofFloat9);
-        pm.i3(new hp3((byte) 12), 370L);
-        long j = n + 530;
-        ObjectAnimator ofFloat10 = ObjectAnimator.ofFloat(i91Var, (Property<i91, Float>) property, 1.0f, 1.05f);
-        ofFloat10.setDuration(j);
-        t43 t43Var2 = t43.j;
-        ofFloat10.setInterpolator(t43Var2);
-        animatorSet.playTogether(ofFloat10);
-        ObjectAnimator ofFloat11 = ObjectAnimator.ofFloat(i91Var, (Property<i91, Float>) property2, 1.0f, 1.05f);
-        ofFloat11.setDuration(j);
-        ofFloat11.setInterpolator(t43Var2);
-        animatorSet.playTogether(ofFloat11);
-        ObjectAnimator ofFloat12 = ObjectAnimator.ofFloat(i91Var, (Property<i91, Float>) property, 1.0f, 0.3f);
-        ofFloat12.setStartDelay(j);
-        ofFloat12.setDuration(350L);
-        t43 t43Var3 = t43.h;
-        ofFloat12.setInterpolator(t43Var3);
-        animatorSet.playTogether(ofFloat12);
-        ObjectAnimator ofFloat13 = ObjectAnimator.ofFloat(i91Var, (Property<i91, Float>) property2, 1.0f, 0.3f);
-        ofFloat13.setStartDelay(j);
-        ofFloat13.setDuration(350L);
-        ofFloat13.setInterpolator(t43Var3);
-        animatorSet.playTogether(ofFloat13);
-        ObjectAnimator ofFloat14 = ObjectAnimator.ofFloat(i91Var, (Property<i91, Float>) View.TRANSLATION_Y, 0.0f, pm.M(60.0f));
-        ofFloat14.setStartDelay(j);
-        ofFloat14.setDuration(350L);
-        ofFloat14.setInterpolator(t43Var3);
-        animatorSet.playTogether(ofFloat14);
-        ObjectAnimator ofFloat15 = ObjectAnimator.ofFloat(i91Var, (Property<i91, Float>) property3, 1.0f, 0.0f);
-        ofFloat15.setStartDelay(j);
-        ofFloat15.setDuration(350L);
-        ofFloat15.setInterpolator(t43Var3);
-        animatorSet.playTogether(ofFloat15);
-        animatorSet.addListener(new ve5(we5Var12, ue5Var2, keVar2, windowManager, frameLayout, h91Var));
-        animatorSet.start();
-        a79Var.L(66);
-        d79Var.i();
-        d79Var.d();
+        vi1Var.m(true);
         return false;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        ue5 ue5Var;
+        jq7.f(this.currentAccount).b(this, 2);
+        jq7.f(this.currentAccount).b(this, jq7.T);
+        jq7.f(this.currentAccount).b(this, jq7.U);
+        jp5 jp5Var = new jp5(2, true, true);
+        this.P = jp5Var;
+        jp5Var.a = this;
+        jp5Var.b = this;
+        long[] longArray = getArguments().getLongArray("result");
+        if (longArray != null) {
+            this.M = new ArrayList(longArray.length);
+            int i = 0;
+            while (i < longArray.length) {
+                i = zlg.f(i, 1, longArray[i], this.M);
+            }
+        }
+        ArrayList arrayList = new ArrayList();
+        for (int i2 = 0; i2 < this.M.size(); i2++) {
+            Long l = (Long) this.M.get(i2);
+            if (getMessagesController().b2(l) == null) {
+                arrayList.add(l);
+            }
+        }
+        if (arrayList.isEmpty()) {
+            ue5Var = this;
+        } else {
+            CountDownLatch countDownLatch = new CountDownLatch(1);
+            ArrayList arrayList2 = new ArrayList();
+            ue5Var = this;
+            hg7.c0(this.currentAccount).a.b(new x95((Object) ue5Var, (Object) arrayList2, (Object) arrayList, (Object) countDownLatch, (byte) 3));
+            try {
+                countDownLatch.await();
+            } catch (Exception e) {
+                xc4.g(e, true);
+            }
+            if (arrayList.size() != arrayList2.size() || arrayList2.isEmpty()) {
+                return false;
+            }
+            int size = arrayList2.size();
+            int i3 = 0;
+            while (i3 < size) {
+                Object obj = arrayList2.get(i3);
+                i3++;
+                ue5Var.getMessagesController().n4((w8d) obj, true, false);
+            }
+        }
+        ue5Var.Y = ue5Var.getUserConfig().t0 * 60;
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        jq7.f(this.currentAccount).n(this, 2);
+        jq7.f(this.currentAccount).n(this, jq7.T);
+        jq7.f(this.currentAccount).n(this, jq7.U);
+        this.P.c();
+        if (this.X != 0) {
+            ConnectionsManager.getInstance(this.currentAccount).cancelRequest(this.X, true);
+        }
+        vi1 vi1Var = this.c;
+        if (vi1Var != null) {
+            vi1Var.q();
+        }
+        pm.C2(getParentActivity(), this.classGuid);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onPause() {
+        super.onPause();
+        vi1 vi1Var = this.c;
+        if (vi1Var != null) {
+            vi1Var.u();
+        }
+        this.P.i();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onRequestPermissionsResultFragment(int i, String[] strArr, int[] iArr) {
+        this.P.j(i, strArr, iArr);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onResume() {
+        super.onResume();
+        vi1 vi1Var = this.c;
+        if (vi1Var != null) {
+            vi1Var.v();
+        }
+        ci1 ci1Var = this.a;
+        if (ci1Var != null) {
+            ci1Var.f();
+        }
+        this.P.k();
+        pm.a3(getParentActivity(), this.classGuid);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onThemeColorsChanged() {
+        try {
+            super.onThemeColorsChanged();
+        } catch (Exception e) {
+            xc4.g(e, true);
+        }
+        try {
+            a89 a89Var = this.b;
+            if (a89Var != null) {
+                a89Var.F1();
+                if (this.b.getFastScroll() != null) {
+                    this.b.getFastScroll().invalidate();
+                }
+            }
+            vi1 vi1Var = this.c;
+            if (vi1Var == null || vi1Var.getEditText() == null) {
+                return;
+            }
+            this.c.getEditText().setCursorColor(getThemedColor(eve.A6));
+            this.c.getEditText().v(getThemedColor(eve.e6), getThemedColor(eve.f6), getThemedColor(eve.j7));
+        } catch (Exception e2) {
+            xc4.g(e2, true);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        if (z) {
+            vi1 vi1Var = this.c;
+            uu3 uu3Var = vi1Var.a;
+            uu3Var.requestFocus();
+            yu3 yu3Var = vi1Var.T;
+            if (yu3Var != null) {
+                ((f12) ((mm9) yu3Var).b).v(uu3Var);
+            } else {
+                pm.J3(uu3Var);
+            }
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void restoreSelfArgs(Bundle bundle) {
+        jp5 jp5Var = this.P;
+        if (jp5Var != null) {
+            jp5Var.f = bundle.getString("path");
+        }
+        String string = bundle.getString("nameTextView");
+        if (string != null) {
+            vi1 vi1Var = this.c;
+            if (vi1Var != null) {
+                vi1Var.setText(string);
+            } else {
+                this.Q = string;
+            }
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void saveSelfArgs(Bundle bundle) {
+        String str;
+        jp5 jp5Var = this.P;
+        if (jp5Var != null && (str = jp5Var.f) != null) {
+            bundle.putString("path", str);
+        }
+        vi1 vi1Var = this.c;
+        if (vi1Var != null) {
+            String obj = vi1Var.getText().toString();
+            if (obj.length() != 0) {
+                bundle.putString("nameTextView", obj);
+            }
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
+    }
+
+    @Override // ip5
+    public final void b0() {
     }
 }

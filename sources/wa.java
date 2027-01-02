@@ -7,7 +7,7 @@ import org.telegram.messenger.camera.Size;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class wa implements Comparator {
     public final /* synthetic */ byte a;
@@ -45,71 +45,71 @@ public final /* synthetic */ class wa implements Comparator {
             case 3:
                 return Integer.bitCount(((Integer) obj2).intValue()) - Integer.bitCount(((Integer) obj).intValue());
             case 4:
-                long j = ((p80) obj2).e;
-                long j2 = ((p80) obj).e;
+                long j = ((o80) obj2).e;
+                long j2 = ((o80) obj).e;
                 if (j > j2) {
                     return -1;
                 }
                 return j < j2 ? 1 : 0;
             case 5:
-                return ((ye0) obj2).b - ((ye0) obj).b;
+                return ((xe0) obj2).b - ((xe0) obj).b;
             case 6:
-                return ((ye0) obj2).b - ((ye0) obj).b;
+                return ((xe0) obj2).b - ((xe0) obj).b;
             case 7:
-                return Integer.compare(((qq4) obj2).k, ((qq4) obj).k);
+                return Integer.compare(((wo4) obj2).k, ((wo4) obj).k);
             case 8:
-                qi0 qi0Var = (qi0) obj;
-                qi0 qi0Var2 = (qi0) obj2;
-                int compare = Integer.compare(qi0Var.c, qi0Var2.c);
-                return compare == 0 ? qi0Var.b.compareTo(qi0Var2.b) : compare;
+                pi0 pi0Var = (pi0) obj;
+                pi0 pi0Var2 = (pi0) obj2;
+                int compare = Integer.compare(pi0Var.c, pi0Var2.c);
+                return compare == 0 ? pi0Var.b.compareTo(pi0Var2.b) : compare;
             case 9:
                 return ((String) obj).compareTo((String) obj2);
             case 10:
-                return Integer.compare(((b11) obj2).b, ((b11) obj).b);
+                return Integer.compare(((w01) obj2).b, ((w01) obj).b);
             case 11:
-                return Long.compare(((g71) obj).c, ((g71) obj2).c);
+                return Long.compare(((a71) obj).c, ((a71) obj2).c);
             case 12:
-                long j3 = ((a81) obj2).c;
-                long j4 = ((a81) obj).c;
+                long j3 = ((u71) obj2).c;
+                long j4 = ((u71) obj).c;
                 if (j3 > j4) {
                     return 1;
                 }
                 return j3 < j4 ? -1 : 0;
             case 13:
-                return Long.compare(((c81) obj2).g, ((c81) obj).g);
+                return Long.compare(((w71) obj2).g, ((w71) obj).g);
             case 14:
-                long j5 = ((k81) obj2).c;
-                long j6 = ((k81) obj).c;
+                long j5 = ((e81) obj2).c;
+                long j6 = ((e81) obj).c;
                 if (j5 > j6) {
                     return 1;
                 }
                 return j5 < j6 ? -1 : 0;
             case 15:
-                return Integer.compare(((ma1) obj2).b, ((ma1) obj).b);
+                return Integer.compare(((ga1) obj2).b, ((ga1) obj).b);
             case 16:
-                return Integer.compare(((ma1) obj).c, ((ma1) obj2).c);
+                return Integer.compare(((ga1) obj).c, ((ga1) obj2).c);
             case 17:
                 lambda$initCamera$0 = CameraController.lambda$initCamera$0((Size) obj, (Size) obj2);
                 return lambda$initCamera$0;
             case 18:
-                return Integer.compare(((ye1) obj2).b, ((ye1) obj).b);
+                return Integer.compare(((se1) obj2).b, ((se1) obj).b);
             case 19:
                 return ((Integer) obj2).compareTo((Integer) obj);
             case 20:
-                return ((z77) obj).j1() - ((z77) obj2).j1();
+                return ((n57) obj).j1() - ((n57) obj2).j1();
             case 21:
-                return ((z77) obj2).j1() - ((z77) obj).j1();
+                return ((n57) obj2).j1() - ((n57) obj).j1();
             case 22:
-                return ((z77) obj2).j1() - ((z77) obj).j1();
+                return ((n57) obj2).j1() - ((n57) obj).j1();
             case 23:
-                return ((rc9) obj2).a.getTop() - ((rc9) obj).a.getTop();
+                return ((z89) obj2).a.getTop() - ((z89) obj).a.getTop();
             case 24:
-                fc2 fc2Var = (fc2) obj;
-                fc2 fc2Var2 = (fc2) obj2;
-                float f = fc2Var.e;
-                float f2 = fc2Var2.e;
+                lb2 lb2Var = (lb2) obj;
+                lb2 lb2Var2 = (lb2) obj2;
+                float f = lb2Var.e;
+                float f2 = lb2Var2.e;
                 if (f <= f2) {
-                    if (f < f2 || (i3 = fc2Var.d) > (i4 = fc2Var2.d)) {
+                    if (f < f2 || (i3 = lb2Var.d) > (i4 = lb2Var2.d)) {
                         return 1;
                     }
                     if (i3 >= i4) {
@@ -118,32 +118,32 @@ public final /* synthetic */ class wa implements Comparator {
                 }
                 return -1;
             case 25:
-                return pm.A(((n4d) obj).version, ((n4d) obj2).version);
+                return pm.A(((r4d) obj).version, ((r4d) obj2).version);
             case 26:
                 TLObject tLObject = (TLObject) obj;
                 TLObject tLObject2 = (TLObject) obj2;
-                int r0 = ig2.r0(tLObject);
-                int r02 = ig2.r0(tLObject2);
-                if (r0 > r02) {
+                int s0 = nf2.s0(tLObject);
+                int s02 = nf2.s0(tLObject2);
+                if (s0 > s02) {
                     return 1;
                 }
-                if (r0 < r02) {
+                if (s0 < s02) {
                     return -1;
                 }
                 if ((tLObject instanceof TLRPC.ChannelParticipant) && (tLObject2 instanceof TLRPC.ChannelParticipant)) {
-                    return (int) (z77.G1(((TLRPC.ChannelParticipant) tLObject).peer) - z77.G1(((TLRPC.ChannelParticipant) tLObject2).peer));
+                    return (int) (n57.G1(((TLRPC.ChannelParticipant) tLObject).peer) - n57.G1(((TLRPC.ChannelParticipant) tLObject2).peer));
                 }
                 return 0;
             case 27:
-                int r03 = ig2.r0((TLObject) obj);
-                int r04 = ig2.r0((TLObject) obj2);
-                if (r03 > r04) {
+                int s03 = nf2.s0((TLObject) obj);
+                int s04 = nf2.s0((TLObject) obj2);
+                if (s03 > s04) {
                     return 1;
                 }
-                return r03 < r04 ? -1 : 0;
+                return s03 < s04 ? -1 : 0;
             case 28:
-                long j7 = ((jub) obj).user_id;
-                long j8 = ((jub) obj2).user_id;
+                long j7 = ((ppb) obj).user_id;
+                long j8 = ((ppb) obj2).user_id;
                 if (j7 > j8) {
                     return 1;
                 }

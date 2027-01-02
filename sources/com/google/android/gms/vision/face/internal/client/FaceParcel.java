@@ -3,11 +3,11 @@ package com.google.android.gms.vision.face.internal.client;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public class FaceParcel extends e4 {
-    public static final Parcelable.Creator<FaceParcel> CREATOR = new xtg((byte) 21);
-    public final qig[] H;
+    public static final Parcelable.Creator<FaceParcel> CREATOR = new qtg((byte) 21);
+    public final kig[] H;
     public final float I;
     public final int a;
     public final int b;
@@ -24,44 +24,44 @@ public class FaceParcel extends e4 {
     public final float y;
 
     public FaceParcel(int i, int i2, float f, float f2, float f3, float f4, float f5, float f6, LandmarkParcel[] landmarkParcelArr, float f7, float f8, float f9) {
-        this(i, i2, f, f2, f3, f4, f5, f6, 0.0f, landmarkParcelArr, f7, f8, f9, new qig[0], -1.0f);
+        this(i, i2, f, f2, f3, f4, f5, f6, 0.0f, landmarkParcelArr, f7, f8, f9, new kig[0], -1.0f);
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.q(parcel, 1, 4);
+        int r = c9i.r(parcel, 20293);
+        c9i.q(parcel, 1, 4);
         parcel.writeInt(this.a);
-        o8i.q(parcel, 2, 4);
+        c9i.q(parcel, 2, 4);
         parcel.writeInt(this.b);
-        o8i.q(parcel, 3, 4);
+        c9i.q(parcel, 3, 4);
         parcel.writeFloat(this.c);
-        o8i.q(parcel, 4, 4);
+        c9i.q(parcel, 4, 4);
         parcel.writeFloat(this.d);
-        o8i.q(parcel, 5, 4);
+        c9i.q(parcel, 5, 4);
         parcel.writeFloat(this.e);
-        o8i.q(parcel, 6, 4);
+        c9i.q(parcel, 6, 4);
         parcel.writeFloat(this.f);
-        o8i.q(parcel, 7, 4);
+        c9i.q(parcel, 7, 4);
         parcel.writeFloat(this.h);
-        o8i.q(parcel, 8, 4);
+        c9i.q(parcel, 8, 4);
         parcel.writeFloat(this.n);
-        o8i.o(parcel, 9, this.s, i);
-        o8i.q(parcel, 10, 4);
+        c9i.o(parcel, 9, this.s, i);
+        c9i.q(parcel, 10, 4);
         parcel.writeFloat(this.w);
-        o8i.q(parcel, 11, 4);
+        c9i.q(parcel, 11, 4);
         parcel.writeFloat(this.x);
-        o8i.q(parcel, 12, 4);
+        c9i.q(parcel, 12, 4);
         parcel.writeFloat(this.y);
-        o8i.o(parcel, 13, this.H, i);
-        o8i.q(parcel, 14, 4);
+        c9i.o(parcel, 13, this.H, i);
+        c9i.q(parcel, 14, 4);
         parcel.writeFloat(this.r);
-        o8i.q(parcel, 15, 4);
+        c9i.q(parcel, 15, 4);
         parcel.writeFloat(this.I);
-        o8i.s(parcel, r);
+        c9i.s(parcel, r);
     }
 
-    public FaceParcel(int i, int i2, float f, float f2, float f3, float f4, float f5, float f6, float f7, LandmarkParcel[] landmarkParcelArr, float f8, float f9, float f10, qig[] qigVarArr, float f11) {
+    public FaceParcel(int i, int i2, float f, float f2, float f3, float f4, float f5, float f6, float f7, LandmarkParcel[] landmarkParcelArr, float f8, float f9, float f10, kig[] kigVarArr, float f11) {
         this.a = i;
         this.b = i2;
         this.c = f;
@@ -75,7 +75,7 @@ public class FaceParcel extends e4 {
         this.w = f8;
         this.x = f9;
         this.y = f10;
-        this.H = qigVarArr;
+        this.H = kigVarArr;
         this.I = f11;
     }
 }

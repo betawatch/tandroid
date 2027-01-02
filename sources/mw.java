@@ -9,19 +9,19 @@ import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class mw extends HorizontalScrollView {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gm5 b;
+    public final /* synthetic */ ik5 b;
     public final /* synthetic */ FrameLayout c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ mw(FrameLayout frameLayout, Activity activity, gm5 gm5Var, byte b) {
+    public /* synthetic */ mw(FrameLayout frameLayout, Activity activity, ik5 ik5Var, byte b) {
         super(activity);
         this.a = b;
         this.c = frameLayout;
-        this.b = gm5Var;
+        this.b = ik5Var;
     }
 
     @Override // android.widget.HorizontalScrollView, android.view.ViewGroup
@@ -42,9 +42,9 @@ public final class mw extends HorizontalScrollView {
     public final void onMeasure(int i, int i2) {
         switch (this.a) {
             case 1:
-                fqe fqeVar = ((zw) this.c).e;
-                fqeVar.measure(View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight(), 0), i2);
-                setMeasuredDimension(View.MeasureSpec.getSize(i), fqeVar.getMeasuredHeight());
+                kqe kqeVar = ((zw) this.c).e;
+                kqeVar.measure(View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight(), 0), i2);
+                setMeasuredDimension(View.MeasureSpec.getSize(i), kqeVar.getMeasuredHeight());
                 break;
             default:
                 super.onMeasure(i, i2);
@@ -55,29 +55,29 @@ public final class mw extends HorizontalScrollView {
     @Override // android.view.View
     public final void onScrollChanged(int i, int i2, int i3, int i4) {
         nw nwVar;
-        llc llcVar;
+        dkc dkcVar;
         byte b = this.a;
         FrameLayout frameLayout = this.c;
-        gm5 gm5Var = this.b;
+        ik5 ik5Var = this.b;
         switch (b) {
             case 0:
                 super.onScrollChanged(i, i2, i3, i4);
-                if (gm5Var.d != null) {
-                    gm5Var.d = null;
-                    gm5Var.f = null;
+                if (ik5Var.d != null) {
+                    ik5Var.d = null;
+                    ik5Var.f = null;
                 }
                 nw nwVar2 = (nw) frameLayout;
-                llc llcVar2 = nwVar2.f;
-                if (llcVar2 != null && llcVar2.diff && !nwVar2.n) {
-                    iy iyVar = nwVar2.b;
-                    if (iyVar != null) {
-                        iyVar.L = i;
+                dkc dkcVar2 = nwVar2.f;
+                if (dkcVar2 != null && dkcVar2.diff && !nwVar2.n) {
+                    hy hyVar = nwVar2.b;
+                    if (hyVar != null) {
+                        hyVar.L = i;
                     }
                     if (nwVar2.getParent() instanceof ViewGroup) {
                         ViewGroup viewGroup = (ViewGroup) nwVar2.getParent();
                         for (int i5 = 0; i5 < viewGroup.getChildCount(); i5++) {
                             View childAt = viewGroup.getChildAt(i5);
-                            if (childAt != nwVar2 && (childAt instanceof nw) && (llcVar = (nwVar = (nw) childAt).f) != null && llcVar.diff) {
+                            if (childAt != nwVar2 && (childAt instanceof nw) && (dkcVar = (nwVar = (nw) childAt).f) != null && dkcVar.diff) {
                                 nwVar.n = true;
                                 nwVar.d.scrollTo(i, 0);
                                 nwVar.n = false;
@@ -89,14 +89,14 @@ public final class mw extends HorizontalScrollView {
                 break;
             default:
                 super.onScrollChanged(i, i2, i3, i4);
-                if (gm5Var.d != null) {
-                    gm5Var.d = null;
-                    gm5Var.f = null;
+                if (ik5Var.d != null) {
+                    ik5Var.d = null;
+                    ik5Var.f = null;
                 }
                 ((zw) frameLayout).a();
-                ate ateVar = ((l) gm5Var).T0;
-                if (ateVar != null && ateVar.w()) {
-                    ateVar.v();
+                fte fteVar = ((l) ik5Var).T0;
+                if (fteVar != null && fteVar.w()) {
+                    fteVar.v();
                     break;
                 }
                 break;

@@ -1,41 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public abstract class yai {
-    public static String a(String str) {
-        if (d(str)) {
-            return null;
-        }
-        return "American Express".equalsIgnoreCase(str) ? "American Express" : "MasterCard".equalsIgnoreCase(str) ? "MasterCard" : "Diners Club".equalsIgnoreCase(str) ? "Diners Club" : "Discover".equalsIgnoreCase(str) ? "Discover" : "JCB".equalsIgnoreCase(str) ? "JCB" : "Visa".equalsIgnoreCase(str) ? "Visa" : "Unknown";
-    }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class yai implements vt7 {
+    public static final yai a = new yai();
+    public static final ob4 b = new ob4("width", b50.o(zlg.i(ovg.class, new jtg(1))));
+    public static final ob4 c = new ob4("height", b50.o(zlg.i(ovg.class, new jtg(2))));
+    public static final ob4 d = new ob4("startX", b50.o(zlg.i(ovg.class, new jtg(3))));
+    public static final ob4 e = new ob4("startY", b50.o(zlg.i(ovg.class, new jtg(4))));
 
-    public static String b(String str) {
-        if (d(str)) {
-            return null;
-        }
-        return "credit".equalsIgnoreCase(str) ? "credit" : "debit".equalsIgnoreCase(str) ? "debit" : "prepaid".equalsIgnoreCase(str) ? "prepaid" : "unknown";
-    }
-
-    public static boolean c(String str, String... strArr) {
-        if (str != null) {
-            for (String str2 : strArr) {
-                if (str.startsWith(str2)) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public static boolean d(String str) {
-        return str == null || str.trim().length() == 0;
-    }
-
-    public static String e(String str) {
-        if (d(str)) {
-            return null;
-        }
-        return str;
+    @Override // c34
+    public final void a(Object obj, Object obj2) {
+        jpi jpiVar = (jpi) obj;
+        wt7 wt7Var = (wt7) obj2;
+        wt7Var.a(b, jpiVar.a);
+        wt7Var.a(c, jpiVar.b);
+        wt7Var.a(d, jpiVar.c);
+        wt7Var.a(e, jpiVar.d);
     }
 }

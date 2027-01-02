@@ -8,9 +8,9 @@ import android.view.ViewTreeObserver;
 import android.widget.ListAdapter;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class qr extends db6 implements sr {
+public final class qr extends a96 implements sr {
     public CharSequence W;
     public nr X;
     public final Rect Y;
@@ -34,37 +34,37 @@ public final class qr extends db6 implements sr {
     }
 
     @Override // sr
-    public final void i(CharSequence charSequence) {
+    public final void g(CharSequence charSequence) {
         this.W = charSequence;
     }
 
     @Override // sr
-    public final void m(int i) {
+    public final void l(int i) {
         this.Z = i;
     }
 
     @Override // sr
-    public final void n(int i, int i2) {
+    public final void m(int i, int i2) {
         ViewTreeObserver viewTreeObserver;
         br brVar = this.S;
         boolean isShowing = brVar.isShowing();
-        s();
+        r();
         brVar.setInputMethodMode(2);
         e();
-        vt3 vt3Var = this.c;
+        ls3 ls3Var = this.c;
         byte b = 1;
-        vt3Var.setChoiceMode(1);
-        kr.d(vt3Var, i);
-        kr.c(vt3Var, i2);
+        ls3Var.setChoiceMode(1);
+        kr.d(ls3Var, i);
+        kr.c(ls3Var, i2);
         tr trVar = this.a0;
         int selectedItemPosition = trVar.getSelectedItemPosition();
-        vt3 vt3Var2 = this.c;
+        ls3 ls3Var2 = this.c;
         byte b2 = 0;
-        if (brVar.isShowing() && vt3Var2 != null) {
-            vt3Var2.setListSelectionHidden(false);
-            vt3Var2.setSelection(selectedItemPosition);
-            if (vt3Var2.getChoiceMode() != 0) {
-                vt3Var2.setItemChecked(selectedItemPosition, true);
+        if (brVar.isShowing() && ls3Var2 != null) {
+            ls3Var2.setListSelectionHidden(false);
+            ls3Var2.setSelection(selectedItemPosition);
+            if (ls3Var2.getChoiceMode() != 0) {
+                ls3Var2.setItemChecked(selectedItemPosition, true);
             }
         }
         if (isShowing || (viewTreeObserver = trVar.getViewTreeObserver()) == null) {
@@ -75,13 +75,13 @@ public final class qr extends db6 implements sr {
         brVar.setOnDismissListener(new pr(this, irVar, b2));
     }
 
-    @Override // db6, sr
-    public final void p(ListAdapter listAdapter) {
-        super.p(listAdapter);
+    @Override // a96, sr
+    public final void o(ListAdapter listAdapter) {
+        super.o(listAdapter);
         this.X = (nr) listAdapter;
     }
 
-    public final void s() {
+    public final void r() {
         int i;
         br brVar = this.S;
         Drawable background = brVar.getBackground();
@@ -89,7 +89,7 @@ public final class qr extends db6 implements sr {
         Rect rect = trVar.n;
         if (background != null) {
             background.getPadding(rect);
-            i = esf.a(trVar) ? rect.right : -rect.left;
+            i = csf.a(trVar) ? rect.right : -rect.left;
         } else {
             i = 0;
             rect.right = 0;
@@ -105,12 +105,12 @@ public final class qr extends db6 implements sr {
             if (a > i3) {
                 a = i3;
             }
-            r(Math.max(a, (width - paddingLeft) - paddingRight));
+            q(Math.max(a, (width - paddingLeft) - paddingRight));
         } else if (i2 == -1) {
-            r((width - paddingLeft) - paddingRight);
+            q((width - paddingLeft) - paddingRight);
         } else {
-            r(i2);
+            q(i2);
         }
-        this.f = esf.a(trVar) ? (((width - paddingRight) - this.e) - this.Z) + i : paddingLeft + this.Z + i;
+        this.f = csf.a(trVar) ? (((width - paddingRight) - this.e) - this.Z) + i : paddingLeft + this.Z + i;
     }
 }

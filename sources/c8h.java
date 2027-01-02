@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class c8h implements lw7 {
+public final class c8h implements vt7 {
     public static final c8h a = new c8h();
 
     static {
-        emg.o(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, new tkg(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+        zlg.o(zlg.j(rxg.class, zlg.n(zlg.j(rxg.class, zlg.n(zlg.j(rxg.class, new kwg(1)), 2)), 3)));
     }
 
-    @Override // u44
+    @Override // c34
     public final /* synthetic */ void a(Object obj, Object obj2) {
         if (obj != null) {
             throw new ClassCastException();

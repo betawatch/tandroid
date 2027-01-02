@@ -1,23 +1,34 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
 import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class a5g implements te, jxe {
-    public final /* synthetic */ WallpapersListActivity a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class a5g extends View {
+    public int a;
+    public final /* synthetic */ WallpapersListActivity b;
 
-    public /* synthetic */ a5g(WallpapersListActivity wallpapersListActivity) {
-        this.a = wallpapersListActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a5g(WallpapersListActivity wallpapersListActivity, Context context) {
+        super(context);
+        this.b = wallpapersListActivity;
     }
 
-    @Override // jxe
-    public final void a(ibd ibdVar) {
-        this.a.removeSelfFromStack();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        WallpapersListActivity wallpapersListActivity = this.b;
+        wallpapersListActivity.s.setColor(this.a);
+        canvas.drawCircle(pm.M(25.0f), pm.M(31.0f), pm.M(18.0f), wallpapersListActivity.s);
+        if (this.a == eve.v0(null, eve.X5, false)) {
+            canvas.drawCircle(pm.M(25.0f), pm.M(31.0f), pm.M(18.0f), wallpapersListActivity.w);
+        }
     }
 
-    @Override // te
-    public final void q(bf bfVar, int i) {
-        this.a.K0();
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(pm.M(50.0f), pm.M(62.0f));
     }
 }

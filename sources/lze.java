@@ -1,15 +1,47 @@
 // default package
 
-import android.graphics.Bitmap;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final class lze {
-    public final Bitmap a;
-    public final un b;
+public interface lze {
+    void G0(float f);
 
-    public lze(mze mzeVar, Bitmap bitmap) {
-        this.b = new un(0.0f, mzeVar.q, 0L, 240L, t43.h);
-        this.a = bitmap;
-    }
+    void M();
+
+    void N1(float f, int i);
+
+    void Q(boolean z, float f);
+
+    void S1(float f);
+
+    void U(float f);
+
+    void V0(long j);
+
+    void X(boolean z);
+
+    void X1();
+
+    void Z1(float f);
+
+    void b1(boolean z);
+
+    void c1(float f, int i);
+
+    void f2(int i, long j);
+
+    void g1(float f);
+
+    void j(int i);
+
+    void k(float f);
+
+    void l2(long j);
+
+    void o0(float f, int i);
+
+    void o1(float f);
+
+    void t(float f);
+
+    void x(long j, boolean z);
 }

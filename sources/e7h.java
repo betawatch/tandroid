@@ -1,27 +1,65 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.AbstractList;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class e7h extends e4 {
-    public static final Parcelable.Creator<e7h> CREATOR = new d3h((byte) 12);
-    public final int a;
-    public final boolean b;
+public final class e7h extends qng {
+    public static final e7h c;
+    public final ArrayList b;
 
-    public e7h(int i, boolean z) {
-        this.a = i;
-        this.b = z;
+    static {
+        e7h e7hVar = new e7h(new ArrayList(10));
+        c = e7hVar;
+        e7hVar.a = false;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        o8i.q(parcel, 3, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        o8i.s(parcel, r);
+    public e7h(ArrayList arrayList) {
+        this.b = arrayList;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final void add(int i, Object obj) {
+        c();
+        this.b.add(i, obj);
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object get(int i) {
+        return this.b.get(i);
+    }
+
+    @Override // txg
+    public final txg i(int i) {
+        ArrayList arrayList = this.b;
+        if (i < arrayList.size()) {
+            r28.d();
+            return null;
+        }
+        ArrayList arrayList2 = new ArrayList(i);
+        arrayList2.addAll(arrayList);
+        return new e7h(arrayList2);
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object remove(int i) {
+        c();
+        Object remove = this.b.remove(i);
+        ((AbstractList) this).modCount++;
+        return remove;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object set(int i, Object obj) {
+        c();
+        Object obj2 = this.b.set(i, obj);
+        ((AbstractList) this).modCount++;
+        return obj2;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.b.size();
     }
 }

@@ -1,113 +1,61 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class cwa implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zxa b;
+public final /* synthetic */ class cwa implements View.OnClickListener {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ qjf c;
+    public final /* synthetic */ e61 d;
+    public final /* synthetic */ EditTextBoldCursor e;
+    public final /* synthetic */ ny0[] f;
 
-    public /* synthetic */ cwa(zxa zxaVar, byte b) {
-        this.a = b;
-        this.b = zxaVar;
+    public /* synthetic */ cwa(boolean[] zArr, qjf qjfVar, e61 e61Var, EditTextBoldCursor editTextBoldCursor, ny0[] ny0VarArr) {
+        this.b = zArr;
+        this.c = qjfVar;
+        this.d = e61Var;
+        this.e = editTextBoldCursor;
+        this.f = ny0VarArr;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final jxb jxbVar) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        final zxa zxaVar = this.b;
+        ny0[] ny0VarArr = this.f;
+        EditTextBoldCursor editTextBoldCursor = this.e;
+        e61 e61Var = this.d;
+        qjf qjfVar = this.c;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                zxaVar.getClass();
-                final byte b2 = 1;
-                pm.h3(new Runnable() { // from class: zua
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        jxb jxbVar2 = jxbVar;
-                        TLObject tLObject2 = tLObject;
-                        zxa zxaVar2 = zxaVar;
-                        switch (b3) {
-                            case 0:
-                                rua ruaVar = zxaVar2.y3;
-                                zxaVar2.v3 = false;
-                                if (!(tLObject2 instanceof hqd)) {
-                                    c41 Z = zxaVar2.j().Z(jxbVar2);
-                                    Z.u = true;
-                                    Z.j();
-                                    break;
-                                } else {
-                                    hqd hqdVar = (hqd) tLObject2;
-                                    gg7.w1(zxaVar2.a).o4(hqdVar.users, false);
-                                    zxaVar2.w3 = hqdVar;
-                                    pm.r(ruaVar);
-                                    pm.h3(ruaVar);
-                                    break;
-                                }
-                            default:
-                                zxaVar2.v3 = false;
-                                if (!(tLObject2 instanceof hqd)) {
-                                    c41 Z2 = zxaVar2.j().Z(jxbVar2);
-                                    Z2.u = true;
-                                    Z2.j();
-                                    break;
-                                } else {
-                                    hqd hqdVar2 = (hqd) tLObject2;
-                                    gg7.w1(zxaVar2.a).o4(hqdVar2.users, false);
-                                    zxaVar2.w3 = hqdVar2;
-                                    zxaVar2.f2();
-                                    break;
-                                }
-                        }
-                    }
-                });
+                if (!zArr[0]) {
+                    String obj = editTextBoldCursor.getText().toString();
+                    zArr[0] = true;
+                    e61Var.setLoading(true);
+                    qjfVar.a(Long.valueOf(TextUtils.isEmpty(obj) ? 0L : Long.parseLong(obj)), new dwa(editTextBoldCursor, ny0VarArr, (byte) 2));
+                    break;
+                }
                 break;
             default:
-                final byte b3 = 0;
-                pm.h3(new Runnable() { // from class: zua
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        jxb jxbVar2 = jxbVar;
-                        TLObject tLObject2 = tLObject;
-                        zxa zxaVar2 = zxaVar;
-                        switch (b32) {
-                            case 0:
-                                rua ruaVar = zxaVar2.y3;
-                                zxaVar2.v3 = false;
-                                if (!(tLObject2 instanceof hqd)) {
-                                    c41 Z = zxaVar2.j().Z(jxbVar2);
-                                    Z.u = true;
-                                    Z.j();
-                                    break;
-                                } else {
-                                    hqd hqdVar = (hqd) tLObject2;
-                                    gg7.w1(zxaVar2.a).o4(hqdVar.users, false);
-                                    zxaVar2.w3 = hqdVar;
-                                    pm.r(ruaVar);
-                                    pm.h3(ruaVar);
-                                    break;
-                                }
-                            default:
-                                zxaVar2.v3 = false;
-                                if (!(tLObject2 instanceof hqd)) {
-                                    c41 Z2 = zxaVar2.j().Z(jxbVar2);
-                                    Z2.u = true;
-                                    Z2.j();
-                                    break;
-                                } else {
-                                    hqd hqdVar2 = (hqd) tLObject2;
-                                    gg7.w1(zxaVar2.a).o4(hqdVar2.users, false);
-                                    zxaVar2.w3 = hqdVar2;
-                                    zxaVar2.f2();
-                                    break;
-                                }
-                        }
-                    }
-                });
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    e61Var.setLoading(true);
+                    qjfVar.a(0L, new y9a(zArr, editTextBoldCursor, ny0VarArr, (byte) 23));
+                    break;
+                }
                 break;
         }
+    }
+
+    public /* synthetic */ cwa(boolean[] zArr, qjf qjfVar, EditTextBoldCursor editTextBoldCursor, e61 e61Var, ny0[] ny0VarArr) {
+        this.b = zArr;
+        this.c = qjfVar;
+        this.e = editTextBoldCursor;
+        this.d = e61Var;
+        this.f = ny0VarArr;
     }
 }

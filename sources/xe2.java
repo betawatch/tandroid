@@ -1,44 +1,89 @@
 // default package
 
-import java.util.concurrent.Executor;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class xe2 implements Executor {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class xe2 implements ed2 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean[] e;
+    public final /* synthetic */ nf2 f;
 
-    public /* synthetic */ xe2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public xe2(nf2 nf2Var, int i, long j, int i2, boolean z, boolean[] zArr) {
+        this.f = nf2Var;
+        this.a = i;
+        this.b = j;
+        this.c = i2;
+        this.d = z;
+        this.e = zArr;
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((tq3) obj).b(runnable);
-                break;
-            case 1:
-                ((q45) obj).post(runnable);
-                break;
-            case 2:
-                pjf.c0(((n17) obj).l, runnable);
-                break;
-            case 3:
-                ((g27) obj).m0(runnable);
-                break;
-            case 4:
-                ((i37) obj).R(runnable);
-                break;
-            case 5:
-                ((qv9) obj).b.post(runnable);
-                break;
-            default:
-                ((uq3) obj).postRunnable(runnable);
-                break;
+    @Override // ed2
+    public final void n(w8d w8dVar) {
+        this.f.E0(w8dVar);
+    }
+
+    @Override // ed2
+    public final void o(int i, klb klbVar, mlb mlbVar, String str) {
+        nf2 nf2Var = this.f;
+        ArrayList arrayList = nf2Var.I;
+        long j = this.b;
+        int i2 = this.a;
+        if (i2 != 0) {
+            if (i2 == 1 && i == 0) {
+                nf2Var.H0(j);
+                return;
+            }
+            return;
         }
+        int i3 = 0;
+        while (true) {
+            if (i3 >= arrayList.size()) {
+                break;
+            }
+            TLObject tLObject = (TLObject) arrayList.get(i3);
+            if (tLObject instanceof TLRPC.ChannelParticipant) {
+                if (n57.G1(((TLRPC.ChannelParticipant) tLObject).peer) == j) {
+                    TLRPC.ChannelParticipant tL_channelParticipantAdmin = i == 1 ? new TLRPC.TL_channelParticipantAdmin() : new TLRPC.TL_channelParticipant();
+                    tL_channelParticipantAdmin.admin_rights = klbVar;
+                    tL_channelParticipantAdmin.banned_rights = mlbVar;
+                    tL_channelParticipantAdmin.inviter_id = nf2Var.getUserConfig().e();
+                    if (j > 0) {
+                        umc umcVar = new umc();
+                        tL_channelParticipantAdmin.peer = umcVar;
+                        umcVar.user_id = j;
+                    } else {
+                        qmc qmcVar = new qmc();
+                        tL_channelParticipantAdmin.peer = qmcVar;
+                        qmcVar.channel_id = -j;
+                    }
+                    tL_channelParticipantAdmin.date = this.c;
+                    tL_channelParticipantAdmin.flags |= 4;
+                    tL_channelParticipantAdmin.rank = str;
+                    arrayList.set(i3, tL_channelParticipantAdmin);
+                }
+            } else if (tLObject instanceof qnb) {
+                qnb qnbVar = (qnb) tLObject;
+                qnb snbVar = i == 1 ? new snb() : new rnb();
+                snbVar.user_id = qnbVar.user_id;
+                snbVar.date = qnbVar.date;
+                snbVar.inviter_id = qnbVar.inviter_id;
+                int indexOf = nf2Var.r.participants.participants.indexOf(qnbVar);
+                if (indexOf >= 0) {
+                    nf2Var.r.participants.participants.set(indexOf, snbVar);
+                }
+                nf2Var.C0();
+            }
+            i3++;
+        }
+        if (i != 1 || this.d) {
+            return;
+        }
+        this.e[0] = true;
     }
 }

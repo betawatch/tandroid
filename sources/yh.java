@@ -1,216 +1,198 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Bitmap;
+import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import android.view.View;
 import android.widget.TextView;
-import com.google.android.gms.tasks.OnFailureListener;
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
 import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.m;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yh implements tv7, vj0, sjf, te, OnFailureListener, zv6 {
-    public final /* synthetic */ int a;
+public final /* synthetic */ class yh implements View.OnClickListener {
+    public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ long c;
     public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
 
-    public /* synthetic */ yh(int i, vv7 vv7Var, xj xjVar, yj yjVar, TextView textView) {
-        this.a = i;
-        this.b = vv7Var;
-        this.c = xjVar;
-        this.d = yjVar;
-        this.e = textView;
-    }
-
-    @Override // zv6
-    public final void c(String str, ArrayList arrayList) {
-        bib bibVar = (bib) this.b;
-        String str2 = (String) this.c;
-        HashSet hashSet = (HashSet) this.d;
-        ArrayList arrayList2 = (ArrayList) this.e;
-        if (this.a == bibVar.O) {
-            bibVar.M = (byte) 1;
-            bibVar.N = str2;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                yv6 yv6Var = (yv6) obj;
-                if (!hashSet.contains(yv6Var.a)) {
-                    hashSet.add(yv6Var.a);
-                    arrayList2.add(yv6Var);
-                }
-            }
-            if (arrayList2.isEmpty()) {
-                bibVar.x = null;
-                bibVar.y = true;
-                bibVar.f();
-                return;
-            }
-            bibVar.y = false;
-            bibVar.w = false;
-            bibVar.b();
-            kna knaVar = bibVar.d;
-            if (knaVar != null) {
-                knaVar.setVisibility(0);
-            }
-            bibVar.d0 = pm.M(10.0f);
-            bibVar.x = arrayList;
-            bibVar.e0 = 0;
-            bibVar.f0 = Integer.valueOf(str2.length());
-            kna knaVar2 = bibVar.d;
-            if (knaVar2 != null) {
-                knaVar2.invalidate();
-            }
-            qma qmaVar = bibVar.f;
-            if (qmaVar != null) {
-                qmaVar.f();
-            }
-        }
-    }
-
-    @Override // vj0
-    public final void d(zj0 zj0Var, List list) {
-        pm.h3(new cv((dl6) this.b, (String) this.c, zj0Var, list, (String) this.d, (String) this.e, this.a));
-    }
-
-    @Override // tv7
-    public final void f(vv7 vv7Var, int i) {
-        vv7 vv7Var2 = (vv7) this.b;
-        xj xjVar = (xj) this.c;
-        yj yjVar = (yj) this.d;
-        TextView textView = (TextView) this.e;
-        sk.g(null, null, 0L, this.a, 3, vv7Var2, xjVar, yjVar);
-        sk.e(textView, vv7Var2, xjVar, yjVar);
-    }
-
-    @Override // sjf
-    public final Object h(Integer num, Object obj) {
-        int i;
-        kxc kxcVar;
-        sja sjaVar = (sja) this.b;
-        e eVar = (e) this.c;
-        Context context = (Context) this.d;
-        wue wueVar = (wue) this.e;
-        View view = (View) obj;
-        b0b b0bVar = sjaVar.e;
-        if (num.intValue() == -1 || num.intValue() == -2 || num.intValue() == 0 || sjaVar.T) {
-            return Boolean.FALSE;
-        }
-        int i2 = 0;
-        while (true) {
-            if (i2 >= b0bVar.d().size()) {
-                i = -1;
-                kxcVar = null;
-                break;
-            }
-            if (((kxc) b0bVar.d().get(i2)).collection_id == num.intValue()) {
-                i = i2;
-                kxcVar = (kxc) b0bVar.d().get(i2);
-                break;
-            }
-            i2++;
-        }
-        int i3 = this.a;
-        String q = nth.q(gg7.w1(i3).f2(sjaVar.c));
-        boolean h = b0bVar.h();
-        if (TextUtils.isEmpty(q) && !h) {
-            return Boolean.FALSE;
-        }
-        wx5 K = wx5.K(eVar, view);
-        K.Z(new ry8(sjaVar));
-        K.l(R.drawable.menu_gift_add, rf6.M0(2131750116, null), new jy8(sjaVar, (byte) 2), h);
-        byte b = 1;
-        K.l(R.drawable.msg_share, rf6.M0(2131750112, null), new cv(sjaVar, i3, q, kxcVar, context, wueVar, eVar), !TextUtils.isEmpty(q));
-        K.l(R.drawable.msg_edit, rf6.M0(2131750114, null), new as8(sjaVar, kxcVar, (byte) 25), h);
-        K.l(R.drawable.tabs_reorder, rf6.M0(2131750113, null), new jy8(sjaVar, b), h);
-        K.m(R.drawable.msg_delete, new lw8(sjaVar, i, kxcVar, b), rf6.M0(2131750115, null), h, true);
-        sjaVar.N = K;
-        K.c0();
-        return Boolean.TRUE;
-    }
-
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        e6b e6bVar = (e6b) this.b;
-        Bitmap bitmap = (Bitmap) this.c;
-        int i = this.a;
-        kf8 kf8Var = (kf8) this.d;
-        p71 p71Var = (p71) this.e;
-        e6bVar.y = false;
-        qe4.g(exc, true);
-        if ((exc instanceof yj7) && exc.getMessage() != null && exc.getMessage().contains("segmentation optional module to be downloaded") && e6bVar.isAttachedToWindow()) {
-            pm.i3(new mga((Object) e6bVar, (Object) bitmap, i, (Object) kf8Var, (byte) 8), 2000L);
-        } else {
-            p71Var.a(new ArrayList());
-        }
-    }
-
-    @Override // te
-    public final void q(bf bfVar, int i) {
-        exa exaVar = (exa) this.b;
-        Context context = (Context) this.c;
-        wue wueVar = (wue) this.d;
-        rjf rjfVar = (rjf) this.e;
-        bu0 bu0Var = exaVar.k;
-        xk xkVar = xk.b;
-        if (bu0Var != null && exaVar.t == xkVar) {
-            bfVar.dismiss();
-            exaVar.k.run();
-            return;
-        }
-        dxa dxaVar = (dxa) exaVar.r.get(exaVar.t);
-        if (dxaVar != null) {
-            wk wkVar = dxaVar.c;
-            l0b u = l0b.u(this.a, exaVar.t);
-            wk m = u.e ? wk.m(u.m()) : null;
-            if (m == null || wkVar.b <= m.b) {
-                t11 t11Var = exaVar.o;
-                if (t11Var != null) {
-                    t11Var.a(false);
-                    exaVar.o = null;
-                }
-                rjfVar.a(dxaVar, bfVar.h(i, true, true));
-                return;
-            }
-            xk xkVar2 = exaVar.t;
-            if (xkVar2 == xk.a) {
-                new c2b(context, wueVar, wkVar.a(), 14, null, null, 0L).show();
-            } else if (xkVar2 == xkVar) {
-                new yoe(context, wueVar, wkVar, null).show();
-            }
-        }
-    }
-
-    public /* synthetic */ yh(dl6 dl6Var, String str, String str2, String str3, int i) {
-        this.b = dl6Var;
-        this.c = str;
-        this.d = str2;
-        this.e = str3;
-        this.a = i;
-    }
-
-    public /* synthetic */ yh(e6b e6bVar, Bitmap bitmap, int i, kf8 kf8Var, p71 p71Var) {
-        this.b = e6bVar;
-        this.c = bitmap;
-        this.a = i;
-        this.d = kf8Var;
-        this.e = p71Var;
-    }
-
-    public /* synthetic */ yh(Object obj, Object obj2, int i, Object obj3, Object obj4) {
+    public /* synthetic */ yh(Object obj, Object obj2, long j, byte b) {
+        this.a = b;
         this.b = obj;
-        this.a = i;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+        this.d = obj2;
+        this.c = j;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        Activity X;
+        byte b = this.a;
+        long j = this.c;
+        Object obj = this.d;
+        Object obj2 = this.b;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                ((bf[]) obj2)[0].dismiss();
+                ((ye3) obj).run(-j);
+                break;
+            case 1:
+                ((bf[]) obj2)[0].dismiss();
+                ((ye3) obj).run(-j);
+                break;
+            case 2:
+                final b92 b92Var = (b92) obj2;
+                final boolean[] zArr = (boolean[]) obj;
+                if (!zArr[0]) {
+                    final bf bfVar = new bf(3, null, b92Var.getParentActivity());
+                    bfVar.r(400L);
+                    zArr[0] = true;
+                    final boolean z = !b92Var.R.d();
+                    if (b92Var.R.getCheckBox().J == null) {
+                        b92Var.R.setChecked(z);
+                    }
+                    xy6 I0 = b92Var.getMessagesController().I0();
+                    final long j2 = this.c;
+                    I0.B(j2, new xjf() { // from class: v82
+                        @Override // xjf
+                        public final void a(Object obj3) {
+                            usd usdVar = (usd) obj3;
+                            b92 b92Var2 = b92.this;
+                            jlb jlbVar = b92Var2.B0;
+                            int i = jlbVar.level;
+                            int i2 = usdVar.level;
+                            if (i != i2) {
+                                jlbVar.level = i2;
+                                b92Var2.getMessagesController().f4(false, b92Var2.B0);
+                            }
+                            b92Var2.R.getCheckBox().setIcon(usdVar.level < b92Var2.getMessagesController().r4.m2.f() ? R.drawable.permission_locked : 0);
+                            boolean z2 = z;
+                            boolean[] zArr2 = zArr;
+                            bf bfVar2 = bfVar;
+                            if (z2 && usdVar.level < b92Var2.getMessagesController().r4.m2.f()) {
+                                b92Var2.R.setChecked(false);
+                                zArr2[0] = false;
+                                xy6 I02 = b92Var2.getMessagesController().I0();
+                                long j3 = j2;
+                                I02.W(j3, usdVar, new tbf((Object) b92Var2, (Object) bfVar2, (Object) usdVar, j3, (byte) 1));
+                                return;
+                            }
+                            t3e t3eVar = new t3e();
+                            b92Var2.getMessagesController();
+                            t3eVar.channel = rd7.k1(b92Var2.B0);
+                            t3eVar.enabled = z2;
+                            b92Var2.R.setChecked(z2);
+                            zArr2[0] = false;
+                            bfVar2.dismiss();
+                            b92Var2.getConnectionsManager().sendRequest(t3eVar, new r91(b92Var2, z2, (byte) 2), 64);
+                        }
+                    });
+                    break;
+                }
+                break;
+            case 3:
+                dk3 dk3Var = (dk3) obj2;
+                boolean hasUnread = ((fg3) obj).getHasUnread();
+                long j3 = this.c;
+                if (hasUnread) {
+                    dk3Var.G4(j3);
+                } else {
+                    dk3Var.getMessagesController().v3(j3, null, 0L);
+                }
+                dk3Var.finishPreviewFragment();
+                break;
+            case 4:
+                xu5 xu5Var = (xu5) obj2;
+                Context context = (Context) obj;
+                xj6 xj6Var = xu5Var.Y1;
+                if ((xu5Var.f2 != null || !xj6Var.i()) && (X = pm.X(context)) != null) {
+                    if (xu5Var.f2 != null) {
+                        ArrayList arrayList = new ArrayList();
+                        for (int i = 0; i < xj6Var.m(); i++) {
+                            arrayList.add(Long.valueOf(xj6Var.j(i)));
+                        }
+                        gv3 gv3Var = (gv3) xu5Var.f2.b;
+                        ArrayList arrayList2 = gv3Var.e;
+                        arrayList2.clear();
+                        arrayList2.addAll(arrayList);
+                        gv3Var.k0();
+                        fv3 fv3Var = gv3Var.f;
+                        if (fv3Var != null) {
+                            fv3Var.a();
+                        }
+                        xu5Var.dismiss();
+                        break;
+                    } else {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(X);
+                        String G = md6.G(xj6Var.m(), "AddManyMembersAlertTitle", new Object[0]);
+                        bf bfVar2 = alertDialog$Builder.a;
+                        bfVar2.V = G;
+                        StringBuilder sb = new StringBuilder();
+                        for (int i2 = 0; i2 < xj6Var.m(); i2++) {
+                            w8d b22 = rd7.w1(xu5Var.a).b2(Long.valueOf(xj6Var.j(i2)));
+                            if (b22 != null) {
+                                if (sb.length() > 0) {
+                                    sb.append(", ");
+                                }
+                                sb.append("**");
+                                sb.append(wu2.m(0, b22.first_name, b22.last_name));
+                                sb.append("**");
+                            }
+                        }
+                        jlb O0 = rd7.w1(xu5Var.a).O0(Long.valueOf(j));
+                        if (xj6Var.m() > 5) {
+                            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(pm.X2(md6.G(xj6Var.m(), "AddManyMembersAlertNamesText", O0.title)));
+                            String format = String.format("%d", Integer.valueOf(xj6Var.m()));
+                            int indexOf = TextUtils.indexOf(spannableStringBuilder, format);
+                            if (indexOf >= 0) {
+                                spannableStringBuilder.setSpan(new wef(pm.o()), indexOf, format.length() + indexOf, 33);
+                            }
+                            bfVar2.X = spannableStringBuilder;
+                        } else {
+                            bfVar2.X = pm.X2(md6.a0("AddMembersAlertNamesText", null, 2131754392, sb, O0.title));
+                        }
+                        alertDialog$Builder.j(md6.M0(2131754479, null), new ix4((Object) xu5Var, (byte) 18));
+                        alertDialog$Builder.g(md6.M0(2131752532, null), null);
+                        alertDialog$Builder.o();
+                        break;
+                    }
+                }
+                break;
+            case 5:
+                m mVar = (m) obj2;
+                long longValue = ((Long) ((TextView) obj).getTag()).longValue();
+                Long l = mVar.L0;
+                if (l == null || longValue != l.longValue()) {
+                    mVar.f[0].setText(md6.D0().q(this.c, false, true, true, mVar.G0.invoice.currency));
+                } else {
+                    mVar.q0 = true;
+                    mVar.f[0].setText("");
+                    mVar.q0 = false;
+                    mVar.L0 = 0L;
+                    mVar.Z0();
+                }
+                EditTextBoldCursor editTextBoldCursor = mVar.f[0];
+                editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                break;
+            default:
+                bta btaVar = (bta) obj2;
+                String str = (String) obj;
+                e R = LaunchActivity.R();
+                if (R != null) {
+                    th0 th0Var = new th0();
+                    th0Var.a = true;
+                    zd9 zd9Var = new zd9(btaVar.R1, str, this.c, btaVar.K0);
+                    zd9Var.f = new ypa(btaVar, b2);
+                    R.showAsSheet(zd9Var, th0Var);
+                    break;
+                }
+                break;
+        }
     }
 }

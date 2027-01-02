@@ -2,7 +2,7 @@ package androidx.car.app;
 
 import android.view.Surface;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class SurfaceContainer {
     private final int mDpi;
@@ -41,7 +41,7 @@ public final class SurfaceContainer {
         sb.append("x");
         sb.append(this.mHeight);
         sb.append(", dpi: ");
-        return loa.l(sb, this.mDpi, "]");
+        return dja.k(sb, this.mDpi, "]");
     }
 
     public SurfaceContainer(Surface surface, int i, int i2, int i3) {

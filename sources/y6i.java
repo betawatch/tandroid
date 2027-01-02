@@ -1,19 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class y6i implements lw7 {
-    public static final y6i a = new y6i();
-
-    static {
-        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)), 3)));
-    }
-
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class y6i {
+    public static final void a(int i, int i2, u7a u7aVar) {
+        u7aVar.getClass();
+        ArrayList arrayList = new ArrayList();
+        int i3 = i2 & (~i);
+        for (int i4 = 0; i4 < 32; i4++) {
+            if ((i3 & 1) != 0) {
+                arrayList.add(u7aVar.g(i4));
+            }
+            i3 >>>= 1;
         }
-        throw null;
+        throw new hh7(u7aVar.a(), arrayList);
     }
 }

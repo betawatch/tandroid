@@ -1,47 +1,19 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class dsh extends bth {
-    public final long a;
+public final class dsh implements vt7 {
+    public static final dsh a = new dsh();
 
-    public dsh(long j) {
-        this.a = j;
+    static {
+        zlg.o(zlg.j(rxg.class, zlg.n(zlg.j(rxg.class, zlg.n(zlg.j(rxg.class, zlg.n(zlg.j(rxg.class, zlg.n(zlg.j(rxg.class, new kwg(1)), 2)), 3)), 4)), 5)));
     }
 
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
-        bth bthVar = (bth) obj;
-        if (zza() != bthVar.zza()) {
-            return zza() - bthVar.zza();
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        long abs = Math.abs(this.a);
-        long abs2 = Math.abs(((dsh) bthVar).a);
-        if (abs < abs2) {
-            return -1;
-        }
-        return abs > abs2 ? 1 : 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        return obj != null && dsh.class == obj.getClass() && this.a == ((dsh) obj).a;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
-    }
-
-    public final String toString() {
-        return Long.toString(this.a);
-    }
-
-    @Override // bth
-    public final int zza() {
-        return bth.c(this.a >= 0 ? (byte) 0 : (byte) 32);
+        throw null;
     }
 }

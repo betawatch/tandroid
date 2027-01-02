@@ -1,41 +1,87 @@
 // default package
 
-import android.view.ContextThemeWrapper;
-import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import java.util.Random;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class lh2 {
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout a;
-    public final LinearLayout b;
-    public final lf8 c;
+    public float g;
+    public float j;
+    private Path a = new Path();
+    public final float[] b = new float[4];
+    public final float[] c = new float[4];
+    public final Matrix d = new Matrix();
+    public final Random h = new Random();
+    public final byte f = 6;
+    public final float e = (float) (Math.tan(0.2617993877991494d) * 1.3333333333333333d);
+    public final float[] i = new float[6];
 
-    public lh2(ContextThemeWrapper contextThemeWrapper, no8 no8Var, lf8 lf8Var) {
-        this.c = lf8Var;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(0, 0, null, contextThemeWrapper);
-        this.a = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setFitItems(true);
-        c8 c = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_arrow_back, rf6.M0(2131753710, null), false, null);
-        c.setOnClickListener(new u80(no8Var, (byte) 2));
-        c.d(-328966, -328966);
-        c.setSelectorColor(268435455);
-        View c6Var = new c6(contextThemeWrapper, (byte) 9);
-        c6Var.setMinimumWidth(pm.M(196.0f));
-        c6Var.setBackgroundColor(-15198184);
-        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(c6Var);
-        LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) c6Var.getLayoutParams();
-        if (rf6.a0) {
-            layoutParams.gravity = 5;
+    public lh2() {
+        for (int i = 0; i < this.f; i++) {
+            this.i[i] = (this.h.nextInt() % 100) / 100.0f;
         }
-        layoutParams.width = -1;
-        layoutParams.height = pm.M(8.0f);
-        c6Var.setLayoutParams(layoutParams);
-        LinearLayout linearLayout = new LinearLayout(contextThemeWrapper);
-        this.b = linearLayout;
-        linearLayout.setOrientation(1);
-        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(linearLayout);
+    }
+
+    public final void a(float f, float f2, Canvas canvas, Paint paint) {
+        float f3 = this.g;
+        float f4 = (f3 - 0.0f) - 0.0f;
+        float f5 = f3 + 0.0f + 0.0f;
+        float max = Math.max(f4, f5);
+        float f6 = this.e;
+        float f7 = max * f6 * 1.0f;
+        this.a.reset();
+        int i = 0;
+        while (true) {
+            byte b = this.f;
+            if (i >= b) {
+                canvas.save();
+                canvas.rotate(0.0f, f, f2);
+                canvas.drawPath(this.a, paint);
+                canvas.restore();
+                return;
+            }
+            Matrix matrix = this.d;
+            matrix.reset();
+            float f8 = 360.0f / b;
+            matrix.setRotate(i * f8, f, f2);
+            float f9 = i % 2 == 0 ? f4 : f5;
+            float f10 = this.j;
+            float[] fArr = this.i;
+            float f11 = (fArr[i] * f10) + f9;
+            float[] fArr2 = this.b;
+            fArr2[0] = f;
+            float f12 = f2 - f11;
+            fArr2[1] = f12;
+            float f13 = f5;
+            fArr2[2] = b50.y(f10, fArr[i], f6, f + f7);
+            fArr2[3] = f12;
+            matrix.mapPoints(fArr2);
+            int i2 = i + 1;
+            int i3 = i2 >= b ? 0 : i2;
+            float f14 = i3 % 2 == 0 ? f4 : f13;
+            float f15 = this.j;
+            float f16 = (fArr[i3] * f15) + f14;
+            float[] fArr3 = this.c;
+            fArr3[0] = f;
+            float f17 = f2 - f16;
+            fArr3[1] = f17;
+            float f18 = f4;
+            fArr3[2] = b50.y(f15, fArr[i3], f6, f - f7);
+            fArr3[3] = f17;
+            matrix.reset();
+            matrix.setRotate(f8 * i3, f, f2);
+            matrix.mapPoints(fArr3);
+            if (i == 0) {
+                this.a.moveTo(fArr2[0], fArr2[1]);
+            }
+            this.a.cubicTo(fArr2[2], fArr2[3], fArr3[2], fArr3[3], fArr3[0], fArr3[1]);
+            i = i2;
+            f5 = f13;
+            f4 = f18;
+        }
     }
 }

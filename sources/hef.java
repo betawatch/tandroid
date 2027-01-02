@@ -1,73 +1,35 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hef implements RequestDelegate {
+public final /* synthetic */ class hef implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ nef b;
+    public final /* synthetic */ mef b;
+    public final /* synthetic */ byte[] c;
 
-    public /* synthetic */ hef(nef nefVar, byte b) {
+    public /* synthetic */ hef(mef mefVar, byte[] bArr, byte b) {
         this.a = b;
-        this.b = nefVar;
+        this.b = mefVar;
+        this.c = bArr;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final jxb jxbVar) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        final byte b2 = 0;
-        final byte b3 = 1;
-        final nef nefVar = this.b;
+        byte[] bArr = this.c;
+        mef mefVar = this.b;
         switch (b) {
             case 0:
-                pm.h3(new Runnable() { // from class: kef
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b4 = b2;
-                        TLObject tLObject2 = tLObject;
-                        jxb jxbVar2 = jxbVar;
-                        nef nefVar2 = nefVar;
-                        switch (b4) {
-                            case 0:
-                                nefVar2.q0(jxbVar2, tLObject2);
-                                break;
-                            default:
-                                nefVar2.r0(jxbVar2, tLObject2);
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 1:
-                pm.h3(new jef(nefVar, jxbVar, b2));
-                break;
-            case 2:
-                pm.h3(new jef(nefVar, jxbVar, b3));
-                break;
-            case 3:
-                pm.h3(new jef(nefVar, jxbVar, (byte) 3));
+                mefVar.u0(bArr);
                 break;
             default:
-                nefVar.getClass();
-                pm.h3(new Runnable() { // from class: kef
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b4 = b3;
-                        TLObject tLObject2 = tLObject;
-                        jxb jxbVar2 = jxbVar;
-                        nef nefVar2 = nefVar;
-                        switch (b4) {
-                            case 0:
-                                nefVar2.q0(jxbVar2, tLObject2);
-                                break;
-                            default:
-                                nefVar2.r0(jxbVar2, tLObject2);
-                                break;
-                        }
-                    }
-                });
+                mefVar.E0();
+                mefVar.Y = bArr;
+                mefVar.getMessagesController().A4(0L, "VALIDATE_PASSWORD");
+                mef mefVar2 = new mef(9, mefVar.X);
+                mefVar2.N = mefVar.N;
+                mefVar2.M = mefVar.M;
+                mefVar.presentFragment(mefVar2, true);
                 break;
         }
     }

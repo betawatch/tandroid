@@ -2,44 +2,40 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.json.TLJsonBuilder;
-import org.telegram.tgnet.json.TLJsonParser;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class bfc extends fec {
-    @Override // org.telegram.tgnet.json.TLJsonParser.Deserializable
-    public final void deserializeFromJson(TLJsonParser tLJsonParser) {
-        this.offset = tLJsonParser.readInt32("offset", 0);
-        this.length = tLJsonParser.readInt32("length", 0);
-        this.url = tLJsonParser.readString("url", "");
-    }
+public class bfc extends fec {
+    public fec attached_media;
+    public aoc poll;
+    public ioc results;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messageEntityTextUrl";
+        return "messageMediaPoll";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.offset = inputSerializedData.readInt32(z);
-        this.length = inputSerializedData.readInt32(z);
-        this.url = inputSerializedData.readString(z);
-    }
-
-    @Override // org.telegram.tgnet.json.TLJsonBuilder.Serializable
-    public final void serializeToJson(TLJsonBuilder tLJsonBuilder) {
-        tLJsonBuilder.writeString("_", "messageEntityTextUrl");
-        tLJsonBuilder.writeInt32("offset", this.offset);
-        tLJsonBuilder.writeInt32("length", this.length);
-        tLJsonBuilder.writeString("url", this.url);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.poll = aoc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.results = ioc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.attached_media = fec.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1990644519);
-        outputSerializedData.writeInt32(this.offset);
-        outputSerializedData.writeInt32(this.length);
-        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeInt32(2000637542);
+        int flag = TLObject.setFlag(this.flags, 1, this.attached_media != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.poll.serializeToStream(outputSerializedData);
+        this.results.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.attached_media.serializeToStream(outputSerializedData);
+        }
     }
 }

@@ -1,33 +1,13 @@
 // default package
 
-import android.graphics.RenderNode;
-import android.view.View;
-import android.view.ViewGroup;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class he5 extends de5 {
-    public final /* synthetic */ ke5 h;
+public final /* synthetic */ class he5 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public he5(ke5 ke5Var) {
-        this.h = ke5Var;
-        this.e = -1;
-    }
-
-    @Override // vb9
-    public final rc9 x(ViewGroup viewGroup, int i) {
-        ce5 ce5Var = new ce5(viewGroup.getContext());
-        ce5Var.setPadding(pm.M(22.0f), 0, pm.M(22.0f), 0);
-        be5 be5Var = new be5(ce5Var);
-        ke5 ke5Var = this.h;
-        View view = ke5Var.a1;
-        RenderNode renderNode = ke5Var.Y0;
-        float f = ke5Var.Z0;
-        ce5 ce5Var2 = be5Var.v;
-        ce5Var2.K = view;
-        ce5Var2.I = renderNode;
-        ce5Var2.J = f;
-        ce5Var2.setDelegate(ke5Var.c1);
-        return be5Var;
+    public /* synthetic */ he5(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

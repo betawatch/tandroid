@@ -1,35 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class gf7 extends j81 {
-    public final /* synthetic */ gg7 e;
+public final /* synthetic */ class gf7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ Object f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gf7(gg7 gg7Var) {
-        super(3600000);
-        this.e = gg7Var;
+    public /* synthetic */ gf7(Object obj, int i, int i2, int i3, int i4, byte b) {
+        this.a = b;
+        this.f = obj;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
     }
 
-    @Override // j81
-    public final void e(int i, Object obj, rjf rjfVar) {
-        wi7.c0(i).a.b(new w03(i, rjfVar, (byte) 28));
-    }
-
-    @Override // j81
-    public final void f(int i, Object obj, long j, i81 i81Var) {
-        fxd fxdVar = new fxd();
-        fxdVar.hash = j;
-        this.e.getConnectionsManager().sendRequestTyped(fxdVar, new mc((byte) 0), new tw4(i81Var, (byte) 21));
-    }
-
-    @Override // j81
-    public final void g(int i, Object obj, Object obj2) {
-        wi7.c0(i).a.b(new w03(i, (rfd) obj2, (byte) 29));
-    }
-
-    @Override // j81
-    public final boolean j(Object obj) {
-        return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.e;
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = this.b;
+        Object obj = this.f;
+        switch (b) {
+            case 0:
+                ((hg7) obj).H1(i4, i3, i2, i);
+                break;
+            default:
+                hue hueVar = (hue) obj;
+                hueVar.M = null;
+                hueVar.h = i4;
+                hueVar.n = i3;
+                hueVar.e = i2;
+                hueVar.f = i;
+                hueVar.g();
+                hueVar.requestLayout();
+                break;
+        }
     }
 }

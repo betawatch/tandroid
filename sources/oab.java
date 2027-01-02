@@ -1,70 +1,37 @@
 // default package
 
-import android.media.MediaDataSource;
-import android.net.Uri;
-import java.io.IOException;
+import java.nio.charset.Charset;
+import java.nio.charset.UnsupportedCharsetException;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class oab extends MediaDataSource {
-    public final Uri a;
-    public final long b;
-    public volatile yf4 c;
-    public long d = -1;
-    public volatile boolean e;
+public abstract class oab {
+    public static final Charset a = Charset.defaultCharset();
+    public static final Charset b;
+    public static final Charset c;
+    public static final boolean d;
 
-    public oab(long j, Uri uri) {
-        this.a = uri;
-        this.b = j;
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        this.e = true;
-        yf4 yf4Var = this.c;
-        if (yf4Var != null) {
-            try {
-                yf4Var.close();
-            } catch (Throwable unused) {
-            }
+    static {
+        Charset charset;
+        Charset charset2;
+        Charset charset3 = null;
+        try {
+            charset = Charset.forName("SJIS");
+        } catch (UnsupportedCharsetException unused) {
+            charset = null;
         }
-    }
-
-    @Override // android.media.MediaDataSource
-    public final long getSize() {
-        return this.b;
-    }
-
-    @Override // android.media.MediaDataSource
-    public final synchronized int readAt(long j, byte[] bArr, int i, int i2) {
-        if (this.e) {
-            throw new IOException("closed");
+        b = charset;
+        try {
+            charset2 = Charset.forName("GB2312");
+        } catch (UnsupportedCharsetException unused2) {
+            charset2 = null;
         }
-        if (j >= this.b) {
-            return -1;
+        c = charset2;
+        try {
+            charset3 = Charset.forName("EUC_JP");
+        } catch (UnsupportedCharsetException unused3) {
         }
-        if (i2 == 0) {
-            return 0;
-        }
-        if (this.c == null || j != this.d) {
-            yf4 yf4Var = this.c;
-            this.c = null;
-            if (yf4Var != null) {
-                yf4Var.close();
-            }
-            yf4 yf4Var2 = new yf4();
-            yf4Var2.open(new z73(j, this.a));
-            this.c = yf4Var2;
-            this.d = j;
-        }
-        int read = this.c.read(bArr, i, i2);
-        if (this.e) {
-            throw new IOException("closed");
-        }
-        if (read <= 0) {
-            return read == 0 ? 0 : -1;
-        }
-        this.d += read;
-        return read;
+        Charset charset4 = b;
+        d = (charset4 != null && charset4.equals(a)) || (charset3 != null && charset3.equals(a));
     }
 }

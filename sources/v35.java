@@ -1,19 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class v35 {
-    public final u35 a;
-    public final u35 b;
-    public float c;
-    public float d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class v35 {
+    public final /* synthetic */ ll2 a;
+    public final /* synthetic */ dt2 b;
 
-    static {
-        u35 u35Var = u35.c;
-    }
-
-    public v35(u35 u35Var, u35 u35Var2) {
-        this.a = u35Var;
-        this.b = u35Var2;
+    public /* synthetic */ v35(ll2 ll2Var, dt2 dt2Var) {
+        this.a = ll2Var;
+        this.b = dt2Var;
     }
 }

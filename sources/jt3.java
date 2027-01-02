@@ -1,23 +1,11 @@
 // default package
 
-import java.util.UUID;
+import android.content.Context;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public interface jt3 {
-    UUID a();
+    int a(Context context, String str, boolean z);
 
-    boolean b();
-
-    void c(mt3 mt3Var);
-
-    void d(mt3 mt3Var);
-
-    int e();
-
-    boolean f(String str);
-
-    it3 g();
-
-    au4 h();
+    int b(Context context, String str);
 }

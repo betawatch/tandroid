@@ -1,30 +1,24 @@
 // default package
 
-import java.nio.ByteBuffer;
-import org.webrtc.JniCommon;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class uy5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ByteBuffer b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class uy5 extends e71 {
+    public final /* synthetic */ dk3 f;
 
-    public /* synthetic */ uy5(ByteBuffer byteBuffer, byte b) {
-        this.a = b;
-        this.b = byteBuffer;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uy5(Bundle bundle, dk3 dk3Var) {
+        super(bundle);
+        this.f = dk3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ByteBuffer byteBuffer = this.b;
-        switch (b) {
-            case 0:
-                JniCommon.nativeFreeByteBuffer(byteBuffer);
-                break;
-            default:
-                JniCommon.nativeFreeByteBuffer(byteBuffer);
-                break;
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        super.onTransitionAnimationEnd(z, z2);
+        if (!z || z2) {
+            return;
         }
+        this.f.removeSelfFromStack();
     }
 }

@@ -1,27 +1,90 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import android.widget.HeaderViewListAdapter;
+import android.widget.ListAdapter;
+import androidx.appcompat.view.menu.ListMenuItemView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class w37 implements p37 {
-    public final sp6 a;
-    public int d;
-    public boolean e;
-    public final ArrayList c = new ArrayList();
-    public final Object b = new Object();
+public final class w37 extends ls3 {
+    public final byte H;
+    public i37 I;
+    public j37 J;
+    public final byte y;
 
-    public w37(li0 li0Var, boolean z) {
-        this.a = new sp6(li0Var, z);
+    public w37(Context context, boolean z) {
+        super(context, z);
+        if (1 == v37.a(context.getResources().getConfiguration())) {
+            this.y = (byte) 21;
+            this.H = (byte) 22;
+        } else {
+            this.y = (byte) 22;
+            this.H = (byte) 21;
+        }
     }
 
-    @Override // p37
-    public final Object a() {
-        return this.b;
+    @Override // ls3, android.view.View
+    public final boolean onHoverEvent(MotionEvent motionEvent) {
+        c37 c37Var;
+        int i;
+        int pointToPosition;
+        int i2;
+        if (this.I != null) {
+            ListAdapter adapter = getAdapter();
+            if (adapter instanceof HeaderViewListAdapter) {
+                HeaderViewListAdapter headerViewListAdapter = (HeaderViewListAdapter) adapter;
+                i = headerViewListAdapter.getHeadersCount();
+                c37Var = (c37) headerViewListAdapter.getWrappedAdapter();
+            } else {
+                c37Var = (c37) adapter;
+                i = 0;
+            }
+            j37 item = (motionEvent.getAction() == 10 || (pointToPosition = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY())) == -1 || (i2 = pointToPosition - i) < 0 || i2 >= c37Var.getCount()) ? null : c37Var.getItem(i2);
+            j37 j37Var = this.J;
+            if (j37Var != item) {
+                f37 f37Var = c37Var.a;
+                if (j37Var != null) {
+                    this.I.h(f37Var, j37Var);
+                }
+                this.J = item;
+                if (item != null) {
+                    this.I.L(f37Var, item);
+                }
+            }
+        }
+        return super.onHoverEvent(motionEvent);
     }
 
-    @Override // p37
-    public final zye b() {
-        return this.a.o;
+    @Override // android.widget.ListView, android.widget.AbsListView, android.view.View, android.view.KeyEvent.Callback
+    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
+        ListMenuItemView listMenuItemView = (ListMenuItemView) getSelectedView();
+        if (listMenuItemView != null) {
+            if (i == this.y) {
+                if (listMenuItemView.isEnabled() && listMenuItemView.getItemData().hasSubMenu()) {
+                    performItemClick(listMenuItemView, getSelectedItemPosition(), getSelectedItemId());
+                }
+                return true;
+            }
+            if (i == this.H) {
+                setSelection(-1);
+                ListAdapter adapter = getAdapter();
+                (adapter instanceof HeaderViewListAdapter ? (c37) ((HeaderViewListAdapter) adapter).getWrappedAdapter() : (c37) adapter).a.c(false);
+                return true;
+            }
+        }
+        return super.onKeyDown(i, keyEvent);
+    }
+
+    public void setHoverListener(i37 i37Var) {
+        this.I = i37Var;
+    }
+
+    @Override // ls3, android.widget.AbsListView
+    public /* bridge */ /* synthetic */ void setSelector(Drawable drawable) {
+        super.setSelector(drawable);
     }
 }

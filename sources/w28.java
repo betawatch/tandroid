@@ -1,114 +1,110 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
-import android.os.Build;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class w28 extends fz3 {
-    public final /* synthetic */ int C1;
-    public final /* synthetic */ g38 D1;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class w28 extends FrameLayout implements xue {
+    public boolean a;
+    public int b;
+    public final int c;
+    public final ave d;
+    public final FrameLayout e;
+    public final vf0 f;
+    public final TextView h;
+    public final TextView n;
+    public final ImageView r;
+    public boolean s;
+    public String w;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w28(g38 g38Var, Context context, do5 do5Var, int i) {
-        super(do5Var, context, false, false);
-        this.D1 = g38Var;
-        this.C1 = i;
+    public w28(int i, ave aveVar, Context context) {
+        super(context);
+        this.c = i;
+        this.d = aveVar;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.e = frameLayout;
+        addView(frameLayout, f2i.d(36, 36.0f, 19, 18.5f, 0.0f, 0.0f, 0.0f));
+        vf0 vf0Var = new vf0(context);
+        this.f = vf0Var;
+        vf0Var.setImageResource(R.drawable.msg2_permissions);
+        a();
+        frameLayout.addView(vf0Var, f2i.e(36, 36, 17));
+        TextView b = wdi.b(context, 15.0f, eve.A6, true, null);
+        this.h = b;
+        b.setSingleLine();
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        b.setEllipsize(truncateAt);
+        addView(b, f2i.d(-1, -2.0f, 55, 72.0f, 8.0f, 46.0f, 0.0f));
+        int i2 = eve.s6;
+        TextView b2 = wdi.b(context, 13.0f, i2, false, null);
+        this.n = b2;
+        b2.setSingleLine();
+        b2.setEllipsize(truncateAt);
+        addView(b2, f2i.d(-1, -2.0f, 55, 72.0f, 31.0f, 46.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.r = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.ic_ab_other);
+        fwe.s(imageView, i2, null, PorterDuff.Mode.SRC_IN);
+        int i3 = eve.c6;
+        km9 d0 = eve.d0(eve.u0(i3, aveVar), 1, -1);
+        bwe M = fwe.M(i3);
+        imageView.setBackground(d0);
+        fwe.j(imageView, d0, null, M, aveVar);
+        addView(imageView, f2i.d(32, 32.0f, 21, 0.0f, 0.0f, 13.0f, 0.0f));
     }
 
-    @Override // fz3
-    public final boolean A0(Runnable runnable) {
-        neb nebVar = ((sdb) this.D1).k2;
-        Activity activity = nebVar.b;
-        if (activity == null) {
-            return true;
-        }
-        if (Build.VERSION.SDK_INT >= 33) {
-            if (activity.checkSelfPermission("android.permission.READ_MEDIA_AUDIO") == 0) {
-                return true;
-            }
-            activity.requestPermissions(new String[]{"android.permission.READ_MEDIA_AUDIO"}, ws7.z1);
-            nebVar.C2 = (w03) runnable;
-            return false;
-        }
-        if (activity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") == 0) {
-            return true;
-        }
-        activity.requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, ws7.z1);
-        nebVar.C2 = (w03) runnable;
-        return false;
+    public final void a() {
+        this.b = eve.q1(0.3f, eve.u0(eve.A6, this.d));
+        this.a = true;
+        this.f.setColorFilter(new PorterDuffColorFilter(this.b, PorterDuff.Mode.SRC_IN));
     }
 
-    @Override // sy0
-    public final void g0() {
-        this.D1.L0(this.C1);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.s) {
+            Paint V0 = eve.V0(this.d);
+            if (V0 == null) {
+                V0 = eve.h0;
+            }
+            canvas.drawRect(pm.M(md6.a0 ? 0.0f : 72.0f), getMeasuredHeight() - 1, getWidth() - pm.M(md6.a0 ? 72.0f : 0.0f), getMeasuredHeight(), V0);
+        }
     }
 
-    @Override // fz3
-    public final boolean y0(Integer num) {
-        c38 c38Var = this.D1.v0;
-        byte b = 1;
-        if (num.intValue() == 3) {
-            int i = 0;
-            for (int i2 = 0; i2 < c38Var.getChildCount(); i2++) {
-                if (c38Var.getChildAt(i2) instanceof o89) {
-                    i++;
-                }
-            }
-            int f = gg7.w1(this.a).r4.P1.f();
-            jy0 jy0Var = this.c;
-            if (i >= f && !zhf.h(this.a).p()) {
-                String G = rf6.G(gg7.w1(this.a).r4.Q1.f(), "StoryPremiumWidgets2", new Object[0]);
-                try {
-                    jy0Var.performHapticFeedback(3);
-                } catch (Exception unused) {
-                }
-                new j41(jy0Var, this.K0).I(R.raw.star_premium_2, rf6.M0(2131748841, null), pm.S2(G, ave.Rc, 0, new xx3(this, b), this.K0)).k(true);
-                return false;
-            }
-            if (i >= gg7.w1(this.a).r4.Q1.f()) {
-                try {
-                    jy0Var.performHapticFeedback(3);
-                } catch (Exception unused2) {
-                }
-                new j41(jy0Var, this.K0).I(R.raw.chats_infotip, rf6.M0(2131748614, "LimitReached"), rf6.G(gg7.w1(this.a).r4.Q1.f(), "StoryReactionsWidgetLimit2", new Object[0])).k(true);
-                return false;
-            }
-        }
-        return true;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(56.0f), TLObject.FLAG_30));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:5:0x0040 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:7:0x0041 A[RETURN] */
-    @Override // fz3
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean z0(Integer num) {
-        hd1 hd1Var;
-        g38 g38Var = this.D1;
-        c38 c38Var = g38Var.v0;
-        boolean z = false;
-        if (g38Var.D1) {
-            return num.intValue() == 2;
-        }
-        if (num.intValue() == 5) {
-            int i = 0;
-            while (true) {
-                if (i >= c38Var.getChildCount()) {
-                    break;
-                }
-                if (c38Var.getChildAt(i) instanceof c6g) {
-                    z = true;
-                    break;
-                }
-                i++;
+    @Override // xue
+    public final void updateColors() {
+        vf0 vf0Var;
+        int q1;
+        try {
+            if (!this.a || (vf0Var = this.f) == null || (q1 = eve.q1(0.3f, eve.u0(eve.A6, this.d))) == this.b) {
+                return;
             }
-            return !z;
+            this.b = q1;
+            vf0Var.setColorFilter(new PorterDuffColorFilter(q1, PorterDuff.Mode.SRC_IN));
+        } catch (Exception e) {
+            xc4.g(e, true);
         }
-        if (num.intValue() != 6 || ((hd1Var = g38Var.Q1) != null && hd1Var.c())) {
-        }
+    }
+
+    @Override // xue
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

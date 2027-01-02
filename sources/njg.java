@@ -1,30 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class njg extends osi {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+public final class njg extends e4 {
+    public static final Parcelable.Creator<njg> CREATOR = new jig((byte) 14);
+    public final boolean a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public njg(int i, Object[] objArr) {
-        super((byte) 3);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+    public njg(boolean z) {
+        this.a = z;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        nli.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
+    public final boolean equals(Object obj) {
+        return (obj instanceof njg) && this.a == ((njg) obj).a;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9i.r(parcel, 20293);
+        c9i.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        c9i.s(parcel, r);
     }
 }

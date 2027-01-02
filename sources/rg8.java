@@ -1,284 +1,224 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.animation.DecelerateInterpolator;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.PhotoViewer;
+import android.view.TextureView;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class rg8 {
-    public final View i;
-    public boolean p;
-    public final in2 q;
-    public final vk8 r;
-    public final /* synthetic */ PhotoViewer s;
-    public final /* synthetic */ PhotoViewer t;
-    public long a = 0;
-    public float b = 0.0f;
-    public float c = 0.0f;
-    public float d = 0.0f;
-    public long e = 0;
-    public float f = 0.0f;
-    public final RectF g = new RectF();
-    public int h = -1;
-    public final int j = pm.M(64.0f);
-    public int k = -2;
-    public float l = 1.0f;
-    public final float[] m = new float[3];
-    public final float[] n = new float[3];
-    public float o = 1.0f;
+public final class rg8 extends FrameLayout {
+    public final FrameLayout a;
+    public final TextureView b;
+    public final my c;
+    public final vf0 d;
+    private Path e;
+    public final /* synthetic */ sg8 f;
 
-    public rg8(PhotoViewer photoViewer, View view) {
-        this.t = photoViewer;
-        this.s = photoViewer;
-        if (PhotoViewer.p9 == null) {
-            PhotoViewer.p9 = new DecelerateInterpolator(1.5f);
-            Paint paint = new Paint(1);
-            PhotoViewer.q9 = paint;
-            paint.setStyle(Paint.Style.STROKE);
-            PhotoViewer.q9.setStrokeCap(Paint.Cap.ROUND);
-            PhotoViewer.q9.setStrokeWidth(pm.M(3.0f));
-            PhotoViewer.q9.setColor(-1);
-        }
-        this.i = view;
-        int i = 0;
-        while (true) {
-            float[] fArr = this.n;
-            if (i >= fArr.length) {
-                a();
-                vk8 vk8Var = new vk8(28);
-                this.r = vk8Var;
-                vk8Var.h = 200.0f;
-                this.q = new in2(photoViewer.H.getDrawable(R.drawable.circle_big).mutate(), vk8Var);
-                return;
-            }
-            this.m[i] = 1.0f;
-            fArr[i] = 1.0f;
-            i++;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rg8(sg8 sg8Var, Context context) {
+        super(context);
+        this.f = sg8Var;
+        this.e = new Path();
+        new Paint(1);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.a = frameLayout;
+        frameLayout.setOutlineProvider(new jk((byte) 9));
+        frameLayout.setClipToOutline(true);
+        vf0 vf0Var = new vf0(context);
+        this.d = vf0Var;
+        frameLayout.addView(vf0Var);
+        frameLayout.setWillNotDraw(false);
+        my myVar = new my(context);
+        this.c = myVar;
+        myVar.setBackgroundColor(0);
+        frameLayout.addView(myVar, f2i.e(-1, -1, 17));
+        TextureView textureView = new TextureView(context);
+        this.b = textureView;
+        textureView.setOpaque(false);
+        myVar.addView(textureView, f2i.c(-1.0f, -1));
+        addView(frameLayout, f2i.c(-2.0f, -2));
+        setWillNotDraw(false);
     }
 
-    public final void a() {
-        boolean z;
-        int i = 0;
-        while (true) {
-            float[] fArr = this.n;
-            if (i >= fArr.length) {
-                z = true;
-                break;
-            } else {
-                if (fArr[i] != 1.0f) {
-                    z = false;
-                    break;
-                }
-                i++;
-            }
-        }
-        if (z != this.p) {
-            this.p = z;
-            PhotoViewer photoViewer = this.t;
-            if (this == photoViewer.a1[0]) {
-                photoViewer.D2();
-            }
-        }
-    }
-
-    public final int b() {
-        int i = pm.q.y;
-        Drawable[] drawableArr = PhotoViewer.m9;
-        PhotoViewer photoViewer = this.s;
-        int i2 = (int) ((((i + (!photoViewer.s ? pm.m : 0)) - ((int) (this.j * this.o))) / 2) + 0.0f);
-        return photoViewer.g2 == 1 ? i2 - pm.M(38.0f) : i2;
-    }
-
-    public final void c(Canvas canvas) {
-        int i;
-        float f = this.j;
-        int i2 = (int) (this.o * f);
-        int width = (this.s.i0.getWidth() - ((int) (f * this.o))) / 2;
-        int b = b();
-        float f2 = 1.0f;
-        int i3 = 0;
-        while (true) {
-            float[] fArr = this.m;
-            if (i3 >= fArr.length) {
-                break;
-            }
-            f2 = i3 == 2 ? pm.G.getInterpolation(fArr[i3]) * f2 : f2 * fArr[i3];
-            i3++;
-        }
-        int i4 = this.k;
-        Drawable drawable = this.q;
-        if (i4 >= 0) {
-            Drawable[] drawableArr = PhotoViewer.m9;
-            if (i4 < drawableArr.length + 2) {
-                Drawable drawable2 = i4 < drawableArr.length ? drawableArr[i4] : drawable;
-                if (drawable2 != null) {
-                    drawable2.setAlpha((int) (this.l * 255.0f * f2));
-                    drawable2.setBounds(width, b, width + i2, b + i2);
-                    drawable2.draw(canvas);
-                }
-            }
-        }
-        int i5 = this.h;
-        if (i5 >= 0) {
-            Drawable[] drawableArr2 = PhotoViewer.m9;
-            if (i5 < drawableArr2.length + 2) {
-                if (i5 < drawableArr2.length) {
-                    drawable = drawableArr2[i5];
-                }
-                if (drawable != null) {
-                    if (this.k != -2) {
-                        drawable.setAlpha((int) of4.g(1.0f, this.l, 255.0f, f2));
-                    } else {
-                        drawable.setAlpha((int) (f2 * 255.0f));
-                    }
-                    drawable.setBounds(width, b, width + i2, b + i2);
-                    drawable.draw(canvas);
-                }
-            }
-        }
-        int i6 = this.h;
-        if (i6 != 0 && i6 != 1 && (i = this.k) != 0 && i != 1) {
-            g(false);
+    public final void a(Canvas canvas) {
+        float f;
+        Path path;
+        Path path2;
+        Path path3;
+        sg8 sg8Var = this.f;
+        float[] fArr = sg8Var.m;
+        wna wnaVar = sg8Var.j;
+        if (!sg8Var.n || sg8Var.e == null || sg8Var.a == null) {
             return;
         }
-        int M = pm.M(4.0f);
-        if (this.k != -2) {
-            PhotoViewer.q9.setAlpha((int) (this.l * 255.0f * f2));
-        } else {
-            PhotoViewer.q9.setAlpha((int) (f2 * 255.0f));
-        }
-        RectF rectF = this.g;
-        rectF.set(width + M, b + M, (width + i2) - M, (b + i2) - M);
-        canvas.drawArc(rectF, this.b - 90.0f, Math.max(4.0f, this.f * 360.0f), false, PhotoViewer.q9);
-        g(true);
-    }
-
-    public final void d(int i, boolean z, boolean z2) {
-        int i2;
-        int i3 = this.h;
-        if (i3 == i) {
-            return;
-        }
-        View view = this.i;
-        vk8 vk8Var = this.r;
-        if (vk8Var != null) {
-            boolean z3 = z2 && (i3 == 3 || i3 == 4);
-            if (i == 3) {
-                vk8Var.a(false, z3);
-            } else if (i == 4) {
-                vk8Var.a(true, z3);
+        sg8Var.i();
+        float left = sg8Var.o - getLeft();
+        float top = sg8Var.p - getTop();
+        canvas.save();
+        float f2 = sg8Var.O;
+        float f3 = sg8Var.A;
+        float f4 = ((f2 * f3) + 1.0f) - f3;
+        canvas.scale(f4, f4, sg8Var.s + left, sg8Var.t + top);
+        float f5 = sg8Var.J;
+        float f6 = sg8Var.A;
+        canvas.translate((f5 * f6) + left, (sg8Var.K * f6) + top);
+        ImageReceiver imageReceiver = sg8Var.g;
+        if (imageReceiver != null && imageReceiver.D()) {
+            float f7 = sg8Var.B;
+            if (f7 != 1.0f) {
+                float f8 = f7 + 0.10666667f;
+                sg8Var.B = f8;
+                if (f8 > 1.0f) {
+                    sg8Var.B = 1.0f;
+                } else {
+                    sg8Var.f();
+                }
             }
-            vk8Var.f = view;
-            vk8Var.invalidateSelf();
+            sg8Var.g.setAlpha(sg8Var.B);
         }
-        this.a = System.currentTimeMillis();
-        if (!z || (i2 = this.h) == i) {
-            this.k = -2;
+        float f9 = sg8Var.u;
+        float f10 = sg8Var.v;
+        float f11 = sg8Var.w;
+        float f12 = sg8Var.y;
+        if (f11 == f12 && sg8Var.x == sg8Var.z) {
+            f = 1.0f;
         } else {
-            this.k = i2;
-            this.l = 1.0f;
-        }
-        this.h = i;
-        PhotoViewer photoViewer = this.t;
-        if (this == photoViewer.a1[0]) {
-            photoViewer.D2();
-        }
-        view.invalidate();
-    }
-
-    public final void e(int i, float f, boolean z) {
-        float[] fArr = this.n;
-        if (fArr[i] != f) {
-            fArr[i] = f;
-            if (!z) {
-                this.m[i] = f;
+            float f13 = f4 < 1.0f ? 0.0f : f4 < 1.4f ? (f4 - 1.0f) / 0.4f : 1.0f;
+            float f14 = sg8Var.z;
+            f = 1.0f;
+            float f15 = sg8Var.x;
+            float f16 = ((f14 - f15) / 2.0f) * f13;
+            f9 -= f16;
+            float f17 = ((f12 - f11) / 2.0f) * f13;
+            f10 -= f17;
+            ImageReceiver imageReceiver2 = sg8Var.f;
+            if (imageReceiver2 != null) {
+                imageReceiver2.g0(f9, f10, (f16 * 2.0f) + f15, (f17 * 2.0f) + f11);
             }
-            a();
-            this.i.invalidate();
         }
-    }
-
-    public final void f(boolean z, float f) {
-        if (z) {
-            this.d = this.f;
+        if (sg8Var.R) {
+            float f18 = sg8Var.s - sg8Var.u;
+            FrameLayout frameLayout = this.a;
+            frameLayout.setPivotX(f18);
+            frameLayout.setPivotY(sg8Var.t - sg8Var.v);
+            frameLayout.setScaleY(f4);
+            frameLayout.setScaleX(f4);
+            frameLayout.setTranslationX((sg8Var.J * f4 * sg8Var.A) + f9 + left);
+            frameLayout.setTranslationY((sg8Var.K * f4 * sg8Var.A) + f10 + top);
         } else {
-            this.f = f;
-            this.d = f;
-        }
-        this.c = f;
-        this.e = 0L;
-        this.i.invalidate();
-    }
-
-    public final void g(boolean z) {
-        boolean z2;
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = currentTimeMillis - this.a;
-        if (j > 18) {
-            j = 18;
-        }
-        this.a = currentTimeMillis;
-        int i = 0;
-        if (z) {
-            if (this.f == 1.0f && this.c == 1.0f) {
-                z2 = false;
-            } else {
-                this.b = ((360 * j) / 3000.0f) + this.b;
-                float f = this.c - this.d;
-                if (Math.abs(f) > 0.0f) {
-                    long j2 = this.e + j;
-                    this.e = j2;
-                    if (j2 >= 300) {
-                        float f2 = this.c;
-                        this.f = f2;
-                        this.d = f2;
-                        this.e = 0L;
-                    } else {
-                        this.f = (PhotoViewer.p9.getInterpolation(j2 / 300.0f) * f) + this.d;
+            ImageReceiver imageReceiver3 = sg8Var.f;
+            if (imageReceiver3 != null) {
+                if (sg8Var.B != f) {
+                    if (imageReceiver3.x() != null || sg8Var.f.l() != null || sg8Var.g.x() != null || sg8Var.g.l() != null) {
+                        invalidate();
+                    }
+                    sg8Var.f.g(canvas);
+                    ImageReceiver imageReceiver4 = sg8Var.g;
+                    ImageReceiver imageReceiver5 = sg8Var.f;
+                    imageReceiver4.g0(imageReceiver5.O0, imageReceiver5.P0, imageReceiver5.Q0, imageReceiver5.R0);
+                    sg8Var.g.g(canvas);
+                } else {
+                    sg8Var.g.g0(imageReceiver3.O0, imageReceiver3.P0, imageReceiver3.Q0, imageReceiver3.R0);
+                    sg8Var.g.g(canvas);
+                    if (sg8Var.g.x() != null || sg8Var.g.l() != null) {
+                        invalidate();
                     }
                 }
-                z2 = true;
             }
-            float f3 = this.l;
-            if (f3 > 0.0f && this.k != -2) {
-                float f4 = f3 - (j / 200.0f);
-                this.l = f4;
-                if (f4 <= 0.0f) {
-                    this.l = 0.0f;
-                    this.k = -2;
-                }
-                z2 = true;
-            }
-        } else {
-            z2 = false;
         }
-        while (true) {
-            float[] fArr = this.n;
-            if (i >= fArr.length) {
-                break;
-            }
-            float f5 = fArr[i];
-            float[] fArr2 = this.m;
-            float f6 = fArr2[i];
-            if (f5 > f6) {
-                fArr2[i] = dd8.d(j, 200.0f, f6, 1.0f);
-            } else if (f5 < f6) {
-                fArr2[i] = vp1.v(j, 200.0f, f6, 0.0f);
+        if (sg8Var.i) {
+            sg8Var.h.setAlpha(sg8Var.f.getAlpha());
+            sg8Var.h.q0(sg8Var.f.y());
+            ImageReceiver imageReceiver6 = sg8Var.h;
+            ImageReceiver imageReceiver7 = sg8Var.f;
+            imageReceiver6.g0(imageReceiver7.O0, imageReceiver7.P0, imageReceiver7.Q0, imageReceiver7.R0);
+            sg8Var.h.g(canvas);
+            int[] y = sg8Var.f.y();
+            float f19 = y[0];
+            fArr[1] = f19;
+            fArr[0] = f19;
+            float f20 = y[1];
+            fArr[3] = f20;
+            fArr[2] = f20;
+            float f21 = y[2];
+            fArr[5] = f21;
+            fArr[4] = f21;
+            float f22 = y[3];
+            fArr[7] = f22;
+            fArr[6] = f22;
+            RectF rectF = pm.P;
+            ImageReceiver imageReceiver8 = sg8Var.f;
+            rectF.set(imageReceiver8.O0, imageReceiver8.P0, imageReceiver8.v(), sg8Var.f.w());
+            path = sg8Var.l;
+            path.rewind();
+            path2 = sg8Var.l;
+            path2.addRoundRect(rectF, fArr, Path.Direction.CW);
+            canvas.save();
+            path3 = sg8Var.l;
+            canvas.clipPath(path3);
+            if (sg8Var.k != null) {
+                ImageReceiver imageReceiver9 = sg8Var.f;
+                canvas.translate(imageReceiver9.O0, imageReceiver9.P0);
+                vna vnaVar = sg8Var.k;
+                rg8 rg8Var = sg8Var.d;
+                ImageReceiver imageReceiver10 = sg8Var.f;
+                vnaVar.c(canvas, rg8Var, (int) imageReceiver10.Q0, (int) imageReceiver10.R0, 1.0f, false);
             } else {
-                i++;
+                wnaVar.h(im2.p(-1, (int) (sg8Var.f.getAlpha() * 82.875f)));
+                ImageReceiver imageReceiver11 = sg8Var.f;
+                wnaVar.setBounds((int) imageReceiver11.O0, (int) imageReceiver11.P0, (int) imageReceiver11.v(), (int) sg8Var.f.w());
+                wnaVar.draw(canvas);
             }
-            z2 = true;
-            i++;
+            canvas.restore();
+            invalidate();
         }
-        if (z2) {
-            this.i.postInvalidateOnAnimation();
+        canvas.restore();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        float f2;
+        qg8 qg8Var;
+        sg8 sg8Var = this.f;
+        float[] fArr = sg8Var.Q;
+        if (sg8Var.C == null) {
+            float f3 = sg8Var.P;
+            if (f3 != 1.0f) {
+                float f4 = f3 + 0.07272727f;
+                sg8Var.P = f4;
+                if (f4 > 1.0f) {
+                    sg8Var.P = 1.0f;
+                } else {
+                    sg8Var.f();
+                }
+            }
         }
+        float interpolation = q33.f.getInterpolation(sg8Var.P) * sg8Var.A;
+        float measuredHeight = getMeasuredHeight();
+        if (interpolation == 1.0f || (qg8Var = sg8Var.F) == null) {
+            a(canvas);
+            super.dispatchDraw(canvas);
+            f = 0.0f;
+            f2 = measuredHeight;
+        } else {
+            qg8Var.a(fArr);
+            canvas.save();
+            float f5 = 1.0f - interpolation;
+            float f6 = fArr[0] * f5;
+            float measuredHeight2 = (fArr[1] * f5) + (getMeasuredHeight() * interpolation);
+            canvas.clipRect(0.0f, f6, getMeasuredWidth(), measuredHeight2);
+            a(canvas);
+            super.dispatchDraw(canvas);
+            canvas.restore();
+            f2 = measuredHeight2;
+            f = f6;
+        }
+        sg8Var.d(canvas, 1.0f - interpolation, sg8Var.o - getLeft(), sg8Var.p - getTop(), f, f2);
     }
 }

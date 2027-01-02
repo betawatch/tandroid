@@ -1,22 +1,231 @@
 // default package
 
-import java.util.Date;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import java.util.AbstractMap;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Map;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class zci {
-    public static c27 a(String str) {
-        JSONObject jSONObject = new JSONObject(str);
-        String a = uai.a(jSONObject.getString("id"));
-        long j = jSONObject.getLong("created");
-        jSONObject.getBoolean("livemode");
-        String str2 = "card".equals(uai.a(jSONObject.getString(TeXSymbolParser.TYPE_ATTR))) ? "card" : null;
-        Boolean valueOf = Boolean.valueOf(jSONObject.getBoolean("used"));
-        JSONObject jSONObject2 = jSONObject.getJSONObject("card");
-        be1 be1Var = new be1(null, Integer.valueOf(jSONObject2.getInt("exp_month")), Integer.valueOf(jSONObject2.getInt("exp_year")), null, uai.a(jSONObject2.optString("name")), uai.a(jSONObject2.optString("address_line1")), uai.a(jSONObject2.optString("address_line2")), uai.a(jSONObject2.optString("address_city")), uai.a(jSONObject2.optString("address_state")), uai.a(jSONObject2.optString("address_zip")), uai.a(jSONObject2.optString("address_country")), yai.a(uai.a(jSONObject2.optString("brand"))), uai.a(jSONObject2.optString("last4")), uai.a(jSONObject2.optString("fingerprint")), yai.b(uai.a(jSONObject2.optString("funding"))), uai.a(jSONObject2.optString("country")), uai.a(jSONObject2.optString("currency")));
-        new Date(j * 1000);
-        return new c27(a, valueOf, be1Var, str2);
+public final class zci extends jaa {
+    public final /* synthetic */ byte b = 0;
+    public final AbstractMap c;
+
+    public zci(tui tuiVar, wo2 wo2Var) {
+        super((byte) 1);
+        wo2Var.getClass();
+        this.c = wo2Var;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
+        switch (this.b) {
+            case 0:
+                ((f3) this.c).clear();
+                break;
+            default:
+                Iterator it = iterator();
+                while (true) {
+                    hki hkiVar = (hki) it;
+                    if (!hkiVar.hasNext()) {
+                        break;
+                    } else {
+                        hkiVar.next();
+                        hkiVar.remove();
+                    }
+                }
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        byte b = this.b;
+        AbstractMap abstractMap = this.c;
+        switch (b) {
+            case 0:
+                try {
+                    return ((wo2) ((f3) abstractMap).d).entrySet().contains(obj);
+                } catch (ClassCastException | NullPointerException unused) {
+                    return false;
+                }
+            default:
+                return ((wo2) abstractMap).containsKey(obj);
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean containsAll(Collection collection) {
+        switch (this.b) {
+            case 1:
+                return ((wo2) this.c).keySet().containsAll(collection);
+            default:
+                return super.containsAll(collection);
+        }
+    }
+
+    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        switch (this.b) {
+            case 1:
+                return this == obj || ((wo2) this.c).keySet().equals(obj);
+            default:
+                return super.equals(obj);
+        }
+    }
+
+    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        switch (this.b) {
+            case 1:
+                return ((wo2) this.c).keySet().hashCode();
+            default:
+                return super.hashCode();
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean isEmpty() {
+        byte b = this.b;
+        AbstractMap abstractMap = this.c;
+        switch (b) {
+            case 0:
+                return ((f3) abstractMap).isEmpty();
+            default:
+                return ((wo2) abstractMap).isEmpty();
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        byte b = this.b;
+        AbstractMap abstractMap = this.c;
+        switch (b) {
+            case 0:
+                return new e3((f3) abstractMap, (byte) 0);
+            default:
+                return new hki(this, ((wo2) abstractMap).entrySet().iterator());
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        Object obj2;
+        byte b = this.b;
+        AbstractMap abstractMap = this.c;
+        switch (b) {
+            case 0:
+                if (contains(obj)) {
+                    Map.Entry entry = (Map.Entry) obj;
+                    entry.getClass();
+                    Object key = entry.getKey();
+                    wo2 wo2Var = ((tui) ((f3) abstractMap).e).c;
+                    wo2Var.getClass();
+                    try {
+                        obj2 = wo2Var.remove(key);
+                    } catch (ClassCastException | NullPointerException unused) {
+                        obj2 = null;
+                    }
+                    Collection collection = (Collection) obj2;
+                    if (collection != null) {
+                        collection.size();
+                        collection.clear();
+                    }
+                    break;
+                }
+                break;
+            default:
+                Collection collection2 = (Collection) ((wo2) abstractMap).remove(obj);
+                if (collection2 != null) {
+                    int size = collection2.size();
+                    collection2.clear();
+                    if (size > 0) {
+                        break;
+                    }
+                }
+                break;
+        }
+        return true;
+    }
+
+    @Override // jaa, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean removeAll(Collection collection) {
+        switch (this.b) {
+            case 0:
+                try {
+                    if (collection != null) {
+                        return oji.a(this, collection);
+                    }
+                    throw null;
+                } catch (UnsupportedOperationException unused) {
+                    Iterator it = collection.iterator();
+                    boolean z = false;
+                    while (it.hasNext()) {
+                        z |= remove(it.next());
+                    }
+                    return z;
+                }
+            default:
+                return super.removeAll(collection);
+        }
+    }
+
+    @Override // jaa, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean retainAll(Collection collection) {
+        int ceil;
+        switch (this.b) {
+            case 0:
+                try {
+                    if (collection != null) {
+                        return super.retainAll(collection);
+                    }
+                    throw null;
+                } catch (UnsupportedOperationException unused) {
+                    int size = collection.size();
+                    if (size >= 3) {
+                        ceil = size < 1073741824 ? (int) Math.ceil(size / 0.75d) : ConnectionsManager.DEFAULT_DATACENTER_ID;
+                    } else {
+                        if (size < 0) {
+                            ld6.l(dja.j(size, "expectedSize cannot be negative but was: "));
+                            return false;
+                        }
+                        ceil = size + 1;
+                    }
+                    HashSet hashSet = new HashSet(ceil);
+                    for (Object obj : collection) {
+                        if (contains(obj) && (obj instanceof Map.Entry)) {
+                            hashSet.add(((Map.Entry) obj).getKey());
+                        }
+                    }
+                    tui tuiVar = (tui) ((f3) this.c).e;
+                    zci zciVar = tuiVar.a;
+                    if (zciVar == null) {
+                        zciVar = new zci(tuiVar, tuiVar.c);
+                        tuiVar.a = zciVar;
+                    }
+                    return zciVar.retainAll(hashSet);
+                }
+            default:
+                return super.retainAll(collection);
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        byte b = this.b;
+        AbstractMap abstractMap = this.c;
+        switch (b) {
+            case 0:
+                return ((wo2) ((f3) abstractMap).d).size();
+            default:
+                return ((wo2) abstractMap).size();
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zci(f3 f3Var) {
+        super((byte) 1);
+        this.c = f3Var;
     }
 }

@@ -1,35 +1,45 @@
 // default package
 
-import android.net.Uri;
-import java.util.ArrayList;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class hg9 extends ig9 {
-    public final n79 f;
-    public final g88 h;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class hg9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kg9 b;
 
-    public hg9(qq4 qq4Var, vr5 vr5Var, o3a o3aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        super(qq4Var, vr5Var, o3aVar, arrayList, arrayList2, arrayList3);
-        Uri.parse(((qi0) vr5Var.get(0)).a);
-        long j = o3aVar.e;
-        n79 n79Var = j <= 0 ? null : new n79(o3aVar.d, j, null);
-        this.f = n79Var;
-        this.h = n79Var == null ? new g88(new n79(0L, -1L, null), (byte) 27) : null;
+    public /* synthetic */ hg9(kg9 kg9Var, byte b) {
+        this.a = b;
+        this.b = kg9Var;
     }
 
-    @Override // ig9
-    public final String b() {
-        return null;
-    }
-
-    @Override // ig9
-    public final v63 c() {
-        return this.h;
-    }
-
-    @Override // ig9
-    public final n79 d() {
-        return this.f;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        kg9 kg9Var = this.b;
+        switch (b) {
+            case 0:
+                if (kg9Var.D2 >= 0) {
+                    long uptimeMillis = (kg9Var.C2 + 500) - SystemClock.uptimeMillis();
+                    if (uptimeMillis > 0 && kg9Var.isFocused()) {
+                        kg9Var.postDelayed(this, uptimeMillis);
+                        break;
+                    } else {
+                        int i = kg9Var.D2;
+                        kg9Var.D2 = -1;
+                        kg9Var.setInputType(i);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (!eve.g1()) {
+                    kg9Var.K();
+                    break;
+                } else {
+                    kg9Var.postDelayed(this, 100L);
+                    break;
+                }
+        }
     }
 }

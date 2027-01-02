@@ -1,9 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public interface di5 {
-    oqf c();
+import java.util.List;
 
-    fn7 d();
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class di5 extends ji0 {
+    public final List d;
+    public final long e;
+
+    public di5(long j, List list) {
+        super(0L, list.size() - 1);
+        this.e = j;
+        this.d = list;
+    }
+
+    @Override // fo6
+    public final long F() {
+        a();
+        qi5 qi5Var = (qi5) this.d.get((int) this.c);
+        return this.e + qi5Var.e + qi5Var.c;
+    }
+
+    @Override // fo6
+    public final long i() {
+        a();
+        return this.e + ((qi5) this.d.get((int) this.c)).e;
+    }
 }

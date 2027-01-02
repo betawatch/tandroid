@@ -1,32 +1,34 @@
 // default package
 
-import android.content.Context;
-import com.google.firebase.messaging.FirebaseMessaging;
-import com.google.firebase.messaging.FirebaseMessagingRegistrar;
-import java.util.concurrent.Executor;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class hc3 implements ar2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k59 b;
+public final class hc3 implements al7 {
+    public static final String b = js4.a;
+    public final pq5 a;
 
-    public /* synthetic */ hc3(k59 k59Var, byte b) {
-        this.a = b;
-        this.b = k59Var;
+    public hc3(pq5 pq5Var) {
+        this.a = pq5Var;
     }
 
-    @Override // ar2
-    public final Object p0(hm2 hm2Var) {
-        FirebaseMessaging lambda$getComponents$0;
-        byte b = this.a;
-        k59 k59Var = this.b;
-        switch (b) {
-            case 0:
-                return new jc3((Context) hm2Var.b(Context.class), ((rk4) hm2Var.b(rk4.class)).d(), hm2Var.M(bj5.class), hm2Var.d(re3.class), (Executor) hm2Var.l(k59Var));
-            default:
-                lambda$getComponents$0 = FirebaseMessagingRegistrar.lambda$getComponents$0(k59Var, hm2Var);
-                return lambda$getComponents$0;
-        }
+    @Override // java.lang.AutoCloseable
+    public final void close() {
+        this.a.close();
+    }
+
+    @Override // al7
+    public final void g(rg7 rg7Var) {
+        this.a.g(rg7Var);
+    }
+
+    @Override // al7
+    public final void h(int i, ByteBuffer byteBuffer, z11 z11Var) {
+        this.a.h(i, byteBuffer, z11Var);
+    }
+
+    @Override // al7
+    public final int k(wo4 wo4Var) {
+        return this.a.k(wo4Var);
     }
 }

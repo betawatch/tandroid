@@ -4,14 +4,14 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public class bad extends t9d {
+public class bad extends x9d {
     int flags;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "userStatusRecently";
+        return "userStatusLastWeek";
     }
 
     @Override // org.telegram.tgnet.TLObject
@@ -23,7 +23,7 @@ public class bad extends t9d {
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2065268168);
+        outputSerializedData.writeInt32(1410997530);
         int flag = TLObject.setFlag(this.flags, 1, this.by_me);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);

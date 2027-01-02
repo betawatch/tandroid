@@ -1,57 +1,37 @@
 // default package
 
 import j$.util.Objects;
+import java.util.AbstractMap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class cvg extends tsg {
-    public static final cvg e = new cvg(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+public final class cvg extends msg {
+    public final /* synthetic */ jvg c;
 
-    public cvg(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
-    }
-
-    @Override // tsg, csg
-    public final int c(Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i = this.d;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // csg
-    public final int g() {
-        return this.d;
+    public cvg(jvg jvgVar) {
+        this.c = jvgVar;
     }
 
     @Override // java.util.List
-    public final Object get(int i) {
-        bgi.a(i, this.d);
-        Object obj = this.c[i];
+    public final /* bridge */ /* synthetic */ Object get(int i) {
+        jvg jvgVar = this.c;
+        yii.a(i, jvgVar.e);
+        Object[] objArr = jvgVar.d;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
         Objects.requireNonNull(obj);
-        return obj;
+        Object obj2 = objArr[i2 + 1];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
-    @Override // csg
-    public final int h() {
-        return 0;
-    }
-
-    @Override // csg
+    @Override // vrg
     public final boolean l() {
-        return false;
-    }
-
-    @Override // csg
-    public final Object[] m() {
-        return this.c;
+        return true;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public final int size() {
-        return this.d;
+        return this.c.e;
     }
 }

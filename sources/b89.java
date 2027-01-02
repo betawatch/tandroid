@@ -1,139 +1,147 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class b89 extends FrameLayout {
-    public final zm4 a;
-    public final TextView b;
-    public final de0 c;
-    public final ImageView d;
-    public final wf0 e;
-    public final int f;
-    public boolean h;
-    public final ArrayList n;
-    public final ArrayList r;
-    public final z77 s;
-    public int w;
-    public au2 x;
+public class b89 extends srf {
+    public final ria c0;
+    public boolean d0;
+    public View e0;
+    public View f0;
 
-    public b89(Context context, int i, z77 z77Var) {
-        super(context);
-        this.n = new ArrayList();
-        this.r = new ArrayList();
-        this.f = i;
-        this.s = z77Var;
-        zm4 zm4Var = new zm4(context, null);
-        this.a = zm4Var;
-        zm4Var.e(ave.A8, ave.c6, -1);
-        zm4Var.setViewType(13);
-        zm4Var.setIsSingleCell(false);
-        addView(zm4Var, g2i.c(-1.0f, -2));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        bwe.X(textView, ave.y8, null);
-        textView.setTextSize(1, 16.0f);
-        textView.setLines(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, g2i.i(-2.0f, -2.0f, 8388627, 40.0f, 0.0f, 62.0f, 0.0f));
-        de0 de0Var = new de0(context, false);
-        this.c = de0Var;
-        de0Var.setStyle(11);
-        de0Var.setAvatarsTextSize(pm.M(22.0f));
-        addView(de0Var, g2i.i(56.0f, -1.0f, 8388629, 0.0f, 0.0f, 0.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        addView(imageView, g2i.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
-        Drawable mutate = context.getDrawable(R.drawable.msg_reactions).mutate();
-        bwe.x(this, mutate, ave.z8, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setImageDrawable(mutate);
-        imageView.setVisibility(8);
-        wf0 wf0Var = new wf0(context);
-        this.e = wf0Var;
-        addView(wf0Var, g2i.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
-        textView.setAlpha(0.0f);
-        de0Var.setAlpha(0.0f);
-        setBackground(ave.L0(false));
+    public b89(Context context, ave aveVar, ria riaVar) {
+        super(context, aveVar);
+        this.c0 = riaVar;
+        setClipChildren(false);
+        setClipToPadding(false);
     }
 
-    public final void a() {
-        int i = this.f;
-        gg7 w1 = gg7.w1(i);
-        xae xaeVar = new xae();
-        z77 z77Var = this.s;
-        xaeVar.peer = w1.n1(z77.E0(z77Var.k));
-        xaeVar.id = z77Var.j1();
-        xaeVar.limit = 3;
-        xaeVar.reaction = null;
-        xaeVar.offset = null;
-        ConnectionsManager.getInstance(i).sendRequest(xaeVar, new zg5(this, (byte) 22), 64);
+    @Override // srf
+    public final void A(int i) {
+        ria riaVar = this.c0;
+        riaVar.g("PAGER_TAB_END");
+        riaVar.s();
     }
 
-    public List<a89> getSeenUsers() {
-        return this.n;
+    @Override // srf
+    public final boolean B(MotionEvent motionEvent) {
+        boolean z = this.L;
+        boolean B = super.B(motionEvent);
+        if (z && !this.L && motionEvent != null && motionEvent.getActionMasked() == 2) {
+            View[] viewPages = getViewPages();
+            View view = viewPages[0];
+            View view2 = viewPages[1];
+            if (view != null && view2 != null && view.getTranslationX() == 0.0f && view.getMeasuredWidth() > 0 && Math.abs(view2.getTranslationX()) >= view.getMeasuredWidth()) {
+                this.e0 = view;
+                this.f0 = view2;
+                ria riaVar = this.c0;
+                riaVar.g("PAGER_DRAG_ABORTED");
+                riaVar.s();
+            }
+        }
+        return B;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        int i = this.f;
-        gg7 w1 = gg7.w1(i);
-        z77 z77Var = this.s;
-        iqb O0 = w1.O0(Long.valueOf(z77Var.y0()));
-        lqb P0 = w1.P0(z77Var.y0());
-        if (O0 == null || !z77Var.c4() || !z77Var.D4() || z77Var.m3() || z77Var.B4() || z77Var.A4() || z77Var.k.media_unread || z77Var.T4() || ConnectionsManager.getInstance(i).getCurrentTime() - z77Var.k.date >= 604800 || ((!gd2.n0(O0) && gd2.T(O0)) || P0 == null || P0.participants_count > gg7.w1(i).r4.f1.f() || (z77Var.k.action instanceof cbc))) {
-            a();
+    @Override // srf
+    public final void F(View view, float f) {
+        if (view.getTranslationX() == f) {
             return;
         }
-        yae yaeVar = new yae();
-        yaeVar.msg_id = z77Var.j1();
-        yaeVar.peer = gg7.w1(i).n1(z77.E0(z77Var.k));
-        bnc bncVar = z77Var.k.from_id;
-        ConnectionsManager.getInstance(i).sendRequest(yaeVar, new ec7((Object) this, bncVar != null ? bncVar.user_id : 0L, (Object) O0, (byte) 14), 64);
+        super.F(view, f);
+        invalidate();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3 = this.w;
-        if (i3 > 0) {
-            i = View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30);
-        }
-        zm4 zm4Var = this.a;
-        if (zm4Var.getVisibility() != 0) {
-            super.onMeasure(i, i2);
+    public final void L(View view) {
+        this.e0 = null;
+        this.f0 = null;
+        ria riaVar = this.c0;
+        riaVar.f("PAGE_BOUND", view, 0, 0, true);
+        if (riaVar.S == null) {
             return;
         }
-        this.h = true;
-        zm4Var.setVisibility(8);
-        super.onMeasure(i, i2);
-        zm4Var.getLayoutParams().width = getMeasuredWidth();
-        zm4Var.setVisibility(0);
-        this.h = false;
-        super.onMeasure(i, i2);
+        if (riaVar.h0) {
+            riaVar.i("page_bound");
+        }
+        RecyclerView i = riaVar.S.i(view);
+        riaVar.b(i);
+        riaVar.S.o(i);
+        riaVar.s();
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.h) {
+    public final void M(MotionEvent motionEvent) {
+        if (motionEvent == null || motionEvent.getActionMasked() != 0) {
             return;
         }
-        super.requestLayout();
+        float x = motionEvent.getX();
+        float y = motionEvent.getY();
+        ria riaVar = this.c0;
+        boolean o = riaVar.o(x, y);
+        this.d0 = o;
+        riaVar.g(o ? "PAGER_DOWN_COMMON" : "PAGER_DOWN_PAGE");
     }
 
-    public void setSeenCallback(au2 au2Var) {
-        this.x = au2Var;
+    @Override // srf
+    public final boolean d(MotionEvent motionEvent) {
+        return !this.d0 && this.c0.c();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        int save = canvas.save();
+        float x = view.getX();
+        ria riaVar = this.c0;
+        canvas.clipRect(x, -riaVar.getTopBleed(), view.getX() + view.getWidth(), riaVar.getBottomBleed() + getHeight());
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restoreToCount(save);
+        return drawChild;
+    }
+
+    @Override // srf
+    public float getAvailableTranslationX() {
+        return Math.max(1, getMeasuredWidth());
+    }
+
+    @Override // srf, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        M(motionEvent);
+        return !this.d0 && super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // srf, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        ria riaVar = this.c0;
+        if (motionEvent == null) {
+            riaVar.g("PAGER_CANCEL_NULL");
+            this.d0 = false;
+            return B(null);
+        }
+        M(motionEvent);
+        if (motionEvent.getActionMasked() == 1 || motionEvent.getActionMasked() == 3) {
+            riaVar.g(motionEvent.getActionMasked() == 1 ? "PAGER_UP" : "PAGER_CANCEL");
+        }
+        return !this.d0 && B(motionEvent);
+    }
+
+    @Override // srf
+    public final void u() {
+        ria riaVar = this.c0;
+        riaVar.g("PAGER_SCROLL_END");
+        riaVar.s();
+    }
+
+    @Override // srf
+    public final void v() {
+        this.e0 = null;
+        this.f0 = null;
+    }
+
+    @Override // srf
+    public final void w(boolean z) {
+        this.c0.s();
     }
 }

@@ -1,137 +1,49 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Locale;
+import android.content.LocusId;
+import android.os.Build;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class uf6 implements vf6 {
-    public static final Locale[] c = new Locale[0];
-    public final Locale[] a;
-    public final String b;
+public final class uf6 {
+    public final String a;
+    public final LocusId b;
 
-    static {
-        new Locale("en", "XA");
-        new Locale("ar", "XB");
-        tf6 tf6Var = tf6.b;
-        String[] split = "en-Latn".split("-", -1);
-        if (split.length > 2) {
-            new Locale(split[0], split[1], split[2]);
-            return;
+    public uf6(String str) {
+        if (TextUtils.isEmpty(str)) {
+            ld6.l("id cannot be empty");
+            throw null;
         }
-        if (split.length > 1) {
-            new Locale(split[0], split[1]);
-        } else if (split.length == 1) {
-            new Locale(split[0]);
+        this.a = str;
+        if (Build.VERSION.SDK_INT >= 29) {
+            this.b = re.c(str);
         } else {
-            qf6.j("Can not parse language tag: [en-Latn]");
+            this.b = null;
         }
-    }
-
-    public uf6(Locale... localeArr) {
-        if (localeArr.length == 0) {
-            this.a = c;
-            this.b = "";
-            return;
-        }
-        ArrayList arrayList = new ArrayList();
-        HashSet hashSet = new HashSet();
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < localeArr.length; i++) {
-            Locale locale = localeArr[i];
-            if (locale == null) {
-                scg.i(of4.q(i, "list[", "] is null"));
-                throw null;
-            }
-            if (!hashSet.contains(locale)) {
-                Locale locale2 = (Locale) locale.clone();
-                arrayList.add(locale2);
-                sb.append(locale2.getLanguage());
-                String country = locale2.getCountry();
-                if (country != null && !country.isEmpty()) {
-                    sb.append('-');
-                    sb.append(locale2.getCountry());
-                }
-                if (i < localeArr.length - 1) {
-                    sb.append(',');
-                }
-                hashSet.add(locale2);
-            }
-        }
-        this.a = (Locale[]) arrayList.toArray(new Locale[0]);
-        this.b = sb.toString();
-    }
-
-    @Override // vf6
-    public final String a() {
-        return this.b;
-    }
-
-    @Override // vf6
-    public final Object b() {
-        return null;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
+        if (this == obj) {
             return true;
         }
-        if (!(obj instanceof uf6)) {
+        if (obj == null || uf6.class != obj.getClass()) {
             return false;
         }
-        Locale[] localeArr = ((uf6) obj).a;
-        Locale[] localeArr2 = this.a;
-        if (localeArr2.length != localeArr.length) {
-            return false;
-        }
-        for (int i = 0; i < localeArr2.length; i++) {
-            if (!localeArr2[i].equals(localeArr[i])) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override // vf6
-    public final Locale get(int i) {
-        if (i < 0) {
-            return null;
-        }
-        Locale[] localeArr = this.a;
-        if (i < localeArr.length) {
-            return localeArr[i];
-        }
-        return null;
+        String str = ((uf6) obj).a;
+        String str2 = this.a;
+        return str2 == null ? str == null : str2.equals(str);
     }
 
     public final int hashCode() {
-        int i = 1;
-        for (Locale locale : this.a) {
-            i = (i * 31) + locale.hashCode();
-        }
-        return i;
-    }
-
-    @Override // vf6
-    public final int size() {
-        return this.a.length;
+        String str = this.a;
+        return 31 + (str == null ? 0 : str.hashCode());
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("[");
-        int i = 0;
-        while (true) {
-            Locale[] localeArr = this.a;
-            if (i >= localeArr.length) {
-                sb.append("]");
-                return sb.toString();
-            }
-            sb.append(localeArr[i]);
-            if (i < localeArr.length - 1) {
-                sb.append(',');
-            }
-            i++;
-        }
+        StringBuilder sb = new StringBuilder("LocusIdCompat[");
+        sb.append(this.a.length() + "_chars");
+        sb.append("]");
+        return sb.toString();
     }
 }

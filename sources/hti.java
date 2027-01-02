@@ -1,13 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class hti {
-    public static final /* synthetic */ int a = 0;
+import java.util.AbstractMap;
 
-    static {
-        try {
-        } catch (Exception unused) {
-        }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class hti extends gki {
+    public final /* synthetic */ tti h;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hti(tti ttiVar) {
+        super((byte) 2);
+        this.h = ttiVar;
+    }
+
+    @Override // java.util.List
+    public final /* synthetic */ Object get(int i) {
+        tti ttiVar = this.h;
+        eli.a(i, ttiVar.r ? 1 : 0);
+        Object[] objArr = ttiVar.n;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.h.r ? 1 : 0;
     }
 }

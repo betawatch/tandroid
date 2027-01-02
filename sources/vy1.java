@@ -1,99 +1,55 @@
 // default package
 
-import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* JADX WARN: Enum visitor error
+jadx.core.utils.exceptions.JadxRuntimeException: Init of enum field 'd' uses external variables
+	at jadx.core.dex.visitors.EnumVisitor.createEnumFieldByConstructor(EnumVisitor.java:451)
+	at jadx.core.dex.visitors.EnumVisitor.processEnumFieldByRegister(EnumVisitor.java:395)
+	at jadx.core.dex.visitors.EnumVisitor.extractEnumFieldsFromFilledArray(EnumVisitor.java:324)
+	at jadx.core.dex.visitors.EnumVisitor.extractEnumFieldsFromInsn(EnumVisitor.java:262)
+	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:151)
+	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
+ */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public interface vy1 {
-    void B0();
+public final class vy1 {
+    public static final vy1 d;
+    public static final vy1 e;
+    public static final /* synthetic */ vy1[] f;
+    public final uy1 a;
+    public final uy1 b;
+    public final int c;
 
-    void D();
+    static {
+        uy1 uy1Var = uy1.a;
+        uy1 uy1Var2 = uy1.b;
+        vy1 vy1Var = new vy1("VOICE_TO_VIDEO", 0, uy1Var, uy1Var2, R.raw.voice_and_video);
+        d = vy1Var;
+        uy1 uy1Var3 = uy1.c;
+        uy1 uy1Var4 = uy1.d;
+        vy1 vy1Var2 = new vy1("STICKER_TO_KEYBOARD", 1, uy1Var3, uy1Var4, R.raw.sticker_to_keyboard);
+        uy1 uy1Var5 = uy1.e;
+        vy1 vy1Var3 = new vy1("SMILE_TO_KEYBOARD", 2, uy1Var5, uy1Var4, R.raw.smile_to_keyboard);
+        vy1 vy1Var4 = new vy1("VIDEO_TO_VOICE", 3, uy1Var2, uy1Var, R.raw.voice_and_video);
+        e = vy1Var4;
+        vy1 vy1Var5 = new vy1("KEYBOARD_TO_STICKER", 4, uy1Var4, uy1Var3, R.raw.keyboard_to_sticker);
+        uy1 uy1Var6 = uy1.f;
+        f = new vy1[]{vy1Var, vy1Var2, vy1Var3, vy1Var4, vy1Var5, new vy1("KEYBOARD_TO_GIF", 5, uy1Var4, uy1Var6, R.raw.keyboard_to_gif), new vy1("KEYBOARD_TO_SMILE", 6, uy1Var4, uy1Var5, R.raw.keyboard_to_smile), new vy1("GIF_TO_KEYBOARD", 7, uy1Var6, uy1Var4, R.raw.gif_to_keyboard), new vy1("GIF_TO_SMILE", 8, uy1Var6, uy1Var5, R.raw.gif_to_smile), new vy1("SMILE_TO_GIF", 9, uy1Var5, uy1Var6, R.raw.smile_to_gif), new vy1("SMILE_TO_STICKER", 10, uy1Var5, uy1Var3, R.raw.smile_to_sticker), new vy1("STICKER_TO_SMILE", 11, uy1Var3, uy1Var5, R.raw.sticker_to_smile)};
+    }
 
-    void E0();
+    public vy1(String str, int i, uy1 uy1Var, uy1 uy1Var2, int i2) {
+        this.a = uy1Var;
+        this.b = uy1Var2;
+        this.c = i2;
+    }
 
-    void H0(View view, CharSequence charSequence, boolean z);
+    public static vy1 valueOf(String str) {
+        return (vy1) Enum.valueOf(vy1.class, str);
+    }
 
-    void I();
-
-    void K(CharSequence charSequence, boolean z, int i, int i2, long j);
-
-    khd L();
-
-    void L0(CharSequence charSequence);
-
-    boolean M0();
-
-    void N(float f, int i);
-
-    void O();
-
-    void P(boolean z);
-
-    void P0();
-
-    void Q0();
-
-    void V0();
-
-    void W();
-
-    nu1 X();
-
-    void X0(int i);
-
-    void Y0();
-
-    void a1(boolean z);
-
-    void b0();
-
-    void c1(int i, int i2, int i3, long j, long j2, boolean z);
-
-    boolean e0();
-
-    void e1();
-
-    void f0();
-
-    void f1();
-
-    void g1();
-
-    void h0();
-
-    void i();
-
-    void j();
-
-    void l0();
-
-    void m0(int i);
-
-    boolean n();
-
-    int q0();
-
-    int r();
-
-    e0d r0();
-
-    boolean s0(long j);
-
-    bnc t();
-
-    void u();
-
-    void v(float f);
-
-    boolean v0();
-
-    void w0(CharSequence charSequence, boolean z, boolean z2);
-
-    void x0();
-
-    boolean y0();
-
-    void z(boolean z);
-
-    void z0();
+    public static vy1[] values() {
+        return (vy1[]) f.clone();
+    }
 }

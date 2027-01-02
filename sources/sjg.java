@@ -1,106 +1,139 @@
 // default package
 
-import org.json.JSONException;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import android.content.ContentResolver;
+import android.content.Context;
+import android.net.Uri;
+import android.os.Binder;
+import android.os.Build;
+import android.os.Process;
+import android.util.Log;
+import j$.util.concurrent.ConcurrentHashMap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class sjg extends drg {
-    public final /* synthetic */ byte r;
-    public final /* synthetic */ ie9 s;
+public abstract class sjg {
+    public static final Object f = new Object();
+    public static Context g;
+    public static volatile Boolean h;
+    public final mlf a;
+    public final String b;
+    public final String c;
+    public final Object d;
+    public volatile ejg e = null;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sjg(ie9 ie9Var) {
-        super(ie9Var, true);
-        this.r = (byte) 4;
-        this.s = ie9Var;
+    public sjg(mlf mlfVar, String str, Object obj) {
+        if (((Uri) mlfVar.b) == null) {
+            ld6.l("Must pass a valid SharedPreferences file name or ContentProvider URI");
+            throw null;
+        }
+        this.a = mlfVar;
+        String valueOf = String.valueOf((String) mlfVar.c);
+        this.c = str.length() != 0 ? valueOf.concat(str) : new String(valueOf);
+        String valueOf2 = String.valueOf((String) mlfVar.d);
+        this.b = str.length() != 0 ? valueOf2.concat(str) : new String(valueOf2);
+        this.d = obj;
     }
 
-    @Override // drg
-    public final void n() {
-        byte b = this.r;
-        ie9 ie9Var = this.s;
-        switch (b) {
-            case 0:
-                qmg qmgVar = ie9Var.c;
-                xmg o = o();
-                qmgVar.getClass();
-                JSONObject jSONObject = new JSONObject();
-                long l = qmgVar.l();
-                try {
-                    jSONObject.put("requestId", l);
-                    jSONObject.put(TeXSymbolParser.TYPE_ATTR, "GET_STATUS");
-                    y37 y37Var = qmgVar.f;
-                    if (y37Var != null) {
-                        jSONObject.put("mediaSessionId", y37Var.b);
-                    }
-                } catch (JSONException unused) {
+    public static void b(Context context) {
+        Context applicationContext;
+        if (g == null) {
+            synchronized (f) {
+                if ((Build.VERSION.SDK_INT < 24 || !context.isDeviceProtectedStorage()) && (applicationContext = context.getApplicationContext()) != null) {
+                    context = applicationContext;
                 }
-                qmgVar.n(l, jSONObject.toString());
-                qmgVar.p.a(l, o);
-                break;
-            case 1:
-                ie9Var.c.a(o(), -1, null);
-                break;
-            case 2:
-                ie9Var.c.a(o(), 1, null);
-                break;
-            case 3:
-                ie9Var.c.a(o(), 0, 2);
-                break;
-            case 4:
-                qmg qmgVar2 = ie9Var.c;
-                xmg o2 = o();
-                qmgVar2.getClass();
-                JSONObject jSONObject2 = new JSONObject();
-                long l2 = qmgVar2.l();
-                try {
-                    jSONObject2.put("requestId", l2);
-                    jSONObject2.put(TeXSymbolParser.TYPE_ATTR, "QUEUE_GET_ITEM_IDS");
-                    jSONObject2.put("mediaSessionId", qmgVar2.p());
-                } catch (JSONException unused2) {
+                if (g != context) {
+                    h = null;
                 }
-                qmgVar2.n(l2, jSONObject2.toString());
-                qmgVar2.r.a(l2, o2);
-                break;
-            case 5:
-                qmg qmgVar3 = ie9Var.c;
-                xmg o3 = o();
-                qmgVar3.getClass();
-                JSONObject jSONObject3 = new JSONObject();
-                long l3 = qmgVar3.l();
-                try {
-                    jSONObject3.put("requestId", l3);
-                    jSONObject3.put(TeXSymbolParser.TYPE_ATTR, "PAUSE");
-                    jSONObject3.put("mediaSessionId", qmgVar3.p());
-                } catch (JSONException unused3) {
-                }
-                qmgVar3.n(l3, jSONObject3.toString());
-                qmgVar3.k.a(l3, o3);
-                break;
-            default:
-                qmg qmgVar4 = ie9Var.c;
-                xmg o4 = o();
-                qmgVar4.getClass();
-                JSONObject jSONObject4 = new JSONObject();
-                long l4 = qmgVar4.l();
-                try {
-                    jSONObject4.put("requestId", l4);
-                    jSONObject4.put(TeXSymbolParser.TYPE_ATTR, "PLAY");
-                    jSONObject4.put("mediaSessionId", qmgVar4.p());
-                } catch (JSONException unused4) {
-                }
-                qmgVar4.n(l4, jSONObject4.toString());
-                qmgVar4.l.a(l4, o4);
-                break;
+                g = context;
+            }
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ sjg(ie9 ie9Var, byte b) {
-        super(ie9Var, false);
-        this.r = b;
-        this.s = ie9Var;
+    public static Object c(tlg tlgVar) {
+        try {
+            return tlgVar.zzp();
+        } catch (SecurityException unused) {
+            long clearCallingIdentity = Binder.clearCallingIdentity();
+            try {
+                return tlgVar.zzp();
+            } finally {
+                Binder.restoreCallingIdentity(clearCallingIdentity);
+            }
+        }
     }
+
+    public static boolean e() {
+        if (h == null) {
+            Context context = g;
+            if (context == null) {
+                return false;
+            }
+            h = Boolean.valueOf(p6i.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), Binder.getCallingPid() == Process.myPid() ? context.getPackageName() : null) == 0);
+        }
+        return h.booleanValue();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:22:0x0091 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0092  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object a() {
+        Object obj;
+        String b;
+        Object obj2 = null;
+        if (g == null) {
+            fce.b("Must call PhenotypeFlag.init() first");
+            return null;
+        }
+        if (e() ? ((Boolean) c(new at2("gms:phenotype:phenotype_flag:debug_bypass_phenotype"))).booleanValue() : false) {
+            String str = this.b;
+            Log.w("PhenotypeFlag", str.length() != 0 ? "Bypass reading Phenotype values for flag: ".concat(str) : new String("Bypass reading Phenotype values for flag: "));
+        } else if (((Uri) this.a.b) != null) {
+            if (this.e == null) {
+                ContentResolver contentResolver = g.getContentResolver();
+                Uri uri = (Uri) this.a.b;
+                ConcurrentHashMap concurrentHashMap = ejg.h;
+                ejg ejgVar = (ejg) concurrentHashMap.get(uri);
+                if (ejgVar == null) {
+                    ejgVar = new ejg(contentResolver, uri);
+                    ejg ejgVar2 = (ejg) concurrentHashMap.putIfAbsent(uri, ejgVar);
+                    if (ejgVar2 == null) {
+                        ejgVar.a.registerContentObserver(ejgVar.b, false, ejgVar.c);
+                    } else {
+                        ejgVar = ejgVar2;
+                    }
+                }
+                this.e = ejgVar;
+            }
+            String str2 = (String) c(new lq8(this, this.e, (byte) 29));
+            if (str2 != null) {
+                obj = d(str2);
+                if (obj == null) {
+                    return obj;
+                }
+                String str3 = this.c;
+                if (e()) {
+                    try {
+                        b = oui.b(g.getContentResolver(), str3);
+                    } catch (SecurityException unused) {
+                        long clearCallingIdentity = Binder.clearCallingIdentity();
+                        try {
+                            b = oui.b(g.getContentResolver(), str3);
+                        } finally {
+                            Binder.restoreCallingIdentity(clearCallingIdentity);
+                        }
+                    }
+                    if (b != null) {
+                        obj2 = d(b);
+                    }
+                }
+                return obj2 != null ? obj2 : this.d;
+            }
+        }
+        obj = null;
+        if (obj == null) {
+        }
+    }
+
+    public abstract Object d(String str);
 }

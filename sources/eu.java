@@ -7,7 +7,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class eu implements Collection, Set {
     public int[] a;
@@ -15,8 +15,8 @@ public final class eu implements Collection, Set {
     public int c;
 
     public eu(int i) {
-        this.a = lv5.a;
-        this.b = lv5.c;
+        this.a = gr3.c;
+        this.b = gr3.e;
         if (i > 0) {
             this.a = new int[i];
             this.b = new Object[i];
@@ -29,12 +29,12 @@ public final class eu implements Collection, Set {
         int a;
         int i2 = this.c;
         if (obj == null) {
-            a = n1h.a(this, null, 0);
+            a = g1h.a(this, null, 0);
             i = 0;
         } else {
             int hashCode = obj.hashCode();
             i = hashCode;
-            a = n1h.a(this, obj, hashCode);
+            a = g1h.a(this, obj, hashCode);
         }
         if (a >= 0) {
             return false;
@@ -53,7 +53,7 @@ public final class eu implements Collection, Set {
             this.a = iArr2;
             this.b = new Object[i4];
             if (i2 != this.c) {
-                uh.c();
+                wh.b();
                 return false;
             }
             if (iArr2.length != 0) {
@@ -78,7 +78,7 @@ public final class eu implements Collection, Set {
                 return true;
             }
         }
-        uh.c();
+        wh.b();
         return false;
     }
 
@@ -100,7 +100,7 @@ public final class eu implements Collection, Set {
             }
         }
         if (this.c != i) {
-            uh.c();
+            wh.b();
             return false;
         }
         Iterator it = collection.iterator();
@@ -146,7 +146,7 @@ public final class eu implements Collection, Set {
         if (i2 == this.c) {
             this.c = i3;
         } else {
-            uh.c();
+            wh.b();
         }
     }
 
@@ -154,20 +154,20 @@ public final class eu implements Collection, Set {
     public final void clear() {
         int i = this.c;
         if (i != 0) {
-            this.a = lv5.a;
-            this.b = lv5.c;
+            this.a = gr3.c;
+            this.b = gr3.e;
             i = 0;
             this.c = 0;
         }
         if (i == 0) {
             return;
         }
-        uh.c();
+        wh.b();
     }
 
     @Override // java.util.Collection, java.util.Set
     public final boolean contains(Object obj) {
-        return (obj == null ? n1h.a(this, null, 0) : n1h.a(this, obj, obj.hashCode())) >= 0;
+        return (obj == null ? g1h.a(this, null, 0) : g1h.a(this, obj, obj.hashCode())) >= 0;
     }
 
     @Override // java.util.Collection, java.util.Set
@@ -226,7 +226,7 @@ public final class eu implements Collection, Set {
 
     @Override // java.util.Collection, java.util.Set
     public final boolean remove(Object obj) {
-        int a = obj == null ? n1h.a(this, null, 0) : n1h.a(this, obj, obj.hashCode());
+        int a = obj == null ? g1h.a(this, null, 0) : g1h.a(this, obj, obj.hashCode());
         if (a < 0) {
             return false;
         }
@@ -272,7 +272,7 @@ public final class eu implements Collection, Set {
                         if (i3 < 0) {
                             throw new ArithmeticException("Index overflow has happened.");
                         }
-                        if (lv5.a(obj, next)) {
+                        if (mt5.a(obj, next)) {
                             i2 = i3;
                             break;
                         }

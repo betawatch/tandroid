@@ -1,263 +1,144 @@
 // default package
 
-import android.os.AsyncTask;
-import android.os.SystemClock;
-import android.text.TextUtils;
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.InputStream;
-import java.io.RandomAccessFile;
-import java.net.HttpURLConnection;
-import java.net.SocketException;
-import java.net.SocketTimeoutException;
-import java.net.URL;
-import java.net.URLConnection;
-import java.net.UnknownHostException;
-import java.util.List;
-import java.util.Map;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
+import j$.util.Objects;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Set;
+import java.util.SortedSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class jq5 extends AsyncTask {
-    public final String a;
-    public final File b;
-    public final String c;
-    public int d;
-    public RandomAccessFile e = null;
-    public boolean f = true;
-    public long g;
-    public final int h;
-    public final /* synthetic */ sq5 i;
+public abstract class jq5 extends tp5 implements Set, j$.util.Set {
+    public static final /* synthetic */ int c = 0;
+    public transient xp5 b;
 
-    public jq5(sq5 sq5Var, String str, File file, String str2, int i) {
-        this.i = sq5Var;
-        this.a = str;
-        this.b = file;
-        this.c = str2;
-        this.h = i;
+    public static int o(int i) {
+        int max = Math.max(i, 2);
+        if (max >= 751619276) {
+            d7i.e("collection too large", max < 1073741824);
+            return TLObject.FLAG_30;
+        }
+        int highestOneBit = Integer.highestOneBit(max - 1) << 1;
+        while (highestOneBit * 0.7d < max) {
+            highestOneBit <<= 1;
+        }
+        return highestOneBit;
     }
 
-    public final void a(long j, long j2) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (j != j2) {
-            long j3 = this.g;
-            if (j3 != 0 && j3 >= elapsedRealtime - 100) {
-                return;
+    public static jq5 p(int i, Object... objArr) {
+        if (i == 0) {
+            return ka9.s;
+        }
+        if (i == 1) {
+            Object obj = objArr[0];
+            Objects.requireNonNull(obj);
+            return new yka(obj);
+        }
+        int o = o(i);
+        Object[] objArr2 = new Object[o];
+        int i2 = o - 1;
+        int i3 = 0;
+        int i4 = 0;
+        for (int i5 = 0; i5 < i; i5++) {
+            Object obj2 = objArr[i5];
+            if (obj2 == null) {
+                tag.j(dja.j(i5, "at index "));
+                return null;
+            }
+            int hashCode = obj2.hashCode();
+            int a = syh.a(hashCode);
+            while (true) {
+                int i6 = a & i2;
+                Object obj3 = objArr2[i6];
+                if (obj3 == null) {
+                    objArr[i4] = obj2;
+                    objArr2[i6] = obj2;
+                    i3 += hashCode;
+                    i4++;
+                    break;
+                }
+                if (obj3.equals(obj2)) {
+                    break;
+                }
+                a++;
             }
         }
-        this.g = elapsedRealtime;
-        Utilities.d.b(new iq5(this, j, j2, (byte) 0));
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:31:0x00f8  */
-    /* JADX WARN: Removed duplicated region for block: B:73:0x0189 A[Catch: all -> 0x018f, TRY_LEAVE, TryCatch #10 {all -> 0x018f, blocks: (B:71:0x0185, B:73:0x0189), top: B:70:0x0185 }] */
-    /* JADX WARN: Removed duplicated region for block: B:76:0x0195 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    @Override // android.os.AsyncTask
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object doInBackground(Object[] objArr) {
-        InputStream inputStream;
-        HttpURLConnection httpURLConnection;
-        List<String> list;
-        String str;
-        RandomAccessFile randomAccessFile;
-        URL url;
-        String str2;
-        int i;
-        URLConnection openConnection;
-        int responseCode;
-        boolean z = false;
-        try {
-            url = new URL(this.a);
-            str2 = null;
-            httpURLConnection = null;
-            i = 0;
-        } catch (Throwable th) {
-            th = th;
-            inputStream = null;
-            httpURLConnection = null;
+        Arrays.fill(objArr, i4, i, (Object) null);
+        if (i4 == 1) {
+            Object obj4 = objArr[0];
+            Objects.requireNonNull(obj4);
+            return new yka(obj4);
         }
-        while (sq5.G(url)) {
-            try {
-                openConnection = url.openConnection();
-            } catch (Throwable th2) {
-                th = th2;
-                inputStream = null;
-            }
-            if (!(openConnection instanceof HttpURLConnection)) {
-                this.f = false;
-                return Boolean.FALSE;
-            }
-            HttpURLConnection httpURLConnection2 = (HttpURLConnection) openConnection;
-            try {
-                httpURLConnection2.setInstanceFollowRedirects(false);
-                httpURLConnection2.addRequestProperty("User-Agent", "Mozilla/5.0 (iPhone; CPU iPhone OS 10_0 like Mac OS X) AppleWebKit/602.1.38 (KHTML, like Gecko) Version/10.0 Mobile/14A5297c Safari/602.1");
-                if (str2 != null) {
-                    httpURLConnection2.setRequestProperty("Cookie", str2);
-                }
-                httpURLConnection2.setConnectTimeout(5000);
-                httpURLConnection2.setReadTimeout(5000);
-                responseCode = httpURLConnection2.getResponseCode();
-            } catch (Throwable th3) {
-                th = th3;
-                inputStream = null;
-            }
-            if (responseCode != 302 && responseCode != 301 && responseCode != 303 && responseCode != 307 && responseCode != 308) {
-                InputStream inputStream2 = httpURLConnection2.getInputStream();
-                try {
-                    this.e = new RandomAccessFile(this.b, "rws");
-                } catch (Throwable th4) {
-                    inputStream = inputStream2;
-                    th = th4;
-                    httpURLConnection = httpURLConnection2;
-                    if (th instanceof SocketTimeoutException) {
-                        if (a.r()) {
-                            this.f = false;
-                        }
-                    } else if (th instanceof UnknownHostException) {
-                        this.f = false;
-                    } else if (th instanceof SocketException) {
-                        if (th.getMessage() != null && th.getMessage().contains("ECONNRESET")) {
-                            this.f = false;
-                        }
-                    } else if (th instanceof FileNotFoundException) {
-                        this.f = false;
-                    }
-                    qe4.g(th, true);
-                    inputStream2 = inputStream;
-                    httpURLConnection2 = httpURLConnection;
-                    if (this.f) {
-                    }
-                    return Boolean.valueOf(z);
-                }
-                if (this.f) {
-                    if (httpURLConnection2 != null) {
-                        try {
-                            int responseCode2 = httpURLConnection2.getResponseCode();
-                            if (responseCode2 != 200 && responseCode2 != 202 && responseCode2 != 304) {
-                                this.f = false;
-                            }
-                        } catch (Exception e) {
-                            qe4.g(e, true);
-                        }
-                    }
-                    if (httpURLConnection2 != null) {
-                        try {
-                            Map<String, List<String>> headerFields = httpURLConnection2.getHeaderFields();
-                            if (headerFields != null && (list = headerFields.get("content-Length")) != null && !list.isEmpty() && (str = list.get(0)) != null) {
-                                this.d = Utilities.A(str).intValue();
-                            }
-                        } catch (Exception e2) {
-                            qe4.g(e2, true);
-                        }
-                    }
-                    if (inputStream2 != null) {
-                        try {
-                            byte[] bArr = new byte[32768];
-                            int i2 = 0;
-                            while (!isCancelled()) {
-                                try {
-                                    int read = inputStream2.read(bArr);
-                                    if (read > 0) {
-                                        this.e.write(bArr, 0, read);
-                                        i2 += read;
-                                        int i3 = this.d;
-                                        if (i3 > 0) {
-                                            a(i2, i3);
-                                        }
-                                    } else if (read == -1) {
-                                        try {
-                                            int i4 = this.d;
-                                            if (i4 != 0) {
-                                                long j = i4;
-                                                a(j, j);
-                                            }
-                                            z = true;
-                                        } catch (Exception e3) {
-                                            e = e3;
-                                            z = true;
-                                            qe4.g(e, true);
-                                            randomAccessFile = this.e;
-                                            if (randomAccessFile != null) {
-                                            }
-                                            if (inputStream2 != null) {
-                                            }
-                                            return Boolean.valueOf(z);
-                                        } catch (Throwable th5) {
-                                            th = th5;
-                                            z = true;
-                                            qe4.g(th, true);
-                                            randomAccessFile = this.e;
-                                            if (randomAccessFile != null) {
-                                            }
-                                            if (inputStream2 != null) {
-                                            }
-                                            return Boolean.valueOf(z);
-                                        }
-                                    }
-                                } catch (Exception e4) {
-                                    e = e4;
-                                }
-                            }
-                        } catch (Throwable th6) {
-                            th = th6;
-                        }
-                    }
-                    try {
-                        randomAccessFile = this.e;
-                        if (randomAccessFile != null) {
-                            randomAccessFile.close();
-                            this.e = null;
-                        }
-                    } catch (Throwable th7) {
-                        qe4.g(th7, true);
-                    }
-                    if (inputStream2 != null) {
-                        try {
-                            inputStream2.close();
-                        } catch (Throwable th8) {
-                            qe4.g(th8, true);
-                        }
-                    }
-                }
-                return Boolean.valueOf(z);
-            }
-            i++;
-            if (i > 5) {
-                this.f = false;
-                httpURLConnection2.disconnect();
-                return Boolean.FALSE;
-            }
-            String headerField = httpURLConnection2.getHeaderField("Location");
-            String headerField2 = httpURLConnection2.getHeaderField("Set-Cookie");
-            httpURLConnection2.disconnect();
-            if (TextUtils.isEmpty(headerField)) {
-                this.f = false;
-                return Boolean.FALSE;
-            }
-            URL url2 = new URL(url, headerField);
-            if (!url.getHost().equalsIgnoreCase(url2.getHost())) {
-                str2 = null;
-            } else if (headerField2 != null) {
-                str2 = headerField2;
-            }
-            httpURLConnection = httpURLConnection2;
-            url = url2;
+        if (o(i4) < o / 2) {
+            return p(i4, objArr);
         }
-        this.f = false;
-        return Boolean.FALSE;
+        int length = objArr.length;
+        if (i4 < (length >> 1) + (length >> 2)) {
+            objArr = Arrays.copyOf(objArr, i4);
+        }
+        return new ka9(i3, i2, i4, objArr, objArr2);
     }
 
-    @Override // android.os.AsyncTask
-    public final void onCancelled() {
-        pm.h3(new he4((Object) this.i, (Object) this, 2, (byte) 4));
+    public static jq5 q(Collection collection) {
+        if ((collection instanceof jq5) && !(collection instanceof SortedSet)) {
+            jq5 jq5Var = (jq5) collection;
+            if (!jq5Var.m()) {
+                return jq5Var;
+            }
+        }
+        Object[] array = collection.toArray();
+        return p(array.length, array);
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        pm.h3(new he4((Object) this.i, (Object) this, ((Boolean) obj).booleanValue() ? 2 : 1, (byte) 4));
+    public static jq5 t(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, Object... objArr) {
+        d7i.e("the total number of elements must fit in an int", objArr.length <= 2147483641);
+        int length = objArr.length + 6;
+        Object[] objArr2 = new Object[length];
+        objArr2[0] = obj;
+        objArr2[1] = obj2;
+        objArr2[2] = obj3;
+        objArr2[3] = obj4;
+        objArr2[4] = obj5;
+        objArr2[5] = obj6;
+        System.arraycopy(objArr, 0, objArr2, 6, objArr.length);
+        return p(length, objArr2);
+    }
+
+    @Override // tp5
+    public xp5 c() {
+        xp5 xp5Var = this.b;
+        if (xp5Var != null) {
+            return xp5Var;
+        }
+        xp5 r = r();
+        this.b = r;
+        return r;
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if ((obj instanceof jq5) && s() && ((jq5) obj).s() && hashCode() != obj.hashCode()) {
+            return false;
+        }
+        return pai.a(this, obj);
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public int hashCode() {
+        return pai.c(this);
+    }
+
+    public xp5 r() {
+        Object[] array = toArray(tp5.a);
+        sn4 sn4Var = xp5.b;
+        return xp5.o(array.length, array);
+    }
+
+    public final boolean s() {
+        return this instanceof ka9;
     }
 }

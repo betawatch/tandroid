@@ -1,98 +1,82 @@
 // default package
 
-import android.os.SystemClock;
-import org.telegram.tgnet.RequestTimeDelegate;
+import android.util.Log;
+import java.io.File;
+import java.io.IOException;
+import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class e29 implements RequestTimeDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nia b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class e29 implements yc4 {
+    public static final Charset c = Charset.forName("UTF-8");
+    public final File a;
+    public d29 b;
 
-    public /* synthetic */ e29(nia niaVar, byte b) {
-        this.a = b;
-        this.b = niaVar;
+    public e29(File file) {
+        this.a = file;
     }
 
-    @Override // org.telegram.tgnet.RequestTimeDelegate
-    public final void run(final long j) {
-        byte b = this.a;
-        final nia niaVar = this.b;
-        switch (b) {
-            case 0:
-                final byte b2 = 0;
-                pm.h3(new Runnable() { // from class: f29
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        long j2 = j;
-                        nia niaVar2 = niaVar;
-                        switch (b3) {
-                            case 0:
-                                niaVar2.e = SystemClock.elapsedRealtime();
-                                niaVar2.c = false;
-                                if (j2 == -1) {
-                                    niaVar2.d = false;
-                                    niaVar2.b = 0L;
-                                } else {
-                                    niaVar2.b = j2;
-                                    niaVar2.d = true;
-                                }
-                                ws7.e().k(ws7.K4, niaVar2);
-                                break;
-                            default:
-                                niaVar2.e = SystemClock.elapsedRealtime();
-                                niaVar2.c = false;
-                                if (j2 == -1) {
-                                    niaVar2.d = false;
-                                    niaVar2.b = 0L;
-                                } else {
-                                    niaVar2.b = j2;
-                                    niaVar2.d = true;
-                                }
-                                ws7.e().k(ws7.K4, niaVar2);
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                final byte b3 = 1;
-                pm.h3(new Runnable() { // from class: f29
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        long j2 = j;
-                        nia niaVar2 = niaVar;
-                        switch (b32) {
-                            case 0:
-                                niaVar2.e = SystemClock.elapsedRealtime();
-                                niaVar2.c = false;
-                                if (j2 == -1) {
-                                    niaVar2.d = false;
-                                    niaVar2.b = 0L;
-                                } else {
-                                    niaVar2.b = j2;
-                                    niaVar2.d = true;
-                                }
-                                ws7.e().k(ws7.K4, niaVar2);
-                                break;
-                            default:
-                                niaVar2.e = SystemClock.elapsedRealtime();
-                                niaVar2.c = false;
-                                if (j2 == -1) {
-                                    niaVar2.d = false;
-                                    niaVar2.b = 0L;
-                                } else {
-                                    niaVar2.b = j2;
-                                    niaVar2.d = true;
-                                }
-                                ws7.e().k(ws7.K4, niaVar2);
-                                break;
-                        }
-                    }
-                });
-                break;
+    @Override // yc4
+    public final void b() {
+        vm2.b(this.b, "There was a problem closing the Crashlytics log file.");
+        this.b = null;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0070  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x007d  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0085 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0072  */
+    @Override // yc4
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final String c() {
+        vg0 vg0Var;
+        byte[] bArr;
+        File file = this.a;
+        if (file.exists()) {
+            if (this.b == null) {
+                try {
+                    this.b = new d29(file);
+                } catch (IOException e) {
+                    Log.e("FirebaseCrashlytics", "Could not open log file: " + file, e);
+                }
+            }
+            d29 d29Var = this.b;
+            if (d29Var != null) {
+                int[] iArr = {0};
+                int i = 16;
+                if (d29Var.c != 0) {
+                    a29 a29Var = d29Var.e;
+                    int i2 = a29Var.b;
+                    int i3 = d29Var.d.b;
+                    int i4 = a29Var.c;
+                    i = i2 >= i3 ? 16 + (i2 - i3) + 4 + i4 : (((i2 + 4) + i4) + d29Var.b) - i3;
+                }
+                byte[] bArr2 = new byte[i];
+                try {
+                    d29Var.a(new u38(bArr2, iArr, false, (byte) 8));
+                } catch (IOException e2) {
+                    Log.e("FirebaseCrashlytics", "A problem occurred while reading the Crashlytics log file.", e2);
+                }
+                vg0Var = new vg0(iArr[0], bArr2);
+                if (vg0Var != null) {
+                    bArr = null;
+                } else {
+                    int i5 = vg0Var.b;
+                    bArr = new byte[i5];
+                    System.arraycopy(vg0Var.a, 0, bArr, 0, i5);
+                }
+                if (bArr == null) {
+                    return new String(bArr, c);
+                }
+                return null;
+            }
+        }
+        vg0Var = null;
+        if (vg0Var != null) {
+        }
+        if (bArr == null) {
         }
     }
 }

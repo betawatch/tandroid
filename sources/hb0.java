@@ -1,31 +1,34 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class hb0 extends e03 {
-    public final List a;
+public final class hb0 {
+    public int a;
+    public String b;
+    public String c;
+    public boolean d;
+    public byte e;
 
-    public hb0(List list) {
-        this.a = list;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final ib0 a() {
+        String str;
+        String str2;
+        if (this.e == 3 && (str = this.b) != null && (str2 = this.c) != null) {
+            return new ib0(this.a, str, str2, this.d);
         }
-        if (!(obj instanceof e03)) {
-            return false;
+        StringBuilder sb = new StringBuilder();
+        if ((this.e & 1) == 0) {
+            sb.append(" platform");
         }
-        return this.a.equals(((hb0) ((e03) obj)).a);
-    }
-
-    public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "RolloutsState{rolloutAssignments=" + this.a + "}";
+        if (this.b == null) {
+            sb.append(" version");
+        }
+        if (this.c == null) {
+            sb.append(" buildVersion");
+        }
+        if ((this.e & 2) == 0) {
+            sb.append(" jailbroken");
+        }
+        fce.b(sr2.o("Missing required properties:", sb));
+        return null;
     }
 }

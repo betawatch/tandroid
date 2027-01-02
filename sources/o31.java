@@ -1,31 +1,35 @@
 // default package
 
 import android.content.Context;
+import android.graphics.PorterDuff;
 import android.graphics.Typeface;
-import android.widget.TextView;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public class o31 extends y21 {
-    public final wf0 a;
-    public final TextView b;
+public class o31 extends t21 {
+    public final ImageView a;
+    public final x76 b;
 
-    public o31(Context context, wue wueVar) {
-        super(context, wueVar);
-        wf0 wf0Var = new wf0(getContext());
-        this.a = wf0Var;
-        TextView textView = new TextView(getContext());
-        this.b = textView;
-        addView(wf0Var, g2i.i(30.0f, 30.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
-        textView.setGravity(8388611);
-        textView.setPadding(0, pm.M(8.0f), 0, pm.M(8.0f));
-        bwe.X(textView, ave.qj, wueVar);
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(Typeface.SANS_SERIF);
-        addView(textView, g2i.i(-1.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
+    public o31(Context context, ave aveVar) {
+        super(context, aveVar);
+        int i = eve.qj;
+        getThemedColor(i);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        fwe.s(imageView, i, aveVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, f2i.i(24.0f, 24.0f, 8388627, 16.0f, 12.0f, 16.0f, 12.0f));
+        x76 x76Var = new x76(context, null);
+        this.b = x76Var;
+        x76Var.setDisablePaddingsOffsetY(true);
+        x76Var.setSingleLine();
+        fwe.X(x76Var, i, aveVar);
+        x76Var.setTypeface(Typeface.SANS_SERIF);
+        x76Var.setTextSize(1, 15.0f);
+        addView(x76Var, f2i.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
     }
 
-    @Override // h31
+    @Override // c31
     public CharSequence getAccessibilityText() {
         return this.b.getText();
     }

@@ -1,26 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class ajb extends ix2 implements fv4 {
-    private final int arity;
+public final class ajb extends sib {
+    public long new_value;
+    public long prev_value;
 
-    public ajb(int i, hx2 hx2Var) {
-        super(hx2Var);
-        this.arity = i;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channelAdminLogEventActionChangeLinkedChat";
     }
 
-    @Override // fv4
-    public int getArity() {
-        return this.arity;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_value = inputSerializedData.readInt64(z);
+        this.new_value = inputSerializedData.readInt64(z);
     }
 
-    @Override // ih0
-    public String toString() {
-        if (getCompletion() != null) {
-            return super.toString();
-        }
-        fd9.a.getClass();
-        return gd9.a(this);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(84703944);
+        outputSerializedData.writeInt64(this.prev_value);
+        outputSerializedData.writeInt64(this.new_value);
     }
 }

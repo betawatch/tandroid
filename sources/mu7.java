@@ -1,123 +1,77 @@
 // default package
 
-import android.util.SparseArray;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.view.ScaleGestureDetector;
+import android.view.View;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class mu7 implements Runnable {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class mu7 extends ScaleGestureDetector.SimpleOnScaleGestureListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vu7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
+    public final /* synthetic */ View b;
 
-    public /* synthetic */ mu7(vu7 vu7Var, long j, int i, byte b) {
+    public /* synthetic */ mu7(View view, byte b) {
         this.a = b;
-        this.b = vu7Var;
-        this.c = j;
-        this.d = i;
+        this.b = view;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:41:0x00cf  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x010f  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        boolean z;
-        int i;
-        boolean z2;
+    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
+    public final boolean onScale(ScaleGestureDetector scaleGestureDetector) {
+        k8b k8bVar;
         byte b = this.a;
-        int i2 = this.d;
-        long j = this.c;
-        vu7 vu7Var = this.b;
-        byte b2 = 1;
+        View view = this.b;
         switch (b) {
             case 0:
-                bm6 bm6Var = vu7Var.c;
-                ArrayList arrayList = vu7Var.a;
-                bm6 bm6Var2 = vu7Var.I;
-                uu7 uu7Var = (uu7) bm6Var2.f(j);
-                if (uu7Var != null) {
-                    HashMap hashMap = uu7Var.c;
-                    hashMap.remove(Integer.valueOf(i2));
-                    if (hashMap.isEmpty()) {
-                        bm6Var2.l(j);
-                        vu7Var.H.remove(uu7Var);
-                        wi7 messagesStorage = vu7Var.getMessagesStorage();
-                        messagesStorage.a.b(new yh7(messagesStorage, j, b2));
-                        z = true;
-                        i = 0;
-                        while (i < arrayList.size()) {
-                            z77 z77Var = (z77) arrayList.get(i);
-                            if (z77Var != null && z77Var.N && z77Var.j1() == i2) {
-                                arrayList.remove(i);
-                                i--;
-                                SparseArray sparseArray = (SparseArray) bm6Var.f(z77.E0(z77Var.k));
-                                if (sparseArray != null) {
-                                    sparseArray.remove(z77Var.j1());
-                                    if (sparseArray.size() <= 0) {
-                                        bm6Var.l(z77.E0(z77Var.k));
-                                    }
-                                }
-                                z = true;
-                            }
-                            i++;
-                        }
-                        if (!z) {
-                            vu7Var.c0(false);
-                            break;
-                        }
-                    } else {
-                        wi7 messagesStorage2 = vu7Var.getMessagesStorage();
-                        messagesStorage2.a.b(new zf7(messagesStorage2, uu7Var, (byte) 15));
-                    }
-                }
-                z = false;
-                i = 0;
-                while (i < arrayList.size()) {
-                }
-                if (!z) {
-                }
-                break;
+                ou7 ou7Var = (ou7) view;
+                ou7Var.g(ou7Var.f + ((float) (Math.log(scaleGestureDetector.getScaleFactor()) / 0.6931471805599453d)), scaleGestureDetector.getFocusX(), scaleGestureDetector.getFocusY());
+                return true;
             default:
-                bm6 bm6Var3 = vu7Var.c;
-                ArrayList arrayList2 = vu7Var.a;
-                bm6 bm6Var4 = vu7Var.I;
-                uu7 uu7Var2 = (uu7) bm6Var4.f(j);
-                if (uu7Var2 != null) {
-                    bm6Var4.l(j);
-                    vu7Var.H.remove(uu7Var2);
-                    wi7 messagesStorage3 = vu7Var.getMessagesStorage();
-                    messagesStorage3.a.b(new yh7(messagesStorage3, j, b2));
-                    z2 = true;
-                } else {
-                    z2 = false;
+                d9b d9bVar = (d9b) view;
+                e9b e9bVar = d9bVar.i0;
+                if (!d9bVar.e0 || (k8bVar = e9bVar.F0) == null || e9bVar.j0 != 0 || k8bVar.s || e9bVar.E0.getFilledProgress() >= 1.0f) {
+                    return false;
                 }
-                int i3 = 0;
-                while (i3 < arrayList2.size()) {
-                    z77 z77Var2 = (z77) arrayList2.get(i3);
-                    if (z77Var2 != null && z77Var2.N && z77Var2.j1() <= i2) {
-                        arrayList2.remove(i3);
-                        i3--;
-                        SparseArray sparseArray2 = (SparseArray) bm6Var3.f(z77.E0(z77Var2.k));
-                        if (sparseArray2 != null) {
-                            sparseArray2.remove(z77Var2.j1());
-                            if (sparseArray2.size() <= 0) {
-                                bm6Var3.l(z77.E0(z77Var2.k));
-                            }
-                        }
-                        z2 = true;
-                    }
-                    i3++;
+                float scaleFactor = e9bVar.X1 + ((scaleGestureDetector.getScaleFactor() - 1.0f) * 0.75f);
+                e9bVar.X1 = scaleFactor;
+                e9bVar.X1 = Utilities.i(scaleFactor, 1.0f, 0.0f);
+                e9bVar.F0.setZoom(e9bVar.X1);
+                qcg qcgVar = e9bVar.Z0;
+                if (qcgVar != null) {
+                    qcgVar.b(false, e9bVar.X1);
                 }
-                if (z2) {
-                    vu7Var.c0(false);
-                    vu7Var.h0();
+                e9bVar.j0(true);
+                return true;
+        }
+    }
+
+    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
+    public final boolean onScaleBegin(ScaleGestureDetector scaleGestureDetector) {
+        switch (this.a) {
+            case 1:
+                d9b d9bVar = (d9b) this.b;
+                e9b e9bVar = d9bVar.i0;
+                if (e9bVar.F0 != null && e9bVar.j0 == 0 && !e9bVar.O0) {
+                    d9bVar.e0 = true;
                     break;
                 }
+                break;
+        }
+        return super.onScaleBegin(scaleGestureDetector);
+    }
+
+    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
+    public final void onScaleEnd(ScaleGestureDetector scaleGestureDetector) {
+        switch (this.a) {
+            case 1:
+                d9b d9bVar = (d9b) this.b;
+                d9bVar.e0 = false;
+                e9b e9bVar = d9bVar.i0;
+                e9bVar.d(false);
+                e9bVar.c();
+                super.onScaleEnd(scaleGestureDetector);
+                break;
+            default:
+                super.onScaleEnd(scaleGestureDetector);
                 break;
         }
     }

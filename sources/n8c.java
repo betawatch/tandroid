@@ -1,41 +1,20 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class n8c extends m8c {
-    public long access_hash;
-    public a2c geo_point;
-    public int h;
-    public int scale;
-    public int w;
-    public int zoom;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public abstract class n8c extends TLObject {
+    public int flags;
+    public double h;
+    public double radius;
+    public double rotation;
+    public double w;
+    public double x;
+    public double y;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "inputWebFileGeoPointLocation";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.geo_point = a2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.access_hash = inputSerializedData.readInt64(z);
-        this.w = inputSerializedData.readInt32(z);
-        this.h = inputSerializedData.readInt32(z);
-        this.zoom = inputSerializedData.readInt32(z);
-        this.scale = inputSerializedData.readInt32(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1625153079);
-        this.geo_point.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.access_hash);
-        outputSerializedData.writeInt32(this.w);
-        outputSerializedData.writeInt32(this.h);
-        outputSerializedData.writeInt32(this.zoom);
-        outputSerializedData.writeInt32(this.scale);
+    public static n8c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (n8c) TLObject.TLdeserialize("MediaAreaCoordinates", i != -808853502 ? i != 64088654 ? null : new p8c() : new o8c(), inputSerializedData, i, z);
     }
 }

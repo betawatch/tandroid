@@ -1,73 +1,115 @@
 // default package
 
-import android.net.Uri;
+import java.io.EOFException;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class su7 {
-    public final int a;
-    public final long b;
-    public final long c;
-    public final boolean d;
-    public final String e;
-    public final s8d f;
-    public final iqb g;
-    public final jt7 h;
-    public final String i;
-    public final /* synthetic */ long j;
-    public final /* synthetic */ String k;
-    public final /* synthetic */ long[] l;
-    public final /* synthetic */ int m;
-    public final /* synthetic */ Uri n;
-    public final /* synthetic */ byte o;
-    public final /* synthetic */ boolean p;
-    public final /* synthetic */ boolean q;
-    public final /* synthetic */ boolean r;
-    public final /* synthetic */ byte s;
-    public final /* synthetic */ vu7 t;
+    public short a;
+    public long b;
+    public short c;
+    public int d;
+    public int e;
+    public final int[] f = new int[jq7.d4];
+    public final r18 g = new r18(jq7.d4);
 
     /* JADX WARN: Multi-variable type inference failed */
-    public su7(vu7 vu7Var, int i, long j, boolean z, long j2, String str, s8d s8dVar, iqb iqbVar, jt7 jt7Var, String str2, long j3, String str3, long[] jArr, int i2, Uri uri, int i3, boolean z2, boolean z3, boolean z4, int i4) {
-        this.t = vu7Var;
-        this.j = j3;
-        this.k = str3;
-        this.l = jArr;
-        this.m = i2;
-        this.n = uri;
-        this.o = i3;
-        this.p = z2;
-        this.q = z3;
-        this.r = z4;
-        this.s = i4;
-        this.a = i;
-        this.e = str;
-        this.f = s8dVar;
-        this.g = iqbVar;
-        this.h = jt7Var;
-        this.b = j;
-        this.d = z;
-        this.c = j2;
-        this.i = str2;
+    /* JADX WARN: Type inference failed for: r2v7, types: [int, short] */
+    /* JADX WARN: Type inference failed for: r2v9, types: [int, short] */
+    public final boolean a(ab3 ab3Var, boolean z) {
+        boolean z2;
+        boolean z3;
+        this.a = (short) 0;
+        this.b = 0L;
+        this.c = (short) 0;
+        this.d = 0;
+        this.e = 0;
+        r18 r18Var = this.g;
+        r18Var.K(27);
+        try {
+            z2 = ab3Var.j(r18Var.a, 0, 27, z);
+        } catch (EOFException e) {
+            if (!z) {
+                throw e;
+            }
+            z2 = false;
+        }
+        if (z2 && r18Var.C() == 1332176723) {
+            if (r18Var.A() == 0) {
+                this.a = r18Var.A();
+                this.b = r18Var.p();
+                r18Var.r();
+                r18Var.r();
+                r18Var.r();
+                ?? A = r18Var.A();
+                this.c = A;
+                this.d = A + 27;
+                r18Var.K(A);
+                try {
+                    z3 = ab3Var.j(r18Var.a, 0, this.c, z);
+                } catch (EOFException e2) {
+                    if (!z) {
+                        throw e2;
+                    }
+                    z3 = false;
+                }
+                if (z3) {
+                    for (int i = 0; i < this.c; i++) {
+                        int A2 = r18Var.A();
+                        this.f[i] = A2;
+                        this.e += A2;
+                    }
+                    return true;
+                }
+            } else if (!z) {
+                throw u18.d("unsupported bit stream revision");
+            }
+        }
+        return false;
     }
 
-    public final void a() {
-        jt7 jt7Var = this.h;
-        boolean z = n21.a;
-        int i = this.a;
-        if (z) {
-            StringBuilder n = loa.n(i, "show dialog notification with id ", " ");
-            n.append(this.b);
-            n.append(" user=");
-            n.append(this.f);
-            n.append(" chat=");
-            n.append(this.g);
-            qe4.l(n.toString());
-        }
-        try {
-            vu7.p0.e(null, i, jt7Var.b());
-        } catch (SecurityException e) {
-            qe4.g(e, true);
-            this.t.S(jt7Var, this.b, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q, this.r, this.s);
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0046, code lost:
+    
+        if (r10 == (-1)) goto L24;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:13:0x004c, code lost:
+    
+        if (r9.d >= r10) goto L33;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:15:0x0055, code lost:
+    
+        return false;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0053, code lost:
+    
+        if (r9.g(1) != (-1)) goto L35;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean b(ab3 ab3Var, long j) {
+        boolean z;
+        d7i.f(ab3Var.d == ab3Var.k());
+        r18 r18Var = this.g;
+        r18Var.K(4);
+        while (true) {
+            if (j != -1 && ab3Var.d + 4 >= j) {
+                break;
+            }
+            try {
+                z = ab3Var.j(r18Var.a, 0, 4, true);
+            } catch (EOFException unused) {
+                z = false;
+            }
+            if (!z) {
+                break;
+            }
+            r18Var.N(0);
+            if (r18Var.C() == 1332176723) {
+                ab3Var.f = 0;
+                return true;
+            }
+            ab3Var.h(1, false);
         }
     }
 }

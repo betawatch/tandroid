@@ -1,137 +1,125 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.HashSet;
-import java.util.Set;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class gl0 {
-    public static volatile gl0[] f = new gl0[4];
-    public static final Object[] g = new Object[4];
-    public final int a;
-    public long b;
-    public r7g c;
-    public final Set d;
-    public boolean e;
+public final class gl0 implements Cloneable {
+    public int a;
+    public int b;
+    public int c;
+    public int[] d;
 
-    static {
-        for (int i = 0; i < 4; i++) {
-            g[i] = new Object();
+    public gl0(int i, int i2) {
+        if (i < 1 || i2 < 1) {
+            ld6.l("Both dimensions must be greater than 0");
+            throw null;
         }
-    }
-
-    public gl0(int i) {
-        gl0 gl0Var;
-        Exception exc;
-        fl0 fl0Var;
         this.a = i;
-        SharedPreferences sharedPreferences = gg7.w1(i).d4;
-        this.b = sharedPreferences.getLong("bday_check", 0L);
-        fl0 fl0Var2 = null;
-        String string = sharedPreferences.getString("bday_contacts", null);
-        if (string != null) {
-            try {
-                SerializedData serializedData = new SerializedData(Utilities.w(string));
-                int readInt32 = serializedData.readInt32(true);
-                if (readInt32 != 290452237) {
-                    try {
-                        int i2 = fl0.b;
-                    } catch (Exception e) {
-                        exc = e;
-                        gl0Var = this;
-                        qe4.g(exc, true);
-                        gl0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
-                    }
-                } else {
-                    try {
-                        fl0Var2 = new fl0();
-                    } catch (Exception e2) {
-                        gl0Var = this;
-                        exc = e2;
-                        qe4.g(exc, true);
-                        gl0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
-                    }
-                }
-                fl0Var = (fl0) TLObject.TLdeserialize((Class<fl0>) fl0.class, fl0Var2, (InputSerializedData) serializedData, readInt32, true);
-            } catch (Exception e3) {
-                e = e3;
-                gl0Var = this;
-            }
-            if (fl0Var != null && !fl0Var.a.isEmpty()) {
-                ArrayList arrayList = new ArrayList();
-                for (int i3 = 0; i3 < fl0Var.a.size(); i3++) {
-                    arrayList.add(Long.valueOf(((kub) fl0Var.a.get(i3)).contact_id));
-                }
-                gl0Var = this;
-                try {
-                    wi7.c0(i).a.b(new jt6((Object) gl0Var, i, (Object) arrayList, (Object) fl0Var, (byte) 6));
-                } catch (Exception e4) {
-                    e = e4;
-                    exc = e;
-                    qe4.g(exc, true);
-                    gl0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
-                }
-                gl0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
-            }
-        }
-        gl0Var = this;
-        gl0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
+        this.b = i2;
+        int i3 = (i + 31) / 32;
+        this.c = i3;
+        this.d = new int[i3 * i2];
     }
 
-    public static gl0 a(int i) {
-        gl0 gl0Var;
-        gl0 gl0Var2 = f[i];
-        if (gl0Var2 != null) {
-            return gl0Var2;
+    public final void a(int i, int i2) {
+        int i3 = (i2 * this.c) + (i >>> 5);
+        int[] iArr = this.d;
+        iArr[i3] = iArr[i3] ^ (1 << (i & 31));
+    }
+
+    public final boolean b(int i, int i2) {
+        return ((this.d[(i2 * this.c) + (i >>> 5)] >>> (i & 31)) & 1) != 0;
+    }
+
+    public final int c(int i, int i2, int i3) {
+        int[] iArr = this.d;
+        int i4 = this.c;
+        int i5 = this.a;
+        if (i >= i5) {
+            return i5;
         }
-        synchronized (g[i]) {
-            gl0Var = f[i];
-            if (gl0Var == null) {
-                gl0[] gl0VarArr = f;
-                gl0 gl0Var3 = new gl0(i);
-                gl0VarArr[i] = gl0Var3;
-                gl0Var = gl0Var3;
+        int i6 = i2 * i4;
+        int i7 = i >>> 5;
+        int i8 = (iArr[i6 + i7] ^ i3) & (-(1 << (i & 31)));
+        while (i8 == 0) {
+            i7++;
+            if (i7 == i4) {
+                return i5;
             }
+            i8 = iArr[i6 + i7] ^ i3;
         }
+        return Math.min(Integer.numberOfTrailingZeros(i8) + (i7 << 5), i5);
+    }
+
+    public final Object clone() {
+        int i = this.a;
+        int i2 = this.b;
+        int i3 = this.c;
+        int[] iArr = (int[]) this.d.clone();
+        gl0 gl0Var = new gl0();
+        gl0Var.a = i;
+        gl0Var.b = i2;
+        gl0Var.c = i3;
+        gl0Var.d = iArr;
         return gl0Var;
     }
 
-    public static boolean d(elb elbVar) {
-        if (elbVar == null) {
+    public final void d(int i, int i2) {
+        int i3 = (i2 * this.c) + (i >>> 5);
+        int[] iArr = this.d;
+        iArr[i3] = iArr[i3] | (1 << (i & 31));
+    }
+
+    public final void e(int i, int i2, int i3, int i4) {
+        if (i2 < 0 || i < 0) {
+            ld6.l("Left and top must be nonnegative");
+            return;
+        }
+        if (i4 < 1 || i3 < 1) {
+            ld6.l("Height and width must be at least 1");
+            return;
+        }
+        int i5 = i3 + i;
+        int i6 = i4 + i2;
+        if (i6 > this.b || i5 > this.a) {
+            ld6.l("The region must fit inside the matrix");
+            return;
+        }
+        while (i2 < i6) {
+            int i7 = this.c * i2;
+            for (int i8 = i; i8 < i5; i8++) {
+                int[] iArr = this.d;
+                int i9 = (i8 >>> 5) + i7;
+                iArr[i9] = iArr[i9] | (1 << (i8 & 31));
+            }
+            i2++;
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof gl0)) {
             return false;
         }
-        Calendar calendar = Calendar.getInstance();
-        return elbVar.day == calendar.get(5) && elbVar.month == calendar.get(2) + 1;
+        gl0 gl0Var = (gl0) obj;
+        return this.a == gl0Var.a && this.b == gl0Var.b && this.c == gl0Var.c && Arrays.equals(this.d, gl0Var.d);
     }
 
-    public static boolean e(t8d t8dVar) {
-        return (t8dVar == null || !d(t8dVar.birthday) || iif.c(t8dVar)) ? false : true;
+    public final int hashCode() {
+        int i = this.a;
+        return Arrays.hashCode(this.d) + (((((((i * 31) + i) * 31) + this.b) * 31) + this.c) * 31);
     }
 
-    public final r7g b() {
-        r7g r7gVar = this.c;
-        if (r7gVar == null) {
-            return null;
+    public final String toString() {
+        int i = this.b;
+        int i2 = this.a;
+        StringBuilder sb = new StringBuilder((i2 + 1) * i);
+        for (int i3 = 0; i3 < i; i3++) {
+            for (int i4 = 0; i4 < i2; i4++) {
+                sb.append(b(i4, i3) ? "X " : "  ");
+            }
+            sb.append("\n");
         }
-        if (this.d.contains((String) r7gVar.a)) {
-            return null;
-        }
-        return this.c;
-    }
-
-    public final boolean c(long j) {
-        r7g r7gVar = this.c;
-        if (r7gVar != null && r7gVar.j(j)) {
-            return true;
-        }
-        t8d c2 = gg7.w1(this.a).c2(j);
-        return (c2 == null || !d(c2.birthday) || iif.c(c2)) ? false : true;
+        return sb.toString();
     }
 }

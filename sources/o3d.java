@@ -3,40 +3,32 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class o3d extends a2d {
-    private int flags;
-    public bnc peer;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class o3d extends e2d {
     public ArrayList<Integer> messages = new ArrayList<>();
-    public ArrayList<Integer> sent_messages = new ArrayList<>();
+    public int pts;
+    public int pts_count;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateDeleteScheduledMessages";
+        return "updateDeleteMessages";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         this.messages = Vector.deserializeInt(inputSerializedData, z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.sent_messages = Vector.deserializeInt(inputSerializedData, z);
-        }
+        this.pts = inputSerializedData.readInt32(z);
+        this.pts_count = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-223929981);
-        outputSerializedData.writeInt32(this.flags);
-        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1576161051);
         Vector.serializeInt(outputSerializedData, this.messages);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            Vector.serializeInt(outputSerializedData, this.sent_messages);
-        }
+        outputSerializedData.writeInt32(this.pts);
+        outputSerializedData.writeInt32(this.pts_count);
     }
 }

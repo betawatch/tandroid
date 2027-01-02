@@ -5,65 +5,63 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
 public final class wme extends TLMethod {
-    public String caption;
-    public ArrayList<fec> entities;
     private int flags;
-    public Boolean messages_enabled;
-    public boolean noforwards;
-    public h4c peer;
-    public boolean pinned;
-    public ArrayList<z4c> privacy_rules;
-    public long random_id;
-    public boolean rtmp_stream;
-    public Long send_paid_messages_stars;
+    public boolean forwards_first;
+    public int id;
+    public boolean just_contacts;
+    public int limit;
+    public boolean newest_first;
+    public String offset;
+    public r2c peer;
+    public String q;
+    public boolean reactions_first;
+    public boolean unlocks_first;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return g8d.a(inputSerializedData, i, z);
+        qtd stdVar;
+        if (i != 1189722604) {
+            stdVar = i != 1507299269 ? null : new rtd();
+        } else {
+            stdVar = new std();
+            stdVar.views_count = 0;
+            stdVar.forwards_count = 0;
+            stdVar.chats = new ArrayList<>();
+        }
+        return (qtd) TLObject.TLdeserialize("stories.StoryViewsList", stdVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "stories.startLive";
+        return "stories.getStoryViewsList";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-798372642);
-        int flag = TLObject.setFlag(this.flags, 4, this.pinned);
+        outputSerializedData.writeInt32(2127707223);
+        int flag = TLObject.setFlag(this.flags, 1, this.just_contacts);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 16, this.noforwards);
+        int flag2 = TLObject.setFlag(flag, 4, this.reactions_first);
         this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 32, this.rtmp_stream);
+        int flag3 = TLObject.setFlag(flag2, 8, this.forwards_first);
         this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 1, this.caption != null);
+        int flag4 = TLObject.setFlag(flag3, 16, this.unlocks_first);
         this.flags = flag4;
-        int flag5 = TLObject.setFlag(flag4, 2, this.entities != null);
+        int flag5 = TLObject.setFlag(flag4, 32, this.newest_first);
         this.flags = flag5;
-        int flag6 = TLObject.setFlag(flag5, 64, this.messages_enabled != null);
+        int flag6 = TLObject.setFlag(flag5, 2, this.q != null);
         this.flags = flag6;
-        int flag7 = TLObject.setFlag(flag6, 128, this.send_paid_messages_stars != null);
-        this.flags = flag7;
-        outputSerializedData.writeInt32(flag7);
+        outputSerializedData.writeInt32(flag6);
         this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.caption);
-        }
         if (TLObject.hasFlag(this.flags, 2)) {
-            Vector.serialize(outputSerializedData, this.entities);
+            outputSerializedData.writeString(this.q);
         }
-        Vector.serialize(outputSerializedData, this.privacy_rules);
-        outputSerializedData.writeInt64(this.random_id);
-        if (TLObject.hasFlag(this.flags, 64)) {
-            outputSerializedData.writeBool(this.messages_enabled.booleanValue());
-        }
-        if (TLObject.hasFlag(this.flags, 128)) {
-            outputSerializedData.writeInt64(this.send_paid_messages_stars.longValue());
-        }
+        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

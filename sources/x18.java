@@ -1,21 +1,17 @@
 // default package
 
-import java.io.RandomAccessFile;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class x18 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
+public final class x18 extends zg0 {
+    public static final /* synthetic */ int w = 0;
+    public byte s;
 
-    public x18(RandomAccessFile randomAccessFile) {
-        randomAccessFile.readUnsignedShort();
-        this.a = randomAccessFile.readUnsignedShort();
-        randomAccessFile.readUnsignedShort();
-        this.b = randomAccessFile.readUnsignedShort();
-        this.c = randomAccessFile.readUnsignedShort();
-        this.d = randomAccessFile.readUnsignedShort();
+    @Override // zg0
+    public final boolean b() {
+        return true;
+    }
+
+    public int getSelectedType() {
+        return this.s;
     }
 }

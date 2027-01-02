@@ -1,62 +1,44 @@
 // default package
 
 import android.graphics.Bitmap;
-import android.graphics.Rect;
-import android.graphics.drawable.GradientDrawable;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lf0 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ qf0 b;
+public final /* synthetic */ class lf0 implements of0 {
+    public final /* synthetic */ pf0 a;
+    public final /* synthetic */ i2h[] b;
     public final /* synthetic */ Runnable[] c;
-    public final /* synthetic */ cv5 d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ p2h[] f;
+    public final /* synthetic */ dt5[] d;
 
-    public /* synthetic */ lf0(qf0 qf0Var, cv5 cv5Var, Runnable[] runnableArr, int i, p2h[] p2hVarArr) {
-        this.b = qf0Var;
-        this.d = cv5Var;
+    public /* synthetic */ lf0(pf0 pf0Var, i2h[] i2hVarArr, Runnable[] runnableArr, dt5[] dt5VarArr) {
+        this.a = pf0Var;
+        this.b = i2hVarArr;
         this.c = runnableArr;
-        this.e = i;
-        this.f = p2hVarArr;
+        this.d = dt5VarArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                qf0 qf0Var = this.b;
-                cv5 cv5Var = this.d;
-                Runnable[] runnableArr = this.c;
-                int i = this.e;
-                p2h[] p2hVarArr = this.f;
-                try {
-                    GradientDrawable.Orientation orientation = qf0Var.getOrientation();
-                    int[] iArr = qf0Var.a;
-                    int i2 = cv5Var.a;
-                    int i3 = cv5Var.b;
-                    Rect d = qf0.d(orientation, i2, i3);
-                    Bitmap createBitmap = Bitmap.createBitmap(i2, i3, Bitmap.Config.ARGB_8888);
-                    Utilities.drawDitheredGradient(createBitmap, iArr, d.left, d.top, d.right, d.bottom);
-                    pm.h3(new rg((Object) qf0Var, (Object) runnableArr, (Object) createBitmap, (Object) cv5Var, i, (Object) p2hVarArr, (byte) 2));
-                    return;
-                } catch (Throwable th) {
-                    pm.h3(new lf0(qf0Var, runnableArr, cv5Var, i, p2hVarArr));
-                    throw th;
-                }
-            default:
-                this.b.e(this.c, null, this.d, this.e, this.f);
-                return;
+    @Override // of0
+    public final void dispose() {
+        pf0 pf0Var = this.a;
+        i2h[] i2hVarArr = this.b;
+        Runnable[] runnableArr = this.c;
+        dt5[] dt5VarArr = this.d;
+        i2hVarArr[0] = null;
+        if (pf0Var.e.contains(runnableArr)) {
+            kp3 kp3Var = Utilities.e;
+            kp3Var.getClass();
+            for (Runnable runnable : runnableArr) {
+                kp3Var.a(runnable);
+            }
+            pf0Var.e.remove(runnableArr);
         }
-    }
-
-    public /* synthetic */ lf0(qf0 qf0Var, Runnable[] runnableArr, cv5 cv5Var, int i, p2h[] p2hVarArr) {
-        this.b = qf0Var;
-        this.c = runnableArr;
-        this.d = cv5Var;
-        this.e = i;
-        this.f = p2hVarArr;
+        for (dt5 dt5Var : dt5VarArr) {
+            Bitmap bitmap = (Bitmap) pf0Var.b.remove(dt5Var);
+            pf0Var.c.remove(dt5Var);
+            if (bitmap != null) {
+                bitmap.recycle();
+            }
+        }
     }
 }

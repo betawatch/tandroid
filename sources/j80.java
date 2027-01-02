@@ -1,13 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class j80 implements lw7 {
+public final class j80 implements vt7 {
     public static final j80 a = new j80();
-    public static final hd4 b = hd4.c("content");
+    public static final ob4 b = ob4.c("rolloutVariant");
+    public static final ob4 c = ob4.c("parameterKey");
+    public static final ob4 d = ob4.c("parameterValue");
+    public static final ob4 e = ob4.c("templateVersion");
 
-    @Override // u44
+    @Override // c34
     public final void a(Object obj, Object obj2) {
-        ((mw7) obj2).a(b, ((db0) ((b03) obj)).a);
+        dz2 dz2Var = (dz2) obj;
+        wt7 wt7Var = (wt7) obj2;
+        wt7Var.a(b, ((eb0) dz2Var).a);
+        eb0 eb0Var = (eb0) dz2Var;
+        wt7Var.a(c, eb0Var.b);
+        wt7Var.a(d, eb0Var.c);
+        wt7Var.g(e, eb0Var.d);
     }
 }

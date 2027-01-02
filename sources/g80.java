@@ -1,22 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class g80 implements lw7 {
+public final class g80 implements vt7 {
     public static final g80 a = new g80();
-    public static final hd4 b = hd4.c("processName");
-    public static final hd4 c = hd4.c("pid");
-    public static final hd4 d = hd4.c("importance");
-    public static final hd4 e = hd4.c("defaultProcess");
+    public static final ob4 b = ob4.c("batteryLevel");
+    public static final ob4 c = ob4.c("batteryVelocity");
+    public static final ob4 d = ob4.c("proximityOn");
+    public static final ob4 e = ob4.c("orientation");
+    public static final ob4 f = ob4.c("ramUsed");
+    public static final ob4 g = ob4.c("diskUsed");
 
-    @Override // u44
+    @Override // c34
     public final void a(Object obj, Object obj2) {
-        yz2 yz2Var = (yz2) obj;
-        mw7 mw7Var = (mw7) obj2;
-        mw7Var.a(b, ((ab0) yz2Var).a);
-        ab0 ab0Var = (ab0) yz2Var;
-        mw7Var.e(c, ab0Var.b);
-        mw7Var.e(d, ab0Var.c);
-        mw7Var.d(e, ab0Var.d);
+        az2 az2Var = (az2) obj;
+        wt7 wt7Var = (wt7) obj2;
+        wt7Var.a(b, ((bb0) az2Var).a);
+        bb0 bb0Var = (bb0) az2Var;
+        wt7Var.e(c, bb0Var.b);
+        wt7Var.d(d, bb0Var.c);
+        wt7Var.e(e, bb0Var.d);
+        wt7Var.g(f, bb0Var.e);
+        wt7Var.g(g, bb0Var.f);
     }
 }

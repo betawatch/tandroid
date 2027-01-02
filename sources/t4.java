@@ -13,7 +13,7 @@ import java.util.Collections;
 import java.util.List;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public class t4 {
     public static final View.AccessibilityDelegate c = new View.AccessibilityDelegate();
@@ -25,10 +25,10 @@ public class t4 {
         this.b = new s4(this);
     }
 
-    public tm6 a(View view) {
+    public pk6 a(View view) {
         AccessibilityNodeProvider accessibilityNodeProvider = this.a.getAccessibilityNodeProvider(view);
         if (accessibilityNodeProvider != null) {
-            return new tm6(accessibilityNodeProvider, (byte) 2);
+            return new pk6(accessibilityNodeProvider, (byte) 2);
         }
         return null;
     }
@@ -58,8 +58,8 @@ public class t4 {
             u4 u4Var = (u4) list.get(i2);
             if (u4Var.a() == i) {
                 Class cls = u4Var.c;
-                sv3 sv3Var = u4Var.d;
-                if (sv3Var != null) {
+                ju3 ju3Var = u4Var.d;
+                if (ju3Var != null) {
                     if (cls != null) {
                         try {
                             if (cls.getDeclaredConstructor(null).newInstance(null) == null) {
@@ -70,11 +70,11 @@ public class t4 {
                             Log.e("A11yActionCompat", "Failed to execute command with argument class ViewCommandArgument: ".concat(cls.getName()), e);
                         }
                     }
-                    gq7 gq7Var = (gq7) sv3Var.b;
-                    uh7 uh7Var = (uh7) sv3Var.c;
-                    if (!gq7Var.y) {
-                        gq7Var.setRefreshing(true);
-                        uh7Var.run();
+                    tn7 tn7Var = (tn7) ju3Var.b;
+                    ff7 ff7Var = (ff7) ju3Var.c;
+                    if (!tn7Var.y) {
+                        tn7Var.setRefreshing(true);
+                        ff7Var.run();
                     }
                     z = true;
                 }

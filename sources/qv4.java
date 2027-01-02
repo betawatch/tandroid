@@ -1,76 +1,58 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import java.security.SecureRandom;
-import org.telegram.messenger.Utilities;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class qv4 implements Cloneable {
+    public final sv4 a;
+    public sv4 b;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class qv4 implements GestureDetector.OnGestureListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vv4 b;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public qv4(vv4 vv4Var, int i) {
-        this.b = vv4Var;
-        this.a = i;
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        vv4 vv4Var = this.b;
-        ValueAnimator valueAnimator = vv4Var.g0;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllListeners();
-            vv4Var.g0.cancel();
-            vv4Var.g0 = null;
+    public qv4(sv4 sv4Var) {
+        this.a = sv4Var;
+        if (sv4Var.g()) {
+            ld6.l("Default instance must be immutable.");
+            throw null;
         }
-        AnimatorSet animatorSet = vv4Var.h0;
-        if (animatorSet != null) {
-            animatorSet.removeAllListeners();
-            vv4Var.h0.cancel();
-            vv4Var.h0 = null;
+        this.b = sv4Var.i();
+    }
+
+    public final sv4 a() {
+        sv4 b = b();
+        b.getClass();
+        if (sv4.f(b, true)) {
+            return b;
         }
-        pm.r(vv4Var.i0);
-        vv4Var.a = true;
-        return true;
+        throw new dgf();
     }
 
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        return false;
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final void onLongPress(MotionEvent motionEvent) {
-        this.b.g();
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        lv4 lv4Var = this.b.b;
-        if (this.a == 4) {
-            lv4Var.d -= f * 0.5f;
-            lv4Var.i -= f2 * 0.05f;
-            return true;
+    public final sv4 b() {
+        boolean g = this.b.g();
+        sv4 sv4Var = this.b;
+        if (!g) {
+            return sv4Var;
         }
-        lv4Var.d = (f * 0.5f) + lv4Var.d;
-        lv4Var.i = (f2 * 0.05f) + lv4Var.i;
-        return true;
+        sv4Var.getClass();
+        hy8 hy8Var = hy8.c;
+        hy8Var.getClass();
+        hy8Var.a(sv4Var.getClass()).c(sv4Var);
+        sv4Var.h();
+        return this.b;
     }
 
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        float measuredWidth = this.b.getMeasuredWidth() / 2.0f;
-        SecureRandom secureRandom = Utilities.b;
-        pm.i3(new pv4(this, ((measuredWidth - motionEvent.getX()) * (secureRandom.nextInt(30) + 40)) / measuredWidth, ((measuredWidth - motionEvent.getY()) * (secureRandom.nextInt(30) + 40)) / measuredWidth, (byte) 0), 16L);
-        return true;
+    public final void c() {
+        if (this.b.g()) {
+            return;
+        }
+        sv4 i = this.a.i();
+        sv4 sv4Var = this.b;
+        hy8 hy8Var = hy8.c;
+        hy8Var.getClass();
+        hy8Var.a(i.getClass()).b(i, sv4Var);
+        this.b = i;
     }
 
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final void onShowPress(MotionEvent motionEvent) {
+    public final Object clone() {
+        qv4 qv4Var = (qv4) this.a.c(5);
+        qv4Var.b = b();
+        return qv4Var;
     }
 }

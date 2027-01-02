@@ -1,58 +1,82 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
-import android.text.TextPaint;
-import org.telegram.messenger.beta.R;
+import android.text.TextUtils;
+import java.util.HashMap;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class j9f extends Drawable {
-    public final a79 a;
-    public int b;
-    public final TextPaint c;
+public final class j9f implements xm3 {
+    public final /* synthetic */ Integer a;
+    public final /* synthetic */ n57 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ long e;
 
-    public j9f(TextPaint textPaint) {
-        yo yoVar = new yo(this, (byte) 13);
-        this.c = textPaint;
-        float textSize = textPaint.getTextSize() * 0.89f;
-        a79 a79Var = new a79(R.raw.dots_loading, (int) textSize, (int) (textSize * 1.25f));
-        this.a = a79Var;
-        a79Var.setCallback(yoVar);
-        a79Var.G(1);
-        a79Var.I((int) ((SystemClock.elapsedRealtime() / 16.0f) % 60.0f));
-        a79Var.F(true);
-        a79Var.start();
+    public j9f(Integer num, n57 n57Var, int i, long j, long j2) {
+        this.a = num;
+        this.b = n57Var;
+        this.c = i;
+        this.d = j;
+        this.e = j2;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int color = this.c.getColor();
-        int i = this.b;
-        a79 a79Var = this.a;
-        if (color != i) {
-            a79Var.d0 = true;
-            a79Var.M(color, "Comp 1");
-            a79Var.j();
-            a79Var.F(true);
-            a79Var.R(0L);
-            this.b = color;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // xm3
+    public final void a(String str, int[] iArr, boolean z) {
+        if (z) {
+            HashMap hashMap = l9f.V;
+            Integer num = this.a;
+            hashMap.remove(num);
+            l9f.U.remove(num);
         }
-        a79Var.draw(canvas);
+        n57 n57Var = this.b;
+        if (str == null) {
+            l9f.r(n57Var);
+            return;
+        }
+        a9c a9cVar = n57Var.k;
+        if (z) {
+            pm.i3(new xi(n57Var, a9cVar, str, iArr, this.c, this.d, (byte) 7), Math.max(0L, 350 - (SystemClock.elapsedRealtime() - this.e)));
+            return;
+        }
+        if (TextUtils.isEmpty(str)) {
+            return;
+        }
+        a9cVar.voiceTranscription = str;
+        a9cVar.voiceTranscriptionWords = iArr;
+        a9cVar.voiceTranscriptionLocal = true;
+        a9cVar.voiceTranscriptionFinal = false;
+        a9cVar.voiceTranscriptionOpen = true;
+        l9f.u(n57Var);
+        jq7.f(this.c).k(jq7.C1, n57Var, null, null, Boolean.TRUE, Boolean.FALSE);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void b(boolean z, String str, long j, long j2) {
+        cd1 cd1Var;
+        n57 n57Var = this.b;
+        Integer valueOf = Integer.valueOf(l9f.v(n57Var));
+        if (!z) {
+            l9f.q(valueOf);
+            return;
+        }
+        if (l9f.U.containsKey(valueOf)) {
+            l9f.W.put(valueOf, n57Var);
+            cd1 cd1Var2 = l9f.X;
+            if (cd1Var2 == null) {
+                e T = LaunchActivity.T();
+                if (T == null || T.getContext() == null) {
+                    return;
+                }
+                cd1 cd1Var3 = new cd1(T, str, new hja((byte) 13));
+                l9f.X = cd1Var3;
+                cd1Var = cd1Var3;
+            } else {
+                cd1Var = cd1Var2;
+            }
+            cd1Var.f(j, j2, true);
+        }
     }
 }

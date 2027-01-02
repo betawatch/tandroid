@@ -1,167 +1,233 @@
 // default package
 
-import android.os.SystemClock;
-import android.view.View;
-import org.telegram.messenger.Utilities;
+import android.util.Pair;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class dze {
-    public final View a;
-    public final cze b;
-    public final un c;
-    public boolean d;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public boolean j;
-    public long k;
-    public boolean m;
-    public long n;
-    public boolean o;
-    public boolean p;
-    public float e = 1.0f;
-    public float l = Float.NaN;
-    public float q = Float.NaN;
-    public final o6a r = new o6a(this, 13);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class dze {
+    public static final zye a = new zye();
+    public static final String b;
+    public static final String c;
+    public static final String d;
 
-    public dze(View view, cze czeVar) {
-        this.a = view;
-        this.b = czeVar;
-        this.c = new un(view, 0L, 320L, t43.h);
+    static {
+        String str = ojf.a;
+        b = "0";
+        c = "1";
+        d = "2";
     }
 
-    public static void c() {
-        if (gg7.g1().getBoolean("timelinePrecisionTipShown", false)) {
-            return;
+    public int a(boolean z) {
+        return p() ? -1 : 0;
+    }
+
+    public int b(Object obj) {
+        return obj == kn6.h ? 0 : -1;
+    }
+
+    public int c(boolean z) {
+        if (p()) {
+            return -1;
         }
-        gg7.g1().edit().putBoolean("timelinePrecisionTipShown", true).apply();
+        return o() - 1;
     }
 
-    public final float a() {
-        return ((this.e - 1.0f) * this.c.c) + 1.0f;
-    }
-
-    public final void b(float f) {
-        if (!this.d || this.i <= 0.0f) {
-            return;
+    public final int d(int i, aze azeVar, cze czeVar, int i2, boolean z) {
+        int i3 = f(i, azeVar, false).c;
+        if (m(i3, czeVar, 0L).n != i) {
+            return i + 1;
         }
-        float min = Math.min(pm.M(14.0f) / this.i, 0.25f);
-        float f2 = 1.0f - min;
-        if (!Float.isNaN(this.q)) {
-            float f3 = (this.e * f) + this.q;
-            float min2 = Math.min(pm.M(40.0f), this.i / 4.0f);
-            float f4 = this.i;
-            float f5 = min2 / f4;
-            float f6 = 1.0f / f4;
-            float f7 = this.f;
-            float f8 = this.q;
-            if (f7 < f8) {
-                min = Math.max(min, Math.min(f3, 1.0f - f5) - f6);
-            } else if (f7 > f8) {
-                f2 = Math.min(f2, Math.max(f3, f5) + f6);
+        int e = e(i3, i2, z);
+        if (e == -1) {
+            return -1;
+        }
+        return m(e, czeVar, 0L).m;
+    }
+
+    public int e(int i, int i2, boolean z) {
+        if (i2 != 0) {
+            if (i2 == 1) {
+                return i;
             }
+            if (i2 != 2) {
+                fce.a();
+                return 0;
+            }
+            if (i == c(z)) {
+                return a(z);
+            }
+        } else if (i == c(z)) {
+            return -1;
         }
-        float f9 = this.e;
-        float f10 = f * f9;
-        float f11 = this.f;
-        float f12 = f10 + f11;
-        if (f12 < min) {
-            f11 = min - f10;
-        } else if (f12 > f2) {
-            f11 = f2 - f10;
-        }
-        float i = Utilities.i(f11, 0.0f, 1.0f - f9);
-        if (i != this.f) {
-            this.f = i;
-            this.a.invalidate();
-        }
+        return i + 1;
     }
 
-    public final void d(long j, boolean z) {
-        if (this.d) {
-            if (!this.o) {
-                this.o = true;
-                this.n = j;
-            } else if (j != this.n) {
-                this.p = false;
-                this.n = j;
-            } else {
-                if (!z || this.p) {
-                    return;
+    public final boolean equals(Object obj) {
+        int c2;
+        if (this != obj) {
+            if (obj instanceof dze) {
+                dze dzeVar = (dze) obj;
+                if (dzeVar.o() == o() && dzeVar.h() == h()) {
+                    cze czeVar = new cze();
+                    aze azeVar = new aze();
+                    cze czeVar2 = new cze();
+                    aze azeVar2 = new aze();
+                    int i = 0;
+                    while (true) {
+                        if (i >= o()) {
+                            int i2 = 0;
+                            while (true) {
+                                if (i2 >= h()) {
+                                    int a2 = a(true);
+                                    if (a2 == dzeVar.a(true) && (c2 = c(true)) == dzeVar.c(true)) {
+                                        while (a2 != c2) {
+                                            int e = e(a2, 0, true);
+                                            if (e == dzeVar.e(a2, 0, true)) {
+                                                a2 = e;
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    if (!f(i2, azeVar, true).equals(dzeVar.f(i2, azeVar2, true))) {
+                                        break;
+                                    }
+                                    i2++;
+                                }
+                            }
+                        } else {
+                            if (!m(i, czeVar, 0L).equals(dzeVar.m(i, czeVar2, 0L))) {
+                                break;
+                            }
+                            i++;
+                        }
+                    }
                 }
-                this.p = true;
-                pm.b4(this.a);
             }
+            return false;
         }
+        return true;
     }
 
-    public final float e() {
-        if (this.i > 0.0f && this.m) {
-            float min = Math.min(pm.M(40.0f), this.i / 4.0f);
-            float f = this.g;
-            float f2 = this.h;
-            float f3 = f2 + min;
-            if (f < f3) {
-                return -Utilities.i((f3 - f) / min, 1.0f, 0.0f);
-            }
-            float f4 = (f2 + this.i) - min;
-            if (f > f4) {
-                return Utilities.i((f - f4) / min, 1.0f, 0.0f);
-            }
+    public aze f(int i, aze azeVar, boolean z) {
+        Integer num;
+        Object obj;
+        if (z) {
+            num = 0;
+            obj = kn6.h;
+        } else {
+            num = null;
+            obj = null;
         }
-        return 0.0f;
+        ha haVar = ha.c;
+        azeVar.h(num, obj, 0, -9223372036854775807L, 0L, true);
+        return azeVar;
     }
 
-    public final void f(float f, float f2, float f3) {
-        this.g = f;
-        this.h = f2;
-        this.i = f3;
-        if (this.d && !this.m) {
-            if (Float.isNaN(this.l)) {
-                this.l = f;
-            } else if (Math.abs(f - this.l) > pm.e) {
-                this.m = true;
-            }
-        }
-        boolean z = this.d;
-        o6a o6aVar = this.r;
-        View view = this.a;
-        if (!z || e() == 0.0f) {
-            if (this.j) {
-                this.j = false;
-                view.removeCallbacks(o6aVar);
-                return;
-            }
-            return;
-        }
-        if (this.j) {
-            return;
-        }
-        this.j = true;
-        this.k = SystemClock.uptimeMillis();
-        view.postOnAnimation(o6aVar);
+    public aze g(Object obj, aze azeVar) {
+        return f(b(obj), azeVar, true);
     }
 
-    public final void g(float f, float f2) {
-        View view = this.a;
-        if (f2 <= 1.0f) {
-            return;
+    public int h() {
+        return 1;
+    }
+
+    public final int hashCode() {
+        int i;
+        cze czeVar = new cze();
+        aze azeVar = new aze();
+        int o = o() + jq7.t3;
+        int i2 = 0;
+        while (true) {
+            i = o * 31;
+            if (i2 >= o()) {
+                break;
+            }
+            o = i + m(i2, czeVar, 0L).hashCode();
+            i2++;
         }
-        this.e = f2;
-        float f3 = 1.0f - f2;
-        this.f = Utilities.i(f * f3, 0.0f, f3);
-        this.d = true;
-        this.l = Float.NaN;
-        this.m = false;
-        this.o = false;
-        this.p = false;
-        c();
-        try {
-            view.performHapticFeedback(0, 1);
-        } catch (Exception unused) {
+        int h = h() + i;
+        for (int i3 = 0; i3 < h(); i3++) {
+            h = (h * 31) + f(i3, azeVar, true).hashCode();
         }
-        view.invalidate();
+        int a2 = a(true);
+        while (a2 != -1) {
+            h = (h * 31) + a2;
+            a2 = e(a2, 0, true);
+        }
+        return h;
+    }
+
+    public final Pair i(cze czeVar, aze azeVar, int i, long j) {
+        Pair j2 = j(czeVar, azeVar, i, j, 0L);
+        j2.getClass();
+        return j2;
+    }
+
+    public final Pair j(cze czeVar, aze azeVar, int i, long j, long j2) {
+        d7i.j(i, o());
+        m(i, czeVar, j2);
+        if (j == -9223372036854775807L) {
+            j = czeVar.k;
+            if (j == -9223372036854775807L) {
+                return null;
+            }
+        }
+        int i2 = czeVar.m;
+        f(i2, azeVar, false);
+        while (i2 < czeVar.n && azeVar.e != j) {
+            int i3 = i2 + 1;
+            if (f(i3, azeVar, false).e > j) {
+                break;
+            }
+            i2 = i3;
+        }
+        f(i2, azeVar, true);
+        long j3 = j - azeVar.e;
+        long j4 = azeVar.d;
+        if (j4 != -9223372036854775807L) {
+            j3 = Math.min(j3, j4 - 1);
+        }
+        long max = Math.max(0L, j3);
+        Object obj = azeVar.b;
+        obj.getClass();
+        return Pair.create(obj, Long.valueOf(max));
+    }
+
+    public int k(int i, int i2, boolean z) {
+        if (i2 != 0) {
+            if (i2 == 1) {
+                return i;
+            }
+            if (i2 != 2) {
+                fce.a();
+                return 0;
+            }
+            if (i == a(z)) {
+                return c(z);
+            }
+        } else if (i == a(z)) {
+            return -1;
+        }
+        return i - 1;
+    }
+
+    public Object l(int i) {
+        return kn6.h;
+    }
+
+    public cze m(int i, cze czeVar, long j) {
+        throw new IndexOutOfBoundsException();
+    }
+
+    public final void n(int i, cze czeVar) {
+        m(i, czeVar, 0L);
+    }
+
+    public int o() {
+        return 1;
+    }
+
+    public final boolean p() {
+        return o() == 0;
     }
 }

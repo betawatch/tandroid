@@ -1,13 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class r7i {
-    public static zu5 a(int i, int i2) {
-        if (i2 > Integer.MIN_VALUE) {
-            return new zu5(i, i2 - 1, 1);
+public final class r7i implements vt7 {
+    public static final r7i a = new r7i();
+
+    static {
+        zlg.o(zlg.i(ovg.class, new jtg(1)));
+    }
+
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        zu5 zu5Var = zu5.d;
-        return zu5.d;
+        throw null;
     }
 }

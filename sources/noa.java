@@ -1,27 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class noa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kpa b;
-
-    public /* synthetic */ noa(kpa kpaVar, byte b) {
-        this.a = b;
-        this.b = kpaVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        kpa kpaVar = this.b;
-        switch (b) {
-            case 0:
-                kpaVar.setVisibility(8);
-                break;
-            default:
-                kpaVar.setVisibility(8);
-                break;
-        }
-    }
+public final class noa extends el1 {
+    public long[] l;
+    public u38 m;
 }

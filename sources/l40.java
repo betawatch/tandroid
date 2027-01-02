@@ -1,28 +1,25 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import android.os.SystemClock;
+import java.util.concurrent.atomic.AtomicLong;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public interface l40 {
-    public static final ByteBuffer a = ByteBuffer.allocateDirect(0).order(ByteOrder.nativeOrder());
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class l40 {
+    public static final AtomicLong d = new AtomicLong(1);
+    public final long a = d.getAndIncrement();
+    public final long b = SystemClock.elapsedRealtime();
+    public final y40 c;
 
-    boolean d();
+    public l40(y40 y40Var) {
+        this.c = y40Var;
+    }
 
-    ByteBuffer e();
+    public final void a(String str, Throwable th) {
+        this.c.e("AudioRecorder[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] " + str, th);
+    }
 
-    void f(j40 j40Var);
-
-    void g(ByteBuffer byteBuffer);
-
-    h40 h(h40 h40Var);
-
-    void i();
-
-    boolean isActive();
-
-    long j(long j);
-
-    void reset();
+    public final void b(String str) {
+        this.c.d("AudioRecorder[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] " + str);
+    }
 }

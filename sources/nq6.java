@@ -1,7 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public interface nq6 {
-    oq6 a(sq sqVar);
+public abstract class nq6 extends Binder implements rl5 {
+    public static rl5 a(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("androidx.media3.session.IMediaController");
+        if (queryLocalInterface != null && (queryLocalInterface instanceof rl5)) {
+            return (rl5) queryLocalInterface;
+        }
+        ql5 ql5Var = new ql5();
+        ql5Var.a = iBinder;
+        return ql5Var;
+    }
 }

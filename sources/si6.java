@@ -1,49 +1,80 @@
 // default package
 
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.Context;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class si6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gk6 b;
+public final class si6 extends pg6 {
+    public final /* synthetic */ byte e;
+    public final /* synthetic */ mla f;
 
-    public /* synthetic */ si6(gk6 gk6Var, byte b) {
-        this.a = b;
-        this.b = gk6Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        gk6 gk6Var = this.b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public si6(ui6 ui6Var, Context context, byte b) {
+        super(ui6Var.y0, context);
+        this.e = b;
         switch (b) {
-            case 0:
-                gk6Var.R.m();
-                break;
             case 1:
-                gk6Var.S = null;
-                gk6Var.T = null;
-                gk6Var.o(true);
-                gk6Var.e.n(null, null, gk6Var.f, null);
-                aj1 aj1Var = gk6Var.n;
-                a79 a79Var = gk6Var.O;
-                aj1Var.setAnimation(a79Var);
-                a79Var.I(0);
-                gk6Var.Q = true;
-                break;
-            case 2:
-                gk6Var.Q = true;
+                this.f = ui6Var;
+                super(ui6Var.y0, context);
                 break;
             default:
-                EditTextBoldCursor editTextBoldCursor = gk6Var.c;
-                if (editTextBoldCursor != null) {
-                    editTextBoldCursor.requestFocus();
-                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                    pm.J3(editTextBoldCursor);
-                    break;
+                this.f = ui6Var;
+                break;
+        }
+    }
+
+    @Override // pg6
+    public final boolean a() {
+        byte b = this.e;
+        mla mlaVar = this.f;
+        switch (b) {
+            case 0:
+                return ((ui6) mlaVar).o0;
+            case 1:
+                return ((ui6) mlaVar).o0;
+            default:
+                return ((qh6) mlaVar).Q;
+        }
+    }
+
+    @Override // pg6
+    public final boolean b() {
+        byte b = this.e;
+        mla mlaVar = this.f;
+        switch (b) {
+            case 0:
+                if (getVisibility() == 0) {
+                    ui6 ui6Var = (ui6) mlaVar;
+                    if (ui6Var.e0 <= 0 || ui6Var.a0 == null) {
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                ui6 ui6Var2 = (ui6) mlaVar;
+                if (isClickable() && getVisibility() == 0 && !ui6Var2.j0) {
+                    si6 si6Var = ui6Var2.w;
+                    if ((si6Var == null || si6Var.getVisibility() == 8) && !ui6Var2.o0) {
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (getVisibility() == 0) {
+                    qh6 qh6Var = (qh6) mlaVar;
+                    if (qh6Var.T <= 0 || qh6Var.R == null) {
+                        break;
+                    }
                 }
                 break;
         }
+        return true;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public si6(qh6 qh6Var, Context context) {
+        super(qh6Var.e0, context);
+        this.e = (byte) 2;
+        this.f = qh6Var;
     }
 }

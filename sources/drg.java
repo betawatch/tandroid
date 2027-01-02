@@ -1,57 +1,45 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class drg extends BasePendingResult {
-    public ina o;
-    public final boolean p;
-    public final /* synthetic */ ie9 q;
+public abstract class drg {
+    public static final byte[] a = {0, 0, 0, 0, 16, 0, Byte.MIN_VALUE, 0, 0, -86, 0, 56, -101, 113};
+    public static final byte[] b = {0, 0, 33, 7, -45, 17, -122, 68, -56, -63, -54, 0, 0, 0};
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public drg(ie9 ie9Var, boolean z) {
-        super(null);
-        this.q = ie9Var;
-        this.p = z;
-    }
-
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult
-    public final /* synthetic */ qi9 d(Status status) {
-        return new lqg(status, (byte) 1);
-    }
-
-    public abstract void n();
-
-    public final xmg o() {
-        ina inaVar = this.o;
-        if (inaVar != null) {
-            return inaVar;
+    public static boolean a(ab3 ab3Var) {
+        r18 r18Var = new r18(8);
+        int i = j5g.a(ab3Var, r18Var).a;
+        if (i != 1380533830 && i != 1380333108) {
+            return false;
         }
-        ina inaVar2 = new ina((Object) this, (byte) 18);
-        this.o = inaVar2;
-        return inaVar2;
+        ab3Var.j(r18Var.a, 0, 4, false);
+        r18Var.N(0);
+        int m = r18Var.m();
+        if (m == 1463899717) {
+            return true;
+        }
+        dog.d("WavHeaderReader", "Unsupported form type: " + m);
+        return false;
     }
 
-    public final void p() {
-        if (!this.p) {
-            Iterator it = this.q.h.iterator();
-            if (it.hasNext()) {
-                throw zo6.l(it);
+    public static j5g b(int i, ab3 ab3Var, r18 r18Var) {
+        j5g a2 = j5g.a(ab3Var, r18Var);
+        while (true) {
+            int i2 = a2.a;
+            if (i2 == i) {
+                return a2;
             }
-            Iterator it2 = this.q.i.iterator();
-            while (it2.hasNext()) {
-                ((he9) it2.next()).f();
+            qm8.q(i2, "Ignoring unknown WAV chunk: ", "WavHeaderReader");
+            long j = a2.b;
+            long j2 = 8 + j;
+            if (j % 2 != 0) {
+                j2 = 9 + j;
             }
-        }
-        try {
-            synchronized (this.q.a) {
-                n();
+            if (j2 > 2147483647L) {
+                throw u18.d("Chunk is too large (~2GB+) to skip; id: " + i2);
             }
-        } catch (fmg unused) {
-            a(new lqg(new Status(2100, null, null, null), (byte) 1));
+            ab3Var.h((int) j2, false);
+            a2 = j5g.a(ab3Var, r18Var);
         }
     }
 }

@@ -1,41 +1,29 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ga0 extends lz2 {
-    public final String a;
-    public final byte[] b;
+public final class ga0 extends oy2 {
+    public final ha0 a;
 
-    public ga0(String str, byte[] bArr) {
-        this.a = str;
-        this.b = bArr;
+    public ga0(ha0 ha0Var) {
+        this.a = ha0Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof lz2)) {
+        if (!(obj instanceof oy2)) {
             return false;
         }
-        lz2 lz2Var = (lz2) obj;
-        ga0 ga0Var = (ga0) lz2Var;
-        if (!this.a.equals(ga0Var.a)) {
-            return false;
-        }
-        if (lz2Var instanceof ga0) {
-            ga0Var = (ga0) lz2Var;
-        }
-        return Arrays.equals(this.b, ga0Var.b);
+        return this.a.equals(((ga0) ((oy2) obj)).a);
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
+        return 1000003 ^ this.a.hashCode();
     }
 
     public final String toString() {
-        return "File{filename=" + this.a + ", contents=" + Arrays.toString(this.b) + "}";
+        return "ProfilingManagerInfo{profilingTrigger=" + this.a + "}";
     }
 }

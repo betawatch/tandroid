@@ -1,17 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class q50 extends Exception {
-    public final qq4 a;
+    public final boolean a;
+    public final wo4 b;
 
-    public q50(Exception exc, qq4 qq4Var) {
-        super(exc);
-        this.a = qq4Var;
-    }
-
-    public q50(qq4 qq4Var, String str) {
-        super(str);
-        this.a = qq4Var;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public q50(int i, int i2, int i3, int i4, wo4 wo4Var, boolean z, l20 l20Var) {
+        super(r3.toString(), l20Var);
+        StringBuilder p = sr2.p("AudioTrack init failed 0 Config(", i, ", ", i2, ", ");
+        sr2.v(p, i3, ", ", i4, ") ");
+        p.append(wo4Var);
+        p.append(z ? " (recoverable)" : "");
+        this.a = z;
+        this.b = wo4Var;
     }
 }

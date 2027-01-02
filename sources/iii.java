@@ -1,23 +1,33 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.util.Log;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class iii extends e4 {
-    public static final Parcelable.Creator<iii> CREATOR = new kdi((byte) 13);
-    public final PendingIntent a;
+public abstract class iii {
+    public static final s0h a;
+    public static final s0h b;
+    public static Context c;
 
-    public iii(PendingIntent pendingIntent) {
-        this.a = pendingIntent;
+    static {
+        new s0h(yzh.U("0\u0082\u0005È0\u0082\u0003° \u0003\u0002\u0001\u0002\u0002\u0014\u007f¢fú§p\u0085xb±"), (byte) 0);
+        new s0h(yzh.U("0\u0082\u0006\u00040\u0082\u0003ì \u0003\u0002\u0001\u0002\u0002\u0014QÕÛ\u0004÷XçB\u0086<"), (byte) 1);
+        new s0h(yzh.U("0\u0082\u0005È0\u0082\u0003° \u0003\u0002\u0001\u0002\u0002\u0014\u0010\u008ae\bsù/\u008eQí"), (byte) 2);
+        new s0h(yzh.U("0\u0082\u0006\u00040\u0082\u0003ì \u0003\u0002\u0001\u0002\u0002\u0014\u0003£²\u00ad×árÊkì"), (byte) 3);
+        a = new s0h(yzh.U("0\u0082\u0004C0\u0082\u0003+ \u0003\u0002\u0001\u0002\u0002\t\u0000Âà\u0087FdJ0\u008d0"), (byte) 4);
+        b = new s0h(yzh.U("0\u0082\u0004¨0\u0082\u0003\u0090 \u0003\u0002\u0001\u0002\u0002\t\u0000Õ\u0085¸l}ÓNõ0"), (byte) 5);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.k(parcel, 1, this.a, i);
-        o8i.s(parcel, r);
+    public static synchronized void a(Context context) {
+        synchronized (iii.class) {
+            if (c != null) {
+                Log.w("GoogleCertificates", "GoogleCertificates has been initialized already");
+            } else {
+                if (context != null) {
+                    c = context.getApplicationContext();
+                }
+            }
+        }
     }
 }

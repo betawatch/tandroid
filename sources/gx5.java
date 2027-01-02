@@ -1,23 +1,25 @@
 // default package
 
-import androidx.car.app.model.CarText;
-import androidx.car.app.model.ItemList;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class gx5 {
-    public final ArrayList a;
-    public final int b;
-    public final gy7 c;
-    public final by7 d;
-    public final CarText e;
+public final /* synthetic */ class gx5 extends nt4 implements dt4 {
+    public static final gx5 a = new gx5(3, jx5.class, "onAwaitInternalRegFunc", "onAwaitInternalRegFunc(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
 
-    public gx5(ItemList itemList) {
-        this.b = itemList.getSelectedIndex();
-        this.c = itemList.getOnSelectedDelegate();
-        this.d = itemList.getOnItemVisibilityChangedDelegate();
-        this.e = itemList.getNoItemsMessage();
-        this.a = new ArrayList(itemList.getItems());
+    @Override // dt4
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        Object v;
+        jx5 jx5Var = (jx5) obj;
+        if (obj2 != null) {
+            throw new ClassCastException();
+        }
+        int i = jx5.c;
+        do {
+            v = jx5Var.v();
+            if (!(v instanceof rq5)) {
+                throw null;
+            }
+        } while (jx5Var.K(v) < 0);
+        r1i.c(jx5Var, true, new dx5(jx5Var));
+        throw null;
     }
 }

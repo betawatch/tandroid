@@ -3,27 +3,26 @@
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class oqc extends mqc {
-    public bnc peer;
-    public e0d story;
+public final class oqc extends jqc {
+    public long user_id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "publicForwardStory";
+        return "recentMeUrlUser";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.story = e0d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.url = inputSerializedData.readString(z);
+        this.user_id = inputSerializedData.readInt64(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-302797360);
-        this.peer.serializeToStream(outputSerializedData);
-        this.story.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1188296222);
+        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeInt64(this.user_id);
     }
 }

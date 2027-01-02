@@ -2,67 +2,18 @@
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import android.text.TextUtils;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class ef0 implements Parcelable {
-    public static final Parcelable.Creator<ef0> CREATOR = new m41((byte) 4);
-    public final boolean H;
-    public final int[] a;
+    public static final Parcelable.Creator<ef0> CREATOR = new g41((byte) 5);
+    public final ArrayList a;
     public final ArrayList b;
-    public final int[] c;
-    public final int[] d;
-    public final int e;
-    public final String f;
-    public final int h;
-    public final int n;
-    public final CharSequence r;
-    public final int s;
-    public final CharSequence w;
-    public final ArrayList x;
-    public final ArrayList y;
 
-    public ef0(df0 df0Var) {
-        int size = df0Var.a.size();
-        this.a = new int[size * 6];
-        if (!df0Var.g) {
-            une.b("Not on back stack");
-            throw null;
-        }
-        this.b = new ArrayList(size);
-        this.c = new int[size];
-        this.d = new int[size];
-        int i = 0;
-        for (int i2 = 0; i2 < size; i2++) {
-            et4 et4Var = (et4) df0Var.a.get(i2);
-            int i3 = i + 1;
-            this.a[i] = et4Var.a;
-            ArrayList arrayList = this.b;
-            mr4 mr4Var = et4Var.b;
-            arrayList.add(mr4Var != null ? mr4Var.e : null);
-            int[] iArr = this.a;
-            iArr[i3] = et4Var.c ? 1 : 0;
-            iArr[i + 2] = et4Var.d;
-            iArr[i + 3] = et4Var.e;
-            int i4 = i + 5;
-            iArr[i + 4] = et4Var.f;
-            i += 6;
-            iArr[i4] = et4Var.g;
-            this.c[i2] = et4Var.h.ordinal();
-            this.d[i2] = et4Var.i.ordinal();
-        }
-        this.e = df0Var.f;
-        this.f = df0Var.h;
-        this.h = df0Var.s;
-        this.n = df0Var.i;
-        this.r = df0Var.j;
-        this.s = df0Var.k;
-        this.w = df0Var.l;
-        this.x = df0Var.m;
-        this.y = df0Var.n;
-        this.H = df0Var.o;
+    public ef0(Parcel parcel) {
+        this.a = parcel.createStringArrayList();
+        this.b = parcel.createTypedArrayList(df0.CREATOR);
     }
 
     @Override // android.os.Parcelable
@@ -72,37 +23,7 @@ public final class ef0 implements Parcelable {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeIntArray(this.a);
-        parcel.writeStringList(this.b);
-        parcel.writeIntArray(this.c);
-        parcel.writeIntArray(this.d);
-        parcel.writeInt(this.e);
-        parcel.writeString(this.f);
-        parcel.writeInt(this.h);
-        parcel.writeInt(this.n);
-        TextUtils.writeToParcel(this.r, parcel, 0);
-        parcel.writeInt(this.s);
-        TextUtils.writeToParcel(this.w, parcel, 0);
-        parcel.writeStringList(this.x);
-        parcel.writeStringList(this.y);
-        parcel.writeInt(this.H ? 1 : 0);
-    }
-
-    public ef0(Parcel parcel) {
-        this.a = parcel.createIntArray();
-        this.b = parcel.createStringArrayList();
-        this.c = parcel.createIntArray();
-        this.d = parcel.createIntArray();
-        this.e = parcel.readInt();
-        this.f = parcel.readString();
-        this.h = parcel.readInt();
-        this.n = parcel.readInt();
-        Parcelable.Creator creator = TextUtils.CHAR_SEQUENCE_CREATOR;
-        this.r = (CharSequence) creator.createFromParcel(parcel);
-        this.s = parcel.readInt();
-        this.w = (CharSequence) creator.createFromParcel(parcel);
-        this.x = parcel.createStringArrayList();
-        this.y = parcel.createStringArrayList();
-        this.H = parcel.readInt() != 0;
+        parcel.writeStringList(this.a);
+        parcel.writeTypedList(this.b);
     }
 }

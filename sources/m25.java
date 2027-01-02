@@ -1,19 +1,13 @@
 // default package
 
-import android.opengl.EGLContext;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLSurface;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public interface m25 {
-    EGLSurface C(EGLContext eGLContext, EGLDisplay eGLDisplay);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class m25 implements f25 {
+    public static final m25 a = new m25();
 
-    void M(EGLDisplay eGLDisplay);
-
-    EGLContext m(EGLDisplay eGLDisplay, int i, int[] iArr);
-
-    EGLSurface q(EGLDisplay eGLDisplay, Object obj, int i, boolean z);
-
-    t25 z(int i, int i2, int i3);
+    @Override // f25
+    public final void f(float f, float f2, float f3, float f4, Canvas canvas) {
+    }
 }

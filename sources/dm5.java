@@ -1,51 +1,22 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import java.util.Iterator;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public abstract class dm5 extends FrameLayout {
-    public static final HashSet b = new HashSet();
-    public static boolean c = false;
-    public final boolean a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public interface dm5 {
+    void a(float f);
 
-    public dm5(Context context) {
-        super(context);
-        this.a = oia.o() == 2;
-    }
+    void b(ActionBarLayout actionBarLayout, boolean z);
 
-    public final void a(boolean z) {
-        c = false;
-        if (z) {
-            setLayerType(0, null);
-        }
-        HashSet hashSet = b;
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            ((View) it.next()).invalidate();
-        }
-        hashSet.clear();
-    }
+    void e(int[] iArr);
 
-    @Override // android.view.View
-    public final void invalidate() {
-        if (c) {
-            b.add(this);
-        } else {
-            super.invalidate();
-        }
-    }
+    boolean h(e eVar, ActionBarLayout actionBarLayout);
 
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (c) {
-            b.add(this);
-        } else {
-            super.invalidate(i, i2, i3, i4);
-        }
-    }
+    boolean j();
+
+    boolean k(ActionBarLayout actionBarLayout);
+
+    boolean l(ActionBarLayout actionBarLayout, em5 em5Var);
 }

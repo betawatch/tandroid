@@ -1,44 +1,46 @@
 // default package
 
-import java.io.File;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
+import android.app.Application;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract class rt9 {
-    public static final HashMap a = new HashMap();
-    public static final HashSet b = new HashSet();
-    public static final HashMap c = new HashMap();
+    public static final List a = el2.b(Application.class, it9.class);
+    public static final List b = el2.a(it9.class);
 
-    public static int a(long j) {
-        long[] jArr = (long[]) a.get(Long.valueOf(j));
-        if (jArr != null) {
-            return (int) jArr[0];
+    public static final Constructor a(Class cls, List list) {
+        list.getClass();
+        Constructor<?>[] constructors = cls.getConstructors();
+        constructors.getClass();
+        for (Constructor<?> constructor : constructors) {
+            Class<?>[] parameterTypes = constructor.getParameterTypes();
+            parameterTypes.getClass();
+            List h = fu.h(parameterTypes);
+            if (list.equals(h)) {
+                return constructor;
+            }
+            if (list.size() == h.size() && h.containsAll(list)) {
+                throw new UnsupportedOperationException("Class " + cls.getSimpleName() + " must have parameters in the proper order: " + list);
+            }
         }
-        return 0;
+        return null;
     }
 
-    public static void b(long j, File file, Runnable runnable) {
-        if (a.containsKey(Long.valueOf(j))) {
-            return;
+    public static final jqf b(Class cls, Constructor constructor, Object... objArr) {
+        try {
+            return (jqf) constructor.newInstance(Arrays.copyOf(objArr, objArr.length));
+        } catch (IllegalAccessException e) {
+            bl9.d("Failed to access ", cls, e);
+            return null;
+        } catch (InstantiationException e2) {
+            throw new RuntimeException("A " + cls + " cannot be instantiated.", e2);
+        } catch (InvocationTargetException e3) {
+            o7f.g("An exception happened in constructor of " + cls, e3.getCause());
+            return null;
         }
-        HashMap hashMap = c;
-        ArrayList arrayList = (ArrayList) hashMap.get(Long.valueOf(j));
-        if (arrayList == null) {
-            Long valueOf = Long.valueOf(j);
-            ArrayList arrayList2 = new ArrayList();
-            hashMap.put(valueOf, arrayList2);
-            arrayList = arrayList2;
-        }
-        if (!arrayList.contains(runnable)) {
-            arrayList.add(runnable);
-        }
-        if (file == null || !b.add(Long.valueOf(j))) {
-            return;
-        }
-        Utilities.e.b(new ys9(file, j, (byte) 1));
     }
 }

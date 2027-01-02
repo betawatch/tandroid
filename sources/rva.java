@@ -1,42 +1,49 @@
 // default package
 
-import android.view.View;
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class rva implements View.OnLayoutChangeListener {
+public final /* synthetic */ class rva implements s84, mia {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ TextView b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ oxa b;
 
-    public /* synthetic */ rva(TextView textView, Object obj, byte b) {
+    public /* synthetic */ rva(oxa oxaVar, byte b) {
         this.a = b;
-        this.b = textView;
-        this.c = obj;
+        this.b = oxaVar;
     }
 
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+    @Override // s84
+    public final void K(int i, float f, float f2, t84 t84Var) {
         byte b = this.a;
-        Object obj = this.c;
-        TextView textView = this.b;
+        oxa oxaVar = this.b;
         switch (b) {
             case 0:
-                CharSequence charSequence = (CharSequence) obj;
-                if (i3 - i != i7 - i5) {
-                    pm.h3(new jua((Object) textView, (Object) charSequence, (byte) 6));
-                    break;
-                }
+                oxaVar.A1();
+                break;
+            case 1:
+                oxaVar.A1();
                 break;
             default:
-                aa6 aa6Var = (aa6) textView;
-                g61 g61Var = (g61) obj;
-                if (aa6Var.getLayout() != null && aa6Var.getLayout().getLineCount() > 0) {
-                    g61Var.setTranslationX(Math.min(0.0f, ((aa6Var.getLayout().getLineRight(0) + (aa6Var.getPaddingLeft() + aa6Var.getLeft())) + pm.M(6.0f)) - g61Var.getLeft()));
-                    break;
-                }
+                oxaVar.a0.setAlpha(f);
                 break;
         }
+    }
+
+    @Override // mia
+    public final int b() {
+        return this.b.e0;
+    }
+
+    @Override // s84
+    public final void f0(float f, int i) {
+        byte b = this.a;
+    }
+
+    private final void a(float f, int i) {
+    }
+
+    private final void c(float f, int i) {
+    }
+
+    private final void d(float f, int i) {
     }
 }

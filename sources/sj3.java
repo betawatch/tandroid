@@ -1,40 +1,39 @@
 // default package
 
 import android.content.Context;
-import org.telegram.ui.Components.FragmentContextView;
+import android.view.MotionEvent;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class sj3 extends FragmentContextView {
-    public final /* synthetic */ byte a1;
-    public final /* synthetic */ jl3 b1;
+public final class sj3 extends yg4 {
+    public final /* synthetic */ dk3 L0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sj3(jl3 jl3Var, Context context, jl3 jl3Var2, byte b) {
-        super(context, jl3Var2, true);
-        this.a1 = b;
-        switch (b) {
-            case 1:
-                this.b1 = jl3Var;
-                super(context, jl3Var2, false);
-                break;
-            default:
-                this.b1 = jl3Var;
-                break;
-        }
+    public sj3(dk3 dk3Var, Context context, ave aveVar) {
+        super(context, aveVar);
+        this.L0 = dk3Var;
     }
 
-    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
-    public final void setVisibility(int i) {
-        byte b = this.a1;
-        jl3 jl3Var = this.b1;
-        switch (b) {
-            case 0:
-                jl3Var.O1.j(jl3Var.L1, i == 0, true);
-                break;
-            default:
-                jl3Var.O1.j(jl3Var.N1, i == 0, true);
-                break;
+    @Override // yg4
+    public final void g() {
+        dk3 dk3Var = this.L0;
+        if (dk3Var.getMessagesController().R3()) {
+            return;
         }
+        try {
+            performHapticFeedback(3, 1);
+        } catch (Exception unused) {
+        }
+        w31 J = d41.b0(dk3Var).J(R.raw.filter_reorder, pm.X2(md6.a0(null, null, 2131748580, md6.M0(2131750730, null))), md6.M0(2131746566, null), 5000, false, new la3(this, (byte) 13));
+        J.k(true);
+        dk3Var.t3 = J;
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        getParent().requestDisallowInterceptTouchEvent(true);
+        this.L0.s3 = false;
+        return super.onInterceptTouchEvent(motionEvent);
     }
 }

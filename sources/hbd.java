@@ -1,32 +1,48 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class hbd extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public TLRPC.Document document;
-    public int version;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class hbd extends TLObject {
+    public ArrayList<Integer> background_colors = new ArrayList<>();
+    public int flags;
+    public int h;
+    public TLRPC.FileLocation location;
+    public int size;
+    public String type;
+    public double video_start_ts;
+    public int w;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "voipModel";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.version = inputSerializedData.readInt32(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(389459662);
-        this.document.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.version);
+    public static hbd TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject ibdVar;
+        switch (i) {
+            case ibd.constructor /* -567037804 */:
+                ibdVar = new ibd();
+                break;
+            case TLRPC.TL_videoSize_layer127.constructor /* -399391402 */:
+                ibdVar = new TLRPC.TL_videoSize_layer127();
+                break;
+            case -128171716:
+                ibdVar = new jbd();
+                break;
+            case 228623102:
+                ibdVar = new kbd();
+                break;
+            case TLRPC.TL_videoSize_layer115.constructor /* 1130084743 */:
+                ibdVar = new TLRPC.TL_videoSize_layer115();
+                break;
+            default:
+                ibdVar = null;
+                break;
+        }
+        hbd hbdVar = (hbd) TLObject.TLdeserialize("VideoSize", ibdVar, inputSerializedData, i, z);
+        if (hbdVar != null && hbdVar.location == null) {
+            hbdVar.location = new TLRPC.TL_fileLocationUnavailable();
+        }
+        return hbdVar;
     }
 }

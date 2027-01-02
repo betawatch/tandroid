@@ -1,20 +1,25 @@
 // default package
 
-import android.os.CancellationSignal;
-import android.util.Log;
+import android.media.MediaCodec;
+import android.os.Build;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class m33 {
-    public static boolean a(CancellationSignal cancellationSignal) {
-        if (cancellationSignal == null) {
-            Log.i("PlayServicesImpl", "No cancellationSignal found");
-            return false;
-        }
-        if (!cancellationSignal.isCanceled()) {
-            return false;
-        }
-        Log.i("PlayServicesImpl", "the flow has been canceled");
-        return true;
+    public byte[] a;
+    public byte[] b;
+    public byte c;
+    public int[] d;
+    public int[] e;
+    public int f;
+    public int g;
+    public int h;
+    public final MediaCodec.CryptoInfo i;
+    public final l33 j;
+
+    public m33() {
+        MediaCodec.CryptoInfo cryptoInfo = new MediaCodec.CryptoInfo();
+        this.i = cryptoInfo;
+        this.j = Build.VERSION.SDK_INT >= 24 ? new l33(cryptoInfo) : null;
     }
 }

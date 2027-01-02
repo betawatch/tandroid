@@ -1,31 +1,8 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import java.util.RandomAccess;
 
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class i0i extends w45 {
-    @Override // bi0
-    public final /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
-        return queryLocalInterface instanceof rii ? (rii) queryLocalInterface : new rii(iBinder);
-    }
-
-    @Override // bi0
-    public final int i() {
-        return 11925000;
-    }
-
-    @Override // bi0
-    public final String l() {
-        return "com.google.android.gms.clearcut.internal.IClearcutLoggerService";
-    }
-
-    @Override // bi0
-    public final String n() {
-        return "com.google.android.gms.clearcut.service.START";
-    }
+public abstract class i0i extends qrh implements b9i, RandomAccess {
 }

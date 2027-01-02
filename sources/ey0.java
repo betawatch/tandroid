@@ -1,78 +1,54 @@
 // default package
 
 import android.content.Context;
+import android.content.res.Configuration;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
 import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ey0 extends View {
-    public final Paint a;
-    public float b;
-    public int c;
-    public int d;
-    public final RectF e;
-    public final erf f;
-    public final int h;
-    public int n;
-    public int r;
+public final class ey0 extends ly0 {
+    public final /* synthetic */ ny0 L;
 
-    public ey0(Context context, erf erfVar, int i) {
-        super(context);
-        this.a = new Paint(1);
-        this.e = new RectF();
-        this.n = -1;
-        this.r = -1;
-        this.f = erfVar;
-        this.h = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ey0(ny0 ny0Var, Context context) {
+        super(ny0Var, context);
+        this.L = ny0Var;
+    }
+
+    @Override // ly0, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        this.L.S(canvas);
+    }
+
+    @Override // ly0, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        try {
+            return super.drawChild(canvas, view, j);
+        } catch (Exception e) {
+            xc4.g(e, true);
+            return true;
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        setTag(R.id.bulletin_delegate_tag, new oz(this, (byte) 3));
     }
 
     @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        RectF rectF;
-        pm.M(5.0f);
-        int i = this.n;
-        Paint paint = this.a;
-        if (i >= 0) {
-            paint.setColor((ave.v0(null, i, false) & 16777215) | (-1275068416));
-        } else {
-            paint.setColor(ave.B0().o() ? -11184811 : -4473925);
-        }
-        this.d = this.f.getCurrentItem();
-        int i2 = 0;
-        while (true) {
-            int i3 = this.h;
-            rectF = this.e;
-            if (i2 >= i3) {
-                break;
-            }
-            if (i2 != this.d) {
-                rectF.set(pm.M(11.0f) * i2, 0.0f, pm.M(5.0f) + r5, pm.M(5.0f));
-                canvas.drawRoundRect(rectF, pm.M(2.5f), pm.M(2.5f), paint);
-            }
-            i2++;
-        }
-        int i4 = this.r;
-        if (i4 >= 0) {
-            paint.setColor(ave.v0(null, i4, false));
-        } else {
-            paint.setColor(-14509328);
-        }
-        int M = pm.M(11.0f) * this.d;
-        if (this.b == 0.0f) {
-            rectF.set(M, 0.0f, pm.M(5.0f) + M, pm.M(5.0f));
-        } else if (this.c >= this.d) {
-            rectF.set(M, 0.0f, (pm.M(11.0f) * this.b) + pm.M(5.0f) + M, pm.M(5.0f));
-        } else {
-            rectF.set(dd8.u(1.0f, this.b, pm.M(11.0f), M), 0.0f, pm.M(5.0f) + M, pm.M(5.0f));
-        }
-        canvas.drawRoundRect(rectF, pm.M(2.5f), pm.M(2.5f), paint);
+    public final void onConfigurationChanged(Configuration configuration) {
+        ny0 ny0Var = this.L;
+        ny0Var.f = null;
+        ny0Var.c.requestApplyInsets();
     }
 
-    public void setCurrentPage(int i) {
-        this.d = i;
-        invalidate();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        setTag(R.id.bulletin_delegate_tag, null);
     }
 }

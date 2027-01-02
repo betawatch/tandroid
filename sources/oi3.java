@@ -1,31 +1,39 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oi3 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jl3 b;
+public final class oi3 extends FragmentContextView {
+    public final /* synthetic */ byte a1;
+    public final /* synthetic */ dk3 b1;
 
-    public /* synthetic */ oi3(jl3 jl3Var, byte b) {
-        this.a = b;
-        this.b = jl3Var;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        jl3 jl3Var = this.b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oi3(dk3 dk3Var, Context context, dk3 dk3Var2, byte b) {
+        super(context, dk3Var2, true);
+        this.a1 = b;
         switch (b) {
-            case 0:
-                jl3Var.b5(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
             case 1:
-                jl3Var.i5(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                this.b1 = dk3Var;
+                super(context, dk3Var2, false);
                 break;
             default:
-                jl3Var.g5(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                this.b1 = dk3Var;
+                break;
+        }
+    }
+
+    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
+    public final void setVisibility(int i) {
+        byte b = this.a1;
+        dk3 dk3Var = this.b1;
+        switch (b) {
+            case 0:
+                dk3Var.O1.j(dk3Var.L1, i == 0, true);
+                break;
+            default:
+                dk3Var.O1.j(dk3Var.N1, i == 0, true);
                 break;
         }
     }

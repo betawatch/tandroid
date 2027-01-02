@@ -1,48 +1,79 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class u97 extends jb2 {
-    public Runnable W;
+import android.util.SparseArray;
 
-    @Override // jb2, ad3
-    public final void N() {
-        super.N();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            pm.r(runnable);
-            this.W = null;
-        }
-        t97 t97Var = new t97(this, (byte) 0);
-        this.W = t97Var;
-        pm.h3(t97Var);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class u97 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rd7 b;
+    public final /* synthetic */ SparseArray c;
+
+    public /* synthetic */ u97(rd7 rd7Var, SparseArray sparseArray, byte b) {
+        this.a = b;
+        this.b = rd7Var;
+        this.c = sparseArray;
     }
 
-    @Override // jb2
-    public final void W() {
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            pm.r(runnable);
-            this.W = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        SparseArray sparseArray = this.c;
+        rd7 rd7Var = this.b;
+        char c = 2;
+        switch (b) {
+            case 0:
+                int i = 0;
+                while (i < sparseArray.size()) {
+                    int keyAt = sparseArray.keyAt(i);
+                    long[] jArr = (long[]) sparseArray.valueAt(i);
+                    rd7Var.getSendMessagesHelper().c0((int) jArr[1]);
+                    jq7 notificationCenter = rd7Var.getNotificationCenter();
+                    Integer valueOf = Integer.valueOf((int) jArr[1]);
+                    Integer valueOf2 = Integer.valueOf(keyAt);
+                    Long valueOf3 = Long.valueOf(jArr[0]);
+                    Boolean bool = Boolean.FALSE;
+                    char c2 = c;
+                    Object[] objArr = new Object[7];
+                    objArr[0] = valueOf;
+                    objArr[1] = valueOf2;
+                    objArr[c2] = null;
+                    objArr[3] = valueOf3;
+                    objArr[4] = 0L;
+                    objArr[5] = -1;
+                    objArr[6] = bool;
+                    notificationCenter.k(21, objArr);
+                    jq7 notificationCenter2 = rd7Var.getNotificationCenter();
+                    Integer valueOf4 = Integer.valueOf((int) jArr[1]);
+                    Integer valueOf5 = Integer.valueOf(keyAt);
+                    Long valueOf6 = Long.valueOf(jArr[0]);
+                    Object[] objArr2 = new Object[7];
+                    objArr2[0] = valueOf4;
+                    objArr2[1] = valueOf5;
+                    objArr2[c2] = null;
+                    objArr2[3] = valueOf6;
+                    objArr2[4] = 0L;
+                    objArr2[5] = -1;
+                    objArr2[6] = bool;
+                    notificationCenter2.k(22, objArr2);
+                    i++;
+                    c = c2;
+                }
+                break;
+            default:
+                for (int i2 = 0; i2 < sparseArray.size(); i2++) {
+                    int keyAt2 = sparseArray.keyAt(i2);
+                    long[] jArr2 = (long[]) sparseArray.valueAt(i2);
+                    rd7Var.getSendMessagesHelper().c0((int) jArr2[1]);
+                    jq7 notificationCenter3 = rd7Var.getNotificationCenter();
+                    Integer valueOf7 = Integer.valueOf((int) jArr2[1]);
+                    Integer valueOf8 = Integer.valueOf(keyAt2);
+                    Long valueOf9 = Long.valueOf(jArr2[0]);
+                    Boolean bool2 = Boolean.FALSE;
+                    notificationCenter3.k(21, valueOf7, valueOf8, null, valueOf9, 0L, -1, bool2);
+                    rd7Var.getNotificationCenter().k(22, Integer.valueOf((int) jArr2[1]), Integer.valueOf(keyAt2), null, Long.valueOf(jArr2[0]), 0L, -1, bool2);
+                }
+                break;
         }
-        if (n21.a) {
-            qe4.b("chatItemAnimator disable notifications");
-        }
-    }
-
-    @Override // jb2, ad3, ac9
-    public final void g() {
-        super.g();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            pm.r(runnable);
-        }
-        t97 t97Var = new t97(this, (byte) 1);
-        this.W = t97Var;
-        pm.h3(t97Var);
-    }
-
-    @Override // ad3
-    public final void F() {
     }
 }

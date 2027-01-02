@@ -1,18 +1,13 @@
 // default package
 
-import java.lang.ref.Reference;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract class u7i {
-    public static void a(ArrayList arrayList, Object obj) {
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            Object obj2 = ((Reference) arrayList.get(size)).get();
-            if (obj2 == null || obj2 == obj) {
-                arrayList.remove(size);
-                return;
-            }
+    public static at5 a(int i, int i2) {
+        if (i2 > Integer.MIN_VALUE) {
+            return new at5(i, i2 - 1, 1);
         }
+        at5 at5Var = at5.d;
+        return at5.d;
     }
 }

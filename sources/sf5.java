@@ -1,70 +1,55 @@
 // default package
 
-import android.content.Context;
+import java.io.Serializable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class sf5 extends kpa {
-    public float R0;
-    public final /* synthetic */ int S0;
-    public final /* synthetic */ vf5 T0;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class sf5 {
+    public static final byte[] f = {0, 0, 1};
+    public int a;
+    public int b;
+    public boolean c;
+    public byte d;
+    public Serializable e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sf5(vf5 vf5Var, Context context, int i) {
-        super(context);
-        this.T0 = vf5Var;
-        this.S0 = i;
-    }
-
-    @Override // android.view.View
-    public final float getAlpha() {
-        return this.R0;
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        this.R0 = f;
-        vf5 vf5Var = this.T0;
-        kpa[] kpaVarArr = vf5Var.d;
-        if (this.S0 != 4) {
-            super.setAlpha((1.0f - kpaVarArr[4].getFullAlpha()) * f);
-            return;
+    public final za0 a() {
+        String str;
+        if (this.d == 7 && (str = (String) this.e) != null) {
+            return new za0(this.a, this.b, str, this.c);
         }
-        float fullAlpha = kpaVarArr[4].getFullAlpha();
-        if (vf5Var.c()) {
-            float f2 = vf5Var.i0;
-            if (f2 > 0.0f) {
-                super.setAlpha(1.0f - f2);
-                return;
+        StringBuilder sb = new StringBuilder();
+        if (((String) this.e) == null) {
+            sb.append(" processName");
+        }
+        if ((this.d & 1) == 0) {
+            sb.append(" pid");
+        }
+        if ((this.d & 2) == 0) {
+            sb.append(" importance");
+        }
+        if ((this.d & 4) == 0) {
+            sb.append(" defaultProcess");
+        }
+        fce.b(sr2.o("Missing required properties:", sb));
+        return null;
+    }
+
+    /* JADX WARN: Type inference failed for: r0v4, types: [byte[], java.io.Serializable] */
+    public final void b(int i, int i2, byte[] bArr) {
+        if (this.c) {
+            int i3 = i2 - i;
+            byte[] bArr2 = (byte[]) this.e;
+            int length = bArr2.length;
+            int i4 = this.a + i3;
+            byte[] bArr3 = bArr2;
+            if (length < i4) {
+                ?? copyOf = Arrays.copyOf(bArr2, i4 << 1);
+                this.e = copyOf;
+                bArr3 = copyOf;
             }
+            System.arraycopy(bArr, i, bArr3, this.a, i3);
+            this.a += i3;
         }
-        if (fullAlpha > 0.0f) {
-            super.setAlpha(Math.max(f, fullAlpha));
-        } else {
-            super.setAlpha(f);
-        }
-    }
-
-    @Override // kpa
-    public final void setFullAlpha(float f) {
-        super.setFullAlpha(f);
-        int i = 0;
-        while (true) {
-            kpa[] kpaVarArr = this.T0.d;
-            if (i >= kpaVarArr.length) {
-                return;
-            }
-            kpa kpaVar = kpaVarArr[i];
-            kpaVar.setAlpha(kpaVar.getAlpha());
-            i++;
-        }
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        if (this.S0 == 4 && getFullAlpha() > 0.0f) {
-            f = 0.0f;
-        }
-        super.setTranslationY(f);
     }
 }

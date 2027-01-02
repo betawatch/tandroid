@@ -1,249 +1,103 @@
 // default package
 
-import android.os.Looper;
-import android.util.AndroidRuntimeException;
-import android.view.Choreographer;
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class ata {
-    public static final ou3 o = new ou3((byte) 1);
-    public static final ou3 p = new ou3((byte) 2);
-    public static final ou3 q = new ou3((byte) 3);
-    public static final ou3 r = new ou3((byte) 4);
-    public static final ou3 s = new ou3((byte) 5);
-    public static final ou3 t = new ou3((byte) 6);
-    public static final ou3 u = new ou3((byte) 7);
-    public static final ou3 v = new ou3((byte) 0);
-    public float a;
-    public float b;
-    public boolean c;
-    public final Object d;
-    public final bn4 e;
-    public boolean f;
-    public float g;
-    public float h;
-    public long i;
-    public float j;
-    public final ArrayList k;
-    public final ArrayList l;
-    public bta m;
-    public float n;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class ata extends View implements xue {
+    public final ImageReceiver a;
+    public final ImageReceiver b;
+    private final Path c;
+    public final Paint d;
 
-    public ata(Object obj, bn4 bn4Var, int i) {
-        this.a = 0.0f;
-        this.b = Float.MAX_VALUE;
-        this.c = false;
-        this.f = false;
-        this.g = Float.MAX_VALUE;
-        this.h = -3.4028235E38f;
-        this.i = 0L;
-        this.k = new ArrayList();
-        this.l = new ArrayList();
-        this.d = obj;
-        this.e = bn4Var;
-        if (bn4Var == s || bn4Var == t || bn4Var == u) {
-            this.j = 0.1f;
-            return;
-        }
-        if (bn4Var == v) {
-            this.j = 0.00390625f;
-        } else if (bn4Var == q || bn4Var == r) {
-            this.j = 0.00390625f;
-        } else {
-            this.j = 1.0f;
+    public ata(Context context, TLObject tLObject, TLObject tLObject2) {
+        super(context);
+        Path path = new Path();
+        this.c = path;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        ewe eweVar = fwe.a;
+        md0 md0Var = new md0((ave) null);
+        md0Var.n(tLObject);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.a = imageReceiver;
+        imageReceiver.o0(pm.M(30.0f));
+        imageReceiver.S(tLObject, md0Var, null);
+        md0 md0Var2 = new md0((ave) null);
+        md0Var2.n(tLObject2);
+        ImageReceiver imageReceiver2 = new ImageReceiver(this);
+        this.b = imageReceiver2;
+        imageReceiver2.o0(pm.M(30.0f));
+        imageReceiver2.S(tLObject2, md0Var2, null);
+        paint.setColor(eve.v0(null, eve.y6, false));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(pm.M(2.0f));
+        path.rewind();
+        path.moveTo(0.0f, -pm.M(8.0f));
+        path.lineTo(pm.M(6.166f), 0.0f);
+        path.lineTo(0.0f, pm.M(8.0f));
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.H();
+        this.b.H();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.J();
+        this.b.J();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int width = (getWidth() / 2) - (pm.M(156.0f) / 2);
+        float height = (getHeight() / 2) - pm.M(30.0f);
+        float M = pm.M(60.0f);
+        float M2 = pm.M(60.0f);
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.g0(width, height, M, M2);
+        imageReceiver.g(canvas);
+        canvas.save();
+        canvas.translate((getWidth() / 2.0f) - (pm.M(6.166f) / 2.0f), getHeight() / 2.0f);
+        canvas.drawPath(this.c, this.d);
+        canvas.restore();
+        float M3 = pm.M(96.0f) + width;
+        float M4 = pm.M(60.0f);
+        float M5 = pm.M(60.0f);
+        ImageReceiver imageReceiver2 = this.b;
+        imageReceiver2.g0(M3, height, M4, M5);
+        imageReceiver2.g(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(100.0f), TLObject.FLAG_30));
+    }
+
+    @Override // xue
+    public final void updateColors() {
+        try {
+            this.d.setColor(eve.v0(null, eve.y6, false));
+            invalidate();
+        } catch (Exception e) {
+            xc4.g(e, true);
         }
     }
 
-    public final void a(pu3 pu3Var) {
-        ArrayList arrayList = this.k;
-        if (arrayList.contains(pu3Var)) {
-            return;
-        }
-        arrayList.add(pu3Var);
-    }
-
-    public final void b(qu3 qu3Var) {
-        if (this.f) {
-            w7g.c("Error: Update listeners must be added beforethe animation.");
-            return;
-        }
-        ArrayList arrayList = this.l;
-        if (arrayList.contains(qu3Var)) {
-            return;
-        }
-        arrayList.add(qu3Var);
-    }
-
-    public final void c(float f) {
-        if (this.f) {
-            this.n = f;
-            return;
-        }
-        bta btaVar = this.m;
-        if (btaVar == null) {
-            btaVar = new bta(f);
-            this.m = btaVar;
-        }
-        btaVar.i = f;
-        h();
-    }
-
-    public final void d() {
-        if (Looper.myLooper() != Looper.getMainLooper()) {
-            throw new AndroidRuntimeException("Animations may only be canceled on the main thread");
-        }
-        if (this.f) {
-            e(true);
-        }
-    }
-
-    public final void e(boolean z) {
-        ArrayList arrayList;
-        int i = 0;
-        this.f = false;
-        ThreadLocal threadLocal = dp.f;
-        if (threadLocal.get() == null) {
-            threadLocal.set(new dp());
-        }
-        dp dpVar = (dp) threadLocal.get();
-        dpVar.a.remove(this);
-        ArrayList arrayList2 = dpVar.b;
-        int indexOf = arrayList2.indexOf(this);
-        if (indexOf >= 0) {
-            arrayList2.set(indexOf, null);
-            dpVar.e = true;
-        }
-        this.i = 0L;
-        this.c = false;
-        while (true) {
-            arrayList = this.k;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            if (arrayList.get(i) != null) {
-                ((pu3) arrayList.get(i)).a(this, z, this.b, this.a);
-            }
-            i++;
-        }
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (arrayList.get(size) == null) {
-                arrayList.remove(size);
-            }
-        }
-    }
-
-    public final void f(float f) {
-        if (f > 0.0f) {
-            this.j = f;
-        } else {
-            qf6.j("Minimum visible change must be positive.");
-        }
-    }
-
-    public final void g(float f) {
-        ArrayList arrayList;
-        this.e.b(this.d, f);
-        int i = 0;
-        while (true) {
-            arrayList = this.l;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            if (arrayList.get(i) != null) {
-                ((qu3) arrayList.get(i)).a(this, this.b, this.a);
-            }
-            i++;
-        }
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (arrayList.get(size) == null) {
-                arrayList.remove(size);
-            }
-        }
-    }
-
-    public final void h() {
-        bta btaVar = this.m;
-        if (btaVar == null) {
-            w7g.c("Incomplete SpringAnimation: Either final position or a spring force needs to be set.");
-            return;
-        }
-        double d = (float) btaVar.i;
-        if (d > this.g) {
-            w7g.c("Final position of the spring cannot be greater than the max value.");
-            return;
-        }
-        if (d < this.h) {
-            w7g.c("Final position of the spring cannot be less than the min value.");
-            return;
-        }
-        double abs = Math.abs(this.j * 0.75f);
-        btaVar.d = abs;
-        btaVar.e = abs * 62.5d;
-        if (Looper.myLooper() != Looper.getMainLooper()) {
-            throw new AndroidRuntimeException("Animations may only be started on the main thread");
-        }
-        boolean z = this.f;
-        if (z || z) {
-            return;
-        }
-        this.f = true;
-        if (!this.c) {
-            this.b = this.e.a(this.d);
-        }
-        float f = this.b;
-        if (f > this.g || f < this.h) {
-            qf6.j("Starting value need to be in between min value and max value");
-            return;
-        }
-        ThreadLocal threadLocal = dp.f;
-        if (threadLocal.get() == null) {
-            threadLocal.set(new dp());
-        }
-        dp dpVar = (dp) threadLocal.get();
-        ArrayList arrayList = dpVar.b;
-        if (arrayList.size() == 0) {
-            f17 f17Var = dpVar.d;
-            if (f17Var == null) {
-                f17Var = new f17(dpVar.c);
-                dpVar.d = f17Var;
-            }
-            ((Choreographer) f17Var.c).postFrameCallback((cp) f17Var.d);
-        }
-        if (arrayList.contains(this)) {
-            return;
-        }
-        arrayList.add(this);
-    }
-
-    public ata(Object obj, bn4 bn4Var, float f) {
-        this(obj, bn4Var, 0);
-        this.m = null;
-        this.n = Float.MAX_VALUE;
-        this.m = new bta(f);
-    }
-
-    public ata(dn4 dn4Var) {
-        this.a = 0.0f;
-        this.b = Float.MAX_VALUE;
-        this.c = false;
-        this.f = false;
-        this.g = Float.MAX_VALUE;
-        this.h = -3.4028235E38f;
-        this.i = 0L;
-        this.k = new ArrayList();
-        this.l = new ArrayList();
-        this.d = null;
-        this.e = new ho(dn4Var, (byte) 1);
-        this.j = 1.0f;
-        this.m = null;
-        this.n = Float.MAX_VALUE;
-    }
-
-    public ata(Object obj, bn4 bn4Var) {
-        this(obj, bn4Var, 0);
-        this.m = null;
-        this.n = Float.MAX_VALUE;
+    @Override // xue
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

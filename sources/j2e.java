@@ -1,32 +1,43 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
 public final class j2e extends TLMethod {
-    public c0c channel;
-    public r0c password;
-    public w7c user_id;
+    public hyb channel;
+    public ArrayList<Integer> id = new ArrayList<>();
+
+    public static j2e a(int i, NativeByteBuffer nativeByteBuffer) {
+        return (j2e) TLObject.TLdeserialize("channels.deleteMessages", -2067661490 != i ? null : new j2e(), (InputSerializedData) nativeByteBuffer, i, false);
+    }
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return g8d.a(inputSerializedData, i, z);
+        return bld.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "channels.editCreator";
+        return "channels.deleteMessages";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.channel = hyb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.id = Vector.deserializeInt(inputSerializedData, z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1892102881);
+        outputSerializedData.writeInt32(-2067661490);
         this.channel.serializeToStream(outputSerializedData);
-        this.user_id.serializeToStream(outputSerializedData);
-        this.password.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.id);
     }
 }

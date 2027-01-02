@@ -1,17 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class zpi extends gii {
-    public final /* synthetic */ nri n;
+public final class zpi {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final crg e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
 
-    public zpi(nri nriVar) {
-        this.n = nriVar;
-    }
-
-    @Override // gii
-    public final String a() {
-        oki okiVar = (oki) this.n.a.get();
-        return okiVar == null ? "Completer object has been garbage collected, future will fail soon" : zo6.o("tag=[", String.valueOf(okiVar.a), "]");
+    public /* synthetic */ zpi(rlf rlfVar) {
+        this.a = rlfVar.a;
+        this.b = (String) rlfVar.b;
+        this.c = (String) rlfVar.c;
+        this.d = (String) rlfVar.d;
+        this.e = (crg) rlfVar.e;
+        this.f = (String) rlfVar.f;
+        this.g = (Boolean) rlfVar.g;
+        this.h = (Boolean) rlfVar.h;
+        this.i = (Boolean) rlfVar.i;
+        this.j = (Integer) rlfVar.j;
+        this.k = (Integer) rlfVar.k;
     }
 }

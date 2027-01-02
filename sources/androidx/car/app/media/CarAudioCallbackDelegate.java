@@ -4,17 +4,17 @@ import android.os.RemoteException;
 import androidx.car.app.media.ICarAudioCallback;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public class CarAudioCallbackDelegate {
     private final ICarAudioCallback mCallback;
 
-    private CarAudioCallbackDelegate(pd1 pd1Var) {
-        this.mCallback = new CarAudioCallbackStub(pd1Var);
+    private CarAudioCallbackDelegate(jd1 jd1Var) {
+        this.mCallback = new CarAudioCallbackStub(jd1Var);
     }
 
-    public static CarAudioCallbackDelegate create(pd1 pd1Var) {
-        return new CarAudioCallbackDelegate(pd1Var);
+    public static CarAudioCallbackDelegate create(jd1 jd1Var) {
+        return new CarAudioCallbackDelegate(jd1Var);
     }
 
     public void onStopRecording() {
@@ -23,13 +23,13 @@ public class CarAudioCallbackDelegate {
             Objects.requireNonNull(iCarAudioCallback);
             iCarAudioCallback.onStopRecording();
         } catch (RemoteException e) {
-            une.c(e);
+            o7f.i(e);
         }
     }
 
-    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+    /* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
     private static class CarAudioCallbackStub extends ICarAudioCallback.Stub {
-        private final pd1 mCarAudioCallback;
+        private final jd1 mCarAudioCallback;
 
         public CarAudioCallbackStub() {
             this.mCarAudioCallback = null;
@@ -40,8 +40,8 @@ public class CarAudioCallbackDelegate {
             Objects.requireNonNull(this.mCarAudioCallback);
         }
 
-        public CarAudioCallbackStub(pd1 pd1Var) {
-            this.mCarAudioCallback = pd1Var;
+        public CarAudioCallbackStub(jd1 jd1Var) {
+            this.mCarAudioCallback = jd1Var;
         }
     }
 

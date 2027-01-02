@@ -1,251 +1,316 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.R;
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import java.util.Arrays;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_keyboard;
+import android.text.SpannableStringBuilder;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class kq0 {
-    public final Runnable a;
-    public boolean b;
-    public float c;
-    public int d;
-    public float e;
-    public int f;
-    public int g;
-    public ore h;
-    public TL_keyboard.KeyboardInlineButton i;
-    public wr0 j;
-    public ur0 k;
-    public boolean l;
-    public boolean m;
-    private final Path n = new Path();
-    public final Paint o = new Paint(1);
-    public final RectF p = new RectF();
-    public final float[] q = new float[8];
-    public ge6 r;
-    public rq9 s;
-    public Drawable t;
-    public en u;
-    public boolean v;
-    public float w;
-    public ValueAnimator x;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public abstract class kq0 extends FrameLayout {
+    public final Paint a;
+    public final Paint b;
+    public final un c;
+    public final tm d;
+    public yq e;
+    public final iq0[] f;
+    public iq0 h;
+    public xjf n;
+    public Runnable r;
 
-    public kq0(Runnable runnable) {
-        this.a = runnable;
+    public kq0(Context context, ave aveVar) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        q33 q33Var = q33.h;
+        this.c = new un(this, 0L, 320L, q33Var);
+        this.d = new tm(this, 320L, q33Var, 0);
+        yq yqVar = new yq((byte) 2, false);
+        yqVar.c = new jq0();
+        yqVar.d = new jq0();
+        this.e = yqVar;
+        this.f = new iq0[]{new iq0(this), new iq0(this)};
+        setWillNotDraw(false);
+        paint2.setColor(eve.q1(0.1f, -16777216));
+        yq yqVar2 = this.e;
+        int u0 = eve.u0(eve.X5, aveVar);
+        yqVar2.b = u0;
+        paint.setColor(u0);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:57:0x028d  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x02a7  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x02c6  */
-    /* JADX WARN: Removed duplicated region for block: B:69:0x02e6  */
-    /* JADX WARN: Removed duplicated region for block: B:90:0x0290  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean a(Canvas canvas, RectF rectF, boolean z, boolean z2, boolean z3, wue wueVar, qca qcaVar) {
+    public static void b(wo woVar, jq0 jq0Var, boolean z) {
+        woVar.a();
+        if (jq0Var.f == 0) {
+            woVar.t(jq0Var.e, z, true);
+            return;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) "* ");
+        spannableStringBuilder.append((CharSequence) jq0Var.e);
+        spannableStringBuilder.setSpan(new pn(jq0Var.f, 1.4f, woVar.a.getFontMetricsInt()), 0, 1, 33);
+        woVar.t(spannableStringBuilder, z, true);
+    }
+
+    public final iq0 a(float f, float f2) {
+        int i = 0;
+        while (true) {
+            iq0[] iq0VarArr = this.f;
+            if (i >= iq0VarArr.length) {
+                return null;
+            }
+            yq yqVar = this.e;
+            jq0 jq0Var = (jq0) (i == 0 ? yqVar.c : yqVar.d);
+            if (iq0VarArr[i].a.contains(f, f2) && jq0Var.a && jq0Var.b) {
+                return iq0VarArr[i];
+            }
+            i++;
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        af1 af1Var;
         float f;
-        float b = b();
-        canvas.save();
-        if (b != 1.0f) {
-            canvas.scale(b, b, rectF.centerX(), rectF.centerY());
-        }
-        float M = pm.M(Math.min(6.75f, oia.U0));
-        float[] fArr = this.q;
-        Arrays.fill(fArr, M);
-        if (z3) {
-            Arrays.fill(fArr, pm.M(oia.U0));
-        } else if ((this.g & 9) == 9) {
-            float M2 = pm.M(oia.U0);
-            fArr[7] = M2;
-            fArr[6] = M2;
-        }
-        if ((this.g & 10) == 10) {
-            float M3 = pm.M(oia.U0);
-            fArr[5] = M3;
-            fArr[4] = M3;
-        }
-        this.n.rewind();
-        this.n.addRoundRect(rectF, fArr, Path.Direction.CW);
-        boolean z4 = true;
-        canvas.drawPath(this.n, qcaVar.b(1.0f, 1));
-        ur0 ur0Var = this.k;
-        int a = ur0Var != null ? ur0Var.a() : 1;
-        if (a != 1) {
-            int F = qp8.F(a);
-            Paint paint = this.o;
-            if (F == 1) {
-                paint.setColor(ave.q1(0.7f, ave.u0(ave.Ml, wueVar)));
-            } else if (F == 2) {
-                paint.setColor(ave.q1(0.7f, ave.u0(ave.Ol, wueVar)));
-            } else if (F == 3) {
-                paint.setColor(ave.q1(0.7f, ave.u0(ave.Nl, wueVar)));
-            }
-            canvas.drawPath(this.n, paint);
-        }
-        canvas.save();
-        canvas.clipPath(this.n);
-        ge6 ge6Var = this.r;
-        if (z) {
-            if (ge6Var == null) {
-                ge6 ge6Var2 = new ge6();
-                this.r = ge6Var2;
-                ge6Var2.j(5.5f);
-                ge6 ge6Var3 = this.r;
-                ge6Var3.D = true;
-                ge6Var3.x.setStrokeWidth(pm.O(1.25f));
-            } else if (ge6Var.c() || this.r.d()) {
-                ge6 ge6Var4 = this.r;
-                ge6Var4.b = -1L;
-                ge6Var4.c = -1L;
-            }
-        } else if (ge6Var != null && !ge6Var.d() && !this.r.c()) {
-            this.r.a();
-        }
-        ge6 ge6Var5 = this.r;
-        int i = ws7.d4;
-        if (ge6Var5 == null || !(z || ge6Var5.d())) {
-            z4 = false;
-        } else {
-            RectF rectF2 = this.p;
-            rectF2.set(rectF);
-            rectF2.inset(pm.O(0.625f), pm.O(0.625f));
-            this.r.i(fArr);
-            this.r.e(rectF2);
-            if (z3) {
-                int i2 = ave.Ba;
-                ave.q1(0.125f, ave.u0(i2, wueVar));
-                int u0 = ave.u0(i2, wueVar);
-                this.r.g(ave.q1(0.03f, u0), ave.q1(0.07f, u0), ave.q1(0.12f, u0), ave.q1(0.28f, u0));
-            } else {
-                int u02 = ave.u0(ave.Yc, wueVar);
-                this.r.g(ave.q1(1.0f, u02), ave.q1(2.5f, u02), ave.q1(3.0f, u02), ave.q1(10.0f, u02));
-            }
-            this.r.setAlpha(ws7.d4);
-            this.r.draw(canvas);
-        }
-        rq9 rq9Var = this.s;
-        if (rq9Var != null) {
-            rq9Var.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-            this.s.setAlpha(ws7.d4);
-            this.s.draw(canvas);
-        }
-        canvas.restore();
-        canvas.save();
-        float M4 = (this.t == null && this.u == null) ? 0 : pm.M(26.0f);
-        float x = vp1.x(rectF.width() - (this.h.j() + (this.t != null ? pm.M(4.0f) : 0)), M4, 2.0f, rectF.left);
-        if (this.u == null) {
-            f = 3.0f;
-            if (this.t != null) {
-                int centerY = (int) (rectF.centerY() - (pm.M(24.0f) / 2.0f));
-                int i3 = (int) x;
-                this.t.setBounds(i3, centerY, pm.M(24.0f) + i3, pm.M(24.0f) + centerY);
-                Drawable drawable = this.t;
-                if (this.m) {
-                    i = 128;
+        float f2;
+        qh2 qh2Var;
+        float f3;
+        float f4;
+        float f5;
+        float f6;
+        kq0 kq0Var;
+        km9 km9Var;
+        int i;
+        kq0 kq0Var2 = this;
+        float height = kq0Var2.getHeight() - kq0Var2.c.f(false, kq0Var2.getTotalHeight());
+        canvas.drawRect(0.0f, height - 1.0f, kq0Var2.getWidth(), height, kq0Var2.b);
+        int a = kq0Var2.d.a(kq0Var2.e.b, false);
+        Paint paint = kq0Var2.a;
+        paint.setColor(a);
+        canvas.drawRect(0.0f, height, kq0Var2.getWidth(), kq0Var2.getHeight(), paint);
+        float f7 = height;
+        String str = ((jq0) kq0Var2.e.d).i;
+        iq0[] iq0VarArr = kq0Var2.f;
+        int i2 = 1;
+        int i3 = iq0VarArr[1].b.c < iq0VarArr[0].b.c ? 1 : 0;
+        int i4 = i3;
+        while (true) {
+            if (i3 != 0) {
+                if (i4 < 0) {
+                    return;
                 }
-                drawable.setAlpha(i);
-                this.t.draw(canvas);
-            }
-            this.h.p = Math.max(1.0f, (rectF.width() - pm.M(15.0f)) - M4);
-            this.h.f(canvas, x, rectF.centerY(), !this.m ? 0.5f : 1.0f);
-            canvas.restore();
-            TL_keyboard.TL_inlineButtonTypeUrl tL_inlineButtonTypeUrl = (TL_keyboard.TL_inlineButtonTypeUrl) jvd.a(this.i, TL_keyboard.TL_inlineButtonTypeUrl.class);
-            int M5 = pm.M(f);
-            if (z3) {
-                M5 = Math.max(M5, Math.round(pm.O(1.5f) + (pm.M(oia.U0) * 0.29289323f)));
-            }
-            if (this.j == null) {
-                if (this.m) {
-                    Drawable S0 = ave.S0("drawableBotLock", wueVar);
-                    bh0.r(S0, (((int) rectF.right) - M5) - S0.getIntrinsicWidth(), rectF.top + M5);
-                    S0.draw(canvas);
-                }
-            } else if (jvd.b(this.i)) {
-                Drawable S02 = ave.S0("drawableBotWebView", wueVar);
-                bh0.r(S02, (((int) rectF.right) - M5) - S02.getIntrinsicWidth(), rectF.top + M5);
-                S02.draw(canvas);
-            } else if (tL_inlineButtonTypeUrl != null) {
-                Drawable S03 = p96.r(tL_inlineButtonTypeUrl.url) ? ave.S0("drawableBotWebView", wueVar) : this.l ? ave.S0("drawable_botInvite", wueVar) : ave.S0("drawableBotLink", wueVar);
-                bh0.r(S03, (((int) rectF.right) - M5) - S03.getIntrinsicWidth(), rectF.top + M5);
-                S03.draw(canvas);
-            } else if (jvd.c(this.i, TL_keyboard.TL_inlineButtonTypeSwitchInline.class) || jvd.c(this.i, TL_keyboard.TL_buttonTypeRequestPeer.class)) {
-                Drawable S04 = ave.S0("drawableBotInline", wueVar);
-                bh0.r(S04, (((int) rectF.right) - M5) - S04.getIntrinsicWidth(), rectF.top + M5);
-                S04.draw(canvas);
-            } else if (jvd.c(this.i, TL_keyboard.TL_inlineButtonTypeBuy.class) && z2) {
-                bh0.r(ave.q4, zo6.A(2.0f, (int) rectF.right, M5) - ave.q4.getIntrinsicWidth(), rectF.top + pm.M(1.0f) + M5);
-                ave.q4.draw(canvas);
-            }
-            canvas.restore();
-            return z4;
-        }
-        int centerY2 = (int) (rectF.centerY() - (pm.M(20.0f) / 2.0f));
-        int i4 = (int) x;
-        f = 3.0f;
-        this.u.setBounds(i4, centerY2, pm.M(20.0f) + i4, pm.M(20.0f) + centerY2);
-        en enVar = this.u;
-        if (this.m) {
-            i = 128;
-        }
-        enVar.setAlpha(i);
-        this.u.draw(canvas);
-        x += M4;
-        this.h.p = Math.max(1.0f, (rectF.width() - pm.M(15.0f)) - M4);
-        this.h.f(canvas, x, rectF.centerY(), !this.m ? 0.5f : 1.0f);
-        canvas.restore();
-        TL_keyboard.TL_inlineButtonTypeUrl tL_inlineButtonTypeUrl2 = (TL_keyboard.TL_inlineButtonTypeUrl) jvd.a(this.i, TL_keyboard.TL_inlineButtonTypeUrl.class);
-        int M52 = pm.M(f);
-        if (z3) {
-        }
-        if (this.j == null) {
-        }
-        canvas.restore();
-        return z4;
-    }
-
-    public final float b() {
-        if (this.v) {
-            float f = this.w;
-            if (f != 1.0f) {
-                float min = (Math.min(40.0f, 1000.0f / pm.r) / 100.0f) + f;
-                this.w = min;
-                this.w = Utilities.i(min, 1.0f, 0.0f);
-                this.a.run();
-            }
-        }
-        return of4.A(1.0f, this.w, 0.04f, 0.96f);
-    }
-
-    public final void c(boolean z) {
-        ValueAnimator valueAnimator;
-        if (this.v != z) {
-            this.v = z;
-            this.a.run();
-            if (z && (valueAnimator = this.x) != null) {
-                valueAnimator.removeAllListeners();
-                this.x.cancel();
-            }
-            if (z) {
+            } else if (i4 > i2) {
                 return;
             }
-            float f = this.w;
-            if (f != 0.0f) {
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
-                this.x = ofFloat;
-                ofFloat.addUpdateListener(new f0(this, (byte) 18));
-                this.x.addListener(new g0(this, (byte) 25));
-                c50.p(2.0f, this.x);
-                this.x.setDuration(350L);
-                this.x.start();
+            iq0 iq0Var = iq0VarArr[i4];
+            yq yqVar = kq0Var2.e;
+            jq0 jq0Var = (jq0) (i4 == 0 ? yqVar.c : yqVar.d);
+            un unVar = iq0Var.b;
+            af1 af1Var2 = iq0Var.p;
+            Paint paint2 = iq0Var.k;
+            km9 km9Var2 = iq0Var.n;
+            qh2 qh2Var2 = iq0Var.o;
+            tm tmVar = iq0Var.g;
+            wo woVar = iq0Var.l;
+            iq0[] iq0VarArr2 = iq0VarArr;
+            RectF rectF = iq0Var.a;
+            float f8 = f7;
+            float e = unVar.e(jq0Var.a);
+            boolean z = jq0Var.a;
+            int i5 = i3;
+            un unVar2 = iq0Var.c;
+            int i6 = i4;
+            if (z) {
+                yq yqVar2 = kq0Var2.e;
+                af1Var = af1Var2;
+                if (((jq0) yqVar2.d).a && ((jq0) yqVar2.c).a) {
+                    f = (!"left".equalsIgnoreCase(str) ? !(!"right".equalsIgnoreCase(str) || i6 == 0) : i6 == 0) ? 0 : 1;
+                } else {
+                    f = 0.0f;
+                }
+                f2 = unVar2.f(false, f);
+            } else {
+                f2 = unVar2.c;
+                af1Var = af1Var2;
+            }
+            boolean z2 = jq0Var.a;
+            un unVar3 = iq0Var.d;
+            if (z2) {
+                yq yqVar3 = kq0Var2.e;
+                qh2Var = qh2Var2;
+                if (((jq0) yqVar3.d).a && ((jq0) yqVar3.c).a) {
+                    f3 = (!"top".equalsIgnoreCase(str) ? !(!"bottom".equalsIgnoreCase(str) || i6 == 0) : i6 == 0) ? 0 : 1;
+                } else {
+                    f3 = 0.0f;
+                }
+                f4 = unVar3.f(false, f3);
+            } else {
+                f4 = unVar3.c;
+                qh2Var = qh2Var2;
+            }
+            boolean z3 = jq0Var.a;
+            un unVar4 = iq0Var.e;
+            if (z3) {
+                yq yqVar4 = kq0Var2.e;
+                f5 = unVar4.f(false, (((jq0) yqVar4.d).a && ((jq0) yqVar4.c).a && ("left".equalsIgnoreCase(str) || "right".equalsIgnoreCase(str))) ? 0.0f : 1.0f);
+            } else {
+                f5 = unVar4.c;
+            }
+            float V1 = pm.V1((getWidth() - pm.M(26.0f)) / 2.0f, getWidth() - pm.M(16.0f), f5);
+            float M = pm.M(44.0f);
+            float f9 = V1 / 2.0f;
+            float V12 = pm.V1(pm.M(8.0f), ((getWidth() - pm.M(26.0f)) / 2.0f) + pm.M(18.0f), f2) + f9;
+            float f10 = M / 2.0f;
+            float Y1 = f8 + pm.Y1(f4, pm.M(7.0f), pm.M(58.0f)) + f10;
+            rectF.set(V12 - f9, Y1 - f10, f9 + V12, f10 + Y1);
+            float e2 = iq0Var.h.e(jq0Var.c);
+            float e3 = iq0Var.i.e(jq0Var.d);
+            canvas.save();
+            float V13 = pm.V1(0.7f, 1.0f, e) * iq0Var.j.a(0.02f);
+            canvas.scale(V13, V13, V12, Y1);
+            paint2.setColor(eve.q1(e, iq0Var.f.a(jq0Var.g, false)));
+            canvas.drawRoundRect(rectF, pm.M(9.0f), pm.M(9.0f), paint2);
+            if (e2 < 1.0f) {
+                canvas.save();
+                float f11 = 1.0f - e2;
+                float V14 = pm.V1(0.75f, 1.0f, f11);
+                canvas.scale(V14, V14, V12, Y1);
+                canvas.translate(0.0f, pm.M(-10.0f) * e2);
+                float f12 = f11 * e;
+                int q1 = eve.q1(f12, tmVar.a(jq0Var.h, false));
+                if (woVar.a0 != q1) {
+                    woVar.a0 = q1;
+                    woVar.b0 = new PorterDuffColorFilter(q1, PorterDuff.Mode.SRC_IN);
+                }
+                woVar.u(eve.q1(f12, tmVar.a(jq0Var.h, false)));
+                woVar.p(rectF);
+                woVar.draw(canvas);
+                canvas.restore();
+            }
+            if (e2 > 0.0f) {
+                canvas.save();
+                float V15 = pm.V1(0.75f, 1.0f, e2);
+                canvas.scale(V15, V15, V12, Y1);
+                canvas.translate(0.0f, (1.0f - e2) * pm.M(10.0f));
+                qh2 qh2Var3 = qh2Var;
+                qh2Var3.b(eve.q1(e2 * e, tmVar.a(jq0Var.h, false)));
+                qh2Var3.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+                qh2Var3.draw(canvas);
+                canvas.restore();
+                f6 = 0.0f;
+            } else {
+                f6 = 0.0f;
+            }
+            if (e3 > f6) {
+                int q12 = eve.q1(e * e3, tmVar.a(jq0Var.h, false));
+                af1 af1Var3 = af1Var;
+                af1Var3.b(q12, 64);
+                kq0Var = this;
+                af1Var3.a(pm.M(8.0f), canvas, rectF, kq0Var);
+            } else {
+                kq0Var = this;
+            }
+            if (iq0Var.m != eve.q1(0.15f, jq0Var.h)) {
+                int q13 = eve.q1(0.15f, jq0Var.h);
+                iq0Var.m = q13;
+                km9Var = km9Var2;
+                i = 1;
+                eve.G1(km9Var, q13, true);
+            } else {
+                km9Var = km9Var2;
+                i = 1;
+            }
+            km9Var.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+            km9Var.draw(canvas);
+            canvas.restore();
+            i4 = i6 + (i5 != 0 ? -1 : i);
+            kq0Var2 = kq0Var;
+            i2 = i;
+            iq0VarArr = iq0VarArr2;
+            f7 = f8;
+            i3 = i5;
+        }
+    }
+
+    public float getAnimatedTotalHeight() {
+        return this.c.c;
+    }
+
+    public int getTotalHeight() {
+        yq yqVar = this.e;
+        boolean z = ((jq0) yqVar.c).a;
+        int i = (z || ((jq0) yqVar.d).a) ? 1 : 0;
+        if (z) {
+            jq0 jq0Var = (jq0) yqVar.d;
+            if (jq0Var.a && ("top".equalsIgnoreCase(jq0Var.i) || "bottom".equalsIgnoreCase(((jq0) this.e.d).i))) {
+                i++;
             }
         }
+        if (i == 0) {
+            return 0;
+        }
+        return i == 1 ? pm.M(58.0f) : pm.M(109.0f);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(109.0f) + 1, TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        xjf xjfVar;
+        if (motionEvent.getAction() == 0) {
+            iq0 a = a(motionEvent.getX(), motionEvent.getY());
+            this.h = a;
+            if (a != null) {
+                a.j.c(true);
+                this.h.n.setHotspot(motionEvent.getX(), motionEvent.getY());
+                this.h.n.setState(new int[]{R.attr.state_pressed, R.attr.state_enabled});
+            }
+        } else if ((motionEvent.getAction() == 1 || motionEvent.getAction() == 3) && this.h != null) {
+            if (motionEvent.getAction() == 1) {
+                iq0 a2 = a(motionEvent.getX(), motionEvent.getY());
+                iq0 iq0Var = this.h;
+                if (a2 == iq0Var && (xjfVar = this.n) != null) {
+                    xjfVar.a(Boolean.valueOf(iq0Var == this.f[0]));
+                }
+            }
+            this.h.j.c(false);
+            this.h.n.setState(new int[0]);
+            this.h = null;
+        }
+        return this.h != null;
+    }
+
+    public void setOnButtonClickListener(xjf xjfVar) {
+        this.n = xjfVar;
+    }
+
+    public void setOnResizeListener(Runnable runnable) {
+        this.r = runnable;
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        iq0[] iq0VarArr = this.f;
+        iq0 iq0Var = iq0VarArr[0];
+        if (iq0Var.n != drawable && iq0Var.o != drawable) {
+            iq0 iq0Var2 = iq0VarArr[1];
+            if (iq0Var2.n != drawable && iq0Var2.o != drawable && !super.verifyDrawable(drawable)) {
+                return false;
+            }
+        }
+        return true;
     }
 }

@@ -1,39 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class pib implements nib {
-    public final Object a = new Object();
-    public volatile nib b;
-    public Object c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-    public pib(nib nibVar) {
-        this.b = nibVar;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class pib extends jib {
+    public String url;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "buttonTypeSimpleWebView";
     }
 
-    @Override // nib
-    public final Object get() {
-        if (this.b != null) {
-            synchronized (this.a) {
-                if (this.b != null) {
-                    Object obj = this.b.get();
-                    this.c = obj;
-                    this.b = null;
-                    return obj;
-                }
-            }
-        }
-        return this.c;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.url = inputSerializedData.readString(z);
     }
 
-    public final String toString() {
-        Object obj = this.b;
-        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
-        if (obj == null) {
-            obj = "<supplier that returned " + this.c + ">";
-        }
-        sb.append(obj);
-        sb.append(")");
-        return sb.toString();
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1072014982);
+        outputSerializedData.writeString(this.url);
     }
 }

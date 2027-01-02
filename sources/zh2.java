@@ -1,48 +1,32 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.List;
-import org.json.JSONArray;
-import org.json.JSONObject;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class zh2 {
-    public final ArrayList a;
+    public final byte a;
+    public final Method b;
 
-    public zh2(JSONArray jSONArray) {
-        ArrayList arrayList = new ArrayList();
-        if (jSONArray != null) {
-            for (int i = 0; i < jSONArray.length(); i++) {
-                JSONObject optJSONObject = jSONArray.optJSONObject(i);
-                if (optJSONObject != null) {
-                    arrayList.add(new xt8(optJSONObject));
-                }
-            }
+    /* JADX WARN: Multi-variable type inference failed */
+    public zh2(int i, Method method) {
+        this.a = i;
+        this.b = method;
+        method.setAccessible(true);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        this.a = arrayList;
+        if (!(obj instanceof zh2)) {
+            return false;
+        }
+        zh2 zh2Var = (zh2) obj;
+        return this.a == zh2Var.a && this.b.getName().equals(zh2Var.b.getName());
     }
 
-    public final synchronized List a() {
-        return DesugarCollections.unmodifiableList(new ArrayList(this.a));
-    }
-
-    public final yh2 b(int i) {
-        return (yh2) this.a.get(i);
-    }
-
-    public zh2(ArrayList arrayList) {
-        this.a = arrayList;
-    }
-
-    public zh2(yh2 yh2Var) {
-        ArrayList arrayList = new ArrayList(1);
-        this.a = arrayList;
-        arrayList.add(yh2Var);
-    }
-
-    public zh2() {
-        this.a = new ArrayList();
+    public final int hashCode() {
+        return this.b.getName().hashCode() + (this.a * 31);
     }
 }

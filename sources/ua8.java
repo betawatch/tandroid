@@ -1,54 +1,51 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class ua8 extends gp {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ xa8 c;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class ua8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xb8 b;
-
-    public /* synthetic */ ua8(xb8 xb8Var, byte b) {
-        this.a = b;
-        this.b = xb8Var;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        xa8 xa8Var;
-        Runnable runnable;
-        byte b = this.a;
-        xb8 xb8Var = this.b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ua8(xa8 xa8Var, byte b) {
+        super("thumbAnimationProgress", (byte) 0);
+        this.b = b;
         switch (b) {
-            case 0:
-                xb8Var.X2 = 0.0f;
-                xb8Var.V2.setAlpha(1.0f);
-                xb8Var.V2.setVisibility(8);
-                xb8Var.V2.k();
+            case 1:
+                this.c = xa8Var;
+                super("thumbImageVisibleProgress", (byte) 0);
                 break;
             default:
-                super.onAnimationEnd(animator);
-                xb8Var.r2.e();
-                xb8Var.l2 = xb8Var.S1;
-                wa8 wa8Var = xb8Var.F1;
-                if (wa8Var != null && (runnable = wa8Var.x) != null) {
-                    runnable.run();
-                    wa8Var.x = null;
-                }
-                if (xb8Var.o1 && !xb8Var.Z1) {
-                    efb efbVar = ((web) xb8Var.u1).d;
-                    if (efbVar.y) {
-                        efbVar.y = false;
-                        efbVar.U();
-                    }
-                }
-                if (!xb8Var.Z1 && (xa8Var = xb8Var.H2) != null) {
-                    xa8Var.setVisibility(8);
-                }
-                xb8Var.z2 = true;
-                xb8Var.invalidate();
+                this.c = xa8Var;
                 break;
+        }
+    }
+
+    @Override // gp
+    public final void c(Object obj, float f) {
+        byte b = this.b;
+        xa8 xa8Var = this.c;
+        switch (b) {
+            case 0:
+                xa8Var.r = f;
+                ((xa8) obj).invalidate();
+                break;
+            default:
+                xa8Var.n = f;
+                ((xa8) obj).invalidate();
+                break;
+        }
+    }
+
+    @Override // android.util.Property
+    public final Object get(Object obj) {
+        byte b = this.b;
+        xa8 xa8Var = this.c;
+        switch (b) {
+            case 0:
+                return Float.valueOf(xa8Var.r);
+            default:
+                return Float.valueOf(xa8Var.n);
         }
     }
 }

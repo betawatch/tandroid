@@ -1,31 +1,36 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gh4 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yh4 b;
+public final class gh4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ i32 b;
 
-    public /* synthetic */ gh4(yh4 yh4Var, byte b) {
-        this.a = b;
-        this.b = yh4Var;
+    public gh4(i32 i32Var) {
+        this.b = i32Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, jxb jxbVar) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        yh4 yh4Var = this.b;
+        i32 i32Var = this.b;
         switch (b) {
             case 0:
-                pm.h3(new hh4(yh4Var, tLObject, (byte) 2));
+                ((oh4) i32Var.d).p0.e();
                 break;
             default:
-                yh4Var.getClass();
-                pm.h3(new ih4(yh4Var, jxbVar, tLObject, (byte) 0));
+                fl4 fl4Var = i32Var.b;
+                fl4Var.setAlpha(1.0f);
+                k89.w0(fl4Var);
+                ((oh4) i32Var.d).b.removeView(fl4Var);
                 break;
         }
+    }
+
+    public gh4(i32 i32Var, k89 k89Var) {
+        this.b = i32Var;
     }
 }

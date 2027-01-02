@@ -1,25 +1,47 @@
 // default package
 
-import android.net.Uri;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class cnh {
-    public static Uri a(Uri uri) {
-        if (!uri.isHierarchical() || uri.getQueryParameter("CMCD") == null) {
-            return uri;
+public final class cnh extends tnh {
+    public final int d;
+    public final int e;
+
+    public cnh(byte[] bArr, int i, int i2) {
+        super(bArr);
+        tnh.n(i, i + i2, bArr.length);
+        this.d = i;
+        this.e = i2;
+    }
+
+    @Override // tnh
+    public final byte c(int i) {
+        int i2 = this.e;
+        if (((i2 - (i + 1)) | i) >= 0) {
+            return this.b[this.d + i];
         }
-        Uri.Builder buildUpon = uri.buildUpon();
-        buildUpon.clearQuery();
-        for (String str : uri.getQueryParameterNames()) {
-            if (!str.equals("CMCD")) {
-                Iterator<String> it = uri.getQueryParameters(str).iterator();
-                while (it.hasNext()) {
-                    buildUpon.appendQueryParameter(str, it.next());
-                }
-            }
+        if (i < 0) {
+            throw new ArrayIndexOutOfBoundsException(dja.j(i, "Index < 0: "));
         }
-        return buildUpon.build();
+        throw new ArrayIndexOutOfBoundsException(b50.h(i, i2, "Index > length: ", ", "));
+    }
+
+    @Override // tnh
+    public final byte g(int i) {
+        return this.b[this.d + i];
+    }
+
+    @Override // tnh
+    public final int h() {
+        return this.d;
+    }
+
+    @Override // tnh
+    public final int k() {
+        return this.e;
+    }
+
+    @Override // tnh
+    public final void l(int i, byte[] bArr) {
+        System.arraycopy(this.b, this.d, bArr, 0, i);
     }
 }

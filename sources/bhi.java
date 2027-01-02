@@ -1,112 +1,60 @@
 // default package
 
-import android.os.SystemClock;
+import android.content.Context;
+import com.google.android.gms.tasks.Task;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class bhi implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public final class bhi {
+    public static psg k;
+    public static final otg l;
+    public final String a;
+    public final String b;
+    public final pgi c;
+    public final dha d;
+    public final Task e;
+    public final Task f;
+    public final String g;
+    public final int h;
+    public final HashMap i = new HashMap();
+    public final HashMap j = new HashMap();
 
-    public /* synthetic */ bhi(xri xriVar, v5h v5hVar, long j) {
-        xii xiiVar = xii.b;
-        this.c = xriVar;
-        this.d = v5hVar;
-        this.b = j;
+    static {
+        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
+        objArr[0].getClass();
+        objArr[1].getClass();
+        l = new otg(objArr);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.b;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                hhi hhiVar = (hhi) obj2;
-                o2h o2hVar = (o2h) obj;
-                HashMap hashMap = hhiVar.j;
-                m6i m6iVar = m6i.f;
-                if (!hashMap.containsKey(m6iVar)) {
-                    sp2 sp2Var = new sp2((byte) 2);
-                    blg blgVar = new blg();
-                    if (!sp2Var.isEmpty()) {
-                        h58.d();
-                        throw null;
-                    }
-                    blgVar.c = sp2Var;
-                    hashMap.put(m6iVar, blgVar);
-                }
-                blg blgVar2 = (blg) hashMap.get(m6iVar);
-                Long valueOf = Long.valueOf(j);
-                sp2 sp2Var2 = blgVar2.c;
-                Collection collection = (Collection) sp2Var2.get(o2hVar);
-                if (collection == null) {
-                    ArrayList arrayList = new ArrayList(3);
-                    if (!arrayList.add(valueOf)) {
-                        xi7.j("New Collection violated the Collection spec");
-                        return;
-                    } else {
-                        blgVar2.d++;
-                        sp2Var2.put(o2hVar, arrayList);
-                    }
-                } else if (collection.add(valueOf)) {
-                    blgVar2.d++;
-                }
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                if (hhiVar.c(m6iVar, elapsedRealtime)) {
-                    hhiVar.i.put(m6iVar, Long.valueOf(elapsedRealtime));
-                    emg.a(1, new cgg(hhiVar, (byte) 11));
-                    return;
-                }
-                return;
-            default:
-                xri xriVar = (xri) obj2;
-                xii xiiVar = xii.R1;
-                v5h v5hVar = (v5h) obj;
-                HashMap hashMap2 = xriVar.j;
-                if (!hashMap2.containsKey(xiiVar)) {
-                    sp2 sp2Var3 = new sp2((byte) 1);
-                    avi aviVar = new avi();
-                    if (!sp2Var3.isEmpty()) {
-                        h58.d();
-                        throw null;
-                    }
-                    aviVar.c = sp2Var3;
-                    hashMap2.put(xiiVar, aviVar);
-                }
-                avi aviVar2 = (avi) hashMap2.get(xiiVar);
-                Long valueOf2 = Long.valueOf(j);
-                sp2 sp2Var4 = aviVar2.c;
-                Collection collection2 = (Collection) sp2Var4.get(v5hVar);
-                if (collection2 == null) {
-                    ArrayList arrayList2 = new ArrayList(3);
-                    if (!arrayList2.add(valueOf2)) {
-                        xi7.j("New Collection violated the Collection spec");
-                        return;
-                    }
-                    sp2Var4.put(v5hVar, arrayList2);
-                } else {
-                    collection2.add(valueOf2);
-                }
-                long elapsedRealtime2 = SystemClock.elapsedRealtime();
-                if (xriVar.d(xiiVar, elapsedRealtime2)) {
-                    xriVar.i.put(xiiVar, Long.valueOf(elapsedRealtime2));
-                    emg.a(1, new cgg(xriVar));
-                    return;
-                }
-                return;
-        }
+    public bhi(Context context, dha dhaVar, pgi pgiVar) {
+        this.a = context.getPackageName();
+        this.b = um2.a(context);
+        this.d = dhaVar;
+        this.c = pgiVar;
+        qii.o();
+        this.g = "play-services-mlkit-image-labeling";
+        pk6.u();
+        this.e = pk6.C(new rh7(this, (byte) 7));
+        pk6.u();
+        dhaVar.getClass();
+        this.f = pk6.C(new kai(dhaVar, (byte) 2));
+        otg otgVar = l;
+        this.h = otgVar.containsKey("play-services-mlkit-image-labeling") ? lt3.d(context, (String) otgVar.get("play-services-mlkit-image-labeling"), false) : -1;
     }
 
-    public /* synthetic */ bhi(hhi hhiVar, o2h o2hVar, long j) {
-        this.c = hhiVar;
-        this.d = o2hVar;
-        this.b = j;
+    public static long a(ArrayList arrayList, double d) {
+        return ((Long) arrayList.get(Math.max(((int) Math.ceil((d / 100.0d) * arrayList.size())) - 1, 0))).longValue();
+    }
+
+    public final String b() {
+        Task task = this.e;
+        return task.isSuccessful() ? (String) task.getResult() : e46.c.a(this.g);
+    }
+
+    public final boolean c(f6i f6iVar, long j) {
+        HashMap hashMap = this.i;
+        return hashMap.get(f6iVar) == null || j - ((Long) hashMap.get(f6iVar)).longValue() > 30000;
     }
 }

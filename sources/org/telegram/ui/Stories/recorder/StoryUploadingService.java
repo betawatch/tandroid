@@ -6,23 +6,23 @@ import android.content.Intent;
 import android.os.IBinder;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public class StoryUploadingService extends Service implements ss7 {
-    public jt7 a;
+public class StoryUploadingService extends Service implements fq7 {
+    public wq7 a;
     public String b;
     public float c;
     public int d = -1;
 
     public StoryUploadingService() {
-        ws7.e().a(this, ws7.K5);
+        jq7.e().a(this, jq7.K5);
     }
 
-    @Override // ss7
+    @Override // fq7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         String str;
-        if (i != ws7.J5) {
-            if (i == ws7.K5 && (str = this.b) != null && str.equals((String) objArr[0])) {
+        if (i != jq7.J5) {
+            if (i == jq7.K5 && (str = this.b) != null && str.equals((String) objArr[0])) {
                 stopSelf();
                 return;
             }
@@ -34,16 +34,16 @@ public class StoryUploadingService extends Service implements ss7 {
         }
         float floatValue = ((Float) objArr[1]).floatValue();
         this.c = floatValue;
-        jt7 jt7Var = this.a;
+        wq7 wq7Var = this.a;
         int round = Math.round(floatValue * 100.0f);
         boolean z = this.c <= 0.0f;
-        jt7Var.n = (byte) 100;
-        jt7Var.o = round;
-        jt7Var.p = z;
+        wq7Var.n = (byte) 100;
+        wq7Var.o = round;
+        wq7Var.p = z;
         try {
-            new bu7(a.b).e(null, 33, this.a.b());
+            new or7(a.b).e(null, 33, this.a.b());
         } catch (Throwable th) {
-            qe4.g(th, true);
+            xc4.g(th, true);
         }
     }
 
@@ -59,73 +59,73 @@ public class StoryUploadingService extends Service implements ss7 {
             stopForeground(true);
         } catch (Exception unused) {
         }
-        new bu7(a.b).b(33, null);
-        ws7.e().n(this, ws7.K5);
-        ws7.f(this.d).n(this, ws7.J5);
-        if (n21.a) {
-            qe4.b("upload story destroy");
+        new or7(a.b).b(33, null);
+        jq7.e().n(this, jq7.K5);
+        jq7.f(this.d).n(this, jq7.J5);
+        if (i21.a) {
+            xc4.b("upload story destroy");
         }
     }
 
     @Override // android.app.Service
     public final int onStartCommand(Intent intent, int i, int i2) {
-        int i3 = ws7.J5;
+        int i3 = jq7.J5;
         this.b = intent.getStringExtra("path");
         int i4 = this.d;
-        int intExtra = intent.getIntExtra("currentAccount", zhf.w0);
+        int intExtra = intent.getIntExtra("currentAccount", yhf.w0);
         this.d = intExtra;
-        if (!zhf.q(intExtra)) {
+        if (!yhf.q(intExtra)) {
             stopSelf();
             return 2;
         }
         if (i4 != this.d) {
             if (i4 != -1) {
-                ws7.f(i4).n(this, i3);
+                jq7.f(i4).n(this, i3);
             }
             int i5 = this.d;
             if (i5 != -1) {
-                ws7.f(i5).a(this, i3);
+                jq7.f(i5).a(this, i3);
             }
         }
         if (this.b == null) {
             stopSelf();
             return 2;
         }
-        if (n21.a) {
-            qe4.b("start upload story");
+        if (i21.a) {
+            xc4.b("start upload story");
         }
         if (this.a == null) {
-            vu7.c();
-            jt7 jt7Var = new jt7(a.b, null);
-            this.a = jt7Var;
-            jt7Var.F.icon = R.drawable.stat_sys_upload;
-            jt7Var.F.when = System.currentTimeMillis();
-            jt7 jt7Var2 = this.a;
-            jt7Var2.y = vu7.n0;
-            jt7Var2.e(rf6.M0(org.telegram.messenger.beta.R.string.AppName, null));
-            this.a.k(rf6.M0(2131743865, null));
-            this.a.d(rf6.M0(2131743865, null));
+            is7.c();
+            wq7 wq7Var = new wq7(a.b, null);
+            this.a = wq7Var;
+            wq7Var.F.icon = R.drawable.stat_sys_upload;
+            wq7Var.F.when = System.currentTimeMillis();
+            wq7 wq7Var2 = this.a;
+            wq7Var2.y = is7.n0;
+            wq7Var2.e(md6.M0(org.telegram.messenger.beta.R.string.AppName, null));
+            this.a.k(md6.M0(2131743803, null));
+            this.a.d(md6.M0(2131743803, null));
         }
         this.c = 0.0f;
-        jt7 jt7Var3 = this.a;
-        jt7Var3.n = (byte) 100;
-        jt7Var3.o = 0;
-        jt7Var3.p = false;
+        wq7 wq7Var3 = this.a;
+        wq7Var3.n = (byte) 100;
+        wq7Var3.o = 0;
+        wq7Var3.p = false;
         try {
-            startForeground(33, jt7Var3.b());
+            startForeground(33, wq7Var3.b());
         } catch (Throwable th) {
-            qe4.g(th, true);
+            xc4.g(th, true);
         }
         try {
-            new bu7(a.b).e(null, 33, this.a.b());
+            new or7(a.b).e(null, 33, this.a.b());
         } catch (Throwable th2) {
-            qe4.g(th2, true);
+            xc4.g(th2, true);
         }
         return 2;
     }
 
     public final void onTimeout(int i, int i2) {
-        qe4.b("StoryUploadingService timeout, type = " + i2);
+        xc4.b("StoryUploadingService timeout, type = " + i2);
         try {
             stopForeground(true);
         } catch (Throwable unused) {

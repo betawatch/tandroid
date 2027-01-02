@@ -1,13 +1,10 @@
 // default package
 
-import android.os.Build;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class r0h {
-    public static final int a;
-
-    static {
-        a = Build.VERSION.SDK_INT >= 31 ? 33554432 : 0;
+public final class r0h extends nh7 implements xbb {
+    @Override // kx7
+    public final a94[] a() {
+        return new a94[]{lx7.c};
     }
 }

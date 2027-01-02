@@ -1,42 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class cc0 extends bp7 {
-    public final ap7 a;
-    public final zo7 b;
+public final class cc0 {
+    public final long a;
+    public final pc0 b;
+    public final nb0 c;
 
-    public cc0(ap7 ap7Var, zo7 zo7Var) {
-        this.a = ap7Var;
-        this.b = zo7Var;
+    public cc0(long j, pc0 pc0Var, nb0 nb0Var) {
+        this.a = j;
+        this.b = pc0Var;
+        this.c = nb0Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof bp7) {
-            bp7 bp7Var = (bp7) obj;
-            ap7 ap7Var = this.a;
-            if (ap7Var != null ? ap7Var.equals(((cc0) bp7Var).a) : ((cc0) bp7Var).a == null) {
-                zo7 zo7Var = this.b;
-                cc0 cc0Var = (cc0) bp7Var;
-                if (zo7Var != null ? zo7Var.equals(cc0Var.b) : cc0Var.b == null) {
-                    return true;
-                }
-            }
+        if (!(obj instanceof cc0)) {
+            return false;
         }
-        return false;
+        cc0 cc0Var = (cc0) obj;
+        return this.a == cc0Var.a && this.b.equals(cc0Var.b) && this.c.equals(cc0Var.c);
     }
 
     public final int hashCode() {
-        ap7 ap7Var = this.a;
-        int hashCode = ((ap7Var == null ? 0 : ap7Var.hashCode()) ^ 1000003) * 1000003;
-        zo7 zo7Var = this.b;
-        return hashCode ^ (zo7Var != null ? zo7Var.hashCode() : 0);
+        long j = this.a;
+        return ((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
     }
 
     public final String toString() {
-        return "NetworkConnectionInfo{networkType=" + this.a + ", mobileSubtype=" + this.b + "}";
+        return "PersistedEvent{id=" + this.a + ", transportContext=" + this.b + ", event=" + this.c + "}";
     }
 }

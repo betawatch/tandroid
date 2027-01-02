@@ -1,33 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class mm6 {
-    public final int a;
-    public final int b;
+import java.util.HashMap;
 
-    public mm6(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class mm6 {
+    public byte a;
+    public String b;
+    public tbb e;
+    public float c = 0.0f;
+    public float d = 24.0f;
+    public boolean f = true;
+    public final HashMap g = new HashMap();
+
+    public final int a(String str, by4 by4Var, int i) {
+        nbb d;
+        tbb tbbVar = (tbb) this.g.get(str);
+        if (tbbVar != null) {
+            Object c = tbbVar.c(by4Var);
+            if (c instanceof nbb) {
+                return ((nbb) c).a;
+            }
+            if ((c instanceof String) && (d = tbb.d((String) c)) != null) {
+                return d.a;
+            }
+        }
+        return i;
     }
 
-    public abstract byte[] a();
+    public final float b(String str, by4 by4Var, float f) {
+        tbb tbbVar = (tbb) this.g.get(str);
+        return tbbVar == null ? f : tbb.f(tbbVar.c(by4Var), f);
+    }
 
-    public abstract byte[] b(int i, byte[] bArr);
-
-    public final String toString() {
-        int i = this.a;
-        byte[] bArr = new byte[i];
-        int i2 = this.b;
-        StringBuilder sb = new StringBuilder((i + 1) * i2);
-        for (int i3 = 0; i3 < i2; i3++) {
-            bArr = b(i3, bArr);
-            for (int i4 = 0; i4 < i; i4++) {
-                int i5 = bArr[i4] & 255;
-                sb.append(i5 < 64 ? '#' : i5 < 128 ? '+' : i5 < 192 ? '.' : ' ');
+    public final String c(String str, by4 by4Var, String str2) {
+        tbb tbbVar = (tbb) this.g.get(str);
+        if (tbbVar != null) {
+            Object c = tbbVar.c(by4Var);
+            String g = c == null ? null : tbb.g(c);
+            if (g != null) {
+                return g;
             }
-            sb.append('\n');
         }
-        return sb.toString();
+        return str2;
     }
 }

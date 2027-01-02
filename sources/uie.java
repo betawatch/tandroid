@@ -1,50 +1,49 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
 public final class uie extends TLMethod {
-    public d4c credentials;
-    public int flags;
-    public long form_id;
-    public g2c invoice;
-    public String requested_info_id;
-    public String shipping_option_id;
-    public long tip_amount;
+    private int flags;
+    public int limit;
+    public String offset;
+    public boolean order_by_date;
+    public boolean order_by_revenue;
+    public r2c peer;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return oqd.a(inputSerializedData, i, z);
+        bsd bsdVar;
+        if (-1261053863 != i) {
+            bsdVar = null;
+        } else {
+            bsdVar = new bsd();
+            bsdVar.suggested_bots = new ArrayList<>();
+            bsdVar.users = new ArrayList<>();
+        }
+        return (bsd) TLObject.TLdeserialize("payments.suggestedStarRefBots", bsdVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "payments.sendPaymentForm";
+        return "payments.getSuggestedStarRefBots";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(755192367);
-        int flag = TLObject.setFlag(this.flags, 1, this.requested_info_id != null);
+        outputSerializedData.writeInt32(225134839);
+        int flag = TLObject.setFlag(this.flags, 1, this.order_by_revenue);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.shipping_option_id != null);
+        int flag2 = TLObject.setFlag(flag, 2, this.order_by_date);
         this.flags = flag2;
         outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeInt64(this.form_id);
-        this.invoice.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.requested_info_id);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.shipping_option_id);
-        }
-        this.credentials.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeInt64(this.tip_amount);
-        }
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

@@ -1,7 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class wxf {
-    public static final op a = new op("Wallet.API", new iv5((byte) 12), new mp());
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class wxf implements fq7 {
+    @Override // fq7
+    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
+    }
 }

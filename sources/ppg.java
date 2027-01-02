@@ -1,61 +1,61 @@
 // default package
 
-import android.os.Parcel;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ppg implements fe9 {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ psg b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ ie9 d;
+public final class ppg implements Iterator {
+    public final /* synthetic */ byte a;
+    public Iterator b;
 
-    public /* synthetic */ ppg(psg psgVar, ie9 ie9Var, String str) {
-        this.b = psgVar;
-        this.d = ie9Var;
-        this.c = str;
-    }
-
-    @Override // fe9
-    public final void accept(Object obj, Object obj2) {
-        byte b = this.a;
-        ie9 ie9Var = this.d;
-        String str = this.c;
-        psg psgVar = this.b;
-        qui quiVar = (qui) obj;
-        TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
+    public ppg(Iterator it, byte b) {
+        this.a = b;
         switch (b) {
-            case 0:
-                z6i.j("Not active connection", psgVar.G != 1);
-                if (ie9Var != null) {
-                    pkg pkgVar = (pkg) quiVar.k();
-                    Parcel R = pkgVar.R();
-                    R.writeString(str);
-                    pkgVar.W(R, 12);
-                }
-                taskCompletionSource.setResult(null);
+            case 1:
+                it.getClass();
+                this.b = it;
                 break;
             default:
-                z6i.j("Not active connection", psgVar.G != 1);
-                pkg pkgVar2 = (pkg) quiVar.k();
-                Parcel R2 = pkgVar2.R();
-                R2.writeString(str);
-                pkgVar2.W(R2, 12);
-                if (ie9Var != null) {
-                    pkg pkgVar3 = (pkg) quiVar.k();
-                    Parcel R3 = pkgVar3.R();
-                    R3.writeString(str);
-                    pkgVar3.W(R3, 11);
-                }
-                taskCompletionSource.setResult(null);
+                it.getClass();
+                this.b = it;
                 break;
         }
     }
 
-    public /* synthetic */ ppg(psg psgVar, String str, ie9 ie9Var) {
-        this.b = psgVar;
-        this.c = str;
-        this.d = ie9Var;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        switch (this.a) {
+        }
+        return this.b.hasNext();
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        switch (this.a) {
+        }
+        return (String) this.b.next();
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        switch (this.a) {
+            case 0:
+                this.b.remove();
+                return;
+            case 1:
+                this.b.remove();
+                return;
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    public ppg(cui cuiVar) {
+        this.a = (byte) 4;
+        this.b = cuiVar.a.iterator();
     }
 }

@@ -1,25 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class pbf implements s26, r26 {
-    public final /* synthetic */ ecf a;
-    public final /* synthetic */ e0d b;
-    public final /* synthetic */ qci c;
+public final /* synthetic */ class pbf implements p06, o06 {
+    public final /* synthetic */ fcf a;
+    public final /* synthetic */ n57 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ pbf(ecf ecfVar, e0d e0dVar, qci qciVar) {
-        this.a = ecfVar;
-        this.b = e0dVar;
-        this.c = qciVar;
+    public /* synthetic */ pbf(fcf fcfVar, n57 n57Var, long j, int i) {
+        this.a = fcfVar;
+        this.b = n57Var;
+        this.c = j;
+        this.d = i;
     }
 
-    @Override // s26
+    @Override // p06
     public final void a(String str) {
-        pm.h3(new cva((Object) this.a, (Object) this.b, str, (Object) this.c, (byte) 20));
+        pm.h3(new jbf(this.a, str, this.b, this.c, this.d, (byte) 1));
     }
 
-    @Override // r26
-    public final void m(Exception exc) {
-        pm.h3(new w7b((Object) this.a, (Object) this.b, (Object) this.c, (byte) 22));
+    @Override // o06
+    public final void k(Exception exc) {
+        pm.h3(new o87(this.a, this.b, this.c, this.d, (byte) 20));
     }
 }

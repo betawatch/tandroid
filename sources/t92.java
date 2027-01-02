@@ -1,37 +1,77 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class t92 extends ClickableSpan {
+public final /* synthetic */ class t92 implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ ba2 b;
+    public final /* synthetic */ bf[] c;
+    public final /* synthetic */ int d;
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        switch (this.a) {
-            case 0:
-                j4h.u(view.getContext(), "https://t.me/BotFather");
-                break;
-        }
+    public /* synthetic */ t92(ba2 ba2Var, bf[] bfVarArr, int i, byte b) {
+        this.a = b;
+        this.b = ba2Var;
+        this.c = bfVarArr;
+        this.d = i;
     }
 
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        final int i = this.d;
+        bf[] bfVarArr = this.c;
+        final ba2 ba2Var = this.b;
+        final byte b2 = 0;
+        switch (b) {
             case 0:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
+                bf bfVar = bfVarArr[0];
+                if (bfVar != null) {
+                    final byte b3 = 1;
+                    bfVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: u92
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            byte b4 = b3;
+                            int i2 = i;
+                            ba2 ba2Var2 = ba2Var;
+                            switch (b4) {
+                                case 0:
+                                    ba2Var2.i0(i2);
+                                    break;
+                                default:
+                                    ba2Var2.g0(i2);
+                                    break;
+                            }
+                        }
+                    });
+                    ba2Var.showDialog(bfVarArr[0]);
+                    break;
+                }
                 break;
             default:
-                textPaint.setUnderlineText(false);
-                textPaint.setColor(-1);
+                bf bfVar2 = bfVarArr[0];
+                if (bfVar2 != null) {
+                    bfVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: u92
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            byte b4 = b2;
+                            int i2 = i;
+                            ba2 ba2Var2 = ba2Var;
+                            switch (b4) {
+                                case 0:
+                                    ba2Var2.i0(i2);
+                                    break;
+                                default:
+                                    ba2Var2.g0(i2);
+                                    break;
+                            }
+                        }
+                    });
+                    ba2Var.showDialog(bfVarArr[0]);
+                    break;
+                }
                 break;
         }
-    }
-
-    private final void a(View view) {
     }
 }

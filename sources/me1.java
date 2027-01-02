@@ -1,58 +1,66 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import androidx.mediarouter.app.MediaRouteButton;
-import java.lang.reflect.Field;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import java.util.AbstractCollection;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.Random;
+import java.util.regex.Pattern;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public abstract class me1 extends MediaRouteButton {
-    public boolean a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class me1 {
+    public static final Pattern a = Pattern.compile("urn:x-cast:[-A-Za-z0-9_]+(\\.[-A-Za-z0-9_]+)*");
+    public static final Random b = new Random(SystemClock.elapsedRealtime());
 
-    public final void a() {
-        boolean b = b();
-        if (this.a != b) {
-            this.a = b;
-            c(b);
+    public static String a(String str, JSONObject jSONObject) {
+        if (jSONObject == null || !jSONObject.has(str)) {
+            return null;
+        }
+        return jSONObject.optString(str);
+    }
+
+    public static void b(String str) {
+        if (TextUtils.isEmpty(str)) {
+            ld6.l("Namespace cannot be null or empty");
+            return;
+        }
+        if (str.length() > 128) {
+            ld6.l("Invalid namespace length");
+        } else if (!str.startsWith("urn:x-cast:")) {
+            ld6.l("Namespace must begin with the prefix \"urn:x-cast:\"");
+        } else {
+            if (str.length() != 11) {
+                return;
+            }
+            ld6.l("Namespace must begin with the prefix \"urn:x-cast:\" and have non-empty suffix");
         }
     }
 
-    public final boolean b() {
-        Field declaredField;
-        try {
-            declaredField = MediaRouteButton.class.getDeclaredField("mConnectionState");
-            declaredField.setAccessible(true);
-        } catch (Exception unused) {
+    public static ArrayList c(int[] iArr) {
+        ArrayList arrayList = new ArrayList();
+        int length = iArr.length;
+        int i = 0;
+        while (i < length) {
+            i = tm6.i(iArr[i], i, 1, arrayList);
         }
-        return ((Integer) declaredField.get(this)).intValue() > 0;
+        return arrayList;
     }
 
-    public abstract void c(boolean z);
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        a();
+    public static boolean d(Object obj, Object obj2) {
+        return obj == null ? obj2 == null : obj2 != null && obj.equals(obj2);
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        a();
-    }
-
-    @Override // androidx.mediarouter.app.MediaRouteButton, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-    }
-
-    @Override // androidx.mediarouter.app.MediaRouteButton, android.view.View
-    public final void onDraw(Canvas canvas) {
-        a();
-    }
-
-    @Override // android.view.View
-    public void setBackground(Drawable drawable) {
+    public static int[] e(AbstractCollection abstractCollection) {
+        int[] iArr = new int[abstractCollection.size()];
+        Iterator it = abstractCollection.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            iArr[i] = ((Integer) it.next()).intValue();
+            i++;
+        }
+        return iArr;
     }
 }

@@ -1,65 +1,42 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public abstract class g8d extends TLObject {
-    public long chat_id;
-    public int date;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class g8d extends e2d {
+    public boolean delete;
+    public wcd exception;
     public int flags;
-    public long from_id;
-    public jfc fwd_from;
-    public int id;
-    public boolean media_unread;
-    public boolean mentioned;
-    public String message;
-    public boolean out;
-    public int pts;
-    public int pts_count;
-    public ihc reply_to;
-    public int seq;
-    public int seq_start;
-    public boolean silent;
-    public int ttl_period;
-    public a2d update;
-    public long user_id;
-    public long via_bot_id;
-    public ArrayList<a2d> updates = new ArrayList<>();
-    public ArrayList<s8d> users = new ArrayList<>();
-    public ArrayList<iqb> chats = new ArrayList<>();
-    public ArrayList<fec> entities = new ArrayList<>();
+    public boolean open_external_browser;
 
-    public static g8d a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject k8dVar;
-        switch (i) {
-            case -1877614335:
-                k8dVar = new k8d();
-                break;
-            case -484987010:
-                k8dVar = new n8d();
-                break;
-            case 826001400:
-                k8dVar = new j8d();
-                break;
-            case 1299050149:
-                k8dVar = new i8d();
-                break;
-            case 1918567619:
-                k8dVar = new m8d();
-                break;
-            case 1957577280:
-                k8dVar = new l8d();
-                break;
-            case 2027216577:
-                k8dVar = new h8d();
-                break;
-            default:
-                k8dVar = null;
-                break;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateWebBrowserException";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.delete = TLObject.hasFlag(readInt32, 2);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.open_external_browser = inputSerializedData.readBool(z);
         }
-        return (g8d) TLObject.TLdeserialize("Updates", k8dVar, inputSerializedData, i, z);
+        this.exception = wcd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(335872721);
+        int flag = TLObject.setFlag(this.flags, 2, this.delete);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeBool(this.open_external_browser);
+        }
+        this.exception.serializeToStream(outputSerializedData);
     }
 }

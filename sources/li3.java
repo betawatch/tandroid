@@ -1,268 +1,187 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.os.Bundle;
-import android.widget.Toast;
+import android.animation.ValueAnimator;
+import android.os.Build;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.ContactsActivity;
-import org.telegram.ui.FiltersSetupActivity;
-import org.telegram.ui.PrivacyControlActivity;
-import org.telegram.ui.UserInfoActivity;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class li3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jl3 b;
+public final class li3 extends p89 {
+    public boolean a;
+    public final /* synthetic */ ck3 b;
+    public final /* synthetic */ dk3 c;
 
-    public /* synthetic */ li3(jl3 jl3Var, byte b) {
-        this.a = b;
-        this.b = jl3Var;
+    public li3(dk3 dk3Var, ck3 ck3Var) {
+        this.c = dk3Var;
+        this.b = ck3Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:75:0x01a5  */
-    /* JADX WARN: Removed duplicated region for block: B:78:0x01b3  */
-    /* JADX WARN: Removed duplicated region for block: B:81:0x0218  */
-    /* JADX WARN: Removed duplicated region for block: B:93:0x01aa  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        t7 t7Var;
-        int i;
-        byte b = 1;
-        int i2 = 0;
-        switch (this.a) {
-            case 0:
-                this.b.i0[0].d.f();
-                break;
-            case 1:
-                jl3 jl3Var = this.b;
-                SharedPreferences g1 = gg7.g1();
-                long j = g1.getLong("cache_hint_period", 604800000L);
-                if (j <= 604800000) {
-                    j = 2592000000L;
-                }
-                g1.edit().putLong("cache_hint_showafter", System.currentTimeMillis() + j).putLong("cache_hint_period", j).apply();
-                jl3Var.A5();
-                break;
-            case 2:
-                jl3 jl3Var2 = this.b;
-                UndoView D3 = jl3Var2.D3();
-                if (D3 != null) {
-                    D3.l(0L, 15, null, new li3(jl3Var2, (byte) 25));
-                    break;
-                }
-                break;
-            case 3:
-                this.b.C4();
-                break;
-            case 4:
-                jl3 jl3Var3 = this.b;
-                jl3Var3.getClass();
-                jl3Var3.presentFragment(new UserInfoActivity());
-                break;
-            case 5:
-                this.b.e4();
-                break;
-            case 6:
-                jl3 jl3Var4 = this.b;
-                uh0 uh0Var = new uh0();
-                uh0Var.a = true;
-                jl3Var4.showAsSheet(new PrivacyControlActivity(11, false), uh0Var);
-                break;
-            case 7:
-                jl3 jl3Var5 = this.b;
-                jl3Var5.c5(false, true);
-                if (jl3Var5.i0 != null) {
-                    int i3 = 0;
-                    while (true) {
-                        il3[] il3VarArr = jl3Var5.i0;
-                        if (i3 >= il3VarArr.length) {
-                            break;
-                        } else {
-                            if (il3VarArr[i3].getVisibility() == 0) {
-                                il3 il3Var = jl3Var5.i0[i3];
-                                if (!il3Var.d.K) {
-                                    il3Var.b(false);
-                                }
-                            }
-                            i3++;
-                        }
-                    }
-                }
-                break;
-            case 8:
-                jl3 jl3Var6 = this.b;
-                Bundle bundle = new Bundle();
-                bundle.putLong("community_id", jl3Var6.d3);
-                jl3Var6.presentFragment(new go2(bundle));
-                break;
-            case 9:
-                this.b.presentFragment(new wzf());
-                break;
-            case 10:
-                this.b.presentFragment(new jfa(null));
-                break;
-            case 11:
-                jl3 jl3Var7 = this.b;
-                if (!jl3Var7.e3.collapsed_in_dialogs) {
-                    jl3Var7.getMessagesController().x5(jl3Var7.d3, true);
-                    jl3Var7.finishFragment();
-                    break;
-                }
-                break;
-            case 12:
-                jl3 jl3Var8 = this.b;
-                if (jl3Var8.e3.collapsed_in_dialogs) {
-                    jl3Var8.getMessagesController().x5(jl3Var8.d3, false);
-                    jl3Var8.finishFragment();
-                    break;
-                }
-                break;
-            case 13:
-                this.b.presentFragment(new pt());
-                break;
-            case 14:
-                this.b.k5();
-                break;
-            case 15:
-                jl3 jl3Var9 = this.b;
-                if (!jl3.I4) {
-                    jl3.I4 = true;
-                    SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
-                    String str = "Blue";
-                    String string = sharedPreferences.getString("lastDayTheme", "Blue");
-                    if (ave.Q0(string) == null || ave.Q0(string).o()) {
-                        string = "Blue";
-                    }
-                    String str2 = "Dark Blue";
-                    String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
-                    if (ave.Q0(string2) == null || !ave.Q0(string2).o()) {
-                        string2 = "Dark Blue";
-                    }
-                    zue zueVar = ave.I;
-                    if (!string.equals(string2)) {
-                        str2 = string2;
-                    } else if (zueVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
-                        str2 = string2;
-                        boolean equals = str.equals(zueVar.k());
-                        zue Q0 = !equals ? ave.Q0(str2) : ave.Q0(str);
-                        t7Var = jl3Var9.o0;
-                        if (t7Var != null) {
-                            int[] iArr = {(jl3Var9.o0.getIconView().getMeasuredWidth() / 2) + r3, (jl3Var9.o0.getIconView().getMeasuredHeight() / 2) + r3};
-                            t7Var.getLocationInWindow(iArr);
-                            int i4 = iArr[0];
-                            int i5 = iArr[1];
-                            ws7.e().k(ws7.C4, Q0, Boolean.FALSE, iArr, -1, Boolean.valueOf(equals), null, null, null, Boolean.TRUE);
-                        }
-                        j41 b0 = j41.b0(jl3Var9);
-                        xi3 xi3Var = new xi3(jl3Var9, b);
-                        i = ave.o;
-                        if (i == 0) {
-                            if (b0 != null) {
-                                try {
-                                    b0.J(R.raw.auto_night_off, i == 3 ? rf6.M0(2131753739, "AutoNightSystemModeOff") : rf6.M0(2131753744, "AutoNightModeOff"), rf6.M0(2131745018, "Settings"), 5000, false, xi3Var).j();
-                                } catch (Exception e) {
-                                    qe4.g(e, true);
-                                }
-                            }
-                            ave.o = 0;
-                            ave.v1();
-                            ave.x();
-                            break;
-                        }
-                    }
-                    str = string;
-                    boolean equals2 = str.equals(zueVar.k());
-                    if (!equals2) {
-                    }
-                    t7Var = jl3Var9.o0;
-                    if (t7Var != null) {
-                    }
-                    j41 b02 = j41.b0(jl3Var9);
-                    xi3 xi3Var2 = new xi3(jl3Var9, b);
-                    i = ave.o;
-                    if (i == 0) {
-                    }
-                }
-                break;
-            case 16:
-                this.b.presentFragment(new ContactsActivity(null));
-                break;
-            case 17:
-                this.b.presentFragment(new la1(null));
-                break;
-            case 18:
-                this.b.presentFragment(new mg5(new Bundle()));
-                break;
-            case 19:
-                this.b.i4();
-                break;
-            case 20:
-                this.b.B4();
-                break;
-            case 21:
-                this.b.A5();
-                break;
-            case 22:
-                jl3 jl3Var10 = this.b;
-                ArrayList arrayList = jl3Var10.N2;
-                jl3Var10.R2 = true;
-                if (jl3Var10.H2 != null && !arrayList.isEmpty()) {
-                    ArrayList arrayList2 = new ArrayList();
-                    while (i2 < arrayList.size()) {
-                        arrayList2.add(vi7.a(((Long) arrayList.get(i2)).longValue(), 0L));
-                        i2++;
-                    }
-                    jl3Var10.H2.t(jl3Var10, arrayList2, jl3Var10.G1.getFieldText(), false, jl3Var10.O2, jl3Var10.P2, jl3Var10.Q2, null);
-                    break;
-                }
-                break;
-            case 23:
-                jl3 jl3Var11 = this.b;
-                ArrayList arrayList3 = jl3Var11.N2;
-                jl3Var11.O2 = false;
-                jl3Var11.R2 = false;
-                if (jl3Var11.H2 != null && !arrayList3.isEmpty()) {
-                    ArrayList arrayList4 = new ArrayList();
-                    while (i2 < arrayList3.size()) {
-                        arrayList4.add(vi7.a(((Long) arrayList3.get(i2)).longValue(), 0L));
-                        i2++;
-                    }
-                    jl3Var11.H2.t(jl3Var11, arrayList4, jl3Var11.G1.getFieldText(), false, jl3Var11.O2, jl3Var11.P2, jl3Var11.Q2, null);
-                    break;
-                }
-                break;
-            case 24:
-                jl3 jl3Var12 = this.b;
-                jl3Var12.b0.r.requestFocus();
-                pm.J3(jl3Var12.b0.r);
-                break;
-            case 25:
-                this.b.presentFragment(new FiltersSetupActivity());
-                break;
-            case 26:
-                this.b.c5(false, true);
-                break;
-            case 27:
-                this.b.presentFragment(new pt());
-                break;
-            case 28:
-                jl3 jl3Var13 = this.b;
-                wi7 messagesStorage = jl3Var13.getMessagesStorage();
-                messagesStorage.a.b(new sg7(messagesStorage, (byte) 23));
-                Toast.makeText(jl3Var13.getParentActivity(), rf6.M0(2131751574, null), 0).show();
-                break;
-            default:
-                gg7 messagesController = this.b.getMessagesController();
-                messagesController.z1.b();
-                messagesController.A1.b();
-                break;
+    @Override // p89
+    public final void a(RecyclerView recyclerView, int i) {
+        boolean z;
+        dk3 dk3Var = this.c;
+        if (i == 1) {
+            this.a = true;
+            dk3Var.j3 = true;
+            yq yqVar = dk3Var.i0[0].b;
+            ValueAnimator valueAnimator = (ValueAnimator) yqVar.c;
+            if (valueAnimator != null) {
+                valueAnimator.removeAllListeners();
+                ((ValueAnimator) yqVar.c).cancel();
+                yqVar.c = null;
+            }
+            if (dk3Var.b0.r.getText().length() == 0 && dk3Var.b0.r.hasFocus()) {
+                pm.x1(dk3Var.b0.r);
+                dk3Var.b0.r.clearFocus();
+            }
+        } else {
+            dk3Var.j3 = false;
         }
+        if (i == 0) {
+            this.a = false;
+            dk3Var.j2 = false;
+            boolean z2 = dk3Var.g1;
+            ck3 ck3Var = this.b;
+            if (z2) {
+                dk3Var.g1 = false;
+                if (dk3Var.i1) {
+                    zj3 zj3Var = ck3Var.a;
+                    int i2 = zj3.F3;
+                    zj3Var.M1();
+                    dk3Var.i1 = false;
+                }
+                ck3Var.d.f();
+            }
+            dk3Var.Q2(ck3Var);
+        }
+        z = ((e) dk3Var).isPaused;
+        if (z) {
+            return;
+        }
+        dk3Var.E4();
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r10v4, types: [boolean] */
+    @Override // p89
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        kr3 kr3Var;
+        zj3 zj3Var;
+        a aVar;
+        a aVar2;
+        View childAt;
+        boolean z;
+        Object[] objArr;
+        ck3 ck3Var = this.b;
+        hi3 hi3Var = ck3Var.y;
+        int i3 = -i2;
+        ArrayList arrayList = hi3Var.x;
+        ArrayList arrayList2 = hi3Var.o;
+        if (!arrayList2.isEmpty()) {
+            int size = arrayList2.size();
+            for (int i4 = 0; i4 < size; i4++) {
+                View view = ((z89) arrayList2.get(i4)).a;
+                view.setTranslationY(view.getTranslationY() + i3);
+            }
+        }
+        if (!arrayList.isEmpty()) {
+            int size2 = arrayList.size();
+            for (int i5 = 0; i5 < size2; i5++) {
+                View view2 = ((z89) arrayList.get(i5)).a;
+                view2.setTranslationY(view2.getTranslationY() + i3);
+            }
+        }
+        int i6 = -1;
+        int i7 = -1;
+        for (int i8 = 0; i8 < recyclerView.getChildCount(); i8++) {
+            int U = RecyclerView.U(recyclerView.getChildAt(i8));
+            if (U >= 0) {
+                if (i6 == -1 || U > i6) {
+                    i6 = U;
+                }
+                if (i7 == -1 || U < i7) {
+                    i7 = U;
+                }
+            }
+        }
+        dk3 dk3Var = this.c;
+        dk3Var.T2(ck3Var);
+        dk3Var.U = true;
+        View view3 = dk3Var.fragmentView;
+        if (view3 != null) {
+            view3.invalidate();
+        }
+        if (dk3Var.W0 != 10 && this.a && recyclerView.getChildCount() > 0 && i7 != -1) {
+            z89 N = recyclerView.N(i7);
+            if (!dk3Var.F3() || (N != null && N.b() >= 0)) {
+                int top = N != null ? N.a.getTop() : 0;
+                int i9 = dk3Var.d2;
+                if (i9 == i7) {
+                    int i10 = dk3Var.e2;
+                    int i11 = i10 - top;
+                    z = top < i10;
+                    if (Math.abs(i11) <= 1) {
+                        objArr = false;
+                        if (objArr != false && dk3Var.f2 && (z || dk3Var.j3)) {
+                            dk3Var.I3(z);
+                        }
+                        dk3Var.d2 = i7;
+                        dk3Var.e2 = top;
+                        dk3Var.f2 = true;
+                    }
+                } else {
+                    z = i7 > i9;
+                }
+                objArr = true;
+                if (objArr != false) {
+                    dk3Var.I3(z);
+                }
+                dk3Var.d2 = i7;
+                dk3Var.e2 = top;
+                dk3Var.f2 = true;
+            }
+        }
+        if (!dk3Var.O && recyclerView == dk3Var.i0[0].a && !dk3Var.o2) {
+            aVar = ((e) dk3Var).actionBar;
+            if (aVar != null) {
+                aVar2 = ((e) dk3Var).actionBar;
+                if (!aVar2.D() && !dk3Var.j2 && !dk3Var.K3.c()) {
+                    if (i2 > 0 && dk3Var.F3() && dk3Var.i0[0].s == 0 && (childAt = recyclerView.getChildAt(0)) != null && recyclerView.W(childAt).b() == 0) {
+                        int top2 = (childAt.getTop() - recyclerView.getPaddingTop()) + childAt.getMeasuredHeight();
+                        if (top2 + i2 > 0) {
+                            if (top2 >= 0) {
+                                return;
+                            } else {
+                                i2 = -top2;
+                            }
+                        }
+                    }
+                    dk3Var.U = true;
+                    View view4 = dk3Var.fragmentView;
+                    if (view4 != null) {
+                        view4.invalidate();
+                    }
+                }
+            }
+        }
+        aj3 aj3Var = dk3Var.K3;
+        if (aj3Var != null && aj3Var.c() && (zj3Var = ck3Var.a) != null) {
+            zj3Var.invalidate();
+        }
+        xi3 xi3Var = dk3Var.I0;
+        if (xi3Var != null && xi3Var.getPremiumHint() != null && dk3Var.I0.getPremiumHint().c0) {
+            dk3Var.I0.getPremiumHint().f(true);
+        }
+        ?? F3 = dk3Var.F3();
+        View childAt2 = ck3Var.a.getChildAt(F3 == true ? 1 : 0);
+        dk3Var.e.a(i7 > F3 || (((float) (childAt2 != null ? childAt2.getTop() : 0)) - dk3Var.R) + ((float) pm.M(5.0f)) < ((float) ck3Var.a.getPaddingTop()), true);
+        if (i2 == 0 || (kr3Var = dk3Var.u4) == null || Build.VERSION.SDK_INT < 31) {
+            return;
+        }
+        kr3Var.f(i, i2);
     }
 }

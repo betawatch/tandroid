@@ -1,26 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class n22 extends m86 {
-    public final /* synthetic */ o22 r;
+public final /* synthetic */ class n22 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o22 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ int d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n22(o22 o22Var, Context context) {
-        super(context);
-        this.r = o22Var;
+    public /* synthetic */ n22(o22 o22Var, String str, int i, byte b) {
+        this.a = b;
+        this.b = o22Var;
+        this.c = str;
+        this.d = i;
     }
 
-    @Override // m86
-    public final int k(int i, View view) {
-        return dd8.e(7.0f, ((q22) this.r.R).M.getPaddingTop(), super.k(i, view));
-    }
-
-    @Override // m86
-    public final int m(int i) {
-        return super.m(i) << 1;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                o22 o22Var = this.b;
+                String str = this.c;
+                int i = this.d;
+                o22Var.getClass();
+                pm.h3(new n22(o22Var, str, i, (byte) 1));
+                break;
+            default:
+                o22 o22Var2 = this.b;
+                String str2 = this.c;
+                int i2 = this.d;
+                o22Var2.getClass();
+                int i3 = yhf.w0;
+                Utilities.g.b(new k01(o22Var2, str2, new ArrayList(wu2.r(i3).c0.values()), new ArrayList(wu2.r(i3).i0), i3, i2));
+                break;
+        }
     }
 }

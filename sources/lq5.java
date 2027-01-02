@@ -1,39 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class lq5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nq5 b;
-    public final /* synthetic */ Boolean c;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ lq5(nq5 nq5Var, Boolean bool, byte b) {
-        this.a = b;
-        this.b = nq5Var;
-        this.c = bool;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class lq5 extends FrameLayout {
+    public View a;
+    public TextView b;
+    public p39 c;
+    public LinearLayout d;
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(80.0f), TLObject.FLAG_30));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Boolean bool = this.c;
-        nq5 nq5Var = this.b;
-        byte b2 = 1;
-        switch (b) {
-            case 0:
-                nq5Var.h.u.remove(nq5Var.a.e);
-                pm.h3(new lq5(nq5Var, bool, b2));
-                break;
-            default:
-                boolean booleanValue = bool.booleanValue();
-                gq5 gq5Var = nq5Var.a;
-                if (!booleanValue) {
-                    ws7.f(gq5Var.o).k(ws7.b2, gq5Var.e, 2);
-                    break;
-                } else {
-                    ws7.f(gq5Var.o).k(ws7.a2, gq5Var.e, gq5Var.p);
-                    break;
-                }
-        }
+    public void setGravity(int i) {
+        this.b.setGravity(i);
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        TextView textView = this.b;
+        fwe.q(textView);
+        textView.setTextColor(i);
     }
 }

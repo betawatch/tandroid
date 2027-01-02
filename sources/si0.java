@@ -1,105 +1,55 @@
 // default package
 
-import java.io.Closeable;
-import java.nio.channels.WritableByteChannel;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.NoSuchElementException;
+import java.nio.ByteBuffer;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class si0 implements zv2, Iterator, Closeable {
-    public static final ri0 c = new ri0("eof ");
-    public vz0 a;
-    public ArrayList b;
+public final class si0 extends d93 {
+    public long r;
+    public int s;
+    public byte w;
 
-    static {
-        hi6.a(si0.class);
+    @Override // d93, y11
+    public final void clear() {
+        super.clear();
+        this.s = 0;
     }
 
-    public final void a(vz0 vz0Var) {
-        if (vz0Var != null) {
-            this.b = new ArrayList(this.b);
-            vz0Var.setParent(this);
-            this.b.add(vz0Var);
-        }
-    }
-
-    public final long b() {
-        long j = 0;
-        for (int i = 0; i < this.b.size(); i++) {
-            j += ((vz0) this.b.get(i)).getSize();
-        }
-        return j;
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        throw null;
-    }
-
-    public final void d(WritableByteChannel writableByteChannel) {
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((vz0) obj).getBox(writableByteChannel);
-        }
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        vz0 vz0Var = this.a;
-        ri0 ri0Var = c;
-        if (vz0Var == ri0Var) {
-            return false;
-        }
-        if (vz0Var != null) {
-            return true;
-        }
-        try {
-            if (vz0Var == null || vz0Var == ri0Var) {
-                this.a = ri0Var;
-                throw new NoSuchElementException();
+    public final boolean e(d93 d93Var) {
+        ByteBuffer byteBuffer;
+        d7i.f(!d93Var.getFlag(TLObject.FLAG_30));
+        d7i.f(!d93Var.hasSupplementalData());
+        d7i.f(!d93Var.isEndOfStream());
+        if (f()) {
+            if (this.s >= this.w) {
+                return false;
             }
-            this.a = vz0Var;
-            return true;
-        } catch (NoSuchElementException unused) {
-            this.a = ri0Var;
-            return false;
-        }
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        vz0 vz0Var = this.a;
-        ri0 ri0Var = c;
-        if (vz0Var != null && vz0Var != ri0Var) {
-            this.a = null;
-            return vz0Var;
-        }
-        this.a = ri0Var;
-        c85.o();
-        return null;
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        throw new UnsupportedOperationException();
-    }
-
-    public String toString() {
-        StringBuilder sb = new StringBuilder(getClass().getSimpleName());
-        sb.append("[");
-        for (int i = 0; i < this.b.size(); i++) {
-            if (i > 0) {
-                sb.append(";");
+            ByteBuffer byteBuffer2 = d93Var.c;
+            if (byteBuffer2 != null && (byteBuffer = this.c) != null) {
+                if (byteBuffer2.remaining() + byteBuffer.position() > 3072000) {
+                    return false;
+                }
             }
-            sb.append(((vz0) this.b.get(i)).toString());
         }
-        sb.append("]");
-        return sb.toString();
+        int i = this.s;
+        this.s = i + 1;
+        if (i == 0) {
+            this.e = d93Var.e;
+            if (d93Var.isKeyFrame()) {
+                setFlags(1);
+            }
+        }
+        ByteBuffer byteBuffer3 = d93Var.c;
+        if (byteBuffer3 != null) {
+            c(byteBuffer3.remaining());
+            this.c.put(byteBuffer3);
+        }
+        this.r = d93Var.e;
+        return true;
+    }
+
+    public final boolean f() {
+        return this.s > 0;
     }
 }

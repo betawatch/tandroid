@@ -1,75 +1,111 @@
 // default package
 
-import android.content.Context;
-import android.util.Log;
-import java.io.IOException;
-import java.io.InputStream;
+import android.os.Bundle;
+import android.view.MotionEvent;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class i13 {
-    public final /* synthetic */ byte a;
-    public final String b;
-    public final String c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public abstract class i13 {
+    public Object a;
 
-    public i13(e17 e17Var) {
-        this.a = (byte) 1;
-        Context context = (Context) e17Var.b;
-        int e = rn2.e(context, "com.google.firebase.crashlytics.unity_version", "string");
-        if (e != 0) {
-            this.b = "Unity";
-            String string = context.getResources().getString(e);
-            this.c = string;
-            String i = c50.i("Unity Editor version is: ", string);
-            if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-                Log.v("FirebaseCrashlytics", i, null);
-                return;
-            }
-            return;
-        }
-        if (context.getAssets() != null) {
-            try {
-                InputStream open = context.getAssets().open("flutter_assets/NOTICES.Z");
-                if (open != null) {
-                    open.close();
-                }
-                this.b = "Flutter";
-                this.c = null;
-                if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-                    Log.v("FirebaseCrashlytics", "Development platform is: Flutter", null);
-                    return;
-                }
-                return;
-            } catch (IOException unused) {
-            }
-        }
-        this.b = null;
-        this.c = null;
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 3:
-                return this.b + ", " + this.c;
+    public i13(byte b) {
+        switch (b) {
+            case 2:
+                this.a = new Object();
+                break;
+            case 4:
+                this.a = new HashMap();
+                break;
+            case 8:
+                this.a = new String[0];
+                break;
             default:
-                return super.toString();
+                this.a = new LinkedHashMap();
+                break;
         }
     }
 
-    public i13(String str, String str2) {
-        this.a = (byte) 0;
-        this.b = str;
-        this.c = str2;
-        if (str.length() > 0) {
-            return;
-        }
-        qf6.j("userId should not be empty");
-        throw null;
+    public boolean a() {
+        return false;
     }
 
-    public /* synthetic */ i13(String str, String str2, byte b) {
-        this.a = b;
-        this.b = str;
-        this.c = str2;
+    public abstract Object b(Object obj);
+
+    public Object c(h13 h13Var) {
+        return null;
+    }
+
+    public final Object d(Object obj) {
+        synchronized (((HashMap) this.a)) {
+            if (((HashMap) this.a).containsKey(obj)) {
+                return ((HashMap) this.a).get(obj);
+            }
+            Object b = b(obj);
+            ((HashMap) this.a).put(obj, b);
+            return b;
+        }
+    }
+
+    public String[] e() {
+        return (String[]) this.a;
+    }
+
+    public boolean f() {
+        return false;
+    }
+
+    public boolean g(mx mxVar, MotionEvent motionEvent) {
+        return false;
+    }
+
+    public boolean h(mx mxVar, k09 k09Var, MotionEvent motionEvent) {
+        return false;
+    }
+
+    public abstract void j(vzc vzcVar, boolean z);
+
+    public abstract void k(vzc vzcVar);
+
+    public void l() {
+        synchronized (this.a) {
+        }
+    }
+
+    public final void m() {
+        synchronized (this) {
+        }
+    }
+
+    public void n(String[] strArr) {
+        this.a = strArr;
+    }
+
+    public final void o() {
+        synchronized (this) {
+        }
+        m();
+    }
+
+    public final void p() {
+        synchronized (this) {
+        }
+    }
+
+    public /* synthetic */ i13(Object obj) {
+        this.a = obj;
+    }
+
+    public i13(String str, Bundle bundle) {
+        bundle.getClass();
+        this.a = bundle;
+    }
+
+    public i13(r7g r7gVar, String str, cri criVar) {
+        this.a = r7gVar;
+    }
+
+    public void i(int i, dsb dsbVar, Object obj, boolean z) {
     }
 }

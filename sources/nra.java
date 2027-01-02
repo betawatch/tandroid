@@ -1,69 +1,48 @@
 // default package
 
-import android.os.Build;
-import android.text.Editable;
-import android.text.SpanWatcher;
-import android.text.Spannable;
-import android.text.TextWatcher;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class nra implements TextWatcher, SpanWatcher {
-    public final Object a;
-    public final AtomicInteger b = new AtomicInteger(0);
+public final class nra extends LinearLayout {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bta b;
 
-    public nra(Object obj) {
-        this.a = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ nra(bta btaVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = btaVar;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        ((TextWatcher) this.a).afterTextChanged(editable);
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        ((TextWatcher) this.a).beforeTextChanged(charSequence, i, i2, i3);
-    }
-
-    @Override // android.text.SpanWatcher
-    public final void onSpanAdded(Spannable spannable, Object obj, int i, int i2) {
-        if (this.b.get() <= 0 || !(obj instanceof wef)) {
-            ((SpanWatcher) this.a).onSpanAdded(spannable, obj, i, i2);
-        }
-    }
-
-    @Override // android.text.SpanWatcher
-    public final void onSpanChanged(Spannable spannable, Object obj, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        if (this.b.get() <= 0 || !(obj instanceof wef)) {
-            if (Build.VERSION.SDK_INT < 28) {
-                if (i > i2) {
-                    i = 0;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        byte b = this.a;
+        bta btaVar = this.b;
+        switch (b) {
+            case 0:
+                if (btaVar.c3.c(0)) {
+                    break;
                 }
-                if (i3 > i4) {
-                    i5 = i;
-                    i6 = 0;
-                    ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
+                break;
+            case 1:
+                if (btaVar.c3.c(1)) {
+                    break;
                 }
-            }
-            i5 = i;
-            i6 = i3;
-            ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
+                break;
+            case 2:
+                if (btaVar.c3.c(2)) {
+                    break;
+                }
+                break;
+            default:
+                if (btaVar.c3.c(3)) {
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // android.text.SpanWatcher
-    public final void onSpanRemoved(Spannable spannable, Object obj, int i, int i2) {
-        if (this.b.get() <= 0 || !(obj instanceof wef)) {
-            ((SpanWatcher) this.a).onSpanRemoved(spannable, obj, i, i2);
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        ((TextWatcher) this.a).onTextChanged(charSequence, i, i2, i3);
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

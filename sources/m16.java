@@ -1,28 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class m16 implements au2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oh8 b;
+import org.telegram.ui.LaunchActivity;
 
-    public /* synthetic */ m16(oh8 oh8Var, byte b) {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class m16 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y06 b;
+
+    public /* synthetic */ m16(y06 y06Var, byte b) {
         this.a = b;
-        this.b = oh8Var;
+        this.b = y06Var;
     }
 
-    @Override // au2
-    public final void accept(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        oh8 oh8Var = this.b;
-        Integer num = (Integer) obj;
+        y06 y06Var = this.b;
         switch (b) {
             case 0:
-                oh8Var.g0(num);
-                break;
+                String str = LaunchActivity.I1;
+                try {
+                    y06Var.run();
+                    break;
+                } catch (Exception e) {
+                    xc4.g(e, true);
+                    return;
+                }
+            case 1:
+                String str2 = LaunchActivity.I1;
+                try {
+                    y06Var.run();
+                    break;
+                } catch (Exception e2) {
+                    xc4.g(e2, true);
+                    return;
+                }
             default:
-                oh8Var.f0(num);
-                break;
+                String str3 = LaunchActivity.I1;
+                try {
+                    y06Var.run();
+                    break;
+                } catch (Exception e3) {
+                    xc4.g(e3, true);
+                }
         }
     }
 }

@@ -1,28 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class p68 implements te {
+public final /* synthetic */ class p68 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ t68 b;
+    public final /* synthetic */ v68 b;
 
-    public /* synthetic */ p68(t68 t68Var, byte b) {
+    public /* synthetic */ p68(v68 v68Var, byte b) {
         this.a = b;
-        this.b = t68Var;
+        this.b = v68Var;
     }
 
-    @Override // te
-    public final void q(bf bfVar, int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        t68 t68Var = this.b;
+        v68 v68Var = this.b;
         switch (b) {
             case 0:
-                t68Var.c(true);
-                t68Var.U.V1(null, 0, true);
+                if (v68Var.K) {
+                    v68Var.b.invalidate();
+                    break;
+                }
+                break;
+            case 1:
+                v68Var.h();
                 break;
             default:
-                t68Var.c(true);
-                t68Var.U.finishFragment();
+                int i = v68.u0;
+                v68Var.h();
                 break;
         }
     }

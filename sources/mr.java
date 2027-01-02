@@ -6,7 +6,7 @@ import android.util.Log;
 import android.widget.ListAdapter;
 import androidx.appcompat.app.AlertController$RecycleListView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class mr implements sr, DialogInterface.OnClickListener {
     public cf a;
@@ -52,32 +52,32 @@ public final class mr implements sr, DialogInterface.OnClickListener {
     }
 
     @Override // sr
-    public final Drawable h() {
+    public final Drawable f() {
         return null;
     }
 
     @Override // sr
-    public final void i(CharSequence charSequence) {
+    public final void g(CharSequence charSequence) {
         this.c = charSequence;
     }
 
     @Override // sr
-    public final void j(Drawable drawable) {
+    public final void i(Drawable drawable) {
         Log.e("AppCompatSpinner", "Cannot set popup background for MODE_DIALOG, ignoring");
     }
 
     @Override // sr
-    public final void l(int i) {
+    public final void k(int i) {
         Log.e("AppCompatSpinner", "Cannot set vertical offset for MODE_DIALOG, ignoring");
     }
 
     @Override // sr
-    public final void m(int i) {
+    public final void l(int i) {
         Log.e("AppCompatSpinner", "Cannot set horizontal (original) offset for MODE_DIALOG, ignoring");
     }
 
     @Override // sr
-    public final void n(int i, int i2) {
+    public final void m(int i, int i2) {
         if (this.b == null) {
             return;
         }
@@ -94,17 +94,22 @@ public final class mr implements sr, DialogInterface.OnClickListener {
         aeVar.m = this;
         aeVar.a = selectedItemPosition;
         aeVar.b = true;
-        cf s = peVar.s();
-        this.a = s;
-        AlertController$RecycleListView alertController$RecycleListView = s.f.e;
+        cf E = peVar.E();
+        this.a = E;
+        AlertController$RecycleListView alertController$RecycleListView = E.f.e;
         kr.d(alertController$RecycleListView, i);
         kr.c(alertController$RecycleListView, i2);
         this.a.show();
     }
 
     @Override // sr
-    public final int o() {
+    public final int n() {
         return 0;
+    }
+
+    @Override // sr
+    public final void o(ListAdapter listAdapter) {
+        this.b = (nr) listAdapter;
     }
 
     @Override // android.content.DialogInterface.OnClickListener
@@ -115,10 +120,5 @@ public final class mr implements sr, DialogInterface.OnClickListener {
             trVar.performItemClick(null, i, this.b.getItemId(i));
         }
         dismiss();
-    }
-
-    @Override // sr
-    public final void p(ListAdapter listAdapter) {
-        this.b = (nr) listAdapter;
     }
 }

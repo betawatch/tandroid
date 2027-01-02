@@ -1,22 +1,32 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class o91 {
-    public z77 a;
-    public ArrayList b;
-    public int c;
-    public boolean f;
-    public int h;
-    public float i;
-    public float j;
-    public float k;
-    public float l;
-    public float m;
-    public float n;
-    public float d = 1.0f;
-    public float e = 1.0f;
-    public boolean g = true;
+public final /* synthetic */ class o91 implements DialogInterface.OnCancelListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fa1 b;
+    public final /* synthetic */ int c;
+
+    public /* synthetic */ o91(fa1 fa1Var, int i, byte b) {
+        this.a = b;
+        this.b = fa1Var;
+        this.c = i;
+    }
+
+    @Override // android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
+        byte b = this.a;
+        int i = this.c;
+        fa1 fa1Var = this.b;
+        switch (b) {
+            case 0:
+                fa1Var.getConnectionsManager().cancelRequest(i, true);
+                break;
+            default:
+                fa1Var.getConnectionsManager().cancelRequest(i, true);
+                break;
+        }
+    }
 }

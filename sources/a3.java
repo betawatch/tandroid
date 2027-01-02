@@ -9,14 +9,14 @@ import java.util.Map;
 import java.util.RandomAccess;
 import java.util.Set;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract class a3 extends s3 implements Serializable {
     public final transient Map e;
     public transient int f;
 
     public a3(Map map) {
-        a7i.f(map.isEmpty());
+        d7i.f(map.isEmpty());
         this.e = map;
     }
 
@@ -82,7 +82,7 @@ public abstract class a3 extends s3 implements Serializable {
         }
         Collection m = m();
         if (!m.add(obj2)) {
-            xi7.j("New Collection violated the Collection spec");
+            ig7.j("New Collection violated the Collection spec");
             return false;
         }
         this.f++;

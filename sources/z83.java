@@ -1,85 +1,82 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.logging.Logger;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class z83 extends ajb implements vu4 {
-    public ad9 a;
-    public byte b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ ad9 d;
-    public final /* synthetic */ a93 e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ boolean h;
+public final class z83 extends kh0 {
+    public static final Logger m = Logger.getLogger(z83.class.getName());
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public long h;
+    public long i;
+    public v50 j;
+    public ArrayList k;
+    public byte[] l;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z83(ad9 ad9Var, a93 a93Var, Object obj, boolean z, hx2 hx2Var) {
-        super(2, hx2Var);
-        this.d = ad9Var;
-        this.e = a93Var;
-        this.f = obj;
-        this.h = z;
-    }
-
-    @Override // ih0
-    public final hx2 create(Object obj, hx2 hx2Var) {
-        z83 z83Var = new z83(this.d, this.e, this.f, this.h, hx2Var);
-        z83Var.c = obj;
-        return z83Var;
-    }
-
-    @Override // vu4
-    public final Object invoke(Object obj, Object obj2) {
-        return ((z83) create((gg4) obj, (hx2) obj2)).invokeSuspend(fgf.a);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x0053, code lost:
-    
-        if (r6.b(r2, r8) == r7) goto L15;
-     */
-    @Override // ih0
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object invokeSuspend(Object obj) {
-        gg4 gg4Var;
-        ad9 ad9Var;
-        byte b = this.b;
-        Object obj2 = this.f;
-        a93 a93Var = this.e;
-        ad9 ad9Var2 = this.d;
-        dy2 dy2Var = dy2.a;
-        if (b == 0) {
-            x7i.b(obj);
-            gg4 gg4Var2 = (gg4) this.c;
-            ev5 c = a93Var.c();
-            this.c = gg4Var2;
-            this.a = ad9Var2;
-            this.b = (byte) 1;
-            Object a = c.a(this);
-            if (a != dy2Var) {
-                gg4Var = gg4Var2;
-                obj = a;
-                ad9Var = ad9Var2;
+    @Override // kh0
+    public final void b(ByteBuffer byteBuffer) {
+        this.d = l1i.a(byteBuffer.get());
+        int a = l1i.a(byteBuffer.get());
+        this.e = a >>> 2;
+        this.f = (a >> 1) & 1;
+        this.g = l1i.a(byteBuffer.get()) + (l1i.f(byteBuffer) << 8);
+        this.h = l1i.g(byteBuffer);
+        this.i = l1i.g(byteBuffer);
+        int remaining = byteBuffer.remaining();
+        Logger logger = m;
+        if (remaining > 2) {
+            int position = byteBuffer.position();
+            kh0 a2 = ut7.a(this.d, byteBuffer);
+            int position2 = byteBuffer.position() - position;
+            logger.finer(a2 + " - DecoderConfigDescr1 read: " + position2 + ", size: " + Integer.valueOf(a2.a()));
+            int a3 = a2.a();
+            if (position2 < a3) {
+                byte[] bArr = new byte[a3 - position2];
+                this.l = bArr;
+                byteBuffer.get(bArr);
             }
-            return dy2Var;
+            if (a2 instanceof v50) {
+                this.j = (v50) a2;
+            }
         }
-        if (b != 1) {
-            if (b != 2) {
-                une.b("call to 'resume' before 'invoke' with coroutine");
-                return null;
-            }
-            x7i.b(obj);
-            if (this.h) {
-                a93Var.h.K(new w63(obj2 != null ? obj2.hashCode() : 0, ad9Var2.a, obj2));
-            }
-            return fgf.a;
+        while (byteBuffer.remaining() > 2) {
+            long position3 = byteBuffer.position();
+            kh0 a4 = ut7.a(this.d, byteBuffer);
+            logger.finer(a4 + " - DecoderConfigDescr2 read: " + (byteBuffer.position() - position3) + ", size: " + Integer.valueOf(a4.a()));
         }
-        ad9Var = this.a;
-        gg4Var = (gg4) this.c;
-        x7i.b(obj);
-        ad9Var.a = ((Number) obj).intValue();
-        this.c = null;
-        this.a = null;
-        this.b = (byte) 2;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("DecoderConfigDescriptor{objectTypeIndication=");
+        sb.append(this.d);
+        sb.append(", streamType=");
+        sb.append(this.e);
+        sb.append(", upStream=");
+        sb.append(this.f);
+        sb.append(", bufferSizeDB=");
+        sb.append(this.g);
+        sb.append(", maxBitRate=");
+        sb.append(this.h);
+        sb.append(", avgBitRate=");
+        sb.append(this.i);
+        sb.append(", decoderSpecificInfo=null, audioSpecificInfo=");
+        sb.append(this.j);
+        sb.append(", configDescriptorDeadBytes=");
+        byte[] bArr = this.l;
+        if (bArr == null) {
+            bArr = new byte[0];
+        }
+        sb.append(xng.a(0, bArr));
+        sb.append(", profileLevelIndicationDescriptors=");
+        ArrayList arrayList = this.k;
+        sb.append(arrayList == null ? "null" : Arrays.asList(arrayList).toString());
+        sb.append('}');
+        return sb.toString();
     }
 }

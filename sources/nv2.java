@@ -1,42 +1,36 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class nv2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ uv2 b;
-    public final /* synthetic */ HashMap c;
-    public final /* synthetic */ HashMap d;
+    public final /* synthetic */ aw2 b;
 
-    public /* synthetic */ nv2(uv2 uv2Var, HashMap hashMap, HashMap hashMap2, byte b) {
+    public /* synthetic */ nv2(aw2 aw2Var, byte b) {
         this.a = b;
-        this.b = uv2Var;
-        this.c = hashMap;
-        this.d = hashMap2;
+        this.b = aw2Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        aw2 aw2Var = this.b;
+        switch (b) {
             case 0:
-                uv2 uv2Var = this.b;
-                Utilities.e.b(new nv2(uv2Var, this.c, this.d, (byte) 1));
-                if (!uv2Var.e) {
-                    uv2Var.e = true;
-                    wi7 messagesStorage = uv2Var.getMessagesStorage();
-                    messagesStorage.a.b(new wh7(messagesStorage, false, (byte) 0));
+                aw2Var.c0 = null;
+                break;
+            case 1:
+                aw2Var.A.e0(null);
+                d18 d18Var = aw2Var.C;
+                if (d18Var != null) {
+                    d18Var.a();
+                    aw2Var.z.removeView(aw2Var.C);
+                    aw2Var.C = null;
                     break;
                 }
                 break;
             default:
-                uv2 uv2Var2 = this.b;
-                HashMap hashMap = this.c;
-                HashMap hashMap2 = this.d;
-                uv2Var2.o0 = hashMap;
-                uv2Var2.p0 = hashMap2;
+                aw2Var.Q.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(420L).setInterpolator(q33.h).start();
                 break;
         }
     }

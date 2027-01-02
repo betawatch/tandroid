@@ -5,28 +5,36 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class eke extends TLMethod {
-    public c2c call;
-    public ArrayList<w7c> users;
+    public j0c call;
+    public int limit;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return g8d.a(inputSerializedData, i, z);
+        hsd hsdVar;
+        if (-1636664659 != i) {
+            hsdVar = null;
+        } else {
+            hsdVar = new hsd();
+            hsdVar.participants = new ArrayList<>();
+            hsdVar.chats = new ArrayList<>();
+            hsdVar.users = new ArrayList<>();
+        }
+        return (hsd) TLObject.TLdeserialize("phone.groupCall", hsdVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "phone.inviteToGroupCall";
+        return "phone.getGroupCall";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2067345760);
+        outputSerializedData.writeInt32(68699611);
         this.call.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

@@ -1,22 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public enum mxh {
-    b(0),
-    c(1),
-    d(2),
-    e(3);
+public final class mxh implements vt7 {
+    public static final mxh a = new mxh();
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    mxh(int i) {
-        this.a = i;
+    static {
+        zlg.o(zlg.j(rxg.class, zlg.n(zlg.j(rxg.class, new kwg(1)), 2)));
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return Integer.toString(this.a);
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

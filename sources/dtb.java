@@ -1,24 +1,31 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class dtb extends TLObject {
-    /* JADX WARN: Multi-variable type inference failed */
-    public static dtb a(InputSerializedData inputSerializedData, int i, boolean z) {
-        etb etbVar;
-        if (i == -1008731132) {
-            etbVar = new etb();
-        } else if (i != 878246344) {
-            etbVar = null;
-        } else {
-            ftb ftbVar = new ftb();
-            ftbVar.theme_settings = new ArrayList<>();
-            etbVar = ftbVar;
+public final class dtb extends zsb {
+    @Override // zsb, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-1793);
+        this.flags = readInt32;
+        this.no_webpage = TLObject.hasFlag(readInt32, 2);
+        this.invert_media = TLObject.hasFlag(this.flags, 64);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.reply_to = v3c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        return (dtb) TLObject.TLdeserialize("ChatTheme", etbVar, inputSerializedData, i, z);
+        this.message = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.entities = Vector.deserialize(inputSerializedData, new m07((byte) 28), z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.media = c1c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.date = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 128)) {
+            this.effect = inputSerializedData.readInt64(z);
+        }
     }
 }

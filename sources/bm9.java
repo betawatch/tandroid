@@ -1,102 +1,49 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class bm9 implements qn9 {
-    public final /* synthetic */ f47 a;
-    public final /* synthetic */ hm0 b;
-    public final /* synthetic */ om9 c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class bm9 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cm9 b;
 
-    public bm9(om9 om9Var, f47 f47Var, hm0 hm0Var) {
-        this.c = om9Var;
-        this.a = f47Var;
-        this.b = hm0Var;
+    public /* synthetic */ bm9(cm9 cm9Var, byte b) {
+        this.a = b;
+        this.b = cm9Var;
     }
 
-    @Override // qn9
-    public final void a() {
-        f47 f47Var = this.a;
-        f47Var.a = (byte) 3;
-        om9 om9Var = this.c;
-        om9Var.k4.remove(f47Var);
-        om9Var.A4(this.b, f47Var);
-        om9Var.s3.onContentChanged();
-    }
-
-    @Override // qn9
-    public final void b(int i, int i2) {
-        if (i > 0 && i2 > 0) {
-            f47 f47Var = this.a;
-            f47Var.j = i;
-            f47Var.k = i2;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        cm9 cm9Var = this.b;
+        switch (b) {
+            case 0:
+                if (cm9Var.h != null) {
+                    cm9Var.h = null;
+                    cm9Var.e = 0.0f;
+                    cm9Var.g();
+                    cm9Var.n.e();
+                    fj3 fj3Var = cm9Var.a;
+                    if (fj3Var != null) {
+                        fj3Var.onPause();
+                        cm9Var.a.onFragmentDestroy();
+                        cm9Var.removeAllViews();
+                        cm9Var.a = null;
+                        jq7.e().k(jq7.A4, new Object[0]);
+                    }
+                    cm9Var.d(false);
+                    break;
+                }
+                break;
+            default:
+                if (cm9Var.h != null) {
+                    cm9Var.h = null;
+                    cm9Var.d(true);
+                    break;
+                }
+                break;
         }
-        View L1 = this.c.L1(this.b);
-        if (L1 instanceof ln9) {
-            L1.requestLayout();
-            L1.invalidate();
-        }
-    }
-
-    @Override // qn9
-    public final void c(TLRPC.Photo photo) {
-        int i;
-        int i2;
-        f47 f47Var = this.a;
-        f47Var.g = photo;
-        f47Var.a = (byte) 2;
-        TLRPC.PhotoSize y = le4.y(photo.sizes, pm.b1(false), false, null, false);
-        if (y != null && (i = y.w) > 0 && (i2 = y.h) > 0) {
-            f47Var.j = i;
-            f47Var.k = i2;
-        }
-        hm0 hm0Var = this.b;
-        wjc S3 = om9.S3(hm0Var, f47Var);
-        if (S3 instanceof jlc) {
-            ((jlc) S3).photo_id = photo.id;
-        }
-        om9 om9Var = this.c;
-        om9Var.k4.remove(f47Var);
-        om9Var.x4(hm0Var);
-        om9Var.s3.onContentChanged();
-    }
-
-    @Override // qn9
-    public final void d(TLRPC.Document document) {
-        f47 f47Var = this.a;
-        f47Var.h = document;
-        f47Var.a = (byte) 2;
-        hm0 hm0Var = this.b;
-        wjc S3 = om9.S3(hm0Var, f47Var);
-        if (S3 instanceof wlc) {
-            ((wlc) S3).video_id = document.id;
-        }
-        om9 om9Var = this.c;
-        om9Var.k4.remove(f47Var);
-        om9Var.x4(hm0Var);
-        om9Var.s3.onContentChanged();
-    }
-
-    @Override // qn9
-    public final void g(float f) {
-        this.a.f = f;
-        hm0 hm0Var = this.b;
-        om9 om9Var = this.c;
-        View L1 = om9Var.L1(hm0Var);
-        if (L1 instanceof ln9) {
-            L1.requestLayout();
-            L1.invalidate();
-        }
-        om9Var.s3.onContentChanged();
-    }
-
-    @Override // qn9
-    public final void e(TLRPC.Document document) {
-    }
-
-    @Override // qn9
-    public final void f(TLRPC.Document document) {
     }
 }

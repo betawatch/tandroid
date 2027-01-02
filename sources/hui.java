@@ -1,31 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.util.Iterator;
+import java.util.Set;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class hui {
-    public static final hui e = new hui(new int[0], new Object[0], false);
-    public final int[] a;
-    public final Object[] b;
-    public int c = -1;
-    public boolean d;
+public abstract class hui extends kmg implements Set {
+    public transient hsi f;
 
-    public hui(int[] iArr, Object[] objArr, boolean z) {
-        this.a = iArr;
-        this.b = objArr;
-        this.d = z;
-    }
-
+    @Override // java.util.Collection, java.util.Set
     public final boolean equals(Object obj) {
-        if (this == obj) {
+        if (obj == this || obj == this) {
             return true;
         }
-        if (obj == null || !(obj instanceof hui)) {
-            return false;
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    return containsAll(set);
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
         }
-        return true;
+        return false;
     }
 
+    @Override // java.util.Collection, java.util.Set
     public final int hashCode() {
-        return 506991;
+        Iterator it = iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i += next != null ? next.hashCode() : 0;
+        }
+        return i;
+    }
+
+    public final hsi l() {
+        hsi hsiVar = this.f;
+        if (hsiVar != null) {
+            return hsiVar;
+        }
+        xui xuiVar = new xui((rig) this);
+        this.f = xuiVar;
+        return xuiVar;
     }
 }

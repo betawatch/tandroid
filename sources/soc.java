@@ -1,60 +1,32 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class soc extends TLObject {
-    public int close_date;
-    public int close_period;
-    public boolean closed;
-    public boolean creator;
-    public int flags;
-    public long hash;
-    public boolean hide_results_until_close;
-    public long id;
-    public boolean multiple_choice;
-    public boolean open_answers;
-    public boolean public_voters;
-    public boolean quiz;
-    public boolean revoting_disabled;
-    public boolean shuffle_answers;
-    public ArrayList<toc> shuffled_answers;
-    public boolean subscribers_only;
-    public TLRPC.TL_textWithEntities question = new TLRPC.TL_textWithEntities();
-    public ArrayList<toc> answers = new ArrayList<>();
-    public ArrayList<String> countries_iso2 = new ArrayList<>();
-
-    public static soc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        soc jpcVar;
-        switch (i) {
-            case -2032041631:
-                jpcVar = new jpc();
-                jpcVar.hash = 0L;
-                break;
-            case hpc.constructor /* -1771164225 */:
-                jpcVar = new hpc();
-                break;
-            case TLRPC.TL_poll_toDelete.constructor /* -1351325818 */:
-                jpcVar = new TLRPC.TL_poll_toDelete();
-                break;
-            case -1203610647:
-                jpcVar = new kpc();
-                break;
-            case -716006138:
-                jpcVar = new ipc();
-                jpcVar.hash = 0L;
-                break;
-            case TLRPC.TL_poll_layer223.constructor /* 1484026161 */:
-                jpcVar = new TLRPC.TL_poll_layer223();
-                break;
-            default:
-                jpcVar = null;
-                break;
+public final class soc extends poc {
+    @Override // poc, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt64(z);
+        int readInt32 = inputSerializedData.readInt32(z) & (-7169);
+        this.flags = readInt32;
+        this.open_answers = TLObject.hasFlag(readInt32, 64);
+        this.revoting_disabled = TLObject.hasFlag(this.flags, 128);
+        this.shuffle_answers = TLObject.hasFlag(this.flags, 256);
+        this.hide_results_until_close = TLObject.hasFlag(this.flags, 512);
+        this.closed = TLObject.hasFlag(this.flags, 1);
+        this.public_voters = TLObject.hasFlag(this.flags, 2);
+        this.multiple_choice = TLObject.hasFlag(this.flags, 4);
+        this.quiz = TLObject.hasFlag(this.flags, 8);
+        this.question = h1d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.answers = Vector.deserialize(inputSerializedData, new o7f((byte) 9), z);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.close_period = inputSerializedData.readInt32(z);
         }
-        return (soc) TLObject.TLdeserialize("Poll", jpcVar, inputSerializedData, i, z);
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.close_date = inputSerializedData.readInt32(z);
+        }
     }
 }

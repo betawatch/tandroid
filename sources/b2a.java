@@ -1,126 +1,65 @@
 // default package
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.Locale;
-import org.telegram.ui.SecretMediaViewer;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class b2a extends FrameLayout {
-    public float a;
-    public final boolean b;
-    public final boolean c;
-    public boolean d;
-    public int e;
-    public final dn4 f;
-    public final ata h;
-    public final eo n;
-    public final /* synthetic */ SecretMediaViewer r;
+public final /* synthetic */ class b2a implements xjf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e2a b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b2a(SecretMediaViewer secretMediaViewer, Activity activity) {
-        super(activity);
-        this.r = secretMediaViewer;
-        this.a = 1.0f;
-        this.b = true;
-        this.c = true;
-        dn4 dn4Var = new dn4(0.0f);
-        this.f = dn4Var;
-        ata ataVar = new ata(dn4Var);
-        ataVar.m = vp1.k(0.0f, 750.0f, 1.0f);
-        ataVar.b(new e30(this, (byte) 15));
-        this.h = ataVar;
-        this.n = new eo("progress", (byte) 16);
-        setWillNotDraw(false);
+    public /* synthetic */ b2a(e2a e2aVar, byte b) {
+        this.a = b;
+        this.b = e2aVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.f.a = 0.0f;
-        this.e = 0;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        SecretMediaViewer secretMediaViewer = this.r;
-        secretMediaViewer.S.h(false, secretMediaViewer.H != null ? r1.S() / secretMediaViewer.H.U() : 0.0f);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        Locale locale;
-        String format;
-        this.d = true;
-        SecretMediaViewer secretMediaViewer = this.r;
-        ((FrameLayout.LayoutParams) secretMediaViewer.U.getLayoutParams()).rightMargin = pm.M(12.0f);
-        this.d = false;
-        super.onMeasure(i, i2);
-        hh8 hh8Var = secretMediaViewer.H;
-        long j = 0;
-        if (hh8Var != null) {
-            long U = hh8Var.U();
-            if (U != -9223372036854775807L) {
-                j = U;
-            }
+    @Override // xjf
+    public final void a(Object obj) {
+        byte b = this.a;
+        e2a e2aVar = this.b;
+        switch (b) {
+            case 0:
+                String str = (String) obj;
+                ArrayList arrayList = e2aVar.a2;
+                wq9 wq9Var = e2aVar.p2;
+                e2aVar.h2 = str;
+                byte b2 = e2aVar.l2;
+                if (b2 == 1) {
+                    pm.r(wq9Var);
+                    pm.i3(wq9Var, 350L);
+                    break;
+                } else if (b2 == 2) {
+                    if (!TextUtils.isEmpty(str)) {
+                        pm.r(wq9Var);
+                        pm.i3(wq9Var, 350L);
+                        break;
+                    } else {
+                        pm.r(wq9Var);
+                        arrayList.clear();
+                        arrayList.addAll(cp0.f(e2aVar.k2.id));
+                        e2aVar.d1(false, true);
+                        e2aVar.a1(true);
+                        break;
+                    }
+                } else if (b2 == 3) {
+                    e2aVar.d1(false, true);
+                    e2aVar.a1(true);
+                    break;
+                }
+                break;
+            default:
+                List list = (List) obj;
+                ArrayList arrayList2 = e2aVar.a2;
+                if (!TextUtils.isEmpty(e2aVar.h2)) {
+                    arrayList2.clear();
+                    arrayList2.addAll(list);
+                    e2aVar.e1(true, true);
+                    e2aVar.a1(true);
+                    break;
+                }
+                break;
         }
-        long j2 = j / 1000;
-        long j3 = j2 / 60;
-        if (j3 > 60) {
-            locale = Locale.ROOT;
-            format = String.format(locale, "%02d:%02d:%02d", Long.valueOf(j3 / 60), Long.valueOf(j3 % 60), Long.valueOf(j2 % 60));
-        } else {
-            locale = Locale.ROOT;
-            format = String.format(locale, "%02d:%02d", Long.valueOf(j3), Long.valueOf(j2 % 60));
-        }
-        int ceil = (int) Math.ceil(secretMediaViewer.U.getPaint().measureText(String.format(locale, "%1$s / %1$s", format)));
-        ata ataVar = this.h;
-        ataVar.d();
-        int i3 = this.e;
-        dn4 dn4Var = this.f;
-        if (i3 != 0) {
-            float f = ceil;
-            if (dn4Var.a != f) {
-                ataVar.m.i = f;
-                ataVar.h();
-                this.e = ceil;
-            }
-        }
-        kof kofVar = secretMediaViewer.S;
-        int A = zo6.A(16.0f, getMeasuredWidth(), ceil);
-        int measuredHeight = getMeasuredHeight();
-        kofVar.h = A;
-        kofVar.i = measuredHeight;
-        View view = kofVar.v;
-        if (view != null) {
-            view.invalidate();
-        }
-        dn4Var.a = ceil;
-        this.e = ceil;
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.a < 1.0f) {
-            return false;
-        }
-        SecretMediaViewer secretMediaViewer = this.r;
-        if (secretMediaViewer.S.e(motionEvent.getX() - pm.M(2.0f), motionEvent.getY(), motionEvent.getAction())) {
-            getParent().requestDisallowInterceptTouchEvent(true);
-            secretMediaViewer.T.invalidate();
-        }
-        return true;
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.d) {
-            return;
-        }
-        super.requestLayout();
     }
 }

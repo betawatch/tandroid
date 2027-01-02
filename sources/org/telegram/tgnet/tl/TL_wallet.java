@@ -7,11 +7,11 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public class TL_wallet {
 
-    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+    /* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
     public static class mnemonic_decryptedKeyPart extends TLObject {
         public static final int constructor = -1953440504;
         public byte[] share;
@@ -32,7 +32,7 @@ public class TL_wallet {
         }
     }
 
-    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+    /* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
     /* loaded from: classes3.dex */
     public static class walletTransaction extends TLObject {
         public static final int constructor = -1792163517;
@@ -51,10 +51,10 @@ public class TL_wallet {
         public boolean key_change;
         public int localMessageId;
         public String messageHash;
-        public wud nft;
+        public bvd nft;
         public String normalMessageBodyHash;
         public String operationId;
-        public dcd peer;
+        public hcd peer;
         public boolean pending;
         public WalletEngine2.SendPhase phase;
         public boolean preview;
@@ -70,9 +70,9 @@ public class TL_wallet {
             return (walletTransaction) TLObject.TLdeserialize((Class<walletTransaction>) walletTransaction.class, -1792163517 != i ? null : new walletTransaction(), inputSerializedData, i, z);
         }
 
-        private static boolean peerEquals(dcd dcdVar, dcd dcdVar2) {
-            if (dcdVar != dcdVar2) {
-                return (dcdVar == null || dcdVar2 == null || !dcdVar.equals(dcdVar2)) ? false : true;
+        private static boolean peerEquals(hcd hcdVar, hcd hcdVar2) {
+            if (hcdVar != hcdVar2) {
+                return (hcdVar == null || hcdVar2 == null || !hcdVar.equals(hcdVar2)) ? false : true;
             }
             return true;
         }
@@ -90,7 +90,7 @@ public class TL_wallet {
 
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            TLObject icdVar;
+            TLObject mcdVar;
             int readInt32 = inputSerializedData.readInt32(z);
             this.incoming = TLObject.hasFlag(readInt32, 1);
             this.gasless = TLObject.hasFlag(readInt32, 2);
@@ -105,34 +105,34 @@ public class TL_wallet {
             int readInt322 = inputSerializedData.readInt32(z);
             switch (readInt322) {
                 case -1619557385:
-                    icdVar = new icd();
+                    mcdVar = new mcd();
                     break;
                 case -722833299:
-                    icdVar = new lcd();
+                    mcdVar = new pcd();
                     break;
                 case -443213714:
-                    icdVar = new hcd();
+                    mcdVar = new lcd();
                     break;
                 case -193817447:
-                    icdVar = new jcd();
+                    mcdVar = new ncd();
                     break;
                 case 103596476:
-                    icdVar = new ecd();
+                    mcdVar = new icd();
                     break;
                 case 1257549816:
-                    icdVar = new gcd();
+                    mcdVar = new kcd();
                     break;
                 case 1424428081:
-                    icdVar = new fcd();
+                    mcdVar = new jcd();
                     break;
                 case 1921772890:
-                    icdVar = new kcd();
+                    mcdVar = new ocd();
                     break;
                 default:
-                    icdVar = null;
+                    mcdVar = null;
                     break;
             }
-            this.peer = (dcd) TLObject.TLdeserialize("WalletTransactionPeer", icdVar, inputSerializedData, readInt322, z);
+            this.peer = (hcd) TLObject.TLdeserialize("WalletTransactionPeer", mcdVar, inputSerializedData, readInt322, z);
             if (TLObject.hasFlag(readInt32, 8)) {
                 this.comment = inputSerializedData.readString(z);
             }
@@ -140,7 +140,7 @@ public class TL_wallet {
                 this.tx_hash = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(readInt32, 128)) {
-                this.nft = wud.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.nft = bvd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
         }
 

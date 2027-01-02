@@ -20,7 +20,7 @@ import android.view.accessibility.AccessibilityNodeProvider;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.voip.FabBackgroundDrawable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class q4 extends View {
     public boolean H;
@@ -38,22 +38,22 @@ public final class q4 extends View {
     public ValueAnimator T;
     public p4 U;
     public boolean V;
-    public rq9 W;
+    public km9 W;
     public final FabBackgroundDrawable a;
     public final Paint a0;
     public final FabBackgroundDrawable b;
-    public final a79 b0;
+    public final n39 b0;
     public final Drawable c;
     public final Drawable c0;
     public final Drawable d;
-    public final ir5 d0;
+    public final kp5 d0;
     public final StaticLayout e;
     public final Paint e0;
     public final StaticLayout f;
     public ValueAnimator f0;
     public final StaticLayout h;
-    public final a61 n;
-    public final a61 r;
+    public final u51 n;
+    public final u51 r;
     public n4 s;
     public final int w;
     public float x;
@@ -62,8 +62,8 @@ public final class q4 extends View {
     public q4(Activity activity) {
         super(activity);
         Paint paint = new Paint(1);
-        this.n = new a61(this);
-        this.r = new a61(this);
+        this.n = new u51(this);
+        this.r = new u51(this);
         this.H = true;
         this.I = true;
         this.Q = new Rect();
@@ -71,12 +71,12 @@ public final class q4 extends View {
         this.a0 = new Paint(1);
         Paint paint2 = new Paint(1);
         this.e0 = paint2;
-        ir5 ir5Var = new ir5(pm.M(45.0f), pm.M(50.0f), pm.M(8.0f), 4);
-        this.d0 = ir5Var;
-        ir5Var.h = true;
-        ir5Var.i = 0.0f;
-        ir5Var.d = 0.0f;
-        ir5Var.b(0.0d);
+        kp5 kp5Var = new kp5(pm.M(45.0f), pm.M(50.0f), pm.M(8.0f), 4);
+        this.d0 = kp5Var;
+        kp5Var.h = true;
+        kp5Var.i = 0.0f;
+        kp5Var.d = 0.0f;
+        kp5Var.b(0.0d);
         paint2.setColor(-16777216);
         paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
         this.M = ViewConfiguration.get(activity).getScaledTouchSlop();
@@ -93,9 +93,9 @@ public final class q4 extends View {
         TextPaint textPaint = new TextPaint(1);
         textPaint.setTextSize(pm.M(11.0f));
         textPaint.setColor(-1);
-        String M0 = rf6.M0(2131754711, null);
-        String M02 = rf6.M0(2131751526, null);
-        String M03 = rf6.M0(2131745579, null);
+        String M0 = md6.M0(2131754711, null);
+        String M02 = md6.M0(2131751526, null);
+        String M03 = md6.M0(2131745579, null);
         int measureText = (int) textPaint.measureText(M0);
         Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
         this.e = new StaticLayout(M0, textPaint, measureText, alignment, 1.0f, 0.0f, false);
@@ -105,15 +105,15 @@ public final class q4 extends View {
         Drawable mutate = activity.getDrawable(R.drawable.ic_close_white).mutate();
         this.d = mutate;
         mutate.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
-        a79 a79Var = new a79(R.raw.call_accept, pm.M(48.0f), pm.M(48.0f), true, null);
-        this.b0 = a79Var;
-        a79Var.G(1);
-        a79Var.L(90);
-        a79Var.N(this);
+        n39 n39Var = new n39(R.raw.call_accept, pm.M(48.0f), pm.M(48.0f), true, null);
+        this.b0 = n39Var;
+        n39Var.G(1);
+        n39Var.L(90);
+        n39Var.N(this);
         this.c0 = activity.getDrawable(R.drawable.calls_video).mutate();
         paint.setColor(-1);
         paint.setAlpha(20);
-        rq9 g0 = ave.g0(pm.M(52.0f), 0, en2.p(-1, 76));
+        km9 g0 = eve.g0(pm.M(52.0f), 0, im2.p(-1, 76));
         this.W = g0;
         g0.setCallback(this);
     }
@@ -138,9 +138,9 @@ public final class q4 extends View {
     @Override // android.view.View
     public final void jumpDrawablesToCurrentState() {
         super.jumpDrawablesToCurrentState();
-        rq9 rq9Var = this.W;
-        if (rq9Var != null) {
-            rq9Var.jumpToCurrentState();
+        km9 km9Var = this.W;
+        if (km9Var != null) {
+            km9Var.jumpToCurrentState();
         }
     }
 
@@ -198,11 +198,11 @@ public final class q4 extends View {
         this.y = (pm.M(8.0f) * 0.005f) + this.y;
         int measuredWidth = getMeasuredWidth();
         int i = this.w;
-        int A = zo6.A(46.0f, measuredWidth, i);
+        int B = tm6.B(46.0f, measuredWidth, i);
         int M5 = pm.M(40.0f);
         int measuredWidth2 = getMeasuredWidth() - pm.M(46.0f);
         int M6 = pm.M(40.0f) + i;
-        this.R.set(A, M5, measuredWidth2, M6);
+        this.R.set(B, M5, measuredWidth2, M6);
         canvas.save();
         canvas.translate(0.0f, pm.M(40.0f));
         canvas.save();
@@ -250,10 +250,10 @@ public final class q4 extends View {
         canvas.scale(a2, a2, r6.centerX(), r6.top + f5);
         canvas.translate(this.N + pm.M(46.0f), 0.0f);
         if (!this.V) {
-            ir5 ir5Var = this.d0;
-            ir5Var.c();
+            kp5 kp5Var = this.d0;
+            kp5Var.c();
             float f6 = (int) f5;
-            ir5Var.a(canvas, f6, f6, this);
+            kp5Var.a(f6, f6, canvas, this);
         }
         this.a.draw(canvas);
         if (this.V) {
@@ -322,7 +322,7 @@ public final class q4 extends View {
         super.onMeasure(i, i2);
         int i3 = this.w;
         this.P = (getMeasuredWidth() / 2.0f) - ((i3 / 2.0f) + pm.M(46.0f));
-        int E = qp8.E(28.0f, i3, 2);
+        int E = qm8.E(28.0f, i3, 2);
         this.c.setBounds(E, E, pm.M(28.0f) + E, pm.M(28.0f) + E);
         this.d.setBounds(E, E, pm.M(28.0f) + E, pm.M(28.0f) + E);
         float M = pm.M(3.0f);
@@ -342,8 +342,8 @@ public final class q4 extends View {
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         if (isEnabled()) {
             int action = motionEvent.getAction();
-            a61 a61Var = this.n;
-            a61 a61Var2 = this.r;
+            u51 u51Var = this.n;
+            u51 u51Var2 = this.r;
             if (action != 0) {
                 if (action != 1) {
                     if (action == 2) {
@@ -362,7 +362,7 @@ public final class q4 extends View {
                         ofFloat.start();
                         this.S = ofFloat;
                         if (this.U != null && (Math.abs(y) < f || this.N > this.P * 0.8f)) {
-                            ((m59) this.U).r0();
+                            ((cla) this.U).z();
                         }
                     } else {
                         ValueAnimator ofFloat2 = ValueAnimator.ofFloat(this.O, 0.0f);
@@ -370,35 +370,35 @@ public final class q4 extends View {
                         ofFloat2.start();
                         this.T = ofFloat2;
                         if (this.U != null && (Math.abs(y) < f || (-this.O) > this.P * 0.8f)) {
-                            ((m59) this.U).q0();
+                            ((cla) this.U).w();
                         }
                     }
                 }
                 getParent().requestDisallowInterceptTouchEvent(false);
                 this.J = false;
-                a61Var2.c(false);
-                a61Var.c(false);
+                u51Var2.c(false);
+                u51Var.c(false);
                 setPressed(false);
                 return false;
             }
             motionEvent.getX();
             this.L = motionEvent.getY();
             if (this.S == null && this.R.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                this.W = ave.g0(pm.M(52.0f), 0, this.V ? ave.v0(null, ave.c6, false) : -51130);
+                this.W = eve.g0(pm.M(52.0f), 0, this.V ? eve.v0(null, eve.c6, false) : -51130);
                 this.J = true;
                 this.K = true;
-                a61Var2.c(true);
-                a61Var.c(false);
+                u51Var2.c(true);
+                u51Var.c(false);
                 setPressed(true);
                 invalidate();
                 return true;
             }
             if (this.T == null && this.Q.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                this.W = ave.g0(pm.M(52.0f), 0, -11677354);
+                this.W = eve.g0(pm.M(52.0f), 0, -11677354);
                 this.J = true;
                 this.K = false;
-                a61Var2.c(false);
-                a61Var.c(true);
+                u51Var2.c(false);
+                u51Var.c(true);
                 setPressed(true);
                 ValueAnimator valueAnimator = this.T;
                 if (valueAnimator != null) {
@@ -423,11 +423,11 @@ public final class q4 extends View {
             return;
         }
         this.b0.start();
-        ir5 ir5Var = this.d0;
-        if (!ir5Var.e) {
+        kp5 kp5Var = this.d0;
+        if (!kp5Var.e) {
             invalidate();
         }
-        ir5Var.e = true;
+        kp5Var.e = true;
         fabBackgroundDrawable.setColor(-1041108);
         ValueAnimator ofInt = ValueAnimator.ofInt(0, 60, 0, 0, 60, 0, 0, 0, 0);
         this.f0 = ofInt;

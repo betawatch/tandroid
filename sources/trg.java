@@ -1,17 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract class trg {
-    public static final sa4 a;
-    public static final sa4[] b;
+    public static final a94 a;
+    public static final a94[] b;
 
     static {
-        sa4 sa4Var = new sa4("fpnv_exchange_credential_response_for_phone_number_api", -1, 1L, true);
-        sa4 sa4Var2 = new sa4("fpnv_get_consent_screen_intent", -1, 1L, true);
-        sa4 sa4Var3 = new sa4("fpnv_get_digital_credential_payload_api", -1, 1L, true);
-        sa4 sa4Var4 = new sa4("fpnv_get_verification_support_info", -1, 1L, true);
-        a = sa4Var4;
-        b = new sa4[]{sa4Var, sa4Var2, sa4Var3, sa4Var4, new sa4("fpnv_test_sessions", -1, 1L, true), new sa4("fpnv_verify_phone_number", -1, 1L, true)};
+        a94 a94Var = new a94("sms_code_autofill", 2L);
+        a94 a94Var2 = new a94("sms_code_browser", 2L);
+        a94 a94Var3 = new a94("sms_retrieve", 1L);
+        a = a94Var3;
+        b = new a94[]{a94Var, a94Var2, a94Var3, new a94("user_consent", 3L)};
     }
 }

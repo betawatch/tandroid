@@ -1,34 +1,49 @@
 // default package
 
-import org.webrtc.MediaStreamTrack;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-import org.webrtc.RtpCapabilities;
+import android.view.KeyEvent;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class fa8 implements NativeLifecycleLock.NativePointerCallable {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fa8 implements wu4, m8, qk {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ MediaStreamTrack.MediaType b;
+    public final /* synthetic */ ja8 b;
 
-    public /* synthetic */ fa8(MediaStreamTrack.MediaType mediaType, byte b) {
+    public /* synthetic */ fa8(ja8 ja8Var, byte b) {
         this.a = b;
-        this.b = mediaType;
+        this.b = ja8Var;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        RtpCapabilities lambda$getRtpReceiverCapabilities$8;
-        RtpCapabilities lambda$getRtpSenderCapabilities$9;
+    @Override // wu4
+    public final boolean d(vp6 vp6Var) {
         byte b = this.a;
-        MediaStreamTrack.MediaType mediaType = this.b;
+        ja8 ja8Var = this.b;
         switch (b) {
-            case 0:
-                lambda$getRtpReceiverCapabilities$8 = PeerConnectionFactory.lambda$getRtpReceiverCapabilities$8(mediaType, j);
-                return lambda$getRtpReceiverCapabilities$8;
+        }
+        return ja8Var.b.containsValue(vp6Var);
+    }
+
+    @Override // m8
+    public final void p(KeyEvent keyEvent) {
+        ja8 ja8Var;
+        o8 o8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (ja8Var = this.b).O) != null && o8Var.isShowing()) {
+            ja8Var.O.d(true);
+        }
+    }
+
+    @Override // qk
+    public final void y(int i, int i2, boolean z) {
+        byte b = this.a;
+        ja8 ja8Var = this.b;
+        switch (b) {
+            case 3:
+                ja8Var.g0(ja8Var.b, ja8Var.c, z, i);
+                ja8Var.finishFragment();
+                break;
             default:
-                lambda$getRtpSenderCapabilities$9 = PeerConnectionFactory.lambda$getRtpSenderCapabilities$9(mediaType, j);
-                return lambda$getRtpSenderCapabilities$9;
+                ja8Var.g0(ja8Var.b, ja8Var.c, z, i);
+                ja8Var.finishFragment();
+                break;
         }
     }
 }

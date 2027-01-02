@@ -1,576 +1,496 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Matrix;
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.Point;
 import android.graphics.SurfaceTexture;
-import android.opengl.GLES20;
-import android.opengl.GLES30;
-import android.opengl.GLUtils;
-import android.os.Handler;
 import android.os.Looper;
-import android.os.Message;
+import android.view.TextureView;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicBoolean;
-import javax.microedition.khronos.egl.EGL10;
-import javax.microedition.khronos.egl.EGLConfig;
-import javax.microedition.khronos.egl.EGLContext;
-import javax.microedition.khronos.egl.EGLDisplay;
-import javax.microedition.khronos.egl.EGLSurface;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.messenger.voip.OrientationHelper;
+import org.telegram.messenger.voip.VoIPService;
+import org.webrtc.EglBase;
+import org.webrtc.Logging;
+import org.webrtc.RendererCommon;
+import org.webrtc.ThreadUtils;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class hue extends uq3 {
-    public int H;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public class hue extends TextureView implements TextureView.SurfaceTextureListener, VideoSink, RendererCommon.RendererEvents {
+    public boolean H;
     public int I;
-    public int J;
+    public fue J;
     public int K;
-    public int L;
-    public int M;
+    public VideoSink L;
+    public Runnable M;
     public int N;
-    public int O;
-    public int P;
-    public int Q;
-    public int R;
-    public int S;
-    public int T;
-    public int U;
-    public int V;
-    public volatile boolean W;
-    public final ArrayList X;
-    public final ArrayList Y;
-    public boolean Z;
-    public boolean a;
-    public final ArrayList a0;
-    public final AtomicBoolean b;
-    public final SurfaceTexture c;
-    public eue d;
+    public boolean O;
+    public final String a;
+    public final nvf b;
+    public final gue c;
+    public RendererCommon.RendererEvents d;
     public int e;
     public int f;
-    public EGL10 h;
-    public EGLDisplay n;
-    public EGLConfig r;
-    public EGLSurface s;
-    public EGLContext w;
-    public int x;
-    public int y;
+    public int h;
+    public int n;
+    public boolean r;
+    public int s;
+    public int w;
+    public boolean x;
+    public boolean y;
 
-    public hue(SurfaceTexture surfaceTexture, eue eueVar, eue eueVar2, int i, int i2) {
-        super("ThanosEffect.DrawingThread", false);
-        this.b = new AtomicBoolean(true);
-        this.X = new ArrayList();
-        this.Y = new ArrayList();
-        this.Z = false;
-        this.a0 = new ArrayList();
-        this.c = surfaceTexture;
-        this.d = eueVar2;
-        this.e = i;
-        this.f = i2;
-        start();
+    public hue(Context context) {
+        super(context);
+        nvf nvfVar = new nvf();
+        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_BALANCED;
+        nvfVar.a = nvf.a(scalingType);
+        nvfVar.b = nvf.a(scalingType);
+        this.b = nvfVar;
+        String resourceName = getResourceName();
+        this.a = resourceName;
+        this.c = new gue(resourceName);
+        setSurfaceTextureListener(this);
     }
 
-    public final void a(gue gueVar) {
-        int i = 0;
-        GLES20.glGenTextures(1, gueVar.A, 0);
-        GLES20.glBindTexture(3553, gueVar.A[0]);
-        GLES20.glTexParameteri(3553, 10241, 9729);
-        GLES20.glTexParameteri(3553, 10240, 9729);
-        GLES20.glTexParameteri(3553, 10242, 33071);
-        GLES20.glTexParameteri(3553, 10243, 33071);
-        GLUtils.texImage2D(3553, 0, gueVar.C, 0);
-        GLES20.glBindTexture(3553, 0);
-        gueVar.C.recycle();
-        gueVar.C = null;
-        if (gueVar.D) {
-            ArrayList arrayList = this.X;
-            int size = arrayList.size();
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((gue) obj).a();
+    private String getResourceName() {
+        try {
+            return getResources().getResourceEntryName(getId());
+        } catch (Resources.NotFoundException unused) {
+            return "";
+        }
+    }
+
+    public final void a() {
+        gue gueVar = this.c;
+        synchronized (gueVar.c) {
+            c1 c1Var = gueVar.d;
+            if (c1Var != null) {
+                c1Var.postAtFrontOfQueue(new msf(gueVar, (byte) 1));
             }
-            this.X.clear();
         }
-        this.X.add(gueVar);
-        this.W = true;
+        gueVar.a = false;
+        this.c.S = false;
     }
 
-    public final void b(float f, View view, Runnable runnable) {
-        if (this.b.get()) {
-            gue gueVar = new gue(this, view, f, runnable);
-            getHandler();
-            this.W = true;
-            postRunnable(new fue(this, gueVar, (byte) 2));
-            return;
-        }
-        if (view != null) {
-            view.setVisibility(8);
-        }
-        if (runnable != null) {
-            pm.h3(runnable);
-        }
-        eue eueVar = this.d;
-        if (eueVar != null) {
-            pm.h3(eueVar);
-            this.d = null;
-        }
+    public final void b(EglBase.Context context, RendererCommon.RendererEvents rendererEvents) {
+        c(context, rendererEvents, EglBase.CONFIG_PLAIN, new mtf());
     }
 
-    public final void c(Matrix matrix, Bitmap bitmap, Runnable runnable, Runnable runnable2) {
-        if (!this.b.get()) {
-            pm.h3(new h1b(runnable, runnable2, (byte) 1));
-            jue.b(this.d);
-            this.d = null;
-        } else {
-            gue gueVar = new gue(this, matrix, bitmap, runnable, runnable2);
-            getHandler();
-            this.W = true;
-            postRunnable(new fue(this, gueVar, (byte) 1));
+    public final void c(EglBase.Context context, RendererCommon.RendererEvents rendererEvents, int[] iArr, mtf mtfVar) {
+        ThreadUtils.checkIsOnMainThread();
+        this.d = rendererEvents;
+        this.e = 0;
+        this.f = 0;
+        gue gueVar = this.c;
+        gueVar.getClass();
+        ThreadUtils.checkIsOnMainThread();
+        gueVar.P = this;
+        synchronized (gueVar.Q) {
+            gueVar.S = false;
+            gueVar.T = 0;
+            gueVar.U = 0;
+            gueVar.V = 0;
         }
+        gueVar.b(context, iArr, mtfVar);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void d(ArrayList arrayList, Runnable runnable) {
-        Object[] objArr = 0;
-        if (this.b.get()) {
-            gue gueVar = new gue(this, arrayList, runnable);
-            this.W = true;
-            postRunnable(new fue(this, gueVar, objArr == true ? 1 : 0));
-            return;
+    public final void d() {
+        int i;
+        int i2 = this.O ? OrientationHelper.cameraOrientation : 0;
+        boolean z = this.y;
+        if (z) {
+            i2 = 360 - i2;
         }
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((View) arrayList.get(i)).setVisibility(8);
+        int i3 = -i2;
+        if (this.O) {
+            int i4 = this.I;
+            if (i4 == 1) {
+                i = z ? 90 : -90;
+            } else if (i4 == 3) {
+                i = z ? jq7.s4 : -270;
+            }
+            i3 += i;
         }
-        if (runnable != null) {
-            pm.h3(runnable);
-        }
-        eue eueVar = this.d;
-        if (eueVar != null) {
-            pm.h3(eueVar);
-            this.d = null;
-        }
+        this.c.i(i3);
+        this.c.h(this.y);
     }
 
     public final void e() {
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        if (this.b.get()) {
-            GLES20.glClear(TLObject.FLAG_14);
-            int i5 = 0;
-            int i6 = 0;
-            while (i6 < this.X.size()) {
-                gue gueVar = (gue) this.X.get(i6);
-                if (gueVar.d) {
-                    ArrayList arrayList3 = this.X;
-                    int i7 = 0;
-                    for (int i8 = 0; i8 < arrayList3.size(); i8++) {
-                        i7 += ((gue) arrayList3.get(i8)).u;
-                    }
-                    float f = gueVar.u;
-                    float f2 = f / i7;
-                    int[] iArr = gueVar.B;
-                    int i9 = gueVar.t;
-                    int o = oia.o();
-                    int i10 = gueVar.E.a ? 120000 : o != 1 ? o != 2 ? 30000 : 120000 : 60000;
-                    if (gueVar.D) {
-                        i10 /= 2;
-                    }
-                    float max = Math.max(pm.O(0.4f), 1.0f);
-                    gueVar.s = Utilities.j((int) ((r5 * i9) / (max * max)), (int) (i10 * f2), 10);
-                    float f3 = i9;
-                    float f4 = f3 / f;
-                    int round = (int) Math.round(Math.sqrt(r5 / f4));
-                    gueVar.w = round;
-                    gueVar.v = Math.round(gueVar.s / round);
-                    while (true) {
-                        i2 = gueVar.v;
-                        i3 = gueVar.w;
-                        i4 = i2 * i3;
-                        if (i4 >= gueVar.s) {
-                            break;
-                        } else if (i2 / i3 < f4) {
-                            gueVar.v = i2 + 1;
-                        } else {
-                            gueVar.w = i3 + 1;
-                        }
-                    }
-                    gueVar.s = i4;
-                    gueVar.x = Math.max(f3 / i2, f / i3);
-                    GLES20.glGenBuffers(2, iArr, 0);
-                    for (int i11 = 0; i11 < 2; i11++) {
-                        GLES20.glBindBuffer(34962, iArr[i11]);
-                        GLES20.glBufferData(34962, gueVar.s * 28, null, 35048);
-                    }
-                    if (gueVar.e != null) {
-                        this.Y.add(gueVar);
+        gue gueVar = this.c;
+        gueVar.c("Releasing.");
+        CountDownLatch countDownLatch = new CountDownLatch(1);
+        synchronized (gueVar.c) {
+            c1 c1Var = gueVar.d;
+            if (c1Var == null) {
+                gueVar.c("Already released");
+            } else {
+                c1Var.postAtFrontOfQueue(new mif(gueVar, countDownLatch, (byte) 28));
+                gueVar.d.post(new mif(gueVar, gueVar.d.getLooper(), (byte) 29));
+                gueVar.d = null;
+                ThreadUtils.awaitUninterruptibly(countDownLatch);
+                synchronized (gueVar.y) {
+                    VideoFrame videoFrame = gueVar.H;
+                    if (videoFrame != null) {
+                        videoFrame.release();
+                        gueVar.H = null;
                     }
                 }
-                this.Z = true;
-                int[] iArr2 = gueVar.B;
-                boolean z = gueVar.D;
-                float f5 = gueVar.m;
-                int i12 = gueVar.u;
-                int i13 = gueVar.t;
-                Matrix matrix = gueVar.r;
-                hue hueVar = gueVar.E;
-                long nanoTime = System.nanoTime();
-                double d = gueVar.b < 0 ? 0.0d : (nanoTime - r8) / 1.0E9d;
-                gueVar.b = nanoTime;
-                if (gueVar.n && !gueVar.o) {
-                    matrix.reset();
-                    matrix.postScale(i13, i12);
-                    matrix.postTranslate(gueVar.i, gueVar.j);
-                    gueVar.c();
-                }
-                gueVar.c = (float) ((f5 * d) + gueVar.c);
-                GLES20.glUniformMatrix3fv(hueVar.y, 1, false, gueVar.p, 0);
-                GLES20.glUniform1f(hueVar.H, gueVar.d ? 1.0f : 0.0f);
-                GLES20.glUniform1f(hueVar.I, gueVar.c);
-                GLES20.glUniform1f(hueVar.J, ((float) d) * f5);
-                GLES20.glUniform1f(hueVar.K, gueVar.s);
-                GLES20.glUniform3f(hueVar.M, gueVar.v, gueVar.w, gueVar.x);
-                GLES20.glUniform2f(hueVar.T, gueVar.g, gueVar.h);
-                GLES20.glUniform1f(hueVar.U, z ? 0.8f : 1.0f);
-                GLES20.glUniform1f(hueVar.V, z ? 1.0f : 0.6f);
-                GLES20.glUniform2f(hueVar.N, i13, i12);
-                GLES20.glUniform1f(hueVar.O, gueVar.y);
-                GLES20.glUniform2f(hueVar.P, 0.0f, 0.0f);
-                GLES20.glUniform1f(hueVar.R, gueVar.k);
-                GLES20.glUniform1f(hueVar.S, gueVar.l);
-                GLES20.glActiveTexture(33984);
-                GLES20.glBindTexture(3553, gueVar.A[0]);
-                GLES20.glUniform1i(hueVar.Q, 0);
-                GLES20.glBindBuffer(34962, iArr2[gueVar.z]);
-                GLES20.glVertexAttribPointer(0, 2, 5126, false, 28, 0);
-                GLES20.glEnableVertexAttribArray(0);
-                GLES20.glVertexAttribPointer(1, 2, 5126, false, 28, 8);
-                GLES20.glEnableVertexAttribArray(1);
-                GLES20.glVertexAttribPointer(2, 2, 5126, false, 28, 16);
-                GLES20.glEnableVertexAttribArray(2);
-                GLES20.glVertexAttribPointer(3, 1, 5126, false, 28, 24);
-                GLES20.glEnableVertexAttribArray(3);
-                GLES30.glBindBufferBase(35982, 0, iArr2[1 - gueVar.z]);
-                GLES20.glVertexAttribPointer(0, 2, 5126, false, 28, 0);
-                GLES20.glEnableVertexAttribArray(0);
-                GLES20.glVertexAttribPointer(1, 2, 5126, false, 28, 8);
-                GLES20.glEnableVertexAttribArray(1);
-                GLES20.glVertexAttribPointer(2, 2, 5126, false, 28, 16);
-                GLES20.glEnableVertexAttribArray(2);
-                GLES20.glVertexAttribPointer(3, 1, 5126, false, 28, 24);
-                GLES20.glEnableVertexAttribArray(3);
-                GLES30.glBeginTransformFeedback(0);
-                GLES20.glDrawArrays(0, 0, gueVar.s);
-                GLES30.glEndTransformFeedback();
-                GLES20.glBindBuffer(34962, 0);
-                GLES20.glBindBuffer(35982, 0);
-                gueVar.d = false;
-                gueVar.z = 1 - gueVar.z;
-                if (gueVar.c > gueVar.l + (gueVar.D ? 2.0f : 0.9f)) {
-                    gueVar.a();
-                    this.X.remove(i6);
-                    i = 1;
-                    this.W = !this.X.isEmpty();
-                    i6--;
-                } else {
-                    i = 1;
-                }
-                i6 += i;
+                gueVar.c("Releasing done.");
             }
-            while (true) {
-                int glGetError = GLES20.glGetError();
-                if (glGetError != 0) {
-                    qe4.d("thanos gles error " + glGetError);
-                } else {
-                    try {
-                        break;
-                    } catch (Exception e) {
-                        qe4.g(e, true);
-                        int i14 = 0;
-                        while (true) {
-                            int size = this.Y.size();
-                            arrayList = this.Y;
-                            if (i14 >= size) {
-                                break;
-                            }
-                            pm.h3(((gue) arrayList.get(i14)).e);
-                            i14++;
-                        }
-                        arrayList.clear();
-                        while (true) {
-                            int size2 = this.X.size();
-                            ArrayList arrayList4 = this.X;
-                            if (i5 >= size2) {
-                                arrayList4.clear();
-                                pm.h3(new doa((byte) 11));
-                                h();
-                                return;
-                            }
-                            ((gue) arrayList4.get(i5)).a();
-                            i5++;
-                        }
-                    }
-                }
-            }
-            this.h.eglSwapBuffers(this.n, this.s);
-            while (true) {
-                int size3 = this.Y.size();
-                arrayList2 = this.Y;
-                if (i5 >= size3) {
-                    break;
-                }
-                pm.h3(((gue) arrayList2.get(i5)).e);
-                i5++;
-            }
-            arrayList2.clear();
-            if (this.X.isEmpty() && this.Z) {
-                h();
-            }
+        }
+        fue fueVar = this.J;
+        if (fueVar != null) {
+            fueVar.stop();
         }
     }
 
     public final void f() {
-        EGL10 egl10 = (EGL10) EGLContext.getEGL();
-        this.h = egl10;
-        EGLDisplay eglGetDisplay = egl10.eglGetDisplay(0);
-        this.n = eglGetDisplay;
-        EGL10 egl102 = this.h;
-        if (eglGetDisplay == EGL10.EGL_NO_DISPLAY) {
-            qe4.d("ThanosEffect: eglDisplay == egl.EGL_NO_DISPLAY");
-            h();
+        View view;
+        float f;
+        float f2;
+        if (this.J == null || this.e == 0 || this.f == 0 || (view = (View) getParent()) == null) {
             return;
         }
-        if (!egl102.eglInitialize(eglGetDisplay, new int[2])) {
-            qe4.d("ThanosEffect: failed eglInitialize");
-            h();
-            return;
+        int orientation = this.J.getOrientation();
+        float measuredWidth = getMeasuredWidth();
+        float measuredHeight = getMeasuredHeight();
+        float measuredWidth2 = view.getMeasuredWidth();
+        float measuredHeight2 = view.getMeasuredHeight();
+        if (orientation == 90 || orientation == 270) {
+            f = measuredWidth;
+            f2 = measuredHeight;
+        } else {
+            f2 = measuredWidth;
+            f = measuredHeight;
         }
-        EGLConfig[] eGLConfigArr = new EGLConfig[1];
-        if (!this.h.eglChooseConfig(this.n, new int[]{12324, 8, 12323, 8, 12322, 8, 12321, 8, 12352, 64, 12344}, eGLConfigArr, 1, new int[1])) {
-            qe4.d("ThanosEffect: failed eglChooseConfig");
-            g();
-            return;
+        float f3 = f2 / measuredWidth;
+        float f4 = f / measuredHeight;
+        float max = f2 < f ? Math.max(f3, f4) : Math.min(f3, f4);
+        float f5 = f2 * max;
+        float f6 = f * max;
+        if (Math.abs((f5 / f6) - (measuredWidth2 / measuredHeight2)) < 0.1f) {
+            max *= Math.max(measuredWidth2 / f5, measuredHeight2 / f6);
         }
-        EGLConfig eGLConfig = eGLConfigArr[0];
-        this.r = eGLConfig;
-        EGLContext eglCreateContext = this.h.eglCreateContext(this.n, eGLConfig, EGL10.EGL_NO_CONTEXT, new int[]{12440, 3, 12344});
-        this.w = eglCreateContext;
-        if (eglCreateContext == null) {
-            qe4.d("ThanosEffect: eglContext == null");
-            h();
-            return;
+        if (orientation == 270) {
+            orientation = -90;
         }
-        EGLSurface eglCreateWindowSurface = this.h.eglCreateWindowSurface(this.n, this.r, this.c, null);
-        this.s = eglCreateWindowSurface;
-        if (eglCreateWindowSurface == null) {
-            qe4.d("ThanosEffect: eglSurface == null");
-            h();
-            return;
-        }
-        if (!this.h.eglMakeCurrent(this.n, eglCreateWindowSurface, eglCreateWindowSurface, this.w)) {
-            qe4.d("ThanosEffect: failed eglMakeCurrent");
-            h();
-            return;
-        }
-        int glCreateShader = GLES20.glCreateShader(35633);
-        int glCreateShader2 = GLES20.glCreateShader(35632);
-        if (glCreateShader == 0 || glCreateShader2 == 0) {
-            qe4.d("ThanosEffect: vertexShader == 0 || fragmentShader == 0");
-            h();
-            return;
-        }
-        GLES20.glShaderSource(glCreateShader, pm.z2(null, R.raw.thanos_vertex));
-        GLES20.glCompileShader(glCreateShader);
-        int[] iArr = new int[1];
-        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
-        if (iArr[0] != 1) {
-            qe4.d("ThanosEffect, compile vertex shader error: " + GLES20.glGetShaderInfoLog(glCreateShader));
-            GLES20.glDeleteShader(glCreateShader);
-            h();
-            return;
-        }
-        GLES20.glShaderSource(glCreateShader2, pm.z2(null, R.raw.thanos_fragment));
-        GLES20.glCompileShader(glCreateShader2);
-        GLES20.glGetShaderiv(glCreateShader2, 35713, iArr, 0);
-        if (iArr[0] != 1) {
-            qe4.d("ThanosEffect, compile fragment shader error: " + GLES20.glGetShaderInfoLog(glCreateShader2));
-            GLES20.glDeleteShader(glCreateShader2);
-            h();
-            return;
-        }
-        int glCreateProgram = GLES20.glCreateProgram();
-        this.x = glCreateProgram;
-        if (glCreateProgram == 0) {
-            qe4.d("ThanosEffect: drawProgram == 0");
-            h();
-            return;
-        }
-        GLES20.glAttachShader(glCreateProgram, glCreateShader);
-        GLES20.glAttachShader(this.x, glCreateShader2);
-        GLES30.glTransformFeedbackVaryings(this.x, new String[]{"outUV", "outPosition", "outVelocity", "outTime"}, 35980);
-        GLES20.glLinkProgram(this.x);
-        GLES20.glGetProgramiv(this.x, 35714, iArr, 0);
-        int i = iArr[0];
-        int i2 = this.x;
-        if (i != 1) {
-            qe4.d("ThanosEffect, link program error: " + GLES20.glGetProgramInfoLog(i2));
-            h();
-            return;
-        }
-        this.y = GLES20.glGetUniformLocation(i2, "matrix");
-        this.N = GLES20.glGetUniformLocation(this.x, "rectSize");
-        this.P = GLES20.glGetUniformLocation(this.x, "rectPos");
-        this.H = GLES20.glGetUniformLocation(this.x, "reset");
-        this.I = GLES20.glGetUniformLocation(this.x, "time");
-        this.J = GLES20.glGetUniformLocation(this.x, "deltaTime");
-        this.K = GLES20.glGetUniformLocation(this.x, "particlesCount");
-        this.L = GLES20.glGetUniformLocation(this.x, "size");
-        this.M = GLES20.glGetUniformLocation(this.x, "gridSize");
-        this.Q = GLES20.glGetUniformLocation(this.x, "tex");
-        this.O = GLES20.glGetUniformLocation(this.x, "seed");
-        this.R = GLES20.glGetUniformLocation(this.x, "dp");
-        this.S = GLES20.glGetUniformLocation(this.x, "longevity");
-        this.T = GLES20.glGetUniformLocation(this.x, "offset");
-        this.U = GLES20.glGetUniformLocation(this.x, "scale");
-        this.V = GLES20.glGetUniformLocation(this.x, "uvOffset");
-        GLES20.glViewport(0, 0, this.e, this.f);
-        GLES20.glDisable(3042);
-        GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-        GLES20.glUseProgram(this.x);
-        GLES20.glUniform2f(this.L, this.e, this.f);
+        animate().scaleX(max).scaleY(max).rotation(-orientation).setDuration(180L).start();
     }
 
     public final void g() {
-        if (!this.b.get()) {
-            qe4.b("ThanosEffect: kill failed, already dead");
+        ThreadUtils.checkIsOnMainThread();
+        if (!this.r || this.e == 0 || this.f == 0 || getWidth() == 0 || getHeight() == 0) {
+            this.w = 0;
+            this.s = 0;
             return;
         }
-        qe4.b("ThanosEffect: kill");
-        try {
-            Handler handler = getHandler();
-            if (handler != null) {
-                handler.sendMessage(handler.obtainMessage(2));
-            }
-        } catch (Exception unused) {
+        float width = getWidth() / getHeight();
+        int i = this.e;
+        int i2 = this.f;
+        if (i / i2 > width) {
+            i = (int) (i2 * width);
+        } else {
+            i2 = (int) (i2 / width);
         }
+        int min = Math.min(getWidth(), i);
+        int min2 = Math.min(getHeight(), i2);
+        StringBuilder sb = new StringBuilder("updateSurfaceSize. Layout size: ");
+        sb.append(getWidth());
+        sb.append("x");
+        sb.append(getHeight());
+        sb.append(", frame size: ");
+        sb.append(this.e);
+        sb.append("x");
+        sr2.v(sb, this.f, ", requested surface size: ", min, "x");
+        sb.append(min2);
+        sb.append(", old surface size: ");
+        sb.append(this.s);
+        sb.append("x");
+        sb.append(this.w);
+        Logging.d("TextureViewRenderer", this.a + ": " + sb.toString());
+        if (min == this.s && min2 == this.w) {
+            return;
+        }
+        this.s = min;
+        this.w = min2;
     }
 
     public final void h() {
-        ArrayList arrayList;
-        AtomicBoolean atomicBoolean = this.b;
-        if (!atomicBoolean.get()) {
-            qe4.b("ThanosEffect: killInternal failed, already dead");
+        int i;
+        int i2 = this.n;
+        if (i2 == 0 || (i = this.h) == 0) {
             return;
         }
-        qe4.b("ThanosEffect: killInternal");
-        int i = 0;
-        atomicBoolean.set(false);
-        while (true) {
-            arrayList = this.X;
-            if (i >= arrayList.size()) {
-                break;
+        if (!this.H) {
+            int i3 = this.N - OrientationHelper.cameraOrientation;
+            i = (i3 == 0 || i3 == 180 || i3 == -180) ? this.h : this.n;
+            i2 = (i3 == 0 || i3 == 180 || i3 == -180) ? this.n : this.h;
+        } else if (!this.O) {
+            int i4 = this.N;
+            int i5 = (i4 == 0 || i4 == 180 || i4 == -180) ? i : i2;
+            if (i4 != 0 && i4 != 180 && i4 != -180) {
+                i2 = i;
             }
-            ((gue) arrayList.get(i)).a();
-            i++;
+            i = i5;
+        } else if (this.I == 0) {
+            i = i2;
+            i2 = i;
         }
-        arrayList.clear();
-        SurfaceTexture surfaceTexture = this.c;
-        if (surfaceTexture != null) {
-            surfaceTexture.release();
+        if (this.e == i && this.f == i2) {
+            return;
         }
-        jue.b(this.d);
-        this.d = null;
-        Looper myLooper = Looper.myLooper();
-        if (myLooper != null) {
-            myLooper.quit();
+        synchronized (this.c.Q) {
+            Runnable runnable = this.M;
+            if (runnable != null) {
+                pm.r(runnable);
+            }
+            nu nuVar = new nu((Object) this, i, i2, (byte) 17);
+            this.M = nuVar;
+            if (Thread.currentThread() == Looper.getMainLooper().getThread()) {
+                nuVar.run();
+            } else {
+                pm.h3(nuVar);
+            }
         }
     }
 
-    @Override // uq3
-    public final void handleMessage(Message message) {
-        int i = message.what;
-        if (i == 0) {
-            e();
-            return;
+    public void onFirstFrameRendered() {
+        RendererCommon.RendererEvents rendererEvents = this.d;
+        if (rendererEvents != null) {
+            rendererEvents.onFirstFrameRendered();
         }
-        int i2 = 0;
-        if (i == 1) {
-            int i3 = message.arg1;
-            int i4 = message.arg2;
-            if (this.b.get()) {
-                this.e = i3;
-                this.f = i4;
-                GLES20.glViewport(0, 0, i3, i4);
-                GLES20.glUniform2f(this.L, i3, i4);
+    }
+
+    @Override // org.webrtc.VideoSink
+    public final void onFrame(VideoFrame videoFrame) {
+        this.c.onFrame(videoFrame);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:40:0x0034, code lost:
+    
+        if (r11 != (-180)) goto L36;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:41:0x0053, code lost:
+    
+        r11 = r9;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:52:0x0051, code lost:
+    
+        if (r11 != (-180)) goto L36;
+     */
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+        int i4;
+        int i5;
+        RendererCommon.RendererEvents rendererEvents = this.d;
+        if (rendererEvents != null) {
+            rendererEvents.onFrameResolutionChanged(i, i2, i3);
+        }
+        this.N = i3;
+        boolean z = this.H;
+        boolean z2 = this.x;
+        if (z) {
+            if (z2) {
+                d();
             }
-            e();
-            return;
+            if (!this.O) {
+                int i6 = this.N;
+                i4 = (i6 == 0 || i6 == 180 || i6 == -180) ? i : i2;
+                if (i6 != 0) {
+                    if (i6 != 180) {
+                    }
+                }
+            } else if (this.I == 0) {
+                i5 = i;
+                i4 = i2;
+            } else {
+                i4 = i;
+            }
+            i5 = i2;
+        } else {
+            if (z2) {
+                this.c.i(-OrientationHelper.cameraRotation);
+            }
+            int i7 = i3 - OrientationHelper.cameraOrientation;
+            i4 = (i7 == 0 || i7 == 180 || i7 == -180) ? i : i2;
+            if (i7 != 0) {
+                if (i7 != 180) {
+                }
+            }
+            i5 = i2;
         }
-        if (i == 2) {
+        int i8 = i5;
+        int i9 = i4;
+        synchronized (this.c.Q) {
+            Runnable runnable = this.M;
+            if (runnable != null) {
+                pm.r(runnable);
+            }
+            gf7 gf7Var = new gf7(this, i, i2, i9, i8, (byte) 1);
+            this.M = gf7Var;
+            if (Thread.currentThread() == Looper.getMainLooper().getThread()) {
+                gf7Var.run();
+            } else {
+                pm.h3(gf7Var);
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        ThreadUtils.checkIsOnMainThread();
+        if (!this.x && this.H) {
             h();
-            return;
         }
-        if (i == 3) {
-            a((gue) message.obj);
-            return;
-        }
-        ArrayList arrayList = this.X;
-        if (i == 4) {
-            while (i2 < arrayList.size()) {
-                gue gueVar = (gue) arrayList.get(i2);
-                gueVar.g += message.arg1;
-                gueVar.h += message.arg2;
-                i2++;
-            }
-            return;
-        }
-        if (i == 5) {
-            View view = (View) message.obj;
-            while (i2 < arrayList.size()) {
-                gue gueVar2 = (gue) arrayList.get(i2);
-                if (gueVar2.a.contains(view)) {
-                    gueVar2.a();
-                    arrayList.remove(i2);
-                    i2--;
+        int i3 = this.K;
+        nvf nvfVar = this.b;
+        boolean z = this.x;
+        Point b = i3 > 0 ? nvfVar.b(z, View.MeasureSpec.makeMeasureSpec(Math.min(i3, View.MeasureSpec.getSize(i)), View.MeasureSpec.getMode(i)), View.MeasureSpec.makeMeasureSpec(Math.min(this.K, View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)), this.e, this.f) : nvfVar.b(z, i, i2, this.e, this.f);
+        setMeasuredDimension(b.x, b.y);
+        if (this.e != 0 && this.f != 0) {
+            gue gueVar = this.c;
+            float measuredWidth = getMeasuredWidth() / getMeasuredHeight();
+            if (gueVar.J != measuredWidth) {
+                synchronized (gueVar.I) {
+                    gueVar.J = measuredWidth;
                 }
-                i2++;
+            }
+        }
+        g();
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        ThreadUtils.checkIsOnMainThread();
+        this.w = 0;
+        this.s = 0;
+        g();
+        this.c.onSurfaceTextureAvailable(surfaceTexture, i, i2);
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        VideoSink videoSink = this.L;
+        if (videoSink instanceof VoIPService.ProxyVideoSink) {
+            VoIPService.ProxyVideoSink proxyVideoSink = (VoIPService.ProxyVideoSink) videoSink;
+            proxyVideoSink.removeTarget(this);
+            proxyVideoSink.removeBackground(this);
+        }
+        this.c.onSurfaceTextureDestroyed(surfaceTexture);
+        return true;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        this.s = i;
+        this.w = i2;
+        this.c.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        this.c.getClass();
+    }
+
+    public void setBackgroundRenderer(TextureView textureView) {
+        if (a3i.e(512)) {
+            if (textureView != null) {
+                textureView.setSurfaceTextureListener(new ot5(this, (byte) 5));
+            } else {
+                ThreadUtils.checkIsOnMainThread();
+                this.c.f(null, true);
             }
         }
     }
 
-    @Override // uq3, java.lang.Thread, java.lang.Runnable
-    public final void run() {
-        ArrayList arrayList = this.a0;
-        int i = 0;
-        try {
-            f();
-            if (!arrayList.isEmpty()) {
-                while (i < arrayList.size()) {
-                    a((gue) arrayList.get(i));
-                    i++;
-                }
-                arrayList.clear();
+    public void setEnableHardwareScaler(boolean z) {
+        ThreadUtils.checkIsOnMainThread();
+        this.r = z;
+        g();
+    }
+
+    public void setFpsReduction(float f) {
+        this.c.g(f);
+    }
+
+    public void setIsCamera(boolean z) {
+        this.x = z;
+        if (z) {
+            return;
+        }
+        fue fueVar = new fue(this);
+        this.J = fueVar;
+        fueVar.start();
+    }
+
+    public void setMaxTextureSize(int i) {
+        this.K = i;
+    }
+
+    public void setMirror(boolean z) {
+        if (this.y != z) {
+            this.y = z;
+            if (this.H) {
+                d();
+            } else {
+                this.c.h(z);
             }
-            super.run();
-        } catch (Exception e) {
-            qe4.g(e, true);
-            while (i < arrayList.size()) {
-                gue gueVar = (gue) arrayList.get(i);
-                Runnable runnable = gueVar.e;
-                if (runnable != null) {
-                    pm.h3(runnable);
-                }
-                gueVar.a();
-                i++;
-            }
-            arrayList.clear();
-            pm.h3(new doa((byte) 10));
+            g();
+            requestLayout();
+        }
+    }
+
+    public void setParentSink(VideoSink videoSink) {
+        this.L = videoSink;
+    }
+
+    public void setRotateTextureWithScreen(boolean z) {
+        if (this.H != z) {
+            this.H = z;
+            requestLayout();
+        }
+    }
+
+    @Override // android.view.View
+    public void setRotation(float f) {
+        super.setRotation(f);
+    }
+
+    @Override // android.view.View
+    public void setRotationX(float f) {
+        super.setRotationX(f);
+    }
+
+    @Override // android.view.View
+    public void setRotationY(float f) {
+        super.setRotationY(f);
+    }
+
+    public void setScalingType(RendererCommon.ScalingType scalingType) {
+        ThreadUtils.checkIsOnMainThread();
+        nvf nvfVar = this.b;
+        nvfVar.getClass();
+        nvfVar.a = nvf.a(scalingType);
+        nvfVar.b = nvf.a(scalingType);
+        requestLayout();
+    }
+
+    public void setScreenRotation(int i) {
+        this.I = i;
+        d();
+        h();
+    }
+
+    public void setUseCameraRotation(boolean z) {
+        if (this.O != z) {
+            this.O = z;
+            d();
             h();
         }
     }

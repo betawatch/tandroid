@@ -1,43 +1,25 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class gn4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ in4 b;
+/* loaded from: classes.dex */
+public final class gn4 extends jw2 {
+    public /* synthetic */ Object a;
+    public int b;
+    public final /* synthetic */ cu3 c;
+    public cu3 d;
+    public an4 e;
 
-    public /* synthetic */ gn4(in4 in4Var, byte b) {
-        this.a = b;
-        this.b = in4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gn4(cu3 cu3Var, iw2 iw2Var) {
+        super(iw2Var);
+        this.c = cu3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        in4 in4Var = this.b;
-        switch (b) {
-            case 0:
-                View view = in4Var.m;
-                if (view.getWindowVisibility() == 0 && view.isShown()) {
-                    hn4 hn4Var = in4Var.s;
-                    hn4Var.getClass();
-                    System.currentTimeMillis();
-                    hn4Var.c = false;
-                    in4Var.s.a();
-                    break;
-                }
-                break;
-            default:
-                View view2 = in4Var.m;
-                if (view2.getWindowVisibility() == 0 && view2.isShown()) {
-                    hn4 hn4Var2 = in4Var.s;
-                    hn4Var2.b = false;
-                    hn4Var2.a();
-                    break;
-                }
-                break;
-        }
+    @Override // hh0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.b |= TLObject.FLAG_31;
+        return this.c.q(null, this);
     }
 }

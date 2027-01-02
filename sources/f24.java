@@ -1,16 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class f24 extends wu1 {
-    @Override // wu1, org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        xr1 xr1Var;
-        super.onTransitionAnimationEnd(z, z2);
-        if (!z || (xr1Var = this.e0) == null) {
-            return;
-        }
-        xr1Var.o2();
-        this.e0.postDelayed(new xx3(this, (byte) 7), 100L);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class f24 implements rq5 {
+    public final boolean a;
+
+    public f24(boolean z) {
+        this.a = z;
+    }
+
+    @Override // rq5
+    public final op7 b() {
+        return null;
+    }
+
+    @Override // rq5
+    public final boolean isActive() {
+        return this.a;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Empty{");
+        sb.append(this.a ? "Active" : "New");
+        sb.append('}');
+        return sb.toString();
     }
 }

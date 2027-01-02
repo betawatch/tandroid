@@ -1,20 +1,25 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class kse extends e4 {
-    public static final Parcelable.Creator<kse> CREATOR = new avh((byte) 16);
-    public String a;
-    public String b;
+public final class kse {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
+    public final int b;
+    public final int c;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.l(parcel, 2, this.a);
-        o8i.l(parcel, 3, this.b);
-        o8i.s(parcel, r);
+    static {
+        String str = ojf.a;
+        d = "0";
+        e = "1";
+        f = "2";
+    }
+
+    public kse(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

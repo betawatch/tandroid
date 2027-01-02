@@ -1,52 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.util.SparseArray;
+import android.os.SystemClock;
+import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class ei5 extends tla {
-    public final /* synthetic */ hi5 n2;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class ei5 extends oi0 {
+    public int h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ei5(hi5 hi5Var, Context context, nla nlaVar, hi5 hi5Var2, jri jriVar, wue wueVar) {
-        super(context, 0L, nlaVar, 0, null, null, null, 8, 0, hi5Var2, jriVar, 0, wueVar, null);
-        this.n2 = hi5Var;
+    @Override // z64
+    public final void b(long j, long j2, long j3, List list, fo6[] fo6VarArr) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (a(this.h, elapsedRealtime)) {
+            for (int i = this.b - 1; i >= 0; i--) {
+                if (!a(i, elapsedRealtime)) {
+                    this.h = i;
+                    return;
+                }
+            }
+            fce.a();
+        }
     }
 
-    @Override // tla
-    public final int getInitialTab() {
-        return 8;
+    @Override // z64
+    public final int d() {
+        return this.h;
     }
 
-    @Override // tla
-    public final String getStoriesHashtag() {
-        return this.n2.b;
+    @Override // z64
+    public final int o() {
+        return 0;
     }
 
-    @Override // tla
-    public final String getStoriesHashtagUsername() {
-        return this.n2.c;
-    }
-
-    @Override // tla
-    public final boolean x0() {
-        return true;
-    }
-
-    @Override // tla
-    public final void Q0(SparseArray sparseArray) {
-    }
-
-    @Override // tla
-    public final void Y0(boolean z) {
-    }
-
-    @Override // tla
-    public final void a1(float f) {
-    }
-
-    @Override // tla
-    public final void s1(boolean z) {
+    @Override // z64
+    public final Object r() {
+        return null;
     }
 }

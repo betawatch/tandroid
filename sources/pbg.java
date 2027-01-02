@@ -1,37 +1,74 @@
 // default package
 
-import android.view.WindowInsets;
+import android.view.View;
+import android.view.Window;
+import android.view.WindowInsetsController;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class pbg {
-    public static int a(int i) {
-        int statusBars;
-        int i2 = 0;
-        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
-            if ((i & i3) != 0) {
-                if (i3 == 1) {
-                    statusBars = WindowInsets.Type.statusBars();
-                } else if (i3 == 2) {
-                    statusBars = WindowInsets.Type.navigationBars();
-                } else if (i3 == 4) {
-                    statusBars = WindowInsets.Type.captionBar();
-                } else if (i3 == 8) {
-                    statusBars = WindowInsets.Type.ime();
-                } else if (i3 == 16) {
-                    statusBars = WindowInsets.Type.systemGestures();
-                } else if (i3 == 32) {
-                    statusBars = WindowInsets.Type.mandatorySystemGestures();
-                } else if (i3 == 64) {
-                    statusBars = WindowInsets.Type.tappableElement();
-                } else if (i3 == 128) {
-                    statusBars = WindowInsets.Type.displayCutout();
-                } else if (i3 == 512) {
-                    statusBars = WindowInsets.Type.systemOverlays();
-                }
-                i2 |= statusBars;
-            }
+public class pbg extends ufi {
+    public final WindowInsetsController a;
+    public final Window b;
+
+    public pbg(Window window, cla claVar) {
+        this.a = window.getInsetsController();
+        this.b = window;
+    }
+
+    @Override // ufi
+    public final void a() {
+        this.a.hide(519);
+    }
+
+    @Override // ufi
+    public boolean b() {
+        this.a.setSystemBarsAppearance(0, 0);
+        return (this.a.getSystemBarsAppearance() & 16) != 0;
+    }
+
+    @Override // ufi
+    public boolean c() {
+        this.a.setSystemBarsAppearance(0, 0);
+        return (this.a.getSystemBarsAppearance() & 8) != 0;
+    }
+
+    @Override // ufi
+    public final void d() {
+        i(16);
+        this.a.setSystemBarsAppearance(0, 16);
+    }
+
+    @Override // ufi
+    public final void e(boolean z) {
+        if (z) {
+            h(TLObject.FLAG_13);
+            this.a.setSystemBarsAppearance(8, 8);
+        } else {
+            i(TLObject.FLAG_13);
+            this.a.setSystemBarsAppearance(0, 8);
         }
-        return i2;
+    }
+
+    @Override // ufi
+    public void f() {
+        this.b.getDecorView().setTag(356039078, 2);
+        i(2048);
+        h(TLObject.FLAG_12);
+    }
+
+    @Override // ufi
+    public final void g() {
+        this.a.show(519);
+    }
+
+    public final void h(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
+    }
+
+    public final void i(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
     }
 }

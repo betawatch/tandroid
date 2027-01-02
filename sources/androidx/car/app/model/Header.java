@@ -4,7 +4,7 @@ import j$.util.Objects;
 import java.util.ArrayList;
 import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class Header {
     private final List<Action> mEndHeaderActions;
@@ -48,7 +48,7 @@ public final class Header {
         return "Header: " + this.mTitle;
     }
 
-    public Header(ri5 ri5Var) {
+    public Header(vg5 vg5Var) {
         throw null;
     }
 }

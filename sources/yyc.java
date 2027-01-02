@@ -2,52 +2,63 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class yyc extends uyc {
-    @Override // uyc, org.telegram.tgnet.TLObject
+public final class yyc extends xyc {
+    public final /* synthetic */ byte a;
+
+    public /* synthetic */ yyc(byte b) {
+        this.a = b;
+    }
+
+    @Override // xyc, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-2147467265);
-        this.flags = readInt32;
-        this.refund = TLObject.hasFlag(readInt32, 8);
-        this.pending = TLObject.hasFlag(this.flags, 16);
-        this.failed = TLObject.hasFlag(this.flags, 64);
-        this.gift = TLObject.hasFlag(this.flags, 1024);
-        this.reaction = TLObject.hasFlag(this.flags, 2048);
-        this.id = inputSerializedData.readString(z);
-        this.amount = zbi.b(inputSerializedData.readInt64(z));
-        this.date = inputSerializedData.readInt32(z);
-        this.peer = lyc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.title = inputSerializedData.readString(z);
+        switch (this.a) {
+            case 0:
+                int readInt32 = inputSerializedData.readInt32(z) & (-2147483633);
+                this.flags = readInt32;
+                this.refund = TLObject.hasFlag(readInt32, 8);
+                this.id = inputSerializedData.readString(z);
+                this.amount = xci.b(inputSerializedData.readInt64(z));
+                this.date = inputSerializedData.readInt32(z);
+                this.peer = oyc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                if (TLObject.hasFlag(this.flags, 1)) {
+                    this.title = inputSerializedData.readString(z);
+                }
+                if (TLObject.hasFlag(this.flags, 2)) {
+                    this.description = inputSerializedData.readString(z);
+                }
+                if (TLObject.hasFlag(this.flags, 4)) {
+                    this.photo = scd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                }
+                jdi.a(this);
+                break;
+            default:
+                int readInt322 = inputSerializedData.readInt32(z) & (-2147483521);
+                this.flags = readInt322;
+                this.refund = TLObject.hasFlag(readInt322, 8);
+                this.pending = TLObject.hasFlag(this.flags, 16);
+                this.failed = TLObject.hasFlag(this.flags, 64);
+                this.id = inputSerializedData.readString(z);
+                this.amount = xci.b(inputSerializedData.readInt64(z));
+                this.date = inputSerializedData.readInt32(z);
+                this.peer = oyc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                if (TLObject.hasFlag(this.flags, 1)) {
+                    this.title = inputSerializedData.readString(z);
+                }
+                if (TLObject.hasFlag(this.flags, 2)) {
+                    this.description = inputSerializedData.readString(z);
+                }
+                if (TLObject.hasFlag(this.flags, 4)) {
+                    this.photo = scd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                }
+                if (TLObject.hasFlag(this.flags, 32)) {
+                    this.transaction_date = inputSerializedData.readInt32(z);
+                    this.transaction_url = inputSerializedData.readString(z);
+                }
+                jdi.a(this);
+                break;
         }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.description = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.photo = ocd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.transaction_date = inputSerializedData.readInt32(z);
-            this.transaction_url = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 128)) {
-            this.bot_payload = inputSerializedData.readByteArray(z);
-        }
-        if (TLObject.hasFlag(this.flags, 256)) {
-            this.msg_id = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 512)) {
-            this.extended_media = nbi.b(Vector.deserialize(inputSerializedData, new une((byte) 20), z));
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
-            this.subscription_period = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
-            this.giveaway_post_id = inputSerializedData.readInt32(z);
-        }
-        aci.a(this);
     }
 }

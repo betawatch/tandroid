@@ -1,86 +1,41 @@
 // default package
 
-import java.lang.reflect.Modifier;
-import java.nio.ByteBuffer;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import android.content.Context;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class kw7 {
-    public static final Logger a = Logger.getLogger(kw7.class.getName());
-    public static final HashMap b = new HashMap();
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kw7 implements xjf {
+    public final /* synthetic */ Context a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ h1d d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ ave f;
+    public final /* synthetic */ xjf g;
+    public final /* synthetic */ d41 h;
+    public final /* synthetic */ Runnable i;
+    public final /* synthetic */ Runnable j;
+    public final /* synthetic */ xs8 k;
+    public final /* synthetic */ cqa l;
 
-    static {
-        HashSet hashSet = new HashSet();
-        hashSet.add(na3.class);
-        hashSet.add(yv9.class);
-        hashSet.add(lh0.class);
-        hashSet.add(j94.class);
-        hashSet.add(jw7.class);
-        hashSet.add(rz8.class);
-        hashSet.add(w50.class);
-        hashSet.add(k94.class);
-        hashSet.add(av3.class);
-        hashSet.add(ea3.class);
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            Class cls = (Class) it.next();
-            mg3 mg3Var = (mg3) cls.getAnnotation(mg3.class);
-            int[] tags = mg3Var.tags();
-            int objectTypeIndication = mg3Var.objectTypeIndication();
-            Map map = (Map) b.get(Integer.valueOf(objectTypeIndication));
-            if (map == null) {
-                map = new HashMap();
-            }
-            for (int i : tags) {
-                map.put(Integer.valueOf(i), cls);
-            }
-            b.put(Integer.valueOf(objectTypeIndication), map);
-        }
+    public /* synthetic */ kw7(Context context, int i, long j, h1d h1dVar, boolean z, ave aveVar, xjf xjfVar, d41 d41Var, Runnable runnable, Runnable runnable2, xs8 xs8Var, cqa cqaVar) {
+        this.a = context;
+        this.b = i;
+        this.c = j;
+        this.d = h1dVar;
+        this.e = z;
+        this.f = aveVar;
+        this.g = xjfVar;
+        this.h = d41Var;
+        this.i = runnable;
+        this.j = runnable2;
+        this.k = xs8Var;
+        this.l = cqaVar;
     }
 
-    public static lh0 a(int i, ByteBuffer byteBuffer) {
-        lh0 qgfVar;
-        int i2 = i1i.i(byteBuffer);
-        Integer valueOf = Integer.valueOf(i);
-        HashMap hashMap = b;
-        Map map = (Map) hashMap.get(valueOf);
-        if (map == null) {
-            map = (Map) hashMap.get(-1);
-        }
-        Class cls = (Class) map.get(Integer.valueOf(i2));
-        Logger logger = a;
-        if (cls == null || cls.isInterface() || Modifier.isAbstract(cls.getModifiers())) {
-            logger.warning("No ObjectDescriptor found for objectTypeIndication " + Integer.toHexString(i) + " and tag " + Integer.toHexString(i2) + " found: " + cls);
-            qgfVar = new qgf();
-        } else {
-            try {
-                qgfVar = (lh0) cls.newInstance();
-            } catch (Exception e) {
-                logger.log(Level.SEVERE, "Couldn't instantiate BaseDescriptor class " + cls + " for objectTypeIndication " + i + " and tag " + i2, (Throwable) e);
-                une.c(e);
-                return null;
-            }
-        }
-        qgfVar.a = i2;
-        int a2 = i1i.a(byteBuffer.get());
-        qgfVar.b = a2 & ws7.K1;
-        int i3 = 1;
-        while ((a2 >>> 7) == 1) {
-            a2 = i1i.a(byteBuffer.get());
-            i3++;
-            qgfVar.b = (qgfVar.b << 7) | (a2 & ws7.K1);
-        }
-        qgfVar.c = i3;
-        ByteBuffer slice = byteBuffer.slice();
-        slice.limit(qgfVar.b);
-        qgfVar.b(slice);
-        byteBuffer.position(byteBuffer.position() + qgfVar.b);
-        return qgfVar;
+    @Override // xjf
+    public final void a(Object obj) {
+        cqa cqaVar = this.l;
+        ww7.d(this.a, this.b, (kxc) obj, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, cqaVar);
     }
 }

@@ -1,125 +1,187 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.Timer;
-import org.telegram.messenger.beta.R;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class xv5 extends qb9 {
-    public final Context c;
-    public ArrayList d = new ArrayList();
-    public ArrayList e = new ArrayList();
-    public Timer f;
-    public boolean h;
-    public final /* synthetic */ bw5 n;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class xv5 {
+    public static final zf3 c = new zf3(1);
+    public static final zf3 d = new zf3(2);
+    public final /* synthetic */ byte a;
+    public int b;
 
-    public xv5(bw5 bw5Var, Context context) {
-        this.n = bw5Var;
-        this.c = context;
+    public xv5() {
+        this.a = (byte) 0;
+        this.b = -1;
     }
 
-    @Override // vb9
-    public final void A(rc9 rc9Var) {
-        View view = rc9Var.a;
-        if (view instanceof ax5) {
-            ((ax5) view).a.getImageReceiver().c();
+    public static int c(int i, int i2) {
+        int i3 = i & 789516;
+        if (i3 == 0) {
+            return i;
         }
+        int i4 = i & (~i3);
+        if (i2 != 0) {
+            int i5 = i3 << 1;
+            i4 |= (-789517) & i5;
+            i3 = i5 & 789516;
+        }
+        return i4 | (i3 << 2);
     }
 
-    @Override // qb9
-    public final boolean D(rc9 rc9Var) {
-        return rc9Var.f != 2;
+    public static String e(int i) {
+        return "" + ((char) ((i >> 24) & jq7.d4)) + ((char) ((i >> 16) & jq7.d4)) + ((char) ((i >> 8) & jq7.d4)) + ((char) (i & jq7.d4));
     }
 
-    public final void E(String str) {
-        byte b = 1;
-        try {
-            Timer timer = this.f;
-            if (timer != null) {
-                timer.cancel();
+    public static int m(int i, int i2) {
+        return i2 | i | (i2 << 8) | (i << 16);
+    }
+
+    public static void t(StringBuilder sb) {
+        sb.delete(0, sb.length());
+    }
+
+    public void a(RecyclerView recyclerView, z89 z89Var) {
+        View view = z89Var.a;
+        Object tag = view.getTag();
+        if (tag instanceof Float) {
+            float floatValue = ((Float) tag).floatValue();
+            WeakHashMap weakHashMap = eqf.a;
+            wpf.h(view, floatValue);
+        }
+        view.setTag(null);
+        view.setTranslationX(0.0f);
+        view.setTranslationY(0.0f);
+    }
+
+    public int b(int i, int i2) {
+        int i3 = i & 3158064;
+        if (i3 == 0) {
+            return i;
+        }
+        int i4 = i & (~i3);
+        if (i2 != 0) {
+            int i5 = i3 >> 1;
+            i4 |= (-3158065) & i5;
+            i3 = i5 & 3158064;
+        }
+        return i4 | (i3 >> 2);
+    }
+
+    public long d(RecyclerView recyclerView, int i, float f, float f2) {
+        i89 itemAnimator = recyclerView.getItemAnimator();
+        return itemAnimator == null ? i == 8 ? 200L : 250L : i == 8 ? itemAnimator.j() : itemAnimator.d;
+    }
+
+    public int f(RecyclerView recyclerView, z89 z89Var) {
+        return z89Var.f != 3 ? m(0, 0) : m(3, 0);
+    }
+
+    public float h() {
+        return 0.5f;
+    }
+
+    public final int j(int i, int i2, long j) {
+        int i3 = this.b;
+        if (i3 == -1) {
+            i3 = pm.M(20.0f);
+            this.b = i3;
+        }
+        int interpolation = (int) (c.getInterpolation(j <= 500 ? j / 500.0f : 1.0f) * ((int) (d.getInterpolation(Math.min(1.0f, (Math.abs(i2) * 1.0f) / i)) * ((int) Math.signum(i2)) * i3)));
+        return interpolation == 0 ? i2 > 0 ? 1 : -1 : interpolation;
+    }
+
+    public boolean k() {
+        return true;
+    }
+
+    public boolean l() {
+        return !(this instanceof ev3);
+    }
+
+    public void n(Canvas canvas, RecyclerView recyclerView, z89 z89Var, float f, float f2, int i, boolean z) {
+        View view = z89Var.a;
+        if (z && view.getTag() == null) {
+            WeakHashMap weakHashMap = eqf.a;
+            Float valueOf = Float.valueOf(wpf.e(view));
+            int childCount = recyclerView.getChildCount();
+            float f3 = 0.0f;
+            for (int i2 = 0; i2 < childCount; i2++) {
+                View childAt = recyclerView.getChildAt(i2);
+                if (childAt != view) {
+                    WeakHashMap weakHashMap2 = eqf.a;
+                    float e = wpf.e(childAt);
+                    if (e > f3) {
+                        f3 = e;
+                    }
+                }
             }
-        } catch (Exception e) {
-            qe4.g(e, true);
+            wpf.h(view, f3 + 1.0f);
+            view.setTag(valueOf);
         }
-        if (str == null) {
-            this.d.clear();
-            this.e.clear();
-            f();
-        } else {
-            Timer timer2 = new Timer();
-            this.f = timer2;
-            timer2.schedule(new qy2(this, str, b), 200L, 300L);
-        }
+        view.setTranslationX(f);
+        view.setTranslationY(f2);
     }
 
-    @Override // vb9
-    public final int b() {
-        return this.h ? this.d.size() : this.n.w.size() + 2;
-    }
+    public abstract boolean o(RecyclerView recyclerView, z89 z89Var, z89 z89Var2);
 
-    @Override // vb9
-    public final int d(int i) {
-        if (this.h) {
-            return 0;
-        }
-        if (i == 0) {
-            return 1;
-        }
-        return i == 1 ? 2 : 0;
-    }
-
-    @Override // vb9
-    public final void f() {
-        super.f();
-        bw5 bw5Var = this.n;
-        xv5 xv5Var = bw5Var.s;
-        if (xv5Var == null || bw5Var.y) {
+    public void p(RecyclerView recyclerView, z89 z89Var, z89 z89Var2, int i, int i2, int i3) {
+        View view = z89Var2.a;
+        k89 layoutManager = recyclerView.getLayoutManager();
+        if (layoutManager instanceof h66) {
+            ((h66) layoutManager).a1(z89Var.a, view, i2, i3);
             return;
         }
-        bw5Var.r.setVisibility(xv5Var.b() == 2 ? 0 : 4);
-    }
-
-    @Override // vb9
-    public final void t(rc9 rc9Var, int i) {
-        rv2 rv2Var;
-        CharSequence charSequence;
-        if (rc9Var.f == 0) {
-            ax5 ax5Var = (ax5) rc9Var.a;
-            boolean z = this.h;
-            bw5 bw5Var = this.n;
-            if (z) {
-                rv2Var = (rv2) this.d.get(i);
-                charSequence = (CharSequence) this.e.get(i);
-            } else {
-                rv2Var = (rv2) bw5Var.w.get(i - 2);
-                charSequence = null;
+        if (layoutManager.d()) {
+            if (k89.w(view) <= recyclerView.getPaddingLeft()) {
+                recyclerView.B0(i);
             }
-            ax5Var.a(rv2Var, charSequence);
-            boolean containsKey = bw5Var.H.containsKey(rv2Var.b);
-            xg2 xg2Var = ax5Var.e;
-            if (xg2Var != null) {
-                xg2Var.a(containsKey, false);
+            if (k89.x(view) >= recyclerView.getWidth() - recyclerView.getPaddingRight()) {
+                recyclerView.B0(i);
+            }
+        }
+        if (layoutManager.e()) {
+            if (k89.y(view) <= recyclerView.getPaddingTop()) {
+                recyclerView.B0(i);
+            }
+            if (k89.v(view) >= recyclerView.getHeight() - recyclerView.getPaddingBottom()) {
+                recyclerView.B0(i);
             }
         }
     }
 
-    @Override // vb9
-    public final rc9 x(ViewGroup viewGroup, int i) {
-        View view;
-        Context context = this.c;
-        if (i == 1) {
-            rre rreVar = new rre(context);
-            int i2 = ave.A6;
-            rreVar.g(i2, i2);
-            rreVar.u(rf6.M0(2131744950, null), "", false, R.drawable.msg_shareout, false);
-            view = rreVar;
-        } else {
-            view = i == 2 ? new iga(context, (dd8) null) : new ax5(context, true);
+    public String toString() {
+        switch (this.a) {
+            case 1:
+                return e(this.b);
+            default:
+                return super.toString();
         }
-        return new bb9(view);
+    }
+
+    public /* synthetic */ xv5(int i, byte b) {
+        this.a = b;
+        this.b = i;
+    }
+
+    public xv5 s() {
+        return this;
+    }
+
+    public float g(float f) {
+        return f;
+    }
+
+    public float i(float f) {
+        return f;
+    }
+
+    public void r(z89 z89Var) {
+    }
+
+    public void q(z89 z89Var, int i) {
     }
 }

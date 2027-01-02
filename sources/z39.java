@@ -1,44 +1,80 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.GradientDrawable;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class z39 {
+    public final long a;
+    public final long b;
+    public final String c;
+    public int d;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class z39 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final /* synthetic */ r49 c;
+    public z39(long j, long j2, String str) {
+        this.c = str == null ? "" : str;
+        this.a = j;
+        this.b = j2;
+    }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z39(r49 r49Var, Context context) {
-        super(context);
-        this.c = r49Var;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextColor(r49Var.y);
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(pm.o());
-        textView.setSingleLine();
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity(16);
-        addView(textView, g2i.d(-1, -1.0f, 51, 15.0f, 8.0f, 15.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        textView2.setTextColor(-1);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setTypeface(pm.o());
-        textView2.setGravity(17);
-        textView2.setPadding(pm.M(10.0f), 0, pm.M(10.0f), 0);
-        textView2.setText(rf6.M0(2131743289, null));
-        GradientDrawable gradientDrawable = new GradientDrawable();
-        gradientDrawable.setColor(620756991);
-        gradientDrawable.setCornerRadius(pm.M(13.0f));
-        textView2.setBackground(gradientDrawable);
-        textView2.setOnClickListener(new bo8(this, (byte) 12));
-        addView(textView2, g2i.d(-2, 26.0f, 21, 0.0f, 4.0f, 12.0f, 0.0f));
+    public final z39 a(z39 z39Var, String str) {
+        z39 z39Var2;
+        long j;
+        String c = yei.c(str, this.c);
+        if (z39Var == null) {
+            return null;
+        }
+        long j2 = z39Var.b;
+        if (!c.equals(yei.c(str, z39Var.c))) {
+            return null;
+        }
+        long j3 = this.b;
+        if (j3 != -1) {
+            j = j2;
+            long j4 = this.a;
+            z39Var2 = null;
+            if (j4 + j3 == z39Var.a) {
+                return new z39(j4, j != -1 ? j3 + j : -1L, c);
+            }
+        } else {
+            z39Var2 = null;
+            j = j2;
+        }
+        if (j != -1) {
+            long j5 = z39Var.a;
+            if (j5 + j == this.a) {
+                return new z39(j5, j3 != -1 ? j + j3 : -1L, c);
+            }
+        }
+        return z39Var2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && z39.class == obj.getClass()) {
+            z39 z39Var = (z39) obj;
+            if (this.a == z39Var.a && this.b == z39Var.b && this.c.equals(z39Var.c)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i = this.d;
+        if (i != 0) {
+            return i;
+        }
+        int hashCode = this.c.hashCode() + ((((527 + ((int) this.a)) * 31) + ((int) this.b)) * 31);
+        this.d = hashCode;
+        return hashCode;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("RangedUri(referenceUri=");
+        sb.append(this.c);
+        sb.append(", start=");
+        sb.append(this.a);
+        sb.append(", length=");
+        return tm6.s(sb, this.b, ")");
     }
 }

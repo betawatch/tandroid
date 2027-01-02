@@ -1,141 +1,136 @@
 // default package
 
-import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
-import android.database.sqlite.SQLiteDatabaseLockedException;
-import android.os.SystemClock;
-import android.util.Base64;
-import j$.util.Objects;
-import java.io.Closeable;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Iterator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class cw9 implements Closeable {
-    public static final y44 f = new y44("proto");
-    public final iy9 a;
-    public final wj2 b;
-    public final wj2 c;
-    public final pb0 d;
-    public final w19 e;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class cw9 extends View {
+    public bw9 a;
+    public final un b;
+    public final zm0 c;
+    public a69 d;
+    public boolean e;
+    private final Path f;
+    public final RectF h;
+    public final RectF n;
+    public boolean r;
+    public final /* synthetic */ dw9 s;
 
-    public cw9(wj2 wj2Var, wj2 wj2Var2, pb0 pb0Var, iy9 iy9Var, w19 w19Var) {
-        this.a = iy9Var;
-        this.b = wj2Var;
-        this.c = wj2Var2;
-        this.d = pb0Var;
-        this.e = w19Var;
-    }
-
-    public static Long b(SQLiteDatabase sQLiteDatabase, qc0 qc0Var) {
-        StringBuilder sb = new StringBuilder("backend_name = ? and priority = ?");
-        ArrayList arrayList = new ArrayList(Arrays.asList(qc0Var.a, String.valueOf(yr8.a(qc0Var.c))));
-        byte[] bArr = qc0Var.b;
-        if (bArr != null) {
-            sb.append(" and extras = ?");
-            arrayList.add(Base64.encodeToString(bArr, 0));
-        } else {
-            sb.append(" and extras is null");
-        }
-        Cursor query = sQLiteDatabase.query("transport_contexts", new String[]{"_id"}, sb.toString(), (String[]) arrayList.toArray(new String[0]), null, null, null);
-        try {
-            return !query.moveToNext() ? null : Long.valueOf(query.getLong(0));
-        } finally {
-            query.close();
-        }
-    }
-
-    public static String j(Iterable iterable) {
-        StringBuilder sb = new StringBuilder("(");
-        Iterator it = iterable.iterator();
-        while (it.hasNext()) {
-            sb.append(((dc0) it.next()).a);
-            if (it.hasNext()) {
-                sb.append(',');
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cw9(dw9 dw9Var, Context context) {
+        super(context);
+        this.s = dw9Var;
+        this.b = new un(this, 0L, 260L, q33.h);
+        this.f = new Path();
+        this.h = new RectF();
+        this.n = new RectF();
+        bai.a(this);
+        bn0 bn0Var = dw9Var.w;
+        if (bn0Var != null) {
+            zm0 c = bn0Var.c(this, null, false);
+            c.q(dw9Var.x);
+            c.v(pm.M(5.0f));
+            c.s = false;
+            xm0 xm0Var = c.k0;
+            if (xm0Var != null) {
+                xm0Var.g(false);
             }
-        }
-        sb.append(')');
-        return sb.toString();
-    }
-
-    public static Object l(Cursor cursor, aw9 aw9Var) {
-        try {
-            return aw9Var.apply(cursor);
-        } finally {
-            cursor.close();
+            qm8.s(c, pm.M(6.0f), 4.0f);
+            this.c = c;
         }
     }
 
-    public final SQLiteDatabase a() {
-        iy9 iy9Var = this.a;
-        Objects.requireNonNull(iy9Var);
-        wj2 wj2Var = this.c;
-        long a = wj2Var.a();
-        while (true) {
-            try {
-                return iy9Var.getWritableDatabase();
-            } catch (SQLiteDatabaseLockedException e) {
-                if (wj2Var.a() >= this.d.c + a) {
-                    throw new tjb("Timed out while trying to open db.", e);
-                }
-                SystemClock.sleep(50L);
+    public final void a(boolean z, boolean z2) {
+        if (this.e == z) {
+            return;
+        }
+        this.e = z;
+        bw9 bw9Var = this.a;
+        if (bw9Var != null) {
+            bw9Var.o = z;
+            un unVar = this.b;
+            if (z2) {
+                bw9Var.h = bw9Var.M;
+                bw9Var.f = bw9Var.N;
+                bw9Var.g = bw9Var.O;
+                unVar.f(true, 0.0f);
+            } else {
+                unVar.f(true, 1.0f);
             }
+            invalidate();
         }
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        this.a.close();
-    }
-
-    public final Object d(aw9 aw9Var) {
-        SQLiteDatabase a = a();
-        a.beginTransaction();
-        try {
-            Object apply = aw9Var.apply(a);
-            a.setTransactionSuccessful();
-            return apply;
-        } finally {
-            a.endTransaction();
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (this.r) {
+            return;
         }
-    }
-
-    public final ArrayList e(SQLiteDatabase sQLiteDatabase, qc0 qc0Var, int i) {
-        ArrayList arrayList = new ArrayList();
-        Long b = b(sQLiteDatabase, qc0Var);
-        if (b == null) {
-            return arrayList;
+        bw9 bw9Var = this.a;
+        if (bw9Var != null) {
+            bw9Var.a();
         }
-        l(sQLiteDatabase.query("events", new String[]{"_id", "transport_name", "timestamp_ms", "uptime_ms", "payload_encoding", "payload", "code", "inline", "product_id", "pseudonymous_id", "experiment_ids_clear_blob", "experiment_ids_encrypted_blob"}, "context_id = ?", new String[]{b.toString()}, null, null, null, String.valueOf(i)), new da8((Object) this, (Object) arrayList, (Object) qc0Var, (byte) 9));
-        return arrayList;
+        this.r = true;
     }
 
-    public final void f(long j, ci6 ci6Var, String str) {
-        d(new wt0((Object) str, (Object) ci6Var, j, (byte) 8));
-    }
-
-    public final Object i(ujb ujbVar) {
-        SQLiteDatabase a = a();
-        wj2 wj2Var = this.c;
-        long a2 = wj2Var.a();
-        while (true) {
-            try {
-                a.beginTransaction();
-                try {
-                    Object l = ujbVar.l();
-                    a.setTransactionSuccessful();
-                    return l;
-                } finally {
-                    a.endTransaction();
-                }
-            } catch (SQLiteDatabaseLockedException e) {
-                if (wj2Var.a() >= this.d.c + a2) {
-                    throw new tjb("Timed out while trying to acquire the lock.", e);
-                }
-                SystemClock.sleep(50L);
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        if (this.r) {
+            bw9 bw9Var = this.a;
+            if (bw9Var != null) {
+                bw9Var.b();
             }
+            this.r = false;
         }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        dw9 dw9Var = this.s;
+        Paint paint = dw9Var.y;
+        int width = (getWidth() - this.a.z) / 2;
+        int height = getHeight();
+        bw9 bw9Var = this.a;
+        int i = bw9Var.A;
+        int i2 = (height - i) / 2;
+        zm0 zm0Var = this.c;
+        if (zm0Var != null) {
+            Rect rect = pm.Q;
+            rect.set(width, i2, bw9Var.z + width, i + i2);
+            RectF rectF = this.n;
+            rectF.set(rect);
+            RectF rectF2 = this.h;
+            if (!rectF.equals(rectF2)) {
+                rectF2.set(rectF);
+                b69.h(rectF2, rectF, this.f);
+            }
+            rect.inset(-pm.M(4.0f), -pm.M(4.0f));
+            rect.right = pm.M(1.0f) + rect.right;
+            zm0Var.setBounds(rect);
+            canvas.save();
+            canvas.clipPath(this.f);
+            zm0Var.draw(canvas);
+            ave aveVar = dw9Var.c;
+            paint.setColor((aveVar == null ? !eve.I.o() : !aveVar.a()) ? -1 : 687865855);
+            canvas.drawPath(this.f, paint);
+            canvas.restore();
+        }
+        this.a.d(canvas, width, i2, this.b.f(false, 1.0f), 1.0f, false, false, 0.0f);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int M = pm.M(8.67f);
+        bw9 bw9Var = this.a;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(M + (bw9Var != null ? bw9Var.z : pm.M(44.33f)), TLObject.FLAG_30), i2);
     }
 }

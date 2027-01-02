@@ -1,53 +1,67 @@
 // default package
 
+import android.content.Context;
 import android.net.ConnectivityManager;
 import android.net.LinkProperties;
 import android.net.Network;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class u1h extends ConnectivityManager.NetworkCallback {
-    public final /* synthetic */ b2h a;
+public final class u1h {
+    public static final dg6 j = new dg6("ConnectivityMonitor", null);
+    public final lpi a;
+    public final ConnectivityManager c;
+    public boolean f;
+    public final Context g;
+    public final Object h = new Object();
+    public final Set i = DesugarCollections.synchronizedSet(new HashSet());
+    public final Map d = DesugarCollections.synchronizedMap(new HashMap());
+    public final List e = DesugarCollections.synchronizedList(new ArrayList());
+    public final n1h b = new n1h(this);
 
-    public u1h(b2h b2hVar) {
-        this.a = b2hVar;
+    public u1h(Context context, lpi lpiVar) {
+        this.a = lpiVar;
+        this.g = context;
+        this.c = (ConnectivityManager) context.getSystemService("connectivity");
     }
 
-    @Override // android.net.ConnectivityManager.NetworkCallback
-    public final void onLinkPropertiesChanged(Network network, LinkProperties linkProperties) {
-        this.a.a(network, linkProperties);
-    }
-
-    @Override // android.net.ConnectivityManager.NetworkCallback
-    public final void onLost(Network network) {
-        b2h b2hVar = this.a;
-        synchronized (b2hVar.h) {
-            if (b2hVar.d == null || b2hVar.e == null) {
+    public final void a(Network network, LinkProperties linkProperties) {
+        synchronized (this.h) {
+            if (this.d == null || this.e == null) {
                 return;
             }
-            b2h.j.b("the network is lost", new Object[0]);
-            if (b2hVar.e.remove(network)) {
-                b2hVar.d.remove(network);
+            j.b("a new network is available", new Object[0]);
+            if (this.d.containsKey(network)) {
+                this.e.remove(network);
             }
-            b2hVar.b();
+            this.d.put(network, linkProperties);
+            this.e.add(network);
+            b();
         }
     }
 
-    @Override // android.net.ConnectivityManager.NetworkCallback
-    public final void onUnavailable() {
-        b2h b2hVar = this.a;
-        synchronized (b2hVar.h) {
-            if (b2hVar.d == null || b2hVar.e == null) {
-                return;
-            }
-            b2h.j.b("all networks are unavailable.", new Object[0]);
-            b2hVar.d.clear();
-            b2hVar.e.clear();
-            b2hVar.b();
+    public final void b() {
+        if (this.a == null) {
+            return;
         }
-    }
-
-    @Override // android.net.ConnectivityManager.NetworkCallback
-    public final void onAvailable(Network network) {
+        synchronized (this.i) {
+            Iterator it = this.i.iterator();
+            while (it.hasNext()) {
+                if (it.next() != null) {
+                    throw new ClassCastException();
+                }
+                if (!this.a.a.isShutdown()) {
+                    this.a.execute(new g9g(this, (byte) 12));
+                }
+            }
+        }
     }
 }

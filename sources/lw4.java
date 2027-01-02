@@ -1,42 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.os.Bundle;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class lw4 extends wf0 {
-    public final /* synthetic */ byte K;
+public final class lw4 extends o13 {
+    public final String e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ lw4(Context context, byte b) {
-        super(context);
-        this.K = b;
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.K) {
-            case 0:
-                int size = View.MeasureSpec.getSize(i);
-                setMeasuredDimension(size, size);
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public lw4(String str) {
+        super("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", r2, new Bundle(), false, p24.a);
+        Bundle bundle = new Bundle();
+        bundle.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
+        this.e = str;
+        if (str.length() != 0) {
+            try {
+                new JSONObject(str);
+                return;
+            } catch (Exception unused) {
+            }
         }
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        switch (this.K) {
-            case 1:
-                super.setAlpha(f);
-                setVisibility(f > 0.0f ? 0 : 4);
-                break;
-            default:
-                super.setAlpha(f);
-                break;
-        }
+        ld6.l("credentialJson must not be empty, and must be a valid JSON");
+        throw null;
     }
 }

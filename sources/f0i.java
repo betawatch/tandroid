@@ -1,66 +1,15 @@
 // default package
 
-import android.os.IInterface;
 import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import java.io.UnsupportedEncodingException;
-import java.util.Arrays;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class f0i extends xcg implements IInterface {
-    public final int b;
-
-    public f0i(byte[] bArr) {
-        super("com.google.android.gms.common.internal.ICertData", (byte) 6);
-        z6i.b(bArr.length == 25);
-        this.b = Arrays.hashCode(bArr);
-    }
-
-    public static byte[] U(String str) {
-        try {
-            return str.getBytes("ISO-8859-1");
-        } catch (UnsupportedEncodingException e) {
-            xi7.j(e);
-            return null;
+public abstract class f0i {
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
         }
-    }
-
-    public abstract byte[] T();
-
-    @Override // xcg
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        if (i == 1) {
-            nw7 nw7Var = new nw7(T());
-            parcel2.writeNoException();
-            bug.b(parcel2, nw7Var);
-            return true;
-        }
-        if (i != 2) {
-            return false;
-        }
-        parcel2.writeNoException();
-        parcel2.writeInt(this.b);
-        return true;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof f0i) {
-            try {
-                f0i f0iVar = (f0i) obj;
-                if (f0iVar.b == this.b) {
-                    return Arrays.equals(T(), (byte[]) nw7.U(new nw7(f0iVar.T())));
-                }
-            } catch (RemoteException e) {
-                Log.e("GoogleCertificates", "Failed to get Google certificates from remote", e);
-                return false;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b;
+        return null;
     }
 }

@@ -1,63 +1,162 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.Bitmap;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewParent;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class tve extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uve b;
+public final class tve extends a89 {
+    public final /* synthetic */ byte i3;
 
-    public /* synthetic */ tve(uve uveVar, byte b) {
-        this.a = b;
-        this.b = uveVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ tve(Context context) {
+        super(context);
+        this.i3 = (byte) 12;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        uve uveVar = this.b;
-        switch (b) {
+    @Override // a89
+    public final Integer d1(int i) {
+        switch (this.i3) {
+            case 1:
+                return 0;
+            case 2:
+                return 0;
+            case 5:
+                return 0;
+            case 8:
+                return 0;
+            case 13:
+                return 0;
+            default:
+                return super.d1(i);
+        }
+    }
+
+    @Override // a89, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.i3) {
             case 0:
-                if (uveVar.H == animator) {
-                    uveVar.H = null;
-                    Bitmap bitmap = uveVar.n;
-                    if (bitmap != null) {
-                        bitmap.recycle();
-                        uveVar.n = null;
+                if (getParent() != null && getParent().getParent() != null) {
+                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+                }
+                break;
+            case 6:
+                if (getParent() != null && getParent().getParent() != null) {
+                    ViewParent parent = getParent().getParent();
+                    boolean z = true;
+                    if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
+                        z = false;
                     }
-                    if (uveVar.w >= 0) {
-                        uveVar.w = -1;
-                        uveVar.requestLayout();
+                    parent.requestDisallowInterceptTouchEvent(z);
+                }
+                break;
+            case 11:
+                if (getParent() != null && getParent().getParent() != null) {
+                    ViewParent parent2 = getParent().getParent();
+                    boolean z2 = true;
+                    if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
+                        z2 = false;
                     }
-                    uveVar.invalidate();
+                    parent2.requestDisallowInterceptTouchEvent(z2);
+                }
+                break;
+            case 14:
+                if (getParent() != null && getParent().getParent() != null) {
+                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+                }
+                break;
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // a89, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.i3) {
+            case 4:
+                int size = View.MeasureSpec.getSize(i2);
+                int b = (getAdapter().b() * pm.M(50.0f)) + pm.M(4.0f);
+                if (b <= size) {
+                    size = b;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+                break;
+            case 9:
+                int size2 = View.MeasureSpec.getSize(i2);
+                int b2 = (getAdapter().b() * pm.M(50.0f)) + pm.M(4.0f);
+                if (b2 <= size2) {
+                    size2 = b2;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // a89, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.i3) {
+            case 12:
+                if (motionEvent.getAction() == 0) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                break;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.ViewParent
+    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
+        switch (this.i3) {
+            case 3:
+                rect.bottom = pm.M(60.0f) + rect.bottom;
+                break;
+            case 10:
+                rect.bottom = pm.M(60.0f) + rect.bottom;
+                break;
+        }
+        return super.requestChildRectangleOnScreen(view, rect, z);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean requestFocus(int i, Rect rect) {
+        switch (this.i3) {
+            case 7:
+                return false;
+            default:
+                return super.requestFocus(i, rect);
+        }
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void x0(View view, View view2) {
+        switch (this.i3) {
+            case 3:
+                if (view instanceof jk8) {
+                    super.x0(view, view2);
+                    break;
+                }
+                break;
+            case 10:
+                if (view instanceof jk8) {
+                    super.x0(view, view2);
                     break;
                 }
                 break;
             default:
-                if (uveVar.h == animator) {
-                    uveVar.h = null;
-                    pxe pxeVar = uveVar.a;
-                    if (pxeVar.J != null) {
-                        pxeVar.J = null;
-                        pf0 pf0Var = pxeVar.b;
-                        if (pf0Var != null) {
-                            pf0Var.dispose();
-                            pxeVar.b = null;
-                        }
-                        pxeVar.d = null;
-                        pxeVar.h = false;
-                        pxeVar.invalidate();
-                    }
-                    if (uveVar.w >= 0) {
-                        uveVar.w = -1;
-                        uveVar.requestLayout();
-                        break;
-                    }
-                }
+                super.x0(view, view2);
                 break;
         }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ tve(Context context, ave aveVar, byte b) {
+        super(context, aveVar);
+        this.i3 = b;
     }
 }

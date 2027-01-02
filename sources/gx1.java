@@ -1,44 +1,49 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Paint;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class gx1 implements npf, qk {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ChatActivityEnterView b;
+public final class gx1 extends lq0 {
+    public boolean s;
+    public final /* synthetic */ ChatActivityEnterView w;
 
-    public /* synthetic */ gx1(ChatActivityEnterView chatActivityEnterView, byte b) {
-        this.a = b;
-        this.b = chatActivityEnterView;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gx1(ChatActivityEnterView chatActivityEnterView, Context context) {
+        super(context);
+        this.w = chatActivityEnterView;
+        this.a = null;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.f = true;
+        this.b = new a29((byte) 4);
+        pv pvVar = new pv((byte) 1, context, (Object) this);
+        this.c = pvVar;
+        pvVar.setOverScrollMode(2);
+        pvVar.setClipToPadding(false);
+        pvVar.setClipToOutline(true);
+        pvVar.l(new x(this, (byte) 8));
+        addView(pvVar);
+        paint.setColor(eve.v0(null, eve.rj, false));
+        zm0 zm0Var = this.r;
+        if (zm0Var != null) {
+            zm0Var.updateColors();
+        }
+        invalidate();
+        setClipChildren(false);
+        this.s = false;
     }
 
-    @Override // qk
-    public final void B(int i, int i2, boolean z) {
-        switch (this.a) {
-            case 1:
-                this.b.M1(z, i, 0, 0L, true);
-                break;
-            case 2:
-                ChatActivityEnterView chatActivityEnterView = this.b;
-                boolean M1 = chatActivityEnterView.M1(z, i, i2, 0L, true);
-                w97 w97Var = chatActivityEnterView.P0;
-                if (w97Var != null) {
-                    w97Var.f(!M1);
-                    chatActivityEnterView.P0 = null;
-                    break;
-                }
-                break;
-            default:
-                ChatActivityEnterView chatActivityEnterView2 = this.b;
-                boolean M12 = chatActivityEnterView2.M1(z, i, i2, 0L, true);
-                w97 w97Var2 = chatActivityEnterView2.P0;
-                if (w97Var2 != null) {
-                    w97Var2.f(!M12);
-                    chatActivityEnterView2.P0 = null;
-                    break;
-                }
-                break;
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.s) {
+            return;
         }
+        this.s = true;
+        float f = ChatActivityEnterView.s9;
+        this.w.C2();
     }
 }

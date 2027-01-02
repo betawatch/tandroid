@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class vt implements Collection {
     public final /* synthetic */ byte a = 1;
@@ -192,7 +192,7 @@ public final class vt implements Collection {
         switch (this.a) {
             case 0:
                 objArr.getClass();
-                return of3.d(this, objArr);
+                return ke3.d(this, objArr);
             default:
                 cu cuVar = (cu) this.b;
                 int i = cuVar.c;

@@ -1,48 +1,50 @@
 // default package
 
-import android.view.animation.Animation;
-import android.view.animation.Transformation;
+import android.content.Context;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Callable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class jo4 extends Animation {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class jo4 implements Callable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ Context c;
     public final /* synthetic */ int d;
-    public final /* synthetic */ qo4 e;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ jo4(qo4 qo4Var, float f, float f2, int i, byte b) {
+    public /* synthetic */ jo4(String str, Context context, Object obj, int i, byte b) {
         this.a = b;
-        this.e = qo4Var;
-        this.b = f;
-        this.c = f2;
+        this.b = str;
+        this.c = context;
+        this.e = obj;
         this.d = i;
     }
 
-    @Override // android.view.animation.Animation
-    public final void applyTransformation(float f, Transformation transformation) {
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
         byte b = this.a;
         int i = this.d;
-        qo4 qo4Var = this.e;
-        float f2 = this.c;
-        float f3 = this.b;
+        Object obj = this.e;
+        Context context = this.c;
+        String str = this.b;
         switch (b) {
             case 0:
-                float A = of4.A(f2, f3, f, f3);
-                qo4Var.getClass();
-                qo4Var.i.setX(A + (qo4Var.f.getWidth() - i));
-                float f4 = 1.0f - f;
-                qo4Var.l.setAlpha(f4);
-                qo4Var.j.setAlpha(f4);
-                break;
+                Object[] objArr = {(go4) obj};
+                ArrayList arrayList = new ArrayList(1);
+                Object obj2 = objArr[0];
+                Objects.requireNonNull(obj2);
+                arrayList.add(obj2);
+                return mo4.b(str, context, DesugarCollections.unmodifiableList(arrayList), i);
             default:
-                float A2 = of4.A(f2, f3, f, f3);
-                qo4Var.getClass();
-                qo4Var.i.setX(A2 + (qo4Var.f.getWidth() - i));
-                qo4Var.l.setAlpha(f);
-                qo4Var.j.setAlpha(f);
-                break;
+                try {
+                    return mo4.b(str, context, (List) obj, i);
+                } catch (Throwable unused) {
+                    return new lo4(-3);
+                }
         }
     }
 }

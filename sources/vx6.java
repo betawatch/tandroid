@@ -1,202 +1,151 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.cast.MediaInfo;
-import java.util.Arrays;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.media.MediaRouter;
+import android.os.Bundle;
+import android.view.Display;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class vx6 extends e4 {
-    public static final Parcelable.Creator<vx6> CREATOR = new xtg(15);
-    public MediaInfo a;
-    public int b;
-    public boolean c;
-    public double d;
-    public double e;
-    public double f;
-    public long[] h;
-    public String n;
-    public JSONObject r;
+public final class vx6 extends MediaRouter.Callback {
+    public final zh8 a;
 
-    public vx6(MediaInfo mediaInfo, int i, boolean z, double d, double d2, double d3, long[] jArr, String str) {
-        this.a = mediaInfo;
-        this.b = i;
-        this.c = z;
-        this.d = d;
-        this.e = d2;
-        this.f = d3;
-        this.h = jArr;
-        this.n = str;
-        if (str == null) {
-            this.r = null;
+    public vx6(zh8 zh8Var) {
+        this.a = zh8Var;
+    }
+
+    @Override // android.media.MediaRouter.Callback
+    public final void onRouteAdded(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo) {
+        zh8 zh8Var = this.a;
+        if (zh8Var.n(routeInfo)) {
+            zh8Var.y();
+        }
+    }
+
+    @Override // android.media.MediaRouter.Callback
+    public final void onRouteChanged(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo) {
+        int o;
+        zh8 zh8Var = this.a;
+        zh8Var.getClass();
+        if (zh8.s(routeInfo) != null || (o = zh8Var.o(routeInfo)) < 0) {
             return;
         }
-        try {
-            this.r = new JSONObject(this.n);
-        } catch (JSONException unused) {
-            this.r = null;
-            this.n = null;
-        }
+        xh8 xh8Var = (xh8) zh8Var.K.get(o);
+        String str = xh8Var.b;
+        CharSequence name = xh8Var.a.getName(zh8Var.a);
+        kw6 kw6Var = new kw6(str, name != null ? name.toString() : "");
+        zh8Var.u(xh8Var, kw6Var);
+        xh8Var.c = kw6Var.b();
+        zh8Var.y();
     }
 
-    public final boolean b(JSONObject jSONObject) {
-        boolean z;
-        long[] jArr;
-        boolean z2;
-        int i;
-        boolean z3 = false;
-        if (jSONObject.has("media")) {
-            this.a = new MediaInfo(jSONObject.getJSONObject("media"));
-            z = true;
-        } else {
-            z = false;
-        }
-        if (jSONObject.has("itemId") && this.b != (i = jSONObject.getInt("itemId"))) {
-            this.b = i;
-            z = true;
-        }
-        if (jSONObject.has("autoplay") && this.c != (z2 = jSONObject.getBoolean("autoplay"))) {
-            this.c = z2;
-            z = true;
-        }
-        double optDouble = jSONObject.optDouble("startTime");
-        if (Double.isNaN(optDouble) != Double.isNaN(this.d) || (!Double.isNaN(optDouble) && Math.abs(optDouble - this.d) > 1.0E-7d)) {
-            this.d = optDouble;
-            z = true;
-        }
-        if (jSONObject.has("playbackDuration")) {
-            double d = jSONObject.getDouble("playbackDuration");
-            if (Math.abs(d - this.e) > 1.0E-7d) {
-                this.e = d;
-                z = true;
-            }
-        }
-        if (jSONObject.has("preloadTime")) {
-            double d2 = jSONObject.getDouble("preloadTime");
-            if (Math.abs(d2 - this.f) > 1.0E-7d) {
-                this.f = d2;
-                z = true;
-            }
-        }
-        if (jSONObject.has("activeTrackIds")) {
-            JSONArray jSONArray = jSONObject.getJSONArray("activeTrackIds");
-            int length = jSONArray.length();
-            jArr = new long[length];
-            for (int i2 = 0; i2 < length; i2++) {
-                jArr[i2] = jSONArray.getLong(i2);
-            }
-            long[] jArr2 = this.h;
-            if (jArr2 != null && jArr2.length == length) {
-                for (int i3 = 0; i3 < length; i3++) {
-                    if (this.h[i3] == jArr[i3]) {
-                    }
+    @Override // android.media.MediaRouter.Callback
+    public final void onRouteGrouped(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo, MediaRouter.RouteGroup routeGroup, int i) {
+        this.a.getClass();
+    }
+
+    @Override // android.media.MediaRouter.Callback
+    public final void onRoutePresentationDisplayChanged(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo) {
+        zh8 zh8Var = this.a;
+        int o = zh8Var.o(routeInfo);
+        if (o >= 0) {
+            xh8 xh8Var = (xh8) zh8Var.K.get(o);
+            Display presentationDisplay = routeInfo.getPresentationDisplay();
+            int displayId = presentationDisplay != null ? presentationDisplay.getDisplayId() : -1;
+            if (displayId != xh8Var.c.a.getInt("presentationDisplayId", -1)) {
+                lw6 lw6Var = xh8Var.c;
+                if (lw6Var == null) {
+                    ld6.l("descriptor must not be null");
+                    return;
                 }
+                Bundle bundle = new Bundle(lw6Var.a);
+                ArrayList c = lw6Var.c();
+                ArrayList b = lw6Var.b();
+                HashSet a = lw6Var.a();
+                bundle.putInt("presentationDisplayId", displayId);
+                bundle.putParcelableArrayList("controlFilters", new ArrayList<>(b));
+                bundle.putStringArrayList("groupMemberIds", new ArrayList<>(c));
+                bundle.putStringArrayList("allowedPackages", new ArrayList<>(a));
+                xh8Var.c = new lw6(bundle);
+                zh8Var.y();
             }
-            z3 = true;
-            break;
-        } else {
-            jArr = null;
         }
-        if (z3) {
-            this.h = jArr;
-            z = true;
-        }
-        if (!jSONObject.has("customData")) {
-            return z;
-        }
-        this.r = jSONObject.getJSONObject("customData");
-        return true;
     }
 
-    public final JSONObject d() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            MediaInfo mediaInfo = this.a;
-            if (mediaInfo != null) {
-                jSONObject.put("media", mediaInfo.b());
+    @Override // android.media.MediaRouter.Callback
+    public final void onRouteRemoved(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo) {
+        int o;
+        zh8 zh8Var = this.a;
+        zh8Var.getClass();
+        if (zh8.s(routeInfo) != null || (o = zh8Var.o(routeInfo)) < 0) {
+            return;
+        }
+        zh8Var.K.remove(o);
+        zh8Var.y();
+    }
+
+    @Override // android.media.MediaRouter.Callback
+    public final void onRouteSelected(MediaRouter mediaRouter, int i, MediaRouter.RouteInfo routeInfo) {
+        qx6 a;
+        zh8 zh8Var = this.a;
+        if (routeInfo == zh8Var.s.getSelectedRoute(8388611)) {
+            yh8 s = zh8.s(routeInfo);
+            if (s != null) {
+                s.a.l();
+                return;
             }
-            int i = this.b;
-            if (i != 0) {
-                jSONObject.put("itemId", i);
-            }
-            jSONObject.put("autoplay", this.c);
-            if (!Double.isNaN(this.d)) {
-                jSONObject.put("startTime", this.d);
-            }
-            double d = this.e;
-            if (d != Double.POSITIVE_INFINITY) {
-                jSONObject.put("playbackDuration", d);
-            }
-            jSONObject.put("preloadTime", this.f);
-            if (this.h != null) {
-                JSONArray jSONArray = new JSONArray();
-                for (long j : this.h) {
-                    jSONArray.put(j);
+            int o = zh8Var.o(routeInfo);
+            if (o >= 0) {
+                xh8 xh8Var = (xh8) zh8Var.K.get(o);
+                x25 x25Var = zh8Var.r;
+                String str = xh8Var.b;
+                x25Var.a.removeMessages(jq7.k4);
+                px6 d = x25Var.d(x25Var.s);
+                if (d == null || (a = d.a(str)) == null) {
+                    return;
                 }
-                jSONObject.put("activeTrackIds", jSONArray);
+                a.l();
             }
-            JSONObject jSONObject2 = this.r;
-            if (jSONObject2 != null) {
-                jSONObject.put("customData", jSONObject2);
+        }
+    }
+
+    @Override // android.media.MediaRouter.Callback
+    public final void onRouteUngrouped(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo, MediaRouter.RouteGroup routeGroup) {
+        this.a.getClass();
+    }
+
+    @Override // android.media.MediaRouter.Callback
+    public final void onRouteUnselected(MediaRouter mediaRouter, int i, MediaRouter.RouteInfo routeInfo) {
+        this.a.getClass();
+    }
+
+    @Override // android.media.MediaRouter.Callback
+    public final void onRouteVolumeChanged(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo) {
+        int o;
+        zh8 zh8Var = this.a;
+        zh8Var.getClass();
+        if (zh8.s(routeInfo) != null || (o = zh8Var.o(routeInfo)) < 0) {
+            return;
+        }
+        xh8 xh8Var = (xh8) zh8Var.K.get(o);
+        int volume = routeInfo.getVolume();
+        if (volume != xh8Var.c.a.getInt("volume")) {
+            lw6 lw6Var = xh8Var.c;
+            if (lw6Var == null) {
+                ld6.l("descriptor must not be null");
+                return;
             }
-        } catch (JSONException unused) {
+            Bundle bundle = new Bundle(lw6Var.a);
+            ArrayList c = lw6Var.c();
+            ArrayList b = lw6Var.b();
+            HashSet a = lw6Var.a();
+            bundle.putInt("volume", volume);
+            bundle.putParcelableArrayList("controlFilters", new ArrayList<>(b));
+            bundle.putStringArrayList("groupMemberIds", new ArrayList<>(c));
+            bundle.putStringArrayList("allowedPackages", new ArrayList<>(a));
+            xh8Var.c = new lw6(bundle);
+            zh8Var.y();
         }
-        return jSONObject;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof vx6)) {
-            return false;
-        }
-        vx6 vx6Var = (vx6) obj;
-        JSONObject jSONObject = this.r;
-        boolean z = jSONObject == null;
-        JSONObject jSONObject2 = vx6Var.r;
-        if (z != (jSONObject2 == null)) {
-            return false;
-        }
-        return (jSONObject == null || jSONObject2 == null || m06.a(jSONObject, jSONObject2)) && se1.d(this.a, vx6Var.a) && this.b == vx6Var.b && this.c == vx6Var.c && ((Double.isNaN(this.d) && Double.isNaN(vx6Var.d)) || this.d == vx6Var.d) && this.e == vx6Var.e && this.f == vx6Var.f && Arrays.equals(this.h, vx6Var.h);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Boolean.valueOf(this.c), Double.valueOf(this.d), Double.valueOf(this.e), Double.valueOf(this.f), Integer.valueOf(Arrays.hashCode(this.h)), String.valueOf(this.r)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        JSONObject jSONObject = this.r;
-        this.n = jSONObject == null ? null : jSONObject.toString();
-        int r = o8i.r(parcel, 20293);
-        o8i.k(parcel, 2, this.a, i);
-        int i2 = this.b;
-        o8i.q(parcel, 3, 4);
-        parcel.writeInt(i2);
-        boolean z = this.c;
-        o8i.q(parcel, 4, 4);
-        parcel.writeInt(z ? 1 : 0);
-        double d = this.d;
-        o8i.q(parcel, 5, 8);
-        parcel.writeDouble(d);
-        double d2 = this.e;
-        o8i.q(parcel, 6, 8);
-        parcel.writeDouble(d2);
-        double d3 = this.f;
-        o8i.q(parcel, 7, 8);
-        parcel.writeDouble(d3);
-        o8i.j(parcel, 8, this.h);
-        o8i.l(parcel, 9, this.n);
-        o8i.s(parcel, r);
-    }
-
-    public vx6(JSONObject jSONObject) {
-        this(null, 0, true, Double.NaN, Double.POSITIVE_INFINITY, 0.0d, null, null);
-        b(jSONObject);
     }
 }

@@ -1,31 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class re0 implements tb1 {
-    public final qe0[] a;
+public final class re0 {
+    public static final /* synthetic */ AtomicIntegerFieldUpdater b = AtomicIntegerFieldUpdater.newUpdater(re0.class, "notCompletedCount$volatile");
+    public final ie3[] a;
+    private volatile /* synthetic */ int notCompletedCount$volatile;
 
-    public re0(qe0[] qe0VarArr) {
-        this.a = qe0VarArr;
-    }
-
-    @Override // tb1
-    public final void a(Throwable th) {
-        b();
-    }
-
-    public final void b() {
-        for (qe0 qe0Var : this.a) {
-            er3 er3Var = qe0Var.f;
-            if (er3Var == null) {
-                lv5.f("handle");
-                throw null;
-            }
-            er3Var.dispose();
-        }
-    }
-
-    public final String toString() {
-        return "DisposeHandlersOnCancel[" + this.a + ']';
+    public re0(ie3[] ie3VarArr) {
+        this.a = ie3VarArr;
+        this.notCompletedCount$volatile = ie3VarArr.length;
     }
 }

@@ -1,108 +1,35 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class c25 extends Drawable {
-    public final int a;
-    public final RectF b;
-    public final Path c;
-    public final Paint d;
-    public final y2b e;
-    public boolean f;
-    public lj4 g;
-    public ol3 h;
-    public boolean i;
+public final class c25 {
+    public byte a;
+    public final int[] b = new int[8];
+    public float c;
+    public float d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public boolean j;
+    public boolean k;
+    public int l;
+    public int m;
+    public int n;
+    public int o;
+    public int p;
+    public int q;
 
-    public c25(int i, int i2, boolean z) {
-        this.b = new RectF();
-        this.c = new Path();
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.a = i;
-        paint.setColor(i2);
-        if (!z || Build.VERSION.SDK_INT < 29) {
-            this.e = null;
-        } else {
-            this.e = new y2b(1, 25);
+    public static long b(int i, long j) {
+        return (j ^ i) * 1099511628211L;
+    }
+
+    public final long a() {
+        long b = b(this.a, -3750763034362895579L);
+        for (int i : this.b) {
+            b = b(i, b);
         }
-    }
-
-    public final void a() {
-        boolean z = this.e != null && this.i && a3i.e(131072);
-        if (this.f == z) {
-            return;
-        }
-        this.f = z;
-        if (z) {
-            sh2 e = sh2.e();
-            lj4 lj4Var = new lj4(this, (byte) 28);
-            this.g = lj4Var;
-            e.a(15, lj4Var);
-        } else {
-            sh2.e().h(this.g);
-        }
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        canvas.drawPath(this.c, this.d);
-        y2b y2bVar = this.e;
-        if (y2bVar != null) {
-            if (this.f || !this.i) {
-                canvas.save();
-                canvas.clipPath(this.c);
-                if (this.g == null) {
-                    y2bVar.d();
-                }
-                y2bVar.a(canvas, this.a);
-                canvas.restore();
-                if (this.g == null) {
-                    invalidateSelf();
-                }
-            }
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        float min = Math.min(rect.width(), rect.height()) / 2.0f;
-        RectF rectF = this.b;
-        rectF.set(rect);
-        this.c.rewind();
-        this.c.addRoundRect(rectF, min, min, Path.Direction.CW);
-        y2b y2bVar = this.e;
-        if (y2bVar != null) {
-            y2bVar.g(rectF);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.d.setColorFilter(colorFilter);
-    }
-
-    public c25(int i) {
-        this(en2.p(i, 128), i, true);
+        return b(this.q, b(this.p, b(this.o, b(this.n, b(this.m, b(this.l, b(this.k ? -1 : this.i, b(this.j ? -1 : this.h, b(Float.floatToIntBits(this.d), b(Float.floatToIntBits(this.c), b))))))))));
     }
 }

@@ -1,83 +1,90 @@
 // default package
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
+import android.util.SparseArray;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class un6 extends zth {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public final SparseIntArray h = new SparseIntArray();
-    public final SparseIntArray i = new SparseIntArray();
-    public final ArrayList j = new ArrayList();
-    public final ArrayList k = new ArrayList();
-    public final /* synthetic */ zn6 l;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class un6 implements qy9 {
+    public final fh2 a;
+    public final SparseArray b;
+    public final long c;
+    public final int d;
 
-    public un6(zn6 zn6Var) {
-        this.l = zn6Var;
-    }
-
-    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
-        if (i2 >= 0) {
-            sparseIntArray.put(i2, i);
+    public un6(SparseArray sparseArray, long j, int i, long j2, long j3) {
+        fh2 fh2Var;
+        int i2;
+        this.b = sparseArray;
+        this.c = j;
+        this.d = i;
+        List list = (List) sparseArray.get(i);
+        if (list == null || list.isEmpty()) {
+            fh2Var = null;
+        } else {
+            int size = list.size();
+            int[] iArr = new int[size];
+            long[] jArr = new long[size];
+            long[] jArr2 = new long[size];
+            long[] jArr3 = new long[size];
+            int i3 = 0;
+            for (int i4 = 0; i4 < size; i4++) {
+                tn6 tn6Var = (tn6) list.get(i4);
+                jArr3[i4] = tn6Var.a;
+                jArr[i4] = tn6Var.b;
+            }
+            while (true) {
+                i2 = size - 1;
+                if (i3 >= i2) {
+                    break;
+                }
+                int i5 = i3 + 1;
+                iArr[i3] = (int) (jArr[i5] - jArr[i3]);
+                jArr2[i3] = jArr3[i5] - jArr3[i3];
+                i3 = i5;
+            }
+            int i6 = i2;
+            while (i6 > 0 && jArr3[i6] >= j) {
+                i6--;
+            }
+            iArr[i6] = (int) ((j2 + j3) - jArr[i6]);
+            jArr2[i6] = j - jArr3[i6];
+            if (i6 < i2) {
+                dog.g("MatroskaExtractor", "Discarding trailing cue points with timestamps greater than total duration.");
+                int i7 = i6 + 1;
+                iArr = Arrays.copyOf(iArr, i7);
+                jArr = Arrays.copyOf(jArr, i7);
+                jArr2 = Arrays.copyOf(jArr2, i7);
+                jArr3 = Arrays.copyOf(jArr3, i7);
+            }
+            fh2Var = new fh2(iArr, jArr, jArr2, jArr3);
         }
+        this.a = fh2Var;
     }
 
-    @Override // zth
-    public final boolean a(int i, int i2) {
-        return b(i, i2);
+    @Override // qy9
+    public final boolean d() {
+        List list = (List) this.b.get(this.d);
+        return (list == null || list.isEmpty()) ? false : true;
     }
 
-    @Override // zth
-    public final boolean b(int i, int i2) {
-        int i3;
-        int i4;
-        int i5 = this.b;
-        zn6 zn6Var = this.l;
-        if (((i >= i5 && i < this.c) || (i >= this.d && i < this.e)) && ((i2 >= (i4 = zn6Var.H) && i2 < zn6Var.I) || (i2 >= zn6Var.L && i2 < zn6Var.M))) {
-            kxb kxbVar = (i2 < i4 || i2 >= zn6Var.I) ? (kxb) zn6Var.n0.get(i2 - zn6Var.L) : (kxb) zn6Var.m0.get(i2 - i4);
-            int i6 = this.b;
-            return ((i < i6 || i >= this.c) ? (kxb) this.k.get(i - this.d) : (kxb) this.j.get(i - i6)).link.equals(kxbVar.link);
+    @Override // qy9
+    public final boolean e() {
+        return false;
+    }
+
+    @Override // qy9
+    public final py9 f(long j) {
+        fh2 fh2Var = this.a;
+        if (fh2Var != null) {
+            return fh2Var.f(j);
         }
-        int i7 = this.f;
-        if (i >= i7 && i < this.g && i2 >= (i3 = zn6Var.Y) && i2 < zn6Var.Z) {
-            return i - i7 == i2 - i3;
-        }
-        int i8 = this.h.get(i, -1);
-        return i8 >= 0 && i8 == this.i.get(i2, -1);
+        sy9 sy9Var = sy9.c;
+        return new py9(sy9Var, sy9Var);
     }
 
-    @Override // zth
-    public final int c() {
-        return this.l.b0;
-    }
-
-    @Override // zth
-    public final int d() {
-        return this.a;
-    }
-
-    public final void e(SparseIntArray sparseIntArray) {
-        sparseIntArray.clear();
-        zn6 zn6Var = this.l;
-        f(1, zn6Var.r, sparseIntArray);
-        f(2, zn6Var.s, sparseIntArray);
-        f(3, zn6Var.w, sparseIntArray);
-        f(4, zn6Var.x, sparseIntArray);
-        f(5, zn6Var.y, sparseIntArray);
-        f(6, zn6Var.P, sparseIntArray);
-        f(7, zn6Var.R, sparseIntArray);
-        f(8, zn6Var.S, sparseIntArray);
-        f(9, zn6Var.U, sparseIntArray);
-        f(10, zn6Var.V, sparseIntArray);
-        f(11, zn6Var.W, sparseIntArray);
-        f(12, zn6Var.T, sparseIntArray);
-        f(13, zn6Var.J, sparseIntArray);
+    @Override // qy9
+    public final long h() {
+        return this.c;
     }
 }

@@ -1,25 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public interface t01 {
-    void a(float f);
+public final class t01 {
+    public long a;
+    public long b;
+    public int c;
+    public int d;
+    public Object e;
 
-    void b(a11 a11Var);
-
-    void c(long j);
-
-    void d(String str);
-
-    void e(k01 k01Var);
-
-    void f();
-
-    void g(long j, int i, long j2);
-
-    long h();
-
-    qi i(x01 x01Var, w01 w01Var);
-
-    s01 j(Runnable runnable, long j);
+    public t01(v01 v01Var, long j, int i) {
+        this.a = v01Var.a;
+        this.b = j;
+        this.c = i;
+        this.d = v01Var.e;
+        this.e = v01Var;
+    }
 }

@@ -1,72 +1,49 @@
 // default package
 
-import java.util.Date;
-import java.util.HashMap;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class h06 implements v44 {
-    public static final f06 f;
-    public static final f06 h;
-    public final HashMap a;
-    public final HashMap b;
-    public final e06 c;
-    public boolean d;
-    public static final e06 e = new e06((byte) 0);
-    public static final g06 n = new g06();
+public final class h06 {
+    public static final String c;
+    public static final String d;
+    public final String a;
+    public final String b;
 
-    /* JADX WARN: Type inference failed for: r0v1, types: [f06] */
-    /* JADX WARN: Type inference failed for: r0v2, types: [f06] */
     static {
-        final byte b = 0;
-        f = new hkf() { // from class: f06
-            @Override // u44
-            public final void a(Object obj, Object obj2) {
-                switch (b) {
-                    case 0:
-                        ((ikf) obj2).b((String) obj);
-                        break;
-                    default:
-                        ((ikf) obj2).c(((Boolean) obj).booleanValue());
-                        break;
-                }
-            }
-        };
-        final byte b2 = 1;
-        h = new hkf() { // from class: f06
-            @Override // u44
-            public final void a(Object obj, Object obj2) {
-                switch (b2) {
-                    case 0:
-                        ((ikf) obj2).b((String) obj);
-                        break;
-                    default:
-                        ((ikf) obj2).c(((Boolean) obj).booleanValue());
-                        break;
-                }
-            }
-        };
+        String str = ojf.a;
+        c = "0";
+        d = "1";
     }
 
-    public h06() {
-        HashMap hashMap = new HashMap();
-        this.a = hashMap;
-        HashMap hashMap2 = new HashMap();
-        this.b = hashMap2;
-        this.c = e;
-        this.d = false;
-        hashMap2.put(String.class, f);
-        hashMap.remove(String.class);
-        hashMap2.put(Boolean.class, h);
-        hashMap.remove(Boolean.class);
-        hashMap2.put(Date.class, n);
-        hashMap.remove(Date.class);
+    public h06(String str, String str2) {
+        this.a = ojf.Y(str);
+        this.b = str2;
     }
 
-    @Override // v44
-    public final v44 a(Class cls, lw7 lw7Var) {
-        this.a.put(cls, lw7Var);
-        this.b.remove(cls);
-        return this;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && h06.class == obj.getClass()) {
+            h06 h06Var = (h06) obj;
+            if (Objects.equals(this.a, h06Var.a) && Objects.equals(this.b, h06Var.b)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode = this.b.hashCode() * 31;
+        String str = this.a;
+        return hashCode + (str != null ? str.hashCode() : 0);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("{ lang=");
+        sb.append(this.a);
+        sb.append(", '");
+        return b50.k(sb, this.b, "' }");
     }
 }

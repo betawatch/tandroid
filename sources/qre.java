@@ -1,26 +1,40 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import android.widget.ScrollView;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class qre extends FrameLayout {
-    public TextView a;
+    public x76 a;
+    public pre b;
+    public skd c;
+    public ScrollView d;
+    public int e;
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    public final void a() {
+        pre preVar = this.b;
+        int i = this.e;
+        o53 o53Var = (o53) preVar;
+        o53Var.getClass();
+        yhf.h(i).d0 = null;
+        yhf.h(i).u(false);
+        LaunchActivity launchActivity = (LaunchActivity) o53Var.b;
+        ArrayList arrayList = launchActivity.h0;
+        if (!arrayList.isEmpty()) {
+            ((e) b50.g(1, arrayList)).onResume();
+        }
+        launchActivity.E0.animate().alpha(0.0f).setDuration(150L).setInterpolator(pm.G).withEndAction(new rw5(o53Var, (byte) 4)).start();
+        u6e u6eVar = new u6e();
+        u6eVar.id = this.c.id;
+        ConnectionsManager.getInstance(this.e).sendRequest(u6eVar, new gf1((byte) 2));
     }
 
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
+    public void setDelegate(pre preVar) {
+        this.b = preVar;
     }
 }

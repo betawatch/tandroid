@@ -2,51 +2,56 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class krb extends mqb {
-    @Override // mqb, org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = (inputSerializedData.readInt32(z) & (-2139092993)) | TLObject.FLAG_23;
-        this.flags = readInt32;
-        this.can_view_participants = TLObject.hasFlag(readInt32, 8);
-        this.can_set_username = TLObject.hasFlag(this.flags, 64);
-        this.can_set_stickers = TLObject.hasFlag(this.flags, 128);
-        this.hidden_prehistory = TLObject.hasFlag(this.flags, 1024);
-        this.id = inputSerializedData.readInt32(z);
-        this.about = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.participants_count = inputSerializedData.readInt32(z);
+public abstract class krb extends TLObject {
+    public long community_id;
+    public ysb draft;
+    public int flags;
+    public int folder_id;
+    public long id;
+    public boolean isFolder;
+    public int last_message_date;
+    public hmc notify_settings;
+    public ylc peer;
+    public boolean pinned;
+    public int pinnedNum;
+    public int pts;
+    public int read_inbox_max_id;
+    public int read_outbox_max_id;
+    public boolean spam;
+    public int top_message;
+    public int ttl_period;
+    public int unread_count;
+    public boolean unread_mark;
+    public int unread_mentions_count;
+    public int unread_poll_votes_count;
+    public int unread_reactions_count;
+    public boolean view_forum_as_messages;
+
+    public static krb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject bsbVar;
+        switch (i) {
+            case -1460809483:
+                bsbVar = new bsb((byte) 0);
+                break;
+            case -712374074:
+                bsbVar = new bsb((byte) 1);
+                break;
+            case -141948557:
+                bsbVar = new zrb();
+                break;
+            case -58066957:
+                bsbVar = new yrb();
+                break;
+            case 1908216652:
+                bsbVar = new asb();
+                break;
+            default:
+                bsbVar = null;
+                break;
         }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.admins_count = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.kicked_count = inputSerializedData.readInt32(z);
-            this.banned_count = inputSerializedData.readInt32(z);
-        }
-        this.read_inbox_max_id = inputSerializedData.readInt32(z);
-        this.read_outbox_max_id = inputSerializedData.readInt32(z);
-        this.unread_count = inputSerializedData.readInt32(z);
-        this.chat_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.notify_settings = knc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.exported_invite = kxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.bot_info = Vector.deserialize(inputSerializedData, new une((byte) 3), z);
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.migrated_from_chat_id = inputSerializedData.readInt32(z);
-            this.migrated_from_max_id = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.pinned_msg_id = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 256)) {
-            this.stickerset = rzc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 512)) {
-            this.available_min_id = inputSerializedData.readInt32(z);
-        }
+        return (krb) TLObject.TLdeserialize("Dialog", bsbVar, inputSerializedData, i, z);
     }
 }

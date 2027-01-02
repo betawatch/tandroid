@@ -1,27 +1,33 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class kc4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sc4 b;
+    public final /* synthetic */ dsb c;
+    public final /* synthetic */ boolean d;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class kc4 {
-    public final String a;
-    public final String b;
-    public String c;
-    public boolean d;
-    public dq7 e;
-    public Boolean f;
-    public String g;
-    public rp7 h;
-    public yjf k;
-    public Runnable m;
-    public final ArrayList i = new ArrayList();
-    public final HashSet j = new HashSet();
-    public final ArrayList l = new ArrayList();
+    public /* synthetic */ kc4(sc4 sc4Var, dsb dsbVar, boolean z, byte b) {
+        this.a = b;
+        this.b = sc4Var;
+        this.c = dsbVar;
+        this.d = z;
+    }
 
-    public kc4(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        dsb dsbVar = this.c;
+        sc4 sc4Var = this.b;
+        switch (b) {
+            case 0:
+                sc4Var.g0(dsbVar, z);
+                break;
+            default:
+                sc4Var.d0(dsbVar, z);
+                break;
+        }
     }
 }

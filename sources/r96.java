@@ -1,64 +1,54 @@
 // default package
 
 import android.text.TextUtils;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class r96 extends TLObject {
-    public static final /* synthetic */ int j = 0;
-    public int a;
-    public String b;
-    public String c;
-    public tcd d;
-    public boolean e;
-    public boolean f = true;
-    public int i;
+public final class r96 extends na {
+    public final String c;
+    public final int d;
+    public final int e;
+    public final boolean f;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.a = readInt32;
-        this.e = (readInt32 & 8) != 0;
-        this.f = (readInt32 & 16) != 0;
-        this.c = inputSerializedData.readString(z);
-        if ((this.a & 1) != 0) {
-            this.d = tcd.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if ((this.a & 2) != 0) {
-            this.b = inputSerializedData.readString(z);
-        }
-        if ((this.a & 4) != 0) {
-            this.i = inputSerializedData.readInt32(z);
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public r96(int i, int i2, int i3, int i4, String str) {
+        super(i, false);
+        this.c = str;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-625858389);
-        tcd tcdVar = this.d;
-        int i = this.a;
-        this.a = tcdVar != null ? i | 1 : i & (-2);
-        boolean isEmpty = TextUtils.isEmpty(this.b);
+    public static r96 b(int i, String str) {
+        return new r96(4, 0, i, 0, str);
+    }
+
+    public static r96 c(int i, int i2, String str) {
+        return new r96(3, i, i2, 0, str);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof r96)) {
+            return false;
+        }
+        r96 r96Var = (r96) obj;
+        int i = r96Var.a;
         int i2 = this.a;
-        int i3 = !isEmpty ? i2 | 2 : i2 & (-3);
-        this.a = i3;
-        int i4 = this.e ? i3 | 8 : i3 & (-9);
-        this.a = i4;
-        int i5 = this.f ? i4 | 16 : i4 & (-17);
-        this.a = i5;
-        outputSerializedData.writeInt32(i5);
-        outputSerializedData.writeString(this.c);
-        if ((this.a & 1) != 0) {
-            this.d.serializeToStream(outputSerializedData);
+        if (i != i2) {
+            return false;
         }
-        if ((this.a & 2) != 0) {
-            outputSerializedData.writeString(this.b);
+        if (i2 == 3 && r96Var.d != this.d) {
+            return false;
         }
-        if ((this.a & 4) != 0) {
-            outputSerializedData.writeInt32(this.i);
+        if (i2 == 5 && r96Var.f != this.f) {
+            return false;
         }
+        if ((i2 == 3 || i2 == 4) && r96Var.e != this.e) {
+            return false;
+        }
+        return !(i2 == 0 || i2 == 2 || i2 == 3 || i2 == 4 || i2 == 5) || TextUtils.equals(r96Var.c, this.c);
     }
 }

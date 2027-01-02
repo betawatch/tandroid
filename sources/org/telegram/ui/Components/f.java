@@ -4,7 +4,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class f extends AnimatorListenerAdapter {
     public final /* synthetic */ ChatActivityEnterView a;
@@ -16,18 +16,18 @@ public final class f extends AnimatorListenerAdapter {
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
         ChatActivityEnterView chatActivityEnterView = this.a;
-        ma9 ma9Var = chatActivityEnterView.l1;
-        if (ma9Var != null && ma9Var.V0 != null) {
-            chatActivityEnterView.D5 = new ay1(this, animator, (byte) 3);
+        w69 w69Var = chatActivityEnterView.l1;
+        if (w69Var != null && w69Var.V0 != null) {
+            chatActivityEnterView.D5 = new nx1(this, animator, (byte) 3);
             return;
         }
-        fx1 fx1Var = chatActivityEnterView.j1;
-        if (fx1Var != null) {
-            fx1Var.setVisibility(8);
+        tw1 tw1Var = chatActivityEnterView.j1;
+        if (tw1Var != null) {
+            tw1Var.setVisibility(8);
         }
-        ma9 ma9Var2 = chatActivityEnterView.l1;
-        if (ma9Var2 != null) {
-            ma9Var2.setVisibility(8);
+        w69 w69Var2 = chatActivityEnterView.l1;
+        if (w69Var2 != null) {
+            w69Var2.setVisibility(8);
         }
         chatActivityEnterView.g5 = 0.0f;
         chatActivityEnterView.e1();

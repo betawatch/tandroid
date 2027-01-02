@@ -1,70 +1,45 @@
 // default package
 
-import android.app.Activity;
-import android.text.SpannableString;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class d92 extends q5a {
-    public boolean i2;
-    public final /* synthetic */ f92 j2;
+public final /* synthetic */ class d92 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m92 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d92(f92 f92Var, f92 f92Var2, Activity activity, wue wueVar, int i) {
-        super(f92Var2, activity, false, null, 6, false, wueVar, 16, i);
-        this.j2 = f92Var;
-        this.i2 = true;
-        setDrawBackground(false);
+    public /* synthetic */ d92(m92 m92Var, byte b) {
+        this.a = b;
+        this.b = m92Var;
     }
 
-    @Override // q5a
-    public final void n(View view, Long l, TLRPC.Document document, nxc nxcVar, Integer num) {
-        f92 f92Var = this.j2;
-        int i = f92Var.R;
-        ArrayList arrayList = f92Var.M;
-        LinkedHashMap linkedHashMap = f92Var.L;
-        if (linkedHashMap.containsKey(l)) {
-            arrayList.remove(l);
-            pn pnVar = (pn) linkedHashMap.remove(l);
-            pnVar.setRemoved(new ay1(this, pnVar, (byte) 24));
-            f92Var.j0(pnVar);
-            f92Var.b.w(l, true);
-            f92Var.l0(false);
-            return;
-        }
-        if (linkedHashMap.size() - (linkedHashMap.containsKey(-1L) ? 1 : 0) >= i) {
-            j41.b0(f92Var).t(rf6.G(i, "ReactionMaxCountError", new Object[0]), null).j();
-            return;
-        }
-        try {
-            int editTextSelectionEnd = f92Var.h.getEditTextSelectionEnd();
-            SpannableString spannableString = new SpannableString("b");
-            pn e = s99.e(document, l, f92Var.h.getFontMetricsInt());
-            e.cacheType = en.f();
-            e.setAdded();
-            arrayList.add(o3i.b(editTextSelectionEnd, 0, arrayList.size()), l);
-            linkedHashMap.put(l, e);
-            spannableString.setSpan(e, 0, spannableString.length(), 33);
-            f92Var.h.getText().insert(editTextSelectionEnd, spannableString);
-            f92Var.h.setSelection(editTextSelectionEnd + spannableString.length());
-            f92Var.b.w(l, true);
-            f92Var.l0(true);
-            f92Var.j0(e);
-        } catch (Exception e2) {
-            qe4.g(e2, true);
-        }
-    }
-
-    @Override // q5a, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.i2) {
-            this.i2 = false;
-            this.j2.b.q(null);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        m92 m92Var = this.b;
+        switch (b) {
+            case 0:
+                m92Var.g0 = true;
+                m92Var.p0();
+                break;
+            case 1:
+                m92Var.b0 = m92Var.getMessagesController().O0(Long.valueOf(m92Var.d0));
+                m92Var.l0();
+                break;
+            case 2:
+                m92Var.n0(false);
+                break;
+            case 3:
+                m92Var.g0 = true;
+                if (m92Var.b.length() > 0) {
+                    m92Var.i0(m92Var.b.getText().toString());
+                }
+                m92Var.p0();
+                break;
+            case 4:
+                m92Var.l0();
+                break;
+            default:
+                m92Var.n0(true);
+                break;
         }
     }
 }

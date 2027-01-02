@@ -1,40 +1,37 @@
 // default package
 
-import android.app.AlertDialog;
-import android.app.Dialog;
-import android.content.Context;
-import android.content.DialogInterface;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public class rib extends nh3 {
-    public AlertDialog E0;
-    public DialogInterface.OnCancelListener F0;
-    public AlertDialog G0;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class rib extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public sib action;
+    public int date;
+    public long id;
+    public long user_id;
 
-    @Override // nh3
-    public final Dialog P() {
-        AlertDialog alertDialog = this.E0;
-        if (alertDialog != null) {
-            return alertDialog;
-        }
-        this.v0 = false;
-        AlertDialog alertDialog2 = this.G0;
-        if (alertDialog2 != null) {
-            return alertDialog2;
-        }
-        Context n = n();
-        z6i.h(n);
-        AlertDialog create = new AlertDialog.Builder(n).create();
-        this.G0 = create;
-        return create;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channelAdminLogEvent";
     }
 
-    @Override // nh3, android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        DialogInterface.OnCancelListener onCancelListener = this.F0;
-        if (onCancelListener != null) {
-            onCancelListener.onCancel(dialogInterface);
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt64(z);
+        this.date = inputSerializedData.readInt32(z);
+        this.user_id = inputSerializedData.readInt64(z);
+        this.action = sib.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(531458253);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeInt64(this.user_id);
+        this.action.serializeToStream(outputSerializedData);
     }
 }

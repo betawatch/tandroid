@@ -1,96 +1,134 @@
 // default package
 
-import android.net.Uri;
-import android.util.Base64;
-import java.net.URLDecoder;
-import java.nio.charset.StandardCharsets;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class m73 extends kh0 {
-    public z73 a;
-    public byte[] b;
-    public int c;
-    public int d;
+public final class m73 extends sdb implements bt4 {
+    public final /* synthetic */ byte a;
+    public byte b;
+    public final /* synthetic */ w73 c;
 
-    @Override // t73
-    public final void close() {
-        if (this.b != null) {
-            this.b = null;
-            transferEnded();
-        }
-        this.a = null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ m73(w73 w73Var, iw2 iw2Var, byte b) {
+        super(2, iw2Var);
+        this.a = b;
+        this.c = w73Var;
     }
 
-    @Override // t73
-    public final Uri getUri() {
-        z73 z73Var = this.a;
-        if (z73Var != null) {
-            return z73Var.a;
+    @Override // hh0
+    public final iw2 create(Object obj, iw2 iw2Var) {
+        byte b = this.a;
+        w73 w73Var = this.c;
+        switch (b) {
+            case 0:
+                return new m73(w73Var, iw2Var, (byte) 0);
+            default:
+                return new m73(w73Var, iw2Var, (byte) 1);
         }
-        return null;
     }
 
-    @Override // t73
-    public final long open(z73 z73Var) {
-        byte[] decode;
-        transferInitializing(z73Var);
-        this.a = z73Var;
-        Uri uri = z73Var.a;
-        long j = z73Var.f;
-        Uri normalizeScheme = uri.normalizeScheme();
-        String scheme = normalizeScheme.getScheme();
-        a7i.h("data".equals(scheme), "Unsupported scheme: %s", scheme);
-        String schemeSpecificPart = normalizeScheme.getSchemeSpecificPart();
-        String str = pjf.a;
-        String[] split = schemeSpecificPart.split(",", -1);
-        if (split.length != 2) {
-            throw new k48("Unexpected URI format: " + normalizeScheme, null, true, 0);
+    @Override // bt4
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        egf egfVar = egf.a;
+        cx2 cx2Var = (cx2) obj;
+        iw2 iw2Var = (iw2) obj2;
+        switch (b) {
         }
-        String str2 = split[1];
-        if (split[0].contains(";base64")) {
-            try {
-                decode = Base64.decode(str2, 0);
-                this.b = decode;
-            } catch (IllegalArgumentException e) {
-                throw new k48(c50.i("Error while parsing Base64 encoded string: ", str2), e, true, 0);
-            }
-        } else {
-            decode = URLDecoder.decode(str2, StandardCharsets.US_ASCII.name()).getBytes(StandardCharsets.UTF_8);
-            this.b = decode;
-        }
-        long j2 = z73Var.e;
-        if (j2 > decode.length) {
-            this.b = null;
-            throw new w73(2008);
-        }
-        int i = (int) j2;
-        this.c = i;
-        int length = decode.length - i;
-        this.d = length;
-        if (j != -1) {
-            this.d = (int) Math.min(length, j);
-        }
-        transferStarted(z73Var);
-        return j != -1 ? j : this.d;
+        return ((m73) create(cx2Var, iw2Var)).invokeSuspend(egfVar);
     }
 
-    @Override // l73
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x0043, code lost:
+    
+        if (r15 == r3) goto L19;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:18:?, code lost:
+    
+        return r3;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:25:0x003a, code lost:
+    
+        if (r4.f(r14) != r3) goto L17;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:43:0x00a9, code lost:
+    
+        if (r15.q(r0, r14) == r3) goto L42;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:45:0x00ac, code lost:
+    
+        return r3;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:50:0x007d, code lost:
+    
+        if (r15 != r3) goto L36;
+     */
+    @Override // hh0
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        dx2 dx2Var = dx2.a;
+        w73 w73Var = this.c;
+        switch (b) {
+            case 0:
+                byte b2 = this.b;
+                egf egfVar = egf.a;
+                if (b2 == 0) {
+                    d8i.b(obj);
+                    f8a f8aVar = w73Var.i;
+                    this.b = (byte) 1;
+                    Object h = ((gp2) f8aVar.b).h(this);
+                    if (h != dx2Var) {
+                        h = egfVar;
+                        break;
+                    }
+                } else {
+                    if (b2 != 1) {
+                        if (b2 == 2) {
+                            d8i.b(obj);
+                            return egfVar;
+                        }
+                        fce.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    d8i.b(obj);
+                }
+                zm4 d = w73Var.c().d();
+                boolean z = d instanceof ot4;
+                a21 a21Var = a21.b;
+                zm4 I = z ? ((ot4) d).I(0, a21Var) : new aj1(d, j24.a, 0, a21Var, (byte) 1);
+                h73 h73Var = new h73(w73Var, (byte) 1);
+                this.b = (byte) 2;
+                break;
+            default:
+                pk6 pk6Var = w73Var.h;
+                byte b3 = this.b;
+                try {
+                    if (b3 == 0) {
+                        d8i.b(obj);
+                        if (!(pk6Var.r() instanceof hi4)) {
+                            this.b = (byte) 1;
+                            break;
+                        } else {
+                            return pk6Var.r();
+                        }
+                    } else {
+                        if (b3 != 1) {
+                            if (b3 == 2) {
+                                d8i.b(obj);
+                                return (jya) obj;
+                            }
+                            fce.b("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                        d8i.b(obj);
+                    }
+                    this.b = (byte) 2;
+                    obj = w73Var.g(false, this);
+                    break;
+                } catch (Throwable th) {
+                    return new d69(-1, th);
+                }
         }
-        int i3 = this.d;
-        if (i3 == 0) {
-            return -1;
-        }
-        int min = Math.min(i2, i3);
-        byte[] bArr2 = this.b;
-        String str = pjf.a;
-        System.arraycopy(bArr2, this.c, bArr, i, min);
-        this.c += min;
-        this.d -= min;
-        bytesTransferred(min);
-        return min;
     }
 }

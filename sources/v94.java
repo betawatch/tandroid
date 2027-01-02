@@ -1,284 +1,229 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.opengl.GLES20;
-import android.view.Surface;
-import java.util.LinkedHashMap;
-import java.util.concurrent.ConcurrentLinkedQueue;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class v94 extends gr2 {
-    public static final int[] Q = {2, 3, 6, 7, 8, 9, 11, 14};
-    public static final int[] R = {1920, 1088};
-    public static final short S;
-    public int H;
-    public boolean I;
-    public ut4 J;
-    public ut4 K;
-    public boolean L;
-    public ScheduledFuture M;
-    public CountDownLatch N;
-    public volatile boolean O;
-    public volatile RuntimeException P;
-    public final m25 d;
-    public wd3 e;
-    public final int f;
-    public final Surface h;
-    public final SurfaceTexture n;
-    public final float[] r;
-    public final ConcurrentLinkedQueue s;
-    public final ScheduledExecutorService w;
-    public final boolean x;
-    public int y;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class v94 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: Type inference failed for: r0v7, types: [int, short] */
-    static {
-        S = (int) (pjf.S() ? 20000L : 500L);
+    public /* synthetic */ v94(uv5 uv5Var, RectF rectF) {
+        this.a = (byte) 28;
+        this.b = uv5Var;
     }
 
-    public v94(m25 m25Var, final pmf pmfVar, boolean z, boolean z2) {
-        super(pmfVar);
-        this.d = m25Var;
-        this.L = z;
-        this.x = z2;
-        try {
-            int[] iArr = new int[1];
-            GLES20.glGenTextures(1, iArr, 0);
-            wng.d();
-            int i = iArr[0];
-            wng.b(36197, i, 9729);
-            this.f = i;
-            SurfaceTexture surfaceTexture = new SurfaceTexture(i);
-            this.n = surfaceTexture;
-            this.r = new float[16];
-            this.s = new ConcurrentLinkedQueue();
-            this.w = Executors.newSingleThreadScheduledExecutor(new yr2("ExtTexMgr:Timer", (byte) 2));
-            surfaceTexture.setOnFrameAvailableListener(new SurfaceTexture.OnFrameAvailableListener() { // from class: u94
-                @Override // android.graphics.SurfaceTexture.OnFrameAvailableListener
-                public final void onFrameAvailable(SurfaceTexture surfaceTexture2) {
-                    pmfVar.f(new t94(v94.this, (byte) 3), false);
-                }
-            });
-            this.h = new Surface(surfaceTexture);
-        } catch (v25 e) {
-            throw new kmf(e);
-        }
-    }
-
-    public static float u(float f, int i) {
-        int i2 = i;
-        for (int i3 = 2; i3 <= 256; i3 <<= 1) {
-            int i4 = (((i + i3) - 1) / i3) * i3;
-            if (x(f, i4, i) < x(f, i2, i)) {
-                i2 = i4;
-            }
-        }
-        for (int i5 = 0; i5 < 2; i5++) {
-            int i6 = R[i5];
-            if (i6 >= i && x(f, i6, i) < x(f, i2, i)) {
-                i2 = i6;
-            }
-        }
-        return x(f, i2, i) > 1.0E-9f ? f : i / i2;
-    }
-
-    public static float x(float f, int i, int i2) {
-        float f2 = 1.0f;
-        for (int i3 = 0; i3 <= 2; i3++) {
-            float f3 = ((i2 - i3) / i) - f;
-            if (Math.abs(f3) < f2) {
-                f2 = Math.abs(f3);
-            }
-        }
-        return f2;
-    }
-
-    @Override // q25
-    public final void C() {
-        ((pmf) this.a).f(new hf1(this, this.e, (byte) 2), true);
-    }
-
-    @Override // gr2, q25
-    public final void E(t25 t25Var) {
-        ((pmf) this.a).f(new t94(this, (byte) 4), true);
-    }
-
-    @Override // gr2
-    public final void d() {
-        this.O = true;
-    }
-
-    @Override // gr2
-    public final void e() {
-        this.y = 0;
-        this.J = null;
-        this.s.clear();
-        this.K = null;
-        super.e();
-    }
-
-    @Override // gr2
-    public final Surface f() {
-        return this.h;
-    }
-
-    @Override // gr2
-    public final int g() {
-        return this.s.size();
-    }
-
-    @Override // gr2
-    public final void k(ut4 ut4Var) {
-        this.K = ut4Var;
-        if (!this.L) {
-            this.s.add(ut4Var);
-        }
-        ((pmf) this.a).f(new t94(this, (byte) 0), true);
-    }
-
-    @Override // gr2
-    public final void l() {
-        this.n.release();
-        this.h.release();
-        this.w.shutdownNow();
-    }
-
-    @Override // gr2
-    public final void m() {
-        CountDownLatch countDownLatch = new CountDownLatch(1);
-        this.N = countDownLatch;
-        ((pmf) this.a).f(new t94(this, (byte) 2), true);
-        try {
-            if (!countDownLatch.await(S, TimeUnit.MILLISECONDS)) {
-                log.g("ExtTexMgr", "Timeout reached while waiting for latch to be unblocked.");
-            }
-        } catch (InterruptedException unused) {
-            Thread.currentThread().interrupt();
-            log.g("ExtTexMgr", "Interrupted when waiting for MediaCodec frames to arrive.");
-        }
-        this.N = null;
-        if (this.P != null) {
-            throw this.P;
-        }
-    }
-
-    @Override // gr2
-    public final void n(ut4 ut4Var, boolean z) {
-        this.L = z;
-        if (z) {
-            this.K = ut4Var;
-            qq4 qq4Var = ut4Var.a;
-            this.n.setDefaultBufferSize(qq4Var.A, qq4Var.B);
-        }
-    }
-
-    @Override // gr2
-    public final void q(wd3 wd3Var) {
-        this.y = 0;
-        this.e = wd3Var;
-    }
-
-    @Override // gr2
-    public final void s() {
-        ((pmf) this.a).f(new t94(this, (byte) 1), true);
-    }
-
-    public final void v() {
-        if (this.y == 0 || this.H == 0 || this.J != null) {
-            return;
-        }
-        this.n.updateTexImage();
-        this.H--;
-        ut4 ut4Var = (ut4) this.s.element();
-        this.J = ut4Var;
-        this.y--;
-        this.n.getTransformMatrix(this.r);
-        long timestamp = (this.n.getTimestamp() / 1000) + ut4Var.b;
-        if (this.x) {
-            float[] fArr = this.r;
-            qq4 qq4Var = ut4Var.a;
-            int i = qq4Var.A;
-            int i2 = qq4Var.B;
-            int i3 = fArr.length != 16 ? 1 : 0;
-            int[] iArr = Q;
-            for (int i4 = 0; i4 < 8; i4++) {
-                i3 |= Math.abs(fArr[iArr[i4]]) > 1.0E-9f ? 1 : 0;
-            }
-            int i5 = i3 | (Math.abs(fArr[10] - 1.0f) > 1.0E-9f ? 1 : 0) | (Math.abs(fArr[15] - 1.0f) > 1.0E-9f ? 1 : 0);
-            char c = '\r';
-            char c2 = '\f';
-            char c3 = 4;
-            if (Math.abs(fArr[0]) > 1.0E-9f && Math.abs(fArr[5]) > 1.0E-9f) {
-                r2 = (Math.abs(fArr[4]) <= 1.0E-9f ? 0 : 1) | i5 | (Math.abs(fArr[1]) > 1.0E-9f ? 1 : 0);
-                c2 = '\r';
-                c = '\f';
-                c3 = 5;
-            } else if (Math.abs(fArr[1]) <= 1.0E-9f || Math.abs(fArr[4]) <= 1.0E-9f) {
-                r11 = -1;
-                c = 65535;
-                c2 = 65535;
-                c3 = 65535;
-            } else {
-                r11 = 1;
-                r2 = i5 | (Math.abs(fArr[0]) > 1.0E-9f ? 1 : 0) | (Math.abs(fArr[5]) > 1.0E-9f ? 1 : 0);
-            }
-            if (r2 != 0) {
-                LinkedHashMap linkedHashMap = y93.a;
-                synchronized (y93.class) {
-                }
-            } else {
-                float f = fArr[r11];
-                float f2 = fArr[c];
-                if (Math.abs(f) + 1.0E-9f < 1.0f) {
-                    float copySign = Math.copySign(u(Math.abs(f), i), f);
-                    y93.b();
-                    fArr[r11] = copySign;
-                    fArr[c] = ((f - copySign) * 0.5f) + f2;
-                }
-                float f3 = fArr[c3];
-                float f4 = fArr[c2];
-                if (Math.abs(f3) + 1.0E-9f < 1.0f) {
-                    float copySign2 = Math.copySign(u(Math.abs(f3), i2), f3);
-                    y93.b();
-                    fArr[c3] = copySign2;
-                    fArr[c2] = ((f3 - copySign2) * 0.5f) + f4;
-                }
-            }
-        }
-        wd3 wd3Var = this.e;
-        wd3Var.getClass();
-        wd3Var.h.h("uTexTransformationMatrix", this.r);
-        wd3 wd3Var2 = this.e;
-        wd3Var2.getClass();
-        m25 m25Var = this.d;
-        int i6 = this.f;
-        qq4 qq4Var2 = ut4Var.a;
-        wd3Var2.c(m25Var, new t25(i6, -1, qq4Var2.A, qq4Var2.B), timestamp);
-        ((ut4) this.s.remove()).getClass();
-        y93.c();
-    }
-
-    public final void w() {
-        ConcurrentLinkedQueue concurrentLinkedQueue;
-        while (true) {
-            int i = this.H;
-            concurrentLinkedQueue = this.s;
-            if (i <= 0) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        int i = 0;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ea4 ea4Var = (ea4) obj;
+                ea4Var.p0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ea4Var.requestLayout();
+                ea4Var.invalidate();
                 break;
-            }
-            this.H = i - 1;
-            this.n.updateTexImage();
-            concurrentLinkedQueue.remove();
+            case 1:
+                x94 x94Var = (x94) obj;
+                x94Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                x94Var.invalidate();
+                break;
+            case 2:
+                ta4 ta4Var = (ta4) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                while (i < ta4Var.getChildCount()) {
+                    ta4Var.getChildAt(i).setAlpha(floatValue);
+                    i++;
+                }
+                break;
+            case 3:
+                ta4 ta4Var2 = (ta4) ((ma4) obj).d;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ta4Var2.L = floatValue2;
+                float min = Math.min(1.0f, floatValue2 * 1.4f);
+                while (i < ta4Var2.getChildCount()) {
+                    ta4Var2.getChildAt(i).setAlpha(min);
+                    ta4Var2.getChildAt(i).setTranslationY((1.0f - ta4Var2.L) * pm.M(6.0f));
+                    i++;
+                }
+                ta4Var2.requestLayout();
+                break;
+            case 4:
+                oa4 oa4Var = (oa4) obj;
+                oa4Var.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                oa4Var.b();
+                oa4Var.invalidate();
+                break;
+            case 5:
+                vf4 vf4Var = (vf4) obj;
+                vf4Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                vf4Var.invalidate();
+                break;
+            case 6:
+                ((yg4) obj).f(valueAnimator);
+                break;
+            case 7:
+                yg4 yg4Var = ((qg4) obj).F;
+                yg4Var.J.invalidate();
+                yg4Var.invalidate();
+                break;
+            case 8:
+                uh4 uh4Var = (uh4) obj;
+                uh4Var.getClass();
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ImageView imageView = uh4Var.c;
+                imageView.setAlpha(floatValue3);
+                float f = (floatValue3 * 0.5f) + 0.5f;
+                imageView.setScaleX(f);
+                imageView.setScaleY(f);
+                View view = uh4Var.f;
+                float f2 = 1.0f - floatValue3;
+                view.setAlpha(f2);
+                float f3 = (f2 * 0.5f) + 0.5f;
+                view.setScaleX(f3);
+                view.setScaleY(f3);
+                break;
+            case 9:
+                dl4 dl4Var = (dl4) obj;
+                dl4Var.h = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dl4Var.i();
+                break;
+            case 10:
+                el4 el4Var = (el4) obj;
+                el4Var.K = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                el4Var.invalidate();
+                break;
+            case 11:
+                ((jm4) obj).p.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 12:
+                ((bv4) obj).k1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 13:
+                ((sx4) obj).E0(((Integer) valueAnimator.getAnimatedValue()).intValue());
+                break;
+            case 14:
+                lx4 lx4Var = (lx4) obj;
+                lx4Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lx4Var.invalidate();
+                break;
+            case 15:
+                zx4 zx4Var = (zx4) obj;
+                zx4Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zx4Var.invalidateSelf();
+                break;
+            case 16:
+                my4 my4Var = (my4) obj;
+                my4Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                my4Var.invalidate();
+                sh4 sh4Var = my4Var.x;
+                if (sh4Var != null) {
+                    sh4Var.run();
+                    break;
+                }
+                break;
+            case 17:
+                vb5 vb5Var = (vb5) obj;
+                vb5Var.N2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                vb5Var.F1(true);
+                vb5Var.n1.invalidate();
+                vb5Var.I1.invalidate();
+                break;
+            case 18:
+                ib5 ib5Var = (ib5) obj;
+                ib5Var.h = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ib5Var.a.invalidate();
+                break;
+            case 19:
+                lb5 lb5Var = (lb5) obj;
+                lb5Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                vb5 vb5Var2 = lb5Var.L;
+                vb5Var2.I1.invalidate();
+                vb5Var2.S3.invalidate();
+                vb5Var2.b.invalidate();
+                vb5Var2.B1();
+                break;
+            case 20:
+                ad5 ad5Var = (ad5) obj;
+                yc5 yc5Var = ad5Var.a;
+                if (!ad5Var.K) {
+                    float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                    ad5Var.g0 = floatValue4;
+                    ad5Var.Z.setPinnedProgress(floatValue4);
+                    yc5Var.setScaleX(1.0f - (ad5Var.g0 * 0.6f));
+                    yc5Var.setScaleY(1.0f - (ad5Var.g0 * 0.6f));
+                    if (ad5Var.b0) {
+                        ad5Var.j();
+                        break;
+                    }
+                }
+                break;
+            case 21:
+                gd5 gd5Var = (gd5) obj;
+                gd5Var.r = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gd5Var.d();
+                break;
+            case 22:
+                xe5 xe5Var = (xe5) obj;
+                vf0 vf0Var = xe5Var.a;
+                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float f4 = xe5Var.L ? 1.0f - (0.18f * floatValue5) : 0.82f + (0.18f * floatValue5);
+                vf0Var.setScaleX(f4);
+                vf0Var.setScaleY(f4);
+                if (!xe5Var.L) {
+                    floatValue5 = 1.0f - floatValue5;
+                }
+                xe5Var.M = floatValue5;
+                xe5Var.invalidate();
+                break;
+            case 23:
+                yh5 yh5Var = (yh5) obj;
+                yh5Var.D0 = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                yh5Var.invalidate();
+                break;
+            case 24:
+                kp5 kp5Var = (kp5) obj;
+                kp5Var.getClass();
+                kp5Var.i = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                break;
+            case 25:
+                xu5 xu5Var = (xu5) obj;
+                xu5Var.a2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xu5Var.b.invalidate();
+                break;
+            case 26:
+                xu5 xu5Var2 = ((wu5) obj).e;
+                xu5Var2.d2 = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                xu5Var2.b.invalidate();
+                break;
+            case 27:
+                ((qv5) obj).setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 28:
+                uv5 uv5Var = (uv5) obj;
+                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qv5 qv5Var = uv5Var.E;
+                if (qv5Var != null) {
+                    qv5Var.setProgress(floatValue6);
+                }
+                uv5Var.y(floatValue6);
+                break;
+            default:
+                yx5 yx5Var = (yx5) obj;
+                float floatValue7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yx5Var.s = floatValue7;
+                yx5Var.d(floatValue7);
+                break;
         }
-        if (this.N == null || !concurrentLinkedQueue.isEmpty()) {
-            return;
-        }
-        this.N.countDown();
+    }
+
+    public /* synthetic */ v94(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

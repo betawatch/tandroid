@@ -1,19 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class p90 implements lw7 {
+public final class p90 implements vt7 {
     public static final p90 a = new p90();
-    public static final hd4 b = hd4.c("performance");
-    public static final hd4 c = hd4.c("crashlytics");
-    public static final hd4 d = hd4.c("sessionSamplingRate");
+    public static final ob4 b = ob4.c("processName");
+    public static final ob4 c = ob4.c("pid");
+    public static final ob4 d = ob4.c("importance");
+    public static final ob4 e = ob4.c("defaultProcess");
 
-    @Override // u44
+    @Override // c34
     public final void a(Object obj, Object obj2) {
-        f73 f73Var = (f73) obj;
-        mw7 mw7Var = (mw7) obj2;
-        mw7Var.a(b, f73Var.a);
-        mw7Var.a(c, f73Var.b);
-        mw7Var.f(d, f73Var.c);
+        mq8 mq8Var = (mq8) obj;
+        wt7 wt7Var = (wt7) obj2;
+        wt7Var.a(b, mq8Var.a);
+        wt7Var.e(c, mq8Var.b);
+        wt7Var.e(d, mq8Var.c);
+        wt7Var.d(e, mq8Var.d);
     }
 }

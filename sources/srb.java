@@ -2,48 +2,31 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class srb extends lrb {
-    @Override // lrb, org.telegram.tgnet.TLObject
+public final class srb extends nrb {
+    @Override // nrb, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-4063233);
+        int readInt32 = inputSerializedData.readInt32(z) & (-402653185);
         this.flags = readInt32;
-        this.can_set_username = TLObject.hasFlag(readInt32, 128);
-        this.has_scheduled = TLObject.hasFlag(this.flags, 256);
-        this.id = inputSerializedData.readInt64(z);
-        this.about = inputSerializedData.readString(z);
-        this.participants = rsb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.chat_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.contacts = TLObject.hasFlag(readInt32, 1);
+        this.non_contacts = TLObject.hasFlag(this.flags, 2);
+        this.groups = TLObject.hasFlag(this.flags, 4);
+        this.broadcasts = TLObject.hasFlag(this.flags, 8);
+        this.bots = TLObject.hasFlag(this.flags, 16);
+        this.exclude_muted = TLObject.hasFlag(this.flags, 2048);
+        this.exclude_read = TLObject.hasFlag(this.flags, TLObject.FLAG_12);
+        this.exclude_archived = TLObject.hasFlag(this.flags, TLObject.FLAG_13);
+        this.id = inputSerializedData.readInt32(z);
+        this.title = ndi.a(inputSerializedData.readString(z));
+        if (TLObject.hasFlag(this.flags, 33554432)) {
+            this.emoticon = inputSerializedData.readString(z);
         }
-        this.notify_settings = knc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
-            this.exported_invite = kxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.bot_info = Vector.deserialize(inputSerializedData, new une((byte) 3), z);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.pinned_msg_id = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 2048)) {
-            this.folder_id = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
-            this.call = c2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_14)) {
-            this.ttl_period = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 32768)) {
-            this.groupcall_default_join_as = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 65536)) {
-            this.theme_emoticon = inputSerializedData.readString(z);
-        }
+        byte b = 9;
+        this.pinned_peers = Vector.deserialize(inputSerializedData, new ffb(b), z);
+        this.include_peers = Vector.deserialize(inputSerializedData, new ffb(b), z);
+        this.exclude_peers = Vector.deserialize(inputSerializedData, new ffb(b), z);
     }
 }

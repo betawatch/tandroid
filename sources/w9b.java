@@ -1,49 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class w9b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qab b;
-    public final /* synthetic */ oh2 c;
+import org.telegram.messenger.a;
 
-    public /* synthetic */ w9b(qab qabVar, oh2 oh2Var, byte b) {
-        this.a = b;
-        this.b = qabVar;
-        this.c = oh2Var;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class w9b {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ y9b b;
+    public final Object c;
+    public final m8c d;
+    public Object e;
+
+    public w9b(y9b y9bVar, z8c z8cVar) {
+        this.b = y9bVar;
+        this.d = z8cVar;
+        w5g w5gVar = new w5g();
+        w5gVar.c = z8cVar.emoji;
+        w5gVar.d = (float) z8cVar.temperature_c;
+        x9b x9bVar = new x9b(this, a.b, pm.p);
+        this.c = x9bVar;
+        x9bVar.setMaxWidth(pm.q.x);
+        x9bVar.setIsVideo(false);
+        x9bVar.d(yhf.w0, w5gVar.c);
+        x9bVar.setText(w5gVar.a());
+        x9bVar.e(3, z8cVar.color);
+        x9bVar.f();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Runnable runnable;
-        byte b = this.a;
-        oh2 oh2Var = this.c;
-        qab qabVar = this.b;
-        switch (b) {
+    public final void a(boolean z) {
+        switch (this.a) {
             case 0:
-                if (!qabVar.i) {
-                    qabVar.f = oh2Var;
-                    qabVar.a();
-                    Runnable runnable2 = qabVar.e;
-                    if (runnable2 != null) {
-                        runnable2.run();
-                        break;
-                    }
-                }
+                ((x49) this.e).b(z);
                 break;
             default:
-                if (oh2Var != null) {
-                    qab.T = qabVar.b;
-                    qab.U = oh2Var;
-                }
-                if (!qabVar.i) {
-                    qabVar.f = oh2Var;
-                    if (oh2Var != null && (runnable = qabVar.e) != null) {
-                        runnable.run();
+                x9b x9bVar = (x9b) this.c;
+                if (!z) {
+                    x9bVar.O = false;
+                    x9bVar.r.J();
+                    x9bVar.s.J();
+                    break;
+                } else {
+                    x9bVar.O = true;
+                    if (!x9bVar.P) {
+                        x9bVar.r.H();
+                        break;
+                    } else {
+                        x9bVar.s.H();
                         break;
                     }
                 }
-                break;
         }
+    }
+
+    public w9b(y9b y9bVar, w8c w8cVar) {
+        this.b = y9bVar;
+        l7b l7bVar = new l7b(null);
+        this.c = l7bVar;
+        x49 x49Var = new x49(null);
+        this.e = x49Var;
+        this.d = w8cVar;
+        if (w8cVar.flipped) {
+            l7bVar.b(true, false);
+        }
+        if (w8cVar.dark) {
+            l7bVar.a();
+        }
+        x49Var.i = true;
+        x49Var.e(a69.e(w8cVar.reaction));
     }
 }

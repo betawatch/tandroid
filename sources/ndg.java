@@ -1,31 +1,24 @@
 // default package
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.IInterface;
 import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class ndg extends Binder implements IInterface {
+public final class ndg extends e4 {
+    public static final Parcelable.Creator<ndg> CREATOR = new ty6((byte) 21);
+    public final String a;
+
     public ndg(String str) {
-        attachInterface(this, str);
+        str.getClass();
+        this.a = str;
     }
 
-    public abstract boolean a(int i, Parcel parcel, Parcel parcel2, int i2);
-
-    @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i <= 16777215) {
-            parcel.enforceInterface(getInterfaceDescriptor());
-        } else if (super.onTransact(i, parcel, parcel2, i2)) {
-            return true;
-        }
-        return a(i, parcel, parcel2, i2);
-    }
-
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = c9i.r(parcel, 20293);
+        c9i.l(parcel, 1, this.a);
+        c9i.s(parcel, r);
     }
 }

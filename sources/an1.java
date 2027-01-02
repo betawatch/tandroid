@@ -1,61 +1,56 @@
 // default package
 
-import android.content.SharedPreferences;
-import org.telegram.ui.Dictation.DictationAsr;
+import android.content.Context;
+import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class an1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ an1(boolean[] zArr, byte b) {
-        this.a = b;
-        this.b = zArr;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ an1(ku1 ku1Var, int i, int i2, CharacterStyle characterStyle, nb2 nb2Var) {
+        this.d = ku1Var;
+        this.b = i;
+        this.c = i2;
+        this.e = characterStyle;
+        this.f = nb2Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        boolean[] zArr = this.b;
+        Object obj = this.f;
+        byte b2 = this.c;
+        int i = this.b;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
         switch (b) {
             case 0:
-                zArr[0] = true;
-                break;
-            case 1:
-                io3[] io3VarArr = DictationAsr.a;
-                zArr[0] = true;
-                break;
-            case 2:
-                io3[] io3VarArr2 = DictationAsr.a;
-                zArr[0] = true;
-                break;
-            case 3:
-                zArr[0] = true;
-                break;
-            case 4:
-                zArr[0] = true;
-                break;
-            case 5:
-                zArr[0] = true;
-                break;
-            case 6:
-                zArr[0] = true;
-                break;
-            case 7:
-                zArr[0] = true;
-                break;
-            case 8:
-                if (!zArr[0]) {
-                    SharedPreferences g1 = gg7.g1();
-                    g1.edit().putInt("showchattagsinfo", g1.getInt("showchattagsinfo", 3) - 1).apply();
-                    zArr[0] = true;
-                    break;
-                }
+                ku1 ku1Var = (ku1) obj3;
+                ku1Var.Gc = i;
+                ku1Var.Hc = b2;
+                ku1Var.Ic = (CharacterStyle) obj2;
+                ((nb2) obj).invalidate();
                 break;
             default:
-                zArr[0] = true;
+                vzf vzfVar = (vzf) obj;
+                pm.h3(new gmf((yzf) obj3, new uzf(((Context) obj2).getApplicationContext(), i, b2, vzfVar), vzfVar, (byte) 15));
                 break;
         }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ an1(yzf yzfVar, Context context, int i, int i2, vzf vzfVar) {
+        this.d = yzfVar;
+        this.e = context;
+        this.b = i;
+        this.c = i2;
+        this.f = vzfVar;
     }
 }

@@ -1,21 +1,34 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class krf extends trf {
-    public final /* synthetic */ urf y0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public krf(urf urfVar, Context context, boolean z, int i, wue wueVar) {
-        super(i, wueVar, context, z);
-        this.y0 = urfVar;
+public abstract class krf {
+    public boolean c(int i) {
+        return false;
     }
 
-    @Override // trf
-    public final void g(float f, int i, int i2) {
-        super.g(f, i, i2);
-        this.y0.x(f <= 0.5f ? i : i2, i < i2);
+    public abstract View d(int i);
+
+    public abstract int e();
+
+    public CharSequence g(int i) {
+        return "";
+    }
+
+    public int h(int i) {
+        return 0;
+    }
+
+    public void a(ArrayList arrayList) {
+    }
+
+    public int f(int i) {
+        return i;
+    }
+
+    public void b(View view, int i, int i2) {
     }
 }

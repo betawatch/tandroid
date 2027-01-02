@@ -1,47 +1,42 @@
 // default package
 
-import android.graphics.drawable.BitmapDrawable;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.VectorLegacy;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class wsb extends TLObject {
-    public int dc_id;
-    public int flags;
-    public boolean has_video;
-    public TLRPC.FileLocation photo_big;
-    public long photo_id;
-    public TLRPC.FileLocation photo_small;
-    public BitmapDrawable strippedBitmap;
-    public byte[] stripped_thumb;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class wsb extends rsb {
+    public wsb() {
+        this.keep_thumb_locations = true;
+    }
 
-    public static wsb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tL_chatPhoto_layer126;
-        switch (i) {
-            case TLRPC.TL_chatPhoto_layer126.constructor /* -770990276 */:
-                tL_chatPhoto_layer126 = new TLRPC.TL_chatPhoto_layer126();
-                break;
-            case xsb.constructor /* 476978193 */:
-                tL_chatPhoto_layer126 = new xsb();
-                break;
-            case 935395612:
-                tL_chatPhoto_layer126 = new ysb();
-                break;
-            case TLRPC.TL_chatPhoto_layer115.constructor /* 1197267925 */:
-                tL_chatPhoto_layer126 = new TLRPC.TL_chatPhoto_layer115();
-                break;
-            case TLRPC.TL_chatPhoto_layer127.constructor /* 1200680453 */:
-                tL_chatPhoto_layer126 = new TLRPC.TL_chatPhoto_layer127();
-                break;
-            case TLRPC.TL_chatPhoto_layer97.constructor /* 1632839530 */:
-                tL_chatPhoto_layer126 = new TLRPC.TL_chatPhoto_layer97();
-                break;
-            default:
-                tL_chatPhoto_layer126 = null;
-                break;
-        }
-        return (wsb) TLObject.TLdeserialize("ChatPhoto", tL_chatPhoto_layer126, inputSerializedData, i, z);
+    @Override // rsb, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
+        this.date = inputSerializedData.readInt32(z);
+        this.mime_type = inputSerializedData.readString(z);
+        this.size = inputSerializedData.readInt32(z);
+        this.thumbs = VectorLegacy.ofSingle(qnc.a(inputSerializedData, inputSerializedData.readInt32(z), z));
+        this.dc_id = inputSerializedData.readInt32(z);
+        this.version = inputSerializedData.readInt32(z);
+        this.attributes = Vector.deserialize(inputSerializedData, new fce((byte) 18), z);
+        gci.a(this);
+    }
+
+    @Override // rsb, org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2027738169);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt64(this.access_hash);
+        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeString(this.mime_type);
+        outputSerializedData.writeInt32((int) this.size);
+        this.thumbs.get(0).serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.dc_id);
+        outputSerializedData.writeInt32(this.version);
+        Vector.serialize(outputSerializedData, this.attributes);
     }
 }

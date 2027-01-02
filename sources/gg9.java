@@ -1,74 +1,40 @@
 // default package
 
-import java.util.ArrayList;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class gg9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kg9 b;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class gg9 extends ig9 implements v63 {
-    public final k3a f;
-
-    public gg9(qq4 qq4Var, vr5 vr5Var, k3a k3aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        super(qq4Var, vr5Var, k3aVar, arrayList, arrayList2, arrayList3);
-        this.f = k3aVar;
+    public /* synthetic */ gg9(kg9 kg9Var, byte b) {
+        this.a = b;
+        this.b = kg9Var;
     }
 
-    @Override // v63
-    public final boolean F() {
-        return this.f.j();
-    }
-
-    @Override // v63
-    public final long a(long j) {
-        return this.f.h(j);
-    }
-
-    @Override // v63
-    public final long g0() {
-        return this.f.d;
-    }
-
-    @Override // v63
-    public final long m(long j, long j2) {
-        return this.f.f(j, j2);
-    }
-
-    @Override // v63
-    public final long n(long j, long j2) {
-        return this.f.d(j, j2);
-    }
-
-    @Override // v63
-    public final long o(long j, long j2) {
-        k3a k3aVar = this.f;
-        if (k3aVar.f != null) {
-            return -9223372036854775807L;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        kg9 kg9Var = this.b;
+        switch (b) {
+            case 0:
+                zi9 zi9Var = kg9Var.P2;
+                if (zi9Var != null && kg9Var.j2 != null) {
+                    kg9Var.Q2 = true;
+                    zi9Var.b().a.m(false);
+                    try {
+                        kg9Var.performHapticFeedback(0);
+                    } catch (Exception unused) {
+                    }
+                    ((rh9) kg9Var.j2).a(kg9Var, kg9Var.P2, true);
+                    break;
+                }
+                break;
+            case 1:
+                kg9Var.L();
+                break;
+            default:
+                kg9Var.Q();
+                break;
         }
-        long c = k3aVar.c(j, j2) + k3aVar.d(j, j2);
-        return (k3aVar.f(c, j) + k3aVar.h(c)) - k3aVar.i;
-    }
-
-    @Override // v63
-    public final long q0(long j) {
-        return this.f.e(j);
-    }
-
-    @Override // v63
-    public final n79 r(long j) {
-        return this.f.i(this, j);
-    }
-
-    @Override // v63
-    public final long r0(long j, long j2) {
-        return this.f.c(j, j2);
-    }
-
-    @Override // v63
-    public final long y(long j, long j2) {
-        return this.f.g(j, j2);
-    }
-
-    @Override // ig9
-    public final v63 c() {
-        return this;
     }
 }

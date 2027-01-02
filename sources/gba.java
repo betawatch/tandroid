@@ -1,39 +1,30 @@
 // default package
 
-import android.net.Uri;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class gba {
-    public long A;
-    public int B;
-    public Uri a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public TLRPC.Photo g;
-    public int h;
-    public ArrayList i;
-    public ArrayList j;
-    public bmf k;
-    public hs6 l;
-    public pmb m;
-    public HashMap n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public boolean r;
-    public boolean s;
-    public boolean t;
-    public boolean u;
-    public dbd v;
-    public long w;
-    public boolean x;
-    public ds6 y;
-    public long z;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class gba extends yef {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        yef.h(new gba());
+    }
+
+    @Override // yef
+    public final void b(View view, zef zefVar, boolean z, jgf jgfVar, ogf ogfVar) {
+        Object obj = zefVar.H;
+        if (obj instanceof zt8) {
+            zt8 zt8Var = (zt8) obj;
+            ((iba) view).b(zefVar.m, zt8Var.d, zt8Var.e, z);
+        } else if (obj instanceof ed7) {
+            ((iba) view).a(zefVar.m, ((ed7) obj).b, true, z);
+        }
+    }
+
+    @Override // yef
+    public final View d(Context context, a89 a89Var, int i, ave aveVar) {
+        return new iba(context);
+    }
 }

@@ -1,147 +1,167 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Bitmap;
+import android.util.SparseArray;
+import android.view.Surface;
+import java.util.List;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class pka extends qb9 {
-    public final Context c;
-    public final ArrayList d = new ArrayList();
-    public boolean e;
-    public boolean f;
-    public boolean h;
-    public int n;
-    public final /* synthetic */ tla r;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class pka implements dnf {
+    public final Context a;
+    public final rmf b;
+    public final nl2 c;
+    public final cnf d;
+    public final Executor e;
+    public final boolean f;
+    public tmf g;
+    public pdb h;
+    public xp5 i;
+    public boolean j;
+    public volatile boolean k;
+    public int l;
 
-    public pka(tla tlaVar, Context context) {
-        this.r = tlaVar;
-        this.c = context;
+    public pka(Context context, rmf rmfVar, nl2 nl2Var, cnf cnfVar, Executor executor, boolean z) {
+        this.a = context;
+        this.b = rmfVar;
+        this.c = nl2Var;
+        this.d = cnfVar;
+        this.e = executor;
+        sn4 sn4Var = xp5.b;
+        this.i = da9.e;
+        this.f = z;
+        this.l = -1;
     }
 
-    @Override // qb9
-    public final boolean D(rc9 rc9Var) {
-        int i = rc9Var.f;
-        return i == 14 || i == 25;
-    }
-
-    public final void E(long j) {
-        e eVar = this.r.k1;
-        if (this.e) {
-            return;
-        }
-        r9e r9eVar = new r9e();
-        w7c s1 = eVar.getMessagesController().s1(F());
-        r9eVar.user_id = s1;
-        if (s1 instanceof y7c) {
-            return;
-        }
-        r9eVar.limit = 100;
-        r9eVar.max_id = j;
-        this.e = true;
-        f();
-        this.n = eVar.getConnectionsManager().sendRequest(r9eVar, new oka(this, (byte) 0));
-        eVar.getConnectionsManager().bindRequestToGuid(this.n, eVar.getClassGuid());
-    }
-
-    public final long F() {
-        tla tlaVar = this.r;
-        long j = tlaVar.c1;
-        return nth.B(j) ? tlaVar.k1.getMessagesController().c1(Integer.valueOf((int) (j & 4294967295L))).user_id : j;
-    }
-
-    public final boolean G() {
-        s8d b2;
-        return (this.d.isEmpty() || (b2 = this.r.k1.getMessagesController().b2(Long.valueOf(F()))) == null || b2.bot || b2.self || iif.z(b2)) ? false : true;
-    }
-
-    @Override // vb9
-    public final int b() {
-        ArrayList arrayList = this.d;
-        if (arrayList.isEmpty() && !this.e) {
-            return 1;
-        }
-        int size = arrayList.size();
-        if (arrayList.isEmpty()) {
-            return size;
-        }
-        if (G()) {
-            size++;
-        }
-        return !this.h ? size + 1 : size;
-    }
-
-    @Override // vb9
-    public final int d(int i) {
-        ArrayList arrayList = this.d;
-        if (arrayList.isEmpty() && !this.e) {
-            return 15;
-        }
-        if (G()) {
-            if (i == 0) {
-                return 25;
-            }
-            i--;
-        }
-        return i < arrayList.size() ? 14 : 16;
-    }
-
-    @Override // vb9
-    public final void t(rc9 rc9Var, int i) {
-        int i2 = rc9Var.f;
-        View view = rc9Var.a;
-        if (i2 != 14) {
-            if (i2 == 25 && (view instanceof kn6)) {
-                ((kn6) view).b(R.drawable.msg_groups_create, 5, rf6.a0(null, null, 2131751668, iif.k(this.r.k1.getMessagesController().b2(Long.valueOf(F())), true)), true);
+    @Override // dnf
+    public final void e() {
+        tmf tmfVar = this.g;
+        tmfVar.getClass();
+        ce3 ce3Var = (ce3) tmfVar;
+        ub9 ub9Var = ce3Var.v;
+        if (ub9Var == null) {
+            o4g.c("Replaying when enableReplayableCache is set to false");
+        } else {
+            if (ub9Var.j == 0) {
                 return;
             }
-            return;
-        }
-        if (view instanceof f09) {
-            f09 f09Var = (f09) view;
-            if (G()) {
-                i--;
-            }
-            ArrayList arrayList = this.d;
-            f09Var.v((iqb) arrayList.get(i), null, null, null, false, false);
-            f09Var.P = (i == arrayList.size() - 1 && this.h) ? false : true;
+            ce3Var.g.f(new vd3(ce3Var, (byte) 0), true);
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // vb9
-    public final rc9 x(ViewGroup viewGroup, int i) {
-        f09 f09Var;
-        tla tlaVar = this.r;
-        wue wueVar = tlaVar.u1;
-        Context context = this.c;
-        if (i == 14) {
-            f09 f09Var2 = new f09(context, wueVar);
-            f09Var2.I0 = true;
-            f09Var = f09Var2;
-        } else {
-            if (i == 15) {
-                pj G = tla.G(6, tlaVar.c1, wueVar, context);
-                G.setLayoutParams(new dc9(-1, -1));
-                return new bb9(G);
-            }
-            if (i != 25) {
-                zm4 zm4Var = new zm4(context, wueVar);
-                zm4Var.setIsSingleCell(true);
-                zm4Var.x = false;
-                zm4Var.setViewType(1);
-                f09Var = zm4Var;
-            } else {
-                kn6 kn6Var = new kn6(context, wueVar);
-                kn6Var.a(ave.p6, ave.o6);
-                kn6Var.setTextLeft(pm.C);
-                f09Var = kn6Var;
-            }
+    @Override // dnf
+    public final void flush() {
+        this.g.getClass();
+        ((ce3) this.g).e();
+    }
+
+    @Override // dnf
+    public final boolean g(int i) {
+        this.g.getClass();
+        return ((ce3) this.g).g();
+    }
+
+    @Override // dnf
+    public final int h(int i) {
+        this.g.getClass();
+        kq2 kq2Var = (kq2) ((ce3) this.g).f.j;
+        if (kq2Var != null) {
+            return kq2Var.g();
         }
-        return zo6.j(f09Var, f09Var, -1, -2);
+        return 0;
+    }
+
+    @Override // dnf
+    public final void i(List list) {
+        this.i = xp5.q(list);
+    }
+
+    @Override // dnf
+    public final void j(int i) {
+        d7i.q(this.g == null && !this.j);
+        d7i.p("This VideoGraph supports only one input.", this.l == -1);
+        this.l = i;
+        tmf a = this.b.a(this.a, this.c, this.f, new mg2(this));
+        this.g = a;
+        pdb pdbVar = this.h;
+        if (pdbVar != null) {
+            ((ce3) a).j(pdbVar);
+        }
+    }
+
+    @Override // dnf
+    public final Surface k(int i) {
+        this.g.getClass();
+        SparseArray sparseArray = (SparseArray) ((ce3) this.g).f.h;
+        String str = ojf.a;
+        d7i.q(sparseArray.indexOfKey(1) >= 0);
+        return ((vr5) sparseArray.get(1)).a.f();
+    }
+
+    @Override // dnf
+    public final void l(long j) {
+        this.g.getClass();
+        ce3 ce3Var = (ce3) this.g;
+        d7i.p("Calling this method is not allowed when renderFramesAutomatically is enabled", !ce3Var.j);
+        ce3Var.g.g(new od3(ce3Var, j, (byte) 1));
+    }
+
+    @Override // dnf
+    public final void m(int i, int i2, wo4 wo4Var, List list, long j) {
+        this.g.getClass();
+        tmf tmfVar = this.g;
+        vp5 vp5Var = new vp5(4);
+        vp5Var.d(list);
+        vp5Var.d(this.i);
+        ((ce3) tmfVar).h(i2, j, wo4Var, vp5Var.g());
+    }
+
+    @Override // dnf
+    public final void n(kfi kfiVar) {
+        d7i.e("SingleInputVideoGraph does not use VideoCompositor, and therefore cannot apply VideoCompositorSettings", kfiVar.equals(kfi.d));
+    }
+
+    @Override // dnf
+    public final boolean o(int i, Bitmap bitmap, ys2 ys2Var) {
+        this.g.getClass();
+        return ((ce3) this.g).f(bitmap, ys2Var);
+    }
+
+    @Override // dnf
+    public final boolean p() {
+        return this.k;
+    }
+
+    @Override // dnf
+    public final void q(pdb pdbVar) {
+        this.h = pdbVar;
+        tmf tmfVar = this.g;
+        if (tmfVar != null) {
+            ((ce3) tmfVar).j(pdbVar);
+        }
+    }
+
+    @Override // dnf
+    public final void r(int i) {
+        this.g.getClass();
+        ((ce3) this.g).k();
+    }
+
+    @Override // dnf
+    public final void release() {
+        if (this.j) {
+            return;
+        }
+        tmf tmfVar = this.g;
+        if (tmfVar != null) {
+            ((ce3) tmfVar).i();
+        }
+        this.j = true;
+    }
+
+    @Override // dnf
+    public final void f() {
     }
 }

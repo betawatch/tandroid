@@ -1,16 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class nr9 {
-    public final long a;
-    public long b = 0;
-    public final boolean c;
-    public final xad d;
+    public static final String c;
+    public static final String d;
+    public final String a;
+    public final int b;
 
-    public nr9(long j, boolean z, xad xadVar) {
-        this.a = j;
-        this.c = z;
-        this.d = xadVar;
+    static {
+        String str = ojf.a;
+        c = "0";
+        d = "1";
+    }
+
+    public nr9(String str, int i) {
+        this.a = str;
+        this.b = i;
     }
 }

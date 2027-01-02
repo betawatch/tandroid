@@ -1,47 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ek6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fk6 b;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public /* synthetic */ ek6(fk6 fk6Var, byte b) {
-        this.a = b;
-        this.b = fk6Var;
-    }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class ek6 extends e4 {
+    public static final Parcelable.Creator<ek6> CREATOR = new tuh((byte) 10);
+    public String a;
+    public fk6 b;
+    public rye c;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        fk6 fk6Var = this.b;
-        switch (b) {
-            case 0:
-                gk6 gk6Var = fk6Var.d;
-                if (fk6Var.b) {
-                    boolean z = gk6Var.Q;
-                    a79 a79Var = gk6Var.P;
-                    aj1 aj1Var = gk6Var.n;
-                    if (z && System.currentTimeMillis() - fk6Var.a >= 10000) {
-                        aj1Var.setAnimation(a79Var);
-                        a79Var.J(0, false, false);
-                        a79Var.v0 = new ek6(fk6Var, (byte) 1);
-                        aj1Var.d();
-                        fk6Var.a = System.currentTimeMillis();
-                    }
-                    aj1Var.postDelayed(fk6Var.c, 1000L);
-                    break;
-                }
-                break;
-            case 1:
-                pm.h3(new ek6(fk6Var, (byte) 2));
-                break;
-            default:
-                gk6 gk6Var2 = fk6Var.d;
-                a79 a79Var2 = gk6Var2.O;
-                a79Var2.J(0, false, false);
-                gk6Var2.n.setAnimation(a79Var2);
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9i.r(parcel, 20293);
+        c9i.l(parcel, 2, this.a);
+        c9i.k(parcel, 3, this.b, i);
+        c9i.k(parcel, 5, this.c, i);
+        c9i.s(parcel, r);
     }
 }

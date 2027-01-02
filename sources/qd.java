@@ -7,31 +7,31 @@ import java.util.ArrayList;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.SerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public abstract class qd {
     public static final LongSparseArray a = new LongSparseArray();
     public static final LongSparseArray b = new LongSparseArray();
 
-    public static ikb a(int i, lzb lzbVar) {
-        if (lzbVar == null) {
+    public static afb a(int i, qxb qxbVar) {
+        if (qxbVar == null) {
             return null;
         }
-        ArrayList arrayList = gg7.w1(i).U1().b;
+        ArrayList arrayList = rd7.w1(i).U1().b;
         int size = arrayList.size();
         int i2 = 0;
         while (i2 < size) {
             Object obj = arrayList.get(i2);
             i2++;
-            ikb ikbVar = (ikb) obj;
-            if ((lzbVar instanceof nzb) && (ikbVar instanceof kkb) && ((nzb) lzbVar).id == ((kkb) ikbVar).id) {
-                return ikbVar;
+            afb afbVar = (afb) obj;
+            if ((qxbVar instanceof sxb) && (afbVar instanceof cfb) && ((sxb) qxbVar).id == ((cfb) afbVar).id) {
+                return afbVar;
             }
-            if ((lzbVar instanceof pzb) && (ikbVar instanceof kkb) && TextUtils.equals(((pzb) lzbVar).slug, ((kkb) ikbVar).slug)) {
-                return ikbVar;
+            if ((qxbVar instanceof uxb) && (afbVar instanceof cfb) && TextUtils.equals(((uxb) qxbVar).slug, ((cfb) afbVar).slug)) {
+                return afbVar;
             }
-            if ((lzbVar instanceof mzb) && (ikbVar instanceof lkb) && TextUtils.equals(((mzb) lzbVar).tone, ((lkb) ikbVar).tone)) {
-                return ikbVar;
+            if ((qxbVar instanceof rxb) && (afbVar instanceof dfb) && TextUtils.equals(((rxb) qxbVar).tone, ((dfb) afbVar).tone)) {
+                return afbVar;
             }
         }
         return null;
@@ -42,34 +42,34 @@ public abstract class qd {
         if (j == 0) {
             return null;
         }
-        if (!nth.B(j)) {
-            cw6 e0 = cw6.e0(i);
+        if (!pth.B(j)) {
+            ut6 e0 = ut6.e0(i);
             e0.l();
-            kzb kzbVar = (kzb) e0.u1.f(j);
-            if (kzbVar != null) {
+            pxb pxbVar = (pxb) e0.u1.f(j);
+            if (pxbVar != null) {
                 pd pdVar2 = new pd();
-                pdVar2.c = TextUtils.isEmpty(kzbVar.to_lang) ? null : kzbVar.to_lang;
-                lzb d = d(kzbVar.tone);
+                pdVar2.c = TextUtils.isEmpty(pxbVar.to_lang) ? null : pxbVar.to_lang;
+                qxb d = d(pxbVar.tone);
                 pdVar2.d = d;
-                pdVar2.b = kzbVar.emojify;
+                pdVar2.b = pxbVar.emojify;
                 pdVar2.f = pdVar2.c == null ? 1 : 0;
-                ikb a2 = a(i, d);
+                afb a2 = a(i, d);
                 String str = (a2 == null || TextUtils.isEmpty(a2.title)) ? null : a2.title;
                 String str2 = pdVar2.c;
                 if (str2 != null) {
-                    String A0 = paf.A0(paf.H0(str2, null, null));
+                    String B0 = qaf.B0(qaf.H0(str2, null, null));
                     if (str != null) {
-                        A0 = zo6.o(str, " ", A0);
+                        B0 = tm6.p(str, " ", B0);
                     }
-                    pdVar2.e = A0;
+                    pdVar2.e = B0;
                 } else {
                     if (str == null) {
-                        str = rf6.M0(2131754960, null);
+                        str = md6.M0(2131754960, null);
                     }
                     pdVar2.e = str;
                 }
                 if (pdVar2.b) {
-                    pdVar2.e = c50.k(new StringBuilder(), pdVar2.e, " + Emoji");
+                    pdVar2.e = b50.k(new StringBuilder(), pdVar2.e, " + Emoji");
                 }
                 return pdVar2;
             }
@@ -92,7 +92,7 @@ public abstract class qd {
                     pdVar.c = serializedData.readBool(false) ? serializedData.readString(false) : null;
                     pdVar.e = serializedData.readString(false);
                     if (serializedData.readBool(false)) {
-                        pdVar.d = lzb.a(serializedData, serializedData.readInt32(false), false);
+                        pdVar.d = qxb.a(serializedData, serializedData.readInt32(false), false);
                     }
                     serializedData.cleanup();
                 } catch (Throwable unused) {
@@ -107,7 +107,7 @@ public abstract class qd {
         if (pdVar == null) {
             return null;
         }
-        if (pdVar.a || nth.B(j)) {
+        if (pdVar.a || pth.B(j)) {
             return pdVar;
         }
         return null;
@@ -117,18 +117,18 @@ public abstract class qd {
         return i + "_" + j;
     }
 
-    public static lzb d(lzb lzbVar) {
-        if (((lzbVar instanceof mzb) && TextUtils.isEmpty(((mzb) lzbVar).tone)) || (lzbVar instanceof ozb)) {
+    public static qxb d(qxb qxbVar) {
+        if (((qxbVar instanceof rxb) && TextUtils.isEmpty(((rxb) qxbVar).tone)) || (qxbVar instanceof txb)) {
             return null;
         }
-        return lzbVar;
+        return qxbVar;
     }
 
     public static void e(int i, long j, pd pdVar) {
-        kzb kzbVar;
+        pxb pxbVar;
         if (j != 0) {
             byte b2 = 0;
-            boolean z = pdVar != null && (pdVar.a || nth.B(j));
+            boolean z = pdVar != null && (pdVar.a || pth.B(j));
             pd pdVar2 = z ? pdVar : null;
             LongSparseArray longSparseArray = a;
             LongSparseArray longSparseArray2 = b;
@@ -142,9 +142,9 @@ public abstract class qd {
                     SerializedData serializedData = new SerializedData();
                     serializedData.writeInt32(1);
                     serializedData.writeInt32(pdVar2.f);
-                    serializedData.writeBool(pdVar2.a);
-                    serializedData.writeBool(pdVar2.b);
-                    serializedData.writeBool(pdVar2.c != null);
+                    tm6.c(serializedData, pdVar2.a);
+                    tm6.c(serializedData, pdVar2.b);
+                    tm6.c(serializedData, pdVar2.c != null);
                     String str = pdVar2.c;
                     if (str != null) {
                         serializedData.writeString(str);
@@ -154,8 +154,8 @@ public abstract class qd {
                         str2 = "";
                     }
                     serializedData.writeString(str2);
-                    lzb d = d(pdVar2.d);
-                    serializedData.writeBool(d != null);
+                    qxb d = d(pdVar2.d);
+                    tm6.c(serializedData, d != null);
                     if (d != null) {
                         d.serializeToStream(serializedData);
                     }
@@ -163,33 +163,33 @@ public abstract class qd {
                     serializedData.cleanup();
                 }
             }
-            if (nth.B(j)) {
+            if (pth.B(j)) {
                 return;
             }
-            cw6 e0 = cw6.e0(i);
+            ut6 e0 = ut6.e0(i);
             if (pdVar == null || z) {
-                kzbVar = null;
+                pxbVar = null;
             } else {
-                kzbVar = new kzb();
-                kzbVar.tone = d(pdVar.d);
-                kzbVar.to_lang = TextUtils.isEmpty(pdVar.c) ? null : pdVar.c;
-                kzbVar.emojify = pdVar.b;
+                pxbVar = new pxb();
+                pxbVar.tone = d(pdVar.d);
+                pxbVar.to_lang = TextUtils.isEmpty(pdVar.c) ? null : pdVar.c;
+                pxbVar.emojify = pdVar.b;
             }
-            if (nth.B(j)) {
+            if (pth.B(j)) {
                 return;
             }
-            h4c n1 = e0.getMessagesController().n1(j);
+            r2c n1 = e0.getMessagesController().n1(j);
             e0.l();
-            kzb kzbVar2 = (kzb) e0.u1.f(j);
-            kzb kzbVar3 = cw6.B0(kzbVar) ? null : kzbVar;
-            if (cw6.k(kzbVar2, kzbVar3)) {
+            pxb pxbVar2 = (pxb) e0.u1.f(j);
+            pxb pxbVar3 = ut6.B0(pxbVar) ? null : pxbVar;
+            if (ut6.k(pxbVar2, pxbVar3)) {
                 return;
             }
-            e0.H1(j, kzbVar3);
-            e0e e0eVar = new e0e();
-            e0eVar.peer = n1;
-            e0eVar.style = kzbVar3;
-            e0.getConnectionsManager().sendRequestTyped(e0eVar, new mc(b2), new pn3(e0, j, kzbVar3, kzbVar2));
+            e0.H1(j, pxbVar3);
+            j0e j0eVar = new j0e();
+            j0eVar.peer = n1;
+            j0eVar.style = pxbVar3;
+            e0.getConnectionsManager().sendRequestTyped(j0eVar, new mc(b2), new hm3(e0, j, pxbVar3, pxbVar2));
         }
     }
 }

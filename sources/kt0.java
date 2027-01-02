@@ -1,93 +1,39 @@
 // default package
 
-import android.content.DialogInterface;
-import android.view.View;
-import com.google.android.gms.tasks.CancellationTokenSource;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.web.HttpGetFileTask;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kt0 implements DialogInterface.OnCancelListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class kt0 implements fq7 {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ fq7[] b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ gt0 d;
 
-    public /* synthetic */ kt0(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public kt0(long j, fq7[] fq7VarArr, int i, gt0 gt0Var) {
+        this.a = j;
+        this.b = fq7VarArr;
+        this.c = i;
+        this.d = gt0Var;
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((rg7) obj).run();
-                break;
-            case 1:
-                ((HttpGetFileTask) obj).cancel(true);
-                break;
-            case 2:
-                wu1 wu1Var = (wu1) obj;
-                wu1Var.C9 = true;
-                wu1Var.A9 = 0;
-                wu1Var.Ac = 0;
-                wu1Var.g5 = 0;
-                wu1Var.Y7();
-                wu1Var.Gc(false);
-                break;
-            case 3:
-                ((s12) obj).C0();
-                break;
-            case 4:
-                ((View) obj).setTag(null);
-                break;
-            case 5:
-                ((i72) obj).d.C0();
-                break;
-            case 6:
-                u92 u92Var = (u92) obj;
-                u92Var.R0 = false;
-                u92Var.b = null;
-                u92Var.S0 = false;
-                break;
-            case 7:
-                ((wa2) obj).n = null;
-                break;
-            case 8:
-                np2 np2Var = (np2) obj;
-                ConnectionsManager.getInstance(np2Var.d).cancelRequest(np2Var.r, true);
-                np2Var.q = null;
-                np2Var.r = 0;
-                break;
-            case 9:
-                ((k43) obj).M = false;
-                break;
-            case 10:
-                ((q85) obj).c("AUTH_CANCELED");
-                break;
-            case 11:
-                ((p96) obj).b();
-                break;
-            case 12:
-                ((CancellationTokenSource) obj).cancel();
-                break;
-            case 13:
-                ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                ((AtomicBoolean) obj).set(true);
-                break;
-            case 14:
-                as6 as6Var = (as6) obj;
-                as6Var.f = true;
-                as6Var.x.set(true);
-                break;
-            default:
-                ((d5g) obj).run();
-                break;
+    @Override // fq7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        xj6 xj6Var;
+        int i3 = jq7.y0;
+        if (i != i3 || (xj6Var = (xj6) objArr[0]) == null) {
+            return;
+        }
+        long j = this.a;
+        if (xj6Var.d(j)) {
+            xcd xcdVar = (xcd) xj6Var.f(j);
+            fq7[] fq7VarArr = this.b;
+            if (fq7VarArr[0] != null) {
+                jq7.f(this.c).n(fq7VarArr[0], i3);
+                fq7VarArr[0] = null;
+            }
+            if (!(xcdVar instanceof hdd)) {
+                xcdVar = null;
+            }
+            this.d.a(xcdVar);
         }
     }
 }

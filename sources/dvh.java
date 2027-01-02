@@ -1,13 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class dvh extends xcg {
-    public final /* synthetic */ kph b;
+public final class dvh implements vt7 {
+    public static final dvh a = new dvh();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dvh(kph kphVar) {
-        super((byte) 5, false);
-        this.b = kphVar;
-        attachInterface(this, "com.google.android.gms.clearcut.internal.IClearcutLoggerCallbacks");
+    static {
+        zlg.o(zlg.i(ovg.class, zlg.m(zlg.i(ovg.class, new jtg(1)), 2)));
+    }
+
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

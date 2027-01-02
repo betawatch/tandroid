@@ -1,27 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ip4 implements uo4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cd9 b;
+public abstract class ip4 implements qy9 {
+    public final qy9 a;
 
-    public /* synthetic */ ip4(cd9 cd9Var, byte b) {
-        this.a = b;
-        this.b = cd9Var;
+    public ip4(qy9 qy9Var) {
+        this.a = qy9Var;
     }
 
-    @Override // uo4
-    public final Object c(Object obj, hx2 hx2Var) {
-        byte b = this.a;
-        cd9 cd9Var = this.b;
-        switch (b) {
-            case 0:
-                cd9Var.a = obj;
-                throw new i1(this);
-            default:
-                cd9Var.a = obj;
-                throw new i1(this);
-        }
+    @Override // qy9
+    public final boolean d() {
+        return this.a.d();
+    }
+
+    @Override // qy9
+    public final boolean e() {
+        return this.a.e();
+    }
+
+    @Override // qy9
+    public py9 f(long j) {
+        return this.a.f(j);
+    }
+
+    @Override // qy9
+    public long h() {
+        return this.a.h();
     }
 }

@@ -2,28 +2,35 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class eed extends ced {
-    public String email;
-    public ngd sent_code;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class eed extends TLObject {
+    private int flags;
+    public boolean sensitive_can_change;
+    public boolean sensitive_enabled;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "account.emailVerifiedLogin";
+        return "account.contentSettings";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.email = inputSerializedData.readString(z);
-        this.sent_code = ngd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.sensitive_enabled = TLObject.hasFlag(readInt32, 1);
+        this.sensitive_can_change = TLObject.hasFlag(this.flags, 2);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-507835039);
-        outputSerializedData.writeString(this.email);
-        this.sent_code.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1474462241);
+        int flag = TLObject.setFlag(this.flags, 1, this.sensitive_enabled);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.sensitive_can_change);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
     }
 }

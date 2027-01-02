@@ -1,14 +1,25 @@
 // default package
 
-import android.media.MediaExtractor;
-import java.io.Closeable;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class nab implements ry5 {
+    public static final nab a = new nab();
+    public static final to8 b = new to8("kotlin.String", so8.f);
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public interface nab {
-    boolean j();
+    @Override // ry5
+    public final void b(x40 x40Var, Object obj) {
+        String str = (String) obj;
+        str.getClass();
+        x40Var.k(str);
+    }
 
-    String n();
+    @Override // ry5
+    public final Object c(gti gtiVar) {
+        return gtiVar.m();
+    }
 
-    Closeable z(MediaExtractor mediaExtractor);
+    @Override // ry5
+    public final u7a d() {
+        return b;
+    }
 }

@@ -1,43 +1,32 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.ShapeDrawable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class czf implements TextWatcher {
-    public final /* synthetic */ String[] a;
-    public final /* synthetic */ psf b;
-    public final /* synthetic */ Runnable[] c;
-    public final /* synthetic */ ul0 d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class czf extends gk3 {
+    public final ShapeDrawable K;
+    public final /* synthetic */ szf L;
 
-    public czf(String[] strArr, psf psfVar, Runnable[] runnableArr, ul0 ul0Var) {
-        this.a = strArr;
-        this.b = psfVar;
-        this.c = runnableArr;
-        this.d = ul0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public czf(szf szfVar, Context context) {
+        super(context);
+        this.L = szfVar;
+        this.K = eve.Z(pm.M(22.0f), szfVar.getThemedColor(eve.X5));
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        this.a[0] = editable.toString();
-        this.b.run();
-        Runnable[] runnableArr = this.c;
-        Runnable runnable = runnableArr[0];
-        if (runnable != null) {
-            runnable.run();
-            runnableArr[0] = null;
+    @Override // gk3, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int ceil = (int) Math.ceil(getMetadata().g.a);
+        if (ceil > 0) {
+            ShapeDrawable shapeDrawable = this.K;
+            shapeDrawable.getPaint().setColor(this.L.getThemedColor(eve.X5));
+            shapeDrawable.setBounds(0, 0, getWidth(), ceil);
+            shapeDrawable.setAlpha((int) (getMetadata().c.a * 255.0f));
+            shapeDrawable.draw(canvas);
         }
-        ul0 ul0Var = this.d;
-        pm.r(ul0Var);
-        pm.i3(ul0Var, 1000L);
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.dispatchDraw(canvas);
     }
 }

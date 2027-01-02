@@ -1,56 +1,46 @@
 // default package
 
-import android.graphics.PointF;
-import java.nio.ByteBuffer;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public interface ei4 {
-    ByteBuffer b();
+public final class ei4 {
+    public final int a;
+    public final int b;
+    public final String c;
+    public final byte d;
+    public final ihc e;
+    public TLObject f;
+    public ci4 g;
+    public boolean h;
 
-    boolean c();
+    /* JADX WARN: Multi-variable type inference failed */
+    public ei4(int i, int i2, String str) {
+        this.h = true;
+        this.a = i;
+        this.c = str;
+        this.e = null;
+        this.d = i2;
+    }
 
-    boolean e();
+    public final boolean a() {
+        byte b = this.d;
+        return b == 0 || b == 1 || b == 2 || b == 3 || b == 5;
+    }
 
-    float getBlurAngle();
+    public final boolean b(ei4 ei4Var) {
+        if (this.d != ei4Var.d) {
+            return a() && ei4Var.a();
+        }
+        return true;
+    }
 
-    float getBlurExcludeBlurSize();
-
-    PointF getBlurExcludePoint();
-
-    float getBlurExcludeSize();
-
-    int getBlurType();
-
-    float getContrastValue();
-
-    float getEnhanceValue();
-
-    float getExposureValue();
-
-    float getFadeValue();
-
-    float getGrainValue();
-
-    float getHighlightsValue();
-
-    float getSaturationValue();
-
-    float getShadowsValue();
-
-    float getSharpenValue();
-
-    float getSoftenSkinValue();
-
-    int getTintHighlightsColor();
-
-    float getTintHighlightsIntensityValue();
-
-    int getTintShadowsColor();
-
-    float getTintShadowsIntensityValue();
-
-    float getVignetteValue();
-
-    float getWarmthValue();
+    /* JADX WARN: Multi-variable type inference failed */
+    public ei4(int i, int i2, ihc ihcVar, int i3) {
+        this.h = true;
+        this.a = i;
+        this.b = i2;
+        this.e = ihcVar;
+        this.d = i3;
+    }
 }

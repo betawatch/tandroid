@@ -1,48 +1,61 @@
 // default package
 
-import java.util.ArrayList;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class fl7 extends zx5 {
-    public final long e;
-    public final ArrayList f;
-    public final ArrayList g;
+public final class fl7 {
+    public final short a;
+    public boolean b;
+    public boolean c;
+    public byte[] d;
+    public int e;
 
-    public fl7(int i, long j) {
-        super(i, (byte) 1);
-        this.e = j;
-        this.f = new ArrayList();
-        this.g = new ArrayList();
+    /* JADX WARN: Multi-variable type inference failed */
+    public fl7(int i) {
+        this.a = i;
+        byte[] bArr = new byte[jq7.O1];
+        this.d = bArr;
+        bArr[2] = 1;
     }
 
-    @Override // zx5
-    public final String toString() {
-        return zx5.e(this.b) + " leaves: " + Arrays.toString(this.f.toArray()) + " containers: " + Arrays.toString(this.g.toArray());
-    }
-
-    public final fl7 u(int i) {
-        ArrayList arrayList = this.g;
-        int size = arrayList.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            fl7 fl7Var = (fl7) arrayList.get(i2);
-            if (fl7Var.b == i) {
-                return fl7Var;
+    public final void a(int i, int i2, byte[] bArr) {
+        if (this.b) {
+            int i3 = i2 - i;
+            byte[] bArr2 = this.d;
+            int length = bArr2.length;
+            int i4 = this.e + i3;
+            if (length < i4) {
+                bArr2 = Arrays.copyOf(bArr2, i4 << 1);
+                this.d = bArr2;
             }
+            System.arraycopy(bArr, i, bArr2, this.e, i3);
+            this.e += i3;
         }
-        return null;
     }
 
-    public final gl7 v(int i) {
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            gl7 gl7Var = (gl7) arrayList.get(i2);
-            if (gl7Var.b == i) {
-                return gl7Var;
-            }
+    public final boolean b(int i) {
+        if (!this.b) {
+            return false;
         }
-        return null;
+        this.e -= i;
+        this.b = false;
+        this.c = true;
+        return true;
+    }
+
+    public final void c() {
+        this.b = false;
+        this.c = false;
+    }
+
+    public final void d(int i) {
+        d7i.q(!this.b);
+        boolean z = i == this.a;
+        this.b = z;
+        if (z) {
+            this.e = 3;
+            this.c = false;
+        }
     }
 }

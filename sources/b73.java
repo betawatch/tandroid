@@ -1,98 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import java.io.File;
+import java.util.LinkedHashSet;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class b73 {
-    public final SharedPreferences a;
-    public final rk4 b;
-    public final Object c;
-    public TaskCompletionSource d;
-    public boolean e;
-    public boolean f;
-    public Boolean g;
-    public final TaskCompletionSource h;
+public final class b73 extends k06 implements ls4 {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ w73 c;
 
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0078  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x007c  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public b73(rk4 rk4Var) {
-        Boolean bool;
-        Boolean bool2;
-        PackageManager packageManager;
-        ApplicationInfo applicationInfo;
-        Bundle bundle;
-        Object obj = new Object();
-        this.c = obj;
-        this.d = new TaskCompletionSource();
-        this.e = false;
-        this.f = false;
-        this.h = new TaskCompletionSource();
-        rk4Var.a();
-        Context context = rk4Var.a;
-        this.b = rk4Var;
-        SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.crashlytics", 0);
-        this.a = sharedPreferences;
-        if (sharedPreferences.contains("firebase_crashlytics_collection_enabled")) {
-            this.f = false;
-            bool = Boolean.valueOf(sharedPreferences.getBoolean("firebase_crashlytics_collection_enabled", true));
-        } else {
-            bool = null;
-        }
-        if (bool == null) {
-            try {
-                packageManager = context.getPackageManager();
-            } catch (PackageManager.NameNotFoundException e) {
-                Log.e("FirebaseCrashlytics", "Could not read data collection permission from manifest", e);
-            }
-            if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("firebase_crashlytics_collection_enabled")) {
-                bool2 = Boolean.valueOf(applicationInfo.metaData.getBoolean("firebase_crashlytics_collection_enabled"));
-                if (bool2 != null) {
-                    this.f = false;
-                    bool = null;
-                } else {
-                    this.f = true;
-                    bool = Boolean.valueOf(Boolean.TRUE.equals(bool2));
-                }
-            }
-            bool2 = null;
-            if (bool2 != null) {
-            }
-        }
-        this.g = bool;
-        synchronized (obj) {
-            if (a()) {
-                this.d.trySetResult(null);
-                this.e = true;
-            }
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ b73(w73 w73Var, byte b) {
+        super(0);
+        this.b = b;
+        this.c = w73Var;
     }
 
-    public final synchronized boolean a() {
-        boolean z;
-        Boolean bool = this.g;
-        if (bool != null) {
-            z = bool.booleanValue();
-        } else {
-            try {
-                z = this.b.h();
-            } catch (IllegalStateException unused) {
-                z = false;
-            }
+    @Override // ls4
+    public final Object invoke() {
+        switch (this.b) {
+            case 0:
+                return ((ce4) this.c.j.getValue()).c;
+            default:
+                zd4 zd4Var = this.c.a;
+                File canonicalFile = ((File) zd4Var.c.invoke()).getCanonicalFile();
+                synchronized (zd4.e) {
+                    String absolutePath = canonicalFile.getAbsolutePath();
+                    LinkedHashSet linkedHashSet = zd4.d;
+                    if (linkedHashSet.contains(absolutePath)) {
+                        throw new IllegalStateException(("There are multiple DataStores active for the same file: " + absolutePath + ". You should either maintain your DataStore as a singleton or confirm that there is no two DataStore's active on the same file (by confirming that the scope is cancelled).").toString());
+                    }
+                    absolutePath.getClass();
+                    linkedHashSet.add(absolutePath);
+                }
+                return new ce4(canonicalFile, zd4Var.a, (ft5) zd4Var.b.invoke(canonicalFile), new yd4(canonicalFile, (byte) 0));
         }
-        String j = c50.j("Crashlytics automatic data collection ", z ? "ENABLED" : "DISABLED", " by ", this.g == null ? "global Firebase setting" : this.f ? "firebase_crashlytics_collection_enabled manifest flag" : "API", ".");
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", j, null);
-        }
-        return z;
     }
 }

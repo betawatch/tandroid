@@ -1,23 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class z13 extends y23 {
-    public final Context e;
-    public p23 f;
-    public Executor g;
-    public CancellationSignal h;
-    public final y13 i;
+public final /* synthetic */ class z13 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a23 b;
+    public final /* synthetic */ c03 c;
 
-    public z13(Context context) {
-        context.getClass();
-        this.e = context;
-        this.i = new y13(this, new Handler(Looper.getMainLooper()), (byte) 0);
+    public /* synthetic */ z13(a23 a23Var, c03 c03Var, byte b) {
+        this.a = b;
+        this.b = a23Var;
+        this.c = c03Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        c03 c03Var = this.c;
+        a23 a23Var = this.b;
+        switch (b) {
+            case 0:
+                l13 l13Var = a23Var.f;
+                if (l13Var != null) {
+                    l13Var.B(c03Var);
+                    return;
+                } else {
+                    mt5.e("callback");
+                    throw null;
+                }
+            case 1:
+                l13 l13Var2 = a23Var.f;
+                if (l13Var2 != null) {
+                    l13Var2.B(c03Var);
+                    return;
+                } else {
+                    mt5.e("callback");
+                    throw null;
+                }
+            default:
+                l13 l13Var3 = a23Var.f;
+                if (l13Var3 != null) {
+                    l13Var3.B(c03Var);
+                    return;
+                } else {
+                    mt5.e("callback");
+                    throw null;
+                }
+        }
     }
 }

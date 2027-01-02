@@ -1,147 +1,35 @@
 // default package
 
-import android.os.Looper;
-import java.util.Map;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public class hn7 {
-    public static final Object k = new Object();
-    public final Object a = new Object();
-    public final mw9 b = new mw9();
-    public int c = 0;
-    public boolean d;
-    public volatile Object e;
-    public volatile Object f;
-    public int g;
-    public boolean h;
-    public boolean i;
-    public final bt3 j;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hn7 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eo7 b;
 
-    public hn7() {
-        Object obj = k;
-        this.f = obj;
-        this.j = new bt3(this, (byte) 26);
-        this.e = obj;
-        this.g = -1;
+    public /* synthetic */ hn7(eo7 eo7Var, byte b) {
+        this.a = b;
+        this.b = eo7Var;
     }
 
-    public static void a(String str) {
-        lt.a().getClass();
-        if (Looper.getMainLooper().getThread() == Thread.currentThread()) {
-            return;
-        }
-        une.b(zo6.o("Cannot invoke ", str, " on a background thread"));
-    }
-
-    public final void b(dd6 dd6Var) {
-        if (dd6Var.b) {
-            if (!dd6Var.e()) {
-                dd6Var.a(false);
-                return;
-            }
-            int i = dd6Var.c;
-            int i2 = this.g;
-            if (i >= i2) {
-                return;
-            }
-            dd6Var.c = i2;
-            dd6Var.a.x0(this.e);
-        }
-    }
-
-    public final void c(dd6 dd6Var) {
-        if (this.h) {
-            this.i = true;
-            return;
-        }
-        this.h = true;
-        do {
-            this.i = false;
-            if (dd6Var != null) {
-                b(dd6Var);
-                dd6Var = null;
-            } else {
-                mw9 mw9Var = this.b;
-                kw9 kw9Var = new kw9(mw9Var);
-                mw9Var.c.put(kw9Var, Boolean.FALSE);
-                while (kw9Var.hasNext()) {
-                    b((dd6) ((Map.Entry) kw9Var.next()).getValue());
-                    if (this.i) {
-                        break;
-                    }
-                }
-            }
-        } while (this.i);
-        this.h = false;
-    }
-
-    public final void d(w66 w66Var, ow7 ow7Var) {
-        Object obj;
-        a("observe");
-        if (w66Var.m().b != n66.a) {
-            cd6 cd6Var = new cd6(this, w66Var, ow7Var);
-            mw9 mw9Var = this.b;
-            jw9 c = mw9Var.c(ow7Var);
-            if (c != null) {
-                obj = c.b;
-            } else {
-                jw9 jw9Var = new jw9(ow7Var, cd6Var);
-                mw9Var.d++;
-                jw9 jw9Var2 = mw9Var.b;
-                if (jw9Var2 == null) {
-                    mw9Var.a = jw9Var;
-                    mw9Var.b = jw9Var;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, bvb bvbVar) {
+        byte b = this.a;
+        eo7 eo7Var = this.b;
+        switch (b) {
+            case 0:
+                pm.h3(new kd7(eo7Var, tLObject, (byte) 24));
+                break;
+            default:
+                if (!(tLObject instanceof k8d)) {
+                    eo7Var.getClass();
+                    break;
                 } else {
-                    jw9Var2.c = jw9Var;
-                    jw9Var.d = jw9Var2;
-                    mw9Var.b = jw9Var;
+                    eo7Var.getMessagesController().d4((k8d) tLObject, false);
+                    break;
                 }
-                obj = null;
-            }
-            dd6 dd6Var = (dd6) obj;
-            if (dd6Var == null) {
-                w66Var.m().a(cd6Var);
-            } else {
-                if (dd6Var.d(w66Var)) {
-                    return;
-                }
-                qf6.j("Cannot add the same observer with different lifecycles");
-            }
         }
-    }
-
-    public final void g(Object obj) {
-        boolean z;
-        synchronized (this.a) {
-            z = this.f == k;
-            this.f = obj;
-        }
-        if (z) {
-            lt.a().b(this.j);
-        }
-    }
-
-    public void h(ow7 ow7Var) {
-        a("removeObserver");
-        dd6 dd6Var = (dd6) this.b.g(ow7Var);
-        if (dd6Var == null) {
-            return;
-        }
-        dd6Var.c();
-        dd6Var.a(false);
-    }
-
-    public final void i(Object obj) {
-        a("setValue");
-        this.g++;
-        this.e = obj;
-        c(null);
-    }
-
-    public void e() {
-    }
-
-    public void f() {
     }
 }

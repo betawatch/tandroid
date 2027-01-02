@@ -4,33 +4,33 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class xu implements RequestDelegate {
-    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ byte a = 0;
     public final /* synthetic */ long b;
     public final /* synthetic */ int c;
-    public final /* synthetic */ ss7 d;
+    public final /* synthetic */ fq7 d;
 
-    public /* synthetic */ xu(gg7 gg7Var, long j, int i) {
-        this.d = gg7Var;
+    public /* synthetic */ xu(rd7 rd7Var, long j, int i) {
+        this.d = rd7Var;
         this.b = j;
         this.c = i;
     }
 
     @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, jxb jxbVar) {
+    public final void run(TLObject tLObject, bvb bvbVar) {
         byte b = this.a;
-        ss7 ss7Var = this.d;
+        fq7 fq7Var = this.d;
         switch (b) {
             case 0:
-                pm.h3(new bb7(ss7Var, (Object) tLObject, this.c, this.b, (byte) 2));
+                pm.h3(new o87(fq7Var, (Object) tLObject, this.c, this.b, (byte) 2));
                 break;
             default:
-                gg7 gg7Var = (gg7) ss7Var;
-                gg7Var.q5.remove(this.b + "_" + this.c);
-                if (jxbVar == null && tLObject != null) {
-                    gg7Var.d4((g8d) tLObject, false);
+                rd7 rd7Var = (rd7) fq7Var;
+                rd7Var.q5.remove(this.b + "_" + this.c);
+                if (bvbVar == null && tLObject != null) {
+                    rd7Var.d4((k8d) tLObject, false);
                     break;
                 }
                 break;

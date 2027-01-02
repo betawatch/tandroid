@@ -1,38 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class ygb extends bhb {
-    public final bhb c;
-    public final Object[][] d;
-    public final bhb[] e;
-    public final bhb f;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-    public ygb(bhb bhbVar, Object[][] objArr, bhb[] bhbVarArr, bhb bhbVar2) {
-        this.c = bhbVar;
-        this.d = objArr;
-        this.e = bhbVarArr;
-        this.f = bhbVar2;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class ygb extends xgb {
+    public final /* synthetic */ byte a;
+
+    public /* synthetic */ ygb(byte b) {
+        this.a = b;
     }
 
-    @Override // bhb
-    public final Object c(wz4 wz4Var) {
-        Object c = this.c.c(wz4Var);
-        if (c != null) {
-            int i = 0;
-            while (true) {
-                Object[][] objArr = this.d;
-                if (i >= objArr.length) {
+    @Override // xgb, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        switch (this.a) {
+            case 0:
+                this.flags = (inputSerializedData.readInt32(z) & (-10)) | 2;
+                this.geo = dwb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.period = inputSerializedData.readInt32(z);
+                if (TLObject.hasFlag(this.flags, 4)) {
+                    this.reply_markup = rqc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
                     break;
                 }
-                for (Object obj : objArr[i]) {
-                    if (bhb.b(c, obj)) {
-                        return this.e[i].c(wz4Var);
-                    }
+                break;
+            default:
+                this.flags = inputSerializedData.readInt32(z) & (-12);
+                this.geo = dwb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                if (TLObject.hasFlag(this.flags, 4)) {
+                    this.reply_markup = rqc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                    break;
                 }
-                i++;
-            }
+                break;
         }
-        return this.f.c(wz4Var);
     }
 }

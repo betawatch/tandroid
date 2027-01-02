@@ -1,30 +1,17 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public class olc extends wjc {
-    public ArrayList<wjc> items = new ArrayList<>();
-
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class olc extends mlc {
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "pageBlockSlideshow";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.items = Vector.deserialize(inputSerializedData, new une((byte) 14), z);
-        this.caption = ylc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        return "paidReactionPrivacyDefault";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(52401552);
-        Vector.serialize(outputSerializedData, this.items);
-        this.caption.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(543872158);
     }
 }

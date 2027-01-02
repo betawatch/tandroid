@@ -1,175 +1,40 @@
 // default package
 
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.m;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class u78 implements View.OnClickListener {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class u78 implements View.OnLongClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ m b;
+    public final /* synthetic */ f98 b;
 
-    public /* synthetic */ u78(m mVar, byte b) {
+    public /* synthetic */ u78(f98 f98Var, byte b) {
         this.a = b;
-        this.b = mVar;
+        this.b = f98Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // android.view.View.OnLongClickListener
+    public final boolean onLongClick(View view) {
         byte b = this.a;
-        m mVar = this.b;
+        f98 f98Var = this.b;
         switch (b) {
             case 0:
-                mVar.z0 = false;
-                mVar.p0();
-                break;
-            case 1:
-                mVar.f[0].requestFocus();
-                pm.J3(mVar.f[0]);
-                break;
-            case 2:
-                if (mVar.getParentActivity() != null) {
-                    mVar.U0(null);
+                if (!f98Var.p0(true)) {
+                    uv5 I = uv5.I(f98Var.n0.w, f98Var.f0, view);
+                    I.b(R.drawable.msg_edit, md6.M0(2131748446, null), new r78(f98Var, (byte) 6), false);
+                    I.l(R.drawable.menu_delete_paid, md6.M0(2131748445, null), new r78(f98Var, (byte) 7), f98Var.o3 > 0);
+                    I.Y(5);
+                    I.l0 = true;
+                    I.c0();
                     break;
-                }
-                break;
-            case 3:
-                m mVar2 = new m(mVar.f1, mVar.G0, mVar.R0, mVar.S0, 0, mVar.I0, mVar.K0, mVar.L0, null, mVar.B0, mVar.M0, mVar.Y0, null, mVar.v0, mVar.a1);
-                mVar2.g1 = mVar.g1;
-                mVar2.h1 = mVar.h1;
-                mVar2.X = new e88(mVar, (byte) 0);
-                mVar.presentFragment(mVar2);
-                break;
-            case 4:
-                m mVar3 = new m(mVar.f1, mVar.G0, mVar.R0, mVar.S0, 0, mVar.I0, mVar.K0, mVar.L0, null, mVar.B0, mVar.M0, mVar.Y0, null, mVar.v0, mVar.a1);
-                mVar3.g1 = mVar.g1;
-                mVar3.h1 = mVar.h1;
-                mVar3.X = new f88(mVar);
-                mVar.presentFragment(mVar3);
-                break;
-            case 5:
-                m mVar4 = new m(mVar.f1, mVar.G0, mVar.R0, mVar.S0, 0, mVar.I0, mVar.K0, mVar.L0, null, mVar.B0, mVar.M0, mVar.Y0, null, mVar.v0, mVar.a1);
-                mVar4.g1 = mVar.g1;
-                mVar4.h1 = mVar.h1;
-                mVar4.X = new g88(mVar, (byte) 0);
-                mVar.presentFragment(mVar4);
-                break;
-            case 6:
-                m mVar5 = new m(mVar.f1, mVar.G0, mVar.R0, mVar.S0, 0, mVar.I0, mVar.K0, mVar.L0, null, mVar.B0, mVar.M0, mVar.Y0, null, mVar.v0, mVar.a1);
-                mVar5.g1 = mVar.g1;
-                mVar5.h1 = mVar.h1;
-                mVar5.X = new fx6(mVar, (byte) 8);
-                mVar.presentFragment(mVar5);
-                break;
-            case 7:
-                if (!mVar.T0) {
-                    boolean z = !mVar.J;
-                    mVar.J = z;
-                    mVar.Z.setChecked(z);
-                    mVar.a0.a(mVar.J, true);
+                } else {
                     break;
-                }
-                break;
-            case 8:
-                mVar.w0();
-                break;
-            case 9:
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(mVar.getParentActivity());
-                String M0 = rf6.M0(2131743353, null);
-                if (mVar.e0.has_secure_values) {
-                    StringBuilder l = c50.l(M0, "\n\n");
-                    l.append(rf6.M0(2131743354, null));
-                    M0 = l.toString();
-                }
-                bf bfVar = alertDialog$Builder.a;
-                bfVar.X = M0;
-                bfVar.V = rf6.M0(2131743352, null);
-                alertDialog$Builder.j(rf6.M0(2131751358, null), new w78(mVar, (byte) 3));
-                alertDialog$Builder.g(rf6.M0(2131752532, null), null);
-                mVar.showDialog(bfVar);
-                TextView textView = (TextView) bfVar.d(-1);
-                if (textView != null) {
-                    bwe.X(textView, ave.k7, mVar.c1);
-                    break;
-                }
-                break;
-            case 10:
-                boolean z2 = !mVar.X0;
-                mVar.X0 = z2;
-                mVar.P.setChecked(z2);
-                break;
-            case 11:
-                boolean z3 = !mVar.Y0;
-                mVar.Y0 = z3;
-                mVar.P.setChecked(z3);
-                break;
-            case 12:
-                boolean z4 = !mVar.Y0;
-                mVar.Y0 = z4;
-                mVar.P.setChecked(z4);
-                break;
-            case 13:
-                int intValue = ((Integer) view.getTag()).intValue();
-                int i = 0;
-                while (true) {
-                    h79[] h79VarArr = mVar.h;
-                    if (i >= h79VarArr.length) {
-                        break;
-                    } else {
-                        h79VarArr[i].a(intValue == i, true);
-                        i++;
-                    }
                 }
             default:
-                mVar.T.setClickable(false);
-                try {
-                    JSONObject put = new JSONObject().put("apiVersion", 2).put("apiVersionMinor", 0);
-                    JSONObject k0 = m.k0();
-                    if (mVar.O0 == null || mVar.Q0 != null) {
-                        k0.put("tokenizationSpecification", new dj7(mVar, (byte) 4));
-                    } else {
-                        k0.put("tokenizationSpecification", new dj7(mVar, (byte) 2));
-                    }
-                    put.put("allowedPaymentMethods", new JSONArray().put(k0));
-                    JSONObject jSONObject = new JSONObject();
-                    ArrayList arrayList = new ArrayList(mVar.G0.invoice.prices);
-                    zvc zvcVar = mVar.K0;
-                    if (zvcVar != null) {
-                        arrayList.addAll(zvcVar.prices);
-                    }
-                    jSONObject.put("totalPrice", mVar.n0(arrayList));
-                    jSONObject.put("totalPriceStatus", "FINAL");
-                    if (!TextUtils.isEmpty(mVar.P0)) {
-                        jSONObject.put("countryCode", mVar.P0);
-                    }
-                    jSONObject.put("currencyCode", mVar.G0.invoice.currency);
-                    jSONObject.put("checkoutOption", "COMPLETE_IMMEDIATE_PURCHASE");
-                    put.put("transactionInfo", jSONObject);
-                    put.put("merchantInfo", new JSONObject().put("merchantName", mVar.t0));
-                    String jSONObject2 = put.toString();
-                    q78 q78Var = new q78();
-                    q78Var.r = true;
-                    z6i.i(jSONObject2, "paymentDataRequestJson cannot be null!");
-                    q78Var.s = jSONObject2;
-                    fd4 fd4Var = mVar.e;
-                    fd4Var.getClass();
-                    wqe b2 = xqe.b();
-                    b2.a = new ina(q78Var, (byte) 17);
-                    b2.c = new sa4[]{nyg.a};
-                    b2.b = true;
-                    b2.d = (char) 23707;
-                    k90.a(fd4Var.e(1, b2.a()), mVar.getParentActivity());
-                    break;
-                } catch (JSONException e) {
-                    qe4.g(e, true);
-                }
+                f98Var.p0.j(f98Var.p0(false));
+                break;
         }
+        return true;
     }
 }

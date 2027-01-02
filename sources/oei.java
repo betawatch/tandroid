@@ -1,40 +1,18 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
 public abstract class oei {
-    public static tqf a(View view, vqf vqfVar) {
-        tqf tqfVar = vqfVar.b;
-        if (tqfVar != null) {
-            return tqfVar;
+    public static long a(r18 r18Var, int i, int i2) {
+        r18Var.N(i);
+        if (r18Var.a() < 5) {
+            return -9223372036854775807L;
         }
-        View rootView = view.getRootView();
-        if (view == rootView) {
-            qf6.j("Cannot add OnPostDrawListener to root view");
-            return null;
+        int m = r18Var.m();
+        if ((8388608 & m) != 0 || ((2096896 & m) >> 8) != i2 || (m & 32) == 0 || r18Var.A() < 7 || r18Var.a() < 7 || (r18Var.A() & 16) != 16) {
+            return -9223372036854775807L;
         }
-        if (!(rootView instanceof ViewGroup)) {
-            return null;
-        }
-        ViewGroup viewGroup = (ViewGroup) rootView;
-        tqf tqfVar2 = (tqf) viewGroup.getTag(R.id.tag_view_on_post_draw_root_state);
-        if (tqfVar2 == null) {
-            bd bdVar = new bd(viewGroup.getContext(), (byte) 11);
-            tqf tqfVar3 = new tqf(bdVar);
-            viewGroup.setTag(R.id.tag_view_on_post_draw_root_state, tqfVar3);
-            if (viewGroup instanceof FrameLayout) {
-                viewGroup.addView(bdVar, new FrameLayout.LayoutParams(1, 1, 17));
-            } else {
-                viewGroup.addView(bdVar, new ViewGroup.LayoutParams(1, 1));
-            }
-            tqfVar2 = tqfVar3;
-        }
-        vqfVar.b = tqfVar2;
-        return tqfVar2;
+        r18Var.k(0, 6, new byte[6]);
+        return ((r0[0] & 255) << 25) | ((r0[1] & 255) << 17) | ((r0[2] & 255) << 9) | ((r0[3] & 255) << 1) | ((r0[4] & 255) >> 7);
     }
 }

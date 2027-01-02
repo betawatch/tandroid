@@ -3,9 +3,9 @@
 import android.net.Uri;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class av implements qjf {
+public final /* synthetic */ class av implements pjf {
     public final /* synthetic */ l a;
     public final /* synthetic */ String b;
     public final /* synthetic */ boolean[] c;
@@ -18,23 +18,23 @@ public final /* synthetic */ class av implements qjf {
         this.d = fvVar;
     }
 
-    @Override // qjf
+    @Override // pjf
     public final Object run() {
         String str = this.b;
-        if (!j4h.g(Uri.parse(str), false, this.c)) {
+        if (!i4h.g(Uri.parse(str), false, this.c)) {
             return Boolean.FALSE;
         }
         l lVar = this.a;
         fv fvVar = this.d;
         if (fvVar != null) {
-            fvVar.c = new cf2(lVar, fvVar, (byte) 27);
+            fvVar.c = new he2(lVar, fvVar, (byte) 27);
         } else {
             wx wxVar = lVar.O;
             if (wxVar != null) {
                 wxVar.a(true);
             }
         }
-        j4h.t(lVar.P, Uri.parse(str), true, true, false, fvVar, null, true, true, false, false);
+        i4h.t(lVar.P, Uri.parse(str), true, true, false, fvVar, null, true, true, false, false);
         return Boolean.TRUE;
     }
 }

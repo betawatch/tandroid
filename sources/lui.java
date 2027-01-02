@@ -1,251 +1,57 @@
 // default package
 
-import java.lang.reflect.Field;
-import java.nio.Buffer;
-import java.nio.ByteOrder;
-import java.security.AccessController;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-import libcore.io.Memory;
-import sun.misc.Unsafe;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class lui {
-    public static final Unsafe a;
-    public static final Class b;
-    public static final dhf c;
-    public static final boolean d;
-    public static final boolean e;
-    public static final long f;
-    public static final boolean g;
+public final class lui extends e4 {
+    public static final Parcelable.Creator<lui> CREATOR = new vsi((byte) 14);
+    public final xuh a;
+    public final long b;
+    public final int c;
+    public final String d;
+    public final ajh e;
+    public final boolean f;
+    public final int h;
+    public final int n;
+    public final String r;
 
-    /* JADX WARN: Removed duplicated region for block: B:22:0x014e  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x015f  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x008b  */
-    static {
-        Unsafe unsafe;
-        boolean z;
-        dhf dhfVar;
-        boolean z2;
-        Field b2;
-        dhf dhfVar2;
-        kui kuiVar = null;
-        try {
-            unsafe = (Unsafe) AccessController.doPrivileged(new ahf((byte) 6));
-        } catch (Throwable unused) {
-            unsafe = null;
-        }
-        a = unsafe;
-        int i = sqi.a;
-        b = Memory.class;
-        Class<?> cls = Long.TYPE;
-        boolean l = l(cls);
-        Class<?> cls2 = Integer.TYPE;
-        boolean l2 = l(cls2);
-        char c2 = 1;
-        byte b3 = 0;
-        if (unsafe != null) {
-            if (l) {
-                kuiVar = new kui(unsafe, c2 == true ? 1 : 0);
-            } else if (l2) {
-                kuiVar = new kui(unsafe, b3);
-            }
-        }
-        c = kuiVar;
-        if (kuiVar != null) {
-            try {
-                Class<?> cls3 = kuiVar.a.getClass();
-                cls3.getMethod("objectFieldOffset", Field.class);
-                cls3.getMethod("getLong", Object.class, cls);
-            } catch (Throwable th) {
-                Logger.getLogger(lui.class.getName()).logp(Level.WARNING, "com.google.protobuf.UnsafeUtil", "logMissingMethod", "platform method missing - proto runtime falling back to safer methods: ".concat(th.toString()));
-            }
-            if (b() != null) {
-                z = true;
-                d = z;
-                dhfVar = c;
-                if (dhfVar != null) {
-                    try {
-                        Class<?> cls4 = dhfVar.a.getClass();
-                        cls4.getMethod("objectFieldOffset", Field.class);
-                        cls4.getMethod("arrayBaseOffset", Class.class);
-                        cls4.getMethod("arrayIndexScale", Class.class);
-                        cls4.getMethod("getInt", Object.class, cls);
-                        cls4.getMethod("putInt", Object.class, cls, cls2);
-                        cls4.getMethod("getLong", Object.class, cls);
-                        cls4.getMethod("putLong", Object.class, cls, cls);
-                        cls4.getMethod("getObject", Object.class, cls);
-                        cls4.getMethod("putObject", Object.class, cls, Object.class);
-                        z2 = true;
-                    } catch (Throwable th2) {
-                        Logger.getLogger(lui.class.getName()).logp(Level.WARNING, "com.google.protobuf.UnsafeUtil", "logMissingMethod", "platform method missing - proto runtime falling back to safer methods: ".concat(th2.toString()));
-                    }
-                    e = z2;
-                    f = m(byte[].class);
-                    m(boolean[].class);
-                    a(boolean[].class);
-                    m(int[].class);
-                    a(int[].class);
-                    m(long[].class);
-                    a(long[].class);
-                    m(float[].class);
-                    a(float[].class);
-                    m(double[].class);
-                    a(double[].class);
-                    m(Object[].class);
-                    a(Object[].class);
-                    b2 = b();
-                    if (b2 != null && (dhfVar2 = c) != null) {
-                        dhfVar2.a.objectFieldOffset(b2);
-                    }
-                    g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
-                }
-                z2 = false;
-                e = z2;
-                f = m(byte[].class);
-                m(boolean[].class);
-                a(boolean[].class);
-                m(int[].class);
-                a(int[].class);
-                m(long[].class);
-                a(long[].class);
-                m(float[].class);
-                a(float[].class);
-                m(double[].class);
-                a(double[].class);
-                m(Object[].class);
-                a(Object[].class);
-                b2 = b();
-                if (b2 != null) {
-                    dhfVar2.a.objectFieldOffset(b2);
-                }
-                g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
-            }
-        }
-        z = false;
-        d = z;
-        dhfVar = c;
-        if (dhfVar != null) {
-        }
-        z2 = false;
-        e = z2;
-        f = m(byte[].class);
-        m(boolean[].class);
-        a(boolean[].class);
-        m(int[].class);
-        a(int[].class);
-        m(long[].class);
-        a(long[].class);
-        m(float[].class);
-        a(float[].class);
-        m(double[].class);
-        a(double[].class);
-        m(Object[].class);
-        a(Object[].class);
-        b2 = b();
-        if (b2 != null) {
-        }
-        g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
+    public lui(xuh xuhVar, long j, int i, String str, ajh ajhVar, boolean z, int i2, int i3, String str2) {
+        this.a = xuhVar;
+        this.b = j;
+        this.c = i;
+        this.d = str;
+        this.e = ajhVar;
+        this.f = z;
+        this.h = i2;
+        this.n = i3;
+        this.r = str2;
     }
 
-    public static void a(Class cls) {
-        if (e) {
-            c.a.arrayIndexScale(cls);
-        }
+    public final String toString() {
+        Locale locale = Locale.US;
+        return "UsageInfo[documentId=" + this.a + ", timestamp=" + this.b + ", usageType=" + this.c + ", status=" + this.n + "]";
     }
 
-    public static Field b() {
-        Field field;
-        Field field2;
-        int i = sqi.a;
-        try {
-            field = Buffer.class.getDeclaredField("effectiveDirectAddress");
-        } catch (Throwable unused) {
-            field = null;
-        }
-        if (field != null) {
-            return field;
-        }
-        try {
-            field2 = Buffer.class.getDeclaredField("address");
-        } catch (Throwable unused2) {
-            field2 = null;
-        }
-        if (field2 == null || field2.getType() != Long.TYPE) {
-            return null;
-        }
-        return field2;
-    }
-
-    public static void c(Object obj, long j, byte b2) {
-        dhf dhfVar = c;
-        long j2 = (-4) & j;
-        int i = dhfVar.a.getInt(obj, j2);
-        int i2 = ((~((int) j)) & 3) << 3;
-        dhfVar.a.putInt(obj, j2, (i & (~(ws7.d4 << i2))) | ((b2 & 255) << i2));
-    }
-
-    public static void d(Object obj, long j, byte b2) {
-        dhf dhfVar = c;
-        long j2 = (-4) & j;
-        int i = (((int) j) & 3) << 3;
-        dhfVar.a.putInt(obj, j2, (dhfVar.a.getInt(obj, j2) & (~(ws7.d4 << i))) | ((b2 & 255) << i));
-    }
-
-    public static int e(Object obj, long j) {
-        return c.a.getInt(obj, j);
-    }
-
-    public static long f(Object obj, long j) {
-        return c.a.getLong(obj, j);
-    }
-
-    public static Object g(Object obj, long j) {
-        return c.a.getObject(obj, j);
-    }
-
-    public static void h(Object obj, long j, int i) {
-        c.a.putInt(obj, j, i);
-    }
-
-    public static void i(Object obj, long j, Object obj2) {
-        c.a.putObject(obj, j, obj2);
-    }
-
-    public static /* bridge */ /* synthetic */ boolean j(Object obj, long j) {
-        return ((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) (((~j) & 3) << 3))) & ws7.d4)) != 0;
-    }
-
-    public static /* bridge */ /* synthetic */ boolean k(Object obj, long j) {
-        return ((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) ((j & 3) << 3))) & ws7.d4)) != 0;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public static boolean l(Class cls) {
-        int i = sqi.a;
-        try {
-            Class cls2 = b;
-            Class cls3 = Boolean.TYPE;
-            cls2.getMethod("peekLong", cls, cls3);
-            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
-            Class cls4 = Integer.TYPE;
-            cls2.getMethod("pokeInt", cls, cls4, cls3);
-            cls2.getMethod("peekInt", cls, cls3);
-            cls2.getMethod("pokeByte", cls, Byte.TYPE);
-            cls2.getMethod("peekByte", cls);
-            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
-            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
-            return true;
-        } catch (Throwable unused) {
-            return false;
-        }
-    }
-
-    public static int m(Class cls) {
-        if (e) {
-            return c.a.arrayBaseOffset(cls);
-        }
-        return -1;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9i.r(parcel, 20293);
+        c9i.k(parcel, 1, this.a, i);
+        c9i.q(parcel, 2, 8);
+        parcel.writeLong(this.b);
+        c9i.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        c9i.l(parcel, 4, this.d);
+        c9i.k(parcel, 5, this.e, i);
+        c9i.q(parcel, 6, 4);
+        parcel.writeInt(this.f ? 1 : 0);
+        c9i.q(parcel, 7, 4);
+        parcel.writeInt(this.h);
+        c9i.q(parcel, 8, 4);
+        parcel.writeInt(this.n);
+        c9i.l(parcel, 9, this.r);
+        c9i.s(parcel, r);
     }
 }

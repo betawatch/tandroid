@@ -2,28 +2,80 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class s2c extends g2c {
-    public y5c stargift;
-    public h4c to_id;
+public final class s2c extends TLObject {
+    public int flags;
+    public int mute_until;
+    public boolean show_previews;
+    public boolean silent;
+    public xhc sound;
+    public boolean stories_hide_sender;
+    public boolean stories_muted;
+    public xhc stories_sound;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "inputInvoiceStarGiftTransfer";
+        return "inputPeerNotifySettings";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.stargift = y5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.to_id = h4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.show_previews = inputSerializedData.readBool(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.silent = inputSerializedData.readBool(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.mute_until = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.sound = xhc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.stories_muted = inputSerializedData.readBool(z);
+        }
+        if (TLObject.hasFlag(this.flags, 128)) {
+            this.stories_hide_sender = inputSerializedData.readBool(z);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.stories_sound = xhc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1247763417);
-        this.stargift.serializeToStream(outputSerializedData);
-        this.to_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-892638494);
+        int flag = TLObject.setFlag(this.flags, 8, this.sound != null);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 256, this.stories_sound != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeBool(this.show_previews);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeBool(this.silent);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeInt32(this.mute_until);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.sound.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            outputSerializedData.writeBool(this.stories_muted);
+        }
+        if (TLObject.hasFlag(this.flags, 128)) {
+            outputSerializedData.writeBool(this.stories_hide_sender);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.stories_sound.serializeToStream(outputSerializedData);
+        }
     }
 }

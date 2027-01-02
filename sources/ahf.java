@@ -1,110 +1,122 @@
 // default package
 
-import java.lang.reflect.Field;
-import java.security.PrivilegedExceptionAction;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ahf implements PrivilegedExceptionAction {
-    public final /* synthetic */ byte a;
+public final class ahf extends chf {
+    public final /* synthetic */ byte b;
 
-    @Override // java.security.PrivilegedExceptionAction
-    public final Object run() {
-        int i = 0;
-        switch (this.a) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ahf(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
+    }
+
+    @Override // chf
+    public final boolean a(long j, Object obj) {
+        switch (this.b) {
             case 0:
-                Field[] declaredFields = Unsafe.class.getDeclaredFields();
-                int length = declaredFields.length;
-                while (i < length) {
-                    Field field = declaredFields[i];
-                    field.setAccessible(true);
-                    Object obj = field.get(null);
-                    if (Unsafe.class.isInstance(obj)) {
-                        return (Unsafe) Unsafe.class.cast(obj);
-                    }
-                    i++;
+                if (dhf.g) {
+                    break;
+                } else if (((byte) ((dhf.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & jq7.d4)) != 0) {
                 }
-                return null;
-            case 1:
-                Unsafe unsafe = hxg.a;
-                Field[] declaredFields2 = Unsafe.class.getDeclaredFields();
-                int length2 = declaredFields2.length;
-                while (i < length2) {
-                    Field field2 = declaredFields2[i];
-                    field2.setAccessible(true);
-                    Object obj2 = field2.get(null);
-                    if (Unsafe.class.isInstance(obj2)) {
-                        return (Unsafe) Unsafe.class.cast(obj2);
-                    }
-                    i++;
-                }
-                throw new NoSuchFieldError("the Unsafe");
-            case 2:
-                Field[] declaredFields3 = Unsafe.class.getDeclaredFields();
-                int length3 = declaredFields3.length;
-                while (i < length3) {
-                    Field field3 = declaredFields3[i];
-                    field3.setAccessible(true);
-                    Object obj3 = field3.get(null);
-                    if (Unsafe.class.isInstance(obj3)) {
-                        return (Unsafe) Unsafe.class.cast(obj3);
-                    }
-                    i++;
-                }
-                return null;
-            case 3:
-                Field[] declaredFields4 = Unsafe.class.getDeclaredFields();
-                int length4 = declaredFields4.length;
-                while (i < length4) {
-                    Field field4 = declaredFields4[i];
-                    field4.setAccessible(true);
-                    Object obj4 = field4.get(null);
-                    if (Unsafe.class.isInstance(obj4)) {
-                        return (Unsafe) Unsafe.class.cast(obj4);
-                    }
-                    i++;
-                }
-                return null;
-            case 4:
-                Field[] declaredFields5 = Unsafe.class.getDeclaredFields();
-                int length5 = declaredFields5.length;
-                while (i < length5) {
-                    Field field5 = declaredFields5[i];
-                    field5.setAccessible(true);
-                    Object obj5 = field5.get(null);
-                    if (Unsafe.class.isInstance(obj5)) {
-                        return (Unsafe) Unsafe.class.cast(obj5);
-                    }
-                    i++;
-                }
-                return null;
-            case 5:
-                Field[] declaredFields6 = Unsafe.class.getDeclaredFields();
-                int length6 = declaredFields6.length;
-                while (i < length6) {
-                    Field field6 = declaredFields6[i];
-                    field6.setAccessible(true);
-                    Object obj6 = field6.get(null);
-                    if (Unsafe.class.isInstance(obj6)) {
-                        return (Unsafe) Unsafe.class.cast(obj6);
-                    }
-                    i++;
-                }
-                throw new NoSuchFieldError("the Unsafe");
+                break;
             default:
-                Field[] declaredFields7 = Unsafe.class.getDeclaredFields();
-                int length7 = declaredFields7.length;
-                while (i < length7) {
-                    Field field7 = declaredFields7[i];
-                    field7.setAccessible(true);
-                    Object obj7 = field7.get(null);
-                    if (Unsafe.class.isInstance(obj7)) {
-                        return (Unsafe) Unsafe.class.cast(obj7);
-                    }
-                    i++;
+                if (dhf.g) {
+                    break;
+                } else if (((byte) ((dhf.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & jq7.d4)) != 0) {
                 }
-                return null;
+                break;
         }
+        return dhf.e(j, obj);
+    }
+
+    @Override // chf
+    public final double b(long j, Object obj) {
+        switch (this.b) {
+        }
+        return Double.longBitsToDouble(this.a.getLong(obj, j));
+    }
+
+    @Override // chf
+    public final float c(long j, Object obj) {
+        switch (this.b) {
+        }
+        return Float.intBitsToFloat(this.a.getInt(obj, j));
+    }
+
+    @Override // chf
+    public final void d(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (!dhf.g) {
+                    dhf.l(j, obj, z ? (byte) 1 : (byte) 0);
+                    break;
+                } else {
+                    dhf.k(j, obj, z ? (byte) 1 : (byte) 0);
+                    break;
+                }
+            default:
+                if (!dhf.g) {
+                    dhf.l(j, obj, z ? (byte) 1 : (byte) 0);
+                    break;
+                } else {
+                    dhf.k(j, obj, z ? (byte) 1 : (byte) 0);
+                    break;
+                }
+        }
+    }
+
+    @Override // chf
+    public final void e(long j, Object obj, byte b) {
+        switch (this.b) {
+            case 0:
+                if (!dhf.g) {
+                    dhf.l(j, obj, b);
+                    break;
+                } else {
+                    dhf.k(j, obj, b);
+                    break;
+                }
+            default:
+                if (!dhf.g) {
+                    dhf.l(j, obj, b);
+                    break;
+                } else {
+                    dhf.k(j, obj, b);
+                    break;
+                }
+        }
+    }
+
+    @Override // chf
+    public final void f(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                break;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                break;
+        }
+    }
+
+    @Override // chf
+    public final void g(Object obj, long j, float f) {
+        switch (this.b) {
+            case 0:
+                this.a.putInt(obj, j, Float.floatToIntBits(f));
+                break;
+            default:
+                this.a.putInt(obj, j, Float.floatToIntBits(f));
+                break;
+        }
+    }
+
+    @Override // chf
+    public final boolean i() {
+        byte b = this.b;
+        return false;
     }
 }

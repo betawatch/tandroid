@@ -1,59 +1,26 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class sq4 {
-    public static final int[][] c = {new int[]{21522, 0}, new int[]{20773, 1}, new int[]{24188, 2}, new int[]{23371, 3}, new int[]{17913, 4}, new int[]{16590, 5}, new int[]{20375, 6}, new int[]{19104, 7}, new int[]{30660, 8}, new int[]{29427, 9}, new int[]{32170, 10}, new int[]{30877, 11}, new int[]{26159, 12}, new int[]{25368, 13}, new int[]{27713, 14}, new int[]{26998, 15}, new int[]{5769, 16}, new int[]{5054, 17}, new int[]{7399, 18}, new int[]{6608, 19}, new int[]{1890, 20}, new int[]{597, 21}, new int[]{3340, 22}, new int[]{2107, 23}, new int[]{13663, 24}, new int[]{12392, 25}, new int[]{16177, 26}, new int[]{14854, 27}, new int[]{9396, 28}, new int[]{8579, 29}, new int[]{11994, 30}, new int[]{11245, 31}};
-    public final x54 a;
-    public final byte b;
+public final class sq4 implements rq4 {
+    public final int a;
+    public final /* synthetic */ uq4 b;
 
-    public sq4(int i) {
-        int i2 = (i >> 3) & 3;
-        if (i2 < 0 || i2 >= 4) {
-            h58.d();
-            throw null;
-        }
-        this.a = x54.e[i2];
-        this.b = (byte) (i & 7);
+    public sq4(uq4 uq4Var, int i) {
+        this.b = uq4Var;
+        this.a = i;
     }
 
-    public static sq4 a(int i, int i2) {
-        int bitCount;
-        int i3 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        int i4 = 0;
-        for (int i5 = 0; i5 < 32; i5++) {
-            int[] iArr = c[i5];
-            int i6 = iArr[0];
-            if (i6 == i || i6 == i2) {
-                return new sq4(iArr[1]);
-            }
-            int bitCount2 = Integer.bitCount(i ^ i6);
-            if (bitCount2 < i3) {
-                i4 = iArr[1];
-                i3 = bitCount2;
-            }
-            if (i != i2 && (bitCount = Integer.bitCount(i6 ^ i2)) < i3) {
-                i4 = iArr[1];
-                i3 = bitCount;
-            }
+    @Override // rq4
+    public final boolean a(ArrayList arrayList, ArrayList arrayList2) {
+        uq4 uq4Var = this.b;
+        sp4 sp4Var = uq4Var.z;
+        int i = this.a;
+        if (sp4Var == null || i >= 0 || !sp4Var.l().T(-1, 0)) {
+            return uq4Var.U(arrayList, arrayList2, i, 1);
         }
-        if (i3 <= 3) {
-            return new sq4(i4);
-        }
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof sq4)) {
-            return false;
-        }
-        sq4 sq4Var = (sq4) obj;
-        return this.a == sq4Var.a && this.b == sq4Var.b;
-    }
-
-    public final int hashCode() {
-        return (this.a.ordinal() << 3) | this.b;
+        return false;
     }
 }

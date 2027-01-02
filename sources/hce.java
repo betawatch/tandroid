@@ -1,26 +1,53 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final class hce extends TLMethod {
+    public ihc filter;
+    private int flags;
+    public int offset_date;
+    public int offset_id;
+    public r2c peer;
+    public r2c saved_peer_id;
+
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new ctd((byte) 20));
+        apd apdVar;
+        if (343859772 != i) {
+            apdVar = null;
+        } else {
+            apdVar = new apd();
+            apdVar.periods = new ArrayList<>();
+            apdVar.messages = new ArrayList<>();
+            apdVar.chats = new ArrayList<>();
+            apdVar.users = new ArrayList<>();
+        }
+        return (apd) TLObject.TLdeserialize("messages.searchResultsCalendar", apdVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.getSuggestedDialogFilters";
+        return "messages.getSearchResultsCalendar";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1566780372);
+        outputSerializedData.writeInt32(1789130429);
+        int flag = TLObject.setFlag(this.flags, 4, this.saved_peer_id != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.saved_peer_id.serializeToStream(outputSerializedData);
+        }
+        this.filter.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.offset_id);
+        outputSerializedData.writeInt32(this.offset_date);
     }
 }

@@ -1,110 +1,200 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.os.Parcelable;
+import android.os.PersistableBundle;
+import android.text.TextUtils;
+import androidx.core.graphics.drawable.IconCompat;
+import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class dia extends Drawable {
-    public final Paint a;
-    public final a79 b;
-    public final Drawable c;
-    public final wue d;
-    public int e;
-    public int f;
-    public int g;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class dia implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ ee9 c;
+    public final /* synthetic */ ShortcutInfoCompatSaverImpl d;
 
-    public dia(Context context, View view, boolean z, int i, wue wueVar) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.g = ws7.d4;
-        this.d = wueVar;
-        this.e = ave.u0(ave.Qk, wueVar);
-        this.f = ave.u0(ave.Rk, wueVar);
-        paint.setShader(new LinearGradient(0.0f, 0.0f, pm.M(56.0f), pm.M(56.0f), new int[]{this.e, this.f}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-        if (!z) {
-            this.b = null;
-            Drawable e = c50.e(context, i);
-            this.c = e;
-            e.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            return;
+    public /* synthetic */ dia(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, ArrayList arrayList, ee9 ee9Var, byte b) {
+        this.a = b;
+        this.d = shortcutInfoCompatSaverImpl;
+        this.b = arrayList;
+        this.c = ee9Var;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0035, code lost:
+    
+        if (r9 != 5) goto L21;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x009c  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00a9  */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x00b6  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x00c2  */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x0117 A[SYNTHETIC] */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        String str;
+        String str2;
+        aia aiaVar;
+        t98[] t98VarArr;
+        PersistableBundle persistableBundle;
+        byte b = this.a;
+        ee9 ee9Var = this.c;
+        ArrayList arrayList = this.b;
+        ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl = this.d;
+        switch (b) {
+            case 0:
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    String str3 = (String) obj;
+                    shortcutInfoCompatSaverImpl.b.remove(str3);
+                    f96 f96Var = (f96) shortcutInfoCompatSaverImpl.c.remove(str3);
+                    if (f96Var != null) {
+                        f96Var.cancel(false);
+                    }
+                }
+                shortcutInfoCompatSaverImpl.h(ee9Var);
+                break;
+            default:
+                int size2 = arrayList.size();
+                int i2 = 0;
+                while (i2 < size2) {
+                    Object obj2 = arrayList.get(i2);
+                    i2++;
+                    aia aiaVar2 = (aia) obj2;
+                    Set set = aiaVar2.j;
+                    if (set != null && !set.isEmpty()) {
+                        IconCompat iconCompat = aiaVar2.h;
+                        if (iconCompat != null) {
+                            int i3 = iconCompat.i();
+                            if (i3 != 1) {
+                                if (i3 == 2) {
+                                    str = shortcutInfoCompatSaverImpl.a.getResources().getResourceName(iconCompat.g());
+                                    str2 = null;
+                                    aiaVar = new aia();
+                                    aiaVar.a = aiaVar2.a;
+                                    aiaVar.b = aiaVar2.b;
+                                    Intent[] intentArr = aiaVar2.c;
+                                    aiaVar.c = (Intent[]) Arrays.copyOf(intentArr, intentArr.length);
+                                    aiaVar.d = aiaVar2.d;
+                                    aiaVar.e = aiaVar2.e;
+                                    aiaVar.f = aiaVar2.f;
+                                    aiaVar.g = aiaVar2.g;
+                                    aiaVar.h = aiaVar2.h;
+                                    aiaVar.k = aiaVar2.k;
+                                    aiaVar.l = aiaVar2.l;
+                                    aiaVar.m = aiaVar2.m;
+                                    t98VarArr = aiaVar2.i;
+                                    if (t98VarArr != null) {
+                                        aiaVar.i = (t98[]) Arrays.copyOf(t98VarArr, t98VarArr.length);
+                                    }
+                                    if (aiaVar2.j != null) {
+                                        aiaVar.j = new HashSet(aiaVar2.j);
+                                    }
+                                    persistableBundle = aiaVar2.n;
+                                    if (persistableBundle != null) {
+                                        aiaVar.n = persistableBundle;
+                                    }
+                                    aiaVar.h = null;
+                                    if (TextUtils.isEmpty(aiaVar.e)) {
+                                        ld6.l("Shortcut must have a non-empty label");
+                                        break;
+                                    } else {
+                                        Intent[] intentArr2 = aiaVar.c;
+                                        if (intentArr2 == null || intentArr2.length == 0) {
+                                            ld6.l("Shortcut must have an intent");
+                                            break;
+                                        } else {
+                                            gia giaVar = new gia(aiaVar, str, str2);
+                                            Bitmap f = str2 != null ? aiaVar2.h.f() : null;
+                                            String str4 = aiaVar2.b;
+                                            shortcutInfoCompatSaverImpl.b.put(str4, giaVar);
+                                            if (f != null) {
+                                                qt4 qt4Var = new qt4((Object) shortcutInfoCompatSaverImpl, (Parcelable) f, (Object) str2, (byte) 14);
+                                                ee9 ee9Var2 = new ee9();
+                                                shortcutInfoCompatSaverImpl.e.submit(new azg((Object) ee9Var2, (Object) qt4Var, (byte) 12));
+                                                f96 f96Var2 = (f96) shortcutInfoCompatSaverImpl.c.put(str4, ee9Var2);
+                                                if (f96Var2 != null) {
+                                                    f96Var2.cancel(false);
+                                                }
+                                                ee9Var2.b(new gy1(this, str4, ee9Var2, (byte) 3), shortcutInfoCompatSaverImpl.d);
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    break;
+                                }
+                            }
+                            str2 = new File(shortcutInfoCompatSaverImpl.g, UUID.randomUUID().toString()).getAbsolutePath();
+                            str = null;
+                            aiaVar = new aia();
+                            aiaVar.a = aiaVar2.a;
+                            aiaVar.b = aiaVar2.b;
+                            Intent[] intentArr3 = aiaVar2.c;
+                            aiaVar.c = (Intent[]) Arrays.copyOf(intentArr3, intentArr3.length);
+                            aiaVar.d = aiaVar2.d;
+                            aiaVar.e = aiaVar2.e;
+                            aiaVar.f = aiaVar2.f;
+                            aiaVar.g = aiaVar2.g;
+                            aiaVar.h = aiaVar2.h;
+                            aiaVar.k = aiaVar2.k;
+                            aiaVar.l = aiaVar2.l;
+                            aiaVar.m = aiaVar2.m;
+                            t98VarArr = aiaVar2.i;
+                            if (t98VarArr != null) {
+                            }
+                            if (aiaVar2.j != null) {
+                            }
+                            persistableBundle = aiaVar2.n;
+                            if (persistableBundle != null) {
+                            }
+                            aiaVar.h = null;
+                            if (TextUtils.isEmpty(aiaVar.e)) {
+                            }
+                        }
+                        str = null;
+                        str2 = null;
+                        aiaVar = new aia();
+                        aiaVar.a = aiaVar2.a;
+                        aiaVar.b = aiaVar2.b;
+                        Intent[] intentArr32 = aiaVar2.c;
+                        aiaVar.c = (Intent[]) Arrays.copyOf(intentArr32, intentArr32.length);
+                        aiaVar.d = aiaVar2.d;
+                        aiaVar.e = aiaVar2.e;
+                        aiaVar.f = aiaVar2.f;
+                        aiaVar.g = aiaVar2.g;
+                        aiaVar.h = aiaVar2.h;
+                        aiaVar.k = aiaVar2.k;
+                        aiaVar.l = aiaVar2.l;
+                        aiaVar.m = aiaVar2.m;
+                        t98VarArr = aiaVar2.i;
+                        if (t98VarArr != null) {
+                        }
+                        if (aiaVar2.j != null) {
+                        }
+                        persistableBundle = aiaVar2.n;
+                        if (persistableBundle != null) {
+                        }
+                        aiaVar.h = null;
+                        if (TextUtils.isEmpty(aiaVar.e)) {
+                        }
+                    }
+                }
+                shortcutInfoCompatSaverImpl.h(ee9Var);
+                break;
         }
-        a79 a79Var = new a79(R.raw.story_repost, pm.M(42.0f), pm.M(42.0f), true, null);
-        this.b = a79Var;
-        a79Var.N(view);
-        pm.i3(new sy4(a79Var, (byte) 8), 450L);
-        this.c = null;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Paint paint = this.a;
-        wue wueVar = this.d;
-        try {
-            int u0 = ave.u0(ave.Qk, wueVar);
-            int u02 = ave.u0(ave.Rk, wueVar);
-            if (u0 != this.e || u02 != this.f) {
-                this.e = u0;
-                this.f = u02;
-                paint.setShader(new LinearGradient(0.0f, 0.0f, pm.M(56.0f), pm.M(56.0f), new int[]{u0, u02}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-            }
-        } catch (Exception e) {
-            qe4.g(e, true);
-        }
-        canvas.save();
-        canvas.translate(getBounds().left, getBounds().top);
-        RectF rectF = pm.P;
-        rectF.set(0.0f, 0.0f, getBounds().width(), getBounds().height());
-        paint.setAlpha(this.g);
-        float min = (this.g / 255.0f) * (Math.min(getBounds().width(), getBounds().height()) / 2.0f);
-        canvas.drawRoundRect(rectF, min, min, paint);
-        canvas.restore();
-        Drawable drawable = this.b;
-        int M = pm.M(drawable != null ? 20.0f : 15.0f);
-        Rect rect = pm.Q;
-        rect.set(getBounds().centerX() - M, getBounds().centerY() - M, getBounds().centerX() + M, getBounds().centerY() + M);
-        if (drawable == null) {
-            drawable = this.c;
-        }
-        if (drawable != null) {
-            drawable.setBounds(rect);
-            drawable.setAlpha(this.g);
-            drawable.draw(canvas);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return pm.M(56.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return pm.M(56.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.g = i;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

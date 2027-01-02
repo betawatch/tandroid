@@ -1,66 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.graphics.RectF;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class pv8 extends sm {
-    public final /* synthetic */ ProfileActivity Z0;
+public final /* synthetic */ class pv8 implements xjf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uv8 b;
+    public final /* synthetic */ btc c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pv8(ProfileActivity profileActivity, Context context) {
-        super(context);
-        this.Z0 = profileActivity;
+    public /* synthetic */ pv8(uv8 uv8Var, btc btcVar, byte b) {
+        this.a = b;
+        this.b = uv8Var;
+        this.c = btcVar;
     }
 
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        super.setAlpha(f);
-        RectF rectF = ProfileActivity.o7;
-        this.Z0.V1();
-    }
-
-    @Override // kpa
-    public final void setTextColor(int i) {
-        int q1;
-        ProfileActivity profileActivity = this.Z0;
-        profileActivity.V5 = i;
-        int f = en2.f(profileActivity.R5, i, ave.u0(ave.s6, profileActivity.D0));
-        super.setTextColor(f);
-        hx8 hx8Var = profileActivity.U6;
-        if (hx8Var == null || hx8Var.c == (q1 = ave.q1(1.4f, ave.a(-0.02f, 0.15f, f)))) {
-            return;
-        }
-        hx8Var.c = q1;
-        hx8Var.invalidateSelf();
-    }
-
-    @Override // android.view.View
-    public final void setTranslationX(float f) {
-        super.setTranslationX(f);
-        RectF rectF = ProfileActivity.o7;
-        ProfileActivity profileActivity = this.Z0;
-        profileActivity.B2();
-        lya lyaVar = profileActivity.W;
-        if (lyaVar != null) {
-            lyaVar.setTranslationX(f - profileActivity.B2());
-        }
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        RectF rectF = ProfileActivity.o7;
-        ProfileActivity profileActivity = this.Z0;
-        if (profileActivity.W != null) {
-            pm.M(3.0f);
-            profileActivity.W.getVisibilityFactor();
-        }
-        lya lyaVar = profileActivity.W;
-        if (lyaVar != null) {
-            lyaVar.setTranslationY(f - pm.M(7.0f));
+    @Override // xjf
+    public final void a(Object obj) {
+        byte b = this.a;
+        btc btcVar = this.c;
+        uv8 uv8Var = this.b;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                uv8Var.a.e.b(new pv8(uv8Var, btcVar, b2), (String) obj);
+                break;
+            default:
+                hxc hxcVar = (hxc) obj;
+                cfa cfaVar = uv8Var.a;
+                dva dvaVar = cfaVar.e;
+                int i = hxcVar.collection_id;
+                dvaVar.getClass();
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(btcVar);
+                dvaVar.a(i, arrayList);
+                cfaVar.f(true);
+                rrf rrfVar = cfaVar.n;
+                int i2 = hxcVar.collection_id;
+                rrfVar.f(i2, cfaVar.e.f(i2) + 1);
+                e eVar = cfaVar.a;
+                if (eVar instanceof ProfileActivity) {
+                    ((ProfileActivity) eVar).H3(true);
+                }
+                cfaVar.r();
+                d41.b0(eVar).R(vci.b(btcVar.gift), pm.X2(md6.a0(null, null, 2131750273, bta.t1(btcVar.gift), hxcVar.title))).j();
+                break;
         }
     }
 }

@@ -1,683 +1,195 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.text.style.CharacterStyle;
-import android.text.style.StyleSpan;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewParent;
-import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.CheckBoxBase;
+import android.opengl.GLES20;
+import android.opengl.Matrix;
+import android.util.Size;
+import java.nio.Buffer;
+import java.nio.ByteBuffer;
+import java.nio.FloatBuffer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class bo9 implements em7 {
-    public boolean H;
-    public int I;
-    public int J;
-    public TLObject K;
-    public boolean M;
-    public a61 N;
-    public gm7 O;
-    public String P;
-    public boolean Q;
-    public ho9 R;
-    public float S;
-    public int T;
-    public float U;
-    public int V;
-    public int Y;
-    public int Z;
-    public final fp9 a;
-    public int a0;
-    public final Rect b;
-    public View b0;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class bo9 {
+    public static final float[] s = {-1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f};
+    public final int a;
+    public final int b;
     public final int c;
-    public StaticLayout d;
-    public float e;
-    public int f;
-    public int h;
-    public int n;
-    public CheckBoxBase r;
-    public float s;
-    public int w;
-    public boolean x;
-    public boolean y;
-    public final RectF L = new RectF();
-    public boolean W = true;
-    public boolean X = true;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final int j;
+    public final int k;
+    public final FloatBuffer l = b50.m(ByteBuffer.allocateDirect(32));
+    public final FloatBuffer m;
+    public final float[] n;
+    public final float[] o;
+    public final FloatBuffer[] p;
+    public final int[] q;
+    public int r;
 
-    public bo9(fp9 fp9Var, Rect rect, int i) {
-        this.a = fp9Var;
-        this.b = new Rect(rect);
-        this.c = (i - rect.left) - rect.right;
+    public bo9() {
+        FloatBuffer m = b50.m(ByteBuffer.allocateDirect(32));
+        this.m = m;
+        float[] fArr = new float[16];
+        this.n = fArr;
+        this.o = new float[8];
+        this.p = new FloatBuffer[4];
+        this.q = new int[4];
+        int d = d("#extension GL_OES_EGL_image_external : require\n#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 vTextureCoord;\nvarying vec2 vLocal;\nuniform samplerExternalOES sTexture;\nuniform float uEdge;\nuniform float uAlpha;\nuniform float uMorph;\nuniform float uRim;\nuniform sampler2D uRadii;\nfloat shapeSample(sampler2D t, float k) {\n    vec2 rg = texture2D(t, vec2((k + 0.5) / 512.0, 0.5)).rg;\n    return (rg.r * 65280.0 + rg.g * 255.0) / 65535.0;\n}\nfloat shapeRadius(sampler2D t, vec2 p) {\n    float u = fract(atan(p.y, p.x) / 6.28318531 + 1.0);\n    float x = u * 512.0 - 0.5;\n    float i = floor(x);\n    float f = x - i;\n    float r0 = shapeSample(t, i - 1.0), r1 = shapeSample(t, i), r2 = shapeSample(t, i + 1.0), r3 = shapeSample(t, i + 2.0);\n    return 0.5 * (2.0 * r1 + (r2 - r0) * f + (2.0 * r0 - 5.0 * r1 + 4.0 * r2 - r3) * f * f + (3.0 * r1 - r0 - 3.0 * r2 + r3) * f * f * f);\n}\nvoid main() {\n    vec3 c = texture2D(sTexture, vTextureCoord).rgb;\n    float a = 1.0;\n    if (uEdge > 0.0) {\n        float r = uMorph > 0.0 ? mix(1.0, shapeRadius(uRadii, vec2(vLocal.x, -vLocal.y)), uMorph) : 1.0;\n        float d = length(vLocal) / r;\n        a = 1.0 - smoothstep(1.0 - uEdge, 1.0, d);\n        float rim = smoothstep(1.0 - uEdge * 3.5, 1.0 - uEdge, d) * (1.0 - smoothstep(1.0 - uEdge, 1.0, d));\n        c = mix(c, vec3(1.0), rim * 0.17 * uRim);\n    }\n    a *= uAlpha;\n    gl_FragColor = vec4(c * a, a);\n}\n");
+        this.a = d;
+        this.c = GLES20.glGetUniformLocation(d, "uTextureMatrix");
+        this.d = GLES20.glGetUniformLocation(d, "uEdge");
+        this.e = GLES20.glGetUniformLocation(d, "uAlpha");
+        this.f = GLES20.glGetUniformLocation(d, "sTexture");
+        this.g = GLES20.glGetUniformLocation(d, "uMorph");
+        this.i = GLES20.glGetUniformLocation(d, "uRim");
+        this.h = GLES20.glGetUniformLocation(d, "uRadii");
+        int d2 = d("precision mediump float;\nvarying vec2 vTextureCoord;\nvarying vec2 vLocal;\nuniform float uAlpha;\nvoid main() {\n    float d = length(vLocal);\n    float f = 1.0 - smoothstep(0.55, 1.0, d);\n    float a = f * f * uAlpha;\n    gl_FragColor = vec4(0.0, 0.0, 0.0, a);\n}\n");
+        this.b = d2;
+        this.j = GLES20.glGetUniformLocation(d2, "uAlpha");
+        this.k = GLES20.glGetUniformLocation(d2, "uTextureMatrix");
+        Matrix.setIdentityM(fArr, 0);
+        m.put(s).position(0);
     }
 
-    public static CharSequence i0(CharSequence charSequence) {
-        if (!(charSequence instanceof Spanned)) {
-            return charSequence;
+    public static int d(String str) {
+        int n = ao9.n(35633, "uniform mat4 uTextureMatrix;\nattribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nattribute vec2 aLocal;\nvarying vec2 vTextureCoord;\nvarying vec2 vLocal;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = (uTextureMatrix * vec4(aTextureCoord.xy, 0.0, 1.0)).xy;\n    vLocal = aLocal;\n}\n");
+        int n2 = ao9.n(35632, str);
+        int glCreateProgram = GLES20.glCreateProgram();
+        GLES20.glAttachShader(glCreateProgram, n);
+        GLES20.glAttachShader(glCreateProgram, n2);
+        GLES20.glBindAttribLocation(glCreateProgram, 0, "aPosition");
+        GLES20.glBindAttribLocation(glCreateProgram, 1, "aTextureCoord");
+        GLES20.glBindAttribLocation(glCreateProgram, 2, "aLocal");
+        GLES20.glLinkProgram(glCreateProgram);
+        int[] iArr = new int[1];
+        GLES20.glGetProgramiv(glCreateProgram, 35714, iArr, 0);
+        if (iArr[0] != 0) {
+            return glCreateProgram;
         }
-        Spanned spanned = (Spanned) charSequence;
-        fte[] fteVarArr = (fte[]) spanned.getSpans(0, spanned.length(), fte.class);
-        if (fteVarArr == null || fteVarArr.length == 0) {
-            return charSequence;
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
-        Arrays.sort(fteVarArr, new yn(spanned, (byte) 2));
-        for (fte fteVar : fteVarArr) {
-            int spanStart = spanned.getSpanStart(fteVar);
-            int spanEnd = spanned.getSpanEnd(fteVar);
-            if (spanStart >= 0 && spanEnd >= 0 && spanStart <= spanEnd && spanEnd <= spannableStringBuilder.length()) {
-                String str = fteVar.a;
-                if (str == null) {
-                    str = "";
-                }
-                spannableStringBuilder.replace(spanStart, spanEnd, (CharSequence) str);
-            }
-        }
-        return spannableStringBuilder;
-    }
-
-    public static void n(SpannableStringBuilder spannableStringBuilder, ep9 ep9Var, ep9[] ep9VarArr) {
-        StaticLayout staticLayout;
-        StaticLayout staticLayout2;
-        if (ep9Var != null && (staticLayout2 = ep9Var.b) != null && !TextUtils.isEmpty(staticLayout2.getText())) {
-            spannableStringBuilder.append(i0(staticLayout2.getText()));
-            return;
-        }
-        if (ep9VarArr != null) {
-            for (ep9 ep9Var2 : ep9VarArr) {
-                if (ep9Var2 != null && (staticLayout = ep9Var2.b) != null && !TextUtils.isEmpty(staticLayout.getText())) {
-                    if (spannableStringBuilder.length() > 0 && spannableStringBuilder.charAt(spannableStringBuilder.length() - 1) != '\n') {
-                        spannableStringBuilder.append('\n');
-                    }
-                    spannableStringBuilder.append(i0(staticLayout.getText()));
-                }
-            }
-        }
-    }
-
-    public float A() {
-        return 1.0f;
-    }
-
-    public void B(int i, Rect rect) {
-        int i2 = this.b.left;
-        float f = this.S;
-        rect.set(i2, (int) f, this.c + i2, (int) (f + J()));
-    }
-
-    public int C() {
+        String glGetProgramInfoLog = GLES20.glGetProgramInfoLog(glCreateProgram);
+        GLES20.glDeleteProgram(glCreateProgram);
+        fce.b(b50.i("Unable to link PiP program: ", glGetProgramInfoLog));
         return 0;
     }
 
-    public CharSequence D() {
-        return null;
+    public final void a(FloatBuffer floatBuffer) {
+        GLES20.glEnableVertexAttribArray(0);
+        GLES20.glVertexAttribPointer(0, 2, 5126, false, 8, (Buffer) this.l);
+        floatBuffer.position(0);
+        GLES20.glEnableVertexAttribArray(1);
+        GLES20.glVertexAttribPointer(1, 2, 5126, false, 8, (Buffer) floatBuffer);
+        GLES20.glEnableVertexAttribArray(2);
+        GLES20.glVertexAttribPointer(2, 2, 5126, false, 8, (Buffer) this.m);
     }
 
-    public CharSequence E(int i) {
-        return null;
-    }
-
-    public final RectF F() {
-        fp9 fp9Var = this.a;
-        float textY = fp9Var.E.getTextY() + this.S;
-        Rect rect = this.b;
-        float f = textY + rect.top;
-        return new RectF(pm.M(4.0f) + (fp9Var.E.getTextX() - fp9Var.S), f, ((fp9Var.E.getTextX() + fp9Var.C) + fp9Var.T) - pm.M(4.0f), ((J() + f) - rect.top) - rect.bottom);
-    }
-
-    public final boolean H() {
-        TLObject tLObject = this.K;
-        if (tLObject instanceof zlc) {
-            return ((zlc) tLObject).checked;
-        }
-        if (tLObject instanceof emc) {
-            return ((emc) tLObject).checked;
-        }
-        CheckBoxBase checkBoxBase = this.r;
-        return checkBoxBase != null && checkBoxBase.q;
-    }
-
-    public int I() {
-        return 0;
-    }
-
-    public int J() {
-        Rect rect = this.b;
-        return pm.M(62.0f) + rect.top + rect.bottom;
-    }
-
-    public int K() {
-        return L();
-    }
-
-    public int L() {
-        Rect rect = this.b;
-        return rect.left + this.c + rect.right;
-    }
-
-    public kte[] M() {
-        return null;
-    }
-
-    public final boolean N(int i) {
-        return this.r != null && i == 0 && H();
-    }
-
-    public final boolean O(int i) {
-        return this.r == null || i != 0 || p();
-    }
-
-    public final boolean P(int i) {
-        return (this.r == null || i != 0) && (this instanceof ho9);
-    }
-
-    public boolean Q() {
-        return false;
-    }
-
-    public final boolean R() {
-        int indexOf;
-        fp9 fp9Var = this.a;
-        if (fp9Var.h.isEmpty() || (indexOf = fp9Var.g.indexOf(this)) < 0) {
-            return false;
-        }
-        for (int i = 0; i < fp9Var.h.size(); i++) {
-            yn9 yn9Var = (yn9) fp9Var.h.get(i);
-            if (indexOf >= yn9Var.a && indexOf <= yn9Var.b) {
-                return true;
+    public final FloatBuffer b(Size size, int i, boolean z, int i2) {
+        int height = ((((size.getHeight() + (size.getWidth() * 31)) * 31) + i) * 31) + (i2 << 1) + (z ? 1 : 0);
+        int i3 = 0;
+        while (true) {
+            FloatBuffer[] floatBufferArr = this.p;
+            int length = floatBufferArr.length;
+            int[] iArr = this.q;
+            if (i3 >= length) {
+                int i4 = this.r;
+                this.r = (i4 + 1) % floatBufferArr.length;
+                FloatBuffer j = ao9.j(size, i, z, i2);
+                floatBufferArr[i4] = j;
+                iArr[i4] = height;
+                return j;
             }
-        }
-        return false;
-    }
-
-    public final boolean T() {
-        ho9 ho9Var = this.R;
-        if (ho9Var == null) {
-            return true;
-        }
-        if (ho9Var.c0.open) {
-            return ho9Var.T();
-        }
-        return false;
-    }
-
-    public boolean V(int i, View view) {
-        return false;
-    }
-
-    public void Y(Canvas canvas, int i, float f) {
-        X(canvas);
-    }
-
-    public boolean Z(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override // em7
-    public Layout a() {
-        return null;
-    }
-
-    public void a0(int i, int i2, int i3) {
-        this.Y = i;
-        this.Z = i2;
-        this.a0 = i3;
-        kte[] M = M();
-        if (M != null) {
-            for (kte kteVar : M) {
-                if (kteVar instanceof ep9) {
-                    ep9 ep9Var = (ep9) kteVar;
-                    ep9Var.c = i - ep9Var.f;
-                    ep9Var.d = i2;
-                    ep9Var.e = i3;
-                }
+            FloatBuffer floatBuffer = floatBufferArr[i3];
+            if (floatBuffer != null && iArr[i3] == height) {
+                return floatBuffer;
             }
+            i3++;
         }
     }
 
-    public final void b(boolean z) {
-        b0(z);
-    }
-
-    public final void b0(boolean z) {
-        View view = this.b0;
-        if (view != null) {
-            for (ViewParent parent = view.getParent(); parent != null; parent = parent.getParent()) {
-                parent.requestDisallowInterceptTouchEvent(z);
-            }
-        }
-    }
-
-    public final void c0(TLObject tLObject, boolean z) {
-        this.K = tLObject;
-        if (this.r == null) {
-            CheckBoxBase checkBoxBase = new CheckBoxBase(20, this.a.D, null);
-            this.r = checkBoxBase;
-            checkBoxBase.h(ave.Ql, ave.t5, ave.e7);
-            this.r.d(10);
-            this.r.k(true);
-            this.r.i(pm.M(5.0f));
-        }
-        this.r.f(-1, z, false);
-        h0();
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void d0(String str) {
-        String str2;
-        fp9 fp9Var = this.a;
-        fp9Var.x.setTextSize(pm.M(oia.S0));
-        Layout a = a();
-        CharSequence text = a == null ? null : a.getText();
-        if (!TextUtils.isEmpty(str) && (text instanceof Spanned) && text.length() > 0) {
-            for (cp9 cp9Var : (cp9[]) ((Spanned) text).getSpans(0, 1, cp9.class)) {
-                if (TLObject.hasFlag(cp9Var.b, 16)) {
-                    SpannableString spannableString = new SpannableString(str);
-                    spannableString.setSpan(new StyleSpan(1), 0, spannableString.length(), 33);
-                    str2 = spannableString;
-                    break;
-                }
-            }
-        }
-        str2 = str;
-        int i = this.n;
-        if (i <= 0) {
-            boolean H = fp9Var.H();
-            Rect rect = this.b;
-            i = Math.max(H ? rect.right : rect.left, pm.M(fp9Var.M + 4));
-        }
-        this.d = new StaticLayout(str2, fp9Var.x, i, fp9Var.H() ? Layout.Alignment.ALIGN_NORMAL : Layout.Alignment.ALIGN_OPPOSITE, 1.0f, 0.0f, false);
-        this.f = pm.M(fp9Var.M + 4);
-        this.h = 0;
-        for (int i2 = 0; i2 < this.d.getLineCount(); i2++) {
-            this.f = Math.min(this.f, (int) this.d.getLineLeft(i2));
-            this.h = Math.max(this.h, (int) this.d.getLineRight(i2));
-        }
-        h0();
-    }
-
-    @Override // em7
-    public final boolean e() {
-        return this.Q;
-    }
-
-    public void e0() {
-        this.U = this.S;
-        this.V = this.T;
-        this.X = this.W;
-    }
-
-    @Override // em7
-    public final View f() {
-        return null;
-    }
-
-    public final void f0() {
-        if (p()) {
-            fp9 fp9Var = this.a;
-            if (!gg7.w1(fp9Var.a).I4()) {
-                new gq8(43, fp9Var.D, fp9Var.E.getContext()).show();
-                return;
-            }
-            boolean z = !H();
-            TLObject tLObject = this.K;
-            if (tLObject instanceof zlc) {
-                ((zlc) tLObject).checked = z;
-            } else if (tLObject instanceof emc) {
-                ((emc) tLObject).checked = z;
-            }
-            View view = fp9Var.Q;
-            if (view != null) {
-                this.r.a = view;
-            }
-            this.r.f(-1, z, true);
-            View view2 = fp9Var.Q;
-            if (view2 != null) {
-                view2.invalidate();
-            }
-            View view3 = fp9Var.Q;
-            if (view3 != null) {
-                view3.performHapticFeedback(3, 2);
-            }
-            fp9Var.F.u0(fp9Var.E, new xw7((Object) this, z, (byte) 7));
-        }
-    }
-
-    @Override // em7
-    public final String g() {
-        return this.P;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:39:0x0073 A[Catch: all -> 0x009a, TryCatch #0 {all -> 0x009a, blocks: (B:3:0x000d, B:5:0x0011, B:9:0x002a, B:11:0x0030, B:13:0x0036, B:15:0x003a, B:17:0x0043, B:18:0x0046, B:20:0x004a, B:24:0x004e, B:29:0x0058, B:31:0x005e, B:37:0x006d, B:39:0x0073, B:41:0x0078, B:42:0x007b, B:44:0x007f, B:47:0x008c), top: B:2:0x000d }] */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x0078 A[Catch: all -> 0x009a, TryCatch #0 {all -> 0x009a, blocks: (B:3:0x000d, B:5:0x0011, B:9:0x002a, B:11:0x0030, B:13:0x0036, B:15:0x003a, B:17:0x0043, B:18:0x0046, B:20:0x004a, B:24:0x004e, B:29:0x0058, B:31:0x005e, B:37:0x006d, B:39:0x0073, B:41:0x0078, B:42:0x007b, B:44:0x007f, B:47:0x008c), top: B:2:0x000d }] */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x007f A[Catch: all -> 0x009a, TRY_LEAVE, TryCatch #0 {all -> 0x009a, blocks: (B:3:0x000d, B:5:0x0011, B:9:0x002a, B:11:0x0030, B:13:0x0036, B:15:0x003a, B:17:0x0043, B:18:0x0046, B:20:0x004a, B:24:0x004e, B:29:0x0058, B:31:0x005e, B:37:0x006d, B:39:0x0073, B:41:0x0078, B:42:0x007b, B:44:0x007f, B:47:0x008c), top: B:2:0x000d }] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean g0(MotionEvent motionEvent) {
-        boolean z;
-        a61 a61Var;
-        View view;
-        View view2;
-        Rect rect = this.b;
-        motionEvent.offsetLocation(-rect.left, -rect.top);
-        try {
-            if (this.r != null) {
-                int actionMasked = motionEvent.getActionMasked();
-                boolean contains = this.L.contains(motionEvent.getX(), motionEvent.getY());
-                fp9 fp9Var = this.a;
-                if (actionMasked == 0) {
-                    if (contains && p()) {
-                        this.M = true;
-                        a61 a61Var2 = this.N;
-                        if (a61Var2 == null && (view2 = fp9Var.Q) != null) {
-                            a61Var2 = new a61(view2);
-                            this.N = a61Var2;
-                        }
-                        if (a61Var2 != null) {
-                            a61Var2.c(true);
-                        }
-                        View view3 = fp9Var.Q;
-                        if (view3 != null) {
-                            view3.invalidate();
-                        }
-                        return true;
-                    }
-                } else if (this.M) {
-                    if (actionMasked != 2) {
-                        if (actionMasked != 1) {
-                            if (actionMasked == 3) {
-                            }
-                        } else if (contains) {
-                            z = true;
-                            this.M = false;
-                            a61Var = this.N;
-                            if (a61Var != null) {
-                                a61Var.c(false);
-                            }
-                            if (z) {
-                                f0();
-                            }
-                            view = fp9Var.Q;
-                            if (view != null) {
-                                view.invalidate();
-                            }
-                        }
-                        z = false;
-                        this.M = false;
-                        a61Var = this.N;
-                        if (a61Var != null) {
-                        }
-                        if (z) {
-                        }
-                        view = fp9Var.Q;
-                        if (view != null) {
-                        }
-                    } else if (!contains) {
-                        this.M = false;
-                        a61 a61Var3 = this.N;
-                        if (a61Var3 != null) {
-                            a61Var3.c(false);
-                        }
-                    }
-                    return true;
-                }
-            }
-            return Z(motionEvent);
-        } finally {
-            motionEvent.offsetLocation(rect.left, rect.top);
-        }
-    }
-
-    public final void h0() {
-        StaticLayout staticLayout = this.d;
-        Rect rect = this.b;
-        fp9 fp9Var = this.a;
-        if (staticLayout != null) {
-            if (a() == null || a().getLineCount() <= 0 || this.d.getLineCount() <= 0) {
-                this.e = (Math.min(pm.M(fp9Var.M + 14), (J() - rect.top) - rect.bottom) - this.d.getHeight()) / 2.0f;
-            } else {
-                this.e = (a().getLineBaseline(0) + I()) - this.d.getLineBaseline(0);
-            }
-        }
-        if (this.r != null) {
-            if (a() == null || a().getLineCount() <= 0) {
-                this.s = (Math.min(pm.M(fp9Var.M + 14), (J() - rect.top) - rect.bottom) - pm.M(20.0f)) / 2.0f;
-            } else {
-                this.s = (a().getLineBaseline(0) + I()) - (pm.M(20.0f) * 0.7f);
-            }
-        }
-    }
-
-    public final void o(View view) {
-        View view2 = this.b0;
-        if (view2 == view) {
+    public final void c(int i, float[] fArr, Size size, int i2, int i3, float f, float f2, float f3, float f4, boolean z, int i4, int i5, int i6, float f5) {
+        float f6;
+        float f7;
+        float max;
+        float f8;
+        float f9;
+        if (f4 <= 0.001f || f3 <= 0.001f) {
             return;
         }
-        if (view2 != null) {
-            W();
-            CheckBoxBase checkBoxBase = this.r;
-            if (checkBoxBase != null) {
-                checkBoxBase.l = false;
-            }
-            this.b0 = null;
-        }
-        this.b0 = view;
-        CheckBoxBase checkBoxBase2 = this.r;
-        if (checkBoxBase2 != null) {
-            checkBoxBase2.a = view;
-            checkBoxBase2.l = true;
-        }
-        U();
-    }
-
-    public final boolean p() {
-        fp9 fp9Var;
-        hc2 hc2Var;
-        ac2 ac2Var;
-        return (this.r == null || this.K == null || (hc2Var = (fp9Var = this.a).E) == null || (ac2Var = fp9Var.F) == null || !ac2Var.w0(hc2Var)) ? false : true;
-    }
-
-    public void q(ArrayList arrayList) {
-        arrayList.add(this);
-    }
-
-    public void r(Canvas canvas) {
-        s(canvas, TLObject.FLAG_31, 0.0f);
-    }
-
-    public final void s(Canvas canvas, int i, float f) {
-        float O;
-        float f2;
-        canvas.save();
-        Rect rect = this.b;
-        canvas.translate(rect.left, rect.top);
-        fp9 fp9Var = this.a;
-        boolean H = fp9Var.H();
-        TextPaint textPaint = fp9Var.x;
-        float M = (((fp9Var.C + fp9Var.T) - pm.M(14.0f)) - rect.right) - rect.left;
-        if (this.d != null) {
-            textPaint.setTextSize(pm.M(oia.S0));
-            textPaint.setColor(ave.u0(fp9Var.D() ? ave.Qc : ave.Pc, fp9Var.D));
-            canvas.save();
-            if (!this.x && !this.y) {
-                float O2 = pm.O(5.0f);
-                if (H) {
-                    O = (this.n + M) - pm.O(0.5f);
-                    f2 = O2 / 2.0f;
-                } else {
-                    O = (O2 / 2.0f) + pm.O(0.5f);
-                    f2 = this.n;
-                }
-                canvas.drawCircle(O - f2, (this.e + this.d.getLineBaseline(0)) - (pm.M(oia.S0) * 0.35f), O2 / 2.0f, textPaint);
-            } else if (H) {
-                canvas.translate(((pm.M(0.0f) + M) - this.f) + (this.r != null ? pm.M(26.0f) : 0), this.e);
-                this.d.draw(canvas);
-            } else {
-                canvas.translate((pm.M(0.0f) - this.n) - this.f, this.e);
-                this.d.draw(canvas);
-            }
-            canvas.restore();
-        }
-        if (this.r != null) {
-            int M2 = H ? (int) (M + pm.M(6.0f)) : -pm.M(26.0f);
-            this.L.set(M2 - pm.M(6.0f), this.s - pm.M(6.0f), pm.M(6.0f) + pm.M(20.0f) + M2, this.s + pm.M(20.0f) + pm.M(6.0f));
-            View view = fp9Var.Q;
-            if (view != null) {
-                CheckBoxBase checkBoxBase = this.r;
-                if (checkBoxBase.a == null) {
-                    checkBoxBase.a = view;
-                }
-            }
-            a61 a61Var = this.N;
-            float a = a61Var != null ? a61Var.a(0.1f) : 1.0f;
-            canvas.save();
-            canvas.scale(a, a, pm.M(10.0f) + M2, this.s + pm.M(10.0f));
-            this.r.e(M2, (int) this.s, pm.M(20.0f), pm.M(20.0f));
-            this.r.a(canvas);
-            canvas.restore();
-        }
-        if (i == Integer.MIN_VALUE) {
-            X(canvas);
+        GLES20.glBindFramebuffer(36160, 0);
+        GLES20.glViewport(0, 0, i4, i5);
+        GLES20.glEnable(3042);
+        GLES20.glBlendFunc(1, 771);
+        boolean z2 = f3 >= 1.0f;
+        float f10 = (f * 2.0f) - 1.0f;
+        float f11 = 1.0f - (f2 * 2.0f);
+        float f12 = 2.0f * f3;
+        if (!z || z2) {
+            f6 = 1.0f;
         } else {
-            Y(canvas, i, f);
+            GLES20.glUseProgram(this.b);
+            e(f10, f11 - (0.06f * f12), f12 * 1.1f);
+            a(b(size, i2, false, i3));
+            GLES20.glUniformMatrix4fv(this.k, 1, false, this.n, 0);
+            f6 = 1.0f;
+            GLES20.glUniform1f(this.j, (1.0f - Math.max(0.0f, Math.min(1.0f, f5))) * 0.24f * f4);
+            GLES20.glDrawArrays(5, 0, 4);
         }
-        canvas.restore();
-    }
-
-    public boolean t(Canvas canvas, ColorFilter colorFilter) {
-        ep9 ep9Var;
-        ln lnVar;
-        kte[] M = M();
-        if (M == null) {
-            return false;
-        }
-        boolean z = false;
-        for (kte kteVar : M) {
-            if ((kteVar instanceof ep9) && (lnVar = (ep9Var = (ep9) kteVar).I) != null && !lnVar.a.isEmpty()) {
-                canvas.save();
-                canvas.translate(ep9Var.c, ep9Var.d - this.S);
-                pn.drawAnimatedEmojis(canvas, ep9Var.b, ep9Var.I, 0.0f, ep9Var.x, 0.0f, 0.0f, 0.0f, 1.0f, colorFilter);
-                canvas.restore();
-                z = true;
-            }
-        }
-        return z;
-    }
-
-    public void u(Canvas canvas) {
-        gm7 gm7Var = this.O;
-        if (gm7Var != null && gm7Var.h && gm7Var.d(this) >= 0) {
-            if (!gm7Var.i(this)) {
-                return;
-            }
-            if (gm7Var.g(this)) {
-                s(canvas, gm7Var.g(this) ? gm7Var.e : -1, gm7Var.g(this) ? gm7Var.f : 0.0f);
-                return;
-            }
-            float c = gm7Var.c(this);
-            if (c <= 0.0f) {
-                return;
-            }
-            if (c < 1.0f) {
-                Rect rect = this.b;
-                int saveLayerAlpha = canvas.saveLayerAlpha(0.0f, 0.0f, rect.left + this.c + rect.right, J(), (int) (c * 255.0f));
-                r(canvas);
-                canvas.restoreToCount(saveLayerAlpha);
-                return;
-            }
-        }
-        r(canvas);
-    }
-
-    public boolean v(CharacterStyle characterStyle, int i, un9 un9Var) {
-        kte[] M = M();
-        if (M != null) {
-            for (kte kteVar : M) {
-                if (kteVar instanceof ep9) {
-                    if (((ep9) kteVar).o(characterStyle, un9Var)) {
-                        Rect rect = this.b;
-                        un9Var.e = rect.left - r4.f;
-                        un9Var.f = i + rect.top;
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
-    }
-
-    public boolean w() {
-        return K() >= L();
-    }
-
-    public final void x(int i, Rect rect) {
-        CheckBoxBase checkBoxBase = this.r;
-        if (checkBoxBase == null || i != 0) {
-            B(i - (checkBoxBase == null ? 0 : 1), rect);
+        GLES20.glUseProgram(this.a);
+        if (z2) {
+            e(0.0f, 0.0f, f6);
         } else {
-            int i2 = this.b.left;
-            float f = this.S;
-            rect.set(i2, (int) f, this.c + i2, (int) (f + J()));
+            e(f10, f11, f12);
         }
-        fp9 fp9Var = this.a;
-        int i3 = -fp9Var.S;
-        int i4 = fp9Var.C + fp9Var.T;
-        int min = Math.min(i4, Math.max(rect.left, i3));
-        rect.left = min;
-        rect.right = Math.max(min, Math.min(rect.right, i4));
-    }
-
-    public final CharSequence y(int i) {
-        StaticLayout staticLayout;
-        CheckBoxBase checkBoxBase = this.r;
-        if (checkBoxBase == null || i != 0) {
-            return E(i - (checkBoxBase == null ? 0 : 1));
+        a(b(size, i2, ao9.B(fArr), i3));
+        GLES20.glUniformMatrix4fv(this.c, 1, false, fArr, 0);
+        if (z2) {
+            f7 = 1.0f;
+            max = 0.0f;
+        } else {
+            f7 = 1.0f;
+            max = Math.max(0.004f, 1.5f / Math.max(1.0f, i4 * f3));
         }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        CharSequence text = (!this.x || (staticLayout = this.d) == null) ? null : staticLayout.getText();
-        CharSequence z = z();
-        if (!TextUtils.isEmpty(text)) {
-            spannableStringBuilder.append(text).append(' ');
+        GLES20.glUniform1f(this.d, max);
+        GLES20.glUniform1f(this.e, f4);
+        if (i6 != 0) {
+            f8 = 0.0f;
+            f9 = Math.max(0.0f, Math.min(f7, f5));
+        } else {
+            f8 = 0.0f;
+            f9 = 0.0f;
         }
-        if (!TextUtils.isEmpty(z)) {
-            spannableStringBuilder.append(z).append(", ");
-        }
-        l(spannableStringBuilder);
-        return spannableStringBuilder.length() > 0 ? spannableStringBuilder : rf6.M0(2131754899, null);
+        GLES20.glUniform1f(this.g, f9);
+        GLES20.glUniform1f(this.i, f7 - Math.max(f8, Math.min(f7, f5)));
+        GLES20.glActiveTexture(33985);
+        GLES20.glBindTexture(3553, i6);
+        GLES20.glUniform1i(this.h, 1);
+        GLES20.glActiveTexture(33984);
+        GLES20.glBindTexture(36197, i);
+        GLES20.glUniform1i(this.f, 0);
+        GLES20.glDrawArrays(5, 0, 4);
+        GLES20.glDisable(3042);
+        GLES20.glDisableVertexAttribArray(2);
     }
 
-    public CharSequence z() {
-        int i = this.I;
-        String M0 = i == 0 ? null : rf6.M0(i, null);
-        int i2 = this.J;
-        String M02 = i2 != 0 ? rf6.M0(i2, null) : null;
-        return TextUtils.isEmpty(M0) ? M02 : TextUtils.isEmpty(M02) ? M0 : TextUtils.concat(M0, ", ", M02);
-    }
-
-    public void U() {
-    }
-
-    public void W() {
-    }
-
-    public void X(Canvas canvas) {
-    }
-
-    public void l(SpannableStringBuilder spannableStringBuilder) {
+    public final void e(float f, float f2, float f3) {
+        float f4 = f - f3;
+        float[] fArr = this.o;
+        fArr[0] = f4;
+        float f5 = f2 - f3;
+        fArr[1] = f5;
+        float f6 = f + f3;
+        fArr[2] = f6;
+        fArr[3] = f5;
+        fArr[4] = f4;
+        float f7 = f2 + f3;
+        fArr[5] = f7;
+        fArr[6] = f6;
+        fArr[7] = f7;
+        FloatBuffer floatBuffer = this.l;
+        floatBuffer.position(0);
+        floatBuffer.put(fArr).position(0);
     }
 }

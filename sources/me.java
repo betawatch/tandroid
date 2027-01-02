@@ -10,34 +10,34 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class me extends FrameLayout {
     public final TextView a;
     public final ImageView b;
 
-    public me(Context context, wue wueVar) {
+    public me(Context context, ave aveVar) {
         super(context);
-        int i = ave.C5;
-        Drawable d0 = ave.d0(ave.u0(i, wueVar), 2, -1);
-        xve M = bwe.M(i);
+        int i = eve.C5;
+        Drawable d0 = eve.d0(eve.u0(i, aveVar), 2, -1);
+        bwe M = fwe.M(i);
         setBackground(d0);
-        bwe.j(this, d0, null, M, wueVar);
+        fwe.j(this, d0, null, M, aveVar);
         setPadding(pm.M(23.0f), 0, pm.M(23.0f), 0);
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        bwe.s(imageView, ave.D5, wueVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, g2i.e(-2, 40, (rf6.a0 ? 5 : 3) | 16));
+        fwe.s(imageView, eve.D5, aveVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, f2i.e(-2, 40, (md6.a0 ? 5 : 3) | 16));
         TextView textView = new TextView(context);
         this.a = textView;
         textView.setLines(1);
         textView.setSingleLine(true);
         textView.setGravity(1);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        bwe.X(textView, ave.d5, wueVar);
+        fwe.X(textView, eve.d5, aveVar);
         textView.setTextSize(1, 16.0f);
-        addView(textView, g2i.e(-2, -2, (rf6.a0 ? 5 : 3) | 16));
+        addView(textView, f2i.e(-2, -2, (md6.a0 ? 5 : 3) | 16));
     }
 
     public final void a(int i, CharSequence charSequence) {
@@ -50,7 +50,7 @@ public final class me extends FrameLayout {
         } else {
             imageView.setImageResource(i);
             imageView.setVisibility(0);
-            textView.setPadding(rf6.a0 ? 0 : pm.M(56.0f), 0, rf6.a0 ? pm.M(56.0f) : 0, 0);
+            textView.setPadding(md6.a0 ? 0 : pm.M(56.0f), 0, md6.a0 ? pm.M(56.0f) : 0, 0);
         }
     }
 

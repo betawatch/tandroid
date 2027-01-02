@@ -1,34 +1,17 @@
 // default package
 
-import j$.util.Objects;
+import android.net.Uri;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class oi5 {
-    public final long a;
-    public final int b;
+    public final Uri a;
+    public final long b;
+    public final int c;
 
-    public oi5(fac facVar) {
-        long E0 = z77.E0(facVar);
-        int i = facVar.id;
-        this.a = E0;
-        this.b = i;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && oi5.class == obj.getClass()) {
-            oi5 oi5Var = (oi5) obj;
-            if (this.a == oi5Var.a && this.b == oi5Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Integer.valueOf(this.b));
+    public oi5(Uri uri, long j, int i) {
+        this.a = uri;
+        this.b = j;
+        this.c = i;
     }
 }

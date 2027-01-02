@@ -4,77 +4,92 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public class evb extends qub {
+public class evb extends cvb {
+    public int flags;
+
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "dialog";
+        return "chatInviteExported";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.pinned = TLObject.hasFlag(readInt32, 4);
-        this.unread_mark = TLObject.hasFlag(this.flags, 8);
-        this.view_forum_as_messages = TLObject.hasFlag(this.flags, 64);
-        this.spam = TLObject.hasFlag(this.flags, 128);
-        this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.top_message = inputSerializedData.readInt32(z);
-        this.read_inbox_max_id = inputSerializedData.readInt32(z);
-        this.read_outbox_max_id = inputSerializedData.readInt32(z);
-        this.unread_count = inputSerializedData.readInt32(z);
-        this.unread_mentions_count = inputSerializedData.readInt32(z);
-        this.unread_reactions_count = inputSerializedData.readInt32(z);
-        this.unread_poll_votes_count = inputSerializedData.readInt32(z);
-        this.notify_settings = knc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.pts = inputSerializedData.readInt32(z);
+        this.revoked = TLObject.hasFlag(readInt32, 1);
+        this.permanent = TLObject.hasFlag(this.flags, 32);
+        this.request_needed = TLObject.hasFlag(this.flags, 64);
+        this.link = inputSerializedData.readString(z);
+        this.admin_id = inputSerializedData.readInt64(z);
+        this.date = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.start_date = inputSerializedData.readInt32(z);
         }
         if (TLObject.hasFlag(this.flags, 2)) {
-            this.draft = svb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.expire_date = inputSerializedData.readInt32(z);
         }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.folder_id = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.usage_limit = inputSerializedData.readInt32(z);
         }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.ttl_period = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.usage = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 128)) {
+            this.requested = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            this.subscription_expired = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.title = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.subscription_pricing = jyc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-58066957);
-        int flag = TLObject.setFlag(this.flags, 4, this.pinned);
+        outputSerializedData.writeInt32(-1574126186);
+        int flag = TLObject.setFlag(this.flags, 1, this.revoked);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 8, this.unread_mark);
+        int flag2 = TLObject.setFlag(flag, 32, this.permanent);
         this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 64, this.view_forum_as_messages);
+        int flag3 = TLObject.setFlag(flag2, 64, this.request_needed);
         this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 128, this.spam);
+        int flag4 = TLObject.setFlag(flag3, 256, this.title != null);
         this.flags = flag4;
-        outputSerializedData.writeInt32(flag4);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.top_message);
-        outputSerializedData.writeInt32(this.read_inbox_max_id);
-        outputSerializedData.writeInt32(this.read_outbox_max_id);
-        outputSerializedData.writeInt32(this.unread_count);
-        outputSerializedData.writeInt32(this.unread_mentions_count);
-        outputSerializedData.writeInt32(this.unread_reactions_count);
-        outputSerializedData.writeInt32(this.unread_poll_votes_count);
-        this.notify_settings.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.pts);
+        int flag5 = TLObject.setFlag(flag4, 512, this.subscription_pricing != null);
+        this.flags = flag5;
+        outputSerializedData.writeInt32(flag5);
+        outputSerializedData.writeString(this.link);
+        outputSerializedData.writeInt64(this.admin_id);
+        outputSerializedData.writeInt32(this.date);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeInt32(this.start_date);
         }
         if (TLObject.hasFlag(this.flags, 2)) {
-            this.draft.serializeToStream(outputSerializedData);
+            outputSerializedData.writeInt32(this.expire_date);
         }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            outputSerializedData.writeInt32(this.folder_id);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeInt32(this.usage_limit);
         }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            outputSerializedData.writeInt32(this.ttl_period);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeInt32(this.usage);
+        }
+        if (TLObject.hasFlag(this.flags, 128)) {
+            outputSerializedData.writeInt32(this.requested);
+        }
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            outputSerializedData.writeInt32(this.subscription_expired);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            outputSerializedData.writeString(this.title);
+        }
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.subscription_pricing.serializeToStream(outputSerializedData);
         }
     }
 }

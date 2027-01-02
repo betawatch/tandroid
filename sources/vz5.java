@@ -1,49 +1,49 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class vz5 extends wu1 {
-    public boolean je;
-    public final /* synthetic */ boolean ke;
-    public final /* synthetic */ long le;
-    public final /* synthetic */ wz5 me;
+public final class vz5 implements s08 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wse b;
+    public final /* synthetic */ float c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vz5(wz5 wz5Var, Bundle bundle, boolean z, long j) {
-        super(bundle);
-        this.me = wz5Var;
-        this.ke = z;
-        this.le = j;
-        this.je = false;
+    public /* synthetic */ vz5(wse wseVar, float f, byte b) {
+        this.a = b;
+        this.b = wseVar;
+        this.c = f;
     }
 
-    public final void ce(long j, iqb iqbVar) {
-        if (pm.G1(getParentActivity())) {
-            sqe.c(getParentActivity(), this.currentAccount, -j, getUserConfig().f(), null, iqbVar.admin_rights != null, iqbVar.creator, this.me.K0);
+    @Override // s08
+    public final float get() {
+        float baseFontSize;
+        float f;
+        switch (this.a) {
+            case 0:
+                baseFontSize = this.b.getBaseFontSize();
+                f = this.c;
+                break;
+            default:
+                baseFontSize = this.b.getBaseFontSize();
+                f = this.c;
+                break;
         }
+        return baseFontSize / f;
     }
 
-    @Override // wu1, org.telegram.ui.ActionBar.e
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        if (this.je || !this.ke) {
-            return;
-        }
-        this.je = true;
-        gg7 messagesController = getMessagesController();
-        long j = this.le;
-        iqb O0 = messagesController.O0(Long.valueOf(j));
-        if (gd2.h(O0)) {
-            c41 K = j41.b0(this).K(R.raw.contact_check, rf6.M0(2131748713, null), rf6.M0(2131748712, null), new bf2(this, j, O0, (byte) 27));
-            K.s = false;
-            K.k(true);
-        } else {
-            c41 Q = j41.b0(this).Q(R.raw.contact_check, 36, rf6.M0(2131748713, null));
-            Q.s = false;
-            Q.k(true);
+    @Override // s08
+    public final void n1(float f) {
+        byte b = this.a;
+        float f2 = this.c;
+        wse wseVar = this.b;
+        switch (b) {
+            case 0:
+                wseVar.E0 = true;
+                wseVar.setBaseFontSize((int) (f2 * f));
+                break;
+            default:
+                wseVar.E0 = true;
+                wseVar.setBaseFontSize((int) (f2 * f));
+                break;
         }
     }
 }

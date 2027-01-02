@@ -1,23 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class av5 implements t06 {
-    public static final av5 a = new av5();
-    public static final wr8 b = new wr8("kotlin.Int", vr8.d);
+public final class av5 extends zw5 {
+    public final ns4 e;
 
-    @Override // t06
-    public final void b(y40 y40Var, Object obj) {
-        y40Var.d(((Number) obj).intValue());
+    public av5(ns4 ns4Var) {
+        this.e = ns4Var;
     }
 
-    @Override // t06
-    public final Object c(nti ntiVar) {
-        return Integer.valueOf(ntiVar.d());
+    @Override // zw5
+    public final boolean k() {
+        return false;
     }
 
-    @Override // t06
-    public final hca d() {
-        return b;
+    @Override // zw5
+    public final void l(Throwable th) {
+        this.e.invoke(th);
     }
 }

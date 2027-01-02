@@ -1,10 +1,13 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class kr2 extends mr2 {
+    public boolean d;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class kr2 {
-    public static final PorterDuffXfermode a = new PorterDuffXfermode(PorterDuff.Mode.SRC);
+    public final lr2 u(qg2 qg2Var) {
+        lr2 lr2Var = new lr2(this.a, s(), this.d);
+        q(qg2Var, lr2Var);
+        return lr2Var;
+    }
 }

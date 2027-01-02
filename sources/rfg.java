@@ -1,11 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class rfg extends e55 {
-    public final z45 b;
+public final class rfg {
+    public final ah7 a;
+    public final int b;
+    public final long c;
+    public final int d;
 
-    public rfg(z45 z45Var) {
-        this.b = z45Var;
+    public rfg(ah7 ah7Var, int i, long j, int i2) {
+        this.a = ah7Var;
+        this.b = i;
+        this.c = j;
+        this.d = i2;
     }
 }

@@ -1,84 +1,66 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ss1 extends FrameLayout {
-    public float a;
-    public float b;
-    public final /* synthetic */ wu1 c;
+public final class ss1 extends kf8 {
+    public final /* synthetic */ n57 a;
+    public final /* synthetic */ vp6 b;
+    public final /* synthetic */ ku1 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ss1(wu1 wu1Var, Activity activity) {
-        super(activity);
-        this.c = wu1Var;
-        setOnLongClickListener(new lu(this, (byte) 2));
+    public ss1(ku1 ku1Var, n57 n57Var, vp6 vp6Var) {
+        this.c = ku1Var;
+        this.a = n57Var;
+        this.b = vp6Var;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        wu1 wu1Var = this.c;
-        if (view == wu1Var.S2) {
-            canvas.save();
-            canvas.clipRect(0, 0, getMeasuredWidth(), pm.M(48.0f));
-        }
-        kpa[] kpaVarArr = wu1Var.W2;
-        if (view != kpaVarArr[0] && view != kpaVarArr[1]) {
-            boolean drawChild = super.drawChild(canvas, view, j);
-            if (view == wu1Var.S2) {
-                canvas.restore();
-            }
-            return drawChild;
-        }
-        canvas.save();
-        canvas.clipRect(0, 0, getMeasuredWidth() - pm.M(38.0f), getMeasuredHeight());
-        boolean drawChild2 = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild2;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        wu1 wu1Var = this.c;
-        if (!wu1Var.T2) {
+    @Override // kf8, qf8
+    public final void L(int i, bmf bmfVar, boolean z, int i2, int i3, boolean z2) {
+        ku1 ku1Var = this.c;
+        if (ku1Var.M5 != this.a) {
             return;
         }
-        int i3 = 0;
-        while (true) {
-            AnimatorSet[] animatorSetArr = wu1Var.a3;
-            if (i3 >= animatorSetArr.length) {
-                wu1Var.T2 = false;
-                return;
-            }
-            AnimatorSet animatorSet = animatorSetArr[i3];
-            if (animatorSet != null) {
-                animatorSet.start();
-            }
-            i3++;
+        vp6 vp6Var = this.b;
+        if (vp6Var.w || vp6Var.v || vp6Var.u || bmfVar != null) {
+            ku1Var.L(vp6Var, bmfVar, z, i2, z2, 0L);
+        } else {
+            ku1Var.e0.x0();
         }
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        this.a = motionEvent.getY();
-        int action = motionEvent.getAction();
-        wu1 wu1Var = this.c;
-        if (action == 1) {
-            wu1Var.finishPreviewFragment();
-        } else if (motionEvent.getAction() == 2) {
-            float f = this.b - this.a;
-            wu1Var.movePreviewFragment(f);
-            if (f < 0.0f) {
-                this.b = this.a;
-            }
+    @Override // kf8, qf8
+    public final rf8 M(n57 n57Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.c.m7(this.a, null, i, z, true);
+    }
+
+    @Override // kf8, qf8
+    public final boolean P() {
+        ku1 ku1Var = this.c;
+        if (ku1Var.e0 == null || !ku1Var.g8()) {
+            return false;
         }
-        return super.onTouchEvent(motionEvent);
+        ku1Var.e0.W();
+        return true;
+    }
+
+    @Override // kf8, qf8
+    public final n57 V() {
+        n57 n57Var = this.c.M5;
+        n57 n57Var2 = this.a;
+        if (n57Var == n57Var2) {
+            return n57Var2;
+        }
+        return null;
+    }
+
+    @Override // kf8, qf8
+    public final void f(CharSequence charSequence) {
+        this.c.e0.X1(charSequence, false);
+    }
+
+    @Override // kf8, qf8
+    public final boolean h() {
+        return false;
     }
 }

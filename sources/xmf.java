@@ -2,19 +2,19 @@
 
 import android.view.Choreographer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class xmf extends wmf implements Choreographer.FrameCallback {
     @Override // wmf
     public final void a() {
         long j;
-        this.b.registerDisplayListener(this, pjf.r(null));
+        this.b.registerDisplayListener(this, ojf.r(null));
         this.a.removeFrameCallback(this);
         this.a.postFrameCallback(this);
         if (this.b.getDisplay(0) != null) {
             j = (long) (1.0E9d / r0.getRefreshRate());
         } else {
-            log.g("VideoFrameReleaseHelper", "Unable to query display refresh rate");
+            dog.g("VideoFrameReleaseHelper", "Unable to query display refresh rate");
             j = -9223372036854775807L;
         }
         this.d = j;
@@ -44,7 +44,7 @@ public final class xmf extends wmf implements Choreographer.FrameCallback {
             if (this.b.getDisplay(0) != null) {
                 j = (long) (1.0E9d / r5.getRefreshRate());
             } else {
-                log.g("VideoFrameReleaseHelper", "Unable to query display refresh rate");
+                dog.g("VideoFrameReleaseHelper", "Unable to query display refresh rate");
                 j = -9223372036854775807L;
             }
             this.d = j;

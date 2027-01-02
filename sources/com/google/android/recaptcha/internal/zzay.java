@@ -1,30 +1,30 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-final class zzay extends ajb implements vu4 {
+final class zzay extends sdb implements bt4 {
     int zza;
     final /* synthetic */ zzba zzb;
     final /* synthetic */ zzxp zzc;
     private /* synthetic */ Object zzd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzay(zzba zzbaVar, zzxp zzxpVar, hx2 hx2Var) {
-        super(2, hx2Var);
+    public zzay(zzba zzbaVar, zzxp zzxpVar, iw2 iw2Var) {
+        super(2, iw2Var);
         this.zzb = zzbaVar;
         this.zzc = zzxpVar;
     }
 
-    @Override // ih0
-    public final hx2 create(Object obj, hx2 hx2Var) {
-        zzay zzayVar = new zzay(this.zzb, this.zzc, hx2Var);
+    @Override // hh0
+    public final iw2 create(Object obj, iw2 iw2Var) {
+        zzay zzayVar = new zzay(this.zzb, this.zzc, iw2Var);
         zzayVar.zzd = obj;
         return zzayVar;
     }
 
-    @Override // vu4
+    @Override // bt4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzay) create((zzhk) obj, (hx2) obj2)).invokeSuspend(fgf.a);
+        return ((zzay) create((zzhk) obj, (iw2) obj2)).invokeSuspend(egf.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:10:0x0069, code lost:
@@ -39,7 +39,7 @@ final class zzay extends ajb implements vu4 {
     
         if (r9 != r2) goto L13;
      */
-    @Override // ih0
+    @Override // hh0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -50,9 +50,9 @@ final class zzay extends ajb implements vu4 {
         zzbo zzboVar;
         zzbo zzboVar2;
         int i = this.zza;
-        dy2 dy2Var = dy2.a;
+        dx2 dx2Var = dx2.a;
         if (i == 0) {
-            x7i.b(obj);
+            d8i.b(obj);
             zzhkVar = (zzhk) this.zzd;
             zzba zzbaVar = this.zzb;
             zzdaVar = zzbaVar.zzb;
@@ -73,11 +73,11 @@ final class zzay extends ajb implements vu4 {
             throw new zzcg(zzce.zzb, zzcd.zzab, null, null, 12, null);
         }
         if (i != 1) {
-            x7i.b(obj);
-            return fgf.a;
+            d8i.b(obj);
+            return egf.a;
         }
         zzhkVar = (zzhk) this.zzd;
-        x7i.b(obj);
+        d8i.b(obj);
         this.zzd = null;
         this.zza = 2;
     }

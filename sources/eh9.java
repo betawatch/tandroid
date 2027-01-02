@@ -1,36 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class eh9 extends c8 {
-    public final int e0;
-    public long f0;
-    public ch9 g0;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class eh9 {
+    public final long a;
+    public final byte[] b;
+    public final int c;
+    public final int d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
+    public final x17 h;
+    public final ArrayList i;
+    public final ArrayList j;
 
-    public eh9(int i, wue wueVar, Context context) {
-        super(0, wueVar, context, false, false);
-        this.e0 = i;
-        setPadding(pm.M(18.0f), 0, pm.M(18.0f), 0);
-        c(ave.y8, ave.z8);
-        setIconColor(-1);
-        this.c.setTranslationX(pm.M(2.0f));
-        this.c.setScaleX(1.2f);
-        this.c.setScaleY(1.2f);
-        a(2);
-        setBackground(null);
-        this.c.addOnAttachStateChangeListener(new ie(this, (byte) 15));
-    }
-
-    @Override // c8, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = pm.M(250.0f);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
+    public eh9(long j, byte[] bArr, int i, int i2, boolean z, boolean z2, boolean z3, x17 x17Var, ArrayList arrayList, ArrayList arrayList2) {
+        this.a = j;
+        this.b = bArr;
+        this.c = i;
+        this.d = i2;
+        this.e = z;
+        this.f = z2;
+        this.g = z3;
+        this.h = x17Var;
+        this.i = arrayList;
+        this.j = arrayList2;
     }
 }

@@ -1,169 +1,126 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.Base64;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
+import android.animation.ValueAnimator;
+import android.os.Build;
+import android.os.Looper;
+import android.util.Log;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.Interpolator;
 
-/* loaded from: classes.dex */
-public final class t84 extends e4 {
-    public static final Parcelable.Creator<t84> CREATOR = new cch((byte) 23);
-    public final String a;
-    public final byte[] b;
-    public final byte[][] c;
-    public final byte[][] d;
-    public final byte[][] e;
-    public final byte[][] f;
-    public final int[] h;
-    public final byte[][] n;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class t84 {
+    public final byte a;
+    public final s84 b;
+    public Interpolator c;
+    public long d;
+    public byte e;
+    public float f;
+    public float g;
+    public boolean h;
+    public ValueAnimator i;
 
-    public t84(String str, byte[] bArr, byte[][] bArr2, byte[][] bArr3, byte[][] bArr4, byte[][] bArr5, int[] iArr, byte[][] bArr6) {
-        this.a = str;
-        this.b = bArr;
-        this.c = bArr2;
-        this.d = bArr3;
-        this.e = bArr4;
-        this.f = bArr5;
-        this.h = iArr;
-        this.n = bArr6;
+    /* JADX WARN: Multi-variable type inference failed */
+    public t84(int i, s84 s84Var, Interpolator interpolator, long j, float f) {
+        this.a = i;
+        this.b = s84Var;
+        this.c = interpolator;
+        this.d = j;
+        this.f = f;
     }
 
-    public static List b(int[] iArr) {
-        if (iArr == null) {
-            return Collections.EMPTY_LIST;
+    public final void a(float f) {
+        if (Looper.myLooper() != Looper.getMainLooper()) {
+            g65.i();
+            return;
         }
-        ArrayList arrayList = new ArrayList(iArr.length);
-        int length = iArr.length;
-        int i = 0;
-        while (i < length) {
-            i = zo6.h(iArr[i], i, 1, arrayList);
+        if (this.h) {
+            b();
         }
-        Collections.sort(arrayList);
-        return arrayList;
-    }
-
-    public static List d(byte[][] bArr) {
-        if (bArr == null) {
-            return Collections.EMPTY_LIST;
+        float f2 = this.f;
+        byte b = this.a;
+        s84 s84Var = this.b;
+        if (f2 == f) {
+            s84Var.f0(f2, b);
+            return;
         }
-        ArrayList arrayList = new ArrayList(bArr.length);
-        for (byte[] bArr2 : bArr) {
-            arrayList.add(Base64.encodeToString(bArr2, 3));
+        if (!this.h) {
+            this.h = true;
         }
-        Collections.sort(arrayList);
-        return arrayList;
-    }
-
-    public static void e(StringBuilder sb, String str, byte[][] bArr) {
-        String str2;
-        sb.append(str);
-        sb.append("=");
-        if (bArr == null) {
-            str2 = "null";
-        } else {
-            sb.append("(");
-            int length = bArr.length;
-            boolean z = true;
-            int i = 0;
-            while (i < length) {
-                byte[] bArr2 = bArr[i];
-                if (!z) {
-                    sb.append(", ");
-                }
-                sb.append("'");
-                sb.append(Base64.encodeToString(bArr2, 3));
-                sb.append("'");
-                i++;
-                z = false;
+        float f3 = f - f2;
+        long j = this.d;
+        if (Build.VERSION.SDK_INT >= 26 && !ValueAnimator.areAnimatorsEnabled()) {
+            j = 0;
+        }
+        byte b2 = 0;
+        if (j <= 0) {
+            d(f, 1.0f);
+            if (this.h) {
+                this.h = false;
             }
-            str2 = ")";
+            s84Var.f0(f, b);
+            return;
         }
-        sb.append(str2);
+        this.g = f;
+        DecelerateInterpolator decelerateInterpolator = jp.a;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.i = ofFloat;
+        ofFloat.setDuration(j);
+        this.i.setInterpolator(this.c);
+        this.i.addUpdateListener(new ux1(this, f2, f3, (byte) 3));
+        this.i.addListener(new r84(this, f2, f3, b2));
+        long j2 = this.e;
+        if (j2 != 0) {
+            this.i.setStartDelay(j2);
+        }
+        try {
+            this.i.start();
+        } catch (Throwable th) {
+            Log.e("tgx", "Cannot start animation", th);
+            c(f);
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof t84) {
-            t84 t84Var = (t84) obj;
-            if (vli.a(this.a, t84Var.a) && Arrays.equals(this.b, t84Var.b) && vli.a(d(this.c), d(t84Var.c)) && vli.a(d(this.d), d(t84Var.d)) && vli.a(d(this.e), d(t84Var.e)) && vli.a(d(this.f), d(t84Var.f)) && vli.a(b(this.h), b(t84Var.h)) && vli.a(d(this.n), d(t84Var.n))) {
+    public final boolean b() {
+        if (this.h) {
+            if (Looper.myLooper() == Looper.getMainLooper()) {
+                if (this.h) {
+                    this.h = false;
+                }
+                ValueAnimator valueAnimator = this.i;
+                if (valueAnimator == null) {
+                    return true;
+                }
+                valueAnimator.cancel();
+                this.i = null;
                 return true;
             }
+            g65.i();
         }
         return false;
     }
 
-    public final String toString() {
-        String sb;
-        StringBuilder l = c50.l("ExperimentTokens", "(");
-        String str = this.a;
-        if (str == null) {
-            sb = "null";
-        } else {
-            StringBuilder sb2 = new StringBuilder(String.valueOf(str).length() + 2);
-            sb2.append("'");
-            sb2.append(str);
-            sb2.append("'");
-            sb = sb2.toString();
+    public final void c(float f) {
+        boolean b = b();
+        if (d(f, 1.0f) || b) {
+            this.b.f0(f, this.a);
         }
-        l.append(sb);
-        l.append(", direct=");
-        byte[] bArr = this.b;
-        if (bArr == null) {
-            l.append("null");
-        } else {
-            l.append("'");
-            l.append(Base64.encodeToString(bArr, 3));
-            l.append("'");
-        }
-        l.append(", ");
-        e(l, "GAIA", this.c);
-        l.append(", ");
-        e(l, "PSEUDO", this.d);
-        l.append(", ");
-        e(l, "ALWAYS", this.e);
-        l.append(", ");
-        e(l, "OTHER", this.f);
-        l.append(", ");
-        l.append("weak");
-        l.append("=");
-        int[] iArr = this.h;
-        if (iArr == null) {
-            l.append("null");
-        } else {
-            l.append("(");
-            int length = iArr.length;
-            boolean z = true;
-            int i = 0;
-            while (i < length) {
-                int i2 = iArr[i];
-                if (!z) {
-                    l.append(", ");
-                }
-                l.append(i2);
-                i++;
-                z = false;
-            }
-            l.append(")");
-        }
-        l.append(", ");
-        e(l, "directs", this.n);
-        l.append(")");
-        return l.toString();
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.l(parcel, 2, this.a);
-        o8i.c(parcel, 3, this.b);
-        o8i.d(parcel, 4, this.c);
-        o8i.d(parcel, 5, this.d);
-        o8i.d(parcel, 6, this.e);
-        o8i.d(parcel, 7, this.f);
-        o8i.g(parcel, 8, this.h);
-        o8i.d(parcel, 9, this.n);
-        o8i.s(parcel, r);
+    public final boolean d(float f, float f2) {
+        if (this.f == f) {
+            return false;
+        }
+        this.f = f;
+        this.b.K(this.a, f, f2, this);
+        return true;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public t84(int i, s84 s84Var, Interpolator interpolator, long j) {
+        this.a = i;
+        this.b = s84Var;
+        this.c = interpolator;
+        this.d = j;
     }
 }

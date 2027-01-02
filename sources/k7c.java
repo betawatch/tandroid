@@ -1,53 +1,26 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class k7c extends h7c {
-    public long amount;
-    public h4c boost_peer;
-    public String currency;
-    public int flags;
-    public TLRPC.TL_textWithEntities message;
-    public ArrayList<w7c> users = new ArrayList<>();
+public final class k7c extends e7c {
+    public String value;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "inputStorePaymentPremiumGiftCode";
+        return "jsonString";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.users = Vector.deserialize(inputSerializedData, new nkb((byte) 13), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.boost_peer = h4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        this.currency = inputSerializedData.readString(z);
-        this.amount = inputSerializedData.readInt64(z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.message = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+        this.value = inputSerializedData.readString(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-75955309);
-        outputSerializedData.writeInt32(this.flags);
-        Vector.serialize(outputSerializedData, this.users);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.boost_peer.serializeToStream(outputSerializedData);
-        }
-        outputSerializedData.writeString(this.currency);
-        outputSerializedData.writeInt64(this.amount);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.message.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(-1222740358);
+        outputSerializedData.writeString(this.value);
     }
 }

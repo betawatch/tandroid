@@ -1,32 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class z87 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rd7 b;
+    public final /* synthetic */ w8d c;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class z87 extends kpa {
-    public final Paint R0;
-    public final /* synthetic */ wue S0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z87(Context context, wue wueVar) {
-        super(context);
-        this.S0 = wueVar;
-        this.R0 = new Paint(1);
+    public /* synthetic */ z87(rd7 rd7Var, w8d w8dVar, byte b) {
+        this.a = b;
+        this.b = rd7Var;
+        this.c = w8dVar;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int u0 = ave.u0(ave.E5, this.S0);
-        Paint paint = this.R0;
-        paint.setColor(u0);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(1.0f);
-        float height = getHeight() / 2.0f;
-        canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - (getTextWidth() / 2.0f)) - pm.M(8.0f), height, paint);
-        canvas.drawLine((getTextWidth() / 2.0f) + (getWidth() / 2.0f) + pm.M(8.0f), height, getWidth(), height, paint);
-        super.dispatchDraw(canvas);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        w8d w8dVar = this.c;
+        rd7 rd7Var = this.b;
+        switch (b) {
+            case 0:
+                rd7Var.i3(w8dVar, rd7Var.p1, true, null);
+                break;
+            case 1:
+                rd7Var.m1.remove(Long.valueOf(w8dVar.id));
+                break;
+            default:
+                rd7Var.getContactsController().a(w8dVar);
+                break;
+        }
     }
 }

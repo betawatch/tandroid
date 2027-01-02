@@ -1,154 +1,186 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.HashSet;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.AbstractMap;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class x87 extends View implements tue {
-    public final wo a;
-    public final wue b;
-    public final t87 c;
-    public boolean d;
-    public boolean e;
-    public final String f;
-    public final String h;
-    public final int n;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class x87 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public x87(Context context, int i, String str, int i2, String str2, wue wueVar) {
-        super(context);
-        this.d = true;
-        this.f = str;
-        this.h = str2;
-        this.b = wueVar;
-        int i3 = ave.c6;
-        rq9 d0 = ave.d0(ave.u0(i3, wueVar), 2, -1);
-        xve M = bwe.M(i3);
-        setBackground(d0);
-        bwe.j(this, d0, null, M, wueVar);
-        wo woVar = new wo(true, true, true);
-        this.a = woVar;
-        woVar.n(0.35f, 300L, t43.h);
-        woVar.w(pm.M(16.0f));
-        woVar.u(ave.u0(ave.y8, wueVar));
-        woVar.setCallback(this);
-        woVar.q(!rf6.a0);
-        if (rf6.a0) {
-            woVar.b = 5;
-        }
-        float M2 = pm.M(77.0f);
-        TextPaint textPaint = woVar.a;
-        int max = (int) (Math.max(textPaint.measureText(str), textPaint.measureText(str2)) + M2);
-        this.n = max;
-        woVar.N = max;
-        t87 t87Var = new t87((byte) 0);
-        a79 a79Var = new a79(i, pm.M(24.0f), pm.M(24.0f));
-        t87Var.c = a79Var;
-        a79Var.N(this);
-        a79Var.F(true);
-        a79Var.h = true;
-        a79Var.G(0);
-        a79 a79Var2 = new a79(i2, pm.M(24.0f), pm.M(24.0f));
-        t87Var.d = a79Var2;
-        a79Var2.N(this);
-        a79Var2.F(true);
-        a79Var2.h = true;
-        a79Var2.G(0);
-        t87Var.e = a79Var;
-        this.c = t87Var;
-        bwe.x(this, t87Var, ave.z8, wueVar, PorterDuff.Mode.SRC_IN);
+    public /* synthetic */ x87(ux5 ux5Var, long j, boolean z, zce zceVar) {
+        this.a = (byte) 2;
+        this.d = ux5Var;
+        this.c = j;
+        this.b = z;
+        this.e = zceVar;
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (this.d || z != this.e) {
-            this.e = z;
-            String str = z ? this.f : this.h;
-            boolean z3 = z2 && !rf6.a0;
-            wo woVar = this.a;
-            woVar.t(str, z3, true);
-            t87 t87Var = this.c;
-            a79 a79Var = (a79) t87Var.d;
-            a79 a79Var2 = (a79) t87Var.c;
-            t87Var.b = z;
-            if (z2) {
-                t87Var.e = z ? a79Var2 : a79Var;
-                a79Var2.I(0);
-                a79Var.I(0);
-                ((a79) t87Var.e).start();
-            } else {
-                if (z) {
-                    a79Var = a79Var2;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, bvb bvbVar) {
+        ArrayList arrayList;
+        b9c m9cVar;
+        byte b = this.a;
+        boolean z = this.b;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                rd7 rd7Var = (rd7) obj2;
+                jlb jlbVar = (jlb) obj;
+                jhd jhdVar = (jhd) tLObject;
+                if (jhdVar != null) {
+                    TLRPC.ChannelParticipant channelParticipant = jhdVar.participant;
+                    if (channelParticipant instanceof TLRPC.TL_channelParticipantSelf) {
+                        TLRPC.TL_channelParticipantSelf tL_channelParticipantSelf = (TLRPC.TL_channelParticipantSelf) channelParticipant;
+                        if (jlbVar.megagroup) {
+                            hg7 messagesStorage = rd7Var.getMessagesStorage();
+                            long j = jlbVar.id;
+                            messagesStorage.getClass();
+                            CountDownLatch countDownLatch = new CountDownLatch(1);
+                            boolean[] zArr = new boolean[1];
+                            messagesStorage.a.b(new fe7(messagesStorage, j, zArr, countDownLatch, (byte) 0));
+                            try {
+                                countDownLatch.await();
+                            } catch (Exception e) {
+                                messagesStorage.p(e, true);
+                            }
+                            if (zArr[0]) {
+                            }
+                        }
+                        pm.h3(new tz6(rd7Var, jhdVar, (byte) 19));
+                        rd7Var.getMessagesStorage().s1(jhdVar.users, jhdVar.chats, true, true);
+                        long j2 = this.c;
+                        if (z && Math.abs(rd7Var.getConnectionsManager().getCurrentTime() - jhdVar.participant.date) < 86400) {
+                            hg7 messagesStorage2 = rd7Var.getMessagesStorage();
+                            messagesStorage2.getClass();
+                            CountDownLatch countDownLatch2 = new CountDownLatch(1);
+                            boolean[] zArr2 = new boolean[1];
+                            messagesStorage2.a.b(new fe7(messagesStorage2, j2, zArr2, countDownLatch2, (byte) 1));
+                            try {
+                                countDownLatch2.await();
+                            } catch (Exception e2) {
+                                messagesStorage2.p(e2, true);
+                            }
+                            if (!zArr2[0]) {
+                                ogc ogcVar = new ogc();
+                                ogcVar.flags = 256;
+                                int i = rd7Var.getUserConfig().i();
+                                ogcVar.id = i;
+                                ogcVar.local_id = i;
+                                ogcVar.date = jhdVar.participant.date;
+                                umc umcVar = new umc();
+                                ogcVar.from_id = umcVar;
+                                umcVar.user_id = jhdVar.participant.inviter_id;
+                                qmc qmcVar = new qmc();
+                                ogcVar.peer_id = qmcVar;
+                                qmcVar.channel_id = j2;
+                                ogcVar.media_unread = true;
+                                ogcVar.unread = true;
+                                ogcVar.post = true;
+                                if (tL_channelParticipantSelf.via_invite && tL_channelParticipantSelf.inviter_id == rd7Var.getUserConfig().e()) {
+                                    m9cVar = new x9c();
+                                    ogcVar.action = m9cVar;
+                                } else {
+                                    m9cVar = new m9c();
+                                    ogcVar.action = m9cVar;
+                                }
+                                m9cVar.users.add(Long.valueOf(rd7Var.getUserConfig().e()));
+                                ogcVar.dialog_id = -j2;
+                                rd7Var.getUserConfig().u(false);
+                                arrayList = new ArrayList();
+                                ArrayList arrayList2 = new ArrayList();
+                                ConcurrentHashMap concurrentHashMap = new ConcurrentHashMap();
+                                for (int i2 = 0; i2 < jhdVar.users.size(); i2++) {
+                                    w8d w8dVar = jhdVar.users.get(i2);
+                                    concurrentHashMap.put(Long.valueOf(w8dVar.id), w8dVar);
+                                }
+                                arrayList2.add(ogcVar);
+                                arrayList.add(new n57(rd7Var.currentAccount, (a9c) ogcVar, (AbstractMap) concurrentHashMap, (AbstractMap) null, true, false));
+                                if (ogcVar.from_id.user_id != rd7Var.getUserConfig().e()) {
+                                    rd7Var.getMessagesStorage().a.b(new g87(rd7Var, arrayList, (byte) 2));
+                                }
+                                rd7Var.getMessagesStorage().p1(arrayList2, true, true, false, 0, false, 0, 0L);
+                                ArrayList arrayList3 = arrayList;
+                                hg7 messagesStorage3 = rd7Var.getMessagesStorage();
+                                messagesStorage3.a.b(new ke7(messagesStorage3, jhdVar.participant.inviter_id, j2, (byte) 1));
+                                pm.h3(new qa7((Object) rd7Var, j2, (Object) arrayList3, (Object) jhdVar, (byte) 15));
+                                break;
+                            }
+                        }
+                        arrayList = null;
+                        ArrayList arrayList32 = arrayList;
+                        hg7 messagesStorage32 = rd7Var.getMessagesStorage();
+                        messagesStorage32.a.b(new ke7(messagesStorage32, jhdVar.participant.inviter_id, j2, (byte) 1));
+                        pm.h3(new qa7((Object) rd7Var, j2, (Object) arrayList32, (Object) jhdVar, (byte) 15));
+                    }
                 }
-                t87Var.e = a79Var;
-                a79Var.I(a79Var.e[0] - 1);
-            }
-            this.d = false;
-            setContentDescription(woVar.i);
+                break;
+            case 1:
+                du0 du0Var = (du0) obj2;
+                du0Var.getClass();
+                pm.h3(new yt0(du0Var, bvbVar, tLObject, (TwoStepVerificationActivity) obj, this.b, this.c));
+                break;
+            case 2:
+                ux5 ux5Var = (ux5) obj2;
+                zce zceVar = (zce) obj;
+                if (tLObject instanceof xld) {
+                    rd7.w1(ux5Var.a).d4(((xld) tLObject).updates, false);
+                } else if (tLObject instanceof yld) {
+                    pm.h3(new qx5(ux5Var, (yld) tLObject, this.c, (byte) 1));
+                }
+                pm.h3(new hi((Object) ux5Var, (Object) bvbVar, this.b, (Object) zceVar, (byte) 22));
+                break;
+            case 3:
+                pm.h3(new yt0((m76) obj2, tLObject, this.c, (String) obj, this.b, bvbVar));
+                break;
+            default:
+                rd7 rd7Var2 = (rd7) obj2;
+                w8d w8dVar2 = (w8d) obj;
+                if (bvbVar == null) {
+                    if (tLObject instanceof k8d) {
+                        rd7Var2.d4((k8d) tLObject, false);
+                    }
+                    if (z && !hif.D(w8dVar2)) {
+                        pm.i3(new u77(rd7Var2, this.c, (byte) 14), 1000L);
+                        break;
+                    }
+                }
+                break;
         }
     }
 
-    @Override // tue
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ave.y8));
+    public /* synthetic */ x87(byte b, long j, fq7 fq7Var, Object obj, boolean z) {
+        this.a = b;
+        this.d = fq7Var;
+        this.e = obj;
+        this.b = z;
+        this.c = j;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z = rf6.a0;
-        wo woVar = this.a;
-        t87 t87Var = this.c;
-        if (z) {
-            t87Var.setBounds(getMeasuredWidth() - pm.M(41.0f), qp8.E(24.0f, getMeasuredHeight(), 2), getMeasuredWidth() - pm.M(17.0f), (pm.M(24.0f) + getMeasuredHeight()) / 2);
-            woVar.setBounds(0, 0, getMeasuredWidth() - pm.M(59.0f), getMeasuredHeight());
-        } else {
-            t87Var.setBounds(pm.M(17.0f), qp8.E(24.0f, getMeasuredHeight(), 2), pm.M(41.0f), (pm.M(24.0f) + getMeasuredHeight()) / 2);
-            woVar.setBounds(pm.M(59.0f), 0, getMeasuredWidth(), getMeasuredHeight());
-        }
-        woVar.draw(canvas);
-        t87Var.draw(canvas);
+    public /* synthetic */ x87(m76 m76Var, long j, String str, boolean z) {
+        this.a = (byte) 3;
+        this.d = m76Var;
+        this.c = j;
+        this.e = str;
+        this.b = z;
     }
 
-    public boolean getState() {
-        return this.e;
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int mode = View.MeasureSpec.getMode(i);
-        int i3 = this.n;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(mode == 1073741824 ? Math.max(View.MeasureSpec.getSize(i), i3) : Math.min(View.MeasureSpec.getSize(i), i3), mode), View.MeasureSpec.makeMeasureSpec(pm.M(48.0f), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (getVisibility() != 0 || getAlpha() < 0.5f) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // tue
-    public final void updateColors() {
-        try {
-            wo woVar = this.a;
-            if (woVar != null) {
-                woVar.u(ave.u0(ave.y8, this.b));
-                invalidate();
-            }
-        } catch (Exception e) {
-            qe4.g(e, true);
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.a || super.verifyDrawable(drawable);
+    public /* synthetic */ x87(rd7 rd7Var, boolean z, w8d w8dVar, long j) {
+        this.a = (byte) 4;
+        this.d = rd7Var;
+        this.b = z;
+        this.e = w8dVar;
+        this.c = j;
     }
 }

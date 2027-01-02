@@ -1,48 +1,39 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.text.TextPaint;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class e4b {
-    public final ym4 a;
-    public c86 b;
-    public final int c;
-    public final /* synthetic */ f4b d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class e4b extends f98 {
+    public final /* synthetic */ f4b J3;
 
-    public e4b(f4b f4bVar, int i) {
-        this.d = f4bVar;
-        this.c = i;
-        ym4 ym4Var = new ym4(f4bVar.getContext());
-        ym4Var.c = true;
-        TextPaint textPaint = new TextPaint(1);
-        ym4Var.e = textPaint;
-        ym4Var.f = new Paint(1);
-        Paint paint = new Paint(1);
-        ym4Var.h = paint;
-        Paint paint2 = new Paint(1);
-        ym4Var.n = paint2;
-        ym4Var.x = pm.M(35.0f);
-        ym4Var.y = pm.M(22.0f);
-        ym4Var.H = pm.M(8.0f);
-        ym4Var.I = pm.M(3.5f);
-        ym4Var.J = new RectF();
-        ym4Var.K = 0.0f;
-        textPaint.setTextSize(pm.M(14.0f));
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        textPaint.setTypeface(Typeface.create("sans-serif-medium", 0));
-        paint.setStrokeWidth(pm.O(1.5f));
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint2.setStyle(style);
-        paint2.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setStrokeWidth(pm.M(2.0f));
-        this.a = ym4Var;
-        ym4Var.setPadding(pm.M(16.0f), 0, pm.M(16.0f), 0);
-        f4bVar.h.addView(ym4Var);
-        f4bVar.n.add(this);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e4b(f4b f4bVar, Context context, v9b v9bVar, d98 d98Var, e53 e53Var) {
+        super(context, v9bVar, d98Var, e53Var);
+        this.J3 = f4bVar;
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        if (fk5.c) {
+            fk5.b.add(this);
+        } else {
+            super.invalidate();
+        }
+    }
+
+    @Override // f98
+    public final boolean w0() {
+        return getParent() != null && ((Integer) ((View) getParent()).getTag()).intValue() == this.J3.f.getCurrentItem();
+    }
+
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (fk5.c) {
+            fk5.b.add(this);
+        } else {
+            super.invalidate(i, i2, i3, i4);
+        }
     }
 }

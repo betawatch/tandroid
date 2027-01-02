@@ -1,44 +1,41 @@
 // default package
 
-import java.util.List;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class fa0 extends mz2 {
-    public final List a;
-    public final String b;
+public final class fa0 extends ly2 {
+    public final String a;
+    public final byte[] b;
 
-    public fa0(String str, List list) {
-        this.a = list;
-        this.b = str;
+    public fa0(String str, byte[] bArr) {
+        this.a = str;
+        this.b = bArr;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof mz2)) {
+        if (!(obj instanceof ly2)) {
             return false;
         }
-        fa0 fa0Var = (fa0) ((mz2) obj);
+        ly2 ly2Var = (ly2) obj;
+        fa0 fa0Var = (fa0) ly2Var;
         if (!this.a.equals(fa0Var.a)) {
             return false;
         }
-        String str = fa0Var.b;
-        String str2 = this.b;
-        return str2 == null ? str == null : str2.equals(str);
+        if (ly2Var instanceof fa0) {
+            fa0Var = (fa0) ly2Var;
+        }
+        return Arrays.equals(this.b, fa0Var.b);
     }
 
     public final int hashCode() {
-        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
-        String str = this.b;
-        return hashCode ^ (str == null ? 0 : str.hashCode());
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("FilesPayload{files=");
-        sb.append(this.a);
-        sb.append(", orgId=");
-        return c50.k(sb, this.b, "}");
+        return "File{filename=" + this.a + ", contents=" + Arrays.toString(this.b) + "}";
     }
 }

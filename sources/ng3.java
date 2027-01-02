@@ -1,38 +1,42 @@
 // default package
 
-import j$.util.Objects;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class ng3 {
-    public final String a;
-    public final String b;
-    public final String c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ng3 implements xj3, xt2 {
+    public final /* synthetic */ rg3 a;
 
-    public ng3(String str, String str2, String str3) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
+    public /* synthetic */ ng3(rg3 rg3Var) {
+        this.a = rg3Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && ng3.class == obj.getClass()) {
-            ng3 ng3Var = (ng3) obj;
-            if (Objects.equals(this.a, ng3Var.a) && Objects.equals(this.b, ng3Var.b) && Objects.equals(this.c, ng3Var.c)) {
-                return true;
-            }
-        }
+    @Override // xj3
+    public final boolean I() {
         return false;
     }
 
-    public final int hashCode() {
-        int hashCode = this.a.hashCode() * 31;
-        String str = this.b;
-        int hashCode2 = (hashCode + (str != null ? str.hashCode() : 0)) * 31;
-        String str2 = this.c;
-        return hashCode2 + (str2 != null ? str2.hashCode() : 0);
+    @Override // xt2
+    public final void b(w8d w8dVar) {
+        this.a.y0(w8dVar);
+    }
+
+    @Override // xj3
+    public final boolean s(dk3 dk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, n6f n6fVar) {
+        if (arrayList.isEmpty()) {
+            return true;
+        }
+        long j = ((gg7) arrayList.get(0)).a;
+        if (!pth.D(j)) {
+            return true;
+        }
+        rg3 rg3Var = this.a;
+        rg3Var.y0(rg3Var.getMessagesController().b2(Long.valueOf(j)));
+        return true;
+    }
+
+    @Override // xj3
+    public final boolean w(dk3 dk3Var) {
+        return false;
     }
 }

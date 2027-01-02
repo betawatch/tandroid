@@ -1,22 +1,20 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class idi extends e4 {
-    public static final Parcelable.Creator<idi> CREATOR = new kdi((byte) 4);
-    public final byte[] a;
-
-    public idi(byte[] bArr) {
-        this.a = bArr;
+public final class idi extends chf {
+    @Override // chf
+    public final void m(Object obj, long j, double d) {
+        this.a.putDouble(obj, j, d);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.c(parcel, 1, this.a);
-        o8i.s(parcel, r);
+    @Override // chf
+    public final void n(Object obj, long j, float f) {
+        this.a.putFloat(obj, j, f);
+    }
+
+    @Override // chf
+    public final void o(Object obj, long j, boolean z) {
+        this.a.putBoolean(obj, j, z);
     }
 }

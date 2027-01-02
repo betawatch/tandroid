@@ -1,80 +1,40 @@
 // default package
 
-import java.util.ListIterator;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class cgi extends vgf implements ListIterator {
-    public final int b;
-    public int c;
-    public final mki d;
+public final class cgi extends tri {
+    private static final cgi zzb;
+    private int zzd;
+    private int zze;
+    private double zzf;
+    private double zzg;
+    private double zzh;
+    private double zzi;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cgi(mki mkiVar, int i) {
-        super((byte) 3);
-        int size = mkiVar.size();
-        if (i < 0 || i > size) {
-            lq3.d(xji.c(i, size, "index"));
-            throw null;
+    static {
+        cgi cgiVar = new cgi();
+        zzb = cgiVar;
+        tri.e(cgi.class, cgiVar);
+    }
+
+    @Override // tri
+    public final Object h(int i, tri triVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        this.b = size;
-        this.c = i;
-        this.d = mkiVar;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            c85.o();
+        if (i2 == 2) {
+            return new qti(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဋ\u0000\u0002က\u0001\u0003က\u0002\u0004က\u0003\u0005က\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
+        }
+        if (i2 == 3) {
+            return new cgi();
+        }
+        if (i2 == 4) {
+            return new ylh(zzb);
+        }
+        if (i2 != 5) {
             return null;
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            c85.o();
-            return null;
-        }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+        return zzb;
     }
 }

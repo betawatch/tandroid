@@ -1,21 +1,43 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.location.Location;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class ue6 {
-    public final TLRPC.TL_textWithEntities a;
-    public final int b;
-    public TLRPC.TL_textWithEntities c;
-    public int d;
-    public int e = -1;
-    public int f = -1;
-    public int g = -1;
-    public TLRPC.TL_textWithEntities h;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ue6 implements dt2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ df6 b;
 
-    public ue6(TLRPC.TL_textWithEntities tL_textWithEntities, int i) {
-        this.a = tL_textWithEntities;
-        this.b = i;
+    public /* synthetic */ ue6(df6 df6Var, byte b) {
+        this.a = b;
+        this.b = df6Var;
+    }
+
+    @Override // dt2
+    public final void accept(Object obj) {
+        byte b = this.a;
+        df6 df6Var = this.b;
+        switch (b) {
+            case 0:
+                Integer num = (Integer) obj;
+                df6Var.getClass();
+                int intValue = num.intValue();
+                boolean z = true;
+                if (intValue == 0) {
+                    Utilities.d.b(new xhf(df6Var, z, (byte) 26));
+                    break;
+                } else if (intValue == 1) {
+                    Utilities.d.b(new xe6(df6Var, num, (byte) 0));
+                    break;
+                } else if (intValue == 2) {
+                    Utilities.d.b(new ve6(df6Var, (byte) 3));
+                    break;
+                }
+                break;
+            default:
+                df6Var.m((Location) obj);
+                break;
+        }
     }
 }

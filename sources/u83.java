@@ -1,168 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.content.Context;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class u83 extends ajb implements vu4 {
-    public final /* synthetic */ byte a;
-    public byte b;
-    public /* synthetic */ boolean c;
-    public final /* synthetic */ a93 d;
-    public final /* synthetic */ int e;
-    public Object f;
+public final class u83 implements p05 {
+    public final v83 a;
+    public final nl2 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ u83(a93 a93Var, int i, hx2 hx2Var, byte b) {
-        super(2, hx2Var);
-        this.a = b;
-        this.d = a93Var;
-        this.e = i;
+    public u83(v83 v83Var, nl2 nl2Var) {
+        this.a = v83Var;
+        this.b = nl2Var;
     }
 
-    @Override // ih0
-    public final hx2 create(Object obj, hx2 hx2Var) {
-        byte b = this.a;
-        int i = this.e;
-        a93 a93Var = this.d;
-        switch (b) {
-            case 0:
-                u83 u83Var = new u83(a93Var, i, hx2Var, (byte) 0);
-                u83Var.c = ((Boolean) obj).booleanValue();
-                return u83Var;
-            default:
-                u83 u83Var2 = new u83(a93Var, i, hx2Var, (byte) 1);
-                u83Var2.c = ((Boolean) obj).booleanValue();
-                return u83Var2;
-        }
+    @Override // p05
+    public final boolean d(int i, int i2) {
+        return false;
     }
 
-    @Override // vu4
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        fgf fgfVar = fgf.a;
-        Boolean bool = (Boolean) obj;
-        bool.booleanValue();
-        hx2 hx2Var = (hx2) obj2;
-        switch (b) {
-        }
-        return ((u83) create(bool, hx2Var)).invokeSuspend(fgfVar);
+    @Override // p05
+    public final w05 f(Context context, boolean z) {
+        return new w83(context, this.a, this.b);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:11:0x0064  */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0069  */
-    /* JADX WARN: Type inference failed for: r0v1, types: [byte] */
-    /* JADX WARN: Type inference failed for: r0v19 */
-    /* JADX WARN: Type inference failed for: r0v20 */
-    /* JADX WARN: Type inference failed for: r0v4 */
-    /* JADX WARN: Type inference failed for: r0v7 */
-    @Override // ih0
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object invokeSuspend(Object obj) {
-        Throwable th;
-        i3b i3bVar;
-        boolean z;
-        boolean z2;
-        Object obj2;
-        byte b = this.a;
-        int i = this.e;
-        dy2 dy2Var = dy2.a;
-        a93 a93Var = this.d;
-        switch (b) {
-            case 0:
-                boolean z3 = this.b;
-                try {
-                } catch (Throwable th2) {
-                    th = th2;
-                    if (z3 != 0) {
-                        ev5 c = a93Var.c();
-                        this.f = th;
-                        this.c = z3;
-                        this.b = (byte) 2;
-                        Object b2 = c.b(this);
-                        if (b2 == dy2Var) {
-                            return dy2Var;
-                        }
-                        obj = b2;
-                        th = th;
-                        z3 = z3;
-                    }
-                }
-                if (z3 == 0) {
-                    x7i.b(obj);
-                    boolean z4 = this.c;
-                    this.c = z4;
-                    this.b = (byte) 1;
-                    obj = a93Var.h(z4, this);
-                    z3 = z4;
-                    if (obj == dy2Var) {
-                        return dy2Var;
-                    }
-                } else {
-                    if (z3 != 1) {
-                        if (z3 != 2) {
-                            une.b("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        boolean z5 = this.c;
-                        th = (Throwable) this.f;
-                        x7i.b(obj);
-                        z3 = z5;
-                        i = ((Number) obj).intValue();
-                        th = th;
-                        i3bVar = new t99(i, th);
-                        z = z3;
-                        return new u38(i3bVar, Boolean.valueOf(z));
-                    }
-                    boolean z6 = this.c;
-                    x7i.b(obj);
-                    z3 = z6;
-                }
-                i3bVar = (i3b) obj;
-                z = z3;
-                return new u38(i3bVar, Boolean.valueOf(z));
-            default:
-                byte b3 = this.b;
-                if (b3 == 0) {
-                    x7i.b(obj);
-                    z2 = this.c;
-                    this.c = z2;
-                    this.b = (byte) 1;
-                    obj = ((vf4) a93Var.j.getValue()).a(new j83(3, (hx2) null), this);
-                    if (obj == dy2Var) {
-                        return dy2Var;
-                    }
-                } else {
-                    if (b3 != 1) {
-                        if (b3 != 2) {
-                            une.b("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        obj2 = this.f;
-                        x7i.b(obj);
-                        i = ((Number) obj).intValue();
-                        obj = obj2;
-                        return new w63(obj == null ? obj.hashCode() : 0, i, obj);
-                    }
-                    z2 = this.c;
-                    x7i.b(obj);
-                }
-                if (z2) {
-                    ev5 c2 = a93Var.c();
-                    this.f = obj;
-                    this.b = (byte) 2;
-                    Object b4 = c2.b(this);
-                    if (b4 == dy2Var) {
-                        return dy2Var;
-                    }
-                    Object obj3 = obj;
-                    obj = b4;
-                    obj2 = obj3;
-                    i = ((Number) obj).intValue();
-                    obj = obj2;
-                }
-                return new w63(obj == null ? obj.hashCode() : 0, i, obj);
-        }
+    @Override // ov3
+    public final long g(long j) {
+        return j;
     }
 }

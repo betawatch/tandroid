@@ -1,77 +1,38 @@
 // default package
 
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class joi {
-    public final int a;
-    public final TaskCompletionSource b = new TaskCompletionSource();
-    public final byte c;
-    public final Bundle d;
-    public final /* synthetic */ byte e;
+public final class joi extends tri {
+    private static final joi zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private long zzg;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public joi(int i, int i2, Bundle bundle, byte b) {
-        this.e = b;
-        this.a = i;
-        this.c = i2;
-        this.d = bundle;
+    static {
+        joi joiVar = new joi();
+        zzb = joiVar;
+        tri.e(joi.class, joiVar);
     }
 
-    public final boolean a() {
-        switch (this.e) {
-            case 0:
-                return true;
-            default:
-                return false;
+    @Override // tri
+    public final Object h(int i, tri triVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-    }
-
-    public final void b(Bundle bundle) {
-        if (Log.isLoggable("MessengerIpcClient", 3)) {
-            String joiVar = toString();
-            String valueOf = String.valueOf(bundle);
-            StringBuilder sb = new StringBuilder(joiVar.length() + 16 + valueOf.length());
-            sb.append("Finishing ");
-            sb.append(joiVar);
-            sb.append(" with ");
-            sb.append(valueOf);
-            Log.d("MessengerIpcClient", sb.toString());
+        if (i2 == 2) {
+            return new qti(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003ဂ\u0002", new Object[]{"zzd", "zze", asi.H, "zzf", "zzg"});
         }
-        this.b.setResult(bundle);
-    }
-
-    public final void c(t50 t50Var) {
-        if (Log.isLoggable("MessengerIpcClient", 3)) {
-            String joiVar = toString();
-            String obj = t50Var.toString();
-            StringBuilder sb = new StringBuilder(joiVar.length() + 14 + obj.length());
-            sb.append("Failing ");
-            sb.append(joiVar);
-            sb.append(" with ");
-            sb.append(obj);
-            Log.d("MessengerIpcClient", sb.toString());
+        if (i2 == 3) {
+            return new joi();
         }
-        this.b.setException(t50Var);
-    }
-
-    public final String toString() {
-        byte b = this.c;
-        int length = String.valueOf((int) b).length();
-        int i = this.a;
-        int length2 = String.valueOf(i).length();
-        boolean a = a();
-        StringBuilder sb = new StringBuilder(length + 19 + length2 + 8 + String.valueOf(a).length() + 1);
-        sb.append("Request { what=");
-        sb.append((int) b);
-        sb.append(" id=");
-        sb.append(i);
-        sb.append(" oneWay=");
-        sb.append(a);
-        sb.append("}");
-        return sb.toString();
+        if (i2 == 4) {
+            return new vli(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

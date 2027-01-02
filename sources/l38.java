@@ -1,81 +1,57 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l38 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q38 b;
+public final class l38 implements TextWatcher {
+    public boolean a;
+    public final /* synthetic */ EditTextBoldCursor b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ i48 d;
 
-    public /* synthetic */ l38(q38 q38Var, byte b) {
-        this.a = b;
-        this.b = q38Var;
+    public l38(i48 i48Var, EditTextBoldCursor editTextBoldCursor, String str) {
+        this.d = i48Var;
+        this.b = editTextBoldCursor;
+        this.c = str;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(final ValueAnimator valueAnimator) {
-        byte b = this.a;
-        final q38 q38Var = this.b;
-        switch (b) {
-            case 0:
-                final byte b2 = 1;
-                q38Var.f.f(new Runnable() { // from class: k38
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        ValueAnimator valueAnimator2 = valueAnimator;
-                        q38 q38Var2 = q38Var;
-                        switch (b3) {
-                            case 0:
-                                q38Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                g88 g88Var = q38Var2.a;
-                                if (g88Var != null) {
-                                    g88Var.x0();
-                                    break;
-                                }
-                                break;
-                            default:
-                                q38Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                g88 g88Var2 = q38Var2.a;
-                                if (g88Var2 != null) {
-                                    g88Var2.x0();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                final byte b3 = 0;
-                q38Var.f.f(new Runnable() { // from class: k38
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        ValueAnimator valueAnimator2 = valueAnimator;
-                        q38 q38Var2 = q38Var;
-                        switch (b32) {
-                            case 0:
-                                q38Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                g88 g88Var = q38Var2.a;
-                                if (g88Var != null) {
-                                    g88Var.x0();
-                                    break;
-                                }
-                                break;
-                            default:
-                                q38Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                g88 g88Var2 = q38Var2.a;
-                                if (g88Var2 != null) {
-                                    g88Var2.x0();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        if (this.a) {
+            return;
         }
+        boolean z = true;
+        this.a = true;
+        int i = 0;
+        while (true) {
+            if (i >= editable.length()) {
+                z = false;
+                break;
+            }
+            char charAt = editable.charAt(i);
+            if ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && !((charAt >= '0' && charAt <= '9') || charAt == '-' || charAt == ' '))) {
+                break;
+            } else {
+                i++;
+            }
+        }
+        this.a = false;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        if (z) {
+            editTextBoldCursor.setErrorText(md6.M0(2131746981, null));
+        } else {
+            this.d.X0(editTextBoldCursor, this.c, editable, false);
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

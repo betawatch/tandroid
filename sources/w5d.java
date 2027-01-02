@@ -1,46 +1,44 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class w5d extends a2d {
-    public long channel_id;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class w5d extends e2d {
     private int flags;
-    public ArrayList<Integer> messages;
-    public boolean pinned;
-    public int pts;
-    public int pts_count;
+    public ylc peer;
+    public mbd wallpaper;
+    public boolean wallpaper_overridden;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updatePinnedChannelMessages";
+        return "updatePeerWallpaper";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.pinned = TLObject.hasFlag(readInt32, 1);
-        this.channel_id = inputSerializedData.readInt64(z);
-        this.messages = Vector.deserializeInt(inputSerializedData, z);
-        this.pts = inputSerializedData.readInt32(z);
-        this.pts_count = inputSerializedData.readInt32(z);
+        this.wallpaper_overridden = TLObject.hasFlag(readInt32, 2);
+        this.peer = ylc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.wallpaper = mbd.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1538885128);
-        int flag = TLObject.setFlag(this.flags, 1, this.pinned);
+        outputSerializedData.writeInt32(-1371598819);
+        int flag = TLObject.setFlag(this.flags, 2, this.wallpaper_overridden);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.channel_id);
-        Vector.serializeInt(outputSerializedData, this.messages);
-        outputSerializedData.writeInt32(this.pts);
-        outputSerializedData.writeInt32(this.pts_count);
+        int flag2 = TLObject.setFlag(flag, 1, this.wallpaper != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.wallpaper.serializeToStream(outputSerializedData);
+        }
     }
 }

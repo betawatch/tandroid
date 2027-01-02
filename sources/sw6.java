@@ -1,85 +1,130 @@
 // default package
 
-import android.net.Uri;
-import j$.util.Objects;
-import java.util.List;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.view.ContextThemeWrapper;
+import android.view.View;
+import android.widget.ImageButton;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class sw6 {
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public static final String p;
-    public final Uri a;
-    public final String b;
-    public final pw6 c;
-    public final jw6 d;
-    public final List e;
-    public final String f;
-    public final vr5 g;
-    public final long h;
+public final class sw6 extends rq {
+    public qx6 H;
+    public final long I;
+    public long J;
+    public final c1 K;
+    public final sx6 f;
+    public final uv6 h;
+    public final Context n;
+    public kx6 r;
+    public ArrayList s;
+    public rw6 w;
+    public RecyclerView x;
+    public boolean y;
 
-    static {
-        String str = pjf.a;
-        i = "0";
-        j = "1";
-        k = "2";
-        l = "3";
-        m = "4";
-        n = "5";
-        o = "6";
-        p = "7";
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public sw6(Context context) {
+        super(r3, r0 == 0 ? z3i.e(r3) : r0);
+        ContextThemeWrapper a = z3i.a(context, false);
+        int g = z3i.g(a, R.attr.mediaRouteTheme);
+        this.r = kx6.c;
+        this.K = new c1(this, (byte) 8);
+        Context context2 = getContext();
+        this.f = sx6.d(context2);
+        this.h = new uv6(this, (byte) 2);
+        this.n = context2;
+        this.I = context2.getResources().getInteger(R.integer.mr_update_routes_delay_ms);
     }
 
-    public sw6(Uri uri, String str, pw6 pw6Var, jw6 jw6Var, List list, String str2, vr5 vr5Var, long j2) {
-        this.a = uri;
-        this.b = rj7.n(str);
-        this.c = pw6Var;
-        this.d = jw6Var;
-        this.e = list;
-        this.f = str2;
-        this.g = vr5Var;
-        tr5 p2 = vr5.p();
-        for (int i2 = 0; i2 < vr5Var.size(); i2++) {
-            vw6 vw6Var = (vw6) vr5Var.get(i2);
-            lc2 lc2Var = new lc2();
-            lc2Var.d = vw6Var.a;
-            lc2Var.a = vw6Var.b;
-            lc2Var.e = vw6Var.c;
-            lc2Var.b = vw6Var.d;
-            lc2Var.c = vw6Var.e;
-            lc2Var.f = vw6Var.f;
-            lc2Var.g = vw6Var.g;
-            p2.c(new uw6(lc2Var));
+    public final void e() {
+        if (this.H == null && this.y) {
+            this.f.getClass();
+            sx6.b();
+            ArrayList arrayList = new ArrayList(sx6.c().j);
+            int size = arrayList.size();
+            while (true) {
+                int i = size - 1;
+                if (size <= 0) {
+                    break;
+                }
+                qx6 qx6Var = (qx6) arrayList.get(i);
+                if (qx6Var.d() || !qx6Var.g || !qx6Var.h(this.r)) {
+                    arrayList.remove(i);
+                }
+                size = i;
+            }
+            Collections.sort(arrayList, wv6.c);
+            long uptimeMillis = SystemClock.uptimeMillis() - this.J;
+            long j = this.I;
+            if (uptimeMillis < j) {
+                c1 c1Var = this.K;
+                c1Var.removeMessages(1);
+                c1Var.sendMessageAtTime(c1Var.obtainMessage(1, arrayList), this.J + j);
+            } else {
+                this.J = SystemClock.uptimeMillis();
+                this.s.clear();
+                this.s.addAll(arrayList);
+                this.w.D();
+            }
         }
-        p2.g();
-        this.h = j2;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void f(kx6 kx6Var) {
+        if (kx6Var == null) {
+            ld6.l("selector must not be null");
+            return;
         }
-        if (!(obj instanceof sw6)) {
-            return false;
+        if (this.r.equals(kx6Var)) {
+            return;
         }
-        sw6 sw6Var = (sw6) obj;
-        return this.a.equals(sw6Var.a) && Objects.equals(this.b, sw6Var.b) && Objects.equals(this.c, sw6Var.c) && Objects.equals(this.d, sw6Var.d) && this.e.equals(sw6Var.e) && Objects.equals(this.f, sw6Var.f) && this.g.equals(sw6Var.g) && this.h == sw6Var.h;
+        this.r = kx6Var;
+        if (this.y) {
+            sx6 sx6Var = this.f;
+            uv6 uv6Var = this.h;
+            sx6Var.h(uv6Var);
+            sx6Var.a(kx6Var, uv6Var, 1);
+        }
+        e();
     }
 
-    public final int hashCode() {
-        int hashCode = this.a.hashCode() * 31;
-        String str = this.b;
-        int hashCode2 = (hashCode + (str == null ? 0 : str.hashCode())) * 31;
-        pw6 pw6Var = this.c;
-        int hashCode3 = (hashCode2 + (pw6Var == null ? 0 : pw6Var.hashCode())) * 31;
-        jw6 jw6Var = this.d;
-        int hashCode4 = (this.e.hashCode() + ((hashCode3 + (jw6Var == null ? 0 : jw6Var.hashCode())) * 31)) * 31;
-        return (int) (((this.g.hashCode() + ((hashCode4 + (this.f != null ? r0.hashCode() : 0)) * 31)) * 31 * 31) + this.h);
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.y = true;
+        this.f.a(this.r, this.h, 1);
+        e();
+    }
+
+    @Override // rq, cq2, android.app.Dialog
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        setContentView(R.layout.mr_picker_dialog);
+        View decorView = getWindow().getDecorView();
+        Context context = this.n;
+        decorView.setBackgroundColor(context.getColor(z3i.h(context) ? R.color.mr_dynamic_dialog_background_light : R.color.mr_dynamic_dialog_background_dark));
+        this.s = new ArrayList();
+        ((ImageButton) findViewById(R.id.mr_picker_close_button)).setOnClickListener(new i6(this, (byte) 10));
+        this.w = new rw6(this);
+        RecyclerView recyclerView = (RecyclerView) findViewById(R.id.mr_picker_list);
+        this.x = recyclerView;
+        recyclerView.setAdapter(this.w);
+        this.x.setLayoutManager(new h66());
+        getWindow().setLayout(!context.getResources().getBoolean(R.bool.is_tablet) ? -1 : y3i.a(context), context.getResources().getBoolean(R.bool.is_tablet) ? -2 : -1);
+    }
+
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.y = false;
+        this.f.h(this.h);
+        this.K.removeMessages(1);
     }
 }

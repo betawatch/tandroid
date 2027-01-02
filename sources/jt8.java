@@ -1,70 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class jt8 implements nx4 {
-    public static final jt8 a;
-    private static final hca descriptor;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
 
-    static {
-        jt8 jt8Var = new jt8();
-        a = jt8Var;
-        em8 em8Var = new em8("com.google.firebase.sessions.ProcessData", jt8Var, 2);
-        em8Var.j("pid", false);
-        em8Var.j("uuid", false);
-        descriptor = em8Var;
-    }
-
-    @Override // nx4
-    public final t06[] a() {
-        return new t06[]{av5.a, wfb.a};
-    }
-
-    @Override // t06
-    public final void b(y40 y40Var, Object obj) {
-        lt8 lt8Var = (lt8) obj;
-        lt8Var.getClass();
-        hca hcaVar = descriptor;
-        y40 a2 = y40Var.a(hcaVar);
-        int i = lt8Var.a;
-        a2.c(hcaVar, 0);
-        a2.d(i);
-        String str = lt8Var.b;
-        str.getClass();
-        a2.c(hcaVar, 1);
-        a2.k(str);
-        a2.l(hcaVar);
-    }
-
-    @Override // t06
-    public final Object c(nti ntiVar) {
-        hca hcaVar = descriptor;
-        nti b = ntiVar.b(hcaVar);
-        String str = null;
-        boolean z = true;
-        int i = 0;
-        int i2 = 0;
-        while (z) {
-            int c = b.c(hcaVar);
-            if (c == -1) {
-                z = false;
-            } else if (c == 0) {
-                i2 = b.e(hcaVar, 0);
-                i |= 1;
-            } else {
-                if (c != 1) {
-                    throw new k06(c);
-                }
-                str = b.n(hcaVar, 1);
-                i |= 2;
-            }
-        }
-        b.o(hcaVar);
-        return new lt8(i, i2, str);
-    }
-
-    @Override // t06
-    public final hca d() {
-        return descriptor;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class jt8 extends gse {
+    @Override // gse
+    public final int a(int i) {
+        RectF rectF = ProfileActivity.o7;
+        return i;
     }
 }

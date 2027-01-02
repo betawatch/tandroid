@@ -2,39 +2,41 @@
 
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class sf0 extends et5 {
-    public static final Pattern e = mp6.m;
+public final class sf0 extends gr5 {
+    public static final Pattern e = Pattern.compile("`+");
+    public static final Pattern f = Pattern.compile("^`+");
 
-    @Override // et5
-    public final an6 b() {
-        int i = this.d + 1;
-        this.d = i;
-        mp6 mp6Var = this.a;
-        mp6Var.g = i;
-        if (mp6Var.d() == '\n') {
-            x34 x34Var = new x34((byte) 1);
-            this.d++;
-            return x34Var;
+    @Override // gr5
+    public final wk6 b() {
+        String a;
+        String a2 = a(f);
+        if (a2 == null) {
+            return null;
         }
-        if (this.d < this.c.length()) {
-            String str = this.c;
-            int i2 = this.d;
-            if (e.matcher(str.substring(i2, i2 + 1)).matches()) {
-                String str2 = this.c;
-                int i3 = this.d;
-                this.a.getClass();
-                pre preVar = new pre(str2.substring(i3, i3 + 1));
-                this.d++;
-                return preVar;
+        int i = this.d;
+        do {
+            a = a(e);
+            if (a == null) {
+                this.d = i;
+                return e(a2);
+            }
+        } while (!a.equals(a2));
+        jj2 jj2Var = new jj2((byte) 0);
+        String replace = this.c.substring(i, this.d - a2.length()).replace('\n', ' ');
+        if (replace.length() >= 3 && replace.charAt(0) == ' ' && replace.charAt(replace.length() - 1) == ' ') {
+            int length = replace.length();
+            if (l6i.b(' ', replace, 0, length) != length) {
+                replace = sr2.n(1, 1, replace);
             }
         }
-        return e("\\");
+        jj2Var.h = replace;
+        return jj2Var;
     }
 
-    @Override // et5
+    @Override // gr5
     public final char c() {
-        return '\\';
+        return '`';
     }
 }

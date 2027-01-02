@@ -5,17 +5,17 @@ import android.util.Log;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public class GcmPushListenerService extends FirebaseMessagingService {
     public static final /* synthetic */ int n = 0;
 
     @Override // com.google.firebase.messaging.FirebaseMessagingService
-    public final void c(je9 je9Var) {
+    public final void c(qa9 qa9Var) {
         long parseLong;
-        Bundle bundle = je9Var.a;
+        Bundle bundle = qa9Var.a;
         String string = bundle.getString("from");
-        if (je9Var.b == null) {
+        if (qa9Var.b == null) {
             cu cuVar = new cu(0);
             for (String str : bundle.keySet()) {
                 Object obj = bundle.get(str);
@@ -26,9 +26,9 @@ public class GcmPushListenerService extends FirebaseMessagingService {
                     }
                 }
             }
-            je9Var.b = cuVar;
+            qa9Var.b = cuVar;
         }
-        HashMap hashMap = new HashMap(je9Var.b);
+        HashMap hashMap = new HashMap(qa9Var.b);
         Object obj2 = bundle.get("google.sent_time");
         if (obj2 instanceof Long) {
             parseLong = ((Long) obj2).longValue();
@@ -42,14 +42,14 @@ public class GcmPushListenerService extends FirebaseMessagingService {
             }
             parseLong = 0;
         }
-        if (n21.a) {
-            qe4.b("FCM received data: " + hashMap + " from: " + string);
+        if (i21.a) {
+            xc4.b("FCM received data: " + hashMap + " from: " + string);
         }
         PushListenerController.processRemoteMessage(2, (String) hashMap.get("p"), parseLong);
     }
 
     @Override // com.google.firebase.messaging.FirebaseMessagingService
     public final void d(String str) {
-        pm.h3(new av2(str, (byte) 5));
+        pm.h3(new cu2(str, (byte) 5));
     }
 }

@@ -1,46 +1,38 @@
 // default package
 
-import android.os.SystemClock;
-import android.view.ViewGroup;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class pa1 implements VideoSink {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ViewGroup b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class pa1 {
+    public Serializable a;
+    public ra1 b;
+    public ee9 c;
+    public boolean d;
 
-    public /* synthetic */ pa1(ViewGroup viewGroup, byte b) {
-        this.a = b;
-        this.b = viewGroup;
+    public final void a() {
+        this.d = true;
+        ra1 ra1Var = this.b;
+        if (ra1Var == null || !ra1Var.b.k(null)) {
+            return;
+        }
+        this.a = null;
+        this.b = null;
+        this.c = null;
     }
 
-    @Override // org.webrtc.VideoSink
-    public final void onFrame(VideoFrame videoFrame) {
-        switch (this.a) {
-            case 0:
-                boolean z = SystemClock.elapsedRealtime() - ((qa1) this.b).r > 1000;
-                ((qa1) this.b).r = SystemClock.elapsedRealtime();
-                ((qa1) this.b).s = videoFrame.getRotatedWidth();
-                ((qa1) this.b).w = videoFrame.getRotatedHeight();
-                ((qa1) this.b).b.d.onFrame(videoFrame);
-                if (z && !((qa1) this.b).x) {
-                    ((qa1) this.b).x = true;
-                    pm.h3(((qa1) this.b).y);
-                    break;
-                }
-                break;
-            default:
-                ((ef5) this.b).s = SystemClock.elapsedRealtime();
-                ((ef5) this.b).w = videoFrame.getRotatedWidth();
-                ((ef5) this.b).x = videoFrame.getRotatedHeight();
-                hvf hvfVar = ((ef5) this.b).c;
-                if (hvfVar != null) {
-                    hvfVar.d.onFrame(videoFrame);
-                    break;
-                }
-                break;
+    public final void finalize() {
+        ee9 ee9Var;
+        ra1 ra1Var = this.b;
+        if (ra1Var != null) {
+            qa1 qa1Var = ra1Var.b;
+            if (!qa1Var.isDone()) {
+                qa1Var.l(new w3("The completer object was garbage collected - this future would otherwise never complete. The tag was: " + this.a, (byte) 1));
+            }
         }
+        if (this.d || (ee9Var = this.c) == null) {
+            return;
+        }
+        ee9Var.k(null);
     }
 }

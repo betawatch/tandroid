@@ -1,48 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class x0i {
-    public static void a(pre preVar, pre preVar2, int i) {
-        if (preVar == null || preVar2 == null || preVar == preVar2) {
-            return;
-        }
-        StringBuilder sb = new StringBuilder(i);
-        sb.append(preVar.g);
-        an6 an6Var = (an6) preVar.f;
-        an6 an6Var2 = (an6) preVar2.f;
-        while (an6Var != an6Var2) {
-            sb.append(((pre) an6Var).g);
-            an6 an6Var3 = (an6) an6Var.f;
-            an6Var.g();
-            an6Var = an6Var3;
-        }
-        preVar.g = sb.toString();
+public final class x0i extends hfh {
+    private static final x0i zzb;
+    private int zzd;
+    private int zze;
+    private String zzf = "";
+
+    static {
+        x0i x0iVar = new x0i();
+        zzb = x0iVar;
+        hfh.k(x0i.class, x0iVar);
     }
 
-    public static void b(an6 an6Var, an6 an6Var2) {
-        pre preVar = null;
-        pre preVar2 = null;
-        int i = 0;
-        while (an6Var != null) {
-            if (an6Var instanceof pre) {
-                preVar2 = (pre) an6Var;
-                if (preVar == null) {
-                    preVar = preVar2;
-                }
-                i = preVar2.g.length() + i;
-            } else {
-                a(preVar, preVar2, i);
-                preVar = null;
-                preVar2 = null;
-                i = 0;
-            }
-            if (an6Var == an6Var2) {
-                break;
-            } else {
-                an6Var = (an6) an6Var.f;
-            }
+    @Override // hfh
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        a(preVar, preVar2, i);
+        if (i2 == 2) {
+            return new xnh(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", d4h.h, "zzf"});
+        }
+        if (i2 == 3) {
+            return new x0i();
+        }
+        if (i2 == 4) {
+            return new j2h(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

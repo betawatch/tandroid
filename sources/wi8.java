@@ -1,75 +1,48 @@
 // default package
 
-import android.webkit.JavascriptInterface;
+import android.os.Handler;
+import android.os.Message;
+import java.util.TreeMap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class wi8 {
-    public final /* synthetic */ uh8 a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class wi8 implements Handler.Callback {
+    public final qg2 a;
+    public final o53 b;
+    public g53 f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public final TreeMap e = new TreeMap();
+    public final Handler d = ojf.r(this);
+    public final et c = new et((byte) 1);
 
-    public wi8(uh8 uh8Var) {
-        this.a = uh8Var;
+    public wi8(g53 g53Var, o53 o53Var, qg2 qg2Var) {
+        this.f = g53Var;
+        this.b = o53Var;
+        this.a = qg2Var;
     }
 
-    @JavascriptInterface
-    public void onPlayerError(String str) {
-        pm.h3(new uh7((Object) this, Integer.parseInt(str), (byte) 10));
-    }
-
-    @JavascriptInterface
-    public void onPlayerLoaded() {
-        pm.h3(new ui8(this, (byte) 0));
-    }
-
-    @JavascriptInterface
-    public void onPlayerNotifyBufferedPosition(float f) {
-        this.a.N = f;
-    }
-
-    @JavascriptInterface
-    public void onPlayerNotifyCurrentPosition(int i) {
-        this.a.M = i * 1000;
-    }
-
-    @JavascriptInterface
-    public void onPlayerNotifyDuration(int i) {
-        uh8 uh8Var = this.a;
-        uh8Var.L = i * 1000;
-        String str = uh8Var.s;
-        if (str != null) {
-            uh8Var.f(str);
-            uh8Var.s = null;
-        }
-    }
-
-    @JavascriptInterface
-    public void onPlayerStateChange(String str) {
-        int i;
-        int parseInt = Integer.parseInt(str);
-        uh8 uh8Var = this.a;
-        boolean z = uh8Var.K;
-        boolean z2 = false;
-        byte b = 1;
-        uh8Var.K = parseInt == 1 || parseInt == 3;
-        uh8Var.a(z);
-        if (parseInt != 0) {
-            if (parseInt != 1) {
-                i = 2;
-                if (parseInt == 2) {
-                    i = 3;
-                } else if (parseInt != 3) {
-                    i = 1;
-                }
-            } else {
-                i = 3;
+    @Override // android.os.Handler.Callback
+    public final boolean handleMessage(Message message) {
+        if (!this.r) {
+            if (message.what != 1) {
+                return false;
             }
-            z2 = true;
-        } else {
-            i = 4;
+            ui8 ui8Var = (ui8) message.obj;
+            long j = ui8Var.a;
+            long j2 = ui8Var.b;
+            Long valueOf = Long.valueOf(j2);
+            TreeMap treeMap = this.e;
+            Long l = (Long) treeMap.get(valueOf);
+            if (l == null) {
+                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
+                return true;
+            }
+            if (l.longValue() > j) {
+                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
+            }
         }
-        if (i == 3 && uh8Var.h.getVisibility() != 4) {
-            pm.i3(new ui8(this, b), 300L);
-        }
-        pm.h3(new qv6(this, z2, i, b));
+        return true;
     }
 }

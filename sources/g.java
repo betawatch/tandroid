@@ -2,9 +2,9 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g implements yjf {
+public final /* synthetic */ class g implements xjf {
     public final /* synthetic */ byte a;
     public final /* synthetic */ a1 b;
 
@@ -13,7 +13,7 @@ public final /* synthetic */ class g implements yjf {
         this.b = a1Var;
     }
 
-    @Override // yjf
+    @Override // xjf
     public final void a(Object obj) {
         byte b = this.a;
         int i = 0;
@@ -21,16 +21,16 @@ public final /* synthetic */ class g implements yjf {
         byte b2 = 1;
         switch (b) {
             case 0:
-                ikb ikbVar = (ikb) obj;
+                afb afbVar = (afb) obj;
                 z0 z0Var = a1Var.t2;
-                wj5 wj5Var = a1Var.x2;
-                if (wj5Var != null) {
-                    wj5Var.f(true);
+                yh5 yh5Var = a1Var.x2;
+                if (yh5Var != null) {
+                    yh5Var.f(true);
                 }
-                if (!(ikbVar instanceof t0)) {
-                    if (ikbVar != null) {
-                        if (z0Var.getSelectedTone() != ikbVar) {
-                            z0Var.d(ikbVar, true);
+                if (!(afbVar instanceof t0)) {
+                    if (afbVar != null) {
+                        if (z0Var.getSelectedTone() != afbVar) {
+                            z0Var.d(afbVar, true);
                             a1Var.h1();
                             a1Var.P2.O(true);
                             break;
@@ -45,9 +45,9 @@ public final /* synthetic */ class g implements yjf {
                             a1Var.X2[1] = null;
                             if (a1Var.d1() && qd.b(a1Var.a, a1Var.f2) != null) {
                                 qd.e(a1Var.a, a1Var.f2, null);
-                                fw1 fw1Var = a1Var.S2;
-                                if (fw1Var != null) {
-                                    fw1Var.run();
+                                tv1 tv1Var = a1Var.S2;
+                                if (tv1Var != null) {
+                                    tv1Var.run();
                                 }
                             }
                             a1Var.p1(true);
@@ -59,47 +59,47 @@ public final /* synthetic */ class g implements yjf {
                         ArrayList arrayList = a1Var.q2.b;
                         int i2 = 0;
                         while (i < arrayList.size()) {
-                            if (arrayList.get(i) instanceof kkb) {
+                            if (arrayList.get(i) instanceof cfb) {
                                 i2++;
                             }
                             i++;
                         }
                         int i3 = i2 + 1;
-                        boolean p = zhf.h(a1Var.a).p();
+                        boolean p = yhf.h(a1Var.a).p();
                         int i4 = a1Var.a;
-                        if (i3 <= (p ? gg7.w1(i4).r4.l0.f() : gg7.w1(i4).r4.k0.f())) {
+                        if (i3 <= (p ? rd7.w1(i4).r4.l0.f() : rd7.w1(i4).r4.k0.f())) {
                             r0 r0Var = new r0(a1Var.getContext(), a1Var.K0);
                             r0Var.e2 = new g(a1Var, b2);
                             r0Var.show();
                             break;
                         } else {
-                            a1.n1(new j41(a1Var.C2, a1Var.K0), a1Var.a);
+                            a1.n1(new d41(a1Var.C2, a1Var.K0), a1Var.a);
                             break;
                         }
                     }
                 } else {
-                    z0Var.d(ikbVar, true);
+                    z0Var.d(afbVar, true);
                     a1Var.P2.O(true);
                     pm.i3(new a(a1Var, (byte) 3), 150L);
                     break;
                 }
                 break;
             case 1:
-                ikb ikbVar2 = (ikb) obj;
-                a1Var.q2.b.add(0, ikbVar2);
+                afb afbVar2 = (afb) obj;
+                a1Var.q2.b.add(0, afbVar2);
                 a1Var.r1();
-                new j41(a1Var.C2, a1Var.K0).p(ikbVar2.emoji_id, rf6.a0(null, null, 2131754953, ikbVar2.title), rf6.M0(2131754954, null)).j();
+                new d41(a1Var.C2, a1Var.K0).p(afbVar2.emoji_id, md6.a0(null, null, 2131754953, afbVar2.title), md6.M0(2131754954, null)).j();
                 break;
             case 2:
-                ikb ikbVar3 = (ikb) obj;
-                if (ikbVar3 instanceof kkb) {
+                afb afbVar3 = (afb) obj;
+                if (afbVar3 instanceof cfb) {
                     td tdVar = a1Var.q2;
-                    kkb kkbVar = (kkb) ikbVar3;
+                    cfb cfbVar = (cfb) afbVar3;
                     ArrayList arrayList2 = tdVar.b;
                     while (true) {
                         if (i < arrayList2.size()) {
-                            if ((arrayList2.get(i) instanceof kkb) && ((kkb) arrayList2.get(i)).id == kkbVar.id) {
-                                arrayList2.set(i, kkbVar);
+                            if ((arrayList2.get(i) instanceof cfb) && ((cfb) arrayList2.get(i)).id == cfbVar.id) {
+                                arrayList2.set(i, cfbVar);
                                 tdVar.c();
                             } else {
                                 i++;
@@ -113,9 +113,9 @@ public final /* synthetic */ class g implements yjf {
                 int intValue = ((Integer) obj).intValue();
                 z0 z0Var2 = a1Var.s2;
                 if (z0Var2.getSelectedTab() != intValue) {
-                    wj5 wj5Var2 = a1Var.x2;
-                    if (wj5Var2 != null) {
-                        wj5Var2.f(true);
+                    yh5 yh5Var2 = a1Var.x2;
+                    if (yh5Var2 != null) {
+                        yh5Var2.f(true);
                     }
                     z0Var2.c(intValue, true);
                     a1Var.h1();

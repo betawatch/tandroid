@@ -1,72 +1,87 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.os.Build;
-import android.widget.FrameLayout;
-import org.telegram.ui.LaunchActivity;
+import java.util.ArrayList;
+import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.messenger.voip.GroupCallMessagesController;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class kc5 extends FrameLayout {
-    public final RectF a;
-    public final RectF b;
-    public final RectF c;
-    public final Paint d;
-    public final /* synthetic */ rd5 e;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class kc5 implements RequestDelegate {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kc5(rd5 rd5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.e = rd5Var;
-        this.a = new RectF();
-        this.b = new RectF();
-        this.c = new RectF();
-        this.d = new Paint(1);
+    public /* synthetic */ kc5(bta btaVar, z0c z0cVar, long j, long j2, xjf xjfVar) {
+        this.d = btaVar;
+        this.e = z0cVar;
+        this.b = j;
+        this.c = j2;
+        this.f = xjfVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        rd5 rd5Var = this.e;
-        c6 c6Var = rd5Var.x1;
-        float y = c6Var.getY() + c6Var.getMeasuredHeight();
-        la4 la4Var = rd5Var.p5;
-        float f = y - la4Var.f;
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        RectF rectF = this.a;
-        rectF.set(0.0f, f, measuredWidth, measuredHeight);
-        float y2 = c6Var.getY() + c6Var.getMeasuredHeight();
-        float measuredWidth2 = getMeasuredWidth();
-        float measuredHeight2 = getMeasuredHeight();
-        RectF rectF2 = this.b;
-        rectF2.set(0.0f, y2, measuredWidth2, measuredHeight2);
-        float y3 = (c6Var.getY() + c6Var.getMeasuredHeight()) - la4Var.f;
-        float measuredWidth3 = getMeasuredWidth();
-        float y4 = c6Var.getY() + c6Var.getMeasuredHeight();
-        RectF rectF3 = this.c;
-        rectF3.set(0.0f, y3, measuredWidth3, y4);
-        int i = Build.VERSION.SDK_INT;
-        Paint paint = this.d;
-        if (i < 29 || rd5Var.F4 == null || !canvas.isHardwareAccelerated()) {
-            paint.setColor(-14933463);
-            canvas.drawRect(rectF3, paint);
-            paint.setColor(en2.l(234881023, -14933463));
-            canvas.drawRect(rectF2, paint);
-        } else {
-            paint.setColor(-14933463);
-            canvas.drawRect(rectF, paint);
-            canvas.save();
-            canvas.clipRect(rectF);
-            canvas.translate(-getX(), -getY());
-            float f2 = rd5Var.G4;
-            canvas.scale(f2, f2);
-            canvas.drawRenderNode(rd5Var.F4);
-            canvas.restore();
-            paint.setColor(234881023);
-            canvas.drawRect(rectF2, paint);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final bvb bvbVar) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                ((GroupCallMessagesController) obj3).lambda$sendCallMessage$6((ic5) obj2, (GroupCallMessage) obj, this.b, this.c, tLObject, bvbVar);
+                break;
+            default:
+                final bta btaVar = (bta) obj3;
+                final z0c z0cVar = (z0c) obj2;
+                final xjf xjfVar = (xjf) obj;
+                final long j = this.b;
+                final long j2 = this.c;
+                pm.h3(new Runnable() { // from class: pqa
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        TLObject tLObject2 = tLObject;
+                        boolean z = tLObject2 instanceof mqd;
+                        bta btaVar2 = bta.this;
+                        xjf xjfVar2 = xjfVar;
+                        if (!z) {
+                            bvb bvbVar2 = bvbVar;
+                            xjfVar2.a(bvbVar2);
+                            w31 Z = btaVar2.j().Z(bvbVar2);
+                            Z.u = true;
+                            Z.j();
+                            return;
+                        }
+                        mqd mqdVar = (mqd) tLObject2;
+                        int i = 0;
+                        rd7.w1(btaVar2.a).o4(mqdVar.users, false);
+                        fje fjeVar = new fje();
+                        fjeVar.form_id = mqdVar.form_id;
+                        fjeVar.invoice = z0cVar;
+                        ArrayList<d8c> arrayList = mqdVar.invoice.prices;
+                        int size = arrayList.size();
+                        long j3 = 0;
+                        while (i < size) {
+                            d8c d8cVar = arrayList.get(i);
+                            i++;
+                            j3 += d8cVar.amount;
+                        }
+                        ConnectionsManager.getInstance(btaVar2.a).sendRequest(fjeVar, new bqa(btaVar2, j, j2, xjfVar2, j3));
+                    }
+                });
+                break;
         }
-        super.dispatchDraw(canvas);
+    }
+
+    public /* synthetic */ kc5(GroupCallMessagesController groupCallMessagesController, ic5 ic5Var, GroupCallMessage groupCallMessage, long j, long j2) {
+        this.d = groupCallMessagesController;
+        this.e = ic5Var;
+        this.f = groupCallMessage;
+        this.b = j;
+        this.c = j2;
     }
 }

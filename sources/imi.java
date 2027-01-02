@@ -1,44 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import com.google.android.gms.common.api.Status;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class imi {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = vmi.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    qf6.j(loa.k(i2, "negative size: "));
-                    return;
-                }
-                a = vmi.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-            }
-            throw new IndexOutOfBoundsException(a);
-        }
+public final class imi implements ve9 {
+    public final Status a;
+    public final kt b;
+    public final String c;
+    public final String d;
+    public final boolean e;
+
+    public imi(Status status, kt ktVar, String str, String str2, boolean z) {
+        this.a = status;
+        this.b = ktVar;
+        this.c = str;
+        this.d = str2;
+        this.e = z;
     }
 
-    public static void b(int i, int i2) {
-        if (i < 0 || i > i2) {
-            lq3.d(d(i, i2, "index"));
-        }
-    }
-
-    public static void c(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? d(i, i3, "start index") : (i2 < 0 || i2 > i3) ? d(i2, i3, "end index") : vmi.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
-        }
-    }
-
-    public static String d(int i, int i2, String str) {
-        if (i < 0) {
-            return vmi.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return vmi.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        qf6.j(loa.k(i2, "negative size: "));
-        return null;
+    @Override // ve9
+    public final Status a() {
+        return this.a;
     }
 }

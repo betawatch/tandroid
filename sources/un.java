@@ -4,7 +4,7 @@ import android.os.SystemClock;
 import android.view.View;
 import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class un {
     public View a;
@@ -23,7 +23,7 @@ public final class un {
     public un(float f, View view, long j, long j2, Interpolator interpolator) {
         this.f = (short) 0;
         this.g = 200L;
-        t43 t43Var = t43.f;
+        q33 q33Var = q33.f;
         this.a = view;
         this.d = f;
         this.c = f;
@@ -39,7 +39,7 @@ public final class un {
 
     public final float b() {
         if (this.i) {
-            return o3i.a(((SystemClock.elapsedRealtime() - this.j) - this.f) / this.g, 0.0f, 1.0f);
+            return s3i.a(((SystemClock.elapsedRealtime() - this.j) - this.f) / this.g, 0.0f, 1.0f);
         }
         return 0.0f;
     }
@@ -47,7 +47,7 @@ public final class un {
     public final float c() {
         if (this.i) {
             long elapsedRealtime = SystemClock.elapsedRealtime();
-            float a = o3i.a(((elapsedRealtime - this.j) - this.f) / this.g, 0.0f, 1.0f);
+            float a = s3i.a(((elapsedRealtime - this.j) - this.f) / this.g, 0.0f, 1.0f);
             if (elapsedRealtime - this.j >= this.f) {
                 float f = this.k;
                 float f2 = this.d;
@@ -102,21 +102,21 @@ public final class un {
     }
 
     /* JADX WARN: Type inference failed for: r3v1, types: [int, short] */
-    public un(long j, long j2, t43 t43Var) {
+    public un(long j, long j2, q33 q33Var) {
         this.f = (short) 0;
         this.g = 200L;
-        t43 t43Var2 = t43.f;
+        q33 q33Var2 = q33.f;
         this.a = null;
         this.f = (int) j;
         this.g = j2;
-        this.h = t43Var;
+        this.h = q33Var;
         this.e = true;
     }
 
     public un(View view) {
         this.f = (short) 0;
         this.g = 200L;
-        this.h = t43.f;
+        this.h = q33.f;
         this.a = view;
         this.e = true;
     }
@@ -124,7 +124,7 @@ public final class un {
     public un(long j, View view, Interpolator interpolator) {
         this.f = (short) 0;
         this.g = 200L;
-        t43 t43Var = t43.f;
+        q33 q33Var = q33.f;
         this.a = view;
         this.g = j;
         this.h = interpolator;
@@ -135,7 +135,7 @@ public final class un {
     public un(View view, long j, long j2, Interpolator interpolator) {
         this.f = (short) 0;
         this.g = 200L;
-        t43 t43Var = t43.f;
+        q33 q33Var = q33.f;
         this.a = view;
         this.f = (int) j;
         this.g = j2;
@@ -146,36 +146,36 @@ public final class un {
     public un(Runnable runnable) {
         this.f = (short) 0;
         this.g = 200L;
-        this.h = t43.f;
+        this.h = q33.f;
         this.b = runnable;
         this.e = true;
     }
 
-    public un(Runnable runnable, long j, t43 t43Var) {
+    public un(Runnable runnable, long j, q33 q33Var) {
         this.f = (short) 0;
         this.g = 200L;
-        t43 t43Var2 = t43.f;
+        q33 q33Var2 = q33.f;
         this.b = runnable;
         this.g = j;
-        this.h = t43Var;
+        this.h = q33Var;
         this.e = true;
     }
 
-    public un(Runnable runnable, long j, t43 t43Var, int i) {
+    public un(Runnable runnable, long j, q33 q33Var, int i) {
         this.f = (short) 0;
         this.g = 200L;
-        t43 t43Var2 = t43.f;
+        q33 q33Var2 = q33.f;
         this.b = runnable;
         this.f = (short) 0;
         this.g = j;
-        this.h = t43Var;
+        this.h = q33Var;
         this.e = true;
     }
 
     public un(long j, Interpolator interpolator) {
         this.f = (short) 0;
         this.g = 200L;
-        t43 t43Var = t43.f;
+        q33 q33Var = q33.f;
         this.a = null;
         this.g = j;
         this.h = interpolator;
@@ -183,16 +183,16 @@ public final class un {
     }
 
     /* JADX WARN: Type inference failed for: r4v1, types: [int, short] */
-    public un(float f, Runnable runnable, long j, long j2, t43 t43Var) {
+    public un(float f, Runnable runnable, long j, long j2, q33 q33Var) {
         this.f = (short) 0;
         this.g = 200L;
-        t43 t43Var2 = t43.f;
+        q33 q33Var2 = q33.f;
         this.b = runnable;
         this.d = f;
         this.c = f;
         this.f = (int) j;
         this.g = j2;
-        this.h = t43Var;
+        this.h = q33Var;
         this.e = false;
     }
 }

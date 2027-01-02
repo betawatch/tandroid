@@ -1,36 +1,53 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
 public final class lrd extends TLObject {
-    public ArrayList<lxc> next_prices;
-    public ArrayList<lxc> prices;
-    public ArrayList<hwc> sample_attributes;
+    public byte[] body;
+    public String destination;
+    private int flags;
+    public krd init_state;
+    public int mode;
+    public long value;
+
+    public static lrd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (lrd) TLObject.TLdeserialize("payments.starGiftOnchainOfferTxMessage", -2003007979 != i ? null : new lrd(), inputSerializedData, i, z);
+    }
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "payments.starGiftUpgradePreview";
+        return "payments.starGiftOnchainOfferTxMessage";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.sample_attributes = Vector.deserialize(inputSerializedData, new une((byte) 18), z);
-        byte b = 14;
-        this.prices = Vector.deserialize(inputSerializedData, new ppd(b), z);
-        this.next_prices = Vector.deserialize(inputSerializedData, new ppd(b), z);
+        this.flags = inputSerializedData.readInt32(z);
+        this.destination = inputSerializedData.readString(z);
+        this.value = inputSerializedData.readInt64(z);
+        this.mode = inputSerializedData.readInt32(z);
+        this.body = inputSerializedData.readByteArray(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            int readInt32 = inputSerializedData.readInt32(z);
+            this.init_state = (krd) TLObject.TLdeserialize("payments.starGiftOnchainOfferTxInitState", 148300917 != readInt32 ? null : new krd(), inputSerializedData, readInt32, z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1038213101);
-        Vector.serialize(outputSerializedData, this.sample_attributes);
-        Vector.serialize(outputSerializedData, this.prices);
-        Vector.serialize(outputSerializedData, this.next_prices);
+        outputSerializedData.writeInt32(-2003007979);
+        int flag = TLObject.setFlag(this.flags, 1, this.init_state != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.destination);
+        outputSerializedData.writeInt64(this.value);
+        outputSerializedData.writeInt32(this.mode);
+        outputSerializedData.writeByteArray(this.body);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.init_state.serializeToStream(outputSerializedData);
+        }
     }
 }

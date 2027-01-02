@@ -1,63 +1,36 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class b63 implements Comparable, Serializable {
-    public final Comparable a;
+public final class b63 {
+    public final a63 a;
+    public final a63 b;
+    public final double c;
 
-    public b63(Comparable comparable) {
-        this.a = comparable;
-    }
-
-    @Override // java.lang.Comparable
-    /* renamed from: a, reason: merged with bridge method [inline-methods] */
-    public int compareTo(b63 b63Var) {
-        if (b63Var == z53.d) {
-            return 1;
-        }
-        if (b63Var == z53.c) {
-            return -1;
-        }
-        Comparable comparable = b63Var.a;
-        int i = l79.c;
-        int compareTo = this.a.compareTo(comparable);
-        return compareTo != 0 ? compareTo : Boolean.compare(this instanceof a63, b63Var instanceof a63);
-    }
-
-    public void b(StringBuilder sb) {
-        sb.append('(');
-        sb.append(this.a);
-    }
-
-    public void c(StringBuilder sb) {
-        sb.append(this.a);
-        sb.append(']');
-    }
-
-    public Comparable d() {
-        return this.a;
-    }
-
-    public boolean e(Comparable comparable) {
-        int i = l79.c;
-        return this.a.compareTo(comparable) < 0;
+    public b63(a63 a63Var, a63 a63Var2, double d) {
+        this.a = a63Var;
+        this.b = a63Var2;
+        this.c = d;
     }
 
     public final boolean equals(Object obj) {
-        if (obj instanceof b63) {
-            try {
-                if (compareTo((b63) obj) == 0) {
-                    return true;
-                }
-            } catch (ClassCastException unused) {
-            }
+        if (this == obj) {
+            return true;
         }
-        return false;
+        if (!(obj instanceof b63)) {
+            return false;
+        }
+        b63 b63Var = (b63) obj;
+        return this.a == b63Var.a && this.b == b63Var.b && Double.compare(this.c, b63Var.c) == 0;
     }
 
-    public int hashCode() {
-        return ~this.a.hashCode();
+    public final int hashCode() {
+        int hashCode = (this.b.hashCode() + (this.a.hashCode() * 31)) * 31;
+        long doubleToLongBits = Double.doubleToLongBits(this.c);
+        return hashCode + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
+    }
+
+    public final String toString() {
+        return "DataCollectionStatus(performance=" + this.a + ", crashlytics=" + this.b + ", sessionSamplingRate=" + this.c + ')';
     }
 }

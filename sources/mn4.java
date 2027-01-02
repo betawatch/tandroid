@@ -1,40 +1,24 @@
 // default package
 
-import android.app.Activity;
-import android.widget.Toast;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mn4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rn4 b;
+/* loaded from: classes.dex */
+public final class mn4 extends jw2 {
+    public /* synthetic */ Object a;
+    public int b;
+    public final /* synthetic */ cu3 c;
+    public jn4 d;
 
-    public /* synthetic */ mn4(rn4 rn4Var, byte b) {
-        this.a = b;
-        this.b = rn4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mn4(cu3 cu3Var, iw2 iw2Var) {
+        super(iw2Var);
+        this.c = cu3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        rn4 rn4Var = this.b;
-        switch (b) {
-            case 0:
-                oia.L();
-                Toast.makeText(rn4Var.getContext(), rf6.M0(oia.F0 ? 2131751541 : 2131751542, null), 0).show();
-                break;
-            case 1:
-                ProfileActivity.J3((Activity) rn4Var.getContext(), false);
-                break;
-            default:
-                rn4Var.n = true;
-                try {
-                    rn4Var.performHapticFeedback(0);
-                    break;
-                } catch (Exception unused) {
-                    return;
-                }
-        }
+    @Override // hh0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.b |= TLObject.FLAG_31;
+        return this.c.q(null, this);
     }
 }

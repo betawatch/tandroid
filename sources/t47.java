@@ -2,252 +2,137 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
+import android.graphics.Matrix;
+import android.graphics.Path;
+import android.view.TextureView;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class t47 extends LinearLayout {
-    public final wf0 a;
-    public final s47 b;
-    public final TextView c;
-    public final nd0 d;
-    public final wue e;
-    public Drawable f;
-    public boolean h;
-    public boolean n;
+public final class t47 extends FrameLayout {
+    public final Matrix a;
+    public final float[] b;
+    private final Path c;
+    public final /* synthetic */ j08 d;
 
-    public t47(Context context, wue wueVar) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public t47(j08 j08Var, Context context) {
         super(context);
-        this.h = false;
-        this.e = wueVar;
-        setOrientation(0);
-        nd0 nd0Var = new nd0((wue) null);
-        this.d = nd0Var;
-        nd0Var.s(pm.M(18.0f));
-        wf0 wf0Var = new wf0(context);
-        this.a = wf0Var;
-        wf0Var.setRoundRadius(pm.M(14.0f));
-        addView(wf0Var, g2i.k(8.0f, 4.0f, 0.0f, 0.0f, 28, 28));
-        s47 s47Var = new s47(context, (byte) 0);
-        this.b = s47Var;
-        bwe.X(s47Var, ave.A6, wueVar);
-        s47Var.setTextSize(1, 15.0f);
-        s47Var.setSingleLine(true);
-        s47Var.setGravity(3);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        s47Var.setEllipsize(truncateAt);
-        addView(s47Var, g2i.t(-2, -2, 16, 12, 0, 0, 0));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        bwe.X(textView, ave.u6, wueVar);
-        textView.setTextSize(1, 15.0f);
-        textView.setSingleLine(true);
-        textView.setGravity(3);
-        textView.setEllipsize(truncateAt);
-        addView(textView, g2i.t(-2, -2, 16, 12, 0, 8, 0));
+        this.d = j08Var;
+        this.a = new Matrix();
+        this.b = new float[8];
+        this.c = new Path();
     }
 
-    public final void a() {
-        this.b.setPadding(0, 0, 0, 0);
-        Drawable drawable = this.f;
-        if (drawable != null) {
-            if (drawable instanceof en) {
-                ((en) drawable).o(this);
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        nb2 cell;
+        ImageReceiver photoImage;
+        j08 j08Var = this.d;
+        u47 u47Var = j08Var.w0;
+        if (view != j08Var.B0) {
+            return super.drawChild(canvas, view, j);
+        }
+        cell = j08Var.getCell();
+        int i = 0;
+        if (cell == null || (photoImage = cell.getPhotoImage()) == null) {
+            return false;
+        }
+        Matrix matrix = this.a;
+        matrix.reset();
+        float max = Math.max(photoImage.Q0 / j08Var.D0, photoImage.R0 / j08Var.E0);
+        matrix.postScale((j08Var.D0 / j08Var.B0.getWidth()) * max, (j08Var.E0 / j08Var.B0.getHeight()) * max);
+        matrix.postTranslate((photoImage.q() + (cell.getX() + u47Var.getX())) - ((j08Var.D0 * max) / 2.0f), (photoImage.r() + (cell.getY() + u47Var.getY())) - ((j08Var.E0 * max) / 2.0f));
+        j08Var.B0.setTransform(matrix);
+        canvas.save();
+        this.c.rewind();
+        pm.P.set(cell.getX() + u47Var.getX() + photoImage.O0, cell.getY() + u47Var.getY() + photoImage.P0, photoImage.v() + cell.getX() + u47Var.getX(), photoImage.w() + cell.getY() + u47Var.getY());
+        while (true) {
+            int[] iArr = photoImage.a1;
+            int length = iArr.length;
+            float[] fArr = this.b;
+            if (i >= length) {
+                this.c.addRoundRect(pm.P, fArr, Path.Direction.CW);
+                canvas.clipPath(this.c);
+                boolean drawChild = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild;
             }
-            this.f = null;
-            invalidate();
+            int i2 = i << 1;
+            float f = iArr[i];
+            fArr[i2] = f;
+            fArr[i2 + 1] = f;
+            i++;
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        Drawable drawable = this.f;
-        if (drawable != null) {
-            int M = pm.M(drawable instanceof en ? 24.0f : 20.0f);
-            int M2 = pm.M(this.f instanceof en ? -2.0f : 0.0f);
-            Drawable drawable2 = this.f;
-            s47 s47Var = this.b;
-            drawable2.setBounds(s47Var.getLeft() + M2, ((s47Var.getBottom() + s47Var.getTop()) - M) / 2, s47Var.getLeft() + M2 + M, ((s47Var.getBottom() + s47Var.getTop()) + M) / 2);
-            Drawable drawable3 = this.f;
-            if (drawable3 instanceof en) {
-                ((en) drawable3).p(System.currentTimeMillis());
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        j08 j08Var = this.d;
+        u47 u47Var = j08Var.w0;
+        int measuredWidth = u47Var.getMeasuredWidth();
+        for (int i5 = 0; i5 < u47Var.getChildCount(); i5++) {
+            View childAt = u47Var.getChildAt(i5);
+            int left = childAt.getLeft();
+            childAt.getRight();
+            if (childAt instanceof nb2) {
+                nb2 nb2Var = (nb2) childAt;
+                left = childAt.getLeft() + nb2Var.getBoundsLeft();
+                childAt.getLeft();
+                nb2Var.getBoundsRight();
+            } else if (childAt instanceof pl1) {
+                pl1 pl1Var = (pl1) childAt;
+                left = childAt.getLeft() + pl1Var.getBoundsLeft();
+                childAt.getLeft();
+                pl1Var.getBoundsRight();
             }
-            this.f.draw(canvas);
+            measuredWidth = Math.min(left, measuredWidth);
+        }
+        u47Var.layout(-measuredWidth, 0, u47Var.getMeasuredWidth() - measuredWidth, u47Var.getMeasuredHeight());
+        TextureView textureView = j08Var.B0;
+        if (textureView != null) {
+            textureView.layout(0, 0, getMeasuredWidth(), u47Var.getMeasuredHeight());
         }
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        this.b.invalidate();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.n = true;
-        Drawable drawable = this.f;
-        if (drawable instanceof en) {
-            ((en) drawable).b(this);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.n = false;
-        Drawable drawable = this.f;
-        if (drawable instanceof en) {
-            ((en) drawable).o(this);
-        }
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.h) {
-            canvas.drawLine(pm.M(52.0f), getHeight() - 1, getWidth() - pm.M(8.0f), getHeight() - 1, ave.h0);
-        }
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
+    @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(36.0f), TLObject.FLAG_30));
-    }
-
-    public void setChat(iqb iqbVar) {
-        a();
-        s47 s47Var = this.b;
-        TextView textView = this.c;
-        wf0 wf0Var = this.a;
-        if (iqbVar == null) {
-            s47Var.setText("");
-            textView.setText("");
-            wf0Var.setImageDrawable(null);
-            return;
+        int left;
+        int boundsRight;
+        j08 j08Var = this.d;
+        u47 u47Var = j08Var.w0;
+        u47Var.measure(i, 0);
+        TextureView textureView = j08Var.B0;
+        if (textureView != null) {
+            textureView.measure(View.MeasureSpec.makeMeasureSpec(u47Var.getMeasuredWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(u47Var.getMeasuredHeight(), TLObject.FLAG_30));
         }
-        nd0 nd0Var = this.d;
-        nd0Var.o(iqbVar);
-        wsb wsbVar = iqbVar.photo;
-        if (wsbVar == null || wsbVar.photo_small == null) {
-            wf0Var.setImageDrawable(nd0Var);
-        } else {
-            wf0Var.g(iqbVar, nd0Var);
-        }
-        s47Var.setText(iqbVar.title);
-        String K = gd2.K(false, iqbVar);
-        if (K != null) {
-            textView.setText("@".concat(K));
-        } else {
-            textView.setText("");
-        }
-        wf0Var.setVisibility(0);
-        textView.setVisibility(0);
-    }
-
-    public void setDivider(boolean z) {
-        if (z != this.h) {
-            this.h = z;
-            setWillNotDraw(!z);
-            invalidate();
-        }
-    }
-
-    public void setEmojiSuggestion(yv6 yv6Var) {
-        this.a.setVisibility(4);
-        this.c.setVisibility(4);
-        String str = yv6Var.a;
-        if (str == null || !str.startsWith("animated_")) {
-            this.f = wx3.g(yv6Var.a);
-        } else {
-            try {
-                Drawable drawable = this.f;
-                if (drawable instanceof en) {
-                    ((en) drawable).o(this);
-                    this.f = null;
-                }
-                en m = en.m(zhf.w0, Long.parseLong(yv6Var.a.substring(9)), null, 0);
-                this.f = m;
-                if (this.n) {
-                    m.b(this);
-                }
-            } catch (Exception unused) {
-                this.f = wx3.g(yv6Var.a);
+        int measuredWidth = u47Var.getMeasuredWidth();
+        int i3 = 0;
+        for (int i4 = 0; i4 < u47Var.getChildCount(); i4++) {
+            View childAt = u47Var.getChildAt(i4);
+            int left2 = childAt.getLeft();
+            int right = childAt.getRight();
+            if (childAt instanceof nb2) {
+                nb2 nb2Var = (nb2) childAt;
+                left2 = childAt.getLeft() + nb2Var.getBoundsLeft();
+                left = childAt.getLeft();
+                boundsRight = nb2Var.getBoundsRight();
+            } else if (childAt instanceof pl1) {
+                pl1 pl1Var = (pl1) childAt;
+                left2 = childAt.getLeft() + pl1Var.getBoundsLeft();
+                left = childAt.getLeft();
+                boundsRight = pl1Var.getBoundsRight();
+            } else {
+                measuredWidth = Math.min(left2, measuredWidth);
+                i3 = Math.max(right, i3);
             }
+            right = boundsRight + left;
+            measuredWidth = Math.min(left2, measuredWidth);
+            i3 = Math.max(right, i3);
         }
-        Drawable drawable2 = this.f;
-        s47 s47Var = this.b;
-        if (drawable2 != null) {
-            s47Var.setPadding(pm.M(22.0f), 0, 0, 0);
-            StringBuilder sb = new StringBuilder();
-            sb.append(":  ");
-            sb.append(yv6Var.b);
-            s47Var.setText(sb);
-            return;
-        }
-        s47Var.setPadding(0, 0, 0, 0);
-        StringBuilder sb2 = new StringBuilder();
-        sb2.append(yv6Var.a);
-        sb2.append(":  ");
-        sb2.append(yv6Var.b);
-        s47Var.setText(sb2);
-    }
-
-    public void setIsDarkTheme(boolean z) {
-        TextView textView = this.c;
-        s47 s47Var = this.b;
-        if (z) {
-            bwe.q(s47Var);
-            bwe.q(textView);
-            s47Var.setTextColor(-1);
-            textView.setTextColor(-4473925);
-            return;
-        }
-        int i = ave.A6;
-        wue wueVar = this.e;
-        bwe.X(s47Var, i, wueVar);
-        bwe.X(textView, ave.u6, wueVar);
-    }
-
-    public void setText(String str) {
-        a();
-        this.a.setVisibility(4);
-        this.c.setVisibility(4);
-        this.b.setText(str);
-    }
-
-    public void setUser(s8d s8dVar) {
-        a();
-        s47 s47Var = this.b;
-        TextView textView = this.c;
-        wf0 wf0Var = this.a;
-        if (s8dVar == null) {
-            s47Var.setText("");
-            textView.setText("");
-            wf0Var.setImageDrawable(null);
-            return;
-        }
-        nd0 nd0Var = this.d;
-        nd0Var.p(s8dVar);
-        q9d q9dVar = s8dVar.photo;
-        if (q9dVar == null || q9dVar.photo_small == null) {
-            wf0Var.setImageDrawable(nd0Var);
-        } else {
-            wf0Var.g(s8dVar, nd0Var);
-        }
-        s47Var.setText(iif.r(s8dVar));
-        if (iif.p(s8dVar) != null) {
-            textView.setText("@" + iif.p(s8dVar));
-        } else {
-            textView.setText("");
-        }
-        wf0Var.setVisibility(0);
-        textView.setVisibility(0);
+        setMeasuredDimension(i3 - measuredWidth, u47Var.getMeasuredHeight());
     }
 }

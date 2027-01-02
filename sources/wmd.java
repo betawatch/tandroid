@@ -2,34 +2,25 @@
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class wmd extends vmd {
-    public long hash;
-    public ArrayList<qzc> packs;
-    public ArrayList<TLRPC.Document> stickers;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "messages.favedStickers";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.hash = inputSerializedData.readInt64(z);
-        this.packs = Vector.deserialize(inputSerializedData, new zgc((byte) 16), z);
-        this.stickers = Vector.deserialize(inputSerializedData, new une((byte) 9), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(750063767);
-        outputSerializedData.writeInt64(this.hash);
-        Vector.serialize(outputSerializedData, this.packs);
-        Vector.serialize(outputSerializedData, this.stickers);
+public abstract class wmd extends TLObject {
+    /* JADX WARN: Multi-variable type inference failed */
+    public static wmd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        xmd xmdVar;
+        if (i == 410107472) {
+            xmd xmdVar2 = new xmd();
+            xmdVar2.users = new ArrayList<>();
+            xmdVar = xmdVar2;
+        } else if (i != 572915951) {
+            xmdVar = null;
+        } else {
+            ymd ymdVar = new ymd();
+            ymdVar.users = new ArrayList<>();
+            xmdVar = ymdVar;
+        }
+        return (wmd) TLObject.TLdeserialize("messages.ExportedChatInvite", xmdVar, inputSerializedData, i, z);
     }
 }

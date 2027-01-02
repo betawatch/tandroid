@@ -1,152 +1,75 @@
 // default package
 
-/* loaded from: classes.dex */
-public abstract class zfb extends hgb {
-    public static final int e(int i, CharSequence charSequence, String str, boolean z) {
-        String str2;
-        boolean z2;
-        boolean regionMatches;
-        charSequence.getClass();
-        str.getClass();
-        if (!z && (charSequence instanceof String)) {
-            return ((String) charSequence).indexOf(str, i);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public class zfb extends yfb {
+    int flags;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "boost";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.gift = TLObject.hasFlag(readInt32, 2);
+        this.giveaway = TLObject.hasFlag(this.flags, 4);
+        this.unclaimed = TLObject.hasFlag(this.flags, 8);
+        this.id = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.user_id = inputSerializedData.readInt64(z);
         }
-        int length = charSequence.length();
-        if (i < 0) {
-            i = 0;
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.giveaway_msg_id = inputSerializedData.readInt32(z);
         }
-        int length2 = charSequence.length();
-        if (length > length2) {
-            length = length2;
+        this.date = inputSerializedData.readInt32(z);
+        this.expires = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.used_gift_slug = inputSerializedData.readString(z);
         }
-        zu5 zu5Var = new zu5(i, length, 1);
-        boolean z3 = charSequence instanceof String;
-        int i2 = zu5Var.c;
-        int i3 = zu5Var.b;
-        if (z3) {
-            if ((i2 <= 0 || i > i3) && (i2 >= 0 || i3 > i)) {
-                return -1;
-            }
-            int i4 = i;
-            while (true) {
-                String str3 = (String) charSequence;
-                int length3 = str.length();
-                if (z) {
-                    str2 = str;
-                    z2 = z;
-                    regionMatches = str2.regionMatches(z2, 0, str3, i4, length3);
-                } else {
-                    regionMatches = str.regionMatches(0, str3, i4, length3);
-                    str2 = str;
-                    z2 = z;
-                }
-                if (regionMatches) {
-                    return i4;
-                }
-                if (i4 == i3) {
-                    return -1;
-                }
-                i4 += i2;
-                str = str2;
-                z = z2;
-            }
-        } else {
-            if ((i2 <= 0 || i > i3) && (i2 >= 0 || i3 > i)) {
-                return -1;
-            }
-            while (true) {
-                int length4 = str.length();
-                if (i >= 0 && str.length() - length4 >= 0 && i <= charSequence.length() - length4) {
-                    for (int i5 = 0; i5 < length4; i5++) {
-                        if (gmh.a(str.charAt(i5), charSequence.charAt(i + i5), z)) {
-                        }
-                    }
-                    return i;
-                }
-                if (i == i3) {
-                    return -1;
-                }
-                i += i2;
-            }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.multiplier = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.stars = inputSerializedData.readInt64(z);
         }
     }
 
-    public static /* synthetic */ int f(int i, int i2, CharSequence charSequence, String str) {
-        if ((i2 & 2) != 0) {
-            i = 0;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1262359766);
+        int flag = TLObject.setFlag(this.flags, 2, this.gift);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 4, this.giveaway);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 8, this.unclaimed);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 16, this.used_gift_slug != null);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
+        outputSerializedData.writeString(this.id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt64(this.user_id);
         }
-        return e(i, charSequence, str, false);
-    }
-
-    public static int g(CharSequence charSequence, char c, int i, int i2) {
-        if ((i2 & 2) != 0) {
-            i = 0;
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeInt32(this.giveaway_msg_id);
         }
-        charSequence.getClass();
-        if (charSequence instanceof String) {
-            return ((String) charSequence).indexOf(c, i);
+        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeInt32(this.expires);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeString(this.used_gift_slug);
         }
-        char[] cArr = {c};
-        if (charSequence instanceof String) {
-            return ((String) charSequence).indexOf(cArr[0], i);
+        if (TLObject.hasFlag(this.flags, 32)) {
+            outputSerializedData.writeInt32(this.multiplier);
         }
-        if (i < 0) {
-            i = 0;
+        if (TLObject.hasFlag(this.flags, 64)) {
+            outputSerializedData.writeInt64(this.stars);
         }
-        int length = charSequence.length() - 1;
-        if (i > length) {
-            return -1;
-        }
-        while (!gmh.a(cArr[0], charSequence.charAt(i), false)) {
-            if (i == length) {
-                return -1;
-            }
-            i++;
-        }
-        return i;
-    }
-
-    public static boolean h(CharSequence charSequence) {
-        charSequence.getClass();
-        for (int i = 0; i < charSequence.length(); i++) {
-            char charAt = charSequence.charAt(i);
-            if (!Character.isWhitespace(charAt) && !Character.isSpaceChar(charAt)) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public static String i(int i, String str) {
-        CharSequence charSequence;
-        str.getClass();
-        if (i < 0) {
-            qf6.j(of4.q(i, "Desired length ", " is less than zero."));
-            return null;
-        }
-        if (i <= str.length()) {
-            charSequence = str.subSequence(0, str.length());
-        } else {
-            StringBuilder sb = new StringBuilder(i);
-            sb.append((CharSequence) str);
-            int length = i - str.length();
-            int i2 = 1;
-            if (1 <= length) {
-                while (true) {
-                    sb.append(' ');
-                    if (i2 == length) {
-                        break;
-                    }
-                    i2++;
-                }
-            }
-            charSequence = sb;
-        }
-        return charSequence.toString();
-    }
-
-    public static String j(String str, String str2, String str3) {
-        int f = f(0, 6, str, str2);
-        return f == -1 ? str3 : str.substring(str2.length() + f, str.length());
     }
 }

@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class i2i implements lw7 {
-    public static final i2i a = new i2i();
+import java.io.IOException;
 
-    static {
-        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)), 3)));
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public class i2i extends IOException {
+    public static i2i a() {
+        return new i2i("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
     }
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static i2i b() {
+        return new i2i("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+    }
+
+    public static i2i c() {
+        return new i2i("Protocol message had invalid UTF-8.");
     }
 }

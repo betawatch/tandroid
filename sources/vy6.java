@@ -1,68 +1,47 @@
 // default package
 
-import android.os.Bundle;
+import android.media.session.MediaSession;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class vy6 {
-    public final Bundle a;
-    public rz6 b;
+public final class vy6 implements Parcelable {
+    public static final Parcelable.Creator<vy6> CREATOR = new ty6((byte) 0);
+    public final xt6 a;
+    public final long b;
+    public MediaSession.QueueItem c;
 
-    public vy6(rz6 rz6Var, boolean z) {
-        if (rz6Var == null) {
-            qf6.j("selector must not be null");
+    public vy6(xt6 xt6Var, long j) {
+        if (j == -1) {
+            ld6.l("Id cannot be QueueItem.UNKNOWN_ID");
             throw null;
         }
-        Bundle bundle = new Bundle();
-        this.a = bundle;
-        this.b = rz6Var;
-        bundle.putBundle("selector", rz6Var.a);
-        bundle.putBoolean("activeScan", z);
+        this.a = xt6Var;
+        this.b = j;
+        this.c = null;
     }
 
-    public final void a() {
-        if (this.b == null) {
-            rz6 b = rz6.b(this.a.getBundle("selector"));
-            this.b = b;
-            if (b == null) {
-                this.b = rz6.c;
-            }
-        }
-    }
-
-    public final boolean b() {
-        return this.a.getBoolean("activeScan");
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof vy6) {
-            vy6 vy6Var = (vy6) obj;
-            a();
-            rz6 rz6Var = this.b;
-            vy6Var.a();
-            if (rz6Var.equals(vy6Var.b) && b() == vy6Var.b()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        a();
-        return this.b.hashCode() ^ (b() ? 1 : 0);
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("DiscoveryRequest{ selector=");
-        a();
-        sb.append(this.b);
-        sb.append(", activeScan=");
-        sb.append(b());
-        sb.append(", isValid=");
-        a();
-        this.b.a();
-        sb.append(!r2.b.contains(null));
-        sb.append(" }");
-        return sb.toString();
+        StringBuilder sb = new StringBuilder("MediaSession.QueueItem { Description=");
+        sb.append(this.a);
+        sb.append(", Id=");
+        return tm6.s(sb, this.b, " }");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        this.a.writeToParcel(parcel, i);
+        parcel.writeLong(this.b);
+    }
+
+    public vy6(Parcel parcel) {
+        this.a = xt6.CREATOR.createFromParcel(parcel);
+        this.b = parcel.readLong();
     }
 }

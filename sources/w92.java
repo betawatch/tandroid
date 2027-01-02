@@ -1,45 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class w92 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ga2 b;
+import org.telegram.ui.ActionBar.e;
 
-    public /* synthetic */ w92(ga2 ga2Var, byte b) {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class w92 implements gwe {
+    public final /* synthetic */ byte a;
+
+    public /* synthetic */ w92(e eVar, byte b) {
         this.a = b;
-        this.b = ga2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // gwe
+    public final void a(float f) {
         byte b = this.a;
-        ga2 ga2Var = this.b;
-        switch (b) {
-            case 0:
-                ga2Var.g0 = true;
-                ga2Var.p0();
-                break;
-            case 1:
-                ga2Var.b0 = ga2Var.getMessagesController().O0(Long.valueOf(ga2Var.d0));
-                ga2Var.m0();
-                break;
-            case 2:
-                ga2Var.o0(false);
-                break;
-            case 3:
-                ga2Var.g0 = true;
-                if (ga2Var.b.length() > 0) {
-                    ga2Var.j0(ga2Var.b.getText().toString());
-                }
-                ga2Var.p0();
-                break;
-            case 4:
-                ga2Var.m0();
-                break;
-            default:
-                ga2Var.o0(true);
-                break;
-        }
+    }
+
+    @Override // gwe
+    public final void b() {
+        byte b = this.a;
+    }
+
+    private final void c() {
+    }
+
+    private final void d() {
+    }
+
+    private final void e() {
+    }
+
+    private final void f() {
+    }
+
+    private final void g() {
+    }
+
+    private final void h() {
+    }
+
+    private final void i() {
+    }
+
+    private final void j() {
+    }
+
+    private final void k(float f) {
+    }
+
+    private final void l(float f) {
+    }
+
+    private final void m(float f) {
+    }
+
+    private final void n(float f) {
+    }
+
+    private final void o(float f) {
+    }
+
+    private final void p(float f) {
+    }
+
+    private final void q(float f) {
+    }
+
+    private final void r(float f) {
     }
 }

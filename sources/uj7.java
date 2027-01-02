@@ -1,61 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.os.ParcelFileDescriptor;
+import androidx.datastore.core.NativeSharedCounter;
+import java.io.File;
+import java.io.IOException;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class uj7 {
-    public final dk7 a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final /* synthetic */ c27 e;
+public final class uj7 extends k06 implements ls4 {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ xj7 c;
 
-    public uj7(c27 c27Var, dk7 dk7Var, int i, int i2, int i3) {
-        this.e = c27Var;
-        this.a = dk7Var;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ uj7(xj7 xj7Var, byte b) {
+        super(0);
+        this.b = b;
+        this.c = xj7Var;
     }
 
-    public final int a() {
-        dk7 dk7Var = this.a;
-        dk7 dk7Var2 = dk7.h;
-        int i = this.d;
-        if (dk7Var != dk7Var2) {
-            return i;
-        }
-        gk4 gk4Var = (gk4) this.e.d;
-        xu3 xu3Var = (xu3) gk4Var.d;
-        String str = (String) gk4Var.c;
-        int i2 = this.b;
-        return str.substring(i2, i + i2).getBytes(xu3Var.a[this.c].charset()).length;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        dk7 dk7Var = this.a;
-        sb.append(dk7Var);
-        sb.append('(');
-        gk4 gk4Var = (gk4) this.e.d;
-        if (dk7Var == dk7.n) {
-            xu3 xu3Var = (xu3) gk4Var.d;
-            sb.append(xu3Var.a[this.c].charset().displayName());
-        } else {
-            String str = (String) gk4Var.c;
-            int i = this.d;
-            int i2 = this.b;
-            String substring = str.substring(i2, i + i2);
-            StringBuilder sb2 = new StringBuilder();
-            for (int i3 = 0; i3 < substring.length(); i3++) {
-                if (substring.charAt(i3) < ' ' || substring.charAt(i3) > '~') {
-                    sb2.append('.');
-                } else {
-                    sb2.append(substring.charAt(i3));
+    @Override // ls4
+    public final Object invoke() {
+        ParcelFileDescriptor parcelFileDescriptor;
+        byte b = this.b;
+        xj7 xj7Var = this.c;
+        switch (b) {
+            case 0:
+                System.loadLibrary("datastore_shared_counter");
+                File file = new File(xj7Var.b.getAbsolutePath() + xj7Var.e);
+                xj7.f(file);
+                try {
+                    parcelFileDescriptor = ParcelFileDescriptor.open(file, 939524096);
+                    try {
+                        int fd = parcelFileDescriptor.getFd();
+                        NativeSharedCounter nativeSharedCounter = zda.b;
+                        if (nativeSharedCounter.nativeTruncateFile(fd) != 0) {
+                            throw new IOException("Failed to truncate counter file");
+                        }
+                        long nativeCreateSharedCounter = nativeSharedCounter.nativeCreateSharedCounter(fd);
+                        if (nativeCreateSharedCounter < 0) {
+                            throw new IOException("Failed to mmap counter file");
+                        }
+                        zda zdaVar = new zda(nativeCreateSharedCounter);
+                        parcelFileDescriptor.close();
+                        return zdaVar;
+                    } catch (Throwable th) {
+                        th = th;
+                        if (parcelFileDescriptor != null) {
+                            parcelFileDescriptor.close();
+                        }
+                        throw th;
+                    }
+                } catch (Throwable th2) {
+                    th = th2;
+                    parcelFileDescriptor = null;
                 }
-            }
-            sb.append(sb2.toString());
+            default:
+                File file2 = new File(xj7Var.b.getAbsolutePath() + xj7Var.d);
+                xj7.f(file2);
+                return file2;
         }
-        sb.append(')');
-        return sb.toString();
     }
 }

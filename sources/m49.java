@@ -1,27 +1,21 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m49 implements te {
-    public final /* synthetic */ t49 a;
+public final class m49 {
+    public final TLObject a;
+    public final long b;
+    public int c;
 
-    public /* synthetic */ m49(t49 t49Var) {
-        this.a = t49Var;
-    }
-
-    @Override // te
-    public final void q(bf bfVar, int i) {
-        t49 t49Var = this.a;
-        try {
-            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-            t49Var.getParentActivity().startActivity(intent);
-        } catch (Exception e) {
-            qe4.g(e, true);
+    public m49(int i, TLObject tLObject) {
+        this.a = tLObject;
+        this.c = i;
+        if (tLObject instanceof w8d) {
+            this.b = ((w8d) tLObject).id;
+        } else if (tLObject instanceof jlb) {
+            this.b = -((jlb) tLObject).id;
         }
     }
 }

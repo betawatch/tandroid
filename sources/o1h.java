@@ -1,6 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.nio.charset.Charset;
+
 /* loaded from: classes.dex */
-public abstract class o1h {
+public final class o1h {
+    public static final awg b = new awg((byte) 1);
+    public final c2h a;
+
+    public o1h() {
+        u3h u3hVar;
+        try {
+            u3hVar = (u3h) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
+        } catch (Exception unused) {
+            u3hVar = b;
+        }
+        u3h[] u3hVarArr = {awg.b, u3hVar};
+        c2h c2hVar = new c2h();
+        c2hVar.a = u3hVarArr;
+        Charset charset = mwg.a;
+        this.a = c2hVar;
+    }
 }

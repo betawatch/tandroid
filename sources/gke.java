@@ -1,30 +1,38 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final class gke extends TLMethod {
-    public c2c call;
-    public nub params;
+    public r2c peer;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return g8d.a(inputSerializedData, i, z);
+        nsd nsdVar;
+        if (-1343921601 != i) {
+            nsdVar = null;
+        } else {
+            nsdVar = new nsd();
+            nsdVar.peers = new ArrayList<>();
+            nsdVar.chats = new ArrayList<>();
+            nsdVar.users = new ArrayList<>();
+        }
+        return (nsd) TLObject.TLdeserialize("phone.joinAsPeers", nsdVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "phone.joinGroupCallPresentation";
+        return "phone.getGroupCallJoinAs";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-873829436);
-        this.call.serializeToStream(outputSerializedData);
-        this.params.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-277077702);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

@@ -1,73 +1,53 @@
 // default package
 
-import java.util.Collection;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class uw3 extends x7i {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class uw3 {
-    public static final hs5 e = hs5.p(2, 1, 2);
-    public final wd9 a;
-    public final hs5 b;
-    public final boolean c;
-    public final boolean d;
-
-    public uw3(oj3 oj3Var) {
-        wd9 g = ((tr5) oj3Var.b).g();
-        this.a = g;
-        boolean z = true;
-        a7i.e("The sequence must contain at least one EditedMediaItem.", !g.isEmpty());
-        hs5 hs5Var = (hs5) oj3Var.c;
-        if (hs5Var.contains(-2)) {
-            if (tw3.d(((tw3) g.get(0)).a) && !hs5Var.contains(1) && !hs5Var.contains(2)) {
-                z = false;
-            }
-            a7i.e("If the first item in the sequence is a Gap, then forceAudioTrack or forceVideoTrack flag must be set", z);
-        }
-        this.b = hs5Var;
-        this.c = hs5Var.contains(1);
-        this.d = hs5Var.contains(2);
+    public /* synthetic */ uw3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final boolean a() {
-        int i = 0;
-        while (true) {
-            wd9 wd9Var = this.a;
-            if (i >= wd9Var.d) {
-                return false;
-            }
-            if (tw3.d(((tw3) wd9Var.get(i)).a)) {
-                return true;
-            }
-            i++;
+    @Override // x7i
+    public final void a() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((xw3) obj).m3 = false;
+                break;
+            case 1:
+                ((d24) obj).j0 = false;
+                break;
+            case 2:
+                ((eo7) obj).m2();
+                break;
+            case 3:
+                ((f19) obj).w = false;
+                break;
+            default:
+                ((d1a) obj).B1 = false;
+                break;
         }
     }
 
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            JSONArray jSONArray = new JSONArray();
-            int i = 0;
-            while (true) {
-                wd9 wd9Var = this.a;
-                if (i >= wd9Var.d) {
-                    jSONObject.put("mediaItems", jSONArray);
-                    jSONObject.put("trackTypes", new JSONArray((Collection) this.b));
-                    jSONObject.put("isLooping", false);
-                    return jSONObject;
-                }
-                jSONArray.put(((tw3) wd9Var.get(i)).f());
-                i++;
-            }
-        } catch (JSONException e2) {
-            log.h("EditedSequence", "JSON conversion failed.", e2);
-            return new JSONObject();
+    @Override // x7i
+    public final void b() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((xw3) obj).m3 = true;
+                break;
+            case 1:
+                ((d24) obj).j0 = true;
+                break;
+            case 4:
+                ((d1a) obj).B1 = true;
+                break;
         }
-    }
-
-    public final String toString() {
-        return b().toString();
     }
 }

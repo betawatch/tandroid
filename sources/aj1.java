@@ -1,147 +1,143 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
 import java.util.ArrayList;
-import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class aj1 extends d79 {
-    public final /* synthetic */ byte r;
-    public final /* synthetic */ Object s;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class aj1 implements ot4 {
+    public final uw2 a;
+    public final int b;
+    public final a21 c;
+    public final /* synthetic */ byte d;
+    public final Object e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ aj1(byte b, Context context, Object obj) {
-        super(context);
-        this.r = b;
-        this.s = obj;
+    public aj1(Object obj, uw2 uw2Var, int i, a21 a21Var, byte b) {
+        this.d = b;
+        this.a = uw2Var;
+        this.b = i;
+        this.c = a21Var;
+        this.e = obj;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        byte b = this.r;
-        Object obj = this.s;
-        switch (b) {
-            case 0:
-                super.invalidate();
-                ((ej1) obj).f.invalidate();
-                break;
-            case 1:
-            case 2:
-            default:
-                super.invalidate();
-                break;
-            case 3:
-                super.invalidate();
-                ((vd5) obj).invalidate();
-                break;
-            case 4:
-                super.invalidate();
-                ((qg5) obj).e.invalidate();
-                break;
-            case 5:
-                super.invalidate();
-                ((gk6) obj).h.invalidate();
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        byte b = this.r;
-        Object obj = this.s;
-        switch (b) {
-            case 1:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                if (!((we2) obj).F1) {
-                    accessibilityNodeInfo.setText(rf6.M0(2131754745, null));
-                    break;
-                } else {
-                    accessibilityNodeInfo.setText(rf6.M0(2131754746, null));
-                    break;
-                }
-            case 2:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setClassName(Button.class.getName());
-                rd5 rd5Var = (rd5) obj;
-                byte b2 = rd5Var.y3;
-                accessibilityNodeInfo.setEnabled(b2 == 0 || b2 == 1);
-                if (rd5Var.y3 == 1) {
-                    accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, rf6.M0(2131742701, null)));
-                    break;
-                }
-                break;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.r) {
-            case 2:
-                rd5 rd5Var = (rd5) this.s;
-                ib5 ib5Var = rd5Var.p4;
-                ArrayList arrayList = rd5Var.R3;
-                if (motionEvent.getAction() == 0 && rd5Var.y3 == 0 && rd5Var.S2 != null) {
-                    pm.i3(ib5Var, 300L);
-                    rd5Var.J3 = true;
-                } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                    if (rd5Var.J3) {
-                        pm.r(ib5Var);
-                        rd5Var.J3 = false;
-                    } else if (rd5Var.K3) {
-                        pm.r(rd5Var.o4);
-                        rd5Var.D1(0, true);
-                        if (VoIPService.getSharedInstance() != null) {
-                            VoIPService.getSharedInstance().setMicMute(true, true, false);
-                            try {
-                                rd5Var.u1.performHapticFeedback(3, 2);
-                            } catch (Exception unused) {
+    @Override // ot4
+    public final zm4 I(int i, a21 a21Var) {
+        a21 a21Var2;
+        uw2 uw2Var = this.a;
+        uw2Var.getClass();
+        a21 a21Var3 = a21.a;
+        a21 a21Var4 = this.c;
+        int i2 = this.b;
+        if (a21Var != a21Var3) {
+            a21Var2 = a21Var;
+        } else {
+            if (i2 != -3) {
+                if (i != -3) {
+                    if (i2 != -2) {
+                        if (i != -2) {
+                            i += i2;
+                            if (i < 0) {
+                                i = ConnectionsManager.DEFAULT_DATACENTER_ID;
                             }
                         }
-                        arrayList.clear();
-                        arrayList.addAll(rd5Var.Q3);
-                        for (int i = 0; i < arrayList.size(); i++) {
-                            ((qe5) arrayList.get(i)).j(true);
-                        }
-                        rd5Var.K3 = false;
-                        MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-                        super.onTouchEvent(obtain);
-                        obtain.recycle();
-                        return true;
                     }
                 }
-                return super.onTouchEvent(motionEvent);
+                i = i2;
+            }
+            a21Var2 = a21Var4;
+        }
+        if (uw2Var.equals(uw2Var) && i == i2 && a21Var2 == a21Var4) {
+            return this;
+        }
+        byte b = this.d;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                return new aj1((i73) obj, uw2Var, i, a21Var2, (byte) 0);
             default:
-                return super.onTouchEvent(motionEvent);
+                return new aj1((zm4) obj, uw2Var, i, a21Var2, (byte) 1);
         }
     }
 
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        byte b = this.r;
-        Object obj = this.s;
+    public final Object a(an4 an4Var, iw2 iw2Var) {
+        Object b = uqh.b(new yi1(an4Var, this, null, (byte) 0), iw2Var);
+        return b == dx2.a ? b : egf.a;
+    }
+
+    public final String b() {
+        ArrayList arrayList = new ArrayList(4);
+        j24 j24Var = j24.a;
+        uw2 uw2Var = this.a;
+        if (uw2Var != j24Var) {
+            arrayList.add("context=" + uw2Var);
+        }
+        int i = this.b;
+        if (i != -3) {
+            arrayList.add("capacity=" + i);
+        }
+        a21 a21Var = a21.a;
+        a21 a21Var2 = this.c;
+        if (a21Var2 != a21Var) {
+            arrayList.add("onBufferOverflow=" + a21Var2);
+        }
+        return getClass().getSimpleName() + '[' + dl2.f(arrayList, ", ", null, null, null, 62) + ']';
+    }
+
+    @Override // zm4
+    public final Object q(an4 an4Var, iw2 iw2Var) {
+        Object a;
+        switch (this.d) {
+            case 1:
+                int i = this.b;
+                dx2 dx2Var = dx2.a;
+                egf egfVar = egf.a;
+                if (i == -3) {
+                    uw2 context = iw2Var.getContext();
+                    Boolean bool = Boolean.FALSE;
+                    km2 km2Var = new km2((byte) 2);
+                    uw2 uw2Var = this.a;
+                    uw2 plus = !((Boolean) uw2Var.fold(bool, km2Var)).booleanValue() ? context.plus(uw2Var) : oqh.a(context, uw2Var, false);
+                    if (mt5.a(plus, context)) {
+                        a = ((zm4) this.e).q(an4Var, iw2Var);
+                        if (a != dx2Var) {
+                            a = egfVar;
+                        }
+                        if (a != dx2Var) {
+                            return egfVar;
+                        }
+                    } else {
+                        fh5 fh5Var = fh5.b;
+                        if (mt5.a(plus.get(fh5Var), context.get(fh5Var))) {
+                            uw2 context2 = iw2Var.getContext();
+                            if (!(an4Var instanceof g7a)) {
+                                an4Var = new ln4(an4Var, context2);
+                            }
+                            a = vch.a(plus, an4Var, arg.b(plus), new zi1(this, null, (byte) 1), iw2Var);
+                            if (a != dx2Var) {
+                                return egfVar;
+                            }
+                        }
+                    }
+                    return a;
+                }
+                a = a(an4Var, iw2Var);
+                if (a != dx2Var) {
+                    return egfVar;
+                }
+                return a;
+            default:
+                return a(an4Var, iw2Var);
+        }
+    }
+
+    public final String toString() {
+        byte b = this.d;
+        Object obj = this.e;
         switch (b) {
             case 0:
-                super.invalidate(i, i2, i3, i4);
-                ((ej1) obj).f.invalidate();
-                break;
-            case 4:
-                super.invalidate(i, i2, i3, i4);
-                ((qg5) obj).e.invalidate();
-                break;
-            case 5:
-                super.invalidate(i, i2, i3, i4);
-                ((gk6) obj).h.invalidate();
-                break;
+                return "block[" + ((i73) obj) + "] -> " + b();
             default:
-                super.invalidate(i, i2, i3, i4);
-                break;
+                return ((zm4) obj) + " -> " + b();
         }
     }
 }

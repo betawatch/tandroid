@@ -1,17 +1,24 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public abstract class k1c extends TLObject {
-    public long id;
-    public String md5_checksum;
-    public String name;
-    public int parts;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class k1c extends c1c {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "inputMediaGeoPoint";
+    }
 
-    public static k1c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (k1c) TLObject.TLdeserialize("InputFile", i != -181407105 ? i != -95482955 ? i != 1658620744 ? null : new v1c() : new u1c() : new t1c(), inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.geo_point = g0c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-104578748);
+        this.geo_point.serializeToStream(outputSerializedData);
     }
 }

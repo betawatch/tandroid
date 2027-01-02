@@ -1,69 +1,242 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class bva implements yjf {
-    public final /* synthetic */ zxa a;
-    public final /* synthetic */ q05 b;
-    public final /* synthetic */ xk c;
-    public final /* synthetic */ nxc d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ TLRPC.TL_textWithEntities f;
-    public final /* synthetic */ boolean g;
+public final /* synthetic */ class bva implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dva b;
 
-    public /* synthetic */ bva(zxa zxaVar, q05 q05Var, xk xkVar, nxc nxcVar, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
-        this.a = zxaVar;
-        this.b = q05Var;
-        this.c = xkVar;
-        this.d = nxcVar;
-        this.e = j;
-        this.f = tL_textWithEntities;
-        this.g = z;
+    public /* synthetic */ bva(dva dvaVar, byte b) {
+        this.a = b;
+        this.b = dvaVar;
     }
 
-    @Override // yjf
-    public final void a(Object obj) {
-        jqd jqdVar = (jqd) obj;
-        final zxa zxaVar = this.a;
-        zxaVar.e2.setLoading(false);
-        final q05 q05Var = this.b;
-        if (q05Var != null) {
-            q05Var.z0(false);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, bvb bvbVar) {
+        byte b = this.a;
+        final dva dvaVar = this.b;
+        switch (b) {
+            case 0:
+                final byte b2 = 0;
+                pm.h3(new Runnable() { // from class: cva
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        dva dvaVar2 = dvaVar;
+                        switch (b3) {
+                            case 0:
+                                long j = dvaVar2.b;
+                                int i = dvaVar2.a;
+                                ArrayList arrayList = dvaVar2.e;
+                                if (!(tLObject2 instanceof grd)) {
+                                    if (tLObject2 instanceof hrd) {
+                                        dvaVar2.j();
+                                        dvaVar2.d = true;
+                                        dvaVar2.c = false;
+                                        jq7.f(i).k(jq7.N3, Long.valueOf(j), dvaVar2);
+                                        break;
+                                    }
+                                } else {
+                                    arrayList.clear();
+                                    arrayList.addAll(((grd) tLObject2).collections);
+                                    dvaVar2.j();
+                                    int size = arrayList.size();
+                                    int i2 = 0;
+                                    while (i2 < size) {
+                                        Object obj = arrayList.get(i2);
+                                        i2++;
+                                        hxc hxcVar = (hxc) obj;
+                                        if (dvaVar2.e(hxcVar.collection_id) == null) {
+                                            eva evaVar = new eva(i, j, false);
+                                            int i3 = hxcVar.collection_id;
+                                            evaVar.c = true;
+                                            evaVar.d = i3;
+                                            dvaVar2.h.put(Integer.valueOf(i3), evaVar);
+                                        }
+                                    }
+                                    dvaVar2.d = true;
+                                    dvaVar2.c = false;
+                                    jq7.f(i).k(jq7.N3, Long.valueOf(j), dvaVar2);
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (tLObject2 instanceof hxc) {
+                                    hxc hxcVar2 = (hxc) tLObject2;
+                                    int f = dvaVar2.f(hxcVar2.collection_id);
+                                    if (f >= 0) {
+                                        dvaVar2.e.set(f, hxcVar2);
+                                        break;
+                                    }
+                                }
+                                break;
+                            default:
+                                if (!(tLObject2 instanceof hxc)) {
+                                    dvaVar2.getClass();
+                                    break;
+                                } else {
+                                    hxc hxcVar3 = (hxc) tLObject2;
+                                    int f2 = dvaVar2.f(hxcVar3.collection_id);
+                                    if (f2 >= 0) {
+                                        dvaVar2.e.set(f2, hxcVar3);
+                                        break;
+                                    }
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 1:
+                final byte b3 = 1;
+                pm.h3(new Runnable() { // from class: cva
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        dva dvaVar2 = dvaVar;
+                        switch (b32) {
+                            case 0:
+                                long j = dvaVar2.b;
+                                int i = dvaVar2.a;
+                                ArrayList arrayList = dvaVar2.e;
+                                if (!(tLObject2 instanceof grd)) {
+                                    if (tLObject2 instanceof hrd) {
+                                        dvaVar2.j();
+                                        dvaVar2.d = true;
+                                        dvaVar2.c = false;
+                                        jq7.f(i).k(jq7.N3, Long.valueOf(j), dvaVar2);
+                                        break;
+                                    }
+                                } else {
+                                    arrayList.clear();
+                                    arrayList.addAll(((grd) tLObject2).collections);
+                                    dvaVar2.j();
+                                    int size = arrayList.size();
+                                    int i2 = 0;
+                                    while (i2 < size) {
+                                        Object obj = arrayList.get(i2);
+                                        i2++;
+                                        hxc hxcVar = (hxc) obj;
+                                        if (dvaVar2.e(hxcVar.collection_id) == null) {
+                                            eva evaVar = new eva(i, j, false);
+                                            int i3 = hxcVar.collection_id;
+                                            evaVar.c = true;
+                                            evaVar.d = i3;
+                                            dvaVar2.h.put(Integer.valueOf(i3), evaVar);
+                                        }
+                                    }
+                                    dvaVar2.d = true;
+                                    dvaVar2.c = false;
+                                    jq7.f(i).k(jq7.N3, Long.valueOf(j), dvaVar2);
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (tLObject2 instanceof hxc) {
+                                    hxc hxcVar2 = (hxc) tLObject2;
+                                    int f = dvaVar2.f(hxcVar2.collection_id);
+                                    if (f >= 0) {
+                                        dvaVar2.e.set(f, hxcVar2);
+                                        break;
+                                    }
+                                }
+                                break;
+                            default:
+                                if (!(tLObject2 instanceof hxc)) {
+                                    dvaVar2.getClass();
+                                    break;
+                                } else {
+                                    hxc hxcVar3 = (hxc) tLObject2;
+                                    int f2 = dvaVar2.f(hxcVar3.collection_id);
+                                    if (f2 >= 0) {
+                                        dvaVar2.e.set(f2, hxcVar3);
+                                        break;
+                                    }
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+            default:
+                dvaVar.getClass();
+                final byte b4 = 2;
+                pm.h3(new Runnable() { // from class: cva
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b4;
+                        TLObject tLObject2 = tLObject;
+                        dva dvaVar2 = dvaVar;
+                        switch (b32) {
+                            case 0:
+                                long j = dvaVar2.b;
+                                int i = dvaVar2.a;
+                                ArrayList arrayList = dvaVar2.e;
+                                if (!(tLObject2 instanceof grd)) {
+                                    if (tLObject2 instanceof hrd) {
+                                        dvaVar2.j();
+                                        dvaVar2.d = true;
+                                        dvaVar2.c = false;
+                                        jq7.f(i).k(jq7.N3, Long.valueOf(j), dvaVar2);
+                                        break;
+                                    }
+                                } else {
+                                    arrayList.clear();
+                                    arrayList.addAll(((grd) tLObject2).collections);
+                                    dvaVar2.j();
+                                    int size = arrayList.size();
+                                    int i2 = 0;
+                                    while (i2 < size) {
+                                        Object obj = arrayList.get(i2);
+                                        i2++;
+                                        hxc hxcVar = (hxc) obj;
+                                        if (dvaVar2.e(hxcVar.collection_id) == null) {
+                                            eva evaVar = new eva(i, j, false);
+                                            int i3 = hxcVar.collection_id;
+                                            evaVar.c = true;
+                                            evaVar.d = i3;
+                                            dvaVar2.h.put(Integer.valueOf(i3), evaVar);
+                                        }
+                                    }
+                                    dvaVar2.d = true;
+                                    dvaVar2.c = false;
+                                    jq7.f(i).k(jq7.N3, Long.valueOf(j), dvaVar2);
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (tLObject2 instanceof hxc) {
+                                    hxc hxcVar2 = (hxc) tLObject2;
+                                    int f = dvaVar2.f(hxcVar2.collection_id);
+                                    if (f >= 0) {
+                                        dvaVar2.e.set(f, hxcVar2);
+                                        break;
+                                    }
+                                }
+                                break;
+                            default:
+                                if (!(tLObject2 instanceof hxc)) {
+                                    dvaVar2.getClass();
+                                    break;
+                                } else {
+                                    hxc hxcVar3 = (hxc) tLObject2;
+                                    int f2 = dvaVar2.f(hxcVar3.collection_id);
+                                    if (f2 >= 0) {
+                                        dvaVar2.e.set(f2, hxcVar3);
+                                        break;
+                                    }
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
         }
-        if (jqdVar == null) {
-            return;
-        }
-        dxa dxaVar = new dxa(this.c, jqdVar);
-        Context context = zxaVar.getContext();
-        wue wueVar = zxaVar.K0;
-        int i = zxaVar.a;
-        String s1 = zxaVar.s1();
-        final nxc nxcVar = this.d;
-        final long j = this.e;
-        final TLRPC.TL_textWithEntities tL_textWithEntities = this.f;
-        final boolean z = this.g;
-        exa exaVar = new exa(context, wueVar, nxcVar, dxaVar, i, j, s1, false, new rjf() { // from class: ova
-            @Override // rjf
-            public final void a(Object obj2, Object obj3) {
-                dxa dxaVar2 = (dxa) obj2;
-                t11 t11Var = (t11) obj3;
-                t11Var.d();
-                zxa zxaVar2 = zxa.this;
-                l0b u = l0b.u(zxaVar2.a, dxaVar2.a);
-                jqd jqdVar2 = dxaVar2.b;
-                nxc nxcVar2 = nxcVar;
-                long j2 = j;
-                u.f(jqdVar2, nxcVar2, j2, tL_textWithEntities, z, new y88(zxaVar2, t11Var, nxcVar2, j2, q05Var, (byte) 1));
-            }
-        });
-        exaVar.p = tL_textWithEntities;
-        exaVar.q = z;
-        if (mz7.g(zxaVar.a, nxcVar, j)) {
-            exaVar.k = new bu0(zxaVar, nxcVar, j, tL_textWithEntities, z, q05Var, (byte) 7);
-        }
-        exaVar.b();
     }
 }

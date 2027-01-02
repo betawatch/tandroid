@@ -1,17 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class q1i {
-    public final ssh a;
-    public final vth b;
-    public final q0i c;
-    public final g1i d;
+import java.io.Serializable;
+import java.util.Arrays;
 
-    public /* synthetic */ q1i(r7g r7gVar) {
-        this.a = (ssh) r7gVar.a;
-        this.b = (vth) r7gVar.b;
-        this.c = (q0i) r7gVar.c;
-        this.d = (g1i) r7gVar.d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class q1i {
+    public static final Object a(tk7 tk7Var, hm8 hm8Var, Serializable serializable) {
+        tk7Var.getClass();
+        hm8Var.getClass();
+        Object obj = tk7Var.a.get(hm8Var);
+        if (obj instanceof byte[]) {
+            byte[] bArr = (byte[]) obj;
+            obj = Arrays.copyOf(bArr, bArr.length);
+        }
+        return obj == null ? serializable : obj;
     }
 }

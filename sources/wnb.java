@@ -1,29 +1,29 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class wnb extends tnb {
-    public long new_value;
-    public long prev_value;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class wnb extends rnb {
+    public final /* synthetic */ byte a;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "channelAdminLogEventActionChangeBackgroundEmoji";
+    public /* synthetic */ wnb(byte b) {
+        this.a = b;
     }
 
-    @Override // org.telegram.tgnet.TLObject
+    @Override // rnb, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.prev_value = inputSerializedData.readInt64(z);
-        this.new_value = inputSerializedData.readInt64(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1147126836);
-        outputSerializedData.writeInt64(this.prev_value);
-        outputSerializedData.writeInt64(this.new_value);
+        switch (this.a) {
+            case 0:
+                this.user_id = inputSerializedData.readInt32(z);
+                this.inviter_id = inputSerializedData.readInt32(z);
+                this.date = inputSerializedData.readInt32(z);
+                break;
+            default:
+                this.user_id = inputSerializedData.readInt64(z);
+                this.inviter_id = inputSerializedData.readInt64(z);
+                this.date = inputSerializedData.readInt32(z);
+                break;
+        }
     }
 }

@@ -1,37 +1,50 @@
 // default package
 
-import java.util.ArrayList;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract class nbi {
-    public static ArrayList a(ArrayList arrayList) {
-        ArrayList arrayList2 = new ArrayList(arrayList.size());
-        int size = arrayList.size();
+    public static String a(String str, Object... objArr) {
+        int indexOf;
+        String valueOf = String.valueOf(str);
+        StringBuilder sb = new StringBuilder(valueOf.length() + (objArr.length << 4));
         int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
+        int i2 = 0;
+        while (i < objArr.length && (indexOf = valueOf.indexOf("%s", i2)) != -1) {
+            sb.append((CharSequence) valueOf, i2, indexOf);
+            sb.append(b(objArr[i]));
+            i2 = indexOf + 2;
             i++;
-            gfc gfcVar = (gfc) obj;
-            mfc mfcVar = gfcVar instanceof hfc ? ((hfc) gfcVar).media : null;
-            if (mfcVar != null) {
-                arrayList2.add(mfcVar);
-            }
         }
-        return arrayList2;
+        sb.append((CharSequence) valueOf, i2, valueOf.length());
+        if (i < objArr.length) {
+            String str2 = " [";
+            while (i < objArr.length) {
+                sb.append(str2);
+                sb.append(b(objArr[i]));
+                i++;
+                str2 = ", ";
+            }
+            sb.append(']');
+        }
+        return sb.toString();
     }
 
-    public static ArrayList b(ArrayList arrayList) {
-        ArrayList arrayList2 = new ArrayList(arrayList.size());
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            hfc hfcVar = new hfc();
-            hfcVar.media = (mfc) obj;
-            arrayList2.add(hfcVar);
+    public static String b(Object obj) {
+        if (obj == null) {
+            return "null";
         }
-        return arrayList2;
+        try {
+            return obj.toString();
+        } catch (Exception e) {
+            String str = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
+            Logger.getLogger("com.google.common.base.Strings").log(Level.WARNING, "Exception during lenientFormat for ".concat(str), (Throwable) e);
+            StringBuilder p = qm8.p("<", str, " threw ");
+            p.append(e.getClass().getName());
+            p.append(">");
+            return p.toString();
+        }
     }
 }

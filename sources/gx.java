@@ -11,9 +11,9 @@ import java.util.Stack;
 import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class gx implements kte, em7, ype {
+public final class gx implements ote, pj7, dqe {
     public SpannableStringBuilder H;
     public int I = -1;
     public int J = -1;
@@ -23,82 +23,82 @@ public final class gx implements kte, em7, ype {
     public Stack N;
     public AtomicReference O;
     public View P;
-    public final gm5 a;
+    public final ik5 a;
     public View b;
     public boolean c;
     public StaticLayout d;
-    public q96 e;
-    public q96 f;
-    public q96 h;
-    public wjc n;
-    public urc r;
+    public n76 e;
+    public n76 f;
+    public n76 h;
+    public oic n;
+    public qrc r;
     public int s;
     public int w;
     public int x;
     public CharSequence y;
 
-    public gx(gm5 gm5Var) {
-        this.a = gm5Var;
+    public gx(ik5 ik5Var) {
+        this.a = ik5Var;
     }
 
-    @Override // kte
+    @Override // ote
     public final Layout a() {
         return this.d;
     }
 
-    @Override // ype
+    @Override // dqe
     public final int b() {
         return 0;
     }
 
-    @Override // kte
+    @Override // ote
     public final Rect c() {
         return null;
     }
 
-    @Override // ype
+    @Override // dqe
     public final void d(Canvas canvas, View view) {
         float width;
         Object obj;
-        urc urcVar;
+        qrc qrcVar;
         this.c = true;
         this.b = view;
-        gm5 gm5Var = this.a;
+        ik5 ik5Var = this.a;
         float f = 0.0f;
-        if (gm5Var.I.isEmpty()) {
+        if (ik5Var.I.isEmpty()) {
             this.h = null;
         } else {
-            sx sxVar = (sx) gm5Var.I.get(gm5Var.K);
-            if (sxVar.c != this.n || ((obj = sxVar.b) != (urcVar = this.r) && (!(obj instanceof String) || urcVar != null))) {
+            sx sxVar = (sx) ik5Var.I.get(ik5Var.K);
+            if (sxVar.c != this.n || ((obj = sxVar.b) != (qrcVar = this.r) && (!(obj instanceof String) || qrcVar != null))) {
                 this.h = null;
             } else if (-1 != sxVar.a) {
-                q96 q96Var = new q96(true);
-                this.h = q96Var;
-                q96Var.n = false;
-                q96Var.d(this.d, sxVar.a, 0.0f);
+                n76 n76Var = new n76(true);
+                this.h = n76Var;
+                n76Var.n = false;
+                n76Var.d(this.d, sxVar.a, 0.0f);
                 this.h.o = 0;
                 StaticLayout staticLayout = this.d;
                 int i = sxVar.a;
-                staticLayout.getSelectionPath(i, gm5Var.J.length() + i, this.h);
+                staticLayout.getSelectionPath(i, ik5Var.J.length() + i, this.h);
                 this.h.n = true;
             }
         }
-        q96 q96Var2 = this.h;
-        if (q96Var2 != null) {
-            canvas.drawPath(q96Var2, l.D1);
+        n76 n76Var2 = this.h;
+        if (n76Var2 != null) {
+            canvas.drawPath(n76Var2, l.D1);
         }
-        q96 q96Var3 = this.e;
-        if (q96Var3 != null) {
-            canvas.drawPath(q96Var3, l.C1);
+        n76 n76Var3 = this.e;
+        if (n76Var3 != null) {
+            canvas.drawPath(n76Var3, l.C1);
         }
-        q96 q96Var4 = this.f;
-        if (q96Var4 != null) {
-            canvas.drawPath(q96Var4, l.E1);
+        n76 n76Var4 = this.f;
+        if (n76Var4 != null) {
+            canvas.drawPath(n76Var4, l.E1);
         }
-        if (gm5Var.c.h(canvas, this)) {
+        if (ik5Var.c.i(canvas, this)) {
             view.invalidate();
         }
-        if (gm5Var.d == this && gm5Var.b == null && gm5Var.h) {
+        if (ik5Var.d == this && ik5Var.b == null && ik5Var.h) {
             int lineCount = this.d.getLineCount();
             StaticLayout staticLayout2 = this.d;
             if (lineCount == 1) {
@@ -113,54 +113,18 @@ public final class gx implements kte, em7, ype {
         if (arrayList == null || arrayList.isEmpty()) {
             this.d.draw(canvas);
         } else {
-            ssa.g(view, false, this.d.getPaint().getColor(), 0, this.O, 0, this.d, this.M, canvas, false);
+            wna.g(view, false, this.d.getPaint().getColor(), 0, this.O, 0, this.d, this.M, canvas, false);
         }
         this.c = false;
     }
 
-    @Override // em7
+    @Override // pj7
     public final boolean e() {
         return false;
     }
 
-    @Override // em7
-    public final View f() {
-        View view = this.P;
-        return view != null ? view : this.b;
-    }
-
-    @Override // em7
-    public final String g() {
-        return null;
-    }
-
-    @Override // kte
-    public final CharSequence getPrefix() {
-        return this.y;
-    }
-
-    @Override // kte
-    public final int getRow() {
-        return this.x;
-    }
-
-    @Override // kte
-    public final CharSequence getText() {
-        return this.d.getText();
-    }
-
-    @Override // kte
-    public final int getX() {
-        return this.s;
-    }
-
-    @Override // kte
-    public final int getY() {
-        return this.w;
-    }
-
-    @Override // ype
-    public final void h(View view) {
+    @Override // dqe
+    public final void f(View view) {
         if (view == null) {
             view = this.P;
         }
@@ -168,17 +132,53 @@ public final class gx implements kte, em7, ype {
         this.P = null;
     }
 
-    @Override // ype
+    @Override // pj7
+    public final View g() {
+        View view = this.P;
+        return view != null ? view : this.b;
+    }
+
+    @Override // ote
+    public final CharSequence getPrefix() {
+        return this.y;
+    }
+
+    @Override // ote
+    public final int getRow() {
+        return this.x;
+    }
+
+    @Override // ote
+    public final CharSequence getText() {
+        return this.d.getText();
+    }
+
+    @Override // ote
+    public final int getX() {
+        return this.s;
+    }
+
+    @Override // ote
+    public final int getY() {
+        return this.w;
+    }
+
+    @Override // pj7
+    public final String h() {
+        return null;
+    }
+
+    @Override // dqe
     public final void i(int i) {
         this.x = i;
     }
 
-    @Override // ype
+    @Override // dqe
     public final void j(int i) {
         this.w = i;
     }
 
-    @Override // ype
+    @Override // dqe
     public final void k(View view) {
         this.P = view;
         StaticLayout staticLayout = this.d;
@@ -187,7 +187,7 @@ public final class gx implements kte, em7, ype {
         }
     }
 
-    @Override // ype
+    @Override // dqe
     public final void l(int i) {
         this.s = i;
     }

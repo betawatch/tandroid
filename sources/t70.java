@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class t70 implements lw7 {
+public final class t70 implements vt7 {
     public static final t70 a = new t70();
-    public static final hd4 b = hd4.c("profilingTrigger");
+    public static final ob4 b = ob4.c("trigger");
 
-    @Override // u44
+    @Override // c34
     public final void a(Object obj, Object obj2) {
-        ((mw7) obj2).a(b, ((ha0) ((oz2) obj)).a);
+        ((wt7) obj2).e(b, ((ha0) ((ny2) obj)).a);
     }
 }

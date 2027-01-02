@@ -1,80 +1,51 @@
 // default package
 
-import java.util.ListIterator;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class upg extends vgf implements ListIterator {
-    public final int b;
-    public int c;
-    public final dqg d;
+public final class upg extends xpg {
+    public final transient int h;
+    public final transient int n;
+    public final /* synthetic */ xpg r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public upg(dqg dqgVar, int i) {
-        super((byte) 8);
-        int size = dqgVar.size();
-        if (i < 0 || i > size) {
-            lq3.d(hmi.c(i, size, "index"));
-            throw null;
-        }
-        this.b = size;
-        this.c = i;
-        this.d = dqgVar;
+    public upg(xpg xpgVar, int i, int i2) {
+        super((byte) 1);
+        this.r = xpgVar;
+        this.h = i;
+        this.n = i2;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
+    @Override // kmg
+    public final int g() {
+        return this.r.h() + this.h + this.n;
     }
 
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // java.util.List
+    public final Object get(int i) {
+        oni.a(i, this.n);
+        return this.r.get(i + this.h);
     }
 
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
+    @Override // kmg
+    public final int h() {
+        return this.r.h() + this.h;
     }
 
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
+    @Override // kmg
+    public final Object[] k() {
+        return this.r.k();
     }
 
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            c85.o();
-            return null;
-        }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
+    @Override // xpg, java.util.List
+    /* renamed from: l, reason: merged with bridge method [inline-methods] */
+    public final xpg subList(int i, int i2) {
+        oni.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            c85.o();
-            return null;
-        }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.n;
     }
 }

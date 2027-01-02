@@ -1,36 +1,16 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class db2 extends AnimatorListenerAdapter {
-    public final /* synthetic */ hc2 a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ float e;
-    public final /* synthetic */ jb2 f;
+public final class db2 extends co {
+    public final /* synthetic */ nb2 x;
 
-    public db2(jb2 jb2Var, hc2 hc2Var, float f, float f2, float f3, float f4) {
-        this.f = jb2Var;
-        this.a = hc2Var;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
-        this.e = f4;
+    public db2(nb2 nb2Var) {
+        this.x = nb2Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        hc2 hc2Var = this.a;
-        hc2Var.getTransitionParams().e();
-        hc2Var.getPhotoImage().g0(this.b, this.c, this.d, this.e);
-        la2 la2Var = this.f.P;
-        if (la2Var != null) {
-            la2Var.h.setAlpha(1.0f);
-        }
-        hc2Var.invalidate();
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        this.x.invalidate();
     }
 }

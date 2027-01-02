@@ -14,15 +14,15 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.i;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class vw extends FrameLayout implements zse, tue {
+public final class vw extends FrameLayout implements ete, xue {
     public final /* synthetic */ l H;
     public int a;
     public final i b;
     public final uw c;
     public final wb d;
-    public olc e;
+    public gkc e;
     public gx f;
     public gx h;
     public final int n;
@@ -30,14 +30,14 @@ public final class vw extends FrameLayout implements zse, tue {
     public int s;
     public float w;
     public int x;
-    public final iy y;
+    public final hy y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vw(l lVar, Activity activity, iy iyVar) {
+    public vw(l lVar, Activity activity, hy hyVar) {
         super(activity);
         this.H = lVar;
         this.n = pm.M(18.0f);
-        this.y = iyVar;
+        this.y = hyVar;
         if (l.G1 == null) {
             Paint paint = new Paint(1);
             l.G1 = paint;
@@ -50,7 +50,7 @@ public final class vw extends FrameLayout implements zse, tue {
         uw uwVar = new uw(this, b);
         this.c = uwVar;
         iVar.setAdapter(uwVar);
-        int v0 = ave.v0(null, ave.X5, false);
+        int v0 = eve.v0(null, eve.X5, false);
         this.a = v0;
         pm.B3(iVar, v0);
         addView(iVar);
@@ -60,13 +60,13 @@ public final class vw extends FrameLayout implements zse, tue {
         setWillNotDraw(false);
     }
 
-    @Override // tue
+    @Override // xue
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ave.X5));
+        hashSet.add(Integer.valueOf(eve.X5));
     }
 
-    @Override // zse
-    public final void f(ArrayList arrayList) {
+    @Override // ete
+    public final void i(ArrayList arrayList) {
         gx gxVar = this.f;
         if (gxVar != null) {
             arrayList.add(gxVar);
@@ -95,11 +95,11 @@ public final class vw extends FrameLayout implements zse, tue {
         super.onDetachedFromWindow();
         gx gxVar = this.f;
         if (gxVar != null) {
-            gxVar.h(this);
+            gxVar.f(this);
         }
         gx gxVar2 = this.h;
         if (gxVar2 != null) {
-            gxVar2.h(this);
+            gxVar2.f(this);
         }
     }
 
@@ -132,7 +132,7 @@ public final class vw extends FrameLayout implements zse, tue {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(rf6.M0(2131754851, null));
+        StringBuilder sb = new StringBuilder(md6.M0(2131754851, null));
         if (this.f != null) {
             sb.append(", ");
             sb.append(this.f.d.getText());
@@ -167,31 +167,31 @@ public final class vw extends FrameLayout implements zse, tue {
             int M2 = size - pm.M(36.0f);
             int M3 = pm.M(16.0f) + M;
             this.r = M3;
-            olc olcVar = this.e;
-            urc urcVar = olcVar.caption.text;
+            gkc gkcVar = this.e;
+            qrc qrcVar = gkcVar.caption.text;
             HashSet hashSet = l.g1;
             Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
             l lVar = this.H;
             vwVar = this;
-            gx n = l.n(lVar, vwVar, null, urcVar, M2, M3, olcVar, alignment, 0, this.y);
+            gx n = l.n(lVar, vwVar, null, qrcVar, M2, M3, gkcVar, alignment, 0, this.y);
             vwVar.f = n;
             int i4 = vwVar.n;
             if (n != null) {
                 int height = vwVar.f.d.getHeight() + pm.M(4.0f);
                 vwVar.s = height;
-                M = dd8.v(4.0f, height, M);
+                M = s98.u(4.0f, height, M);
                 gx gxVar = vwVar.f;
                 gxVar.s = i4;
                 gxVar.w = vwVar.r;
             } else {
                 vwVar.s = 0;
             }
-            olc olcVar2 = vwVar.e;
-            urc urcVar2 = olcVar2.caption.credit;
+            gkc gkcVar2 = vwVar.e;
+            qrc qrcVar2 = gkcVar2.caption.credit;
             if (vwVar.y.K) {
-                alignment = o3b.a();
+                alignment = pya.a();
             }
-            gx n2 = l.n(lVar, vwVar, null, urcVar2, M2, 0, olcVar2, alignment, 0, vwVar.y);
+            gx n2 = l.n(lVar, vwVar, null, qrcVar2, M2, 0, gkcVar2, alignment, 0, vwVar.y);
             vwVar.h = n2;
             if (n2 != null) {
                 M += vwVar.h.d.getHeight() + pm.M(4.0f);
@@ -219,18 +219,18 @@ public final class vw extends FrameLayout implements zse, tue {
         return l.i(lVar, this.y, motionEvent, this, this.h, this.n, this.r + this.s) || super.onTouchEvent(motionEvent);
     }
 
-    @Override // tue
+    @Override // xue
     public final void updateColors() {
         i iVar = this.b;
         if (iVar != null) {
             try {
-                int v0 = ave.v0(null, ave.X5, false);
+                int v0 = eve.v0(null, eve.X5, false);
                 if (v0 != this.a) {
                     this.a = v0;
                     pm.B3(iVar, v0);
                 }
             } catch (Exception e) {
-                qe4.g(e, true);
+                xc4.g(e, true);
             }
         }
     }

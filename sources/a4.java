@@ -1,14 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class a4 implements Runnable {
-    public final zh9 a;
-    public final ib6 b;
+    public final ee9 a;
+    public final f96 b;
 
-    public a4(zh9 zh9Var, ib6 ib6Var) {
-        this.a = zh9Var;
-        this.b = ib6Var;
+    public a4(ee9 ee9Var, f96 f96Var) {
+        this.a = ee9Var;
+        this.b = f96Var;
     }
 
     @Override // java.lang.Runnable

@@ -4,89 +4,75 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public class kfc extends jfc {
-    public static final int constructor = 1313731771;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class kfc extends fec {
+    public boolean background_query;
+    public boolean can_query;
+    public String chat_data;
+    public int height;
+    public boolean is_copy;
+    public byte[] payload;
+    public String public_data;
+    public long public_data_hash;
+    public long widget_id;
+    public int width;
 
     @Override // org.telegram.tgnet.TLObject
-    public String getName() {
-        return "messageFwdHeader";
+    public final String getName() {
+        return "messageMediaWidget";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.imported = TLObject.hasFlag(readInt32, 128);
-        this.saved_out = TLObject.hasFlag(this.flags, 2048);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.from_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.from_name = inputSerializedData.readString(z);
-        }
-        this.date = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.channel_post = inputSerializedData.readInt32(z);
-        }
+        this.is_copy = TLObject.hasFlag(readInt32, 1);
+        this.can_query = TLObject.hasFlag(this.flags, 2);
+        this.background_query = TLObject.hasFlag(this.flags, 4);
+        this.width = inputSerializedData.readInt32(z);
+        this.height = inputSerializedData.readInt32(z);
+        this.payload = inputSerializedData.readByteArray(z);
         if (TLObject.hasFlag(this.flags, 8)) {
-            this.post_author = inputSerializedData.readString(z);
+            this.public_data = inputSerializedData.readString(z);
+            this.public_data_hash = inputSerializedData.readInt64(z);
         }
         if (TLObject.hasFlag(this.flags, 16)) {
-            this.saved_from_peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.saved_from_msg_id = inputSerializedData.readInt32(z);
+            this.chat_data = inputSerializedData.readString(z);
         }
-        if (TLObject.hasFlag(this.flags, 256)) {
-            this.saved_from_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 512)) {
-            this.saved_from_name = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 1024)) {
-            this.saved_date = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.psa_type = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.widget_id = inputSerializedData.readInt64(z);
         }
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(constructor);
-        int flag = TLObject.setFlag(this.flags, 128, this.imported);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(574157332);
+        int flag = TLObject.setFlag(this.flags, 1, this.is_copy);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2048, this.saved_out);
+        int flag2 = TLObject.setFlag(flag, 2, this.can_query);
         this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.from_id.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            outputSerializedData.writeString(this.from_name);
-        }
-        outputSerializedData.writeInt32(this.date);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeInt32(this.channel_post);
-        }
+        int flag3 = TLObject.setFlag(flag2, 4, this.background_query);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 8, this.public_data != null);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 16, this.chat_data != null);
+        this.flags = flag5;
+        int flag6 = TLObject.setFlag(flag5, 32, this.widget_id != 0);
+        this.flags = flag6;
+        outputSerializedData.writeInt32(flag6);
+        outputSerializedData.writeInt32(this.width);
+        outputSerializedData.writeInt32(this.height);
+        outputSerializedData.writeByteArray(this.payload);
         if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeString(this.post_author);
+            outputSerializedData.writeString(this.public_data);
+            outputSerializedData.writeInt64(this.public_data_hash);
         }
         if (TLObject.hasFlag(this.flags, 16)) {
-            this.saved_from_peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.saved_from_msg_id);
+            outputSerializedData.writeString(this.chat_data);
         }
-        if (TLObject.hasFlag(this.flags, 256)) {
-            this.saved_from_id.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 512)) {
-            outputSerializedData.writeString(this.saved_from_name);
-        }
-        if (TLObject.hasFlag(this.flags, 1024)) {
-            outputSerializedData.writeInt32(this.saved_date);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            outputSerializedData.writeString(this.psa_type);
+        if (TLObject.hasFlag(this.flags, 32)) {
+            outputSerializedData.writeInt64(this.widget_id);
         }
     }
 }

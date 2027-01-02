@@ -1,100 +1,49 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.Map;
-
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class kwg extends ymg {
-    private static Map<Object, kwg> zzjr = new ConcurrentHashMap();
-    protected pbh zzjp;
-    private int zzjq;
+public final class kwg implements rxg {
+    public final byte a;
 
-    public kwg() {
-        this.zzex = 0;
-        this.zzjp = pbh.e;
-        this.zzjq = -1;
+    /* JADX WARN: Multi-variable type inference failed */
+    public kwg(int i) {
+        this.a = i;
     }
 
-    public static Object b(Method method, kwg kwgVar, Object... objArr) {
-        Throwable e;
-        String str;
-        try {
-            return method.invoke(kwgVar, objArr);
-        } catch (IllegalAccessException e2) {
-            e = e2;
-            str = "Couldn't use Java reflection to implement protocol message reflection.";
-            v8f.h(str, e);
-            return null;
-        } catch (InvocationTargetException e3) {
-            e = e3.getCause();
-            if (e instanceof RuntimeException) {
-                throw ((RuntimeException) e);
-            }
-            if (e instanceof Error) {
-                throw ((Error) e);
-            }
-            str = "Unexpected exception thrown by generated accessor method.";
-            v8f.h(str, e);
-            return null;
-        }
+    @Override // java.lang.annotation.Annotation
+    public final Class annotationType() {
+        return rxg.class;
     }
 
-    public static void c(Class cls, kwg kwgVar) {
-        zzjr.put(cls, kwgVar);
-    }
-
-    public static kwg d(Class cls) {
-        kwg kwgVar = zzjr.get(cls);
-        if (kwgVar == null) {
-            try {
-                Class.forName(cls.getName(), true, cls.getClassLoader());
-                kwgVar = zzjr.get(cls);
-            } catch (ClassNotFoundException e) {
-                lq3.e("Class initialization cannot fail.", e);
-                return null;
-            }
-        }
-        if (kwgVar != null) {
-            return kwgVar;
-        }
-        String name = cls.getName();
-        throw new IllegalStateException(name.length() != 0 ? "Unable to get default instance for: ".concat(name) : new String("Unable to get default instance for: "));
-    }
-
-    public abstract Object a(int i);
-
+    @Override // java.lang.annotation.Annotation
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (!((kwg) a(6)).getClass().isInstance(obj)) {
+        if (!(obj instanceof rxg)) {
             return false;
         }
-        f7h f7hVar = f7h.c;
-        f7hVar.getClass();
-        return f7hVar.a(getClass()).f(this, (kwg) obj);
+        rxg rxgVar = (rxg) obj;
+        return this.a == rxgVar.zza() && lxg.a.equals(rxgVar.zzb());
     }
 
+    @Override // java.lang.annotation.Annotation
     public final int hashCode() {
-        int i = this.zzex;
-        if (i != 0) {
-            return i;
-        }
-        f7h f7hVar = f7h.c;
-        f7hVar.getClass();
-        int e = f7hVar.a(getClass()).e(this);
-        this.zzex = e;
-        return e;
+        return (this.a ^ 14552422) + (lxg.a.hashCode() ^ 2041407134);
     }
 
+    @Override // java.lang.annotation.Annotation
     public final String toString() {
-        String obj = super.toString();
-        StringBuilder sb = new StringBuilder();
-        sb.append("# ");
-        sb.append(obj);
-        msg.b(this, sb, 0);
-        return sb.toString();
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + lxg.a + ')';
+    }
+
+    @Override // rxg
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override // rxg
+    public final lxg zzb() {
+        return lxg.a;
     }
 }

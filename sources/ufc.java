@@ -2,30 +2,20 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class ufc extends rfc {
-    @Override // rfc, org.telegram.tgnet.TLObject
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class ufc extends tfc {
+    @Override // tfc, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-1537);
+        int readInt32 = inputSerializedData.readInt32(z) & (-25);
         this.flags = readInt32;
-        this.nopremium = TLObject.hasFlag(readInt32, 8);
-        this.spoiler = TLObject.hasFlag(this.flags, 16);
-        this.video = TLObject.hasFlag(this.flags, 64);
-        this.round = TLObject.hasFlag(this.flags, 128);
-        this.voice = TLObject.hasFlag(this.flags, 256);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.min = TLObject.hasFlag(readInt32, 1);
+        this.can_see_list = TLObject.hasFlag(this.flags, 4);
+        this.results = Vector.deserialize(inputSerializedData, new fce((byte) 21), z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.recent_reactions = Vector.deserialize(inputSerializedData, new tbc((byte) 4), z);
         }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.alt_documents = Vector.deserialize(inputSerializedData, new une((byte) 9), z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.ttl_seconds = inputSerializedData.readInt32(z);
-        }
-        lvd.a(this);
     }
 }

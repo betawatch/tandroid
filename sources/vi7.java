@@ -1,18 +1,25 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class vi7 {
-    public long a;
-    public long b;
+public final class vi7 implements rg7 {
+    public final float a;
+    public final float b;
 
-    public static vi7 a(long j, long j2) {
-        vi7 vi7Var = new vi7();
-        vi7Var.a = j;
-        vi7Var.b = j2;
-        return vi7Var;
+    public vi7(float f, float f2) {
+        d7i.e("Invalid latitude or longitude", f >= -90.0f && f <= 90.0f && f2 >= -180.0f && f2 <= 180.0f);
+        this.a = f;
+        this.b = f2;
+    }
+
+    @Override // rg7
+    public final wo4 a() {
+        return null;
+    }
+
+    @Override // rg7
+    public final byte[] c() {
+        return null;
     }
 
     public final boolean equals(Object obj) {
@@ -29,10 +36,14 @@ public final class vi7 {
     }
 
     public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b));
+        return Float.floatToIntBits(this.b) + ((Float.floatToIntBits(this.a) + 527) * 31);
     }
 
     public final String toString() {
-        return "TopicKey{dialogId=" + this.a + ", topicId=" + this.b + '}';
+        return "xyz: latitude=" + this.a + ", longitude=" + this.b;
+    }
+
+    @Override // rg7
+    public final void b(vu6 vu6Var) {
     }
 }

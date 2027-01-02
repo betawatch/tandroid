@@ -1,93 +1,28 @@
 // default package
 
-import android.window.BackEvent;
-import android.window.OnBackAnimationCallback;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class o56 implements OnBackAnimationCallback {
-    public boolean b;
-    public boolean e;
-    public final /* synthetic */ LaunchActivity f;
-    public final ep a = new ep((int[]) null);
-    public boolean c = false;
-    public boolean d = false;
+public class o56 {
+    public final int a;
+    public final int b;
+    public final String c;
+    public final String d;
+    public final int e;
+    public boolean f;
 
-    public o56(LaunchActivity launchActivity) {
-        this.f = launchActivity;
+    public o56(int i, int i2, int i3, String str, String str2) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = str2;
+        this.e = i3;
     }
 
-    public final void onBackCancelled() {
-        ActionBarLayout actionBarLayout;
-        this.c = false;
-        this.d = false;
-        if (this.b) {
-            this.a.e();
-            this.b = false;
-        }
-        if (pm.S1() || (actionBarLayout = this.f.s0) == null || !actionBarLayout.m1) {
-            return;
-        }
-        actionBarLayout.m1 = false;
-        actionBarLayout.d(true);
+    public static o56 a(int i, int i2) {
+        return new o56(i, i2, -1, null, null);
     }
 
-    public final void onBackInvoked() {
-        this.d = true;
-        if (this.b) {
-            this.a.e();
-            this.b = false;
-        }
-        boolean S1 = pm.S1();
-        LaunchActivity launchActivity = this.f;
-        if (S1) {
-            launchActivity.onBackPressed();
-            return;
-        }
-        if (launchActivity.e0(true)) {
-            ActionBarLayout actionBarLayout = launchActivity.s0;
-            if (actionBarLayout == null) {
-                launchActivity.onBackPressed();
-            } else if (!actionBarLayout.m1) {
-                actionBarLayout.F();
-            } else {
-                actionBarLayout.m1 = false;
-                actionBarLayout.d(false);
-            }
-        }
-    }
-
-    public final void onBackProgressed(BackEvent backEvent) {
-        ActionBarLayout actionBarLayout;
-        ActionBarLayout actionBarLayout2;
-        if (this.c && this.d) {
-            return;
-        }
-        float progress = backEvent.getProgress();
-        boolean z = this.e;
-        LaunchActivity launchActivity = this.f;
-        if (!z && progress > 0.015f) {
-            this.e = true;
-            if (!pm.S1() && launchActivity.e0(false) && (actionBarLayout2 = launchActivity.s0) != null && actionBarLayout2.G(backEvent.getTouchX(), backEvent.getTouchY()) && !this.b) {
-                this.a.d();
-                this.b = true;
-            }
-        }
-        float max = Math.max(0.0f, progress - 0.015f) / 0.985f;
-        if (pm.S1() || (actionBarLayout = launchActivity.s0) == null || !actionBarLayout.m1) {
-            return;
-        }
-        float interpolation = t43.l.getInterpolation(max) * pm.M(56.0f);
-        actionBarLayout.o1 = max > 0.0f;
-        actionBarLayout.s.setTranslationX(interpolation);
-        actionBarLayout.setInnerTranslationX(interpolation);
-    }
-
-    public final void onBackStarted(BackEvent backEvent) {
-        this.c = true;
-        this.d = false;
-        this.e = false;
+    public static o56 b(int i, int i2, String str) {
+        return new o56(i, -1, i2, null, str);
     }
 }

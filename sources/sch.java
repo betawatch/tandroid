@@ -1,13 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class sch implements lw7 {
+public final class sch implements vt7 {
     public static final sch a = new sch();
-    public static final hd4 b = new hd4("identifiedLanguage", c50.o(emg.h(amg.class, new tkg(1))));
 
-    @Override // u44
-    public final void a(Object obj, Object obj2) {
-        ((mw7) obj2).a(b, ((q0i) obj).a);
+    static {
+        zlg.o(dja.p(skg.class, zlg.k(dja.p(skg.class, new rjg(1)), 2)));
+    }
+
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

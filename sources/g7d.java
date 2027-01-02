@@ -1,29 +1,57 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class g7d extends a2d {
-    public long gift_id;
-    public ixc user_state;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class g7d extends e2d {
+    public ArrayList<wcc> entities = new ArrayList<>();
+    public int flags;
+    public int inbox_date;
+    public boolean invert_media;
+    public fec media;
+    public String message;
+    public boolean popup;
+    public String type;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateStarGiftAuctionUserState";
+        return "updateServiceNotification";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.gift_id = inputSerializedData.readInt64(z);
-        this.user_state = ixc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.popup = TLObject.hasFlag(readInt32, 1);
+        this.invert_media = TLObject.hasFlag(this.flags, 4);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.inbox_date = inputSerializedData.readInt32(z);
+        }
+        this.type = inputSerializedData.readString(z);
+        this.message = inputSerializedData.readString(z);
+        this.media = fec.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.entities = Vector.deserialize(inputSerializedData, new m07((byte) 28), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-598150370);
-        outputSerializedData.writeInt64(this.gift_id);
-        this.user_state.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-337352679);
+        int flag = TLObject.setFlag(this.flags, 1, this.popup);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 4, this.invert_media);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.inbox_date);
+        }
+        outputSerializedData.writeString(this.type);
+        outputSerializedData.writeString(this.message);
+        this.media.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.entities);
     }
 }

@@ -1,66 +1,67 @@
 // default package
 
-import android.view.ViewTreeObserver;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class cq1 implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ byte a = 1;
-    public boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public final class cq1 implements View.OnClickListener {
+    public final /* synthetic */ s67 a;
+    public final /* synthetic */ a89 b;
+    public final /* synthetic */ LinearLayout c;
+    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout d;
+    public final /* synthetic */ int[] e;
+    public final /* synthetic */ ku1 f;
 
-    public cq1(rd5 rd5Var, fd2 fd2Var, boolean z) {
-        this.d = rd5Var;
-        this.c = fd2Var;
-        this.b = z;
+    public cq1(ku1 ku1Var, s67 s67Var, a89 a89Var, LinearLayout linearLayout, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
+        this.f = ku1Var;
+        this.a = s67Var;
+        this.b = a89Var;
+        this.c = linearLayout;
+        this.d = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.e = iArr;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.d;
-        switch (b) {
-            case 0:
-                wu1 wu1Var = (wu1) obj2;
-                ViewTreeObserver viewTreeObserver = (ViewTreeObserver) obj;
-                if (viewTreeObserver.isAlive()) {
-                    viewTreeObserver.removeOnPreDrawListener(this);
-                }
-                fr1 fr1Var = wu1Var.t1;
-                if (fr1Var != null) {
-                    fr1Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                }
-                if (this.b) {
-                    return true;
-                }
-                this.b = true;
-                return wu1Var.Y6();
-            default:
-                rd5 rd5Var = (rd5) obj2;
-                mx mxVar = rd5Var.I1;
-                mxVar.getViewTreeObserver().removeOnPreDrawListener(this);
-                rd5Var.h4 = null;
-                fd2 fd2Var = (fd2) obj;
-                rd5Var.S3.h(fd2Var);
-                if (rd5Var.k2) {
-                    rd5Var.k2 = false;
-                    rd5Var.y0(true);
-                    if (this.b && fd2Var != null) {
-                        mxVar.B0(0);
-                    }
-                    rd5Var.k2 = true;
-                } else {
-                    rd5Var.y0(true);
-                }
-                rd5Var.b.requestLayout();
-                return false;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        s67 s67Var = this.a;
+        ArrayList arrayList = s67Var.b;
+        ArrayList arrayList2 = s67Var.c;
+        ku1 ku1Var = this.f;
+        if (ku1Var.p9 == null || arrayList2.isEmpty()) {
+            return;
         }
-    }
-
-    public cq1(wu1 wu1Var, ViewTreeObserver viewTreeObserver) {
-        this.d = wu1Var;
-        this.c = viewTreeObserver;
+        if (arrayList2.size() == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
+            TLObject tLObject = (TLObject) arrayList2.get(0);
+            if (tLObject != null) {
+                Bundle bundle = new Bundle();
+                if (tLObject instanceof w8d) {
+                    bundle.putLong("user_id", ((w8d) tLObject).id);
+                } else if (tLObject instanceof jlb) {
+                    bundle.putLong("chat_id", ((jlb) tLObject).id);
+                }
+                ku1Var.presentFragment(new ProfileActivity(bundle, null));
+                ku1Var.T5(true);
+                return;
+            }
+            return;
+        }
+        if (yda.Y0 > 0 && ku1Var.q1.getKeyboardHeight() < pm.M(20.0f)) {
+            w31 t = new d41(r21.a(ku1Var.getParentActivity()), ku1Var.Na).t(pm.X2(md6.M0(2131748094, null)), null);
+            ku1Var.G1 = t;
+            t.j = 4000;
+            t.j();
+            yda.Q(yda.Y0 - 1);
+        }
+        a89 a89Var = this.b;
+        a89Var.requestLayout();
+        this.c.requestLayout();
+        a89Var.getAdapter().f();
+        this.d.getSwipeBack().e(this.e[0]);
     }
 }

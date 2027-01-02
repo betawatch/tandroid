@@ -1,45 +1,39 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.Build;
+import java.util.Set;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class op5 implements jv4 {
-    public final /* synthetic */ pp5 a;
-
-    public op5(pp5 pp5Var) {
-        this.a = pp5Var;
+public final class op5 extends yq {
+    @Override // yq
+    public final yq N(Object obj, Object obj2) {
+        super.N(obj, obj2);
+        return this;
     }
 
-    @Override // jv4
-    public final void o(Throwable th) {
-        this.a.d.a(b94.a(2000, th));
+    @Override // yq
+    public final yq O(Set set) {
+        super.O(set);
+        return this;
     }
 
-    @Override // jv4
-    public final void onSuccess(Object obj) {
-        qq4 qq4Var;
-        Bitmap bitmap = (Bitmap) obj;
-        this.a.i = (byte) 50;
-        pq4 pq4Var = new pq4();
-        pq4Var.A = bitmap.getHeight();
-        pq4Var.z = bitmap.getWidth();
-        pq4Var.s = rj7.n("image/raw");
-        pq4Var.K = jm2.i;
-        qq4 qq4Var2 = new qq4(pq4Var);
-        if (this.a.e && Build.VERSION.SDK_INT >= 34 && bitmap.hasGainmap()) {
-            pq4 a = qq4Var2.a();
-            a.s = rj7.n("image/jpeg_r");
-            qq4Var = new qq4(a);
-        } else {
-            qq4Var = qq4Var2;
+    public final ca9 Y() {
+        if (this.b == 0) {
+            return ca9.r;
         }
-        try {
-            this.a.d.g(2, qq4Var2);
-            this.a.f.submit(new ih4((Object) this, (Object) bitmap, (Object) qq4Var, (byte) 26));
-        } catch (RuntimeException e) {
-            this.a.d.a(b94.a(1000, e));
-        }
+        return new ca9(this.b, (Object[]) this.c);
+    }
+
+    public final void a0(Object obj, Object obj2) {
+        super.N(obj, obj2);
+    }
+
+    public final void b0(Set set) {
+        super.O(set);
+    }
+
+    @Override // yq
+    public final bq5 h() {
+        throw new UnsupportedOperationException("Not supported for bimaps");
     }
 }

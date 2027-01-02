@@ -1,433 +1,144 @@
 // default package
 
-import j$.util.Objects;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class pe3 extends oe3 {
-    public final int H;
-    public final int I;
-    public final int J;
-    public final boolean K;
-    public final int L;
-    public final boolean M;
-    public final byte N;
-    public final boolean O;
-    public final boolean P;
-    public final boolean Q;
-    public final byte R;
-    public final boolean S;
-    public final String T;
-    public final boolean e;
-    public final le3 f;
-    public final boolean h;
-    public final boolean n;
-    public final boolean r;
-    public final int s;
-    public final int w;
-    public final int x;
-    public final int y;
+public final /* synthetic */ class pe3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ re3 b;
+    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ se3 d;
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Removed duplicated region for block: B:103:0x018d  */
-    /* JADX WARN: Removed duplicated region for block: B:108:0x01a8  */
-    /* JADX WARN: Removed duplicated region for block: B:146:0x0138  */
-    /* JADX WARN: Removed duplicated region for block: B:147:0x012d  */
-    /* JADX WARN: Removed duplicated region for block: B:152:0x0112 A[EDGE_INSN: B:152:0x0112->B:79:0x0112 BREAK  A[LOOP:1: B:72:0x00fd->B:150:0x010f], SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:153:0x00e2  */
-    /* JADX WARN: Removed duplicated region for block: B:156:0x00b1 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x0083  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x00a0  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x00c1 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x00d2  */
-    /* JADX WARN: Removed duplicated region for block: B:65:0x00e0  */
-    /* JADX WARN: Removed duplicated region for block: B:68:0x00f5  */
-    /* JADX WARN: Removed duplicated region for block: B:74:0x0101  */
-    /* JADX WARN: Removed duplicated region for block: B:81:0x0122 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:85:0x012b  */
-    /* JADX WARN: Removed duplicated region for block: B:88:0x0136  */
-    /* JADX WARN: Removed duplicated region for block: B:91:0x0140  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public pe3(int i, i8f i8fVar, int i2, le3 le3Var, int i3, String str, int i4, boolean z) {
-        super(i, i8fVar, i2);
-        boolean z2;
-        boolean z3;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        String str2;
-        int i9;
-        int i10;
-        byte b;
-        boolean z4;
-        le3 le3Var2;
-        qq4 qq4Var;
-        boolean z5;
-        String c;
-        qq4 qq4Var2;
-        int i11;
-        int i12;
-        float f;
-        int i13;
-        qq4 qq4Var3;
-        int i14;
-        int i15;
-        int i16;
-        this.f = le3Var;
-        boolean z6 = le3Var.x0;
-        wd9 wd9Var = le3Var.m;
-        wd9 wd9Var2 = le3Var.o;
-        int i17 = z6 ? 24 : 16;
-        byte b2 = 0;
-        this.M = false;
-        if (z && (((i14 = (qq4Var3 = this.d).A) == -1 || i14 <= le3Var.a) && ((i15 = qq4Var3.B) == -1 || i15 <= le3Var.b))) {
-            float f2 = qq4Var3.F;
-            if ((f2 == -1.0f || f2 <= le3Var.c) && ((i16 = qq4Var3.k) == -1 || i16 <= le3Var.d)) {
-                z2 = true;
-                this.e = z2;
-                if (z && (((i11 = (qq4Var2 = this.d).A) == -1 || i11 >= le3Var.e) && ((i12 = qq4Var2.B) == -1 || i12 >= le3Var.f))) {
-                    f = qq4Var2.F;
-                    if ((f != -1.0f || f >= le3Var.g) && ((i13 = qq4Var2.k) == -1 || i13 >= le3Var.h)) {
-                        z3 = true;
-                        this.h = z3;
-                        this.n = dd8.c(i3, false);
-                        qq4 qq4Var4 = this.d;
-                        float f3 = qq4Var4.F;
-                        this.r = f3 == -1.0f && f3 >= 10.0f;
-                        this.s = qq4Var4.k;
-                        this.w = qq4Var4.b();
-                        i5 = 0;
-                        while (true) {
-                            i6 = wd9Var2.d;
-                            i7 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                            if (i5 < i6) {
-                                i8 = 0;
-                                i5 = Integer.MAX_VALUE;
-                                break;
-                            } else {
-                                i8 = qe3.g(this.d, (String) wd9Var2.get(i5), false);
-                                if (i8 > 0) {
-                                    break;
-                                } else {
-                                    i5++;
+    public /* synthetic */ pe3(re3 re3Var, Runnable runnable, se3 se3Var, byte b) {
+        this.a = b;
+        this.b = re3Var;
+        this.c = runnable;
+        this.d = se3Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        final se3 se3Var = this.d;
+        final Runnable runnable = this.c;
+        re3 re3Var = this.b;
+        switch (b) {
+            case 0:
+                final byte b2 = 0;
+                re3Var.a.execute(new Runnable() { // from class: ne3
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        se3 se3Var2 = se3Var;
+                        Runnable runnable2 = runnable;
+                        switch (b3) {
+                            case 0:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e) {
+                                    ((ue3) se3Var2.b).l(e);
+                                    throw e;
                                 }
-                            }
-                        }
-                        this.y = i5;
-                        this.H = i8;
-                        int i18 = this.d.f;
-                        int i19 = le3Var.p;
-                        g08 g08Var = qe3.l;
-                        this.I = (i18 == 0 && i18 == i19) ? Integer.MAX_VALUE : Integer.bitCount(i18 & i19);
-                        int i20 = this.d.f;
-                        this.K = (i20 == 0 && (i20 & 1) == 0) ? false : true;
-                        this.L = qe3.g(this.d, str, qe3.h(str) != null);
-                        qq4 qq4Var5 = this.d;
-                        str2 = qq4Var5.t;
-                        i9 = i3 & 384;
-                        if (i9 == 256 && (c = br6.c(qq4Var5)) != null) {
-                            str2 = c;
-                        }
-                        i10 = 0;
-                        while (true) {
-                            if (i10 < wd9Var.d) {
-                                if (str2 != null && str2.equals(wd9Var.get(i10))) {
-                                    i7 = i10;
-                                    break;
+                            case 1:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e2) {
+                                    ((ue3) se3Var2.b).l(e2);
+                                    return;
                                 }
-                                i10++;
-                            } else {
-                                break;
-                            }
+                            default:
+                                ue3 ue3Var = (ue3) se3Var2.b;
+                                try {
+                                    runnable2.run();
+                                    ue3Var.k(null);
+                                    return;
+                                } catch (Exception e3) {
+                                    ue3Var.l(e3);
+                                    return;
+                                }
                         }
-                        this.x = i7;
-                        this.J = qe3.f(this.d, le3Var.n);
-                        this.O = i9 != 128 || i9 == 256;
-                        boolean z7 = i9 != 128;
-                        this.P = z7;
-                        this.Q = (i3 & 64) != 64;
-                        this.T = str2;
-                        if (str2 != null) {
-                            b = 4;
-                            switch (str2.hashCode()) {
-                                case -1851077871:
-                                    if (str2.equals("video/dolby-vision")) {
-                                        z5 = false;
-                                        break;
-                                    }
-                                    z5 = -1;
-                                    break;
-                                case -1662735862:
-                                    if (str2.equals("video/av01")) {
-                                        z5 = true;
-                                        break;
-                                    }
-                                    z5 = -1;
-                                    break;
-                                case -1662541442:
-                                    if (str2.equals("video/hevc")) {
-                                        z5 = 2;
-                                        break;
-                                    }
-                                    z5 = -1;
-                                    break;
-                                case 1331836730:
-                                    if (str2.equals("video/avc")) {
-                                        z5 = 3;
-                                        break;
-                                    }
-                                    z5 = -1;
-                                    break;
-                                case 1599127257:
-                                    if (str2.equals("video/x-vnd.on2.vp9")) {
-                                        z5 = 4;
-                                        break;
-                                    }
-                                    z5 = -1;
-                                    break;
-                                default:
-                                    z5 = -1;
-                                    break;
-                            }
-                            switch (z5) {
-                                case false:
-                                    b = 5;
-                                    break;
-                                case true:
-                                    b = 3;
-                                    break;
-                                case true:
-                                    b = 1;
-                                    break;
-                                case true:
-                                    b = 2;
-                                    break;
-                            }
-                            this.R = b;
-                            this.S = !z7 && jm2.h(this.d.L);
-                            z4 = this.e;
-                            le3Var2 = this.f;
-                            qq4Var = this.d;
-                            if ((qq4Var.f & TLObject.FLAG_14) == 0 && dd8.c(i3, le3Var2.B0) && (z4 || le3Var2.w0)) {
-                                b2 = (dd8.c(i3, false) || !this.h || !z4 || qq4Var.k == -1 || le3Var2.G || le3Var2.F || (i3 & i17) == 0) ? (byte) 1 : (byte) 2;
-                            }
-                            this.N = b2;
+                    }
+                });
+                break;
+            case 1:
+                final byte b3 = 2;
+                re3Var.a.execute(new Runnable() { // from class: ne3
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        se3 se3Var2 = se3Var;
+                        Runnable runnable2 = runnable;
+                        switch (b32) {
+                            case 0:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e) {
+                                    ((ue3) se3Var2.b).l(e);
+                                    throw e;
+                                }
+                            case 1:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e2) {
+                                    ((ue3) se3Var2.b).l(e2);
+                                    return;
+                                }
+                            default:
+                                ue3 ue3Var = (ue3) se3Var2.b;
+                                try {
+                                    runnable2.run();
+                                    ue3Var.k(null);
+                                    return;
+                                } catch (Exception e3) {
+                                    ue3Var.l(e3);
+                                    return;
+                                }
                         }
-                        b = 0;
-                        this.R = b;
-                        this.S = !z7 && jm2.h(this.d.L);
-                        z4 = this.e;
-                        le3Var2 = this.f;
-                        qq4Var = this.d;
-                        if ((qq4Var.f & TLObject.FLAG_14) == 0) {
-                            if (dd8.c(i3, false)) {
-                            }
+                    }
+                });
+                break;
+            default:
+                final byte b4 = 1;
+                re3Var.a.execute(new Runnable() { // from class: ne3
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b4;
+                        se3 se3Var2 = se3Var;
+                        Runnable runnable2 = runnable;
+                        switch (b32) {
+                            case 0:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e) {
+                                    ((ue3) se3Var2.b).l(e);
+                                    throw e;
+                                }
+                            case 1:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e2) {
+                                    ((ue3) se3Var2.b).l(e2);
+                                    return;
+                                }
+                            default:
+                                ue3 ue3Var = (ue3) se3Var2.b;
+                                try {
+                                    runnable2.run();
+                                    ue3Var.k(null);
+                                    return;
+                                } catch (Exception e3) {
+                                    ue3Var.l(e3);
+                                    return;
+                                }
                         }
-                        this.N = b2;
                     }
-                }
-                z3 = false;
-                this.h = z3;
-                this.n = dd8.c(i3, false);
-                qq4 qq4Var42 = this.d;
-                float f32 = qq4Var42.F;
-                this.r = f32 == -1.0f && f32 >= 10.0f;
-                this.s = qq4Var42.k;
-                this.w = qq4Var42.b();
-                i5 = 0;
-                while (true) {
-                    i6 = wd9Var2.d;
-                    i7 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                    if (i5 < i6) {
-                    }
-                    i5++;
-                }
-                this.y = i5;
-                this.H = i8;
-                int i182 = this.d.f;
-                int i192 = le3Var.p;
-                g08 g08Var2 = qe3.l;
-                this.I = (i182 == 0 && i182 == i192) ? Integer.MAX_VALUE : Integer.bitCount(i182 & i192);
-                int i202 = this.d.f;
-                this.K = (i202 == 0 && (i202 & 1) == 0) ? false : true;
-                this.L = qe3.g(this.d, str, qe3.h(str) != null);
-                qq4 qq4Var52 = this.d;
-                str2 = qq4Var52.t;
-                i9 = i3 & 384;
-                if (i9 == 256) {
-                    str2 = c;
-                }
-                i10 = 0;
-                while (true) {
-                    if (i10 < wd9Var.d) {
-                    }
-                    i10++;
-                }
-                this.x = i7;
-                this.J = qe3.f(this.d, le3Var.n);
-                this.O = i9 != 128 || i9 == 256;
-                if (i9 != 128) {
-                }
-                this.P = z7;
-                this.Q = (i3 & 64) != 64;
-                this.T = str2;
-                if (str2 != null) {
-                }
-                b = 0;
-                this.R = b;
-                this.S = !z7 && jm2.h(this.d.L);
-                z4 = this.e;
-                le3Var2 = this.f;
-                qq4Var = this.d;
-                if ((qq4Var.f & TLObject.FLAG_14) == 0) {
-                }
-                this.N = b2;
-            }
+                });
+                break;
         }
-        z2 = false;
-        this.e = z2;
-        if (z) {
-            f = qq4Var2.F;
-            if (f != -1.0f) {
-            }
-            z3 = true;
-            this.h = z3;
-            this.n = dd8.c(i3, false);
-            qq4 qq4Var422 = this.d;
-            float f322 = qq4Var422.F;
-            this.r = f322 == -1.0f && f322 >= 10.0f;
-            this.s = qq4Var422.k;
-            this.w = qq4Var422.b();
-            i5 = 0;
-            while (true) {
-                i6 = wd9Var2.d;
-                i7 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                if (i5 < i6) {
-                }
-                i5++;
-            }
-            this.y = i5;
-            this.H = i8;
-            int i1822 = this.d.f;
-            int i1922 = le3Var.p;
-            g08 g08Var22 = qe3.l;
-            this.I = (i1822 == 0 && i1822 == i1922) ? Integer.MAX_VALUE : Integer.bitCount(i1822 & i1922);
-            int i2022 = this.d.f;
-            this.K = (i2022 == 0 && (i2022 & 1) == 0) ? false : true;
-            this.L = qe3.g(this.d, str, qe3.h(str) != null);
-            qq4 qq4Var522 = this.d;
-            str2 = qq4Var522.t;
-            i9 = i3 & 384;
-            if (i9 == 256) {
-            }
-            i10 = 0;
-            while (true) {
-                if (i10 < wd9Var.d) {
-                }
-                i10++;
-            }
-            this.x = i7;
-            this.J = qe3.f(this.d, le3Var.n);
-            this.O = i9 != 128 || i9 == 256;
-            if (i9 != 128) {
-            }
-            this.P = z7;
-            this.Q = (i3 & 64) != 64;
-            this.T = str2;
-            if (str2 != null) {
-            }
-            b = 0;
-            this.R = b;
-            this.S = !z7 && jm2.h(this.d.L);
-            z4 = this.e;
-            le3Var2 = this.f;
-            qq4Var = this.d;
-            if ((qq4Var.f & TLObject.FLAG_14) == 0) {
-            }
-            this.N = b2;
-        }
-        z3 = false;
-        this.h = z3;
-        this.n = dd8.c(i3, false);
-        qq4 qq4Var4222 = this.d;
-        float f3222 = qq4Var4222.F;
-        this.r = f3222 == -1.0f && f3222 >= 10.0f;
-        this.s = qq4Var4222.k;
-        this.w = qq4Var4222.b();
-        i5 = 0;
-        while (true) {
-            i6 = wd9Var2.d;
-            i7 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-            if (i5 < i6) {
-            }
-            i5++;
-        }
-        this.y = i5;
-        this.H = i8;
-        int i18222 = this.d.f;
-        int i19222 = le3Var.p;
-        g08 g08Var222 = qe3.l;
-        this.I = (i18222 == 0 && i18222 == i19222) ? Integer.MAX_VALUE : Integer.bitCount(i18222 & i19222);
-        int i20222 = this.d.f;
-        this.K = (i20222 == 0 && (i20222 & 1) == 0) ? false : true;
-        this.L = qe3.g(this.d, str, qe3.h(str) != null);
-        qq4 qq4Var5222 = this.d;
-        str2 = qq4Var5222.t;
-        i9 = i3 & 384;
-        if (i9 == 256) {
-        }
-        i10 = 0;
-        while (true) {
-            if (i10 < wd9Var.d) {
-            }
-            i10++;
-        }
-        this.x = i7;
-        this.J = qe3.f(this.d, le3Var.n);
-        this.O = i9 != 128 || i9 == 256;
-        if (i9 != 128) {
-        }
-        this.P = z7;
-        this.Q = (i3 & 64) != 64;
-        this.T = str2;
-        if (str2 != null) {
-        }
-        b = 0;
-        this.R = b;
-        this.S = !z7 && jm2.h(this.d.L);
-        z4 = this.e;
-        le3Var2 = this.f;
-        qq4Var = this.d;
-        if ((qq4Var.f & TLObject.FLAG_14) == 0) {
-        }
-        this.N = b2;
-    }
-
-    public static int c(pe3 pe3Var, pe3 pe3Var2) {
-        wp2 d = wp2.a.d(pe3Var.n, pe3Var2.n);
-        Integer valueOf = Integer.valueOf(pe3Var.y);
-        Integer valueOf2 = Integer.valueOf(pe3Var2.y);
-        ko7 ko7Var = ko7.c;
-        return d.c(valueOf, valueOf2, ko7Var).a(pe3Var.H, pe3Var2.H).a(pe3Var.I, pe3Var2.I).c(Integer.valueOf(pe3Var.J), Integer.valueOf(pe3Var2.J), ko7Var).d(pe3Var.K, pe3Var2.K).a(pe3Var.L, pe3Var2.L).d(pe3Var.r, pe3Var2.r).d(pe3Var.e, pe3Var2.e).d(pe3Var.h, pe3Var2.h).c(Integer.valueOf(pe3Var.x), Integer.valueOf(pe3Var2.x), ko7Var).d(pe3Var.O, pe3Var2.O).d(pe3Var.Q, pe3Var2.Q).f();
-    }
-
-    @Override // oe3
-    public final int a() {
-        return this.N;
-    }
-
-    @Override // oe3
-    public final boolean b(oe3 oe3Var) {
-        pe3 pe3Var = (pe3) oe3Var;
-        if (!this.M && !Objects.equals(this.T, pe3Var.T)) {
-            return false;
-        }
-        this.f.getClass();
-        return this.O == pe3Var.O && this.Q == pe3Var.Q;
     }
 }

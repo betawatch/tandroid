@@ -1,80 +1,40 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.nio.charset.Charset;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class vti {
-    public static final vti c = new vti();
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final dig a = new dig((byte) 2);
+public abstract class vti {
+    public static final dg6 a = new dg6("MediaSessionUtils", null);
 
-    public final yti a(Class cls) {
-        yti j;
-        Class cls2;
-        Charset charset = jsi.a;
-        if (cls == null) {
-            scg.i("messageType");
+    public static ArrayList a(k6h k6hVar) {
+        try {
+            Parcel T = k6hVar.T(k6hVar.R(), 3);
+            ArrayList createTypedArrayList = T.createTypedArrayList(up7.CREATOR);
+            T.recycle();
+            return createTypedArrayList;
+        } catch (RemoteException e) {
+            Object[] objArr = {"getNotificationActions", k6h.class.getSimpleName()};
+            dg6 dg6Var = a;
+            Log.e(dg6Var.a, dg6Var.d("Unable to call %s on %s.", objArr), e);
             return null;
         }
-        ConcurrentHashMap concurrentHashMap = this.b;
-        yti ytiVar = (yti) concurrentHashMap.get(cls);
-        if (ytiVar != null) {
-            return ytiVar;
-        }
-        Class cls3 = zti.a;
-        if (!asi.class.isAssignableFrom(cls) && (cls2 = zti.a) != null && !cls2.isAssignableFrom(cls)) {
-            qf6.j("Message classes must extend GeneratedMessage or GeneratedMessageLite");
+    }
+
+    public static int[] b(k6h k6hVar) {
+        try {
+            Parcel T = k6hVar.T(k6hVar.R(), 4);
+            int[] createIntArray = T.createIntArray();
+            T.recycle();
+            return createIntArray;
+        } catch (RemoteException e) {
+            Object[] objArr = {"getCompactViewActionIndices", k6h.class.getSimpleName()};
+            dg6 dg6Var = a;
+            Log.e(dg6Var.a, dg6Var.d("Unable to call %s on %s.", objArr), e);
             return null;
         }
-        xti zzb = ((fti) this.a.a).zzb(cls);
-        if ((zzb.d & 2) == 2) {
-            if (asi.class.isAssignableFrom(cls)) {
-                j = new rti(zti.c, uri.a, zzb.a);
-            } else {
-                iui iuiVar = zti.b;
-                tri triVar = uri.b;
-                if (triVar == null) {
-                    une.b("Protobuf runtime is not correctly loaded.");
-                    return null;
-                }
-                j = new rti(iuiVar, triVar, zzb.a);
-            }
-        } else if (asi.class.isAssignableFrom(cls)) {
-            if (zzb.a() - 1 != 1) {
-                int i = tti.a;
-                bti btiVar = dti.b;
-                iui iuiVar2 = zti.c;
-                tri triVar2 = uri.a;
-                int i2 = hti.a;
-                j = qti.j(zzb, btiVar, iuiVar2, triVar2);
-            } else {
-                int i3 = tti.a;
-                bti btiVar2 = dti.b;
-                iui iuiVar3 = zti.c;
-                int i4 = hti.a;
-                j = qti.j(zzb, btiVar2, iuiVar3, null);
-            }
-        } else if (zzb.a() - 1 != 1) {
-            int i5 = tti.a;
-            zsi zsiVar = dti.a;
-            iui iuiVar4 = zti.b;
-            tri triVar3 = uri.b;
-            if (triVar3 == null) {
-                une.b("Protobuf runtime is not correctly loaded.");
-                return null;
-            }
-            int i6 = hti.a;
-            j = qti.j(zzb, zsiVar, iuiVar4, triVar3);
-        } else {
-            int i7 = tti.a;
-            zsi zsiVar2 = dti.a;
-            iui iuiVar5 = zti.b;
-            int i8 = hti.a;
-            j = qti.j(zzb, zsiVar2, iuiVar5, null);
-        }
-        yti ytiVar2 = (yti) concurrentHashMap.putIfAbsent(cls, j);
-        return ytiVar2 == null ? j : ytiVar2;
     }
 }

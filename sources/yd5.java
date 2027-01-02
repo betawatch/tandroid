@@ -2,87 +2,151 @@
 
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class yd5 extends FrameLayout implements tue {
-    public wf0 a;
-    public kpa b;
-    public kpa c;
-    public ImageView d;
-    public nd0 e;
-    public s8d f;
-    public Paint h;
-    public int n;
-    public boolean r;
-    public int s;
+public final class yd5 {
+    public float a;
+    public float b;
+    public float c;
+    public boolean e;
+    public final yl0 f;
+    public final yl0 g;
+    public boolean h;
+    public byte i;
+    public float d = 0.0f;
+    public float j = 0.0f;
 
-    public final void a(int i, int i2) {
-        this.n = i;
-        ImageView imageView = this.d;
-        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.MULTIPLY));
-        this.c.setTextColor(i2);
-        ave.G1(imageView.getDrawable(), i2 & 620756991, true);
+    public yd5(int i, int i2) {
+        yl0 yl0Var = new yl0(6);
+        this.f = yl0Var;
+        yl0 yl0Var2 = new yl0(8);
+        this.g = yl0Var2;
+        float f = i;
+        yl0Var.a = f;
+        float f2 = i2;
+        yl0Var.b = f2;
+        yl0Var2.a = f;
+        yl0Var2.b = f2;
+        yl0Var.b();
+        yl0Var2.b();
+        int i3 = eve.Zg;
+        yl0Var.d.setColor(im2.p(eve.v0(null, i3, false), 38));
+        yl0Var2.d.setColor(im2.p(eve.v0(null, i3, false), 38));
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        if (this.r) {
-            canvas2 = canvas;
-            canvas2.drawLine(rf6.a0 ? 0.0f : pm.M(68.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (rf6.a0 ? pm.M(68.0f) : 0), getMeasuredHeight() - 1, this.h);
-        } else {
-            canvas2 = canvas;
-        }
-        super.dispatchDraw(canvas2);
-    }
-
-    public CharSequence getName() {
-        return this.b.getText();
-    }
-
-    public s8d getUser() {
-        return this.f;
-    }
-
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(58.0f), TLObject.FLAG_30));
-    }
-
-    public void setDrawDivider(boolean z) {
-        this.r = z;
-        invalidate();
-    }
-
-    @Override // tue
-    public final void updateColors() {
-        int v0;
-        try {
-            this.h.setColor(ave.v0(null, ave.Pg, false));
-            if (this.d != null && this.c != null && (v0 = ave.v0(null, this.n, false)) != this.s) {
-                this.s = v0;
-                a(this.n, v0);
+    public final void a(float f, float f2, Canvas canvas, View view) {
+        yl0 yl0Var = this.f;
+        Paint paint = yl0Var.d;
+        if (a3i.e(512)) {
+            float f3 = (this.a * 0.4f) + 0.8f;
+            if (this.e || this.d != 0.0f) {
+                canvas.save();
+                float interpolation = q33.f.getInterpolation(this.d) * f3;
+                canvas.scale(interpolation, interpolation, f, f2);
+                if (!this.h) {
+                    byte b = this.i;
+                    float f4 = this.j;
+                    if (b != 1) {
+                        if (f4 != 1.0f) {
+                            float f5 = f4 + 0.10666667f;
+                            this.j = f5;
+                            if (f5 > 1.0f) {
+                                this.j = 1.0f;
+                            }
+                        }
+                    } else if (f4 != 0.0f) {
+                        float f6 = f4 - 0.10666667f;
+                        this.j = f6;
+                        if (f6 < 0.0f) {
+                            this.j = 0.0f;
+                        }
+                    }
+                    paint.setColor(im2.p(im2.f(this.j, eve.v0(null, eve.Zg, false), eve.v0(null, this.i == 2 ? eve.bh : eve.Yg, false)), 38));
+                }
+                yl0Var.e(this.a, 1.0f);
+                yl0Var.a(f, f2, canvas, paint);
+                float f7 = this.a;
+                yl0 yl0Var2 = this.g;
+                yl0Var2.e(f7, 1.0f);
+                yl0Var2.a(f, f2, canvas, paint);
+                canvas.restore();
             }
-            invalidate();
-        } catch (Exception e) {
-            qe4.g(e, true);
+            if (this.d != 0.0f) {
+                view.invalidate();
+            }
         }
     }
 
-    @Override // tue
-    public final void addColorKeys(HashSet hashSet) {
+    public final float b() {
+        float f = (this.a * 0.2f) + 0.9f;
+        float interpolation = q33.g.getInterpolation(this.d);
+        return vd4.A(1.0f, interpolation, 1.0f, f * interpolation);
+    }
+
+    public final void c(double d) {
+        float f = ((float) d) / 80.0f;
+        float f2 = 0.0f;
+        if (!this.e) {
+            f = 0.0f;
+        }
+        if (f > 1.0f) {
+            f2 = 1.0f;
+        } else if (f >= 0.0f) {
+            f2 = f;
+        }
+        this.b = f2;
+        this.c = (f2 - this.a) / 200.0f;
+    }
+
+    public final void d(int i) {
+        this.h = true;
+        this.f.d.setColor(i);
+    }
+
+    public final void e(View view, boolean z) {
+        if (this.e != z) {
+            view.invalidate();
+        }
+        this.e = z;
+    }
+
+    public final void f() {
+        float f = this.b;
+        float f2 = this.a;
+        if (f != f2) {
+            float f3 = this.c;
+            float f4 = (16.0f * f3) + f2;
+            this.a = f4;
+            if (f3 > 0.0f) {
+                if (f4 > f) {
+                    this.a = f;
+                }
+            } else if (f4 < f) {
+                this.a = f;
+            }
+        }
+        boolean z = this.e;
+        float f5 = this.d;
+        if (z) {
+            if (f5 != 1.0f) {
+                float f6 = f5 + 0.045714285f;
+                this.d = f6;
+                if (f6 > 1.0f) {
+                    this.d = 1.0f;
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        if (f5 != 0.0f) {
+            float f7 = f5 - 0.045714285f;
+            this.d = f7;
+            if (f7 < 0.0f) {
+                this.d = 0.0f;
+            }
+        }
     }
 }

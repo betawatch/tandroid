@@ -1,23 +1,29 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import java.util.ArrayList;
+import android.text.TextUtils;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
 public final class x2a {
-    public final jj9 a;
-    public final ArrayList b = new ArrayList(50);
-    public final ArrayList c = new ArrayList(50);
-    public final Paint d;
-    public RectF e;
-    public long f;
+    public boolean a = true;
+    public boolean b;
+    public String c;
 
-    public x2a(jj9 jj9Var) {
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.a = jj9Var;
-        paint.setStrokeWidth(pm.M(1.33f));
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && x2a.class == obj.getClass()) {
+                x2a x2aVar = (x2a) obj;
+                boolean z = (TextUtils.isEmpty(this.c) && TextUtils.isEmpty(x2aVar.c)) || Objects.equals(this.c, x2aVar.c);
+                if (this.a != x2aVar.a || this.b != x2aVar.b || !z) {
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b), this.c);
     }
 }

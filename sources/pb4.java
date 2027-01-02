@@ -1,151 +1,186 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import j$.util.DesugarCollections;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class pb4 extends TextView {
-    public String a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class pb4 {
+    public static final /* synthetic */ int c = 0;
+    public final xla a = xla.g();
     public boolean b;
-    public float c;
-    public ValueAnimator d;
-    public final TextPaint e;
-    public final Paint f;
-    public final RectF h;
-    public Drawable n;
 
-    public pb4(Context context) {
-        super(context);
-        this.e = new TextPaint(1);
-        Paint paint = new Paint(1);
-        this.f = paint;
-        this.h = new RectF();
-        paint.setColor(TLObject.FLAG_31);
+    static {
+        new pb4(0);
     }
 
-    public final void a(pb4 pb4Var) {
-        ValueAnimator valueAnimator = this.d;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        this.d = null;
-        String str = pb4Var.a;
-        boolean z = (str == null || TextUtils.equals(this.a, str)) ? false : true;
-        this.a = pb4Var.a;
-        this.b = pb4Var.b;
-        this.c = pb4Var.c;
-        if (z) {
-            super.requestLayout();
-        }
-        invalidate();
+    public pb4(int i) {
+        a();
+        a();
     }
 
-    public final float b(String str) {
-        if (str == null) {
-            return 0.0f;
+    public static void b(jk2 jk2Var, acg acgVar, int i, Object obj) {
+        if (acgVar == acg.d) {
+            jk2Var.A(i, 3);
+            ((q3) obj).b(jk2Var);
+            jk2Var.A(i, 4);
         }
-        TextPaint paint = getPaint();
-        TextPaint textPaint = this.e;
-        textPaint.set(paint);
-        textPaint.setColor(getCurrentTextColor());
-        return textPaint.measureText(str) + pm.M(24.0f);
+        jk2Var.A(i, acgVar.b);
+        switch (acgVar.ordinal()) {
+            case 0:
+                jk2Var.t(Double.doubleToRawLongBits(((Double) obj).doubleValue()));
+                break;
+            case 1:
+                jk2Var.r(Float.floatToRawIntBits(((Float) obj).floatValue()));
+                break;
+            case 2:
+                jk2Var.E(((Long) obj).longValue());
+                break;
+            case 3:
+                jk2Var.E(((Long) obj).longValue());
+                break;
+            case 4:
+                jk2Var.v(((Integer) obj).intValue());
+                break;
+            case 5:
+                jk2Var.t(((Long) obj).longValue());
+                break;
+            case 6:
+                jk2Var.r(((Integer) obj).intValue());
+                break;
+            case 7:
+                jk2Var.l(((Boolean) obj).booleanValue() ? (byte) 1 : (byte) 0);
+                break;
+            case 8:
+                if (!(obj instanceof p61)) {
+                    jk2Var.z((String) obj);
+                    break;
+                } else {
+                    jk2Var.p((p61) obj);
+                    break;
+                }
+            case 9:
+                ((q3) obj).b(jk2Var);
+                break;
+            case 10:
+                q3 q3Var = (q3) obj;
+                jk2Var.C(((sv4) q3Var).a(null));
+                q3Var.b(jk2Var);
+                break;
+            case 11:
+                if (!(obj instanceof p61)) {
+                    byte[] bArr = (byte[]) obj;
+                    int length = bArr.length;
+                    jk2Var.C(length);
+                    jk2Var.m(bArr, 0, length);
+                    break;
+                } else {
+                    jk2Var.p((p61) obj);
+                    break;
+                }
+            case 12:
+                jk2Var.C(((Integer) obj).intValue());
+                break;
+            case 13:
+                jk2Var.v(((Integer) obj).intValue());
+                break;
+            case 14:
+                jk2Var.r(((Integer) obj).intValue());
+                break;
+            case 15:
+                jk2Var.t(((Long) obj).longValue());
+                break;
+            case 16:
+                int intValue = ((Integer) obj).intValue();
+                jk2Var.C((intValue << 1) ^ (intValue >> 31));
+                break;
+            case 17:
+                long longValue = ((Long) obj).longValue();
+                jk2Var.E((longValue << 1) ^ (longValue >> 63));
+                break;
+        }
     }
 
-    public final void c(boolean z, boolean z2) {
-        if (this.b == z && (z2 || this.d == null)) {
+    public final void a() {
+        if (this.b) {
             return;
         }
-        this.b = z;
-        ValueAnimator valueAnimator = this.d;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+        xla xlaVar = this.a;
+        int size = xlaVar.a.size();
+        for (int i = 0; i < size; i++) {
+            Map.Entry d = xlaVar.d(i);
+            if (d.getValue() instanceof sv4) {
+                sv4 sv4Var = (sv4) d.getValue();
+                sv4Var.getClass();
+                hy8 hy8Var = hy8.c;
+                hy8Var.getClass();
+                hy8Var.a(sv4Var.getClass()).c(sv4Var);
+                sv4Var.h();
+            }
         }
-        this.d = null;
-        float f = z ? 1.0f : 0.0f;
-        if (!z2 || this.a == null || !isAttachedToWindow()) {
-            this.c = f;
-            invalidate();
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.c, f);
-        this.d = ofFloat;
-        ofFloat.addUpdateListener(new nb4(this, (byte) 1));
-        this.d.setDuration(220L);
-        this.d.setInterpolator(t43.f);
-        this.d.start();
-    }
-
-    public final void d(String str) {
-        if (!TextUtils.equals(this.a, str)) {
-            boolean z = this.a == null || b(str) > ((float) getMeasuredWidth());
-            this.a = str;
-            if (z) {
-                super.requestLayout();
+        if (!xlaVar.c) {
+            if (xlaVar.a.size() > 0) {
+                xlaVar.d(0).getKey().getClass();
+                o7f.e();
+                return;
             } else {
-                invalidate();
+                Iterator it = xlaVar.e().iterator();
+                if (it.hasNext()) {
+                    ((Map.Entry) it.next()).getKey().getClass();
+                    o7f.e();
+                    return;
+                }
             }
         }
-        c(true, true);
+        if (!xlaVar.c) {
+            xlaVar.b = xlaVar.b.isEmpty() ? Collections.EMPTY_MAP : DesugarCollections.unmodifiableMap(xlaVar.b);
+            xlaVar.e = xlaVar.e.isEmpty() ? Collections.EMPTY_MAP : DesugarCollections.unmodifiableMap(xlaVar.e);
+            xlaVar.c = true;
+        }
+        this.b = true;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        TextPaint paint = getPaint();
-        TextPaint textPaint = this.e;
-        textPaint.set(paint);
-        textPaint.setColor(getCurrentTextColor());
-        float f = this.a == null ? 0.0f : this.c;
-        textPaint.set(getPaint());
-        textPaint.setColor(getCurrentTextColor());
-        float V1 = pm.V1(textPaint.measureText(getText().toString()) + pm.M(8.0f), b(this.a), f);
-        float height = getHeight();
-        float width = getWidth() - V1;
-        float width2 = getWidth();
-        RectF rectF = this.h;
-        rectF.set(width, 0.0f, width2, height);
-        canvas.drawRoundRect(rectF, pm.M(4.0f), pm.M(4.0f), this.f);
-        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
-        float f2 = height / 2.0f;
-        float B = os2.B(fontMetrics.ascent, fontMetrics.descent, 2.0f, f2);
-        float centerX = rectF.centerX();
-        int alpha = textPaint.getAlpha();
-        if (f < 1.0f) {
-            String charSequence = getText().toString();
-            textPaint.setAlpha((int) ((1.0f - f) * alpha));
-            canvas.drawText(charSequence, centerX - (textPaint.measureText(charSequence) / 2.0f), B, textPaint);
-        }
-        if (f > 0.0f) {
-            if (this.n == null) {
-                this.n = getContext().getResources().getDrawable(R.drawable.video_muted).mutate();
+    public final Object clone() {
+        pb4 pb4Var = new pb4();
+        xla xlaVar = this.a;
+        if (xlaVar.a.size() > 0) {
+            Map.Entry d = xlaVar.d(0);
+            if (d.getKey() != null) {
+                o7f.e();
+                return null;
             }
-            float measureText = centerX - ((textPaint.measureText(this.a) + pm.M(16.0f)) / 2.0f);
-            int i = (int) measureText;
-            this.n.setBounds(i, (int) (f2 - pm.M(7.0f)), pm.M(14.0f) + i, (int) (f2 + pm.M(7.0f)));
-            this.n.setAlpha((int) (255.0f * f));
-            this.n.draw(canvas);
-            textPaint.setAlpha((int) (alpha * f));
-            canvas.drawText(this.a, measureText + pm.M(16.0f), B, textPaint);
+            d.getValue();
+            throw null;
         }
-        textPaint.setAlpha(alpha);
+        Iterator it = xlaVar.e().iterator();
+        if (!it.hasNext()) {
+            return pb4Var;
+        }
+        Map.Entry entry = (Map.Entry) it.next();
+        if (entry.getKey() != null) {
+            o7f.e();
+            return null;
+        }
+        entry.getValue();
+        throw null;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        TextPaint paint = getPaint();
-        TextPaint textPaint = this.e;
-        textPaint.set(paint);
-        textPaint.setColor(getCurrentTextColor());
-        setMeasuredDimension((int) Math.ceil(Math.max(textPaint.measureText(getText().toString()) + pm.M(8.0f), b(this.a))), View.MeasureSpec.getMode(i2) == 1073741824 ? View.MeasureSpec.getSize(i2) : pm.M(16.0f));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof pb4) {
+            return this.a.equals(((pb4) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public pb4() {
     }
 }

@@ -1,21 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class pze extends dr4 {
-    public final ww6 f;
+import android.graphics.Bitmap;
 
-    public pze(zye zyeVar, ww6 ww6Var) {
-        super(zyeVar);
-        this.f = ww6Var;
-    }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class pze {
+    public final Bitmap a;
+    public final un b;
 
-    @Override // dr4, zye
-    public final yye m(int i, yye yyeVar, long j) {
-        super.m(i, yyeVar, j);
-        ww6 ww6Var = this.f;
-        yyeVar.b = ww6Var;
-        sw6 sw6Var = ww6Var.b;
-        return yyeVar;
+    public pze(qze qzeVar, Bitmap bitmap) {
+        this.b = new un(0.0f, qzeVar.q, 0L, 240L, q33.h);
+        this.a = bitmap;
     }
 }

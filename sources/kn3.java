@@ -1,35 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class kn3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ on3 b;
-    public final /* synthetic */ int c;
+import java.util.Comparator;
 
-    public /* synthetic */ kn3(on3 on3Var, int i, byte b) {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kn3 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float[] b;
+
+    public /* synthetic */ kn3(float[] fArr, byte b) {
         this.a = b;
-        this.b = on3Var;
-        this.c = i;
+        this.b = fArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = 1;
-        switch (this.a) {
-            case 0:
-                on3 on3Var = this.b;
-                on3Var.postOnAnimation(new kn3(on3Var, this.c, b));
-                break;
-            default:
-                on3 on3Var2 = this.b;
-                int i = this.c;
-                if (on3Var2.e && !on3Var2.r && i == on3Var2.I) {
-                    on3Var2.y = true;
-                    on3Var2.requestRender();
-                    break;
-                }
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        float[] fArr = this.b;
+        Integer num = (Integer) obj;
+        Integer num2 = (Integer) obj2;
+        switch (b) {
+            case 2:
+                float f = fArr[num.intValue()];
+                float log = f > 0.0f ? (float) Math.log(f) : 0.0f;
+                float f2 = fArr[num2.intValue()];
                 break;
         }
+        return Float.compare(fArr[(num.intValue() * 3) + 2], fArr[(num2.intValue() * 3) + 2]);
     }
 }

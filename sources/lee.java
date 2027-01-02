@@ -1,74 +1,48 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class lee extends TLMethod {
-    public int add_offset;
-    public qic filter;
+    public int button_id;
     public int flags;
-    public h4c from_id;
-    public long hash;
-    public int limit;
-    public int max_date;
-    public int max_id;
-    public int min_date;
-    public int min_id;
-    public int offset_id;
-    public h4c peer;
-    public String q;
-    public h4c saved_peer_id;
-    public ArrayList<qqc> saved_reaction = new ArrayList<>();
-    public int top_msg_id;
+    public String in_app_origin;
+    public int msg_id;
+    public r2c peer;
+    public String url;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return pnd.a(inputSerializedData, i, z);
+        return s8d.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.search";
+        return "messages.requestUrlAuth";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(703497338);
-        int flag = TLObject.setFlag(this.flags, 1, this.from_id != null);
+        outputSerializedData.writeInt32(-1991456356);
+        int flag = TLObject.setFlag(this.flags, 4, this.url != null);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 4, this.saved_peer_id != null);
+        int flag2 = TLObject.setFlag(flag, 8, this.in_app_origin != null);
         this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 8, this.saved_reaction != null);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.q);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.from_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(flag2);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.peer.serializeToStream(outputSerializedData);
+            outputSerializedData.writeInt32(this.msg_id);
+            outputSerializedData.writeInt32(this.button_id);
         }
         if (TLObject.hasFlag(this.flags, 4)) {
-            this.saved_peer_id.serializeToStream(outputSerializedData);
+            outputSerializedData.writeString(this.url);
         }
         if (TLObject.hasFlag(this.flags, 8)) {
-            Vector.serialize(outputSerializedData, this.saved_reaction);
+            outputSerializedData.writeString(this.in_app_origin);
         }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt32(this.top_msg_id);
-        }
-        this.filter.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.min_date);
-        outputSerializedData.writeInt32(this.max_date);
-        outputSerializedData.writeInt32(this.offset_id);
-        outputSerializedData.writeInt32(this.add_offset);
-        outputSerializedData.writeInt32(this.limit);
-        outputSerializedData.writeInt32(this.max_id);
-        outputSerializedData.writeInt32(this.min_id);
-        outputSerializedData.writeInt64(this.hash);
     }
 }

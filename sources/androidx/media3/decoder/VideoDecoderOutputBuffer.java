@@ -4,9 +4,9 @@ import java.nio.ByteBuffer;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public class VideoDecoderOutputBuffer extends ka3 {
+public class VideoDecoderOutputBuffer extends f93 {
     public static final int COLORSPACE_BT2020 = 3;
     public static final int COLORSPACE_BT601 = 1;
     public static final int COLORSPACE_BT709 = 2;
@@ -14,10 +14,10 @@ public class VideoDecoderOutputBuffer extends ka3 {
     public int colorspace;
     public ByteBuffer data;
     public long decoderPrivate;
-    public qq4 format;
+    public wo4 format;
     public int height;
     public int mode;
-    private final ja3 owner;
+    private final e93 owner;
     public ByteBuffer supplementalData;
     public int uvStride;
     public int width;
@@ -25,8 +25,8 @@ public class VideoDecoderOutputBuffer extends ka3 {
     public ByteBuffer[] yuvPlanes;
     public int[] yuvStrides;
 
-    public VideoDecoderOutputBuffer(ja3 ja3Var) {
-        this.owner = ja3Var;
+    public VideoDecoderOutputBuffer(e93 e93Var) {
+        this.owner = e93Var;
     }
 
     private static boolean isSafeToMultiply(int i, int i2) {
@@ -150,7 +150,7 @@ public class VideoDecoderOutputBuffer extends ka3 {
         return false;
     }
 
-    @Override // ka3
+    @Override // f93
     public void release() {
         this.owner.a(this);
     }

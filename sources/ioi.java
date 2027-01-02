@@ -1,26 +1,39 @@
 // default package
 
-import android.util.LruCache;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ioi extends LruCache {
-    public final /* synthetic */ kw6 a;
+public final class ioi extends tri {
+    private static final ioi zzb;
+    private int zzd;
+    private String zze = "";
+    private long zzf;
+    private long zzg;
+    private joi zzh;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ioi(kw6 kw6Var) {
-        super(20);
-        this.a = kw6Var;
+    static {
+        ioi ioiVar = new ioi();
+        zzb = ioiVar;
+        tri.e(ioi.class, ioiVar);
     }
 
-    @Override // android.util.LruCache
-    public final /* bridge */ /* synthetic */ void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
-        ArrayList arrayList = (ArrayList) this.a.g;
-        Integer num = (Integer) obj;
-        if (z) {
-            z6i.h(arrayList);
-            arrayList.add(num);
+    @Override // tri
+    public final Object h(int i, tri triVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
+        if (i2 == 2) {
+            return new qti(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004ဉ\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh"});
+        }
+        if (i2 == 3) {
+            return new ioi();
+        }
+        if (i2 == 4) {
+            return new vli(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

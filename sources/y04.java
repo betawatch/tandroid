@@ -1,89 +1,68 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.method.PasswordTransformationMethod;
-import android.text.method.TransformationMethod;
-import android.util.SparseArray;
-import android.widget.TextView;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class y04 extends xvh {
-    public final TextView a;
-    public final tz3 b;
-    public boolean c = true;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class y04 extends FrameLayout implements xue {
+    public int a;
+    public boolean b;
+    public final FrameLayout c;
+    public final /* synthetic */ d24 d;
 
-    public y04(TextView textView) {
-        this.a = textView;
-        this.b = new tz3(textView);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y04(d24 d24Var, Context context) {
+        super(context);
+        this.d = d24Var;
+        ewe eweVar = fwe.a;
+        xo xoVar = new xo(getContext(), false, false, false);
+        xoVar.b(0.3f, 250L, q33.h);
+        xoVar.setTextSize(pm.M(14.0f));
+        xoVar.setTypeface(pm.o());
+        int i = eve.Bi;
+        ave aveVar = d24Var.d2;
+        fwe.U(xoVar, i, aveVar);
+        xoVar.setGravity(17);
+        FrameLayout frameLayout = new FrameLayout(getContext());
+        this.c = frameLayout;
+        frameLayout.setBackground(wue.e(d24Var.x(eve.xi), 8.0f));
+        frameLayout.addView(xoVar, f2i.e(-1, -2, 17));
+        addView(frameLayout, f2i.c(-1.0f, -1));
+        xm8 xm8Var = new xm8(aveVar, getContext(), false);
+        xm8Var.setIcon(R.raw.unlock_icon);
+        addView(xm8Var, f2i.c(-1.0f, -1));
     }
 
-    @Override // xvh
-    public final InputFilter[] a(InputFilter[] inputFilterArr) {
-        if (!this.c) {
-            SparseArray sparseArray = new SparseArray(1);
-            for (int i = 0; i < inputFilterArr.length; i++) {
-                InputFilter inputFilter = inputFilterArr[i];
-                if (inputFilter instanceof tz3) {
-                    sparseArray.put(i, inputFilter);
-                }
-            }
-            if (sparseArray.size() == 0) {
-                return inputFilterArr;
-            }
-            int length = inputFilterArr.length;
-            InputFilter[] inputFilterArr2 = new InputFilter[inputFilterArr.length - sparseArray.size()];
-            int i2 = 0;
-            for (int i3 = 0; i3 < length; i3++) {
-                if (sparseArray.indexOfKey(i3) < 0) {
-                    inputFilterArr2[i2] = inputFilterArr[i3];
-                    i2++;
-                }
-            }
-            return inputFilterArr2;
-        }
-        int length2 = inputFilterArr.length;
-        int i4 = 0;
-        while (true) {
-            tz3 tz3Var = this.b;
-            if (i4 >= length2) {
-                InputFilter[] inputFilterArr3 = new InputFilter[inputFilterArr.length + 1];
-                System.arraycopy(inputFilterArr, 0, inputFilterArr3, 0, length2);
-                inputFilterArr3[length2] = tz3Var;
-                return inputFilterArr3;
-            }
-            if (inputFilterArr[i4] == tz3Var) {
-                return inputFilterArr;
-            }
-            i4++;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setPadding(pm.M(6.0f), pm.M(11.0f), pm.M(6.0f), pm.M(11.0f));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + pm.M(44.0f), TLObject.FLAG_30));
     }
 
-    @Override // xvh
-    public final void b(boolean z) {
-        if (z) {
-            d();
+    @Override // xue
+    public final void updateColors() {
+        try {
+            int x = this.d.x(eve.xi);
+            FrameLayout frameLayout = this.c;
+            if (frameLayout != null && (x != this.a || this.b != eve.I.o())) {
+                this.b = eve.I.o();
+                this.a = x;
+                eve.G1(frameLayout.getBackground(), x, false);
+                eve.G1(frameLayout.getBackground(), wue.b(x), true);
+                frameLayout.invalidate();
+            }
+            invalidate();
+        } catch (Exception e) {
+            xc4.g(e, true);
         }
     }
 
-    @Override // xvh
-    public final void c(boolean z) {
-        this.c = z;
-        d();
-        TextView textView = this.a;
-        textView.setFilters(a(textView.getFilters()));
-    }
-
-    public final void d() {
-        TextView textView = this.a;
-        TransformationMethod transformationMethod = textView.getTransformationMethod();
-        if (this.c) {
-            if (!(transformationMethod instanceof f14) && !(transformationMethod instanceof PasswordTransformationMethod)) {
-                transformationMethod = new f14(transformationMethod);
-            }
-        } else if (transformationMethod instanceof f14) {
-            transformationMethod = ((f14) transformationMethod).a;
-        }
-        textView.setTransformationMethod(transformationMethod);
+    @Override // xue
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

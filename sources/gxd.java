@@ -2,49 +2,29 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class gxd extends TLMethod {
-    public dlb base_theme;
-    public boolean dark;
-    private int flags;
-    public String format;
-    public r7c theme;
+    public wyb password;
+    public int period;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
+        return (ofd) TLObject.TLdeserialize("account.tmpPassword", -614138572 != i ? null : new ofd(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "account.installTheme";
+        return "account.getTmpPassword";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-953697477);
-        int flag = TLObject.setFlag(this.flags, 1, this.dark);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.theme != null);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.format != null);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 8, this.base_theme != null);
-        this.flags = flag4;
-        outputSerializedData.writeInt32(flag4);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.theme.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeString(this.format);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.base_theme.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(1151208273);
+        this.password.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.period);
     }
 }

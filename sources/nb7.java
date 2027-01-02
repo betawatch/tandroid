@@ -1,32 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class nb7 implements Runnable {
+public final /* synthetic */ class nb7 implements xjf {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gg7 b;
-    public final /* synthetic */ s8d c;
+    public final /* synthetic */ rd7 b;
 
-    public /* synthetic */ nb7(gg7 gg7Var, s8d s8dVar, byte b) {
+    public /* synthetic */ nb7(rd7 rd7Var, byte b) {
         this.a = b;
-        this.b = gg7Var;
-        this.c = s8dVar;
+        this.b = rd7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // xjf
+    public final void a(Object obj) {
         byte b = this.a;
-        s8d s8dVar = this.c;
-        gg7 gg7Var = this.b;
+        rd7 rd7Var = this.b;
         switch (b) {
             case 0:
-                gg7Var.i3(s8dVar, gg7Var.p1, true, null);
+                gld gldVar = (gld) obj;
+                if (rd7Var.f5 != gldVar) {
+                    rd7Var.f5 = gldVar;
+                    if (gldVar != null) {
+                        en.g(rd7Var.currentAccount).f(rd7Var.f5.documents);
+                    }
+                    rd7Var.getNotificationCenter().k(jq7.A3, new Object[0]);
+                }
+                rd7Var.e5 = false;
                 break;
             case 1:
-                gg7Var.m1.remove(Long.valueOf(s8dVar.id));
+                pm.h3(new tz6(rd7Var, (mjd) obj, (byte) 15));
                 break;
             default:
-                gg7Var.getContactsController().a(s8dVar);
+                pm.h3(new f97(rd7Var, (ufd) obj, (byte) 1));
                 break;
         }
     }

@@ -1,46 +1,146 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.graphics.CornerPathEffect;
+import android.graphics.Path;
+import android.os.Build;
+import android.text.Layout;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class n76 implements te, hb9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z76 b;
+public class n76 extends rw2 {
+    public static CornerPathEffect w;
+    public static int x;
+    public Layout h;
+    public int i;
+    public float k;
+    public float l;
+    public final boolean m;
+    public int o;
+    public int p;
+    public float q;
+    public float r;
+    public float t;
+    public float v;
+    public float j = -1.0f;
+    public boolean n = true;
+    public float s = Float.MAX_VALUE;
+    public float u = Float.MAX_VALUE;
 
-    public /* synthetic */ n76(z76 z76Var, byte b) {
-        this.a = b;
-        this.b = z76Var;
+    public n76(boolean z) {
+        this.m = z;
+        this.c = false;
     }
 
-    @Override // hb9
-    public final boolean f(int i, View view) {
-        z76 z76Var = this.b;
-        z76Var.m1.getOnItemClickListener().f(i, view);
-        if (z76Var.b2 != 19) {
-            try {
-                view.performHapticFeedback(0);
-            } catch (Exception unused) {
+    public static CornerPathEffect c() {
+        if (w == null || x != pm.M(5.0f)) {
+            int M = pm.M(5.0f);
+            x = M;
+            w = new CornerPathEffect(M);
+        }
+        return w;
+    }
+
+    @Override // rw2, android.graphics.Path
+    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
+        Layout layout = this.h;
+        if (layout == null) {
+            f(f, f2, f3, f4, direction);
+            return;
+        }
+        try {
+            float f5 = this.l;
+            float f6 = f2 + f5;
+            float f7 = f4 + f5;
+            float f8 = this.j;
+            if (f8 == -1.0f) {
+                this.j = f6;
+            } else if (f8 != f6) {
+                this.j = f6;
+                this.i++;
             }
+            float lineRight = layout.getLineRight(this.i);
+            float lineLeft = this.h.getLineLeft(this.i);
+            if (f < lineRight) {
+                if (f > lineLeft || f3 > lineLeft) {
+                    if (f3 > lineRight) {
+                        f3 = lineRight;
+                    }
+                    if (f < lineLeft) {
+                        f = lineLeft;
+                    }
+                    float f9 = this.k;
+                    float f10 = f + f9;
+                    float f11 = f3 + f9;
+                    if (Build.VERSION.SDK_INT < 28) {
+                        f7 -= f7 != ((float) this.h.getHeight()) ? this.h.getSpacingAdd() : 0.0f;
+                    } else if (f7 - f6 > this.p) {
+                        f7 = this.l + (f7 != ((float) this.h.getHeight()) ? this.h.getLineBottom(this.i) - this.h.getSpacingAdd() : 0.0f);
+                    }
+                    int i = this.o;
+                    if (i < 0) {
+                        f7 += i;
+                    } else if (i > 0) {
+                        f6 += i;
+                    }
+                    if (this.m) {
+                        f(f10 - (pm.M(5.0f) / 2.0f), f6, f11 + (pm.M(5.0f) / 2.0f), f7, direction);
+                    } else {
+                        f(f10, f6, f11, f7, direction);
+                    }
+                }
+            }
+        } catch (Exception unused) {
         }
-        return false;
     }
 
-    @Override // te
-    public final void q(bf bfVar, int i) {
-        byte b = this.a;
-        z76 z76Var = this.b;
-        switch (b) {
-            case 0:
-                z76Var.E2.presentFragment(new PremiumPreviewFragment(0, null));
-                z76Var.dismiss();
-                bfVar.dismiss();
-                break;
-            default:
-                bfVar.dismiss();
-                z76Var.V0();
-                break;
+    public final void d(Layout layout, int i, float f) {
+        e(layout, i, 0.0f, f);
+    }
+
+    public final void e(Layout layout, int i, float f, float f2) {
+        int lineCount;
+        if (layout == null) {
+            this.h = null;
+            this.i = 0;
+            this.j = -1.0f;
+            this.k = f;
+            this.l = f2;
+            return;
         }
+        this.h = layout;
+        this.i = layout.getLineForOffset(i);
+        this.j = -1.0f;
+        this.k = f;
+        this.l = f2;
+        if (Build.VERSION.SDK_INT < 28 || (lineCount = layout.getLineCount()) <= 0) {
+            return;
+        }
+        int i2 = lineCount - 1;
+        this.p = layout.getLineBottom(i2) - layout.getLineTop(i2);
+    }
+
+    public final void f(float f, float f2, float f3, float f4, Path.Direction direction) {
+        float f5 = this.r;
+        float f6 = f - f5;
+        float f7 = this.q;
+        float f8 = f2 - f7;
+        float f9 = f3 + f5;
+        float f10 = f4 + f7;
+        this.s = Math.min(this.s, Math.min(f6, f9));
+        this.u = Math.min(this.u, Math.min(f8, f10));
+        this.t = Math.max(this.t, Math.max(f6, f9));
+        this.v = Math.max(this.v, Math.max(f8, f10));
+        super.addRect(f6, f8, f9, f10, direction);
+    }
+
+    @Override // rw2, android.graphics.Path
+    public final void reset() {
+        if (this.n) {
+            super.reset();
+        }
+    }
+
+    public n76() {
+        this.c = false;
     }
 }

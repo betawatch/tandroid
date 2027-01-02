@@ -1,25 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
 public final class lk2 {
-    public final String a;
-    public final String b;
+    public final mk2 a;
+    public final int b;
+    public final int c;
 
-    public lk2(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    public lk2(mk2 mk2Var, int i, int i2) {
+        this.a = mk2Var;
+        this.b = i;
+        this.c = i2;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof lk2)) {
-            return false;
-        }
-        lk2 lk2Var = (lk2) obj;
-        return this.a.equals(lk2Var.a) && this.b.equals(lk2Var.b);
+    public final float a(float f) {
+        return (f / this.a.d[this.c]) * this.b;
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
+    public final float b(float f) {
+        return (f / this.a.d[this.c]) * (this.b + 1);
     }
 }

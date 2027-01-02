@@ -1,19 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class xqh implements lw7 {
-    public static final xqh a = new xqh();
-
-    static {
-        emg.o(emg.j(yxg.class, new rwg(1)));
-    }
-
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+public final class xqh extends RuntimeException {
+    public xqh() {
+        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
     }
 }

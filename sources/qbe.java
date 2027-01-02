@@ -6,39 +6,34 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class qbe extends TLMethod {
-    public boolean attached;
-    private int flags;
-    public long hash;
+    public g6c bot;
+    public String id;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1999405994) {
-            tLObject = i != 186120336 ? null : new jod();
+        fod fodVar;
+        if (-11046771 != i) {
+            fodVar = null;
         } else {
-            iod iodVar = new iod();
-            iodVar.packs = new ArrayList<>();
-            iodVar.stickers = new ArrayList<>();
-            iodVar.dates = new ArrayList<>();
-            tLObject = iodVar;
+            fodVar = new fod();
+            fodVar.peer_types = new ArrayList<>();
+            fodVar.users = new ArrayList<>();
         }
-        return (hod) TLObject.TLdeserialize("messages.RecentStickers", tLObject, inputSerializedData, i, z);
+        return (fod) TLObject.TLdeserialize("messages.preparedInlineMessage", fodVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.getRecentStickers";
+        return "messages.getPreparedInlineMessage";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1649852357);
-        int flag = TLObject.setFlag(this.flags, 1, this.attached);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(-2055291464);
+        this.bot.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.id);
     }
 }

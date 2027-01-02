@@ -16,15 +16,15 @@ import androidx.appcompat.view.menu.ActionMenuItemView;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public class ActionMenuView extends g86 implements o57, m67 {
-    public p57 J;
+public class ActionMenuView extends c66 implements e37, c47 {
+    public f37 J;
     public Context K;
     public int L;
     public boolean M;
     public e9 N;
-    public m59 O;
+    public abb O;
     public boolean P;
     public int Q;
     public final int R;
@@ -66,17 +66,17 @@ public class ActionMenuView extends g86 implements o57, m67 {
         return g9Var;
     }
 
-    @Override // o57
-    public final boolean a(t57 t57Var) {
-        return this.J.q(t57Var, null, 0);
+    @Override // e37
+    public final boolean a(j37 j37Var) {
+        return this.J.q(j37Var, null, 0);
     }
 
-    @Override // m67
-    public final void b(p57 p57Var) {
-        this.J = p57Var;
+    @Override // c47
+    public final void b(f37 f37Var) {
+        this.J = f37Var;
     }
 
-    @Override // g86, android.view.ViewGroup
+    @Override // c66, android.view.ViewGroup
     public final boolean checkLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return layoutParams instanceof g9;
     }
@@ -86,54 +86,54 @@ public class ActionMenuView extends g86 implements o57, m67 {
         return false;
     }
 
-    @Override // g86
+    @Override // c66
     /* renamed from: e */
-    public final /* bridge */ /* synthetic */ f86 generateDefaultLayoutParams() {
+    public final /* bridge */ /* synthetic */ b66 generateDefaultLayoutParams() {
         return i();
     }
 
-    @Override // g86
+    @Override // c66
     /* renamed from: f */
-    public final f86 generateLayoutParams(AttributeSet attributeSet) {
+    public final b66 generateLayoutParams(AttributeSet attributeSet) {
         return new g9(getContext(), attributeSet);
     }
 
-    @Override // g86
+    @Override // c66
     /* renamed from: g */
-    public final /* bridge */ /* synthetic */ f86 generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
+    public final /* bridge */ /* synthetic */ b66 generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return j(layoutParams);
     }
 
-    @Override // g86, android.view.ViewGroup
+    @Override // c66, android.view.ViewGroup
     public final /* bridge */ /* synthetic */ ViewGroup.LayoutParams generateDefaultLayoutParams() {
         return i();
     }
 
-    @Override // g86, android.view.ViewGroup
+    @Override // c66, android.view.ViewGroup
     public final ViewGroup.LayoutParams generateLayoutParams(AttributeSet attributeSet) {
         return new g9(getContext(), attributeSet);
     }
 
     public Menu getMenu() {
-        p57 p57Var = this.J;
-        if (p57Var != null) {
-            return p57Var;
+        f37 f37Var = this.J;
+        if (f37Var != null) {
+            return f37Var;
         }
         Context context = getContext();
-        p57 p57Var2 = new p57(context);
-        this.J = p57Var2;
-        p57Var2.e = new jt2((Object) this, (byte) 3);
+        f37 f37Var2 = new f37(context);
+        this.J = f37Var2;
+        f37Var2.e = new t25(this);
         e9 e9Var = new e9(context);
         this.N = e9Var;
         e9Var.x = true;
         e9Var.y = true;
-        e9Var.e = new jri((byte) 13);
+        e9Var.e = new cri((byte) 13);
         this.J.b(e9Var, this.K);
         e9 e9Var2 = this.N;
         e9Var2.n = this;
-        p57 p57Var3 = e9Var2.c;
-        this.J = p57Var3;
-        return p57Var3;
+        f37 f37Var3 = e9Var2.c;
+        this.J = f37Var3;
+        return f37Var3;
     }
 
     public Drawable getOverflowIcon() {
@@ -175,8 +175,8 @@ public class ActionMenuView extends g86 implements o57, m67 {
         super.onConfigurationChanged(configuration);
         e9 e9Var = this.N;
         if (e9Var != null) {
-            e9Var.j();
-            if (this.N.f()) {
+            e9Var.i();
+            if (this.N.j()) {
                 this.N.e();
                 this.N.l();
             }
@@ -197,7 +197,7 @@ public class ActionMenuView extends g86 implements o57, m67 {
         }
     }
 
-    @Override // g86, android.view.ViewGroup, android.view.View
+    @Override // c66, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         int width;
         int i5;
@@ -210,7 +210,7 @@ public class ActionMenuView extends g86 implements o57, m67 {
         int dividerWidth = getDividerWidth();
         int i7 = i3 - i;
         int paddingRight = (i7 - getPaddingRight()) - getPaddingLeft();
-        boolean a = esf.a(this);
+        boolean a = csf.a(this);
         int i8 = 0;
         int i9 = 0;
         for (int i10 = 0; i10 < childCount; i10++) {
@@ -287,14 +287,14 @@ public class ActionMenuView extends g86 implements o57, m67 {
     /* JADX WARN: Type inference failed for: r11v12, types: [boolean, int] */
     /* JADX WARN: Type inference failed for: r11v14 */
     /* JADX WARN: Type inference failed for: r11v37 */
-    @Override // g86, android.view.View
+    @Override // c66, android.view.View
     public final void onMeasure(int i, int i2) {
         int i3;
         int i4;
         ?? r11;
         int i5;
         int i6;
-        p57 p57Var;
+        f37 f37Var;
         boolean z = this.P;
         boolean z2 = View.MeasureSpec.getMode(i) == 1073741824;
         this.P = z2;
@@ -302,9 +302,9 @@ public class ActionMenuView extends g86 implements o57, m67 {
             this.Q = 0;
         }
         int size = View.MeasureSpec.getSize(i);
-        if (this.P && (p57Var = this.J) != null && size != this.Q) {
+        if (this.P && (f37Var = this.J) != null && size != this.Q) {
             this.Q = size;
-            p57Var.p(true);
+            f37Var.p(true);
         }
         int childCount = getChildCount();
         if (!this.P || childCount <= 0) {
@@ -567,7 +567,7 @@ public class ActionMenuView extends g86 implements o57, m67 {
         this.J = e9Var.c;
     }
 
-    @Override // g86, android.view.ViewGroup
+    @Override // c66, android.view.ViewGroup
     public final /* bridge */ /* synthetic */ ViewGroup.LayoutParams generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return j(layoutParams);
     }

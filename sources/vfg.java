@@ -1,17 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class vfg {
-    public final pj7 a;
+    public final ngg a;
     public final int b;
-    public final long c;
-    public final int d;
+    public final d35 c;
 
-    public vfg(pj7 pj7Var, int i, long j, int i2) {
-        this.a = pj7Var;
+    public vfg(ngg nggVar, int i, d35 d35Var) {
+        this.a = nggVar;
         this.b = i;
-        this.c = j;
-        this.d = i2;
+        this.c = d35Var;
     }
 }

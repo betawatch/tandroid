@@ -5,7 +5,7 @@ import android.graphics.Rect;
 import android.util.AttributeSet;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public class FitWindowsFrameLayout extends FrameLayout {
     public FitWindowsFrameLayout(Context context) {
@@ -21,6 +21,6 @@ public class FitWindowsFrameLayout extends FrameLayout {
         super(context, attributeSet);
     }
 
-    public void setOnFitSystemWindowsListener(bm4 bm4Var) {
+    public void setOnFitSystemWindowsListener(ik4 ik4Var) {
     }
 }

@@ -1,84 +1,108 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
+import android.content.Context;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.TextUtils;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public class a61 {
-    public View a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public byte e;
-    public Runnable f;
-    public ValueAnimator g;
-    public final float h;
-    public boolean i;
-    public float j;
+public class a61 extends x76 {
+    private final Path P;
+    public final RectF Q;
+    public b61 R;
+    public b61 S;
 
-    public a61(f38 f38Var) {
-        this.e = (byte) 0;
-        this.h = 1.0f;
-        this.a = f38Var;
-        this.b = 1.5f;
-        this.c = 1.0f;
-        this.d = 2.0f;
+    public a61(Context context) {
+        super(context, null);
+        this.P = new Path();
+        this.Q = new RectF();
     }
 
-    public final float a(float f) {
-        return of4.A(1.0f, this.j, f, 1.0f - f) * this.h;
-    }
-
-    public void b() {
-        View view = this.a;
-        if (view != null) {
-            view.invalidate();
+    @Override // android.widget.TextView, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.S == null || getMeasuredWidth() <= 0) {
+            return;
         }
-        Runnable runnable = this.f;
-        if (runnable != null) {
-            runnable.run();
-        }
+        SpannableString spannableString = new SpannableString(" btn");
+        spannableString.setSpan(this.S, 1, spannableString.length(), 33);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(TextUtils.ellipsize(getText(), getPaint(), (((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - this.S.a()) - pm.M(4.0f), TextUtils.TruncateAt.END));
+        spannableStringBuilder.append((CharSequence) spannableString);
+        setText(spannableStringBuilder);
+        this.S = null;
     }
 
-    public final void c(boolean z) {
-        if (this.i != z) {
-            this.i = z;
-            ValueAnimator valueAnimator = this.g;
-            this.g = null;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
+    @Override // x76, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        b61 b61Var;
+        Runnable runnable;
+        b61 b61Var2;
+        Layout layout;
+        int action = motionEvent.getAction();
+        float x = motionEvent.getX() - getPaddingLeft();
+        int y = ((int) motionEvent.getY()) - getPaddingTop();
+        if ((getText() instanceof Spanned) && (layout = getLayout()) != null && y >= 0 && y < layout.getHeight()) {
+            int lineForVertical = layout.getLineForVertical(y);
+            Spanned spanned = (Spanned) getText();
+            b61[] b61VarArr = (b61[]) spanned.getSpans(layout.getLineStart(lineForVertical), layout.getLineEnd(lineForVertical), b61.class);
+            for (int i = 0; i < b61VarArr.length; i++) {
+                b61Var = b61VarArr[i];
+                layout.getSelectionPath(spanned.getSpanStart(b61Var), spanned.getSpanEnd(b61Var), this.P);
+                Path path = this.P;
+                RectF rectF = this.Q;
+                path.computeBounds(rectF, true);
+                if (rectF.contains(x, y)) {
+                    break;
+                }
             }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.j, z ? 1.0f : 0.0f);
-            this.g = ofFloat;
-            ofFloat.addUpdateListener(new f0(this, (byte) 24));
-            this.g.addListener(new a8((Object) this, z, (byte) 8));
-            boolean z2 = this.i;
-            ValueAnimator valueAnimator2 = this.g;
-            if (z2) {
-                valueAnimator2.setInterpolator(t43.f);
-                this.g.setDuration((long) (this.b * 60.0f));
-                this.g.setStartDelay(0L);
-            } else {
-                valueAnimator2.setInterpolator(new OvershootInterpolator(this.d));
-                this.g.setDuration((long) (this.c * 350.0f));
-                this.g.setStartDelay(this.e);
-            }
-            this.g.start();
         }
+        b61Var = null;
+        if (action == 0) {
+            this.R = b61Var;
+            if (b61Var != null) {
+                u51 u51Var = b61Var.e;
+                if (u51Var == null) {
+                    u51Var = new u51(this);
+                    b61Var.e = u51Var;
+                }
+                u51Var.c(true);
+                return true;
+            }
+        } else if (action == 1 || action == 3) {
+            b61 b61Var3 = this.R;
+            if (b61Var3 != null) {
+                u51 u51Var2 = b61Var3.e;
+                if (u51Var2 == null) {
+                    u51Var2 = new u51(this);
+                    b61Var3.e = u51Var2;
+                }
+                u51Var2.c(false);
+                if (action == 1 && (runnable = this.R.d) != null) {
+                    runnable.run();
+                }
+            }
+            this.R = null;
+        } else if (action == 2 && (b61Var2 = this.R) != null && b61Var2 != b61Var) {
+            u51 u51Var3 = b61Var2.e;
+            if (u51Var3 == null) {
+                u51Var3 = new u51(this);
+                b61Var2.e = u51Var3;
+            }
+            u51Var3.c(false);
+            this.R = null;
+        }
+        return this.R != null || super.onTouchEvent(motionEvent);
     }
 
-    public a61(View view, float f, float f2) {
-        this.e = (byte) 0;
-        this.h = 1.0f;
-        this.a = view;
-        this.c = f;
-        this.b = f;
-        this.d = f2;
-    }
-
-    public a61(View view) {
-        this(view, 1.0f, 5.0f);
+    public a61(Context context, ave aveVar) {
+        super(context, aveVar);
+        this.P = new Path();
+        this.Q = new RectF();
     }
 }

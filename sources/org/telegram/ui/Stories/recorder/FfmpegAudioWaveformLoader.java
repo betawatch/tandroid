@@ -2,15 +2,15 @@ package org.telegram.ui.Stories.recorder;
 
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
 public class FfmpegAudioWaveformLoader {
-    private rjf onChunkReceived;
+    private qjf onChunkReceived;
     private volatile boolean running = true;
 
-    public FfmpegAudioWaveformLoader(String str, int i, rjf rjfVar) {
-        this.onChunkReceived = rjfVar;
-        Utilities.h.b(new rg7((Object) this, (Object) str, i, (byte) 26));
+    public FfmpegAudioWaveformLoader(String str, int i, qjf qjfVar) {
+        this.onChunkReceived = qjfVar;
+        Utilities.h.b(new ce7((Object) this, (Object) str, i, (byte) 26));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -28,10 +28,10 @@ public class FfmpegAudioWaveformLoader {
     }
 
     private void receiveChunk(short[] sArr, int i) {
-        pm.h3(new rg7((Object) this, (Object) sArr, i, (byte) 27));
+        pm.h3(new ce7((Object) this, (Object) sArr, i, (byte) 27));
     }
 
     public void destroy() {
-        Utilities.h.b(new xx3((Object) this, (byte) 21));
+        Utilities.h.b(new mw3((Object) this, (byte) 21));
     }
 }

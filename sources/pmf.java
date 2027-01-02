@@ -9,7 +9,7 @@ import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class pmf {
     public static final short h;
@@ -23,7 +23,7 @@ public final class pmf {
 
     /* JADX WARN: Type inference failed for: r0v3, types: [int, short] */
     static {
-        h = (int) (pjf.S() ? 5000L : 500L);
+        h = (int) (ojf.S() ? 5000L : 500L);
     }
 
     public pmf(ExecutorService executorService, boolean z, nmf nmfVar) {
@@ -40,7 +40,7 @@ public final class pmf {
         }
         CountDownLatch countDownLatch = new CountDownLatch(1);
         boolean z = false;
-        this.b.submit(new aef((Object) this, z, (Object) new hf1(this, countDownLatch, (byte) 6), (byte) 2));
+        this.b.submit(new zdf((Object) this, z, (Object) new bf1(this, countDownLatch, (byte) 6), (byte) 2));
         countDownLatch.await();
     }
 
@@ -65,7 +65,7 @@ public final class pmf {
             }
         }
         try {
-            this.b.submit(new nif(this, omfVar, (byte) 15)).get(h, TimeUnit.MILLISECONDS);
+            this.b.submit(new mif(this, omfVar, (byte) 15)).get(h, TimeUnit.MILLISECONDS);
         } catch (RuntimeException | ExecutionException | TimeoutException e2) {
             b(e2);
         }
@@ -83,12 +83,12 @@ public final class pmf {
     }
 
     public final void e(omf omfVar) {
-        a7i.q(!d());
+        d7i.q(!d());
         synchronized (this.e) {
             this.g = true;
             this.f.clear();
         }
-        this.b.submit(new aef((Object) this, false, (Object) omfVar, (byte) 2));
+        this.b.submit(new zdf((Object) this, false, (Object) omfVar, (byte) 2));
         if (this.a) {
             this.b.shutdown();
             if (this.b.awaitTermination(h, TimeUnit.MILLISECONDS)) {
@@ -104,7 +104,7 @@ public final class pmf {
                 return;
             }
             try {
-                this.b.submit(new aef((Object) this, z, (Object) omfVar, (byte) 2));
+                this.b.submit(new zdf((Object) this, z, (Object) omfVar, (byte) 2));
                 e = null;
             } catch (RejectedExecutionException e) {
                 e = e;
@@ -127,7 +127,7 @@ public final class pmf {
 
     public final void h() {
         try {
-            a7i.q(d());
+            d7i.q(d());
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             b(e);

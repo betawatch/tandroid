@@ -1,14 +1,24 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class a8c extends z7c {
-    @Override // z7c, org.telegram.tgnet.TLObject
+public final class a8c extends c8c {
+    @Override // c8c, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = h4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.msg_id = inputSerializedData.readInt32(z);
-        this.user_id = inputSerializedData.readInt32(z);
+        hxb hxbVar = new hxb();
+        this.type = hxbVar;
+        int readInt32 = inputSerializedData.readInt32(z) & (-1025);
+        this.flags = readInt32;
+        hxbVar.same_peer = TLObject.hasFlag(readInt32, 1);
+        this.text = inputSerializedData.readString(z);
+        hxbVar.query = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            hxbVar.peer_types = Vector.deserializeEnum(inputSerializedData, new ffb((byte) 14), z);
+        }
+        this.flags &= -4;
     }
 }

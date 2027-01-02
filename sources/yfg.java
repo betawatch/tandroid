@@ -1,49 +1,55 @@
 // default package
 
-import android.os.BadParcelableException;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.os.Bundle;
+import java.util.Set;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class yfg {
-    static {
-        yfg.class.getClassLoader();
+public final class yfg extends peg implements g35, h35 {
+    public static final jt5 l = dgg.a;
+    public final Context c;
+    public final v99 d;
+    public final jt5 e;
+    public final Set f;
+    public final ee4 i;
+    public sia j;
+    public mfg k;
+
+    public yfg(Context context, v99 v99Var, ee4 ee4Var) {
+        super((byte) 1);
+        this.c = context;
+        this.d = v99Var;
+        this.i = ee4Var;
+        this.f = (Set) ee4Var.b;
+        this.e = l;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
+    @Override // peg
+    public final void U(sgg sggVar) {
+        this.d.post(new qt4((Object) this, (Object) sggVar, false, (byte) 16));
     }
 
-    public static void b(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-        } else {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
-        }
+    @Override // g35
+    public final void onConnected(Bundle bundle) {
+        this.j.B(this);
     }
 
-    public static void c(Parcel parcel, IInterface iInterface) {
-        if (iInterface == null) {
-            parcel.writeStrongBinder(null);
-        } else {
-            parcel.writeStrongBinder(iInterface.asBinder());
-        }
+    @Override // h35
+    public final void onConnectionFailed(ks2 ks2Var) {
+        this.k.b(ks2Var);
     }
 
-    public static void d(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
+    @Override // g35
+    public final void onConnectionSuspended(int i) {
+        mfg mfgVar = this.k;
+        kfg kfgVar = (kfg) mfgVar.f.s.get(mfgVar.b);
+        if (kfgVar != null) {
+            if (kfgVar.k) {
+                kfgVar.k(new ks2(17, null, null));
+            } else {
+                kfgVar.onConnectionSuspended(i);
+            }
         }
-        StringBuilder sb = new StringBuilder(String.valueOf(dataAvail).length() + 45);
-        sb.append("Parcel data not fully consumed, unread size: ");
-        sb.append(dataAvail);
-        throw new BadParcelableException(sb.toString());
     }
 }

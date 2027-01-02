@@ -1,68 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class at9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ g88 b;
-    public final /* synthetic */ Exception c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class at9 {
+    public boolean a;
+    public boolean b;
+    public long c = 104857600;
 
-    public /* synthetic */ at9(g88 g88Var, Exception exc, byte b) {
-        this.a = b;
-        this.b = g88Var;
-        this.c = exc;
+    public final boolean a() {
+        return this.a || this.b;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Exception exc = this.c;
-        g88 g88Var = this.b;
-        switch (b) {
-            case 0:
-                kt9 kt9Var = (kt9) g88Var.b;
-                mr9 mr9Var = kt9Var.o;
-                int i = kt9Var.l0;
-                if (i != 3) {
-                    if (i == 2 && kt9Var.N > 0) {
-                        mr9Var.a("resumed segment failed to start", exc);
-                        kt9Var.i0 = true;
-                        kt9Var.I = false;
-                        kt9Var.F(4);
-                        boolean b0 = kt9Var.l.b0();
-                        kt9Var.J = b0;
-                        if (!b0) {
-                            kt9Var.f();
-                            break;
-                        }
-                    } else if (i != 4 || !kt9Var.i0) {
-                        kt9Var.l(exc);
-                        break;
-                    } else {
-                        mr9Var.a("error while the failed segment stops", exc);
-                        break;
-                    }
-                } else {
-                    mr9Var.a("recording segment failed", exc);
-                    kt9Var.i0 = true;
-                    kt9Var.x();
-                    break;
-                }
-                break;
-            default:
-                kt9 kt9Var2 = (kt9) g88Var.b;
-                kt9Var2.o.a("recording segment interrupted in state=".concat(dd8.B(kt9Var2.l0)), exc);
-                int i2 = kt9Var2.l0;
-                if (i2 != 3) {
-                    if (i2 == 2) {
-                        kt9Var2.I = true;
-                        break;
-                    }
-                } else {
-                    kt9Var2.x();
-                    break;
-                }
-                break;
+    public void b() {
+        if (a()) {
+            this.b = false;
+            this.a = false;
+        } else {
+            this.a = true;
+            this.b = true;
         }
     }
 }

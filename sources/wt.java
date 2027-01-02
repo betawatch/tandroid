@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class wt extends AbstractList implements List {
     public static final Object[] d = new Object[0];
@@ -22,7 +22,7 @@ public final class wt extends AbstractList implements List {
         int i2;
         int i3 = this.c;
         if (i < 0 || i > i3) {
-            lq3.d(c50.h(i, i3, "index: ", ", size: "));
+            cp3.d(b50.h(i, i3, "index: ", ", size: "));
             return;
         }
         if (i == i3) {
@@ -86,7 +86,7 @@ public final class wt extends AbstractList implements List {
         collection.getClass();
         int i2 = this.c;
         if (i < 0 || i > i2) {
-            lq3.d(c50.h(i, i2, "index: ", ", size: "));
+            cp3.d(b50.h(i, i2, "index: ", ", size: "));
             return false;
         }
         if (collection.isEmpty()) {
@@ -214,7 +214,7 @@ public final class wt extends AbstractList implements List {
 
     public final void g(int i) {
         if (i < 0) {
-            une.b("Deque is too big.");
+            fce.b("Deque is too big.");
             return;
         }
         Object[] objArr = this.b;
@@ -252,7 +252,7 @@ public final class wt extends AbstractList implements List {
         if (i >= 0 && i < i2) {
             return this.b[m(this.a + i)];
         }
-        lq3.d(c50.h(i, i2, "index: ", ", size: "));
+        cp3.d(b50.h(i, i2, "index: ", ", size: "));
         return null;
     }
 
@@ -271,7 +271,7 @@ public final class wt extends AbstractList implements List {
         int i2 = this.a;
         if (i2 < m) {
             while (i2 < m) {
-                if (lv5.a(obj, this.b[i2])) {
+                if (mt5.a(obj, this.b[i2])) {
                     i = this.a;
                 } else {
                     i2++;
@@ -286,14 +286,14 @@ public final class wt extends AbstractList implements List {
         while (true) {
             if (i2 >= length) {
                 for (int i3 = 0; i3 < m; i3++) {
-                    if (lv5.a(obj, this.b[i3])) {
+                    if (mt5.a(obj, this.b[i3])) {
                         i2 = i3 + this.b.length;
                         i = this.a;
                     }
                 }
                 return -1;
             }
-            if (lv5.a(obj, this.b[i2])) {
+            if (mt5.a(obj, this.b[i2])) {
                 i = this.a;
                 break;
             }
@@ -330,7 +330,7 @@ public final class wt extends AbstractList implements List {
         if (i2 < m) {
             length = m - 1;
             if (i2 <= length) {
-                while (!lv5.a(obj, this.b[length])) {
+                while (!mt5.a(obj, this.b[length])) {
                     if (length != i2) {
                         length--;
                     }
@@ -349,14 +349,14 @@ public final class wt extends AbstractList implements List {
                     length = objArr.length - 1;
                     int i3 = this.a;
                     if (i3 <= length) {
-                        while (!lv5.a(obj, this.b[length])) {
+                        while (!mt5.a(obj, this.b[length])) {
                             if (length != i3) {
                                 length--;
                             }
                         }
                         i = this.a;
                     }
-                } else if (lv5.a(obj, objArr[m])) {
+                } else if (mt5.a(obj, objArr[m])) {
                     length = m + this.b.length;
                     i = this.a;
                     break;
@@ -378,7 +378,7 @@ public final class wt extends AbstractList implements List {
     public final Object o(int i) {
         int i2 = this.c;
         if (i < 0 || i >= i2) {
-            lq3.d(c50.h(i, i2, "index: ", ", size: "));
+            cp3.d(b50.h(i, i2, "index: ", ", size: "));
             return null;
         }
         if (i == i2 - 1) {
@@ -531,7 +531,7 @@ public final class wt extends AbstractList implements List {
 
     @Override // java.util.AbstractList
     public final void removeRange(int i, int i2) {
-        gzg.a(i, i2, this.c);
+        zyg.a(i, i2, this.c);
         int i3 = i2 - i;
         if (i3 == 0) {
             return;
@@ -657,7 +657,7 @@ public final class wt extends AbstractList implements List {
     public final Object set(int i, Object obj) {
         int i2 = this.c;
         if (i < 0 || i >= i2) {
-            lq3.d(c50.h(i, i2, "index: ", ", size: "));
+            cp3.d(b50.h(i, i2, "index: ", ", size: "));
             return null;
         }
         int m = m(this.a + i);

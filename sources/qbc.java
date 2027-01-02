@@ -1,24 +1,31 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class qbc extends obc {
-    @Override // obc, org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.currency = inputSerializedData.readString(z);
-        this.amount = inputSerializedData.readInt64(z);
-        this.days = inputSerializedData.readInt32(z) * 30;
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.cryptoCurrency = inputSerializedData.readString(z);
-            this.cryptoAmount = inputSerializedData.readInt64(z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.message = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+public class qbc extends b9c {
+    public int button_id;
+    public ArrayList<ylc> peers = new ArrayList<>();
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messageActionRequestedPeer";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.button_id = inputSerializedData.readInt32(z);
+        this.peers = Vector.deserialize(inputSerializedData, new m07((byte) 26), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(827428507);
+        outputSerializedData.writeInt32(this.button_id);
+        Vector.serialize(outputSerializedData, this.peers);
     }
 }

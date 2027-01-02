@@ -1,155 +1,232 @@
 // default package
 
 import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
 import android.graphics.Paint;
-import android.graphics.RecordingCanvas;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.RuntimeShader;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
 import android.graphics.Shader;
-import org.telegram.messenger.Utilities;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.NinePatchDrawable;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class vy4 {
-    public static String k;
-    public static BitmapShader l;
-    public float a;
-    public float b;
-    public final Paint c;
-    public final Paint d;
-    public final RuntimeShader e;
-    public final RuntimeShader f;
-    public final RuntimeShader g;
-    public final RuntimeShader[] h;
-    public final RenderNode i;
-    public final float[] j;
+public final class vy4 extends Drawable {
+    public NinePatchDrawable a;
+    public NinePatchDrawable b;
+    public final TextPaint c;
+    public final ImageReceiver d;
+    public final md0 e;
+    public final int f;
+    public final int g;
+    public final float h;
+    public final float i;
+    public final int j;
+    public final int k;
+    public boolean l;
+    public CharSequence m;
+    public StaticLayout n;
+    public float o;
+    public float p;
+    public ln q;
+    public View r;
+    public int s;
+    public int t;
+    public int u;
 
-    public vy4(RuntimeShader runtimeShader, RuntimeShader runtimeShader2, RuntimeShader runtimeShader3) {
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.i = yu1.m();
-        this.j = new float[128];
-        this.e = runtimeShader;
-        this.f = runtimeShader2;
-        this.g = runtimeShader3;
-        this.h = new RuntimeShader[]{runtimeShader, runtimeShader2, runtimeShader3};
-        paint.setShader(runtimeShader);
-        paint2.setShader(runtimeShader2);
+    public vy4() {
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.d = imageReceiver;
+        this.e = new md0((ave) null);
+        int M = pm.M(10.66f);
+        this.f = M << 1;
+        this.g = pm.M(4.0f);
+        this.h = pm.O(15.33f);
+        this.i = pm.O(7.33f);
+        this.j = pm.M(8.0f);
+        this.k = (int) pm.O(22.66f);
+        q33 q33Var = q33.f;
+        textPaint.setTextSize(pm.M(12.0f));
+        textPaint.setColor(-1);
+        imageReceiver.o0(M);
     }
 
-    public static vy4 a(int i) {
-        try {
-            if (k == null) {
-                k = pm.z2(null, R.raw.gift_drop);
-                Bitmap createBitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                l = new BitmapShader(createBitmap, tileMode, tileMode);
-            }
-            gd.c();
-            RuntimeShader e = gd.e(k);
-            gd.c();
-            RuntimeShader e2 = gd.e(k);
-            gd.c();
-            RuntimeShader e3 = gd.e(k);
-            e.setFloatUniform("front", 0.0f);
-            e2.setFloatUniform("front", 1.0f);
-            e3.setFloatUniform("front", 2.0f);
-            e3.setFloatUniform("lensDim", 0.0f);
-            RuntimeShader[] runtimeShaderArr = {e, e2, e3};
-            for (int i2 = 0; i2 < 3; i2++) {
-                RuntimeShader runtimeShader = runtimeShaderArr[i2];
-                runtimeShader.setColorUniform("tint", i);
-                runtimeShader.setFloatUniform("pullSquash", 0.0f, 0.0f, 0.0f, 0.0f);
-                runtimeShader.setFloatUniform("starCount", 0.0f);
-                runtimeShader.setFloatUniform("hasIcon", 0.0f);
-                runtimeShader.setInputShader("icon", l);
-                runtimeShader.setInputShader("content", l);
-            }
-            return new vy4(e, e2, e3);
-        } catch (Exception e4) {
-            qe4.g(e4, true);
-            return null;
+    public final void a() {
+        if (this.a == null) {
+            Drawable drawable = a.b.getResources().getDrawable(R.drawable.gift_message_bubble_24);
+            int intrinsicWidth = drawable.getIntrinsicWidth();
+            int intrinsicHeight = drawable.getIntrinsicHeight();
+            Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, intrinsicHeight, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(createBitmap);
+            drawable.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
+            drawable.draw(canvas);
+            int i = (intrinsicWidth * 27) / jq7.x2;
+            int i2 = (intrinsicHeight << 2) / jq7.Z1;
+            this.a = n5i.a(createBitmap, new Rect(i, i2, (intrinsicWidth * 5) / jq7.x2, i2), (intrinsicWidth * 94) / jq7.x2, (intrinsicHeight * 71) / jq7.Z1);
+        }
+        if (this.b == null) {
+            Drawable drawable2 = a.b.getResources().getDrawable(R.drawable.gift_message_bubble_border_24);
+            int intrinsicWidth2 = drawable2.getIntrinsicWidth();
+            int intrinsicHeight2 = drawable2.getIntrinsicHeight();
+            Bitmap createBitmap2 = Bitmap.createBitmap(intrinsicWidth2, intrinsicHeight2, Bitmap.Config.ARGB_8888);
+            Canvas canvas2 = new Canvas(createBitmap2);
+            drawable2.setBounds(0, 0, intrinsicWidth2, intrinsicHeight2);
+            drawable2.draw(canvas2);
+            Paint paint = new Paint(1);
+            float f = intrinsicWidth2;
+            float f2 = intrinsicHeight2;
+            paint.setShader(new LinearGradient(f, 0.0f, 0.0f, f2, new int[]{1090519039, -805306369, 1090519039}, (float[]) null, Shader.TileMode.CLAMP));
+            paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.MULTIPLY));
+            canvas2.drawRect(0.0f, 0.0f, f, f2, paint);
+            int i3 = (intrinsicWidth2 * 27) / jq7.x2;
+            int i4 = (intrinsicHeight2 << 2) / jq7.Z1;
+            this.b = n5i.a(createBitmap2, new Rect(i3, i4, (intrinsicWidth2 * 5) / jq7.x2, i4), (intrinsicWidth2 * 94) / jq7.x2, (intrinsicHeight2 * 71) / jq7.Z1);
         }
     }
 
-    public final void b(Canvas canvas, RenderNode renderNode, float f, float f2, float f3, float f4, float f5) {
-        int ceil = ((int) Math.ceil(f3 * 2.739f * f4)) + 2;
-        int floor = ((int) Math.floor(f)) - ceil;
-        int floor2 = ((int) Math.floor(f2)) - ceil;
-        int i = ceil << 1;
-        this.i.setPosition(0, 0, i, i);
-        RecordingCanvas beginRecording = this.i.beginRecording(i, i);
-        beginRecording.translate(-floor, -floor2);
-        beginRecording.drawRenderNode(renderNode);
-        this.i.endRecording();
-        this.g.setFloatUniform("pixel", 1.0f / f4);
-        float f6 = floor;
-        float f7 = floor2;
-        this.g.setFloatUniform("lensCenter", f - f6, f2 - f7);
-        this.g.setFloatUniform("lensScale", f4);
-        this.g.setFloatUniform("lensDim", f5);
-        this.i.setRenderEffect(RenderEffect.createRuntimeShaderEffect(this.g, "content"));
+    public final void b(int i) {
+        int ceil;
+        a();
+        if (i != this.s || this.n == null) {
+            this.s = i;
+            int i2 = !this.l ? 0 : this.g + this.f;
+            int i3 = this.j;
+            int i4 = i2 + i3;
+            int i5 = (i - i4) - i3;
+            int i6 = this.k;
+            if (i5 <= 0 || TextUtils.isEmpty(this.m)) {
+                this.n = null;
+                this.t = i6;
+                this.u = i6;
+                return;
+            }
+            CharSequence charSequence = this.m;
+            Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+            TextPaint textPaint = this.c;
+            StaticLayout staticLayout = new StaticLayout(charSequence, textPaint, i5, alignment, 1.0f, 0.0f, false);
+            int lineCount = staticLayout.getLineCount();
+            float f = 0.0f;
+            float f2 = 0.0f;
+            for (int i7 = 0; i7 < lineCount; i7++) {
+                f2 = Math.max(f2, staticLayout.getLineWidth(i7));
+            }
+            if (lineCount > 1 && (ceil = (int) Math.ceil(f2)) < i5) {
+                StaticLayout staticLayout2 = new StaticLayout(this.m, textPaint, ceil, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                if (staticLayout2.getLineCount() == lineCount) {
+                    for (int i8 = 0; i8 < staticLayout2.getLineCount(); i8++) {
+                        f = Math.max(f, staticLayout2.getLineWidth(i8));
+                    }
+                    f2 = f;
+                    staticLayout = staticLayout2;
+                }
+            }
+            this.n = staticLayout;
+            this.o = i4;
+            this.t = ((int) Math.ceil(f2)) + i4 + i3;
+            int lineCount2 = this.n.getLineCount() - 1;
+            float lineBaseline = this.n.getLineBaseline(0);
+            float lineBaseline2 = this.n.getLineBaseline(lineCount2) - lineBaseline;
+            float f3 = this.h;
+            this.u = Math.max(i6, (int) Math.ceil(lineBaseline2 + f3 + this.i));
+            this.p = f3 - lineBaseline;
+        }
+    }
+
+    public final void c(TLObject tLObject) {
+        boolean z = tLObject != null;
+        this.l = z;
+        if (z) {
+            md0 md0Var = this.e;
+            md0Var.n(tLObject);
+            boolean z2 = tLObject instanceof w8d;
+            ImageReceiver imageReceiver = this.d;
+            if (z2) {
+                imageReceiver.b0(vo5.l(yhf.w0, 1, (w8d) tLObject), "48_48", md0Var, null, null, 0);
+            } else if (tLObject instanceof jlb) {
+                imageReceiver.b0(vo5.a(1, (jlb) tLObject), "48_48", md0Var, null, null, 0);
+            } else {
+                imageReceiver.e0(md0Var);
+            }
+        }
+        this.s = -1;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        a();
+        Rect bounds = getBounds();
         canvas.save();
-        float f8 = (this.a * f4) + 1.0f;
-        canvas.clipRect(f - f8, f2 - f8, f + f8, f2 + f8);
-        canvas.translate(f6, f7);
-        canvas.drawRenderNode(this.i);
+        boolean z = this.l;
+        float f = z ? 1.0f : 0.0f;
+        NinePatchDrawable ninePatchDrawable = this.a;
+        int i = bounds.left;
+        int i2 = this.g;
+        int i3 = this.f;
+        sr3.g(ninePatchDrawable, i + (z ? i2 + i3 : 0), bounds.top, bounds.right, bounds.bottom);
+        this.a.draw(canvas);
+        sr3.g(this.b, bounds.left + (this.l ? i2 + i3 : 0), bounds.top, bounds.right, bounds.bottom);
+        this.b.draw(canvas);
+        if (this.n != null) {
+            canvas.save();
+            canvas.translate(bounds.left + this.o, bounds.top + this.p);
+            this.n.draw(canvas);
+            View view = this.r;
+            if (view != null && (this.m instanceof Spanned)) {
+                ln update = pn.update(0, view, false, this.q, this.n);
+                this.q = update;
+                pn.drawAnimatedEmojis(canvas, this.n, update, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, null);
+            }
+            canvas.restore();
+        }
+        if (f > 0.0f) {
+            int i4 = bounds.left;
+            float f2 = bounds.bottom - i3;
+            float f3 = i3;
+            ImageReceiver imageReceiver = this.d;
+            imageReceiver.g0(i4, f2, f3, f3);
+            canvas.save();
+            canvas.scale(f, f, imageReceiver.q(), imageReceiver.r());
+            imageReceiver.g(canvas);
+            canvas.restore();
+        }
         canvas.restore();
     }
 
-    public final void c(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9, float f10, float f11, float f12, float f13) {
-        int i = (int) (255.0f * f13);
-        float f14 = f9;
-        float f15 = f10;
-        float hypot = (float) Math.hypot(f14, f15);
-        this.a = os2.i(hypot, 0.45f, ((Math.min(hypot / f, 0.8f) * 0.9f) + 1.25f) * f, 2.0f);
-        this.b = Utilities.i(0.12f * f, 4.5f, 2.0f) * 5.0f;
-        RuntimeShader[] runtimeShaderArr = this.h;
-        int length = runtimeShaderArr.length;
-        int i2 = 0;
-        while (i2 < length) {
-            RuntimeShader runtimeShader = runtimeShaderArr[i2];
-            runtimeShader.setFloatUniform("radius", f);
-            runtimeShader.setFloatUniform("pixel", f2);
-            runtimeShader.setFloatUniform("motion", f3, f4, f5, f6);
-            runtimeShader.setFloatUniform("extra", f7, f8);
-            runtimeShader.setFloatUniform("pullSquash", f14, f15, f11, f12);
-            i2++;
-            f14 = f9;
-            f15 = f10;
-        }
-        this.c.setAlpha(i);
-        this.d.setAlpha(i);
-        this.i.setAlpha(f13);
+    @Override // android.graphics.drawable.Drawable
+    public final int getMinimumHeight() {
+        return this.u;
     }
 
-    public final void d(Bitmap bitmap) {
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
-        bitmapShader.setFilterMode(2);
-        RuntimeShader[] runtimeShaderArr = {this.e, this.f};
-        for (int i = 0; i < 2; i++) {
-            RuntimeShader runtimeShader = runtimeShaderArr[i];
-            runtimeShader.setInputShader("icon", bitmapShader);
-            runtimeShader.setFloatUniform("hasIcon", 1.0f);
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final int getMinimumWidth() {
+        return this.t;
     }
 
-    public final void e(int i, float[] fArr) {
-        int min = Math.min(i, 16);
-        float[] fArr2 = this.j;
-        System.arraycopy(fArr, 0, fArr2, 0, min << 3);
-        RuntimeShader[] runtimeShaderArr = {this.e, this.f};
-        for (int i2 = 0; i2 < 2; i2++) {
-            RuntimeShader runtimeShader = runtimeShaderArr[i2];
-            runtimeShader.setFloatUniform("stars", fArr2);
-            runtimeShader.setFloatUniform("starCount", min);
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

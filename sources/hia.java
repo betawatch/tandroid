@@ -1,15 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class hia {
-    public final gia[] a;
-    public final String b;
-    public final String[] c;
+public interface hia {
+    boolean a();
 
-    public hia(gia[] giaVarArr, String str, String[] strArr) {
-        this.a = giaVarArr;
-        this.b = str;
-        this.c = strArr;
-    }
+    void dismiss();
+
+    void e();
+
+    ls3 j();
 }

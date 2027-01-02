@@ -1,38 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ab0 extends yz2 {
-    public final String a;
-    public final int b;
-    public final int c;
-    public final boolean d;
+public final class ab0 {
+    public Double a;
+    public int b;
+    public boolean c;
+    public int d;
+    public long e;
+    public long f;
+    public byte g;
 
-    public ab0(int i, int i2, String str, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final bb0 a() {
+        if (this.g == 31) {
+            return new bb0(this.a, this.b, this.c, this.d, this.e, this.f);
         }
-        if (obj instanceof yz2) {
-            ab0 ab0Var = (ab0) ((yz2) obj);
-            if (this.a.equals(ab0Var.a) && this.b == ab0Var.b && this.c == ab0Var.c && this.d == ab0Var.d) {
-                return true;
-            }
+        StringBuilder sb = new StringBuilder();
+        if ((this.g & 1) == 0) {
+            sb.append(" batteryVelocity");
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c) * 1000003) ^ (this.d ? 1231 : 1237);
-    }
-
-    public final String toString() {
-        return "ProcessDetails{processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", defaultProcess=" + this.d + "}";
+        if ((this.g & 2) == 0) {
+            sb.append(" proximityOn");
+        }
+        if ((this.g & 4) == 0) {
+            sb.append(" orientation");
+        }
+        if ((this.g & 8) == 0) {
+            sb.append(" ramUsed");
+        }
+        if ((this.g & 16) == 0) {
+            sb.append(" diskUsed");
+        }
+        fce.b(sr2.o("Missing required properties:", sb));
+        return null;
     }
 }

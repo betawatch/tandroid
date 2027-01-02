@@ -1,34 +1,112 @@
 // default package
 
-import java.io.File;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class r40 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ e50 b;
-    public final /* synthetic */ b50 c;
-    public final /* synthetic */ File d;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ r40(e50 e50Var, b50 b50Var, File file, byte b) {
+    public /* synthetic */ r40(Object obj, long j, long j2, byte b) {
         this.a = b;
-        this.b = e50Var;
-        this.c = b50Var;
-        this.d = file;
+        this.d = obj;
+        this.b = j;
+        this.c = j2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
+        jgf jgfVar;
         byte b = this.a;
-        File file = this.d;
-        b50 b50Var = this.c;
-        e50 e50Var = this.b;
+        long j = this.c;
+        long j2 = this.b;
+        Object obj = this.d;
         switch (b) {
             case 0:
-                e50Var.g.q(b50Var.a, file);
+                d50 d50Var = (d50) obj;
+                if (d50Var.G == 7) {
+                    long j3 = ((j2 - j) * 48000) / 1000;
+                    d50Var.p = j3;
+                    d50Var.r = 0L;
+                    d50Var.s = d50.t(j3);
+                    d50Var.j();
+                    break;
+                }
+                break;
+            case 1:
+                d50 d50Var2 = (d50) ((h40) obj).c;
+                if (j2 == d50Var2.o) {
+                    d50Var2.n = null;
+                    d50Var2.p += j;
+                    d50Var2.q = 0L;
+                    d50Var2.i.removeCallbacks(d50Var2.D);
+                    int i = d50Var2.G;
+                    if (i != 10) {
+                        if (i != 9) {
+                            if (!d50Var2.v) {
+                                if (i == 4) {
+                                    d50Var2.p();
+                                    break;
+                                }
+                            } else {
+                                d50Var2.v = false;
+                                d50Var2.j();
+                                break;
+                            }
+                        } else {
+                            d50Var2.c();
+                            d50Var2.v();
+                            break;
+                        }
+                    } else {
+                        d50Var2.c();
+                        d50Var2.v();
+                        d50Var2.m("cancelled");
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                ((b92) obj).r0(j2, j);
+                break;
+            case 3:
+                ((on3) obj).i(j2, Math.max(120L, j - j2));
+                break;
+            case 4:
+                rd7 rd7Var = (rd7) obj;
+                xj6 xj6Var = rd7Var.O1;
+                HashMap hashMap = rd7Var.Q1;
+                if (j2 == 0) {
+                    jd7 jd7Var = (jd7) xj6Var.f(j);
+                    if (jd7Var != null) {
+                        rd7Var.P(jd7Var);
+                        rd7Var.N1.remove(jd7Var);
+                        xj6Var.l(j);
+                        break;
+                    }
+                } else {
+                    String str = j + "_" + j2;
+                    jd7 jd7Var2 = (jd7) hashMap.get(str);
+                    if (jd7Var2 != null) {
+                        rd7Var.P(jd7Var2);
+                        rd7Var.P1.remove(jd7Var2);
+                        hashMap.remove(str);
+                        break;
+                    }
+                }
                 break;
             default:
-                e50Var.g.q(b50Var.a, file);
+                j6g j6gVar = (j6g) obj;
+                j6gVar.h = j2;
+                j6gVar.n = j;
+                za zaVar = j6gVar.a;
+                if (zaVar != null && (jgfVar = zaVar.j3) != null && zaVar.K) {
+                    jgfVar.O(true);
+                    break;
+                }
                 break;
         }
     }

@@ -1,26 +1,28 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class gpb extends tnb {
-    public xyb participant;
+public final class gpb extends fpb {
+    public final /* synthetic */ byte a;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "channelAdminLogEventActionParticipantVolume";
+    public /* synthetic */ gpb(byte b) {
+        this.a = b;
     }
 
-    @Override // org.telegram.tgnet.TLObject
+    @Override // fpb, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.participant = xyb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1048537159);
-        this.participant.serializeToStream(outputSerializedData);
+        switch (this.a) {
+            case 0:
+                this.id = inputSerializedData.readInt32(z);
+                this.title = inputSerializedData.readString(z);
+                break;
+            default:
+                this.id = inputSerializedData.readInt32(z);
+                this.title = inputSerializedData.readString(z);
+                inputSerializedData.readInt32(z);
+                break;
+        }
     }
 }

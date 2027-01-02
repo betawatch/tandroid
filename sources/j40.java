@@ -1,16 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class j40 {
-    public static final j40 d = new i40((byte) 0).a();
-    public final long a;
-    public final zye b;
-    public final Object c;
+public final class j40 extends Exception {
+    public final g40 a;
 
-    public j40(i40 i40Var) {
-        this.a = i40Var.a;
-        this.b = (zye) i40Var.b;
-        this.c = i40Var.c;
+    public j40(String str, g40 g40Var) {
+        super(str + " " + g40Var);
+        this.a = g40Var;
+    }
+
+    public j40(g40 g40Var) {
+        this("Unhandled input format:", g40Var);
     }
 }

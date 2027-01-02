@@ -2,154 +2,289 @@
 
 import android.animation.ValueAnimator;
 import android.content.Context;
+import android.opengl.GLSurfaceView;
+import android.os.Build;
+import android.view.Choreographer;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.SurfaceHolder;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.view.ViewParent;
+import android.view.animation.LinearInterpolator;
+import android.view.animation.OvershootInterpolator;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class gm3 extends LinearLayout {
-    public float a;
-    public Runnable b;
-    public au2 c;
-    public boolean d;
-    public ValueAnimator e;
-    public final d79 f;
-    public final TextView h;
-    public final xte n;
-    public int r;
-    public int s;
-    public final int w;
+public abstract class gm3 extends GLSurfaceView implements Choreographer.FrameCallback {
+    public static final /* synthetic */ int O = 0;
+    public volatile boolean H;
+    public volatile int I;
+    public long J;
+    public volatile int K;
+    public final ArrayList L;
+    public float M;
+    public float N;
+    public final rt4 a;
+    public final GestureDetector b;
+    public ita c;
+    public ValueAnimator d;
+    public boolean e;
+    public boolean f;
+    public boolean h;
+    public boolean n;
+    public volatile boolean r;
+    public boolean s;
+    public Runnable w;
+    public volatile float x;
+    public volatile boolean y;
 
     public gm3(Context context) {
         super(context);
-        this.r = -1;
-        this.w = zhf.w0;
-        setGravity(17);
-        setOrientation(1);
-        setOnTouchListener(new n42((byte) 4));
-        d79 d79Var = new d79(context);
-        this.f = d79Var;
-        d79Var.setScaleType(ImageView.ScaleType.CENTER);
-        addView(d79Var, g2i.d(100, 100.0f, 17, 52.0f, 4.0f, 52.0f, 0.0f));
-        d79Var.setOnClickListener(new dg3(this, (byte) 4));
-        TextView textView = new TextView(context);
-        this.h = textView;
-        of4.x(textView, ave.g9, null, 1, 20.0f);
-        textView.setGravity(17);
-        addView(textView, g2i.d(-1, -2.0f, 51, 52.0f, 10.0f, 52.0f, 0.0f));
-        xte xteVar = new xte(context);
-        this.n = xteVar;
-        xteVar.setFactory(new dm3(context, (byte) 0));
-        xteVar.setInAnimation(context, R.anim.alpha_in);
-        xteVar.setOutAnimation(context, R.anim.alpha_out);
-        addView(xteVar, g2i.d(-1, -2.0f, 51, 52.0f, 7.0f, 52.0f, 0.0f));
+        this.f = true;
+        this.x = 1.0f;
+        this.L = new ArrayList();
+        this.M = 1.0f;
+        this.N = 1.0f;
+        setEGLContextClientVersion(3);
+        setEGLConfigChooser(8, 8, 8, 8, 16, 0);
+        getHolder().setFormat(-3);
+        setZOrderOnTop(true);
+        this.a = new rt4(context, 1, 4);
+        setRenderer(new em3(this));
+        setRenderMode(0);
+        this.b = new GestureDetector(context, new fm3(this, (byte) 0));
     }
 
-    public final void a(boolean z) {
-        ValueAnimator valueAnimator = this.e;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+    public final void a() {
+        ValueAnimator valueAnimator = this.d;
+        if (valueAnimator == null) {
+            return;
         }
-        this.d = true;
-        if (z) {
-            String M0 = rf6.M0(2131747765, null);
-            if (pm.S1() && !pm.R1()) {
-                M0 = M0.replace('\n', ' ');
-            }
-            this.n.a(M0, true, false);
-        }
-        ValueAnimator duration = ValueAnimator.ofFloat(this.a, 1.0f).setDuration(250L);
-        this.e = duration;
-        duration.setInterpolator(dv3.d);
-        this.e.addUpdateListener(new em3(this, (byte) 0));
-        this.e.addListener(new fm3(this, (byte) 1));
-        this.e.start();
+        valueAnimator.removeAllListeners();
+        this.d.cancel();
+        this.d = null;
     }
 
-    public final void b() {
+    public final void b(ArrayList arrayList) {
         int i;
-        int i2 = 0;
-        if ((getParent() instanceof View) && (((i = this.r) == 2 || i == 3 || i == 4) && ((View) getParent()).getPaddingTop() != 0)) {
-            i2 = 0 - (getTop() / 2);
+        ArrayList arrayList2 = new ArrayList();
+        synchronized (this.L) {
+            int size = arrayList.size();
+            i = 0;
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                Runnable runnable = (Runnable) obj;
+                if (this.L.remove(runnable)) {
+                    arrayList2.add(runnable);
+                }
+            }
         }
-        int i3 = this.r;
-        if (i3 == 0 || i3 == 1) {
-            i2 -= (int) ((1.0f - this.a) * (a.getCurrentActionBarHeight() / 2.0f));
+        int size2 = arrayList2.size();
+        while (i < size2) {
+            Object obj2 = arrayList2.get(i);
+            i++;
+            ((Runnable) obj2).run();
         }
-        float f = i2;
-        this.f.setTranslationY(f);
-        this.h.setTranslationY(f);
-        this.n.setTranslationY(f);
+    }
+
+    public final void c() {
+        a();
+        rt4 rt4Var = this.a;
+        float f = rt4Var.d;
+        float f2 = rt4Var.i;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
+        this.d = ofFloat;
+        ofFloat.setDuration(600L);
+        this.d.setInterpolator(new OvershootInterpolator());
+        this.d.addUpdateListener(new ux1(this, f, f2, (byte) 1));
+        this.d.addListener(new ve2((Object) this, (byte) 16));
+        this.d.start();
+        ita itaVar = this.c;
+        if (itaVar != null) {
+            itaVar.b(Math.abs(f + f2));
+        }
+    }
+
+    public final void d(int i) {
+        if (this.e && i == this.I) {
+            cm3 cm3Var = new cm3(this, i, (byte) 0);
+            if (Build.VERSION.SDK_INT < 29 || !isHardwareAccelerated()) {
+                postOnAnimation(cm3Var);
+            } else {
+                getViewTreeObserver().registerFrameCommitCallback(cm3Var);
+                getRootView().invalidate();
+            }
+        }
+    }
+
+    @Override // android.view.Choreographer.FrameCallback
+    public final void doFrame(long j) {
+        if (!this.e || this.f || this.r) {
+            return;
+        }
+        float alpha = Build.VERSION.SDK_INT < 34 ? getAlpha() : 1.0f;
+        for (ViewParent parent = getParent(); parent instanceof View; parent = parent.getParent()) {
+            alpha *= ((View) parent).getAlpha();
+        }
+        this.x = alpha;
+        long j2 = this.J;
+        if (j2 != 0) {
+            if (j >= j2) {
+                if (j - j2 <= 16666666) {
+                    j = j2;
+                    this.J = j + 16666666;
+                    requestRender();
+                }
+            }
+            Choreographer.getInstance().postFrameCallback(this);
+        }
+        this.J = j;
+        this.J = j + 16666666;
+        requestRender();
+        Choreographer.getInstance().postFrameCallback(this);
+    }
+
+    public final void e() {
+        if (this.e && !this.f && this.h && !this.n && this.d == null) {
+            float f = this.a.d;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 360.0f + f);
+            this.d = ofFloat;
+            ofFloat.setDuration(10540L);
+            this.d.setRepeatCount(-1);
+            this.d.setInterpolator(new LinearInterpolator());
+            this.d.addUpdateListener(new ds1(this, (byte) 22));
+            this.d.start();
+        }
+    }
+
+    public final void f() {
+        if (this.N == 1.0f) {
+            getHolder().setSizeFromLayout();
+        } else {
+            if (getWidth() <= 0 || getHeight() <= 0) {
+                return;
+            }
+            getHolder().setFixedSize(Math.round(getWidth() * this.N), Math.round(getHeight() * this.N));
+        }
+    }
+
+    @Override // android.opengl.GLSurfaceView, android.view.SurfaceView, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e = true;
+        setPaused(this.f);
+    }
+
+    @Override // android.opengl.GLSurfaceView, android.view.SurfaceView, android.view.View
+    public final void onDetachedFromWindow() {
+        ArrayList arrayList;
+        this.e = false;
+        this.s = false;
+        this.K++;
+        Choreographer.getInstance().removeFrameCallback(this);
+        this.J = 0L;
+        a();
+        super.onDetachedFromWindow();
+        synchronized (this.L) {
+            arrayList = new ArrayList(this.L);
+        }
+        b(arrayList);
     }
 
     @Override // android.view.View
-    public final void offsetTopAndBottom(int i) {
-        super.offsetTopAndBottom(i);
-        b();
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        if (this.N > 1.0f) {
+            f();
+        }
     }
 
-    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        b();
+    @Override // android.view.View
+    public boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getActionMasked() == 0) {
+            if (getParent() != null) {
+                getParent().requestDisallowInterceptTouchEvent(true);
+            }
+        } else if (motionEvent.getActionMasked() == 1 || motionEvent.getActionMasked() == 3) {
+            this.n = false;
+            c();
+            if (getParent() != null) {
+                getParent().requestDisallowInterceptTouchEvent(false);
+            }
+        }
+        return this.b.onTouchEvent(motionEvent);
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size;
-        int size2;
-        int i3 = this.r;
-        if (i3 == 0 || i3 == 1) {
-            int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
-            if (getParent() instanceof View) {
-                View view = (View) getParent();
-                size = (view.getMeasuredHeight() - view.getPaddingTop()) - view.getPaddingBottom();
-            } else {
-                size = View.MeasureSpec.getSize(i2);
-            }
-            if (size == 0) {
-                size = (pm.q.y - a.getCurrentActionBarHeight()) - pm.m;
-            }
-            super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec((int) (((pm.M(320.0f) - size) * this.a) + size), TLObject.FLAG_30));
-            return;
-        }
-        if (i3 != 2 && i3 != 3 && i3 != 4) {
-            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(166.0f), TLObject.FLAG_30));
-            return;
-        }
-        if (getParent() instanceof View) {
-            View view2 = (View) getParent();
-            size2 = view2.getMeasuredHeight();
-            if (view2.getPaddingTop() != 0) {
-                size2 -= pm.m;
-            }
+    public void setIdleAnimationEnabled(boolean z) {
+        this.h = z;
+        if (z) {
+            e();
         } else {
-            size2 = View.MeasureSpec.getSize(i2);
+            a();
         }
-        if (size2 == 0) {
-            size2 = (pm.q.y - a.getCurrentActionBarHeight()) - pm.m;
-        }
-        if (getParent() instanceof mn0) {
-            size2 -= ((mn0) getParent()).i3;
-        }
-        ArrayList arrayList = gg7.w1(this.w).s;
-        if (!arrayList.isEmpty()) {
-            size2 = qp8.C(50.0f, (arrayList.size() + (arrayList.size() * pm.M(72.0f))) - 1, size2);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
     }
 
-    public void setOnUtyanAnimationEndListener(Runnable runnable) {
-        this.b = runnable;
+    public void setPaused(boolean z) {
+        this.f = z;
+        Choreographer.getInstance().removeFrameCallback(this);
+        this.J = 0L;
+        if (z) {
+            a();
+        } else {
+            if (!this.e || this.r) {
+                return;
+            }
+            e();
+            Choreographer.getInstance().postFrameCallback(this);
+        }
     }
 
-    public void setOnUtyanAnimationUpdateListener(au2 au2Var) {
-        this.c = au2Var;
+    public void setRenderScale(float f) {
+        float max = Math.max(1.0f, Math.min(this.N, f));
+        if (this.M == max) {
+            return;
+        }
+        this.M = max;
+        this.a.h = max / this.N;
+    }
+
+    public void setStarParticlesView(ita itaVar) {
+        this.c = itaVar;
+    }
+
+    @Override // android.opengl.GLSurfaceView, android.view.SurfaceHolder.Callback
+    public final void surfaceCreated(SurfaceHolder surfaceHolder) {
+        this.I++;
+        this.H = false;
+        this.y = false;
+        this.s = false;
+        super.surfaceCreated(surfaceHolder);
+    }
+
+    @Override // android.opengl.GLSurfaceView, android.view.SurfaceHolder.Callback
+    public final void surfaceDestroyed(SurfaceHolder surfaceHolder) {
+        ArrayList arrayList;
+        this.I++;
+        this.H = false;
+        this.y = false;
+        this.s = false;
+        super.surfaceDestroyed(surfaceHolder);
+        synchronized (this.L) {
+            arrayList = new ArrayList(this.L);
+        }
+        b(arrayList);
+    }
+
+    @Override // android.opengl.GLSurfaceView, android.view.SurfaceHolder.Callback2
+    public final void surfaceRedrawNeededAsync(SurfaceHolder surfaceHolder, Runnable runnable) {
+        ArrayList arrayList;
+        synchronized (this.L) {
+            this.L.add(new ps2(runnable, (byte) 1));
+            arrayList = new ArrayList(this.L);
+        }
+        super.surfaceRedrawNeededAsync(surfaceHolder, new fe3(this, arrayList, (byte) 13));
     }
 }

@@ -5,30 +5,24 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final class eme extends TLMethod {
-    public int album_id;
-    public int limit;
-    public int offset;
-    public h4c peer;
+    public String title;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return itd.a(inputSerializedData, i, z);
+        return (ctd) TLObject.TLdeserialize("stickers.suggestedShortName", -2046910401 != i ? null : new ctd(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "stories.getAlbumStories";
+        return "stickers.suggestShortName";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1400869535);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.album_id);
-        outputSerializedData.writeInt32(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(1303364867);
+        outputSerializedData.writeString(this.title);
     }
 }

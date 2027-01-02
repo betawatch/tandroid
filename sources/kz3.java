@@ -1,36 +1,19 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.List;
+import android.widget.EditText;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class kz3 implements Runnable {
-    public final ArrayList a;
-    public final byte b;
+public final class kz3 extends wx3 {
+    public final WeakReference a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public kz3(List list, int i, Throwable th) {
-        e7i.a(list, "initCallbacks cannot be null");
-        this.a = new ArrayList(list);
-        this.b = i;
+    public kz3(EditText editText) {
+        this.a = new WeakReference(editText);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        if (this.b != 1) {
-            while (i < size) {
-                ((jz3) arrayList.get(i)).getClass();
-                i++;
-            }
-        } else {
-            while (i < size) {
-                ((jz3) arrayList.get(i)).a();
-                i++;
-            }
-        }
+    @Override // wx3
+    public final void a() {
+        lz3.a((EditText) this.a.get(), 1);
     }
 }

@@ -1,40 +1,34 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
 public final class mme extends TLMethod {
-    public ArrayList<Integer> id;
-    public h4c peer;
+    public int album_id;
+    public int limit;
+    public int offset;
+    public r2c peer;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        ktd ktdVar;
-        if (-560009955 != i) {
-            ktdVar = null;
-        } else {
-            ktdVar = new ktd();
-            ktdVar.views = new ArrayList<>();
-            ktdVar.users = new ArrayList<>();
-        }
-        return (ktd) TLObject.TLdeserialize("stories.storyViews", ktdVar, inputSerializedData, i, z);
+        return ntd.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "stories.getStoriesViews";
+        return "stories.getAlbumStories";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(685862088);
+        outputSerializedData.writeInt32(-1400869535);
         this.peer.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.id);
+        outputSerializedData.writeInt32(this.album_id);
+        outputSerializedData.writeInt32(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

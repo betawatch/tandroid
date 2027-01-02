@@ -1,52 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class lfb {
-    public m8f b;
-    public y94 c;
-    public jx7 d;
-    public long e;
-    public long f;
-    public long g;
-    public byte h;
-    public int i;
-    public long k;
-    public boolean l;
-    public boolean m;
-    public final hx7 a = new hx7();
-    public xc9 j = new xc9((byte) 12, false);
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-    public void a(long j) {
-        this.g = j;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class lfb extends TLObject {
+    public efb bot;
+    public ArrayList<w8d> users;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "attachMenuBotsBot";
     }
 
-    public long b(h48 h48Var) {
-        byte[] bArr = h48Var.a;
-        if (bArr[0] != -1) {
-            return -1L;
-        }
-        int i = (bArr[2] & 255) >> 4;
-        if (i == 6 || i == 7) {
-            h48Var.O(4);
-            h48Var.I();
-        }
-        int b = bxh.b(i, h48Var);
-        h48Var.N(0);
-        return b;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.bot = efb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.users = Vector.deserialize(inputSerializedData, new fce((byte) 20), z);
     }
 
-    public abstract boolean c(h48 h48Var, long j, xc9 xc9Var);
-
-    public void d(boolean z) {
-        if (z) {
-            this.j = new xc9((byte) 12, false);
-            this.f = 0L;
-            this.h = (byte) 0;
-        } else {
-            this.h = (byte) 1;
-        }
-        this.e = -1L;
-        this.g = 0L;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1816172929);
+        this.bot.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

@@ -1,17 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class sa9 {
-    public final /* synthetic */ vz6 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
 
-    public /* synthetic */ sa9(vz6 vz6Var, int i, int i2, boolean z) {
-        this.a = vz6Var;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class sa9 {
+    public final HashMap a;
+
+    public sa9(byte b) {
+        switch (b) {
+            case 2:
+                this.a = new HashMap();
+                break;
+            case 3:
+                this.a = new HashMap();
+                break;
+            default:
+                this.a = new HashMap();
+                break;
+        }
+    }
+
+    public final void a(Runnable runnable) {
+        Runnable runnable2 = (Runnable) this.a.remove(runnable);
+        if (runnable2 != null) {
+            pm.r(runnable2);
+        }
+    }
+
+    public final void b() {
+        HashMap hashMap = this.a;
+        Iterator it = hashMap.entrySet().iterator();
+        while (it.hasNext()) {
+            pm.r((Runnable) ((Map.Entry) it.next()).getValue());
+        }
+        hashMap.clear();
+    }
+
+    public sa9(Set set) {
+        this.a = new HashMap();
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            ra9 ra9Var = (ra9) it.next();
+            HashMap hashMap = this.a;
+            ra9Var.getClass();
+            hashMap.put(r43.class, ra9Var.a);
+        }
     }
 }

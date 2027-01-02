@@ -5,26 +5,28 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class rzd extends TLMethod {
-    public String key;
-    public String provider;
+    public qzb file;
+    public String file_name;
+    public String mime_type;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return agd.a(inputSerializedData, i, z);
+        return dsb.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "agent.connect";
+        return "account.uploadRingtone";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-14388756);
-        outputSerializedData.writeString(this.provider);
-        outputSerializedData.writeString(this.key);
+        outputSerializedData.writeInt32(-2095414366);
+        this.file.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.file_name);
+        outputSerializedData.writeString(this.mime_type);
     }
 }

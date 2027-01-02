@@ -21,27 +21,27 @@ import java.util.concurrent.TimeUnit;
 import java.util.zip.ZipFile;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public class WidgetEngineService extends Service {
     public static volatile String b;
     public static String c;
-    public static final ThreadPoolExecutor d = new ThreadPoolExecutor(1, 1, 0, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), new u40((byte) 11));
+    public static final ThreadPoolExecutor d = new ThreadPoolExecutor(1, 1, 0, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), new t40((byte) 11));
     public static volatile boolean e;
     public static boolean f;
     public static volatile boolean h;
     public final n a = new n(this);
 
-    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+    /* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
     public static final class Forked extends WidgetEngineService {
     }
 
-    public static byte[] c(gpf gpfVar, String str) {
+    public static byte[] c(epf epfVar, String str) {
         if (str.contains("..") || str.startsWith("/")) {
-            qf6.j("Invalid bundle path");
+            ld6.l("Invalid bundle path");
             return null;
         }
-        InputStream b2 = gpfVar.b("WidgetJS/".concat(str));
+        InputStream b2 = epfVar.b("WidgetJS/".concat(str));
         try {
             ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
             byte[] bArr = new byte[TLObject.FLAG_14];
@@ -104,12 +104,12 @@ public class WidgetEngineService extends Service {
     public static void f(String str) {
         SystemClock.uptimeMillis();
         if (!WidgetSandboxNative.available()) {
-            une.b("libtwidget is missing");
+            fce.b("libtwidget is missing");
             return;
         }
         ZipFile zipFile = new ZipFile(str);
         try {
-            g(new gpf(zipFile, (byte) 10));
+            g(new epf(zipFile, (byte) 10));
             zipFile.close();
             String[] strArr = {"WidgetEngineBackend", "WidgetSandboxBackend", "WidgetSandboxIntl", "WidgetPng", "IWidgetEngine$Stub", "IWidgetEngineCallback$Stub$Proxy"};
             for (int i = 0; i < 6; i++) {
@@ -125,10 +125,10 @@ public class WidgetEngineService extends Service {
     /* JADX INFO: Access modifiers changed from: private */
     public static native void fileGate(IBinder iBinder);
 
-    public static synchronized String g(gpf gpfVar) {
+    public static synchronized String g(epf epfVar) {
         String[] strArr;
         int i;
-        gpf gpfVar2 = gpfVar;
+        epf epfVar2 = epfVar;
         synchronized (WidgetEngineService.class) {
             String str = c;
             if (str != null) {
@@ -136,9 +136,9 @@ public class WidgetEngineService extends Service {
             }
             try {
                 try {
-                    InputStream b2 = gpfVar2.b("manifest.txt");
+                    InputStream b2 = epfVar2.b("manifest.txt");
                     try {
-                        String a = cag.a(b2);
+                        String a = x9g.a(b2);
                         b2.close();
                         String[] split = a.split("\n");
                         int length = split.length;
@@ -153,7 +153,7 @@ public class WidgetEngineService extends Service {
                                 i = length;
                             } else {
                                 String[] split2 = str2.split(" ", 2);
-                                byte[] c2 = c(gpfVar2, split2[1]);
+                                byte[] c2 = c(epfVar2, split2[1]);
                                 StringBuilder sb = new StringBuilder();
                                 byte[] digest = MessageDigest.getInstance("SHA-256").digest(c2);
                                 int length2 = digest.length;
@@ -184,7 +184,7 @@ public class WidgetEngineService extends Service {
                                 }
                             }
                             i2++;
-                            gpfVar2 = gpfVar;
+                            epfVar2 = epfVar;
                             split = strArr;
                             length = i;
                         }
@@ -225,10 +225,10 @@ public class WidgetEngineService extends Service {
                 f = true;
                 h = !z;
                 SystemClock.uptimeMillis();
-                lrg.a();
+                erg.a();
                 d.prestartCoreThread();
                 try {
-                    g(new gpf(assets, (byte) 11));
+                    g(new epf(assets, (byte) 11));
                 } catch (RuntimeException e2) {
                     Log.e("WidgetEngine", "bundles", e2);
                 }

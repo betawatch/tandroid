@@ -1,217 +1,244 @@
 // default package
 
+import android.util.Log;
+import java.io.BufferedWriter;
+import java.io.Closeable;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.OutputStreamWriter;
+import java.nio.charset.Charset;
 import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLitePreparedStatement;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class pg7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wi7 b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ boolean d;
+public final class pg7 {
+    public static final Charset b = Charset.forName("UTF-8");
+    public final ee4 a;
 
-    public /* synthetic */ pg7(wi7 wi7Var, boolean z, ArrayList arrayList) {
-        this.a = (byte) 2;
-        this.b = wi7Var;
-        this.d = z;
-        this.c = arrayList;
+    public pg7(ee4 ee4Var) {
+        this.a = ee4Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:100:0x0067  */
-    /* JADX WARN: Removed duplicated region for block: B:103:? A[RETURN, SYNTHETIC] */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        Exception e;
-        SQLiteDatabase sQLiteDatabase;
-        byte b = this.a;
-        int i = 0;
-        SQLitePreparedStatement sQLitePreparedStatement = null;
-        ArrayList arrayList = this.c;
-        boolean z = this.d;
-        wi7 wi7Var = this.b;
-        switch (b) {
-            case 0:
-                wi7Var.getClass();
-                try {
-                    try {
-                        if (z) {
-                            wi7Var.b.beginTransaction();
-                            SQLitePreparedStatement executeFast = wi7Var.b.executeFast("UPDATE users SET status = ? WHERE uid = ?");
-                            try {
-                                int size = arrayList.size();
-                                for (int i2 = 0; i2 < size; i2++) {
-                                    s8d s8dVar = (s8d) arrayList.get(i2);
-                                    executeFast.requery();
-                                    t9d t9dVar = s8dVar.status;
-                                    if (t9dVar != null) {
-                                        executeFast.bindInteger(1, t9dVar.expires);
-                                    } else {
-                                        executeFast.bindInteger(1, 0);
-                                    }
-                                    executeFast.bindLong(2, s8dVar.id);
-                                    executeFast.step();
-                                }
-                                executeFast.dispose();
-                                wi7Var.b.commitTransaction();
-                            } catch (Exception e2) {
-                                e = e2;
-                                sQLitePreparedStatement = executeFast;
-                                wi7Var.p(e, true);
-                                SQLiteDatabase sQLiteDatabase2 = wi7Var.b;
-                                if (sQLiteDatabase2 != null) {
-                                    sQLiteDatabase2.commitTransaction();
-                                }
-                                if (sQLitePreparedStatement != null) {
-                                    sQLitePreparedStatement.dispose();
-                                    return;
-                                }
-                                return;
-                            } catch (Throwable th) {
-                                th = th;
-                                sQLitePreparedStatement = executeFast;
-                                SQLiteDatabase sQLiteDatabase3 = wi7Var.b;
-                                if (sQLiteDatabase3 != null) {
-                                    sQLiteDatabase3.commitTransaction();
-                                }
-                                if (sQLitePreparedStatement != null) {
-                                    sQLitePreparedStatement.dispose();
-                                }
-                                throw th;
-                            }
-                        } else {
-                            ArrayList arrayList2 = new ArrayList();
-                            bm6 bm6Var = new bm6();
-                            int size2 = arrayList.size();
-                            for (int i3 = 0; i3 < size2; i3++) {
-                                s8d s8dVar2 = (s8d) arrayList.get(i3);
-                                arrayList2.add(Long.valueOf(s8dVar2.id));
-                                bm6Var.k(s8dVar2.id, s8dVar2);
-                            }
-                            ArrayList arrayList3 = new ArrayList();
-                            wi7Var.o0(arrayList2, arrayList3, false);
-                            int size3 = arrayList3.size();
-                            while (i < size3) {
-                                s8d s8dVar3 = (s8d) arrayList3.get(i);
-                                s8d s8dVar4 = (s8d) bm6Var.f(s8dVar3.id);
-                                if (s8dVar4 != null) {
-                                    if (s8dVar4.first_name == null || s8dVar4.last_name == null) {
-                                        q9d q9dVar = s8dVar4.photo;
-                                        if (q9dVar != null) {
-                                            s8dVar3.photo = q9dVar;
-                                        } else {
-                                            String str = s8dVar4.phone;
-                                            if (str != null) {
-                                                s8dVar3.phone = str;
-                                            }
-                                        }
-                                    } else {
-                                        if (!iif.y(s8dVar3)) {
-                                            s8dVar3.first_name = s8dVar4.first_name;
-                                            s8dVar3.last_name = s8dVar4.last_name;
-                                        }
-                                        s8dVar3.username = s8dVar4.username;
-                                    }
-                                }
-                                i++;
-                            }
-                            if (!arrayList3.isEmpty()) {
-                                wi7Var.b.beginTransaction();
-                                wi7Var.u1(arrayList3);
-                                wi7Var.b.commitTransaction();
-                            }
-                        }
-                        SQLiteDatabase sQLiteDatabase4 = wi7Var.b;
-                        if (sQLiteDatabase4 != null) {
-                            sQLiteDatabase4.commitTransaction();
-                            return;
-                        }
-                        return;
-                    } catch (Exception e3) {
-                        e = e3;
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                }
-                break;
-            case 1:
-                wi7Var.m1(arrayList, z);
-                return;
-            default:
-                try {
-                    if (z) {
-                        try {
-                            wi7Var.b.executeFast("DELETE FROM contacts WHERE 1").stepThis().dispose();
-                        } catch (Exception e4) {
-                            e = e4;
-                            wi7Var.p(e, true);
-                            if (sQLitePreparedStatement != null) {
-                                sQLitePreparedStatement.dispose();
-                            }
-                            sQLiteDatabase = wi7Var.b;
-                            if (sQLiteDatabase == null) {
-                                return;
-                            }
-                            sQLiteDatabase.commitTransaction();
-                            return;
-                        }
-                    }
-                    wi7Var.b.beginTransaction();
-                    SQLitePreparedStatement executeFast2 = wi7Var.b.executeFast("REPLACE INTO contacts VALUES(?, ?)");
-                    while (i < arrayList.size()) {
-                        try {
-                            jub jubVar = (jub) arrayList.get(i);
-                            executeFast2.requery();
-                            executeFast2.bindLong(1, jubVar.user_id);
-                            executeFast2.bindInteger(2, jubVar.mutual ? 1 : 0);
-                            executeFast2.step();
-                            i++;
-                        } catch (Exception e5) {
-                            sQLitePreparedStatement = executeFast2;
-                            e = e5;
-                            wi7Var.p(e, true);
-                            if (sQLitePreparedStatement != null) {
-                            }
-                            sQLiteDatabase = wi7Var.b;
-                            if (sQLiteDatabase == null) {
-                            }
-                            sQLiteDatabase.commitTransaction();
-                            return;
-                        } catch (Throwable th3) {
-                            sQLitePreparedStatement = executeFast2;
-                            th = th3;
-                            if (sQLitePreparedStatement != null) {
-                                sQLitePreparedStatement.dispose();
-                            }
-                            SQLiteDatabase sQLiteDatabase5 = wi7Var.b;
-                            if (sQLiteDatabase5 != null) {
-                                sQLiteDatabase5.commitTransaction();
-                            }
-                            throw th;
-                        }
-                    }
-                    executeFast2.dispose();
-                    wi7Var.b.commitTransaction();
-                    sQLiteDatabase = wi7Var.b;
-                    if (sQLiteDatabase == null) {
-                        return;
-                    }
-                    sQLiteDatabase.commitTransaction();
-                    return;
-                } catch (Throwable th4) {
-                    th = th4;
-                }
+    public static HashMap a(String str) {
+        JSONObject jSONObject = new JSONObject(str);
+        HashMap hashMap = new HashMap();
+        Iterator<String> keys = jSONObject.keys();
+        while (keys.hasNext()) {
+            String next = keys.next();
+            String str2 = null;
+            if (!jSONObject.isNull(next)) {
+                str2 = jSONObject.optString(next, null);
+            }
+            hashMap.put(next, str2);
+        }
+        return hashMap;
+    }
+
+    public static ArrayList b(String str) {
+        JSONArray jSONArray = new JSONObject(str).getJSONArray("rolloutsState");
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < jSONArray.length(); i++) {
+            String string = jSONArray.getString(i);
+            try {
+                arrayList.add(lm9.a(string));
+            } catch (Exception e) {
+                Log.w("FirebaseCrashlytics", "Failed de-serializing rollouts state. " + string, e);
+            }
+        }
+        return arrayList;
+    }
+
+    public static String e(List list) {
+        HashMap hashMap = new HashMap();
+        JSONArray jSONArray = new JSONArray();
+        for (int i = 0; i < list.size(); i++) {
+            try {
+                jSONArray.put(new JSONObject(lm9.a.X(list.get(i))));
+            } catch (JSONException e) {
+                Log.w("FirebaseCrashlytics", "Exception parsing rollout assignment!", e);
+            }
+        }
+        hashMap.put("rolloutsState", jSONArray);
+        return new JSONObject(hashMap).toString();
+    }
+
+    public static void f(File file) {
+        if (file.exists() && file.delete()) {
+            Log.i("FirebaseCrashlytics", "Deleted corrupt file: " + file.getAbsolutePath(), null);
         }
     }
 
-    public /* synthetic */ pg7(wi7 wi7Var, ArrayList arrayList, boolean z, byte b) {
-        this.a = b;
-        this.b = wi7Var;
-        this.c = arrayList;
-        this.d = z;
+    public static void g(File file, String str) {
+        if (file.exists() && file.delete()) {
+            Log.i("FirebaseCrashlytics", tm6.q("Deleted corrupt file: ", file.getAbsolutePath(), "\nReason: ", str), null);
+        }
+    }
+
+    public final Map c(String str, boolean z) {
+        FileInputStream fileInputStream;
+        Exception e;
+        ee4 ee4Var = this.a;
+        File b2 = z ? ee4Var.b(str, "internal-keys") : ee4Var.b(str, "keys");
+        if (!b2.exists() || b2.length() == 0) {
+            g(b2, "The file has a length of zero for session: " + str);
+            return Collections.EMPTY_MAP;
+        }
+        FileInputStream fileInputStream2 = null;
+        try {
+            fileInputStream = new FileInputStream(b2);
+            try {
+                try {
+                    HashMap a = a(vm2.l(fileInputStream));
+                    vm2.b(fileInputStream, "Failed to close user metadata file.");
+                    return a;
+                } catch (Exception e2) {
+                    e = e2;
+                    Log.w("FirebaseCrashlytics", "Error deserializing user metadata.", e);
+                    f(b2);
+                    vm2.b(fileInputStream, "Failed to close user metadata file.");
+                    return Collections.EMPTY_MAP;
+                }
+            } catch (Throwable th) {
+                th = th;
+                fileInputStream2 = fileInputStream;
+                vm2.b(fileInputStream2, "Failed to close user metadata file.");
+                throw th;
+            }
+        } catch (Exception e3) {
+            fileInputStream = null;
+            e = e3;
+        } catch (Throwable th2) {
+            th = th2;
+            vm2.b(fileInputStream2, "Failed to close user metadata file.");
+            throw th;
+        }
+    }
+
+    /* JADX WARN: Type inference failed for: r2v2, types: [int] */
+    public final String d(String str) {
+        FileInputStream fileInputStream;
+        File b2 = this.a.b(str, "user-data");
+        Closeable closeable = null;
+        if (b2.exists()) {
+            ?? r2 = (b2.length() > 0L ? 1 : (b2.length() == 0L ? 0 : -1));
+            try {
+                if (r2 != 0) {
+                    try {
+                        fileInputStream = new FileInputStream(b2);
+                        try {
+                            JSONObject jSONObject = new JSONObject(vm2.l(fileInputStream));
+                            String optString = !jSONObject.isNull("userId") ? jSONObject.optString("userId", null) : null;
+                            String str2 = "Loaded userId " + optString + " for session " + str;
+                            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                                Log.d("FirebaseCrashlytics", str2, null);
+                            }
+                            vm2.b(fileInputStream, "Failed to close user metadata file.");
+                            return optString;
+                        } catch (Exception e) {
+                            e = e;
+                            Log.w("FirebaseCrashlytics", "Error deserializing user metadata.", e);
+                            f(b2);
+                            vm2.b(fileInputStream, "Failed to close user metadata file.");
+                            return null;
+                        }
+                    } catch (Exception e2) {
+                        e = e2;
+                        fileInputStream = null;
+                    } catch (Throwable th) {
+                        th = th;
+                        vm2.b(closeable, "Failed to close user metadata file.");
+                        throw th;
+                    }
+                }
+            } catch (Throwable th2) {
+                th = th2;
+                closeable = r2;
+            }
+        }
+        String i = b50.i("No userId set for session ", str);
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", i, null);
+        }
+        f(b2);
+        return null;
+    }
+
+    public final void h(String str, Map map, boolean z) {
+        BufferedWriter bufferedWriter;
+        Exception e;
+        ee4 ee4Var = this.a;
+        File b2 = z ? ee4Var.b(str, "internal-keys") : ee4Var.b(str, "keys");
+        BufferedWriter bufferedWriter2 = null;
+        try {
+            String jSONObject = new JSONObject(map).toString();
+            bufferedWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(b2), b));
+            try {
+                try {
+                    bufferedWriter.write(jSONObject);
+                    bufferedWriter.flush();
+                } catch (Exception e2) {
+                    e = e2;
+                    Log.w("FirebaseCrashlytics", "Error serializing key/value metadata.", e);
+                    f(b2);
+                    vm2.b(bufferedWriter, "Failed to close key/value metadata file.");
+                }
+            } catch (Throwable th) {
+                th = th;
+                bufferedWriter2 = bufferedWriter;
+                vm2.b(bufferedWriter2, "Failed to close key/value metadata file.");
+                throw th;
+            }
+        } catch (Exception e3) {
+            bufferedWriter = null;
+            e = e3;
+        } catch (Throwable th2) {
+            th = th2;
+            vm2.b(bufferedWriter2, "Failed to close key/value metadata file.");
+            throw th;
+        }
+        vm2.b(bufferedWriter, "Failed to close key/value metadata file.");
+    }
+
+    public final void i(String str, String str2) {
+        String obj;
+        BufferedWriter bufferedWriter;
+        File b2 = this.a.b(str, "user-data");
+        BufferedWriter bufferedWriter2 = null;
+        try {
+            try {
+                og7 og7Var = new og7();
+                og7Var.put("userId", str2);
+                obj = og7Var.toString();
+                bufferedWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(b2), b));
+            } catch (Throwable th) {
+                th = th;
+            }
+        } catch (Exception e) {
+            e = e;
+        }
+        try {
+            bufferedWriter.write(obj);
+            bufferedWriter.flush();
+            vm2.b(bufferedWriter, "Failed to close user metadata file.");
+        } catch (Exception e2) {
+            e = e2;
+            bufferedWriter2 = bufferedWriter;
+            Log.w("FirebaseCrashlytics", "Error serializing user metadata.", e);
+            vm2.b(bufferedWriter2, "Failed to close user metadata file.");
+        } catch (Throwable th2) {
+            th = th2;
+            bufferedWriter2 = bufferedWriter;
+            vm2.b(bufferedWriter2, "Failed to close user metadata file.");
+            throw th;
+        }
     }
 }

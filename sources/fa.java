@@ -3,7 +3,7 @@
 import android.net.Uri;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class fa {
     public static final String h;
@@ -20,14 +20,14 @@ public final class fa {
     public static final String s;
     public final int a;
     public final Uri[] b;
-    public final ww6[] c;
+    public final pu6[] c;
     public final int[] d;
     public final long[] e;
     public final String[] f;
     public final ga[] g;
 
     static {
-        String str = pjf.a;
+        String str = ojf.a;
         h = "0";
         i = "1";
         j = "2";
@@ -42,16 +42,16 @@ public final class fa {
         s = "b";
     }
 
-    public fa(int i2, int[] iArr, ww6[] ww6VarArr, long[] jArr, String[] strArr, ga[] gaVarArr) {
+    public fa(int i2, int[] iArr, pu6[] pu6VarArr, long[] jArr, String[] strArr, ga[] gaVarArr) {
         Uri uri;
         int i3 = 0;
-        a7i.f(iArr.length == ww6VarArr.length);
-        a7i.f(iArr.length == gaVarArr.length);
+        d7i.f(iArr.length == pu6VarArr.length);
+        d7i.f(iArr.length == gaVarArr.length);
         this.a = i2;
         this.d = iArr;
-        this.c = ww6VarArr;
+        this.c = pu6VarArr;
         this.e = jArr;
-        this.b = new Uri[ww6VarArr.length];
+        this.b = new Uri[pu6VarArr.length];
         while (true) {
             Uri[] uriArr = this.b;
             if (i3 >= uriArr.length) {
@@ -59,13 +59,13 @@ public final class fa {
                 this.g = gaVarArr;
                 return;
             }
-            ww6 ww6Var = ww6VarArr[i3];
-            if (ww6Var == null) {
+            pu6 pu6Var = pu6VarArr[i3];
+            if (pu6Var == null) {
                 uri = null;
             } else {
-                sw6 sw6Var = ww6Var.b;
-                sw6Var.getClass();
-                uri = sw6Var.a;
+                ku6 ku6Var = pu6Var.b;
+                ku6Var.getClass();
+                uri = ku6Var.a;
             }
             uriArr[i3] = uri;
             i3++;

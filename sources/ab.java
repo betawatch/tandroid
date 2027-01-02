@@ -8,48 +8,48 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final class ab extends zef {
+public final class ab extends yef {
     public static final /* synthetic */ int b = 0;
 
     static {
-        zef.h(new ab());
+        yef.h(new ab());
     }
 
-    @Override // zef
-    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+    @Override // yef
+    public final void b(View view, zef zefVar, boolean z, jgf jgfVar, ogf ogfVar) {
         bb bbVar = (bb) view;
-        if (affVar.H == null) {
-            bbVar.setAsShowMore((ib) affVar.I);
+        if (zefVar.H == null) {
+            bbVar.setAsShowMore((ib) zefVar.I);
             return;
         }
-        int i = affVar.A;
-        String charSequence = affVar.m.toString();
-        View.OnClickListener onClickListener = affVar.E;
-        ib ibVar = (ib) affVar.I;
+        int i = zefVar.A;
+        String charSequence = zefVar.m.toString();
+        View.OnClickListener onClickListener = zefVar.E;
+        ib ibVar = (ib) zefVar.I;
         ImageView imageView = bbVar.a;
         imageView.setVisibility(0);
         int i2 = ibVar.J;
         int i3 = ibVar.L;
         TextView textView = bbVar.b;
         textView.setTextColor(i3);
-        int q1 = ave.q1(0.6f, i3);
+        int q1 = eve.q1(0.6f, i3);
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
         imageView.setColorFilter(new PorterDuffColorFilter(q1, mode));
         ImageView imageView2 = bbVar.c;
-        imageView2.setColorFilter(new PorterDuffColorFilter(ave.q1(0.6f, i3), mode));
-        imageView2.setBackground(ave.X(0, ave.q1(0.15f, i3), pm.M(4.0f), pm.M(4.0f)));
+        imageView2.setColorFilter(new PorterDuffColorFilter(eve.q1(0.6f, i3), mode));
+        imageView2.setBackground(eve.X(0, eve.q1(0.15f, i3), pm.M(4.0f), pm.M(4.0f)));
         imageView.setImageResource(i == 0 ? R.drawable.msg_clear_recent : R.drawable.msg_search);
         textView.setText(charSequence);
         imageView2.setOnClickListener(onClickListener);
-        bbVar.d.setColor(ave.q1(0.1f, ibVar.L));
+        bbVar.d.setColor(eve.q1(0.1f, ibVar.L));
         bbVar.e = z;
         bbVar.setWillNotDraw(!z);
     }
 
-    @Override // zef
-    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+    @Override // yef
+    public final View d(Context context, a89 a89Var, int i, ave aveVar) {
         return new bb(context);
     }
 }

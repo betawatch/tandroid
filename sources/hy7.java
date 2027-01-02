@@ -1,55 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hy7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ly7 b;
+import android.view.ViewGroup;
 
-    public /* synthetic */ hy7(ly7 ly7Var, byte b) {
-        this.a = b;
-        this.b = ly7Var;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class hy7 extends z79 {
+    public u27 c;
+    public Integer d;
+    public wb e;
+    public boolean f;
+    public int h;
+
+    @Override // z79
+    public final boolean D(z89 z89Var) {
+        if (z89Var.b() == 0) {
+            return false;
+        }
+        return this.c.D(z89Var);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ly7 ly7Var = this.b;
-        switch (b) {
-            case 0:
-                if (ly7Var.j2) {
-                    ly7Var.j2 = false;
-                    ly7Var.b2.setLoading(false);
-                    ly7Var.W0();
-                    break;
-                }
-                break;
-            case 1:
-                if (!ly7Var.h2) {
-                    ly7Var.h2 = true;
-                    ly7Var.g2 = false;
-                    ly7Var.f2 = false;
-                    ly7Var.dismiss();
-                    Runnable runnable = ly7Var.q2;
-                    if (runnable != null) {
-                        runnable.run();
-                    }
-                }
-                if (!ly7Var.i2) {
-                    ly7Var.i2 = true;
-                    Runnable runnable2 = ly7Var.s2;
-                    if (runnable2 != null) {
-                        runnable2.run();
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                ly7Var.V0();
-                break;
-            default:
-                ly7Var.dismiss();
-                break;
+    @Override // d89
+    public final int b() {
+        u27 u27Var = this.c;
+        int K = u27Var.K();
+        u27Var.Q0 = K;
+        return K + 1;
+    }
+
+    @Override // d89
+    public final int d(int i) {
+        if (i == 0) {
+            return -983904;
         }
+        return this.c.d(i - 1);
+    }
+
+    @Override // d89
+    public final void t(z89 z89Var, int i) {
+        if (i > 0) {
+            this.c.t(z89Var, i - 1);
+        }
+    }
+
+    @Override // d89
+    public final z89 x(ViewGroup viewGroup, int i) {
+        if (i != -983904) {
+            return this.c.x(viewGroup, i);
+        }
+        wb wbVar = new wb((byte) 25, viewGroup.getContext(), this);
+        this.e = wbVar;
+        return new k79(wbVar);
     }
 }

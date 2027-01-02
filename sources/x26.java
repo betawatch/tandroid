@@ -1,117 +1,73 @@
 // default package
 
-import android.os.SystemClock;
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.Task;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicReference;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class x26 implements v26 {
-    public final bbi a;
-    public final ibi b;
-    public final Executor c;
-    public final AtomicReference d;
-    public final CancellationTokenSource e = new CancellationTokenSource();
-    public final euh f;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class x26 implements xjf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public x26(pjh pjhVar, bbi bbiVar, Executor executor) {
-        this.a = bbiVar;
-        this.c = executor;
-        this.d = new AtomicReference(pjhVar);
-        pjhVar.getClass();
-        this.f = euh.b;
-        this.b = new ibi(xj7.c().b(), (byte) 0);
+    public /* synthetic */ x26(byte b, int i, Object obj, Object obj2, Object obj3, String str) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.f = obj3;
+        this.b = i;
+        this.c = str;
     }
 
-    public static final vth i() {
-        y6g y6gVar = new y6g((byte) 10);
-        y6gVar.b = Float.valueOf(-1.0f);
-        return new vth(y6gVar);
-    }
-
-    @Override // a08
-    public final sa4[] a() {
-        return this.f == euh.b ? b08.a : new sa4[]{b08.b};
-    }
-
-    @Override // v26, java.io.Closeable, java.lang.AutoCloseable
-    @cy7(m66.ON_DESTROY)
-    public void close() {
-        pjh pjhVar = (pjh) this.d.getAndSet(null);
-        if (pjhVar == null) {
-            return;
-        }
-        this.e.cancel();
-        pjhVar.t(this.c);
-        sca scaVar = new sca((byte) 24, false);
-        scaVar.d = this.f;
-        r7g r7gVar = new r7g();
-        r7gVar.b = i();
-        scaVar.e = new q1i(r7gVar);
-        yy yyVar = new yy(scaVar, 1);
-        bbi bbiVar = this.a;
-        Task task = bbiVar.e;
-        emg.a(1, new fe1(bbiVar, yyVar, suh.d, task.isSuccessful() ? (String) task.getResult() : j66.c.a(bbiVar.g), (byte) 3));
-    }
-
-    public final Task d(String str) {
-        z6i.i(str, "Text can not be null");
-        pjh pjhVar = (pjh) this.d.get();
-        z6i.j("LanguageIdentification has been closed", pjhVar != null);
-        return pjhVar.a(this.c, new w0h(this, pjhVar, str, !((AtomicBoolean) pjhVar.c).get(), (byte) 1), this.e.getToken());
-    }
-
-    public final Task e(String str) {
-        z6i.i(str, "Text can not be null");
-        pjh pjhVar = (pjh) this.d.get();
-        z6i.j("LanguageIdentification has been closed", pjhVar != null);
-        return pjhVar.a(this.c, new w0h(this, pjhVar, str, !((AtomicBoolean) pjhVar.c).get(), (byte) 0), this.e.getToken());
-    }
-
-    public final void f(long j, boolean z, g1i g1iVar, q0i q0iVar, kuh kuhVar) {
-        long elapsedRealtime = SystemClock.elapsedRealtime() - j;
-        bbi bbiVar = this.a;
-        suh suhVar = suh.b;
-        bbiVar.getClass();
-        long elapsedRealtime2 = SystemClock.elapsedRealtime();
-        HashMap hashMap = bbiVar.i;
-        if (hashMap.get(suhVar) == null || elapsedRealtime2 - ((Long) hashMap.get(suhVar)).longValue() > 30000) {
-            hashMap.put(suhVar, Long.valueOf(elapsedRealtime2));
-            r7g r7gVar = new r7g();
-            r7gVar.b = i();
-            qqf qqfVar = new qqf((byte) 22);
-            qqfVar.b = Long.valueOf(Long.MAX_VALUE & elapsedRealtime);
-            qqfVar.d = Boolean.valueOf(z);
-            qqfVar.c = kuhVar;
-            r7gVar.a = new ssh(qqfVar);
-            if (g1iVar != null) {
-                r7gVar.d = g1iVar;
-            }
-            if (q0iVar != null) {
-                r7gVar.c = q0iVar;
-            }
-            sca scaVar = new sca((byte) 24, false);
-            scaVar.d = this.f;
-            scaVar.e = new q1i(r7gVar);
-            yy yyVar = new yy(scaVar, 0);
-            Task task = bbiVar.e;
-            emg.a(1, new fe1(bbiVar, yyVar, suhVar, task.isSuccessful() ? (String) task.getResult() : j66.c.a(bbiVar.g), (byte) 3));
-        }
-        long currentTimeMillis = System.currentTimeMillis();
-        ibi ibiVar = this.b;
-        int i = this.f == euh.b ? 24603 : 24602;
-        short s = kuhVar.a;
-        long j2 = currentTimeMillis - elapsedRealtime;
-        synchronized (ibiVar) {
-            long elapsedRealtime3 = SystemClock.elapsedRealtime();
-            if (ibiVar.b.get() == -1 || elapsedRealtime3 - ibiVar.b.get() > 1800000) {
-                ibiVar.a.i(new fre(0, Arrays.asList(new pj7(i, s, 0, j2, currentTimeMillis, null, null, 0, -1)))).addOnFailureListener(new hh2(ibiVar, elapsedRealtime3, (byte) 13));
-            }
+    @Override // xjf
+    public final void a(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
+        switch (b) {
+            case 0:
+                LaunchActivity launchActivity = (LaunchActivity) obj4;
+                rd7 rd7Var = (rd7) obj3;
+                o11 o11Var = (o11) obj2;
+                Long l = (Long) obj;
+                String str = LaunchActivity.I1;
+                w8d b2 = (l == null || l.longValue() <= 0 || l.longValue() == Long.MAX_VALUE) ? null : rd7Var.b2(l);
+                int i = this.b;
+                if (b2 != null && !hif.D(b2)) {
+                    launchActivity.Y(i, b2, this.c, o11Var);
+                    break;
+                } else {
+                    if (o11Var != null) {
+                        o11Var.b();
+                    }
+                    if (b2 == null) {
+                        e R = LaunchActivity.R();
+                        if (R != null) {
+                            dja.u(null, 2131747670, d41.b0(R), null);
+                            break;
+                        }
+                    } else {
+                        launchActivity.n0(i, b2.id, null);
+                        break;
+                    }
+                }
+                break;
+            default:
+                Context context = (Context) obj3;
+                ave aveVar = (ave) obj2;
+                ArrayList arrayList = (ArrayList) obj;
+                ((boolean[]) obj4)[0] = false;
+                if (arrayList != null) {
+                    new mpa(context, aveVar, this.b, this.c, arrayList, false).show();
+                    break;
+                }
+                break;
         }
     }
 }

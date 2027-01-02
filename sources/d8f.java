@@ -1,38 +1,11 @@
 // default package
 
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.os.Trace;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class d8f {
-    public final int a;
-    public final qq4 b;
-    public boolean i;
-    public byte[] j;
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public final ArrayDeque f = new ArrayDeque();
-    public final ArrayDeque g = new ArrayDeque();
-    public final HashMap h = new HashMap();
-    public long k = -9223372036854775807L;
-
-    public d8f(int i, qq4 qq4Var) {
-        this.a = i;
-        this.b = qq4Var;
-    }
-
-    public final int a() {
-        qq4 qq4Var = this.b;
-        if (!rj7.i(qq4Var.t)) {
-            return 90000;
-        }
-        int i = qq4Var.P;
-        if (i != -1) {
-            return i;
-        }
-        return 48000;
+public abstract class d8f {
+    public static boolean a() {
+        return Trace.isEnabled();
     }
 }

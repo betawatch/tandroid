@@ -1,26 +1,28 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class u5d extends a2d {
-    public znc phone_call;
+public final class u5d extends e2d {
+    public ArrayList<emc> peers;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updatePhoneCall";
+        return "updatePeerLocated";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.phone_call = znc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.peers = Vector.deserialize(inputSerializedData, new j0d((byte) 4), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1425052898);
-        this.phone_call.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1263546448);
+        Vector.serialize(outputSerializedData, this.peers);
     }
 }

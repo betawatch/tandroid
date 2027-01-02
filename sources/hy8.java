@@ -1,68 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import j$.util.concurrent.ConcurrentHashMap;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class hy8 {
-    public final double[] a = new double[16];
-    public final double[] b = new double[16];
-    public final double[] c = new double[16];
-    public final double[] d = new double[16];
-    public final double[] e = new double[16];
-    public final double[] f = new double[16];
-    public final double[] g = new double[16];
-    public final double[] h = new double[16];
-    public final double[] i = new double[16];
-    public final double[] j = new double[16];
-    public final boolean[] k = new boolean[16];
-    public final boolean[] l = new boolean[16];
-    public final double[] m = new double[16];
-    public final double[] n = new double[16];
-    public boolean o;
-    public double p;
-    public double q;
-    public double r;
-    public double s;
-    public double t;
-    public double u;
-    public double v;
-    public long w;
+    public static final hy8 c = new hy8();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final yhg a = new yhg((byte) 1);
 
-    public hy8(long j) {
-        double a;
-        double d;
-        this.w = j;
-        for (int i = 0; i < 16; i++) {
-            double a2 = a() * 2.0d * 3.141592653589793d;
-            double sqrt = (Math.sqrt(a()) * 0.62d) + 0.15d;
-            boolean z = true;
-            boolean z2 = a() < 0.3d;
-            this.a[i] = Math.cos(a2) * sqrt;
-            this.b[i] = Math.sin(a2) * sqrt;
-            double[] dArr = this.e;
-            if (z2) {
-                a = a() * 0.03d;
-                d = 0.085d;
-            } else {
-                a = a() * 0.025d;
-                d = 0.055d;
-            }
-            dArr[i] = a + d;
-            this.f[i] = a() * 2.0d * 3.141592653589793d;
-            this.g[i] = (a() - 0.5d) * 0.9d;
-            this.h[i] = (a() - 0.5d) * 0.5d;
-            this.i[i] = (a() * 0.5d) + 0.5d;
-            this.k[i] = i % 3 != 0;
-            this.j[i] = z2 ? 1.3d : 0.9d;
-            boolean[] zArr = this.l;
-            if (i % 2 != 0) {
-                z = false;
-            }
-            zArr[i] = z;
+    public final yt9 a(Class cls) {
+        v74 v74Var;
+        yt9 w;
+        Class cls2;
+        ht5.a(cls, "messageType");
+        ConcurrentHashMap concurrentHashMap = this.b;
+        yt9 yt9Var = (yt9) concurrentHashMap.get(cls);
+        if (yt9Var != null) {
+            return yt9Var;
         }
-    }
-
-    public final double a() {
-        this.w = (this.w * 6364136223846793005L) + 1442695040888963407L;
-        return (r0 >>> 11) / 9.007199254740992E15d;
+        Class cls3 = bu9.a;
+        if (!sv4.class.isAssignableFrom(cls) && (cls2 = bu9.a) != null && !cls2.isAssignableFrom(cls)) {
+            ld6.l("Message classes must extend GeneratedMessage or GeneratedMessageLite");
+            return null;
+        }
+        h49 a = ((vl6) this.a.b).a(cls);
+        if ((a.d & 2) == 2) {
+            if (sv4.class.isAssignableFrom(cls)) {
+                w = new i77(bu9.c, w74.a, a.a);
+            } else {
+                rgf rgfVar = bu9.b;
+                v74 v74Var2 = w74.b;
+                if (v74Var2 == null) {
+                    fce.b("Protobuf runtime is not correctly loaded.");
+                    return null;
+                }
+                w = new i77(rgfVar, v74Var2, a.a);
+            }
+        } else if (sv4.class.isAssignableFrom(cls)) {
+            w = n67.w(a, zm7.b, q86.b, bu9.c, qm8.F(a.a()) != 1 ? w74.a : null, bm6.b);
+        } else {
+            ym7 ym7Var = zm7.a;
+            p86 p86Var = q86.a;
+            rgf rgfVar2 = bu9.b;
+            if (qm8.F(a.a()) != 1) {
+                v74 v74Var3 = w74.b;
+                if (v74Var3 == null) {
+                    fce.b("Protobuf runtime is not correctly loaded.");
+                    return null;
+                }
+                v74Var = v74Var3;
+            } else {
+                v74Var = null;
+            }
+            w = n67.w(a, ym7Var, p86Var, rgfVar2, v74Var, bm6.a);
+        }
+        yt9 yt9Var2 = (yt9) concurrentHashMap.putIfAbsent(cls, w);
+        return yt9Var2 != null ? yt9Var2 : w;
     }
 }

@@ -1,57 +1,108 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.GradientDrawable;
-import android.view.GestureDetector;
-import android.view.animation.OvershootInterpolator;
-import android.widget.Scroller;
-import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class v7a extends e7a {
-    public final /* synthetic */ efb R;
-    public final /* synthetic */ b8a S;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class v7a implements u7a, z81 {
+    public final u7a a;
+    public final String b;
+    public final Set c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v7a(b8a b8aVar, efb efbVar, Context context) {
-        super(context);
-        this.S = b8aVar;
-        this.R = efbVar;
-        this.x = -1;
-        this.I = new ArrayList();
-        this.J = new ArrayList();
-        this.K = new ArrayList();
-        this.M = new GestureDetector(new c7a(this, (byte) 0));
-        this.d = new Scroller(context, new OvershootInterpolator());
-        this.L = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0, en2.p(-16777216, ws7.p2)});
+    public v7a(u7a u7aVar) {
+        Set set;
+        u7aVar.getClass();
+        this.a = u7aVar;
+        this.b = u7aVar.a() + '?';
+        if (u7aVar instanceof z81) {
+            set = ((z81) u7aVar).b();
+        } else {
+            HashSet hashSet = new HashSet(u7aVar.f());
+            int f = u7aVar.f();
+            for (int i = 0; i < f; i++) {
+                hashSet.add(u7aVar.g(i));
+            }
+            set = hashSet;
+        }
+        this.c = set;
     }
 
-    @Override // e7a
-    public final void b(int i) {
-        afb afbVar;
-        b8a b8aVar = this.S;
-        w7a w7aVar = b8aVar.I;
-        if (b8aVar.x) {
-            return;
+    @Override // u7a
+    public final String a() {
+        return this.b;
+    }
+
+    @Override // z81
+    public final Set b() {
+        return this.c;
+    }
+
+    @Override // u7a
+    public final boolean c() {
+        return true;
+    }
+
+    @Override // u7a
+    public final int d(String str) {
+        str.getClass();
+        return this.a.d(str);
+    }
+
+    @Override // u7a
+    public final lai e() {
+        return this.a.e();
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (w7aVar.getCurrentItem() != i) {
-            try {
-                w7aVar.x(i, false);
-            } catch (Throwable th) {
-                qe4.g(th, true);
-                w7aVar.getAdapter().g();
-                w7aVar.x(i, false);
-            }
+        if (obj instanceof v7a) {
+            return mt5.a(this.a, ((v7a) obj).a);
         }
-        efb efbVar = this.R;
-        if (efbVar.R0 == null || (afbVar = efbVar.x0) == null) {
-            return;
-        }
-        if (i < 10) {
-            afbVar.c(false);
-        } else if (i >= this.I.size() - 10) {
-            efbVar.x0.c(true);
-        }
+        return false;
+    }
+
+    @Override // u7a
+    public final int f() {
+        return this.a.f();
+    }
+
+    @Override // u7a
+    public final String g(int i) {
+        return this.a.g(i);
+    }
+
+    @Override // u7a
+    public final List getAnnotations() {
+        return this.a.getAnnotations();
+    }
+
+    @Override // u7a
+    public final List h(int i) {
+        return this.a.h(i);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() * 31;
+    }
+
+    @Override // u7a
+    public final u7a i(int i) {
+        return this.a.i(i);
+    }
+
+    @Override // u7a
+    public final boolean isInline() {
+        return this.a.isInline();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.a);
+        sb.append('?');
+        return sb.toString();
     }
 }

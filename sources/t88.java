@@ -1,22 +1,30 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class t88 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j7b b;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class t88 extends e4 {
-    public static final Parcelable.Creator<t88> CREATOR = new pig(13);
-    public int a;
-    public String b;
+    public /* synthetic */ t88(j7b j7bVar, byte b) {
+        this.a = b;
+        this.b = j7bVar;
+    }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        int i2 = this.a;
-        o8i.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        o8i.l(parcel, 3, this.b);
-        o8i.s(parcel, r);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        j7b j7bVar = this.b;
+        switch (b) {
+            case 0:
+                j7bVar.dismiss();
+                break;
+            case 1:
+                j7bVar.dismiss();
+                break;
+            default:
+                j7bVar.onBackPressed();
+                break;
+        }
     }
 }

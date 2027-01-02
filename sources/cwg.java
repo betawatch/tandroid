@@ -1,19 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class cwg implements lw7 {
-    public static final cwg a = new cwg();
-
+public final class cwg {
     static {
-        emg.o(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, new tkg(1)), 2)), 3)), 4)));
-    }
-
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+        int i = jsg.a;
+        Class cls = csg.a;
+        if (cls != null) {
+            try {
+                return;
+            } catch (Exception unused) {
+            }
         }
-        throw null;
+        int i2 = jsg.a;
     }
 }

@@ -1,49 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public enum t2f extends s3f {
+public enum t2f extends w3f {
     public t2f() {
-        super("CommentEnd", 48);
+        super("CommentStart", 44);
     }
 
-    @Override // s3f
-    public final void c(c1f c1fVar, fl1 fl1Var) {
-        s0f s0fVar = c1fVar.n;
-        char d = fl1Var.d();
-        r2f r2fVar = s3f.n0;
+    @Override // w3f
+    public final void c(g1f g1fVar, yk1 yk1Var) {
+        w0f w0fVar = g1fVar.n;
+        char d = yk1Var.d();
+        v2f v2fVar = w3f.n0;
         if (d == 0) {
-            c1fVar.m(this);
-            StringBuilder sb = s0fVar.e;
-            sb.append("--");
-            sb.append((char) 65533);
-            c1fVar.c = r2fVar;
-            return;
-        }
-        if (d == '!') {
-            c1fVar.m(this);
-            c1fVar.c = s3f.q0;
+            g1fVar.m(this);
+            w0fVar.e.append((char) 65533);
+            g1fVar.c = v2fVar;
             return;
         }
         if (d == '-') {
-            c1fVar.m(this);
-            s0fVar.e.append('-');
+            g1fVar.c = w3f.m0;
             return;
         }
-        n1f n1fVar = s3f.a;
+        r1f r1fVar = w3f.a;
         if (d == '>') {
-            c1fVar.i();
-            c1fVar.c = n1fVar;
-        } else if (d == 65535) {
-            c1fVar.l(this);
-            c1fVar.i();
-            c1fVar.c = n1fVar;
+            g1fVar.m(this);
+            g1fVar.i();
+            g1fVar.c = r1fVar;
+        } else if (d != 65535) {
+            w0fVar.e.append(d);
+            g1fVar.c = v2fVar;
         } else {
-            c1fVar.m(this);
-            StringBuilder sb2 = s0fVar.e;
-            sb2.append("--");
-            sb2.append(d);
-            c1fVar.c = r2fVar;
+            g1fVar.l(this);
+            g1fVar.i();
+            g1fVar.c = r1fVar;
         }
     }
 }

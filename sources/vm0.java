@@ -1,126 +1,71 @@
 // default package
 
+import android.graphics.Canvas;
 import android.graphics.Color;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Paint;
+import android.graphics.Rect;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public class vm0 implements um0 {
-    public final wue a;
-    public final int b;
-    public final float c;
-    public int d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
+public final class vm0 extends m3h {
+    public final Paint a = new Paint(1);
+    public final Paint b;
+    public final /* synthetic */ zm0 c;
 
-    public vm0(float f, int i, wue wueVar) {
-        this.n = -1;
-        this.r = bwe.b;
-        this.a = wueVar;
-        this.b = i;
-        this.c = f;
-        d();
+    public vm0(zm0 zm0Var) {
+        this.c = zm0Var;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setColor(0);
     }
 
-    @Override // um0
-    public int C0() {
-        a();
-        if (!b() || Color.alpha(ave.u0(this.n, this.a)) == 0) {
-            return this.h;
+    @Override // m3h
+    public final void b(Canvas canvas, f25 f25Var) {
+        zm0 zm0Var = this.c;
+        ym0 ym0Var = zm0Var.V;
+        int i = zm0Var.c;
+        if (i != 0) {
+            int q1 = eve.q1(i / 255.0f, zm0Var.y);
+            if (Color.alpha(zm0Var.x) > 0 && i == 255) {
+                float f = zm0Var.a0;
+                if (f > 0.0f) {
+                    float f2 = zm0Var.Y;
+                    float f3 = zm0Var.Z;
+                    int q12 = eve.q1(f, zm0Var.x);
+                    Paint paint = this.b;
+                    paint.setShadowLayer(f2, 0.0f, f3, q12);
+                    ym0Var.d(canvas, paint, zm0Var.X);
+                }
+            }
+            Rect rect = ym0Var.m;
+            float f4 = rect.left;
+            float f5 = zm0Var.d;
+            float f6 = f4 + f5;
+            float f7 = rect.top;
+            float f8 = zm0Var.e;
+            float f9 = f7 + f8;
+            float f10 = rect.right;
+            float f11 = f10 + f5;
+            float f12 = rect.bottom;
+            float f13 = f12 + f8;
+            boolean z = i != 255;
+            if (z) {
+                canvas.saveLayerAlpha(f4, f7, f10, f12, i);
+            }
+            canvas.save();
+            canvas.clipPath(ym0Var.k);
+            canvas.translate(rect.left, rect.top);
+            canvas.translate(-f6, -f9);
+            f25Var.f(f6, f9, f11, f13, canvas);
+            canvas.restore();
+            if (Color.alpha(q1) > 0) {
+                Paint paint2 = this.a;
+                paint2.setColor(q1);
+                ym0Var.c(canvas, paint2);
+            }
+            if (z) {
+                canvas.restore();
+            }
         }
-        return 0;
-    }
-
-    @Override // um0
-    public final float D0() {
-        if (b()) {
-            return pm.O(1.0f);
-        }
-        return -1.0f;
-    }
-
-    @Override // um0
-    public final float H0() {
-        if (b()) {
-            return pm.O(2.25f);
-        }
-        return -1.0f;
-    }
-
-    public final void a() {
-        if (this.r != bwe.b) {
-            d();
-        }
-    }
-
-    @Override // um0
-    public int a0() {
-        a();
-        if (!b() || Color.alpha(ave.u0(this.n, this.a)) == 0) {
-            return this.f;
-        }
-        return 0;
-    }
-
-    public final boolean b() {
-        return this.n >= 0 && ave.h1(this.a);
-    }
-
-    public boolean c() {
-        return pm.B(ave.u0(this.b, this.a)) < 0.721f;
-    }
-
-    @Override // um0
-    public final float c1() {
-        return pm.O(0.6f);
-    }
-
-    public final void d() {
-        this.r = bwe.b;
-        this.d = ave.q1(this.c, ave.u0(this.b, this.a));
-        if (c()) {
-            this.f = 687865855;
-            this.h = 352321535;
-            this.e = 0;
-        } else {
-            this.f = -1;
-            this.h = -1;
-            this.e = TLObject.FLAG_29;
-        }
-    }
-
-    @Override // um0
-    public int f1() {
-        if (b()) {
-            return ave.u0(ave.sa, this.a);
-        }
-        return 0;
-    }
-
-    @Override // um0
-    public int j() {
-        a();
-        return this.d;
-    }
-
-    @Override // um0
-    public int o1() {
-        a();
-        return b() ? ave.u0(ave.ra, this.a) : this.e;
-    }
-
-    @Override // um0
-    public int y0() {
-        if (b()) {
-            return ave.u0(this.n, this.a);
-        }
-        return 0;
-    }
-
-    public vm0(int i, wue wueVar) {
-        this(a3i.e(262144) ? 0.85f : 0.76f, i, wueVar);
     }
 }

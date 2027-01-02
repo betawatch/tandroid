@@ -1,29 +1,41 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class yv9 extends lh0 {
-    public int d;
-
-    @Override // lh0
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = i1i.a(byteBuffer.get());
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class yv9 extends wb3 {
+    @Override // wb3, lka
+    public final boolean r(z89 z89Var, a29 a29Var, int i, int i2, int i3, int i4) {
+        cw9 cw9Var;
+        bw9 bw9Var;
+        View view = z89Var.a;
+        if ((view instanceof cw9) && (bw9Var = (cw9Var = (cw9) view).a) != null) {
+            bw9Var.h = bw9Var.M;
+            bw9Var.f = bw9Var.N;
+            bw9Var.g = bw9Var.O;
+            cw9Var.b.f(true, 0.0f);
+            cw9Var.invalidate();
         }
-        return obj != null && yv9.class == obj.getClass() && this.d == ((yv9) obj).d;
+        int translationX = i + ((int) view.getTranslationX());
+        int translationY = i2 + ((int) view.getTranslationY());
+        R(z89Var);
+        int i5 = i4 - translationY;
+        if (i3 - translationX != 0) {
+            view.setTranslationX(-r11);
+        } else if (i5 == 0) {
+            v(z89Var);
+            return false;
+        }
+        if (i5 != 0) {
+            view.setTranslationY(-i5);
+        }
+        this.r.add(new vb3(z89Var, translationX, translationY, i3, i4));
+        return true;
     }
 
-    public final int hashCode() {
-        return this.d;
-    }
-
-    public final String toString() {
-        return "SLConfigDescriptor{predefined=" + this.d + '}';
+    @Override // lka
+    public final boolean t(z89 z89Var) {
+        return true;
     }
 }

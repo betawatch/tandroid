@@ -1,22 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.io.Serializable;
+import java.util.Iterator;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class e63 implements rl4 {
-    public v9 a;
-    public v9 b;
-    public v19 c;
-    public v19 d;
-    public v9 e;
-    public v19 f;
-    public v9 g;
-    public v19 h;
-    public v9 i;
-    public v19 j;
-    public v19 k;
-    public v19 l;
-    public v19 m;
-    public v19 n;
-    public v19 o;
-    public v19 p;
+public final class e63 extends jw2 {
+    public Serializable a;
+    public Iterator b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ kfi d;
+    public int e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e63(kfi kfiVar, jw2 jw2Var) {
+        super(jw2Var);
+        this.d = kfiVar;
+    }
+
+    @Override // hh0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.i(null, null, this);
+    }
 }

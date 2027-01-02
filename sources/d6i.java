@@ -1,28 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class d6i implements m7i {
-    public m7i[] a;
+import java.nio.BufferUnderflowException;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
 
-    @Override // m7i
-    public final boolean zza(Class cls) {
-        for (m7i m7iVar : this.a) {
-            if (m7iVar.zza(cls)) {
-                return true;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class d6i {
+    public static int a(ByteBuffer byteBuffer) {
+        int i = 0;
+        for (int i2 = 0; i2 < 8; i2++) {
+            byte b = byteBuffer.get();
+            i |= (b & Byte.MAX_VALUE) << (i2 * 7);
+            if ((b & 128) == 0) {
+                return i;
             }
         }
-        return false;
+        return i;
     }
 
-    @Override // m7i
-    public final bai zzb(Class cls) {
-        for (m7i m7iVar : this.a) {
-            if (m7iVar.zza(cls)) {
-                return m7iVar.zzb(cls);
+    public static ArrayList b(ByteBuffer byteBuffer) {
+        ByteBuffer asReadOnlyBuffer = byteBuffer.asReadOnlyBuffer();
+        ArrayList arrayList = new ArrayList();
+        while (asReadOnlyBuffer.hasRemaining()) {
+            ByteBuffer duplicate = asReadOnlyBuffer.duplicate();
+            try {
+                byte b = asReadOnlyBuffer.get();
+                int i = (b >> 3) & 15;
+                if (((b >> 2) & 1) != 0) {
+                    asReadOnlyBuffer.get();
+                }
+                int a = ((b >> 1) & 1) != 0 ? a(asReadOnlyBuffer) : asReadOnlyBuffer.remaining();
+                if (asReadOnlyBuffer.position() + a > asReadOnlyBuffer.limit()) {
+                    break;
+                }
+                duplicate.limit(asReadOnlyBuffer.position());
+                ByteBuffer duplicate2 = asReadOnlyBuffer.duplicate();
+                duplicate2.limit(asReadOnlyBuffer.position() + a);
+                arrayList.add(new au7(i, duplicate2));
+                asReadOnlyBuffer.position(asReadOnlyBuffer.position() + a);
+            } catch (BufferUnderflowException unused) {
             }
         }
-        String name = cls.getName();
-        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
+        return arrayList;
     }
 }

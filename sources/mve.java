@@ -1,40 +1,43 @@
 // default package
 
-import android.content.Context;
-import java.util.HashSet;
-import org.telegram.ui.c0;
+import android.location.Address;
+import android.location.Geocoder;
+import java.util.List;
+import java.util.Locale;
+import org.telegram.messenger.a;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class mve extends j01 implements tue {
-    public int e;
-    public final /* synthetic */ c0 f;
+public final /* synthetic */ class mve implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ThemeActivity b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mve(c0 c0Var, Context context) {
-        super(context);
-        this.f = c0Var;
+    public /* synthetic */ mve(ThemeActivity themeActivity, byte b) {
+        this.a = b;
+        this.b = themeActivity;
     }
 
-    @Override // tue
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ave.Ej));
-    }
-
-    @Override // tue
-    public final void updateColors() {
-        i01 i01Var = this.d;
-        if (i01Var != null) {
-            try {
-                int v0 = ave.v0(null, ave.Ej, false);
-                if (v0 != this.e) {
-                    this.e = v0;
-                    i01Var.setOuterColor(v0);
-                    i01Var.invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 0;
+        ThemeActivity themeActivity = this.b;
+        switch (b) {
+            case 0:
+                themeActivity.b.k1(new nve(themeActivity, b2));
+                break;
+            default:
+                String str = null;
+                try {
+                    List<Address> fromLocation = new Geocoder(a.b, Locale.getDefault()).getFromLocation(eve.x, eve.y, 1);
+                    if (fromLocation.size() > 0) {
+                        str = fromLocation.get(0).getLocality();
+                    }
+                } catch (Exception unused) {
                 }
-            } catch (Exception e) {
-                qe4.g(e, true);
-            }
+                pm.h3(new l3b(themeActivity, str, (byte) 28));
+                break;
         }
     }
 }

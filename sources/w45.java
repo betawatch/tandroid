@@ -1,42 +1,87 @@
 // default package
 
-import android.content.Context;
-import android.os.Looper;
-import com.google.android.gms.common.api.Scope;
-import java.util.Iterator;
-import java.util.Set;
+import android.text.TextUtils;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class w45 extends bi0 {
-    public final Set E;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class w45 implements qjf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c b;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public w45(int i, xf4 xf4Var, c55 c55Var, d55 d55Var, Context context, Looper looper) {
-        super(context, looper, r5, i, new w6b((Object) c55Var, (byte) 11), new ina((Object) d55Var, (byte) 14), (String) xf4Var.e);
-        pmi pmiVar;
-        synchronized (pmi.g) {
-            pmi pmiVar2 = pmi.h;
-            if (pmiVar2 == null) {
-                pmiVar2 = new pmi(context.getApplicationContext(), context.getMainLooper());
-                pmi.h = pmiVar2;
-            }
-            pmiVar = pmiVar2;
+    public /* synthetic */ w45(c cVar, byte b) {
+        this.a = b;
+        this.b = cVar;
+    }
+
+    @Override // qjf
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        c cVar = this.b;
+        switch (b) {
+            case 0:
+                yud yudVar = (yud) obj;
+                cVar.F = -1;
+                if (yudVar != null) {
+                    cVar.i = Boolean.valueOf(yudVar.has_balance);
+                    cVar.j = yudVar.url;
+                }
+                Boolean bool = cVar.i;
+                if (bool != null && bool.booleanValue() && !TextUtils.isEmpty(cVar.j)) {
+                    cVar.Z();
+                    break;
+                }
+                break;
+            case 1:
+                ecd ecdVar = (ecd) obj;
+                bvb bvbVar = (bvb) obj2;
+                cVar.D = -1;
+                if (ecdVar == null) {
+                    StringBuilder sb = new StringBuilder("requesting gasless info: ");
+                    sb.append(bvbVar != null ? bvbVar.text : "NULL_ERROR");
+                    c.o(sb.toString());
+                    cVar.s0();
+                    break;
+                } else {
+                    long currentTimeMillis = System.currentTimeMillis();
+                    if (ecdVar instanceof fcd) {
+                        ecd ecdVar2 = cVar.e;
+                        if ((ecdVar2 instanceof fcd) && cVar.l) {
+                            fcd fcdVar = (fcd) ecdVar2;
+                            fcd fcdVar2 = (fcd) ecdVar;
+                            if (currentTimeMillis - cVar.k < 30000) {
+                                fcdVar2.balance = fcdVar.balance;
+                            } else {
+                                cVar.l = false;
+                            }
+                            cVar.e = ecdVar;
+                            cVar.b0();
+                            cVar.Z();
+                            cVar.s0();
+                            break;
+                        }
+                    }
+                    cVar.l = false;
+                    cVar.e = ecdVar;
+                    cVar.b0();
+                    cVar.Z();
+                    cVar.s0();
+                }
+                break;
+            default:
+                k8d k8dVar = (k8d) obj;
+                bvb bvbVar2 = (bvb) obj2;
+                cVar.E = -1;
+                if (k8dVar != null) {
+                    Utilities.d.b(new of4(cVar, k8dVar, (byte) 27));
+                    break;
+                } else {
+                    StringBuilder sb2 = new StringBuilder("requesting gasless info: ");
+                    sb2.append(bvbVar2 != null ? bvbVar2.text : "NULL_ERROR");
+                    c.o(sb2.toString());
+                    break;
+                }
         }
-        Object obj = a55.d;
-        z6i.h(c55Var);
-        z6i.h(d55Var);
-        Set set = (Set) xf4Var.c;
-        Iterator it = set.iterator();
-        while (it.hasNext()) {
-            if (!set.contains((Scope) it.next())) {
-                une.b("Expanding scopes is not permitted, use implied scopes instead");
-                throw null;
-            }
-        }
-        this.E = set;
     }
 }

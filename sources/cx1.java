@@ -1,99 +1,69 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import org.telegram.messenger.beta.R;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class cx1 extends bz1 {
-    public final /* synthetic */ byte C0 = 0;
-    public final /* synthetic */ ChatActivityEnterView D0;
+public final class cx1 implements View.OnTouchListener {
+    public final /* synthetic */ byte a = 1;
+    public final Rect b = new Rect();
+    public final /* synthetic */ fq7 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cx1(ChatActivityEnterView chatActivityEnterView, Context context, wue wueVar) {
-        super(R.drawable.input_done, wueVar, context, true);
-        this.D0 = chatActivityEnterView;
+    public cx1(ja8 ja8Var) {
+        this.c = ja8Var;
     }
 
-    @Override // bz1
-    public final boolean b() {
-        switch (this.C0) {
-            case 0:
-                return this.D0.e();
-            default:
-                return super.b();
-        }
-    }
-
-    @Override // bz1, android.view.View
-    public final void draw(Canvas canvas) {
-        switch (this.C0) {
-            case 0:
-                if (!this.D0.G7) {
-                    super.draw(canvas);
-                    break;
-                }
-                break;
-            default:
-                super.draw(canvas);
-                break;
-        }
-    }
-
-    @Override // bz1
-    public final boolean e() {
-        byte b = this.C0;
-        ChatActivityEnterView chatActivityEnterView = this.D0;
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        dx1 dx1Var;
+        o8 o8Var;
+        o8 o8Var2;
+        byte b = this.a;
+        fq7 fq7Var = this.c;
+        Rect rect = this.b;
         switch (b) {
             case 0:
-                return !chatActivityEnterView.e() && chatActivityEnterView.K0 == Integer.MAX_VALUE;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) fq7Var;
+                if (motionEvent.getActionMasked() == 0 && (dx1Var = chatActivityEnterView.R0) != null && dx1Var.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        chatActivityEnterView.R0.dismiss();
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                ja8 ja8Var = (ja8) fq7Var;
+                if (motionEvent.getActionMasked() == 0 && (o8Var = ja8Var.O) != null && o8Var.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        ja8Var.O.d(true);
+                        break;
+                    }
+                }
+                break;
             default:
-                return !chatActivityEnterView.i4;
-        }
-    }
-
-    @Override // bz1
-    public final boolean f() {
-        switch (this.C0) {
-            case 0:
-                w97 w97Var = this.D0.P0;
-                if ((w97Var == null || w97Var.x0) && this.w <= 0) {
+                wb8 wb8Var = (wb8) fq7Var;
+                if (motionEvent.getActionMasked() == 0 && (o8Var2 = wb8Var.q0) != null && o8Var2.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        wb8Var.q0.d(true);
+                        break;
+                    }
                 }
                 break;
         }
-        return true;
+        return false;
     }
 
-    @Override // bz1
-    public final boolean j() {
-        switch (this.C0) {
-            case 0:
-                return this.D0.l6;
-            default:
-                return super.j();
-        }
+    public cx1(wb8 wb8Var) {
+        this.c = wb8Var;
     }
 
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        switch (this.C0) {
-            case 0:
-                super.setAlpha(f);
-                float f2 = ChatActivityEnterView.s9;
-                this.D0.z2();
-                break;
-            default:
-                super.setAlpha(f);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cx1(ChatActivityEnterView chatActivityEnterView, Activity activity, int i, wue wueVar) {
-        super(i, wueVar, activity, true);
-        this.D0 = chatActivityEnterView;
+    public cx1(ChatActivityEnterView chatActivityEnterView) {
+        this.c = chatActivityEnterView;
     }
 }

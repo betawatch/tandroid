@@ -1,186 +1,492 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.text.style.ForegroundColorSpan;
-import android.text.style.StyleSpan;
-import android.text.style.TypefaceSpan;
-import android.text.style.UnderlineSpan;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.List;
+import j$.util.Objects;
+import java.math.RoundingMode;
+import java.util.Arrays;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class oef implements uhb {
-    public final h48 a = new h48();
-    public final boolean b;
-    public final int c;
-    public final int d;
-    public final String e;
-    public final float f;
-    public final int h;
+public abstract class oef {
+    public static final int[] a = {1, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6, 6, 6, 7, 8, 8};
+    public static final int[] b = {-1, 8000, kd1.AUDIO_CONTENT_SAMPLING_RATE, 32000, -1, -1, 11025, 22050, 44100, -1, -1, 12000, 24000, 48000, -1, -1};
+    public static final int[] c = {64, jq7.w1, 128, jq7.V2, jq7.A3, 256, 384, 448, 512, 640, 768, 896, 1024, 1152, 1280, 1536, 1920, 2048, 2304, 2560, 2688, 2816, 2823, 2944, 3072, 3840, TLObject.FLAG_12, 6144, 7680};
+    public static final int[] d = {8000, kd1.AUDIO_CONTENT_SAMPLING_RATE, 32000, 64000, 128000, 22050, 44100, 88200, 176400, 352800, 12000, 24000, 48000, 96000, 192000, 384000};
+    public static final int[] e = {5, 8, 10, 12};
+    public static final int[] f = {6, 9, 12, 15};
+    public static final int[] g = {2, 4, 6, 8};
+    public static final int[] h = {9, 11, 13, 16};
+    public static final int[] i = {5, 8, 10, 12};
 
-    public oef(List list) {
-        if (list.size() != 1 || (((byte[]) list.get(0)).length != 48 && ((byte[]) list.get(0)).length != 53)) {
-            this.c = 0;
-            this.d = -1;
-            this.e = "sans-serif";
-            this.b = false;
-            this.f = 0.85f;
-            this.h = -1;
+    public static void a(int i2, Object obj) {
+        if (obj == null || g(i2, obj)) {
             return;
         }
-        byte[] bArr = (byte[]) list.get(0);
-        this.c = bArr[24];
-        this.d = ((bArr[26] & 255) << 24) | ((bArr[27] & 255) << 16) | ((bArr[28] & 255) << 8) | (bArr[29] & 255);
-        this.e = "Serif".equals(new String(bArr, 43, bArr.length - 43, StandardCharsets.UTF_8)) ? "serif" : "sans-serif";
-        int i = bArr[25] * 20;
-        this.h = i;
-        boolean z = (bArr[0] & 32) != 0;
-        this.b = z;
-        if (z) {
-            this.f = pjf.i((((bArr[10] & 255) << 8) | (bArr[11] & 255)) / i, 0.0f, 0.95f);
-        } else {
-            this.f = 0.85f;
-        }
+        ClassCastException classCastException = new ClassCastException(tm6.p(obj.getClass().getName(), " cannot be cast to ", dja.j(i2, "kotlin.jvm.functions.Function")));
+        mt5.d(classCastException, oef.class.getName());
+        throw classCastException;
     }
 
-    public static void a(SpannableStringBuilder spannableStringBuilder, int i, int i2, int i3, int i4, int i5) {
-        if (i != i2) {
-            spannableStringBuilder.setSpan(new ForegroundColorSpan(((i & ws7.d4) << 24) | (i >>> 8)), i3, i4, i5 | 33);
-        }
-    }
-
-    public static void b(SpannableStringBuilder spannableStringBuilder, int i, int i2, int i3, int i4, int i5) {
-        if (i != i2) {
-            int i6 = i5 | 33;
-            boolean z = (i & 1) != 0;
-            boolean z2 = (i & 2) != 0;
-            if (z) {
-                if (z2) {
-                    spannableStringBuilder.setSpan(new StyleSpan(3), i3, i4, i6);
-                } else {
-                    spannableStringBuilder.setSpan(new StyleSpan(1), i3, i4, i6);
-                }
-            } else if (z2) {
-                spannableStringBuilder.setSpan(new StyleSpan(2), i3, i4, i6);
-            }
-            if ((i & 4) != 0) {
-                spannableStringBuilder.setSpan(new UnderlineSpan(), i3, i4, i6);
-            } else {
-                if (z || z2) {
-                    return;
-                }
-                spannableStringBuilder.setSpan(new StyleSpan(0), i3, i4, i6);
-            }
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // uhb
-    public final void O0(byte[] bArr, int i, int i2, thb thbVar, zt2 zt2Var) {
-        String y;
+    /* JADX WARN: Removed duplicated region for block: B:10:0x0061  */
+    /* JADX WARN: Removed duplicated region for block: B:13:? A[RETURN, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int b(byte[] bArr) {
+        int i2;
+        byte b2;
         int i3;
         int i4;
-        h48 h48Var = this.a;
-        h48Var.L(i + i2, bArr);
-        h48Var.N(i);
-        int i5 = 1;
-        int i6 = 0;
-        int i7 = 2;
-        a7i.f(h48Var.a() >= 2);
-        int H = h48Var.H();
-        if (H == 0) {
-            y = "";
-        } else {
-            int i8 = h48Var.b;
-            Charset J = h48Var.J();
-            int i9 = H - (h48Var.b - i8);
-            if (J == null) {
-                J = StandardCharsets.UTF_8;
-            }
-            y = h48Var.y(i9, J);
-        }
-        if (y.isEmpty()) {
-            mp4 mp4Var = vr5.b;
-            zt2Var.accept(new y43(-9223372036854775807L, -9223372036854775807L, wd9.e));
-            return;
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(y);
-        b(spannableStringBuilder, this.c, 0, 0, spannableStringBuilder.length(), 16711680);
-        a(spannableStringBuilder, this.d, -1, 0, spannableStringBuilder.length(), 16711680);
-        int length = spannableStringBuilder.length();
-        String str = this.e;
-        if (str != "sans-serif") {
-            spannableStringBuilder.setSpan(new TypefaceSpan(str), 0, length, 16711713);
-        }
-        float f = this.f;
-        while (h48Var.a() >= 8) {
-            int i10 = h48Var.b;
-            int m = h48Var.m();
-            int m2 = h48Var.m();
-            if (m2 == 1937013100) {
-                a7i.f(h48Var.a() >= i7 ? i5 : i6);
-                int H2 = h48Var.H();
-                int i11 = i6;
-                while (i11 < H2) {
-                    a7i.f(h48Var.a() >= 12 ? i5 : i6);
-                    int H3 = h48Var.H();
-                    int H4 = h48Var.H();
-                    h48Var.O(i7);
-                    int i12 = i11;
-                    int A = h48Var.A();
-                    h48Var.O(i5);
-                    int m3 = h48Var.m();
-                    if (H4 > spannableStringBuilder.length()) {
-                        StringBuilder n = loa.n(H4, "Truncating styl end (", ") to cueText.length() (");
-                        n.append(spannableStringBuilder.length());
-                        n.append(").");
-                        log.g("Tx3gParser", n.toString());
-                        H4 = spannableStringBuilder.length();
-                    }
-                    if (H3 >= H4) {
-                        log.g("Tx3gParser", "Ignoring styl with start (" + H3 + ") >= end (" + H4 + ").");
-                        i4 = i12;
-                    } else {
-                        i4 = i12;
-                        int i13 = H4;
-                        b(spannableStringBuilder, A, this.c, H3, i13, 0);
-                        a(spannableStringBuilder, m3, this.d, H3, i13, 0);
-                    }
-                    i11 = i4 + 1;
-                    i5 = 1;
-                    i6 = 0;
-                    i7 = 2;
-                }
-                i3 = i7;
-            } else if (m2 == 1952608120 && this.b) {
-                i3 = 2;
-                a7i.f(h48Var.a() >= 2);
-                f = pjf.i(h48Var.H() / this.h, 0.0f, 0.95f);
+        byte b3;
+        boolean z = false;
+        byte b4 = bArr[0];
+        if (b4 != -2) {
+            if (b4 == -1) {
+                i4 = ((bArr[7] & 3) << 12) | ((bArr[6] & 255) << 4);
+                b3 = bArr[9];
+            } else if (b4 != 31) {
+                i2 = ((bArr[5] & 3) << 12) | ((bArr[6] & 255) << 4);
+                b2 = bArr[7];
             } else {
-                i3 = 2;
+                i4 = ((bArr[6] & 3) << 12) | ((bArr[7] & 255) << 4);
+                b3 = bArr[8];
             }
-            h48Var.N(i10 + m);
-            i7 = i3;
-            i5 = 1;
-            i6 = 0;
+            i3 = (i4 | ((b3 & 60) >> 2)) + 1;
+            z = true;
+            return !z ? (i3 << 4) / 14 : i3;
         }
-        zt2Var.accept(new y43(-9223372036854775807L, -9223372036854775807L, vr5.u(new v43(spannableStringBuilder, null, null, null, f, 0, 0, -3.4028235E38f, TLObject.FLAG_31, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0))));
+        i2 = ((bArr[4] & 3) << 12) | ((bArr[7] & 255) << 4);
+        b2 = bArr[6];
+        i3 = (i2 | ((b2 & 240) >> 4)) + 1;
+        if (!z) {
+        }
     }
 
-    @Override // uhb
-    public final int b1() {
-        return 2;
+    public static int c(int i2) {
+        if (i2 == 2147385345 || i2 == -25230976 || i2 == 536864768 || i2 == -14745368) {
+            return 1;
+        }
+        if (i2 == 1683496997 || i2 == 622876772) {
+            return 2;
+        }
+        if (i2 == 1078008818 || i2 == -233094848) {
+            return 3;
+        }
+        return (i2 == 1908687592 || i2 == -398277519) ? 4 : 0;
     }
 
-    @Override // uhb
-    public final /* synthetic */ khb g0(int i, int i2, byte[] bArr) {
-        return loa.e(this, bArr, i2);
+    public static ue1 d(byte[] bArr) {
+        byte[] bArr2;
+        byte b2 = bArr[0];
+        if (b2 == Byte.MAX_VALUE || b2 == 100 || b2 == 64 || b2 == 113) {
+            return new ue1(bArr.length, bArr);
+        }
+        byte[] copyOf = Arrays.copyOf(bArr, bArr.length);
+        byte b3 = copyOf[0];
+        if (b3 == -2 || b3 == -1 || b3 == 37 || b3 == -14 || b3 == -24) {
+            for (int i2 = 0; i2 < copyOf.length - 1; i2 += 2) {
+                byte b4 = copyOf[i2];
+                int i3 = i2 + 1;
+                copyOf[i2] = copyOf[i3];
+                copyOf[i3] = b4;
+            }
+        }
+        ue1 ue1Var = new ue1(copyOf.length, copyOf);
+        if (copyOf[0] == 31) {
+            ue1 ue1Var2 = new ue1(copyOf.length, copyOf);
+            while (ue1Var2.b() >= 16) {
+                ue1Var2.n(2);
+                int f2 = ue1Var2.f(14) & 16383;
+                int min = Math.min(8 - ue1Var.d, 14);
+                int i4 = ue1Var.d;
+                int i5 = (8 - i4) - min;
+                int i6 = (65280 >> i4) | ((1 << i5) - 1);
+                byte[] bArr3 = ue1Var.b;
+                int i7 = ue1Var.c;
+                byte b5 = (byte) (bArr3[i7] & i6);
+                bArr3[i7] = b5;
+                int i8 = 14 - min;
+                bArr3[i7] = (byte) (b5 | ((f2 >>> i8) << i5));
+                int i9 = i7 + 1;
+                while (true) {
+                    bArr2 = ue1Var.b;
+                    if (i8 > 8) {
+                        bArr2[i9] = (byte) (f2 >>> (i8 - 8));
+                        i8 -= 8;
+                        i9++;
+                    }
+                }
+                int i10 = 8 - i8;
+                byte b6 = (byte) (bArr2[i9] & ((1 << i10) - 1));
+                bArr2[i9] = b6;
+                bArr2[i9] = (byte) (b6 | ((f2 & ((1 << i8) - 1)) << i10));
+                ue1Var.n(14);
+                ue1Var.a();
+            }
+        }
+        ue1Var.j(copyOf.length, copyOf);
+        return ue1Var;
     }
 
-    @Override // uhb
-    public final void reset() {
+    public static int e(int i2) {
+        int i3 = (i2 & 1) != 0 ? 1 : 0;
+        if ((i2 & 2) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 4) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 8) != 0) {
+            i3++;
+        }
+        if ((i2 & 16) != 0) {
+            i3++;
+        }
+        if ((i2 & 32) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 64) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 128) != 0) {
+            i3++;
+        }
+        if ((i2 & 256) != 0) {
+            i3++;
+        }
+        if ((i2 & 512) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 1024) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 2048) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & TLObject.FLAG_12) != 0) {
+            i3++;
+        }
+        if ((i2 & TLObject.FLAG_13) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & TLObject.FLAG_14) != 0) {
+            i3++;
+        }
+        return (i2 & 32768) != 0 ? i3 + 2 : i3;
+    }
+
+    public static boolean f(String str) {
+        return Objects.equals(str, "audio/vnd.dts") || Objects.equals(str, "audio/vnd.dts.hd");
+    }
+
+    public static boolean g(int i2, Object obj) {
+        if (obj instanceof ct4) {
+            if ((obj instanceof lt4 ? ((lt4) obj).getArity() : obj instanceof ls4 ? 0 : obj instanceof ns4 ? 1 : obj instanceof bt4 ? 2 : obj instanceof dt4 ? 3 : -1) == i2) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:133:0x0232, code lost:
+    
+        if ((r0.f(12) & 256) != 0) goto L111;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:117:0x0241  */
+    /* JADX WARN: Removed duplicated region for block: B:131:0x0276  */
+    /* JADX WARN: Removed duplicated region for block: B:138:0x0239  */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x00a8  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static os3 h(byte[] bArr) {
+        int i2;
+        int i3;
+        int i4;
+        boolean z;
+        int i5;
+        int i6;
+        int[] iArr;
+        int i7;
+        String str;
+        int i8;
+        long j;
+        int i9;
+        int i10;
+        int i11;
+        int i12;
+        int i13;
+        int i14;
+        int i15;
+        int i16;
+        int i17;
+        ue1 d2 = d(bArr);
+        d2.n(40);
+        int f2 = d2.f(2);
+        if (d2.e()) {
+            i2 = 20;
+            i3 = 12;
+        } else {
+            i2 = 16;
+            i3 = 8;
+        }
+        d2.n(i3);
+        int f3 = d2.f(i2) + 1;
+        boolean e2 = d2.e();
+        if (e2) {
+            i6 = d2.f(2);
+            i5 = (d2.f(3) + 1) << 9;
+            if (d2.e()) {
+                d2.n(36);
+            }
+            int f4 = d2.f(3) + 1;
+            int f5 = d2.f(3) + 1;
+            if (f4 != 1 || f5 != 1) {
+                throw u18.d("Multiple audio presentations or assets not supported");
+            }
+            int i18 = f2 + 1;
+            int f6 = d2.f(i18);
+            for (int i19 = 0; i19 < i18; i19++) {
+                if (((f6 >> i19) & 1) == 1) {
+                    d2.n(8);
+                }
+            }
+            i4 = 0;
+            z = d2.e();
+            if (z) {
+                d2.n(2);
+                int f7 = (d2.f(2) + 1) << 2;
+                int f8 = d2.f(2) + 1;
+                iArr = new int[f8];
+                for (int i20 = 0; i20 < f8; i20++) {
+                    iArr[i20] = e(d2.f(f7));
+                }
+                d2.n(i2);
+                d2.n(12);
+                if (e2) {
+                    i7 = -2147483647;
+                    str = null;
+                    i8 = -1;
+                } else {
+                    if (d2.e()) {
+                        d2.n(4);
+                    }
+                    if (d2.e()) {
+                        d2.n(24);
+                    }
+                    if (d2.e()) {
+                        d2.o(d2.f(10) + 1);
+                    }
+                    int i21 = 5;
+                    d2.n(5);
+                    i7 = d[d2.f(4)];
+                    int f9 = d2.f(8) + 1;
+                    if (d2.e()) {
+                        int e3 = f9 > 2 ? d2.e() : i4;
+                        int e4 = f9 > 6 ? d2.e() : i4;
+                        if (d2.e()) {
+                            i12 = 1;
+                            i17 = (d2.f(2) + 1) << 2;
+                            d2.n(i17);
+                        } else {
+                            i12 = 1;
+                            i17 = i4;
+                        }
+                        i11 = 6;
+                        int f10 = d2.f(3);
+                        int[] iArr2 = new int[f10];
+                        for (int i22 = i4; i22 < f10; i22++) {
+                            iArr2[i22] = d2.f(i17);
+                        }
+                        int i23 = i4;
+                        while (i23 < f10) {
+                            int e5 = e(iArr2[i23]);
+                            int i24 = i21;
+                            int f11 = d2.f(i21) + 1;
+                            int i25 = i4;
+                            while (i25 < e5) {
+                                d2.n(Integer.bitCount(d2.f(f11)) * 5);
+                                i25++;
+                                iArr2 = iArr2;
+                            }
+                            i23++;
+                            i21 = i24;
+                        }
+                        i10 = i21;
+                        i14 = e3;
+                        i13 = e4;
+                    } else {
+                        i10 = 5;
+                        i11 = 6;
+                        i12 = 1;
+                        d2.n(3);
+                        int i26 = i4;
+                        i13 = i26 == true ? 1 : 0;
+                        i14 = i26;
+                    }
+                    boolean e6 = d2.e();
+                    if (e6) {
+                        d2.n(8);
+                    }
+                    if (d2.e()) {
+                        d2.n(i10);
+                    }
+                    if (e6 && i14 != 0) {
+                        d2.n(8);
+                    }
+                    if (z && d2.e()) {
+                        iArr.getClass();
+                        d2.n(7);
+                        if (d2.f(2) < 3) {
+                            d2.n(3);
+                        } else {
+                            d2.n(8);
+                        }
+                        boolean e7 = d2.e();
+                        int length = iArr.length;
+                        int i27 = i4;
+                        while (i27 < length) {
+                            int i28 = iArr[i27];
+                            if (e7) {
+                                d2.n(i28 * 6);
+                                i16 = i11;
+                            } else {
+                                i16 = i11;
+                                d2.n(i16);
+                            }
+                            i27++;
+                            i11 = i16;
+                        }
+                        int i29 = i11;
+                        int[] iArr3 = new int[3];
+                        iArr3[i4] = f9;
+                        if (i13 != 0) {
+                            iArr3[i12] = i29;
+                            i15 = 2;
+                        } else {
+                            i15 = i12;
+                        }
+                        if (i14 != 0) {
+                            iArr3[i15] = 2;
+                            i15++;
+                        }
+                        int length2 = iArr.length;
+                        for (int i30 = i4; i30 < length2; i30++) {
+                            int i31 = iArr[i30];
+                            for (int i32 = i4; i32 < i15; i32++) {
+                                int i33 = iArr3[i32];
+                                int i34 = i4;
+                                while (i34 < i33) {
+                                    d2.n(Integer.bitCount(d2.f(i31)) * 6);
+                                    i34++;
+                                    iArr3 = iArr3;
+                                }
+                            }
+                        }
+                    }
+                    int f12 = d2.f(2);
+                    String str2 = "audio/vnd.dts.hd";
+                    if (f12 != 0) {
+                        if (f12 != i12) {
+                            if (f12 != 2) {
+                                throw u18.a("Unsupported coding mode in DTS HD header: " + f12, null);
+                            }
+                            str2 = "audio/vnd.dts.hd;profile=lbr";
+                        }
+                        i8 = f9;
+                        str = str2;
+                    }
+                }
+                int i35 = i7;
+                if (e2) {
+                    j = -9223372036854775807L;
+                } else {
+                    if (i6 == 0) {
+                        i9 = 32000;
+                    } else if (i6 == 1) {
+                        i9 = 44100;
+                    } else {
+                        if (i6 != 2) {
+                            throw u18.a("Unsupported reference clock code in DTS HD header: " + i6, null);
+                        }
+                        i9 = 48000;
+                    }
+                    long j2 = i9;
+                    String str3 = ojf.a;
+                    j = ojf.g0(i5, 1000000L, j2, RoundingMode.DOWN);
+                }
+                return new os3(str, i8, i35, f3, j);
+            }
+        } else {
+            i4 = 0;
+            z = false;
+            i5 = 0;
+            i6 = -1;
+        }
+        iArr = null;
+        d2.n(i2);
+        d2.n(12);
+        if (e2) {
+        }
+        int i352 = i7;
+        if (e2) {
+        }
+        return new os3(str, i8, i352, f3, j);
+    }
+
+    public static int i(ue1 ue1Var, int[] iArr) {
+        int i2 = 0;
+        for (int i3 = 0; i3 < 3 && ue1Var.e(); i3++) {
+            i2++;
+        }
+        int i4 = 0;
+        for (int i5 = 0; i5 < i2; i5++) {
+            i4 += 1 << iArr[i5];
+        }
+        return ue1Var.f(iArr[i2]) + i4;
+    }
+
+    public static wo4 j(f84 f84Var, int i2, wo4 wo4Var) {
+        r18 r18Var = new r18(i2);
+        if (f84Var.j(r18Var.a, 0, i2, true)) {
+            f84Var.u();
+            int i3 = r18Var.i();
+            if (c(i3) == 1) {
+                if (r18Var.a() >= 10) {
+                    byte[] bArr = new byte[10];
+                    r18Var.k(0, 10, bArr);
+                    int b2 = b(bArr);
+                    if (b2 > 0 && r18Var.c >= b2 + 4) {
+                        r18Var.N(b2);
+                        i3 = r18Var.i();
+                    }
+                }
+            }
+            if (c(i3) == 2 && r18Var.a() >= 7) {
+                int i4 = r18Var.b;
+                byte[] bArr2 = new byte[7];
+                r18Var.k(0, 7, bArr2);
+                r18Var.N(i4);
+                ue1 d2 = d(bArr2);
+                d2.n(42);
+                int f2 = d2.f(d2.e() ? 12 : 8) + 1;
+                if (f2 > 0 && r18Var.a() >= f2) {
+                    byte[] bArr3 = new byte[f2];
+                    r18Var.k(0, f2, bArr3);
+                    String str = h(bArr3).a;
+                    if (str == null) {
+                        str = "audio/vnd.dts.hd";
+                    }
+                    if (Objects.equals(wo4Var.t, str)) {
+                        return wo4Var;
+                    }
+                    vo4 a2 = wo4Var.a();
+                    a2.s = ch7.n(str);
+                    return new wo4(a2);
+                }
+            }
+        }
+        return wo4Var;
     }
 }

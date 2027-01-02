@@ -1,65 +1,177 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.ArrayList;
+import java.lang.reflect.Field;
+import java.util.Arrays;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
 /* loaded from: classes.dex */
-public final class l7h extends vng {
-    public static final l7h c;
-    public final ArrayList b;
+public final class l7h {
+    public Object A;
+    public final ck5 a;
+    public final Object[] b;
+    public final Class c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final int j;
+    public final int k;
+    public final int l;
+    public final int[] m;
+    public int n;
+    public int o;
+    public int p = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int q = TLObject.FLAG_31;
+    public int r = 0;
+    public int s;
+    public int t;
+    public int u;
+    public int v;
+    public int w;
+    public Field x;
+    public Object y;
+    public Object z;
 
-    static {
-        l7h l7hVar = new l7h(new ArrayList(10));
-        c = l7hVar;
-        l7hVar.a = false;
+    public l7h(Class cls, String str, Object[] objArr) {
+        this.c = cls;
+        ck5 ck5Var = new ck5(str, (byte) 4);
+        this.a = ck5Var;
+        this.b = objArr;
+        this.d = ck5Var.b();
+        int b = ck5Var.b();
+        this.e = b;
+        if (b == 0) {
+            this.f = 0;
+            this.g = 0;
+            this.h = 0;
+            this.i = 0;
+            this.k = 0;
+            this.j = 0;
+            this.l = 0;
+            this.m = null;
+            return;
+        }
+        int b2 = ck5Var.b();
+        this.f = b2;
+        int b3 = ck5Var.b();
+        this.g = ck5Var.b();
+        this.h = ck5Var.b();
+        this.k = ck5Var.b();
+        this.j = ck5Var.b();
+        this.i = ck5Var.b();
+        this.l = ck5Var.b();
+        int b4 = ck5Var.b();
+        this.m = b4 != 0 ? new int[b4] : null;
+        this.n = (b2 << 1) + b3;
     }
 
-    public l7h(ArrayList arrayList) {
-        this.b = arrayList;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final void add(int i, Object obj) {
-        c();
-        this.b.add(i, obj);
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        return this.b.get(i);
-    }
-
-    @Override // ayg
-    public final ayg i(int i) {
-        ArrayList arrayList = this.b;
-        if (i < arrayList.size()) {
-            h58.d();
+    public static Field b(Class cls, String str) {
+        try {
+            return cls.getDeclaredField(str);
+        } catch (NoSuchFieldException unused) {
+            Field[] declaredFields = cls.getDeclaredFields();
+            for (Field field : declaredFields) {
+                if (str.equals(field.getName())) {
+                    return field;
+                }
+            }
+            String name = cls.getName();
+            String arrays = Arrays.toString(declaredFields);
+            StringBuilder sb = new StringBuilder(String.valueOf(arrays).length() + name.length() + String.valueOf(str).length() + 40);
+            sb.append("Field ");
+            sb.append(str);
+            sb.append(" for ");
+            sb.append(name);
+            zi4.h(b50.k(sb, " not found. Known fields are ", arrays));
             return null;
         }
-        ArrayList arrayList2 = new ArrayList(i);
-        arrayList2.addAll(arrayList);
-        return new l7h(arrayList2);
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final Object remove(int i) {
-        c();
-        Object remove = this.b.remove(i);
-        ((AbstractList) this).modCount++;
-        return remove;
+    /* JADX WARN: Code restructure failed: missing block: B:56:0x00d9, code lost:
+    
+        if ((r8.t & 2048) == 0) goto L52;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:58:0x00dd, code lost:
+    
+        if ((r1 & 1) == 1) goto L55;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean a() {
+        ck5 ck5Var = this.a;
+        if (ck5Var.b >= ck5Var.c.length()) {
+            return false;
+        }
+        this.s = ck5Var.b();
+        int b = ck5Var.b();
+        this.t = b;
+        int i = b & jq7.d4;
+        this.u = i;
+        int i2 = this.s;
+        if (i2 < this.p) {
+            this.p = i2;
+        }
+        if (i2 > this.q) {
+            this.q = i2;
+        }
+        xug xugVar = xug.s;
+        byte b2 = xugVar.a;
+        if (i != b2 && i >= xug.e.a) {
+            byte b3 = xug.r.a;
+        }
+        this.r++;
+        Class cls = l8h.a;
+        if ((b & 1024) != 0) {
+            int i3 = this.o;
+            this.o = i3 + 1;
+            this.m[i3] = i2;
+        }
+        this.y = null;
+        this.z = null;
+        this.A = null;
+        int i4 = this.d;
+        if (i > b2) {
+            this.v = ck5Var.b();
+            int i5 = this.u;
+            if (i5 != xug.b.a + 51 && i5 != xug.d.a + 51) {
+                if (i5 != xug.c.a + 51 || (i4 & 1) != 1) {
+                    return true;
+                }
+                this.z = c();
+            }
+            this.y = c();
+            return true;
+        }
+        this.x = b(this.c, (String) c());
+        if ((i4 & 1) == 1 && this.u <= xug.d.a) {
+            this.w = ck5Var.b();
+        }
+        int i6 = this.u;
+        if (i6 == xug.b.a || i6 == xug.d.a) {
+            this.y = this.x.getType();
+            return true;
+        }
+        if (i6 != xug.f.a && i6 != xug.r.a) {
+            if (i6 != xug.c.a && i6 != xug.h.a && i6 != xug.n.a) {
+                if (i6 == xugVar.a) {
+                    this.A = c();
+                }
+                return true;
+            }
+            this.z = c();
+        }
+        this.y = c();
+        return true;
+        return true;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final Object set(int i, Object obj) {
-        c();
-        Object obj2 = this.b.set(i, obj);
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.b.size();
+    public final Object c() {
+        int i = this.n;
+        this.n = i + 1;
+        return this.b[i];
     }
 }

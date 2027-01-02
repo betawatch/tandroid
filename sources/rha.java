@@ -1,12 +1,90 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.location.Address;
+import android.location.Geocoder;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class rha {
-    public final evb a = new evb();
-    public TLObject b;
-    public int c;
-    public CharSequence d;
+public final /* synthetic */ class rha implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ FrameLayout b;
+    public final /* synthetic */ double c;
+    public final /* synthetic */ double d;
+
+    public /* synthetic */ rha(FrameLayout frameLayout, double d, double d2, byte b) {
+        this.a = b;
+        this.b = frameLayout;
+        this.c = d;
+        this.d = d2;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                sha shaVar = (sha) this.b;
+                double d = this.c;
+                double d2 = this.d;
+                try {
+                    List<Address> fromLocation = new Geocoder(a.b, md6.D0().y).getFromLocation(d, d2, 1);
+                    if (fromLocation.isEmpty()) {
+                        String c = df6.c(d2, d);
+                        shaVar.O = c;
+                        if (c == null) {
+                            shaVar.O = "";
+                        } else {
+                            shaVar.O = "🌊 " + ((Object) shaVar.O);
+                        }
+                    } else {
+                        Address address = fromLocation.get(0);
+                        StringBuilder sb = new StringBuilder();
+                        HashSet hashSet = new HashSet();
+                        hashSet.add(address.getSubAdminArea());
+                        hashSet.add(address.getAdminArea());
+                        hashSet.add(address.getLocality());
+                        hashSet.add(address.getCountryName());
+                        Iterator it = hashSet.iterator();
+                        while (it.hasNext()) {
+                            String str = (String) it.next();
+                            if (!TextUtils.isEmpty(str)) {
+                                if (sb.length() > 0) {
+                                    sb.append(", ");
+                                }
+                                sb.append(str);
+                            }
+                        }
+                        shaVar.O = sb.toString();
+                        String b = df6.b(address.getCountryCode());
+                        if (b != null && lw3.g(b) != null) {
+                            shaVar.O = b + " " + ((Object) shaVar.O);
+                        }
+                    }
+                } catch (Exception unused) {
+                }
+                pm.h3(new rha(shaVar, d, d2, (byte) 1));
+                break;
+            case 1:
+                sha shaVar2 = (sha) this.b;
+                double d3 = this.c;
+                double d4 = this.d;
+                shaVar2.L = d3;
+                shaVar2.M = d4;
+                shaVar2.K = false;
+                CharSequence charSequence = shaVar2.O;
+                nka nkaVar = shaVar2.d;
+                CharSequence m = lw3.m(charSequence, nkaVar.getPaint().getFontMetricsInt(), false, null, 0);
+                shaVar2.O = m;
+                nkaVar.l(m, false);
+                break;
+            default:
+                ((k42) this.b).w0(this.c, this.d);
+                break;
+        }
+    }
 }

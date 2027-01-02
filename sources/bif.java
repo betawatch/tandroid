@@ -1,47 +1,44 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import android.text.Editable;
 import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bif implements yjf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ UserInfoActivity b;
+public final class bif extends qu3 {
+    public final /* synthetic */ byte I;
+    public final /* synthetic */ UserInfoActivity J;
 
-    public /* synthetic */ bif(UserInfoActivity userInfoActivity, byte b) {
-        this.a = b;
-        this.b = userInfoActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bif(UserInfoActivity userInfoActivity, Context context, String str, int i, ave aveVar) {
+        super(context, str, true, false, i, aveVar);
+        this.I = (byte) 2;
+        this.J = userInfoActivity;
     }
 
-    @Override // yjf
-    public final void a(Object obj) {
-        byte b = this.a;
-        UserInfoActivity userInfoActivity = this.b;
+    @Override // qu3
+    public final void b(Editable editable) {
+        byte b = this.I;
+        UserInfoActivity userInfoActivity = this.J;
         switch (b) {
             case 0:
-                userInfoActivity.N = (elb) obj;
-                za zaVar = userInfoActivity.y;
-                if (zaVar != null) {
-                    zaVar.j3.O(true);
-                }
-                userInfoActivity.m0(true);
+                userInfoActivity.l0(true);
+                break;
+            case 1:
+                userInfoActivity.l0(true);
                 break;
             default:
-                iqb iqbVar = (iqb) obj;
-                if (userInfoActivity.O != iqbVar) {
-                    userInfoActivity.O = iqbVar;
-                    if (iqbVar != null) {
-                        os2.v(null, 2131751156, j41.b0(userInfoActivity), R.raw.contact_check, 36);
-                    }
-                    userInfoActivity.m0(true);
-                    za zaVar2 = userInfoActivity.y;
-                    if (zaVar2 != null) {
-                        zaVar2.j3.O(true);
-                        break;
-                    }
-                }
+                userInfoActivity.l0(true);
+                userInfoActivity.r0();
                 break;
         }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ bif(UserInfoActivity userInfoActivity, Context context, String str, ave aveVar, byte b) {
+        super(context, str, false, false, -1, aveVar);
+        this.I = b;
+        this.J = userInfoActivity;
     }
 }

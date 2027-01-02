@@ -1,48 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class f38 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
-    public float a0;
-    public float b0;
-    public final a61 c0;
-    public boolean d0;
+public final /* synthetic */ class f38 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ i48 b;
 
-    public f38(g38 g38Var, Context context) {
-        super(context, g38Var.m1);
-        this.c0 = new a61(this);
-        this.d0 = true;
+    public /* synthetic */ f38(i48 i48Var, byte b) {
+        this.a = b;
+        this.b = i48Var;
     }
 
-    @Override // org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float a = this.c0.a(0.05f);
-        if (a < 1.0f) {
-            canvas.save();
-            canvas.scale(a, a, this.a0, this.b0);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, bvb bvbVar) {
+        byte b = this.a;
+        byte b2 = 4;
+        i48 i48Var = this.b;
+        switch (b) {
+            case 0:
+                i48Var.getClass();
+                pm.h3(new uv7(i48Var, bvbVar, tLObject, b2));
+                break;
+            case 1:
+                i48Var.getClass();
+                pm.h3(new qo7(i48Var, bvbVar, (byte) 27));
+                break;
+            case 2:
+                i48Var.getClass();
+                pm.h3(new b38(i48Var, b2));
+                break;
+            default:
+                pm.h3(new qo7(i48Var, tLObject, (byte) 26));
+                break;
         }
-        super.dispatchDraw(canvas);
-        if (a < 1.0f) {
-            canvas.restore();
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        int action = motionEvent.getAction();
-        a61 a61Var = this.c0;
-        if (action == 0) {
-            this.a0 = motionEvent.getX();
-            this.b0 = motionEvent.getY();
-            a61Var.c(this.d0);
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            a61Var.c(false);
-        }
-        return super.dispatchTouchEvent(motionEvent);
     }
 }

@@ -1,97 +1,53 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class xu2 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uv2 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class xu2 extends LinearLayout {
+    public final vf0 a;
 
-    public /* synthetic */ xu2(uv2 uv2Var, byte b) {
-        this.a = b;
-        this.b = uv2Var;
+    public xu2(Context context) {
+        super(context);
+        setOrientation(1);
+        vf0 vf0Var = new vf0(context);
+        this.a = vf0Var;
+        vf0Var.setImageDrawable(new ic6(vf0Var, "m418 282.6c13.4-21.1 20.2-44.9 20.2-70.8 0-88.3-79.8-175.3-178.9-175.3-100.1 0-178.9 88-178.9 175.3 0 46.6 16.9 73.1 29.1 86.1-19.3 23.4-30.9 52.3-34.6 86.1-2.5 22.7 3.2 41.4 17.4 57.3 14.3 16 51.7 35 148.1 35 41.2 0 119.9-5.3 156.7-18.3 49.5-17.4 59.2-41.1 59.2-76.2 0-41.5-12.9-74.8-38.3-99.2z", pm.M(110.0f), pm.M(110.0f)));
+        if (!pm.S1()) {
+            addView(vf0Var, f2i.r(jq7.u1, jq7.u1, 49));
+        }
+        TextView k = s98.k(context, 1, 20.0f);
+        fwe.X(k, eve.A6, null);
+        k.setGravity(1);
+        k.setText(md6.M0(2131747755, null));
+        k.setTypeface(pm.o());
+        addView(k, f2i.t(-2, -2, 49, 0, 15, 0, 7));
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 14.0f);
+        fwe.X(textView, eve.W6, null);
+        textView.setGravity(1);
+        textView.setText(md6.M0(2131747754, null));
+        textView.setMaxWidth(pm.M(260.0f));
+        textView.setLineSpacing(pm.M(2.0f), 1.0f);
+        addView(textView, f2i.t(-2, -2, 49, 0, 0, 0, 19));
+        e61 e61Var = new e61(null, context, true);
+        e61Var.setUseWrapContent(true);
+        e61Var.f();
+        e61Var.setPadding(pm.M(28.0f), 0, pm.M(28.0f), 0);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("c");
+        spannableStringBuilder.setSpan(new jm2(R.drawable.filled_new_contact_24, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) md6.M0(2131747884, null));
+        e61Var.i(spannableStringBuilder, false, true);
+        addView(e61Var, f2i.r(-2, 44, 49));
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final jxb jxbVar) {
-        byte b = this.a;
-        final byte b2 = 1;
-        final uv2 uv2Var = this.b;
-        switch (b) {
-            case 0:
-                pm.h3(new Runnable() { // from class: zu2
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        jxb jxbVar2 = jxbVar;
-                        uv2 uv2Var2 = uv2Var;
-                        switch (b3) {
-                            case 0:
-                                if (jxbVar2 == null) {
-                                    uv2Var2.L = ((hkb) tLObject2).days;
-                                    uv2Var2.K = (byte) 2;
-                                } else {
-                                    uv2Var2.K = (byte) 0;
-                                }
-                                uv2Var2.getNotificationCenter().k(50, new Object[0]);
-                                break;
-                            default:
-                                if (jxbVar2 == null) {
-                                    uv2Var2.b0 = (qyb) tLObject2;
-                                    uv2Var2.J = (byte) 2;
-                                } else {
-                                    uv2Var2.J = (byte) 0;
-                                }
-                                uv2Var2.getNotificationCenter().k(50, new Object[0]);
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 1:
-                if (tLObject != null) {
-                    vjd vjdVar = (vjd) tLObject;
-                    if (vjdVar.message.length() != 0) {
-                        pm.h3(new cf2(uv2Var, vjdVar, b2));
-                        break;
-                    }
-                }
-                break;
-            default:
-                final byte b3 = 0;
-                pm.h3(new Runnable() { // from class: zu2
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        jxb jxbVar2 = jxbVar;
-                        uv2 uv2Var2 = uv2Var;
-                        switch (b32) {
-                            case 0:
-                                if (jxbVar2 == null) {
-                                    uv2Var2.L = ((hkb) tLObject2).days;
-                                    uv2Var2.K = (byte) 2;
-                                } else {
-                                    uv2Var2.K = (byte) 0;
-                                }
-                                uv2Var2.getNotificationCenter().k(50, new Object[0]);
-                                break;
-                            default:
-                                if (jxbVar2 == null) {
-                                    uv2Var2.b0 = (qyb) tLObject2;
-                                    uv2Var2.J = (byte) 2;
-                                } else {
-                                    uv2Var2.J = (byte) 0;
-                                }
-                                uv2Var2.getNotificationCenter().k(50, new Object[0]);
-                                break;
-                        }
-                    }
-                });
-                break;
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.setImageDrawable(new n39(R.raw.utyan_empty, pm.M(110.0f), pm.M(110.0f)));
     }
 }

@@ -1,45 +1,54 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wl7 implements View.OnClickListener {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class wl7 extends qx7 implements Serializable {
+    public static final wl7 b = new wl7(0);
+    public static final wl7 c = new wl7(1);
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bm7 b;
 
-    public /* synthetic */ wl7(bm7 bm7Var, byte b) {
-        this.a = b;
-        this.b = bm7Var;
+    public /* synthetic */ wl7(byte b2) {
+        this.a = b2;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        bm7 bm7Var = this.b;
-        switch (b) {
+    @Override // qx7
+    public final qx7 a() {
+        switch (this.a) {
             case 0:
-                am7 am7Var = bm7Var.k2;
-                HashSet hashSet = bm7Var.X1;
-                if (hashSet.size() != 0 && am7Var != null) {
-                    ArrayList arrayList = new ArrayList();
-                    for (s8d s8dVar : bm7Var.c2.values()) {
-                        if (hashSet.contains(Long.valueOf(s8dVar.id))) {
-                            arrayList.add(Long.valueOf(s8dVar.id));
-                        }
-                    }
-                    am7Var.a(arrayList);
-                    bm7Var.dismiss();
-                    break;
-                }
-                break;
+                return c;
             default:
-                bm7Var.X1.clear();
-                bm7Var.S1.d.b(true);
-                bm7Var.X0(true, false);
-                break;
+                return b;
+        }
+    }
+
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                Comparable comparable = (Comparable) obj;
+                Comparable comparable2 = (Comparable) obj2;
+                comparable.getClass();
+                comparable2.getClass();
+                return comparable.compareTo(comparable2);
+            default:
+                Comparable comparable3 = (Comparable) obj;
+                Comparable comparable4 = (Comparable) obj2;
+                comparable3.getClass();
+                if (comparable3 == comparable4) {
+                    return 0;
+                }
+                return comparable4.compareTo(comparable3);
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                return "Ordering.natural()";
+            default:
+                return "Ordering.natural().reverse()";
         }
     }
 }

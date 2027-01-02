@@ -1,37 +1,41 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class ord extends nrd {
-    public ArrayList<iqb> chats;
-    public ArrayList<fwc> gifts;
-    public int hash;
-    public ArrayList<s8d> users;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class ord extends mrd {
+    public long amount;
+    private int flags;
+    public boolean gasless_available;
+    public String nft_address;
+    public byte[] payload;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "payments.starGifts";
+        return "payments.starGiftOnchainSalePayload";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.hash = inputSerializedData.readInt32(z);
-        this.gifts = Vector.deserialize(inputSerializedData, new ppd((byte) 7), z);
-        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
-        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.gasless_available = TLObject.hasFlag(readInt32, 1);
+        this.nft_address = inputSerializedData.readString(z);
+        this.amount = inputSerializedData.readInt64(z);
+        this.payload = inputSerializedData.readByteArray(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(785918357);
-        outputSerializedData.writeInt32(this.hash);
-        Vector.serialize(outputSerializedData, this.gifts);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(1024677616);
+        int flag = TLObject.setFlag(this.flags, 1, this.gasless_available);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.nft_address);
+        outputSerializedData.writeInt64(this.amount);
+        outputSerializedData.writeByteArray(this.payload);
     }
 }

@@ -1,80 +1,154 @@
 // default package
 
-import java.util.ListIterator;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.text.TextUtils;
+import android.util.Log;
+import com.google.android.gms.cast.CastDevice;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class cng extends vgf implements ListIterator {
-    public final int b;
-    public int c;
-    public final sng d;
+public final class cng extends lx6 {
+    public static final dg6 b = new dg6("MediaRouterCallback", null);
+    public final xlg a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cng(sng sngVar, int i) {
-        super((byte) 7);
-        int size = sngVar.size();
-        if (i < 0 || i > size) {
-            lq3.d(hli.c(i, size, "index"));
-            throw null;
+    public cng(xlg xlgVar) {
+        c7i.h(xlgVar);
+        this.a = xlgVar;
+    }
+
+    @Override // lx6
+    public final void d(qx6 qx6Var) {
+        try {
+            xlg xlgVar = this.a;
+            String str = qx6Var.c;
+            Bundle bundle = qx6Var.s;
+            Parcel R = xlgVar.R();
+            R.writeString(str);
+            rtg.c(R, bundle);
+            xlgVar.V(R, 1);
+        } catch (RemoteException e) {
+            b.a(e, "Unable to call %s on %s.", "onRouteAdded", xlg.class.getSimpleName());
         }
-        this.b = size;
-        this.c = i;
-        this.d = sngVar;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            c85.o();
-            return null;
+    @Override // lx6
+    public final void e(qx6 qx6Var) {
+        try {
+            xlg xlgVar = this.a;
+            String str = qx6Var.c;
+            Bundle bundle = qx6Var.s;
+            Parcel R = xlgVar.R();
+            R.writeString(str);
+            rtg.c(R, bundle);
+            xlgVar.V(R, 2);
+        } catch (RemoteException e) {
+            b.a(e, "Unable to call %s on %s.", "onRouteChanged", xlg.class.getSimpleName());
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            c85.o();
-            return null;
+    @Override // lx6
+    public final void f(qx6 qx6Var) {
+        try {
+            xlg xlgVar = this.a;
+            String str = qx6Var.c;
+            Bundle bundle = qx6Var.s;
+            Parcel R = xlgVar.R();
+            R.writeString(str);
+            rtg.c(R, bundle);
+            xlgVar.V(R, 3);
+        } catch (RemoteException e) {
+            b.a(e, "Unable to call %s on %s.", "onRouteRemoved", xlg.class.getSimpleName());
         }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
     }
 
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
+    @Override // lx6
+    public final void h(sx6 sx6Var, qx6 qx6Var, int i) {
+        CastDevice b2;
+        String str;
+        CastDevice b3;
+        xlg xlgVar = this.a;
+        Integer valueOf = Integer.valueOf(i);
+        String str2 = qx6Var.c;
+        dg6 dg6Var = b;
+        Log.i(dg6Var.a, dg6Var.d("onRouteSelected with reason = %d, routeId = %s", valueOf, str2));
+        if (qx6Var.l != 1) {
+            return;
+        }
+        if (str2 != null) {
+            try {
+                if (str2.endsWith("-groupRoute") && (b2 = CastDevice.b(qx6Var.s)) != null) {
+                    String str3 = b2.a;
+                    if (str3.startsWith("__cast_nearby__")) {
+                        str3 = str3.substring(16);
+                    }
+                    sx6.b();
+                    ArrayList arrayList = sx6.c().j;
+                    int size = arrayList.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        qx6 qx6Var2 = (qx6) obj;
+                        str = qx6Var2.c;
+                        if (str != null && !str.endsWith("-groupRoute") && (b3 = CastDevice.b(qx6Var2.s)) != null) {
+                            String str4 = b3.a;
+                            if (str4.startsWith("__cast_nearby__")) {
+                                str4 = str4.substring(16);
+                            }
+                            if (TextUtils.equals(str4, str3)) {
+                                dg6Var.b("routeId is changed from %s to %s", str2, str);
+                                break;
+                            }
+                        }
+                    }
+                }
+            } catch (RemoteException e) {
+                dg6Var.a(e, "Unable to call %s on %s.", "onRouteSelected", xlg.class.getSimpleName());
+                return;
+            }
+        }
+        str = str2;
+        Parcel T = xlgVar.T(xlgVar.R(), 7);
+        int readInt = T.readInt();
+        T.recycle();
+        Bundle bundle = qx6Var.s;
+        if (readInt < 220400000) {
+            Parcel R = xlgVar.R();
+            R.writeString(str);
+            rtg.c(R, bundle);
+            xlgVar.V(R, 4);
+            return;
+        }
+        Parcel R2 = xlgVar.R();
+        R2.writeString(str);
+        R2.writeString(str2);
+        rtg.c(R2, bundle);
+        xlgVar.V(R2, 8);
     }
 
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // lx6
+    public final void j(sx6 sx6Var, qx6 qx6Var, int i) {
+        Integer valueOf = Integer.valueOf(i);
+        String str = qx6Var.c;
+        dg6 dg6Var = b;
+        Log.i(dg6Var.a, dg6Var.d("onRouteUnselected with reason = %d, routeId = %s", valueOf, str));
+        if (qx6Var.l != 1) {
+            dg6Var.b("skip route unselection for non-cast route", new Object[0]);
+            return;
+        }
+        try {
+            xlg xlgVar = this.a;
+            Bundle bundle = qx6Var.s;
+            Parcel R = xlgVar.R();
+            R.writeString(str);
+            rtg.c(R, bundle);
+            R.writeInt(i);
+            xlgVar.V(R, 6);
+        } catch (RemoteException e) {
+            dg6Var.a(e, "Unable to call %s on %s.", "onRouteUnselected", xlg.class.getSimpleName());
+        }
     }
 }

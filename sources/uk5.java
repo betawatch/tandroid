@@ -1,91 +1,14 @@
 // default package
 
-import android.net.Uri;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class uk5 extends vk5 {
-    public static final uk5 o;
-    public final List d;
-    public final List e;
-    public final List f;
-    public final List g;
-    public final List h;
-    public final List i;
-    public final qq4 j;
-    public final List k;
-    public final Map l;
-    public final List m;
-    public final oj3 n;
+public final class uk5 {
+    public int a;
+    public int b;
+    public byte c;
+    public boolean d;
 
-    static {
-        List list = Collections.EMPTY_LIST;
-        o = new uk5("", list, list, list, list, list, list, null, list, false, Collections.EMPTY_MAP, list, null);
-    }
-
-    public uk5(String str, List list, List list2, List list3, List list4, List list5, List list6, qq4 qq4Var, List list7, boolean z, Map map, List list8, oj3 oj3Var) {
-        super(str, list, z);
-        ArrayList arrayList = new ArrayList();
-        for (int i = 0; i < list2.size(); i++) {
-            Uri uri = ((tk5) list2.get(i)).a;
-            if (!arrayList.contains(uri)) {
-                arrayList.add(uri);
-            }
-        }
-        b(arrayList, list3);
-        b(arrayList, list4);
-        b(arrayList, list5);
-        b(arrayList, list6);
-        this.d = DesugarCollections.unmodifiableList(arrayList);
-        this.e = DesugarCollections.unmodifiableList(list2);
-        this.f = DesugarCollections.unmodifiableList(list3);
-        this.g = DesugarCollections.unmodifiableList(list4);
-        this.h = DesugarCollections.unmodifiableList(list5);
-        this.i = DesugarCollections.unmodifiableList(list6);
-        this.j = qq4Var;
-        this.k = list7 != null ? DesugarCollections.unmodifiableList(list7) : null;
-        this.l = DesugarCollections.unmodifiableMap(map);
-        this.m = DesugarCollections.unmodifiableList(list8);
-        this.n = oj3Var;
-    }
-
-    public static void b(ArrayList arrayList, List list) {
-        for (int i = 0; i < list.size(); i++) {
-            Uri uri = ((sk5) list.get(i)).a;
-            if (!arrayList.contains(uri)) {
-                arrayList.add(uri);
-            }
-        }
-    }
-
-    public static ArrayList c(List list, int i, List list2) {
-        ArrayList arrayList = new ArrayList(list2.size());
-        for (int i2 = 0; i2 < list.size(); i2++) {
-            Object obj = list.get(i2);
-            int i3 = 0;
-            while (true) {
-                if (i3 < list2.size()) {
-                    jfb jfbVar = (jfb) list2.get(i3);
-                    if (jfbVar.b == i && jfbVar.c == i2) {
-                        arrayList.add(obj);
-                        break;
-                    }
-                    i3++;
-                }
-            }
-        }
-        return arrayList;
-    }
-
-    @Override // ri4
-    public final Object a(List list) {
-        ArrayList c = c(this.e, 0, list);
-        List list2 = Collections.EMPTY_LIST;
-        return new uk5(this.a, this.b, c, list2, c(this.g, 1, list), c(this.h, 2, list), list2, this.j, this.k, this.c, this.l, this.m, this.n);
+    public final String toString() {
+        return String.format("%s[version=%s, totalTagSize=%d]", uk5.class.getSimpleName(), Integer.valueOf(this.a), Integer.valueOf(this.b));
     }
 }

@@ -1,43 +1,78 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class eub extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public boolean can_view_history;
-    public int flags;
-    public bnc peer;
-    public boolean visible;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class eub extends TLObject {
+    public byte[] a_or_b;
+    public long access_hash;
+    public long admin_id;
+    public byte[] auth_key;
+    public long exchange_id;
+    public byte[] future_auth_key;
+    public long future_key_fingerprint;
+    public byte[] g_a;
+    public byte[] g_a_or_b;
+    public int id;
+    public int in_seq_no;
+    public int key_create_date;
+    public long key_fingerprint;
+    public byte[] key_hash;
+    public short key_use_count_in;
+    public short key_use_count_out;
+    public int layer;
+    public int mtproto_seq;
+    public long participant_id;
+    public int seq_in;
+    public int seq_out;
+    public int ttl;
+    public long user_id;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "communityPeer";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.can_view_history = TLObject.hasFlag(readInt32, 4);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.visible = inputSerializedData.readBool(z);
+    public static eub a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject iubVar;
+        switch (i) {
+            case -1417756512:
+                iubVar = new iub();
+                break;
+            case -931638658:
+                iubVar = new lub((byte) 0);
+                break;
+            case -94974410:
+                iubVar = new pub();
+                break;
+            case -39213129:
+                iubVar = new kub();
+                break;
+            case 332848423:
+                iubVar = new hub();
+                break;
+            case 505183301:
+                iubVar = new gub();
+                break;
+            case 1006044124:
+                iubVar = new nub();
+                break;
+            case 1223809356:
+                iubVar = new jub();
+                break;
+            case 1643173063:
+                iubVar = new fub();
+                break;
+            case 1651608194:
+                iubVar = new lub((byte) 1);
+                break;
+            case 1711395151:
+                iubVar = new oub();
+                break;
+            case 1722964307:
+                iubVar = new mub();
+                break;
+            default:
+                iubVar = null;
+                break;
         }
-        this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1981030077);
-        int flag = TLObject.setFlag(this.flags, 4, this.can_view_history);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeBool(this.visible);
-        }
-        this.peer.serializeToStream(outputSerializedData);
+        return (eub) TLObject.TLdeserialize("EncryptedChat", iubVar, inputSerializedData, i, z);
     }
 }

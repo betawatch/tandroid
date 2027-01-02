@@ -1,74 +1,32 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ayb extends TLObject {
-    public boolean exclude_archive;
-    public boolean expanded_view;
-    public ArrayList<Integer> filter_ids;
-    private int flags;
-    public ArrayList<String> for_you_do_not_translate_langs;
-    public String for_you_translate_to_lang;
-    public boolean open_added;
-
-    public static ayb a(InputSerializedData inputSerializedData, int i, boolean z) {
-        ayb aybVar;
-        if (1913803262 != i) {
-            aybVar = null;
-        } else {
-            aybVar = new ayb();
-            aybVar.filter_ids = new ArrayList<>();
-        }
-        return (ayb) TLObject.TLdeserialize("feedSettings", aybVar, inputSerializedData, i, z);
-    }
+public final class ayb extends zxb {
+    public long access_hash;
+    public int dc_id;
+    public long id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "feedSettings";
+        return "inputBotInlineMessageID";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.exclude_archive = TLObject.hasFlag(readInt32, 1);
-        this.open_added = TLObject.hasFlag(this.flags, 2);
-        this.expanded_view = TLObject.hasFlag(this.flags, 16);
-        this.filter_ids = Vector.deserializeInt(inputSerializedData, z);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.for_you_translate_to_lang = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.for_you_do_not_translate_langs = Vector.deserializeString(inputSerializedData, z);
-        }
+        this.dc_id = inputSerializedData.readInt32(z);
+        this.id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1913803262);
-        int flag = TLObject.setFlag(this.flags, 1, this.exclude_archive);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.open_added);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 16, this.expanded_view);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 4, this.for_you_translate_to_lang != null);
-        this.flags = flag4;
-        int flag5 = TLObject.setFlag(flag4, 8, this.for_you_do_not_translate_langs != null);
-        this.flags = flag5;
-        outputSerializedData.writeInt32(flag5);
-        Vector.serializeInt(outputSerializedData, this.filter_ids);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeString(this.for_you_translate_to_lang);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            Vector.serializeString(outputSerializedData, this.for_you_do_not_translate_langs);
-        }
+        outputSerializedData.writeInt32(-1995686519);
+        outputSerializedData.writeInt32(this.dc_id);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt64(this.access_hash);
     }
 }

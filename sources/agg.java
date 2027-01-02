@@ -1,13 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class agg {
-    public final bgg a;
-    public final xc9 b;
+    public final /* synthetic */ xy6 a;
 
-    public agg(bgg bggVar, xc9 xc9Var) {
-        this.a = bggVar;
-        this.b = xc9Var;
+    public agg(xy6 xy6Var) {
+        this.a = xy6Var;
     }
 }

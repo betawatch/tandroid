@@ -1,55 +1,17 @@
 // default package
 
-import android.util.Log;
-import android.util.LongSparseArray;
-import java.lang.reflect.Field;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class v7i {
-    public static Field a;
-    public static boolean b;
-    public static Class c;
-    public static boolean d;
-    public static Field e;
-    public static boolean f;
-    public static Field g;
-    public static boolean h;
+public final class v7i implements vt7 {
+    public static final v7i a = new v7i();
+    public static final ob4 b = new ob4("errorCode", b50.o(zlg.i(ovg.class, new jtg(1))));
+    public static final ob4 c = new ob4("subjectSegmenterOptions", b50.o(zlg.i(ovg.class, new jtg(2))));
 
-    public static void a(Object obj) {
-        LongSparseArray longSparseArray;
-        if (!d) {
-            try {
-                c = Class.forName("android.content.res.ThemedResourceCache");
-            } catch (ClassNotFoundException e2) {
-                Log.e("ResourcesFlusher", "Could not find ThemedResourceCache class", e2);
-            }
-            d = true;
-        }
-        Class cls = c;
-        if (cls != null) {
-            if (!f) {
-                try {
-                    Field declaredField = cls.getDeclaredField("mUnthemedEntries");
-                    e = declaredField;
-                    declaredField.setAccessible(true);
-                } catch (NoSuchFieldException e3) {
-                    Log.e("ResourcesFlusher", "Could not retrieve ThemedResourceCache#mUnthemedEntries field", e3);
-                }
-                f = true;
-            }
-            Field field = e;
-            if (field != null) {
-                try {
-                    longSparseArray = (LongSparseArray) field.get(obj);
-                } catch (IllegalAccessException e4) {
-                    Log.e("ResourcesFlusher", "Could not retrieve value from ThemedResourceCache#mUnthemedEntries", e4);
-                    longSparseArray = null;
-                }
-                if (longSparseArray != null) {
-                    gi9.a(longSparseArray);
-                }
-            }
-        }
+    @Override // c34
+    public final void a(Object obj, Object obj2) {
+        wni wniVar = (wni) obj;
+        wt7 wt7Var = (wt7) obj2;
+        wt7Var.a(b, wniVar.a);
+        wt7Var.a(c, wniVar.b);
     }
 }

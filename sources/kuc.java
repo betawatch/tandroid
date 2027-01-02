@@ -2,31 +2,92 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnum;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLParseException;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class kuc extends huc {
-    public byte[] file_hash;
-    public String text;
-    public suc type;
+public enum kuc implements TLEnum {
+    a(-874308058),
+    b(-1995211763),
+    c(115615172),
+    d(-1908627474),
+    e(-1596951477),
+    f(-1717268701),
+    h(1034709504),
+    n(-1713143702),
+    r(-1658158621),
+    s(-1289704741),
+    w(-1954007928),
+    x(-368907213),
+    y(-63531698);
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "secureValueErrorFile";
+    public final int constructor;
+
+    kuc(int i) {
+        this.constructor = i;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.type = suc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.file_hash = inputSerializedData.readByteArray(z);
-        this.text = inputSerializedData.readString(z);
+    public static kuc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        kuc kucVar;
+        switch (i) {
+            case -1995211763:
+                kucVar = b;
+                break;
+            case -1954007928:
+                kucVar = w;
+                break;
+            case -1908627474:
+                kucVar = d;
+                break;
+            case -1717268701:
+                kucVar = f;
+                break;
+            case -1713143702:
+                kucVar = n;
+                break;
+            case -1658158621:
+                kucVar = r;
+                break;
+            case -1596951477:
+                kucVar = e;
+                break;
+            case -1289704741:
+                kucVar = s;
+                break;
+            case -874308058:
+                kucVar = a;
+                break;
+            case -368907213:
+                kucVar = x;
+                break;
+            case -63531698:
+                kucVar = y;
+                break;
+            case 115615172:
+                kucVar = c;
+                break;
+            case 1034709504:
+                kucVar = h;
+                break;
+            default:
+                kucVar = null;
+                break;
+        }
+        if (kucVar == null) {
+            TLParseException.doThrowOrLog(inputSerializedData, "SecureValueType", i, z);
+        }
+        return kucVar;
     }
 
-    @Override // org.telegram.tgnet.TLObject
+    @Override // org.telegram.tgnet.TLEnum
+    public final /* synthetic */ boolean is(TLObject tLObject) {
+        return dja.b(this, tLObject);
+    }
+
+    @Override // org.telegram.tgnet.TLEnum
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2054162547);
-        this.type.serializeToStream(outputSerializedData);
-        outputSerializedData.writeByteArray(this.file_hash);
-        outputSerializedData.writeString(this.text);
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

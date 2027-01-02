@@ -3,7 +3,7 @@
 import android.graphics.drawable.Drawable;
 import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class yo implements Drawable.Callback {
     public final /* synthetic */ byte a;
@@ -21,54 +21,54 @@ public final class yo implements Drawable.Callback {
                 ((bp) this.b).invalidateSelf();
                 break;
             case 1:
-                ((ln0) this.b).invalidateSelf();
+                ((in0) this.b).invalidateSelf();
                 break;
             case 2:
-                ((mh2) this.b).invalidateSelf();
+                ((rg2) this.b).invalidateSelf();
                 break;
             case 3:
-                ((qj2) this.b).invalidateSelf();
+                ((ui2) this.b).invalidateSelf();
                 break;
             case 4:
                 break;
             case 5:
-                ((h25) this.b).c.invalidate();
+                ((l05) this.b).c.invalidate();
                 break;
             case 6:
-                ((j25) this.b).c.invalidate();
+                ((n05) this.b).c.invalidate();
                 break;
             case 7:
-                wl1 wl1Var = ((hx8) this.b).g;
-                if (wl1Var != null) {
-                    wl1Var.invalidate();
+                pl1 pl1Var = ((bu8) this.b).g;
+                if (pl1Var != null) {
+                    pl1Var.invalidate();
                     break;
                 }
                 break;
             case 8:
-                n99 n99Var = (n99) this.b;
-                View view = n99Var.V;
+                y59 y59Var = (y59) this.b;
+                View view = y59Var.V;
                 if (view != null) {
                     view.invalidate();
-                    if (n99Var.Q && view.getParent() != null && (view.getParent().getParent() instanceof View)) {
+                    if (y59Var.Q && view.getParent() != null && (view.getParent().getParent() instanceof View)) {
                         ((View) view.getParent().getParent()).invalidate();
                         break;
                     }
                 }
                 break;
             case 9:
-                ((vj9) this.b).b.invalidate();
+                ((zf9) this.b).b.invalidate();
                 break;
             case 10:
-                ((d3a) this.b).b.run();
+                ((ty9) this.b).b.run();
                 break;
             case 11:
-                ((nxa) this.b).h.invalidate();
+                ((qsa) this.b).h.invalidate();
                 break;
             case 12:
                 ((View) this.b).invalidate();
                 break;
             default:
-                ((j9f) this.b).invalidateSelf();
+                ((k9f) this.b).invalidateSelf();
                 break;
         }
     }
@@ -80,13 +80,13 @@ public final class yo implements Drawable.Callback {
                 ((bp) this.b).scheduleSelf(runnable, j);
                 break;
             case 1:
-                ((ln0) this.b).scheduleSelf(runnable, j);
+                ((in0) this.b).scheduleSelf(runnable, j);
                 break;
             case 2:
-                ((mh2) this.b).scheduleSelf(runnable, j);
+                ((rg2) this.b).scheduleSelf(runnable, j);
                 break;
             case 3:
-                ((qj2) this.b).scheduleSelf(runnable, j);
+                ((ui2) this.b).scheduleSelf(runnable, j);
                 break;
             case 4:
                 Drawable.Callback callback = (Drawable.Callback) this.b;
@@ -96,13 +96,13 @@ public final class yo implements Drawable.Callback {
                 }
                 break;
             case 5:
-                ((h25) this.b).c.invalidate();
+                ((l05) this.b).c.invalidate();
                 break;
             case 6:
-                ((j25) this.b).c.invalidate();
+                ((n05) this.b).c.invalidate();
                 break;
             case 8:
-                View view = ((n99) this.b).V;
+                View view = ((y59) this.b).V;
                 if (view != null) {
                     view.scheduleDrawable(drawable, runnable, j);
                     break;
@@ -118,13 +118,13 @@ public final class yo implements Drawable.Callback {
                 ((bp) this.b).unscheduleSelf(runnable);
                 break;
             case 1:
-                ((ln0) this.b).unscheduleSelf(runnable);
+                ((in0) this.b).unscheduleSelf(runnable);
                 break;
             case 2:
-                ((mh2) this.b).unscheduleSelf(runnable);
+                ((rg2) this.b).unscheduleSelf(runnable);
                 break;
             case 3:
-                ((qj2) this.b).unscheduleSelf(runnable);
+                ((ui2) this.b).unscheduleSelf(runnable);
                 break;
             case 4:
                 Drawable.Callback callback = (Drawable.Callback) this.b;
@@ -134,13 +134,13 @@ public final class yo implements Drawable.Callback {
                 }
                 break;
             case 5:
-                ((h25) this.b).c.invalidate();
+                ((l05) this.b).c.invalidate();
                 break;
             case 6:
-                ((j25) this.b).c.invalidate();
+                ((n05) this.b).c.invalidate();
                 break;
             case 8:
-                View view = ((n99) this.b).V;
+                View view = ((y59) this.b).V;
                 if (view != null) {
                     view.unscheduleDrawable(drawable, runnable);
                     break;

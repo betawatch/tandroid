@@ -1,61 +1,62 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public abstract class h4c extends TLObject {
-    public long access_hash;
-    public long channel_id;
-    public long chat_id;
-    public int msg_id;
-    public h4c peer;
-    public long user_id;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class h4c extends g4c {
+    public int flags;
+    public boolean noautolink;
+    public boolean rtl;
+    public ArrayList<oic> blocks = new ArrayList<>();
+    public ArrayList<g3c> photos = new ArrayList<>();
+    public ArrayList<hzb> documents = new ArrayList<>();
+    public ArrayList<g6c> users = new ArrayList<>();
 
-    public static h4c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject l4cVar;
-        switch (i) {
-            case -1667893317:
-                l4cVar = new l4c();
-                break;
-            case -1468331492:
-                l4cVar = new s4c();
-                break;
-            case -1121318848:
-                l4cVar = new k4c();
-                break;
-            case -571955892:
-                l4cVar = new r4c();
-                break;
-            case 396093539:
-                l4cVar = new o4c();
-                break;
-            case 398123750:
-                l4cVar = new t4c();
-                break;
-            case 548253432:
-                l4cVar = new m4c();
-                break;
-            case 666680316:
-                l4cVar = new j4c();
-                break;
-            case 900291769:
-                l4cVar = new n4c();
-                break;
-            case 2072935910:
-                l4cVar = new u4c();
-                break;
-            case 2107670217:
-                l4cVar = new q4c();
-                break;
-            case 2134579434:
-                l4cVar = new p4c();
-                break;
-            default:
-                l4cVar = null;
-                break;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "inputRichMessage";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.rtl = TLObject.hasFlag(readInt32, 1);
+        this.noautolink = TLObject.hasFlag(this.flags, 2);
+        this.blocks = Vector.deserialize(inputSerializedData, new ffb((byte) 18), z);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.photos = Vector.deserialize(inputSerializedData, new ffb((byte) 19), z);
         }
-        return (h4c) TLObject.TLdeserialize("InputPeer", l4cVar, inputSerializedData, i, z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.documents = Vector.deserialize(inputSerializedData, new ffb((byte) 17), z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.users = Vector.deserialize(inputSerializedData, new ffb((byte) 15), z);
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-456898052);
+        int flag = TLObject.setFlag(this.flags, 1, this.rtl);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.noautolink);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        Vector.serialize(outputSerializedData, this.blocks);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            Vector.serialize(outputSerializedData, this.photos);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            Vector.serialize(outputSerializedData, this.documents);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            Vector.serialize(outputSerializedData, this.users);
+        }
     }
 }

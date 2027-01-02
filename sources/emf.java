@@ -5,45 +5,45 @@ import android.util.Pair;
 import android.view.Surface;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class emf {
-    public final wk2 a;
-    public final qq4 b;
-    public final wd9 c;
-    public final vr5 d;
-    public final n9f e;
-    public final hm2 f;
+    public final ak2 a;
+    public final wo4 b;
+    public final da9 c;
+    public final xp5 d;
+    public final o9f e;
+    public final ll2 f;
     public final String g;
     public final int h;
     public final LogSessionId i;
-    public xib j;
-    public volatile gb3 k;
+    public pdb j;
+    public volatile ba3 k;
     public volatile int l;
     public volatile boolean m;
 
-    public emf(wk2 wk2Var, qq4 qq4Var, wd9 wd9Var, vr5 vr5Var, n9f n9fVar, hm2 hm2Var, LogSessionId logSessionId) {
+    public emf(ak2 ak2Var, wo4 wo4Var, da9 da9Var, xp5 xp5Var, o9f o9fVar, ll2 ll2Var, LogSessionId logSessionId) {
         String str;
-        jm2 jm2Var = qq4Var.L;
-        a7i.f(jm2Var != null);
-        this.a = wk2Var;
-        this.b = qq4Var;
-        this.c = wd9Var;
-        this.d = vr5Var;
-        this.e = n9fVar;
-        this.f = hm2Var;
+        nl2 nl2Var = wo4Var.L;
+        d7i.f(nl2Var != null);
+        this.a = ak2Var;
+        this.b = wo4Var;
+        this.c = da9Var;
+        this.d = xp5Var;
+        this.e = o9fVar;
+        this.f = ll2Var;
         this.i = logSessionId;
-        String str2 = qq4Var.t;
+        String str2 = wo4Var.t;
         str2.getClass();
         String str3 = "video/hevc";
-        if (n9fVar != null && (str = n9fVar.c) != null) {
+        if (o9fVar != null && (str = o9fVar.c) != null) {
             str2 = str;
-        } else if (rj7.k(str2)) {
+        } else if (ch7.k(str2)) {
             str2 = "video/hevc";
         }
-        int i = n9fVar != null ? n9fVar.d : 0;
-        if (i == 0 && jm2.h(jm2Var) && x44.f(str2, jm2Var).isEmpty()) {
-            if (x44.f("video/hevc", jm2Var).isEmpty()) {
+        int i = o9fVar != null ? o9fVar.d : 0;
+        if (i == 0 && nl2.h(nl2Var) && f34.f(str2, nl2Var).isEmpty()) {
+            if (f34.f("video/hevc", nl2Var).isEmpty()) {
                 i = 2;
             }
             Pair create = Pair.create(str3, Integer.valueOf(i));
@@ -56,25 +56,25 @@ public final class emf {
         this.h = ((Integer) create2.second).intValue();
     }
 
-    public final xib a(int i, int i2) {
-        jm2 jm2Var;
+    public final pdb a(int i, int i2) {
+        nl2 nl2Var;
         if (this.m) {
             return null;
         }
-        xib xibVar = this.j;
-        if (xibVar != null) {
-            return xibVar;
+        pdb pdbVar = this.j;
+        if (pdbVar != null) {
+            return pdbVar;
         }
         if (i < i2) {
             this.l = 90;
             i2 = i;
             i = i2;
         }
-        if (this.b.G % ws7.J2 == this.l % ws7.J2) {
+        if (this.b.G % jq7.J2 == this.l % jq7.J2) {
             this.l = this.b.G;
         }
         if (!this.c.contains(Integer.valueOf(this.l))) {
-            int i3 = (this.l + ws7.J2) % 360;
+            int i3 = (this.l + jq7.J2) % 360;
             if (this.c.contains(Integer.valueOf(i3))) {
                 this.l = i3;
             } else {
@@ -84,58 +84,58 @@ public final class emf {
                 i = i4;
             }
         }
-        pq4 pq4Var = new pq4();
-        pq4Var.z = i;
-        pq4Var.A = i2;
-        pq4Var.F = 0;
-        pq4Var.a(this.b.F);
-        pq4Var.s = rj7.n(this.g);
-        qq4 qq4Var = this.b;
-        if (jm2.h(qq4Var.L) && this.h != 0) {
-            jm2Var = jm2.h;
-        } else if (jm2.i.equals(qq4Var.L)) {
-            jm2Var = jm2.h;
+        vo4 vo4Var = new vo4();
+        vo4Var.z = i;
+        vo4Var.A = i2;
+        vo4Var.F = 0;
+        vo4Var.a(this.b.F);
+        vo4Var.s = ch7.n(this.g);
+        wo4 wo4Var = this.b;
+        if (nl2.h(wo4Var.L) && this.h != 0) {
+            nl2Var = nl2.h;
+        } else if (nl2.i.equals(wo4Var.L)) {
+            nl2Var = nl2.h;
         } else {
-            jm2Var = qq4Var.L;
-            jm2Var.getClass();
+            nl2Var = wo4Var.L;
+            nl2Var.getClass();
         }
-        pq4Var.K = jm2Var;
-        qq4 qq4Var2 = new qq4(pq4Var);
-        wk2 wk2Var = this.a;
-        pq4 a = qq4Var2.a();
-        a.s = rj7.n(vw9.i(qq4Var2, this.d));
-        this.k = wk2Var.g(new qq4(a), this.i);
-        qq4 qq4Var3 = this.k.c;
-        n9f n9fVar = this.e;
-        if (n9fVar != null) {
-            hm2 hm2Var = this.f;
+        vo4Var.K = nl2Var;
+        wo4 wo4Var2 = new wo4(vo4Var);
+        ak2 ak2Var = this.a;
+        vo4 a = wo4Var2.a();
+        a.s = ch7.n(ns9.i(wo4Var2, this.d));
+        this.k = ak2Var.n(new wo4(a), this.i);
+        wo4 wo4Var3 = this.k.c;
+        o9f o9fVar = this.e;
+        if (o9fVar != null) {
+            ll2 ll2Var = this.f;
             boolean z = this.l != 0;
             int i5 = this.h;
-            wr a2 = n9fVar.a();
-            if (n9fVar.d != i5) {
+            wr a2 = o9fVar.a();
+            if (o9fVar.d != i5) {
                 a2.b = i5;
             }
-            if (!Objects.equals(qq4Var2.t, qq4Var3.t)) {
-                a2.t(qq4Var3.t);
+            if (!Objects.equals(wo4Var2.t, wo4Var3.t)) {
+                a2.u(wo4Var3.t);
             }
             if (z) {
-                int i6 = qq4Var2.A;
-                int i7 = qq4Var3.A;
+                int i6 = wo4Var2.A;
+                int i7 = wo4Var3.A;
                 if (i6 != i7) {
                     a2.a = i7;
                 }
             } else {
-                int i8 = qq4Var2.B;
-                int i9 = qq4Var3.B;
+                int i8 = wo4Var2.B;
+                int i9 = wo4Var3.B;
                 if (i8 != i9) {
                     a2.a = i9;
                 }
             }
-            hm2Var.H(a2.e());
+            ll2Var.F(a2.e());
         }
         Surface surface = this.k.e;
         surface.getClass();
-        this.j = new xib(surface, qq4Var3.A, qq4Var3.B, this.l, true);
+        this.j = new pdb(surface, wo4Var3.A, wo4Var3.B, this.l, true);
         if (this.m) {
             this.k.i();
         }
@@ -144,20 +144,20 @@ public final class emf {
 
     public final void b() {
         if (this.k != null) {
-            gb3 gb3Var = this.k;
-            if (!gb3Var.i.get()) {
+            ba3 ba3Var = this.k;
+            if (!ba3Var.i.get()) {
                 try {
                     Thread.sleep(100L);
                 } catch (InterruptedException unused) {
                     Thread.currentThread().interrupt();
                 }
             }
-            y93.a(gb3Var.g, gb3Var.h);
+            t83.a(ba3Var.g, ba3Var.h);
             try {
-                gb3Var.d.signalEndOfInputStream();
+                ba3Var.d.signalEndOfInputStream();
             } catch (RuntimeException e) {
-                log.c("DefaultCodec", "MediaCodec error", e);
-                throw gb3Var.b(e);
+                dog.c("DefaultCodec", "MediaCodec error", e);
+                throw ba3Var.b(e);
             }
         }
     }

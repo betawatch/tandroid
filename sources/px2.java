@@ -1,117 +1,174 @@
 // default package
 
+import android.content.Context;
 import android.os.Build;
-import android.text.Html;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.TextUtils;
-import android.text.style.StrikethroughSpan;
-import android.text.style.StyleSpan;
-import android.text.style.URLSpan;
-import android.text.style.UnderlineSpan;
+import android.view.View;
+import android.view.ViewGroup;
+import j$.util.Objects;
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.text.Collator;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Locale;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class px2 {
-    public static SpannableStringBuilder a(String str) {
-        try {
-            byte b = 16;
-            Spanned fromHtml = Build.VERSION.SDK_INT >= 24 ? Html.fromHtml("<inject>" + str + "</inject>", 63, null, new nx2(new wii(b))) : Html.fromHtml("<inject>" + str + "</inject>", null, new nx2(new wii(b)));
-            if (fromHtml == null) {
-                return null;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class px2 extends v79 {
+    public final Context r;
+    public final HashMap s = new HashMap();
+    public final ArrayList w = new ArrayList();
+    public final /* synthetic */ sx2 x;
+
+    public px2(sx2 sx2Var, Context context, ArrayList arrayList, boolean z) {
+        Comparator waVar;
+        this.x = sx2Var;
+        this.r = context;
+        if (arrayList != null) {
+            for (int i = 0; i < arrayList.size(); i++) {
+                ox2 ox2Var = (ox2) arrayList.get(i);
+                String upperCase = ox2Var.a.substring(0, 1).toUpperCase();
+                ArrayList arrayList2 = (ArrayList) this.s.get(upperCase);
+                if (arrayList2 == null) {
+                    arrayList2 = new ArrayList();
+                    this.s.put(upperCase, arrayList2);
+                    this.w.add(upperCase);
+                }
+                arrayList2.add(ox2Var);
             }
-            Object[] spans = fromHtml.getSpans(0, fromHtml.length(), Object.class);
-            ArrayList arrayList = new ArrayList(spans.length);
-            ArrayList arrayList2 = new ArrayList();
-            ArrayList arrayList3 = new ArrayList();
-            for (Object obj : spans) {
-                int spanStart = fromHtml.getSpanStart(obj);
-                int spanEnd = fromHtml.getSpanEnd(obj);
-                if (obj instanceof StyleSpan) {
-                    int style = ((StyleSpan) obj).getStyle();
-                    if ((style & 1) > 0) {
-                        jec jecVar = new jec();
-                        jecVar.offset = spanStart;
-                        jecVar.length = spanEnd - spanStart;
-                        arrayList.add(jecVar);
+        } else {
+            try {
+                InputStream open = a.b.getResources().getAssets().open("countries.txt");
+                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(open));
+                while (true) {
+                    String readLine = bufferedReader.readLine();
+                    if (readLine == null) {
+                        break;
                     }
-                    if ((style & 2) > 0) {
-                        uec uecVar = new uec();
-                        uecVar.offset = spanStart;
-                        uecVar.length = spanEnd - spanStart;
-                        arrayList.add(uecVar);
-                    }
-                } else if (obj instanceof UnderlineSpan) {
-                    dfc dfcVar = new dfc();
-                    dfcVar.offset = spanStart;
-                    dfcVar.length = spanEnd - spanStart;
-                    arrayList.add(dfcVar);
-                } else if (obj instanceof StrikethroughSpan) {
-                    afc afcVar = new afc();
-                    afcVar.offset = spanStart;
-                    afcVar.length = spanEnd - spanStart;
-                    arrayList.add(afcVar);
-                } else if (obj instanceof ox2) {
-                    ox2 ox2Var = (ox2) obj;
-                    byte b2 = ox2Var.a;
-                    if (b2 == 0) {
-                        zec zecVar = new zec();
-                        zecVar.offset = spanStart;
-                        zecVar.length = spanEnd - spanStart;
-                        arrayList.add(zecVar);
-                    } else if (b2 == 1) {
-                        if (TextUtils.isEmpty(ox2Var.b)) {
-                            yec yecVar = new yec();
-                            yecVar.offset = spanStart;
-                            yecVar.length = spanEnd - spanStart;
-                            arrayList.add(yecVar);
-                        } else {
-                            arrayList2.add(ox2Var);
+                    String[] split = readLine.split(";");
+                    ox2 ox2Var2 = new ox2();
+                    ox2Var2.a = split[2];
+                    ox2Var2.c = split[0];
+                    String str = split[1];
+                    ox2Var2.d = str;
+                    if (!str.equals("FT") || !z) {
+                        String upperCase2 = ox2Var2.a.substring(0, 1).toUpperCase();
+                        ArrayList arrayList3 = (ArrayList) this.s.get(upperCase2);
+                        if (arrayList3 == null) {
+                            arrayList3 = new ArrayList();
+                            this.s.put(upperCase2, arrayList3);
+                            this.w.add(upperCase2);
                         }
-                    } else if (b2 == 2 || b2 == 3) {
-                        arrayList3.add(ox2Var);
-                    }
-                } else if (obj instanceof pn) {
-                    nec necVar = new nec();
-                    pn pnVar = (pn) obj;
-                    necVar.document_id = pnVar.documentId;
-                    necVar.document = pnVar.document;
-                    necVar.offset = spanStart;
-                    necVar.length = spanEnd - spanStart;
-                    arrayList.add(necVar);
-                }
-            }
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(fromHtml.toString());
-            cw6.j(arrayList, spannableStringBuilder, spannableStringBuilder, -1);
-            for (Object obj2 : spans) {
-                if (obj2 instanceof URLSpan) {
-                    int spanStart2 = fromHtml.getSpanStart(obj2);
-                    int spanEnd2 = fromHtml.getSpanEnd(obj2);
-                    String charSequence = fromHtml.subSequence(spanStart2, spanEnd2).toString();
-                    String url = ((URLSpan) obj2).getURL();
-                    if (charSequence.equals(url)) {
-                        spannableStringBuilder.setSpan(new URLSpan(url), spanStart2, spanEnd2, 33);
-                    } else {
-                        spannableStringBuilder.setSpan(new gff(url, null), spanStart2, spanEnd2, 33);
+                        arrayList3.add(ox2Var2);
                     }
                 }
+                bufferedReader.close();
+                open.close();
+            } catch (Exception e) {
+                xc4.g(e, true);
             }
-            cw6.a(arrayList, spannableStringBuilder, null);
-            for (int i = 0; i < arrayList2.size(); i++) {
-                ox2 ox2Var2 = (ox2) arrayList2.get(i);
-                int spanStart3 = fromHtml.getSpanStart(ox2Var2);
-                int spanEnd3 = fromHtml.getSpanEnd(ox2Var2);
-                spannableStringBuilder.setSpan(new qk2(ox2Var2.b, spannableStringBuilder.subSequence(spanStart3, spanEnd3).toString(), true), spanStart3, spanEnd3, 33);
-            }
-            for (int i2 = 0; i2 < arrayList3.size(); i2++) {
-                ox2 ox2Var3 = (ox2) arrayList3.get(i2);
-                q69.e(spannableStringBuilder, fromHtml.getSpanStart(ox2Var3), fromHtml.getSpanEnd(ox2Var3), ox2Var3.a == 3);
-            }
-            return spannableStringBuilder;
-        } catch (Exception e) {
-            qe4.e("Html.fromHtml", e);
-            return null;
         }
+        if (Build.VERSION.SDK_INT >= 24) {
+            Collator collator = Collator.getInstance(md6.D0().y != null ? md6.D0().y : Locale.getDefault());
+            Objects.requireNonNull(collator);
+            waVar = new zo0(collator, (byte) 0);
+        } else {
+            waVar = new wa((byte) 9);
+        }
+        Collections.sort(this.w, waVar);
+        Iterator it = this.s.values().iterator();
+        while (it.hasNext()) {
+            Collections.sort((ArrayList) it.next(), new ap0(waVar, (byte) 2));
+        }
+    }
+
+    @Override // i79
+    public final String F(int i) {
+        int S = S(i);
+        ArrayList arrayList = this.w;
+        if (S == -1) {
+            S = arrayList.size() - 1;
+        }
+        return (String) arrayList.get(S);
+    }
+
+    @Override // i79
+    public final void G(a89 a89Var, float f, int[] iArr) {
+        iArr[0] = (int) (b() * f);
+        iArr[1] = 0;
+    }
+
+    @Override // v79
+    public final int M(int i) {
+        ArrayList arrayList = this.w;
+        int size = ((ArrayList) this.s.get(arrayList.get(i))).size();
+        return i != arrayList.size() + (-1) ? size + 1 : size;
+    }
+
+    @Override // v79
+    public final int P(int i, int i2) {
+        return i2 < ((ArrayList) this.s.get(this.w.get(i))).size() ? 0 : 1;
+    }
+
+    @Override // v79
+    public final int R() {
+        return this.w.size();
+    }
+
+    @Override // v79
+    public final View T(int i, View view) {
+        return null;
+    }
+
+    @Override // v79
+    public final boolean V(int i, int i2, z89 z89Var) {
+        return i2 < ((ArrayList) this.s.get(this.w.get(i))).size();
+    }
+
+    @Override // v79
+    public final void W(int i, int i2, z89 z89Var) {
+        if (z89Var.f == 0) {
+            ox2 ox2Var = (ox2) ((ArrayList) this.s.get(this.w.get(i))).get(i2);
+            tte tteVar = (tte) z89Var.a;
+            String str = null;
+            CharSequence m = lw3.m(sx2.g0(ox2Var), tteVar.getTextView().getPaint().getFontMetricsInt(), false, null, 0);
+            if (this.x.h) {
+                str = "+" + ox2Var.c;
+            }
+            tteVar.c(m, str, false, false);
+        }
+    }
+
+    @Override // v79
+    /* renamed from: Y, reason: merged with bridge method [inline-methods] */
+    public final ox2 O(int i, int i2) {
+        if (i >= 0) {
+            ArrayList arrayList = this.w;
+            if (i < arrayList.size()) {
+                ArrayList arrayList2 = (ArrayList) this.s.get(arrayList.get(i));
+                if (i2 >= 0 && i2 < arrayList2.size()) {
+                    return (ox2) arrayList2.get(i2);
+                }
+            }
+        }
+        return null;
+    }
+
+    @Override // d89
+    public final z89 x(ViewGroup viewGroup, int i) {
+        View e0;
+        Context context = this.r;
+        if (i != 0) {
+            e0 = new yp3(context, null);
+            e0.setPadding(pm.M(24.0f), pm.M(8.0f), pm.M(24.0f), pm.M(8.0f));
+        } else {
+            e0 = sx2.e0(context);
+        }
+        return new k79(e0);
     }
 }

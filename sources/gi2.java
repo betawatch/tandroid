@@ -1,48 +1,16 @@
 // default package
 
 import android.os.Parcel;
-import android.os.RemoteException;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class gi2 {
-    public final r9i a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class gi2 extends e4 {
+    public static final Parcelable.Creator<gi2> CREATOR = new g41((byte) 7);
 
-    public gi2(r9i r9iVar) {
-        z6i.h(r9iVar);
-        this.a = r9iVar;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof gi2)) {
-            return false;
-        }
-        try {
-            r9i r9iVar = this.a;
-            r9i r9iVar2 = ((gi2) obj).a;
-            xzh xzhVar = (xzh) r9iVar;
-            Parcel R = xzhVar.R();
-            hug.c(R, r9iVar2);
-            Parcel Q = xzhVar.Q(R, 17);
-            boolean z = Q.readInt() != 0;
-            Q.recycle();
-            return z;
-        } catch (RemoteException e) {
-            scg.j(e);
-            return false;
-        }
-    }
-
-    public final int hashCode() {
-        try {
-            xzh xzhVar = (xzh) this.a;
-            Parcel Q = xzhVar.Q(xzhVar.R(), 18);
-            int readInt = Q.readInt();
-            Q.recycle();
-            return readInt;
-        } catch (RemoteException e) {
-            scg.j(e);
-            return 0;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        c9i.s(parcel, c9i.r(parcel, 20293));
     }
 }

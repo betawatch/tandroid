@@ -1,190 +1,81 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import j$.util.Objects;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class gq5 {
-    public final /* synthetic */ sq5 A;
-    public Runnable b;
-    public boolean c;
-    public String d;
-    public String e;
-    public String f;
-    public String g;
-    public m2a h;
-    public tq5 i;
-    public Object j;
-    public long k;
-    public byte l;
-    public int m;
-    public int n;
-    public int o;
-    public File p;
-    public File q;
-    public File r;
-    public fq5 s;
-    public nq5 t;
-    public hq5 u;
-    public boolean a = true;
-    public final ArrayList v = new ArrayList();
-    public final ArrayList w = new ArrayList();
-    public final ArrayList x = new ArrayList();
-    public final ArrayList y = new ArrayList();
-    public final ArrayList z = new ArrayList();
+public final class gq5 extends jq5 {
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ hq5 e;
 
-    public gq5(sq5 sq5Var) {
-        this.A = sq5Var;
+    public /* synthetic */ gq5(hq5 hq5Var, byte b) {
+        this.d = b;
+        this.e = hq5Var;
     }
 
-    public final void a(ImageReceiver imageReceiver, String str, String str2, int i, int i2) {
-        ArrayList arrayList = this.v;
-        int indexOf = arrayList.indexOf(imageReceiver);
-        ArrayList arrayList2 = this.w;
-        if (indexOf >= 0 && Objects.equals(((ImageReceiver) arrayList.get(indexOf)).U, str)) {
-            arrayList2.set(indexOf, Integer.valueOf(i2));
-            return;
-        }
-        arrayList.add(imageReceiver);
-        arrayList2.add(Integer.valueOf(i2));
-        this.x.add(str);
-        this.y.add(str2);
-        this.z.add(Integer.valueOf(i));
-        this.A.k.put(imageReceiver.z(i), this);
-    }
-
-    public final void b(ImageReceiver imageReceiver) {
-        ArrayList arrayList;
-        int i = this.m;
-        int i2 = 0;
-        while (true) {
-            int size = this.v.size();
-            arrayList = this.v;
-            if (i2 >= size) {
-                break;
-            }
-            ImageReceiver imageReceiver2 = (ImageReceiver) arrayList.get(i2);
-            if (imageReceiver2 == null || imageReceiver2 == imageReceiver) {
-                this.v.remove(i2);
-                this.w.remove(i2);
-                this.x.remove(i2);
-                this.y.remove(i2);
-                i = ((Integer) this.z.remove(i2)).intValue();
-                if (imageReceiver2 != null) {
-                    this.A.k.remove(imageReceiver2.z(i));
-                }
-                i2--;
-            }
-            i2++;
-        }
-        if (arrayList.isEmpty()) {
-            if (this.i != null && !this.A.w.containsKey(this.d)) {
-                tq5 tq5Var = this.i;
-                if (tq5Var.f != null) {
-                    le4.I(this.o).e(null, null, null, this.i.f, this.g, null);
-                } else if (tq5Var.i != null) {
-                    le4.I(this.o).g(this.i.i);
-                } else if (tq5Var.h != null) {
-                    le4.I(this.o).e(null, this.i.h, null, null, null, null);
-                } else if (tq5Var.v != null) {
-                    le4.I(this.o).e(null, null, this.i.v, null, null, null);
-                }
-            }
-            hq5 hq5Var = this.u;
-            if (hq5Var != null) {
-                sq5 sq5Var = this.A;
-                if (i == 1) {
-                    sq5Var.q.a(hq5Var);
-                } else {
-                    ((wq3) sq5Var.p.b).remove(hq5Var);
-                    ax2 ax2Var = this.A.p;
-                    Runnable runnable = this.b;
-                    if (runnable == null) {
-                        ax2Var.getClass();
-                    } else {
-                        ((wq3) ax2Var.b).remove(runnable);
-                    }
-                }
-                hq5 hq5Var2 = this.u;
-                synchronized (hq5Var2.b) {
-                    try {
-                        hq5Var2.d = true;
-                        Thread thread = hq5Var2.a;
-                        if (thread != null) {
-                            thread.interrupt();
+    @Override // tp5, java.util.AbstractCollection, java.util.Collection
+    public final boolean contains(Object obj) {
+        byte b = this.d;
+        hq5 hq5Var = this.e;
+        switch (b) {
+            case 0:
+                if (obj instanceof rt7) {
+                    rt7 rt7Var = (rt7) obj;
+                    if (rt7Var.a() > 0) {
+                        if (((ja9) hq5Var).e.b(rt7Var.a) == rt7Var.a()) {
+                            return true;
                         }
-                    } catch (Exception unused) {
                     }
                 }
-                this.u = null;
-            }
-            nq5 nq5Var = this.t;
-            if (nq5Var != null) {
-                this.A.n.remove(nq5Var);
-                this.t.cancel(true);
-                this.t = null;
-            }
-            fq5 fq5Var = this.s;
-            if (fq5Var != null) {
-                this.A.o.remove(fq5Var);
-                this.s.cancel(true);
-                this.s = null;
-            }
-            String str = this.e;
-            if (str != null) {
-                this.A.g.remove(str);
-            }
-            String str2 = this.e;
-            if (str2 != null) {
-                this.A.h.remove(str2);
-            }
-            String str3 = this.d;
-            if (str3 != null) {
-                this.A.i.remove(str3);
-                this.A.j.remove(sq5.j(this.d));
-            }
+                return false;
+            default:
+                return ((ja9) hq5Var).contains(obj);
         }
     }
 
-    public final void c(Drawable drawable, String str) {
-        gq5 gq5Var;
-        sq5 sq5Var;
-        ArrayList arrayList = this.w;
-        ArrayList arrayList2 = this.v;
-        if (drawable != null) {
-            gq5Var = this;
-            pm.h3(new t05((Object) gq5Var, (Object) drawable, (Object) new ArrayList(arrayList2), (Object) new ArrayList(arrayList), (Object) str, (byte) 9));
-        } else {
-            gq5Var = this;
+    @Override // tp5
+    public final int g(int i, Object[] objArr) {
+        return c().g(i, objArr);
+    }
+
+    @Override // jq5, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        switch (this.d) {
+            case 0:
+                return this.e.hashCode();
+            default:
+                return super.hashCode();
         }
-        int i = 0;
-        while (true) {
-            int size = arrayList2.size();
-            sq5Var = gq5Var.A;
-            if (i >= size) {
-                break;
-            }
-            sq5Var.k.remove(((ImageReceiver) arrayList2.get(i)).z(gq5Var.m));
-            i++;
+    }
+
+    @Override // tp5
+    public final boolean m() {
+        switch (this.d) {
+            case 0:
+                return false;
+            default:
+                return true;
         }
-        arrayList2.clear();
-        arrayList.clear();
-        String str2 = gq5Var.e;
-        if (str2 != null) {
-            sq5Var.g.remove(str2);
-        }
-        String str3 = gq5Var.e;
-        if (str3 != null) {
-            sq5Var.h.remove(str3);
-        }
-        String str4 = gq5Var.d;
-        if (str4 != null) {
-            sq5Var.i.remove(str4);
-            sq5Var.j.remove(sq5.j(gq5Var.d));
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    /* renamed from: n */
+    public final ugf iterator() {
+        return c().listIterator(0);
+    }
+
+    @Override // jq5
+    public final xp5 r() {
+        return new xq5(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        byte b = this.d;
+        hq5 hq5Var = this.e;
+        switch (b) {
+            case 0:
+                return hq5Var.o().size();
+            default:
+                return ((ja9) hq5Var).e.c;
         }
     }
 }

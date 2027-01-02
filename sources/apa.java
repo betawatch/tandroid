@@ -1,107 +1,112 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.view.MenuItem;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
+import androidx.appcompat.widget.ActionBarContextView;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class apa extends View {
-    public final ImageReceiver a;
-    public final nd0 b;
-    public final Paint c;
-    public float d;
-    public boolean e;
-    public ValueAnimator f;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class apa extends i9 implements d37 {
+    public Context c;
+    public ActionBarContextView d;
+    public xy6 e;
+    public WeakReference f;
+    public boolean h;
+    public f37 n;
 
-    public apa(Context context) {
-        super(context);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.a = imageReceiver;
-        this.b = new nd0((wue) null);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        imageReceiver.o0(pm.M(28.0f));
-        paint.setStrokeWidth(pm.M(2.0f));
-        paint.setStyle(Paint.Style.STROKE);
-    }
-
-    public final void a(boolean z, boolean z2) {
-        ValueAnimator valueAnimator = this.f;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        if (!z2) {
-            this.d = z ? 1.0f : 0.0f;
-            invalidate();
+    @Override // i9
+    public final void b() {
+        if (this.h) {
             return;
         }
-        ValueAnimator duration = ValueAnimator.ofFloat(this.d, z ? 1.0f : 0.0f).setDuration(200L);
-        duration.setInterpolator(t43.f);
-        duration.addUpdateListener(new f2a(this, (byte) 14));
-        duration.addListener(new bt8((Object) this, (byte) 29));
-        duration.start();
-        this.f = duration;
+        this.h = true;
+        this.e.F(this);
     }
 
-    @Override // android.view.View
-    public final boolean isSelected() {
-        return this.d == 1.0f;
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.H();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.J();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        float f = (this.d * 0.1f) + 0.9f;
-        canvas.scale(f, f);
-        int v0 = ave.v0(null, ave.g5, false);
-        Paint paint = this.c;
-        paint.setColor(v0);
-        paint.setAlpha((int) (Color.alpha(paint.getColor()) * this.d));
-        float strokeWidth = paint.getStrokeWidth();
-        RectF rectF = pm.P;
-        rectF.set(strokeWidth, strokeWidth, getWidth() - strokeWidth, getHeight() - strokeWidth);
-        canvas.drawArc(rectF, -90.0f, this.d * 360.0f, false, paint);
-        canvas.restore();
-        if (this.e) {
-            return;
+    @Override // i9
+    public final View c() {
+        WeakReference weakReference = this.f;
+        if (weakReference != null) {
+            return (View) weakReference.get();
         }
-        float strokeWidth2 = paint.getStrokeWidth() * 2.5f * this.d;
-        float f2 = 2.0f * strokeWidth2;
-        float width = getWidth() - f2;
-        float height = getHeight() - f2;
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.g0(strokeWidth2, strokeWidth2, width, height);
-        imageReceiver.g(canvas);
+        return null;
     }
 
-    public void setAvatar(TLObject tLObject) {
-        nd0 nd0Var = this.b;
-        nd0Var.n(tLObject);
-        this.a.S(tLObject, nd0Var, null);
+    @Override // i9
+    public final f37 d() {
+        return this.n;
     }
 
-    public void setHideAvatar(boolean z) {
-        this.e = z;
-        invalidate();
+    @Override // i9
+    public final mdb e() {
+        return new mdb(this.d.getContext());
+    }
+
+    @Override // i9
+    public final CharSequence f() {
+        return this.d.getSubtitle();
+    }
+
+    @Override // i9
+    public final CharSequence g() {
+        return this.d.getTitle();
+    }
+
+    @Override // i9
+    public final void h() {
+        this.e.N(this, this.n);
+    }
+
+    @Override // i9
+    public final boolean i() {
+        return this.d.M;
+    }
+
+    @Override // d37
+    public final boolean j(f37 f37Var, MenuItem menuItem) {
+        return ((m7g) this.e.b).M(this, menuItem);
+    }
+
+    @Override // i9
+    public final void m(View view) {
+        this.d.setCustomView(view);
+        this.f = view != null ? new WeakReference(view) : null;
+    }
+
+    @Override // i9
+    public final void n(int i) {
+        o(this.c.getString(i));
+    }
+
+    @Override // i9
+    public final void o(CharSequence charSequence) {
+        this.d.setSubtitle(charSequence);
+    }
+
+    @Override // i9
+    public final void p(int i) {
+        q(this.c.getString(i));
+    }
+
+    @Override // i9
+    public final void q(CharSequence charSequence) {
+        this.d.setTitle(charSequence);
+    }
+
+    @Override // i9
+    public final void r(boolean z) {
+        this.a = z;
+        this.d.setTitleOptional(z);
+    }
+
+    @Override // d37
+    public final void z(f37 f37Var) {
+        h();
+        e9 e9Var = this.d.d;
+        if (e9Var != null) {
+            e9Var.l();
+        }
     }
 }

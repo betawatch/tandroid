@@ -1,19 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class yt3 {
-    public final String a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final long e;
+import android.os.Build;
+import android.widget.EdgeEffect;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-    public yt3(String str, int i, int i2, int i3, long j) {
-        this.a = str;
-        this.c = i;
-        this.b = i2;
-        this.d = i3;
-        this.e = j;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class yt3 extends h89 {
+    public final xt3[] a = new xt3[4];
+    public final ArrayList b = new ArrayList();
+
+    @Override // h89
+    public final EdgeEffect a(RecyclerView recyclerView, int i) {
+        xt3[] xt3VarArr = this.a;
+        xt3 xt3Var = xt3VarArr[i];
+        byte b = 0;
+        if (xt3Var != null) {
+            xt3Var.c.removeCallbacks(xt3Var.d);
+            if (xt3Var.e) {
+                xt3Var.e = false;
+                wt3 wt3Var = xt3Var.b;
+                if (wt3Var != null) {
+                    wt3Var.a(xt3Var.a, false);
+                }
+            }
+            xt3Var.f = true;
+        }
+        xt3 xt3Var2 = new xt3(recyclerView, i, new wt3(this, b));
+        xt3VarArr[i] = xt3Var2;
+        return xt3Var2;
+    }
+
+    public final float b(int i) {
+        xt3 xt3Var = this.a[i];
+        if (Build.VERSION.SDK_INT < 31 || xt3Var == null || xt3Var.isFinished()) {
+            return 0.0f;
+        }
+        return xt3Var.getDistance();
     }
 }

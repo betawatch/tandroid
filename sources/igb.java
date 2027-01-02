@@ -1,57 +1,58 @@
 // default package
 
-import android.os.AsyncTask;
-import java.util.Locale;
-import org.telegram.ui.m;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class igb extends AsyncTask {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ be1 b;
-    public final /* synthetic */ f88 c;
-    public final /* synthetic */ je8 d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public abstract class igb extends TLObject {
+    public cgb app_settings;
+    public ArrayList<fgb> commands = new ArrayList<>();
+    public String description;
+    public dsb description_document;
+    public TLRPC.Photo description_photo;
+    public boolean has_preview_medias;
+    public khb menu_button;
+    public String privacy_policy_url;
+    public long user_id;
+    public shb verifier_settings;
 
-    public igb(je8 je8Var, String str, be1 be1Var, f88 f88Var) {
-        this.d = je8Var;
-        this.a = str;
-        this.b = be1Var;
-        this.c = f88Var;
-    }
-
-    @Override // android.os.AsyncTask
-    public final Object doInBackground(Object[] objArr) {
-        je8 je8Var = this.d;
-        try {
-            c27 c = lgb.c(vai.a(this.b), new je8(this.a, (byte) 10));
-            Object obj = je8Var.b;
-            return new jgb(c, null);
-        } catch (mgb e) {
-            Object obj2 = je8Var.b;
-            return new jgb(null, e);
+    public static igb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject pgbVar;
+        switch (i) {
+            case -2109505932:
+                pgbVar = new pgb();
+                break;
+            case -1892676777:
+                pgbVar = new ogb();
+                break;
+            case -1729618630:
+                pgbVar = new lgb();
+                break;
+            case -1154598962:
+                pgbVar = new kgb();
+                break;
+            case -468280483:
+                pgbVar = new ngb();
+                break;
+            case 164583517:
+                pgbVar = new rgb();
+                break;
+            case 460632885:
+                pgbVar = new mgb();
+                break;
+            case 912290611:
+                pgbVar = new qgb();
+                break;
+            case 1300890265:
+                pgbVar = new jgb();
+                break;
+            default:
+                pgbVar = null;
+                break;
         }
-    }
-
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        jgb jgbVar = (jgb) obj;
-        Object obj2 = this.d.b;
-        c27 c27Var = jgbVar.a;
-        f88 f88Var = this.c;
-        if (c27Var != null) {
-            m mVar = f88Var.a;
-            if (mVar.U0) {
-                return;
-            }
-            mVar.A0 = String.format(Locale.US, "{\"type\":\"%1$s\", \"id\":\"%2$s\"}", (String) c27Var.c, (String) c27Var.b);
-            pm.h3(new sr7(f88Var, (byte) 20));
-            return;
-        }
-        mgb mgbVar = jgbVar.b;
-        if (mgbVar != null) {
-            f88Var.a(mgbVar);
-        } else {
-            f88Var.a(new RuntimeException("Somehow got neither a token response or an error response"));
-        }
+        return (igb) TLObject.TLdeserialize("BotInfo", pgbVar, inputSerializedData, i, z);
     }
 }

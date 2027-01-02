@@ -1,87 +1,144 @@
 // default package
 
-import java.util.concurrent.TimeUnit;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLParseException;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class sff extends TLObject {
-    public final boolean a;
-    public final long b;
-    public final long c;
-    public final int d;
-    public final String e;
-    public final String f;
-    public final /* synthetic */ tff i;
+public final class sff {
+    public final int a;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean g;
+    public final ArrayList b = new ArrayList();
+    public final off f = new off(this, 0);
 
-    public sff(tff tffVar, NativeByteBuffer nativeByteBuffer) {
-        this.i = tffVar;
-        int readInt32 = nativeByteBuffer.readInt32(true);
-        if (readInt32 == 2058772876) {
-            this.b = nativeByteBuffer.readInt64(true);
-            this.d = nativeByteBuffer.readInt32(true);
-            this.e = nativeByteBuffer.readString(true);
-            this.f = nativeByteBuffer.readString(true);
+    public sff(int i) {
+        this.a = i;
+        if (this.c || this.d) {
             return;
         }
-        if (readInt32 != 2058772877) {
-            TLParseException.doThrowOrLog(nativeByteBuffer, "UnconfirmedAuth", readInt32, true);
+        this.d = true;
+        hg7.c0(i).a.b(new off(this, (byte) 2));
+    }
+
+    public final void a() {
+        this.b.clear();
+        d();
+        jq7.f(this.a).k(jq7.g3, new Object[0]);
+        e();
+    }
+
+    public final void b(g5d g5dVar) {
+        ArrayList arrayList;
+        int i = 0;
+        while (true) {
+            arrayList = this.b;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            rff rffVar = (rff) arrayList.get(i);
+            if (rffVar != null && !rffVar.a && rffVar.b == g5dVar.hash) {
+                arrayList.remove(i);
+                i--;
+            }
+            i++;
+        }
+        if (g5dVar.unconfirmed) {
+            arrayList.add(new rff(this, g5dVar));
+        }
+        jq7.f(this.a).k(jq7.g3, new Object[0]);
+        e();
+        d();
+    }
+
+    public final void c(h5d h5dVar) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i >= arrayList.size()) {
+                arrayList.add(new rff(this, h5dVar));
+                jq7.f(this.a).k(jq7.g3, new Object[0]);
+                e();
+                d();
+                return;
+            }
+            rff rffVar = (rff) arrayList.get(i);
+            if (rffVar != null && rffVar.a && rffVar.c == h5dVar.bot_id) {
+                arrayList.remove(i);
+                i--;
+            }
+            i++;
+        }
+    }
+
+    public final void d() {
+        if (this.g) {
             return;
         }
-        this.a = true;
-        long readInt64 = nativeByteBuffer.readInt64(true);
-        this.c = readInt64;
-        this.b = readInt64;
-        this.d = nativeByteBuffer.readInt32(true);
-        this.e = nativeByteBuffer.readString(true);
-        this.f = nativeByteBuffer.readString(true);
+        byte b = 1;
+        if (this.d) {
+            this.e = true;
+        } else {
+            this.g = true;
+            hg7.c0(this.a).a.b(new off(this, b));
+        }
     }
 
-    public final long a() {
-        return (gg7.w1(this.i.a).r4.A3.g(TimeUnit.SECONDS) + ConnectionsManager.getInstance(r0.a).getCurrentTime()) - this.d;
+    public final void e() {
+        off offVar = this.f;
+        pm.r(offVar);
+        ArrayList arrayList = this.b;
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        int size = arrayList.size();
+        int i = 0;
+        long j = Long.MAX_VALUE;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            j = Math.min(j, ((rff) obj).a());
+        }
+        if (j == Long.MAX_VALUE) {
+            return;
+        }
+        pm.i3(offVar, Math.max(0L, j * 1000));
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z = this.a;
-        String str = this.f;
-        String str2 = this.e;
-        int i = this.d;
+    public final void f(boolean z, ArrayList arrayList, xjf xjfVar) {
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        boolean[] zArr = new boolean[arrayList2.size()];
+        xjf[] xjfVarArr = new xjf[arrayList2.size()];
+        for (int i = 0; i < arrayList2.size(); i++) {
+            xjfVarArr[i] = new x22(zArr, i, z, (rff) arrayList2.get(i));
+        }
+        Utilities.C(new fb7((Object) this, (Object) zArr, (Object) arrayList2, z, (Object) xjfVar, (byte) 25), xjfVarArr);
         if (z) {
-            outputSerializedData.writeInt32(2058772877);
-            outputSerializedData.writeInt64(this.c);
-            outputSerializedData.writeInt32(i);
-            outputSerializedData.writeString(str2);
-            outputSerializedData.writeString(str);
-            return;
+            HashSet hashSet = new HashSet();
+            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                hashSet.add(Long.valueOf(((rff) arrayList2.get(i2)).b));
+            }
+            int i3 = 0;
+            while (true) {
+                ArrayList arrayList3 = this.b;
+                if (i3 >= arrayList3.size()) {
+                    break;
+                }
+                if (hashSet.contains(Long.valueOf(((rff) arrayList3.get(i3)).b))) {
+                    arrayList3.remove(i3);
+                    i3--;
+                }
+                i3++;
+            }
+            if (hashSet.isEmpty()) {
+                return;
+            }
+            d();
+            jq7.f(this.a).k(jq7.g3, new Object[0]);
+            e();
         }
-        outputSerializedData.writeInt32(2058772876);
-        outputSerializedData.writeInt64(this.b);
-        outputSerializedData.writeInt32(i);
-        outputSerializedData.writeString(str2);
-        outputSerializedData.writeString(str);
-    }
-
-    public sff(tff tffVar, c5d c5dVar) {
-        this.i = tffVar;
-        this.b = c5dVar.hash;
-        this.d = c5dVar.date;
-        this.e = c5dVar.device;
-        this.f = c5dVar.location;
-    }
-
-    public sff(tff tffVar, d5d d5dVar) {
-        this.i = tffVar;
-        this.a = true;
-        long j = d5dVar.bot_id;
-        this.c = j;
-        this.b = j;
-        this.d = d5dVar.date;
-        this.e = d5dVar.device;
-        this.f = d5dVar.location;
     }
 }

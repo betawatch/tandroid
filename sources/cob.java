@@ -1,29 +1,46 @@
 // default package
 
+import android.graphics.drawable.BitmapDrawable;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class cob extends tnb {
-    public xpb new_value;
-    public xpb prev_value;
+public abstract class cob extends TLObject {
+    public int dc_id;
+    public boolean has_video;
+    public TLRPC.FileLocation photo_big;
+    public long photo_id;
+    public TLRPC.FileLocation photo_small;
+    public BitmapDrawable strippedBitmap;
+    public byte[] stripped_thumb;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "channelAdminLogEventActionChangeLocation";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.prev_value = xpb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.new_value = xpb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(241923758);
-        this.prev_value.serializeToStream(outputSerializedData);
-        this.new_value.serializeToStream(outputSerializedData);
+    public static cob TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tL_chatPhoto_layer126;
+        switch (i) {
+            case TLRPC.TL_chatPhoto_layer126.constructor /* -770990276 */:
+                tL_chatPhoto_layer126 = new TLRPC.TL_chatPhoto_layer126();
+                break;
+            case dob.constructor /* 476978193 */:
+                tL_chatPhoto_layer126 = new dob();
+                break;
+            case 935395612:
+                tL_chatPhoto_layer126 = new eob();
+                break;
+            case TLRPC.TL_chatPhoto_layer115.constructor /* 1197267925 */:
+                tL_chatPhoto_layer126 = new TLRPC.TL_chatPhoto_layer115();
+                break;
+            case TLRPC.TL_chatPhoto_layer127.constructor /* 1200680453 */:
+                tL_chatPhoto_layer126 = new TLRPC.TL_chatPhoto_layer127();
+                break;
+            case TLRPC.TL_chatPhoto_layer97.constructor /* 1632839530 */:
+                tL_chatPhoto_layer126 = new TLRPC.TL_chatPhoto_layer97();
+                break;
+            default:
+                tL_chatPhoto_layer126 = null;
+                break;
+        }
+        return (cob) TLObject.TLdeserialize("ChatPhoto", tL_chatPhoto_layer126, inputSerializedData, i, z);
     }
 }

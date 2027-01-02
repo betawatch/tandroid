@@ -1,32 +1,38 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class o2h {
-    public final g6i a;
-    public final Boolean b;
-    public final sai c;
+public final class o2h extends hfh {
+    private static final o2h zzb;
+    private int zzd;
+    private s3h zze;
+    private s3h zzf;
+    private int zzg;
 
-    public /* synthetic */ o2h(qqf qqfVar) {
-        this.a = (g6i) qqfVar.b;
-        this.b = (Boolean) qqfVar.c;
-        this.c = (sai) qqfVar.d;
+    static {
+        o2h o2hVar = new o2h();
+        zzb = o2hVar;
+        hfh.k(o2h.class, o2hVar);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // hfh
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        if (!(obj instanceof o2h)) {
-            return false;
+        if (i2 == 2) {
+            return new xnh(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", "zzf", "zzg", d4h.b});
         }
-        o2h o2hVar = (o2h) obj;
-        return t5i.a(this.a, o2hVar.a) && t5i.a(this.b, o2hVar.b) && t5i.a(null, null) && t5i.a(this.c, o2hVar.c);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+        if (i2 == 3) {
+            return new o2h();
+        }
+        if (i2 == 4) {
+            return new j2h(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

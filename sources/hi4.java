@@ -1,31 +1,14 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hi4 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oi4 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class hi4 extends jya {
+    public final Throwable b;
 
-    public /* synthetic */ hi4(oi4 oi4Var, byte b) {
-        this.a = b;
-        this.b = oi4Var;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        oi4 oi4Var = this.b;
-        switch (b) {
-            case 0:
-                oi4Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                oi4Var.invalidate();
-                break;
-            default:
-                oi4Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                oi4Var.invalidate();
-                break;
-        }
+    public hi4(Throwable th) {
+        super(ConnectionsManager.DEFAULT_DATACENTER_ID);
+        this.b = th;
     }
 }

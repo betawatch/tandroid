@@ -1,26 +1,30 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public abstract class jvd {
-    public static TL_keyboard.ButtonTypeProto a(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
-        if (keyboardButtonProto == null) {
-            return null;
-        }
-        TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
-        if (cls.isInstance(type)) {
-            return (TL_keyboard.ButtonTypeProto) cls.cast(type);
-        }
-        return null;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class jvd extends TLObject {
+    public byte[] challenge;
+    public long event_id;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "wallet.tonConnectChallenge";
     }
 
-    public static boolean b(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-        return c(keyboardButtonProto, TL_keyboard.TL_inlineButtonTypeWebView.class) || c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.challenge = inputSerializedData.readByteArray(z);
+        this.event_id = inputSerializedData.readInt64(z);
     }
 
-    public static boolean c(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
-        return a(keyboardButtonProto, cls) != null;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1271436947);
+        outputSerializedData.writeByteArray(this.challenge);
+        outputSerializedData.writeInt64(this.event_id);
     }
 }

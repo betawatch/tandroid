@@ -2,37 +2,28 @@
 
 import android.content.Context;
 import android.view.View;
-import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class jz4 extends View {
-    public final /* synthetic */ nz4 a;
+public final class jz4 extends yef {
+    public static final /* synthetic */ int b = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jz4(nz4 nz4Var, Context context) {
-        super(context);
-        this.a = nz4Var;
+    static {
+        yef.h(new jz4());
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int M;
-        int size = View.MeasureSpec.getSize(i);
-        int i3 = nz4.U1;
-        nz4 nz4Var = this.a;
-        ArrayList arrayList = nz4Var.m1;
-        pv pvVar = nz4Var.q1;
-        int measuredHeight = pvVar.getMeasuredHeight();
-        int i4 = 0;
-        if (measuredHeight > 0) {
-            if (arrayList.isEmpty()) {
-                M = 0;
-            } else {
-                M = pm.M(44.0f) * (arrayList.size() + 1);
-            }
-            i4 = Math.max(0, (((measuredHeight + nz4Var.C1) - pvVar.getPaddingTop()) - M) - pvVar.getPaddingBottom());
-        }
-        setMeasuredDimension(size, i4);
+    @Override // yef
+    public final void b(View view, zef zefVar, boolean z, jgf jgfVar, ogf ogfVar) {
+        p2a p2aVar = (p2a) view;
+        p2aVar.setUser((w8d) zefVar.H);
+        p2aVar.c(zefVar.e, false);
+        p2aVar.setDivider(z);
+    }
+
+    @Override // yef
+    public final View d(Context context, a89 a89Var, int i, ave aveVar) {
+        p2a p2aVar = new p2a(context, false, true, aveVar, false);
+        p2aVar.setCellBackgroundVisible(false);
+        return p2aVar;
     }
 }

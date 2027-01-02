@@ -1,62 +1,36 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.widget.TextView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class y00 extends vxa {
-    Path L0;
-    public final float[] M0;
-    public final /* synthetic */ a10 N0;
+public final class y00 extends e6 {
+    public final /* synthetic */ cwc a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ ave c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y00(a10 a10Var, Context context, wue wueVar, r00 r00Var, u20 u20Var, u20 u20Var2, u20 u20Var3, u20 u20Var4, u20 u20Var5, u20 u20Var6) {
-        super(context, wueVar, r00Var, u20Var, null, u20Var2, u20Var3, u20Var4, u20Var5, u20Var6);
-        this.N0 = a10Var;
-        this.L0 = new Path();
-        this.M0 = new float[8];
+    public y00(cwc cwcVar, ave aveVar, Context context) {
+        this.a = cwcVar;
+        this.b = context;
+        this.c = aveVar;
     }
 
-    @Override // vxa, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.L0);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // vxa
-    public final int getFinalHeight() {
-        return pm.M(288.0f);
-    }
-
-    @Override // vxa
-    public final float getRealHeight() {
-        return pm.M(288.0f);
-    }
-
-    @Override // vxa
-    public final void k(int i) {
-        TextView textView = this.N0.V1;
-        if (textView == null || !ave.G1(textView.getBackground(), i, false)) {
+    @Override // e6
+    public final void b(int i) {
+        Context context = this.b;
+        cwc cwcVar = this.a;
+        if (i != 3 && i != 2) {
+            if (i == 4) {
+                z00.X0(cwcVar, this.c, context);
+                return;
+            }
             return;
         }
-        textView.invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        float M = pm.M(12.0f);
-        float[] fArr = this.M0;
-        fArr[3] = M;
-        fArr[2] = M;
-        fArr[1] = M;
-        fArr[0] = M;
-        this.L0.rewind();
-        this.L0.addRoundRect(0.0f, 0.0f, i, i2, this.M0, Path.Direction.CW);
+        String str = rd7.w1(yhf.w0).S2 + "/auction/" + cwcVar.auction_slug;
+        if (i == 3) {
+            pm.g(str);
+        } else {
+            lda.C0(context, null, str, false, str).show();
+        }
     }
 }

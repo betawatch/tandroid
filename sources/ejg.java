@@ -1,37 +1,61 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
+import android.content.ContentResolver;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteException;
+import android.net.Uri;
+import android.util.Log;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
 public final class ejg {
-    public final /* synthetic */ oe1 a;
+    public static final ConcurrentHashMap h = new ConcurrentHashMap();
+    public static final String[] i = {"key", "value"};
+    public final ContentResolver a;
+    public final Uri b;
+    public volatile HashMap e;
+    public final Object d = new Object();
+    public final Object f = new Object();
+    public final ArrayList g = new ArrayList();
+    public final z33 c = new z33(this, (byte) 2);
 
-    public ejg(oe1 oe1Var) {
-        this.a = oe1Var;
+    public ejg(ContentResolver contentResolver, Uri uri) {
+        this.a = contentResolver;
+        this.b = uri;
     }
 
-    public final void a() {
-        oe1 oe1Var = this.a;
-        xlg xlgVar = oe1Var.e;
-        if (xlgVar != null) {
-            try {
-                ie9 ie9Var = oe1Var.j;
-                if (ie9Var != null) {
-                    ie9Var.u();
-                }
-                mlg mlgVar = (mlg) xlgVar;
-                Parcel R = mlgVar.R();
-                int i = ytg.a;
-                R.writeInt(0);
-                mlgVar.V(R, 1);
-            } catch (RemoteException e) {
-                oe1.m.a(e, "Unable to call %s on %s.", "onConnected", xlg.class.getSimpleName());
+    public final HashMap a() {
+        try {
+            HashMap hashMap = new HashMap();
+            Cursor query = this.a.query(this.b, i, null, null, null);
+            if (query == null) {
+                return hashMap;
             }
-            ina inaVar = oe1Var.l;
-            if (inaVar != null) {
-                hm2.Q((hm2) inaVar.b, new cvi(new yj8(3)));
+            while (query.moveToNext()) {
+                try {
+                    hashMap.put(query.getString(0), query.getString(1));
+                } finally {
+                    query.close();
+                }
+            }
+            return hashMap;
+        } catch (SQLiteException | SecurityException unused) {
+            Log.e("ConfigurationContentLoader", "PhenotypeFlag unable to load ContentProvider, using default values");
+            return null;
+        }
+    }
+
+    public final void b() {
+        synchronized (this.f) {
+            Iterator it = this.g.iterator();
+            if (it.hasNext()) {
+                if (it.next() != null) {
+                    throw new ClassCastException();
+                }
+                throw null;
             }
         }
     }

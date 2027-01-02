@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.voip.VoIPPreNotificationService;
 import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public class VoIPPermissionActivity extends Activity {
     @Override // android.app.Activity
@@ -16,8 +16,8 @@ public class VoIPPermissionActivity extends Activity {
         super.onCreate(bundle);
         VoIPService sharedInstance = VoIPService.getSharedInstance();
         if (sharedInstance != null) {
-            znc zncVar = sharedInstance.privateCall;
-            isVideo = zncVar != null && zncVar.video;
+            xmc xmcVar = sharedInstance.privateCall;
+            isVideo = xmcVar != null && xmcVar.video;
         } else {
             isVideo = VoIPPreNotificationService.isVideo();
         }
@@ -32,9 +32,9 @@ public class VoIPPermissionActivity extends Activity {
             return;
         }
         try {
-            requestPermissions((String[]) arrayList.toArray(new String[0]), isVideo ? ws7.m1 : 101);
+            requestPermissions((String[]) arrayList.toArray(new String[0]), isVideo ? jq7.m1 : 101);
         } catch (Exception e) {
-            qe4.g(e, true);
+            xc4.g(e, true);
         }
     }
 
@@ -72,7 +72,7 @@ public class VoIPPermissionActivity extends Activity {
             } else {
                 VoIPPreNotificationService.decline(this, 1);
             }
-            pei.h(this, new tof(this, (byte) 10), i);
+            efi.h(this, new fpf(this, (byte) 9), i);
         }
     }
 }

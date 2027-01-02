@@ -13,11 +13,11 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class h extends FrameLayout implements zse {
+public final class h extends FrameLayout implements ete {
     public final g a;
-    public final n7g b;
+    public final i7g b;
     public gx c;
     public gx d;
     public int e;
@@ -26,15 +26,15 @@ public final class h extends FrameLayout implements zse {
     public int n;
     public int r;
     public boolean s;
-    public pkc w;
-    public final iy x;
+    public hjc w;
+    public final hy x;
     public final /* synthetic */ l y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h(l lVar, Activity activity, iy iyVar) {
+    public h(l lVar, Activity activity, hy hyVar) {
         super(activity);
         this.y = lVar;
-        this.x = iyVar;
+        this.x = hyVar;
         byte b = 0;
         setWillNotDraw(false);
         if (Looper.myLooper() != Looper.getMainLooper()) {
@@ -42,9 +42,9 @@ public final class h extends FrameLayout implements zse {
             this.a = null;
             return;
         }
-        n7g n7gVar = new n7g(activity, false, new yv(this));
-        this.b = n7gVar;
-        addView(n7gVar);
+        i7g i7gVar = new i7g(activity, false, new yv(this));
+        this.b = i7gVar;
+        addView(i7gVar);
         lVar.R.add(this);
         g gVar = new g(this, activity);
         this.a = gVar;
@@ -70,18 +70,18 @@ public final class h extends FrameLayout implements zse {
                     gVar.destroy();
                 }
             } catch (Exception e) {
-                qe4.g(e, true);
+                xc4.g(e, true);
             }
         }
         this.w = null;
-        n7g n7gVar = this.b;
-        if (n7gVar != null) {
-            n7gVar.b();
+        i7g i7gVar = this.b;
+        if (i7gVar != null) {
+            i7gVar.b();
         }
     }
 
-    @Override // zse
-    public final void f(ArrayList arrayList) {
+    @Override // ete
+    public final void i(ArrayList arrayList) {
         gx gxVar = this.c;
         if (gxVar != null) {
             arrayList.add(gxVar);
@@ -113,11 +113,11 @@ public final class h extends FrameLayout implements zse {
         }
         gx gxVar = this.c;
         if (gxVar != null) {
-            gxVar.h(this);
+            gxVar.f(this);
         }
         gx gxVar2 = this.d;
         if (gxVar2 != null) {
-            gxVar2.h(this);
+            gxVar2.f(this);
         }
     }
 
@@ -149,7 +149,7 @@ public final class h extends FrameLayout implements zse {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(rf6.M0(2131754863, null));
+        StringBuilder sb = new StringBuilder(md6.M0(2131754863, null));
         if (this.c != null) {
             sb.append(", ");
             sb.append(this.c.d.getText());
@@ -168,12 +168,12 @@ public final class h extends FrameLayout implements zse {
             int i5 = this.n;
             gVar.layout(i5, 0, gVar.getMeasuredWidth() + i5, gVar.getMeasuredHeight());
         }
-        n7g n7gVar = this.b;
-        if (n7gVar == null || n7gVar.getParent() != this) {
+        i7g i7gVar = this.b;
+        if (i7gVar == null || i7gVar.getParent() != this) {
             return;
         }
         int i6 = this.n;
-        n7gVar.layout(i6, 0, n7gVar.getMeasuredWidth() + i6, n7gVar.getMeasuredHeight());
+        i7gVar.layout(i6, 0, i7gVar.getMeasuredWidth() + i6, i7gVar.getMeasuredHeight());
     }
 
     /* JADX WARN: Removed duplicated region for block: B:40:0x013a  */
@@ -190,13 +190,13 @@ public final class h extends FrameLayout implements zse {
         int M;
         gx gxVar;
         int size = View.MeasureSpec.getSize(i);
-        pkc pkcVar = this.w;
-        if (pkcVar != null) {
-            if (pkcVar.level > 0) {
+        hjc hjcVar = this.w;
+        if (hjcVar != null) {
+            if (hjcVar.level > 0) {
                 int M2 = pm.M(18.0f) + pm.M(r15 * 14);
                 this.n = M2;
                 this.e = M2;
-                i4 = qp8.C(18.0f, M2, size);
+                i4 = qm8.C(18.0f, M2, size);
                 i5 = i4;
             } else {
                 this.n = 0;
@@ -210,14 +210,14 @@ public final class h extends FrameLayout implements zse {
                 }
                 i5 = M3;
             }
-            pkc pkcVar2 = this.w;
-            int i7 = pkcVar2.w;
+            hjc hjcVar2 = this.w;
+            int i7 = hjcVar2.w;
             float f = i7 == 0 ? 1.0f : size / i7;
             int i8 = this.r;
             if (i8 != 0) {
                 i6 = pm.M(i8);
             } else {
-                float f2 = pkcVar2.h;
+                float f2 = hjcVar2.h;
                 if (i7 == 0) {
                     f2 = pm.M(f2);
                 }
@@ -231,33 +231,33 @@ public final class h extends FrameLayout implements zse {
             if (gVar != null) {
                 gVar.measure(View.MeasureSpec.makeMeasureSpec(i4, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(i9, TLObject.FLAG_30));
             }
-            n7g n7gVar = this.b;
-            if (n7gVar != null && n7gVar.getParent() == this) {
-                n7gVar.measure(View.MeasureSpec.makeMeasureSpec(i4, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(10.0f) + i9, TLObject.FLAG_30));
+            i7g i7gVar = this.b;
+            if (i7gVar != null && i7gVar.getParent() == this) {
+                i7gVar.measure(View.MeasureSpec.makeMeasureSpec(i4, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(10.0f) + i9, TLObject.FLAG_30));
             }
             int M4 = pm.M(8.0f) + i9;
             this.f = M4;
-            pkc pkcVar3 = this.w;
-            urc urcVar = pkcVar3.caption.text;
+            hjc hjcVar3 = this.w;
+            qrc qrcVar = hjcVar3.caption.text;
             HashSet hashSet = l.g1;
             Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
             l lVar = this.y;
             hVar = this;
-            gx n = l.n(lVar, hVar, null, urcVar, i5, M4, pkcVar3, alignment, 0, this.x);
+            gx n = l.n(lVar, hVar, null, qrcVar, i5, M4, hjcVar3, alignment, 0, this.x);
             hVar.c = n;
             if (n != null) {
                 int height = hVar.c.d.getHeight() + pm.M(4.0f);
                 hVar.h = height;
-                i9 = dd8.v(4.0f, height, i9);
+                i9 = s98.u(4.0f, height, i9);
             } else {
                 hVar.h = 0;
             }
-            pkc pkcVar4 = hVar.w;
-            urc urcVar2 = pkcVar4.caption.credit;
+            hjc hjcVar4 = hVar.w;
+            qrc qrcVar2 = hjcVar4.caption.credit;
             if (hVar.x.K) {
-                alignment = o3b.a();
+                alignment = pya.a();
             }
-            gx n2 = l.n(lVar, hVar, null, urcVar2, i5, 0, pkcVar4, alignment, 0, hVar.x);
+            gx n2 = l.n(lVar, hVar, null, qrcVar2, i5, 0, hjcVar4, alignment, 0, hVar.x);
             hVar.d = n2;
             if (n2 != null) {
                 i9 += hVar.d.d.getHeight() + pm.M(4.0f);
@@ -266,9 +266,9 @@ public final class h extends FrameLayout implements zse {
                 gxVar2.w = hVar.h;
             }
             i3 = pm.M(5.0f) + i9;
-            pkc pkcVar5 = hVar.w;
-            int i10 = pkcVar5.level;
-            if (i10 <= 0 || pkcVar5.bottom) {
+            hjc hjcVar5 = hVar.w;
+            int i10 = hjcVar5.level;
+            if (i10 <= 0 || hjcVar5.bottom) {
                 if (i10 == 0 && hVar.c != null) {
                     M = pm.M(8.0f);
                 }

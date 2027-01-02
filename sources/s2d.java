@@ -2,65 +2,31 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class s2d extends a2d {
+public final class s2d extends e2d {
     public long channel_id;
-    private int flags;
-    public fac last_message;
-    public int last_msg_date;
-    public int last_msg_id;
-    public int pts;
-    public int read_inbox_max_id;
-    public int read_outbox_max_id;
+    public int forwards;
+    public int id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateChannelTooLong";
+        return "updateChannelMessageForwards";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
         this.channel_id = inputSerializedData.readInt64(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.pts = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.last_msg_id = inputSerializedData.readInt32(z);
-            this.last_msg_date = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.last_message = fac.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.read_inbox_max_id = inputSerializedData.readInt32(z);
-            this.read_outbox_max_id = inputSerializedData.readInt32(z);
-        }
+        this.id = inputSerializedData.readInt32(z);
+        this.forwards = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1423884917);
-        int flag = TLObject.setFlag(this.flags, 4, this.last_message != null);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(-761649164);
         outputSerializedData.writeInt64(this.channel_id);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.pts);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt32(this.last_msg_id);
-            outputSerializedData.writeInt32(this.last_msg_date);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.last_message.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeInt32(this.read_inbox_max_id);
-            outputSerializedData.writeInt32(this.read_outbox_max_id);
-        }
+        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeInt32(this.forwards);
     }
 }

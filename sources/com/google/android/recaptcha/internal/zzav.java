@@ -1,6 +1,6 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class zzav implements zzar {
     @Override // com.google.android.recaptcha.internal.zzar
@@ -9,30 +9,30 @@ public final class zzav implements zzar {
     }
 
     @Override // com.google.android.recaptcha.internal.zzar
-    public final /* synthetic */ Object zzc(String str, hx2 hx2Var) {
-        return zzam.zza(this, str, hx2Var);
+    public final /* synthetic */ Object zzc(String str, iw2 iw2Var) {
+        return zzam.zza(this, str, iw2Var);
     }
 
     @Override // com.google.android.recaptcha.internal.zzar
-    public final /* synthetic */ Object zzd(zzxp zzxpVar, hx2 hx2Var) {
+    public final /* synthetic */ Object zzd(zzxp zzxpVar, iw2 iw2Var) {
         Object zzd;
-        zzd = zzhj.zzd(36, zza(), new zzap(this, zzxpVar, null), hx2Var);
+        zzd = zzhj.zzd(36, zza(), new zzap(this, zzxpVar, null), iw2Var);
         return zzd;
     }
 
     @Override // com.google.android.recaptcha.internal.zzar
-    public final Object zze(String str, hx2 hx2Var) {
+    public final Object zze(String str, iw2 iw2Var) {
         return new zzhg(new zzau(this, null));
     }
 
     @Override // com.google.android.recaptcha.internal.zzar
-    public final /* synthetic */ Object zzf(zzxp zzxpVar, hx2 hx2Var) {
-        return zzam.zzc(this, zzxpVar, hx2Var);
+    public final /* synthetic */ Object zzf(zzxp zzxpVar, iw2 iw2Var) {
+        return zzam.zzc(this, zzxpVar, iw2Var);
     }
 
     @Override // com.google.android.recaptcha.internal.zzar
-    public final /* synthetic */ Object zzg(Exception exc, hx2 hx2Var) {
-        return zzam.zzd(this, exc, hx2Var);
+    public final /* synthetic */ Object zzg(Exception exc, iw2 iw2Var) {
+        return zzam.zzd(this, exc, iw2Var);
     }
 
     @Override // com.google.android.recaptcha.internal.zzar

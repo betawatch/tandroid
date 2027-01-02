@@ -26,14 +26,14 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class uc extends View {
     public static final int[] r0 = {-9648385, -13660938, -8758017};
     public static final int[] s0 = {-6650113, -11127568, -9815041};
-    public static final t43 t0 = new t43(0.23d, 1.0d, 0.32d, 1.0d);
-    public static final t43 u0 = new t43(0.4d, 0.0d, 0.2d, 1.0d);
-    public static final t43 v0 = new t43(0.42d, 0.0d, 0.58d, 1.0d);
+    public static final q33 t0 = new q33(0.23d, 1.0d, 0.32d, 1.0d);
+    public static final q33 u0 = new q33(0.4d, 0.0d, 0.2d, 1.0d);
+    public static final q33 v0 = new q33(0.42d, 0.0d, 0.58d, 1.0d);
     public boolean H;
     public boolean I;
     public float J;
@@ -50,7 +50,7 @@ public final class uc extends View {
     public float U;
     public float V;
     public float W;
-    public final wue a;
+    public final ave a;
     public float a0;
     public final byte b;
     public float b0;
@@ -81,7 +81,7 @@ public final class uc extends View {
     public ValueAnimator x;
     public ValueAnimator y;
 
-    public uc(Context context, wue wueVar) {
+    public uc(Context context, ave aveVar) {
         super(context);
         this.c = pm.M(14.0f);
         this.N = new float[64];
@@ -101,7 +101,7 @@ public final class uc extends View {
         this.j0 = new PathMeasure();
         this.k0 = new float[2];
         this.b = (byte) 4;
-        this.a = wueVar;
+        this.a = aveVar;
         this.M = ViewConfiguration.get(context).getScaledTouchSlop();
         paint.setDither(true);
         if (Build.VERSION.SDK_INT >= 29) {
@@ -114,7 +114,7 @@ public final class uc extends View {
             this.N[i] = random.nextFloat();
             this.O[i] = (random.nextFloat() * 2.0f) - 1.0f;
             this.P[i] = random.nextFloat() + 0.5f;
-            this.Q[i] = qp8.f(random, 0.8f, 0.6f);
+            this.Q[i] = qm8.f(random, 0.8f, 0.6f);
             this.R[i] = random.nextFloat() * 3.1415927f * 2.0f;
             random.nextFloat();
         }
@@ -126,7 +126,7 @@ public final class uc extends View {
     }
 
     public static int g(float f, int i, int i2) {
-        return en2.f(Utilities.i(f, 1.0f, 0.0f), i, i2);
+        return im2.f(Utilities.i(f, 1.0f, 0.0f), i, i2);
     }
 
     private void setPos(float f) {
@@ -233,14 +233,14 @@ public final class uc extends View {
             if (TextUtils.equals(ocVar.b(), str)) {
                 return;
             }
-            agd agdVar = (agd) ocVar.h;
-            if (agdVar != null) {
-                agdVar.effort = str;
+            dgd dgdVar = (dgd) ocVar.h;
+            if (dgdVar != null) {
+                dgdVar.effort = str;
                 ocVar.i();
             }
-            wzd wzdVar = new wzd();
-            wzdVar.effort = str;
-            ConnectionsManager.getInstance(ocVar.a).sendRequestTyped(wzdVar, new mc((byte) 0), new nc(ocVar, (byte) 5));
+            b0e b0eVar = new b0e();
+            b0eVar.effort = str;
+            ConnectionsManager.getInstance(ocVar.a).sendRequestTyped(b0eVar, new mc((byte) 0), new nc(ocVar, (byte) 5));
         }
     }
 
@@ -335,7 +335,7 @@ public final class uc extends View {
         float f37;
         float f38;
         float f39;
-        float A;
+        float z;
         float f40;
         Canvas canvas3;
         Canvas canvas4 = canvas;
@@ -354,10 +354,10 @@ public final class uc extends View {
         canvas4.translate(f44, f44);
         float O = pm.O(1.0f);
         float M = pm.M(40.0f);
-        wue wueVar = this.a;
-        boolean a = wueVar != null ? wueVar.a() : ave.I.o();
-        int u02 = ave.u0(ave.y8, wueVar);
-        int u03 = ave.u0(ave.xi, wueVar);
+        ave aveVar = this.a;
+        boolean a = aveVar != null ? aveVar.a() : eve.I.o();
+        int u02 = eve.u0(eve.y8, aveVar);
+        int u03 = eve.u0(eve.xi, aveVar);
         float f45 = this.e;
         byte b3 = this.b;
         float f46 = 2.0f;
@@ -380,7 +380,7 @@ public final class uc extends View {
             i3 = g3;
             i2 = g2;
             i = g;
-            paint3.setShadowLayer(12.0f * O, 0.0f, 0.0f, Color.argb((int) ((a ? 0.55f : 0.42f) * 255.0f * f48), ws7.G1, 92, ws7.d4));
+            paint3.setShadowLayer(12.0f * O, 0.0f, 0.0f, Color.argb((int) ((a ? 0.55f : 0.42f) * 255.0f * f48), jq7.G1, 92, jq7.d4));
             rectF.set(0.0f, 0.0f, f42, height);
             canvas4.drawRoundRect(rectF, f43, f43, paint3);
         } else {
@@ -393,7 +393,7 @@ public final class uc extends View {
         Paint paint4 = this.d0;
         paint4.setShader(null);
         paint4.setStyle(Paint.Style.FILL);
-        paint4.setColor(a ? ave.q1(0.1f, g(0.45f, u02, u03)) : ave.q1(0.07f, u02));
+        paint4.setColor(a ? eve.q1(0.1f, g(0.45f, u02, u03)) : eve.q1(0.07f, u02));
         rectF.set(0.0f, 0.0f, f42, height);
         canvas4.drawRoundRect(rectF, f43, f43, paint4);
         float e = e(f45);
@@ -404,7 +404,7 @@ public final class uc extends View {
         this.W = min2;
         float f51 = this.f;
         float f52 = O * 8.0f;
-        float i29 = os2.i(f52, f51, M, min2);
+        float i29 = sr2.i(f52, f51, M, min2);
         float f53 = O * 2.0f;
         float i30 = (Utilities.i(f51, 1.0f, 0.0f) * f53) + (22.0f * O);
         float f54 = (height - i30) / 2.0f;
@@ -440,7 +440,7 @@ public final class uc extends View {
                         paint4.setShader(null);
                         float f57 = f;
                         f8 = f2;
-                        this.U = ((((3.0f - (f8 * 2.0f)) * loa.C(f5, 120.0f, f8, f8)) + (62.0f * f5 * ((float) Math.pow(f57, 1.5d))) + f4) * f49) + this.U;
+                        this.U = ((((3.0f - (f8 * 2.0f)) * dja.B(f5, 120.0f, f8, f8)) + (62.0f * f5 * ((float) Math.pow(f57, 1.5d))) + f4) * f49) + this.U;
                         this.h0.rewind();
                         this.h0.addRoundRect(rectF, f43, f43, Path.Direction.CW);
                         canvas4.save();
@@ -479,7 +479,7 @@ public final class uc extends View {
                                 float[] fArr3 = this.R;
                                 f34 = f10;
                                 float f66 = f46;
-                                float y = c50.y((float) Math.sin(f65 + fArr3[i11]), f66, f5, f64);
+                                float y = b50.y((float) Math.sin(f65 + fArr3[i11]), f66, f5, f64);
                                 float f67 = f3 / f66;
                                 float f68 = f7 - f67;
                                 i24 = i11;
@@ -496,24 +496,24 @@ public final class uc extends View {
                                         float V1 = pm.V1(f69 * 0.75f, f5 * 9.0f, min3);
                                         f35 = f5;
                                         double d = (f71 * min3 * 3.1415927f * 1.7f) + 3.1415927f;
-                                        float y2 = c50.y((float) Math.cos(d), V1, 1.15f, f7);
+                                        float y2 = b50.y((float) Math.cos(d), V1, 1.15f, f7);
                                         f36 = height;
-                                        float y3 = c50.y((float) Math.sin(d), V1, 0.42f, f43);
+                                        float y3 = b50.y((float) Math.sin(d), V1, 0.42f, f43);
                                         float f72 = f33 * min3 * min3;
                                         f38 = f7;
-                                        float B = loa.B(min3, 2.0f, 3.0f, f72);
-                                        f63 = of4.A(y2, f63, B, f63);
-                                        y = of4.A(y3, y, B, y);
-                                        i33 = loa.B(f72, min3, 1.0f, i33);
-                                        A = loa.A(f57, 0.2f, 0.45f, Math.min(1.0f, f60 - f39) * loa.A((float) Math.sin((fArr3[i24] * 3.0f) + (f41 * 1.6f * r9[i24])), 0.4f, 0.6f, i33));
-                                        if (A > 0.01f) {
+                                        float A = dja.A(min3, 2.0f, 3.0f, f72);
+                                        f63 = vd4.A(y2, f63, A, f63);
+                                        y = vd4.A(y3, y, A, y);
+                                        i33 = dja.A(f72, min3, 1.0f, i33);
+                                        z = dja.z(f57, 0.2f, 0.45f, Math.min(1.0f, f60 - f39) * dja.z((float) Math.sin((fArr3[i24] * 3.0f) + (f41 * 1.6f * r9[i24])), 0.4f, 0.6f, i33));
+                                        if (z > 0.01f) {
                                             canvas3 = canvas;
                                             f40 = f35;
                                         } else {
-                                            paint4.setColor(ave.q1(Math.min(1.0f, A), -1));
+                                            paint4.setColor(eve.q1(Math.min(1.0f, z), -1));
                                             f40 = f35;
                                             canvas3 = canvas;
-                                            canvas3.drawCircle(f63, y, loa.A(this.P[i24], 0.3f, 0.35f, f40), paint4);
+                                            canvas3.drawCircle(f63, y, dja.z(this.P[i24], 0.3f, 0.35f, f40), paint4);
                                         }
                                     }
                                 }
@@ -522,8 +522,8 @@ public final class uc extends View {
                                 f37 = f56;
                                 f38 = f7;
                                 f39 = f58;
-                                A = loa.A(f57, 0.2f, 0.45f, Math.min(1.0f, f60 - f39) * loa.A((float) Math.sin((fArr3[i24] * 3.0f) + (f41 * 1.6f * r9[i24])), 0.4f, 0.6f, i33));
-                                if (A > 0.01f) {
+                                z = dja.z(f57, 0.2f, 0.45f, Math.min(1.0f, f60 - f39) * dja.z((float) Math.sin((fArr3[i24] * 3.0f) + (f41 * 1.6f * r9[i24])), 0.4f, 0.6f, i33));
+                                if (z > 0.01f) {
                                 }
                             }
                             i11 = i24 + 1;
@@ -548,13 +548,13 @@ public final class uc extends View {
                             this.V = f76;
                             float f77 = (f76 % 2.6f) / 1.3f;
                             if (f77 < 1.0f) {
-                                float g4 = vp1.g(f74, 80.0f, f6, v0.getInterpolation(f77), f74 * (-40.0f));
+                                float g4 = op1.g(f74, 80.0f, f6, v0.getInterpolation(f77), f74 * (-40.0f));
                                 float f78 = g4 / f42;
                                 i12 = i9;
                                 int i34 = i8;
                                 i14 = i7;
                                 i13 = i34;
-                                int q13 = ave.q1(0.95f * f13 * ((float) Math.sin(f77 * 3.141592653589793d)), g(0.55f, b(i12, i34, f78, i14), -1));
+                                int q13 = eve.q1(0.95f * f13 * ((float) Math.sin(f77 * 3.141592653589793d)), g(0.55f, b(i12, i34, f78, i14), -1));
                                 float f79 = 1.4f * f74;
                                 paint4.setStyle(Paint.Style.STROKE);
                                 paint4.setStrokeWidth(f79);
@@ -580,15 +580,15 @@ public final class uc extends View {
                                             float f83 = e3 / f42;
                                             i22 = i13;
                                             float[] fArr4 = new float[3];
-                                            en2.j(b(i12, i22, f83, i14) | (-16777216), fArr4);
+                                            im2.j(b(i12, i22, f83, i14) | (-16777216), fArr4);
                                             fArr4[1] = Math.min(1.0f, (fArr4[1] * 1.25f) + 0.15f);
                                             fArr4[2] = 0.82f;
-                                            q12 = en2.a(fArr4);
+                                            q12 = im2.a(fArr4);
                                             i23 = i10;
                                         } else {
                                             i22 = i13;
                                             i23 = i10;
-                                            q12 = ave.q1(a ? 0.35f : 0.25f, i23);
+                                            q12 = eve.q1(a ? 0.35f : 0.25f, i23);
                                         }
                                         paint4.setColor(q12);
                                         canvas5.drawCircle(e3, f43, 2.5f * f74, paint4);
@@ -651,12 +651,12 @@ public final class uc extends View {
                                             float i38 = Utilities.i((f93 - f95) / (((4.0f * f74) + f90) - f95), 1.0f, 0.0f);
                                             float f96 = 1.0f - (((3.0f - (i38 * 2.0f)) * (i38 * i38)) * 0.6f);
                                             float[] fArr6 = new float[3];
-                                            en2.j(b(i12, i35, f93 / f42, i14), fArr6);
+                                            im2.j(b(i12, i35, f93 / f42, i14), fArr6);
                                             fArr6[1] = 1.0f;
                                             int i39 = 2;
                                             fArr6[2] = 0.6f;
                                             fArr6[0] = (fArr6[0] + 6.0f) % 360.0f;
-                                            int a2 = en2.a(fArr6);
+                                            int a2 = im2.a(fArr6);
                                             float f97 = f89 / 2.0f;
                                             float f98 = f93 - f97;
                                             float f99 = f93 + f97;
@@ -665,13 +665,13 @@ public final class uc extends View {
                                             while (i40 < i39) {
                                                 if (i40 == 0) {
                                                     f18 = f74;
-                                                    q1 = ave.q1(f96 * f92, a2);
+                                                    q1 = eve.q1(f96 * f92, a2);
                                                     i16 = i12;
                                                 } else {
                                                     f18 = f74;
                                                     float f100 = f11;
                                                     i16 = i12;
-                                                    q1 = ave.q1(f96 * 0.55f, g(f100, a2, -1));
+                                                    q1 = eve.q1(f96 * 0.55f, g(f100, a2, -1));
                                                 }
                                                 RadialGradient radialGradient3 = new RadialGradient(f93, f94, f97, new int[]{q1, q1, q1 & 16777215}, new float[]{0.0f, 0.34f, 1.0f}, Shader.TileMode.CLAMP);
                                                 tc tcVar2 = this.l0;
@@ -698,7 +698,7 @@ public final class uc extends View {
                                                     int i46 = length2 - 1;
                                                     float f103 = f92;
                                                     float f104 = f98;
-                                                    fArr8[length2] = dd8.d(fArr7[i46], f75, 1.0E-4f, f103);
+                                                    fArr8[length2] = s98.d(fArr7[i46], f75, 1.0E-4f, f103);
                                                     iArr5[length2] = 16777215;
                                                     int i47 = length2 + 1;
                                                     fArr8[i47] = Math.max(f103, (1.0f - (fArr7[i46] / f75)) - 1.0E-4f);
@@ -932,7 +932,7 @@ public final class uc extends View {
                 paint4.setShader(null);
                 float f572 = f;
                 f8 = f2;
-                this.U = ((((3.0f - (f8 * 2.0f)) * loa.C(f5, 120.0f, f8, f8)) + (62.0f * f5 * ((float) Math.pow(f572, 1.5d))) + f4) * f49) + this.U;
+                this.U = ((((3.0f - (f8 * 2.0f)) * dja.B(f5, 120.0f, f8, f8)) + (62.0f * f5 * ((float) Math.pow(f572, 1.5d))) + f4) * f49) + this.U;
                 this.h0.rewind();
                 this.h0.addRoundRect(rectF, f43, f43, Path.Direction.CW);
                 canvas4.save();
@@ -1022,7 +1022,7 @@ public final class uc extends View {
         paint4.setShader(null);
         float f5722 = f;
         f8 = f2;
-        this.U = ((((3.0f - (f8 * 2.0f)) * loa.C(f5, 120.0f, f8, f8)) + (62.0f * f5 * ((float) Math.pow(f5722, 1.5d))) + f4) * f49) + this.U;
+        this.U = ((((3.0f - (f8 * 2.0f)) * dja.B(f5, 120.0f, f8, f8)) + (62.0f * f5 * ((float) Math.pow(f5722, 1.5d))) + f4) * f49) + this.U;
         this.h0.rewind();
         this.h0.addRoundRect(rectF, f43, f43, Path.Direction.CW);
         canvas4.save();

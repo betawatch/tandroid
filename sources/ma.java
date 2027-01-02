@@ -3,9 +3,9 @@
 import j$.util.Objects;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ma extends zth {
+public final class ma extends yth {
     public final /* synthetic */ byte a = 0;
     public ArrayList b;
     public ArrayList c;
@@ -15,7 +15,7 @@ public final class ma extends zth {
         this.c = arrayList2;
     }
 
-    @Override // zth
+    @Override // yth
     public final boolean a(int i, int i2) {
         switch (this.a) {
             case 0:
@@ -30,7 +30,7 @@ public final class ma extends zth {
         }
     }
 
-    @Override // zth
+    @Override // yth
     public final boolean b(int i, int i2) {
         switch (this.a) {
             case 0:
@@ -41,20 +41,20 @@ public final class ma extends zth {
                 }
                 return false;
             default:
-                y6f y6fVar = (y6f) this.b.get(i);
-                y6f y6fVar2 = (y6f) this.c.get(i2);
-                return y6fVar.a == y6fVar2.a && Objects.equals(y6fVar.b, y6fVar2.b);
+                a7f a7fVar = (a7f) this.b.get(i);
+                a7f a7fVar2 = (a7f) this.c.get(i2);
+                return a7fVar.a == a7fVar2.a && Objects.equals(a7fVar.b, a7fVar2.b);
         }
     }
 
-    @Override // zth
+    @Override // yth
     public final int c() {
         switch (this.a) {
         }
         return this.c.size();
     }
 
-    @Override // zth
+    @Override // yth
     public final int d() {
         switch (this.a) {
         }

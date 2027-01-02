@@ -1,52 +1,37 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ed0 extends q5a {
-    public boolean i2;
-    public final /* synthetic */ ld0 j2;
+public final class ed0 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ float a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ kd0 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ed0(ld0 ld0Var, ld0 ld0Var2, Activity activity, int i) {
-        super(ld0Var2, activity, false, null, 4, true, null, 16, i);
-        this.j2 = ld0Var;
-        this.i2 = true;
+    public ed0(kd0 kd0Var, float f, float f2, boolean z) {
+        this.d = kd0Var;
+        this.a = f;
+        this.b = f2;
+        this.c = z;
     }
 
-    @Override // q5a
-    public final void n(View view, Long l, TLRPC.Document document, nxc nxcVar, Integer num) {
-        int i;
-        pwb pwbVar;
-        boolean z;
-        int i2;
-        boolean z2 = this.V;
-        ld0 ld0Var = this.j2;
-        if (z2) {
-            i2 = ((e) ld0Var).currentAccount;
-            pwbVar = cw6.e0(i2).P1;
-        } else {
-            i = ((e) ld0Var).currentAccount;
-            pwbVar = cw6.e0(i).Q1;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        sja sjaVar;
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        kd0 kd0Var = this.d;
+        kd0Var.Q = floatValue;
+        float V1 = pm.V1(this.a, this.b, floatValue);
+        sjaVar = ((e) kd0Var).simpleActionBar;
+        sjaVar.setTitlesAlpha(kd0Var.Q);
+        if (kd0Var.J && !this.c) {
+            kd0Var.x0(false, 1.0f - kd0Var.Q);
         }
-        if (pwbVar != null) {
-            z = pwbVar.document_id.contains(Long.valueOf(document != null ? document.id : l != null ? l.longValue() : 0L));
-        } else {
-            z = false;
-        }
-        ld0Var.v0(z, l != null ? l.longValue() : 0L, document);
-    }
-
-    @Override // q5a, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.i2) {
-            this.i2 = false;
-            this.j2.b.q(null);
-        }
+        kd0Var.r.setTranslationY(V1);
+        kd0Var.y.setTranslationY(V1);
+        kd0Var.fragmentView.invalidate();
     }
 }

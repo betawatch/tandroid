@@ -1,34 +1,54 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final class ige extends TLMethod {
-    public String file_name;
-    public long import_id;
-    public v2c media;
-    public h4c peer;
+    public int flags;
+    public r2c peer;
+    public String ref;
+    public String to_lang;
+    public String tone;
+    public ArrayList<Integer> id = new ArrayList<>();
+    public ArrayList<h1d> text = new ArrayList<>();
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return mfc.TLdeserialize(inputSerializedData, i, z);
+        return (vpd) TLObject.TLdeserialize("messages.translateResult", 870003448 != i ? null : new vpd(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.uploadImportedMedia";
+        return "messages.translateText";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(713433234);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.import_id);
-        outputSerializedData.writeString(this.file_name);
-        this.media.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-164244753);
+        int flag = TLObject.setFlag(this.flags, 4, this.tone != null);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 8, this.ref != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.peer.serializeToStream(outputSerializedData);
+            Vector.serializeInt(outputSerializedData, this.id);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            Vector.serialize(outputSerializedData, this.text);
+        }
+        outputSerializedData.writeString(this.to_lang);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.tone);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.ref);
+        }
     }
 }

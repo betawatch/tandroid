@@ -1,241 +1,79 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.TLObject;
+import android.app.Activity;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class i08 extends is2 {
-    public final /* synthetic */ byte d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class i08 extends ku1 {
+    public final /* synthetic */ qjf je;
+    public final /* synthetic */ q08 ke;
 
-    public i08(l86 l86Var, byte b) {
-        this.d = b;
-        this.a = TLObject.FLAG_31;
-        this.c = new Rect();
-        this.b = l86Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i08(q08 q08Var, qjf qjfVar) {
+        super(null);
+        this.ke = q08Var;
+        this.je = qjfVar;
     }
 
-    @Override // is2
-    public final int a(View view) {
-        int x;
-        int i;
-        switch (this.d) {
-            case 0:
-                dc9 dc9Var = (dc9) view.getLayoutParams();
-                x = cc9.x(view);
-                i = ((ViewGroup.MarginLayoutParams) dc9Var).rightMargin;
-                break;
-            default:
-                dc9 dc9Var2 = (dc9) view.getLayoutParams();
-                x = cc9.v(view);
-                i = ((ViewGroup.MarginLayoutParams) dc9Var2).bottomMargin;
-                break;
-        }
-        return x + i;
+    @Override // ku1, yy1
+    public final long a() {
+        return 0L;
     }
 
-    @Override // is2
-    public final int b(View view) {
-        int measuredWidth;
-        int i;
-        switch (this.d) {
-            case 0:
-                dc9 dc9Var = (dc9) view.getLayoutParams();
-                Rect rect = ((dc9) view.getLayoutParams()).b;
-                measuredWidth = view.getMeasuredWidth() + rect.left + rect.right + ((ViewGroup.MarginLayoutParams) dc9Var).leftMargin;
-                i = ((ViewGroup.MarginLayoutParams) dc9Var).rightMargin;
-                break;
-            default:
-                dc9 dc9Var2 = (dc9) view.getLayoutParams();
-                Rect rect2 = ((dc9) view.getLayoutParams()).b;
-                measuredWidth = view.getMeasuredHeight() + rect2.top + rect2.bottom + ((ViewGroup.MarginLayoutParams) dc9Var2).topMargin;
-                i = ((ViewGroup.MarginLayoutParams) dc9Var2).bottomMargin;
-                break;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // ku1, me6
+    public final void d(fec fecVar, int i, boolean z, int i2, long j) {
+        t8c t8cVar;
+        t8c t8cVar2;
+        if (fecVar instanceof pec) {
+            t8cVar2 = new t8c();
+            t8cVar2.geo = fecVar.geo;
+        } else {
+            if (!(fecVar instanceof gfc)) {
+                return;
+            }
+            gfc gfcVar = (gfc) fecVar;
+            long j2 = gfcVar.query_id;
+            if (j2 == -1 || j2 == -2) {
+                t8c t8cVar3 = new t8c();
+                t8cVar3.geo = fecVar.geo;
+                t8cVar3.address = gfcVar.geoAddress;
+                Utilities.e.b(new qo7(fecVar, t8cVar3, (byte) 19));
+                t8cVar = t8cVar3;
+            } else {
+                r8c r8cVar = new r8c();
+                r8cVar.query_id = gfcVar.query_id;
+                r8cVar.result_id = gfcVar.result_id;
+                t8cVar = r8cVar;
+            }
+            t8cVar2 = t8cVar;
         }
-        return measuredWidth + i;
+        this.je.a(fecVar, t8cVar2);
     }
 
-    @Override // is2
-    public final int c(View view) {
-        int measuredHeight;
-        int i;
-        switch (this.d) {
-            case 0:
-                dc9 dc9Var = (dc9) view.getLayoutParams();
-                Rect rect = ((dc9) view.getLayoutParams()).b;
-                measuredHeight = view.getMeasuredHeight() + rect.top + rect.bottom + ((ViewGroup.MarginLayoutParams) dc9Var).topMargin;
-                i = ((ViewGroup.MarginLayoutParams) dc9Var).bottomMargin;
-                break;
-            default:
-                dc9 dc9Var2 = (dc9) view.getLayoutParams();
-                Rect rect2 = ((dc9) view.getLayoutParams()).b;
-                measuredHeight = view.getMeasuredWidth() + rect2.left + rect2.right + ((ViewGroup.MarginLayoutParams) dc9Var2).leftMargin;
-                i = ((ViewGroup.MarginLayoutParams) dc9Var2).rightMargin;
-                break;
-        }
-        return measuredHeight + i;
+    @Override // ku1
+    public final boolean g8() {
+        return false;
     }
 
-    @Override // is2
-    public final int d(View view) {
-        int w;
-        int i;
-        switch (this.d) {
-            case 0:
-                dc9 dc9Var = (dc9) view.getLayoutParams();
-                w = cc9.w(view);
-                i = ((ViewGroup.MarginLayoutParams) dc9Var).leftMargin;
-                break;
-            default:
-                dc9 dc9Var2 = (dc9) view.getLayoutParams();
-                w = cc9.y(view);
-                i = ((ViewGroup.MarginLayoutParams) dc9Var2).topMargin;
-                break;
-        }
-        return w - i;
+    @Override // org.telegram.ui.ActionBar.e, qs5
+    public final Activity getParentActivity() {
+        return pm.X(this.ke.getContext());
     }
 
-    @Override // is2
-    public final int e() {
-        switch (this.d) {
-            case 0:
-                return ((l86) this.b).m;
-            default:
-                return ((l86) this.b).n;
-        }
+    @Override // ku1, org.telegram.ui.ActionBar.e
+    public final ave getResourceProvider() {
+        return this.ke.m1;
     }
 
-    @Override // is2
-    public final int f() {
-        int i;
-        int D;
-        switch (this.d) {
-            case 0:
-                l86 l86Var = (l86) this.b;
-                i = l86Var.m;
-                D = l86Var.D();
-                break;
-            default:
-                l86 l86Var2 = (l86) this.b;
-                i = l86Var2.n;
-                D = l86Var2.B();
-                break;
-        }
-        return i - D;
+    @Override // ku1, org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        return false;
     }
 
-    @Override // is2
-    public final int g() {
-        switch (this.d) {
-            case 0:
-                return ((l86) this.b).D();
-            default:
-                return ((l86) this.b).B();
-        }
-    }
-
-    @Override // is2
-    public final int h() {
-        switch (this.d) {
-            case 0:
-                return ((l86) this.b).k;
-            default:
-                return ((l86) this.b).l;
-        }
-    }
-
-    @Override // is2
-    public final int i() {
-        switch (this.d) {
-            case 0:
-                return ((l86) this.b).l;
-            default:
-                return ((l86) this.b).k;
-        }
-    }
-
-    @Override // is2
-    public final int j() {
-        switch (this.d) {
-            case 0:
-                return ((l86) this.b).C();
-            default:
-                return ((l86) this.b).I();
-        }
-    }
-
-    @Override // is2
-    public final int k() {
-        switch (this.d) {
-            case 0:
-                l86 l86Var = (l86) this.b;
-                return (l86Var.m - l86Var.C()) - l86Var.D();
-            default:
-                return ((l86) this.b).J();
-        }
-    }
-
-    @Override // is2
-    public final int l(View view) {
-        switch (this.d) {
-            case 0:
-                l86 l86Var = (l86) this.b;
-                Rect rect = (Rect) this.c;
-                l86Var.K(view, rect);
-                return rect.right;
-            default:
-                l86 l86Var2 = (l86) this.b;
-                Rect rect2 = (Rect) this.c;
-                l86Var2.K(view, rect2);
-                return rect2.bottom;
-        }
-    }
-
-    @Override // is2
-    public final int m(View view) {
-        switch (this.d) {
-            case 0:
-                l86 l86Var = (l86) this.b;
-                Rect rect = (Rect) this.c;
-                l86Var.K(view, rect);
-                return rect.left;
-            default:
-                l86 l86Var2 = (l86) this.b;
-                Rect rect2 = (Rect) this.c;
-                l86Var2.K(view, rect2);
-                return rect2.top;
-        }
-    }
-
-    @Override // is2
-    public final void p(int i) {
-        int i2 = 0;
-        switch (this.d) {
-            case 0:
-                RecyclerView recyclerView = ((l86) this.b).b;
-                if (recyclerView != null) {
-                    int I = recyclerView.e.I();
-                    while (i2 < I) {
-                        recyclerView.e.H(i2).offsetLeftAndRight(i);
-                        i2++;
-                    }
-                    break;
-                }
-                break;
-            default:
-                RecyclerView recyclerView2 = ((l86) this.b).b;
-                if (recyclerView2 != null) {
-                    int I2 = recyclerView2.e.I();
-                    while (i2 < I2) {
-                        recyclerView2.e.H(i2).offsetTopAndBottom(i);
-                        i2++;
-                    }
-                    break;
-                }
-                break;
-        }
+    @Override // ku1, yy1
+    public final w8d l() {
+        return yhf.h(this.currentAccount).f();
     }
 }

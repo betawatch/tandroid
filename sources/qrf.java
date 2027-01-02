@@ -1,17 +1,21 @@
 // default package
 
-import android.text.TextPaint;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class qrf {
-    public int a;
-    public CharSequence b;
-    public int c;
+public interface qrf {
+    void C();
 
-    public final int a(TextPaint textPaint) {
-        int ceil = (int) Math.ceil(wj5.h(this.b, textPaint));
-        this.c = ceil;
-        return Math.max(0, ceil);
-    }
+    boolean c();
+
+    void e(float f);
+
+    void g(int i, boolean z);
+
+    void o();
+
+    boolean r(int i);
+
+    void u(ArrayList arrayList);
 }

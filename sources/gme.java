@@ -5,36 +5,24 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final class gme extends TLMethod {
-    private int flags;
-    public boolean hidden;
-    public boolean next;
-    public String state;
+    public r2c peer;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (btd) TLObject.TLdeserialize("stories.AllStories", i != 291044926 ? i != 1862033025 ? null : new dtd() : new etd(), inputSerializedData, i, z);
+        return (ktd) TLObject.TLdeserialize("stories.canSendStoryCount", -1014513586 != i ? null : new ktd(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "stories.getAllStories";
+        return "stories.canSendStory";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-290400731);
-        int flag = TLObject.setFlag(this.flags, 2, this.next);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 4, this.hidden);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 1, this.state != null);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.state);
-        }
+        outputSerializedData.writeInt32(820732912);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

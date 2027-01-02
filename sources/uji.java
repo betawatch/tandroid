@@ -1,39 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class uji extends asi {
-    private static final uji zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-
-    static {
-        uji ujiVar = new uji();
-        zzb = ujiVar;
-        asi.e(uji.class, ujiVar);
-    }
-
-    @Override // asi
-    public final Object h(int i, asi asiVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class uji {
+    public static boolean a(jaa jaaVar, Collection collection) {
+        collection.getClass();
+        if (collection instanceof gsg) {
+            collection = ((gsg) collection).zza();
         }
-        if (i2 == 2) {
-            return new xti(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh"});
+        boolean z = false;
+        if (!(collection instanceof Set) || collection.size() <= jaaVar.size()) {
+            Iterator it = collection.iterator();
+            while (it.hasNext()) {
+                z |= jaaVar.remove(it.next());
+            }
+            return z;
         }
-        if (i2 == 3) {
-            return new uji();
+        Iterator<E> it2 = jaaVar.iterator();
+        while (it2.hasNext()) {
+            if (collection.contains(it2.next())) {
+                it2.remove();
+                z = true;
+            }
         }
-        if (i2 == 4) {
-            return new fmh(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        return z;
     }
 }

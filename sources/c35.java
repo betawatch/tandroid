@@ -1,31 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class c35 implements crf {
-    public int a;
-    public final /* synthetic */ w14 b;
-    public final /* synthetic */ j35 c;
+import android.os.Looper;
 
-    public c35(j35 j35Var, w14 w14Var) {
-        this.c = j35Var;
-        this.b = w14Var;
-        this.a = w14Var.getScrollX();
-    }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class c35 {
+    public static final c35 c = new c35(new cj2(14), Looper.getMainLooper());
+    public final cj2 a;
+    public final Looper b;
 
-    @Override // crf
-    public final void b(float f, int i, int i2) {
-        int scrollX = this.b.getScrollX();
-        this.c.h(scrollX - this.a, 0);
-        this.a = scrollX;
-    }
-
-    @Override // crf
-    public final void c(int i) {
-        this.c.g++;
-    }
-
-    @Override // crf
-    public final void a(int i) {
+    public c35(cj2 cj2Var, Looper looper) {
+        this.a = cj2Var;
+        this.b = looper;
     }
 }

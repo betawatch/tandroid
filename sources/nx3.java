@@ -1,107 +1,100 @@
 // default package
 
-import android.net.Uri;
-import java.util.HashMap;
-import java.util.Locale;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.RadialProgressView;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class nx3 extends e4h {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ px3 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class nx3 extends mx3 {
+    public Drawable i;
+    public Drawable j;
+    public StaticLayout k;
+    public float l;
+    public float m;
+    public Paint n;
+    public final /* synthetic */ qx3 o;
 
-    public nx3(px3 px3Var, boolean z) {
-        this.b = px3Var;
-        this.a = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public nx3(qx3 qx3Var, int i, int i2, String str) {
+        super(qx3Var);
+        this.o = qx3Var;
+        this.a = i;
+        Drawable mutate = qx3Var.getContext().getResources().getDrawable(i2).mutate();
+        this.i = mutate;
+        mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        String upperCase = str.toUpperCase();
+        TextPaint textPaint = qx3Var.b;
+        StaticLayout staticLayout = new StaticLayout(TextUtils.ellipsize(upperCase, textPaint, pm.q.x * 0.8f, TextUtils.TruncateAt.END), textPaint, 99999, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.k = staticLayout;
+        this.l = staticLayout.getLineCount() > 0 ? this.k.getLineWidth(0) : 0.0f;
+        this.m = this.k.getLineCount() > 0 ? this.k.getLineLeft(0) : 0.0f;
+        this.b = pm.O(45.6f) + this.l;
+        this.c = pm.O(36.0f);
     }
 
-    @Override // e4h, ny0
-    public final void a() {
-        String valueOf;
-        int intValue;
-        px3 px3Var = this.b;
-        RadialProgressView radialProgressView = px3Var.q1;
-        lx3 lx3Var = px3Var.k1;
-        n7g n7gVar = px3Var.l1;
-        if (this.a && px3Var.l1.g(px3Var.D1, null, null, px3Var.B1, true)) {
-            radialProgressView.setVisibility(4);
-            lx3Var.setVisibility(4);
-            n7gVar.setVisibility(0);
-            return;
+    @Override // mx3
+    public final void a(Canvas canvas, float f, float f2) {
+        float f3 = this.b + f;
+        float f4 = this.c + f2;
+        RectF rectF = this.f;
+        rectF.set(f, f2, f3, f4);
+        float a = this.g.a(0.05f);
+        canvas.save();
+        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+        canvas.drawRoundRect(rectF, pm.M(8.0f), pm.M(8.0f), this.o.a);
+        if (this.j != null) {
+            canvas.saveLayerAlpha(rectF, jq7.d4, 31);
         }
-        radialProgressView.setVisibility(0);
-        lx3Var.setVisibility(0);
-        px3Var.s1.setVisibility(0);
-        px3Var.t1.setVisibility(4);
-        lx3Var.setKeepScreenOn(true);
-        n7gVar.setVisibility(4);
-        n7gVar.getControlsView().setVisibility(4);
-        n7gVar.getTextureView().setVisibility(4);
-        if (n7gVar.getTextureImageView() != null) {
-            n7gVar.getTextureImageView().setVisibility(4);
-        }
-        px3Var.l1.g(null, null, null, null, false);
-        HashMap hashMap = new HashMap();
-        hashMap.put("Referer", "messenger.telegram.org");
-        try {
-            String youtubeId = n7gVar.getYoutubeId();
-            if (youtubeId == null) {
-                lx3Var.loadUrl(px3Var.D1, hashMap);
-                return;
+        Drawable drawable = this.i;
+        Drawable drawable2 = drawable;
+        if (drawable == null) {
+            hw3 f5 = lw3.f(null);
+            this.i = f5;
+            boolean B = qm8.B(f5);
+            drawable2 = f5;
+            if (B) {
+                f5.a = false;
+                drawable2 = f5;
             }
-            px3Var.p1.setVisibility(0);
-            px3Var.w1 = true;
-            lx3Var.addJavascriptInterface(new ox3(px3Var), "YoutubeProxy");
-            String str = px3Var.B1;
-            if (str != null) {
-                try {
-                    Uri parse = Uri.parse(str);
-                    int i = px3Var.J1;
-                    valueOf = i > 0 ? String.valueOf(i) : null;
-                    if (valueOf == null && (valueOf = parse.getQueryParameter("t")) == null) {
-                        valueOf = parse.getQueryParameter("time_continue");
-                    }
-                } catch (Exception e) {
-                    qe4.g(e, true);
-                }
-                if (valueOf != null) {
-                    if (valueOf.contains("m")) {
-                        String[] split = valueOf.split("m");
-                        intValue = (Utilities.A(split[0]).intValue() * 60) + Utilities.A(split[1]).intValue();
-                    } else {
-                        intValue = Utilities.A(valueOf).intValue();
-                    }
-                    px3Var.k1.loadDataWithBaseURL("https://messenger.telegram.org/", String.format(Locale.US, "<!DOCTYPE html><html><head><style>body { margin: 0; width:100%%; height:100%%;  background-color:#000; }html { width:100%%; height:100%%; background-color:#000; }.embed-container iframe,.embed-container object,   .embed-container embed {       position: absolute;       top: 0;       left: 0;       width: 100%% !important;       height: 100%% !important;   }   </style></head><body>   <div class=\"embed-container\">       <div id=\"player\"></div>   </div>   <script src=\"https://www.youtube.com/iframe_api\"></script>   <script>   var player;   var observer;   var videoEl;   var playing;   var posted = false;   YT.ready(function() {       player = new YT.Player(\"player\", {                              \"width\" : \"100%%\",                              \"events\" : {                              \"onReady\" : \"onReady\",                              \"onError\" : \"onError\",                              \"onStateChange\" : \"onStateChange\",                              },                              \"videoId\" : \"%1$s\",                              \"height\" : \"100%%\",                              \"playerVars\" : {                              \"start\" : %2$d,                              \"rel\" : 1,                              \"showinfo\" : 0,                              \"modestbranding\" : 0,                              \"iv_load_policy\" : 3,                              \"autohide\" : 1,                              \"autoplay\" : 1,                              \"cc_load_policy\" : 1,                              \"playsinline\" : 1,                              \"controls\" : 1                              }                            });        player.setSize(window.innerWidth, window.innerHeight);    });    function hideControls() {        playing = !videoEl.paused;       videoEl.controls = 0;       observer.observe(videoEl, {attributes: true});    }    function showControls() {        playing = !videoEl.paused;       observer.disconnect();       videoEl.controls = 1;    }    function onError(event) {       if (!posted) {            if (window.YoutubeProxy !== undefined) {                   YoutubeProxy.postEvent(\"loaded\", null);             }            posted = true;       }    }    function onStateChange(event) {       if (event.data == YT.PlayerState.PLAYING && !posted) {            if (window.YoutubeProxy !== undefined) {                   YoutubeProxy.postEvent(\"loaded\", null);             }            posted = true;       }    }    function onReady(event) {       player.playVideo();    }    window.onresize = function() {       player.setSize(window.innerWidth, window.innerHeight);       player.playVideo();    }    </script></body></html>", youtubeId, Integer.valueOf(intValue)), "text/html", "UTF-8", "https://youtube.com");
-                }
-            }
-            intValue = 0;
-            px3Var.k1.loadDataWithBaseURL("https://messenger.telegram.org/", String.format(Locale.US, "<!DOCTYPE html><html><head><style>body { margin: 0; width:100%%; height:100%%;  background-color:#000; }html { width:100%%; height:100%%; background-color:#000; }.embed-container iframe,.embed-container object,   .embed-container embed {       position: absolute;       top: 0;       left: 0;       width: 100%% !important;       height: 100%% !important;   }   </style></head><body>   <div class=\"embed-container\">       <div id=\"player\"></div>   </div>   <script src=\"https://www.youtube.com/iframe_api\"></script>   <script>   var player;   var observer;   var videoEl;   var playing;   var posted = false;   YT.ready(function() {       player = new YT.Player(\"player\", {                              \"width\" : \"100%%\",                              \"events\" : {                              \"onReady\" : \"onReady\",                              \"onError\" : \"onError\",                              \"onStateChange\" : \"onStateChange\",                              },                              \"videoId\" : \"%1$s\",                              \"height\" : \"100%%\",                              \"playerVars\" : {                              \"start\" : %2$d,                              \"rel\" : 1,                              \"showinfo\" : 0,                              \"modestbranding\" : 0,                              \"iv_load_policy\" : 3,                              \"autohide\" : 1,                              \"autoplay\" : 1,                              \"cc_load_policy\" : 1,                              \"playsinline\" : 1,                              \"controls\" : 1                              }                            });        player.setSize(window.innerWidth, window.innerHeight);    });    function hideControls() {        playing = !videoEl.paused;       videoEl.controls = 0;       observer.observe(videoEl, {attributes: true});    }    function showControls() {        playing = !videoEl.paused;       observer.disconnect();       videoEl.controls = 1;    }    function onError(event) {       if (!posted) {            if (window.YoutubeProxy !== undefined) {                   YoutubeProxy.postEvent(\"loaded\", null);             }            posted = true;       }    }    function onStateChange(event) {       if (event.data == YT.PlayerState.PLAYING && !posted) {            if (window.YoutubeProxy !== undefined) {                   YoutubeProxy.postEvent(\"loaded\", null);             }            posted = true;       }    }    function onReady(event) {       player.playVideo();    }    window.onresize = function() {       player.setSize(window.innerWidth, window.innerHeight);       player.playVideo();    }    </script></body></html>", youtubeId, Integer.valueOf(intValue)), "text/html", "UTF-8", "https://youtube.com");
-        } catch (Exception e2) {
-            qe4.g(e2, true);
         }
+        if (drawable2 != null) {
+            float M = pm.M(24.0f) / 2;
+            this.i.setBounds((int) ((rectF.left + pm.M(18.0f)) - M), (int) (((this.c / 2.0f) + rectF.top) - M), (int) (rectF.left + pm.M(18.0f) + M), (int) ((this.c / 2.0f) + rectF.top + M));
+            this.i.draw(canvas);
+        }
+        if (this.j != null) {
+            RectF rectF2 = pm.P;
+            rectF2.set(rectF.left + pm.M(18.55f), ((rectF.top + this.c) - pm.M(5.0f)) - pm.M(12.55f), rectF.left + pm.M(29.45f), rectF.left + pm.M(31.0f));
+            canvas.drawRoundRect(rectF2, pm.M(6.0f), pm.M(6.0f), this.n);
+            this.j.setBounds((int) (rectF.left + pm.M(18.0f)), (int) (((rectF.top + this.c) - pm.M(5.0f)) - pm.M(12.0f)), (int) (rectF.left + pm.M(30.0f)), (int) ((rectF.top + this.c) - pm.M(5.0f)));
+            this.j.draw(canvas);
+            canvas.restore();
+        }
+        dja.q(this.k.getHeight(), 2.0f, (this.c / 2.0f) + rectF.top, (rectF.left + pm.M(6 + (this.i != null ? 28 : 0))) - this.m, canvas);
+        this.k.draw(canvas);
+        canvas.restore();
     }
 
-    @Override // e4h, ny0
-    public final boolean b() {
-        px3 px3Var = this.b;
-        n7g n7gVar = px3Var.l1;
-        boolean z = n7gVar.a0;
-        if (z) {
-            if (z) {
-                n7gVar.a0 = false;
-                n7gVar.m();
-                n7gVar.l(false);
-            }
-            return false;
-        }
-        try {
-            px3Var.r1.getWindow().clearFlags(128);
-            return true;
-        } catch (Exception e) {
-            qe4.g(e, true);
-            return true;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nx3(qx3 qx3Var, CharSequence charSequence) {
+        super(qx3Var);
+        this.o = qx3Var;
+        this.a = (byte) 5;
+        TextPaint textPaint = qx3Var.b;
+        StaticLayout staticLayout = new StaticLayout(TextUtils.ellipsize(charSequence, textPaint, pm.q.x * 0.8f, TextUtils.TruncateAt.END), textPaint, 99999, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.k = staticLayout;
+        this.l = staticLayout.getLineCount() > 0 ? this.k.getLineWidth(0) : 0.0f;
+        this.m = this.k.getLineCount() > 0 ? this.k.getLineLeft(0) : 0.0f;
+        this.b = pm.O(12.0f) + this.l;
+        this.c = pm.O(36.0f);
     }
 }

@@ -1,106 +1,53 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class mxb extends lxb {
-    public final /* synthetic */ byte b;
+public final class mxb extends bxb {
+    public g6c bot;
+    private int flags;
+    public String fwd_text;
+    public boolean request_write_access;
+    public String url;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mxb() {
-        super((byte) 1);
-        this.b = (byte) 0;
-        this.admin_id = 0L;
-        this.date = 0;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "inputInlineButtonTypeUrlAuth";
     }
 
-    @Override // lxb, org.telegram.tgnet.TLObject
+    @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        switch (this.b) {
-            case 0:
-                this.link = inputSerializedData.readString(z);
-                break;
-            case 1:
-                int readInt32 = inputSerializedData.readInt32(z) & (-1985);
-                this.flags = readInt32;
-                this.revoked = TLObject.hasFlag(readInt32, 1);
-                this.permanent = TLObject.hasFlag(this.flags, 32);
-                this.link = inputSerializedData.readString(z);
-                this.admin_id = inputSerializedData.readInt32(z);
-                this.date = inputSerializedData.readInt32(z);
-                if (TLObject.hasFlag(this.flags, 16)) {
-                    this.start_date = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 2)) {
-                    this.expire_date = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 4)) {
-                    this.usage_limit = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 8)) {
-                    this.usage = inputSerializedData.readInt32(z);
-                    break;
-                }
-                break;
-            case 2:
-                int readInt322 = inputSerializedData.readInt32(z) & (-1985);
-                this.flags = readInt322;
-                this.revoked = TLObject.hasFlag(readInt322, 1);
-                this.permanent = TLObject.hasFlag(this.flags, 32);
-                this.link = inputSerializedData.readString(z);
-                this.admin_id = inputSerializedData.readInt64(z);
-                this.date = inputSerializedData.readInt32(z);
-                if (TLObject.hasFlag(this.flags, 16)) {
-                    this.start_date = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 2)) {
-                    this.expire_date = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 4)) {
-                    this.usage_limit = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 8)) {
-                    this.usage = inputSerializedData.readInt32(z);
-                    break;
-                }
-                break;
-            default:
-                int readInt323 = inputSerializedData.readInt32(z) & (-1537);
-                this.flags = readInt323;
-                this.revoked = TLObject.hasFlag(readInt323, 1);
-                this.permanent = TLObject.hasFlag(this.flags, 32);
-                this.request_needed = TLObject.hasFlag(this.flags, 64);
-                this.link = inputSerializedData.readString(z);
-                this.admin_id = inputSerializedData.readInt64(z);
-                this.date = inputSerializedData.readInt32(z);
-                if (TLObject.hasFlag(this.flags, 16)) {
-                    this.start_date = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 2)) {
-                    this.expire_date = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 4)) {
-                    this.usage_limit = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 8)) {
-                    this.usage = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 128)) {
-                    this.requested = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 256)) {
-                    this.title = inputSerializedData.readString(z);
-                    break;
-                }
-                break;
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.request_write_access = TLObject.hasFlag(readInt32, 1);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.fwd_text = inputSerializedData.readString(z);
+        }
+        this.url = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.bot = g6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ mxb(byte b) {
-        super((byte) 1);
-        this.b = b;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1721647948);
+        int flag = TLObject.setFlag(this.flags, 1, this.request_write_access);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.fwd_text != null);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.bot != null);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.fwd_text);
+        }
+        outputSerializedData.writeString(this.url);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.bot.serializeToStream(outputSerializedData);
+        }
     }
 }

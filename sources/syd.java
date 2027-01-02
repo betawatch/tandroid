@@ -1,31 +1,32 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class syd extends TLMethod {
-    public boolean active;
-    public String username;
+    public i3c key;
+    public ArrayList<j3c> rules = new ArrayList<>();
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
+        return (ted) TLObject.TLdeserialize("account.privacyRules", 1352683077 != i ? null : new ted(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "account.toggleUsername";
+        return "account.setPrivacy";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1490465654);
-        outputSerializedData.writeString(this.username);
-        outputSerializedData.writeBool(this.active);
+        outputSerializedData.writeInt32(-906486552);
+        outputSerializedData.writeInt32(this.key.constructor);
+        Vector.serialize(outputSerializedData, this.rules);
     }
 }

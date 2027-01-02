@@ -1,61 +1,62 @@
 // default package
 
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.Space;
-import android.widget.TextView;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class hv1 extends LinearLayout {
-    public ImageView a;
-    public TextView b;
-    public Space c;
-    public boolean d;
+public final /* synthetic */ class hv1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatActivityEnterView b;
+    public final /* synthetic */ boolean c;
 
-    public final void a(ImageView imageView, LinearLayout.LayoutParams layoutParams) {
-        if (this.a == null) {
-            this.a = imageView;
-            addView(imageView, layoutParams);
-        }
+    public /* synthetic */ hv1(ChatActivityEnterView chatActivityEnterView, boolean z, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
+        this.c = z;
     }
 
-    public final void b(Space space, LinearLayout.LayoutParams layoutParams) {
-        if (this.c == null) {
-            this.c = space;
-            addView(space, layoutParams);
-        }
-    }
-
-    public final void c(TextView textView, LinearLayout.LayoutParams layoutParams) {
-        if (this.b == null) {
-            this.b = textView;
-            addView(textView, layoutParams);
-        }
-    }
-
-    public abstract void d();
-
-    public ImageView getImageView() {
-        return this.a;
-    }
-
-    public TextView getTextView() {
-        return this.b;
-    }
-
-    public void setEditButton(boolean z) {
-        this.d = z;
-    }
-
-    public void setOnlyIconMode(boolean z) {
-        TextView textView = this.b;
-        if (textView != null) {
-            textView.setVisibility(z ? 8 : 0);
-        }
-        Space space = this.c;
-        if (space != null) {
-            space.setVisibility(z ? 8 : 0);
+    @Override // java.lang.Runnable
+    public final void run() {
+        h77 h77Var;
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        boolean z = this.c;
+        switch (b) {
+            case 0:
+                float f = ChatActivityEnterView.s9;
+                chatActivityEnterView.l2(z);
+                break;
+            case 1:
+                float f2 = ChatActivityEnterView.s9;
+                if (!z) {
+                    chatActivityEnterView.l2.setVisibility(8);
+                    break;
+                }
+                break;
+            case 2:
+                float f3 = ChatActivityEnterView.s9;
+                if (!z) {
+                    chatActivityEnterView.m2.setVisibility(8);
+                    break;
+                }
+                break;
+            default:
+                float f4 = ChatActivityEnterView.s9;
+                ChatActivityEnterView chatActivityEnterView2 = this.b;
+                xu1 xu1Var = chatActivityEnterView2.r6;
+                chatActivityEnterView2.Q0 = System.currentTimeMillis();
+                boolean M1 = chatActivityEnterView2.M1(false, 0, 0, 0L, true);
+                if (!z && (h77Var = chatActivityEnterView2.P0) != null) {
+                    h77Var.f(!M1);
+                    chatActivityEnterView2.P0 = null;
+                    break;
+                } else {
+                    chatActivityEnterView2.q6 = !M1;
+                    pm.r(xu1Var);
+                    pm.i3(xu1Var, 500L);
+                    break;
+                }
+                break;
         }
     }
 }

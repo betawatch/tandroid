@@ -1,39 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class b33 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d33 b;
+import android.animation.ValueAnimator;
 
-    public /* synthetic */ b33(d33 d33Var, byte b) {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class b33 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h33 b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float[] d;
+    public final /* synthetic */ float e;
+    public final /* synthetic */ float f;
+
+    public /* synthetic */ b33(h33 h33Var, float f, float[] fArr, float f2, float f3, byte b) {
         this.a = b;
-        this.b = d33Var;
+        this.b = h33Var;
+        this.c = f;
+        this.d = fArr;
+        this.e = f2;
+        this.f = f3;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        d33 d33Var = this.b;
+        float f = this.f;
+        float f2 = this.e;
+        float[] fArr = this.d;
+        float f3 = this.c;
+        h33 h33Var = this.b;
         switch (b) {
             case 0:
-                p23 p23Var = d33Var.f;
-                if (p23Var != null) {
-                    p23Var.f(new d13("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
-                    return;
-                } else {
-                    lv5.f("callback");
-                    throw null;
-                }
+                float A = vd4.A(f3, 1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
+                float f4 = fArr[0];
+                float f5 = A / f4;
+                fArr[0] = f4 * f5;
+                h33Var.P.f(f5, f2, f);
+                h33Var.r(false);
+                break;
             default:
-                p23 p23Var2 = d33Var.f;
-                if (p23Var2 != null) {
-                    p23Var2.f(new a23(new h1((byte) 26), "Upon handling create public key credential response, fido module giving null bytes indicating internal error"));
-                    return;
-                } else {
-                    lv5.f("callback");
-                    throw null;
-                }
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float f6 = fArr[1];
+                float f7 = (f3 * floatValue) - f6;
+                fArr[1] = f6 + f7;
+                float f8 = fArr[2];
+                float f9 = (f2 * floatValue) - f8;
+                fArr[2] = f8 + f9;
+                f33 f33Var = h33Var.P;
+                float f10 = fArr[0];
+                f33Var.g(f7 * f10, f9 * f10);
+                float f11 = ((f - 1.0f) * floatValue) + 1.0f;
+                float f12 = fArr[0];
+                float f13 = f11 / f12;
+                fArr[0] = f12 * f13;
+                h33Var.P.f(f13, 0.0f, 0.0f);
+                h33Var.r(false);
+                break;
         }
     }
 }

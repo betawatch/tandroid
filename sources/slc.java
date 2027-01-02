@@ -1,48 +1,35 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class slc extends wjc {
-    public boolean bordered;
-    public boolean compact;
-    private int flags;
-    public ArrayList<lmc> rows = new ArrayList<>();
-    public boolean striped;
-    public urc title;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class slc extends rlc {
+    public int g;
+    public byte[] p;
+    public byte[] salt1;
+    public byte[] salt2;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "pageBlockTable";
+        return "passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.bordered = TLObject.hasFlag(readInt32, 1);
-        this.striped = TLObject.hasFlag(this.flags, 2);
-        this.compact = TLObject.hasFlag(this.flags, 4);
-        this.title = urc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.rows = Vector.deserialize(inputSerializedData, new zgc((byte) 5), z);
+        this.salt1 = inputSerializedData.readByteArray(z);
+        this.salt2 = inputSerializedData.readByteArray(z);
+        this.g = inputSerializedData.readInt32(z);
+        this.p = inputSerializedData.readByteArray(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1085412734);
-        int flag = TLObject.setFlag(this.flags, 1, this.bordered);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.striped);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.compact);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
-        this.title.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.rows);
+        outputSerializedData.writeInt32(982592842);
+        outputSerializedData.writeByteArray(this.salt1);
+        outputSerializedData.writeByteArray(this.salt2);
+        outputSerializedData.writeInt32(this.g);
+        outputSerializedData.writeByteArray(this.p);
     }
 }

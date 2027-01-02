@@ -1,175 +1,173 @@
 // default package
 
-import android.app.Activity;
+import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.text.SpannableStringBuilder;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class ega {
-    public static void a(int i, long j, ev0 ev0Var) {
-        s8d b2 = gg7.w1(i).b2(Long.valueOf(j));
-        t8d c2 = gg7.w1(i).c2(j);
-        if (c2 == null) {
-            gg7.w1(i).i3(b2, 0, true, new p71(ev0Var, i, b2, (byte) 5));
-        } else {
-            b(i, b2, c2, ev0Var);
+public abstract class ega extends FrameLayout {
+    public static final /* synthetic */ int T = 0;
+    public eg8 H;
+    public iy9 I;
+    public boolean J;
+    public int K;
+    public boolean L;
+    public float M;
+    public final b12 N;
+    public f95 O;
+    public boolean P;
+    public final Paint Q;
+    public ave R;
+    public Drawable S;
+    public long a;
+    public boolean b;
+    public ObjectAnimator c;
+    public wb3 d;
+    public r89 e;
+    public r89 f;
+    public ifa h;
+    public js0 n;
+    public y22 r;
+    public gfa s;
+    public nfa w;
+    public ox6 x;
+    public int y;
+
+    public ega(Context context) {
+        super(context);
+        this.N = new b12();
+        this.Q = new Paint();
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void setDrawPageBackground(boolean z) {
+        if (this.P != z) {
+            this.P = z;
+            invalidate();
         }
     }
 
-    public static void b(final int i, final s8d s8dVar, final t8d t8dVar, final ev0 ev0Var) {
-        if (t8dVar.bot_can_manage_emoji_status) {
-            ev0Var.a(Boolean.FALSE, "allowed");
+    /* JADX INFO: Access modifiers changed from: private */
+    public void setWallpaper(Drawable drawable) {
+        Drawable drawable2 = this.S;
+        if (drawable2 != drawable) {
+            if (drawable2 != null) {
+                drawable2.setCallback(null);
+            }
+            this.S = drawable;
+            if (drawable != null) {
+                drawable.setCallback(this);
+            }
+            invalidate();
+        }
+    }
+
+    public final void c(Canvas canvas) {
+        int min = Math.min(0, this.h.getTop());
+        int max = Math.max(getHeight(), this.h.getBottom());
+        int M = pm.M(2.0f);
+        if (this.S != null) {
+            canvas.save();
+            int i = -M;
+            canvas.clipRect(i, min, getWidth() + M, max);
+            this.S.setBounds(i, min, getWidth() + M, max);
+            this.S.draw(canvas);
+            canvas.restore();
             return;
         }
-        Context X = pm.X(LaunchActivity.N1);
-        if (X == null) {
-            X = a.b;
+        if (this.P) {
+            int u0 = eve.u0(eve.U6, this.R);
+            Paint paint = this.Q;
+            paint.setColor(u0);
+            canvas.drawRect(-M, min, getWidth() + M, max, paint);
         }
-        final Context context = X;
-        s8d f = zhf.h(i).f();
-        final boolean[] zArr = new boolean[1];
-        final boolean[] zArr2 = new boolean[1];
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, context);
-        dga dgaVar = new dga(f);
-        int i2 = ave.F5;
-        int v0 = ave.v0(null, i2, false);
-        bf bfVar = alertDialog$Builder.a;
-        bfVar.f0 = dgaVar;
-        bfVar.g0 = v0;
-        bfVar.h0 = -1;
-        alertDialog$Builder.m(i2, null);
-        alertDialog$Builder.a.X = pm.X2(rf6.a0(null, null, 2131753043, iif.r(s8dVar), iif.r(s8dVar)));
-        alertDialog$Builder.j(rf6.M0(2131753045, null), new te() { // from class: zfa
-            @Override // te
-            public final void q(bf bfVar2, int i3) {
-                int i4 = i;
-                boolean p = zhf.h(i4).p();
-                boolean[] zArr3 = zArr2;
-                boolean[] zArr4 = zArr;
-                ev0 ev0Var2 = ev0Var;
-                if (!p) {
-                    new gq8((e) new bga(null), 12, false).show();
-                    if (zArr3[0] || zArr4[0]) {
-                        return;
-                    }
-                    zArr4[0] = true;
-                    ev0Var2.a(Boolean.TRUE, "cancelled");
-                    return;
-                }
-                zArr3[0] = true;
-                s8d s8dVar2 = s8dVar;
-                ega.e(context, i4, s8dVar2.id);
-                u1e u1eVar = new u1e();
-                u1eVar.bot = gg7.w1(i4).u1(s8dVar2);
-                u1eVar.enabled = true;
-                ConnectionsManager.getInstance(i4).sendRequest(u1eVar, new z78(zArr4, ev0Var2, t8dVar, (byte) 17));
-            }
-        });
-        alertDialog$Builder.g(rf6.M0(2131753044, null), null);
-        bf bfVar2 = alertDialog$Builder.a;
-        bfVar2.show();
-        bfVar2.setOnDismissListener(new v03(zArr2, zArr, context, i, s8dVar, ev0Var));
     }
 
-    public static void c() {
-        Context context = a.b;
-        if (context != null) {
-            for (int i = 0; i < 4; i++) {
-                context.getSharedPreferences("botemojistatus_" + i, 0).edit().clear().apply();
+    public final float d() {
+        if (e()) {
+            h95 h95Var = this.O.c;
+            return h95.i(h95Var.a(0), h95Var.a(1), h95Var.G);
+        }
+        int childCount = this.h.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = this.h.getChildAt(i);
+            this.h.getClass();
+            if (RecyclerView.U(childAt) == 0) {
+                return childAt.getTop();
             }
         }
+        return Float.NaN;
     }
 
-    public static boolean d(Activity activity, int i, long j) {
-        if (activity == null) {
-            return false;
-        }
-        return zo6.y("requested_", j, activity.getSharedPreferences("botemojistatus_" + i, 0), false);
-    }
-
-    public static void e(Context context, int i, long j) {
-        if (context == null) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        c(canvas);
+        super.dispatchDraw(canvas);
+        eg8 eg8Var = this.H;
+        if (eg8Var == null || eg8Var.getVisibility() != 0) {
             return;
         }
-        context.getSharedPreferences("botemojistatus_" + i, 0).edit().putBoolean("requested_" + j, true).apply();
-    }
-
-    public static void f(final int i, final s8d s8dVar, long j, final int i2, final ev0 ev0Var) {
-        TLRPC.Document e = en.e(i, j);
-        if (e != null) {
-            g(i, s8dVar, e, i2, new xfa(ev0Var, e, (byte) 0));
-        } else {
-            en.g(i).b(j, new bn() { // from class: yfa
-                @Override // bn
-                public final void a(TLRPC.Document document) {
-                    pm.h3(new o01(i, s8dVar, document, i2, ev0Var));
-                }
-            });
+        h79 fastScroll = this.h.getFastScroll();
+        if (fastScroll != null) {
+            float M = pm.M(36.0f) + fastScroll.getScrollBarY();
+            if (this.y == 9) {
+                M += pm.M(64.0f);
+            }
+            int i = this.y;
+            if (i == 8 || yga.A0(i)) {
+                M += pm.M(42.0f);
+            }
+            float measuredWidth = (getMeasuredWidth() - this.H.getMeasuredWidth()) - pm.M(16.0f);
+            this.H.setPivotX(r2.getMeasuredWidth());
+            this.H.setPivotY(0.0f);
+            this.H.setTranslationX(measuredWidth);
+            this.H.setTranslationY(M);
+        }
+        if (fastScroll.getProgress() > 0.85f) {
+            yga.t1(this, null, false);
         }
     }
 
-    public static void g(int i, s8d s8dVar, TLRPC.Document document, int i2, yjf yjfVar) {
-        SpannableStringBuilder X2;
-        if (document instanceof TLRPC.TL_documentEmpty) {
-            yjfVar.a("SUGGESTED_EMOJI_INVALID");
+    public final boolean e() {
+        f95 f95Var = this.O;
+        return f95Var != null && f95Var.g();
+    }
+
+    public final void f(bha bhaVar) {
+        if (e()) {
+            bhaVar.d0 = false;
+            bhaVar.c0 = false;
+            bhaVar.e0 = false;
             return;
         }
-        Context X = pm.X(LaunchActivity.N1);
-        if (X == null) {
-            X = a.b;
+        this.h.getClass();
+        int U = RecyclerView.U(bhaVar);
+        int i = this.s.J;
+        bhaVar.e0 = U >= 0 && U < i;
+        int i2 = U % i;
+        bhaVar.c0 = i2 == 0;
+        bhaVar.d0 = i2 == i - 1;
+    }
+
+    public final void g() {
+        int childCount = this.h.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = this.h.getChildAt(i);
+            if (childAt instanceof bha) {
+                f((bha) childAt);
+                childAt.invalidate();
+            }
         }
-        ConnectionsManager.getInstance(i).getCurrentTime();
-        s8d f = zhf.h(i).f();
-        boolean[] zArr = new boolean[1];
-        boolean[] zArr2 = new boolean[1];
-        if (i2 > 0) {
-            int i3 = i2 / 86400;
-            int i4 = (i2 - (86400 * i3)) / 3600;
-            int round = Math.round((r9 - (i4 * 3600)) / 60.0f);
-            StringBuilder sb = new StringBuilder();
-            if (i3 > 0) {
-                if (sb.length() > 0) {
-                    sb.append(" ");
-                }
-                sb.append(rf6.G(i3, "BotEmojiStatusSetRequestForDay", new Object[0]));
-            }
-            if (i4 > 0) {
-                if (sb.length() > 0) {
-                    sb.append(" ");
-                }
-                sb.append(rf6.G(i4, "BotEmojiStatusSetRequestForHour", new Object[0]));
-            }
-            if (round > 0) {
-                if (sb.length() > 0) {
-                    sb.append(" ");
-                }
-                sb.append(rf6.G(round, "BotEmojiStatusSetRequestForMinute", new Object[0]));
-            }
-            X2 = pm.X2(rf6.a0(null, null, 2131753040, iif.r(s8dVar), sb));
-        } else {
-            X2 = pm.X2(rf6.a0(null, null, 2131753041, iif.r(s8dVar)));
-        }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, X);
-        dga dgaVar = new dga(f, document);
-        int i5 = ave.F5;
-        int v0 = ave.v0(null, i5, false);
-        bf bfVar = alertDialog$Builder.a;
-        bfVar.f0 = dgaVar;
-        bfVar.g0 = v0;
-        bfVar.h0 = -1;
-        alertDialog$Builder.m(i5, null);
-        alertDialog$Builder.a.X = X2;
-        alertDialog$Builder.j(rf6.M0(2131753046, null), new ko0(i, zArr2, document, i2, zArr, yjfVar));
-        alertDialog$Builder.g(rf6.M0(2131752532, null), null);
-        bf bfVar2 = alertDialog$Builder.a;
-        bfVar2.show();
-        bfVar2.setOnDismissListener(new vg(zArr2, zArr, yjfVar, (byte) 7));
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.S || super.verifyDrawable(drawable);
     }
 }

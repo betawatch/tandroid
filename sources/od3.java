@@ -1,89 +1,87 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.opengl.GLES30;
+import java.util.ArrayDeque;
+import java.util.concurrent.ConcurrentLinkedQueue;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class od3 {
-    public final String a;
-    public int b;
-    public long c;
-    public final k37 d;
-    public boolean e;
-    public boolean f;
-    public final /* synthetic */ pd3 g;
+public final /* synthetic */ class od3 implements omf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
 
-    public od3(pd3 pd3Var, String str, int i, k37 k37Var) {
-        this.g = pd3Var;
-        this.a = str;
-        this.b = i;
-        this.c = k37Var == null ? -1L : k37Var.d;
-        if (k37Var == null || !k37Var.c()) {
-            return;
-        }
-        this.d = k37Var;
+    public /* synthetic */ od3(Object obj, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
     }
 
-    public final boolean a(cl clVar) {
-        k37 k37Var = clVar.d;
-        zye zyeVar = clVar.b;
-        if (k37Var == null) {
-            return this.b != clVar.c;
-        }
-        long j = this.c;
-        if (j == -1) {
-            return false;
-        }
-        if (k37Var.d > j) {
-            return true;
-        }
-        k37 k37Var2 = this.d;
-        if (k37Var2 == null) {
-            return false;
-        }
-        int i = k37Var2.b;
-        int b = zyeVar.b(k37Var.a);
-        int b2 = zyeVar.b(k37Var2.a);
-        if (k37Var.d < k37Var2.d || b < b2) {
-            return false;
-        }
-        if (b > b2) {
-            return true;
-        }
-        if (!k37Var.c()) {
-            int i2 = k37Var.e;
-            return i2 == -1 || i2 > i;
-        }
-        int i3 = k37Var.b;
-        int i4 = k37Var.c;
-        if (i3 <= i) {
-            return i3 == i && i4 > k37Var2.c;
-        }
-        return true;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:4:0x000e, code lost:
-    
-        if (r0 < r8.o()) goto L15;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean b(zye zyeVar, zye zyeVar2) {
-        k37 k37Var;
-        int i = this.b;
-        if (i < zyeVar.o()) {
-            pd3 pd3Var = this.g;
-            yye yyeVar = pd3Var.a;
-            zyeVar.n(i, yyeVar);
-            for (int i2 = yyeVar.m; i2 <= yyeVar.n; i2++) {
-                int b = zyeVar2.b(zyeVar.l(i2));
-                if (b != -1) {
-                    i = zyeVar2.f(b, pd3Var.b, false).c;
-                    break;
+    @Override // omf
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                td3 td3Var = (td3) this.c;
+                long j = this.b;
+                synchronized (td3Var) {
+                    while (td3Var.h.d() < td3Var.h.c && td3Var.i.f() <= j) {
+                        eue eueVar = td3Var.h;
+                        ArrayDeque arrayDeque = eueVar.b;
+                        d7i.q(!arrayDeque.isEmpty());
+                        eueVar.a.add((x05) arrayDeque.remove());
+                        td3Var.i.k();
+                        long k = td3Var.j.k();
+                        if (k != -1) {
+                            GLES30.glDeleteSync(k);
+                        }
+                        kng.d();
+                    }
+                    td3Var.c();
                 }
-            }
-            i = -1;
+                return;
+            case 1:
+                ce3 ce3Var = (ce3) this.c;
+                long j2 = this.b;
+                ji4 ji4Var = ce3Var.k;
+                q05 q05Var = ce3Var.c;
+                ConcurrentLinkedQueue concurrentLinkedQueue = ji4Var.k;
+                ji4Var.h.h();
+                if (ji4Var.o == null) {
+                    d7i.q(!ji4Var.p);
+                    if (concurrentLinkedQueue.isEmpty()) {
+                        return;
+                    }
+                    yye yyeVar = (yye) concurrentLinkedQueue.remove();
+                    ji4Var.i(q05Var, yyeVar.a, yyeVar.b, j2);
+                    if (concurrentLinkedQueue.isEmpty() && ji4Var.t) {
+                        ll2 ll2Var = ji4Var.w;
+                        ll2Var.getClass();
+                        ll2Var.C();
+                        ji4Var.t = false;
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                ji4 ji4Var2 = (ji4) this.c;
+                long j3 = this.b;
+                du4 du4Var = ji4Var2.m;
+                eue eueVar2 = ji4Var2.l;
+                d7i.q(ji4Var2.o != null);
+                while (eueVar2.d() < eueVar2.c && du4Var.f() <= j3) {
+                    ArrayDeque arrayDeque2 = eueVar2.b;
+                    d7i.q(!arrayDeque2.isEmpty());
+                    eueVar2.a.add((x05) arrayDeque2.remove());
+                    du4Var.k();
+                    long k2 = ji4Var2.n.k();
+                    if (k2 != -1) {
+                        GLES30.glDeleteSync(k2);
+                    }
+                    kng.d();
+                    ji4Var2.u.j();
+                }
+                return;
         }
-        this.b = i;
-        return i != -1 && ((k37Var = this.d) == null || zyeVar2.b(k37Var.a) != -1);
     }
 }

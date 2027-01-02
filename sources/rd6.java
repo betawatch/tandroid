@@ -1,30 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class rd6 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public boolean e;
+import android.os.LocaleList;
+import java.util.Locale;
 
-    public rd6(boolean z, int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = z;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class rd6 implements qd6 {
+    public final LocaleList a;
+
+    public rd6(Object obj) {
+        this.a = (LocaleList) obj;
     }
 
-    public final boolean a(int i) {
-        if (i == 1) {
-            if (this.a - this.b <= 1) {
-                return false;
-            }
-        } else if (this.c - this.d <= 1) {
-            return false;
-        }
-        return true;
+    @Override // qd6
+    public final String a() {
+        return this.a.toLanguageTags();
+    }
+
+    @Override // qd6
+    public final Object b() {
+        return this.a;
+    }
+
+    public final boolean equals(Object obj) {
+        return this.a.equals(((qd6) obj).b());
+    }
+
+    @Override // qd6
+    public final Locale get(int i) {
+        return this.a.get(i);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    @Override // qd6
+    public final int size() {
+        return this.a.size();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

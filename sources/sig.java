@@ -1,107 +1,80 @@
 // default package
 
-import android.os.IInterface;
-import android.os.Parcel;
+import java.util.AbstractSet;
+import java.util.Collection;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class sig extends xcg implements IInterface {
-    public sig() {
-        super("com.google.android.gms.wearable.internal.IWearableCallbacks", (byte) 12);
+public final class sig extends jaa {
+    public final wo2 b;
+    public final /* synthetic */ vkg c;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sig(vkg vkgVar, wo2 wo2Var) {
+        super((byte) 2);
+        this.c = vkgVar;
+        wo2Var.getClass();
+        this.b = wo2Var;
     }
 
-    public void T(nqh nqhVar) {
-        throw new UnsupportedOperationException();
-    }
-
-    public void U() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // xcg
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        switch (i) {
-            case 2:
-                throw loa.p(parcel);
-            case 3:
-                throw loa.p(parcel);
-            case 4:
-                throw loa.p(parcel);
-            case 5:
-                throw loa.p(parcel);
-            case 6:
-                throw loa.p(parcel);
-            case 7:
-                nqh nqhVar = (nqh) qug.a(parcel, nqh.CREATOR);
-                qug.b(parcel);
-                T(nqhVar);
-                break;
-            case 8:
-                throw loa.p(parcel);
-            case 9:
-                throw loa.p(parcel);
-            case 10:
-                throw loa.p(parcel);
-            case 11:
-                qug.b(parcel);
-                U();
-                break;
-            case 12:
-                throw loa.p(parcel);
-            case 13:
-                throw loa.p(parcel);
-            case 14:
-                throw loa.p(parcel);
-            case 15:
-                throw loa.p(parcel);
-            case 16:
-                throw loa.p(parcel);
-            case 17:
-                throw loa.p(parcel);
-            case 18:
-                throw loa.p(parcel);
-            case 19:
-                throw loa.p(parcel);
-            case 20:
-                throw loa.p(parcel);
-            case 21:
-            case 24:
-            case 25:
-            case 31:
-            case 32:
-            case 33:
-            default:
-                return false;
-            case 22:
-                throw loa.p(parcel);
-            case 23:
-                throw loa.p(parcel);
-            case 26:
-                throw loa.p(parcel);
-            case 27:
-                throw loa.p(parcel);
-            case 28:
-                throw loa.p(parcel);
-            case 29:
-                throw loa.p(parcel);
-            case ws7.S /* 30 */:
-                throw loa.p(parcel);
-            case 34:
-                throw loa.p(parcel);
-            case 35:
-                throw loa.p(parcel);
-            case 36:
-                throw loa.p(parcel);
-            case 37:
-                throw loa.p(parcel);
-            case 38:
-                throw loa.p(parcel);
-            case 39:
-                throw loa.p(parcel);
-            case 40:
-                throw loa.p(parcel);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
+        Iterator it = iterator();
+        while (true) {
+            e3 e3Var = (e3) it;
+            if (!e3Var.hasNext()) {
+                return;
+            }
+            e3Var.next();
+            e3Var.remove();
         }
-        parcel2.writeNoException();
-        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.b.containsKey(obj);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean containsAll(Collection collection) {
+        return this.b.keySet().containsAll(collection);
+    }
+
+    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        return this == obj || this.b.keySet().equals(obj);
+    }
+
+    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.b.keySet().hashCode();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean isEmpty() {
+        return this.b.isEmpty();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        return new e3((AbstractSet) this, this.b.entrySet().iterator(), (byte) 7);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        Collection collection = (Collection) this.b.remove(obj);
+        if (collection == null) {
+            return false;
+        }
+        int size = collection.size();
+        collection.clear();
+        this.c.d -= size;
+        return size > 0;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.b.size();
     }
 }

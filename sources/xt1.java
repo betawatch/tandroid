@@ -1,69 +1,60 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ThemeActivity;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xt1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ iu1 b;
+public final class xt1 extends x7i {
+    public n57 a;
+    public int b = 0;
+    public boolean c = true;
+    public int d = 0;
+    public int e;
+    public boolean f;
+    public int g;
+    public final /* synthetic */ ku1 h;
 
-    public /* synthetic */ xt1(iu1 iu1Var, byte b) {
-        this.a = b;
-        this.b = iu1Var;
+    public xt1(ku1 ku1Var) {
+        this.h = ku1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        iu1 iu1Var = this.b;
-        switch (b) {
-            case 0:
-                wu1 wu1Var = iu1Var.a;
-                new gq8((e) wu1Var, 8, true).show();
-                wu1Var.getMessagesController().T3();
-                break;
-            case 1:
-                wu1 wu1Var2 = iu1Var.a;
-                new gq8((e) wu1Var2, 8, true).show();
-                wu1Var2.getMessagesController().T3();
-                break;
-            case 2:
-                wu1 wu1Var3 = iu1Var.a;
-                new gq8((e) wu1Var3, 8, true).show();
-                wu1Var3.getMessagesController().T3();
-                break;
-            case 3:
-                iu1Var.a.presentFragment(new PremiumPreviewFragment(0, "similar_channels"));
-                break;
-            case 4:
-                wu1 wu1Var4 = iu1Var.a;
-                wu1Var4.showDialog(new gq8((e) wu1Var4, 39, false));
-                break;
-            case 5:
-                wu1 wu1Var5 = iu1Var.a;
-                wu1Var5.A5 = null;
-                wu1Var5.B5 = null;
-                break;
-            case 6:
-                wu1 wu1Var6 = iu1Var.a;
-                wu1Var6.A5 = null;
-                wu1Var6.B5 = null;
-                break;
-            case 7:
-                iu1Var.a.e0.v1();
-                break;
-            case 8:
-                iu1Var.a.e0.v1();
-                break;
-            default:
-                wu1 wu1Var7 = iu1Var.a;
-                ThemeActivity themeActivity = new ThemeActivity(0);
-                themeActivity.b1 = true;
-                wu1Var7.presentFragment(themeActivity);
-                break;
+    @Override // x7i
+    public final void a() {
+        n57 n57Var = this.a;
+        ku1 ku1Var = this.h;
+        et1 et1Var = ku1Var.H0;
+        if (n57Var != null) {
+            et1Var.O();
+            int indexOf = ku1Var.R6.indexOf(this.a) + ku1Var.H0.N;
+            if (indexOf >= 0) {
+                ku1Var.G0.h1(indexOf, (int) ((this.e + this.g) - ku1Var.Y9), this.f);
+            }
+        } else {
+            et1Var.O();
+            ku1Var.G0.h1(this.b, this.d, this.c);
+        }
+        this.a = null;
+        ku1Var.F3 = true;
+        ku1Var.be(false);
+        pm.h3(new ko1(this, (byte) 12));
+    }
+
+    @Override // x7i
+    public final void c() {
+        ku1 ku1Var = this.h;
+        ku1Var.ra = ku1Var.getNotificationCenter().p(ku1.ee, ku1Var.ra, true);
+        wr1 wr1Var = ku1Var.fb;
+        if (wr1Var.n) {
+            wr1Var.e();
+        }
+    }
+
+    @Override // x7i
+    public final void d(View view) {
+        if (view instanceof nb2) {
+            nb2 nb2Var = (nb2) view;
+            nb2Var.setDelegate(null);
+            nb2Var.setResourcesProvider(null);
         }
     }
 }

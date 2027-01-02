@@ -1,19 +1,68 @@
 // default package
 
-import java.io.IOException;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public interface o37 {
-    void O(int i, k37 k37Var, ud6 ud6Var, ax6 ax6Var, int i2);
+    boolean a();
 
-    void b(int i, k37 k37Var, ax6 ax6Var);
+    void b(bka bkaVar, t7 t7Var);
 
-    void c(int i, k37 k37Var, ax6 ax6Var);
+    boolean c(t7 t7Var, RectF rectF);
 
-    void s(int i, k37 k37Var, ud6 ud6Var, ax6 ax6Var);
+    boolean d();
 
-    void u(int i, k37 k37Var, ud6 ud6Var, ax6 ax6Var);
+    boolean f();
 
-    void w(int i, k37 k37Var, ud6 ud6Var, ax6 ax6Var, IOException iOException, boolean z);
+    boolean g(t7 t7Var);
+
+    int getButtonsGlassBackgroundColor();
+
+    rm0 getButtonsGlassColorProvider();
+
+    int getMenuAnchorTint();
+
+    int getMenuDimAlpha();
+
+    int getMenuExtraBelow();
+
+    rm0 getMenuGlassColorProvider();
+
+    View getMenuHostView();
+
+    int getMenuLiftedClipTop();
+
+    View getMenuLiftedView();
+
+    int getMenuMaxHeight();
+
+    ave getMenuResourcesProvider();
+
+    int getMenuRise();
+
+    int getMenuShiftX();
+
+    int getMenuShiftY();
+
+    View getMenuView();
+
+    bka getOpenMenuOverlay();
+
+    boolean h();
+
+    boolean i();
+
+    float j(RectF rectF);
+
+    boolean k();
+
+    boolean l(t7 t7Var);
+
+    zm0 m(bka bkaVar);
+
+    boolean n();
+
+    void setMenuGlassFrostedProgress(float f);
 }

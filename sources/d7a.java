@@ -1,83 +1,166 @@
 // default package
 
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.ConnectionsManager;
+import android.app.ApplicationExitInfo;
+import android.content.pm.ShortcutManager;
+import android.util.Log;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.Task;
+import java.io.File;
+import java.io.FileNotFoundException;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class d7a {
-    public final ImageReceiver a;
-    public int b;
-    public StaticLayout c;
-    public final TextPaint d;
-    public a8a e;
-    public final /* synthetic */ e7a f;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class d7a implements ika, jka, Continuation, wv4, te, rjf, cwe, dwe, pia, OnFailureListener, zjf {
+    public final /* synthetic */ byte a;
 
-    public d7a(e7a e7aVar) {
-        this.f = e7aVar;
-        ImageReceiver imageReceiver = new ImageReceiver(e7aVar);
-        this.a = imageReceiver;
-        TextPaint textPaint = new TextPaint(1);
-        this.d = textPaint;
-        imageReceiver.C1 = true;
-        imageReceiver.o0(pm.M(6.0f));
-        textPaint.setColor(-1);
-        textPaint.setTextSize(pm.M(13.0f));
+    public /* synthetic */ d7a(byte b) {
+        this.a = b;
     }
 
-    public final void a(int i) {
-        e7a e7aVar = this.f;
-        ArrayList arrayList = e7aVar.I;
-        if (i < 0 || i >= arrayList.size()) {
-            return;
+    public static /* bridge */ /* synthetic */ ApplicationExitInfo d(Object obj) {
+        return (ApplicationExitInfo) obj;
+    }
+
+    public static /* bridge */ /* synthetic */ ShortcutManager f(Object obj) {
+        return (ShortcutManager) obj;
+    }
+
+    public static /* bridge */ /* synthetic */ Class l() {
+        return ShortcutManager.class;
+    }
+
+    public static /* synthetic */ void n(Object obj) {
+        throw new IllegalArgumentException(obj.toString());
+    }
+
+    public static /* synthetic */ void p(Object obj, String str) {
+        throw new FileNotFoundException(str + obj);
+    }
+
+    public static /* synthetic */ void q(Throwable th) {
+        throw new IllegalStateException(th);
+    }
+
+    @Override // dwe
+    public final void a(int i, View view) {
+        ((mva) view).setColor(i);
+    }
+
+    @Override // jka
+    public final void b(Object obj, float f) {
+        f7a f7aVar = (f7a) obj;
+        f7aVar.n = f;
+        f7aVar.invalidate();
+    }
+
+    @Override // cwe
+    public final int c(View view) {
+        return ((mva) view).y;
+    }
+
+    @Override // pia
+    public final float e(RecyclerView recyclerView) {
+        return ria.j(recyclerView);
+    }
+
+    @Override // ika
+    public final float get(Object obj) {
+        return ((f7a) obj).n;
+    }
+
+    @Override // rjf
+    public final Object h(Integer num, Object obj) {
+        Integer num2 = (Integer) obj;
+        switch (this.a) {
+            case 15:
+                if (num.intValue() != 0) {
+                    break;
+                } else {
+                    break;
+                }
+            default:
+                if (num.intValue() != 0) {
+                    break;
+                } else if (num2.intValue() != 0) {
+                    break;
+                } else {
+                    break;
+                }
         }
-        this.e = (a8a) arrayList.get(i);
-        boolean z = e7aVar.w;
-        ImageReceiver imageReceiver = this.a;
-        if (z) {
-            imageReceiver.H();
+        return String.valueOf(num2);
+    }
+
+    @Override // pia
+    public final RecyclerView i(View view) {
+        return ((lxa) view).a;
+    }
+
+    @Override // wv4
+    public final Object j(Object obj) {
+        int i = lda.S2;
+        return 0;
+    }
+
+    @Override // pia
+    public final /* synthetic */ void o(RecyclerView recyclerView) {
+        s98.a(recyclerView);
+    }
+
+    @Override // te
+    public final void r(bf bfVar, int i) {
+        switch (this.a) {
+            case 7:
+                break;
+            case 8:
+                bfVar.dismiss();
+                break;
+            case 9:
+                bfVar.dismiss();
+                break;
+            case 10:
+                bfVar.dismiss();
+                break;
+            case 17:
+                bta.i2(new mef(6, null));
+                break;
+            default:
+                bfVar.dismiss();
+                break;
         }
-        a8a a8aVar = this.e;
-        e0d e0dVar = a8aVar.a;
-        if (e0dVar != null) {
-            h9b.x(imageReceiver, e0dVar);
-        } else {
-            s8b s8bVar = a8aVar.b;
-            g65[] g65VarArr = h9b.a;
-            if (s8bVar.c.K) {
-                imageReceiver.X(tq5.g(s8bVar.f), "320_180", null, null, null, 0L, null, null, 0);
+    }
+
+    @Override // com.google.android.gms.tasks.Continuation
+    public final Object then(Task task) {
+        boolean z;
+        if (task.isSuccessful()) {
+            z90 z90Var = (z90) task.getResult();
+            kci kciVar = kci.d;
+            kciVar.g("Crashlytics report successfully enqueued to DataTransport: " + z90Var.b);
+            File file = z90Var.c;
+            if (file.delete()) {
+                kciVar.g("Deleted report file: " + file.getPath());
             } else {
-                imageReceiver.X(tq5.g(s8bVar.e), "320_180", null, null, null, 0L, null, null, 0);
+                kciVar.i("Crashlytics could not delete report file: " + file.getPath(), null);
             }
+            z = true;
+        } else {
+            Log.w("FirebaseCrashlytics", "Crashlytics report could not be enqueued to DataTransport", task.getException());
+            z = false;
         }
-        b();
+        return Boolean.valueOf(z);
     }
 
-    public final void b() {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        e0d e0dVar = this.e.a;
-        if (e0dVar != null) {
-            e7a.a(spannableStringBuilder, e0dVar.views, false);
-        }
-        if (spannableStringBuilder.length() == 0) {
-            this.c = null;
-            return;
-        }
-        e7a e7aVar = this.f;
-        int i = (int) (e7aVar.N + 1.0f);
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-        TextPaint textPaint = this.d;
-        StaticLayout c = o3b.c(spannableStringBuilder, textPaint, i, alignment, 0.0f, null, ConnectionsManager.DEFAULT_DATACENTER_ID, 1, true);
-        this.c = c;
-        if (c.getLineCount() > 1) {
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("");
-            e7a.a(spannableStringBuilder2, this.e.a.views, true);
-            this.c = o3b.c(spannableStringBuilder2, textPaint, (int) (e7aVar.N + 1.0f), alignment, 0.0f, null, ConnectionsManager.DEFAULT_DATACENTER_ID, 2, true);
-        }
+    public /* synthetic */ d7a(Object obj, byte b) {
+        this.a = b;
+    }
+
+    @Override // com.google.android.gms.tasks.OnFailureListener
+    public final void onFailure(Exception exc) {
+    }
+
+    private final void s(bf bfVar, int i) {
     }
 }

@@ -1,38 +1,67 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class wtf extends qz5 {
-    public final /* synthetic */ s8d l1;
-    public final /* synthetic */ iqb m1;
-    public final /* synthetic */ String n1;
-    public final /* synthetic */ h4c o1;
-    public final /* synthetic */ boolean p1;
-    public final /* synthetic */ boolean q1;
-    public final /* synthetic */ Activity r1;
-    public final /* synthetic */ e s1;
-    public final /* synthetic */ l5 t1;
+public final class wtf extends FrameLayout {
+    public String a;
+    public final ImageView b;
+    public final TextView c;
+    public boolean d;
+    public final isf e;
+    public final RectF f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wtf(Context context, iqb iqbVar, s8d s8dVar, iqb iqbVar2, String str, h4c h4cVar, boolean z, boolean z2, Activity activity, e eVar, l5 l5Var) {
-        super(context, iqbVar);
-        this.l1 = s8dVar;
-        this.m1 = iqbVar2;
-        this.n1 = str;
-        this.o1 = h4cVar;
-        this.p1 = z;
-        this.q1 = z2;
-        this.r1 = activity;
-        this.s1 = eVar;
-        this.t1 = l5Var;
+    public wtf(Context context, isf isfVar, int i) {
+        super(context);
+        this.f = new RectF();
+        setFocusable(true);
+        setFocusableInTouchMode(true);
+        this.e = isfVar;
+        isfVar.a(this);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        addView(imageView, f2i.d(24, 24.0f, 16, 8.0f, 2.0f, 8.0f, 2.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 14.0f);
+        addView(textView, f2i.d(-2, -2.0f, 16, i != 0 ? 36.0f : 14.0f, 2.0f, 14.0f, 2.0f));
     }
 
-    @Override // qz5
-    public final void y0() {
-        pei.b(this.l1, this.m1, this.n1, this.o1, true, this.p1, this.q1, false, this.r1, this.s1, this.t1, false, false, false);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.f;
+        rectF.set(0.0f, 0.0f, width, height);
+        float x = ((View) getParent()).getX() + getX();
+        float y = ((View) getParent()).getY() + getY();
+        isf isfVar = this.e;
+        isfVar.d(x, y);
+        Paint paint = isfVar.l;
+        int alpha = (this.d ? paint : isfVar.b()).getAlpha();
+        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), alpha, 31);
+        (this.d ? paint : isfVar.b()).setAlpha(jq7.d4);
+        canvas.drawRoundRect(rectF, pm.M(16.0f), pm.M(16.0f), this.d ? paint : isfVar.b());
+        if (!this.d) {
+            paint = isfVar.b();
+        }
+        paint.setAlpha(alpha);
+        if (isfVar.e) {
+            int alpha2 = ((Paint) isfVar.d.a).getAlpha();
+            ((Paint) isfVar.d.a).setAlpha(jq7.d4);
+            canvas.drawRoundRect(rectF, pm.M(16.0f), pm.M(16.0f), (Paint) isfVar.d.a);
+            ((Paint) isfVar.d.a).setAlpha(alpha2);
+        }
+        canvas.restore();
+        super.dispatchDraw(canvas);
     }
 }

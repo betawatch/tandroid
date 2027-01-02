@@ -1,240 +1,281 @@
 // default package
 
-import android.app.Activity;
-import java.io.Serializable;
+import android.os.Build;
+import j$.util.Objects;
+import java.text.Collator;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+import org.telegram.ui.DataSettingsActivity;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class jg implements Runnable {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jg implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object n;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ jg(int i, long j, wue wueVar, yjf yjfVar, Activity activity, ArrayList arrayList, HashMap hashMap) {
-        this.a = (byte) 0;
-        this.c = i;
-        this.b = j;
-        this.d = activity;
-        this.e = arrayList;
-        this.f = wueVar;
-        this.h = yjfVar;
-        this.n = hashMap;
+    public /* synthetic */ jg(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, bvb bvbVar) {
+        Comparator waVar;
+        Comparator waVar2;
         byte b = this.a;
-        ogc ogcVar = null;
-        long j = this.b;
-        int i = this.c;
-        Object obj = this.h;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.n;
-        Object obj5 = this.d;
-        final byte b2 = 1;
-        final byte b3 = 0;
+        byte b2 = 10;
+        byte b3 = 15;
+        byte b4 = 11;
+        byte b5 = 2;
+        byte b6 = 9;
+        byte b7 = 1;
+        int i = 0;
+        Object[] objArr = 0;
+        Object[] objArr2 = 0;
+        Object[] objArr3 = 0;
+        Object[] objArr4 = 0;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                Activity activity = (Activity) obj5;
-                ArrayList arrayList = (ArrayList) obj3;
-                wue wueVar = (wue) obj2;
-                yjf yjfVar = (yjf) obj;
-                HashMap hashMap = (HashMap) obj4;
-                long j2 = l0b.v(i, false).m().amount;
-                long j3 = this.b;
-                if (j2 < j3) {
-                    if (activity != null) {
-                        long longValue = ((Long) arrayList.get(0)).longValue();
-                        new c2b(activity, wueVar, j3, 13, nth.r(i, longValue), new sh(yjfVar, hashMap, (byte) 0), longValue).show();
-                        break;
-                    }
-                } else {
-                    yjfVar.a(hashMap);
-                    break;
+                l5 l5Var = (l5) obj;
+                if (tLObject instanceof k8d) {
+                    rd7.w1(l5Var.a).d4((k8d) tLObject, false);
+                    return;
                 }
-                break;
+                return;
             case 1:
-                final aa5 aa5Var = (aa5) obj5;
-                final x95 x95Var = (x95) obj3;
-                final ye2 ye2Var = (ye2) obj2;
-                String str = (String) obj;
-                v75 v75Var = (v75) obj4;
-                aa5Var.h = false;
-                if (x95Var == null) {
-                    ye2Var.a(null, str);
-                    break;
-                } else {
-                    String str2 = x95Var.e;
-                    if (!aa5Var.A(x95Var) || aa5Var.i(x95Var)) {
-                        ye2Var.a(null, "Request expired or wallet changed");
-                        break;
-                    } else {
-                        aa5Var.g = x95Var;
-                        if (!"sendTransaction".equals(str2) || x95Var.f == null || !gg7.w1(aa5Var.a).d4.contains(aa5.k(j, i).concat(".transfer"))) {
-                            if (x95Var.l >= 0 || "disconnect".equals(str2)) {
-                                v75Var.close();
-                                aa5Var.e(x95Var, false, new yjf() { // from class: w85
-                                    @Override // yjf
-                                    public final void a(Object obj6) {
-                                        byte b4 = b2;
-                                        ye2 ye2Var2 = ye2Var;
-                                        x95 x95Var2 = x95Var;
-                                        aa5 aa5Var2 = aa5Var;
-                                        String str3 = (String) obj6;
-                                        switch (b4) {
-                                            case 0:
-                                                aa5Var2.getClass();
-                                                x95Var2.m = false;
-                                                aa5Var2.u(x95Var2);
-                                                ye2Var2.a(null, str3);
-                                                break;
-                                            default:
-                                                aa5Var2.u(x95Var2);
-                                                ye2Var2.a(null, str3);
-                                                break;
-                                        }
-                                    }
-                                });
-                                break;
-                            } else {
-                                ye2Var.a(x95Var, null);
-                                break;
-                            }
-                        } else {
-                            x95Var.m = true;
-                            aa5Var.B(x95Var, v75Var, new yjf() { // from class: w85
-                                @Override // yjf
-                                public final void a(Object obj6) {
-                                    byte b4 = b3;
-                                    ye2 ye2Var2 = ye2Var;
-                                    x95 x95Var2 = x95Var;
-                                    aa5 aa5Var2 = aa5Var;
-                                    String str3 = (String) obj6;
-                                    switch (b4) {
-                                        case 0:
-                                            aa5Var2.getClass();
-                                            x95Var2.m = false;
-                                            aa5Var2.u(x95Var2);
-                                            ye2Var2.a(null, str3);
-                                            break;
-                                        default:
-                                            aa5Var2.u(x95Var2);
-                                            ye2Var2.a(null, str3);
-                                            break;
-                                    }
-                                }
-                            });
-                            break;
-                        }
-                    }
-                }
-                break;
+                pm.h3(new ar6((tt) obj, bvbVar, tLObject, b2));
+                return;
             case 2:
-                ws7.f(i).k(ws7.W1, (String) obj5, (k1c) obj3, (f1c) obj2, (byte[]) obj, (byte[]) obj4, Long.valueOf(j));
-                break;
+                pm.h3(new ar6((we0) obj, bvbVar, tLObject, b3));
+                return;
             case 3:
-                gg7 gg7Var = (gg7) obj5;
-                iqb iqbVar = (iqb) obj2;
-                Runnable[] runnableArr = (Runnable[]) obj;
-                vf7 vf7Var = (vf7) obj4;
-                if (!((boolean[]) obj3)[0]) {
-                    if (iqbVar != null) {
-                        gg7Var.getMessagesController().f4(true, iqbVar);
-                        runnableArr[0] = gg7Var.s0(j, i, vf7Var);
-                        break;
-                    } else if (vf7Var != null) {
-                        vf7Var.a();
-                        break;
-                    }
-                }
-                break;
-            default:
-                gg7 gg7Var2 = (gg7) obj5;
-                TLObject tLObject = (TLObject) obj2;
-                bm6 bm6Var = (bm6) obj;
-                ArrayList arrayList2 = (ArrayList) ((HashMap) obj4).remove((String) obj3);
-                if (arrayList2 != null) {
-                    rnd rndVar = new rnd();
-                    if (tLObject instanceof tpd) {
-                        tpd tpdVar = (tpd) tLObject;
-                        gg7Var2.o4(tpdVar.users, false);
-                        gg7Var2.h4(tpdVar.chats, false);
-                        mfc mfcVar = tpdVar.media;
-                        if (mfcVar instanceof ogc) {
-                            ogcVar = (ogc) mfcVar;
+                pm.h3(new d20((el0) obj, tLObject, b2));
+                return;
+            case 4:
+                c2a c2aVar = (c2a) obj;
+                if (tLObject != null) {
+                    sjd sjdVar = (sjd) tLObject;
+                    HashMap hashMap = new HashMap();
+                    ArrayList arrayList = new ArrayList();
+                    for (int i2 = 0; i2 < sjdVar.countries.size(); i2++) {
+                        ujd ujdVar = sjdVar.countries.get(i2);
+                        String str = ujdVar.name;
+                        if (str != null) {
+                            ujdVar.default_name = str;
                         }
-                    }
-                    if (ogcVar == null) {
-                        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                            ((z77) arrayList2.get(i2)).k.media.webpage = new fdd();
-                            rndVar.messages.add(((z77) arrayList2.get(i2)).k);
-                        }
-                    } else {
-                        tcd tcdVar = ogcVar.webpage;
-                        if ((tcdVar instanceof edd) || (tcdVar instanceof fdd)) {
-                            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                                ((z77) arrayList2.get(i3)).k.media.webpage = ogcVar.webpage;
-                                if (i3 == 0) {
-                                    sq5.S(((z77) arrayList2.get(i3)).k);
-                                }
-                                rndVar.messages.add(((z77) arrayList2.get(i3)).k);
+                        if (!ujdVar.hidden && !ujdVar.iso2.equalsIgnoreCase("FT")) {
+                            String upperCase = ujdVar.default_name.substring(0, 1).toUpperCase();
+                            List list = (List) hashMap.get(upperCase);
+                            if (list == null) {
+                                list = new ArrayList();
+                                hashMap.put(upperCase, list);
+                                arrayList.add(upperCase);
                             }
-                        } else {
-                            bm6Var.k(tcdVar.id, arrayList2);
+                            list.add(ujdVar);
                         }
                     }
-                    if (!rndVar.messages.isEmpty()) {
-                        wi7 messagesStorage = gg7Var2.getMessagesStorage();
-                        int i4 = this.c;
-                        long j4 = this.b;
-                        messagesStorage.n1(-2, 0, i4, j4, 0L, rndVar, false);
-                        gg7Var2.getNotificationCenter().k(52, Long.valueOf(j4), arrayList2);
-                        break;
+                    if (Build.VERSION.SDK_INT >= 24) {
+                        Collator collator = Collator.getInstance(md6.D0().y != null ? md6.D0().y : Locale.getDefault());
+                        Objects.requireNonNull(collator);
+                        waVar = new zo0(collator, (byte) 0);
+                    } else {
+                        waVar = new wa((byte) 9);
                     }
+                    Collections.sort(arrayList, waVar);
+                    Iterator it = hashMap.values().iterator();
+                    while (it.hasNext()) {
+                        Collections.sort((List) it.next(), new ap0(waVar, (byte) 0));
+                    }
+                    pm.h3(new ar6((Object) c2aVar, (Object) hashMap, (Object) arrayList, (byte) 21));
+                    return;
                 }
-                break;
+                return;
+            case 5:
+                fe2 fe2Var = (fe2) obj;
+                if (tLObject != null) {
+                    sjd sjdVar2 = (sjd) tLObject;
+                    HashMap hashMap2 = new HashMap();
+                    ArrayList arrayList2 = new ArrayList();
+                    for (int i3 = 0; i3 < sjdVar2.countries.size(); i3++) {
+                        ujd ujdVar2 = sjdVar2.countries.get(i3);
+                        boolean equalsIgnoreCase = ujdVar2.iso2.equalsIgnoreCase("FT");
+                        String str2 = ujdVar2.name;
+                        if (str2 != null) {
+                            ujdVar2.default_name = str2;
+                        }
+                        if (!ujdVar2.hidden || equalsIgnoreCase) {
+                            if (equalsIgnoreCase) {
+                                String M0 = md6.M0(2131750439, null);
+                                ujdVar2.default_name = M0;
+                                ujdVar2.name = M0;
+                            }
+                            String upperCase2 = ujdVar2.default_name.substring(0, 1).toUpperCase();
+                            List list2 = (List) hashMap2.get(upperCase2);
+                            if (list2 == null) {
+                                list2 = new ArrayList();
+                                hashMap2.put(upperCase2, list2);
+                                arrayList2.add(upperCase2);
+                            }
+                            list2.add(ujdVar2);
+                        }
+                    }
+                    if (Build.VERSION.SDK_INT >= 24) {
+                        Collator collator2 = Collator.getInstance(md6.D0().y != null ? md6.D0().y : Locale.getDefault());
+                        Objects.requireNonNull(collator2);
+                        waVar2 = new zo0(collator2, (byte) 0);
+                    } else {
+                        waVar2 = new wa((byte) 9);
+                    }
+                    Collections.sort(arrayList2, waVar2);
+                    Iterator it2 = hashMap2.values().iterator();
+                    while (it2.hasNext()) {
+                        Collections.sort((List) it2.next(), new ap0(waVar2, (byte) 1));
+                    }
+                    pm.h3(new ar6((Object) fe2Var, (Object) hashMap2, (Object) arrayList2, (byte) 23));
+                    return;
+                }
+                return;
+            case 6:
+                pm.h3(new d20((ku0) obj, tLObject, (byte) 19));
+                return;
+            case 7:
+                pm.h3(new d20((lu0) obj, tLObject, (byte) 20));
+                return;
+            case 8:
+                pm.h3(new k11((y41) obj, tLObject, (byte) 4));
+                return;
+            case 9:
+                g51 g51Var = (g51) obj;
+                g51Var.getClass();
+                pm.h3(new vv0(g51Var, bvbVar, tLObject, (byte) 6));
+                return;
+            case 10:
+                pm.h3(new vv0((fa1) obj, bvbVar, tLObject, (byte) 13));
+                return;
+            case 11:
+                pm.h3(new nx1((z12) obj, bvbVar, b4));
+                return;
+            case 12:
+                pm.h3(new w82((x82) obj, objArr == true ? 1 : 0));
+                return;
+            case 13:
+                pm.h3(new x92((ba2) obj, tLObject, objArr2 == true ? 1 : 0));
+                return;
+            case 14:
+                nf2 nf2Var = (nf2) obj;
+                if (tLObject != null) {
+                    k8d k8dVar = (k8d) tLObject;
+                    nf2Var.getMessagesController().d4(k8dVar, false);
+                    if (k8dVar.chats.isEmpty()) {
+                        return;
+                    }
+                    pm.i3(new x92(nf2Var, k8dVar, b3), 1000L);
+                    return;
+                }
+                return;
+            case 15:
+                pt2 pt2Var = (pt2) obj;
+                pt2Var.getClass();
+                pm.h3(new et2(pt2Var, b5));
+                return;
+            case 16:
+                pm.h3(new mu2(obj, (Object) tLObject, (byte) 14));
+                return;
+            case 17:
+                DataSettingsActivity dataSettingsActivity = (DataSettingsActivity) obj;
+                dataSettingsActivity.getClass();
+                pm.h3(new j63(dataSettingsActivity, objArr3 == true ? 1 : 0));
+                return;
+            case 18:
+                pm.h3(new fe3((uk3) obj, tLObject, b6));
+                return;
+            case 19:
+                uw9 uw9Var = (uw9) obj;
+                uw9Var.getClass();
+                pm.h3(new fe3(uw9Var, tLObject, b4));
+                return;
+            case 20:
+                CountDownLatch countDownLatch = (CountDownLatch) obj;
+                if (tLObject instanceof Vector) {
+                    ArrayList arrayList3 = new ArrayList();
+                    ArrayList<T> arrayList4 = ((Vector) tLObject).objects;
+                    int size = arrayList4.size();
+                    while (i < size) {
+                        Object obj2 = arrayList4.get(i);
+                        i++;
+                        if (obj2 instanceof c2d) {
+                            c2d c2dVar = (c2d) obj2;
+                            if (c2dVar.document instanceof rsb) {
+                                arrayList3.add(c2dVar);
+                            }
+                        }
+                    }
+                    synchronized (eo3.class) {
+                        eo3.a = arrayList3;
+                        eo3.m(arrayList3);
+                    }
+                    xc4.b("Dictation: speech models: " + arrayList3.size() + " from the server");
+                    DictationAsr.r0();
+                    DictationAsr.v();
+                } else {
+                    s98.q(bvbVar != null ? bvbVar.text : null, new StringBuilder("Dictation: speech models: list failed: "));
+                }
+                synchronized (eo3.class) {
+                    eo3.c = null;
+                }
+                countDownLatch.countDown();
+                return;
+            case 21:
+                pm.h3(new he2((cr3) obj, tLObject, b5));
+                return;
+            case 22:
+                pm.h3(new yw3((zw3) obj, tLObject, objArr4 == true ? 1 : 0));
+                return;
+            case 23:
+                pm.h3(new yw3((yhg) obj, tLObject, (byte) 3));
+                return;
+            case 24:
+                m14 m14Var = (m14) obj;
+                if (tLObject != null) {
+                    pm.h3(new yw3(m14Var, tLObject, (byte) 7));
+                    return;
+                }
+                return;
+            case 25:
+                pm.h3(new pf4((wf4) obj, bvbVar, tLObject, b7));
+                return;
+            case 26:
+                rh4 rh4Var = (rh4) obj;
+                if (rh4Var != null) {
+                    pm.h3(rh4Var);
+                    return;
+                }
+                return;
+            case 27:
+                pm.h3(new of4((t45) obj, tLObject, (byte) 25));
+                return;
+            case 28:
+                pm.h3(new pf4(obj, (Object) bvbVar, (Object) tLObject, (byte) 22));
+                return;
+            default:
+                wq1 wq1Var = (wq1) obj;
+                if (tLObject instanceof p8d) {
+                    rd7.w1(((vb5) wq1Var.c).m1.a).d4((p8d) tLObject, false);
+                    return;
+                }
+                return;
         }
-    }
-
-    public /* synthetic */ jg(int i, String str, k1c k1cVar, f1c f1cVar, byte[] bArr, byte[] bArr2, long j) {
-        this.a = (byte) 2;
-        this.c = i;
-        this.d = str;
-        this.e = k1cVar;
-        this.f = f1cVar;
-        this.h = bArr;
-        this.n = bArr2;
-        this.b = j;
-    }
-
-    public /* synthetic */ jg(gg7 gg7Var, HashMap hashMap, String str, TLObject tLObject, bm6 bm6Var, long j, int i) {
-        this.a = (byte) 4;
-        this.d = gg7Var;
-        this.n = hashMap;
-        this.e = str;
-        this.f = tLObject;
-        this.h = bm6Var;
-        this.b = j;
-        this.c = i;
-    }
-
-    public /* synthetic */ jg(Object obj, Object obj2, Object obj3, Serializable serializable, long j, int i, Object obj4, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.f = obj3;
-        this.h = serializable;
-        this.b = j;
-        this.c = i;
-        this.n = obj4;
     }
 }

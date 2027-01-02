@@ -1,48 +1,41 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.Drawable;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public abstract class ibd extends TLObject {
-    public long access_hash;
-    public boolean creator;
-    public boolean dark;
-    public TLRPC.Document document;
-    public int flags;
-    public long id;
-    public boolean isDefault;
-    public boolean pattern;
-    public jbd settings;
-    public String slug;
-    public Bitmap stripedThumb;
-    public Drawable thumbDrawable;
-    public String uploadingImage;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public class ibd extends hbd {
+    public static final int constructor = -567037804;
 
-    public static ibd TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        ibd obdVar;
-        switch (i) {
-            case -1963717851:
-                obdVar = new obd();
-                obdVar.id = 0L;
-                break;
-            case mbd.constructor /* -1539849235 */:
-                obdVar = new mbd();
-                break;
-            case -528465642:
-                obdVar = new nbd();
-                break;
-            case TLRPC.TL_wallPaper_layer94.constructor /* -263220756 */:
-                obdVar = new TLRPC.TL_wallPaper_layer94();
-                break;
-            default:
-                obdVar = null;
-                break;
+    @Override // org.telegram.tgnet.TLObject
+    public String getName() {
+        return "videoSize";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.type = inputSerializedData.readString(z);
+        this.w = inputSerializedData.readInt32(z);
+        this.h = inputSerializedData.readInt32(z);
+        this.size = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.video_start_ts = inputSerializedData.readDouble(z);
         }
-        return (ibd) TLObject.TLdeserialize("WallPaper", obdVar, inputSerializedData, i, z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(constructor);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeString(this.type);
+        outputSerializedData.writeInt32(this.w);
+        outputSerializedData.writeInt32(this.h);
+        outputSerializedData.writeInt32(this.size);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeDouble(this.video_start_ts);
+        }
     }
 }

@@ -5,7 +5,7 @@ import android.window.OnBackInvokedCallback;
 import android.window.OnBackInvokedDispatcher;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract class jq {
     public static OnBackInvokedDispatcher a(Activity activity) {
@@ -15,11 +15,11 @@ public abstract class jq {
     public static OnBackInvokedCallback b(Object obj, pq pqVar) {
         Objects.requireNonNull(pqVar);
         iq iqVar = new iq(pqVar, (byte) 0);
-        uh.a(obj).registerOnBackInvokedCallback(1000000, iqVar);
+        wh.a(obj).registerOnBackInvokedCallback(1000000, iqVar);
         return iqVar;
     }
 
     public static void c(Object obj, Object obj2) {
-        uh.a(obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
+        wh.a(obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
     }
 }

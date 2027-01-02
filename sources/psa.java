@@ -1,47 +1,44 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class psa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rsa b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class psa extends Drawable {
+    public final float a;
+    public final Paint b;
 
-    public /* synthetic */ psa(rsa rsaVar, byte b) {
-        this.a = b;
-        this.b = rsaVar;
+    public psa(float f, int i) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.a = f;
+        paint.setColor(i);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        rsa rsaVar = this.b;
-        switch (b) {
-            case 0:
-                if (rsaVar.j.isEmpty()) {
-                    rsaVar.i = true;
-                    rsa.n = null;
-                    qsa qsaVar = rsaVar.f;
-                    if (qsaVar != null) {
-                        qsaVar.a = false;
-                        rsaVar.f = null;
-                    }
-                    rsaVar.d.removeView(rsaVar.e);
-                    if (rsaVar.d.getParent() instanceof ViewGroup) {
-                        ((ViewGroup) rsaVar.d.getParent()).removeView(rsaVar.d);
-                        break;
-                    }
-                }
-                break;
-            default:
-                ArrayList arrayList = rsaVar.j;
-                for (int i = 0; i < arrayList.size(); i++) {
-                    ((View) arrayList.get(i)).invalidate();
-                }
-                break;
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        RectF rectF = pm.P;
+        rectF.set(getBounds());
+        Paint paint = this.b;
+        float f = this.a;
+        canvas.drawRoundRect(rectF, f, f, paint);
+        pm.Q(canvas, rectF, f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

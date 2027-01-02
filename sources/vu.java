@@ -3,7 +3,7 @@
 import android.content.DialogInterface;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vu implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
@@ -23,7 +23,7 @@ public final /* synthetic */ class vu implements DialogInterface.OnDismissListen
                 lVar.o0 = null;
                 break;
             default:
-                lVar.c.e(true);
+                lVar.c.f(true);
                 break;
         }
     }

@@ -1,154 +1,61 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.view.animation.DecelerateInterpolator;
+import android.content.Context;
+import android.util.LongSparseArray;
+import android.view.View;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class yef extends x4b {
-    public final int a = zhf.w0;
-    public boolean b = false;
-    public final float[] c = new float[3];
-    public final float[] d = {0.0f, 150.0f, 300.0f};
-    public final float[] e = {0.0f, 0.0f, 0.0f};
-    public long f = 0;
-    public boolean g = false;
-    public final DecelerateInterpolator h = new DecelerateInterpolator();
-    public boolean i;
-    public final Paint j;
+public abstract class yef {
+    public final int a;
 
-    public yef(boolean z) {
-        if (z) {
-            this.j = new Paint(1);
+    public yef() {
+        int i = zef.K;
+        zef.K = i + 1;
+        this.a = i;
+    }
+
+    public static void h(yef yefVar) {
+        if (zef.M == null) {
+            zef.M = new HashMap();
         }
-    }
-
-    @Override // x4b
-    public final void b(int i) {
-        Paint paint = this.j;
-        if (paint != null) {
-            paint.setColor(i);
+        if (zef.L == null) {
+            zef.L = new LongSparseArray();
         }
-    }
-
-    @Override // x4b
-    public final void c(boolean z) {
-        this.b = z;
-    }
-
-    @Override // x4b
-    public final void d() {
-        this.f = System.currentTimeMillis();
-        this.g = true;
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int M;
-        int i;
-        int i2 = getBounds().left;
-        if (this.b) {
-            M = pm.M(8.5f);
-            i = getBounds().top;
-        } else {
-            M = pm.M(9.3f);
-            i = getBounds().top;
+        Class<?> cls = yefVar.getClass();
+        if (zef.M.containsKey(cls)) {
+            return;
         }
-        int i3 = M + i;
-        Paint paint = this.j;
-        if (paint == null) {
-            paint = ave.a2;
-            paint.setAlpha(ws7.d4);
-        }
-        float M2 = pm.M(3.0f) + i2;
-        float f = i3;
-        float[] fArr = this.c;
-        canvas.drawCircle(M2, f, fArr[0] * pm.p, paint);
-        canvas.drawCircle(pm.M(9.0f) + i2, f, fArr[1] * pm.p, paint);
-        canvas.drawCircle(pm.M(15.0f) + i2, f, fArr[2] * pm.p, paint);
-        f();
+        zef.M.put(cls, yefVar);
+        zef.L.put(yefVar.a, yefVar);
     }
 
-    @Override // x4b
-    public final void e() {
-        for (int i = 0; i < 3; i++) {
-            this.e[i] = 0.0f;
-            this.c[i] = 1.33f;
-        }
-        float[] fArr = this.d;
-        fArr[0] = 0.0f;
-        fArr[1] = 150.0f;
-        fArr[2] = 300.0f;
-        this.g = false;
+    public boolean c(zef zefVar, zef zefVar2) {
+        return zefVar.K(zefVar2);
     }
 
-    public final void f() {
-        if (this.g) {
-            if (ws7.f(this.a).g() && !this.i) {
-                pm.i3(new u8f(this, (byte) 10), 100L);
-                return;
-            }
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = currentTimeMillis - this.f;
-            this.f = currentTimeMillis;
-            if (j > 50) {
-                j = 50;
-            }
-            for (int i = 0; i < 3; i++) {
-                float[] fArr = this.e;
-                float f = fArr[i] + j;
-                fArr[i] = f;
-                float[] fArr2 = this.d;
-                float f2 = f - fArr2[i];
-                float[] fArr3 = this.c;
-                if (f2 > 0.0f) {
-                    DecelerateInterpolator decelerateInterpolator = this.h;
-                    if (f2 <= 320.0f) {
-                        fArr3[i] = decelerateInterpolator.getInterpolation(f2 / 320.0f) + 1.33f;
-                    } else if (f2 <= 640.0f) {
-                        fArr3[i] = (1.0f - decelerateInterpolator.getInterpolation((f2 - 320.0f) / 320.0f)) + 1.33f;
-                    } else if (f2 >= 800.0f) {
-                        fArr[i] = 0.0f;
-                        fArr2[i] = 0.0f;
-                        fArr3[i] = 1.33f;
-                    } else {
-                        fArr3[i] = 1.33f;
-                    }
-                } else {
-                    fArr3[i] = 1.33f;
-                }
-            }
-            a();
-        }
+    public View d(Context context, a89 a89Var, int i, ave aveVar) {
+        p5 p5Var = new p5(i, aveVar, context);
+        p5Var.setLayoutParams(f2i.c(-2.0f, -1));
+        return p5Var;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return pm.M(18.0f);
+    public boolean e(zef zefVar, zef zefVar2) {
+        return zefVar.L(zefVar2);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return pm.M(18.0f);
+    public boolean f() {
+        return !(this instanceof rj9);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    public boolean g() {
+        return this instanceof n12;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        Paint paint = this.j;
-        if (paint != null) {
-            paint.setColorFilter(colorFilter);
-        }
+    public void a(a89 a89Var, View view, zef zefVar) {
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
+    public void b(View view, zef zefVar, boolean z, jgf jgfVar, ogf ogfVar) {
     }
 }

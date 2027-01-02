@@ -1,23 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class td9 {
-    public fe9 a;
-    public fe9 b;
-    public lb6 c;
-    public sa4[] d;
-    public boolean e;
-    public short f;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class td9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xd9 b;
 
-    public final xc9 a() {
-        boolean z = false;
-        byte b = 1;
-        z6i.a("Must set register function", this.a != null);
-        z6i.a("Must set unregister function", this.b != null);
-        z6i.a("Must set holder", this.c != null);
-        jb6 jb6Var = this.c.b;
-        z6i.i(jb6Var, "Key must not be null");
-        return new xc9(new bgg(this, this.c, this.d, this.e, this.f), new xc9(this, jb6Var, z, (byte) 24), b);
+    public /* synthetic */ td9(xd9 xd9Var, byte b) {
+        this.a = b;
+        this.b = xd9Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        xd9 xd9Var = this.b;
+        switch (b) {
+            case 0:
+                pd9 pd9Var = xd9Var.d;
+                if (!pd9Var.m.isEmpty()) {
+                    pd9Var.m.clear();
+                    pd9Var.s();
+                    break;
+                }
+                break;
+            case 1:
+                pd9 pd9Var2 = xd9Var.d;
+                if (!pd9Var2.n.isEmpty()) {
+                    pd9Var2.n.clear();
+                    pd9Var2.s();
+                    break;
+                }
+                break;
+            case 2:
+                pd9 pd9Var3 = xd9Var.d;
+                if (!pd9Var3.o.isEmpty()) {
+                    pd9Var3.o.clear();
+                    pd9Var3.s();
+                    break;
+                }
+                break;
+            case 3:
+                xd9Var.d.x(od9.b);
+                break;
+            case 4:
+                xd9Var.d.x(od9.d);
+                break;
+            case 5:
+                xd9Var.d.x(od9.e);
+                break;
+            default:
+                u55 u55Var = xd9Var.e;
+                if (u55Var != null && !u55Var.g && !u55Var.i) {
+                    u55Var.f();
+                }
+                ud9 ud9Var = xd9Var.h;
+                if (ud9Var != null) {
+                    ud9Var.run();
+                    break;
+                }
+                break;
+        }
     }
 }

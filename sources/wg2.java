@@ -1,499 +1,324 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.os.Bundle;
-import android.text.SpannableStringBuilder;
-import android.widget.RemoteViews;
-import android.widget.RemoteViewsService;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.drawable.Drawable;
+import android.os.Looper;
+import android.util.SparseArray;
+import android.view.Choreographer;
+import android.view.View;
+import java.lang.reflect.Field;
+import java.util.Iterator;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class wg2 implements RemoteViewsService.RemoteViewsFactory {
-    public ArrayList a;
-    public Context b;
-    public int c;
-    public l5 d;
-    public Paint e;
-    public RectF f;
-    public bm6 g;
-    public bm6 h;
-    public boolean i;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class wg2 implements Choreographer.FrameCallback {
+    public static final long[] r;
+    public static wg2 s;
+    public final Choreographer a;
+    public final SparseArray b;
+    public final l99 c;
+    public final l99 d;
+    public final l99 e;
+    public long f;
+    public long h;
+    public int n;
 
-    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
-    public final int getCount() {
-        if (this.i) {
-            return 1;
-        }
-        return this.a.size() + 1;
-    }
-
-    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
-    public final long getItemId(int i) {
-        return i;
-    }
-
-    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
-    public final RemoteViews getLoadingView() {
-        return null;
-    }
-
-    /* JADX WARN: Can't wrap try/catch for region: R(9:117|(1:119)(2:128|(1:130)(9:131|(1:133)(1:135)|134|121|122|123|124|99|100))|120|121|122|123|124|99|100) */
-    /* JADX WARN: Code restructure failed: missing block: B:126:0x03dc, code lost:
-    
-        r0 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:127:0x03dd, code lost:
-    
-        qe4.g(r0, true);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:55:0x028e, code lost:
-    
-        if ((r0 instanceof pac) == false) goto L110;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:194:0x0533  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x023f  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x0556  */
-    /* JADX WARN: Removed duplicated region for block: B:67:0x05a5  */
-    /* JADX WARN: Removed duplicated region for block: B:70:0x05d2  */
-    /* JADX WARN: Removed duplicated region for block: B:73:0x05d4  */
-    /* JADX WARN: Removed duplicated region for block: B:74:0x05af  */
-    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final RemoteViews getViewAt(int i) {
-        iqb iqbVar;
-        s8d s8dVar;
-        TLRPC.FileLocation fileLocation;
-        String str;
-        TLRPC.FileLocation fileLocation2;
-        wsb wsbVar;
+    static {
+        int i;
         boolean z;
-        Bitmap decodeFile;
-        z77 z77Var;
-        qub qubVar;
-        int i2;
-        int i3;
-        int i4;
-        iqb O0;
-        s8d s8dVar2;
-        CharSequence charSequence;
-        SpannableStringBuilder valueOf;
-        char c;
-        char c2;
-        String charSequence2;
-        char c3;
-        char c4;
-        SpannableStringBuilder spannableStringBuilder;
-        CharSequence charSequence3;
-        CharSequence charSequence4;
-        nd0 nd0Var;
-        q9d q9dVar;
-        ArrayList arrayList = this.a;
-        Context context = this.b;
-        l5 l5Var = this.d;
-        if (this.i) {
-            RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.widget_deleted);
-            remoteViews.setTextViewText(R.id.widget_deleted_text, rf6.M0(2131742183, null));
-            return remoteViews;
-        }
-        if (i >= arrayList.size()) {
-            RemoteViews remoteViews2 = new RemoteViews(context.getPackageName(), R.layout.widget_edititem);
-            remoteViews2.setTextViewText(R.id.widget_edititem_text, rf6.M0(2131743670, null));
-            Bundle bundle = new Bundle();
-            bundle.putInt("appWidgetId", this.c);
-            bundle.putInt("appWidgetType", 0);
-            bundle.putInt("currentAccount", l5Var.a);
-            Intent intent = new Intent();
-            intent.putExtras(bundle);
-            remoteViews2.setOnClickFillInIntent(R.id.widget_edititem, intent);
-            return remoteViews2;
-        }
-        Long l = (Long) arrayList.get(i);
-        CharSequence charSequence5 = "";
-        if (nth.D(l.longValue())) {
-            s8dVar = gg7.w1(l5Var.a).b2(l);
-            if (s8dVar != null) {
-                str = iif.D(s8dVar) ? rf6.M0(2131745430, null) : iif.B(s8dVar) ? rf6.M0(2131745795, null) : iif.z(s8dVar) ? rf6.M0(2131748970, null) : uv2.m(0, s8dVar.first_name, s8dVar.last_name);
-                if (iif.B(s8dVar) || iif.D(s8dVar) || (q9dVar = s8dVar.photo) == null || (fileLocation = q9dVar.photo_small) == null || fileLocation.volume_id == 0 || fileLocation.local_id == 0) {
-                    iqbVar = null;
-                    fileLocation = null;
-                } else {
-                    iqbVar = null;
+        int i2 = 60;
+        long[] jArr = new long[60];
+        int i3 = 0;
+        while (i3 < i2) {
+            int i4 = i3 + 1;
+            int i5 = 2;
+            int i6 = 1;
+            for (int i7 = 2; i7 <= i2; i7++) {
+                if (i2 % i7 == 0 && Math.abs(i7 - i4) < Math.abs(i6 - i4)) {
+                    i6 = i7;
                 }
-            } else {
-                iqbVar = null;
-                fileLocation = null;
-                str = "";
             }
-        } else {
-            int i5 = l5Var.a;
-            int i6 = l5Var.a;
-            iqb O02 = gg7.w1(i5).O0(Long.valueOf(-l.longValue()));
-            if (O02 != null) {
-                if (gd2.p0(O02)) {
-                    String i7 = xq4.i(i6, O02, false);
-                    iqb O03 = gg7.w1(i6).O0(Long.valueOf(O02.linked_monoforum_id));
-                    if (O03 == null || (wsbVar = O03.photo) == null || (fileLocation2 = wsbVar.photo_small) == null || fileLocation2.volume_id == 0 || fileLocation2.local_id == 0) {
-                        fileLocation2 = null;
-                    }
-                    fileLocation = fileLocation2;
-                    str = i7;
-                } else {
-                    str = O02.title;
-                    wsb wsbVar2 = O02.photo;
-                    if (wsbVar2 == null || (fileLocation = wsbVar2.photo_small) == null || fileLocation.volume_id == 0 || fileLocation.local_id == 0) {
-                        iqbVar = O02;
-                        s8dVar = null;
-                        fileLocation = null;
-                    }
-                }
-                iqbVar = O02;
-                s8dVar = null;
-            } else {
-                iqbVar = O02;
-                s8dVar = null;
-                fileLocation = null;
-                str = "";
+            int i8 = i2 / i6;
+            long j = 0;
+            for (int i9 = 0; i9 < i2; i9 += i8) {
+                j |= 1 << i9;
             }
-        }
-        RemoteViews remoteViews3 = new RemoteViews(context.getPackageName(), R.layout.shortcut_widget_item);
-        remoteViews3.setTextViewText(R.id.shortcut_widget_item_text, str);
-        if (fileLocation != null) {
-            try {
-                le4.I(zhf.w0);
-                decodeFile = BitmapFactory.decodeFile(le4.M(fileLocation, null, true, true).toString());
-            } catch (Throwable th) {
-                th = th;
-                z = true;
-                qe4.g(th, z);
-                z77Var = (z77) this.h.f(l.longValue());
-                qubVar = (qub) this.g.f(l.longValue());
-                if (z77Var != null) {
-                }
-                if (qubVar != null) {
-                }
-                i3 = 0;
-                remoteViews3.setViewVisibility(R.id.shortcut_widget_item_badge, 8);
-                Bundle bundle2 = new Bundle();
-                if (nth.D(l.longValue())) {
-                }
-                bundle2.putInt("currentAccount", l5Var.a);
-                Intent intent2 = new Intent();
-                intent2.putExtras(bundle2);
-                remoteViews3.setOnClickFillInIntent(R.id.shortcut_widget_item, intent2);
-                remoteViews3.setViewVisibility(R.id.shortcut_widget_item_divider, i == getCount() ? 8 : i3);
-                return remoteViews3;
-            }
-        } else {
-            decodeFile = null;
-        }
-        try {
-            int M = pm.M(48.0f);
-            Bitmap createBitmap = Bitmap.createBitmap(M, M, Bitmap.Config.ARGB_8888);
-            createBitmap.eraseColor(0);
-            Canvas canvas = new Canvas(createBitmap);
-            if (decodeFile == null) {
-                if (s8dVar != null) {
-                    nd0Var = new nd0(0, s8dVar);
-                    if (iif.B(s8dVar)) {
-                        nd0Var.f(12);
-                    } else if (iif.D(s8dVar)) {
-                        nd0Var.f(1);
-                    }
-                } else {
-                    nd0Var = new nd0((wue) null);
-                    int i8 = l5Var.a;
-                    nd0Var.o(iqbVar);
-                }
-                nd0Var.setBounds(0, 0, M, M);
-                nd0Var.draw(canvas);
-            } else {
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                BitmapShader bitmapShader = new BitmapShader(decodeFile, tileMode, tileMode);
-                if (this.e == null) {
-                    this.e = new Paint(1);
-                    this.f = new RectF();
-                }
-                float width = M / decodeFile.getWidth();
-                canvas.save();
-                canvas.scale(width, width);
-                this.e.setShader(bitmapShader);
-                this.f.set(0.0f, 0.0f, decodeFile.getWidth(), decodeFile.getHeight());
-                canvas.drawRoundRect(this.f, decodeFile.getWidth(), decodeFile.getHeight(), this.e);
-                canvas.restore();
-            }
-            canvas.setBitmap(null);
-            remoteViews3.setImageViewBitmap(R.id.shortcut_widget_item_avatar, createBitmap);
-        } catch (Throwable th2) {
-            th = th2;
-            z = true;
-            qe4.g(th, z);
-            z77Var = (z77) this.h.f(l.longValue());
-            qubVar = (qub) this.g.f(l.longValue());
-            if (z77Var != null) {
-            }
-            if (qubVar != null) {
-            }
-            i3 = 0;
-            remoteViews3.setViewVisibility(R.id.shortcut_widget_item_badge, 8);
-            Bundle bundle22 = new Bundle();
-            if (nth.D(l.longValue())) {
-            }
-            bundle22.putInt("currentAccount", l5Var.a);
-            Intent intent22 = new Intent();
-            intent22.putExtras(bundle22);
-            remoteViews3.setOnClickFillInIntent(R.id.shortcut_widget_item, intent22);
-            remoteViews3.setViewVisibility(R.id.shortcut_widget_item_divider, i == getCount() ? 8 : i3);
-            return remoteViews3;
-        }
-        z77Var = (z77) this.h.f(l.longValue());
-        qubVar = (qub) this.g.f(l.longValue());
-        if (z77Var != null) {
-            long d1 = z77Var.d1();
-            if (nth.D(d1)) {
-                s8dVar2 = gg7.w1(l5Var.a).b2(Long.valueOf(d1));
-                O0 = null;
-            } else {
-                O0 = gg7.w1(l5Var.a).O0(Long.valueOf(-d1));
-                s8dVar2 = null;
-            }
-            int color = context.getResources().getColor(R.color.widget_text);
-            if (z77Var.k instanceof whc) {
-                if (gd2.T(iqbVar)) {
-                    gac gacVar = z77Var.k.action;
-                    charSequence4 = charSequence5;
-                    if (!(gacVar instanceof bcc)) {
-                        charSequence4 = charSequence5;
-                    }
-                    color = context.getResources().getColor(R.color.widget_action_text);
-                    charSequence3 = charSequence4;
-                }
-                charSequence4 = z77Var.v;
-                color = context.getResources().getColor(R.color.widget_action_text);
-                charSequence3 = charSequence4;
-            } else {
-                String str2 = "🎧 ";
-                if (iqbVar == null || O0 != null || (gd2.T(iqbVar) && !gd2.n0(iqbVar))) {
-                    fac facVar = z77Var.k;
-                    mfc mfcVar = facVar.media;
-                    if ((mfcVar instanceof fgc) && (mfcVar.photo instanceof TLRPC.TL_photoEmpty) && mfcVar.ttl_seconds != 0) {
-                        charSequence3 = rf6.M0(2131753900, null);
-                    } else if ((mfcVar instanceof rfc) && (mfcVar.document instanceof TLRPC.TL_documentEmpty) && mfcVar.ttl_seconds != 0) {
-                        charSequence3 = rf6.M0(2131753885, null);
-                    } else if (z77Var.z != null) {
-                        if (z77.Z4(facVar)) {
-                            str2 = "📹 ";
-                        } else if (z77.f5(z77Var.k)) {
-                            str2 = "🎤 ";
-                        } else if (!z77Var.W3()) {
-                            str2 = z77.f4(z77Var.k) ? "🖼 " : "📎 ";
-                        }
-                        charSequence3 = str2 + ((Object) z77Var.z);
-                    } else {
-                        if (mfcVar instanceof hgc) {
-                            charSequence = "📊 " + ((hgc) mfcVar).poll.question.text;
-                        } else if (mfcVar instanceof wfc) {
-                            charSequence = "🎮 " + z77Var.k.media.game.title;
-                        } else if (z77Var.D == 14) {
-                            charSequence = zo6.p("🎧 ", z77Var.B1(true), " - ", z77Var.D1(true));
-                        } else {
-                            charSequence = z77Var.v;
-                            pm.z1(charSequence, z77Var.b2, null);
-                        }
-                        CharSequence charSequence6 = charSequence;
-                        charSequence3 = charSequence6;
-                        if (z77Var.k.media != null) {
-                            charSequence3 = charSequence6;
-                            if (!z77Var.T3()) {
-                                color = context.getResources().getColor(R.color.widget_action_text);
-                                charSequence3 = charSequence6;
-                            }
-                        }
-                    }
-                } else {
-                    String M0 = z77Var.c4() ? rf6.M0(2131750383, null) : s8dVar2 != null ? iif.k(s8dVar2, true).replace("\n", "") : "DELETED";
-                    CharSequence charSequence7 = z77Var.z;
-                    try {
-                        if (charSequence7 != null) {
-                            String charSequence8 = charSequence7.toString();
-                            if (charSequence8.length() > 150) {
-                                charSequence8 = charSequence8.substring(0, ws7.f2);
-                            }
-                            if (z77.Z4(z77Var.k)) {
-                                str2 = "📹 ";
-                            } else if (z77.f5(z77Var.k)) {
-                                str2 = "🎤 ";
-                            } else if (!z77Var.W3()) {
-                                str2 = z77.f4(z77Var.k) ? "🖼 " : "📎 ";
-                            }
-                            valueOf = SpannableStringBuilder.valueOf(String.format("%2$s: \u2068%1$s\u2069", str2 + charSequence8.replace('\n', ' '), M0));
-                        } else if (z77Var.k.media == null || z77Var.T3()) {
-                            String str3 = z77Var.k.message;
-                            if (str3 != null) {
-                                if (str3.length() > 150) {
-                                    c = 0;
-                                    str3 = str3.substring(0, ws7.f2);
-                                } else {
-                                    c = 0;
+            int i10 = i4 - i6;
+            int abs = Math.abs(i10);
+            int i11 = 0;
+            while (i11 < abs) {
+                int i12 = (((i11 << 1) + 1) * 60) / (abs << 1);
+                int i13 = 0;
+                while (true) {
+                    i = i2;
+                    if (i13 < i2) {
+                        int i14 = 0;
+                        while (i14 < i5) {
+                            int i15 = ((i12 + (i14 == 0 ? i13 : -i13)) + 60) % 60;
+                            long j2 = 1 << i15;
+                            long j3 = j & j2;
+                            if (i10 > 0) {
+                                if (j3 == 0 && (i8 % 2 != 0 || i15 % 2 != 0)) {
+                                    j |= j2;
+                                    z = true;
+                                    break;
                                 }
-                                Object[] objArr = new Object[2];
-                                objArr[c] = str3.replace('\n', ' ').trim();
-                                objArr[1] = M0;
-                                valueOf = SpannableStringBuilder.valueOf(String.format("%2$s: \u2068%1$s\u2069", objArr));
+                                i14++;
+                                i5 = 2;
+                            } else if (j3 != 0) {
+                                j &= ~j2;
+                                z = true;
+                                break;
                             } else {
-                                valueOf = SpannableStringBuilder.valueOf("");
+                                i14++;
+                                i5 = 2;
                             }
-                        } else {
-                            color = context.getResources().getColor(R.color.widget_action_text);
-                            mfc mfcVar2 = z77Var.k.media;
-                            if (mfcVar2 instanceof hgc) {
-                                charSequence2 = zo6.o("📊 \u2068", ((hgc) mfcVar2).poll.question.text, "\u2069");
-                            } else if (mfcVar2 instanceof wfc) {
-                                charSequence2 = zo6.o("🎮 \u2068", mfcVar2.game.title, "\u2069");
-                            } else {
-                                if (z77Var.D == 14) {
-                                    c2 = 1;
-                                    charSequence2 = c50.j("🎧 \u2068", z77Var.B1(true), " - ", z77Var.D1(true), "\u2069");
-                                } else {
-                                    c2 = 1;
-                                    charSequence2 = z77Var.v.toString();
-                                }
-                                c3 = ' ';
-                                c4 = '\n';
-                                String replace = charSequence2.replace(c4, c3);
-                                Object[] objArr2 = new Object[2];
-                                objArr2[0] = replace;
-                                objArr2[c2] = M0;
-                                SpannableStringBuilder valueOf2 = SpannableStringBuilder.valueOf(String.format("%2$s: \u2068%1$s\u2069", objArr2));
-                                valueOf2.setSpan(new nq4(ave.i9, null), M0.length() + 2, valueOf2.length(), 33);
-                                spannableStringBuilder = valueOf2;
-                                spannableStringBuilder.setSpan(new nq4(ave.e9, null), 0, M0.length() + 1, 33);
-                                charSequence3 = spannableStringBuilder;
-                            }
-                            c3 = ' ';
-                            c4 = '\n';
-                            c2 = 1;
-                            String replace2 = charSequence2.replace(c4, c3);
-                            Object[] objArr22 = new Object[2];
-                            objArr22[0] = replace2;
-                            objArr22[c2] = M0;
-                            SpannableStringBuilder valueOf22 = SpannableStringBuilder.valueOf(String.format("%2$s: \u2068%1$s\u2069", objArr22));
-                            valueOf22.setSpan(new nq4(ave.i9, null), M0.length() + 2, valueOf22.length(), 33);
-                            spannableStringBuilder = valueOf22;
-                            spannableStringBuilder.setSpan(new nq4(ave.e9, null), 0, M0.length() + 1, 33);
-                            charSequence3 = spannableStringBuilder;
                         }
-                        spannableStringBuilder.setSpan(new nq4(ave.e9, null), 0, M0.length() + 1, 33);
-                        charSequence3 = spannableStringBuilder;
-                    } catch (Exception e) {
-                        qe4.g(e, true);
-                        charSequence3 = spannableStringBuilder;
+                        z = false;
+                        if (!z) {
+                            i13++;
+                            i2 = i;
+                            i5 = 2;
+                        }
                     }
-                    spannableStringBuilder = valueOf;
+                }
+                i11++;
+                i2 = i;
+                i5 = 2;
+            }
+            jArr[i3] = j;
+            i3 = i4;
+        }
+        r = jArr;
+    }
+
+    public wg2() {
+        Choreographer choreographer = Choreographer.getInstance();
+        this.a = choreographer;
+        this.b = new SparseArray();
+        this.c = new l99(0, false);
+        this.d = new l99(0, false);
+        this.e = new l99(0, false);
+        choreographer.postFrameCallback(this);
+    }
+
+    public static void d() {
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            return;
+        }
+        fce.b("Choreographer60FpsContent must be used on the main thread");
+    }
+
+    public static wg2 e() {
+        d();
+        wg2 wg2Var = s;
+        if (wg2Var != null) {
+            return wg2Var;
+        }
+        wg2 wg2Var2 = new wg2();
+        s = wg2Var2;
+        return wg2Var2;
+    }
+
+    public final void a(int i, Runnable runnable) {
+        d();
+        if (runnable == null) {
+            return;
+        }
+        int max = Math.max(1, Math.min(i, 60));
+        h(runnable);
+        f(max).c.add(runnable);
+    }
+
+    public final void b(sn snVar, int i) {
+        d();
+        int max = Math.max(1, Math.min(i, 60));
+        g(snVar);
+        f(max).b.add(snVar);
+    }
+
+    public final void c(int i, Runnable runnable) {
+        d();
+        if (runnable == null) {
+            return;
+        }
+        int max = Math.max(1, Math.min(i, 60));
+        i(runnable);
+        vg2 f = f(max);
+        l99 l99Var = f.d;
+        if (l99Var == null) {
+            l99Var = new l99(0, false);
+            f.d = l99Var;
+        }
+        l99Var.add(runnable);
+    }
+
+    @Override // android.view.Choreographer.FrameCallback
+    public final void doFrame(long j) {
+        long j2 = this.h;
+        long j3 = 0;
+        if (j2 == 0) {
+            this.h = j;
+        } else {
+            long j4 = (j - j2) + this.f;
+            this.f = j4;
+            this.h = j;
+            if (j4 >= 16666666) {
+                this.f = j4 % 16666666;
+                l99 l99Var = this.d;
+                l99 l99Var2 = this.c;
+                l99 l99Var3 = this.e;
+                SparseArray sparseArray = this.b;
+                long j5 = 1 << this.n;
+                int i = 0;
+                while (i < sparseArray.size()) {
+                    vg2 vg2Var = (vg2) sparseArray.valueAt(i);
+                    if ((vg2Var.a & j5) != j3) {
+                        l99 l99Var4 = vg2Var.d;
+                        if (l99Var4 != null) {
+                            vg2Var.d = null;
+                            Iterator it = l99Var4.iterator();
+                            while (it.hasNext()) {
+                                ((Runnable) it.next()).run();
+                            }
+                        }
+                        Iterator it2 = vg2Var.b.iterator();
+                        while (it2.hasNext()) {
+                            sn snVar = (sn) it2.next();
+                            switch (snVar.a) {
+                                case 0:
+                                    tn tnVar = (tn) snVar.b;
+                                    int i2 = tnVar.T0 + 1;
+                                    tnVar.T0 = i2;
+                                    if (i2 > 10) {
+                                        tnVar.U0 = true;
+                                    }
+                                    tnVar.i();
+                                    if (!tnVar.X0) {
+                                        break;
+                                    } else {
+                                        tnVar.W0 = true;
+                                        tnVar.t();
+                                        break;
+                                    }
+                                case 1:
+                                    EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) snVar.b;
+                                    Field field = EditTextBoldCursor.I1;
+                                    editTextBoldCursor.invalidate();
+                                    break;
+                                default:
+                                    n39 n39Var = (n39) snVar.b;
+                                    int i3 = n39Var.M0 + 1;
+                                    n39Var.M0 = i3;
+                                    if (i3 > 10) {
+                                        n39Var.N0 = true;
+                                    }
+                                    n39Var.h();
+                                    if (!n39Var.Q0) {
+                                        break;
+                                    } else {
+                                        n39Var.P0 = true;
+                                        n39Var.t();
+                                        break;
+                                    }
+                            }
+                        }
+                        Iterator it3 = vg2Var.c.iterator();
+                        while (it3.hasNext()) {
+                            ((Runnable) it3.next()).run();
+                        }
+                    }
+                    i++;
+                    j3 = 0;
+                }
+                Iterator it4 = l99Var3.iterator();
+                while (it4.hasNext()) {
+                    ((View) it4.next()).invalidate();
+                }
+                Iterator it5 = l99Var2.iterator();
+                while (it5.hasNext()) {
+                    ((Drawable) it5.next()).invalidateSelf();
+                }
+                l99Var3.clear();
+                l99Var2.clear();
+                if (this.n % 2 == 0) {
+                    Iterator it6 = l99Var.iterator();
+                    while (it6.hasNext()) {
+                        ((Drawable) it6.next()).invalidateSelf();
+                    }
+                    l99Var.clear();
+                }
+                int i4 = this.n + 1;
+                this.n = i4;
+                if (i4 == 60) {
+                    this.n = 0;
                 }
             }
-            remoteViews3.setTextViewText(R.id.shortcut_widget_item_time, rf6.e1(z77Var.k.date));
-            remoteViews3.setTextViewText(R.id.shortcut_widget_item_message, charSequence3.toString());
-            remoteViews3.setTextColor(R.id.shortcut_widget_item_message, color);
-        } else {
-            if (qubVar == null || (i2 = qubVar.last_message_date) == 0) {
-                remoteViews3.setTextViewText(R.id.shortcut_widget_item_time, "");
+        }
+        this.a.postFrameCallback(this);
+    }
+
+    public final vg2 f(int i) {
+        int max = Math.max(1, Math.min(i, 60));
+        SparseArray sparseArray = this.b;
+        vg2 vg2Var = (vg2) sparseArray.get(max);
+        if (vg2Var != null) {
+            return vg2Var;
+        }
+        vg2 vg2Var2 = new vg2(r[max - 1]);
+        sparseArray.put(max, vg2Var2);
+        return vg2Var2;
+    }
+
+    public final void g(sn snVar) {
+        d();
+        if (snVar == null) {
+            return;
+        }
+        int i = 0;
+        while (true) {
+            SparseArray sparseArray = this.b;
+            if (i >= sparseArray.size() || ((vg2) sparseArray.valueAt(i)).b.remove(snVar)) {
+                return;
             } else {
-                remoteViews3.setTextViewText(R.id.shortcut_widget_item_time, rf6.e1(i2));
+                i++;
             }
-            remoteViews3.setTextViewText(R.id.shortcut_widget_item_message, "");
         }
-        if (qubVar != null || (i4 = qubVar.unread_count) <= 0) {
-            i3 = 0;
-            remoteViews3.setViewVisibility(R.id.shortcut_widget_item_badge, 8);
-        } else {
-            i3 = 0;
-            remoteViews3.setTextViewText(R.id.shortcut_widget_item_badge, String.format("%d", Integer.valueOf(i4)));
-            remoteViews3.setViewVisibility(R.id.shortcut_widget_item_badge, 0);
-            if (gg7.w1(l5Var.a).t2(qubVar.id, 0L, null)) {
-                remoteViews3.setInt(R.id.shortcut_widget_item_badge, "setBackgroundResource", R.drawable.widget_badge_muted_background);
+    }
+
+    public final void h(Runnable runnable) {
+        d();
+        if (runnable == null) {
+            return;
+        }
+        int i = 0;
+        while (true) {
+            SparseArray sparseArray = this.b;
+            if (i >= sparseArray.size() || ((vg2) sparseArray.valueAt(i)).c.remove(runnable)) {
+                return;
             } else {
-                remoteViews3.setInt(R.id.shortcut_widget_item_badge, "setBackgroundResource", R.drawable.widget_badge_background);
-            }
-        }
-        Bundle bundle222 = new Bundle();
-        if (nth.D(l.longValue())) {
-            bundle222.putLong("userId", l.longValue());
-        } else {
-            bundle222.putLong("chatId", -l.longValue());
-        }
-        bundle222.putInt("currentAccount", l5Var.a);
-        Intent intent222 = new Intent();
-        intent222.putExtras(bundle222);
-        remoteViews3.setOnClickFillInIntent(R.id.shortcut_widget_item, intent222);
-        remoteViews3.setViewVisibility(R.id.shortcut_widget_item_divider, i == getCount() ? 8 : i3);
-        return remoteViews3;
-    }
-
-    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
-    public final int getViewTypeCount() {
-        return 2;
-    }
-
-    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
-    public final boolean hasStableIds() {
-        return true;
-    }
-
-    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
-    public final void onCreate() {
-        a.v();
-    }
-
-    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
-    public final void onDataSetChanged() {
-        ArrayList arrayList = this.a;
-        arrayList.clear();
-        bm6 bm6Var = this.h;
-        bm6Var.b();
-        l5 l5Var = this.d;
-        if (l5Var != null) {
-            int i = l5Var.a;
-            if (zhf.h(i).o()) {
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                bm6 bm6Var2 = new bm6();
-                wi7 c0 = wi7.c0(i);
-                int i2 = this.c;
-                bm6 bm6Var3 = this.g;
-                CountDownLatch countDownLatch = new CountDownLatch(1);
-                c0.a.b(new ei7(c0, i2, arrayList, 0, bm6Var3, bm6Var2, arrayList3, arrayList2, countDownLatch));
-                try {
-                    countDownLatch.await();
-                } catch (Exception e) {
-                    c0.p(e, true);
-                }
-                gg7.w1(i).o4(arrayList2, true);
-                gg7.w1(i).h4(arrayList3, true);
-                bm6Var.b();
-                int m = bm6Var2.m();
-                for (int i3 = 0; i3 < m; i3++) {
-                    bm6Var.k(bm6Var2.j(i3), new z77(l5Var.a, (fac) bm6Var2.n(i3), (bm6) null, (bm6) null, false, true));
-                }
+                i++;
             }
         }
     }
 
-    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
-    public final void onDestroy() {
+    public final void i(Runnable runnable) {
+        d();
+        if (runnable == null) {
+            return;
+        }
+        int i = 0;
+        while (true) {
+            SparseArray sparseArray = this.b;
+            if (i >= sparseArray.size()) {
+                return;
+            }
+            l99 l99Var = ((vg2) sparseArray.valueAt(i)).d;
+            if (l99Var != null && l99Var.remove(runnable)) {
+                return;
+            } else {
+                i++;
+            }
+        }
     }
 }

@@ -1,98 +1,56 @@
 // default package
 
 import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ku0 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qu0 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class ku0 {
+    public final int a;
+    public final long b;
+    public int c;
+    public boolean d;
+    public final ArrayList e = new ArrayList();
+    public long f;
+    public boolean g;
+    public boolean h;
+    public int i;
 
-    public /* synthetic */ ku0(qu0 qu0Var, byte b) {
-        this.a = b;
-        this.b = qu0Var;
+    public ku0(int i, long j) {
+        this.g = false;
+        this.h = false;
+        this.a = i;
+        this.b = j;
+        if (System.currentTimeMillis() - this.f > 900000) {
+            this.c = 0;
+            this.h = false;
+            this.d = false;
+            if (this.i != 0) {
+                ConnectionsManager.getInstance(i).cancelRequest(this.i, true);
+                this.i = 0;
+            }
+            this.g = false;
+            a();
+        }
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, jxb jxbVar) {
-        byte b = this.a;
-        final qu0 qu0Var = this.b;
-        switch (b) {
-            case 0:
-                final byte b2 = 1;
-                pm.h3(new Runnable() { // from class: iu0
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        qu0 qu0Var2 = qu0Var;
-                        switch (b3) {
-                            case 0:
-                                qu0Var2.j = new ArrayList();
-                                qu0Var2.i = false;
-                                if (tLObject2 instanceof Vector) {
-                                    Vector vector = (Vector) tLObject2;
-                                    for (int i = 0; i < vector.objects.size(); i++) {
-                                        qu0Var2.j.add((s8d) vector.objects.get(i));
-                                    }
-                                    gg7.w1(qu0Var2.a).o4(qu0Var2.j, false);
-                                    break;
-                                }
-                                break;
-                            default:
-                                int i2 = qu0Var2.a;
-                                qu0Var2.l = new ArrayList();
-                                qu0Var2.k = false;
-                                if (tLObject2 instanceof vld) {
-                                    vld vldVar = (vld) tLObject2;
-                                    gg7.w1(i2).h4(vldVar.chats, false);
-                                    qu0Var2.l.addAll(vldVar.chats);
-                                }
-                                ws7.f(i2).k(ws7.T3, new Object[0]);
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                final byte b3 = 0;
-                pm.h3(new Runnable() { // from class: iu0
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        qu0 qu0Var2 = qu0Var;
-                        switch (b32) {
-                            case 0:
-                                qu0Var2.j = new ArrayList();
-                                qu0Var2.i = false;
-                                if (tLObject2 instanceof Vector) {
-                                    Vector vector = (Vector) tLObject2;
-                                    for (int i = 0; i < vector.objects.size(); i++) {
-                                        qu0Var2.j.add((s8d) vector.objects.get(i));
-                                    }
-                                    gg7.w1(qu0Var2.a).o4(qu0Var2.j, false);
-                                    break;
-                                }
-                                break;
-                            default:
-                                int i2 = qu0Var2.a;
-                                qu0Var2.l = new ArrayList();
-                                qu0Var2.k = false;
-                                if (tLObject2 instanceof vld) {
-                                    vld vldVar = (vld) tLObject2;
-                                    gg7.w1(i2).h4(vldVar.chats, false);
-                                    qu0Var2.l.addAll(vldVar.chats);
-                                }
-                                ws7.f(i2).k(ws7.T3, new Object[0]);
-                                break;
-                        }
-                    }
-                });
-                break;
+    public final void a() {
+        if (this.g || this.h || this.d) {
+            return;
         }
+        this.f = System.currentTimeMillis();
+        this.g = true;
+        she sheVar = new she();
+        int i = this.a;
+        sheVar.peer = rd7.w1(i).n1(this.b);
+        sheVar.limit = 20;
+        ArrayList arrayList = this.e;
+        if (!arrayList.isEmpty()) {
+            opb opbVar = (opb) b50.g(1, arrayList);
+            sheVar.flags |= 4;
+            sheVar.offset_date = opbVar.date;
+            sheVar.offset_link = opbVar.url;
+        }
+        this.i = ConnectionsManager.getInstance(i).sendRequest(sheVar, new jg(this, (byte) 6));
     }
 }

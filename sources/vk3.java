@@ -1,163 +1,136 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Typeface;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PhotoViewer;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class vk3 implements gr5 {
-    public final /* synthetic */ jl3 a;
+public class vk3 extends jgf {
+    public final int T;
+    public final int U;
+    public final boolean V;
+    public final uk3 W;
+    public final ArrayList X;
+    public final ArrayList Y;
+    public final ArrayList Z;
+    public boolean a0;
+    public boolean b0;
+    public final SpannableStringBuilder c0;
+    public int d0;
+    public int e0;
+    public boolean f0;
+    public boolean g0;
+    public boolean h0;
+    public int i0;
+    public int j0;
+    public String k0;
+    public final rk3 l0;
+    public boolean m0;
+    public final ik3 n0;
 
-    public vk3(jl3 jl3Var) {
-        this.a = jl3Var;
+    public vk3(a89 a89Var, Context context, int i, int i2, boolean z, ave aveVar) {
+        super(a89Var, context, i, 0, true, null, aveVar);
+        this.X = new ArrayList();
+        this.Y = new ArrayList();
+        this.Z = new ArrayList();
+        this.l0 = new rk3(this, (byte) 0);
+        this.m0 = true;
+        this.n0 = new ik3(this, (byte) 1);
+        this.w = new i82(this, (byte) 19);
+        this.T = i;
+        this.U = i2;
+        this.V = z;
+        this.W = new uk3(i, new rk3(this, (byte) 1));
+        this.c0 = pm.I2(pm.S2(md6.M0(2131754130, null), -1, 0, new zf0(this, aveVar, context), null), true);
+        O(false);
+        ut6.e0(i).Q0(true);
     }
 
-    @Override // gr5
-    public final boolean A() {
-        return true;
-    }
-
-    @Override // gr5
-    public final void D(final k1c k1cVar, final k1c k1cVar2, final double d, final String str, final TLRPC.PhotoSize photoSize, final TLRPC.PhotoSize photoSize2, final boolean z, final dbd dbdVar) {
-        pm.h3(new Runnable() { // from class: uk3
-            @Override // java.lang.Runnable
-            public final void run() {
-                a aVar;
-                vk3 vk3Var = vk3.this;
-                jl3 jl3Var = vk3Var.a;
-                k1c k1cVar3 = k1cVar;
-                k1c k1cVar4 = k1cVar2;
-                dbd dbdVar2 = dbdVar;
-                if (k1cVar3 == null && k1cVar4 == null && dbdVar2 == null) {
-                    jl3Var.l4 = photoSize2.location;
-                    jl3Var.m4 = photoSize.location;
-                } else {
-                    if (jl3Var.l4 == null) {
-                        return;
+    public final void W() {
+        boolean isEmpty = TextUtils.isEmpty(this.k0);
+        a89 a89Var = this.d;
+        if (isEmpty) {
+            if (!this.m0) {
+                if (a89Var != null) {
+                    for (int i = 0; i < a89Var.getChildCount(); i++) {
+                        if (!(a89Var.getChildAt(i) instanceof fl4)) {
+                        }
                     }
-                    cle cleVar = new cle();
-                    if (k1cVar3 != null) {
-                        cleVar.file = k1cVar3;
-                        cleVar.flags |= 1;
-                    }
-                    if (k1cVar4 != null) {
-                        cleVar.video = k1cVar4;
-                        int i = cleVar.flags;
-                        cleVar.video_start_ts = d;
-                        cleVar.flags = i | 6;
-                    }
-                    if (dbdVar2 != null) {
-                        cleVar.video_emoji_markup = dbdVar2;
-                        cleVar.flags |= 16;
-                    }
-                    jl3Var.getConnectionsManager().sendRequest(cleVar, new vj1(vk3Var, str, z, (byte) 2));
                 }
-                aVar = ((e) jl3Var).actionBar;
-                aVar.y().requestLayout();
             }
-        });
+            this.W.a();
+            break;
+        }
+        if (this.h0 && !this.f0 && a89Var != null) {
+            int i2 = 0;
+            while (true) {
+                if (i2 >= a89Var.getChildCount()) {
+                    break;
+                }
+                if (!(a89Var.getChildAt(i2) instanceof fl4)) {
+                    i2++;
+                } else if (this.h0 && !this.f0 && !TextUtils.isEmpty(this.k0)) {
+                    X(true);
+                }
+            }
+        }
+        this.m0 = false;
     }
 
-    @Override // gr5
-    public final void M(float f) {
-        c41 c41Var = this.a.n4;
-        if (c41Var != null) {
-            ((t31) c41Var.e).setProgress(f * 0.9f);
+    /* JADX WARN: Removed duplicated region for block: B:13:0x007a  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0084  */
+    /* JADX WARN: Removed duplicated region for block: B:19:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x007d  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void X(boolean z) {
+        this.f0 = true;
+        int i = this.j0 + 1;
+        this.j0 = i;
+        uee ueeVar = new uee();
+        ueeVar.broadcasts_only = false;
+        int i2 = this.U;
+        if (i2 != 0) {
+            ueeVar.flags |= 1;
+            ueeVar.folder_id = i2;
         }
-    }
-
-    @Override // gr5
-    public final void V(boolean z, boolean z2) {
-        wue wueVar;
-        wue wueVar2;
-        jl3 jl3Var = this.a;
-        c41 c41Var = jl3Var.n4;
-        if (c41Var != null) {
-            c41Var.b();
-            jl3Var.n4 = null;
-        }
-        Activity parentActivity = jl3Var.getParentActivity();
-        wueVar = ((e) jl3Var).resourceProvider;
-        t31 t31Var = new t31(parentActivity, wueVar);
-        s31 s31Var = new s31(t31Var, parentActivity);
-        t31Var.b = s31Var;
-        s31Var.setWillNotDraw(false);
-        t31Var.addView(s31Var, g2i.i(32.0f, 32.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
-        wf0 wf0Var = new wf0(parentActivity);
-        t31Var.c = wf0Var;
-        wf0Var.setRoundRadius(pm.M(14.0f));
-        s31Var.addView(wf0Var, g2i.e(28, 28, 17));
-        xo xoVar = new xo(parentActivity, false, false, false);
-        t31Var.d = xoVar;
-        xoVar.setTypeface(Typeface.SANS_SERIF);
-        xoVar.setTextSize(pm.M(15.0f));
-        xoVar.setPadding(0, pm.M(8.0f), 0, pm.M(8.0f));
-        t31Var.addView(xoVar, g2i.i(-2.0f, 18.0f, 8388627, 56.0f, 0.0f, 8.0f, 0.0f));
-        t31Var.setTextColor(t31Var.getThemedColor(ave.qj));
-        t31Var.setBackground(t31Var.getThemedColor(ave.oj));
+        ueeVar.q = this.k0;
+        ueeVar.limit = 25;
+        ueeVar.filter = new jhc((byte) 2);
+        int i3 = this.T;
         if (z) {
-            wf0Var.setImageBitmap(jl3Var.k4.r);
-        } else {
-            wf0Var.setImageBitmap(PhotoViewer.q0().E4.m());
+            ArrayList arrayList = this.Z;
+            if (!arrayList.isEmpty()) {
+                n57 n57Var = (n57) b50.g(1, arrayList);
+                ueeVar.offset_rate = this.i0;
+                ueeVar.offset_id = n57Var.j1();
+                if (n57Var.k.peer_id == null) {
+                    ueeVar.offset_peer = new z2c();
+                } else {
+                    ueeVar.offset_peer = rd7.w1(i3).p1(n57Var.k.peer_id);
+                }
+                pm.i3(new ms1(this, i, ueeVar, z, (byte) 3), !z ? 800L : 0L);
+                if (z) {
+                    this.g0 = true;
+                    t5e t5eVar = new t5e();
+                    t5eVar.limit = 30;
+                    t5eVar.bots = true;
+                    t5eVar.q = this.k0;
+                    ConnectionsManager.getInstance(i3).sendRequestTyped(t5eVar, new mc((byte) 0), new de2(this, t5eVar, (byte) 12));
+                    return;
+                }
+                return;
+            }
         }
-        Activity parentActivity2 = jl3Var.getParentActivity();
-        wueVar2 = ((e) jl3Var).resourceProvider;
-        a41 a41Var = new a41(wueVar2, parentActivity2, true);
-        a41Var.e(rf6.M0(2131742972, null));
-        a41Var.b = new qb3(this, (byte) 12);
-        t31Var.setButton(a41Var);
-        t31Var.getButton().setVisibility(8);
-        xoVar.c(rf6.M0(z2 ? 2131742101 : 2131742103, null), true, true);
-        c41 b = j41.b0(jl3Var).b(t31Var, -1);
-        jl3Var.n4 = b;
-        b.s = false;
-        b.i(false);
-        c41 c41Var2 = jl3Var.n4;
-        c41Var2.t = true;
-        c41Var2.j();
-    }
-
-    @Override // gr5
-    public final boolean e() {
-        return true;
-    }
-
-    @Override // gr5
-    public final li8 getCloseIntoObject() {
-        jl3 jl3Var = this.a;
-        c41 c41Var = jl3Var.n4;
-        if (c41Var == null) {
-            return null;
+        ueeVar.offset_rate = 0;
+        ueeVar.offset_id = 0;
+        ueeVar.offset_peer = new z2c();
+        pm.i3(new ms1(this, i, ueeVar, z, (byte) 3), !z ? 800L : 0L);
+        if (z) {
         }
-        t31 t31Var = (t31) c41Var.e;
-        li8 li8Var = new li8();
-        int[] iArr = new int[2];
-        wf0 wf0Var = t31Var.c;
-        wf0 wf0Var2 = t31Var.c;
-        wf0Var.getLocationInWindow(iArr);
-        li8Var.b = iArr[0];
-        li8Var.c = iArr[1];
-        li8Var.d = jl3Var.fragmentView;
-        ImageReceiver imageReceiver = wf0Var2.getImageReceiver();
-        li8Var.a = imageReceiver;
-        li8Var.e = imageReceiver.o();
-        li8Var.i = 0;
-        li8Var.h = li8Var.a.a1;
-        li8Var.k = wf0Var2.getScaleX();
-        return li8Var;
-    }
-
-    @Override // gr5
-    public final String getInitialSearchString() {
-        return null;
-    }
-
-    @Override // gr5
-    public final void b0() {
     }
 }

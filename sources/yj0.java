@@ -1,88 +1,24 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.text.TextUtils;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class yj0 {
-    public Object a;
-    public boolean b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
+    public int a;
+    public int b;
+    public String c;
 
-    public yj0(Context context, wj0 wj0Var, rpg rpgVar) {
-        this.a = context;
-        this.c = wj0Var;
-        this.d = rpgVar;
-        this.e = new moi(this, true);
-        this.f = new moi(this, false);
+    public static g1 a() {
+        g1 g1Var = new g1();
+        g1Var.b = 0;
+        g1Var.c = "";
+        return g1Var;
     }
 
-    public final void a() {
-        this.a = null;
-        if (((f9a) this.f) != null) {
-            Utilities.e.a((f9a) this.f);
-        }
-        Bitmap bitmap = (Bitmap) this.c;
-        if (bitmap != null && !bitmap.isRecycled()) {
-            ((Bitmap) this.c).recycle();
-        }
-        this.c = null;
-    }
-
-    public final Bitmap b(vq5 vq5Var) {
-        if (vq5Var == null) {
-            return null;
-        }
-        return c(vq5Var.c, vq5Var.a, vq5Var.e, 0, false);
-    }
-
-    public final Bitmap c(Bitmap bitmap, String str, int i, int i2, boolean z) {
-        if (bitmap == null || bitmap.isRecycled()) {
-            return null;
-        }
-        if (TextUtils.equals((String) this.a, str)) {
-            Bitmap bitmap2 = (Bitmap) this.c;
-            if (bitmap2 != null) {
-                return bitmap2;
-            }
-            if (((f9a) this.f) != null) {
-                return null;
-            }
-        }
-        if (((f9a) this.f) != null) {
-            Utilities.e.a((f9a) this.f);
-        }
-        this.a = str;
-        tq3 tq3Var = Utilities.e;
-        f9a f9aVar = new f9a(this, bitmap, i, i2, str, z);
-        this.f = f9aVar;
-        tq3Var.b(f9aVar);
-        return (Bitmap) this.c;
-    }
-
-    public final Bitmap d(ImageReceiver imageReceiver) {
-        if (imageReceiver == null) {
-            return null;
-        }
-        return c(imageReceiver.m(), imageReceiver.U, imageReceiver.Y, imageReceiver.Z, false);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public yj0(int i, Runnable runnable) {
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.b = i;
-        this.e = runnable;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public final String toString() {
+        int i = this.a;
+        int i2 = fug.a;
+        yvg yvgVar = sog.c;
+        Integer valueOf = Integer.valueOf(i);
+        return tm6.q("Response Code: ", (!yvgVar.containsKey(valueOf) ? sog.b : (sog) yvgVar.get(valueOf)).toString(), ", Debug Message: ", this.c);
     }
 }

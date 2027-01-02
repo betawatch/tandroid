@@ -1,26 +1,79 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.text.TextUtils;
+import android.util.Log;
+import java.net.UnknownHostException;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract class dog {
-    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
+    public static final Object a = new Object();
 
-    public static String a(int i, byte[] bArr) {
-        int length = bArr.length;
-        char[] cArr = new char[(length << 1) + (i > 0 ? length / i : 0)];
-        int i2 = 0;
-        for (int i3 = 0; i3 < length; i3++) {
-            if (i > 0 && i3 % i == 0 && i2 > 0) {
-                cArr[i2] = '-';
-                i2++;
+    public static String a(String str, Throwable th) {
+        String replace;
+        if (th != null) {
+            synchronized (a) {
+                Throwable th2 = th;
+                while (true) {
+                    if (th2 == null) {
+                        replace = Log.getStackTraceString(th).trim().replace("\t", "    ");
+                        break;
+                    }
+                    if (th2 instanceof UnknownHostException) {
+                        replace = "UnknownHostException (no network)";
+                        break;
+                    }
+                    th2 = th2.getCause();
+                }
             }
-            int i4 = i2 + 1;
-            byte b = bArr[i3];
-            char[] cArr2 = a;
-            cArr[i2] = cArr2[(b & 240) >>> 4];
-            i2 += 2;
-            cArr[i4] = cArr2[b & 15];
+        } else {
+            replace = null;
         }
-        return new String(cArr);
+        if (TextUtils.isEmpty(replace)) {
+            return str;
+        }
+        return str + "\n  " + replace.replace("\n", "\n  ") + '\n';
+    }
+
+    public static void b(String str, String str2) {
+        synchronized (a) {
+            Log.d(str, a(str2, null));
+        }
+    }
+
+    public static void c(String str, String str2, Exception exc) {
+        synchronized (a) {
+            Log.d(str, a(str2, exc));
+        }
+    }
+
+    public static void d(String str, String str2) {
+        synchronized (a) {
+            Log.e(str, a(str2, null));
+        }
+    }
+
+    public static void e(String str, String str2, Throwable th) {
+        synchronized (a) {
+            Log.e(str, a(str2, th));
+        }
+    }
+
+    public static void f(String str, String str2) {
+        synchronized (a) {
+            Log.i(str, a(str2, null));
+        }
+    }
+
+    public static void g(String str, String str2) {
+        synchronized (a) {
+            Log.w(str, a(str2, null));
+        }
+    }
+
+    public static void h(String str, String str2, Throwable th) {
+        synchronized (a) {
+            Log.w(str, a(str2, th));
+        }
     }
 }

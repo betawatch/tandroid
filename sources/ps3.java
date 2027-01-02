@@ -1,54 +1,35 @@
 // default package
 
-import android.os.SystemClock;
-import org.telegram.messenger.a;
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class ps3 {
-    public static double a;
-    public static long b;
-    public static final xt2 c = new xt2("CLOSED", (byte) 4);
+public final /* synthetic */ class ps3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qs3 b;
 
-    public static final Object a(j3a j3aVar, long j, vu4 vu4Var) {
-        while (true) {
-            j3a j3aVar2 = j3aVar;
-            while (true) {
-                if (j3aVar2.d >= j && !j3aVar2.d()) {
-                    return j3aVar2;
-                }
-                Object objectVolatile = jy.a.getObjectVolatile(j3aVar2, as2.a);
-                xt2 xt2Var = c;
-                if (objectVolatile == xt2Var) {
-                    return xt2Var;
-                }
-                j3aVar = (j3a) ((as2) objectVolatile);
-                if (j3aVar == null) {
-                    j3a j3aVar3 = (j3a) vu4Var.invoke(Long.valueOf(j3aVar2.d + 1), j3aVar2);
-                    while (true) {
-                        Unsafe unsafe = jy.a;
-                        long j2 = as2.a;
-                        if (unsafe.compareAndSwapObject(j3aVar2, j2, (Object) null, j3aVar3)) {
-                            if (j3aVar2.d()) {
-                                j3aVar2.e();
-                            }
-                            j3aVar2 = j3aVar3;
-                        } else if (unsafe.getObjectVolatile(j3aVar2, j2) != null) {
-                            break;
-                        }
-                    }
-                }
-            }
-        }
+    public /* synthetic */ ps3(qs3 qs3Var, byte b) {
+        this.a = b;
+        this.b = qs3Var;
     }
 
-    public static synchronized long b() {
-        synchronized (ps3.class) {
-            if (b == 0 || SystemClock.elapsedRealtime() - b > 60000) {
-                return fb3.d(a.b).b();
-            }
-            return (long) a;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        qs3 qs3Var = this.b;
+        switch (b) {
+            case 0:
+                if (qs3Var.O > 0) {
+                    qs3Var.dualToggleShape();
+                    try {
+                        qs3Var.performHapticFeedback(0, 1);
+                        break;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                break;
+            default:
+                qs3Var.focusToPoint((int) qs3Var.M, (int) qs3Var.N);
+                break;
         }
     }
 }

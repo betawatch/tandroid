@@ -13,9 +13,9 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.k;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class wx implements th0, jz0 {
+public final class wx implements sh0, ez0 {
     public ValueAnimator H;
     public ValueAnimator I;
     public boolean J;
@@ -28,13 +28,13 @@ public final class wx implements th0, jz0 {
     public e b;
     public final vx c;
     public View d;
-    public xy0 e;
+    public sy0 e;
     public boolean f;
     public boolean h;
     public boolean n;
     public boolean r;
     public boolean s;
-    public hb8 w;
+    public p88 w;
     public float x;
     public float y;
 
@@ -44,7 +44,7 @@ public final class wx implements th0, jz0 {
         eVar.getResourceProvider();
         vx vxVar = new vx(this, eVar.getContext());
         this.c = vxVar;
-        new d16(vxVar, true, new af2(this, (byte) 3));
+        new bz5(vxVar, true, new fe2(this, (byte) 3));
     }
 
     public final void A() {
@@ -56,7 +56,7 @@ public final class wx implements th0, jz0 {
         this.c.invalidate();
     }
 
-    @Override // th0
+    @Override // sh0
     public final void a(boolean z) {
         if (this.h) {
             return;
@@ -66,13 +66,13 @@ public final class wx implements th0, jz0 {
         if (z) {
             LaunchActivity.N1.A0.b(this);
         } else {
-            m(true, new b1(this, (byte) 27));
+            n(true, new b1(this, (byte) 27));
         }
         u();
         r();
     }
 
-    @Override // th0
+    @Override // sh0
     public final void b(boolean z) {
         this.N = z;
         l lVar = this.O;
@@ -80,66 +80,71 @@ public final class wx implements th0, jz0 {
         lVar.y0[1].setLastVisible(false);
     }
 
-    @Override // jz0
-    public final cz0 c() {
-        cz0 cz0Var = new cz0();
+    @Override // ez0
+    public final xy0 c() {
+        xy0 xy0Var = new xy0();
         l lVar = this.O;
-        cz0Var.E = lVar.l0.getTitle();
-        cz0Var.J = lVar;
+        xy0Var.E = lVar.l0.getTitle();
+        xy0Var.J = lVar;
         k kVar = lVar.y0[0];
         Bitmap bitmap = null;
-        cz0Var.q = (kVar == null || !oia.q0) ? ave.v0(null, ave.yl, false) : kVar.getActionBarColor();
+        xy0Var.q = (kVar == null || !yda.q0) ? eve.v0(null, eve.yl, false) : kVar.getActionBarColor();
         k kVar2 = lVar.y0[0];
-        cz0Var.r = (kVar2 == null || !oia.q0) ? ave.v0(null, ave.yl, false) : kVar2.getBackgroundColor();
-        cz0Var.n = true;
-        cz0Var.I = !this.J ? 0.0f : lVar.y0[0].getProgress();
+        xy0Var.r = (kVar2 == null || !yda.q0) ? eve.v0(null, eve.yl, false) : kVar2.getBackgroundColor();
+        xy0Var.n = true;
+        xy0Var.I = !this.J ? 0.0f : lVar.y0[0].getProgress();
         k kVar3 = lVar.y0[0];
-        cz0Var.c = kVar3;
+        xy0Var.c = kVar3;
         if (kVar3 != null && kVar3.getWebView() != null) {
             bitmap = lVar.y0[0].getWebView().getFavicon();
         }
-        cz0Var.F = bitmap;
-        k kVar4 = cz0Var.c;
+        xy0Var.F = bitmap;
+        k kVar4 = xy0Var.c;
         if (kVar4 != null) {
-            cz0Var.g = kVar4.getWidth();
-            cz0Var.h = cz0Var.c.getHeight();
+            xy0Var.g = kVar4.getWidth();
+            xy0Var.h = xy0Var.c.getHeight();
         }
-        cz0Var.i = y();
-        cz0Var.D = ave.I.o();
-        return cz0Var;
+        xy0Var.i = y();
+        xy0Var.D = eve.I.o();
+        return xy0Var;
     }
 
-    @Override // jz0
-    public final kz0 d() {
+    @Override // ez0
+    public final fz0 d() {
         return this.c;
     }
 
-    @Override // th0, android.content.DialogInterface
+    @Override // sh0, android.content.DialogInterface
     public final void dismiss() {
         a(true);
     }
 
-    @Override // th0
+    @Override // sh0
     public final int e(int i) {
         float min = this.n ? 0.0f : Math.min(this.x, 1.0f - this.y) * (1.0f - this.M);
         int v = v();
         gv gvVar = this.O.l0;
         if (gvVar != null) {
-            v = en2.f(gvVar.e0, v, gvVar.y);
+            v = im2.f(gvVar.e0, v, gvVar.y);
         }
-        return en2.f(min, i, v);
+        return im2.f(min, i, v);
     }
 
-    @Override // th0
+    @Override // ez0
     public final boolean f() {
+        return this.f;
+    }
+
+    @Override // sh0
+    public final boolean g() {
         int f;
         float min = this.n ? 0.0f : (1.0f - this.M) * Math.min(this.x, 1.0f - this.y);
         if (this.J && min > 0.25f) {
-            if (oia.q0) {
+            if (yda.q0) {
                 l lVar = this.O;
-                f = en2.f(1.0f - (lVar.y0[0].getVisibility() == 0 ? 1.0f - (lVar.y0[0].getTranslationX() / lVar.y0[0].getWidth()) : 0.0f), lVar.y0[0].getActionBarColor(), lVar.y0[1].getActionBarColor());
+                f = im2.f(1.0f - (lVar.y0[0].getVisibility() == 0 ? 1.0f - (lVar.y0[0].getTranslationX() / lVar.y0[0].getWidth()) : 0.0f), lVar.y0[0].getActionBarColor(), lVar.y0[1].getActionBarColor());
             } else {
-                f = ave.v0(null, ave.yl, false);
+                f = eve.v0(null, eve.yl, false);
             }
             if (pm.B(f) >= 0.721f) {
                 return true;
@@ -148,25 +153,20 @@ public final class wx implements th0, jz0 {
         return false;
     }
 
-    @Override // th0
-    public final boolean h() {
-        return this.K && this.y <= 0.0f && this.x >= 1.0f && this.M <= 0.0f && !this.n && !this.h;
-    }
-
-    @Override // jz0
+    @Override // sh0
     public final boolean i() {
-        return this.f;
+        return this.K && this.y <= 0.0f && this.x >= 1.0f && this.M <= 0.0f && !this.n && !this.h;
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:11:0x0025, code lost:
     
         if (r0 == null) goto L9;
      */
-    @Override // th0
+    @Override // sh0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final j41 j() {
+    public final d41 j() {
         FrameLayout frameLayout;
         l lVar = this.O;
         boolean e = lVar.y0[0].e();
@@ -174,19 +174,19 @@ public final class wx implements th0, jz0 {
         if (e) {
             if (kVarArr[0].getWebView() != null) {
                 frameLayout = lVar.y0[0].f;
-                return new j41(frameLayout, null);
+                return new d41(frameLayout, null);
             }
             return null;
         }
         k kVar = kVarArr[0];
-        tcd tcdVar = kVar.c.I;
+        xcd xcdVar = kVar.c.I;
         frameLayout = kVar;
     }
 
-    @Override // jz0
-    public final boolean k(xy0 xy0Var) {
-        this.e = xy0Var;
-        if (xy0Var != null) {
+    @Override // ez0
+    public final boolean k(sy0 sy0Var) {
+        this.e = sy0Var;
+        if (sy0Var != null) {
             this.f = true;
         }
         return true;
@@ -198,7 +198,12 @@ public final class wx implements th0, jz0 {
         return ofFloat;
     }
 
-    public final void m(boolean z, b1 b1Var) {
+    @Override // sh0
+    public final void m(Runnable runnable) {
+        this.w = (p88) runnable;
+    }
+
+    public final void n(boolean z, b1 b1Var) {
         ValueAnimator valueAnimator = this.I;
         if (valueAnimator != null) {
             valueAnimator.cancel();
@@ -207,14 +212,9 @@ public final class wx implements th0, jz0 {
         this.I = ofFloat;
         ofFloat.addUpdateListener(new tx(this, (byte) 2));
         this.I.addListener(new ux((Object) this, z, (Object) b1Var, (byte) 0));
-        this.I.setInterpolator(t43.h);
+        this.I.setInterpolator(q33.h);
         this.I.setDuration(250L);
         this.I.start();
-    }
-
-    @Override // th0
-    public final void n(Runnable runnable) {
-        this.w = (hb8) runnable;
     }
 
     public final void o() {
@@ -226,12 +226,12 @@ public final class wx implements th0, jz0 {
         this.H = ofFloat;
         ofFloat.addUpdateListener(new tx(this, (byte) 1));
         this.H.addListener(new g0(this, (byte) 14));
-        this.H.setInterpolator(t43.h);
+        this.H.setInterpolator(q33.h);
         this.H.setDuration(320L);
         this.H.start();
     }
 
-    @Override // th0
+    @Override // sh0
     public final void p() {
         l lVar = this.O;
         if (lVar.s0) {
@@ -265,28 +265,28 @@ public final class wx implements th0, jz0 {
     }
 
     public final void q(e eVar) {
-        wu1 wu1Var;
-        xr1 xr1Var;
+        ku1 ku1Var;
+        pr1 pr1Var;
         this.r = false;
         this.b = eVar;
         eVar.getResourceProvider();
-        if ((eVar instanceof wu1) && (xr1Var = (wu1Var = (wu1) eVar).e0) != null) {
-            xr1Var.W();
-            wu1Var.e0.Q0();
+        if ((eVar instanceof ku1) && (pr1Var = (ku1Var = (ku1) eVar).e0) != null) {
+            pr1Var.W();
+            ku1Var.e0.Q0();
         }
-        xy0 xy0Var = this.e;
-        if (xy0Var == null) {
+        sy0 sy0Var = this.e;
+        if (sy0Var == null) {
             vx vxVar = this.c;
             pm.F2(vxVar);
             if (eVar.getLayoutContainer() != null) {
                 eVar.getLayoutContainer().addView(vxVar);
             }
-        } else if (!xy0Var.e) {
-            xy0Var.e = true;
+        } else if (!sy0Var.e) {
+            sy0Var.e = true;
             try {
-                xy0Var.show();
+                sy0Var.show();
             } catch (Exception e) {
-                qe4.g(e, true);
+                xc4.g(e, true);
             }
         }
         l lVar = this.O;
@@ -308,8 +308,8 @@ public final class wx implements th0, jz0 {
     }
 
     public final void r() {
-        if (this.s != h()) {
-            this.s = h();
+        if (this.s != i()) {
+            this.s = i();
             if (!(this.b.getParentLayout() instanceof ActionBarLayout)) {
                 vx vxVar = this.c;
                 if (vxVar.getParent() instanceof View) {
@@ -330,7 +330,7 @@ public final class wx implements th0, jz0 {
         }
     }
 
-    @Override // jz0
+    @Override // ez0
     public final void release() {
         this.r = true;
         l lVar = this.O;
@@ -356,23 +356,23 @@ public final class wx implements th0, jz0 {
             }
             kVar3.J = true;
         }
-        xy0 xy0Var = this.e;
-        if (xy0Var != null) {
-            xy0Var.b();
+        sy0 sy0Var = this.e;
+        if (sy0Var != null) {
+            sy0Var.b();
         }
         this.b.removeSheet(this);
         if (this.e == null) {
             pm.F2(this.c);
         }
-        hb8 hb8Var = this.w;
-        if (hb8Var != null) {
-            hb8Var.run();
+        p88 p88Var = this.w;
+        if (p88Var != null) {
+            p88Var.run();
             this.w = null;
         }
         l.g1.remove(lVar);
     }
 
-    @Override // th0
+    @Override // sh0
     public final boolean s() {
         vx vxVar;
         if (!this.h && !this.r && this.x > 0.5f && (vxVar = this.c) != null && vxVar.isAttachedToWindow()) {
@@ -383,38 +383,38 @@ public final class wx implements th0, jz0 {
         return false;
     }
 
-    @Override // th0
+    @Override // sh0
     public final boolean t(Dialog dialog) {
         return false;
     }
 
     public final void u() {
-        xy0 xy0Var = this.e;
+        sy0 sy0Var = this.e;
         vx vxVar = this.c;
-        pm.r3(xy0Var != null ? xy0Var.b : vxVar, f());
-        xy0 xy0Var2 = this.e;
-        if (xy0Var2 == null) {
+        pm.r3(sy0Var != null ? sy0Var.b : vxVar, g());
+        sy0 sy0Var2 = this.e;
+        if (sy0Var2 == null) {
             LaunchActivity.N1.H(true, true, true);
-            pm.o3(vxVar, pm.B(e(ave.v0(null, ave.U6, false))) >= 0.721f);
+            pm.o3(vxVar, pm.B(e(eve.v0(null, eve.U6, false))) >= 0.721f);
             return;
         }
-        int e = xy0Var2.a.e(ave.v0(null, ave.U6, false));
-        xy0Var2.d.setColor(e);
-        xy0Var2.c.invalidate();
-        pm.t3(xy0Var2, e, true, null);
-        pm.n3(xy0Var2, pm.B(e) >= 0.721f);
+        int e = sy0Var2.a.e(eve.v0(null, eve.U6, false));
+        sy0Var2.d.setColor(e);
+        sy0Var2.c.invalidate();
+        pm.t3(sy0Var2, e, true, null);
+        pm.n3(sy0Var2, pm.B(e) >= 0.721f);
         LaunchActivity.N1.H(true, true, true);
     }
 
     public final int v() {
-        if (!oia.q0) {
-            return ave.v0(null, ave.Bl, false);
+        if (!yda.q0) {
+            return eve.v0(null, eve.Bl, false);
         }
         l lVar = this.O;
-        return en2.f(1.0f - (lVar.y0[0].getVisibility() != 0 ? 0.0f : 1.0f - (lVar.y0[0].getTranslationX() / lVar.y0[0].getWidth())), lVar.y0[0].getBackgroundColor(), lVar.y0[1].getBackgroundColor());
+        return im2.f(1.0f - (lVar.y0[0].getVisibility() != 0 ? 0.0f : 1.0f - (lVar.y0[0].getTranslationX() / lVar.y0[0].getWidth())), lVar.y0[0].getBackgroundColor(), lVar.y0[1].getBackgroundColor());
     }
 
-    @Override // th0
+    @Override // sh0
     public final boolean w() {
         return this.c.isAttachedToWindow();
     }
@@ -422,7 +422,7 @@ public final class wx implements th0, jz0 {
     public final int x() {
         int M = pm.M(16.0f);
         View view = this.d;
-        return dd8.e(20.0f, y(), M + (view == null ? pm.q.y : view.getHeight()));
+        return s98.e(20.0f, y(), M + (view == null ? pm.q.y : view.getHeight()));
     }
 
     public final int y() {
@@ -448,12 +448,12 @@ public final class wx implements th0, jz0 {
         lVar.y0[1].setLastVisible(false);
     }
 
-    @Override // th0
+    @Override // sh0
     public final View d() {
         return this.c;
     }
 
-    @Override // th0
-    public final void g(int i) {
+    @Override // sh0
+    public final void h(int i) {
     }
 }

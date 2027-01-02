@@ -1,36 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gj8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ij8 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class gj8 extends jp4 {
+    public final cze f;
 
-    public /* synthetic */ gj8(ij8 ij8Var, byte b) {
-        this.a = b;
-        this.b = ij8Var;
+    public gj8(dze dzeVar) {
+        super(dzeVar);
+        this.f = new cze();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ij8 ij8Var = this.b;
-        switch (b) {
-            case 0:
-                ij8Var.d.a(false);
-                break;
-            default:
-                Runnable runnable = ij8Var.L;
-                ij8Var.L = null;
-                if (runnable != null) {
-                    runnable.run();
-                }
-                Runnable runnable2 = ij8Var.M;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    break;
-                }
-                break;
+    @Override // jp4, dze
+    public final aze f(int i, aze azeVar, boolean z) {
+        dze dzeVar = this.e;
+        aze f = dzeVar.f(i, azeVar, z);
+        if (!dzeVar.m(f.c, this.f, 0L).a()) {
+            f.f = true;
+            return f;
         }
+        Object obj = azeVar.a;
+        Object obj2 = azeVar.b;
+        int i2 = azeVar.c;
+        long j = azeVar.d;
+        long j2 = azeVar.e;
+        ha haVar = ha.c;
+        f.h(obj, obj2, i2, j, j2, true);
+        return f;
     }
 }

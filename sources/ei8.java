@@ -1,270 +1,105 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
+import android.media.session.PlaybackState;
+import android.os.Bundle;
+import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public class ei8 implements ki8 {
-    @Override // ki8
-    public CharSequence B(int i) {
-        return null;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class ei8 {
+    public static void a(PlaybackState.Builder builder, PlaybackState.CustomAction customAction) {
+        builder.addCustomAction(customAction);
     }
 
-    @Override // ki8
-    public int D(int i, bmf bmfVar) {
-        return -1;
+    public static PlaybackState.CustomAction b(PlaybackState.CustomAction.Builder builder) {
+        return builder.build();
     }
 
-    @Override // ki8
-    public int G() {
-        return 0;
+    public static PlaybackState c(PlaybackState.Builder builder) {
+        return builder.build();
     }
 
-    @Override // ki8
-    public boolean H() {
-        return true;
+    public static PlaybackState.Builder d() {
+        return new PlaybackState.Builder();
     }
 
-    @Override // ki8
-    public boolean J() {
-        return false;
+    public static PlaybackState.CustomAction.Builder e(String str, CharSequence charSequence, int i) {
+        return new PlaybackState.CustomAction.Builder(str, charSequence, i);
     }
 
-    @Override // ki8
-    public boolean K() {
-        return this instanceof et1;
+    public static String f(PlaybackState.CustomAction customAction) {
+        return customAction.getAction();
     }
 
-    @Override // ki8
-    public li8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return null;
+    public static long g(PlaybackState playbackState) {
+        return playbackState.getActions();
     }
 
-    @Override // ki8
-    public boolean N() {
-        return true;
+    public static long h(PlaybackState playbackState) {
+        return playbackState.getActiveQueueItemId();
     }
 
-    @Override // ki8
-    public boolean O() {
-        return false;
+    public static long i(PlaybackState playbackState) {
+        return playbackState.getBufferedPosition();
     }
 
-    @Override // ki8
-    public boolean P() {
-        return false;
+    public static List<PlaybackState.CustomAction> j(PlaybackState playbackState) {
+        return playbackState.getCustomActions();
     }
 
-    @Override // ki8
-    public boolean Q() {
-        return this instanceof b7b;
+    public static CharSequence k(PlaybackState playbackState) {
+        return playbackState.getErrorMessage();
     }
 
-    @Override // ki8
-    public int R(Object obj) {
-        return -1;
+    public static Bundle l(PlaybackState.CustomAction customAction) {
+        return customAction.getExtras();
     }
 
-    @Override // ki8
-    public int S(int i) {
-        return -1;
+    public static int m(PlaybackState.CustomAction customAction) {
+        return customAction.getIcon();
     }
 
-    @Override // ki8
-    public boolean T() {
-        return !(this instanceof zs1);
+    public static long n(PlaybackState playbackState) {
+        return playbackState.getLastPositionUpdateTime();
     }
 
-    @Override // ki8
-    public final boolean U() {
-        return !(this instanceof bt1);
+    public static CharSequence o(PlaybackState.CustomAction customAction) {
+        return customAction.getName();
     }
 
-    @Override // ki8
-    public z77 V() {
-        return null;
+    public static float p(PlaybackState playbackState) {
+        return playbackState.getPlaybackSpeed();
     }
 
-    @Override // ki8
-    public long a() {
-        return 0L;
+    public static long q(PlaybackState playbackState) {
+        return playbackState.getPosition();
     }
 
-    @Override // ki8
-    public boolean a0() {
-        return false;
+    public static int r(PlaybackState playbackState) {
+        return playbackState.getState();
     }
 
-    @Override // ki8
-    public boolean b() {
-        return false;
+    public static void s(PlaybackState.Builder builder, long j) {
+        builder.setActions(j);
     }
 
-    @Override // ki8
-    public String c0() {
-        return null;
+    public static void t(PlaybackState.Builder builder, long j) {
+        builder.setActiveQueueItemId(j);
     }
 
-    @Override // ki8
-    public ArrayList d() {
-        return null;
+    public static void u(PlaybackState.Builder builder, long j) {
+        builder.setBufferedPosition(j);
     }
 
-    @Override // ki8
-    public CharSequence d0(int i) {
-        return null;
+    public static void v(PlaybackState.Builder builder, CharSequence charSequence) {
+        builder.setErrorMessage(charSequence);
     }
 
-    @Override // ki8
-    public boolean h() {
-        return !(this instanceof zs1);
+    public static void w(PlaybackState.CustomAction.Builder builder, Bundle bundle) {
+        builder.setExtras(bundle);
     }
 
-    @Override // ki8
-    public boolean i() {
-        return false;
-    }
-
-    @Override // ki8
-    public vq5 k(int i) {
-        return null;
-    }
-
-    @Override // ki8
-    public boolean l() {
-        return false;
-    }
-
-    @Override // ki8
-    public boolean o() {
-        return false;
-    }
-
-    @Override // ki8
-    public boolean p() {
-        return false;
-    }
-
-    @Override // ki8
-    public boolean q() {
-        return false;
-    }
-
-    @Override // ki8
-    public boolean s() {
-        return !(this instanceof q92);
-    }
-
-    @Override // ki8
-    public boolean t() {
-        return !(this instanceof q52);
-    }
-
-    @Override // ki8
-    public HashMap u() {
-        return null;
-    }
-
-    @Override // ki8
-    public boolean v() {
-        return false;
-    }
-
-    @Override // ki8
-    public boolean w(int i) {
-        return false;
-    }
-
-    @Override // ki8
-    public int x() {
-        return -1;
-    }
-
-    @Override // ki8
-    public boolean y() {
-        return !(this instanceof m02);
-    }
-
-    @Override // ki8
-    public boolean z() {
-        return false;
-    }
-
-    @Override // ki8
-    public void C() {
-    }
-
-    @Override // ki8
-    public void F() {
-    }
-
-    @Override // ki8
-    public void I() {
-    }
-
-    @Override // ki8
-    public void W() {
-    }
-
-    @Override // ki8
-    public void e() {
-    }
-
-    @Override // ki8
-    public void j() {
-    }
-
-    @Override // ki8
-    public void m() {
-    }
-
-    @Override // ki8
-    public void n() {
-    }
-
-    @Override // ki8
-    public void r() {
-    }
-
-    @Override // ki8
-    public void A(int i) {
-    }
-
-    @Override // ki8
-    public void E(boolean z) {
-    }
-
-    @Override // ki8
-    public void X(int i) {
-    }
-
-    @Override // ki8
-    public void Y(wu1 wu1Var) {
-    }
-
-    @Override // ki8
-    public void Z(int i) {
-    }
-
-    @Override // ki8
-    public void b0(int i) {
-    }
-
-    @Override // ki8
-    public void c(bmf bmfVar) {
-    }
-
-    @Override // ki8
-    public void f(CharSequence charSequence) {
-    }
-
-    @Override // ki8
-    public void g(String str, String str2, boolean z) {
-    }
-
-    @Override // ki8
-    public void L(int i, bmf bmfVar, boolean z, int i2, int i3, boolean z2) {
+    public static void x(PlaybackState.Builder builder, int i, long j, float f, long j2) {
+        builder.setState(i, j, f, j2);
     }
 }

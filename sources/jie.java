@@ -5,31 +5,28 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
 public final class jie extends TLMethod {
     private int flags;
-    public boolean missing_balance;
-    public String offset;
-    public h4c peer;
+    public i4c stargift;
+    public byte[] tmp_password;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return trd.a(inputSerializedData, i, z);
+        return (rrd) TLObject.TLdeserialize("payments.starGiftWithdrawalUrl", -2069218660 != i ? null : new rrd(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "payments.getStarsSubscriptions";
+        return "payments.getStarGiftWithdrawalUrl";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(52761285);
-        int flag = TLObject.setFlag(this.flags, 1, this.missing_balance);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(-926252677);
+        outputSerializedData.writeInt32(this.flags);
+        this.stargift.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.tmp_password);
     }
 }

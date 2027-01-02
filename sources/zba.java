@@ -1,94 +1,17 @@
 // default package
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class zba {
+    public double a;
+    public double b;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class zba implements Iterator, hx2 {
-    public byte a;
-    public Object b;
-    public hx2 c;
-
-    public final RuntimeException a() {
-        byte b = this.a;
-        if (b == 4) {
-            return new NoSuchElementException();
-        }
-        if (b == 5) {
-            return new IllegalStateException("Iterator has failed.");
-        }
-        return new IllegalStateException("Unexpected state of the iterator: " + ((int) this.a));
+    public zba(double d, double d2) {
+        this.a = d;
+        this.b = d2;
     }
 
-    public final void c(Object obj, ni9 ni9Var) {
-        this.b = obj;
-        this.a = (byte) 3;
-        this.c = ni9Var;
-    }
-
-    @Override // hx2
-    public final ux2 getContext() {
-        return c44.a;
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        byte b;
-        while (true) {
-            b = this.a;
-            if (b != 0) {
-                break;
-            }
-            this.a = (byte) 5;
-            hx2 hx2Var = this.c;
-            hx2Var.getClass();
-            this.c = null;
-            hx2Var.resumeWith(fgf.a);
-        }
-        if (b == 1) {
-            throw null;
-        }
-        if (b == 2 || b == 3) {
-            return true;
-        }
-        if (b == 4) {
-            return false;
-        }
-        throw a();
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        byte b = this.a;
-        if (b == 0 || b == 1) {
-            if (hasNext()) {
-                return next();
-            }
-            c85.o();
-            return null;
-        }
-        if (b == 2) {
-            this.a = (byte) 1;
-            throw null;
-        }
-        if (b != 3) {
-            throw a();
-        }
-        this.a = (byte) 0;
-        Object obj = this.b;
-        this.b = null;
-        return obj;
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // hx2
-    public final void resumeWith(Object obj) {
-        x7i.b(obj);
-        this.a = (byte) 4;
+    public final double a(double d, double d2) {
+        return Math.sqrt(Math.pow(d2 - this.b, 2.0d) + Math.pow(d - this.a, 2.0d));
     }
 }

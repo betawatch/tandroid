@@ -2,28 +2,44 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class f7d extends a2d {
-    public long gift_id;
-    public exc state;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class f7d extends e2d {
+    private int flags;
+    public boolean gasless;
+    public String msg_hash;
+    public TL_wallet.walletTransaction transaction;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateStarGiftAuctionState";
+        return "updateSentWalletTransaction";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.gift_id = inputSerializedData.readInt64(z);
-        this.state = exc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.gasless = TLObject.hasFlag(readInt32, 1);
+        this.msg_hash = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.transaction = TL_wallet.walletTransaction.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1222788802);
-        outputSerializedData.writeInt64(this.gift_id);
-        this.state.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1320989366);
+        int flag = TLObject.setFlag(this.flags, 1, this.gasless);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.transaction != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeString(this.msg_hash);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.transaction.serializeToStream(outputSerializedData);
+        }
     }
 }

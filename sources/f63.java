@@ -1,50 +1,115 @@
 // default package
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Build;
+import java.io.File;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class f63 implements nq6 {
-    public Context a;
+public final class f63 extends sdb implements ns4 {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ Object c;
 
-    @Override // nq6
-    public final oq6 a(sq sqVar) {
-        int i = Build.VERSION.SDK_INT;
-        if (i < 31) {
-            Context context = this.a;
-            byte b = 28;
-            if (context == null || i < 28 || !context.getPackageManager().hasSystemFeature("com.amazon.hardware.tv_screen")) {
-                return new wii(b).a(sqVar);
-            }
-        }
-        int h = rj7.h(((qq4) sqVar.c).t);
-        log.f("DMCodecAdapterFactory", "Creating an asynchronous MediaCodec adapter for track type ".concat(pjf.M(h)));
-        yy yyVar = new yy(new xy(h, (byte) 0), new xy(h, (byte) 1));
-        yyVar.b = true;
-        return yyVar.a(sqVar);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ f63(Object obj, iw2 iw2Var, byte b) {
+        super(1, iw2Var);
+        this.a = b;
+        this.c = obj;
     }
 
-    public final g63 b() {
-        Context context = this.a;
-        if (context == null) {
-            throw new IllegalStateException(Context.class.getCanonicalName() + " must be set");
+    @Override // hh0
+    public final iw2 create(iw2 iw2Var) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                return new f63((gha) obj, iw2Var, (byte) 0);
+            default:
+                return new f63((s73) obj, iw2Var, (byte) 1);
         }
-        g63 g63Var = new g63();
-        g63Var.a = qr3.a(zmg.a);
-        xt5 xt5Var = new xt5(context);
-        g63Var.b = xt5Var;
-        g63Var.c = qr3.a(new oj3(xt5Var, new j23(xt5Var, (byte) 0), false, (byte) 21));
-        xt5 xt5Var2 = g63Var.b;
-        g63Var.d = new j23(xt5Var2, (byte) 1);
-        w19 a = qr3.a(new k49(g63Var.d, qr3.a(new bn3((Object) xt5Var2, (byte) 2)), (byte) 5));
-        g63Var.e = a;
-        hsi hsiVar = new hsi((byte) 26);
-        xt5 xt5Var3 = g63Var.b;
-        c27 c27Var = new c27(xt5Var3, a, hsiVar, false, (byte) 16);
-        w19 w19Var = g63Var.a;
-        w19 w19Var2 = g63Var.c;
-        g63Var.f = qr3.a(new c27(new hm2(w19Var, w19Var2, c27Var, a, a, (byte) 4), new er2(xt5Var3, w19Var2, a, c27Var, w19Var, a, a), new r7g(w19Var, a, c27Var, a, false), false, (byte) 25));
-        return g63Var;
+    }
+
+    @Override // ns4
+    public final Object invoke(Object obj) {
+        byte b = this.a;
+        egf egfVar = egf.a;
+        iw2 iw2Var = (iw2) obj;
+        switch (b) {
+        }
+        return ((f63) create(iw2Var)).invokeSuspend(egfVar);
+    }
+
+    @Override // hh0
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.c;
+        dx2 dx2Var = dx2.a;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                egf egfVar = egf.a;
+                if (z) {
+                    if (z) {
+                        d8i.b(obj);
+                        return egfVar;
+                    }
+                    fce.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                d8i.b(obj);
+                gha ghaVar = (gha) obj2;
+                this.b = true;
+                SharedPreferences.Editor edit = ((SharedPreferences) ghaVar.e.getValue()).edit();
+                LinkedHashSet linkedHashSet = ghaVar.f;
+                if (linkedHashSet == null) {
+                    edit.clear();
+                } else {
+                    Iterator it = linkedHashSet.iterator();
+                    while (it.hasNext()) {
+                        edit.remove((String) it.next());
+                    }
+                }
+                if (!edit.commit()) {
+                    ld6.o("Unable to delete migrated keys from SharedPreferences.");
+                    return null;
+                }
+                if (((SharedPreferences) ghaVar.e.getValue()).getAll().isEmpty()) {
+                    Context context = ghaVar.c;
+                    String str = ghaVar.d;
+                    if (Build.VERSION.SDK_INT >= 24) {
+                        eha.a(context, str);
+                    } else {
+                        File file = new File(new File(context.getApplicationInfo().dataDir, "shared_prefs"), str.concat(".xml"));
+                        File file2 = new File(file.getPath() + ".bak");
+                        file.delete();
+                        file2.delete();
+                    }
+                }
+                if (linkedHashSet != null) {
+                    linkedHashSet.clear();
+                }
+                if (egfVar == dx2Var) {
+                    return dx2Var;
+                }
+                return egfVar;
+            default:
+                boolean z2 = this.b;
+                if (!z2) {
+                    d8i.b(obj);
+                    this.b = true;
+                    Object invoke = ((s73) obj2).invoke(this);
+                    return invoke == dx2Var ? dx2Var : invoke;
+                }
+                if (z2) {
+                    d8i.b(obj);
+                    return obj;
+                }
+                fce.b("call to 'resume' before 'invoke' with coroutine");
+                return null;
+        }
     }
 }

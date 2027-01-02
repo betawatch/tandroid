@@ -1,18 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class lqh implements lw7 {
-    public static final lqh a = new lqh();
-    public static final hd4 b = new hd4("maxLabels", c50.o(emg.j(yxg.class, new rwg(1))));
-    public static final hd4 c = new hd4("confidenceThreshold", c50.o(emg.j(yxg.class, new rwg(2))));
-    public static final hd4 d = new hd4("customLocalModelOptions", c50.o(emg.j(yxg.class, new rwg(3))));
+public abstract class lqh {
+    public static sw2 a(sw2 sw2Var, tw2 tw2Var) {
+        tw2Var.getClass();
+        if (mt5.a(sw2Var.getKey(), tw2Var)) {
+            return sw2Var;
+        }
+        return null;
+    }
 
-    @Override // u44
-    public final void a(Object obj, Object obj2) {
-        mw7 mw7Var = (mw7) obj2;
-        mw7Var.a(b, null);
-        mw7Var.a(c, ((sai) obj).a);
-        mw7Var.a(d, null);
+    public static uw2 b(sw2 sw2Var, tw2 tw2Var) {
+        tw2Var.getClass();
+        return mt5.a(sw2Var.getKey(), tw2Var) ? j24.a : sw2Var;
+    }
+
+    public static uw2 c(sw2 sw2Var, uw2 uw2Var) {
+        uw2Var.getClass();
+        return uw2Var == j24.a ? sw2Var : (uw2) uw2Var.fold(sw2Var, new km2((byte) 1));
     }
 }

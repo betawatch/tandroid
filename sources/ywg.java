@@ -1,23 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ywg implements Runnable {
-    public final f2h a;
-    public final l0h b;
-
-    public ywg(f2h f2hVar, l0h l0hVar) {
-        this.a = f2hVar;
-        this.b = l0hVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        if (this.a.a == this) {
-            l0h l0hVar = this.b;
-            if (oxg.h.f(this.a, this, f2h.h(l0hVar))) {
-                f2h.j(this.a);
-            }
-        }
-    }
+public final class ywg extends xji {
+    public static final AtomicReferenceFieldUpdater a = AtomicReferenceFieldUpdater.newUpdater(bxg.class, Thread.class, "a");
+    public static final AtomicReferenceFieldUpdater b = AtomicReferenceFieldUpdater.newUpdater(bxg.class, bxg.class, "b");
+    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(hxg.class, bxg.class, "c");
+    public static final AtomicReferenceFieldUpdater d = AtomicReferenceFieldUpdater.newUpdater(hxg.class, twg.class, "b");
+    public static final AtomicReferenceFieldUpdater e = AtomicReferenceFieldUpdater.newUpdater(hxg.class, Object.class, "a");
 }

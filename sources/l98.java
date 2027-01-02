@@ -1,19 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class l98 extends h5a {
-    public final /* synthetic */ o98 e;
+import android.os.Bundle;
+import j$.util.Objects;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l98(o98 o98Var, k98 k98Var) {
-        super(k98Var);
-        this.e = o98Var;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class l98 extends e49 {
+    public static final String c;
+    public final float b;
+
+    static {
+        String str = ojf.a;
+        c = "1";
     }
 
-    @Override // h5a, android.widget.PopupWindow
-    public final void dismiss() {
-        super.dismiss();
-        this.e.s0 = null;
+    public l98(float f) {
+        d7i.e("percent must be in the range of [0, 100]", f >= 0.0f && f <= 100.0f);
+        this.b = f;
+    }
+
+    @Override // e49
+    public final boolean b() {
+        return this.b != -1.0f;
+    }
+
+    @Override // e49
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(e49.a, 1);
+        bundle.putFloat(c, this.b);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof l98) {
+            return this.b == ((l98) obj).b;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Float.valueOf(this.b));
+    }
+
+    public l98() {
+        this.b = -1.0f;
     }
 }

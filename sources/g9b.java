@@ -1,108 +1,150 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.SurfaceView;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class g9b {
-    public final int a;
-    public final fe b;
-    public final g65 c;
-    public int d;
-    public int e;
-    public final tm f;
-    public final tm g;
-    public boolean h;
-    public wf7 i;
-    public int j;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class g9b extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ v9b b;
 
-    public g9b(View view) {
-        fe feVar = new fe(view, (byte) 5);
-        this.a = zhf.w0;
-        this.b = feVar;
-        t43 t43Var = t43.h;
-        this.f = new tm(feVar, 350L, t43Var);
-        this.g = new tm(feVar, 350L, t43Var);
-        g65 g65Var = new g65();
-        this.c = g65Var;
-        g65Var.a = true;
-        g65Var.b = true;
-        b(false);
-        float O = pm.O(2.0f);
-        Paint paint = g65Var.c;
-        paint.setStrokeWidth(O);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
+    public /* synthetic */ g9b(v9b v9bVar, byte b) {
+        this.a = b;
+        this.b = v9bVar;
     }
 
-    public final Paint a(RectF rectF) {
-        int m;
-        int n;
-        int i = this.j;
-        int i2 = bwe.b;
-        tm tmVar = this.g;
-        tm tmVar2 = this.f;
-        if (i != i2) {
-            this.j = i2;
-            try {
-                if (this.h) {
-                    m = ave.v0(null, ave.Qk, false);
-                    n = ave.v0(null, ave.Rk, false);
-                } else {
-                    wf7 wf7Var = this.i;
-                    if (wf7Var != null) {
-                        m = wf7Var.m(ave.I.o());
-                        n = this.i.n(ave.I.o());
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        f98 x;
+        r39 r39Var;
+        byte b = this.a;
+        v9b v9bVar = this.b;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                s9b s9bVar = v9bVar.w0;
+                l9b l9bVar = v9bVar.w;
+                if (l9bVar != null) {
+                    l9bVar.a(true);
+                }
+                v9bVar.l();
+                v9bVar.M0.e();
+                ef9 ef9Var = v9bVar.x1;
+                if (ef9Var != null) {
+                    ef9Var.b();
+                    pm.F2(v9bVar.x1);
+                    v9bVar.x1 = null;
+                }
+                ImageReceiver imageReceiver = s9bVar.b;
+                if (imageReceiver != null) {
+                    imageReceiver.t0(true, true);
+                    s9bVar.b = null;
+                }
+                ImageReceiver imageReceiver2 = s9bVar.c;
+                if (imageReceiver2 != null) {
+                    imageReceiver2.setAlpha(1.0f);
+                    s9bVar.c.t0(true, true);
+                }
+                if (s9bVar.d != null && (x = v9bVar.x()) != null && (r39Var = x.S0.d) != null) {
+                    r39 r39Var2 = s9bVar.d;
+                    r39Var2.getClass();
+                    r39Var2.c = r39Var.c;
+                    r39Var2.f = r39Var.f;
+                    r39Var2.b = r39Var.b;
+                    r39Var2.a = System.currentTimeMillis();
+                    r39Var2.c();
+                }
+                x40 x40Var = v9bVar.J0;
+                if (x40Var != null) {
+                    x40Var.m();
+                }
+                SurfaceView surfaceView = v9bVar.G0;
+                byte b3 = 4;
+                if (surfaceView != null) {
+                    surfaceView.setVisibility(4);
+                }
+                v9bVar.M();
+                try {
+                    pm.h3(new x7b(this, b3));
+                } catch (Exception unused) {
+                }
+                v9bVar.q0 = false;
+                v9bVar.d = false;
+                p88 p88Var = v9bVar.r1;
+                if (p88Var != null) {
+                    p88Var.run();
+                    v9bVar.r1 = null;
+                    break;
+                }
+                break;
+            case 1:
+                v9bVar.L = null;
+                v9bVar.d0 = 0.0f;
+                v9bVar.h0 = 0.0f;
+                m9b m9bVar = v9bVar.r0;
+                f98 currentPeerView = m9bVar != null ? m9bVar.getCurrentPeerView() : null;
+                if (currentPeerView != null) {
+                    currentPeerView.invalidate();
+                    break;
+                }
+                break;
+            default:
+                s9b s9bVar2 = v9bVar.w0;
+                v9bVar.Y = 1.0f;
+                v9bVar.l();
+                v9b.A1 = false;
+                l9b l9bVar2 = v9bVar.w;
+                if (l9bVar2 != null) {
+                    l9bVar2.a(true);
+                }
+                k9b k9bVar = v9bVar.s;
+                if (k9bVar != null) {
+                    k9bVar.invalidate();
+                }
+                ImageReceiver imageReceiver3 = s9bVar2.b;
+                if (imageReceiver3 != null && !v9bVar.d) {
+                    imageReceiver3.t0(true, true);
+                    s9bVar2.b = null;
+                }
+                ImageReceiver imageReceiver4 = s9bVar2.c;
+                if (imageReceiver4 != null && !v9bVar.d) {
+                    imageReceiver4.setAlpha(1.0f);
+                    s9bVar2.c.t0(true, true);
+                    s9bVar2.c = null;
+                }
+                f98 x2 = v9bVar.x();
+                if (x2 != null) {
+                    x2.W0(false);
+                }
+                gb6 gb6Var = v9bVar.E0;
+                if (gb6Var != null) {
+                    gb6Var.F((1.0f - v9bVar.Z) * v9bVar.Y);
+                }
+                if (v9bVar.z1) {
+                    v9bVar.z1 = false;
+                    v9bVar.n();
+                    pm.i3(new p88(v9bVar, b2), 30L);
+                } else if (!yda.S) {
+                    if (v9bVar.x1 == null && v9bVar.w != null) {
+                        ef9 ef9Var2 = new ef9(v9bVar.w.getContext(), v9bVar.s);
+                        v9bVar.x1 = ef9Var2;
+                        ef9Var2.setAlpha(0.0f);
+                        v9bVar.w.addView(v9bVar.x1);
                     }
+                    ef9 ef9Var3 = v9bVar.x1;
+                    if (ef9Var3 != null) {
+                        ef9Var3.setOnClickListener(new baa(this, (byte) 23));
+                        v9bVar.x1.animate().alpha(1.0f).setDuration(150L).setListener(new o9b(this, b2)).start();
+                    }
+                    yda.H(true);
                 }
-                if (m != this.d || n != this.e) {
-                    this.d = m;
-                    this.e = n;
-                    tmVar2.a(m, true);
-                    tmVar.a(n, true);
-                }
-            } catch (Exception e) {
-                qe4.g(e, true);
-            }
-        }
-        int a = tmVar2.a(this.d, false);
-        int a2 = tmVar.a(this.e, false);
-        g65 g65Var = this.c;
-        g65Var.d(a, a2, 0, 0);
-        g65Var.b(rectF.left, rectF.top, rectF.right, rectF.bottom);
-        return g65Var.c;
-    }
-
-    public final void b(boolean z) {
-        this.h = true;
-        this.i = null;
-        this.j = bwe.b;
-        d(ave.v0(null, ave.Qk, false), ave.v0(null, ave.Rk, false), z);
-    }
-
-    public final void c(wf7 wf7Var, boolean z) {
-        this.i = wf7Var;
-        this.j = bwe.b;
-        if (wf7Var == null) {
-            b(z);
-        } else {
-            this.h = false;
-            d(wf7Var.m(ave.I.o()), wf7Var.n(ave.I.o()), z);
-        }
-    }
-
-    public final void d(int i, int i2, boolean z) {
-        this.d = i;
-        this.e = i2;
-        if (!z) {
-            this.f.a(i, true);
-            this.g.a(i2, true);
-        }
-        fe feVar = this.b;
-        if (feVar != null) {
-            feVar.run();
+                v9bVar.U();
+                v9bVar.M0.e();
+                break;
         }
     }
 }

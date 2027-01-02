@@ -1,56 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class yeh extends w0i {
-    private static final yeh zzj;
-    private static volatile m9i zzk;
+public final class yeh extends p0i {
+    private static final yeh zzf;
+    private static volatile g9i zzg;
     private int zzc;
-    private float zzd;
-    private float zze;
-    private float zzf;
-    private float zzg;
-    private float zzh;
-    private float zzi;
+    private long zzd;
+    private long zze;
 
     static {
         yeh yehVar = new yeh();
-        zzj = yehVar;
-        w0i.g(yeh.class, yehVar);
+        zzf = yehVar;
+        p0i.g(yeh.class, yehVar);
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, m9i] */
-    @Override // w0i
+    /* JADX WARN: Type inference failed for: r2v12, types: [g9i, java.lang.Object] */
+    @Override // p0i
     public final Object d(int i) {
-        m9i m9iVar;
-        switch (xfh.a[i - 1]) {
+        g9i g9iVar;
+        switch (qfh.a[i - 1]) {
             case 1:
                 return new yeh();
             case 2:
-                return new leh(zzj);
+                return new eeh(zzf);
             case 3:
-                return new bai(zzj, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001ခ\u0000\u0002ခ\u0001\u0003ခ\u0002\u0004ခ\u0003\u0005ခ\u0004\u0006ခ\u0005", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
+                return new v9i(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဂ\u0000\u0002ဂ\u0001", new Object[]{"zzc", "zzd", "zze"});
             case 4:
-                return zzj;
+                return zzf;
             case 5:
-                m9i m9iVar2 = zzk;
-                if (m9iVar2 != null) {
-                    return m9iVar2;
+                g9i g9iVar2 = zzg;
+                if (g9iVar2 != null) {
+                    return g9iVar2;
                 }
                 synchronized (yeh.class) {
-                    m9i m9iVar3 = zzk;
-                    m9iVar = m9iVar3;
-                    if (m9iVar3 == null) {
-                        ?? r0iVar = new r0i();
-                        zzk = r0iVar;
-                        m9iVar = r0iVar;
+                    g9i g9iVar3 = zzg;
+                    g9iVar = g9iVar3;
+                    if (g9iVar3 == null) {
+                        ?? k0iVar = new k0i();
+                        zzg = k0iVar;
+                        g9iVar = k0iVar;
                     }
                 }
-                return m9iVar;
+                return g9iVar;
             case 6:
                 return (byte) 1;
             default:
-                scg.a();
+                tag.b();
             case 7:
                 return null;
         }

@@ -1,29 +1,44 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class xnb extends tnb {
-    public int new_value;
-    public int prev_value;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public abstract class xnb extends TLObject {
+    public long admin_id;
+    public long chat_id;
+    public ArrayList<qnb> participants = new ArrayList<>();
+    public qnb self_participant;
+    public int version;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "channelAdminLogEventActionChangeColor";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.prev_value = inputSerializedData.readInt32(z);
-        this.new_value = inputSerializedData.readInt32(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1009460347);
-        outputSerializedData.writeInt32(this.prev_value);
-        outputSerializedData.writeInt32(this.new_value);
+    public static xnb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject znbVar;
+        switch (i) {
+            case -2023500831:
+                znbVar = new znb();
+                break;
+            case -57668565:
+                znbVar = new aob((byte) 0);
+                break;
+            case 265468810:
+                znbVar = new aob((byte) 1);
+                break;
+            case ynb.constructor /* 1018991608 */:
+                znbVar = new ynb();
+                break;
+            case 1061556205:
+                znbVar = new bob();
+                break;
+            case TLRPC.TL_chatParticipants_old.constructor /* 2017571861 */:
+                znbVar = new TLRPC.TL_chatParticipants_old();
+                break;
+            default:
+                znbVar = null;
+                break;
+        }
+        return (xnb) TLObject.TLdeserialize("ChatParticipants", znbVar, inputSerializedData, i, z);
     }
 }

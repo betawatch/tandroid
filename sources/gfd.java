@@ -1,30 +1,31 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class gfd extends TLObject {
-    public int expires;
-    public String nonce;
+public final class gfd extends ffd {
+    public long hash;
+    public ArrayList<dsb> ringtones;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "account.simBindNonce";
+        return "account.savedRingtones";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.nonce = inputSerializedData.readString(z);
-        this.expires = inputSerializedData.readInt32(z);
+        this.hash = inputSerializedData.readInt64(z);
+        this.ringtones = Vector.deserialize(inputSerializedData, new fce((byte) 19), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-531519848);
-        outputSerializedData.writeString(this.nonce);
-        outputSerializedData.writeInt32(this.expires);
+        outputSerializedData.writeInt32(-1041683259);
+        outputSerializedData.writeInt64(this.hash);
+        Vector.serialize(outputSerializedData, this.ringtones);
     }
 }

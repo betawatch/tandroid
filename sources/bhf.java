@@ -1,122 +1,64 @@
 // default package
 
+import java.lang.reflect.Field;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class bhf extends dhf {
-    public final /* synthetic */ byte b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ bhf(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
-    }
-
-    @Override // dhf
-    public final boolean a(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (ehf.g) {
-                    break;
-                } else if (((byte) ((ehf.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & ws7.d4)) != 0) {
-                }
-                break;
-            default:
-                if (ehf.g) {
-                    break;
-                } else if (((byte) ((ehf.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & ws7.d4)) != 0) {
-                }
-                break;
+public final class bhf extends chf {
+    @Override // chf
+    public final boolean h() {
+        if (!super.h()) {
+            return false;
         }
-        return ehf.e(j, obj);
-    }
-
-    @Override // dhf
-    public final double b(long j, Object obj) {
-        switch (this.b) {
-        }
-        return Double.longBitsToDouble(this.a.getLong(obj, j));
-    }
-
-    @Override // dhf
-    public final float c(long j, Object obj) {
-        switch (this.b) {
-        }
-        return Float.intBitsToFloat(this.a.getInt(obj, j));
-    }
-
-    @Override // dhf
-    public final void d(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (!ehf.g) {
-                    ehf.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    ehf.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-            default:
-                if (!ehf.g) {
-                    ehf.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    ehf.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
+        try {
+            Class<?> cls = this.a.getClass();
+            Class<?> cls2 = Long.TYPE;
+            cls.getMethod("getByte", Object.class, cls2);
+            cls.getMethod("putByte", Object.class, cls2, Byte.TYPE);
+            cls.getMethod("getBoolean", Object.class, cls2);
+            cls.getMethod("putBoolean", Object.class, cls2, Boolean.TYPE);
+            cls.getMethod("getFloat", Object.class, cls2);
+            cls.getMethod("putFloat", Object.class, cls2, Float.TYPE);
+            cls.getMethod("getDouble", Object.class, cls2);
+            cls.getMethod("putDouble", Object.class, cls2, Double.TYPE);
+            return true;
+        } catch (Throwable th) {
+            dhf.i(th);
+            return false;
         }
     }
 
-    @Override // dhf
-    public final void e(long j, Object obj, byte b) {
-        switch (this.b) {
-            case 0:
-                if (!ehf.g) {
-                    ehf.l(j, obj, b);
-                    break;
-                } else {
-                    ehf.k(j, obj, b);
-                    break;
-                }
-            default:
-                if (!ehf.g) {
-                    ehf.l(j, obj, b);
-                    break;
-                } else {
-                    ehf.k(j, obj, b);
-                    break;
-                }
-        }
-    }
-
-    @Override // dhf
-    public final void f(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-        }
-    }
-
-    @Override // dhf
-    public final void g(Object obj, long j, float f) {
-        switch (this.b) {
-            case 0:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-            default:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-        }
-    }
-
-    @Override // dhf
+    @Override // chf
     public final boolean i() {
-        byte b = this.b;
+        Unsafe unsafe = this.a;
+        if (unsafe != null) {
+            try {
+                Class<?> cls = unsafe.getClass();
+                cls.getMethod("objectFieldOffset", Field.class);
+                Class<?> cls2 = Long.TYPE;
+                cls.getMethod("getLong", Object.class, cls2);
+                if (dhf.c() != null) {
+                    try {
+                        Class<?> cls3 = unsafe.getClass();
+                        cls3.getMethod("getByte", cls2);
+                        cls3.getMethod("putByte", cls2, Byte.TYPE);
+                        cls3.getMethod("getInt", cls2);
+                        cls3.getMethod("putInt", cls2, Integer.TYPE);
+                        cls3.getMethod("getLong", cls2);
+                        cls3.getMethod("putLong", cls2, cls2);
+                        cls3.getMethod("copyMemory", cls2, cls2, cls2);
+                        cls3.getMethod("copyMemory", Object.class, cls2, Object.class, cls2, cls2);
+                        return true;
+                    } catch (Throwable th) {
+                        dhf.i(th);
+                        return false;
+                    }
+                }
+            } catch (Throwable th2) {
+                dhf.i(th2);
+            }
+        }
         return false;
     }
 }

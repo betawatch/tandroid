@@ -1,85 +1,94 @@
 // default package
 
 import android.view.View;
-import android.view.WindowInsets;
-import android.widget.FrameLayout;
 import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ysf implements te, vsf, lx7, cwf {
+public final /* synthetic */ class ysf implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ mtf b;
+    public final /* synthetic */ ktf b;
 
-    public /* synthetic */ ysf(mtf mtfVar, byte b) {
+    public /* synthetic */ ysf(ktf ktfVar, byte b) {
         this.a = b;
-        this.b = mtfVar;
+        this.b = ktfVar;
     }
 
-    @Override // lx7
-    public final qbg V0(View view, qbg qbgVar) {
-        WindowInsets g = qbgVar.g();
-        mtf mtfVar = this.b;
-        mtfVar.u0 = g;
-        ((FrameLayout.LayoutParams) mtfVar.m0.getLayoutParams()).bottomMargin = mtfVar.u0.getSystemWindowInsetBottom();
-        ((FrameLayout.LayoutParams) mtfVar.i0.getLayoutParams()).bottomMargin = mtfVar.u0.getSystemWindowInsetBottom();
-        ((FrameLayout.LayoutParams) mtfVar.L.getLayoutParams()).topMargin = mtfVar.u0.getSystemWindowInsetTop();
-        ((FrameLayout.LayoutParams) mtfVar.M.getLayoutParams()).topMargin = mtfVar.u0.getSystemWindowInsetTop();
-        ((FrameLayout.LayoutParams) mtfVar.O.getLayoutParams()).topMargin = mtfVar.u0.getSystemWindowInsetTop() + pm.M(56.0f);
-        ((FrameLayout.LayoutParams) mtfVar.b0.getLayoutParams()).topMargin = mtfVar.u0.getSystemWindowInsetTop() + pm.M(135.0f);
-        ((FrameLayout.LayoutParams) mtfVar.R.getLayoutParams()).topMargin = mtfVar.u0.getSystemWindowInsetTop() + pm.M(17.0f);
-        ((FrameLayout.LayoutParams) mtfVar.H.getLayoutParams()).topMargin = mtfVar.u0.getSystemWindowInsetTop() + pm.M(93.0f);
-        ((FrameLayout.LayoutParams) mtfVar.S.getLayoutParams()).topMargin = mtfVar.u0.getSystemWindowInsetTop();
-        ((FrameLayout.LayoutParams) mtfVar.V.getLayoutParams()).topMargin = mtfVar.u0.getSystemWindowInsetTop() + pm.M(118.0f);
-        ((FrameLayout.LayoutParams) mtfVar.U.getLayoutParams()).topMargin = mtfVar.u0.getSystemWindowInsetTop() + pm.M(380.0f);
-        ((FrameLayout.LayoutParams) mtfVar.d0.getLayoutParams()).bottomMargin = mtfVar.u0.getSystemWindowInsetBottom();
-        ((FrameLayout.LayoutParams) mtfVar.P0.getLayoutParams()).bottomMargin = mtfVar.u0.getSystemWindowInsetBottom();
-        mtfVar.c0.setInsets(mtfVar.u0);
-        mtfVar.d0.setInsets(mtfVar.u0);
-        mtfVar.s.requestLayout();
-        itf itfVar = mtfVar.r0;
-        if (itfVar != null) {
-            itfVar.setBottomPadding(mtfVar.u0.getSystemWindowInsetBottom());
-        }
-        return qbg.b;
-    }
-
-    @Override // cwf
-    public final void b(dwf dwfVar) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        VoIPService sharedInstance;
         byte b = this.a;
-        mtf mtfVar = this.b;
+        int i = 1;
+        ktf ktfVar = this.b;
         switch (b) {
-            case 4:
-                VoIPService sharedInstance = VoIPService.getSharedInstance();
-                if (sharedInstance != null) {
-                    pm.r(mtfVar.V0);
-                    mtfVar.U0 = false;
-                    boolean isMicMute = sharedInstance.isMicMute();
-                    boolean z = !isMicMute;
-                    if (mtfVar.z0.isTouchExplorationEnabled()) {
-                        dwfVar.announceForAccessibility(rf6.M0(!isMicMute ? 2131754724 : 2131754723, null));
+            case 0:
+                if (VoIPService.getSharedInstance() != null) {
+                    pm.r(ktfVar.V0);
+                    ktfVar.U0 = false;
+                    VoIPService.getSharedInstance().hangUp();
+                    break;
+                }
+                break;
+            case 1:
+                if (ktfVar.q0 && ktfVar.p0 && System.currentTimeMillis() - ktfVar.N0 > 500) {
+                    pm.r(ktfVar.V0);
+                    ktfVar.U0 = false;
+                    ktfVar.N0 = System.currentTimeMillis();
+                    ktfVar.d0.setRelativePosition(ktfVar.c0);
+                    ktfVar.e0 = true;
+                    ktfVar.K0 = true;
+                    ktfVar.t0 = ktfVar.s0;
+                    ktfVar.y();
+                    break;
+                }
+                break;
+            case 2:
+                if (ktfVar.K0 && System.currentTimeMillis() - ktfVar.N0 > 500) {
+                    pm.r(ktfVar.V0);
+                    ktfVar.U0 = false;
+                    ktfVar.N0 = System.currentTimeMillis();
+                    ktfVar.c0.setRelativePosition(ktfVar.d0);
+                    ktfVar.e0 = false;
+                    ktfVar.K0 = false;
+                    ktfVar.t0 = ktfVar.s0;
+                    ktfVar.y();
+                    break;
+                }
+                break;
+            case 3:
+                if (System.currentTimeMillis() - ktfVar.N0 >= 500) {
+                    ktfVar.N0 = System.currentTimeMillis();
+                    boolean z = ktfVar.F0;
+                    if (!z && ktfVar.E0) {
+                        ktfVar.c(!z);
+                        break;
                     }
-                    sharedInstance.setMicMute(z, false, true);
-                    mtfVar.t0 = mtfVar.s0;
-                    mtfVar.y();
+                }
+                break;
+            case 4:
+                if (System.currentTimeMillis() - ktfVar.N0 >= 500) {
+                    ktfVar.N0 = System.currentTimeMillis();
+                    if (ktfVar.E0) {
+                        ktfVar.c(!ktfVar.F0);
+                        break;
+                    }
+                }
+                break;
+            case 5:
+                if (ktfVar.O.getTag() != null && (sharedInstance = VoIPService.getSharedInstance()) != null) {
+                    ktfVar.s();
+                    if (sharedInstance.isBluetoothOn()) {
+                        i = 2;
+                    } else if (sharedInstance.isSpeakerphoneOn()) {
+                        i = 0;
+                    }
+                    sharedInstance.toggleSpeakerphoneOrShowRouteSheet(ktfVar.b, false, Integer.valueOf(i));
                     break;
                 }
                 break;
             default:
-                pm.r(mtfVar.V0);
-                mtfVar.U0 = false;
-                if (mtfVar.b.checkSelfPermission("android.permission.CAMERA") == 0) {
-                    mtfVar.t();
-                    break;
-                } else {
-                    mtfVar.b.requestPermissions(new String[]{"android.permission.CAMERA"}, ws7.m1);
-                    break;
-                }
+                ktfVar.g();
+                break;
         }
-    }
-
-    @Override // te
-    public final void q(bf bfVar, int i) {
-        this.b.x0.b();
     }
 }

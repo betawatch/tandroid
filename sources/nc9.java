@@ -1,115 +1,74 @@
 // default package
 
-import android.graphics.PointF;
-import android.util.Log;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class nc9 {
-    public int a = -1;
-    public RecyclerView b;
-    public cc9 c;
-    public boolean d;
-    public boolean e;
-    public View f;
-    public final mc9 g;
-    public boolean h;
+public final class nc9 extends pc9 implements r53 {
+    public final az9 f;
 
-    public nc9() {
-        mc9 mc9Var = new mc9();
-        mc9Var.d = -1;
-        mc9Var.f = false;
-        mc9Var.g = 0;
-        mc9Var.a = 0;
-        mc9Var.b = 0;
-        mc9Var.c = TLObject.FLAG_31;
-        mc9Var.e = null;
-        this.g = mc9Var;
+    public nc9(wo4 wo4Var, xp5 xp5Var, az9 az9Var, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+        super(wo4Var, xp5Var, az9Var, arrayList, arrayList2, arrayList3);
+        this.f = az9Var;
     }
 
-    public static void b(PointF pointF) {
-        float f = pointF.x;
-        float f2 = pointF.y;
-        float sqrt = (float) Math.sqrt((f2 * f2) + (f * f));
-        pointF.x /= sqrt;
-        pointF.y /= sqrt;
+    @Override // r53
+    public final long T(long j, long j2) {
+        return this.f.g(j, j2);
     }
 
-    public PointF a(int i) {
-        cc9 cc9Var = this.c;
-        if (cc9Var instanceof l86) {
-            return ((l86) cc9Var).D0(i);
-        }
-        Log.w("RecyclerView", "You should override computeScrollVectorForPosition when the LayoutManager does not implement " + l86.class.getCanonicalName());
-        return null;
+    @Override // r53
+    public final long c(long j) {
+        return this.f.h(j);
     }
 
-    public final void c(int i, int i2) {
-        PointF a;
-        RecyclerView recyclerView = this.b;
-        if (this.a == -1 || recyclerView == null) {
-            h();
-        }
-        if (this.d && this.f == null && this.c != null && (a = a(this.a)) != null) {
-            float f = a.x;
-            if (f != 0.0f || a.y != 0.0f) {
-                recyclerView.A0((int) Math.signum(f), (int) Math.signum(a.y), null);
-            }
-        }
-        this.d = false;
-        View view = this.f;
-        mc9 mc9Var = this.g;
-        if (view != null) {
-            this.b.getClass();
-            if (RecyclerView.V(view) == this.a) {
-                View view2 = this.f;
-                oc9 oc9Var = recyclerView.y0;
-                g(view2, mc9Var);
-                mc9Var.a(recyclerView);
-                h();
-            } else {
-                Log.e("RecyclerView", "Passed over target position while smooth scrolling.");
-                this.f = null;
-            }
-        }
-        if (this.e) {
-            oc9 oc9Var2 = recyclerView.y0;
-            d(i, i2, mc9Var);
-            boolean z = mc9Var.d >= 0;
-            mc9Var.a(recyclerView);
-            if (z && this.e) {
-                this.d = true;
-                recyclerView.v0.a();
-            }
-        }
+    @Override // r53
+    public final boolean e0() {
+        return this.f.j();
     }
 
-    public abstract void d(int i, int i2, mc9 mc9Var);
-
-    public abstract void f();
-
-    public abstract void g(View view, mc9 mc9Var);
-
-    public final void h() {
-        if (this.e) {
-            this.e = false;
-            f();
-            this.b.y0.a = -1;
-            this.f = null;
-            this.a = -1;
-            this.d = false;
-            cc9 cc9Var = this.c;
-            if (cc9Var.e == this) {
-                cc9Var.e = null;
-            }
-            this.c = null;
-            this.b = null;
-        }
+    @Override // r53
+    public final long g0() {
+        return this.f.d;
     }
 
-    public void e() {
+    @Override // r53
+    public final long h0(long j) {
+        return this.f.e(j);
+    }
+
+    @Override // r53
+    public final long j0(long j, long j2) {
+        return this.f.c(j, j2);
+    }
+
+    @Override // r53
+    public final long l(long j, long j2) {
+        return this.f.f(j, j2);
+    }
+
+    @Override // r53
+    public final long n(long j, long j2) {
+        return this.f.d(j, j2);
+    }
+
+    @Override // r53
+    public final long p(long j, long j2) {
+        az9 az9Var = this.f;
+        if (az9Var.f != null) {
+            return -9223372036854775807L;
+        }
+        long c = az9Var.c(j, j2) + az9Var.d(j, j2);
+        return (az9Var.f(c, j) + az9Var.h(c)) - az9Var.i;
+    }
+
+    @Override // r53
+    public final z39 s(long j) {
+        return this.f.i(this, j);
+    }
+
+    @Override // pc9
+    public final r53 b() {
+        return this;
     }
 }

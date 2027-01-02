@@ -1,53 +1,47 @@
 // default package
 
-import android.text.SpannableString;
-import android.text.TextUtils;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class gl9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cq9 b;
+public final class gl9 extends yef {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ gl9(cq9 cq9Var, byte b) {
-        this.a = b;
-        this.b = cq9Var;
+    static {
+        yef.h(new gl9());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                this.b.w();
-                break;
-            default:
-                cq9 cq9Var = this.b;
-                cq9Var.K = null;
-                hm0 hm0Var = cq9Var.y;
-                if (hm0Var != null) {
-                    wjc wjcVar = hm0Var.b;
-                    if ((wjcVar instanceof llc) && !TextUtils.isEmpty(((llc) wjcVar).language)) {
-                        String obj = cq9Var.f.getText().toString();
-                        if (!obj.equals(cq9Var.L)) {
-                            hm0 hm0Var2 = cq9Var.y;
-                            String str = ((llc) hm0Var2.b).language;
-                            int i = cq9Var.M + 1;
-                            cq9Var.M = i;
-                            hp2 hp2Var = new hp2(cq9Var, i, hm0Var2, obj, (byte) 6);
-                            fs8 fs8Var = tk2.a;
-                            SpannableString spannableString = new SpannableString(obj);
-                            String b = fs8.b(str);
-                            if (!b.isEmpty() && spannableString.length() != 0) {
-                                tk2.a.e(spannableString.toString(), b, new y72((Object) spannableString, (Object) hp2Var, (byte) 8));
-                                break;
-                            } else {
-                                pm.h3(new sa2(hp2Var, spannableString, (byte) 20));
-                                break;
-                            }
-                        }
-                    }
-                }
-                break;
+    @Override // yef
+    public final void b(View view, zef zefVar, boolean z, jgf jgfVar, ogf ogfVar) {
+        qrc qrcVar;
+        hl9 hl9Var = (hl9) view;
+        em0 em0Var = (em0) zefVar.H;
+        xh9 xh9Var = (xh9) zefVar.I;
+        kg9 kg9Var = hl9Var.r;
+        hl9Var.a = em0Var;
+        hl9Var.s = xh9Var;
+        hl9Var.g(pm.M(16.0f), pm.M(1.0f), pm.M(16.0f), pm.M(8.0f));
+        hl9Var.c(em0Var);
+        if (xh9Var != null) {
+            qrcVar = (qrc) xh9Var.a.x3.get(Long.valueOf(em0Var.t));
+        } else {
+            qrcVar = null;
         }
+        if (String.valueOf(kg9Var.getText()).equals(gqg.l(qrcVar))) {
+            return;
+        }
+        kg9Var.setTextSilently(lw3.m(gqg.r(qrcVar, null, true), kg9Var.getPaint().getFontMetricsInt(), false, null, 0));
+        kg9Var.f();
+    }
+
+    @Override // yef
+    public final View d(Context context, a89 a89Var, int i, ave aveVar) {
+        return new hl9(context, aveVar);
+    }
+
+    @Override // yef
+    public final boolean f() {
+        return false;
     }
 }

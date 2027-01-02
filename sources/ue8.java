@@ -1,101 +1,90 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.view.View;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Bitmap;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ue8 extends FrameLayout {
-    public wf0 a;
-    public FrameLayout b;
-    public xg2 c;
-    public TextView d;
-    public te8 e;
-    public int f;
-    public int h;
+public final class ue8 extends g06 {
+    public boolean X1;
+    public final /* synthetic */ PhotoViewer Y1;
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c.b(ave.Q9, ave.R9, ave.P9);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ue8(PhotoViewer photoViewer, Context context, Activity activity, int i, Bitmap bitmap, Bitmap bitmap2, int i2, ArrayList arrayList, op6 op6Var, lc8 lc8Var, ave aveVar) {
+        super(context, activity, i, bitmap, bitmap2, i2, arrayList, op6Var, lc8Var, aveVar);
+        this.Y1 = photoViewer;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.f + this.h, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.f, TLObject.FLAG_30));
+    @Override // g06
+    public final FrameLayout getCaptionsBulletinContainer() {
+        return this.Y1.i0;
     }
 
-    public void setImage(ds6 ds6Var) {
-        te8 te8Var = this.e;
-        wf0 wf0Var = this.a;
-        Drawable drawable = getResources().getDrawable(R.drawable.nophotos);
-        String str = ds6Var.c;
-        int i = ds6Var.C;
-        if (str != null) {
-            wf0Var.p(str, null, drawable);
-            return;
+    @Override // g06
+    public final long getCaptionsTrimEnd() {
+        zd8 zd8Var = this.Y1.g8;
+        if (zd8Var == null) {
+            return 0L;
         }
-        if (ds6Var.I == null) {
-            wf0Var.setImageDrawable(drawable);
-            return;
-        }
-        wf0Var.s(ds6Var.J, ds6Var.K, true);
-        if (ds6Var.d()) {
-            te8Var.setVisibility(4);
-            setContentDescription(rf6.M0(2131753915, null));
-            StringBuilder n = loa.n(i, "thumb://", ":");
-            n.append(ds6Var.I);
-            wf0Var.p(n.toString(), null, drawable);
-            return;
-        }
-        if (!ds6Var.b) {
-            te8Var.setVisibility(4);
-            setContentDescription(rf6.M0(2131753901, null));
-            StringBuilder n2 = loa.n(i, "thumb://", ":");
-            n2.append(ds6Var.I);
-            wf0Var.p(n2.toString(), null, drawable);
-            return;
-        }
-        te8Var.setVisibility(0);
-        this.d.setText(pm.h0(ds6Var.E, false, false));
-        setContentDescription(rf6.M0(2131753886, null) + ", " + rf6.z(ds6Var.E));
-        wf0Var.p("vthumb://" + i + ":" + ds6Var.I, null, drawable);
+        return (long) (zd8Var.getRightProgress() * r3.A0());
     }
 
-    public void setNum(int i) {
-        this.c.setNum(i);
+    @Override // g06
+    public final long getCaptionsTrimStart() {
+        zd8 zd8Var = this.Y1.g8;
+        if (zd8Var == null) {
+            return 0L;
+        }
+        return (long) (zd8Var.getLeftProgress() * r3.A0());
     }
 
-    public void setImage(hs6 hs6Var) {
-        wf0 wf0Var = this.a;
-        Drawable drawable = getResources().getDrawable(R.drawable.nophotos);
-        TLRPC.PhotoSize photoSize = hs6Var.M;
-        if (photoSize != null) {
-            wf0Var.n(tq5.j(photoSize, hs6Var.K), null, drawable, hs6Var);
-            return;
+    @Override // g06
+    public final File getCaptionsVideoFile() {
+        int i;
+        PhotoViewer photoViewer = this.Y1;
+        if (!photoViewer.v1 || photoViewer.g5 == null || (i = photoViewer.g2) == 1 || i == 11) {
+            return null;
         }
-        TLRPC.PhotoSize photoSize2 = hs6Var.L;
-        if (photoSize2 != null) {
-            wf0Var.n(tq5.j(photoSize2, hs6Var.K), "80_80", drawable, hs6Var);
-            return;
+        return new File(photoViewer.g5);
+    }
+
+    @Override // g06
+    public final long getCaptionsVideoPosition() {
+        aof aofVar = this.Y1.J2;
+        if (aofVar != null) {
+            return aofVar.S();
         }
-        String str = hs6Var.c;
-        if (str != null) {
-            wf0Var.p(str, null, drawable);
-            return;
+        return 0L;
+    }
+
+    @Override // g06
+    public final int getPKeyboardHeight() {
+        bz5 bz5Var = this.Y1.O1;
+        if (bz5Var != null) {
+            return bz5Var.l;
         }
-        String str2 = hs6Var.D;
-        if (str2 != null && str2.length() > 0) {
-            wf0Var.p(hs6Var.D, null, drawable);
-        } else if (z77.k3(hs6Var.J)) {
-            wf0Var.n(tq5.d(le4.y(hs6Var.J.thumbs, ws7.q5, false, null, false), hs6Var.J), null, drawable, hs6Var);
-        } else {
-            wf0Var.setImageDrawable(drawable);
+        return 0;
+    }
+
+    @Override // g06
+    public final void k0(boolean z) {
+        PhotoViewer photoViewer = this.Y1;
+        if (photoViewer.J2 != null) {
+            photoViewer.K2 = false;
+            photoViewer.n();
+            if (z) {
+                photoViewer.J2.f0();
+            } else {
+                if (photoViewer.U0()) {
+                    return;
+                }
+                photoViewer.J2.g0();
+            }
         }
     }
 }

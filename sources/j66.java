@@ -1,120 +1,137 @@
 // default package
 
-import android.util.Log;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.IOException;
-import java.io.InputStream;
-import java.util.Properties;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class j66 {
-    public static final k5 b = new k5("LibraryVersion", "");
-    public static final j66 c = new j66();
-    public final ConcurrentHashMap a = new ConcurrentHashMap();
+public class j66 extends v89 {
+    public final LinearInterpolator i;
+    public final DecelerateInterpolator j;
+    public final float k;
+    public int l;
+    public int m;
+    public final byte n;
+    public final float o;
+    public int p;
 
-    /* JADX WARN: Removed duplicated region for block: B:19:0x00ec  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x00f1  */
+    /* JADX WARN: Multi-variable type inference failed */
+    public j66(Context context, int i) {
+        this.i = new LinearInterpolator();
+        this.j = new DecelerateInterpolator(1.5f);
+        this.l = 0;
+        this.m = 0;
+        this.o = 1.0f;
+        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
+        this.n = i;
+    }
+
+    @Override // v89
+    public final PointF a(int i) {
+        k89 k89Var = this.c;
+        if (k89Var instanceof h66) {
+            return ((h66) k89Var).D0(i);
+        }
+        return null;
+    }
+
+    @Override // v89
+    public final void d(int i, int i2, u89 u89Var) {
+        if (this.b.y.r() == 0) {
+            h();
+            return;
+        }
+        int i3 = this.l;
+        int i4 = i3 - i;
+        if (i3 * i4 <= 0) {
+            i4 = 0;
+        }
+        this.l = i4;
+        int i5 = this.m;
+        int i6 = i5 - i2;
+        int i7 = i5 * i6 > 0 ? i6 : 0;
+        this.m = i7;
+        if (i4 == 0 && i7 == 0) {
+            PointF a = a(this.a);
+            if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
+                u89Var.d = this.a;
+                h();
+            } else {
+                v89.b(a);
+                this.l = (int) (a.x * 10000.0f);
+                this.m = (int) (a.y * 10000.0f);
+                u89Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
+            }
+        }
+    }
+
+    @Override // v89
+    public final void f() {
+        this.m = 0;
+        this.l = 0;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0058, code lost:
+    
+        if (r0 >= 0) goto L18;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0077  */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0088  */
+    @Override // v89
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final String a(String str) {
-        IOException e;
-        String str2;
-        InputStream inputStream;
-        k5 k5Var = b;
-        z6i.g(str, "Please provide a valid libraryName");
-        ConcurrentHashMap concurrentHashMap = this.a;
-        if (concurrentHashMap.containsKey(str)) {
-            return (String) concurrentHashMap.get(str);
-        }
-        Properties properties = new Properties();
-        InputStream inputStream2 = null;
-        r6 = null;
-        String str3 = null;
-        inputStream2 = null;
-        try {
-            try {
-                inputStream = j66.class.getResourceAsStream("/" + str + ".properties");
-            } catch (IOException e2) {
-                e = e2;
-                str2 = null;
+    public final void g(View view, u89 u89Var) {
+        int i;
+        int ceil;
+        k89 k89Var = this.c;
+        if (k89Var != null && k89Var.e()) {
+            l89 l89Var = (l89) view.getLayoutParams();
+            int y = k89.y(view) - ((ViewGroup.MarginLayoutParams) l89Var).topMargin;
+            int v = k89.v(view) + ((ViewGroup.MarginLayoutParams) l89Var).bottomMargin;
+            int B = (k89Var.n - k89Var.B()) - k89Var.E();
+            int i2 = v - y;
+            byte b = this.n;
+            int E = b == 2 ? k89Var.E() + this.p : i2 > B ? 0 : b == 0 ? (B - i2) / 2 : (k89Var.E() + this.p) - pm.M(88.0f);
+            int i3 = i2 + E;
+            i = E - y;
+            if (i <= 0) {
+                i = i3 - v;
             }
-        } catch (Throwable th) {
-            th = th;
-        }
-        try {
-            if (inputStream != null) {
-                properties.load(inputStream);
-                str3 = properties.getProperty("version", null);
-                StringBuilder sb = new StringBuilder(String.valueOf(str).length() + 12 + String.valueOf(str3).length());
-                sb.append(str);
-                sb.append(" version is ");
-                sb.append(str3);
-                String sb2 = sb.toString();
-                if (Log.isLoggable(k5Var.a, 2)) {
-                    String str4 = k5Var.b;
-                    if (str4 != null) {
-                        sb2 = str4.concat(sb2);
-                    }
-                    Log.v("LibraryVersion", sb2);
-                }
+            ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
+            if (ceil <= 0) {
+                u89Var.b(0, -i, Math.max((int) (this.o * 400.0f), ceil), this.j);
+                return;
             } else {
-                StringBuilder sb3 = new StringBuilder(String.valueOf(str).length() + 43);
-                sb3.append("Failed to get app version for libraryName: ");
-                sb3.append(str);
-                String sb4 = sb3.toString();
-                if (Log.isLoggable(k5Var.a, 5)) {
-                    String str5 = k5Var.b;
-                    if (str5 != null) {
-                        sb4 = str5.concat(sb4);
-                    }
-                    Log.w("LibraryVersion", sb4);
-                }
+                i();
+                return;
             }
-        } catch (IOException e3) {
-            e = e3;
-            inputStream2 = inputStream;
-            str2 = null;
-            StringBuilder sb5 = new StringBuilder(String.valueOf(str).length() + 43);
-            sb5.append("Failed to get app version for libraryName: ");
-            sb5.append(str);
-            String sb6 = sb5.toString();
-            if (Log.isLoggable(k5Var.a, 6)) {
-                String str6 = k5Var.b;
-                if (str6 != null) {
-                    sb6 = str6.concat(sb6);
-                }
-                Log.e("LibraryVersion", sb6, e);
-            }
-            InputStream inputStream3 = inputStream2;
-            str3 = str2;
-            inputStream = inputStream3;
-            if (inputStream != null) {
-            }
-            if (str3 == null) {
-            }
-            concurrentHashMap.put(str, str3);
-            return str3;
-        } catch (Throwable th2) {
-            th = th2;
-            inputStream2 = inputStream;
-            if (inputStream2 != null) {
-                wzh.a(inputStream2);
-            }
-            throw th;
         }
-        if (inputStream != null) {
-            wzh.a(inputStream);
+        i = 0;
+        ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
+        if (ceil <= 0) {
         }
-        if (str3 == null) {
-            if (Log.isLoggable(k5Var.a, 3)) {
-                String str7 = k5Var.b;
-                Log.d("LibraryVersion", str7 != null ? str7.concat(".properties file is dropped during release process. Failure to read app version is expected during Google internal testing where locally-built libraries are used") : ".properties file is dropped during release process. Failure to read app version is expected during Google internal testing where locally-built libraries are used");
-            }
-            str3 = "UNKNOWN";
-        }
-        concurrentHashMap.put(str, str3);
-        return str3;
+    }
+
+    @Override // v89
+    public void e() {
+    }
+
+    public void i() {
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public j66(Context context, int i, float f) {
+        this.i = new LinearInterpolator();
+        this.j = new DecelerateInterpolator(1.5f);
+        this.l = 0;
+        this.m = 0;
+        this.o = f;
+        this.k = (25.0f / context.getResources().getDisplayMetrics().densityDpi) * f;
+        this.n = i;
     }
 }

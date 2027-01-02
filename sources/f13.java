@@ -1,31 +1,32 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class f13 extends e4 {
-    public static final Parcelable.Creator<f13> CREATOR = new m41((byte) 10);
-    public final PendingIntent a;
-    public final l13 b;
+public final class f13 implements ny8 {
+    public final /* synthetic */ byte a;
+    public final kg4 b;
 
-    public f13(PendingIntent pendingIntent, l13 l13Var) {
-        this.a = pendingIntent;
-        this.b = l13Var;
-        if (pendingIntent == null && l13Var == null) {
-            qf6.j("pendingIntent or createCredentialResponse must be specified.");
-            throw null;
-        }
+    public /* synthetic */ f13(kg4 kg4Var, byte b) {
+        this.a = b;
+        this.b = kg4Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = o8i.r(parcel, 20293);
-        o8i.k(parcel, 1, this.a, i);
-        o8i.k(parcel, 2, this.b, i);
-        o8i.s(parcel, r);
+    @Override // ny8
+    public final Object get() {
+        byte b = this.a;
+        kg4 kg4Var = this.b;
+        switch (b) {
+            case 0:
+                return new qg2(kg4Var.a, (Object) new sxf(), (Object) new rhf(), (byte) 6);
+            default:
+                String packageName = ((Context) kg4Var.a).getPackageName();
+                if (packageName != null) {
+                    return packageName;
+                }
+                tag.j("Cannot return null from a non-@Nullable @Provides method");
+                return null;
+        }
     }
 }

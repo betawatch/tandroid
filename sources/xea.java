@@ -1,21 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class xea {
-    public final d50 a;
-    public final g20 b;
-    public final long c;
-    public final double d;
-    public final double e;
-    public final int f;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class xea implements xjf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yga b;
 
-    public xea(long j, d50 d50Var, g20 g20Var, double d, double d2, int i) {
-        this.c = j;
-        this.a = d50Var;
-        this.b = g20Var;
-        this.d = d;
-        this.e = d2;
-        this.f = i;
+    public /* synthetic */ xea(yga ygaVar, byte b) {
+        this.a = b;
+        this.b = ygaVar;
+    }
+
+    @Override // xjf
+    public final void a(Object obj) {
+        iy9 iy9Var;
+        byte b = this.a;
+        yga ygaVar = this.b;
+        h3b h3bVar = (h3b) obj;
+        switch (b) {
+            case 0:
+                ygaVar.getClass();
+                iy9Var = new iy9(ygaVar, h3bVar, (byte) 17);
+                break;
+            default:
+                int[] iArr = yga.i2;
+                iy9Var = new iy9(ygaVar, h3bVar, (byte) 17);
+                break;
+        }
+        pm.i3(iy9Var, 100L);
     }
 }

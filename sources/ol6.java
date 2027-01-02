@@ -1,88 +1,36 @@
 // default package
 
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import java.util.concurrent.CancellationException;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ol6 implements ry2, OnSuccessListener, OnFailureListener {
-    public final /* synthetic */ sl6 a;
+public final /* synthetic */ class ol6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ul6 b;
+    public final /* synthetic */ cvb c;
+    public final /* synthetic */ bvb d;
+    public final /* synthetic */ TLObject e;
+    public final /* synthetic */ boolean f;
 
-    public /* synthetic */ ol6(sl6 sl6Var) {
-        this.a = sl6Var;
+    public /* synthetic */ ol6(ul6 ul6Var, cvb cvbVar, bvb bvbVar, TLObject tLObject, boolean z, byte b) {
+        this.a = b;
+        this.b = ul6Var;
+        this.c = cvbVar;
+        this.d = bvbVar;
+        this.e = tLObject;
+        this.f = z;
     }
 
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        int i;
-        sl6 sl6Var = this.a;
-        tl6 tl6Var = sl6Var.n0;
-        if (sl6Var.g0) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                ul6 ul6Var = this.b;
+                ul6Var.getNotificationCenter().d(new ol6(ul6Var, this.c, this.d, this.e, this.f, (byte) 1));
+                break;
+            default:
+                this.b.n0(this.c, this.d, this.e, this.f);
+                break;
         }
-        if (exc instanceof ConnectionsManager.RequestException) {
-            String message = exc.getMessage();
-            if (message != null) {
-                if (message.contains("SESSION_PASSWORD_NEEDED")) {
-                    twd twdVar = new twd();
-                    i = ((e) tl6Var).currentAccount;
-                    ConnectionsManager.getInstance(i).sendRequest(twdVar, new nl6(sl6Var, (byte) 1), 10);
-                    return;
-                }
-                boolean z = n21.a;
-                new j41(tl6Var.d0, null).g0(message, false);
-            }
-        } else if (!(exc instanceof CancellationException)) {
-            qe4.g(exc, true);
-        }
-        if (sl6Var.o()) {
-            sl6Var.t(false);
-        }
-    }
-
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        egd egdVar = (egd) obj;
-        sl6 sl6Var = this.a;
-        tl6 tl6Var = sl6Var.n0;
-        if (sl6Var.g0) {
-            return;
-        }
-        if (!(egdVar instanceof ggd)) {
-            if (egdVar instanceof fgd) {
-                tl6Var.S1((fgd) egdVar, false);
-                return;
-            } else {
-                sl6Var.t(false);
-                return;
-            }
-        }
-        ggd ggdVar = (ggd) egdVar;
-        tl6Var.v0 = ggdVar.sim_check_required;
-        okd okdVar = ggdVar.terms_of_service;
-        if (okdVar != null) {
-            tl6Var.y0 = okdVar;
-        }
-        tl6Var.a2(5, true, os2.m("fromFirebasePhoneNumberVerification", true), false);
-    }
-
-    @Override // ry2
-    public final void v(oy2 oy2Var) {
-        sl6 sl6Var = this.a;
-        sl6Var.O = true;
-        String str = oy2Var.c;
-        sl6Var.a.setText(str);
-        sl6Var.u(str, oy2Var);
-        sl6Var.J = oy2Var;
-        sl6Var.I = (byte) 0;
-        sl6Var.O = false;
-        gg7.g1().edit().putString("phone_code_last_matched_" + oy2Var.c, oy2Var.d).apply();
-        pm.i3(new jl6(sl6Var, (byte) 4), 300L);
-        ql6 ql6Var = sl6Var.b;
-        ql6Var.requestFocus();
-        ql6Var.setSelection(ql6Var.length());
     }
 }

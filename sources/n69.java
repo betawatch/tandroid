@@ -1,84 +1,39 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
 import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class n69 extends Drawable {
-    public final View a;
-    public final Paint b;
-    private final Path c;
-    public int d;
-    public boolean e;
-    public final un f;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class n69 extends yef {
+    public static final /* synthetic */ int b = 0;
 
-    public n69(View view) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Path path = new Path();
-        this.c = path;
-        this.d = ws7.d4;
-        this.a = view;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(pm.M(1.0f));
-        this.f = new un(view, 0L, 350L, t43.h);
-        float O = pm.O(4.66f);
-        float O2 = pm.O(2.16f);
-        path.rewind();
-        path.moveTo(O / 2.0f, 0.0f);
-        float f = (-O) / 2.0f;
-        path.lineTo(f, 0.0f);
-        float f2 = f + O2;
-        path.lineTo(f2, -O2);
-        path.moveTo(f, 0.0f);
-        path.lineTo(f2, O2);
+    static {
+        yef.h(new n69());
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int centerX = getBounds().centerX();
-        int centerY = getBounds().centerY();
-        float e = this.f.e(this.e);
-        float O = pm.O(2.51f);
-        canvas.save();
-        canvas.translate(centerX, centerY);
-        canvas.save();
-        canvas.translate(O, O);
-        canvas.rotate(45.0f);
-        canvas.scale(pm.V1(-1.0f, 1.0f, e), 1.0f);
-        Path path = this.c;
-        Paint paint = this.b;
-        canvas.drawPath(path, paint);
-        canvas.restore();
-        canvas.save();
-        float f = -O;
-        canvas.translate(f, f);
-        canvas.rotate(225.0f);
-        canvas.scale(pm.V1(-1.0f, 1.0f, e), 1.0f);
-        canvas.drawPath(this.c, paint);
-        canvas.restore();
-        canvas.restore();
+    @Override // yef
+    public final void b(View view, zef zefVar, boolean z, jgf jgfVar, ogf ogfVar) {
+        r67 r67Var = (r67) view;
+        r67Var.a((TLObject) zefVar.H, zefVar.A, true);
+        r67Var.setOnClickListener(zefVar.E);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    @Override // yef
+    public final boolean c(zef zefVar, zef zefVar2) {
+        return zefVar.C == zefVar2.C;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d = i;
-        this.b.setAlpha(i);
+    @Override // yef
+    public final View d(Context context, a89 a89Var, int i, ave aveVar) {
+        r67 r67Var = new r67(context);
+        r67Var.setBackground(eve.L0(false));
+        return r67Var;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // yef
+    public final boolean e(zef zefVar, zef zefVar2) {
+        return zefVar.C == zefVar2.C;
     }
 }

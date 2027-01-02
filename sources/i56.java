@@ -1,25 +1,46 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class i56 implements zd2 {
-    public final /* synthetic */ jl3 a;
-    public final /* synthetic */ int b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class i56 implements te, q79 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ u56 b;
 
-    public i56(jl3 jl3Var, int i) {
-        this.a = jl3Var;
-        this.b = i;
+    public /* synthetic */ i56(u56 u56Var, byte b) {
+        this.a = b;
+        this.b = u56Var;
     }
 
-    @Override // zd2
-    public final void b(int i, jqb jqbVar, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        this.a.removeSelfFromStack();
-        ws7.f(this.b).k(ws7.s, new Object[0]);
+    @Override // q79
+    public final boolean f(int i, View view) {
+        u56 u56Var = this.b;
+        u56Var.m1.getOnItemClickListener().f(i, view);
+        if (u56Var.b2 != 19) {
+            try {
+                view.performHapticFeedback(0);
+            } catch (Exception unused) {
+            }
+        }
+        return false;
     }
 
-    @Override // zd2
-    public final void a(s8d s8dVar) {
+    @Override // te
+    public final void r(bf bfVar, int i) {
+        byte b = this.a;
+        u56 u56Var = this.b;
+        switch (b) {
+            case 0:
+                u56Var.E2.presentFragment(new PremiumPreviewFragment(0, null));
+                u56Var.dismiss();
+                bfVar.dismiss();
+                break;
+            default:
+                bfVar.dismiss();
+                u56Var.V0();
+                break;
+        }
     }
 }

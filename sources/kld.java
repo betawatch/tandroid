@@ -2,31 +2,30 @@
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public abstract class kld extends TLObject {
-    public int cache_time;
-    public int flags;
-    public boolean gallery;
-    public String next_offset;
-    public long query_id;
-    public hzb switch_pm;
-    public izb switch_webview;
-    public ArrayList<pmb> results = new ArrayList<>();
-    public ArrayList<s8d> users = new ArrayList<>();
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class kld extends jld {
+    public int hash;
+    public ArrayList<tfb> reactions;
 
-    public static kld a(InputSerializedData inputSerializedData, int i, boolean z) {
-        kld mldVar;
-        if (i == -1803769784) {
-            mldVar = new mld();
-        } else if (i != -858565059) {
-            mldVar = i != -534646026 ? null : new lld();
-        } else {
-            mldVar = new nld();
-            mldVar.users = new ArrayList<>();
-        }
-        return (kld) TLObject.TLdeserialize("messages.BotResults", mldVar, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.availableReactions";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt32(z);
+        this.reactions = Vector.deserialize(inputSerializedData, new lhd((byte) 24), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1989032621);
+        outputSerializedData.writeInt32(this.hash);
+        Vector.serialize(outputSerializedData, this.reactions);
     }
 }

@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import android.webkit.WebView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-final class zzlg extends ajb implements vu4 {
+final class zzlg extends sdb implements bt4 {
     Object zza;
     int zzb;
     final /* synthetic */ zzly zzc;
@@ -12,21 +12,21 @@ final class zzlg extends ajb implements vu4 {
     final /* synthetic */ String zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzlg(zzly zzlyVar, zzhk zzhkVar, String str, hx2 hx2Var) {
-        super(2, hx2Var);
+    public zzlg(zzly zzlyVar, zzhk zzhkVar, String str, iw2 iw2Var) {
+        super(2, iw2Var);
         this.zzc = zzlyVar;
         this.zzd = zzhkVar;
         this.zze = str;
     }
 
-    @Override // ih0
-    public final hx2 create(Object obj, hx2 hx2Var) {
-        return new zzlg(this.zzc, this.zzd, this.zze, hx2Var);
+    @Override // hh0
+    public final iw2 create(Object obj, iw2 iw2Var) {
+        return new zzlg(this.zzc, this.zzd, this.zze, iw2Var);
     }
 
-    @Override // vu4
+    @Override // bt4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzlg) create((cy2) obj, (hx2) obj2)).invokeSuspend(fgf.a);
+        return ((zzlg) create((cx2) obj, (iw2) obj2)).invokeSuspend(egf.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:11:0x0052, code lost:
@@ -45,28 +45,28 @@ final class zzlg extends ajb implements vu4 {
     
         if (r6 != r4) goto L11;
      */
-    @Override // ih0
+    @Override // hh0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
         zzhk zzhkVar;
         int i = this.zzb;
-        dy2 dy2Var = dy2.a;
+        dx2 dx2Var = dx2.a;
         if (i == 0) {
-            x7i.b(obj);
+            d8i.b(obj);
             zzly zzlyVar = this.zzc;
             this.zzb = 1;
             obj = zzlyVar.zzv(this);
         } else if (i == 1) {
-            x7i.b(obj);
+            d8i.b(obj);
         } else {
             if (i != 2) {
-                x7i.b(obj);
-                return fgf.a;
+                d8i.b(obj);
+                return egf.a;
             }
             zzhkVar = (zzhk) this.zza;
-            x7i.b(obj);
+            d8i.b(obj);
             this.zza = null;
             this.zzb = 3;
         }

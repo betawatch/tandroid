@@ -1,66 +1,97 @@
 // default package
 
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.os.SystemClock;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
+import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.TextureView;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class nue implements SensorEventListener {
-    @Override // android.hardware.SensorEventListener
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        float ceil;
-        float f = sensorEvent.values[0];
-        if (f <= 0.0f) {
-            f = 0.1f;
-        }
-        if (a.x || !a.w) {
-            return;
-        }
-        if (f > 500.0f) {
-            ceil = 1.0f;
-            ave.h = 1.0f;
-        } else {
-            ceil = ((float) Math.ceil((Math.log(f) * 9.932299613952637d) + 27.05900001525879d)) / 100.0f;
-            ave.h = ceil;
-        }
-        if (ceil > ave.q) {
-            if (ave.k) {
-                ave.k = false;
-                pm.r(ave.m);
-            }
-            if (ave.j) {
-                return;
-            }
-            ave.j = true;
-            pm.i3(ave.l, Math.abs(ave.i - SystemClock.elapsedRealtime()) < 12000 ? 12000L : 1800L);
-            return;
-        }
-        MediaController x = MediaController.x();
-        if (x.M) {
-            if (x.I()) {
-                return;
-            }
-            z77 z77Var = x.y0;
-            if (z77Var != null && (z77.f5(z77Var.k) || x.y0.u4())) {
-                return;
-            }
-        }
-        if (ave.j) {
-            ave.j = false;
-            pm.r(ave.l);
-        }
-        if (ave.k) {
-            return;
-        }
-        ave.k = true;
-        pm.i3(ave.m, Math.abs(ave.i - SystemClock.elapsedRealtime()) < 12000 ? 12000L : 1800L);
+public final class nue extends TextureView {
+    public static Boolean f;
+    public lue a;
+    public final cp b;
+    public final ArrayList c;
+    public Runnable d;
+    public boolean e;
+
+    public nue(Context context, Runnable runnable) {
+        super(context);
+        this.b = new cp(this, (byte) 1);
+        this.c = new ArrayList();
+        this.d = runnable;
+        setOpaque(false);
+        setSurfaceTextureListener(new ot5(this, (byte) 6));
     }
 
-    @Override // android.hardware.SensorEventListener
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    public static void b(Runnable runnable) {
+        if (runnable == null) {
+            return;
+        }
+        if (Thread.currentThread() != Looper.getMainLooper().getThread()) {
+            pm.h3(runnable);
+        } else {
+            runnable.run();
+        }
+    }
+
+    public static boolean c() {
+        Boolean bool = f;
+        if (bool == null) {
+            bool = Boolean.valueOf(rd7.g1().getBoolean("nothanos", false));
+            f = bool;
+        }
+        return bool == null || !bool.booleanValue();
+    }
+
+    public final void a(View view) {
+        int i = 0;
+        int i2 = 0;
+        boolean z = false;
+        while (true) {
+            ArrayList arrayList = this.c;
+            if (i2 >= arrayList.size()) {
+                break;
+            }
+            mue mueVar = (mue) arrayList.get(i2);
+            if (mueVar.a == view) {
+                Runnable runnable = mueVar.d;
+                if (runnable != null) {
+                    b(runnable);
+                    mueVar.d = null;
+                }
+                arrayList.remove(i2);
+                i2--;
+                z = true;
+            }
+            i2++;
+        }
+        if (z) {
+            return;
+        }
+        lue lueVar = this.a;
+        ArrayList arrayList2 = lueVar.a0;
+        if (lueVar.b.get()) {
+            Handler handler = lueVar.getHandler();
+            if (handler != null) {
+                handler.sendMessage(handler.obtainMessage(5, view));
+                return;
+            }
+            while (i < arrayList2.size()) {
+                kue kueVar = (kue) arrayList2.get(i);
+                if (kueVar.a.contains(view)) {
+                    Runnable runnable2 = kueVar.f;
+                    if (runnable2 != null) {
+                        b(runnable2);
+                        kueVar.f = null;
+                    }
+                    arrayList2.remove(i);
+                    i--;
+                }
+                i++;
+            }
+        }
     }
 }

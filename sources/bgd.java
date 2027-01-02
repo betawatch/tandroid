@@ -2,14 +2,30 @@
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class bgd extends TLObject {
-    public ArrayList<s8d> users = new ArrayList<>();
+public final class bgd extends agd {
+    public long hash;
+    public ArrayList<yfd> providers;
 
-    public static bgd a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (bgd) TLObject.TLdeserialize("aicompose.Tones", i != -1040948989 ? i != 1822232318 ? null : new cgd() : new dgd(), inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "agent.providers";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt64(z);
+        this.providers = Vector.deserialize(inputSerializedData, new j0d((byte) 25), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2027776014);
+        outputSerializedData.writeInt64(this.hash);
+        Vector.serialize(outputSerializedData, this.providers);
     }
 }

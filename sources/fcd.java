@@ -4,36 +4,46 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final class fcd extends dcd {
+public final class fcd extends ecd {
+    public String address;
+    public boolean backup_enabled;
+    public long balance;
+    public boolean can_enable_backup;
+    public boolean can_export_phrase;
     private int flags;
+    public byte[] public_key;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "walletTransactionPeerChannel";
+        return "walletState";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.channel_id = inputSerializedData.readInt64(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.backup_enabled = TLObject.hasFlag(readInt32, 1);
+        this.can_export_phrase = TLObject.hasFlag(this.flags, 2);
+        this.can_enable_backup = TLObject.hasFlag(this.flags, 4);
         this.address = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.domain = inputSerializedData.readString(z);
-        }
+        this.public_key = inputSerializedData.readByteArray(z);
+        this.balance = inputSerializedData.readInt64(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1424428081);
-        int flag = TLObject.setFlag(this.flags, 1, this.domain != null);
+        outputSerializedData.writeInt32(-1782238101);
+        int flag = TLObject.setFlag(this.flags, 1, this.backup_enabled);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.channel_id);
+        int flag2 = TLObject.setFlag(flag, 2, this.can_export_phrase);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.can_enable_backup);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
         outputSerializedData.writeString(this.address);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.domain);
-        }
+        outputSerializedData.writeByteArray(this.public_key);
+        outputSerializedData.writeInt64(this.balance);
     }
 }

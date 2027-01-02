@@ -22,9 +22,9 @@ import java.util.ArrayList;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class bp extends yp2 implements Animatable {
+public final class bp extends cp2 implements Animatable {
     public final Context d;
     public final yo e = new yo(this, (byte) 0);
     public final zo c = new zo();
@@ -33,7 +33,7 @@ public final class bp extends yp2 implements Animatable {
         this.d = context;
     }
 
-    @Override // yp2, android.graphics.drawable.Drawable
+    @Override // cp2, android.graphics.drawable.Drawable
     public final void applyTheme(Resources.Theme theme) {
         Drawable drawable = (Drawable) this.b;
         if (drawable != null) {
@@ -107,7 +107,7 @@ public final class bp extends yp2 implements Animatable {
         return drawable != null ? drawable.getIntrinsicWidth() : this.c.a.getIntrinsicWidth();
     }
 
-    @Override // yp2, android.graphics.drawable.Drawable
+    @Override // cp2, android.graphics.drawable.Drawable
     public final int getOpacity() {
         Drawable drawable = (Drawable) this.b;
         return drawable != null ? drawable.getOpacity() : this.c.a.getOpacity();
@@ -158,28 +158,28 @@ public final class bp extends yp2 implements Animatable {
                 String name = xmlPullParser.getName();
                 XmlResourceParser xmlResourceParser = null;
                 if ("animated-vector".equals(name)) {
-                    TypedArray d = vdi.d(resources, theme, attributeSet, jf0.f);
+                    TypedArray d = qei.d(resources, theme, attributeSet, if0.f);
                     int resourceId = d.getResourceId(0, 0);
                     if (resourceId != 0) {
-                        zkf c = zkf.c(resources, resourceId, theme);
+                        ykf c = ykf.c(resources, resourceId, theme);
                         c.h = false;
                         c.setCallback(this.e);
-                        zkf zkfVar = zoVar.a;
-                        if (zkfVar != null) {
-                            zkfVar.setCallback(null);
+                        ykf ykfVar = zoVar.a;
+                        if (ykfVar != null) {
+                            ykfVar.setCallback(null);
                         }
                         zoVar.a = c;
                     }
                     d.recycle();
                 } else if ("target".equals(name)) {
-                    TypedArray obtainAttributes = resources.obtainAttributes(attributeSet, jf0.g);
+                    TypedArray obtainAttributes = resources.obtainAttributes(attributeSet, if0.g);
                     String string = obtainAttributes.getString(0);
                     int resourceId2 = obtainAttributes.getResourceId(i, 0);
                     if (resourceId2 != 0) {
                         Context context = this.d;
                         if (context == null) {
                             obtainAttributes.recycle();
-                            une.b("Context can't be null when inflating animators");
+                            fce.b("Context can't be null when inflating animators");
                             return;
                         }
                         if (Build.VERSION.SDK_INT >= 24) {
@@ -194,7 +194,7 @@ public final class bp extends yp2 implements Animatable {
                                     th = th;
                                 }
                                 try {
-                                    a = a0h.a(context, resources2, theme2, animation, Xml.asAttributeSet(animation), null, 0);
+                                    a = tzg.a(context, resources2, theme2, animation, Xml.asAttributeSet(animation), null, 0);
                                     animation.close();
                                 } catch (IOException e) {
                                     e = e;
@@ -275,7 +275,7 @@ public final class bp extends yp2 implements Animatable {
         }
     }
 
-    @Override // yp2, android.graphics.drawable.Drawable
+    @Override // cp2, android.graphics.drawable.Drawable
     public final boolean onLevelChange(int i) {
         Drawable drawable = (Drawable) this.b;
         return drawable != null ? drawable.setLevel(i) : this.c.a.setLevel(i);
@@ -287,7 +287,7 @@ public final class bp extends yp2 implements Animatable {
         return drawable != null ? drawable.setState(iArr) : this.c.a.setState(iArr);
     }
 
-    @Override // yp2, android.graphics.drawable.Drawable
+    @Override // cp2, android.graphics.drawable.Drawable
     public final void setAlpha(int i) {
         Drawable drawable = (Drawable) this.b;
         if (drawable != null) {
@@ -307,7 +307,7 @@ public final class bp extends yp2 implements Animatable {
         }
     }
 
-    @Override // yp2, android.graphics.drawable.Drawable
+    @Override // cp2, android.graphics.drawable.Drawable
     public final void setColorFilter(ColorFilter colorFilter) {
         Drawable drawable = (Drawable) this.b;
         if (drawable != null) {

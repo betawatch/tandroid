@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class doh implements lw7 {
-    public static final doh a = new doh();
+public interface doh {
+    void a(Object obj, byte[] bArr, int i, int i2, pn6 pn6Var);
 
-    static {
-        emg.o(emg.i(vvg.class, new qtg(1)));
-    }
+    boolean b(hfh hfhVar, hfh hfhVar2);
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+    int c(hfh hfhVar);
+
+    boolean d(Object obj);
+
+    int e(hfh hfhVar);
+
+    void f(Object obj, pqf pqfVar);
+
+    hfh zze();
+
+    void zzf(Object obj);
+
+    void zzg(Object obj, Object obj2);
 }

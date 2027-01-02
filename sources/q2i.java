@@ -1,12 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class q2i {
-    public static final void a(int i) {
-        if (i >= 1) {
-            return;
+public final class q2i implements vt7 {
+    public static final q2i a = new q2i();
+
+    static {
+        zlg.o(zlg.i(ovg.class, new jtg(1)));
+    }
+
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        qba.n(loa.k(i, "Expected positive parallelism level, but got "));
+        throw null;
     }
 }

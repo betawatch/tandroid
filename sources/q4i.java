@@ -1,96 +1,151 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+import java.util.ArrayList;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
 public abstract class q4i {
-    public static int a(af1 af1Var, int i, int i2, int i3) {
-        a7i.f(Math.max(Math.max(i, i2), i3) <= 31);
-        int i4 = (1 << i) - 1;
-        int i5 = (1 << i2) - 1;
-        long j = i4 + i5;
-        long j2 = (int) j;
-        if (j != j2) {
-            throw new ArithmeticException();
+    public static di7 a(float[] fArr, float[] fArr2, float f, float f2, int[] iArr, float f3) {
+        int[][] iArr2;
+        float f4;
+        float f5;
+        int[][] iArr3;
+        int length = fArr.length;
+        di7 di7Var = new di7();
+        float f6 = 0.0f;
+        if (length == 0) {
+            di7Var.a = Math.max(f, Math.min(f2, f3 > 0.0f ? f3 : 1.0f));
+            di7Var.b = new float[0];
+            di7Var.c = new int[0];
+            di7Var.e = new int[0];
+            return di7Var;
         }
-        if (j2 + (1 << i3) != ((int) r5)) {
-            throw new ArithmeticException();
+        di7Var.f = Float.MAX_VALUE;
+        Integer[] numArr = new Integer[length];
+        for (int i = 0; i < length; i++) {
+            numArr[i] = Integer.valueOf(i);
         }
-        if (af1Var.b() < i) {
-            return -1;
+        if (iArr != null) {
+            Arrays.sort(numArr, new l01(iArr, (byte) 8));
         }
-        int f = af1Var.f(i);
-        if (f == i4) {
-            if (af1Var.b() < i2) {
-                return -1;
+        int[] iArr4 = new int[length];
+        for (int i2 = 0; i2 < length; i2++) {
+            iArr4[i2] = numArr[i2].intValue();
+        }
+        int i3 = 1;
+        if (length <= 1) {
+            iArr2 = new int[][]{iArr4};
+        } else {
+            Integer[] numArr2 = new Integer[length];
+            for (int i4 = 0; i4 < length; i4++) {
+                numArr2[i4] = Integer.valueOf(iArr4[i4]);
             }
-            int f2 = af1Var.f(i2);
-            f += f2;
-            if (f2 == i5) {
-                if (af1Var.b() < i3) {
-                    return -1;
-                }
-                return af1Var.f(i3) + f;
+            Arrays.sort(numArr2, new kn3(fArr, (byte) 2));
+            int[] iArr5 = new int[length];
+            int[] iArr6 = new int[length];
+            for (int i5 = 0; i5 < length; i5++) {
+                iArr5[i5] = numArr2[i5].intValue();
+                iArr6[(length - 1) - i5] = numArr2[i5].intValue();
             }
+            iArr2 = Arrays.equals(iArr5, iArr4) ? new int[][]{iArr4, iArr6} : Arrays.equals(iArr6, iArr4) ? new int[][]{iArr4, iArr5} : new int[][]{iArr4, iArr5, iArr6};
         }
-        return f;
-    }
-
-    public static void b(af1 af1Var) {
-        af1Var.n(3);
-        af1Var.n(8);
-        boolean e = af1Var.e();
-        boolean e2 = af1Var.e();
-        if (e) {
-            af1Var.n(5);
-        }
-        if (e2) {
-            af1Var.n(6);
-        }
-    }
-
-    public static void c(af1 af1Var) {
-        int i;
-        int f;
-        int f2 = af1Var.f(2);
-        int i2 = 6;
-        if (f2 == 0) {
-            af1Var.n(6);
-            return;
-        }
-        int i3 = 5;
-        int a = a(af1Var, 5, 8, 16) + 1;
-        if (f2 == 1) {
-            af1Var.n(a * 7);
-            return;
-        }
-        if (f2 == 2) {
-            if (af1Var.e()) {
-                i2 = 8;
-                i = 1;
-                i3 = 7;
-            } else {
-                i = 5;
-            }
-            int i4 = 0;
-            while (i4 < a) {
-                if (af1Var.e()) {
-                    af1Var.n(7);
-                    f = 0;
-                } else {
-                    if (af1Var.f(2) == 3 && af1Var.f(i3) * i != 0) {
-                        af1Var.m();
+        int[][] iArr7 = iArr2;
+        if (length <= 8) {
+            int i6 = length - 1;
+            int i7 = 1 << i6;
+            iArr3 = new int[i7][];
+            int i8 = 0;
+            while (i8 < i7) {
+                int[] iArr8 = new int[Integer.bitCount(i8) + 1];
+                float f7 = f6;
+                int i9 = 0;
+                int i10 = 1;
+                for (int i11 = 0; i11 < i6; i11++) {
+                    if ((i8 & (1 << i11)) != 0) {
+                        iArr8[i9] = i10;
+                        i10 = 1;
+                        i9++;
+                    } else {
+                        i10++;
                     }
-                    f = af1Var.f(i2) * i;
-                    if (f != 0 && f != 180) {
-                        af1Var.m();
-                    }
-                    af1Var.m();
                 }
-                if (f != 0 && f != 180 && af1Var.e()) {
-                    i4++;
-                }
-                i4++;
+                iArr8[i9] = i10;
+                iArr3[i8] = iArr8;
+                i8++;
+                f6 = f7;
             }
+            f4 = f6;
+            f5 = 1.0f;
+        } else {
+            f4 = 0.0f;
+            ArrayList arrayList = new ArrayList();
+            int i12 = 1;
+            while (i12 <= length) {
+                int i13 = length / i12;
+                int i14 = length % i12;
+                int[] iArr9 = new int[i12];
+                int[] iArr10 = new int[i12];
+                int i15 = 0;
+                while (i15 < i12) {
+                    iArr9[i15] = i13 + (i15 < i14 ? i3 : 0);
+                    iArr10[i15] = (i15 >= i12 - i14 ? 1 : 0) + i13;
+                    i15++;
+                    i3 = 1;
+                }
+                arrayList.add(iArr9);
+                if (i14 != 0) {
+                    arrayList.add(iArr10);
+                }
+                i12++;
+                i3 = 1;
+            }
+            f5 = 1.0f;
+            iArr3 = (int[][]) arrayList.toArray(new int[0][]);
         }
+        float[] fArr3 = new float[length];
+        for (int i16 = 0; i16 < length; i16++) {
+            float f8 = fArr[i16];
+            fArr3[i16] = f8 > f4 ? f5 / f8 : f4;
+        }
+        float[] fArr4 = new float[length];
+        for (int i17 = 0; i17 < length; i17++) {
+            fArr4[i17] = fArr2[i17];
+        }
+        ci7 ci7Var = new ci7(f, f2, f3, fArr, fArr4);
+        ci7 ci7Var2 = new ci7(f5 / f2, f5 / f, f3 > f4 ? f5 / f3 : f4, fArr3, fArr4);
+        int length2 = iArr7.length;
+        int i18 = 0;
+        while (i18 < length2) {
+            int[] iArr11 = iArr7[i18];
+            int i19 = 0;
+            for (int i20 = 0; i20 < iArr11.length; i20++) {
+                if (iArr11[i20] != iArr4[i20]) {
+                    i19++;
+                }
+            }
+            float f9 = i19 * 0.05f;
+            int length3 = iArr3.length;
+            int i21 = 0;
+            while (i21 < length3) {
+                int[] iArr12 = iArr3[i21];
+                ci7 ci7Var3 = ci7Var;
+                int[] iArr13 = iArr11;
+                float f10 = f9;
+                di7 di7Var2 = di7Var;
+                ci7Var3.a(iArr13, iArr12, f10, di7Var2, false);
+                if (iArr12.length > 1) {
+                    ci7Var2.a(iArr13, iArr12, f10, di7Var2, true);
+                }
+                i21++;
+                di7Var = di7Var2;
+                ci7Var = ci7Var3;
+                iArr11 = iArr13;
+                f9 = f10;
+            }
+            i18++;
+            ci7Var = ci7Var;
+        }
+        return di7Var;
     }
 }

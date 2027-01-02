@@ -1,12 +1,83 @@
 // default package
 
-import android.database.Cursor;
-import android.net.Uri;
+import java.util.Iterator;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public interface xp4 {
-    Cursor b0(Uri uri, String[] strArr, String[] strArr2);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class xp4 implements o7, rb9, te, vha {
+    public final /* synthetic */ FragmentContextView a;
 
-    void close();
+    public /* synthetic */ xp4(FragmentContextView fragmentContextView) {
+        this.a = fragmentContextView;
+    }
+
+    @Override // vha
+    public final void a(cf6 cf6Var) {
+        float[] fArr = FragmentContextView.Z0;
+        this.a.k(cf6Var);
+    }
+
+    @Override // rb9
+    public final void h(sb9 sb9Var) {
+        float[] fArr = FragmentContextView.Z0;
+        FragmentContextView fragmentContextView = this.a;
+        sb9 sb9Var2 = fragmentContextView.X0;
+        float f = 1.0f - sb9Var2.a.d.c.a;
+        fragmentContextView.d.setAlpha(f);
+        fragmentContextView.d.setScaleX(pm.V1(0.7f, 1.0f, f));
+        fragmentContextView.d.setScaleY(pm.V1(0.7f, 1.0f, f));
+        Iterator it = sb9Var2.iterator();
+        while (it.hasNext()) {
+            g86 g86Var = (g86) it.next();
+            float c = g86Var.c();
+            Object obj = g86Var.a;
+            float V1 = pm.V1(0.7f, 1.0f, c);
+            gq4 gq4Var = (gq4) obj;
+            gc5 gc5Var = gq4Var.b;
+            gc5 gc5Var2 = gq4Var.b;
+            gc5Var.setAlpha(g86Var.c());
+            gc5Var2.setScaleX(V1);
+            gc5Var2.setScaleY(V1);
+        }
+    }
+
+    @Override // o7
+    public final void o(int i) {
+        float[] fArr = FragmentContextView.Z0;
+        if (i >= 0) {
+            float[] fArr2 = FragmentContextView.Z0;
+            if (i < 6) {
+                MediaController x = MediaController.x();
+                FragmentContextView fragmentContextView = this.a;
+                float y = x.y(fragmentContextView.c0);
+                float f = fArr2[i];
+                MediaController.x().k0(fragmentContextView.c0, f);
+                if (y != f) {
+                    fragmentContextView.l(y, f, false);
+                }
+            }
+        }
+    }
+
+    @Override // te
+    public final void r(bf bfVar, int i) {
+        FragmentContextView fragmentContextView = this.a;
+        float[] fArr = FragmentContextView.Z0;
+        e eVar = fragmentContextView.h;
+        if (!(eVar instanceof dk3)) {
+            df6.f(eVar.getCurrentAccount()).k(fragmentContextView.n.a());
+            return;
+        }
+        for (int i2 = 0; i2 < 4; i2++) {
+            Utilities.d.b(new ve6(df6.f(i2), (byte) 5));
+        }
+    }
+
+    @Override // rb9
+    public final void c() {
+    }
 }

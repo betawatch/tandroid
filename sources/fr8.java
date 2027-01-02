@@ -1,38 +1,83 @@
 // default package
 
-import android.graphics.Canvas;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.HashSet;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Intent;
+import android.graphics.RectF;
+import android.net.Uri;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class fr8 extends View implements tue {
-    public TextPaint a;
-    public int b;
+public final /* synthetic */ class fr8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ProfileActivity b;
+    public final /* synthetic */ w8d c;
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = getMeasuredWidth() / 2.0f;
-        float measuredHeight = getMeasuredHeight() / 2.0f;
-        TextPaint textPaint = this.a;
-        canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, textPaint);
-        kq8.d().f(-pm.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - pm.M(1.5f), kq8.d().e());
-        canvas.drawText("+" + this.b, measuredWidth, (int) (measuredHeight - ((textPaint.ascent() + textPaint.descent()) / 2.0f)), textPaint);
+    public /* synthetic */ fr8(ProfileActivity profileActivity, w8d w8dVar, byte b) {
+        this.a = b;
+        this.b = profileActivity;
+        this.c = w8dVar;
     }
 
-    @Override // tue
-    public final void updateColors() {
-        try {
-            this.a.setColor(ave.v0(null, ave.U6, false));
-            invalidate();
-        } catch (Exception e) {
-            qe4.g(e, true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                ProfileActivity profileActivity = this.b;
+                w8d w8dVar = this.c;
+                RectF rectF = ProfileActivity.o7;
+                profileActivity.presentFragment(ku1.ra(w8dVar.id));
+                break;
+            case 1:
+                ProfileActivity profileActivity2 = this.b;
+                w8d w8dVar2 = this.c;
+                RectF rectF2 = ProfileActivity.o7;
+                if (profileActivity2.getParentActivity() != null) {
+                    x8d x8dVar = profileActivity2.z2;
+                    efi.m(w8dVar2, false, x8dVar != null && x8dVar.video_calls_available, profileActivity2.getParentActivity(), profileActivity2.z2, profileActivity2.getAccountInstance());
+                    break;
+                }
+                break;
+            case 2:
+                ProfileActivity profileActivity3 = this.b;
+                w8d w8dVar3 = this.c;
+                RectF rectF3 = ProfileActivity.o7;
+                if (profileActivity3.getParentActivity() != null) {
+                    x8d x8dVar2 = profileActivity3.z2;
+                    efi.m(w8dVar3, true, x8dVar2 != null && x8dVar2.video_calls_available, profileActivity3.getParentActivity(), profileActivity3.z2, profileActivity3.getAccountInstance());
+                    break;
+                }
+                break;
+            case 3:
+                ProfileActivity profileActivity4 = this.b;
+                w8d w8dVar4 = this.c;
+                RectF rectF4 = ProfileActivity.o7;
+                try {
+                    Intent intent = new Intent("android.intent.action.DIAL", Uri.parse("tel:+" + w8dVar4.phone));
+                    intent.addFlags(TLObject.FLAG_28);
+                    profileActivity4.getParentActivity().startActivityForResult(intent, 500);
+                    break;
+                } catch (Exception e) {
+                    xc4.g(e, true);
+                    return;
+                }
+            default:
+                ProfileActivity profileActivity5 = this.b;
+                w8d w8dVar5 = this.c;
+                RectF rectF5 = ProfileActivity.o7;
+                try {
+                    ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", "+" + w8dVar5.phone));
+                    if (pm.H3()) {
+                        d41.b0(profileActivity5).i(md6.M0(2131746827, null)).j();
+                        break;
+                    }
+                } catch (Exception e2) {
+                    xc4.g(e2, true);
+                }
+                break;
         }
-    }
-
-    @Override // tue
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

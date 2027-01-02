@@ -1,502 +1,5346 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.view.View;
+import android.content.Context;
+import android.content.IntentFilter;
+import android.content.SharedPreferences;
+import android.content.res.Configuration;
+import android.os.Build;
+import android.os.SystemClock;
+import android.telephony.TelephonyManager;
+import android.text.Spannable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.text.format.DateFormat;
+import android.text.format.DateUtils;
+import android.util.SparseArray;
+import android.util.Xml;
+import j$.util.Objects;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.OutputStreamWriter;
+import java.nio.charset.StandardCharsets;
+import java.text.NumberFormat;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.webrtc.VideoSink;
+import java.util.Calendar;
+import java.util.Currency;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.Map;
+import org.telegram.messenger.a;
+import org.telegram.messenger.time.FastDateFormat;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.xmlpull.v1.XmlPullParser;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class md6 implements sj8 {
-    public static md6 H;
-    public vj8 a;
-    public id6 b;
-    public efb c;
-    public ld6 d;
-    public tj8 e;
-    public od6 f;
-    public jd6 h;
-    public VideoSink n;
-    public pv9 r;
-    public boolean s;
-    public final kd6 w = new kd6(this, 1);
-    public LaunchActivity x;
-    public boolean y;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class md6 {
+    public static boolean a0 = false;
+    public static byte b0 = 1;
+    public static boolean c0 = false;
+    public static volatile md6 d0;
+    public static final char[] e0 = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'};
+    public static final char[][] f0 = {new char[]{1632, 1633, 1634, 1635, 1636, 1637, 1638, 1639, 1640, 1641}, new char[]{1776, 1777, 1778, 1779, 1780, 1781, 1782, 1783, 1784, 1785}, new char[]{2406, 2407, 2408, 2409, 2410, 2411, 2412, 2413, 2414, 2415}, new char[]{2790, 2791, 2792, 2793, 2794, 2795, 2796, 2797, 2798, 2799}, new char[]{2662, 2663, 2664, 2665, 2666, 2667, 2668, 2669, 2670, 2671}, new char[]{2534, 2535, 2536, 2537, 2538, 2539, 2540, 2541, 2542, 2543}, new char[]{3302, 3303, 3304, 3305, 3306, 3307, 3308, 3309, 3310, 3311}, new char[]{2918, 2919, 2920, 2921, 2922, 2923, 2924, 2925, 2926, 2927}, new char[]{3430, 3431, 3432, 3433, 3434, 3435, 3436, 3437, 3438, 3439}, new char[]{3046, 3047, 3048, 3049, 3050, 3051, 3052, 3053, 3054, 3055}, new char[]{3174, 3175, 3176, 3177, 3178, 3179, 3180, 3181, 3182, 3183}, new char[]{4160, 4161, 4162, 4163, 4164, 4165, 4166, 4167, 4168, 4169}, new char[]{3872, 3873, 3874, 3875, 3876, 3877, 3878, 3879, 3880, 3881}, new char[]{6160, 6161, 6162, 6163, 6164, 6165, 6166, 6167, 6168, 6169}, new char[]{6112, 6113, 6114, 6115, 6116, 6117, 6118, 6119, 6120, 6121}, new char[]{3664, 3665, 3666, 3667, 3668, 3669, 3670, 3671, 3672, 3673}, new char[]{3792, 3793, 3794, 3795, 3796, 3797, 3798, 3799, 3800, 3801}, new char[]{43472, 43473, 43474, 43475, 43476, 43477, 43478, 43479, 43480, 43481}};
+    public static Boolean g0;
+    public kd6 A;
+    public jd6 B;
+    public String C;
+    public boolean E;
+    public String F;
+    public HashMap G;
+    public HashMap H;
+    public boolean I;
+    public final ArrayList J;
+    public final ArrayList K;
+    public final ArrayList L;
+    public final HashMap M;
+    public final HashMap N;
+    public final ArrayList O;
+    public boolean P;
+    public boolean Q;
+    public lp3 R;
+    public final HashMap S;
+    public final HashMap T;
+    public td6 U;
+    public volatile Locale V;
+    public volatile td6 W;
+    public volatile boolean X;
+    public td6 Y;
+    public int Z;
+    public volatile FastDateFormat a;
+    public volatile FastDateFormat b;
+    public volatile FastDateFormat c;
+    public volatile FastDateFormat d;
+    public volatile FastDateFormat e;
+    public volatile FastDateFormat f;
+    public volatile FastDateFormat g;
+    public volatile FastDateFormat h;
+    public volatile FastDateFormat i;
+    public volatile FastDateFormat j;
+    public volatile FastDateFormat k;
+    public volatile FastDateFormat l;
+    public volatile FastDateFormat m;
+    public volatile FastDateFormat n;
+    public volatile FastDateFormat o;
+    public volatile FastDateFormat p;
+    public volatile FastDateFormat q;
+    public volatile FastDateFormat r;
+    public volatile FastDateFormat s;
+    public volatile FastDateFormat t;
+    public volatile FastDateFormat u;
+    public volatile FastDateFormat v;
+    public Locale y;
+    public Locale z;
+    public final FastDateFormat[] w = new FastDateFormat[18];
+    public final HashMap x = new HashMap();
+    public boolean D = false;
 
-    public static boolean a(id6 id6Var) {
-        vj8 vj8Var;
-        md6 md6Var = H;
-        return (id6Var == null || md6Var == null || md6Var.b != id6Var || (vj8Var = md6Var.a) == null || !vj8Var.f() || md6Var.a.c == 0) ? false : true;
-    }
-
-    @Override // sj8
-    public final boolean B(boolean z, float f, d3a d3aVar) {
-        return false;
-    }
-
-    @Override // sj8
-    public final boolean D() {
-        return false;
-    }
-
-    @Override // sj8
-    public final void H(Rect rect) {
-        rect.setEmpty();
-    }
-
-    @Override // sj8
-    public final View J(LaunchActivity launchActivity) {
-        id6 id6Var = this.b;
-        return new jd6(launchActivity, id6Var != null ? id6Var.e : zhf.w0);
-    }
-
-    @Override // sj8
-    public final void K(View view) {
-        if (view == this.h) {
-            ld6 ld6Var = this.d;
-            if (ld6Var != null) {
-                ld6Var.a = null;
-            }
-            this.h = null;
-        }
-        jd6 jd6Var = (jd6) view;
-        due dueVar = jd6Var.c;
-        if (dueVar != null) {
-            dueVar.e();
-        }
-        jd6Var.y = false;
-        jd6Var.f(false, false);
-    }
-
-    @Override // sj8
-    public final boolean M() {
-        return false;
-    }
-
-    @Override // sj8
-    public final void N(View view) {
-        jd6 jd6Var;
-        id6 id6Var = this.b;
-        if (id6Var == null || view != (jd6Var = this.h)) {
-            return;
-        }
-        if (id6Var instanceof ou9) {
-            this.r = ((ou9) id6Var).X;
-            this.s = true;
-            jd6Var.a(id6Var);
-        } else {
-            iu9 iu9Var = (iu9) id6Var;
-            this.n = iu9Var.e0;
-            d().a = this.h.getSink();
-            iu9Var.L(d());
-        }
-        this.b.F(1.0f);
-        c(true);
-    }
-
-    @Override // sj8
-    public final View O() {
-        return null;
-    }
-
-    @Override // sj8
-    public final boolean P() {
-        id6 id6Var;
-        efb efbVar = this.c;
-        return (efbVar == null || efbVar.K0 || (id6Var = this.b) == null || efbVar.E0 != id6Var) ? false : true;
-    }
-
-    @Override // sj8
-    public final void R(wj8 wj8Var) {
-        id6 id6Var = this.b;
-        if (id6Var == null) {
-            return;
-        }
-        if (id6Var instanceof ou9) {
-            ou9 ou9Var = (ou9) id6Var;
-            this.r = ou9Var.X;
-            this.s = true;
-            od6 od6Var = new od6(wj8Var);
-            this.f = od6Var;
-            ou9Var.L(od6Var);
-            return;
-        }
-        iu9 iu9Var = (iu9) id6Var;
-        this.e = new tj8(wj8Var);
-        d().a = this.e;
-        this.n = iu9Var.e0;
-        iu9Var.L(d());
-    }
-
-    @Override // sj8
-    public final int S() {
-        return 0;
-    }
-
-    @Override // sj8
-    public final int X() {
-        int i;
-        jd6 jd6Var;
-        id6 id6Var = this.b;
-        if (id6Var instanceof ou9) {
-            int i2 = ((ou9) id6Var).Z;
-            if (i2 > 0) {
-                return i2;
-            }
-            return 9;
-        }
-        ld6 ld6Var = this.d;
-        if (ld6Var != null && ld6Var.b > 0) {
-            return this.d.b;
-        }
-        efb efbVar = this.c;
-        due dueVar = (efbVar == null || (jd6Var = efbVar.H0) == null) ? null : jd6Var.c;
-        if (dueVar == null || (i = dueVar.e) <= 0) {
-            return 9;
-        }
-        return i;
-    }
-
-    @Override // sj8
-    public final boolean Z() {
-        id6 id6Var = this.b;
-        return (id6Var == null || id6Var.w) ? false : true;
-    }
-
-    public final void b(id6 id6Var) {
-        id6 id6Var2 = this.b;
-        if (id6Var2 != id6Var) {
-            if (id6Var2 instanceof ou9) {
-                ((ou9) id6Var2).b0 = null;
-            }
-            this.b = id6Var;
-            if (id6Var instanceof ou9) {
-                ((ou9) id6Var).b0 = new kd6(this, (byte) 0);
-            }
-        }
-    }
-
-    public final void c(boolean z) {
-        teb tebVar;
-        efb efbVar = this.c;
-        if (efbVar == null || (tebVar = efbVar.s) == null) {
-            return;
-        }
-        tebVar.setVisibility(z ? 8 : 0);
-    }
-
-    @Override // sj8
-    public final boolean c0() {
-        return true;
-    }
-
-    public final ld6 d() {
-        ld6 ld6Var = this.d;
-        if (ld6Var != null) {
-            return ld6Var;
-        }
-        ld6 ld6Var2 = new ld6(this);
-        this.d = ld6Var2;
-        return ld6Var2;
-    }
-
-    @Override // sj8
-    public final nl8 d0() {
-        return null;
-    }
-
-    @Override // sj8
-    public final void e() {
-        if (this.y) {
-            return;
-        }
-        this.y = true;
-        id6 id6Var = this.b;
-        if (id6Var != null) {
-            id6Var.F(0.0f);
-        }
-    }
-
-    @Override // sj8
-    public final boolean e0() {
-        return false;
-    }
-
-    @Override // sj8
-    public final void f0() {
-        VideoSink videoSink;
-        this.y = false;
-        id6 id6Var = this.b;
-        efb efbVar = this.c;
-        boolean z = (this.h == null && this.n == null && !this.s) ? false : true;
-        this.a = null;
-        b(null);
-        ld6 ld6Var = this.d;
-        if (ld6Var != null) {
-            ld6Var.a = null;
-        }
-        tj8 tj8Var = this.e;
-        if (tj8Var != null) {
-            tj8Var.a();
-            this.e = null;
-        }
-        if (!z || efbVar == null) {
-            this.c = null;
-            if (id6Var != null && !id6Var.w && (efbVar == null || efbVar.E0 != id6Var)) {
-                if (id6Var.n || id6Var == id6.Q) {
-                    id6Var.d();
-                } else {
-                    id6Var.h();
+    public md6() {
+        boolean z = false;
+        z = false;
+        ArrayList arrayList = new ArrayList();
+        this.J = arrayList;
+        this.K = new ArrayList();
+        this.L = new ArrayList();
+        this.M = new HashMap();
+        HashMap hashMap = new HashMap();
+        this.N = hashMap;
+        this.O = new ArrayList();
+        this.Q = false;
+        this.S = new HashMap();
+        this.T = new HashMap();
+        td6 td6Var = td6.c;
+        this.W = td6Var;
+        this.Y = td6Var;
+        b(new String[]{"bem", "brx", "da", "de", "el", "en", "eo", "es", "et", "fi", "fo", "gl", "he", "iw", "it", "nb", "nl", "nn", "no", "sv", "af", "bg", "bn", "ca", "eu", "fur", "fy", "gu", "ha", "is", "ku", "lb", "ml", "mr", "nah", "ne", "om", "or", "pa", "pap", "ps", "so", "sq", "sw", "ta", "te", "tk", "ur", "zu", "mn", "gsw", "chr", "rm", "pt", "an", "ast"}, new kd6((byte) 11));
+        b(new String[]{"cs", "sk"}, new kd6((byte) 3));
+        b(new String[]{"ff", "fr", "kab"}, new kd6((byte) 4));
+        final byte b = 1;
+        b(new String[]{"ru", "uk", "be"}, new kd6((byte) 1));
+        b(new String[]{"sr", "hr", "bs", "sh"}, new kd6((byte) 14));
+        b(new String[]{"lv"}, new kd6((byte) 6));
+        byte b2 = 7;
+        b(new String[]{"lt"}, new kd6((byte) 7));
+        b(new String[]{"pl"}, new kd6((byte) 12));
+        b(new String[]{"ro", "mo"}, new kd6((byte) 13));
+        b(new String[]{"sl"}, new kd6((byte) 15));
+        b(new String[]{"ar"}, new kd6((byte) 0));
+        b(new String[]{"mk"}, new kd6((byte) 8));
+        b(new String[]{"cy"}, new kd6((byte) 18));
+        b(new String[]{"br"}, new kd6((byte) 2));
+        b(new String[]{"lag"}, new kd6((byte) 5));
+        b(new String[]{"shi"}, new kd6((byte) 16));
+        b(new String[]{"mt"}, new kd6((byte) 9));
+        b(new String[]{"ga", "se", "sma", "smi", "smj", "smn", "sms"}, new kd6((byte) 17));
+        b(new String[]{"ak", "am", "bh", "fil", "tl", "guw", "hi", "ln", "mg", "nso", "ti", "wa"}, new kd6((byte) 19));
+        b(new String[]{"az", "bm", "fa", "ig", "hu", "ja", "kde", "kea", "ko", "my", "ses", "sg", "to", "tr", "vi", "wo", "yo", "zh", "bo", "dz", "id", "jv", "jw", "ka", "km", "kn", "ms", "th", "in"}, new kd6((byte) 10));
+        jd6 jd6Var = new jd6();
+        jd6Var.a = "English";
+        jd6Var.b = "English";
+        jd6Var.f = "en";
+        jd6Var.c = "en";
+        jd6 jd6Var2 = null;
+        jd6Var.d = null;
+        jd6Var.j = true;
+        arrayList.add(jd6Var);
+        hashMap.put(jd6Var.c, jd6Var);
+        jd6 jd6Var3 = new jd6();
+        jd6Var3.a = "Italiano";
+        jd6Var3.b = "Italian";
+        jd6Var3.f = "it";
+        jd6Var3.c = "it";
+        jd6Var3.d = null;
+        jd6Var3.j = true;
+        arrayList.add(jd6Var3);
+        hashMap.put(jd6Var3.c, jd6Var3);
+        jd6 jd6Var4 = new jd6();
+        jd6Var4.a = "Español";
+        jd6Var4.b = "Spanish";
+        jd6Var4.f = "es";
+        jd6Var4.c = "es";
+        jd6Var4.j = true;
+        arrayList.add(jd6Var4);
+        hashMap.put(jd6Var4.c, jd6Var4);
+        jd6 jd6Var5 = new jd6();
+        jd6Var5.a = "Deutsch";
+        jd6Var5.b = "German";
+        jd6Var5.f = "de";
+        jd6Var5.c = "de";
+        jd6Var5.d = null;
+        jd6Var5.j = true;
+        arrayList.add(jd6Var5);
+        hashMap.put(jd6Var5.c, jd6Var5);
+        jd6 jd6Var6 = new jd6();
+        jd6Var6.a = "Nederlands";
+        jd6Var6.b = "Dutch";
+        jd6Var6.f = "nl";
+        jd6Var6.c = "nl";
+        jd6Var6.d = null;
+        jd6Var6.j = true;
+        arrayList.add(jd6Var6);
+        hashMap.put(jd6Var6.c, jd6Var6);
+        jd6 jd6Var7 = new jd6();
+        jd6Var7.a = "العربية";
+        jd6Var7.b = "Arabic";
+        jd6Var7.f = "ar";
+        jd6Var7.c = "ar";
+        jd6Var7.d = null;
+        jd6Var7.j = true;
+        jd6Var7.g = true;
+        arrayList.add(jd6Var7);
+        hashMap.put(jd6Var7.c, jd6Var7);
+        jd6 jd6Var8 = new jd6();
+        jd6Var8.a = "Português (Brasil)";
+        jd6Var8.b = "Portuguese (Brazil)";
+        jd6Var8.f = "pt_br";
+        jd6Var8.c = "pt_br";
+        jd6Var8.d = null;
+        jd6Var8.j = true;
+        arrayList.add(jd6Var8);
+        hashMap.put(jd6Var8.c, jd6Var8);
+        jd6 jd6Var9 = new jd6();
+        jd6Var9.a = "한국어";
+        jd6Var9.b = "Korean";
+        jd6Var9.f = "ko";
+        jd6Var9.c = "ko";
+        jd6Var9.d = null;
+        jd6Var9.j = true;
+        arrayList.add(jd6Var9);
+        hashMap.put(jd6Var9.c, jd6Var9);
+        jd6 jd6Var10 = new jd6();
+        jd6Var10.a = "Українська";
+        jd6Var10.b = "Ukrainian";
+        jd6Var10.f = "uk";
+        jd6Var10.c = "uk";
+        jd6Var10.d = null;
+        jd6Var10.j = true;
+        arrayList.add(jd6Var10);
+        hashMap.put(jd6Var10.c, jd6Var10);
+        jd6 jd6Var11 = new jd6();
+        jd6Var11.a = "Русский";
+        jd6Var11.b = "Russian";
+        jd6Var11.f = "ru";
+        jd6Var11.c = "ru";
+        jd6Var11.d = null;
+        jd6Var11.j = true;
+        arrayList.add(jd6Var11);
+        hashMap.put(jd6Var11.c, jd6Var11);
+        SharedPreferences sharedPreferences = a.b.getSharedPreferences("langconfig", 0);
+        String string = sharedPreferences.getString("locales", null);
+        if (!TextUtils.isEmpty(string)) {
+            for (String str : string.split("&")) {
+                jd6 a = jd6.a(str);
+                if (a != null) {
+                    this.O.add(a);
                 }
             }
-            od6 od6Var = this.f;
-            if (od6Var != null) {
-                wj8 wj8Var = od6Var.a;
-                SurfaceTexture surfaceTexture = wj8Var.a;
-                wj8Var.a = null;
-                this.f = null;
-                od6Var.c(surfaceTexture);
-                return;
-            }
-            return;
         }
-        c(false);
-        if ((id6Var instanceof iu9) && (videoSink = this.n) != null) {
-            ((iu9) id6Var).L(videoSink);
-        }
-        if ((id6Var instanceof ou9) && this.s) {
-            ((ou9) id6Var).L(this.r);
-        }
-        this.n = null;
-        this.r = null;
-        this.s = false;
-        od6 od6Var2 = this.f;
-        if (od6Var2 != null) {
-            wj8 wj8Var2 = od6Var2.a;
-            SurfaceTexture surfaceTexture2 = wj8Var2.a;
-            wj8Var2.a = null;
-            this.f = null;
-            od6Var2.c(surfaceTexture2);
-        }
-        this.c = null;
-        efbVar.o(false);
-    }
-
-    @Override // sj8
-    public final boolean g() {
-        return !this.y;
-    }
-
-    @Override // sj8
-    public final long getDuration() {
-        return 0L;
-    }
-
-    @Override // sj8
-    public final void i() {
-        if (this.y) {
-            this.y = false;
-            id6 id6Var = this.b;
-            if (id6Var != null) {
-                id6Var.F(1.0f);
-            }
-        }
-    }
-
-    @Override // sj8
-    public final void i0(View view) {
-        this.h = (jd6) view;
-    }
-
-    @Override // sj8
-    public final long k() {
-        return 0L;
-    }
-
-    @Override // sj8
-    public final void k0() {
-        LaunchActivity launchActivity;
-        id6 id6Var = this.b;
-        if (id6Var != null) {
-            int i = id6Var.e;
-            if (!id6Var.w) {
-                if (i != zhf.w0 && (launchActivity = LaunchActivity.N1) != null) {
-                    launchActivity.P0(i);
+        String string2 = sharedPreferences.getString("remote", null);
+        if (!TextUtils.isEmpty(string2)) {
+            for (String str2 : string2.split("&")) {
+                jd6 a2 = jd6.a(str2);
+                a2.c = a2.c.replace("-", "_");
+                if (!this.M.containsKey(a2.b())) {
+                    this.L.add(a2);
+                    this.M.put(a2.b(), a2);
                 }
-                e T = LaunchActivity.T();
-                e0d t = gg7.w1(i).S1().t(id6Var.c, id6Var.b);
-                if (t == null) {
-                    t = id6Var.a;
+            }
+        }
+        String string3 = sharedPreferences.getString("unofficial", null);
+        if (!TextUtils.isEmpty(string3)) {
+            for (String str3 : string3.split("&")) {
+                jd6 a3 = jd6.a(str3);
+                if (a3 != null) {
+                    a3.c = a3.c.replace("-", "_");
+                    this.K.add(a3);
                 }
-                if (T != null && t != null && T.getContext() != null) {
-                    T.getOrCreateStoryViewer().E(i, T.getContext(), t, null);
-                    return;
+            }
+        }
+        if (this.L.isEmpty()) {
+            final byte b3 = z ? (byte) 1 : (byte) 0;
+            pm.h3(new Runnable(this) { // from class: yc6
+                public final /* synthetic */ md6 b;
+
+                {
+                    this.b = this;
                 }
-                vj8 vj8Var = this.a;
-                if (vj8Var != null) {
-                    vj8Var.b();
-                    return;
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b4 = b3;
+                    md6 md6Var = this.b;
+                    switch (b4) {
+                        case 0:
+                            md6Var.V0(yhf.w0, true);
+                            break;
+                        default:
+                            md6Var.F = md6.Q0();
+                            break;
+                    }
                 }
-                return;
-            }
+            });
         }
-        vj8 vj8Var2 = this.a;
-        if (vj8Var2 != null) {
-            vj8Var2.b();
+        for (int i = 0; i < this.O.size(); i++) {
+            jd6 jd6Var12 = (jd6) this.O.get(i);
+            this.J.add(jd6Var12);
+            this.N.put(jd6Var12.b(), jd6Var12);
         }
-    }
-
-    @Override // sj8
-    public final void l(View view) {
-        VideoSink videoSink;
-        c(false);
-        if (view == this.h) {
-            ld6 ld6Var = this.d;
-            if (ld6Var != null) {
-                ld6Var.a = null;
-            }
-            id6 id6Var = this.b;
-            if ((id6Var instanceof iu9) && (videoSink = this.n) != null) {
-                ((iu9) id6Var).L(videoSink);
-            }
-            id6 id6Var2 = this.b;
-            if ((id6Var2 instanceof ou9) && this.s) {
-                ((ou9) id6Var2).L(this.r);
-            }
-            this.n = null;
-            this.r = null;
-            this.s = false;
-            this.h = null;
-        }
-    }
-
-    @Override // sj8
-    public final int m() {
-        return 0;
-    }
-
-    @Override // sj8
-    public final int m0() {
-        int i;
-        jd6 jd6Var;
-        id6 id6Var = this.b;
-        if (id6Var instanceof ou9) {
-            int i2 = ((ou9) id6Var).a0;
-            if (i2 > 0) {
-                return i2;
-            }
-            return 16;
-        }
-        ld6 ld6Var = this.d;
-        if (ld6Var != null && ld6Var.c > 0) {
-            return this.d.c;
-        }
-        efb efbVar = this.c;
-        due dueVar = (efbVar == null || (jd6Var = efbVar.H0) == null) ? null : jd6Var.c;
-        if (dueVar == null || (i = dueVar.f) <= 0) {
-            return 16;
-        }
-        return i;
-    }
-
-    @Override // sj8
-    public final ts9 p0() {
-        return null;
-    }
-
-    @Override // sj8
-    public final void q(SurfaceTexture surfaceTexture, Bitmap bitmap) {
-        VideoSink videoSink;
-        if (this.f != null) {
-            id6 id6Var = this.b;
-            if ((id6Var instanceof ou9) && this.s) {
-                ((ou9) id6Var).L(this.r);
-            }
-            this.r = null;
-            this.s = false;
-            od6 od6Var = this.f;
-            this.f = null;
-            if (od6Var != null) {
-                od6Var.c(surfaceTexture);
-                return;
+        for (int i2 = 0; i2 < this.L.size(); i2++) {
+            jd6 jd6Var13 = (jd6) this.L.get(i2);
+            jd6 F0 = F0(jd6Var13.b());
+            if (F0 != null) {
+                F0.d = jd6Var13.d;
+                F0.h = jd6Var13.h;
+                F0.i = jd6Var13.i;
+                F0.k = jd6Var13.k;
+                this.L.set(i2, F0);
             } else {
-                surfaceTexture.release();
+                this.J.add(jd6Var13);
+                this.N.put(jd6Var13.b(), jd6Var13);
+            }
+        }
+        for (int i3 = 0; i3 < this.K.size(); i3++) {
+            jd6 jd6Var14 = (jd6) this.K.get(i3);
+            jd6 F02 = F0(jd6Var14.b());
+            if (F02 != null) {
+                F02.d = jd6Var14.d;
+                F02.h = jd6Var14.h;
+                F02.i = jd6Var14.i;
+                F02.k = jd6Var14.k;
+                this.K.set(i3, F02);
+            } else {
+                this.N.put(jd6Var14.b(), jd6Var14);
+            }
+        }
+        this.z = Locale.getDefault();
+        c0 = DateFormat.is24HourFormat(a.b);
+        try {
+            String string4 = rd7.g1().getString("language", null);
+            if (string4 != null && (jd6Var2 = F0(string4)) != null) {
+                z = true;
+            }
+            if (jd6Var2 == null && this.z.getLanguage() != null) {
+                jd6Var2 = F0(this.z.getLanguage());
+            }
+            if (jd6Var2 == null && (jd6Var2 = F0(H0(this.z))) == null) {
+                jd6Var2 = F0("en");
+            }
+            d(jd6Var2, z, true, yhf.w0);
+        } catch (Exception e) {
+            xc4.g(e, true);
+        }
+        try {
+            IntentFilter intentFilter = new IntentFilter("android.intent.action.TIMEZONE_CHANGED");
+            if (Build.VERSION.SDK_INT >= 33) {
+                a.b.registerReceiver(new il(this, b2), intentFilter, 4);
+            } else {
+                a.b.registerReceiver(new il(this, b2), intentFilter);
+            }
+        } catch (Exception e2) {
+            xc4.g(e2, true);
+        }
+        pm.h3(new Runnable(this) { // from class: yc6
+            public final /* synthetic */ md6 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b4 = b;
+                md6 md6Var = this.b;
+                switch (b4) {
+                    case 0:
+                        md6Var.V0(yhf.w0, true);
+                        break;
+                    default:
+                        md6Var.F = md6.Q0();
+                        break;
+                }
+            }
+        });
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:31:0x00ed  */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x00fb A[RETURN] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static String A(kdc kdcVar, long j, Locale locale, boolean z) {
+        String a02;
+        long j2 = kdcVar.date * 1000;
+        if (kdcVar.relative && !z) {
+            return Build.VERSION.SDK_INT >= 24 ? dj0.k(j2 - j, locale) : DateUtils.getRelativeTimeSpanString(j2, j, 1000L, 262144).toString();
+        }
+        boolean z2 = z | (kdcVar.flags == 0);
+        String str = "";
+        String format = kdcVar.day_of_week ? D0().A0().format(j2) : "";
+        String format2 = z2 ? D0().r0().format(j2) : kdcVar.long_date ? D0().h0().format(j2) : kdcVar.short_date ? D0().B0().format(j2) : "";
+        if (z2) {
+            Calendar calendar = Calendar.getInstance();
+            calendar.setTimeInMillis(j2);
+            str = calendar.get(13) != 0 ? D0().q0().format(j2) : D0().o0().format(j2);
+        } else if (kdcVar.long_time) {
+            str = D0().q0().format(j2);
+        } else if (kdcVar.short_time) {
+            str = D0().o0().format(j2);
+        }
+        boolean isEmpty = TextUtils.isEmpty(format);
+        boolean isEmpty2 = TextUtils.isEmpty(format2);
+        boolean isEmpty3 = TextUtils.isEmpty(str);
+        if (isEmpty2) {
+            if (isEmpty3) {
+                return format;
+            }
+            format2 = str;
+        } else if (!isEmpty3) {
+            a02 = a0(null, null, 2131742030, format2, str);
+            return isEmpty ? a0(null, null, 2131745865, format, a02) : a02;
+        }
+        a02 = format2;
+        if (isEmpty) {
+        }
+    }
+
+    public static String B(long j) {
+        long j2 = j * 1000;
+        try {
+            return a0(null, null, 2131752264, Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? a0(null, null, 2131742030, D0().p0().format(new Date(j2)), D0().o0().format(new Date(j2))) : a0(null, null, 2131742030, D0().B0().format(new Date(j2)), D0().o0().format(new Date(j2))));
+        } catch (Exception e) {
+            xc4.g(e, true);
+            return "LOC_ERR";
+        }
+    }
+
+    public static String C(int i) {
+        int i2 = (i / 60) / 60;
+        int i3 = i - (i2 * 3600);
+        int i4 = i3 / 60;
+        int i5 = i3 - (i4 * 60);
+        if (i2 != 0) {
+            return String.format("%dh", Integer.valueOf(i2 + (i4 > 30 ? 1 : 0)));
+        }
+        if (i4 != 0) {
+            return String.format("%d", Integer.valueOf(i4 + (i5 > 30 ? 1 : 0)));
+        }
+        return String.format("%d", Integer.valueOf(i5));
+    }
+
+    public static String D(long j) {
+        long j2 = j * 1000;
+        try {
+            Calendar calendar = Calendar.getInstance();
+            int i = calendar.get(6);
+            int i2 = calendar.get(1);
+            calendar.setTimeInMillis(j2);
+            int i3 = calendar.get(6);
+            int i4 = calendar.get(1);
+            if (i3 != i || i2 != i4) {
+                return (i3 + 1 == i && i2 == i4) ? a0(null, null, 2131748352, a0("YesterdayAtFormatted", null, 2131742090, D0().o0().format(new Date(j2)))) : Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? a0(null, null, 2131748352, a0(null, null, 2131742030, D0().p0().format(new Date(j2)), D0().o0().format(new Date(j2)))) : a0(null, null, 2131748352, a0(null, null, 2131742030, D0().B0().format(new Date(j2)), D0().o0().format(new Date(j2))));
+            }
+            int currentTime = ((int) (ConnectionsManager.getInstance(yhf.w0).getCurrentTime() - (j2 / 1000))) / 60;
+            return currentTime < 1 ? M0(2131748351, null) : currentTime < 60 ? G(currentTime, "UpdatedMinutes", new Object[0]) : a0(null, null, 2131748352, a0("TodayAtFormatted", null, 2131743460, D0().o0().format(new Date(j2))));
+        } catch (Exception e) {
+            xc4.g(e, true);
+            return "LOC_ERR";
+        }
+    }
+
+    public static md6 D0() {
+        md6 md6Var;
+        md6 md6Var2 = d0;
+        if (md6Var2 != null) {
+            return md6Var2;
+        }
+        synchronized (md6.class) {
+            md6Var = d0;
+            if (md6Var == null) {
+                md6Var = new md6();
+                d0 = md6Var;
+            }
+        }
+        return md6Var;
+    }
+
+    public static String E(long j, char c) {
+        if (j < 0) {
+            return "-".concat(E(-j, c));
+        }
+        StringBuilder sb = new StringBuilder(String.format("%d", Long.valueOf(j)));
+        for (int length = sb.length() - 3; length > 0; length -= 3) {
+            sb.insert(length, c);
+        }
+        return sb.toString();
+    }
+
+    public static String E0(String str) {
+        if (str.length() != 2 || str.equals("YL")) {
+            return null;
+        }
+        if (str.equals("FT")) {
+            return "💎";
+        }
+        if (str.equals("XG")) {
+            return "🛰";
+        }
+        if (str.equals("XV")) {
+            return "🌍";
+        }
+        char[] charArray = str.toCharArray();
+        return new String(new char[]{55356, (char) (((charArray[0] + 61861) & 1023) + 56320), 55356, (char) (((charArray[1] + 61861) & 1023) + 56320)});
+    }
+
+    public static CharSequence F(String str, int i, CharSequence... charSequenceArr) {
+        if (str.length() == 0 || D0().A == null) {
+            return "LOC_ERR:".concat(str);
+        }
+        D0();
+        String p = tm6.p(str, "_", f1(D0().A.a(i)));
+        Object[] objArr = new Object[charSequenceArr.length + 1];
+        objArr[0] = Integer.valueOf(i);
+        System.arraycopy(charSequenceArr, 0, objArr, 1, charSequenceArr.length);
+        return V(p, str.concat("_other"), 0, objArr);
+    }
+
+    public static String G(int i, String str, Object... objArr) {
+        if (str.length() == 0 || D0().A == null) {
+            return "LOC_ERR:".concat(str);
+        }
+        D0();
+        String p = tm6.p(str, "_", f1(D0().A.a(i)));
+        Object[] objArr2 = new Object[objArr.length + 1];
+        objArr2[0] = Integer.valueOf(i);
+        System.arraycopy(objArr, 0, objArr2, 1, objArr.length);
+        return a0(p, str.concat("_other"), 0, objArr2);
+    }
+
+    public static String H(char c, String str, int i) {
+        return K(str, i, c, new Object[0]);
+    }
+
+    public static String H0(Locale locale) {
+        if (locale == null) {
+            return "en";
+        }
+        String language = locale.getLanguage();
+        String country = locale.getCountry();
+        String variant = locale.getVariant();
+        if (language.length() == 0 && country.length() == 0) {
+            return "en";
+        }
+        StringBuilder sb = new StringBuilder(11);
+        sb.append(language);
+        if (country.length() > 0 || variant.length() > 0) {
+            sb.append('_');
+        }
+        sb.append(country);
+        if (variant.length() > 0) {
+            sb.append('_');
+        }
+        sb.append(variant);
+        return sb.toString();
+    }
+
+    public static String I(int i, String str) {
+        return H(',', str, i);
+    }
+
+    public static String I0() {
+        jd6 jd6Var = D0().B;
+        if (jd6Var != null) {
+            return jd6Var.c();
+        }
+        Locale locale = D0().y;
+        if (locale == null) {
+            return "en";
+        }
+        String language = locale.getLanguage();
+        String country = locale.getCountry();
+        String variant = locale.getVariant();
+        if (language.length() == 0 && country.length() == 0) {
+            return "en";
+        }
+        StringBuilder sb = new StringBuilder(11);
+        sb.append(language);
+        if (country.length() > 0 || variant.length() > 0) {
+            sb.append('-');
+        }
+        sb.append(country);
+        if (variant.length() > 0) {
+            sb.append('_');
+        }
+        sb.append(variant);
+        return sb.toString();
+    }
+
+    public static String J(int i, String str, Object... objArr) {
+        return K(str, i, ',', objArr);
+    }
+
+    public static String J0(int i, String str) {
+        if (str.length() == 0 || D0().A == null) {
+            return "LOC_ERR:".concat(str);
+        }
+        D0();
+        return D0().O0(0, tm6.p(str, "_", f1(D0().A.a(i))), str.concat("_other"));
+    }
+
+    public static String K(String str, int i, char c, Object... objArr) {
+        try {
+            if (str.length() == 0 || D0().A == null) {
+                return "LOC_ERR:".concat(str);
+            }
+            D0();
+            String str2 = str + "_" + f1(D0().A.a(i));
+            int i2 = 0;
+            StringBuilder sb = new StringBuilder(String.format("%d", Integer.valueOf(i)));
+            for (int length = sb.length() - 3; length > 0; length -= 3) {
+                sb.insert(length, c);
+            }
+            boolean z = i21.a;
+            String a = D0().Y.a(str2);
+            if (a == null) {
+                a = D0().Y.a(str + "_other");
+            }
+            if (a == null) {
+                try {
+                    md6 D0 = D0();
+                    D0.i();
+                    a = D0.W.a(str2);
+                } catch (Exception unused) {
+                }
+            }
+            if (a == null) {
+                md6 D02 = D0();
+                D02.i();
+                a = D02.W.a(str + "_other");
+            }
+            String replace = a.replace("%d", "%1$s").replace("%1$d", "%1$s");
+            int length2 = objArr.length + 1;
+            Object[] objArr2 = new Object[length2];
+            while (i2 < length2) {
+                objArr2[i2] = i2 == 0 ? sb : objArr[i2 - 1];
+                i2++;
+            }
+            return D0().y != null ? String.format(D0().y, replace, objArr2) : String.format(replace, objArr2);
+        } catch (Exception e) {
+            xc4.g(e, true);
+            return "LOC_ERR: ".concat(str);
+        }
+    }
+
+    public static String K0(String str) {
+        String a = D0().Y.a(str);
+        if (a != null) {
+            return a;
+        }
+        md6 D0 = D0();
+        D0.i();
+        return D0.W.a(str);
+    }
+
+    public static String L(long j) {
+        long j2 = j * 1000;
+        try {
+            Calendar calendar = Calendar.getInstance();
+            int i = calendar.get(6);
+            int i2 = calendar.get(1);
+            calendar.setTimeInMillis(j2);
+            int i3 = calendar.get(6);
+            int i4 = calendar.get(1);
+            return (i3 == i && i2 == i4) ? a0(null, null, 2131746733, D0().o0().format(new Date(j2))) : (i3 + 1 == i && i2 == i4) ? a0(null, null, 2131746732, D0().o0().format(new Date(j2))) : Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? a0(null, null, 2131746734, D0().p0().format(new Date(j2)), D0().o0().format(new Date(j2))) : a0(null, null, 2131746734, D0().B0().format(new Date(j2)), D0().o0().format(new Date(j2)));
+        } catch (Exception e) {
+            xc4.g(e, true);
+            return "LOC_ERR";
+        }
+    }
+
+    public static String L0(int i) {
+        return M0(i, null);
+    }
+
+    public static String M(int i, boolean z) {
+        return a0(null, null, z ? 2131746691 : 2131746703, i < 86400 ? R(i) : G(i / 86400, "Days", new Object[0]));
+    }
+
+    public static String M0(int i, String str) {
+        return D0().O0(i, str, null);
+    }
+
+    public static String N(long j) {
+        try {
+            long j2 = j / 60;
+            long j3 = j2 / 60;
+            long j4 = j3 / 24;
+            long j5 = j4 / 30;
+            long j6 = j4 / 365;
+            return j6 >= 1 ? j6 == 1 ? M0(2131742103, null) : H(',', "YearsAgo", (int) j6) : j5 >= 1 ? j5 == 1 ? M0(2131747946, null) : H(',', "MonthsAgo", (int) j5) : j4 >= 1 ? j4 == 1 ? M0(2131751591, null) : H(',', "DaysAgo", (int) j4) : j3 >= 1 ? j3 == 1 ? M0(2131748931, null) : H(',', "HoursAgo", (int) j3) : j2 >= 1 ? j2 == 1 ? M0(2131748027, null) : H(',', "MinutesAgo", (int) j2) : M0(2131748623, null);
+        } catch (Exception e) {
+            xc4.g(e, true);
+            return "LOC_ERR";
+        }
+    }
+
+    public static String N0(String str) {
+        return TextUtils.isEmpty(str) ? b50.i("LOC_ERR:", str) : M0(0, str);
+    }
+
+    public static String O(long j) {
+        long j2 = j * 1000;
+        try {
+            Calendar calendar = Calendar.getInstance();
+            int i = calendar.get(6);
+            int i2 = calendar.get(1);
+            calendar.setTimeInMillis(j2);
+            int i3 = calendar.get(6);
+            int i4 = calendar.get(1);
+            return (i3 == i && i2 == i4) ? a0(null, null, 2131743459, D0().o0().format(new Date(j2))) : (i3 + 1 == i && i2 == i4) ? a0(null, null, 2131742090, D0().o0().format(new Date(j2))) : Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? a0(null, null, 2131742030, D0().p0().format(new Date(j2)), D0().o0().format(new Date(j2))) : a0(null, null, 2131742030, D0().B0().format(new Date(j2)), D0().o0().format(new Date(j2)));
+        } catch (Exception e) {
+            xc4.g(e, true);
+            return "LOC_ERR";
+        }
+    }
+
+    public static String P(long j) {
+        long j2 = j * 1000;
+        try {
+            Calendar calendar = Calendar.getInstance();
+            int i = calendar.get(6);
+            int i2 = calendar.get(1);
+            long timeInMillis = calendar.getTimeInMillis();
+            calendar.setTimeInMillis(j2);
+            int i3 = calendar.get(6);
+            int i4 = calendar.get(1);
+            long j3 = timeInMillis - j2;
+            return j3 < 60000 ? M0(2131744880, null) : j3 < 3600000 ? G((int) (j3 / 60000), "ShortMinutesAgo", new Object[0]) : (i3 == i && i2 == i4) ? j3 < 43200000 ? G((int) (j3 / 3600000), "ShortHoursAgo", new Object[0]) : M0(2131744878, null) : (i3 + 1 == i && i2 == i4) ? M0(2131744877, null) : Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? D0().p0().format(new Date(j2)) : a0(null, null, 2131742030, D0().B0().format(new Date(j2)), D0().o0().format(new Date(j2)));
+        } catch (Exception e) {
+            xc4.g(e, true);
+            return "LOC_ERR";
+        }
+    }
+
+    public static String Q(long j) {
+        long j2 = j * 1000;
+        try {
+            if (Math.abs(System.currentTimeMillis() - j2) < 31536000000L) {
+                return D0().v0().format(new Date(j2)) + ", " + D0().o0().format(new Date(j2));
+            }
+            return D0().x0().format(new Date(j2)) + ", " + D0().o0().format(new Date(j2));
+        } catch (Exception e) {
+            xc4.g(e, true);
+            return "LOC_ERR";
+        }
+    }
+
+    public static String Q0() {
+        Locale locale = D0().z;
+        if (locale == null) {
+            return "en";
+        }
+        String language = locale.getLanguage();
+        String country = locale.getCountry();
+        String variant = locale.getVariant();
+        if (language.length() == 0 && country.length() == 0) {
+            return "en";
+        }
+        StringBuilder sb = new StringBuilder(11);
+        sb.append(language);
+        if (country.length() > 0 || variant.length() > 0) {
+            sb.append('-');
+        }
+        sb.append(country);
+        if (variant.length() > 0) {
+            sb.append('_');
+        }
+        sb.append(variant);
+        return sb.toString();
+    }
+
+    public static String R(int i) {
+        int i2 = i / 3600;
+        int i3 = (i / 60) % 60;
+        int i4 = i % 60;
+        StringBuilder sb = new StringBuilder();
+        if (i2 > 0) {
+            if (sb.length() > 0) {
+                sb.append(":");
+            }
+            sb.append(i2 >= 10 ? "" : "0");
+            sb.append(i2);
+        }
+        if (sb.length() > 0) {
+            sb.append(":");
+        }
+        sb.append(i3 >= 10 ? "" : "0");
+        sb.append(i3);
+        if (sb.length() > 0) {
+            sb.append(":");
+        }
+        sb.append(i4 >= 10 ? "" : "0");
+        sb.append(i4);
+        return sb.toString();
+    }
+
+    public static String S(int[] iArr, int i) {
+        StringBuilder sb = new StringBuilder();
+        int i2 = 0;
+        while (true) {
+            int i3 = i / 1000;
+            if (i3 <= 0) {
+                break;
+            }
+            sb.append("K");
+            i2 = (i % 1000) / 100;
+            i = i3;
+        }
+        if (iArr != null) {
+            double d = (i2 / 10.0d) + i;
+            for (int i4 = 0; i4 < sb.length(); i4++) {
+                d *= 1000.0d;
+            }
+            iArr[0] = (int) d;
+        }
+        if (i2 == 0 || sb.length() <= 0) {
+            if (sb.length() == 2) {
+                Locale locale = Locale.US;
+                return op1.o(i, "M");
+            }
+            Locale locale2 = Locale.US;
+            return op1.o(i, sb.toString());
+        }
+        if (sb.length() == 2) {
+            Locale locale3 = Locale.US;
+            return i + "." + i2 + "M";
+        }
+        Locale locale4 = Locale.US;
+        return i + "." + i2 + sb.toString();
+    }
+
+    public static String T(long j) {
+        try {
+            Calendar calendar = Calendar.getInstance();
+            calendar.setTimeInMillis(System.currentTimeMillis());
+            int i = calendar.get(1);
+            long j2 = j * 1000;
+            calendar.setTimeInMillis(j2);
+            if (i == calendar.get(1)) {
+                return D0().p0().format(j2);
+            }
+            return D0().p0().format(j2) + ", " + calendar.get(1);
+        } catch (Exception e) {
+            xc4.g(e, true);
+            return "LOC_ERR: formatDateChat";
+        }
+    }
+
+    public static boolean T0(File file) {
+        return file != null && new File(new File(a.h(), "malformed_locales"), file.getName()).exists();
+    }
+
+    public static CharSequence U(int i, Object... objArr) {
+        return V(null, null, i, objArr);
+    }
+
+    public static boolean U0(int i) {
+        if (i == 9 || i == 10 || i == 13) {
+            return true;
+        }
+        if (i >= 32 && i <= 55295) {
+            return true;
+        }
+        if (i < 57344 || i > 65533) {
+            return i >= 65536 && i <= 1114111;
+        }
+        return true;
+    }
+
+    public static CharSequence V(String str, String str2, int i, Object... objArr) {
+        String str3;
+        try {
+            String P0 = D0().P0(i, str, str2);
+            if (P0 == null) {
+                return "LOC_ERR: " + str;
+            }
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(P0);
+            int i2 = 0;
+            while (i2 < objArr.length) {
+                String str4 = "s";
+                Object obj = objArr[i2];
+                if (obj instanceof CharSequence) {
+                    str3 = (CharSequence) obj;
+                } else {
+                    if (obj instanceof Integer) {
+                        str3 = "" + ((Integer) objArr[i2]);
+                    } else if (obj instanceof Long) {
+                        str3 = "" + ((Long) objArr[i2]);
+                    } else {
+                        str3 = obj == null ? "null" : "";
+                    }
+                    str4 = "d";
+                }
+                StringBuilder sb = new StringBuilder();
+                sb.append("%");
+                i2++;
+                sb.append(i2);
+                sb.append("$");
+                sb.append(str4);
+                String sb2 = sb.toString();
+                int indexOf = spannableStringBuilder.toString().indexOf(sb2);
+                if (indexOf != -1) {
+                    spannableStringBuilder.replace(indexOf, sb2.length() + indexOf, str3);
+                } else {
+                    String str5 = "%" + str4;
+                    int indexOf2 = spannableStringBuilder.toString().indexOf(str5);
+                    if (indexOf2 != -1) {
+                        spannableStringBuilder.replace(indexOf2, str5.length() + indexOf2, str3);
+                    }
+                }
+            }
+            return spannableStringBuilder;
+        } catch (Exception e) {
+            xc4.g(e, true);
+            return "LOC_ERR: " + str;
+        }
+    }
+
+    public static String W(int i, long j, boolean z) {
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTimeInMillis(System.currentTimeMillis());
+        int i2 = calendar.get(1);
+        int i3 = calendar.get(6);
+        calendar.setTimeInMillis(j * 1000);
+        int i4 = i2 == calendar.get(1) ? (z && calendar.get(6) == i3) ? 0 : 1 : 2;
+        if (i == 1) {
+            i4 += 3;
+        } else if (i == 2) {
+            i4 += 6;
+        } else if (i == 3) {
+            i4 += 9;
+        } else if (i == 4) {
+            i4 += 12;
+        }
+        return D0().w0(i4).format(calendar.getTimeInMillis());
+    }
+
+    public static String X(long j) {
+        long j2 = j * 1000;
+        try {
+            Calendar calendar = Calendar.getInstance();
+            int i = calendar.get(6);
+            int i2 = calendar.get(1);
+            long timeInMillis = calendar.getTimeInMillis();
+            calendar.setTimeInMillis(j2);
+            int i3 = calendar.get(6);
+            int i4 = calendar.get(1);
+            long j3 = timeInMillis - j2;
+            if (j3 < 60000) {
+                return M0(2131745526, null);
+            }
+            if (j3 >= 3600000) {
+                return (i3 == i && i2 == i4) ? a0(null, null, 2131743459, D0().o0().format(new Date(j2))) : (i3 + 1 == i && i2 == i4) ? a0(null, null, 2131742090, D0().o0().format(new Date(j2))) : Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? a0(null, null, 2131742030, D0().p0().format(new Date(j2)), D0().o0().format(new Date(j2))) : a0(null, null, 2131742030, D0().B0().format(new Date(j2)), D0().o0().format(new Date(j2)));
+            }
+            int i5 = (int) (j3 / 60000);
+            return G(i5, "MinutesAgo", Integer.valueOf(i5));
+        } catch (Exception e) {
+            xc4.g(e, true);
+            return "LOC_ERR";
+        }
+    }
+
+    public static void X0(String str) {
+        if (i21.a) {
+            xc4.b("set as patched " + str + " langpack");
+        }
+        rd7.g1().edit().putBoolean("lngpack_patched_" + str, true).apply();
+    }
+
+    public static String Y(int i, String str, Object... objArr) {
+        return a0(str, null, i, objArr);
+    }
+
+    public static String Z(int i, Object... objArr) {
+        return a0(null, null, i, objArr);
+    }
+
+    public static String a(String str) {
+        return str.replace(' ', (char) 160);
+    }
+
+    public static String a0(String str, String str2, int i, Object... objArr) {
+        try {
+            String P0 = D0().P0(i, str, str2);
+            if (P0 != null) {
+                return D0().y != null ? String.format(D0().y, P0, objArr) : String.format(P0, objArr);
+            }
+            return "LOC_ERR: " + str;
+        } catch (Exception e) {
+            xc4.g(e, true);
+            if (i != 0) {
+                try {
+                    return String.format(a.b.getString(i), objArr);
+                } catch (Exception unused) {
+                    return b50.i("LOC_ERR: ", str);
+                }
+            }
+            return b50.i("LOC_ERR: ", str);
+        }
+    }
+
+    public static String b0(String str, Object... objArr) {
+        try {
+            return D0().y != null ? String.format(D0().y, str, objArr) : String.format(str, objArr);
+        } catch (Exception e) {
+            xc4.g(e, true);
+            return "LOC_ERR: " + str;
+        }
+    }
+
+    public static String c0(int i) {
+        if (i < 60) {
+            return G(i, "Seconds", new Object[0]);
+        }
+        if (i < 3600) {
+            return G(i / 60, "Minutes", new Object[0]);
+        }
+        if (i < 86400) {
+            return G((i / 60) / 60, "Hours", new Object[0]);
+        }
+        if (i < 604800) {
+            return G(((i / 60) / 60) / 24, "Days", new Object[0]);
+        }
+        if (i >= 2678400) {
+            return (i < 31536000 || i % 31536000 != 0) ? G((((i / 60) / 60) / 24) / 30, "Months", new Object[0]) : G((((i / 60) / 60) / 24) / 365, "Years", new Object[0]);
+        }
+        int i2 = ((i / 60) / 60) / 24;
+        return i % 7 == 0 ? G(i2 / 7, "Weeks", new Object[0]) : tm6.p(G(i2 / 7, "Weeks", new Object[0]), " ", G(i2 % 7, "Days", new Object[0]));
+    }
+
+    public static String d0(int i, w8d w8dVar, boolean[] zArr, boolean[] zArr2) {
+        x9d x9dVar;
+        x9d x9dVar2;
+        x9d x9dVar3;
+        if (w8dVar != null && (x9dVar3 = w8dVar.status) != null && x9dVar3.expires == 0) {
+            if (x9dVar3 instanceof fad) {
+                x9dVar3.expires = x9dVar3.by_me ? -1000 : -100;
+            } else if (x9dVar3 instanceof bad) {
+                x9dVar3.expires = x9dVar3.by_me ? -1001 : -101;
+            } else if (x9dVar3 instanceof z9d) {
+                x9dVar3.expires = x9dVar3.by_me ? -1002 : -102;
+            }
+        }
+        if (w8dVar != null && (x9dVar2 = w8dVar.status) != null && x9dVar2.expires <= 0 && rd7.w1(i).f0.containsKey(Long.valueOf(w8dVar.id))) {
+            if (zArr != null) {
+                zArr[0] = true;
+            }
+            return M0(2131747358, "Online");
+        }
+        if (w8dVar == null || (x9dVar = w8dVar.status) == null || x9dVar.expires == 0 || hif.z(w8dVar) || (w8dVar instanceof jad)) {
+            return M0(2131754947, "ALongTimeAgo");
+        }
+        int currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
+        int i2 = w8dVar.status.expires;
+        if (i2 <= currentTime) {
+            return i2 == -1 ? M0(2131748820, "Invisible") : (i2 == -100 || i2 == -1000) ? M0(2131748647, "Lately") : (i2 == -101 || i2 == -1001) ? M0(2131742109, "WithinAWeek") : (i2 == -102 || i2 == -1002) ? M0(2131742110, "WithinAMonth") : w(i2, zArr2);
+        }
+        if (zArr != null) {
+            zArr[0] = true;
+        }
+        return M0(2131747358, "Online");
+    }
+
+    public static String e0(long j, boolean z) {
+        long j2 = 1000 * j;
+        try {
+            Calendar calendar = Calendar.getInstance();
+            int i = calendar.get(1);
+            calendar.setTimeInMillis(j2);
+            int i2 = calendar.get(1);
+            int i3 = calendar.get(2);
+            String[] strArr = {M0(2131748728, null), M0(2131750752, null), M0(2131748289, null), M0(2131754126, null), M0(2131748268, null), M0(2131748706, null), M0(2131748708, null), M0(2131753849, null), M0(2131745088, null), M0(2131747362, null), M0(2131747367, null), M0(2131751528, null)};
+            if (i == i2 && !z) {
+                return strArr[i3];
+            }
+            return strArr[i3] + " " + i2;
+        } catch (Exception e) {
+            xc4.g(e, true);
+            return "LOC_ERR";
+        }
+    }
+
+    public static String e1(long j) {
+        long j2 = j * 1000;
+        try {
+            if (Math.abs(System.currentTimeMillis() - j2) >= 31536000000L) {
+                return D0().B0().format(new Date(j2));
+            }
+            Calendar calendar = Calendar.getInstance();
+            int i = calendar.get(6);
+            calendar.setTimeInMillis(j2);
+            int i2 = calendar.get(6) - i;
+            return (i2 == 0 || (i2 == -1 && System.currentTimeMillis() - j2 < 28800000)) ? D0().o0().format(new Date(j2)) : (i2 <= -7 || i2 > -1) ? D0().p0().format(new Date(j2)) : D0().z0().format(new Date(j2));
+        } catch (Exception e) {
+            xc4.g(e, true);
+            return "LOC_ERR";
+        }
+    }
+
+    public static String f0(long j) {
+        long j2 = 1000 * j;
+        try {
+            Calendar calendar = Calendar.getInstance();
+            calendar.get(1);
+            calendar.setTimeInMillis(j2);
+            int i = calendar.get(1);
+            int i2 = calendar.get(2);
+            return new String[]{M0(2131748728, null), M0(2131750752, null), M0(2131748289, null), M0(2131754126, null), M0(2131748268, null), M0(2131748706, null), M0(2131748708, null), M0(2131753849, null), M0(2131745088, null), M0(2131747362, null), M0(2131747367, null), M0(2131751528, null)}[i2] + " " + calendar.get(5) + ", " + i;
+        } catch (Exception e) {
+            xc4.g(e, true);
+            return "LOC_ERR";
+        }
+    }
+
+    public static String f1(int i) {
+        return i != 1 ? i != 2 ? i != 4 ? i != 8 ? i != 16 ? "other" : "many" : "few" : "two" : "one" : "zero";
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static Spannable g(String str) {
+        if (str instanceof Spannable) {
+            Spannable spannable = (Spannable) str;
+            spannable.setSpan(new wef(pm.o()), 0, str.length(), 33);
+            return spannable;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
+        spannableStringBuilder.setSpan(new wef(pm.o()), 0, str.length(), 33);
+        return spannableStringBuilder;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:12:0x005e  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x005b A[SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int h(HashMap hashMap) {
+        int i;
+        String str;
+        HashSet hashSet = new HashSet();
+        int i2 = 0;
+        for (String str2 : hashMap.keySet()) {
+            if (str2 != null) {
+                if (str2.endsWith("_other")) {
+                    i = 6;
+                } else if (str2.endsWith("_zero") || str2.endsWith("_many")) {
+                    i = 5;
+                } else if (str2.endsWith("_one") || str2.endsWith("_two") || str2.endsWith("_few")) {
+                    i = 4;
+                } else {
+                    str = null;
+                    if (str != null) {
+                        if (!hashSet.contains(str)) {
+                            hashSet.add(str);
+                        }
+                    }
+                    i2++;
+                }
+                str = sr2.n(i, 0, str2);
+                if (str != null) {
+                }
+                i2++;
+            }
+        }
+        hashSet.clear();
+        return i2;
+    }
+
+    public static String i0(int i, String str) {
+        if (str != null && str.equalsIgnoreCase("ft")) {
+            return M0(i, null);
+        }
+        try {
+            return new Locale("", str).getDisplayCountry(D0().y);
+        } catch (Exception e) {
+            xc4.g(e, true);
+            return null;
+        }
+    }
+
+    public static String j0() {
+        jd6 jd6Var = D0().B;
+        return (jd6Var == null || TextUtils.isEmpty(jd6Var.a)) ? M0(2131748689, "LanguageName") : jd6Var.a;
+    }
+
+    public static FastDateFormat k(String str, String str2, Locale locale) {
+        if (str.length() == 0) {
+            str = str2;
+        }
+        try {
+            return FastDateFormat.getInstance(str, locale);
+        } catch (Exception unused) {
+            return FastDateFormat.getInstance(str2, locale);
+        }
+    }
+
+    public static int k0(jd6 jd6Var, e8c e8cVar) {
+        String lowerCase = e8cVar.lang_code.replace('-', '_').toLowerCase();
+        if (lowerCase.equals(jd6Var.c)) {
+            return 0;
+        }
+        return lowerCase.equals(jd6Var.e) ? 1 : -1;
+    }
+
+    public static void l() {
+        if (g0 == null) {
+            int i = yda.o1;
+            if (i != 0) {
+                g0 = Boolean.valueOf(i == 2);
+                return;
+            }
+            try {
+                TelephonyManager telephonyManager = (TelephonyManager) a.b.getSystemService("phone");
+                if (telephonyManager != null) {
+                    String upperCase = telephonyManager.getSimCountryIso().toUpperCase();
+                    g0 = Boolean.valueOf("US".equals(upperCase) || "GB".equals(upperCase) || "MM".equals(upperCase) || "LR".equals(upperCase));
+                }
+            } catch (Exception e) {
+                g0 = Boolean.FALSE;
+                xc4.g(e, true);
+            }
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:83:0x00e8, code lost:
+    
+        if (r6 != false) goto L84;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static String m(String str, boolean z) {
+        String str2;
+        int i;
+        int i2;
+        boolean z2;
+        String substring;
+        int indexOf;
+        int length = str.length();
+        StringBuilder sb = null;
+        int i3 = 0;
+        while (i3 < length) {
+            char charAt = str.charAt(i3);
+            if (charAt == '<') {
+                str2 = "&lt;";
+                if (z && str.startsWith("<![CDATA[", i3) && (indexOf = str.indexOf("]]>", i3 + 9)) >= 0) {
+                    i2 = ((indexOf + 3) - i3) - 1;
+                    str2 = null;
+                }
+                i2 = 0;
+            } else {
+                if (charAt == '>') {
+                    str2 = "&gt;";
+                } else if (charAt == '&') {
+                    if (z) {
+                        int i4 = i3 + 1;
+                        int indexOf2 = str.indexOf(59, i4);
+                        if (indexOf2 >= 0 && indexOf2 - i3 <= 9) {
+                            substring = str.substring(i4, indexOf2);
+                            switch (substring) {
+                                case "gt":
+                                case "lt":
+                                case "amp":
+                                case "apos":
+                                case "quot":
+                                    z2 = true;
+                                    break;
+                                default:
+                                    if (substring.length() >= 2 && substring.charAt(0) == '#') {
+                                        boolean z3 = substring.charAt(1) == 'x';
+                                        int i5 = z3 ? 2 : 1;
+                                        if (i5 < substring.length()) {
+                                            int i6 = 0;
+                                            while (i5 < substring.length()) {
+                                                int i7 = 16;
+                                                int digit = Character.digit(substring.charAt(i5), z3 ? 16 : 10);
+                                                if (digit >= 0 && substring.charAt(i5) <= 'f') {
+                                                    if (!z3) {
+                                                        i7 = 10;
+                                                    }
+                                                    i6 = (i6 * i7) + digit;
+                                                    i5++;
+                                                }
+                                            }
+                                            z2 = U0(i6);
+                                            break;
+                                        }
+                                    }
+                                    break;
+                            }
+                        }
+                        z2 = false;
+                    }
+                    str2 = "&amp;";
+                } else if (Character.isHighSurrogate(charAt) && (i = i3 + 1) < length && Character.isLowSurrogate(str.charAt(i))) {
+                    str2 = null;
+                    i2 = 1;
+                } else {
+                    if (!U0(charAt)) {
+                        str2 = "";
+                    }
+                    str2 = null;
+                }
+                i2 = 0;
+            }
+            if (str2 != null && sb == null) {
+                sb = new StringBuilder(length + 16);
+                sb.append((CharSequence) str, 0, i3);
+            }
+            if (sb != null) {
+                if (str2 != null) {
+                    sb.append(str2);
+                } else {
+                    sb.append((CharSequence) str, i3, i3 + i2 + 1);
+                }
+            }
+            i3 = i3 + i2 + 1;
+        }
+        return sb != null ? sb.toString() : str;
+    }
+
+    public static String n(CharSequence charSequence) {
+        StringBuilder sb = new StringBuilder(charSequence);
+        int length = sb.length();
+        for (int i = 0; i < length; i++) {
+            char charAt = sb.charAt(i);
+            if ((charAt < '0' || charAt > '9') && charAt != '.' && charAt != ',') {
+                int i2 = 0;
+                while (i2 < 18) {
+                    int i3 = 0;
+                    while (true) {
+                        char[] cArr = f0[i2];
+                        if (i3 >= cArr.length) {
+                            break;
+                        }
+                        if (charAt == cArr[i3]) {
+                            sb.setCharAt(i, e0[i3]);
+                            i2 = 18;
+                            break;
+                        }
+                        i3++;
+                    }
+                    i2++;
+                }
+            }
+        }
+        return sb.toString();
+    }
+
+    public static String o(int i) {
+        if (i <= 3600) {
+            return i > 60 ? G(i / 60, "Minutes", new Object[0]) : G(i, "Seconds", new Object[0]);
+        }
+        String G = G(i / 3600, "Hours", new Object[0]);
+        int i2 = (i % 3600) / 60;
+        if (i2 <= 0) {
+            return G;
+        }
+        StringBuilder l = b50.l(G, ", ");
+        l.append(G(i2, "Minutes", new Object[0]));
+        return l.toString();
+    }
+
+    public static String r(long j, boolean z) {
+        long j2 = j * 1000;
+        try {
+            Calendar calendar = Calendar.getInstance();
+            int i = calendar.get(6);
+            int i2 = calendar.get(1);
+            calendar.setTimeInMillis(j2);
+            int i3 = calendar.get(6);
+            int i4 = calendar.get(1);
+            return (i3 == i && i2 == i4) ? z ? M0(2131744878, null) : D0().o0().format(new Date(j2)) : (i3 + 1 == i && i2 == i4) ? M0(2131742092, "Yesterday") : Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? D0().p0().format(new Date(j2)) : D0().B0().format(new Date(j2));
+        } catch (Exception e) {
+            xc4.g(e, true);
+            return "LOC_ERR: formatDate";
+        }
+    }
+
+    public static String s(long j, boolean z) {
+        long j2 = j * 1000;
+        try {
+            Calendar calendar = Calendar.getInstance();
+            int i = calendar.get(6);
+            int i2 = calendar.get(1);
+            calendar.setTimeInMillis(j2);
+            int i3 = calendar.get(6);
+            int i4 = calendar.get(1);
+            return (i3 == i && i2 == i4) ? z ? a0(null, null, 2131743460, D0().o0().format(new Date(j2))) : a0(null, null, 2131743459, D0().o0().format(new Date(j2))) : (i3 + 1 == i && i2 == i4) ? a0(null, null, 2131742090, D0().o0().format(new Date(j2))) : Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? a0(null, null, 2131742030, D0().p0().format(new Date(j2)), D0().o0().format(new Date(j2))) : a0(null, null, 2131742030, D0().B0().format(new Date(j2)), D0().o0().format(new Date(j2)));
+        } catch (Exception e) {
+            xc4.g(e, true);
+            return "LOC_ERR";
+        }
+    }
+
+    public static String t(long j) {
+        long j2 = j * 1000;
+        try {
+            Calendar calendar = Calendar.getInstance();
+            int i = calendar.get(6);
+            int i2 = calendar.get(1);
+            calendar.setTimeInMillis(j2);
+            int i3 = calendar.get(6);
+            int i4 = calendar.get(1);
+            if (i3 == i && i2 == i4) {
+                return D0().o0().format(new Date(j2));
+            }
+            if (i3 + 1 == i && i2 == i4) {
+                return a0(null, null, 2131742090, D0().o0().format(new Date(j2)));
+            }
+            if (Math.abs(System.currentTimeMillis() - j2) >= 31536000000L) {
+                return a0(null, null, 2131742030, D0().h0().format(new Date(j2)), D0().o0().format(new Date(j2)));
+            }
+            md6 D0 = D0();
+            if (D0.m == null) {
+                synchronized (D0) {
+                    try {
+                        if (D0.m == null) {
+                            Locale locale = D0.y;
+                            if (locale == null) {
+                                locale = Locale.getDefault();
+                            }
+                            D0.m = k(D0.O0(2131742032, "chatDateShort", null), "d MMM", locale);
+                        }
+                    } finally {
+                    }
+                }
+            }
+            return a0(null, null, 2131742030, D0.m.format(new Date(j2)), D0().o0().format(new Date(j2)));
+        } catch (Exception e) {
+            xc4.g(e, true);
+            return "LOC_ERR";
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:14:0x002f, code lost:
+    
+        if (java.lang.Math.abs(java.lang.System.currentTimeMillis() - r5) < 31536000000L) goto L10;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static String u(long j, boolean z) {
+        try {
+            Calendar calendar = Calendar.getInstance();
+            calendar.setTimeInMillis(System.currentTimeMillis());
+            int i = calendar.get(1);
+            long j2 = j * 1000;
+            calendar.setTimeInMillis(j2);
+            if (z) {
+                if (i != calendar.get(1)) {
+                    return D0().h0().format(j2);
+                }
+                return D0().g0().format(j2);
+            }
+        } catch (Exception e) {
+            xc4.g(e, true);
+            return "LOC_ERR: formatDateChat";
+        }
+    }
+
+    public static String v(long j) {
+        long j2 = j * 1000;
+        try {
+            Calendar calendar = Calendar.getInstance();
+            int i = calendar.get(1);
+            calendar.setTimeInMillis(j2);
+            return i == calendar.get(1) ? D0().m0().format(new Date(j2)) : D0().l0().format(new Date(j2));
+        } catch (Exception e) {
+            xc4.g(e, true);
+            return "LOC_ERR";
+        }
+    }
+
+    public static String w(long j, boolean[] zArr) {
+        long j2 = j * 1000;
+        try {
+            Calendar calendar = Calendar.getInstance();
+            int i = calendar.get(6);
+            int i2 = calendar.get(1);
+            int i3 = calendar.get(11);
+            calendar.setTimeInMillis(j2);
+            int i4 = calendar.get(6);
+            int i5 = calendar.get(1);
+            int i6 = calendar.get(11);
+            if (i4 == i && i2 == i5) {
+                return a0(null, null, 2131748653, a0("TodayAtFormatted", null, 2131743460, D0().o0().format(new Date(j2))));
+            }
+            if (i4 + 1 != i || i2 != i5) {
+                return Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? a0("LastSeenDateFormatted", null, 2131748656, a0("formatDateAtTime", null, 2131742030, D0().p0().format(new Date(j2)), D0().o0().format(new Date(j2)))) : a0("LastSeenDateFormatted", null, 2131748656, a0("formatDateAtTime", null, 2131742030, D0().B0().format(new Date(j2)), D0().o0().format(new Date(j2))));
+            }
+            if (zArr == null) {
+                return a0(null, null, 2131748653, a0("YesterdayAtFormatted", null, 2131742090, D0().o0().format(new Date(j2))));
+            }
+            zArr[0] = true;
+            return (i3 > 6 || i6 <= 18 || !c0) ? a0(null, null, 2131742090, D0().o0().format(new Date(j2))) : a0(null, null, 2131748653, D0().o0().format(new Date(j2)));
+        } catch (Exception e) {
+            xc4.g(e, true);
+            return "LOC_ERR";
+        }
+    }
+
+    public static String x(long j, boolean z) {
+        long j2 = j * 1000;
+        try {
+            Calendar calendar = Calendar.getInstance();
+            int i = calendar.get(6);
+            int i2 = calendar.get(1);
+            calendar.setTimeInMillis(j2);
+            int i3 = calendar.get(6);
+            int i4 = calendar.get(1);
+            return (i3 == i && i2 == i4 && z) ? a0(null, null, 2131743459, D0().o0().format(new Date(j2))) : (i3 + 1 == i && i2 == i4 && z) ? a0(null, null, 2131742090, D0().o0().format(new Date(j2))) : Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? a0(null, null, 2131742030, D0().g0().format(new Date(j2)), D0().o0().format(new Date(j2))) : a0(null, null, 2131742030, D0().h0().format(new Date(j2)), D0().o0().format(new Date(j2)));
+        } catch (Exception e) {
+            xc4.g(e, true);
+            return "LOC_ERR";
+        }
+    }
+
+    public static String y(float f, int i, Boolean bool) {
+        l();
+        if (bool == null ? !g0.booleanValue() : !bool.booleanValue()) {
+            if (f < 1000.0f) {
+                return i != 0 ? i != 1 ? a0("MetersShort", null, 2131748043, String.format("%d", Integer.valueOf((int) Math.max(1.0f, f)))) : a0("MetersFromYou2", null, 2131748044, String.format("%d", Integer.valueOf((int) Math.max(1.0f, f)))) : a0("MetersAway2", null, 2131748045, String.format("%d", Integer.valueOf((int) Math.max(1.0f, f))));
+            }
+            float f2 = f % 1000.0f;
+            float f3 = f / 1000.0f;
+            String format = f2 == 0.0f ? String.format("%d", Integer.valueOf((int) f3)) : String.format("%.2f", Float.valueOf(f3));
+            return i != 0 ? i != 1 ? a0("KMetersShort", null, 2131748703, format) : a0("KMetersFromYou2", null, 2131748704, format) : a0("KMetersAway2", null, 2131748705, format);
+        }
+        float f4 = f * 3.28084f;
+        if (f4 < 1000.0f) {
+            return i != 0 ? i != 1 ? a0("FootsShort", null, 2131750519, String.format("%d", Integer.valueOf((int) Math.max(1.0f, f4)))) : a0("FootsFromYou", null, 2131750520, String.format("%d", Integer.valueOf((int) Math.max(1.0f, f4)))) : a0("FootsAway", null, 2131750521, String.format("%d", Integer.valueOf((int) Math.max(1.0f, f4))));
+        }
+        float f5 = f4 % 5280.0f;
+        float f6 = f4 / 5280.0f;
+        String format2 = f5 == 0.0f ? String.format("%d", Integer.valueOf((int) f6)) : String.format("%.2f", Float.valueOf(f6));
+        return i != 0 ? i != 1 ? a0("MilesShort", null, 2131748028, format2) : a0("MilesFromYou", null, 2131748029, format2) : a0("MilesAway", null, 2131748030, format2);
+    }
+
+    public static String z(int i) {
+        if (i <= 0) {
+            return G(0, "Seconds", new Object[0]);
+        }
+        int i2 = i / 3600;
+        int i3 = (i / 60) % 60;
+        int i4 = i % 60;
+        StringBuilder sb = new StringBuilder();
+        if (i2 > 0) {
+            sb.append(G(i2, "Hours", new Object[0]));
+        }
+        if (i3 > 0) {
+            if (sb.length() > 0) {
+                sb.append(' ');
+            }
+            sb.append(G(i3, "Minutes", new Object[0]));
+        }
+        if (i4 > 0) {
+            if (sb.length() > 0) {
+                sb.append(' ');
+            }
+            sb.append(G(i4, "Seconds", new Object[0]));
+        }
+        return sb.toString();
+    }
+
+    public final FastDateFormat A0() {
+        if (this.e == null) {
+            synchronized (this) {
+                if (this.e == null) {
+                    Locale locale = this.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    this.e = k(O0(2131742007, "formatterWeekLong", null), "EEEE", locale);
+                }
+            }
+        }
+        return this.e;
+    }
+
+    public final FastDateFormat B0() {
+        if (this.g == null) {
+            synchronized (this) {
+                if (this.g == null) {
+                    Locale locale = this.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    this.g = k(O0(2131742006, "formatterYear", null), "dd.MM.yy", locale);
+                }
+            }
+        }
+        return this.g;
+    }
+
+    public final FastDateFormat C0() {
+        if (this.h == null) {
+            synchronized (this) {
+                if (this.h == null) {
+                    Locale locale = this.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    this.h = k(O0(2131742005, "formatterYearMax", null), "dd.MM.yyyy", locale);
+                }
+            }
+        }
+        return this.h;
+    }
+
+    public final jd6 F0(String str) {
+        if (str == null) {
+            return null;
+        }
+        return (jd6) this.N.get(str.toLowerCase().replace("-", "_"));
+    }
+
+    /* JADX WARN: Not initialized variable reg: 4, insn: 0x0106: MOVE (r1 I:??[OBJECT, ARRAY]) = (r4 I:??[OBJECT, ARRAY]) (LINE:263), block:B:104:0x0106 */
+    public final HashMap G0(File file, boolean z, boolean z2, boolean z3) {
+        FileInputStream fileInputStream;
+        HashMap hashMap;
+        FileInputStream fileInputStream2;
+        XmlPullParser newPullParser;
+        FileInputStream fileInputStream3 = null;
+        try {
+        } catch (Throwable th) {
+            th = th;
+            fileInputStream3 = fileInputStream;
+        }
+        try {
+            try {
+                if (!file.exists()) {
+                    return new HashMap();
+                }
+                hashMap = new HashMap(10000);
+                try {
+                    newPullParser = Xml.newPullParser();
+                    fileInputStream2 = new FileInputStream(file);
+                } catch (Exception e) {
+                    e = e;
+                    fileInputStream2 = null;
+                }
+                try {
+                    newPullParser.setInput(fileInputStream2, "UTF-8");
+                    String str = null;
+                    String str2 = null;
+                    String str3 = null;
+                    for (int eventType = newPullParser.getEventType(); eventType != 1; eventType = newPullParser.next()) {
+                        if (eventType == 2) {
+                            str2 = newPullParser.getName();
+                            if (newPullParser.getAttributeCount() > 0) {
+                                str = newPullParser.getAttributeValue(0);
+                            }
+                        } else if (eventType == 4) {
+                            if (str != null && (str3 = newPullParser.getText()) != null) {
+                                String trim = str3.trim();
+                                if (z) {
+                                    str3 = m(trim, false);
+                                } else {
+                                    String replace = trim.replace("\\n", "\n").replace("\\", "");
+                                    str3 = replace.replace("&lt;", "<");
+                                    if (z3 && !this.E && !str3.equals(replace)) {
+                                        this.E = true;
+                                        xc4.b("getLocaleFileStrings: value != old, reloadLastFile = true;");
+                                    }
+                                }
+                            }
+                        } else if (eventType == 3) {
+                            str = null;
+                            str2 = null;
+                            str3 = null;
+                        }
+                        if (str2 != null && str2.equals("string") && str3 != null && str != null && str3.length() != 0 && str.length() != 0) {
+                            hashMap.put(str, str3);
+                            str = null;
+                            str2 = null;
+                            str3 = null;
+                        }
+                    }
+                    try {
+                        fileInputStream2.close();
+                        return hashMap;
+                    } catch (Exception e2) {
+                        xc4.g(e2, true);
+                        return hashMap;
+                    }
+                } catch (Exception e3) {
+                    e = e3;
+                    try {
+                        File file2 = new File(a.h(), "malformed_locales/");
+                        file2.mkdirs();
+                        pm.E(file, new File(file2, file.getName()));
+                    } catch (Exception unused) {
+                    }
+                    xc4.g(e, true);
+                    if (z3) {
+                        xc4.b("getLocaleFileStrings: error, reloadLastFile = true;");
+                        this.E = true;
+                    }
+                    if (z2) {
+                        if (fileInputStream2 != null) {
+                            try {
+                                fileInputStream2.close();
+                            } catch (Exception e4) {
+                                xc4.g(e4, true);
+                            }
+                        }
+                        return null;
+                    }
+                    if (fileInputStream2 != null) {
+                        try {
+                            fileInputStream2.close();
+                        } catch (Exception e5) {
+                            xc4.g(e5, true);
+                        }
+                    }
+                    return hashMap == null ? new HashMap() : hashMap;
+                }
+            } catch (Exception e6) {
+                e = e6;
+                hashMap = null;
+                fileInputStream2 = null;
+            }
+        } catch (Throwable th2) {
+            th = th2;
+            if (fileInputStream3 != null) {
+                try {
+                    fileInputStream3.close();
+                } catch (Exception e7) {
+                    xc4.g(e7, true);
+                }
+            }
+            throw th;
+        }
+    }
+
+    public final String O0(int i, String str, String str2) {
+        String P0 = P0(i, str, str2);
+        return P0 == null ? b50.i("LOC_ERR:", str) : P0;
+    }
+
+    public final String P0(int i, String str, String str2) {
+        Context context = a.b;
+        boolean z = i21.a;
+        String b = this.Y.b(i, context, str);
+        if (b != null) {
+            return b;
+        }
+        String a = this.Y.a(str2);
+        if (a != null) {
+            return a;
+        }
+        i();
+        String b2 = this.W.b(i, context, str);
+        return b2 != null ? b2 : this.W.a(str2);
+    }
+
+    public final String R0(String str) {
+        return S0(str, true, false);
+    }
+
+    public final String S0(String str, boolean z, boolean z2) {
+        Object obj;
+        Object obj2;
+        Object obj3;
+        Object obj4;
+        Object obj5;
+        Object obj6;
+        Object obj7;
+        Object obj8;
+        Object obj9;
+        if (str == null) {
+            return null;
+        }
+        if (this.H == null) {
+            HashMap hashMap = new HashMap(33);
+            this.H = hashMap;
+            hashMap.put("а", "a");
+            this.H.put("б", "b");
+            this.H.put("в", "v");
+            this.H.put("г", "g");
+            this.H.put("д", "d");
+            this.H.put("е", "e");
+            obj7 = "g";
+            this.H.put("ё", "yo");
+            this.H.put("ж", "zh");
+            this.H.put("з", "z");
+            this.H.put("и", "i");
+            this.H.put("й", "i");
+            this.H.put("к", "k");
+            this.H.put("л", "l");
+            this.H.put("м", "m");
+            this.H.put("н", "n");
+            this.H.put("о", "o");
+            this.H.put("п", "p");
+            obj4 = "m";
+            obj5 = "r";
+            this.H.put("р", obj5);
+            obj6 = "z";
+            this.H.put("с", "s");
+            obj = "v";
+            this.H.put("т", "t");
+            obj2 = "u";
+            this.H.put("у", obj2);
+            obj3 = "s";
+            this.H.put("ф", "f");
+            obj8 = "h";
+            this.H.put("х", obj8);
+            obj9 = "p";
+            this.H.put("ц", "ts");
+            this.H.put("ч", "ch");
+            this.H.put("ш", "sh");
+            this.H.put("щ", "sch");
+            this.H.put("ы", "i");
+            this.H.put("ь", "");
+            this.H.put("ъ", "");
+            this.H.put("э", "e");
+            this.H.put("ю", "yu");
+            this.H.put("я", "ya");
+        } else {
+            obj = "v";
+            obj2 = "u";
+            obj3 = "s";
+            obj4 = "m";
+            obj5 = "r";
+            obj6 = "z";
+            obj7 = "g";
+            obj8 = "h";
+            obj9 = "p";
+        }
+        if (this.G == null) {
+            HashMap hashMap2 = new HashMap(488);
+            this.G = hashMap2;
+            hashMap2.put("ȼ", "c");
+            this.G.put("ᶇ", "n");
+            this.G.put("ɖ", "d");
+            this.G.put("ỿ", "y");
+            this.G.put("ᴓ", "o");
+            this.G.put("ø", "o");
+            this.G.put("ḁ", "a");
+            this.G.put("ʯ", obj8);
+            this.G.put("ŷ", "y");
+            this.G.put("ʞ", "k");
+            this.G.put("ừ", obj2);
+            Object obj10 = obj2;
+            this.G.put("ꜳ", "aa");
+            this.G.put("ĳ", "ij");
+            this.G.put("ḽ", "l");
+            this.G.put("ɪ", "i");
+            this.G.put("ḇ", "b");
+            this.G.put("ʀ", obj5);
+            this.G.put("ě", "e");
+            this.G.put("ﬃ", "ffi");
+            this.G.put("ơ", "o");
+            this.G.put("ⱹ", obj5);
+            this.G.put("ồ", "o");
+            this.G.put("ǐ", "i");
+            Object obj11 = obj9;
+            this.G.put("ꝕ", obj11);
+            this.G.put("ý", "y");
+            this.G.put("ḝ", "e");
+            this.G.put("ₒ", "o");
+            this.G.put("ⱥ", "a");
+            this.G.put("ʙ", "b");
+            this.G.put("ḛ", "e");
+            this.G.put("ƈ", "c");
+            this.G.put("ɦ", obj8);
+            this.G.put("ᵬ", "b");
+            Object obj12 = obj8;
+            Object obj13 = obj3;
+            this.G.put("ṣ", obj13);
+            this.G.put("đ", "d");
+            this.G.put("ỗ", "o");
+            this.G.put("ɟ", "j");
+            this.G.put("ẚ", "a");
+            this.G.put("ɏ", "y");
+            this.G.put("ʌ", obj);
+            this.G.put("ꝓ", obj11);
+            this.G.put("ﬁ", "fi");
+            this.G.put("ᶄ", "k");
+            this.G.put("ḏ", "d");
+            this.G.put("ᴌ", "l");
+            this.G.put("ė", "e");
+            this.G.put("ᴋ", "k");
+            this.G.put("ċ", "c");
+            this.G.put("ʁ", obj5);
+            this.G.put("ƕ", "hv");
+            this.G.put("ƀ", "b");
+            this.G.put("ṍ", "o");
+            this.G.put("ȣ", "ou");
+            this.G.put("ǰ", "j");
+            Object obj14 = obj7;
+            this.G.put("ᶃ", obj14);
+            this.G.put("ṋ", "n");
+            this.G.put("ɉ", "j");
+            this.G.put("ǧ", obj14);
+            this.G.put("ǳ", "dz");
+            Object obj15 = obj6;
+            this.G.put("ź", obj15);
+            this.G.put("ꜷ", "au");
+            this.G.put("ǖ", obj10);
+            this.G.put("ᵹ", obj14);
+            this.G.put("ȯ", "o");
+            this.G.put("ɐ", "a");
+            this.G.put("ą", "a");
+            this.G.put("õ", "o");
+            this.G.put("ɻ", obj5);
+            this.G.put("ꝍ", "o");
+            this.G.put("ǟ", "a");
+            this.G.put("ȴ", "l");
+            this.G.put("ʂ", obj13);
+            this.G.put("ﬂ", "fl");
+            this.G.put("ȉ", "i");
+            this.G.put("ⱻ", "e");
+            this.G.put("ṉ", "n");
+            this.G.put("ï", "i");
+            this.G.put("ñ", "n");
+            this.G.put("ᴉ", "i");
+            this.G.put("ʇ", "t");
+            this.G.put("ẓ", obj15);
+            this.G.put("ỷ", "y");
+            this.G.put("ȳ", "y");
+            this.G.put("ṩ", obj13);
+            this.G.put("ɽ", obj5);
+            this.G.put("ĝ", obj14);
+            this.G.put("ᴝ", obj10);
+            this.G.put("ḳ", "k");
+            this.G.put("ꝫ", "et");
+            this.G.put("ī", "i");
+            this.G.put("ť", "t");
+            this.G.put("ꜿ", "c");
+            this.G.put("ʟ", "l");
+            this.G.put("ꜹ", "av");
+            this.G.put("û", obj10);
+            this.G.put("æ", "ae");
+            this.G.put("ă", "a");
+            this.G.put("ǘ", obj10);
+            this.G.put("ꞅ", obj13);
+            this.G.put("ᵣ", obj5);
+            this.G.put("ᴀ", "a");
+            this.G.put("ƃ", "b");
+            this.G.put("ḩ", obj12);
+            this.G.put("ṧ", obj13);
+            this.G.put("ₑ", "e");
+            this.G.put("ʜ", obj12);
+            this.G.put("ẋ", "x");
+            this.G.put("ꝅ", "k");
+            this.G.put("ḋ", "d");
+            this.G.put("ƣ", "oi");
+            this.G.put("ꝑ", obj11);
+            this.G.put("ħ", obj12);
+            Object obj16 = obj;
+            this.G.put("ⱴ", obj16);
+            this.G.put("ẇ", "w");
+            this.G.put("ǹ", "n");
+            Object obj17 = obj4;
+            this.G.put("ɯ", obj17);
+            this.G.put("ɡ", obj14);
+            this.G.put("ɴ", "n");
+            this.G.put("ᴘ", obj11);
+            this.G.put("ᵥ", obj16);
+            this.G.put("ū", obj10);
+            this.G.put("ḃ", "b");
+            this.G.put("ṗ", obj11);
+            this.G.put("å", "a");
+            this.G.put("ɕ", "c");
+            this.G.put("ọ", "o");
+            this.G.put("ắ", "a");
+            this.G.put("ƒ", "f");
+            this.G.put("ǣ", "ae");
+            this.G.put("ꝡ", "vy");
+            this.G.put("ﬀ", "ff");
+            this.G.put("ᶉ", obj5);
+            this.G.put("ô", "o");
+            this.G.put("ǿ", "o");
+            this.G.put("ṳ", obj10);
+            this.G.put("ȥ", obj15);
+            this.G.put("ḟ", "f");
+            this.G.put("ḓ", "d");
+            this.G.put("ȇ", "e");
+            this.G.put("ȕ", obj10);
+            this.G.put("ȵ", "n");
+            this.G.put("ʠ", "q");
+            this.G.put("ấ", "a");
+            this.G.put("ǩ", "k");
+            this.G.put("ĩ", "i");
+            this.G.put("ṵ", obj10);
+            this.G.put("ŧ", "t");
+            this.G.put("ɾ", obj5);
+            this.G.put("ƙ", "k");
+            this.G.put("ṫ", "t");
+            this.G.put("ꝗ", "q");
+            this.G.put("ậ", "a");
+            this.G.put("ʄ", "j");
+            this.G.put("ƚ", "l");
+            this.G.put("ᶂ", "f");
+            this.G.put("ᵴ", obj13);
+            this.G.put("ꞃ", obj5);
+            this.G.put("ᶌ", obj16);
+            this.G.put("ɵ", "o");
+            this.G.put("ḉ", "c");
+            this.G.put("ᵤ", obj10);
+            this.G.put("ẑ", obj15);
+            this.G.put("ṹ", obj10);
+            this.G.put("ň", "n");
+            this.G.put("ʍ", "w");
+            this.G.put("ầ", "a");
+            this.G.put("ǉ", "lj");
+            this.G.put("ɓ", "b");
+            this.G.put("ɼ", obj5);
+            this.G.put("ò", "o");
+            this.G.put("ẘ", "w");
+            this.G.put("ɗ", "d");
+            this.G.put("ꜽ", "ay");
+            this.G.put("ư", obj10);
+            this.G.put("ᶀ", "b");
+            this.G.put("ǜ", obj10);
+            this.G.put("ẹ", "e");
+            this.G.put("ǡ", "a");
+            this.G.put("ɥ", obj12);
+            this.G.put("ṏ", "o");
+            this.G.put("ǔ", obj10);
+            this.G.put("ʎ", "y");
+            this.G.put("ȱ", "o");
+            this.G.put("ệ", "e");
+            this.G.put("ế", "e");
+            this.G.put("ĭ", "i");
+            this.G.put("ⱸ", "e");
+            this.G.put("ṯ", "t");
+            this.G.put("ᶑ", "d");
+            this.G.put("ḧ", obj12);
+            this.G.put("ṥ", obj13);
+            this.G.put("ë", "e");
+            this.G.put("ᴍ", obj17);
+            this.G.put("ö", "o");
+            this.G.put("é", "e");
+            this.G.put("ı", "i");
+            this.G.put("ď", "d");
+            this.G.put("ᵯ", obj17);
+            this.G.put("ỵ", "y");
+            this.G.put("ŵ", "w");
+            this.G.put("ề", "e");
+            this.G.put("ứ", obj10);
+            this.G.put("ƶ", obj15);
+            this.G.put("ĵ", "j");
+            this.G.put("ḍ", "d");
+            this.G.put("ŭ", obj10);
+            this.G.put("ʝ", "j");
+            this.G.put("ê", "e");
+            this.G.put("ǚ", obj10);
+            this.G.put("ġ", obj14);
+            this.G.put("ṙ", obj5);
+            this.G.put("ƞ", "n");
+            this.G.put("ḗ", "e");
+            this.G.put("ẝ", obj13);
+            this.G.put("ᶁ", "d");
+            this.G.put("ķ", "k");
+            this.G.put("ᴂ", "ae");
+            this.G.put("ɘ", "e");
+            this.G.put("ợ", "o");
+            this.G.put("ḿ", obj17);
+            this.G.put("ꜰ", "f");
+            this.G.put("ẵ", "a");
+            this.G.put("ꝏ", "oo");
+            this.G.put("ᶆ", obj17);
+            this.G.put("ᵽ", obj11);
+            this.G.put("ữ", obj10);
+            this.G.put("ⱪ", "k");
+            this.G.put("ḥ", obj12);
+            this.G.put("ţ", "t");
+            this.G.put("ᵱ", obj11);
+            this.G.put("ṁ", obj17);
+            this.G.put("á", "a");
+            this.G.put("ᴎ", "n");
+            this.G.put("ꝟ", obj16);
+            this.G.put("è", "e");
+            this.G.put("ᶎ", obj15);
+            this.G.put("ꝺ", "d");
+            this.G.put("ᶈ", obj11);
+            this.G.put("ɫ", "l");
+            this.G.put("ᴢ", obj15);
+            this.G.put("ɱ", obj17);
+            this.G.put("ṝ", obj5);
+            this.G.put("ṽ", obj16);
+            this.G.put("ũ", obj10);
+            this.G.put("ß", "ss");
+            this.G.put("ĥ", obj12);
+            this.G.put("ᵵ", "t");
+            this.G.put("ʐ", obj15);
+            this.G.put("ṟ", obj5);
+            this.G.put("ɲ", "n");
+            this.G.put("à", "a");
+            this.G.put("ẙ", "y");
+            this.G.put("ỳ", "y");
+            this.G.put("ᴔ", "oe");
+            this.G.put("ₓ", "x");
+            this.G.put("ȗ", obj10);
+            this.G.put("ⱼ", "j");
+            this.G.put("ẫ", "a");
+            this.G.put("ʑ", obj15);
+            this.G.put("ẛ", obj13);
+            this.G.put("ḭ", "i");
+            Object obj18 = obj5;
+            this.G.put("ꜵ", "ao");
+            this.G.put("ɀ", obj15);
+            this.G.put("ÿ", "y");
+            this.G.put("ǝ", "e");
+            this.G.put("ǭ", "o");
+            this.G.put("ᴅ", "d");
+            this.G.put("ᶅ", "l");
+            this.G.put("ù", obj10);
+            this.G.put("ạ", "a");
+            this.G.put("ḅ", "b");
+            this.G.put("ụ", obj10);
+            this.G.put("ằ", "a");
+            this.G.put("ᴛ", "t");
+            this.G.put("ƴ", "y");
+            this.G.put("ⱦ", "t");
+            this.G.put("ⱡ", "l");
+            this.G.put("ȷ", "j");
+            this.G.put("ᵶ", obj15);
+            this.G.put("ḫ", obj12);
+            this.G.put("ⱳ", "w");
+            this.G.put("ḵ", "k");
+            this.G.put("ờ", "o");
+            this.G.put("î", "i");
+            this.G.put("ģ", obj14);
+            this.G.put("ȅ", "e");
+            this.G.put("ȧ", "a");
+            this.G.put("ẳ", "a");
+            this.G.put("ɋ", "q");
+            this.G.put("ṭ", "t");
+            this.G.put("ꝸ", "um");
+            this.G.put("ᴄ", "c");
+            this.G.put("ẍ", "x");
+            this.G.put("ủ", obj10);
+            this.G.put("ỉ", "i");
+            this.G.put("ᴚ", obj18);
+            this.G.put("ś", obj13);
+            this.G.put("ꝋ", "o");
+            this.G.put("ỹ", "y");
+            this.G.put("ṡ", obj13);
+            this.G.put("ǌ", "nj");
+            this.G.put("ȁ", "a");
+            this.G.put("ẗ", "t");
+            this.G.put("ĺ", "l");
+            this.G.put("ž", obj15);
+            this.G.put("ᵺ", "th");
+            this.G.put("ƌ", "d");
+            this.G.put("ș", obj13);
+            this.G.put("š", obj13);
+            this.G.put("ᶙ", obj10);
+            this.G.put("ẽ", "e");
+            this.G.put("ẜ", obj13);
+            this.G.put("ɇ", "e");
+            this.G.put("ṷ", obj10);
+            this.G.put("ố", "o");
+            this.G.put("ȿ", obj13);
+            this.G.put("ᴠ", obj16);
+            this.G.put("ꝭ", "is");
+            this.G.put("ᴏ", "o");
+            this.G.put("ɛ", "e");
+            this.G.put("ǻ", "a");
+            this.G.put("ﬄ", "ffl");
+            this.G.put("ⱺ", "o");
+            this.G.put("ȋ", "i");
+            this.G.put("ᵫ", "ue");
+            this.G.put("ȡ", "d");
+            this.G.put("ⱬ", obj15);
+            this.G.put("ẁ", "w");
+            this.G.put("ᶏ", "a");
+            this.G.put("ꞇ", "t");
+            this.G.put("ğ", obj14);
+            this.G.put("ɳ", "n");
+            this.G.put("ʛ", obj14);
+            this.G.put("ᴜ", obj10);
+            this.G.put("ẩ", "a");
+            this.G.put("ṅ", "n");
+            this.G.put("ɨ", "i");
+            this.G.put("ᴙ", obj18);
+            this.G.put("ǎ", "a");
+            this.G.put("ſ", obj13);
+            this.G.put("ȫ", "o");
+            this.G.put("ɿ", obj18);
+            this.G.put("ƭ", "t");
+            this.G.put("ḯ", "i");
+            this.G.put("ǽ", "ae");
+            this.G.put("ⱱ", obj16);
+            this.G.put("ɶ", "oe");
+            this.G.put("ṃ", obj17);
+            this.G.put("ż", obj15);
+            this.G.put("ĕ", "e");
+            this.G.put("ꜻ", "av");
+            this.G.put("ở", "o");
+            this.G.put("ễ", "e");
+            this.G.put("ɬ", "l");
+            this.G.put("ị", "i");
+            this.G.put("ᵭ", "d");
+            this.G.put("ﬆ", "st");
+            this.G.put("ḷ", "l");
+            this.G.put("ŕ", obj18);
+            this.G.put("ᴕ", "ou");
+            this.G.put("ʈ", "t");
+            this.G.put("ā", "a");
+            this.G.put("ḙ", "e");
+            this.G.put("ᴑ", "o");
+            this.G.put("ç", "c");
+            this.G.put("ᶊ", obj13);
+            this.G.put("ặ", "a");
+            this.G.put("ų", obj10);
+            this.G.put("ả", "a");
+            this.G.put("ǥ", obj14);
+            this.G.put("ꝁ", "k");
+            this.G.put("ẕ", obj15);
+            this.G.put("ŝ", obj13);
+            this.G.put("ḕ", "e");
+            this.G.put("ɠ", obj14);
+            this.G.put("ꝉ", "l");
+            this.G.put("ꝼ", "f");
+            this.G.put("ᶍ", "x");
+            this.G.put("ǒ", "o");
+            this.G.put("ę", "e");
+            this.G.put("ổ", "o");
+            this.G.put("ƫ", "t");
+            this.G.put("ǫ", "o");
+            this.G.put("i̇", "i");
+            this.G.put("ṇ", "n");
+            this.G.put("ć", "c");
+            this.G.put("ᵷ", obj14);
+            this.G.put("ẅ", "w");
+            this.G.put("ḑ", "d");
+            this.G.put("ḹ", "l");
+            this.G.put("œ", "oe");
+            this.G.put("ᵳ", obj18);
+            this.G.put("ļ", "l");
+            this.G.put("ȑ", obj18);
+            this.G.put("ȭ", "o");
+            this.G.put("ᵰ", "n");
+            this.G.put("ᴁ", "ae");
+            this.G.put("ŀ", "l");
+            this.G.put("ä", "a");
+            this.G.put("ƥ", obj11);
+            this.G.put("ỏ", "o");
+            this.G.put("į", "i");
+            this.G.put("ȓ", obj18);
+            this.G.put("ǆ", "dz");
+            this.G.put("ḡ", obj14);
+            this.G.put("ṻ", obj10);
+            this.G.put("ō", "o");
+            this.G.put("ľ", "l");
+            this.G.put("ẃ", "w");
+            this.G.put("ț", "t");
+            this.G.put("ń", "n");
+            this.G.put("ɍ", obj18);
+            this.G.put("ȃ", "a");
+            this.G.put("ü", obj10);
+            this.G.put("ꞁ", "l");
+            this.G.put("ᴐ", "o");
+            this.G.put("ớ", "o");
+            this.G.put("ᴃ", "b");
+            this.G.put("ɹ", obj18);
+            this.G.put("ᵲ", obj18);
+            this.G.put("ʏ", "y");
+            this.G.put("ᵮ", "f");
+            this.G.put("ⱨ", obj12);
+            this.G.put("ŏ", "o");
+            this.G.put("ú", obj10);
+            this.G.put("ṛ", obj18);
+            this.G.put("ʮ", obj12);
+            this.G.put("ó", "o");
+            this.G.put("ů", obj10);
+            this.G.put("ỡ", "o");
+            this.G.put("ṕ", obj11);
+            this.G.put("ᶖ", "i");
+            this.G.put("ự", obj10);
+            this.G.put("ã", "a");
+            this.G.put("ᵢ", "i");
+            this.G.put("ṱ", "t");
+            this.G.put("ể", "e");
+            this.G.put("ử", obj10);
+            this.G.put("í", "i");
+            this.G.put("ɔ", "o");
+            this.G.put("ɺ", obj18);
+            this.G.put("ɢ", obj14);
+            this.G.put("ř", obj18);
+            this.G.put("ẖ", obj12);
+            this.G.put("ű", obj10);
+            this.G.put("ȍ", "o");
+            this.G.put("ḻ", "l");
+            this.G.put("ḣ", obj12);
+            this.G.put("ȶ", "t");
+            this.G.put("ņ", "n");
+            this.G.put("ᶒ", "e");
+            this.G.put("ì", "i");
+            this.G.put("ẉ", "w");
+            this.G.put("ē", "e");
+            this.G.put("ᴇ", "e");
+            this.G.put("ł", "l");
+            this.G.put("ộ", "o");
+            this.G.put("ɭ", "l");
+            this.G.put("ẏ", "y");
+            this.G.put("ᴊ", "j");
+            this.G.put("ḱ", "k");
+            this.G.put("ṿ", obj16);
+            this.G.put("ȩ", "e");
+            this.G.put("â", "a");
+            this.G.put("ş", obj13);
+            this.G.put("ŗ", obj18);
+            this.G.put("ʋ", obj16);
+            this.G.put("ₐ", "a");
+            this.G.put("ↄ", "c");
+            this.G.put("ᶓ", "e");
+            this.G.put("ɰ", obj17);
+            this.G.put("ᴡ", "w");
+            this.G.put("ȏ", "o");
+            this.G.put("č", "c");
+            this.G.put("ǵ", obj14);
+            this.G.put("ĉ", "c");
+            this.G.put("ᶗ", "o");
+            this.G.put("ꝃ", "k");
+            this.G.put("ꝙ", "q");
+            this.G.put("ṑ", "o");
+            this.G.put("ꜱ", obj13);
+            this.G.put("ṓ", "o");
+            this.G.put("ȟ", obj12);
+            this.G.put("ő", "o");
+            this.G.put("ꜩ", "tz");
+            this.G.put("ẻ", "e");
+            this.G.put("і", "i");
+            this.G.put("ї", "i");
+        }
+        StringBuilder sb = new StringBuilder(str.length());
+        int length = str.length();
+        int i = 0;
+        boolean z3 = false;
+        while (i < length) {
+            int i2 = i + 1;
+            String substring = str.substring(i, i2);
+            if (z2) {
+                String lowerCase = substring.toLowerCase();
+                z3 = !substring.equals(lowerCase);
+                substring = lowerCase;
+            }
+            String str2 = (String) this.G.get(substring);
+            if (str2 == null && z) {
+                str2 = (String) this.H.get(substring);
+            }
+            if (str2 != null) {
+                if (z2 && z3) {
+                    if (str2.length() > 1) {
+                        str2 = str2.substring(0, 1).toUpperCase() + str2.substring(1);
+                    } else {
+                        str2 = str2.toUpperCase();
+                    }
+                }
+                sb.append(str2);
+            } else {
+                if (z2) {
+                    char charAt = substring.charAt(0);
+                    if ((charAt < 'a' || charAt > 'z' || charAt < '0' || charAt > '9') && charAt != ' ' && charAt != '\'' && charAt != ',' && charAt != '.' && charAt != '&' && charAt != '-' && charAt != '/') {
+                        return null;
+                    }
+                    if (z3) {
+                        substring = substring.toUpperCase();
+                    }
+                }
+                sb.append(substring);
+            }
+            i = i2;
+        }
+        return sb.toString();
+    }
+
+    public final void V0(int i, boolean z) {
+        if (this.I) {
+            return;
+        }
+        this.I = true;
+        k7e k7eVar = new k7e();
+        k7eVar.lang_pack = "android";
+        ConnectionsManager.getInstance(i).sendRequest(k7eVar, new s95(this, z, i), 8);
+    }
+
+    public final void W0(Configuration configuration) {
+        if (this.D) {
+            return;
+        }
+        c0 = DateFormat.is24HourFormat(a.b);
+        Locale locale = configuration.locale;
+        this.z = locale;
+        if (this.C != null) {
+            jd6 jd6Var = this.B;
+            this.B = null;
+            d(jd6Var, false, false, yhf.w0);
+        } else if (locale != null) {
+            String displayName = locale.getDisplayName();
+            String displayName2 = this.y.getDisplayName();
+            if (displayName != null && displayName2 != null && !displayName.equals(displayName2)) {
+                Y0();
+            }
+            this.y = locale;
+            jd6 jd6Var2 = this.B;
+            if (jd6Var2 != null && !TextUtils.isEmpty(jd6Var2.f)) {
+                this.A = (kd6) this.x.get(this.B.f);
+            }
+            if (this.A == null) {
+                kd6 kd6Var = (kd6) this.x.get(this.y.getLanguage());
+                this.A = kd6Var;
+                if (kd6Var == null) {
+                    this.A = (kd6) this.x.get("en");
+                }
+            }
+        }
+        String Q0 = Q0();
+        String str = this.F;
+        if (str != null && !Q0.equals(str)) {
+            this.F = Q0;
+            ConnectionsManager.setSystemLangCode(Q0);
+        }
+        i();
+    }
+
+    public final void Y0() {
+        jd6 jd6Var;
+        Locale locale = this.y;
+        if (locale == null) {
+            locale = Locale.getDefault();
+        }
+        String language = locale.getLanguage();
+        if (language == null) {
+            language = "en";
+        }
+        String lowerCase = language.toLowerCase();
+        int i = 0;
+        a0 = (lowerCase.length() == 2 && (lowerCase.equals("ar") || lowerCase.equals("fa") || lowerCase.equals("he") || lowerCase.equals("iw"))) || lowerCase.startsWith("ar_") || lowerCase.startsWith("fa_") || lowerCase.startsWith("he_") || lowerCase.startsWith("iw_") || ((jd6Var = this.B) != null && jd6Var.g);
+        b0 = lowerCase.equals("ko") ? (byte) 2 : (byte) 1;
+        this.t = null;
+        this.s = null;
+        this.u = null;
+        this.v = null;
+        this.q = null;
+        this.r = null;
+        this.f = null;
+        this.g = null;
+        this.h = null;
+        this.l = null;
+        this.n = null;
+        this.d = null;
+        this.e = null;
+        this.o = null;
+        this.p = null;
+        this.a = null;
+        this.b = null;
+        this.c = null;
+        this.i = null;
+        this.j = null;
+        this.k = null;
+        while (true) {
+            FastDateFormat[] fastDateFormatArr = this.w;
+            if (i >= fastDateFormatArr.length) {
+                return;
+            }
+            fastDateFormatArr[i] = null;
+            i++;
+        }
+    }
+
+    public final void Z0(int i, String str, boolean z, cd6 cd6Var) {
+        if (str != null) {
+            str = str.replace("-", "_");
+        }
+        String str2 = str;
+        if (str2 != null) {
+            jd6 jd6Var = this.B;
+            if (jd6Var == null) {
+                return;
+            }
+            if (!str2.equals(jd6Var.c) && !str2.equals(this.B.e)) {
                 return;
             }
         }
-        tj8 tj8Var = this.e;
-        this.e = null;
-        ld6 ld6Var = this.d;
-        if (ld6Var != null) {
-            ld6Var.a = null;
-        }
-        id6 id6Var2 = this.b;
-        if ((id6Var2 instanceof iu9) && (videoSink = this.n) != null) {
-            ((iu9) id6Var2).L(videoSink);
-        }
-        this.n = null;
-        if (tj8Var != null) {
-            tj8Var.a();
-        }
-        surfaceTexture.release();
+        f(this.B, str2, z, i, cd6Var);
     }
 
-    @Override // sj8
-    public final float q0() {
-        return 0.0f;
+    public final void a1() {
+        SharedPreferences.Editor edit = a.b.getSharedPreferences("langconfig", 0).edit();
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < this.O.size(); i++) {
+            String f = ((jd6) this.O.get(i)).f();
+            if (sb.length() != 0) {
+                sb.append("&");
+            }
+            sb.append(f);
+        }
+        edit.putString("locales", sb.toString());
+        sb.setLength(0);
+        for (int i2 = 0; i2 < this.L.size(); i2++) {
+            String f2 = ((jd6) this.L.get(i2)).f();
+            if (sb.length() != 0) {
+                sb.append("&");
+            }
+            sb.append(f2);
+        }
+        edit.putString("remote", sb.toString());
+        sb.setLength(0);
+        for (int i3 = 0; i3 < this.K.size(); i3++) {
+            String f3 = ((jd6) this.K.get(i3)).f();
+            if (sb.length() != 0) {
+                sb.append("&");
+            }
+            sb.append(f3);
+        }
+        edit.putString("unofficial", sb.toString());
+        edit.commit();
     }
 
-    @Override // sj8
-    public final boolean t() {
+    public final void b(String[] strArr, kd6 kd6Var) {
+        for (String str : strArr) {
+            this.x.put(str, kd6Var);
+        }
+    }
+
+    public final void b1(final jd6 jd6Var, final e8c e8cVar, final int i, final boolean z, final Runnable runnable) {
+        int i2;
+        String str;
+        int i3;
+        File d;
+        boolean z2 = true;
+        if (e8cVar == null || e8cVar.strings.isEmpty() || jd6Var == null || jd6Var.h()) {
+            StringBuilder sb = new StringBuilder("saveRemoteLocaleStrings: empty difference=");
+            sb.append(e8cVar == null || e8cVar.strings.isEmpty());
+            sb.append("; locale is local or null=");
+            if (jd6Var != null && !jd6Var.h()) {
+                z2 = false;
+            }
+            sb.append(z2);
+            xc4.b(sb.toString());
+            if (e8cVar != null && jd6Var != null && !jd6Var.h() && e8cVar.from_version != 0) {
+                int k0 = k0(jd6Var, e8cVar);
+                int i4 = k0 == 0 ? jd6Var.h : jd6Var.i;
+                if (k0 != -1 && e8cVar.from_version <= i4 && i4 < (i2 = e8cVar.version)) {
+                    if (k0 == 0) {
+                        jd6Var.h = i2;
+                    } else {
+                        jd6Var.i = i2;
+                    }
+                    a1();
+                }
+            }
+            Y0();
+            jq7.e().k(jq7.G4, new Object[0]);
+            if (runnable != null) {
+                runnable.run();
+                return;
+            }
+            return;
+        }
+        final int k02 = k0(jd6Var, e8cVar);
+        if (k02 == -1) {
+            xc4.b("saveRemoteLocaleStrings: unknown language " + e8cVar.lang_code + " (locale short=" + jd6Var.c + ", base=" + jd6Var.e + ")");
+            if (runnable != null) {
+                runnable.run();
+                return;
+            }
+            return;
+        }
+        if (k02 == 0) {
+            str = jd6Var.c;
+            i3 = jd6Var.h;
+            d = jd6Var.e();
+        } else {
+            str = jd6Var.e;
+            i3 = jd6Var.i;
+            d = jd6Var.d();
+        }
+        final String str2 = str;
+        final File file = d;
+        final int i5 = i3;
+        if (file == null) {
+            s98.q(e8cVar.lang_code, new StringBuilder("saveRemoteLocaleStrings: no file for "));
+            if (runnable != null) {
+                runnable.run();
+                return;
+            }
+            return;
+        }
+        final File d2 = !jd6Var.g() ? null : k02 == 0 ? jd6Var.d() : jd6Var.e();
+        lp3 lp3Var = this.R;
+        if (lp3Var == null) {
+            lp3Var = new lp3("langpackQueue", true);
+            this.R = lp3Var;
+        }
+        lp3Var.postRunnable(new Runnable() { // from class: fd6
+            /* JADX WARN: Removed duplicated region for block: B:102:0x032d A[Catch: Exception -> 0x03c3, TRY_ENTER, TRY_LEAVE, TryCatch #4 {Exception -> 0x03c3, blocks: (B:91:0x02af, B:99:0x031f, B:102:0x032d, B:107:0x0353, B:108:0x035b, B:109:0x0363, B:111:0x0369, B:120:0x03bf, B:121:0x03c2, B:93:0x02c8, B:94:0x02e6, B:96:0x02ec, B:98:0x0310), top: B:90:0x02af, inners: #5 }] */
+            /* JADX WARN: Removed duplicated region for block: B:103:0x034c  */
+            /* JADX WARN: Removed duplicated region for block: B:33:0x00e2 A[Catch: Exception -> 0x03c9, TRY_LEAVE, TryCatch #0 {Exception -> 0x03c9, blocks: (B:11:0x0035, B:31:0x00da, B:33:0x00e2, B:39:0x010e, B:124:0x0076, B:127:0x00a1, B:130:0x00ad), top: B:10:0x0035 }] */
+            /* JADX WARN: Removed duplicated region for block: B:84:0x03d3  */
+            /* JADX WARN: Removed duplicated region for block: B:96:0x02ec A[Catch: all -> 0x03be, LOOP:1: B:94:0x02e6->B:96:0x02ec, LOOP_END, TryCatch #5 {all -> 0x03be, blocks: (B:93:0x02c8, B:94:0x02e6, B:96:0x02ec, B:98:0x0310), top: B:92:0x02c8, outer: #4 }] */
+            @Override // java.lang.Runnable
+            /*
+                Code decompiled incorrectly, please refer to instructions dump.
+            */
+            public final void run() {
+                int[] iArr;
+                int i6;
+                boolean z3;
+                File file2;
+                final HashMap hashMap;
+                int i7;
+                HashMap hashMap2;
+                int i8;
+                boolean z4;
+                FileOutputStream fileOutputStream;
+                HashMap G0;
+                boolean z5;
+                boolean z6;
+                int i9;
+                String str3;
+                String str4;
+                final e8c e8cVar2 = e8cVar;
+                boolean z7 = true;
+                int[] iArr2 = new int[1];
+                int i10 = k02;
+                boolean z8 = false;
+                boolean z9 = i10 == 1;
+                final md6 md6Var = md6.this;
+                HashMap hashMap3 = md6Var.S;
+                File file3 = file;
+                Integer num = (Integer) hashMap3.get(file3.getPath());
+                int i11 = i5;
+                if (num != null && num.intValue() > i11) {
+                    i11 = num.intValue();
+                }
+                iArr2[0] = 0;
+                try {
+                    i7 = 2;
+                } catch (Exception e) {
+                    e = e;
+                    iArr = iArr2;
+                }
+                try {
+                } catch (Exception e2) {
+                    e = e2;
+                    iArr = iArr2;
+                    i6 = i10;
+                    z3 = true;
+                    file2 = null;
+                    xc4.g(e, z3);
+                    if (file2 != null) {
+                    }
+                    hashMap = null;
+                    final jd6 jd6Var2 = jd6Var;
+                    final String str5 = str2;
+                    final boolean z10 = z;
+                    final int i12 = i;
+                    final Runnable runnable2 = runnable;
+                    final int[] iArr3 = iArr;
+                    final int i13 = i6;
+                    pm.h3(new Runnable() { // from class: gd6
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            md6 md6Var2 = md6.this;
+                            HashMap hashMap4 = hashMap;
+                            int[] iArr4 = iArr3;
+                            jd6 jd6Var3 = jd6Var2;
+                            String str6 = str5;
+                            boolean z11 = z10;
+                            int i14 = i12;
+                            Runnable runnable3 = runnable2;
+                            int i15 = i13;
+                            e8c e8cVar3 = e8cVar2;
+                            if (hashMap4 == null) {
+                                int i16 = iArr4[0];
+                                if (i16 == 1 || i16 == 2) {
+                                    md6Var2.f(jd6Var3, str6, i16 == 2 || z11, i14, runnable3);
+                                    return;
+                                } else {
+                                    if (runnable3 != null) {
+                                        runnable3.run();
+                                        return;
+                                    }
+                                    return;
+                                }
+                            }
+                            if (i15 == 0) {
+                                jd6Var3.h = e8cVar3.from_version == 0 ? e8cVar3.version : Math.max(jd6Var3.h, e8cVar3.version);
+                            } else {
+                                jd6Var3.i = e8cVar3.from_version == 0 ? e8cVar3.version : Math.max(jd6Var3.i, e8cVar3.version);
+                            }
+                            md6Var2.a1();
+                            try {
+                                if (md6Var2.B == jd6Var3) {
+                                    String[] split = !TextUtils.isEmpty(jd6Var3.f) ? jd6Var3.f.split("_") : !TextUtils.isEmpty(jd6Var3.e) ? jd6Var3.e.split("_") : jd6Var3.c.split("_");
+                                    Locale locale = split.length == 1 ? new Locale(split[0]) : new Locale(split[0], split[1]);
+                                    md6Var2.C = jd6Var3.c;
+                                    SharedPreferences.Editor edit = rd7.g1().edit();
+                                    edit.putString("language", jd6Var3.b());
+                                    edit.commit();
+                                    sd6 sd6Var = new sd6();
+                                    sd6Var.a(hashMap4);
+                                    md6Var2.Y = new td6(sd6Var);
+                                    md6Var2.Z = md6.h(hashMap4);
+                                    md6Var2.y = locale;
+                                    md6Var2.B = jd6Var3;
+                                    if (!TextUtils.isEmpty(jd6Var3.f)) {
+                                        md6Var2.A = (kd6) md6Var2.x.get(md6Var2.B.f);
+                                    }
+                                    if (md6Var2.A == null) {
+                                        kd6 kd6Var = (kd6) md6Var2.x.get(md6Var2.y.getLanguage());
+                                        md6Var2.A = kd6Var;
+                                        if (kd6Var == null) {
+                                            md6Var2.A = (kd6) md6Var2.x.get("en");
+                                        }
+                                    }
+                                    md6Var2.D = true;
+                                    Locale.setDefault(md6Var2.y);
+                                    Configuration configuration = new Configuration();
+                                    configuration.locale = md6Var2.y;
+                                    a.b.getResources().updateConfiguration(configuration, a.b.getResources().getDisplayMetrics());
+                                    md6Var2.D = false;
+                                    re9.s = false;
+                                } else {
+                                    xc4.b("saveRemoteLocaleStrings: currentLocaleInfo != localeInfo, do nothing");
+                                }
+                            } catch (Exception e3) {
+                                xc4.g(e3, true);
+                                md6Var2.D = false;
+                            }
+                            md6Var2.Y0();
+                            jq7.e().k(jq7.G4, new Object[0]);
+                            if (runnable3 != null) {
+                                runnable3.run();
+                            }
+                        }
+                    });
+                }
+                if (e8cVar2.from_version != 0) {
+                    xc4.b("saveRemoteLocaleStrings: difference is from version " + e8cVar2.from_version + " to " + e8cVar2.version + " ours " + i11);
+                    if (e8cVar2.version <= i11) {
+                        xc4.b("saveRemoteLocaleStrings: difference is not newer than ours, skip");
+                    } else if (e8cVar2.from_version > i11) {
+                        xc4.b("saveRemoteLocaleStrings: difference starts after ours, request the missing part");
+                        iArr2[0] = 1;
+                    } else {
+                        HashMap G02 = file3.exists() ? md6Var.G0(file3, true, true, false) : null;
+                        if (G02 != null) {
+                            hashMap2 = G02;
+                            i8 = 0;
+                            boolean z11 = z9;
+                            while (i8 < e8cVar2.strings.size()) {
+                            }
+                            z4 = z8;
+                            iArr = iArr2;
+                            boolean z12 = z11;
+                            i6 = i10;
+                            file2 = new File(file3.getPath() + ".tmp");
+                            xc4.b("save locale file to " + file2);
+                            fileOutputStream = new FileOutputStream(file2);
+                            BufferedWriter bufferedWriter = new BufferedWriter(new OutputStreamWriter(fileOutputStream, StandardCharsets.UTF_8));
+                            bufferedWriter.write("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n");
+                            bufferedWriter.write("<resources>\n");
+                            while (r4.hasNext()) {
+                            }
+                            bufferedWriter.write("</resources>");
+                            bufferedWriter.flush();
+                            fileOutputStream.getFD().sync();
+                            fileOutputStream.close();
+                            G0 = md6Var.G0(file2, z4, true, z4);
+                            if (G0 != null) {
+                            }
+                            hashMap = null;
+                            final jd6 jd6Var22 = jd6Var;
+                            final String str52 = str2;
+                            final boolean z102 = z;
+                            final int i122 = i;
+                            final Runnable runnable22 = runnable;
+                            final int[] iArr32 = iArr;
+                            final int i132 = i6;
+                            pm.h3(new Runnable() { // from class: gd6
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    md6 md6Var2 = md6.this;
+                                    HashMap hashMap4 = hashMap;
+                                    int[] iArr4 = iArr32;
+                                    jd6 jd6Var3 = jd6Var22;
+                                    String str6 = str52;
+                                    boolean z112 = z102;
+                                    int i14 = i122;
+                                    Runnable runnable3 = runnable22;
+                                    int i15 = i132;
+                                    e8c e8cVar3 = e8cVar2;
+                                    if (hashMap4 == null) {
+                                        int i16 = iArr4[0];
+                                        if (i16 == 1 || i16 == 2) {
+                                            md6Var2.f(jd6Var3, str6, i16 == 2 || z112, i14, runnable3);
+                                            return;
+                                        } else {
+                                            if (runnable3 != null) {
+                                                runnable3.run();
+                                                return;
+                                            }
+                                            return;
+                                        }
+                                    }
+                                    if (i15 == 0) {
+                                        jd6Var3.h = e8cVar3.from_version == 0 ? e8cVar3.version : Math.max(jd6Var3.h, e8cVar3.version);
+                                    } else {
+                                        jd6Var3.i = e8cVar3.from_version == 0 ? e8cVar3.version : Math.max(jd6Var3.i, e8cVar3.version);
+                                    }
+                                    md6Var2.a1();
+                                    try {
+                                        if (md6Var2.B == jd6Var3) {
+                                            String[] split = !TextUtils.isEmpty(jd6Var3.f) ? jd6Var3.f.split("_") : !TextUtils.isEmpty(jd6Var3.e) ? jd6Var3.e.split("_") : jd6Var3.c.split("_");
+                                            Locale locale = split.length == 1 ? new Locale(split[0]) : new Locale(split[0], split[1]);
+                                            md6Var2.C = jd6Var3.c;
+                                            SharedPreferences.Editor edit = rd7.g1().edit();
+                                            edit.putString("language", jd6Var3.b());
+                                            edit.commit();
+                                            sd6 sd6Var = new sd6();
+                                            sd6Var.a(hashMap4);
+                                            md6Var2.Y = new td6(sd6Var);
+                                            md6Var2.Z = md6.h(hashMap4);
+                                            md6Var2.y = locale;
+                                            md6Var2.B = jd6Var3;
+                                            if (!TextUtils.isEmpty(jd6Var3.f)) {
+                                                md6Var2.A = (kd6) md6Var2.x.get(md6Var2.B.f);
+                                            }
+                                            if (md6Var2.A == null) {
+                                                kd6 kd6Var = (kd6) md6Var2.x.get(md6Var2.y.getLanguage());
+                                                md6Var2.A = kd6Var;
+                                                if (kd6Var == null) {
+                                                    md6Var2.A = (kd6) md6Var2.x.get("en");
+                                                }
+                                            }
+                                            md6Var2.D = true;
+                                            Locale.setDefault(md6Var2.y);
+                                            Configuration configuration = new Configuration();
+                                            configuration.locale = md6Var2.y;
+                                            a.b.getResources().updateConfiguration(configuration, a.b.getResources().getDisplayMetrics());
+                                            md6Var2.D = false;
+                                            re9.s = false;
+                                        } else {
+                                            xc4.b("saveRemoteLocaleStrings: currentLocaleInfo != localeInfo, do nothing");
+                                        }
+                                    } catch (Exception e3) {
+                                        xc4.g(e3, true);
+                                        md6Var2.D = false;
+                                    }
+                                    md6Var2.Y0();
+                                    jq7.e().k(jq7.G4, new Object[0]);
+                                    if (runnable3 != null) {
+                                        runnable3.run();
+                                    }
+                                }
+                            });
+                        }
+                        xc4.b("saveRemoteLocaleStrings: can't read " + file3 + ", reload the whole langpack");
+                        iArr2[0] = 2;
+                    }
+                    iArr = iArr2;
+                    i6 = i10;
+                    hashMap = null;
+                    final jd6 jd6Var222 = jd6Var;
+                    final String str522 = str2;
+                    final boolean z1022 = z;
+                    final int i1222 = i;
+                    final Runnable runnable222 = runnable;
+                    final int[] iArr322 = iArr;
+                    final int i1322 = i6;
+                    pm.h3(new Runnable() { // from class: gd6
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            md6 md6Var2 = md6.this;
+                            HashMap hashMap4 = hashMap;
+                            int[] iArr4 = iArr322;
+                            jd6 jd6Var3 = jd6Var222;
+                            String str6 = str522;
+                            boolean z112 = z1022;
+                            int i14 = i1222;
+                            Runnable runnable3 = runnable222;
+                            int i15 = i1322;
+                            e8c e8cVar3 = e8cVar2;
+                            if (hashMap4 == null) {
+                                int i16 = iArr4[0];
+                                if (i16 == 1 || i16 == 2) {
+                                    md6Var2.f(jd6Var3, str6, i16 == 2 || z112, i14, runnable3);
+                                    return;
+                                } else {
+                                    if (runnable3 != null) {
+                                        runnable3.run();
+                                        return;
+                                    }
+                                    return;
+                                }
+                            }
+                            if (i15 == 0) {
+                                jd6Var3.h = e8cVar3.from_version == 0 ? e8cVar3.version : Math.max(jd6Var3.h, e8cVar3.version);
+                            } else {
+                                jd6Var3.i = e8cVar3.from_version == 0 ? e8cVar3.version : Math.max(jd6Var3.i, e8cVar3.version);
+                            }
+                            md6Var2.a1();
+                            try {
+                                if (md6Var2.B == jd6Var3) {
+                                    String[] split = !TextUtils.isEmpty(jd6Var3.f) ? jd6Var3.f.split("_") : !TextUtils.isEmpty(jd6Var3.e) ? jd6Var3.e.split("_") : jd6Var3.c.split("_");
+                                    Locale locale = split.length == 1 ? new Locale(split[0]) : new Locale(split[0], split[1]);
+                                    md6Var2.C = jd6Var3.c;
+                                    SharedPreferences.Editor edit = rd7.g1().edit();
+                                    edit.putString("language", jd6Var3.b());
+                                    edit.commit();
+                                    sd6 sd6Var = new sd6();
+                                    sd6Var.a(hashMap4);
+                                    md6Var2.Y = new td6(sd6Var);
+                                    md6Var2.Z = md6.h(hashMap4);
+                                    md6Var2.y = locale;
+                                    md6Var2.B = jd6Var3;
+                                    if (!TextUtils.isEmpty(jd6Var3.f)) {
+                                        md6Var2.A = (kd6) md6Var2.x.get(md6Var2.B.f);
+                                    }
+                                    if (md6Var2.A == null) {
+                                        kd6 kd6Var = (kd6) md6Var2.x.get(md6Var2.y.getLanguage());
+                                        md6Var2.A = kd6Var;
+                                        if (kd6Var == null) {
+                                            md6Var2.A = (kd6) md6Var2.x.get("en");
+                                        }
+                                    }
+                                    md6Var2.D = true;
+                                    Locale.setDefault(md6Var2.y);
+                                    Configuration configuration = new Configuration();
+                                    configuration.locale = md6Var2.y;
+                                    a.b.getResources().updateConfiguration(configuration, a.b.getResources().getDisplayMetrics());
+                                    md6Var2.D = false;
+                                    re9.s = false;
+                                } else {
+                                    xc4.b("saveRemoteLocaleStrings: currentLocaleInfo != localeInfo, do nothing");
+                                }
+                            } catch (Exception e3) {
+                                xc4.g(e3, true);
+                                md6Var2.D = false;
+                            }
+                            md6Var2.Y0();
+                            jq7.e().k(jq7.G4, new Object[0]);
+                            if (runnable3 != null) {
+                                runnable3.run();
+                            }
+                        }
+                    });
+                }
+                xc4.b("saveRemoteLocaleStrings: difference is straight from the beginning, version " + e8cVar2.version + " ours " + i11);
+                if (e8cVar2.version < i11 && !md6.T0(file3) && file3.exists() && md6Var.G0(file3, true, true, false) != null) {
+                    xc4.b("saveRemoteLocaleStrings: whole langpack is older than ours, skip");
+                    iArr = iArr2;
+                    i6 = i10;
+                    hashMap = null;
+                    final jd6 jd6Var2222 = jd6Var;
+                    final String str5222 = str2;
+                    final boolean z10222 = z;
+                    final int i12222 = i;
+                    final Runnable runnable2222 = runnable;
+                    final int[] iArr3222 = iArr;
+                    final int i13222 = i6;
+                    pm.h3(new Runnable() { // from class: gd6
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            md6 md6Var2 = md6.this;
+                            HashMap hashMap4 = hashMap;
+                            int[] iArr4 = iArr3222;
+                            jd6 jd6Var3 = jd6Var2222;
+                            String str6 = str5222;
+                            boolean z112 = z10222;
+                            int i14 = i12222;
+                            Runnable runnable3 = runnable2222;
+                            int i15 = i13222;
+                            e8c e8cVar3 = e8cVar2;
+                            if (hashMap4 == null) {
+                                int i16 = iArr4[0];
+                                if (i16 == 1 || i16 == 2) {
+                                    md6Var2.f(jd6Var3, str6, i16 == 2 || z112, i14, runnable3);
+                                    return;
+                                } else {
+                                    if (runnable3 != null) {
+                                        runnable3.run();
+                                        return;
+                                    }
+                                    return;
+                                }
+                            }
+                            if (i15 == 0) {
+                                jd6Var3.h = e8cVar3.from_version == 0 ? e8cVar3.version : Math.max(jd6Var3.h, e8cVar3.version);
+                            } else {
+                                jd6Var3.i = e8cVar3.from_version == 0 ? e8cVar3.version : Math.max(jd6Var3.i, e8cVar3.version);
+                            }
+                            md6Var2.a1();
+                            try {
+                                if (md6Var2.B == jd6Var3) {
+                                    String[] split = !TextUtils.isEmpty(jd6Var3.f) ? jd6Var3.f.split("_") : !TextUtils.isEmpty(jd6Var3.e) ? jd6Var3.e.split("_") : jd6Var3.c.split("_");
+                                    Locale locale = split.length == 1 ? new Locale(split[0]) : new Locale(split[0], split[1]);
+                                    md6Var2.C = jd6Var3.c;
+                                    SharedPreferences.Editor edit = rd7.g1().edit();
+                                    edit.putString("language", jd6Var3.b());
+                                    edit.commit();
+                                    sd6 sd6Var = new sd6();
+                                    sd6Var.a(hashMap4);
+                                    md6Var2.Y = new td6(sd6Var);
+                                    md6Var2.Z = md6.h(hashMap4);
+                                    md6Var2.y = locale;
+                                    md6Var2.B = jd6Var3;
+                                    if (!TextUtils.isEmpty(jd6Var3.f)) {
+                                        md6Var2.A = (kd6) md6Var2.x.get(md6Var2.B.f);
+                                    }
+                                    if (md6Var2.A == null) {
+                                        kd6 kd6Var = (kd6) md6Var2.x.get(md6Var2.y.getLanguage());
+                                        md6Var2.A = kd6Var;
+                                        if (kd6Var == null) {
+                                            md6Var2.A = (kd6) md6Var2.x.get("en");
+                                        }
+                                    }
+                                    md6Var2.D = true;
+                                    Locale.setDefault(md6Var2.y);
+                                    Configuration configuration = new Configuration();
+                                    configuration.locale = md6Var2.y;
+                                    a.b.getResources().updateConfiguration(configuration, a.b.getResources().getDisplayMetrics());
+                                    md6Var2.D = false;
+                                    re9.s = false;
+                                } else {
+                                    xc4.b("saveRemoteLocaleStrings: currentLocaleInfo != localeInfo, do nothing");
+                                }
+                            } catch (Exception e3) {
+                                xc4.g(e3, true);
+                                md6Var2.D = false;
+                            }
+                            md6Var2.Y0();
+                            jq7.e().k(jq7.G4, new Object[0]);
+                            if (runnable3 != null) {
+                                runnable3.run();
+                            }
+                        }
+                    });
+                }
+                hashMap2 = new HashMap();
+                i8 = 0;
+                boolean z112 = z9;
+                while (i8 < e8cVar2.strings.size()) {
+                    g8c g8cVar = e8cVar2.strings.get(i8);
+                    if (g8cVar instanceof h8c) {
+                        hashMap2.put(g8cVar.key, md6.m(g8cVar.value, z7));
+                        z5 = z8;
+                        iArr = iArr2;
+                        z6 = z112;
+                        i9 = i8;
+                        i6 = i10;
+                    } else {
+                        z5 = z8;
+                        iArr = iArr2;
+                        z6 = z112;
+                        if (g8cVar instanceof j8c) {
+                            try {
+                                j8c j8cVar = (j8c) g8cVar;
+                                i9 = i8;
+                                StringBuilder sb2 = new StringBuilder();
+                                i6 = i10;
+                                try {
+                                    sb2.append(g8cVar.key);
+                                    sb2.append("_zero");
+                                    String sb3 = sb2.toString();
+                                    String str6 = j8cVar.zero_value;
+                                    if (str6 != null) {
+                                        str3 = "";
+                                        str4 = md6.m(str6, true);
+                                    } else {
+                                        str3 = "";
+                                        str4 = str3;
+                                    }
+                                    hashMap2.put(sb3, str4);
+                                    String str7 = g8cVar.key + "_one";
+                                    String str8 = j8cVar.one_value;
+                                    hashMap2.put(str7, str8 != null ? md6.m(str8, true) : str3);
+                                    String str9 = g8cVar.key + "_two";
+                                    String str10 = j8cVar.two_value;
+                                    hashMap2.put(str9, str10 != null ? md6.m(str10, true) : str3);
+                                    String str11 = g8cVar.key + "_few";
+                                    String str12 = j8cVar.few_value;
+                                    hashMap2.put(str11, str12 != null ? md6.m(str12, true) : str3);
+                                    String str13 = g8cVar.key + "_many";
+                                    String str14 = j8cVar.many_value;
+                                    hashMap2.put(str13, str14 != null ? md6.m(str14, true) : str3);
+                                    String str15 = g8cVar.key + "_other";
+                                    String str16 = j8cVar.other_value;
+                                    hashMap2.put(str15, str16 != null ? md6.m(str16, true) : str3);
+                                } catch (Exception e3) {
+                                    e = e3;
+                                    file2 = null;
+                                    z3 = true;
+                                    xc4.g(e, z3);
+                                    if (file2 != null) {
+                                        file2.delete();
+                                    }
+                                    hashMap = null;
+                                    final jd6 jd6Var22222 = jd6Var;
+                                    final String str52222 = str2;
+                                    final boolean z102222 = z;
+                                    final int i122222 = i;
+                                    final Runnable runnable22222 = runnable;
+                                    final int[] iArr32222 = iArr;
+                                    final int i132222 = i6;
+                                    pm.h3(new Runnable() { // from class: gd6
+                                        @Override // java.lang.Runnable
+                                        public final void run() {
+                                            md6 md6Var2 = md6.this;
+                                            HashMap hashMap4 = hashMap;
+                                            int[] iArr4 = iArr32222;
+                                            jd6 jd6Var3 = jd6Var22222;
+                                            String str62 = str52222;
+                                            boolean z1122 = z102222;
+                                            int i14 = i122222;
+                                            Runnable runnable3 = runnable22222;
+                                            int i15 = i132222;
+                                            e8c e8cVar3 = e8cVar2;
+                                            if (hashMap4 == null) {
+                                                int i16 = iArr4[0];
+                                                if (i16 == 1 || i16 == 2) {
+                                                    md6Var2.f(jd6Var3, str62, i16 == 2 || z1122, i14, runnable3);
+                                                    return;
+                                                } else {
+                                                    if (runnable3 != null) {
+                                                        runnable3.run();
+                                                        return;
+                                                    }
+                                                    return;
+                                                }
+                                            }
+                                            if (i15 == 0) {
+                                                jd6Var3.h = e8cVar3.from_version == 0 ? e8cVar3.version : Math.max(jd6Var3.h, e8cVar3.version);
+                                            } else {
+                                                jd6Var3.i = e8cVar3.from_version == 0 ? e8cVar3.version : Math.max(jd6Var3.i, e8cVar3.version);
+                                            }
+                                            md6Var2.a1();
+                                            try {
+                                                if (md6Var2.B == jd6Var3) {
+                                                    String[] split = !TextUtils.isEmpty(jd6Var3.f) ? jd6Var3.f.split("_") : !TextUtils.isEmpty(jd6Var3.e) ? jd6Var3.e.split("_") : jd6Var3.c.split("_");
+                                                    Locale locale = split.length == 1 ? new Locale(split[0]) : new Locale(split[0], split[1]);
+                                                    md6Var2.C = jd6Var3.c;
+                                                    SharedPreferences.Editor edit = rd7.g1().edit();
+                                                    edit.putString("language", jd6Var3.b());
+                                                    edit.commit();
+                                                    sd6 sd6Var = new sd6();
+                                                    sd6Var.a(hashMap4);
+                                                    md6Var2.Y = new td6(sd6Var);
+                                                    md6Var2.Z = md6.h(hashMap4);
+                                                    md6Var2.y = locale;
+                                                    md6Var2.B = jd6Var3;
+                                                    if (!TextUtils.isEmpty(jd6Var3.f)) {
+                                                        md6Var2.A = (kd6) md6Var2.x.get(md6Var2.B.f);
+                                                    }
+                                                    if (md6Var2.A == null) {
+                                                        kd6 kd6Var = (kd6) md6Var2.x.get(md6Var2.y.getLanguage());
+                                                        md6Var2.A = kd6Var;
+                                                        if (kd6Var == null) {
+                                                            md6Var2.A = (kd6) md6Var2.x.get("en");
+                                                        }
+                                                    }
+                                                    md6Var2.D = true;
+                                                    Locale.setDefault(md6Var2.y);
+                                                    Configuration configuration = new Configuration();
+                                                    configuration.locale = md6Var2.y;
+                                                    a.b.getResources().updateConfiguration(configuration, a.b.getResources().getDisplayMetrics());
+                                                    md6Var2.D = false;
+                                                    re9.s = false;
+                                                } else {
+                                                    xc4.b("saveRemoteLocaleStrings: currentLocaleInfo != localeInfo, do nothing");
+                                                }
+                                            } catch (Exception e32) {
+                                                xc4.g(e32, true);
+                                                md6Var2.D = false;
+                                            }
+                                            md6Var2.Y0();
+                                            jq7.e().k(jq7.G4, new Object[0]);
+                                            if (runnable3 != null) {
+                                                runnable3.run();
+                                            }
+                                        }
+                                    });
+                                }
+                            } catch (Exception e4) {
+                                e = e4;
+                                i6 = i10;
+                                file2 = null;
+                                z3 = true;
+                                xc4.g(e, z3);
+                                if (file2 != null) {
+                                }
+                                hashMap = null;
+                                final jd6 jd6Var222222 = jd6Var;
+                                final String str522222 = str2;
+                                final boolean z1022222 = z;
+                                final int i1222222 = i;
+                                final Runnable runnable222222 = runnable;
+                                final int[] iArr322222 = iArr;
+                                final int i1322222 = i6;
+                                pm.h3(new Runnable() { // from class: gd6
+                                    @Override // java.lang.Runnable
+                                    public final void run() {
+                                        md6 md6Var2 = md6.this;
+                                        HashMap hashMap4 = hashMap;
+                                        int[] iArr4 = iArr322222;
+                                        jd6 jd6Var3 = jd6Var222222;
+                                        String str62 = str522222;
+                                        boolean z1122 = z1022222;
+                                        int i14 = i1222222;
+                                        Runnable runnable3 = runnable222222;
+                                        int i15 = i1322222;
+                                        e8c e8cVar3 = e8cVar2;
+                                        if (hashMap4 == null) {
+                                            int i16 = iArr4[0];
+                                            if (i16 == 1 || i16 == 2) {
+                                                md6Var2.f(jd6Var3, str62, i16 == 2 || z1122, i14, runnable3);
+                                                return;
+                                            } else {
+                                                if (runnable3 != null) {
+                                                    runnable3.run();
+                                                    return;
+                                                }
+                                                return;
+                                            }
+                                        }
+                                        if (i15 == 0) {
+                                            jd6Var3.h = e8cVar3.from_version == 0 ? e8cVar3.version : Math.max(jd6Var3.h, e8cVar3.version);
+                                        } else {
+                                            jd6Var3.i = e8cVar3.from_version == 0 ? e8cVar3.version : Math.max(jd6Var3.i, e8cVar3.version);
+                                        }
+                                        md6Var2.a1();
+                                        try {
+                                            if (md6Var2.B == jd6Var3) {
+                                                String[] split = !TextUtils.isEmpty(jd6Var3.f) ? jd6Var3.f.split("_") : !TextUtils.isEmpty(jd6Var3.e) ? jd6Var3.e.split("_") : jd6Var3.c.split("_");
+                                                Locale locale = split.length == 1 ? new Locale(split[0]) : new Locale(split[0], split[1]);
+                                                md6Var2.C = jd6Var3.c;
+                                                SharedPreferences.Editor edit = rd7.g1().edit();
+                                                edit.putString("language", jd6Var3.b());
+                                                edit.commit();
+                                                sd6 sd6Var = new sd6();
+                                                sd6Var.a(hashMap4);
+                                                md6Var2.Y = new td6(sd6Var);
+                                                md6Var2.Z = md6.h(hashMap4);
+                                                md6Var2.y = locale;
+                                                md6Var2.B = jd6Var3;
+                                                if (!TextUtils.isEmpty(jd6Var3.f)) {
+                                                    md6Var2.A = (kd6) md6Var2.x.get(md6Var2.B.f);
+                                                }
+                                                if (md6Var2.A == null) {
+                                                    kd6 kd6Var = (kd6) md6Var2.x.get(md6Var2.y.getLanguage());
+                                                    md6Var2.A = kd6Var;
+                                                    if (kd6Var == null) {
+                                                        md6Var2.A = (kd6) md6Var2.x.get("en");
+                                                    }
+                                                }
+                                                md6Var2.D = true;
+                                                Locale.setDefault(md6Var2.y);
+                                                Configuration configuration = new Configuration();
+                                                configuration.locale = md6Var2.y;
+                                                a.b.getResources().updateConfiguration(configuration, a.b.getResources().getDisplayMetrics());
+                                                md6Var2.D = false;
+                                                re9.s = false;
+                                            } else {
+                                                xc4.b("saveRemoteLocaleStrings: currentLocaleInfo != localeInfo, do nothing");
+                                            }
+                                        } catch (Exception e32) {
+                                            xc4.g(e32, true);
+                                            md6Var2.D = false;
+                                        }
+                                        md6Var2.Y0();
+                                        jq7.e().k(jq7.G4, new Object[0]);
+                                        if (runnable3 != null) {
+                                            runnable3.run();
+                                        }
+                                    }
+                                });
+                            }
+                        } else {
+                            i9 = i8;
+                            i6 = i10;
+                            if (g8cVar instanceof i8c) {
+                                hashMap2.remove(g8cVar.key);
+                                hashMap2.remove(g8cVar.key + "_zero");
+                                hashMap2.remove(g8cVar.key + "_one");
+                                hashMap2.remove(g8cVar.key + "_two");
+                                hashMap2.remove(g8cVar.key + "_few");
+                                hashMap2.remove(g8cVar.key + "_many");
+                                hashMap2.remove(g8cVar.key + "_other");
+                            }
+                        }
+                    }
+                    i8 = i9 + 1;
+                    z8 = z5;
+                    iArr2 = iArr;
+                    z112 = z6;
+                    i10 = i6;
+                    z7 = true;
+                }
+                z4 = z8;
+                iArr = iArr2;
+                boolean z122 = z112;
+                i6 = i10;
+                file2 = new File(file3.getPath() + ".tmp");
+                try {
+                    xc4.b("save locale file to " + file2);
+                    fileOutputStream = new FileOutputStream(file2);
+                    try {
+                        BufferedWriter bufferedWriter2 = new BufferedWriter(new OutputStreamWriter(fileOutputStream, StandardCharsets.UTF_8));
+                        bufferedWriter2.write("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n");
+                        bufferedWriter2.write("<resources>\n");
+                        for (Map.Entry entry : hashMap2.entrySet()) {
+                            Object key = entry.getKey();
+                            Object value = entry.getValue();
+                            int i14 = i7;
+                            Object[] objArr = new Object[i14];
+                            objArr[z4 ? 1 : 0] = key;
+                            objArr[1] = value;
+                            bufferedWriter2.write(String.format("<string name=\"%1$s\">%2$s</string>\n", objArr));
+                            i7 = i14;
+                        }
+                        bufferedWriter2.write("</resources>");
+                        bufferedWriter2.flush();
+                        fileOutputStream.getFD().sync();
+                        fileOutputStream.close();
+                        G0 = md6Var.G0(file2, z4, true, z4);
+                    } catch (Throwable th) {
+                        fileOutputStream.close();
+                        throw th;
+                    }
+                } catch (Exception e5) {
+                    e = e5;
+                    z3 = true;
+                    xc4.g(e, z3);
+                    if (file2 != null) {
+                    }
+                    hashMap = null;
+                    final jd6 jd6Var2222222 = jd6Var;
+                    final String str5222222 = str2;
+                    final boolean z10222222 = z;
+                    final int i12222222 = i;
+                    final Runnable runnable2222222 = runnable;
+                    final int[] iArr3222222 = iArr;
+                    final int i13222222 = i6;
+                    pm.h3(new Runnable() { // from class: gd6
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            md6 md6Var2 = md6.this;
+                            HashMap hashMap4 = hashMap;
+                            int[] iArr4 = iArr3222222;
+                            jd6 jd6Var3 = jd6Var2222222;
+                            String str62 = str5222222;
+                            boolean z1122 = z10222222;
+                            int i142 = i12222222;
+                            Runnable runnable3 = runnable2222222;
+                            int i15 = i13222222;
+                            e8c e8cVar3 = e8cVar2;
+                            if (hashMap4 == null) {
+                                int i16 = iArr4[0];
+                                if (i16 == 1 || i16 == 2) {
+                                    md6Var2.f(jd6Var3, str62, i16 == 2 || z1122, i142, runnable3);
+                                    return;
+                                } else {
+                                    if (runnable3 != null) {
+                                        runnable3.run();
+                                        return;
+                                    }
+                                    return;
+                                }
+                            }
+                            if (i15 == 0) {
+                                jd6Var3.h = e8cVar3.from_version == 0 ? e8cVar3.version : Math.max(jd6Var3.h, e8cVar3.version);
+                            } else {
+                                jd6Var3.i = e8cVar3.from_version == 0 ? e8cVar3.version : Math.max(jd6Var3.i, e8cVar3.version);
+                            }
+                            md6Var2.a1();
+                            try {
+                                if (md6Var2.B == jd6Var3) {
+                                    String[] split = !TextUtils.isEmpty(jd6Var3.f) ? jd6Var3.f.split("_") : !TextUtils.isEmpty(jd6Var3.e) ? jd6Var3.e.split("_") : jd6Var3.c.split("_");
+                                    Locale locale = split.length == 1 ? new Locale(split[0]) : new Locale(split[0], split[1]);
+                                    md6Var2.C = jd6Var3.c;
+                                    SharedPreferences.Editor edit = rd7.g1().edit();
+                                    edit.putString("language", jd6Var3.b());
+                                    edit.commit();
+                                    sd6 sd6Var = new sd6();
+                                    sd6Var.a(hashMap4);
+                                    md6Var2.Y = new td6(sd6Var);
+                                    md6Var2.Z = md6.h(hashMap4);
+                                    md6Var2.y = locale;
+                                    md6Var2.B = jd6Var3;
+                                    if (!TextUtils.isEmpty(jd6Var3.f)) {
+                                        md6Var2.A = (kd6) md6Var2.x.get(md6Var2.B.f);
+                                    }
+                                    if (md6Var2.A == null) {
+                                        kd6 kd6Var = (kd6) md6Var2.x.get(md6Var2.y.getLanguage());
+                                        md6Var2.A = kd6Var;
+                                        if (kd6Var == null) {
+                                            md6Var2.A = (kd6) md6Var2.x.get("en");
+                                        }
+                                    }
+                                    md6Var2.D = true;
+                                    Locale.setDefault(md6Var2.y);
+                                    Configuration configuration = new Configuration();
+                                    configuration.locale = md6Var2.y;
+                                    a.b.getResources().updateConfiguration(configuration, a.b.getResources().getDisplayMetrics());
+                                    md6Var2.D = false;
+                                    re9.s = false;
+                                } else {
+                                    xc4.b("saveRemoteLocaleStrings: currentLocaleInfo != localeInfo, do nothing");
+                                }
+                            } catch (Exception e32) {
+                                xc4.g(e32, true);
+                                md6Var2.D = false;
+                            }
+                            md6Var2.Y0();
+                            jq7.e().k(jq7.G4, new Object[0]);
+                            if (runnable3 != null) {
+                                runnable3.run();
+                            }
+                        }
+                    });
+                }
+                if (G0 != null) {
+                    xc4.d("saveRemoteLocaleStrings: written locale file is unreadable, keep the old one");
+                    new File(new File(a.h(), "malformed_locales"), file2.getName()).delete();
+                    file2.delete();
+                } else {
+                    File file4 = d2;
+                    if (file4 != null) {
+                        if (z122) {
+                            G0.putAll(md6Var.G0(file4, false, false, false));
+                        } else {
+                            HashMap G03 = md6Var.G0(file4, false, false, false);
+                            G03.putAll(G0);
+                            G0 = G03;
+                        }
+                    }
+                    if (file2.renameTo(file3)) {
+                        hashMap3.put(file3.getPath(), Integer.valueOf(e8cVar2.version));
+                        if (e8cVar2.from_version == 0) {
+                            new File(new File(a.h(), "malformed_locales"), file3.getName()).delete();
+                        }
+                        xc4.b("saved locale file to " + file3);
+                        hashMap = G0;
+                        final jd6 jd6Var22222222 = jd6Var;
+                        final String str52222222 = str2;
+                        final boolean z102222222 = z;
+                        final int i122222222 = i;
+                        final Runnable runnable22222222 = runnable;
+                        final int[] iArr32222222 = iArr;
+                        final int i132222222 = i6;
+                        pm.h3(new Runnable() { // from class: gd6
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                md6 md6Var2 = md6.this;
+                                HashMap hashMap4 = hashMap;
+                                int[] iArr4 = iArr32222222;
+                                jd6 jd6Var3 = jd6Var22222222;
+                                String str62 = str52222222;
+                                boolean z1122 = z102222222;
+                                int i142 = i122222222;
+                                Runnable runnable3 = runnable22222222;
+                                int i15 = i132222222;
+                                e8c e8cVar3 = e8cVar2;
+                                if (hashMap4 == null) {
+                                    int i16 = iArr4[0];
+                                    if (i16 == 1 || i16 == 2) {
+                                        md6Var2.f(jd6Var3, str62, i16 == 2 || z1122, i142, runnable3);
+                                        return;
+                                    } else {
+                                        if (runnable3 != null) {
+                                            runnable3.run();
+                                            return;
+                                        }
+                                        return;
+                                    }
+                                }
+                                if (i15 == 0) {
+                                    jd6Var3.h = e8cVar3.from_version == 0 ? e8cVar3.version : Math.max(jd6Var3.h, e8cVar3.version);
+                                } else {
+                                    jd6Var3.i = e8cVar3.from_version == 0 ? e8cVar3.version : Math.max(jd6Var3.i, e8cVar3.version);
+                                }
+                                md6Var2.a1();
+                                try {
+                                    if (md6Var2.B == jd6Var3) {
+                                        String[] split = !TextUtils.isEmpty(jd6Var3.f) ? jd6Var3.f.split("_") : !TextUtils.isEmpty(jd6Var3.e) ? jd6Var3.e.split("_") : jd6Var3.c.split("_");
+                                        Locale locale = split.length == 1 ? new Locale(split[0]) : new Locale(split[0], split[1]);
+                                        md6Var2.C = jd6Var3.c;
+                                        SharedPreferences.Editor edit = rd7.g1().edit();
+                                        edit.putString("language", jd6Var3.b());
+                                        edit.commit();
+                                        sd6 sd6Var = new sd6();
+                                        sd6Var.a(hashMap4);
+                                        md6Var2.Y = new td6(sd6Var);
+                                        md6Var2.Z = md6.h(hashMap4);
+                                        md6Var2.y = locale;
+                                        md6Var2.B = jd6Var3;
+                                        if (!TextUtils.isEmpty(jd6Var3.f)) {
+                                            md6Var2.A = (kd6) md6Var2.x.get(md6Var2.B.f);
+                                        }
+                                        if (md6Var2.A == null) {
+                                            kd6 kd6Var = (kd6) md6Var2.x.get(md6Var2.y.getLanguage());
+                                            md6Var2.A = kd6Var;
+                                            if (kd6Var == null) {
+                                                md6Var2.A = (kd6) md6Var2.x.get("en");
+                                            }
+                                        }
+                                        md6Var2.D = true;
+                                        Locale.setDefault(md6Var2.y);
+                                        Configuration configuration = new Configuration();
+                                        configuration.locale = md6Var2.y;
+                                        a.b.getResources().updateConfiguration(configuration, a.b.getResources().getDisplayMetrics());
+                                        md6Var2.D = false;
+                                        re9.s = false;
+                                    } else {
+                                        xc4.b("saveRemoteLocaleStrings: currentLocaleInfo != localeInfo, do nothing");
+                                    }
+                                } catch (Exception e32) {
+                                    xc4.g(e32, true);
+                                    md6Var2.D = false;
+                                }
+                                md6Var2.Y0();
+                                jq7.e().k(jq7.G4, new Object[0]);
+                                if (runnable3 != null) {
+                                    runnable3.run();
+                                }
+                            }
+                        });
+                    }
+                    xc4.d("saveRemoteLocaleStrings: can't replace " + file3);
+                    file2.delete();
+                }
+                hashMap = null;
+                final jd6 jd6Var222222222 = jd6Var;
+                final String str522222222 = str2;
+                final boolean z1022222222 = z;
+                final int i1222222222 = i;
+                final Runnable runnable222222222 = runnable;
+                final int[] iArr322222222 = iArr;
+                final int i1322222222 = i6;
+                pm.h3(new Runnable() { // from class: gd6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        md6 md6Var2 = md6.this;
+                        HashMap hashMap4 = hashMap;
+                        int[] iArr4 = iArr322222222;
+                        jd6 jd6Var3 = jd6Var222222222;
+                        String str62 = str522222222;
+                        boolean z1122 = z1022222222;
+                        int i142 = i1222222222;
+                        Runnable runnable3 = runnable222222222;
+                        int i15 = i1322222222;
+                        e8c e8cVar3 = e8cVar2;
+                        if (hashMap4 == null) {
+                            int i16 = iArr4[0];
+                            if (i16 == 1 || i16 == 2) {
+                                md6Var2.f(jd6Var3, str62, i16 == 2 || z1122, i142, runnable3);
+                                return;
+                            } else {
+                                if (runnable3 != null) {
+                                    runnable3.run();
+                                    return;
+                                }
+                                return;
+                            }
+                        }
+                        if (i15 == 0) {
+                            jd6Var3.h = e8cVar3.from_version == 0 ? e8cVar3.version : Math.max(jd6Var3.h, e8cVar3.version);
+                        } else {
+                            jd6Var3.i = e8cVar3.from_version == 0 ? e8cVar3.version : Math.max(jd6Var3.i, e8cVar3.version);
+                        }
+                        md6Var2.a1();
+                        try {
+                            if (md6Var2.B == jd6Var3) {
+                                String[] split = !TextUtils.isEmpty(jd6Var3.f) ? jd6Var3.f.split("_") : !TextUtils.isEmpty(jd6Var3.e) ? jd6Var3.e.split("_") : jd6Var3.c.split("_");
+                                Locale locale = split.length == 1 ? new Locale(split[0]) : new Locale(split[0], split[1]);
+                                md6Var2.C = jd6Var3.c;
+                                SharedPreferences.Editor edit = rd7.g1().edit();
+                                edit.putString("language", jd6Var3.b());
+                                edit.commit();
+                                sd6 sd6Var = new sd6();
+                                sd6Var.a(hashMap4);
+                                md6Var2.Y = new td6(sd6Var);
+                                md6Var2.Z = md6.h(hashMap4);
+                                md6Var2.y = locale;
+                                md6Var2.B = jd6Var3;
+                                if (!TextUtils.isEmpty(jd6Var3.f)) {
+                                    md6Var2.A = (kd6) md6Var2.x.get(md6Var2.B.f);
+                                }
+                                if (md6Var2.A == null) {
+                                    kd6 kd6Var = (kd6) md6Var2.x.get(md6Var2.y.getLanguage());
+                                    md6Var2.A = kd6Var;
+                                    if (kd6Var == null) {
+                                        md6Var2.A = (kd6) md6Var2.x.get("en");
+                                    }
+                                }
+                                md6Var2.D = true;
+                                Locale.setDefault(md6Var2.y);
+                                Configuration configuration = new Configuration();
+                                configuration.locale = md6Var2.y;
+                                a.b.getResources().updateConfiguration(configuration, a.b.getResources().getDisplayMetrics());
+                                md6Var2.D = false;
+                                re9.s = false;
+                            } else {
+                                xc4.b("saveRemoteLocaleStrings: currentLocaleInfo != localeInfo, do nothing");
+                            }
+                        } catch (Exception e32) {
+                            xc4.g(e32, true);
+                            md6Var2.D = false;
+                        }
+                        md6Var2.Y0();
+                        jq7.e().k(jq7.G4, new Object[0]);
+                        if (runnable3 != null) {
+                            runnable3.run();
+                        }
+                    }
+                });
+            }
+        });
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:77:0x02f3  */
+    /* JADX WARN: Type inference failed for: r16v0 */
+    /* JADX WARN: Type inference failed for: r16v1 */
+    /* JADX WARN: Type inference failed for: r16v2 */
+    /* JADX WARN: Type inference failed for: r16v4 */
+    /* JADX WARN: Type inference failed for: r3v18, types: [java.lang.StringBuilder] */
+    /* JADX WARN: Type inference failed for: r5v14, types: [boolean] */
+    /* JADX WARN: Type inference failed for: r5v15 */
+    /* JADX WARN: Type inference failed for: r5v19 */
+    /* JADX WARN: Type inference failed for: r5v20 */
+    /* JADX WARN: Type inference failed for: r5v29 */
+    /* JADX WARN: Type inference failed for: r5v3 */
+    /* JADX WARN: Type inference failed for: r5v4 */
+    /* JADX WARN: Type inference failed for: r5v6 */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int c(jd6 jd6Var, boolean z, boolean z2, boolean z3, boolean z4, int i, xa7 xa7Var) {
+        String str;
+        int i2;
+        File file;
+        int f;
+        boolean z5;
+        ?? r5;
+        int i3;
+        boolean z6;
+        boolean z7;
+        int i4;
+        Locale locale;
+        String[] strArr;
+        boolean z8;
+        int i5;
+        boolean z9;
+        md6 md6Var = this;
+        jd6 jd6Var2 = jd6Var;
+        if (jd6Var2 == null) {
+            return 0;
+        }
+        boolean g = jd6Var2.g();
+        File e = jd6Var2.e();
+        File d = jd6Var2.d();
+        if (!z2) {
+            ConnectionsManager.setLangCode(jd6Var2.c());
+        }
+        if (md6Var.F0(jd6Var2.b()) == null) {
+            if (jd6Var2.i()) {
+                md6Var.L.add(jd6Var2);
+                md6Var.M.put(jd6Var2.b(), jd6Var2);
+                md6Var.J.add(jd6Var2);
+                md6Var.N.put(jd6Var2.b(), jd6Var2);
+                md6Var.a1();
+            } else if (jd6Var2.j()) {
+                md6Var.K.add(jd6Var2);
+                md6Var.N.put(jd6Var2.b(), jd6Var2);
+                md6Var.a1();
+            }
+        }
+        if ((jd6Var2.i() || jd6Var2.j()) && (z4 || !e.exists() || (g && !d.exists()))) {
+            if (i21.a) {
+                xc4.b("reload locale because one of file doesn't exist " + e + " " + d);
+            }
+            if (z2) {
+                str = " ";
+                i2 = 0;
+                pm.h3(new g56((Object) md6Var, (Object) jd6Var2, i, (Object) xa7Var, (byte) 2));
+                md6Var = this;
+                jd6Var2 = jd6Var;
+                file = d;
+                z5 = true;
+                f = 0;
+            } else {
+                str = " ";
+                i2 = 0;
+                md6Var = this;
+                jd6Var2 = jd6Var;
+                file = d;
+                f = md6Var.f(jd6Var2, null, true, i, xa7Var);
+                z5 = true;
+            }
+        } else {
+            str = " ";
+            file = d;
+            f = 0;
+            i2 = 0;
+            z5 = false;
+        }
+        try {
+            String[] split = !TextUtils.isEmpty(jd6Var2.f) ? jd6Var2.f.split("_") : !TextUtils.isEmpty(jd6Var2.e) ? jd6Var2.e.split("_") : jd6Var2.c.split("_");
+            i3 = f;
+            try {
+                if (split.length == 1) {
+                    locale = new Locale(split[i2]);
+                    strArr = split;
+                } else {
+                    strArr = split;
+                    locale = new Locale(split[i2], strArr[1]);
+                }
+                if (z) {
+                    md6Var.C = jd6Var2.c;
+                    SharedPreferences.Editor edit = rd7.g1().edit();
+                    z8 = g;
+                    edit.putString("language", jd6Var2.b());
+                    edit.commit();
+                } else {
+                    z8 = g;
+                }
+                if (e == null) {
+                    md6Var.Y = td6.c;
+                    md6Var.Z = i2;
+                } else {
+                    boolean z10 = i2;
+                    if (!z3) {
+                        md6Var.E = z10;
+                        HashMap G0 = md6Var.G0(z8 ? jd6Var2.d() : jd6Var2.e(), z10, z10, true);
+                        if (z8) {
+                            G0.putAll(md6Var.G0(jd6Var2.e(), z10, z10, true));
+                        }
+                        sd6 sd6Var = new sd6();
+                        sd6Var.a(G0);
+                        md6Var.Y = new td6(sd6Var);
+                        md6Var.Z = h(G0);
+                    }
+                }
+                md6Var.y = locale;
+                md6Var.B = jd6Var2;
+                xc4.b("applyLanguage: currentLocaleInfo is set");
+                if (!TextUtils.isEmpty(md6Var.B.f)) {
+                    md6Var.A = (kd6) md6Var.x.get(md6Var.B.f);
+                }
+                kd6 kd6Var = md6Var.A;
+                if (kd6Var == null) {
+                    kd6Var = (kd6) md6Var.x.get(strArr[0]);
+                    md6Var.A = kd6Var;
+                }
+                if (kd6Var == null) {
+                    kd6Var = (kd6) md6Var.x.get(md6Var.y.getLanguage());
+                    md6Var.A = kd6Var;
+                }
+                if (kd6Var == null) {
+                    md6Var.A = new kd6((byte) 10);
+                }
+                md6Var.D = true;
+                Locale.setDefault(md6Var.y);
+                Configuration configuration = new Configuration();
+                configuration.locale = md6Var.y;
+                a.b.getResources().updateConfiguration(configuration, a.b.getResources().getDisplayMetrics());
+                md6Var.D = false;
+                ?? sb = new StringBuilder("applyLanguage: reloadLastFile=");
+                r5 = md6Var.E;
+                sb.append(r5);
+                sb.append(" force=");
+                sb.append(z4);
+                sb.append(" isLoadingRemote=");
+                sb.append(z5);
+                xc4.b(sb.toString());
+                if (z2 && !z5 && ((jd6Var2.i() || jd6Var2.j()) && (T0(e) || (z8 && T0(file))))) {
+                    xc4.b("reload locale because it was malformed before " + e);
+                    md6Var.E = true;
+                }
+            } catch (Exception e2) {
+                e = e2;
+                r5 = i;
+            }
+            try {
+                if (md6Var.E || !(z5 || z4 || !md6Var.c1(jd6Var2.c))) {
+                    if (i21.a) {
+                        xc4.b("reload locale because one of file is corrupted " + e + str + file + " reloadLastFile=" + md6Var.E + " isLoadingRemote=" + z5 + " force=" + z4);
+                    }
+                    if (z2) {
+                        int i6 = i;
+                        pm.h3(new bd6(md6Var, i6 == true ? 1 : 0, (byte) 3));
+                        i5 = i6;
+                    } else {
+                        int i7 = i;
+                        md6Var.Z0(i7 == true ? 1 : 0, null, true, null);
+                        i5 = i7;
+                    }
+                    md6Var.E = false;
+                    xc4.b("reloadLastFile=false");
+                    r5 = i5;
+                } else {
+                    r5 = i;
+                }
+                if (!z5) {
+                    if (z2) {
+                        pm.h3(new yn3((byte) 27));
+                        z9 = false;
+                    } else {
+                        z9 = false;
+                        jq7.e().k(jq7.G4, new Object[0]);
+                    }
+                    re9.s = z9;
+                    if (xa7Var != null) {
+                        xa7Var.run();
+                    }
+                }
+                z7 = false;
+                z6 = true;
+                i4 = r5;
+            } catch (Exception e3) {
+                e = e3;
+                z6 = true;
+                xc4.g(e, true);
+                z7 = false;
+                md6Var.D = false;
+                i4 = r5;
+                md6Var.Y0();
+                if (z4) {
+                }
+                return i3;
+            }
+        } catch (Exception e4) {
+            e = e4;
+            r5 = i;
+            i3 = f;
+        }
+        md6Var.Y0();
+        if (z4) {
+            ut6.e0(i4).I0(z7, z6, null);
+        }
+        return i3;
+    }
+
+    public final boolean c1(String str) {
+        int i;
+        int f = rd7.w1(yhf.w0).r4.L1.f();
+        if (f > 0) {
+            if (!rd7.g1().getBoolean("lngpack_patched_" + str, false) && (i = this.Z) < f) {
+                xc4.d("reinstalling " + str + " langpack because of patch (" + i + " keys, must be at least " + f + ")");
+                X0(str);
+                return true;
+            }
+        }
         return false;
     }
 
-    @Override // sj8
-    public final boolean u0() {
-        return false;
+    public final void d(jd6 jd6Var, boolean z, boolean z2, int i) {
+        c(jd6Var, z, z2, false, false, i, null);
     }
 
-    @Override // sj8
-    public final boolean w0() {
-        return true;
+    public final id6 d1(String str, boolean z, int i, vt5 vt5Var) {
+        HashMap hashMap = this.T;
+        id6 id6Var = (id6) hashMap.get(str);
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z2 = id6Var != null && elapsedRealtime - id6Var.b >= 300000;
+        if (id6Var != null && !z2 && (id6Var.a || !z)) {
+            StringBuilder p = qm8.p("applyRemoteLanguage ", str, " is already loading");
+            p.append(id6Var.a ? " the whole langpack" : "");
+            p.append(", wait for it");
+            xc4.b(p.toString());
+            id6Var.e.add(vt5Var);
+            return null;
+        }
+        id6 id6Var2 = new id6();
+        ArrayList arrayList = new ArrayList();
+        id6Var2.e = arrayList;
+        id6Var2.a = z;
+        id6Var2.b = elapsedRealtime;
+        id6Var2.d = i;
+        if (z2) {
+            arrayList.addAll(id6Var.e);
+            id6Var.e.clear();
+        }
+        hashMap.put(str, id6Var2);
+        return id6Var2;
     }
 
-    @Override // sj8
-    public final boolean x() {
-        return true;
+    public final boolean e(File file, int i) {
+        try {
+            HashMap G0 = G0(file, false, false, true);
+            String str = (String) G0.get("LanguageName");
+            String str2 = (String) G0.get("LanguageNameInEnglish");
+            String str3 = (String) G0.get("LanguageCode");
+            if (str != null && str.length() > 0 && str2 != null && str2.length() > 0 && str3 != null && str3.length() > 0 && !str.contains("&") && !str.contains("|") && !str2.contains("&") && !str2.contains("|") && !str3.contains("&") && !str3.contains("|") && !str3.contains("/") && !str3.contains("\\")) {
+                File file2 = new File(a.h(), str3.concat(".xml"));
+                if (pm.E(file, file2)) {
+                    jd6 F0 = F0("local_" + str3.toLowerCase());
+                    if (F0 == null) {
+                        F0 = new jd6();
+                        F0.a = str;
+                        F0.b = str2;
+                        String lowerCase = str3.toLowerCase();
+                        F0.c = lowerCase;
+                        F0.f = lowerCase;
+                        F0.d = file2.getAbsolutePath();
+                        this.J.add(F0);
+                        this.N.put(F0.b(), F0);
+                        this.O.add(F0);
+                        a1();
+                    }
+                    sd6 sd6Var = new sd6();
+                    sd6Var.a(G0);
+                    this.Y = new td6(sd6Var);
+                    this.Z = h(G0);
+                    c(F0, true, false, true, false, i, null);
+                    return true;
+                }
+            }
+            return false;
+        } catch (Exception e) {
+            xc4.g(e, true);
+            return false;
+        }
     }
 
-    @Override // sj8
-    public final boolean y0() {
-        return false;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:43:0x013a  */
+    /* JADX WARN: Type inference failed for: r16v1 */
+    /* JADX WARN: Type inference failed for: r16v2 */
+    /* JADX WARN: Type inference failed for: r16v5 */
+    /* JADX WARN: Type inference failed for: r16v7 */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int f(final jd6 jd6Var, String str, boolean z, final int i, Runnable runnable) {
+        String str2;
+        int i2;
+        byte b;
+        boolean z2;
+        int i3;
+        final id6 d1;
+        final md6 md6Var = this;
+        final int i4 = i;
+        if (jd6Var == null || !(jd6Var.i() || jd6Var.j())) {
+            return 0;
+        }
+        StringBuilder sb = new StringBuilder("applyRemoteLanguage ");
+        sb.append(str);
+        sb.append(" force=");
+        sb.append(z);
+        sb.append(" currentAccount=");
+        b50.q(i4, sb);
+        byte b2 = 1;
+        int[] iArr = new int[1];
+        iArr[0] = 0;
+        vt5 vt5Var = new vt5(new int[]{0}, iArr, runnable, (byte) 21);
+        if (z) {
+            X0(jd6Var.c);
+        }
+        if (jd6Var.g() && (str == null || str.equals(jd6Var.e))) {
+            final String str3 = jd6Var.b() + "_base";
+            boolean z3 = jd6Var.i == 0 || z;
+            iArr[0] = iArr[0] + 1;
+            final id6 d12 = md6Var.d1(str3, z3, i4, vt5Var);
+            if (d12 != null) {
+                boolean z4 = z3;
+                final zc6 zc6Var = new zc6(vt5Var, d12, b2);
+                z2 = true;
+                if (z4) {
+                    str2 = "";
+                    b = 0;
+                    i2 = 8;
+                    xc4.b("applyRemoteLanguage getLangPack of base");
+                    i7e i7eVar = new i7e();
+                    i7eVar.lang_pack = "android";
+                    String str4 = jd6Var.e;
+                    i7eVar.lang_code = str4 == null ? str2 : str4.replace("_", "-");
+                    final byte b3 = 1;
+                    md6Var = this;
+                    i4 = i;
+                    i3 = ConnectionsManager.getInstance(i).sendRequest(i7eVar, new RequestDelegate(md6Var) { // from class: hd6
+                        public final /* synthetic */ md6 b;
+
+                        {
+                            this.b = md6Var;
+                        }
+
+                        @Override // org.telegram.tgnet.RequestDelegate
+                        public final void run(final TLObject tLObject, bvb bvbVar) {
+                            switch (b3) {
+                                case 0:
+                                    final byte b4 = 0;
+                                    final md6 md6Var2 = this.b;
+                                    final String str5 = str3;
+                                    final id6 id6Var = d12;
+                                    final jd6 jd6Var2 = jd6Var;
+                                    final int i5 = i4;
+                                    final zc6 zc6Var2 = zc6Var;
+                                    pm.h3(new Runnable() { // from class: ed6
+                                        @Override // java.lang.Runnable
+                                        public final void run() {
+                                            byte b5 = b4;
+                                            TLObject tLObject2 = tLObject;
+                                            id6 id6Var2 = id6Var;
+                                            String str6 = str5;
+                                            switch (b5) {
+                                                case 0:
+                                                    md6 md6Var3 = md6Var2;
+                                                    HashMap hashMap = md6Var3.T;
+                                                    if (hashMap.get(str6) == id6Var2) {
+                                                        hashMap.remove(str6);
+                                                    }
+                                                    zc6 zc6Var3 = zc6Var2;
+                                                    if (tLObject2 == null) {
+                                                        zc6Var3.run();
+                                                        break;
+                                                    } else {
+                                                        md6Var3.b1(jd6Var2, (e8c) tLObject2, i5, true, zc6Var3);
+                                                        break;
+                                                    }
+                                                default:
+                                                    md6 md6Var4 = md6Var2;
+                                                    HashMap hashMap2 = md6Var4.T;
+                                                    if (hashMap2.get(str6) == id6Var2) {
+                                                        hashMap2.remove(str6);
+                                                    }
+                                                    zc6 zc6Var4 = zc6Var2;
+                                                    if (tLObject2 == null) {
+                                                        zc6Var4.run();
+                                                        break;
+                                                    } else {
+                                                        md6Var4.b1(jd6Var2, (e8c) tLObject2, i5, true, zc6Var4);
+                                                        break;
+                                                    }
+                                            }
+                                        }
+                                    });
+                                    break;
+                                default:
+                                    final byte b5 = 1;
+                                    final md6 md6Var3 = this.b;
+                                    final String str6 = str3;
+                                    final id6 id6Var2 = d12;
+                                    final jd6 jd6Var3 = jd6Var;
+                                    final int i6 = i4;
+                                    final zc6 zc6Var3 = zc6Var;
+                                    pm.h3(new Runnable() { // from class: ed6
+                                        @Override // java.lang.Runnable
+                                        public final void run() {
+                                            byte b52 = b5;
+                                            TLObject tLObject2 = tLObject;
+                                            id6 id6Var22 = id6Var2;
+                                            String str62 = str6;
+                                            switch (b52) {
+                                                case 0:
+                                                    md6 md6Var32 = md6Var3;
+                                                    HashMap hashMap = md6Var32.T;
+                                                    if (hashMap.get(str62) == id6Var22) {
+                                                        hashMap.remove(str62);
+                                                    }
+                                                    zc6 zc6Var32 = zc6Var3;
+                                                    if (tLObject2 == null) {
+                                                        zc6Var32.run();
+                                                        break;
+                                                    } else {
+                                                        md6Var32.b1(jd6Var3, (e8c) tLObject2, i6, true, zc6Var32);
+                                                        break;
+                                                    }
+                                                default:
+                                                    md6 md6Var4 = md6Var3;
+                                                    HashMap hashMap2 = md6Var4.T;
+                                                    if (hashMap2.get(str62) == id6Var22) {
+                                                        hashMap2.remove(str62);
+                                                    }
+                                                    zc6 zc6Var4 = zc6Var3;
+                                                    if (tLObject2 == null) {
+                                                        zc6Var4.run();
+                                                        break;
+                                                    } else {
+                                                        md6Var4.b1(jd6Var3, (e8c) tLObject2, i6, true, zc6Var4);
+                                                        break;
+                                                    }
+                                            }
+                                        }
+                                    });
+                                    break;
+                            }
+                        }
+                    }, 8);
+                    d12.c = i3;
+                } else {
+                    xc4.b("applyRemoteLanguage getDifference of base");
+                    b = 0;
+                    h7e h7eVar = new h7e();
+                    h7eVar.from_version = jd6Var.i;
+                    String str5 = jd6Var.e;
+                    h7eVar.lang_code = str5 == null ? "" : str5.replace("_", "-");
+                    h7eVar.lang_pack = "";
+                    final byte b4 = 0;
+                    str2 = "";
+                    i2 = 8;
+                    i3 = ConnectionsManager.getInstance(i4).sendRequest(h7eVar, new RequestDelegate(md6Var) { // from class: hd6
+                        public final /* synthetic */ md6 b;
+
+                        {
+                            this.b = md6Var;
+                        }
+
+                        @Override // org.telegram.tgnet.RequestDelegate
+                        public final void run(final TLObject tLObject, bvb bvbVar) {
+                            switch (b4) {
+                                case 0:
+                                    final byte b42 = 0;
+                                    final md6 md6Var2 = this.b;
+                                    final String str52 = str3;
+                                    final id6 id6Var = d12;
+                                    final jd6 jd6Var2 = jd6Var;
+                                    final int i5 = i4;
+                                    final zc6 zc6Var2 = zc6Var;
+                                    pm.h3(new Runnable() { // from class: ed6
+                                        @Override // java.lang.Runnable
+                                        public final void run() {
+                                            byte b52 = b42;
+                                            TLObject tLObject2 = tLObject;
+                                            id6 id6Var22 = id6Var;
+                                            String str62 = str52;
+                                            switch (b52) {
+                                                case 0:
+                                                    md6 md6Var32 = md6Var2;
+                                                    HashMap hashMap = md6Var32.T;
+                                                    if (hashMap.get(str62) == id6Var22) {
+                                                        hashMap.remove(str62);
+                                                    }
+                                                    zc6 zc6Var32 = zc6Var2;
+                                                    if (tLObject2 == null) {
+                                                        zc6Var32.run();
+                                                        break;
+                                                    } else {
+                                                        md6Var32.b1(jd6Var2, (e8c) tLObject2, i5, true, zc6Var32);
+                                                        break;
+                                                    }
+                                                default:
+                                                    md6 md6Var4 = md6Var2;
+                                                    HashMap hashMap2 = md6Var4.T;
+                                                    if (hashMap2.get(str62) == id6Var22) {
+                                                        hashMap2.remove(str62);
+                                                    }
+                                                    zc6 zc6Var4 = zc6Var2;
+                                                    if (tLObject2 == null) {
+                                                        zc6Var4.run();
+                                                        break;
+                                                    } else {
+                                                        md6Var4.b1(jd6Var2, (e8c) tLObject2, i5, true, zc6Var4);
+                                                        break;
+                                                    }
+                                            }
+                                        }
+                                    });
+                                    break;
+                                default:
+                                    final byte b5 = 1;
+                                    final md6 md6Var3 = this.b;
+                                    final String str6 = str3;
+                                    final id6 id6Var2 = d12;
+                                    final jd6 jd6Var3 = jd6Var;
+                                    final int i6 = i4;
+                                    final zc6 zc6Var3 = zc6Var;
+                                    pm.h3(new Runnable() { // from class: ed6
+                                        @Override // java.lang.Runnable
+                                        public final void run() {
+                                            byte b52 = b5;
+                                            TLObject tLObject2 = tLObject;
+                                            id6 id6Var22 = id6Var2;
+                                            String str62 = str6;
+                                            switch (b52) {
+                                                case 0:
+                                                    md6 md6Var32 = md6Var3;
+                                                    HashMap hashMap = md6Var32.T;
+                                                    if (hashMap.get(str62) == id6Var22) {
+                                                        hashMap.remove(str62);
+                                                    }
+                                                    zc6 zc6Var32 = zc6Var3;
+                                                    if (tLObject2 == null) {
+                                                        zc6Var32.run();
+                                                        break;
+                                                    } else {
+                                                        md6Var32.b1(jd6Var3, (e8c) tLObject2, i6, true, zc6Var32);
+                                                        break;
+                                                    }
+                                                default:
+                                                    md6 md6Var4 = md6Var3;
+                                                    HashMap hashMap2 = md6Var4.T;
+                                                    if (hashMap2.get(str62) == id6Var22) {
+                                                        hashMap2.remove(str62);
+                                                    }
+                                                    zc6 zc6Var4 = zc6Var3;
+                                                    if (tLObject2 == null) {
+                                                        zc6Var4.run();
+                                                        break;
+                                                    } else {
+                                                        md6Var4.b1(jd6Var3, (e8c) tLObject2, i6, true, zc6Var4);
+                                                        break;
+                                                    }
+                                            }
+                                        }
+                                    });
+                                    break;
+                            }
+                        }
+                    }, 8);
+                    d12.c = i3;
+                    md6Var = this;
+                    i4 = i;
+                }
+                if (str != null || str.equals(jd6Var.c)) {
+                    final String b5 = jd6Var.b();
+                    boolean z5 = (jd6Var.h != 0 || z) ? z2 : b;
+                    iArr[b] = iArr[b] + 1;
+                    boolean z6 = z5;
+                    d1 = md6Var.d1(b5, z6, i4, vt5Var);
+                    if (d1 != null) {
+                        final zc6 zc6Var2 = new zc6(vt5Var, d1, b);
+                        if (z6) {
+                            for (int i5 = 0; i5 < 4; i5++) {
+                                ConnectionsManager.setLangCode(jd6Var.c());
+                            }
+                            xc4.b("applyRemoteLanguage getLangPack");
+                            i7e i7eVar2 = new i7e();
+                            i7eVar2.lang_pack = "android";
+                            i7eVar2.lang_code = jd6Var.c();
+                            final byte b6 = 1;
+                            i3 = ConnectionsManager.getInstance(i).sendRequest(i7eVar2, new RequestDelegate(this) { // from class: ad6
+                                public final /* synthetic */ md6 b;
+
+                                {
+                                    this.b = this;
+                                }
+
+                                @Override // org.telegram.tgnet.RequestDelegate
+                                public final void run(final TLObject tLObject, bvb bvbVar) {
+                                    switch (b6) {
+                                        case 0:
+                                            final byte b7 = 0;
+                                            final md6 md6Var2 = this.b;
+                                            final String str6 = b5;
+                                            final id6 id6Var = d1;
+                                            final jd6 jd6Var2 = jd6Var;
+                                            final int i6 = i;
+                                            final zc6 zc6Var3 = zc6Var2;
+                                            pm.h3(new Runnable() { // from class: dd6
+                                                @Override // java.lang.Runnable
+                                                public final void run() {
+                                                    byte b8 = b7;
+                                                    TLObject tLObject2 = tLObject;
+                                                    id6 id6Var2 = id6Var;
+                                                    String str7 = str6;
+                                                    switch (b8) {
+                                                        case 0:
+                                                            md6 md6Var3 = md6Var2;
+                                                            HashMap hashMap = md6Var3.T;
+                                                            if (hashMap.get(str7) == id6Var2) {
+                                                                hashMap.remove(str7);
+                                                            }
+                                                            zc6 zc6Var4 = zc6Var3;
+                                                            if (tLObject2 == null) {
+                                                                zc6Var4.run();
+                                                                break;
+                                                            } else {
+                                                                md6Var3.b1(jd6Var2, (e8c) tLObject2, i6, true, zc6Var4);
+                                                                break;
+                                                            }
+                                                        default:
+                                                            md6 md6Var4 = md6Var2;
+                                                            HashMap hashMap2 = md6Var4.T;
+                                                            if (hashMap2.get(str7) == id6Var2) {
+                                                                hashMap2.remove(str7);
+                                                            }
+                                                            zc6 zc6Var5 = zc6Var3;
+                                                            if (tLObject2 == null) {
+                                                                zc6Var5.run();
+                                                                break;
+                                                            } else {
+                                                                md6Var4.b1(jd6Var2, (e8c) tLObject2, i6, true, zc6Var5);
+                                                                break;
+                                                            }
+                                                    }
+                                                }
+                                            });
+                                            break;
+                                        default:
+                                            final byte b8 = 1;
+                                            final md6 md6Var3 = this.b;
+                                            final String str7 = b5;
+                                            final id6 id6Var2 = d1;
+                                            final jd6 jd6Var3 = jd6Var;
+                                            final int i7 = i;
+                                            final zc6 zc6Var4 = zc6Var2;
+                                            pm.h3(new Runnable() { // from class: dd6
+                                                @Override // java.lang.Runnable
+                                                public final void run() {
+                                                    byte b82 = b8;
+                                                    TLObject tLObject2 = tLObject;
+                                                    id6 id6Var22 = id6Var2;
+                                                    String str72 = str7;
+                                                    switch (b82) {
+                                                        case 0:
+                                                            md6 md6Var32 = md6Var3;
+                                                            HashMap hashMap = md6Var32.T;
+                                                            if (hashMap.get(str72) == id6Var22) {
+                                                                hashMap.remove(str72);
+                                                            }
+                                                            zc6 zc6Var42 = zc6Var4;
+                                                            if (tLObject2 == null) {
+                                                                zc6Var42.run();
+                                                                break;
+                                                            } else {
+                                                                md6Var32.b1(jd6Var3, (e8c) tLObject2, i7, true, zc6Var42);
+                                                                break;
+                                                            }
+                                                        default:
+                                                            md6 md6Var4 = md6Var3;
+                                                            HashMap hashMap2 = md6Var4.T;
+                                                            if (hashMap2.get(str72) == id6Var22) {
+                                                                hashMap2.remove(str72);
+                                                            }
+                                                            zc6 zc6Var5 = zc6Var4;
+                                                            if (tLObject2 == null) {
+                                                                zc6Var5.run();
+                                                                break;
+                                                            } else {
+                                                                md6Var4.b1(jd6Var3, (e8c) tLObject2, i7, true, zc6Var5);
+                                                                break;
+                                                            }
+                                                    }
+                                                }
+                                            });
+                                            break;
+                                    }
+                                }
+                            }, i2);
+                            d1.c = i3;
+                        } else {
+                            xc4.b("applyRemoteLanguage getDifference");
+                            h7e h7eVar2 = new h7e();
+                            h7eVar2.from_version = jd6Var.h;
+                            h7eVar2.lang_code = jd6Var.c();
+                            h7eVar2.lang_pack = str2;
+                            final byte b7 = 0;
+                            i3 = ConnectionsManager.getInstance(i4).sendRequest(h7eVar2, new RequestDelegate(md6Var) { // from class: ad6
+                                public final /* synthetic */ md6 b;
+
+                                {
+                                    this.b = md6Var;
+                                }
+
+                                @Override // org.telegram.tgnet.RequestDelegate
+                                public final void run(final TLObject tLObject, bvb bvbVar) {
+                                    switch (b7) {
+                                        case 0:
+                                            final byte b72 = 0;
+                                            final md6 md6Var2 = this.b;
+                                            final String str6 = b5;
+                                            final id6 id6Var = d1;
+                                            final jd6 jd6Var2 = jd6Var;
+                                            final int i6 = i4;
+                                            final zc6 zc6Var3 = zc6Var2;
+                                            pm.h3(new Runnable() { // from class: dd6
+                                                @Override // java.lang.Runnable
+                                                public final void run() {
+                                                    byte b82 = b72;
+                                                    TLObject tLObject2 = tLObject;
+                                                    id6 id6Var22 = id6Var;
+                                                    String str72 = str6;
+                                                    switch (b82) {
+                                                        case 0:
+                                                            md6 md6Var32 = md6Var2;
+                                                            HashMap hashMap = md6Var32.T;
+                                                            if (hashMap.get(str72) == id6Var22) {
+                                                                hashMap.remove(str72);
+                                                            }
+                                                            zc6 zc6Var42 = zc6Var3;
+                                                            if (tLObject2 == null) {
+                                                                zc6Var42.run();
+                                                                break;
+                                                            } else {
+                                                                md6Var32.b1(jd6Var2, (e8c) tLObject2, i6, true, zc6Var42);
+                                                                break;
+                                                            }
+                                                        default:
+                                                            md6 md6Var4 = md6Var2;
+                                                            HashMap hashMap2 = md6Var4.T;
+                                                            if (hashMap2.get(str72) == id6Var22) {
+                                                                hashMap2.remove(str72);
+                                                            }
+                                                            zc6 zc6Var5 = zc6Var3;
+                                                            if (tLObject2 == null) {
+                                                                zc6Var5.run();
+                                                                break;
+                                                            } else {
+                                                                md6Var4.b1(jd6Var2, (e8c) tLObject2, i6, true, zc6Var5);
+                                                                break;
+                                                            }
+                                                    }
+                                                }
+                                            });
+                                            break;
+                                        default:
+                                            final byte b8 = 1;
+                                            final md6 md6Var3 = this.b;
+                                            final String str7 = b5;
+                                            final id6 id6Var2 = d1;
+                                            final jd6 jd6Var3 = jd6Var;
+                                            final int i7 = i4;
+                                            final zc6 zc6Var4 = zc6Var2;
+                                            pm.h3(new Runnable() { // from class: dd6
+                                                @Override // java.lang.Runnable
+                                                public final void run() {
+                                                    byte b82 = b8;
+                                                    TLObject tLObject2 = tLObject;
+                                                    id6 id6Var22 = id6Var2;
+                                                    String str72 = str7;
+                                                    switch (b82) {
+                                                        case 0:
+                                                            md6 md6Var32 = md6Var3;
+                                                            HashMap hashMap = md6Var32.T;
+                                                            if (hashMap.get(str72) == id6Var22) {
+                                                                hashMap.remove(str72);
+                                                            }
+                                                            zc6 zc6Var42 = zc6Var4;
+                                                            if (tLObject2 == null) {
+                                                                zc6Var42.run();
+                                                                break;
+                                                            } else {
+                                                                md6Var32.b1(jd6Var3, (e8c) tLObject2, i7, true, zc6Var42);
+                                                                break;
+                                                            }
+                                                        default:
+                                                            md6 md6Var4 = md6Var3;
+                                                            HashMap hashMap2 = md6Var4.T;
+                                                            if (hashMap2.get(str72) == id6Var22) {
+                                                                hashMap2.remove(str72);
+                                                            }
+                                                            zc6 zc6Var5 = zc6Var4;
+                                                            if (tLObject2 == null) {
+                                                                zc6Var5.run();
+                                                                break;
+                                                            } else {
+                                                                md6Var4.b1(jd6Var3, (e8c) tLObject2, i7, true, zc6Var5);
+                                                                break;
+                                                            }
+                                                    }
+                                                }
+                                            });
+                                            break;
+                                    }
+                                }
+                            }, i2);
+                            d1.c = i3;
+                        }
+                    }
+                }
+                if (iArr[0] == 0 && runnable != null) {
+                    runnable.run();
+                }
+                return i3;
+            }
+            str2 = "";
+            i2 = 8;
+        } else {
+            str2 = "";
+            i2 = 8;
+        }
+        b = 0;
+        z2 = true;
+        i3 = 0;
+        if (str != null) {
+        }
+        final String b52 = jd6Var.b();
+        if (jd6Var.h != 0) {
+        }
+        iArr[b] = iArr[b] + 1;
+        boolean z62 = z5;
+        d1 = md6Var.d1(b52, z62, i4, vt5Var);
+        if (d1 != null) {
+        }
+        if (iArr[0] == 0) {
+            runnable.run();
+        }
+        return i3;
     }
 
-    @Override // sj8
-    public final void U() {
+    public final FastDateFormat g0() {
+        if (this.l == null) {
+            synchronized (this) {
+                if (this.l == null) {
+                    Locale locale = this.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    this.l = k(O0(2131742033, "chatDate", null), "d MMMM", locale);
+                }
+            }
+        }
+        return this.l;
     }
 
-    @Override // sj8
-    public final void Y(float f) {
+    public final FastDateFormat h0() {
+        if (this.n == null) {
+            synchronized (this) {
+                if (this.n == null) {
+                    Locale locale = this.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    this.n = k(O0(2131742031, "chatFullDate", null), "d MMMM yyyy", locale);
+                }
+            }
+        }
+        return this.n;
     }
 
-    @Override // sj8
-    public final void f(long j) {
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Code restructure failed: missing block: B:63:0x014e, code lost:
+    
+        if (r14.equals("de") == false) goto L88;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:69:0x0165  */
+    /* JADX WARN: Removed duplicated region for block: B:70:0x0167  */
+    /* JADX WARN: Removed duplicated region for block: B:71:0x0169  */
+    /* JADX WARN: Removed duplicated region for block: B:72:0x016b  */
+    /* JADX WARN: Removed duplicated region for block: B:73:0x016d  */
+    /* JADX WARN: Removed duplicated region for block: B:74:0x016f  */
+    /* JADX WARN: Removed duplicated region for block: B:75:0x0171  */
+    /* JADX WARN: Removed duplicated region for block: B:76:0x0173  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void i() {
+        char c;
+        if (!Objects.equals(this.V, this.y) || this.W == null || this.X) {
+            boolean z = true;
+            this.X = true;
+            synchronized (this) {
+                Locale locale = this.y;
+                if (!Objects.equals(this.V, locale) || this.W == null) {
+                    if (this.U == null) {
+                        sd6 sd6Var = new sd6();
+                        try {
+                            sd6Var.a = td6.c(a.b, "localization_en.bin", sd6Var.a);
+                        } catch (Exception unused) {
+                        }
+                        this.U = new td6(sd6Var);
+                    }
+                    String str = "localization_ar.bin";
+                    if (locale != null) {
+                        String languageTag = locale.toLanguageTag();
+                        languageTag.getClass();
+                        switch (languageTag.hashCode()) {
+                            case 3121:
+                                if (languageTag.equals("ar")) {
+                                    c = 0;
+                                    break;
+                                }
+                                c = 65535;
+                                break;
+                            case 3201:
+                                if (languageTag.equals("de")) {
+                                    c = 1;
+                                    break;
+                                }
+                                c = 65535;
+                                break;
+                            case 3241:
+                                if (languageTag.equals("en")) {
+                                    c = 2;
+                                    break;
+                                }
+                                c = 65535;
+                                break;
+                            case 3246:
+                                if (languageTag.equals("es")) {
+                                    c = 3;
+                                    break;
+                                }
+                                c = 65535;
+                                break;
+                            case 3371:
+                                if (languageTag.equals("it")) {
+                                    c = 4;
+                                    break;
+                                }
+                                c = 65535;
+                                break;
+                            case 3428:
+                                if (languageTag.equals("ko")) {
+                                    c = 5;
+                                    break;
+                                }
+                                c = 65535;
+                                break;
+                            case 3518:
+                                if (languageTag.equals("nl")) {
+                                    c = 6;
+                                    break;
+                                }
+                                c = 65535;
+                                break;
+                            case 3651:
+                                if (languageTag.equals("ru")) {
+                                    c = 7;
+                                    break;
+                                }
+                                c = 65535;
+                                break;
+                            case 3734:
+                                if (languageTag.equals("uk")) {
+                                    c = '\b';
+                                    break;
+                                }
+                                c = 65535;
+                                break;
+                            case 106935481:
+                                if (languageTag.equals("pt-BR")) {
+                                    c = '\t';
+                                    break;
+                                }
+                                c = 65535;
+                                break;
+                            default:
+                                c = 65535;
+                                break;
+                        }
+                        switch (c) {
+                            case 0:
+                                break;
+                            case 1:
+                                str = "localization_de.bin";
+                                break;
+                            case 2:
+                                str = "localization_en.bin";
+                                break;
+                            case 3:
+                                str = "localization_es.bin";
+                                break;
+                            case 4:
+                                str = "localization_it.bin";
+                                break;
+                            case 5:
+                                str = "localization_ko.bin";
+                                break;
+                            case 6:
+                                str = "localization_nl.bin";
+                                break;
+                            case 7:
+                                str = "localization_ru.bin";
+                                break;
+                            case '\b':
+                                str = "localization_uk.bin";
+                                break;
+                            case '\t':
+                                str = "localization_pt_br.bin";
+                                break;
+                            default:
+                                String language = locale.getLanguage();
+                                language.getClass();
+                                switch (language.hashCode()) {
+                                    case 3121:
+                                        if (language.equals("ar")) {
+                                            z = false;
+                                            break;
+                                        }
+                                        z = -1;
+                                        break;
+                                    case 3201:
+                                        break;
+                                    case 3241:
+                                        if (language.equals("en")) {
+                                            z = 2;
+                                            break;
+                                        }
+                                        z = -1;
+                                        break;
+                                    case 3246:
+                                        if (language.equals("es")) {
+                                            z = 3;
+                                            break;
+                                        }
+                                        z = -1;
+                                        break;
+                                    case 3371:
+                                        if (language.equals("it")) {
+                                            z = 4;
+                                            break;
+                                        }
+                                        z = -1;
+                                        break;
+                                    case 3428:
+                                        if (language.equals("ko")) {
+                                            z = 5;
+                                            break;
+                                        }
+                                        z = -1;
+                                        break;
+                                    case 3518:
+                                        if (language.equals("nl")) {
+                                            z = 6;
+                                            break;
+                                        }
+                                        z = -1;
+                                        break;
+                                    case 3651:
+                                        if (language.equals("ru")) {
+                                            z = 7;
+                                            break;
+                                        }
+                                        z = -1;
+                                        break;
+                                    case 3734:
+                                        if (language.equals("uk")) {
+                                            z = 8;
+                                            break;
+                                        }
+                                        z = -1;
+                                        break;
+                                    default:
+                                        z = -1;
+                                        break;
+                                }
+                                switch (z) {
+                                }
+                        }
+                        if (str != null || TextUtils.equals(str, "localization_en.bin")) {
+                            this.W = this.U;
+                        } else {
+                            sd6 sd6Var2 = new sd6();
+                            td6 td6Var = this.U;
+                            if (sd6Var2.a == null) {
+                                sd6Var2.a = td6Var.a.clone();
+                            } else {
+                                SparseArray sparseArray = td6Var.a;
+                                int size = sparseArray.size();
+                                for (int i = 0; i < size; i++) {
+                                    sd6Var2.a.put(sparseArray.keyAt(i), (String) sparseArray.valueAt(i));
+                                }
+                            }
+                            try {
+                                sd6Var2.a = td6.c(a.b, str, sd6Var2.a);
+                            } catch (Exception unused2) {
+                            }
+                            this.W = new td6(sd6Var2);
+                        }
+                        this.V = locale;
+                    }
+                    str = null;
+                    if (str != null) {
+                    }
+                    this.W = this.U;
+                    this.V = locale;
+                }
+            }
+            this.X = false;
+        }
     }
 
-    @Override // sj8
-    public final void z0(int i) {
+    public final void j(int i) {
+        jd6 jd6Var = this.B;
+        if (jd6Var == null || this.P || !c1(jd6Var.c)) {
+            return;
+        }
+        if (i21.a) {
+            xc4.b("reload locale because locale file is not enough");
+        }
+        pm.h3(new bd6(this, i, (byte) 2));
     }
 
-    @Override // sj8
-    public final void r0(int i, ArrayList arrayList) {
+    public final FastDateFormat l0() {
+        if (this.j == null) {
+            synchronized (this) {
+                if (this.j == null) {
+                    Locale locale = this.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    this.j = k(c0 ? O0(2131742026, "formatterBannedUntil24H", null) : O0(2131742027, "formatterBannedUntil12H", null), c0 ? "MMM dd yyyy, HH:mm" : "MMM dd yyyy, h:mm a", locale);
+                }
+            }
+        }
+        return this.j;
     }
 
-    @Override // sj8
-    public final void t0(Canvas canvas, int i, int i2) {
+    public final FastDateFormat m0() {
+        if (this.k == null) {
+            synchronized (this) {
+                if (this.k == null) {
+                    Locale locale = this.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    this.k = k(c0 ? O0(2131742024, "formatterBannedUntilThisYear24H", null) : O0(2131742025, "formatterBannedUntilThisYear12H", null), c0 ? "MMM dd, HH:mm" : "MMM dd, h:mm a", locale);
+                }
+            }
+        }
+        return this.k;
+    }
+
+    public final FastDateFormat n0() {
+        if (this.t == null) {
+            synchronized (this) {
+                if (this.t == null) {
+                    Locale locale = this.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    this.t = k(O0(2131742023, "formatterBoostExpired", null), "MMM dd, yyyy", locale);
+                }
+            }
+        }
+        return this.t;
+    }
+
+    public final FastDateFormat o0() {
+        if (this.a == null) {
+            synchronized (this) {
+                if (this.a == null) {
+                    Locale locale = this.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    String language = locale.getLanguage();
+                    if (language == null) {
+                        language = "en";
+                    }
+                    String lowerCase = language.toLowerCase();
+                    if (!lowerCase.toLowerCase().equals("ar") && !lowerCase.toLowerCase().equals("ko")) {
+                        locale = Locale.US;
+                    }
+                    this.a = k(c0 ? O0(2131742021, "formatterDay24H", null) : O0(2131742022, "formatterDay12H", null), c0 ? "HH:mm" : "h:mm a", locale);
+                }
+            }
+        }
+        return this.a;
+    }
+
+    public final String p(long j, String str) {
+        return q(j, true, true, false, str);
+    }
+
+    public final FastDateFormat p0() {
+        if (this.f == null) {
+            synchronized (this) {
+                if (this.f == null) {
+                    Locale locale = this.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    this.f = k(O0(2131742015, "formatterMonth", null), "dd MMM", locale);
+                }
+            }
+        }
+        return this.f;
+    }
+
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
+    public final String q(long j, boolean z, boolean z2, boolean z3, String str) {
+        double d;
+        int length;
+        String upperCase = str.toUpperCase();
+        boolean z4 = j < 0;
+        long abs = Math.abs(j);
+        Currency currency = Currency.getInstance(upperCase);
+        upperCase.getClass();
+        char c = 65535;
+        switch (upperCase.hashCode()) {
+            case 65726:
+                if (upperCase.equals("BHD")) {
+                    c = 0;
+                    break;
+                }
+                break;
+            case 65759:
+                if (upperCase.equals("BIF")) {
+                    c = 1;
+                    break;
+                }
+                break;
+            case 66267:
+                if (upperCase.equals("BYR")) {
+                    c = 2;
+                    break;
+                }
+                break;
+            case 66813:
+                if (upperCase.equals("CLF")) {
+                    c = 3;
+                    break;
+                }
+                break;
+            case 66823:
+                if (upperCase.equals("CLP")) {
+                    c = 4;
+                    break;
+                }
+                break;
+            case 67122:
+                if (upperCase.equals("CVE")) {
+                    c = 5;
+                    break;
+                }
+                break;
+            case 67712:
+                if (upperCase.equals("DJF")) {
+                    c = 6;
+                    break;
+                }
+                break;
+            case 70719:
+                if (upperCase.equals("GNF")) {
+                    c = 7;
+                    break;
+                }
+                break;
+            case 72732:
+                if (upperCase.equals("IQD")) {
+                    c = '\b';
+                    break;
+                }
+                break;
+            case 72777:
+                if (upperCase.equals("IRR")) {
+                    c = '\t';
+                    break;
+                }
+                break;
+            case 72801:
+                if (upperCase.equals("ISK")) {
+                    c = '\n';
+                    break;
+                }
+                break;
+            case 73631:
+                if (upperCase.equals("JOD")) {
+                    c = 11;
+                    break;
+                }
+                break;
+            case 73683:
+                if (upperCase.equals("JPY")) {
+                    c = '\f';
+                    break;
+                }
+                break;
+            case 74532:
+                if (upperCase.equals("KMF")) {
+                    c = '\r';
+                    break;
+                }
+                break;
+            case 74704:
+                if (upperCase.equals("KRW")) {
+                    c = 14;
+                    break;
+                }
+                break;
+            case 74840:
+                if (upperCase.equals("KWD")) {
+                    c = 15;
+                    break;
+                }
+                break;
+            case 75863:
+                if (upperCase.equals("LYD")) {
+                    c = 16;
+                    break;
+                }
+                break;
+            case 76263:
+                if (upperCase.equals("MGA")) {
+                    c = 17;
+                    break;
+                }
+                break;
+            case 76618:
+                if (upperCase.equals("MRO")) {
+                    c = 18;
+                    break;
+                }
+                break;
+            case 78388:
+                if (upperCase.equals("OMR")) {
+                    c = 19;
+                    break;
+                }
+                break;
+            case 79710:
+                if (upperCase.equals("PYG")) {
+                    c = 20;
+                    break;
+                }
+                break;
+            case 81569:
+                if (upperCase.equals("RWF")) {
+                    c = 21;
+                    break;
+                }
+                break;
+            case 83210:
+                if (upperCase.equals("TND")) {
+                    c = 22;
+                    break;
+                }
+                break;
+            case 83974:
+                if (upperCase.equals("UGX")) {
+                    c = 23;
+                    break;
+                }
+                break;
+            case 84517:
+                if (upperCase.equals("UYI")) {
+                    c = 24;
+                    break;
+                }
+                break;
+            case 85132:
+                if (upperCase.equals("VND")) {
+                    c = 25;
+                    break;
+                }
+                break;
+            case 85367:
+                if (upperCase.equals("VUV")) {
+                    c = 26;
+                    break;
+                }
+                break;
+            case 86653:
+                if (upperCase.equals("XAF")) {
+                    c = 27;
+                    break;
+                }
+                break;
+            case 87087:
+                if (upperCase.equals("XOF")) {
+                    c = 28;
+                    break;
+                }
+                break;
+            case 87118:
+                if (upperCase.equals("XPF")) {
+                    c = 29;
+                    break;
+                }
+                break;
+            case 87254:
+                if (upperCase.equals("XTR")) {
+                    c = 30;
+                    break;
+                }
+                break;
+        }
+        String str2 = " %.2f";
+        switch (c) {
+            case 0:
+            case '\b':
+            case 11:
+            case 15:
+            case 16:
+            case 19:
+            case 22:
+                d = abs / 1000.0d;
+                str2 = " %.3f";
+                break;
+            case 1:
+            case 2:
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+            case '\n':
+            case '\f':
+            case '\r':
+            case 14:
+            case 17:
+            case 20:
+            case 21:
+            case 23:
+            case 24:
+            case 25:
+            case 26:
+            case 27:
+            case 28:
+            case 29:
+            case jq7.S /* 30 */:
+                d = abs;
+                str2 = " %.0f";
+                break;
+            case 3:
+                d = abs / 10000.0d;
+                str2 = " %.4f";
+                break;
+            case '\t':
+                double d2 = abs / 100.0f;
+                if (z && abs % 100 == 0) {
+                    str2 = " %.0f";
+                }
+                d = d2;
+                break;
+            case 18:
+                d = abs / 10.0d;
+                str2 = " %.1f";
+                break;
+            default:
+                d = abs / 100.0d;
+                break;
+        }
+        String str3 = z2 ? str2 : " %.0f";
+        if (currency == null) {
+            return (z4 ? "-" : "").concat(String.format(Locale.US, upperCase.concat(str3), Double.valueOf(d)));
+        }
+        Locale locale = this.y;
+        if (locale == null) {
+            locale = this.z;
+        }
+        NumberFormat currencyInstance = NumberFormat.getCurrencyInstance(locale);
+        currencyInstance.setCurrency(currency);
+        if (z3) {
+            currencyInstance.setGroupingUsed(false);
+        }
+        if (!z2 || (z && upperCase.equals("IRR"))) {
+            currencyInstance.setMaximumFractionDigits(0);
+        }
+        String str4 = (z4 ? "-" : "") + currencyInstance.format(d);
+        int indexOf = str4.indexOf(upperCase);
+        if (indexOf < 0 || (length = upperCase.length() + indexOf) >= str4.length() || str4.charAt(length) == ' ') {
+            return str4;
+        }
+        return str4.substring(0, length) + " " + str4.substring(length);
+    }
+
+    public final FastDateFormat q0() {
+        if (this.b == null) {
+            synchronized (this) {
+                if (this.b == null) {
+                    Locale locale = this.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    String language = locale.getLanguage();
+                    if (language == null) {
+                        language = "en";
+                    }
+                    String lowerCase = language.toLowerCase();
+                    if (!lowerCase.toLowerCase().equals("ar") && !lowerCase.toLowerCase().equals("ko")) {
+                        locale = Locale.US;
+                    }
+                    this.b = k(c0 ? O0(2131742019, "formatterDayWithSeconds24H", null) : O0(2131742020, "formatterDayWithSeconds12H", null), c0 ? "HH:mm:ss" : "h:mm:ss a", locale);
+                }
+            }
+        }
+        return this.b;
+    }
+
+    public final FastDateFormat r0() {
+        if (this.s == null) {
+            synchronized (this) {
+                if (this.s == null) {
+                    Locale locale = this.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    this.s = k(O0(2131742018, "formatterGiveawayCard", null), "dd MMM yyyy", locale);
+                }
+            }
+        }
+        return this.s;
+    }
+
+    public final FastDateFormat s0() {
+        if (this.u == null) {
+            synchronized (this) {
+                if (this.u == null) {
+                    Locale locale = this.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    this.u = k(O0(2131742017, "formatterGiveawayMonthDay", null), "MMMM dd", locale);
+                }
+            }
+        }
+        return this.u;
+    }
+
+    public final FastDateFormat t0() {
+        if (this.v == null) {
+            synchronized (this) {
+                if (this.v == null) {
+                    Locale locale = this.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    this.v = k(O0(2131742016, "formatterGiveawayMonthDayYear", null), "MMMM dd, yyyy", locale);
+                }
+            }
+        }
+        return this.v;
+    }
+
+    public final FastDateFormat u0() {
+        if (this.q == null) {
+            synchronized (this) {
+                if (this.q == null) {
+                    Locale locale = this.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    this.q = k(O0(2131742012, "formatterMonthYear", null), "MMM yyyy", locale);
+                }
+            }
+        }
+        return this.q;
+    }
+
+    public final FastDateFormat v0() {
+        if (this.o == null) {
+            synchronized (this) {
+                if (this.o == null) {
+                    Locale locale = this.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    this.o = k(O0(2131742029, "formatDateSchedule", null), "MMM d", locale);
+                }
+            }
+        }
+        return this.o;
+    }
+
+    public final FastDateFormat w0(int i) {
+        if (i >= 0) {
+            FastDateFormat[] fastDateFormatArr = this.w;
+            if (i < fastDateFormatArr.length) {
+                if (fastDateFormatArr[i] == null) {
+                    Locale locale = this.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    switch (i) {
+                        case 0:
+                            fastDateFormatArr[i] = k(O0(2131745110, "SendTodayAt", null), "'Send today at' HH:mm", locale);
+                            break;
+                        case 1:
+                            fastDateFormatArr[i] = k(O0(2131745152, "SendDayAt", null), "'Send on' MMM d 'at' HH:mm", locale);
+                            break;
+                        case 2:
+                            fastDateFormatArr[i] = k(O0(2131745151, "SendDayYearAt", null), "'Send on' MMM d yyyy 'at' HH:mm", locale);
+                            break;
+                        case 3:
+                            fastDateFormatArr[i] = k(O0(2131745854, "RemindTodayAt", null), "'Remind today at' HH:mm", locale);
+                            break;
+                        case 4:
+                            fastDateFormatArr[i] = k(O0(2131745856, "RemindDayAt", null), "'Remind on' MMM d 'at' HH:mm", locale);
+                            break;
+                        case 5:
+                            fastDateFormatArr[i] = k(O0(2131745855, "RemindDayYearAt", null), "'Remind on' MMM d yyyy 'at' HH:mm", locale);
+                            break;
+                        case 6:
+                            fastDateFormatArr[i] = k(O0(2131744313, "StartTodayAt", null), "'Start today at' HH:mm", locale);
+                            break;
+                        case 7:
+                            fastDateFormatArr[i] = k(O0(2131744322, "StartDayAt", null), "'Start on' MMM d 'at' HH:mm", locale);
+                            break;
+                        case 8:
+                            fastDateFormatArr[i] = k(O0(2131744321, "StartDayYearAt", null), "'Start on' MMM d yyyy 'at' HH:mm", locale);
+                            break;
+                        case 9:
+                            fastDateFormatArr[i] = k(O0(2131744316, "StartShortTodayAt", null), "'Today,' HH:mm", locale);
+                            break;
+                        case 10:
+                            fastDateFormatArr[i] = k(O0(2131744318, "StartShortDayAt", null), "MMM d',' HH:mm", locale);
+                            break;
+                        case 11:
+                            fastDateFormatArr[i] = k(O0(2131744317, "StartShortDayYearAt", null), "MMM d yyyy, HH:mm", locale);
+                            break;
+                        case 12:
+                            fastDateFormatArr[i] = k(O0(2131744305, "StartsTodayAt", null), "'Starts today at' HH:mm", locale);
+                            break;
+                        case 13:
+                            fastDateFormatArr[i] = k(O0(2131744307, "StartsDayAt", null), "'Starts on' MMM d 'at' HH:mm", locale);
+                            break;
+                        case 14:
+                            fastDateFormatArr[i] = k(O0(2131744306, "StartsDayYearAt", null), "'Starts on' MMM d yyyy 'at' HH:mm", locale);
+                            break;
+                        case 15:
+                            fastDateFormatArr[i] = k(O0(2131746108, "PublishTodayAt", null), "'Publish today at' HH:mm", locale);
+                            break;
+                        case 16:
+                            fastDateFormatArr[i] = k(O0(2131746110, "PublishDayAt", null), "'Publish on' MMM d 'at' HH:mm", locale);
+                            break;
+                        case 17:
+                            fastDateFormatArr[i] = k(O0(2131746109, "PublishDayYearAt", null), "'Publish on' MMM d yyyy 'at' HH:mm", locale);
+                            break;
+                    }
+                }
+                return fastDateFormatArr[i];
+            }
+        }
+        return null;
+    }
+
+    public final FastDateFormat x0() {
+        if (this.p == null) {
+            synchronized (this) {
+                if (this.p == null) {
+                    Locale locale = this.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    this.p = k(O0(2131742028, "formatDateScheduleYear", null), "MMM d yyyy", locale);
+                }
+            }
+        }
+        return this.p;
+    }
+
+    public final FastDateFormat y0() {
+        if (this.i == null) {
+            synchronized (this) {
+                if (this.i == null) {
+                    Locale locale = this.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    this.i = k(c0 ? O0(2131742009, "formatterStats24H", null) : O0(2131742010, "formatterStats12H", null), c0 ? "MMM dd yyyy, HH:mm" : "MMM dd yyyy, h:mm a", locale);
+                }
+            }
+        }
+        return this.i;
+    }
+
+    public final FastDateFormat z0() {
+        if (this.d == null) {
+            synchronized (this) {
+                if (this.d == null) {
+                    Locale locale = this.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    this.d = k(O0(2131742008, "formatterWeek", null), "EEE", locale);
+                }
+            }
+        }
+        return this.d;
     }
 }

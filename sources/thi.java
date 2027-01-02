@@ -1,199 +1,60 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class thi extends asi {
-    private static final thi zzb;
-    private int zzd;
-    private pji zze;
-    private long zzf;
-    private int zzg;
-    private isi zzh;
-    private isi zzi;
-    private isi zzj;
-    private isi zzk;
-
-    static {
-        thi thiVar = new thi();
-        zzb = thiVar;
-        asi.e(thi.class, thiVar);
-    }
-
-    public thi() {
-        wti wtiVar = wti.d;
-        this.zzh = wtiVar;
-        this.zzi = wtiVar;
-        this.zzj = wtiVar;
-        this.zzk = wtiVar;
-    }
-
-    public static rhi l() {
-        return (rhi) zzb.j();
-    }
-
-    public static /* synthetic */ void m(thi thiVar, pji pjiVar) {
-        thiVar.zze = pjiVar;
-        thiVar.zzd |= 1;
-    }
-
-    public static /* synthetic */ void n(thi thiVar, long j) {
-        thiVar.zzd |= 2;
-        thiVar.zzf = j;
-    }
-
-    public static void o(thi thiVar, ArrayList arrayList) {
-        isi isiVar = thiVar.zzh;
-        if (!((qqi) isiVar).a) {
-            isiVar = asi.b(isiVar);
-            thiVar.zzh = isiVar;
-        }
-        Charset charset = jsi.a;
-        if (isiVar instanceof ArrayList) {
-            ((ArrayList) isiVar).ensureCapacity(arrayList.size() + isiVar.size());
-        }
-        int size = isiVar.size();
-        int size2 = arrayList.size();
-        int i = 0;
-        while (i < size2) {
-            Object obj = arrayList.get(i);
-            i++;
-            if (obj == null) {
-                String q = of4.q(isiVar.size() - size, "Element at index ", " is null.");
-                int size3 = isiVar.size();
-                while (true) {
-                    size3--;
-                    if (size3 < size) {
-                        scg.i(q);
-                        return;
+public abstract class thi {
+    public static int a(Object obj, Object obj2, int i, Object obj3, int[] iArr, Object[] objArr, Object[] objArr2) {
+        int i2;
+        int i3;
+        int a = vhi.a(obj);
+        int i4 = a & i;
+        int b = b(i4, obj3);
+        if (b != 0) {
+            int i5 = ~i;
+            int i6 = a & i5;
+            int i7 = -1;
+            while (true) {
+                i2 = b - 1;
+                i3 = iArr[i2];
+                if ((i3 & i5) != i6 || !gni.a(obj, objArr[i2]) || (objArr2 != null && !gni.a(obj2, objArr2[i2]))) {
+                    int i8 = i3 & i;
+                    if (i8 == 0) {
+                        break;
                     }
-                    isiVar.remove(size3);
+                    i7 = i2;
+                    b = i8;
                 }
-            } else {
-                isiVar.add(obj);
             }
+            int i9 = i3 & i;
+            if (i7 == -1) {
+                d(i4, i9, obj3);
+                return i2;
+            }
+            iArr[i7] = (iArr[i7] & i5) | (i9 & i);
+            return i2;
         }
+        return -1;
     }
 
-    public static void p(thi thiVar, ArrayList arrayList) {
-        isi isiVar = thiVar.zzi;
-        if (!((qqi) isiVar).a) {
-            isiVar = asi.b(isiVar);
-            thiVar.zzi = isiVar;
-        }
-        Charset charset = jsi.a;
-        if (isiVar instanceof ArrayList) {
-            ((ArrayList) isiVar).ensureCapacity(arrayList.size() + isiVar.size());
-        }
-        int size = isiVar.size();
-        int size2 = arrayList.size();
-        int i = 0;
-        while (i < size2) {
-            Object obj = arrayList.get(i);
-            i++;
-            if (obj == null) {
-                String q = of4.q(isiVar.size() - size, "Element at index ", " is null.");
-                int size3 = isiVar.size();
-                while (true) {
-                    size3--;
-                    if (size3 < size) {
-                        scg.i(q);
-                        return;
-                    }
-                    isiVar.remove(size3);
-                }
-            } else {
-                isiVar.add(obj);
-            }
-        }
+    public static int b(int i, Object obj) {
+        return obj instanceof byte[] ? ((byte[]) obj)[i] & 255 : obj instanceof short[] ? (char) ((short[]) obj)[i] : ((int[]) obj)[i];
     }
 
-    public static void q(thi thiVar, ArrayList arrayList) {
-        isi isiVar = thiVar.zzj;
-        if (!((qqi) isiVar).a) {
-            isiVar = asi.b(isiVar);
-            thiVar.zzj = isiVar;
+    public static Object c(int i) {
+        if (i >= 2 && i <= 1073741824 && Integer.highestOneBit(i) == i) {
+            return i <= 256 ? new byte[i] : i <= 65536 ? new short[i] : new int[i];
         }
-        Charset charset = jsi.a;
-        if (isiVar instanceof ArrayList) {
-            ((ArrayList) isiVar).ensureCapacity(arrayList.size() + isiVar.size());
-        }
-        int size = isiVar.size();
-        int size2 = arrayList.size();
-        int i = 0;
-        while (i < size2) {
-            Object obj = arrayList.get(i);
-            i++;
-            if (obj == null) {
-                String q = of4.q(isiVar.size() - size, "Element at index ", " is null.");
-                int size3 = isiVar.size();
-                while (true) {
-                    size3--;
-                    if (size3 < size) {
-                        scg.i(q);
-                        return;
-                    }
-                    isiVar.remove(size3);
-                }
-            } else {
-                isiVar.add(obj);
-            }
-        }
+        ld6.l(dja.j(i, "must be power of 2 between 2^1 and 2^30: "));
+        return null;
     }
 
-    public static void r(thi thiVar, ArrayList arrayList) {
-        isi isiVar = thiVar.zzk;
-        if (!((qqi) isiVar).a) {
-            isiVar = asi.b(isiVar);
-            thiVar.zzk = isiVar;
+    public static void d(int i, int i2, Object obj) {
+        if (obj instanceof byte[]) {
+            ((byte[]) obj)[i] = (byte) i2;
+        } else if (obj instanceof short[]) {
+            ((short[]) obj)[i] = (short) i2;
+        } else {
+            ((int[]) obj)[i] = i2;
         }
-        Charset charset = jsi.a;
-        if (isiVar instanceof ArrayList) {
-            ((ArrayList) isiVar).ensureCapacity(arrayList.size() + isiVar.size());
-        }
-        int size = isiVar.size();
-        int size2 = arrayList.size();
-        int i = 0;
-        while (i < size2) {
-            Object obj = arrayList.get(i);
-            i++;
-            if (obj == null) {
-                String q = of4.q(isiVar.size() - size, "Element at index ", " is null.");
-                int size3 = isiVar.size();
-                while (true) {
-                    size3--;
-                    if (size3 < size) {
-                        scg.i(q);
-                        return;
-                    }
-                    isiVar.remove(size3);
-                }
-            } else {
-                isiVar.add(obj);
-            }
-        }
-    }
-
-    @Override // asi
-    public final Object h(int i, asi asiVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new xti(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0004\u0000\u0001ဉ\u0000\u0002စ\u0001\u0003᠌\u0002\u0004\u001b\u0005\u001b\u0006\u001b\u0007\u001b", new Object[]{"zzd", "zze", "zzf", "zzg", jri.y, "zzh", phi.class, "zzi", lhi.class, "zzj", cii.class, "zzk", xhi.class});
-        }
-        if (i2 == 3) {
-            return new thi();
-        }
-        if (i2 == 4) {
-            return new rhi(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
     }
 }

@@ -11,7 +11,7 @@ import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class vlf extends View {
     public final wo a;
@@ -31,12 +31,12 @@ public final class vlf extends View {
         this.d = paint2;
         Paint paint3 = new Paint(1);
         this.e = paint3;
-        t43 t43Var = t43.h;
-        this.h = new un(this, 0L, 300L, t43Var);
-        this.n = new int[]{ws7.Z1, 240, 360, 480, 720, 1080, 1440, 2160};
+        q33 q33Var = q33.h;
+        this.h = new un(this, 0L, 300L, q33Var);
+        this.n = new int[]{jq7.Z1, 240, 360, 480, 720, 1080, 1440, 2160};
         wo woVar = new wo(true, false, false);
         this.a = woVar;
-        woVar.n(0.4f, 360L, t43Var);
+        woVar.n(0.4f, 360L, q33Var);
         woVar.x(pm.r1("fonts/num.otf"));
         woVar.u(-1);
         woVar.w(pm.O(10.6f));
@@ -44,7 +44,7 @@ public final class vlf extends View {
         woVar.b = 17;
         wo woVar2 = new wo(true, false, false);
         this.b = woVar2;
-        woVar2.n(0.2f, 360L, t43Var);
+        woVar2.n(0.2f, 360L, q33Var);
         woVar2.x(pm.r1("fonts/num.otf"));
         woVar2.u(-1);
         woVar2.w(pm.O(8.6f));
@@ -97,9 +97,9 @@ public final class vlf extends View {
     @Override // android.view.View
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ws7.d4, 31);
-        float B = loa.B(this.h.e(this.f), 0.35f, 1.0f, 255.0f);
-        int i = (int) B;
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), jq7.d4, 31);
+        float A = dja.A(this.h.e(this.f), 0.35f, 1.0f, 255.0f);
+        int i = (int) A;
         Paint paint = this.c;
         paint.setAlpha(i);
         paint.setStrokeWidth(pm.O(1.33f));
@@ -121,9 +121,9 @@ public final class vlf extends View {
         rectF.set(rect);
         rectF.inset(-pm.O(1.33f), -pm.O(1.33f));
         canvas.drawRoundRect(rectF, pm.O(1.66f), pm.O(1.66f), this.e);
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ws7.d4, 31);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), jq7.d4, 31);
         rectF.set(rect);
-        int i2 = (int) (woVar2.i() * B);
+        int i2 = (int) (woVar2.i() * A);
         Paint paint2 = this.d;
         paint2.setAlpha(i2);
         canvas.drawRoundRect(rectF, pm.O(1.66f), pm.O(1.66f), paint2);

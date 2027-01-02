@@ -1,23 +1,52 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.ArrayMap;
+import android.util.Log;
+import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public enum h41 {
-    d(R.raw.ic_download, 2, "Box", "Arrow"),
-    e(R.raw.ic_save_to_gallery, 0, "Box", "Arrow", "Mask", "Arrow 2", "Splash"),
-    f(R.raw.ic_save_to_music, 2, "Box", "Arrow"),
-    h(R.raw.ic_save_to_gifs, 0, "gif");
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class h41 implements Parcelable {
+    public static final Parcelable.Creator<h41> CREATOR = new g41(0);
+    public final Bundle a;
 
-    public final int a;
-    public final String[] b;
-    public final byte c;
+    public h41(Object obj) {
+        ArrayMap arrayMap = v41.a;
+        String i = v41.i(obj.getClass());
+        if (Log.isLoggable("CarApp.Bun", 3)) {
+            Log.d("CarApp.Bun", "Bundling ".concat(i));
+        }
+        this.a = v41.o(obj, i, new t41(null, "", new ArrayDeque()));
+    }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    h41(int i, int i2, String... strArr) {
-        this.a = i;
-        this.c = i2;
-        this.b = strArr;
+    public final Object a() {
+        ArrayMap arrayMap = v41.a;
+        boolean isLoggable = Log.isLoggable("CarApp.Bun", 3);
+        Bundle bundle = this.a;
+        if (isLoggable) {
+            String str = (String) v41.b.get(Integer.valueOf(bundle.getInt("tag_class_type")));
+            if (str == null) {
+                str = "unknown";
+            }
+            Log.d("CarApp.Bun", "Unbundling ".concat(str));
+        }
+        return v41.f(bundle, new t41(null, "", new ArrayDeque()));
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeBundle(this.a);
+    }
+
+    public h41(Bundle bundle) {
+        this.a = bundle;
     }
 }

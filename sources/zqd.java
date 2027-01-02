@@ -6,39 +6,71 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class zqd extends TLObject {
-    public ArrayList<iqb> chats;
-    public fwc gift;
-    public exc state;
-    public int timeout;
-    public ixc user_state;
-    public ArrayList<s8d> users;
+    public boolean chat_notifications_enabled;
+    public ArrayList<jlb> chats;
+    public int count;
+    public int flags;
+    public ArrayList<btc> gifts;
+    public boolean inexact;
+    public String next_offset;
+    public ArrayList<w8d> users;
+
+    public static zqd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        zqd zqdVar;
+        if (-1779201615 != i) {
+            zqdVar = null;
+        } else {
+            zqdVar = new zqd();
+            zqdVar.gifts = new ArrayList<>();
+            zqdVar.chats = new ArrayList<>();
+            zqdVar.users = new ArrayList<>();
+        }
+        return (zqd) TLObject.TLdeserialize("payments.savedStarGifts", zqdVar, inputSerializedData, i, z);
+    }
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "payments.starGiftAuctionState";
+        return "payments.savedStarGifts";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.gift = fwc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.state = exc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.user_state = ixc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.timeout = inputSerializedData.readInt32(z);
-        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
-        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.inexact = TLObject.hasFlag(readInt32, 4);
+        this.count = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.chat_notifications_enabled = inputSerializedData.readBool(z);
+        }
+        byte b = 20;
+        this.gifts = Vector.deserialize(inputSerializedData, new kmd(b), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.next_offset = inputSerializedData.readString(z);
+        }
+        this.chats = Vector.deserialize(inputSerializedData, new j0d((byte) 8), z);
+        this.users = Vector.deserialize(inputSerializedData, new fce(b), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1798960364);
-        this.gift.serializeToStream(outputSerializedData);
-        this.state.serializeToStream(outputSerializedData);
-        this.user_state.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.timeout);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(-1779201615);
+        int flag = TLObject.setFlag(this.flags, 4, this.inexact);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 1, this.next_offset != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt32(this.count);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeBool(this.chat_notifications_enabled);
+        }
+        Vector.serialize(outputSerializedData, this.gifts);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.next_offset);
+        }
         Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

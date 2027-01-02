@@ -1,130 +1,67 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.NativeByteBuffer;
+import android.net.Uri;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ou6 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ jh0 n;
-    public final /* synthetic */ Object r;
+public class ou6 {
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public final Uri a;
+    public final String b;
+    public final String c;
+    public final int d;
+    public final int e;
+    public final String f;
+    public final String g;
 
-    public /* synthetic */ ou6(cw6 cw6Var, int i, ArrayList arrayList, boolean z, long j, int i2, int i3, long j2) {
-        this.n = cw6Var;
-        this.b = i;
-        this.r = arrayList;
-        this.h = z;
-        this.c = j;
-        this.e = i2;
-        this.f = i3;
-        this.d = j2;
+    static {
+        String str = ojf.a;
+        h = "0";
+        i = "1";
+        j = "2";
+        k = "3";
+        l = "4";
+        m = "5";
+        n = "6";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        int i2;
-        byte b = this.a;
-        Object obj = this.r;
-        jh0 jh0Var = this.n;
-        switch (b) {
-            case 0:
-                cw6 cw6Var = (cw6) jh0Var;
-                ArrayList arrayList = (ArrayList) obj;
-                int i3 = this.b;
-                boolean z = this.h;
-                long j = this.c;
-                int i4 = this.e;
-                int i5 = this.f;
-                long j2 = this.d;
-                if (i3 == 0) {
-                    try {
-                        if (arrayList.isEmpty() || z) {
-                            cw6Var.getMessagesStorage().I(i4, i5, j, j2);
-                            j2 = j2;
-                            i5 = i5;
-                            i4 = i4;
-                            j = j;
-                            if (arrayList.isEmpty()) {
-                            }
-                        }
-                    } catch (Exception e) {
-                        qe4.g(e, true);
-                        return;
-                    }
-                }
-                cw6Var.getMessagesStorage().b.beginTransaction();
-                int i6 = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
-                SQLitePreparedStatement executeFast = i6 != 0 ? cw6Var.getMessagesStorage().b.executeFast("REPLACE INTO media_topics VALUES(?, ?, ?, ?, ?, ?)") : cw6Var.getMessagesStorage().b.executeFast("REPLACE INTO media_v4 VALUES(?, ?, ?, ?, ?)");
-                int size = arrayList.size();
-                int i7 = 0;
-                while (i7 < size) {
-                    Object obj2 = arrayList.get(i7);
-                    i7++;
-                    fac facVar = (fac) obj2;
-                    if (cw6.u(facVar)) {
-                        executeFast.requery();
-                        z77.G5(facVar);
-                        i = i6;
-                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(facVar.getObjectSize());
-                        facVar.serializeToStream(nativeByteBuffer);
-                        i2 = i3;
-                        executeFast.bindInteger(1, facVar.id);
-                        executeFast.bindLong(2, j);
-                        int i8 = 3;
-                        if (i != 0) {
-                            executeFast.bindLong(3, j2);
-                            i8 = 4;
-                        }
-                        executeFast.bindInteger(i8, facVar.date);
-                        executeFast.bindInteger(i8 + 1, i5);
-                        executeFast.bindByteBuffer(i8 + 2, nativeByteBuffer);
-                        executeFast.step();
-                        nativeByteBuffer.reuse();
-                    } else {
-                        i = i6;
-                        i2 = i3;
-                    }
-                    i6 = i;
-                    i3 = i2;
-                }
-                int i9 = i3;
-                executeFast.dispose();
-                if (!z || i4 != 0 || i9 != 0) {
-                    int i10 = (z && i9 == 0) ? 1 : ((fac) arrayList.get(arrayList.size() - 1)).id;
-                    if (i9 != 0) {
-                        cw6Var.getMessagesStorage().v(j, i10, ((fac) arrayList.get(0)).id, i5, j2);
-                    } else if (i4 != 0) {
-                        cw6Var.getMessagesStorage().v(j, i10, i4, i5, j2);
-                    } else {
-                        cw6Var.getMessagesStorage().v(j, i10, ConnectionsManager.DEFAULT_DATACENTER_ID, i5, j2);
-                    }
-                }
-                cw6Var.getMessagesStorage().b.commitTransaction();
-                break;
-            default:
-                ((wi7) jh0Var).I0(this.b, this.e, this.f, this.c, this.d, (pnd) obj, this.h);
-                break;
+    public ou6(rb2 rb2Var) {
+        this.a = (Uri) rb2Var.d;
+        this.b = rb2Var.a;
+        this.c = (String) rb2Var.e;
+        this.d = rb2Var.b;
+        this.e = rb2Var.c;
+        this.f = (String) rb2Var.f;
+        this.g = (String) rb2Var.h;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof ou6)) {
+            return false;
+        }
+        ou6 ou6Var = (ou6) obj;
+        return this.a.equals(ou6Var.a) && Objects.equals(this.b, ou6Var.b) && Objects.equals(this.c, ou6Var.c) && this.d == ou6Var.d && this.e == ou6Var.e && Objects.equals(this.f, ou6Var.f) && Objects.equals(this.g, ou6Var.g);
     }
 
-    public /* synthetic */ ou6(wi7 wi7Var, int i, pnd pndVar, long j, long j2, int i2, int i3, boolean z) {
-        this.n = wi7Var;
-        this.b = i;
-        this.r = pndVar;
-        this.c = j;
-        this.d = j2;
-        this.e = i2;
-        this.f = i3;
-        this.h = z;
+    public final int hashCode() {
+        int hashCode = this.a.hashCode() * 31;
+        String str = this.b;
+        int hashCode2 = (hashCode + (str == null ? 0 : str.hashCode())) * 31;
+        String str2 = this.c;
+        int hashCode3 = (((((hashCode2 + (str2 == null ? 0 : str2.hashCode())) * 31) + this.d) * 31) + this.e) * 31;
+        String str3 = this.f;
+        int hashCode4 = (hashCode3 + (str3 == null ? 0 : str3.hashCode())) * 31;
+        String str4 = this.g;
+        return hashCode4 + (str4 != null ? str4.hashCode() : 0);
     }
 }

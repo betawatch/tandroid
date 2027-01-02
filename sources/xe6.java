@@ -1,12 +1,34 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class xe6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ df6 b;
+    public final /* synthetic */ Integer c;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class xe6 {
-    public TLRPC.TL_textWithEntities a;
-    public int b;
-    public int c;
-    public int d;
+    public /* synthetic */ xe6(df6 df6Var, Integer num, byte b) {
+        this.a = b;
+        this.b = df6Var;
+        this.c = num;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        Integer num = this.c;
+        df6 df6Var = this.b;
+        switch (b) {
+            case 0:
+                if (!df6Var.b.isEmpty()) {
+                    pm.h3(new xe6(df6Var, num, b2));
+                    break;
+                }
+                break;
+            default:
+                df6Var.getNotificationCenter().k(79, num);
+                break;
+        }
+    }
 }

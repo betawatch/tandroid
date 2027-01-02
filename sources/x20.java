@@ -1,62 +1,69 @@
 // default package
 
-import android.widget.FrameLayout;
-import java.io.File;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class x20 implements yjf {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class x20 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ e40 b;
+    public final /* synthetic */ uv5 b;
+    public final /* synthetic */ uv5 c;
 
-    public /* synthetic */ x20(e40 e40Var, byte b) {
+    public /* synthetic */ x20(uv5 uv5Var, uv5 uv5Var2, byte b) {
         this.a = b;
-        this.b = e40Var;
+        this.b = uv5Var;
+        this.c = uv5Var2;
     }
 
-    @Override // yjf
-    public final void a(Object obj) {
-        TLRPC.Document I0;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        e40 e40Var = this.b;
+        uv5 uv5Var = this.c;
+        uv5 uv5Var2 = this.b;
         switch (b) {
             case 0:
-                z77 z77Var = (z77) obj;
-                if (z77Var != null && e40Var.o2 != null && (I0 = z77Var.I0()) != null) {
-                    if (I0.id == 0) {
-                        bf bfVar = new bf(3, null, e40Var.getContext());
-                        bfVar.r(180L);
-                        File file = new File(z77Var.k.attachPath);
-                        if (file.exists()) {
-                            le4.I(e40Var.a).i0(new se7(e40Var, bfVar, I0, (byte) 6), file.getAbsolutePath());
-                            break;
-                        }
-                    } else {
-                        yxd yxdVar = new yxd();
-                        d1c d1cVar = new d1c((byte) 0);
-                        yxdVar.id = d1cVar;
-                        d1cVar.id = I0.id;
-                        d1cVar.access_hash = I0.access_hash;
-                        d1cVar.file_reference = I0.file_reference;
-                        bg7 bg7Var = e40Var.o2;
-                        if (bg7Var != null) {
-                            bg7Var.c.add(0, bg7Var.d(I0));
-                            bg7Var.e();
-                        }
-                        e40Var.p2.clear();
-                        e40Var.p2.addAll(e40Var.o2.c);
-                        e40Var.s1.f();
-                        ConnectionsManager.getInstance(e40Var.a).sendRequest(yxdVar, null);
-                        break;
-                    }
-                }
+                uv5Var2.N(uv5Var);
+                break;
+            case 1:
+                uv5Var2.N(uv5Var);
+                break;
+            case 2:
+                uv5Var2.N(uv5Var);
+                break;
+            case 3:
+                uv5Var2.N(uv5Var);
+                break;
+            case 4:
+                uv5Var2.N(uv5Var);
+                break;
+            case 5:
+                uv5Var2.N(uv5Var);
+                break;
+            case 6:
+                uv5Var2.N(uv5Var);
+                break;
+            case 7:
+                uv5Var2.N(uv5Var);
+                break;
+            case 8:
+                Drawable[] drawableArr = PhotoViewer.m9;
+                uv5Var2.N(uv5Var);
+                break;
+            case 9:
+                uv5Var2.N(uv5Var);
+                break;
+            case 10:
+                uv5Var2.N(uv5Var);
+                break;
+            case 11:
+                uv5Var2.N(uv5Var);
+                break;
+            case 12:
+                uv5Var2.N(uv5Var);
                 break;
             default:
-                FrameLayout frameLayout = (FrameLayout) e40Var.b;
-                wue wueVar = e40Var.K0;
-                new j41(frameLayout, wueVar).o(i41.J, wueVar).j();
+                uv5Var2.N(uv5Var);
                 break;
         }
     }

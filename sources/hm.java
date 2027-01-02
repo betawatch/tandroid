@@ -3,15 +3,15 @@
 import android.text.TextPaint;
 import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class hm extends CharacterStyle {
     public final /* synthetic */ byte a;
     public final Object b;
 
-    public hm(q69 q69Var) {
+    public hm(d39 d39Var) {
         this.a = (byte) 1;
-        this.b = q69Var;
+        this.b = d39Var;
     }
 
     @Override // android.text.style.CharacterStyle
@@ -22,23 +22,23 @@ public final class hm extends CharacterStyle {
             case 0:
                 textPaint.setTypeface(pm.o());
                 int alpha = textPaint.getAlpha();
-                textPaint.setColor(ave.u0(ave.h6, (wue) obj));
+                textPaint.setColor(eve.u0(eve.h6, (ave) obj));
                 textPaint.setAlpha(alpha);
                 break;
             case 1:
-                textPaint.setColor(ave.s(ave.q1(0.55f, textPaint.getColor()), ave.q1(0.4f, ((q69) obj).M)));
+                textPaint.setColor(eve.s(eve.q1(0.55f, textPaint.getColor()), eve.q1(0.4f, ((d39) obj).M)));
                 break;
             case 2:
-                textPaint.setColor(ave.s(ave.q1(0.55f, textPaint.getColor()), ave.q1(0.4f, ave.u0(ave.xi, ((cq9) obj).a))));
+                textPaint.setColor(eve.s(eve.q1(0.55f, textPaint.getColor()), eve.q1(0.4f, eve.u0(eve.xi, ((wl9) obj).a))));
                 break;
             case 3:
-                textPaint.setColor(((dyf) obj).t0);
+                textPaint.setColor(((byf) obj).t0);
                 break;
             default:
-                float[] fArr = ((i0g) obj).f0;
+                float[] fArr = ((e0g) obj).f0;
                 int i = -9577217;
                 if (fArr != null) {
-                    i = en2.f(fArr[8], p1g.q(-9577217, 0, fArr), p1g.q(-9577217, 3, fArr));
+                    i = im2.f(fArr[8], l1g.q(-9577217, 0, fArr), l1g.q(-9577217, 3, fArr));
                 }
                 textPaint.setColor(i);
                 break;

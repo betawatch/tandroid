@@ -1,17 +1,48 @@
 // default package
 
-import android.os.Build;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract class a1i {
-    public static InputConnection a(InputConnection inputConnection, EditorInfo editorInfo, ot5 ot5Var) {
-        if (editorInfo != null) {
-            return Build.VERSION.SDK_INT >= 25 ? new mt5(inputConnection, ot5Var) : yw3.a(editorInfo).length == 0 ? inputConnection : new nt5(inputConnection, ot5Var);
+    public static void a(ure ureVar, ure ureVar2, int i) {
+        if (ureVar == null || ureVar2 == null || ureVar == ureVar2) {
+            return;
         }
-        scg.i("editorInfo must be non-null");
-        return null;
+        StringBuilder sb = new StringBuilder(i);
+        sb.append(ureVar.g);
+        wk6 wk6Var = (wk6) ureVar.f;
+        wk6 wk6Var2 = (wk6) ureVar2.f;
+        while (wk6Var != wk6Var2) {
+            sb.append(((ure) wk6Var).g);
+            wk6 wk6Var3 = (wk6) wk6Var.f;
+            wk6Var.g();
+            wk6Var = wk6Var3;
+        }
+        ureVar.g = sb.toString();
+    }
+
+    public static void b(wk6 wk6Var, wk6 wk6Var2) {
+        ure ureVar = null;
+        ure ureVar2 = null;
+        int i = 0;
+        while (wk6Var != null) {
+            if (wk6Var instanceof ure) {
+                ureVar2 = (ure) wk6Var;
+                if (ureVar == null) {
+                    ureVar = ureVar2;
+                }
+                i = ureVar2.g.length() + i;
+            } else {
+                a(ureVar, ureVar2, i);
+                ureVar = null;
+                ureVar2 = null;
+                i = 0;
+            }
+            if (wk6Var == wk6Var2) {
+                break;
+            } else {
+                wk6Var = (wk6) wk6Var.f;
+            }
+        }
+        a(ureVar, ureVar2, i);
     }
 }

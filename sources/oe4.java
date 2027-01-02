@@ -1,65 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class oe4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Throwable b;
+import android.os.Environment;
+import android.text.TextUtils;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.FilesMigrationService;
+import org.telegram.messenger.a;
 
-    public /* synthetic */ oe4(Throwable th, byte b) {
-        this.a = b;
-        this.b = th;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class oe4 extends Thread {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ Object b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oe4(hka hkaVar) {
+        super("ExoPlayer:SimpleDecoder");
+        this.b = hkaVar;
     }
 
-    @Override // java.lang.Runnable
+    @Override // java.lang.Thread, java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        int i = 0;
-        Throwable th = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                try {
-                    qe4.j().a.write(qe4.j().b.format(System.currentTimeMillis()) + " E/tmessages: " + th + "\n");
-                    StackTraceElement[] stackTrace = th.getStackTrace();
-                    for (int i2 = 0; i2 < stackTrace.length; i2++) {
-                        qe4.j().a.write(qe4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace[i2] + "\n");
-                    }
-                    Throwable cause = th.getCause();
-                    if (cause != null) {
-                        qe4.j().a.write(qe4.j().b.format(System.currentTimeMillis()) + " E/tmessages: Caused by " + cause + "\n");
-                        StackTraceElement[] stackTrace2 = cause.getStackTrace();
-                        while (i < stackTrace2.length) {
-                            qe4.j().a.write(qe4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace2[i] + "\n");
-                            i++;
+                FilesMigrationService filesMigrationService = (FilesMigrationService) this.b;
+                File externalStorageDirectory = Environment.getExternalStorageDirectory();
+                if (!TextUtils.isEmpty(yda.c0)) {
+                    ArrayList g1 = pm.g1();
+                    int size = g1.size();
+                    int i = 0;
+                    while (true) {
+                        if (i < size) {
+                            File file = (File) g1.get(i);
+                            if (file.getAbsolutePath().startsWith(yda.c0)) {
+                                externalStorageDirectory = file;
+                            } else {
+                                i++;
+                            }
                         }
                     }
-                    qe4.j().a.flush();
-                    break;
-                } catch (Exception e) {
-                    e.printStackTrace();
                 }
-            default:
-                try {
-                    qe4.j().a.write(qe4.j().b.format(System.currentTimeMillis()) + " FATAL/tmessages: " + th + "\n");
-                    StackTraceElement[] stackTrace3 = th.getStackTrace();
-                    for (int i3 = 0; i3 < stackTrace3.length; i3++) {
-                        qe4.j().a.write(qe4.j().b.format(System.currentTimeMillis()) + " FATAL/tmessages: \tat " + stackTrace3[i3] + "\n");
-                    }
-                    Throwable cause2 = th.getCause();
-                    if (cause2 != null) {
-                        qe4.j().a.write(qe4.j().b.format(System.currentTimeMillis()) + " E/tmessages: Caused by " + cause2 + "\n");
-                        StackTraceElement[] stackTrace4 = cause2.getStackTrace();
-                        while (i < stackTrace4.length) {
-                            qe4.j().a.write(qe4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace4[i] + "\n");
-                            i++;
-                        }
-                    }
-                    qe4.j().a.flush();
-                } catch (Exception e2) {
-                    e2.printStackTrace();
+                File file2 = new File(a.b.getExternalFilesDir(null), "Telegram");
+                File file3 = new File(externalStorageDirectory, "Telegram");
+                filesMigrationService.a = FilesMigrationService.b(file3);
+                long currentTimeMillis = System.currentTimeMillis();
+                if (file3.canRead() && file3.canWrite()) {
+                    filesMigrationService.c(file3, file2);
                 }
-                boolean z = n21.a;
+                xc4.b("move time = " + (System.currentTimeMillis() - currentTimeMillis));
+                a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("migration_to_scoped_storage_finished", true).apply();
+                pm.h3(new mw3((Object) this, (byte) 24));
                 break;
+            default:
+                do {
+                    try {
+                    } catch (InterruptedException e) {
+                        d7a.q(e);
+                    }
+                } while (((hka) this.b).j());
         }
+    }
+
+    public oe4(FilesMigrationService filesMigrationService) {
+        this.b = filesMigrationService;
     }
 }

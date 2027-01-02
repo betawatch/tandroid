@@ -1,19 +1,165 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class hlh implements lw7 {
+public final class hlh implements vt7 {
     public static final hlh a = new hlh();
+    public static final ob4 b = new ob4("systemInfo", b50.o(zlg.j(rxg.class, new kwg(1))));
+    public static final ob4 c = new ob4("eventName", b50.o(zlg.j(rxg.class, new kwg(2))));
+    public static final ob4 d = new ob4("isThickClient", b50.o(zlg.j(rxg.class, new kwg(37))));
+    public static final ob4 e = new ob4("clientType", b50.o(zlg.j(rxg.class, new kwg(61))));
+    public static final ob4 f = new ob4("modelDownloadLogEvent", b50.o(zlg.j(rxg.class, new kwg(3))));
+    public static final ob4 g = new ob4("customModelLoadLogEvent", b50.o(zlg.j(rxg.class, new kwg(20))));
+    public static final ob4 h = new ob4("customModelInferenceLogEvent", b50.o(zlg.j(rxg.class, new kwg(4))));
+    public static final ob4 i = new ob4("customModelCreateLogEvent", b50.o(zlg.j(rxg.class, new kwg(29))));
+    public static final ob4 j = new ob4("onDeviceFaceDetectionLogEvent", b50.o(zlg.j(rxg.class, new kwg(5))));
+    public static final ob4 k = new ob4("onDeviceFaceLoadLogEvent", b50.o(zlg.j(rxg.class, new kwg(59))));
+    public static final ob4 l = new ob4("onDeviceTextDetectionLogEvent", b50.o(zlg.j(rxg.class, new kwg(6))));
+    public static final ob4 m = new ob4("onDeviceTextDetectionLoadLogEvent", b50.o(zlg.j(rxg.class, new kwg(79))));
+    public static final ob4 n = new ob4("onDeviceBarcodeDetectionLogEvent", b50.o(zlg.j(rxg.class, new kwg(7))));
+    public static final ob4 o = new ob4("onDeviceBarcodeLoadLogEvent", b50.o(zlg.j(rxg.class, new kwg(58))));
+    public static final ob4 p = new ob4("onDeviceImageLabelCreateLogEvent", b50.o(zlg.j(rxg.class, new kwg(48))));
+    public static final ob4 q = new ob4("onDeviceImageLabelLoadLogEvent", b50.o(zlg.j(rxg.class, new kwg(49))));
+    public static final ob4 r = new ob4("onDeviceImageLabelDetectionLogEvent", b50.o(zlg.j(rxg.class, new kwg(18))));
+    public static final ob4 s = new ob4("onDeviceObjectCreateLogEvent", b50.o(zlg.j(rxg.class, new kwg(26))));
+    public static final ob4 t = new ob4("onDeviceObjectLoadLogEvent", b50.o(zlg.j(rxg.class, new kwg(27))));
+    public static final ob4 u = new ob4("onDeviceObjectInferenceLogEvent", b50.o(zlg.j(rxg.class, new kwg(28))));
+    public static final ob4 v = new ob4("onDevicePoseDetectionLogEvent", b50.o(zlg.j(rxg.class, new kwg(44))));
+    public static final ob4 w = new ob4("onDeviceSegmentationLogEvent", b50.o(zlg.j(rxg.class, new kwg(45))));
+    public static final ob4 x = new ob4("onDeviceSmartReplyLogEvent", b50.o(zlg.j(rxg.class, new kwg(19))));
+    public static final ob4 y = new ob4("onDeviceLanguageIdentificationLogEvent", b50.o(zlg.j(rxg.class, new kwg(21))));
+    public static final ob4 z = new ob4("onDeviceTranslationLogEvent", b50.o(zlg.j(rxg.class, new kwg(22))));
+    public static final ob4 A = new ob4("cloudFaceDetectionLogEvent", b50.o(zlg.j(rxg.class, new kwg(8))));
+    public static final ob4 B = new ob4("cloudCropHintDetectionLogEvent", b50.o(zlg.j(rxg.class, new kwg(9))));
+    public static final ob4 C = new ob4("cloudDocumentTextDetectionLogEvent", b50.o(zlg.j(rxg.class, new kwg(10))));
+    public static final ob4 D = new ob4("cloudImagePropertiesDetectionLogEvent", b50.o(zlg.j(rxg.class, new kwg(11))));
+    public static final ob4 E = new ob4("cloudImageLabelDetectionLogEvent", b50.o(zlg.j(rxg.class, new kwg(12))));
+    public static final ob4 F = new ob4("cloudLandmarkDetectionLogEvent", b50.o(zlg.j(rxg.class, new kwg(13))));
+    public static final ob4 G = new ob4("cloudLogoDetectionLogEvent", b50.o(zlg.j(rxg.class, new kwg(14))));
+    public static final ob4 H = new ob4("cloudSafeSearchDetectionLogEvent", b50.o(zlg.j(rxg.class, new kwg(15))));
+    public static final ob4 I = new ob4("cloudTextDetectionLogEvent", b50.o(zlg.j(rxg.class, new kwg(16))));
+    public static final ob4 J = new ob4("cloudWebSearchDetectionLogEvent", b50.o(zlg.j(rxg.class, new kwg(17))));
+    public static final ob4 K = new ob4("automlImageLabelingCreateLogEvent", b50.o(zlg.j(rxg.class, new kwg(23))));
+    public static final ob4 L = new ob4("automlImageLabelingLoadLogEvent", b50.o(zlg.j(rxg.class, new kwg(24))));
+    public static final ob4 M = new ob4("automlImageLabelingInferenceLogEvent", b50.o(zlg.j(rxg.class, new kwg(25))));
+    public static final ob4 N = new ob4("isModelDownloadedLogEvent", b50.o(zlg.j(rxg.class, new kwg(39))));
+    public static final ob4 O = new ob4("deleteModelLogEvent", b50.o(zlg.j(rxg.class, new kwg(40))));
+    public static final ob4 P = new ob4("aggregatedAutomlImageLabelingInferenceLogEvent", b50.o(zlg.j(rxg.class, new kwg(30))));
+    public static final ob4 Q = new ob4("aggregatedCustomModelInferenceLogEvent", b50.o(zlg.j(rxg.class, new kwg(31))));
+    public static final ob4 R = new ob4("aggregatedOnDeviceFaceDetectionLogEvent", b50.o(zlg.j(rxg.class, new kwg(32))));
+    public static final ob4 S = new ob4("aggregatedOnDeviceBarcodeDetectionLogEvent", b50.o(zlg.j(rxg.class, new kwg(33))));
+    public static final ob4 T = new ob4("aggregatedOnDeviceImageLabelDetectionLogEvent", b50.o(zlg.j(rxg.class, new kwg(34))));
+    public static final ob4 U = new ob4("aggregatedOnDeviceObjectInferenceLogEvent", b50.o(zlg.j(rxg.class, new kwg(35))));
+    public static final ob4 V = new ob4("aggregatedOnDeviceTextDetectionLogEvent", b50.o(zlg.j(rxg.class, new kwg(36))));
+    public static final ob4 W = new ob4("aggregatedOnDevicePoseDetectionLogEvent", b50.o(zlg.j(rxg.class, new kwg(46))));
+    public static final ob4 X = new ob4("aggregatedOnDeviceSegmentationLogEvent", b50.o(zlg.j(rxg.class, new kwg(47))));
+    public static final ob4 Y = new ob4("pipelineAccelerationInferenceEvents", b50.o(zlg.j(rxg.class, new kwg(69))));
+    public static final ob4 Z = new ob4("remoteConfigLogEvent", b50.o(zlg.j(rxg.class, new kwg(42))));
+    public static final ob4 a0 = new ob4("inputImageConstructionLogEvent", b50.o(zlg.j(rxg.class, new kwg(50))));
+    public static final ob4 b0 = new ob4("leakedHandleEvent", b50.o(zlg.j(rxg.class, new kwg(51))));
+    public static final ob4 c0 = new ob4("cameraSourceLogEvent", b50.o(zlg.j(rxg.class, new kwg(52))));
+    public static final ob4 d0 = new ob4("imageLabelOptionalModuleLogEvent", b50.o(zlg.j(rxg.class, new kwg(53))));
+    public static final ob4 e0 = new ob4("languageIdentificationOptionalModuleLogEvent", b50.o(zlg.j(rxg.class, new kwg(54))));
+    public static final ob4 f0 = new ob4("faceDetectionOptionalModuleLogEvent", b50.o(zlg.j(rxg.class, new kwg(60))));
+    public static final ob4 g0 = new ob4("nlClassifierOptionalModuleLogEvent", b50.o(zlg.j(rxg.class, new kwg(55))));
+    public static final ob4 h0 = new ob4("nlClassifierClientLibraryLogEvent", b50.o(zlg.j(rxg.class, new kwg(56))));
+    public static final ob4 i0 = new ob4("accelerationAllowlistLogEvent", b50.o(zlg.j(rxg.class, new kwg(57))));
+    public static final ob4 j0 = new ob4("toxicityDetectionCreateEvent", b50.o(zlg.j(rxg.class, new kwg(62))));
+    public static final ob4 k0 = new ob4("toxicityDetectionLoadEvent", b50.o(zlg.j(rxg.class, new kwg(63))));
+    public static final ob4 l0 = new ob4("toxicityDetectionInferenceEvent", b50.o(zlg.j(rxg.class, new kwg(64))));
+    public static final ob4 m0 = new ob4("barcodeDetectionOptionalModuleLogEvent", b50.o(zlg.j(rxg.class, new kwg(65))));
+    public static final ob4 n0 = new ob4("customImageLabelOptionalModuleLogEvent", b50.o(zlg.j(rxg.class, new kwg(66))));
+    public static final ob4 o0 = new ob4("codeScannerScanApiEvent", b50.o(zlg.j(rxg.class, new kwg(67))));
+    public static final ob4 p0 = new ob4("codeScannerOptionalModuleEvent", b50.o(zlg.j(rxg.class, new kwg(68))));
+    public static final ob4 q0 = new ob4("onDeviceExplicitContentCreateLogEvent", b50.o(zlg.j(rxg.class, new kwg(70))));
+    public static final ob4 r0 = new ob4("onDeviceExplicitContentLoadLogEvent", b50.o(zlg.j(rxg.class, new kwg(71))));
+    public static final ob4 s0 = new ob4("onDeviceExplicitContentInferenceLogEvent", b50.o(zlg.j(rxg.class, new kwg(72))));
+    public static final ob4 t0 = new ob4("aggregatedOnDeviceExplicitContentLogEvent", b50.o(zlg.j(rxg.class, new kwg(73))));
+    public static final ob4 u0 = new ob4("onDeviceSelfieFaceCreateLogEvent", b50.o(zlg.j(rxg.class, new kwg(74))));
+    public static final ob4 v0 = new ob4("onDeviceSelfieFaceLoadLogEvent", b50.o(zlg.j(rxg.class, new kwg(75))));
+    public static final ob4 w0 = new ob4("onDeviceSelfieFaceLogEvent", b50.o(zlg.j(rxg.class, new kwg(76))));
+    public static final ob4 x0 = new ob4("aggregatedOnDeviceSelfieFaceLogEvent", b50.o(zlg.j(rxg.class, new kwg(77))));
+    public static final ob4 y0 = new ob4("smartReplyOptionalModuleLogEvent", b50.o(zlg.j(rxg.class, new kwg(78))));
 
-    static {
-        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)), 3)));
-    }
-
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // c34
+    public final void a(Object obj, Object obj2) {
+        q6i q6iVar = (q6i) obj;
+        wt7 wt7Var = (wt7) obj2;
+        wt7Var.a(b, q6iVar.a);
+        wt7Var.a(c, q6iVar.b);
+        wt7Var.a(d, null);
+        wt7Var.a(e, q6iVar.c);
+        wt7Var.a(f, null);
+        wt7Var.a(g, null);
+        wt7Var.a(h, null);
+        wt7Var.a(i, null);
+        wt7Var.a(j, null);
+        wt7Var.a(k, null);
+        wt7Var.a(l, null);
+        wt7Var.a(m, null);
+        wt7Var.a(n, null);
+        wt7Var.a(o, null);
+        wt7Var.a(p, null);
+        wt7Var.a(q, q6iVar.d);
+        wt7Var.a(r, q6iVar.e);
+        wt7Var.a(s, null);
+        wt7Var.a(t, null);
+        wt7Var.a(u, null);
+        wt7Var.a(v, null);
+        wt7Var.a(w, null);
+        wt7Var.a(x, null);
+        wt7Var.a(y, null);
+        wt7Var.a(z, null);
+        wt7Var.a(A, null);
+        wt7Var.a(B, null);
+        wt7Var.a(C, null);
+        wt7Var.a(D, null);
+        wt7Var.a(E, null);
+        wt7Var.a(F, null);
+        wt7Var.a(G, null);
+        wt7Var.a(H, null);
+        wt7Var.a(I, null);
+        wt7Var.a(J, null);
+        wt7Var.a(K, null);
+        wt7Var.a(L, null);
+        wt7Var.a(M, null);
+        wt7Var.a(N, null);
+        wt7Var.a(O, null);
+        wt7Var.a(P, null);
+        wt7Var.a(Q, null);
+        wt7Var.a(R, null);
+        wt7Var.a(S, null);
+        wt7Var.a(T, q6iVar.f);
+        wt7Var.a(U, null);
+        wt7Var.a(V, null);
+        wt7Var.a(W, null);
+        wt7Var.a(X, null);
+        wt7Var.a(Y, null);
+        wt7Var.a(Z, null);
+        wt7Var.a(a0, null);
+        wt7Var.a(b0, null);
+        wt7Var.a(c0, null);
+        wt7Var.a(d0, null);
+        wt7Var.a(e0, null);
+        wt7Var.a(f0, null);
+        wt7Var.a(g0, null);
+        wt7Var.a(h0, null);
+        wt7Var.a(i0, null);
+        wt7Var.a(j0, null);
+        wt7Var.a(k0, null);
+        wt7Var.a(l0, null);
+        wt7Var.a(m0, null);
+        wt7Var.a(n0, null);
+        wt7Var.a(o0, null);
+        wt7Var.a(p0, null);
+        wt7Var.a(q0, null);
+        wt7Var.a(r0, null);
+        wt7Var.a(s0, null);
+        wt7Var.a(t0, null);
+        wt7Var.a(u0, null);
+        wt7Var.a(v0, null);
+        wt7Var.a(w0, null);
+        wt7Var.a(x0, null);
+        wt7Var.a(y0, null);
     }
 }

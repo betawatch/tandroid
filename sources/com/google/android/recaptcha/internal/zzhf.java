@@ -2,16 +2,16 @@ package com.google.android.recaptcha.internal;
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class zzhf {
-    private final vu4 zza;
+    private final bt4 zza;
     private final Integer zzb;
     private final int zzc;
 
-    public zzhf(int i, vu4 vu4Var, Integer num) {
+    public zzhf(int i, bt4 bt4Var, Integer num) {
         this.zzc = i;
-        this.zza = vu4Var;
+        this.zza = bt4Var;
         this.zzb = num;
     }
 
@@ -20,29 +20,29 @@ public final class zzhf {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Object zza(zzhk zzhkVar, hx2 hx2Var) {
+    public final Object zza(zzhk zzhkVar, iw2 iw2Var) {
         zzhe zzheVar;
         int i;
         zzcg e;
         zzgr zzgrVar;
-        if (hx2Var instanceof zzhe) {
-            zzheVar = (zzhe) hx2Var;
+        if (iw2Var instanceof zzhe) {
+            zzheVar = (zzhe) iw2Var;
             int i2 = zzheVar.zzc;
             if ((i2 & TLObject.FLAG_31) != 0) {
                 zzheVar.zzc = i2 - TLObject.FLAG_31;
                 Object obj = zzheVar.zza;
                 i = zzheVar.zzc;
                 if (i != 0) {
-                    x7i.b(obj);
+                    d8i.b(obj);
                     zzgr zzgrVar2 = new zzgr(zzhkVar, this.zzc, this.zzb);
                     try {
-                        vu4 vu4Var = this.zza;
+                        bt4 bt4Var = this.zza;
                         zzheVar.zzd = zzgrVar2;
                         zzheVar.zzc = 1;
-                        obj = vu4Var.invoke(zzgrVar2, zzheVar);
-                        dy2 dy2Var = dy2.a;
-                        if (obj == dy2Var) {
-                            return dy2Var;
+                        obj = bt4Var.invoke(zzgrVar2, zzheVar);
+                        dx2 dx2Var = dx2.a;
+                        if (obj == dx2Var) {
+                            return dx2Var;
                         }
                         zzgrVar = zzgrVar2;
                     } catch (zzcg e2) {
@@ -53,12 +53,12 @@ public final class zzhf {
                     }
                 } else {
                     if (i != 1) {
-                        une.b("call to 'resume' before 'invoke' with coroutine");
+                        fce.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
                     zzgrVar = zzheVar.zzd;
                     try {
-                        x7i.b(obj);
+                        d8i.b(obj);
                     } catch (zzcg e3) {
                         e = e3;
                         zzgrVar.zzc(e);
@@ -69,7 +69,7 @@ public final class zzhf {
                 return obj;
             }
         }
-        zzheVar = new zzhe(this, hx2Var);
+        zzheVar = new zzhe(this, iw2Var);
         Object obj2 = zzheVar.zza;
         i = zzheVar.zzc;
         if (i != 0) {

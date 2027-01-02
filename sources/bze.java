@@ -1,193 +1,179 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.media.MediaMetadataRetriever;
-import android.os.Build;
-import android.os.ParcelFileDescriptor;
-import android.os.SystemClock;
-import android.util.SparseArray;
-import android.util.SparseBooleanArray;
-import android.view.View;
-import java.io.File;
-import org.telegram.tgnet.TLObject;
+import j$.util.Objects;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class bze {
-    public static uq3 q;
-    public final View a;
-    public final String b;
-    public final long c;
-    public final int d;
-    public final int e;
-    public final boolean f;
-    public volatile int j;
-    public float m;
-    public MediaMetadataRetriever n;
-    public ParcelFileDescriptor o;
-    public boolean p;
-    public final SparseArray g = new SparseArray();
-    public final SparseBooleanArray h = new SparseBooleanArray();
-    public int i = 64;
-    public int k = -1;
-    public long l = -1;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class bze extends dze {
+    public final da9 e;
+    public final da9 f;
+    public final int[] g;
+    public final int[] h;
+    public final bq5 i;
 
-    public bze(View view, String str, long j, int i, int i2, boolean z) {
-        this.a = view;
-        this.b = str;
-        this.c = j;
-        this.d = Math.max(1, i);
-        this.e = Math.max(1, i2);
-        this.f = z;
-    }
-
-    public static Bitmap c(int i, int i2, Bitmap bitmap, boolean z) {
-        Bitmap createBitmap = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        float f = i;
-        float f2 = i2;
-        float max = Math.max(f / bitmap.getWidth(), f2 / bitmap.getHeight());
-        float width = bitmap.getWidth() * max;
-        float height = bitmap.getHeight() * max;
-        Rect rect = new Rect((int) ((f - width) / 2.0f), (int) ((f2 - height) / 2.0f), (int) ((width + f) / 2.0f), (int) ((height + f2) / 2.0f));
-        if (z) {
-            Path path = new Path();
-            path.addCircle(f / 2.0f, f2 / 2.0f, Math.min(i, i2) / 2.0f, Path.Direction.CW);
-            canvas.clipPath(path);
+    public bze(da9 da9Var, da9 da9Var2, int[] iArr) {
+        int i;
+        int i2;
+        da9 da9Var3 = da9Var;
+        int i3 = da9Var3.d;
+        int i4 = da9Var3.d;
+        int i5 = 1;
+        d7i.f(i3 == iArr.length);
+        this.g = iArr;
+        this.h = new int[iArr.length];
+        for (int i6 = 0; i6 < iArr.length; i6++) {
+            this.h[iArr[i6]] = i6;
         }
-        canvas.drawBitmap(bitmap, (Rect) null, rect, new Paint(3));
-        return createBitmap;
-    }
-
-    public final void a() {
-        this.j++;
-        this.k = -1;
-        int i = 0;
-        while (true) {
-            int size = this.g.size();
-            SparseArray sparseArray = this.g;
-            if (i >= size) {
-                sparseArray.clear();
-                this.h.clear();
-                return;
+        vp5 p = xp5.p();
+        int i7 = 0;
+        while (i7 < i4) {
+            cze czeVar = (cze) da9Var3.get(i7);
+            if (i4 <= i5 || !Objects.equals(czeVar.a, cze.p)) {
+                i = i7;
+                i2 = i4;
             } else {
-                Bitmap bitmap = ((aze) sparseArray.valueAt(i)).a;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                }
-                i++;
+                cze czeVar2 = new cze();
+                i = i7;
+                i2 = i4;
+                czeVar2.b(new Object(), czeVar.b, czeVar.c, czeVar.d, czeVar.e, czeVar.f, czeVar.g, czeVar.h, czeVar.i, czeVar.k, czeVar.l, czeVar.m, czeVar.n, czeVar.o);
+                czeVar2.j = czeVar.j;
+                czeVar = czeVar2;
+            }
+            p.c(czeVar);
+            i7 = i + 1;
+            da9Var3 = da9Var;
+            i4 = i2;
+            i5 = 1;
+        }
+        this.e = p.g();
+        vp5 p2 = xp5.p();
+        HashMap hashMap = new HashMap(i3i.a(da9Var2.d));
+        for (int i8 = 0; i8 < da9Var2.d; i8++) {
+            aze azeVar = (aze) da9Var2.get(i8);
+            if (azeVar.b == null) {
+                aze azeVar2 = new aze();
+                Object obj = azeVar.a;
+                Object obj2 = new Object();
+                int i9 = azeVar.c;
+                long j = azeVar.d;
+                long j2 = azeVar.e;
+                ha haVar = ha.c;
+                azeVar2.h(obj, obj2, i9, j, j2, azeVar.f);
+                azeVar = azeVar2;
+            }
+            p2.c(azeVar);
+            Object obj3 = azeVar.b;
+            obj3.getClass();
+            if (!hashMap.containsKey(obj3)) {
+                hashMap.put(obj3, Integer.valueOf(i8));
             }
         }
+        this.f = p2.g();
+        this.i = bq5.b(hashMap);
     }
 
-    public final void b() {
-        MediaMetadataRetriever mediaMetadataRetriever = this.n;
-        if (mediaMetadataRetriever != null) {
-            try {
-                mediaMetadataRetriever.release();
-            } catch (Exception e) {
-                qe4.g(e, true);
+    @Override // dze
+    public final int a(boolean z) {
+        if (p()) {
+            return -1;
+        }
+        if (z) {
+            return this.g[0];
+        }
+        return 0;
+    }
+
+    @Override // dze
+    public final int b(Object obj) {
+        Integer num = (Integer) this.i.get(obj);
+        if (num == null) {
+            return -1;
+        }
+        return num.intValue();
+    }
+
+    @Override // dze
+    public final int c(boolean z) {
+        if (p()) {
+            return -1;
+        }
+        da9 da9Var = this.e;
+        if (!z) {
+            return da9Var.d - 1;
+        }
+        return this.g[da9Var.d - 1];
+    }
+
+    @Override // dze
+    public final int e(int i, int i2, boolean z) {
+        if (i2 == 1) {
+            return i;
+        }
+        if (i == c(z)) {
+            if (i2 == 2) {
+                return a(z);
             }
-            this.n = null;
+            return -1;
         }
-        ParcelFileDescriptor parcelFileDescriptor = this.o;
-        if (parcelFileDescriptor != null) {
-            try {
-                parcelFileDescriptor.close();
-            } catch (Exception e2) {
-                qe4.g(e2, true);
+        if (!z) {
+            return i + 1;
+        }
+        return this.g[this.h[i] + 1];
+    }
+
+    @Override // dze
+    public final aze f(int i, aze azeVar, boolean z) {
+        aze azeVar2 = (aze) this.f.get(i);
+        Object obj = azeVar2.a;
+        Object obj2 = azeVar2.b;
+        int i2 = azeVar2.c;
+        long j = azeVar2.d;
+        long j2 = azeVar2.e;
+        ha haVar = ha.c;
+        azeVar.h(obj, obj2, i2, j, j2, azeVar2.f);
+        return azeVar;
+    }
+
+    @Override // dze
+    public final int h() {
+        return this.f.d;
+    }
+
+    @Override // dze
+    public final int k(int i, int i2, boolean z) {
+        if (i2 == 1) {
+            return i;
+        }
+        if (i == a(z)) {
+            if (i2 == 2) {
+                return c(z);
             }
-            this.o = null;
+            return -1;
         }
+        if (!z) {
+            return i - 1;
+        }
+        return this.g[this.h[i] - 1];
     }
 
-    public final float d(int i) {
-        if (((aze) this.g.get(i)) == null) {
-            return 0.0f;
-        }
-        float min = Math.min(1.0f, (SystemClock.uptimeMillis() - r5.b) / 200.0f);
-        if (min < 1.0f) {
-            this.a.invalidate();
-        }
-        return t43.h.getInterpolation(min);
+    @Override // dze
+    public final Object l(int i) {
+        Object obj = ((aze) this.f.get(i)).b;
+        obj.getClass();
+        return obj;
     }
 
-    public final void e(int i, int i2, long j) {
-        Bitmap frameAtTime;
-        Bitmap bitmap = null;
-        if (i == this.j) {
-            int i3 = this.e;
-            int i4 = this.d;
-            String str = this.b;
-            long j2 = this.c;
-            if (!this.p) {
-                try {
-                    if (this.n == null) {
-                        MediaMetadataRetriever mediaMetadataRetriever = new MediaMetadataRetriever();
-                        this.n = mediaMetadataRetriever;
-                        if (j2 > 0) {
-                            File file = new File(str);
-                            ParcelFileDescriptor open = ParcelFileDescriptor.open(file, TLObject.FLAG_28);
-                            this.o = open;
-                            this.n.setDataSource(open.getFileDescriptor(), this.c, file.length() - j2);
-                        } else {
-                            mediaMetadataRetriever.setDataSource(str);
-                        }
-                    }
-                    if (Build.VERSION.SDK_INT >= 27) {
-                        int max = Math.max(i4, i3) << 2;
-                        frameAtTime = this.n.getScaledFrameAtTime(j, 3, max, max);
-                    } else {
-                        frameAtTime = this.n.getFrameAtTime(j, 3);
-                    }
-                    if (frameAtTime != null) {
-                        Bitmap c = c(i4, i3, frameAtTime, this.f);
-                        frameAtTime.recycle();
-                        bitmap = c;
-                    }
-                } catch (Exception e) {
-                    qe4.g(e, true);
-                    this.p = true;
-                    b();
-                }
-            }
-        }
-        pm.h3(new rq1((Object) this, i, i2, (Object) bitmap, (byte) 13));
+    @Override // dze
+    public final cze m(int i, cze czeVar, long j) {
+        cze czeVar2 = (cze) this.e.get(i);
+        czeVar.b(czeVar2.a, czeVar2.b, czeVar2.c, czeVar2.d, czeVar2.e, czeVar2.f, czeVar2.g, czeVar2.h, czeVar2.i, czeVar2.k, czeVar2.l, czeVar2.m, czeVar2.n, czeVar2.o);
+        czeVar.j = czeVar2.j;
+        return czeVar;
     }
 
-    public final void f(int i) {
-        if (i < 0 || this.k >= 0 || !h(i) || this.l < 0) {
-            return;
-        }
-        this.k = i;
-        int i2 = this.j;
-        long A = (long) loa.A(i, this.m, this.l, 1000.0f);
-        uq3 uq3Var = q;
-        if (uq3Var == null) {
-            uq3Var = new uq3("timelineDetailFrames", true);
-            q = uq3Var;
-        }
-        uq3Var.postRunnable(new ir6(this, i2, A, i, (byte) 2));
-    }
-
-    public final void g() {
-        if (this.g.size() != 0 || this.k >= 0 || this.l >= 0) {
-            a();
-            this.l = -1L;
-            uq3 uq3Var = q;
-            if (uq3Var == null) {
-                uq3Var = new uq3("timelineDetailFrames", true);
-                q = uq3Var;
-            }
-            uq3Var.postRunnable(new ocb(this, (byte) 22));
-        }
-    }
-
-    public final boolean h(int i) {
-        return this.g.get(i) == null && !this.h.get(i);
+    @Override // dze
+    public final int o() {
+        return this.e.d;
     }
 }

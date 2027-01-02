@@ -5,26 +5,32 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class v0e extends TLMethod {
-    public String phone_code_hash;
-    public String phone_number;
+    public String code;
+    private int flags;
+    public ped new_settings;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ngd.a(inputSerializedData, i, z);
+        return hgd.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "auth.resetLoginEmail";
+        return "auth.recoverPassword";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2123760019);
-        outputSerializedData.writeString(this.phone_number);
-        outputSerializedData.writeString(this.phone_code_hash);
+        outputSerializedData.writeInt32(923364464);
+        int flag = TLObject.setFlag(this.flags, 1, this.new_settings != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.code);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.new_settings.serializeToStream(outputSerializedData);
+        }
     }
 }

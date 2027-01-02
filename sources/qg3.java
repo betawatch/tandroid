@@ -1,35 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class qg3 {
-    public static final qg3 c = new qg3(new fk7(19));
-    public static final String d;
-    public static final String e;
-    public final int a = 0;
-    public final int b = 0;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
 
-    static {
-        String str = pjf.a;
-        d = "1";
-        e = "2";
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class qg3 extends FrameLayout {
+    public e a;
+    public FrameLayout b;
+    public FrameLayout c;
+    public a89 d;
+    public b78 e;
+    public int f;
+    public final /* synthetic */ rg3 h;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qg3(rg3 rg3Var, Context context) {
+        super(context);
+        this.h = rg3Var;
     }
 
-    public qg3(fk7 fk7Var) {
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.view.View
+    public final void setTranslationX(float f) {
+        qg3 qg3Var;
+        super.setTranslationX(f);
+        rg3 rg3Var = this.h;
+        qg3[] qg3VarArr = rg3Var.f;
+        if (rg3Var.n && (qg3Var = qg3VarArr[0]) == this) {
+            rg3Var.e.j(Math.abs(qg3Var.getTranslationX()) / qg3VarArr[0].getMeasuredWidth(), qg3VarArr[1].f);
         }
-        if (!(obj instanceof qg3)) {
-            return false;
-        }
-        qg3 qg3Var = (qg3) obj;
-        return this.a == qg3Var.a && this.b == qg3Var.b;
-    }
-
-    public final int hashCode() {
-        return (((16337 + this.a) * 31) + this.b) * 31;
     }
 }

@@ -1,17 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public interface dh3 {
-    void k(hh3 hh3Var);
+public final class dh3 extends na {
+    public final long c;
 
-    boolean l();
+    public dh3(long j) {
+        super(0, false);
+        this.c = j;
+    }
 
-    void o(hh3 hh3Var);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return (obj instanceof dh3) && this.c == ((dh3) obj).c;
+    }
 
-    void r();
-
-    void u(hh3 hh3Var);
-
-    void v(hh3 hh3Var);
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.c));
+    }
 }

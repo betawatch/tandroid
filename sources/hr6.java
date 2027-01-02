@@ -1,112 +1,71 @@
 // default package
 
-import android.hardware.Sensor;
-import android.hardware.SensorManager;
-import android.os.PowerManager;
-import android.telephony.TelephonyManager;
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
+import java.util.ArrayList;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class hr6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ MediaController b;
+    public final /* synthetic */ ut6 b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
 
-    public /* synthetic */ hr6(MediaController mediaController, byte b) {
+    public /* synthetic */ hr6(ut6 ut6Var, ArrayList arrayList, int i, int i2, byte b) {
         this.a = b;
-        this.b = mediaController;
+        this.b = ut6Var;
+        this.c = arrayList;
+        this.d = i;
+        this.e = i2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        MediaController mediaController = this.b;
+        int i = this.e;
+        int i2 = this.d;
+        ArrayList arrayList = this.c;
+        ut6 ut6Var = this.b;
         switch (b) {
             case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                try {
-                    mediaController.t0 = gg7.g1().getFloat("playbackSpeed", 1.0f);
-                    mediaController.u0 = gg7.g1().getFloat("musicPlaybackSpeed", 1.0f);
-                    mediaController.v0 = gg7.g1().getFloat("fastPlaybackSpeed", 1.8f);
-                    mediaController.w0 = gg7.g1().getFloat("fastMusicPlaybackSpeed", 1.8f);
-                    SensorManager sensorManager = (SensorManager) a.b.getSystemService("sensor");
-                    mediaController.c = sensorManager;
-                    mediaController.h = sensorManager.getDefaultSensor(10);
-                    Sensor defaultSensor = mediaController.c.getDefaultSensor(9);
-                    mediaController.n = defaultSensor;
-                    if (mediaController.h == null || defaultSensor == null) {
-                        if (n21.a) {
-                            qe4.b("gravity or linear sensor not found");
-                        }
-                        mediaController.f = mediaController.c.getDefaultSensor(1);
-                        mediaController.h = null;
-                        mediaController.n = null;
-                    }
-                    mediaController.e = mediaController.c.getDefaultSensor(8);
-                    mediaController.d = ((PowerManager) a.b.getSystemService("power")).newWakeLock(32, "telegram:proximity_lock");
-                } catch (Exception e) {
-                    qe4.g(e, true);
-                }
-                try {
-                    rr6 rr6Var = new rr6(mediaController);
-                    TelephonyManager telephonyManager = (TelephonyManager) a.b.getSystemService("phone");
-                    if (telephonyManager != null) {
-                        telephonyManager.listen(rr6Var, 32);
-                        break;
-                    }
-                } catch (Exception e2) {
-                    qe4.g(e2, true);
-                    return;
-                }
-                break;
-            case 1:
-                ConcurrentHashMap concurrentHashMap2 = MediaController.N1;
-                for (int i = 0; i < 4; i++) {
-                    ws7.f(i).a(mediaController, ws7.a2);
-                    ws7.f(i).a(mediaController, ws7.T1);
-                    ws7.f(i).a(mediaController, 1);
-                    ws7.f(i).a(mediaController, 7);
-                    ws7.f(i).a(mediaController, 44);
-                    ws7.f(i).a(mediaController, 76);
-                    ws7.f(i).a(mediaController, 35);
-                    ws7.f(i).a(mediaController, ws7.a4);
-                    ws7.e().a(mediaController, ws7.Q4);
-                }
-                break;
-            case 2:
-                ConcurrentHashMap concurrentHashMap3 = MediaController.N1;
-                Sensor sensor = mediaController.h;
-                if (sensor != null) {
-                    mediaController.c.unregisterListener(mediaController, sensor);
-                }
-                Sensor sensor2 = mediaController.n;
-                if (sensor2 != null) {
-                    mediaController.c.unregisterListener(mediaController, sensor2);
-                }
-                Sensor sensor3 = mediaController.f;
-                if (sensor3 != null) {
-                    mediaController.c.unregisterListener(mediaController, sensor3);
-                }
-                mediaController.c.unregisterListener(mediaController, mediaController.e);
+                ut6Var.A1(i2, i, arrayList, true);
                 break;
             default:
-                ConcurrentHashMap concurrentHashMap4 = MediaController.N1;
-                Sensor sensor4 = mediaController.n;
-                if (sensor4 != null) {
-                    mediaController.c.registerListener(mediaController, sensor4, 30000);
+                try {
+                    if (arrayList != null) {
+                        ut6Var.getMessagesStorage().b.executeFast("DELETE FROM reactions").stepThis().dispose();
+                        SQLitePreparedStatement executeFast = ut6Var.getMessagesStorage().b.executeFast("REPLACE INTO reactions VALUES(?, ?, ?)");
+                        executeFast.requery();
+                        int i3 = 4;
+                        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                            i3 += ((tfb) arrayList.get(i4)).getObjectSize();
+                        }
+                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(i3);
+                        nativeByteBuffer.writeInt32(arrayList.size());
+                        for (int i5 = 0; i5 < arrayList.size(); i5++) {
+                            ((tfb) arrayList.get(i5)).serializeToStream(nativeByteBuffer);
+                        }
+                        executeFast.bindByteBuffer(1, nativeByteBuffer);
+                        executeFast.bindInteger(2, i2);
+                        executeFast.bindInteger(3, i);
+                        executeFast.step();
+                        nativeByteBuffer.reuse();
+                        executeFast.dispose();
+                        break;
+                    } else {
+                        SQLitePreparedStatement executeFast2 = ut6Var.getMessagesStorage().b.executeFast("UPDATE reactions SET date = ?");
+                        executeFast2.requery();
+                        executeFast2.bindLong(1, i);
+                        executeFast2.step();
+                        executeFast2.dispose();
+                        break;
+                    }
+                } catch (Exception e) {
+                    xc4.g(e, true);
+                    return;
                 }
-                Sensor sensor5 = mediaController.h;
-                if (sensor5 != null) {
-                    mediaController.c.registerListener(mediaController, sensor5, 30000);
-                }
-                Sensor sensor6 = mediaController.f;
-                if (sensor6 != null) {
-                    mediaController.c.registerListener(mediaController, sensor6, 30000);
-                }
-                mediaController.c.registerListener(mediaController, mediaController.e, 3);
-                break;
         }
     }
 }

@@ -1,204 +1,183 @@
 // default package
 
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
-import java.util.HashMap;
+import j$.util.List;
+import java.util.Collection;
+import java.util.Comparator;
 import java.util.Iterator;
 import java.util.List;
-import java.util.Map;
-import java.util.TreeSet;
-import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+import java.util.function.UnaryOperator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class msg {
-    public static final void a(StringBuilder sb, int i, String str, Object obj) {
+public abstract class msg extends vrg implements List, RandomAccess, j$.util.List {
+    public static final asg b = new asg(vug.e, 0);
+
+    public static vug o(int i, Object[] objArr) {
+        return i == 0 ? vug.e : new vug(i, objArr);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static msg p(List list) {
+        if (!(list instanceof vrg)) {
+            Object[] array = list.toArray();
+            int length = array.length;
+            tji.a(length, array);
+            return o(length, array);
+        }
+        msg k = ((vrg) list).k();
+        if (!k.l()) {
+            return k;
+        }
+        Object[] array2 = k.toArray(vrg.a);
+        return o(array2.length, array2);
+    }
+
+    @Override // java.util.List
+    public final void add(int i, Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // vrg
+    public int c(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
+        }
+        return size;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return indexOf(obj) >= 0;
+    }
+
+    @Override // java.util.Collection, java.util.List
+    public final boolean equals(Object obj) {
+        Object next;
+        Object next2;
+        int i;
+        if (obj == this) {
+            return true;
+        }
         if (obj instanceof List) {
-            Iterator it = ((List) obj).iterator();
-            while (it.hasNext()) {
-                a(sb, i, str, it.next());
-            }
-            return;
-        }
-        if (obj instanceof Map) {
-            Iterator it2 = ((Map) obj).entrySet().iterator();
-            while (it2.hasNext()) {
-                a(sb, i, str, (Map.Entry) it2.next());
-            }
-            return;
-        }
-        sb.append('\n');
-        int i2 = 0;
-        for (int i3 = 0; i3 < i; i3++) {
-            sb.append(' ');
-        }
-        sb.append(str);
-        if (obj instanceof String) {
-            sb.append(": \"");
-            tqg tqgVar = tqg.c;
-            sb.append(tji.a(new tqg(((String) obj).getBytes(twg.a))));
-            sb.append('\"');
-            return;
-        }
-        if (obj instanceof tqg) {
-            sb.append(": \"");
-            sb.append(tji.a((tqg) obj));
-            sb.append('\"');
-            return;
-        }
-        if (obj instanceof kwg) {
-            sb.append(" {");
-            b((kwg) obj, sb, i + 2);
-            sb.append("\n");
-            while (i2 < i) {
-                sb.append(' ');
-                i2++;
-            }
-        } else {
-            if (!(obj instanceof Map.Entry)) {
-                sb.append(": ");
-                sb.append(obj.toString());
-                return;
-            }
-            sb.append(" {");
-            Map.Entry entry = (Map.Entry) obj;
-            int i4 = i + 2;
-            a(sb, i4, "key", entry.getKey());
-            a(sb, i4, "value", entry.getValue());
-            sb.append("\n");
-            while (i2 < i) {
-                sb.append(' ');
-                i2++;
+            List list = (List) obj;
+            int size = size();
+            if (size == list.size()) {
+                if (list instanceof RandomAccess) {
+                    for (0; i < size; i + 1) {
+                        Object obj2 = get(i);
+                        Object obj3 = list.get(i);
+                        i = (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) ? i + 1 : 0;
+                    }
+                    return true;
+                }
+                asg listIterator = listIterator(0);
+                Iterator it = list.iterator();
+                while (true) {
+                    if (listIterator.hasNext()) {
+                        if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
+                            break;
+                        }
+                    } else if (!it.hasNext()) {
+                        return true;
+                    }
+                }
             }
         }
-        sb.append("}");
+        return false;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:102:0x01e5, code lost:
-    
-        if (((java.lang.Float) r7).floatValue() == 0.0f) goto L112;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:106:0x01f7, code lost:
-    
-        if (((java.lang.Double) r7).doubleValue() == 0.0d) goto L112;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:86:0x01c6, code lost:
-    
-        if (((java.lang.Boolean) r7).booleanValue() == false) goto L112;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:94:0x022a, code lost:
-    
-        r9 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:98:0x01d4, code lost:
-    
-        if (((java.lang.Integer) r7).intValue() == 0) goto L112;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static void b(kwg kwgVar, StringBuilder sb, int i) {
-        Object b;
-        String c;
-        boolean equals;
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        TreeSet treeSet = new TreeSet();
-        for (Method method : kwgVar.getClass().getDeclaredMethods()) {
-            hashMap2.put(method.getName(), method);
-            if (method.getParameterTypes().length == 0) {
-                hashMap.put(method.getName(), method);
-                if (method.getName().startsWith("get")) {
-                    treeSet.add(method.getName());
-                }
-            }
+    @Override // java.util.Collection, java.util.List
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
         }
-        Iterator it = treeSet.iterator();
-        while (it.hasNext()) {
-            String str = (String) it.next();
-            Object obj = "";
-            String replaceFirst = str.replaceFirst("get", "");
-            boolean z = true;
-            if (replaceFirst.endsWith("List") && !replaceFirst.endsWith("OrBuilderList") && !replaceFirst.equals("List")) {
-                String valueOf = String.valueOf(replaceFirst.substring(0, 1).toLowerCase());
-                String n = os2.n(4, 1, replaceFirst);
-                String concat = n.length() != 0 ? valueOf.concat(n) : new String(valueOf);
-                Method method2 = (Method) hashMap.get(str);
-                if (method2 != null && method2.getReturnType().equals(List.class)) {
-                    c = c(concat);
-                    b = kwg.b(method2, kwgVar, new Object[0]);
-                    a(sb, i, c, b);
-                }
-            }
-            if (replaceFirst.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !replaceFirst.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL)) {
-                String valueOf2 = String.valueOf(replaceFirst.substring(0, 1).toLowerCase());
-                String n2 = os2.n(3, 1, replaceFirst);
-                String concat2 = n2.length() != 0 ? valueOf2.concat(n2) : new String(valueOf2);
-                Method method3 = (Method) hashMap.get(str);
-                if (method3 != null && method3.getReturnType().equals(Map.class) && !method3.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method3.getModifiers())) {
-                    a(sb, i, c(concat2), kwg.b(method3, kwgVar, new Object[0]));
-                }
-            }
-            if (((Method) hashMap2.get(replaceFirst.length() != 0 ? "set".concat(replaceFirst) : new String("set"))) != null) {
-                if (replaceFirst.endsWith("Bytes")) {
-                    String n3 = os2.n(5, 0, replaceFirst);
-                    if (!hashMap.containsKey(n3.length() != 0 ? "get".concat(n3) : new String("get"))) {
-                    }
-                }
-                String valueOf3 = String.valueOf(replaceFirst.substring(0, 1).toLowerCase());
-                String substring = replaceFirst.substring(1);
-                String concat3 = substring.length() != 0 ? valueOf3.concat(substring) : new String(valueOf3);
-                Method method4 = (Method) hashMap.get(replaceFirst.length() != 0 ? "get".concat(replaceFirst) : new String("get"));
-                Method method5 = (Method) hashMap.get(replaceFirst.length() != 0 ? "has".concat(replaceFirst) : new String("has"));
-                if (method4 != null) {
-                    b = kwg.b(method4, kwgVar, new Object[0]);
-                    if (method5 == null) {
-                        if (!(b instanceof Boolean)) {
-                            if (!(b instanceof Integer)) {
-                                if (!(b instanceof Float)) {
-                                    if (!(b instanceof Double)) {
-                                        if (!(b instanceof String)) {
-                                            if (b instanceof tqg) {
-                                                obj = tqg.c;
-                                            } else {
-                                                equals = !(b instanceof ymg) ? false : false;
-                                            }
-                                        }
-                                        equals = b.equals(obj);
-                                    }
-                                }
-                            }
-                        }
-                        if (equals) {
-                            z = false;
-                        }
-                    } else {
-                        z = ((Boolean) kwg.b(method5, kwgVar, new Object[0])).booleanValue();
-                    }
-                    if (z) {
-                        c = c(concat3);
-                        a(sb, i, c, b);
-                    }
-                }
-            }
-        }
-        pbh pbhVar = kwgVar.zzjp;
-        if (pbhVar != null) {
-            for (int i2 = 0; i2 < pbhVar.a; i2++) {
-                a(sb, i, String.valueOf(pbhVar.b[i2] >>> 3), pbhVar.c[i2]);
-            }
-        }
+        return i;
     }
 
-    public static final String c(String str) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < str.length(); i++) {
-            char charAt = str.charAt(i);
-            if (Character.isUpperCase(charAt)) {
-                sb.append("_");
-            }
-            sb.append(Character.toLowerCase(charAt));
+    @Override // java.util.List
+    public final int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
         }
-        return sb.toString();
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final /* synthetic */ Iterator iterator() {
+        return listIterator(0);
+    }
+
+    @Override // java.util.List
+    public final int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
+        }
+        return -1;
+    }
+
+    @Override // java.util.List
+    public final /* synthetic */ ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override // java.util.List
+    /* renamed from: n */
+    public msg subList(int i, int i2) {
+        yii.c(i, i2, size());
+        int i3 = i2 - i;
+        return i3 == size() ? this : i3 == 0 ? vug.e : new hsg(this, i, i3);
+    }
+
+    @Override // java.util.List
+    /* renamed from: q, reason: merged with bridge method [inline-methods] */
+    public final asg listIterator(int i) {
+        yii.b(i, size());
+        return isEmpty() ? b : new asg(this, i);
+    }
+
+    @Override // java.util.List
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.List, j$.util.List
+    public final /* synthetic */ void replaceAll(UnaryOperator unaryOperator) {
+        List.-CC.$default$replaceAll(this, unaryOperator);
+    }
+
+    @Override // java.util.List
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.List, j$.util.List
+    public final /* synthetic */ void sort(Comparator comparator) {
+        List.-CC.$default$sort(this, comparator);
+    }
+
+    @Override // vrg
+    public final msg k() {
+        return this;
     }
 }

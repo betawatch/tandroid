@@ -1,122 +1,29 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import java.util.Iterator;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class wi4 extends ei8 {
-    public final /* synthetic */ hj4 a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class wi4 extends BroadcastReceiver {
+    public static final AtomicReference b = new AtomicReference();
+    public final Context a;
 
-    public wi4(hj4 hj4Var) {
-        this.a = hj4Var;
+    public wi4(Context context) {
+        this.a = context;
     }
 
-    @Override // ei8, ki8
-    public final CharSequence B(int i) {
-        return rf6.s(((z77) this.a.f.get(i)).k.date, false);
-    }
-
-    @Override // ei8, ki8
-    public final li8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        ImageReceiver photoImage;
-        View pinnedHeader;
-        if (z77Var != null) {
-            pv pvVar = this.a.b;
-            int childCount = pvVar.getChildCount();
-            for (int i2 = 0; i2 < childCount; i2++) {
-                View childAt = pvVar.getChildAt(i2);
-                int[] iArr = new int[2];
-                if (childAt instanceof xla) {
-                    xla xlaVar = (xla) childAt;
-                    photoImage = null;
-                    int i3 = 0;
-                    while (i3 < 6) {
-                        z77 z77Var2 = i3 >= xlaVar.e ? null : xlaVar.b[i3];
-                        if (z77Var2 == null) {
-                            break;
-                        }
-                        if (z77Var2.j1() == z77Var.j1()) {
-                            wf0 wf0Var = i3 >= xlaVar.e ? null : xlaVar.a[i3].a;
-                            ImageReceiver imageReceiver = wf0Var.getImageReceiver();
-                            wf0Var.getLocationInWindow(iArr);
-                            photoImage = imageReceiver;
-                        }
-                        i3++;
-                    }
-                } else if (childAt instanceof qia) {
-                    qia qiaVar = (qia) childAt;
-                    if (qiaVar.getMessage().j1() == z77Var.j1()) {
-                        wf0 imageView = qiaVar.getImageView();
-                        ImageReceiver imageReceiver2 = imageView.getImageReceiver();
-                        imageView.getLocationInWindow(iArr);
-                        photoImage = imageReceiver2;
-                    }
-                    photoImage = null;
-                } else {
-                    if (childAt instanceof dx2) {
-                        dx2 dx2Var = (dx2) childAt;
-                        z77 z77Var3 = (z77) dx2Var.getParentObject();
-                        if (z77Var3 != null && z77Var3.j1() == z77Var.j1()) {
-                            photoImage = dx2Var.getPhotoImage();
-                            dx2Var.getLocationInWindow(iArr);
-                        }
-                    }
-                    photoImage = null;
-                }
-                if (photoImage != null) {
-                    li8 li8Var = new li8();
-                    li8Var.b = iArr[0];
-                    li8Var.c = iArr[1];
-                    li8Var.d = pvVar;
-                    pvVar.getLocationInWindow(iArr);
-                    li8Var.n = -iArr[1];
-                    li8Var.a = photoImage;
-                    li8Var.o = false;
-                    li8Var.h = photoImage.y();
-                    li8Var.e = li8Var.a.o();
-                    li8Var.d.getLocationInWindow(iArr);
-                    li8Var.j = 0;
-                    if (PhotoViewer.P0(z77Var) && (pinnedHeader = pvVar.getPinnedHeader()) != null) {
-                        int M = (childAt instanceof qia ? pm.M(8.0f) : 0) - li8Var.c;
-                        if (M > childAt.getHeight()) {
-                            pvVar.scrollBy(0, -(pinnedHeader.getHeight() + M));
-                            return li8Var;
-                        }
-                        int height = li8Var.c - pvVar.getHeight();
-                        if (childAt instanceof qia) {
-                            height -= pm.M(8.0f);
-                        }
-                        if (height >= 0) {
-                            pvVar.scrollBy(0, childAt.getHeight() + height);
-                        }
-                    }
-                    return li8Var;
-                }
+    @Override // android.content.BroadcastReceiver
+    public final void onReceive(Context context, Intent intent) {
+        synchronized (xi4.k) {
+            Iterator it = ((vt) xi4.l.values()).iterator();
+            while (it.hasNext()) {
+                ((xi4) it.next()).e();
             }
         }
-        return null;
-    }
-
-    @Override // ei8, ki8
-    public final boolean a0() {
-        hj4 hj4Var = this.a;
-        if (hj4Var.R) {
-            return true;
-        }
-        hj4Var.h(hj4Var.I, hj4Var.J, hj4Var.L, hj4Var.K, hj4Var.H, hj4Var.N, hj4Var.x, false);
-        return true;
-    }
-
-    @Override // ei8, ki8
-    public final CharSequence d0(int i) {
-        return hj4.c((z77) this.a.f.get(i), true, 0, null);
-    }
-
-    @Override // ei8, ki8
-    public final int x() {
-        return this.a.S;
+        this.a.unregisterReceiver(this);
     }
 }

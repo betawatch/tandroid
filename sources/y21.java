@@ -1,75 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
+import android.animation.ObjectAnimator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public abstract class y21 extends h31 {
-    private x21 button;
-    private int childrenMeasuredWidth;
-    wue resourcesProvider;
-    public v31 timerView;
-    private boolean wrapWidth;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class y21 implements b31 {
+    public long a;
 
-    public y21(Context context, wue wueVar) {
-        super(context, wueVar);
-        this.resourcesProvider = wueVar;
+    public y21(n57 n57Var) {
+        this.a = n57.E0(n57Var.k);
+        n57Var.j1();
     }
 
-    public x21 getButton() {
-        return this.button;
+    @Override // b31
+    public final void E(c31 c31Var, m21 m21Var, n21 n21Var, lx lxVar) {
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(c31Var, c31.IN_OUT_OFFSET_Y2, c31Var.getHeight());
+        ofFloat.setDuration(175L);
+        ofFloat.setInterpolator(tt3.c);
+        ofFloat.addListener(new w5((Runnable) m21Var, (Runnable) n21Var, (byte) 7));
+        ofFloat.addUpdateListener(new tl(lxVar, c31Var, (byte) 4));
+        ofFloat.start();
     }
 
-    @Override // android.view.ViewGroup
-    public void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
-        x21 x21Var = this.button;
-        if (x21Var != null && view != x21Var) {
-            i2 = vp1.h(12.0f, x21Var.getMeasuredWidth(), i2);
-        }
-        super.measureChildWithMargins(view, i, i2, i3, i4);
-        if (view != this.button) {
-            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
-            this.childrenMeasuredWidth = Math.max(this.childrenMeasuredWidth, view.getMeasuredWidth() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin);
-        }
+    public final boolean a(uk6 uk6Var) {
+        return uk6Var.b == this.a && nk5.c(uk6Var);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public void onMeasure(int i, int i2) {
-        this.childrenMeasuredWidth = 0;
-        if (this.wrapWidth) {
-            i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_31);
-        }
-        super.onMeasure(i, i2);
-        if (this.button == null || View.MeasureSpec.getMode(i) != Integer.MIN_VALUE) {
-            return;
-        }
-        setMeasuredDimension(this.button.getMeasuredWidth() + this.childrenMeasuredWidth, getMeasuredHeight());
-    }
-
-    public void setButton(x21 x21Var) {
-        x21 x21Var2 = this.button;
-        if (x21Var2 != null) {
-            removeCallback(x21Var2);
-            removeView(this.button);
-        }
-        this.button = x21Var;
-        if (x21Var != null) {
-            addCallback(x21Var);
-            addView(x21Var, 0, g2i.h(-2.0f, -2.0f, 8388629));
-        }
-    }
-
-    public void setTimer() {
-        v31 v31Var = new v31(getContext(), this.resourcesProvider);
-        this.timerView = v31Var;
-        v31Var.b = 5000L;
-        addView(v31Var, g2i.i(20.0f, 20.0f, 8388627, 21.0f, 0.0f, 21.0f, 0.0f));
-    }
-
-    public void setWrapWidth() {
-        this.wrapWidth = true;
+    @Override // b31
+    public final void g(c31 c31Var, m21 m21Var, zs0 zs0Var, r42 r42Var) {
+        c31Var.setInOutOffset(c31Var.getMeasuredHeight());
+        r42Var.accept(Float.valueOf(c31Var.getTranslationY()));
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(c31Var, c31.IN_OUT_OFFSET_Y2, 0.0f);
+        ofFloat.setDuration(this.a);
+        ofFloat.setInterpolator(tt3.d);
+        ofFloat.addListener(new w5((Runnable) m21Var, (Runnable) zs0Var, (byte) 6));
+        ofFloat.addUpdateListener(new tl(r42Var, c31Var, (byte) 5));
+        ofFloat.start();
     }
 }

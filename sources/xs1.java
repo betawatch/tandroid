@@ -1,34 +1,50 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class xs1 extends ote {
-    public final /* synthetic */ wu1 O;
+public final class xs1 extends kf8 {
+    public final /* synthetic */ n57 a;
+    public final /* synthetic */ vp6 b;
+    public final /* synthetic */ ys1 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xs1(wu1 wu1Var, wue wueVar, Activity activity) {
-        super(activity, wueVar);
-        this.O = wu1Var;
+    public xs1(ys1 ys1Var, n57 n57Var, vp6 vp6Var) {
+        this.c = ys1Var;
+        this.a = n57Var;
+        this.b = vp6Var;
     }
 
-    public final void d() {
-        int i = -(pm.M(16.0f) + getMeasuredHeight());
-        wu1 wu1Var = this.O;
-        setTranslationY((wu1Var.e0.getTop() - wu1Var.q1.getMeasuredHeight()) - ((1.0f - getPrepareProgress()) * (r2 + i)));
+    @Override // kf8, qf8
+    public final void L(int i, bmf bmfVar, boolean z, int i2, int i3, boolean z2) {
+        et1 et1Var = this.c.a;
+        n57 n57Var = this.a;
+        n57Var.q = true;
+        vp6 vp6Var = this.b;
+        byte b = 0;
+        if (vp6Var.h != null || vp6Var.b) {
+            ku1 ku1Var = et1Var.U;
+            ws1 ws1Var = new ws1(n57Var, b);
+            hm5 parentLayout = ku1Var.getParentLayout();
+            int currentAccount = ku1Var.getCurrentAccount();
+            jp5 jp5Var = new jp5(0, true, true);
+            jp5Var.a = ku1Var;
+            jp5Var.s(vp6Var);
+            jp5Var.b = new po(currentAccount, ws1Var, parentLayout, jp5Var);
+            return;
+        }
+        ile ileVar = new ile();
+        h3c h3cVar = new h3c((byte) 0);
+        ileVar.id = h3cVar;
+        TLRPC.Photo photo = n57Var.k.action.photo;
+        h3cVar.id = photo.id;
+        h3cVar.access_hash = photo.access_hash;
+        h3cVar.file_reference = photo.file_reference;
+        et1Var.U.getConnectionsManager().sendRequest(ileVar, new ym(this, n57Var, (byte) 17));
     }
 
-    @Override // ote, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        d();
-    }
-
-    @Override // ote, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        d();
+    @Override // kf8, qf8
+    public final rf8 M(n57 n57Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.c.a.U.pb.M(this.a, fileLocation, i, z, false);
     }
 }

@@ -1,79 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class n87 extends bte {
-    public final /* synthetic */ s87 w0;
+import java.util.ArrayList;
 
-    public n87(s87 s87Var) {
-        this.w0 = s87Var;
-        this.g0 = s87Var.g0.J;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class n87 implements Runnable {
+    public final /* synthetic */ byte a = 2;
+    public final /* synthetic */ rd7 b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ long e;
+
+    public /* synthetic */ n87(rd7 rd7Var, long j, long j2, ArrayList arrayList) {
+        this.b = rd7Var;
+        this.d = j;
+        this.e = j2;
+        this.c = arrayList;
     }
 
-    @Override // mte
-    public final void H(int i, int i2, z77 z77Var) {
-        nu1 nu1Var;
-        z77 z77Var2;
-        s87 s87Var = this.w0;
-        n87 n87Var = s87Var.e;
-        int i3 = n87Var.v - n87Var.u;
-        y87 y87Var = s87Var.g0;
-        if (i3 > gg7.w1(y87Var.x).r4.f2.f()) {
-            s87Var.f();
-            return;
-        }
-        d87 d87Var = y87Var.d;
-        d87Var.e = n87Var.u;
-        d87Var.f = n87Var.v;
-        z77 a = s87Var.a(z77Var);
-        if (a != null && ((nu1Var = y87Var.d.d) == null || nu1Var.m || (z77Var2 = nu1Var.a) == null || z77Var2.j1() != a.j1())) {
-            y87Var.d.d = nu1.b(i, i2, a);
-        }
-        y87Var.b();
-        y87Var.a(true);
-    }
-
-    @Override // mte
-    public final boolean a() {
-        z77 a;
-        fac facVar;
-        s87 s87Var = this.w0;
-        if (s87Var.a == 0 && (a = s87Var.a(null)) != null && (facVar = a.k) != null && facVar.rich_message != null) {
-            return false;
-        }
-        d87 d87Var = s87Var.g0.d;
-        return d87Var == null || !d87Var.s;
-    }
-
-    @Override // mte
-    public final boolean d() {
-        z77 a;
-        fac facVar;
-        s87 s87Var = this.w0;
-        int i = s87Var.a;
-        if (i != 0 || s87Var.g0.d.i) {
-            return false;
-        }
-        return i != 0 || (a = s87Var.a(null)) == null || (facVar = a.k) == null || facVar.rich_message == null || kp9.c(s87Var.a(null));
-    }
-
-    @Override // mte
-    public final wue p() {
-        return this.g0;
-    }
-
-    @Override // bte, mte
-    public final void v() {
-        super.v();
-        pv pvVar = this.w0.f;
-        if (pvVar != null) {
-            pvVar.invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        rd7 rd7Var = this.b;
+        switch (b) {
+            case 0:
+                hg7 messagesStorage = rd7Var.getMessagesStorage();
+                int i = (int) this.e;
+                long j = this.d;
+                ArrayList arrayList = this.c;
+                rd7Var.getMessagesStorage().Y1(j, -j, arrayList, messagesStorage.U0(j, arrayList, false, true, 5, i));
+                break;
+            case 1:
+                rd7 rd7Var2 = this.b;
+                ArrayList arrayList2 = this.c;
+                long j2 = this.d;
+                pm.h3(new m87(rd7Var2, arrayList2, j2, (byte) 1));
+                hg7 messagesStorage2 = rd7Var2.getMessagesStorage();
+                long j3 = this.e;
+                messagesStorage2.H(arrayList2, j3);
+                rd7Var2.getMessagesStorage().Y1(j3, j2, arrayList2, rd7Var2.getMessagesStorage().U0(j3, arrayList2, false, true, 0, 0));
+                break;
+            default:
+                t5f t5fVar = rd7Var.getMessagesController().m4;
+                long j4 = this.d;
+                long j5 = this.e;
+                t5fVar.C(0, j4, j5, false);
+                rd7Var.getMessagesStorage().p2(0, j4, j5, false);
+                rd7Var.getNotificationCenter().k(jq7.i5, Long.valueOf(j4), Long.valueOf(j5), 0, this.c);
+                break;
         }
     }
 
-    @Override // mte
-    public final boolean y(z77 z77Var) {
-        s87 s87Var = this.w0;
-        return s87Var.a == 0 && !s87Var.g0.d.i && w();
+    public /* synthetic */ n87(rd7 rd7Var, long j, ArrayList arrayList, long j2) {
+        this.b = rd7Var;
+        this.d = j;
+        this.c = arrayList;
+        this.e = j2;
+    }
+
+    public /* synthetic */ n87(rd7 rd7Var, ArrayList arrayList, long j, long j2) {
+        this.b = rd7Var;
+        this.c = arrayList;
+        this.d = j;
+        this.e = j2;
     }
 }

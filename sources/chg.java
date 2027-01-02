@@ -1,42 +1,24 @@
 // default package
 
-import android.os.Bundle;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import j$.util.Objects;
+import java.util.Map;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class chg implements c55, d55 {
-    public final op a;
-    public final boolean b;
-    public lfg c;
+public final class chg implements i98 {
+    public final /* synthetic */ BasePendingResult a;
+    public final /* synthetic */ ubg b;
 
-    public chg(op opVar, boolean z) {
-        this.a = opVar;
-        this.b = z;
+    public chg(ubg ubgVar, BasePendingResult basePendingResult) {
+        this.a = basePendingResult;
+        Objects.requireNonNull(ubgVar);
+        this.b = ubgVar;
     }
 
-    @Override // c55
-    public final void onConnected(Bundle bundle) {
-        z6i.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnected(bundle);
-    }
-
-    @Override // d55
-    public final void onConnectionFailed(gt2 gt2Var) {
-        op opVar = this.a;
-        boolean z = this.b;
-        z6i.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        lfg lfgVar = this.c;
-        lfgVar.a.lock();
-        try {
-            lfgVar.m.A0(gt2Var, opVar, z);
-        } finally {
-            lfgVar.a.unlock();
-        }
-    }
-
-    @Override // c55
-    public final void onConnectionSuspended(int i) {
-        z6i.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnectionSuspended(i);
+    @Override // i98
+    public final void a(Status status) {
+        ((Map) this.b.b).remove(this.a);
     }
 }

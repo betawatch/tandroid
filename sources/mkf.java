@@ -1,59 +1,70 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class mkf extends e4 {
-    public static final Parcelable.Creator<mkf> CREATOR = new d3h(7);
-    public final String a;
-    public final String b;
+public final class mkf implements vy9 {
+    public final long[] a;
+    public final long[] b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final int f;
 
-    public mkf(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    public mkf(long[] jArr, long[] jArr2, long j, long j2, long j3) {
+        this.a = jArr;
+        this.b = jArr2;
+        this.c = j;
+        this.d = j2;
+        this.e = j3;
+        this.f = r4i.a(j3 - j2, j);
     }
 
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            String str = this.a;
-            if (str != null) {
-                jSONObject.put("adTagUrl", str);
-            }
-            String str2 = this.b;
-            if (str2 != null) {
-                jSONObject.put("adsResponse", str2);
-            }
-        } catch (JSONException unused) {
+    @Override // vy9
+    public final long a() {
+        return this.e;
+    }
+
+    @Override // vy9
+    public final long b() {
+        return this.d;
+    }
+
+    @Override // vy9
+    public final long c(long j) {
+        return this.a[ojf.f(this.b, j, true)];
+    }
+
+    @Override // qy9
+    public final boolean d() {
+        return true;
+    }
+
+    @Override // qy9
+    public final boolean e() {
+        return false;
+    }
+
+    @Override // qy9
+    public final py9 f(long j) {
+        long[] jArr = this.a;
+        int f = ojf.f(jArr, j, true);
+        long j2 = jArr[f];
+        long[] jArr2 = this.b;
+        sy9 sy9Var = new sy9(j2, jArr2[f]);
+        if (j2 >= j || f == jArr.length - 1) {
+            return new py9(sy9Var, sy9Var);
         }
-        return jSONObject;
+        int i = f + 1;
+        return new py9(sy9Var, new sy9(jArr[i], jArr2[i]));
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof mkf)) {
-            return false;
-        }
-        mkf mkfVar = (mkf) obj;
-        return se1.d(this.a, mkfVar.a) && se1.d(this.b, mkfVar.b);
+    @Override // vy9
+    public final int g() {
+        return this.f;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.l(parcel, 2, this.a);
-        o8i.l(parcel, 3, this.b);
-        o8i.s(parcel, r);
+    @Override // qy9
+    public final long h() {
+        return this.c;
     }
 }

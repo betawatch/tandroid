@@ -1,46 +1,52 @@
 // default package
 
 import android.app.Activity;
-import android.view.MotionEvent;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class bf0 extends ImageView {
-    public long a;
-    public final /* synthetic */ cf0 b;
+public final class bf0 extends FrameLayout {
+    public final af0 a;
+    public boolean b;
+    public boolean c;
+    public xjf d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bf0(cf0 cf0Var, Activity activity) {
+    public bf0(Activity activity, ave aveVar) {
         super(activity);
-        this.b = cf0Var;
-        this.a = 0L;
+        af0 af0Var = new af0(this, activity);
+        this.a = af0Var;
+        af0Var.setHapticFeedbackEnabled(true);
+        af0Var.setImageResource(R.drawable.smiles_tab_clear);
+        fwe.s(af0Var, eve.Df, aveVar, PorterDuff.Mode.MULTIPLY);
+        af0Var.setScaleType(ImageView.ScaleType.CENTER);
+        af0Var.setContentDescription(md6.M0(2131754916, null));
+        af0Var.setFocusable(true);
+        af0Var.setOnClickListener(new t20((byte) 1));
+        addView(af0Var, f2i.e(36, 36, 17));
+        int v0 = eve.v0(null, eve.c6, false);
+        int M = pm.M(36.0f);
+        int i = eve.X5;
+        km9 g0 = eve.g0(M, aveVar != null ? aveVar.h(i) : eve.v0(null, i, false), v0);
+        bwe M2 = fwe.M(i);
+        af0Var.setBackground(g0);
+        fwe.j(af0Var, g0, M2, null, aveVar);
+        af0Var.setOutlineProvider(new om9(18));
+        af0Var.setElevation(pm.M(1.0f));
+        af0Var.setClipToOutline(true);
+        setClickable(true);
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        yjf yjfVar;
-        int action = motionEvent.getAction();
-        cf0 cf0Var = this.b;
-        if (action == 0) {
-            if (System.currentTimeMillis() < this.a + 350) {
-                return false;
-            }
-            this.a = System.currentTimeMillis();
-            cf0Var.b = true;
-            cf0Var.c = false;
-            pm.i3(new ze(cf0Var, ws7.U5, (byte) 9), 350L);
-        } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
-            cf0Var.b = false;
-            if (!cf0Var.c && (yjfVar = cf0Var.d) != null) {
-                yjfVar.a(Boolean.FALSE);
-                try {
-                    cf0Var.a.performHapticFeedback(3);
-                } catch (Exception unused) {
-                }
-            }
-        }
-        super.onTouchEvent(motionEvent);
-        return true;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(pm.M(42.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(42.0f), TLObject.FLAG_30));
+    }
+
+    public void setOnBackspace(xjf xjfVar) {
+        this.d = xjfVar;
     }
 }

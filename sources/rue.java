@@ -1,52 +1,66 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.os.SystemClock;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class rue extends Drawable {
-    public final RectF a = new RectF();
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ float f;
-
-    public rue(int i, int i2, int i3, int i4, float f) {
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = f;
+public final class rue implements SensorEventListener {
+    @Override // android.hardware.SensorEventListener
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        float ceil;
+        float f = sensorEvent.values[0];
+        if (f <= 0.0f) {
+            f = 0.1f;
+        }
+        if (a.x || !a.w) {
+            return;
+        }
+        if (f > 500.0f) {
+            ceil = 1.0f;
+            eve.h = 1.0f;
+        } else {
+            ceil = ((float) Math.ceil((Math.log(f) * 9.932299613952637d) + 27.05900001525879d)) / 100.0f;
+            eve.h = ceil;
+        }
+        if (ceil > eve.q) {
+            if (eve.k) {
+                eve.k = false;
+                pm.r(eve.m);
+            }
+            if (eve.j) {
+                return;
+            }
+            eve.j = true;
+            pm.i3(eve.l, Math.abs(eve.i - SystemClock.elapsedRealtime()) < 12000 ? 12000L : 1800L);
+            return;
+        }
+        MediaController x = MediaController.x();
+        if (x.M) {
+            if (x.I()) {
+                return;
+            }
+            n57 n57Var = x.y0;
+            if (n57Var != null && (n57.f5(n57Var.k) || x.y0.u4())) {
+                return;
+            }
+        }
+        if (eve.j) {
+            eve.j = false;
+            pm.r(eve.l);
+        }
+        if (eve.k) {
+            return;
+        }
+        eve.k = true;
+        pm.i3(eve.m, Math.abs(eve.i - SystemClock.elapsedRealtime()) < 12000 ? 12000L : 1800L);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.a;
-        rectF.set(bounds);
-        rectF.left += this.b;
-        rectF.top += this.c;
-        rectF.right -= this.d;
-        rectF.bottom -= this.e;
-        float f = this.f;
-        canvas.drawRoundRect(rectF, f, f, ave.z);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // android.hardware.SensorEventListener
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

@@ -1,53 +1,119 @@
 // default package
 
+import java.io.Serializable;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class eh5 implements Runnable {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class eh5 extends x1 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ fh5 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ int d;
+    public final zl0 b;
+    public final Serializable c;
 
-    public /* synthetic */ eh5(fh5 fh5Var, String str, int i, byte b) {
-        this.a = b;
-        this.b = fh5Var;
-        this.c = str;
-        this.d = i;
+    public eh5() {
+        this.a = (byte) 1;
+        this.b = new uq5();
+        this.c = new ArrayList();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ArrayList arrayList = null;
+    @Override // x1
+    public final void a(CharSequence charSequence) {
         switch (this.a) {
-            case 0:
-                fh5 fh5Var = this.b;
-                String str = this.c;
-                int i = this.d;
-                if (fh5Var.e != null) {
-                    fh5Var.e = null;
-                    pm.h3(new eh5(fh5Var, str, i, (byte) 1));
-                    break;
-                }
-                break;
-            default:
-                fh5 fh5Var2 = this.b;
-                String str2 = this.c;
-                int i2 = this.d;
-                fh5Var2.e = null;
-                if (!gd2.T(fh5Var2.x.O1) && fh5Var2.x.P1 != null) {
-                    arrayList = new ArrayList(fh5Var2.x.P1.participants.participants);
-                }
-                ArrayList arrayList2 = arrayList;
-                if (arrayList2 != null) {
-                    Utilities.g.b(new jt6(fh5Var2, str2, i2, arrayList2, (byte) 27));
-                } else {
-                    fh5Var2.h = false;
-                }
-                fh5Var2.d.g(str2, gd2.w(3, fh5Var2.x.O1), false, true, false, gd2.T(fh5Var2.x.O1) ? fh5Var2.x.O1.id : 0L, false, 2, i2);
+            case 1:
+                ((ArrayList) this.c).add(charSequence);
                 break;
         }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:21:0x003f A[LOOP:2: B:19:0x003b->B:21:0x003f, LOOP_END] */
+    @Override // x1
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void d() {
+        int i;
+        int i2;
+        switch (this.a) {
+            case 1:
+                ArrayList arrayList = (ArrayList) this.c;
+                int size = arrayList.size();
+                do {
+                    size--;
+                    if (size >= 0) {
+                        CharSequence charSequence = (CharSequence) arrayList.get(size);
+                        int length = charSequence.length();
+                        i2 = 0;
+                        while (true) {
+                            if (i2 < length) {
+                                char charAt = charSequence.charAt(i2);
+                                if (charAt != ' ') {
+                                    switch (charAt) {
+                                    }
+                                }
+                                i2++;
+                            } else {
+                                i2 = -1;
+                            }
+                        }
+                    }
+                    StringBuilder sb = new StringBuilder();
+                    for (i = 0; i < size + 1; i++) {
+                        sb.append((CharSequence) arrayList.get(i));
+                        sb.append('\n');
+                    }
+                    ((uq5) this.b).g = sb.toString();
+                    break;
+                } while (i2 == -1);
+                StringBuilder sb2 = new StringBuilder();
+                while (i < size + 1) {
+                }
+                ((uq5) this.b).g = sb2.toString();
+                break;
+        }
+    }
+
+    @Override // x1
+    public final zl0 e() {
+        byte b = this.a;
+        zl0 zl0Var = this.b;
+        switch (b) {
+            case 0:
+                return (dh5) zl0Var;
+            default:
+                return (uq5) zl0Var;
+        }
+    }
+
+    @Override // x1
+    public final void g(dr5 dr5Var) {
+        switch (this.a) {
+            case 0:
+                dr5Var.a((String) this.c, (dh5) this.b);
+                break;
+        }
+    }
+
+    @Override // x1
+    public final ck2 h(cq3 cq3Var) {
+        switch (this.a) {
+            case 0:
+                return null;
+            default:
+                if (cq3Var.g >= 4) {
+                    return new ck2(-1, cq3Var.c + 4, false);
+                }
+                if (cq3Var.h) {
+                    return ck2.a(cq3Var.e);
+                }
+                return null;
+        }
+    }
+
+    public eh5(int i, String str) {
+        this.a = (byte) 0;
+        dh5 dh5Var = new dh5();
+        this.b = dh5Var;
+        dh5Var.g = i;
+        this.c = str;
     }
 }

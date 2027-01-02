@@ -1,49 +1,166 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.os.Bundle;
+import android.os.Parcel;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class xjg implements ykg {
-    public final byte a;
+public abstract class xjg extends tcg {
+    public final /* synthetic */ byte b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public xjg(int i) {
-        this.a = i;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return ykg.class;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xjg(byte b) {
+        super("com.google.android.gms.cast.internal.IBundleCallback", (byte) 4);
+        this.b = b;
+        switch (b) {
+            case 1:
+                super("com.google.android.gms.cast.internal.ICastDeviceControllerListener", (byte) 4);
+                break;
+            default:
+                break;
         }
-        if (!(obj instanceof ykg)) {
-            return false;
+    }
+
+    public abstract void T(kt ktVar, String str, String str2, boolean z);
+
+    public abstract void U(Bundle bundle);
+
+    public abstract void V(int i);
+
+    public abstract void W(int i);
+
+    public abstract void X(int i);
+
+    public abstract void Y(pig pigVar);
+
+    public abstract void Z(int i);
+
+    public void a0(String str, byte[] bArr) {
+        isg.H.b("IGNORING: Receive (type=binary, ns=%s) <%d bytes>", str, Integer.valueOf(bArr.length));
+    }
+
+    public abstract void c0(bjg bjgVar);
+
+    @Override // tcg
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        switch (this.b) {
+            case 0:
+                if (i == 1) {
+                    Bundle bundle = (Bundle) rtg.a(parcel, Bundle.CREATOR);
+                    rtg.b(parcel);
+                    U(bundle);
+                    break;
+                }
+                break;
+            default:
+                switch (i) {
+                    case 1:
+                        int readInt = parcel.readInt();
+                        rtg.b(parcel);
+                        d0(readInt);
+                        break;
+                    case 2:
+                        kt ktVar = (kt) rtg.a(parcel, kt.CREATOR);
+                        String readString = parcel.readString();
+                        String readString2 = parcel.readString();
+                        boolean z = parcel.readInt() != 0;
+                        rtg.b(parcel);
+                        T(ktVar, readString, readString2, z);
+                        break;
+                    case 3:
+                        int readInt2 = parcel.readInt();
+                        rtg.b(parcel);
+                        V(readInt2);
+                        break;
+                    case 4:
+                        parcel.readString();
+                        parcel.readDouble();
+                        int i2 = rtg.a;
+                        parcel.readInt();
+                        rtg.b(parcel);
+                        g0();
+                        break;
+                    case 5:
+                        String readString3 = parcel.readString();
+                        String readString4 = parcel.readString();
+                        rtg.b(parcel);
+                        i0(readString3, readString4);
+                        break;
+                    case 6:
+                        String readString5 = parcel.readString();
+                        byte[] createByteArray = parcel.createByteArray();
+                        rtg.b(parcel);
+                        a0(readString5, createByteArray);
+                        break;
+                    case 7:
+                        int readInt3 = parcel.readInt();
+                        rtg.b(parcel);
+                        X(readInt3);
+                        break;
+                    case 8:
+                        int readInt4 = parcel.readInt();
+                        rtg.b(parcel);
+                        Z(readInt4);
+                        break;
+                    case 9:
+                        int readInt5 = parcel.readInt();
+                        rtg.b(parcel);
+                        W(readInt5);
+                        break;
+                    case 10:
+                        parcel.readString();
+                        long readLong = parcel.readLong();
+                        int readInt6 = parcel.readInt();
+                        rtg.b(parcel);
+                        f0(readInt6, readLong);
+                        break;
+                    case 11:
+                        parcel.readString();
+                        long readLong2 = parcel.readLong();
+                        rtg.b(parcel);
+                        e0(readLong2);
+                        break;
+                    case 12:
+                        pig pigVar = (pig) rtg.a(parcel, pig.CREATOR);
+                        rtg.b(parcel);
+                        Y(pigVar);
+                        break;
+                    case 13:
+                        bjg bjgVar = (bjg) rtg.a(parcel, bjg.CREATOR);
+                        rtg.b(parcel);
+                        c0(bjgVar);
+                        break;
+                    case 14:
+                        int readInt7 = parcel.readInt();
+                        rtg.b(parcel);
+                        b0(readInt7);
+                        break;
+                    case 15:
+                        int readInt8 = parcel.readInt();
+                        rtg.b(parcel);
+                        h0(readInt8);
+                        break;
+                }
+                break;
         }
-        ykg ykgVar = (ykg) obj;
-        return this.a == ykgVar.zza() && qkg.a.equals(ykgVar.zzb());
+        return true;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (qkg.a.hashCode() ^ 2041407134);
+    public abstract void d0(int i);
+
+    public abstract void e0(long j);
+
+    public abstract void f0(int i, long j);
+
+    public void g0() {
+        isg.H.b("Deprecated callback: \"onStatusReceived\"", new Object[0]);
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + qkg.a + ')';
+    public abstract void i0(String str, String str2);
+
+    public void b0(int i) {
     }
 
-    @Override // ykg
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override // ykg
-    public final qkg zzb() {
-        return qkg.a;
+    public void h0(int i) {
     }
 }

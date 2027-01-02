@@ -1,15 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import androidx.car.app.model.CarText;
+import androidx.car.app.model.ItemList;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public interface ev5 {
-    Object a(z83 z83Var);
+public final class ev5 {
+    public final ArrayList a;
+    public final int b;
+    public final qv7 c;
+    public final lv7 d;
+    public final CarText e;
 
-    Object b(hx2 hx2Var);
-
-    Object c(hu4 hu4Var, hx2 hx2Var);
-
-    to4 d();
-
-    Object e(vu4 vu4Var, hx2 hx2Var);
+    public ev5(ItemList itemList) {
+        this.b = itemList.getSelectedIndex();
+        this.c = itemList.getOnSelectedDelegate();
+        this.d = itemList.getOnItemVisibilityChangedDelegate();
+        this.e = itemList.getNoItemsMessage();
+        this.a = new ArrayList(itemList.getItems());
+    }
 }

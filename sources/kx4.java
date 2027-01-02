@@ -1,58 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class kx4 implements Cloneable {
-    public final mx4 a;
-    public mx4 b;
+import android.graphics.drawable.ColorDrawable;
+import android.view.View;
 
-    public kx4(mx4 mx4Var) {
-        this.a = mx4Var;
-        if (mx4Var.g()) {
-            qf6.j("Default instance must be immutable.");
-            throw null;
-        }
-        this.b = mx4Var.i();
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class kx4 extends wb3 {
+    public final ColorDrawable F;
+
+    public kx4(sx4 sx4Var) {
+        this.F = new ColorDrawable(sx4Var.z1);
     }
 
-    public final mx4 a() {
-        mx4 b = b();
-        b.getClass();
-        if (mx4.f(b, true)) {
-            return b;
+    @Override // wb3, lka
+    public final boolean r(z89 z89Var, a29 a29Var, int i, int i2, int i3, int i4) {
+        View view = z89Var.a;
+        if (view instanceof qx4) {
+            view.setBackground(this.F);
+            view.setTranslationZ(Math.abs(i4 - i2) / pm.M(44.0f));
         }
-        throw new egf();
+        return super.r(z89Var, a29Var, i, i2, i3, i4);
     }
 
-    public final mx4 b() {
-        boolean g = this.b.g();
-        mx4 mx4Var = this.b;
-        if (!g) {
-            return mx4Var;
-        }
-        mx4Var.getClass();
-        q19 q19Var = q19.c;
-        q19Var.getClass();
-        q19Var.a(mx4Var.getClass()).c(mx4Var);
-        mx4Var.h();
-        return this.b;
-    }
-
-    public final void c() {
-        if (this.b.g()) {
-            return;
-        }
-        mx4 i = this.a.i();
-        mx4 mx4Var = this.b;
-        q19 q19Var = q19.c;
-        q19Var.getClass();
-        q19Var.a(i.getClass()).b(i, mx4Var);
-        this.b = i;
-    }
-
-    public final Object clone() {
-        kx4 kx4Var = (kx4) this.a.c(5);
-        kx4Var.b = b();
-        return kx4Var;
+    @Override // lka
+    public final void x(z89 z89Var) {
+        z89Var.a.setTranslationZ(0.0f);
+        z89Var.a.setBackground(null);
     }
 }

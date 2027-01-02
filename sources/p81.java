@@ -1,92 +1,62 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class p81 extends mrf {
-    public o8 a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ j35 c;
-    public final /* synthetic */ e d;
-    public final /* synthetic */ ona e;
-    public final /* synthetic */ e91 f;
+public final class p81 extends FrameLayout {
+    public final cg2 a;
+    public final FrameLayout b;
+    public final TextView c;
+    public boolean d;
+    public byte e;
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ l81 h;
 
-    public p81(e91 e91Var, Context context, j35 j35Var, e eVar, ona onaVar) {
-        this.f = e91Var;
-        this.b = context;
-        this.c = j35Var;
-        this.d = eVar;
-        this.e = onaVar;
-    }
-
-    @Override // mrf
-    public final void b(View view, int i, int i2) {
-        e91 e91Var = this.f;
-        rb9 a = e91Var.a(view);
-        ArrayList arrayList = e91Var.f;
-        a.setAdapter(((c91) arrayList.get(i)).c);
-        if (((c91) arrayList.get(i)).b == 1 || ((c91) arrayList.get(i)).b == 4) {
-            view.getContext();
-            a.setLayoutManager(new va5(3));
-        } else {
-            view.getContext();
-            a.setLayoutManager(new l86());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p81(l81 l81Var, Context context, byte b) {
+        super(context);
+        this.f = b;
+        this.h = l81Var;
+        cg2 cg2Var = new cg2(21, null, context);
+        this.a = cg2Var;
+        cg2Var.setDrawBackgroundAsArc(14);
+        cg2Var.b(eve.c7, eve.a7, eve.e7);
+        View view = new View(getContext());
+        view.setOnClickListener(new x71(this, (byte) 1));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.b = frameLayout;
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 16.0f);
+        textView.setGravity(5);
+        fwe.X(textView, eve.h6, null);
+        if (md6.a0) {
+            addView(cg2Var, f2i.d(24, 24.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
+            addView(view, f2i.d(40, 40.0f, 21, 0.0f, 0.0f, 0.0f, 0.0f));
+            addView(frameLayout, f2i.d(-1, -2.0f, 0, 90.0f, 0.0f, 40.0f, 0.0f));
+            addView(textView, f2i.d(69, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
+            return;
         }
-        a.setTag(Integer.valueOf(((c91) arrayList.get(i)).b));
-        view.setTag(Integer.valueOf(((c91) arrayList.get(i)).b));
-        if (this.e != null) {
-            ((tb9) e91Var.n).K(view);
+        addView(cg2Var, f2i.d(24, 24.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
+        addView(view, f2i.d(40, 40.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(frameLayout, f2i.d(-1, -2.0f, 0, 48.0f, 0.0f, 90.0f, 0.0f));
+        addView(textView, f2i.d(69, -2.0f, 21, 0.0f, 0.0f, 21.0f, 0.0f));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.d) {
+            if (md6.a0) {
+                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth() - pm.M(48.0f), getMeasuredHeight() - 1, eve.h0);
+            } else {
+                canvas.drawLine(getMeasuredWidth() - pm.M(90.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, eve.h0);
+            }
         }
-    }
-
-    @Override // mrf
-    public final View d(int i) {
-        Context context = this.b;
-        rb9 rb9Var = new rb9(context, null);
-        j35 j35Var = this.c;
-        if (j35Var != null) {
-            j35Var.b(rb9Var);
-        }
-        ad3 ad3Var = (ad3) rb9Var.getItemAnimator();
-        ad3Var.C = false;
-        ad3Var.m = false;
-        rb9Var.setClipToPadding(false);
-        if (i != 1 && i != 4 && j35Var != null) {
-            rb9Var.setSections(false);
-        }
-        rb9Var.setCaptureSectionsDecoratorAllowed(true);
-        e91 e91Var = this.f;
-        if (i == 1) {
-            rb9Var.setPadding(pm.M(2.0f), 0, 0, e91Var.w);
-        } else {
-            rb9Var.setPadding(0, 0, 0, e91Var.w);
-        }
-        rb9Var.setOnItemClickListener(new o81(this, rb9Var));
-        rb9Var.setOnItemLongClickListener(new cg((Object) this, (Object) rb9Var, (Object) this.d, (byte) 9));
-        return this.e == null ? rb9Var : new d91(rb9Var, context);
-    }
-
-    @Override // mrf
-    public final int e() {
-        return this.f.f.size();
-    }
-
-    @Override // mrf
-    public final int f(int i) {
-        return ((c91) this.f.f.get(i)).b;
-    }
-
-    @Override // mrf
-    public final CharSequence g(int i) {
-        return ((c91) this.f.f.get(i)).a;
-    }
-
-    @Override // mrf
-    public final int h(int i) {
-        return ((c91) this.f.f.get(i)).b;
     }
 }

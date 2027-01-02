@@ -1,97 +1,80 @@
 // default package
 
-import android.util.Log;
+import java.io.IOException;
+import java.net.InetSocketAddress;
+import java.net.Socket;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import javax.net.SocketFactory;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class hma extends ajb implements vu4 {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ lma c;
+public final class hma extends Thread {
+    public final m7g a;
+    public final SocketFactory b;
+    public final InetSocketAddress c;
+    public final short d;
+    public final pe e;
+    public final pe f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ hma(lma lmaVar, hx2 hx2Var, byte b) {
-        super(2, hx2Var);
-        this.a = b;
-        this.c = lmaVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public hma(m7g m7gVar, SocketFactory socketFactory, InetSocketAddress inetSocketAddress, int i, pe peVar, pe peVar2) {
+        this.a = m7gVar;
+        this.b = socketFactory;
+        this.c = inetSocketAddress;
+        this.d = i;
+        this.e = peVar;
+        this.f = peVar2;
     }
 
-    @Override // ih0
-    public final hx2 create(Object obj, hx2 hx2Var) {
-        byte b = this.a;
-        lma lmaVar = this.c;
-        switch (b) {
-            case 0:
-                return new hma(lmaVar, hx2Var, (byte) 0);
-            default:
-                return new hma(lmaVar, hx2Var, (byte) 1);
+    public final void a(Exception exc) {
+        synchronized (this.a) {
+            if (((CountDownLatch) this.f.c).getCount() == 0) {
+                return;
+            }
+            this.a.h0(exc);
+            ((CountDownLatch) this.f.c).countDown();
         }
     }
 
-    @Override // vu4
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        fgf fgfVar = fgf.a;
-        cy2 cy2Var = (cy2) obj;
-        hx2 hx2Var = (hx2) obj2;
-        switch (b) {
+    public final void b(Socket socket) {
+        synchronized (this.a) {
+            if (((CountDownLatch) this.f.c).getCount() == 0) {
+                return;
+            }
+            this.a.i0(this, socket);
+            ((CountDownLatch) this.f.c).countDown();
         }
-        return ((hma) create(cy2Var, hx2Var)).invokeSuspend(fgfVar);
     }
 
-    @Override // ih0
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        Object obj2 = fgf.a;
-        Object obj3 = dy2.a;
-        lma lmaVar = this.c;
-        hx2 hx2Var = null;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                if (z) {
-                    if (z) {
-                        x7i.b(obj);
-                        return obj2;
-                    }
-                    une.b("call to 'resume' before 'invoke' with coroutine");
-                    return null;
-                }
-                x7i.b(obj);
-                nw3 nw3Var = new nw3((Object) lmaVar.e.getData(), (Object) new gma(lmaVar, null), (byte) 7);
-                l83 l83Var = new l83(lmaVar, (byte) 2);
-                this.b = true;
-                return nw3Var.o(l83Var, this) == obj3 ? obj3 : obj2;
-            default:
-                boolean z2 = this.b;
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        boolean z;
+        Socket socket = null;
+        try {
+            pe peVar = this.e;
+            if (peVar != null) {
+                ((CountDownLatch) peVar.c).await(peVar.b, TimeUnit.MILLISECONDS);
+            }
+            m7g m7gVar = this.a;
+            synchronized (m7gVar) {
+                z = ((Socket) m7gVar.d) != null;
+            }
+            if (z) {
+                return;
+            }
+            Socket createSocket = this.b.createSocket();
+            int i = rr9.a;
+            createSocket.connect(this.c, this.d);
+            b(createSocket);
+        } catch (Exception e) {
+            a(e);
+            if (0 != 0) {
                 try {
-                    if (!z2) {
-                        x7i.b(obj);
-                        a83 a83Var = lmaVar.e;
-                        jma jmaVar = new jma(lmaVar, hx2Var, (byte) 0);
-                        this.b = true;
-                        if (a83Var.a(jmaVar, this) == obj3) {
-                            obj2 = obj3;
-                        }
-                    } else {
-                        if (!z2) {
-                            une.b("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        x7i.b(obj);
-                    }
-                    return obj2;
-                } catch (Exception e) {
-                    Log.d("FirebaseSessions", "App backgrounded, failed to update data. Message: " + e.getMessage());
-                    gda gdaVar = lmaVar.h;
-                    if (gdaVar == null) {
-                        lv5.f("localSessionData");
-                        throw null;
-                    }
-                    lmaVar.d.getClass();
-                    lmaVar.h = gda.a(gdaVar, null, qye.a(), null, 5);
-                    return obj2;
+                    socket.close();
+                } catch (IOException unused) {
                 }
+            }
         }
     }
 }

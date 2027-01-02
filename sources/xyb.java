@@ -1,48 +1,17 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class xyb extends TLObject {
-    public String about;
-    public int active_date;
-    public float amplitude;
-    public boolean can_self_unmute;
-    public int date;
-    public int flags;
-    public int hasCameraFrame;
-    public int hasPresentationFrame;
-    public boolean hasVoice;
-    public boolean hasVoiceDelayed;
-    public boolean just_joined;
-    public long lastActiveDate;
-    public long lastRaiseHandDate;
-    public long lastSpeakTime;
-    public int lastTypingDate;
-    public long lastVisibleDate;
-    public long lastVoiceUpdateTime;
-    public boolean left;
-    public boolean min;
-    public boolean muted;
-    public boolean muted_by_you;
-    public long paid_stars_total;
-    public bnc peer;
-    public yyb presentation;
-    public String presentationEndpoint;
-    public long raise_hand_rating;
-    public boolean self;
-    public int source;
-    public boolean versioned;
-    public yyb video;
-    public String videoEndpoint;
-    public int videoIndex;
-    public boolean video_joined;
-    public int volume;
-    public boolean volume_by_admin;
+public final class xyb extends wyb {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "inputCheckPasswordEmpty";
+    }
 
-    public static xyb a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (xyb) TLObject.TLdeserialize("GroupCallParticipant", i != -341428482 ? i != 708691884 ? null : new azb() : new bzb(), inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1736378792);
     }
 }

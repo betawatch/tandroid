@@ -5,24 +5,28 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class nwd extends TLMethod {
-    public long hash;
+    public long bot_id;
+    public String public_key;
+    public String scope;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return owb.a(inputSerializedData, i, z);
+        return (wdd) TLObject.TLdeserialize("account.authorizationForm", -1389486888 != i ? null : new wdd(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "account.getDefaultBackgroundEmojis";
+        return "account.getAuthorizationForm";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1509246514);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(-1456907910);
+        outputSerializedData.writeInt64(this.bot_id);
+        outputSerializedData.writeString(this.scope);
+        outputSerializedData.writeString(this.public_key);
     }
 }

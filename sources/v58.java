@@ -1,39 +1,74 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import org.telegram.ui.m;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class v58 implements RequestDelegate {
+public final class v58 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ x68 b;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ m c;
 
-    public /* synthetic */ v58(x68 x68Var, byte b) {
+    public /* synthetic */ v58(m mVar, boolean z, byte b) {
         this.a = b;
-        this.b = x68Var;
+        this.c = mVar;
+        this.b = z;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, jxb jxbVar) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
         byte b = this.a;
-        byte b2 = 4;
-        x68 x68Var = this.b;
+        m mVar = this.c;
         switch (b) {
             case 0:
-                x68Var.getClass();
-                pm.h3(new ky7(x68Var, jxbVar, tLObject, b2));
-                break;
-            case 1:
-                x68Var.getClass();
-                pm.h3(new dr7(x68Var, jxbVar, (byte) 27));
-                break;
-            case 2:
-                x68Var.getClass();
-                pm.h3(new r58(x68Var, b2));
+                AnimatorSet animatorSet = mVar.w;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    mVar.w = null;
+                    break;
+                }
                 break;
             default:
-                pm.h3(new dr7(x68Var, tLObject, (byte) 26));
+                AnimatorSet animatorSet2 = mVar.w;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    mVar.w = null;
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = this.b;
+        m mVar = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = mVar.w;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    if (!z) {
+                        mVar.r.setVisibility(4);
+                        break;
+                    } else {
+                        mVar.n.getContentView().setVisibility(4);
+                        break;
+                    }
+                }
+                break;
+            default:
+                AnimatorSet animatorSet2 = mVar.w;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    if (!z) {
+                        mVar.s.setVisibility(4);
+                        break;
+                    } else {
+                        mVar.Y.setVisibility(4);
+                        break;
+                    }
+                }
                 break;
         }
     }

@@ -1,40 +1,54 @@
 // default package
 
-import android.content.Context;
-import android.view.MenuItem;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ArrayAdapter;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class ko4 extends ArrayAdapter {
-    public final /* synthetic */ qo4 a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class ko4 implements dt2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ko4(qo4 qo4Var, Context context) {
-        super(context, 0);
-        this.a = qo4Var;
+    public /* synthetic */ ko4(at2 at2Var, bt2 bt2Var) {
+        this.a = (byte) 3;
+        this.b = bt2Var;
     }
 
-    @Override // android.widget.ArrayAdapter, android.widget.Adapter
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        qo4 qo4Var = this.a;
-        po4 po4Var = qo4Var.q;
-        MenuItem menuItem = (MenuItem) getItem(i);
-        int width = qo4Var.I.getWidth();
-        if (view != null) {
-            int i2 = po4Var.b;
-            so4.e(view, menuItem, po4Var.e.Q.j != null);
-        } else {
-            so4 so4Var = po4Var.e.Q;
-            Context context = po4Var.d;
-            eo4 eo4Var = so4.p;
-            view = so4Var.b(context, menuItem, true, false, false);
-            int i3 = po4Var.c;
-            view.setPadding(i3, 0, i3, 0);
+    @Override // dt2
+    public final void accept(Object obj) {
+        switch (this.a) {
+            case 0:
+                lo4 lo4Var = (lo4) obj;
+                if (lo4Var == null) {
+                    lo4Var = new lo4(-3);
+                }
+                ((xy6) this.b).P(lo4Var);
+                return;
+            case 1:
+                lo4 lo4Var2 = (lo4) obj;
+                synchronized (mo4.c) {
+                    cka ckaVar = mo4.d;
+                    ArrayList arrayList = (ArrayList) ckaVar.get((String) this.b);
+                    if (arrayList == null) {
+                        return;
+                    }
+                    ckaVar.remove((String) this.b);
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        ((dt2) arrayList.get(i)).accept(lo4Var2);
+                    }
+                    return;
+                }
+            case 2:
+                ArrayList arrayList2 = new ArrayList();
+                ((uj0) ((tf0) this.b).b).d((yj0) obj, arrayList2);
+                return;
+            default:
+                ((bt2) this.b).b((yj0) obj);
+                return;
         }
-        view.setMinimumWidth(width);
-        return view;
+    }
+
+    public /* synthetic */ ko4(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

@@ -1,30 +1,13 @@
 // default package
 
-import android.animation.ValueAnimator;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public interface kcb {
+    public static final hjh E = new hjh(28);
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class kcb implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lcb b;
+    boolean i(wo4 wo4Var);
 
-    public /* synthetic */ kcb(lcb lcbVar, byte b) {
-        this.a = b;
-        this.b = lcbVar;
-    }
+    mcb r(wo4 wo4Var);
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        lcb lcbVar = this.b;
-        switch (b) {
-            case 0:
-                lcbVar.b(valueAnimator);
-                break;
-            default:
-                lcbVar.getClass();
-                lcbVar.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-        }
-    }
+    int w(wo4 wo4Var);
 }

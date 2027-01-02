@@ -1,134 +1,24 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import java.util.HashSet;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class ax5 extends rb1 {
+    public final jx5 r;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class ax5 extends FrameLayout implements tue {
-    public final wf0 a;
-    public final kpa b;
-    public final kpa c;
-    public final nd0 d;
-    public final xg2 e;
-    public rv2 f;
-    public CharSequence h;
-    public int n;
-
-    public ax5(Context context, boolean z) {
-        super(context);
-        this.d = new nd0((wue) null);
-        wf0 wf0Var = new wf0(context);
-        this.a = wf0Var;
-        wf0Var.setRoundRadius(pm.M(23.0f));
-        addView(wf0Var, g2i.d(46, 46.0f, (rf6.a0 ? 5 : 3) | 48, 13.0f, 6.0f, 13.0f, 6.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        boolean z2 = rf6.a0;
-        addView(linearLayout, g2i.d(-1, -1.0f, ws7.D1, z2 ? 0 : 72, 0.0f, z2 ? 72 : 0, 0.0f));
-        FrameLayout frameLayout = new FrameLayout(context);
-        linearLayout.addView(frameLayout, g2i.l(1.0f, 0, 58));
-        kpa kpaVar = new kpa(context);
-        this.b = kpaVar;
-        bwe.W(kpaVar, ave.A6, null);
-        kpaVar.setTypeface(pm.o());
-        kpaVar.setTextSize(15);
-        kpaVar.setGravity((rf6.a0 ? 5 : 3) | 48);
-        frameLayout.addView(kpaVar, g2i.d(-1, 20.0f, (rf6.a0 ? 5 : 3) | 48, 0.0f, 9.0f, 0.0f, 0.0f));
-        kpa kpaVar2 = new kpa(context);
-        this.c = kpaVar2;
-        kpaVar2.setTextSize(13);
-        kpaVar2.setGravity((rf6.a0 ? 5 : 3) | 48);
-        frameLayout.addView(kpaVar2, g2i.d(-1, 20.0f, (rf6.a0 ? 5 : 3) | 48, 0.0f, 33.0f, 0.0f, 0.0f));
-        if (z) {
-            xg2 xg2Var = new xg2(21, null, context);
-            this.e = xg2Var;
-            xg2Var.b(-1, ave.X5, ave.e7);
-            xg2Var.setDrawUnchecked(false);
-            xg2Var.setDrawBackgroundAsArc(3);
-            boolean z3 = rf6.a0;
-            addView(xg2Var, g2i.d(24, 24.0f, (z3 ? 5 : 3) | 48, z3 ? 0.0f : 40.0f, 32.0f, z3 ? 39.0f : 0.0f, 0.0f));
-            return;
-        }
-        this.e = null;
-        w09 w09Var = new w09(context);
-        w09Var.setText(rf6.M0(2131748816, null));
-        w09Var.setTextSize(1, 14.0f);
-        bwe.X(w09Var, ave.Bi, null);
-        w09Var.setProgressColor(ave.v0(null, ave.wi, false));
-        int i = ave.Ql;
-        rq9 e = sue.e(ave.v0(null, i, false), 16.0f);
-        xve M = bwe.M(i);
-        xve e2 = bwe.e(i);
-        w09Var.setBackground(e);
-        bwe.j(w09Var, e, M, e2, null);
-        w09Var.setPadding(pm.M(14.0f), 0, pm.M(14.0f), 0);
-        linearLayout.addView(w09Var, g2i.q(-2, 28, 0.0f, 16, 18, 0, 18, 0));
-        w09Var.setOnClickListener(new c15(this, (byte) 17));
+    public ax5(iw2 iw2Var, jx5 jx5Var) {
+        super(1, iw2Var);
+        this.r = jx5Var;
     }
 
-    public final void a(rv2 rv2Var, CharSequence charSequence) {
-        this.f = rv2Var;
-        this.h = charSequence;
-        if (rv2Var == null) {
-            return;
-        }
-        long j = rv2Var.a;
-        String str = rv2Var.i;
-        String str2 = rv2Var.j;
-        nd0 nd0Var = this.d;
-        nd0Var.j(j, str, str2, null);
-        CharSequence charSequence2 = this.h;
-        kpa kpaVar = this.b;
-        if (charSequence2 != null) {
-            kpaVar.l(charSequence2, true);
-        } else {
-            rv2 rv2Var2 = this.f;
-            kpaVar.l(uv2.m(0, rv2Var2.i, rv2Var2.j), false);
-        }
-        int i = ave.s6;
-        Integer valueOf = Integer.valueOf(i);
-        kpa kpaVar2 = this.c;
-        kpaVar2.setTag(valueOf);
-        bwe.W(kpaVar2, i, null);
-        rv2 rv2Var3 = this.f;
-        int i2 = rv2Var3.l;
-        if (i2 > 0) {
-            kpaVar2.l(rf6.G(i2, "TelegramContacts", new Object[0]), false);
-        } else {
-            kpaVar2.l((CharSequence) rv2Var3.e.get(0), false);
-        }
-        this.a.setImageDrawable(nd0Var);
+    @Override // rb1
+    public final Throwable p(jx5 jx5Var) {
+        Throwable c;
+        Object v = this.r.v();
+        return (!(v instanceof cx5) || (c = ((cx5) v).c()) == null) ? v instanceof jp2 ? ((jp2) v).a : jx5Var.getCancellationException() : c;
     }
 
-    public rv2 getContact() {
-        return this.f;
-    }
-
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override // tue
-    public final void updateColors() {
-        try {
-            int v0 = (((((((((((((ave.v0(null, ave.D7, false) * 31) + ave.v0(null, ave.I7, false)) * 31) + ave.v0(null, ave.J7, false)) * 31) + ave.v0(null, ave.K7, false)) * 31) + ave.v0(null, ave.L7, false)) * 31) + ave.v0(null, ave.M7, false)) * 31) + ave.v0(null, ave.N7, false)) * 31) + ave.v0(null, ave.O7, false);
-            if (v0 != this.n) {
-                this.n = v0;
-                wf0 wf0Var = this.a;
-                if (wf0Var != null) {
-                    wf0Var.invalidate();
-                }
-            }
-        } catch (Exception e) {
-            qe4.g(e, true);
-        }
-    }
-
-    @Override // tue
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // rb1
+    public final String y() {
+        return "AwaitContinuation";
     }
 }

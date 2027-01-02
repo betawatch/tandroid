@@ -1,28 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class jb6 {
-    public final Object a;
-    public final String b;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
 
-    public jb6(Object obj, String str) {
-        this.a = obj;
-        this.b = str;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class jb6 implements VideoSink {
+    public volatile VideoSink a;
+    public volatile int b;
+    public volatile int c;
+    public final rw5 d = new rw5(this, (byte) 10);
+    public final /* synthetic */ kb6 e;
+
+    public jb6(kb6 kb6Var) {
+        this.e = kb6Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // org.webrtc.VideoSink
+    public final void onFrame(VideoFrame videoFrame) {
+        int rotatedWidth = videoFrame.getRotatedWidth();
+        int rotatedHeight = videoFrame.getRotatedHeight();
+        if (rotatedWidth != this.b || rotatedHeight != this.c) {
+            this.b = rotatedWidth;
+            this.c = rotatedHeight;
+            pm.h3(this.d);
         }
-        if (!(obj instanceof jb6)) {
-            return false;
+        VideoSink videoSink = this.a;
+        if (videoSink != null) {
+            videoSink.onFrame(videoFrame);
         }
-        jb6 jb6Var = (jb6) obj;
-        return this.a == jb6Var.a && this.b.equals(jb6Var.b);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (System.identityHashCode(this.a) * 31);
     }
 }

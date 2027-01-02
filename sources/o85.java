@@ -1,30 +1,24 @@
 // default package
 
-import android.hardware.biometrics.BiometricPrompt;
-import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
+import android.content.Context;
+import android.view.View;
+import android.widget.ScrollView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class o85 extends BiometricPrompt$AuthenticationCallback {
-    public final /* synthetic */ q85 a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class o85 extends ScrollView {
+    public final /* synthetic */ short a;
 
-    public o85(q85 q85Var) {
-        this.a = q85Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public o85(Context context, int i) {
+        super(context);
+        this.a = i;
     }
 
-    public final void onAuthenticationError(int i, CharSequence charSequence) {
-        q85 q85Var = this.a;
-        if (!q85Var.f() || q85Var.f) {
-            return;
-        }
-        if (i == 10 || i == 5) {
-            q85Var.c("AUTH_CANCELED");
-        } else {
-            q85Var.a();
-        }
-    }
-
-    public final void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult authenticationResult) {
-        this.a.c(null);
+    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), pm.M(this.a)), TLObject.FLAG_31));
     }
 }

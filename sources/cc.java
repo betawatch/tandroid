@@ -13,10 +13,10 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class cc extends FrameLayout {
-    public final wue a;
+    public final ave a;
     public final ImageView b;
     public final FrameLayout.LayoutParams c;
     public final FrameLayout.LayoutParams d;
@@ -24,62 +24,62 @@ public final class cc extends FrameLayout {
     public final TextView f;
     public final TextView h;
 
-    public cc(Context context, wue wueVar) {
+    public cc(Context context, ave aveVar) {
         super(context);
-        this.a = wueVar;
+        this.a = aveVar;
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
         imageView.setColorFilter(new PorterDuffColorFilter(-1, mode));
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
-        FrameLayout.LayoutParams d = g2i.d(28, 28.0f, 51, 17.0f, 14.33f, 0.0f, 0.0f);
+        FrameLayout.LayoutParams d = f2i.d(28, 28.0f, 51, 17.0f, 14.33f, 0.0f, 0.0f);
         this.c = d;
         addView(imageView, d);
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        FrameLayout.LayoutParams d2 = g2i.d(-1, -2.0f, 55, 62.0f, 10.0f, 40.0f, 8.66f);
+        FrameLayout.LayoutParams d2 = f2i.d(-1, -2.0f, 55, 62.0f, 10.0f, 40.0f, 8.66f);
         this.d = d2;
         addView(linearLayout, d2);
         TextView textView = new TextView(context);
         this.e = textView;
-        qp8.w(textView, 1, 15.0f);
-        bwe.X(textView, ave.A6, wueVar);
-        TextView l = dd8.l(linearLayout, textView, g2i.t(-1, -2, 55, 0, 0, 0, 0), context);
-        this.f = l;
-        l.setTextSize(1, 14.0f);
-        bwe.X(l, ave.t6, wueVar);
-        linearLayout.addView(l, g2i.t(-1, -2, 55, 0, 3, 0, 0));
+        qm8.w(textView, 1, 15.0f);
+        fwe.X(textView, eve.A6, aveVar);
+        TextView i = dja.i(linearLayout, textView, f2i.t(-1, -2, 55, 0, 0, 0, 0), context);
+        this.f = i;
+        i.setTextSize(1, 14.0f);
+        fwe.X(i, eve.t6, aveVar);
+        linearLayout.addView(i, f2i.t(-1, -2, 55, 0, 3, 0, 0));
         ImageView imageView2 = new ImageView(context);
-        bwe.s(imageView2, ave.G6, wueVar, mode);
+        fwe.s(imageView2, eve.G6, aveVar, mode);
         imageView2.setImageResource(R.drawable.msg_arrowright);
         imageView2.setScaleType(scaleType);
-        addView(imageView2, g2i.d(24, 24.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
+        addView(imageView2, f2i.d(24, 24.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.h = textView2;
         textView2.setTextColor(-1);
         int M = pm.M(4.0f);
-        int i = ave.dk;
-        ShapeDrawable Z = ave.Z(M, ave.u0(i, wueVar));
-        xve M2 = bwe.M(i);
+        int i2 = eve.dk;
+        ShapeDrawable Z = eve.Z(M, eve.u0(i2, aveVar));
+        bwe M2 = fwe.M(i2);
         textView2.setBackground(Z);
-        bwe.j(textView2, Z, M2, null, wueVar);
+        fwe.j(textView2, Z, M2, null, aveVar);
         textView2.setTextSize(1, 13.0f);
         textView2.setTypeface(pm.o());
         textView2.setPadding(pm.M(5.0f), 0, pm.M(4.0f), 0);
         textView2.setGravity(17);
         textView2.setVisibility(8);
-        addView(textView2, g2i.d(-2, 18.0f, 21, 0.0f, 0.0f, 35.33f, 0.0f));
+        addView(textView2, f2i.d(-2, 18.0f, 21, 0.0f, 0.0f, 35.33f, 0.0f));
     }
 
     public final void a(int i, int i2, CharSequence charSequence, CharSequence charSequence2) {
         ImageView imageView = this.b;
         imageView.setImageResource(i2);
-        ShapeDrawable Z = ave.Z(pm.M(9.0f), i);
-        int i3 = ave.dk;
-        wue wueVar = this.a;
-        if (i == ave.u0(i3, wueVar)) {
-            bwe.B(imageView, Z, bwe.M(i3), wueVar);
+        ShapeDrawable Z = eve.Z(pm.M(9.0f), i);
+        int i3 = eve.dk;
+        ave aveVar = this.a;
+        if (i == eve.u0(i3, aveVar)) {
+            fwe.B(imageView, Z, fwe.M(i3), aveVar);
         } else {
             imageView.setBackground(Z);
         }

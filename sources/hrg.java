@@ -1,47 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class hrg {
-    public static final xt2 a = new xt2("NO_THREAD_ELEMENTS", (byte) 4);
-    public static final gn2 b = new gn2(6);
-    public static final gn2 c = new gn2(7);
-    public static final gn2 d = new gn2(8);
+public final class hrg extends zqg {
+    public final nz8 a;
 
-    public static final void a(ux2 ux2Var, Object obj) {
-        if (obj != a) {
-            if (!(obj instanceof aye)) {
-                ux2Var.fold(null, c).getClass();
-                v8f.e();
-                return;
-            }
-            qx2[] qx2VarArr = ((aye) obj).b;
-            int length = qx2VarArr.length - 1;
-            if (length < 0) {
-                return;
-            }
-            qx2 qx2Var = qx2VarArr[length];
-            throw null;
-        }
+    public hrg(nz8 nz8Var) {
+        this.a = nz8Var;
     }
 
-    public static final Object b(ux2 ux2Var) {
-        Object fold = ux2Var.fold(0, b);
-        fold.getClass();
-        return fold;
+    @Override // zqg
+    public final Object a() {
+        return this.a;
     }
 
-    public static final Object c(ux2 ux2Var, Object obj) {
-        if (obj == null) {
-            obj = b(ux2Var);
+    @Override // zqg
+    public final boolean b() {
+        return true;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof hrg) {
+            return this.a.equals(((hrg) obj).a);
         }
-        if (obj == 0) {
-            return a;
-        }
-        if (obj instanceof Integer) {
-            return ux2Var.fold(new aye(((Number) obj).intValue(), ux2Var), d);
-        }
-        v8f.e();
-        return null;
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() + 1502476572;
+    }
+
+    public final String toString() {
+        return tm6.p("Optional.of(", this.a.toString(), ")");
     }
 }

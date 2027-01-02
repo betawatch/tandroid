@@ -1,24 +1,33 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class kwc extends jwc {
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "starGiftAttributeIdBackdrop";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.backdrop_id = inputSerializedData.readInt32(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(520210263);
-        outputSerializedData.writeInt32(this.backdrop_id);
+public abstract class kwc extends TLObject {
+    public static kwc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject nwcVar;
+        switch (i) {
+            case -822614104:
+                nwcVar = new nwc();
+                break;
+            case -607231095:
+                nwcVar = new pwc();
+                break;
+            case -259174037:
+                nwcVar = new owc();
+                break;
+            case 910391095:
+                nwcVar = new lwc();
+                break;
+            case 2029777832:
+                nwcVar = new mwc();
+                break;
+            default:
+                nwcVar = null;
+                break;
+        }
+        return (kwc) TLObject.TLdeserialize("StarGiftAttributeRarity", nwcVar, inputSerializedData, i, z);
     }
 }

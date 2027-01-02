@@ -1,26 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class eo5 {
-    public final zue a;
-    public final int b;
-    public final boolean c;
-    public final boolean d;
-    public boolean e;
-    public gi h;
-    public ru1 i;
-    public ru1 j;
-    public dig k;
-    public uu1 m;
-    public boolean f = true;
-    public boolean g = true;
-    public short l = 200;
+import java.util.ArrayList;
 
-    public eo5(zue zueVar, int i, boolean z, boolean z2) {
-        this.a = zueVar;
-        this.b = i;
-        this.c = z;
-        this.d = z2;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class eo5 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
+
+    public /* synthetic */ eo5(int i, String str, boolean z) {
+        this.c = i;
+        this.b = str;
+        this.d = z;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        int i = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                jq7.f(i).k(jq7.X1, str, Boolean.valueOf(z));
+                break;
+            default:
+                i9g i9gVar = (i9g) l9g.a.get(str);
+                if (i9gVar != null && i9gVar.v != null) {
+                    if (!l9g.g.contains(i9gVar)) {
+                        i9gVar.M = i;
+                        i9gVar.N = z;
+                        ArrayList arrayList = l9g.f;
+                        arrayList.remove(i9gVar);
+                        arrayList.add(i9gVar);
+                        l9g.o();
+                        break;
+                    } else {
+                        i9gVar.M = i;
+                        i9gVar.v.m(i);
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    public /* synthetic */ eo5(String str, int i, boolean z) {
+        this.b = str;
+        this.c = i;
+        this.d = z;
     }
 }

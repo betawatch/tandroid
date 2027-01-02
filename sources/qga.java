@@ -1,177 +1,128 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.util.SparseArray;
+import android.view.View;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class qga extends tga {
-    public final /* synthetic */ byte f;
-    public final /* synthetic */ uga g;
+public abstract class qga extends dga {
+    public TextPaint n3;
+    public StaticLayout o3;
+    public float p3;
+    public float q3;
+    public hm6 r3;
+    public f95 s3;
+    public j95 t3;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ qga(uga ugaVar, byte b, boolean z) {
-        super(0);
-        this.f = b;
-        this.g = ugaVar;
-    }
-
-    @Override // tga
-    public final void a() {
-        byte b = this.f;
-        uga ugaVar = this.g;
-        switch (b) {
-            case 0:
-                kga kgaVar = ugaVar.h;
-                double atan2 = Math.atan2(kgaVar.c - kgaVar.j, kgaVar.b - kgaVar.i) + 3.141592653589793d;
-                kga kgaVar2 = ugaVar.h;
-                double d = kgaVar2.k / 5.5f;
-                float cos = kgaVar2.b + ((float) (Math.cos(atan2) * d));
-                float sin = ugaVar.h.c + ((float) (Math.sin(atan2) * d));
-                this.d = cos;
-                this.e = sin;
-                break;
-            case 1:
-                kga kgaVar3 = ugaVar.h;
-                float f = kgaVar3.b + kgaVar3.d;
-                float f2 = kgaVar3.c;
-                this.d = f;
-                this.e = f2;
-                break;
-            case 2:
-                kga kgaVar4 = ugaVar.h;
-                float min = Math.min(kgaVar4.d, kgaVar4.e);
-                kga kgaVar5 = ugaVar.h;
-                float f3 = (0.95105654f * min) + kgaVar5.b;
-                float f4 = ((-0.309017f) * min) + kgaVar5.c;
-                this.d = f3;
-                this.e = f4;
-                break;
-            case 3:
-                kga kgaVar6 = ugaVar.h;
-                float f5 = kgaVar6.b;
-                float abs = kgaVar6.c - Math.abs(kgaVar6.e);
-                this.d = f5;
-                this.e = abs;
-                break;
-            case 4:
-                kga kgaVar7 = ugaVar.h;
-                float f6 = kgaVar7.i;
-                float f7 = kgaVar7.j;
-                kgaVar7.i = f6;
-                kgaVar7.j = f7;
-                this.d = f6;
-                this.e = f7;
-                break;
-            default:
-                kga kgaVar8 = ugaVar.h;
-                this.d = kgaVar8.b;
-                this.e = kgaVar8.c;
-                break;
-        }
-    }
-
-    @Override // tga
-    public final void b(float f, float f2) {
-        byte b = this.f;
-        int i = 0;
-        uga ugaVar = this.g;
-        switch (b) {
-            case 0:
-                kga kgaVar = ugaVar.h;
-                double atan2 = Math.atan2(kgaVar.c - kgaVar.j, kgaVar.b - kgaVar.i) + 1.5707963267948966d;
-                kga kgaVar2 = ugaVar.h;
-                float a = (n3i.a(kgaVar2.b, kgaVar2.c, kgaVar2.i, kgaVar2.j) * 5.5f) / 2.0f;
-                kga kgaVar3 = ugaVar.h;
-                float f3 = kgaVar3.b;
-                float f4 = kgaVar3.c;
-                ugaVar.getClass();
-                kgaVar3.k = Math.min(a, Math.max(100.0f, (-((float) ((Math.cos(atan2) * (f4 - f2)) - (Math.sin(atan2) * (f3 - f))))) * 5.5f));
-                a();
-                return;
-            case 1:
-                this.d = f;
-                this.e = f2;
-                kga kgaVar4 = ugaVar.h;
-                float a2 = n3i.a(kgaVar4.b, kgaVar4.c, f, f2);
-                kgaVar4.e = a2;
-                kgaVar4.d = a2;
-                return;
-            case 2:
-                kga kgaVar5 = ugaVar.h;
-                float a3 = n3i.a(kgaVar5.b, kgaVar5.c, f, f2);
-                kgaVar5.e = a3;
-                kgaVar5.d = a3;
-                ugaVar.h.h = (float) ((((float) Math.atan2(r0.c - f2, f - r0.b)) - 0.3141592653589793d) + r0.h);
-                a();
-                return;
-            case 3:
-                ugaVar.h.h = (float) ((((float) Math.atan2(r12.c - f2, f - r12.b)) - 1.5707963267948966d) + r12.h);
-                while (i < ugaVar.m.size()) {
-                    tga tgaVar = (tga) ugaVar.m.get(i);
-                    if (tgaVar instanceof sga) {
-                        tgaVar.a();
-                    }
-                    i++;
-                }
-                return;
-            case 4:
-                kga kgaVar6 = ugaVar.h;
-                kgaVar6.i = f;
-                kgaVar6.j = f2;
-                this.d = f;
-                this.e = f2;
-                float f5 = kgaVar6.c;
-                float f6 = kgaVar6.e;
-                float f7 = f5 - f6;
-                if (f2 > f7 && f2 < f5 + f6) {
-                    float f8 = kgaVar6.b;
-                    if (f <= f8) {
-                        float f9 = f8 - kgaVar6.d;
-                        if (f > f9) {
-                            this.d = f9;
-                            f = f9;
-                        }
-                    }
-                    if (f > f5) {
-                        float f10 = f8 + kgaVar6.d;
-                        if (f < f10) {
-                            this.d = f10;
-                            f = f10;
-                        }
-                    }
-                }
-                float f11 = kgaVar6.b;
-                float f12 = kgaVar6.d;
-                if (f > f11 - f12 && f < f11 + f12) {
-                    if (f2 <= f5 && f2 > f7) {
-                        this.e = f7;
-                        f2 = f7;
-                    } else if (f2 > f5) {
-                        float f13 = f5 + f6;
-                        if (f2 < f13) {
-                            this.e = f13;
-                            f2 = f13;
-                        }
-                    }
-                }
-                kgaVar6.i = f;
-                kgaVar6.j = f2;
-                return;
-        }
-        while (i < ugaVar.m.size()) {
-            tga tgaVar2 = (tga) ugaVar.m.get(i);
-            if (tgaVar2 != this) {
-                tgaVar2.a();
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void J1(View view) {
+        if (view instanceof c95) {
+            f95 f95Var = this.s3;
+            if (f95Var == null || !f95Var.g()) {
+                ((c95) view).a(1.0f, 1.0f);
+            } else if (view.getWidth() > 0) {
+                ((c95) view).a(this.s3.c.B / view.getWidth(), 1.0f);
             }
-            i++;
         }
-        kga kgaVar7 = ugaVar.h;
-        kgaVar7.b = f;
-        kgaVar7.c = f2;
-        this.d = f;
-        this.e = f2;
     }
 
-    public /* synthetic */ qga(uga ugaVar, byte b) {
-        this.f = b;
-        this.g = ugaVar;
+    public final void K1() {
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            J1(getChildAt(i));
+        }
+    }
+
+    @Override // a89
+    public final void Q0(Canvas canvas, RectF rectF, long j) {
+        f95 f95Var = this.s3;
+        if (f95Var == null || !f95Var.g()) {
+            super.Q0(canvas, rectF, j);
+            return;
+        }
+        int itemDecorationCount = getItemDecorationCount();
+        for (int i = 0; i < itemDecorationCount; i++) {
+            Object b0 = b0(i);
+            if (b0 instanceof jk5) {
+                ((jk5) b0).e(canvas, rectF);
+            }
+        }
+        this.t3.a(canvas, rectF, j);
+    }
+
+    @Override // a89, jk5
+    public final void b(lcb lcbVar, RectF rectF) {
+        f95 f95Var = this.s3;
+        if (f95Var == null || !f95Var.g()) {
+            super.b(lcbVar, rectF);
+        } else {
+            lcbVar.b = true;
+        }
+    }
+
+    @Override // a89, android.view.ViewGroup, android.view.View
+    public void dispatchDraw(Canvas canvas) {
+        SparseArray<Float> messageAlphaEnter = getMessageAlphaEnter();
+        for (int i = 0; i < getChildCount(); i++) {
+            View childAt = getChildAt(i);
+            int S = yga.S(childAt);
+            float f = 1.0f;
+            if (S != 0 && messageAlphaEnter != null && messageAlphaEnter.get(S, null) != null) {
+                f = messageAlphaEnter.get(S, Float.valueOf(1.0f)).floatValue();
+            }
+            if (childAt instanceof bha) {
+                bha bhaVar = (bha) childAt;
+                I1(bhaVar);
+                if (bhaVar.w != f) {
+                    bhaVar.w = f;
+                    bhaVar.invalidate();
+                }
+            } else if (childAt instanceof aea) {
+                ((aea) childAt).setEnterAnimationAlpha(f);
+            } else if (childAt instanceof wda) {
+                ((wda) childAt).setEnterAnimationAlpha(f);
+            }
+        }
+        super.dispatchDraw(canvas);
+        j95 j95Var = this.t3;
+        if (j95Var != null) {
+            j95Var.a(canvas, null, getDrawingTime());
+        }
+    }
+
+    @Override // a89, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        j95 j95Var = this.t3;
+        if (j95Var == null || j95Var.d || !j95Var.b.g() || !(view.getLayoutParams() instanceof l89)) {
+            return super.drawChild(canvas, view, j);
+        }
+        return false;
+    }
+
+    public SparseArray<Float> getMessageAlphaEnter() {
+        return null;
+    }
+
+    @Override // a89, androidx.recyclerview.widget.RecyclerView
+    public final void k0(View view) {
+        super.k0(view);
+        J1(view);
+    }
+
+    @Override // a89, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        f95 f95Var = this.s3;
+        if (f95Var != null) {
+            f95Var.i();
+        }
+        K1();
+    }
+
+    public void I1(bha bhaVar) {
     }
 }

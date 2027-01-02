@@ -1,45 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class fm8 {
-    public final double a;
-    public final double b;
-    public final double c;
-    public boolean d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class fm8 implements w63 {
+    public final w63 a;
 
-    public fm8(double d, double d2, double d3, int i) {
-        this.a = d;
-        this.b = d2;
-        this.c = d3;
-        this.d = true;
+    public fm8(w63 w63Var) {
+        this.a = w63Var;
     }
 
-    public final float a(fm8 fm8Var) {
-        return (float) Math.sqrt(Math.pow(this.c - fm8Var.c, 2.0d) + Math.pow(this.b - fm8Var.b, 2.0d) + Math.pow(this.a - fm8Var.a, 2.0d));
+    @Override // w63
+    public final Object a(bt4 bt4Var, jw2 jw2Var) {
+        return this.a.a(new em8(bt4Var, null, (byte) 0), jw2Var);
     }
 
-    public final fm8 b(fm8 fm8Var) {
-        return new fm8((this.a + fm8Var.a) * 0.5d, (this.b + fm8Var.b) * 0.5d, (this.c + fm8Var.c) * 0.5d);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof fm8)) {
-            return false;
-        }
-        fm8 fm8Var = (fm8) obj;
-        return this.a == fm8Var.a && this.b == fm8Var.b && this.c == fm8Var.c;
-    }
-
-    public fm8(double d, double d2, double d3) {
-        this.a = d;
-        this.b = d2;
-        this.c = d3;
+    @Override // w63
+    public final zm4 getData() {
+        return this.a.getData();
     }
 }

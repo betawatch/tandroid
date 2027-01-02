@@ -1,185 +1,409 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.content.Context;
-import android.content.Intent;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Point;
-import android.view.MotionEvent;
-import android.view.ViewConfiguration;
-import android.view.ViewParent;
+import android.graphics.Rect;
+import android.graphics.SurfaceTexture;
+import android.os.SystemClock;
+import android.view.View;
 import android.view.WindowManager;
-import android.widget.FrameLayout;
-import org.telegram.messenger.a;
+import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class cuf extends FrameLayout {
-    public static final /* synthetic */ int h = 0;
-    public final float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public final /* synthetic */ duf f;
+public final class cuf implements yg8 {
+    public static cuf h;
+    public bh8 a;
+    public ma1 b;
+    public long c;
+    public boolean d;
+    public final wq9 e = new wq9(this, 25);
+    public boolean f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cuf(duf dufVar, Context context) {
-        super(context);
-        this.f = dufVar;
-        this.a = ViewConfiguration.get(context).getScaledTouchSlop();
-        setOutlineProvider(new jk((byte) 25));
-        setClipToOutline(true);
+    /* JADX WARN: Type inference failed for: r5v1 */
+    /* JADX WARN: Type inference failed for: r5v2, types: [boolean, byte] */
+    /* JADX WARN: Type inference failed for: r5v3 */
+    public static void c() {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        boolean z = (ktf.p1 == null && buf.d() == null) ? false : true;
+        if (sharedInstance == null || !z) {
+            cuf cufVar = h;
+            if (cufVar != null) {
+                h = null;
+                bh8 bh8Var = cufVar.a;
+                if (bh8Var != null) {
+                    cufVar.a = null;
+                    bh8Var.h();
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        cuf cufVar2 = h;
+        if (cufVar2 == null) {
+            cufVar2 = new cuf();
+            h = cufVar2;
+        }
+        bh8 bh8Var2 = cufVar2.a;
+        if (bh8Var2 == null || !bh8Var2.f()) {
+            cufVar2.a = cc3.b().i(cufVar2);
+        }
+        bh8 bh8Var3 = cufVar2.a;
+        if (bh8Var3.c == 2) {
+            bh8Var3.e();
+            return;
+        }
+        buf d = ktf.p1 == null ? buf.d() : null;
+        bh8 bh8Var4 = cufVar2.a;
+        ?? r5 = d != null ? 1 : 0;
+        boolean z2 = d != null && d.e;
+        byte b = bh8Var4.c;
+        if (b != 3) {
+            bh8Var4.g = r5;
+            bh8Var4.h = z2;
+            if (b == 2) {
+                bh8Var4.d = r5;
+            } else {
+                bh8Var4.c = r5;
+            }
+            bh8Var4.b.c();
+        }
+        cufVar2.a.e();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        duf dufVar = this.f;
-        hvf hvfVar = dufVar.r;
-        hvf hvfVar2 = dufVar.s;
-        hvfVar.setPivotX(hvfVar2.getMeasuredWidth());
-        hvfVar.setPivotY(hvfVar2.getMeasuredHeight());
-        hvfVar.setTranslationX((1.0f / getScaleX()) * (-pm.M(4.0f)) * dufVar.w);
-        hvfVar.setTranslationY((1.0f / getScaleY()) * (-pm.M(4.0f)) * dufVar.w);
-        hvfVar.setRoundCorners((1.0f / getScaleY()) * pm.M(8.0f) * dufVar.w);
-        hvfVar.setScaleX(((1.0f - dufVar.w) * 0.6f) + 0.4f);
-        hvfVar.setScaleY(((1.0f - dufVar.w) * 0.6f) + 0.4f);
-        hvfVar.setAlpha(Math.min(1.0f, 1.0f - dufVar.w));
-        super.dispatchDraw(canvas);
+    @Override // yg8
+    public final void C(Rect rect) {
+        rect.setEmpty();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.b = pm.M(16.0f);
-        this.c = pm.M(16.0f);
-        this.d = pm.M(60.0f);
-        this.e = pm.M(16.0f);
+    @Override // yg8
+    public final View D(LaunchActivity launchActivity) {
+        return new ma1(launchActivity);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0029, code lost:
-    
-        if (r4 != 3) goto L61;
-     */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        duf dufVar = this.f;
-        if (duf.W || duf.X == null) {
-            return false;
+    @Override // yg8
+    public final void E(View view) {
+        pm.r(this.e);
+        if (this.b == view) {
+            this.b = null;
         }
-        pm.r(dufVar.R);
-        float rawX = motionEvent.getRawX();
-        float rawY = motionEvent.getRawY();
-        ViewParent parent = getParent();
-        int action = motionEvent.getAction();
-        if (action != 0) {
-            if (action != 1) {
-                if (action == 2) {
-                    duf dufVar2 = this.f;
-                    float f = rawX - dufVar2.M;
-                    float f2 = rawY - dufVar2.N;
-                    if (!dufVar2.O) {
-                        float f3 = (f2 * f2) + (f * f);
-                        float f4 = this.a;
-                        if (f3 > f4 * f4) {
-                            if (parent != null) {
-                                parent.requestDisallowInterceptTouchEvent(true);
-                            }
-                            dufVar2 = this.f;
-                            dufVar2.O = true;
-                            dufVar2.M = rawX;
-                            dufVar2.N = rawY;
-                            f = 0.0f;
-                            f2 = 0.0f;
-                        }
-                    }
-                    if (dufVar2.O) {
-                        WindowManager.LayoutParams layoutParams = dufVar2.d;
-                        layoutParams.x = (int) (layoutParams.x + f);
-                        layoutParams.y = (int) (layoutParams.y + f2);
-                        dufVar2.M = rawX;
-                        dufVar2.N = rawY;
-                        pm.S3(dufVar2.c, dufVar2.a, layoutParams);
-                        return true;
-                    }
-                }
-            }
-            AnimatorSet animatorSet = this.f.S;
-            if (animatorSet != null) {
-                animatorSet.cancel();
-            }
-            if (motionEvent.getAction() == 1 && !this.f.O && System.currentTimeMillis() - this.f.P < 150) {
-                Context context = getContext();
-                if (context instanceof LaunchActivity) {
-                    if (a.x) {
-                        Intent intent = new Intent(context, (Class<?>) LaunchActivity.class);
-                        intent.setAction("voip");
-                        context.startActivity(intent);
-                    } else {
-                        mtf.n((Activity) context, this.f.Q);
-                    }
-                }
-                this.f.O = false;
-                return false;
-            }
-            if (parent != null) {
-                parent.requestDisallowInterceptTouchEvent(false);
-                Point point = pm.q;
-                int i = point.x;
-                int i2 = point.y + duf.Z;
-                float f5 = this.d;
-                float f6 = this.e;
-                duf dufVar3 = this.f;
-                float left = dufVar3.b.getLeft() + dufVar3.d.x;
-                float measuredWidth = this.f.b.getMeasuredWidth() + left;
-                duf dufVar4 = this.f;
-                float top = dufVar4.b.getTop() + dufVar4.d.y;
-                float measuredHeight = this.f.b.getMeasuredHeight() + top;
-                this.f.S = new AnimatorSet();
-                float f7 = this.b;
-                if (left < f7) {
-                    duf dufVar5 = this.f;
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(dufVar5.d.x, f7 - dufVar5.b.getLeft());
-                    ofFloat.addUpdateListener(this.f.T);
-                    this.f.S.playTogether(ofFloat);
-                } else if (measuredWidth > i - this.c) {
-                    duf dufVar6 = this.f;
-                    ValueAnimator ofFloat2 = ValueAnimator.ofFloat(dufVar6.d.x, (i - dufVar6.b.getRight()) - this.c);
-                    ofFloat2.addUpdateListener(this.f.T);
-                    this.f.S.playTogether(ofFloat2);
-                }
-                if (top < f5) {
-                    duf dufVar7 = this.f;
-                    ValueAnimator ofFloat3 = ValueAnimator.ofFloat(dufVar7.d.y, f5 - dufVar7.b.getTop());
-                    ofFloat3.addUpdateListener(this.f.U);
-                    this.f.S.playTogether(ofFloat3);
-                } else if (measuredHeight > i2 - f6) {
-                    duf dufVar8 = this.f;
-                    ValueAnimator ofFloat4 = ValueAnimator.ofFloat(dufVar8.d.y, (i2 - dufVar8.b.getMeasuredHeight()) - f6);
-                    ofFloat4.addUpdateListener(this.f.U);
-                    this.f.S.playTogether(ofFloat4);
-                }
-                this.f.S.setDuration(150L).setInterpolator(t43.f);
-                this.f.S.start();
-            }
-            this.f.O = false;
-            duf.X.getClass();
-            return true;
+        ma1 ma1Var = (ma1) view;
+        ma1Var.f.b();
+        ma1Var.a.d.e();
+    }
+
+    @Override // yg8
+    public final boolean F() {
+        return false;
+    }
+
+    @Override // yg8
+    public final void G(View view) {
+        ma1 ma1Var;
+        ktf ktfVar = ktf.p1;
+        if (ktfVar == null || (ma1Var = this.b) != view || this.f) {
+            return;
         }
-        duf dufVar9 = this.f;
-        dufVar9.M = rawX;
-        dufVar9.N = rawY;
-        dufVar9.P = System.currentTimeMillis();
-        AnimatorSet animatorSet2 = this.f.S;
-        if (animatorSet2 != null) {
-            animatorSet2.cancel();
+        this.f = true;
+        ma1Var.getClass();
+        ma1Var.r = SystemClock.elapsedRealtime();
+        ma1Var.b();
+        ktfVar.n1 = this.b.a;
+        ktfVar.o1 = true;
+        ktfVar.y();
+        try {
+            ((WindowManager) ktfVar.b.getSystemService("window")).removeView(ktfVar.x0);
+        } catch (Exception e) {
+            xc4.g(e, true);
         }
+    }
+
+    @Override // yg8
+    public final View H() {
+        return null;
+    }
+
+    @Override // yg8
+    public final boolean K() {
+        ktf ktfVar = ktf.p1;
+        return ktfVar != null && ktfVar.g0.isAttachedToWindow();
+    }
+
+    @Override // yg8
+    public final int M() {
+        return 0;
+    }
+
+    @Override // yg8
+    public final int Q() {
+        int i;
+        if (!ma1.a(VoIPService.getSharedInstance())) {
+            return 1;
+        }
+        hue a = a();
+        if (a == null || (i = a.e) <= 0) {
+            return 9;
+        }
+        return i;
+    }
+
+    @Override // yg8
+    public final boolean S() {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        return (sharedInstance == null || sharedInstance.isHangingUp() || sharedInstance.getCallState() == 11 || sharedInstance.getCallState() == 10) ? false : true;
+    }
+
+    @Override // yg8
+    public final boolean T() {
+        return false;
+    }
+
+    @Override // yg8
+    public final ti8 V() {
+        return null;
+    }
+
+    @Override // yg8
+    public final boolean W() {
+        return false;
+    }
+
+    @Override // yg8
+    public final void X() {
+        this.a = null;
+        if (h == this) {
+            h = null;
+        }
+        ktf ktfVar = ktf.p1;
+        if (ktfVar != null) {
+            ktfVar.J0 = true;
+            ktfVar.g0.d.e();
+            ktfVar.h0.d.e();
+            ktfVar.f0.e();
+            ktfVar.b();
+            ktfVar.x0.d();
+            ktf.p1 = null;
+            c();
+        }
+        buf.b();
+    }
+
+    public final hue a() {
+        fvf fvfVar;
+        ma1 ma1Var = this.b;
+        if (ma1Var != null) {
+            evf evfVar = ma1Var.a.d;
+            if (evfVar.e > 0) {
+                return evfVar;
+            }
+        }
+        ktf ktfVar = ktf.p1;
+        if (ktfVar != null && (fvfVar = ktfVar.g0) != null) {
+            return fvfVar.d;
+        }
+        buf d = buf.d();
+        if (d != null) {
+            return d.s.d;
+        }
+        return null;
+    }
+
+    @Override // yg8
+    public final void a0(View view) {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        n5h.a = (sharedInstance == null || sharedInstance.getVideoState(false) == 0) ? false : true;
+        ma1 ma1Var = (ma1) view;
+        this.b = ma1Var;
+        ma1Var.b();
+        this.c = n5h.c();
+        this.d = ma1.a(VoIPService.getSharedInstance());
+        wq9 wq9Var = this.e;
+        pm.r(wq9Var);
+        pm.i3(wq9Var, 500L);
+        this.f = false;
+        if (ktf.p1 != null || buf.d() == null) {
+            return;
+        }
+        buf d = buf.d();
+        fvf fvfVar = this.b.a;
+        d.getClass();
+        VoIPService sharedInstance2 = VoIPService.getSharedInstance();
+        if (sharedInstance2 != null) {
+            sharedInstance2.setSinks(d.r.d, fvfVar.d);
+        }
+        try {
+            d.c.removeView(d.a);
+        } catch (Exception e) {
+            xc4.g(e, true);
+        }
+    }
+
+    @Override // yg8
+    public final int f0() {
+        int i;
+        if (!ma1.a(VoIPService.getSharedInstance())) {
+            return 1;
+        }
+        hue a = a();
+        if (a == null || (i = a.f) <= 0) {
+            return 16;
+        }
+        return i;
+    }
+
+    @Override // yg8
+    public final ko9 g0() {
+        return null;
+    }
+
+    @Override // yg8
+    public final long getDuration() {
+        return 0L;
+    }
+
+    @Override // yg8
+    public final float h0() {
+        return 0.0f;
+    }
+
+    @Override // yg8
+    public final boolean j() {
         return true;
+    }
+
+    @Override // yg8
+    public final void j0(int i, ArrayList arrayList) {
+        n5h.a(i, arrayList, false);
+    }
+
+    @Override // yg8
+    public final long l() {
+        return 0L;
+    }
+
+    @Override // yg8
+    public final void p(View view) {
+        n5h.a = false;
+        pm.r(this.e);
+        this.b = null;
+        ktf ktfVar = ktf.p1;
+        if (ktfVar != null) {
+            try {
+                if (ktfVar.x0.getParent() == null) {
+                    WindowManager windowManager = (WindowManager) ktfVar.b.getSystemService("window");
+                    ftf ftfVar = ktfVar.x0;
+                    ftfVar.getClass();
+                    windowManager.addView(ftfVar, ovf.a());
+                }
+            } catch (Exception e) {
+                xc4.g(e, true);
+            }
+            ktfVar.o1 = false;
+            ktfVar.n1 = null;
+            ktfVar.y();
+            ktfVar.x0.invalidate();
+            return;
+        }
+        if (buf.d() != null) {
+            buf d = buf.d();
+            sz9 sz9Var = d.a;
+            try {
+                if (sz9Var.getParent() == null) {
+                    d.c.addView(sz9Var, d.d);
+                }
+            } catch (Exception e2) {
+                xc4.g(e2, true);
+            }
+            VoIPService sharedInstance = VoIPService.getSharedInstance();
+            if (sharedInstance != null) {
+                sharedInstance.setSinks(d.r.d, d.s.d);
+            }
+        }
+    }
+
+    @Override // yg8
+    public final boolean p0() {
+        return false;
+    }
+
+    @Override // yg8
+    public final int r() {
+        return 10;
+    }
+
+    @Override // yg8
+    public final boolean r0() {
+        return true;
+    }
+
+    @Override // yg8
+    public final void s(SurfaceTexture surfaceTexture, Bitmap bitmap) {
+        surfaceTexture.release();
+    }
+
+    @Override // yg8
+    public final boolean s0() {
+        return true;
+    }
+
+    @Override // yg8
+    public final boolean u() {
+        return false;
+    }
+
+    @Override // yg8
+    public final boolean v() {
+        return true;
+    }
+
+    @Override // yg8
+    public final void v0(int i) {
+        n5h.b(i, false);
+        pm.i3(new hja((byte) 16), 300L);
+    }
+
+    @Override // yg8
+    public final boolean y(boolean z, float f, ty9 ty9Var) {
+        return false;
+    }
+
+    @Override // yg8
+    public final boolean z() {
+        return false;
+    }
+
+    @Override // yg8
+    public final void O() {
+    }
+
+    @Override // yg8
+    public final void b() {
+    }
+
+    @Override // yg8
+    public final void e0() {
+    }
+
+    @Override // yg8
+    public final void k() {
+    }
+
+    @Override // yg8
+    public final void L(ch8 ch8Var) {
+    }
+
+    @Override // yg8
+    public final void R(float f) {
+    }
+
+    @Override // yg8
+    public final void f(long j) {
+    }
+
+    @Override // yg8
+    public final void l0(Canvas canvas, int i, int i2) {
     }
 }

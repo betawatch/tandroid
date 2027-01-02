@@ -1,31 +1,17 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class h6h extends e4 {
-    public static final Parcelable.Creator<h6h> CREATOR = new d3h((byte) 11);
-    public final int a;
-    public final boolean b;
-    public final boolean c;
+public interface h6h extends IInterface {
+    boolean getBooleanFlagValue(String str, boolean z, int i);
 
-    public h6h(int i, boolean z, boolean z2) {
-        this.a = i;
-        this.b = z;
-        this.c = z2;
-    }
+    int getIntFlagValue(String str, int i, int i2);
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        o8i.q(parcel, 3, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        o8i.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        o8i.s(parcel, r);
-    }
+    long getLongFlagValue(String str, long j, int i);
+
+    String getStringFlagValue(String str, String str2, int i);
+
+    void init(lm5 lm5Var);
 }

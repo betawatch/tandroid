@@ -1,7 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public interface l73 {
-    int read(byte[] bArr, int i, int i2);
+public final class l73 extends jw2 {
+    public w73 a;
+    public zk7 b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ w73 d;
+    public int e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public l73(w73 w73Var, jw2 jw2Var) {
+        super(jw2Var);
+        this.d = w73Var;
+    }
+
+    @Override // hh0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.e(this);
+    }
 }

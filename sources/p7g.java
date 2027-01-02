@@ -1,20 +1,18 @@
 // default package
 
-import org.telegram.tgnet.RequestTimeDelegate;
+import java.net.Socket;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class p7g implements RequestTimeDelegate {
-    public final /* synthetic */ r7g a;
-    public final /* synthetic */ q7g b;
+public final class p7g {
+    public final int a;
+    public final Socket b;
+    public long c = 4194304;
+    public long d = 4194304;
+    public boolean e;
 
-    public /* synthetic */ p7g(r7g r7gVar, q7g q7gVar) {
-        this.a = r7gVar;
-        this.b = q7gVar;
-    }
-
-    @Override // org.telegram.tgnet.RequestTimeDelegate
-    public final void run(long j) {
-        pm.h3(new nx9((Object) this.a, (Object) this.b, j, (byte) 21));
+    public p7g(int i, Socket socket) {
+        this.a = i;
+        this.b = socket;
     }
 }

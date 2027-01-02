@@ -1,56 +1,84 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class hfa extends zef {
-    static {
-        zef.h(new hfa());
+public final class hfa extends mq {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ ViewGroup e;
+
+    public /* synthetic */ hfa(ViewGroup viewGroup, Object obj, byte b) {
+        this.c = b;
+        this.e = viewGroup;
+        this.d = obj;
     }
 
-    public static aff i(String str, CharSequence charSequence, String str2, View.OnClickListener onClickListener, CharSequence charSequence2, View.OnClickListener onClickListener2) {
-        aff M = aff.M(hfa.class);
-        M.m = str;
-        M.n = charSequence;
-        M.o = str2;
-        M.E = onClickListener;
-        M.p = charSequence2;
-        M.F = onClickListener2;
-        return M;
-    }
-
-    @Override // zef
-    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
-        ifa ifaVar = (ifa) view;
-        CharSequence charSequence = affVar.m;
-        CharSequence charSequence2 = affVar.n;
-        CharSequence charSequence3 = affVar.o;
-        View.OnClickListener onClickListener = affVar.E;
-        CharSequence charSequence4 = affVar.p;
-        View.OnClickListener onClickListener2 = affVar.F;
-        k61 k61Var = ifaVar.e;
-        aa6 aa6Var = ifaVar.b;
-        aa6Var.setText(wx3.m(charSequence, aa6Var.getPaint().getFontMetricsInt(), false, null, 0));
-        aa6 aa6Var2 = ifaVar.c;
-        aa6Var2.setText(wx3.m(charSequence2, aa6Var2.getPaint().getFontMetricsInt(), false, null, 0));
-        k61 k61Var2 = ifaVar.d;
-        k61Var2.setVisibility(TextUtils.isEmpty(charSequence3) ? 8 : 0);
-        k61Var2.setText(charSequence3);
-        k61Var2.setOnClickListener(onClickListener);
-        k61Var.setText(charSequence4);
-        k61Var.setOnClickListener(onClickListener2);
-    }
-
-    @Override // zef
-    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
-        return new ifa(context, wueVar);
-    }
-
-    @Override // zef
-    public final boolean f() {
-        return false;
+    /* JADX WARN: Code restructure failed: missing block: B:31:0x0058, code lost:
+    
+        if (r4.d(r9) == 2) goto L43;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:32:0x0073, code lost:
+    
+        r0 = 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:38:0x0071, code lost:
+    
+        if (r4.getAdapter().d(r9) != 2) goto L33;
+     */
+    @Override // mq
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int i(int i) {
+        int i2;
+        int i3;
+        byte b = this.c;
+        ViewGroup viewGroup = this.e;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                ffa ffaVar = (ffa) obj;
+                int i4 = ffaVar.s.J;
+                d89 adapter = ffaVar.h.getAdapter();
+                yga ygaVar = (yga) viewGroup;
+                uga ugaVar = ygaVar.n;
+                aaa aaaVar = ygaVar.H;
+                if (adapter != ugaVar) {
+                    int D1 = ygaVar.D1(ffaVar.h.getAdapter());
+                    ifa ifaVar = ffaVar.h;
+                    if (D1 != -1) {
+                        break;
+                    } else if (ifaVar.getAdapter() != aaaVar) {
+                        i4 = ffaVar.s.J;
+                    } else if (ffaVar.h.getAdapter() == aaaVar && ygaVar.i1[5].a.isEmpty()) {
+                        i4 = ffaVar.s.J;
+                    } else {
+                        gfa gfaVar = ffaVar.s;
+                        gfaVar.z1();
+                        i4 = gfaVar.R.get(i);
+                    }
+                    return Math.min(i4, ffaVar.s.J);
+                }
+                break;
+                break;
+            case 1:
+                mgf mgfVar = (mgf) obj;
+                jgf jgfVar = ((ogf) viewGroup).j3;
+                if (jgfVar == null) {
+                    return mgfVar.J;
+                }
+                zef G = jgfVar.G(i);
+                return (G == null || (i2 = G.v) == -1) ? mgfVar.J : i2;
+            default:
+                mgf mgfVar2 = (mgf) obj;
+                jgf jgfVar2 = ((ogf) viewGroup).j3;
+                if (jgfVar2 == null) {
+                    return mgfVar2.J;
+                }
+                zef G2 = jgfVar2.G(i);
+                return (G2 == null || (i3 = G2.v) == -1) ? mgfVar2.J : i3;
+        }
     }
 }

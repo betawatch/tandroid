@@ -1,16 +1,51 @@
 // default package
 
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class zhi {
-    public static /* synthetic */ boolean a(Unsafe unsafe, oxg oxgVar, long j, Object obj, Object obj2) {
-        while (!unsafe.compareAndSwapObject(oxgVar, j, obj, obj2)) {
-            if (unsafe.getObject(oxgVar, j) != obj && unsafe.getObject(oxgVar, j) != obj) {
-                return false;
-            }
-        }
-        return true;
+public final class zhi extends gki {
+    public final transient int h;
+    public final transient int n;
+    public final /* synthetic */ gki r;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zhi(gki gkiVar, int i, int i2) {
+        super((byte) 2);
+        this.r = gkiVar;
+        this.h = i;
+        this.n = i2;
+    }
+
+    @Override // kmg
+    public final int g() {
+        return this.r.h() + this.h + this.n;
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        eli.a(i, this.n);
+        return this.r.get(i + this.h);
+    }
+
+    @Override // kmg
+    public final int h() {
+        return this.r.h() + this.h;
+    }
+
+    @Override // kmg
+    public final Object[] k() {
+        return this.r.k();
+    }
+
+    @Override // gki, java.util.List
+    /* renamed from: l, reason: merged with bridge method [inline-methods] */
+    public final gki subList(int i, int i2) {
+        eli.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.n;
     }
 }

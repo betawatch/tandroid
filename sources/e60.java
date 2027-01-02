@@ -1,60 +1,22 @@
 // default package
 
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpSender;
-import org.webrtc.TimestampAligner;
+import android.os.Handler;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class e60 implements mb6, zt2, NativeLifecycleLock.NativePointerCallable {
+public final /* synthetic */ class e60 implements Executor {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
+    public final /* synthetic */ Handler b;
 
-    public /* synthetic */ e60(byte b, long j) {
+    public /* synthetic */ e60(Handler handler, byte b) {
         this.a = b;
-        this.b = j;
+        this.b = handler;
     }
 
-    @Override // zt2
-    public final void accept(Object obj) {
-        ((yl8) obj).f(this.b);
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$removeMediaStreamTrack$12;
-        Boolean lambda$removeTrack$8;
-        Boolean lambda$removeTrack$6;
-        Boolean lambda$setTrack$0;
-        Long lambda$translateTimestamp$0;
-        switch (this.a) {
-            case 2:
-                lambda$removeMediaStreamTrack$12 = MediaStream.lambda$removeMediaStreamTrack$12(this.b, j);
-                return lambda$removeMediaStreamTrack$12;
-            case 3:
-                lambda$removeTrack$8 = MediaStream.lambda$removeTrack$8(this.b, j);
-                return lambda$removeTrack$8;
-            case 4:
-                lambda$removeTrack$6 = MediaStream.lambda$removeTrack$6(this.b, j);
-                return lambda$removeTrack$6;
-            case 5:
-                lambda$setTrack$0 = RtpSender.lambda$setTrack$0(this.b, j);
-                return lambda$setTrack$0;
-            default:
-                lambda$translateTimestamp$0 = TimestampAligner.lambda$translateTimestamp$0(this.b, j);
-                return lambda$translateTimestamp$0;
-        }
-    }
-
-    @Override // mb6
-    public final void invoke(Object obj) {
-        s50 s50Var;
-        bb3 bb3Var = (bb3) obj;
-        db3 db3Var = bb3Var.a;
-        if (bb3Var != db3Var.j || (s50Var = db3Var.n) == null) {
-            return;
-        }
-        s50Var.j(this.b);
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        byte b = this.a;
+        this.b.post(runnable);
     }
 }

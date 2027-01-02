@@ -1,40 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.os.Handler;
+import android.os.Looper;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class gye implements gj7 {
-    public final long a;
+public abstract class gye {
+    public static final Handler a = new Handler(Looper.getMainLooper());
 
-    public gye(long j) {
-        this.a = j;
-    }
-
-    @Override // gj7
-    public final qq4 a() {
-        return null;
-    }
-
-    @Override // gj7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static void a(Runnable runnable) {
+        if (Looper.getMainLooper() == Looper.myLooper()) {
+            runnable.run();
+        } else {
+            a.post(runnable);
         }
-        return obj != null && gye.class == obj.getClass() && this.a == ((gye) obj).a;
-    }
-
-    public final int hashCode() {
-        return of4.h(this.a) + 527;
-    }
-
-    public final String toString() {
-        return "ThumbnailMetadata: presentationTimeUs=" + this.a;
-    }
-
-    @Override // gj7
-    public final void b(cx6 cx6Var) {
     }
 }

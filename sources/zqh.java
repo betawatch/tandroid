@@ -1,71 +1,107 @@
 // default package
 
-import java.nio.charset.Charset;
+import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
+import java.util.Arrays;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class zqh {
-    protected int zza;
+public final class zqh extends ush {
+    public final vyg a;
+    public final int b;
 
-    public static void a(List list, List list2) {
-        Charset charset = p1i.a;
-        list.getClass();
-        if (list instanceof n4i) {
-            List zzd = ((n4i) list).zzd();
-            n4i n4iVar = (n4i) list2;
-            int size = list2.size();
-            for (Object obj : zzd) {
-                if (obj == null) {
-                    int size2 = n4iVar.size() - size;
-                    StringBuilder sb = new StringBuilder(37);
-                    sb.append("Element at index ");
-                    sb.append(size2);
-                    sb.append(" is null.");
-                    String sb2 = sb.toString();
-                    for (int size3 = n4iVar.size() - 1; size3 >= size; size3--) {
-                        n4iVar.remove(size3);
-                    }
-                    scg.i(sb2);
-                    return;
-                }
-                if (obj instanceof bwh) {
-                    n4iVar.f((bwh) obj);
-                } else {
-                    n4iVar.add((String) obj);
-                }
+    public zqh(vyg vygVar) {
+        vygVar.getClass();
+        this.a = vygVar;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            vyg vygVar2 = this.a;
+            if (i >= vygVar2.s) {
+                break;
             }
-            return;
-        }
-        if (list instanceof h9i) {
-            list2.addAll(list);
-            return;
-        }
-        if ((list2 instanceof ArrayList) && (list instanceof Collection)) {
-            ((ArrayList) list2).ensureCapacity(list.size() + list2.size());
-        }
-        int size4 = list2.size();
-        for (Object obj2 : list) {
-            if (obj2 == null) {
-                int size5 = list2.size() - size4;
-                StringBuilder sb3 = new StringBuilder(37);
-                sb3.append("Element at index ");
-                sb3.append(size5);
-                sb3.append(" is null.");
-                String sb4 = sb3.toString();
-                for (int size6 = list2.size() - 1; size6 >= size4; size6--) {
-                    list2.remove(size6);
-                }
-                scg.i(sb4);
-                return;
+            int a = ((ush) vygVar2.get(i)).a();
+            if (i2 < a) {
+                i2 = a;
             }
-            list2.add(obj2);
+            i++;
+        }
+        int i3 = i2 + 1;
+        this.b = i3;
+        if (i3 > 8) {
+            throw new ik2("Exceeded cutoff limit for max depth of cbor value");
         }
     }
 
-    public abstract void b(int i);
+    @Override // ush
+    public final int a() {
+        return this.b;
+    }
 
-    public abstract int c();
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        vyg vygVar = this.a;
+        int i = vygVar.s;
+        ush ushVar = (ush) obj;
+        int zza = ushVar.zza();
+        int c = ush.c(Byte.MIN_VALUE);
+        if (c != zza) {
+            return c - ushVar.zza();
+        }
+        vyg vygVar2 = ((zqh) ushVar).a;
+        int i2 = vygVar2.s;
+        if (i != i2) {
+            return i - i2;
+        }
+        for (int i3 = 0; i3 < i; i3++) {
+            int compareTo = ((ush) vygVar.get(i3)).compareTo((ush) vygVar2.get(i3));
+            if (compareTo != 0) {
+                return compareTo;
+            }
+        }
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || zqh.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((zqh) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(ush.c(Byte.MIN_VALUE)), this.a});
+    }
+
+    public final String toString() {
+        vyg vygVar = this.a;
+        if (vygVar.isEmpty()) {
+            return "[]";
+        }
+        ArrayList arrayList = new ArrayList();
+        int i = vygVar.s;
+        for (int i2 = 0; i2 < i; i2++) {
+            arrayList.add(((ush) vygVar.get(i2)).toString().replace("\n", "\n  "));
+        }
+        StringBuilder sb = new StringBuilder("[\n  ");
+        Iterator it = arrayList.iterator();
+        try {
+            if (it.hasNext()) {
+                sb.append(wof.a(it.next()));
+                while (it.hasNext()) {
+                    sb.append((CharSequence) ",\n  ");
+                    sb.append(wof.a(it.next()));
+                }
+            }
+            sb.append("\n]");
+            return sb.toString();
+        } catch (IOException e) {
+            ig7.j(e);
+            return null;
+        }
+    }
 }

@@ -1,24 +1,33 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class r89 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ float a;
-    public final /* synthetic */ c99 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class r89 {
+    public final SparseArray a = new SparseArray();
+    public int b = 0;
 
-    public r89(c99 c99Var, float f) {
-        this.b = c99Var;
-        this.a = f;
+    public final void a() {
+        int i = 0;
+        while (true) {
+            SparseArray sparseArray = this.a;
+            if (i >= sparseArray.size()) {
+                return;
+            }
+            ((q89) sparseArray.valueAt(i)).a.clear();
+            i++;
+        }
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        c99 c99Var = this.b;
-        c99Var.s0 = floatValue;
-        c99Var.r0 = (1.0f - floatValue) * this.a;
-        c99Var.invalidate();
+    public final q89 b(int i) {
+        SparseArray sparseArray = this.a;
+        q89 q89Var = (q89) sparseArray.get(i);
+        if (q89Var != null) {
+            return q89Var;
+        }
+        q89 q89Var2 = new q89();
+        sparseArray.put(i, q89Var2);
+        return q89Var2;
     }
 }

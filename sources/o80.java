@@ -1,13 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class o80 implements lw7 {
-    public static final o80 a = new o80();
-    public static final hd4 b = hd4.c("identifier");
+import java.io.File;
+import org.telegram.messenger.Utilities;
 
-    @Override // u44
-    public final void a(Object obj, Object obj2) {
-        ((mw7) obj2).a(b, ((kb0) ((h03) obj)).a);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class o80 extends x61 {
+    public final long e;
+
+    public o80(File file) {
+        super(file);
+        this.e = Utilities.getLastUsageFileTime(file.getAbsolutePath());
     }
 }

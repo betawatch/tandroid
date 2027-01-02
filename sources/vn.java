@@ -4,7 +4,7 @@ import java.util.Map;
 import java.util.function.ToIntFunction;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vn implements ToIntFunction {
     public final /* synthetic */ byte a;
@@ -21,50 +21,50 @@ public final /* synthetic */ class vn implements ToIntFunction {
             case 1:
                 return ((wn) obj).e;
             case 2:
-                return ((yl0) obj).a;
+                return ((vl0) obj).a;
             case 3:
-                return ((z77) obj).j1();
+                return ((n57) obj).j1();
             case 4:
-                return -((fyb) obj).top_message;
+                return -((xvb) obj).top_message;
             case 5:
-                return ((ny4) obj).e.bid_date;
+                return ((tw4) obj).e.bid_date;
             case 6:
                 return ((String) ((Map.Entry) obj).getKey()).hashCode();
             case 7:
-                ul5 ul5Var = (ul5) obj;
-                return ul5Var.d - ul5Var.b;
+                wj5 wj5Var = (wj5) obj;
+                return wj5Var.d - wj5Var.b;
             case 8:
                 return Integer.parseInt((String) obj);
             case 9:
-                return ((fac) obj).id;
+                return ((a9c) obj).id;
             case 10:
-                return ((fac) obj).id;
+                return ((a9c) obj).id;
             case 11:
-                rgc rgcVar = (rgc) obj;
-                int i = rgcVar.date;
-                return (i <= 0 || rgcVar.reaction != null) ? TLObject.FLAG_31 : -i;
+                lfc lfcVar = (lfc) obj;
+                int i = lfcVar.date;
+                return (i <= 0 || lfcVar.reaction != null) ? TLObject.FLAG_31 : -i;
             case 12:
-                rgc rgcVar2 = (rgc) obj;
-                int i2 = rgcVar2.date;
-                return (i2 <= 0 || rgcVar2.reaction != null) ? TLObject.FLAG_31 : -i2;
+                lfc lfcVar2 = (lfc) obj;
+                int i2 = lfcVar2.date;
+                return (i2 <= 0 || lfcVar2.reaction != null) ? TLObject.FLAG_31 : -i2;
             case 13:
-                return -((s0d) obj).date;
+                return -((x0d) obj).date;
             case 14:
-                return ((fwc) obj).sold_out ? 1 : 0;
+                return ((cwc) obj).sold_out ? 1 : 0;
             case 15:
-                return ((fwc) obj).birthday ? -1 : 0;
+                return ((cwc) obj).birthday ? -1 : 0;
             case 16:
-                return ((fwc) obj).sold_out ? 1 : 0;
+                return ((cwc) obj).sold_out ? 1 : 0;
             case 17:
-                return ((fwc) obj).sold_out ? 1 : 0;
+                return ((cwc) obj).sold_out ? 1 : 0;
             case 18:
-                return ((fwc) obj).birthday ? -1 : 0;
+                return ((cwc) obj).birthday ? -1 : 0;
             case 19:
-                return ((fwc) obj).sold_out ? 1 : 0;
+                return ((cwc) obj).sold_out ? 1 : 0;
             case 20:
-                return ((e0d) obj).date;
+                return ((i0d) obj).date;
             case 21:
-                return -((e0d) c50.g(1, ((qnc) obj).stories)).date;
+                return -((i0d) b50.g(1, ((nmc) obj).stories)).date;
             default:
                 return ((Integer) ((Object[]) obj)[1]).intValue();
         }

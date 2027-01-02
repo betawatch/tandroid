@@ -1,82 +1,111 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class z5i {
-    public static boolean a(int i, CharSequence charSequence) {
-        if (i >= charSequence.length()) {
-            return false;
-        }
-        char charAt = charSequence.charAt(i);
-        switch (charAt) {
-            case '!':
-            case '\"':
-            case '#':
-            case '$':
-            case '%':
-            case '&':
-            case '\'':
-            case '(':
-            case ')':
-            case '*':
-            case '+':
-            case ',':
-            case '-':
-            case '.':
-            case '/':
-                return true;
-            default:
-                switch (charAt) {
-                    case ws7.u0 /* 58 */:
-                    case ws7.v0 /* 59 */:
-                    case ws7.w0 /* 60 */:
-                    case ws7.x0 /* 61 */:
-                    case ws7.y0 /* 62 */:
-                    case ws7.z0 /* 63 */:
-                    case '@':
-                        return true;
-                    default:
-                        switch (charAt) {
-                            case ws7.b1 /* 91 */:
-                            case ws7.c1 /* 92 */:
-                            case ws7.d1 /* 93 */:
-                            case ws7.e1 /* 94 */:
-                            case ws7.f1 /* 95 */:
-                            case '`':
-                                return true;
-                            default:
-                                switch (charAt) {
-                                    case '{':
-                                    case ws7.H1 /* 124 */:
-                                    case ws7.I1 /* 125 */:
-                                    case ws7.J1 /* 126 */:
-                                        return true;
-                                    default:
-                                        return false;
-                                }
-                        }
-                }
-        }
+public enum z5i implements fxg {
+    b(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF5(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF9(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF11(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF14(8),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(9),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(5),
+    c(100),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF8(101),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF10(jq7.m1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF12(jq7.n1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF13(jq7.o1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(jq7.p1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(jq7.q1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(jq7.r1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(jq7.s1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(jq7.t1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(jq7.u1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(jq7.v1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(jq7.w1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(jq7.x1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(jq7.y1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(jq7.z1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(jq7.A1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(jq7.e3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(jq7.f3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(203),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(jq7.h3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(jq7.i3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(jq7.j3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(jq7.k3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(jq7.X4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(jq7.Y4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(jq7.Z4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(jq7.a5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(jq7.b5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(400),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(401),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(402),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(403),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(404),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(405),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(406),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(407),
+    d(9999);
+
+    public final short a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    z5i(int i) {
+        this.a = i;
     }
 
-    public static int b(char c, String str, int i, int i2) {
-        while (i < i2) {
-            if (str.charAt(i) != c) {
-                return i;
-            }
-            i++;
-        }
-        return i2;
-    }
-
-    public static int c(int i, int i2, CharSequence charSequence) {
-        while (i < i2) {
-            char charAt = charSequence.charAt(i);
-            if (charAt != '\t' && charAt != ' ') {
-                return i;
-            }
-            i++;
-        }
-        return i2;
+    @Override // fxg
+    public final int zza() {
+        return this.a;
     }
 }

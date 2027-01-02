@@ -1,59 +1,147 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import java.util.HashSet;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.LaunchActivity;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ka1 extends FrameLayout implements tue {
-    public final f09 a;
-    public final w09 b;
-    public iqb c;
+public final class ka1 extends ViewGroup {
+    public final ja1 H;
+    public final FrameLayout a;
+    public final fvf b;
+    public final int c;
+    public final int d;
+    public boolean e;
+    public boolean f;
+    public boolean h;
+    public float n;
+    public volatile long r;
+    public volatile int s;
+    public volatile int w;
+    public volatile boolean x;
+    public final ia1 y;
 
-    public ka1(Context context) {
-        super(context);
-        String M0 = rf6.M0(2131742850, null);
-        w09 w09Var = new w09(context);
-        this.b = w09Var;
-        int ceil = (int) Math.ceil(w09Var.getPaint().measureText(M0));
-        f09 f09Var = new f09(context, null);
-        this.a = f09Var;
-        f09Var.Q0 = true;
-        f09Var.I0 = true;
-        f09Var.setPadding(rf6.a0 ? pm.M(44.0f) + ceil : 0, 0, rf6.a0 ? 0 : pm.M(44.0f) + ceil, 0);
-        int i = -pm.M(4.0f);
-        f09Var.e0 = 0;
-        f09Var.f0 = i;
-        addView(f09Var, g2i.c(-1.0f, -1));
-        w09Var.setText(M0);
-        w09Var.setTextSize(1, 14.0f);
-        bwe.X(w09Var, ave.Bi, null);
-        w09Var.setProgressColor(ave.v0(null, ave.wi, false));
-        int i2 = ave.Ql;
-        int v0 = ave.v0(null, i2, false);
-        ave.v0(null, ave.zi, false);
-        w09Var.setBackground(sue.e(v0, 16.0f));
-        Drawable background = w09Var.getBackground();
-        xve M = bwe.M(i2);
-        w09Var.setBackground(background);
-        bwe.j(w09Var, background, M, null, null);
-        w09Var.setPadding(pm.M(14.0f), 0, pm.M(14.0f), 0);
-        addView(w09Var, g2i.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f));
+    public ka1(LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.c = pm.M(6.0f);
+        this.d = pm.M(6.0f);
+        this.h = true;
+        this.y = new ia1(this, (byte) 0);
+        this.H = new ja1(this, (byte) 0);
+        FrameLayout frameLayout = new FrameLayout(launchActivity);
+        this.a = frameLayout;
+        frameLayout.setBackgroundColor(-14999773);
+        frameLayout.setOutlineProvider(new tm0(this, (byte) 2));
+        frameLayout.setClipToOutline(true);
+        frameLayout.setElevation(pm.M(2.0f));
+        fvf fvfVar = new fvf(launchActivity, false, true, false, false);
+        this.b = fvfVar;
+        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
+        evf evfVar = fvfVar.d;
+        evfVar.setScalingType(scalingType);
+        evfVar.setEnableHardwareScaler(true);
+        evfVar.setMirror(true);
+        fvfVar.e0 = (byte) 0;
+        View view = fvfVar.h;
+        if (view != null) {
+            view.setVisibility(8);
+        }
+        frameLayout.addView(fvfVar);
+        frameLayout.setAlpha(0.0f);
+        frameLayout.setScaleX(0.6f);
+        frameLayout.setScaleY(0.6f);
+        frameLayout.setVisibility(4);
+        addView(frameLayout);
     }
 
-    @Override // tue
-    public final void updateColors() {
-        try {
-            this.b.setProgressColor(ave.v0(null, ave.wi, false));
-            invalidate();
-        } catch (Exception e) {
-            qe4.g(e, true);
+    public final void a() {
+        if (this.e) {
+            return;
+        }
+        this.e = true;
+        this.b.d.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            sharedInstance.addExtraLocalSink(this.H);
+        }
+        c();
+    }
+
+    public final void b() {
+        if (this.e) {
+            this.e = false;
+            VoIPService sharedInstance = VoIPService.getSharedInstance();
+            if (sharedInstance != null) {
+                sharedInstance.removeExtraLocalSink(this.H);
+            }
+            pm.r(this.y);
+            this.x = false;
+            this.b.d.e();
         }
     }
 
-    @Override // tue
-    public final void addColorKeys(HashSet hashSet) {
+    public final void c() {
+        if (this.e) {
+            VoIPService sharedInstance = VoIPService.getSharedInstance();
+            boolean z = (sharedInstance == null || sharedInstance.getVideoState(false) != 2 || sharedInstance.isScreencast()) ? false : true;
+            boolean z2 = SystemClock.elapsedRealtime() - this.r < 1000;
+            if (sharedInstance != null && this.h != sharedInstance.isFrontFaceCamera()) {
+                boolean isFrontFaceCamera = sharedInstance.isFrontFaceCamera();
+                this.h = isFrontFaceCamera;
+                this.b.d.setMirror(isFrontFaceCamera);
+            }
+            int i = this.s;
+            int i2 = this.w;
+            float f = (i <= 0 || i2 <= 0) ? 0.0f : i / i2;
+            if (f > 0.0f && Math.abs(f - this.n) > 0.01f) {
+                this.n = f;
+                requestLayout();
+            }
+            boolean z3 = z && z2;
+            FrameLayout frameLayout = this.a;
+            if (this.f == z3) {
+                return;
+            }
+            this.f = z3;
+            frameLayout.animate().cancel();
+            if (!z3) {
+                frameLayout.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setDuration(180L).setInterpolator(q33.g).withEndAction(new ia1(this, (byte) 1)).start();
+            } else {
+                frameLayout.setVisibility(0);
+                frameLayout.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(220L).setInterpolator(q33.h).withEndAction(null).start();
+            }
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5 = this.c;
+        int i6 = (i3 - i) - i5;
+        FrameLayout frameLayout = this.a;
+        frameLayout.layout(i6 - frameLayout.getMeasuredWidth(), i5, i6, frameLayout.getMeasuredHeight() + i5);
+        frameLayout.setPivotX(frameLayout.getMeasuredWidth());
+        frameLayout.setPivotY(0.0f);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        float f = this.n;
+        if (f <= 0.0f) {
+            f = 0.75f;
+        }
+        float sqrt = (float) Math.sqrt(((0.1f * r6) * r7) / f);
+        float f2 = f * sqrt;
+        float min = Math.min(1.0f, Math.min((size * 0.42f) / Math.max(1.0f, f2), (size2 * 0.42f) / Math.max(1.0f, sqrt)));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, Math.round(f2 * min)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.max(1, Math.round(sqrt * min)), TLObject.FLAG_30));
     }
 }

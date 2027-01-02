@@ -1,32 +1,35 @@
 // default package
 
-import android.app.Activity;
-import android.app.FragmentManager;
-import android.os.Build;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class cg9 {
-    /* JADX WARN: Multi-variable type inference failed */
-    public static void a(Activity activity, m66 m66Var) {
-        m66Var.getClass();
-        if (activity instanceof w66) {
-            y66 m = ((w66) activity).m();
-            if (qp8.B(m)) {
-                m.e(m66Var);
-            }
-        }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class cg9 extends yef {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        yef.h(new cg9());
     }
 
-    public static void b(Activity activity) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            a.Companion.getClass();
-            dg9.a(activity);
-        }
-        FragmentManager fragmentManager = activity.getFragmentManager();
-        if (fragmentManager.findFragmentByTag("androidx.lifecycle.LifecycleDispatcher.report_fragment_tag") == null) {
-            fragmentManager.beginTransaction().add(new eg9(), "androidx.lifecycle.LifecycleDispatcher.report_fragment_tag").commit();
-            fragmentManager.executePendingTransactions();
-        }
+    @Override // yef
+    public final void b(View view, zef zefVar, boolean z, jgf jgfVar, ogf ogfVar) {
+        dg9 dg9Var = (dg9) view;
+        em0 em0Var = (em0) zefVar.H;
+        qh9 qh9Var = (qh9) zefVar.I;
+        dg9Var.a = em0Var;
+        dg9Var.w = qh9Var;
+        dg9Var.x = md6.a0;
+        dg9Var.c(em0Var);
+    }
+
+    @Override // yef
+    public final View d(Context context, a89 a89Var, int i, ave aveVar) {
+        return new dg9(context, aveVar);
+    }
+
+    @Override // yef
+    public final boolean f() {
+        return false;
     }
 }

@@ -1,170 +1,41 @@
 // default package
 
-import java.io.ByteArrayInputStream;
-import java.io.Serializable;
-import java.util.Iterator;
-import java.util.Locale;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public class znh implements Iterable, Serializable {
-    public static final znh c = new znh(iqh.a);
-    public int a = 0;
-    public final byte[] b;
+public final class znh extends tri {
+    private static final znh zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
+    private anh zzi;
+    private int zzj;
 
     static {
-        int i = lmh.a;
+        znh znhVar = new znh();
+        zzb = znhVar;
+        tri.e(znh.class, znhVar);
     }
 
-    public znh(byte[] bArr) {
-        bArr.getClass();
-        this.b = bArr;
-    }
-
-    public static int n(int i, int i2, int i3) {
-        int i4 = i2 - i;
-        if ((i | i2 | i4 | (i3 - i2)) >= 0) {
-            return i4;
-        }
-        if (i < 0) {
-            lq3.d(of4.q(i, "Beginning index: ", " < 0"));
-            return 0;
-        }
-        if (i2 < i) {
-            lq3.d(c50.h(i, i2, "Beginning index larger than ending index: ", ", "));
-            return 0;
-        }
-        lq3.d(c50.h(i2, i3, "End index: ", " >= "));
-        return 0;
-    }
-
-    public static znh o(int i, byte[] bArr) {
-        n(0, i, bArr.length);
-        byte[] bArr2 = new byte[i];
-        System.arraycopy(bArr, 0, bArr2, 0, i);
-        return new znh(bArr2);
-    }
-
-    public byte c(int i) {
-        return this.b[i];
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if ((obj instanceof znh) && k() == ((znh) obj).k()) {
-            if (k() == 0) {
-                return true;
-            }
-            if (!(obj instanceof znh)) {
-                return obj.equals(this);
-            }
-            znh znhVar = (znh) obj;
-            int i = this.a;
-            int i2 = znhVar.a;
-            if (i == 0 || i2 == 0 || i == i2) {
-                int k = k();
-                if (k > znhVar.k()) {
-                    scg.b(k, k());
-                    return false;
-                }
-                if (k > znhVar.k()) {
-                    qf6.j(c50.h(k, znhVar.k(), "Ran off end of other: 0, ", ", "));
-                    return false;
-                }
-                byte[] bArr = znhVar.b;
-                int h = h() + k;
-                int h2 = h();
-                int h3 = znhVar.h();
-                while (h2 < h) {
-                    if (this.b[h2] == bArr[h3]) {
-                        h2++;
-                        h3++;
-                    }
-                }
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public byte g(int i) {
-        return this.b[i];
-    }
-
-    public int h() {
-        return 0;
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        if (i != 0) {
-            return i;
-        }
-        int k = k();
-        int h = h();
-        byte[] bArr = iqh.a;
-        int i2 = k;
-        for (int i3 = h; i3 < h + k; i3++) {
-            i2 = (i2 * 31) + this.b[i3];
-        }
+    @Override // tri
+    public final Object h(int i, tri triVar) {
+        int i2 = i - 1;
         if (i2 == 0) {
-            i2 = 1;
+            return (byte) 1;
         }
-        this.a = i2;
-        return i2;
-    }
-
-    @Override // java.lang.Iterable
-    public final /* synthetic */ Iterator iterator() {
-        return new s61(this);
-    }
-
-    public int k() {
-        return this.b.length;
-    }
-
-    public void l(int i, byte[] bArr) {
-        System.arraycopy(this.b, 0, bArr, 0, i);
-    }
-
-    public final ByteArrayInputStream m() {
-        return new ByteArrayInputStream(this.b, h(), k());
-    }
-
-    public final byte[] p() {
-        int k = k();
-        if (k == 0) {
-            return iqh.a;
+        if (i2 == 2) {
+            return new qti(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003င\u0002\u0004င\u0003\u0005ဉ\u0004\u0006᠌\u0005", new Object[]{"zzd", "zze", "zzf", hjh.h, "zzg", "zzh", "zzi", "zzj", qh7.h});
         }
-        byte[] bArr = new byte[k];
-        l(k, bArr);
-        return bArr;
-    }
-
-    public final String toString() {
-        znh jnhVar;
-        String concat;
-        Locale locale = Locale.ROOT;
-        String hexString = Integer.toHexString(System.identityHashCode(this));
-        int k = k();
-        if (k() <= 50) {
-            concat = ali.a(this);
-        } else {
-            int n = n(0, 47, k());
-            if (n == 0) {
-                jnhVar = c;
-            } else {
-                jnhVar = new jnh(this.b, h(), n);
-            }
-            concat = ali.a(jnhVar).concat("...");
+        if (i2 == 3) {
+            return new znh();
         }
-        StringBuilder sb = new StringBuilder("<ByteString@");
-        sb.append(hexString);
-        sb.append(" size=");
-        sb.append(k);
-        sb.append(" contents=\"");
-        return c50.k(sb, concat, "\">");
+        if (i2 == 4) {
+            return new ylh(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

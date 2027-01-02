@@ -1,46 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class e28 implements pu3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ g38 b;
-    public final /* synthetic */ boolean c;
+import android.animation.ValueAnimator;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-    public /* synthetic */ e28(g38 g38Var, boolean z, byte b) {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class e28 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q28 b;
+
+    public /* synthetic */ e28(q28 q28Var, byte b) {
         this.a = b;
-        this.b = g38Var;
-        this.c = z;
+        this.b = q28Var;
     }
 
-    @Override // pu3
-    public final void a(ata ataVar, boolean z, float f, float f2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        boolean z2 = this.c;
-        g38 g38Var = this.b;
+        q28 q28Var = this.b;
         switch (b) {
             case 0:
-                r28 r28Var = g38Var.c1;
-                if (ataVar == g38Var.i1) {
-                    g38Var.i1 = null;
-                    if (!z2) {
-                        r28Var.setVisibility(8);
-                        jc8.e(g38Var.l1).g();
-                        r28Var.getAdapter().f();
-                        break;
-                    }
+                EditTextBoldCursor editTextBoldCursor = q28Var.r;
+                if (!q28Var.T && q28Var.isAttachedToWindow() && q28Var.y.getVisibility() != 0 && editTextBoldCursor != null) {
+                    editTextBoldCursor.requestFocus();
+                    pm.J3(editTextBoldCursor);
+                    break;
                 }
                 break;
             default:
-                a28 a28Var = g38Var.Q0;
-                if (ataVar == g38Var.b1) {
-                    g38Var.b1 = null;
-                    if (!z2) {
-                        a28Var.setVisibility(8);
-                    }
-                    a28Var.setMaskProvider(null);
-                    break;
-                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(q28Var.e0, 0.0f);
+                q28Var.W = ofFloat;
+                ofFloat.addUpdateListener(new f28(q28Var, (byte) 0));
+                ofFloat.addListener(new rr7(q28Var, (byte) 5));
+                ofFloat.setDuration(420L);
+                ofFloat.setInterpolator(q33.h);
+                ofFloat.start();
                 break;
         }
     }

@@ -1,34 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class h8g extends rp {
-    public final /* synthetic */ byte e;
+import android.webkit.JavascriptInterface;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ h8g(String str, String str2, byte b) {
-        super(str, str2, (byte) 2);
-        this.e = b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class h8g {
+    public final /* synthetic */ i8g a;
+
+    public h8g(i8g i8gVar) {
+        this.a = i8gVar;
     }
 
-    @Override // sp
-    public final boolean b() {
-        switch (this.e) {
-            case 0:
-                if (!super.b() || !i8g.a("MULTI_PROCESS")) {
-                    return false;
-                }
-                boolean z = f8g.a;
-                if (i8g.b.b()) {
-                    return j8g.a.getStatics().isMultiProcessEnabled();
-                }
-                w7g.c("This method is not supported by the current version of the framework and the current WebView APK");
-                return false;
-            default:
-                if (i8g.a("MULTI_PROFILE")) {
-                    return super.b();
-                }
-                return false;
-        }
+    @JavascriptInterface
+    public void postEvent(String str, String str2) {
+        pm.h3(new i2g(this, str, (byte) 15));
     }
 }

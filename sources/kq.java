@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class kq implements Window.Callback {
     public final Window.Callback a;
@@ -39,7 +39,7 @@ public final class kq implements Window.Callback {
         if (callback != null) {
             this.a = callback;
         } else {
-            qf6.j("Window callback may not be null");
+            ld6.l("Window callback may not be null");
             throw null;
         }
     }
@@ -62,7 +62,7 @@ public final class kq implements Window.Callback {
     }
 
     public final void d(List list, Menu menu, int i) {
-        qag.a(this.a, list, menu, i);
+        lag.a(this.a, list, menu, i);
     }
 
     @Override // android.view.Window.Callback
@@ -74,7 +74,7 @@ public final class kq implements Window.Callback {
     public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
         boolean z = this.c;
         Window.Callback callback = this.a;
-        return z ? callback.dispatchKeyEvent(keyEvent) : this.e.j(keyEvent) || callback.dispatchKeyEvent(keyEvent);
+        return z ? callback.dispatchKeyEvent(keyEvent) : this.e.i(keyEvent) || callback.dispatchKeyEvent(keyEvent);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:13:0x0038, code lost:
@@ -87,28 +87,28 @@ public final class kq implements Window.Callback {
     */
     public final boolean dispatchKeyShortcutEvent(KeyEvent keyEvent) {
         boolean z;
-        p57 p57Var;
+        f37 f37Var;
         if (!this.a.dispatchKeyShortcutEvent(keyEvent)) {
             int keyCode = keyEvent.getKeyCode();
             pq pqVar = this.e;
-            uag r = pqVar.r();
-            if (r != null) {
-                tag tagVar = r.i;
-                if (tagVar == null || (p57Var = tagVar.d) == null) {
+            pag q = pqVar.q();
+            if (q != null) {
+                oag oagVar = q.i;
+                if (oagVar == null || (f37Var = oagVar.d) == null) {
                     z = false;
                 } else {
-                    p57Var.setQwertyMode(KeyCharacterMap.load(keyEvent.getDeviceId()).getKeyboardType() != 1);
-                    z = p57Var.performShortcut(keyCode, keyEvent, 0);
+                    f37Var.setQwertyMode(KeyCharacterMap.load(keyEvent.getDeviceId()).getKeyboardType() != 1);
+                    z = f37Var.performShortcut(keyCode, keyEvent, 0);
                 }
             }
             oq oqVar = pqVar.Z;
-            if (oqVar == null || !pqVar.v(oqVar, keyEvent.getKeyCode(), keyEvent)) {
+            if (oqVar == null || !pqVar.u(oqVar, keyEvent.getKeyCode(), keyEvent)) {
                 if (pqVar.Z == null) {
-                    oq q = pqVar.q(0);
-                    pqVar.w(q, keyEvent);
-                    boolean v = pqVar.v(q, keyEvent.getKeyCode(), keyEvent);
-                    q.k = false;
-                    if (!v) {
+                    oq p = pqVar.p(0);
+                    pqVar.v(p, keyEvent);
+                    boolean u = pqVar.u(p, keyEvent.getKeyCode(), keyEvent);
+                    p.k = false;
+                    if (!u) {
                     }
                 }
                 return false;
@@ -161,7 +161,7 @@ public final class kq implements Window.Callback {
 
     @Override // android.view.Window.Callback
     public final boolean onCreatePanelMenu(int i, Menu menu) {
-        if (i != 0 || (menu instanceof p57)) {
+        if (i != 0 || (menu instanceof f37)) {
             return this.a.onCreatePanelMenu(i, menu);
         }
         return false;
@@ -184,15 +184,15 @@ public final class kq implements Window.Callback {
 
     @Override // android.view.Window.Callback
     public final boolean onMenuOpened(int i, Menu menu) {
-        uag r;
+        pag q;
         b(i, menu);
-        if (i == 108 && (r = this.e.r()) != null) {
-            ArrayList arrayList = r.m;
-            if (true != r.l) {
-                r.l = true;
+        if (i == 108 && (q = this.e.q()) != null) {
+            ArrayList arrayList = q.m;
+            if (true != q.l) {
+                q.l = true;
                 if (arrayList.size() > 0) {
                     arrayList.get(0).getClass();
-                    v8f.e();
+                    o7f.e();
                     return false;
                 }
             }
@@ -210,23 +210,23 @@ public final class kq implements Window.Callback {
         pq pqVar = this.e;
         if (i != 108) {
             if (i == 0) {
-                oq q = pqVar.q(i);
-                if (q.m) {
-                    pqVar.i(q, false);
+                oq p = pqVar.p(i);
+                if (p.m) {
+                    pqVar.h(p, false);
                     return;
                 }
                 return;
             }
             return;
         }
-        uag r = pqVar.r();
-        if (r != null) {
-            ArrayList arrayList = r.m;
-            if (r.l) {
-                r.l = false;
+        pag q = pqVar.q();
+        if (q != null) {
+            ArrayList arrayList = q.m;
+            if (q.l) {
+                q.l = false;
                 if (arrayList.size() > 0) {
                     arrayList.get(0).getClass();
-                    v8f.e();
+                    o7f.e();
                 }
             }
         }
@@ -234,30 +234,30 @@ public final class kq implements Window.Callback {
 
     @Override // android.view.Window.Callback
     public final void onPointerCaptureChanged(boolean z) {
-        rag.a(this.a, z);
+        mag.a(this.a, z);
     }
 
     @Override // android.view.Window.Callback
     public final boolean onPreparePanel(int i, View view, Menu menu) {
-        p57 p57Var = menu instanceof p57 ? (p57) menu : null;
-        if (i == 0 && p57Var == null) {
+        f37 f37Var = menu instanceof f37 ? (f37) menu : null;
+        if (i == 0 && f37Var == null) {
             return false;
         }
-        if (p57Var != null) {
-            p57Var.x = true;
+        if (f37Var != null) {
+            f37Var.x = true;
         }
         boolean onPreparePanel = this.a.onPreparePanel(i, view, menu);
-        if (p57Var != null) {
-            p57Var.x = false;
+        if (f37Var != null) {
+            f37Var.x = false;
         }
         return onPreparePanel;
     }
 
     @Override // android.view.Window.Callback
     public final void onProvideKeyboardShortcuts(List list, Menu menu, int i) {
-        p57 p57Var = this.e.q(0).h;
-        if (p57Var != null) {
-            d(list, p57Var, i);
+        f37 f37Var = this.e.p(0).h;
+        if (f37Var != null) {
+            d(list, f37Var, i);
         } else {
             d(list, menu, i);
         }
@@ -265,7 +265,7 @@ public final class kq implements Window.Callback {
 
     @Override // android.view.Window.Callback
     public final boolean onSearchRequested(SearchEvent searchEvent) {
-        return pag.a(this.a, searchEvent);
+        return kag.a(this.a, searchEvent);
     }
 
     @Override // android.view.Window.Callback
@@ -291,44 +291,44 @@ public final class kq implements Window.Callback {
         pq pqVar = this.e;
         Context context = pqVar.e;
         if (!pqVar.L || i != 0) {
-            return pag.b(this.a, callback, i);
+            return kag.b(this.a, callback, i);
         }
-        sca scaVar = new sca(context, callback);
+        m7g m7gVar = new m7g(context, callback);
         i9 i9Var = pqVar.y;
         if (i9Var != null) {
             i9Var.b();
         }
-        e17 e17Var = new e17(pqVar, scaVar, false, (byte) 4);
-        uag r = pqVar.r();
+        xy6 xy6Var = new xy6(pqVar, m7gVar, false, (byte) 4);
+        pag q = pqVar.q();
         byte b = 1;
-        if (r != null) {
-            tag tagVar = r.i;
-            if (tagVar != null) {
-                tagVar.b();
+        if (q != null) {
+            oag oagVar = q.i;
+            if (oagVar != null) {
+                oagVar.b();
             }
-            r.c.setHideOnContentScrollEnabled(false);
-            r.f.e();
-            tag tagVar2 = new tag(r, r.f.getContext(), e17Var);
-            p57 p57Var = tagVar2.d;
-            p57Var.w();
+            q.c.setHideOnContentScrollEnabled(false);
+            q.f.e();
+            oag oagVar2 = new oag(q, q.f.getContext(), xy6Var);
+            f37 f37Var = oagVar2.d;
+            f37Var.w();
             try {
-                if (((sca) tagVar2.e.b).y(tagVar2, p57Var)) {
-                    r.i = tagVar2;
-                    tagVar2.i();
-                    r.f.c(tagVar2);
-                    r.a(true);
+                if (((m7g) oagVar2.e.b).N(oagVar2, f37Var)) {
+                    q.i = oagVar2;
+                    oagVar2.h();
+                    q.f.c(oagVar2);
+                    q.a(true);
                 } else {
-                    tagVar2 = null;
+                    oagVar2 = null;
                 }
-                pqVar.y = tagVar2;
+                pqVar.y = oagVar2;
             } finally {
-                p57Var.v();
+                f37Var.v();
             }
         }
         if (pqVar.y == null) {
-            yrf yrfVar = pqVar.K;
-            if (yrfVar != null) {
-                yrfVar.b();
+            wrf wrfVar = pqVar.K;
+            if (wrfVar != null) {
+                wrfVar.b();
             }
             i9 i9Var2 = pqVar.y;
             if (i9Var2 != null) {
@@ -343,9 +343,9 @@ public final class kq implements Window.Callback {
                         Resources.Theme newTheme = context.getResources().newTheme();
                         newTheme.setTo(theme);
                         newTheme.applyStyle(typedValue.resourceId, true);
-                        gx2 gx2Var = new gx2(context, 0);
-                        gx2Var.getTheme().setTo(newTheme);
-                        context = gx2Var;
+                        hw2 hw2Var = new hw2(context, 0);
+                        hw2Var.getTheme().setTo(newTheme);
+                        context = hw2Var;
                     }
                     pqVar.H = new ActionBarContextView(context);
                     PopupWindow popupWindow = new PopupWindow(context, (AttributeSet) null, R.attr.actionModePopupWindowStyle);
@@ -366,27 +366,27 @@ public final class kq implements Window.Callback {
                 }
             }
             if (pqVar.H != null) {
-                yrf yrfVar2 = pqVar.K;
-                if (yrfVar2 != null) {
-                    yrfVar2.b();
+                wrf wrfVar2 = pqVar.K;
+                if (wrfVar2 != null) {
+                    wrfVar2.b();
                 }
                 pqVar.H.e();
                 Context context2 = pqVar.H.getContext();
                 ActionBarContextView actionBarContextView = pqVar.H;
-                wta wtaVar = new wta();
-                wtaVar.c = context2;
-                wtaVar.d = actionBarContextView;
-                wtaVar.e = e17Var;
-                p57 p57Var2 = new p57(actionBarContextView.getContext());
-                p57Var2.l = true;
-                wtaVar.n = p57Var2;
-                p57Var2.e = wtaVar;
-                if (scaVar.y(wtaVar, p57Var2)) {
-                    wtaVar.i();
-                    pqVar.H.c(wtaVar);
-                    pqVar.y = wtaVar;
+                apa apaVar = new apa();
+                apaVar.c = context2;
+                apaVar.d = actionBarContextView;
+                apaVar.e = xy6Var;
+                f37 f37Var2 = new f37(actionBarContextView.getContext());
+                f37Var2.l = true;
+                apaVar.n = f37Var2;
+                f37Var2.e = apaVar;
+                if (m7gVar.N(apaVar, f37Var2)) {
+                    apaVar.h();
+                    pqVar.H.c(apaVar);
+                    pqVar.y = apaVar;
                     if (pqVar.M && (viewGroup = pqVar.N) != null) {
-                        WeakHashMap weakHashMap = fqf.a;
+                        WeakHashMap weakHashMap = eqf.a;
                         if (viewGroup.isLaidOut()) {
                             z = true;
                             ActionBarContextView actionBarContextView2 = pqVar.H;
@@ -395,12 +395,12 @@ public final class kq implements Window.Callback {
                                 pqVar.H.setVisibility(0);
                                 if (pqVar.H.getParent() instanceof View) {
                                     View view = (View) pqVar.H.getParent();
-                                    WeakHashMap weakHashMap2 = fqf.a;
-                                    vpf.c(view);
+                                    WeakHashMap weakHashMap2 = eqf.a;
+                                    upf.c(view);
                                 }
                             } else {
                                 actionBarContextView2.setAlpha(0.0f);
-                                yrf a = fqf.a(pqVar.H);
+                                wrf a = eqf.a(pqVar.H);
                                 a.a(1.0f);
                                 pqVar.K = a;
                                 a.d(new fq(pqVar, b));
@@ -420,13 +420,13 @@ public final class kq implements Window.Callback {
                     pqVar.y = null;
                 }
             }
-            pqVar.y();
+            pqVar.x();
             pqVar.y = pqVar.y;
         }
-        pqVar.y();
+        pqVar.x();
         i9 i9Var3 = pqVar.y;
         if (i9Var3 != null) {
-            return scaVar.o(i9Var3);
+            return m7gVar.E(i9Var3);
         }
         return null;
     }

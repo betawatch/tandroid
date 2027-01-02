@@ -1,69 +1,83 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.util.Collections;
+import java.util.List;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class oa0 extends rz2 {
-    public final int a;
-    public final String b;
-    public final int c;
-    public final long d;
-    public final long e;
-    public final boolean f;
-    public final int g;
-    public final String h;
-    public final String i;
+public final class oa0 implements ry {
+    public byte a;
+    public long b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object g;
 
-    public oa0(int i, String str, int i2, long j, long j2, boolean z, int i3, String str2, String str3) {
-        this.a = i;
-        this.b = str;
-        this.c = i2;
-        this.d = j;
-        this.e = j2;
-        this.f = z;
-        this.g = i3;
-        this.h = str2;
-        this.i = str3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final pa0 a() {
+        String str;
+        ra0 ra0Var;
+        bb0 bb0Var;
+        if (this.a == 1 && (str = (String) this.c) != null && (ra0Var = (ra0) this.d) != null && (bb0Var = (bb0) this.e) != null) {
+            return new pa0(this.b, str, ra0Var, bb0Var, (cb0) this.f, (gb0) this.g);
         }
-        if (obj instanceof rz2) {
-            oa0 oa0Var = (oa0) ((rz2) obj);
-            if (this.a == oa0Var.a && this.b.equals(oa0Var.b) && this.c == oa0Var.c && this.d == oa0Var.d && this.e == oa0Var.e && this.f == oa0Var.f && this.g == oa0Var.g && this.h.equals(oa0Var.h) && this.i.equals(oa0Var.i)) {
-                return true;
-            }
+        StringBuilder sb = new StringBuilder();
+        if ((this.a & 1) == 0) {
+            sb.append(" timestamp");
         }
-        return false;
+        if (((String) this.c) == null) {
+            sb.append(" type");
+        }
+        if (((ra0) this.d) == null) {
+            sb.append(" app");
+        }
+        if (((bb0) this.e) == null) {
+            sb.append(" device");
+        }
+        fce.b(sr2.o("Missing required properties:", sb));
+        return null;
     }
 
-    public final int hashCode() {
-        int hashCode = (((((this.a ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c) * 1000003;
-        long j = this.d;
-        int i = (hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003;
-        long j2 = this.e;
-        return ((((((((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ (this.f ? 1231 : 1237)) * 1000003) ^ this.g) * 1000003) ^ this.h.hashCode()) * 1000003) ^ this.i.hashCode();
+    @Override // ry
+    public final int b(c50 c50Var) {
+        if (this.a == 2) {
+            long j = this.b / 1000;
+            c50Var.a = ojf.b0(Math.min(((m64) this.f).l(), j), j);
+        }
+        return this.a;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Device{arch=");
-        sb.append(this.a);
-        sb.append(", model=");
-        sb.append(this.b);
-        sb.append(", cores=");
-        sb.append(this.c);
-        sb.append(", ram=");
-        sb.append(this.d);
-        sb.append(", diskSpace=");
-        sb.append(this.e);
-        sb.append(", simulator=");
-        sb.append(this.f);
-        sb.append(", state=");
-        sb.append(this.g);
-        sb.append(", manufacturer=");
-        sb.append(this.h);
-        sb.append(", modelClass=");
-        return c50.k(sb, this.i, "}");
+    @Override // ry
+    public final bq5 e() {
+        yq yqVar = new yq(4, (byte) 6);
+        yy6 yy6Var = (yy6) this.e;
+        String str = (String) yy6Var.c;
+        if (str != null) {
+            yqVar.N(1, str);
+        }
+        String str2 = (String) yy6Var.d;
+        if (str2 != null) {
+            yqVar.N(2, str2);
+        }
+        return yqVar.g(true);
+    }
+
+    @Override // ry
+    public final void release() {
+        ((m64) this.f).h1();
+        this.a = (byte) 0;
+    }
+
+    @Override // ry
+    public final void start() {
+        m64 m64Var = (m64) this.f;
+        ki0 d = ((gc3) this.g).d(((iv3) this.d).a);
+        m64Var.B1();
+        List singletonList = Collections.singletonList(d);
+        m64Var.B1();
+        m64Var.B1();
+        m64Var.p1(-1, -9223372036854775807L, singletonList, true);
+        m64Var.a();
+        this.a = (byte) 1;
     }
 }

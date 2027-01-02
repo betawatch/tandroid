@@ -1,10 +1,19 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public interface yeb {
-    void k(float f, Canvas canvas, RectF rectF, boolean z);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class yeb {
+    public static void a(qnb qnbVar, long j, String str) {
+        TLRPC.ChannelParticipant channelParticipant;
+        if (qnbVar.user_id == j) {
+            qnbVar.rank = TextUtils.isEmpty(str) ? null : str;
+            if (!(qnbVar instanceof TLRPC.TL_chatChannelParticipant) || (channelParticipant = ((TLRPC.TL_chatChannelParticipant) qnbVar).channelParticipant) == null) {
+                return;
+            }
+            channelParticipant.rank = str;
+        }
+    }
 }

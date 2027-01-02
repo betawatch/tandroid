@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.SerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class td {
     public final int a;
@@ -34,38 +34,38 @@ public final class td {
         if (!z) {
             this.e = true;
             try {
-                String string = gg7.w1(i).d4.getString("ai_styles", null);
+                String string = rd7.w1(i).d4.getString("ai_styles", null);
                 if (string != null) {
                     SerializedData serializedData = new SerializedData(Base64.getDecoder().decode(string));
-                    bgd a = bgd.a(serializedData, serializedData.readInt32(true), true);
-                    if (a instanceof cgd) {
-                        this.c = ((cgd) a).hash;
+                    egd a = egd.a(serializedData, serializedData.readInt32(true), true);
+                    if (a instanceof fgd) {
+                        this.c = ((fgd) a).hash;
                         arrayList.clear();
-                        arrayList.addAll(((cgd) a).tones);
+                        arrayList.addAll(((fgd) a).tones);
                     }
                 }
             } catch (Exception e) {
-                qe4.g(e, true);
+                xc4.g(e, true);
             }
         }
         if (this.f >= 0 || System.currentTimeMillis() - this.g < 1800000) {
             return;
         }
-        c0e c0eVar = new c0e();
-        c0eVar.hash = this.c;
-        this.f = ConnectionsManager.getInstance(i).sendRequestTyped(c0eVar, new mc((byte) 0), new d(this, (byte) 9));
+        h0e h0eVar = new h0e();
+        h0eVar.hash = this.c;
+        this.f = ConnectionsManager.getInstance(i).sendRequestTyped(h0eVar, new mc((byte) 0), new d(this, (byte) 9));
     }
 
     public final void c() {
-        ws7.f(this.a).k(ws7.f4, this);
+        jq7.f(this.a).k(jq7.f4, this);
     }
 
     public final void d() {
-        cgd cgdVar = new cgd();
-        cgdVar.hash = this.c;
-        cgdVar.tones.addAll(this.b);
-        SerializedData serializedData = new SerializedData(cgdVar.getObjectSize());
-        cgdVar.serializeToStream(serializedData);
-        gg7.w1(this.a).d4.edit().putString("ai_styles", Base64.getEncoder().encodeToString(serializedData.toByteArray())).apply();
+        fgd fgdVar = new fgd();
+        fgdVar.hash = this.c;
+        fgdVar.tones.addAll(this.b);
+        SerializedData serializedData = new SerializedData(fgdVar.getObjectSize());
+        fgdVar.serializeToStream(serializedData);
+        rd7.w1(this.a).d4.edit().putString("ai_styles", Base64.getEncoder().encodeToString(serializedData.toByteArray())).apply();
     }
 }

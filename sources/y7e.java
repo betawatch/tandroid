@@ -2,28 +2,47 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final class y7e extends TLMethod {
-    public long chat_id;
+    public boolean emojify;
+    private int flags;
+    public boolean proofread;
+    public h1d text;
+    public qxb tone;
+    public String translate_to_lang;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
+        return (dmd) TLObject.TLdeserialize("messages.composedMessageWithAI", -1864913414 != i ? null : new dmd(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.deleteChat";
+        return "messages.composeMessageWithAI";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1540419152);
-        outputSerializedData.writeInt64(this.chat_id);
+        outputSerializedData.writeInt32(-622017143);
+        int flag = TLObject.setFlag(this.flags, 1, this.proofread);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 8, this.emojify);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 2, this.translate_to_lang != null);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 4, this.tone != null);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
+        this.text.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.translate_to_lang);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.tone.serializeToStream(outputSerializedData);
+        }
     }
 }

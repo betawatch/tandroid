@@ -1,284 +1,176 @@
 // default package
 
-import android.content.ContentValues;
-import android.database.sqlite.SQLiteDatabase;
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.os.Bundle;
-import android.os.SystemClock;
-import android.util.Pair;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.Components.FragmentContextView;
-import org.telegram.ui.LaunchActivity;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.text.style.ImageSpan;
+import android.view.KeyEvent;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g02 implements qk, te, qn3, xq5, rg6, jo6, f37, mn6, aw9, ui7, gg5, ni7, r73 {
+public final class g02 implements TextWatcher {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
+    public boolean b;
+    public boolean c;
+    public final /* synthetic */ KeyEvent.Callback d;
 
-    public /* synthetic */ g02(long j, qc0 qc0Var) {
-        this.a = (byte) 13;
-        this.b = j;
-        this.c = qc0Var;
-    }
-
-    @Override // qk
-    public final void B(int i, int i2, boolean z) {
-        boolean R0;
-        s12 s12Var = (s12) this.c;
-        g12 g12Var = s12Var.K1;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = s12Var.s1;
-        long j = this.b;
-        if (g12Var == chatAttachAlertPhotoLayout || g12Var == s12Var.z1) {
-            R0 = s12Var.R0(z, i, i2, j, s12Var.v0());
-        } else {
-            if (!g12Var.W(z, i, i2, j, s12Var.v0())) {
-                s12Var.I4 = true;
-                s12Var.dismiss();
-            }
-            R0 = false;
-        }
-        rx1 rx1Var = s12Var.p1;
-        if (rx1Var != null) {
-            rx1Var.f(!R0);
-            s12Var.p1 = null;
-        }
-    }
-
-    @Override // xq5
-    public final void I(ImageReceiver imageReceiver) {
-        byte b = this.a;
-    }
-
-    @Override // xq5
-    public final void T(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        switch (this.a) {
-            case 4:
-                o11 o11Var = (o11) this.c;
-                long j = this.b;
-                vq5 o = imageReceiver.o();
-                if (z && o != null) {
-                    Bitmap bitmap = o.c;
-                    if (bitmap == null) {
-                        Drawable drawable = o.d;
-                        if (drawable instanceof BitmapDrawable) {
-                            bitmap = ((BitmapDrawable) drawable).getBitmap();
-                        }
-                    }
-                    o11Var.onComplete(new Pair(Long.valueOf(j), bitmap));
-                    break;
-                }
-                break;
-            default:
-                ResultCallback resultCallback = (ResultCallback) this.c;
-                long j2 = this.b;
-                vq5 o2 = imageReceiver.o();
-                if (z && o2 != null && !o2.c.isRecycled()) {
-                    Bitmap bitmap2 = o2.c;
-                    if (bitmap2 == null) {
-                        Drawable drawable2 = o2.d;
-                        if (drawable2 instanceof BitmapDrawable) {
-                            bitmap2 = ((BitmapDrawable) drawable2).getBitmap();
-                        }
-                    }
-                    if (bitmap2 == null) {
-                        if (resultCallback != null) {
-                            resultCallback.onComplete(null);
-                            break;
-                        }
-                    } else {
-                        if (resultCallback != null) {
-                            resultCallback.onComplete(new Pair(Long.valueOf(j2), bitmap2));
-                        }
-                        Utilities.e.b(new df2(j2, bitmap2, (byte) 1));
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // ui7
-    public final void a(String str) {
-        ncb ncbVar = (ncb) this.c;
-        gg7.w1(ncbVar.d0.a).S1().q(this.b, str, new fcb(ncbVar, (byte) 2));
-    }
-
-    @Override // aw9
-    public final Object apply(Object obj) {
-        qc0 qc0Var = (qc0) this.c;
-        SQLiteDatabase sQLiteDatabase = (SQLiteDatabase) obj;
-        ContentValues contentValues = new ContentValues();
-        contentValues.put("next_request_ms", Long.valueOf(this.b));
-        String str = qc0Var.a;
-        xr8 xr8Var = qc0Var.c;
-        if (sQLiteDatabase.update("transport_contexts", contentValues, "backend_name = ? and priority = ?", new String[]{str, String.valueOf(yr8.a(xr8Var))}) < 1) {
-            contentValues.put("backend_name", str);
-            contentValues.put("priority", Integer.valueOf(yr8.a(xr8Var)));
-            sQLiteDatabase.insert("transport_contexts", null, contentValues);
-        }
-        return null;
-    }
-
-    @Override // mn6
-    public final boolean b(nn6 nn6Var, boolean z) {
-        rjf rjfVar = (rjf) this.c;
-        if (!z) {
-            return true;
-        }
-        rjfVar.a(Long.valueOf(this.b), nn6Var);
-        return true;
-    }
-
-    @Override // rg6
-    public final void c(mfc mfcVar, int i, boolean z, int i2, long j) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 6:
-                float[] fArr = FragmentContextView.Z0;
-                hba.B(((hh6) obj).h.K1).q0(fba.b(mfcVar, this.b, null, null, null, null, true, 0));
-                break;
-            default:
-                String str = LaunchActivity.I1;
-                hba.B(((int[]) obj)[0]).q0(fba.b(mfcVar, this.b, null, null, null, null, true, 0));
-                break;
-        }
-    }
-
-    @Override // r73
-    public final t73 createDataSource() {
-        return new xnf(((bof) this.c).h.createDataSource(), this.b);
-    }
-
-    @Override // jo6
-    public final TLRPC.Document d(TLRPC.Document document) {
-        qo6 qo6Var = (qo6) this.c;
-        long j = this.b;
-        synchronized (qo6Var) {
-            qo6Var.e.remove(Long.valueOf(j));
-        }
-        return qo6Var.i(j);
-    }
-
-    @Override // qn3
-    public final void f(jxb jxbVar, String str) {
-        yjf yjfVar = (yjf) this.c;
-        if (str == null) {
-            xo3.L(jxbVar);
-        }
-        pm.i3(new uo3(yjfVar, str), Math.max(0L, (this.b + 1200) - SystemClock.uptimeMillis()));
-    }
-
-    @Override // gg5
-    public final void g(int i, ArrayList arrayList) {
-        aa2 aa2Var = (aa2) this.c;
-        e eVar = (l6f) aa2Var.c;
-        int size = arrayList.size();
-        int[] iArr = new int[1];
-        lnd lndVar = new lnd();
-        lndVar.updates = new l8d();
-        int i2 = 0;
-        while (i2 < size) {
-            s8d s8dVar = (s8d) arrayList.get(i2);
-            gg7 messagesController = eVar.getMessagesController();
-            ud udVar = new ud((byte) 10);
-            long j = this.b;
-            messagesController.j(j, s8dVar, i, null, eVar, false, udVar, null, new zg1(aa2Var, lndVar, iArr, size, arrayList, j), false);
-            i2++;
-            size = size;
-            iArr = iArr;
-            lndVar = lndVar;
-        }
-    }
-
-    public final void l(long j, Bitmap bitmap) {
-        g88 g88Var = ((jr9) this.c).k;
-        ((kt9) g88Var.b).i.post(new ag6((Object) g88Var, this.b + j, (Object) bitmap, (byte) 29));
-    }
-
-    @Override // f37
-    public final Object m(n17 n17Var, l07 l07Var, int i) {
-        try {
-            return n17Var.o(l07Var, vr5.u(ww6.a(l07Var.c, (Bundle) this.c)), 0, this.b);
-        } catch (RuntimeException e) {
-            log.h("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e);
-            return hyh.b(e);
-        }
-    }
-
-    @Override // te
-    public final void q(bf bfVar, int i) {
-        byte b = this.a;
-        long j = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 1:
-                e1a e1aVar = ((jl3) obj).G0.h0;
-                hn3 hn3Var = (hn3) e1aVar.B0.f(j);
-                if (hn3Var != null) {
-                    e1aVar.B0.l(j);
-                    e1aVar.x0.remove(hn3Var);
-                    e1aVar.z0.remove(hn3Var);
-                    e1aVar.y0.remove(hn3Var);
-                    e1aVar.f();
-                    wi7.c0(e1aVar.w0).a.b(new uu((Object) e1aVar, j, (byte) 14));
-                    break;
-                }
-                break;
-            default:
-                ((nj3) obj).a.getMediaDataController().S1(j);
-                break;
-        }
-    }
-
-    @Override // ni7
-    public final void s(boolean z) {
-        wu1 wu1Var = ((z7f) this.c).s;
-        if (qp8.B(wu1Var)) {
-            wu1Var.Sa(this.b, false);
-        }
-    }
-
-    @Override // xq5
-    public final void t0(int i, Drawable drawable) {
-        byte b = this.a;
-    }
-
-    public /* synthetic */ g02(xo3 xo3Var, long j, yjf yjfVar) {
-        this.a = (byte) 3;
-        this.b = j;
-        this.c = yjfVar;
-    }
-
-    public /* synthetic */ g02(Object obj, long j, byte b) {
+    public /* synthetic */ g02(KeyEvent.Callback callback, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = j;
+        this.d = callback;
     }
 
-    private final void j(ImageReceiver imageReceiver) {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        int i;
+        byte b = this.a;
+        boolean z2 = false;
+        KeyEvent.Callback callback = this.d;
+        switch (b) {
+            case 0:
+                f12 f12Var = (f12) callback;
+                ave aveVar = f12Var.a;
+                xo xoVar = f12Var.E0;
+                f02 f02Var = f12Var.Q1;
+                xo xoVar2 = f12Var.D0;
+                if (this.c != TextUtils.isEmpty(editable)) {
+                    t02 t02Var = f12Var.K1;
+                    if (t02Var != null) {
+                        t02Var.O(t02Var.getSelectedItemsCount());
+                    }
+                    this.c = !this.c;
+                }
+                if (this.b) {
+                    for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
+                        editable.removeSpan(imageSpan);
+                    }
+                    lw3.l(editable, f02Var.getEditText().getPaint().getFontMetricsInt(), false);
+                    this.b = false;
+                }
+                int codePointCount = Character.codePointCount(editable, 0, editable.length());
+                f12Var.P0 = codePointCount;
+                f12Var.y0.a(codePointCount > 0, true);
+                int i2 = f12Var.O0;
+                if (i2 <= 0 || (i = i2 - f12Var.P0) > 100) {
+                    xoVar2.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new cz0(this, (byte) 15));
+                    xoVar.setAlpha(0.0f);
+                    z = true;
+                } else {
+                    if (i < -9999) {
+                        i = -9999;
+                    }
+                    long j = i;
+                    xoVar2.c(md6.E(j, ','), xoVar2.getVisibility() == 0, true);
+                    if (xoVar2.getVisibility() != 0) {
+                        xoVar2.setVisibility(0);
+                        xoVar2.setAlpha(0.0f);
+                        xoVar2.setScaleX(0.5f);
+                        xoVar2.setScaleY(0.5f);
+                    }
+                    xoVar2.animate().setListener(null).cancel();
+                    xoVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
+                    if (i < 0) {
+                        fwe.U(xoVar2, eve.j7, aveVar);
+                        z = false;
+                    } else {
+                        fwe.U(xoVar2, eve.s6, aveVar);
+                        z = true;
+                    }
+                    xoVar.c(md6.E(j, ','), false, true);
+                    xoVar.setAlpha(1.0f);
+                }
+                if (f12Var.g2 != z) {
+                    f12Var.g2 = z;
+                    f12Var.U1.invalidate();
+                }
+                if (!f12Var.k1) {
+                    if (f02Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(f02Var.getText().toString().trim())) {
+                        z2 = true;
+                    }
+                    f12Var.Z0(z2);
+                }
+                f12Var.O(true);
+                return;
+            default:
+                a3g a3gVar = (a3g) callback;
+                if (!this.b) {
+                    a3gVar.f(editable);
+                    return;
+                }
+                this.b = false;
+                this.c = true;
+                try {
+                    editable.append('.');
+                    this.c = false;
+                    a3gVar.c.setSelection(editable.length());
+                    return;
+                } catch (Throwable th) {
+                    this.c = false;
+                    throw th;
+                }
+        }
     }
 
-    private final void k(ImageReceiver imageReceiver) {
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                a3g a3gVar = (a3g) this.d;
+                w2g w2gVar = a3gVar.c;
+                if (charSequence.length() > 0 && i2 == charSequence.length() && i3 == 0 && w2gVar.getLayout() != null) {
+                    a3gVar.R = w2gVar.getLayout().getLineLeft(0) - w2gVar.getScrollX();
+                    break;
+                }
+                break;
+        }
     }
 
-    @Override // gg5
-    public final void e(s8d s8dVar) {
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.d;
+        switch (b) {
+            case 0:
+                f12 f12Var = (f12) callback;
+                if (i3 - i2 >= 1) {
+                    this.b = true;
+                }
+                if (f12Var.J4 == null) {
+                    f12Var.T();
+                }
+                if (f12Var.J4.getAdapter() != null) {
+                    f12Var.J4.setReversed(false);
+                    f12Var.J4.getAdapter().U(charSequence, f12Var.Q1.getEditText().getSelectionStart(), null, false, false);
+                    f12Var.l1();
+                    break;
+                }
+                break;
+            default:
+                this.b = i3 > 0 && TextUtils.equals(charSequence, "0");
+                a3g a3gVar = (a3g) callback;
+                if (!a3gVar.V && !this.c) {
+                    if (i2 != 0 || i3 != 0) {
+                        x0g x0gVar = a3gVar.d;
+                        boolean z = i3 > 0 && i3 >= i2;
+                        if (x0gVar.y && x0gVar.r && x0gVar.H == -1) {
+                            p39 p39Var = x0gVar.h;
+                            if (p39Var == null) {
+                                x0gVar.h0 = dja.x(x0gVar.h0, z ? -160.0f : 160.0f, 360.0f, -360.0f);
+                                break;
+                            } else if (!p39Var.b()) {
+                                x0gVar.h.setProgress(0.0f);
+                                x0gVar.h.d();
+                                break;
+                            }
+                        }
+                    }
+                }
+                break;
+        }
     }
 
-    private final void h(int i, Drawable drawable) {
-    }
-
-    private final void i(int i, Drawable drawable) {
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

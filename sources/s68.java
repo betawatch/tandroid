@@ -1,34 +1,19 @@
 // default package
 
-import java.util.TimerTask;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class s68 extends TimerTask {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t68 b;
+public final class s68 extends u0a {
+    public final /* synthetic */ v68 e;
 
-    public /* synthetic */ s68(t68 t68Var, byte b) {
-        this.a = b;
-        this.b = t68Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public s68(v68 v68Var, wh1 wh1Var) {
+        super(wh1Var);
+        this.e = v68Var;
     }
 
-    @Override // java.util.TimerTask, java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                pm.h3(new sr7(this, (byte) 17));
-                break;
-            default:
-                t68 t68Var = this.b;
-                if (t68Var.w != null) {
-                    double currentTimeMillis = System.currentTimeMillis();
-                    t68Var.H = (int) (t68Var.H - (currentTimeMillis - t68Var.J));
-                    t68Var.J = currentTimeMillis;
-                    pm.h3(new sr7(this, (byte) 18));
-                    break;
-                }
-                break;
-        }
+    @Override // u0a, android.widget.PopupWindow
+    public final void dismiss() {
+        super.dismiss();
+        this.e.s0 = null;
     }
 }

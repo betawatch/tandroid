@@ -1,21 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class a90 implements lw7 {
+public final class a90 implements vt7 {
     public static final a90 a = new a90();
-    public static final hd4 b = new hd4("window", c50.o(c50.n(p19.class, new dz(1))));
-    public static final hd4 c = new hd4("logSourceMetrics", c50.o(c50.n(p19.class, new dz(2))));
-    public static final hd4 d = new hd4("globalMetrics", c50.o(c50.n(p19.class, new dz(3))));
-    public static final hd4 e = new hd4("appNamespace", c50.o(c50.n(p19.class, new dz(4))));
+    public static final ob4 b = new ob4("storageMetrics", b50.o(b50.n(gy8.class, new cz(1))));
 
-    @Override // u44
+    @Override // c34
     public final void a(Object obj, Object obj2) {
-        pj2 pj2Var = (pj2) obj;
-        mw7 mw7Var = (mw7) obj2;
-        mw7Var.a(b, pj2Var.a);
-        mw7Var.a(c, pj2Var.b);
-        mw7Var.a(d, pj2Var.c);
-        mw7Var.a(e, pj2Var.d);
+        ((wt7) obj2).a(b, ((y25) obj).a);
     }
 }

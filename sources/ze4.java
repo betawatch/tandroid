@@ -1,45 +1,76 @@
 // default package
 
-import android.net.Uri;
-import androidx.core.content.FileProvider;
-import java.io.File;
-import java.io.IOException;
-import java.util.HashMap;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class ze4 {
-    public final String a;
-    public final HashMap b = new HashMap();
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class ze4 extends FrameLayout implements xue {
+    public final Paint a;
+    public final float[] b;
+    private Path c;
+    public float d;
 
-    public ze4(String str) {
-        this.a = str;
+    public ze4(Activity activity) {
+        super(activity);
+        Paint paint = new Paint();
+        this.a = paint;
+        this.b = new float[8];
+        this.c = new Path();
+        setWillNotDraw(false);
+        paint.setColor(eve.v0(null, eve.xi, false));
     }
 
-    public final File a(Uri uri) {
-        String encodedPath = uri.getEncodedPath();
-        int indexOf = encodedPath.indexOf(47, 1);
-        if (indexOf == -1) {
-            qf6.i(uri, "Unable to find path from root: ");
-            return null;
-        }
-        String decode = Uri.decode(encodedPath.substring(1, indexOf));
-        String decode2 = Uri.decode(encodedPath.substring(indexOf + 1));
-        File file = (File) this.b.get(decode);
-        if (file == null) {
-            qf6.i(uri, "Unable to find configured root for ");
-            return null;
-        }
-        File file2 = new File(file, decode2);
+    public final void a(float f, float f2) {
+        float[] fArr = this.b;
+        fArr[7] = f;
+        fArr[6] = f;
+        fArr[1] = f;
+        fArr[0] = f;
+        fArr[5] = f2;
+        fArr[4] = f2;
+        fArr[3] = f2;
+        fArr[2] = f2;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float measuredWidth = getMeasuredWidth() / 2.0f;
+        this.c.rewind();
+        RectF rectF = pm.P;
+        rectF.set(0.0f, 0.0f, measuredWidth - pm.Y1(this.d, 0, pm.M(4.0f)), getMeasuredHeight());
+        a(pm.M(8.0f), pm.Y1(this.d, 0, pm.M(8.0f)));
+        Path path = this.c;
+        Path.Direction direction = Path.Direction.CW;
+        float[] fArr = this.b;
+        path.addRoundRect(rectF, fArr, direction);
+        Path path2 = this.c;
+        Paint paint = this.a;
+        canvas.drawPath(path2, paint);
+        this.c.rewind();
+        rectF.set(measuredWidth + pm.Y1(this.d, 0, pm.M(4.0f)), 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        a(pm.Y1(this.d, 0, pm.M(8.0f)), pm.M(8.0f));
+        this.c.addRoundRect(rectF, fArr, direction);
+        canvas.drawPath(this.c, paint);
+    }
+
+    @Override // xue
+    public final void updateColors() {
         try {
-            File canonicalFile = file2.getCanonicalFile();
-            if (FileProvider.e(canonicalFile.getPath()).startsWith(FileProvider.e(file.getPath()).concat("/"))) {
-                return canonicalFile;
-            }
-            throw new SecurityException("Resolved path jumped beyond configured root");
-        } catch (IOException unused) {
-            qf6.i(file2, "Failed to resolve canonical path for ");
-            return null;
+            this.a.setColor(eve.v0(null, eve.xi, false));
+            invalidate();
+        } catch (Exception e) {
+            xc4.g(e, true);
         }
+    }
+
+    @Override // xue
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

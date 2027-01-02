@@ -5,32 +5,26 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
 public final class boe extends TLMethod {
-    private int flags;
-    public r0c password;
-    public i8c wallet;
+    public byte[] public_key;
+    public String token;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return acd.a(inputSerializedData, i, z);
+        return (xud) TLObject.TLdeserialize("wallet.encryptedSecretPhrasePart", 417867063 != i ? null : new xud(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "wallet.replaceWallet";
+        return "wallet.fetchEncryptedSecretPhrasePart";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-658034964);
-        int flag = TLObject.setFlag(this.flags, 1, this.password != null);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.wallet.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.password.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(-180804145);
+        outputSerializedData.writeString(this.token);
+        outputSerializedData.writeByteArray(this.public_key);
     }
 }

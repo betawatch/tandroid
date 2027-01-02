@@ -1,145 +1,128 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class fxa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lxa b;
+import android.content.Context;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.ConnectionsManager;
 
-    public /* synthetic */ fxa(lxa lxaVar, byte b) {
-        this.a = b;
-        this.b = lxaVar;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class fxa extends yef {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        yef.h(new fxa());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        lxa lxaVar = this.b;
-        switch (b) {
-            case 0:
-                lxaVar.b();
-                break;
-            case 1:
-                vxa vxaVar = lxaVar.a;
-                if (!lxaVar.u) {
-                    lxaVar.v = false;
-                    if (lxaVar.o) {
-                        lxaVar.u = true;
-                        long currentTimeMillis = System.currentTimeMillis();
-                        float min = Math.min((currentTimeMillis - lxaVar.m) / 1000.0f, 0.25f);
-                        float f = lxaVar.n + min;
-                        lxaVar.n = f;
-                        float f2 = lxaVar.j.f(f > pm.V1(0.1f, 1.0f, lxaVar.t), min);
-                        float f3 = lxaVar.k.f(lxaVar.n > pm.V1(0.1f, 1.0f, lxaVar.t), min);
-                        float f4 = lxaVar.i.f(lxaVar.j.b(0.5f), min);
-                        float f5 = lxaVar.h.f(lxaVar.j.b(0.5f) && lxaVar.i.b(0.5f), min);
-                        lxaVar.m = currentTimeMillis;
-                        if (lxaVar.j.c() && lxaVar.i.c() && lxaVar.h.c() && !lxaVar.p) {
-                            lxaVar.p = true;
-                            pm.h3(new fxa(lxaVar, (byte) 2));
-                        }
-                        if (lxaVar.j.c() && lxaVar.i.c() && lxaVar.h.b(0.25f) && !lxaVar.q) {
-                            lxaVar.q = true;
-                            pm.h3(new fxa(lxaVar, (byte) 3));
-                        }
-                        qxa qxaVar = lxaVar.b;
-                        if (qxaVar != null) {
-                            hxa hxaVar = lxaVar.h;
-                            gxa gxaVar = hxaVar.b;
-                            float f6 = hxaVar.e - f5;
-                            float f7 = f6 - 1.0f;
-                            gxa gxaVar2 = hxaVar.i;
-                            boolean z = gxaVar == gxaVar2;
-                            gxa gxaVar3 = hxaVar.c;
-                            boolean z2 = gxaVar3 == gxaVar2;
-                            gxa gxaVar4 = hxaVar.d;
-                            qxaVar.a(gxaVar, f7, z, gxaVar3, f6, z2, gxaVar4, f6 + 1.0f, gxaVar4 == gxaVar2);
-                        }
-                        qxa qxaVar2 = lxaVar.c;
-                        if (qxaVar2 != null) {
-                            hxa hxaVar2 = lxaVar.i;
-                            gxa gxaVar5 = hxaVar2.b;
-                            float f8 = hxaVar2.e - f4;
-                            float f9 = f8 - 1.0f;
-                            gxa gxaVar6 = hxaVar2.i;
-                            boolean z3 = gxaVar5 == gxaVar6;
-                            gxa gxaVar7 = hxaVar2.c;
-                            boolean z4 = gxaVar7 == gxaVar6;
-                            gxa gxaVar8 = hxaVar2.d;
-                            qxaVar2.a(gxaVar5, f9, z3, gxaVar7, f8, z4, gxaVar8, f8 + 1.0f, gxaVar8 == gxaVar6);
-                        }
-                        qxa qxaVar3 = lxaVar.d;
-                        if (qxaVar3 != null) {
-                            hxa hxaVar3 = lxaVar.k;
-                            gxa gxaVar9 = hxaVar3.b;
-                            float f10 = hxaVar3.e - f3;
-                            float f11 = f10 - 1.0f;
-                            gxa gxaVar10 = hxaVar3.i;
-                            boolean z5 = gxaVar9 == gxaVar10;
-                            gxa gxaVar11 = hxaVar3.c;
-                            boolean z6 = gxaVar11 == gxaVar10;
-                            gxa gxaVar12 = hxaVar3.d;
-                            qxaVar3.a(gxaVar9, f11, z5, gxaVar11, f10, z6, gxaVar12, f10 + 1.0f, gxaVar12 == gxaVar10);
-                        }
-                        vxaVar.g(0, ((kxa) lxaVar.i.c).c, true);
-                        oxa oxaVar = vxaVar.c;
-                        hxa hxaVar4 = lxaVar.h;
-                        gxa gxaVar13 = hxaVar4.b;
-                        jxa jxaVar = (jxa) gxaVar13;
-                        float f12 = hxaVar4.e - f5;
-                        float f13 = f12 - 1.0f;
-                        gxa gxaVar14 = hxaVar4.i;
-                        boolean z7 = gxaVar13 == gxaVar14;
-                        gxa gxaVar15 = hxaVar4.c;
-                        jxa jxaVar2 = (jxa) gxaVar15;
-                        boolean z8 = gxaVar15 == gxaVar14;
-                        gxa gxaVar16 = hxaVar4.d;
-                        jxa jxaVar3 = (jxa) gxaVar16;
-                        float f14 = f12 + 1.0f;
-                        boolean z9 = gxaVar16 == gxaVar14;
-                        hxa hxaVar5 = lxaVar.j;
-                        ixa ixaVar = (ixa) hxaVar5.b;
-                        float f15 = hxaVar5.e - f2;
-                        ixa ixaVar2 = (ixa) hxaVar5.c;
-                        ixa ixaVar3 = (ixa) hxaVar5.d;
-                        oxaVar.a = jxaVar;
-                        oxaVar.b = jxaVar2;
-                        oxaVar.c = jxaVar3;
-                        oxaVar.d = f13;
-                        oxaVar.e = f12;
-                        oxaVar.f = f14;
-                        oxaVar.h = z7;
-                        oxaVar.n = z8;
-                        oxaVar.r = z9;
-                        oxaVar.s = ixaVar;
-                        oxaVar.w = ixaVar2;
-                        oxaVar.x = ixaVar3;
-                        oxaVar.y = f15 - 1.0f;
-                        oxaVar.H = f15;
-                        oxaVar.I = f15 + 1.0f;
-                        oxaVar.invalidate();
-                        lxaVar.u = false;
-                        lxaVar.b();
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                lxaVar.o = false;
-                lxaVar.a.c.c();
-                bwa bwaVar = lxaVar.r;
-                if (bwaVar != null) {
-                    bwaVar.run();
-                    break;
-                }
-                break;
-            default:
-                bwa bwaVar2 = lxaVar.s;
-                if (bwaVar2 != null) {
-                    bwaVar2.run();
-                    break;
-                }
-                break;
+    @Override // yef
+    public final void b(View view, zef zefVar, boolean z, jgf jgfVar, ogf ogfVar) {
+        String r;
+        boolean z2;
+        boolean z3;
+        long j;
+        gxa gxaVar = (gxa) view;
+        iyc iycVar = (iyc) zefVar.H;
+        nka nkaVar = gxaVar.d;
+        vf0 vf0Var = gxaVar.c;
+        ave aveVar = gxaVar.b;
+        TextView textView = gxaVar.f;
+        TextView textView2 = gxaVar.e;
+        TextView textView3 = gxaVar.h;
+        TextView textView4 = gxaVar.n;
+        long n = pth.n(iycVar.peer);
+        gxaVar.r = !TextUtils.isEmpty(iycVar.title);
+        int i = gxaVar.a;
+        if (n < 0) {
+            jlb O0 = rd7.w1(i).O0(Long.valueOf(-n));
+            md0 md0Var = new md0((ave) null);
+            md0Var.o(O0);
+            vf0Var.h(O0, md0Var);
+            r = O0 != null ? O0.title : null;
+            z2 = false;
+        } else {
+            w8d b2 = rd7.w1(i).b2(Long.valueOf(n));
+            md0 md0Var2 = new md0((ave) null);
+            md0Var2.p(b2);
+            vf0Var.h(b2, md0Var2);
+            r = hif.r(b2);
+            z2 = !hif.v(b2);
         }
+        long currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
+        nkaVar.l(b50.f(nkaVar, r, false, null, 0), false);
+        if (TextUtils.isEmpty(iycVar.title)) {
+            z3 = z2;
+            j = currentTime;
+            textView2.setVisibility(8);
+        } else {
+            textView2.setVisibility(0);
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            if (iycVar.photo != null) {
+                cp5 cp5Var = new cp5(14.0f, i, textView2);
+                cp5Var.a(4.0f);
+                cp5Var.f = false;
+                SpannableString spannableString = new SpannableString("x");
+                z3 = z2;
+                j = currentTime;
+                spannableString.setSpan(cp5Var, 0, 1, 33);
+                cp5Var.b.b0(vo5.p(k6g.c(iycVar.photo)), "14_14", null, null, 0, 0);
+                spannableStringBuilder.append((CharSequence) spannableString).append((CharSequence) " ");
+            } else {
+                z3 = z2;
+                j = currentTime;
+            }
+            spannableStringBuilder.append(b50.f(nkaVar, iycVar.title, false, null, 0));
+            textView2.setText(spannableStringBuilder);
+        }
+        textView.setTextSize(1, gxaVar.r ? 13.0f : 14.0f);
+        if (iycVar.canceled || iycVar.bot_canceled) {
+            long j2 = iycVar.until_date;
+            textView.setText(md6.a0(null, null, j2 >= j ? 2131744398 : 2131744404, md6.u(j2, false)));
+            textView3.setVisibility(8);
+            fwe.X(textView4, eve.fk, aveVar);
+            textView4.setText(md6.M0(iycVar.bot_canceled ? z3 ? 2131744389 : 2131744388 : 2131744387, null));
+        } else {
+            long j3 = iycVar.until_date;
+            if (j3 < j) {
+                textView.setText(md6.a0(null, null, 2131744404, md6.u(j3, false)));
+                textView3.setVisibility(8);
+                qm8.y(textView4, eve.fk, aveVar, null, 2131744386);
+            } else {
+                textView.setText(md6.a0(null, null, 2131744391, md6.u(j3, false)));
+                textView3.setVisibility(0);
+                textView3.setText(oxa.j1(false, "⭐️ " + Long.toString(iycVar.pricing.amount), 0.8f, null));
+                fwe.X(textView4, eve.t6, aveVar);
+                int i2 = iycVar.pricing.period;
+                if (i2 == 2592000) {
+                    textView4.setText(md6.M0(2131744470, null));
+                } else if (i2 == 60) {
+                    textView4.setText("per minute");
+                } else if (i2 == 300) {
+                    textView4.setText("per 5 minutes");
+                }
+            }
+        }
+        gxaVar.s = z;
+        gxaVar.setWillNotDraw(!z);
+    }
+
+    @Override // yef
+    public final View d(Context context, a89 a89Var, int i, ave aveVar) {
+        return new gxa(i, aveVar, context);
+    }
+
+    @Override // yef
+    public final boolean e(zef zefVar, zef zefVar2) {
+        Object obj = zefVar.H;
+        if (!(obj instanceof iyc)) {
+            return false;
+        }
+        Object obj2 = zefVar2.H;
+        if (obj2 instanceof iyc) {
+            return TextUtils.equals(((iyc) obj).id, ((iyc) obj2).id);
+        }
+        return false;
     }
 }

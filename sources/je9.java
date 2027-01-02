@@ -1,24 +1,33 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.res.Resources;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class je9 extends e4 {
-    public static final Parcelable.Creator<je9> CREATOR = new a17((byte) 17);
-    public final Bundle a;
-    public cu b;
+public final class je9 {
+    public final Resources a;
+    public final Resources.Theme b;
 
-    public je9(Bundle bundle) {
-        this.a = bundle;
+    public je9(Resources resources, Resources.Theme theme) {
+        this.a = resources;
+        this.b = theme;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.b(parcel, 2, this.a);
-        o8i.s(parcel, r);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && je9.class == obj.getClass()) {
+            je9 je9Var = (je9) obj;
+            if (this.a.equals(je9Var.a) && Objects.equals(this.b, je9Var.b)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b);
     }
 }

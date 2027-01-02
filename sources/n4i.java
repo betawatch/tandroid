@@ -1,15 +1,19 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public interface n4i extends List {
-    Object e(int i);
+public final class n4i {
+    public final Long a;
+    public final z5i b;
+    public final Boolean c;
+    public final Boolean d;
+    public final Boolean e;
 
-    void f(bwh bwhVar);
-
-    List zzd();
-
-    n4i zze();
+    public /* synthetic */ n4i(ll2 ll2Var) {
+        this.a = (Long) ll2Var.b;
+        this.b = (z5i) ll2Var.c;
+        this.c = (Boolean) ll2Var.d;
+        this.d = (Boolean) ll2Var.e;
+        this.e = (Boolean) ll2Var.f;
+    }
 }

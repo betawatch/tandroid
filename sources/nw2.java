@@ -1,58 +1,58 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class nw2 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zw2 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class nw2 implements Iterable {
+    public final Object a = new Object();
+    public final HashMap b = new HashMap();
+    public Set c = Collections.EMPTY_SET;
+    public List d = Collections.EMPTY_LIST;
 
-    public /* synthetic */ nw2(zw2 zw2Var, byte b) {
-        this.a = b;
-        this.b = zw2Var;
+    public final int c(cs3 cs3Var) {
+        int intValue;
+        synchronized (this.a) {
+            intValue = this.b.containsKey(cs3Var) ? ((Integer) this.b.get(cs3Var)).intValue() : 0;
+        }
+        return intValue;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        zw2 zw2Var = this.b;
-        switch (b) {
-            case 0:
-                zw2Var.K = false;
-                zw2Var.z.invalidate();
-                zw2Var.b();
-                break;
-            case 1:
-                Activity activity = zw2Var.w;
-                if (activity instanceof LaunchActivity) {
-                    LaunchActivity launchActivity = (LaunchActivity) activity;
-                    if (launchActivity.O() != null && launchActivity.O().getLastFragment() != null) {
-                        launchActivity.O().getLastFragment().dismissCurrentDialog();
-                    }
-                    launchActivity.u0(new PremiumPreviewFragment(0, PremiumPreviewFragment.w0(5)));
-                }
-                zw2Var.K = false;
-                zw2Var.z.invalidate();
-                zw2Var.b();
-                break;
-            case 2:
-                xw2 xw2Var = zw2Var.l;
-                if (xw2Var != null) {
-                    xw2Var.C1();
-                }
-                zw2Var.d();
-                break;
-            default:
-                xw2 xw2Var2 = zw2Var.l;
-                if (xw2Var2 != null) {
-                    xw2Var2.Q();
-                }
-                zw2Var.d();
-                break;
+    public final void g(cs3 cs3Var) {
+        synchronized (this.a) {
+            Integer num = (Integer) this.b.get(cs3Var);
+            if (num == null) {
+                return;
+            }
+            ArrayList arrayList = new ArrayList(this.d);
+            arrayList.remove(cs3Var);
+            this.d = DesugarCollections.unmodifiableList(arrayList);
+            int intValue = num.intValue();
+            HashMap hashMap = this.b;
+            if (intValue == 1) {
+                hashMap.remove(cs3Var);
+                HashSet hashSet = new HashSet(this.c);
+                hashSet.remove(cs3Var);
+                this.c = DesugarCollections.unmodifiableSet(hashSet);
+            } else {
+                hashMap.put(cs3Var, Integer.valueOf(num.intValue() - 1));
+            }
         }
+    }
+
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        Iterator it;
+        synchronized (this.a) {
+            it = this.d.iterator();
+        }
+        return it;
     }
 }

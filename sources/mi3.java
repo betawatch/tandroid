@@ -1,28 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mi3 implements yjf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jl3 b;
+import android.text.SpannableStringBuilder;
 
-    public /* synthetic */ mi3(jl3 jl3Var, byte b) {
-        this.a = b;
-        this.b = jl3Var;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class mi3 extends vz8 {
+    public final /* synthetic */ byte f0 = 0;
+    public final /* synthetic */ Object g0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mi3(n6f n6fVar, SpannableStringBuilder spannableStringBuilder, SpannableStringBuilder spannableStringBuilder2) {
+        super(spannableStringBuilder, spannableStringBuilder2);
+        this.g0 = n6fVar;
     }
 
-    @Override // yjf
-    public final void a(Object obj) {
-        byte b = this.a;
-        jl3 jl3Var = this.b;
+    @Override // vz8
+    public final float d() {
+        byte b = this.f0;
+        Object obj = this.g0;
         switch (b) {
             case 0:
-                jl3Var.T1 = (Long) obj;
-                jl3Var.A5();
-                break;
+                return ((ck3) obj).a.getViewOffset();
             default:
-                jl3Var.y4((elb) obj);
-                break;
+                return ((n6f) obj).R.p3;
         }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mi3(String str, String str2, ck3 ck3Var) {
+        super(str, str2);
+        this.g0 = ck3Var;
     }
 }

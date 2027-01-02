@@ -1,21 +1,43 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class ty0 extends View {
-    public int a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ty0 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ xjf b;
+    public final /* synthetic */ boolean[] c;
 
-    @Override // android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
+    public /* synthetic */ ty0(xjf xjfVar, boolean[] zArr) {
+        this.b = xjfVar;
+        this.c = zArr;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        boolean[] zArr = this.c;
+        xjf xjfVar = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    xjfVar.a(Boolean.FALSE);
+                    zArr[0] = true;
+                    break;
+                }
+                break;
+            default:
+                if (!zArr[0]) {
+                    xjfVar.a(Boolean.FALSE);
+                    break;
+                }
+                break;
+        }
+    }
+
+    public /* synthetic */ ty0(boolean[] zArr, xjf xjfVar) {
+        this.c = zArr;
+        this.b = xjfVar;
     }
 }

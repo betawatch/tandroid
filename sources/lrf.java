@@ -1,34 +1,46 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
 import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class lrf extends AnimatorListenerAdapter {
-    public boolean a;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ urf d;
+public final /* synthetic */ class lrf implements p79, q79 {
+    public final /* synthetic */ rrf a;
 
-    public lrf(urf urfVar, View view, float f) {
-        this.d = urfVar;
-        this.b = view;
-        this.c = f;
+    public /* synthetic */ lrf(rrf rrfVar) {
+        this.a = rrfVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        super.onAnimationCancel(animator);
-        this.a = true;
+    @Override // p79
+    public final boolean H(View view) {
+        return false;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        if (this.a) {
-            return;
+    @Override // q79
+    public final boolean f(int i, View view) {
+        rjf rjfVar = this.a.b;
+        if (rjfVar == null) {
+            return false;
         }
-        this.d.D(this.b, this.c);
+        return ((Boolean) rjfVar.h(Integer.valueOf(((prf) view).a.a), view)).booleanValue();
+    }
+
+    @Override // p79
+    public final void g(float f, float f2, int i, View view) {
+        rrf rrfVar = this.a;
+        qrf qrfVar = rrfVar.H;
+        if (qrfVar == null || qrfVar.c()) {
+            prf prfVar = (prf) view;
+            if (i != rrfVar.J || rrfVar.H == null) {
+                rjf rjfVar = rrfVar.p0;
+                if (rjfVar == null || !((Boolean) rjfVar.h(Integer.valueOf(prfVar.a.a), Integer.valueOf(i))).booleanValue()) {
+                    rrfVar.f(prfVar.a.a, i);
+                }
+            }
+        }
+    }
+
+    @Override // p79
+    public final void q(View view, float f, float f2) {
     }
 }

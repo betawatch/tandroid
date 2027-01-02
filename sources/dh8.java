@@ -1,134 +1,184 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PhotoViewer;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class dh8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PhotoViewer b;
+public abstract class dh8 extends View {
+    public Bitmap a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public float e;
+    public float f;
+    private Path h;
+    public final Rect n;
+    public final RectF r;
+    public int s;
+    public boolean w;
+    public dt2 x;
+    public float y;
 
-    public /* synthetic */ dh8(PhotoViewer photoViewer, byte b) {
-        this.a = b;
-        this.b = photoViewer;
+    public dh8(Context context, Bitmap bitmap) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        Paint paint3 = new Paint(1);
+        this.d = paint3;
+        this.e = 0.5f;
+        this.f = 0.5f;
+        this.h = new Path();
+        this.n = new Rect();
+        this.r = new RectF();
+        this.a = bitmap;
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setStrokeWidth(pm.M(4.0f));
+        paint.setColor(-1);
+        paint2.setStyle(style);
+        paint2.setStrokeWidth(pm.M(1.0f));
+        paint2.setColor(-1711276033);
+        paint3.setStyle(style);
+        paint3.setStrokeWidth(pm.M(12.0f));
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        s12 s12Var;
-        byte b = this.a;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
-            case 0:
-                photoViewer.r6 = null;
-                pd8 pd8Var = photoViewer.G1;
-                if (pd8Var != null) {
-                    boolean j = pd8Var.b.j();
-                    ImageView imageView = photoViewer.e1;
-                    if (j) {
-                        bwe.s(imageView, ave.ig, photoViewer.z2, PorterDuff.Mode.MULTIPLY);
-                    } else {
-                        imageView.setColorFilter((ColorFilter) null);
-                    }
-                    photoViewer.i6 = 0.0f;
-                    photoViewer.i0.invalidate();
-                    break;
-                }
-                break;
-            case 1:
-                photoViewer.w3 = null;
-                break;
-            case 2:
-                Drawable[] drawableArr = PhotoViewer.m9;
-                photoViewer.r2();
-                break;
-            case 3:
-                photoViewer.P1.i0(false);
-                oh8 oh8Var = photoViewer.P1;
-                oh8Var.Y0.setTypeface(jc8.e(oh8Var.u1).j);
-                oh8Var.D0.setVisibility(0);
-                oh8Var.A0.setVisibility(0);
-                oh8Var.B0.setVisibility(0);
-                t38 t38Var = photoViewer.A4;
-                t38Var.f = true;
-                int childCount = t38Var.getChildCount();
-                for (int i = 0; i < childCount; i++) {
-                    t38Var.getChildAt(i).setVisibility(4);
-                }
-                photoViewer.r6 = null;
-                photoViewer.w4 = (byte) 3;
-                photoViewer.c0().P.b(photoViewer.w4 != 0);
-                d16 d16Var = photoViewer.O1;
-                if (d16Var != null) {
-                    d16Var.b(photoViewer.w4 != 3);
-                }
-                photoViewer.q6 = -1;
-                float A1 = photoViewer.A1(false);
-                photoViewer.c6 = A1;
-                photoViewer.g6 = A1;
-                photoViewer.e6 = 0.0f;
-                photoViewer.f6 = 0.0f;
-                photoViewer.K2(A1);
-                photoViewer.x2 = true;
-                photoViewer.i0.invalidate();
-                ki8 ki8Var = photoViewer.d;
-                if (ki8Var == null || !ki8Var.P()) {
-                    photoViewer.X0();
-                    break;
-                }
-                break;
-            case 4:
-                AnimatorSet animatorSet = photoViewer.F1;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    photoViewer.s1.setVisibility(8);
-                    photoViewer.F1 = null;
-                    break;
-                }
-                break;
-            case 5:
-                pm.h3(new ke8(this, (byte) 9));
-                break;
-            case 6:
-                photoViewer.o6 = 1.0f;
-                Runnable runnable = photoViewer.r4;
-                if (runnable != null) {
-                    wu1 wu1Var = photoViewer.n4;
-                    if (wu1Var == null && (s12Var = photoViewer.e2) != null) {
-                        e eVar = s12Var.n1;
-                        if (eVar instanceof wu1) {
-                            wu1Var = (wu1) eVar;
-                        }
-                    }
-                    if (wu1Var != null) {
-                        y78 y78Var = new y78(this, runnable, (byte) 19);
-                        wu1Var.G6(y78Var);
-                        pm.i3(y78Var, 1000L);
-                        break;
-                    } else {
-                        runnable.run();
-                        photoViewer.r4 = null;
-                        break;
-                    }
-                }
-                break;
-            case 7:
-                photoViewer.r6 = null;
-                photoViewer.i0.invalidate();
-                break;
-            case 8:
-                photoViewer.B3[0].setTag(null);
-                break;
-            default:
-                photoViewer.B3[0].setTag(null);
-                break;
+    public final void a(boolean z) {
+        if (this.w) {
+            return;
         }
+        this.w = true;
+        ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(150L);
+        duration.setInterpolator(q33.f);
+        duration.addUpdateListener(new x46(this, (byte) 23));
+        duration.addListener(new ph4(this, z, (byte) 21));
+        duration.start();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ((vl2) this).H.q1.e();
+        this.a.recycle();
+        this.a = null;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float min = Math.min(getWidth(), getHeight()) * 0.2f;
+        float width = this.e * getWidth();
+        float height = this.f * getHeight();
+        int round = Math.round(this.e * this.a.getWidth());
+        int round2 = Math.round(this.f * this.a.getHeight());
+        int pixel = this.a.getPixel(Utilities.j(round, r5.getWidth() - 1, 0), Utilities.j(round2, this.a.getHeight() - 1, 0));
+        this.s = pixel;
+        Paint paint = this.d;
+        paint.setColor(pixel);
+        float f = this.y;
+        if (f == 0.0f || f == 1.0f) {
+            canvas.save();
+        } else {
+            RectF rectF = pm.P;
+            rectF.set(width - min, height - min, width + min, height + min);
+            canvas.saveLayerAlpha(rectF, (int) (this.y * 255.0f), 31);
+        }
+        float f2 = (this.y * 0.5f) + 0.5f;
+        canvas.scale(f2, f2, width, height);
+        this.h.rewind();
+        Path path = this.h;
+        Path.Direction direction = Path.Direction.CW;
+        path.addCircle(width, height, min, direction);
+        canvas.clipPath(this.h);
+        Rect rect = this.n;
+        rect.set(round - 4, round2 - 4, round + 4, round2 + 4);
+        RectF rectF2 = this.r;
+        rectF2.set(width - min, height - min, width + min, height + min);
+        canvas.drawBitmap(this.a, rect, rectF2, (Paint) null);
+        float strokeWidth = min - (paint.getStrokeWidth() / 2.0f);
+        canvas.drawCircle(width, height, strokeWidth, paint);
+        float strokeWidth2 = strokeWidth - (paint.getStrokeWidth() / 2.0f);
+        Paint paint2 = this.b;
+        float strokeWidth3 = strokeWidth2 - (paint2.getStrokeWidth() / 2.0f);
+        canvas.drawCircle(width, height, strokeWidth3, paint2);
+        float strokeWidth4 = strokeWidth3 - (paint2.getStrokeWidth() / 2.0f);
+        this.h.rewind();
+        this.h.addCircle(width, height, strokeWidth4, direction);
+        canvas.clipPath(this.h);
+        float f3 = (strokeWidth4 * 2.0f) / 8.0f;
+        this.h.rewind();
+        float f4 = -3.5f;
+        for (float f5 = -3.5f; f5 < 4.5f; f5 += 1.0f) {
+            float f6 = (f5 * f3) + width;
+            this.h.moveTo(f6, height - strokeWidth4);
+            this.h.lineTo(f6, height + strokeWidth4);
+        }
+        while (true) {
+            Path path2 = this.h;
+            if (f4 >= 4.5f) {
+                canvas.drawPath(path2, this.c);
+                float f7 = f3 / 2.0f;
+                rectF2.set(width - f7, height - f7, width + f7, height + f7);
+                canvas.drawRoundRect(rectF2, pm.M(1.0f), pm.M(1.0f), paint2);
+                canvas.restore();
+                return;
+            }
+            float f8 = (f4 * f3) + height;
+            path2.moveTo(width - strokeWidth4, f8);
+            this.h.lineTo(width + strokeWidth4, f8);
+            f4 += 1.0f;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        if (i == 0 || i2 == 0 || i3 == 0 || i4 == 0 || !isLaidOut()) {
+            return;
+        }
+        this.e = (i3 * this.e) / i;
+        this.f = (i4 * this.f) / i2;
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            this.e = motionEvent.getX() / getWidth();
+            this.f = motionEvent.getY() / getHeight();
+            invalidate();
+            getParent().requestDisallowInterceptTouchEvent(true);
+            return true;
+        }
+        if (actionMasked == 1) {
+            a(true);
+            return true;
+        }
+        if (actionMasked != 2) {
+            if (actionMasked != 3) {
+                return true;
+            }
+            a(false);
+            return true;
+        }
+        this.e = motionEvent.getX() / getWidth();
+        this.f = motionEvent.getY() / getHeight();
+        invalidate();
+        return true;
+    }
+
+    public void setColorListener(dt2 dt2Var) {
+        this.x = dt2Var;
     }
 }

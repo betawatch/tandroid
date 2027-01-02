@@ -1,112 +1,42 @@
 // default package
 
-import android.os.Environment;
-import android.provider.MediaStore;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class cx4 {
-    public static volatile cx4 n;
-    public static final hh2 o = new hh2((byte) 2);
-    public final dx4 b;
-    public yw4 d;
-    public boolean e;
-    public boolean f;
-    public boolean i;
-    public boolean j;
-    public final wz0 l;
-    public volatile boolean m;
-    public final uq3 a = new uq3("galleryStore", 10);
-    public final ArrayList c = new ArrayList();
-    public int g = -1;
-    public final ArrayList h = new ArrayList();
-    public final lj4 k = new lj4(this, 17);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class cx4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ex4 b;
 
-    public cx4() {
-        String str;
-        wz0 wz0Var = new wz0();
-        wz0Var.a = -1L;
-        wz0Var.b = -4611686018427387904L;
-        this.l = wz0Var;
-        try {
-            str = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DCIM).getAbsolutePath() + "/Camera/";
-        } catch (Exception e) {
-            qe4.g(e, true);
-            str = null;
-        }
-        this.b = new dx4(new z37(a.b), new xw4(rf6.M0(2131754252, null), rf6.M0(2131754245, null), rf6.M0(2131754240, null), rf6.M0(2131748830, null), o), str);
+    public /* synthetic */ cx4(ex4 ex4Var, byte b) {
+        this.a = b;
+        this.b = ex4Var;
     }
 
-    public static cx4 a() {
-        cx4 cx4Var;
-        cx4 cx4Var2 = n;
-        if (cx4Var2 != null) {
-            return cx4Var2;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ex4 ex4Var = this.b;
+        switch (b) {
+            case 0:
+                fx4 fx4Var = ex4Var.r;
+                String str = fx4Var.U1;
+                new d41(fx4Var.c, fx4Var.K0).Q(R.raw.chats_infotip, 36, ((str == null || str.isEmpty()) && fx4Var.R1.to_id == -1) ? md6.M0(2131753289, null) : md6.M0(2131753288, null)).k(true);
+                break;
+            case 1:
+                String str2 = "https://t.me/giftcode/" + ex4Var.h;
+                dk3 dk3Var = new dk3(vd4.l(3, "onlySelect", "dialogsType", true));
+                dk3Var.H2 = new ju3(ex4Var, str2, (byte) 7);
+                ex4Var.e.presentFragment(dk3Var);
+                ex4Var.r.dismiss();
+                break;
+            default:
+                fx4 fx4Var2 = ex4Var.r;
+                sn8 sn8Var = new sn8(fx4Var2.q1, fx4Var2.a, null, null, null, fx4Var2.K0);
+                sn8Var.D2 = true;
+                sn8Var.W1 = true;
+                fx4Var2.q1.showDialog(sn8Var);
+                break;
         }
-        synchronized (cx4.class) {
-            cx4Var = n;
-            if (cx4Var == null) {
-                cx4Var = new cx4();
-                n = cx4Var;
-            }
-        }
-        return cx4Var;
-    }
-
-    public final void b(int i) {
-        int i2 = 1;
-        this.e = true;
-        if (!this.j) {
-            this.j = true;
-            c53 c53Var = new c53(this, (byte) 1);
-            try {
-                a.b.getContentResolver().registerContentObserver(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, true, c53Var);
-                a.b.getContentResolver().registerContentObserver(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, true, c53Var);
-            } catch (Exception e) {
-                qe4.g(e, true);
-            }
-        }
-        if (this.d == null && !this.f) {
-            i2 = 2;
-        }
-        d(i2, i);
-    }
-
-    public final void c(bx4 bx4Var) {
-        this.c.remove(bx4Var);
-    }
-
-    public final void d(int i, int i2) {
-        if (i2 != 0) {
-            Integer valueOf = Integer.valueOf(i2);
-            ArrayList arrayList = this.h;
-            if (!arrayList.contains(valueOf)) {
-                arrayList.add(Integer.valueOf(i2));
-            }
-        }
-        this.g = Math.max(this.g, i);
-        if (this.f) {
-            return;
-        }
-        e();
-    }
-
-    public final void e() {
-        int i = this.g;
-        if (i < 0) {
-            return;
-        }
-        this.g = -1;
-        ArrayList arrayList = this.h;
-        int size = arrayList.size();
-        int[] iArr = new int[size];
-        for (int i2 = 0; i2 < size; i2++) {
-            iArr[i2] = ((Integer) arrayList.get(i2)).intValue();
-        }
-        arrayList.clear();
-        this.f = true;
-        this.a.postRunnable(new ua7((Object) this, i, (Object) this.d, this.c.toArray(new bx4[0]), (Object) iArr, (byte) 15));
     }
 }

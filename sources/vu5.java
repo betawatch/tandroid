@@ -1,12 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class vu5 extends y7g {
-    public final int b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    public vu5(int i) {
-        super(20, "The end of the stream has been reached unexpectedly.");
-        this.b = i;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class vu5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wu5 b;
+
+    public /* synthetic */ vu5(wu5 wu5Var, byte b) {
+        this.a = b;
+        this.b = wu5Var;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        wu5 wu5Var = this.b;
+        switch (b) {
+            case 0:
+                wu5Var.e.W1 = null;
+                wu5Var.requestLayout();
+                break;
+            default:
+                wu5Var.e.W1 = null;
+                wu5Var.a = false;
+                break;
+        }
     }
 }

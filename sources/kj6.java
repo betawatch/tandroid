@@ -1,315 +1,88 @@
 // default package
 
-import android.app.Dialog;
-import android.text.SpannableStringBuilder;
-import org.telegram.messenger.Utilities;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import java.util.concurrent.CancellationException;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kj6 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nj6 b;
+public final /* synthetic */ class kj6 implements rx2, OnSuccessListener, OnFailureListener {
+    public final /* synthetic */ oj6 a;
 
-    public /* synthetic */ kj6(nj6 nj6Var, byte b) {
-        this.a = b;
-        this.b = nj6Var;
+    public /* synthetic */ kj6(oj6 oj6Var) {
+        this.a = oj6Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final jxb jxbVar) {
-        byte b = this.a;
-        final nj6 nj6Var = this.b;
-        switch (b) {
-            case 0:
-                final byte b2 = 0;
-                pm.h3(new Runnable() { // from class: lj6
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        int i;
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        jxb jxbVar2 = jxbVar;
-                        nj6 nj6Var2 = nj6Var;
-                        byte b4 = 0;
-                        switch (b3) {
-                            case 0:
-                                if (jxbVar2 == null) {
-                                    nj6Var2.n = (led) tLObject2;
-                                    nj6Var2.h(null);
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                tl6 tl6Var = nj6Var2.H;
-                                tl6Var.O1(false, true);
-                                if (jxbVar2 != null) {
-                                    if (!jxbVar2.text.startsWith("FLOOD_WAIT")) {
-                                        tl6Var.P1(rf6.M0(2131745599, null), jxbVar2.text);
-                                        break;
-                                    } else {
-                                        int intValue = Utilities.A(jxbVar2.text).intValue();
-                                        tl6Var.P1(rf6.M0(2131742169, null), rf6.a0("FloodWaitTime", null, 2131750604, intValue < 60 ? rf6.G(intValue, "Seconds", new Object[0]) : rf6.G(intValue / 60, "Minutes", new Object[0])));
-                                        break;
-                                    }
-                                } else {
-                                    mgd mgdVar = (mgd) tLObject2;
-                                    if (tl6Var.getParentActivity() != null) {
-                                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(tl6Var.getParentActivity());
-                                        String str = mgdVar.email_pattern;
-                                        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(str);
-                                        int indexOf = str.indexOf(42);
-                                        int lastIndexOf = str.lastIndexOf(42);
-                                        if (indexOf != lastIndexOf && indexOf != -1 && lastIndexOf != -1) {
-                                            qte qteVar = new qte();
-                                            qteVar.a |= 256;
-                                            qteVar.b = indexOf;
-                                            int i2 = lastIndexOf + 1;
-                                            qteVar.c = i2;
-                                            valueOf.setSpan(new rte(qteVar, 0), indexOf, i2, 0);
-                                        }
-                                        SpannableStringBuilder n0 = pm.n0(rf6.M0(2131745608, null), valueOf);
-                                        bf bfVar = alertDialog$Builder.a;
-                                        bfVar.X = n0;
-                                        bfVar.V = rf6.M0(2131745606, "RestoreEmailSentTitle");
-                                        alertDialog$Builder.j(rf6.M0(2131751694, null), new sv3(nj6Var2, mgdVar, (byte) 29));
-                                        Dialog showDialog = tl6Var.showDialog(bfVar);
-                                        if (showDialog != null) {
-                                            showDialog.setCanceledOnTouchOutside(false);
-                                            showDialog.setCancelable(false);
-                                            break;
-                                        }
-                                    }
-                                }
-                                break;
-                            default:
-                                tl6 tl6Var2 = nj6Var2.H;
-                                nj6Var2.h = false;
-                                if (jxbVar2 != null && "SRP_ID_INVALID".equals(jxbVar2.text)) {
-                                    twd twdVar = new twd();
-                                    i = ((e) tl6Var2).currentAccount;
-                                    ConnectionsManager.getInstance(i).sendRequest(twdVar, new kj6(nj6Var2, b4), 8);
-                                    break;
-                                } else if (!(tLObject2 instanceof fgd)) {
-                                    tl6Var2.O1(false, true);
-                                    if (!jxbVar2.text.equals("PASSWORD_HASH_INVALID")) {
-                                        if (!jxbVar2.text.startsWith("FLOOD_WAIT")) {
-                                            tl6Var2.P1(rf6.M0(2131745599, null), jxbVar2.text);
-                                            break;
-                                        } else {
-                                            int intValue2 = Utilities.A(jxbVar2.text).intValue();
-                                            tl6Var2.P1(rf6.M0(2131745599, null), rf6.a0("FloodWaitTime", null, 2131750604, intValue2 < 60 ? rf6.G(intValue2, "Seconds", new Object[0]) : rf6.G(intValue2 / 60, "Minutes", new Object[0])));
-                                            break;
-                                        }
-                                    } else if (tl6Var2.getParentActivity() != null) {
-                                        nj6Var2.a.setText("");
-                                        tl6.U1(nj6Var2.y, true);
-                                        break;
-                                    }
-                                } else {
-                                    tl6Var2.b2(false, true);
-                                    nj6Var2.postDelayed(new b36(nj6Var2, tLObject2, (byte) 29), 150L);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 1:
-                final byte b3 = 1;
-                pm.h3(new Runnable() { // from class: lj6
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        int i;
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        jxb jxbVar2 = jxbVar;
-                        nj6 nj6Var2 = nj6Var;
-                        byte b4 = 0;
-                        switch (b32) {
-                            case 0:
-                                if (jxbVar2 == null) {
-                                    nj6Var2.n = (led) tLObject2;
-                                    nj6Var2.h(null);
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                tl6 tl6Var = nj6Var2.H;
-                                tl6Var.O1(false, true);
-                                if (jxbVar2 != null) {
-                                    if (!jxbVar2.text.startsWith("FLOOD_WAIT")) {
-                                        tl6Var.P1(rf6.M0(2131745599, null), jxbVar2.text);
-                                        break;
-                                    } else {
-                                        int intValue = Utilities.A(jxbVar2.text).intValue();
-                                        tl6Var.P1(rf6.M0(2131742169, null), rf6.a0("FloodWaitTime", null, 2131750604, intValue < 60 ? rf6.G(intValue, "Seconds", new Object[0]) : rf6.G(intValue / 60, "Minutes", new Object[0])));
-                                        break;
-                                    }
-                                } else {
-                                    mgd mgdVar = (mgd) tLObject2;
-                                    if (tl6Var.getParentActivity() != null) {
-                                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(tl6Var.getParentActivity());
-                                        String str = mgdVar.email_pattern;
-                                        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(str);
-                                        int indexOf = str.indexOf(42);
-                                        int lastIndexOf = str.lastIndexOf(42);
-                                        if (indexOf != lastIndexOf && indexOf != -1 && lastIndexOf != -1) {
-                                            qte qteVar = new qte();
-                                            qteVar.a |= 256;
-                                            qteVar.b = indexOf;
-                                            int i2 = lastIndexOf + 1;
-                                            qteVar.c = i2;
-                                            valueOf.setSpan(new rte(qteVar, 0), indexOf, i2, 0);
-                                        }
-                                        SpannableStringBuilder n0 = pm.n0(rf6.M0(2131745608, null), valueOf);
-                                        bf bfVar = alertDialog$Builder.a;
-                                        bfVar.X = n0;
-                                        bfVar.V = rf6.M0(2131745606, "RestoreEmailSentTitle");
-                                        alertDialog$Builder.j(rf6.M0(2131751694, null), new sv3(nj6Var2, mgdVar, (byte) 29));
-                                        Dialog showDialog = tl6Var.showDialog(bfVar);
-                                        if (showDialog != null) {
-                                            showDialog.setCanceledOnTouchOutside(false);
-                                            showDialog.setCancelable(false);
-                                            break;
-                                        }
-                                    }
-                                }
-                                break;
-                            default:
-                                tl6 tl6Var2 = nj6Var2.H;
-                                nj6Var2.h = false;
-                                if (jxbVar2 != null && "SRP_ID_INVALID".equals(jxbVar2.text)) {
-                                    twd twdVar = new twd();
-                                    i = ((e) tl6Var2).currentAccount;
-                                    ConnectionsManager.getInstance(i).sendRequest(twdVar, new kj6(nj6Var2, b4), 8);
-                                    break;
-                                } else if (!(tLObject2 instanceof fgd)) {
-                                    tl6Var2.O1(false, true);
-                                    if (!jxbVar2.text.equals("PASSWORD_HASH_INVALID")) {
-                                        if (!jxbVar2.text.startsWith("FLOOD_WAIT")) {
-                                            tl6Var2.P1(rf6.M0(2131745599, null), jxbVar2.text);
-                                            break;
-                                        } else {
-                                            int intValue2 = Utilities.A(jxbVar2.text).intValue();
-                                            tl6Var2.P1(rf6.M0(2131745599, null), rf6.a0("FloodWaitTime", null, 2131750604, intValue2 < 60 ? rf6.G(intValue2, "Seconds", new Object[0]) : rf6.G(intValue2 / 60, "Minutes", new Object[0])));
-                                            break;
-                                        }
-                                    } else if (tl6Var2.getParentActivity() != null) {
-                                        nj6Var2.a.setText("");
-                                        tl6.U1(nj6Var2.y, true);
-                                        break;
-                                    }
-                                } else {
-                                    tl6Var2.b2(false, true);
-                                    nj6Var2.postDelayed(new b36(nj6Var2, tLObject2, (byte) 29), 150L);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                final byte b4 = 2;
-                pm.h3(new Runnable() { // from class: lj6
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        int i;
-                        byte b32 = b4;
-                        TLObject tLObject2 = tLObject;
-                        jxb jxbVar2 = jxbVar;
-                        nj6 nj6Var2 = nj6Var;
-                        byte b42 = 0;
-                        switch (b32) {
-                            case 0:
-                                if (jxbVar2 == null) {
-                                    nj6Var2.n = (led) tLObject2;
-                                    nj6Var2.h(null);
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                tl6 tl6Var = nj6Var2.H;
-                                tl6Var.O1(false, true);
-                                if (jxbVar2 != null) {
-                                    if (!jxbVar2.text.startsWith("FLOOD_WAIT")) {
-                                        tl6Var.P1(rf6.M0(2131745599, null), jxbVar2.text);
-                                        break;
-                                    } else {
-                                        int intValue = Utilities.A(jxbVar2.text).intValue();
-                                        tl6Var.P1(rf6.M0(2131742169, null), rf6.a0("FloodWaitTime", null, 2131750604, intValue < 60 ? rf6.G(intValue, "Seconds", new Object[0]) : rf6.G(intValue / 60, "Minutes", new Object[0])));
-                                        break;
-                                    }
-                                } else {
-                                    mgd mgdVar = (mgd) tLObject2;
-                                    if (tl6Var.getParentActivity() != null) {
-                                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(tl6Var.getParentActivity());
-                                        String str = mgdVar.email_pattern;
-                                        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(str);
-                                        int indexOf = str.indexOf(42);
-                                        int lastIndexOf = str.lastIndexOf(42);
-                                        if (indexOf != lastIndexOf && indexOf != -1 && lastIndexOf != -1) {
-                                            qte qteVar = new qte();
-                                            qteVar.a |= 256;
-                                            qteVar.b = indexOf;
-                                            int i2 = lastIndexOf + 1;
-                                            qteVar.c = i2;
-                                            valueOf.setSpan(new rte(qteVar, 0), indexOf, i2, 0);
-                                        }
-                                        SpannableStringBuilder n0 = pm.n0(rf6.M0(2131745608, null), valueOf);
-                                        bf bfVar = alertDialog$Builder.a;
-                                        bfVar.X = n0;
-                                        bfVar.V = rf6.M0(2131745606, "RestoreEmailSentTitle");
-                                        alertDialog$Builder.j(rf6.M0(2131751694, null), new sv3(nj6Var2, mgdVar, (byte) 29));
-                                        Dialog showDialog = tl6Var.showDialog(bfVar);
-                                        if (showDialog != null) {
-                                            showDialog.setCanceledOnTouchOutside(false);
-                                            showDialog.setCancelable(false);
-                                            break;
-                                        }
-                                    }
-                                }
-                                break;
-                            default:
-                                tl6 tl6Var2 = nj6Var2.H;
-                                nj6Var2.h = false;
-                                if (jxbVar2 != null && "SRP_ID_INVALID".equals(jxbVar2.text)) {
-                                    twd twdVar = new twd();
-                                    i = ((e) tl6Var2).currentAccount;
-                                    ConnectionsManager.getInstance(i).sendRequest(twdVar, new kj6(nj6Var2, b42), 8);
-                                    break;
-                                } else if (!(tLObject2 instanceof fgd)) {
-                                    tl6Var2.O1(false, true);
-                                    if (!jxbVar2.text.equals("PASSWORD_HASH_INVALID")) {
-                                        if (!jxbVar2.text.startsWith("FLOOD_WAIT")) {
-                                            tl6Var2.P1(rf6.M0(2131745599, null), jxbVar2.text);
-                                            break;
-                                        } else {
-                                            int intValue2 = Utilities.A(jxbVar2.text).intValue();
-                                            tl6Var2.P1(rf6.M0(2131745599, null), rf6.a0("FloodWaitTime", null, 2131750604, intValue2 < 60 ? rf6.G(intValue2, "Seconds", new Object[0]) : rf6.G(intValue2 / 60, "Minutes", new Object[0])));
-                                            break;
-                                        }
-                                    } else if (tl6Var2.getParentActivity() != null) {
-                                        nj6Var2.a.setText("");
-                                        tl6.U1(nj6Var2.y, true);
-                                        break;
-                                    }
-                                } else {
-                                    tl6Var2.b2(false, true);
-                                    nj6Var2.postDelayed(new b36(nj6Var2, tLObject2, (byte) 29), 150L);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
+    @Override // rx2
+    public final void d0(ox2 ox2Var) {
+        oj6 oj6Var = this.a;
+        oj6Var.O = true;
+        String str = ox2Var.c;
+        oj6Var.a.setText(str);
+        oj6Var.u(str, ox2Var);
+        oj6Var.J = ox2Var;
+        oj6Var.I = (byte) 0;
+        oj6Var.O = false;
+        rd7.g1().edit().putString("phone_code_last_matched_" + ox2Var.c, ox2Var.d).apply();
+        pm.i3(new fj6(oj6Var, (byte) 4), 300L);
+        mj6 mj6Var = oj6Var.b;
+        mj6Var.requestFocus();
+        mj6Var.setSelection(mj6Var.length());
+    }
+
+    @Override // com.google.android.gms.tasks.OnFailureListener
+    public final void onFailure(Exception exc) {
+        int i;
+        oj6 oj6Var = this.a;
+        pj6 pj6Var = oj6Var.n0;
+        if (oj6Var.g0) {
+            return;
         }
+        if (exc instanceof ConnectionsManager.RequestException) {
+            String message = exc.getMessage();
+            if (message != null) {
+                if (message.contains("SESSION_PASSWORD_NEEDED")) {
+                    ywd ywdVar = new ywd();
+                    i = ((e) pj6Var).currentAccount;
+                    ConnectionsManager.getInstance(i).sendRequest(ywdVar, new jj6(oj6Var, (byte) 1), 10);
+                    return;
+                }
+                boolean z = i21.a;
+                new d41(pj6Var.d0, null).g0(message, false);
+            }
+        } else if (!(exc instanceof CancellationException)) {
+            xc4.g(exc, true);
+        }
+        if (oj6Var.o()) {
+            oj6Var.t(false);
+        }
+    }
+
+    @Override // com.google.android.gms.tasks.OnSuccessListener
+    public final void onSuccess(Object obj) {
+        hgd hgdVar = (hgd) obj;
+        oj6 oj6Var = this.a;
+        pj6 pj6Var = oj6Var.n0;
+        if (oj6Var.g0) {
+            return;
+        }
+        if (!(hgdVar instanceof jgd)) {
+            if (hgdVar instanceof igd) {
+                pj6Var.S1((igd) hgdVar, false);
+                return;
+            } else {
+                oj6Var.t(false);
+                return;
+            }
+        }
+        jgd jgdVar = (jgd) hgdVar;
+        pj6Var.v0 = jgdVar.sim_check_required;
+        skd skdVar = jgdVar.terms_of_service;
+        if (skdVar != null) {
+            pj6Var.y0 = skdVar;
+        }
+        pj6Var.a2(5, true, sr2.m("fromFirebasePhoneNumberVerification", true), false);
     }
 }

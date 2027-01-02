@@ -1,29 +1,28 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayDeque;
-import java.util.HashMap;
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class c64 implements ihb, b39 {
-    public final HashMap a = new HashMap();
-    public ArrayDeque b = new ArrayDeque();
-    public final Executor c;
+public final /* synthetic */ class c64 implements j96 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m64 b;
 
-    public c64(Executor executor) {
-        this.c = executor;
+    public /* synthetic */ c64(m64 m64Var, byte b) {
+        this.a = b;
+        this.b = m64Var;
     }
 
-    public final void a(tk4 tk4Var) {
-        Executor executor = this.c;
-        synchronized (this) {
-            executor.getClass();
-            if (!this.a.containsKey(d73.class)) {
-                this.a.put(d73.class, new ConcurrentHashMap());
-            }
-            ((ConcurrentHashMap) this.a.get(d73.class)).put(tk4Var, executor);
+    @Override // j96
+    public final void invoke(Object obj) {
+        byte b = this.a;
+        m64 m64Var = this.b;
+        ri8 ri8Var = (ri8) obj;
+        switch (b) {
+            case 2:
+                ri8Var.L(m64Var.P);
+                break;
+            default:
+                ri8Var.C(m64Var.R);
+                break;
         }
     }
 }

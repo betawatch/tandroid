@@ -1,37 +1,55 @@
 // default package
 
-import java.util.Arrays;
+import android.os.IInterface;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class shg implements lp {
-    public static final shg c;
-    public final boolean a;
-    public final String b;
+public final class shg extends tcg implements IInterface {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ vhg c;
 
-    static {
-        k49 k49Var = new k49((byte) 26);
-        k49Var.c = Boolean.FALSE;
-        c = new shg(k49Var);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public shg(vhg vhgVar, byte b) {
+        super("com.google.android.gms.auth.api.signin.internal.ISignInCallbacks", (byte) 2);
+        this.b = b;
+        this.c = vhgVar;
     }
 
-    public shg(k49 k49Var) {
-        this.a = ((Boolean) k49Var.c).booleanValue();
-        this.b = (String) k49Var.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // tcg
+    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
+        vhg vhgVar = this.c;
+        byte b = this.b;
+        switch (i) {
+            case 101:
+                mhg.b(parcel);
+                tag.b();
+                return false;
+            case jq7.m1 /* 102 */:
+                Status status = (Status) mhg.a(parcel, Status.CREATOR);
+                mhg.b(parcel);
+                switch (b) {
+                    case 0:
+                        vhgVar.a(status);
+                        break;
+                    default:
+                        throw new UnsupportedOperationException();
+                }
+            case jq7.n1 /* 103 */:
+                Status status2 = (Status) mhg.a(parcel, Status.CREATOR);
+                mhg.b(parcel);
+                switch (b) {
+                    case 1:
+                        vhgVar.a(status2);
+                        break;
+                    default:
+                        throw new UnsupportedOperationException();
+                }
+            default:
+                return false;
         }
-        if (!(obj instanceof shg)) {
-            return false;
-        }
-        shg shgVar = (shg) obj;
-        return t5i.a(null, null) && this.a == shgVar.a && t5i.a(this.b, shgVar.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, Boolean.valueOf(this.a), this.b});
+        parcel2.writeNoException();
+        return true;
     }
 }

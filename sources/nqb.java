@@ -1,78 +1,95 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class nqb extends mqb {
-    @Override // mqb, org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = (inputSerializedData.readInt32(z) & (-2132803585)) | TLObject.FLAG_23;
-        this.flags = readInt32;
-        this.can_view_participants = TLObject.hasFlag(readInt32, 8);
-        this.can_set_username = TLObject.hasFlag(this.flags, 64);
-        this.can_set_stickers = TLObject.hasFlag(this.flags, 128);
-        this.hidden_prehistory = TLObject.hasFlag(this.flags, 1024);
-        this.can_set_location = TLObject.hasFlag(this.flags, 65536);
-        this.has_scheduled = TLObject.hasFlag(this.flags, TLObject.FLAG_19);
-        this.can_view_stats = TLObject.hasFlag(this.flags, TLObject.FLAG_20);
-        this.blocked = TLObject.hasFlag(this.flags, TLObject.FLAG_22);
-        this.id = inputSerializedData.readInt32(z);
-        this.about = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.participants_count = inputSerializedData.readInt32(z);
+public abstract class nqb extends TLObject {
+    public double _long;
+    public long access_hash;
+    public String address;
+    public ArrayList<esb> attributes = new ArrayList<>();
+    public String caption;
+    public int date;
+    public int dc_id;
+    public int duration;
+    public String file_name;
+    public String first_name;
+    public int h;
+    public long id;
+    public byte[] iv;
+    public byte[] key;
+    public String last_name;
+    public double lat;
+    public String mime_type;
+    public String phone_number;
+    public String provider;
+    public long size;
+    public int thumb_h;
+    public int thumb_w;
+    public String title;
+    public String url;
+    public long user_id;
+    public String venue_id;
+    public int w;
+
+    public static nqb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject zqbVar;
+        switch (i) {
+            case -1978796689:
+                zqbVar = new zqb();
+                break;
+            case -1760785394:
+                zqbVar = new arb();
+                break;
+            case -1332395189:
+                zqbVar = new tqb();
+                break;
+            case -452652584:
+                zqbVar = new crb();
+                break;
+            case -235238024:
+                zqbVar = new xqb();
+                break;
+            case -90853155:
+                zqbVar = new vqb();
+                break;
+            case 144661578:
+                zqbVar = new uqb();
+                break;
+            case 846826124:
+                zqbVar = new yqb();
+                break;
+            case 893913689:
+                zqbVar = new wqb();
+                break;
+            case 1290694387:
+                zqbVar = new brb((byte) 1);
+                break;
+            case 1380598109:
+                zqbVar = new brb((byte) 0);
+                break;
+            case 1474341323:
+                zqbVar = new oqb();
+                break;
+            case 1485441687:
+                zqbVar = new qqb();
+                break;
+            case 1619031439:
+                zqbVar = new pqb();
+                break;
+            case 1790809986:
+                zqbVar = new rqb();
+                break;
+            case 2063502050:
+                zqbVar = new sqb();
+                break;
+            default:
+                zqbVar = null;
+                break;
         }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.admins_count = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.kicked_count = inputSerializedData.readInt32(z);
-            this.banned_count = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
-            this.online_count = inputSerializedData.readInt32(z);
-        }
-        this.read_inbox_max_id = inputSerializedData.readInt32(z);
-        this.read_outbox_max_id = inputSerializedData.readInt32(z);
-        this.unread_count = inputSerializedData.readInt32(z);
-        this.chat_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.notify_settings = knc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.exported_invite = kxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.bot_info = Vector.deserialize(inputSerializedData, new une((byte) 3), z);
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.migrated_from_chat_id = inputSerializedData.readInt32(z);
-            this.migrated_from_max_id = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.pinned_msg_id = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 256)) {
-            this.stickerset = rzc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 512)) {
-            this.available_min_id = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 2048)) {
-            this.folder_id = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_14)) {
-            this.linked_chat_id = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 32768)) {
-            this.location = xpb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 131072)) {
-            this.slowmode_seconds = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 262144)) {
-            this.slowmode_next_send_date = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
-            this.stats_dc = inputSerializedData.readInt32(z);
-        }
-        this.pts = inputSerializedData.readInt32(z);
+        return (nqb) TLObject.TLdeserialize("DecryptedMessageMedia", zqbVar, inputSerializedData, i, z);
     }
 }

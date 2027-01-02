@@ -1,108 +1,98 @@
 // default package
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import android.view.View;
+import android.widget.Toast;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class ica implements hca, f91 {
-    public final hca a;
-    public final String b;
-    public final Set c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ica implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lda b;
 
-    public ica(hca hcaVar) {
-        Set set;
-        hcaVar.getClass();
-        this.a = hcaVar;
-        this.b = hcaVar.a() + '?';
-        if (hcaVar instanceof f91) {
-            set = ((f91) hcaVar).b();
-        } else {
-            HashSet hashSet = new HashSet(hcaVar.f());
-            int f = hcaVar.f();
-            for (int i = 0; i < f; i++) {
-                hashSet.add(hcaVar.g(i));
-            }
-            set = hashSet;
+    public /* synthetic */ ica(lda ldaVar, byte b) {
+        this.a = b;
+        this.b = ldaVar;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        lda ldaVar = this.b;
+        switch (b) {
+            case 0:
+                ldaVar.L0(true);
+                break;
+            case 1:
+                ldaVar.Y1.a(!r6.a.q, true);
+                ldaVar.R0();
+                break;
+            case 2:
+                o8 o8Var = ldaVar.D2;
+                if (o8Var != null && o8Var.isShowing()) {
+                    ldaVar.D2.d(true);
+                }
+                ldaVar.L0(false);
+                break;
+            case 3:
+                o8 o8Var2 = ldaVar.D2;
+                if (o8Var2 != null && o8Var2.isShowing()) {
+                    ldaVar.D2.d(true);
+                }
+                ldaVar.L0(true);
+                break;
+            case 4:
+                String[] strArr = ldaVar.i2;
+                if (ldaVar.O1.m() == 0) {
+                    if (ldaVar.h2 || strArr[0] != null) {
+                        ldaVar.dismiss();
+                        PhotoViewer.s0().A(true, false);
+                        if (strArr[0] != null || !ldaVar.f2) {
+                            ldaVar.getContext();
+                            ldaVar.B0();
+                            break;
+                        } else {
+                            ldaVar.g2 = true;
+                            Toast.makeText(ldaVar.getContext(), md6.M0(2131748415, null), 0).show();
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 5:
+                String[] strArr2 = ldaVar.i2;
+                if (ldaVar.O1.m() == 0) {
+                    if (ldaVar.h2 || strArr2[0] != null) {
+                        ldaVar.dismiss();
+                        if (strArr2[0] != null || !ldaVar.f2) {
+                            ldaVar.getContext();
+                            ldaVar.B0();
+                            break;
+                        } else {
+                            ldaVar.g2 = true;
+                            Toast.makeText(ldaVar.getContext(), md6.M0(2131748415, null), 0).show();
+                            break;
+                        }
+                    }
+                }
+                break;
+            default:
+                String[] strArr3 = ldaVar.i2;
+                if (ldaVar.O1.m() == 0) {
+                    if (ldaVar.h2 || strArr3[0] != null) {
+                        ldaVar.dismiss();
+                        if (strArr3[0] != null || !ldaVar.f2) {
+                            ldaVar.getContext();
+                            ldaVar.B0();
+                            break;
+                        } else {
+                            ldaVar.g2 = true;
+                            Toast.makeText(ldaVar.getContext(), md6.M0(2131748415, null), 0).show();
+                            break;
+                        }
+                    }
+                }
+                break;
         }
-        this.c = set;
-    }
-
-    @Override // hca
-    public final String a() {
-        return this.b;
-    }
-
-    @Override // f91
-    public final Set b() {
-        return this.c;
-    }
-
-    @Override // hca
-    public final boolean c() {
-        return true;
-    }
-
-    @Override // hca
-    public final int d(String str) {
-        str.getClass();
-        return this.a.d(str);
-    }
-
-    @Override // hca
-    public final z8i e() {
-        return this.a.e();
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof ica) {
-            return lv5.a(this.a, ((ica) obj).a);
-        }
-        return false;
-    }
-
-    @Override // hca
-    public final int f() {
-        return this.a.f();
-    }
-
-    @Override // hca
-    public final String g(int i) {
-        return this.a.g(i);
-    }
-
-    @Override // hca
-    public final List getAnnotations() {
-        return this.a.getAnnotations();
-    }
-
-    @Override // hca
-    public final List h(int i) {
-        return this.a.h(i);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() * 31;
-    }
-
-    @Override // hca
-    public final hca i(int i) {
-        return this.a.i(i);
-    }
-
-    @Override // hca
-    public final boolean isInline() {
-        return this.a.isInline();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a);
-        sb.append('?');
-        return sb.toString();
     }
 }

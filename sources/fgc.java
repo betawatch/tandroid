@@ -1,56 +1,46 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public class fgc extends mfc {
-    public static final int constructor = -501814429;
-
-    @Override // org.telegram.tgnet.TLObject
-    public String getName() {
-        return "messageMediaPhoto";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
+public final class fgc extends bgc {
+    @Override // bgc, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-28673);
         this.flags = readInt32;
-        this.spoiler = TLObject.hasFlag(readInt32, 8);
-        this.live_photo = TLObject.hasFlag(this.flags, 16);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.ttl_seconds = inputSerializedData.readInt32(z);
-        }
+        this.reply_to_scheduled = TLObject.hasFlag(readInt32, 4);
+        this.forum_topic = TLObject.hasFlag(this.flags, 8);
+        this.quote = TLObject.hasFlag(this.flags, 512);
         if (TLObject.hasFlag(this.flags, 16)) {
-            this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.reply_to_msg_id = inputSerializedData.readInt32(z);
         }
-        if ((this.flags & 1) == 0) {
-            this.photo = new TLRPC.TL_photoEmpty();
-        }
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(constructor);
-        int flag = TLObject.setFlag(this.flags, 8, this.spoiler);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 16, this.live_photo);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.photo.serializeToStream(outputSerializedData);
+            this.reply_to_peer_id = ylc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeInt32(this.ttl_seconds);
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.reply_from = cec.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.document.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.reply_media = fec.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.reply_to_top_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.quote_text = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 128)) {
+            this.quote_entities = Vector.deserialize(inputSerializedData, new m07((byte) 28), z);
+        }
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            this.quote_offset = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            this.todo_item_id = inputSerializedData.readInt32(z);
+        }
+        el9.f(this);
     }
 }

@@ -1,248 +1,135 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ys0 extends View {
-    public final cn0 a;
-    public final TextPaint b;
-    public final TextPaint c;
-    public final RectF d;
-    public final RectF e;
-    public StaticLayout f;
-    public StaticLayout h;
-    public float n;
-    public float r;
-    public float s;
-    public final /* synthetic */ zs0 w;
+public final class ys0 implements SensorEventListener {
+    public final /* synthetic */ byte a;
+    public long b;
+    public float[] c;
+    public final /* synthetic */ ct0 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ys0(zs0 zs0Var, Context context, xh0 xh0Var) {
-        super(context);
-        this.w = zs0Var;
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        TextPaint textPaint2 = new TextPaint(1);
-        this.c = textPaint2;
-        this.d = new RectF();
-        this.e = new RectF();
-        this.s = 1.0f;
-        cn0 c = xh0Var.c.c(this, null, false);
-        this.a = c;
-        c.s(pm.M(23.0f));
-        textPaint.setTypeface(pm.o());
-        textPaint.setTextSize(pm.M(16.0f));
-        textPaint2.setTextSize(pm.M(13.0f));
-        setOnClickListener(new j1(this, (byte) 23));
-    }
-
-    public static void a(Canvas canvas, View view, RectF rectF, float f, float f2, float f3) {
-        if (view == null || rectF.isEmpty() || f2 <= 0.0f) {
-            return;
-        }
-        canvas.saveLayerAlpha((rectF.left + f) - rectF.width(), (rectF.top + 0.0f) - rectF.height(), rectF.width() + rectF.right + f, rectF.height() + rectF.bottom + 0.0f, (int) (f2 * 255.0f));
-        canvas.translate(rectF.left + f, rectF.top + 0.0f);
-        canvas.scale(f3, f3, rectF.width() / 2.0f, rectF.height() / 2.0f);
-        view.draw(canvas);
-        canvas.restore();
-    }
-
-    public final void b() {
-        poa poaVar;
-        poa poaVar2;
-        poa poaVar3;
-        zs0 zs0Var = this.w;
-        poaVar = ((e) zs0Var).simpleActionBar;
-        View backButton = poaVar.getBackButton();
-        if (backButton == null || this.f == null) {
-            return;
-        }
-        poaVar2 = ((e) zs0Var).simpleActionBar;
-        if (poaVar2.getHeight() != 0) {
-            poaVar3 = ((e) zs0Var).simpleActionBar;
-            float height = (backButton.getHeight() / 2.0f) + backButton.getY() + poaVar3.getTop();
-            float height2 = backButton.getHeight();
-            float max = (Math.max(this.n, this.r) + pm.M(36.0f)) / 2.0f;
-            float f = height2 / 2.0f;
-            this.d.set((getWidth() / 2.0f) - max, height - f, (getWidth() / 2.0f) + max, height + f);
-            invalidate();
+    public ys0(ct0 ct0Var, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.d = ct0Var;
+                this.c = new float[3];
+                break;
+            default:
+                this.d = ct0Var;
+                break;
         }
     }
 
     public final void c() {
-        String r;
-        String p;
-        zs0 zs0Var = this.w;
-        s8d b2 = zs0Var.getMessagesController().b2(Long.valueOf(zs0Var.a));
-        int themedColor = zs0Var.getThemedColor(ave.A6);
-        TextPaint textPaint = this.b;
-        textPaint.setColor(themedColor);
-        int themedColor2 = zs0Var.getThemedColor(ave.s6);
-        TextPaint textPaint2 = this.c;
-        textPaint2.setColor(themedColor2);
-        if (b2 == null) {
-            r = "";
-            p = null;
-        } else {
-            r = iif.r(b2);
-            p = iif.p(b2);
-        }
-        String M0 = TextUtils.isEmpty(p) ? rf6.M0(2131753111, null) : c50.i("@", p);
-        float d = c50.d(156.0f, getWidth(), pm.M(40.0f));
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        CharSequence ellipsize = TextUtils.ellipsize(r, textPaint, d, truncateAt);
-        CharSequence ellipsize2 = TextUtils.ellipsize(M0, textPaint2, d, truncateAt);
-        this.n = textPaint.measureText(ellipsize, 0, ellipsize.length());
-        this.r = textPaint2.measureText(ellipsize2, 0, ellipsize2.length());
-        int ceil = ((int) Math.ceil(this.n)) + 1;
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-        this.f = new StaticLayout(ellipsize, textPaint, ceil, alignment, 1.0f, 0.0f, false);
-        this.h = new StaticLayout(ellipsize2, textPaint2, ((int) Math.ceil(this.r)) + 1, alignment, 1.0f, 0.0f, false);
-        b();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        TextPaint textPaint;
-        float f4;
-        RectF rectF;
-        float f5;
-        float f6;
-        float f7;
-        Canvas canvas2 = canvas;
-        if (this.f != null) {
-            RectF rectF2 = this.d;
-            if (rectF2.isEmpty()) {
-                return;
-            }
-            zs0 zs0Var = this.w;
-            sq sqVar = zs0Var.s;
-            RectF rectF3 = this.e;
-            if (sqVar == null) {
-                rectF3.set(rectF2);
-                f = 1.0f;
-                f2 = 1.0f;
-            } else {
-                if (!zs0Var.w) {
-                    return;
+        byte b = this.a;
+        ct0 ct0Var = this.d;
+        switch (b) {
+            case 0:
+                if (ct0Var.k != null && this.c != null) {
+                    this.b = System.currentTimeMillis();
+                    try {
+                        JSONObject jSONObject = new JSONObject();
+                        jSONObject.put("x", -this.c[0]);
+                        jSONObject.put("y", -this.c[1]);
+                        jSONObject.put("z", -this.c[2]);
+                        ct0Var.k.c("window.Telegram.WebView.receiveEvent('accelerometer_changed', " + jSONObject + ");");
+                        break;
+                    } catch (Exception unused) {
+                        return;
+                    }
                 }
-                float f8 = zs0Var.x;
-                float interpolation = t43.g.getInterpolation(Math.min(1.0f, 1.15f * f8));
-                RectF rectF4 = (RectF) sqVar.a;
-                rectF3.set(pm.V1(rectF4.left, rectF2.left, interpolation), pm.V1(rectF4.top, rectF2.top, interpolation), pm.V1(rectF4.right, rectF2.right, interpolation), pm.V1(rectF4.bottom, rectF2.bottom, interpolation));
-                f = f8;
-                f2 = interpolation;
-            }
-            int M = pm.M(6.0f);
-            float height = rectF3.height() / 2.0f;
-            cn0 cn0Var = this.a;
-            cn0Var.s(height);
-            cn0Var.setBounds(((int) rectF3.left) - M, ((int) rectF3.top) - M, ((int) rectF3.right) + M, ((int) rectF3.bottom) + M);
-            cn0Var.draw(canvas2);
-            float centerY = rectF3.centerY() - ((this.h.getHeight() + this.f.getHeight()) / 2.0f);
-            float centerX = rectF3.centerX() - (this.n / 2.0f);
-            float centerX2 = rectF3.centerX() - (this.r / 2.0f);
-            canvas2.save();
-            canvas2.clipRect(rectF3);
-            TextPaint textPaint2 = this.c;
-            TextPaint textPaint3 = this.b;
-            if (sqVar != null) {
-                RectF rectF5 = (RectF) sqVar.c;
-                float min = 1.0f - Math.min(1.0f, 1.6f * f);
-                float f9 = rectF3.left - ((RectF) sqVar.a).left;
-                if (min > 0.0f) {
-                    f3 = 2.0f;
-                    textPaint = textPaint3;
-                    rectF = rectF5;
-                    f4 = 0.0f;
-                    a(canvas, ((fr1) sqVar.f).e, (RectF) sqVar.b, f9, min, pm.V1(1.0f, 0.6f, 1.0f - min));
-                    a(canvas, ((fr1) sqVar.f).getSubtitleTextView(), (RectF) sqVar.d, f9, min, 1.0f);
-                } else {
-                    textPaint = textPaint3;
-                    f4 = 0.0f;
-                    f3 = 2.0f;
-                    rectF = rectF5;
+                break;
+            default:
+                float[] fArr = this.c;
+                if (ct0Var.k != null) {
+                    this.b = System.currentTimeMillis();
+                    try {
+                        JSONObject jSONObject2 = new JSONObject();
+                        jSONObject2.put("x", fArr[0]);
+                        jSONObject2.put("y", fArr[1]);
+                        jSONObject2.put("z", fArr[2]);
+                        ct0Var.k.c("window.Telegram.WebView.receiveEvent('gyroscope_changed', " + jSONObject2 + ");");
+                    } catch (Exception unused2) {
+                    }
+                    fArr[0] = 0.0f;
+                    fArr[1] = 0.0f;
+                    fArr[2] = 0.0f;
+                    break;
                 }
-                kpa titleTextView = ((fr1) sqVar.f).getTitleTextView();
-                float textSize = titleTextView.getTextPaint().getTextSize();
-                float textSize2 = textSize > f4 ? textPaint.getTextSize() / textSize : 1.0f;
-                float textWidth = (titleTextView.getTextWidth() / f3) + rectF.left + titleTextView.getPaddingLeft();
-                float centerY2 = rectF.centerY();
-                float height2 = (this.f.getHeight() / f3) + centerY;
-                float V1 = pm.V1(textWidth, rectF3.centerX(), f2);
-                float V12 = pm.V1(centerY2, height2, f2);
-                float f10 = 1.0f;
-                float min2 = Math.min(1.0f, 2.4f * f);
-                if (min2 < 1.0f) {
-                    f6 = V12;
-                    f7 = f;
-                    f5 = textSize2;
-                    canvas2 = canvas;
-                    canvas2.saveLayerAlpha(rectF3.left, rectF3.top, rectF3.right, rectF3.bottom, (int) ((1.0f - min2) * 255.0f));
-                    float V13 = pm.V1(1.0f, f5, f2);
-                    canvas2.translate(V1, f6);
-                    canvas2.scale(V13, V13);
-                    canvas2.translate(-((titleTextView.getTextWidth() / f3) + titleTextView.getPaddingLeft()), (-rectF.height()) / f3);
-                    titleTextView.draw(canvas2);
-                    canvas2.restore();
-                    f10 = 1.0f;
-                } else {
-                    f5 = textSize2;
-                    f6 = V12;
-                    f7 = f;
-                    canvas2 = canvas;
-                }
-                this.s = pm.V1(f10 / f5, f10, f2);
-                centerX = V1 - (this.n / f3);
-                centerY = f6 - (this.f.getHeight() / f3);
-                textPaint.setAlpha((int) (min2 * 255.0f));
-                textPaint2.setAlpha((int) (Math.max(0.0f, (f7 - 0.25f) / 0.75f) * 255.0f));
-            } else {
-                f3 = 2.0f;
-                textPaint3.setAlpha(ws7.d4);
-                textPaint2.setAlpha(ws7.d4);
-            }
-            canvas2.save();
-            canvas2.translate(centerX, centerY);
-            float f11 = this.s;
-            canvas2.scale(f11, f11, this.n / f3, this.f.getHeight() / f3);
-            this.f.draw(canvas2);
-            canvas2.restore();
-            this.s = 1.0f;
-            canvas2.save();
-            canvas2.translate(centerX2, centerY + this.f.getHeight());
-            this.h.draw(canvas2);
-            canvas2.restore();
-            canvas2.restore();
+                break;
         }
     }
 
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        if (i != i3) {
-            c();
+    @Override // android.hardware.SensorEventListener
+    public final void onAccuracyChanged(Sensor sensor, int i) {
+        byte b = this.a;
+    }
+
+    @Override // android.hardware.SensorEventListener
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        byte b = this.a;
+        ct0 ct0Var = this.d;
+        switch (b) {
+            case 0:
+                lz lzVar = ct0Var.m;
+                if (lzVar != null) {
+                    pm.r(lzVar);
+                    ct0Var.m = null;
+                }
+                if (!ct0Var.l && ct0Var.k != null) {
+                    long currentTimeMillis = System.currentTimeMillis() - this.b;
+                    this.c = sensorEvent.values;
+                    long j = ct0Var.c;
+                    if (currentTimeMillis >= j) {
+                        c();
+                        break;
+                    } else {
+                        lz lzVar2 = new lz(this, (byte) 29);
+                        ct0Var.m = lzVar2;
+                        pm.i3(lzVar2, j - currentTimeMillis);
+                        break;
+                    }
+                }
+                break;
+            default:
+                zs0 zs0Var = ct0Var.o;
+                if (zs0Var != null) {
+                    pm.r(zs0Var);
+                    ct0Var.o = null;
+                }
+                if (!ct0Var.l && ct0Var.k != null) {
+                    float[] fArr = this.c;
+                    byte b2 = 0;
+                    float f = fArr[0];
+                    float[] fArr2 = sensorEvent.values;
+                    fArr[0] = f + fArr2[0];
+                    fArr[1] = fArr[1] + fArr2[1];
+                    fArr[2] = fArr[2] + fArr2[2];
+                    long currentTimeMillis2 = System.currentTimeMillis() - this.b;
+                    long j2 = ct0Var.e;
+                    if (currentTimeMillis2 >= j2) {
+                        c();
+                        break;
+                    } else {
+                        zs0 zs0Var2 = new zs0(this, b2);
+                        ct0Var.o = zs0Var2;
+                        pm.i3(zs0Var2, j2 - currentTimeMillis2);
+                        break;
+                    }
+                }
+                break;
         }
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.e.contains(motionEvent.getX(), motionEvent.getY()) || motionEvent.getAction() != 0) {
-            return super.onTouchEvent(motionEvent);
-        }
-        return false;
+    private final void a(Sensor sensor, int i) {
+    }
+
+    private final void b(Sensor sensor, int i) {
     }
 }

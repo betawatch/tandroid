@@ -1,45 +1,46 @@
 // default package
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class hr8 extends qb9 {
-    public final /* synthetic */ aq8 c;
+public final /* synthetic */ class hr8 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ProfileActivity b;
 
-    public hr8(aq8 aq8Var) {
-        this.c = aq8Var;
+    public /* synthetic */ hr8(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
-    @Override // qb9
-    public final boolean D(rc9 rc9Var) {
-        return false;
-    }
-
-    @Override // vb9
-    public final int b() {
-        return ConnectionsManager.DEFAULT_DATACENTER_ID;
-    }
-
-    @Override // vb9
-    public final void t(rc9 rc9Var, int i) {
-        ArrayList arrayList = this.c.i3;
-        if (arrayList.isEmpty()) {
-            return;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.o7;
+                profileActivity.L3(valueAnimator.getAnimatedFraction());
+                break;
+            case 1:
+                RectF rectF2 = ProfileActivity.o7;
+                View view = profileActivity.fragmentView;
+                if (view != null) {
+                    view.invalidate();
+                }
+                profileActivity.F4(true);
+                break;
+            case 2:
+                RectF rectF3 = ProfileActivity.o7;
+                profileActivity.F4(true);
+                break;
+            default:
+                RectF rectF4 = ProfileActivity.o7;
+                profileActivity.B0.setAlpha((int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f));
+                break;
         }
-        jr8 jr8Var = (jr8) rc9Var.a;
-        jr8Var.r = (TLRPC.Document) arrayList.get(i % arrayList.size());
-        jr8Var.s = true;
-        jr8Var.a(!r2.n3, false, false);
-    }
-
-    @Override // vb9
-    public final rc9 x(ViewGroup viewGroup, int i) {
-        jr8 jr8Var = new jr8(this.c, viewGroup.getContext());
-        jr8Var.setLayoutParams(new dc9(-1, -2));
-        return new bb9(jr8Var);
     }
 }

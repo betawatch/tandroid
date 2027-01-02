@@ -1,45 +1,38 @@
 // default package
 
-import android.animation.ValueAnimator;
+import java.nio.ByteBuffer;
+import java.nio.channels.ByteChannel;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class i61 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k61 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class i61 implements ByteChannel {
+    public ByteBuffer a;
 
-    public /* synthetic */ i61(k61 k61Var, byte b) {
-        this.a = b;
-        this.b = k61Var;
+    @Override // java.nio.channels.Channel
+    public final boolean isOpen() {
+        return true;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        k61 k61Var = this.b;
-        switch (b) {
-            case 0:
-                k61Var.a0 = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                k61Var.invalidate();
-                break;
-            case 1:
-                k61Var.g0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                k61Var.invalidate();
-                break;
-            case 2:
-                k61Var.T = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                k61Var.invalidate();
-                break;
-            case 3:
-                k61Var.getClass();
-                k61Var.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                k61Var.invalidate();
-                break;
-            default:
-                k61Var.getClass();
-                k61Var.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                k61Var.invalidate();
-                break;
+    @Override // java.nio.channels.ReadableByteChannel
+    public final int read(ByteBuffer byteBuffer) {
+        int remaining = byteBuffer.remaining();
+        ByteBuffer byteBuffer2 = this.a;
+        if (byteBuffer2.remaining() <= 0) {
+            return -1;
         }
+        byteBuffer.put((ByteBuffer) byteBuffer2.duplicate().limit(byteBuffer.remaining() + byteBuffer2.position()));
+        byteBuffer2.position(byteBuffer2.position() + remaining);
+        return remaining;
+    }
+
+    @Override // java.nio.channels.WritableByteChannel
+    public final int write(ByteBuffer byteBuffer) {
+        int remaining = byteBuffer.remaining();
+        this.a.put(byteBuffer);
+        return remaining;
+    }
+
+    @Override // java.nio.channels.Channel, java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
     }
 }

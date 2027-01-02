@@ -1,75 +1,33 @@
 // default package
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class c42 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ j42 b;
+    public final /* synthetic */ k42 b;
+    public final /* synthetic */ il5 c;
 
-    public /* synthetic */ c42(j42 j42Var, byte b) {
+    public /* synthetic */ c42(k42 k42Var, il5 il5Var, byte b) {
         this.a = b;
-        this.b = j42Var;
+        this.b = k42Var;
+        this.c = il5Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        j42 j42Var = this.b;
+        il5 il5Var = this.c;
+        k42 k42Var = this.b;
         switch (b) {
             case 0:
-                if (j42Var.Z0 && !j42Var.c0) {
-                    j42Var.p0();
-                    if (j42Var.a1) {
-                        j42Var.q0();
-                        break;
-                    }
+                try {
+                    ((ll2) il5Var).A();
+                } catch (Exception unused) {
                 }
-                break;
-            case 1:
-                if (!j42Var.E0) {
-                    j42Var.D0.setVisibility(4);
-                    break;
-                }
-                break;
-            case 2:
-                j42Var.n0();
-                break;
-            case 3:
-                EditTextBoldCursor editTextBoldCursor = j42Var.k0;
-                s12 s12Var = j42Var.d;
-                if (!j42Var.c0 && !j42Var.b1 && !s12Var.Q && j42Var.Z0 && j42Var.h1 == null && editTextBoldCursor.hasFocus() && j42Var.isShown()) {
-                    s12Var.v(editTextBoldCursor);
-                    break;
-                }
-                break;
-            case 4:
-                if (!j42Var.c0 && j42Var.Z0 && j42Var.isShown()) {
-                    j42Var.q0();
-                    break;
-                }
-                break;
-            case 5:
-                if (!j42Var.c0) {
-                    float f = j42Var.B0;
-                    if (f < 1.0f && j42Var.A0 == null) {
-                        ata ataVar = new ata(new dn4(f));
-                        j42Var.A0 = ataVar;
-                        bta btaVar = new bta(1.0f);
-                        btaVar.a(0.55f);
-                        btaVar.b(65.0f);
-                        ataVar.m = btaVar;
-                        j42Var.A0.f(0.001f);
-                        j42Var.A0.b(new e30(j42Var, (byte) 3));
-                        j42Var.A0.a(new nx0(j42Var, (byte) 5));
-                        j42Var.A0.h();
-                        break;
-                    }
-                }
+                pm.h3(new c42(k42Var, il5Var, (byte) 1));
                 break;
             default:
-                j42Var.k1 = false;
+                k42Var.j0(il5Var);
                 break;
         }
     }

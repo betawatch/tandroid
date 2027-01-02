@@ -1,134 +1,34 @@
 // default package
 
-import android.net.Uri;
-import android.os.Looper;
-import j$.util.Objects;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class g19 extends li0 {
-    public final r73 i;
-    public final s09 j;
-    public final pt3 k;
-    public final rfi l;
-    public final int m;
-    public final qq4 n;
-    public boolean o = true;
-    public long p = -9223372036854775807L;
-    public boolean q;
-    public boolean r;
-    public boolean s;
-    public l9f t;
-    public ww6 u;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class g19 extends ViewOutlineProvider {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h19 b;
 
-    public g19(ww6 ww6Var, r73 r73Var, s09 s09Var, pt3 pt3Var, rfi rfiVar, int i, qq4 qq4Var) {
-        this.u = ww6Var;
-        this.i = r73Var;
-        this.j = s09Var;
-        this.k = pt3Var;
-        this.l = rfiVar;
-        this.m = i;
-        this.n = qq4Var;
+    public /* synthetic */ g19(h19 h19Var, byte b) {
+        this.a = b;
+        this.b = h19Var;
     }
 
-    @Override // li0
-    public final boolean a(ww6 ww6Var) {
-        sw6 sw6Var = i().b;
-        sw6Var.getClass();
-        sw6 sw6Var2 = ww6Var.b;
-        return sw6Var2 != null && sw6Var2.a.equals(sw6Var.a) && sw6Var2.h == sw6Var.h && Objects.equals(sw6Var2.f, sw6Var.f);
-    }
-
-    @Override // li0
-    public final px6 c(k37 k37Var, oh2 oh2Var, long j) {
-        t73 createDataSource = this.i.createDataSource();
-        l9f l9fVar = this.t;
-        if (l9fVar != null) {
-            createDataSource.addTransferListener(l9fVar);
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        byte b = this.a;
+        h19 h19Var = this.b;
+        switch (b) {
+            case 0:
+                float translationY = view.getTranslationY() + view.getTop();
+                float translationX = view.getTranslationX() + view.getLeft();
+                outline.setRoundRect(Math.round(h19Var.n - translationX), Math.round(h19Var.r - translationY), Math.round(h19Var.s - translationX), Math.round(h19Var.w - translationY), h19Var.x);
+                break;
+            default:
+                int height = view.getHeight();
+                outline.setRoundRect(h19Var.e0, h19Var.f0, view.getWidth() - h19Var.e0, view.getHeight() - h19Var.g0, ((height - r3) - h19Var.g0) / 2.0f);
+                break;
         }
-        sw6 sw6Var = i().b;
-        sw6Var.getClass();
-        Uri uri = sw6Var.a;
-        this.g.getClass();
-        return new e19(uri, createDataSource, new f17(this.j.b, (byte) 13), this.k, new mt3(this.d.c, 0, k37Var), this.l, b(k37Var), this, oh2Var, sw6Var.f, this.m, this.n, pjf.X(sw6Var.h), null);
-    }
-
-    @Override // li0
-    public final synchronized ww6 i() {
-        return this.u;
-    }
-
-    @Override // li0
-    public final void m(l9f l9fVar) {
-        this.t = l9fVar;
-        Looper myLooper = Looper.myLooper();
-        myLooper.getClass();
-        sl8 sl8Var = this.g;
-        sl8Var.getClass();
-        pt3 pt3Var = this.k;
-        pt3Var.r(myLooper, sl8Var);
-        pt3Var.a();
-        u();
-    }
-
-    @Override // li0
-    public final void o(px6 px6Var) {
-        e19 e19Var = (e19) px6Var;
-        if (e19Var.S) {
-            for (yw9 yw9Var : e19Var.P) {
-                yw9Var.l();
-                jt3 jt3Var = yw9Var.h;
-                if (jt3Var != null) {
-                    jt3Var.c(yw9Var.e);
-                    yw9Var.h = null;
-                    yw9Var.g = null;
-                }
-            }
-        }
-        e19Var.y.f0(e19Var);
-        e19Var.L.removeCallbacksAndMessages(null);
-        e19Var.M = null;
-        e19Var.n0 = true;
-    }
-
-    @Override // li0
-    public final void q() {
-        this.k.release();
-    }
-
-    @Override // li0
-    public final synchronized void t(ww6 ww6Var) {
-        this.u = ww6Var;
-    }
-
-    public final void u() {
-        long j = this.p;
-        boolean z = this.q;
-        boolean z2 = this.r;
-        ww6 i = i();
-        zye npaVar = new npa(-9223372036854775807L, -9223372036854775807L, j, j, 0L, 0L, z, false, false, null, i, z2 ? i.c : null);
-        if (this.o) {
-            npaVar = new em6(npaVar, (byte) 1);
-        }
-        n(npaVar);
-    }
-
-    public final void v(long j, a3a a3aVar, boolean z) {
-        if (this.s && a3aVar.e()) {
-            return;
-        }
-        this.s = !a3aVar.e();
-        if (j == -9223372036854775807L) {
-            j = this.p;
-        }
-        boolean d = a3aVar.d();
-        if (!this.o && this.p == j && this.q == d && this.r == z) {
-            return;
-        }
-        this.p = j;
-        this.q = d;
-        this.r = z;
-        this.o = false;
-        u();
     }
 }

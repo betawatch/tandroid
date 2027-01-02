@@ -1,51 +1,34 @@
 // default package
 
-import android.os.SystemClock;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class mfb {
-    public final short a;
-    public float b;
-    public float c;
-    public long d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class mfb extends kfb {
+    public long hash;
+    public ArrayList<efb> bots = new ArrayList<>();
+    public ArrayList<w8d> users = new ArrayList<>();
 
-    /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
-    public mfb(long j) {
-        this.a = (int) j;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "attachMenuBots";
     }
 
-    public final float a() {
-        if (this.d == 0) {
-            return this.c;
-        }
-        float uptimeMillis = (SystemClock.uptimeMillis() - this.d) / this.a;
-        if (uptimeMillis >= 1.0f) {
-            this.d = 0L;
-            return this.c;
-        }
-        float f = this.b;
-        return (t43.h.getInterpolation(uptimeMillis) * (this.c - f)) + f;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt64(z);
+        this.bots = Vector.deserialize(inputSerializedData, new ffb((byte) 1), z);
+        this.users = Vector.deserialize(inputSerializedData, new fce((byte) 20), z);
     }
 
-    public final boolean b() {
-        return this.d != 0 && SystemClock.uptimeMillis() < this.d + ((long) this.a);
-    }
-
-    public final void c(boolean z, float f) {
-        if (f == this.c && (z || this.d == 0)) {
-            return;
-        }
-        if (!z || Math.abs(f - a()) <= 0.001f) {
-            this.d = 0L;
-        } else {
-            this.b = a();
-            this.d = SystemClock.uptimeMillis();
-        }
-        this.c = f;
-    }
-
-    public mfb() {
-        this(320L);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1011024320);
+        outputSerializedData.writeInt64(this.hash);
+        Vector.serialize(outputSerializedData, this.bots);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

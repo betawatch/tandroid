@@ -1,57 +1,27 @@
 // default package
 
-import android.util.Log;
-import java.util.Locale;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class fj0 {
-    public int a;
-    public String b;
-    public String c;
+public final /* synthetic */ class fj0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hj0 b;
 
-    public fj0(String str, String... strArr) {
-        String sb;
-        if (strArr.length == 0) {
-            sb = "";
-        } else {
-            StringBuilder sb2 = new StringBuilder();
-            sb2.append('[');
-            for (String str2 : strArr) {
-                if (sb2.length() > 1) {
-                    sb2.append(",");
-                }
-                sb2.append(str2);
-            }
-            sb2.append("] ");
-            sb = sb2.toString();
-        }
-        this.c = sb;
-        this.b = str;
-        int i = 2;
-        z6i.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
-        while (i <= 7 && !Log.isLoggable(this.b, i)) {
-            i++;
-        }
-        this.a = i;
+    public /* synthetic */ fj0(hj0 hj0Var, byte b) {
+        this.a = b;
+        this.b = hj0Var;
     }
 
-    public final void a(String str, Object... objArr) {
-        if (this.a <= 3) {
-            Log.d(this.b, b(str, objArr));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        hj0 hj0Var = this.b;
+        switch (b) {
+            case 0:
+                hj0Var.a(null, false);
+                break;
+            default:
+                hj0Var.b(true);
+                break;
         }
-    }
-
-    public final String b(String str, Object... objArr) {
-        if (objArr.length > 0) {
-            str = String.format(Locale.US, str, objArr);
-        }
-        return this.c.concat(str);
-    }
-
-    public fj0(String str, int i, String str2) {
-        this.b = str;
-        this.a = i;
-        this.c = str2;
     }
 }

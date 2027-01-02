@@ -1,46 +1,32 @@
 // default package
 
-import android.app.Activity;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yi3 implements yjf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Activity b;
-
-    public /* synthetic */ yi3(Activity activity, byte b) {
-        this.a = b;
-        this.b = activity;
+public final class yi3 extends jn0 {
+    @Override // jn0
+    public final int I1() {
+        return pm.M(48.0f);
     }
 
-    @Override // yjf
-    public final void a(Object obj) {
-        byte b = this.a;
-        Activity activity = this.b;
-        Boolean bool = (Boolean) obj;
-        switch (b) {
-            case 0:
-                if (bool.booleanValue()) {
-                    if (!l6i.a()) {
-                        l6i.f();
-                        break;
-                    } else {
-                        activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (bool.booleanValue()) {
-                    if (!l6i.a()) {
-                        l6i.f();
-                        break;
-                    } else {
-                        activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
-                        break;
-                    }
-                }
-                break;
-        }
+    @Override // a89, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // a89, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // a89, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // jn0, a89, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
     }
 }

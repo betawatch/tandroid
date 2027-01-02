@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class lbi implements lw7 {
+public final class lbi implements vt7 {
     public static final lbi a = new lbi();
-    public static final hd4 b = new hd4("isForegroundConfidenceMaskEnabled", c50.o(emg.i(vvg.class, new qtg(1))));
-    public static final hd4 c = new hd4("isForegroundBitmapEnabled", c50.o(emg.i(vvg.class, new qtg(2))));
-    public static final hd4 d = new hd4("isMultipleSubjectsEnabled", c50.o(emg.i(vvg.class, new qtg(3))));
-    public static final hd4 e = new hd4("isSubjectConfidenceMaskEnabled", c50.o(emg.i(vvg.class, new qtg(4))));
-    public static final hd4 f = new hd4("isSubjectBitmapEnabled", c50.o(emg.i(vvg.class, new qtg(5))));
 
-    @Override // u44
-    public final void a(Object obj, Object obj2) {
-        tpi tpiVar = (tpi) obj;
-        mw7 mw7Var = (mw7) obj2;
-        mw7Var.a(b, tpiVar.a);
-        mw7Var.a(c, tpiVar.b);
-        mw7Var.a(d, tpiVar.c);
-        mw7Var.a(e, tpiVar.d);
-        mw7Var.a(f, tpiVar.e);
+    static {
+        zlg.o(zlg.i(ovg.class, zlg.m(zlg.i(ovg.class, new jtg(1)), 2)));
+    }
+
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

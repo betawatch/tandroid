@@ -1,45 +1,72 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import java.io.Serializable;
-import org.telegram.ui.ActionBar.a;
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class afa implements wjf, xjf, lx7 {
-    public final /* synthetic */ jfa a;
+public final /* synthetic */ class afa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bf[] b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ afa(jfa jfaVar) {
-        this.a = jfaVar;
+    public /* synthetic */ afa(bf[] bfVarArr, int i, int i2, byte b) {
+        this.a = b;
+        this.b = bfVarArr;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // lx7
-    public final qbg V0(View view, qbg qbgVar) {
-        ut5 J0 = pm.J0(qbgVar, false);
-        int i = J0.d;
-        jfa jfaVar = this.a;
-        jfaVar.g0 = i;
-        int i2 = J0.b;
-        if (jfaVar.T != null) {
-            int currentActionBarHeight = a.getCurrentActionBarHeight() + i2;
-            ViewGroup.LayoutParams layoutParams = jfaVar.T.getLayoutParams();
-            if (layoutParams.height != currentActionBarHeight) {
-                layoutParams.height = currentActionBarHeight;
-                jfaVar.T.setLayoutParams(layoutParams);
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        final int i = this.d;
+        final int i2 = this.c;
+        bf[] bfVarArr = this.b;
+        final byte b2 = 0;
+        switch (b) {
+            case 0:
+                bf bfVar = bfVarArr[0];
+                if (bfVar != null) {
+                    final byte b3 = 1;
+                    bfVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: fea
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            switch (b3) {
+                                case 0:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                                default:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                            }
+                        }
+                    });
+                    bfVarArr[0].show();
+                    break;
+                }
+                break;
+            default:
+                bf bfVar2 = bfVarArr[0];
+                if (bfVar2 != null) {
+                    bfVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: fea
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            switch (b2) {
+                                case 0:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                                default:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                            }
+                        }
+                    });
+                    bfVarArr[0].show();
+                    break;
+                }
+                break;
         }
-        xh0.i(jfaVar.c, i2, i, pm.M(12.0f), jfaVar.h0);
-        return qbg.b;
-    }
-
-    @Override // xjf
-    public final Boolean f(aff affVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.q0(affVar, view));
-    }
-
-    @Override // wjf
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.p0((aff) obj);
     }
 }

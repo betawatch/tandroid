@@ -1,42 +1,18 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class hn4 {
-    public final so4 a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public boolean e = true;
-    public boolean f;
-    public long g;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class hn4 extends jw2 {
+    public j99 a;
+    public /* synthetic */ Object b;
+    public int c;
 
-    public hn4(so4 so4Var) {
-        this.a = so4Var;
-    }
-
-    public final void a() {
-        if (this.f) {
-            boolean z = this.b;
-            so4 so4Var = this.a;
-            if (z || this.c || this.d || !this.e) {
-                qo4 qo4Var = so4Var.b;
-                if (qo4Var.e()) {
-                    qo4Var.G = true;
-                    qo4Var.x.start();
-                    qo4Var.D.setEmpty();
-                    return;
-                }
-                return;
-            }
-            View view = so4Var.a;
-            fo4 fo4Var = so4Var.l;
-            view.removeOnLayoutChangeListener(fo4Var);
-            so4Var.a.addOnLayoutChangeListener(fo4Var);
-            so4Var.c();
-            this.g = System.currentTimeMillis();
-        }
+    @Override // hh0
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.c |= TLObject.FLAG_31;
+        return uxh.a(null, null, this);
     }
 }

@@ -1,192 +1,308 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcelable;
-import android.util.SparseArray;
-import android.util.SparseBooleanArray;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.Map;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class le3 extends r8f {
-    public static final le3 F0 = new le3(new ke3());
-    public static final String G0;
-    public static final String H0;
-    public static final String I0;
-    public static final String J0;
-    public static final String K0;
-    public static final String L0;
-    public static final String M0;
-    public static final String N0;
-    public static final String O0;
-    public static final String P0;
-    public static final String Q0;
-    public static final String R0;
-    public static final String S0;
-    public static final String T0;
-    public static final String U0;
-    public static final String V0;
-    public static final String W0;
-    public static final String X0;
-    public static final String Y0;
-    public final boolean A0;
-    public final boolean B0;
-    public final boolean C0;
-    public final SparseArray D0;
-    public final SparseBooleanArray E0;
-    public final boolean w0;
-    public final boolean x0;
-    public final boolean y0;
-    public final boolean z0;
+public abstract class le3 {
+    public static final int[] a = {16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15};
+    public static final int[] b = {1, 2, 3, 6};
+    public static final int[] c = {48000, 44100, 32000};
+    public static final int[] d = {24000, 22050, kd1.AUDIO_CONTENT_SAMPLING_RATE};
+    public static final int[] e = {2, 1, 2, 3, 3, 4, 4, 5};
+    public static final int[] f = {32, 40, 48, 56, 64, 80, 96, jq7.w1, 128, jq7.p2, jq7.V2, jq7.A3, 256, jq7.q5, 384, 448, 512, 576, 640};
+    public static final int[] g = {69, 87, jq7.o1, jq7.F1, jq7.U1, jq7.D2, jq7.l3, jq7.R3, jq7.A4, jq7.S5, 417, 487, 557, 696, 835, 975, 1114, 1253, 1393};
 
-    static {
-        String str = pjf.a;
-        G0 = "rs";
-        H0 = "rt";
-        I0 = "ru";
-        J0 = "rv";
-        K0 = "rw";
-        L0 = "rx";
-        M0 = "ry";
-        N0 = "rz";
-        O0 = "s0";
-        P0 = "s1";
-        Q0 = "s2";
-        R0 = "s3";
-        S0 = "s4";
-        T0 = "s5";
-        U0 = "s6";
-        V0 = "s7";
-        W0 = "s8";
-        X0 = "s9";
-        Y0 = "sa";
-    }
-
-    public le3(ke3 ke3Var) {
-        super(ke3Var);
-        this.w0 = ke3Var.J;
-        this.x0 = ke3Var.K;
-        this.y0 = ke3Var.L;
-        this.z0 = ke3Var.M;
-        this.A0 = ke3Var.N;
-        this.B0 = ke3Var.O;
-        this.C0 = ke3Var.P;
-        this.D0 = ke3Var.Q;
-        this.E0 = ke3Var.R;
-    }
-
-    @Override // r8f
-    public final q8f a() {
-        return new ke3(this);
-    }
-
-    @Override // r8f
-    public final Bundle c() {
-        Bundle c = super.c();
-        c.putBoolean(G0, this.w0);
-        c.putBoolean(H0, false);
-        c.putBoolean(I0, this.x0);
-        c.putBoolean(U0, false);
-        c.putBoolean(J0, this.y0);
-        c.putBoolean(K0, false);
-        c.putBoolean(L0, false);
-        c.putBoolean(M0, false);
-        c.putBoolean(V0, false);
-        c.putBoolean(Y0, this.z0);
-        c.putBoolean(W0, this.A0);
-        c.putBoolean(N0, this.B0);
-        c.putBoolean(O0, false);
-        c.putBoolean(P0, this.C0);
-        c.putBoolean(X0, false);
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        SparseArray sparseArray = new SparseArray();
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray2 = this.D0;
-            if (i >= sparseArray2.size()) {
-                SparseBooleanArray sparseBooleanArray = this.E0;
-                int[] iArr = new int[sparseBooleanArray.size()];
-                for (int i2 = 0; i2 < sparseBooleanArray.size(); i2++) {
-                    iArr[i2] = sparseBooleanArray.keyAt(i2);
-                }
-                c.putIntArray(T0, iArr);
-                return c;
-            }
-            int keyAt = sparseArray2.keyAt(i);
-            for (Map.Entry entry : ((Map) sparseArray2.valueAt(i)).entrySet()) {
-                if (entry.getValue() != null) {
-                    v8f.e();
-                    return null;
-                }
-                arrayList2.add((j8f) entry.getKey());
-                arrayList.add(Integer.valueOf(keyAt));
-            }
-            c.putIntArray(Q0, h1i.f(arrayList));
-            c.putParcelableArrayList(R0, k41.e(arrayList2, new v41((byte) 5)));
-            SparseArray<? extends Parcelable> sparseArray3 = new SparseArray<>(sparseArray.size());
-            if (sparseArray.size() > 0) {
-                sparseArray.keyAt(0);
-                os2.u(sparseArray.valueAt(0));
-                throw null;
-            }
-            c.putSparseParcelableArray(S0, sparseArray3);
-            i++;
+    public static int a(int i, int i2) {
+        int i3 = i2 / 2;
+        if (i < 0 || i >= 3 || i2 < 0 || i3 >= 19) {
+            return -1;
         }
+        int i4 = c[i];
+        if (i4 == 44100) {
+            return ((i2 % 2) + g[i3]) << 1;
+        }
+        int i5 = f[i3];
+        return i4 == 32000 ? i5 * 6 : i5 << 2;
     }
 
-    @Override // r8f
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && le3.class == obj.getClass()) {
-            le3 le3Var = (le3) obj;
-            if (super.equals(le3Var) && this.w0 == le3Var.w0 && this.x0 == le3Var.x0 && this.y0 == le3Var.y0 && this.z0 == le3Var.z0 && this.A0 == le3Var.A0 && this.B0 == le3Var.B0 && this.C0 == le3Var.C0) {
-                SparseBooleanArray sparseBooleanArray = le3Var.E0;
-                SparseBooleanArray sparseBooleanArray2 = this.E0;
-                int size = sparseBooleanArray2.size();
-                if (sparseBooleanArray.size() == size) {
-                    int i = 0;
-                    while (true) {
-                        if (i >= size) {
-                            SparseArray sparseArray = le3Var.D0;
-                            SparseArray sparseArray2 = this.D0;
-                            int size2 = sparseArray2.size();
-                            if (sparseArray.size() == size2) {
-                                for (int i2 = 0; i2 < size2; i2++) {
-                                    int indexOfKey = sparseArray.indexOfKey(sparseArray2.keyAt(i2));
-                                    if (indexOfKey >= 0) {
-                                        Map map = (Map) sparseArray2.valueAt(i2);
-                                        Map map2 = (Map) sparseArray.valueAt(indexOfKey);
-                                        if (map2.size() == map.size()) {
-                                            for (Map.Entry entry : map.entrySet()) {
-                                                j8f j8fVar = (j8f) entry.getKey();
-                                                if (map2.containsKey(j8fVar) && Objects.equals(entry.getValue(), map2.get(j8fVar))) {
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                                return true;
-                            }
-                        } else {
-                            if (sparseBooleanArray.indexOfKey(sparseBooleanArray2.keyAt(i)) < 0) {
-                                break;
-                            }
-                            i++;
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0052 A[LOOP:1: B:16:0x0050->B:17:0x0052, LOOP_END] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static void b(pe peVar, int[] iArr, int[] iArr2, wr wrVar) {
+        int i;
+        int O0;
+        int O02;
+        int i2;
+        int i3 = 0;
+        while (i3 < iArr2.length) {
+            int r = wrVar.r(peVar, iArr);
+            if (r < 0 || r > 15) {
+                switch (r) {
+                    case 16:
+                        i = iArr2[i3 - 1];
+                        O0 = peVar.O0(iArr, 2) + 3;
+                        for (i2 = 0; i2 < O0; i2++) {
+                            iArr2[i3 + i2] = i;
                         }
-                    }
+                        i3 += O0 - 1;
+                        break;
+                    case 17:
+                        O02 = peVar.O0(iArr, 3) + 3;
+                        O0 = O02;
+                        i = 0;
+                        while (i2 < O0) {
+                        }
+                        i3 += O0 - 1;
+                        break;
+                    case 18:
+                        O02 = peVar.O0(iArr, 7) + 11;
+                        O0 = O02;
+                        i = 0;
+                        while (i2 < O0) {
+                        }
+                        i3 += O0 - 1;
+                        break;
+                    default:
+                        throw new s50(String.format("[%s] Bad code length '%d' at the bit index '%d'.", le3.class.getSimpleName(), Integer.valueOf(r), iArr));
                 }
+            } else {
+                iArr2[i3] = r;
             }
+            i3++;
         }
-        return false;
     }
 
-    @Override // r8f
-    public final int hashCode() {
-        return (((((((((((((((super.hashCode() + 31) * 31) + (this.w0 ? 1 : 0)) * 961) + (this.x0 ? 1 : 0)) * 961) + (this.y0 ? 1 : 0)) * 28629151) + (this.z0 ? 1 : 0)) * 31) + (this.A0 ? 1 : 0)) * 31) + (this.B0 ? 1 : 0)) * 961) + (this.C0 ? 1 : 0)) * 31;
+    public static int c(pe peVar, int[] iArr, wr wrVar) {
+        int i;
+        int r = wrVar.r(peVar, iArr);
+        int i2 = 2;
+        int i3 = 5;
+        switch (r) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+                return r + 1;
+            case 4:
+                i2 = 1;
+                return peVar.O0(iArr, i2) + i3;
+            case 5:
+                i2 = 1;
+                i3 = 7;
+                return peVar.O0(iArr, i2) + i3;
+            case 6:
+                i3 = 9;
+                return peVar.O0(iArr, i2) + i3;
+            case 7:
+                i3 = 13;
+                return peVar.O0(iArr, i2) + i3;
+            case 8:
+                i3 = 17;
+                i2 = 3;
+                return peVar.O0(iArr, i2) + i3;
+            case 9:
+                i3 = 25;
+                i2 = 3;
+                return peVar.O0(iArr, i2) + i3;
+            case 10:
+                i3 = 33;
+                i2 = 4;
+                return peVar.O0(iArr, i2) + i3;
+            case 11:
+                i3 = 49;
+                i2 = 4;
+                return peVar.O0(iArr, i2) + i3;
+            case 12:
+                i = 65;
+                i2 = 5;
+                i3 = i;
+                return peVar.O0(iArr, i2) + i3;
+            case 13:
+                i = 97;
+                i2 = 5;
+                i3 = i;
+                return peVar.O0(iArr, i2) + i3;
+            case 14:
+                i3 = jq7.M1;
+                i2 = 6;
+                return peVar.O0(iArr, i2) + i3;
+            case 15:
+                i3 = jq7.W2;
+                i2 = 6;
+                return peVar.O0(iArr, i2) + i3;
+            case 16:
+                i3 = jq7.f4;
+                i2 = 7;
+                return peVar.O0(iArr, i2) + i3;
+            case 17:
+                i3 = 385;
+                i2 = 7;
+                return peVar.O0(iArr, i2) + i3;
+            case 18:
+                i3 = 513;
+                i2 = 8;
+                return peVar.O0(iArr, i2) + i3;
+            case 19:
+                i3 = 769;
+                i2 = 8;
+                return peVar.O0(iArr, i2) + i3;
+            case 20:
+                i3 = 1025;
+                i2 = 9;
+                return peVar.O0(iArr, i2) + i3;
+            case 21:
+                i3 = 1537;
+                i2 = 9;
+                return peVar.O0(iArr, i2) + i3;
+            case 22:
+                i3 = 2049;
+                i2 = 10;
+                return peVar.O0(iArr, i2) + i3;
+            case 23:
+                i3 = 3073;
+                i2 = 10;
+                return peVar.O0(iArr, i2) + i3;
+            case 24:
+                i3 = 4097;
+                i2 = 11;
+                return peVar.O0(iArr, i2) + i3;
+            case 25:
+                i3 = 6145;
+                i2 = 11;
+                return peVar.O0(iArr, i2) + i3;
+            case 26:
+                i3 = 8193;
+                i2 = 12;
+                return peVar.O0(iArr, i2) + i3;
+            case 27:
+                i3 = 12289;
+                i2 = 12;
+                return peVar.O0(iArr, i2) + i3;
+            case 28:
+                i3 = 16385;
+                i2 = 13;
+                return peVar.O0(iArr, i2) + i3;
+            case 29:
+                i3 = 24577;
+                i2 = 13;
+                return peVar.O0(iArr, i2) + i3;
+            default:
+                throw new s50(String.format("[%s] Bad distance code '%d' at the bit index '%d'.", le3.class.getSimpleName(), Integer.valueOf(r), Integer.valueOf(iArr[0])));
+        }
+    }
+
+    public static void d(pe peVar, int[] iArr, wr[] wrVarArr) {
+        int O0 = peVar.O0(iArr, 5) + jq7.f4;
+        int O02 = peVar.O0(iArr, 5) + 1;
+        int O03 = peVar.O0(iArr, 4) + 4;
+        int[] iArr2 = new int[19];
+        for (int i = 0; i < O03; i++) {
+            iArr2[a[i]] = (byte) peVar.O0(iArr, 3);
+        }
+        wr wrVar = new wr(iArr2);
+        int[] iArr3 = new int[O0];
+        b(peVar, iArr, iArr3, wrVar);
+        wr wrVar2 = new wr(iArr3);
+        int[] iArr4 = new int[O02];
+        b(peVar, iArr, iArr4, wrVar);
+        wr wrVar3 = new wr(iArr4);
+        wrVarArr[0] = wrVar2;
+        wrVarArr[1] = wrVar3;
+    }
+
+    public static int e(pe peVar, int[] iArr, int i) {
+        int i2;
+        int i3 = 1;
+        switch (i) {
+            case jq7.f4 /* 257 */:
+            case jq7.g4 /* 258 */:
+            case jq7.h4 /* 259 */:
+            case jq7.i4 /* 260 */:
+            case jq7.j4 /* 261 */:
+            case jq7.k4 /* 262 */:
+            case jq7.l4 /* 263 */:
+            case jq7.m4 /* 264 */:
+                return i - 254;
+            case jq7.n4 /* 265 */:
+                i2 = 11;
+                return peVar.O0(iArr, i3) + i2;
+            case jq7.o4 /* 266 */:
+                i2 = 13;
+                return peVar.O0(iArr, i3) + i2;
+            case jq7.p4 /* 267 */:
+                i2 = 15;
+                return peVar.O0(iArr, i3) + i2;
+            case jq7.q4 /* 268 */:
+                i2 = 17;
+                return peVar.O0(iArr, i3) + i2;
+            case jq7.r4 /* 269 */:
+                i2 = 19;
+                i3 = 2;
+                return peVar.O0(iArr, i3) + i2;
+            case jq7.s4 /* 270 */:
+                i2 = 23;
+                i3 = 2;
+                return peVar.O0(iArr, i3) + i2;
+            case jq7.t4 /* 271 */:
+                i2 = 27;
+                i3 = 2;
+                return peVar.O0(iArr, i3) + i2;
+            case jq7.u4 /* 272 */:
+                i2 = 31;
+                i3 = 2;
+                return peVar.O0(iArr, i3) + i2;
+            case jq7.v4 /* 273 */:
+                i2 = 35;
+                i3 = 3;
+                return peVar.O0(iArr, i3) + i2;
+            case jq7.w4 /* 274 */:
+                i2 = 43;
+                i3 = 3;
+                return peVar.O0(iArr, i3) + i2;
+            case jq7.x4 /* 275 */:
+                i2 = 51;
+                i3 = 3;
+                return peVar.O0(iArr, i3) + i2;
+            case jq7.y4 /* 276 */:
+                i2 = 59;
+                i3 = 3;
+                return peVar.O0(iArr, i3) + i2;
+            case jq7.z4 /* 277 */:
+                i2 = 67;
+                i3 = 4;
+                return peVar.O0(iArr, i3) + i2;
+            case jq7.A4 /* 278 */:
+                i2 = 83;
+                i3 = 4;
+                return peVar.O0(iArr, i3) + i2;
+            case jq7.B4 /* 279 */:
+                i2 = 99;
+                i3 = 4;
+                return peVar.O0(iArr, i3) + i2;
+            case jq7.C4 /* 280 */:
+                i2 = jq7.z1;
+                i3 = 4;
+                return peVar.O0(iArr, i3) + i2;
+            case jq7.D4 /* 281 */:
+                i2 = jq7.O1;
+                i3 = 5;
+                return peVar.O0(iArr, i3) + i2;
+            case jq7.E4 /* 282 */:
+                i2 = jq7.s2;
+                i3 = 5;
+                return peVar.O0(iArr, i3) + i2;
+            case jq7.F4 /* 283 */:
+                i2 = jq7.Y2;
+                i3 = 5;
+                return peVar.O0(iArr, i3) + i2;
+            case jq7.G4 /* 284 */:
+                i2 = jq7.D3;
+                i3 = 5;
+                return peVar.O0(iArr, i3) + i2;
+            case jq7.H4 /* 285 */:
+                return jq7.g4;
+            default:
+                throw new s50(String.format("[%s] Bad literal/length code '%d' at the bit index '%d'.", le3.class.getSimpleName(), Integer.valueOf(i), Integer.valueOf(iArr[0])));
+        }
     }
 }

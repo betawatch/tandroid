@@ -2,57 +2,52 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class dxc extends cxc {
-    public final /* synthetic */ byte b;
-
-    public /* synthetic */ dxc(byte b) {
-        this.b = b;
-    }
+public final class dxc extends bxc {
+    public long average_price;
+    public int end_date;
+    private int flags;
+    public int fragment_listed_count;
+    public String fragment_listed_url;
+    public int listed_count;
+    public int start_date;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        switch (this.b) {
-            case 0:
-                return "starGiftAuctionRound";
-            default:
-                return "starGiftAuctionRoundExtendable";
-        }
+        return "starGiftAuctionStateFinished";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        switch (this.b) {
-            case 0:
-                this.num = inputSerializedData.readInt32(z);
-                this.duration = inputSerializedData.readInt32(z);
-                break;
-            default:
-                this.num = inputSerializedData.readInt32(z);
-                this.duration = inputSerializedData.readInt32(z);
-                this.extend_top = inputSerializedData.readInt32(z);
-                this.current_window = inputSerializedData.readInt32(z);
-                break;
+        this.flags = inputSerializedData.readInt32(z);
+        this.start_date = inputSerializedData.readInt32(z);
+        this.end_date = inputSerializedData.readInt32(z);
+        this.average_price = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.listed_count = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.fragment_listed_count = inputSerializedData.readInt32(z);
+            this.fragment_listed_url = inputSerializedData.readString(z);
         }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        switch (this.b) {
-            case 0:
-                outputSerializedData.writeInt32(984483112);
-                outputSerializedData.writeInt32(this.num);
-                outputSerializedData.writeInt32(this.duration);
-                break;
-            default:
-                outputSerializedData.writeInt32(178266597);
-                outputSerializedData.writeInt32(this.num);
-                outputSerializedData.writeInt32(this.duration);
-                outputSerializedData.writeInt32(this.extend_top);
-                outputSerializedData.writeInt32(this.current_window);
-                break;
+        outputSerializedData.writeInt32(-1758614593);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt32(this.start_date);
+        outputSerializedData.writeInt32(this.end_date);
+        outputSerializedData.writeInt64(this.average_price);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.listed_count);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.fragment_listed_count);
+            outputSerializedData.writeString(this.fragment_listed_url);
         }
     }
 }

@@ -2,55 +2,55 @@ package com.google.android.recaptcha.internal;
 
 import android.webkit.WebView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-final class zzli extends ajb implements vu4 {
+final class zzli extends sdb implements bt4 {
     Object zza;
     int zzb;
     final /* synthetic */ zzly zzc;
     final /* synthetic */ String zzd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzli(zzly zzlyVar, String str, hx2 hx2Var) {
-        super(2, hx2Var);
+    public zzli(zzly zzlyVar, String str, iw2 iw2Var) {
+        super(2, iw2Var);
         this.zzc = zzlyVar;
         this.zzd = str;
     }
 
-    @Override // ih0
-    public final hx2 create(Object obj, hx2 hx2Var) {
-        return new zzli(this.zzc, this.zzd, hx2Var);
+    @Override // hh0
+    public final iw2 create(Object obj, iw2 iw2Var) {
+        return new zzli(this.zzc, this.zzd, iw2Var);
     }
 
-    @Override // vu4
+    @Override // bt4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzli) create((zzgr) obj, (hx2) obj2)).invokeSuspend(fgf.a);
+        return ((zzli) create((zzgr) obj, (iw2) obj2)).invokeSuspend(egf.a);
     }
 
-    @Override // ih0
+    @Override // hh0
     public final Object invokeSuspend(Object obj) {
         String zza;
         try {
             if (this.zzb != 0) {
                 zza = (String) this.zza;
-                x7i.b(obj);
+                d8i.b(obj);
             } else {
-                x7i.b(obj);
+                d8i.b(obj);
                 zzly zzlyVar = this.zzc;
                 zza = zzly.zzm(zzlyVar).zza();
                 this.zza = zza;
                 this.zzb = 1;
                 obj = zzlyVar.zzv(this);
-                dy2 dy2Var = dy2.a;
-                if (obj == dy2Var) {
-                    return dy2Var;
+                dx2 dx2Var = dx2.a;
+                if (obj == dx2Var) {
+                    return dx2Var;
                 }
             }
             ((WebView) obj).loadDataWithBaseURL(zza, this.zzd, "text/html", "utf-8", null);
-            return fgf.a;
+            return egf.a;
         } catch (Exception e) {
             zzcg zzcgVar = new zzcg(zzce.zzb, zzcd.zzU, e.getMessage(), null, 8, null);
-            ((cq2) this.zzc.zzz()).P(zzcgVar);
+            ((gp2) this.zzc.zzz()).P(zzcgVar);
             throw zzcgVar;
         }
     }

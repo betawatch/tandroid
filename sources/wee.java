@@ -7,79 +7,47 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final class wee extends TLMethod {
-    public boolean allow_paid_floodskip;
-    public long allow_paid_stars;
-    public boolean background;
-    public boolean clear_draft;
-    public long effect;
-    public int flags;
-    public boolean invert_media;
-    public ArrayList<m6c> multi_media = new ArrayList<>();
-    public boolean noforwards;
-    public h4c peer;
-    public i5c quick_reply_shortcut;
-    public l5c reply_to;
-    public int schedule_date;
-    public h4c send_as;
-    public boolean silent;
-    public boolean update_stickersets_order;
+    public boolean emojis;
+    public String emoticon;
+    private int flags;
+    public long hash;
+    public ArrayList<String> lang_code;
+    public int limit;
+    public int offset;
+    public String q;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return g8d.a(inputSerializedData, i, z);
+        knd kndVar;
+        if (i != -2100698480) {
+            kndVar = i != 1611711796 ? null : new mnd();
+        } else {
+            lnd lndVar = new lnd();
+            lndVar.stickers = new ArrayList<>();
+            kndVar = lndVar;
+        }
+        return (knd) TLObject.TLdeserialize("messages.FoundStickers", kndVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.sendMultiMedia";
+        return "messages.searchStickers";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(469278068);
-        int flag = TLObject.setFlag(this.flags, 32, this.silent);
+        outputSerializedData.writeInt32(699516522);
+        int flag = TLObject.setFlag(this.flags, 1, this.emojis);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 64, this.background);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 128, this.clear_draft);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, TLObject.FLAG_14, this.noforwards);
-        this.flags = flag4;
-        int flag5 = TLObject.setFlag(flag4, 32768, this.update_stickersets_order);
-        this.flags = flag5;
-        int flag6 = TLObject.setFlag(flag5, 65536, this.invert_media);
-        this.flags = flag6;
-        int flag7 = TLObject.setFlag(flag6, TLObject.FLAG_19, this.allow_paid_floodskip);
-        this.flags = flag7;
-        int flag8 = TLObject.setFlag(flag7, 1, this.reply_to != null);
-        this.flags = flag8;
-        int flag9 = TLObject.setFlag(flag8, TLObject.FLAG_13, this.send_as != null);
-        this.flags = flag9;
-        int flag10 = TLObject.setFlag(flag9, 131072, this.quick_reply_shortcut != null);
-        this.flags = flag10;
-        outputSerializedData.writeInt32(flag10);
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.reply_to.serializeToStream(outputSerializedData);
-        }
-        Vector.serialize(outputSerializedData, this.multi_media);
-        if (TLObject.hasFlag(this.flags, 1024)) {
-            outputSerializedData.writeInt32(this.schedule_date);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
-            this.send_as.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 131072)) {
-            this.quick_reply_shortcut.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 262144)) {
-            outputSerializedData.writeInt64(this.effect);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_21)) {
-            outputSerializedData.writeInt64(this.allow_paid_stars);
-        }
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.q);
+        outputSerializedData.writeString(this.emoticon);
+        Vector.serializeString(outputSerializedData, this.lang_code);
+        outputSerializedData.writeInt32(this.offset);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

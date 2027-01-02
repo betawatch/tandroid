@@ -1,24 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.animation.ValueAnimator;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.e;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public enum fn3 {
-    d(2131745284, 2131745283, "All"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF30(2131745275, 2131745274, "Private"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF45(2131745277, 2131745276, "Groups"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF60(2131745282, 2131745281, "Channels");
+public final /* synthetic */ class fn3 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ on3 b;
 
-    public final byte a;
-    public final int b;
-    public final int c;
+    public /* synthetic */ fn3(on3 on3Var, byte b) {
+        this.a = b;
+        this.b = on3Var;
+    }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    fn3(int i, int i2, String str) {
-        this.a = r2;
-        this.b = i;
-        this.c = i2;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        on3 on3Var = this.b;
+        switch (b) {
+            case 0:
+                e eVar = on3Var.f;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ChatActivityEnterView chatActivityEnterView = eVar.a;
+                chatActivityEnterView.D1 = floatValue;
+                chatActivityEnterView.F2();
+                break;
+            case 1:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                on3Var.f0 = floatValue2;
+                on3Var.f.e(floatValue2);
+                break;
+            default:
+                on3Var.J0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                cr1 cr1Var = on3Var.I0;
+                if (cr1Var != null && !cr1Var.g0()) {
+                    on3Var.I0.e0();
+                    break;
+                }
+                break;
+        }
     }
 }

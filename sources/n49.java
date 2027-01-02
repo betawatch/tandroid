@@ -1,347 +1,139 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
+import android.content.Context;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.animation.AnimationUtils;
-import j$.util.function.Consumer$-CC;
-import java.util.function.Consumer;
-import org.telegram.messenger.Utilities;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class n49 implements Consumer {
-    public final /* synthetic */ t49 a;
-    public final /* synthetic */ y39 b;
-    public final /* synthetic */ c49 c;
+public final class n49 extends FrameLayout {
+    public final fl4 a;
+    public final TextView b;
+    public final ce0 c;
+    public final ImageView d;
+    public final vf0 e;
+    public final int f;
+    public boolean h;
+    public final ArrayList n;
+    public final ArrayList r;
+    public final n57 s;
+    public int w;
+    public dt2 x;
 
-    public /* synthetic */ n49(t49 t49Var, y39 y39Var, c49 c49Var) {
-        this.a = t49Var;
-        this.b = y39Var;
-        this.c = c49Var;
+    public n49(Context context, int i, n57 n57Var) {
+        super(context);
+        this.n = new ArrayList();
+        this.r = new ArrayList();
+        this.f = i;
+        this.s = n57Var;
+        fl4 fl4Var = new fl4(context, null);
+        this.a = fl4Var;
+        fl4Var.e(eve.A8, eve.c6, -1);
+        fl4Var.setViewType(13);
+        fl4Var.setIsSingleCell(false);
+        addView(fl4Var, f2i.c(-1.0f, -2));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        fwe.X(textView, eve.y8, null);
+        textView.setTextSize(1, 16.0f);
+        textView.setLines(1);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        addView(textView, f2i.i(-2.0f, -2.0f, 8388627, 40.0f, 0.0f, 62.0f, 0.0f));
+        ce0 ce0Var = new ce0(context, false);
+        this.c = ce0Var;
+        ce0Var.setStyle(11);
+        ce0Var.setAvatarsTextSize(pm.M(22.0f));
+        addView(ce0Var, f2i.i(56.0f, -1.0f, 8388629, 0.0f, 0.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        addView(imageView, f2i.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
+        Drawable mutate = context.getDrawable(R.drawable.msg_reactions).mutate();
+        fwe.x(this, mutate, eve.z8, null, PorterDuff.Mode.MULTIPLY);
+        imageView.setImageDrawable(mutate);
+        imageView.setVisibility(8);
+        vf0 vf0Var = new vf0(context);
+        this.e = vf0Var;
+        addView(vf0Var, f2i.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
+        textView.setAlpha(0.0f);
+        ce0Var.setAlpha(0.0f);
+        setBackground(eve.L0(false));
     }
 
-    @Override // java.util.function.Consumer
-    /* renamed from: accept */
-    public final void x(Object obj) {
-        int[] iArr;
-        float f;
-        float max;
-        RectF rectF;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        Paint paint;
-        Matrix matrix;
-        Canvas canvas;
-        float f6;
-        float f7;
-        Canvas canvas2;
-        float f8;
-        float f9;
-        float f10;
-        y39 y39Var;
-        float z;
-        Canvas canvas3 = (Canvas) obj;
-        t49 t49Var = this.a;
-        float[] fArr = t49Var.W;
-        int[] iArr2 = t49Var.Y;
-        int[] iArr3 = t49Var.X;
-        RectF rectF2 = t49Var.V;
-        RectF rectF3 = t49Var.l0;
-        Paint paint2 = t49Var.S;
-        Paint paint3 = t49Var.N;
-        int[] iArr4 = t49Var.Q;
-        Paint paint4 = t49Var.k0;
-        int[] iArr5 = t49Var.P;
-        Paint paint5 = t49Var.U;
-        Matrix matrix2 = t49Var.T;
-        y39 y39Var2 = this.b;
-        if (y39Var2.isVerticalScrollBarEnabled()) {
-            y39Var2.setVerticalScrollBarEnabled(false);
-        }
-        if (t49Var.i0) {
-            iArr = iArr2;
-        } else {
-            iArr = iArr2;
-            r49 r49Var = t49Var.h;
-            if (r49Var != null) {
-                t49Var.i0 = true;
-                t49.f0(r49Var);
-            }
-        }
-        if (t49Var.h == null || Float.isNaN(t49Var.O)) {
+    public final void a() {
+        int i = this.f;
+        rd7 w1 = rd7.w1(i);
+        cbe cbeVar = new cbe();
+        n57 n57Var = this.s;
+        cbeVar.peer = w1.n1(n57.E0(n57Var.k));
+        cbeVar.id = n57Var.j1();
+        cbeVar.limit = 3;
+        cbeVar.reaction = null;
+        cbeVar.offset = null;
+        ConnectionsManager.getInstance(i).sendRequest(cbeVar, new df5(this, (byte) 22), 64);
+    }
+
+    public List<m49> getSeenUsers() {
+        return this.n;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        int i = this.f;
+        rd7 w1 = rd7.w1(i);
+        n57 n57Var = this.s;
+        jlb O0 = w1.O0(Long.valueOf(n57Var.y0()));
+        nlb P0 = w1.P0(n57Var.y0());
+        if (O0 == null || !n57Var.c4() || !n57Var.D4() || n57Var.m3() || n57Var.B4() || n57Var.A4() || n57Var.k.media_unread || n57Var.T4() || ConnectionsManager.getInstance(i).getCurrentTime() - n57Var.k.date >= 604800 || ((!lc2.n0(O0) && lc2.T(O0)) || P0 == null || P0.participants_count > rd7.w1(i).r4.f1.f() || (n57Var.k.action instanceof x9c))) {
+            a();
             return;
         }
-        h59 h59Var = t49Var.d;
-        float l = h59Var != null ? h59Var.k1 < 0.5f ? (-Utilities.l((AnimationUtils.currentAnimationTimeMillis() - h59Var.m6) / 150.0f)) - 1.0E-4f : !h59Var.n6 ? 0.0f : Utilities.l((AnimationUtils.currentAnimationTimeMillis() - h59Var.l6) / 470.0f) : 1.0f;
-        h59 h59Var2 = t49Var.d;
-        boolean z2 = h59Var2 != null && h59Var2.k1 > 0.5f;
-        float l2 = h59Var2 != null ? Utilities.l(h59Var2.j1) : 1.0f;
-        float f11 = 1.0f - l2;
-        boolean z3 = z2;
-        float f12 = vp1.f(f11, f11, f11, 1.0f);
-        float V0 = z3 ? t49Var.d.V0() : -1.0f;
-        if (V0 >= 0.0f) {
-            float f13 = 1.0f - V0;
-            max = ((1.0f - ((f13 * f13) * f13)) * 0.25f) + 0.75f;
-            f = V0;
-        } else if (l2 >= 0.999f) {
-            f = V0;
-            max = 1.0f;
-        } else {
-            f = V0;
-            max = Math.max(y39Var2.getScaleX(), (0.25f * f12) + 0.75f);
-        }
-        if (z3) {
-            rectF = rectF2;
-            f2 = 1.0f;
-            f3 = Math.min(1.0f, l2 / 0.55f);
-        } else {
-            rectF = rectF2;
-            f2 = 1.0f;
-            f3 = 1.0f;
-        }
-        if (V0 < 0.0f || f >= f2) {
-            f4 = f2;
-        } else {
-            f4 = f2;
-            t49Var.d.invalidate();
-        }
-        if (max < f4) {
-            y39Var2.postInvalidateOnAnimation();
-        }
-        if (y39Var2.getScaleX() != max) {
-            paint = paint4;
-            View view = y39Var2;
-            float f14 = 0.0f;
-            while (true) {
-                f5 = l;
-                if (view == null || view == t49Var.h || !(view.getParent() instanceof View)) {
-                    break;
-                }
-                f14 += view.getTop();
-                view = (View) view.getParent();
-                l = f5;
-            }
-            if (Float.isNaN(t49Var.O)) {
-                z = y39Var2.getHeight();
-                matrix = matrix2;
-            } else {
-                matrix = matrix2;
-                z = loa.z(t49Var.O, f14, y39Var2.getHeight(), 0.0f);
-            }
-            y39Var2.setPivotX(y39Var2.getWidth() / 2.0f);
-            y39Var2.setPivotY(z);
-            y39Var2.setScaleX(max);
-            y39Var2.setScaleY(max);
-        } else {
-            f5 = l;
-            paint = paint4;
-            matrix = matrix2;
-        }
-        if (y39Var2.getAlpha() != f3) {
-            y39Var2.setAlpha(f3);
-        }
-        y39Var2.getLocationOnScreen(iArr5);
-        t49Var.h.getLocationOnScreen(iArr4);
-        float f15 = iArr5[1] - iArr4[1];
-        float scaleY = y39Var2.getScaleY() > 0.01f ? y39Var2.getScaleY() : 1.0f;
-        float width = y39Var2.getWidth();
-        if (t49Var.Z == null) {
-            LinearGradient q0 = t49.q0(false);
-            t49Var.Z = q0;
-            paint3.setShader(q0);
-            PorterDuff.Mode mode = PorterDuff.Mode.DST_IN;
-            paint3.setXfermode(new PorterDuffXfermode(mode));
-            LinearGradient q02 = t49.q0(true);
-            t49Var.R = q02;
-            paint2.setShader(q02);
-            paint2.setXfermode(new PorterDuffXfermode(mode));
-            paint5.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        }
-        c49 c49Var = this.c;
-        c49Var.getLocationOnScreen(iArr5);
-        float f16 = iArr5[1] - iArr4[1];
-        float f17 = (f16 - f15) / scaleY;
-        float M = ((pm.M(12.0f) + c49Var.getHeight()) / scaleY) + f17;
-        n04 n04Var = t49Var.y;
-        if (n04Var != null) {
-            float height = (f16 + c49Var.getHeight()) - t49Var.g0;
-            if (n04Var.O != height) {
-                n04Var.O = height;
-                n04Var.invalidate();
-            }
-        }
-        c49Var.getLocationOnScreen(t49Var.m0);
-        y39Var2.getLocationOnScreen(t49Var.n0);
-        float scaleX = (r0[0] - r9[0]) / y39Var2.getScaleX();
-        rectF3.set((t49Var.e0 / scaleY) + scaleX, (t49Var.f0 / scaleY) + f17, ((c49Var.getWidth() - t49Var.e0) / scaleY) + scaleX, ((c49Var.getHeight() - t49Var.g0) / scaleY) + f17);
-        paint5.setAlpha(ws7.d4);
-        canvas3.drawRoundRect(rectF3, rectF3.height() / 2.0f, rectF3.height() / 2.0f, paint5);
-        Matrix matrix3 = matrix;
-        matrix3.setScale(1.0f, M - f17);
-        matrix3.postTranslate(0.0f, f17);
-        t49Var.R.setLocalMatrix(matrix3);
-        Canvas canvas4 = canvas3;
-        canvas4.drawRect(0.0f, Math.min(f17, (-f15) / scaleY), width, M, paint2);
-        float M2 = pm.M(10.0f);
-        float f18 = ((t49Var.O - f15) - M2) / scaleY;
-        float f19 = M2 / scaleY;
-        matrix3.setScale(1.0f, f19);
-        matrix3.postTranslate(0.0f, f18);
-        t49Var.Z.setLocalMatrix(matrix3);
-        canvas4.drawRect(0.0f, f18, width, Math.max(f19 + f18, pm.M(200.0f) + y39Var2.getHeight()), paint3);
-        boolean z4 = f5 < 1.0f && !z3;
-        float f20 = z3 ? l2 : f5;
-        h59 h59Var3 = t49Var.d;
-        float f21 = 90.0f;
-        if (h59Var3 != null) {
-            t49Var.h0 = t49Var.r - (h59Var3.H0() - pm.M(8.0f));
-            float translationY = c49Var.getTranslationY();
-            float f22 = t49Var.h0;
-            if (translationY != f22) {
-                c49Var.setTranslationY(f22);
-                c49Var.invalidate();
-            }
-            if (f20 >= 1.0f) {
-                f9 = 1.0f;
-                f10 = 1.0f;
-            } else if (f20 >= 0.0f) {
-                float max2 = Math.max(0.0f, Math.min(1.0f, f20));
-                float f23 = 1.0f - max2;
-                f9 = Math.min(1.0f, max2 / 0.35f);
-                f10 = ((1.0f - ((f23 * f23) * f23)) * 0.15f) + 0.85f;
-            } else {
-                float max3 = Math.max(0.0f, Math.min(1.0f, ((-f20) * 150.0f) / 90.0f));
-                f10 = vp1.f(max3, 0.15f, max3, 1.0f);
-                f9 = 1.0f - max3;
-            }
-            if (c49Var.getScaleX() != f10) {
-                c49Var.setPivotX(c49Var.getWidth() / 2.0f);
-                c49Var.setPivotY(c49Var.getHeight() / 2.0f);
-                c49Var.setScaleX(f10);
-                c49Var.setScaleY(f10);
-                c49Var.invalidate();
-            }
-            if (c49Var.getAlpha() != f9) {
-                c49Var.setAlpha(f9);
-            }
-            if ((f10 != 1.0f || f9 != 1.0f) && (y39Var = t49Var.d0) != null) {
-                y39Var.postInvalidateOnAnimation();
-            }
-        }
-        float max4 = Math.max(0.0f, -f15);
-        float f24 = t49Var.O - f15;
-        int i = 0;
-        float f25 = 0.0f;
-        while (true) {
-            float f26 = f21;
-            if (i >= y39Var2.getChildCount()) {
-                break;
-            }
-            View childAt = y39Var2.getChildAt(i);
-            if (childAt instanceof x39) {
-                x39 x39Var = (x39) childAt;
-                if (f25 == 0.0f) {
-                    f25 = childAt.getHeight();
-                }
-                if (!z4 || f25 <= 0.0f) {
-                    f7 = f5;
-                    canvas2 = canvas4;
-                    f8 = 1.0f;
-                } else {
-                    float C = os2.C(f24, max4, f25, 1.0f);
-                    float height2 = (childAt.getHeight() / 2.0f) + childAt.getTop();
-                    if (f5 >= 0.0f) {
-                        float S = (h59.S(Math.max(0.0f, Math.min(1.0f, ((f5 * 470.0f) - (Math.max(0.0f, ((f24 - height2) / f25) - 0.5f) * Math.min(45.0f, 250.0f / C))) / 220.0f)), 1.2f) * 0.5f) + 0.5f;
-                        f7 = f5;
-                        canvas2 = canvas4;
-                        f8 = S;
-                    } else {
-                        f7 = f5;
-                        canvas2 = canvas4;
-                        float max5 = Math.max(0.0f, Math.min(1.0f, (((-f7) * 150.0f) - (Math.max(0.0f, ((height2 - max4) / f25) - 0.5f) * Math.min(25.0f, 60.0f / Math.max(1.0f, C - 1.0f)))) / f26));
-                        f8 = vp1.f(max5, 0.4f, max5, 1.0f);
-                    }
-                }
-                if (x39Var.r != f8) {
-                    x39Var.r = f8;
-                    x39Var.invalidate();
-                }
-            } else {
-                f7 = f5;
-                canvas2 = canvas4;
-            }
-            i++;
-            f21 = f26;
-            canvas4 = canvas2;
-            f5 = f7;
-        }
-        float f27 = f5;
-        Canvas canvas5 = canvas4;
-        if (!z4 || f25 <= 0.0f) {
-            canvas = canvas5;
-            f6 = 1.0f;
-        } else {
-            float C2 = os2.C(f24, max4, f25, 1.0f);
-            if (t49Var.j0 == null) {
-                t49Var.j0 = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, 0, -16777216, Shader.TileMode.CLAMP);
-            }
-            if (f27 >= 0.0f) {
-                float max6 = f24 - (Math.max(-1.0f, ((f27 * 470.0f) - 38.5f) / Math.min(45.0f, 250.0f / C2)) * f25);
-                f6 = 1.0f;
-                matrix3.setScale(1.0f, f25);
-                matrix3.postTranslate(0.0f, max6 - (f25 / 2.0f));
-            } else {
-                f6 = 1.0f;
-                float max7 = (Math.max(-1.0f, (((-f27) * 150.0f) - 76.5f) / Math.min(25.0f, 60.0f / Math.max(1.0f, C2 - 1.0f))) * f25) + max4;
-                matrix3.setScale(1.0f, f25);
-                matrix3.postTranslate(0.0f, max7 - (f25 / 2.0f));
-            }
-            t49Var.j0.setLocalMatrix(matrix3);
-            Paint paint6 = paint;
-            paint6.setShader(t49Var.j0);
-            if (paint6.getXfermode() == null) {
-                paint6.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-            }
-            canvas = canvas5;
-            canvas.drawRect(0.0f, 0.0f, width, y39Var2.getHeight(), paint6);
-            y39Var2.invalidate();
-        }
-        n04 n04Var2 = t49Var.y;
-        if (n04Var2 != null) {
-            RectF rectF4 = n04Var2.J;
-            if (n04Var2.y <= 0.003f || rectF4.isEmpty()) {
-                return;
-            }
-            RectF rectF5 = rectF;
-            rectF5.set(rectF4);
-            fArr[0] = rectF4.height() / 2.0f;
-            fArr[1] = n04Var2.H;
-            t49Var.y.getLocationOnScreen(iArr3);
-            int[] iArr6 = iArr;
-            y39Var2.getLocationOnScreen(iArr6);
-            float scaleX2 = y39Var2.getScaleX() > 0.01f ? y39Var2.getScaleX() : f6;
-            float scaleY2 = y39Var2.getScaleY() > 0.01f ? y39Var2.getScaleY() : f6;
-            float f28 = iArr3[0] - iArr6[0];
-            float f29 = iArr3[1] - iArr6[1];
-            rectF5.set((rectF5.left + f28) / scaleX2, (rectF5.top + f29) / scaleY2, (rectF5.right + f28) / scaleX2, (rectF5.bottom + f29) / scaleY2);
-            fArr[0] = fArr[0] / scaleY2;
-            paint5.setAlpha((int) (fArr[1] * 255.0f));
-            float f30 = fArr[0];
-            canvas.drawRoundRect(rectF5, f30, f30, paint5);
-        }
+        dbe dbeVar = new dbe();
+        dbeVar.msg_id = n57Var.j1();
+        dbeVar.peer = rd7.w1(i).n1(n57.E0(n57Var.k));
+        ylc ylcVar = n57Var.k.from_id;
+        ConnectionsManager.getInstance(i).sendRequest(dbeVar, new r97((Object) this, ylcVar != null ? ylcVar.user_id : 0L, (Object) O0, (byte) 14), 64);
     }
 
-    public final /* synthetic */ Consumer andThen(Consumer consumer) {
-        return Consumer$-CC.$default$andThen(this, consumer);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3 = this.w;
+        if (i3 > 0) {
+            i = View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30);
+        }
+        fl4 fl4Var = this.a;
+        if (fl4Var.getVisibility() != 0) {
+            super.onMeasure(i, i2);
+            return;
+        }
+        this.h = true;
+        fl4Var.setVisibility(8);
+        super.onMeasure(i, i2);
+        fl4Var.getLayoutParams().width = getMeasuredWidth();
+        fl4Var.setVisibility(0);
+        this.h = false;
+        super.onMeasure(i, i2);
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.h) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    public void setSeenCallback(dt2 dt2Var) {
+        this.x = dt2Var;
     }
 }

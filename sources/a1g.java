@@ -1,21 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class a1g extends on3 {
-    public final /* synthetic */ b1g P;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class a1g implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ WalletEngine2 b;
+    public final /* synthetic */ byte[] c;
+    public final /* synthetic */ d85 d;
+    public final /* synthetic */ String e;
+    public final /* synthetic */ qjf f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a1g(b1g b1gVar, Context context) {
-        super(context);
-        this.P = b1gVar;
+    public /* synthetic */ a1g(WalletEngine2 walletEngine2, byte[] bArr, d85 d85Var, String str, qjf qjfVar, byte b) {
+        this.a = b;
+        this.b = walletEngine2;
+        this.c = bArr;
+        this.d = d85Var;
+        this.e = str;
+        this.f = qjfVar;
     }
 
-    @Override // on3, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.P.y && super.onTouchEvent(motionEvent);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        qjf qjfVar = this.f;
+        String str = this.e;
+        d85 d85Var = this.d;
+        byte[] bArr = this.c;
+        WalletEngine2 walletEngine2 = this.b;
+        switch (b) {
+            case 0:
+                walletEngine2.lambda$signMessage$14(bArr, d85Var, str, qjfVar);
+                break;
+            default:
+                walletEngine2.lambda$prepareTonConnectTransfer$5(bArr, d85Var, str, qjfVar);
+                break;
+        }
     }
 }

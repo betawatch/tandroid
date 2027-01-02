@@ -17,11 +17,11 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class gw extends FrameLayout implements zse {
-    public final gm5 a;
-    public final iy b;
+public final class gw extends FrameLayout implements ete {
+    public final ik5 a;
+    public final hy b;
     public Drawable c;
     public gx d;
     public gx e;
@@ -32,18 +32,18 @@ public final class gw extends FrameLayout implements zse {
     public int s;
     public boolean w;
     public int x;
-    public elc y;
+    public wjc y;
 
-    public gw(Activity activity, gm5 gm5Var, iy iyVar) {
+    public gw(Activity activity, ik5 ik5Var, hy hyVar) {
         super(activity);
-        this.a = gm5Var;
-        this.b = iyVar;
+        this.a = ik5Var;
+        this.b = hyVar;
         setWillNotDraw(false);
         this.f = new ImageReceiver(this);
     }
 
-    @Override // zse
-    public final void f(ArrayList arrayList) {
+    @Override // ete
+    public final void i(ArrayList arrayList) {
         gx gxVar = this.d;
         if (gxVar != null) {
             arrayList.add(gxVar);
@@ -72,11 +72,11 @@ public final class gw extends FrameLayout implements zse {
         super.onDetachedFromWindow();
         gx gxVar = this.d;
         if (gxVar != null) {
-            gxVar.h(this);
+            gxVar.f(this);
         }
         gx gxVar2 = this.e;
         if (gxVar2 != null) {
-            gxVar2.h(this);
+            gxVar2.f(this);
         }
     }
 
@@ -85,15 +85,15 @@ public final class gw extends FrameLayout implements zse {
         if (this.y == null) {
             return;
         }
-        Paint paint = ave.Q1;
-        int i = ave.af;
-        gm5 gm5Var = this.a;
-        ((l) gm5Var).getClass();
-        paint.setColor(ave.t0(i));
+        Paint paint = eve.Q1;
+        int i = eve.af;
+        ik5 ik5Var = this.a;
+        ((l) ik5Var).getClass();
+        paint.setColor(eve.t0(i));
         ImageReceiver imageReceiver = this.f;
-        canvas.drawRect(imageReceiver.O0, imageReceiver.P0, imageReceiver.v(), imageReceiver.w(), ave.Q1);
+        canvas.drawRect(imageReceiver.O0, imageReceiver.P0, imageReceiver.v(), imageReceiver.w(), eve.Q1);
         float q = imageReceiver.q();
-        Drawable[] drawableArr = ave.M4;
+        Drawable[] drawableArr = eve.M4;
         int i2 = 0;
         int intrinsicWidth = (int) (q - (drawableArr[0].getIntrinsicWidth() / 2));
         int r = (int) (imageReceiver.r() - (drawableArr[0].getIntrinsicHeight() / 2));
@@ -109,7 +109,7 @@ public final class gw extends FrameLayout implements zse {
             }
             int intrinsicWidth2 = (int) (drawable2.getIntrinsicWidth() * 0.8f);
             int intrinsicHeight = (int) (this.c.getIntrinsicHeight() * 0.8f);
-            int x = (int) vp1.x(imageReceiver.Q0, intrinsicWidth2, 2.0f, imageReceiver.O0);
+            int x = (int) op1.x(imageReceiver.Q0, intrinsicWidth2, 2.0f, imageReceiver.O0);
             int i3 = (int) (((imageReceiver.R0 / 2.0f) - intrinsicHeight) + imageReceiver.P0);
             this.c.setAlpha((int) (imageReceiver.l1 * 255.0f));
             this.c.setBounds(x, i3, intrinsicWidth2 + x, intrinsicHeight + i3);
@@ -118,7 +118,7 @@ public final class gw extends FrameLayout implements zse {
         if (this.d != null) {
             canvas.save();
             canvas.translate(this.n, this.r);
-            l.s(gm5Var, canvas, this, 0);
+            l.s(ik5Var, canvas, this, 0);
             this.d.d(canvas, this);
             canvas.restore();
             i2 = 1;
@@ -126,18 +126,18 @@ public final class gw extends FrameLayout implements zse {
         if (this.e != null) {
             canvas.save();
             canvas.translate(this.n, this.r + this.s);
-            l.s(gm5Var, canvas, this, i2);
+            l.s(ik5Var, canvas, this, i2);
             this.e.d(canvas, this);
             canvas.restore();
         }
-        l.r(canvas, gm5Var, this.y, getMeasuredHeight());
+        l.r(canvas, ik5Var, this.y, getMeasuredHeight());
     }
 
     @Override // android.view.View
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(rf6.M0(2131748296, null));
+        StringBuilder sb = new StringBuilder(md6.M0(2131748296, null));
         if (this.d != null) {
             sb.append(", ");
             sb.append(this.d.d.getText());
@@ -153,12 +153,12 @@ public final class gw extends FrameLayout implements zse {
         int i5;
         int i6;
         int size = View.MeasureSpec.getSize(i);
-        elc elcVar = this.y;
-        if (elcVar != null) {
-            if (elcVar.level > 0) {
+        wjc wjcVar = this.y;
+        if (wjcVar != null) {
+            if (wjcVar.level > 0) {
                 i4 = pm.M(18.0f) + pm.M(r0 * 14);
                 this.n = i4;
-                i5 = qp8.C(18.0f, i4, size);
+                i5 = qm8.C(18.0f, i4, size);
                 M = i5;
             } else {
                 this.n = pm.M(18.0f);
@@ -166,13 +166,13 @@ public final class gw extends FrameLayout implements zse {
                 M = size - pm.M(36.0f);
                 i5 = size;
             }
-            elc elcVar2 = this.y;
-            int i7 = (int) ((i5 / elcVar2.w) * elcVar2.h);
+            wjc wjcVar2 = this.y;
+            int i7 = (int) ((i5 / wjcVar2.w) * wjcVar2.h);
             Point point = pm.q;
             int max = (int) ((Math.max(point.x, point.y) - pm.M(56.0f)) * 0.9f);
             if (i7 > max) {
-                elc elcVar3 = this.y;
-                i5 = (int) ((max / elcVar3.h) * elcVar3.w);
+                wjc wjcVar3 = this.y;
+                i5 = (int) ((max / wjcVar3.h) * wjcVar3.w);
                 i4 += ((size - i4) - i5) / 2;
                 i6 = max;
             } else {
@@ -185,38 +185,38 @@ public final class gw extends FrameLayout implements zse {
             ImageReceiver imageReceiver = this.f;
             imageReceiver.g0(f, M2, f2, f3);
             int i8 = ((l) this.a).b0;
-            lyb lybVar = this.y.geo;
-            double d = lybVar.lat;
-            double d2 = lybVar._long;
+            dwb dwbVar = this.y.geo;
+            double d = dwbVar.lat;
+            double d2 = dwbVar._long;
             float f4 = pm.p;
             String f0 = pm.f0(i8, d, d2, (int) (f2 / f4), (int) (f3 / f4), true, 15, -1);
-            lyb lybVar2 = this.y.geo;
+            dwb dwbVar2 = this.y.geo;
             float f5 = pm.p;
-            o6g b = o6g.b(lybVar2, (int) (f2 / f5), (int) (f3 / f5), 15, Math.min(2, (int) Math.ceil(f5)));
-            int i9 = gg7.w1(i8).k3;
+            k6g b = k6g.b(dwbVar2, (int) (f2 / f5), (int) (f3 / f5), 15, Math.min(2, (int) Math.ceil(f5)));
+            int i9 = rd7.w1(i8).k3;
             this.x = i9;
-            iy iyVar = this.b;
+            hy hyVar = this.b;
             if (i9 == 2) {
-                imageReceiver.b0(tq5.p(b), null, null, null, iyVar != null ? iyVar.I : null, 0);
+                imageReceiver.b0(vo5.p(b), null, null, null, hyVar != null ? hyVar.I : null, 0);
             } else {
                 imageReceiver.c0(f0, null, null, null, 0L);
             }
             int M3 = (int) (imageReceiver.P0 + imageReceiver.R0 + pm.M(8.0f));
             this.r = M3;
-            elc elcVar4 = this.y;
-            gx m = l.m(this.a, this, null, elcVar4.caption.text, M, M3, elcVar4, this.b);
+            wjc wjcVar4 = this.y;
+            gx m = l.m(this.a, this, null, wjcVar4.caption.text, M, M3, wjcVar4, this.b);
             this.d = m;
             if (m != null) {
                 int height = this.d.d.getHeight() + pm.M(4.0f);
                 this.s = height;
-                i6 = dd8.v(4.0f, height, i6);
+                i6 = s98.u(4.0f, height, i6);
                 gx gxVar = this.d;
                 gxVar.s = this.n;
                 gxVar.w = this.r;
             }
             int i10 = i6;
-            elc elcVar5 = this.y;
-            gx n = l.n(this.a, this, null, elcVar5.caption.credit, M, 0, elcVar5, (iyVar == null || !iyVar.K) ? Layout.Alignment.ALIGN_NORMAL : o3b.a(), 0, this.b);
+            wjc wjcVar5 = this.y;
+            gx n = l.n(this.a, this, null, wjcVar5.caption.credit, M, 0, wjcVar5, (hyVar == null || !hyVar.K) ? Layout.Alignment.ALIGN_NORMAL : pya.a(), 0, this.b);
             this.e = n;
             if (n != null) {
                 i10 += this.e.d.getHeight() + pm.M(4.0f);
@@ -243,12 +243,12 @@ public final class gw extends FrameLayout implements zse {
         } else if (motionEvent.getAction() == 1 && this.w) {
             this.w = false;
             try {
-                lyb lybVar = this.y.geo;
-                double d = lybVar.lat;
-                double d2 = lybVar._long;
+                dwb dwbVar = this.y.geo;
+                double d = dwbVar.lat;
+                double d2 = dwbVar._long;
                 getContext().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
             } catch (Exception e) {
-                qe4.g(e, true);
+                xc4.g(e, true);
             }
         } else if (motionEvent.getAction() == 3) {
             this.w = false;

@@ -1,62 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.ColorPicker$RadioButton;
+import org.telegram.ui.Components.q;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class sl2 extends FrameLayout {
-    public final xo a;
-    public final View b;
-    public final wue c;
+public final class sl2 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q b;
 
-    public sl2(Context context, wue wueVar) {
-        super(context);
-        this.c = wueVar;
-        xo xoVar = new xo(context, false, false, false);
-        this.a = xoVar;
-        int i = ave.A6;
-        bwe.U(xoVar, i, wueVar);
-        xoVar.setTextSize(pm.M(14.0f));
-        xoVar.setGravity(rf6.a0 ? 5 : 3);
-        xoVar.setImportantForAccessibility(2);
-        xoVar.setOnWidthUpdatedListener(new p92(this, (byte) 11));
-        addView(xoVar, g2i.i(-2.0f, -2.0f, 8388627, 21.0f, 0.0f, 38.0f, 3.0f));
-        View view = new View(context);
-        this.b = view;
-        Drawable mutate = getContext().getResources().getDrawable(R.drawable.arrow_more).mutate();
-        bwe.x(this, mutate, i, wueVar, PorterDuff.Mode.MULTIPLY);
-        view.setBackground(mutate);
-        addView(view, g2i.i(14.0f, 14.0f, 8388627, 21.0f, 1.0f, 0.0f, 3.0f));
+    public /* synthetic */ sl2(q qVar, byte b) {
+        this.a = b;
+        this.b = qVar;
     }
 
-    public final void a() {
-        float c = this.a.getDrawable().c() + pm.M(1.0f);
-        boolean z = rf6.a0;
-        View view = this.b;
-        if (z) {
-            view.setTranslationX(-c);
-        } else {
-            view.setTranslationX(c);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        q qVar = this.b;
+        switch (b) {
+            case 0:
+                if (qVar.O == qVar.P) {
+                    qVar.K.setVisibility(4);
+                }
+                qVar.H = null;
+                break;
+            default:
+                ColorPicker$RadioButton[] colorPicker$RadioButtonArr = qVar.w;
+                if (qVar.O == 1) {
+                    qVar.J.setVisibility(4);
+                }
+                for (int i = 0; i < colorPicker$RadioButtonArr.length; i++) {
+                    if (colorPicker$RadioButtonArr[i].getTag(R.id.index_tag) == null) {
+                        colorPicker$RadioButtonArr[i].setVisibility(4);
+                    }
+                }
+                qVar.H = null;
+                break;
         }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(46.0f), TLObject.FLAG_30));
-        a();
-    }
-
-    public void setColor(int i) {
-        wue wueVar = this.c;
-        int u0 = ave.u0(i, wueVar);
-        bwe.U(this.a, i, wueVar);
-        this.b.getBackground().setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
     }
 }

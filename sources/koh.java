@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public interface koh {
-    void a(Object obj, byte[] bArr, int i, int i2, vp6 vp6Var);
+public final class koh implements vt7 {
+    public static final koh a = new koh();
 
-    void b(Object obj, w6b w6bVar);
+    static {
+        zlg.o(dja.p(skg.class, new rjg(1)));
+    }
 
-    boolean c(ofh ofhVar, ofh ofhVar2);
-
-    int d(ofh ofhVar);
-
-    boolean e(Object obj);
-
-    int f(ofh ofhVar);
-
-    ofh zze();
-
-    void zzf(Object obj);
-
-    void zzg(Object obj, Object obj2);
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

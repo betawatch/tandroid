@@ -1,27 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class q48 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vk2 b;
+import java.util.ArrayList;
+import java.util.regex.Pattern;
 
-    public /* synthetic */ q48(vk2 vk2Var, byte b) {
-        this.a = b;
-        this.b = vk2Var;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class q48 {
+    static {
+        Pattern.compile("(....|\\.\\.)(\\[(.*)\\])?");
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        vk2 vk2Var = this.b;
-        switch (b) {
-            case 0:
-                vk2Var.E(1.0f);
-                break;
-            default:
-                vk2Var.E(1.0f);
-                break;
+    public static String a(qz0 qz0Var, String str) {
+        bv2 parent = qz0Var.getParent();
+        ArrayList arrayList = ((ri0) parent).b;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            qz0 qz0Var2 = (qz0) obj;
+            if (qz0Var2.getType().equals(qz0Var.getType())) {
+                if (qz0Var2 == qz0Var) {
+                    break;
+                }
+                i++;
+            }
         }
+        String concat = String.format("/%s[%d]", qz0Var.getType(), Integer.valueOf(i)).concat(str);
+        return parent instanceof qz0 ? a((qz0) parent, concat) : concat;
     }
 }

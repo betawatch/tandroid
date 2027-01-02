@@ -1,19 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class aya {
-    public final float a;
-    public final ore b;
-    public final ore c;
-
-    public aya(float f, String str, CharSequence charSequence) {
-        this.b = new ore(str, 12.0f, null);
-        this.c = new ore(charSequence, 12.0f, pm.o());
-        this.a = (a() / 2.0f) + f;
-    }
-
-    public final float a() {
-        return Math.max(this.b.h(), this.c.h());
-    }
+    public boolean a;
+    public boolean b;
+    public long c;
+    public long d;
 }

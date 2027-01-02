@@ -1,15 +1,25 @@
 // default package
 
-import java.util.Locale;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public interface vf6 {
-    String a();
+public enum vf6 implements it7 {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    b(3);
 
-    Object b();
+    public final byte a;
 
-    Locale get(int i);
+    /* JADX WARN: Multi-variable type inference failed */
+    vf6(int i) {
+        this.a = i;
+    }
 
-    int size();
+    @Override // it7
+    public final int a() {
+        return this.a;
+    }
 }

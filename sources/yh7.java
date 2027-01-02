@@ -1,209 +1,88 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLiteException;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
+import java.util.List;
+import java.util.concurrent.AbstractExecutorService;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.RunnableFuture;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class yh7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wi7 b;
-    public final /* synthetic */ long c;
+public class yh7 extends AbstractExecutorService implements AutoCloseable, ExecutorService {
+    public final ExecutorService a;
 
-    public /* synthetic */ yh7(wi7 wi7Var, long j, byte b) {
-        this.a = b;
-        this.b = wi7Var;
-        this.c = j;
+    public yh7(ExecutorService executorService) {
+        executorService.getClass();
+        this.a = executorService;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        bm6 bm6Var;
-        gg7 messagesController;
-        byte b = this.a;
-        SQLiteCursor sQLiteCursor = null;
-        long j = this.c;
-        wi7 wi7Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    SQLiteDatabase sQLiteDatabase = wi7Var.b;
-                    Locale locale = Locale.US;
-                    sQLiteDatabase.executeFast("DELETE FROM topics WHERE did = " + j).stepThis().dispose();
-                    return;
-                } catch (SQLiteException e) {
-                    e.printStackTrace();
-                    return;
-                }
-            case 1:
-                try {
-                    wi7Var.b.executeFast("DELETE FROM story_pushes WHERE uid = " + j).stepThis().dispose();
-                    return;
-                } catch (Exception e2) {
-                    wi7Var.p(e2, true);
-                    return;
-                }
-            case 2:
-                wi7 wi7Var2 = this.b;
-                try {
-                    try {
-                        long e3 = wi7Var2.getUserConfig().e();
-                        SQLiteDatabase sQLiteDatabase2 = wi7Var2.b;
-                        Long valueOf = Long.valueOf(e3);
-                        Long valueOf2 = Long.valueOf(j);
-                        Object[] objArr = new Object[2];
-                        try {
-                            objArr[0] = valueOf;
-                            objArr[1] = valueOf2;
-                            SQLiteCursor queryFinalized = sQLiteDatabase2.queryFinalized("SELECT mid FROM messages_topics WHERE uid = ? AND topic_id = ?", objArr);
-                            try {
-                                ArrayList arrayList = new ArrayList();
-                                while (queryFinalized.next()) {
-                                    arrayList.add(Integer.valueOf(queryFinalized.intValue(0)));
-                                }
-                                queryFinalized.dispose();
-                                queryFinalized = wi7Var2.b.queryFinalized("SELECT mid, data FROM messages_v2 WHERE uid = ?", Long.valueOf(e3));
-                                while (queryFinalized.next()) {
-                                    int intValue = queryFinalized.intValue(0);
-                                    if (!arrayList.contains(Integer.valueOf(intValue))) {
-                                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(1);
-                                        if (z77.Y1(e3, fac.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false)) == j) {
-                                            arrayList.add(Integer.valueOf(intValue));
-                                        }
-                                        byteBufferValue.reuse();
-                                    }
-                                }
-                                queryFinalized.dispose();
-                                if (!arrayList.isEmpty()) {
-                                    wi7Var2.V0(0, 0, e3, arrayList, true);
-                                    wi7Var2.Y1(e3, -e3, arrayList, null);
-                                    try {
-                                        di7 di7Var = new di7(wi7Var2, e3, arrayList, (byte) 9);
-                                        wi7Var2 = wi7Var2;
-                                        pm.h3(di7Var);
-                                    } catch (Exception e4) {
-                                        e = e4;
-                                        wi7Var2 = wi7Var2;
-                                        wi7Var2.p(e, true);
-                                        if (sQLiteCursor != null) {
-                                            sQLiteCursor.dispose();
-                                        }
-                                        return;
-                                    }
-                                }
-                            } catch (Exception e5) {
-                                e = e5;
-                                sQLiteCursor = queryFinalized;
-                            } catch (Throwable th) {
-                                th = th;
-                                sQLiteCursor = queryFinalized;
-                                if (sQLiteCursor != null) {
-                                    sQLiteCursor.dispose();
-                                }
-                                throw th;
-                            }
-                        } catch (Exception e6) {
-                            e = e6;
-                        } catch (Throwable th2) {
-                            th = th2;
-                        }
-                    } catch (Throwable th3) {
-                        th = th3;
-                    }
-                } catch (Exception e7) {
-                    e = e7;
-                }
-                return;
-            case 3:
-                try {
-                    wi7Var.b.executeFast("DELETE FROM wallpapers2 WHERE uid = " + j).stepThis().dispose();
-                    return;
-                } catch (Exception e8) {
-                    wi7Var.p(e8, true);
-                    return;
-                }
-            case 4:
-                try {
-                    wi7Var.b.executeFast("DELETE FROM media_counts_v2 WHERE uid = " + j).stepThis().dispose();
-                    return;
-                } catch (Exception e9) {
-                    wi7Var.p(e9, true);
-                    return;
-                }
-            case 5:
-                try {
-                    wi7Var.b.executeFast("DELETE FROM pending_tasks WHERE id = " + j).stepThis().dispose();
-                    return;
-                } catch (Exception e10) {
-                    wi7Var.p(e10, true);
-                    return;
-                }
-            case 6:
-                long j2 = this.c;
-                boolean z = true;
-                try {
-                    try {
-                        SQLiteCursor queryFinalized2 = wi7Var.b.queryFinalized("SELECT uid, data FROM channel_admins_v3 WHERE did = " + j2, new Object[0]);
-                        try {
-                            bm6Var = new bm6();
-                            while (queryFinalized2.next()) {
-                                NativeByteBuffer byteBufferValue2 = queryFinalized2.byteBufferValue(1);
-                                if (byteBufferValue2 != null) {
-                                    TLRPC.ChannelParticipant TLdeserialize = TLRPC.ChannelParticipant.TLdeserialize(byteBufferValue2, byteBufferValue2.readInt32(false), false);
-                                    byteBufferValue2.reuse();
-                                    if (TLdeserialize != null) {
-                                        bm6Var.k(queryFinalized2.longValue(0), TLdeserialize);
-                                    }
-                                }
-                            }
-                            queryFinalized2.dispose();
-                            messagesController = wi7Var.getMessagesController();
-                            messagesController.getClass();
-                        } catch (Exception e11) {
-                            e = e11;
-                            sQLiteCursor = queryFinalized2;
-                        } catch (Throwable th4) {
-                            th = th4;
-                            sQLiteCursor = queryFinalized2;
-                        }
-                    } catch (Exception e12) {
-                        e = e12;
-                    }
-                } catch (Throwable th5) {
-                    th = th5;
-                }
-                try {
-                    pm.h3(new q71((Object) messagesController, j2, (Object) bm6Var, z, (byte) 5));
-                    return;
-                } catch (Exception e13) {
-                    e = e13;
-                    wi7Var.p(e, true);
-                    if (sQLiteCursor != null) {
-                        sQLiteCursor.dispose();
-                        return;
-                    }
-                    return;
-                } catch (Throwable th6) {
-                    th = th6;
-                    if (sQLiteCursor != null) {
-                        sQLiteCursor.dispose();
-                    }
-                    throw th;
-                }
-            default:
-                try {
-                    wi7Var.b.executeFast("DELETE FROM dialog_photos WHERE uid = " + j).stepThis().dispose();
-                    wi7Var.b.executeFast("DELETE FROM dialog_photos_count WHERE uid = " + j).stepThis().dispose();
-                    return;
-                } catch (Exception e14) {
-                    wi7Var.p(e14, true);
-                    return;
-                }
-        }
+    public final f96 a(Callable callable) {
+        return (f96) super.submit(callable);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
+        return this.a.awaitTermination(j, timeUnit);
+    }
+
+    public /* synthetic */ void close() {
+        b3.f(this);
+    }
+
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean isShutdown() {
+        return this.a.isShutdown();
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean isTerminated() {
+        return this.a.isTerminated();
+    }
+
+    @Override // java.util.concurrent.AbstractExecutorService
+    public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
+        return new idf(Executors.callable(runnable, obj));
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final void shutdown() {
+        this.a.shutdown();
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final List shutdownNow() {
+        return this.a.shutdownNow();
+    }
+
+    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
+    public final Future submit(Runnable runnable) {
+        return (f96) super.submit(runnable);
+    }
+
+    public final String toString() {
+        return super.toString() + "[" + this.a + "]";
+    }
+
+    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
+    public final Future submit(Runnable runnable, Object obj) {
+        return (f96) super.submit(runnable, obj);
+    }
+
+    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
+    public final Future submit(Callable callable) {
+        return (f96) super.submit(callable);
+    }
+
+    @Override // java.util.concurrent.AbstractExecutorService
+    public final RunnableFuture newTaskFor(Callable callable) {
+        return new idf(callable);
     }
 }

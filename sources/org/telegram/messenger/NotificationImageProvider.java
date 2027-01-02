@@ -14,9 +14,9 @@ import java.util.HashSet;
 import java.util.List;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public class NotificationImageProvider extends ContentProvider implements ss7 {
+public class NotificationImageProvider extends ContentProvider implements fq7 {
     public static String d;
     public static UriMatcher e;
     public final HashSet a = new HashSet();
@@ -28,9 +28,9 @@ public class NotificationImageProvider extends ContentProvider implements ss7 {
         return 0;
     }
 
-    @Override // ss7
+    @Override // fq7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ws7.a2) {
+        if (i == jq7.a2) {
             synchronized (this.b) {
                 String str = (String) objArr[0];
                 if (this.a.remove(str)) {
@@ -61,8 +61,8 @@ public class NotificationImageProvider extends ContentProvider implements ss7 {
 
     @Override // android.content.ContentProvider
     public final boolean onCreate() {
-        for (int i = 0; i < zhf.c(); i++) {
-            ws7.f(i).a(this, ws7.a2);
+        for (int i = 0; i < yhf.c(); i++) {
+            jq7.f(i).a(this, jq7.a2);
         }
         return true;
     }
@@ -104,8 +104,8 @@ public class NotificationImageProvider extends ContentProvider implements ss7 {
             }
             while (!file.exists()) {
                 if (System.currentTimeMillis() - longValue >= 3000) {
-                    if (n21.a) {
-                        qe4.l("Waiting for " + str3 + " to download timed out");
+                    if (i21.a) {
+                        xc4.l("Waiting for " + str3 + " to download timed out");
                     }
                     if (TextUtils.isEmpty(queryParameter2)) {
                         throw new FileNotFoundException("Download timed out");
@@ -138,8 +138,8 @@ public class NotificationImageProvider extends ContentProvider implements ss7 {
 
     @Override // android.content.ContentProvider
     public final void shutdown() {
-        for (int i = 0; i < zhf.c(); i++) {
-            ws7.f(i).n(this, ws7.a2);
+        for (int i = 0; i < yhf.c(); i++) {
+            jq7.f(i).n(this, jq7.a2);
         }
     }
 

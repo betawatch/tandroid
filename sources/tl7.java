@@ -1,17 +1,19 @@
 // default package
 
-import android.graphics.drawable.Drawable;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class tl7 extends Drawable.ConstantState {
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final int getChangingConfigurations() {
-        return 0;
+public final class tl7 extends Exception {
+    public final int a;
+
+    public tl7(String str) {
+        super(str);
+        this.a = 13;
     }
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable() {
-        return new ul7();
+    public tl7(String str, IOException iOException) {
+        super(str, iOException);
+        this.a = 29;
     }
 }

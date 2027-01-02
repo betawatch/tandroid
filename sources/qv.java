@@ -4,9 +4,9 @@ import android.view.KeyEvent;
 import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class qv extends wa5 {
+public final class qv extends a95 {
     public final /* synthetic */ byte S;
     public final /* synthetic */ KeyEvent.Callback T;
 
@@ -17,77 +17,77 @@ public final class qv extends wa5 {
         this.T = callback;
     }
 
-    @Override // wa5
+    @Override // a95
     public final boolean A1(View view) {
         switch (this.S) {
             case 0:
                 break;
             case 1:
-                if (view instanceof hc2) {
+                if (view instanceof nb2) {
                     break;
                 }
                 break;
             case 2:
                 break;
             default:
-                if (view instanceof hc2) {
+                if (view instanceof nb2) {
                     break;
                 }
                 break;
         }
-        return !((hc2) view).getMessageObject().c4();
+        return !((nb2) view).getMessageObject().c4();
     }
 
-    @Override // va5, l86, cc9
-    public final void a0(xh2 xh2Var, oc9 oc9Var) {
+    @Override // z85, h66, k89
+    public final void a0(bh2 bh2Var, w89 w89Var) {
         switch (this.S) {
             case 2:
-                boolean z = n21.a;
+                boolean z = i21.a;
                 try {
-                    super.a0(xh2Var, oc9Var);
+                    super.a0(bh2Var, w89Var);
                     break;
                 } catch (Exception e) {
-                    qe4.g(e, true);
-                    pm.h3(new pt6(this, (byte) 8));
+                    xc4.g(e, true);
+                    pm.h3(new ht6(this, (byte) 7));
                     return;
                 }
             default:
-                super.a0(xh2Var, oc9Var);
+                super.a0(bh2Var, w89Var);
                 break;
         }
     }
 
-    @Override // l86, cc9
-    public final int j(oc9 oc9Var) {
+    @Override // h66, k89
+    public final int j(w89 w89Var) {
         switch (this.S) {
             case 3:
-                return A0(oc9Var);
+                return A0(w89Var);
             default:
-                return super.j(oc9Var);
+                return super.j(w89Var);
         }
     }
 
-    @Override // va5, l86, cc9
-    public final int k(oc9 oc9Var) {
+    @Override // z85, h66, k89
+    public final int k(w89 w89Var) {
         switch (this.S) {
             case 3:
-                return B0(oc9Var);
+                return B0(w89Var);
             default:
-                return super.k(oc9Var);
+                return super.k(w89Var);
         }
     }
 
-    @Override // va5, l86, cc9
-    public final int l(oc9 oc9Var) {
+    @Override // z85, h66, k89
+    public final int l(w89 w89Var) {
         switch (this.S) {
             case 3:
-                return C0(oc9Var);
+                return C0(w89Var);
             default:
-                return super.l(oc9Var);
+                return super.l(w89Var);
         }
     }
 
-    @Override // va5, l86, cc9
+    @Override // z85, h66, k89
     public final boolean x0() {
         switch (this.S) {
             case 0:
@@ -101,10 +101,10 @@ public final class qv extends wa5 {
         }
     }
 
-    @Override // wa5
+    @Override // a95
     public final boolean z1(int i) {
         byte b;
-        r77 e;
+        f57 e;
         byte b2;
         byte b3;
         byte b4;
@@ -113,18 +113,18 @@ public final class qv extends wa5 {
         switch (b5) {
             case 0:
                 uv uvVar = (uv) callback;
-                ArrayList<wjc> arrayList = uvVar.s.items;
-                wjc wjcVar = arrayList.get((arrayList.size() - i) - 1);
+                ArrayList<oic> arrayList = uvVar.s.items;
+                oic oicVar = arrayList.get((arrayList.size() - i) - 1);
                 tv tvVar = uvVar.w;
-                r77 r77Var = (r77) tvVar.b.get(wjcVar);
-                if (r77Var.a != r77Var.b && (b = r77Var.c) == r77Var.d && b != 0) {
+                f57 f57Var = (f57) tvVar.b.get(oicVar);
+                if (f57Var.a != f57Var.b && (b = f57Var.c) == f57Var.d && b != 0) {
                     int size = tvVar.a.size();
                     for (int i2 = 0; i2 < size; i2++) {
-                        r77 r77Var2 = (r77) tvVar.a.get(i2);
-                        if (r77Var2 != r77Var) {
-                            byte b6 = r77Var2.c;
-                            byte b7 = r77Var.c;
-                            if (b6 <= b7 && r77Var2.d >= b7) {
+                        f57 f57Var2 = (f57) tvVar.a.get(i2);
+                        if (f57Var2 != f57Var) {
+                            byte b6 = f57Var2.c;
+                            byte b7 = f57Var.c;
+                            if (b6 <= b7 && f57Var2.d >= b7) {
                                 break;
                             }
                         }
@@ -132,18 +132,18 @@ public final class qv extends wa5 {
                 }
                 break;
             case 1:
-                y28 y28Var = (y28) callback;
-                ArrayList arrayList2 = y28Var.x0;
+                j08 j08Var = (j08) callback;
+                ArrayList arrayList2 = j08Var.x0;
                 int size2 = (arrayList2.size() - 1) - i;
-                u77 u77Var = y28Var.y0;
-                if (u77Var != null && size2 >= 0 && size2 < arrayList2.size() && (e = u77Var.e((z77) arrayList2.get(size2))) != null && e.a != e.b && (b2 = e.c) == e.d && b2 != 0) {
-                    int size3 = u77Var.e.size();
+                i57 i57Var = j08Var.y0;
+                if (i57Var != null && size2 >= 0 && size2 < arrayList2.size() && (e = i57Var.e((n57) arrayList2.get(size2))) != null && e.a != e.b && (b2 = e.c) == e.d && b2 != 0) {
+                    int size3 = i57Var.e.size();
                     for (int i3 = 0; i3 < size3; i3++) {
-                        r77 r77Var3 = (r77) u77Var.e.get(i3);
-                        if (r77Var3 != e) {
-                            byte b8 = r77Var3.c;
+                        f57 f57Var3 = (f57) i57Var.e.get(i3);
+                        if (f57Var3 != e) {
+                            byte b8 = f57Var3.c;
                             byte b9 = e.c;
-                            if (b8 <= b9 && r77Var3.d >= b9) {
+                            if (b8 <= b9 && f57Var3.d >= b9) {
                                 break;
                             }
                         }
@@ -151,20 +151,20 @@ public final class qv extends wa5 {
                 }
                 break;
             case 2:
-                s87 s87Var = (s87) callback;
-                z77 z77Var = (z77) s87Var.r.f.get(i);
-                u77 c = s87Var.c(z77Var);
+                f67 f67Var = (f67) callback;
+                n57 n57Var = (n57) f67Var.r.f.get(i);
+                i57 c = f67Var.c(n57Var);
                 if (c != null) {
                     ArrayList arrayList3 = c.e;
-                    r77 e2 = c.e(z77Var);
+                    f57 e2 = c.e(n57Var);
                     if (e2.a != e2.b && (b3 = e2.c) == e2.d && b3 != 0) {
                         int size4 = arrayList3.size();
                         for (int i4 = 0; i4 < size4; i4++) {
-                            r77 r77Var4 = (r77) arrayList3.get(i4);
-                            if (r77Var4 != e2) {
-                                byte b10 = r77Var4.c;
+                            f57 f57Var4 = (f57) arrayList3.get(i4);
+                            if (f57Var4 != e2) {
+                                byte b10 = f57Var4.c;
                                 byte b11 = e2.c;
-                                if (b10 <= b11 && r77Var4.d >= b11) {
+                                if (b10 <= b11 && f57Var4.d >= b11) {
                                     break;
                                 }
                             }
@@ -173,20 +173,20 @@ public final class qv extends wa5 {
                 }
                 break;
             default:
-                w97 w97Var = (w97) callback;
-                z77 z77Var2 = (z77) w97Var.Q.get((A() - 1) - i);
-                u77 j = w97Var.j(z77Var2);
+                h77 h77Var = (h77) callback;
+                n57 n57Var2 = (n57) h77Var.Q.get((A() - 1) - i);
+                i57 j = h77Var.j(n57Var2);
                 if (j != null) {
                     ArrayList arrayList4 = j.e;
-                    r77 e3 = j.e(z77Var2);
+                    f57 e3 = j.e(n57Var2);
                     if (e3.a != e3.b && (b4 = e3.c) == e3.d && b4 != 0) {
                         int size5 = arrayList4.size();
                         for (int i5 = 0; i5 < size5; i5++) {
-                            r77 r77Var5 = (r77) arrayList4.get(i5);
-                            if (r77Var5 != e3) {
-                                byte b12 = r77Var5.c;
+                            f57 f57Var5 = (f57) arrayList4.get(i5);
+                            if (f57Var5 != e3) {
+                                byte b12 = f57Var5.c;
                                 byte b13 = e3.c;
-                                if (b12 <= b13 && r77Var5.d >= b13) {
+                                if (b12 <= b13 && f57Var5.d >= b13) {
                                     break;
                                 }
                             }

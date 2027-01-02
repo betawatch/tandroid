@@ -1,146 +1,120 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.View;
-import java.lang.reflect.Field;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.style.CharacterStyle;
+import android.text.style.ClickableSpan;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class qv3 extends ActionMode.Callback2 {
-    public final /* synthetic */ byte a;
-    public final ActionMode.Callback b;
-    public final /* synthetic */ Object c;
+public final class qv3 extends coa {
+    public final u76 b0;
+    public y76 c0;
+    public boolean d0;
+    public boolean e0;
+    public boolean f0;
 
-    public qv3(EditTextBoldCursor editTextBoldCursor, ActionMode.Callback callback) {
-        this.a = (byte) 0;
-        this.c = editTextBoldCursor;
-        this.b = callback;
+    public qv3(Context context) {
+        super(null, context, true);
+        this.b0 = new u76(this);
     }
 
-    @Override // android.view.ActionMode.Callback
-    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
-        byte b = this.a;
-        ActionMode.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                return callback.onActionItemClicked(actionMode, menuItem);
-            case 1:
-                return ((uv3) this.c).onActionItemClicked(actionMode, menuItem);
-            default:
-                ((uv3) callback).onActionItemClicked(actionMode, menuItem);
+    @Override // coa
+    public final ClickableSpan a(int i, int i2) {
+        Layout layout = getLayout();
+        if (layout == null) {
+            return null;
+        }
+        int paddingLeft = i - getPaddingLeft();
+        int paddingTop = i2 - getPaddingTop();
+        int lineForVertical = layout.getLineForVertical(paddingTop);
+        float f = paddingLeft;
+        int offsetForHorizontal = layout.getOffsetForHorizontal(lineForVertical, f);
+        float lineLeft = getLayout().getLineLeft(lineForVertical);
+        if (lineLeft <= f && layout.getLineWidth(lineForVertical) + lineLeft >= f && paddingTop >= 0 && paddingTop <= layout.getHeight()) {
+            ClickableSpan[] clickableSpanArr = (ClickableSpan[]) new SpannableString(layout.getText()).getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
+            if (clickableSpanArr.length != 0 && !pm.E1()) {
+                return clickableSpanArr[0];
+            }
+        }
+        return null;
+    }
+
+    @Override // coa, android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        if (!this.d0) {
+            canvas.translate(this.e0 ? 0.0f : getPaddingLeft(), this.f0 ? 0.0f : getPaddingTop());
+        }
+        if (this.b0.h(canvas)) {
+            invalidate();
+        }
+        canvas.restore();
+        super.onDraw(canvas);
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        CharacterStyle characterStyle;
+        u76 u76Var = this.b0;
+        if (u76Var != null) {
+            Layout layout = getLayout();
+            ClickableSpan a = a((int) motionEvent.getX(), (int) motionEvent.getY());
+            if (a != null && motionEvent.getAction() == 0) {
+                y76 y76Var = new y76(a, null, motionEvent.getX(), motionEvent.getY(), 0);
+                this.c0 = y76Var;
+                u76Var.a(y76Var, null);
+                SpannableString spannableString = new SpannableString(layout.getText());
+                int spanStart = spannableString.getSpanStart(this.c0.i);
+                int spanEnd = spannableString.getSpanEnd(this.c0.i);
+                n76 b = this.c0.b();
+                b.d(layout, spanStart, getPaddingTop());
+                layout.getSelectionPath(spanStart, spanEnd, b);
+                pm.i3(new yn3(this, y76Var, a, (byte) 1), ViewConfiguration.getLongPressTimeout());
                 return true;
-        }
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
-        byte b = this.a;
-        ActionMode.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                return callback.onCreateActionMode(actionMode, menu);
-            case 1:
-                return ((uv3) this.c).onCreateActionMode(actionMode, menu);
-            default:
-                ((uv3) callback).onCreateActionMode(actionMode, menu);
-                return true;
-        }
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final void onDestroyActionMode(ActionMode actionMode) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                this.b.onDestroyActionMode(actionMode);
-                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) obj;
-                Field field = EditTextBoldCursor.I1;
-                editTextBoldCursor.m();
-                editTextBoldCursor.c1 = null;
-                break;
-            case 1:
-                ((uv3) obj).onDestroyActionMode(actionMode);
-                break;
-        }
-    }
-
-    @Override // android.view.ActionMode.Callback2
-    public final void onGetContentRect(ActionMode actionMode, View view, Rect rect) {
-        int i;
-        byte b = this.a;
-        ActionMode.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                if (!(callback instanceof ActionMode.Callback2)) {
-                    super.onGetContentRect(actionMode, view, rect);
-                    break;
-                } else {
-                    ((ActionMode.Callback2) callback).onGetContentRect(actionMode, view, rect);
-                    break;
-                }
-            case 1:
-                if (!(callback instanceof ActionMode.Callback2)) {
-                    super.onGetContentRect(actionMode, view, rect);
-                    break;
-                } else {
-                    ((ActionMode.Callback2) callback).onGetContentRect(actionMode, view, rect);
-                    break;
-                }
-            default:
-                mte mteVar = (mte) this.c;
-                if (mteVar.w()) {
-                    mteVar.N();
-                    int[] k = mteVar.k();
-                    int i2 = 1;
-                    if (mteVar.W != null) {
-                        int i3 = -mteVar.l();
-                        int[] A = mteVar.A(mteVar.u);
-                        i = A[0] + mteVar.a;
-                        int M = ((i3 / 2) + ((A[1] + mteVar.b) + k[1])) - pm.M(4.0f);
-                        if (M >= 1) {
-                            i2 = M;
-                        }
-                    } else {
-                        i = 0;
+            }
+            if (motionEvent.getAction() == 1) {
+                u76Var.f(true);
+                y76 y76Var2 = this.c0;
+                if (y76Var2 != null && (characterStyle = y76Var2.i) == a) {
+                    if (characterStyle != null) {
+                        ((ClickableSpan) characterStyle).onClick(this);
                     }
-                    int width = mteVar.F.getWidth();
-                    mteVar.M();
-                    if (mteVar.W != null) {
-                        width = mteVar.A(mteVar.v)[0] + mteVar.a;
-                    }
-                    rect.set(Math.min(i, width), i2, Math.max(i, width), i2 + 1);
-                    break;
+                    this.c0 = null;
+                    return true;
                 }
-                break;
+                this.c0 = null;
+            }
+            if (motionEvent.getAction() == 3) {
+                u76Var.f(true);
+                this.c0 = null;
+            }
         }
+        return this.c0 != null || super.onTouchEvent(motionEvent);
     }
 
-    @Override // android.view.ActionMode.Callback
-    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
-        byte b = this.a;
-        ActionMode.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                return callback.onPrepareActionMode(actionMode, menu);
-            case 1:
-                return ((ActionMode.Callback) ((uv3) this.c).b).onPrepareActionMode(actionMode, menu);
-            default:
-                ((uv3) callback).onPrepareActionMode(actionMode, menu);
-                return true;
-        }
+    @Override // coa
+    public void setDisablePaddingsOffset(boolean z) {
+        this.d0 = z;
     }
 
-    public /* synthetic */ qv3(Object obj, ActionMode.Callback callback, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = callback;
+    @Override // coa
+    public void setDisablePaddingsOffsetX(boolean z) {
+        this.e0 = z;
     }
 
-    private final void a(ActionMode actionMode) {
+    @Override // coa
+    public void setDisablePaddingsOffsetY(boolean z) {
+        this.f0 = z;
+    }
+
+    @Override // coa, android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(lw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
     }
 }

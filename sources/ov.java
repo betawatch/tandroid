@@ -23,16 +23,16 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ov extends FrameLayout implements zse, tue {
+public final class ov extends FrameLayout implements ete, xue {
     public AnimatorSet H;
     public final boolean I;
-    public ikc J;
+    public ajc J;
     public int a;
-    public final gm5 b;
-    public final iy c;
-    public final ex2 d;
+    public final ik5 b;
+    public final hy c;
+    public final fw2 d;
     public final TextView e;
     public final ImageView f;
     public byte h;
@@ -44,12 +44,12 @@ public final class ov extends FrameLayout implements zse, tue {
     public final Paint y;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public ov(Context context, gm5 gm5Var, iy iyVar, int i) {
+    public ov(Context context, ik5 ik5Var, hy hyVar, int i) {
         super(context);
         this.s = pm.M(18.0f);
         this.w = pm.M(11.0f);
-        this.b = gm5Var;
-        this.c = iyVar;
+        this.b = ik5Var;
+        this.c = hyVar;
         setWillNotDraw(false);
         this.y = new Paint();
         this.I = i;
@@ -57,18 +57,18 @@ public final class ov extends FrameLayout implements zse, tue {
         this.e = textView;
         textView.setTextSize(1, 14.0f);
         textView.setTypeface(pm.o());
-        textView.setText(rf6.M0(2131752328, null));
+        textView.setText(md6.M0(2131752328, null));
         textView.setGravity(19);
-        addView(textView, g2i.e(-2, 39, 53));
-        textView.setOnClickListener(new s(this, gm5Var, (byte) 18));
+        addView(textView, f2i.e(-2, 39, 53));
+        textView.setOnClickListener(new s(this, ik5Var, (byte) 18));
         ImageView imageView = new ImageView(context);
         this.f = imageView;
         imageView.setImageResource(R.drawable.list_check);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, g2i.e(39, 39, 53));
-        ex2 ex2Var = new ex2(context, 0);
-        this.d = ex2Var;
-        addView(ex2Var, g2i.e(39, 39, 53));
+        addView(imageView, f2i.e(39, 39, 53));
+        fw2 fw2Var = new fw2(context, 0);
+        this.d = fw2Var;
+        addView(fw2Var, f2i.e(39, 39, 53));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -79,15 +79,15 @@ public final class ov extends FrameLayout implements zse, tue {
         }
         this.h = i;
         ImageView imageView = this.f;
-        ex2 ex2Var = this.d;
+        fw2 fw2Var = this.d;
         TextView textView = this.e;
         if (!z) {
             textView.setAlpha(i == 0 ? 1.0f : 0.0f);
             textView.setScaleX(i == 0 ? 1.0f : 0.1f);
             textView.setScaleY(i == 0 ? 1.0f : 0.1f);
-            ex2Var.setAlpha(i == 1 ? 1.0f : 0.0f);
-            ex2Var.setScaleX(i == 1 ? 1.0f : 0.1f);
-            ex2Var.setScaleY(i == 1 ? 1.0f : 0.1f);
+            fw2Var.setAlpha(i == 1 ? 1.0f : 0.0f);
+            fw2Var.setScaleX(i == 1 ? 1.0f : 0.1f);
+            fw2Var.setScaleY(i == 1 ? 1.0f : 0.1f);
             imageView.setAlpha(i == 2 ? 1.0f : 0.0f);
             imageView.setScaleX(i == 2 ? 1.0f : 0.1f);
             imageView.setScaleY(i == 2 ? 1.0f : 0.1f);
@@ -103,20 +103,20 @@ public final class ov extends FrameLayout implements zse, tue {
         ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property2, fArr2);
         float f = i == 0 ? 1.0f : 0.1f;
         Property property3 = View.SCALE_Y;
-        animatorSet2.playTogether(ofFloat, ofFloat2, ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property3, f), ObjectAnimator.ofFloat(ex2Var, (Property<ex2, Float>) property, i == 1 ? 1.0f : 0.0f), ObjectAnimator.ofFloat(ex2Var, (Property<ex2, Float>) property2, i == 1 ? 1.0f : 0.1f), ObjectAnimator.ofFloat(ex2Var, (Property<ex2, Float>) property3, i == 1 ? 1.0f : 0.1f), ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) property, i == 2 ? 1.0f : 0.0f), ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) property2, i == 2 ? 1.0f : 0.1f), ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) property3, i == 2 ? 1.0f : 0.1f));
+        animatorSet2.playTogether(ofFloat, ofFloat2, ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property3, f), ObjectAnimator.ofFloat(fw2Var, (Property<fw2, Float>) property, i == 1 ? 1.0f : 0.0f), ObjectAnimator.ofFloat(fw2Var, (Property<fw2, Float>) property2, i == 1 ? 1.0f : 0.1f), ObjectAnimator.ofFloat(fw2Var, (Property<fw2, Float>) property3, i == 1 ? 1.0f : 0.1f), ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) property, i == 2 ? 1.0f : 0.0f), ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) property2, i == 2 ? 1.0f : 0.1f), ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) property3, i == 2 ? 1.0f : 0.1f));
         this.H.setDuration(150L);
         this.H.start();
     }
 
-    @Override // tue
+    @Override // xue
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ave.G6));
-        hashSet.add(Integer.valueOf(ave.D6));
-        hashSet.add(Integer.valueOf(ave.s6));
+        hashSet.add(Integer.valueOf(eve.G6));
+        hashSet.add(Integer.valueOf(eve.D6));
+        hashSet.add(Integer.valueOf(eve.s6));
     }
 
-    @Override // zse
-    public final void f(ArrayList arrayList) {
+    @Override // ete
+    public final void i(ArrayList arrayList) {
         gx gxVar = this.n;
         if (gxVar != null) {
             arrayList.add(gxVar);
@@ -137,7 +137,7 @@ public final class ov extends FrameLayout implements zse, tue {
         super.onDetachedFromWindow();
         gx gxVar = this.n;
         if (gxVar != null) {
-            gxVar.h(this);
+            gxVar.f(this);
         }
     }
 
@@ -152,8 +152,8 @@ public final class ov extends FrameLayout implements zse, tue {
             canvas.save();
             int i = this.w;
             int i2 = this.s;
-            iy iyVar = this.c;
-            if (iyVar == null || !iyVar.K) {
+            hy hyVar = this.c;
+            if (hyVar == null || !hyVar.K) {
                 canvas.translate(i2, i);
             } else {
                 canvas.translate((getMeasuredWidth() - this.n.d.getLineWidth(0)) - i2, i);
@@ -197,16 +197,16 @@ public final class ov extends FrameLayout implements zse, tue {
         this.r = textView.getMeasuredWidth();
         this.d.measure(View.MeasureSpec.makeMeasureSpec(pm.M(39.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(39.0f), TLObject.FLAG_30));
         this.f.measure(View.MeasureSpec.makeMeasureSpec(pm.M(39.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(39.0f), TLObject.FLAG_30));
-        ikc ikcVar = this.J;
-        if (ikcVar != null) {
-            String str = ikcVar.channel.title;
+        ajc ajcVar = this.J;
+        if (ajcVar != null) {
+            String str = ajcVar.channel.title;
             int M = (size - pm.M(52.0f)) - this.r;
-            ikc ikcVar2 = this.J;
-            Layout.Alignment[] alignmentArr = o3b.a;
-            this.n = l.n(this.b, this, str, null, M, this.w, ikcVar2, alignmentArr.length >= 5 ? alignmentArr[3] : Layout.Alignment.ALIGN_NORMAL, 1, this.c);
+            ajc ajcVar2 = this.J;
+            Layout.Alignment[] alignmentArr = pya.a;
+            this.n = l.n(this.b, this, str, null, M, this.w, ajcVar2, alignmentArr.length >= 5 ? alignmentArr[3] : Layout.Alignment.ALIGN_NORMAL, 1, this.c);
             int i3 = this.s;
-            iy iyVar = this.c;
-            if (iyVar == null || !iyVar.K) {
+            hy hyVar = this.c;
+            if (hyVar == null || !hyVar.K) {
                 this.x = (getMeasuredWidth() - i3) - this.r;
             } else {
                 this.x = i3;
@@ -227,49 +227,49 @@ public final class ov extends FrameLayout implements zse, tue {
         return l.i(this.b, this.c, motionEvent, this, this.n, this.s, this.w) || super.onTouchEvent(motionEvent);
     }
 
-    public void setBlock(ikc ikcVar) {
+    public void setBlock(ajc ajcVar) {
         ov ovVar;
-        this.J = ikcVar;
+        this.J = ajcVar;
         boolean z = this.I;
         ImageView imageView = this.f;
         Paint paint = this.y;
         TextView textView = this.e;
-        gm5 gm5Var = this.b;
+        ik5 ik5Var = this.b;
         if (z) {
             textView.setTextColor(-1);
             paint.setColor(2130706432);
             imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
         } else {
-            int i = ave.G6;
-            l lVar = (l) gm5Var;
+            int i = eve.G6;
+            l lVar = (l) ik5Var;
             lVar.getClass();
-            int v0 = ave.v0(null, i, false);
+            int v0 = eve.v0(null, i, false);
             int red = Color.red(v0);
             int green = Color.green(v0);
             int blue = Color.blue(v0);
             lVar.getClass();
-            textView.setTextColor(ave.v0(null, ave.D6, false));
+            textView.setTextColor(eve.v0(null, eve.D6, false));
             paint.setColor(Color.argb(34, red, green, blue));
             lVar.getClass();
-            this.a = ave.v0(null, ave.s6, false);
+            this.a = eve.v0(null, eve.s6, false);
             imageView.setColorFilter(new PorterDuffColorFilter(this.a, PorterDuff.Mode.MULTIPLY));
         }
-        iqb O0 = gg7.w1(((l) gm5Var).b0).O0(Long.valueOf(ikcVar.channel.id));
+        jlb O0 = rd7.w1(((l) ik5Var).b0).O0(Long.valueOf(ajcVar.channel.id));
         if (O0 == null || O0.min) {
-            iqb iqbVar = ikcVar.channel;
-            if (gm5Var.r || !gd2.t0(iqbVar)) {
+            jlb jlbVar = ajcVar.channel;
+            if (ik5Var.r || !lc2.t0(jlbVar)) {
                 ovVar = this;
             } else {
-                gm5Var.r = true;
-                int i2 = ((l) gm5Var).b0;
-                n5e n5eVar = new n5e();
-                n5eVar.username = iqbVar.username;
+                ik5Var.r = true;
+                int i2 = ((l) ik5Var).b0;
+                s5e s5eVar = new s5e();
+                s5eVar.username = jlbVar.username;
                 ovVar = this;
-                ConnectionsManager.getInstance(i2).sendRequest(n5eVar, new xi((Object) gm5Var, (Object) this.c, i2, (Object) ovVar, (byte) 1));
+                ConnectionsManager.getInstance(i2).sendRequest(s5eVar, new wi((Object) ik5Var, (Object) this.c, i2, (Object) ovVar, (byte) 1));
             }
             ovVar.a(1, false);
         } else {
-            gm5Var.n = O0;
+            ik5Var.n = O0;
             if (!O0.left || O0.kicked) {
                 a(4, false);
             } else {
@@ -280,7 +280,7 @@ public final class ov extends FrameLayout implements zse, tue {
         ovVar.requestLayout();
     }
 
-    @Override // tue
+    @Override // xue
     public final void updateColors() {
         TextView textView;
         ImageView imageView;
@@ -289,17 +289,17 @@ public final class ov extends FrameLayout implements zse, tue {
             if (this.I || this.J == null || this.b == null || (textView = this.e) == null || (imageView = this.f) == null || (paint = this.y) == null) {
                 return;
             }
-            int v0 = ave.v0(null, ave.G6, false);
-            textView.setTextColor(ave.v0(null, ave.D6, false));
+            int v0 = eve.v0(null, eve.G6, false);
+            textView.setTextColor(eve.v0(null, eve.D6, false));
             paint.setColor(Color.argb(34, Color.red(v0), Color.green(v0), Color.blue(v0)));
-            int v02 = ave.v0(null, ave.s6, false);
+            int v02 = eve.v0(null, eve.s6, false);
             if (v02 != this.a) {
                 this.a = v02;
                 imageView.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.MULTIPLY));
             }
             invalidate();
         } catch (Exception e) {
-            qe4.g(e, true);
+            xc4.g(e, true);
         }
     }
 }

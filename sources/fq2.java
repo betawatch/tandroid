@@ -1,18 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import com.google.firebase.components.ComponentRegistrar;
+import java.util.List;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public class fq2 {
-    public static final /* synthetic */ long b = jy.a.objectFieldOffset(fq2.class.getDeclaredField("_handled$volatile"));
-    private volatile /* synthetic */ int _handled$volatile;
-    public final Throwable a;
+public interface fq2 {
+    public static final an2 q = new an2((byte) 2);
 
-    public fq2(Throwable th, boolean z) {
-        this.a = th;
-        this._handled$volatile = z ? 1 : 0;
-    }
-
-    public final String toString() {
-        return getClass().getSimpleName() + '[' + this.a + ']';
-    }
+    List a(ComponentRegistrar componentRegistrar);
 }

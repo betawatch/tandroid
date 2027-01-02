@@ -1,52 +1,24 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class a0d extends yzc {
-    public final /* synthetic */ byte a;
-
-    public a0d(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                break;
-            default:
-                this.count = 0;
-                this.hash = 0;
-                break;
-        }
+public final class a0d extends vzc {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "stickerSetNoCovered";
     }
 
-    @Override // yzc, org.telegram.tgnet.TLObject
+    @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        switch (this.a) {
-            case 0:
-                this.id = inputSerializedData.readInt64(z);
-                this.access_hash = inputSerializedData.readInt64(z);
-                this.title = inputSerializedData.readString(z);
-                this.short_name = inputSerializedData.readString(z);
-                soe.a(this);
-                break;
-            default:
-                int readInt32 = inputSerializedData.readInt32(z) & (-3985);
-                this.flags = readInt32;
-                this.archived = TLObject.hasFlag(readInt32, 2);
-                this.official = TLObject.hasFlag(this.flags, 4);
-                this.masks = TLObject.hasFlag(this.flags, 8);
-                if (TLObject.hasFlag(this.flags, 1)) {
-                    this.installed_date = inputSerializedData.readInt32(z);
-                }
-                this.id = inputSerializedData.readInt64(z);
-                this.access_hash = inputSerializedData.readInt64(z);
-                this.title = inputSerializedData.readString(z);
-                this.short_name = inputSerializedData.readString(z);
-                this.count = inputSerializedData.readInt32(z);
-                this.hash = inputSerializedData.readInt32(z);
-                soe.a(this);
-                break;
-        }
+        this.set = uzc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2008112412);
+        this.set.serializeToStream(outputSerializedData);
     }
 }

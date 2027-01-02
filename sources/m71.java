@@ -1,222 +1,55 @@
 // default package
 
-import android.util.LongSparseArray;
+import android.content.Context;
 import android.view.View;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.Iterator;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m71 implements te, x06, jna, gb9, ka4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h81 b;
+public final class m71 extends y81 {
+    public final /* synthetic */ byte L = 0;
+    public final /* synthetic */ Object M;
 
-    public /* synthetic */ m71(h81 h81Var, byte b) {
-        this.a = b;
-        this.b = h81Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m71(vf3 vf3Var, Context context, e eVar) {
+        super(context, eVar, null, null);
+        this.M = vf3Var;
     }
 
-    @Override // ka4
-    public final void G0(float f, int i) {
-        byte b = this.a;
+    public final void f(boolean z) {
+        sja sjaVar;
+        sja sjaVar2;
+        b81 b81Var = (b81) this.M;
+        if (!z) {
+            sjaVar = ((e) b81Var).simpleActionBar;
+            sjaVar.M();
+            return;
+        }
+        wn0 wn0Var = b81Var.W;
+        if (wn0Var != null) {
+            wn0Var.a(true, true);
+        }
+        sjaVar2 = ((e) b81Var).simpleActionBar;
+        sjaVar2.h0();
     }
 
-    @Override // ka4
-    public final void Q(int i, float f, float f2, la4 la4Var) {
-        byte b = this.a;
-        h81 h81Var = this.b;
-        switch (b) {
-            case 4:
-                h81Var.z0(f);
+    @Override // y81, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.L) {
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((((vf3) this.M).p1 - a.getCurrentActionBarHeight()) - pm.m, TLObject.FLAG_30));
                 break;
             default:
-                h81Var.H0();
-                h81Var.fragmentView.invalidate();
+                super.onMeasure(i, i2);
                 break;
         }
     }
 
-    @Override // x06
-    public final void a(int i) {
-        pm.a4(this.b.b);
-    }
-
-    @Override // jna
-    public final int b() {
-        return this.b.V;
-    }
-
-    @Override // gb9
-    public final void e(float f, float f2, int i, View view) {
-        de0 de0Var;
-        h81 h81Var = this.b;
-        ArrayList arrayList = h81Var.j0;
-        if (h81Var.getParentActivity() == null || i < 0 || i >= arrayList.size()) {
-            return;
-        }
-        c81 c81Var = (c81) arrayList.get(i);
-        int i2 = 0;
-        byte b = 1;
-        if (c81Var.a == 11 && (view instanceof bh2)) {
-            int i3 = c81Var.f;
-            if (i3 < 0) {
-                h81Var.P = !h81Var.P;
-                h81Var.I0(true);
-                h81Var.F0();
-                return;
-            }
-            boolean[] zArr = h81Var.d;
-            if (i3 < 0) {
-                h81Var.D0(view);
-                return;
-            }
-            if (zArr[i3]) {
-                int i4 = 0;
-                for (int i5 = 0; i5 < 10; i5++) {
-                    if (zArr[i5] && h81Var.C0(i5) > 0) {
-                        i4++;
-                    }
-                }
-                if (i4 <= 1) {
-                    dy0.H.a();
-                    pm.F3(-3.0f, view, null);
-                    return;
-                }
-            }
-            int i6 = c81Var.f;
-            boolean z = !zArr[i6];
-            zArr[i6] = z;
-            ((bh2) view).c(z, true);
-            if (c81Var.i) {
-                while (true) {
-                    if (i2 >= h81Var.b.getChildCount()) {
-                        break;
-                    }
-                    View childAt = h81Var.b.getChildAt(i2);
-                    if (childAt instanceof bh2) {
-                        h81Var.b.getClass();
-                        int U = RecyclerView.U(childAt);
-                        if (U >= 0 && U < arrayList.size() && ((c81) arrayList.get(U)).f < 0) {
-                            ((bh2) childAt).c(h81Var.v0(), true);
-                            break;
-                        }
-                    }
-                    i2++;
-                }
-            }
-            h81Var.F0();
-            return;
-        }
-        if (c81Var.c >= 0) {
-            a16 a16Var = new a16(h81Var, view.getContext());
-            o8 N = sk.N(h81Var, a16Var, view, f, f2);
-            int i7 = ((c81) arrayList.get(i)).c;
-            a16Var.g0 = i7;
-            FrameLayout frameLayout = a16Var.l0;
-            c8 c8Var = a16Var.c0;
-            aa6 aa6Var = a16Var.a0;
-            z06 z06Var = a16Var.f0;
-            c8 c8Var2 = a16Var.d0;
-            if (i7 == 3) {
-                c8Var2.setVisibility(0);
-                c8Var.setVisibility(8);
-                frameLayout.setVisibility(8);
-                z06Var.setVisibility(8);
-                aa6Var.setVisibility(8);
-            } else {
-                c8Var2.setVisibility(8);
-                c8Var.setVisibility(0);
-                frameLayout.setVisibility(0);
-                z06Var.setVisibility(0);
-                aa6Var.setVisibility(0);
-            }
-            ArrayList d = a16Var.h0.d(i7);
-            a16Var.j0 = d;
-            boolean isEmpty = d.isEmpty();
-            e eVar = a16Var.k0;
-            if (isEmpty) {
-                kpa kpaVar = z06Var.a;
-                de0 de0Var2 = z06Var.b;
-                kpaVar.l(rf6.M0(2131754468, null), false);
-                z06Var.a.setRightPadding(pm.M(8.0f));
-                de0Var2.b(0, eVar.getCurrentAccount(), null);
-                de0Var2.b(1, eVar.getCurrentAccount(), null);
-                de0Var2.b(2, eVar.getCurrentAccount(), null);
-                de0Var2.a(false);
-            } else {
-                int min = Math.min(3, a16Var.j0.size());
-                z06Var.a.setRightPadding(pm.M((Math.max(0, min - 1) * 12) + 64));
-                z06Var.a.l(rf6.G(a16Var.j0.size(), "ExceptionShort", Integer.valueOf(a16Var.j0.size())), false);
-                int i8 = 0;
-                while (true) {
-                    de0Var = z06Var.b;
-                    if (i8 >= min) {
-                        break;
-                    }
-                    de0Var.b(i8, eVar.getCurrentAccount(), eVar.getMessagesController().f2(((c71) a16Var.j0.get(i8)).a));
-                    i8++;
-                }
-                de0Var.a(false);
-            }
-            a16Var.b0.setVisibility(8);
-            aa6Var.setVisibility(8);
-            a16Var.g();
-            a16Var.setParentWindow(N);
-            a16Var.setCallback(new m71(h81Var, b));
-        }
-    }
-
-    @Override // te
-    public final void q(bf bfVar, int i) {
-        h81 h81Var = this.b;
-        l81 l81Var = h81Var.h0;
-        LongSparseArray longSparseArray = l81Var.c;
-        a81 a81Var = new a81(0L);
-        Iterator it = l81Var.j.iterator();
-        while (it.hasNext()) {
-            k81 k81Var = (k81) it.next();
-            a81Var.a(k81Var, k81Var.d);
-            a81 a81Var2 = (a81) longSparseArray.get(k81Var.b);
-            if (a81Var2 != null) {
-                a81Var2.b(k81Var);
-                if (a81Var2.c <= 0) {
-                    longSparseArray.remove(k81Var.b);
-                    l81Var.b.remove(a81Var2);
-                }
-                ArrayList e = l81Var.e(k81Var.d);
-                if (e != null) {
-                    e.remove(k81Var);
-                }
-            }
-        }
-        if (a81Var.c > 0) {
-            h81Var.m0(a81Var, null, null);
-        }
-        h81Var.h0.d();
-        s71 s71Var = h81Var.Q;
-        if (s71Var != null) {
-            s71Var.d();
-            h81Var.Q.f(false);
-        }
-        h81Var.I0(true);
-        h81Var.F0();
-    }
-
-    @Override // gb9
-    public final boolean u(View view) {
-        return false;
-    }
-
-    private final void c(float f, int i) {
-    }
-
-    private final void d(float f, int i) {
-    }
-
-    @Override // gb9
-    public final void o(View view, float f, float f2) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m71(b81 b81Var, Context context, b81 b81Var2, n15 n15Var, ria riaVar) {
+        super(context, b81Var2, n15Var, riaVar);
+        this.M = b81Var;
     }
 }

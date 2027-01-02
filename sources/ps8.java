@@ -1,18 +1,21 @@
 // default package
 
-import org.telegram.ui.PrivacyControlActivity;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ps8 extends ad3 {
-    public final /* synthetic */ PrivacyControlActivity F;
+public final class ps8 extends u0a {
+    public final /* synthetic */ ProfileActivity e;
 
-    public ps8(PrivacyControlActivity privacyControlActivity) {
-        this.F = privacyControlActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ps8(ProfileActivity profileActivity, p0 p0Var) {
+        super(p0Var);
+        this.e = profileActivity;
     }
 
-    @Override // ad3
-    public final void P(rc9 rc9Var) {
-        this.F.c.invalidate();
+    @Override // u0a, android.widget.PopupWindow
+    public final void dismiss() {
+        super.dismiss();
+        this.e.f6 = null;
     }
 }

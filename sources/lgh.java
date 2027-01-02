@@ -1,19 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class lgh implements lw7 {
+public final class lgh implements vt7 {
     public static final lgh a = new lgh();
-    public static final hd4 b = new hd4("logEventKey", c50.o(emg.i(vvg.class, new qtg(1))));
-    public static final hd4 c = new hd4("eventCount", c50.o(emg.i(vvg.class, new qtg(2))));
-    public static final hd4 d = new hd4("inferenceDurationStats", c50.o(emg.i(vvg.class, new qtg(3))));
+    public static final ob4 b = new ob4("errorCode", b50.o(zlg.i(ovg.class, new jtg(1))));
+    public static final ob4 c = new ob4("isColdCall", b50.o(zlg.i(ovg.class, new jtg(2))));
+    public static final ob4 d = new ob4("imageInfo", b50.o(zlg.i(ovg.class, new jtg(3))));
+    public static final ob4 e = new ob4("subjectSegmenterOptions", b50.o(zlg.i(ovg.class, new jtg(4))));
 
-    @Override // u44
+    @Override // c34
     public final void a(Object obj, Object obj2) {
-        f6h f6hVar = (f6h) obj;
-        mw7 mw7Var = (mw7) obj2;
-        mw7Var.a(b, f6hVar.a);
-        mw7Var.a(c, f6hVar.b);
-        mw7Var.a(d, f6hVar.c);
+        o5h o5hVar = (o5h) obj;
+        wt7 wt7Var = (wt7) obj2;
+        wt7Var.a(b, o5hVar.a);
+        wt7Var.a(c, o5hVar.b);
+        wt7Var.a(d, null);
+        wt7Var.a(e, o5hVar.c);
     }
 }

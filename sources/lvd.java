@@ -1,59 +1,29 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class lvd {
-    public static void a(rfc rfcVar) {
-        int i = rfcVar.flags;
-        rfcVar.live_photo = (i & 2048) != 0;
-        if (rfcVar.document != null) {
-            rfcVar.flags = i | 1;
-        }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class lvd extends TLObject {
+    public ArrayList<y1d> sessions;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "wallet.tonConnectSessions";
     }
 
-    public static TLRPC.Document b(mfc mfcVar) {
-        if (!mfcVar.alt_documents.isEmpty()) {
-            gg7 w1 = gg7.w1(zhf.w0);
-            if (!w1.getUserConfig().p() || !w1.W3) {
-                return mfcVar.alt_documents.get(0);
-            }
-        }
-        return mfcVar.document;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.sessions = Vector.deserialize(inputSerializedData, new isd((byte) 22), z);
     }
 
-    public static void c(rfc rfcVar, TLRPC.Video video, String str) {
-        TLRPC.Document tL_document;
-        if (video == null) {
-            return;
-        }
-        if (video instanceof TLRPC.TL_videoEncrypted) {
-            tL_document = new TLRPC.TL_documentEncrypted();
-            tL_document.key = video.key;
-            tL_document.iv = video.iv;
-        } else {
-            tL_document = new TLRPC.TL_document();
-        }
-        tL_document.file_reference = new byte[0];
-        tL_document.id = video.id;
-        tL_document.access_hash = video.access_hash;
-        tL_document.date = video.date;
-        String str2 = video.mime_type;
-        if (str2 == null) {
-            str2 = "video/mp4";
-        }
-        tL_document.mime_type = str2;
-        tL_document.size = video.size;
-        tL_document.thumbs.add(video.thumb);
-        tL_document.dc_id = video.dc_id;
-        qvb qvbVar = new qvb();
-        qvbVar.w = video.w;
-        qvbVar.h = video.h;
-        qvbVar.duration = video.duration;
-        tL_document.attributes.add(qvbVar);
-        rfcVar.flags = 3;
-        rfcVar.document = tL_document;
-        rfcVar.captionLegacy = str;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(236939414);
+        Vector.serialize(outputSerializedData, this.sessions);
     }
 }

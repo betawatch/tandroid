@@ -7,7 +7,7 @@ import java.util.Iterator;
 import org.telegram.messenger.AnimatedFileDrawableStream;
 import org.telegram.ui.Components.AnimatedFileNative;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class rn implements Runnable {
     public final /* synthetic */ byte a;
@@ -32,7 +32,7 @@ public final /* synthetic */ class rn implements Runnable {
             case 1:
                 tn tnVar = this.b;
                 if (tnVar.F0 != null) {
-                    zl0.d();
+                    wl0.d();
                     tnVar.F0 = null;
                 }
                 tnVar.E0 = false;
@@ -60,22 +60,22 @@ public final /* synthetic */ class rn implements Runnable {
                     return;
                 }
                 tnVar3.k0 = System.currentTimeMillis();
-                if (a79.V0 == null) {
-                    a79.k();
+                if (n39.V0 == null) {
+                    n39.k();
                 }
                 tnVar3.E0 = true;
                 tnVar3.e = null;
-                zl0.A++;
-                uq3 uq3Var = a79.V0;
+                wl0.A++;
+                lp3 lp3Var = n39.V0;
                 rn rnVar = new rn(tnVar3, (byte) 9);
                 tnVar3.F0 = rnVar;
-                uq3Var.postRunnable(rnVar);
+                lp3Var.postRunnable(rnVar);
                 return;
             case 6:
                 tn tnVar4 = this.b;
                 tnVar4.k();
                 if (tnVar4.w0 != null && tnVar4.R) {
-                    le4.I(tnVar4.N).c0(tnVar4.w0.c, false, false);
+                    sc4.I(tnVar4.N).c0(tnVar4.w0.c, false, false);
                 }
                 int i = tnVar4.S;
                 if (i <= 0) {
@@ -161,7 +161,7 @@ public final /* synthetic */ class rn implements Runnable {
                 }
                 try {
                 } catch (Throwable th) {
-                    qe4.g(th, true);
+                    xc4.g(th, true);
                 }
                 if (tnVar5.B0 != null) {
                     if (tnVar5.w == null) {
@@ -172,19 +172,19 @@ public final /* synthetic */ class rn implements Runnable {
                         }
                     }
                     if (tnVar5.C0 == null) {
-                        tnVar5.C0 = new d50();
+                        tnVar5.C0 = new c50();
                     }
                     System.currentTimeMillis();
-                    d50 d50Var = tnVar5.C0;
-                    int i3 = d50Var.a;
-                    zl0 zl0Var = tnVar5.B0;
-                    int g = zl0Var.g(zl0Var.i, tnVar5.w.b);
-                    d50Var.a = zl0Var.i;
-                    if (zl0Var.q && !zl0Var.e.isEmpty()) {
-                        int i4 = zl0Var.i + 1;
-                        zl0Var.i = i4;
-                        if (i4 >= zl0Var.e.size()) {
-                            zl0Var.i = 0;
+                    c50 c50Var = tnVar5.C0;
+                    int i3 = c50Var.a;
+                    wl0 wl0Var = tnVar5.B0;
+                    int g = wl0Var.g(wl0Var.i, tnVar5.w.b);
+                    c50Var.a = wl0Var.i;
+                    if (wl0Var.q && !wl0Var.e.isEmpty()) {
+                        int i4 = wl0Var.i + 1;
+                        wl0Var.i = i4;
+                        if (i4 >= wl0Var.e.size()) {
+                            wl0Var.i = 0;
                         }
                     }
                     if (g != -1 && tnVar5.C0.a < i3) {
@@ -226,7 +226,7 @@ public final /* synthetic */ class rn implements Runnable {
                                 tnVar5.w = (qn) tnVar5.h.remove(0);
                             }
                         } catch (Throwable th2) {
-                            qe4.g(th2, true);
+                            xc4.g(th2, true);
                         }
                     }
                 }
@@ -272,14 +272,14 @@ public final /* synthetic */ class rn implements Runnable {
                 return;
             case 8:
                 tn tnVar6 = this.b;
-                ed9 ed9Var = tnVar6.u0;
-                Iterator it2 = ed9Var.iterator();
+                l99 l99Var = tnVar6.u0;
+                Iterator it2 = l99Var.iterator();
                 while (it2.hasNext()) {
                     ((View) it2.next()).invalidate();
                 }
                 WeakReference weakReference = tnVar6.t0;
                 View view = weakReference != null ? (View) weakReference.get() : null;
-                if ((ed9Var.isEmpty() || tnVar6.V) && view != null) {
+                if ((l99Var.isEmpty() || tnVar6.V) && view != null) {
                     view.invalidate();
                     return;
                 }
@@ -289,7 +289,7 @@ public final /* synthetic */ class rn implements Runnable {
                 try {
                     tnVar7.B0.c();
                 } catch (Throwable th3) {
-                    qe4.g(th3, true);
+                    xc4.g(th3, true);
                 }
                 pm.h3(new rn(tnVar7, b));
                 return;

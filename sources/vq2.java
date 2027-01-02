@@ -1,56 +1,67 @@
 // default package
 
-import android.app.Activity;
-import android.os.Bundle;
-import android.view.KeyEvent;
-import android.view.View;
+import java.util.Iterator;
+import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class vq2 extends Activity implements w66, b16 {
-    public final y66 a = new y66(this);
+public final class vq2 {
+    public final /* synthetic */ byte a = 0;
+    public xp5 b;
+    public kfi c;
+    public pv3 d;
+    public boolean e;
+    public boolean f;
 
-    @Override // android.app.Activity, android.view.Window.Callback
-    public boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        keyEvent.getClass();
-        View decorView = getWindow().getDecorView();
-        decorView.getClass();
-        if (fqf.d(decorView, keyEvent)) {
-            return true;
+    public vq2(List list, kfi kfiVar, pv3 pv3Var, boolean z, boolean z2) {
+        boolean z3 = true;
+        Iterator it = list.iterator();
+        if (it.hasNext()) {
+            ((jv3) it.next()).getClass();
+        } else {
+            z3 = false;
         }
-        return y1i.a(this, decorView, this, keyEvent);
+        d7i.e("Composition must have at least one non-looping sequence.", z3);
+        this.b = xp5.q(list);
+        this.c = kfiVar;
+        this.d = pv3Var;
+        this.e = z;
+        this.f = z2;
     }
 
-    @Override // android.app.Activity, android.view.Window.Callback
-    public final boolean dispatchKeyShortcutEvent(KeyEvent keyEvent) {
-        keyEvent.getClass();
-        View decorView = getWindow().getDecorView();
-        decorView.getClass();
-        if (fqf.d(decorView, keyEvent)) {
-            return true;
+    public final vq2 a() {
+        return new vq2(this.b, this.c, this.d, this.e, this.f);
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                xp5 xp5Var = this.b;
+                JSONObject jSONObject = new JSONObject();
+                try {
+                    JSONArray jSONArray = new JSONArray();
+                    for (int i = 0; i < xp5Var.size(); i++) {
+                        jSONArray.put(((jv3) xp5Var.get(i)).b());
+                    }
+                    jSONObject.put("sequences", jSONArray);
+                    jSONObject.put("effects", this.d.a());
+                    jSONObject.put("transmuxAudio", false);
+                    jSONObject.put("transmuxVideo", this.e);
+                    jSONObject.put("hdrMode", 0);
+                    jSONObject.put("retainHdrFromUltraHdrImage", this.f);
+                } catch (JSONException e) {
+                    dog.h("Composition", "JSON conversion failed.", e);
+                    jSONObject = new JSONObject();
+                }
+                return jSONObject.toString();
+            default:
+                return super.toString();
         }
-        return super.dispatchKeyShortcutEvent(keyEvent);
     }
 
-    @Override // b16
-    public final boolean i(KeyEvent keyEvent) {
-        keyEvent.getClass();
-        return super.dispatchKeyEvent(keyEvent);
-    }
-
-    @Override // android.app.Activity
-    public void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        int i = eg9.b;
-        cg9.b(this);
-    }
-
-    @Override // android.app.Activity
-    public void onSaveInstanceState(Bundle bundle) {
-        bundle.getClass();
-        y66 y66Var = this.a;
-        y66Var.d("setCurrentState");
-        y66Var.f(n66.c);
-        super.onSaveInstanceState(bundle);
+    public /* synthetic */ vq2() {
     }
 }

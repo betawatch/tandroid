@@ -12,7 +12,7 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityNodeProvider;
 import android.widget.Button;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public abstract class o4 extends AccessibilityNodeProvider {
     public final q4 a;
@@ -113,11 +113,11 @@ public abstract class o4 extends AccessibilityNodeProvider {
         p4 p4Var = ((n4) this).g.U;
         if (p4Var != null) {
             if (i == 0) {
-                ((m59) p4Var).q0();
+                ((cla) p4Var).w();
                 return true;
             }
             if (i == 1) {
-                ((m59) p4Var).r0();
+                ((cla) p4Var).z();
             }
         }
         return true;

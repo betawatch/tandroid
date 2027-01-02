@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class y01 {
-    public long a;
-    public long b;
-    public int c;
-    public int d;
-    public Object e;
+    public final String a;
+    public final int b;
+    public final int c;
+    public final byte[] d;
+    public final int e;
 
-    public y01(a11 a11Var, long j, int i) {
-        this.a = a11Var.a;
-        this.b = j;
-        this.c = i;
-        this.d = a11Var.e;
-        this.e = a11Var;
+    public y01(String str, int i, int i2, byte[] bArr, int i3) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = bArr;
+        this.e = i3;
     }
 }

@@ -1,56 +1,38 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.List;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kp0 implements yjf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rp0 b;
+public final /* synthetic */ class kp0 implements xjf {
+    public final /* synthetic */ op0 a;
+    public final /* synthetic */ fpc b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ dpc e;
 
-    public /* synthetic */ kp0(rp0 rp0Var, byte b) {
-        this.a = b;
-        this.b = rp0Var;
+    public /* synthetic */ kp0(op0 op0Var, fpc fpcVar, long j, long j2, dpc dpcVar) {
+        this.a = op0Var;
+        this.b = fpcVar;
+        this.c = j;
+        this.d = j2;
+        this.e = dpcVar;
     }
 
-    @Override // yjf
+    @Override // xjf
     public final void a(Object obj) {
-        byte b = this.a;
-        byte b2 = 1;
-        rp0 rp0Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = rp0Var.Z1;
-                arrayList.clear();
-                arrayList.addAll((List) obj);
-                rp0Var.b1(true, true);
-                break;
-            case 1:
-                rp0Var.dismiss();
-                pm.i3(new ip0(rp0Var, (byte) 2), 220L);
-                break;
-            case 2:
-                rp0Var.k2.b(false);
-                x3h.j(rp0Var.getContext(), (jxb) obj);
-                break;
-            case 3:
-                rp0Var.h2 = rp0Var.S1.indexOf(Integer.valueOf(((qpc) obj).users));
-                rp0Var.b1(true, true);
-                rp0Var.a1(true);
-                break;
-            case 4:
-                rp0Var.dismiss();
-                pm.i3(new ip0(rp0Var, b2), 220L);
-                break;
-            case 5:
-                rp0Var.k2.b(false);
-                x3h.j(rp0Var.getContext(), (jxb) obj);
-                break;
-            default:
-                rp0Var.k2.b(false);
-                x3h.j(rp0Var.getContext(), (jxb) obj);
-                break;
+        op0 op0Var = this.a;
+        op0Var.dismiss();
+        if (this.b == null) {
+            pm.i3(new d20(op0Var, this.e, (byte) 16), 220L);
+            return;
+        }
+        e T = LaunchActivity.T();
+        if (T != null) {
+            ku1 ra = ku1.ra(this.c);
+            ra.whenFullyVisible(new lp0(ra, this.d, (byte) 0));
+            T.presentFragment(ra);
         }
     }
 }

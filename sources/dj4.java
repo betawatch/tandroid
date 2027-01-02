@@ -1,175 +1,311 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+import android.text.TextUtils;
+import android.util.JsonReader;
+import android.util.Log;
+import com.google.android.gms.tasks.Tasks;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.nio.charset.Charset;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.concurrent.ExecutionException;
+import java.util.regex.Pattern;
+import java.util.zip.GZIPOutputStream;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class dj4 extends mb9 {
-    public final Context r;
-    public final byte s;
-    public final /* synthetic */ hj4 w;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class dj4 {
+    public static final Pattern d = Pattern.compile("[0-9]+s");
+    public static final Charset e = Charset.forName("UTF-8");
+    public final Context a;
+    public final oy8 b;
+    public final ne1 c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public dj4(hj4 hj4Var, Context context, int i) {
-        this.w = hj4Var;
-        this.r = context;
-        this.s = i;
+    public dj4(Context context, oy8 oy8Var) {
+        this.a = context;
+        this.b = oy8Var;
+        ne1 ne1Var = new ne1();
+        cri criVar = cri.I;
+        if (criVar == null) {
+            Pattern pattern = bkf.b;
+            criVar = new cri((byte) 28);
+            cri.I = criVar;
+        }
+        bkf bkfVar = bkf.c;
+        if (bkfVar == null) {
+            bkfVar = new bkf(criVar);
+            bkf.c = bkfVar;
+        }
+        ne1Var.c = bkfVar;
+        this.c = ne1Var;
     }
 
-    @Override // za9
-    public final String F(int i) {
+    public static URL a(String str) {
+        try {
+            return new URL("https://firebaseinstallations.googleapis.com/v1/".concat(str));
+        } catch (MalformedURLException e2) {
+            throw new hj4(e2.getMessage());
+        }
+    }
+
+    public static void b(HttpURLConnection httpURLConnection, String str, String str2, String str3) {
+        InputStream errorStream = httpURLConnection.getErrorStream();
+        String str4 = null;
+        if (errorStream != null) {
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(errorStream, e));
+            try {
+                StringBuilder sb = new StringBuilder();
+                while (true) {
+                    String readLine = bufferedReader.readLine();
+                    if (readLine == null) {
+                        break;
+                    }
+                    sb.append(readLine);
+                    sb.append('\n');
+                }
+                str4 = String.format("Error when communicating with the Firebase Installations server API. HTTP response: [%d %s: %s]", Integer.valueOf(httpURLConnection.getResponseCode()), httpURLConnection.getResponseMessage(), sb);
+            } catch (IOException unused) {
+            } catch (Throwable th) {
+                try {
+                    bufferedReader.close();
+                } catch (IOException unused2) {
+                }
+                throw th;
+            }
+            try {
+                bufferedReader.close();
+            } catch (IOException unused3) {
+            }
+        }
+        if (TextUtils.isEmpty(str4)) {
+            return;
+        }
+        Log.w("Firebase-Installations", str4);
+        Log.w("Firebase-Installations", b50.j("Firebase options used while communicating with Firebase server APIs: ", str2, ", ", str3, TextUtils.isEmpty(str) ? "" : b50.i(", ", str)));
+    }
+
+    public static long d(String str) {
+        c7i.a("Invalid Expiration Timestamp.", d.matcher(str).matches());
+        if (str == null || str.length() == 0) {
+            return 0L;
+        }
+        return Long.parseLong(str.substring(0, str.length() - 1));
+    }
+
+    public static ub0 e(HttpURLConnection httpURLConnection) {
+        InputStream inputStream = httpURLConnection.getInputStream();
+        JsonReader jsonReader = new JsonReader(new InputStreamReader(inputStream, e));
+        byte b = (byte) (0 | 1);
+        jsonReader.beginObject();
+        long j = 0;
+        String str = null;
+        String str2 = null;
+        String str3 = null;
+        String str4 = null;
+        oc0 oc0Var = null;
+        while (jsonReader.hasNext()) {
+            String nextName = jsonReader.nextName();
+            if (nextName.equals("name")) {
+                str2 = jsonReader.nextString();
+            } else if (nextName.equals("fid")) {
+                str3 = jsonReader.nextString();
+            } else if (nextName.equals("refreshToken")) {
+                str4 = jsonReader.nextString();
+            } else if (nextName.equals("authToken")) {
+                jsonReader.beginObject();
+                while (jsonReader.hasNext()) {
+                    String nextName2 = jsonReader.nextName();
+                    if (nextName2.equals("token")) {
+                        str = jsonReader.nextString();
+                    } else if (nextName2.equals("expiresIn")) {
+                        j = d(jsonReader.nextString());
+                        b = (byte) (b | 1);
+                    } else {
+                        jsonReader.skipValue();
+                    }
+                }
+                if (b != 1) {
+                    fce.b("Missing required properties: tokenExpirationTimestamp");
+                    return null;
+                }
+                oc0Var = new oc0(str, j, 0);
+                jsonReader.endObject();
+            } else {
+                jsonReader.skipValue();
+            }
+        }
+        jsonReader.endObject();
+        jsonReader.close();
+        inputStream.close();
+        return new ub0(str2, str3, str4, oc0Var, 1);
+    }
+
+    public static oc0 f(HttpURLConnection httpURLConnection) {
+        InputStream inputStream = httpURLConnection.getInputStream();
+        JsonReader jsonReader = new JsonReader(new InputStreamReader(inputStream, e));
+        byte b = (byte) (0 | 1);
+        jsonReader.beginObject();
+        long j = 0;
+        String str = null;
+        while (jsonReader.hasNext()) {
+            String nextName = jsonReader.nextName();
+            if (nextName.equals("token")) {
+                str = jsonReader.nextString();
+            } else if (nextName.equals("expiresIn")) {
+                j = d(jsonReader.nextString());
+                b = (byte) (b | 1);
+            } else {
+                jsonReader.skipValue();
+            }
+        }
+        jsonReader.endObject();
+        jsonReader.close();
+        inputStream.close();
+        if (b == 1) {
+            return new oc0(str, j, 1);
+        }
+        fce.b("Missing required properties: tokenExpirationTimestamp");
         return null;
     }
 
-    @Override // za9
-    public final void G(rb9 rb9Var, float f, int[] iArr) {
-        iArr[0] = 0;
-        iArr[1] = 0;
+    public static void g(HttpURLConnection httpURLConnection, String str, String str2) {
+        try {
+            JSONObject jSONObject = new JSONObject();
+            jSONObject.put("fid", str);
+            jSONObject.put("appId", str2);
+            jSONObject.put("authVersion", "FIS_v2");
+            jSONObject.put("sdkVersion", "a:19.1.2");
+            i(httpURLConnection, jSONObject.toString().getBytes("UTF-8"));
+        } catch (JSONException e2) {
+            d7a.q(e2);
+        }
     }
 
-    @Override // mb9
-    public final int M(int i) {
-        hj4 hj4Var = this.w;
-        ArrayList arrayList = hj4Var.n;
-        if (i < arrayList.size()) {
-            return ((ArrayList) hj4Var.r.get(arrayList.get(i))).size() + (i == 0 ? 0 : 1);
+    public static void h(HttpURLConnection httpURLConnection) {
+        try {
+            JSONObject jSONObject = new JSONObject();
+            jSONObject.put("sdkVersion", "a:19.1.2");
+            JSONObject jSONObject2 = new JSONObject();
+            jSONObject2.put("installation", jSONObject);
+            i(httpURLConnection, jSONObject2.toString().getBytes("UTF-8"));
+        } catch (JSONException e2) {
+            d7a.q(e2);
         }
-        return 1;
     }
 
-    @Override // mb9
-    public final int P(int i, int i2) {
-        if (i >= this.w.n.size()) {
-            return 2;
+    public static void i(HttpURLConnection httpURLConnection, byte[] bArr) {
+        OutputStream outputStream = httpURLConnection.getOutputStream();
+        if (outputStream == null) {
+            ld6.o("Cannot send request to FIS servers. No OutputStream available.");
+            return;
         }
-        if (i != 0 && i2 == 0) {
-            return 0;
-        }
-        byte b = this.s;
-        return (b == 2 || b == 4) ? 3 : 1;
-    }
-
-    @Override // mb9
-    public final int R() {
-        hj4 hj4Var = this.w;
-        ArrayList arrayList = hj4Var.n;
-        int i = 0;
-        if (arrayList.isEmpty()) {
-            return 0;
-        }
-        int size = arrayList.size();
-        if (!arrayList.isEmpty() && !hj4Var.R) {
-            i = 1;
-        }
-        return size + i;
-    }
-
-    @Override // mb9
-    public final View T(int i, View view) {
-        ArrayList arrayList = this.w.n;
-        if (view == null) {
-            view = new qa5(this.r, null);
-            view.setBackgroundColor(ave.v0(null, ave.Y6, false) & (-218103809));
-        }
-        if (i == 0) {
-            view.setAlpha(0.0f);
-            return view;
-        }
-        if (i < arrayList.size()) {
-            view.setAlpha(1.0f);
-            ((qa5) view).setText(rf6.e0(((z77) ((ArrayList) r0.r.get((String) arrayList.get(i))).get(0)).k.date, false));
-        }
-        return view;
-    }
-
-    @Override // mb9
-    public final boolean V(int i, int i2, rc9 rc9Var) {
-        return i == 0 || i2 != 0;
-    }
-
-    @Override // mb9
-    public final void W(int i, int i2, rc9 rc9Var) {
-        boolean z;
-        hj4 hj4Var = this.w;
-        ArrayList arrayList = hj4Var.n;
-        int i3 = rc9Var.f;
-        View view = rc9Var.a;
-        if (i3 != 2) {
-            ArrayList arrayList2 = (ArrayList) hj4Var.r.get((String) arrayList.get(i));
-            int i4 = rc9Var.f;
-            boolean z2 = false;
-            if (i4 == 0) {
-                ((qa5) view).setText(rf6.e0(((z77) arrayList2.get(0)).k.date, false));
-                return;
+        GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(outputStream);
+        try {
+            gZIPOutputStream.write(bArr);
+        } finally {
+            try {
+                gZIPOutputStream.close();
+                outputStream.close();
+            } catch (IOException unused) {
             }
-            if (i4 != 1) {
-                if (i4 == 3) {
-                    if (i != 0) {
-                        i2--;
-                    }
-                    mia miaVar = (mia) view;
-                    z77 z77Var = (z77) arrayList2.get(i2);
-                    boolean z3 = miaVar.getMessage() != null && miaVar.getMessage().j1() == z77Var.j1();
-                    if (i2 != arrayList2.size() - 1 || (i == arrayList.size() - 1 && hj4Var.Q)) {
-                        z2 = true;
-                    }
-                    miaVar.f(z77Var, z2);
-                    miaVar.getViewTreeObserver().addOnPreDrawListener(new w32(this, miaVar, z77Var, z3, (byte) 3));
-                    return;
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:23:0x00a0 A[Catch: NameNotFoundException -> 0x00e1, TryCatch #0 {NameNotFoundException -> 0x00e1, blocks: (B:8:0x0068, B:10:0x007a, B:17:0x0084, B:21:0x0090, B:23:0x00a0, B:27:0x00b9, B:29:0x00c3, B:31:0x00dc), top: B:7:0x0068 }] */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x00b9 A[Catch: NameNotFoundException -> 0x00e1, TryCatch #0 {NameNotFoundException -> 0x00e1, blocks: (B:8:0x0068, B:10:0x007a, B:17:0x0084, B:21:0x0090, B:23:0x00a0, B:27:0x00b9, B:29:0x00c3, B:31:0x00dc), top: B:7:0x0068 }] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final HttpURLConnection c(URL url, String str) {
+        PackageInfo e2;
+        Signature[] signatureArr;
+        byte[] bArr;
+        MessageDigest messageDigest;
+        try {
+            HttpURLConnection httpURLConnection = (HttpURLConnection) url.openConnection();
+            httpURLConnection.setConnectTimeout(10000);
+            httpURLConnection.setUseCaches(false);
+            httpURLConnection.setReadTimeout(10000);
+            httpURLConnection.addRequestProperty("Content-Type", "application/json");
+            httpURLConnection.addRequestProperty("Accept", "application/json");
+            httpURLConnection.addRequestProperty("Content-Encoding", "gzip");
+            httpURLConnection.addRequestProperty("Cache-Control", "no-cache");
+            Context context = this.a;
+            httpURLConnection.addRequestProperty("X-Android-Package", context.getPackageName());
+            gh5 gh5Var = (gh5) this.b.get();
+            if (gh5Var != null) {
+                try {
+                    httpURLConnection.addRequestProperty("x-firebase-client", (String) Tasks.await(((fb3) gh5Var).b()));
+                } catch (InterruptedException e3) {
+                    Thread.currentThread().interrupt();
+                    Log.w("ContentValues", "Failed to get heartbeats header", e3);
+                } catch (ExecutionException e4) {
+                    Log.w("ContentValues", "Failed to get heartbeats header", e4);
                 }
-                return;
             }
-            if (i != 0) {
-                i2--;
+            String str2 = null;
+            try {
+                e2 = hcg.a(context).e(64, context.getPackageName());
+                signatureArr = e2.signatures;
+            } catch (PackageManager.NameNotFoundException e5) {
+                Log.e("ContentValues", "No such package: " + context.getPackageName(), e5);
             }
-            qia qiaVar = (qia) view;
-            z77 z77Var2 = (z77) arrayList2.get(i2);
-            if (qiaVar.getMessage() == null || qiaVar.getMessage().j1() != z77Var2.j1()) {
-                z = false;
-            } else {
-                z = false;
-                z2 = true;
-            }
-            if (i2 != arrayList2.size() - 1 || (i == arrayList.size() - 1 && hj4Var.Q)) {
-                z = true;
-            }
-            qiaVar.c(z77Var2, z);
-            qiaVar.getViewTreeObserver().addOnPreDrawListener(new w32(this, qiaVar, z77Var2, z2, (byte) 2));
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // vb9
-    public final rc9 x(ViewGroup viewGroup, int i) {
-        FrameLayout qa5Var;
-        FrameLayout frameLayout;
-        Context context = this.r;
-        if (i == 0) {
-            qa5Var = new qa5(context, null);
-        } else {
-            if (i != 1) {
-                if (i != 2) {
-                    frameLayout = new cj4(this, context);
-                } else {
-                    zm4 zm4Var = new zm4(context, null);
-                    byte b = this.s;
-                    if (b == 2 || b == 4) {
-                        zm4Var.setViewType(4);
+            if (signatureArr != null && signatureArr.length == 1) {
+                int i = 0;
+                while (true) {
+                    if (i >= 2) {
+                        messageDigest = null;
+                        break;
+                    }
+                    try {
+                        messageDigest = MessageDigest.getInstance("SHA1");
+                    } catch (NoSuchAlgorithmException unused) {
+                    }
+                    if (messageDigest != null) {
+                        break;
+                    }
+                    i++;
+                }
+                if (messageDigest != null) {
+                    bArr = messageDigest.digest(e2.signatures[0].toByteArray());
+                    if (bArr != null) {
+                        Log.e("ContentValues", "Could not get fingerprint hash for package: " + context.getPackageName());
                     } else {
-                        zm4Var.setViewType(3);
+                        int length = bArr.length;
+                        StringBuilder sb = new StringBuilder(length << 1);
+                        for (int i2 = 0; i2 < length; i2++) {
+                            char[] cArr = sng.a;
+                            sb.append(cArr[(bArr[i2] & 240) >>> 4]);
+                            sb.append(cArr[bArr[i2] & 15]);
+                        }
+                        str2 = sb.toString();
                     }
-                    zm4Var.setIsSingleCell(true);
-                    frameLayout = zm4Var;
+                    httpURLConnection.addRequestProperty("X-Android-Cert", str2);
+                    httpURLConnection.addRequestProperty("x-goog-api-key", str);
+                    return httpURLConnection;
                 }
-                return zo6.j(frameLayout, frameLayout, -1, -2);
             }
-            qa5Var = new qia(2, null, context);
+            bArr = null;
+            if (bArr != null) {
+            }
+            httpURLConnection.addRequestProperty("X-Android-Cert", str2);
+            httpURLConnection.addRequestProperty("x-goog-api-key", str);
+            return httpURLConnection;
+        } catch (IOException unused2) {
+            throw new hj4("Firebase Installations Service is unavailable. Please try again later.");
         }
-        frameLayout = qa5Var;
-        return zo6.j(frameLayout, frameLayout, -1, -2);
     }
 }

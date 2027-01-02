@@ -1,29 +1,34 @@
 // default package
 
-import android.content.DialogInterface;
-import android.widget.EditText;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ng implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class ng implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ EditText b;
+    public final /* synthetic */ rk b;
+    public final /* synthetic */ bf c;
+    public final /* synthetic */ e d;
 
-    public /* synthetic */ ng(EditText editText, byte b) {
+    public /* synthetic */ ng(rk rkVar, bf bfVar, e eVar, byte b) {
         this.a = b;
-        this.b = editText;
+        this.b = rkVar;
+        this.c = bfVar;
+        this.d = eVar;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        EditText editText = this.b;
+        e eVar = this.d;
+        bf bfVar = this.c;
+        rk rkVar = this.b;
         switch (b) {
             case 0:
-                pm.x1(editText);
+                pm.h3(new ng(rkVar, bfVar, eVar, (byte) 1));
                 break;
             default:
-                pm.x1(editText);
+                sk.b0(rkVar, bfVar, eVar);
                 break;
         }
     }

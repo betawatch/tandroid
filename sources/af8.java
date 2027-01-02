@@ -1,111 +1,86 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
+import android.graphics.Rect;
+import android.webkit.CookieManager;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class af8 extends o54 {
-    public final Paint n;
-    private Path r;
+public final class af8 extends dg8 {
+    public final Rect Q;
+    public final /* synthetic */ PhotoViewer R;
 
-    public af8(bf8 bf8Var, Context context) {
-        super(bf8Var, context);
-        Paint paint = new Paint(1);
-        this.n = paint;
-        this.r = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public af8(PhotoViewer photoViewer, PhotoViewer photoViewer2, Context context, c8 c8Var) {
+        super(context);
+        this.R = photoViewer;
+        this.a = yhf.w0;
+        this.w = new ArrayList();
+        this.P = new rb8(this, (byte) 14);
+        this.b = photoViewer2;
+        this.r = c8Var;
+        aw3 aw3Var = new aw3(this, context, context, (byte) 1);
+        this.f = aw3Var;
+        aw3Var.getSettings().setJavaScriptEnabled(true);
+        aw3Var.getSettings().setDomStorageEnabled(true);
+        aw3Var.getSettings().setMediaPlaybackRequiresUserGesture(false);
+        aw3Var.getSettings().setMixedContentMode(0);
+        CookieManager.getInstance().setAcceptThirdPartyCookies(aw3Var, true);
+        aw3Var.setWebViewClient(new aw(this, (byte) 2));
+        addView(aw3Var, f2i.e(-1, -1, 51));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.c = linearLayout;
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(17);
+        linearLayout.setVisibility(8);
+        addView(linearLayout, f2i.e(-2, -2, 17));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTextSize(1, 16.0f);
+        fwe.X(textView, eve.s6, null);
+        textView.setGravity(17);
+        linearLayout.addView(textView, f2i.r(-2, -2, 1));
+        TextView textView2 = new TextView(context);
+        this.e = textView2;
+        textView2.setTextSize(1, 16.0f);
+        int i = eve.h6;
+        fwe.X(textView2, i, null);
+        textView2.setPadding(pm.M(12.0f), pm.M(8.0f), pm.M(12.0f), pm.M(8.0f));
+        int i2 = wue.a;
+        textView2.setBackground(wue.d(0, wue.b(eve.v0(null, i, false)), 12.0f));
+        textView2.setVisibility(8);
+        linearLayout.addView(textView2, f2i.t(-2, -2, 1, 0, 8, 0, 0));
+        zf8 zf8Var = new zf8((byte) 0, context, this);
+        this.h = zf8Var;
+        zf8Var.setBackgroundColor(-16777216);
+        zf8Var.setVisibility(4);
+        addView(zf8Var, f2i.c(-1.0f, -1));
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        this.n = radialProgressView;
+        radialProgressView.setVisibility(4);
+        addView(radialProgressView, f2i.e(-2, -2, 17));
+        this.Q = new Rect();
     }
 
-    @Override // o54
-    public final int a(float f, float f2) {
-        float M = pm.M(1.0f);
-        float M2 = pm.M(19.5f);
-        float f3 = M + M2;
-        float f4 = f3 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f4;
-        float measuredHeight = getMeasuredHeight() - f4;
-        float f5 = (measuredHeight / 2.0f) + f3;
-        if (f > f3 - M2 && f2 > f5 - M2 && f < f3 + M2 && f2 < f5 + M2) {
-            return 1;
+    public final void i(Canvas canvas, int i, int i2) {
+        Bitmap m = this.R.E4.m();
+        if (m != null) {
+            float min = Math.min(i / m.getWidth(), i2 / m.getHeight());
+            int width = (int) (m.getWidth() * min);
+            int height = (int) (m.getHeight() * min);
+            int i3 = (i2 - height) / 2;
+            int i4 = (i - width) / 2;
+            Rect rect = this.Q;
+            rect.set(i4, i3, width + i4, height + i3);
+            canvas.drawBitmap(m, (Rect) null, rect, (Paint) null);
         }
-        float f6 = f3 + measuredWidth;
-        if (f <= f6 - M2 || f2 <= f5 - M2 || f >= f6 + M2 || f2 >= f5 + M2) {
-            return (f <= f3 || f >= measuredWidth || f2 <= f3 || f2 >= measuredHeight) ? 0 : 3;
-        }
-        return 2;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        int saveCount = canvas.getSaveCount();
-        float showAlpha = getShowAlpha();
-        if (showAlpha <= 0.0f) {
-            return;
-        }
-        if (showAlpha < 1.0f) {
-            int i = (int) (showAlpha * 255.0f);
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
-        } else {
-            canvas2 = canvas;
-        }
-        float M = pm.M(2.0f);
-        float O = pm.O(5.66f);
-        float M2 = M + O + pm.M(15.0f);
-        float f = M2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        RectF rectF = pm.P;
-        float f2 = M2 + measuredWidth;
-        float f3 = M2 + measuredHeight;
-        rectF.set(M2, M2, f2, f3);
-        float M3 = pm.M(12.0f);
-        float min = Math.min(M3, measuredWidth / 2.0f);
-        float f4 = measuredHeight / 2.0f;
-        float min2 = Math.min(M3, f4);
-        this.r.rewind();
-        float f5 = min * 2.0f;
-        float f6 = M2 + f5;
-        float f7 = 2.0f * min2;
-        float f8 = M2 + f7;
-        rectF.set(M2, M2, f6, f8);
-        this.r.arcTo(rectF, 180.0f, 90.0f);
-        float f9 = f2 - f5;
-        rectF.set(f9, M2, f2, f8);
-        this.r.arcTo(rectF, 270.0f, 90.0f);
-        Path path = this.r;
-        Paint paint = this.a;
-        canvas2.drawPath(path, paint);
-        this.r.rewind();
-        float f10 = f3 - f7;
-        rectF.set(M2, f10, f6, f3);
-        this.r.arcTo(rectF, 180.0f, -90.0f);
-        rectF.set(f9, f10, f2, f3);
-        this.r.arcTo(rectF, 90.0f, -90.0f);
-        canvas2.drawPath(this.r, paint);
-        float f11 = M2 + f4;
-        Paint paint2 = this.c;
-        canvas2.drawCircle(M2, f11, O, paint2);
-        Paint paint3 = this.b;
-        canvas2.drawCircle(M2, f11, (O - pm.M(1.0f)) + 1.0f, paint3);
-        canvas2.drawCircle(f2, f11, O, paint2);
-        canvas2.drawCircle(f2, f11, (O - pm.M(1.0f)) + 1.0f, paint3);
-        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ws7.d4, 31);
-        float f12 = M2 + min2;
-        float f13 = f3 - min2;
-        canvas.drawLine(M2, f12, M2, f13, paint);
-        canvas.drawLine(f2, f12, f2, f13, paint);
-        Paint paint4 = this.n;
-        canvas.drawCircle(f2, f11, (pm.M(1.0f) + O) - 1.0f, paint4);
-        canvas.drawCircle(M2, f11, (O + pm.M(1.0f)) - 1.0f, paint4);
-        canvas.restoreToCount(saveCount);
     }
 }

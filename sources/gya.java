@@ -1,177 +1,27 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Shader;
-import android.view.View;
-import java.util.HashSet;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public class gya extends View implements tue {
-    public fya a;
-    public final o6a b;
-    public int c;
-    public pk9 d;
-    public boolean e;
-    public Paint f;
-    public LinearGradient h;
-    public Matrix n;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class gya extends ip4 {
+    public final /* synthetic */ qy9 b;
+    public final /* synthetic */ mg2 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gya(Context context) {
-        super(context);
-        int i = oia.o() == 2 ? ws7.d3 : oia.o() == 1 ? 100 : 50;
-        this.b = new o6a(this, (byte) 5);
-        this.e = true;
-        this.a = new fya(i);
-        a();
+    public gya(mg2 mg2Var, qy9 qy9Var, qy9 qy9Var2) {
+        super(qy9Var);
+        this.c = mg2Var;
+        this.b = qy9Var2;
     }
 
-    public void a() {
-        fya fyaVar = this.a;
-        fyaVar.N = 100;
-        fyaVar.L = true;
-        fyaVar.G = true;
-        fyaVar.J = true;
-        fyaVar.H = true;
-        fyaVar.r = (byte) 4;
-        fyaVar.w = 0.98f;
-        fyaVar.v = 0.98f;
-        fyaVar.u = 0.98f;
-        fyaVar.c();
-    }
-
-    public final void b(float f) {
-        float f2 = f < 60.0f ? 5.0f : f < 180.0f ? 9.0f : 15.0f;
-        AnimatorSet animatorSet = new AnimatorSet();
-        f2a f2aVar = new f2a(this, (byte) 19);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, f2);
-        ofFloat.addUpdateListener(f2aVar);
-        ofFloat.setDuration(600L);
-        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(f2, 1.0f);
-        ofFloat2.addUpdateListener(f2aVar);
-        ofFloat2.setDuration(2000L);
-        animatorSet.playTogether(ofFloat, ofFloat2);
-        animatorSet.start();
-    }
-
-    public final void c() {
-        Paint paint = new Paint(1);
-        this.f = paint;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, pm.M(12.0f), new int[]{16777215, -1}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        this.h = linearGradient;
-        this.f.setShader(linearGradient);
-        this.n = new Matrix();
-    }
-
-    public int getStarsRectWidth() {
-        return pm.M(140.0f);
-    }
-
-    @Override // android.view.View
-    public void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        pk9 pk9Var = new pk9(this, (byte) 13);
-        this.d = pk9Var;
-        a3i.a(pk9Var);
-        boolean e = a3i.e(131072);
-        if (this.e != e) {
-            this.e = e;
-            invalidate();
-        }
-    }
-
-    @Override // android.view.View
-    public void onDetachedFromWindow() {
-        HashSet hashSet;
-        super.onDetachedFromWindow();
-        pk9 pk9Var = this.d;
-        if (pk9Var == null || (hashSet = a3i.n) == null) {
-            return;
-        }
-        hashSet.remove(pk9Var);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        if (this.e) {
-            if (this.f != null) {
-                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ws7.d4, 31);
-                canvas2 = canvas;
-            } else {
-                canvas2 = canvas;
-            }
-            this.a.d(canvas2);
-            if (this.f != null) {
-                canvas2.save();
-                this.n.reset();
-                this.n.postTranslate(0.0f, (getHeight() + 1) - pm.M(12.0f));
-                this.h.setLocalMatrix(this.n);
-                canvas2.drawRect(0.0f, getHeight() - pm.M(12.0f), getWidth(), getHeight(), this.f);
-                this.n.reset();
-                this.n.postRotate(180.0f);
-                this.n.postTranslate(0.0f, pm.M(12.0f));
-                this.h.setLocalMatrix(this.n);
-                canvas2.drawRect(0.0f, 0.0f, getWidth(), pm.M(12.0f), this.f);
-                canvas2.restore();
-                canvas2.restore();
-            }
-            if (this.a.g) {
-                return;
-            }
-            invalidate();
-        }
-    }
-
-    @Override // android.view.View
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int measuredHeight = getMeasuredHeight() + (getMeasuredWidth() << 16);
-        this.a.a.set(0.0f, 0.0f, getStarsRectWidth(), pm.M(140.0f));
-        this.a.a.offset((getMeasuredWidth() - this.a.a.width()) / 2.0f, (getMeasuredHeight() - this.a.a.height()) / 2.0f);
-        this.a.b.set(-pm.M(15.0f), -pm.M(15.0f), pm.M(15.0f) + getMeasuredWidth(), pm.M(15.0f) + getMeasuredHeight());
-        if (this.c != measuredHeight) {
-            this.c = measuredHeight;
-            this.a.f();
-        }
-    }
-
-    public void setPaused(boolean z) {
-        fya fyaVar = this.a;
-        if (z == fyaVar.g) {
-            return;
-        }
-        fyaVar.g = z;
-        if (z) {
-            fyaVar.Q = System.currentTimeMillis();
-            return;
-        }
-        for (int i = 0; i < this.a.n.size(); i++) {
-            eya eyaVar = (eya) this.a.n.get(i);
-            eyaVar.a = (System.currentTimeMillis() - this.a.Q) + eyaVar.a;
-        }
-        invalidate();
-    }
-
-    @Override // tue
-    public final void updateColors() {
-        o6a o6aVar = this.b;
-        removeCallbacks(o6aVar);
-        postDelayed(o6aVar, 150L);
-    }
-
-    @Override // tue
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // ip4, qy9
+    public final py9 f(long j) {
+        py9 f = this.b.f(j);
+        sy9 sy9Var = f.a;
+        long j2 = sy9Var.a;
+        long j3 = sy9Var.b;
+        long j4 = this.c.b;
+        sy9 sy9Var2 = new sy9(j2, j3 + j4);
+        sy9 sy9Var3 = f.b;
+        return new py9(sy9Var2, new sy9(sy9Var3.a, sy9Var3.b + j4));
     }
 }

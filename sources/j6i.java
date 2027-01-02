@@ -1,31 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.util.Iterator;
+import java.util.Map;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class j6i {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final xui e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
+    public static b6i a(Object obj, Object obj2) {
+        b6i b6iVar = (b6i) obj;
+        b6i b6iVar2 = (b6i) obj2;
+        if (!b6iVar2.isEmpty()) {
+            if (!b6iVar.a) {
+                if (b6iVar.isEmpty()) {
+                    b6iVar = new b6i();
+                } else {
+                    b6i b6iVar3 = new b6i(b6iVar);
+                    b6iVar3.a = true;
+                    b6iVar = b6iVar3;
+                }
+            }
+            b6iVar.c();
+            if (!b6iVar2.isEmpty()) {
+                b6iVar.putAll(b6iVar2);
+            }
+        }
+        return b6iVar;
+    }
 
-    public /* synthetic */ j6i(rlf rlfVar) {
-        this.a = rlfVar.a;
-        this.b = (String) rlfVar.b;
-        this.c = (String) rlfVar.c;
-        this.d = (String) rlfVar.d;
-        this.e = (xui) rlfVar.e;
-        this.f = (String) rlfVar.f;
-        this.g = (Boolean) rlfVar.g;
-        this.h = (Boolean) rlfVar.h;
-        this.i = (Boolean) rlfVar.i;
-        this.j = (Integer) rlfVar.j;
-        this.k = (Integer) rlfVar.k;
+    public static void b(Object obj, Object obj2) {
+        b6i b6iVar = (b6i) obj;
+        if (obj2 != null) {
+            o7f.e();
+            return;
+        }
+        if (b6iVar.isEmpty()) {
+            return;
+        }
+        Iterator it = b6iVar.entrySet().iterator();
+        if (it.hasNext()) {
+            Map.Entry entry = (Map.Entry) it.next();
+            entry.getKey();
+            entry.getValue();
+            throw new NoSuchMethodError();
+        }
     }
 }

@@ -1,68 +1,80 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.SpannableString;
-import android.text.style.ReplacementSpan;
+import android.net.Uri;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class h61 extends ReplacementSpan {
-    public final wue a;
-    public final ore c;
-    public final Runnable d;
-    public a61 e;
-    public Integer f;
-    public int n;
-    public final Paint b = new Paint(1);
-    public float h = 0.15f;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class h61 extends jh0 {
+    public final g61 a;
+    public Uri b;
+    public byte[] c;
+    public int d;
+    public int e;
+    public boolean f;
 
-    public h61(String str, Runnable runnable, wue wueVar) {
-        this.a = wueVar;
-        this.d = runnable;
-        this.c = new ore(str, 12.0f, null);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public h61(byte[] bArr) {
+        super(false);
+        g61 g61Var = new g61(bArr);
+        this.a = g61Var;
+        d7i.f(bArr.length > 0);
     }
 
-    public static SpannableString b(String str, Runnable runnable, wue wueVar, Integer num) {
-        SpannableString spannableString = new SpannableString("btn");
-        h61 h61Var = new h61(str, runnable, wueVar);
-        spannableString.setSpan(h61Var, 0, spannableString.length(), 33);
-        h61Var.f = num;
-        return spannableString;
-    }
-
-    public final int a() {
-        return (int) (this.c.c + pm.M(14.0f));
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float O = pm.O(17.0f);
-        float f2 = (i3 + i5) / 2.0f;
-        float f3 = f + this.n;
-        RectF rectF = pm.P;
-        float f4 = O / 2.0f;
-        rectF.set(f3, f2 - f4, a() + f3, f2 + f4);
-        a61 a61Var = this.e;
-        float a = a61Var == null ? 1.0f : a61Var.a(0.025f);
-        canvas.save();
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        Integer num = this.f;
-        int intValue = num != null ? num.intValue() : ave.u0(ave.xi, this.a);
-        int q1 = ave.q1(this.h, intValue);
-        Paint paint2 = this.b;
-        paint2.setColor(q1);
-        canvas.drawRoundRect(rectF, f4, f4, paint2);
-        this.c.c(f3 + pm.M(7.0f), f2, 1.0f, intValue, canvas);
-        canvas.restore();
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            paint.getFontMetricsInt(fontMetricsInt);
+    @Override // p63
+    public final void close() {
+        if (this.f) {
+            this.f = false;
+            transferEnded();
         }
-        return a() + this.n;
+        this.b = null;
+        this.c = null;
+    }
+
+    @Override // p63
+    public final Uri getUri() {
+        return this.b;
+    }
+
+    @Override // p63
+    public final long open(v63 v63Var) {
+        transferInitializing(v63Var);
+        Uri uri = v63Var.a;
+        long j = v63Var.f;
+        this.b = uri;
+        byte[] bArr = this.a.a;
+        this.c = bArr;
+        long j2 = v63Var.e;
+        if (j2 > bArr.length) {
+            throw new s63(2008);
+        }
+        int i = (int) j2;
+        this.d = i;
+        int length = bArr.length - i;
+        this.e = length;
+        if (j != -1) {
+            this.e = (int) Math.min(length, j);
+        }
+        this.f = true;
+        transferStarted(v63Var);
+        return j != -1 ? j : this.e;
+    }
+
+    @Override // h63
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        int i3 = this.e;
+        if (i3 == 0) {
+            return -1;
+        }
+        int min = Math.min(i2, i3);
+        byte[] bArr2 = this.c;
+        bArr2.getClass();
+        System.arraycopy(bArr2, this.d, bArr, i, min);
+        this.d += min;
+        this.e -= min;
+        bytesTransferred(min);
+        return min;
     }
 }

@@ -1,19 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class c2h implements lw7 {
-    public static final c2h a = new c2h();
+public final class c2h implements u3h {
+    public u3h[] a;
 
-    static {
-        emg.o(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, new tkg(1)), 2)), 3)));
+    @Override // u3h
+    public final boolean zza(Class cls) {
+        for (u3h u3hVar : this.a) {
+            if (u3hVar.zza(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // u3h
+    public final k7h zzb(Class cls) {
+        for (u3h u3hVar : this.a) {
+            if (u3hVar.zza(cls)) {
+                return u3hVar.zzb(cls);
+            }
         }
-        throw null;
+        String name = cls.getName();
+        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
     }
 }

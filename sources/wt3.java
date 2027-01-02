@@ -1,52 +1,51 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.e;
-import org.webrtc.DtmfSender;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wt3 implements NativeLifecycleLock.NativePointerCallable, te, NativeLifecycleLock.NativeCallable {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class wt3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ wt3(int i, int i2, Object obj) {
-        this.c = obj;
-        this.a = i;
-        this.b = i2;
+    public /* synthetic */ wt3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
-    public final Object call() {
-        Boolean lambda$startRtcEventLog$39;
-        lambda$startRtcEventLog$39 = ((PeerConnection) this.c).lambda$startRtcEventLog$39(this.a, this.b);
-        return lambda$startRtcEventLog$39;
-    }
-
-    @Override // te
-    public final void q(bf bfVar, int i) {
-        e eVar = (e) this.c;
-        t11 h = bfVar.h(-1, true, true);
-        h.d();
-        sie sieVar = new sie();
-        sieVar.offer_msg_id = this.a;
-        int i2 = this.b;
-        ConnectionsManager.getInstance(i2).sendRequestTyped(sieVar, new e(i2, eVar, h, bfVar));
-    }
-
-    public /* synthetic */ wt3(int i, int i2, e eVar) {
-        this.a = i;
-        this.b = i2;
-        this.c = eVar;
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$insertDtmf$1;
-        lambda$insertDtmf$1 = DtmfSender.lambda$insertDtmf$1((String) this.c, this.a, this.b, j);
-        return lambda$insertDtmf$1;
+    public final void a(int i, boolean z) {
+        za zaVar;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = ((yt3) obj).b;
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj2 = arrayList.get(i2);
+                    i2++;
+                    ((wt3) obj2).a(i, z);
+                }
+                break;
+            case 1:
+                n15 n15Var = (n15) obj;
+                n15Var.h++;
+                n15Var.j += z ? 1 : -1;
+                break;
+            case 2:
+                ((Runnable) obj).run();
+                break;
+            default:
+                szf szfVar = (szf) obj;
+                wq9 wq9Var = szfVar.w;
+                if ((i == 1 || i == 3) && (zaVar = szfVar.a) != null) {
+                    szfVar.s = z;
+                    zaVar.removeCallbacks(wq9Var);
+                    wq9Var.run();
+                    break;
+                }
+                break;
+        }
     }
 }

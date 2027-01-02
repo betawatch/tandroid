@@ -1,20 +1,41 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.content.Context;
+import j$.util.DesugarCollections;
+import java.util.List;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class qkg {
-    public static final qkg a;
-    public static final /* synthetic */ qkg[] b;
+    public final Context a;
+    public final String b;
+    public final gjg c;
+    public final he1 d;
+    public final ypg e;
 
-    static {
-        qkg qkgVar = new qkg("DEFAULT", 0);
-        a = qkgVar;
-        b = new qkg[]{qkgVar, new qkg("SIGNED", 1), new qkg("FIXED", 2)};
-    }
-
-    public static qkg[] values() {
-        return (qkg[]) b.clone();
+    public qkg(Context context, he1 he1Var, ypg ypgVar) {
+        String g;
+        boolean isEmpty = DesugarCollections.unmodifiableList(he1Var.b).isEmpty();
+        String str = he1Var.a;
+        if (isEmpty) {
+            g = c7h.a(str);
+        } else {
+            List unmodifiableList = DesugarCollections.unmodifiableList(he1Var.b);
+            if (str == null) {
+                ld6.l("applicationId cannot be null");
+                throw null;
+            }
+            if (unmodifiableList == null) {
+                ld6.l("namespaces cannot be null");
+                throw null;
+            }
+            g = ubg.g(new ubg(str, unmodifiableList));
+        }
+        this.c = new gjg(this);
+        this.a = context.getApplicationContext();
+        c7i.f(g);
+        this.b = g;
+        this.d = he1Var;
+        this.e = ypgVar;
     }
 }

@@ -1,104 +1,56 @@
 // default package
 
-import android.os.SystemClock;
-import java.util.HashMap;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class qb7 implements Runnable {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class qb7 implements RequestDelegate {
     public final /* synthetic */ byte a = 0;
     public final /* synthetic */ int b;
     public final /* synthetic */ boolean c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ long f;
-    public final /* synthetic */ long h;
-    public final /* synthetic */ Object n;
+    public final /* synthetic */ w8d d;
+    public final /* synthetic */ fq7 e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ qb7(gg7 gg7Var, long j, long j2, long j3, boolean z, int i, int i2) {
-        this.n = gg7Var;
-        this.e = j;
-        this.f = j2;
-        this.h = j3;
-        this.c = z;
+    public /* synthetic */ qb7(rd7 rd7Var, int i, jlb jlbVar, w8d w8dVar, boolean z) {
+        this.e = rd7Var;
         this.b = i;
-        this.d = i2;
+        this.f = jlbVar;
+        this.d = w8dVar;
+        this.c = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        yf7 yf7Var;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, bvb bvbVar) {
         byte b = this.a;
-        long j = this.h;
-        long j2 = this.f;
-        boolean z = this.c;
-        Object obj = this.n;
+        Object obj = this.f;
+        fq7 fq7Var = this.e;
         switch (b) {
             case 0:
-                gg7 gg7Var = (gg7) obj;
-                bm6 bm6Var = gg7Var.O1;
-                HashMap hashMap = gg7Var.Q1;
-                long j3 = this.e;
-                if (j3 != 0) {
-                    yf7Var = (yf7) hashMap.get(j2 + "_" + j3);
-                } else {
-                    yf7Var = (yf7) bm6Var.f(j2);
-                }
-                if (yf7Var == null) {
-                    yf7Var = new yf7();
-                    yf7Var.a = j2;
-                    yf7Var.b = j3;
-                    yf7Var.c = j;
-                    yf7Var.f = SystemClock.elapsedRealtime() + 5000;
-                    if (!z) {
-                        if (j3 != 0) {
-                            hashMap.put(j2 + "_" + j3, yf7Var);
-                            gg7Var.P1.add(yf7Var);
-                        } else {
-                            bm6Var.k(j2, yf7Var);
-                            gg7Var.N1.add(yf7Var);
-                        }
-                    }
-                }
-                yf7Var.e = this.b;
-                yf7Var.d = this.d;
-                if (z) {
-                    gg7Var.P(yf7Var);
+                rd7 rd7Var = (rd7) fq7Var;
+                jlb jlbVar = (jlb) obj;
+                rd7Var.getClass();
+                if (bvbVar == null) {
+                    ArrayList arrayList = new ArrayList();
+                    arrayList.add(Integer.valueOf(this.b));
+                    rd7Var.getMessagesStorage().k2(jlbVar != null ? -jlbVar.id : this.d.id, arrayList, !this.c, -1, 0, false, null);
+                    rd7Var.d4((k8d) tLObject, false);
                     break;
                 }
                 break;
             default:
-                qab qabVar = (qab) obj;
-                if (!qabVar.i) {
-                    int i = qabVar.h;
-                    int i2 = this.b;
-                    if (i2 == i) {
-                        int i3 = this.d;
-                        if (!z) {
-                            long j4 = this.e;
-                            qabVar.j(i3, null, null, j4, new long[]{j2}, new long[]{j}, j4, null, i2);
-                            break;
-                        } else {
-                            if (qabVar.m == i3) {
-                                qabVar.m = -1;
-                            }
-                            qabVar.A = false;
-                            qabVar.q();
-                            break;
-                        }
-                    }
-                }
+                pm.h3(new n55((wb8) fq7Var, (String) obj, this.b, tLObject, this.c, this.d));
                 break;
         }
     }
 
-    public /* synthetic */ qb7(qab qabVar, int i, boolean z, int i2, long j, long j2, long j3) {
-        this.n = qabVar;
+    public /* synthetic */ qb7(wb8 wb8Var, String str, int i, boolean z, w8d w8dVar) {
+        this.e = wb8Var;
+        this.f = str;
         this.b = i;
         this.c = z;
-        this.d = i2;
-        this.e = j;
-        this.f = j2;
-        this.h = j3;
+        this.d = w8dVar;
     }
 }

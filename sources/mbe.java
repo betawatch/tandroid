@@ -6,35 +6,32 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
 public final class mbe extends TLMethod {
-    public long hash;
+    public r2c peer;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        bod bodVar;
-        if (i != -963811691) {
-            bodVar = i != 1603398491 ? null : new dod();
+        eod eodVar;
+        if (1753266509 != i) {
+            eodVar = null;
         } else {
-            cod codVar = new cod();
-            codVar.quick_replies = new ArrayList<>();
-            codVar.messages = new ArrayList<>();
-            codVar.chats = new ArrayList<>();
-            codVar.users = new ArrayList<>();
-            bodVar = codVar;
+            eodVar = new eod();
+            eodVar.chats = new ArrayList<>();
+            eodVar.users = new ArrayList<>();
         }
-        return (bod) TLObject.TLdeserialize("messages.QuickReplies", bodVar, inputSerializedData, i, z);
+        return (eod) TLObject.TLdeserialize("messages.peerSettings", eodVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.getQuickReplies";
+        return "messages.getPeerSettings";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-729550168);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(-270948702);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

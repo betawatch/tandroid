@@ -1,28 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class w0f extends x0f {
-    @Override // x0f
-    /* renamed from: B */
-    public final x0f s() {
-        super.s();
-        this.m = new b00();
+public final class w0f extends xv5 {
+    public final StringBuilder e;
+
+    public w0f() {
+        super(4, (byte) 2);
+        this.e = new StringBuilder();
+    }
+
+    @Override // xv5
+    public final xv5 s() {
+        xv5.t(this.e);
         return this;
     }
 
-    @Override // x0f, zx5
-    public final /* bridge */ /* synthetic */ zx5 s() {
-        s();
-        return this;
-    }
-
-    @Override // zx5
+    @Override // xv5
     public final String toString() {
-        b00 b00Var = this.m;
-        if (b00Var == null || b00Var.a <= 0) {
-            return "<" + z() + ">";
-        }
-        return "<" + z() + " " + this.m.toString() + ">";
+        return "<!--" + this.e.toString() + "-->";
     }
 }

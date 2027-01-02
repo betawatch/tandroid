@@ -1,184 +1,125 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.messenger.beta.R;
+import com.google.firebase.datatransport.TransportRegistrar;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.Vector;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.TurnCustomizer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class o7f extends pgf {
-    public final oh2 q3;
-    public final un r3;
-    public final un s3;
-    public final RectF t3;
-    public final Paint u3;
-    public final un v3;
-    public Drawable w3;
-    public int x3;
-    public final Paint y3;
-    public final /* synthetic */ z7f z3;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class o7f implements te, cwe, dwe, o06, Vector.TLDeserializer, qcf, eq2, NativeLifecycleLock.NativeDisposer, wv4 {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o7f(z7f z7fVar, Activity activity, int i, n7f n7fVar, h7f h7fVar, h7f h7fVar2, wue wueVar) {
-        super(activity, i, 0, false, n7fVar, h7fVar, h7fVar2, wueVar);
-        this.z3 = z7fVar;
-        this.q3 = new oh2((byte) 20);
-        t43 t43Var = t43.h;
-        this.r3 = new un(320L, this, t43Var);
-        this.s3 = new un(320L, this, t43Var);
-        this.t3 = new RectF();
-        this.u3 = new Paint(1);
-        this.v3 = new un(420L, this, t43Var);
-        this.y3 = new Paint(1);
+    public /* synthetic */ o7f(byte b) {
+        this.a = b;
     }
 
-    @Override // rb9
-    public final Integer d1(int i) {
+    public static /* synthetic */ void e() {
+        throw new ClassCastException();
+    }
+
+    public static /* synthetic */ void f(Object obj, String str) {
+        throw new RuntimeException(str + obj);
+    }
+
+    public static /* synthetic */ void g(String str, Throwable th) {
+        throw new RuntimeException(str, th);
+    }
+
+    public static /* synthetic */ void h(StringBuilder sb, Object obj) {
+        sb.append(obj);
+        throw new IllegalStateException(sb.toString());
+    }
+
+    public static /* synthetic */ void i(Throwable th) {
+        throw new RuntimeException(th);
+    }
+
+    public static /* synthetic */ void m(Object obj, String str) {
+        throw new RuntimeException(str + obj);
+    }
+
+    @Override // eq2
+    public final Object G(ll2 ll2Var) {
+        mcf lambda$getComponents$0;
+        mcf lambda$getComponents$1;
+        mcf lambda$getComponents$2;
+        switch (this.a) {
+            case 11:
+                lambda$getComponents$0 = TransportRegistrar.lambda$getComponents$0(ll2Var);
+                return lambda$getComponents$0;
+            case 12:
+                lambda$getComponents$1 = TransportRegistrar.lambda$getComponents$1(ll2Var);
+                return lambda$getComponents$1;
+            default:
+                lambda$getComponents$2 = TransportRegistrar.lambda$getComponents$2(ll2Var);
+                return lambda$getComponents$2;
+        }
+    }
+
+    @Override // dwe
+    public final void a(int i, View view) {
+        c9f c9fVar = (c9f) view;
+        ShapeDrawable shapeDrawable = c9fVar.m0;
+        if (shapeDrawable != null) {
+            shapeDrawable.getPaint().setColor(i);
+            c9fVar.m0.invalidateSelf();
+        }
+    }
+
+    @Override // cwe
+    public final int c(View view) {
+        ShapeDrawable shapeDrawable = ((c9f) view).m0;
+        if (shapeDrawable != null) {
+            return shapeDrawable.getPaint().getColor();
+        }
         return 0;
     }
 
-    @Override // pgf, rb9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        float f;
-        float f2;
-        float f3;
-        int i;
-        boolean z;
-        float e = this.r3.e(canScrollHorizontally(-1));
-        float e2 = this.s3.e(canScrollHorizontally(1));
-        int i2 = (e > 0.0f ? 1 : (e == 0.0f ? 0 : -1));
-        boolean z2 = i2 > 0 || e2 > 0.0f;
-        if (z2) {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ws7.d4, 31);
-        } else {
-            canvas2 = canvas;
+    @Override // org.telegram.tgnet.Vector.TLDeserializer
+    public final Object deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 9:
+                return boc.a(inputSerializedData, i, z);
+            case 20:
+                return Vector.Int.TLDeserialize(inputSerializedData, i, z);
+            default:
+                return Vector.Long.TLDeserialize(inputSerializedData, i, z);
         }
-        float width = getWidth();
-        float f4 = 0.0f;
-        for (int i3 = 0; i3 < getChildCount(); i3++) {
-            View childAt = getChildAt(i3);
-            if (childAt instanceof u7f) {
-                u7f u7fVar = (u7f) childAt;
-                if (u7fVar.s) {
-                    if (width > u7fVar.getX()) {
-                        width = u7fVar.getX();
-                        RecyclerView.U(u7fVar);
-                    }
-                    if (f4 < u7fVar.getX() + u7fVar.getWidth()) {
-                        f4 = u7fVar.getX() + u7fVar.getWidth();
-                        RecyclerView.U(u7fVar);
-                    }
-                }
-            }
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
+    public final void dispose(long j) {
+        TurnCustomizer.lambda$dispose$0(j);
+    }
+
+    @Override // wv4
+    public final Object j(Object obj) {
+        int i = tgf.W1;
+        return 0;
+    }
+
+    @Override // o06
+    public final void k(Exception exc) {
+        xc4.g(exc, true);
+    }
+
+    @Override // te
+    public final void r(bf bfVar, int i) {
+        switch (this.a) {
+            case 0:
+                bfVar.dismiss();
+                break;
+            default:
+                bfVar.dismiss();
+                break;
         }
-        wue wueVar = this.r2;
-        if (f4 > width) {
-            int q1 = ave.q1(0.06f, ave.u0(ave.A6, wueVar));
-            Paint paint = this.y3;
-            paint.setColor(q1);
-            RectF rectF = pm.P;
-            f2 = 14.0f;
-            f = 1.0f;
-            rectF.set(width + pm.M(1.0f), (getHeight() - pm.M(28.0f)) / 2.0f, f4 - pm.M(1.0f), (pm.M(28.0f) + getHeight()) / 2.0f);
-            canvas2.drawRoundRect(rectF, pm.M(14.0f), pm.M(14.0f), paint);
-            if (this.w3 == null) {
-                this.w3 = getContext().getResources().getDrawable(R.drawable.msg_limit_pin).mutate();
-            }
-            int u0 = ave.u0(ave.V8, wueVar);
-            if (this.x3 != u0) {
-                Drawable drawable = this.w3;
-                this.x3 = u0;
-                drawable.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
-            }
-            this.w3.setBounds((int) (pm.M(-17.0f) + f4), (int) (rectF.top + pm.M(10.0f)), (int) (f4 + pm.M(-7.0f)), (int) (rectF.top + pm.M(20.0f)));
-            this.w3.draw(canvas2);
-        } else {
-            f = 1.0f;
-            f2 = 14.0f;
-        }
-        super.dispatchDraw(canvas);
-        z7f z7fVar = this.z3;
-        long j = z7fVar.O;
-        long j2 = z7fVar.i0;
-        un unVar = this.v3;
-        if (j != j2) {
-            z7fVar.P = j;
-            unVar.f(true, 0.0f);
-        }
-        z7fVar.O = z7fVar.i0;
-        u7f u7fVar2 = null;
-        u7f u7fVar3 = null;
-        int i4 = 0;
-        while (i4 < getChildCount()) {
-            View childAt2 = getChildAt(i4);
-            if (childAt2 instanceof u7f) {
-                u7f u7fVar4 = (u7f) childAt2;
-                if (!u7fVar4.y) {
-                    i = i2;
-                    if (u7fVar4.getTopicId() == z7fVar.i0) {
-                        u7fVar2 = u7fVar4;
-                    }
-                    z = z2;
-                    if (u7fVar4.getTopicId() == z7fVar.P) {
-                        u7fVar3 = u7fVar4;
-                    }
-                    i4++;
-                    i2 = i;
-                    z2 = z;
-                }
-            }
-            i = i2;
-            z = z2;
-            i4++;
-            i2 = i;
-            z2 = z;
-        }
-        int i5 = i2;
-        boolean z3 = z2;
-        if (u7fVar2 != null) {
-            float x = u7fVar2.getX() + pm.M(f);
-            float y = u7fVar2.getY() + pm.M(4.0f);
-            float x2 = (u7fVar2.getX() + u7fVar2.getWidth()) - pm.M(f);
-            float y2 = (u7fVar2.getY() + getHeight()) - pm.M(4.0f);
-            RectF rectF2 = this.t3;
-            rectF2.set(x, y, x2, y2);
-            if (u7fVar3 != null) {
-                RectF rectF3 = pm.P;
-                rectF3.set(u7fVar3.getX() + pm.M(f), u7fVar3.getY() + pm.M(4.0f), (u7fVar3.getX() + u7fVar3.getWidth()) - pm.M(f), (u7fVar3.getY() + getHeight()) - pm.M(4.0f));
-                pm.Z1(unVar.f(false, f), rectF3, rectF2, rectF2);
-            }
-            int p = en2.p(ave.u0(ave.xi, wueVar), 31);
-            Paint paint2 = this.u3;
-            paint2.setColor(p);
-            canvas2.drawRoundRect(rectF2, pm.M(f2), pm.M(f2), paint2);
-        }
-        if (z3) {
-            canvas2.save();
-            oh2 oh2Var = this.q3;
-            if (i5 > 0) {
-                RectF rectF4 = pm.P;
-                f3 = 0.0f;
-                rectF4.set(0.0f, 0.0f, pm.M(12.0f), getHeight());
-                oh2Var.l(canvas2, rectF4, 0, e);
-            } else {
-                f3 = 0.0f;
-            }
-            if (e2 > f3) {
-                RectF rectF5 = pm.P;
-                rectF5.set(getWidth() - pm.M(12.0f), f3, getWidth(), getHeight());
-                oh2Var.l(canvas2, rectF5, 2, e2);
-            }
-            canvas2.restore();
-            canvas2.restore();
-        }
+    }
+
+    @Override // qcf
+    public final void b(Exception exc) {
     }
 }

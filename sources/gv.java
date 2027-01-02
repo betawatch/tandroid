@@ -8,9 +8,9 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.k;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final class gv extends j6g {
+public final class gv extends f6g {
     public final /* synthetic */ l F0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -19,67 +19,67 @@ public final class gv extends j6g {
         this.F0 = lVar;
     }
 
-    @Override // j6g
-    public final v6g getInstantViewLoader() {
+    @Override // f6g
+    public final r6g getInstantViewLoader() {
         byte b = 0;
         k kVar = this.F0.y0[0];
         if (kVar.e()) {
-            sw0 webView = kVar.getWebView();
-            v6g v6gVar = kVar.I;
+            ow0 webView = kVar.getWebView();
+            r6g r6gVar = kVar.I;
             if (webView != null) {
-                if (v6gVar != null && (v6gVar.f != kVar.getWebView().b || kVar.I.e != kVar.getWebView().getProgress())) {
+                if (r6gVar != null && (r6gVar.f != kVar.getWebView().b || kVar.I.e != kVar.getWebView().getProgress())) {
                     kVar.I.d(kVar.getWebView());
                     return kVar.I;
                 }
                 if (kVar.I != null && TextUtils.equals(kVar.getWebView().getUrl(), kVar.I.d)) {
                     return kVar.I;
                 }
-                v6g v6gVar2 = kVar.I;
-                if (v6gVar2 != null) {
-                    v6gVar2.a();
-                    v6g v6gVar3 = kVar.I;
-                    edd eddVar = v6gVar3.j;
-                    if (eddVar != null) {
-                        x6g.o(eddVar);
-                        v6gVar3.j = null;
+                r6g r6gVar2 = kVar.I;
+                if (r6gVar2 != null) {
+                    r6gVar2.a();
+                    r6g r6gVar3 = kVar.I;
+                    hdd hddVar = r6gVar3.j;
+                    if (hddVar != null) {
+                        t6g.o(hddVar);
+                        r6gVar3.j = null;
                     }
                     kVar.I = null;
                 }
-                v6g v6gVar4 = new v6g(kVar.P.b0);
-                kVar.I = v6gVar4;
-                sw0 webView2 = kVar.getWebView();
-                if (!v6gVar4.b) {
-                    v6gVar4.b = true;
-                    v6gVar4.d = webView2.getUrl();
-                    v6gVar4.e = webView2.getProgress();
-                    v6gVar4.f = webView2.b;
-                    v6gVar4.l = x6g.e(webView2, new u6g(v6gVar4, b));
-                    oce oceVar = new oce();
-                    oceVar.url = v6gVar4.d;
-                    oceVar.hash = 0;
-                    v6gVar4.k = ConnectionsManager.getInstance(v6gVar4.a).sendRequest(oceVar, new oka(v6gVar4, (byte) 26));
+                r6g r6gVar4 = new r6g(kVar.P.b0);
+                kVar.I = r6gVar4;
+                ow0 webView2 = kVar.getWebView();
+                if (!r6gVar4.b) {
+                    r6gVar4.b = true;
+                    r6gVar4.d = webView2.getUrl();
+                    r6gVar4.e = webView2.getProgress();
+                    r6gVar4.f = webView2.b;
+                    r6gVar4.l = t6g.e(webView2, new q6g(r6gVar4, b));
+                    uce uceVar = new uce();
+                    uceVar.url = r6gVar4.d;
+                    uceVar.hash = 0;
+                    r6gVar4.k = ConnectionsManager.getInstance(r6gVar4.a).sendRequest(uceVar, new xfa(r6gVar4, (byte) 26));
                 }
                 return kVar.I;
             }
-            if (v6gVar != null) {
-                v6gVar.a();
-                v6g v6gVar5 = kVar.I;
-                edd eddVar2 = v6gVar5.j;
-                if (eddVar2 != null) {
-                    x6g.o(eddVar2);
-                    v6gVar5.j = null;
+            if (r6gVar != null) {
+                r6gVar.a();
+                r6g r6gVar5 = kVar.I;
+                hdd hddVar2 = r6gVar5.j;
+                if (hddVar2 != null) {
+                    t6g.o(hddVar2);
+                    r6gVar5.j = null;
                 }
                 kVar.I = null;
             }
         } else {
-            v6g v6gVar6 = kVar.I;
-            if (v6gVar6 != null) {
-                v6gVar6.a();
-                v6g v6gVar7 = kVar.I;
-                edd eddVar3 = v6gVar7.j;
-                if (eddVar3 != null) {
-                    x6g.o(eddVar3);
-                    v6gVar7.j = null;
+            r6g r6gVar6 = kVar.I;
+            if (r6gVar6 != null) {
+                r6gVar6.a();
+                r6g r6gVar7 = kVar.I;
+                hdd hddVar3 = r6gVar7.j;
+                if (hddVar3 != null) {
+                    t6g.o(hddVar3);
+                    r6gVar7.j = null;
                 }
                 kVar.I = null;
                 return null;
@@ -89,10 +89,10 @@ public final class gv extends j6g {
     }
 
     public final void j(float f) {
-        int f2 = en2.f(this.e0, this.x, this.H);
-        ze0 ze0Var = this.Q;
-        ze0Var.a(f2);
-        ze0Var.b(en2.f(this.e0, this.x, this.H));
+        int f2 = im2.f(this.e0, this.x, this.H);
+        ye0 ye0Var = this.Q;
+        ye0Var.a(f2);
+        ye0Var.b(im2.f(this.e0, this.x, this.H));
         this.P.invalidate();
         l lVar = this.F0;
         ib ibVar = lVar.m0;
@@ -116,23 +116,23 @@ public final class gv extends j6g {
             yc ycVar = this.f0;
             if (z) {
                 int i = this.g0;
-                int i2 = oia.k0;
+                int i2 = yda.k0;
                 if (i != i2) {
                     this.g0 = i2;
-                    ycVar.setHint(rf6.a0(null, null, 2131754344, c0a.a().a));
+                    ycVar.setHint(md6.a0(null, null, 2131754344, sv9.a().a));
                 }
             }
             ycVar.setVisibility(0);
             this.Q.c(true, (this.y0 || z) ? 0.0f : 1.0f);
             ValueAnimator ofFloat = ValueAnimator.ofFloat(this.e0, z ? 1.0f : 0.0f);
             this.A0 = ofFloat;
-            ofFloat.addUpdateListener(new m1g(this, (byte) 7));
-            this.A0.addListener(new gka(this, z, (byte) 15));
-            this.A0.setInterpolator(t43.h);
+            ofFloat.addUpdateListener(new i1g(this, (byte) 7));
+            this.A0.addListener(new qfa(this, z, (byte) 15));
+            this.A0.setInterpolator(q33.h);
             this.A0.setDuration(360L);
             this.A0.start();
-            pm.r(new d6g(this, b));
-            pm.i3(new d6g(this, b), this.d0 ? 100L : 0L);
+            pm.r(new z5g(this, b));
+            pm.i3(new z5g(this, b), this.d0 ? 100L : 0L);
         }
         ib ibVar = this.F0.m0;
         if (ibVar != null) {
@@ -140,7 +140,7 @@ public final class gv extends j6g {
         }
     }
 
-    @Override // j6g, android.widget.FrameLayout, android.view.View
+    @Override // f6g, android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
         ((ViewGroup.MarginLayoutParams) this.F0.m0.getLayoutParams()).topMargin = getMeasuredHeight();

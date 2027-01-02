@@ -1,28 +1,23 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final class iwf extends CharacterStyle implements UpdateAppearance {
-    public final /* synthetic */ byte a;
-
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 0:
-                int alpha = textPaint.getAlpha();
-                textPaint.setColor(lwf.S3);
-                textPaint.setAlpha((int) (alpha * 1.0f));
-                break;
-            default:
-                int alpha2 = textPaint.getAlpha();
-                textPaint.setColor(ywf.e2);
-                textPaint.setAlpha(alpha2 / 2);
-                textPaint.clearShadowLayer();
-                break;
-        }
-    }
+public final class iwf {
+    public String a;
+    public boolean b;
+    public boolean c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public float l;
+    public boolean m;
+    public float n;
+    public float o;
+    public int p;
+    public boolean q;
 }

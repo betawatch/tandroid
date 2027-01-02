@@ -1,36 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class hv5 extends fp5 {
-    public final String b;
-    public final String c;
-    public final String d;
+import android.view.KeyEvent;
 
-    public hv5(String str, String str2, String str3) {
-        super("----");
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hv5 implements m8 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uv5 b;
+
+    public /* synthetic */ hv5(uv5 uv5Var, byte b) {
+        this.a = b;
+        this.b = uv5Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // m8
+    public final void p(KeyEvent keyEvent) {
+        nv5 nv5Var;
+        nv5 nv5Var2;
+        byte b = this.a;
+        uv5 uv5Var = this.b;
+        switch (b) {
+            case 0:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (nv5Var = uv5Var.m) != null && nv5Var.isShowing()) {
+                    uv5Var.v();
+                    break;
+                }
+                break;
+            default:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (nv5Var2 = uv5Var.m) != null && nv5Var2.isShowing()) {
+                    uv5Var.v();
+                    break;
+                }
+                break;
         }
-        if (obj == null || hv5.class != obj.getClass()) {
-            return false;
-        }
-        hv5 hv5Var = (hv5) obj;
-        return this.c.equals(hv5Var.c) && this.b.equals(hv5Var.b) && this.d.equals(hv5Var.d);
-    }
-
-    public final int hashCode() {
-        return this.d.hashCode() + os2.k(os2.k(527, 31, this.b), 31, this.c);
-    }
-
-    @Override // fp5
-    public final String toString() {
-        return this.a + ": domain=" + this.b + ", description=" + this.c;
     }
 }

@@ -1,37 +1,35 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.ui.LaunchActivity;
+import j$.util.DesugarCollections;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class t36 implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ LaunchActivity b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class t36 implements oy8 {
+    public volatile Set a;
+    public volatile Set b;
 
-    public /* synthetic */ t36(LaunchActivity launchActivity, byte b) {
-        this.a = b;
-        this.b = launchActivity;
+    public final synchronized void a() {
+        Iterator it = this.a.iterator();
+        while (it.hasNext()) {
+            this.b.add(((oy8) it.next()).get());
+        }
+        this.a = null;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        byte b2 = 0;
-        LaunchActivity launchActivity = this.b;
-        switch (b) {
-            case 0:
-                String str = LaunchActivity.I1;
-                launchActivity.C1 = false;
-                break;
-            case 1:
-                String str2 = LaunchActivity.I1;
-                pm.i3(new i36(launchActivity, (byte) 1), 30000L);
-                break;
-            default:
-                String str3 = LaunchActivity.I1;
-                pm.i3(new i36(launchActivity, b2), 30000L);
-                break;
+    @Override // oy8
+    public final Object get() {
+        if (this.b == null) {
+            synchronized (this) {
+                if (this.b == null) {
+                    this.b = Collections.newSetFromMap(new ConcurrentHashMap());
+                    a();
+                }
+            }
         }
+        return DesugarCollections.unmodifiableSet(this.b);
     }
 }

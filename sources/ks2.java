@@ -1,79 +1,147 @@
 // default package
 
-import android.content.SharedPreferences;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class ks2 extends ls2 {
-    public final double d;
-    public final double e;
-    public final double f;
-    public final double g;
-    public final int h;
-    public volatile double i;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class ks2 extends e4 {
+    public final int a;
+    public final int b;
+    public final PendingIntent c;
+    public final String d;
+    public final Integer e;
+    public static final ks2 f = new ks2(0, null, null);
+    public static final Parcelable.Creator<ks2> CREATOR = new jig(2);
 
-    public ks2(String str, double d, double d2, double d3, double d4, int i) {
-        super(str);
-        this.d = d;
-        this.e = d2;
-        this.f = d3;
-        this.g = d4;
-        this.h = i;
-        this.i = d;
+    public ks2(int i, int i2, PendingIntent pendingIntent, String str, Integer num) {
+        this.a = i;
+        this.b = i2;
+        this.c = pendingIntent;
+        this.d = str;
+        this.e = num;
     }
 
-    @Override // ls2
-    public final boolean b(SharedPreferences.Editor editor, u8c u8cVar) {
-        if (!(u8cVar instanceof y8c)) {
-            return false;
+    public static String e(int i) {
+        if (i == 99) {
+            return "UNFINISHED";
         }
-        double d = ((y8c) u8cVar).value;
-        if (Double.isNaN(d) || Double.isInfinite(d)) {
-            return false;
+        if (i == 1500) {
+            return "DRIVE_EXTERNAL_STORAGE_REQUIRED";
         }
-        double max = Math.max(this.e, Math.min(this.f, d));
-        if (max == this.i || Math.abs(max - this.i) < this.g) {
-            return false;
+        switch (i) {
+            case -1:
+                return "UNKNOWN";
+            case 0:
+                return "SUCCESS";
+            case 1:
+                return "SERVICE_MISSING";
+            case 2:
+                return "SERVICE_VERSION_UPDATE_REQUIRED";
+            case 3:
+                return "SERVICE_DISABLED";
+            case 4:
+                return "SIGN_IN_REQUIRED";
+            case 5:
+                return "INVALID_ACCOUNT";
+            case 6:
+                return "RESOLUTION_REQUIRED";
+            case 7:
+                return "NETWORK_ERROR";
+            case 8:
+                return "INTERNAL_ERROR";
+            case 9:
+                return "SERVICE_INVALID";
+            case 10:
+                return "DEVELOPER_ERROR";
+            case 11:
+                return "LICENSE_CHECK_FAILED";
+            default:
+                switch (i) {
+                    case 13:
+                        return "CANCELED";
+                    case 14:
+                        return "TIMEOUT";
+                    case 15:
+                        return "INTERRUPTED";
+                    case 16:
+                        return "API_UNAVAILABLE";
+                    case 17:
+                        return "SIGN_IN_FAILED";
+                    case 18:
+                        return "SERVICE_UPDATING";
+                    case 19:
+                        return "SERVICE_MISSING_PERMISSION";
+                    case 20:
+                        return "RESTRICTED_PROFILE";
+                    case 21:
+                        return "API_VERSION_UPDATE_REQUIRED";
+                    case 22:
+                        return "RESOLUTION_ACTIVITY_NOT_FOUND";
+                    case 23:
+                        return "API_DISABLED";
+                    case 24:
+                        return "API_DISABLED_FOR_CONNECTION";
+                    case 25:
+                        return "API_INSTALL_REQUIRED";
+                    default:
+                        StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
+                        sb.append("UNKNOWN_ERROR_CODE(");
+                        sb.append(i);
+                        sb.append(")");
+                        return sb.toString();
+                }
         }
-        this.i = max;
-        editor.putLong(e(), Double.doubleToRawLongBits(max));
-        return true;
     }
 
-    @Override // ls2
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.h != 2) {
-            return false;
-        }
-        double d = this.i;
-        double d2 = this.d;
-        if (d == d2) {
-            return false;
-        }
-        this.i = d2;
-        editor.remove(e());
-        return true;
+    public final boolean b() {
+        return (this.b == 0 || this.c == null) ? false : true;
     }
 
-    @Override // ls2
-    public final void d(SharedPreferences sharedPreferences) {
-        if (!sharedPreferences.contains(e())) {
-            this.i = this.d;
-            return;
+    public final boolean d() {
+        return this.b == 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        try {
-            try {
-                this.i = Math.max(this.e, Math.min(this.f, Double.longBitsToDouble(sharedPreferences.getLong(e(), 0L))));
-            } catch (ClassCastException e) {
-                qe4.g(e, true);
-                this.i = this.d;
-            }
-        } catch (ClassCastException unused) {
-            this.i = Math.max(this.e, Math.min(this.f, sharedPreferences.getFloat(e(), (float) this.d)));
+        if (!(obj instanceof ks2)) {
+            return false;
         }
+        ks2 ks2Var = (ks2) obj;
+        return this.b == ks2Var.b && y5i.a(this.c, ks2Var.c) && y5i.a(this.d, ks2Var.d) && y5i.a(this.e, ks2Var.e);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), this.c, this.d, this.e});
     }
 
     public final String toString() {
-        return this.a + "=" + this.i;
+        nf3 nf3Var = new nf3(this);
+        nf3Var.b(e(this.b), "statusCode");
+        nf3Var.b(this.c, "resolution");
+        nf3Var.b(this.d, "message");
+        nf3Var.b(this.e, "clientMethodKey");
+        return nf3Var.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9i.r(parcel, 20293);
+        c9i.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        c9i.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        c9i.k(parcel, 3, this.c, i);
+        c9i.l(parcel, 4, this.d);
+        c9i.i(parcel, 5, this.e);
+        c9i.s(parcel, r);
+    }
+
+    public ks2(int i, PendingIntent pendingIntent, String str) {
+        this(1, i, pendingIntent, str, null);
     }
 }

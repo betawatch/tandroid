@@ -1,167 +1,190 @@
 // default package
 
-import java.util.Locale;
+import android.text.Spannable;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.CharacterStyle;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class xj2 extends et5 {
-    public static final Pattern e = mp6.n;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public abstract class xj2 {
+    public static int c;
+    public static final cp8 a = new cp8(new nw1(18), new nw1(19));
+    public static final LinkedHashMap b = new LinkedHashMap(8, 0.75f, true);
+    public static final Object d = new Object();
+    public static final ArrayList e = new ArrayList();
 
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00da  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x0177  */
-    /* JADX WARN: Removed duplicated region for block: B:74:0x01cf  */
-    @Override // et5
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final an6 b() {
-        boolean z;
-        String str;
-        String str2;
-        int i = this.d + 1;
-        this.d = i;
-        mp6 mp6Var = this.a;
-        h01 h01Var = mp6Var.i;
-        if (h01Var == null) {
-            return e("]");
-        }
-        pre preVar = (pre) h01Var.e;
-        boolean z2 = h01Var.a;
-        if (!h01Var.b) {
-            mp6Var.i = (h01) h01Var.f;
-            return e("]");
-        }
-        mp6Var.g = i;
-        if (mp6Var.d() == '(') {
-            this.d++;
-            d();
-            mp6 mp6Var2 = this.a;
-            int i2 = this.d;
-            mp6Var2.g = i2;
-            int a = v2i.a(i2, mp6Var2.f);
-            if (a == -1) {
-                str = null;
+    public static void a(Spannable spannable, int i, int i2, s36 s36Var) {
+        Object[] spans;
+        Object[] spans2;
+        if (i != i2) {
+            boolean z = spannable instanceof rj2;
+            if (z) {
+                int i3 = rj2.b;
+                spans = ((rj2) spannable).c(i, i2, qj2.class);
             } else {
-                char d = mp6Var2.d();
-                String str3 = mp6Var2.f;
-                int i3 = mp6Var2.g;
-                String substring = d == '<' ? str3.substring(i3 + 1, a - 1) : str3.substring(i3, a);
-                mp6Var2.g = a;
-                str = a64.a(substring);
+                spans = spannable.getSpans(i, i2, qj2.class);
             }
-            this.d = this.a.g;
-            if (str != null) {
-                d();
-                String str4 = this.c;
-                int i4 = this.d;
-                if (e.matcher(str4.substring(i4 - 1, i4)).matches()) {
-                    mp6 mp6Var3 = this.a;
-                    int i5 = this.d;
-                    mp6Var3.g = i5;
-                    int c = v2i.c(i5, mp6Var3.f);
-                    if (c == -1) {
-                        str2 = null;
-                    } else {
-                        String substring2 = mp6Var3.f.substring(mp6Var3.g + 1, c - 1);
-                        mp6Var3.g = c;
-                        str2 = a64.a(substring2);
-                    }
-                    this.d = this.a.g;
-                    d();
-                } else {
-                    str2 = null;
-                }
-                mp6 mp6Var4 = this.a;
-                mp6Var4.g = this.d;
-                if (mp6Var4.d() == ')') {
-                    this.d++;
-                    z = true;
-                } else {
-                    this.d = i;
-                    z = false;
-                }
-                if (!z) {
-                    int i6 = this.d;
-                    mp6 mp6Var5 = this.a;
-                    mp6Var5.g = i6;
-                    if (i6 < mp6Var5.f.length() && mp6Var5.f.charAt(mp6Var5.g) == '[') {
-                        int i7 = mp6Var5.g + 1;
-                        int b = v2i.b(i7, mp6Var5.f);
-                        int i8 = b - i7;
-                        if (b != -1 && i8 <= 999 && b < mp6Var5.f.length() && mp6Var5.f.charAt(b) == ']') {
-                            mp6Var5.g = b + 1;
-                        }
-                    }
-                    int i9 = this.a.g;
-                    this.d = i9;
-                    int i10 = i9 - i6;
-                    String substring3 = i10 > 2 ? this.c.substring(i6, i10 + i6) : !h01Var.c ? this.c.substring(h01Var.d, i) : null;
-                    if (substring3 != null) {
-                        Pattern pattern = a64.a;
-                        String replaceAll = a64.c.matcher(substring3.substring(1, substring3.length() - 1).trim().toLowerCase(Locale.ROOT)).replaceAll(" ");
-                        mp6 mp6Var6 = this.a;
-                        mp6Var6.getClass();
-                        t96 t96Var = (t96) ((Map) mp6Var6.a.c).get(replaceAll);
-                        if (t96Var != null) {
-                            str = t96Var.h;
-                            str2 = t96Var.i;
-                            z = true;
-                        }
-                    }
-                }
-                if (z) {
-                    this.d = i;
-                    mp6 mp6Var7 = this.a;
-                    mp6Var7.i = (h01) mp6Var7.i.f;
-                    return e("]");
-                }
-                mp5 mp5Var = z2 ? new mp5(str, str2, (byte) 0) : new mp5(str, str2, (byte) 1);
-                an6 an6Var = (an6) preVar.f;
-                while (an6Var != null) {
-                    an6 an6Var2 = (an6) an6Var.f;
-                    mp5Var.b(an6Var);
-                    an6Var = an6Var2;
-                }
-                ig3 ig3Var = (ig3) h01Var.g;
-                mp6 mp6Var8 = this.a;
-                mp6Var8.g = this.d;
-                mp6Var8.e(ig3Var);
-                this.d = this.a.g;
-                an6 an6Var3 = (an6) mp5Var.c;
-                an6 an6Var4 = (an6) mp5Var.d;
-                if (an6Var3 != an6Var4) {
-                    x0i.b(an6Var3, an6Var4);
-                }
-                preVar.g();
-                mp6 mp6Var9 = this.a;
-                h01 h01Var2 = (h01) mp6Var9.i.f;
-                mp6Var9.i = h01Var2;
-                if (!z2) {
-                    while (h01Var2 != null) {
-                        if (!h01Var2.a) {
-                            h01Var2.b = false;
-                        }
-                        h01Var2 = (h01) h01Var2.f;
-                    }
-                }
-                return mp5Var;
+            for (qj2 qj2Var : (qj2[]) spans) {
+                d(spannable, i, i2, qj2Var);
+                spannable.removeSpan(qj2Var);
             }
-            z = false;
-        } else {
-            z = false;
-            str = null;
-        }
-        str2 = null;
-        if (!z) {
-        }
-        if (z) {
+            if (z) {
+                int i4 = rj2.b;
+                spans2 = ((rj2) spannable).c(i, i2, vj2.class);
+            } else {
+                spans2 = spannable.getSpans(i, i2, vj2.class);
+            }
+            for (vj2 vj2Var : (vj2[]) spans2) {
+                d(spannable, i, i2, vj2Var);
+                spannable.removeSpan(vj2Var);
+            }
+            if (s36Var != null) {
+                int[] b2 = s36Var.b();
+                for (int i5 = 0; i5 < b2.length; i5 += 3) {
+                    int i6 = b2[i5] + i;
+                    int i7 = b2[i5 + 1] + i;
+                    int i8 = b2[i5 + 2];
+                    if (i6 >= i && i7 <= i2 && i6 < i7) {
+                        int i9 = i8 & jq7.d4;
+                        if (i9 != 0) {
+                            spannable.setSpan(new qj2(i9), i6, i7, 33);
+                        }
+                        if ((i8 & 768) != 0) {
+                            spannable.setSpan(new vj2(i8), i6, i7, 33);
+                        }
+                    }
+                }
+            }
         }
     }
 
-    @Override // et5
-    public final char c() {
-        return ']';
+    public static SpannableString b(CharSequence charSequence, String str) {
+        if (charSequence == null) {
+            charSequence = "";
+        }
+        String b2 = cp8.b(str);
+        if (b2.isEmpty() || charSequence.length() == 0) {
+            return new SpannableString(charSequence);
+        }
+        String charSequence2 = charSequence.toString();
+        pj2 pj2Var = new pj2(b2, charSequence2);
+        boolean z = !(charSequence instanceof Spanned) && charSequence2.length() <= 65536;
+        LinkedHashMap linkedHashMap = b;
+        synchronized (linkedHashMap) {
+            if (z) {
+                SpannableString spannableString = (SpannableString) linkedHashMap.get(pj2Var);
+                if (spannableString != null) {
+                    return spannableString;
+                }
+            }
+            rj2 rj2Var = new rj2(charSequence);
+            if (z) {
+                linkedHashMap.put(pj2Var, rj2Var);
+                c += charSequence2.length();
+                while (true) {
+                    LinkedHashMap linkedHashMap2 = b;
+                    if (linkedHashMap2.size() <= 8 && c <= 65536) {
+                        break;
+                    }
+                    Map.Entry entry = (Map.Entry) linkedHashMap2.entrySet().iterator().next();
+                    c -= ((pj2) entry.getKey()).b.length();
+                    linkedHashMap2.remove(entry.getKey());
+                }
+            }
+            c(rj2Var, 0, rj2Var.length(), b2);
+            return rj2Var;
+        }
+    }
+
+    public static void c(Spannable spannable, final int i, final int i2, String str) {
+        wj2 wj2Var;
+        bp8 bp8Var;
+        if (spannable == null) {
+            return;
+        }
+        if (i < 0 || i2 < i || i2 > spannable.length()) {
+            throw new IndexOutOfBoundsException();
+        }
+        final tj2 tj2Var = new tj2(spannable.subSequence(i, i2).toString());
+        final long j = (i << 32) | (i2 & 4294967295L);
+        synchronized (d) {
+            ArrayList arrayList = e;
+            Iterator it = arrayList.iterator();
+            while (true) {
+                if (!it.hasNext()) {
+                    wj2Var = new wj2(spannable);
+                    arrayList.add(wj2Var);
+                    break;
+                }
+                wj2Var = (wj2) it.next();
+                Spannable spannable2 = (Spannable) wj2Var.a.get();
+                if (spannable2 == null) {
+                    it.remove();
+                } else if (spannable2 == spannable) {
+                    break;
+                }
+            }
+            tj2 tj2Var2 = (tj2) wj2Var.b.put(Long.valueOf(j), tj2Var);
+            if (tj2Var2 != null && (bp8Var = tj2Var2.b) != null) {
+                bp8Var.a = null;
+            }
+        }
+        final wj2 wj2Var2 = wj2Var;
+        bp8 e2 = a.e(tj2Var.a, str, new zo8() { // from class: nj2
+            @Override // zo8
+            public final void a(u38 u38Var) {
+                boolean z;
+                wj2 wj2Var3 = wj2.this;
+                long j2 = j;
+                tj2 tj2Var3 = tj2Var;
+                int i3 = i;
+                int i4 = i2;
+                synchronized (xj2.d) {
+                    Spannable spannable3 = (Spannable) wj2Var3.a.get();
+                    if (spannable3 == null || wj2Var3.b.get(Long.valueOf(j2)) != tj2Var3) {
+                        return;
+                    }
+                    if (!(spannable3 instanceof rj2) || ((rj2) spannable3).a) {
+                        z = false;
+                    } else {
+                        xj2.a(spannable3, i3, i4, (s36) u38Var.b);
+                        z = true;
+                    }
+                    pm.h3(new dr6(wj2Var3, j2, tj2Var3, i3, i4, z, u38Var));
+                }
+            }
+        });
+        synchronized (d) {
+            if (wj2Var2.b.get(Long.valueOf(j)) == tj2Var) {
+                tj2Var.b = e2;
+            } else {
+                e2.a = null;
+            }
+        }
+    }
+
+    public static void d(Spannable spannable, int i, int i2, CharacterStyle characterStyle) {
+        int spanStart;
+        int spanEnd;
+        if (spannable instanceof rj2) {
+            rj2 rj2Var = (rj2) spannable;
+            int i3 = rj2.b;
+            spanStart = rj2Var.b(characterStyle);
+            spanEnd = rj2Var.a(characterStyle);
+        } else {
+            spanStart = spannable.getSpanStart(characterStyle);
+            spanEnd = spannable.getSpanEnd(characterStyle);
+        }
+        if (spanStart >= 0 && spanStart < i) {
+            spannable.setSpan(characterStyle instanceof qj2 ? new qj2(((qj2) characterStyle).a) : new vj2(((vj2) characterStyle).b), spanStart, Math.min(i, spanEnd), 33);
+        }
+        if (spanEnd > i2) {
+            spannable.setSpan(characterStyle instanceof qj2 ? new qj2(((qj2) characterStyle).a) : new vj2(((vj2) characterStyle).b), Math.max(i2, spanStart), spanEnd, 33);
+        }
     }
 }

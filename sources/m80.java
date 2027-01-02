@@ -1,13 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class m80 implements lw7 {
+public final class m80 implements vt7 {
     public static final m80 a = new m80();
-    public static final hd4 b = hd4.c("assignments");
+    public static final ob4 b = ob4.c("platform");
+    public static final ob4 c = ob4.c("version");
+    public static final ob4 d = ob4.c("buildVersion");
+    public static final ob4 e = ob4.c("jailbroken");
 
-    @Override // u44
+    @Override // c34
     public final void a(Object obj, Object obj2) {
-        ((mw7) obj2).a(b, ((hb0) ((e03) obj)).a);
+        gz2 gz2Var = (gz2) obj;
+        wt7 wt7Var = (wt7) obj2;
+        wt7Var.e(b, ((ib0) gz2Var).a);
+        ib0 ib0Var = (ib0) gz2Var;
+        wt7Var.a(c, ib0Var.b);
+        wt7Var.a(d, ib0Var.c);
+        wt7Var.d(e, ib0Var.d);
     }
 }

@@ -1,81 +1,30 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class uhe extends TLMethod {
-    public ArrayList<jwc> attributes;
-    public int collection_id;
-    public boolean exclude_hosted;
-    public boolean exclude_saved;
-    public boolean exclude_unique;
-    public boolean exclude_unlimited;
-    public boolean exclude_unsaved;
-    public boolean exclude_unupgradable;
-    public boolean exclude_upgradable;
-    public int flags;
-    public ArrayList<Long> gift_ids;
-    public int limit;
-    public String offset;
-    public h4c peer;
-    public boolean peer_color_available;
-    public boolean sort_by_value;
+    public int msg_id;
+    public r2c peer;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return uqd.a(inputSerializedData, i, z);
+        return jqd.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "payments.getSavedStarGifts";
+        return "payments.getGiveawayInfo";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-738682616);
-        int flag = TLObject.setFlag(this.flags, 1, this.exclude_unsaved);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.exclude_saved);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.exclude_unlimited);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 16, this.exclude_unique);
-        this.flags = flag4;
-        int flag5 = TLObject.setFlag(flag4, 32, this.sort_by_value);
-        this.flags = flag5;
-        int flag6 = TLObject.setFlag(flag5, 128, this.exclude_upgradable);
-        this.flags = flag6;
-        int flag7 = TLObject.setFlag(flag6, 256, this.exclude_unupgradable);
-        this.flags = flag7;
-        int flag8 = TLObject.setFlag(flag7, 512, this.peer_color_available);
-        this.flags = flag8;
-        int flag9 = TLObject.setFlag(flag8, 1024, this.exclude_hosted);
-        this.flags = flag9;
-        ArrayList<Long> arrayList = this.gift_ids;
-        int flag10 = TLObject.setFlag(flag9, 2048, (arrayList == null || arrayList.isEmpty()) ? false : true);
-        this.flags = flag10;
-        ArrayList<jwc> arrayList2 = this.attributes;
-        int flag11 = TLObject.setFlag(flag10, TLObject.FLAG_12, (arrayList2 == null || arrayList2.isEmpty()) ? false : true);
-        this.flags = flag11;
-        outputSerializedData.writeInt32(flag11);
-        if (TLObject.hasFlag(this.flags, 2048)) {
-            Vector.serializeLong(outputSerializedData, this.gift_ids);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
-            Vector.serialize(outputSerializedData, this.attributes);
-        }
+        outputSerializedData.writeInt32(-198994907);
         this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 64)) {
-            outputSerializedData.writeInt32(this.collection_id);
-        }
-        outputSerializedData.writeString(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(this.msg_id);
     }
 }

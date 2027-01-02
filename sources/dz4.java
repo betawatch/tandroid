@@ -1,342 +1,51 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.ClipData;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Parcelable;
 import android.text.TextUtils;
-import android.util.Log;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.gms.tasks.Task;
-import com.google.mlkit.nl.languageid.IdentifiedLanguage;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Locale;
-import org.telegram.ui.LanguageSelectActivity;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.LocalTranslate.LocalTranslate;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dz4 implements ws4, lx7, g35, te, Continuation, rz9, yg2, r73, ot5, yff, kd1, OnSuccessListener, OnFailureListener, hb9 {
+public final /* synthetic */ class dz4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ mz4 b;
 
-    public /* synthetic */ dz4(p55 p55Var, zw1 zw1Var) {
-        this.a = (byte) 8;
-        this.b = p55Var;
-    }
-
-    @Override // rz9
-    public final bm6 V() {
-        byte b = this.a;
-        return null;
-    }
-
-    @Override // lx7
-    public final qbg V0(View view, qbg qbgVar) {
-        ((q05) this.b).q1.j(qbgVar);
-        return qbg.b;
-    }
-
-    @Override // ws4
-    public final void a(int i) {
-        nz4 nz4Var = (nz4) this.b;
-        int M = pm.M(144.0f);
-        if (i <= 0) {
-            M = 0;
-        } else if (i <= M) {
-            M = i - pm.M(8.0f);
-        }
-        if (M == nz4Var.I1) {
-            return;
-        }
-        nz4Var.I1 = M;
-        ValueAnimator valueAnimator = nz4Var.J1;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        if (!nz4Var.q1.isLaidOut()) {
-            nz4Var.D0(M);
-            return;
-        }
-        ValueAnimator ofInt = ValueAnimator.ofInt(nz4Var.H1, M);
-        nz4Var.J1 = ofInt;
-        ofInt.addUpdateListener(new nb4((Object) nz4Var, (byte) 13));
-        nz4Var.J1.setDuration(350L);
-        nz4Var.J1.setInterpolator(t43.h);
-        nz4Var.J1.start();
-    }
-
-    @Override // ot5
-    public final boolean b(lh3 lh3Var, int i, Bundle bundle) {
-        gw2 gw2Var;
-        vq vqVar = (vq) this.b;
-        int i2 = Build.VERSION.SDK_INT;
-        if (i2 >= 25 && (i & 1) != 0) {
-            try {
-                ((qt5) lh3Var.b).b();
-                Parcelable parcelable = (Parcelable) ((qt5) lh3Var.b).d();
-                bundle = bundle == null ? new Bundle() : new Bundle(bundle);
-                bundle.putParcelable("androidx.core.view.extra.INPUT_CONTENT_INFO", parcelable);
-            } catch (Exception e) {
-                Log.w("InputConnectionCompat", "Can't insert content from IME; requestPermission() failed", e);
-                return false;
-            }
-        }
-        qt5 qt5Var = (qt5) lh3Var.b;
-        ClipData clipData = new ClipData(qt5Var.getDescription(), new ClipData.Item(qt5Var.a()));
-        if (i2 >= 31) {
-            gw2Var = new fw2(clipData, 2);
-        } else {
-            hw2 hw2Var = new hw2();
-            hw2Var.b = clipData;
-            hw2Var.c = (byte) 2;
-            gw2Var = hw2Var;
-        }
-        gw2Var.c(qt5Var.c());
-        gw2Var.setExtras(bundle);
-        return fqf.j(vqVar, gw2Var.build()) == null;
-    }
-
-    @Override // r73
-    public final t73 createDataSource() {
-        return ((r73) ((tq9) this.b).b).createDataSource();
-    }
-
-    @Override // hb9
-    public final boolean f(int i, View view) {
-        return ((LanguageSelectActivity) this.b).m0(i, view);
-    }
-
-    @Override // yg2
-    public final void g() {
-        qj5 qj5Var = (qj5) this.b;
-        float progress = 1.0f - (qj5Var.w.getProgress() * 0.143f);
-        wf0 wf0Var = qj5Var.a;
-        wf0Var.setScaleX(progress);
-        wf0Var.setScaleY(progress);
-        qj5Var.invalidate();
-    }
-
-    @Override // kd1
-    public final long get() {
-        return ((oh8) ((b93) this.b).a).getCaptionsVideoPosition();
-    }
-
-    @Override // g35
-    public final int h() {
-        return ave.u0(ave.U6, ((i15) this.b).K0);
-    }
-
-    @Override // rz9
-    public final boolean k1(int i) {
-        byte b = this.a;
-        return true;
-    }
-
-    @Override // rz9
-    public final bm6 o0() {
-        byte b = this.a;
-        return null;
-    }
-
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 25:
-                ((r26) obj).m(exc);
-                break;
-            default:
-                ((ne6) obj).m(exc);
-                break;
-        }
-    }
-
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 24:
-                ((s26) obj2).a((String) obj);
-                break;
-            default:
-                sv3 sv3Var = (sv3) obj2;
-                List<IdentifiedLanguage> list = (List) obj;
-                ArrayList arrayList = new ArrayList();
-                if (list != null) {
-                    for (IdentifiedLanguage identifiedLanguage : list) {
-                        if (identifiedLanguage != null) {
-                            arrayList.add(new q26(identifiedLanguage.a, identifiedLanguage.b));
-                        }
-                    }
-                }
-                Collections.sort(arrayList, new m03((byte) 29));
-                String str = (String) sv3Var.b;
-                rjf rjfVar = (rjf) sv3Var.c;
-                int i = LocalTranslate.a;
-                byte b2 = 1;
-                String str2 = null;
-                float f = 0.0f;
-                try {
-                    StringBuilder sb = new StringBuilder();
-                    for (int i2 = 0; i2 < Math.min(3, arrayList.size()); i2++) {
-                        q26 q26Var = (q26) arrayList.get(i2);
-                        if (i2 > 0) {
-                            sb.append(", ");
-                        }
-                        sb.append(q26Var.a);
-                        sb.append(' ');
-                        sb.append(String.format(Locale.US, "%.2f", Float.valueOf(q26Var.b)));
-                    }
-                    qe4.b("LocalTranslate: detect [" + ((Object) sb) + "] len=" + str.length() + " \"" + (str.length() > 40 ? str.substring(0, 40) + "…" : str).replace('\n', ' ') + "\"");
-                    if (!arrayList.isEmpty()) {
-                        q26 q26Var2 = (q26) arrayList.get(0);
-                        float f2 = q26Var2.b;
-                        String str3 = q26Var2.a;
-                        if (f2 >= 0.5f) {
-                            if (!"und".equals(str3)) {
-                                try {
-                                    f = q26Var2.b;
-                                    str2 = str3;
-                                } catch (Exception e) {
-                                    e = e;
-                                    str2 = str3;
-                                    qe4.g(e, true);
-                                    pm.h3(new pu(rjfVar, str2, f, b2));
-                                }
-                            }
-                        }
-                    }
-                } catch (Exception e2) {
-                    e = e2;
-                }
-                pm.h3(new pu(rjfVar, str2, f, b2));
-        }
-    }
-
-    @Override // yff
-    public final void p() {
-        oh8 oh8Var = (oh8) this.b;
-        TextView textView = oh8Var.d1;
-        boolean a = oh8Var.j0.a();
-        ImageView imageView = oh8Var.a1;
-        imageView.animate().cancel();
-        imageView.animate().alpha(a ? 1.0f : 0.6f).translationY(0.0f).setDuration(150L).start();
-        imageView.setClickable(a);
-        textView.animate().cancel();
-        textView.animate().alpha(a ? 1.0f : 0.6f).translationY(0.0f).setDuration(150L).start();
-        textView.setClickable(a);
-    }
-
-    @Override // rz9
-    public final void p1(ArrayList arrayList) {
-        byte b = this.a;
-    }
-
-    @Override // te
-    public final void q(bf bfVar, int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 3:
-                ct1 ct1Var = (ct1) obj;
-                switch (ct1Var.k1) {
-                    case 0:
-                        wu1 wu1Var = (wu1) ct1Var.l1;
-                        wu1Var.getMessagesController().Q(wu1Var.getParentActivity(), wu1Var.e, wu1Var, new xc1((Object) ct1Var, (byte) 11));
-                        break;
-                    default:
-                        ig2 ig2Var = (ig2) ct1Var.l1;
-                        ig2Var.getMessagesController().Q(ig2Var.getParentActivity(), ig2Var.n, ig2Var, new xc1((Object) ct1Var, (byte) 28));
-                        break;
-                }
-            case 13:
-                ((ug5) obj).e0(true);
-                break;
-            case 18:
-                zw5 zw5Var = (zw5) obj;
-                bm6 bm6Var = zw5Var.Y1;
-                ArrayList arrayList = new ArrayList();
-                for (int i2 = 0; i2 < bm6Var.m(); i2++) {
-                    arrayList.add(gg7.w1(zw5Var.a).b2(Long.valueOf(bm6Var.j(i2))));
-                }
-                gg5 gg5Var = zw5Var.e2;
-                if (gg5Var != null) {
-                    gg5Var.g(0, arrayList);
-                }
-                zw5Var.dismiss();
-                break;
-            case 21:
-                ((ef8) obj).run();
-                break;
-            case 23:
-                ((b26) obj).a.O1.p();
-                break;
-            default:
-                String str = LaunchActivity.I1;
-                pm.g((StringBuilder) obj);
-                break;
-        }
-    }
-
-    @Override // rz9
-    public final void r(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 12:
-                kg5 kg5Var = (kg5) obj;
-                mg5 mg5Var = kg5Var.M;
-                mg5Var.B0(kg5Var.L);
-                if (kg5Var.h == null && !kg5Var.f.e() && kg5Var.b() == 0) {
-                    mg5Var.s.e(false, true);
-                }
-                kg5Var.f();
-                break;
-            default:
-                b32 b32Var = (b32) obj;
-                zw5 zw5Var = (zw5) b32Var.r;
-                zw5Var.E0(b32Var.f - 1);
-                if (b32Var.n == null && !((sz9) b32Var.h).e() && b32Var.b() <= 2) {
-                    zw5Var.s1.e(false, true);
-                }
-                b32Var.f();
-                break;
-        }
-    }
-
-    @Override // com.google.android.gms.tasks.Continuation
-    public final Object then(Task task) {
-        Exception exception;
-        hm2 hm2Var = (hm2) this.b;
-        hm2Var.getClass();
-        if (task.isSuccessful() || (exception = task.getException()) == null || TextUtils.isEmpty(exception.getMessage()) || !exception.getMessage().contains("FID_ALREADY_USED:")) {
-            return task;
-        }
-        Log.w("FirebaseMessaging", "FID_ALREADY_USED Detected. Retrying with FID cache clearing!");
-        ((zk4) ((al4) hm2Var.d)).c.N().delete();
-        return hm2Var.K();
-    }
-
-    public /* synthetic */ dz4(Object obj, byte b) {
+    public /* synthetic */ dz4(mz4 mz4Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = mz4Var;
     }
 
-    private final void c(ArrayList arrayList) {
-    }
-
-    private final void d(ArrayList arrayList) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        mz4 mz4Var = this.b;
+        switch (b) {
+            case 0:
+                String str = mz4Var.j2;
+                if (!TextUtils.isEmpty(str)) {
+                    t5e t5eVar = new t5e();
+                    t5eVar.q = str;
+                    t5eVar.limit = 50;
+                    mz4Var.k2 = ConnectionsManager.getInstance(mz4Var.a).sendRequest(t5eVar, new fx3(mz4Var, str, (byte) 9));
+                    break;
+                }
+                break;
+            case 1:
+                e eVar = mz4Var.q1;
+                if (eVar != null) {
+                    th0 th0Var = new th0();
+                    th0Var.a = true;
+                    eVar.showAsSheet(new PrivacyControlActivity(11, false), th0Var);
+                    break;
+                }
+                break;
+            case 2:
+                mz4Var.dismiss();
+                break;
+            default:
+                mz4Var.h2.O(false);
+                break;
+        }
     }
 }

@@ -3,7 +3,7 @@
 import android.view.TextureView;
 import org.telegram.messenger.video.VideoPlayerHolderBase;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class bx extends VideoPlayerHolderBase {
     public final /* synthetic */ byte a;
@@ -20,7 +20,7 @@ public final class bx extends VideoPlayerHolderBase {
             case 0:
                 return true;
             case 1:
-                return !((ql2) this.b).p.r0;
+                return !((uk2) this.b).p.r0;
             default:
                 return super.needRepeat();
         }
@@ -37,29 +37,29 @@ public final class bx extends VideoPlayerHolderBase {
                 if (!this.firstFrameRendered) {
                     this.firstFrameRendered = true;
                     cxVar.n.setAlpha(1.0f);
-                    wlc wlcVar = cxVar.P;
-                    if (wlcVar != null) {
-                        gm5 gm5Var = cxVar.a;
-                        bm6 bm6Var = gm5Var.H;
-                        long j = wlcVar.video_id;
-                        dx a = dx.a(gm5Var.x, cxVar);
+                    okc okcVar = cxVar.P;
+                    if (okcVar != null) {
+                        ik5 ik5Var = cxVar.a;
+                        xj6 xj6Var = ik5Var.H;
+                        long j = okcVar.video_id;
+                        dx a = dx.a(ik5Var.x, cxVar);
                         cxVar.c(a);
-                        bm6Var.k(j, a);
+                        xj6Var.k(j, a);
                         break;
                     }
                 }
                 break;
             case 1:
-                ql2 ql2Var = (ql2) obj;
-                ql2Var.f = true;
-                ql2Var.p.invalidate();
+                uk2 uk2Var = (uk2) obj;
+                uk2Var.f = true;
+                uk2Var.p.invalidate();
                 break;
             default:
-                sof sofVar = (sof) obj;
-                TextureView textureView = sofVar.R;
-                if (textureView != null && !sofVar.N) {
+                rof rofVar = (rof) obj;
+                TextureView textureView = rofVar.R;
+                if (textureView != null && !rofVar.N) {
                     textureView.setAlpha(0.0f);
-                    textureView.animate().alpha(1.0f).setListener(new msa(this, (byte) 28)).setDuration(200L);
+                    textureView.animate().alpha(1.0f).setListener(new qna(this, (byte) 28)).setDuration(200L);
                     break;
                 }
                 break;
@@ -70,8 +70,8 @@ public final class bx extends VideoPlayerHolderBase {
     public final void onStateChanged(boolean z, int i) {
         switch (this.a) {
             case 2:
-                sof sofVar = (sof) this.b;
-                bx bxVar = sofVar.P;
+                rof rofVar = (rof) this.b;
+                bx bxVar = rofVar.P;
                 if (bxVar != null) {
                     if (i != 4) {
                         if (i == 1) {
@@ -80,7 +80,7 @@ public final class bx extends VideoPlayerHolderBase {
                         }
                     } else {
                         bxVar.seekTo(0L);
-                        sofVar.P.play();
+                        rofVar.P.play();
                         break;
                     }
                 }
@@ -95,7 +95,7 @@ public final class bx extends VideoPlayerHolderBase {
     public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
         switch (this.a) {
             case 1:
-                pm.h3(new pl2(this, i, i2, i3, (byte) 0));
+                pm.h3(new tk2(this, i, i2, i3, (byte) 0));
                 break;
             default:
                 super.onVideoSizeChanged(i, i2, i3, f);

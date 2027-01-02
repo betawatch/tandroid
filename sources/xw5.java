@@ -1,32 +1,43 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class xw5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yw5 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public class xw5 extends jx5 {
+    public final boolean d;
 
-    public /* synthetic */ xw5(yw5 yw5Var, byte b) {
-        this.a = b;
-        this.b = yw5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xw5() {
+        super(true);
+        boolean z = true;
+        y(null);
+        Unsafe unsafe = iy.a;
+        long j = jx5.a;
+        kg2 kg2Var = (kg2) unsafe.getObjectVolatile(this, j);
+        lg2 lg2Var = kg2Var instanceof lg2 ? (lg2) kg2Var : null;
+        if (lg2Var != null) {
+            jx5 j2 = lg2Var.j();
+            while (!j2.s()) {
+                kg2 kg2Var2 = (kg2) iy.a.getObjectVolatile(j2, j);
+                lg2 lg2Var2 = kg2Var2 instanceof lg2 ? (lg2) kg2Var2 : null;
+                if (lg2Var2 != null) {
+                    j2 = lg2Var2.j();
+                }
+            }
+            this.d = z;
+        }
+        z = false;
+        this.d = z;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        yw5 yw5Var = this.b;
-        switch (b) {
-            case 0:
-                yw5Var.e.W1 = null;
-                yw5Var.requestLayout();
-                break;
-            default:
-                yw5Var.e.W1 = null;
-                yw5Var.a = false;
-                break;
-        }
+    @Override // jx5
+    public final boolean s() {
+        return this.d;
+    }
+
+    @Override // jx5
+    public final boolean t() {
+        return true;
     }
 }

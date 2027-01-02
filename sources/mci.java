@@ -1,71 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class mci {
-    public static gci a;
+import java.util.ArrayList;
 
-    public static String a(v61 v61Var) {
-        StringBuilder sb = new StringBuilder(v61Var.size());
-        for (int i = 0; i < v61Var.size(); i++) {
-            byte c = v61Var.c(i);
-            if (c == 34) {
-                sb.append("\\\"");
-            } else if (c == 39) {
-                sb.append("\\'");
-            } else if (c != 92) {
-                switch (c) {
-                    case 7:
-                        sb.append("\\a");
-                        break;
-                    case 8:
-                        sb.append("\\b");
-                        break;
-                    case 9:
-                        sb.append("\\t");
-                        break;
-                    case 10:
-                        sb.append("\\n");
-                        break;
-                    case 11:
-                        sb.append("\\v");
-                        break;
-                    case 12:
-                        sb.append("\\f");
-                        break;
-                    case 13:
-                        sb.append("\\r");
-                        break;
-                    default:
-                        if (c < 32 || c > 126) {
-                            sb.append('\\');
-                            sb.append((char) (((c >>> 6) & 3) + 48));
-                            sb.append((char) (((c >>> 3) & 7) + 48));
-                            sb.append((char) ((c & 7) + 48));
-                            break;
-                        } else {
-                            sb.append((char) c);
-                            break;
-                        }
-                        break;
-                }
-            } else {
-                sb.append("\\\\");
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public abstract class mci {
+    public static ArrayList a(ArrayList arrayList) {
+        ArrayList arrayList2 = new ArrayList(arrayList.size());
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            zdc zdcVar = (zdc) obj;
+            fec fecVar = zdcVar instanceof aec ? ((aec) zdcVar).media : null;
+            if (fecVar != null) {
+                arrayList2.add(fecVar);
             }
         }
-        return sb.toString();
+        return arrayList2;
     }
 
-    public static synchronized bbi b(q9i q9iVar) {
-        bbi bbiVar;
-        synchronized (mci.class) {
-            gci gciVar = a;
-            if (gciVar == null) {
-                gciVar = new gci((byte) 0);
-                a = gciVar;
-            }
-            bbiVar = (bbi) gciVar.c(q9iVar);
+    public static ArrayList b(ArrayList arrayList) {
+        ArrayList arrayList2 = new ArrayList(arrayList.size());
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            aec aecVar = new aec();
+            aecVar.media = (fec) obj;
+            arrayList2.add(aecVar);
         }
-        return bbiVar;
+        return arrayList2;
     }
 }

@@ -1,50 +1,190 @@
 // default package
 
-import android.opengl.GLES20;
-import java.io.Serializable;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.FloatBuffer;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import android.text.style.CharacterStyle;
+import android.view.ViewConfiguration;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final class y76 {
+    public static final ArrayList s = new ArrayList();
     public int a;
     public int b;
-    public int c;
-    public Serializable d;
-    public Comparable e = ByteBuffer.allocateDirect(2048).order(ByteOrder.nativeOrder());
-    public Comparable f;
+    public Paint c;
+    public Paint d;
+    public int e;
+    public int f;
+    public final CharacterStyle i;
+    public final float j;
+    public final float k;
+    public Rect m;
+    public float n;
+    public final long q;
+    public final ArrayList g = new ArrayList();
+    public int h = 0;
+    private final Path l = new Path();
+    public long o = -1;
+    public long p = -1;
+    public final boolean r = !a3i.e(360928);
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r1v0, types: [int[], java.io.Serializable] */
-    public y76() {
-        ?? r1 = new int[1];
-        this.d = r1;
-        int m = is9.m(is9.n(35633, "attribute vec4 aPosition;\nvarying vec2 vLocal;\nvoid main() {\n    gl_Position = aPosition;\n    vLocal = vec2(aPosition.x, -aPosition.y);\n}\n"), is9.n(35632, "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 vLocal;\nuniform sampler2D uRadii;\nuniform float uEdge;\nfloat shapeSample(sampler2D t, float k) {\n    vec2 rg = texture2D(t, vec2((k + 0.5) / 512.0, 0.5)).rg;\n    return (rg.r * 65280.0 + rg.g * 255.0) / 65535.0;\n}\nfloat shapeRadius(sampler2D t, vec2 p) {\n    float u = fract(atan(p.y, p.x) / 6.28318531 + 1.0);\n    float x = u * 512.0 - 0.5;\n    float i = floor(x);\n    float f = x - i;\n    float r0 = shapeSample(t, i - 1.0), r1 = shapeSample(t, i), r2 = shapeSample(t, i + 1.0), r3 = shapeSample(t, i + 2.0);\n    return 0.5 * (2.0 * r1 + (r2 - r0) * f + (2.0 * r0 - 5.0 * r1 + 4.0 * r2 - r3) * f * f + (3.0 * r1 - r0 - 3.0 * r2 + r3) * f * f * f);\n}\nvoid main() {\n    float r = shapeRadius(uRadii, vLocal);\n    float outside = smoothstep(r - uEdge, r + uEdge, length(vLocal));\n    if (outside <= 0.0) discard;\n    gl_FragColor = vec4(0.0, 0.0, 0.0, outside);\n}\n"));
-        this.a = m;
-        this.b = GLES20.glGetUniformLocation(m, "uRadii");
-        this.c = GLES20.glGetUniformLocation(m, "uEdge");
-        FloatBuffer m2 = c50.m(ByteBuffer.allocateDirect(32));
-        this.f = m2;
-        m2.put(new float[]{-1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f}).position(0);
-        GLES20.glGenTextures(1, r1, 0);
-        GLES20.glBindTexture(3553, r1[0]);
-        GLES20.glTexParameteri(3553, 10241, 9729);
-        GLES20.glTexParameteri(3553, 10240, 9729);
-        GLES20.glTexParameteri(3553, 10242, 10497);
-        GLES20.glTexParameteri(3553, 10243, 33071);
+    public y76(CharacterStyle characterStyle, ave aveVar, float f, float f2, int i) {
+        this.i = characterStyle;
+        d(eve.u0(eve.we, aveVar));
+        this.j = f;
+        this.k = f2;
+        this.q = (long) Math.min(ViewConfiguration.getTapTimeout() * 1.8f, ViewConfiguration.getLongPressTimeout() * 0.8f);
     }
 
-    public final void a(float[] fArr) {
-        ByteBuffer byteBuffer = (ByteBuffer) this.e;
-        byteBuffer.position(0);
-        for (int i = 0; i < 512; i++) {
-            int max = Math.max(0, Math.min(65535, Math.round(fArr[i] * 65535.0f)));
-            byteBuffer.put((byte) (max >> 8)).put((byte) (max & ws7.d4)).put((byte) 0).put((byte) -1);
+    /* JADX WARN: Multi-variable type inference failed */
+    public final boolean a(Canvas canvas) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        float f;
+        boolean z4 = this.r;
+        int M = z4 ? 0 : pm.M(4.0f);
+        boolean z5 = this.a != M;
+        if (this.c == null) {
+            Paint paint = new Paint(1);
+            this.c = paint;
+            paint.setStyle(Paint.Style.FILL_AND_STROKE);
+            this.c.setColor(this.b);
+            this.e = Color.alpha(this.b);
         }
-        byteBuffer.position(0);
-        GLES20.glBindTexture(3553, ((int[]) this.d)[0]);
-        GLES20.glTexImage2D(3553, 0, 6408, 512, 1, 0, 6408, 5121, (ByteBuffer) this.e);
+        if (this.d == null) {
+            Paint paint2 = new Paint(1);
+            this.d = paint2;
+            paint2.setStyle(Paint.Style.FILL_AND_STROKE);
+            this.d.setColor(this.b);
+            this.f = Color.alpha(this.b);
+        }
+        if (z5) {
+            this.a = M;
+            Paint paint3 = this.c;
+            if (M <= 0) {
+                paint3.setPathEffect(null);
+                this.d.setPathEffect(null);
+            } else {
+                paint3.setPathEffect(new CornerPathEffect(this.a));
+                this.d.setPathEffect(new CornerPathEffect(this.a));
+            }
+        }
+        Rect rect = this.m;
+        float f2 = this.k;
+        float f3 = this.j;
+        ArrayList arrayList = this.g;
+        if (rect != null || this.h <= 0) {
+            z = 0;
+            z2 = z4;
+            z3 = true;
+            f = f3;
+        } else {
+            n76 n76Var = (n76) arrayList.get(0);
+            RectF rectF = pm.P;
+            n76Var.computeBounds(rectF, false);
+            this.m = new Rect((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+            for (int i = 1; i < this.h; i++) {
+                n76 n76Var2 = (n76) arrayList.get(i);
+                RectF rectF2 = pm.P;
+                n76Var2.computeBounds(rectF2, false);
+                Rect rect2 = this.m;
+                rect2.left = Math.min(rect2.left, (int) rectF2.left);
+                Rect rect3 = this.m;
+                rect3.top = Math.min(rect3.top, (int) rectF2.top);
+                Rect rect4 = this.m;
+                rect4.right = Math.max(rect4.right, (int) rectF2.right);
+                Rect rect5 = this.m;
+                rect5.bottom = Math.max(rect5.bottom, (int) rectF2.bottom);
+            }
+            z = 0;
+            z2 = z4;
+            z3 = true;
+            f = f3;
+            this.n = (float) Math.sqrt(Math.max(Math.max(Math.pow(this.m.top - f2, 2.0d) + Math.pow(this.m.left - f3, 2.0d), Math.pow(this.m.top - f2, 2.0d) + Math.pow(this.m.right - f3, 2.0d)), Math.max(Math.pow(this.m.bottom - f2, 2.0d) + Math.pow(this.m.left - f3, 2.0d), Math.pow(this.m.bottom - f2, 2.0d) + Math.pow(this.m.right - f3, 2.0d))));
+        }
+        if (z2) {
+            for (int i2 = z; i2 < this.h; i2++) {
+                canvas.drawPath((Path) arrayList.get(i2), this.d);
+            }
+        } else {
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long j = this.o;
+            if (j < 0) {
+                this.o = elapsedRealtime;
+                j = elapsedRealtime;
+            }
+            float interpolation = q33.f.getInterpolation(Math.min(1.0f, (elapsedRealtime - j) / this.q));
+            float min = 1.0f - (this.p < 0 ? 0.0f : Math.min(1.0f, Math.max(0.0f, ((elapsedRealtime - 75) - r11) / 100.0f)));
+            this.c.setAlpha((int) (Math.min(1.0f, interpolation * 5.0f) * this.e * 0.2f * min));
+            this.c.setStrokeWidth(Math.min(1.0f, 0.0f) * pm.M(5.0f));
+            for (int i3 = z; i3 < this.h; i3++) {
+                ((n76) arrayList.get(i3)).a();
+                canvas.drawPath((Path) arrayList.get(i3), this.c);
+            }
+            this.d.setAlpha((int) (this.f * 0.8f * min));
+            this.d.setStrokeWidth(Math.min(1.0f, 0.0f) * pm.M(5.0f));
+            if (interpolation < 1.0f) {
+                float f4 = interpolation * this.n;
+                canvas.save();
+                this.l.reset();
+                this.l.addCircle(f, f2, f4, Path.Direction.CW);
+                canvas.clipPath(this.l);
+                for (int i4 = z; i4 < this.h; i4++) {
+                    canvas.drawPath((Path) arrayList.get(i4), this.d);
+                }
+                canvas.restore();
+            } else {
+                for (int i5 = z; i5 < this.h; i5++) {
+                    canvas.drawPath((Path) arrayList.get(i5), this.d);
+                }
+            }
+            if (interpolation < 1.0f || this.p >= 0) {
+                return z3;
+            }
+        }
+        return z;
+    }
+
+    public final n76 b() {
+        ArrayList arrayList = s;
+        n76 n76Var = !arrayList.isEmpty() ? (n76) arrayList.remove(0) : new n76(true);
+        n76Var.c = !this.r;
+        n76Var.reset();
+        ArrayList arrayList2 = this.g;
+        arrayList2.add(n76Var);
+        this.h = arrayList2.size();
+        return n76Var;
+    }
+
+    public final void c() {
+        ArrayList arrayList = this.g;
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        s.addAll(arrayList);
+        arrayList.clear();
+        this.h = 0;
+    }
+
+    public final void d(int i) {
+        this.b = i;
+        Paint paint = this.c;
+        if (paint != null) {
+            paint.setColor(i);
+            this.e = Color.alpha(i);
+        }
+        Paint paint2 = this.d;
+        if (paint2 != null) {
+            paint2.setColor(i);
+            this.f = Color.alpha(i);
+        }
     }
 }

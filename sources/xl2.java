@@ -1,37 +1,102 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.MotionEvent;
 import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class xl2 extends zef {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class xl2 extends View {
+    public final Paint a;
+    public final Paint b;
+    public float c;
+    public final /* synthetic */ gm2 d;
 
-    static {
-        zef.h(new xl2());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xl2(gm2 gm2Var, Context context) {
+        super(context);
+        this.d = gm2Var;
+        this.a = new Paint(1);
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.FILL_AND_STROKE);
+        paint.setStrokeWidth(pm.M(3.0f));
     }
 
-    @Override // zef
-    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
-        view.requestLayout();
+    public final void a() {
+        this.a.setShader(new LinearGradient(0.0f, 0.0f, getWidth(), 0.0f, new int[]{0, this.d.o1}, (float[]) null, Shader.TileMode.CLAMP));
     }
 
-    @Override // zef
-    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
-        yl2 yl2Var = new yl2(context, wueVar, (byte) 0);
-        yl2Var.setIsSingleCell(true);
-        yl2Var.setViewType(35);
-        return yl2Var;
+    public final void b(float f) {
+        float M = pm.M(6.0f);
+        float a = s3i.a(((f - M) + (pm.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
+        this.c = a;
+        gm2 gm2Var = this.d;
+        gm2Var.A0(im2.p(gm2Var.o1, (int) (a * 255.0f)), 1);
+        invalidate();
     }
 
-    @Override // zef
-    public final boolean e(aff affVar, aff affVar2) {
-        return affVar.d == affVar2.d;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Path path;
+        Path path2;
+        Path path3;
+        super.onDraw(canvas);
+        float height = getHeight() / 2.0f;
+        float M = pm.M(6.0f);
+        RectF rectF = pm.P;
+        float f = height - M;
+        float f2 = height + M;
+        rectF.set(M, f, getWidth() - M, f2);
+        canvas.save();
+        gm2 gm2Var = this.d;
+        path = gm2Var.n1;
+        path.rewind();
+        path2 = gm2Var.n1;
+        path2.addRoundRect(rectF, pm.M(16.0f), pm.M(16.0f), Path.Direction.CW);
+        path3 = gm2Var.n1;
+        canvas.clipPath(path3);
+        sy7.I1(canvas, rectF, pm.M(6.0f));
+        canvas.restore();
+        rectF.set(M, f, getWidth() - M, f2);
+        canvas.drawRoundRect(rectF, pm.M(16.0f), pm.M(16.0f), this.a);
+        float M2 = pm.M(13.0f);
+        Paint paint = this.b;
+        float strokeWidth = M2 - (paint.getStrokeWidth() / 2.0f);
+        float max = Math.max(M + strokeWidth, (((getWidth() - (2.0f * M)) * this.c) + M) - strokeWidth);
+        canvas.drawCircle(max, height, M2, paint);
+        sy7.J1(max, height, strokeWidth, im2.p(gm2Var.o1, (int) (this.c * 255.0f)), canvas);
     }
 
-    @Override // zef
-    public final boolean f() {
-        return false;
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        a();
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked != 0) {
+            if (actionMasked == 1) {
+                b(motionEvent.getX());
+                getParent().requestDisallowInterceptTouchEvent(false);
+            } else if (actionMasked != 2) {
+                if (actionMasked == 3) {
+                    getParent().requestDisallowInterceptTouchEvent(false);
+                }
+            }
+            return true;
+        }
+        getParent().requestDisallowInterceptTouchEvent(true);
+        b(motionEvent.getX());
+        return true;
     }
 }

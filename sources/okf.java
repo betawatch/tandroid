@@ -1,32 +1,39 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnum;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class okf implements zjf {
+public final /* synthetic */ class okf implements xjf {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ InputSerializedData b;
+    public final /* synthetic */ OutputSerializedData b;
 
-    public /* synthetic */ okf(InputSerializedData inputSerializedData, byte b) {
+    public /* synthetic */ okf(OutputSerializedData outputSerializedData, byte b) {
         this.a = b;
-        this.b = inputSerializedData;
+        this.b = outputSerializedData;
     }
 
-    @Override // zjf
-    public final Object a(Object obj) {
+    @Override // xjf
+    public final void a(Object obj) {
         byte b = this.a;
-        InputSerializedData inputSerializedData = this.b;
-        boolean booleanValue = ((Boolean) obj).booleanValue();
+        OutputSerializedData outputSerializedData = this.b;
         switch (b) {
             case 0:
-                return Long.valueOf(inputSerializedData.readInt64(booleanValue));
+                outputSerializedData.writeString((String) obj);
+                break;
             case 1:
-                return Integer.valueOf(inputSerializedData.readInt32(booleanValue));
+                outputSerializedData.writeInt64(((Long) obj).longValue());
+                break;
             case 2:
-                return inputSerializedData.readString(booleanValue);
+                outputSerializedData.writeInt32(((Integer) obj).intValue());
+                break;
+            case 3:
+                ((TLEnum) obj).serializeToStream(outputSerializedData);
+                break;
             default:
-                return inputSerializedData.readByteArray(booleanValue);
+                outputSerializedData.writeByteArray((byte[]) obj);
+                break;
         }
     }
 }

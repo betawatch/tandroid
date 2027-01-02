@@ -1,45 +1,35 @@
 // default package
 
-import android.app.Dialog;
-import android.view.View;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class mh3 extends cyh {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ mr4 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mh3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dk3 b;
+    public final /* synthetic */ efb c;
+    public final /* synthetic */ LaunchActivity d;
 
-    public mh3(nh3 nh3Var, mh3 mh3Var) {
-        this.b = nh3Var;
+    public /* synthetic */ mh3(dk3 dk3Var, efb efbVar, LaunchActivity launchActivity, byte b) {
+        this.a = b;
+        this.b = dk3Var;
+        this.c = efbVar;
+        this.d = launchActivity;
     }
 
-    @Override // cyh
-    public final View b(int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        mr4 mr4Var = this.b;
+        LaunchActivity launchActivity = this.d;
+        efb efbVar = this.c;
+        dk3 dk3Var = this.b;
         switch (b) {
             case 0:
-                Dialog dialog = ((nh3) mr4Var).z0;
-                if (dialog != null) {
-                    return dialog.findViewById(i);
-                }
-                return null;
+                dk3Var.l4(efbVar, launchActivity);
+                break;
             default:
-                throw new IllegalStateException("Fragment " + mr4Var + " does not have a view");
+                dk3Var.j4(efbVar, launchActivity);
+                break;
         }
-    }
-
-    @Override // cyh
-    public final boolean c() {
-        switch (this.a) {
-            case 0:
-                return ((nh3) this.b).D0;
-            default:
-                return false;
-        }
-    }
-
-    public mh3(mr4 mr4Var) {
-        this.b = mr4Var;
     }
 }

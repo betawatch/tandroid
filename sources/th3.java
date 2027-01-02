@@ -1,34 +1,82 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class th3 extends FrameLayout {
-    public e a;
-    public FrameLayout b;
-    public FrameLayout c;
-    public rb9 d;
-    public u98 e;
-    public int f;
-    public final /* synthetic */ uh3 h;
+public final /* synthetic */ class th3 implements View.OnLongClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dk3 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public th3(uh3 uh3Var, Context context) {
-        super(context);
-        this.h = uh3Var;
+    public /* synthetic */ th3(dk3 dk3Var, byte b) {
+        this.a = b;
+        this.b = dk3Var;
     }
 
-    @Override // android.view.View
-    public final void setTranslationX(float f) {
-        th3 th3Var;
-        super.setTranslationX(f);
-        uh3 uh3Var = this.h;
-        th3[] th3VarArr = uh3Var.f;
-        if (uh3Var.n && (th3Var = th3VarArr[0]) == this) {
-            uh3Var.e.j(Math.abs(th3Var.getTranslationX()) / th3VarArr[0].getMeasuredWidth(), th3VarArr[1].f);
+    @Override // android.view.View.OnLongClickListener
+    public final boolean onLongClick(View view) {
+        byte b = this.a;
+        dk3 dk3Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = dk3Var.N2;
+                if (dk3Var.getParentActivity() == null) {
+                    break;
+                } else {
+                    boolean z = !arrayList.isEmpty();
+                    boolean z2 = true;
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        long longValue = ((Long) arrayList.get(i)).longValue();
+                        if (z && longValue != dk3Var.getUserConfig().e()) {
+                            z = false;
+                        }
+                        if (pth.B(longValue)) {
+                            z2 = false;
+                        }
+                        jlb O0 = dk3Var.getMessagesController().O0(Long.valueOf(-longValue));
+                        if (O0 != null && !lc2.B(O0)) {
+                            z2 = false;
+                        }
+                    }
+                    boolean z3 = dk3Var.G3() && dk3Var.N2();
+                    if (z3) {
+                        ArrayList arrayList2 = dk3Var.I2;
+                        int size = arrayList2.size();
+                        int i2 = 0;
+                        while (true) {
+                            if (i2 < size) {
+                                Object obj = arrayList2.get(i2);
+                                i2++;
+                                if (((vp6) obj).b()) {
+                                    z3 = false;
+                                }
+                            }
+                        }
+                    }
+                    ArrayList arrayList3 = dk3Var.I2;
+                    boolean z4 = arrayList3 != null && arrayList3.size() > 1;
+                    uv5 K = uv5.K(dk3Var, view);
+                    K.l(R.drawable.msg_sendfile, md6.M0(z4 ? 2131745158 : 2131745159, null), new ih3(dk3Var, (byte) 22), z3);
+                    K.b(R.drawable.input_notify_off, md6.M0(2131745106, null), new ih3(dk3Var, (byte) 23), false);
+                    K.l(R.drawable.msg_calendar2, md6.M0(z ? 2131745037 : 2131745388, null), new xhf(dk3Var, z, (byte) 15), z2);
+                    K.c0();
+                    break;
+                }
+                break;
+            case 1:
+                dk3 dk3Var2 = this.b;
+                dk3Var2.S4(dk3Var2.N2, jq7.o1, true, true, null);
+                break;
+            case 2:
+                dk3Var.M4(view);
+                break;
+            default:
+                dk3Var.getContactsController().B();
+                dk3Var.o5();
+                break;
         }
+        return true;
     }
 }

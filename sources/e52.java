@@ -1,65 +1,63 @@
 // default package
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.util.Property;
 import android.view.View;
-import java.util.ArrayList;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.camera.CameraView;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e52 implements au2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ boolean c;
+public final class e52 implements CameraView.CameraViewDelegate {
+    public final /* synthetic */ ChatAttachAlertPhotoLayout a;
 
-    public /* synthetic */ e52(Object obj, boolean z, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = z;
+    public e52(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
+        this.a = chatAttachAlertPhotoLayout;
     }
 
-    @Override // au2
-    public final void accept(Object obj) {
-        byte b = this.a;
-        boolean z = false;
-        boolean z2 = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj2;
-                View view = (View) obj;
-                boolean z3 = ChatAttachAlertPhotoLayout.T1;
-                if (view instanceof id8) {
-                    id8 id8Var = (id8) view;
-                    ds6 photoEntry = id8Var.getPhotoEntry();
-                    if (photoEntry != null && arrayList.contains(Integer.valueOf(photoEntry.C)) && z2) {
-                        z = true;
-                    }
-                    id8Var.setHasSpoiler(z);
-                    break;
-                }
-                break;
-            case 1:
-                ArrayList arrayList2 = (ArrayList) obj2;
-                View view2 = (View) obj;
-                boolean z4 = ChatAttachAlertPhotoLayout.T1;
-                if (view2 instanceof id8) {
-                    id8 id8Var2 = (id8) view2;
-                    ds6 photoEntry2 = id8Var2.getPhotoEntry();
-                    if (photoEntry2 != null && arrayList2.contains(Integer.valueOf(photoEntry2.C)) && z2) {
-                        z = true;
-                    }
-                    id8Var2.setHighQuality(z);
-                    break;
-                }
-                break;
-            default:
-                Float f = (Float) obj;
-                z21 z21Var = ((u21) obj2).b.q;
-                if (z21Var != null && !z2) {
-                    z21Var.b(r4.e.getHeight() - f.floatValue());
-                    break;
-                }
-                break;
+    @Override // org.telegram.messenger.camera.CameraView.CameraViewDelegate
+    public final void onCameraInit() {
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.a;
+        ImageView imageView = chatAttachAlertPhotoLayout.G0;
+        ImageView[] imageViewArr = chatAttachAlertPhotoLayout.k0;
+        k52 k52Var = chatAttachAlertPhotoLayout.h0;
+        if (k52Var == null || k52Var.getCameraSession() == null) {
+            return;
         }
+        String currentFlashMode = chatAttachAlertPhotoLayout.h0.getCameraSession().getCurrentFlashMode();
+        String nextFlashMode = chatAttachAlertPhotoLayout.h0.getCameraSession().getNextFlashMode();
+        if (currentFlashMode == null || nextFlashMode == null) {
+            return;
+        }
+        if (currentFlashMode.equals(nextFlashMode)) {
+            for (int i = 0; i < 2; i++) {
+                imageViewArr[i].setVisibility(4);
+                imageViewArr[i].setAlpha(0.0f);
+                imageViewArr[i].setTranslationY(0.0f);
+            }
+        } else {
+            ChatAttachAlertPhotoLayout.N0(imageViewArr[0], chatAttachAlertPhotoLayout.h0.getCameraSession().getCurrentFlashMode());
+            int i2 = 0;
+            while (i2 < 2) {
+                imageViewArr[i2].setVisibility(i2 == 0 ? 0 : 4);
+                imageViewArr[i2].setAlpha((i2 == 0 && chatAttachAlertPhotoLayout.q0) ? 1.0f : 0.0f);
+                imageViewArr[i2].setTranslationY(0.0f);
+                i2++;
+            }
+        }
+        imageView.setImageResource(chatAttachAlertPhotoLayout.h0.isFrontface() ? R.drawable.camera_revert1 : R.drawable.camera_revert2);
+        imageView.setVisibility(chatAttachAlertPhotoLayout.h0.hasFrontFaceCamera() ? 0 : 4);
+        if (chatAttachAlertPhotoLayout.q0) {
+            return;
+        }
+        AnimatorSet animatorSet = new AnimatorSet();
+        chatAttachAlertPhotoLayout.g0 = animatorSet;
+        animatorSet.playTogether(ObjectAnimator.ofFloat(chatAttachAlertPhotoLayout.h0, (Property<k52, Float>) View.ALPHA, 0.0f, 1.0f));
+        chatAttachAlertPhotoLayout.g0.setDuration(180L);
+        chatAttachAlertPhotoLayout.g0.addListener(new cz0(this, (byte) 20));
+        chatAttachAlertPhotoLayout.g0.start();
     }
 }

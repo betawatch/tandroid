@@ -1,116 +1,103 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-import android.widget.FrameLayout;
+import android.content.SharedPreferences;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.Map;
+import java.util.Set;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class gha extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bia b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class gha {
+    public final e73 a;
+    public final hha b;
+    public final Context c;
+    public final String d;
+    public final neb e;
+    public final LinkedHashSet f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ gha(bia biaVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = biaVar;
+    public gha(Context context, String str, Set set, e73 e73Var, hha hhaVar) {
+        set.getClass();
+        gm8 gm8Var = new gm8((byte) 1, context, str);
+        this.a = e73Var;
+        this.b = hhaVar;
+        this.c = context;
+        this.d = str;
+        this.e = new neb(gm8Var);
+        this.f = set == jha.a ? null : new LinkedHashSet(set);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                bia biaVar = this.b;
-                cn0 cn0Var = biaVar.Q2;
-                cn0Var.setBounds(0, (int) biaVar.o2, getMeasuredWidth(), getMeasuredHeight());
-                cn0Var.draw(canvas);
-                canvas.save();
-                canvas.clipRect(0.0f, biaVar.o2, getMeasuredWidth(), getMeasuredHeight());
-                super.dispatchDraw(canvas);
-                canvas.restore();
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                bia biaVar = this.b;
-                gha ghaVar = biaVar.l1;
-                float f = biaVar.p2;
-                if (f != 0.0f && f != ghaVar.getTop() + biaVar.p2) {
-                    ValueAnimator valueAnimator = biaVar.q2;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                    }
-                    float top = biaVar.p2 - (ghaVar.getTop() + biaVar.o2);
-                    biaVar.o2 = top;
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(top, 0.0f);
-                    biaVar.q2 = ofFloat;
-                    ofFloat.addUpdateListener(new f2a(this, (byte) 9));
-                    biaVar.q2.setInterpolator(t43.f);
-                    biaVar.q2.setDuration(200L);
-                    biaVar.q2.start();
-                    biaVar.p2 = 0.0f;
-                }
-                biaVar.M1[1].setTranslationY((-(ghaVar.getMeasuredHeight() - pm.M(48.0f))) + biaVar.o2 + biaVar.n2 + ((1.0f - getAlpha()) * (ghaVar.getMeasuredHeight() - pm.M(48.0f))));
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.a) {
-            case 1:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(rf6.G(this.b.O1.m(), "AccDescrShareInChats", new Object[0]));
-                accessibilityNodeInfo.setClassName(Button.class.getName());
-                accessibilityNodeInfo.setLongClickable(true);
-                accessibilityNodeInfo.setClickable(true);
-                break;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        switch (this.a) {
-            case 0:
-                super.setAlpha(f);
-                invalidate();
-                break;
-            default:
-                super.setAlpha(f);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        switch (this.a) {
-            case 0:
-                super.setVisibility(i);
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0063, code lost:
+    
+        if (r4.isEmpty() == false) goto L35;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:12:0x0048  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x004b  */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x002e  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x001f  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object a(Object obj, jw2 jw2Var) {
+        fha fhaVar;
+        Object obj2;
+        int i;
+        if (jw2Var instanceof fha) {
+            fhaVar = (fha) jw2Var;
+            int i2 = fhaVar.d;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                fhaVar.d = i2 - TLObject.FLAG_31;
+                obj2 = fhaVar.b;
+                i = fhaVar.d;
+                boolean z = true;
                 if (i != 0) {
-                    this.b.M1[1].setTranslationY(0.0f);
-                    break;
+                    d8i.b(obj2);
+                    fhaVar.a = this;
+                    fhaVar.d = 1;
+                    obj2 = this.a.invoke(obj, fhaVar);
+                    dx2 dx2Var = dx2.a;
+                    if (obj2 == dx2Var) {
+                        return dx2Var;
+                    }
+                } else {
+                    if (i != 1) {
+                        fce.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    this = fhaVar.a;
+                    d8i.b(obj2);
                 }
-                break;
-            default:
-                super.setVisibility(i);
-                break;
+                if (((Boolean) obj2).booleanValue()) {
+                    return Boolean.FALSE;
+                }
+                LinkedHashSet linkedHashSet = this.f;
+                neb nebVar = this.e;
+                if (linkedHashSet != null) {
+                    SharedPreferences sharedPreferences = (SharedPreferences) nebVar.getValue();
+                    if (!linkedHashSet.isEmpty()) {
+                        Iterator it = linkedHashSet.iterator();
+                        while (it.hasNext()) {
+                            if (sharedPreferences.contains((String) it.next())) {
+                                break;
+                            }
+                        }
+                    }
+                    z = false;
+                    return Boolean.valueOf(z);
+                }
+                Map<String, ?> all = ((SharedPreferences) nebVar.getValue()).getAll();
+                all.getClass();
+            }
+        }
+        fhaVar = new fha(this, jw2Var);
+        obj2 = fhaVar.b;
+        i = fhaVar.d;
+        boolean z2 = true;
+        if (i != 0) {
+        }
+        if (((Boolean) obj2).booleanValue()) {
         }
     }
 }

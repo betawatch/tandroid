@@ -1,235 +1,226 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_keyboard;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PathMeasure;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class do9 extends bo9 {
-    public final co9[] c0;
-    public final int d0;
-    public int e0;
-    public co9 f0;
-    public co9 g0;
-    public final kj2 h0;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class do9 extends FrameLayout {
+    public float H;
+    public final Paint a;
+    public final pa5 b;
+    public final RectF c;
+    public float d;
+    public float e;
+    public float f;
+    public final Paint h;
+    public float n;
+    public boolean r;
+    public float[] s;
+    private final Path w;
+    public final PathMeasure x;
+    private final Path y;
 
-    public do9(fp9 fp9Var, Rect rect, int i, hkc hkcVar) {
-        super(fp9Var, rect, i);
-        this.e0 = -1;
-        this.h0 = new kj2(new fx6((Object) this, (byte) 22));
-        this.c0 = new co9[hkcVar.buttons.size()];
-        int size = hkcVar.buttons.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            co9[] co9VarArr = this.c0;
-            TL_keyboard.PageButton pageButton = hkcVar.buttons.get(i2);
-            co9VarArr[i2] = new co9(fp9Var, i, fp9Var.l(pageButton.text, fp9.Q(16, 13)), pageButton, pageButton.type, pageButton.style, jvd.c(pageButton, TL_keyboard.TL_inlineButtonTypeDisabled.class), false, false, false, false, null, new jj9(this, (byte) 5));
-        }
-        if (hkcVar.align_left) {
-            this.d0 = 1;
-        } else if (hkcVar.align_center) {
-            this.d0 = 3;
-        } else if (hkcVar.align_right) {
-            this.d0 = 2;
-        } else {
-            this.d0 = 4;
-        }
-        l0(k0());
+    public do9(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        pa5 pa5Var = new pa5(this, (byte) 2);
+        this.b = pa5Var;
+        this.c = new RectF();
+        this.f = 1.0f;
+        Paint paint2 = new Paint(1);
+        this.h = paint2;
+        this.w = new Path();
+        this.x = new PathMeasure();
+        this.y = new Path();
+        this.H = 1.0f;
+        a(paint, 0.2f);
+        a(pa5Var, 1.0f);
+        paint2.setStyle(Paint.Style.STROKE);
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+        paint2.setStrokeWidth(pm.O(1.5f) + pm.M(4.0f));
+        setWillNotDraw(false);
     }
 
-    @Override // bo9
-    public final int J() {
-        co9[] co9VarArr = this.c0;
-        int M = co9VarArr.length == 0 ? pm.M(this.a.M + 18) : co9VarArr[0].c();
-        Rect rect = this.b;
-        return pm.M(4.333f) + rect.top + M + rect.bottom;
+    public static void a(Paint paint, float f) {
+        paint.setColor(-1);
+        paint.setAlpha(Math.round(f * 255.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(pm.M(4.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
     }
 
-    @Override // bo9
-    public final int L() {
-        Rect rect = this.b;
-        return k0() + rect.left + rect.right;
-    }
-
-    @Override // bo9
-    public final boolean Q() {
-        return this.g0 != null;
-    }
-
-    @Override // bo9
-    public final void U() {
-        for (co9 co9Var : this.c0) {
-            co9Var.a.k(this.b0);
-        }
-    }
-
-    @Override // bo9
-    public final void W() {
-        for (co9 co9Var : this.c0) {
-            co9Var.a.h(this.b0);
-        }
-    }
-
-    @Override // bo9
-    public final boolean Z(MotionEvent motionEvent) {
-        View view = this.b0;
-        if (view == null) {
-            return false;
-        }
-        return this.h0.a(view, motionEvent);
-    }
-
-    public final co9 j0(float f, float f2) {
-        n0();
-        co9[] co9VarArr = this.c0;
-        int M = co9VarArr.length == 0 ? pm.M(this.a.M + 18) : co9VarArr[0].c();
-        float J = (J() - M) / 2.0f;
-        if (f2 < J || f2 > J + M) {
-            return null;
-        }
-        for (co9 co9Var : co9VarArr) {
-            if (f >= co9Var.d && f <= r1 + co9Var.e) {
-                return co9Var;
-            }
-        }
-        return null;
-    }
-
-    public final int k0() {
-        co9[] co9VarArr = this.c0;
-        int length = co9VarArr.length;
-        if (length == 0) {
-            return 0;
-        }
-        int M = (length - 1) * pm.M(7.0f);
-        for (co9 co9Var : co9VarArr) {
-            M += co9Var.h();
-        }
-        return Math.min(this.c, M);
-    }
-
-    public final void l0(int i) {
-        boolean z;
-        int i2;
-        int i3;
-        int i4;
-        this.e0 = i;
-        co9[] co9VarArr = this.c0;
-        int length = co9VarArr.length;
-        if (length != 0) {
-            int M = pm.M(7.0f);
-            int i5 = (length - 1) * M;
-            int max = Math.max(0, i - i5);
-            int i6 = 0;
-            for (co9 co9Var : co9VarArr) {
-                int h = co9Var.h();
-                co9Var.e = h;
-                i6 += h;
-            }
-            int i7 = this.d0;
-            if (i6 > max) {
-                int i8 = 0;
-                for (co9 co9Var2 : co9VarArr) {
-                    i8 += co9Var2.e - co9Var2.e();
+    public final void b(Canvas canvas) {
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float min = (Math.min(getWidth(), getHeight()) / 2.0f) - this.e;
+        float M = pm.M(20.0f) + min + pm.M(2.0f);
+        float degrees = (float) Math.toDegrees(pm.M(120.0f) / M);
+        float max = Math.max(0.0f, Math.min(1.0f, this.f)) * degrees;
+        if (max > 0.01f) {
+            float[] fArr = this.s;
+            pa5 pa5Var = this.b;
+            Paint paint = this.a;
+            Paint paint2 = this.h;
+            if (fArr == null) {
+                RectF rectF = this.c;
+                rectF.set(width - M, height - M, width + M, height + M);
+                int alpha = pa5Var.getAlpha();
+                paint2.setColor(-16777216);
+                paint2.setAlpha(this.r ? 0 : Math.round(alpha * 0.06f));
+                float f = max / 2.0f;
+                float f2 = f + 90.0f;
+                float f3 = -max;
+                canvas.drawArc(rectF, f2, f3, false, paint2);
+                paint.setAlpha(Math.round(((this.r ? 0.3f : 0.25f) - (this.n * 0.1f)) * alpha));
+                canvas.drawArc(rectF, f2, f3, false, paint);
+                float f4 = this.d * degrees;
+                float f5 = (degrees / 2.0f) + 90.0f;
+                float min2 = Math.min(f2, f5);
+                float max2 = min2 - Math.max(90.0f - f, f5 - f4);
+                if (max2 > 0.01f) {
+                    canvas.drawArc(rectF, min2, -max2, false, pa5Var);
+                    return;
                 }
-                if (i8 <= 0) {
-                    for (co9 co9Var3 : co9VarArr) {
-                        co9Var3.e = co9Var3.e();
-                    }
+                return;
+            }
+            float M2 = pm.M(2.0f) + pm.M(20.0f);
+            float f6 = degrees / 2.0f;
+            float f7 = f6 + 90.0f;
+            float f8 = 90.0f - f6;
+            this.w.rewind();
+            int i = 0;
+            while (i <= 48) {
+                float f9 = width;
+                float f10 = tm6.f(f8 - f7, i, 48.0f, f7);
+                float f11 = height;
+                float f12 = min;
+                double radians = Math.toRadians(f10);
+                int length = fArr.length;
+                float f13 = length * ((((f10 % 360.0f) + 360.0f) % 360.0f) / 360.0f);
+                int i2 = (int) f13;
+                int i3 = i2 % length;
+                int i4 = (i3 + 1) % length;
+                float f14 = fArr[i3];
+                float f15 = ((((fArr[i4] - f14) * (f13 - i2)) + f14) * f12) + M2;
+                float cos = (((float) Math.cos(radians)) * f15) + f9;
+                float sin = (((float) Math.sin(radians)) * f15) + f11;
+                Path path = this.w;
+                if (i == 0) {
+                    path.moveTo(cos, sin);
                 } else {
-                    int min = Math.min(i6 - max, i8);
-                    int i9 = 0;
-                    int i10 = 0;
-                    while (i9 < co9VarArr.length) {
-                        co9 co9Var4 = co9VarArr[i9];
-                        int e = co9Var4.e - co9Var4.e();
-                        if (i9 == co9VarArr.length - 1) {
-                            i4 = min - i10;
-                            i3 = i9;
-                        } else {
-                            i3 = i9;
-                            i4 = (int) ((min * e) / i8);
-                        }
-                        int min2 = Math.min(i4, e);
-                        co9Var4.e -= min2;
-                        i10 += min2;
-                        i9 = i3 + 1;
-                    }
+                    path.lineTo(cos, sin);
                 }
-            } else if (i7 == 4) {
-                boolean[] zArr = new boolean[co9VarArr.length];
-                int length2 = co9VarArr.length;
-                for (boolean z2 = true; z2 && length2 > 0; z2 = z) {
-                    int i11 = max / length2;
-                    z = false;
-                    for (int i12 = 0; i12 < co9VarArr.length; i12++) {
-                        if (!zArr[i12] && (i2 = co9VarArr[i12].e) > i11) {
-                            zArr[i12] = true;
-                            max -= i2;
-                            length2--;
-                            z = true;
-                        }
-                    }
-                }
-                if (length2 > 0) {
-                    int i13 = max / length2;
-                    int i14 = max - (length2 * i13);
-                    for (int i15 = 0; i15 < co9VarArr.length; i15++) {
-                        if (!zArr[i15]) {
-                            int i16 = i14 - 1;
-                            co9VarArr[i15].e = (i14 > 0 ? 1 : 0) + i13;
-                            i14 = i16;
-                        }
-                    }
-                }
+                i++;
+                height = f11;
+                min = f12;
+                width = f9;
             }
-            for (co9 co9Var5 : co9VarArr) {
-                i5 += co9Var5.e;
-            }
-            int F = qp8.F(i7);
-            int i17 = F != 1 ? F != 2 ? 0 : (i - i5) / 2 : i - i5;
-            for (co9 co9Var6 : co9VarArr) {
-                co9Var6.d = i17;
-                i17 += co9Var6.e + M;
+            Path path2 = this.w;
+            PathMeasure pathMeasure = this.x;
+            pathMeasure.setPath(path2, false);
+            float length2 = pathMeasure.getLength();
+            float f16 = (max * 0.5f) / degrees;
+            float f17 = 0.5f - f16;
+            float f18 = f16 + 0.5f;
+            int alpha2 = pa5Var.getAlpha();
+            this.y.rewind();
+            float f19 = length2 * f17;
+            pathMeasure.getSegment(f19, length2 * f18, this.y, true);
+            paint2.setColor(-16777216);
+            paint2.setAlpha(this.r ? 0 : Math.round(alpha2 * 0.06f));
+            canvas.drawPath(this.y, paint2);
+            paint.setAlpha(Math.round(((this.r ? 0.3f : 0.25f) - (this.n * 0.1f)) * alpha2));
+            canvas.drawPath(this.y, paint);
+            float min3 = Math.min(f18, Math.max(f17, this.d));
+            if (min3 > f17) {
+                this.y.rewind();
+                pathMeasure.getSegment(f19, length2 * min3, this.y, true);
+                canvas.drawPath(this.y, pa5Var);
             }
         }
     }
 
-    public final void m0(co9 co9Var) {
-        co9 co9Var2 = this.f0;
-        if (co9Var2 != co9Var) {
-            if (co9Var2 != null) {
-                co9Var2.m(false);
-            }
-            this.f0 = co9Var;
-            if (co9Var != null) {
-                co9Var.m(true);
-            }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        float f = this.H;
+        if (f <= 0.004f) {
+            return;
         }
+        if (f >= 1.0f) {
+            b(canvas);
+            return;
+        }
+        int saveLayerAlpha = canvas.saveLayerAlpha(0.0f, getHeight() / 2.0f, getWidth(), getHeight(), Math.round(this.H * 255.0f));
+        b(canvas);
+        canvas.restoreToCount(saveLayerAlpha);
     }
 
-    public final void n0() {
-        fp9 fp9Var = this.a;
-        int i = fp9Var.C;
-        int i2 = fp9Var.S;
-        int i3 = ((i + i2) + fp9Var.T) - (i2 << 1);
-        Rect rect = this.b;
-        int max = Math.max(0, (i3 - rect.left) - rect.right);
-        if (this.e0 != max) {
-            l0(max);
-        }
+    public Paint getPaint() {
+        return this.b;
     }
 
-    @Override // bo9
-    public final void r(Canvas canvas) {
-        n0();
-        for (co9 co9Var : this.c0) {
-            canvas.save();
-            canvas.translate(co9Var.d, Math.round((J() - co9Var.c()) / 2.0f));
-            co9Var.a(canvas);
-            canvas.restore();
+    public void setArcFade(float f) {
+        if (this.H == f) {
+            return;
         }
+        this.H = f;
+        invalidate();
+    }
+
+    public void setArcInset(float f) {
+        this.e = f;
+        invalidate();
+    }
+
+    public void setArcReveal(float f) {
+        if (this.f == f) {
+            return;
+        }
+        this.f = f;
+        invalidate();
+    }
+
+    public void setDayTheme(boolean z) {
+        if (this.r == z) {
+            return;
+        }
+        this.r = z;
+        invalidate();
+    }
+
+    public void setFlashK(float f) {
+        if (this.n == f) {
+            return;
+        }
+        this.n = f;
+        int f2 = im2.f(f, -1, -16777216);
+        pa5 pa5Var = this.b;
+        pa5Var.setColor(Color.argb(pa5Var.getAlpha(), Color.red(f2), Color.green(f2), Color.blue(f2)));
+        Paint paint = this.a;
+        paint.setColor(Color.argb(paint.getAlpha(), Color.red(f2), Color.green(f2), Color.blue(f2)));
+        invalidate();
+    }
+
+    public void setProgress(float f) {
+        float max = Math.max(0.0f, Math.min(1.0f, f));
+        if (this.d == max) {
+            return;
+        }
+        this.d = max;
+        invalidate();
+    }
+
+    public void setShapeRadii(float[] fArr) {
+        this.s = fArr;
+        invalidate();
     }
 }

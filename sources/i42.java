@@ -1,70 +1,7 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class i42 implements TextWatcher {
-    public final /* synthetic */ byte a = 0;
-    public boolean b;
-    public final /* synthetic */ TextView c;
-
-    public i42(h42 h42Var, TextView textView) {
-        this.c = textView;
-        this.b = TextUtils.isEmpty(h42Var.getText());
-    }
-
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-        TextView textView = this.c;
-        switch (b) {
-            case 0:
-                boolean isEmpty = TextUtils.isEmpty(editable);
-                if (isEmpty != this.b) {
-                    this.b = isEmpty;
-                    textView.setText(rf6.M0(isEmpty ? 2131745852 : 2131754479, null));
-                    break;
-                }
-                break;
-            default:
-                boolean isEmpty2 = TextUtils.isEmpty(editable);
-                if (isEmpty2 != this.b) {
-                    this.b = isEmpty2;
-                    textView.setText(rf6.M0(isEmpty2 ? 2131745852 : 2131754479, null));
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    public i42(h42 h42Var, TextView textView, byte b) {
-        this.c = textView;
-        this.b = TextUtils.isEmpty(h42Var.getText());
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
-    }
+public interface i42 {
+    void d(fec fecVar, int i, boolean z, int i2, long j);
 }

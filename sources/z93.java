@@ -1,30 +1,7 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class z93 implements l25 {
-    public final aa3 a;
-    public final jm2 b;
-
-    public z93(aa3 aa3Var, jm2 jm2Var) {
-        this.a = aa3Var;
-        this.b = jm2Var;
-    }
-
-    @Override // l25
-    public final boolean d(int i, int i2) {
-        return false;
-    }
-
-    @Override // l25
-    public final s25 f(Context context, boolean z) {
-        return new ba3(context, this.a, this.b);
-    }
-
-    @Override // zw3
-    public final long g(long j) {
-        return j;
-    }
+public final /* synthetic */ class z93 {
+    public final /* synthetic */ aa3 a;
 }

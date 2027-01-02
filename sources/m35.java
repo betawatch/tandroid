@@ -1,61 +1,49 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
+import android.location.Location;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class m35 extends qyh {
-    public final RenderNode a = yu1.r();
-    public final Paint b = new Paint(1);
-    public final /* synthetic */ p35 c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class m35 implements OnCompleteListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dt2 b;
 
-    public m35(p35 p35Var) {
-        this.c = p35Var;
+    public /* synthetic */ m35(dt2 dt2Var, byte b) {
+        this.a = b;
+        this.b = dt2Var;
     }
 
-    @Override // qyh
-    public final void a(Rect rect, RectF rectF) {
-        p35 p35Var = this.c;
-        if (p35Var.x || !this.a.hasDisplayList()) {
-            int width = rect.width();
-            int height = rect.height();
-            int i = p35Var.y;
-            float f = (i == 1 || i == 4) ? height : width;
-            q35 q35Var = p35Var.J;
-            q35Var.getClass();
-            LinearGradient l = p35Var.l(q35Var, f, 0.0f, p35Var.N, 1);
-            Paint paint = this.b;
-            paint.setShader(l);
-            this.a.setPosition(0, 0, width, height);
-            this.a.beginRecording().drawRect(0.0f, 0.0f, width, height, paint);
-            this.a.endRecording();
-            paint.setShader(null);
-            p35Var.x = false;
+    @Override // com.google.android.gms.tasks.OnCompleteListener
+    public final void onComplete(Task task) {
+        byte b = this.a;
+        dt2 dt2Var = this.b;
+        switch (b) {
+            case 0:
+                if (task.getException() == null) {
+                    dt2Var.accept((Location) task.getResult());
+                    break;
+                }
+                break;
+            default:
+                try {
+                    task.getResult(pp.class);
+                    dt2Var.accept(0);
+                    break;
+                } catch (pp e) {
+                    int statusCode = e.getStatusCode();
+                    if (statusCode == 6) {
+                        dt2Var.accept(1);
+                        return;
+                    } else {
+                        if (statusCode == 8502) {
+                            dt2Var.accept(2);
+                            return;
+                        }
+                        return;
+                    }
+                }
         }
-    }
-
-    @Override // qyh
-    public final void b() {
-        this.a.discardDisplayList();
-    }
-
-    @Override // qyh
-    public final void c(Canvas canvas) {
-        canvas.drawRenderNode(this.a);
-    }
-
-    @Override // qyh
-    public final boolean d() {
-        return this.a.hasDisplayList();
-    }
-
-    @Override // qyh
-    public final void e(float f) {
-        this.a.setAlpha(f);
     }
 }

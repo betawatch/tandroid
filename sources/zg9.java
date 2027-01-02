@@ -1,41 +1,55 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class zg9 extends LinearLayout {
-    public final TextView a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class zg9 extends Drawable {
+    public boolean c;
+    public final Paint a = new Paint(1);
+    public final un b = new un(new vf9(this, (byte) 1), 420, q33.h, 0);
+    public int d = jq7.d4;
 
-    public zg9(Context context, wue wueVar) {
-        super(context);
-        setOrientation(1);
-        wf0 wf0Var = new wf0(context);
-        wf0Var.setImageDrawable(new a79(R.raw.utyan_empty, pm.M(130.0f), pm.M(130.0f)));
-        addView(wf0Var, g2i.t(64, 64, 17, 0, 32, 0, 0));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        bwe.X(textView, ave.u6, wueVar);
-        textView.setTextSize(1, 14.0f);
-        textView.setGravity(17);
-        addView(textView, g2i.t(-1, -2, 7, 12, 12, 12, 24));
+    public zg9(int i) {
+        a(i);
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = pm.M(250.0f);
+    public final void a(int i) {
+        this.a.setColor(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        float e = this.b.e(this.c);
+        if (e <= 0.0f) {
+            return;
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
+        Paint paint = this.a;
+        paint.setAlpha((int) (this.d * e));
+        paint.setShadowLayer(pm.M(12.0f) * e, 0.0f, pm.M(3.0f), eve.q1(e, 805306368));
+        Rect bounds = getBounds();
+        float M = pm.M(8.0f) * e;
+        float M2 = pm.M(0.0f) * e;
+        float M3 = pm.M(12.0f) * e;
+        canvas.drawRoundRect(bounds.left + M, bounds.top + M2, bounds.right - M, (pm.M(6.0f) * e) + (bounds.bottom - M2), M3, M3, paint);
     }
 
-    public void set(CharSequence charSequence) {
-        this.a.setText(charSequence);
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.d = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

@@ -1,79 +1,34 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final class g5e extends TLMethod {
-    public boolean bots_app;
-    public boolean bots_guestchat;
-    public boolean bots_inline;
-    public boolean bots_pm;
-    public boolean channels;
-    public boolean correspondents;
     private int flags;
-    public boolean forward_chats;
-    public boolean forward_users;
-    public boolean groups;
-    public long hash;
-    public int limit;
-    public int offset;
-    public boolean phone_calls;
+    public boolean revoke;
+    public boolean temporary;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        lid lidVar;
-        if (i == -1255369827) {
-            lidVar = new oid();
-        } else if (i == -567906571) {
-            lidVar = new pid();
-        } else if (i != 1891070632) {
-            lidVar = null;
-        } else {
-            nid nidVar = new nid();
-            nidVar.categories = new ArrayList<>();
-            nidVar.chats = new ArrayList<>();
-            nidVar.users = new ArrayList<>();
-            lidVar = nidVar;
-        }
-        return (lid) TLObject.TLdeserialize("contacts.TopPeers", lidVar, inputSerializedData, i, z);
+        return (kvb) TLObject.TLdeserialize("exportedNoPaidMessagesToken", 1767755842 != i ? null : new kvb(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "contacts.getTopPeers";
+        return "contacts.exportNoPaidMessagesToken";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1758168906);
-        int flag = TLObject.setFlag(this.flags, 1, this.correspondents);
+        outputSerializedData.writeInt32(-2084206930);
+        int flag = TLObject.setFlag(this.flags, 1, this.revoke);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.bots_pm);
+        int flag2 = TLObject.setFlag(flag, 2, this.temporary);
         this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.bots_inline);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 8, this.phone_calls);
-        this.flags = flag4;
-        int flag5 = TLObject.setFlag(flag4, 16, this.forward_users);
-        this.flags = flag5;
-        int flag6 = TLObject.setFlag(flag5, 32, this.forward_chats);
-        this.flags = flag6;
-        int flag7 = TLObject.setFlag(flag6, 1024, this.groups);
-        this.flags = flag7;
-        int flag8 = TLObject.setFlag(flag7, 32768, this.channels);
-        this.flags = flag8;
-        int flag9 = TLObject.setFlag(flag8, 65536, this.bots_app);
-        this.flags = flag9;
-        int flag10 = TLObject.setFlag(flag9, 131072, this.bots_guestchat);
-        this.flags = flag10;
-        outputSerializedData.writeInt32(flag10);
-        outputSerializedData.writeInt32(this.offset);
-        outputSerializedData.writeInt32(this.limit);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(flag2);
     }
 }

@@ -1,33 +1,16 @@
 // default package
 
-import android.os.Bundle;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class yw6 {
-    public static final String a;
-    public static final String b;
-    public static final String c;
-    public static final String d;
+public final class yw6 extends z89 {
+    public final TextView v;
 
-    static {
-        String str = pjf.a;
-        a = "0";
-        b = "1";
-        c = "2";
-        d = "3";
-    }
-
-    public static yw6 a(Bundle bundle) {
-        Bundle p = pjf.p(bundle.getBundle(a));
-        bundle.getBoolean(b, false);
-        bundle.getBoolean(c, false);
-        bundle.getBoolean(d, false);
-        if (p == null) {
-            p = Bundle.EMPTY;
-        }
-        yw6 yw6Var = new yw6();
-        new Bundle(p);
-        return yw6Var;
+    public yw6(View view) {
+        super(view);
+        this.v = (TextView) view.findViewById(R.id.mr_cast_header_name);
     }
 }

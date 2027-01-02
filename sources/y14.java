@@ -1,134 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.text.TextUtils;
+import android.util.LongSparseArray;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class y14 implements crf {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ w34 b;
+public final class y14 implements Runnable {
+    public String a;
+    public int b;
+    public final ArrayList c = new ArrayList();
+    public final HashMap d = new HashMap();
+    public final HashMap e = new HashMap();
+    public final HashMap f = new HashMap();
+    public final ArrayList h = new ArrayList();
+    public final ArrayList n = new ArrayList();
+    public final ArrayList r = new ArrayList(0);
+    public final ArrayList s = new ArrayList(0);
+    public final LongSparseArray w = new LongSparseArray(0);
+    public final /* synthetic */ z14 x;
 
-    public y14(w34 w34Var, boolean z) {
-        this.b = w34Var;
-        this.a = z;
+    public y14(z14 z14Var) {
+        this.x = z14Var;
     }
 
-    @Override // crf
-    public final void a(int i) {
-        w34 w34Var = this.b;
-        w14 w14Var = w34Var.h;
-        boolean z = false;
-        if (w14Var != null) {
-            int currentItem = w14Var.getCurrentItem();
-            int i2 = currentItem == 2 ? 1 : currentItem == 1 ? 2 : 0;
-            if (w34Var.E1 != i2) {
-                w34Var.E1 = i2;
-                gg7.f1().edit().putInt("selected_page", i2).commit();
-            }
-        }
-        w34Var.J(i == 0, true);
-        if (i == 2 && (this.a || w34Var.z0)) {
-            z = true;
-        }
-        w34Var.O(z, true);
-        if (w34Var.x1.y()) {
-            if (i == 0) {
-                o14 o14Var = w34Var.c0;
-                if (o14Var != null) {
-                    o14Var.d.requestFocus();
-                    return;
-                }
-                return;
-            }
-            if (i == 1) {
-                o14 o14Var2 = w34Var.s0;
-                if (o14Var2 != null) {
-                    o14Var2.d.requestFocus();
-                    return;
-                }
-                return;
-            }
-            o14 o14Var3 = w34Var.K0;
-            if (o14Var3 != null) {
-                o14Var3.d.requestFocus();
-            }
-        }
+    public final void a(Runnable runnable, boolean z) {
+        String[] H0 = pm.H0();
+        ut6.e0(this.x.U.g1).d2(false, H0.length == 0 ? "" : H0[0], this.a, new w42((Object) this, z, (Object) runnable, (byte) 1), z);
     }
 
-    @Override // crf
-    public final void b(float f, int i, int i2) {
-        w34 w34Var = this.b;
-        o14 o14Var = w34Var.K0;
-        o14 o14Var2 = w34Var.s0;
-        o14 o14Var3 = w34Var.c0;
-        o2a o2aVar = w34Var.G0;
-        q14 q14Var = w34Var.H0;
-        j24 j24Var = w34Var.t0;
-        q14 q14Var2 = w34Var.l0;
-        n24 n24Var = w34Var.T;
-        boolean z = true;
-        if (w34Var.B0 != null && w34Var.k0 != null) {
-            if (i == 0) {
-                n24Var.setVisibility(0);
-                q14Var2.setVisibility(f == 0.0f ? 8 : 0);
-                j24Var.setVisibility(f == 0.0f ? 8 : 0);
-                q14Var.setVisibility(8);
-                if (o2aVar != null) {
-                    o2aVar.setVisibility(8);
-                }
-            } else if (i == 1) {
-                n24Var.setVisibility(8);
-                q14Var2.setVisibility(0);
-                j24Var.setVisibility(0);
-                q14Var.setVisibility(f == 0.0f ? 8 : 0);
-                if (o2aVar != null) {
-                    o2aVar.setVisibility(f != 0.0f ? 0 : 8);
-                }
-            } else if (i == 2) {
-                n24Var.setVisibility(8);
-                q14Var2.setVisibility(8);
-                j24Var.setVisibility(8);
-                q14Var.setVisibility(0);
-                if (o2aVar != null) {
-                    o2aVar.setVisibility(0);
-                }
+    @Override // java.lang.Runnable
+    public final void run() {
+        z14 z14Var = this.x;
+        d24 d24Var = z14Var.U;
+        if (TextUtils.isEmpty(z14Var.R)) {
+            d89 adapter = d24Var.H0.getAdapter();
+            w14 w14Var = d24Var.C0;
+            if (adapter != w14Var) {
+                d24Var.H0.setAdapter(w14Var);
             }
+            z14Var.f();
+            return;
         }
-        w34Var.getMeasuredWidth();
-        w34Var.getPaddingLeft();
-        w34Var.getPaddingRight();
-        a34 a34Var = w34Var.x1;
-        if (a34Var != null) {
-            if (i == 1) {
-                a34Var.p(i2 == 0 ? 0 : 2);
-            } else if (i == 2) {
-                a34Var.p(3);
-            } else {
-                a34Var.p(0);
-            }
+        byte b = 1;
+        int i = z14Var.Q + 1;
+        z14Var.Q = i;
+        this.b = i;
+        this.a = z14Var.R;
+        z14Var.H = false;
+        this.c.clear();
+        this.d.clear();
+        this.e.clear();
+        this.f.clear();
+        this.h.clear();
+        this.r.clear();
+        this.s.clear();
+        this.w.clear();
+        d24Var.K0.d(true);
+        if ("premium".equalsIgnoreCase(this.a)) {
+            Utilities.C(new c04(this, b), new x14(this, b));
+        } else {
+            Utilities.C(new c04(this, b), new x14(this, (byte) 2), new x14(this, (byte) 3), new x14(this, (byte) 4), new x14(this, (byte) 5), new x14(this, (byte) 6), new x14(this, (byte) 7));
         }
-        w34Var.K(true);
-        int currentItem = w34Var.h.getCurrentItem();
-        o14 o14Var4 = currentItem == 0 ? o14Var3 : currentItem == 1 ? o14Var2 : o14Var;
-        String obj = o14Var4.d.getText().toString();
-        int i3 = 0;
-        while (i3 < 3) {
-            o14 o14Var5 = i3 == 0 ? o14Var3 : i3 == 1 ? o14Var2 : o14Var;
-            if (o14Var5 != null) {
-                k34 k34Var = o14Var5.d;
-                if (o14Var5 != o14Var4 && k34Var != null && !k34Var.getText().toString().equals(obj)) {
-                    k34Var.setText(obj);
-                    k34Var.setSelection(obj.length());
-                }
-            }
-            i3++;
-        }
-        if ((i != 0 || f <= 0.0f) && i != 1) {
-            z = false;
-        }
-        w34Var.P(z);
-        w34Var.Y();
-    }
-
-    @Override // crf
-    public final void c(int i) {
     }
 }

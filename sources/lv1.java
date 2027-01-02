@@ -1,69 +1,104 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lv1 implements yjf {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ Object b;
+public final /* synthetic */ class lv1 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ long b;
     public final /* synthetic */ boolean c;
     public final /* synthetic */ int d;
     public final /* synthetic */ int e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ String g;
+    public final /* synthetic */ Object f;
     public final /* synthetic */ Object h;
-    public final /* synthetic */ Object i;
-    public final /* synthetic */ Object j;
 
-    public /* synthetic */ lv1(ry1 ry1Var, Object obj, ds6 ds6Var, boolean z, int i, int i2, boolean z2, String str, Object obj2) {
-        this.h = ry1Var;
-        this.b = obj;
-        this.i = ds6Var;
+    public /* synthetic */ lv1(hg7 hg7Var, long j, ArrayList arrayList, boolean z, int i, int i2) {
+        this.f = hg7Var;
+        this.b = j;
+        this.h = arrayList;
         this.c = z;
         this.d = i;
         this.e = i2;
-        this.f = z2;
-        this.g = str;
-        this.j = obj2;
     }
 
-    @Override // yjf
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj2 = this.i;
-        Object obj3 = this.h;
+        kxc kxcVar = null;
+        Object obj = this.h;
+        Object obj2 = this.f;
         switch (b) {
             case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj3;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj2;
+                CharSequence charSequence = (CharSequence) obj;
                 float f = ChatActivityEnterView.s9;
-                wv1 wv1Var = new wv1(chatActivityEnterView, (TLRPC.Document) obj2, this.g, (v77) this.j, this.c, this.d, this.e, this.b, (Long) obj, this.f);
-                if (!chatActivityEnterView.n2(wv1Var)) {
-                    wv1Var.run();
+                chatActivityEnterView.j0 = null;
+                chatActivityEnterView.V0(true);
+                hx1 hx1Var = chatActivityEnterView.I0;
+                if (hx1Var != null) {
+                    hx1Var.setText("");
+                }
+                iy1 iy1Var = chatActivityEnterView.R3;
+                if (iy1Var != null) {
+                    iy1Var.P(charSequence, this.c, this.d, this.e, this.b);
                     break;
                 }
                 break;
+            case 1:
+                ((hg7) obj2).V0(this.d, this.e, this.b, (ArrayList) obj, this.c);
+                break;
             default:
-                ry1 ry1Var = (ry1) obj3;
-                wv1 wv1Var2 = new wv1(ry1Var, this.b, (ds6) obj2, this.c, this.d, this.e, this.f, (Long) obj, this.g, this.j);
-                if (!ry1Var.a.n2(wv1Var2)) {
-                    wv1Var2.run();
+                TLObject tLObject = (TLObject) obj2;
+                String str = (String) obj;
+                boolean z = tLObject instanceof csd;
+                int i = this.d;
+                if (z) {
+                    csd csdVar = (csd) tLObject;
+                    rd7.w1(i).o4(csdVar.users, false);
+                    rd7.w1(i).h4(csdVar.chats, false);
+                    cwc cwcVar = csdVar.gift;
+                    if (cwcVar instanceof kxc) {
+                        kxcVar = (kxc) cwcVar;
+                    }
+                }
+                boolean z2 = this.c;
+                long j = this.b;
+                if (kxcVar == null || ww7.p(kxcVar) != z2 || (z2 && j != 0 && vci.c(kxcVar, xk.b).b != j)) {
+                    int i2 = this.e + 1;
+                    if (i2 < ww7.b.length) {
+                        pm.i3(new kv1(i, i2, j, str, z2), r14[i2]);
+                        break;
+                    }
+                }
+                if (kxcVar != null) {
+                    c.F(i).D().j(kxcVar);
+                    nva.v(i, false).b0(kxcVar);
+                    zd9.u0(i, kxcVar);
                     break;
                 }
                 break;
         }
     }
 
-    public /* synthetic */ lv1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, v77 v77Var, boolean z, int i, int i2, Object obj, boolean z2) {
-        this.h = chatActivityEnterView;
-        this.i = document;
-        this.g = str;
-        this.j = v77Var;
+    public /* synthetic */ lv1(TLObject tLObject, int i, boolean z, long j, int i2, String str) {
+        this.f = tLObject;
+        this.d = i;
+        this.c = z;
+        this.b = j;
+        this.e = i2;
+        this.h = str;
+    }
+
+    public /* synthetic */ lv1(ChatActivityEnterView chatActivityEnterView, CharSequence charSequence, boolean z, int i, int i2, long j) {
+        this.f = chatActivityEnterView;
+        this.h = charSequence;
         this.c = z;
         this.d = i;
         this.e = i2;
-        this.b = obj;
-        this.f = z2;
+        this.b = j;
     }
 }

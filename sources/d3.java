@@ -8,9 +8,9 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class d3 extends vea {
+public final class d3 extends jaa {
     public final /* synthetic */ byte b;
     public final /* synthetic */ AbstractMap c;
 
@@ -69,7 +69,7 @@ public final class d3 extends vea {
             case 0:
                 return (f3) abstractMap;
             default:
-                return (yo6) abstractMap;
+                return (sm6) abstractMap;
         }
     }
 
@@ -93,11 +93,11 @@ public final class d3 extends vea {
             case 0:
                 return new e3((f3) abstractMap);
             default:
-                yo6 yo6Var = (yo6) abstractMap;
-                Iterator it = yo6Var.a.entrySet().iterator();
-                q56 q56Var = yo6Var.b;
-                q56Var.getClass();
-                return new fy5(it, new ot4(q56Var, (byte) 1));
+                sm6 sm6Var = (sm6) abstractMap;
+                Iterator it = sm6Var.a.entrySet().iterator();
+                l36 l36Var = sm6Var.b;
+                l36Var.getClass();
+                return new cw5(it, new ur4(l36Var, (byte) 1));
         }
     }
 
@@ -132,7 +132,7 @@ public final class d3 extends vea {
         }
     }
 
-    @Override // vea, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override // jaa, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean removeAll(Collection collection) {
         try {
             collection.getClass();
@@ -147,13 +147,13 @@ public final class d3 extends vea {
         }
     }
 
-    @Override // vea, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override // jaa, java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean retainAll(Collection collection) {
         try {
             collection.getClass();
             return super.retainAll(collection);
         } catch (UnsupportedOperationException unused) {
-            HashSet hashSet = new HashSet(h3i.a(collection.size()));
+            HashSet hashSet = new HashSet(i3i.a(collection.size()));
             for (Object obj : collection) {
                 if (this.contains(obj) && (obj instanceof Map.Entry)) {
                     hashSet.add(((Map.Entry) obj).getKey());

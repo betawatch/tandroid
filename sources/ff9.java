@@ -1,11 +1,42 @@
 // default package
 
-import android.os.Handler;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public interface ff9 {
-    void a(oi0 oi0Var);
+public final class ff9 extends qx7 implements Serializable {
+    public final qx7 a;
 
-    oi0[] b(Handler handler, y74 y74Var, y74 y74Var2, y74 y74Var3, y74 y74Var4);
+    public ff9(qx7 qx7Var) {
+        this.a = qx7Var;
+    }
+
+    @Override // qx7
+    public final qx7 a() {
+        return this.a;
+    }
+
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj2, obj);
+    }
+
+    @Override // java.util.Comparator
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof ff9) {
+            return this.a.equals(((ff9) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return -this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a + ".reverse()";
+    }
 }

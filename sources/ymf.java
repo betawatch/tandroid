@@ -5,19 +5,19 @@ import android.os.Handler;
 import android.view.Choreographer;
 import android.view.Choreographer$VsyncCallback;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class ymf extends wmf implements Choreographer$VsyncCallback {
     public final Handler e;
 
     public ymf(Choreographer choreographer, DisplayManager displayManager) {
         super(choreographer, displayManager);
-        this.e = pjf.r(null);
+        this.e = ojf.r(null);
     }
 
     @Override // wmf
     public final void a() {
-        this.b.registerDisplayListener(this, pjf.r(null));
+        this.b.registerDisplayListener(this, ojf.r(null));
         Choreographer choreographer = this.a;
         choreographer.removeVsyncCallback(this);
         choreographer.postVsyncCallback(this);
@@ -56,6 +56,6 @@ public final class ymf extends wmf implements Choreographer$VsyncCallback {
             this.d = -9223372036854775807L;
         }
         this.e.removeCallbacksAndMessages(null);
-        this.e.postDelayed(new u8f(this, (byte) 20), 500L);
+        this.e.postDelayed(new t9f(this, (byte) 19), 500L);
     }
 }

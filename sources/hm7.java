@@ -1,27 +1,17 @@
 // default package
 
-import java.io.FileOutputStream;
-import org.telegram.tgnet.TLObject;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class hm7 extends ix2 {
-    public FileOutputStream a;
-    public long b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ wii d;
-    public int e;
+public interface hm7 {
+    void k(int i, View view);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hm7(wii wiiVar, hx2 hx2Var) {
-        super(hx2Var);
-        this.d = wiiVar;
-    }
+    void m(View view, int i, int i2, int i3, int i4, int i5);
 
-    @Override // ih0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.l(null, this);
-    }
+    boolean n(View view, View view2, int i, int i2);
+
+    void q(View view, View view2, int i, int i2);
+
+    void r(View view, int i, int i2, int[] iArr, int i3);
 }

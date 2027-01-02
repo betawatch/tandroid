@@ -1,55 +1,28 @@
 // default package
 
-import java.util.regex.Pattern;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ql5 extends x1 {
-    public static final Pattern[][] e = {new Pattern[]{null, null}, new Pattern[]{Pattern.compile("^<(?:script|pre|style)(?:\\s|>|$)", 2), Pattern.compile("</(?:script|pre|style)>", 2)}, new Pattern[]{Pattern.compile("^<!--"), Pattern.compile("-->")}, new Pattern[]{Pattern.compile("^<[?]"), Pattern.compile("\\?>")}, new Pattern[]{Pattern.compile("^<![A-Z]"), Pattern.compile(">")}, new Pattern[]{Pattern.compile("^<!\\[CDATA\\["), Pattern.compile("\\]\\]>")}, new Pattern[]{Pattern.compile("^</?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|section|source|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?:\\s|[/]?[>]|$)", 2), null}, new Pattern[]{Pattern.compile("^(?:<[A-Za-z][A-Za-z0-9-]*(?:\\s+[a-zA-Z_:][a-zA-Z0-9:._-]*(?:\\s*=\\s*(?:[^\"'=<>`\\x00-\\x20]+|'[^']*'|\"[^\"]*\"))?)*\\s*/?>|</[A-Za-z][A-Za-z0-9-]*\\s*[>])\\s*$", 2), null}};
-    public final Pattern b;
-    public final pl5 a = new pl5();
-    public boolean c = false;
-    public pe d = new pe((byte) 1);
+public final class ql5 implements rl5 {
+    public IBinder a;
 
-    public ql5(Pattern pattern) {
-        this.b = pattern;
-    }
-
-    @Override // x1
-    public final void a(CharSequence charSequence) {
-        pe peVar = this.d;
-        StringBuilder sb = (StringBuilder) peVar.c;
-        if (peVar.b != 0) {
-            sb.append('\n');
+    public final void a(int i, Bundle bundle) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            pzh.a(obtain, bundle);
+            this.a.transact(3001, obtain, null, 1);
+        } finally {
+            obtain.recycle();
         }
-        sb.append(charSequence);
-        peVar.b++;
-        Pattern pattern = this.b;
-        if (pattern == null || !pattern.matcher(charSequence).find()) {
-            return;
-        }
-        this.c = true;
     }
 
-    @Override // x1
-    public final void d() {
-        this.a.g = ((StringBuilder) this.d.c).toString();
-        this.d = null;
-    }
-
-    @Override // x1
-    public final cm0 e() {
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
         return this.a;
-    }
-
-    @Override // x1
-    public final yk2 h(mr3 mr3Var) {
-        if (this.c) {
-            return null;
-        }
-        if (mr3Var.h && this.b == null) {
-            return null;
-        }
-        return yk2.a(mr3Var.b);
     }
 }

@@ -1,51 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class uih extends ghh {
-    public static final uih w = new uih(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
+public final class uih implements vt7 {
+    public static final uih a = new uih();
 
-    public uih(int i, Object[] objArr) {
-        super((byte) 5);
-        this.r = objArr;
-        this.s = i;
+    static {
+        zlg.o(zlg.h(vlg.class, zlg.l(zlg.h(vlg.class, new nkg(1)), 2)));
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        vji.a(i, this.s);
-        Object obj = this.r[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // ghh, edg
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // edg
-    public final int q() {
-        return this.s;
-    }
-
-    @Override // edg
-    public final int s() {
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // edg
-    public final Object[] x() {
-        return this.r;
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

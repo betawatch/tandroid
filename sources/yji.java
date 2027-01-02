@@ -1,22 +1,16 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract class yji {
-    public static SharedPreferences a;
-
-    public static SharedPreferences a(Context context) {
-        SharedPreferences sharedPreferences;
-        synchronized (SharedPreferences.class) {
-            sharedPreferences = a;
-            if (sharedPreferences == null) {
-                sharedPreferences = (SharedPreferences) tii.a(new gk7(context, (byte) 4));
-                a = sharedPreferences;
+    public static /* synthetic */ boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, hxg hxgVar, Object obj, Object obj2) {
+        while (!atomicReferenceFieldUpdater.compareAndSet(hxgVar, obj, obj2)) {
+            if (atomicReferenceFieldUpdater.get(hxgVar) != obj && atomicReferenceFieldUpdater.get(hxgVar) != obj) {
+                return false;
             }
         }
-        return sharedPreferences;
+        return true;
     }
 }

@@ -1,46 +1,42 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
-import android.widget.FrameLayout;
-import android.widget.PopupWindow;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class rg4 implements PopupWindow.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ FrameLayout b;
-    public final /* synthetic */ View c;
-    public final /* synthetic */ ViewTreeObserver.OnPreDrawListener d;
-    public final /* synthetic */ ViewGroup e;
+public final class rg4 extends i66 {
+    public final /* synthetic */ bf2 r;
 
-    public /* synthetic */ rg4(ViewGroup viewGroup, View view, FrameLayout frameLayout, ViewTreeObserver.OnPreDrawListener onPreDrawListener, byte b) {
-        this.a = b;
-        this.e = viewGroup;
-        this.c = view;
-        this.b = frameLayout;
-        this.d = onPreDrawListener;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rg4(bf2 bf2Var, Context context) {
+        super(context);
+        this.r = bf2Var;
     }
 
-    @Override // android.widget.PopupWindow.OnDismissListener
-    public final void onDismiss() {
-        byte b = this.a;
-        View view = this.c;
-        ViewGroup viewGroup = this.e;
-        switch (b) {
-            case 0:
-                ((yg4) viewGroup).y = null;
-                i91 i91Var = (i91) view;
-                i91Var.animate().cancel();
-                i91Var.animate().alpha(0.0f).setDuration(150L).setListener(new qg4(this, (byte) 0));
-                break;
-            default:
-                ((w86) viewGroup).s = null;
-                i91 i91Var2 = (i91) view;
-                i91Var2.animate().cancel();
-                i91Var2.animate().alpha(0.0f).setDuration(150L).setListener(new qg4(this, (byte) 22));
-                break;
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
+    
+        if ((pm.M(21.0f) + r6.getRight()) > ((yg4) r5.r.J).getMeasuredWidth()) goto L12;
+     */
+    @Override // i66, v89
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(View view, u89 u89Var) {
+        int j = j(o(), view);
+        if (j > 0 || (j == 0 && view.getLeft() - pm.M(21.0f) < 0)) {
+            j += pm.M(60.0f);
+        } else {
+            if (j >= 0) {
+                if (j == 0) {
+                }
+            }
+            j -= pm.M(60.0f);
+        }
+        int k = k(p(), view);
+        int max = Math.max(jq7.J2, m((int) Math.sqrt((k * k) + (j * j))));
+        if (max > 0) {
+            u89Var.b(-j, -k, max, this.j);
         }
     }
 }

@@ -4,9 +4,9 @@ import android.animation.ValueAnimator;
 import android.widget.LinearLayout;
 import org.telegram.messenger.Intro;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class sw implements crf {
+public final class sw implements brf {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -15,7 +15,7 @@ public final class sw implements crf {
         this.b = obj;
     }
 
-    @Override // crf
+    @Override // brf
     public final void a(int i) {
         byte b = this.a;
         Object obj = this.b;
@@ -26,26 +26,26 @@ public final class sw implements crf {
                 vwVar.d.invalidate();
                 break;
             case 1:
-                rd5 rd5Var = (rd5) obj;
-                rd5Var.k1.H0.k(i);
-                ec5 ec5Var = rd5Var.s4;
-                ec5Var.N = ec5Var.P;
-                ec5Var.O = ec5Var.Q;
-                ec5Var.R = 0.0f;
-                ec5Var.S = 1;
-                ec5Var.invalidate();
+                vb5 vb5Var = (vb5) obj;
+                vb5Var.k1.H0.k(i);
+                ia5 ia5Var = vb5Var.s4;
+                ia5Var.N = ia5Var.P;
+                ia5Var.O = ia5Var.Q;
+                ia5Var.R = 0.0f;
+                ia5Var.S = 1;
+                ia5Var.invalidate();
                 break;
             case 2:
                 break;
             case 3:
-                ((pv5) obj).L = i;
+                ((qt5) obj).L = i;
                 break;
             case 4:
-                b18 b18Var = (b18) obj;
-                LinearLayout linearLayout = b18Var.d;
-                crf crfVar = b18Var.c;
-                if (crfVar != null) {
-                    crfVar.a(i);
+                ly7 ly7Var = (ly7) obj;
+                LinearLayout linearLayout = ly7Var.d;
+                brf brfVar = ly7Var.c;
+                if (brfVar != null) {
+                    brfVar.a(i);
                 }
                 int i2 = 0;
                 while (i2 < linearLayout.getChildCount()) {
@@ -57,12 +57,12 @@ public final class sw implements crf {
             case 6:
                 break;
             default:
-                ((kxe) obj).f0.invalidate();
+                ((oxe) obj).f0.invalidate();
                 break;
         }
     }
 
-    @Override // crf
+    @Override // brf
     public final void b(float f, int i, int i2) {
         float f2;
         byte b = this.a;
@@ -72,89 +72,89 @@ public final class sw implements crf {
                 vw vwVar = (vw) obj;
                 float measuredWidth = vwVar.b.getMeasuredWidth();
                 if (measuredWidth != 0.0f) {
-                    vwVar.w = c50.c(vwVar.x, measuredWidth, (i * measuredWidth) + i2, measuredWidth);
+                    vwVar.w = b50.c(vwVar.x, measuredWidth, (i * measuredWidth) + i2, measuredWidth);
                     vwVar.d.invalidate();
                     break;
                 }
                 break;
             case 2:
-                uc5 uc5Var = (uc5) obj;
-                uc5Var.p1 = i;
-                uc5Var.o1 = f;
-                uc5Var.z0();
+                ya5 ya5Var = (ya5) obj;
+                ya5Var.p1 = i;
+                ya5Var.o1 = f;
+                ya5Var.A0();
                 break;
             case 3:
-                pv5 pv5Var = (pv5) obj;
-                ey0 ey0Var = pv5Var.e;
-                ey0Var.b = f;
-                ey0Var.c = i;
-                ey0Var.invalidate();
-                float measuredWidth2 = pv5Var.d.getMeasuredWidth();
+                qt5 qt5Var = (qt5) obj;
+                zx0 zx0Var = qt5Var.e;
+                zx0Var.b = f;
+                zx0Var.c = i;
+                zx0Var.invalidate();
+                float measuredWidth2 = qt5Var.d.getMeasuredWidth();
                 if (measuredWidth2 != 0.0f) {
-                    Intro.setScrollOffset((((i * measuredWidth2) + i2) - (pv5Var.L * measuredWidth2)) / measuredWidth2);
+                    Intro.setScrollOffset((((i * measuredWidth2) + i2) - (qt5Var.L * measuredWidth2)) / measuredWidth2);
                     break;
                 }
                 break;
             case 4:
-                b18 b18Var = (b18) obj;
-                b18Var.h = i;
-                b18Var.n = f;
-                if (b18Var.d.getChildAt(i) != null) {
-                    b18Var.d(i, (int) (r0.getChildAt(i).getWidth() * f));
-                    b18Var.invalidate();
-                    crf crfVar = b18Var.c;
-                    if (crfVar != null) {
-                        crfVar.b(f, i, i2);
+                ly7 ly7Var = (ly7) obj;
+                ly7Var.h = i;
+                ly7Var.n = f;
+                if (ly7Var.d.getChildAt(i) != null) {
+                    ly7Var.d(i, (int) (r0.getChildAt(i).getWidth() * f));
+                    ly7Var.invalidate();
+                    brf brfVar = ly7Var.c;
+                    if (brfVar != null) {
+                        brfVar.b(f, i, i2);
                         break;
                     }
                 }
                 break;
             case 5:
-                wx8 wx8Var = (wx8) obj;
-                if (!wx8Var.a && Math.abs(i - wx8Var.x) == 1) {
-                    int i3 = wx8Var.x;
+                ou8 ou8Var = (ou8) obj;
+                if (!ou8Var.a && Math.abs(i - ou8Var.x) == 1) {
+                    int i3 = ou8Var.x;
                     if (i > i3) {
-                        wx8Var.i(0, 1, 1);
+                        ou8Var.i(0, 1, 1);
                     } else if (i < i3) {
-                        wx8Var.i(1, 0, 0);
-                        wx8Var.i(2, 0, -1);
+                        ou8Var.i(1, 0, 0);
+                        ou8Var.i(2, 0, -1);
                     }
                 }
-                int i4 = wx8Var.x;
-                int i5 = wx8Var.y;
-                wx8Var.x = i;
-                wx8Var.y = i2;
+                int i4 = ou8Var.x;
+                int i5 = ou8Var.y;
+                ou8Var.x = i;
+                ou8Var.y = i2;
                 if (i4 != i || i5 != i2) {
-                    wx8Var.L = true;
-                    wx8Var.postInvalidateOnAnimation();
+                    ou8Var.L = true;
+                    ou8Var.postInvalidateOnAnimation();
                     break;
                 }
                 break;
             case 6:
-                b8a b8aVar = (b8a) obj;
-                if (b8aVar.x) {
-                    v7a v7aVar = b8aVar.h;
-                    v7aVar.d.abortAnimation();
+                p3a p3aVar = (p3a) obj;
+                if (p3aVar.x) {
+                    j3a j3aVar = p3aVar.h;
+                    j3aVar.d.abortAnimation();
                     if (Math.abs(f) <= 1.0f) {
-                        ValueAnimator valueAnimator = v7aVar.Q;
+                        ValueAnimator valueAnimator = j3aVar.Q;
                         if (valueAnimator != null) {
                             valueAnimator.cancel();
-                            v7aVar.Q = null;
+                            j3aVar.Q = null;
                         }
-                        float f3 = (v7aVar.s / 2.0f) + ((-v7aVar.getMeasuredWidth()) / 2.0f) + ((r4 + v7aVar.n) * i);
+                        float f3 = (j3aVar.s / 2.0f) + ((-j3aVar.getMeasuredWidth()) / 2.0f) + ((r4 + j3aVar.n) * i);
                         if (f > 0.0f) {
-                            f2 = (v7aVar.s / 2.0f) + ((-v7aVar.getMeasuredWidth()) / 2.0f) + ((i + 1) * (r4 + v7aVar.n));
+                            f2 = (j3aVar.s / 2.0f) + ((-j3aVar.getMeasuredWidth()) / 2.0f) + ((i + 1) * (r4 + j3aVar.n));
                         } else {
-                            f2 = (v7aVar.s / 2.0f) + ((-v7aVar.getMeasuredWidth()) / 2.0f) + ((i - 1) * (r4 + v7aVar.n));
+                            f2 = (j3aVar.s / 2.0f) + ((-j3aVar.getMeasuredWidth()) / 2.0f) + ((i - 1) * (r4 + j3aVar.n));
                             f = -f;
                         }
                         if (f == 0.0f) {
-                            v7aVar.e = f3;
+                            j3aVar.e = f3;
                         } else {
-                            v7aVar.e = pm.V1(f3, f2, f);
+                            j3aVar.e = pm.V1(f3, f2, f);
                         }
-                        v7aVar.P = false;
-                        v7aVar.invalidate();
+                        j3aVar.P = false;
+                        j3aVar.invalidate();
                         break;
                     }
                 }
@@ -162,45 +162,45 @@ public final class sw implements crf {
         }
     }
 
-    @Override // crf
+    @Override // brf
     public final void c(int i) {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 3:
-                pv5 pv5Var = (pv5) obj;
+                qt5 qt5Var = (qt5) obj;
                 if (i != 1) {
                     if (i == 0 || i == 2) {
-                        if (pv5Var.O) {
-                            pv5Var.O = false;
+                        if (qt5Var.O) {
+                            qt5Var.O = false;
                         }
-                        if (pv5Var.x != pv5Var.d.getCurrentItem()) {
-                            pv5Var.x = pv5Var.d.getCurrentItem();
+                        if (qt5Var.x != qt5Var.d.getCurrentItem()) {
+                            qt5Var.x = qt5Var.d.getCurrentItem();
                             break;
                         }
                     }
                 } else {
-                    pv5Var.O = true;
-                    pv5Var.d.getCurrentItem();
-                    pv5Var.d.getMeasuredWidth();
+                    qt5Var.O = true;
+                    qt5Var.d.getCurrentItem();
+                    qt5Var.d.getMeasuredWidth();
                     break;
                 }
                 break;
             case 4:
-                b18 b18Var = (b18) obj;
+                ly7 ly7Var = (ly7) obj;
                 if (i == 0) {
-                    b18Var.d(b18Var.e.getCurrentItem(), 0);
+                    ly7Var.d(ly7Var.e.getCurrentItem(), 0);
                 }
-                crf crfVar = b18Var.c;
-                if (crfVar != null) {
-                    crfVar.c(i);
+                brf brfVar = ly7Var.c;
+                if (brfVar != null) {
+                    brfVar.c(i);
                     break;
                 }
                 break;
             case 6:
-                b8a b8aVar = (b8a) obj;
+                p3a p3aVar = (p3a) obj;
                 if (i == 1) {
-                    b8aVar.x = true;
+                    p3aVar.x = true;
                     break;
                 }
                 break;

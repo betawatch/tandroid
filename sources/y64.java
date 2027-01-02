@@ -1,57 +1,16 @@
 // default package
 
-import android.media.MediaDataSource;
-import java.io.DataInputStream;
-import java.io.IOException;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class y64 extends MediaDataSource {
-    public long a;
-    public final /* synthetic */ d74 b;
+public final class y64 {
+    public final l8f a;
+    public final int[] b;
 
-    public y64(d74 d74Var) {
-        this.b = d74Var;
-    }
-
-    @Override // android.media.MediaDataSource
-    public final long getSize() {
-        return -1L;
-    }
-
-    @Override // android.media.MediaDataSource
-    public final int readAt(long j, byte[] bArr, int i, int i2) {
-        d74 d74Var = this.b;
-        DataInputStream dataInputStream = d74Var.a;
-        if (i2 == 0) {
-            return 0;
+    public y64(l8f l8fVar, int... iArr) {
+        if (iArr.length == 0) {
+            dog.e("ETSDefinition", "Empty tracks are not allowed", new IllegalArgumentException());
         }
-        if (j >= 0) {
-            try {
-                long j2 = this.a;
-                if (j2 != j) {
-                    if (j2 < 0 || j < j2 + dataInputStream.available()) {
-                        d74Var.b(j);
-                        this.a = j;
-                    }
-                }
-                if (i2 > dataInputStream.available()) {
-                    i2 = dataInputStream.available();
-                }
-                int read = d74Var.read(bArr, i, i2);
-                if (read >= 0) {
-                    this.a += read;
-                    return read;
-                }
-            } catch (IOException unused) {
-            }
-            this.a = -1L;
-            return -1;
-        }
-        return -1;
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
+        this.a = l8fVar;
+        this.b = iArr;
     }
 }

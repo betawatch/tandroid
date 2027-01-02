@@ -1,33 +1,71 @@
 // default package
 
-import android.content.Context;
-import java.util.UUID;
+import java.util.Map;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class yla {
-    public static final mq2 b;
-    public final Context a;
+public final class yla implements Map.Entry, Comparable {
+    public final Comparable a;
+    public Object b;
+    public final /* synthetic */ xla c;
 
-    static {
-        lq2 b2 = mq2.b(yla.class);
-        b2.a(kg3.b(xj7.class));
-        b2.a(kg3.b(Context.class));
-        b2.f = new rhf((byte) 6);
-        b = b2.b();
+    public yla(xla xlaVar, Comparable comparable, Object obj) {
+        this.c = xlaVar;
+        this.a = comparable;
+        this.b = obj;
     }
 
-    public yla(Context context) {
-        this.a = context;
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        return this.a.compareTo(((yla) obj).a);
     }
 
-    public final synchronized String a() {
-        String string = this.a.getSharedPreferences("com.google.mlkit.internal", 0).getString("ml_sdk_instance_id", null);
-        if (string != null) {
-            return string;
+    @Override // java.util.Map.Entry
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof Map.Entry) {
+                Map.Entry entry = (Map.Entry) obj;
+                Object key = entry.getKey();
+                Comparable comparable = this.a;
+                if (comparable == null ? key == null : comparable.equals(key)) {
+                    Object obj2 = this.b;
+                    Object value = entry.getValue();
+                    if (obj2 == null ? value == null : obj2.equals(value)) {
+                    }
+                }
+            }
+            return false;
         }
-        String uuid = UUID.randomUUID().toString();
-        this.a.getSharedPreferences("com.google.mlkit.internal", 0).edit().putString("ml_sdk_instance_id", uuid).apply();
-        return uuid;
+        return true;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.a;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        return this.b;
+    }
+
+    @Override // java.util.Map.Entry
+    public final int hashCode() {
+        Comparable comparable = this.a;
+        int hashCode = comparable == null ? 0 : comparable.hashCode();
+        Object obj = this.b;
+        return hashCode ^ (obj != null ? obj.hashCode() : 0);
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        this.c.c();
+        Object obj2 = this.b;
+        this.b = obj;
+        return obj2;
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.b;
     }
 }

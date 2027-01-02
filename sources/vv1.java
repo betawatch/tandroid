@@ -1,193 +1,170 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.List;
+import android.content.SharedPreferences;
+import android.content.res.Resources;
+import android.os.StatFs;
+import java.io.File;
+import org.telegram.SQLite.SQLiteCursor;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vv1 implements yjf {
+public final /* synthetic */ class vv1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
+    public final /* synthetic */ byte b;
     public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
 
-    public /* synthetic */ vv1(bb8 bb8Var, boolean z, p99 p99Var, View view) {
-        this.a = (byte) 2;
-        this.c = bb8Var;
-        this.b = z;
-        this.d = p99Var;
-        this.e = view;
-    }
-
-    @Override // yjf
-    public final void a(Object obj) {
-        l99 l99Var;
-        TLRPC.Document document;
-        j41 j41Var;
-        int i;
-        int i2;
-        String str;
-        byte b = this.a;
-        Object obj2 = this.e;
-        boolean z = this.b;
-        Object obj3 = this.d;
-        Object obj4 = this.c;
-        switch (b) {
-            case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj4;
-                float f = ChatActivityEnterView.s9;
-                ((bf) obj3).dismiss();
-                d25 d25Var = new d25(chatActivityEnterView.getContext(), chatActivityEnterView.U, ((s8d) obj2).id, fp0.d(fp0.c(1, (List) obj)), null);
-                d25Var.W0(z);
-                d25Var.show();
-                break;
-            case 1:
-                LaunchActivity launchActivity = (LaunchActivity) obj4;
-                t11 t11Var = (t11) obj3;
-                int[] iArr = (int[]) obj2;
-                Long l = (Long) obj;
-                String str2 = LaunchActivity.I1;
-                if (t11Var != null) {
-                    t11Var.b();
-                }
-                if ((l != null ? gg7.w1(launchActivity.S).f2(l.longValue()) : null) != null) {
-                    d25 d25Var2 = new d25(launchActivity, iArr[0], l.longValue(), null, null);
-                    if (z) {
-                        d25Var2.o2 = true;
-                        d25Var2.S1.O(false);
-                    }
-                    d25Var2.show();
-                    break;
-                } else {
-                    e R = LaunchActivity.R();
-                    if (R != null && (R instanceof wu1)) {
-                        ((wu1) R).gc();
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                bb8 bb8Var = (bb8) obj4;
-                p99 p99Var = (p99) obj3;
-                View view = (View) obj2;
-                Long l2 = (Long) obj;
-                xb8 xb8Var = bb8Var.a;
-                if (!z || p99Var.f == null) {
-                    l99Var = new l99(view.getContext(), null, xb8Var.J1, null, view, xb8Var.getMeasuredWidth() / 2.0f, xb8Var.getMeasuredHeight() / 2.0f, p99Var, xb8Var.g2, 2, true);
-                    p99Var = p99Var;
-                } else {
-                    try {
-                        xb8Var.performHapticFeedback(0);
-                    } catch (Exception unused) {
-                    }
-                    l99Var = new l99(view.getContext(), null, xb8Var.J1, null, view, xb8Var.getMeasuredWidth() / 2.0f, xb8Var.getMeasuredHeight() / 2.0f, p99Var, xb8Var.g2, 0, true);
-                }
-                l99.B = l99Var;
-                i99 i99Var = l99Var.i;
-                i99Var.setTag(R.id.parent_tag, 1);
-                xb8Var.addView(i99Var);
-                wb8 wb8Var = xb8Var.s1;
-                l99Var.s = true;
-                l99Var.y = System.currentTimeMillis();
-                String str3 = p99Var.f;
-                int i3 = xb8Var.g2;
-                if (str3 != null) {
-                    document = cw6.e0(i3).W(p99Var.f);
-                    fba a = fba.a(xb8Var.f1, p99Var.f);
-                    a.H = wb8Var.a;
-                    a.S = l2.longValue();
-                    hba.B(xb8Var.g2).q0(a);
-                } else {
-                    TLRPC.Document e = en.e(i3, p99Var.g);
-                    String W = z77.W(e, null, null);
-                    if (W == null) {
-                        if (xb8Var.J1.getReactionsWindow() != null) {
-                            xb8Var.J1.getReactionsWindow().e();
-                        }
-                        xb8Var.c0();
-                        break;
-                    } else {
-                        fba a2 = fba.a(xb8Var.f1, W);
-                        a2.w = new ArrayList();
-                        nec necVar = new nec();
-                        necVar.document_id = p99Var.g;
-                        necVar.offset = 0;
-                        necVar.length = W.length();
-                        a2.w.add(necVar);
-                        a2.H = wb8Var.a;
-                        a2.S = l2.longValue();
-                        hba.B(xb8Var.g2).q0(a2);
-                        document = e;
-                    }
-                }
-                if (l2.longValue() <= 0) {
-                    c41 r = new j41(xb8Var.G0, xb8Var.f0).r(document, rf6.M0(2131745920, null), rf6.M0(2131742961, null), new sr7(bb8Var, (byte) 24));
-                    r.j = 5000;
-                    r.j();
-                }
-                if (xb8Var.J1.getReactionsWindow() != null) {
-                    xb8Var.J1.getReactionsWindow().e();
-                }
-                xb8Var.c0();
-                break;
-            default:
-                e0d e0dVar = (e0d) obj3;
-                j63 j63Var = (j63) obj2;
-                xb8 xb8Var2 = ((sb8) obj4).x;
-                eb8 eb8Var = xb8Var2.G0;
-                if (((Boolean) obj).booleanValue()) {
-                    e0dVar.pinned = z;
-                    boolean z2 = xb8Var2.g1;
-                    i = R.raw.chats_archived;
-                    int i4 = R.raw.contact_check;
-                    if (z2) {
-                        j41 j41Var2 = new j41(eb8Var, j63Var);
-                        if (z) {
-                            str = rf6.M0(2131743996, null);
-                        } else {
-                            String M0 = rf6.M0(2131744145, null);
-                            i4 = R.raw.chats_archived;
-                            str = M0;
-                        }
-                        j41Var2.Q(i4, 36, str).j();
-                        break;
-                    } else if (z) {
-                        new j41(eb8Var, j63Var).I(R.raw.contact_check, rf6.M0(2131743998, null), rf6.M0(2131743997, null)).j();
-                        break;
-                    } else {
-                        j41Var = new j41(eb8Var, j63Var);
-                        i2 = 2131743868;
-                    }
-                } else {
-                    j41Var = new j41(eb8Var, j63Var);
-                    i = R.raw.error;
-                    i2 = 2131743292;
-                }
-                os2.v(null, i2, j41Var, i, 36);
-                break;
-        }
-    }
-
-    public /* synthetic */ vv1(sb8 sb8Var, e0d e0dVar, boolean z, j63 j63Var) {
-        this.a = (byte) 3;
-        this.c = sb8Var;
-        this.d = e0dVar;
-        this.b = z;
-        this.e = j63Var;
-    }
-
-    public /* synthetic */ vv1(Object obj, Object obj2, Object obj3, boolean z, byte b) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ vv1(Object obj, int i, byte b) {
         this.a = b;
         this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = z;
+        this.b = i;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:30:0x0095  */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x009e  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        int i;
+        File B;
+        boolean z;
+        NativeByteBuffer byteBufferValue;
+        byte b = this.a;
+        byte b2 = 1;
+        byte b3 = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
+                float f = ChatActivityEnterView.s9;
+                if (b3 == 0) {
+                    chatActivityEnterView.s3 = 0;
+                }
+                chatActivityEnterView.Z0 = null;
+                ay1 ay1Var = chatActivityEnterView.Y0;
+                if (ay1Var != null) {
+                    if (chatActivityEnterView.d9 == null) {
+                        ay1Var.setTranslationY(0.0f);
+                    }
+                    chatActivityEnterView.Y0.setVisibility(8);
+                    chatActivityEnterView.f2.removeView(chatActivityEnterView.Y0);
+                    if (chatActivityEnterView.y4) {
+                        chatActivityEnterView.y4 = false;
+                        chatActivityEnterView.Y0 = null;
+                    }
+                }
+                iy1 iy1Var = chatActivityEnterView.R3;
+                if (iy1Var != null) {
+                    iy1Var.B(0.0f);
+                }
+                chatActivityEnterView.requestLayout();
+                break;
+            case 1:
+                vb5 vb5Var = (vb5) obj;
+                VoIPService sharedInstance = VoIPService.getSharedInstance();
+                if (sharedInstance != null) {
+                    sharedInstance.setAudioOutput(b3);
+                    vb5Var.m5 = Integer.valueOf(b3);
+                }
+                d41 d41Var = new d41(vb5Var.H, new d53());
+                Resources resources = vb5Var.getContext().getResources();
+                if (b3 == 2) {
+                    i = R.drawable.msg_voice_bluetooth;
+                } else if (b3 == 0) {
+                    i = R.drawable.msg_voice_speaker;
+                } else {
+                    VoIPService sharedInstance2 = VoIPService.getSharedInstance();
+                    i = (sharedInstance2 == null || !sharedInstance2.isHeadsetPlugged()) ? R.drawable.msg_voice_phone : R.drawable.msg_voice_headphones;
+                }
+                d41Var.N(resources.getDrawable(i).mutate(), vb5.T0(b3)).k(vb5Var.b1());
+                break;
+            case 2:
+                LaunchActivity launchActivity = (LaunchActivity) obj;
+                String str = LaunchActivity.I1;
+                if (yhf.h(launchActivity.S).o()) {
+                    try {
+                        SharedPreferences g1 = rd7.g1();
+                        if ((((b3 == 2 || b3 == 1) && Math.abs(launchActivity.D1 - System.currentTimeMillis()) > 240000) || Math.abs(g1.getLong("last_space_check", 0L) - System.currentTimeMillis()) >= 259200000) && (B = sc4.B(4)) != null) {
+                            StatFs statFs = new StatFs(B.getAbsolutePath());
+                            long availableBlocksLong = statFs.getAvailableBlocksLong() * statFs.getBlockSizeLong();
+                            if (b3 > 0) {
+                                launchActivity.D1 = System.currentTimeMillis();
+                            } else if (availableBlocksLong < 52428800) {
+                            }
+                            g1.edit().putLong("last_space_check", System.currentTimeMillis()).commit();
+                            pm.h3(new e16(launchActivity, (byte) 11));
+                            break;
+                        }
+                    } catch (Throwable unused) {
+                        return;
+                    }
+                }
+                break;
+            case 3:
+                qe6 qe6Var = (qe6) obj;
+                qe6Var.Y.g1(0, -pm.M(b3));
+                qe6Var.V0(false);
+                break;
+            case 4:
+                ut6 ut6Var = (ut6) obj;
+                try {
+                    SQLiteCursor queryFinalized = ut6Var.getMessagesStorage().b.queryFinalized("SELECT data FROM emoji_statuses WHERE type = " + ((int) b3) + " LIMIT 1", new Object[0]);
+                    if (!queryFinalized.next() || queryFinalized.getColumnCount() <= 0 || queryFinalized.isNull(0) || (byteBufferValue = queryFinalized.byteBufferValue(0)) == null) {
+                        z = false;
+                    } else {
+                        ied a = ied.a(byteBufferValue, byteBufferValue.readInt32(false), false);
+                        if (a instanceof jed) {
+                            jed jedVar = (jed) a;
+                            ut6Var.H0[b3] = jedVar.hash;
+                            ut6Var.I0[b3] = jedVar.statuses;
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        try {
+                            byteBufferValue.reuse();
+                        } catch (Exception e) {
+                            e = e;
+                            xc4.g(e, true);
+                            ut6Var.K0[b3] = true;
+                            ut6Var.L0[b3] = false;
+                            if (!z) {
+                            }
+                        }
+                    }
+                    queryFinalized.dispose();
+                } catch (Exception e2) {
+                    e = e2;
+                    z = false;
+                }
+                ut6Var.K0[b3] = true;
+                ut6Var.L0[b3] = false;
+                if (!z) {
+                    pm.h3(new kt6(ut6Var, b2));
+                    break;
+                } else {
+                    ut6Var.O(b3, false);
+                    break;
+                }
+                break;
+            case 5:
+                ((xjf) obj).a(Integer.valueOf(b3));
+                break;
+            default:
+                ena enaVar = (ena) obj;
+                za zaVar = enaVar.a;
+                if (zaVar != null) {
+                    zaVar.k1(new m93(enaVar, b3));
+                    break;
+                }
+                break;
+        }
     }
 }

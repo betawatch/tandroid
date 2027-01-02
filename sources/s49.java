@@ -1,34 +1,56 @@
 // default package
 
-import android.graphics.Outline;
 import android.view.View;
-import android.view.ViewOutlineProvider;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class s49 extends ViewOutlineProvider {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t49 b;
+public final class s49 extends LinearLayout {
+    public boolean a;
 
-    public /* synthetic */ s49(t49 t49Var, byte b) {
-        this.a = b;
-        this.b = t49Var;
-    }
-
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        byte b = this.a;
-        t49 t49Var = this.b;
-        switch (b) {
-            case 0:
-                float translationY = view.getTranslationY() + view.getTop();
-                float translationX = view.getTranslationX() + view.getLeft();
-                outline.setRoundRect(Math.round(t49Var.n - translationX), Math.round(t49Var.r - translationY), Math.round(t49Var.s - translationX), Math.round(t49Var.w - translationY), t49Var.x);
-                break;
-            default:
-                int height = view.getHeight();
-                outline.setRoundRect(t49Var.e0, t49Var.f0, view.getWidth() - t49Var.e0, view.getHeight() - t49Var.g0, ((height - r3) - t49Var.g0) / 2.0f);
-                break;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        b78 b78Var = null;
+        if (this.a) {
+            i3 = 0;
+        } else {
+            i3 = 0;
+            for (int i4 = 0; i4 < getChildCount(); i4++) {
+                if (getChildAt(i4) instanceof w49) {
+                    b78Var = ((w49) getChildAt(i4)).e;
+                    if (b78Var.getAdapter().b() == b78Var.getChildCount()) {
+                        int childCount = b78Var.getChildCount();
+                        for (int i5 = 0; i5 < childCount; i5++) {
+                            b78Var.getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(pm.M(1000.0f), 0), i2);
+                            if (b78Var.getChildAt(i5).getMeasuredWidth() > i3) {
+                                i3 = b78Var.getChildAt(i5).getMeasuredWidth();
+                            }
+                        }
+                        i3 += pm.M(16.0f);
+                    }
+                }
+            }
         }
+        int size = View.MeasureSpec.getSize(i);
+        if (size < pm.M(240.0f)) {
+            size = pm.M(240.0f);
+        }
+        if (size > pm.M(280.0f)) {
+            size = pm.M(280.0f);
+        }
+        if (size < 0) {
+            size = 0;
+        }
+        if (i3 == 0 || i3 >= size) {
+            i3 = size;
+        }
+        if (b78Var != null) {
+            for (int i6 = 0; i6 < b78Var.getChildCount(); i6++) {
+                b78Var.getChildAt(i6).measure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), i2);
+            }
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), i2);
     }
 }

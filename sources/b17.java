@@ -1,20 +1,13 @@
 // default package
 
-import android.media.MediaDescription;
-import android.media.session.MediaSession;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class b17 {
-    public static MediaSession.QueueItem a(MediaDescription mediaDescription, long j) {
-        return new MediaSession.QueueItem(mediaDescription, j);
-    }
+public interface b17 {
+    b17 a();
 
-    public static MediaDescription b(MediaSession.QueueItem queueItem) {
-        return queueItem.getDescription();
-    }
+    b17 b();
 
-    public static long c(MediaSession.QueueItem queueItem) {
-        return queueItem.getQueueId();
-    }
+    b17 c(cri criVar);
+
+    ki0 d(pu6 pu6Var);
 }

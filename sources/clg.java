@@ -1,79 +1,53 @@
 // default package
 
-import java.util.Map;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class clg extends o3 {
-    public final Object b;
-    public int c;
-    public final /* synthetic */ sp2 d;
+public final class clg extends mkg {
+    public static final clg w = new clg(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
 
-    public clg(sp2 sp2Var, int i) {
-        super((byte) 2, false);
-        this.d = sp2Var;
-        Object[] objArr = sp2Var.d;
-        objArr.getClass();
-        this.b = objArr[i];
-        this.c = i;
+    public clg(int i, Object[] objArr) {
+        super((byte) 3);
+        this.r = objArr;
+        this.s = i;
     }
 
-    public final void a() {
-        int i = this.c;
-        Object obj = this.b;
-        sp2 sp2Var = this.d;
-        if (i != -1 && i < sp2Var.size()) {
-            int i2 = this.c;
-            Object[] objArr = sp2Var.d;
-            objArr.getClass();
-            if (rji.a(obj, objArr[i2])) {
-                return;
-            }
-        }
-        Object obj2 = sp2.x;
-        this.c = sp2Var.s(obj);
+    @Override // java.util.List
+    public final Object get(int i) {
+        ini.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b;
+    @Override // adg
+    public final Object[] r() {
+        return this.r;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        sp2 sp2Var = this.d;
-        Map m = sp2Var.m();
-        if (m != null) {
-            return m.get(this.b);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            return null;
-        }
-        Object[] objArr = sp2Var.e;
-        objArr.getClass();
-        return objArr[i];
+    @Override // adg
+    public final int s() {
+        return 0;
     }
 
-    @Override // o3, java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        sp2 sp2Var = this.d;
-        Map m = sp2Var.m();
-        Object obj2 = this.b;
-        if (m != null) {
-            return m.put(obj2, obj);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            sp2Var.put(obj2, obj);
-            return null;
-        }
-        Object[] objArr = sp2Var.e;
-        objArr.getClass();
-        Object obj3 = objArr[i];
-        objArr[i] = obj;
-        return obj3;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // adg
+    public final int t() {
+        return this.s;
+    }
+
+    @Override // mkg, adg
+    public final int w(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 }

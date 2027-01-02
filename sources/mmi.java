@@ -1,30 +1,20 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class mmi extends e4 {
-    public static final Parcelable.Creator<mmi> CREATOR = new kdi((byte) 18);
-    public final int a;
-    public final ArrayList b;
-    public final izh c;
+public final class mmi {
+    public final String a;
+    public final long b;
+    public final int c;
+    public final long d;
+    public final long e;
+    public long f;
 
-    public mmi(int i, ArrayList arrayList, izh izhVar) {
-        this.a = i;
-        this.b = arrayList;
-        this.c = izhVar;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        o8i.p(parcel, 2, this.b);
-        o8i.k(parcel, 3, this.c, i);
-        o8i.s(parcel, r);
+    public mmi(oki okiVar) {
+        this.a = okiVar.a;
+        this.b = okiVar.b;
+        this.c = okiVar.c;
+        this.d = okiVar.d;
+        this.e = okiVar.e;
     }
 }

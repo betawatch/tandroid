@@ -1,67 +1,29 @@
 // default package
 
-import android.graphics.Color;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class wz4 implements um0 {
-    public float a = 1.0f;
-    public Object b;
+public final class wz4 extends zd9 {
+    public final /* synthetic */ ViewTreeObserver U;
+    public final /* synthetic */ pz4 V;
 
-    public wz4(hn0 hn0Var) {
-        this.b = hn0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wz4(long j, String str, long j2, ave aveVar, ViewTreeObserver viewTreeObserver, pz4 pz4Var) {
+        super(j, str, j2, aveVar);
+        this.U = viewTreeObserver;
+        this.V = pz4Var;
     }
 
-    @Override // um0
-    public final int C0() {
-        hn0 hn0Var = (hn0) this.b;
-        return hn0Var.a(hn0Var.d);
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onPause() {
+        super.onPause();
+        this.U.removeOnPreDrawListener(this.V);
     }
 
-    @Override // um0
-    public final float D0() {
-        return ((hn0) this.b).r;
-    }
-
-    @Override // um0
-    public final float H0() {
-        return ((hn0) this.b).n;
-    }
-
-    @Override // um0
-    public final int a0() {
-        hn0 hn0Var = (hn0) this.b;
-        return hn0Var.a(hn0Var.c);
-    }
-
-    @Override // um0
-    public final float c1() {
-        return 0.0f;
-    }
-
-    @Override // um0
-    public final int f1() {
-        return 0;
-    }
-
-    @Override // um0
-    public final int j() {
-        hn0 hn0Var = (hn0) this.b;
-        return hn0Var.a(hn0Var.e);
-    }
-
-    @Override // um0
-    public final int o1() {
-        hn0 hn0Var = (hn0) this.b;
-        int a = hn0Var.a(hn0Var.b);
-        if (this.a >= 1.0f) {
-            return a;
-        }
-        return en2.p(a, Math.round(Math.max(0.0f, this.a) * Color.alpha(a)));
-    }
-
-    @Override // um0
-    public final int y0() {
-        return 0;
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onResume() {
+        super.onResume();
+        this.U.addOnPreDrawListener(this.V);
     }
 }

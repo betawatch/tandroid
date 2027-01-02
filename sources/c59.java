@@ -1,36 +1,58 @@
 // default package
 
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class c59 implements SensorEventListener {
-    public final /* synthetic */ h59 a;
+public final class c59 extends j89 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o59 b;
 
-    public c59(h59 h59Var) {
-        this.a = h59Var;
+    public /* synthetic */ c59(o59 o59Var, byte b) {
+        this.a = b;
+        this.b = o59Var;
     }
 
-    @Override // android.hardware.SensorEventListener
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        float[] fArr = sensorEvent.values;
-        float f = fArr[0];
-        h59 h59Var = this.a;
-        h59Var.Q6 = f;
-        float f2 = fArr[1];
-        h59Var.R6 = f2;
-        float f3 = fArr[2];
-        if (h59Var.U6) {
-            return;
+    @Override // j89
+    public final void d(Rect rect, View view, RecyclerView recyclerView, w89 w89Var) {
+        byte b = this.a;
+        o59 o59Var = this.b;
+        switch (b) {
+            case 0:
+                super.d(rect, view, recyclerView, w89Var);
+                if (!o59Var.n()) {
+                    int U = RecyclerView.U(view);
+                    if (U == 0) {
+                        rect.left = pm.M(6.0f);
+                    }
+                    rect.right = pm.M(4.0f);
+                    if (U == o59Var.e0.b() - 1) {
+                        if ((!o59Var.b0.isEmpty() && !rd7.w1(o59Var.N).R3()) || o59Var.n()) {
+                            rect.right = pm.M(2.0f);
+                            break;
+                        } else {
+                            rect.right = pm.M(6.0f);
+                            break;
+                        }
+                    }
+                } else {
+                    rect.left = 0;
+                    rect.right = 0;
+                    break;
+                }
+                break;
+            default:
+                int U2 = RecyclerView.U(view);
+                if (U2 == 0) {
+                    rect.left = pm.M(8.0f);
+                }
+                if (U2 == o59Var.e0.b() - 1) {
+                    rect.right = pm.M(8.0f);
+                    break;
+                }
+                break;
         }
-        h59Var.S6 = f;
-        h59Var.T6 = f2;
-        h59Var.U6 = true;
-    }
-
-    @Override // android.hardware.SensorEventListener
-    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

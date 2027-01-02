@@ -4,7 +4,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class e extends AnimatorListenerAdapter {
     public final /* synthetic */ int a;
@@ -38,9 +38,9 @@ public final class e extends AnimatorListenerAdapter {
                 arrayList2.add(arrayList.remove(size));
             }
             lVar.T0.Q(lVar.y0[0].b);
-            ate ateVar = lVar.T0;
-            ateVar.z0 = lVar.y0[0].d;
-            ateVar.e(true);
+            fte fteVar = lVar.T0;
+            fteVar.z0 = lVar.y0[0].d;
+            fteVar.e(true);
             lVar.g0(false);
             lVar.d0();
             lVar.y0[1].a();
@@ -53,8 +53,8 @@ public final class e extends AnimatorListenerAdapter {
                 if (obj instanceof ex) {
                     ((ex) obj).a();
                 }
-                if (obj instanceof tcd) {
-                    x6g.o((tcd) obj);
+                if (obj instanceof xcd) {
+                    t6g.o((xcd) obj);
                 }
             }
         } else {

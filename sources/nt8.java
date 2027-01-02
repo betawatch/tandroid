@@ -1,92 +1,56 @@
 // default package
 
 import android.content.Context;
-import android.os.Process;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class nt8 {
-    public final Context a;
-    public final vjb b;
-    public final int c;
-    public final vjb d;
-    public final vjb e;
-    public boolean f;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class nt8 extends View {
+    public int a;
+    public int b;
+    public final /* synthetic */ qt8 c;
 
-    public nt8(Context context, ekf ekfVar) {
-        context.getClass();
-        ekfVar.getClass();
-        this.a = context;
-        final byte b = 0;
-        this.b = new vjb(new fu4(this) { // from class: mt8
-            public final /* synthetic */ nt8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // fu4
-            public final Object invoke() {
-                byte b2 = b;
-                nt8 nt8Var = this.b;
-                switch (b2) {
-                    case 0:
-                        return ((pt8) nt8Var.e.getValue()).a;
-                    default:
-                        return v4.g(nt8Var.a);
-                }
-            }
-        });
-        this.c = Process.myPid();
-        this.d = new vjb(new nq2(ekfVar, (byte) 2));
-        final byte b2 = 1;
-        this.e = new vjb(new fu4(this) { // from class: mt8
-            public final /* synthetic */ nt8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // fu4
-            public final Object invoke() {
-                byte b22 = b2;
-                nt8 nt8Var = this.b;
-                switch (b22) {
-                    case 0:
-                        return ((pt8) nt8Var.e.getValue()).a;
-                    default:
-                        return v4.g(nt8Var.a);
-                }
-            }
-        });
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nt8(qt8 qt8Var, Context context) {
+        super(context);
+        this.c = qt8Var;
+        this.a = 0;
+        this.b = 0;
     }
 
-    public final String a() {
-        return (String) this.b.getValue();
-    }
-
-    public final Map b(Map map) {
-        vjb vjbVar = this.d;
-        if (map == null) {
-            Map singletonMap = Collections.singletonMap(a(), new lt8(Process.myPid(), (String) vjbVar.getValue()));
-            singletonMap.getClass();
-            return singletonMap;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3 = this.b;
+        ProfileActivity profileActivity = this.c.e;
+        if (i3 != profileActivity.a.getMeasuredHeight()) {
+            this.a = 0;
         }
-        LinkedHashMap linkedHashMap = new LinkedHashMap(map);
-        linkedHashMap.put(a(), new lt8(Process.myPid(), (String) vjbVar.getValue()));
-        int size = linkedHashMap.size();
-        if (size == 0) {
-            return g44.a;
+        this.b = profileActivity.a.getMeasuredHeight();
+        int childCount = profileActivity.a.getChildCount();
+        if (childCount != profileActivity.d.e.R2) {
+            setMeasuredDimension(profileActivity.a.getMeasuredWidth(), this.a);
+            return;
         }
-        if (size != 1) {
-            return new LinkedHashMap(linkedHashMap);
+        int i4 = 0;
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = profileActivity.a.getChildAt(i5);
+            profileActivity.a.getClass();
+            int U = RecyclerView.U(childAt);
+            if (U >= 0 && U != profileActivity.G3) {
+                i4 += profileActivity.a.getChildAt(i5).getMeasuredHeight();
+            }
         }
-        Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
-        Map singletonMap2 = Collections.singletonMap(entry.getKey(), entry.getValue());
-        singletonMap2.getClass();
-        return singletonMap2;
+        View view = profileActivity.fragmentView;
+        int measuredHeight = (((view == null ? 0 : view.getMeasuredHeight()) - a.getCurrentActionBarHeight()) - pm.m) - i4;
+        if (measuredHeight > profileActivity.r2()) {
+            measuredHeight = 0;
+        }
+        int i6 = measuredHeight > 0 ? measuredHeight : 0;
+        int measuredWidth = profileActivity.a.getMeasuredWidth();
+        this.a = i6;
+        setMeasuredDimension(measuredWidth, i6);
     }
 }

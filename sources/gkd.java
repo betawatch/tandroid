@@ -2,31 +2,27 @@
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class gkd extends TLObject {
-    public String currency;
-    public long monthly_amount;
-    public String status_text;
-    public ArrayList<fec> status_entities = new ArrayList<>();
-    public ArrayList<String> video_sections = new ArrayList<>();
-    public ArrayList<TLRPC.Document> videos = new ArrayList<>();
-    public ArrayList<rpc> period_options = new ArrayList<>();
-    public ArrayList<s8d> users = new ArrayList<>();
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class gkd extends ekd {
+    public ArrayList<Integer> colors;
 
-    public static gkd TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        gkd gkdVar = (gkd) TLObject.TLdeserialize("help.PremiumPromo", i != -1974518743 ? i != -533328101 ? i != 1395946908 ? null : new hkd() : new TLRPC.TL_help_premiumPromo_layer140() : new TLRPC.TL_help_premiumPromo_layer144(), inputSerializedData, i, z);
-        if (gkdVar != null && gkdVar.currency != null) {
-            spc spcVar = new spc();
-            spcVar.months = 1;
-            spcVar.currency = gkdVar.currency;
-            spcVar.amount = gkdVar.monthly_amount;
-            spcVar.store_product = "telegram_premium";
-            gkdVar.period_options.add(spcVar);
-        }
-        return gkdVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "help.peerColorSet";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.colors = Vector.deserializeInt(inputSerializedData, z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(639736408);
+        Vector.serializeInt(outputSerializedData, this.colors);
     }
 }

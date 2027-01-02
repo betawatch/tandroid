@@ -1,48 +1,36 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final class dzf implements ss7 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ TL_wallet.walletTransaction[] b;
-    public final /* synthetic */ nj5 c;
+public final class dzf extends View {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ szf b;
 
-    public dzf(int i, TL_wallet.walletTransaction[] wallettransactionArr, nj5 nj5Var) {
-        this.a = i;
-        this.b = wallettransactionArr;
-        this.c = nj5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ dzf(szf szfVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = szfVar;
     }
 
-    @Override // ss7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        TL_wallet.walletTransaction[] wallettransactionArr;
-        TL_wallet.walletTransaction wallettransaction;
-        if (i == ws7.i4 || i == ws7.j4) {
-            ArrayList arrayList = c.F(this.a).J().c;
-            int size = arrayList.size();
-            int i3 = 0;
-            while (true) {
-                wallettransactionArr = this.b;
-                if (i3 >= size) {
-                    wallettransaction = null;
-                    break;
-                }
-                Object obj = arrayList.get(i3);
-                i3++;
-                wallettransaction = (TL_wallet.walletTransaction) obj;
-                TL_wallet.walletTransaction wallettransaction2 = wallettransactionArr[0];
-                if (wallettransaction == wallettransaction2 || c.D0(wallettransaction2, wallettransaction)) {
-                    break;
-                }
-            }
-            if (wallettransaction != null) {
-                wallettransactionArr[0] = wallettransaction;
-                this.c.a(wallettransaction);
-            }
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        szf szfVar = this.b;
+        switch (b) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                szfVar.i0.measure(View.MeasureSpec.makeMeasureSpec(Math.max(0, size - pm.M(24.0f)), TLObject.FLAG_30), 0);
+                setMeasuredDimension(size, pm.M(36.0f) + szfVar.i0.getMeasuredHeight());
+                break;
+            default:
+                szfVar.e.measure(i, 0);
+                setMeasuredDimension(View.MeasureSpec.getSize(i), szfVar.e.getMeasuredHeight());
+                break;
         }
     }
 }

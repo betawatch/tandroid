@@ -1,112 +1,129 @@
 // default package
 
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import java.util.Random;
+import android.graphics.Shader;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class dc1 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public short g;
-    public float[] k;
-    public float[] l;
-    public float[] m;
-    public float[] n;
-    public float[] o;
-    public float[] p;
-    public float[] q;
-    public float[] r;
-    public float[] s;
-    public float[] t;
-    public float[] u;
-    public float[] v;
-    public float[] w;
-    public int x;
-    public int h = -11318601;
-    public final Paint i = new Paint(1);
-    public final Random j = new Random();
-    public int y = ws7.d4;
+public final /* synthetic */ class dc1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kc1 b;
 
-    public final void a() {
-        int i = this.h;
-        Paint paint = this.i;
-        paint.setColor(i);
-        paint.setAlpha((this.g * this.y) / ws7.d4);
+    public /* synthetic */ dc1(kc1 kc1Var, byte b) {
+        this.a = b;
+        this.b = kc1Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:4:0x0027, code lost:
-    
-        if (r3 > 1.0f) goto L6;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(int i) {
-        float f = 0.18f / this.x;
-        float f2 = this.k[i];
-        Random random = this.j;
-        float nextFloat = ((random.nextFloat() - 0.5f) * 2.0f * 0.35f) + f2;
-        float[] fArr = this.l;
-        float f3 = nextFloat >= 0.0f ? 1.0f : 0.0f;
-        nextFloat = f3;
-        fArr[i] = nextFloat;
-        float nextFloat2 = ((random.nextFloat() - 0.5f) * 2.0f * f * 0.35f) + this.m[i];
-        float[] fArr2 = this.n;
-        float f4 = -f;
-        if (nextFloat2 < f4) {
-            f = f4;
-        } else if (nextFloat2 <= f) {
-            f = nextFloat2;
-        }
-        fArr2[i] = f;
-        this.p[i] = qp8.f(random, 0.003f, 0.017f) * this.a;
-    }
-
-    public final void c(int i) {
-        this.x = i;
-        this.k = new float[i];
-        this.l = new float[i];
-        this.m = new float[i];
-        this.n = new float[i];
-        this.o = new float[i];
-        this.p = new float[i];
-        this.q = new float[i];
-        this.r = new float[i];
-        this.s = new float[i];
-        this.t = new float[i];
-        this.u = new float[i];
-        this.v = new float[i];
-        this.w = new float[i];
-        for (int i2 = 0; i2 < this.x; i2++) {
-            float[] fArr = this.k;
-            Random random = this.j;
-            fArr[i2] = random.nextFloat();
-            this.m[i2] = (((random.nextFloat() - 0.5f) * 2.0f) * 0.18f) / this.x;
-            b(i2);
-            this.o[i2] = random.nextFloat();
-        }
-        a();
-    }
-
-    public final void d(float f) {
-        for (int i = 0; i < this.x; i++) {
-            float[] fArr = this.o;
-            float f2 = fArr[i];
-            float f3 = this.p[i];
-            cc1 cc1Var = ec1.H;
-            float f4 = (f3 * f * 8.2f) + (0.8f * f3) + f2;
-            fArr[i] = f4;
-            if (f4 >= 1.0f) {
-                fArr[i] = 0.0f;
-                this.k[i] = this.l[i];
-                this.m[i] = this.n[i];
-                b(i);
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        kc1 kc1Var = this.b;
+        switch (b) {
+            case 0:
+                kc1Var.t();
+                break;
+            default:
+                boolean z = kc1Var.p0;
+                FrameLayout frameLayout = kc1Var.N;
+                hc1 hc1Var = kc1Var.r;
+                fc1 fc1Var = kc1Var.f;
+                if (kc1Var.s0 != z) {
+                    kc1Var.s0 = z;
+                    ValueAnimator valueAnimator = kc1Var.t0;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                        kc1Var.t0 = null;
+                    }
+                    xjf xjfVar = kc1Var.n0;
+                    if (xjfVar != null) {
+                        xjfVar.a(Boolean.valueOf(z));
+                    }
+                    kc1Var.d(z);
+                    if (z) {
+                        gc1 gc1Var = kc1Var.Q;
+                        if (gc1Var != null) {
+                            gc1Var.setVisibility(0);
+                        }
+                        hc1Var.setVisibility(0);
+                    } else {
+                        fc1Var.getEditText().scrollBy(0, -fc1Var.getEditText().getScrollY());
+                    }
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(kc1Var.r0, z ? 1.0f : 0.0f);
+                    kc1Var.t0 = ofFloat;
+                    ofFloat.addUpdateListener(new f0(kc1Var, (byte) 27));
+                    if (!z) {
+                        fc1Var.getEditText().setAllowDrawCursor(false);
+                    }
+                    kc1Var.t0.addListener(new a8((Object) kc1Var, z, (byte) 10));
+                    ValueAnimator valueAnimator2 = kc1Var.t0;
+                    if (z) {
+                        valueAnimator2.setInterpolator(kb.w);
+                        kc1Var.t0.setDuration(250L);
+                    } else {
+                        valueAnimator2.setInterpolator(new x84((byte) 1));
+                        kc1Var.t0.setDuration(420L);
+                    }
+                    kc1Var.t0.start();
+                    ou3 editText = fc1Var.getEditText();
+                    if (editText != null && editText.getLayout() != null) {
+                        ObjectAnimator objectAnimator = kc1Var.j0;
+                        if (objectAnimator != null) {
+                            objectAnimator.cancel();
+                        }
+                        int scrollY = editText.getScrollY();
+                        fc1Var.setSelection(z ? fc1Var.a.length() : 0);
+                        fc1Var.getEditText().setForceCursorEnd(false);
+                        ObjectAnimator ofInt = ObjectAnimator.ofInt(editText, "scrollY", scrollY, z ? editText.getLayout().getLineTop(editText.getLineCount()) - ((editText.getHeight() - editText.getPaddingTop()) - editText.getPaddingBottom()) : 0);
+                        kc1Var.j0 = ofInt;
+                        ofInt.setDuration(360L);
+                        kc1Var.j0.setInterpolator(q33.h);
+                        kc1Var.j0.start();
+                    }
+                    fc1Var.setSuggestionsEnabled(z);
+                    if (!z) {
+                        fc1Var.getEditText().j(false, true);
+                        break;
+                    } else if (yda.o() >= 1 && !a3i.f()) {
+                        Bitmap bitmap = kc1Var.u0;
+                        if (bitmap == null) {
+                            bitmap = Bitmap.createBitmap((int) (frameLayout.getWidth() / 12.0f), (int) (frameLayout.getHeight() / 12.0f), Bitmap.Config.ARGB_8888);
+                            kc1Var.u0 = bitmap;
+                        }
+                        kc1Var.B0 = true;
+                        kc1Var.i(bitmap);
+                        kc1Var.B0 = false;
+                        Bitmap bitmap2 = kc1Var.u0;
+                        if (bitmap2 != null && !bitmap2.isRecycled()) {
+                            Bitmap bitmap3 = kc1Var.u0;
+                            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                            kc1Var.v0 = new BitmapShader(bitmap3, tileMode, tileMode);
+                            Matrix matrix = kc1Var.w0;
+                            if (matrix == null) {
+                                kc1Var.w0 = new Matrix();
+                            } else {
+                                matrix.reset();
+                            }
+                            kc1Var.v0.setLocalMatrix(kc1Var.w0);
+                            if (kc1Var.x0 == null) {
+                                Paint paint = new Paint(3);
+                                kc1Var.x0 = paint;
+                                paint.setColor(-1);
+                            }
+                            kc1Var.x0.setShader(kc1Var.v0);
+                            break;
+                        } else {
+                            kc1Var.u0 = null;
+                            break;
+                        }
+                    }
+                }
+                break;
         }
     }
 }

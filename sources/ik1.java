@@ -1,144 +1,62 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class ik1 {
-    public final hc2 a;
-    public final nd0[] b;
-    public final ImageReceiver[] c;
-    public final TextPaint d;
-    public final CharSequence e;
-    public StaticLayout f;
-    public final boolean g;
-    public final Drawable h;
-    public final Paint i;
-    public final Paint j;
-    public final ore k;
-    public boolean l;
-    public boolean m;
-    public final a61 n;
-    public final TLObject o;
-    private Path p;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class ik1 extends hn5 implements hk1 {
+    public final String b;
+    public final int c;
+    public final int d;
+    public final long e;
+    public final long f;
+    public final hn5[] g;
 
-    public ik1(hc2 hc2Var, TLObject[] tLObjectArr, int i) {
-        TLObject tLObject;
-        this.d = new TextPaint(1);
-        this.i = new Paint(1);
-        this.j = new Paint(1);
-        new Paint(1);
-        this.a = hc2Var;
-        this.o = tLObjectArr[0];
-        this.n = new hk1(hc2Var, hc2Var, (byte) 0);
-        this.c = new ImageReceiver[3];
-        this.b = new nd0[3];
-        for (int i2 = 0; i2 < 3; i2++) {
-            this.c[i2] = new ImageReceiver(hc2Var);
-            this.c[i2].n0(hc2Var);
-            this.c[i2].o0(pm.M(54.0f));
-            this.b[i2] = new nd0((wue) null);
-            if (i2 >= tLObjectArr.length || (tLObject = tLObjectArr[i2]) == null) {
-                Paint paint = new Paint(1);
-                int[] iArr = {ave.s(ave.u0(ave.la, hc2Var.Dc), ave.q1(0.5f, ave.u0(ave.s6, hc2Var.Dc)))};
-                paint.setColor(iArr[0]);
-                this.c[i2].e0(new sd(hc2Var, iArr, paint));
-            } else {
-                this.b[i2].q(tLObject);
-                this.c[i2].S(tLObjectArr[i2], this.b[i2], null);
-            }
-        }
-        if (hc2Var.R0) {
-            a();
-        }
-        this.d.setTextSize(pm.M(11.0f));
-        boolean p = zhf.h(hc2Var.g6).p();
-        this.e = rf6.M0(p ? 2131747931 : 2131743267, null);
-        this.i.setStyle(Paint.Style.STROKE);
-        this.g = true;
-        this.h = p ? null : hc2Var.getContext().getResources().getDrawable(R.drawable.mini_switch_lock).mutate();
-        if (b(this.o) == null) {
-            this.k = null;
-        } else {
-            this.k = new ore(loa.k(i, "+"), 9.33f, pm.o());
-        }
-    }
-
-    public static String b(TLObject tLObject) {
-        int i;
-        if (tLObject instanceof iqb) {
-            int i2 = ((iqb) tLObject).participants_count;
-            if (i2 > 1) {
-                return rf6.S(null, i2);
-            }
-        } else if ((tLObject instanceof s8d) && (i = ((s8d) tLObject).bot_active_users) > 1) {
-            return rf6.S(null, i);
-        }
-        return null;
-    }
-
-    public final void a() {
-        int i = 0;
+    public ik1(String str, int i, int i2, long j, long j2, hn5[] hn5VarArr) {
+        super("CHAP");
+        String str2;
+        d7i.f(i <= i2);
+        this.b = str;
+        this.c = i;
+        this.d = i2;
+        int length = hn5VarArr.length;
+        int i3 = 0;
         while (true) {
-            ImageReceiver[] imageReceiverArr = this.c;
-            if (i >= imageReceiverArr.length) {
-                return;
+            if (i3 >= length) {
+                str2 = null;
+                break;
             }
-            imageReceiverArr[i].H();
-            i++;
+            hn5 hn5Var = hn5VarArr[i3];
+            if (hn5Var instanceof nse) {
+                nse nseVar = (nse) hn5Var;
+                xp5 xp5Var = nseVar.c;
+                if (nseVar.a.equals("TIT2") && !xp5Var.isEmpty()) {
+                    str2 = (String) xp5Var.get(0);
+                    break;
+                }
+            }
+            i3++;
         }
+        if (str2 != null) {
+            new h06(null, str2);
+        }
+        this.e = j;
+        this.f = j2;
+        this.g = hn5VarArr;
     }
 
-    public ik1(hc2 hc2Var, TLObject tLObject) {
-        CharSequence charSequence;
-        TextPaint textPaint = new TextPaint(1);
-        this.d = textPaint;
-        this.i = new Paint(1);
-        this.j = new Paint(1);
-        new Paint(1);
-        this.a = hc2Var;
-        this.o = tLObject;
-        this.n = new hk1(hc2Var, hc2Var, (byte) 1);
-        ImageReceiver[] imageReceiverArr = {r3};
-        this.c = imageReceiverArr;
-        ImageReceiver imageReceiver = new ImageReceiver(hc2Var);
-        imageReceiver.n0(hc2Var);
-        imageReceiverArr[0].o0(pm.M(54.0f));
-        if (hc2Var.R0) {
-            a();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        nd0[] nd0VarArr = {r3};
-        this.b = nd0VarArr;
-        nd0 nd0Var = new nd0((wue) null);
-        nd0Var.q(tLObject);
-        imageReceiverArr[0].S(tLObject, nd0VarArr[0], null);
-        textPaint.setTextSize(pm.M(11.0f));
-        if (tLObject instanceof iqb) {
-            charSequence = ((iqb) tLObject).title;
-        } else if (tLObject instanceof s8d) {
-            charSequence = iif.r((s8d) tLObject);
-        } else {
-            charSequence = "";
+        if (obj == null || ik1.class != obj.getClass()) {
+            return false;
         }
-        try {
-            charSequence = wx3.m(charSequence, textPaint.getFontMetricsInt(), false, null, 0);
-        } catch (Exception unused) {
-        }
-        this.e = charSequence;
-        this.i.setStyle(Paint.Style.STROKE);
-        this.g = false;
-        this.h = hc2Var.getContext().getResources().getDrawable(R.drawable.mini_reply_user).mutate();
-        if (b(tLObject) == null) {
-            this.k = null;
-        } else {
-            this.k = new ore(b(tLObject), 9.33f, pm.o());
-        }
+        ik1 ik1Var = (ik1) obj;
+        return this.c == ik1Var.c && this.d == ik1Var.d && this.e == ik1Var.e && this.f == ik1Var.f && this.b.equals(ik1Var.b) && Arrays.equals(this.g, ik1Var.g);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + ((((((((527 + this.c) * 31) + this.d) * 31) + ((int) this.e)) * 31) + ((int) this.f)) * 31);
     }
 }

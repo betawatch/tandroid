@@ -2,45 +2,33 @@
 
 import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public class ibg extends hbg {
-    public ut5 n;
+public final class ibg extends hbg {
+    public static final mbg s;
 
-    public ibg(qbg qbgVar, WindowInsets windowInsets) {
-        super(qbgVar, windowInsets);
-        this.n = null;
+    static {
+        WindowInsets windowInsets;
+        windowInsets = WindowInsets.CONSUMED;
+        s = mbg.h(null, windowInsets);
     }
 
-    @Override // nbg
-    public qbg b() {
-        return qbg.h(null, this.c.consumeStableInsets());
+    public ibg(mbg mbgVar, WindowInsets windowInsets) {
+        super(mbgVar, windowInsets);
     }
 
-    @Override // nbg
-    public qbg c() {
-        return qbg.h(null, this.c.consumeSystemWindowInsets());
+    @Override // hbg, dbg, jbg
+    public wr5 f(int i) {
+        return wr5.c(this.c.getInsets(lbg.a(i)));
     }
 
-    @Override // nbg
-    public final ut5 i() {
-        ut5 ut5Var = this.n;
-        if (ut5Var != null) {
-            return ut5Var;
-        }
-        WindowInsets windowInsets = this.c;
-        ut5 b = ut5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
-        this.n = b;
-        return b;
+    @Override // hbg, dbg, jbg
+    public wr5 g(int i) {
+        return wr5.c(this.c.getInsetsIgnoringVisibility(lbg.a(i)));
     }
 
-    @Override // nbg
-    public boolean n() {
-        return this.c.isConsumed();
-    }
-
-    @Override // nbg
-    public void s(ut5 ut5Var) {
-        this.n = ut5Var;
+    @Override // hbg, dbg, jbg
+    public boolean p(int i) {
+        return this.c.isVisible(lbg.a(i));
     }
 }

@@ -1,54 +1,46 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import org.telegram.ui.SecretMediaViewer;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class z1a extends AnimatorListenerAdapter {
+public final /* synthetic */ class z1a implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ SecretMediaViewer b;
+    public final /* synthetic */ e2a b;
 
-    public /* synthetic */ z1a(SecretMediaViewer secretMediaViewer, byte b) {
+    public /* synthetic */ z1a(e2a e2aVar, byte b) {
         this.a = b;
-        this.b = secretMediaViewer;
+        this.b = e2aVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        SecretMediaViewer secretMediaViewer = this.b;
+        e2a e2aVar = this.b;
         switch (b) {
             case 0:
-                Runnable runnable = secretMediaViewer.q0;
-                if (runnable != null) {
-                    runnable.run();
-                    secretMediaViewer.q0 = null;
-                    break;
-                }
+                e2aVar.Z0(true);
                 break;
             case 1:
-                AnimatorSet animatorSet = secretMediaViewer.K;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    secretMediaViewer.J.setVisibility(8);
-                    secretMediaViewer.K = null;
-                    secretMediaViewer.c0.scrollTo(0, 0);
-                    break;
-                }
+                e2aVar.e1(true, false);
                 break;
             case 2:
-                Runnable runnable2 = secretMediaViewer.q0;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    secretMediaViewer.q0 = null;
-                    break;
-                }
+                e2aVar.U0();
+                break;
+            case 3:
+                e2aVar.e1(true, false);
+                break;
+            case 4:
+                e2aVar.e1(true, false);
+                break;
+            case 5:
+                e2aVar.e1(true, false);
+                break;
+            case 6:
+                e2aVar.Y1.clear();
+                e2aVar.Z1.clear();
+                e2aVar.dismiss();
                 break;
             default:
-                secretMediaViewer.M0 = null;
-                secretMediaViewer.e.invalidate();
+                e2aVar.dismiss();
                 break;
         }
     }

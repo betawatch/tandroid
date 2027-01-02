@@ -1,108 +1,172 @@
 // default package
 
+import android.accounts.Account;
 import android.content.Context;
-import android.view.View;
+import android.content.SharedPreferences;
+import android.net.Uri;
+import android.text.TextUtils;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.Scope;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.concurrent.locks.ReentrantLock;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class l2b extends mrf {
-    public final Context a;
-    public final int b;
-    public final boolean c;
-    public final int d;
-    public final wue e;
-    public final long f;
-    public tb9 g;
-    public j35 h;
-    public final ArrayList i = new ArrayList();
+public final class l2b {
+    public static final ReentrantLock c = new ReentrantLock();
+    public static l2b d;
+    public final ReentrantLock a = new ReentrantLock();
+    public final SharedPreferences b;
 
-    public l2b(Context context, int i, boolean z, long j, int i2, wue wueVar) {
-        this.a = context;
-        this.b = i;
-        this.c = z;
-        this.d = i2;
-        this.e = wueVar;
-        this.f = j;
-        i();
+    public l2b(Context context) {
+        this.b = context.getSharedPreferences("com.google.android.gms.signin", 0);
     }
 
-    @Override // mrf
-    public final void b(View view, int i, int i2) {
-        tb9 tb9Var = this.g;
-        if (tb9Var != null) {
-            tb9Var.K(view);
+    public static l2b a(Context context) {
+        c7i.h(context);
+        ReentrantLock reentrantLock = c;
+        reentrantLock.lock();
+        try {
+            l2b l2bVar = d;
+            if (l2bVar == null) {
+                l2bVar = new l2b(context.getApplicationContext());
+                d = l2bVar;
+            }
+            return l2bVar;
+        } finally {
+            reentrantLock.unlock();
         }
     }
 
-    @Override // mrf
-    public final View d(int i) {
-        k2b k2bVar = new k2b(this.a, this.c, this.f, i, this.b, this.d, this.e);
-        if (this.g != null) {
-            k2bVar.setClipChildren(false);
-            k2bVar.setClipToPadding(false);
-            pgf pgfVar = k2bVar.a;
-            pgfVar.setClipToPadding(false);
-            pgfVar.A1(pm.M(12.0f), pm.M(16.0f), false);
-            pgfVar.j3.r = false;
-            pgfVar.setCaptureSectionsDecoratorAllowed(true);
-            pgfVar.setOverScrollMode(0);
-            j35 j35Var = this.h;
-            if (j35Var != null) {
-                j35Var.b(pgfVar);
+    public static final String f(String str, String str2) {
+        return tm6.r(str, ":", str2, new StringBuilder(str.length() + 1 + String.valueOf(str2).length()));
+    }
+
+    public final GoogleSignInAccount b() {
+        String e;
+        String e2 = e("defaultGoogleSignInAccount");
+        if (!TextUtils.isEmpty(e2) && (e = e(f("googleSignInAccount", e2))) != null) {
+            try {
+                return GoogleSignInAccount.b(e);
+            } catch (JSONException unused) {
             }
         }
-        return k2bVar;
+        return null;
     }
 
-    @Override // mrf
-    public final int e() {
-        return this.i.size();
-    }
-
-    @Override // mrf
-    public final CharSequence g(int i) {
-        int h = h(i);
-        return h != 0 ? h != 1 ? h != 2 ? "" : rf6.M0(2131744336, null) : rf6.M0(2131744337, null) : rf6.M0(2131744338, null);
-    }
-
-    @Override // mrf
-    public final int h(int i) {
-        if (i < 0) {
-            return 0;
-        }
-        ArrayList arrayList = this.i;
-        if (i < arrayList.size()) {
-            return ((aff) arrayList.get(i)).A;
-        }
-        return 0;
-    }
-
-    public final void i() {
-        ArrayList arrayList = this.i;
-        arrayList.clear();
-        long j = this.f;
-        int i = this.b;
-        if (j == 0) {
-            l0b v = l0b.v(i, this.c);
-            arrayList.add(aff.F(0));
-            if (v.K(1)) {
-                arrayList.add(aff.F(1));
+    public final void c(GoogleSignInAccount googleSignInAccount, GoogleSignInOptions googleSignInOptions) {
+        c7i.h(googleSignInAccount);
+        c7i.h(googleSignInOptions);
+        String str = googleSignInAccount.n;
+        d("defaultGoogleSignInAccount", str);
+        String f = f("googleSignInAccount", str);
+        JSONObject jSONObject = new JSONObject();
+        try {
+            String str2 = googleSignInAccount.a;
+            if (str2 != null) {
+                jSONObject.put("id", str2);
             }
-            if (v.K(2)) {
-                arrayList.add(aff.F(2));
-                return;
+            String str3 = googleSignInAccount.b;
+            if (str3 != null) {
+                jSONObject.put("tokenId", str3);
             }
-            return;
+            String str4 = googleSignInAccount.c;
+            if (str4 != null) {
+                jSONObject.put("email", str4);
+            }
+            String str5 = googleSignInAccount.d;
+            if (str5 != null) {
+                jSONObject.put("displayName", str5);
+            }
+            String str6 = googleSignInAccount.s;
+            if (str6 != null) {
+                jSONObject.put("givenName", str6);
+            }
+            String str7 = googleSignInAccount.w;
+            if (str7 != null) {
+                jSONObject.put("familyName", str7);
+            }
+            Uri uri = googleSignInAccount.e;
+            if (uri != null) {
+                jSONObject.put("photoUrl", uri.toString());
+            }
+            String str8 = googleSignInAccount.f;
+            if (str8 != null) {
+                jSONObject.put("serverAuthCode", str8);
+            }
+            jSONObject.put("expirationTime", googleSignInAccount.h);
+            jSONObject.put("obfuscatedIdentifier", str);
+            JSONArray jSONArray = new JSONArray();
+            ArrayList arrayList = googleSignInAccount.r;
+            Scope[] scopeArr = (Scope[]) arrayList.toArray(new Scope[arrayList.size()]);
+            Arrays.sort(scopeArr, wv6.f);
+            int i = 0;
+            for (Scope scope : scopeArr) {
+                jSONArray.put(scope.b);
+            }
+            jSONObject.put("grantedScopes", jSONArray);
+            jSONObject.remove("serverAuthCode");
+            d(f, jSONObject.toString());
+            String f2 = f("googleSignInOptions", str);
+            String str9 = googleSignInOptions.n;
+            String str10 = googleSignInOptions.h;
+            JSONObject jSONObject2 = new JSONObject();
+            try {
+                JSONArray jSONArray2 = new JSONArray();
+                ArrayList arrayList2 = googleSignInOptions.b;
+                Collections.sort(arrayList2, GoogleSignInOptions.J);
+                int size = arrayList2.size();
+                while (i < size) {
+                    Object obj = arrayList2.get(i);
+                    i++;
+                    jSONArray2.put(((Scope) obj).b);
+                }
+                jSONObject2.put("scopes", jSONArray2);
+                Account account = googleSignInOptions.c;
+                if (account != null) {
+                    jSONObject2.put("accountName", account.name);
+                }
+                jSONObject2.put("idTokenRequested", googleSignInOptions.d);
+                jSONObject2.put("forceCodeForRefreshToken", googleSignInOptions.f);
+                jSONObject2.put("serverAuthRequested", googleSignInOptions.e);
+                if (!TextUtils.isEmpty(str10)) {
+                    jSONObject2.put("serverClientId", str10);
+                }
+                if (!TextUtils.isEmpty(str9)) {
+                    jSONObject2.put("hostedDomain", str9);
+                }
+                d(f2, jSONObject2.toString());
+            } catch (JSONException e) {
+                o7f.i(e);
+            }
+        } catch (JSONException e2) {
+            o7f.i(e2);
         }
-        qu0 g = qu0.g(i);
-        arrayList.add(aff.F(0));
-        if (!g.k(j).a[1].isEmpty()) {
-            arrayList.add(aff.F(1));
+    }
+
+    public final void d(String str, String str2) {
+        ReentrantLock reentrantLock = this.a;
+        reentrantLock.lock();
+        try {
+            this.b.edit().putString(str, str2).apply();
+        } finally {
+            reentrantLock.unlock();
         }
-        if (g.k(j).a[2].isEmpty()) {
-            return;
+    }
+
+    public final String e(String str) {
+        ReentrantLock reentrantLock = this.a;
+        reentrantLock.lock();
+        try {
+            return this.b.getString(str, null);
+        } finally {
+            reentrantLock.unlock();
         }
-        arrayList.add(aff.F(2));
     }
 }

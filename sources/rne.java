@@ -1,44 +1,46 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
 public final class rne extends TLMethod {
-    private int flags;
-    public byte[] new_public_key;
-    public ArrayList<byte[]> parts;
-    public ybd proof;
+    public NativeByteBuffer bytes;
+    public long file_id;
+    public int file_part;
+    public int file_total_parts;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return acd.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new isd((byte) 25));
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void freeResources() {
+        NativeByteBuffer nativeByteBuffer;
+        if (this.disableFree || (nativeByteBuffer = this.bytes) == null) {
+            return;
+        }
+        nativeByteBuffer.reuse();
+        this.bytes = null;
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "wallet.enableBackup";
+        return "upload.saveBigFilePart";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1157678373);
-        int flag = TLObject.setFlag(this.flags, 2, this.new_public_key != null);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 4, this.proof != null);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        Vector.serializeByteArray(outputSerializedData, this.parts);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeByteArray(this.new_public_key);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.proof.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(-562337987);
+        outputSerializedData.writeInt64(this.file_id);
+        outputSerializedData.writeInt32(this.file_part);
+        outputSerializedData.writeInt32(this.file_total_parts);
+        outputSerializedData.writeByteBuffer(this.bytes);
     }
 }

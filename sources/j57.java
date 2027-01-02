@@ -1,18 +1,14 @@
 // default package
 
-import android.graphics.Paint;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public interface j57 {
-    Paint.FontMetricsInt G();
-
-    void L(TLRPC.TL_document tL_document, String str, Object obj);
-
-    void S(pmb pmbVar, boolean z, int i);
-
-    void X(int i, int i2, CharSequence charSequence, boolean z);
-
-    void c0(String str);
+public final class j57 {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public boolean h;
 }

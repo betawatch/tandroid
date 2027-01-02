@@ -1,82 +1,31 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class zl9 implements qn9 {
-    public final /* synthetic */ f47 a;
-    public final /* synthetic */ hm0 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ om9 d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zl9 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cm9 b;
 
-    public zl9(om9 om9Var, f47 f47Var, hm0 hm0Var, String str) {
-        this.d = om9Var;
-        this.a = f47Var;
-        this.b = hm0Var;
-        this.c = str;
+    public /* synthetic */ zl9(cm9 cm9Var, byte b) {
+        this.a = b;
+        this.b = cm9Var;
     }
 
-    @Override // qn9
-    public final void a() {
-        f47 f47Var = this.a;
-        f47Var.a = (byte) 3;
-        om9 om9Var = this.d;
-        om9Var.k4.remove(f47Var);
-        om9Var.w3.remove(this.b);
-        om9Var.j3.O(true);
-        om9Var.s3.onContentChanged();
-    }
-
-    @Override // qn9
-    public final void e(TLRPC.Document document) {
-        String str = this.c;
-        document.localPath = str;
-        om9 om9Var = this.d;
-        le4.I(om9Var.q3).h0(str, document);
-        f47 f47Var = this.a;
-        f47Var.h = document;
-        f47Var.a = (byte) 2;
-        wjc wjcVar = this.b.b;
-        if (wjcVar instanceof okc) {
-            ((okc) wjcVar).document_id = document.id;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        cm9 cm9Var = this.b;
+        switch (b) {
+            case 0:
+                cm9Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                cm9Var.g();
+                break;
+            default:
+                cm9Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                cm9Var.g();
+                break;
         }
-        om9Var.k4.remove(f47Var);
-        om9Var.j3.O(false);
-        om9Var.s3.onContentChanged();
-    }
-
-    @Override // qn9
-    public final void g(float f) {
-        this.a.f = f;
-        hm0 hm0Var = this.b;
-        om9 om9Var = this.d;
-        View L1 = om9Var.L1(hm0Var);
-        if (L1 instanceof bk9) {
-            bk9 bk9Var = (bk9) L1;
-            bk9Var.h(bk9Var.j());
-            bk9Var.l();
-            bk9Var.n(false);
-            bk9Var.requestLayout();
-            bk9Var.invalidate();
-        }
-        om9Var.s3.onContentChanged();
-    }
-
-    @Override // qn9
-    public final void c(TLRPC.Photo photo) {
-    }
-
-    @Override // qn9
-    public final void d(TLRPC.Document document) {
-    }
-
-    @Override // qn9
-    public final void f(TLRPC.Document document) {
-    }
-
-    @Override // qn9
-    public final void b(int i, int i2) {
     }
 }

@@ -1,57 +1,44 @@
 // default package
 
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-import java.util.ArrayDeque;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class sii {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kw6 b;
+public final class sii extends tri {
+    private static final sii zzb;
+    private int zzd;
+    private long zzf;
+    private long zzg;
+    private int zzi;
+    private boolean zzj;
+    private long zzl;
+    private long zzm;
+    private String zze = "";
+    private bsi zzh = pti.d;
+    private String zzk = "";
 
-    public /* synthetic */ sii(kw6 kw6Var, byte b) {
-        this.a = b;
-        this.b = kw6Var;
+    static {
+        sii siiVar = new sii();
+        zzb = siiVar;
+        tri.e(sii.class, siiVar);
     }
 
-    public final void a(qi9 qi9Var) {
-        byte b = this.a;
-        kw6 kw6Var = this.b;
-        lqg lqgVar = (lqg) qi9Var;
-        switch (b) {
-            case 0:
-                Status a = lqgVar.a();
-                int i = a.a;
-                if (i != 0) {
-                    ii6 ii6Var = (ii6) kw6Var.b;
-                    Log.w(ii6Var.a, ii6Var.d("Error fetching queue item ids, statusCode=" + i + ", statusMessage=" + a.b, new Object[0]));
-                }
-                kw6Var.l = null;
-                if (!((ArrayDeque) kw6Var.h).isEmpty()) {
-                    od9 od9Var = (od9) kw6Var.i;
-                    bz3 bz3Var = (bz3) kw6Var.j;
-                    od9Var.removeCallbacks(bz3Var);
-                    od9Var.postDelayed(bz3Var, 500L);
-                    break;
-                }
-                break;
-            default:
-                Status a2 = lqgVar.a();
-                int i2 = a2.a;
-                if (i2 != 0) {
-                    ii6 ii6Var2 = (ii6) kw6Var.b;
-                    Log.w(ii6Var2.a, ii6Var2.d("Error fetching queue items, statusCode=" + i2 + ", statusMessage=" + a2.b, new Object[0]));
-                }
-                kw6Var.k = null;
-                if (!((ArrayDeque) kw6Var.h).isEmpty()) {
-                    od9 od9Var2 = (od9) kw6Var.i;
-                    bz3 bz3Var2 = (bz3) kw6Var.j;
-                    od9Var2.removeCallbacks(bz3Var2);
-                    od9Var2.postDelayed(bz3Var2, 500L);
-                    break;
-                }
-                break;
+    @Override // tri
+    public final Object h(int i, tri triVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
+        if (i2 == 2) {
+            return new qti(zzb, "\u0001\t\u0000\u0001\u0001\t\t\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004\u001b\u0005င\u0003\u0006ဇ\u0004\u0007ဈ\u0005\bဂ\u0006\tဂ\u0007", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", pii.class, "zzi", "zzj", "zzk", "zzl", "zzm"});
+        }
+        if (i2 == 3) {
+            return new sii();
+        }
+        if (i2 == 4) {
+            return new ylh(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

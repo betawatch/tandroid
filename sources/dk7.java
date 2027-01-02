@@ -1,30 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public enum dk7 {
-    c(new int[]{0, 0, 0}, 0),
-    d(new int[]{10, 12, 14}, 1),
-    e(new int[]{9, 11, 13}, 2),
-    f(new int[]{0, 0, 0}, 3),
-    h(new int[]{8, 16, 16}, 4),
-    n(new int[]{0, 0, 0}, 7),
-    r(new int[]{8, 10, 12}, 8),
-    s(new int[]{0, 0, 0}, 5),
-    w(new int[]{0, 0, 0}, 9),
-    x(new int[]{8, 10, 12}, 13);
+public final /* synthetic */ class dk7 implements xs4 {
+    public final /* synthetic */ ek7 a;
+    public final /* synthetic */ Object b;
 
-    public final int[] a;
-    public final byte b;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    dk7(int[] iArr, int i) {
-        this.a = iArr;
-        this.b = i;
+    public /* synthetic */ dk7(ek7 ek7Var, Object obj) {
+        this.a = ek7Var;
+        this.b = obj;
     }
 
-    public final int a(ilf ilfVar) {
-        byte b = ilfVar.a;
-        return this.a[b <= 9 ? (char) 0 : b <= 26 ? (char) 1 : (char) 2];
+    @Override // xs4
+    public final Object apply(Object obj) {
+        return ((p41) this.a.f.b).apply(obj);
     }
 }

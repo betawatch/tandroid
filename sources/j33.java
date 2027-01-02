@@ -1,23 +1,75 @@
 // default package
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class j33 extends y23 {
-    public final Context e;
-    public p23 f;
-    public Executor g;
-    public CancellationSignal h;
-    public final y13 i;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class j33 implements Drawable.Callback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k33 b;
 
-    public j33(Context context) {
-        context.getClass();
-        this.e = context;
-        this.i = new y13(this, new Handler(Looper.getMainLooper()), (byte) 3);
+    public /* synthetic */ j33(k33 k33Var, byte b) {
+        this.a = b;
+        this.b = k33Var;
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        byte b = this.a;
+        k33 k33Var = this.b;
+        switch (b) {
+            case 0:
+                if (k33Var.c < 1.0f) {
+                    k33Var.invalidateSelf();
+                    break;
+                }
+                break;
+            default:
+                if (k33Var.c > 0.0f) {
+                    k33Var.invalidateSelf();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        byte b = this.a;
+        k33 k33Var = this.b;
+        switch (b) {
+            case 0:
+                if (k33Var.c < 1.0f) {
+                    k33Var.scheduleSelf(runnable, j);
+                    break;
+                }
+                break;
+            default:
+                if (k33Var.c > 0.0f) {
+                    k33Var.scheduleSelf(runnable, j);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        byte b = this.a;
+        k33 k33Var = this.b;
+        switch (b) {
+            case 0:
+                if (k33Var.c < 1.0f) {
+                    k33Var.unscheduleSelf(runnable);
+                    break;
+                }
+                break;
+            default:
+                if (k33Var.c > 0.0f) {
+                    k33Var.unscheduleSelf(runnable);
+                    break;
+                }
+                break;
+        }
     }
 }

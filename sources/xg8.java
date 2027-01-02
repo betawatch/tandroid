@@ -1,22 +1,18 @@
 // default package
 
-import android.view.ContextThemeWrapper;
-import org.telegram.ui.PhotoViewer;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class xg8 extends t5b {
-    public final /* synthetic */ PhotoViewer c;
+public final class xg8 {
+    public final byte a;
+    public final int b;
+    public final String c;
+    public final boolean d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xg8(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper) {
-        super(contextThemeWrapper);
-        this.c = photoViewer;
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        super.setAlpha(f);
-        this.c.k0.invalidate();
+    /* JADX WARN: Multi-variable type inference failed */
+    public xg8(int i, int i2, String str, boolean z) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = z;
     }
 }

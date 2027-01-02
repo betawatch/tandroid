@@ -1,60 +1,31 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class hfb {
-    public final ArrayList a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class hfb extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public int color;
+    public String name;
 
-    public hfb(e0d e0dVar) {
-        for (int i = 0; i < e0dVar.media_areas.size(); i++) {
-            if (e0dVar.media_areas.get(i) instanceof bac) {
-                if (this.a == null) {
-                    this.a = new ArrayList();
-                }
-                this.a.add(new ffb(this, (bac) e0dVar.media_areas.get(i)));
-            } else if (e0dVar.media_areas.get(i) instanceof eac) {
-                if (this.a == null) {
-                    this.a = new ArrayList();
-                }
-                this.a.add(new ffb(this, (eac) e0dVar.media_areas.get(i)));
-            }
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "attachMenuBotIconColor";
     }
 
-    public final void a(ImageReceiver imageReceiver) {
-        ArrayList arrayList = this.a;
-        if (arrayList != null) {
-            for (int i = 0; i < arrayList.size(); i++) {
-                ffb ffbVar = (ffb) arrayList.get(i);
-                View view = imageReceiver.e;
-                switch (ffbVar.a) {
-                    case 0:
-                        l89 l89Var = (l89) ffbVar.e;
-                        if (l89Var.f == view) {
-                            break;
-                        } else if (l89Var.g) {
-                            l89Var.b(false);
-                            l89Var.f = view;
-                            l89Var.b(true);
-                            break;
-                        } else {
-                            l89Var.f = view;
-                            break;
-                        }
-                    default:
-                        ffbVar.e = view;
-                        break;
-                }
-                ((ffb) arrayList.get(i)).a(true);
-            }
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.name = inputSerializedData.readString(z);
+        this.color = inputSerializedData.readInt32(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1165423600);
+        outputSerializedData.writeString(this.name);
+        outputSerializedData.writeInt32(this.color);
     }
 }

@@ -1,363 +1,423 @@
 // default package
 
-import android.util.SparseArray;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.ScaleGestureDetector;
+import android.view.View;
+import android.widget.OverScroller;
 import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ou7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vu7 b;
-    public final /* synthetic */ LongSparseIntArray c;
-    public final /* synthetic */ ArrayList d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class ou7 extends View {
+    public final OverScroller H;
+    public ValueAnimator I;
+    public final Paint J;
+    public final Paint K;
+    public final Paint L;
+    public final Rect M;
+    public final RectF N;
+    public long O;
+    public long P;
+    public nu7 Q;
+    public int R;
+    public int S;
+    public String T;
+    public nye a;
+    public int b;
+    public int c;
+    public double d;
+    public double e;
+    public float f;
+    public final ou4 h;
+    public final HashSet n;
+    public final HashMap r;
+    public volatile HashSet s;
+    public final ThreadPoolExecutor w;
+    public final GestureDetector x;
+    public final ScaleGestureDetector y;
 
-    public /* synthetic */ ou7(vu7 vu7Var, LongSparseIntArray longSparseIntArray, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = vu7Var;
-        this.c = longSparseIntArray;
-        this.d = arrayList;
+    public ou7(Context context) {
+        super(context);
+        this.c = -856087;
+        this.d = 0.5d;
+        this.e = 0.5d;
+        this.f = 1.5f;
+        this.n = new HashSet();
+        this.r = new HashMap();
+        this.s = new HashSet();
+        this.J = new Paint(2);
+        Paint paint = new Paint(1);
+        this.K = paint;
+        Paint paint2 = new Paint();
+        this.L = paint2;
+        this.M = new Rect();
+        this.N = new RectF();
+        this.h = new ou4(Math.max(TLObject.FLAG_14, ((int) (Runtime.getRuntime().maxMemory() / 1024)) / 6), (byte) 2);
+        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(3, 3, 30L, TimeUnit.SECONDS, new lu7());
+        this.w = threadPoolExecutor;
+        threadPoolExecutor.allowCoreThreadTimeOut(true);
+        this.H = new OverScroller(context);
+        this.x = new GestureDetector(context, new fm3(this, (byte) 2));
+        this.y = new ScaleGestureDetector(context, new mu7(this, (byte) 0));
+        paint.setColor(-1);
+        paint.setTextSize(pm.M(11.0f));
+        paint.setTypeface(Typeface.MONOSPACE);
+        paint2.setColor(-1728053248);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:100:0x01ee  */
-    /* JADX WARN: Removed duplicated region for block: B:105:0x020e A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:112:0x0226  */
-    /* JADX WARN: Removed duplicated region for block: B:114:0x022d  */
-    /* JADX WARN: Removed duplicated region for block: B:120:0x0237 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:122:0x025e  */
-    /* JADX WARN: Removed duplicated region for block: B:149:0x02e1  */
-    /* JADX WARN: Removed duplicated region for block: B:166:0x0247  */
-    /* JADX WARN: Removed duplicated region for block: B:171:0x0255  */
-    /* JADX WARN: Removed duplicated region for block: B:176:0x0206  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        int i;
-        boolean z;
-        long j;
-        boolean z2;
-        boolean z22;
-        ArrayList arrayList;
-        bm6 bm6Var;
-        ArrayList arrayList2;
-        LongSparseIntArray longSparseIntArray;
-        ArrayList arrayList3;
-        ArrayList arrayList4;
-        LongSparseIntArray longSparseIntArray2;
-        Integer num;
-        Integer num2;
-        long j2;
-        boolean z3;
-        int i2;
-        byte b = this.a;
-        ArrayList arrayList5 = this.d;
-        LongSparseIntArray longSparseIntArray3 = this.c;
-        switch (b) {
-            case 0:
-                vu7 vu7Var = this.b;
-                bm6 bm6Var2 = vu7Var.c;
-                ArrayList arrayList6 = vu7Var.b;
-                bm6 bm6Var3 = vu7Var.r;
-                ArrayList arrayList7 = vu7Var.a;
-                bm6 bm6Var4 = vu7Var.f;
-                int i3 = vu7Var.M;
-                vu7Var.getAccountInstance().d();
-                int i4 = 0;
-                boolean z4 = false;
-                while (i4 < longSparseIntArray3.size()) {
-                    long keyAt = longSparseIntArray3.keyAt(i4);
-                    Integer num3 = (Integer) bm6Var4.f(keyAt);
-                    int i5 = longSparseIntArray3.get(keyAt);
-                    if (nth.y(keyAt)) {
-                        iqb O0 = vu7Var.getMessagesController().O0(Long.valueOf(-keyAt));
-                        int i6 = (O0 == null || O0.min || gd2.r0(O0) || gd2.Y(O0)) ? 0 : i5;
-                        if (O0 != null) {
-                            z = O0.forum;
-                            i = i6;
-                            if (z) {
-                                int p = vu7Var.p(keyAt, 0L);
-                                if (p == -1) {
-                                    j = 0;
-                                    z2 = vu7Var.A(keyAt, null, false, false);
-                                } else {
-                                    j = 0;
-                                    if (p == 2) {
-                                        z2 = false;
-                                    }
-                                }
-                                if (vu7Var.O && !z2 && (num = (Integer) bm6Var3.f(keyAt)) != null && num.intValue() != 0) {
-                                    i = num.intValue();
-                                    z2 = true;
-                                }
-                                if (i == 0) {
-                                    vu7Var.e.l(keyAt);
-                                }
-                                if (i < 0) {
-                                    if (num3 != null) {
-                                        i = num3.intValue() + i;
-                                    }
-                                    arrayList = arrayList6;
-                                    bm6Var = bm6Var3;
-                                    arrayList2 = arrayList7;
-                                    longSparseIntArray = longSparseIntArray3;
-                                    i4++;
-                                    arrayList7 = arrayList2;
-                                    arrayList6 = arrayList;
-                                    bm6Var3 = bm6Var;
-                                    longSparseIntArray3 = longSparseIntArray;
-                                }
-                                if ((!z2 || i == 0) && num3 != null) {
-                                    z22 = vu7Var.getMessagesController().z2(keyAt);
-                                    int i7 = vu7Var.M;
-                                    if (z22) {
-                                        vu7Var.M = i7 - (num3.intValue() > 0 ? 1 : 0);
-                                    } else {
-                                        vu7Var.M = i7 - num3.intValue();
-                                    }
-                                }
-                                if (i == 0) {
-                                    bm6Var4.l(keyAt);
-                                    bm6Var3.l(keyAt);
-                                    int i8 = 0;
-                                    while (i8 < arrayList7.size()) {
-                                        z77 z77Var = (z77) arrayList7.get(i8);
-                                        fac facVar = z77Var.k;
-                                        bm6 bm6Var5 = bm6Var3;
-                                        if (facVar.from_scheduled || z77.E0(facVar) != keyAt || z77Var.J) {
-                                            arrayList3 = arrayList6;
-                                            arrayList4 = arrayList7;
-                                            longSparseIntArray2 = longSparseIntArray3;
-                                        } else {
-                                            if (vu7.B(z77Var)) {
-                                                vu7Var.N--;
-                                            }
-                                            arrayList7.remove(i8);
-                                            i8--;
-                                            arrayList6.remove(z77Var);
-                                            arrayList3 = arrayList6;
-                                            long j3 = z77Var.k.peer_id.channel_id;
-                                            long j4 = j3 != j ? -j3 : j;
-                                            arrayList4 = arrayList7;
-                                            SparseArray sparseArray = (SparseArray) bm6Var2.f(j4);
-                                            longSparseIntArray2 = longSparseIntArray3;
-                                            if (sparseArray != null) {
-                                                sparseArray.remove(z77Var.j1());
-                                                if (sparseArray.size() == 0) {
-                                                    bm6Var2.l(j4);
-                                                }
-                                            }
-                                            arrayList5.add(z77Var);
-                                        }
-                                        i8++;
-                                        arrayList7 = arrayList4;
-                                        arrayList6 = arrayList3;
-                                        bm6Var3 = bm6Var5;
-                                        longSparseIntArray3 = longSparseIntArray2;
-                                    }
-                                    arrayList = arrayList6;
-                                    bm6Var = bm6Var3;
-                                    arrayList2 = arrayList7;
-                                    longSparseIntArray = longSparseIntArray3;
-                                    i4++;
-                                    arrayList7 = arrayList2;
-                                    arrayList6 = arrayList;
-                                    bm6Var3 = bm6Var;
-                                    longSparseIntArray3 = longSparseIntArray;
-                                } else {
-                                    arrayList = arrayList6;
-                                    bm6Var = bm6Var3;
-                                    arrayList2 = arrayList7;
-                                    longSparseIntArray = longSparseIntArray3;
-                                    if (z2) {
-                                        if (!vu7Var.getMessagesController().r2(keyAt)) {
-                                            boolean z23 = vu7Var.getMessagesController().z2(keyAt);
-                                            int i9 = vu7Var.M;
-                                            if (z23) {
-                                                vu7Var.M = i9 + (i > 0 ? 1 : 0);
-                                                z4 |= vu7Var.w(keyAt);
-                                            } else {
-                                                vu7Var.M = i9 + i;
-                                            }
-                                        }
-                                        bm6Var4.k(keyAt, Integer.valueOf(i));
-                                    }
-                                    i4++;
-                                    arrayList7 = arrayList2;
-                                    arrayList6 = arrayList;
-                                    bm6Var3 = bm6Var;
-                                    longSparseIntArray3 = longSparseIntArray;
-                                }
-                            } else {
-                                j = 0;
-                            }
-                            z2 = true;
-                            if (vu7Var.O) {
-                                i = num.intValue();
-                                z2 = true;
-                            }
-                            if (i == 0) {
-                            }
-                            if (i < 0) {
-                            }
-                            if (!z2) {
-                            }
-                            z22 = vu7Var.getMessagesController().z2(keyAt);
-                            int i72 = vu7Var.M;
-                            if (z22) {
-                            }
-                            if (i == 0) {
-                            }
-                        } else {
-                            i = i6;
-                        }
-                    } else {
-                        i = i5;
-                    }
-                    z = false;
-                    if (z) {
-                    }
-                    z2 = true;
-                    if (vu7Var.O) {
-                    }
-                    if (i == 0) {
-                    }
-                    if (i < 0) {
-                    }
-                    if (!z2) {
-                    }
-                    z22 = vu7Var.getMessagesController().z2(keyAt);
-                    int i722 = vu7Var.M;
-                    if (z22) {
-                    }
-                    if (i == 0) {
-                    }
-                }
-                ArrayList arrayList8 = arrayList6;
-                if (!arrayList5.isEmpty()) {
-                    pm.h3(new lu7(vu7Var, arrayList5, (byte) 3));
-                }
-                if (i3 != vu7Var.M || z4) {
-                    if (vu7Var.O) {
-                        vu7Var.T(vu7Var.P > vu7Var.getConnectionsManager().getCurrentTime());
-                    } else {
-                        arrayList8.clear();
-                        vu7Var.c0(vu7Var.O);
-                    }
-                    pm.h3(new pu7(vu7Var, bm6Var4.m(), (byte) 2));
-                }
-                vu7Var.O = false;
-                if (vu7Var.V) {
-                    vu7Var.V(vu7Var.v());
-                    break;
-                }
-                break;
-            default:
-                vu7 vu7Var2 = this.b;
-                ArrayList arrayList9 = vu7Var2.b;
-                bm6 bm6Var6 = vu7Var2.c;
-                ArrayList arrayList10 = vu7Var2.a;
-                bm6 bm6Var7 = vu7Var2.f;
-                int i10 = vu7Var2.M;
-                Integer num4 = 0;
-                vu7Var2.getAccountInstance().d();
-                int i11 = 0;
-                boolean z5 = false;
-                while (i11 < longSparseIntArray3.size()) {
-                    long keyAt2 = longSparseIntArray3.keyAt(i11);
-                    long j5 = -keyAt2;
-                    long j6 = longSparseIntArray3.get(keyAt2);
-                    Integer num5 = (Integer) bm6Var7.f(j5);
-                    Integer num6 = num5 == null ? num4 : num5;
-                    Integer num7 = num6;
-                    Integer num8 = num4;
-                    int i12 = i11;
-                    int i13 = 0;
-                    while (i13 < arrayList10.size()) {
-                        z77 z77Var2 = (z77) arrayList10.get(i13);
-                        int i14 = i13;
-                        if (z77.E0(z77Var2.k) == j5) {
-                            j2 = j6;
-                            z3 = z5;
-                            if (z77Var2.j1() <= j2) {
-                                SparseArray sparseArray2 = (SparseArray) bm6Var6.f(j5);
-                                if (sparseArray2 != null) {
-                                    sparseArray2.remove(z77Var2.j1());
-                                    if (sparseArray2.size() == 0) {
-                                        bm6Var6.l(j5);
-                                    }
-                                }
-                                arrayList9.remove(z77Var2);
-                                arrayList10.remove(z77Var2);
-                                z5 = z3 | vu7Var2.getMessagesController().z2(j5);
-                                i2 = i14 - 1;
-                                if (vu7.B(z77Var2)) {
-                                    vu7Var2.N--;
-                                }
-                                arrayList5.add(z77Var2);
-                                num7 = Integer.valueOf(num7.intValue() - 1);
-                                i13 = i2 + 1;
-                                j6 = j2;
-                            }
-                        } else {
-                            j2 = j6;
-                            z3 = z5;
-                        }
-                        z5 = z3;
-                        i2 = i14;
-                        i13 = i2 + 1;
-                        j6 = j2;
-                    }
-                    boolean z6 = z5;
-                    if (num7.intValue() <= 0) {
-                        vu7Var2.e.l(j5);
-                        num2 = num8;
-                    } else {
-                        num2 = num7;
-                    }
-                    if (!num2.equals(num6)) {
-                        if (!vu7Var2.getMessagesController().r2(j5)) {
-                            boolean z24 = vu7Var2.getMessagesController().z2(j5);
-                            int i15 = vu7Var2.M;
-                            if (z24) {
-                                int i16 = i15 - (num6.intValue() > 0 ? 1 : 0);
-                                vu7Var2.M = i16;
-                                vu7Var2.M = i16 + (num2.intValue() > 0 ? 1 : 0);
-                            } else {
-                                int intValue = i15 - num6.intValue();
-                                vu7Var2.M = intValue;
-                                vu7Var2.M = num2.intValue() + intValue;
-                            }
-                        }
-                        bm6Var7.k(j5, num2);
-                    }
-                    if (num2.intValue() == 0) {
-                        bm6Var7.l(j5);
-                        vu7Var2.r.l(j5);
-                    }
-                    i11 = i12 + 1;
-                    num4 = num8;
-                    z5 = z6;
-                }
-                if (arrayList5.isEmpty()) {
-                    pm.h3(new lu7(vu7Var2, arrayList5, (byte) 4));
-                }
-                if (i10 != vu7Var2.M || z5) {
-                    if (vu7Var2.O) {
-                        vu7Var2.T(vu7Var2.P > vu7Var2.getConnectionsManager().getCurrentTime());
-                    } else {
-                        arrayList9.clear();
-                        vu7Var2.c0(vu7Var2.O);
-                    }
-                    pm.h3(new pu7(vu7Var2, bm6Var7.m(), (byte) 3));
-                }
-                vu7Var2.O = false;
-                if (vu7Var2.V) {
-                    vu7Var2.V(vu7Var2.v());
-                    break;
-                }
-                break;
+    public static double a(int[] iArr, double d, double d2, int i) {
+        double abs = Math.abs((iArr[0] + 0.5d) - d);
+        double min = Math.min(abs, i - abs);
+        double d3 = (iArr[1] + 0.5d) - d2;
+        return (d3 * d3) + (min * min);
+    }
+
+    public final void b(Canvas canvas, int i, int i2, int i3) {
+        int i4;
+        int i5;
+        Bitmap bitmap;
+        int i6 = this.a.d;
+        for (int i7 = 1; i7 < i; i7++) {
+            int i8 = i - i7;
+            synchronized (this.h) {
+                i4 = i2 >> i7;
+                i5 = i3 >> i7;
+                bitmap = (Bitmap) this.h.get(Long.valueOf((i8 << 58) | (i4 << 29) | i5));
+            }
+            if (bitmap != null) {
+                int max = Math.max(1, i6 >> i7);
+                int i9 = (i2 - (i4 << i7)) * max;
+                int i10 = (i3 - (i5 << i7)) * max;
+                this.M.set(i9, i10, i9 + max, max + i10);
+                canvas.drawBitmap(bitmap, this.M, this.N, this.J);
+                return;
+            }
         }
+    }
+
+    public final void c(float f, float f2) {
+        double f3 = f();
+        double d = (f / f3) + this.d;
+        this.d = d;
+        this.e = (f2 / f3) + this.e;
+        this.d = d - Math.floor(d);
+        this.e = Math.max(0.0d, Math.min(1.0d, this.e));
+        nu7 nu7Var = this.Q;
+        if (nu7Var != null) {
+            ((iu7) ((ws7) nu7Var).b).i0();
+        }
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void computeScroll() {
+        OverScroller overScroller = this.H;
+        if (overScroller.computeScrollOffset()) {
+            int currX = overScroller.getCurrX();
+            int currY = overScroller.getCurrY();
+            c(currX - this.R, currY - this.S);
+            this.R = currX;
+            this.S = currY;
+            postInvalidateOnAnimation();
+        }
+    }
+
+    public final void d(final int i, final int i2, final int i3, final long j) {
+        final nye nyeVar = this.a;
+        final int i4 = this.b;
+        synchronized (this.n) {
+            if (this.n.contains(Long.valueOf(j))) {
+                return;
+            }
+            Long l = (Long) this.r.get(Long.valueOf(j));
+            if (l != null && System.currentTimeMillis() - l.longValue() < 3000) {
+                postInvalidateDelayed(3000L);
+            } else {
+                this.n.add(Long.valueOf(j));
+                this.w.execute(new Runnable() { // from class: ku7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        ou7 ou7Var = ou7.this;
+                        int i5 = i4;
+                        long j2 = j;
+                        nye nyeVar2 = nyeVar;
+                        int i6 = i;
+                        int i7 = i2;
+                        int i8 = i3;
+                        try {
+                            if (i5 != ou7Var.b || !ou7Var.s.contains(Long.valueOf(j2))) {
+                                synchronized (ou7Var.n) {
+                                    ou7Var.n.remove(Long.valueOf(j2));
+                                }
+                                return;
+                            }
+                            long currentTimeMillis = System.currentTimeMillis();
+                            Bitmap g = nyeVar2.g(i6, i7, i8);
+                            long currentTimeMillis2 = System.currentTimeMillis() - currentTimeMillis;
+                            if (i5 != ou7Var.b) {
+                                synchronized (ou7Var.n) {
+                                    ou7Var.n.remove(Long.valueOf(j2));
+                                }
+                                return;
+                            }
+                            synchronized (ou7Var.h) {
+                                ou7Var.h.put(Long.valueOf(j2), g);
+                            }
+                            ou7Var.O++;
+                            ou7Var.P += currentTimeMillis2;
+                            ou7Var.postInvalidate();
+                            synchronized (ou7Var.n) {
+                                ou7Var.n.remove(Long.valueOf(j2));
+                            }
+                        } catch (Throwable th) {
+                            try {
+                                xc4.d("map tile " + i6 + "/" + i7 + "/" + i8 + " failed: " + th);
+                                synchronized (ou7Var.n) {
+                                    ou7Var.r.put(Long.valueOf(j2), Long.valueOf(System.currentTimeMillis()));
+                                    ou7Var.postInvalidateDelayed(3000L);
+                                    synchronized (ou7Var.n) {
+                                        ou7Var.n.remove(Long.valueOf(j2));
+                                    }
+                                }
+                            } catch (Throwable th2) {
+                                synchronized (ou7Var.n) {
+                                    ou7Var.n.remove(Long.valueOf(j2));
+                                    throw th2;
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+    }
+
+    public final void e(double d, double d2, float f) {
+        this.d = (d2 + 180.0d) / 360.0d;
+        double sin = Math.sin(Math.toRadians(Math.max(-85.0511d, Math.min(85.0511d, d))));
+        this.e = 0.5d - (Math.log((sin + 1.0d) / (1.0d - sin)) / 12.566370614359172d);
+        this.f = Math.max(0.0f, Math.min(19.0f, f));
+        nu7 nu7Var = this.Q;
+        if (nu7Var != null) {
+            ((iu7) ((ws7) nu7Var).b).i0();
+        }
+        invalidate();
+    }
+
+    public final double f() {
+        return Math.pow(2.0d, this.f) * (this.a != null ? r0.d : pm.M(256.0f)) * 2.0d;
+    }
+
+    public final void g(float f, float f2, float f3) {
+        float max = Math.max(0.0f, Math.min(19.0f, f));
+        double f4 = f();
+        double width = ((f2 - (getWidth() / 2.0f)) / f4) + this.d;
+        double height = ((f3 - (getHeight() / 2.0f)) / f4) + this.e;
+        this.f = max;
+        double f5 = f();
+        this.d = width - ((f2 - (getWidth() / 2.0f)) / f5);
+        this.e = height - ((f3 - (getHeight() / 2.0f)) / f5);
+        double d = this.d;
+        this.d = d - Math.floor(d);
+        this.e = Math.max(0.0d, Math.min(1.0d, this.e));
+        nu7 nu7Var = this.Q;
+        if (nu7Var != null) {
+            ((iu7) ((ws7) nu7Var).b).i0();
+        }
+        invalidate();
+    }
+
+    public double getCenterLat() {
+        return Math.toDegrees(Math.atan(Math.sinh((1.0d - (this.e * 2.0d)) * 3.141592653589793d)));
+    }
+
+    public double getCenterLon() {
+        return (this.d * 360.0d) - 180.0d;
+    }
+
+    public String getRenderStats() {
+        String str;
+        if (this.O == 0) {
+            return "-";
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.O);
+        sb.append(" tiles, avg ");
+        sb.append(this.P / this.O);
+        sb.append(" ms\n  ");
+        nye nyeVar = this.a;
+        if (nyeVar != null) {
+            synchronized (nyeVar.h) {
+                long j = nyeVar.h[0];
+                if (j == 0) {
+                    str = "-";
+                } else {
+                    Locale locale = Locale.US;
+                    Double valueOf = Double.valueOf((r4[1] / 1000000.0d) / j);
+                    long[] jArr = nyeVar.h;
+                    Double valueOf2 = Double.valueOf((jArr[2] / 1000000.0d) / jArr[0]);
+                    long[] jArr2 = nyeVar.h;
+                    str = String.format(locale, "data %.0f, geom %.0f, labels %.0f ms", valueOf, valueOf2, Double.valueOf((jArr2[3] / 1000000.0d) / jArr2[0]));
+                }
+            }
+        } else {
+            str = "";
+        }
+        sb.append(str);
+        return sb.toString();
+    }
+
+    public float getZoom() {
+        return this.f;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Bitmap bitmap;
+        canvas.drawColor(this.c);
+        if (this.a != null) {
+            int floor = ((int) Math.floor(this.f)) + 1;
+            final int i = 1 << floor;
+            float pow = (float) (Math.pow(2.0d, this.f - r2) * r1.d);
+            double d = i;
+            double d2 = pow;
+            double d3 = d * d2;
+            float f = pow;
+            double width = (getWidth() / 2.0d) - (this.d * d3);
+            double height = (getHeight() / 2.0d) - (this.e * d3);
+            int floor2 = (int) Math.floor((-width) / d2);
+            int floor3 = (int) Math.floor((getWidth() - width) / d2);
+            int min = Math.min(i - 1, (int) Math.floor((getHeight() - height) / d2));
+            HashSet hashSet = new HashSet();
+            ArrayList arrayList = new ArrayList();
+            for (int max = Math.max(0, (int) Math.floor((-height) / d2)); max <= min; max++) {
+                int i2 = floor2;
+                while (i2 <= floor3) {
+                    int i3 = min;
+                    int i4 = ((i2 % i) + i) % i;
+                    double d4 = width;
+                    long j = (floor << 58) | (i4 << 29) | max;
+                    hashSet.add(Long.valueOf(j));
+                    float f2 = (float) ((i2 * d2) + d4);
+                    float f3 = f;
+                    float f4 = (float) ((max * d2) + height);
+                    int i5 = i2;
+                    double d5 = d2;
+                    this.N.set(f2, f4, f2 + f3, f4 + f3);
+                    synchronized (this.h) {
+                        bitmap = (Bitmap) this.h.get(Long.valueOf(j));
+                    }
+                    if (bitmap != null) {
+                        canvas.drawBitmap(bitmap, (Rect) null, this.N, this.J);
+                    } else {
+                        arrayList.add(new int[]{i4, max});
+                        b(canvas, floor, i4, max);
+                    }
+                    i2 = i5 + 1;
+                    f = f3;
+                    min = i3;
+                    width = d4;
+                    d2 = d5;
+                }
+            }
+            this.s = hashSet;
+            final double d6 = this.d * d;
+            final double d7 = this.e * d;
+            Collections.sort(arrayList, new Comparator() { // from class: ju7
+                @Override // java.util.Comparator
+                public final int compare(Object obj, Object obj2) {
+                    double d8 = d6;
+                    double d9 = d7;
+                    int i6 = i;
+                    return Double.compare(ou7.a((int[]) obj2, d8, d9, i6), ou7.a((int[]) obj, d8, d9, i6));
+                }
+            });
+            int size = arrayList.size();
+            int i6 = 0;
+            while (i6 < size) {
+                int i7 = i6 + 1;
+                int[] iArr = (int[]) arrayList.get(i6);
+                int i8 = iArr[0];
+                int i9 = iArr[1];
+                int i10 = floor;
+                d(i10, i8, i9, (floor << 58) | (i8 << 29) | i9);
+                floor = i10;
+                i6 = i7;
+            }
+            Paint paint = this.K;
+            String str = this.T;
+            if (str != null) {
+                String[] split = str.split("\n");
+                float textSize = paint.getTextSize() * 1.25f;
+                float M = pm.M(6.0f);
+                float f5 = 0.0f;
+                for (String str2 : split) {
+                    f5 = Math.max(f5, paint.measureText(str2));
+                }
+                float paddingTop = getPaddingTop() + M;
+                float f6 = M * 2.0f;
+                canvas.drawRect(M, paddingTop, f5 + (3.0f * M), (split.length * textSize) + paddingTop + f6, this.L);
+                float ascent = (paddingTop + M) - paint.ascent();
+                for (String str3 : split) {
+                    canvas.drawText(str3, f6, ascent, paint);
+                    ascent += textSize;
+                }
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        ScaleGestureDetector scaleGestureDetector = this.y;
+        scaleGestureDetector.onTouchEvent(motionEvent);
+        if (scaleGestureDetector.isInProgress()) {
+            return true;
+        }
+        this.x.onTouchEvent(motionEvent);
+        return true;
+    }
+
+    public void setDebugText(String str) {
+        this.T = str;
+        invalidate();
+    }
+
+    public void setListener(nu7 nu7Var) {
+        this.Q = nu7Var;
+    }
+
+    public void setRenderer(nye nyeVar) {
+        this.a = nyeVar;
+        this.b++;
+        synchronized (this.h) {
+            this.h.evictAll();
+        }
+        synchronized (this.n) {
+            this.n.clear();
+            this.r.clear();
+        }
+        if (nyeVar != null) {
+            this.c = nyeVar.d();
+        }
+        this.P = 0L;
+        this.O = 0L;
+        invalidate();
     }
 }

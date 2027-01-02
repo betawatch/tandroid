@@ -1,176 +1,55 @@
 // default package
 
-import android.media.MediaCodecInfo;
-import android.media.MediaCodecList;
-import android.os.Build;
-import j$.util.Map;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.telegram.messenger.voip.NativeInstance;
+import java.util.concurrent.Executor;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final class l11 {
-    public final NativeInstance a;
-    public volatile boolean f;
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final Set c = Collections.newSetFromMap(new ConcurrentHashMap());
-    public volatile Set d = Collections.EMPTY_SET;
-    public final CopyOnWriteArrayList e = new CopyOnWriteArrayList();
-    public final HashMap g = new HashMap();
-    public final HashMap h = new HashMap();
-    public final HashMap i = new HashMap();
-    public final HashSet j = new HashSet();
+    public final int a;
+    public final j0c b;
+    public final int c;
+    public final boolean d;
+    public final Executor e;
+    public final jx8 f;
 
-    public l11(NativeInstance nativeInstance) {
-        this.a = nativeInstance;
+    public l11(int i, j0c j0cVar, int i2, boolean z, Executor executor, jx8 jx8Var) {
+        this.a = i;
+        this.b = j0cVar;
+        this.c = i2;
+        this.d = z;
+        this.e = executor;
+        this.f = jx8Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x005e, code lost:
-    
-        continue;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static String c(String str) {
-        boolean z;
-        for (MediaCodecInfo mediaCodecInfo : new MediaCodecList(0).getCodecInfos()) {
-            if (!mediaCodecInfo.isEncoder()) {
-                String[] supportedTypes = mediaCodecInfo.getSupportedTypes();
-                int length = supportedTypes.length;
-                int i = 0;
-                while (true) {
-                    if (i >= length) {
-                        break;
-                    }
-                    if (supportedTypes[i].equalsIgnoreCase(str)) {
-                        if (Build.VERSION.SDK_INT >= 29) {
-                            z = mediaCodecInfo.isHardwareAccelerated();
-                        } else {
-                            String lowerCase = mediaCodecInfo.getName().toLowerCase();
-                            z = (lowerCase.startsWith("omx.google.") || lowerCase.startsWith("c2.android.") || lowerCase.contains(".sw.")) ? false : true;
-                        }
-                        if (z) {
-                            return mediaCodecInfo.getName();
-                        }
-                    } else {
-                        i++;
-                    }
-                }
-            }
+    public final ri a(s01 s01Var, r01 r01Var) {
+        one oneVar = new one();
+        vzb vzbVar = new vzb();
+        vzbVar.call = this.b;
+        vzbVar.time_ms = s01Var.c;
+        vzbVar.scale = 0;
+        int i = s01Var.b;
+        if (i != 0) {
+            vzbVar.flags |= 1;
+            vzbVar.video_channel = i;
+            vzbVar.video_quality = s01Var.d;
         }
-        return null;
+        oneVar.location = vzbVar;
+        oneVar.offset = 0L;
+        oneVar.limit = i != 0 ? TLObject.FLAG_19 : 131072;
+        return new ri(this, ConnectionsManager.getInstance(this.a).sendRequest(oneVar, new j11(this, r01Var, (byte) 0), 2, 2, this.c), (byte) 2);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0027, code lost:
-    
-        if (r11 < r0.longValue()) goto L31;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x004a, code lost:
-    
-        if (r11 <= r2.longValue()) goto L20;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean a(long j, d11 d11Var) {
-        if (!this.f) {
-            String str = d11Var.a;
-            if (this.d.contains(str) && !this.c.contains(str)) {
-                Long l = (Long) this.i.get(str);
-                if (l != null) {
-                }
-                le0 a = le0.a(d11Var.e, d11Var.d);
-                if (a == null || a.c <= 0) {
-                    Map.-EL.merge(this.g, d11Var.a, Long.valueOf(j), new f11((byte) 0));
-                    return false;
-                }
-                Map.-EL.merge(this.h, d11Var.a, Long.valueOf(j), new f11((byte) 0));
-                k11 k11Var = (k11) this.b.get(d11Var.a);
-                if (k11Var == null) {
-                    k11Var = new k11(this, d11Var.a);
-                    this.b.put(d11Var.a, k11Var);
-                }
-                k11 k11Var2 = k11Var;
-                byte[] bArr = d11Var.d;
-                int i = a.b;
-                k11Var2.c.post(new bb7((Object) k11Var2, j, (Object) Arrays.copyOfRange(bArr, i, a.c + i), a.a, (byte) 3));
-                return true;
-            }
-            Long l2 = (Long) this.h.get(str);
-            if (this.j.contains(str)) {
-                if (this.b.containsKey(str)) {
-                    if (l2 != null) {
-                    }
-                }
-            }
-        }
-        Map.-EL.merge(this.g, d11Var.a, Long.valueOf(j), new f11((byte) 0));
-        return false;
-    }
-
-    public final void b(String str, Throwable th) {
-        if (n21.a) {
-            qe4.e("[BroadcastHwVideo] " + str + " falls back to software", th);
-        }
-        this.c.add(str);
-        HashSet hashSet = new HashSet(this.d);
-        hashSet.remove(str);
-        this.d = hashSet;
-        e(str);
-    }
-
-    public final void d(long j, int i, long j2) {
-        long[] jArr = {j, j2, i};
-        CopyOnWriteArrayList copyOnWriteArrayList = this.e;
-        copyOnWriteArrayList.add(jArr);
-        long nanoTime = System.nanoTime() / 1000000;
-        while (copyOnWriteArrayList.size() > 2 && ((long[]) copyOnWriteArrayList.get(1))[1] <= nanoTime) {
-            copyOnWriteArrayList.remove(0);
-        }
-        Iterator it = copyOnWriteArrayList.iterator();
-        long[] jArr2 = null;
-        while (it.hasNext()) {
-            long[] jArr3 = (long[]) it.next();
-            if (jArr3[1] > nanoTime) {
-                break;
-            } else {
-                jArr2 = jArr3;
-            }
-        }
-        if (jArr2 != null) {
-            HashSet hashSet = this.j;
-            ArrayList arrayList = new ArrayList(hashSet);
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                String str = (String) obj;
-                HashMap hashMap = this.h;
-                Long l = (Long) hashMap.get(str);
-                if (l == null || jArr2[0] > l.longValue()) {
-                    hashSet.remove(str);
-                    hashMap.remove(str);
-                    this.i.remove(str);
-                    e(str);
-                }
-            }
-        }
-    }
-
-    public final void e(String str) {
-        k11 k11Var = (k11) this.b.remove(str);
-        if (k11Var != null) {
-            k11Var.c.post(new i11(k11Var, (byte) 0));
+    public final void b(f01 f01Var) {
+        boolean z = this.d;
+        int i = this.a;
+        if (!z) {
+            this.e.execute(new uu(f01Var, ConnectionsManager.getInstance(i).getCurrentTimeMillis(), (byte) 4));
+        } else {
+            ike ikeVar = new ike();
+            ikeVar.call = this.b;
+            ConnectionsManager.getInstance(i).sendRequest(ikeVar, new n(this, f01Var, (byte) 29), 2, 2, this.c);
         }
     }
 }

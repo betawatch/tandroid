@@ -1,41 +1,29 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class jbd extends TLObject {
-    public int background_color;
-    public boolean blur;
-    public String emoticon;
-    public int flags;
-    public int fourth_background_color;
-    public int intensity;
-    public boolean motion;
-    public int rotation;
-    public int second_background_color;
-    public int third_background_color;
+public final class jbd extends hbd {
+    public long emoji_id;
 
-    public static jbd a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject lbdVar;
-        switch (i) {
-            case -1590738760:
-                lbdVar = new lbd((byte) 0);
-                break;
-            case 84438264:
-                lbdVar = new lbd((byte) 1);
-                break;
-            case 499236004:
-                lbdVar = new lbd((byte) 2);
-                break;
-            case 925826256:
-                lbdVar = new kbd();
-                break;
-            default:
-                lbdVar = null;
-                break;
-        }
-        return (jbd) TLObject.TLdeserialize("WallPaperSettings", lbdVar, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "videoSizeEmojiMarkup";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.emoji_id = inputSerializedData.readInt64(z);
+        this.background_colors = Vector.deserializeInt(inputSerializedData, z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-128171716);
+        outputSerializedData.writeInt64(this.emoji_id);
+        Vector.serializeInt(outputSerializedData, this.background_colors);
     }
 }

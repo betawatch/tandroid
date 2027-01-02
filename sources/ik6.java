@@ -1,34 +1,33 @@
 // default package
 
-import org.telegram.ui.Components.EditTextBoldCursor;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class ik6 {
+    public final int a;
+    public final int b;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ik6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kk6 b;
-
-    public /* synthetic */ ik6(kk6 kk6Var, byte b) {
-        this.a = b;
-        this.b = kk6Var;
+    public ik6(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        kk6 kk6Var = this.b;
-        switch (b) {
-            case 0:
-                d79 d79Var = kk6Var.h;
-                d79Var.getAnimatedDrawable().J(0, false, false);
-                d79Var.d();
-                EditTextBoldCursor editTextBoldCursor = kk6Var.b;
-                editTextBoldCursor.requestFocus();
-                pm.J3(editTextBoldCursor);
-                break;
-            default:
-                kk6Var.b.requestFocus();
-                break;
+    public abstract byte[] a();
+
+    public abstract byte[] b(int i, byte[] bArr);
+
+    public final String toString() {
+        int i = this.a;
+        byte[] bArr = new byte[i];
+        int i2 = this.b;
+        StringBuilder sb = new StringBuilder((i + 1) * i2);
+        for (int i3 = 0; i3 < i2; i3++) {
+            bArr = b(i3, bArr);
+            for (int i4 = 0; i4 < i; i4++) {
+                int i5 = bArr[i4] & 255;
+                sb.append(i5 < 64 ? '#' : i5 < 128 ? '+' : i5 < 192 ? '.' : ' ');
+            }
+            sb.append('\n');
         }
+        return sb.toString();
     }
 }

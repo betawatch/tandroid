@@ -1,92 +1,67 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class er1 implements View.OnTouchListener {
-    public View a;
-    public o8 b;
-    public final Rect c = new Rect();
-    public boolean d;
-    public boolean e;
-    public final ux4 f;
-    public final int[] h;
-    public View n;
-    public float r;
-    public float s;
-    public final /* synthetic */ ImageView w;
-    public final /* synthetic */ wu1 x;
+public final class er1 extends oa2 {
+    public Runnable W;
+    public final /* synthetic */ ku1 X;
 
-    public er1(wu1 wu1Var, ImageView imageView) {
-        this.x = wu1Var;
-        this.w = imageView;
-        ux4 ux4Var = new ux4((Context) null, new ej4(this, (byte) 13));
-        this.f = ux4Var;
-        this.h = new int[2];
-        ux4Var.v = true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public er1(ku1 ku1Var, ku1 ku1Var2, a89 a89Var, ave aveVar) {
+        super(ku1Var2, a89Var, aveVar);
+        this.X = ku1Var;
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        View view2;
-        this.a = view;
-        if (motionEvent.getAction() == 0) {
-            this.r = motionEvent.getX();
-            this.s = motionEvent.getY();
-            this.e = false;
+    @Override // wb3
+    public final void F() {
+        ku1 ku1Var = this.X;
+        if (ku1Var.qa == -1) {
+            ku1Var.qa = ku1Var.getNotificationCenter().p(ku1.ee, ku1Var.qa, false);
         }
-        this.f.a(motionEvent);
-        if (this.b != null && !this.d && motionEvent.getAction() == 2) {
-            View view3 = this.a;
-            int[] iArr = this.h;
-            view3.getLocationOnScreen(iArr);
-            float x = motionEvent.getX() + iArr[0];
-            float y = motionEvent.getY() + iArr[1];
-            this.b.getContentView().getLocationOnScreen(iArr);
-            float f = x - iArr[0];
-            float f2 = y - iArr[1];
-            this.n = null;
-            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) this.b.getContentView();
-            for (int i = 0; i < actionBarPopupWindow$ActionBarPopupWindowLayout.getItemsCount(); i++) {
-                View childAt = actionBarPopupWindow$ActionBarPopupWindowLayout.P.getChildAt(i);
-                Rect rect = this.c;
-                childAt.getHitRect(rect);
-                childAt.getTag();
-                if (childAt.getVisibility() == 0 && childAt.isClickable()) {
-                    if (rect.contains((int) f, (int) f2)) {
-                        childAt.setPressed(true);
-                        childAt.setSelected(true);
-                        childAt.drawableHotspotChanged(f, f2 - childAt.getTop());
-                        this.n = childAt;
-                    } else {
-                        childAt.setPressed(false);
-                        childAt.setSelected(false);
-                    }
-                }
-            }
+    }
+
+    @Override // oa2, wb3
+    public final void N() {
+        super.N();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            pm.r(runnable);
+            this.W = null;
         }
-        if ((motionEvent.getAction() == 2 && Math.abs(motionEvent.getX() - this.r) > pm.e * 2.0f) || Math.abs(motionEvent.getY() - this.s) > pm.e * 2.0f) {
-            this.e = true;
-            this.a.setPressed(false);
-            this.a.setSelected(false);
+        dr1 dr1Var = new dr1(this, (byte) 0);
+        this.W = dr1Var;
+        pm.h3(dr1Var);
+    }
+
+    @Override // oa2
+    public final void W() {
+        ku1 ku1Var = this.X;
+        ku1Var.qa = ku1Var.getNotificationCenter().p(ku1.ee, ku1Var.qa, false);
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            pm.r(runnable);
+            this.W = null;
         }
-        if (motionEvent.getAction() == 1 && !this.d && !this.e) {
-            View view4 = this.n;
-            if (view4 != null) {
-                view4.callOnClick();
-                this.d = true;
-                return true;
-            }
-            if (this.b == null && (view2 = this.a) != null) {
-                view2.callOnClick();
-            }
+        if (i21.a) {
+            xc4.b("chatItemAnimator disable notifications");
         }
-        return true;
+        o1 o1Var = ku1Var.e0.getAdjustPanLayoutHelper().h;
+        pm.r(o1Var);
+        o1Var.run();
+        sw1 sw1Var = ku1Var.e0.P4;
+        pm.r(sw1Var);
+        sw1Var.run();
+    }
+
+    @Override // oa2, wb3, i89
+    public final void g() {
+        super.g();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            pm.r(runnable);
+        }
+        dr1 dr1Var = new dr1(this, (byte) 1);
+        this.W = dr1Var;
+        pm.h3(dr1Var);
     }
 }

@@ -2,28 +2,30 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class ynb extends tnb {
-    public rwb new_value;
-    public rwb prev_value;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public class ynb extends xnb {
+    public static final int constructor = 1018991608;
 
     @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "channelAdminLogEventActionChangeEmojiStatus";
+    public String getName() {
+        return "chatParticipants";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.prev_value = rwb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.new_value = rwb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.chat_id = inputSerializedData.readInt64(z);
+        this.participants = Vector.deserialize(inputSerializedData, new fce((byte) 17), z);
+        this.version = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1051328177);
-        this.prev_value.serializeToStream(outputSerializedData);
-        this.new_value.serializeToStream(outputSerializedData);
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(constructor);
+        outputSerializedData.writeInt64(this.chat_id);
+        Vector.serialize(outputSerializedData, this.participants);
+        outputSerializedData.writeInt32(this.version);
     }
 }

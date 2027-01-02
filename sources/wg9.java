@@ -1,17 +1,130 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class wg9 extends c8 {
-    @Override // c8, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = pm.M(250.0f);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class wg9 extends gla {
+    public boolean a0;
+    public final Paint b0;
+    private final Path c0;
+    public final RectF d0;
+    public final /* synthetic */ ch9 e0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wg9(ch9 ch9Var, Context context) {
+        super(context, null);
+        this.e0 = ch9Var;
+        this.b0 = new Paint(1);
+        this.c0 = new Path();
+        this.d0 = new RectF();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        ch9 ch9Var = this.e0;
+        Rect rect = ch9Var.x;
+        int q1 = eve.q1(ch9Var.M, ch9Var.getThemedColor(eve.X5));
+        Paint paint = this.b0;
+        paint.setColor(q1);
+        if (!ch9Var.I || ch9Var.y == null) {
+            canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+            super.dispatchDraw(canvas);
+            return;
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.d0;
+        rectF.set(0.0f, 0.0f, width, height);
+        rectF.inset(-pm.M(7.0f), -pm.M(7.0f));
+        float V1 = pm.V1(pm.O(22.0f), 0.0f, ch9Var.M);
+        pm.Z1(ch9Var.M, ch9Var.H, rectF, rectF);
+        rect.set(ch9Var.y.getBounds());
+        ch9Var.y.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+        ch9Var.y.s(V1);
+        ch9Var.y.setAlpha((int) ((1.0f - ch9Var.M) * 255.0f));
+        ch9Var.y.draw(canvas);
+        ch9Var.y.setBounds(rect);
+        rectF.inset(pm.M(7.0f), pm.M(7.0f));
+        canvas.drawRoundRect(rectF, V1, V1, paint);
+        if (ch9Var.w != null) {
+            canvas.save();
+            canvas.translate(pm.Y1(ch9Var.M, ch9Var.K[0], ch9Var.L[0]), pm.Y1(ch9Var.M, ch9Var.K[1], ch9Var.L[1]));
+            canvas.saveLayerAlpha(0.0f, 0.0f, ch9Var.w.getWidth(), ch9Var.w.getHeight(), (int) ((1.0f - ch9Var.M) * 255.0f), 31);
+            ch9Var.w.draw(canvas);
+            canvas.restore();
+            canvas.restore();
+            canvas.save();
+            canvas.translate(pm.V1(rectF.right, (ch9Var.C0.getX() + (ch9Var.e0.getX() + (ch9Var.d0.getX() + ch9Var.c0.getX()))) + ch9Var.C0.getWidth(), ch9Var.M) - ch9Var.w.s2.getWidth(), pm.V1(rectF.bottom, (ch9Var.C0.getY() + (ch9Var.e0.getY() + (ch9Var.d0.getY() + ch9Var.c0.getY()))) + ch9Var.C0.getHeight(), ch9Var.M) - ch9Var.w.s2.getHeight());
+            canvas.saveLayerAlpha(-pm.M(6.0f), -pm.M(6.0f), ch9Var.w.s2.getWidth(), ch9Var.w.s2.getHeight(), (int) ((1.0f - ch9Var.M) * 255.0f), 31);
+            ch9Var.w.s2.draw(canvas);
+            canvas.restore();
+            canvas.restore();
+        }
+        canvas.save();
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        int action = keyEvent.getAction();
+        ch9 ch9Var = this.e0;
+        if (action == 0 && keyEvent.getKeyCode() == 47 && keyEvent.isCtrlPressed()) {
+            if (ch9Var.A0()) {
+                sr2.u(null, 2131745531, new d41(ch9Var.b0, ch9Var.getResourceProvider()), R.raw.contact_check, 36);
+                return true;
+            }
+        } else if (!ch9Var.T.m3(keyEvent)) {
+            return super.dispatchKeyEvent(keyEvent);
+        }
+        return true;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x0074, code lost:
+    
+        if (r8.getY() < r1) goto L25;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x008a  */
+    @Override // android.view.ViewGroup, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        d24 d24Var;
+        ch9 ch9Var = this.e0;
+        if (!ch9Var.T.y3.w() || !ch9Var.T.z3.onTouchEvent(motionEvent)) {
+            int height = (!ch9Var.G0 || (d24Var = ch9Var.E0) == null) ? (getHeight() - pm.M(60.0f)) - Math.max(Math.max(ch9Var.H0, ch9Var.X0), ch9Var.Y0) : (int) d24Var.getY();
+            if (motionEvent.getAction() == 0 && ch9Var.F0 && motionEvent.getY() < height) {
+                ch9Var.n0(true);
+            }
+            if (motionEvent.getAction() == 0) {
+                if (motionEvent.getY() > pm.M(60.0f) + getPaddingTop()) {
+                }
+                if (motionEvent.getAction() == 0) {
+                    this.a0 = ch9Var.e0.getVisibility() == 0 && motionEvent.getY() >= ((float) ((getHeight() - pm.M(60.0f)) - Math.max(Math.max(ch9Var.H0, ch9Var.X0), ch9Var.Y0)));
+                }
+                if (!this.a0 || !ch9Var.T.n3(motionEvent)) {
+                    return super.dispatchTouchEvent(motionEvent);
+                }
+            }
+            if (ch9Var.T.z3.b(motionEvent)) {
+                motionEvent.setAction(3);
+            }
+            if (motionEvent.getAction() == 0) {
+            }
+            if (!this.a0) {
+            }
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        return true;
     }
 }

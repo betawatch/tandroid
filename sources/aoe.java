@@ -5,41 +5,38 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final class aoe extends TLMethod {
     private int flags;
-    public boolean force;
-    public ArrayList<w7c> id = new ArrayList<>();
-    public ArrayList<String> addresses = new ArrayList<>();
+    public wyb password;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        ivd ivdVar;
-        if (-1836156075 != i) {
-            ivdVar = null;
+        evd evdVar;
+        if (-422514943 != i) {
+            evdVar = null;
         } else {
-            ivdVar = new ivd();
-            ivdVar.addresses = new ArrayList<>();
-            ivdVar.users = new ArrayList<>();
+            evdVar = new evd();
+            evdVar.dcs = new ArrayList<>();
         }
-        return (ivd) TLObject.TLdeserialize("wallet.userAddresses", ivdVar, inputSerializedData, i, z);
+        return (evd) TLObject.TLdeserialize("wallet.secretPhraseParts", evdVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "wallet.getUserAddresses";
+        return "wallet.exportSecretPhrase";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1383456733);
-        int flag = TLObject.setFlag(this.flags, 1, this.force);
+        outputSerializedData.writeInt32(-1871197780);
+        int flag = TLObject.setFlag(this.flags, 1, this.password != null);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        Vector.serialize(outputSerializedData, this.id);
-        Vector.serializeString(outputSerializedData, this.addresses);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.password.serializeToStream(outputSerializedData);
+        }
     }
 }

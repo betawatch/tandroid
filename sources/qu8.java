@@ -1,296 +1,78 @@
 // default package
 
-import android.graphics.RectF;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ProfileActivity;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qu8 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
+public final class qu8 implements brf {
+    public final /* synthetic */ ja5 a;
 
-    public /* synthetic */ qu8(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+    public qu8(ja5 ja5Var) {
+        this.a = ja5Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final jxb jxbVar) {
-        byte b = this.a;
-        final ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = ProfileActivity.o7;
-                final byte b2 = 3;
-                pm.h3(new Runnable() { // from class: ru8
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        flb flbVar = flb.a;
-                        TLObject tLObject2 = tLObject;
-                        jxb jxbVar2 = jxbVar;
-                        ProfileActivity profileActivity2 = profileActivity;
-                        switch (b3) {
-                            case 0:
-                                RectF rectF2 = ProfileActivity.o7;
-                                if (jxbVar2 == null) {
-                                    if (loa.d(flbVar, tLObject2)) {
-                                        loa.v(null, 2131743292, j41.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    j41.c0(jxbVar2);
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                RectF rectF3 = ProfileActivity.o7;
-                                if (jxbVar2 == null) {
-                                    if (loa.d(flbVar, tLObject2)) {
-                                        loa.v(null, 2131743292, j41.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    j41.c0(jxbVar2);
-                                    break;
-                                }
-                                break;
-                            case 2:
-                                RectF rectF4 = ProfileActivity.o7;
-                                if (jxbVar2 == null) {
-                                    if (loa.d(flbVar, tLObject2)) {
-                                        loa.v(null, 2131743292, j41.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    j41.c0(jxbVar2);
-                                    break;
-                                }
-                                break;
-                            default:
-                                RectF rectF5 = ProfileActivity.o7;
-                                if (jxbVar2 == null) {
-                                    if (loa.d(flbVar, tLObject2)) {
-                                        loa.v(null, 2131743292, j41.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    j41.c0(jxbVar2);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 1:
-                RectF rectF2 = ProfileActivity.o7;
-                final byte b3 = 0;
-                pm.h3(new Runnable() { // from class: ru8
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        flb flbVar = flb.a;
-                        TLObject tLObject2 = tLObject;
-                        jxb jxbVar2 = jxbVar;
-                        ProfileActivity profileActivity2 = profileActivity;
-                        switch (b32) {
-                            case 0:
-                                RectF rectF22 = ProfileActivity.o7;
-                                if (jxbVar2 == null) {
-                                    if (loa.d(flbVar, tLObject2)) {
-                                        loa.v(null, 2131743292, j41.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    j41.c0(jxbVar2);
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                RectF rectF3 = ProfileActivity.o7;
-                                if (jxbVar2 == null) {
-                                    if (loa.d(flbVar, tLObject2)) {
-                                        loa.v(null, 2131743292, j41.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    j41.c0(jxbVar2);
-                                    break;
-                                }
-                                break;
-                            case 2:
-                                RectF rectF4 = ProfileActivity.o7;
-                                if (jxbVar2 == null) {
-                                    if (loa.d(flbVar, tLObject2)) {
-                                        loa.v(null, 2131743292, j41.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    j41.c0(jxbVar2);
-                                    break;
-                                }
-                                break;
-                            default:
-                                RectF rectF5 = ProfileActivity.o7;
-                                if (jxbVar2 == null) {
-                                    if (loa.d(flbVar, tLObject2)) {
-                                        loa.v(null, 2131743292, j41.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    j41.c0(jxbVar2);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 2:
-                RectF rectF3 = ProfileActivity.o7;
-                final byte b4 = 1;
-                pm.h3(new Runnable() { // from class: ru8
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b4;
-                        flb flbVar = flb.a;
-                        TLObject tLObject2 = tLObject;
-                        jxb jxbVar2 = jxbVar;
-                        ProfileActivity profileActivity2 = profileActivity;
-                        switch (b32) {
-                            case 0:
-                                RectF rectF22 = ProfileActivity.o7;
-                                if (jxbVar2 == null) {
-                                    if (loa.d(flbVar, tLObject2)) {
-                                        loa.v(null, 2131743292, j41.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    j41.c0(jxbVar2);
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                RectF rectF32 = ProfileActivity.o7;
-                                if (jxbVar2 == null) {
-                                    if (loa.d(flbVar, tLObject2)) {
-                                        loa.v(null, 2131743292, j41.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    j41.c0(jxbVar2);
-                                    break;
-                                }
-                                break;
-                            case 2:
-                                RectF rectF4 = ProfileActivity.o7;
-                                if (jxbVar2 == null) {
-                                    if (loa.d(flbVar, tLObject2)) {
-                                        loa.v(null, 2131743292, j41.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    j41.c0(jxbVar2);
-                                    break;
-                                }
-                                break;
-                            default:
-                                RectF rectF5 = ProfileActivity.o7;
-                                if (jxbVar2 == null) {
-                                    if (loa.d(flbVar, tLObject2)) {
-                                        loa.v(null, 2131743292, j41.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    j41.c0(jxbVar2);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 3:
-                RectF rectF4 = ProfileActivity.o7;
-                final byte b5 = 2;
-                pm.h3(new Runnable() { // from class: ru8
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b5;
-                        flb flbVar = flb.a;
-                        TLObject tLObject2 = tLObject;
-                        jxb jxbVar2 = jxbVar;
-                        ProfileActivity profileActivity2 = profileActivity;
-                        switch (b32) {
-                            case 0:
-                                RectF rectF22 = ProfileActivity.o7;
-                                if (jxbVar2 == null) {
-                                    if (loa.d(flbVar, tLObject2)) {
-                                        loa.v(null, 2131743292, j41.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    j41.c0(jxbVar2);
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                RectF rectF32 = ProfileActivity.o7;
-                                if (jxbVar2 == null) {
-                                    if (loa.d(flbVar, tLObject2)) {
-                                        loa.v(null, 2131743292, j41.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    j41.c0(jxbVar2);
-                                    break;
-                                }
-                                break;
-                            case 2:
-                                RectF rectF42 = ProfileActivity.o7;
-                                if (jxbVar2 == null) {
-                                    if (loa.d(flbVar, tLObject2)) {
-                                        loa.v(null, 2131743292, j41.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    j41.c0(jxbVar2);
-                                    break;
-                                }
-                                break;
-                            default:
-                                RectF rectF5 = ProfileActivity.o7;
-                                if (jxbVar2 == null) {
-                                    if (loa.d(flbVar, tLObject2)) {
-                                        loa.v(null, 2131743292, j41.b0(profileActivity2), null);
-                                        break;
-                                    }
-                                } else {
-                                    j41.c0(jxbVar2);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 4:
-                RectF rectF5 = ProfileActivity.o7;
-                if (tLObject != null) {
-                    pm.h3(new as8(profileActivity, tLObject, (byte) 17));
-                    break;
-                }
-                break;
-            default:
-                RectF rectF6 = ProfileActivity.o7;
-                if (tLObject instanceof oed) {
-                    profileActivity.L2 = (led) tLObject;
-                    break;
-                }
-                break;
+    @Override // brf
+    public final void a(int i) {
+        ja5 ja5Var = this.a;
+        int i2 = ja5Var.s1;
+        boolean z = i >= i2;
+        if (i != i2) {
+            ja5Var.s1 = i;
         }
+        ad7 ad7Var = ja5Var.W0;
+        if (ad7Var != null) {
+            vu8 vu8Var = ja5Var.H0;
+            ad7Var.b(i - (vu8Var != null ? vu8Var.j() : 0), z);
+        }
+    }
+
+    @Override // brf
+    public final void b(float f, int i, int i2) {
+        vo5 vo5Var;
+        ja5 ja5Var = this.a;
+        ja5Var.B(f, i);
+        if (i2 == 0) {
+            int k = ja5Var.H0.k(i);
+            ja5Var.getCurrentItemView();
+            int childCount = ja5Var.getChildCount();
+            for (int i3 = 0; i3 < childCount; i3++) {
+                View childAt = ja5Var.getChildAt(i3);
+                if (childAt instanceof vf0) {
+                    vu8 vu8Var = ja5Var.H0;
+                    int k2 = vu8Var.k(vu8Var.d.indexOf(childAt));
+                    ImageReceiver imageReceiver = ((vf0) childAt).getImageReceiver();
+                    boolean z = imageReceiver.x0;
+                    if (k2 >= 0 && k2 < ja5Var.a1.size()) {
+                        if (k2 == k) {
+                            if (!z) {
+                                imageReceiver.x0 = true;
+                                imageReceiver.u0(false);
+                            }
+                            vo5 vo5Var2 = (vo5) ja5Var.a1.get(k2);
+                            if (vo5Var2 != null) {
+                                sc4 I = sc4.I(ja5Var.P0);
+                                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = vo5Var2.f;
+                                if (tL_fileLocationToBeDeprecated != null) {
+                                    sc4.N.b(new yw3(I, tL_fileLocationToBeDeprecated, (byte) 22));
+                                }
+                            }
+                        } else if (z) {
+                            tn l = imageReceiver.l();
+                            if (l != null && (vo5Var = (vo5) ja5Var.a1.get(k2)) != null) {
+                                l.y(vo5Var.j, false, true);
+                            }
+                            imageReceiver.x0 = false;
+                            imageReceiver.v0();
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Override // brf
+    public final void c(int i) {
     }
 }

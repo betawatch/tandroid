@@ -8,13 +8,13 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class pt extends e implements ss7 {
-    public rb9 a;
-    public i93 b;
+public final class pt extends e implements fq7 {
+    public a89 a;
+    public d83 b;
     public boolean c;
-    public qyb d;
+    public iwb d;
     public int e;
     public final ArrayList f;
     public final ArrayList h;
@@ -33,52 +33,52 @@ public final class pt extends e implements ss7 {
         byte b = 1;
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(rf6.M0(2131754096, null));
+        this.simpleActionBar.setTitle(md6.M0(2131754096, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, b));
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
-        rb9 rb9Var = new rb9(context, null);
-        this.a = rb9Var;
-        rb9Var.z1();
+        a89 a89Var = new a89(context, null);
+        this.a = a89Var;
+        a89Var.z1();
         this.a.setLayoutManager(new nt((byte) 0, b, 0 == true ? 1 : 0));
         this.a.setVerticalScrollBarEnabled(false);
         this.a.setSectionsDrawBackground(true);
         this.a.setLayoutAnimation(null);
-        rb9 rb9Var2 = this.a;
-        i93 i93Var = new i93(this, b);
-        this.b = i93Var;
-        rb9Var2.setAdapter(i93Var);
-        ad3 ad3Var = new ad3();
-        ad3Var.n(350L);
-        ad3Var.o(t43.h);
-        ad3Var.C = false;
-        ad3Var.m = false;
-        this.a.setItemAnimator(ad3Var);
-        frameLayout.addView(this.a, g2i.c(-1.0f, -1));
+        a89 a89Var2 = this.a;
+        d83 d83Var = new d83(this, b);
+        this.b = d83Var;
+        a89Var2.setAdapter(d83Var);
+        wb3 wb3Var = new wb3();
+        wb3Var.n(350L);
+        wb3Var.o(q33.h);
+        wb3Var.C = false;
+        wb3Var.m = false;
+        this.a.setItemAnimator(wb3Var);
+        frameLayout.addView(this.a, f2i.c(-1.0f, -1));
         this.a.setOnItemClickListener(new t(this, (byte) 4));
         getContactsController().B();
-        qyb qybVar = getContactsController().b0;
-        this.d = qybVar;
-        if (qybVar == null) {
-            this.d = new ryb();
+        iwb iwbVar = getContactsController().b0;
+        this.d = iwbVar;
+        if (iwbVar == null) {
+            this.d = new jwb();
         }
         e0(false);
         return this.fragmentView;
     }
 
-    @Override // ss7
+    @Override // fq7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i != ws7.m0) {
-            if (i == ws7.P2) {
+        if (i != jq7.m0) {
+            if (i == jq7.P2) {
                 e0(true);
                 return;
             }
             return;
         }
-        qyb qybVar = getContactsController().b0;
-        this.d = qybVar;
-        if (qybVar == null) {
-            this.d = new ryb();
+        iwb iwbVar = getContactsController().b0;
+        this.d = iwbVar;
+        if (iwbVar == null) {
+            this.d = new jwb();
         }
         if (this.a != null) {
             for (int i3 = 0; i3 < this.a.getChildCount(); i3++) {
@@ -90,11 +90,11 @@ public final class pt extends e implements ss7 {
                     if (U < arrayList.size()) {
                         byte b = ((ot) arrayList.get(U)).d;
                         if (b == 1) {
-                            ((vre) childAt).setChecked(this.d.keep_archived_unmuted);
+                            ((ase) childAt).setChecked(this.d.keep_archived_unmuted);
                         } else if (b == 4) {
-                            ((vre) childAt).setChecked(this.d.keep_archived_folders);
+                            ((ase) childAt).setChecked(this.d.keep_archived_folders);
                         } else if (b == 7) {
-                            ((vre) childAt).setChecked(this.d.archive_and_mute_new_noncontact_peers);
+                            ((ase) childAt).setChecked(this.d.archive_and_mute_new_noncontact_peers);
                         }
                     }
                 }
@@ -109,30 +109,30 @@ public final class pt extends e implements ss7 {
         ArrayList arrayList2 = this.h;
         arrayList.addAll(arrayList2);
         arrayList2.clear();
-        arrayList2.add(new ot(0, 0, rf6.N0("ArchiveSettingUnmutedFolders")));
-        arrayList2.add(new ot(1, 1, rf6.N0("ArchiveSettingUnmutedFoldersCheck")));
-        arrayList2.add(new ot(2, 2, rf6.N0("ArchiveSettingUnmutedFoldersInfo")));
+        arrayList2.add(new ot(0, 0, md6.N0("ArchiveSettingUnmutedFolders")));
+        arrayList2.add(new ot(1, 1, md6.N0("ArchiveSettingUnmutedFoldersCheck")));
+        arrayList2.add(new ot(2, 2, md6.N0("ArchiveSettingUnmutedFoldersInfo")));
         if (getMessagesController().V0().size() > 1) {
-            arrayList2.add(new ot(0, 3, rf6.N0("ArchiveSettingUnmutedChats")));
-            arrayList2.add(new ot(1, 4, rf6.N0("ArchiveSettingUnmutedChatsCheck")));
-            arrayList2.add(new ot(2, 5, rf6.N0("ArchiveSettingUnmutedChatsInfo")));
+            arrayList2.add(new ot(0, 3, md6.N0("ArchiveSettingUnmutedChats")));
+            arrayList2.add(new ot(1, 4, md6.N0("ArchiveSettingUnmutedChatsCheck")));
+            arrayList2.add(new ot(2, 5, md6.N0("ArchiveSettingUnmutedChatsInfo")));
         }
-        arrayList2.add(new ot(0, 6, rf6.N0("NewChatsFromNonContacts")));
-        arrayList2.add(new ot(1, 7, rf6.N0("NewChatsFromNonContactsCheck")));
-        arrayList2.add(new ot(2, 8, rf6.N0("ArchiveAndMuteInfo")));
-        i93 i93Var = this.b;
-        if (i93Var == null) {
+        arrayList2.add(new ot(0, 6, md6.N0("NewChatsFromNonContacts")));
+        arrayList2.add(new ot(1, 7, md6.N0("NewChatsFromNonContactsCheck")));
+        arrayList2.add(new ot(2, 8, md6.N0("ArchiveAndMuteInfo")));
+        d83 d83Var = this.b;
+        if (d83Var == null) {
             return;
         }
         if (z) {
-            i93Var.E(arrayList, arrayList2);
+            d83Var.E(arrayList, arrayList2);
         } else {
-            i93Var.f();
+            d83Var.f();
         }
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final rb9 getListViewForSimpleGlass() {
+    public final a89 getListViewForSimpleGlass() {
         return this.a;
     }
 
@@ -143,18 +143,18 @@ public final class pt extends e implements ss7 {
 
     @Override // org.telegram.ui.ActionBar.e
     public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, ws7.m0);
+        getNotificationCenter().b(this, jq7.m0);
         return super.onFragmentCreate();
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, ws7.m0);
+        getNotificationCenter().n(this, jq7.m0);
         super.onFragmentDestroy();
         if (this.c) {
-            lyd lydVar = new lyd();
-            lydVar.settings = this.d;
-            getConnectionsManager().sendRequest(lydVar, new mf1((byte) 2));
+            qyd qydVar = new qyd();
+            qydVar.settings = this.d;
+            getConnectionsManager().sendRequest(qydVar, new gf1((byte) 2));
             this.c = false;
         }
     }

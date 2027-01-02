@@ -1,7 +1,286 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import android.os.Parcel;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class ypg {
-    public static final int[][] a = {new int[]{27, 917}, new int[]{522, 568, 723, 809}, new int[]{ws7.M3, ws7.e5, 436, ws7.G4, 646, 653, 428, 379}, new int[]{ws7.w4, 562, ws7.I3, 755, 599, 524, 801, ws7.P1, ws7.R4, ws7.A1, 442, 428, ws7.R4, 42, ws7.F2, 65}, new int[]{361, 575, 922, 525, ws7.F2, 586, 640, ws7.r5, 536, 742, 677, 742, 687, ws7.G4, ws7.W2, 517, ws7.v4, 494, ws7.l4, ws7.c2, 593, 800, 571, ws7.q5, 803, ws7.Q1, ws7.H3, 390, 685, ws7.A5, 63, 410}, new int[]{539, 422, 6, 93, 862, 771, 453, ws7.q1, 610, ws7.J4, ws7.r1, 505, 733, 877, 381, 612, 723, 476, 462, ws7.B2, 430, 609, 858, 822, 543, 376, 511, 400, 672, 762, ws7.F4, ws7.N2, 440, 35, 519, 31, 460, 594, ws7.B3, 535, 517, ws7.W5, 605, ws7.n2, 651, ws7.e3, 488, 502, 648, 733, 717, 83, 404, 97, ws7.C4, 771, 840, 629, 4, 381, 843, 623, ws7.m4, 543}, new int[]{521, ws7.g5, 864, 547, 858, 580, ws7.S4, 379, 53, 779, 897, 444, 400, 925, 749, 415, 822, 93, ws7.t3, ws7.l3, 928, ws7.S3, 583, 620, ws7.U3, ws7.d2, 447, 631, ws7.O4, 908, 490, 704, 516, ws7.g4, 457, 907, 594, 723, 674, ws7.O4, ws7.u4, 96, 684, 432, 686, 606, 860, 569, ws7.W2, ws7.v3, ws7.M1, ws7.P2, ws7.L3, ws7.J4, ws7.V2, 775, ws7.A4, ws7.C2, 40, 379, 712, 463, 646, 776, ws7.A2, 491, ws7.T4, 763, ws7.l2, 732, 95, ws7.s4, 447, 90, 507, 48, ws7.E3, 821, 808, 898, 784, 663, 627, 378, 382, ws7.k4, 380, 602, 754, ws7.G5, 89, 614, 87, 432, 670, 616, ws7.m2, 374, ws7.Q3, 726, 600, ws7.r4, 375, 898, 845, 454, ws7.Y5, ws7.N1, 814, 587, 804, 34, ws7.o3, ws7.A5, 539, ws7.T4, 827, 865, 37, 517, 834, ws7.l5, 550, 86, 801, 4, ws7.s1, 539}, new int[]{524, 894, 75, 766, 882, 857, 74, ws7.h3, 82, 586, 708, ws7.Y3, 905, 786, ws7.T1, 720, 858, ws7.X2, ws7.h5, 913, ws7.x4, ws7.T2, 375, 850, 438, 733, ws7.X2, ws7.C4, ws7.e3, ws7.C4, 828, 757, 710, 814, 919, 89, 68, 569, 11, ws7.h3, 796, 605, 540, 913, 801, 700, 799, 137, 439, 418, 592, 668, ws7.X5, 859, 370, 694, ws7.v5, 240, ws7.s3, ws7.f4, ws7.G4, 549, ws7.m3, 884, ws7.l5, 70, ws7.z5, 793, 490, ws7.w4, 877, ws7.r2, 749, 812, 684, 461, ws7.E5, 376, 849, 521, ws7.d5, ws7.N4, 803, 712, 19, ws7.c6, 399, 908, ws7.n1, 511, 51, 8, 517, ws7.B3, ws7.L4, 470, 637, 731, 66, ws7.d4, 917, ws7.r4, 463, 830, 730, 433, 848, 585, 136, 538, 906, 90, 2, ws7.M4, 743, ws7.c3, 655, 903, ws7.z5, 49, 802, 580, ws7.Z5, 588, ws7.R2, 462, 10, ws7.R1, 628, ws7.q5, 479, ws7.N1, 739, 71, ws7.l4, ws7.o5, 374, 601, ws7.V2, 605, ws7.X1, 673, 687, 234, 722, 384, ws7.G2, 752, 607, 640, 455, ws7.W2, 689, 707, 805, 641, 48, 60, 732, 621, 895, 544, ws7.j4, 852, 655, ws7.f5, 697, 755, 756, 60, ws7.H3, 773, 434, 421, 726, 528, 503, ws7.C1, 49, 795, 32, ws7.Z1, 500, ws7.N3, 836, 394, ws7.C4, 566, ws7.p5, 9, 647, 550, 73, 914, ws7.M5, ws7.J1, 32, 681, ws7.B5, 792, 620, 60, 609, 441, ws7.J2, 791, 893, 754, 605, 383, ws7.E3, 749, 760, ws7.q3, 54, ws7.T4, ws7.R1, 54, 834, ws7.V4, 922, ws7.U2, 910, 532, 609, 829, ws7.S2, 20, ws7.w2, 29, 872, 449, 83, 402, 41, 656, 505, 579, 481, ws7.C2, 404, ws7.Z3, 688, 95, 497, 555, 642, 543, ws7.d5, ws7.o2, 924, 558, 648, 55, 497, 10}, new int[]{ws7.W5, 77, 373, 504, 35, 599, 428, ws7.k3, 409, 574, ws7.C1, 498, ws7.H4, 380, ws7.U5, 492, ws7.a3, ws7.n4, 920, ws7.k2, 914, ws7.V4, ws7.F3, 643, ws7.Q4, 871, ws7.c5, 88, 87, ws7.W2, ws7.W5, 781, 846, 75, ws7.x5, 520, 435, 543, 203, 666, ws7.X3, ws7.Q5, 781, 621, 640, ws7.q4, 794, 534, 539, 781, 408, 390, 644, ws7.m1, 476, 499, ws7.M4, 632, 545, 37, 858, 916, 552, 41, 542, ws7.L4, ws7.G1, ws7.u4, 383, 800, 485, 98, 752, 472, 761, ws7.r1, 784, 860, 658, 741, ws7.M4, ws7.h3, 681, 407, 855, 85, 99, 62, 482, ws7.J2, 20, ws7.T4, 451, 593, 913, ws7.X1, 808, 684, ws7.J4, 536, 561, 76, 653, 899, 729, 567, 744, 390, 513, ws7.V2, 516, ws7.g4, 240, 518, 794, 395, 768, 848, 51, 610, 384, ws7.x2, ws7.T2, 826, ws7.y5, 596, 786, ws7.Z4, 570, 381, 415, 641, ws7.l2, ws7.M3, ws7.g2, 429, 531, ws7.k3, 676, 710, 89, ws7.x2, ws7.a5, 402, 40, 708, 575, ws7.r2, 864, ws7.F3, 65, 861, 841, 512, ws7.t2, 477, ws7.x3, 92, ws7.c6, 785, ws7.K4, ws7.b6, 850, 836, 827, 736, 707, 94, 8, 494, ws7.y1, 521, 2, 499, 851, 543, ws7.h2, 729, 771, 95, ws7.W3, 361, 578, ws7.t5, 856, 797, ws7.L4, 51, 684, 466, 533, 820, 669, 45, 902, 452, ws7.w2, ws7.M5, ws7.S3, ws7.C2, 35, 463, 651, 51, 699, 591, 452, 578, 37, ws7.H1, ws7.U4, ws7.C5, 552, 43, 427, ws7.D1, 662, 777, 475, 850, 764, 364, 578, 911, ws7.F4, 711, 472, 420, ws7.T3, ws7.K4, 594, 394, 511, ws7.x5, 589, 777, 699, 688, 43, 408, 842, 383, 721, 521, 560, 644, 714, 559, 62, ws7.a2, 873, 663, 713, ws7.o2, 672, 729, 624, 59, ws7.W2, 417, ws7.n2, ws7.m3, 563, 564, ws7.N5, 693, ws7.t1, 608, 563, 365, ws7.K2, 772, 677, ws7.g5, ws7.W3, ws7.X5, 708, 410, 579, 870, 617, 841, 632, 860, ws7.L4, 536, 35, 777, 618, 586, 424, 833, 77, 597, ws7.Q5, ws7.r4, 757, 632, 695, 751, ws7.B5, ws7.V3, ws7.N2, 45, 787, 680, 18, 66, 407, 369, 54, 492, ws7.E3, 613, 830, 922, 437, 519, 644, 905, 789, 420, ws7.b5, 441, ws7.k3, ws7.W4, 892, 827, ws7.W1, 537, 381, 662, 513, 56, ws7.a4, ws7.L5, ws7.Q3, 797, 838, 837, 720, ws7.A3, ws7.d5, 631, 61, 87, 560, ws7.g5, 756, 665, 397, 808, 851, ws7.f5, 473, 795, 378, 31, 647, 915, 459, 806, 590, 731, 425, ws7.s3, 548, ws7.X3, ws7.r5, 881, 699, 535, 673, 782, ws7.n3, 815, 905, ws7.Z4, 843, 922, ws7.D4, 73, 469, 791, 660, ws7.r2, 498, ws7.e5, ws7.k2, 422, 907, 817, ws7.Q2, 62, 16, 425, 535, ws7.G5, ws7.I4, 437, 375, ws7.v4, 610, ws7.S4, ws7.M2, 923, ws7.A1, 667, 751, ws7.X5, 62, 366, 691, 379, 687, 842, 37, ws7.b6, 720, 742, ws7.A5, 5, 39, 923, ws7.h5, 424, ws7.Q3, 749, ws7.r5, 54, 669, ws7.m5, ws7.M5, ws7.V4, 534, ws7.p1, 667, 488, 640, 672, 576, 540, ws7.m5, 486, 721, 610, 46, 656, 447, ws7.A2, 616, 464, ws7.T2, 531, ws7.T4, ws7.r5, 762, 752, 533, ws7.E2, ws7.R1, 14, 381, 433, 717, 45, ws7.v1, 20, 596, ws7.G4, 736, ws7.T1, 646, 411, 877, 669, ws7.W1, 919, 45, 780, 407, ws7.t2, ws7.C5, 899, ws7.u2, 726, 600, ws7.v5, 498, 655, ws7.b6, 752, 768, ws7.z3, 849, 647, 63, ws7.g5, 863, ws7.Z3, 366, ws7.a5, ws7.E4, 738, 675, 410, 389, ws7.S3, 31, ws7.F1, ws7.Z4, ws7.l4}};
+public final class ypg extends tcg implements IInterface {
+    public static final dg6 i = new dg6("MediaRouterProxy", null);
+    public final sx6 b;
+    public final he1 c;
+    public final HashMap d;
+    public final grg e;
+    public final boolean f;
+
+    public ypg(Context context, sx6 sx6Var, he1 he1Var, mb4 mb4Var) {
+        super("com.google.android.gms.cast.framework.internal.IMediaRouter", (byte) 4);
+        this.d = new HashMap();
+        this.b = sx6Var;
+        this.c = he1Var;
+        int i2 = Build.VERSION.SDK_INT;
+        boolean z = false;
+        dg6 dg6Var = i;
+        if (i2 <= 32) {
+            Log.i(dg6Var.a, dg6Var.d("Don't need to set MediaRouterParams for Android S v2 or below", new Object[0]));
+            return;
+        }
+        dg6Var.b("Set up MediaRouterParams based on module flag and CastOptions for Android T or above", new Object[0]);
+        this.e = new grg(he1Var);
+        Intent intent = new Intent(context, (Class<?>) v17.class);
+        intent.setPackage(context.getPackageName());
+        boolean isEmpty = context.getPackageManager().queryBroadcastReceivers(intent, 0).isEmpty();
+        this.f = !isEmpty;
+        if (!isEmpty) {
+            kii.a(mei.e0);
+        }
+        mb4Var.m(new String[]{"com.google.android.gms.cast.FLAG_OUTPUT_SWITCHER_ENABLED"}).addOnCompleteListener(new ubg(this, he1Var, z, (byte) 8));
+    }
+
+    public final void T(yy6 yy6Var) {
+        this.b.getClass();
+        sx6.b();
+        x25 c = sx6.c();
+        c.D = yy6Var;
+        qg2 qg2Var = yy6Var != null ? new qg2(c, yy6Var) : null;
+        qg2 qg2Var2 = c.C;
+        if (qg2Var2 != null) {
+            qg2Var2.i();
+        }
+        c.C = qg2Var;
+        if (qg2Var != null) {
+            c.l();
+        }
+    }
+
+    public final void U(kx6 kx6Var, int i2) {
+        Set set = (Set) this.d.get(kx6Var);
+        if (set != null) {
+            Iterator it = set.iterator();
+            while (it.hasNext()) {
+                this.b.a(kx6Var, (lx6) it.next(), i2);
+            }
+        }
+    }
+
+    public final void V(kx6 kx6Var) {
+        Set set = (Set) this.d.get(kx6Var);
+        if (set != null) {
+            Iterator it = set.iterator();
+            while (it.hasNext()) {
+                this.b.h((lx6) it.next());
+            }
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // tcg
+    public final boolean d(int i2, Parcel parcel, Parcel parcel2) {
+        xlg xlgVar = null;
+        Bundle bundle = null;
+        HashMap hashMap = this.d;
+        int i3 = 0;
+        sx6 sx6Var = this.b;
+        switch (i2) {
+            case 1:
+                Bundle bundle2 = (Bundle) rtg.a(parcel, Bundle.CREATOR);
+                IBinder readStrongBinder = parcel.readStrongBinder();
+                if (readStrongBinder != null) {
+                    IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.internal.IMediaRouterCallback");
+                    xlgVar = queryLocalInterface instanceof xlg ? (xlg) queryLocalInterface : new xlg(readStrongBinder, "com.google.android.gms.cast.framework.internal.IMediaRouterCallback", (byte) 3);
+                }
+                rtg.b(parcel);
+                kx6 b = kx6.b(bundle2);
+                if (b != null) {
+                    if (!hashMap.containsKey(b)) {
+                        hashMap.put(b, new HashSet());
+                    }
+                    ((Set) hashMap.get(b)).add(new cng(xlgVar));
+                }
+                parcel2.writeNoException();
+                return true;
+            case 2:
+                Bundle bundle3 = (Bundle) rtg.a(parcel, Bundle.CREATOR);
+                int readInt = parcel.readInt();
+                rtg.b(parcel);
+                kx6 b2 = kx6.b(bundle3);
+                if (b2 != null) {
+                    if (Looper.myLooper() == Looper.getMainLooper()) {
+                        U(b2, readInt);
+                    } else {
+                        new v99(Looper.getMainLooper(), (byte) 3).post(new xr((Object) this, (Object) b2, readInt, (byte) 6));
+                    }
+                }
+                parcel2.writeNoException();
+                return true;
+            case 3:
+                Bundle bundle4 = (Bundle) rtg.a(parcel, Bundle.CREATOR);
+                rtg.b(parcel);
+                kx6 b3 = kx6.b(bundle4);
+                if (b3 != null) {
+                    if (Looper.myLooper() == Looper.getMainLooper()) {
+                        V(b3);
+                    } else {
+                        new v99(Looper.getMainLooper(), (byte) 3).post(new azg(this, b3, (byte) 17));
+                    }
+                }
+                parcel2.writeNoException();
+                return true;
+            case 4:
+                Bundle bundle5 = (Bundle) rtg.a(parcel, Bundle.CREATOR);
+                int readInt2 = parcel.readInt();
+                rtg.b(parcel);
+                kx6 b4 = kx6.b(bundle5);
+                if (b4 != null) {
+                    sx6Var.getClass();
+                    sx6.b();
+                    x25 c = sx6.c();
+                    ArrayList arrayList = c.j;
+                    if (!b4.d()) {
+                        if ((readInt2 & 2) != 0 || !c.p) {
+                            ux6 ux6Var = c.u;
+                            Object[] objArr = ux6Var != null && ux6Var.c && c.f();
+                            int size = arrayList.size();
+                            for (int i4 = 0; i4 < size; i4++) {
+                                qx6 qx6Var = (qx6) arrayList.get(i4);
+                                if (((readInt2 & 1) != 0 && qx6Var.d()) || ((objArr != false && !qx6Var.d() && qx6Var.c() != c.r) || !qx6Var.h(b4))) {
+                                }
+                            }
+                        }
+                        i3 = 1;
+                    }
+                }
+                parcel2.writeNoException();
+                parcel2.writeInt(i3);
+                return true;
+            case 5:
+                String readString = parcel.readString();
+                rtg.b(parcel);
+                dg6 dg6Var = i;
+                dg6Var.b("select route with routeId = %s", readString);
+                sx6Var.getClass();
+                sx6.b();
+                ArrayList arrayList2 = sx6.c().j;
+                int size2 = arrayList2.size();
+                int i5 = 0;
+                while (true) {
+                    if (i5 < size2) {
+                        Object obj = arrayList2.get(i5);
+                        i5++;
+                        qx6 qx6Var2 = (qx6) obj;
+                        if (qx6Var2.c.equals(readString)) {
+                            dg6Var.b("media route is found and selected", new Object[0]);
+                            sx6.b();
+                            sx6.c().i(qx6Var2, 3);
+                        }
+                    }
+                }
+                parcel2.writeNoException();
+                return true;
+            case 6:
+                sx6Var.getClass();
+                sx6.b();
+                qx6 qx6Var3 = sx6.c().v;
+                if (qx6Var3 == null) {
+                    fce.b("There is no default route.  The media router has not yet been fully initialized.");
+                    return false;
+                }
+                sx6.b();
+                sx6.c().i(qx6Var3, 3);
+                parcel2.writeNoException();
+                return true;
+            case 7:
+                sx6Var.getClass();
+                sx6.b();
+                qx6 qx6Var4 = sx6.c().v;
+                if (qx6Var4 == null) {
+                    fce.b("There is no default route.  The media router has not yet been fully initialized.");
+                    return false;
+                }
+                boolean equals = sx6.f().c.equals(qx6Var4.c);
+                parcel2.writeNoException();
+                int i6 = rtg.a;
+                parcel2.writeInt(equals ? 1 : 0);
+                return true;
+            case 8:
+                String readString2 = parcel.readString();
+                rtg.b(parcel);
+                sx6Var.getClass();
+                sx6.b();
+                ArrayList arrayList3 = sx6.c().j;
+                int size3 = arrayList3.size();
+                int i7 = 0;
+                while (true) {
+                    if (i7 < size3) {
+                        Object obj2 = arrayList3.get(i7);
+                        i7++;
+                        qx6 qx6Var5 = (qx6) obj2;
+                        if (qx6Var5.c.equals(readString2)) {
+                            bundle = qx6Var5.s;
+                        }
+                    }
+                }
+                parcel2.writeNoException();
+                if (bundle == null) {
+                    parcel2.writeInt(0);
+                    return true;
+                }
+                parcel2.writeInt(1);
+                bundle.writeToParcel(parcel2, 1);
+                return true;
+            case 9:
+                sx6Var.getClass();
+                String str = sx6.f().c;
+                parcel2.writeNoException();
+                parcel2.writeString(str);
+                return true;
+            case 10:
+                parcel2.writeNoException();
+                parcel2.writeInt(12451000);
+                return true;
+            case 11:
+                Iterator it = hashMap.values().iterator();
+                while (it.hasNext()) {
+                    Iterator it2 = ((Set) it.next()).iterator();
+                    while (it2.hasNext()) {
+                        sx6Var.h((lx6) it2.next());
+                    }
+                }
+                hashMap.clear();
+                parcel2.writeNoException();
+                return true;
+            case 12:
+                sx6Var.getClass();
+                sx6.b();
+                qx6 qx6Var6 = sx6.c().w;
+                if (qx6Var6 != null && sx6.f().c.equals(qx6Var6.c)) {
+                    i3 = 1;
+                }
+                parcel2.writeNoException();
+                int i8 = rtg.a;
+                parcel2.writeInt(i3);
+                return true;
+            case 13:
+                int readInt3 = parcel.readInt();
+                rtg.b(parcel);
+                sx6Var.getClass();
+                sx6.j(readInt3);
+                parcel2.writeNoException();
+                return true;
+            default:
+                return false;
+        }
+    }
 }

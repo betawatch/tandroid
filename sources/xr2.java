@@ -1,50 +1,9 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Arrays;
-import java.util.Comparator;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class xr2 extends g08 implements Serializable {
-    public final Comparator[] a;
-
-    public xr2(l61 l61Var, l61 l61Var2) {
-        this.a = new Comparator[]{l61Var, l61Var2};
-    }
-
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        int i = 0;
-        while (true) {
-            Comparator[] comparatorArr = this.a;
-            if (i >= comparatorArr.length) {
-                return 0;
-            }
-            int compare = comparatorArr[i].compare(obj, obj2);
-            if (compare != 0) {
-                return compare;
-            }
-            i++;
-        }
-    }
-
-    @Override // java.util.Comparator
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof xr2) {
-            return Arrays.equals(this.a, ((xr2) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.a);
-    }
-
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class xr2 extends yj6 {
     public final String toString() {
-        return c50.k(new StringBuilder("Ordering.compound("), Arrays.toString(this.a), ")");
+        return this.a + "=" + f();
     }
 }

@@ -1,35 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class dfi {
-    public static final hca a(hca hcaVar, ojh ojhVar) {
-        hcaVar.getClass();
-        ojhVar.getClass();
-        if (!lv5.a(hcaVar.e(), jca.b)) {
-            return hcaVar.isInline() ? a(hcaVar.i(0), ojhVar) : hcaVar;
-        }
-        dqh.a(hcaVar);
-        return hcaVar;
-    }
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
 
-    public static final ncg b(c06 c06Var, hca hcaVar) {
-        hcaVar.getClass();
-        z8i e = hcaVar.e();
-        if (e instanceof eo8) {
-            return ncg.f;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public abstract class dfi {
+    public static sqf a(View view, uqf uqfVar) {
+        sqf sqfVar = uqfVar.b;
+        if (sqfVar != null) {
+            return sqfVar;
         }
-        if (lv5.a(e, pgb.c)) {
-            return ncg.d;
+        View rootView = view.getRootView();
+        if (view == rootView) {
+            ld6.l("Cannot add OnPostDrawListener to root view");
+            return null;
         }
-        if (!lv5.a(e, pgb.d)) {
-            return ncg.c;
+        if (!(rootView instanceof ViewGroup)) {
+            return null;
         }
-        hca a = a(hcaVar.i(0), c06Var.b);
-        z8i e2 = a.e();
-        if ((e2 instanceof vr8) || lv5.a(e2, jca.c)) {
-            return ncg.e;
+        ViewGroup viewGroup = (ViewGroup) rootView;
+        sqf sqfVar2 = (sqf) viewGroup.getTag(R.id.tag_view_on_post_draw_root_state);
+        if (sqfVar2 == null) {
+            bd bdVar = new bd(viewGroup.getContext(), (byte) 11);
+            sqf sqfVar3 = new sqf(bdVar);
+            viewGroup.setTag(R.id.tag_view_on_post_draw_root_state, sqfVar3);
+            if (viewGroup instanceof FrameLayout) {
+                viewGroup.addView(bdVar, new FrameLayout.LayoutParams(1, 1, 17));
+            } else {
+                viewGroup.addView(bdVar, new ViewGroup.LayoutParams(1, 1));
+            }
+            sqfVar2 = sqfVar3;
         }
-        throw new i06("Value of type '" + a.a() + "' can't be used in JSON as a key in the map. It should have either primitive or enum kind, but its kind is '" + a.e() + "'.\nUse 'allowStructuredMapKeys = true' in 'Json {}' builder to convert such maps to [key1, value1, key2, value2,...] arrays.");
+        uqfVar.b = sqfVar2;
+        return sqfVar2;
     }
 }

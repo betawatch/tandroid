@@ -1,29 +1,16 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final class gn9 extends zef {
-    public static final /* synthetic */ int b = 0;
+public final class gn9 {
+    public final long a;
+    public long b = 0;
+    public final boolean c;
+    public final bbd d;
 
-    static {
-        zef.h(new gn9());
-    }
-
-    @Override // zef
-    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
-        ((hn9) view).h((hm0) affVar.H, (ul9) affVar.I);
-    }
-
-    @Override // zef
-    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
-        return new hn9(context, wueVar);
-    }
-
-    @Override // zef
-    public final boolean f() {
-        return false;
+    public gn9(long j, boolean z, bbd bbdVar) {
+        this.a = j;
+        this.c = z;
+        this.d = bbdVar;
     }
 }

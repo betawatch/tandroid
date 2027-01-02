@@ -1,41 +1,99 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
+import android.os.AsyncTask;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.util.Set;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Semaphore;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class lhg extends z45 {
-    public static final op m = new op("Auth.Api.Identity.SignIn.API", new iv5(8), new mp());
-    public final String l;
+public final class lhg {
+    public bc6 a;
+    public boolean b = false;
+    public boolean c = false;
+    public boolean d = true;
+    public boolean e = false;
+    public Executor f;
+    public volatile uy g;
+    public volatile uy h;
+    public final Semaphore i;
+    public final Set j;
 
-    public lhg(Context context, fig figVar) {
-        super(context, m, figVar, y45.c);
-        this.l = nhg.a();
+    public lhg(SignInHubActivity signInHubActivity, Set set) {
+        signInHubActivity.getApplicationContext();
+        this.i = new Semaphore(0);
+        this.j = set;
     }
 
-    public static qna f(Intent intent) {
-        Status status = Status.h;
-        if (intent == null) {
-            throw new pp(status);
+    public final void a() {
+        if (this.h != null || this.g == null) {
+            return;
         }
-        Parcelable.Creator<Status> creator = Status.CREATOR;
-        byte[] byteArrayExtra = intent.getByteArrayExtra("status");
-        Status status2 = (Status) (byteArrayExtra == null ? null : q8i.a(byteArrayExtra, creator));
-        if (status2 == null) {
-            throw new pp(Status.r);
+        this.g.getClass();
+        if (this.f == null) {
+            this.f = AsyncTask.THREAD_POOL_EXECUTOR;
         }
-        if (!status2.b()) {
-            throw new pp(status2);
+        uy uyVar = this.g;
+        Executor executor = this.f;
+        if (uyVar.b == 1) {
+            uyVar.b = 2;
+            executor.execute(uyVar.a);
+            return;
         }
-        Parcelable.Creator<qna> creator2 = qna.CREATOR;
-        byte[] byteArrayExtra2 = intent.getByteArrayExtra("sign_in_credential");
-        qna qnaVar = (qna) (byteArrayExtra2 != null ? q8i.a(byteArrayExtra2, creator2) : null);
-        if (qnaVar != null) {
-            return qnaVar;
+        int F = qm8.F(uyVar.b);
+        if (F == 1) {
+            fce.b("Cannot execute task: the task is already running.");
+        } else if (F != 2) {
+            fce.b("We should never reach this state");
+        } else {
+            fce.b("Cannot execute task: the task has already been executed (a task can be executed only once)");
         }
-        throw new pp(status);
+    }
+
+    public final boolean b() {
+        if (this.g == null) {
+            return false;
+        }
+        boolean z = this.b;
+        if (!z) {
+            if (z) {
+                c();
+            } else {
+                this.e = true;
+            }
+        }
+        uy uyVar = this.h;
+        uy uyVar2 = this.g;
+        if (uyVar != null) {
+            uyVar2.getClass();
+            this.g = null;
+            return false;
+        }
+        uyVar2.getClass();
+        uy uyVar3 = this.g;
+        uyVar3.c.set(true);
+        boolean cancel = uyVar3.a.cancel(false);
+        if (cancel) {
+            this.h = this.g;
+        }
+        this.g = null;
+        return cancel;
+    }
+
+    public final void c() {
+        b();
+        this.g = new uy(this);
+        a();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(64);
+        Class<?> cls = getClass();
+        sb.append(cls.getSimpleName());
+        sb.append("{");
+        sb.append(Integer.toHexString(System.identityHashCode(cls)));
+        sb.append(" id=0}");
+        return sb.toString();
     }
 }

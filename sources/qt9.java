@@ -1,96 +1,106 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.lang.reflect.Array;
-import org.telegram.messenger.a;
+import android.app.Application;
+import android.os.Bundle;
+import java.lang.reflect.Constructor;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public abstract class qt9 {
-    public static final String[] a = {"round_video_switch_back_to_front_ms", "round_video_switch_front_to_back_ms"};
-    public static final int[][] b = (int[][]) Array.newInstance((Class<?>) Integer.TYPE, 2, 8);
-    public static final int[] c = new int[2];
-    public static final int[] d = new int[2];
-    public static boolean e;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class qt9 implements nqf {
+    public final Application a;
+    public final mqf b;
+    public final Bundle c;
+    public final j46 d;
+    public final cq e;
 
-    public static int a(int i) {
-        int i2 = c[i];
-        if (i2 == 0) {
-            return i == 0 ? 680 : 630;
+    public qt9(Application application, pt9 pt9Var, Bundle bundle) {
+        mqf mqfVar;
+        this.e = pt9Var.g();
+        this.d = pt9Var.m();
+        this.c = bundle;
+        this.a = application;
+        if (application != null) {
+            mqfVar = mqf.d;
+            if (mqfVar == null) {
+                mqfVar = new mqf(application);
+                mqf.d = mqfVar;
+            }
+        } else {
+            mqfVar = new mqf(null);
         }
-        int i3 = 0;
-        for (int i4 = 0; i4 < i2; i4++) {
-            i3 += b[i][i4];
-        }
-        return Math.round(i3 / i2);
+        this.b = mqfVar;
     }
 
-    public static void b() {
-        int[] iArr = c;
-        if (e) {
-            return;
-        }
-        e = true;
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("mainconfig", 0);
-        int i = 0;
-        while (true) {
-            String[] strArr = a;
-            if (i >= 2) {
-                return;
-            }
-            String string = sharedPreferences.getString(strArr[i], null);
-            if (string != null && !string.isEmpty()) {
-                String[] split = string.split(",");
-                for (int max = Math.max(0, split.length - 8); max < split.length; max++) {
-                    try {
-                        int max2 = Math.max(ws7.d3, Math.min(2000, Integer.parseInt(split[max])));
-                        int[] iArr2 = b[i];
-                        int i2 = iArr[i];
-                        iArr[i] = i2 + 1;
-                        iArr2[i2] = max2;
-                    } catch (NumberFormatException unused) {
-                    }
-                }
-                d[i] = iArr[i] % 8;
-            }
-            i++;
-        }
+    @Override // nqf
+    public final /* synthetic */ jqf B(xh2 xh2Var, i13 i13Var) {
+        return dja.a(this, xh2Var, i13Var);
     }
 
-    public static void c(int i) {
-        int i2 = c[i];
-        int i3 = i2 == 8 ? d[i] : 0;
-        StringBuilder sb = new StringBuilder(i2 * 5);
-        for (int i4 = 0; i4 < i2; i4++) {
-            if (i4 > 0) {
-                sb.append(',');
-            }
-            sb.append(b[i][(i3 + i4) % 8]);
+    @Override // nqf
+    public final jqf t(Class cls, i13 i13Var) {
+        AutoCloseable autoCloseable;
+        Application application;
+        i13Var.getClass();
+        String str = (String) i13Var.c(qii.e);
+        if (str == null) {
+            fce.b("VIEW_MODEL_KEY must always be provided by ViewModelProvider");
+            return null;
         }
-        a.b.getSharedPreferences("mainconfig", 0).edit().putString(a[i], sb.toString()).apply();
-    }
-
-    public static synchronized int d(et9 et9Var, et9 et9Var2, int i) {
-        int a2;
-        synchronized (qt9.class) {
-            b();
-            if (et9Var == et9Var2) {
-                throw new IllegalArgumentException("Camera switch direction must change");
-            }
-            int i2 = et9Var == et9.b ? 0 : 1;
-            int max = Math.max(ws7.d3, Math.min(2000, i));
-            int[] iArr = b[i2];
-            int[] iArr2 = d;
-            iArr[iArr2[i2]] = max;
-            iArr2[i2] = (iArr2[i2] + 1) % 8;
-            int[] iArr3 = c;
-            int i3 = iArr3[i2];
-            if (i3 < 8) {
-                iArr3[i2] = i3 + 1;
-            }
-            c(i2);
-            a2 = a(i2);
+        byte b = 1;
+        byte b2 = 0;
+        if (i13Var.c(iqg.a) != null && i13Var.c(iqg.b) != null) {
+            Application application2 = (Application) i13Var.c(mqf.e);
+            boolean isAssignableFrom = qm.class.isAssignableFrom(cls);
+            Constructor a = (!isAssignableFrom || application2 == null) ? rt9.a(cls, rt9.b) : rt9.a(cls, rt9.a);
+            return a == null ? this.b.t(cls, i13Var) : (!isAssignableFrom || application2 == null) ? rt9.b(cls, a, iqg.a(i13Var)) : rt9.b(cls, a, application2, iqg.a(i13Var));
         }
-        return a2;
+        if (this.d == null) {
+            fce.b("SAVED_STATE_REGISTRY_OWNER_KEY andVIEW_MODEL_STORE_OWNER_KEY must be provided in the creation extras tosuccessfully create a ViewModel.");
+            return null;
+        }
+        j46 j46Var = this.d;
+        if (j46Var == null) {
+            o4g.c("SavedStateViewModelFactory constructed with empty constructor supports only calls to create(modelClass: Class<T>, extras: CreationExtras).");
+            return null;
+        }
+        boolean isAssignableFrom2 = qm.class.isAssignableFrom(cls);
+        Constructor a2 = (!isAssignableFrom2 || this.a == null) ? rt9.a(cls, rt9.b) : rt9.a(cls, rt9.a);
+        if (a2 == null) {
+            if (this.a != null) {
+                return this.b.a(cls);
+            }
+            oqf oqfVar = oqf.b;
+            if (oqfVar == null) {
+                oqfVar = new oqf(b2);
+                oqf.b = oqfVar;
+            }
+            return oqfVar.a(cls);
+        }
+        cq cqVar = this.e;
+        cqVar.getClass();
+        Bundle bundle = this.c;
+        Bundle c = cqVar.c(str);
+        Class[] clsArr = it9.f;
+        it9 a3 = y9i.a(c, bundle);
+        jt9 jt9Var = new jt9(str, a3);
+        jt9Var.a(cqVar, j46Var);
+        i46 i46Var = ((t46) j46Var).b;
+        if (i46Var == i46.b || i46Var.compareTo(i46.d) >= 0) {
+            cqVar.g();
+        } else {
+            j46Var.a(new yb3(j46Var, cqVar, b));
+        }
+        jqf b3 = (!isAssignableFrom2 || (application = this.a) == null) ? rt9.b(cls, a2, a3) : rt9.b(cls, a2, application, a3);
+        b3.getClass();
+        kqf kqfVar = b3.a;
+        if (kqfVar.d) {
+            kqf.a(jt9Var);
+            return b3;
+        }
+        synchronized (kqfVar.a) {
+            autoCloseable = (AutoCloseable) kqfVar.b.put("androidx.lifecycle.savedstate.vm.tag", jt9Var);
+        }
+        kqf.a(autoCloseable);
+        return b3;
     }
 }

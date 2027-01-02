@@ -1,29 +1,22 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class iwb extends gwb {
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "emojiGroupGreeting";
-    }
+public abstract class iwb extends TLObject {
+    public boolean archive_and_mute_new_noncontact_peers;
+    public csb disallowed_stargifts;
+    public boolean display_gifts_button;
+    public int flags;
+    public boolean hide_read_marks;
+    public boolean keep_archived_folders;
+    public boolean keep_archived_unmuted;
+    public boolean new_noncontact_peers_require_premium;
+    public long noncontact_peers_paid_stars;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.title = inputSerializedData.readString(z);
-        this.icon_emoji_id = inputSerializedData.readInt64(z);
-        this.emoticons = Vector.deserializeString(inputSerializedData, z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2133693241);
-        outputSerializedData.writeString(this.title);
-        outputSerializedData.writeInt64(this.icon_emoji_id);
-        Vector.serializeString(outputSerializedData, this.emoticons);
+    public static iwb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (iwb) TLObject.TLdeserialize("GlobalPrivacySettings", i != -908533988 ? i != -29248689 ? null : new jwb() : new kwb(), inputSerializedData, i, z);
     }
 }

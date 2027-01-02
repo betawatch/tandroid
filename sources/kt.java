@@ -7,10 +7,10 @@ import j$.util.DesugarCollections;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class kt extends e4 {
-    public static final Parcelable.Creator<kt> CREATOR = new xtg(27);
+    public static final Parcelable.Creator<kt> CREATOR = new qtg(27);
     public final String a;
     public final String b;
     public final ArrayList c;
@@ -41,7 +41,7 @@ public final class kt extends e4 {
             return false;
         }
         kt ktVar = (kt) obj;
-        return se1.d(this.a, ktVar.a) && se1.d(this.b, ktVar.b) && se1.d(this.c, ktVar.c) && se1.d(this.d, ktVar.d) && se1.d(this.e, ktVar.e) && se1.d(this.f, ktVar.f) && se1.d(this.h, ktVar.h);
+        return me1.d(this.a, ktVar.a) && me1.d(this.b, ktVar.b) && me1.d(this.c, ktVar.c) && me1.d(this.d, ktVar.d) && me1.d(this.e, ktVar.e) && me1.d(this.f, ktVar.f) && me1.d(this.h, ktVar.h);
     }
 
     public final int hashCode() {
@@ -52,28 +52,28 @@ public final class kt extends e4 {
         ArrayList arrayList = this.c;
         int size = arrayList == null ? 0 : arrayList.size();
         String valueOf = String.valueOf(this.e);
-        StringBuilder o = loa.o("applicationId: ", this.a, ", name: ", this.b, ", namespaces.count: ");
-        o.append(size);
-        o.append(", senderAppIdentifier: ");
-        o.append(this.d);
-        o.append(", senderAppLaunchUrl: ");
-        dd8.r(o, valueOf, ", iconUrl: ", this.f, ", type: ");
-        o.append(this.h);
-        return o.toString();
+        StringBuilder n = dja.n("applicationId: ", this.a, ", name: ", this.b, ", namespaces.count: ");
+        n.append(size);
+        n.append(", senderAppIdentifier: ");
+        n.append(this.d);
+        n.append(", senderAppLaunchUrl: ");
+        s98.r(n, valueOf, ", iconUrl: ", this.f, ", type: ");
+        n.append(this.h);
+        return n.toString();
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.l(parcel, 2, this.a);
-        o8i.l(parcel, 3, this.b);
-        o8i.n(parcel, 5, DesugarCollections.unmodifiableList(this.c));
-        o8i.l(parcel, 6, this.d);
-        o8i.k(parcel, 7, this.e, i);
-        o8i.l(parcel, 8, this.f);
-        o8i.l(parcel, 9, this.h);
-        o8i.a(parcel, 10, this.n);
-        o8i.a(parcel, 11, this.r);
-        o8i.s(parcel, r);
+        int r = c9i.r(parcel, 20293);
+        c9i.l(parcel, 2, this.a);
+        c9i.l(parcel, 3, this.b);
+        c9i.n(parcel, 5, DesugarCollections.unmodifiableList(this.c));
+        c9i.l(parcel, 6, this.d);
+        c9i.k(parcel, 7, this.e, i);
+        c9i.l(parcel, 8, this.f);
+        c9i.l(parcel, 9, this.h);
+        c9i.a(parcel, 10, this.n);
+        c9i.a(parcel, 11, this.r);
+        c9i.s(parcel, r);
     }
 }

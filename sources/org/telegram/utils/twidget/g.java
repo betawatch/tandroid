@@ -1,21 +1,21 @@
 package org.telegram.utils.twidget;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class g implements f9g, e9g {
+public final /* synthetic */ class g implements z8g, y8g {
     public final /* synthetic */ Object a;
 
     public /* synthetic */ g(Object obj) {
         this.a = obj;
     }
 
-    @Override // f9g
+    @Override // z8g
     public final void a(byte[] bArr) {
         ((WidgetEngineBackend) this.a).lambda$selectableText$5(bArr);
     }
 
-    @Override // e9g
+    @Override // y8g
     public final void run() {
-        ((f9g) this.a).a(null);
+        ((z8g) this.a).a(null);
     }
 }

@@ -1,0 +1,146 @@
+// default package
+
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.animation.AccelerateInterpolator;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class m0b extends FrameLayout {
+    public vf0 a;
+    public dsb b;
+    public Object c;
+    public long d;
+    public boolean e;
+    public float f;
+    public boolean h;
+    public ln8 n;
+    public boolean r;
+    public boolean s;
+    public ave w;
+
+    static {
+        new AccelerateInterpolator(0.5f);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        boolean drawChild = super.drawChild(canvas, view, j);
+        vf0 vf0Var = this.a;
+        if (view == vf0Var) {
+            boolean z = this.e;
+            float f = 1.0f;
+            float f2 = 0.8f;
+            if ((z && this.f != 0.8f) || (!z && this.f != 1.0f)) {
+                long currentTimeMillis = System.currentTimeMillis();
+                long j2 = currentTimeMillis - this.d;
+                this.d = currentTimeMillis;
+                if (this.e) {
+                    float f3 = this.f;
+                    if (f3 != 0.8f) {
+                        f = f3 - (j2 / 400.0f);
+                        this.f = f;
+                        if (f < 0.8f) {
+                            this.f = 0.8f;
+                            f = f2;
+                        }
+                        vf0Var.setScaleX(f);
+                        vf0Var.setScaleY(this.f);
+                        vf0Var.invalidate();
+                        invalidate();
+                    }
+                }
+                f2 = (j2 / 400.0f) + this.f;
+                this.f = f2;
+                if (f2 > 1.0f) {
+                    this.f = 1.0f;
+                    vf0Var.setScaleX(f);
+                    vf0Var.setScaleY(this.f);
+                    vf0Var.invalidate();
+                    invalidate();
+                }
+                f = f2;
+                vf0Var.setScaleX(f);
+                vf0Var.setScaleY(this.f);
+                vf0Var.invalidate();
+                invalidate();
+            }
+        }
+        return drawChild;
+    }
+
+    public Object getParentObject() {
+        return this.c;
+    }
+
+    public j57 getSendAnimationData() {
+        vf0 vf0Var = this.a;
+        ImageReceiver imageReceiver = vf0Var.getImageReceiver();
+        if (!imageReceiver.D()) {
+            return null;
+        }
+        j57 j57Var = new j57();
+        vf0Var.getLocationInWindow(new int[2]);
+        j57Var.a = imageReceiver.q() + r2[0];
+        j57Var.b = imageReceiver.r() + r2[1];
+        j57Var.c = imageReceiver.Q0;
+        return j57Var;
+    }
+
+    public dsb getSticker() {
+        return this.b;
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (this.b == null) {
+            return;
+        }
+        String str = null;
+        for (int i = 0; i < this.b.attributes.size(); i++) {
+            esb esbVar = this.b.attributes.get(i);
+            if (esbVar instanceof msb) {
+                String str2 = esbVar.alt;
+                str = (str2 == null || str2.length() <= 0) ? null : esbVar.alt;
+            }
+        }
+        if (str != null) {
+            StringBuilder l = b50.l(str, " ");
+            l.append(md6.M0(2131753889, null));
+            accessibilityNodeInfo.setText(l.toString());
+        } else {
+            accessibilityNodeInfo.setText(md6.M0(2131753889, null));
+        }
+        accessibilityNodeInfo.setEnabled(true);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + pm.M(76.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(78.0f), TLObject.FLAG_30));
+    }
+
+    public void setClearsInputField(boolean z) {
+        this.h = z;
+    }
+
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        vf0 vf0Var = this.a;
+        if ((vf0Var.getImageReceiver().i1 != 0) != z) {
+            vf0Var.getImageReceiver().i1 = z ? 1 : 0;
+            vf0Var.invalidate();
+        }
+        super.setPressed(z);
+    }
+
+    public void setScaled(boolean z) {
+        this.e = z;
+        this.d = System.currentTimeMillis();
+        invalidate();
+    }
+}

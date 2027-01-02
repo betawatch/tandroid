@@ -1,48 +1,66 @@
 // default package
 
-import java.io.InputStream;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class m79 extends q61 {
-    public final long d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class m79 extends j89 implements jk5 {
+    public final yjf a;
+    public final a89 b;
+    public final int c;
+    public final boolean d;
 
-    public m79(InputStream inputStream, long j, long j2) {
-        super(inputStream, j);
-        this.d = j + j2;
+    public m79(a89 a89Var, yjf yjfVar, int i, boolean z) {
+        this.b = a89Var;
+        this.a = yjfVar;
+        this.c = i;
+        this.d = z;
     }
 
-    public final long f() {
-        return this.d - this.b;
+    @Override // jk5
+    public final void b(lcb lcbVar, RectF rectF) {
+        lcbVar.b = true;
     }
 
-    @Override // q61, java.io.FilterInputStream, java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
-        long j = this.b;
-        long j2 = i2 + j;
-        long j3 = this.d;
-        if (j2 <= j3 || (i2 = (int) (j3 - j)) != 0) {
-            return super.read(bArr, i, i2);
+    @Override // j89
+    public final void d(Rect rect, View view, RecyclerView recyclerView, w89 w89Var) {
+        int b;
+        if (((Boolean) this.a.a(view)).booleanValue()) {
+            int i = this.c;
+            rect.right = i;
+            rect.left = i;
+            z89 W = recyclerView.W(view);
+            d89 adapter = recyclerView.getAdapter();
+            if (W == null || adapter == null || (b = W.b()) == -1) {
+                return;
+            }
+            boolean z = b == 0;
+            boolean z2 = b == adapter.b() - 1;
+            if (z) {
+                rect.top = this.d ? i : pm.M(4.0f);
+            }
+            if (z2) {
+                rect.bottom = i;
+            }
         }
-        return -1;
     }
 
-    @Override // q61, java.io.FilterInputStream, java.io.InputStream
-    public final long skip(long j) {
-        long j2 = this.b;
-        long j3 = j2 + j;
-        long j4 = this.d;
-        if (j3 > j4) {
-            j = (int) (j4 - j2);
-        }
-        return super.skip(j);
+    @Override // jk5
+    public final void e(Canvas canvas, RectF rectF) {
+        canvas.save();
+        canvas.clipRect(rectF);
+        this.b.X0(canvas);
+        canvas.restore();
     }
 
-    @Override // q61, java.io.FilterInputStream, java.io.InputStream
-    public final int read() {
-        if (this.b == this.d) {
-            return -1;
+    @Override // j89
+    public final void f(Canvas canvas, RecyclerView recyclerView) {
+        if (recyclerView instanceof a89) {
+            ((a89) recyclerView).X0(canvas);
         }
-        return super.read();
     }
 }

@@ -1,16 +1,25 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.widget.RemoteViews;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class fmi {
-    public static /* synthetic */ boolean a(Unsafe unsafe, api apiVar, long j, Object obj, Object obj2) {
-        while (!unsafe.compareAndSwapObject(apiVar, j, obj, obj2)) {
-            if (unsafe.getObject(apiVar, j) != obj && unsafe.getObject(apiVar, j) != obj) {
-                return false;
-            }
-        }
-        return true;
+public final class fmi extends e4 {
+    public static final Parcelable.Creator<fmi> CREATOR = new edi((byte) 17);
+    public String[] a;
+    public int[] b;
+    public RemoteViews c;
+    public byte[] d;
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9i.r(parcel, 20293);
+        c9i.m(parcel, 1, this.a);
+        c9i.g(parcel, 2, this.b);
+        c9i.k(parcel, 3, this.c, i);
+        c9i.c(parcel, 4, this.d);
+        c9i.s(parcel, r);
     }
 }

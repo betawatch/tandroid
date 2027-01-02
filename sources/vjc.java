@@ -1,56 +1,28 @@
 // default package
 
-import java.io.File;
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class vjc extends TLObject {
-    public int flags;
-    public File local;
-    public boolean part;
-    public boolean rtl;
-    public String url;
-    public boolean v2;
-    public int views;
-    public boolean web;
-    public ArrayList<wjc> blocks = new ArrayList<>();
-    public ArrayList<TLRPC.Photo> photos = new ArrayList<>();
-    public ArrayList<TLRPC.Document> documents = new ArrayList<>();
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class vjc extends oic {
+    public ArrayList<skc> items = new ArrayList<>();
 
-    public static vjc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        mmc tL_pagePart_layer67;
-        switch (i) {
-            case TL_iv.TL_pagePart_layer67.constructor /* -1913754556 */:
-                tL_pagePart_layer67 = new TL_iv.TL_pagePart_layer67();
-                break;
-            case TL_iv.TL_pagePart_layer82.constructor /* -1908433218 */:
-                tL_pagePart_layer67 = new TL_iv.TL_pagePart_layer82();
-                break;
-            case mmc.constructor /* -1738178803 */:
-                tL_pagePart_layer67 = new mmc();
-                break;
-            case -1366746132:
-                tL_pagePart_layer67 = new nmc();
-                break;
-            case TL_iv.TL_pageFull_layer67.constructor /* -677274263 */:
-                tL_pagePart_layer67 = new TL_iv.TL_pageFull_layer67();
-                break;
-            case -241590104:
-                tL_pagePart_layer67 = new omc();
-                tL_pagePart_layer67.url = "";
-                break;
-            case TL_iv.TL_pageFull_layer82.constructor /* 1433323434 */:
-                tL_pagePart_layer67 = new TL_iv.TL_pageFull_layer82();
-                break;
-            default:
-                tL_pagePart_layer67 = null;
-                break;
-        }
-        return (vjc) TLObject.TLdeserialize("Page", tL_pagePart_layer67, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "pageBlockList";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.items = Vector.deserialize(inputSerializedData, new tbc((byte) 7), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-454524911);
+        Vector.serialize(outputSerializedData, this.items);
     }
 }

@@ -1,16 +1,7 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract class jli {
-    public static /* synthetic */ boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, gii giiVar, Object obj, Object obj2) {
-        while (!atomicReferenceFieldUpdater.compareAndSet(giiVar, obj, obj2)) {
-            if (atomicReferenceFieldUpdater.get(giiVar) != obj && atomicReferenceFieldUpdater.get(giiVar) != obj) {
-                return false;
-            }
-        }
-        return true;
-    }
+    public abstract void a(Exception exc);
 }

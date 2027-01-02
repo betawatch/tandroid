@@ -1,106 +1,53 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.regex.Pattern;
-import org.telegram.messenger.a;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class t26 {
-    public static final Pattern a = Pattern.compile("(?:\\b[a-zA-Z][a-zA-Z0-9+.\\-]*://|\\bwww\\.)\\S+|(?<![\\p{L}\\p{N}_])@[a-zA-Z0-9_]+");
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class t26 implements te {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ HashMap c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean e;
 
-    public static void a(String str, s26 s26Var, r26 r26Var) {
-        b(str, s26Var, r26Var, false);
+    public /* synthetic */ t26(int i, HashMap hashMap, boolean z, boolean z2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = hashMap;
+        this.d = z;
+        this.e = z2;
     }
 
-    public static void b(String str, s26 s26Var, r26 r26Var, boolean z) {
-        if (z) {
-            try {
-                xj7.d(a.b);
-            } catch (IllegalStateException e) {
-                if (!z) {
-                    b(str, s26Var, r26Var, true);
-                    return;
-                } else {
-                    r26Var.m(e);
-                    qe4.g(e, false);
-                    return;
-                }
-            } catch (Exception e2) {
-                r26Var.m(e2);
-                qe4.g(e2, true);
-                return;
-            } catch (Throwable th) {
-                r26Var.m(null);
-                qe4.g(th, false);
-                return;
-            }
+    @Override // te
+    public final void r(bf bfVar, int i) {
+        switch (this.a) {
+            case 0:
+                int i2 = this.b;
+                HashMap hashMap = this.c;
+                boolean z = this.d;
+                boolean z2 = this.e;
+                String str = LaunchActivity.I1;
+                Utilities.e.b(new gu2(wu2.r(i2), hashMap, z, z2, false, (byte) 0));
+                break;
+            case 1:
+                int i3 = this.b;
+                HashMap hashMap2 = this.c;
+                boolean z3 = this.d;
+                boolean z4 = this.e;
+                String str2 = LaunchActivity.I1;
+                Utilities.e.b(new gu2(wu2.r(i3), hashMap2, z3, z4, true, (byte) 0));
+                break;
+            default:
+                int i4 = this.b;
+                HashMap hashMap3 = this.c;
+                boolean z5 = this.d;
+                boolean z6 = this.e;
+                String str3 = LaunchActivity.I1;
+                Utilities.e.b(new gu2(wu2.r(i4), hashMap3, z5, z6, true, (byte) 0));
+                break;
         }
-        b2i.a().d(str).addOnSuccessListener(new dz4((Object) s26Var, (byte) 24)).addOnFailureListener(new dz4((Object) r26Var, (byte) 25));
-    }
-
-    public static void c(String str, sv3 sv3Var, ne6 ne6Var, boolean z) {
-        if (z) {
-            try {
-                xj7.d(a.b);
-            } catch (IllegalStateException e) {
-                if (!z) {
-                    c(str, sv3Var, ne6Var, true);
-                    return;
-                } else {
-                    ne6Var.m(e);
-                    qe4.g(e, false);
-                    return;
-                }
-            } catch (Throwable th) {
-                ne6Var.m(th instanceof Exception ? th : null);
-                qe4.g(th, false);
-                return;
-            }
-        }
-        b2i.a().e(str).addOnSuccessListener(new dz4((Object) sv3Var, (byte) 26)).addOnFailureListener(new dz4((Object) ne6Var, (byte) 27));
-    }
-
-    public static String d(String str, ArrayList arrayList) {
-        int i;
-        if (str == null || str.isEmpty()) {
-            return "";
-        }
-        StringBuilder sb = new StringBuilder(str);
-        if (arrayList != null) {
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                fec fecVar = (fec) arrayList.get(i2);
-                if ((fecVar instanceof ffc) || (fecVar instanceof vec) || (fecVar instanceof rec) || (fecVar instanceof xec) || (fecVar instanceof kec) || (fecVar instanceof lec) || (fecVar instanceof hec) || (fecVar instanceof nec)) {
-                    int min = Math.min(sb.length(), fecVar.offset + fecVar.length);
-                    for (int max = Math.max(0, fecVar.offset); max < min; max++) {
-                        sb.setCharAt(max, ' ');
-                    }
-                }
-            }
-        }
-        String replaceAll = a.matcher(sb).replaceAll(" ");
-        StringBuilder sb2 = new StringBuilder(replaceAll.length());
-        int i3 = 0;
-        boolean z = false;
-        while (i3 < replaceAll.length()) {
-            int codePointAt = replaceAll.codePointAt(i3);
-            int charCount = Character.charCount(codePointAt);
-            int type = Character.getType(codePointAt);
-            boolean z2 = type == 6 || type == 8;
-            boolean z3 = codePointAt == 39 || codePointAt == 8217 || codePointAt == 700 || codePointAt == 45 || codePointAt == 8204 || codePointAt == 8205;
-            if (Character.isLetter(codePointAt) && codePointAt != 8505 && codePointAt != 700) {
-                if (!z && sb2.length() > 0) {
-                    sb2.append(' ');
-                }
-                sb2.appendCodePoint(codePointAt);
-                z = true;
-            } else if (z && (z2 || (z3 && (i = i3 + charCount) < replaceAll.length() && Character.isLetter(replaceAll.codePointAt(i))))) {
-                sb2.appendCodePoint(codePointAt);
-            } else {
-                z = false;
-            }
-            i3 += charCount;
-        }
-        return sb2.toString();
     }
 }

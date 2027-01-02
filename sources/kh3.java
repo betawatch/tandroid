@@ -1,40 +1,39 @@
 // default package
 
-import android.app.Dialog;
 import android.content.DialogInterface;
-import android.widget.ImageView;
-import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class kh3 implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class kh3 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ dk3 b;
 
-    public /* synthetic */ kh3(Object obj, byte b) {
+    public /* synthetic */ kh3(dk3 dk3Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = dk3Var;
     }
 
     @Override // android.content.DialogInterface.OnDismissListener
     public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        Object obj = this.b;
+        dk3 dk3Var = this.b;
         switch (b) {
             case 0:
-                nh3 nh3Var = (nh3) obj;
-                Dialog dialog = nh3Var.z0;
-                if (dialog != null) {
-                    nh3Var.onDismiss(dialog);
+                dk3Var.f4();
+                break;
+            case 1:
+                if (dk3Var.b4 != null) {
+                    dk3Var.getMessagesController().A4(0L, dk3Var.b4);
+                    dk3Var.b4 = null;
+                    dk3Var.p5();
                     break;
                 }
                 break;
+            case 2:
+                dk3Var.H3(true);
+                break;
             default:
-                ImageView imageView = ((PhotoViewer) obj).H3;
-                if (imageView != null) {
-                    imageView.animate().alpha(0.0f).withEndAction(new ke8(this, (byte) 4)).setDuration(150L).start();
-                    break;
-                }
+                dk3Var.H3(true);
                 break;
         }
     }

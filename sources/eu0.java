@@ -1,48 +1,101 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.util.HashMap;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class eu0 extends mrf {
-    public final fu0[] a = new fu0[3];
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ tb9 c;
-    public final /* synthetic */ gu0 d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class eu0 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nu0 b;
+    public final /* synthetic */ long c;
 
-    public eu0(gu0 gu0Var, Context context, tb9 tb9Var) {
-        this.d = gu0Var;
-        this.b = context;
-        this.c = tb9Var;
+    public /* synthetic */ eu0(nu0 nu0Var, long j, byte b) {
+        this.a = b;
+        this.b = nu0Var;
+        this.c = j;
     }
 
-    @Override // mrf
-    public final void b(View view, int i, int i2) {
-        this.c.K(view);
-    }
-
-    @Override // mrf
-    public final View d(int i) {
-        fu0[] fu0VarArr = this.a;
-        if (fu0VarArr[i] == null) {
-            fu0VarArr[i] = new fu0(this.d, this.b, i);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, bvb bvbVar) {
+        switch (this.a) {
+            case 0:
+                final byte b = 1;
+                final nu0 nu0Var = this.b;
+                final long j = this.c;
+                pm.h3(new Runnable() { // from class: gu0
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b2 = b;
+                        long j2 = j;
+                        TLObject tLObject2 = tLObject;
+                        nu0 nu0Var2 = nu0Var;
+                        switch (b2) {
+                            case 0:
+                                boolean z = tLObject2 instanceof wrd;
+                                HashMap hashMap = nu0Var2.c;
+                                if (z) {
+                                    hashMap.put(Long.valueOf(j2), (wrd) tLObject2);
+                                } else {
+                                    hashMap.put(Long.valueOf(j2), null);
+                                }
+                                nu0Var2.b.put(Long.valueOf(j2), Long.valueOf(System.currentTimeMillis()));
+                                jq7.f(nu0Var2.a).k(jq7.I3, Long.valueOf(j2));
+                                break;
+                            default:
+                                boolean z2 = tLObject2 instanceof wrd;
+                                HashMap hashMap2 = nu0Var2.e;
+                                if (z2) {
+                                    hashMap2.put(Long.valueOf(j2), (wrd) tLObject2);
+                                } else {
+                                    hashMap2.put(Long.valueOf(j2), null);
+                                }
+                                nu0Var2.d.put(Long.valueOf(j2), Long.valueOf(System.currentTimeMillis()));
+                                jq7.f(nu0Var2.a).k(jq7.I3, Long.valueOf(j2));
+                                break;
+                        }
+                    }
+                });
+                break;
+            default:
+                final byte b2 = 0;
+                final nu0 nu0Var2 = this.b;
+                final long j2 = this.c;
+                pm.h3(new Runnable() { // from class: gu0
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b22 = b2;
+                        long j22 = j2;
+                        TLObject tLObject2 = tLObject;
+                        nu0 nu0Var22 = nu0Var2;
+                        switch (b22) {
+                            case 0:
+                                boolean z = tLObject2 instanceof wrd;
+                                HashMap hashMap = nu0Var22.c;
+                                if (z) {
+                                    hashMap.put(Long.valueOf(j22), (wrd) tLObject2);
+                                } else {
+                                    hashMap.put(Long.valueOf(j22), null);
+                                }
+                                nu0Var22.b.put(Long.valueOf(j22), Long.valueOf(System.currentTimeMillis()));
+                                jq7.f(nu0Var22.a).k(jq7.I3, Long.valueOf(j22));
+                                break;
+                            default:
+                                boolean z2 = tLObject2 instanceof wrd;
+                                HashMap hashMap2 = nu0Var22.e;
+                                if (z2) {
+                                    hashMap2.put(Long.valueOf(j22), (wrd) tLObject2);
+                                } else {
+                                    hashMap2.put(Long.valueOf(j22), null);
+                                }
+                                nu0Var22.d.put(Long.valueOf(j22), Long.valueOf(System.currentTimeMillis()));
+                                jq7.f(nu0Var22.a).k(jq7.I3, Long.valueOf(j22));
+                                break;
+                        }
+                    }
+                });
+                break;
         }
-        return fu0VarArr[i];
-    }
-
-    @Override // mrf
-    public final int e() {
-        return this.a.length;
-    }
-
-    @Override // mrf
-    public final CharSequence g(int i) {
-        return rf6.M0(i == 1 ? 2131744337 : i == 2 ? 2131744336 : 2131744338, null);
-    }
-
-    @Override // mrf
-    public final int h(int i) {
-        return i;
     }
 }

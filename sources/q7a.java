@@ -1,28 +1,26 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class q7a extends d89 {
-    public final /* synthetic */ st P;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q7a(int i, st stVar, j63 j63Var, Context context) {
-        super(1, i, j63Var, context, false, true);
-        this.P = stVar;
-    }
-
-    @Override // d89
-    public final void b(long j) {
-        e R = LaunchActivity.R();
-        if (R == null) {
-            return;
+/* loaded from: classes.dex */
+public abstract class q7a extends s7a {
+    public static List a(i7a i7aVar) {
+        i7aVar.getClass();
+        Iterator it = i7aVar.iterator();
+        if (!it.hasNext()) {
+            return m24.a;
         }
-        efb createOverlayStoryViewer = R.createOverlayStoryViewer();
-        createOverlayStoryViewer.getClass();
-        createOverlayStoryViewer.H(getContext(), j, b9b.a(((u7a) this.P.e).r));
+        Object next = it.next();
+        if (!it.hasNext()) {
+            return el2.a(next);
+        }
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(next);
+        while (it.hasNext()) {
+            arrayList.add(it.next());
+        }
+        return arrayList;
     }
 }

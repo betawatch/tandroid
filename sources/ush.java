@@ -1,19 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class ush implements lw7 {
-    public static final ush a = new ush();
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.util.Arrays;
 
-    static {
-        emg.o(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, new rwg(1)), 2)), 3)));
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class ush implements Comparable {
+    public static int c(byte b) {
+        return (b >> 5) & 7;
     }
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static ush d(byte... bArr) {
+        bArr.getClass();
+        jth jthVar = new jth(new ByteArrayInputStream(Arrays.copyOf(bArr, bArr.length)));
+        try {
+            return omi.a(jthVar);
+        } finally {
+            try {
+                jthVar.close();
+            } catch (IOException unused) {
+            }
         }
-        throw null;
+    }
+
+    public int a() {
+        return 0;
+    }
+
+    public final ush b(Class cls) {
+        if (cls.isInstance(this)) {
+            return (ush) cls.cast(this);
+        }
+        throw new ksh(tm6.q("Expected a ", cls.getName(), " value, but got ", getClass().getName()));
+    }
+
+    public int zza() {
+        return c(Byte.MIN_VALUE);
     }
 }

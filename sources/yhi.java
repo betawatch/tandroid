@@ -1,27 +1,29 @@
 // default package
 
-import android.content.Context;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class yhi implements fhi {
-    public final w56 a;
-    public final pgi b;
+public final class yhi extends e4 implements ve9 {
+    public static final Parcelable.Creator<yhi> CREATOR = new edi(12);
+    public Status a;
+    public ArrayList b;
+    public String[] c;
 
-    public yhi(Context context, pgi pgiVar) {
-        this.b = pgiVar;
-        y61 y61Var = y61.e;
-        ocf.b(context);
-        mcf c = ocf.a().c(y61Var);
-        if (y61.d.contains(new y44("json"))) {
-            new w56(new sbi(c, (byte) 4));
-        }
-        this.a = new w56(new sbi(c, (byte) 5));
+    @Override // ve9
+    public final Status a() {
+        return this.a;
     }
 
-    @Override // fhi
-    public final void a(yy yyVar) {
-        this.b.getClass();
-        ((ncf) this.a.get()).a(yyVar.b ? mb0.a(yyVar.l()) : new mb0(null, yyVar.l(), xr8.b, null), new v8f((byte) 8));
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9i.r(parcel, 20293);
+        c9i.k(parcel, 1, this.a, i);
+        c9i.p(parcel, 2, this.b);
+        c9i.m(parcel, 3, this.c);
+        c9i.s(parcel, r);
     }
 }

@@ -9,9 +9,9 @@ import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class gr extends uh2 {
+public final class gr extends yg2 {
     public boolean H;
     public final fr r;
     public Drawable s;
@@ -28,7 +28,47 @@ public final class gr extends uh2 {
         this.r = frVar;
     }
 
-    public final void A0() {
+    @Override // yg2
+    public final void K(AttributeSet attributeSet, int i) {
+        super.K(attributeSet, R.attr.seekBarStyle);
+        fr frVar = this.r;
+        Context context = frVar.getContext();
+        int[] iArr = i39.g;
+        lu6 J0 = lu6.J0(context, attributeSet, iArr, R.attr.seekBarStyle);
+        TypedArray typedArray = (TypedArray) J0.c;
+        eqf.k(frVar, frVar.getContext(), iArr, attributeSet, (TypedArray) J0.c, R.attr.seekBarStyle);
+        Drawable E0 = J0.E0(0);
+        if (E0 != null) {
+            frVar.setThumb(E0);
+        }
+        Drawable D0 = J0.D0(1);
+        Drawable drawable = this.s;
+        if (drawable != null) {
+            drawable.setCallback(null);
+        }
+        this.s = D0;
+        if (D0 != null) {
+            D0.setCallback(frVar);
+            D0.setLayoutDirection(frVar.getLayoutDirection());
+            if (D0.isStateful()) {
+                D0.setState(frVar.getDrawableState());
+            }
+            l0();
+        }
+        frVar.invalidate();
+        if (typedArray.hasValue(3)) {
+            this.x = tr3.b(typedArray.getInt(3, -1), this.x);
+            this.H = true;
+        }
+        if (typedArray.hasValue(2)) {
+            this.w = J0.C0(2);
+            this.y = true;
+        }
+        J0.O0();
+        l0();
+    }
+
+    public final void l0() {
         Drawable drawable = this.s;
         if (drawable != null) {
             if (this.y || this.H) {
@@ -47,7 +87,7 @@ public final class gr extends uh2 {
         }
     }
 
-    public final void B0(Canvas canvas) {
+    public final void o0(Canvas canvas) {
         if (this.s != null) {
             int max = this.r.getMax();
             if (max > 1) {
@@ -66,45 +106,5 @@ public final class gr extends uh2 {
                 canvas.restoreToCount(save);
             }
         }
-    }
-
-    @Override // uh2
-    public final void e0(AttributeSet attributeSet, int i) {
-        super.e0(attributeSet, R.attr.seekBarStyle);
-        fr frVar = this.r;
-        Context context = frVar.getContext();
-        int[] iArr = v69.g;
-        c27 I = c27.I(context, attributeSet, iArr, R.attr.seekBarStyle);
-        TypedArray typedArray = (TypedArray) I.c;
-        fqf.k(frVar, frVar.getContext(), iArr, attributeSet, (TypedArray) I.c, R.attr.seekBarStyle);
-        Drawable D = I.D(0);
-        if (D != null) {
-            frVar.setThumb(D);
-        }
-        Drawable B = I.B(1);
-        Drawable drawable = this.s;
-        if (drawable != null) {
-            drawable.setCallback(null);
-        }
-        this.s = B;
-        if (B != null) {
-            B.setCallback(frVar);
-            B.setLayoutDirection(frVar.getLayoutDirection());
-            if (B.isStateful()) {
-                B.setState(frVar.getDrawableState());
-            }
-            A0();
-        }
-        frVar.invalidate();
-        if (typedArray.hasValue(3)) {
-            this.x = dt3.b(typedArray.getInt(3, -1), this.x);
-            this.H = true;
-        }
-        if (typedArray.hasValue(2)) {
-            this.w = I.A(2);
-            this.y = true;
-        }
-        I.N();
-        A0();
     }
 }

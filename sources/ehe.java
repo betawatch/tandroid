@@ -5,31 +5,26 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final class ehe extends TLMethod {
-    private int flags;
-    public boolean hide_sender;
-    public h4c peer;
-    public String slug;
+    public g6c bot;
+    public r2c peer;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (drd) TLObject.TLdeserialize("payments.starGiftDepositPayload", 1918612715 != i ? null : new drd(), inputSerializedData, i, z);
+        return hqd.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "payments.depositStarGift";
+        return "payments.connectStarRefBot";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1063064929);
-        int flag = TLObject.setFlag(this.flags, 1, this.hide_sender);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(2127901834);
         this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.slug);
+        this.bot.serializeToStream(outputSerializedData);
     }
 }

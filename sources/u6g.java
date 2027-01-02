@@ -1,42 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class u6g implements yjf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ v6g b;
+import org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface;
 
-    public /* synthetic */ u6g(v6g v6gVar, byte b) {
-        this.a = b;
-        this.b = v6gVar;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class u6g implements WebMessagePayloadBoundaryInterface {
+    public final byte[] a;
+
+    public u6g(byte[] bArr) {
+        this.a = bArr;
     }
 
-    @Override // yjf
-    public final void a(Object obj) {
-        byte b = this.a;
-        v6g v6gVar = this.b;
-        x6g x6gVar = (x6g) obj;
-        switch (b) {
-            case 0:
-                v6gVar.l = null;
-                v6gVar.i = true;
-                edd eddVar = v6gVar.j;
-                if (eddVar != null) {
-                    x6g.o(eddVar);
-                }
-                v6gVar.j = x6gVar.c;
-                v6gVar.c();
-                break;
-            default:
-                v6gVar.l = null;
-                v6gVar.i = true;
-                edd eddVar2 = v6gVar.j;
-                if (eddVar2 != null) {
-                    x6g.o(eddVar2);
-                }
-                v6gVar.j = x6gVar.c;
-                v6gVar.c();
-                break;
-        }
+    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
+    public final byte[] getAsArrayBuffer() {
+        return this.a;
+    }
+
+    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
+    public final String getAsString() {
+        throw new IllegalStateException("Expected 0, but type is 1");
+    }
+
+    @Override // org.chromium.support_lib_boundary.FeatureFlagHolderBoundaryInterface
+    public final String[] getSupportedFeatures() {
+        return new String[0];
+    }
+
+    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
+    public final int getType() {
+        return 1;
     }
 }

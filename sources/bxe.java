@@ -1,22 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class bxe extends kxe {
-    public final /* synthetic */ wu1 p2;
-    public final /* synthetic */ boolean q2;
+public final class bxe extends FrameLayout {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ Rect b;
+    public final /* synthetic */ oxe c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bxe(Object obj, wu1 wu1Var, boolean z) {
-        super(obj, null, true);
-        this.p2 = wu1Var;
-        this.q2 = z;
+    public bxe(oxe oxeVar, Context context, int i, Rect rect) {
+        super(context);
+        this.c = oxeVar;
+        this.a = i;
+        this.b = rect;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentClosed() {
-        super.onFragmentClosed();
-        uu1 uu1Var = this.p2.Na;
-        uu1Var.s(uu1Var.f, uu1Var.g, false, Boolean.valueOf(this.q2), false);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        oxe oxeVar = this.c;
+        Drawable drawable = oxeVar.r;
+        Rect rect = this.b;
+        if (this.a == 0) {
+            drawable.setBounds(oxeVar.a0.getLeft() - rect.left, 0, oxeVar.a0.getRight() + rect.right, getMeasuredHeight());
+        } else {
+            drawable.setBounds(-rect.left, 0, getMeasuredWidth() + rect.right, getMeasuredHeight());
+        }
+        oxeVar.r.draw(canvas);
     }
 }

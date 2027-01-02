@@ -1,43 +1,35 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ContactsActivity;
+import android.database.ContentObserver;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class uu2 extends hc9 {
-    public boolean a;
-    public boolean b;
-    public final /* synthetic */ ContactsActivity c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class uu2 extends ContentObserver {
+    public final ud a;
+    public final /* synthetic */ wu2 b;
 
-    public uu2(ContactsActivity contactsActivity) {
-        this.c = contactsActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uu2(wu2 wu2Var) {
+        super(null);
+        this.b = wu2Var;
+        this.a = new ud((byte) 25);
     }
 
-    @Override // hc9
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i != 1) {
-            this.b = false;
-            return;
-        }
-        ContactsActivity contactsActivity = this.c;
-        if (contactsActivity.H && contactsActivity.y) {
-            pm.x1(contactsActivity.getParentActivity().getCurrentFocus());
-        }
-        this.b = true;
+    @Override // android.database.ContentObserver
+    public final boolean deliverSelfNotifications() {
+        return false;
     }
 
-    @Override // hc9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        ContactsActivity contactsActivity = this.c;
-        if (contactsActivity.s == null || contactsActivity.H) {
-            return;
+    @Override // android.database.ContentObserver
+    public final void onChange(boolean z) {
+        super.onChange(z);
+        synchronized (this.b.f) {
+            if (this.b.d) {
+                return;
+            }
+            Utilities.e.a(this.a);
+            Utilities.e.c(this.a, 500L);
         }
-        boolean z = i2 > 0;
-        if (i2 != 0 && this.a && (z || this.b)) {
-            contactsActivity.w = !z;
-            contactsActivity.l0();
-        }
-        this.a = true;
     }
 }

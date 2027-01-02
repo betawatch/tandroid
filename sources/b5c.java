@@ -1,50 +1,52 @@
 // default package
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class b5c extends z4c {
-    public final /* synthetic */ byte b;
-
-    public /* synthetic */ b5c(byte b) {
-        this.b = b;
-    }
+public final class b5c extends TLObject {
+    public hzb document;
+    public String emoji;
+    public int flags;
+    public String keywords;
+    public l8c mask_coords;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        switch (this.b) {
-            case 0:
-                return "inputPrivacyValueAllowBots";
-            case 1:
-                return "inputPrivacyValueAllowPremium";
-            case 2:
-                return "inputPrivacyValueDisallowAll";
-            case 3:
-                return "inputPrivacyValueDisallowBots";
-            default:
-                return "inputPrivacyValueDisallowContacts";
+        return "inputStickerSetItem";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.document = hzb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.emoji = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            int readInt32 = inputSerializedData.readInt32(z);
+            this.mask_coords = (l8c) TLObject.TLdeserialize("maskCoords", -1361650766 != readInt32 ? null : new l8c(), inputSerializedData, readInt32, z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.keywords = inputSerializedData.readString(z);
         }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        switch (this.b) {
-            case 0:
-                outputSerializedData.writeInt32(1515179237);
-                break;
-            case 1:
-                outputSerializedData.writeInt32(2009975281);
-                break;
-            case 2:
-                outputSerializedData.writeInt32(-697604407);
-                break;
-            case 3:
-                outputSerializedData.writeInt32(-991594219);
-                break;
-            default:
-                outputSerializedData.writeInt32(195371015);
-                break;
+        outputSerializedData.writeInt32(853188252);
+        int flag = TLObject.setFlag(this.flags, 1, this.mask_coords != null);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.keywords != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.document.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.emoji);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.mask_coords.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.keywords);
         }
     }
 }

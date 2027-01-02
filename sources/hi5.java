@@ -1,276 +1,163 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.os.Bundle;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.net.Uri;
+import android.os.Handler;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class hi5 extends e implements ss7 {
-    public boolean H;
-    public float I;
-    public ValueAnimator J;
-    public final String a;
-    public final String b;
-    public final String c;
-    public final g8b d;
-    public c6 e;
-    public ur1 f;
-    public FrameLayout h;
-    public ei5 n;
-    public jg7 r;
-    public FrameLayout s;
-    public TextView w;
-    public float x;
-    public ValueAnimator y;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class hi5 {
+    public final cd1 a;
+    public final pk6 b;
+    public final aa3 c;
+    public final xp5 d;
+    public final xp5 e;
+    public final xp5 f;
+    public final xp5 g;
+    public final HashSet h;
+    public final HashSet i;
+    public final reb j;
+    public boolean k;
+    public String l;
+    public xp5 m;
 
-    public hi5(String str, wue wueVar) {
-        super(null);
-        setResourceProvider(wueVar);
-        String str2 = "";
-        String trim = (str == null ? "" : str).trim();
-        if (!trim.startsWith("#") && !trim.startsWith("$")) {
-            trim = "#".concat(trim);
-        }
-        int indexOf = trim.indexOf("@");
-        if (indexOf > 0) {
-            String substring = trim.substring(0, indexOf);
-            this.b = substring;
-            this.c = trim.substring(indexOf + 1);
-            trim = substring;
-        } else {
-            this.b = trim;
-            this.c = null;
-        }
-        if (!TextUtils.isEmpty(this.c)) {
-            str2 = "@" + this.c;
-        }
-        this.a = trim.concat(str2);
-        this.d = new g8b(this.currentAccount, this.c, trim);
+    public hi5(o53 o53Var, kb3 kb3Var, pk6 pk6Var, aa3 aa3Var) {
+        this.a = new cd1(new ix4((Object) o53Var, (byte) 15));
+        this.b = pk6Var;
+        this.c = aa3Var;
+        xp5 c = kb3Var.c(0);
+        c.getClass();
+        this.d = c;
+        xp5 c2 = kb3Var.c(1);
+        c2.getClass();
+        this.e = c2;
+        xp5 c3 = kb3Var.c(2);
+        c3.getClass();
+        this.f = c3;
+        xp5 c4 = kb3Var.c(3);
+        c4.getClass();
+        this.g = c4;
+        d7i.q(!c.isEmpty());
+        dj5 dj5Var = (dj5) c.get(0);
+        dj5Var.getClass();
+        this.h = new HashSet(dj5Var.a());
+        this.i = new HashSet();
+        this.j = new reb(new Handler(ojf.B(), null));
+        this.l = ((dj5) c.get(0)).d;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        poa poaVar = this.simpleActionBar;
-        String str = this.a;
-        poaVar.setTitle(str);
-        this.simpleActionBar.setActionBarMenuOnItemClick(new tg2(this, (byte) 28));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        int i = ave.X5;
-        bwe.h(i, getResourceProvider(), frameLayout);
-        frameLayout.setClipChildren(false);
-        byte b = 21;
-        c6 c6Var = new c6(context, b);
-        this.e = c6Var;
-        c6Var.setClipChildren(false);
-        frameLayout.addView(this.e, g2i.e(-1, -1, ws7.D1));
-        pm.A3(this.e, 0, e0(), 0, 0);
-        qi5.a(this.currentAccount).b(3).a();
-        Bundle bundle = new Bundle();
-        bundle.putInt("chatMode", 7);
-        bundle.putInt("searchType", 3);
-        bundle.putString("searchHashtag", str);
-        ur1 ur1Var = new ur1(context, getParentLayout(), bundle, (byte) 1);
-        ur1Var.h = false;
-        this.f = ur1Var;
-        this.e.addView(ur1Var, g2i.e(-1, -1, ws7.D1));
-        ei5 ei5Var = new ei5(this, context, new nla(null), this, new jri(b), this.resourceProvider);
-        this.n = ei5Var;
-        if (ei5Var.getSearchOptionsItem() != null) {
-            bwe.s(this.n.getSearchOptionsItem(), ave.A6, this.resourceProvider, PorterDuff.Mode.SRC_IN);
+    public static Uri.Builder b(Uri uri, b0b b0bVar) {
+        Uri.Builder clearQuery = uri.buildUpon().clearQuery();
+        String str = b0bVar.a;
+        if (str != null) {
+            clearQuery.authority(str);
         }
-        this.n.setPinnedToTop(true);
-        this.n.i0.setTranslationY(0.0f);
-        if (this.n.getSearchOptionsItem() != null) {
-            this.n.getSearchOptionsItem().setTranslationY(0.0f);
+        TreeMap treeMap = new TreeMap();
+        for (String str2 : uri.getQueryParameterNames()) {
+            String queryParameter = uri.getQueryParameter(str2);
+            queryParameter.getClass();
+            treeMap.put(str2, queryParameter);
         }
-        ei5 ei5Var2 = this.n;
-        g8b g8bVar = this.d;
-        ei5Var2.K1 = g8bVar;
-        lka lkaVar = ei5Var2.S;
-        lkaVar.s = g8bVar;
-        lkaVar.f();
-        this.n.p1(0, xh0.g(pm.m) + pm.M(48.0f) + e0(), pm.M(8.0f), 0);
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        this.h = frameLayout2;
-        frameLayout2.setClipChildren(false);
-        this.h.addView(this.n, g2i.d(-1, -1.0f, ws7.D1, 0.0f, 0.0f, 0.0f, 49.0f));
-        FrameLayout frameLayout3 = new FrameLayout(context);
-        this.s = frameLayout3;
-        bwe.h(i, getResourceProvider(), frameLayout3);
-        TextView textView = new TextView(context);
-        this.w = textView;
-        textView.setTypeface(pm.o());
-        this.w.setTextSize(1, 15.0f);
-        bwe.X(this.w, ave.kf, getResourceProvider());
-        this.w.setText(rf6.G(g8bVar.J, "FoundStories", new Object[0]));
-        this.s.addView(this.w, g2i.d(-1, -2.0f, 19, 18.0f, 0.0f, 18.0f, 0.0f));
-        View view = new View(context);
-        bwe.h(ave.X6, this.resourceProvider, view);
-        this.s.addView(view, g2i.a(-1.0f, 1.0f / pm.p, 55));
-        this.h.addView(this.s, g2i.e(-1, 49, 87));
-        this.e.addView(this.h, g2i.e(-1, -1, ws7.D1));
-        jg7 jg7Var = new jg7(context, this.resourceProvider);
-        this.r = jg7Var;
-        int themedColor = getThemedColor(i);
-        int i2 = ave.c6;
-        rq9 e0 = ave.e0(themedColor, getThemedColor(i2));
-        xve M = bwe.M(i);
-        xve M2 = bwe.M(i2);
-        wue resourceProvider = getResourceProvider();
-        jg7Var.setBackground(e0);
-        bwe.j(jg7Var, e0, M, M2, resourceProvider);
-        this.r.setOnClickListener(new c15(this, (byte) 14));
-        i0(this.r.a(g8bVar), false);
-        this.r.b(qi5.a(this.currentAccount).d.m, this.b, this.c);
-        frameLayout.addView(this.r, g2i.e(-1, 48, 55));
-        pm.A3(this.r, 0, e0(), 0, 0);
-        xh0 baseSimpleGlass = getBaseSimpleGlass();
-        baseSimpleGlass.k(frameLayout, this.simpleActionBar, getResourceProvider());
-        baseSimpleGlass.p = new wh0(this, frameLayout, (byte) 5);
-        this.n.setPagesGlassEngine(this.glassEngine);
-        poa poaVar2 = this.simpleActionBar;
-        poaVar2.setBackground(baseSimpleGlass.b(poaVar2));
-        f0(false, false);
-        return this.fragmentView;
+        treeMap.putAll(b0bVar.b);
+        for (Map.Entry entry : treeMap.entrySet()) {
+            clearQuery.appendQueryParameter((String) entry.getKey(), (String) entry.getValue());
+        }
+        return clearQuery;
     }
 
-    @Override // ss7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        ur1 ur1Var;
-        if (i != ws7.G5) {
-            if (i != ws7.K0 || (ur1Var = this.f) == null || ur1Var.a == null || ((Integer) objArr[0]).intValue() != this.f.a.getClassGuid()) {
-                return;
+    public static void d(a0b a0bVar, List list, vp5 vp5Var, vp5 vp5Var2) {
+        Uri build;
+        b0b b0bVar = a0bVar.c;
+        bq5 bq5Var = b0bVar.d;
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            dj5 dj5Var = (dj5) it.next();
+            Uri uri = (Uri) dj5Var.b.get(a0bVar.a);
+            String str = dj5Var.a.b;
+            uri.getClass();
+            if (bq5Var.containsKey(str)) {
+                build = (Uri) bq5Var.get(str);
+                build.getClass();
+            } else {
+                build = b(uri, b0bVar).build();
             }
-            int intValue = ((Integer) objArr[1]).intValue();
-            jg7 jg7Var = this.r;
-            if (jg7Var != null) {
-                jg7Var.b(intValue, this.b, this.c);
-                return;
-            }
-            return;
-        }
-        Object obj = objArr[0];
-        g8b g8bVar = this.d;
-        if (obj == g8bVar) {
-            jg7 jg7Var2 = this.r;
-            if (jg7Var2 != null) {
-                i0(jg7Var2.a(g8bVar), true);
-            }
-            TextView textView = this.w;
-            if (textView != null) {
-                textView.setText(rf6.G(g8bVar.J, "FoundStories", new Object[0]));
+            if (build != null) {
+                vp5Var.c(build);
+                vp5Var2.c(uri);
             }
         }
     }
 
-    public final int e0() {
-        return a.getCurrentActionBarHeight() + (this.simpleActionBar.getOccupyStatusBar() ? pm.m : 0);
-    }
-
-    public final void f0(boolean z, boolean z2) {
-        hh1 hh1Var;
-        pv pvVar;
-        ValueAnimator valueAnimator = this.J;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+    public final boolean a(long j) {
+        if (!this.k || this.m == null) {
+            return false;
         }
-        if (z2) {
-            if (this.H == z) {
-                return;
-            }
-            this.H = z;
-            this.h.setVisibility(0);
-            byte b = 1;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.I, z ? 1.0f : 0.0f);
-            this.J = ofFloat;
-            ofFloat.addUpdateListener(new fi5(this, b));
-            this.J.addListener(new gi5(this, z, b));
-            this.J.setDuration(320L);
-            this.J.setInterpolator(t43.h);
-            this.J.start();
-            return;
+        String str = this.l;
+        e(j);
+        if (this.l.equals(str)) {
+            return false;
         }
-        this.H = z;
-        this.I = z ? 1.0f : 0.0f;
-        this.n.setScaleX(z ? 1.0f : 0.95f);
-        this.n.setScaleY(z ? 1.0f : 0.95f);
-        this.h.setAlpha(z ? 1.0f : 0.0f);
-        this.h.setVisibility(z ? 0 : 8);
-        ur1 ur1Var = this.f;
-        if (ur1Var == null || (hh1Var = ur1Var.a) == null || (pvVar = hh1Var.e4) == null) {
-            return;
-        }
-        pvVar.setScaleX(pm.V1(1.0f, 0.95f, this.I));
-        this.f.a.e4.setScaleY(pm.V1(1.0f, 0.95f, this.I));
-    }
-
-    public final void i0(boolean z, boolean z2) {
-        this.r.animate().cancel();
-        ValueAnimator valueAnimator = this.y;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        jg7 jg7Var = this.r;
-        byte b = 0;
-        if (!z2) {
-            jg7Var.setVisibility(z ? 0 : 8);
-            this.r.setTranslationY(z ? 0.0f : -pm.M(48.0f));
-            this.e.setTranslationY(z ? pm.M(48.0f) : 0.0f);
-            this.e.setPadding(0, 0, 0, z ? pm.M(48.0f) : 0);
-            return;
-        }
-        jg7Var.setVisibility(0);
-        ViewPropertyAnimator duration = this.r.animate().translationY(z ? 0.0f : -pm.M(48.0f)).withEndAction(new yhf(this, z, (byte) 22)).setDuration(320L);
-        t43 t43Var = t43.h;
-        duration.setInterpolator(t43Var).start();
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.x, z ? 1.0f : 0.0f);
-        this.y = ofFloat;
-        ofFloat.addUpdateListener(new fi5(this, b));
-        this.y.addListener(new gi5(this, z, b));
-        this.y.setDuration(320L);
-        this.y.setInterpolator(t43Var);
-        this.y.start();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isLightStatusBar() {
-        return en2.h(ave.v0(null, ave.X5, true)) > 0.699999988079071d;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        ArrayList arrayList = getMessagesController().S1().I;
-        g8b g8bVar = this.d;
-        arrayList.add(g8bVar);
-        ws7.f(this.currentAccount).b(this, ws7.G5);
-        ws7.f(this.currentAccount).b(this, ws7.K0);
-        g8bVar.p(18, true);
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        getMessagesController().S1().I.remove(this.d);
-        ws7.f(this.currentAccount).n(this, ws7.G5);
-        ws7.f(this.currentAccount).n(this, ws7.K0);
-        super.onFragmentDestroy();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
+        this.i.add(str);
+        this.j.g(new f65(this, str, (byte) 13), j);
         return true;
+    }
+
+    public final void c(long j) {
+        String str = this.l;
+        kb3 kb3Var = (kb3) this.b.b;
+        boolean z = j == -9223372036854775807L && kb3Var.M == null;
+        for (jb3 jb3Var : kb3Var.d.values()) {
+            Uri b = j != -9223372036854775807L ? jb3Var.a.b() : null;
+            if (b == null) {
+                jb3Var.f(str, z);
+            } else {
+                jb3Var.a(j, b, str);
+            }
+        }
+    }
+
+    public final void e(long j) {
+        String str = this.l;
+        sn4 listIterator = this.m.listIterator(0);
+        while (true) {
+            if (!listIterator.hasNext()) {
+                break;
+            }
+            String str2 = (String) listIterator.next();
+            if (j == -9223372036854775807L || !str2.equals(str)) {
+                if (this.h.contains(str2) && !this.i.contains(str2)) {
+                    this.l = str2;
+                    break;
+                }
+            }
+        }
+        if (this.l.equals(str)) {
+            return;
+        }
+        c(j);
+    }
+
+    public final void f() {
+        cd1 cd1Var = this.a;
+        yy6 yy6Var = (yy6) cd1Var.j;
+        if (yy6Var != null) {
+            yy6Var.h0(null);
+            cd1Var.j = null;
+        }
+        reb rebVar = (reb) cd1Var.i;
+        if (rebVar != null) {
+            rebVar.h();
+            cd1Var.i = null;
+        }
+        cd1Var.f = null;
+        cd1Var.h = null;
+        cd1Var.g = null;
+        cd1Var.b = false;
+        this.j.h();
+        this.k = false;
     }
 }

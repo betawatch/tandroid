@@ -1,40 +1,17 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class lhc extends jhc {
-    @Override // jhc, org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-31745);
-        this.flags = readInt32;
-        this.reply_to_scheduled = TLObject.hasFlag(readInt32, 4);
-        this.forum_topic = TLObject.hasFlag(this.flags, 8);
-        this.quote = TLObject.hasFlag(this.flags, 512);
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.reply_to_msg_id = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.reply_to_peer_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.reply_from = jfc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 256)) {
-            this.reply_media = mfc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.reply_to_top_id = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.quote_text = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 128)) {
-            this.quote_entities = Vector.deserialize(inputSerializedData, new u27((byte) 28), z);
-        }
-        kp9.f(this);
+public final class lhc extends ihc {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "inputMessagesFilterGif";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-3644025);
     }
 }

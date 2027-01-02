@@ -1,20 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class odi extends dhf {
-    @Override // dhf
-    public final void m(Object obj, long j, double d) {
-        this.a.putDouble(obj, j, d);
-    }
+import org.telegram.tgnet.TLObject;
 
-    @Override // dhf
-    public final void n(Object obj, long j, float f) {
-        this.a.putFloat(obj, j, f);
-    }
-
-    @Override // dhf
-    public final void o(Object obj, long j, boolean z) {
-        this.a.putBoolean(obj, j, z);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public abstract class odi {
+    public static long a(tud tudVar) {
+        return tudVar.balance + (TLObject.hasFlag(tudVar.flags, 4) ? Math.max(0L, tudVar.staked_balance) : 0L);
     }
 }

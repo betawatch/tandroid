@@ -1,6 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.content.DialogInterface;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class vgg extends ycg {
+public abstract class vgg extends l46 implements DialogInterface.OnCancelListener {
+    public abstract void a(ks2 ks2Var, int i);
+
+    public abstract void b();
 }

@@ -1,31 +1,75 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wy4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yy4 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextPaint;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ wy4(yy4 yy4Var, byte b) {
-        this.a = b;
-        this.b = yy4Var;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class wy4 extends View {
+    public final vy4 a;
+
+    public wy4(Context context) {
+        super(context);
+        vy4 vy4Var = new vy4();
+        this.a = vy4Var;
+        vy4Var.r = this;
+        vy4Var.d.n0(this);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        yy4 yy4Var = this.b;
-        switch (b) {
-            case 0:
-                yy4Var.E();
-                break;
-            default:
-                String str = "https://t.me/giftcode/" + yy4Var.h;
-                jl3 jl3Var = new jl3(of4.l(3, "onlySelect", "dialogsType", true));
-                jl3Var.H2 = new sv3(yy4Var, str, (byte) 7);
-                yy4Var.e.presentFragment(jl3Var);
-                ((zy4) yy4Var).r.dismiss();
-                break;
-        }
+    public vy4 getDrawable() {
+        return this.a;
+    }
+
+    public TextPaint getTextPaint() {
+        return this.a.c;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.d.H();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        vy4 vy4Var = this.a;
+        vy4Var.d.J();
+        pn.release((View) null, vy4Var.q);
+        vy4Var.q = null;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int paddingLeft = getPaddingLeft();
+        int paddingTop = getPaddingTop();
+        int width = getWidth() - getPaddingRight();
+        int height = getHeight() - getPaddingBottom();
+        vy4 vy4Var = this.a;
+        vy4Var.setBounds(paddingLeft, paddingTop, width, height);
+        vy4Var.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
+        vy4 vy4Var = this.a;
+        vy4Var.b(size);
+        setMeasuredDimension(getPaddingRight() + getPaddingLeft() + vy4Var.t, getPaddingBottom() + getPaddingTop() + vy4Var.u);
+    }
+
+    public void setMessage(CharSequence charSequence) {
+        vy4 vy4Var = this.a;
+        vy4Var.m = charSequence;
+        vy4Var.s = -1;
+        requestLayout();
+    }
+
+    public void setUser(TLObject tLObject) {
+        this.a.c(tLObject);
+        invalidate();
     }
 }

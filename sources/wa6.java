@@ -1,77 +1,14 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.BaseAdapter;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class wa6 extends BaseAdapter {
-    public int a = -1;
-    public final /* synthetic */ xa6 b;
-
-    public wa6(xa6 xa6Var) {
-        this.b = xa6Var;
-        a();
-    }
-
-    public final void a() {
-        p57 p57Var = this.b.c;
-        t57 t57Var = p57Var.v;
-        if (t57Var != null) {
-            p57Var.i();
-            ArrayList arrayList = p57Var.j;
-            int size = arrayList.size();
-            for (int i = 0; i < size; i++) {
-                if (((t57) arrayList.get(i)) == t57Var) {
-                    this.a = i;
-                    return;
-                }
-            }
-        }
-        this.a = -1;
-    }
-
-    @Override // android.widget.Adapter
-    /* renamed from: b, reason: merged with bridge method [inline-methods] */
-    public final t57 getItem(int i) {
-        p57 p57Var = this.b.c;
-        p57Var.i();
-        ArrayList arrayList = p57Var.j;
-        int i2 = this.a;
-        if (i2 >= 0 && i >= i2) {
-            i++;
-        }
-        return (t57) arrayList.get(i);
-    }
-
-    @Override // android.widget.Adapter
-    public final int getCount() {
-        p57 p57Var = this.b.c;
-        p57Var.i();
-        int size = p57Var.j.size();
-        return this.a < 0 ? size : size - 1;
-    }
-
-    @Override // android.widget.Adapter
-    public final long getItemId(int i) {
-        return i;
-    }
-
-    @Override // android.widget.Adapter
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        if (view == null) {
-            view = this.b.b.inflate(R.layout.abc_list_menu_item_layout, viewGroup, false);
-        }
-        ((l67) view).a(getItem(i));
-        return view;
-    }
-
-    @Override // android.widget.BaseAdapter
-    public final void notifyDataSetChanged() {
-        a();
-        super.notifyDataSetChanged();
-    }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class wa6 {
+    public int a;
+    public boolean b;
+    public long c;
+    public int d;
+    public boolean e;
+    public h1d f;
+    public long g;
+    public int h;
 }

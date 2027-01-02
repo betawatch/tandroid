@@ -1,117 +1,74 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.MotionEvent;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class e38 extends LinearLayout {
-    public final TextView a;
-    public final d38 b;
-    public ImageView c;
-    public ImageView d;
-    public float e;
-    public boolean f;
-    public ValueAnimator h;
-    public final ImageView n;
-    public final /* synthetic */ g38 r;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class e38 implements te, rx2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ i48 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e38(g38 g38Var, Context context) {
-        super(context);
-        this.r = g38Var;
-        setOrientation(0);
-        int i = ave.c6;
-        do5 do5Var = g38Var.m1;
-        setBackground(ave.d0(ave.u0(i, do5Var), 2, -1));
-        d38 d38Var = new d38(this, context);
-        this.b = d38Var;
-        addView(d38Var, g2i.t(-2, -2, 19, 16, 0, 16, 0));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        ImageView imageView2 = this.c;
-        int i2 = ave.y8;
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_ATOP;
-        bwe.s(imageView2, i2, do5Var, mode);
-        d38Var.addView(this.c, g2i.e(-2, -2, 17));
-        ImageView imageView3 = new ImageView(context);
-        this.d = imageView3;
-        imageView3.setScaleType(scaleType);
-        bwe.s(this.d, i2, do5Var, mode);
-        this.d.setVisibility(8);
-        d38Var.addView(this.d, g2i.e(-2, -2, 17));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        bwe.X(textView, i2, do5Var);
-        textView.setTextSize(1, 16.0f);
-        addView(textView, g2i.t(-2, -2, 19, 0, 0, 16, 0));
-        ImageView imageView4 = new ImageView(context);
-        this.n = imageView4;
-        imageView4.setImageResource(R.drawable.msg_text_check);
-        imageView4.setScaleType(scaleType);
-        bwe.s(imageView4, ave.b7, do5Var, PorterDuff.Mode.MULTIPLY);
-        imageView4.setVisibility(8);
-        addView(imageView4, g2i.o(50, -1));
+    public /* synthetic */ e38(i48 i48Var, byte b) {
+        this.a = b;
+        this.b = i48Var;
     }
 
-    public final void a(int i, boolean z, boolean z2) {
-        if (!z2) {
-            this.c.setImageResource(i);
-            return;
+    @Override // rx2
+    public final void d0(ox2 ox2Var) {
+        byte b = this.a;
+        i48 i48Var = this.b;
+        switch (b) {
+            case 2:
+                i48Var.c0[5].setText(ox2Var.a);
+                i48Var.s = ox2Var.d;
+                break;
+            default:
+                i48Var.c0[0].setText(ox2Var.a);
+                if (i48Var.Y0.indexOf(ox2Var.a) != -1) {
+                    i48Var.d1 = true;
+                    String str = (String) i48Var.Z0.get(ox2Var.a);
+                    i48Var.c0[1].setText(str);
+                    String str2 = (String) i48Var.b1.get(str);
+                    i48Var.c0[2].setHintText(str2 != null ? str2.replace('X', (char) 8211) : null);
+                    i48Var.d1 = false;
+                }
+                pm.i3(new b38(i48Var, (byte) 3), 300L);
+                i48Var.c0[2].requestFocus();
+                EditTextBoldCursor editTextBoldCursor = i48Var.c0[2];
+                editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                break;
         }
-        ValueAnimator valueAnimator = this.h;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.h = null;
-            a(i, false, false);
-            return;
+    }
+
+    @Override // te
+    public final void r(bf bfVar, int i) {
+        byte b = this.a;
+        i48 i48Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    i48Var.getParentActivity().startActivity(intent);
+                    break;
+                } catch (Exception e) {
+                    xc4.g(e, true);
+                    return;
+                }
+            case 1:
+                i48Var.finishFragment();
+                break;
+            case 2:
+            case 3:
+            default:
+                i48Var.y1();
+                break;
+            case 4:
+                i48Var.z1();
+                break;
         }
-        this.f = z;
-        this.d.setImageResource(i);
-        this.d.setVisibility(0);
-        this.d.setAlpha(1.0f);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.h = ofFloat;
-        ofFloat.addUpdateListener(new z30(this, z, (byte) 7));
-        this.h.addListener(new eu7(this, (byte) 4));
-        this.h.setInterpolator(t43.h);
-        this.h.setDuration(420L);
-        this.h.start();
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return true;
-    }
-
-    @Override // android.view.View
-    public final boolean performClick() {
-        g38 g38Var = this.r;
-        o8 o8Var = g38Var.n1;
-        if (o8Var != null && o8Var.isShowing()) {
-            g38Var.n1.d(true);
-        }
-        return super.performClick();
-    }
-
-    public void setIcon(int i) {
-        a(i, true, false);
-    }
-
-    @Override // android.view.View
-    public void setSelected(boolean z) {
-        this.n.setVisibility(z ? 0 : 8);
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.a.setText(charSequence);
     }
 }

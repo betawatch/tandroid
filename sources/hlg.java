@@ -1,37 +1,16 @@
 // default package
 
-import android.util.Log;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Pattern;
 
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class hlg extends yjg {
-    public final /* synthetic */ byte i;
+public abstract class hlg {
+    public static final mp a = new mp();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ hlg(qqf qqfVar, String str, Object obj, byte b) {
-        super(qqfVar, str, obj);
-        this.i = b;
-    }
-
-    @Override // yjg
-    public final /* synthetic */ Object d(String str) {
-        switch (this.i) {
-            case 0:
-                if (vui.c.matcher(str).matches()) {
-                    return Boolean.TRUE;
-                }
-                if (vui.d.matcher(str).matches()) {
-                    return Boolean.FALSE;
-                }
-                String str2 = this.b;
-                StringBuilder sb = new StringBuilder(str.length() + str2.length() + 28);
-                sb.append("Invalid boolean value for ");
-                sb.append(str2);
-                sb.append(": ");
-                sb.append(str);
-                Log.e("PhenotypeFlag", sb.toString());
-                return null;
-            default:
-                return str;
-        }
+    static {
+        Charset charset = StandardCharsets.UTF_8;
+        Pattern pattern = me1.a;
     }
 }

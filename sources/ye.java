@@ -6,20 +6,20 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ye extends Drawable implements tue {
-    public final d79 a;
+public final class ye extends Drawable implements xue {
+    public final p39 a;
     public final GradientDrawable b;
     public final int c;
     public final int d;
-    public final wue e;
+    public final ave e;
 
-    public ye(d79 d79Var, int i, int i2, int i3, wue wueVar) {
-        this.a = d79Var;
+    public ye(p39 p39Var, int i, int i2, int i3, ave aveVar) {
+        this.a = p39Var;
         this.c = i2;
         this.d = i3;
-        this.e = wueVar;
+        this.e = aveVar;
         GradientDrawable gradientDrawable = new GradientDrawable();
         this.b = gradientDrawable;
         gradientDrawable.setColor(i);
@@ -50,16 +50,16 @@ public final class ye extends Drawable implements tue {
         this.b.setColorFilter(colorFilter);
     }
 
-    @Override // tue
+    @Override // xue
     public final void updateColors() {
         int i = this.d;
         if (i >= 0) {
-            this.b.setColor(ave.u0(i, this.e));
+            this.b.setColor(eve.u0(i, this.e));
             invalidateSelf();
         }
     }
 
-    @Override // tue
+    @Override // xue
     public final void addColorKeys(HashSet hashSet) {
     }
 }

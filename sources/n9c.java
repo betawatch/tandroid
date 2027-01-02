@@ -1,24 +1,30 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.VectorLegacy;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class n9c extends l9c {
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "langPackStringDeleted";
+public final class n9c extends m9c {
+    public final /* synthetic */ byte a;
+
+    public /* synthetic */ n9c(byte b) {
+        this.a = b;
     }
 
-    @Override // org.telegram.tgnet.TLObject
+    @Override // m9c, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.key = inputSerializedData.readString(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(695856818);
-        outputSerializedData.writeString(this.key);
+        switch (this.a) {
+            case 0:
+                this.users = VectorLegacy.deserialize_IntAsLong(inputSerializedData, z);
+                break;
+            default:
+                int readInt32 = inputSerializedData.readInt32(z);
+                ArrayList<Long> arrayList = new ArrayList<>(1);
+                arrayList.add(Long.valueOf(readInt32));
+                this.users = arrayList;
+                break;
+        }
     }
 }

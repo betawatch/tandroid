@@ -1,96 +1,156 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.RectF;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.ReplacementSpan;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.HashSet;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class zj9 extends gj9 implements tue, zse {
-    public final wue n;
-    public final Paint r;
-    public final Paint s;
-    public ol9 w;
-    public boolean x;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class zj9 extends ReplacementSpan {
+    public final xj9 a;
+    public final yrc b;
+    public final RectF c = new RectF();
+    public float d;
+    public boolean e;
+    public int f;
+    public View h;
 
-    public zj9(Context context, wue wueVar) {
-        super(context);
-        this.r = new Paint(1);
-        this.s = new Paint(1);
-        this.n = wueVar;
-        setWillNotDraw(false);
-        updateColors();
-    }
-
-    @Override // tue
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ave.el));
-        hashSet.add(Integer.valueOf(ave.fg));
-    }
-
-    @Override // gj9
-    public final void e(int i) {
-        invalidate();
-    }
-
-    @Override // zse
-    public final void f(ArrayList arrayList) {
-        int i = this.x ? 0 : this.c;
-        int h = (h() - i) / 4;
-        arrayList.add(b8i.a((i + h) - pm.M(12.0f), 0, pm.M(12.0f) + (h() - h), pm.M(12.0f)));
-    }
-
-    public hm0 getRow() {
-        return this.a;
-    }
-
-    public final int h() {
-        return getMeasuredWidth() - (this.x ? this.c : 0);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        ate textSelectionHelper;
-        int i = this.x ? 0 : this.c;
-        int h = (h() - i) / 4;
-        int i2 = i + h;
-        int h2 = h() - h;
-        ol9 ol9Var = this.w;
-        if (ol9Var != null && (textSelectionHelper = ol9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w() && (getParent() instanceof RecyclerView)) {
-            ((RecyclerView) getParent()).getClass();
-            int U = RecyclerView.U(this);
-            if (U >= 0 && U >= textSelectionHelper.p0 && U <= textSelectionHelper.s0) {
-                canvas2 = canvas;
-                canvas2.drawRoundRect(i2 - pm.M(12.0f), 0.0f, pm.M(12.0f) + h2, pm.M(12.0f), pm.M(6.0f), pm.M(6.0f), this.s);
-                float M = (pm.M(12.0f) - pm.M(1.0f)) / 2.0f;
-                RectF rectF = pm.P;
-                rectF.set(i2, M, h2, pm.M(1.0f) + M);
-                canvas2.drawRoundRect(rectF, pm.M(0.5f), pm.M(0.5f), this.r);
+    /* JADX WARN: Removed duplicated region for block: B:12:0x0046  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x004d  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public zj9(al9 al9Var, int i, yrc yrcVar, Boolean bool) {
+        boolean z;
+        boolean z2;
+        this.b = yrcVar;
+        qrc qrcVar = yrcVar.text;
+        if (qrcVar instanceof asc) {
+            asc ascVar = (asc) qrcVar;
+            if (!ascVar.texts.isEmpty()) {
+                boolean z3 = ascVar.texts.get(0) instanceof bsc;
+                z2 = b50.g(1, ascVar.texts) instanceof bsc;
+                z = z3;
+                orc orcVar = yrcVar.style;
+                boolean z4 = orcVar == null && orcVar.link;
+                SpannableStringBuilder l = al9Var.l(yrcVar.text, !z4 ? al9.Q(512, 0) : al9.Q(16, 13));
+                bxb bxbVar = yrcVar.type;
+                xj9 xj9Var = new xj9(al9Var, i, l, null, bxbVar, yrcVar.style, bxbVar instanceof fxb, z, z2, z4, true, bool, new vf9(this, (byte) 5));
+                this.a = xj9Var;
+                xj9Var.e = xj9Var.h();
             }
         }
-        canvas2 = canvas;
-        float M2 = (pm.M(12.0f) - pm.M(1.0f)) / 2.0f;
-        RectF rectF2 = pm.P;
-        rectF2.set(i2, M2, h2, pm.M(1.0f) + M2);
-        canvas2.drawRoundRect(rectF2, pm.M(0.5f), pm.M(0.5f), this.r);
+        z = false;
+        z2 = false;
+        orc orcVar2 = yrcVar.style;
+        if (orcVar2 == null) {
+        }
+        SpannableStringBuilder l2 = al9Var.l(yrcVar.text, !z4 ? al9.Q(512, 0) : al9.Q(16, 13));
+        bxb bxbVar2 = yrcVar.type;
+        xj9 xj9Var2 = new xj9(al9Var, i, l2, null, bxbVar2, yrcVar.style, bxbVar2 instanceof fxb, z, z2, z4, true, bool, new vf9(this, (byte) 5));
+        this.a = xj9Var2;
+        xj9Var2.e = xj9Var2.h();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), pm.M(12.0f));
+    public final void a(View view) {
+        this.h = view;
+        this.a.a.k(view);
     }
 
-    @Override // tue
-    public final void updateColors() {
-        int i = ave.el;
-        wue wueVar = this.n;
-        this.r.setColor(ave.u0(i, wueVar));
-        this.s.setColor(ave.u0(ave.fg, wueVar));
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float f2;
+        xj9 xj9Var = this.a;
+        int i6 = xj9Var.a.s;
+        int i7 = (i6 <= 0 || this.f <= 0) ? 0 : 1;
+        if (i7 == 0 && i6 > 0 && (charSequence instanceof Spanned)) {
+            xk9[] xk9VarArr = (xk9[]) ((Spanned) charSequence).getSpans(i, i2, xk9.class);
+            int length = xk9VarArr.length;
+            int i8 = 0;
+            while (true) {
+                if (i8 >= length) {
+                    break;
+                }
+                if ((xk9VarArr[i8].b & 15) == 14) {
+                    i7 = 1;
+                    break;
+                }
+                i8++;
+            }
+        }
+        if (i7 != 0) {
+            f2 = (i3 + i5) / 2.0f;
+        } else {
+            Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
+            f2 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2.0f) + i4;
+        }
+        canvas.save();
+        int round = Math.round(f + (xj9Var.s ? 0 : pm.M(1.0f)));
+        int ceil = (int) Math.ceil((f2 - (xj9Var.c() / 2.0f)) + (i7 ^ 1));
+        float f3 = round;
+        float f4 = ceil;
+        this.c.set(f3, f4, round + xj9Var.e, xj9Var.c() + ceil);
+        canvas.translate(f3, f4);
+        xj9Var.a(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        boolean z = this.e && fontMetricsInt != null;
+        if (z) {
+            i3 = fontMetricsInt.top;
+            i4 = fontMetricsInt.ascent;
+            i5 = fontMetricsInt.descent;
+            i6 = fontMetricsInt.bottom;
+            i7 = fontMetricsInt.leading;
+        } else {
+            i3 = 0;
+            i4 = 0;
+            i5 = 0;
+            i6 = 0;
+            i7 = 0;
+        }
+        int M = pm.M(8.0f);
+        int M2 = pm.M(10.0f);
+        xj9 xj9Var = this.a;
+        if (fontMetricsInt != null && xj9Var.s) {
+            float f = this.d;
+            int i8 = (int) (((-M2) - M) * f);
+            fontMetricsInt.top = i8;
+            int i9 = (int) ((M2 - M) * f);
+            fontMetricsInt.bottom = i9;
+            fontMetricsInt.ascent = i8;
+            fontMetricsInt.descent = i9;
+            fontMetricsInt.leading = 0;
+        }
+        if (z) {
+            fontMetricsInt.top = i3;
+            fontMetricsInt.ascent = i4;
+            fontMetricsInt.descent = i5;
+            fontMetricsInt.bottom = i6;
+            fontMetricsInt.leading = i7;
+            int i10 = this.f;
+            int i11 = i5 - i4;
+            if (i10 > i11) {
+                int i12 = i10 - i11;
+                int i13 = (i12 + 1) / 2;
+                int i14 = i4 - i13;
+                fontMetricsInt.ascent = i14;
+                fontMetricsInt.descent = i5 + (i12 - i13);
+                fontMetricsInt.top = Math.min(i3, i14);
+                fontMetricsInt.bottom = Math.max(fontMetricsInt.bottom, fontMetricsInt.descent);
+            }
+        }
+        return xj9Var.e + (xj9Var.s ? 0 : pm.M(1.0f) << 1);
     }
 }

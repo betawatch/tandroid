@@ -1,57 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class fy8 {
-    public double A;
-    public double B;
-    public double C;
-    public double D;
-    public double E;
-    public boolean F;
-    public double G;
-    public double H;
-    public double I;
-    public boolean K;
-    public double L;
-    public double M;
-    public boolean N;
-    public final long a;
-    public int b;
-    public final f36 c;
-    public final byte d;
-    public double e;
-    public double f;
-    public double g;
-    public double h;
-    public double i;
-    public double j;
-    public double k;
-    public double l;
-    public double m;
-    public double n;
-    public double p;
-    public double q;
-    public double r;
-    public double s;
-    public double t;
-    public double u;
-    public double v;
-    public double w;
-    public boolean x;
-    public double y;
-    public double z;
-    public double o = Double.NaN;
-    public double J = 1.0d;
+    public static final fy8 a;
+    public static final /* synthetic */ fy8[] b;
 
-    public fy8(long j, int i, double d, double d2) {
-        this.a = j;
-        this.b = i;
-        int i2 = i % 3;
-        byte b = i2 != 0 ? i2 == 1 ? (byte) 0 : (byte) 2 : (byte) 1;
-        this.d = b;
-        this.c = gy8.y[b];
-        this.e = d;
-        this.f = d2;
+    static {
+        fy8 fy8Var = new fy8("DEFAULT", 0);
+        a = fy8Var;
+        b = new fy8[]{fy8Var, new fy8("SIGNED", 1), new fy8("FIXED", 2)};
+    }
+
+    public static fy8 valueOf(String str) {
+        return (fy8) Enum.valueOf(fy8.class, str);
+    }
+
+    public static fy8[] values() {
+        return (fy8[]) b.clone();
     }
 }

@@ -1,21 +1,18 @@
 // default package
 
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public interface jfg {
-    void A0(gt2 gt2Var, op opVar, boolean z);
+public final class jfg implements gf0 {
+    public final /* synthetic */ j35 a;
 
-    void C0();
+    public jfg(j35 j35Var) {
+        this.a = j35Var;
+    }
 
-    void a0(int i);
-
-    void d();
-
-    di0 e(di0 di0Var);
-
-    void k(Bundle bundle);
-
-    boolean o0();
+    @Override // gf0
+    public final void a(boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        v99 v99Var = this.a.y;
+        v99Var.sendMessage(v99Var.obtainMessage(1, valueOf));
+    }
 }

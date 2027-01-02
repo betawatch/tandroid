@@ -1,71 +1,50 @@
 // default package
 
-import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class yra implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ asa b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class yra extends View {
+    public final Paint a;
+    public final un b;
+    public final un c;
+    public float d;
+    public float e;
 
-    public /* synthetic */ yra(asa asaVar, byte b) {
-        this.a = b;
-        this.b = asaVar;
+    public yra(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        byte b = 4;
+        kqa kqaVar = new kqa(this, b);
+        q33 q33Var = q33.h;
+        this.b = new un(kqaVar, 420L, q33Var, 0);
+        this.c = new un(new kqa(this, b), 420L, q33Var, 0);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        asa asaVar = this.b;
-        switch (b) {
-            case 0:
-                DictationAsr.D0(!DictationAsr.M());
-                asaVar.q0();
-                break;
-            default:
-                Activity parentActivity = asaVar.getParentActivity();
-                wue resourceProvider = asaVar.getResourceProvider();
-                int i = ave.H6;
-                t1 t1Var = new t1((byte) 13, parentActivity, false);
-                t1Var.setOrientation(1);
-                t1Var.addView(new vra(i, resourceProvider, parentActivity), g2i.t(-1, ws7.E1, 1, 0, 16, 0, 10));
-                TextView textView = new TextView(parentActivity);
-                textView.setTextSize(1, 20.0f);
-                int i2 = ave.d5;
-                textView.setTextColor(ave.u0(i2, resourceProvider));
-                textView.setTypeface(pm.o());
-                textView.setGravity(1);
-                textView.setText(rf6.M0(2131744704, null));
-                t1Var.addView(textView, g2i.t(-1, -2, 1, 32, 0, 32, 9));
-                TextView textView2 = new TextView(parentActivity);
-                textView2.setTextSize(1, 14.0f);
-                textView2.setTextColor(ave.u0(ave.t6, resourceProvider));
-                textView2.setGravity(1);
-                textView2.setText(rf6.M0(2131744705, null));
-                t1Var.addView(textView2, g2i.t(-1, -2, 1, 32, 0, 32, 25));
-                int u0 = ave.u0(i2, resourceProvider);
-                t1Var.addView(jai.a(parentActivity, resourceProvider, R.drawable.speech_privacy_lock, u0, rf6.M0(2131744715, null), rf6.M0(2131744714, null)), g2i.t(-1, -2, 7, 32, 0, 32, 16));
-                t1Var.addView(jai.a(parentActivity, resourceProvider, R.drawable.speech_privacy_cube, u0, rf6.M0(2131744711, null), rf6.M0(2131744710, null)), g2i.t(-1, -2, 7, 32, 0, 32, 16));
-                t1Var.addView(jai.a(parentActivity, resourceProvider, R.drawable.speech_privacy_download, u0, rf6.M0(2131744713, null), rf6.M0(2131744712, null)), g2i.t(-1, -2, 7, 32, 0, 32, 16));
-                k61 k61Var = new k61(resourceProvider, parentActivity, true);
-                k61Var.setRoundRadius(24);
-                k61Var.i(zxa.l2(rf6.M0(2131743301, null)), false, true);
-                k61Var.setOnClickListener(new i5(r1, (byte) 3));
-                t1Var.addView(k61Var, g2i.k(14.0f, 18.0f, 14.0f, 0.0f, -1, 48));
-                FrameLayout frameLayout = new FrameLayout(parentActivity);
-                frameLayout.addView(t1Var, g2i.e(-1, -2, 1));
-                sy0 j = qp8.j(parentActivity, false, 1, resourceProvider);
-                j.Q = frameLayout;
-                j.V0 = (byte) 49;
-                j.show();
-                sy0[] sy0VarArr = {j};
-                j.F(ave.b5);
-                break;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f = this.b.f(false, this.d);
+        float e = this.c.e(this.d > 0.0f);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float f2 = this.e;
+        RectF rectF = pm.P;
+        rectF.set(width - f2, height - f2, width + f2, height + f2);
+        int q1 = eve.q1(0.25f, -1);
+        Paint paint = this.a;
+        paint.setColor(q1);
+        canvas.drawArc(rectF, 135.0f, 270.0f, false, paint);
+        if (e > 0.0f) {
+            paint.setColor(eve.q1(e, -1));
+            canvas.drawArc(rectF, 135.0f, f * 270.0f, false, paint);
         }
     }
 }

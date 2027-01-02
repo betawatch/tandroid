@@ -1,277 +1,174 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
+import android.graphics.Color;
+import android.text.TextUtils;
+import java.util.HashMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ol2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rl2 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class ol2 {
+    public static final Pattern a = Pattern.compile("^rgb\\((\\d{1,3}),(\\d{1,3}),(\\d{1,3})\\)$");
+    public static final Pattern b = Pattern.compile("^rgba\\((\\d{1,3}),(\\d{1,3}),(\\d{1,3}),(\\d{1,3})\\)$");
+    public static final Pattern c = Pattern.compile("^rgba\\((\\d{1,3}),(\\d{1,3}),(\\d{1,3}),(\\d*\\.?\\d*?)\\)$");
+    public static final HashMap d;
 
-    public /* synthetic */ ol2(rl2 rl2Var, byte b) {
-        this.a = b;
-        this.b = rl2Var;
+    static {
+        HashMap hashMap = new HashMap();
+        d = hashMap;
+        op1.p(-984833, hashMap, "aliceblue", -332841, "antiquewhite");
+        hashMap.put("aqua", -16711681);
+        hashMap.put("aquamarine", -8388652);
+        op1.p(-983041, hashMap, "azure", -657956, "beige");
+        op1.p(-6972, hashMap, "bisque", -16777216, "black");
+        op1.p(-5171, hashMap, "blanchedalmond", -16776961, "blue");
+        op1.p(-7722014, hashMap, "blueviolet", -5952982, "brown");
+        op1.p(-2180985, hashMap, "burlywood", -10510688, "cadetblue");
+        op1.p(-8388864, hashMap, "chartreuse", -2987746, "chocolate");
+        op1.p(-32944, hashMap, "coral", -10185235, "cornflowerblue");
+        op1.p(-1828, hashMap, "cornsilk", -2354116, "crimson");
+        hashMap.put("cyan", -16711681);
+        hashMap.put("darkblue", -16777077);
+        op1.p(-16741493, hashMap, "darkcyan", -4684277, "darkgoldenrod");
+        hashMap.put("darkgray", -5658199);
+        hashMap.put("darkgreen", -16751616);
+        hashMap.put("darkgrey", -5658199);
+        hashMap.put("darkkhaki", -4343957);
+        op1.p(-7667573, hashMap, "darkmagenta", -11179217, "darkolivegreen");
+        op1.p(-29696, hashMap, "darkorange", -6737204, "darkorchid");
+        op1.p(-7667712, hashMap, "darkred", -1468806, "darksalmon");
+        op1.p(-7357297, hashMap, "darkseagreen", -12042869, "darkslateblue");
+        hashMap.put("darkslategray", -13676721);
+        hashMap.put("darkslategrey", -13676721);
+        hashMap.put("darkturquoise", -16724271);
+        hashMap.put("darkviolet", -7077677);
+        op1.p(-60269, hashMap, "deeppink", -16728065, "deepskyblue");
+        hashMap.put("dimgray", -9868951);
+        hashMap.put("dimgrey", -9868951);
+        hashMap.put("dodgerblue", -14774017);
+        hashMap.put("firebrick", -5103070);
+        op1.p(-1296, hashMap, "floralwhite", -14513374, "forestgreen");
+        hashMap.put("fuchsia", -65281);
+        hashMap.put("gainsboro", -2302756);
+        op1.p(-460545, hashMap, "ghostwhite", -10496, "gold");
+        hashMap.put("goldenrod", -2448096);
+        hashMap.put("gray", -8355712);
+        op1.p(-16744448, hashMap, "green", -5374161, "greenyellow");
+        hashMap.put("grey", -8355712);
+        hashMap.put("honeydew", -983056);
+        op1.p(-38476, hashMap, "hotpink", -3318692, "indianred");
+        op1.p(-11861886, hashMap, "indigo", -16, "ivory");
+        op1.p(-989556, hashMap, "khaki", -1644806, "lavender");
+        op1.p(-3851, hashMap, "lavenderblush", -8586240, "lawngreen");
+        op1.p(-1331, hashMap, "lemonchiffon", -5383962, "lightblue");
+        op1.p(-1015680, hashMap, "lightcoral", -2031617, "lightcyan");
+        hashMap.put("lightgoldenrodyellow", -329006);
+        hashMap.put("lightgray", -2894893);
+        hashMap.put("lightgreen", -7278960);
+        hashMap.put("lightgrey", -2894893);
+        op1.p(-18751, hashMap, "lightpink", -24454, "lightsalmon");
+        op1.p(-14634326, hashMap, "lightseagreen", -7876870, "lightskyblue");
+        hashMap.put("lightslategray", -8943463);
+        hashMap.put("lightslategrey", -8943463);
+        hashMap.put("lightsteelblue", -5192482);
+        hashMap.put("lightyellow", -32);
+        op1.p(-16711936, hashMap, "lime", -13447886, "limegreen");
+        hashMap.put("linen", -331546);
+        hashMap.put("magenta", -65281);
+        op1.p(-8388608, hashMap, "maroon", -10039894, "mediumaquamarine");
+        op1.p(-16777011, hashMap, "mediumblue", -4565549, "mediumorchid");
+        op1.p(-7114533, hashMap, "mediumpurple", -12799119, "mediumseagreen");
+        op1.p(-8689426, hashMap, "mediumslateblue", -16713062, "mediumspringgreen");
+        op1.p(-12004916, hashMap, "mediumturquoise", -3730043, "mediumvioletred");
+        op1.p(-15132304, hashMap, "midnightblue", -655366, "mintcream");
+        op1.p(-6943, hashMap, "mistyrose", -6987, "moccasin");
+        op1.p(-8531, hashMap, "navajowhite", -16777088, "navy");
+        op1.p(-133658, hashMap, "oldlace", -8355840, "olive");
+        op1.p(-9728477, hashMap, "olivedrab", -23296, "orange");
+        op1.p(-47872, hashMap, "orangered", -2461482, "orchid");
+        op1.p(-1120086, hashMap, "palegoldenrod", -6751336, "palegreen");
+        op1.p(-5247250, hashMap, "paleturquoise", -2396013, "palevioletred");
+        op1.p(-4139, hashMap, "papayawhip", -9543, "peachpuff");
+        op1.p(-3308225, hashMap, "peru", -16181, "pink");
+        op1.p(-2252579, hashMap, "plum", -5185306, "powderblue");
+        op1.p(-8388480, hashMap, "purple", -10079335, "rebeccapurple");
+        op1.p(-65536, hashMap, "red", -4419697, "rosybrown");
+        op1.p(-12490271, hashMap, "royalblue", -7650029, "saddlebrown");
+        op1.p(-360334, hashMap, "salmon", -744352, "sandybrown");
+        op1.p(-13726889, hashMap, "seagreen", -2578, "seashell");
+        op1.p(-6270419, hashMap, "sienna", -4144960, "silver");
+        op1.p(-7876885, hashMap, "skyblue", -9807155, "slateblue");
+        hashMap.put("slategray", -9404272);
+        hashMap.put("slategrey", -9404272);
+        hashMap.put("snow", -1286);
+        hashMap.put("springgreen", -16711809);
+        op1.p(-12156236, hashMap, "steelblue", -2968436, "tan");
+        op1.p(-16744320, hashMap, "teal", -2572328, "thistle");
+        op1.p(-40121, hashMap, "tomato", 0, "transparent");
+        op1.p(-12525360, hashMap, "turquoise", -1146130, "violet");
+        op1.p(-663885, hashMap, "wheat", -1, "white");
+        op1.p(-657931, hashMap, "whitesmoke", -256, "yellow");
+        hashMap.put("yellowgreen", -6632142);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:73:0x0174  */
-    /* JADX WARN: Removed duplicated region for block: B:79:0x0185  */
-    /* JADX WARN: Removed duplicated region for block: B:86:0x019c  */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x01b0  */
-    /* JADX WARN: Removed duplicated region for block: B:95:0x01c4 A[ADDED_TO_REGION, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:96:0x019f  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        bx bxVar;
-        long j;
-        bx bxVar2;
-        boolean z;
-        long k;
-        float f;
-        bx bxVar3;
-        byte b = this.a;
-        byte b2 = 10;
-        il2 il2Var = null;
-        rl2 rl2Var = this.b;
-        switch (b) {
-            case 0:
-                if (!rl2Var.i0 && !rl2Var.r0) {
-                    ql2 ql2Var = rl2Var.n0;
-                    if (ql2Var != null && (bxVar = ql2Var.d) != null) {
-                        bxVar.setVolume(0.0f);
-                    }
-                    ql2 ql2Var2 = rl2Var.k0;
-                    rl2Var.n0 = ql2Var2;
-                    if (ql2Var2 != null && ql2Var2.n != null) {
-                        Runnable runnable = rl2Var.p0;
-                        if (runnable != null) {
-                            runnable.run();
-                        }
-                        ql2 ql2Var3 = rl2Var.n0;
-                        bx bxVar4 = ql2Var3.d;
-                        if (bxVar4 != null) {
-                            bxVar4.setVolume(ql2Var3.n.P);
-                        }
-                        FrameLayout frameLayout = new FrameLayout(rl2Var.getContext());
-                        ImageView imageView = new ImageView(rl2Var.getContext());
-                        imageView.setImageResource(R.drawable.menu_lightbulb);
-                        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-                        imageView.setScaleType(ImageView.ScaleType.CENTER);
-                        frameLayout.addView(imageView, g2i.d(24, 24.0f, 19, 12.0f, 12.0f, 12.0f, 12.0f));
-                        TextView textView = new TextView(rl2Var.getContext());
-                        of4.v(13.0f, 2131744119, 1, textView, null);
-                        textView.setTextColor(-1);
-                        frameLayout.addView(textView, g2i.d(-1, -2.0f, 23, 47.0f, 8.0f, 24.0f, 8.0f));
-                        wx5 I = wx5.I(rl2Var.a, rl2Var.b, rl2Var);
-                        if (rl2Var.n0.n.K) {
-                            kqa kqaVar = new kqa(rl2Var.getContext(), 0);
-                            kqaVar.b = 0.0f;
-                            kqaVar.c = 1.5f;
-                            kqaVar.c(rl2Var.n0.n.P);
-                            kqaVar.h = new af2(rl2Var, (byte) 25);
-                            kqaVar.V = pm.M(220.0f);
-                            I.q(kqaVar);
-                            I.o(true);
-                        }
-                        I.k0 = (short) 220;
-                        I.b(R.drawable.menu_camera_retake, rf6.M0(2131744229, null), new ol2(rl2Var, (byte) 4), false);
-                        I.b(R.drawable.msg_delete, rf6.M0(2131751521, null), new ol2(rl2Var, (byte) 5), true);
-                        I.o(true);
-                        I.r(frameLayout, g2i.o(ws7.w3, -2));
-                        I.p = new ud((byte) 10);
-                        I.i = (byte) 1;
-                        I.m0 = true;
-                        I.u = true;
-                        I.v = false;
-                        int M = pm.M(12.0f);
-                        int M2 = pm.M(10.0f);
-                        I.l = M;
-                        I.k = M2;
-                        I.p = new ol2(rl2Var, (byte) 6);
-                        I.c0();
-                        try {
-                            rl2Var.performHapticFeedback(0, 1);
-                            break;
-                        } catch (Exception unused) {
-                            return;
-                        }
-                    }
-                }
-                break;
-            case 1:
-                rl2Var.invalidate();
-                break;
-            case 2:
-                if (rl2Var.j0) {
-                    rl2Var.j0 = false;
-                    rl2Var.invalidate();
-                    break;
-                }
-                break;
-            case 3:
-                long position = rl2Var.getPosition();
-                ql2 mainPart = rl2Var.getMainPart();
-                if (mainPart == null) {
-                    j = 0;
-                } else {
-                    bbb bbbVar = mainPart.n;
-                    j = bbbVar.X + ((long) (bbbVar.V * bbbVar.h0));
-                }
-                for (int i = 0; i < rl2Var.h.size(); i++) {
-                    ql2 ql2Var4 = (ql2) rl2Var.h.get(i);
-                    if (ql2Var4.n != null && (bxVar2 = ql2Var4.d) != null) {
-                        long duration = bxVar2.getDuration();
-                        long k2 = Utilities.k((position + j) - ql2Var4.n.X, duration, 0L);
-                        if (!rl2Var.r0 || rl2Var.u0) {
-                            float f2 = k2;
-                            bbb bbbVar2 = ql2Var4.n;
-                            float f3 = duration;
-                            if (f2 > bbbVar2.V * f3 && f2 < bbbVar2.W * f3) {
-                                z = true;
-                                bbb bbbVar3 = ql2Var4.n;
-                                float f4 = duration;
-                                k = Utilities.k(k2, (long) (bbbVar3.W * f4), (long) (bbbVar3.V * f4));
-                                if (ql2Var4.d.isPlaying() != z) {
-                                    bx bxVar5 = ql2Var4.d;
-                                    if (z) {
-                                        bxVar5.play();
-                                    } else {
-                                        bxVar5.pause();
-                                    }
-                                }
-                                bx bxVar6 = ql2Var4.d;
-                                if (!rl2Var.z0) {
-                                    bbb bbbVar4 = ql2Var4.n;
-                                    if (!bbbVar4.Y && rl2Var.r0) {
-                                        f = bbbVar4.P;
-                                        bxVar6.setVolume(f);
-                                        if (Math.abs((ql2Var4.g >= 0 ? ql2Var4.g : ql2Var4.d.getCurrentPosition()) - k) <= 450 && ql2Var4.g < 0) {
-                                            bx bxVar7 = ql2Var4.d;
-                                            ql2Var4.g = k;
-                                            bxVar7.seekTo(k, rl2Var.t0, new p92(ql2Var4, b2));
-                                        }
-                                    }
-                                }
-                                f = 0.0f;
-                                bxVar6.setVolume(f);
-                                if (Math.abs((ql2Var4.g >= 0 ? ql2Var4.g : ql2Var4.d.getCurrentPosition()) - k) <= 450) {
-                                    bx bxVar72 = ql2Var4.d;
-                                    ql2Var4.g = k;
-                                    bxVar72.seekTo(k, rl2Var.t0, new p92(ql2Var4, b2));
-                                }
-                            }
-                        }
-                        z = false;
-                        bbb bbbVar32 = ql2Var4.n;
-                        float f42 = duration;
-                        k = Utilities.k(k2, (long) (bbbVar32.W * f42), (long) (bbbVar32.V * f42));
-                        if (ql2Var4.d.isPlaying() != z) {
-                        }
-                        bx bxVar62 = ql2Var4.d;
-                        if (!rl2Var.z0) {
-                        }
-                        f = 0.0f;
-                        bxVar62.setVolume(f);
-                        if (Math.abs((ql2Var4.g >= 0 ? ql2Var4.g : ql2Var4.d.getCurrentPosition()) - k) <= 450) {
-                        }
-                    }
-                }
-                oze ozeVar = rl2Var.v0;
-                if (ozeVar != null) {
-                    ozeVar.setProgress(position);
-                }
-                ur8 ur8Var = rl2Var.w0;
-                if (ur8Var != null) {
-                    ur8Var.w(true);
-                    rl2Var.w0.y(true);
-                }
-                if (rl2Var.r0 && rl2Var.u0) {
-                    pm.i3(rl2Var.A0, (long) (1000.0f / pm.r));
-                    break;
-                }
-                break;
-            case 4:
-                ql2 ql2Var5 = rl2Var.n0;
-                if (ql2Var5 != null) {
-                    ql2Var5.a(null);
-                    rl2Var.q();
-                    rl2Var.invalidate();
-                    Runnable runnable2 = rl2Var.q0;
-                    if (runnable2 != null) {
-                        runnable2.run();
-                        break;
-                    }
-                }
-                break;
-            case 5:
-                ql2 ql2Var6 = rl2Var.n0;
-                if (ql2Var6 != null && rl2Var.h.indexOf(ql2Var6) >= 0) {
-                    il2 il2Var2 = rl2Var.f;
-                    int indexOf = il2Var2.e.indexOf(ql2Var6.h);
-                    ArrayList arrayList = il2Var2.e;
-                    if (indexOf >= 0 && indexOf < arrayList.size()) {
-                        ArrayList arrayList2 = new ArrayList(arrayList);
-                        arrayList2.remove(indexOf);
-                        StringBuilder sb = new StringBuilder();
-                        int i2 = 0;
-                        for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                            hl2 hl2Var = (hl2) arrayList2.get(i3);
-                            if (hl2Var.c != i2) {
-                                sb.append("/");
-                                i2 = hl2Var.c;
-                            }
-                            sb.append(".");
-                        }
-                        il2Var = new il2(sb.toString());
-                    }
-                    if (il2Var.e.size() <= 1) {
-                        rl2Var.b();
-                        rl2Var.invalidate();
-                    }
-                    rl2Var.o(il2Var);
-                    rl2Var.j0 = true;
-                    rl2Var.q();
-                    rl2Var.invalidate();
-                    Runnable runnable3 = rl2Var.q0;
-                    if (runnable3 != null) {
-                        runnable3.run();
-                    }
-                    neb nebVar = ((ceb) rl2Var).B0;
-                    nebVar.M0.a(false, true);
-                    int size = il2Var.e.size();
-                    nl2 nl2Var = nebVar.K0;
-                    if (size > 1) {
-                        nebVar.D0 = il2Var;
-                        nl2Var.a(new jl2(il2Var, false), true);
-                        nebVar.K0.b(true, true);
-                    } else {
-                        nl2Var.b(false, true);
-                    }
-                    nebVar.m0(true);
-                    uw4 uw4Var = nebVar.Q0;
-                    if (uw4Var != null) {
-                        uw4Var.setMultipleOnClick(nebVar.E0.i());
-                        nebVar.Q0.setMaxCount(Math.min(10, il2.b() - nebVar.E0.getFilledCount()));
-                        break;
-                    }
-                }
-                break;
-            default:
-                ql2 ql2Var7 = rl2Var.n0;
-                if (ql2Var7 != null && (bxVar3 = ql2Var7.d) != null) {
-                    bxVar3.setVolume(0.0f);
-                    break;
-                }
-                break;
+    public static int a(String str, boolean z) {
+        int parseInt;
+        d7i.f(!TextUtils.isEmpty(str));
+        String replace = str.replace(" ", "");
+        if (replace.charAt(0) == '#') {
+            int parseLong = (int) Long.parseLong(replace.substring(1), 16);
+            if (replace.length() == 7) {
+                return parseLong | (-16777216);
+            }
+            if (replace.length() == 9) {
+                return ((parseLong & jq7.d4) << 24) | (parseLong >>> 8);
+            }
+            r28.d();
+            return 0;
         }
+        if (replace.startsWith("rgba")) {
+            Matcher matcher = (z ? c : b).matcher(replace);
+            if (matcher.matches()) {
+                if (z) {
+                    String group = matcher.group(4);
+                    group.getClass();
+                    parseInt = (int) (Float.parseFloat(group) * 255.0f);
+                } else {
+                    String group2 = matcher.group(4);
+                    group2.getClass();
+                    parseInt = Integer.parseInt(group2, 10);
+                }
+                String group3 = matcher.group(1);
+                group3.getClass();
+                int parseInt2 = Integer.parseInt(group3, 10);
+                String group4 = matcher.group(2);
+                group4.getClass();
+                int parseInt3 = Integer.parseInt(group4, 10);
+                String group5 = matcher.group(3);
+                group5.getClass();
+                return Color.argb(parseInt, parseInt2, parseInt3, Integer.parseInt(group5, 10));
+            }
+        } else if (replace.startsWith("rgb")) {
+            Matcher matcher2 = a.matcher(replace);
+            if (matcher2.matches()) {
+                String group6 = matcher2.group(1);
+                group6.getClass();
+                int parseInt4 = Integer.parseInt(group6, 10);
+                String group7 = matcher2.group(2);
+                group7.getClass();
+                int parseInt5 = Integer.parseInt(group7, 10);
+                String group8 = matcher2.group(3);
+                group8.getClass();
+                return Color.rgb(parseInt4, parseInt5, Integer.parseInt(group8, 10));
+            }
+        } else {
+            Integer num = (Integer) d.get(k1h.c(replace));
+            if (num != null) {
+                return num.intValue();
+            }
+        }
+        r28.d();
+        return 0;
     }
 }

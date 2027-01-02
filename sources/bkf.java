@@ -1,9 +1,25 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.text.TextUtils;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public interface bkf {
-    void d(int i, TLObject tLObject);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class bkf {
+    public static final Pattern b = Pattern.compile("\\AA[\\w-]{38}\\z");
+    public static bkf c;
+    public final cri a;
+
+    public bkf(cri criVar) {
+        this.a = criVar;
+    }
+
+    public final boolean a(ec0 ec0Var) {
+        if (TextUtils.isEmpty(ec0Var.c)) {
+            return true;
+        }
+        long j = ec0Var.f + ec0Var.e;
+        this.a.getClass();
+        return j < (System.currentTimeMillis() / 1000) + 3600;
+    }
 }

@@ -5,9 +5,9 @@ import android.graphics.RectF;
 import java.util.ArrayList;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class m extends z84 {
+public final class m extends h74 {
     public final int[] o;
     public final /* synthetic */ ChatActivityEnterView.RecordCircle p;
 
@@ -18,7 +18,7 @@ public final class m extends z84 {
         this.o = new int[2];
     }
 
-    @Override // z84
+    @Override // h74
     public final int g(float f, float f2) {
         Rect rect;
         ChatActivityEnterView chatActivityEnterView = ChatActivityEnterView.this;
@@ -46,7 +46,7 @@ public final class m extends z84 {
         return rectF.contains(f, f2) ? 3 : -1;
     }
 
-    @Override // z84
+    @Override // h74
     public final void h(ArrayList arrayList) {
         if (ChatActivityEnterView.this.m5) {
             arrayList.add(1);
@@ -54,18 +54,18 @@ public final class m extends z84 {
         }
     }
 
-    @Override // z84
+    @Override // h74
     public final boolean k(int i, int i2) {
         return true;
     }
 
-    @Override // z84
+    @Override // h74
     public final void l(int i, x4 x4Var) {
         Rect rect;
         ChatActivityEnterView chatActivityEnterView = ChatActivityEnterView.this;
         if (i == 1) {
             x4Var.h(chatActivityEnterView.K4);
-            x4Var.o(rf6.M0(2131745163, "Send"));
+            x4Var.o(md6.M0(2131745163, "Send"));
             return;
         }
         if (i == 2) {
@@ -73,7 +73,7 @@ public final class m extends z84 {
             RectF rectF = chatActivityEnterView.J4;
             rect2.set((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
             x4Var.h(chatActivityEnterView.L4);
-            x4Var.o(rf6.M0(2131744259, null));
+            x4Var.o(md6.M0(2131744224, null));
             return;
         }
         if (i != 3 || chatActivityEnterView.F2 == null) {
@@ -91,6 +91,6 @@ public final class m extends z84 {
             rect3.offset(-iArr[0], -iArr[1]);
             x4Var.h(rect3);
         }
-        x4Var.o(rf6.M0(2131752532, "Cancel"));
+        x4Var.o(md6.M0(2131752532, "Cancel"));
     }
 }

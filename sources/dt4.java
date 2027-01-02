@@ -1,31 +1,7 @@
 // default package
 
-import android.util.Log;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class dt4 {
-    public static final ct4 a = ct4.a;
-
-    public static ct4 a(mr4 mr4Var) {
-        while (mr4Var != null) {
-            if (mr4Var.t()) {
-                mr4Var.p();
-            }
-            mr4Var = mr4Var.Q;
-        }
-        return a;
-    }
-
-    public static void b(ts4 ts4Var) {
-        if (os4.K(3)) {
-            Log.d("FragmentManager", "StrictMode violation in ".concat(ts4Var.a.getClass().getName()), ts4Var);
-        }
-    }
-
-    public static final void c(mr4 mr4Var, String str) {
-        str.getClass();
-        b(new ts4(mr4Var, "Attempting to reuse fragment " + mr4Var + " with previous ID " + str));
-        a(mr4Var).getClass();
-    }
+public interface dt4 extends ct4 {
+    Object a(Object obj, Object obj2, Object obj3);
 }

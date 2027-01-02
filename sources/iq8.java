@@ -1,21 +1,43 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class iq8 {
+    public static final hq8 Companion = new hq8();
+    public final int a;
+    public final String b;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class iq8 extends BitmapDrawable {
-    public int[] a;
-    public Drawable b;
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(int i, PorterDuff.Mode mode) {
+    public /* synthetic */ iq8(int i, int i2, String str) {
+        if (3 != (i & 3)) {
+            y6i.a(i, 3, gq8.a.d());
+            throw null;
+        }
+        this.a = i2;
+        this.b = str;
     }
 
-    @Override // android.graphics.drawable.BitmapDrawable, android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof iq8)) {
+            return false;
+        }
+        iq8 iq8Var = (iq8) obj;
+        return this.a == iq8Var.a && mt5.a(this.b, iq8Var.b);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a * 31);
+    }
+
+    public final String toString() {
+        return "ProcessData(pid=" + this.a + ", uuid=" + this.b + ')';
+    }
+
+    public iq8(int i, String str) {
+        str.getClass();
+        this.a = i;
+        this.b = str;
     }
 }

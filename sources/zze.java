@@ -1,184 +1,214 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import j$.time.Instant;
-import j$.time.ZoneId;
-import j$.time.format.TextStyle;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class zze {
-    public static volatile zze[] e = new zze[4];
-    public static final Object[] f = new Object[4];
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public final ArrayList d = new ArrayList();
+public final class zze extends Drawable {
+    public final TextPaint a;
+    public final Paint b;
+    public StaticLayout c;
+    public float d;
+    public int e;
+    public int f;
+    public Drawable g;
+    public int h;
+    public final Context i;
+    public final ave j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public ColorFilter n;
 
-    static {
-        for (int i = 0; i < 4; i++) {
-            f[i] = new Object();
-        }
+    public zze(Context context, ave aveVar) {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        this.b = new Paint(1);
+        Paint paint = new Paint(1);
+        this.d = 0.0f;
+        this.e = 0;
+        this.f = -1;
+        this.i = context;
+        this.j = aveVar;
+        textPaint.setTypeface(pm.r1("fonts/rcondensedbold.ttf"));
+        paint.setStrokeWidth(pm.M(1.0f));
+        paint.setStyle(Paint.Style.STROKE);
     }
 
-    public zze(int i) {
-        this.a = i;
-    }
-
-    public static zze b(int i) {
-        zze zzeVar;
-        zze zzeVar2 = e[i];
-        if (zzeVar2 != null) {
-            return zzeVar2;
-        }
-        synchronized (f[i]) {
-            zzeVar = e[i];
-            if (zzeVar == null) {
-                zze[] zzeVarArr = e;
-                zze zzeVar3 = new zze(i);
-                zzeVarArr[i] = zzeVar3;
-                zzeVar = zzeVar3;
-            }
-        }
+    public static zze a(int i) {
+        zze zzeVar = new zze(a.b, null);
+        zzeVar.b(i);
+        zzeVar.l = true;
         return zzeVar;
     }
 
-    public static String d(l1d l1dVar, boolean z) {
-        if (l1dVar == null) {
-            return null;
-        }
-        String str = l1dVar.name;
-        if (!z) {
-            return str;
-        }
-        return str + ", " + f(l1dVar);
-    }
-
-    public static String f(l1d l1dVar) {
-        int i = l1dVar.utc_offset;
-        if (i == 0) {
-            return "GMT";
-        }
-        String concat = "GMT".concat(i < 0 ? "-" : "+");
-        int abs = Math.abs(l1dVar.utc_offset) / 60;
-        int i2 = abs / 60;
-        int i3 = abs % 60;
-        StringBuilder sb = new StringBuilder(concat);
-        sb.append(i2 < 10 ? "0" : "");
-        sb.append(i2);
-        StringBuilder sb2 = new StringBuilder(sb.toString().concat(":"));
-        sb2.append(i3 < 10 ? "0" : "");
-        sb2.append(i3);
-        return sb2.toString();
-    }
-
-    public final l1d a(String str) {
-        if (str == null) {
-            return null;
-        }
-        g();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.d;
-            if (i >= arrayList.size()) {
-                return null;
+    public final void b(int i) {
+        String valueOf;
+        if (this.f != i) {
+            this.f = i;
+            boolean z = this.m;
+            Context context = this.i;
+            if (z) {
+                this.g = context.getDrawable(R.drawable.msg_autodelete_badge2).mutate();
+            } else {
+                Drawable mutate = context.getDrawable(i == 0 ? R.drawable.msg_mini_autodelete : R.drawable.msg_mini_autodelete_empty).mutate();
+                this.g = mutate;
+                mutate.setColorFilter(this.n);
             }
-            l1d l1dVar = (l1d) arrayList.get(i);
-            if (TextUtils.equals(l1dVar.id, str)) {
-                return l1dVar;
-            }
-            i++;
-        }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x0069, code lost:
-    
-        return r1;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final String c() {
-        ZoneId systemDefault = ZoneId.systemDefault();
-        String id = systemDefault != null ? systemDefault.getId() : null;
-        if (this.b || !this.c) {
-            g();
-            return id;
-        }
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.d;
-            if (i >= arrayList.size()) {
-                int totalSeconds = systemDefault != null ? systemDefault.getRules().getOffset(Instant.now()).getTotalSeconds() : 0;
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    l1d l1dVar = (l1d) arrayList.get(i2);
-                    if (totalSeconds == l1dVar.utc_offset) {
-                        return l1dVar.id;
-                    }
+            invalidateSelf();
+            int i2 = this.f;
+            if (i2 >= 1 && i2 < 60) {
+                valueOf = String.valueOf(i);
+                if (valueOf.length() < 2) {
+                    valueOf = valueOf.concat(md6.M0(2131745217, null));
                 }
-                if (!arrayList.isEmpty()) {
-                    return ((l1d) arrayList.get(0)).id;
+            } else if (i2 >= 60 && i2 < 3600) {
+                valueOf = String.valueOf(i / 60);
+                if (valueOf.length() < 2) {
+                    valueOf = valueOf.concat(md6.M0(2131745219, null));
+                }
+            } else if (i2 >= 3600 && i2 < 86400) {
+                valueOf = String.valueOf((i / 60) / 60);
+                if (valueOf.length() < 2) {
+                    valueOf = valueOf.concat(md6.M0(2131745220, null));
+                }
+            } else if (i2 >= 86400 && i2 < 604800) {
+                valueOf = String.valueOf(((i / 60) / 60) / 24);
+                if (valueOf.length() < 2) {
+                    valueOf = valueOf.concat(md6.M0(2131745221, null));
+                }
+            } else if (i2 < 2678400) {
+                valueOf = String.valueOf((((i / 60) / 60) / 24) / 7);
+                if (valueOf.length() < 2) {
+                    valueOf = valueOf.concat(md6.M0(2131745216, null));
+                } else if (valueOf.length() > 2) {
+                    valueOf = "c";
+                }
+            } else if (i2 < 31449600) {
+                valueOf = String.valueOf((((i / 60) / 60) / 24) / 30);
+                if (valueOf.length() < 2) {
+                    valueOf = valueOf.concat(md6.M0(2131745218, null));
                 }
             } else {
-                if (TextUtils.equals(((l1d) arrayList.get(i)).id, id)) {
-                    break;
+                valueOf = String.valueOf((((i / 60) / 60) / 24) / 364);
+                if (valueOf.length() < 2) {
+                    valueOf = valueOf.concat(md6.M0(2131745215, null));
                 }
-                i++;
             }
+            String str = valueOf;
+            float M = pm.M(11.0f);
+            TextPaint textPaint = this.a;
+            textPaint.setTextSize(M);
+            float measureText = textPaint.measureText(str);
+            this.d = measureText;
+            if (measureText > pm.M(13.0f)) {
+                textPaint.setTextSize(pm.M(9.0f));
+                this.d = textPaint.measureText(str);
+            }
+            if (this.d > pm.M(13.0f)) {
+                textPaint.setTextSize(pm.M(6.0f));
+                this.d = textPaint.measureText(str);
+            }
+            try {
+                StaticLayout staticLayout = new StaticLayout(str, textPaint, (int) Math.ceil(this.d), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                this.c = staticLayout;
+                this.e = staticLayout.getHeight();
+            } catch (Exception e) {
+                this.c = null;
+                xc4.g(e, true);
+            }
+            invalidateSelf();
         }
     }
 
-    public final String e(String str, boolean z) {
-        String str2;
-        l1d a = a(str);
-        if (a != null) {
-            return d(a, z);
-        }
-        ZoneId of = ZoneId.of(str);
-        if (of == null) {
-            return "";
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int M = pm.M(23.0f);
+        int M2 = pm.M(23.0f);
+        boolean z = this.m;
+        Paint paint = this.b;
+        TextPaint textPaint = this.a;
+        ave aveVar = this.j;
         if (z) {
-            String displayName = of.getRules().getOffset(Instant.now()).getDisplayName(TextStyle.FULL, rf6.D0().y);
-            str2 = "GMT";
-            if (displayName.length() != 1 || displayName.charAt(0) != 'Z') {
-                str2 = "GMT".concat(displayName);
-            }
+            textPaint.setColor(-1);
+        } else if (this.l) {
+            textPaint.setColor(eve.u0(eve.z8, aveVar));
         } else {
-            str2 = null;
+            if (!this.k) {
+                paint.setColor(eve.u0(eve.m8, aveVar));
+            }
+            textPaint.setColor(eve.u0(eve.u8, aveVar));
         }
-        StringBuilder sb = new StringBuilder();
-        sb.append(of.getId().replace("/", ", ").replace("_", " "));
-        sb.append(str2 != null ? ", ".concat(str2) : "");
-        return sb.toString();
-    }
-
-    public final void g() {
-        if (this.b || this.c) {
+        if (this.g != null) {
+            if (!this.l && !this.m) {
+                canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), getBounds().width() / 2.0f, paint);
+                int u0 = eve.u0(eve.u8, aveVar);
+                if (this.h != u0) {
+                    this.h = u0;
+                    this.g.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
+                }
+            }
+            if (this.m) {
+                this.g.setBounds(getBounds().left, getBounds().top, this.g.getIntrinsicWidth() + getBounds().left, this.g.getIntrinsicHeight() + getBounds().top);
+                this.g.draw(canvas);
+            } else {
+                Rect rect = pm.Q;
+                rect.set(getBounds().centerX() - pm.M(10.5f), getBounds().centerY() - pm.M(10.5f), this.g.getIntrinsicWidth() + (getBounds().centerX() - pm.M(10.5f)), this.g.getIntrinsicHeight() + (getBounds().centerY() - pm.M(10.5f)));
+                this.g.setBounds(rect);
+                this.g.draw(canvas);
+            }
+        }
+        if (this.f == 0 || this.c == null) {
             return;
         }
-        this.b = true;
-        int i = this.a;
-        SharedPreferences sharedPreferences = gg7.w1(i).d4;
-        skd skdVar = null;
-        String string = sharedPreferences.getString("timezones", null);
-        if (string != null) {
-            SerializedData serializedData = new SerializedData(Utilities.w(string));
-            skdVar = skd.a(serializedData, serializedData.readInt32(false), false);
+        int i = pm.p != 3.0f ? 0 : -1;
+        canvas.save();
+        if (this.m) {
+            canvas.translate((float) (((getBounds().width() / 2) - Math.ceil(this.d / 2.0f)) + i), (getBounds().height() - this.e) / 2.0f);
+            this.c.draw(canvas);
+        } else {
+            canvas.translate(((int) ((M / 2) - Math.ceil(this.d / 2.0f))) + i, (M2 - this.e) / 2.0f);
+            this.c.draw(canvas);
         }
-        ArrayList arrayList = this.d;
-        arrayList.clear();
-        if (skdVar != null) {
-            arrayList.addAll(skdVar.timezones);
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return pm.M(23.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return pm.M(23.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.n = colorFilter;
+        if (this.l) {
+            this.g.setColorFilter(colorFilter);
         }
-        ws7.f(i).k(ws7.x3, new Object[0]);
-        z6e z6eVar = new z6e();
-        z6eVar.hash = skdVar != null ? skdVar.hash : 0;
-        ConnectionsManager.getInstance(i).sendRequest(z6eVar, new boa(this, sharedPreferences, (byte) 20));
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 }

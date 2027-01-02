@@ -1,115 +1,87 @@
 // default package
 
-import com.google.android.gms.tasks.CancellationToken;
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.Callable;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.text.TextPaint;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class w47 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final class w47 extends z79 {
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ kn0 d;
+    public final /* synthetic */ j20 e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ j08 h;
 
-    public /* synthetic */ w47(gr2 gr2Var, CancellationToken cancellationToken, CancellationTokenSource cancellationTokenSource, Callable callable, TaskCompletionSource taskCompletionSource) {
-        this.b = gr2Var;
-        this.c = cancellationToken;
-        this.d = cancellationTokenSource;
-        this.e = callable;
-        this.f = taskCompletionSource;
+    public w47(j08 j08Var, Context context, kn0 kn0Var, j20 j20Var, boolean z) {
+        this.h = j08Var;
+        this.c = context;
+        this.d = kn0Var;
+        this.e = j20Var;
+        this.f = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        Object obj4 = this.c;
-        Object obj5 = this.b;
-        switch (b) {
-            case 0:
-                gg7 gg7Var = (gg7) obj3;
-                String str = (String) obj4;
-                d57 d57Var = (d57) obj;
-                if (d57Var.C0 == this) {
-                    d57Var.C0 = null;
-                    s8d s8dVar = d57Var.A0;
-                    if (s8dVar != null || d57Var.z0) {
-                        if (d57Var.z0) {
-                            return;
-                        }
-                        d57Var.T(true, s8dVar, (String) obj5, "");
-                        return;
-                    }
-                    d57Var.u0 = str;
-                    TLObject g2 = gg7Var.g2(str);
-                    if (g2 instanceof s8d) {
-                        d57Var.R((s8d) g2);
-                        return;
-                    }
-                    n5e n5eVar = new n5e();
-                    n5eVar.username = d57Var.u0;
-                    d57Var.x0 = ConnectionsManager.getInstance(d57Var.f).sendRequest(n5eVar, new gv0((Object) this, str, (Object) gg7Var, obj2, (byte) 9));
-                    return;
-                }
+    @Override // z79
+    public final boolean D(z89 z89Var) {
+        return true;
+    }
+
+    @Override // d89
+    public final int b() {
+        return this.h.x0.size();
+    }
+
+    @Override // d89
+    public final int d(int i) {
+        return s92.c((n57) this.h.x0.get((r1.size() - 1) - i)).ordinal();
+    }
+
+    @Override // d89
+    public final void t(z89 z89Var, int i) {
+        boolean z;
+        f57 e;
+        j08 j08Var = this.h;
+        ArrayList arrayList = j08Var.x0;
+        n57 n57Var = (n57) arrayList.get((arrayList.size() - 1) - i);
+        View view = z89Var.a;
+        if (!(view instanceof nb2)) {
+            if (view instanceof pl1) {
+                ((pl1) view).setMessageObject(n57Var);
                 return;
-            default:
-                gr2 gr2Var = (gr2) obj5;
-                CancellationToken cancellationToken = (CancellationToken) obj4;
-                CancellationTokenSource cancellationTokenSource = (CancellationTokenSource) obj3;
-                Callable callable = (Callable) obj2;
-                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj;
-                AtomicBoolean atomicBoolean = (AtomicBoolean) gr2Var.c;
-                try {
-                    if (cancellationToken.isCancellationRequested()) {
-                        cancellationTokenSource.cancel();
-                        return;
-                    }
-                    try {
-                        if (!atomicBoolean.get()) {
-                            gr2Var.h();
-                            atomicBoolean.set(true);
-                        }
-                        if (cancellationToken.isCancellationRequested()) {
-                            cancellationTokenSource.cancel();
-                            return;
-                        }
-                        Object call = callable.call();
-                        if (cancellationToken.isCancellationRequested()) {
-                            cancellationTokenSource.cancel();
-                            return;
-                        } else {
-                            taskCompletionSource.setResult(call);
-                            return;
-                        }
-                    } catch (RuntimeException e) {
-                        throw new yj7("Internal error has occurred when executing ML Kit tasks", e);
-                    }
-                } catch (Exception e2) {
-                    if (cancellationToken.isCancellationRequested()) {
-                        cancellationTokenSource.cancel();
-                        return;
-                    } else {
-                        taskCompletionSource.setException(e2);
-                        return;
-                    }
-                }
+            }
+            return;
         }
+        nb2 nb2Var = (nb2) view;
+        i57 i57Var = j08Var.y0;
+        if (i57Var == null || (e = i57Var.e(n57Var)) == null) {
+            z = false;
+        } else {
+            z = e.c != 0;
+        }
+        i57 i57Var2 = j08Var.y0;
+        nb2Var.O3(n57Var, i57Var2, i57Var2 != null, z, false);
     }
 
-    public w47(d57 d57Var, String str, String str2, gg7 gg7Var, wi7 wi7Var) {
-        this.f = d57Var;
-        this.b = str;
-        this.c = str2;
-        this.d = gg7Var;
-        this.e = wi7Var;
+    @Override // d89
+    public final z89 x(ViewGroup viewGroup, int i) {
+        x47 x47Var = this.h.I0;
+        s92 s92Var = s92.P[i];
+        boolean b = s92Var.b();
+        Context context = this.c;
+        if (!b) {
+            v47 v47Var = new v47(this, context, yhf.w0, x47Var);
+            v47Var.l6 = true;
+            return new k79(v47Var);
+        }
+        pl1 y = pl1.y(context, s92Var, false, x47Var);
+        on0 on0Var = new on0(this.d, y, 10, false);
+        TextPaint textPaint = new TextPaint(1);
+        textPaint.setTypeface(pm.o());
+        textPaint.setTextSize(pm.M(Math.max(16, yda.S0) - 2));
+        textPaint.setColor(-1);
+        y.setPaintsOverride(new lu6((Object) this, (Object) textPaint, (Object) on0Var, (byte) 3));
+        return new k79(y);
     }
 }

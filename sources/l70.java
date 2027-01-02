@@ -1,28 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class l70 implements lw7 {
+public final class l70 implements vt7 {
     public static final l70 a = new l70();
-    public static final hd4 b = hd4.c("requestTimeMs");
-    public static final hd4 c = hd4.c("requestUptimeMs");
-    public static final hd4 d = hd4.c("clientInfo");
-    public static final hd4 e = hd4.c("logSource");
-    public static final hd4 f = hd4.c("logSourceName");
-    public static final hd4 g = hd4.c("logEvent");
-    public static final hd4 h = hd4.c("qosTier");
+    public static final ob4 b = ob4.c("networkType");
+    public static final ob4 c = ob4.c("mobileSubtype");
 
-    @Override // u44
+    @Override // c34
     public final void a(Object obj, Object obj2) {
-        ei6 ei6Var = (ei6) obj;
-        mw7 mw7Var = (mw7) obj2;
-        mw7Var.g(b, ((ac0) ei6Var).a);
-        ac0 ac0Var = (ac0) ei6Var;
-        mw7Var.g(c, ac0Var.b);
-        mw7Var.a(d, ac0Var.c);
-        mw7Var.a(e, ac0Var.d);
-        mw7Var.a(f, ac0Var.e);
-        mw7Var.a(g, ac0Var.f);
-        mw7Var.a(h, o39.a);
+        nm7 nm7Var = (nm7) obj;
+        wt7 wt7Var = (wt7) obj2;
+        wt7Var.a(b, ((bc0) nm7Var).a);
+        wt7Var.a(c, ((bc0) nm7Var).b);
     }
 }

@@ -10,17 +10,17 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.UsersSelectActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class je extends ScrollView {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public je(Context context, xc5 xc5Var) {
+    public je(Context context, bb5 bb5Var) {
         super(context, null, 0, R.style.scrollbarShapeStyle);
         this.a = (byte) 2;
-        this.b = xc5Var;
+        this.b = bb5Var;
     }
 
     @Override // android.view.ViewGroup
@@ -51,18 +51,18 @@ public final class je extends ScrollView {
         switch (b) {
             case 2:
                 super.onMeasure(i, i2);
-                setMeasuredDimension(((xc5) obj).getMeasuredWidth(), getMeasuredHeight());
+                setMeasuredDimension(((bb5) obj).getMeasuredWidth(), getMeasuredHeight());
                 break;
             case 3:
-                zw5 zw5Var = (zw5) obj;
+                xu5 xu5Var = (xu5) obj;
                 int size = View.MeasureSpec.getSize(i);
                 int size2 = View.MeasureSpec.getSize(i2);
                 if (pm.S1() || size2 > size) {
                     M = pm.M(144.0f);
-                    zw5Var.l2 = M;
+                    xu5Var.l2 = M;
                 } else {
                     M = pm.M(56.0f);
-                    zw5Var.l2 = M;
+                    xu5Var.l2 = M;
                 }
                 super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31));
                 break;
@@ -71,7 +71,7 @@ public final class je extends ScrollView {
                 super.onMeasure(i, i2);
                 break;
             case 5:
-                ((x68) obj).w0 = View.MeasureSpec.getSize(i2) - pm.M(30.0f);
+                ((i48) obj).w0 = View.MeasureSpec.getSize(i2) - pm.M(30.0f);
                 super.onMeasure(i, i2);
                 break;
         }
@@ -92,7 +92,7 @@ public final class je extends ScrollView {
         switch (this.a) {
             case 1:
                 super.onScrollChanged(i, i2, i3, i4);
-                ((tm6) this.b).C();
+                ((pk6) this.b).x();
                 break;
             default:
                 super.onScrollChanged(i, i2, i3, i4);
@@ -106,13 +106,13 @@ public final class je extends ScrollView {
         Object obj = this.b;
         switch (b) {
             case 4:
-                int i = ((tl6) obj).a;
+                int i = ((pj6) obj).a;
                 if (i == 1 || i == 2 || i == 4) {
                     rect.bottom = pm.M(40.0f) + rect.bottom;
                 }
                 break;
             case 5:
-                byte b2 = ((x68) obj).M1;
+                byte b2 = ((i48) obj).M1;
                 if (b2 == 1 || b2 == 2 || b2 == 4) {
                     rect.bottom = pm.M(40.0f) + rect.bottom;
                 }
@@ -121,8 +121,8 @@ public final class je extends ScrollView {
                 UsersSelectActivity usersSelectActivity = (UsersSelectActivity) obj;
                 if (!usersSelectActivity.w) {
                     rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
-                    rect.top = dd8.v(20.0f, usersSelectActivity.V, rect.top);
-                    rect.bottom = dd8.v(50.0f, usersSelectActivity.V, rect.bottom);
+                    rect.top = s98.u(20.0f, usersSelectActivity.V, rect.top);
+                    rect.bottom = s98.u(50.0f, usersSelectActivity.V, rect.bottom);
                     break;
                 } else {
                     usersSelectActivity.w = false;
@@ -133,16 +133,16 @@ public final class je extends ScrollView {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public je(Context context, tm6 tm6Var) {
+    public je(Context context, pk6 pk6Var) {
         super(context);
         this.a = (byte) 1;
-        this.b = tm6Var;
+        this.b = pk6Var;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ je(ss7 ss7Var, Context context, byte b) {
+    public /* synthetic */ je(fq7 fq7Var, Context context, byte b) {
         super(context);
         this.a = b;
-        this.b = ss7Var;
+        this.b = fq7Var;
     }
 }

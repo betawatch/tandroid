@@ -1,64 +1,34 @@
 // default package
 
-import java.util.Arrays;
-import java.util.List;
+import android.content.Context;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class ij7 {
-    public final gj7[] a;
-    public final long b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class ij7 extends h2a {
+    public final /* synthetic */ byte n;
 
-    public ij7(List list) {
-        this((gj7[]) list.toArray(new gj7[0]));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ij7(Context context, ave aveVar, byte b) {
+        super(context, aveVar);
+        this.n = b;
     }
 
-    public final ij7 a(gj7... gj7VarArr) {
-        if (gj7VarArr.length == 0) {
-            return this;
+    @Override // h2a
+    public final int getHeaderHeight() {
+        switch (this.n) {
+            case 0:
+                if (getResources().getConfiguration().orientation != 2) {
+                    break;
+                } else {
+                    break;
+                }
+            default:
+                if (getResources().getConfiguration().orientation != 2) {
+                    break;
+                } else {
+                    break;
+                }
         }
-        String str = pjf.a;
-        gj7[] gj7VarArr2 = this.a;
-        Object[] copyOf = Arrays.copyOf(gj7VarArr2, gj7VarArr2.length + gj7VarArr.length);
-        System.arraycopy(gj7VarArr, 0, copyOf, gj7VarArr2.length, gj7VarArr.length);
-        return new ij7(this.b, (gj7[]) copyOf);
-    }
-
-    public final ij7 b(ij7 ij7Var) {
-        return ij7Var == null ? this : a(ij7Var.a);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && ij7.class == obj.getClass()) {
-            ij7 ij7Var = (ij7) obj;
-            if (Arrays.equals(this.a, ij7Var.a) && this.b == ij7Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return of4.h(this.b) + (Arrays.hashCode(this.a) * 31);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("entries=");
-        sb.append(Arrays.toString(this.a));
-        long j = this.b;
-        sb.append(j == -9223372036854775807L ? "" : zo6.n(j, ", presentationTimeUs="));
-        return sb.toString();
-    }
-
-    public ij7(long j, gj7... gj7VarArr) {
-        this.b = j;
-        this.a = gj7VarArr;
-    }
-
-    public ij7(gj7... gj7VarArr) {
-        this(-9223372036854775807L, gj7VarArr);
+        return pm.M(54.0f);
     }
 }

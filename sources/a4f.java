@@ -1,241 +1,74 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class a4f extends e {
-    public ValueAnimator H;
-    public float I;
-    public RadialProgressView J;
-    public int K;
-    public final int L;
-    public final o6a M;
-    public final t39 N;
-    public final i9b O;
-    public PorterDuffColorFilter P;
-    public int Q;
-    public int R;
-    public boolean S;
-    public rb9 a;
-    public rb9 b;
-    public TextView c;
-    public y3f d;
-    public mba e;
-    public final ArrayList f;
-    public final ArrayList h;
-    public yi8 n;
-    public j44 r;
-    public FrameLayout s;
-    public int w;
-    public final HashSet x;
-    public b4f y;
+public final class a4f extends p7 {
+    public boolean a = false;
+    public final /* synthetic */ e4f b;
 
-    public a4f(int i) {
-        super(null);
-        this.f = new ArrayList();
-        this.h = new ArrayList();
-        this.x = new HashSet();
-        this.L = pm.M(64.0f);
-        this.M = new o6a(this, (byte) 14);
-        this.N = new t39(this, (byte) 25);
-        this.O = new i9b((Object) this, (byte) 12);
-        this.arguments = dd8.h(i, TeXSymbolParser.TYPE_ATTR);
+    public a4f(e4f e4fVar) {
+        this.b = e4fVar;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(ave.j7));
-        hashSet.add(Integer.valueOf(ave.zi));
-        hashSet.add(Integer.valueOf(ave.O7));
-        hashSet.add(Integer.valueOf(ave.N7));
-        hashSet.add(Integer.valueOf(ave.M7));
-        hashSet.add(Integer.valueOf(ave.L7));
-        hashSet.add(Integer.valueOf(ave.K7));
-        hashSet.add(Integer.valueOf(ave.J7));
-        hashSet.add(Integer.valueOf(ave.I7));
-        hashSet.add(Integer.valueOf(ave.D7));
-        hashSet.add(Integer.valueOf(ave.s6));
-        hashSet.add(Integer.valueOf(ave.A6));
-        hashSet.add(Integer.valueOf(ave.F6));
-        hashSet.add(Integer.valueOf(ave.U6));
-        hashSet.add(Integer.valueOf(ave.V6));
-        hashSet.add(Integer.valueOf(ave.a9));
-        hashSet.add(Integer.valueOf(ave.g9));
-        hashSet.add(Integer.valueOf(ave.u8));
-        hashSet.add(Integer.valueOf(ave.p8));
-        hashSet.add(Integer.valueOf(ave.n8));
-        hashSet.add(Integer.valueOf(ave.m8));
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        this.K = this.arguments.getInt(TeXSymbolParser.TYPE_ATTR, 0);
-        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.actionBar.setAllowOverlayTitle(true);
-        this.actionBar.setTitle(rf6.M0(2131748614, null));
-        byte b = 29;
-        this.actionBar.setActionBarMenuOnItemClick(new po8(this, b));
-        t7 a = this.actionBar.y().a(0, R.drawable.outline_header_search);
-        a.O();
-        a.L = new w3f(this);
-        a.setContentDescription(rf6.M0(2131745365, null));
-        a.setSearchFieldHint(rf6.M0(2131745365, null));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        rb9 rb9Var = new rb9(context, null);
-        this.a = rb9Var;
-        rb9Var.setLayoutManager(new l86());
-        rb9 rb9Var2 = this.a;
-        y3f y3fVar = new y3f(this);
-        this.d = y3fVar;
-        rb9Var2.setAdapter(y3fVar);
-        this.a.setClipToPadding(false);
-        rb9 rb9Var3 = this.a;
-        t39 t39Var = this.N;
-        rb9Var3.setOnItemClickListener(t39Var);
-        rb9 rb9Var4 = this.a;
-        i9b i9bVar = this.O;
-        rb9Var4.setOnItemLongClickListener(i9bVar);
-        rb9 rb9Var5 = new rb9(context, null);
-        this.b = rb9Var5;
-        rb9Var5.setLayoutManager(new l86());
-        rb9 rb9Var6 = this.b;
-        mba mbaVar = new mba(this);
-        this.e = mbaVar;
-        rb9Var6.setAdapter(mbaVar);
-        this.b.setOnItemClickListener(t39Var);
-        this.b.setOnItemLongClickListener(i9bVar);
-        this.b.setOnScrollListener(new pma(this, (byte) 13));
-        j44 j44Var = new j44(context, null);
-        this.r = j44Var;
-        j44Var.setShowAtCenter(true);
-        this.r.setText(rf6.M0(2131747703, null));
-        this.r.c();
-        RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        this.J = radialProgressView;
-        frameLayout.addView(radialProgressView, g2i.c(-2.0f, -2));
-        this.d.E();
-        this.J.setVisibility(8);
-        frameLayout.addView(this.a);
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        this.s = frameLayout2;
-        frameLayout2.addView(this.b);
-        this.s.addView(this.r);
-        this.s.setVisibility(8);
-        frameLayout.addView(this.s);
-        this.d.f();
-        this.I = 0.0f;
-        pm.i3(this.M, 500L);
-        getConnectionsManager().sendRequest(new ewd((byte) 19), new oka(this, (byte) 12));
-        View view = this.fragmentView;
-        int i = ave.X5;
-        bwe.h(i, null, view);
-        yi8 yi8Var = new yi8(context, (byte) 22);
-        this.n = yi8Var;
-        yi8Var.setWillNotDraw(false);
-        TextView textView = new TextView(context);
-        this.c = textView;
-        bwe.X(textView, ave.Bi, null);
-        this.c.setGravity(17);
-        this.c.setTextSize(1, 14.0f);
-        this.c.setTypeface(pm.o());
-        this.c.setBackground(sue.f(ave.xi, 4.0f));
-        frameLayout.addView(this.n, g2i.e(-1, 64, 80));
-        bwe.h(i, null, this.n);
-        this.n.addView(this.c, g2i.d(-1, -1.0f, 0, 16.0f, 12.0f, 16.0f, 12.0f));
-        this.n.setVisibility(8);
-        this.c.setOnClickListener(new nea(this, b));
-        return this.fragmentView;
-    }
-
-    public final void e0() {
-        int v0;
-        if (this.c != null && ((v0 = ave.v0(null, ave.xi, false)) != this.R || this.S != ave.I.o())) {
-            this.S = ave.I.o();
-            this.R = v0;
-            ave.G1(this.c.getBackground(), v0, false);
-            ave.G1(this.c.getBackground(), sue.b(v0), true);
+    @Override // p7
+    public final void h() {
+        e4f e4fVar = this.b;
+        byte b = 0;
+        if (e4fVar.a.getVisibility() != 0) {
+            e4fVar.a.setVisibility(0);
+            e4fVar.a.setAlpha(0.0f);
         }
-        RadialProgressView radialProgressView = this.J;
-        if (radialProgressView != null) {
-            radialProgressView.setProgressColor(ave.v0(null, ave.b6, false));
-        }
+        e4fVar.r.setVisibility(8);
+        e4fVar.d.f();
+        e4fVar.a.animate().alpha(1.0f).setDuration(150L).setListener(null).start();
+        e4fVar.s.animate().alpha(0.0f).setDuration(150L).setListener(new z3f(this, b)).start();
+        this.a = false;
     }
 
-    public final void f0() {
-        try {
-            if (this.a != null) {
-                int v0 = ave.v0(null, ave.V6, false);
-                if (this.P == null || this.Q != v0) {
-                    this.Q = v0;
-                    this.P = new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY);
-                }
-                for (int i = 0; i < this.a.getChildCount(); i++) {
-                    View childAt = this.a.getChildAt(i);
-                    if ((childAt instanceof iga) && (childAt.getBackground() instanceof in2)) {
-                        ave.A1(childAt.getBackground(), ave.v0(null, ave.U6, false), false);
-                        Drawable drawable = ((in2) childAt.getBackground()).b;
-                        if (drawable != null) {
-                            drawable.setColorFilter(this.P);
-                        }
-                        childAt.invalidate();
-                    }
-                }
+    @Override // p7
+    public final void l(EditTextBoldCursor editTextBoldCursor) {
+        String obj = editTextBoldCursor.getText().toString();
+        z6a z6aVar = this.b.e;
+        if (((d4f) z6aVar.h) != null) {
+            Utilities.g.a((d4f) z6aVar.h);
+            z6aVar.h = null;
+        }
+        byte b = 0;
+        byte b2 = 1;
+        if (TextUtils.isEmpty(obj)) {
+            ((ArrayList) z6aVar.e).clear();
+            ((ArrayList) z6aVar.f).clear();
+            z6aVar.f();
+            ((e4f) z6aVar.n).r.setVisibility(8);
+        } else {
+            int i = z6aVar.d + 1;
+            z6aVar.d = i;
+            kp3 kp3Var = Utilities.g;
+            d4f d4fVar = new d4f(z6aVar, obj, i, b);
+            z6aVar.h = d4fVar;
+            kp3Var.c(d4fVar, 300L);
+        }
+        if (this.a || TextUtils.isEmpty(obj)) {
+            if (this.a && TextUtils.isEmpty(obj)) {
+                h();
+                return;
             }
-        } catch (Exception e) {
-            qe4.g(e, true);
+            return;
         }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final ArrayList getThemeDescriptions() {
-        ArrayList arrayList = new ArrayList();
-        q20 q20Var = new q20(this, (byte) 23);
-        arrayList.add(new dwe(this.actionBar, TLObject.FLAG_27, (Class[]) null, (Paint) null, (Drawable[]) null, (cwe) null, ave.w8));
-        arrayList.add(new dwe(this.actionBar, 67108864, (Class[]) null, (Paint) null, (Drawable[]) null, (cwe) null, ave.x8));
-        int i = ave.Ji;
-        arrayList.add(new dwe(this.a, 4, new Class[]{tg5.class}, new String[]{"textView"}, (Drawable[]) null, (cwe) null, i));
-        int i2 = ave.c7;
-        arrayList.add(new dwe(this.a, 4, new Class[]{tg5.class}, new String[]{"checkBox"}, (Drawable[]) null, (cwe) null, i2));
-        int i3 = ave.d7;
-        arrayList.add(new dwe(this.a, 4, new Class[]{tg5.class}, new String[]{"checkBox"}, (Drawable[]) null, (cwe) null, i3));
-        int i4 = ave.e7;
-        arrayList.add(new dwe(this.a, 4, new Class[]{tg5.class}, new String[]{"checkBox"}, (Drawable[]) null, (cwe) null, i4));
-        arrayList.add(new dwe(this.b, 4, new Class[]{tg5.class}, new String[]{"textView"}, (Drawable[]) null, (cwe) null, i));
-        arrayList.add(new dwe(this.b, 4, new Class[]{tg5.class}, new String[]{"checkBox"}, (Drawable[]) null, (cwe) null, i2));
-        arrayList.add(new dwe(this.b, 4, new Class[]{tg5.class}, new String[]{"checkBox"}, (Drawable[]) null, (cwe) null, i3));
-        arrayList.add(new dwe(this.b, 4, new Class[]{tg5.class}, new String[]{"checkBox"}, (Drawable[]) null, (cwe) null, i4));
-        arrayList.add(new dwe(this.r, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (cwe) null, ave.W6));
-        arrayList.add(new dwe(this.c, 0, (Class[]) null, (Paint) null, (Drawable[]) null, q20Var, ave.xi));
-        arrayList.add(new dwe(this.c, 0, (Class[]) null, (Paint) null, (Drawable[]) null, q20Var, ave.zi));
-        return arrayList;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onThemeColorsChanged() {
-        try {
-            super.onThemeColorsChanged();
-            e0();
-            f0();
-        } catch (Exception e) {
-            qe4.g(e, true);
+        if (this.b.s.getVisibility() != 0) {
+            this.b.s.setVisibility(0);
+            this.b.s.setAlpha(0.0f);
         }
+        this.b.a.animate().alpha(0.0f).setDuration(150L).setListener(new z3f(this, b2)).start();
+        ((ArrayList) this.b.e.f).clear();
+        ((ArrayList) this.b.e.e).clear();
+        this.b.e.f();
+        this.b.s.animate().setListener(null).alpha(1.0f).setDuration(150L).start();
+        this.a = true;
     }
 }

@@ -1,60 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.util.ListIterator;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class vfi {
-    public static int a(Object obj, Object obj2, int i, Object obj3, int[] iArr, Object[] objArr, Object[] objArr2) {
-        int i2;
-        int i3;
-        int a = xfi.a(obj);
-        int i4 = a & i;
-        int b = b(i4, obj3);
-        if (b != 0) {
-            int i5 = ~i;
-            int i6 = a & i5;
-            int i7 = -1;
-            while (true) {
-                i2 = b - 1;
-                i3 = iArr[i2];
-                if ((i3 & i5) != i6 || !yli.a(obj, objArr[i2]) || (objArr2 != null && !yli.a(obj2, objArr2[i2]))) {
-                    int i8 = i3 & i;
-                    if (i8 == 0) {
-                        break;
-                    }
-                    i7 = i2;
-                    b = i8;
-                }
-            }
-            int i9 = i3 & i;
-            if (i7 == -1) {
-                d(i4, i9, obj3);
-                return i2;
-            }
-            iArr[i7] = (iArr[i7] & i5) | (i9 & i);
-            return i2;
+public final class vfi extends ugf implements ListIterator {
+    public final int b;
+    public int c;
+    public final gki d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vfi(gki gkiVar, int i) {
+        super((byte) 3);
+        int size = gkiVar.size();
+        if (i < 0 || i > size) {
+            cp3.d(eli.c(i, size, "index"));
+            throw null;
         }
-        return -1;
+        this.b = size;
+        this.c = i;
+        this.d = gkiVar;
     }
 
-    public static int b(int i, Object obj) {
-        return obj instanceof byte[] ? ((byte[]) obj)[i] & 255 : obj instanceof short[] ? (char) ((short[]) obj)[i] : ((int[]) obj)[i];
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
-    public static Object c(int i) {
-        if (i >= 2 && i <= 1073741824 && Integer.highestOneBit(i) == i) {
-            return i <= 256 ? new byte[i] : i <= 65536 ? new short[i] : new int[i];
-        }
-        qf6.j(loa.k(i, "must be power of 2 between 2^1 and 2^30: "));
-        return null;
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    public static void d(int i, int i2, Object obj) {
-        if (obj instanceof byte[]) {
-            ((byte[]) obj)[i] = (byte) i2;
-        } else if (obj instanceof short[]) {
-            ((short[]) obj)[i] = (short) i2;
-        } else {
-            ((int[]) obj)[i] = i2;
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            g65.o();
+            return null;
         }
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            g65.o();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

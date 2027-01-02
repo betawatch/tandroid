@@ -1,37 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class gb0 extends c03 {
-    public final String a;
-    public final String b;
+import java.util.List;
 
-    public gb0(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class gb0 extends ez2 {
+    public final List a;
+
+    public gb0(List list) {
+        this.a = list;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof c03) {
-            gb0 gb0Var = (gb0) ((c03) obj);
-            if (this.a.equals(gb0Var.a) && this.b.equals(gb0Var.b)) {
-                return true;
-            }
+        if (!(obj instanceof ez2)) {
+            return false;
         }
-        return false;
+        return this.a.equals(((gb0) ((ez2) obj)).a);
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+        return 1000003 ^ this.a.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("RolloutVariant{rolloutId=");
-        sb.append(this.a);
-        sb.append(", variantId=");
-        return c50.k(sb, this.b, "}");
+        return "RolloutsState{rolloutAssignments=" + this.a + "}";
     }
 }

@@ -1,77 +1,42 @@
 // default package
 
-import android.R;
 import android.content.Context;
-import android.content.res.ColorStateList;
-import android.content.res.TypedArray;
-import android.graphics.Color;
-import android.util.AttributeSet;
-import android.util.Log;
-import android.util.TypedValue;
+import android.graphics.Canvas;
 import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class xxe {
-    public static final ThreadLocal a = new ThreadLocal();
-    public static final int[] b = {-16842910};
-    public static final int[] c = {R.attr.state_focused};
-    public static final int[] d = {R.attr.state_pressed};
-    public static final int[] e = {R.attr.state_checked};
-    public static final int[] f = new int[0];
-    public static final int[] g = new int[1];
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class xxe extends View {
+    public final /* synthetic */ byte a;
 
-    public static void a(Context context, View view) {
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(v69.j);
-        try {
-            if (!obtainStyledAttributes.hasValue(ws7.B1)) {
-                Log.e("ThemeUtils", "View " + view.getClass() + " is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).");
-            }
-        } finally {
-            obtainStyledAttributes.recycle();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ xxe(Context context, byte b) {
+        super(context);
+        this.a = b;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                canvas.drawLine(md6.a0 ? 0.0f : pm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (md6.a0 ? pm.M(20.0f) : 0), getMeasuredHeight() - 1, eve.h0);
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
         }
     }
 
-    public static int b(Context context, int i) {
-        ColorStateList d2 = d(context, i);
-        if (d2 != null && d2.isStateful()) {
-            return d2.getColorForState(b, d2.getDefaultColor());
-        }
-        ThreadLocal threadLocal = a;
-        TypedValue typedValue = (TypedValue) threadLocal.get();
-        if (typedValue == null) {
-            typedValue = new TypedValue();
-            threadLocal.set(typedValue);
-        }
-        context.getTheme().resolveAttribute(R.attr.disabledAlpha, typedValue, true);
-        float f2 = typedValue.getFloat();
-        return en2.p(c(context, i), Math.round(Color.alpha(r4) * f2));
-    }
-
-    public static int c(Context context, int i) {
-        int[] iArr = g;
-        iArr[0] = i;
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes((AttributeSet) null, iArr);
-        try {
-            return obtainStyledAttributes.getColor(0, 0);
-        } finally {
-            obtainStyledAttributes.recycle();
-        }
-    }
-
-    public static ColorStateList d(Context context, int i) {
-        ColorStateList colorStateList;
-        int resourceId;
-        int[] iArr = g;
-        iArr[0] = i;
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes((AttributeSet) null, iArr);
-        try {
-            if (!obtainStyledAttributes.hasValue(0) || (resourceId = obtainStyledAttributes.getResourceId(0, 0)) == 0 || (colorStateList = re.g(context, resourceId)) == null) {
-                colorStateList = obtainStyledAttributes.getColorStateList(0);
-            }
-            return colorStateList;
-        } finally {
-            obtainStyledAttributes.recycle();
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (pm.q.y * 0.4f), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
         }
     }
 }

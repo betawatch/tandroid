@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public class zc3 {
-    public final rc9 a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
+public final class zc3 extends mq {
+    public final /* synthetic */ byte c;
 
-    public zc3(rc9 rc9Var, int i, int i2, int i3, int i4) {
-        this.a = rc9Var;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
+    @Override // mq
+    public final int h(int i, int i2) {
+        switch (this.c) {
+            case 1:
+                return i % i2;
+            default:
+                return super.h(i, i2);
+        }
+    }
+
+    @Override // mq
+    public final int i(int i) {
+        byte b = this.c;
+        return 1;
     }
 }

@@ -1,49 +1,111 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class v8d extends u8d {
-    @Override // u8d, org.telegram.tgnet.TLObject
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class v8d extends s8d {
+    public w8d bot;
+    public String browser;
+    public String domain;
+    public int flags;
+    public String ip;
+    public boolean is_app;
+    public ArrayList<String> match_codes;
+    public boolean match_codes_first;
+    public String platform;
+    public String region;
+    public boolean request_phone_number;
+    public boolean request_wallet;
+    public boolean request_write_access;
+    public String tc_client_id;
+    public long tc_session_id;
+    public long user_id_hint;
+    public String verified_app_name;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "urlAuthResultRequest";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-2146828289);
+        int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.blocked = TLObject.hasFlag(readInt32, 1);
-        this.phone_calls_available = TLObject.hasFlag(this.flags, 16);
-        this.phone_calls_private = TLObject.hasFlag(this.flags, 32);
-        this.can_pin_message = TLObject.hasFlag(this.flags, 128);
-        this.has_scheduled = TLObject.hasFlag(this.flags, TLObject.FLAG_12);
-        this.video_calls_available = TLObject.hasFlag(this.flags, TLObject.FLAG_13);
-        this.id = inputSerializedData.readInt64(z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.about = inputSerializedData.readString(z);
-        }
-        this.settings = nnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.request_write_access = TLObject.hasFlag(readInt32, 1);
+        this.request_phone_number = TLObject.hasFlag(this.flags, 2);
+        this.match_codes_first = TLObject.hasFlag(this.flags, 32);
+        this.is_app = TLObject.hasFlag(this.flags, 64);
+        this.request_wallet = TLObject.hasFlag(this.flags, 256);
+        this.bot = w8d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.domain = inputSerializedData.readString(z);
         if (TLObject.hasFlag(this.flags, 4)) {
-            this.profile_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.browser = inputSerializedData.readString(z);
+            this.platform = inputSerializedData.readString(z);
+            this.ip = inputSerializedData.readString(z);
+            this.region = inputSerializedData.readString(z);
         }
-        this.notify_settings = knc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         if (TLObject.hasFlag(this.flags, 8)) {
-            this.bot_info = qlb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.match_codes = Vector.deserializeString(inputSerializedData, z);
         }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.pinned_msg_id = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.user_id_hint = inputSerializedData.readInt64(z);
         }
-        this.common_chats_count = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 2048)) {
-            this.folder_id = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 128)) {
+            this.verified_app_name = inputSerializedData.readString(z);
         }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_14)) {
-            this.ttl_period = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.tc_session_id = inputSerializedData.readInt64(z);
         }
-        if (TLObject.hasFlag(this.flags, 32768)) {
-            this.theme = jbi.a(inputSerializedData.readString(z));
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            this.tc_client_id = inputSerializedData.readString(z);
         }
-        if (TLObject.hasFlag(this.flags, 65536)) {
-            this.private_forward_name = inputSerializedData.readString(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1110810265);
+        int flag = TLObject.setFlag(this.flags, 1, this.request_write_access);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.request_phone_number);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 32, this.match_codes_first);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 64, this.is_app);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 256, this.request_wallet);
+        this.flags = flag5;
+        int flag6 = TLObject.setFlag(flag5, 128, this.verified_app_name != null);
+        this.flags = flag6;
+        int flag7 = TLObject.setFlag(flag6, 1024, this.tc_client_id != null);
+        this.flags = flag7;
+        outputSerializedData.writeInt32(flag7);
+        this.bot.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.domain);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.browser);
+            outputSerializedData.writeString(this.platform);
+            outputSerializedData.writeString(this.ip);
+            outputSerializedData.writeString(this.region);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            Vector.serializeString(outputSerializedData, this.match_codes);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeInt64(this.user_id_hint);
+        }
+        if (TLObject.hasFlag(this.flags, 128)) {
+            outputSerializedData.writeString(this.verified_app_name);
+        }
+        if (TLObject.hasFlag(this.flags, 512)) {
+            outputSerializedData.writeInt64(this.tc_session_id);
+        }
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            outputSerializedData.writeString(this.tc_client_id);
         }
     }
 }

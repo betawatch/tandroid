@@ -1,73 +1,17 @@
 // default package
 
-import android.os.Handler;
-import java.util.ArrayList;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class zjb {
-    public static final ArrayList b = new ArrayList(50);
-    public final Handler a;
-
-    public zjb(Handler handler) {
-        this.a = handler;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class zjb extends sib {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channelAdminLogEventActionParticipantLeave";
     }
 
-    public static yjb e() {
-        yjb yjbVar;
-        ArrayList arrayList = b;
-        synchronized (arrayList) {
-            yjbVar = arrayList.isEmpty() ? new yjb() : (yjb) arrayList.remove(arrayList.size() - 1);
-        }
-        return yjbVar;
-    }
-
-    public final yjb a(int i) {
-        yjb e = e();
-        e.a = this.a.obtainMessage(i);
-        return e;
-    }
-
-    public final yjb b(int i, int i2, int i3) {
-        yjb e = e();
-        e.a = this.a.obtainMessage(i, i2, i3);
-        return e;
-    }
-
-    public final yjb c(int i, Object obj) {
-        yjb e = e();
-        e.a = this.a.obtainMessage(i, obj);
-        return e;
-    }
-
-    public final yjb d(Object obj, int i, int i2, int i3) {
-        yjb e = e();
-        e.a = this.a.obtainMessage(i, i2, i3, obj);
-        return e;
-    }
-
-    public final void f(Runnable runnable) {
-        this.a.post(runnable);
-    }
-
-    public final void g(Runnable runnable, long j) {
-        this.a.postDelayed(runnable, j);
-    }
-
-    public final void h() {
-        this.a.removeCallbacksAndMessages(null);
-    }
-
-    public final void i(int i) {
-        a7i.f(i != 0);
-        this.a.removeMessages(i);
-    }
-
-    public final void j(int i) {
-        this.a.sendEmptyMessage(i);
-    }
-
-    public final void k(int i, int i2) {
-        this.a.sendEmptyMessageDelayed(i, i2);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-124291086);
     }
 }

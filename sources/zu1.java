@@ -1,213 +1,166 @@
 // default package
 
-import android.content.Context;
-import android.graphics.BlendMode;
-import android.graphics.BlendModeColorFilter;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.RippleDrawable;
-import android.os.Build;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
+import android.animation.ValueAnimator;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class zu1 extends FrameLayout implements ka4, tue {
-    public final zn0 a;
-    public final zn0 b;
-    public ImageView c;
-    public ImageView d;
-    public mi2 e;
-    public wue f;
-    public float h;
-    public int n;
-    public cn0 r;
+public final /* synthetic */ class zu1 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatActivityEnterView b;
 
-    public zu1(Context context) {
-        super(context);
-        t43 t43Var = t43.h;
-        this.a = new zn0(0, this, t43Var, 320L, false);
-        this.b = new zn0(1, this, t43Var, 320L, true);
-        this.h = 1.0f;
+    public /* synthetic */ zu1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
     }
 
-    public static zu1 c(en0 en0Var, ar1 ar1Var, wue wueVar, Context context) {
-        int i = ave.Fl;
-        int u0 = ave.u0(i, wueVar);
-        zu1 zu1Var = new zu1(context);
-        zu1Var.f = wueVar;
-        zu1Var.setBlurredBackgroundDrawable(en0Var.c(zu1Var, ar1Var, false));
-        zu1Var.setIconColor(u0);
-        int M = pm.M(22.0f);
-        int q1 = ave.q1(0.15f, u0);
-        int M2 = pm.M(6.0f);
-        rq9 U = ave.U(M, q1, M2, M2, M2, M2);
-        xve K = bwe.K(0.15f, i);
-        zu1Var.setBackground(U);
-        bwe.j(zu1Var, U, null, K, wueVar);
-        return zu1Var;
-    }
-
-    public static zu1 d(Context context, en0 en0Var, um0 um0Var, wue wueVar, int i, int i2) {
-        int i3 = ave.Fl;
-        int u0 = ave.u0(i3, wueVar);
-        zu1 zu1Var = new zu1(context);
-        zu1Var.f = wueVar;
-        zu1Var.setBlurredBackgroundDrawable(en0Var.c(zu1Var, um0Var, false));
-        zu1Var.f(i, i2);
-        zu1Var.setIconColor(u0);
-        int M = pm.M(22.0f);
-        int q1 = ave.q1(0.15f, u0);
-        int M2 = pm.M(6.0f);
-        rq9 U = ave.U(M, q1, M2, M2, M2, M2);
-        xve K = bwe.K(0.15f, i3);
-        zu1Var.setBackground(U);
-        bwe.j(zu1Var, U, null, K, wueVar);
-        return zu1Var;
-    }
-
-    @Override // ka4
-    public final void Q(int i, float f, float f2, la4 la4Var) {
-        if (i == 0) {
-            a();
-            b();
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        r92 I0;
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                float f = ChatActivityEnterView.s9;
+                chatActivityEnterView.M7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (chatActivityEnterView.v8 && (I0 = chatActivityEnterView.I0()) != null) {
+                    I0.setInputBubbleExtraAlpha(1.0f);
+                }
+                chatActivityEnterView.invalidate();
+                break;
+            case 1:
+                float f2 = ChatActivityEnterView.s9;
+                chatActivityEnterView.h8 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                chatActivityEnterView.invalidate();
+                break;
+            case 2:
+                float f3 = ChatActivityEnterView.s9;
+                chatActivityEnterView.I7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                chatActivityEnterView.invalidate();
+                break;
+            case 3:
+                float f4 = ChatActivityEnterView.s9;
+                chatActivityEnterView.J7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.F2;
+                if (recordCircle != null) {
+                    recordCircle.invalidate();
+                }
+                chatActivityEnterView.invalidate();
+                break;
+            case 4:
+                float f5 = ChatActivityEnterView.s9;
+                chatActivityEnterView.K7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ChatActivityEnterView.RecordCircle recordCircle2 = chatActivityEnterView.F2;
+                if (recordCircle2 != null) {
+                    recordCircle2.invalidate();
+                    break;
+                }
+                break;
+            case 5:
+                float f6 = ChatActivityEnterView.s9;
+                chatActivityEnterView.L7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                l lVar = chatActivityEnterView.G2;
+                if (lVar != null) {
+                    lVar.invalidate();
+                    break;
+                }
+                break;
+            case 6:
+                float f7 = ChatActivityEnterView.s9;
+                chatActivityEnterView.J5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                chatActivityEnterView.q();
+                break;
+            case 7:
+                float f8 = ChatActivityEnterView.s9;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                chatActivityEnterView.R1 = floatValue;
+                r92 I02 = chatActivityEnterView.I0();
+                if (I02 != null) {
+                    I02.setInputBubbleExtraAlpha(1.0f - floatValue);
+                }
+                fw1 fw1Var = chatActivityEnterView.i1;
+                if (fw1Var != null) {
+                    fw1Var.invalidate();
+                    break;
+                }
+                break;
+            case 8:
+                float f9 = ChatActivityEnterView.s9;
+                rw1 rw1Var = chatActivityEnterView.B2;
+                if (rw1Var != null) {
+                    rw1Var.setTranslationX(rw1Var.a);
+                    break;
+                }
+                break;
+            case 9:
+                float f10 = ChatActivityEnterView.s9;
+                chatActivityEnterView.e2.invalidate();
+                break;
+            case 10:
+                float f11 = ChatActivityEnterView.s9;
+                chatActivityEnterView.e2.invalidate();
+                break;
+            case 11:
+                float f12 = ChatActivityEnterView.s9;
+                chatActivityEnterView.A0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ay1 ay1Var = chatActivityEnterView.Y0;
+                if (ay1Var != null) {
+                    ay1Var.Y();
+                    break;
+                }
+                break;
+            case 12:
+                float f13 = ChatActivityEnterView.s9;
+                chatActivityEnterView.B2.setTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 13:
+                float f14 = ChatActivityEnterView.s9;
+                rw1 rw1Var2 = chatActivityEnterView.B2;
+                if (rw1Var2 != null) {
+                    rw1Var2.setTranslationX(rw1Var2.a);
+                    break;
+                }
+                break;
+            case 14:
+                float f15 = ChatActivityEnterView.s9;
+                chatActivityEnterView.U6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                l lVar2 = chatActivityEnterView.G2;
+                if (lVar2 != null) {
+                    lVar2.invalidate();
+                }
+                ChatActivityEnterView.RecordCircle recordCircle3 = chatActivityEnterView.F2;
+                if (recordCircle3 != null) {
+                    recordCircle3.invalidate();
+                    break;
+                }
+                break;
+            case 15:
+                float f16 = ChatActivityEnterView.s9;
+                chatActivityEnterView.F2.setTransformToSeekbar(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                if (!chatActivityEnterView.g1) {
+                    chatActivityEnterView.l1.setAlpha(chatActivityEnterView.M1 ? 1.0f : chatActivityEnterView.F2.getTransformToSeekbarProgressStep3());
+                    chatActivityEnterView.l1.invalidate();
+                }
+                chatActivityEnterView.e1();
+                break;
+            case 16:
+                float f17 = ChatActivityEnterView.s9;
+                chatActivityEnterView.getClass();
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                chatActivityEnterView.o2.setScaleX(pm.V1(0.6f, 1.0f, floatValue2));
+                chatActivityEnterView.o2.setScaleY(pm.V1(0.6f, 1.0f, floatValue2));
+                chatActivityEnterView.o2.setAlpha(floatValue2);
+                break;
+            case 17:
+                float f18 = ChatActivityEnterView.s9;
+                chatActivityEnterView.w(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            default:
+                float f19 = ChatActivityEnterView.s9;
+                chatActivityEnterView.X8 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                chatActivityEnterView.A2();
+                break;
         }
-        if (i == 1) {
-            a();
-            b();
-        }
-    }
-
-    public final void a() {
-        float f = 1.0f - this.a.e;
-        float V1 = pm.V1(f / 2.0f, f, this.b.e);
-        ImageView imageView = this.c;
-        if (imageView != null) {
-            imageView.setAlpha(V1);
-            this.c.setScaleX(pm.V1(0.4f, 1.0f, f));
-            this.c.setScaleY(pm.V1(0.4f, 1.0f, f) * this.h);
-            this.c.setVisibility(f > 0.0f ? 0 : 8);
-        }
-    }
-
-    public final void b() {
-        float f = this.a.e;
-        float V1 = pm.V1(f / 2.0f, f, this.b.e);
-        ImageView imageView = this.d;
-        if (imageView != null) {
-            imageView.setAlpha(V1);
-            this.d.setScaleX(pm.V1(0.4f, 1.0f, f));
-            this.d.setScaleY(pm.V1(0.4f, 1.0f, f));
-            int i = f > 0.0f ? 0 : 8;
-            if (this.d.getVisibility() != i) {
-                this.d.setVisibility(i);
-                this.e.c = -1L;
-            }
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        this.r.draw(canvas);
-        super.draw(canvas);
-    }
-
-    public final void e(boolean z, boolean z2) {
-        super.setEnabled(z);
-        this.b.a(z, z2);
-    }
-
-    public final void f(int i, int i2) {
-        if (this.c == null) {
-            if (i == 0) {
-                return;
-            }
-            ImageView imageView = new ImageView(getContext());
-            this.c = imageView;
-            imageView.setScaleType(ImageView.ScaleType.CENTER);
-            addView(this.c, g2i.e(i2, i2, 17));
-            a();
-        }
-        this.c.setImageResource(i);
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.r.setBounds(0, 0, i, i2);
-    }
-
-    public void setBlurredBackgroundDrawable(cn0 cn0Var) {
-        this.r = cn0Var;
-        cn0Var.r(pm.M(6.0f));
-        this.r.s(pm.M(22.0f));
-    }
-
-    @Override // android.view.View
-    public void setEnabled(boolean z) {
-        e(z, false);
-    }
-
-    public void setIcon(int i) {
-        f(i, 48);
-    }
-
-    public void setIconColor(int i) {
-        BlendMode blendMode;
-        ImageView imageView = this.c;
-        if (imageView == null) {
-            return;
-        }
-        this.n = i;
-        if (Build.VERSION.SDK_INT < 29) {
-            imageView.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
-            return;
-        }
-        yu1.j();
-        blendMode = BlendMode.SRC_IN;
-        imageView.setColorFilter(new BlendModeColorFilter(i, blendMode));
-    }
-
-    public void setIconPadding(int i) {
-        ImageView imageView = this.c;
-        if (imageView != null) {
-            imageView.setPadding(0, i, 0, 0);
-        }
-    }
-
-    @Override // tue
-    public final void updateColors() {
-        cn0 cn0Var = this.r;
-        if (cn0Var != null) {
-            cn0Var.updateColors();
-            invalidate();
-        }
-        int u0 = ave.u0(ave.Fl, this.f);
-        if (this.c != null && u0 != this.n) {
-            setIconColor(u0);
-        }
-        int M = pm.M(22.0f);
-        int q1 = ave.q1(0.15f, u0);
-        if (getBackground() instanceof RippleDrawable) {
-            ave.G1(getBackground(), q1, true);
-        } else {
-            int M2 = pm.M(6.0f);
-            setBackground(ave.U(M, q1, M2, M2, M2, M2));
-        }
-    }
-
-    @Override // tue
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    @Override // ka4
-    public final void G0(float f, int i) {
     }
 }

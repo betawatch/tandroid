@@ -1,35 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class i8b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l8b b;
+import android.animation.ValueAnimator;
 
-    public /* synthetic */ i8b(l8b l8bVar, byte b) {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class i8b implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e9b b;
+
+    public /* synthetic */ i8b(e9b e9bVar, byte b) {
         this.a = b;
-        this.b = l8bVar;
+        this.b = e9bVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        l8b l8bVar = this.b;
+        e9b e9bVar = this.b;
         switch (b) {
             case 0:
-                l8bVar.u = false;
-                l8bVar.w = true;
-                ws7.f(l8bVar.c).k(ws7.G5, l8bVar, Boolean.FALSE);
-                break;
-            case 1:
-                l8bVar.z = false;
-                break;
-            case 2:
-                l8bVar.k.clear();
-                l8bVar.d(true);
+                e9bVar.g1.m();
                 break;
             default:
-                ws7.f(l8bVar.c).k(ws7.G5, l8bVar);
+                e9bVar.n0();
                 break;
         }
     }

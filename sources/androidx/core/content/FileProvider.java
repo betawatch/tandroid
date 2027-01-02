@@ -20,7 +20,7 @@ import java.util.Map;
 import org.telegram.tgnet.TLObject;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public class FileProvider extends ContentProvider {
     public static final String[] e = {"_display_name", "_size"};
@@ -29,23 +29,23 @@ public class FileProvider extends ContentProvider {
     public final Object a;
     public final int b;
     public String c;
-    public ze4 d;
+    public gd4 d;
 
     public FileProvider(int i) {
         this.a = new Object();
         this.b = i;
     }
 
-    public static ze4 b(int i, Context context, String str) {
-        ze4 ze4Var;
+    public static gd4 b(int i, Context context, String str) {
+        gd4 gd4Var;
         HashMap hashMap = h;
         synchronized (hashMap) {
-            ze4Var = (ze4) hashMap.get(str);
-            if (ze4Var == null) {
+            gd4Var = (gd4) hashMap.get(str);
+            if (gd4Var == null) {
                 try {
                     try {
-                        ze4Var = d(i, context, str);
-                        hashMap.put(str, ze4Var);
+                        gd4Var = d(i, context, str);
+                        hashMap.put(str, gd4Var);
                     } catch (XmlPullParserException e2) {
                         throw new IllegalArgumentException("Failed to parse android.support.FILE_PROVIDER_PATHS meta-data", e2);
                     }
@@ -54,11 +54,11 @@ public class FileProvider extends ContentProvider {
                 }
             }
         }
-        return ze4Var;
+        return gd4Var;
     }
 
     public static Uri c(Context context, String str, File file) {
-        ze4 b = b(0, context, str);
+        gd4 b = b(0, context, str);
         try {
             String canonicalPath = file.getCanonicalPath();
             Map.Entry entry = null;
@@ -69,23 +69,23 @@ public class FileProvider extends ContentProvider {
                 }
             }
             if (entry == null) {
-                qf6.j(c50.i("Failed to find configured root that contains ", canonicalPath));
+                ld6.l(b50.i("Failed to find configured root that contains ", canonicalPath));
                 return null;
             }
             String path2 = ((File) entry.getValue()).getPath();
             return new Uri.Builder().scheme("content").authority(b.a).encodedPath(Uri.encode((String) entry.getKey()) + '/' + Uri.encode(path2.endsWith("/") ? canonicalPath.substring(path2.length()) : canonicalPath.substring(path2.length() + 1), "/")).build();
         } catch (IOException unused) {
-            qf6.i(file, "Failed to resolve canonical path for ");
+            ld6.i(file, "Failed to resolve canonical path for ");
             return null;
         }
     }
 
-    public static ze4 d(int i, Context context, String str) {
+    public static gd4 d(int i, Context context, String str) {
         File file;
-        ze4 ze4Var = new ze4(str);
+        gd4 gd4Var = new gd4(str);
         ProviderInfo resolveContentProvider = context.getPackageManager().resolveContentProvider(str, 128);
         if (resolveContentProvider == null) {
-            qf6.j(c50.i("Couldn't find meta-data for provider with authority ", str));
+            ld6.l(b50.i("Couldn't find meta-data for provider with authority ", str));
             return null;
         }
         if (resolveContentProvider.metaData == null && i != 0) {
@@ -95,13 +95,13 @@ public class FileProvider extends ContentProvider {
         }
         XmlResourceParser loadXmlMetaData = resolveContentProvider.loadXmlMetaData(context.getPackageManager(), "android.support.FILE_PROVIDER_PATHS");
         if (loadXmlMetaData == null) {
-            qf6.j("Missing android.support.FILE_PROVIDER_PATHS meta-data");
+            ld6.l("Missing android.support.FILE_PROVIDER_PATHS meta-data");
             return null;
         }
         while (true) {
             int next = loadXmlMetaData.next();
             if (next == 1) {
-                return ze4Var;
+                return gd4Var;
             }
             if (next == 2) {
                 String name = loadXmlMetaData.getName();
@@ -144,11 +144,11 @@ public class FileProvider extends ContentProvider {
                         file = new File(file, str2);
                     }
                     if (TextUtils.isEmpty(attributeValue)) {
-                        qf6.j("Name must not be empty");
+                        ld6.l("Name must not be empty");
                         return null;
                     }
                     try {
-                        ze4Var.b.put(attributeValue, file.getCanonicalFile());
+                        gd4Var.b.put(attributeValue, file.getCanonicalFile());
                     } catch (IOException e2) {
                         throw new IllegalArgumentException("Failed to resolve canonical path for " + file, e2);
                     }
@@ -158,22 +158,22 @@ public class FileProvider extends ContentProvider {
     }
 
     public static String e(String str) {
-        return (str.length() <= 0 || str.charAt(str.length() - 1) != '/') ? str : os2.n(1, 0, str);
+        return (str.length() <= 0 || str.charAt(str.length() - 1) != '/') ? str : sr2.n(1, 0, str);
     }
 
-    public final ze4 a() {
-        ze4 ze4Var;
+    public final gd4 a() {
+        gd4 gd4Var;
         synchronized (this.a) {
             if (this.c == null) {
                 throw new NullPointerException("mAuthority is null. Did you override attachInfo and did not call super.attachInfo()?");
             }
-            ze4Var = this.d;
-            if (ze4Var == null) {
-                ze4Var = b(this.b, getContext(), this.c);
-                this.d = ze4Var;
+            gd4Var = this.d;
+            if (gd4Var == null) {
+                gd4Var = b(this.b, getContext(), this.c);
+                this.d = gd4Var;
             }
         }
-        return ze4Var;
+        return gd4Var;
     }
 
     @Override // android.content.ContentProvider
@@ -244,7 +244,7 @@ public class FileProvider extends ContentProvider {
             i = 939524096;
         } else {
             if (!"rwt".equals(str)) {
-                qf6.j(c50.i("Invalid mode: ", str));
+                ld6.l(b50.i("Invalid mode: ", str));
                 return null;
             }
             i = 1006632960;

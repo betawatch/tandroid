@@ -1,190 +1,58 @@
 // default package
 
-import android.app.Notification;
-import android.app.PendingIntent;
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import java.io.Serializable;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class jt7 {
-    public zh6 A;
-    public long B;
-    public boolean C;
-    public final boolean D;
-    public ht7 E;
-    public final Notification F;
-    public final ArrayList G;
-    public final Context a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public CharSequence e;
-    public CharSequence f;
-    public PendingIntent g;
-    public IconCompat h;
-    public int i;
-    public int j;
-    public boolean k;
-    public st7 l;
-    public CharSequence m;
-    public byte n;
-    public int o;
-    public boolean p;
-    public String q;
-    public boolean r;
-    public String s;
-    public boolean t;
-    public String u;
-    public Bundle v;
-    public int w;
-    public int x;
-    public String y;
-    public String z;
+public final class jt7 implements ThreadFactory {
+    public final /* synthetic */ byte a;
+    public final ThreadFactory b;
+    public final Serializable c;
 
-    public jt7(Context context, String str) {
-        this.b = new ArrayList();
-        this.c = new ArrayList();
-        this.d = new ArrayList();
-        this.k = true;
-        this.t = false;
-        this.w = 0;
-        this.x = 0;
-        this.C = false;
-        Notification notification = new Notification();
-        this.F = notification;
-        this.a = context;
-        this.y = str;
-        notification.when = System.currentTimeMillis();
-        notification.audioStreamType = -1;
-        this.j = 0;
-        this.G = new ArrayList();
-        this.D = true;
+    public jt7(nj0 nj0Var) {
+        this.a = (byte) 1;
+        this.b = Executors.defaultThreadFactory();
+        this.c = new AtomicInteger(1);
     }
 
-    public static CharSequence c(CharSequence charSequence) {
-        return charSequence == null ? charSequence : charSequence.length() > 5120 ? charSequence.subSequence(0, 5120) : charSequence;
-    }
-
-    public final void a(int i, PendingIntent pendingIntent, String str) {
-        this.b.add(new ys7(i != 0 ? IconCompat.e(null, "", i) : null, str, pendingIntent, new Bundle(), null, true, 0, true));
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final Notification b() {
-        Notification build;
-        w41 w41Var = new w41(this);
-        jt7 jt7Var = (jt7) w41Var.d;
-        st7 st7Var = jt7Var.l;
-        if (st7Var != null) {
-            st7Var.b(w41Var);
-        }
-        Notification.Builder builder = (Notification.Builder) w41Var.c;
-        boolean z = w41Var.a;
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 26) {
-            build = builder.build();
-        } else if (i >= 24) {
-            build = builder.build();
-            if (z != 0) {
-                if (build.getGroup() != null && (build.flags & 512) != 0 && z == 2) {
-                    w41.o(build);
-                }
-                if (build.getGroup() != null && (build.flags & 512) == 0 && z == 1) {
-                    w41.o(build);
-                }
-            }
-        } else {
-            builder.setExtras((Bundle) w41Var.e);
-            build = builder.build();
-            if (z != 0) {
-                if (build.getGroup() != null && (build.flags & 512) != 0 && z == 2) {
-                    w41.o(build);
-                }
-                if (build.getGroup() != null && (build.flags & 512) == 0 && z == 1) {
-                    w41.o(build);
-                }
-            }
-        }
-        if (st7Var != null) {
-            jt7Var.l.getClass();
-            Bundle bundle = build.extras;
-            if (bundle != null) {
-                st7Var.a(bundle);
-            }
-        }
-        return build;
-    }
-
-    public final void d(String str) {
-        this.f = c(str);
-    }
-
-    public final void e(CharSequence charSequence) {
-        this.e = c(charSequence);
-    }
-
-    public final void f(int i, boolean z) {
-        Notification notification = this.F;
-        if (z) {
-            notification.flags |= i;
-        } else {
-            notification.flags &= ~i;
+    @Override // java.util.concurrent.ThreadFactory
+    public final Thread newThread(Runnable runnable) {
+        byte b = this.a;
+        Serializable serializable = this.c;
+        ThreadFactory threadFactory = this.b;
+        switch (b) {
+            case 0:
+                Thread newThread = threadFactory.newThread(new fs9(runnable, (byte) 2));
+                int andIncrement = ((AtomicInteger) serializable).getAndIncrement();
+                StringBuilder sb = new StringBuilder(String.valueOf(andIncrement).length() + 14);
+                sb.append("GAC_Executor[");
+                sb.append(andIncrement);
+                sb.append("]");
+                newThread.setName(sb.toString());
+                return newThread;
+            case 1:
+                Thread newThread2 = threadFactory.newThread(runnable);
+                newThread2.setName("PlayBillingLibrary-" + ((AtomicInteger) serializable).getAndIncrement());
+                return newThread2;
+            default:
+                Thread newThread3 = threadFactory.newThread(new fs9(runnable, (byte) 2));
+                newThread3.setName((String) serializable);
+                return newThread3;
         }
     }
 
-    public final void g(Bitmap bitmap) {
-        IconCompat c;
-        if (bitmap == null) {
-            c = null;
-        } else {
-            if (Build.VERSION.SDK_INT < 27) {
-                Resources resources = this.a.getResources();
-                int dimensionPixelSize = resources.getDimensionPixelSize(R.dimen.compat_notification_large_icon_max_width);
-                int dimensionPixelSize2 = resources.getDimensionPixelSize(R.dimen.compat_notification_large_icon_max_height);
-                if (bitmap.getWidth() > dimensionPixelSize || bitmap.getHeight() > dimensionPixelSize2) {
-                    double min = Math.min(dimensionPixelSize / Math.max(1, bitmap.getWidth()), dimensionPixelSize2 / Math.max(1, bitmap.getHeight()));
-                    bitmap = Bitmap.createScaledBitmap(bitmap, (int) Math.ceil(bitmap.getWidth() * min), (int) Math.ceil(bitmap.getHeight() * min), true);
-                }
-            }
-            c = IconCompat.c(bitmap);
-        }
-        this.h = c;
+    public jt7() {
+        this.a = (byte) 0;
+        this.c = new AtomicInteger();
+        this.b = Executors.defaultThreadFactory();
     }
 
-    public final void h(Uri uri) {
-        Notification notification = this.F;
-        notification.sound = uri;
-        notification.audioStreamType = 5;
-        notification.audioAttributes = it7.a(it7.d(it7.c(it7.b(), 4), 5));
-    }
-
-    public final void i(st7 st7Var) {
-        if (this.l != st7Var) {
-            this.l = st7Var;
-            if (st7Var.a != this) {
-                st7Var.a = this;
-                i(st7Var);
-            }
-        }
-    }
-
-    public final void j(String str) {
-        this.m = c(str);
-    }
-
-    public final void k(String str) {
-        this.F.tickerText = c(str);
-    }
-
-    public jt7(Context context) {
-        this(context, null);
+    public jt7(String str) {
+        this.a = (byte) 2;
+        this.b = Executors.defaultThreadFactory();
+        this.c = str;
     }
 }

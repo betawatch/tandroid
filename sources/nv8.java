@@ -1,263 +1,400 @@
 // default package
 
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.TransitionDrawable;
-import android.os.SystemClock;
-import android.util.StateSet;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.android.gms.tasks.Tasks;
-import com.google.firebase.messaging.FirebaseMessaging;
+import android.graphics.Point;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.LinearLayout;
+import java.io.Serializable;
 import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.messenger.b;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.Components.RLottieNative;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.Stories.ProfileStoriesView;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nv8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final /* synthetic */ class nv8 implements vjf, wjf {
+    public final /* synthetic */ uv8 a;
 
-    public /* synthetic */ nv8(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public /* synthetic */ nv8(uv8 uv8Var) {
+        this.a = uv8Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:39:0x00c8  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x00d3  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        FirebaseMessaging firebaseMessaging;
-        Task task;
-        byte b = this.a;
-        int i = 0;
-        byte b2 = 1;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity = (ProfileActivity) ((o2a) obj).c;
-                if (profileActivity.C5 != 1.0f) {
-                    fc5 fc5Var = profileActivity.r0;
-                    while (fc5Var.H0.k(i) != fc5Var.getRealCount() - 1) {
-                        i++;
-                    }
-                    fc5Var.x(i, true);
-                    return;
-                }
-                return;
-            case 1:
-                ProfileActivity profileActivity2 = ((fw8) obj).b;
-                RectF rectF = ProfileActivity.o7;
-                profileActivity2.getMessagesController().w5(profileActivity2.h1, 0, true, new xo2(profileActivity2, true, b2));
-                return;
-            case 2:
-                ((yw8) obj).c();
-                return;
-            case 3:
-                ((ox8) obj).a();
-                return;
-            case 4:
-                lx8 lx8Var = (lx8) obj;
-                lx8Var.f.add(lx8Var.c);
-                lx8Var.a();
-                return;
-            case 5:
-                Runnable[] runnableArr = (Runnable[]) obj;
-                runnableArr[0].run();
-                runnableArr[0] = null;
-                return;
-            case 6:
-                ((e09) obj).invalidate();
-                return;
-            case 7:
-                f09 f09Var = (f09) obj;
-                if (f09Var.getParent() instanceof rb9) {
-                    ((rb9) f09Var.getParent()).getOnItemClickListener().f(RecyclerView.U(f09Var), f09Var);
-                    return;
-                } else {
-                    f09Var.callOnClick();
-                    return;
-                }
-            case 8:
-                ((h8b) obj).f();
-                return;
-            case 9:
-                int i2 = ProfileStoriesView.w0;
-                pm.c4((ProfileStoriesView) obj);
-                return;
-            case 10:
-                try {
-                    a29 a29Var = ((z19) obj).b;
-                    if (a29Var.getParent() instanceof ViewGroup) {
-                        ((ViewGroup) a29Var.getParent()).removeView(a29Var);
-                    }
-                    a29Var.U.run();
-                    return;
-                } catch (Exception e) {
-                    qe4.g(e, true);
-                    return;
-                }
-            case 11:
-                h29 h29Var = (h29) obj;
-                h29Var.a = true;
-                int i3 = zhf.w0;
-                int i4 = 0;
-                boolean z = false;
-                while (true) {
-                    ArrayList arrayList = oia.v1;
-                    if (i4 >= arrayList.size()) {
-                        if (z) {
-                            return;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v25, types: [org.telegram.messenger.ImageReceiver] */
+    /* JADX WARN: Type inference failed for: r0v69, types: [uv5] */
+    /* JADX WARN: Type inference failed for: r10v0, types: [java.lang.Object, uv5] */
+    /* JADX WARN: Type inference failed for: r6v0 */
+    /* JADX WARN: Type inference failed for: r6v1 */
+    /* JADX WARN: Type inference failed for: r6v29 */
+    /* JADX WARN: Type inference failed for: r8v3, types: [android.view.View, android.widget.ScrollView, gj3] */
+    /* JADX WARN: Type inference failed for: r9v14 */
+    /* JADX WARN: Type inference failed for: r9v15 */
+    /* JADX WARN: Type inference failed for: r9v2 */
+    /* JADX WARN: Type inference failed for: r9v23 */
+    /* JADX WARN: Type inference failed for: r9v3, types: [boolean, byte] */
+    @Override // wjf
+    public final Boolean f(zef zefVar, View view, Integer num, Float f, Float f2) {
+        ?? r6;
+        uv8 uv8Var;
+        btc btcVar;
+        b05 b05Var;
+        final uv8 uv8Var2;
+        final btc btcVar2;
+        b05 b05Var2;
+        ?? r9;
+        String str;
+        byte b;
+        int i;
+        int i2;
+        boolean z;
+        String str2;
+        int i3;
+        int i4;
+        String M0;
+        int i5;
+        b05 b05Var3;
+        int i6;
+        boolean z2;
+        btc btcVar3;
+        uv8 uv8Var3 = this.a;
+        int i7 = uv8Var3.b;
+        cfa cfaVar = uv8Var3.a;
+        boolean z3 = false;
+        int i8 = 0;
+        if (uv8Var3.e != null) {
+            if (view instanceof b05) {
+                Object obj = zefVar.H;
+                if (obj instanceof btc) {
+                    b05 b05Var4 = (b05) view;
+                    btc btcVar4 = (btc) obj;
+                    e eVar = cfaVar.a;
+                    dva dvaVar = cfaVar.e;
+                    ?? L = uv5.L(eVar, view);
+                    cfaVar.N = L;
+                    byte b2 = 3;
+                    if (dvaVar.h()) {
+                        if (!uv8Var3.d) {
+                            dvaVar.d().size();
                         }
-                        h29Var.a = false;
-                        h29Var.a();
-                        return;
-                    }
-                    nia niaVar = (nia) arrayList.get(i4);
-                    if (!niaVar.c && SystemClock.elapsedRealtime() - niaVar.e >= 120000) {
-                        niaVar.c = true;
-                        ConnectionsManager.getInstance(i3).checkProxy(niaVar.a, new e29(niaVar, b2));
-                        z = true;
-                    }
-                    i4++;
-                    z = z;
-                }
-                break;
-            case 12:
-                b bVar = (b) obj;
-                try {
-                    oia.h = SystemClock.elapsedRealtime();
-                    rk4.f(a.b);
-                    synchronized (FirebaseMessaging.class) {
-                        firebaseMessaging = FirebaseMessaging.getInstance(rk4.c());
-                    }
-                    if (firebaseMessaging.d.v()) {
-                        task = Tasks.forException(new IllegalStateException("API disabled. Please use {@link #register()} instead or enable this API by removing {@code <meta-data android:name=\"firebase_messaging_installation_id_enabled\" android:value=\"true\" />} from your app's manifest."));
+                        ?? M = L.M();
+                        M.b(R.drawable.ic_ab_back, md6.M0(2131753710, null), new io1(L, b2), false);
+                        M.k();
+                        ?? gj3Var = new gj3(uv8Var3.getContext(), (byte) 6);
+                        LinearLayout linearLayout = new LinearLayout(uv8Var3.getContext());
+                        gj3Var.addView(linearLayout);
+                        linearLayout.setOrientation(1);
+                        boolean z4 = true;
+                        M.r(gj3Var, f2i.o(-1, -2));
+                        if (dvaVar.d().size() + 1 < rd7.w1(i7).r4.G.f()) {
+                            c8 c8Var = new c8(0, uv8Var3.c, uv8Var3.getContext(), false, false);
+                            c8Var.setPadding(pm.M(18.0f), 0, pm.M(18.0f), 0);
+                            int i9 = eve.y8;
+                            c8Var.c(i9, eve.z8);
+                            c8Var.i(0.12f, i9);
+                            c8Var.k(md6.M0(2131749976, null), R.drawable.menu_folder_add, null);
+                            c8Var.setOnClickListener(new zy4(uv8Var3, L, btcVar4, (byte) 17));
+                            linearLayout.addView(c8Var, f2i.o(-1, -2));
+                        }
+                        ArrayList d = dvaVar.d();
+                        int size = d.size();
+                        int i10 = 0;
+                        LinearLayout linearLayout2 = linearLayout;
+                        while (i10 < size) {
+                            int i11 = i10 + 1;
+                            hxc hxcVar = (hxc) d.get(i10);
+                            ArrayList arrayList = dvaVar.e(hxcVar.collection_id).l;
+                            int size2 = arrayList.size();
+                            while (true) {
+                                if (i8 >= size2) {
+                                    b05Var3 = b05Var4;
+                                    i6 = size;
+                                    z2 = false;
+                                    break;
+                                }
+                                Object obj2 = arrayList.get(i8);
+                                i8++;
+                                b05Var3 = b05Var4;
+                                if (nva.h((btc) obj2, btcVar4)) {
+                                    i6 = size;
+                                    z2 = z4;
+                                    break;
+                                }
+                                b05Var4 = b05Var3;
+                            }
+                            c8 c8Var2 = new c8(2, uv8Var3.c, uv8Var3.getContext(), false, false);
+                            c8Var2.setChecked(z2);
+                            uv8 uv8Var4 = uv8Var3;
+                            byte b3 = 0;
+                            c8Var2.setPadding(pm.M(18.0f), 0, pm.M(18.0f), 0);
+                            int i12 = eve.y8;
+                            c8Var2.c(i12, eve.z8);
+                            c8Var2.i(0.12f, i12);
+                            if (hxcVar.icon != null) {
+                                btcVar3 = btcVar4;
+                                sv8 sv8Var = new sv8(3, i7, hxcVar.icon, b3);
+                                c8Var2.getImageView().addOnAttachStateChangeListener(new ie(sv8Var, z4 ? (byte) 1 : (byte) 0));
+                                c8Var2.k(hxcVar.title, 0, sv8Var);
+                            } else {
+                                btcVar3 = btcVar4;
+                                c8Var2.k(hxcVar.title, R.drawable.msg_folders, null);
+                            }
+                            ArrayList arrayList2 = d;
+                            int i13 = i6;
+                            LinearLayout linearLayout3 = linearLayout2;
+                            btc btcVar5 = btcVar3;
+                            c8Var2.setOnClickListener(new z57(uv8Var4, z2, hxcVar, btcVar5, L, (byte) 1));
+                            linearLayout3.addView(c8Var2, f2i.o(-1, -2));
+                            uv8Var3 = uv8Var4;
+                            btcVar4 = btcVar5;
+                            d = arrayList2;
+                            i10 = i11;
+                            size = i13;
+                            z4 = true;
+                            i8 = 0;
+                            linearLayout2 = linearLayout3;
+                            b05Var4 = b05Var3;
+                        }
+                        uv8Var = uv8Var3;
+                        btcVar = btcVar4;
+                        b05Var = b05Var4;
+                        L.b(R.drawable.msg_addfolder, md6.M0(2131750275, null), new x20(L, M, (byte) 9), false);
+                        L.k();
                     } else {
-                        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-                        firebaseMessaging.g.execute(new hh4(firebaseMessaging, taskCompletionSource, (byte) 13));
-                        task = taskCompletionSource.getTask();
+                        uv8Var = uv8Var3;
+                        btcVar = btcVar4;
+                        b05Var = b05Var4;
                     }
-                    task.addOnCompleteListener(new h58(bVar, (byte) 19));
-                    return;
-                } catch (Throwable th) {
-                    qe4.g(th, true);
-                    return;
-                }
-            case 13:
-                ((qv0) obj).a(Boolean.FALSE);
-                return;
-            case 14:
-                ws7.f(((c69) obj).a).k(ws7.H1, new Object[0]);
-                return;
-            case 15:
-                ((RLottieNative) obj).d();
-                return;
-            case 16:
-                c99 c99Var = (c99) obj;
-                c99Var.B0 = null;
-                c99Var.g();
-                b99 b99Var = c99Var.k0;
-                if (b99Var != null) {
-                    b99Var.p1();
-                    return;
-                }
-                return;
-            case 17:
-                ((z89) obj).L.a.setVisibility(4);
-                return;
-            case 18:
-                ((ha9) obj).c.j3.O(true);
-                return;
-            case 19:
-                ((ga9) obj).a();
-                return;
-            case 20:
-                ka9 ka9Var = (ka9) ((iz0) obj).q;
-                ka9Var.U = System.currentTimeMillis();
-                ka9Var.V = 0L;
-                ka9Var.v0 = true;
-                ((odb) ka9Var.a).a.N0.a(0L, true);
-                ka9Var.invalidate();
-                return;
-            case 21:
-                ((jx1) obj).a();
-                return;
-            case 22:
-                ma9 ma9Var = (ma9) obj;
-                bof bofVar = ma9Var.n;
-                if (bofVar != null) {
-                    boolean c0 = bofVar.c0();
-                    float S = ma9Var.n.S() / ma9Var.n.U();
-                    float f = ma9Var.s;
-                    if (S < f) {
-                        ma9Var.n.p0((long) (f * r1.U()), false);
-                    } else if (S > ma9Var.w || (ma9Var.g0 && !c0 && ma9Var.x && ma9Var.n.S() >= ma9Var.n.U() - 50)) {
-                        ma9Var.setPlaying(false);
-                        if (i != 0) {
-                            pm.i3(ma9Var.y, 16L);
+                    if (btcVar.gift instanceof kxc) {
+                        if (!cfaVar.c() || uv8Var.d || (btcVar.unsaved && btcVar.pinned_to_top)) {
+                            uv8Var2 = uv8Var;
+                            btcVar2 = btcVar;
+                            b05Var2 = b05Var;
+                            z = true;
+                            z = true;
+                            z = true;
+                            str = null;
+                            if (cfaVar.c() && uv8Var2.d) {
+                                L.b(R.drawable.tabs_reorder, md6.M0(2131749910, null), new kv8(uv8Var2, z ? (byte) 1 : (byte) 0), false);
+                            }
+                        } else {
+                            if (btcVar.pinned_to_top) {
+                                str = null;
+                                M0 = md6.M0(2131749750, null);
+                                i5 = R.drawable.msg_unpin;
+                            } else {
+                                str = null;
+                                M0 = md6.M0(2131749955, null);
+                                i5 = R.drawable.msg_pin;
+                            }
+                            uv8 uv8Var5 = uv8Var;
+                            int i14 = i5;
+                            uv8Var2 = uv8Var5;
+                            btcVar2 = btcVar;
+                            b05Var2 = b05Var;
+                            z = true;
+                            L.b(i14, M0, new mr8((Object) uv8Var2, (Object) btcVar2, (Object) b05Var2, (Object) view, (byte) 6), false);
+                            L.l(R.drawable.tabs_reorder, md6.M0(2131749910, str), new kv8(uv8Var2, (byte) 0), btcVar2.pinned_to_top);
                         }
-                        if (ma9Var.g0) {
-                            ma9Var.i(true);
+                        cwc cwcVar = btcVar2.gift;
+                        kxc kxcVar = (kxc) cwcVar;
+                        if (TextUtils.isEmpty(cwcVar.slug)) {
+                            str2 = str;
+                        } else {
+                            str2 = rd7.w1(i7).S2 + "/nft/" + btcVar2.gift.slug;
+                        }
+                        if (bta.H1(i7, pth.n(kxcVar.owner_id))) {
+                            if (bta.J1(i7, kxcVar)) {
+                                i3 = R.drawable.menu_takeoff;
+                                i4 = 2131749745;
+                            } else {
+                                i3 = R.drawable.menu_wear;
+                                i4 = 2131749708;
+                            }
+                            final byte b4 = 0;
+                            L.b(i3, md6.M0(i4, str), new Runnable() { // from class: lv8
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    byte b5 = b4;
+                                    btc btcVar6 = btcVar2;
+                                    switch (b5) {
+                                        case 0:
+                                            uv8 uv8Var6 = uv8Var2;
+                                            tv8 tv8Var = new tv8(uv8Var6, uv8Var6.getContext(), uv8Var6.b, uv8Var6.a.c, uv8Var6.c, (byte) 0);
+                                            tv8Var.n2(btcVar6, null);
+                                            tv8Var.F2(false);
+                                            break;
+                                        case 1:
+                                            uv8 uv8Var7 = uv8Var2;
+                                            tv8 tv8Var2 = new tv8(uv8Var7, uv8Var7.getContext(), uv8Var7.b, uv8Var7.a.c, uv8Var7.c, (byte) 1);
+                                            tv8Var2.n2(btcVar6, null);
+                                            tv8Var2.O1();
+                                            break;
+                                        default:
+                                            uv8 uv8Var8 = uv8Var2;
+                                            tv8 tv8Var3 = new tv8(uv8Var8, uv8Var8.getContext(), uv8Var8.b, uv8Var8.a.c, uv8Var8.c, (byte) 2);
+                                            tv8Var3.n2(btcVar6, null);
+                                            tv8Var3.b2();
+                                            break;
+                                    }
+                                }
+                            }, false);
+                        }
+                        L.l(R.drawable.msg_link2, md6.M0(2131751685, str), new xo8(uv8Var2, str2, (byte) 26), str2 != null ? z ? 1 : 0 : false);
+                        boolean z5 = str2 != null ? z ? 1 : 0 : false;
+                        String M02 = md6.M0(2131744982, str);
+                        final byte b5 = z ? (byte) 1 : (byte) 0;
+                        L.l(R.drawable.msg_share, M02, new Runnable() { // from class: lv8
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b52 = b5;
+                                btc btcVar6 = btcVar2;
+                                switch (b52) {
+                                    case 0:
+                                        uv8 uv8Var6 = uv8Var2;
+                                        tv8 tv8Var = new tv8(uv8Var6, uv8Var6.getContext(), uv8Var6.b, uv8Var6.a.c, uv8Var6.c, (byte) 0);
+                                        tv8Var.n2(btcVar6, null);
+                                        tv8Var.F2(false);
+                                        break;
+                                    case 1:
+                                        uv8 uv8Var7 = uv8Var2;
+                                        tv8 tv8Var2 = new tv8(uv8Var7, uv8Var7.getContext(), uv8Var7.b, uv8Var7.a.c, uv8Var7.c, (byte) 1);
+                                        tv8Var2.n2(btcVar6, null);
+                                        tv8Var2.O1();
+                                        break;
+                                    default:
+                                        uv8 uv8Var8 = uv8Var2;
+                                        tv8 tv8Var3 = new tv8(uv8Var8, uv8Var8.getContext(), uv8Var8.b, uv8Var8.a.c, uv8Var8.c, (byte) 2);
+                                        tv8Var3.n2(btcVar6, null);
+                                        tv8Var3.b2();
+                                        break;
+                                }
+                            }
+                        }, z5);
+                        r9 = z;
+                    } else {
+                        uv8Var2 = uv8Var;
+                        btcVar2 = btcVar;
+                        b05Var2 = b05Var;
+                        r9 = 1;
+                        r9 = 1;
+                        r9 = 1;
+                        str = null;
+                        if (cfaVar.c() && uv8Var2.d) {
+                            L.b(R.drawable.tabs_reorder, md6.M0(2131749910, null), new kv8(uv8Var2, (byte) 3), false);
                         }
                     }
-                    i = c0 ? 1 : 0;
-                    if (i != 0) {
+                    if (bta.H1(i7, cfaVar.c)) {
+                        if (btcVar2.unsaved) {
+                            i = R.drawable.msg_message;
+                            i2 = 2131749847;
+                        } else {
+                            i = R.drawable.menu_hide_gift;
+                            i2 = 2131750065;
+                        }
+                        b = 0;
+                        L.b(i, md6.M0(i2, str), new qv8(uv8Var2, btcVar2, b05Var2, b), false);
+                    } else {
+                        b = 0;
                     }
-                    if (ma9Var.g0) {
+                    cwc cwcVar2 = btcVar2.gift;
+                    if (cwcVar2 instanceof kxc) {
+                        final byte b6 = 2;
+                        L.l(R.drawable.menu_transfer, md6.M0(2131749784, str), new Runnable() { // from class: lv8
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b52 = b6;
+                                btc btcVar6 = btcVar2;
+                                switch (b52) {
+                                    case 0:
+                                        uv8 uv8Var6 = uv8Var2;
+                                        tv8 tv8Var = new tv8(uv8Var6, uv8Var6.getContext(), uv8Var6.b, uv8Var6.a.c, uv8Var6.c, (byte) 0);
+                                        tv8Var.n2(btcVar6, null);
+                                        tv8Var.F2(false);
+                                        break;
+                                    case 1:
+                                        uv8 uv8Var7 = uv8Var2;
+                                        tv8 tv8Var2 = new tv8(uv8Var7, uv8Var7.getContext(), uv8Var7.b, uv8Var7.a.c, uv8Var7.c, (byte) 1);
+                                        tv8Var2.n2(btcVar6, null);
+                                        tv8Var2.O1();
+                                        break;
+                                    default:
+                                        uv8 uv8Var8 = uv8Var2;
+                                        tv8 tv8Var3 = new tv8(uv8Var8, uv8Var8.getContext(), uv8Var8.b, uv8Var8.a.c, uv8Var8.c, (byte) 2);
+                                        tv8Var3.n2(btcVar6, null);
+                                        tv8Var3.b2();
+                                        break;
+                                }
+                            }
+                        }, pth.n(((kxc) cwcVar2).owner_id) == yhf.h(i7).e() ? r9 : b == true ? 1 : 0);
                     }
+                    if (dvaVar.h() && uv8Var2.d) {
+                        L.b(R.drawable.msg_removefolder, md6.M0(2131749916, str), new qv8(uv8Var2, btcVar2, L, r9), r9);
+                        L.H();
+                        L.u();
+                    }
+                    r6 = b;
+                    if (L.A() > 0) {
+                        L.Y(5);
+                        L.u = r9;
+                        L.v = r9;
+                        L.S = r9;
+                        Point point = pm.q;
+                        int min = Math.min(point.x, point.y);
+                        L.U = min - pm.M(32.0f);
+                        L.V = (int) (min * 0.6f);
+                        L.g0 = r9;
+                        L.o0 = r9;
+                        L.c0();
+                        b05Var2.H.getImageReceiver().u0(r9);
+                        z3 = r9;
+                    }
+                    z3 = r6;
                 }
-                ma9Var.invalidate();
-                return;
-            case 23:
-                rb9 rb9Var = (rb9) obj;
-                rb9Var.X1 = null;
-                rb9Var.W1 = null;
-                rq9 rq9Var = rb9Var.F1;
-                if (rq9Var != null) {
-                    Drawable current = rq9Var.getCurrent();
-                    if (current instanceof TransitionDrawable) {
-                        ((TransitionDrawable) current).resetTransition();
-                    }
-                }
-                rq9 rq9Var2 = rb9Var.F1;
-                if (rq9Var2 == null || !rq9Var2.isStateful()) {
+            }
+            r6 = 0;
+            z3 = r6;
+        }
+        return Boolean.valueOf(z3);
+    }
+
+    @Override // vjf
+    public final void l(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        zef zefVar = (zef) obj;
+        uv8 uv8Var = this.a;
+        cfa cfaVar = uv8Var.a;
+        int i = uv8Var.b;
+        if (uv8Var.e != null) {
+            Object obj3 = zefVar.H;
+            if (obj3 instanceof btc) {
+                btc btcVar = (btc) obj3;
+                if (!uv8Var.h) {
+                    bta btaVar = new bta(uv8Var.getContext(), uv8Var.b, cfaVar.c, uv8Var.c, null);
+                    btaVar.o3 = new kv8(uv8Var, (byte) 2);
+                    btaVar.O2 = new n78((Object) uv8Var, (Object) btcVar, (byte) 19);
+                    btaVar.n2(btcVar, uv8Var.e);
+                    btaVar.show();
                     return;
                 }
-                rb9Var.F1.setState(StateSet.NOTHING);
-                return;
-            case 24:
-                ((af9) ((js6) obj).b).H.a.z();
-                return;
-            case 25:
-                ((uh9) obj).x0();
-                return;
-            case 26:
-                ((m15) obj).a(new n2b());
-                return;
-            case 27:
-                ((kh9) obj).d.a(Boolean.TRUE);
-                return;
-            case 28:
-                yjf yjfVar = ((yjf[]) obj)[0];
-                if (yjfVar != null) {
-                    yjfVar.a(Boolean.FALSE);
+                if (uv8Var.d || !(btcVar.gift instanceof kxc)) {
                     return;
                 }
-                return;
-            default:
-                pm.J3(((dj9) obj).Y1.d);
-                return;
+                boolean z = btcVar.pinned_to_top;
+                boolean z2 = !z;
+                if (!z && btcVar.unsaved) {
+                    btcVar.unsaved = false;
+                    bje bjeVar = new bje();
+                    bjeVar.stargift = uv8Var.e.h(btcVar);
+                    bjeVar.unsave = btcVar.unsaved;
+                    ConnectionsManager.getInstance(i).sendRequest(bjeVar, null, 64);
+                }
+                if (uv8Var.e.r(btcVar, z2, true)) {
+                    d41.b0(cfaVar.a).Q(R.raw.chats_infotip, 36, md6.H(',', "GiftsPinLimit", rd7.w1(i).r4.b2.f())).j();
+                }
+                if (z) {
+                    return;
+                }
+                uv8Var.f.B0(0);
+            }
         }
     }
 }

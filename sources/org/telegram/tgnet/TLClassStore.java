@@ -3,14 +3,14 @@ package org.telegram.tgnet;
 import android.util.SparseArray;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public class TLClassStore {
     static TLClassStore store;
     private final SparseArray<TLObjectFactory> classStore;
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+    /* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
     interface TLObjectFactory {
         TLObject create();
     }
@@ -24,7 +24,7 @@ public class TLClassStore {
             public final TLObject create() {
                 switch (b) {
                     case 0:
-                        return new jxb();
+                        return new bvb();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -34,29 +34,29 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new rjc();
+                        return new jic();
                     case 6:
-                        return new TLRPC.TL_decryptedMessageService();
+                        return new erb();
                     case 7:
-                        return new TLRPC.TL_decryptedMessage();
+                        return new drb();
                     case 8:
-                        return new TLRPC.TL_decryptedMessageLayer();
+                        return new mqb();
                     case 9:
-                        return new TLRPC.TL_decryptedMessage_layer45();
+                        return new hrb();
                     case 10:
-                        return new TLRPC.TL_decryptedMessageService_layer8();
+                        return new frb();
                     default:
-                        return new TLRPC.TL_decryptedMessage_layer8();
+                        return new irb();
                 }
             }
         });
         final byte b2 = 6;
-        sparseArray.put(TLRPC.TL_decryptedMessageService.constructor, new TLObjectFactory() { // from class: org.telegram.tgnet.c
+        sparseArray.put(1930838368, new TLObjectFactory() { // from class: org.telegram.tgnet.c
             @Override // org.telegram.tgnet.TLClassStore.TLObjectFactory
             public final TLObject create() {
                 switch (b2) {
                     case 0:
-                        return new jxb();
+                        return new bvb();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -66,29 +66,29 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new rjc();
+                        return new jic();
                     case 6:
-                        return new TLRPC.TL_decryptedMessageService();
+                        return new erb();
                     case 7:
-                        return new TLRPC.TL_decryptedMessage();
+                        return new drb();
                     case 8:
-                        return new TLRPC.TL_decryptedMessageLayer();
+                        return new mqb();
                     case 9:
-                        return new TLRPC.TL_decryptedMessage_layer45();
+                        return new hrb();
                     case 10:
-                        return new TLRPC.TL_decryptedMessageService_layer8();
+                        return new frb();
                     default:
-                        return new TLRPC.TL_decryptedMessage_layer8();
+                        return new irb();
                 }
             }
         });
         final byte b3 = 7;
-        sparseArray.put(TLRPC.TL_decryptedMessage.constructor, new TLObjectFactory() { // from class: org.telegram.tgnet.c
+        sparseArray.put(-1848883596, new TLObjectFactory() { // from class: org.telegram.tgnet.c
             @Override // org.telegram.tgnet.TLClassStore.TLObjectFactory
             public final TLObject create() {
                 switch (b3) {
                     case 0:
-                        return new jxb();
+                        return new bvb();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -98,29 +98,29 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new rjc();
+                        return new jic();
                     case 6:
-                        return new TLRPC.TL_decryptedMessageService();
+                        return new erb();
                     case 7:
-                        return new TLRPC.TL_decryptedMessage();
+                        return new drb();
                     case 8:
-                        return new TLRPC.TL_decryptedMessageLayer();
+                        return new mqb();
                     case 9:
-                        return new TLRPC.TL_decryptedMessage_layer45();
+                        return new hrb();
                     case 10:
-                        return new TLRPC.TL_decryptedMessageService_layer8();
+                        return new frb();
                     default:
-                        return new TLRPC.TL_decryptedMessage_layer8();
+                        return new irb();
                 }
             }
         });
         final byte b4 = 8;
-        sparseArray.put(TLRPC.TL_decryptedMessageLayer.constructor, new TLObjectFactory() { // from class: org.telegram.tgnet.c
+        sparseArray.put(467867529, new TLObjectFactory() { // from class: org.telegram.tgnet.c
             @Override // org.telegram.tgnet.TLClassStore.TLObjectFactory
             public final TLObject create() {
                 switch (b4) {
                     case 0:
-                        return new jxb();
+                        return new bvb();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -130,29 +130,29 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new rjc();
+                        return new jic();
                     case 6:
-                        return new TLRPC.TL_decryptedMessageService();
+                        return new erb();
                     case 7:
-                        return new TLRPC.TL_decryptedMessage();
+                        return new drb();
                     case 8:
-                        return new TLRPC.TL_decryptedMessageLayer();
+                        return new mqb();
                     case 9:
-                        return new TLRPC.TL_decryptedMessage_layer45();
+                        return new hrb();
                     case 10:
-                        return new TLRPC.TL_decryptedMessageService_layer8();
+                        return new frb();
                     default:
-                        return new TLRPC.TL_decryptedMessage_layer8();
+                        return new irb();
                 }
             }
         });
         final byte b5 = 7;
-        sparseArray.put(TLRPC.TL_decryptedMessage_layer17.constructor, new TLObjectFactory() { // from class: org.telegram.tgnet.c
+        sparseArray.put(541931640, new TLObjectFactory() { // from class: org.telegram.tgnet.c
             @Override // org.telegram.tgnet.TLClassStore.TLObjectFactory
             public final TLObject create() {
                 switch (b5) {
                     case 0:
-                        return new jxb();
+                        return new bvb();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -162,29 +162,29 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new rjc();
+                        return new jic();
                     case 6:
-                        return new TLRPC.TL_decryptedMessageService();
+                        return new erb();
                     case 7:
-                        return new TLRPC.TL_decryptedMessage();
+                        return new drb();
                     case 8:
-                        return new TLRPC.TL_decryptedMessageLayer();
+                        return new mqb();
                     case 9:
-                        return new TLRPC.TL_decryptedMessage_layer45();
+                        return new hrb();
                     case 10:
-                        return new TLRPC.TL_decryptedMessageService_layer8();
+                        return new frb();
                     default:
-                        return new TLRPC.TL_decryptedMessage_layer8();
+                        return new irb();
                 }
             }
         });
         final byte b6 = 9;
-        sparseArray.put(TLRPC.TL_decryptedMessage_layer45.constructor, new TLObjectFactory() { // from class: org.telegram.tgnet.c
+        sparseArray.put(917541342, new TLObjectFactory() { // from class: org.telegram.tgnet.c
             @Override // org.telegram.tgnet.TLClassStore.TLObjectFactory
             public final TLObject create() {
                 switch (b6) {
                     case 0:
-                        return new jxb();
+                        return new bvb();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -194,29 +194,29 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new rjc();
+                        return new jic();
                     case 6:
-                        return new TLRPC.TL_decryptedMessageService();
+                        return new erb();
                     case 7:
-                        return new TLRPC.TL_decryptedMessage();
+                        return new drb();
                     case 8:
-                        return new TLRPC.TL_decryptedMessageLayer();
+                        return new mqb();
                     case 9:
-                        return new TLRPC.TL_decryptedMessage_layer45();
+                        return new hrb();
                     case 10:
-                        return new TLRPC.TL_decryptedMessageService_layer8();
+                        return new frb();
                     default:
-                        return new TLRPC.TL_decryptedMessage_layer8();
+                        return new irb();
                 }
             }
         });
         final byte b7 = 10;
-        sparseArray.put(TLRPC.TL_decryptedMessageService_layer8.constructor, new TLObjectFactory() { // from class: org.telegram.tgnet.c
+        sparseArray.put(-1438109059, new TLObjectFactory() { // from class: org.telegram.tgnet.c
             @Override // org.telegram.tgnet.TLClassStore.TLObjectFactory
             public final TLObject create() {
                 switch (b7) {
                     case 0:
-                        return new jxb();
+                        return new bvb();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -226,29 +226,29 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new rjc();
+                        return new jic();
                     case 6:
-                        return new TLRPC.TL_decryptedMessageService();
+                        return new erb();
                     case 7:
-                        return new TLRPC.TL_decryptedMessage();
+                        return new drb();
                     case 8:
-                        return new TLRPC.TL_decryptedMessageLayer();
+                        return new mqb();
                     case 9:
-                        return new TLRPC.TL_decryptedMessage_layer45();
+                        return new hrb();
                     case 10:
-                        return new TLRPC.TL_decryptedMessageService_layer8();
+                        return new frb();
                     default:
-                        return new TLRPC.TL_decryptedMessage_layer8();
+                        return new irb();
                 }
             }
         });
         final byte b8 = 11;
-        sparseArray.put(TLRPC.TL_decryptedMessage_layer8.constructor, new TLObjectFactory() { // from class: org.telegram.tgnet.c
+        sparseArray.put(528568095, new TLObjectFactory() { // from class: org.telegram.tgnet.c
             @Override // org.telegram.tgnet.TLClassStore.TLObjectFactory
             public final TLObject create() {
                 switch (b8) {
                     case 0:
-                        return new jxb();
+                        return new bvb();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -258,19 +258,19 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new rjc();
+                        return new jic();
                     case 6:
-                        return new TLRPC.TL_decryptedMessageService();
+                        return new erb();
                     case 7:
-                        return new TLRPC.TL_decryptedMessage();
+                        return new drb();
                     case 8:
-                        return new TLRPC.TL_decryptedMessageLayer();
+                        return new mqb();
                     case 9:
-                        return new TLRPC.TL_decryptedMessage_layer45();
+                        return new hrb();
                     case 10:
-                        return new TLRPC.TL_decryptedMessageService_layer8();
+                        return new frb();
                     default:
-                        return new TLRPC.TL_decryptedMessage_layer8();
+                        return new irb();
                 }
             }
         });
@@ -280,7 +280,7 @@ public class TLClassStore {
             public final TLObject create() {
                 switch (b9) {
                     case 0:
-                        return new jxb();
+                        return new bvb();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -290,19 +290,19 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new rjc();
+                        return new jic();
                     case 6:
-                        return new TLRPC.TL_decryptedMessageService();
+                        return new erb();
                     case 7:
-                        return new TLRPC.TL_decryptedMessage();
+                        return new drb();
                     case 8:
-                        return new TLRPC.TL_decryptedMessageLayer();
+                        return new mqb();
                     case 9:
-                        return new TLRPC.TL_decryptedMessage_layer45();
+                        return new hrb();
                     case 10:
-                        return new TLRPC.TL_decryptedMessageService_layer8();
+                        return new frb();
                     default:
-                        return new TLRPC.TL_decryptedMessage_layer8();
+                        return new irb();
                 }
             }
         });
@@ -312,7 +312,7 @@ public class TLClassStore {
             public final TLObject create() {
                 switch (b10) {
                     case 0:
-                        return new jxb();
+                        return new bvb();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -322,19 +322,19 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new rjc();
+                        return new jic();
                     case 6:
-                        return new TLRPC.TL_decryptedMessageService();
+                        return new erb();
                     case 7:
-                        return new TLRPC.TL_decryptedMessage();
+                        return new drb();
                     case 8:
-                        return new TLRPC.TL_decryptedMessageLayer();
+                        return new mqb();
                     case 9:
-                        return new TLRPC.TL_decryptedMessage_layer45();
+                        return new hrb();
                     case 10:
-                        return new TLRPC.TL_decryptedMessageService_layer8();
+                        return new frb();
                     default:
-                        return new TLRPC.TL_decryptedMessage_layer8();
+                        return new irb();
                 }
             }
         });
@@ -344,7 +344,7 @@ public class TLClassStore {
             public final TLObject create() {
                 switch (b11) {
                     case 0:
-                        return new jxb();
+                        return new bvb();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -354,19 +354,19 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new rjc();
+                        return new jic();
                     case 6:
-                        return new TLRPC.TL_decryptedMessageService();
+                        return new erb();
                     case 7:
-                        return new TLRPC.TL_decryptedMessage();
+                        return new drb();
                     case 8:
-                        return new TLRPC.TL_decryptedMessageLayer();
+                        return new mqb();
                     case 9:
-                        return new TLRPC.TL_decryptedMessage_layer45();
+                        return new hrb();
                     case 10:
-                        return new TLRPC.TL_decryptedMessageService_layer8();
+                        return new frb();
                     default:
-                        return new TLRPC.TL_decryptedMessage_layer8();
+                        return new irb();
                 }
             }
         });
@@ -376,7 +376,7 @@ public class TLClassStore {
             public final TLObject create() {
                 switch (b12) {
                     case 0:
-                        return new jxb();
+                        return new bvb();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -386,19 +386,19 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new rjc();
+                        return new jic();
                     case 6:
-                        return new TLRPC.TL_decryptedMessageService();
+                        return new erb();
                     case 7:
-                        return new TLRPC.TL_decryptedMessage();
+                        return new drb();
                     case 8:
-                        return new TLRPC.TL_decryptedMessageLayer();
+                        return new mqb();
                     case 9:
-                        return new TLRPC.TL_decryptedMessage_layer45();
+                        return new hrb();
                     case 10:
-                        return new TLRPC.TL_decryptedMessageService_layer8();
+                        return new frb();
                     default:
-                        return new TLRPC.TL_decryptedMessage_layer8();
+                        return new irb();
                 }
             }
         });
@@ -408,7 +408,7 @@ public class TLClassStore {
             public final TLObject create() {
                 switch (b13) {
                     case 0:
-                        return new jxb();
+                        return new bvb();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -418,19 +418,19 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new rjc();
+                        return new jic();
                     case 6:
-                        return new TLRPC.TL_decryptedMessageService();
+                        return new erb();
                     case 7:
-                        return new TLRPC.TL_decryptedMessage();
+                        return new drb();
                     case 8:
-                        return new TLRPC.TL_decryptedMessageLayer();
+                        return new mqb();
                     case 9:
-                        return new TLRPC.TL_decryptedMessage_layer45();
+                        return new hrb();
                     case 10:
-                        return new TLRPC.TL_decryptedMessageService_layer8();
+                        return new frb();
                     default:
-                        return new TLRPC.TL_decryptedMessage_layer8();
+                        return new irb();
                 }
             }
         });

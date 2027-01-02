@@ -1,38 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ebb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kbb b;
+import java.io.IOException;
 
-    public /* synthetic */ ebb(kbb kbbVar, byte b) {
-        this.a = b;
-        this.b = kbbVar;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class ebb extends Exception {
+    public final String a;
+
+    public ebb(String str, String str2) {
+        super(str, null);
+        this.a = str2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        kbb kbbVar = this.b;
-        switch (b) {
-            case 0:
-                kbbVar.b();
-                break;
-            case 1:
-                pm.h3(new ebb(kbbVar, (byte) 0));
-                break;
-            case 2:
-                kbbVar.dismiss();
-                break;
-            default:
-                pk9 pk9Var = kbbVar.L;
-                if (pk9Var != null) {
-                    pk9Var.a(null);
-                    kbbVar.L = null;
-                }
-                kbbVar.dismiss();
-                break;
-        }
+    @Override // java.lang.Throwable
+    public final String toString() {
+        String str = this.a;
+        return b50.k(new StringBuilder(), super.toString(), str != null ? b50.i("; request-id: ", str) : "");
+    }
+
+    public ebb(String str, String str2, IOException iOException) {
+        super(str, iOException);
+        this.a = str2;
     }
 }

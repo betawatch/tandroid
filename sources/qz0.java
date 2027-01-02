@@ -1,44 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class qz0 extends xb9 {
-    public final /* synthetic */ xb9 a;
-    public final /* synthetic */ rq0 b;
+import java.nio.channels.WritableByteChannel;
 
-    public qz0(rq0 rq0Var, xb9 xb9Var) {
-        this.b = rq0Var;
-        this.a = xb9Var;
-    }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public interface qz0 {
+    void getBox(WritableByteChannel writableByteChannel);
 
-    @Override // xb9
-    public final void a() {
-        this.a.a();
-    }
+    bv2 getParent();
 
-    @Override // xb9
-    public final void b(int i, int i2) {
-        this.a.b(i + (!((sz0) this.b.f).I1 ? 1 : 0), i2);
-    }
+    long getSize();
 
-    @Override // xb9
-    public final void c(int i, int i2, Object obj) {
-        this.a.c(i + (!((sz0) this.b.f).I1 ? 1 : 0), i2, obj);
-    }
+    String getType();
 
-    @Override // xb9
-    public final void d(int i, int i2) {
-        this.a.d(i + (!((sz0) this.b.f).I1 ? 1 : 0), i2);
-    }
-
-    @Override // xb9
-    public final void e(int i, int i2) {
-        int i3 = !((sz0) this.b.f).I1 ? 1 : 0;
-        this.a.e(i + i3, i2 + i3);
-    }
-
-    @Override // xb9
-    public final void f(int i, int i2) {
-        this.a.f(i + (!((sz0) this.b.f).I1 ? 1 : 0), i2);
-    }
+    void setParent(bv2 bv2Var);
 }

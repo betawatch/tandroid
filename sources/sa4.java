@@ -1,67 +1,61 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.content.Context;
+import android.text.TextUtils;
+import android.widget.TextView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class sa4 extends e4 {
-    public static final Parcelable.Creator<sa4> CREATOR = new bng(18);
-    public final String a;
-    public final int b;
-    public final long c;
-    public final boolean d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class sa4 extends TextView implements xue {
+    public final boolean a;
+    public final /* synthetic */ ta4 b;
 
-    public sa4(String str, int i, long j, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = j;
-        this.d = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sa4(ta4 ta4Var, Context context, boolean z) {
+        super(context);
+        this.b = ta4Var;
+        this.a = z;
+        setTextSize(14.0f);
+        setTypeface(pm.o());
+        setIncludeFontPadding(false);
+        setGravity(17);
+        setSingleLine();
+        setEllipsize(TextUtils.TruncateAt.END);
+        setPadding(pm.M(14.0f), 0, pm.M(14.0f), 0);
+        setMinWidth(pm.M(72.0f));
+        bai.b(this, 0.04f, 1.2f);
+        updateColors();
     }
 
-    public final long b() {
-        long j = this.c;
-        return j == -1 ? this.b : j;
+    @Override // android.widget.TextView, android.view.View
+    public void setEnabled(boolean z) {
+        super.setEnabled(z);
+        updateColors();
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof sa4) {
-            sa4 sa4Var = (sa4) obj;
-            if (t5i.a(this.a, sa4Var.a) && b() == sa4Var.b() && this.d == sa4Var.d) {
-                return true;
-            }
+    @Override // xue
+    public final void updateColors() {
+        float f;
+        ave aveVar = this.b.a;
+        boolean z = this.a;
+        int u0 = eve.u0(z ? eve.xi : eve.h6, aveVar);
+        int u02 = eve.u0(z ? eve.Bi : eve.h6, aveVar);
+        setTextColor(isEnabled() ? u02 : eve.q1(0.6f, u02));
+        setBackground(eve.Z(pm.M(15.0f), z ? u0 : eve.q1(0.1f, u0)));
+        int M = pm.M(15.0f);
+        if (z) {
+            f = 0.18f;
+            u0 = u02;
+        } else {
+            f = 0.25f;
         }
-        return false;
+        int q1 = eve.q1(f, u0);
+        setForeground(eve.h0(M, M, M, M, 0, q1, q1));
+        invalidate();
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Long.valueOf(b()), Boolean.valueOf(this.d)});
-    }
-
-    public final String toString() {
-        nw3 nw3Var = new nw3(this);
-        nw3Var.j(this.a, "name");
-        nw3Var.j(Long.valueOf(b()), "version");
-        nw3Var.j(Boolean.valueOf(this.d), "is_fully_rolled_out");
-        return nw3Var.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.l(parcel, 1, this.a);
-        o8i.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        long b = b();
-        o8i.q(parcel, 3, 8);
-        parcel.writeLong(b);
-        o8i.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        o8i.s(parcel, r);
-    }
-
-    public sa4(String str, long j) {
-        this(str, -1, j, false);
+    @Override // xue
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

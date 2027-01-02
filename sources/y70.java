@@ -1,38 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class y70 implements lw7 {
+public final class y70 implements vt7 {
     public static final y70 a = new y70();
-    public static final hd4 b = hd4.c("generator");
-    public static final hd4 c = hd4.c("identifier");
-    public static final hd4 d = hd4.c("appQualitySessionId");
-    public static final hd4 e = hd4.c("startedAt");
-    public static final hd4 f = hd4.c("endedAt");
-    public static final hd4 g = hd4.c("crashed");
-    public static final hd4 h = hd4.c("app");
-    public static final hd4 i = hd4.c("user");
-    public static final hd4 j = hd4.c("os");
-    public static final hd4 k = hd4.c("device");
-    public static final hd4 l = hd4.c("events");
-    public static final hd4 m = hd4.c("generatorType");
+    public static final ob4 b = ob4.c("execution");
+    public static final ob4 c = ob4.c("customAttributes");
+    public static final ob4 d = ob4.c("internalKeys");
+    public static final ob4 e = ob4.c("background");
+    public static final ob4 f = ob4.c("currentProcessDetails");
+    public static final ob4 g = ob4.c("appProcessDetails");
+    public static final ob4 h = ob4.c("uiOrientation");
 
-    @Override // u44
+    @Override // c34
     public final void a(Object obj, Object obj2) {
-        i03 i03Var = (i03) obj;
-        mw7 mw7Var = (mw7) obj2;
-        mw7Var.a(b, ((ka0) i03Var).a);
-        ka0 ka0Var = (ka0) i03Var;
-        mw7Var.a(c, ka0Var.b.getBytes(j03.a));
-        mw7Var.a(d, ka0Var.c);
-        mw7Var.g(e, ka0Var.d);
-        mw7Var.a(f, ka0Var.e);
-        mw7Var.d(g, ka0Var.f);
-        mw7Var.a(h, ka0Var.g);
-        mw7Var.a(i, ka0Var.h);
-        mw7Var.a(j, ka0Var.i);
-        mw7Var.a(k, ka0Var.j);
-        mw7Var.a(l, ka0Var.k);
-        mw7Var.e(m, ka0Var.l);
+        zy2 zy2Var = (zy2) obj;
+        wt7 wt7Var = (wt7) obj2;
+        wt7Var.a(b, ((ra0) zy2Var).a);
+        ra0 ra0Var = (ra0) zy2Var;
+        wt7Var.a(c, ra0Var.b);
+        wt7Var.a(d, ra0Var.c);
+        wt7Var.a(e, ra0Var.d);
+        wt7Var.a(f, ra0Var.e);
+        wt7Var.a(g, ra0Var.f);
+        wt7Var.e(h, ra0Var.g);
     }
 }

@@ -1,23 +1,20 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import java.util.List;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class m4g extends BitmapDrawable {
-    public final List a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class m4g {
+    public final ck5 a;
+    public final String b;
+    public String c;
+    public final ArrayList d = new ArrayList();
+    public dsb e;
+    public Object f;
+    public boolean g;
 
-    public m4g(Bitmap bitmap, List list) {
-        super(bitmap);
-        this.a = list;
-    }
-
-    public static BitmapDrawable a(Bitmap bitmap, List list) {
-        if (bitmap == null) {
-            return null;
-        }
-        return (list == null || list.isEmpty()) ? new BitmapDrawable(bitmap) : new m4g(bitmap, list);
+    public m4g(ck5 ck5Var, String str) {
+        this.a = ck5Var;
+        this.b = str;
     }
 }

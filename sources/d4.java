@@ -12,19 +12,19 @@ import java.util.concurrent.locks.LockSupport;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class d4 implements ib6 {
+public abstract class d4 implements f96 {
     public static final boolean d = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
     public static final Logger e = Logger.getLogger(d4.class.getName());
-    public static final lzg f;
+    public static final ezg f;
     public static final Object h;
     public volatile Object a;
     public volatile y3 b;
     public volatile c4 c;
 
     static {
-        lzg b4Var;
+        ezg b4Var;
         try {
             b4Var = new z3(AtomicReferenceFieldUpdater.newUpdater(c4.class, Thread.class, "a"), AtomicReferenceFieldUpdater.newUpdater(c4.class, c4.class, "b"), AtomicReferenceFieldUpdater.newUpdater(d4.class, c4.class, "c"), AtomicReferenceFieldUpdater.newUpdater(d4.class, y3.class, "b"), AtomicReferenceFieldUpdater.newUpdater(d4.class, Object.class, "a"));
             th = null;
@@ -114,17 +114,17 @@ public abstract class d4 implements ib6 {
         return obj;
     }
 
-    public static Object h(ib6 ib6Var) {
+    public static Object h(f96 f96Var) {
         Object obj;
-        if (ib6Var instanceof d4) {
-            Object obj2 = ((d4) ib6Var).a;
+        if (f96Var instanceof d4) {
+            Object obj2 = ((d4) f96Var).a;
             if (!(obj2 instanceof v3)) {
                 return obj2;
             }
             v3 v3Var = (v3) obj2;
             return v3Var.a ? v3Var.b != null ? new v3(false, v3Var.b) : v3.d : obj2;
         }
-        boolean isCancelled = ib6Var.isCancelled();
+        boolean isCancelled = f96Var.isCancelled();
         boolean z = true;
         if ((!d) && isCancelled) {
             return v3.d;
@@ -133,7 +133,7 @@ public abstract class d4 implements ib6 {
         while (true) {
             try {
                 try {
-                    obj = ib6Var.get();
+                    obj = f96Var.get();
                     break;
                 } catch (InterruptedException unused) {
                     z2 = z;
@@ -147,7 +147,7 @@ public abstract class d4 implements ib6 {
                 if (isCancelled) {
                     return new v3(false, e2);
                 }
-                return new x3(new IllegalArgumentException("get() threw CancellationException, despite reporting isCancelled() == false: " + ib6Var, e2));
+                return new x3(new IllegalArgumentException("get() threw CancellationException, despite reporting isCancelled() == false: " + f96Var, e2));
             } catch (ExecutionException e3) {
                 return new x3(e3.getCause());
             } catch (Throwable th2) {
@@ -199,7 +199,7 @@ public abstract class d4 implements ib6 {
         sb.append("]");
     }
 
-    @Override // ib6
+    @Override // f96
     public final void b(Runnable runnable, Executor executor) {
         executor.getClass();
         y3 y3Var = this.b;
@@ -232,12 +232,12 @@ public abstract class d4 implements ib6 {
                 if (!(obj instanceof a4)) {
                     break;
                 }
-                ib6 ib6Var = ((a4) obj).b;
-                if (!(ib6Var instanceof d4)) {
-                    ib6Var.cancel(z);
+                f96 f96Var = ((a4) obj).b;
+                if (!(f96Var instanceof d4)) {
+                    f96Var.cancel(z);
                     break;
                 }
-                this = (d4) ib6Var;
+                this = (d4) f96Var;
                 obj = this.a;
                 if (!(obj == null) && !(obj instanceof a4)) {
                     break;
@@ -279,9 +279,9 @@ public abstract class d4 implements ib6 {
                 c4 c4Var3 = new c4();
                 z = true;
                 do {
-                    lzg lzgVar = f;
-                    lzgVar.d(c4Var3, c4Var2);
-                    if (lzgVar.c(this, c4Var2, c4Var3)) {
+                    ezg ezgVar = f;
+                    ezgVar.d(c4Var3, c4Var2);
+                    if (ezgVar.c(this, c4Var2, c4Var3)) {
                         while (true) {
                             LockSupport.parkNanos(this, nanos);
                             if (Thread.interrupted()) {
@@ -312,7 +312,7 @@ public abstract class d4 implements ib6 {
             String obj3 = timeUnit.toString();
             Locale locale = Locale.ROOT;
             String lowerCase = obj3.toLowerCase(locale);
-            StringBuilder o = qp8.o(j, "Waited ", " ");
+            StringBuilder o = qm8.o(j, "Waited ", " ");
             o.append(timeUnit.toString().toLowerCase(locale));
             String sb = o.toString();
             if (nanos + 1000 < 0) {
@@ -329,14 +329,14 @@ public abstract class d4 implements ib6 {
                     concat = str.concat(" ");
                 }
                 if (z2) {
-                    concat = qp8.n(nanos2, concat, " nanoseconds ");
+                    concat = qm8.n(nanos2, concat, " nanoseconds ");
                 }
                 sb = concat.concat("delay)");
             }
             if (isDone()) {
                 throw new TimeoutException(sb.concat(" but future completed as timeout expired"));
             }
-            throw new TimeoutException(zo6.o(sb, " for ", d4Var));
+            throw new TimeoutException(tm6.p(sb, " for ", d4Var));
         }
         Object obj4 = this.a;
         if ((obj4 != null ? z : false) && (!(obj4 instanceof a4))) {
@@ -356,8 +356,8 @@ public abstract class d4 implements ib6 {
         Object obj = this.a;
         if (obj instanceof a4) {
             StringBuilder sb = new StringBuilder("setFuture=[");
-            ib6 ib6Var = ((a4) obj).b;
-            return c50.k(sb, ib6Var == this ? "this future" : String.valueOf(ib6Var), "]");
+            f96 f96Var = ((a4) obj).b;
+            return b50.k(sb, f96Var == this ? "this future" : String.valueOf(f96Var), "]");
         }
         if (!(this instanceof ScheduledFuture)) {
             return null;
@@ -435,7 +435,7 @@ public abstract class d4 implements ib6 {
                 str = "Exception thrown from implementation: " + e2.getClass();
             }
             if (str != null && !str.isEmpty()) {
-                qp8.A("PENDING, info=[", str, "]", sb);
+                qm8.A("PENDING, info=[", str, "]", sb);
             } else if (isDone()) {
                 a(sb);
             } else {
@@ -462,9 +462,9 @@ public abstract class d4 implements ib6 {
             if (c4Var2 != c4Var) {
                 c4 c4Var3 = new c4();
                 do {
-                    lzg lzgVar = f;
-                    lzgVar.d(c4Var3, c4Var2);
-                    if (lzgVar.c(this, c4Var2, c4Var3)) {
+                    ezg ezgVar = f;
+                    ezgVar.d(c4Var3, c4Var2);
+                    if (ezgVar.c(this, c4Var2, c4Var3)) {
                         do {
                             LockSupport.park(this);
                             if (!Thread.interrupted()) {

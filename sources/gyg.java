@@ -1,19 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class gyg implements lw7 {
-    public static final gyg a = new gyg();
+public abstract class gyg {
+    public static final a94 a;
+    public static final a94[] b;
 
     static {
-        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)), 3)));
-    }
-
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+        a94 a94Var = new a94("wallet", 1L);
+        a94 a94Var2 = new a94("wallet_biometric_auth_keys", 1L);
+        a94 a94Var3 = new a94("wallet_payment_dynamic_update", 2L);
+        a = a94Var3;
+        b = new a94[]{a94Var, a94Var2, a94Var3, new a94("wallet_1p_initialize_buyflow", 1L), new a94("wallet_warm_up_ui_process", 1L), new a94("wallet_get_setup_wizard_intent", 4L), new a94("wallet_get_payment_card_recognition_intent", 1L)};
     }
 }

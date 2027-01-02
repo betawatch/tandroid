@@ -1,139 +1,76 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class qy8 extends mrf {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ wue b;
-    public final /* synthetic */ sja c;
+public final class qy8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ry8 b;
 
-    public qy8(sja sjaVar, int i, wue wueVar) {
-        this.c = sjaVar;
-        this.a = i;
-        this.b = wueVar;
+    public /* synthetic */ qy8(ry8 ry8Var, byte b) {
+        this.a = b;
+        this.b = ry8Var;
     }
 
-    @Override // mrf
-    public final void a(ArrayList arrayList) {
-        sja sjaVar = this.c;
-        b0b b0bVar = sjaVar.e;
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            Integer num = (Integer) obj;
-            int intValue = num.intValue();
-            if (intValue != -1 && intValue != -2) {
-                arrayList2.add(num);
-            }
-        }
-        b0bVar.l(arrayList2);
-        cz8 currentPage = sjaVar.getCurrentPage();
-        if (currentPage != null) {
-            int f = currentPage.d ? b0bVar.f(currentPage.e.d) + 1 : 0;
-            sjaVar.n.g(0.0f, f, f);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        ry8 ry8Var = this.b;
+        switch (b) {
+            case 1:
+                AnimatorSet animatorSet = ry8Var.s;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    ry8Var.s = null;
+                    ry8Var.getClass();
+                    break;
+                }
+                break;
+            case 2:
+                AnimatorSet animatorSet2 = ry8Var.s;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    ry8Var.s = null;
+                    break;
+                }
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
         }
     }
 
-    @Override // mrf
-    public final void b(View view, int i, int i2) {
-        c0b c0bVar;
-        boolean z;
-        cz8 cz8Var = (cz8) view;
-        sja sjaVar = this.c;
-        b0b b0bVar = sjaVar.e;
-        if (i2 == 0) {
-            c0bVar = sjaVar.d;
-            z = false;
-        } else {
-            int i3 = i - 1;
-            if (i3 < 0) {
-                b0bVar.getClass();
-            } else if (i3 < b0bVar.d().size()) {
-                c0bVar = b0bVar.e(((kxc) b0bVar.d().get(i3)).collection_id);
-                z = true;
-            }
-            c0bVar = null;
-            z = true;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ry8 ry8Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = ry8Var.h;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    ry8Var.h = null;
+                }
+                jq7.e().k(jq7.m1, 512);
+                break;
+            case 1:
+                AnimatorSet animatorSet2 = ry8Var.s;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    ry8Var.s = null;
+                    if (ry8Var.x) {
+                        ry8Var.setLayerType(0, null);
+                    }
+                }
+                jq7.e().k(jq7.m1, 512);
+                break;
+            default:
+                AnimatorSet animatorSet3 = ry8Var.s;
+                if (animatorSet3 != null && animatorSet3.equals(animator)) {
+                    ry8Var.s = null;
+                    pm.h3(new xs8(this, (byte) 9));
+                }
+                jq7.e().k(jq7.m1, 512);
+                break;
         }
-        cz8Var.d = z;
-        cz8Var.e = c0bVar;
-        if (c0bVar != null) {
-            c0bVar.a();
-        }
-        cz8Var.g(false);
-        LinearLayout linearLayout = cz8Var.H;
-        if (linearLayout != null) {
-            linearLayout.setVisibility(cz8Var.a.e.h() ? 0 : 8);
-        }
-        cz8Var.setVisibleHeight(sjaVar.c0);
-        cz8Var.setHasTabs(!b0bVar.d().isEmpty());
-    }
-
-    @Override // mrf
-    public final boolean c(int i) {
-        return i != 0;
-    }
-
-    @Override // mrf
-    public final View d(int i) {
-        if (i == -1) {
-            return null;
-        }
-        int i2 = this.a;
-        wue wueVar = this.b;
-        sja sjaVar = this.c;
-        cz8 cz8Var = new cz8(sjaVar, i2, wueVar);
-        j35 j35Var = sjaVar.S;
-        if (j35Var != null) {
-            j35Var.b(cz8Var.f);
-        }
-        return cz8Var;
-    }
-
-    @Override // mrf
-    public final int e() {
-        return this.c.e.d().size() + 1;
-    }
-
-    @Override // mrf
-    public final int f(int i) {
-        if (i == 0) {
-            return -2;
-        }
-        return ((kxc) this.c.e.d().get(i - 1)).collection_id;
-    }
-
-    @Override // mrf
-    public final CharSequence g(int i) {
-        if (i == 0) {
-            return rf6.M0(2131750126, null);
-        }
-        kxc kxcVar = (kxc) this.c.e.d().get(i - 1);
-        if (kxcVar == null) {
-            return null;
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(kxcVar.title);
-        if (kxcVar.icon != null) {
-            TextPaint textPaint = new TextPaint(1);
-            textPaint.setTextSize(pm.M(16.0f));
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("e ");
-            spannableStringBuilder2.setSpan(new pn(kxcVar.icon, textPaint.getFontMetricsInt()), 0, 1, 33);
-            spannableStringBuilder.insert(0, (CharSequence) spannableStringBuilder2);
-        }
-        return spannableStringBuilder;
-    }
-
-    @Override // mrf
-    public final int h(int i) {
-        return i == 0 ? 0 : 1;
     }
 }

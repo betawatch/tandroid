@@ -1,34 +1,39 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yg3 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hh3 b;
+public final class yg3 extends dn {
+    public final /* synthetic */ byte e;
 
-    public /* synthetic */ yg3(hh3 hh3Var, byte b) {
-        this.a = b;
-        this.b = hh3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ yg3(Drawable drawable, int i, int i2, byte b) {
+        super(i, i2, drawable);
+        this.e = b;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        hh3 hh3Var = this.b;
-        switch (b) {
+    @Override // dn, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        switch (this.e) {
             case 0:
-                hh3Var.Z3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hh3Var.invalidate();
+                canvas.save();
+                canvas.translate(pm.M(-2.0f), pm.M(1.0f));
+                super.draw(canvas);
+                canvas.restore();
                 break;
             case 1:
-                hh3Var.a4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hh3Var.invalidate();
+                canvas.save();
+                canvas.translate(pm.M(-2.0f), pm.M(1.0f));
+                super.draw(canvas);
+                canvas.restore();
                 break;
             default:
-                hh3Var.C4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hh3Var.invalidate();
+                canvas.save();
+                canvas.translate(0.0f, pm.M(1.0f));
+                super.draw(canvas);
+                canvas.restore();
                 break;
         }
     }

@@ -1,57 +1,90 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import java.io.File;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class fx8 {
-    public final String a;
-    public final Runnable b;
-    public final String c;
-    public final String[] d;
-    public final int e;
-    public final short f;
-    public int g;
-    public String h;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class fx8 {
+    public static final ee9 a = new ee9();
+    public static final Object b = new Object();
+    public static kfi c = null;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public fx8(int i, String str, String str2, String str3, String str4, int i2, Runnable runnable) {
-        this.f = i;
-        this.a = str;
-        this.c = str2;
-        this.b = runnable;
-        this.e = i2;
-        if (str3 != null) {
-            if (str4 != null) {
-                this.d = new String[]{str3, str4};
-            } else {
-                this.d = new String[]{str3};
+    public static long a(Context context) {
+        PackageManager packageManager = context.getApplicationContext().getPackageManager();
+        return Build.VERSION.SDK_INT >= 33 ? dx8.a(packageManager, context).lastUpdateTime : packageManager.getPackageInfo(context.getPackageName(), 0).lastUpdateTime;
+    }
+
+    public static kfi b() {
+        kfi kfiVar = new kfi();
+        c = kfiVar;
+        a.k(kfiVar);
+        return c;
+    }
+
+    public static void c(Context context, boolean z) {
+        ex8 a2;
+        int i;
+        if (z || c == null) {
+            synchronized (b) {
+                if (!z) {
+                    if (c != null) {
+                        return;
+                    }
+                }
+                int i2 = Build.VERSION.SDK_INT;
+                if (i2 < 28 || i2 == 30) {
+                    b();
+                    return;
+                }
+                File file = new File(new File("/data/misc/profiles/ref/", context.getPackageName()), "primary.prof");
+                long length = file.length();
+                int i3 = 0;
+                boolean z2 = file.exists() && length > 0;
+                File file2 = new File(new File("/data/misc/profiles/cur/0/", context.getPackageName()), "primary.prof");
+                long length2 = file2.length();
+                boolean z3 = file2.exists() && length2 > 0;
+                try {
+                    long a3 = a(context);
+                    File file3 = new File(context.getFilesDir(), "profileInstalled");
+                    if (file3.exists()) {
+                        try {
+                            a2 = ex8.a(file3);
+                        } catch (IOException unused) {
+                            b();
+                            return;
+                        }
+                    } else {
+                        a2 = null;
+                    }
+                    if (a2 != null && a2.c == a3 && (i = a2.b) != 2) {
+                        i3 = i;
+                    } else if (z2) {
+                        i3 = 1;
+                    } else if (z3) {
+                        i3 = 2;
+                    }
+                    if (z && z3 && i3 != 1) {
+                        i3 = 2;
+                    }
+                    if (a2 != null && a2.b == 2 && i3 == 1 && length < a2.d) {
+                        i3 = 3;
+                    }
+                    ex8 ex8Var = new ex8(1, i3, a3, length2);
+                    if (a2 == null || !a2.equals(ex8Var)) {
+                        try {
+                            ex8Var.b(file3);
+                        } catch (IOException unused2) {
+                        }
+                    }
+                    b();
+                } catch (PackageManager.NameNotFoundException unused3) {
+                    b();
+                }
             }
         }
-    }
-
-    public final boolean equals(Object obj) {
-        return (obj instanceof fx8) && this.f == ((fx8) obj).f;
-    }
-
-    public final String toString() {
-        SerializedData serializedData = new SerializedData();
-        serializedData.writeInt32(this.g);
-        serializedData.writeInt32(1);
-        serializedData.writeInt32(this.f);
-        return Utilities.f(serializedData.toByteArray());
-    }
-
-    public fx8(int i, String str, String str2, int i2, Runnable runnable) {
-        this(i, str, null, str2, null, i2, runnable);
-    }
-
-    public fx8(int i, String str, String str2, String str3, int i2, Runnable runnable) {
-        this(i, str, str2, str3, null, i2, runnable);
-    }
-
-    public fx8(int i, String str, int i2, Runnable runnable) {
-        this(i, str, null, null, null, i2, runnable);
     }
 }

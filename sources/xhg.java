@@ -1,55 +1,40 @@
 // default package
 
-import android.os.IInterface;
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class xhg extends xcg implements IInterface {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ aig c;
+public abstract class xhg {
+    public static final ej0 a = new ej0("GoogleSignInCommon", new String[0]);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xhg(aig aigVar, byte b) {
-        super("com.google.android.gms.auth.api.signin.internal.ISignInCallbacks", (byte) 2);
-        this.b = b;
-        this.c = aigVar;
+    public static Intent a(Context context, GoogleSignInOptions googleSignInOptions) {
+        a.a("getSignInIntent()", new Object[0]);
+        SignInConfiguration signInConfiguration = new SignInConfiguration(context.getPackageName(), googleSignInOptions);
+        Intent intent = new Intent("com.google.android.gms.auth.GOOGLE_SIGN_IN");
+        intent.setPackage(context.getPackageName());
+        intent.setClass(context, SignInHubActivity.class);
+        Bundle bundle = new Bundle();
+        bundle.putParcelable("config", signInConfiguration);
+        intent.putExtra("config", bundle);
+        return intent;
     }
 
-    @Override // xcg
-    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
-        aig aigVar = this.c;
-        byte b = this.b;
-        switch (i) {
-            case 101:
-                rhg.b(parcel);
-                scg.a();
-                return false;
-            case ws7.m1 /* 102 */:
-                Status status = (Status) rhg.a(parcel, Status.CREATOR);
-                rhg.b(parcel);
-                switch (b) {
-                    case 0:
-                        aigVar.a(status);
-                        break;
-                    default:
-                        throw new UnsupportedOperationException();
-                }
-            case ws7.n1 /* 103 */:
-                Status status2 = (Status) rhg.a(parcel, Status.CREATOR);
-                rhg.b(parcel);
-                switch (b) {
-                    case 1:
-                        aigVar.a(status2);
-                        break;
-                    default:
-                        throw new UnsupportedOperationException();
-                }
-            default:
-                return false;
+    public static void b(Context context) {
+        yhg.Y0(context).Z0();
+        Set set = i35.a;
+        synchronized (set) {
         }
-        parcel2.writeNoException();
-        return true;
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            ((i35) it.next()).b();
+        }
+        j35.a();
     }
 }

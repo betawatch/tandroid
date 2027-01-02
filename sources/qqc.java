@@ -1,32 +1,36 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public abstract class qqc extends TLObject {
-    public long tag_long_id;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class qqc extends TLObject {
+    public int h;
+    public int w;
+    public int x;
+    public int y;
 
-    public static qqc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject uqcVar;
-        switch (i) {
-            case -1992950669:
-                uqcVar = new uqc();
-                break;
-            case 455247544:
-                uqcVar = new vqc();
-                break;
-            case 1379771627:
-                uqcVar = new xqc();
-                break;
-            case 2046153753:
-                uqcVar = new wqc();
-                break;
-            default:
-                uqcVar = null;
-                break;
-        }
-        return (qqc) TLObject.TLdeserialize("Reaction", uqcVar, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "rect";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.x = inputSerializedData.readInt32(z);
+        this.y = inputSerializedData.readInt32(z);
+        this.w = inputSerializedData.readInt32(z);
+        this.h = inputSerializedData.readInt32(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(767576119);
+        outputSerializedData.writeInt32(this.x);
+        outputSerializedData.writeInt32(this.y);
+        outputSerializedData.writeInt32(this.w);
+        outputSerializedData.writeInt32(this.h);
     }
 }

@@ -1,72 +1,189 @@
 // default package
 
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
+import android.util.Pair;
+import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class mh5 {
-    public static final byte[] e = {0, 0, 1};
-    public byte[] a;
-    public int b;
-    public int c;
-    public boolean d;
+public final class mh5 implements e84 {
+    public final /* synthetic */ byte a;
+    public final vka b;
+    public g84 c;
+    public e84 d;
+    public Pair e;
+    public final e84 f;
 
-    public final void a(int i, int i2, byte[] bArr) {
-        if (this.d) {
-            int i3 = i2 - i;
-            byte[] bArr2 = this.a;
-            int length = bArr2.length;
-            int i4 = this.b + i3;
-            if (length < i4) {
-                bArr2 = Arrays.copyOf(bArr2, i4 << 1);
-                this.a = bArr2;
-            }
-            System.arraycopy(bArr, i, bArr2, this.b, i3);
-            this.b += i3;
+    public mh5(int i, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new vka(65496, 2, "image/jpeg");
+                this.f = (i & 1) == 0 ? new zx5() : null;
+                break;
+            default:
+                this.b = new vka(-1, -1, "image/heif");
+                this.f = (i & 1) != 0 ? null : new lh5();
+                break;
         }
     }
 
-    public final int b() {
-        int i;
-        int i2;
-        if (this.d || (i2 = (i = this.c) + 4) > this.b) {
-            this.d = true;
-            return 0;
-        }
-        byte[] bArr = this.a;
-        int i3 = (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
-        this.c = i2;
-        return i3;
+    @Override // e84
+    public final e84 a() {
+        byte b = this.a;
+        return this;
     }
 
-    public final String c() {
-        int i;
-        int i2;
-        int i3;
-        if (this.d || (i = this.c) >= (i2 = this.b)) {
-            this.d = true;
-            return null;
+    @Override // e84
+    public final int b(f84 f84Var, y21 y21Var) {
+        byte b = this.a;
+        e84 e84Var = this.b;
+        e84 e84Var2 = this.f;
+        switch (b) {
+            case 0:
+                e84 e84Var3 = this.d;
+                if (e84Var3 == null) {
+                    e84 e84Var4 = (lh5) e84Var2;
+                    d7i.q(e84Var3 == null);
+                    e84Var4.getClass();
+                    if (e84Var4.c(f84Var)) {
+                        e84Var = e84Var4;
+                    }
+                    this.d = e84Var;
+                    ((ab3) f84Var).f = 0;
+                    Pair pair = this.e;
+                    if (pair != null) {
+                        e84Var.d(((Long) pair.first).longValue(), ((Long) this.e.second).longValue());
+                        this.e = null;
+                    }
+                    e84 e84Var5 = this.d;
+                    g84 g84Var = this.c;
+                    g84Var.getClass();
+                    e84Var5.f(g84Var);
+                }
+                break;
+            default:
+                e84 e84Var6 = this.d;
+                if (e84Var6 == null) {
+                    e84 e84Var7 = (zx5) e84Var2;
+                    d7i.q(e84Var6 == null);
+                    e84Var7.getClass();
+                    if (e84Var7.c(f84Var)) {
+                        e84Var = e84Var7;
+                    }
+                    this.d = e84Var;
+                    ((ab3) f84Var).f = 0;
+                    Pair pair2 = this.e;
+                    if (pair2 != null) {
+                        e84Var.d(((Long) pair2.first).longValue(), ((Long) this.e.second).longValue());
+                        this.e = null;
+                    }
+                    e84 e84Var8 = this.d;
+                    g84 g84Var2 = this.c;
+                    g84Var2.getClass();
+                    e84Var8.f(g84Var2);
+                }
+                break;
         }
-        byte[] bArr = this.a;
-        int i4 = bArr[i] & 255;
-        if (i4 != 254) {
-            i3 = 1;
-        } else {
-            if (i + 4 > i2) {
-                this.d = true;
-                return null;
-            }
-            i4 = (bArr[i + 1] & 255) | ((bArr[i + 2] & 255) << 8) | ((bArr[i + 3] & 255) << 16);
-            i3 = 4;
+        return this.d.b(f84Var, y21Var);
+    }
+
+    @Override // e84
+    public final boolean c(f84 f84Var) {
+        byte b = this.a;
+        e84 e84Var = this.f;
+        switch (b) {
+            case 0:
+                if (((lh5) e84Var) != null && tyh.a((ab3) f84Var, true)) {
+                    return true;
+                }
+                ab3 ab3Var = (ab3) f84Var;
+                ab3Var.f = 0;
+                return tyh.a(ab3Var, false);
+            default:
+                zx5 zx5Var = (zx5) e84Var;
+                if (zx5Var != null && zx5Var.c(f84Var)) {
+                    return true;
+                }
+                ((ab3) f84Var).f = 0;
+                return this.b.c(f84Var);
         }
-        int i5 = (i3 + i4 + 3) & (-4);
-        if (i + i5 > i2) {
-            this.d = true;
-            return null;
+    }
+
+    @Override // e84
+    public final void d(long j, long j2) {
+        switch (this.a) {
+            case 0:
+                e84 e84Var = this.d;
+                if (e84Var == null) {
+                    this.e = Pair.create(Long.valueOf(j), Long.valueOf(j2));
+                    break;
+                } else {
+                    e84Var.d(j, j2);
+                    break;
+                }
+            default:
+                e84 e84Var2 = this.d;
+                if (e84Var2 == null) {
+                    this.e = Pair.create(Long.valueOf(j), Long.valueOf(j2));
+                    break;
+                } else {
+                    e84Var2.d(j, j2);
+                    break;
+                }
         }
-        String str = new String(bArr, i + i3, i4, StandardCharsets.UTF_8);
-        this.c += i5;
-        return str;
+    }
+
+    @Override // e84
+    public final List e() {
+        byte b = this.a;
+        sn4 sn4Var = xp5.b;
+        return da9.e;
+    }
+
+    @Override // e84
+    public final void f(g84 g84Var) {
+        byte b = this.a;
+        vka vkaVar = this.b;
+        e84 e84Var = this.f;
+        switch (b) {
+            case 0:
+                this.c = g84Var;
+                if (((lh5) e84Var) == null) {
+                    this.d = vkaVar;
+                    vkaVar.f(g84Var);
+                    break;
+                }
+                break;
+            default:
+                this.c = g84Var;
+                if (((zx5) e84Var) == null) {
+                    this.d = vkaVar;
+                    vkaVar.f(g84Var);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // e84
+    public final void release() {
+        byte b = this.a;
+        e84 e84Var = this.f;
+        switch (b) {
+            case 0:
+                lh5 lh5Var = (lh5) e84Var;
+                if (lh5Var != null) {
+                    lh5Var.release();
+                    break;
+                }
+                break;
+            default:
+                zx5 zx5Var = (zx5) e84Var;
+                if (zx5Var != null) {
+                    zx5Var.release();
+                    break;
+                }
+                break;
+        }
     }
 }

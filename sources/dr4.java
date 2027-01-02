@@ -1,61 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class dr4 extends zye {
-    public final zye e;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    public dr4(zye zyeVar) {
-        this.e = zyeVar;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class dr4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ er4 b;
+
+    public /* synthetic */ dr4(er4 er4Var, byte b) {
+        this.a = b;
+        this.b = er4Var;
     }
 
-    @Override // zye
-    public final int a(boolean z) {
-        return this.e.a(z);
-    }
-
-    @Override // zye
-    public int b(Object obj) {
-        return this.e.b(obj);
-    }
-
-    @Override // zye
-    public final int c(boolean z) {
-        return this.e.c(z);
-    }
-
-    @Override // zye
-    public int e(int i, int i2, boolean z) {
-        return this.e.e(i, i2, z);
-    }
-
-    @Override // zye
-    public wye f(int i, wye wyeVar, boolean z) {
-        return this.e.f(i, wyeVar, z);
-    }
-
-    @Override // zye
-    public final int h() {
-        return this.e.h();
-    }
-
-    @Override // zye
-    public int k(int i, int i2, boolean z) {
-        return this.e.k(i, i2, z);
-    }
-
-    @Override // zye
-    public Object l(int i) {
-        return this.e.l(i);
-    }
-
-    @Override // zye
-    public yye m(int i, yye yyeVar, long j) {
-        return this.e.m(i, yyeVar, j);
-    }
-
-    @Override // zye
-    public final int o() {
-        return this.e.o();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        er4 er4Var = this.b;
+        switch (b) {
+            case 0:
+                jq7.f(er4Var.r.a).j(er4Var.f);
+                er4Var.requestLayout();
+                break;
+            default:
+                er4Var.d = null;
+                er4Var.a = null;
+                er4Var.b = false;
+                break;
+        }
     }
 }

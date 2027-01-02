@@ -1,160 +1,104 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Wallet.c;
+import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class mgf extends e {
-    public za a;
-    public pt0 b;
-    public int c;
-    public int d;
+public final class mgf extends p74 {
+    public final /* synthetic */ byte X;
+    public final Object Y;
 
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public mgf() {
-        super(null);
-        this.c = -1;
+        super(100, false);
+        this.X = (byte) 2;
+        this.Y = new ala();
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public View createView(Context context) {
-        u4f u4fVar = new u4f(this, (byte) 4);
-        poa poaVar = this.simpleActionBar;
-        if (poaVar != null) {
-            poaVar.setBackButtonDrawable(new ze0(false));
-            this.simpleActionBar.setTitle(f0());
-            this.simpleActionBar.setActionBarMenuOnItemClick(u4fVar);
-        } else {
-            this.actionBar.setBackButtonDrawable(new ze0(false));
-            this.actionBar.setAllowOverlayTitle(true);
-            this.actionBar.setTitle(f0());
-            this.actionBar.setActionBarMenuOnItemClick(u4fVar);
-        }
-        this.b = new pt0(context, null, (byte) 4);
-        if (!useSimpleActionBar()) {
-            bwe.h(ave.U6, null, this.b);
-        }
-        za zaVar = new za((e) this, (e) this, (rjf) new j2b(this, (byte) 11), (wjf) new lgf(this), (xjf) new lgf(this), (byte) 5);
-        this.a = zaVar;
-        this.b.addView(zaVar, g2i.c(-1.0f, -1));
-        pt0 pt0Var = this.b;
-        this.fragmentView = pt0Var;
-        return pt0Var;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0076, code lost:
-    
-        if (r0.f(r10.public_key) != false) goto L26;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:54:0x0024, code lost:
-    
-        if (r8.f() != false) goto L12;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x001e, code lost:
-    
-        if (r0.f(r10.public_key) == false) goto L10;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x00ec  */
-    /* JADX WARN: Removed duplicated region for block: B:44:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public void e0(ArrayList arrayList, kgf kgfVar) {
-        List<u75> list;
-        c F = c.F(this.currentAccount);
-        acd acdVar = F.e;
-        boolean z = true;
-        if (acdVar instanceof bcd) {
-            bcd bcdVar = (bcd) acdVar;
-            if (!bcdVar.can_export_phrase) {
-                l85 l85Var = F.c;
-                if (l85Var != null) {
-                }
-            }
-            arrayList.add(aff.v(rf6.M0(2131742419, null)));
-            aff e = aff.e(1, rf6.M0(2131742421, null));
-            e.r = true;
-            arrayList.add(e);
-            arrayList.add(aff.E(rf6.M0(2131742416, null)));
-            acd acdVar2 = F.e;
-            if (!(!(acdVar2 instanceof bcd) ? false : ((bcd) acdVar2).backup_enabled)) {
-                if (acdVar2 instanceof bcd) {
-                    bcd bcdVar2 = (bcd) acdVar2;
-                    if (bcdVar2.can_enable_backup) {
-                        l85 l85Var2 = F.c;
-                        if (l85Var2 != null) {
-                        }
-                    }
-                }
-                aff e2 = aff.e(4, rf6.M0(2131742546, null));
-                e2.s = true;
-                arrayList.add(e2);
-                list = F.L;
-                if (list.isEmpty()) {
-                    for (u75 u75Var : list) {
-                        if (u75Var.e) {
-                            boolean z2 = n21.a;
-                        } else {
-                            if (z) {
-                                arrayList.add(aff.E(null));
-                                arrayList.add(aff.v(rf6.M0(2131742435, null)));
-                                z = false;
-                            }
-                            String str = u75Var.a;
-                            long j = u75Var.c;
-                            int i = u75Var.b;
-                            boolean z3 = u75Var.e;
-                            int i2 = h2g.b;
-                            aff M = aff.M(h2g.class);
-                            M.m = str;
-                            M.C = j;
-                            M.A = i;
-                            M.r = z3;
-                            arrayList.add(M);
-                        }
-                    }
-                    if (z) {
-                        return;
-                    }
-                    arrayList.add(aff.E(rf6.M0(2131742434, null)));
-                    return;
-                }
-                return;
-            }
-            arrayList.add(aff.v(rf6.M0(2131742532, null)));
-            acd acdVar3 = F.e;
-            if (!(acdVar3 instanceof bcd) ? false : ((bcd) acdVar3).backup_enabled) {
-                aff e3 = aff.e(3, rf6.M0(2131742541, null));
-                e3.s = true;
-                arrayList.add(e3);
-                arrayList.add(aff.E(rf6.M0(2131742594, null)));
-            } else {
-                aff e4 = aff.e(2, rf6.M0(2131742533, null));
-                e4.r = true;
-                arrayList.add(e4);
-                arrayList.add(aff.E(rf6.M0(2131742597, null)));
-            }
-            aff e22 = aff.e(4, rf6.M0(2131742546, null));
-            e22.s = true;
-            arrayList.add(e22);
-            list = F.L;
-            if (list.isEmpty()) {
-            }
+    @Override // p74
+    public final ala B1(int i) {
+        switch (this.X) {
+            case 2:
+                ala alaVar = (ala) this.Y;
+                alaVar.b = 100.0f;
+                alaVar.a = 100.0f;
+                return alaVar;
+            default:
+                return super.B1(i);
         }
     }
 
-    public CharSequence f0() {
-        return rf6.M0(2131752668, null);
+    @Override // z85, k89
+    public final void S(bh2 bh2Var, w89 w89Var, View view, x4 x4Var) {
+        switch (this.X) {
+            case 2:
+                super.S(bh2Var, w89Var, view, x4Var);
+                AccessibilityNodeInfo accessibilityNodeInfo = x4Var.a;
+                AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo = accessibilityNodeInfo.getCollectionItemInfo();
+                t25 t25Var = collectionItemInfo != null ? new t25(collectionItemInfo) : null;
+                if (t25Var != null) {
+                    AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo2 = (AccessibilityNodeInfo.CollectionItemInfo) t25Var.a;
+                    if (collectionItemInfo2.isHeading()) {
+                        accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo2.getRowIndex(), collectionItemInfo2.getRowSpan(), collectionItemInfo2.getColumnIndex(), collectionItemInfo2.getColumnSpan(), false));
+                        break;
+                    }
+                }
+                break;
+            default:
+                super.S(bh2Var, w89Var, view, x4Var);
+                break;
+        }
     }
 
-    public boolean j0(aff affVar, View view) {
-        return false;
+    @Override // h66
+    public final int V0(w89 w89Var) {
+        byte b = this.X;
+        Object obj = this.Y;
+        switch (b) {
+            case 0:
+                if (!((ogf) obj).l3) {
+                    break;
+                } else {
+                    break;
+                }
+            case 1:
+                if (!((ogf) obj).l3) {
+                    break;
+                } else {
+                    break;
+                }
+        }
+        return super.V0(w89Var);
     }
 
-    public void i0(aff affVar, View view) {
+    @Override // h66
+    public final void y0(w89 w89Var, int[] iArr) {
+        switch (this.X) {
+            case 2:
+                super.y0(w89Var, iArr);
+                iArr[1] = Math.max(iArr[1], cha.a(1) << 1);
+                break;
+            default:
+                super.y0(w89Var, iArr);
+                break;
+        }
+    }
+
+    @Override // k89
+    public final int z() {
+        switch (this.X) {
+            case 2:
+                return 0;
+            default:
+                return super.z();
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ mgf(ogf ogfVar, int i, byte b) {
+        super(i, false);
+        this.X = b;
+        this.Y = ogfVar;
     }
 }

@@ -3,9 +3,9 @@
 import android.view.View;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class sl implements pu3 {
+public final /* synthetic */ class sl implements ft3 {
     public final /* synthetic */ byte a = 0;
     public final /* synthetic */ float b;
     public final /* synthetic */ Object c;
@@ -17,8 +17,8 @@ public final /* synthetic */ class sl implements pu3 {
         this.b = f;
     }
 
-    @Override // pu3
-    public final void a(ata ataVar, boolean z, float f, float f2) {
+    @Override // ft3
+    public final void a(eoa eoaVar, boolean z, float f, float f2) {
         byte b = this.a;
         Object obj = this.d;
         float f3 = this.b;
@@ -35,16 +35,16 @@ public final /* synthetic */ class sl implements pu3 {
                 view.setTag(R.id.spring_was_translation_x_tag, null);
                 break;
             default:
-                vw4 vw4Var = (vw4) obj2;
-                sw4 sw4Var = (sw4) obj;
-                uw4 uw4Var = vw4Var.k1;
+                bv4 bv4Var = (bv4) obj2;
+                yu4 yu4Var = (yu4) obj;
+                av4 av4Var = bv4Var.k1;
                 if (!z) {
-                    uw4Var.setTranslationY(f3);
-                    uw4Var.O = false;
-                    vw4Var.m1 = null;
-                    vw4Var.n1 = null;
-                    if (sw4Var != null) {
-                        sw4Var.run();
+                    av4Var.setTranslationY(f3);
+                    av4Var.O = false;
+                    bv4Var.m1 = null;
+                    bv4Var.n1 = null;
+                    if (yu4Var != null) {
+                        yu4Var.run();
                         break;
                     }
                 }
@@ -52,9 +52,9 @@ public final /* synthetic */ class sl implements pu3 {
         }
     }
 
-    public /* synthetic */ sl(vw4 vw4Var, float f, sw4 sw4Var) {
-        this.c = vw4Var;
+    public /* synthetic */ sl(bv4 bv4Var, float f, yu4 yu4Var) {
+        this.c = bv4Var;
         this.b = f;
-        this.d = sw4Var;
+        this.d = yu4Var;
     }
 }

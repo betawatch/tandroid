@@ -1,19 +1,19 @@
 package com.google.android.gms.vision.internal;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public class Flags {
-    private static final om4 zza;
+    private static final vk4 zza;
 
     static {
-        wpa wpaVar;
-        nm4 nm4Var = new nm4();
-        wpa wpaVar2 = wpa.b;
-        synchronized (wpa.class) {
-            wpaVar = wpa.b;
+        zka zkaVar;
+        uk4 uk4Var = new uk4();
+        zka zkaVar2 = zka.b;
+        synchronized (zka.class) {
+            zkaVar = zka.b;
         }
-        wpaVar.a.a.add(nm4Var);
-        zza = nm4Var;
+        zkaVar.a.a.add(uk4Var);
+        zza = uk4Var;
     }
 
     private Flags() {

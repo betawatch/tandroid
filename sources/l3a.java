@@ -1,34 +1,15 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class l3a extends k3a {
-    public final ArrayList j;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class l3a extends i3a {
+    public final /* synthetic */ m3a g0;
 
-    public l3a(n79 n79Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, ArrayList arrayList2, long j6, long j7) {
-        super(n79Var, j, j2, j3, j4, arrayList, j5, j6, j7);
-        this.j = arrayList2;
-    }
-
-    @Override // p3a
-    public final p3a a() {
-        return new l3a(this.a, this.b, 0L, this.d, this.e, this.f, this.i, this.j, this.g, this.h);
-    }
-
-    @Override // k3a
-    public final long e(long j) {
-        return this.j.size();
-    }
-
-    @Override // k3a
-    public final n79 i(gg9 gg9Var, long j) {
-        return (n79) this.j.get((int) (j - this.d));
-    }
-
-    @Override // k3a
-    public final boolean j() {
-        return true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public l3a(m3a m3aVar, v9b v9bVar, Context context, x2a x2aVar, tg9 tg9Var) {
+        super(v9bVar, context, x2aVar, tg9Var);
+        this.g0 = m3aVar;
     }
 }

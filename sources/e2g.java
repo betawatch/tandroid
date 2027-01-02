@@ -1,76 +1,66 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.ui.Wallet.c;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class e2g implements rjf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ j2g b;
-    public final /* synthetic */ t11 c;
-    public final /* synthetic */ c d;
+public final class e2g extends LinearLayout implements xue {
+    public final ave a;
+    public final TextView b;
+    public final TextView c;
+    public final ImageView d;
 
-    public /* synthetic */ e2g(j2g j2gVar, t11 t11Var, c cVar, byte b) {
-        this.a = b;
-        this.b = j2gVar;
-        this.c = t11Var;
-        this.d = cVar;
+    public e2g(Context context, ave aveVar) {
+        super(context);
+        setOrientation(0);
+        this.a = aveVar;
+        setPadding(pm.M(20.0f), 0, pm.M(13.0f), 0);
+        LinearLayout j = s98.j(context, 1);
+        j.setPadding(0, pm.M(10.0f), 0, pm.M(10.0f));
+        addView(j, f2i.q(0, -2, 1.0f, 19, 0, 0, 0, 0));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 15.0f);
+        textView.setTypeface(pm.r1("fonts/rmono.ttf"));
+        TextView i = dja.i(j, textView, f2i.t(-1, -2, 55, 0, 0, 0, 2), context);
+        this.c = i;
+        i.setTextSize(1, 14.0f);
+        j.addView(i, f2i.t(-1, -2, 55, 0, 0, 0, 0));
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.attach_arrow_right);
+        addView(imageView, f2i.t(21, 21, 21, 9, 0, 0, 0));
+        updateColors();
     }
 
-    @Override // rjf
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        c cVar = this.d;
-        t11 t11Var = this.c;
-        j2g j2gVar = this.b;
-        switch (b) {
-            case 0:
-                v75 v75Var = (v75) obj;
-                String str = (String) obj2;
-                t11Var.c(false);
-                if (v75Var != null) {
-                    q2g q2gVar = new q2g();
-                    q2gVar.h = true;
-                    ArrayList arrayList = q2gVar.a;
-                    arrayList.clear();
-                    if (!v75Var.e()) {
-                        arrayList.addAll(v75Var.i());
-                    }
-                    q2gVar.f0();
-                    q2gVar.f = new psf(j2gVar, cVar, (byte) 27);
-                    j2gVar.presentFragment(q2gVar);
-                    break;
-                } else {
-                    j41.b0(j2gVar).g0(str != null ? str : "NULL_ERROR", false);
-                    break;
-                }
-            default:
-                s75 s75Var = (s75) obj;
-                String str2 = (String) obj2;
-                t11Var.c(false);
-                if (s75Var != null) {
-                    if (!j2gVar.f) {
-                        j2gVar.e.add(s75Var);
-                        q2g q2gVar2 = new q2g();
-                        v75 v75Var2 = s75Var.b;
-                        ArrayList arrayList2 = q2gVar2.a;
-                        arrayList2.clear();
-                        if (!v75Var2.e()) {
-                            arrayList2.addAll(v75Var2.i());
-                        }
-                        q2gVar2.f0();
-                        q2gVar2.f = new gmf(j2gVar, cVar, s75Var, (byte) 21);
-                        j2gVar.presentFragment(q2gVar2);
-                        break;
-                    } else {
-                        s75Var.close();
-                        break;
-                    }
-                } else {
-                    j41.b0(j2gVar).g0(str2 != null ? str2 : "NULL_ERROR", false);
-                    break;
-                }
-        }
+    @Override // xue
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(eve.A6));
+        hashSet.add(Integer.valueOf(eve.t6));
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    @Override // xue
+    public final void updateColors() {
+        int i = eve.A6;
+        ave aveVar = this.a;
+        this.b.setTextColor(eve.u0(i, aveVar));
+        int i2 = eve.t6;
+        this.c.setTextColor(eve.u0(i2, aveVar));
+        this.d.setColorFilter(new PorterDuffColorFilter(eve.u0(i2, aveVar), PorterDuff.Mode.SRC_IN));
     }
 }

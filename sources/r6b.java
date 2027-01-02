@@ -1,29 +1,109 @@
 // default package
 
-import org.telegram.ui.StickersActivity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class r6b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ StickersActivity b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class r6b extends FrameLayout {
+    public final un a;
+    public float b;
+    private final Path c;
+    public final /* synthetic */ j7b d;
 
-    public /* synthetic */ r6b(StickersActivity stickersActivity, byte b) {
-        this.a = b;
-        this.b = stickersActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r6b(j7b j7bVar, Context context) {
+        super(context);
+        this.d = j7bVar;
+        this.a = new un(250L, this, q33.h);
+        this.c = new Path();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        StickersActivity stickersActivity = this.b;
-        switch (b) {
-            case 0:
-                stickersActivity.w0();
-                break;
-            default:
-                stickersActivity.n--;
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float paddingTop;
+        float y;
+        j7b j7bVar = this.d;
+        View[] viewPages = j7bVar.k1.getViewPages();
+        float f = 0.0f;
+        this.b = 0.0f;
+        int i = 0;
+        while (i < viewPages.length) {
+            View view = viewPages[i];
+            if (view != null) {
+                e7b e7bVar = (e7b) view;
+                float i2 = Utilities.i(1.0f - Math.abs(e7bVar.getTranslationX() / e7bVar.getMeasuredWidth()), 1.0f, f);
+                float f2 = this.b;
+                a89 a89Var = e7bVar.f;
+                FrameLayout frameLayout = e7bVar.e;
+                h66 h66Var = e7bVar.h;
+                float f3 = (h66Var.t || e7bVar.a == 0) ? pm.q.y : f;
+                for (int i3 = 0; i3 < a89Var.getChildCount(); i3++) {
+                    View childAt = a89Var.getChildAt(i3);
+                    if (!h66Var.t) {
+                        if (e7bVar.a != 0) {
+                            if ((childAt.getTag() instanceof Integer) && ((Integer) childAt.getTag()).intValue() == 33) {
+                                paddingTop = childAt.getBottom() + frameLayout.getPaddingTop();
+                                y = childAt.getTranslationY();
+                            } else if ((childAt.getTag() instanceof Integer) && ((Integer) childAt.getTag()).intValue() == 35) {
+                                paddingTop = frameLayout.getPaddingTop();
+                                y = childAt.getY();
+                            }
+                            f3 = y + paddingTop;
+                            break;
+                        }
+                        if (!(childAt instanceof d7b)) {
+                            f3 = Math.min(childAt.getY() + frameLayout.getPaddingTop(), f3);
+                        }
+                    } else {
+                        float y2 = childAt.getY() + frameLayout.getPaddingTop();
+                        float alpha = childAt.getAlpha();
+                        if (y2 < f3) {
+                            f3 = pm.V1(f3, y2, alpha);
+                        }
+                    }
+                }
+                this.b = (f3 * i2) + f2;
+                if (e7bVar.getVisibility() == 0) {
+                    e7bVar.k();
+                }
+            }
+            i++;
+            f = 0.0f;
         }
+        float f4 = this.a.f(false, this.b <= ((float) pm.m) ? 1.0f : 0.0f);
+        float max = Math.max(pm.m, this.b) - (pm.m * f4);
+        this.b = max;
+        RectF rectF = pm.P;
+        rectF.set(j7bVar.v0, max, getWidth() - j7bVar.v0, pm.M(8.0f) + getHeight());
+        float Y1 = pm.Y1(f4, pm.M(14.0f), 0);
+        canvas.drawRoundRect(rectF, Y1, Y1, j7bVar.K1);
+        canvas.save();
+        this.c.rewind();
+        this.c.addRoundRect(rectF, Y1, Y1, Path.Direction.CW);
+        canvas.clipPath(this.c);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.b) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        this.d.dismiss();
+        return true;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
     }
 }

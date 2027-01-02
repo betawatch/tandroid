@@ -1,158 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.RadialProgressView;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class j44 extends FrameLayout {
-    public final wue a;
-    public final TextView b;
-    public final RadialProgressView c;
-    public final d79 d;
-    public boolean e;
-    public int f;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class j44 {
+    public static final Pattern a = Pattern.compile("[\\\\&]");
+    public static final Pattern b = Pattern.compile("\\\\[!\"#$%&'()*+,./:;<=>?@\\[\\\\\\]^_`{|}~-]|&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
+    public static final Pattern c;
+    public static final kci d;
 
-    public j44(Context context, wue wueVar) {
-        super(context);
-        this.a = wueVar;
-        RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        addView(radialProgressView, g2i.c(-2.0f, -2));
-        this.c = radialProgressView;
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setPadding(pm.M(20.0f), 0, pm.M(20.0f), 0);
-        linearLayout.setGravity(1);
-        linearLayout.setClipChildren(false);
-        linearLayout.setClipToPadding(false);
-        linearLayout.setOrientation(1);
-        d79 d79Var = new d79(context);
-        this.d = d79Var;
-        d79Var.setScaleType(ImageView.ScaleType.FIT_XY);
-        d79Var.setImportantForAccessibility(2);
-        d79Var.setVisibility(8);
-        linearLayout.addView(d79Var, g2i.t(ws7.f2, ws7.f2, 17, 0, 0, 0, 20));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 20.0f);
-        bwe.X(textView, ave.W6, wueVar);
-        dd8.o(textView, 1, null, 2131747703);
-        linearLayout.addView(textView, g2i.r(-2, -2, 17));
-        addView(linearLayout, g2i.c(-2.0f, -2));
-        pm.Y3(textView, false, 2.0f, true, false);
-        pm.Y3(radialProgressView, false, 1.0f, true, false);
-        setOnTouchListener(new n42((byte) 7));
+    static {
+        Pattern.compile("(%[a-fA-F0-9]{0,2}|[^:/?#@!$&'()*+,;=a-zA-Z0-9\\-._~])");
+        c = Pattern.compile("[ \t\r\n]+");
+        d = new kci((byte) 20);
     }
 
-    public final void a(int i, int i2, int i3) {
-        int i4 = i != 0 ? 0 : 8;
-        d79 d79Var = this.d;
-        d79Var.setVisibility(i4);
-        if (i != 0) {
-            d79Var.f(i, i2, i3, null);
-            d79Var.d();
+    public static String a(String str) {
+        if (!a.matcher(str).find()) {
+            return str;
         }
-    }
-
-    public final void b() {
-        pm.Y3(this.b, false, 0.9f, true, true);
-        pm.Y3(this.c, true, 1.0f, true, true);
-    }
-
-    public final void c() {
-        pm.Y3(this.b, true, 0.9f, true, true);
-        pm.Y3(this.c, false, 1.0f, true, true);
-    }
-
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int measuredHeight;
-        int paddingTop;
-        this.e = true;
-        int i5 = i3 - i;
-        int i6 = i4 - i2;
-        int childCount = getChildCount();
-        for (int i7 = 0; i7 < childCount; i7++) {
-            View childAt = getChildAt(i7);
-            if (childAt.getVisibility() != 8) {
-                int measuredWidth = (i5 - childAt.getMeasuredWidth()) / 2;
-                int i8 = this.f;
-                if (i8 == 2) {
-                    measuredHeight = (pm.M(100.0f) - childAt.getMeasuredHeight()) / 2;
-                    paddingTop = getPaddingTop();
-                } else if (i8 == 1) {
-                    measuredHeight = ((i6 / 2) - childAt.getMeasuredHeight()) / 2;
-                    paddingTop = getPaddingTop();
-                } else {
-                    measuredHeight = (i6 - childAt.getMeasuredHeight()) / 2;
-                    paddingTop = getPaddingTop();
-                }
-                int i9 = paddingTop + measuredHeight;
-                childAt.layout(measuredWidth, i9, childAt.getMeasuredWidth() + measuredWidth, childAt.getMeasuredHeight() + i9);
+        Matcher matcher = b.matcher(str);
+        if (!matcher.find()) {
+            return str;
+        }
+        StringBuilder sb = new StringBuilder(str.length() + 16);
+        int i = 0;
+        do {
+            sb.append((CharSequence) str, i, matcher.start());
+            String group = matcher.group();
+            d.getClass();
+            if (group.charAt(0) == '\\') {
+                sb.append((CharSequence) group, 1, group.length());
+            } else {
+                sb.append(qj5.a(group));
             }
+            i = matcher.end();
+        } while (matcher.find());
+        if (i != str.length()) {
+            sb.append((CharSequence) str, i, str.length());
         }
-        this.e = false;
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.e) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    public void setProgressBarColor(int i) {
-        RadialProgressView radialProgressView = this.c;
-        if (qp8.B(radialProgressView)) {
-            radialProgressView.setProgressColor(i);
-        }
-    }
-
-    public void setShowAtCenter(boolean z) {
-        this.f = z ? 1 : 0;
-    }
-
-    public void setShowAtTop(boolean z) {
-        this.f = z ? 2 : 0;
-    }
-
-    public void setText(String str) {
-        this.b.setText(str);
-    }
-
-    public void setTextColor(int i) {
-        TextView textView = this.b;
-        bwe.q(textView);
-        textView.setTextColor(i);
-    }
-
-    public void setTextSize(int i) {
-        this.b.setTextSize(1, i);
-    }
-
-    public void setTopImage(int i) {
-        TextView textView = this.b;
-        if (i == 0) {
-            textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, (Drawable) null, (Drawable) null, (Drawable) null);
-            return;
-        }
-        Drawable mutate = getContext().getResources().getDrawable(i).mutate();
-        if (mutate != null) {
-            bwe.x(this, mutate, ave.W6, this.a, PorterDuff.Mode.MULTIPLY);
-        }
-        textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, mutate, (Drawable) null, (Drawable) null);
-        textView.setCompoundDrawablePadding(pm.M(1.0f));
+        return sb.toString();
     }
 }

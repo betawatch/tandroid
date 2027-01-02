@@ -13,9 +13,9 @@ import android.view.MenuItem;
 import android.view.SubMenu;
 import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class y8 implements vib {
+public final class y8 implements ndb {
     public CharSequence a;
     public CharSequence b;
     public Intent c;
@@ -33,13 +33,13 @@ public final class y8 implements vib {
     public boolean o;
     public int p;
 
-    @Override // vib
-    public final vib a(u57 u57Var) {
+    @Override // ndb
+    public final ndb a(k37 k37Var) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // vib
-    public final u57 b() {
+    @Override // ndb
+    public final k37 b() {
         return null;
     }
 
@@ -80,7 +80,7 @@ public final class y8 implements vib {
         return null;
     }
 
-    @Override // vib, android.view.MenuItem
+    @Override // ndb, android.view.MenuItem
     public final int getAlphabeticModifiers() {
         return this.g;
     }
@@ -90,7 +90,7 @@ public final class y8 implements vib {
         return this.f;
     }
 
-    @Override // vib, android.view.MenuItem
+    @Override // ndb, android.view.MenuItem
     public final CharSequence getContentDescription() {
         return this.j;
     }
@@ -105,12 +105,12 @@ public final class y8 implements vib {
         return this.h;
     }
 
-    @Override // vib, android.view.MenuItem
+    @Override // ndb, android.view.MenuItem
     public final ColorStateList getIconTintList() {
         return this.l;
     }
 
-    @Override // vib, android.view.MenuItem
+    @Override // ndb, android.view.MenuItem
     public final PorterDuff.Mode getIconTintMode() {
         return this.m;
     }
@@ -130,7 +130,7 @@ public final class y8 implements vib {
         return null;
     }
 
-    @Override // vib, android.view.MenuItem
+    @Override // ndb, android.view.MenuItem
     public final int getNumericModifiers() {
         return this.e;
     }
@@ -161,7 +161,7 @@ public final class y8 implements vib {
         return charSequence != null ? charSequence : this.a;
     }
 
-    @Override // vib, android.view.MenuItem
+    @Override // ndb, android.view.MenuItem
     public final CharSequence getTooltipText() {
         return this.k;
     }
@@ -206,7 +206,7 @@ public final class y8 implements vib {
         throw new UnsupportedOperationException();
     }
 
-    @Override // vib, android.view.MenuItem
+    @Override // ndb, android.view.MenuItem
     public final MenuItem setAlphabeticShortcut(char c, int i) {
         this.f = Character.toLowerCase(c);
         this.g = KeyEvent.normalizeMetaState(i);
@@ -225,8 +225,8 @@ public final class y8 implements vib {
         return this;
     }
 
-    @Override // vib, android.view.MenuItem
-    public final vib setContentDescription(CharSequence charSequence) {
+    @Override // ndb, android.view.MenuItem
+    public final ndb setContentDescription(CharSequence charSequence) {
         this.j = charSequence;
         return this;
     }
@@ -244,7 +244,7 @@ public final class y8 implements vib {
         return this;
     }
 
-    @Override // vib, android.view.MenuItem
+    @Override // ndb, android.view.MenuItem
     public final MenuItem setIconTintList(ColorStateList colorStateList) {
         this.l = colorStateList;
         this.n = true;
@@ -252,7 +252,7 @@ public final class y8 implements vib {
         return this;
     }
 
-    @Override // vib, android.view.MenuItem
+    @Override // ndb, android.view.MenuItem
     public final MenuItem setIconTintMode(PorterDuff.Mode mode) {
         this.m = mode;
         this.o = true;
@@ -266,7 +266,7 @@ public final class y8 implements vib {
         return this;
     }
 
-    @Override // vib, android.view.MenuItem
+    @Override // ndb, android.view.MenuItem
     public final MenuItem setNumericShortcut(char c, int i) {
         this.d = c;
         this.e = KeyEvent.normalizeMetaState(i);
@@ -278,7 +278,7 @@ public final class y8 implements vib {
         throw new UnsupportedOperationException();
     }
 
-    @Override // vib, android.view.MenuItem
+    @Override // ndb, android.view.MenuItem
     public final MenuItem setShortcut(char c, char c2, int i, int i2) {
         this.d = c;
         this.e = KeyEvent.normalizeMetaState(i);
@@ -299,8 +299,8 @@ public final class y8 implements vib {
         return this;
     }
 
-    @Override // vib, android.view.MenuItem
-    public final vib setTooltipText(CharSequence charSequence) {
+    @Override // ndb, android.view.MenuItem
+    public final ndb setTooltipText(CharSequence charSequence) {
         this.k = charSequence;
         return this;
     }

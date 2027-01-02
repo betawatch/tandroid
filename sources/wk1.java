@@ -1,47 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class wk1 extends yk1 {
-    public static final wk1 c = new wk1("CharMatcher.any()", (byte) 0);
-    public static final wk1 d = new wk1("CharMatcher.ascii()", (byte) 1);
-    public static final wk1 e = new wk1("CharMatcher.javaIsoControl()", (byte) 2);
-    public static final wk1 f = new wk1("CharMatcher.none()", (byte) 3);
-    public final String a;
-    public final /* synthetic */ byte b;
+public final class wk1 implements Iterator {
+    public final int a;
+    public boolean b;
+    public int c;
 
-    public wk1(String str, byte b) {
-        this.b = b;
-        this.a = str;
+    public wk1(char c, char c2) {
+        this.a = c2;
+        boolean z = mt5.b(c, c2) <= 0;
+        this.b = z;
+        this.c = z ? c : c2;
     }
 
-    @Override // cl1
-    public final boolean b(char c2) {
-        switch (this.b) {
-            case 0:
-                return true;
-            case 1:
-                return c2 <= 127;
-            case 2:
-                return c2 <= 31 || (c2 >= 127 && c2 <= 159);
-            default:
-                return false;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        int i = this.c;
+        if (i != this.a) {
+            this.c = i + 1;
+        } else {
+            if (!this.b) {
+                g65.o();
+                return null;
+            }
+            this.b = false;
         }
+        return Character.valueOf((char) i);
     }
 
-    @Override // yk1, cl1
-    public final cl1 c() {
-        switch (this.b) {
-            case 0:
-                return f;
-            case 3:
-                return c;
-            default:
-                return super.c();
-        }
-    }
-
-    public final String toString() {
-        return this.a;
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

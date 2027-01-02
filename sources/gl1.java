@@ -1,104 +1,155 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.HashMap;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public enum gl1 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF18(new int[]{2, 0}, (Charset) null, "IBM437"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF40(new int[]{1, 3}, StandardCharsets.ISO_8859_1, "ISO-8859-1"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF54(4, "ISO-8859-2"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF68(5, "ISO-8859-3"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF82(6, "ISO-8859-4"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF96(7, "ISO-8859-5"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF115(8, "ISO-8859-6"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF134(9, "ISO-8859-7"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF153(10, "ISO-8859-8"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF172(11, "ISO-8859-9"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF189(12, "ISO-8859-10"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF208(13, "ISO-8859-11", "x-iso-8859-11"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF229(15, "ISO-8859-13"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF248(16, "ISO-8859-14"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF267(17, "ISO-8859-15"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF288(18, "ISO-8859-16"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF307(20, "Shift_JIS"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF326(21, "windows-1250"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF347(22, "windows-1251"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF368(23, "windows-1252"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF387(24, "windows-1256"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF408(25, StandardCharsets.UTF_16BE, "UTF-16BE", "UnicodeBig"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF427(26, StandardCharsets.UTF_8, "UTF-8"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF452(new int[]{27, ws7.z2}, StandardCharsets.US_ASCII, "US-ASCII"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF474(new int[]{28}, (Charset) null, new String[0]),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF497(29, "GB2312", "EUC_CN", "GBK"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF516(30, "EUC-KR");
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public class gl1 extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final TextView c;
+    public final TextView d;
+    public boolean e;
+    public boolean f;
+    public final Drawable h;
+    public final int n;
+    public final ave r;
 
-    public static final HashMap d = new HashMap();
-    public static final HashMap e = new HashMap();
-    public final int[] a;
-    public final Charset b;
-    public final String[] c;
+    public gl1(Context context, ave aveVar) {
+        super(context);
+        this.e = true;
+        new SimpleDateFormat("d MMM yyyy");
+        this.r = aveVar;
+        TextPaint textPaint = new TextPaint();
+        textPaint.setTextSize(14.0f);
+        textPaint.setTypeface(pm.o());
+        int measureText = (int) textPaint.measureText("00 MMM 0000 - 00 MMM 000");
+        this.n = measureText;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        sr2.s(textView, 1, 15.0f);
+        addView(textView, f2i.d(-2, -2.0f, 8388627, 16.0f, 0.0f, measureText, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 15.0f);
+        textView2.setTypeface(Typeface.DEFAULT_BOLD);
+        textView2.setGravity(8388627);
+        addView(textView2, f2i.d(-2, -2.0f, 8388627, 8.0f, 0.0f, 8.0f, 0.0f));
+        TextView textView3 = new TextView(context);
+        this.b = textView3;
+        textView3.setTextSize(1, 13.0f);
+        textView3.setTypeface(pm.o());
+        textView3.setGravity(8388629);
+        addView(textView3, f2i.d(-2, -2.0f, 8388629, 16.0f, 0.0f, 16.0f, 0.0f));
+        TextView textView4 = new TextView(context);
+        this.c = textView4;
+        textView4.setTextSize(1, 13.0f);
+        textView4.setTypeface(pm.o());
+        textView4.setGravity(8388629);
+        addView(textView4, f2i.d(-2, -2.0f, 8388629, 16.0f, 0.0f, 16.0f, 0.0f));
+        textView4.setVisibility(8);
+        textView2.setVisibility(8);
+        textView2.setText(md6.M0(2131742034, null));
+        Drawable drawable = getContext().getDrawable(R.drawable.msg_zoomout_stats);
+        this.h = drawable;
+        textView2.setCompoundDrawablesWithIntrinsicBounds(drawable, (Drawable) null, (Drawable) null, (Drawable) null);
+        textView2.setCompoundDrawablePadding(pm.M(4.0f));
+        textView2.setPadding(pm.M(8.0f), pm.M(4.0f), pm.M(8.0f), pm.M(4.0f));
+        textView2.setBackground(eve.H0(pm.M(3.0f), eve.u0(eve.Ai, aveVar)));
+        textView4.addOnLayoutChangeListener(new fl1(this, (byte) 0));
+        a();
+    }
 
-    static {
-        for (gl1 gl1Var : values()) {
-            for (int i : gl1Var.a) {
-                d.put(Integer.valueOf(i), gl1Var);
-            }
-            e.put(gl1Var.name(), gl1Var);
-            for (String str : gl1Var.c) {
-                e.put(str, gl1Var);
-            }
+    public final void a() {
+        int i = eve.d5;
+        TextView textView = this.a;
+        ave aveVar = this.r;
+        fwe.X(textView, i, aveVar);
+        fwe.X(this.b, i, aveVar);
+        fwe.X(this.c, i, aveVar);
+        int i2 = eve.Oj;
+        fwe.X(this.d, i2, aveVar);
+        fwe.x(this, this.h, i2, aveVar, PorterDuff.Mode.SRC_IN);
+    }
+
+    public final void b(long j, long j2) {
+        String format;
+        boolean z = this.e;
+        TextView textView = this.b;
+        if (!z) {
+            textView.setVisibility(8);
+            this.c.setVisibility(8);
+            return;
         }
-    }
-
-    gl1(int i, String... strArr) {
-        this(new int[]{i}, (Charset) null, strArr);
-    }
-
-    public static gl1 a(Charset charset) {
-        gl1 gl1Var = (gl1) e.get(charset.name());
-        if (gl1Var == null || gl1Var.b != null || Charset.isSupported(gl1Var.name())) {
-            return gl1Var;
+        if (this.f) {
+            j2 += 604800000;
         }
-        return null;
+        if (j2 - j >= 86400000) {
+            format = md6.D0().B0().format(new Date(j)) + " — " + md6.D0().B0().format(new Date(j2));
+        } else {
+            format = md6.D0().B0().format(new Date(j));
+        }
+        textView.setText(format);
+        textView.setVisibility(0);
     }
 
-    gl1(int i, Charset charset, String... strArr) {
-        this(new int[]{i}, charset, strArr);
+    public final void c(boolean z) {
+        this.e = z;
+        TextView textView = this.a;
+        if (z) {
+            textView.setLayoutParams(f2i.d(-2, -2.0f, 8388627, 16.0f, 0.0f, this.n, 0.0f));
+            return;
+        }
+        this.c.setVisibility(8);
+        this.b.setVisibility(8);
+        textView.setLayoutParams(f2i.d(-2, -2.0f, 8388627, 16.0f, 0.0f, 16.0f, 0.0f));
+        textView.requestLayout();
     }
 
-    gl1(int[] iArr, Charset charset, String... strArr) {
-        this.a = iArr;
-        this.b = charset;
-        this.c = strArr;
+    public final void d(long j, boolean z) {
+        b(j, j);
+        TextView textView = this.d;
+        textView.setVisibility(0);
+        TextView textView2 = this.a;
+        if (!z) {
+            textView.setAlpha(1.0f);
+            textView.setTranslationX(0.0f);
+            textView.setTranslationY(0.0f);
+            textView.setScaleX(1.0f);
+            textView.setScaleY(1.0f);
+            textView2.setAlpha(0.0f);
+            return;
+        }
+        textView.setAlpha(0.0f);
+        textView.setScaleX(0.3f);
+        textView.setScaleY(0.3f);
+        textView.setPivotX(0.0f);
+        textView.setPivotY(pm.M(40.0f));
+        textView.animate().alpha(1.0f).scaleY(1.0f).scaleX(1.0f).setDuration(200L).start();
+        textView2.setAlpha(1.0f);
+        textView2.setTranslationX(0.0f);
+        textView2.setTranslationY(0.0f);
+        textView2.setScaleX(1.0f);
+        textView2.setScaleY(1.0f);
+        textView2.setPivotX(0.0f);
+        textView2.setPivotY(0.0f);
+        textView2.animate().alpha(0.0f).scaleY(0.3f).scaleX(0.3f).setDuration(200L).start();
+    }
+
+    public void setTitle(String str) {
+        this.a.setText(str);
+    }
+
+    public void setUseWeekInterval(boolean z) {
+        this.f = z;
     }
 }

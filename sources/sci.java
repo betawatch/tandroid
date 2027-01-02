@@ -1,98 +1,164 @@
 // default package
 
-import android.graphics.Paint;
-import android.os.Build;
-import android.text.TextDirectionHeuristic;
-import android.text.TextDirectionHeuristics;
-import android.text.TextPaint;
-import android.text.method.PasswordTransformationMethod;
-import android.view.ActionMode;
-import android.widget.TextView;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class sci {
-    public static vo8 a(gs gsVar) {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 28) {
-            return new vo8(up.s(gsVar));
+public final class sci {
+    public static final sci f = new sci(0, new int[0], new Object[0], false);
+    public int a;
+    public int[] b;
+    public Object[] c;
+    public int d = -1;
+    public boolean e;
+
+    public sci(int i, int[] iArr, Object[] objArr, boolean z) {
+        this.a = i;
+        this.b = iArr;
+        this.c = objArr;
+        this.e = z;
+    }
+
+    public static sci b() {
+        return new sci(0, new int[8], new Object[8], true);
+    }
+
+    public final void a(int i, Object obj) {
+        if (!this.e) {
+            tag.b();
+            return;
         }
-        TextPaint textPaint = new TextPaint(gsVar.getPaint());
-        TextDirectionHeuristic textDirectionHeuristic = TextDirectionHeuristics.FIRSTSTRONG_LTR;
-        int breakStrategy = gsVar.getBreakStrategy();
-        int hyphenationFrequency = gsVar.getHyphenationFrequency();
-        if (gsVar.getTransformationMethod() instanceof PasswordTransformationMethod) {
-            textDirectionHeuristic = TextDirectionHeuristics.LTR;
-        } else {
-            if (i < 28 || (gsVar.getInputType() & 15) != 3) {
-                boolean z = gsVar.getLayoutDirection() == 1;
-                switch (gsVar.getTextDirection()) {
-                    case 2:
-                        textDirectionHeuristic = TextDirectionHeuristics.ANYRTL_LTR;
-                        break;
-                    case 3:
-                        textDirectionHeuristic = TextDirectionHeuristics.LTR;
-                        break;
-                    case 4:
-                        textDirectionHeuristic = TextDirectionHeuristics.RTL;
-                        break;
-                    case 5:
-                        textDirectionHeuristic = TextDirectionHeuristics.LOCALE;
-                        break;
-                    case 6:
-                        break;
-                    case 7:
-                        textDirectionHeuristic = TextDirectionHeuristics.FIRSTSTRONG_RTL;
-                        break;
-                    default:
-                        if (z) {
-                            textDirectionHeuristic = TextDirectionHeuristics.FIRSTSTRONG_RTL;
-                            break;
-                        }
-                        break;
+        int i2 = this.a;
+        int[] iArr = this.b;
+        if (i2 == iArr.length) {
+            int i3 = i2 + (i2 < 4 ? 8 : i2 >> 1);
+            this.b = Arrays.copyOf(iArr, i3);
+            this.c = Arrays.copyOf(this.c, i3);
+        }
+        int[] iArr2 = this.b;
+        int i4 = this.a;
+        iArr2[i4] = i;
+        this.c[i4] = obj;
+        this.a = i4 + 1;
+    }
+
+    public final void c(cla claVar) {
+        if (this.a != 0) {
+            claVar.getClass();
+            nwh nwhVar = (nwh) claVar.b;
+            for (int i = 0; i < this.a; i++) {
+                int i2 = this.b[i];
+                Object obj = this.c[i];
+                int i3 = i2 >>> 3;
+                int i4 = i2 & 7;
+                if (i4 == 0) {
+                    long longValue = ((Long) obj).longValue();
+                    nwhVar.c(i3, 0);
+                    nwhVar.d(longValue);
+                } else if (i4 == 1) {
+                    long longValue2 = ((Long) obj).longValue();
+                    nwhVar.c(i3, 1);
+                    nwhVar.j(longValue2);
+                } else if (i4 == 2) {
+                    claVar.B(i3, (uvh) obj);
+                } else if (i4 == 3) {
+                    nwhVar.c(i3, 3);
+                    ((sci) obj).c(claVar);
+                    nwhVar.c(i3, 4);
+                } else if (i4 != 5) {
+                    o7f.i(new y2i("Protocol message tag had invalid wire type."));
+                    return;
+                } else {
+                    int intValue = ((Integer) obj).intValue();
+                    nwhVar.c(i3, 5);
+                    nwhVar.l(intValue);
                 }
-            } else {
-                byte directionality = Character.getDirectionality(up.i(ej0.i(gsVar.getTextLocale()))[0].codePointAt(0));
-                textDirectionHeuristic = (directionality == 1 || directionality == 2) ? TextDirectionHeuristics.RTL : TextDirectionHeuristics.LTR;
             }
         }
-        return new vo8(textPaint, textDirectionHeuristic, breakStrategy, hyphenationFrequency);
     }
 
-    public static void b(TextView textView, int i) {
-        if (i < 0) {
-            h58.d();
-            return;
+    public final int d() {
+        int n;
+        int i = this.d;
+        if (i != -1) {
+            return i;
         }
-        if (Build.VERSION.SDK_INT >= 28) {
-            up.A(textView, i);
-            return;
+        int i2 = 0;
+        for (int i3 = 0; i3 < this.a; i3++) {
+            int i4 = this.b[i3];
+            int i5 = i4 >>> 3;
+            int i6 = i4 & 7;
+            if (i6 == 0) {
+                n = nwh.n(i5, ((Long) this.c[i3]).longValue());
+            } else if (i6 == 1) {
+                ((Long) this.c[i3]).getClass();
+                n = nwh.r(i5);
+            } else if (i6 == 2) {
+                n = nwh.i(i5, (uvh) this.c[i3]);
+            } else if (i6 == 3) {
+                i2 = ((sci) this.c[i3]).d() + (nwh.m(i5) << 1) + i2;
+            } else {
+                if (i6 != 5) {
+                    d7a.q(new y2i("Protocol message tag had invalid wire type."));
+                    return 0;
+                }
+                ((Integer) this.c[i3]).getClass();
+                n = nwh.v(i5);
+            }
+            i2 = n + i2;
         }
-        Paint.FontMetricsInt fontMetricsInt = textView.getPaint().getFontMetricsInt();
-        int i2 = textView.getIncludeFontPadding() ? fontMetricsInt.top : fontMetricsInt.ascent;
-        if (i > Math.abs(i2)) {
-            textView.setPadding(textView.getPaddingLeft(), i + i2, textView.getPaddingRight(), textView.getPaddingBottom());
-        }
+        this.d = i2;
+        return i2;
     }
 
-    public static void c(TextView textView, int i) {
-        if (i < 0) {
-            h58.d();
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        Paint.FontMetricsInt fontMetricsInt = textView.getPaint().getFontMetricsInt();
-        int i2 = textView.getIncludeFontPadding() ? fontMetricsInt.bottom : fontMetricsInt.descent;
-        if (i > Math.abs(i2)) {
-            textView.setPadding(textView.getPaddingLeft(), textView.getPaddingTop(), textView.getPaddingRight(), i - i2);
+        if (obj == null || !(obj instanceof sci)) {
+            return false;
         }
+        sci sciVar = (sci) obj;
+        int i = this.a;
+        if (i == sciVar.a) {
+            int[] iArr = this.b;
+            int[] iArr2 = sciVar.b;
+            int i2 = 0;
+            while (true) {
+                if (i2 >= i) {
+                    Object[] objArr = this.c;
+                    Object[] objArr2 = sciVar.c;
+                    int i3 = this.a;
+                    for (int i4 = 0; i4 < i3; i4++) {
+                        if (objArr[i4].equals(objArr2[i4])) {
+                        }
+                    }
+                    return true;
+                }
+                if (iArr[i2] != iArr2[i2]) {
+                    break;
+                }
+                i2++;
+            }
+        }
+        return false;
     }
 
-    public static ActionMode.Callback d(ActionMode.Callback callback) {
-        return (!(callback instanceof vte) || Build.VERSION.SDK_INT < 26) ? callback : ((vte) callback).a;
-    }
-
-    public static ActionMode.Callback e(ActionMode.Callback callback, TextView textView) {
-        int i = Build.VERSION.SDK_INT;
-        return (i < 26 || i > 27 || (callback instanceof vte) || callback == null) ? callback : new vte(callback, textView);
+    public final int hashCode() {
+        int i = this.a;
+        int i2 = (i + 527) * 31;
+        int[] iArr = this.b;
+        int i3 = 17;
+        int i4 = 17;
+        for (int i5 = 0; i5 < i; i5++) {
+            i4 = (i4 * 31) + iArr[i5];
+        }
+        int i6 = (i2 + i4) * 31;
+        Object[] objArr = this.c;
+        int i7 = this.a;
+        for (int i8 = 0; i8 < i7; i8++) {
+            i3 = (i3 * 31) + objArr[i8].hashCode();
+        }
+        return i6 + i3;
     }
 }

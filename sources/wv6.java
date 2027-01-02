@@ -1,669 +1,174 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import com.google.android.gms.common.api.Scope;
+import j$.util.Objects;
+import java.net.Inet6Address;
+import java.net.InetAddress;
+import java.util.Comparator;
+import java.util.Map;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class wv6 implements Runnable {
+public final class wv6 implements Comparator {
+    public static final wv6 b = new wv6((byte) 0);
+    public static final wv6 c = new wv6((byte) 1);
+    public static final wv6 d = new wv6((byte) 2);
+    public static final /* synthetic */ wv6 e = new wv6((byte) 3);
+    public static final /* synthetic */ wv6 f = new wv6((byte) 14);
+    public static final /* synthetic */ wv6 h = new wv6((byte) 15);
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ p99 f;
-    public final /* synthetic */ int h;
-    public final /* synthetic */ int n;
-    public final /* synthetic */ boolean r;
-    public final /* synthetic */ int s;
-    public final /* synthetic */ cw6 w;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public wv6(cw6 cw6Var, int i, long j, int i2, long j2, int i3, p99 p99Var, int i4, int i5, int i6, boolean z, int i7) {
-        this.w = cw6Var;
-        this.a = i;
-        this.b = j;
-        this.c = i2;
-        this.d = j2;
-        this.e = i3;
-        this.f = p99Var;
-        this.h = i4;
-        this.n = i5;
-        this.r = i6;
-        this.s = i7;
+    public wv6(i48 i48Var) {
+        this.a = (byte) 10;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        rnd rndVar;
-        cw6 cw6Var;
-        int i;
-        int i2;
-        int i3;
-        long j;
-        int i4;
-        int i5;
-        int i6;
-        byte b;
-        long j2;
-        ArrayList arrayList;
-        int i7;
-        ArrayList arrayList2;
-        SQLiteDatabase sQLiteDatabase;
-        boolean B;
-        rnd rndVar2;
-        p99 p99Var;
-        long j3;
-        int i8;
-        int i9;
-        long j4;
-        int i10;
-        SQLiteDatabase sQLiteDatabase2;
-        p99 p99Var2;
-        int i11;
-        SQLiteCursor queryFinalized;
-        boolean z;
-        boolean z2;
-        int i12;
-        rnd rndVar3;
-        long j5;
-        ArrayList arrayList3;
-        ArrayList arrayList4;
-        long j6;
-        String str;
-        String str2;
-        int i13;
-        boolean z3;
-        String str3;
-        String str4;
-        String str5;
-        String str6;
-        int i14;
-        SQLiteCursor queryFinalized2;
-        int i15;
-        int i16;
-        SQLiteCursor queryFinalized3;
-        int i17;
-        boolean z4;
-        int i18;
-        int i19;
-        SQLiteCursor queryFinalized4;
-        int i20;
-        int i21;
-        SQLiteCursor queryFinalized5;
-        int i22;
-        SQLiteCursor queryFinalized6;
-        SQLiteCursor sQLiteCursor;
-        int intValue;
-        int i23;
-        wv6 wv6Var = this;
-        byte b2 = wv6Var.a;
-        int i24 = wv6Var.n;
-        long j7 = wv6Var.b;
-        cw6 cw6Var2 = wv6Var.w;
-        long e = cw6Var2.getUserConfig().e();
-        rnd rndVar4 = new rnd();
-        boolean z5 = false;
-        try {
-            ArrayList arrayList5 = new ArrayList();
-            try {
-                arrayList = new ArrayList();
-                i7 = b2 + 1;
-                arrayList2 = arrayList5;
-                sQLiteDatabase = cw6Var2.getMessagesStorage().b;
-                B = nth.B(j7);
-                rndVar2 = rndVar4;
-                p99Var = wv6Var.f;
-                j3 = e;
-                i8 = wv6Var.h;
-                i9 = wv6Var.c;
-                j4 = wv6Var.d;
-                i10 = wv6Var.e;
-            } catch (Exception e2) {
-                e = e2;
-                rndVar = rndVar4;
-            } catch (Throwable th) {
-                th = th;
-                rndVar = rndVar4;
-            }
-        } catch (Exception e3) {
-            e = e3;
-            rndVar = rndVar4;
-            cw6Var = cw6Var2;
-        } catch (Throwable th2) {
-            th = th2;
-            rndVar = rndVar4;
-            cw6Var = cw6Var2;
+    public static String b(TLObject tLObject) {
+        if (!(tLObject instanceof w8d)) {
+            return tLObject instanceof jlb ? ((jlb) tLObject).title : "";
         }
-        try {
-            if (B) {
-                sQLiteDatabase2 = sQLiteDatabase;
-                p99Var2 = p99Var;
-                if (j4 == 0) {
-                    i11 = i9;
-                    if (i8 != 0) {
-                        Locale locale = Locale.US;
-                        queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid, r.random_id FROM media_v4 as m LEFT JOIN randoms_v2 as r ON r.mid = m.mid WHERE m.uid = " + j7 + " AND m.mid > " + i8 + " AND type = " + i10 + " ORDER BY m.mid ASC LIMIT " + i7, new Object[0]);
-                    } else if (i11 != 0) {
-                        Locale locale2 = Locale.US;
-                        queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid, r.random_id FROM media_v4 as m LEFT JOIN randoms_v2 as r ON r.mid = m.mid WHERE m.uid = " + j7 + " AND m.mid < " + i11 + " AND type = " + i10 + " ORDER BY m.mid DESC LIMIT " + i7, new Object[0]);
-                    } else {
-                        Locale locale3 = Locale.US;
-                        queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid, r.random_id FROM media_v4 as m LEFT JOIN randoms_v2 as r ON r.mid = m.mid WHERE m.uid = " + j7 + " AND type = " + i10 + " ORDER BY m.mid ASC LIMIT " + i7, new Object[0]);
-                    }
-                } else if (i8 != 0) {
-                    Locale locale4 = Locale.US;
-                    queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid, r.random_id FROM media_topics as m LEFT JOIN randoms_v2 as r ON r.mid = m.mid WHERE m.uid = " + j7 + " AND m.topic_id = " + j4 + " AND m.mid > " + i8 + " AND type = " + i10 + " ORDER BY m.mid ASC LIMIT " + i7, new Object[0]);
-                    i11 = i9;
-                } else {
-                    if (i9 != 0) {
-                        Locale locale5 = Locale.US;
-                        StringBuilder sb = new StringBuilder("SELECT m.data, m.mid, r.random_id FROM media_topics as m LEFT JOIN randoms_v2 as r ON r.mid = m.mid WHERE m.uid = ");
-                        sb.append(j7);
-                        sb.append(" AND m.topic_id = ");
-                        sb.append(j4);
-                        sb.append(" AND m.mid < ");
-                        i12 = i9;
-                        sb.append(i12);
-                        sb.append(" AND type = ");
-                        sb.append(i10);
-                        sb.append(" ORDER BY m.mid DESC LIMIT ");
-                        sb.append(i7);
-                        queryFinalized = sQLiteDatabase2.queryFinalized(sb.toString(), new Object[0]);
-                    } else {
-                        i12 = i9;
-                        Locale locale6 = Locale.US;
-                        queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid, r.random_id FROM media_topics as m LEFT JOIN randoms_v2 as r ON r.mid = m.mid WHERE m.uid = " + j7 + " AND m.topic_id = " + j4 + " AND type = " + i10 + " ORDER BY m.mid ASC LIMIT " + i7, new Object[0]);
-                    }
-                    i11 = i12;
-                }
-                z = false;
-                z2 = true;
-            } else {
-                if (i9 == 0) {
-                    str = " AND m.topic_id = ";
-                    if (j4 != 0) {
-                        Locale locale7 = Locale.US;
-                        StringBuilder sb2 = new StringBuilder("SELECT start FROM media_holes_topics WHERE uid = ");
-                        sb2.append(j7);
-                        sb2.append(" AND topic_id = ");
-                        sb2.append(j4);
-                        str2 = " AND type = ";
-                        sb2.append(str2);
-                        sb2.append(i10);
-                        sb2.append(" AND start IN (0, 1)");
-                        i13 = i8;
-                        queryFinalized5 = sQLiteDatabase.queryFinalized(sb2.toString(), new Object[0]);
-                        i21 = 0;
-                    } else {
-                        str2 = " AND type = ";
-                        i13 = i8;
-                        Locale locale8 = Locale.US;
-                        i21 = 0;
-                        queryFinalized5 = sQLiteDatabase.queryFinalized("SELECT start FROM media_holes_v2 WHERE uid = " + j7 + str2 + i10 + " AND start IN (0, 1)", new Object[0]);
-                    }
-                    if (!queryFinalized5.next()) {
-                        queryFinalized5.dispose();
-                        if (j4 != 0) {
-                            queryFinalized6 = sQLiteDatabase.queryFinalized("SELECT min(mid) FROM media_topics WHERE uid = " + j7 + " AND topic_id = " + j4 + str2 + i10 + " AND mid > 0", new Object[0]);
-                            i22 = 0;
-                        } else {
-                            i22 = 0;
-                            queryFinalized6 = sQLiteDatabase.queryFinalized("SELECT min(mid) FROM media_v4 WHERE uid = " + j7 + str2 + i10 + " AND mid > 0", new Object[0]);
-                        }
-                        SQLiteCursor sQLiteCursor2 = queryFinalized6;
-                        if (!sQLiteCursor2.next() || (intValue = sQLiteCursor2.intValue(i22)) == 0) {
-                            sQLiteCursor = sQLiteCursor2;
-                        } else {
-                            SQLitePreparedStatement executeFast = j4 != 0 ? sQLiteDatabase.executeFast("REPLACE INTO media_holes_topics VALUES(?, ?, ?, ?, ?)") : sQLiteDatabase.executeFast("REPLACE INTO media_holes_v2 VALUES(?, ?, ?, ?)");
-                            executeFast.requery();
-                            executeFast.bindLong(1, j7);
-                            if (j4 != 0) {
-                                executeFast.bindLong(2, j4);
-                                i23 = 3;
-                            } else {
-                                i23 = 2;
-                            }
-                            executeFast.bindInteger(i23, i10);
-                            sQLiteCursor = sQLiteCursor2;
-                            executeFast.bindInteger(i23 + 1, 0);
-                            executeFast.bindInteger(i23 + 2, intValue);
-                            executeFast.step();
-                            executeFast.dispose();
-                        }
-                        queryFinalized5 = sQLiteCursor;
-                    } else if (queryFinalized5.intValue(i21) == 1) {
-                        z3 = true;
-                        queryFinalized5.dispose();
-                    }
-                    z3 = false;
-                    queryFinalized5.dispose();
-                } else {
-                    str = " AND m.topic_id = ";
-                    str2 = " AND type = ";
-                    i13 = i8;
-                    z3 = false;
-                }
-                if (p99Var != null) {
-                    str3 = "INNER JOIN tag_message_id t ON m.mid = t.mid";
-                    str4 = "t.tag = " + (!TextUtils.isEmpty(p99Var.f) ? p99Var.f.hashCode() : p99Var.g) + " AND";
-                } else {
-                    str3 = "";
-                    str4 = "";
-                }
-                z2 = z3;
-                p99Var2 = p99Var;
-                if (i13 != 0) {
-                    String str7 = str4;
-                    if (j4 != 0) {
-                        Locale locale9 = Locale.US;
-                        StringBuilder sb3 = new StringBuilder("SELECT start, end FROM media_holes_topics WHERE uid = ");
-                        sb3.append(j7);
-                        sb3.append(" AND topic_id = ");
-                        sb3.append(j4);
-                        sb3.append(str2);
-                        sb3.append(i10);
-                        sb3.append(" AND start <= ");
-                        i18 = i13;
-                        sb3.append(i18);
-                        sb3.append(" ORDER BY end DESC LIMIT 1");
-                        queryFinalized4 = sQLiteDatabase.queryFinalized(sb3.toString(), new Object[0]);
-                        i19 = 0;
-                    } else {
-                        i18 = i13;
-                        Locale locale10 = Locale.US;
-                        i19 = 0;
-                        queryFinalized4 = sQLiteDatabase.queryFinalized("SELECT start, end FROM media_holes_v2 WHERE uid = " + j7 + str2 + i10 + " AND start <= " + i18 + " ORDER BY end DESC LIMIT 1", new Object[0]);
-                    }
-                    if (queryFinalized4.next()) {
-                        queryFinalized4.intValue(i19);
-                        i20 = queryFinalized4.intValue(1);
-                    } else {
-                        i20 = 0;
-                    }
-                    queryFinalized4.dispose();
-                    if (j4 != 0) {
-                        if (i20 > 1) {
-                            queryFinalized = sQLiteDatabase.queryFinalized("SELECT m.data, m.mid FROM media_topics m " + str3 + " WHERE " + str7 + " m.uid = " + j7 + str + j4 + " AND +m.mid > 0 AND +m.mid < " + i18 + " AND +m.mid >= " + i20 + " AND m.type = " + i10 + " ORDER BY m.date DESC, m.mid DESC LIMIT " + i7, new Object[0]);
-                            z2 = false;
-                            sQLiteDatabase2 = sQLiteDatabase;
-                        } else {
-                            sQLiteDatabase = sQLiteDatabase;
-                            queryFinalized = sQLiteDatabase.queryFinalized("SELECT m.data, m.mid FROM media_topics m " + str3 + " WHERE " + str7 + " m.uid = " + j7 + str + j4 + " AND +m.mid > 0 AND +m.mid < " + i18 + " AND m.type = " + i10 + " ORDER BY m.date DESC, m.mid DESC LIMIT " + i7, new Object[0]);
-                            sQLiteDatabase2 = sQLiteDatabase;
-                        }
-                    } else if (i20 > 1) {
-                        sQLiteDatabase = sQLiteDatabase;
-                        queryFinalized = sQLiteDatabase.queryFinalized("SELECT m.data, m.mid FROM media_v4 m " + str3 + " WHERE " + str7 + " m.uid = " + j7 + " AND +m.mid > 0 AND +m.mid < " + i18 + " AND +m.mid >= " + i20 + " AND m.type = " + i10 + " ORDER BY m.date DESC, m.mid DESC LIMIT " + i7, new Object[0]);
-                        z2 = false;
-                        sQLiteDatabase2 = sQLiteDatabase;
-                    } else {
-                        sQLiteDatabase = sQLiteDatabase;
-                        queryFinalized = sQLiteDatabase.queryFinalized("SELECT m.data, m.mid FROM media_v4 m " + str3 + " WHERE " + str7 + " m.uid = " + j7 + " AND +m.mid > 0 AND +m.mid < " + i18 + " AND m.type = " + i10 + " ORDER BY m.date DESC, m.mid DESC LIMIT " + i7, new Object[0]);
-                        sQLiteDatabase2 = sQLiteDatabase;
-                    }
-                } else {
-                    String str8 = str4;
-                    if (i9 != 0) {
-                        if (j4 != 0) {
-                            Locale locale11 = Locale.US;
-                            StringBuilder sb4 = new StringBuilder("SELECT start, end FROM media_holes_topics WHERE uid = ");
-                            sb4.append(j7);
-                            sb4.append(" AND topic_id = ");
-                            sb4.append(j4);
-                            sb4.append(str2);
-                            sb4.append(i10);
-                            sb4.append(" AND end >= ");
-                            i15 = i9;
-                            sb4.append(i15);
-                            sb4.append(" ORDER BY end ASC LIMIT 1");
-                            queryFinalized3 = sQLiteDatabase.queryFinalized(sb4.toString(), new Object[0]);
-                            i16 = 0;
-                        } else {
-                            i15 = i9;
-                            Locale locale12 = Locale.US;
-                            i16 = 0;
-                            queryFinalized3 = sQLiteDatabase.queryFinalized("SELECT start, end FROM media_holes_v2 WHERE uid = " + j7 + str2 + i10 + " AND end >= " + i15 + " ORDER BY end ASC LIMIT 1", new Object[0]);
-                        }
-                        if (queryFinalized3.next()) {
-                            i17 = queryFinalized3.intValue(i16);
-                            queryFinalized3.intValue(1);
-                        } else {
-                            i17 = 0;
-                        }
-                        queryFinalized3.dispose();
-                        if (j4 == 0) {
-                            int i25 = i17;
-                            if (i25 > 1) {
-                                sQLiteDatabase2 = sQLiteDatabase;
-                                queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid FROM media_v4 m " + str3 + " WHERE " + str8 + " m.uid = " + j7 + " AND +m.mid > 0 AND +m.mid >= " + i15 + " AND +m.mid <= " + i25 + " AND m.type = " + i10 + " ORDER BY m.date ASC, m.mid ASC LIMIT " + i7, new Object[0]);
-                                i9 = i15;
-                                z4 = true;
-                                z = z4;
-                                i11 = i9;
-                            } else {
-                                sQLiteDatabase2 = sQLiteDatabase;
-                                queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid FROM media_v4 m " + str3 + " WHERE " + str8 + " m.uid = " + j7 + " AND +m.mid > 0 AND +m.mid >= " + i15 + " AND m.type = " + i10 + " ORDER BY m.date ASC, m.mid ASC LIMIT " + i7, new Object[0]);
-                                z2 = true;
-                                i9 = i15;
-                                z4 = true;
-                                z = z4;
-                                i11 = i9;
-                            }
-                        } else if (i17 > 1) {
-                            queryFinalized = sQLiteDatabase.queryFinalized("SELECT m.data, m.mid FROM media_topics m " + str3 + " WHERE " + str8 + " m.uid = " + j7 + str + j4 + " AND +m.mid > 0 AND +m.mid >= " + i15 + " AND +m.mid <= " + i17 + " AND m.type = " + i10 + " ORDER BY m.date ASC, m.mid ASC LIMIT " + i7, new Object[0]);
-                            sQLiteDatabase2 = sQLiteDatabase;
-                            i9 = i15;
-                            z4 = true;
-                            z = z4;
-                            i11 = i9;
-                        } else {
-                            sQLiteDatabase2 = sQLiteDatabase;
-                            queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid FROM media_topics m " + str3 + " WHERE " + str8 + " m.uid = " + j7 + str + j4 + " AND +m.mid > 0 AND +m.mid >= " + i15 + " AND m.type = " + i10 + " ORDER BY m.date ASC, m.mid ASC LIMIT " + i7, new Object[0]);
-                            z2 = true;
-                            i9 = i15;
-                            z4 = true;
-                            z = z4;
-                            i11 = i9;
-                        }
-                    } else {
-                        sQLiteDatabase2 = sQLiteDatabase;
-                        String str9 = str;
-                        if (j4 != 0) {
-                            Locale locale13 = Locale.US;
-                            str5 = " AND m.type = ";
-                            str6 = str9;
-                            queryFinalized2 = sQLiteDatabase2.queryFinalized("SELECT max(end) FROM media_holes_topics WHERE uid = " + j7 + " AND topic_id = " + j4 + str2 + i10, new Object[0]);
-                            i14 = 0;
-                        } else {
-                            str5 = " AND m.type = ";
-                            str6 = str9;
-                            Locale locale14 = Locale.US;
-                            i14 = 0;
-                            queryFinalized2 = sQLiteDatabase2.queryFinalized("SELECT max(end) FROM media_holes_v2 WHERE uid = " + j7 + str2 + i10, new Object[0]);
-                        }
-                        int intValue2 = queryFinalized2.next() ? queryFinalized2.intValue(i14) : 0;
-                        queryFinalized2.dispose();
-                        if (j4 == 0) {
-                            String str10 = str5;
-                            if (intValue2 > 1) {
-                                queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid FROM media_v4 m " + str3 + " WHERE " + str8 + " m.uid = " + j7 + " AND +m.mid >= " + intValue2 + str10 + i10 + " ORDER BY m.date DESC, m.mid DESC LIMIT " + i7, new Object[0]);
-                            } else {
-                                queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid FROM media_v4 m " + str3 + " WHERE " + str8 + " m.uid = " + j7 + " AND +m.mid > 0 AND m.type = " + i10 + " ORDER BY m.date DESC, m.mid DESC LIMIT " + i7, new Object[0]);
-                            }
-                        } else if (intValue2 > 1) {
-                            queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid FROM media_topics m " + str3 + " WHERE " + str8 + " m.uid = " + j7 + str6 + j4 + " AND +m.mid >= " + intValue2 + str5 + i10 + " ORDER BY m.date DESC, m.mid DESC LIMIT " + i7, new Object[0]);
-                        } else {
-                            sQLiteDatabase2 = sQLiteDatabase2;
-                            queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid FROM media_topics m " + str3 + " WHERE " + str8 + " m.uid = " + j7 + str6 + j4 + " AND +m.mid > 0 AND m.type = " + i10 + " ORDER BY m.date DESC, m.mid DESC LIMIT " + i7, new Object[0]);
-                        }
-                    }
-                }
-                z4 = false;
-                z = z4;
-                i11 = i9;
-            }
-            HashSet hashSet = p99Var2 != null ? new HashSet() : null;
-            while (queryFinalized.next()) {
-                try {
-                    NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
-                    if (byteBufferValue != null) {
-                        fac TLdeserialize = fac.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                        j6 = j3;
-                        kvd.b(TLdeserialize, byteBufferValue, j6);
-                        byteBufferValue.reuse();
-                        TLdeserialize.id = queryFinalized.intValue(1);
-                        TLdeserialize.dialog_id = j7;
-                        if (nth.B(j7)) {
-                            TLdeserialize.random_id = queryFinalized.longValue(2);
-                        }
-                        long j8 = TLdeserialize.grouped_id;
-                        if (j8 != 0 && hashSet != null) {
-                            hashSet.add(Long.valueOf(j8));
-                        }
-                        rndVar3 = rndVar2;
-                        try {
-                            ArrayList<fac> arrayList6 = rndVar3.messages;
-                            if (z) {
-                                arrayList6.add(0, TLdeserialize);
-                            } else {
-                                arrayList6.add(TLdeserialize);
-                            }
-                            arrayList3 = arrayList;
-                            arrayList4 = arrayList2;
-                            wi7.d(TLdeserialize, arrayList4, arrayList3, null);
-                        } catch (Exception e4) {
-                            e = e4;
-                            wv6Var = this;
-                            rndVar = rndVar3;
-                            cw6Var = cw6Var2;
-                            i24 = i24;
-                            try {
-                                rndVar.messages.clear();
-                                rndVar.chats.clear();
-                                rndVar.users.clear();
-                                qe4.f(e);
-                                pm.h3(new t85((Object) wv6Var, (Object) wv6Var, i24, (byte) 10));
-                                int i26 = wv6Var.n;
-                                int i27 = wv6Var.s;
-                                j2 = wv6Var.b;
-                                byte b3 = wv6Var.a;
-                                int i28 = wv6Var.h;
-                                int i29 = wv6Var.c;
-                                int i30 = wv6Var.e;
-                                long j9 = wv6Var.d;
-                                i2 = i26;
-                                i3 = wv6Var.r ? 1 : 0;
-                                i = i27;
-                                b = b3;
-                                i6 = i28;
-                                i5 = i29;
-                                i4 = i30;
-                                j = j9;
-                                cw6Var.x1(rndVar, j2, b, i6, i5, i4, j, i3, i2, z5, i);
-                            } catch (Throwable th3) {
-                                th = th3;
-                                pm.h3(new t85((Object) wv6Var, (Object) wv6Var, i24, (byte) 10));
-                                cw6Var.x1(rndVar, wv6Var.b, wv6Var.a, wv6Var.h, wv6Var.c, wv6Var.e, wv6Var.d, wv6Var.r ? 1 : 0, wv6Var.n, false, wv6Var.s);
-                                throw th;
-                            }
-                        } catch (Throwable th4) {
-                            th = th4;
-                            wv6Var = this;
-                            rndVar = rndVar3;
-                            cw6Var = cw6Var2;
-                            i24 = i24;
-                            pm.h3(new t85((Object) wv6Var, (Object) wv6Var, i24, (byte) 10));
-                            cw6Var.x1(rndVar, wv6Var.b, wv6Var.a, wv6Var.h, wv6Var.c, wv6Var.e, wv6Var.d, wv6Var.r ? 1 : 0, wv6Var.n, false, wv6Var.s);
-                            throw th;
-                        }
-                    } else {
-                        arrayList3 = arrayList;
-                        arrayList4 = arrayList2;
-                        rndVar3 = rndVar2;
-                        j6 = j3;
-                    }
-                    rndVar2 = rndVar3;
-                    j3 = j6;
-                    arrayList2 = arrayList4;
-                    arrayList = arrayList3;
-                } catch (Exception e5) {
-                    e = e5;
-                    rndVar3 = rndVar2;
-                    wv6Var = this;
-                    rndVar = rndVar3;
-                    cw6Var = cw6Var2;
-                    i24 = i24;
-                    rndVar.messages.clear();
-                    rndVar.chats.clear();
-                    rndVar.users.clear();
-                    qe4.f(e);
-                    pm.h3(new t85((Object) wv6Var, (Object) wv6Var, i24, (byte) 10));
-                    int i262 = wv6Var.n;
-                    int i272 = wv6Var.s;
-                    j2 = wv6Var.b;
-                    byte b32 = wv6Var.a;
-                    int i282 = wv6Var.h;
-                    int i292 = wv6Var.c;
-                    int i302 = wv6Var.e;
-                    long j92 = wv6Var.d;
-                    i2 = i262;
-                    i3 = wv6Var.r ? 1 : 0;
-                    i = i272;
-                    b = b32;
-                    i6 = i282;
-                    i5 = i292;
-                    i4 = i302;
-                    j = j92;
-                    cw6Var.x1(rndVar, j2, b, i6, i5, i4, j, i3, i2, z5, i);
-                } catch (Throwable th5) {
-                    th = th5;
-                    rndVar3 = rndVar2;
-                    wv6Var = this;
-                    rndVar = rndVar3;
-                    cw6Var = cw6Var2;
-                    i24 = i24;
-                    pm.h3(new t85((Object) wv6Var, (Object) wv6Var, i24, (byte) 10));
-                    cw6Var.x1(rndVar, wv6Var.b, wv6Var.a, wv6Var.h, wv6Var.c, wv6Var.e, wv6Var.d, wv6Var.r ? 1 : 0, wv6Var.n, false, wv6Var.s);
-                    throw th;
-                }
-            }
-            ArrayList arrayList7 = arrayList;
-            ArrayList arrayList8 = arrayList2;
-            rndVar3 = rndVar2;
-            long j10 = j3;
-            queryFinalized.dispose();
-            if (p99Var2 != null && !hashSet.isEmpty()) {
-                Iterator it = hashSet.iterator();
-                while (it.hasNext()) {
-                    Long l = (Long) it.next();
-                    long longValue = l.longValue();
-                    int i31 = 0;
-                    while (true) {
-                        if (i31 >= rndVar3.messages.size()) {
-                            j5 = j7;
-                            i31 = -1;
-                            break;
-                        } else {
-                            j5 = j7;
-                            if (rndVar3.messages.get(i31).grouped_id == longValue) {
-                                break;
-                            }
-                            i31++;
-                            j7 = j5;
-                        }
-                    }
-                    if (i31 < 0) {
-                        j7 = j5;
-                    } else {
-                        SQLiteCursor queryFinalized7 = sQLiteDatabase2.queryFinalized("SELECT data, mid FROM messages_v2 WHERE uid = ? AND group_id = ? ORDER BY mid DESC", Long.valueOf(j5), l);
-                        ArrayList arrayList9 = new ArrayList();
-                        while (queryFinalized7.next()) {
-                            int intValue3 = queryFinalized7.intValue(1);
-                            NativeByteBuffer byteBufferValue2 = queryFinalized7.byteBufferValue(0);
-                            if (byteBufferValue2 != null) {
-                                Iterator it2 = it;
-                                fac TLdeserialize2 = fac.TLdeserialize(byteBufferValue2, byteBufferValue2.readInt32(false), false);
-                                kvd.b(TLdeserialize2, byteBufferValue2, j10);
-                                byteBufferValue2.reuse();
-                                TLdeserialize2.id = intValue3;
-                                long j11 = j5;
-                                TLdeserialize2.dialog_id = j11;
-                                arrayList9.add(TLdeserialize2);
-                                wi7.d(TLdeserialize2, arrayList8, arrayList7, null);
-                                j5 = j11;
-                                it = it2;
-                            }
-                        }
-                        Iterator it3 = it;
-                        long j12 = j5;
-                        if (z) {
-                            Collections.reverse(arrayList9);
-                        }
-                        rndVar3.messages.remove(i31);
-                        rndVar3.messages.addAll(i31, arrayList9);
-                        queryFinalized7.dispose();
-                        j7 = j12;
-                        it = it3;
-                    }
-                }
-            }
-            if (!arrayList8.isEmpty()) {
-                cw6Var2.getMessagesStorage().n0(arrayList8, rndVar3.users);
-            }
-            if (!arrayList7.isEmpty()) {
-                cw6Var2.getMessagesStorage().T(TextUtils.join(",", arrayList7), rndVar3.chats);
-            }
-            if (rndVar3.messages.size() <= b2 || i11 != 0) {
-                z5 = i11 != 0 ? false : z2;
-            } else {
-                rndVar3.messages.remove(r0.size() - 1);
-            }
-            pm.h3(new t85((Object) this, (Object) this, i24, (byte) 10));
-            int i32 = this.n;
-            int i33 = this.s;
-            j2 = this.b;
-            byte b4 = this.a;
-            int i34 = this.h;
-            int i35 = this.c;
-            int i36 = this.e;
-            long j13 = this.d;
-            i2 = i32;
-            i3 = this.r ? 1 : 0;
-            i = i33;
-            i6 = i34;
-            i5 = i35;
-            rndVar = rndVar3;
-            i4 = i36;
-            j = j13;
-            cw6Var = cw6Var2;
-            b = b4;
-        } catch (Exception e6) {
-            e = e6;
-            wv6Var = this;
-            cw6Var = cw6Var2;
-            i24 = i24;
-            rndVar = rndVar2;
-            rndVar.messages.clear();
-            rndVar.chats.clear();
-            rndVar.users.clear();
-            qe4.f(e);
-            pm.h3(new t85((Object) wv6Var, (Object) wv6Var, i24, (byte) 10));
-            int i2622 = wv6Var.n;
-            int i2722 = wv6Var.s;
-            j2 = wv6Var.b;
-            byte b322 = wv6Var.a;
-            int i2822 = wv6Var.h;
-            int i2922 = wv6Var.c;
-            int i3022 = wv6Var.e;
-            long j922 = wv6Var.d;
-            i2 = i2622;
-            i3 = wv6Var.r ? 1 : 0;
-            i = i2722;
-            b = b322;
-            i6 = i2822;
-            i5 = i2922;
-            i4 = i3022;
-            j = j922;
-            cw6Var.x1(rndVar, j2, b, i6, i5, i4, j, i3, i2, z5, i);
-        } catch (Throwable th6) {
-            th = th6;
-            wv6Var = this;
-            cw6Var = cw6Var2;
-            i24 = i24;
-            rndVar = rndVar2;
-            pm.h3(new t85((Object) wv6Var, (Object) wv6Var, i24, (byte) 10));
-            cw6Var.x1(rndVar, wv6Var.b, wv6Var.a, wv6Var.h, wv6Var.c, wv6Var.e, wv6Var.d, wv6Var.r ? 1 : 0, wv6Var.n, false, wv6Var.s);
-            throw th;
+        w8d w8dVar = (w8d) tLObject;
+        return wu2.m(0, w8dVar.first_name, w8dVar.last_name);
+    }
+
+    public final int a(ztc ztcVar) {
+        if (ztcVar instanceof auc) {
+            return 0;
         }
-        cw6Var.x1(rndVar, j2, b, i6, i5, i4, j, i3, i2, z5, i);
+        if (ztcVar instanceof euc) {
+            return 1;
+        }
+        if (ztcVar instanceof fuc) {
+            return 2;
+        }
+        if (ztcVar instanceof guc) {
+            return 3;
+        }
+        if (ztcVar instanceof huc) {
+            return 4;
+        }
+        if (ztcVar instanceof iuc) {
+            return 5;
+        }
+        if (ztcVar instanceof cuc) {
+            return 6;
+        }
+        if (ztcVar instanceof duc) {
+            return 7;
+        }
+        if (ztcVar instanceof buc) {
+            return i48.p1(((buc) ztcVar).field);
+        }
+        return 100;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:54:0x00eb, code lost:
+    
+        if (r5 == null) goto L55;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:56:?, code lost:
+    
+        return -1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:58:?, code lost:
+    
+        return 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:61:0x00f4, code lost:
+    
+        if (r5 != false) goto L54;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // java.util.Comparator
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int compare(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                return ((qx6) obj).d.compareToIgnoreCase(((qx6) obj2).d);
+            case 1:
+                return ((qx6) obj).d.compareToIgnoreCase(((qx6) obj2).d);
+            case 2:
+                return ((qx6) obj).d.compareToIgnoreCase(((qx6) obj2).d);
+            case 3:
+                ((khg) obj2).getClass();
+                ((khg) obj).getClass();
+                return 0;
+            case 4:
+                return ((kl2) obj2).b() - ((kl2) obj).b();
+            case 5:
+                bp3 bp3Var = (bp3) obj;
+                bp3 bp3Var2 = (bp3) obj2;
+                int i = bp3Var.a - bp3Var2.a;
+                return i == 0 ? bp3Var.b - bp3Var2.b : i;
+            case 6:
+                Runnable runnable = (Runnable) obj;
+                Runnable runnable2 = (Runnable) obj2;
+                return (runnable2 instanceof op3 ? ((op3) runnable2).a : 1) - (runnable instanceof op3 ? ((op3) runnable).a : 1);
+            case 7:
+                kv4 kv4Var = (kv4) obj;
+                kv4 kv4Var2 = (kv4) obj2;
+                RecyclerView recyclerView = kv4Var.d;
+                if ((recyclerView == null) == (kv4Var2.d == null)) {
+                    boolean z = kv4Var.a;
+                    if (z == kv4Var2.a) {
+                        int i2 = kv4Var2.b - kv4Var.b;
+                        if (i2 == 0 && (i2 = kv4Var.c - kv4Var2.c) == 0) {
+                            return 0;
+                        }
+                        return i2;
+                    }
+                }
+                break;
+            case 8:
+                return b((TLObject) obj).compareTo(b((TLObject) obj2));
+            case 9:
+                return ((iya) obj).d - ((iya) obj2).d;
+            case 10:
+                int a = a((ztc) obj);
+                int a2 = a((ztc) obj2);
+                if (a < a2) {
+                    return -1;
+                }
+                return a > a2 ? 1 : 0;
+            case 11:
+                InetAddress inetAddress = (InetAddress) obj;
+                if (inetAddress.getClass() != ((InetAddress) obj2).getClass()) {
+                    return inetAddress instanceof Inet6Address ? -1 : 1;
+                }
+                return 0;
+            case 12:
+                return ((zqf) obj).b - ((zqf) obj2).b;
+            case 13:
+                arf arfVar = (arf) ((View) obj).getLayoutParams();
+                arf arfVar2 = (arf) ((View) obj2).getLayoutParams();
+                boolean z2 = arfVar.a;
+                return z2 != arfVar2.a ? z2 ? 1 : -1 : arfVar.e - arfVar2.e;
+            case 14:
+                return ((Scope) obj).b.compareTo(((Scope) obj2).b);
+            case 15:
+                a94 a94Var = (a94) obj2;
+                a94 a94Var2 = (a94) obj;
+                return !a94Var2.a.equals(a94Var.a) ? a94Var2.a.compareTo(a94Var.a) : Long.compare(a94Var2.b(), a94Var.b());
+            case 16:
+                return ((Scope) obj).b.compareTo(((Scope) obj2).b);
+            default:
+                Map.Entry entry = (Map.Entry) obj;
+                Map.Entry entry2 = (Map.Entry) obj2;
+                Objects.requireNonNull(entry);
+                Objects.requireNonNull(entry2);
+                Comparable comparable = (Comparable) entry.getKey();
+                Comparable comparable2 = (Comparable) entry2.getKey();
+                comparable.getClass();
+                comparable2.getClass();
+                return comparable.compareTo(comparable2);
+        }
+    }
+
+    public /* synthetic */ wv6(byte b2) {
+        this.a = b2;
     }
 }

@@ -5,42 +5,37 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class hzd extends TLMethod {
-    public String about;
-    public String first_name;
+    public g6c bot;
+    public boolean deleted;
     private int flags;
-    public String last_name;
+    public cyb recipients;
+    public bib rights;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return s8d.TLdeserialize(inputSerializedData, i, z);
+        return k8d.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "account.updateProfile";
+        return "account.updateConnectedBot";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2018596725);
-        int flag = TLObject.setFlag(this.flags, 1, this.first_name != null);
+        outputSerializedData.writeInt32(1721797758);
+        int flag = TLObject.setFlag(this.flags, 2, this.deleted);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.last_name != null);
+        int flag2 = TLObject.setFlag(flag, 1, this.rights != null);
         this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.about != null);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
+        outputSerializedData.writeInt32(flag2);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.first_name);
+            this.rights.serializeToStream(outputSerializedData);
         }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.last_name);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeString(this.about);
-        }
+        this.bot.serializeToStream(outputSerializedData);
+        this.recipients.serializeToStream(outputSerializedData);
     }
 }

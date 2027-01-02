@@ -1,35 +1,100 @@
 // default package
 
-import android.graphics.RectF;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Collections;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yt1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hc2 b;
-    public final /* synthetic */ RectF c;
+public final class yt1 extends View {
+    public final ArrayList a;
+    public final ArrayList b;
+    public final /* synthetic */ ku1 c;
 
-    public /* synthetic */ yt1(hc2 hc2Var, RectF rectF, byte b) {
-        this.a = b;
-        this.b = hc2Var;
-        this.c = rectF;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yt1(ku1 ku1Var, Context context) {
+        super(context);
+        this.c = ku1Var;
+        this.a = new ArrayList();
+        this.b = new ArrayList();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        RectF rectF = this.c;
-        hc2 hc2Var = this.b;
-        switch (b) {
-            case 0:
-                pm.i3(new yt1(hc2Var, rectF, (byte) 1), 400L);
-                break;
-            default:
-                if (hc2Var.getScrimBlockBounds() == rectF) {
-                    hc2Var.setScrimBlockBounds(null);
-                    break;
-                }
-                break;
+    public final void a() {
+        ArrayList arrayList = this.a;
+        arrayList.clear();
+        ku1 ku1Var = this.c;
+        arrayList.add(ku1Var.d2);
+        arrayList.add(ku1Var.E0);
+        arrayList.add(ku1Var.d0);
+        arrayList.add(ku1Var.d4);
+        arrayList.add(ku1Var.b2);
+        arrayList.add(ku1Var.q3);
+        arrayList.add(ku1Var.e0);
+        arrayList.add(ku1Var.C1);
+        arrayList.add(ku1Var.Y);
+        arrayList.add(ku1Var.k2);
+        arrayList.removeAll(Collections.singleton(null));
+    }
+
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ku1 ku1Var = this.c;
+        ku1Var.Id = true;
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((View) obj).setVisibility(0);
+        }
+        arrayList.clear();
+        ku1Var.Id = false;
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        a();
+        ku1 ku1Var = this.c;
+        ku1Var.Id = true;
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            View view = (View) obj;
+            if (view.getVisibility() == 0) {
+                view.setVisibility(8);
+                this.b.add(view);
+            }
+        }
+        ku1Var.Id = false;
+    }
+
+    @Override // android.view.View
+    public void setTranslationX(float f) {
+        super.setTranslationX(f);
+        a();
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            View view = (View) obj;
+            if (view != null) {
+                view.setTranslationX(f);
+            }
         }
     }
 }

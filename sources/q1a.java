@@ -1,61 +1,87 @@
 // default package
 
-import android.app.Activity;
 import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class q1a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t1a b;
-    public final /* synthetic */ Activity c;
-    public final /* synthetic */ bf d;
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ c8 b;
+    public final /* synthetic */ c8 c;
+    public final /* synthetic */ c8 d;
+    public final /* synthetic */ c8 e;
+    public final /* synthetic */ c8 f;
+    public final /* synthetic */ boolean h;
+    public final /* synthetic */ c8 n;
+    public final /* synthetic */ c8 r;
+    public final /* synthetic */ Object s;
 
-    public /* synthetic */ q1a(t1a t1aVar, Activity activity, bf bfVar, byte b) {
-        this.a = b;
-        this.b = t1aVar;
-        this.c = activity;
-        this.d = bfVar;
+    public /* synthetic */ q1a(c8 c8Var, eva evaVar, c8 c8Var2, c8 c8Var3, c8 c8Var4, c8 c8Var5, boolean z, c8 c8Var6, c8 c8Var7) {
+        this.b = c8Var;
+        this.s = evaVar;
+        this.c = c8Var2;
+        this.d = c8Var3;
+        this.e = c8Var4;
+        this.f = c8Var5;
+        this.h = z;
+        this.n = c8Var6;
+        this.r = c8Var7;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        bf bfVar = this.d;
-        Activity activity = this.c;
-        t1a t1aVar = this.b;
+        c8 c8Var = this.r;
+        c8 c8Var2 = this.n;
+        boolean z = this.h;
+        c8 c8Var3 = this.f;
+        c8 c8Var4 = this.e;
+        c8 c8Var5 = this.d;
+        c8 c8Var6 = this.c;
+        Object obj = this.s;
+        c8 c8Var7 = this.b;
         switch (b) {
             case 0:
-                t1aVar.n = false;
-                if (!activity.isFinishing()) {
-                    try {
-                        bfVar.dismiss();
-                        break;
-                    } catch (Exception e) {
-                        qe4.g(e, true);
-                        return;
-                    }
+                eva evaVar = ((r1a) obj).c.S1;
+                c8Var7.k(md6.M0(evaVar.e ? 2131750075 : 2131750076, null), evaVar.e ? R.drawable.menu_sort_value : R.drawable.menu_sort_date, null);
+                c8Var6.setChecked(TLObject.hasFlag(evaVar.g, 1));
+                c8Var5.setChecked(TLObject.hasFlag(evaVar.g, 2));
+                c8Var4.setChecked(TLObject.hasFlag(evaVar.g, 4));
+                c8Var3.setChecked(TLObject.hasFlag(evaVar.g, 8));
+                if (z) {
+                    c8Var2.setChecked(TLObject.hasFlag(evaVar.g, 256));
+                    c8Var.setChecked(TLObject.hasFlag(evaVar.g, 512));
+                    break;
                 }
                 break;
             default:
-                if (!activity.isFinishing()) {
-                    t1aVar.n = false;
-                    try {
-                        bfVar.dismiss();
-                    } catch (Exception e2) {
-                        qe4.g(e2, true);
-                    }
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-                    String M0 = rf6.M0(R.string.AppName, null);
-                    bf bfVar2 = alertDialog$Builder.a;
-                    bfVar2.V = M0;
-                    bfVar2.X = rf6.M0(2131751673, null);
-                    alertDialog$Builder.j(rf6.M0(2131747363, null), null);
-                    alertDialog$Builder.o().setCanceledOnTouchOutside(true);
+                eva evaVar2 = (eva) obj;
+                if (c8Var7 != null) {
+                    c8Var7.k(md6.M0(evaVar2.e ? 2131750075 : 2131750076, null), evaVar2.e ? R.drawable.menu_sort_value : R.drawable.menu_sort_date, null);
+                }
+                c8Var6.setChecked(TLObject.hasFlag(evaVar2.g, 1));
+                c8Var5.setChecked(TLObject.hasFlag(evaVar2.g, 2));
+                c8Var4.setChecked(TLObject.hasFlag(evaVar2.g, 4));
+                c8Var3.setChecked(TLObject.hasFlag(evaVar2.g, 8));
+                if (z) {
+                    c8Var2.setChecked(TLObject.hasFlag(evaVar2.g, 256));
+                    c8Var.setChecked(TLObject.hasFlag(evaVar2.g, 512));
                     break;
                 }
                 break;
         }
+    }
+
+    public /* synthetic */ q1a(r1a r1aVar, c8 c8Var, c8 c8Var2, c8 c8Var3, c8 c8Var4, c8 c8Var5, boolean z, c8 c8Var6, c8 c8Var7) {
+        this.s = r1aVar;
+        this.b = c8Var;
+        this.c = c8Var2;
+        this.d = c8Var3;
+        this.e = c8Var4;
+        this.f = c8Var5;
+        this.h = z;
+        this.n = c8Var6;
+        this.r = c8Var7;
     }
 }

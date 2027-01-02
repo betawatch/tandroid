@@ -3,23 +3,23 @@ package androidx.car.app.model.signin;
 import androidx.car.app.model.Action;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ProviderSignInMethod implements tna {
+public final class ProviderSignInMethod implements wia {
     private final Action mAction;
 
     public ProviderSignInMethod(Action action) {
         Objects.requireNonNull(action);
         if (action.getType() != 1) {
-            qf6.j("The action must not be a standard action");
+            ld6.l("The action must not be a standard action");
             throw null;
         }
-        wx7 onClickDelegate = action.getOnClickDelegate();
+        gv7 onClickDelegate = action.getOnClickDelegate();
         Objects.requireNonNull(onClickDelegate);
         if (onClickDelegate.isParkedOnly()) {
             this.mAction = action;
         } else {
-            qf6.j("The action must use a ParkedOnlyOnClickListener");
+            ld6.l("The action must use a ParkedOnlyOnClickListener");
             throw null;
         }
     }

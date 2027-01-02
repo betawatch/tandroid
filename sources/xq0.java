@@ -1,144 +1,138 @@
 // default package
 
+import android.app.DownloadManager;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import android.util.Pair;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+import org.json.JSONObject;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final class xq0 extends Drawable {
-    public final ImageView a;
-    public final Paint b;
-    public final RectF c;
-    public final long d;
-    public final Drawable e;
-    public boolean f;
-    public float g;
-    public boolean h;
-    public final un i;
-    public final un j;
-    public final un k;
-    public a79 l;
+public final class xq0 {
+    public static final HashMap g = new HashMap();
+    public static final HashMap h = new HashMap();
+    public final Context a;
+    public final int b;
+    public final long c;
+    public final DownloadManager d;
+    public final ArrayList e = new ArrayList();
+    public wq0 f;
 
-    public xq0(Context context, ImageView imageView) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new RectF();
-        this.h = false;
-        mz mzVar = new mz(this, (byte) 23);
-        t43 t43Var = t43.h;
-        this.i = new un(mzVar, 320L, t43Var, 0);
-        this.j = new un(new mz(this, (byte) 23), 320L, t43Var, 0);
-        this.k = new un(new mz(this, (byte) 23), 320L, t43Var, 0);
-        this.a = imageView;
-        this.d = System.currentTimeMillis();
-        this.e = c50.e(context, R.drawable.search_files_filled);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(pm.M(2.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
+    public xq0(Context context, int i, long j) {
+        this.a = context;
+        this.b = i;
+        this.c = j;
+        this.d = (DownloadManager) context.getSystemService("download");
+        Set<String> stringSet = context.getSharedPreferences("botdownloads_" + i, 0).getStringSet(String.valueOf(j), null);
+        if (stringSet != null) {
+            Iterator<String> it = stringSet.iterator();
+            while (it.hasNext()) {
+                try {
+                    wq0 wq0Var = new wq0(this, new JSONObject(it.next()));
+                    File file = wq0Var.d;
+                    if (file != null && file.exists()) {
+                        this.e.add(wq0Var);
+                    }
+                } catch (Exception e) {
+                    xc4.g(e, true);
+                }
+            }
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        float f;
-        float f2;
-        a79 a79Var;
-        Canvas canvas2 = canvas;
-        Rect bounds = getBounds();
-        int centerX = bounds.centerX();
-        int centerY = bounds.centerY();
-        float e = this.k.e(this.h);
-        float f3 = 0.0f;
-        char c = 2;
-        if (e < 1.0f) {
-            float f4 = 1.0f - e;
-            float f5 = (0.4f * f4) + 0.6f;
-            canvas2.save();
-            float f6 = centerX;
-            float f7 = centerY;
-            canvas2.scale(f5, f5, f6, f7);
-            Drawable drawable = this.e;
-            drawable.setBounds(vp1.z(2, centerX, drawable), vp1.y(2, centerY, drawable), vp1.w(2, centerX, drawable), vp1.j(2, centerY, drawable));
-            drawable.setAlpha((int) (f4 * 255.0f));
-            drawable.draw(canvas2);
-            float M = pm.M(14.0f);
-            int q1 = ave.q1(0.2f * f4, -1);
-            Paint paint = this.b;
-            paint.setColor(q1);
-            canvas2.drawCircle(f6, f7, M, paint);
-            float f8 = f4 * 1.0f;
-            paint.setColor(ave.q1(f8, -1));
-            float f9 = f6 - M;
-            f2 = 255.0f;
-            float f10 = f7 - M;
-            float f11 = f6 + M;
-            float f12 = f7 + M;
-            RectF rectF = this.c;
-            rectF.set(f9, f10, f11, f12);
-            float e2 = this.i.e(this.f);
-            paint.setColor(ave.q1((1.0f - e2) * f4 * 0.15f, -1));
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = this.d;
-            canvas2.drawArc(rectF, (-(((((currentTimeMillis - j) % 600) / 600.0f) - 1.0f) * 360.0f)) - 90.0f, -90.0f, false, paint);
-            float currentTimeMillis2 = ((System.currentTimeMillis() - j) * 0.45f) % 5400.0f;
-            float max = Math.max(0.0f, ((1520.0f * currentTimeMillis2) / 5400.0f) - 20.0f);
-            int i = 0;
-            while (i < 4) {
-                pa4 pa4Var = mi2.h;
-                float f13 = f3;
-                pa4Var.getInterpolation((currentTimeMillis2 - (i * 1350)) / 667.0f);
-                max += pa4Var.getInterpolation((currentTimeMillis2 - (r10 + 667)) / 667.0f) * 250.0f;
-                i++;
-                f3 = f13;
-                c = c;
-            }
-            f = f3;
-            paint.setColor(ave.q1(f8, -1));
-            canvas2 = canvas;
-            canvas2.drawArc(rectF, (-90.0f) - max, Math.max(0.02f, this.j.f(false, this.g)) * (-360.0f) * e2, false, paint);
-            invalidateSelf();
-            canvas2.restore();
-        } else {
-            f = 0.0f;
-            f2 = 255.0f;
-        }
-        if (e <= f || (a79Var = this.l) == null) {
+    public static void a() {
+        Context context = a.b;
+        if (context == null) {
             return;
         }
-        int i2 = a79Var.b / 2;
-        int i3 = a79Var.c / 2;
-        a79Var.setBounds(centerX - i2, centerY - i3, i2 + centerX, i3 + centerY);
-        this.l.setAlpha((int) (e * f2));
-        this.l.draw(canvas2);
+        for (int i = 0; i < 4; i++) {
+            context.getSharedPreferences("botdownloads_" + i, 0).edit().clear().apply();
+        }
+        g.clear();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return pm.M(40.0f);
+    public static xq0 c(Context context, int i, long j) {
+        Pair pair = new Pair(Integer.valueOf(i), Long.valueOf(j));
+        HashMap hashMap = g;
+        xq0 xq0Var = (xq0) hashMap.get(pair);
+        if (xq0Var != null) {
+            return xq0Var;
+        }
+        xq0 xq0Var2 = new xq0(context, i, j);
+        hashMap.put(pair, xq0Var2);
+        return xq0Var2;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return pm.M(40.0f);
+    public final void b(String str, String str2) {
+        wq0 d = d(str);
+        if (d != null) {
+            this.f = d;
+            d.k = true;
+            e();
+        } else {
+            wq0 wq0Var = new wq0(this, str, str2);
+            this.f = wq0Var;
+            wq0Var.l = false;
+            this.e.add(wq0Var);
+            f();
+            e();
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    public final wq0 d(String str) {
+        ArrayList arrayList = this.e;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            wq0 wq0Var = (wq0) obj;
+            if (TextUtils.equals(wq0Var.b, str) && wq0Var.h) {
+                return wq0Var;
+            }
+        }
+        return null;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
+    public final void e() {
+        jq7.f(this.b).k(jq7.Q3, new Object[0]);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void f() {
+        int i = 0;
+        SharedPreferences.Editor edit = this.a.getSharedPreferences("botdownloads_" + this.b, 0).edit();
+        edit.clear();
+        HashSet hashSet = new HashSet();
+        ArrayList arrayList = this.e;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            wq0 wq0Var = (wq0) obj;
+            wq0Var.getClass();
+            JSONObject jSONObject = new JSONObject();
+            try {
+                jSONObject.put("url", wq0Var.b);
+                jSONObject.put("file_name", wq0Var.c);
+                jSONObject.put("size", wq0Var.g);
+                File file = wq0Var.d;
+                jSONObject.put("path", file == null ? null : file.getAbsolutePath());
+                jSONObject.put("done", wq0Var.h);
+                jSONObject.put("mime", wq0Var.e);
+            } catch (Exception e) {
+                xc4.g(e, true);
+            }
+            hashSet.add(jSONObject.toString());
+        }
+        edit.putStringSet(String.valueOf(this.c), hashSet);
+        edit.apply();
     }
 }

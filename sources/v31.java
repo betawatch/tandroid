@@ -1,119 +1,78 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public class v31 extends View {
-    public final Paint a;
-    public long b;
-    public int c;
-    public String d;
-    public int e;
-    public StaticLayout f;
-    public StaticLayout h;
-    public int n;
-    public float r;
-    public final TextPaint s;
-    public long w;
-    public final RectF x;
+public final class v31 extends t21 {
+    public final ce0 a;
+    public final x76 b;
+    public final x76 c;
+    public final LinearLayout d;
 
-    public v31(Context context, wue wueVar) {
-        super(context);
-        this.r = 1.0f;
-        this.x = new RectF();
-        TextPaint textPaint = new TextPaint(1);
-        this.s = textPaint;
-        textPaint.setTextSize(pm.M(12.0f));
-        textPaint.setTypeface(pm.r1("fonts/num.otf"));
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(pm.M(2.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        setColor(ave.u0(ave.qj, wueVar));
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int ceil = this.b > 0 ? (int) Math.ceil(r2 / 1000.0f) : 0;
-        float M = pm.M(1.0f);
-        float M2 = pm.M(1.0f);
-        float measuredWidth = getMeasuredWidth() - pm.M(1.0f);
-        float measuredHeight = getMeasuredHeight() - pm.M(1.0f);
-        RectF rectF = this.x;
-        rectF.set(M, M2, measuredWidth, measuredHeight);
-        int i = this.c;
-        TextPaint textPaint = this.s;
-        if (i != ceil) {
-            this.c = ceil;
-            this.d = String.valueOf(Math.max(0, ceil));
-            StaticLayout staticLayout = this.f;
-            if (staticLayout != null) {
-                this.h = staticLayout;
-                this.r = 0.0f;
-                this.n = this.e;
-            }
-            this.e = (int) Math.ceil(textPaint.measureText(r2));
-            this.f = new StaticLayout(this.d, textPaint, ConnectionsManager.DEFAULT_DATACENTER_ID, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        }
-        float f = this.r;
-        if (f < 1.0f) {
-            float f2 = f + 0.10666667f;
-            this.r = f2;
-            if (f2 > 1.0f) {
-                this.r = 1.0f;
-            } else {
-                invalidate();
-            }
-        }
-        int alpha = textPaint.getAlpha();
-        if (this.h != null) {
-            float f3 = this.r;
-            if (f3 < 1.0f) {
-                textPaint.setAlpha((int) ((1.0f - f3) * alpha));
-                canvas.save();
-                canvas.translate(rectF.centerX() - (this.n / 2.0f), ((pm.M(10.0f) * this.r) + (rectF.centerY() - (this.h.getHeight() / 2.0f))) - pm.M(0.5f));
-                this.h.draw(canvas);
-                textPaint.setAlpha(alpha);
-                canvas.restore();
-            }
-        }
-        if (this.f != null) {
-            float f4 = this.r;
-            if (f4 != 1.0f) {
-                textPaint.setAlpha((int) (alpha * f4));
-            }
-            canvas.save();
-            canvas.translate(rectF.centerX() - (this.e / 2.0f), dd8.u(1.0f, this.r, pm.M(10.0f), rectF.centerY() - (this.f.getHeight() / 2.0f)) - pm.M(0.5f));
-            this.f.draw(canvas);
-            if (this.r != 1.0f) {
-                textPaint.setAlpha(alpha);
-            }
-            canvas.restore();
-        }
-        canvas.drawArc(rectF, -90.0f, (Math.max(0L, this.b) / 5000.0f) * (-360.0f), false, this.a);
-        if (this.w != 0) {
-            long currentTimeMillis = System.currentTimeMillis();
-            this.b -= currentTimeMillis - this.w;
-            this.w = currentTimeMillis;
+    public v31(ave aveVar, Context context, boolean z) {
+        super(context, aveVar);
+        kk kkVar;
+        ce0 ce0Var = new ce0(context, false);
+        this.a = ce0Var;
+        ce0Var.setStyle(11);
+        ce0Var.setAvatarsTextSize(pm.M(18.0f));
+        addView(ce0Var, f2i.i(56.0f, 48.0f, 8388627, 12.0f, 0.0f, 0.0f, 0.0f));
+        if (z) {
+            LinearLayout linearLayout = new LinearLayout(getContext());
+            this.d = linearLayout;
+            linearLayout.setOrientation(1);
+            addView(linearLayout, f2i.i(-1.0f, -2.0f, 8388627, 76.0f, 6.0f, 12.0f, 6.0f));
+            kk kkVar2 = new kk(context, null, (byte) 4);
+            this.b = kkVar2;
+            jq7.i(kkVar2);
+            Typeface typeface = Typeface.SANS_SERIF;
+            kkVar2.setTypeface(typeface);
+            kkVar2.setTextSize(1, 14.0f);
+            kkVar2.setTypeface(pm.o());
+            TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+            kkVar2.setEllipsize(truncateAt);
+            kkVar2.setMaxLines(1);
+            linearLayout.addView(kkVar2);
+            x76 x76Var = new x76(context, null);
+            this.c = x76Var;
+            x76Var.setTypeface(typeface);
+            x76Var.setTextSize(1, 12.0f);
+            x76Var.setEllipsize(truncateAt);
+            x76Var.setSingleLine(false);
+            x76Var.setMaxLines(3);
+            fwe.G(x76Var, eve.pj, aveVar);
+            linearLayout.addView(x76Var, f2i.t(-2, -2, 0, 0, 0, 0, 0));
+            kkVar = kkVar2;
         } else {
-            this.w = System.currentTimeMillis();
+            kkVar = new kk(context, null, (byte) 3);
+            this.b = kkVar;
+            jq7.i(kkVar);
+            kkVar.setTypeface(Typeface.SANS_SERIF);
+            kkVar.setTextSize(1, 15.0f);
+            kkVar.setEllipsize(TextUtils.TruncateAt.END);
+            kkVar.setPadding(0, pm.M(8.0f), 0, pm.M(8.0f));
+            kkVar.setGravity(md6.a0 ? 5 : 3);
+            addView(kkVar, f2i.i(-2.0f, -2.0f, 8388627, 70.0f, 0.0f, 12.0f, 0.0f));
         }
-        invalidate();
+        fwe.G(kkVar, eve.pj, aveVar);
+        setTextColor(getThemedColor(eve.qj));
+        setBackground(getThemedColor(eve.oj));
     }
 
-    public void setColor(int i) {
-        this.s.setColor(i);
-        this.a.setColor(i);
+    @Override // c31
+    public CharSequence getAccessibilityText() {
+        return this.b.getText();
+    }
+
+    public void setTextColor(int i) {
+        this.b.setTextColor(i);
+        x76 x76Var = this.c;
+        if (x76Var != null) {
+            x76Var.setTextColor(i);
+        }
     }
 }

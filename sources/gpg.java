@@ -1,129 +1,70 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Bundle;
-import android.os.Looper;
-import android.os.Message;
-import android.text.TextUtils;
-import android.util.Log;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class gpg extends od9 {
-    public final /* synthetic */ bi0 a;
+public final class gpg extends wqg {
+    public final /* synthetic */ byte r;
+    public final /* synthetic */ double s;
+    public final /* synthetic */ pa9 t;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gpg(bi0 bi0Var, Looper looper) {
-        super(looper, (byte) 4);
-        this.a = bi0Var;
+    public /* synthetic */ gpg(pa9 pa9Var, double d, byte b) {
+        super(pa9Var, false);
+        this.r = b;
+        this.t = pa9Var;
+        this.s = d;
     }
 
-    @Override // android.os.Handler
-    public final void handleMessage(Message message) {
-        Boolean bool;
-        iig iigVar;
-        bi0 bi0Var = this.a;
-        int i = bi0Var.C.get();
-        int i2 = message.arg1;
-        int i3 = message.what;
-        if (i != i2) {
-            if ((i3 == 2 || i3 == 1 || i3 == 7) && (iigVar = (iig) message.obj) != null) {
-                iigVar.c();
+    @Override // wqg
+    public final void n() {
+        byte b = this.r;
+        double d = this.s;
+        pa9 pa9Var = this.t;
+        switch (b) {
+            case 0:
+                lmg lmgVar = pa9Var.c;
+                smg o = o();
+                lmgVar.getClass();
+                if (Double.isInfinite(d) || Double.isNaN(d)) {
+                    throw new IllegalArgumentException("Volume cannot be " + d);
+                }
+                JSONObject jSONObject = new JSONObject();
+                long l = lmgVar.l();
+                try {
+                    jSONObject.put("requestId", l);
+                    jSONObject.put(TeXSymbolParser.TYPE_ATTR, "SET_VOLUME");
+                    jSONObject.put("mediaSessionId", lmgVar.p());
+                    JSONObject jSONObject2 = new JSONObject();
+                    jSONObject2.put("level", d);
+                    jSONObject.put("volume", jSONObject2);
+                } catch (JSONException unused) {
+                }
+                lmgVar.n(l, jSONObject.toString());
+                lmgVar.n.a(l, o);
                 return;
-            }
-            return;
-        }
-        if ((i3 == 1 || i3 == 7 || i3 == 4 || i3 == 5) && !bi0Var.r()) {
-            iig iigVar2 = (iig) message.obj;
-            if (iigVar2 != null) {
-                iigVar2.c();
+            default:
+                lmg lmgVar2 = pa9Var.c;
+                smg o2 = o();
+                if (lmgVar2.f == null) {
+                    throw new amg();
+                }
+                JSONObject jSONObject3 = new JSONObject();
+                long l2 = lmgVar2.l();
+                try {
+                    jSONObject3.put("requestId", l2);
+                    jSONObject3.put(TeXSymbolParser.TYPE_ATTR, "SET_PLAYBACK_RATE");
+                    jSONObject3.put("playbackRate", d);
+                    c7i.i(lmgVar2.f, "mediaStatus should not be null");
+                    jSONObject3.put("mediaSessionId", lmgVar2.f.b);
+                } catch (JSONException unused2) {
+                }
+                lmgVar2.n(l2, jSONObject3.toString());
+                lmgVar2.u.a(l2, o2);
                 return;
-            }
-            return;
         }
-        int i4 = message.what;
-        if (i4 == 4) {
-            bi0Var.z = new gt2(message.arg2, null, null);
-            if (!bi0Var.A) {
-                TextUtils.isEmpty(bi0Var.l());
-            }
-            gt2 gt2Var = bi0Var.z;
-            if (gt2Var == null) {
-                gt2Var = new gt2(8, null, null);
-            }
-            bi0Var.o.a(gt2Var);
-            bi0Var.s(gt2Var);
-            return;
-        }
-        if (i4 == 5) {
-            gt2 gt2Var2 = bi0Var.z;
-            if (gt2Var2 == null) {
-                gt2Var2 = new gt2(8, null, null);
-            }
-            bi0Var.o.a(gt2Var2);
-            bi0Var.s(gt2Var2);
-            return;
-        }
-        if (i4 == 3) {
-            Object obj = message.obj;
-            gt2 gt2Var3 = new gt2(message.arg2, obj instanceof PendingIntent ? (PendingIntent) obj : null, null);
-            bi0Var.o.a(gt2Var3);
-            bi0Var.s(gt2Var3);
-            return;
-        }
-        if (i4 == 6) {
-            bi0Var.A(5, null);
-            w6b w6bVar = bi0Var.t;
-            if (w6bVar != null) {
-                ((c55) w6bVar.b).onConnectionSuspended(message.arg2);
-            }
-            bi0Var.t(message.arg2);
-            bi0Var.y(5, 1, null);
-            return;
-        }
-        if (i4 == 2 && !bi0Var.q()) {
-            iig iigVar3 = (iig) message.obj;
-            if (iigVar3 != null) {
-                iigVar3.c();
-                return;
-            }
-            return;
-        }
-        int i5 = message.what;
-        if (i5 != 2 && i5 != 1 && i5 != 7) {
-            StringBuilder sb = new StringBuilder(String.valueOf(i5).length() + 34);
-            sb.append("Don't know how to handle message: ");
-            sb.append(i5);
-            Log.wtf("GmsClient", sb.toString(), new Exception());
-            return;
-        }
-        iig iigVar4 = (iig) message.obj;
-        synchronized (iigVar4) {
-            bool = iigVar4.a;
-            if (iigVar4.b) {
-                String obj2 = iigVar4.toString();
-                StringBuilder sb2 = new StringBuilder(obj2.length() + 47);
-                sb2.append("Callback proxy ");
-                sb2.append(obj2);
-                sb2.append(" being reused. This is not safe.");
-                Log.w("GmsClient", sb2.toString());
-            }
-        }
-        if (bool != null) {
-            bi0 bi0Var2 = iigVar4.f;
-            int i6 = iigVar4.d;
-            if (i6 != 0) {
-                bi0Var2.A(1, null);
-                Bundle bundle = iigVar4.e;
-                iigVar4.b(new gt2(i6, bundle != null ? (PendingIntent) bundle.getParcelable("pendingIntent") : null, null));
-            } else if (!iigVar4.a()) {
-                bi0Var2.A(1, null);
-                iigVar4.b(new gt2(8, null, null));
-            }
-        }
-        synchronized (iigVar4) {
-            iigVar4.b = true;
-        }
-        iigVar4.c();
     }
 }

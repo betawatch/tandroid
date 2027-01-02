@@ -1,145 +1,215 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import org.telegram.messenger.ImageReceiver;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class z89 extends wf0 {
-    public final /* synthetic */ byte K;
-    public final /* synthetic */ a99 L;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class z89 {
+    public static final List u = Collections.EMPTY_LIST;
+    public final View a;
+    public WeakReference b;
+    public int l;
+    public RecyclerView t;
+    public int c = -1;
+    public int d = -1;
+    public long e = -1;
+    public int f = -1;
+    public int g = -1;
+    public int h = -1;
+    public int i = -1;
+    public z89 j = null;
+    public z89 k = null;
+    public ArrayList m = null;
+    public List n = null;
+    public int o = 0;
+    public bh2 p = null;
+    public boolean q = false;
+    public int r = 0;
+    public int s = -1;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ z89(a99 a99Var, Context context, byte b) {
-        super(context);
-        this.K = b;
-        this.L = a99Var;
-    }
-
-    @Override // wf0
-    public final ImageReceiver d() {
-        switch (this.K) {
-            case 0:
-                return new y89(this, (byte) 0);
-            case 1:
-                return new y89(this, (byte) 1);
-            default:
-                return super.d();
+    public z89(View view) {
+        if (view != null) {
+            this.a = view;
+        } else {
+            ld6.l("itemView may not be null");
+            throw null;
         }
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.K) {
-            case 0:
-                a99 a99Var = this.L;
-                z89 z89Var = a99Var.b;
-                super.dispatchDraw(canvas);
-                if (this.a.x() != null && !a99Var.I) {
-                    this.a.x().start();
-                }
-                if (a99Var.s && !a99Var.w && this.a.x() != null && this.a.x().w() && z89Var.a.x() != null && z89Var.a.x().q()) {
-                    a99Var.w = true;
-                    z89Var.a.x().J(0, false, true);
-                    z89Var.setVisibility(0);
-                    Runnable runnable = a99Var.T.T0;
-                    if (runnable != null) {
-                        runnable.run();
-                    }
-                    pm.h3(new nv8(this, (byte) 17));
-                }
-                invalidate();
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
+    public final void a(int i) {
+        this.l |= i;
+    }
+
+    public final int b() {
+        RecyclerView recyclerView = this.t;
+        if (recyclerView == null) {
+            return -1;
+        }
+        return recyclerView.Q(this);
+    }
+
+    public final int c() {
+        int i = this.g;
+        return i == -1 ? this.c : i;
+    }
+
+    public final List d() {
+        ArrayList arrayList;
+        return ((this.l & 1024) != 0 || (arrayList = this.m) == null || arrayList.size() == 0) ? u : this.n;
+    }
+
+    public final boolean e(int i) {
+        return (this.l & i) != 0;
+    }
+
+    public final boolean f() {
+        View view = this.a;
+        return (view.getParent() == null || view.getParent() == this.t) ? false : true;
+    }
+
+    public final boolean g() {
+        return (this.l & 1) != 0;
+    }
+
+    public final boolean h() {
+        return (this.l & 4) != 0;
+    }
+
+    public final boolean i() {
+        if ((this.l & 16) != 0) {
+            return false;
+        }
+        WeakHashMap weakHashMap = eqf.a;
+        return !this.a.hasTransientState();
+    }
+
+    public final boolean j() {
+        return (this.l & 8) != 0;
+    }
+
+    public final boolean k() {
+        return this.p != null;
+    }
+
+    public final boolean l() {
+        return (this.l & 256) != 0;
+    }
+
+    public final boolean m() {
+        return (this.l & 2) != 0;
+    }
+
+    public final void n(int i, boolean z) {
+        if (this.d == -1) {
+            this.d = this.c;
+        }
+        int i2 = this.g;
+        if (i2 == -1) {
+            i2 = this.c;
+            this.g = i2;
+        }
+        if (z) {
+            this.g = i2 + i;
+        }
+        this.c += i;
+        View view = this.a;
+        if (view.getLayoutParams() != null) {
+            ((l89) view.getLayoutParams()).c = true;
         }
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        byte b = this.K;
-        a99 a99Var = this.L;
-        switch (b) {
-            case 0:
-                c99 c99Var = a99Var.T;
-                if (!cm5.c(this, c99Var)) {
-                    super.invalidate();
-                    c99Var.invalidate();
-                    break;
-                }
-                break;
-            case 1:
-                if (!cm5.c(this)) {
-                    super.invalidate();
-                    break;
-                }
-                break;
-            default:
-                super.invalidate();
-                a99Var.T.invalidate();
-                break;
+    public final void o() {
+        this.l = 0;
+        int i = this.c;
+        if (i != -1) {
+            this.h = i;
+        }
+        this.c = -1;
+        this.d = -1;
+        this.e = -1L;
+        this.g = -1;
+        this.o = 0;
+        this.j = null;
+        this.k = null;
+        ArrayList arrayList = this.m;
+        if (arrayList != null) {
+            arrayList.clear();
+        }
+        this.l &= -1025;
+        this.r = 0;
+        this.s = -1;
+        RecyclerView.p(this);
+    }
+
+    public final void p(int i, int i2) {
+        this.l = (this.l & (~i2)) | (i & i2);
+    }
+
+    public final void q(boolean z) {
+        int i = this.o;
+        int i2 = z ? i - 1 : i + 1;
+        this.o = i2;
+        if (i2 < 0) {
+            this.o = 0;
+            boolean z2 = i21.a;
+            o7f.f(this, "isRecyclable decremented below 0: unmatched pair of setIsRecyable() calls for ");
+        } else if (z) {
+            if (i2 == 0) {
+                this.l &= -17;
+            }
+        } else if (i2 == 1) {
+            this.l |= 16;
         }
     }
 
-    @Override // wf0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.K) {
-            case 1:
-                this.L.a();
-                super.onDraw(canvas);
-                break;
-            case 2:
-                en enVar = this.e;
-                ImageReceiver imageReceiver = enVar != null ? enVar.k : this.a;
-                if (imageReceiver != null && imageReceiver.x() != null) {
-                    imageReceiver.x().start();
-                }
-                super.onDraw(canvas);
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
-        }
+    public final boolean r() {
+        return (this.l & 128) != 0;
     }
 
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        switch (this.K) {
-            case 0:
-                if (!cm5.c(this)) {
-                    super.invalidate(i, i2, i3, i4);
-                    break;
-                }
-                break;
-            case 1:
-                if (!cm5.c(this)) {
-                    super.invalidate(i, i2, i3, i4);
-                    break;
-                }
-                break;
-            default:
-                super.invalidate(i, i2, i3, i4);
-                break;
-        }
+    public final boolean s() {
+        return (this.l & 32) != 0;
     }
 
-    @Override // android.view.View
-    public final void invalidate(Rect rect) {
-        switch (this.K) {
-            case 0:
-                c99 c99Var = this.L.T;
-                if (!cm5.c(this, c99Var)) {
-                    super.invalidate(rect);
-                    c99Var.invalidate();
-                    break;
-                }
-                break;
-            default:
-                super.invalidate(rect);
-                break;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("ViewHolder{" + Integer.toHexString(hashCode()) + " position=" + this.c + " id=" + this.e + ", oldPos=" + this.d + ", pLpos:" + this.g);
+        if (k()) {
+            sb.append(" scrap ");
+            sb.append(this.q ? "[changeScrap]" : "[attachedScrap]");
         }
+        if (h()) {
+            sb.append(" invalid");
+        }
+        if (!g()) {
+            sb.append(" unbound");
+        }
+        if ((this.l & 2) != 0) {
+            sb.append(" update");
+        }
+        if (j()) {
+            sb.append(" removed");
+        }
+        if (r()) {
+            sb.append(" ignored");
+        }
+        if (l()) {
+            sb.append(" tmpDetached");
+        }
+        if (!i()) {
+            sb.append(" not recyclable(" + this.o + ")");
+        }
+        if ((this.l & 512) != 0 || h()) {
+            sb.append(" undefined adapter position");
+        }
+        if (this.a.getParent() == null) {
+            sb.append(" no parent");
+        }
+        sb.append("}");
+        return sb.toString();
     }
 }

@@ -1,23 +1,22 @@
 // default package
 
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract class inh {
-    public static rkh a(int i) {
-        if (i == 0) {
-            return rkh.b;
+    public static void a(Object obj, Object obj2) {
+        if (obj == null) {
+            throw new NullPointerException("null key in entry: null=" + obj2);
         }
-        if (i == 1) {
-            return rkh.c;
+        if (obj2 != null) {
+            return;
         }
-        if (i == 2) {
-            return rkh.d;
+        throw new NullPointerException("null value in entry: " + obj + "=null");
+    }
+
+    public static void b(int i, String str) {
+        if (i >= 0) {
+            return;
         }
-        if (i == 3) {
-            return rkh.e;
-        }
-        if (i != 4) {
-            return null;
-        }
-        return rkh.f;
+        throw new IllegalArgumentException(str + " cannot be negative but was: " + i);
     }
 }

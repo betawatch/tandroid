@@ -1,25 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public interface dl {
-    void a(ax6 ax6Var);
+    void a(tu6 tu6Var);
 
-    void b(fa3 fa3Var);
+    void b(a93 a93Var);
 
     void c(cl clVar, int i, long j);
 
-    void n(dpf dpfVar);
+    void e(bpf bpfVar);
+
+    void f(v54 v54Var);
 
     void onRenderedFirstFrame(cl clVar);
 
     void onSeekStarted(cl clVar);
 
-    void s(n74 n74Var);
-
-    void u(cl clVar, ax6 ax6Var);
+    void u(cl clVar, tu6 tu6Var);
 
     void w(cl clVar, int i);
 
-    void y(e84 e84Var, uh2 uh2Var);
+    void y(m64 m64Var, yg2 yg2Var);
 }

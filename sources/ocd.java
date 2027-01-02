@@ -1,19 +1,17 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public abstract class ocd extends TLObject {
-    public long access_hash;
-    public ArrayList<jvb> attributes = new ArrayList<>();
-    public String mime_type;
-    public int size;
-    public String url;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class ocd extends hcd {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "walletTransactionPeerUnsupported";
+    }
 
-    public static ocd a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (ocd) TLObject.TLdeserialize("WebDocument", i != -971322408 ? i != -104284986 ? i != 475467473 ? null : new pcd() : new qcd() : new rcd(), inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1921772890);
     }
 }

@@ -1,22 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class ji0 extends kq6 {
-    public int[] H;
-    public final long w;
-    public final long x;
-    public e17 y;
+public abstract class ji0 implements fo6 {
+    public final long a;
+    public final long b;
+    public long c;
 
-    public ji0(t73 t73Var, z73 z73Var, qq4 qq4Var, int i, Object obj, long j, long j2, long j3, long j4, long j5) {
-        super(t73Var, z73Var, qq4Var, i, obj, j, j2, j5, null);
-        this.w = j3;
-        this.x = j4;
+    public ji0(long j, long j2) {
+        this.a = j;
+        this.b = j2;
+        this.c = j - 1;
     }
 
-    public final int e(int i) {
-        int[] iArr = this.H;
-        iArr.getClass();
-        return iArr[i];
+    public final void a() {
+        long j = this.c;
+        if (j < this.a || j > this.b) {
+            g65.o();
+        }
+    }
+
+    @Override // fo6
+    public final boolean next() {
+        long j = this.c + 1;
+        this.c = j;
+        return !(j > this.b);
     }
 }

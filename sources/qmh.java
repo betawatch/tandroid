@@ -1,200 +1,733 @@
 // default package
 
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
 import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract class qmh {
-    public static final char[] a;
-
-    static {
-        char[] cArr = new char[80];
-        a = cArr;
-        Arrays.fill(cArr, ' ');
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue
+    java.lang.NullPointerException: Cannot invoke "java.util.List.iterator()" because the return value of "jadx.core.dex.visitors.regions.SwitchOverStringVisitor$SwitchData.getNewCases()" is null
+    	at jadx.core.dex.visitors.regions.SwitchOverStringVisitor.restoreSwitchOverString(SwitchOverStringVisitor.java:109)
+    	at jadx.core.dex.visitors.regions.SwitchOverStringVisitor.visitRegion(SwitchOverStringVisitor.java:66)
+    	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseIterativeStepInternal(DepthRegionTraversal.java:77)
+    	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseIterativeStepInternal(DepthRegionTraversal.java:82)
+     */
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue
+    java.lang.NullPointerException: Cannot invoke "java.util.List.iterator()" because the return value of "jadx.core.dex.visitors.regions.SwitchOverStringVisitor$SwitchData.getNewCases()" is null
+    	at jadx.core.dex.visitors.regions.SwitchOverStringVisitor.restoreSwitchOverString(SwitchOverStringVisitor.java:109)
+    	at jadx.core.dex.visitors.regions.SwitchOverStringVisitor.visitRegion(SwitchOverStringVisitor.java:66)
+    	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseIterativeStepInternal(DepthRegionTraversal.java:77)
+    	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseIterativeStepInternal(DepthRegionTraversal.java:82)
+    	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseIterative(DepthRegionTraversal.java:31)
+    	at jadx.core.dex.visitors.regions.SwitchOverStringVisitor.visit(SwitchOverStringVisitor.java:60)
+     */
+    public static String a(String str) {
+        int hashCode = str.hashCode();
+        switch (hashCode) {
+            case -2061550653:
+                if (str.equals("kotlin.jvm.internal.DoubleCompanionObject")) {
+                    return "kotlin.Double.Companion";
+                }
+                return null;
+            case -2056817302:
+                if (str.equals("java.lang.Integer")) {
+                    return "kotlin.Int";
+                }
+                return null;
+            case -2034166429:
+                if (str.equals("java.lang.Cloneable")) {
+                    return "kotlin.Cloneable";
+                }
+                return null;
+            case -1979556166:
+                if (str.equals("java.lang.annotation.Annotation")) {
+                    return "kotlin.Annotation";
+                }
+                return null;
+            case -1571515090:
+                if (str.equals("java.lang.Comparable")) {
+                    return "kotlin.Comparable";
+                }
+                return null;
+            case -1383349348:
+                if (str.equals("java.util.Map")) {
+                    return "kotlin.collections.Map";
+                }
+                return null;
+            case -1383343454:
+                if (str.equals("java.util.Set")) {
+                    return "kotlin.collections.Set";
+                }
+                return null;
+            case -1325958191:
+                if (str.equals("double")) {
+                    return "kotlin.Double";
+                }
+                return null;
+            case -1182275604:
+                if (str.equals("kotlin.jvm.internal.ByteCompanionObject")) {
+                    return "kotlin.Byte.Companion";
+                }
+                return null;
+            case -1062240117:
+                if (str.equals("java.lang.CharSequence")) {
+                    return "kotlin.CharSequence";
+                }
+                return null;
+            case -688322466:
+                if (str.equals("java.util.Collection")) {
+                    return "kotlin.collections.Collection";
+                }
+                return null;
+            case -527879800:
+                if (str.equals("java.lang.Float")) {
+                    return "kotlin.Float";
+                }
+                return null;
+            case -515992664:
+                if (str.equals("java.lang.Short")) {
+                    return "kotlin.Short";
+                }
+                return null;
+            case -246476834:
+                if (str.equals("kotlin.jvm.internal.CharCompanionObject")) {
+                    return "kotlin.Char.Companion";
+                }
+                return null;
+            case -207262728:
+                if (str.equals("kotlin.jvm.internal.LongCompanionObject")) {
+                    return "kotlin.Long.Companion";
+                }
+                return null;
+            case -165139126:
+                if (str.equals("java.util.Map$Entry")) {
+                    return "kotlin.collections.Map.Entry";
+                }
+                return null;
+            case 104431:
+                if (str.equals("int")) {
+                    return "kotlin.Int";
+                }
+                return null;
+            case 3039496:
+                if (str.equals("byte")) {
+                    return "kotlin.Byte";
+                }
+                return null;
+            case 3052374:
+                if (str.equals("char")) {
+                    return "kotlin.Char";
+                }
+                return null;
+            case 3327612:
+                if (str.equals("long")) {
+                    return "kotlin.Long";
+                }
+                return null;
+            case 64711720:
+                if (str.equals("boolean")) {
+                    return "kotlin.Boolean";
+                }
+                return null;
+            case 65821278:
+                if (str.equals("java.util.List")) {
+                    return "kotlin.collections.List";
+                }
+                return null;
+            case 77230534:
+                if (str.equals("kotlin.jvm.internal.ShortCompanionObject")) {
+                    return "kotlin.Short.Companion";
+                }
+                return null;
+            case 97526364:
+                if (str.equals("float")) {
+                    return "kotlin.Float";
+                }
+                return null;
+            case 109413500:
+                if (str.equals("short")) {
+                    return "kotlin.Short";
+                }
+                return null;
+            case 155276373:
+                if (str.equals("java.lang.Character")) {
+                    return "kotlin.Char";
+                }
+                return null;
+            case 226173651:
+                if (str.equals("kotlin.jvm.internal.EnumCompanionObject")) {
+                    return "kotlin.Enum.Companion";
+                }
+                return null;
+            case 344809556:
+                if (str.equals("java.lang.Boolean")) {
+                    return "kotlin.Boolean";
+                }
+                return null;
+            case 398507100:
+                if (str.equals("java.lang.Byte")) {
+                    return "kotlin.Byte";
+                }
+                return null;
+            case 398585941:
+                if (str.equals("java.lang.Enum")) {
+                    return "kotlin.Enum";
+                }
+                return null;
+            case 398795216:
+                if (str.equals("java.lang.Long")) {
+                    return "kotlin.Long";
+                }
+                return null;
+            case 482629606:
+                if (str.equals("kotlin.jvm.internal.FloatCompanionObject")) {
+                    return "kotlin.Float.Companion";
+                }
+                return null;
+            case 499831342:
+                if (str.equals("java.util.Iterator")) {
+                    return "kotlin.collections.Iterator";
+                }
+                return null;
+            case 577341676:
+                if (str.equals("java.util.ListIterator")) {
+                    return "kotlin.collections.ListIterator";
+                }
+                return null;
+            case 599019395:
+                if (str.equals("kotlin.jvm.internal.StringCompanionObject")) {
+                    return "kotlin.String.Companion";
+                }
+                return null;
+            case 761287205:
+                if (str.equals("java.lang.Double")) {
+                    return "kotlin.Double";
+                }
+                return null;
+            case 1052881309:
+                if (str.equals("java.lang.Number")) {
+                    return "kotlin.Number";
+                }
+                return null;
+            case 1063877011:
+                if (str.equals("java.lang.Object")) {
+                    return "kotlin.Any";
+                }
+                return null;
+            case 1195259493:
+                if (str.equals("java.lang.String")) {
+                    return "kotlin.String";
+                }
+                return null;
+            case 1275614662:
+                if (str.equals("java.lang.Iterable")) {
+                    return "kotlin.collections.Iterable";
+                }
+                return null;
+            case 1383693018:
+                if (str.equals("kotlin.jvm.internal.BooleanCompanionObject")) {
+                    return "kotlin.Boolean.Companion";
+                }
+                return null;
+            case 1630335596:
+                if (str.equals("java.lang.Throwable")) {
+                    return "kotlin.Throwable";
+                }
+                return null;
+            case 1877171123:
+                if (str.equals("kotlin.jvm.internal.IntCompanionObject")) {
+                    return "kotlin.Int.Companion";
+                }
+                return null;
+            default:
+                switch (hashCode) {
+                    case -1811142716:
+                        if (str.equals("kotlin.jvm.functions.Function10")) {
+                            return "kotlin.Function10";
+                        }
+                        return null;
+                    case -1811142715:
+                        if (str.equals("kotlin.jvm.functions.Function11")) {
+                            return "kotlin.Function11";
+                        }
+                        return null;
+                    case -1811142714:
+                        if (str.equals("kotlin.jvm.functions.Function12")) {
+                            return "kotlin.Function12";
+                        }
+                        return null;
+                    case -1811142713:
+                        if (str.equals("kotlin.jvm.functions.Function13")) {
+                            return "kotlin.Function13";
+                        }
+                        return null;
+                    case -1811142712:
+                        if (str.equals("kotlin.jvm.functions.Function14")) {
+                            return "kotlin.Function14";
+                        }
+                        return null;
+                    case -1811142711:
+                        if (str.equals("kotlin.jvm.functions.Function15")) {
+                            return "kotlin.Function15";
+                        }
+                        return null;
+                    case -1811142710:
+                        if (str.equals("kotlin.jvm.functions.Function16")) {
+                            return "kotlin.Function16";
+                        }
+                        return null;
+                    case -1811142709:
+                        if (str.equals("kotlin.jvm.functions.Function17")) {
+                            return "kotlin.Function17";
+                        }
+                        return null;
+                    case -1811142708:
+                        if (str.equals("kotlin.jvm.functions.Function18")) {
+                            return "kotlin.Function18";
+                        }
+                        return null;
+                    case -1811142707:
+                        if (str.equals("kotlin.jvm.functions.Function19")) {
+                            return "kotlin.Function19";
+                        }
+                        return null;
+                    default:
+                        switch (hashCode) {
+                            case -1811142685:
+                                if (str.equals("kotlin.jvm.functions.Function20")) {
+                                    return "kotlin.Function20";
+                                }
+                                return null;
+                            case -1811142684:
+                                if (str.equals("kotlin.jvm.functions.Function21")) {
+                                    return "kotlin.Function21";
+                                }
+                                return null;
+                            case -1811142683:
+                                if (str.equals("kotlin.jvm.functions.Function22")) {
+                                    return "kotlin.Function22";
+                                }
+                                return null;
+                            default:
+                                switch (hashCode) {
+                                    case 80123371:
+                                        if (str.equals("kotlin.jvm.functions.Function0")) {
+                                            return "kotlin.Function0";
+                                        }
+                                        return null;
+                                    case 80123372:
+                                        if (str.equals("kotlin.jvm.functions.Function1")) {
+                                            return "kotlin.Function1";
+                                        }
+                                        return null;
+                                    case 80123373:
+                                        if (str.equals("kotlin.jvm.functions.Function2")) {
+                                            return "kotlin.Function2";
+                                        }
+                                        return null;
+                                    case 80123374:
+                                        if (str.equals("kotlin.jvm.functions.Function3")) {
+                                            return "kotlin.Function3";
+                                        }
+                                        return null;
+                                    case 80123375:
+                                        if (str.equals("kotlin.jvm.functions.Function4")) {
+                                            return "kotlin.Function4";
+                                        }
+                                        return null;
+                                    case 80123376:
+                                        if (str.equals("kotlin.jvm.functions.Function5")) {
+                                            return "kotlin.Function5";
+                                        }
+                                        return null;
+                                    case 80123377:
+                                        if (str.equals("kotlin.jvm.functions.Function6")) {
+                                            return "kotlin.Function6";
+                                        }
+                                        return null;
+                                    case 80123378:
+                                        if (str.equals("kotlin.jvm.functions.Function7")) {
+                                            return "kotlin.Function7";
+                                        }
+                                        return null;
+                                    case 80123379:
+                                        if (str.equals("kotlin.jvm.functions.Function8")) {
+                                            return "kotlin.Function8";
+                                        }
+                                        return null;
+                                    case 80123380:
+                                        if (str.equals("kotlin.jvm.functions.Function9")) {
+                                            return "kotlin.Function9";
+                                        }
+                                        return null;
+                                    default:
+                                        return null;
+                                }
+                        }
+                }
+        }
     }
 
-    public static void a(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            Iterator it = ((List) obj).iterator();
-            while (it.hasNext()) {
-                a(sb, i, str, it.next());
-            }
-            return;
-        }
-        if (obj instanceof Map) {
-            Iterator it2 = ((Map) obj).entrySet().iterator();
-            while (it2.hasNext()) {
-                a(sb, i, str, (Map.Entry) it2.next());
-            }
-            return;
-        }
-        sb.append('\n');
-        b(i, sb);
-        if (!str.isEmpty()) {
-            StringBuilder sb2 = new StringBuilder();
-            sb2.append(Character.toLowerCase(str.charAt(0)));
-            for (int i2 = 1; i2 < str.length(); i2++) {
-                char charAt = str.charAt(i2);
-                if (Character.isUpperCase(charAt)) {
-                    sb2.append("_");
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue
+    java.lang.NullPointerException: Cannot invoke "java.util.List.iterator()" because the return value of "jadx.core.dex.visitors.regions.SwitchOverStringVisitor$SwitchData.getNewCases()" is null
+    	at jadx.core.dex.visitors.regions.SwitchOverStringVisitor.restoreSwitchOverString(SwitchOverStringVisitor.java:109)
+    	at jadx.core.dex.visitors.regions.SwitchOverStringVisitor.visitRegion(SwitchOverStringVisitor.java:66)
+    	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseIterativeStepInternal(DepthRegionTraversal.java:77)
+    	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseIterativeStepInternal(DepthRegionTraversal.java:82)
+     */
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue
+    java.lang.NullPointerException: Cannot invoke "java.util.List.iterator()" because the return value of "jadx.core.dex.visitors.regions.SwitchOverStringVisitor$SwitchData.getNewCases()" is null
+    	at jadx.core.dex.visitors.regions.SwitchOverStringVisitor.restoreSwitchOverString(SwitchOverStringVisitor.java:109)
+    	at jadx.core.dex.visitors.regions.SwitchOverStringVisitor.visitRegion(SwitchOverStringVisitor.java:66)
+    	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseIterativeStepInternal(DepthRegionTraversal.java:77)
+    	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseIterativeStepInternal(DepthRegionTraversal.java:82)
+    	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseIterative(DepthRegionTraversal.java:31)
+    	at jadx.core.dex.visitors.regions.SwitchOverStringVisitor.visit(SwitchOverStringVisitor.java:60)
+     */
+    public static String b(String str) {
+        int hashCode = str.hashCode();
+        switch (hashCode) {
+            case -2061550653:
+                if (str.equals("kotlin.jvm.internal.DoubleCompanionObject")) {
+                    return "Companion";
                 }
-                sb2.append(Character.toLowerCase(charAt));
-            }
-            str = sb2.toString();
-        }
-        sb.append(str);
-        if (obj instanceof String) {
-            sb.append(": \"");
-            l8h l8hVar = l8h.c;
-            sb.append(bli.a(new l8h(((String) obj).getBytes(tgh.a))));
-            sb.append('\"');
-            return;
-        }
-        if (obj instanceof l8h) {
-            sb.append(": \"");
-            sb.append(bli.a((l8h) obj));
-            sb.append('\"');
-            return;
-        }
-        if (obj instanceof ofh) {
-            sb.append(" {");
-            c((ofh) obj, sb, i + 2);
-            sb.append("\n");
-            b(i, sb);
-            sb.append("}");
-            return;
-        }
-        if (!(obj instanceof Map.Entry)) {
-            sb.append(": ");
-            sb.append(obj);
-            return;
-        }
-        int i3 = i + 2;
-        sb.append(" {");
-        Map.Entry entry = (Map.Entry) obj;
-        a(sb, i3, "key", entry.getKey());
-        a(sb, i3, "value", entry.getValue());
-        sb.append("\n");
-        b(i, sb);
-        sb.append("}");
-    }
-
-    public static void b(int i, StringBuilder sb) {
-        while (i > 0) {
-            int i2 = 80;
-            if (i <= 80) {
-                i2 = i;
-            }
-            sb.append(a, 0, i2);
-            i -= i2;
-        }
-    }
-
-    public static void c(ofh ofhVar, StringBuilder sb, int i) {
-        int i2;
-        int i3;
-        boolean equals;
-        Method method;
-        Method method2;
-        HashSet hashSet = new HashSet();
-        HashMap hashMap = new HashMap();
-        TreeMap treeMap = new TreeMap();
-        Method[] declaredMethods = ofhVar.getClass().getDeclaredMethods();
-        int length = declaredMethods.length;
-        int i4 = 0;
-        while (true) {
-            i2 = 3;
-            if (i4 >= length) {
-                break;
-            }
-            Method method3 = declaredMethods[i4];
-            if (!Modifier.isStatic(method3.getModifiers()) && method3.getName().length() >= 3) {
-                if (method3.getName().startsWith("set")) {
-                    hashSet.add(method3.getName());
-                } else if (Modifier.isPublic(method3.getModifiers()) && method3.getParameterTypes().length == 0) {
-                    if (method3.getName().startsWith("has")) {
-                        hashMap.put(method3.getName(), method3);
-                    } else if (method3.getName().startsWith("get")) {
-                        treeMap.put(method3.getName(), method3);
-                    }
+                return null;
+            case -2056817302:
+                if (str.equals("java.lang.Integer")) {
+                    return "Int";
                 }
-            }
-            i4++;
-        }
-        for (Map.Entry entry : treeMap.entrySet()) {
-            String substring = ((String) entry.getKey()).substring(i2);
-            if (!substring.endsWith("List") || substring.endsWith("OrBuilderList") || substring.equals("List") || (method2 = (Method) entry.getValue()) == null) {
-                i3 = i2;
-            } else {
-                i3 = i2;
-                if (method2.getReturnType().equals(List.class)) {
-                    a(sb, i, substring.substring(0, substring.length() - 4), ofh.i(method2, ofhVar, new Object[0]));
-                    i2 = i3;
+                return null;
+            case -2034166429:
+                if (str.equals("java.lang.Cloneable")) {
+                    return "Cloneable";
                 }
-            }
-            if (substring.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !substring.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && (method = (Method) entry.getValue()) != null && method.getReturnType().equals(Map.class) && !method.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method.getModifiers())) {
-                a(sb, i, substring.substring(0, substring.length() - 3), ofh.i(method, ofhVar, new Object[0]));
-            } else if (hashSet.contains("set".concat(substring)) && (!substring.endsWith("Bytes") || !treeMap.containsKey("get".concat(substring.substring(0, substring.length() - 5))))) {
-                Method method4 = (Method) entry.getValue();
-                Method method5 = (Method) hashMap.get("has".concat(substring));
-                if (method4 != null) {
-                    Object i5 = ofh.i(method4, ofhVar, new Object[0]);
-                    if (method5 != null) {
-                        if (!((Boolean) ofh.i(method5, ofhVar, new Object[0])).booleanValue()) {
-                        }
-                        a(sb, i, substring, i5);
-                    } else if (i5 instanceof Boolean) {
-                        if (!((Boolean) i5).booleanValue()) {
-                        }
-                        a(sb, i, substring, i5);
-                    } else if (i5 instanceof Integer) {
-                        if (((Integer) i5).intValue() == 0) {
-                        }
-                        a(sb, i, substring, i5);
-                    } else if (i5 instanceof Float) {
-                        if (Float.floatToRawIntBits(((Float) i5).floatValue()) == 0) {
-                        }
-                        a(sb, i, substring, i5);
-                    } else if (i5 instanceof Double) {
-                        if (Double.doubleToRawLongBits(((Double) i5).doubleValue()) == 0) {
-                        }
-                        a(sb, i, substring, i5);
-                    } else {
-                        if (i5 instanceof String) {
-                            equals = i5.equals("");
-                        } else if (i5 instanceof l8h) {
-                            equals = i5.equals(l8h.c);
-                        } else if (i5 instanceof e5h) {
-                            if (i5 == ((ofh) ((ofh) ((e5h) i5)).d(6))) {
-                            }
-                            a(sb, i, substring, i5);
-                        } else {
-                            if ((i5 instanceof Enum) && ((Enum) i5).ordinal() == 0) {
-                            }
-                            a(sb, i, substring, i5);
-                        }
-                        if (equals) {
-                        }
-                        a(sb, i, substring, i5);
-                    }
+                return null;
+            case -1979556166:
+                if (str.equals("java.lang.annotation.Annotation")) {
+                    return "Annotation";
                 }
-            }
-            i2 = i3;
-        }
-        rrh rrhVar = ofhVar.zzc;
-        if (rrhVar != null) {
-            for (int i6 = 0; i6 < rrhVar.a; i6++) {
-                a(sb, i, String.valueOf(rrhVar.b[i6] >>> 3), rrhVar.c[i6]);
-            }
+                return null;
+            case -1571515090:
+                if (str.equals("java.lang.Comparable")) {
+                    return "Comparable";
+                }
+                return null;
+            case -1383349348:
+                if (str.equals("java.util.Map")) {
+                    return TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL;
+                }
+                return null;
+            case -1383343454:
+                if (str.equals("java.util.Set")) {
+                    return "Set";
+                }
+                return null;
+            case -1325958191:
+                if (str.equals("double")) {
+                    return "Double";
+                }
+                return null;
+            case -1182275604:
+                if (str.equals("kotlin.jvm.internal.ByteCompanionObject")) {
+                    return "Companion";
+                }
+                return null;
+            case -1062240117:
+                if (str.equals("java.lang.CharSequence")) {
+                    return "CharSequence";
+                }
+                return null;
+            case -688322466:
+                if (str.equals("java.util.Collection")) {
+                    return "Collection";
+                }
+                return null;
+            case -527879800:
+                if (str.equals("java.lang.Float")) {
+                    return "Float";
+                }
+                return null;
+            case -515992664:
+                if (str.equals("java.lang.Short")) {
+                    return "Short";
+                }
+                return null;
+            case -246476834:
+                if (str.equals("kotlin.jvm.internal.CharCompanionObject")) {
+                    return "Companion";
+                }
+                return null;
+            case -207262728:
+                if (str.equals("kotlin.jvm.internal.LongCompanionObject")) {
+                    return "Companion";
+                }
+                return null;
+            case -165139126:
+                if (str.equals("java.util.Map$Entry")) {
+                    return "Entry";
+                }
+                return null;
+            case 104431:
+                if (str.equals("int")) {
+                    return "Int";
+                }
+                return null;
+            case 3039496:
+                if (str.equals("byte")) {
+                    return "Byte";
+                }
+                return null;
+            case 3052374:
+                if (str.equals("char")) {
+                    return "Char";
+                }
+                return null;
+            case 3327612:
+                if (str.equals("long")) {
+                    return "Long";
+                }
+                return null;
+            case 64711720:
+                if (str.equals("boolean")) {
+                    return "Boolean";
+                }
+                return null;
+            case 65821278:
+                if (str.equals("java.util.List")) {
+                    return "List";
+                }
+                return null;
+            case 77230534:
+                if (str.equals("kotlin.jvm.internal.ShortCompanionObject")) {
+                    return "Companion";
+                }
+                return null;
+            case 97526364:
+                if (str.equals("float")) {
+                    return "Float";
+                }
+                return null;
+            case 109413500:
+                if (str.equals("short")) {
+                    return "Short";
+                }
+                return null;
+            case 155276373:
+                if (str.equals("java.lang.Character")) {
+                    return "Char";
+                }
+                return null;
+            case 226173651:
+                if (str.equals("kotlin.jvm.internal.EnumCompanionObject")) {
+                    return "Companion";
+                }
+                return null;
+            case 344809556:
+                if (str.equals("java.lang.Boolean")) {
+                    return "Boolean";
+                }
+                return null;
+            case 398507100:
+                if (str.equals("java.lang.Byte")) {
+                    return "Byte";
+                }
+                return null;
+            case 398585941:
+                if (str.equals("java.lang.Enum")) {
+                    return "Enum";
+                }
+                return null;
+            case 398795216:
+                if (str.equals("java.lang.Long")) {
+                    return "Long";
+                }
+                return null;
+            case 482629606:
+                if (str.equals("kotlin.jvm.internal.FloatCompanionObject")) {
+                    return "Companion";
+                }
+                return null;
+            case 499831342:
+                if (str.equals("java.util.Iterator")) {
+                    return "Iterator";
+                }
+                return null;
+            case 577341676:
+                if (str.equals("java.util.ListIterator")) {
+                    return "ListIterator";
+                }
+                return null;
+            case 599019395:
+                if (str.equals("kotlin.jvm.internal.StringCompanionObject")) {
+                    return "Companion";
+                }
+                return null;
+            case 761287205:
+                if (str.equals("java.lang.Double")) {
+                    return "Double";
+                }
+                return null;
+            case 1052881309:
+                if (str.equals("java.lang.Number")) {
+                    return "Number";
+                }
+                return null;
+            case 1063877011:
+                if (str.equals("java.lang.Object")) {
+                    return "Any";
+                }
+                return null;
+            case 1195259493:
+                if (str.equals("java.lang.String")) {
+                    return "String";
+                }
+                return null;
+            case 1275614662:
+                if (str.equals("java.lang.Iterable")) {
+                    return "Iterable";
+                }
+                return null;
+            case 1383693018:
+                if (str.equals("kotlin.jvm.internal.BooleanCompanionObject")) {
+                    return "Companion";
+                }
+                return null;
+            case 1630335596:
+                if (str.equals("java.lang.Throwable")) {
+                    return "Throwable";
+                }
+                return null;
+            case 1877171123:
+                if (str.equals("kotlin.jvm.internal.IntCompanionObject")) {
+                    return "Companion";
+                }
+                return null;
+            default:
+                switch (hashCode) {
+                    case -1811142716:
+                        if (str.equals("kotlin.jvm.functions.Function10")) {
+                            return "Function10";
+                        }
+                        return null;
+                    case -1811142715:
+                        if (str.equals("kotlin.jvm.functions.Function11")) {
+                            return "Function11";
+                        }
+                        return null;
+                    case -1811142714:
+                        if (str.equals("kotlin.jvm.functions.Function12")) {
+                            return "Function12";
+                        }
+                        return null;
+                    case -1811142713:
+                        if (str.equals("kotlin.jvm.functions.Function13")) {
+                            return "Function13";
+                        }
+                        return null;
+                    case -1811142712:
+                        if (str.equals("kotlin.jvm.functions.Function14")) {
+                            return "Function14";
+                        }
+                        return null;
+                    case -1811142711:
+                        if (str.equals("kotlin.jvm.functions.Function15")) {
+                            return "Function15";
+                        }
+                        return null;
+                    case -1811142710:
+                        if (str.equals("kotlin.jvm.functions.Function16")) {
+                            return "Function16";
+                        }
+                        return null;
+                    case -1811142709:
+                        if (str.equals("kotlin.jvm.functions.Function17")) {
+                            return "Function17";
+                        }
+                        return null;
+                    case -1811142708:
+                        if (str.equals("kotlin.jvm.functions.Function18")) {
+                            return "Function18";
+                        }
+                        return null;
+                    case -1811142707:
+                        if (str.equals("kotlin.jvm.functions.Function19")) {
+                            return "Function19";
+                        }
+                        return null;
+                    default:
+                        switch (hashCode) {
+                            case -1811142685:
+                                if (str.equals("kotlin.jvm.functions.Function20")) {
+                                    return "Function20";
+                                }
+                                return null;
+                            case -1811142684:
+                                if (str.equals("kotlin.jvm.functions.Function21")) {
+                                    return "Function21";
+                                }
+                                return null;
+                            case -1811142683:
+                                if (str.equals("kotlin.jvm.functions.Function22")) {
+                                    return "Function22";
+                                }
+                                return null;
+                            default:
+                                switch (hashCode) {
+                                    case 80123371:
+                                        if (str.equals("kotlin.jvm.functions.Function0")) {
+                                            return "Function0";
+                                        }
+                                        return null;
+                                    case 80123372:
+                                        if (str.equals("kotlin.jvm.functions.Function1")) {
+                                            return "Function1";
+                                        }
+                                        return null;
+                                    case 80123373:
+                                        if (str.equals("kotlin.jvm.functions.Function2")) {
+                                            return "Function2";
+                                        }
+                                        return null;
+                                    case 80123374:
+                                        if (str.equals("kotlin.jvm.functions.Function3")) {
+                                            return "Function3";
+                                        }
+                                        return null;
+                                    case 80123375:
+                                        if (str.equals("kotlin.jvm.functions.Function4")) {
+                                            return "Function4";
+                                        }
+                                        return null;
+                                    case 80123376:
+                                        if (str.equals("kotlin.jvm.functions.Function5")) {
+                                            return "Function5";
+                                        }
+                                        return null;
+                                    case 80123377:
+                                        if (str.equals("kotlin.jvm.functions.Function6")) {
+                                            return "Function6";
+                                        }
+                                        return null;
+                                    case 80123378:
+                                        if (str.equals("kotlin.jvm.functions.Function7")) {
+                                            return "Function7";
+                                        }
+                                        return null;
+                                    case 80123379:
+                                        if (str.equals("kotlin.jvm.functions.Function8")) {
+                                            return "Function8";
+                                        }
+                                        return null;
+                                    case 80123380:
+                                        if (str.equals("kotlin.jvm.functions.Function9")) {
+                                            return "Function9";
+                                        }
+                                        return null;
+                                    default:
+                                        return null;
+                                }
+                        }
+                }
         }
     }
 }

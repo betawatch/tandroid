@@ -1,61 +1,81 @@
 // default package
 
-import android.view.View;
+import android.graphics.Color;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class koa implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ poa b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class koa {
+    public final String a;
+    public final int b;
+    public final Integer c;
+    public final Integer d;
+    public final float e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
+    public final boolean i;
+    public final int j;
 
-    public /* synthetic */ koa(poa poaVar, byte b) {
-        this.a = b;
-        this.b = poaVar;
+    public koa(String str, int i, Integer num, Integer num2, float f, boolean z, boolean z2, boolean z3, boolean z4, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = num;
+        this.d = num2;
+        this.e = f;
+        this.f = z;
+        this.g = z2;
+        this.h = z3;
+        this.i = z4;
+        this.j = i2;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        poa poaVar = this.b;
-        switch (b) {
-            case 0:
-                if (!poaVar.R && poaVar.Q) {
-                    poaVar.y(true);
+    public static int a(String str) {
+        boolean z;
+        try {
+            int parseInt = Integer.parseInt(str.trim());
+            switch (parseInt) {
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 5:
+                case 6:
+                case 7:
+                case 8:
+                case 9:
+                    z = true;
                     break;
-                } else {
-                    e6 e6Var = poaVar.n0;
-                    if (e6Var != null) {
-                        e6Var.b(-1);
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                if (poaVar.s.length() != 0) {
-                    poaVar.s.setText("");
-                } else if (poaVar.K()) {
-                    while (poaVar.K()) {
-                        poaVar.W();
-                    }
-                } else if (poaVar.P()) {
-                    poaVar.v();
-                }
-                poaVar.s.requestFocus();
-                pm.J3(poaVar.s);
-                break;
-            default:
-                if (poaVar.s.length() == 0) {
-                    if (!poaVar.P()) {
-                        poaVar.y(true);
-                        break;
-                    } else {
-                        poaVar.v();
-                        break;
-                    }
-                } else {
-                    poaVar.s.setText("");
+                default:
+                    z = false;
                     break;
-                }
+            }
+            if (z) {
+                return parseInt;
+            }
+        } catch (NumberFormatException unused) {
+        }
+        op1.s("Ignoring unknown alignment: ", str, "SsaStyle");
+        return -1;
+    }
+
+    public static boolean b(String str) {
+        try {
+            int parseInt = Integer.parseInt(str);
+            return parseInt == 1 || parseInt == -1;
+        } catch (NumberFormatException e) {
+            dog.h("SsaStyle", "Failed to parse boolean value: '" + str + "'", e);
+            return false;
+        }
+    }
+
+    public static Integer c(String str) {
+        try {
+            long parseLong = str.startsWith("&H") ? Long.parseLong(str.substring(2), 16) : Long.parseLong(str);
+            d7i.f(parseLong <= 4294967295L);
+            return Integer.valueOf(Color.argb(k1i.b(((parseLong >> 24) & 255) ^ 255), k1i.b(parseLong & 255), k1i.b((parseLong >> 8) & 255), k1i.b((parseLong >> 16) & 255)));
+        } catch (IllegalArgumentException e) {
+            dog.h("SsaStyle", "Failed to parse color expression: '" + str + "'", e);
+            return null;
         }
     }
 }

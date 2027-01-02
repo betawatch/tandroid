@@ -1,28 +1,14 @@
 // default package
 
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Set;
+import androidx.core.widget.NestedScrollView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class dm7 {
-    public final HashMap a = new HashMap();
-
-    public dm7(Set set) {
-        HashMap hashMap = new HashMap();
-        Iterator it = set.iterator();
-        while (it.hasNext()) {
-            cm7 cm7Var = (cm7) it.next();
-            cm7Var.getClass();
-            if (this.a.containsKey(wp5.class)) {
-                Integer num = (Integer) hashMap.get(wp5.class);
-                z6i.h(num);
-                if (num.intValue() <= 0) {
-                }
-            }
-            this.a.put(wp5.class, cm7Var.a);
-            hashMap.put(wp5.class, 0);
+public abstract class dm7 {
+    public static void a(NestedScrollView nestedScrollView, float f) {
+        try {
+            nestedScrollView.setFrameContentVelocity(f);
+        } catch (LinkageError unused) {
         }
     }
 }

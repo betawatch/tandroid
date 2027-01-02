@@ -1,27 +1,124 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public enum uue {
-    h(ave.jg, ave.kg, ave.lg, ave.yg, ave.zg, ave.Ag),
-    n(ave.mg, ave.ng, ave.og, ave.Bg, ave.Cg, ave.Dg),
-    r(ave.pg, ave.qg, ave.rg, ave.Eg, ave.Fg, ave.Gg),
-    s(ave.sg, ave.tg, ave.ug, ave.Hg, ave.Ig, ave.Jg),
-    w(ave.vg, ave.wg, ave.xg, ave.Kg, ave.Lg, ave.Mg);
+public final class uue extends Drawable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public Object d;
 
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-
-    uue(int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = i;
-        this.b = i2;
+    public uue(int i, int i2, int i3) {
+        this.b = i;
         this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(i);
+        paint.setColor(i2);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int i;
+        byte b = this.a;
+        int i2 = this.c;
+        switch (b) {
+            case 0:
+                Rect bounds = getBounds();
+                canvas.drawCircle(bounds.centerX(), bounds.centerY(), i2 / 2.0f, (Paint) this.d);
+                break;
+            default:
+                Rect bounds2 = getBounds();
+                int i3 = this.b;
+                if (i3 != 7) {
+                    if (i3 == 1 || i3 == 6) {
+                        if (i2 <= 0) {
+                            i2 = pm.M(20.0f);
+                        }
+                        i = i2;
+                    } else {
+                        i = i3 == 3 ? Math.max(bounds2.width(), bounds2.height()) / 2 : (int) Math.ceil(Math.sqrt(((bounds2.top - bounds2.centerY()) * (bounds2.top - bounds2.centerY())) + ((bounds2.left - bounds2.centerX()) * (bounds2.left - bounds2.centerX()))));
+                    }
+                    canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), i, eve.z);
+                    break;
+                } else {
+                    RectF rectF = (RectF) this.d;
+                    if (rectF == null) {
+                        rectF = new RectF();
+                        this.d = rectF;
+                    }
+                    rectF.set(bounds2);
+                    float M = i2 <= 0 ? pm.M(6.0f) : i2;
+                    canvas.drawRoundRect((RectF) this.d, M, M, eve.z);
+                    break;
+                }
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 0:
+                return this.c + this.b;
+            default:
+                return super.getIntrinsicHeight();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 0:
+                return this.c + this.b;
+            default:
+                return super.getIntrinsicWidth();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+                return -2;
+            default:
+                return 0;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                ((Paint) this.d).setAlpha(i);
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        switch (this.a) {
+            case 0:
+                ((Paint) this.d).setColorFilter(colorFilter);
+                break;
+        }
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void b(ColorFilter colorFilter) {
+    }
+
+    public uue(int i, int i2) {
+        this.b = i;
+        this.c = i2;
     }
 }

@@ -1,29 +1,45 @@
 // default package
 
-import android.app.Activity;
-import android.view.Menu;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.os.Bundle;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class m05 extends ChatActivityEnterView {
-    public final /* synthetic */ q05 A9;
+public final /* synthetic */ class m05 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ n05 b;
+    public final /* synthetic */ n57 c;
+    public final /* synthetic */ tec d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m05(q05 q05Var, Activity activity, l05 l05Var) {
-        super(activity, l05Var, null, false, null);
-        this.A9 = q05Var;
+    public /* synthetic */ m05(n05 n05Var, n57 n57Var, tec tecVar, byte b) {
+        this.a = b;
+        this.b = n05Var;
+        this.c = n57Var;
+        this.d = tecVar;
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final void H0(Menu menu) {
-        wu1.M6(menu, null, false, false, false, false);
-    }
-
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final void m1(float f) {
-        q05 q05Var = this.A9;
-        q05Var.p1.setInputBubbleHeight(f);
-        q05Var.y0();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        tec tecVar = this.d;
+        n57 n57Var = this.c;
+        n05 n05Var = this.b;
+        switch (b) {
+            case 0:
+                pm.h3(new m05(n05Var, n57Var, tecVar, (byte) 1));
+                break;
+            default:
+                nb2 nb2Var = n05Var.c;
+                if (n57.E0(n57Var.k) != (-tecVar.channel_id)) {
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("chat_id", tecVar.channel_id);
+                    bundle.putInt("message_id", tecVar.launch_msg_id);
+                    LaunchActivity.R().presentFragment(new ku1(bundle));
+                    break;
+                } else {
+                    nb2Var.getDelegate().Z(nb2Var, tecVar.launch_msg_id, 0.0f, 0.0f, false);
+                    break;
+                }
+        }
     }
 }

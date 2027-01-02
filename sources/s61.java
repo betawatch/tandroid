@@ -1,149 +1,53 @@
 // default package
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
+import j$.util.DesugarCollections;
+import java.nio.charset.Charset;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class s61 implements Iterator {
-    public final /* synthetic */ byte a = 4;
-    public int b = 0;
-    public final int c;
-    public final /* synthetic */ Object d;
+public final class s61 {
+    public static final String c;
+    public static final Set d;
+    public static final s61 e;
+    public static final s61 f;
+    public final String a;
+    public final String b;
 
-    public s61(tqg tqgVar) {
-        this.d = tqgVar;
-        this.c = tqgVar.size();
+    static {
+        String a = kbi.a("hts/frbslgiggolai.o/0clgbthfra=snpoo", "tp:/ieaeogn.ogepscmvc/o/ac?omtjo_rt3");
+        c = a;
+        String a2 = kbi.a("hts/frbslgigp.ogepscmv/ieo/eaybtho", "tp:/ieaeogn-agolai.o/1frlglgc/aclg");
+        String a3 = kbi.a("AzSCki82AwsLzKd5O8zo", "IayckHiZRO1EFl1aGoK");
+        d = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList(new g34("proto"), new g34("json"))));
+        e = new s61(a, null);
+        f = new s61(a2, a3);
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        switch (this.a) {
-            case 0:
-                if (this.b < this.c) {
-                }
-                break;
-            case 1:
-                if (this.b < this.c) {
-                }
-                break;
-            case 2:
-                if (this.b < this.c) {
-                }
-                break;
-            case 3:
-                if (this.b < this.c) {
-                }
-                break;
-            case 4:
-                if (this.b < this.c) {
-                }
-                break;
-            default:
-                if (this.b < this.c) {
-                }
-                break;
+    public s61(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+    }
+
+    public static s61 a(byte[] bArr) {
+        String str = new String(bArr, Charset.forName("UTF-8"));
+        if (!str.startsWith("1$")) {
+            ld6.l("Version marker missing from extras");
+            return null;
         }
-        return false;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        byte b = this.a;
-        int i = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                int i2 = this.b;
-                if (i2 < i) {
-                    this.b = i2 + 1;
-                    return Byte.valueOf(((v61) obj).m(i2));
-                }
-                c85.o();
-                return null;
-            case 1:
-                try {
-                    int i3 = this.b;
-                    this.b = i3 + 1;
-                    return Byte.valueOf(((tqg) obj).h(i3));
-                } catch (IndexOutOfBoundsException e) {
-                    throw new NoSuchElementException(e.getMessage());
-                }
-            case 2:
-                int i4 = this.b;
-                if (i4 < i) {
-                    this.b = i4 + 1;
-                    return Byte.valueOf(((l8h) obj).g(i4));
-                }
-                c85.o();
-                return null;
-            case 3:
-                int i5 = this.b;
-                if (i5 < i) {
-                    this.b = i5 + 1;
-                    return Byte.valueOf(((znh) obj).g(i5));
-                }
-                c85.o();
-                return null;
-            case 4:
-                int i6 = this.b;
-                if (i6 < i) {
-                    this.b = i6 + 1;
-                    return Byte.valueOf(((bwh) obj).k(i6));
-                }
-                c85.o();
-                return null;
-            default:
-                int i7 = this.b;
-                if (i7 < i) {
-                    this.b = i7 + 1;
-                    return Byte.valueOf(((cri) obj).g(i7));
-                }
-                c85.o();
-                return null;
+        String[] split = str.substring(2).split("\\Q\\\\E", 2);
+        if (split.length != 2) {
+            ld6.l("Extra is not a valid encoded LegacyFlgDestination");
+            return null;
         }
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
+        String str2 = split[0];
+        if (str2.isEmpty()) {
+            ld6.l("Missing endpoint in CCTDestination extras");
+            return null;
         }
-    }
-
-    public s61(l8h l8hVar) {
-        this.d = l8hVar;
-        this.c = l8hVar.h();
-    }
-
-    public s61(znh znhVar) {
-        this.d = znhVar;
-        this.c = znhVar.k();
-    }
-
-    public s61(cri criVar) {
-        this.d = criVar;
-        this.c = criVar.h();
-    }
-
-    public s61(bwh bwhVar) {
-        this.d = bwhVar;
-        this.c = bwhVar.g();
-    }
-
-    public s61(v61 v61Var) {
-        this.d = v61Var;
-        this.c = v61Var.size();
+        String str3 = split[1];
+        return new s61(str2, str3.isEmpty() ? null : str3);
     }
 }

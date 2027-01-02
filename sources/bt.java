@@ -8,9 +8,9 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class bt extends LinearLayout implements tue {
+public final class bt extends LinearLayout implements xue {
     public static final /* synthetic */ int h = 0;
     public Paint a;
     public Paint b;
@@ -23,11 +23,11 @@ public final class bt extends LinearLayout implements tue {
         this.e = f;
         this.f = true;
         TextView textView = this.d;
-        int v0 = ave.v0(null, ave.A6, false);
-        int i = ave.C6;
-        textView.setTextColor(en2.f(f, v0, ave.v0(null, i, false)));
+        int v0 = eve.v0(null, eve.A6, false);
+        int i = eve.C6;
+        textView.setTextColor(im2.f(f, v0, eve.v0(null, i, false)));
         Paint paint = this.a;
-        paint.setColor(en2.f(f, en2.p(ave.v0(null, ave.G6, false), 63), ave.v0(null, i, false)));
+        paint.setColor(im2.f(f, im2.p(eve.v0(null, eve.G6, false), 63), eve.v0(null, i, false)));
         paint.setStrokeWidth(Math.max(2, pm.M(pm.V1(0.5f, 2.0f, f))));
         invalidate();
     }
@@ -43,7 +43,7 @@ public final class bt extends LinearLayout implements tue {
             return;
         }
         ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(250L);
-        duration.setInterpolator(dv3.e);
+        duration.setInterpolator(tt3.e);
         duration.addUpdateListener(new f0(this, (byte) 8));
         duration.start();
     }
@@ -60,7 +60,7 @@ public final class bt extends LinearLayout implements tue {
         canvas.drawRoundRect(rectF, pm.M(18.0f), pm.M(18.0f), paint);
     }
 
-    @Override // tue
+    @Override // xue
     public final void updateColors() {
         try {
             if (!this.f || this.d == null) {
@@ -68,11 +68,11 @@ public final class bt extends LinearLayout implements tue {
             }
             a(this.e);
         } catch (Exception e) {
-            qe4.g(e, true);
+            xc4.g(e, true);
         }
     }
 
-    @Override // tue
+    @Override // xue
     public final void addColorKeys(HashSet hashSet) {
     }
 }

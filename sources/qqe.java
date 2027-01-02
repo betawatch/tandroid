@@ -1,38 +1,73 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class qqe extends ReplacementSpan {
-    public float a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Paint d;
+public final class qqe extends TextView {
+    public static final /* synthetic */ int d = 0;
+    public final rqe a;
+    public boolean b;
+    public boolean c;
 
-    public qqe(int i, Paint paint, String str) {
-        this.b = str;
-        this.c = i;
-        this.d = paint;
+    public qqe(rqe rqeVar, String str) {
+        super(rqeVar.getContext());
+        this.a = rqeVar;
+        ave aveVar = rqeVar.a;
+        setPadding(pm.M(12.66f), pm.M(9.33f), pm.M(12.66f), pm.M(9.33f));
+        fwe.X(this, eve.A6, aveVar);
+        setTypeface(pm.o());
+        setTextSize(1, 14.0f);
+        setText(str);
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float f2 = (i3 + i5) / 2.0f;
-        float M = pm.M(19.0f);
-        paint.setColor(this.c);
-        float f3 = M / 2.0f;
-        canvas.drawRoundRect(f, f2 - f3, f + this.a + pm.M(11.33f), f2 + f3, f3, f3, this.d);
-        canvas.drawText(this.b, pm.O(5.66f) + f, i5 - pm.M(6.0f), paint);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        float O = pm.O(11.33f);
-        float measureText = paint.measureText(this.b);
-        this.a = measureText;
-        return (int) (O + measureText);
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        Path path;
+        Path path2;
+        Path path3;
+        Path path4;
+        boolean z = this.b;
+        rqe rqeVar = this.a;
+        if (z || this.c) {
+            canvas2 = canvas;
+            float M = pm.M(10.0f);
+            float[] fArr = rqeVar.c;
+            float f = rqeVar.h;
+            float f2 = this.b ? M : 0.0f;
+            fArr[1] = f2;
+            fArr[0] = f2;
+            fArr[3] = 0.0f;
+            fArr[2] = 0.0f;
+            fArr[5] = 0.0f;
+            fArr[4] = 0.0f;
+            if (!this.c) {
+                M = 0.0f;
+            }
+            fArr[7] = M;
+            fArr[6] = M;
+            path = rqeVar.b;
+            path.rewind();
+            RectF rectF = pm.P;
+            rectF.set(f, f, getWidth() + f, ((this.c ? -1 : 1) * f) + getHeight());
+            path2 = rqeVar.b;
+            path2.addRoundRect(rectF, rqeVar.c, Path.Direction.CW);
+            path3 = rqeVar.b;
+            canvas2.drawPath(path3, rqeVar.d);
+            path4 = rqeVar.b;
+            canvas2.drawPath(path4, rqeVar.e);
+        } else {
+            float f3 = rqeVar.h;
+            float f4 = rqeVar.h;
+            canvas2 = canvas;
+            canvas2.drawRect(f3, f3, getWidth() + f4, getHeight() + f4, rqeVar.d);
+            float f5 = rqeVar.h;
+            canvas2.drawRect(f5, f5, getWidth() + f4, getHeight() + f4, rqeVar.e);
+        }
+        super.onDraw(canvas2);
     }
 }

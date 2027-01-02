@@ -1,60 +1,46 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class rx0 extends AnimatorListenerAdapter {
+public final /* synthetic */ class rx0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ mi4 b;
 
-    public /* synthetic */ rx0(Object obj, int i, int i2, byte b) {
+    public /* synthetic */ rx0(mi4 mi4Var, byte b) {
         this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.c = i2;
+        this.b = mi4Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.d;
-        int i = this.c;
-        int i2 = this.b;
+        byte b2 = 1;
+        mi4 mi4Var = this.b;
         switch (b) {
             case 0:
-                cy0 cy0Var = (cy0) obj;
-                cy0Var.W = en2.f(1.0f, i2, i);
-                cy0Var.h();
+                z1e z1eVar = new z1e();
+                xx0 xx0Var = (xx0) mi4Var.e;
+                z1eVar.bot = rd7.w1(xx0Var.L).s1(xx0Var.M);
+                z1eVar.enabled = false;
+                ConnectionsManager.getInstance(xx0Var.L).sendRequest(z1eVar, new sx0(mi4Var, b2));
                 break;
             case 1:
-                vd5 vd5Var = (vd5) obj;
-                vd5Var.P = i2;
-                vd5Var.Q = i;
-                vd5Var.J.setColorFilter(new PorterDuffColorFilter(vd5Var.P, PorterDuff.Mode.MULTIPLY));
-                vd5Var.I.setColor(vd5Var.P);
-                vd5Var.r.setColor(vd5Var.Q);
-                vd5Var.N.d(en2.p(vd5Var.Q, 38));
-                break;
-            case 2:
-                qe5 qe5Var = (qe5) obj;
-                qe5Var.E0 = i2;
-                qe5Var.F0 = i2;
-                qe5Var.G0 = i;
-                qe5Var.W.setColor(i);
-                if (qe5Var.V > 0.0f) {
-                    qe5Var.invalidate();
-                    break;
-                }
+                xx0 xx0Var2 = (xx0) mi4Var.e;
+                ds0.d(xx0Var2.getContext(), xx0Var2.L, xx0Var2.M).k(false, null);
                 break;
             default:
-                if (i2 != i) {
-                    ((neb) obj).Q(i2, i);
+                xx0 xx0Var3 = (xx0) mi4Var.e;
+                e T = LaunchActivity.T();
+                if (T != null && T.getParentLayout() != null) {
+                    hm5 parentLayout = T.getParentLayout();
+                    T.presentFragment(ProfileActivity.m3(xx0Var3.M));
+                    pm.k3(parentLayout, "botPermissionLocation");
+                    xx0Var3.m(true);
                     break;
                 }
                 break;

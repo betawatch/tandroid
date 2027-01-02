@@ -1,23 +1,19 @@
 // default package
 
-import android.graphics.RectF;
-import android.view.View;
+import java.util.Collections;
+import java.util.Set;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class i35 {
-    public final View a;
-    public final z25 b;
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
-    public final RectF e = new RectF();
-    public final RectF f = new RectF();
-    public final RectF g = new RectF();
-    public boolean h;
-    public boolean i;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class i35 {
+    public static final Set a = Collections.newSetFromMap(new WeakHashMap());
 
-    public i35(View view, z25 z25Var) {
-        this.a = view;
-        this.b = z25Var;
+    public boolean a(lhg lhgVar) {
+        throw new UnsupportedOperationException();
+    }
+
+    public void b() {
+        throw new UnsupportedOperationException();
     }
 }

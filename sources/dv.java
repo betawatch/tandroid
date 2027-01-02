@@ -2,9 +2,9 @@
 
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class dv extends e4h {
+public final class dv extends y3h {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -13,16 +13,16 @@ public final class dv extends e4h {
         this.b = obj;
     }
 
-    @Override // e4h, ny0
+    @Override // y3h, iy0
     public final void a() {
         switch (this.a) {
             case 3:
-                ((bia) this.b).S1 = true;
+                ((lda) this.b).S1 = true;
                 break;
         }
     }
 
-    @Override // e4h, ny0
+    @Override // y3h, iy0
     public final boolean b() {
         boolean z;
         byte b = this.a;
@@ -30,17 +30,17 @@ public final class dv extends e4h {
         switch (b) {
             case 0:
                 l lVar = (l) obj;
-                ate ateVar = lVar.U0;
-                if (ateVar == null || !ateVar.w()) {
+                fte fteVar = lVar.U0;
+                if (fteVar == null || !fteVar.w()) {
                     return true;
                 }
                 lVar.U0.e(false);
                 return false;
             case 1:
-                z = ((x95) obj).m;
+                z = ((b85) obj).m;
                 break;
             case 2:
-                z = ((na5) obj).d;
+                z = ((r85) obj).d;
                 break;
             default:
                 return super.b();

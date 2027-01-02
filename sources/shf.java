@@ -1,38 +1,20 @@
 // default package
 
-import android.content.Context;
-import android.os.SystemClock;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class shf implements wj2, ar2, uu3 {
-    public /* synthetic */ shf(Context context) {
-    }
+public final class shf extends e4 {
+    public static final Parcelable.Creator<shf> CREATOR = new tuh((byte) 29);
+    public String a;
+    public String b;
 
-    @Override // wj2
-    public final long a() {
-        return SystemClock.elapsedRealtime();
-    }
-
-    @Override // uu3
-    public final le0 b(Context context, String str, tu3 tu3Var) {
-        le0 le0Var = new le0();
-        int a = tu3Var.a(context, str, true);
-        le0Var.b = a;
-        if (a != 0) {
-            le0Var.c = 1;
-            return le0Var;
-        }
-        int b = tu3Var.b(context, str);
-        le0Var.a = b;
-        if (b != 0) {
-            le0Var.c = -1;
-        }
-        return le0Var;
-    }
-
-    @Override // ar2
-    public final Object p0(hm2 hm2Var) {
-        return new w64(hm2Var.d(zj7.class));
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9i.r(parcel, 20293);
+        c9i.l(parcel, 2, this.a);
+        c9i.l(parcel, 3, this.b);
+        c9i.s(parcel, r);
     }
 }

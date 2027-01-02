@@ -1,78 +1,49 @@
 // default package
 
-import android.view.ScaleGestureDetector;
 import android.view.View;
-import org.telegram.messenger.Utilities;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class cx7 extends ScaleGestureDetector.SimpleOnScaleGestureListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ View b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class cx7 implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
+    public final View a;
+    public ViewTreeObserver b;
+    public final Runnable c;
 
-    public /* synthetic */ cx7(View view, byte b) {
-        this.a = b;
-        this.b = view;
+    public cx7(View view, Runnable runnable) {
+        this.a = view;
+        this.b = view.getViewTreeObserver();
+        this.c = runnable;
     }
 
-    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
-    public final boolean onScale(ScaleGestureDetector scaleGestureDetector) {
-        tdb tdbVar;
-        byte b = this.a;
-        View view = this.b;
-        switch (b) {
-            case 0:
-                ex7 ex7Var = (ex7) view;
-                ex7Var.g(ex7Var.f + ((float) (Math.log(scaleGestureDetector.getScaleFactor()) / 0.6931471805599453d)), scaleGestureDetector.getFocusX(), scaleGestureDetector.getFocusY());
-                return true;
-            default:
-                meb mebVar = (meb) view;
-                neb nebVar = mebVar.i0;
-                if (!mebVar.e0 || (tdbVar = nebVar.F0) == null || nebVar.j0 != 0 || tdbVar.s || nebVar.E0.getFilledProgress() >= 1.0f) {
-                    return false;
-                }
-                float scaleFactor = nebVar.X1 + ((scaleGestureDetector.getScaleFactor() - 1.0f) * 0.75f);
-                nebVar.X1 = scaleFactor;
-                nebVar.X1 = Utilities.i(scaleFactor, 1.0f, 0.0f);
-                nebVar.F0.setZoom(nebVar.X1);
-                ucg ucgVar = nebVar.Z0;
-                if (ucgVar != null) {
-                    ucgVar.b(false, nebVar.X1);
-                }
-                nebVar.j0(true);
-                return true;
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        boolean isAlive = this.b.isAlive();
+        View view = this.a;
+        if (isAlive) {
+            this.b.removeOnPreDrawListener(this);
+        } else {
+            view.getViewTreeObserver().removeOnPreDrawListener(this);
         }
+        view.removeOnAttachStateChangeListener(this);
+        this.c.run();
+        return true;
     }
 
-    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
-    public final boolean onScaleBegin(ScaleGestureDetector scaleGestureDetector) {
-        switch (this.a) {
-            case 1:
-                meb mebVar = (meb) this.b;
-                neb nebVar = mebVar.i0;
-                if (nebVar.F0 != null && nebVar.j0 == 0 && !nebVar.O0) {
-                    mebVar.e0 = true;
-                    break;
-                }
-                break;
-        }
-        return super.onScaleBegin(scaleGestureDetector);
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        this.b = view.getViewTreeObserver();
     }
 
-    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
-    public final void onScaleEnd(ScaleGestureDetector scaleGestureDetector) {
-        switch (this.a) {
-            case 1:
-                meb mebVar = (meb) this.b;
-                mebVar.e0 = false;
-                neb nebVar = mebVar.i0;
-                nebVar.d(false);
-                nebVar.c();
-                super.onScaleEnd(scaleGestureDetector);
-                break;
-            default:
-                super.onScaleEnd(scaleGestureDetector);
-                break;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        boolean isAlive = this.b.isAlive();
+        View view2 = this.a;
+        if (isAlive) {
+            this.b.removeOnPreDrawListener(this);
+        } else {
+            view2.getViewTreeObserver().removeOnPreDrawListener(this);
         }
+        view2.removeOnAttachStateChangeListener(this);
     }
 }

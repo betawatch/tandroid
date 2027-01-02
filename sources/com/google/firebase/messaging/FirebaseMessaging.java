@@ -18,75 +18,75 @@ import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public class FirebaseMessaging {
-    public static ina l;
-    public static x19 m = new cr2((byte) 5);
+    public static i88 l;
+    public static oy8 m = new gq2((byte) 5);
     public static ScheduledThreadPoolExecutor n;
-    public final rk4 a;
+    public final xi4 a;
     public final Context b;
     public final sq c;
-    public final hm2 d;
-    public final k49 e;
-    public final gk4 f;
+    public final ll2 d;
+    public final u38 e;
+    public final mi4 f;
     public final ScheduledThreadPoolExecutor g;
     public final ThreadPoolExecutor h;
-    public final hj7 i;
-    public final al4 j;
+    public final sg7 i;
+    public final gj4 j;
     public boolean k;
 
-    public FirebaseMessaging(rk4 rk4Var, x19 x19Var, x19 x19Var2, al4 al4Var, x19 x19Var3, ihb ihbVar) {
-        rk4Var.a();
-        Context context = rk4Var.a;
-        hj7 hj7Var = new hj7();
+    public FirebaseMessaging(xi4 xi4Var, oy8 oy8Var, oy8 oy8Var2, gj4 gj4Var, oy8 oy8Var3, acb acbVar) {
+        xi4Var.a();
+        Context context = xi4Var.a;
+        sg7 sg7Var = new sg7();
         final byte b = 0;
-        hj7Var.a = (byte) 0;
-        hj7Var.d = context;
-        rk4Var.a();
-        bu9 bu9Var = new bu9(rk4Var.a);
+        sg7Var.a = (byte) 0;
+        sg7Var.d = context;
+        xi4Var.a();
+        sp9 sp9Var = new sp9(xi4Var.a);
         sq sqVar = new sq();
-        sqVar.a = rk4Var;
-        sqVar.b = hj7Var;
-        sqVar.c = bu9Var;
-        sqVar.d = x19Var;
-        sqVar.e = x19Var2;
-        sqVar.f = al4Var;
-        ExecutorService newSingleThreadExecutor = Executors.newSingleThreadExecutor(new yv7("Firebase-Messaging-Task"));
+        sqVar.a = xi4Var;
+        sqVar.b = sg7Var;
+        sqVar.c = sp9Var;
+        sqVar.d = oy8Var;
+        sqVar.e = oy8Var2;
+        sqVar.f = gj4Var;
+        ExecutorService newSingleThreadExecutor = Executors.newSingleThreadExecutor(new jt7("Firebase-Messaging-Task"));
         final byte b2 = 1;
-        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new yv7("Firebase-Messaging-Init"));
-        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(0, 1, 30L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new yv7("Firebase-Messaging-File-Io"));
+        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new jt7("Firebase-Messaging-Init"));
+        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(0, 1, 30L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new jt7("Firebase-Messaging-File-Io"));
         this.k = false;
-        m = x19Var3;
-        this.a = rk4Var;
-        this.f = new gk4(this, ihbVar);
-        rk4Var.a();
-        Context context2 = rk4Var.a;
+        m = oy8Var3;
+        this.a = xi4Var;
+        this.f = new mi4(this, acbVar);
+        xi4Var.a();
+        Context context2 = xi4Var.a;
         this.b = context2;
-        ra4 ra4Var = new ra4();
-        this.i = hj7Var;
+        z84 z84Var = new z84();
+        this.i = sg7Var;
         this.c = sqVar;
-        this.j = al4Var;
-        hm2 hm2Var = new hm2(context2, rk4Var, al4Var, sqVar, hj7Var);
-        this.d = hm2Var;
-        this.e = new k49(newSingleThreadExecutor);
+        this.j = gj4Var;
+        ll2 ll2Var = new ll2(context2, xi4Var, gj4Var, sqVar, sg7Var);
+        this.d = ll2Var;
+        this.e = new u38(newSingleThreadExecutor);
         this.g = scheduledThreadPoolExecutor;
         this.h = threadPoolExecutor;
-        rk4Var.a();
-        Context context3 = rk4Var.a;
+        xi4Var.a();
+        Context context3 = xi4Var.a;
         if (context3 instanceof Application) {
-            ((Application) context3).registerActivityLifecycleCallbacks(ra4Var);
+            ((Application) context3).registerActivityLifecycleCallbacks(z84Var);
         } else {
             Log.w("FirebaseMessaging", "Context " + context3 + " was not an application, can't register for lifecycle callbacks. Some notification events may be dropped as a result.");
         }
-        if (hm2Var.v()) {
-            dl4 dl4Var = new dl4(this);
-            zk4 zk4Var = (zk4) al4Var;
-            synchronized (zk4Var) {
-                zk4Var.j.add(dl4Var);
+        if (ll2Var.s()) {
+            jj4 jj4Var = new jj4(this);
+            fj4 fj4Var = (fj4) gj4Var;
+            synchronized (fj4Var) {
+                fj4Var.j.add(jj4Var);
             }
         }
-        scheduledThreadPoolExecutor.execute(new Runnable(this) { // from class: el4
+        scheduledThreadPoolExecutor.execute(new Runnable(this) { // from class: kj4
             public final /* synthetic */ FirebaseMessaging b;
 
             {
@@ -101,7 +101,7 @@ public class FirebaseMessaging {
                 FirebaseMessaging firebaseMessaging = this.b;
                 switch (b3) {
                     case 0:
-                        if (firebaseMessaging.f.D() && firebaseMessaging.j(firebaseMessaging.d())) {
+                        if (firebaseMessaging.f.P() && firebaseMessaging.j(firebaseMessaging.d())) {
                             firebaseMessaging.h();
                             return;
                         }
@@ -112,21 +112,21 @@ public class FirebaseMessaging {
                         sq sqVar2 = firebaseMessaging.c;
                         boolean g = firebaseMessaging.g();
                         if (Build.VERSION.SDK_INT >= 29) {
-                            SharedPreferences a = j7i.a(context4);
+                            SharedPreferences a = n7i.a(context4);
                             if (!a.contains("proxy_retention") || a.getBoolean("proxy_retention", false) != g) {
-                                bu9 bu9Var2 = (bu9) sqVar2.c;
-                                if (bu9Var2.c.b() >= 241100000) {
-                                    Bundle m2 = os2.m("proxy_retention", g);
-                                    nti t = nti.t(bu9Var2.b);
+                                sp9 sp9Var2 = (sp9) sqVar2.c;
+                                if (sp9Var2.c.b() >= 241100000) {
+                                    Bundle m2 = sr2.m("proxy_retention", g);
+                                    gti t = gti.t(sp9Var2.b);
                                     synchronized (t) {
                                         i = t.a;
                                         t.a = i + 1;
                                     }
-                                    forException = t.u(new joi(i, 4, m2, (byte) 0));
+                                    forException = t.u(new coi(i, 4, m2, (byte) 0));
                                 } else {
                                     forException = Tasks.forException(new IOException("SERVICE_NOT_AVAILABLE"));
                                 }
-                                forException.addOnSuccessListener(new mc((byte) 1), new y51(context4, g, (byte) 12));
+                                forException.addOnSuccessListener(new mc((byte) 1), new s51(context4, g, (byte) 12));
                             }
                         }
                         if (firebaseMessaging.g()) {
@@ -137,9 +137,9 @@ public class FirebaseMessaging {
                 }
             }
         });
-        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor2 = new ScheduledThreadPoolExecutor(1, new yv7("Firebase-Messaging-Topics-Io"));
-        Tasks.call(scheduledThreadPoolExecutor2, new d7f(context2, scheduledThreadPoolExecutor2, hj7Var, rk4Var, this, al4Var, (byte) 0)).addOnSuccessListener(scheduledThreadPoolExecutor, new fl4(this, b));
-        scheduledThreadPoolExecutor.execute(new Runnable(this) { // from class: el4
+        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor2 = new ScheduledThreadPoolExecutor(1, new jt7("Firebase-Messaging-Topics-Io"));
+        Tasks.call(scheduledThreadPoolExecutor2, new f7f(context2, scheduledThreadPoolExecutor2, sg7Var, xi4Var, this, gj4Var, (byte) 0)).addOnSuccessListener(scheduledThreadPoolExecutor, new lj4(this, b));
+        scheduledThreadPoolExecutor.execute(new Runnable(this) { // from class: kj4
             public final /* synthetic */ FirebaseMessaging b;
 
             {
@@ -154,7 +154,7 @@ public class FirebaseMessaging {
                 FirebaseMessaging firebaseMessaging = this.b;
                 switch (b3) {
                     case 0:
-                        if (firebaseMessaging.f.D() && firebaseMessaging.j(firebaseMessaging.d())) {
+                        if (firebaseMessaging.f.P() && firebaseMessaging.j(firebaseMessaging.d())) {
                             firebaseMessaging.h();
                             return;
                         }
@@ -165,21 +165,21 @@ public class FirebaseMessaging {
                         sq sqVar2 = firebaseMessaging.c;
                         boolean g = firebaseMessaging.g();
                         if (Build.VERSION.SDK_INT >= 29) {
-                            SharedPreferences a = j7i.a(context4);
+                            SharedPreferences a = n7i.a(context4);
                             if (!a.contains("proxy_retention") || a.getBoolean("proxy_retention", false) != g) {
-                                bu9 bu9Var2 = (bu9) sqVar2.c;
-                                if (bu9Var2.c.b() >= 241100000) {
-                                    Bundle m2 = os2.m("proxy_retention", g);
-                                    nti t = nti.t(bu9Var2.b);
+                                sp9 sp9Var2 = (sp9) sqVar2.c;
+                                if (sp9Var2.c.b() >= 241100000) {
+                                    Bundle m2 = sr2.m("proxy_retention", g);
+                                    gti t = gti.t(sp9Var2.b);
                                     synchronized (t) {
                                         i = t.a;
                                         t.a = i + 1;
                                     }
-                                    forException = t.u(new joi(i, 4, m2, (byte) 0));
+                                    forException = t.u(new coi(i, 4, m2, (byte) 0));
                                 } else {
                                     forException = Tasks.forException(new IOException("SERVICE_NOT_AVAILABLE"));
                                 }
-                                forException.addOnSuccessListener(new mc((byte) 1), new y51(context4, g, (byte) 12));
+                                forException.addOnSuccessListener(new mc((byte) 1), new s51(context4, g, (byte) 12));
                             }
                         }
                         if (firebaseMessaging.g()) {
@@ -196,52 +196,52 @@ public class FirebaseMessaging {
         synchronized (FirebaseMessaging.class) {
             ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = n;
             if (scheduledThreadPoolExecutor == null) {
-                scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new yv7("TAG"));
+                scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new jt7("TAG"));
                 n = scheduledThreadPoolExecutor;
             }
             scheduledThreadPoolExecutor.schedule(runnable, j, TimeUnit.SECONDS);
         }
     }
 
-    public static synchronized ina c(Context context) {
-        ina inaVar;
+    public static synchronized i88 c(Context context) {
+        i88 i88Var;
         synchronized (FirebaseMessaging.class) {
-            inaVar = l;
-            if (inaVar == null) {
-                inaVar = new ina(context);
-                l = inaVar;
+            i88Var = l;
+            if (i88Var == null) {
+                i88Var = new i88(context);
+                l = i88Var;
             }
         }
-        return inaVar;
+        return i88Var;
     }
 
     @Deprecated
-    public static synchronized FirebaseMessaging getInstance(rk4 rk4Var) {
+    public static synchronized FirebaseMessaging getInstance(xi4 xi4Var) {
         FirebaseMessaging firebaseMessaging;
         synchronized (FirebaseMessaging.class) {
-            firebaseMessaging = (FirebaseMessaging) rk4Var.b(FirebaseMessaging.class);
-            z6i.i(firebaseMessaging, "Firebase Messaging component is not present");
+            firebaseMessaging = (FirebaseMessaging) xi4Var.b(FirebaseMessaging.class);
+            c7i.i(firebaseMessaging, "Firebase Messaging component is not present");
         }
         return firebaseMessaging;
     }
 
     public final String a() {
         Task task;
-        i40 d = d();
+        h40 d = d();
         if (!j(d)) {
             return (String) d.b;
         }
-        String b = hj7.b(this.a);
-        k49 k49Var = this.e;
-        synchronized (k49Var) {
-            task = (Task) ((cu) k49Var.c).get(b);
+        String b = sg7.b(this.a);
+        u38 u38Var = this.e;
+        synchronized (u38Var) {
+            task = (Task) ((cu) u38Var.c).get(b);
             if (task == null) {
                 if (Log.isLoggable("FirebaseMessaging", 3)) {
                     Log.d("FirebaseMessaging", "Making new request for: " + b);
                 }
-                hm2 hm2Var = this.d;
-                task = hm2Var.K().continueWithTask(Executors.newSingleThreadExecutor(new yv7("Firebase-Messaging-Task")), new dz4((Object) hm2Var, (byte) 4)).onSuccessTask(this.h, new qu2((Object) this, (Object) b, (Object) d, (byte) 12)).continueWithTask((ExecutorService) k49Var.b, new ga8((Object) k49Var, (Object) b, (byte) 24));
-                ((cu) k49Var.c).put(b, task);
+                ll2 ll2Var = this.d;
+                task = ll2Var.I().continueWithTask(Executors.newSingleThreadExecutor(new jt7("Firebase-Messaging-Task")), new ix4((Object) ll2Var, (byte) 4)).onSuccessTask(this.h, new st2((Object) this, (Object) b, (Object) d, (byte) 12)).continueWithTask((ExecutorService) u38Var.b, new n78((Object) u38Var, (Object) b, (byte) 24));
+                ((cu) u38Var.c).put(b, task);
             } else if (Log.isLoggable("FirebaseMessaging", 3)) {
                 Log.d("FirebaseMessaging", "Joining ongoing request for: " + b);
             }
@@ -253,15 +253,15 @@ public class FirebaseMessaging {
         }
     }
 
-    public final i40 d() {
-        i40 f;
-        ina c = c(this.b);
-        rk4 rk4Var = this.a;
-        rk4Var.a();
-        String d = "[DEFAULT]".equals(rk4Var.b) ? "" : rk4Var.d();
-        String b = hj7.b(this.a);
+    public final h40 d() {
+        h40 f;
+        i88 c = c(this.b);
+        xi4 xi4Var = this.a;
+        xi4Var.a();
+        String d = "[DEFAULT]".equals(xi4Var.b) ? "" : xi4Var.d();
+        String b = sg7.b(this.a);
         synchronized (c) {
-            f = i40.f(((SharedPreferences) c.b).getString(d + "|T|" + b + "|*", null));
+            f = h40.f(((SharedPreferences) c.b).getString(d + "|T|" + b + "|*", null));
         }
         return f;
     }
@@ -269,20 +269,20 @@ public class FirebaseMessaging {
     public final void e() {
         Task forException;
         int i;
-        bu9 bu9Var = (bu9) this.c.c;
+        sp9 sp9Var = (sp9) this.c.c;
         byte b = 1;
-        if (bu9Var.c.b() >= 241100000) {
-            nti t = nti.t(bu9Var.b);
+        if (sp9Var.c.b() >= 241100000) {
+            gti t = gti.t(sp9Var.b);
             Bundle bundle = Bundle.EMPTY;
             synchronized (t) {
                 i = t.a;
                 t.a = i + 1;
             }
-            forException = t.u(new joi(i, 5, bundle, (byte) 1)).continueWith(nq3.d, ntf.a);
+            forException = t.u(new coi(i, 5, bundle, (byte) 1)).continueWith(ep3.d, ltf.a);
         } else {
             forException = Tasks.forException(new IOException("SERVICE_NOT_AVAILABLE"));
         }
-        forException.addOnSuccessListener(this.g, new fl4(this, b));
+        forException.addOnSuccessListener(this.g, new lj4(this, b));
     }
 
     public final synchronized void f(boolean z) {
@@ -296,7 +296,7 @@ public class FirebaseMessaging {
             return false;
         }
         if (this.a.b(zk.class) == null) {
-            return a4i.a() && m != null;
+            return h4i.a() && m != null;
         }
         return true;
     }
@@ -308,21 +308,21 @@ public class FirebaseMessaging {
     }
 
     public final synchronized void i(long j) {
-        b(new xs0(this, Math.min(Math.max(30L, j << 1), 28800L)), j);
+        b(new us0(this, Math.min(Math.max(30L, j << 1), 28800L)), j);
         this.k = true;
     }
 
-    public final boolean j(i40 i40Var) {
+    public final boolean j(h40 h40Var) {
         String str;
-        if (i40Var != null) {
-            String str2 = (String) i40Var.b;
+        if (h40Var != null) {
+            String str2 = (String) h40Var.b;
             String a = this.i.a();
-            if (System.currentTimeMillis() <= i40Var.a + 604800000 && a.equals((String) i40Var.c)) {
-                if (!this.d.v()) {
+            if (System.currentTimeMillis() <= h40Var.a + 604800000 && a.equals((String) h40Var.c)) {
+                if (!this.d.s()) {
                     return str2.length() <= 22;
                 }
                 try {
-                    str = (String) Tasks.await(((zk4) this.j).e());
+                    str = (String) Tasks.await(((fj4) this.j).e());
                 } catch (InterruptedException | ExecutionException unused) {
                     str = null;
                 }

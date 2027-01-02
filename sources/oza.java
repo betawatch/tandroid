@@ -1,39 +1,103 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class oza implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l0b b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class oza extends LinearLayout implements xue {
+    public final TextView[] a;
+    public final TextView[] b;
+    public final TextView[] c;
 
-    public /* synthetic */ oza(l0b l0bVar, byte b) {
-        this.a = b;
-        this.b = l0bVar;
+    public oza(Context context, int i) {
+        super(context);
+        int i2 = i << 1;
+        this.a = new TextView[i2];
+        this.b = new TextView[i2];
+        this.c = new TextView[i2];
+        setOrientation(1);
+        setPadding(pm.M(16.0f), 0, pm.M(16.0f), 0);
+        for (int i3 = 0; i3 < i; i3++) {
+            LinearLayout j = s98.j(context, 0);
+            for (int i4 = 0; i4 < 2; i4++) {
+                LinearLayout j2 = s98.j(context, 1);
+                LinearLayout j3 = s98.j(context, 0);
+                int i5 = (i3 << 1) + i4;
+                this.a[i5] = new TextView(context);
+                this.b[i5] = new TextView(context);
+                this.c[i5] = new TextView(context);
+                this.a[i5].setTypeface(pm.o());
+                this.a[i5].setTextSize(1, 17.0f);
+                this.c[i5].setTextSize(1, 13.0f);
+                this.c[i5].setGravity(3);
+                this.b[i5].setTextSize(1, 13.0f);
+                this.b[i5].setPadding(pm.M(4.0f), 0, 0, 0);
+                j3.addView(this.a[i5]);
+                j3.addView(this.b[i5]);
+                j2.addView(j3);
+                j2.addView(this.c[i5]);
+                j.addView(j2, f2i.l(1.0f, -1, -2));
+            }
+            addView(j, f2i.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, 16.0f));
+        }
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, jxb jxbVar) {
-        byte b = this.a;
-        l0b l0bVar = this.b;
-        switch (b) {
-            case 0:
-                pm.h3(new qza(l0bVar, tLObject, (byte) 0));
-                break;
-            case 1:
-                pm.h3(new qza(l0bVar, tLObject, (byte) 1));
-                break;
-            case 2:
-                pm.h3(new qza(l0bVar, tLObject, (byte) 2));
-                break;
-            case 3:
-                pm.h3(new qza(l0bVar, tLObject, (byte) 3));
-                break;
-            default:
-                pm.h3(new qza(l0bVar, tLObject, (byte) 5));
-                break;
+    public final void a(String str, int i, String str2, String str3) {
+        this.a[i].setText(str);
+        this.b[i].setText(str2);
+        this.c[i].setText(str3);
+        updateColors();
+    }
+
+    public void setData(qza qzaVar) {
+        TextView[] textViewArr = this.a;
+        textViewArr[0].setText(qzaVar.b);
+        textViewArr[1].setText(qzaVar.f);
+        textViewArr[2].setText(qzaVar.j);
+        textViewArr[3].setText(qzaVar.n);
+        TextView[] textViewArr2 = this.b;
+        textViewArr2[0].setText(qzaVar.c);
+        textViewArr2[0].setTag(Integer.valueOf(qzaVar.d ? eve.r6 : eve.j7));
+        textViewArr2[1].setText(qzaVar.g);
+        textViewArr2[1].setTag(Integer.valueOf(qzaVar.h ? eve.r6 : eve.j7));
+        textViewArr2[2].setText(qzaVar.k);
+        textViewArr2[2].setTag(Integer.valueOf(qzaVar.l ? eve.r6 : eve.j7));
+        textViewArr2[3].setText(qzaVar.o);
+        textViewArr2[3].setTag(Integer.valueOf(qzaVar.p ? eve.r6 : eve.j7));
+        TextView[] textViewArr3 = this.c;
+        textViewArr3[0].setText(qzaVar.a);
+        textViewArr3[1].setText(qzaVar.e);
+        textViewArr3[2].setText(qzaVar.i);
+        textViewArr3[3].setText(qzaVar.m);
+        updateColors();
+    }
+
+    @Override // xue
+    public final void updateColors() {
+        TextView[] textViewArr;
+        TextView[] textViewArr2;
+        TextView[] textViewArr3 = this.a;
+        if (textViewArr3 == null || (textViewArr = this.b) == null || (textViewArr2 = this.c) == null) {
+            return;
         }
+        for (int i = 0; i < textViewArr3.length; i++) {
+            TextView textView = textViewArr3[i];
+            int i2 = eve.A6;
+            textView.setTextColor(eve.v0(null, i2, false));
+            textViewArr2[i].setTextColor(eve.v0(null, eve.t6, false));
+            Integer num = (Integer) textViewArr[i].getTag();
+            if (num != null) {
+                textViewArr[i].setTextColor(eve.v0(null, num.intValue(), false));
+            } else {
+                textViewArr[i].setTextColor(eve.v0(null, i2, false));
+            }
+        }
+    }
+
+    @Override // xue
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

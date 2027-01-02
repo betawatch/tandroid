@@ -1,53 +1,51 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class mq2 {
-    public final String a;
-    public final Set b;
-    public final Set c;
-    public final byte d;
-    public final boolean e;
-    public final ar2 f;
-    public final Set g;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class mq2 extends kq2 {
+    public int d;
+    public boolean e;
+    public final /* synthetic */ byte f;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public mq2(String str, Set set, Set set2, int i, int i2, ar2 ar2Var, Set set3) {
-        this.a = str;
-        this.b = DesugarCollections.unmodifiableSet(set);
-        this.c = DesugarCollections.unmodifiableSet(set2);
-        this.d = i;
-        this.e = i2;
-        this.f = ar2Var;
-        this.g = DesugarCollections.unmodifiableSet(set3);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ mq2(byte b) {
+        super((byte) 0);
+        this.f = b;
     }
 
-    public static lq2 a(k59 k59Var) {
-        return new lq2(k59Var, new k59[0]);
-    }
-
-    public static lq2 b(Class cls) {
-        return new lq2(cls, new Class[0]);
-    }
-
-    public static mq2 c(Object obj, Class cls, Class... clsArr) {
-        HashSet hashSet = new HashSet();
-        HashSet hashSet2 = new HashSet();
-        HashSet hashSet3 = new HashSet();
-        hashSet.add(k59.a(cls));
-        for (Class cls2 : clsArr) {
-            d7i.a(cls2, "Null interface");
-            hashSet.add(k59.a(cls2));
+    @Override // v4g
+    public final void L(Canvas canvas, i4g i4gVar) {
+        switch (this.f) {
+            case 0:
+                v(canvas, i4gVar, i4gVar.b(), -16777216);
+                break;
+            default:
+                v(canvas, i4gVar, i4gVar.e(), i4gVar.j);
+                break;
         }
-        return new mq2(null, new HashSet(hashSet), new HashSet(hashSet2), 0, 0, new kq2(obj, (byte) 0), hashSet3);
     }
 
-    public final String toString() {
-        return "Component<" + Arrays.toString(this.b.toArray()) + ">{" + ((int) this.d) + ", type=" + (this.e ? 1 : 0) + ", deps=" + Arrays.toString(this.c.toArray()) + "}";
+    public final void v(Canvas canvas, i4g i4gVar, int i, int i2) {
+        s(i4gVar.k, i4gVar);
+        Paint paint = (Paint) this.a;
+        Shader shader = paint.getShader();
+        BitmapShader bitmapShader = ((sba) this.b).d;
+        if (shader != bitmapShader) {
+            paint.setShader(bitmapShader);
+        }
+        if (!this.e || this.d != i2) {
+            this.e = true;
+            this.d = i2;
+            paint.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.DST_OVER));
+        }
+        paint.setColor(i);
+        c(canvas, i4gVar);
     }
 }

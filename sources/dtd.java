@@ -1,52 +1,81 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnum;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLParseException;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class dtd extends btd {
-    public int count;
-    private int flags;
-    public boolean has_more;
-    public String state;
-    public b0d stealth_mode;
-    public ArrayList<qnc> peer_stories = new ArrayList<>();
-    public ArrayList<iqb> chats = new ArrayList<>();
-    public ArrayList<s8d> users = new ArrayList<>();
+public enum dtd implements TLEnum {
+    a(-891180321),
+    b(8322574),
+    c(1258941372),
+    d(1384777335),
+    e(-1278304028),
+    f(1086091090),
+    h(-1373745011),
+    n(172975040),
+    r(-1432995067),
+    s(276907596);
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "stories.allStories";
+    public final int constructor;
+
+    dtd(int i) {
+        this.constructor = i;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.has_more = TLObject.hasFlag(readInt32, 1);
-        this.count = inputSerializedData.readInt32(z);
-        this.state = inputSerializedData.readString(z);
-        this.peer_stories = Vector.deserialize(inputSerializedData, new ctd((byte) 0), z);
-        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
-        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
-        this.stealth_mode = b0d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    public static dtd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        dtd dtdVar;
+        switch (i) {
+            case -1432995067:
+                dtdVar = r;
+                break;
+            case -1373745011:
+                dtdVar = h;
+                break;
+            case -1278304028:
+                dtdVar = e;
+                break;
+            case -891180321:
+                dtdVar = a;
+                break;
+            case 8322574:
+                dtdVar = b;
+                break;
+            case 172975040:
+                dtdVar = n;
+                break;
+            case 276907596:
+                dtdVar = s;
+                break;
+            case 1086091090:
+                dtdVar = f;
+                break;
+            case 1258941372:
+                dtdVar = c;
+                break;
+            case 1384777335:
+                dtdVar = d;
+                break;
+            default:
+                dtdVar = null;
+                break;
+        }
+        if (dtdVar == null) {
+            TLParseException.doThrowOrLog(inputSerializedData, "storage.FileType", i, z);
+        }
+        return dtdVar;
     }
 
-    @Override // org.telegram.tgnet.TLObject
+    @Override // org.telegram.tgnet.TLEnum
+    public final /* synthetic */ boolean is(TLObject tLObject) {
+        return dja.b(this, tLObject);
+    }
+
+    @Override // org.telegram.tgnet.TLEnum
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1862033025);
-        int flag = TLObject.setFlag(this.flags, 1, this.has_more);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt32(this.count);
-        outputSerializedData.writeString(this.state);
-        Vector.serialize(outputSerializedData, this.peer_stories);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
-        this.stealth_mode.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

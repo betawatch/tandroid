@@ -1,37 +1,27 @@
 // default package
 
-import android.app.Dialog;
-import android.view.ViewTreeObserver;
+import android.content.Context;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class mx1 implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Dialog b;
-    public final /* synthetic */ ChatActivityEnterView c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class mx1 extends h77 {
+    public final /* synthetic */ jwf H0;
+    public final /* synthetic */ ChatActivityEnterView I0;
 
-    public /* synthetic */ mx1(ChatActivityEnterView chatActivityEnterView, Dialog dialog, byte b) {
-        this.a = b;
-        this.c = chatActivityEnterView;
-        this.b = dialog;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mx1(ChatActivityEnterView chatActivityEnterView, Context context, ave aveVar, jwf jwfVar) {
+        super(context, aveVar);
+        this.I0 = chatActivityEnterView;
+        this.H0 = jwfVar;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        Dialog dialog = this.b;
-        ChatActivityEnterView chatActivityEnterView = this.c;
-        switch (b) {
-            case 0:
-                chatActivityEnterView.t0.getViewTreeObserver().removeOnPreDrawListener(this);
-                chatActivityEnterView.t0.postDelayed(new ro1(dialog, (byte) 15), 100L);
-                break;
-            default:
-                chatActivityEnterView.t0.getViewTreeObserver().removeOnPreDrawListener(this);
-                chatActivityEnterView.t0.postDelayed(new ro1(dialog, (byte) 15), 100L);
-                break;
+    @Override // h77
+    public final void m(long j) {
+        this.I0.setEffectId(j);
+        jwf jwfVar = this.H0;
+        if (jwfVar != null) {
+            jwfVar.invalidate();
         }
-        return true;
     }
 }

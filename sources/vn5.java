@@ -1,61 +1,62 @@
 // default package
 
-import android.os.IBinder;
-import android.os.Parcel;
-import android.support.v4.media.session.PlaybackStateCompat;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class vn5 implements xn5 {
-    public IBinder a;
+public final class vn5 {
+    public final String a;
+    public final float b;
+    public final int c;
+    public final String d;
 
-    @Override // xn5
-    public final void C(tn5 tn5Var) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaSession");
-            obtain.writeStrongInterface(tn5Var);
-            this.a.transact(4, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
-        }
+    public vn5(float f, int i, String str, String str2) {
+        int i2 = gph.a;
+        this.a = str == null ? "" : str;
+        this.b = f;
+        this.c = i;
+        this.d = str2;
     }
 
-    @Override // xn5
-    public final void F(tn5 tn5Var) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaSession");
-            obtain.writeStrongInterface(tn5Var);
-            this.a.transact(3, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (!(obj instanceof vn5)) {
+            return false;
+        }
+        vn5 vn5Var = (vn5) obj;
+        return y5i.a(this.a, vn5Var.a) && Float.compare(this.b, vn5Var.b) == 0 && this.c == vn5Var.c && y5i.a(this.d, vn5Var.d);
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, Float.valueOf(this.b), Integer.valueOf(this.c), this.d});
     }
 
-    @Override // xn5
-    public final PlaybackStateCompat h() {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaSession");
-            this.a.transact(28, obtain, obtain2, 0);
-            obtain2.readException();
-            return (PlaybackStateCompat) szh.a(obtain2, PlaybackStateCompat.CREATOR);
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
-        }
+    public final String toString() {
+        mlf mlfVar = new mlf(vn5.class.getSimpleName(), (byte) 18);
+        byte b = 15;
+        mlf mlfVar2 = new mlf(b);
+        ((mlf) mlfVar.d).d = mlfVar2;
+        mlfVar.d = mlfVar2;
+        mlfVar2.c = this.a;
+        mlfVar2.b = "text";
+        String valueOf = String.valueOf(this.b);
+        rog rogVar = new rog(b);
+        ((mlf) mlfVar.d).d = rogVar;
+        mlfVar.d = rogVar;
+        rogVar.c = valueOf;
+        rogVar.b = "confidence";
+        String valueOf2 = String.valueOf(this.c);
+        rog rogVar2 = new rog(b);
+        ((mlf) mlfVar.d).d = rogVar2;
+        rogVar2.c = valueOf2;
+        rogVar2.b = "index";
+        mlf mlfVar3 = new mlf(b);
+        rogVar2.d = mlfVar3;
+        mlfVar.d = mlfVar3;
+        mlfVar3.c = this.d;
+        mlfVar3.b = "mid";
+        return mlfVar.toString();
     }
 }

@@ -1,26 +1,34 @@
 // default package
 
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class p83 extends ix2 {
-    public a93 a;
-    public on7 b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ a93 d;
-    public int e;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class p83 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ r83 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p83(a93 a93Var, ix2 ix2Var) {
-        super(ix2Var);
-        this.d = a93Var;
+    public /* synthetic */ p83(r83 r83Var, byte b) {
+        this.a = b;
+        this.b = r83Var;
     }
 
-    @Override // ih0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.e(this);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, bvb bvbVar) {
+        byte b = this.a;
+        byte b2 = 1;
+        r83 r83Var = this.b;
+        switch (b) {
+            case 0:
+                v6e v6eVar = new v6e();
+                v6eVar.suggestion = "VALIDATE_PASSWORD";
+                v6eVar.peer = new z2c();
+                r83Var.getConnectionsManager().sendRequest(v6eVar, new p83(r83Var, b2));
+                break;
+            default:
+                r83Var.getMessagesController().c3(true);
+                break;
+        }
     }
 }

@@ -1,76 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class kn9 extends zef {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class kn9 implements Runnable {
+    public final /* synthetic */ s9f[] a;
+    public final /* synthetic */ CountDownLatch b;
+    public final /* synthetic */ AtomicBoolean c;
+    public final /* synthetic */ xjf d;
+    public final /* synthetic */ c50 e;
+    public final /* synthetic */ Handler f;
 
-    static {
-        zef.h(new kn9());
+    public kn9(s9f[] s9fVarArr, CountDownLatch countDownLatch, AtomicBoolean atomicBoolean, xjf xjfVar, c50 c50Var, Handler handler) {
+        this.a = s9fVarArr;
+        this.b = countDownLatch;
+        this.c = atomicBoolean;
+        this.d = xjfVar;
+        this.e = c50Var;
+        this.f = handler;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0021, code lost:
-    
-        if ((r2 instanceof olc) == false) goto L10;
-     */
-    @Override // zef
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
-        ln9 ln9Var = (ln9) view;
-        hm0 hm0Var = (hm0) affVar.H;
-        hm9 hm9Var = (hm9) affVar.I;
-        ArrayList arrayList = ln9Var.H;
-        ln9Var.a = hm0Var;
-        ln9Var.R = hm9Var;
-        ln9Var.c(hm0Var);
-        if (hm0Var != null) {
-            hm0 hm0Var2 = ln9Var.a;
-            if (hm0Var2 != null) {
-                wjc wjcVar = hm0Var2.b;
-                if (!(wjcVar instanceof jkc)) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        s9f[] s9fVarArr = this.a;
+        if (s9fVarArr[0] != null) {
+            CountDownLatch countDownLatch = this.b;
+            if (countDownLatch.getCount() != 0) {
+                if (this.c.get()) {
+                    s9fVarArr[0].b();
+                    countDownLatch.countDown();
+                    return;
                 }
-            }
-            if (hm0Var.g == null) {
-                hm0Var.g = new f47();
+                s9f s9fVar = s9fVarArr[0];
+                s9fVar.getClass();
+                if (Looper.myLooper() != s9fVar.k) {
+                    fce.b("Transformer is accessed on the wrong thread.");
+                    return;
+                }
+                za3 za3Var = s9fVar.o;
+                if ((za3Var != null ? za3Var.b(this.e) : 0) == 2) {
+                    this.d.a(Float.valueOf(r2.a / 100.0f));
+                }
+                this.f.postDelayed(this, 250L);
             }
         }
-        ln9Var.p();
-        ln9Var.w.f();
-        if (ln9Var.d0 >= arrayList.size()) {
-            ln9Var.d0 = Math.max(0, arrayList.size() - 1);
-        }
-        ln9Var.e0 = 0.0f;
-        ln9Var.b0.f(true, ln9Var.n() ? 1.0f : 0.0f);
-        ln9Var.q(false);
-        ln9Var.requestLayout();
-        ln9Var.invalidate();
-    }
-
-    @Override // zef
-    public final boolean c(aff affVar, aff affVar2) {
-        return affVar.d == affVar2.d;
-    }
-
-    @Override // zef
-    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
-        ln9 ln9Var = new ln9(context, wueVar);
-        ln9Var.setBackground(new wk9(ave.u0(ave.X5, wueVar)));
-        return ln9Var;
-    }
-
-    @Override // zef
-    public final boolean e(aff affVar, aff affVar2) {
-        return affVar.d == affVar2.d;
-    }
-
-    @Override // zef
-    public final boolean f() {
-        return false;
     }
 }

@@ -29,9 +29,9 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class y7 extends FrameLayout implements tue {
+public abstract class y7 extends FrameLayout implements xue {
     public final Paint H;
     public final Paint I;
     public final Paint J;
@@ -50,7 +50,7 @@ public abstract class y7 extends FrameLayout implements tue {
     public int W;
     public float a;
     public ValueAnimator a0;
-    public rjf b;
+    public qjf b;
     public int b0;
     public final u7 c;
     public boolean c0;
@@ -70,13 +70,13 @@ public abstract class y7 extends FrameLayout implements tue {
     public float s;
     public boolean w;
     public boolean x;
-    public final wue y;
+    public final ave y;
 
-    public y7(Context context, wue wueVar) {
+    public y7(Context context, ave aveVar) {
         super(context);
         this.a = 0.5f;
-        t43 t43Var = t43.h;
-        this.e = new un(1.0f, this, 0L, 320L, t43Var);
+        q33 q33Var = q33.h;
+        this.e = new un(1.0f, this, 0L, 320L, q33Var);
         this.r = new int[2];
         this.s = 0.0f;
         Paint paint = new Paint(1);
@@ -96,45 +96,45 @@ public abstract class y7 extends FrameLayout implements tue {
         this.R = true;
         this.d0 = false;
         this.e0 = new b1(this, (byte) 5);
-        this.y = wueVar;
+        this.y = aveVar;
         setWillNotDraw(false);
         u7 u7Var = new u7(this, (byte) 0);
         this.c = u7Var;
         u7Var.setCallback(this);
         u7Var.x(pm.o());
-        u7Var.n(0.3f, 165L, t43Var);
+        u7Var.n(0.3f, 165L, q33Var);
         u7Var.w(pm.O(14.0f));
         Paint.Style style = Paint.Style.FILL_AND_STROKE;
         TextPaint textPaint = u7Var.a;
         textPaint.setStyle(style);
         textPaint.setStrokeWidth(pm.O(0.3f));
-        u7Var.b = rf6.a0 ? 5 : 3;
+        u7Var.b = md6.a0 ? 5 : 3;
         u7 u7Var2 = new u7(this, (byte) 1);
         this.d = u7Var2;
         u7Var2.setCallback(this);
         u7Var2.x(pm.o());
-        u7Var2.n(0.3f, 165L, t43Var);
+        u7Var2.n(0.3f, 165L, q33Var);
         u7Var2.w(pm.O(14.0f));
         TextPaint textPaint2 = u7Var2.a;
         textPaint2.setStyle(style);
         textPaint2.setStrokeWidth(pm.O(0.3f));
-        u7Var2.b = rf6.a0 ? 3 : 5;
+        u7Var2.b = md6.a0 ? 3 : 5;
         paint.setColor(0);
         paint.setShadowLayer(pm.O(1.33f), 0.0f, pm.O(0.33f), 1056964608);
         ColorMatrix colorMatrix = new ColorMatrix();
         pm.i(colorMatrix, -0.4f);
         pm.h(colorMatrix, 0.1f);
         paint5.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-        int u0 = ave.u0(ave.A8, wueVar);
+        int u0 = eve.u0(eve.A8, aveVar);
         this.b0 = u0;
         paint2.setColor(u0);
         boolean z = pm.B(paint2.getColor()) <= 0.721f;
         this.P = z;
         u7Var.u(z ? -1 : -16777216);
         u7Var2.u(this.P ? -1 : -16777216);
-        paint4.setColor(ave.q1(0.025f, -16777216));
-        paint3.setColor(ave.q1(0.35f, -1));
-        paint6.setColor(ave.q1(0.2f, -1));
+        paint4.setColor(eve.q1(0.025f, -16777216));
+        paint3.setColor(eve.q1(0.35f, -1));
+        paint6.setColor(eve.q1(0.2f, -1));
     }
 
     public final void a(Canvas canvas) {
@@ -181,9 +181,9 @@ public abstract class y7 extends FrameLayout implements tue {
     }
 
     public final int c(float f) {
-        int i = ave.bk;
-        wue wueVar = this.y;
-        return en2.f(o3i.a((((f * 2.8f) + 0.2f) - 1.0f) / 1.0f, 0.0f, 1.0f), ave.u0(i, wueVar), ave.u0(ave.ck, wueVar));
+        int i = eve.bk;
+        ave aveVar = this.y;
+        return im2.f(s3i.a((((f * 2.8f) + 0.2f) - 1.0f) / 1.0f, 0.0f, 1.0f), eve.u0(i, aveVar), eve.u0(eve.ck, aveVar));
     }
 
     public final void d(boolean z, float f) {
@@ -192,14 +192,14 @@ public abstract class y7 extends FrameLayout implements tue {
             valueAnimator.cancel();
             this.a0 = null;
         }
-        float a = o3i.a(f, 0.0f, 1.0f);
+        float a = s3i.a(f, 0.0f, 1.0f);
         byte b = 1;
         if (z) {
             ValueAnimator ofFloat = ValueAnimator.ofFloat(this.a, a);
             this.a0 = ofFloat;
             ofFloat.addUpdateListener(new f0(this, b));
             this.a0.addListener(new v7(this, a, (byte) 0));
-            this.a0.setInterpolator(t43.h);
+            this.a0.setInterpolator(q33.h);
             this.a0.setDuration(220L);
             this.a0.start();
         } else {
@@ -209,14 +209,14 @@ public abstract class y7 extends FrameLayout implements tue {
         x7 x7Var = (x7) this;
         String str = x7Var.l0;
         if (str == null) {
-            str = dsa.a((a * 2.8f) + 0.2f).concat("x");
+            str = hna.a((a * 2.8f) + 0.2f).concat("x");
         }
         u7 u7Var = this.c;
         if (!TextUtils.equals(u7Var.i, str)) {
             u7Var.a();
             u7Var.t(str, true, true);
         }
-        String concat = x7Var.l0 != null ? dsa.a((2.8f * a) + 0.2f).concat("x") : null;
+        String concat = x7Var.l0 != null ? hna.a((2.8f * a) + 0.2f).concat("x") : null;
         if (concat != null) {
             u7 u7Var2 = this.d;
             if (!TextUtils.equals(u7Var2.i, concat)) {
@@ -317,14 +317,14 @@ public abstract class y7 extends FrameLayout implements tue {
             }
         }
         boolean z2 = this.R;
-        wue wueVar = this.y;
+        ave aveVar = this.y;
         if (z2) {
-            Drawable q0 = ave.q0();
+            Drawable q0 = eve.q0();
             if (q0 instanceof ColorDrawable) {
                 u0 = ((ColorDrawable) q0).getColor();
             } else {
                 Pair pair = null;
-                Bitmap bitmap = q0 instanceof vk7 ? ((vk7) q0).h : q0 instanceof BitmapDrawable ? ((BitmapDrawable) q0).getBitmap() : null;
+                Bitmap bitmap = q0 instanceof gi7 ? ((gi7) q0).h : q0 instanceof BitmapDrawable ? ((BitmapDrawable) q0).getBitmap() : null;
                 if (bitmap != null) {
                     int i6 = iArr[0];
                     Point point = pm.q;
@@ -348,12 +348,12 @@ public abstract class y7 extends FrameLayout implements tue {
                     this.S = linearGradient;
                     this.M.setShader(linearGradient);
                 }
-                u0 = ave.q1(0.25f, ave.u0(ave.X5, wueVar));
+                u0 = eve.q1(0.25f, eve.u0(eve.X5, aveVar));
             }
         } else {
-            u0 = ave.u0(ave.X5, wueVar);
-            if (!ave.I.o()) {
-                u0 = ave.s(u0, ave.q1(0.18f, -16777216));
+            u0 = eve.u0(eve.X5, aveVar);
+            if (!eve.I.o()) {
+                u0 = eve.s(u0, eve.q1(0.18f, -16777216));
             }
         }
         i5 = u0;
@@ -372,7 +372,7 @@ public abstract class y7 extends FrameLayout implements tue {
             i = View.MeasureSpec.makeMeasureSpec(getPaddingLeft() + getPaddingRight() + View.MeasureSpec.getSize(i), TLObject.FLAG_30);
         }
         super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + pm.M(44.0f), TLObject.FLAG_30));
-        boolean z = oia.o() >= 2 && a3i.e(256);
+        boolean z = yda.o() >= 2 && a3i.e(256);
         if (this.x && this.f == null && !this.d0 && z) {
             this.e0.run();
         }
@@ -408,9 +408,9 @@ public abstract class y7 extends FrameLayout implements tue {
                             i++;
                         }
                     }
-                    rjf rjfVar = this.b;
-                    if (rjfVar != null) {
-                        rjfVar.a(Float.valueOf(paddingLeft), Boolean.TRUE);
+                    qjf qjfVar = this.b;
+                    if (qjfVar != null) {
+                        qjfVar.a(Float.valueOf(paddingLeft), Boolean.TRUE);
                         return true;
                     }
                 }
@@ -432,9 +432,9 @@ public abstract class y7 extends FrameLayout implements tue {
             }
             boolean z = !this.j0;
             d(false, max);
-            rjf rjfVar2 = this.b;
-            if (rjfVar2 != null) {
-                rjfVar2.a(Float.valueOf(this.a), Boolean.valueOf(z));
+            qjf qjfVar2 = this.b;
+            if (qjfVar2 != null) {
+                qjfVar2.a(Float.valueOf(this.a), Boolean.valueOf(z));
             }
         }
         return true;
@@ -462,8 +462,8 @@ public abstract class y7 extends FrameLayout implements tue {
         invalidate();
     }
 
-    public void setOnValueChange(rjf rjfVar) {
-        this.b = rjfVar;
+    public void setOnValueChange(qjf qjfVar) {
+        this.b = qjfVar;
     }
 
     public void setRoundRadiusDp(float f) {
@@ -481,13 +481,13 @@ public abstract class y7 extends FrameLayout implements tue {
         this.d.u(i);
     }
 
-    @Override // tue
+    @Override // xue
     public final void updateColors() {
         int u0;
         Paint paint = this.I;
         if (paint != null) {
             try {
-                if (paint.getColor() == this.b0 && (u0 = ave.u0(ave.A8, this.y)) != this.b0) {
+                if (paint.getColor() == this.b0 && (u0 = eve.u0(eve.A8, this.y)) != this.b0) {
                     this.b0 = u0;
                     paint.setColor(u0);
                     boolean z = pm.B(u0) <= 0.721f;
@@ -504,7 +504,7 @@ public abstract class y7 extends FrameLayout implements tue {
                     }
                 }
             } catch (Exception e) {
-                qe4.g(e, true);
+                xc4.g(e, true);
                 return;
             }
         }
@@ -515,7 +515,7 @@ public abstract class y7 extends FrameLayout implements tue {
         invalidate();
     }
 
-    @Override // tue
+    @Override // xue
     public final void addColorKeys(HashSet hashSet) {
     }
 }

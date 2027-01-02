@@ -1,50 +1,40 @@
 // default package
 
-import android.view.View;
-import java.util.List;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.GroupCallMessage;
+import android.content.Context;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ie5 extends ad3 {
-    public final /* synthetic */ ke5 F;
+public final class ie5 extends fr4 {
+    public final /* synthetic */ qe5 r;
 
-    public ie5(ke5 ke5Var) {
-        this.F = ke5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ie5(qe5 qe5Var, Context context, int i) {
+        super(context, i);
+        this.r = qe5Var;
     }
 
-    @Override // ad3
-    public final float A(View view) {
-        return 0.6f;
+    @Override // fr4
+    public final void a(we5 we5Var) {
+        super.a(we5Var);
+        this.r.D0();
     }
 
-    @Override // ipa
-    public final void w(rc9 rc9Var) {
-        p99 p99Var;
-        je5 je5Var;
-        ke5 ke5Var = this.F;
-        he5 he5Var = ke5Var.W0;
-        int b = rc9Var.b();
-        List list = he5Var.c;
-        GroupCallMessage groupCallMessage = null;
-        if (list != null && b >= 0 && b < list.size()) {
-            groupCallMessage = (GroupCallMessage) he5Var.c.get(b);
+    @Override // fr4
+    public final void b() {
+        super.b();
+        this.r.D0();
+    }
+
+    @Override // fr4
+    public final void c(we5 we5Var) {
+        qe5 qe5Var = this.r;
+        if (we5Var == qe5Var.b0) {
+            qe5Var.b0 = null;
         }
-        if (groupCallMessage == null || (p99Var = groupCallMessage.visibleReaction) == null) {
-            return;
+        if (we5Var == qe5Var.c0) {
+            qe5Var.c0 = null;
         }
-        View view = rc9Var.a;
-        if (!(view instanceof ce5) || (je5Var = ke5Var.b1) == null) {
-            return;
-        }
-        rd5 rd5Var = ((ic5) je5Var).a;
-        l99 l99Var = new l99(rd5Var.getContext(), null, rd5Var.C1, (ce5) view, null, 0.0f, 0.0f, p99Var, rd5Var.a, 1, false);
-        l99.B = l99Var;
-        i99 i99Var = l99Var.i;
-        i99Var.setTag(R.id.parent_tag, 1);
-        rd5Var.c.addView(i99Var);
-        l99Var.s = true;
-        l99Var.y = System.currentTimeMillis();
+        super.c(we5Var);
+        qe5Var.D0();
     }
 }

@@ -1,43 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class c08 implements x19 {
-    public static final xi7 c = new xi7(13);
-    public static final cr2 d = new cr2(6);
-    public lf3 a;
-    public volatile x19 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class c08 extends bz5 {
+    public final /* synthetic */ j8b m;
 
-    public c08(xi7 xi7Var, x19 x19Var) {
-        this.a = xi7Var;
-        this.b = x19Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c08(j8b j8bVar, d9b d9bVar, m55 m55Var) {
+        super(d9bVar, false, m55Var);
+        this.m = j8bVar;
     }
 
-    public final void a(lf3 lf3Var) {
-        x19 x19Var;
-        x19 x19Var2;
-        x19 x19Var3 = this.b;
-        cr2 cr2Var = d;
-        if (x19Var3 != cr2Var) {
-            lf3Var.g(x19Var3);
-            return;
+    @Override // bz5
+    public final void b(boolean z) {
+        super.b(z);
+        if (z) {
+            this.m.J0(false);
         }
-        synchronized (this) {
-            x19Var = this.b;
-            if (x19Var != cr2Var) {
-                x19Var2 = x19Var;
-            } else {
-                this.a = new jk6(this.a, lf3Var, (byte) 16);
-                x19Var2 = null;
-            }
-        }
-        if (x19Var2 != null) {
-            lf3Var.g(x19Var);
-        }
-    }
-
-    @Override // x19
-    public final Object get() {
-        return this.b.get();
     }
 }

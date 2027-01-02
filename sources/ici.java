@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ici implements lw7 {
-    public static final ici a = new ici();
-
-    static {
-        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)));
-    }
-
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+public abstract class ici {
+    public static void a(kdc kdcVar, int i) {
+        kdcVar.flags = i;
+        kdcVar.relative = TLObject.hasFlag(i, 1);
+        kdcVar.short_time = TLObject.hasFlag(i, 2);
+        kdcVar.long_time = TLObject.hasFlag(i, 4);
+        kdcVar.short_date = TLObject.hasFlag(i, 8);
+        kdcVar.long_date = TLObject.hasFlag(i, 16);
+        kdcVar.day_of_week = TLObject.hasFlag(i, 32);
     }
 }

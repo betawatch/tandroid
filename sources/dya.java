@@ -1,107 +1,203 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadioButton;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class dya extends FrameLayout {
-    public final RadioButton a;
-    public final Drawable b;
-    public final Drawable c;
-    public final xo d;
-    public final xo e;
-    public final TextView f;
-    public final SpannableString h;
-    public final SpannableString n;
-    public byc r;
-    public int s;
-    public final un w;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class dya {
+    public int a;
+    public final RectF b = new RectF();
+    public final un c;
+    public final un d;
+    public final un e;
+    public LinearGradient f;
+    public final Matrix g;
+    public final Paint h;
+    public final boolean i;
+    public long j;
+    public final ImageReceiver k;
+    public final md0 l;
+    public final md0 m;
+    public tre n;
+    public tre o;
+    public boolean p;
+    public final u51 q;
+    public int r;
+    public Drawable s;
+    public Drawable t;
+    public tre u;
+    public int v;
+    public final /* synthetic */ eya w;
 
-    public dya(Context context, wue wueVar) {
-        super(context);
-        this.w = new un(this, 0L, 500L, t43.h);
-        Drawable e = c50.e(context, R.drawable.star_small_outline);
-        this.b = e;
-        bwe.x(this, e, ave.b5, wueVar, PorterDuff.Mode.SRC_IN);
-        this.c = c50.e(context, R.drawable.star_small_inner);
-        setWillNotDraw(false);
-        xo xoVar = new xo(context, false, false, false);
-        this.d = xoVar;
-        bwe.U(xoVar, ave.A6, wueVar);
-        xoVar.setTypeface(pm.o());
-        xoVar.setTextSize(pm.M(16.0f));
-        addView(xoVar, g2i.d(-1, 20.0f, 51, 64.0f, 8.0f, 80.0f, 0.0f));
-        SpannableString spannableString = new SpannableString("x");
-        this.h = spannableString;
-        spannableString.setSpan(new je6(pm.M(90.0f), xoVar), 0, 1, 33);
-        xo xoVar2 = new xo(context, false, true, true);
-        this.e = xoVar2;
-        int i = ave.t6;
-        bwe.U(xoVar2, i, wueVar);
-        xoVar2.setTextSize(pm.M(13.0f));
-        addView(xoVar2, g2i.d(-1, 14.0f, 51, 64.0f, 31.0f, 80.0f, 0.0f));
-        SpannableString spannableString2 = new SpannableString("x");
-        this.n = spannableString2;
-        spannableString2.setSpan(new je6(pm.M(70.0f), xoVar2), 0, 1, 33);
-        TextView textView = new TextView(context);
-        this.f = textView;
-        bwe.X(textView, i, wueVar);
-        textView.setTextSize(1, 16.0f);
-        textView.setGravity(5);
-        addView(textView, g2i.d(-2, -2.0f, 21, 0.0f, 0.0f, 19.0f, 0.0f));
-        RadioButton radioButton = new RadioButton(context);
-        this.a = radioButton;
-        radioButton.setSize(pm.M(20.0f));
-        bwe.O(radioButton, ave.d7, ave.y5, wueVar);
-        addView(radioButton, g2i.d(20, 20.0f, 19, 22.0f, 0.0f, 0.0f, 0.0f));
-    }
-
-    public byc getOption() {
-        return this.r;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float f = this.w.f(false, this.s);
-        float M = pm.M(24.0f);
-        float M2 = pm.M(24.0f);
-        float M3 = pm.M(2.5f);
-        float M4 = pm.M(64.0f);
-        float M5 = pm.M(8.0f);
-        for (int ceil = ((int) Math.ceil(f)) - 1; ceil >= 0; ceil--) {
-            float i = Utilities.i(f - ceil, 1.0f, 0.0f);
-            float f2 = (((ceil - 1) - (1.0f - i)) * M3 * 1.0f) + M4;
-            int i2 = (int) f2;
-            int i3 = (int) M5;
-            int i4 = (int) (f2 + M);
-            int i5 = (int) (M5 + M2);
-            Drawable drawable = this.b;
-            drawable.setBounds(i2, i3, i4, i5);
-            int i6 = (int) (i * 255.0f);
-            drawable.setAlpha(i6);
-            drawable.draw(canvas);
-            Drawable drawable2 = this.c;
-            drawable2.setBounds(i2, i3, i4, i5);
-            drawable2.setAlpha(i6);
-            drawable2.draw(canvas);
+    public dya(eya eyaVar, boolean z, long j) {
+        String str;
+        this.w = eyaVar;
+        q33 q33Var = q33.h;
+        this.c = new un(eyaVar, 0L, 600L, q33Var);
+        this.d = new un(eyaVar, 0L, 200L, q33Var);
+        this.e = new un(eyaVar, 0L, 350L, q33Var);
+        this.f = null;
+        this.g = new Matrix();
+        this.h = new Paint(1);
+        ImageReceiver imageReceiver = new ImageReceiver(eyaVar);
+        this.k = imageReceiver;
+        md0 md0Var = new md0((ave) null);
+        this.l = md0Var;
+        md0 md0Var2 = new md0((ave) null);
+        this.m = md0Var2;
+        this.q = new u51(eyaVar);
+        this.i = z;
+        this.j = j;
+        fya fyaVar = eyaVar.w;
+        if (j >= 0) {
+            w8d b2 = rd7.w1(fyaVar.l1).b2(Long.valueOf(j));
+            str = hif.l(b2);
+            md0Var.p(b2);
+            imageReceiver.S(b2, md0Var, null);
+        } else {
+            jlb O0 = rd7.w1(fyaVar.l1).O0(Long.valueOf(-j));
+            str = O0 == null ? "" : O0.title;
+            md0Var.o(O0);
+            imageReceiver.S(O0, md0Var, null);
         }
-        this.d.setTranslationX((M3 * f) + pm.M(22.0f));
+        imageReceiver.o0(pm.M(56.0f));
+        imageReceiver.H();
+        imageReceiver.E0 = true;
+        md0Var2.f(21);
+        md0Var2.g(eve.u0(eve.W7, fyaVar.k1));
+        this.n = new tre(str, 12.0f, null);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(56.0f), TLObject.FLAG_30));
+    public final void a(Canvas canvas) {
+        float f;
+        float f2;
+        float f3;
+        boolean z = false;
+        float f4 = this.c.f(false, this.a);
+        int i = this.a;
+        eya eyaVar = this.w;
+        if (i >= 0 && i < eyaVar.d.size()) {
+            z = true;
+        }
+        float e = this.d.e(z);
+        canvas.save();
+        float width = (eyaVar.getWidth() - pm.M(80.0f)) / Math.max(1.0f, eyaVar.n);
+        float M = ((eyaVar.n - (f4 + 0.5f)) * width) + pm.M(40.0f);
+        float M2 = pm.M(40.0f);
+        float f5 = width / 2.0f;
+        this.b.set(M - f5, M2 - pm.M(50.0f), f5 + M, pm.M(50.0f) + M2);
+        float f6 = (0.3f * e) + 0.7f;
+        canvas.scale(f6, f6, M, M2);
+        float a = this.q.a(0.04f);
+        canvas.scale(a, a, M, M2);
+        if (e > 0.0f) {
+            float e2 = this.e.e(this.p);
+            if (e2 < 1.0f) {
+                f3 = 255.0f;
+                float M3 = pm.M(56.0f);
+                f = 40.0f;
+                float M4 = pm.M(56.0f);
+                f2 = 2.0f;
+                ImageReceiver imageReceiver = this.k;
+                imageReceiver.g0(M - (pm.M(56.0f) / 2.0f), M2 - (pm.M(56.0f) / 2.0f), M3, M4);
+                imageReceiver.setAlpha(e);
+                imageReceiver.g(canvas);
+                imageReceiver.setAlpha(1.0f);
+            } else {
+                f = 40.0f;
+                f2 = 2.0f;
+                f3 = 255.0f;
+            }
+            if (e2 > 0.0f) {
+                int i2 = (int) M;
+                int M5 = i2 - (pm.M(56.0f) / 2);
+                int i3 = (int) M2;
+                int M6 = i3 - (pm.M(56.0f) / 2);
+                int M7 = (pm.M(56.0f) / 2) + i2;
+                int M8 = (pm.M(56.0f) / 2) + i3;
+                md0 md0Var = this.m;
+                md0Var.setBounds(M5, M6, M7, M8);
+                md0Var.y = (int) (e * f3 * e2);
+                md0Var.draw(canvas);
+                md0Var.y = jq7.d4;
+            }
+        } else {
+            f = 40.0f;
+            f2 = 2.0f;
+            f3 = 255.0f;
+        }
+        RectF rectF = pm.P;
+        rectF.set((M - (this.o.c / f2)) - pm.M(5.66f), (pm.M(23.0f) + M2) - (pm.M(16.0f) / f2), (this.o.c / f2) + M + pm.M(5.66f), (pm.M(16.0f) / f2) + pm.M(23.0f) + M2);
+        canvas.drawRoundRect(rectF, rectF.height() / f2, rectF.height() / f2, eyaVar.f);
+        int i4 = (int) (e * f3);
+        Paint paint = this.h;
+        paint.setAlpha(i4);
+        if (this.f != null) {
+            Matrix matrix = this.g;
+            matrix.reset();
+            matrix.postTranslate(0.0f, rectF.top);
+            this.f.setLocalMatrix(matrix);
+        }
+        canvas.drawRoundRect(rectF, rectF.height() / f2, rectF.height() / f2, paint);
+        tre treVar = this.o;
+        treVar.c(M - (treVar.c / f2), pm.M(23.0f) + M2, e, -1, canvas);
+        tre treVar2 = this.n;
+        treVar2.p = width - pm.M(4.0f);
+        treVar2.c(M - (this.n.j() / f2), pm.M(42.0f) + M2, e, eve.u0(eve.A6, eyaVar.w.k1), canvas);
+        if (this.v > 0) {
+            int i5 = (int) M;
+            int i6 = (int) M2;
+            this.t.setBounds(i5 - pm.M(12.0f), i6 - pm.M(f), pm.M(12.0f) + i5, i6 - pm.M(16.0f));
+            this.s.setBounds(i5 - pm.M(12.0f), i6 - pm.M(f), pm.M(12.0f) + i5, i6 - pm.M(16.0f));
+            this.t.setAlpha(i4);
+            this.s.setAlpha(i4);
+            this.t.draw(canvas);
+            this.s.draw(canvas);
+            tre treVar3 = this.u;
+            treVar3.c(M - (treVar3.c / f2), M2 - pm.M(27.0f), e, -1, canvas);
+        }
+        canvas.restore();
+    }
+
+    public final void b(long j) {
+        String str;
+        String str2;
+        eya eyaVar = this.w;
+        fya fyaVar = eyaVar.w;
+        if (this.i) {
+            if ((this.p ? 2666000L : this.j == yhf.h(fyaVar.l1).e() ? 0L : this.j) != j) {
+                this.p = j == 2666000;
+                if (j == 0 || j == 2666000) {
+                    j = yhf.h(fyaVar.l1).e();
+                }
+                this.j = j;
+                if (this.p) {
+                    str2 = md6.M0(2131744462, null);
+                } else {
+                    ImageReceiver imageReceiver = this.k;
+                    md0 md0Var = this.l;
+                    if (j >= 0) {
+                        w8d b2 = rd7.w1(fyaVar.l1).b2(Long.valueOf(this.j));
+                        str = hif.l(b2);
+                        md0Var.p(b2);
+                        imageReceiver.S(b2, md0Var, null);
+                    } else {
+                        jlb O0 = rd7.w1(fyaVar.l1).O0(Long.valueOf(-this.j));
+                        str = O0 == null ? "" : O0.title;
+                        md0Var.o(O0);
+                        imageReceiver.S(O0, md0Var, null);
+                    }
+                    str2 = str;
+                }
+                this.n = new tre(str2, 12.0f, null);
+                eyaVar.invalidate();
+            }
+        }
     }
 }

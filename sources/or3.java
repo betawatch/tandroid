@@ -1,8 +1,35 @@
 // default package
 
-import java.util.RandomAccess;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class or3 extends u3 implements RandomAccess {
+public final /* synthetic */ class or3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xjf b;
+    public final /* synthetic */ ArrayList c;
+
+    public /* synthetic */ or3(xjf xjfVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = xjfVar;
+        this.c = arrayList;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        xjf xjfVar = this.b;
+        switch (b) {
+            case 0:
+                xjfVar.a(arrayList);
+                break;
+            default:
+                if (xjfVar != null) {
+                    xjfVar.a(arrayList);
+                    break;
+                }
+                break;
+        }
+    }
 }

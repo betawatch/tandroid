@@ -4,24 +4,24 @@ import android.app.Activity;
 import android.content.Context;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 final class at {
-    private final pdg a;
-    private final pdg b;
+    private final ldg a;
+    private final ldg b;
 
-    public at(pdg pdgVar, pdg pdgVar2) {
-        this.a = pdgVar;
-        this.b = pdgVar2;
+    public at(ldg ldgVar, ldg ldgVar2) {
+        this.a = ldgVar;
+        this.b = ldgVar2;
     }
 
-    public final as a(Activity activity, TaskCompletionSource taskCompletionSource, bdg bdgVar) {
+    public final as a(Activity activity, TaskCompletionSource taskCompletionSource, xcg xcgVar) {
         Context context = (Context) this.a.a();
         context.getClass();
         k kVar = (k) this.b.a();
         kVar.getClass();
         activity.getClass();
-        bdgVar.getClass();
-        return new as(context, kVar, activity, taskCompletionSource, bdgVar);
+        xcgVar.getClass();
+        return new as(context, kVar, activity, taskCompletionSource, xcgVar);
     }
 }

@@ -1,57 +1,61 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class dmg extends jlg {
-    public final transient xkg r;
-    public final transient Object[] s;
-    public final transient int w;
+public final class dmg extends e4 {
+    public static final Parcelable.Creator<dmg> CREATOR = new jig(26);
+    public final String a;
+    public final ArrayList b;
 
-    public dmg(xkg xkgVar, Object[] objArr, int i) {
-        super((byte) 2);
-        this.r = xkgVar;
-        this.s = objArr;
-        this.w = i;
+    public dmg(String str, ArrayList arrayList) {
+        this.a = str;
+        this.b = arrayList;
+        c7i.h(str);
+        c7i.h(arrayList);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.r.get(key))) {
-                return true;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || dmg.class != obj.getClass()) {
+            return false;
+        }
+        dmg dmgVar = (dmg) obj;
+        String str = dmgVar.a;
+        String str2 = this.a;
+        if (str2 != null) {
+            if (!str2.equals(str)) {
+                return false;
             }
+        } else if (str != null) {
+            return false;
         }
-        return false;
+        ArrayList arrayList = dmgVar.b;
+        ArrayList arrayList2 = this.b;
+        return arrayList2 != null ? arrayList2.equals(arrayList) : arrayList == null;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        jkg jkgVar = this.n;
-        if (jkgVar == null) {
-            jkgVar = new zlg(this);
-            this.n = jkgVar;
-        }
-        return jkgVar.listIterator(0);
+    public final int hashCode() {
+        String str = this.a;
+        int hashCode = ((str != null ? str.hashCode() : 0) + 31) * 31;
+        ArrayList arrayList = this.b;
+        return hashCode + (arrayList != null ? arrayList.hashCode() : 0);
     }
 
-    @Override // edg
-    public final int p(Object[] objArr) {
-        jkg jkgVar = this.n;
-        if (jkgVar == null) {
-            jkgVar = new zlg(this);
-            this.n = jkgVar;
-        }
-        return jkgVar.p(objArr);
+    public final String toString() {
+        return b50.j("CapabilityInfo{", this.a, ", ", String.valueOf(this.b), "}");
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.w;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9i.r(parcel, 20293);
+        c9i.l(parcel, 2, this.a);
+        c9i.p(parcel, 3, this.b);
+        c9i.s(parcel, r);
     }
 }

@@ -5,38 +5,34 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class y0e extends TLMethod {
-    public boolean auto_code_entry;
-    public String first_name;
     private int flags;
-    public String last_name;
-    public boolean no_joined_notifications;
     public String phone_code_hash;
     public String phone_number;
+    public String reason;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return egd.a(inputSerializedData, i, z);
+        return qgd.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "auth.signUp";
+        return "auth.resendCode";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1429752041);
-        int flag = TLObject.setFlag(this.flags, 1, this.no_joined_notifications);
+        outputSerializedData.writeInt32(-890997469);
+        int flag = TLObject.setFlag(this.flags, 1, this.reason != null);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.auto_code_entry);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt32(flag);
         outputSerializedData.writeString(this.phone_number);
         outputSerializedData.writeString(this.phone_code_hash);
-        outputSerializedData.writeString(this.first_name);
-        outputSerializedData.writeString(this.last_name);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.reason);
+        }
     }
 }

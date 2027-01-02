@@ -1,26 +1,14 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class jzc extends gzc {
-    public String error;
+public abstract class jzc extends TLObject {
+    public float rate;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "statsGraphError";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.error = inputSerializedData.readString(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1092839390);
-        outputSerializedData.writeString(this.error);
+    public static jzc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (jzc) TLObject.TLdeserialize("StatsGraph", i != -1901828938 ? i != -1092839390 ? i != 1244130093 ? null : new lzc() : new mzc() : new kzc(), inputSerializedData, i, z);
     }
 }

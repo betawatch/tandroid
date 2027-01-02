@@ -7,7 +7,7 @@ import android.widget.FrameLayout;
 import org.telegram.ui.h;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class zv extends WebChromeClient {
     public final /* synthetic */ byte a;
@@ -39,17 +39,17 @@ public final class zv extends WebChromeClient {
                 break;
             default:
                 super.onHideCustomView();
-                px3 px3Var = (px3) callback;
-                FrameLayout frameLayout = px3Var.n1;
-                if (px3Var.m1 != null) {
-                    px3Var.b.setVisibility(0);
+                ew3 ew3Var = (ew3) callback;
+                FrameLayout frameLayout = ew3Var.n1;
+                if (ew3Var.m1 != null) {
+                    ew3Var.b.setVisibility(0);
                     frameLayout.setVisibility(4);
-                    frameLayout.removeView(px3Var.m1);
-                    WebChromeClient.CustomViewCallback customViewCallback2 = px3Var.o1;
+                    frameLayout.removeView(ew3Var.m1);
+                    WebChromeClient.CustomViewCallback customViewCallback2 = ew3Var.o1;
                     if (customViewCallback2 != null && !customViewCallback2.getClass().getName().contains(".chromium.")) {
-                        px3Var.o1.onCustomViewHidden();
+                        ew3Var.o1.onCustomViewHidden();
                     }
-                    px3Var.m1 = null;
+                    ew3Var.m1 = null;
                     break;
                 }
                 break;
@@ -73,15 +73,15 @@ public final class zv extends WebChromeClient {
                     break;
                 }
             default:
-                px3 px3Var = (px3) callback;
-                FrameLayout frameLayout = px3Var.n1;
-                if (px3Var.m1 == null && !px3Var.C0()) {
-                    px3Var.A0();
-                    px3Var.m1 = view;
-                    px3Var.b.setVisibility(4);
+                ew3 ew3Var = (ew3) callback;
+                FrameLayout frameLayout = ew3Var.n1;
+                if (ew3Var.m1 == null && !ew3Var.D0()) {
+                    ew3Var.B0();
+                    ew3Var.m1 = view;
+                    ew3Var.b.setVisibility(4);
                     frameLayout.setVisibility(0);
-                    frameLayout.addView(view, g2i.c(-1.0f, -1));
-                    px3Var.o1 = customViewCallback;
+                    frameLayout.addView(view, f2i.c(-1.0f, -1));
+                    ew3Var.o1 = customViewCallback;
                     break;
                 } else {
                     customViewCallback.onCustomViewHidden();

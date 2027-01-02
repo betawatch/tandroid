@@ -1,23 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class oe3 {
-    public final int a;
-    public final i8f b;
-    public final int c;
-    public final qq4 d;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
-    public oe3(int i, i8f i8fVar, int i2) {
-        this.a = i;
-        this.b = i8fVar;
-        this.c = i2;
-        this.d = i8fVar.d[i2];
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class oe3 implements te3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ re3 b;
+    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ TimeUnit f;
+
+    public /* synthetic */ oe3(re3 re3Var, Runnable runnable, long j, long j2, TimeUnit timeUnit, byte b) {
+        this.a = b;
+        this.b = re3Var;
+        this.c = runnable;
+        this.d = j;
+        this.e = j2;
+        this.f = timeUnit;
     }
 
-    public abstract int a();
-
-    public boolean b(oe3 oe3Var) {
-        return false;
+    @Override // te3
+    public final ScheduledFuture b(se3 se3Var) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        re3 re3Var = this.b;
+        switch (b) {
+            case 0:
+                return re3Var.b.scheduleAtFixedRate(new pe3(re3Var, runnable, se3Var, (byte) 0), this.d, this.e, this.f);
+            default:
+                return re3Var.b.scheduleWithFixedDelay(new pe3(re3Var, runnable, se3Var, (byte) 2), this.d, this.e, this.f);
+        }
     }
 }

@@ -1,24 +1,33 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class c7c extends q6c {
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "inputStickerSetShortName";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
+public final class c7c extends a7c {
+    @Override // a7c, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.short_name = inputSerializedData.readString(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2044933984);
-        outputSerializedData.writeString(this.short_name);
+        int readInt32 = inputSerializedData.readInt32(z) & (-2049);
+        this.flags = readInt32;
+        this.test = TLObject.hasFlag(readInt32, 1);
+        this.name_requested = TLObject.hasFlag(this.flags, 2);
+        this.phone_requested = TLObject.hasFlag(this.flags, 4);
+        this.email_requested = TLObject.hasFlag(this.flags, 8);
+        this.shipping_address_requested = TLObject.hasFlag(this.flags, 16);
+        this.flexible = TLObject.hasFlag(this.flags, 32);
+        this.phone_to_provider = TLObject.hasFlag(this.flags, 64);
+        this.email_to_provider = TLObject.hasFlag(this.flags, 128);
+        this.recurring = TLObject.hasFlag(this.flags, 512);
+        this.currency = inputSerializedData.readString(z);
+        this.prices = Vector.deserialize(inputSerializedData, new ffb((byte) 23), z);
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.max_tip_amount = inputSerializedData.readInt64(z);
+            this.suggested_tip_amounts = Vector.deserializeLong(inputSerializedData, z);
+        }
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            this.terms_url = inputSerializedData.readString(z);
+        }
     }
 }

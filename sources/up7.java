@@ -1,35 +1,29 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class up7 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rq7 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class up7 extends e4 {
+    public static final Parcelable.Creator<up7> CREATOR = new vsi((byte) 9);
+    public final String a;
+    public final int b;
+    public final String c;
 
-    public /* synthetic */ up7(rq7 rq7Var, byte b) {
-        this.a = b;
-        this.b = rq7Var;
+    public up7(String str, int i, String str2) {
+        this.a = str;
+        this.b = i;
+        this.c = str2;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, jxb jxbVar) {
-        byte b = this.a;
-        rq7 rq7Var = this.b;
-        switch (b) {
-            case 0:
-                pm.h3(new zf7(rq7Var, tLObject, (byte) 24));
-                break;
-            default:
-                if (!(tLObject instanceof g8d)) {
-                    rq7Var.getClass();
-                    break;
-                } else {
-                    rq7Var.getMessagesController().d4((g8d) tLObject, false);
-                    break;
-                }
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9i.r(parcel, 20293);
+        c9i.l(parcel, 2, this.a);
+        c9i.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        c9i.l(parcel, 4, this.c);
+        c9i.s(parcel, r);
     }
 }

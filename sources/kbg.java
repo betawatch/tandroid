@@ -2,59 +2,34 @@
 
 import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public class kbg extends jbg {
-    public ut5 o;
-    public ut5 p;
-    public ut5 q;
-
-    public kbg(qbg qbgVar, WindowInsets windowInsets) {
-        super(qbgVar, windowInsets);
-        this.o = null;
-        this.p = null;
-        this.q = null;
-    }
-
-    @Override // nbg
-    public ut5 h() {
-        ut5 ut5Var = this.p;
-        if (ut5Var != null) {
-            return ut5Var;
+public abstract class kbg {
+    public static int a(int i) {
+        int statusBars;
+        int i2 = 0;
+        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
+            if ((i & i3) != 0) {
+                if (i3 == 1) {
+                    statusBars = WindowInsets.Type.statusBars();
+                } else if (i3 == 2) {
+                    statusBars = WindowInsets.Type.navigationBars();
+                } else if (i3 == 4) {
+                    statusBars = WindowInsets.Type.captionBar();
+                } else if (i3 == 8) {
+                    statusBars = WindowInsets.Type.ime();
+                } else if (i3 == 16) {
+                    statusBars = WindowInsets.Type.systemGestures();
+                } else if (i3 == 32) {
+                    statusBars = WindowInsets.Type.mandatorySystemGestures();
+                } else if (i3 == 64) {
+                    statusBars = WindowInsets.Type.tappableElement();
+                } else if (i3 == 128) {
+                    statusBars = WindowInsets.Type.displayCutout();
+                }
+                i2 |= statusBars;
+            }
         }
-        ut5 c = ut5.c(this.c.getMandatorySystemGestureInsets());
-        this.p = c;
-        return c;
-    }
-
-    @Override // nbg
-    public ut5 j() {
-        ut5 ut5Var = this.o;
-        if (ut5Var != null) {
-            return ut5Var;
-        }
-        ut5 c = ut5.c(this.c.getSystemGestureInsets());
-        this.o = c;
-        return c;
-    }
-
-    @Override // nbg
-    public ut5 l() {
-        ut5 ut5Var = this.q;
-        if (ut5Var != null) {
-            return ut5Var;
-        }
-        ut5 c = ut5.c(this.c.getTappableElementInsets());
-        this.q = c;
-        return c;
-    }
-
-    @Override // hbg, nbg
-    public qbg m(int i, int i2, int i3, int i4) {
-        return qbg.h(null, this.c.inset(i, i2, i3, i4));
-    }
-
-    @Override // ibg, nbg
-    public void s(ut5 ut5Var) {
+        return i2;
     }
 }

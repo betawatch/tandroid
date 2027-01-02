@@ -2,43 +2,32 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
 public final class loe extends TLMethod {
-    public byte[] body;
-    public byte[] challenge_answer;
-    public boolean error;
+    public long amount;
     private int flags;
-    public long session_id;
-    public String trace_id;
+    public boolean stake_all;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
+        return (ivd) TLObject.TLdeserialize("walletStakingPrepared", 1050820527 != i ? null : new ivd(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "wallet.tonConnectSubmitConnectResult";
+        return "wallet.stake";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1027602567);
-        int flag = TLObject.setFlag(this.flags, 1, this.error);
+        outputSerializedData.writeInt32(840788815);
+        int flag = TLObject.setFlag(this.flags, 1, this.stake_all);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.trace_id != null);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeInt64(this.session_id);
-        outputSerializedData.writeByteArray(this.challenge_answer);
-        outputSerializedData.writeByteArray(this.body);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.trace_id);
-        }
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.amount);
     }
 }

@@ -3,9 +3,9 @@
 import android.animation.ObjectAnimator;
 import android.graphics.drawable.AnimationDrawable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ko extends zzg {
+public final class ko extends szg {
     public final ObjectAnimator a;
     public final boolean b;
 
@@ -34,29 +34,29 @@ public final class ko extends zzg {
         }
         loVar.c = i2;
         ObjectAnimator ofInt = ObjectAnimator.ofInt(animationDrawable, "currentIndex", i, numberOfFrames);
-        zp2.a(ofInt, true);
+        dp2.a(ofInt, true);
         ofInt.setDuration(loVar.c);
         ofInt.setInterpolator(loVar);
         this.b = z2;
         this.a = ofInt;
     }
 
-    @Override // zzg
+    @Override // szg
     public final boolean a() {
         return this.b;
     }
 
-    @Override // zzg
+    @Override // szg
     public final void b() {
         this.a.reverse();
     }
 
-    @Override // zzg
+    @Override // szg
     public final void c() {
         this.a.start();
     }
 
-    @Override // zzg
+    @Override // szg
     public final void d() {
         this.a.cancel();
     }

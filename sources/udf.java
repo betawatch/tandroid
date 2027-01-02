@@ -1,57 +1,54 @@
 // default package
 
 import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
 import android.graphics.Canvas;
+import android.graphics.Matrix;
 import android.graphics.Paint;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final class udf extends gr2 {
-    public final /* synthetic */ byte d;
+public final class udf extends kq2 {
+    public final sba d;
+    public final Matrix e;
+    public final Matrix f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ udf(byte b) {
+    public udf() {
         super((byte) 3);
-        this.d = b;
+        this.d = new sba(Shader.TileMode.CLAMP);
+        this.e = new Matrix();
+        this.f = new Matrix();
     }
 
-    @Override // x4g
-    public final void o0(Canvas canvas, l4g l4gVar) {
-        byte b = this.d;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                Bitmap a = l4gVar.a();
-                Paint paint = (Paint) this.a;
-                paint.setAlpha(l4gVar.a);
-                canvas.save();
-                canvas.concat(l4gVar.c);
-                canvas.drawBitmap(a, 0.0f, 0.0f, paint);
-                canvas.restore();
-                b(canvas, l4gVar.c(), l4gVar);
-                break;
-            case 1:
-                Paint paint2 = (Paint) obj;
-                paint2.setColor(l4gVar.b());
-                paint2.setAlpha(l4gVar.a);
-                canvas.drawRect(l4gVar.b, paint2);
-                b(canvas, l4gVar.c(), l4gVar);
-                break;
-            default:
-                Paint paint3 = (Paint) obj;
-                paint3.setColor(l4gVar.j);
-                paint3.setAlpha(l4gVar.a);
-                canvas.drawRect(l4gVar.b, paint3);
-                Paint paint4 = (Paint) this.c;
-                paint4.setShader(null);
-                paint4.setColor(l4gVar.e());
-                Bitmap bitmap = l4gVar.k;
-                paint4.setAlpha(l4gVar.a);
-                canvas.save();
-                canvas.concat(l4gVar.d);
-                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint4);
-                canvas.restore();
-                break;
-        }
+    @Override // v4g
+    public final void L(Canvas canvas, i4g i4gVar) {
+        Bitmap bitmap = i4gVar.h;
+        Paint paint = (Paint) this.a;
+        paint.setAlpha(i4gVar.a);
+        canvas.save();
+        Matrix matrix = i4gVar.c;
+        canvas.concat(matrix);
+        canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+        canvas.restore();
+        Bitmap d = i4gVar.d();
+        sba sbaVar = this.d;
+        sbaVar.c(d);
+        Matrix matrix2 = i4gVar.d;
+        Matrix matrix3 = this.f;
+        matrix2.invert(matrix3);
+        Matrix matrix4 = this.e;
+        matrix4.set(matrix);
+        matrix4.postConcat(matrix3);
+        BitmapShader bitmapShader = sbaVar.d;
+        bitmapShader.setLocalMatrix(matrix4);
+        Paint paint2 = (Paint) this.c;
+        paint2.setShader(bitmapShader);
+        Bitmap bitmap2 = i4gVar.k;
+        paint2.setAlpha(i4gVar.a);
+        canvas.save();
+        canvas.concat(matrix2);
+        canvas.drawBitmap(bitmap2, 0.0f, 0.0f, paint2);
+        canvas.restore();
     }
 }

@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class dt implements gj7 {
+public final class dt implements rg7 {
     public final int a;
     public final String b;
 
@@ -11,12 +11,12 @@ public final class dt implements gj7 {
         this.b = str;
     }
 
-    @Override // gj7
-    public final qq4 a() {
+    @Override // rg7
+    public final wo4 a() {
         return null;
     }
 
-    @Override // gj7
+    @Override // rg7
     public final byte[] c() {
         return null;
     }
@@ -25,10 +25,10 @@ public final class dt implements gj7 {
         StringBuilder sb = new StringBuilder("Ait(controlCode=");
         sb.append(this.a);
         sb.append(",url=");
-        return c50.k(sb, this.b, ")");
+        return b50.k(sb, this.b, ")");
     }
 
-    @Override // gj7
-    public final void b(cx6 cx6Var) {
+    @Override // rg7
+    public final void b(vu6 vu6Var) {
     }
 }

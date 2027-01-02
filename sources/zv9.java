@@ -1,27 +1,50 @@
 // default package
 
-import java.security.SecureRandom;
-import java.util.List;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class zv9 {
-    public static final /* synthetic */ int a = 0;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class zv9 implements TextView.OnEditorActionListener {
+    public final /* synthetic */ k51 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ zpc c;
+    public final /* synthetic */ bf[] d;
+    public final /* synthetic */ View e;
 
-    static {
-        try {
-            Class<?>[] clsArr = {String.class};
-            SecureRandom secureRandom = vj7.a;
-            try {
-                Class.forName("javax.net.ssl.SNIHostName").getConstructor(clsArr);
-            } catch (Exception unused) {
-            }
-            try {
-                Class.forName("javax.net.ssl.SSLParameters").getMethod("setServerNames", List.class);
-            } catch (Exception unused2) {
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
+    public zv9(k51 k51Var, int i, zpc zpcVar, bf[] bfVarArr, View view) {
+        this.a = k51Var;
+        this.b = i;
+        this.c = zpcVar;
+        this.d = bfVarArr;
+        this.e = view;
+    }
+
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 6) {
+            return false;
         }
+        k51 k51Var = this.a;
+        String obj = k51Var.getText().toString();
+        if (obj.length() > 12) {
+            pm.E3(k51Var);
+            return true;
+        }
+        rd7.w1(this.b).B4(a69.e(this.c), obj);
+        bf[] bfVarArr = this.d;
+        bf bfVar = bfVarArr[0];
+        if (bfVar != null) {
+            bfVar.dismiss();
+        }
+        if (bfVarArr[0] == dw9.L) {
+            dw9.L = null;
+        }
+        View view = this.e;
+        if (view != null) {
+            view.requestFocus();
+        }
+        return true;
     }
 }

@@ -1,42 +1,77 @@
 // default package
 
-import java.util.ArrayList;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class r1a extends e6 {
+    public final /* synthetic */ t7 a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ s1a c;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class r1a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t1a b;
-    public final /* synthetic */ ArrayList c;
-
-    public /* synthetic */ r1a(t1a t1aVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = t1aVar;
-        this.c = arrayList;
+    public r1a(s1a s1aVar, t7 t7Var, long j) {
+        this.c = s1aVar;
+        this.a = t7Var;
+        this.b = j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        t1a t1aVar = this.b;
-        switch (b) {
-            case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    z77 z77Var = new z77(t1aVar.currentAccount, (fac) arrayList.get(i), false, true);
-                    z77Var.C0 = true;
-                    t1aVar.getSendMessagesHelper().j0(0L, z77Var, true);
-                }
-                break;
-            default:
-                t1aVar.getClass();
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    z77 z77Var2 = (z77) t1aVar.getMessagesController().Y.f(((Long) arrayList.get(i2)).longValue());
-                    if (z77Var2 != null) {
-                        z77Var2.Z = true;
-                    }
-                }
-                break;
+    @Override // e6
+    public final void b(int i) {
+        c8 c8Var;
+        c8 c8Var2;
+        s1a s1aVar = this.c;
+        eva evaVar = s1aVar.S1;
+        if (i != 1) {
+            if (i == -1) {
+                s1aVar.dismiss();
+                return;
+            }
+            return;
         }
+        uv5 uv5Var = s1aVar.X1;
+        if (uv5Var != null) {
+            uv5Var.v();
+        }
+        uv5 I = uv5.I(s1aVar.c, s1aVar.K0, this.a);
+        s1aVar.X1 = I;
+        long e = yhf.h(s1aVar.a).e();
+        long j = this.b;
+        boolean w = j == e ? true : j >= 0 ? false : lc2.w(5, rd7.w1(s1aVar.a).O0(Long.valueOf(-j)));
+        c8 c8Var3 = new c8(0, I.d, I.e, false, false);
+        I.c(c8Var3);
+        I.k();
+        c8 g = I.g();
+        g.setText(md6.M0(2131750073, null));
+        c8 g2 = I.g();
+        g2.setText(md6.M0(2131750077, null));
+        c8 g3 = I.g();
+        g3.setText(md6.M0(2131750072, null));
+        c8 g4 = I.g();
+        g4.setText(md6.M0(2131750074, null));
+        if (w) {
+            I.k();
+            c8 g5 = I.g();
+            g5.setText(md6.M0(2131750079, null));
+            c8 g6 = I.g();
+            g6.setText(md6.M0(2131750078, null));
+            c8Var2 = g6;
+            c8Var = g5;
+        } else {
+            c8Var = null;
+            c8Var2 = null;
+        }
+        q1a q1aVar = new q1a(this, c8Var3, g, g2, g3, g4, w, c8Var, c8Var2);
+        q1aVar.run();
+        c8Var3.setOnClickListener(new pr8(this, q1aVar, (byte) 10));
+        xv8.l(g, evaVar, q1aVar, 1);
+        xv8.l(g2, evaVar, q1aVar, 2);
+        xv8.l(g3, evaVar, q1aVar, 4);
+        xv8.l(g4, evaVar, q1aVar, 8);
+        if (w) {
+            xv8.l(c8Var, evaVar, q1aVar, 256);
+            xv8.l(c8Var2, evaVar, q1aVar, 512);
+        }
+        I.q0 = true;
+        I.Q = false;
+        I.s = (short) 0;
+        I.c0();
     }
 }

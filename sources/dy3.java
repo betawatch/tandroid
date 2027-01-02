@@ -1,8 +1,17 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.text.Editable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class dy3 extends TLRPC.Document {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class dy3 extends Editable.Factory {
+    public static final Object a = new Object();
+    public static volatile dy3 b;
+    public static Class c;
+
+    @Override // android.text.Editable.Factory
+    public final Editable newEditable(CharSequence charSequence) {
+        Class cls = c;
+        return cls != null ? new sma(cls, charSequence) : super.newEditable(charSequence);
+    }
 }

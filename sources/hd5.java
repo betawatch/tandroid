@@ -1,55 +1,23 @@
 // default package
 
-import android.animation.ValueAnimator;
-import java.util.HashSet;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class hd5 extends ad3 {
-    public float F;
-    public ValueAnimator G;
-    public final HashSet H = new HashSet();
-    public final HashSet I = new HashSet();
-    public float J;
-    public float K;
-    public final /* synthetic */ rd5 L;
+public final class hd5 implements RendererCommon.RendererEvents {
+    public final /* synthetic */ id5 a;
 
-    public hd5(rd5 rd5Var) {
-        this.L = rd5Var;
+    public hd5(id5 id5Var) {
+        this.a = id5Var;
     }
 
-    @Override // ad3, ac9
-    public final void g() {
-        super.g();
-        this.I.clear();
-        this.H.clear();
-        this.K = Float.MAX_VALUE;
-        this.L.I1.invalidate();
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+        pm.h3(new c55(this.a, (byte) 13));
     }
 
-    @Override // ad3, ac9
-    public final void m() {
-        boolean isEmpty = this.p.isEmpty();
-        boolean isEmpty2 = this.r.isEmpty();
-        boolean isEmpty3 = this.q.isEmpty();
-        ValueAnimator valueAnimator = this.G;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.G = null;
-        }
-        if (!isEmpty || !isEmpty2 || !isEmpty3) {
-            this.F = 0.0f;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.G = ofFloat;
-            ofFloat.addUpdateListener(new nb4((Object) this, (byte) 19));
-            this.G.addListener(new qg4((Object) this, (byte) 10));
-            this.G.setDuration(350L);
-            this.G.setInterpolator(t43.f);
-            this.G.start();
-            rd5 rd5Var = this.L;
-            rd5Var.I1.invalidate();
-            rd5Var.S3.invalidate();
-        }
-        super.m();
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+        pm.h3(new c55(this.a, (byte) 13));
     }
 }

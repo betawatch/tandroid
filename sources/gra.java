@@ -1,50 +1,113 @@
 // default package
 
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-import android.view.WindowInsetsController;
-import android.view.inputmethod.InputMethodManager;
-import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class gra extends g88 {
-    public View c;
+public final /* synthetic */ class gra implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bta b;
 
-    @Override // g88
-    public final void B0() {
-        View view = this.c;
-        if (view != null && Build.VERSION.SDK_INT < 33) {
-            ((InputMethodManager) view.getContext().getSystemService("input_method")).isActive();
-        }
-        WindowInsetsController windowInsetsController = view != null ? view.getWindowInsetsController() : null;
-        if (windowInsetsController != null) {
-            windowInsetsController.show(WindowInsets.Type.ime());
-        }
-        super.B0();
+    public /* synthetic */ gra(bta btaVar, byte b) {
+        this.a = b;
+        this.b = btaVar;
     }
 
-    @Override // g88
-    public final void z0() {
-        View view = this.c;
-        WindowInsetsController windowInsetsController = view != null ? view.getWindowInsetsController() : null;
-        if (windowInsetsController == null) {
-            super.z0();
-            return;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final bvb bvbVar) {
+        byte b = this.a;
+        final bta btaVar = this.b;
+        switch (b) {
+            case 0:
+                btaVar.getClass();
+                final byte b2 = 1;
+                pm.h3(new Runnable() { // from class: dqa
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        bvb bvbVar2 = bvbVar;
+                        TLObject tLObject2 = tLObject;
+                        bta btaVar2 = btaVar;
+                        switch (b3) {
+                            case 0:
+                                opa opaVar = btaVar2.y3;
+                                btaVar2.v3 = false;
+                                if (!(tLObject2 instanceof mqd)) {
+                                    w31 Z = btaVar2.j().Z(bvbVar2);
+                                    Z.u = true;
+                                    Z.j();
+                                    break;
+                                } else {
+                                    mqd mqdVar = (mqd) tLObject2;
+                                    rd7.w1(btaVar2.a).o4(mqdVar.users, false);
+                                    btaVar2.w3 = mqdVar;
+                                    pm.r(opaVar);
+                                    pm.h3(opaVar);
+                                    break;
+                                }
+                            default:
+                                btaVar2.v3 = false;
+                                if (!(tLObject2 instanceof mqd)) {
+                                    w31 Z2 = btaVar2.j().Z(bvbVar2);
+                                    Z2.u = true;
+                                    Z2.j();
+                                    break;
+                                } else {
+                                    mqd mqdVar2 = (mqd) tLObject2;
+                                    rd7.w1(btaVar2.a).o4(mqdVar2.users, false);
+                                    btaVar2.w3 = mqdVar2;
+                                    btaVar2.f2();
+                                    break;
+                                }
+                        }
+                    }
+                });
+                break;
+            default:
+                final byte b3 = 0;
+                pm.h3(new Runnable() { // from class: dqa
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        bvb bvbVar2 = bvbVar;
+                        TLObject tLObject2 = tLObject;
+                        bta btaVar2 = btaVar;
+                        switch (b32) {
+                            case 0:
+                                opa opaVar = btaVar2.y3;
+                                btaVar2.v3 = false;
+                                if (!(tLObject2 instanceof mqd)) {
+                                    w31 Z = btaVar2.j().Z(bvbVar2);
+                                    Z.u = true;
+                                    Z.j();
+                                    break;
+                                } else {
+                                    mqd mqdVar = (mqd) tLObject2;
+                                    rd7.w1(btaVar2.a).o4(mqdVar.users, false);
+                                    btaVar2.w3 = mqdVar;
+                                    pm.r(opaVar);
+                                    pm.h3(opaVar);
+                                    break;
+                                }
+                            default:
+                                btaVar2.v3 = false;
+                                if (!(tLObject2 instanceof mqd)) {
+                                    w31 Z2 = btaVar2.j().Z(bvbVar2);
+                                    Z2.u = true;
+                                    Z2.j();
+                                    break;
+                                } else {
+                                    mqd mqdVar2 = (mqd) tLObject2;
+                                    rd7.w1(btaVar2.a).o4(mqdVar2.users, false);
+                                    btaVar2.w3 = mqdVar2;
+                                    btaVar2.f2();
+                                    break;
+                                }
+                        }
+                    }
+                });
+                break;
         }
-        final AtomicBoolean atomicBoolean = new AtomicBoolean(false);
-        WindowInsetsController.OnControllableInsetsChangedListener onControllableInsetsChangedListener = new WindowInsetsController.OnControllableInsetsChangedListener() { // from class: fra
-            @Override // android.view.WindowInsetsController.OnControllableInsetsChangedListener
-            public final void onControllableInsetsChanged(WindowInsetsController windowInsetsController2, int i) {
-                atomicBoolean.set((i & 8) != 0);
-            }
-        };
-        windowInsetsController.addOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
-        if (!atomicBoolean.get() && view != null) {
-            ((InputMethodManager) view.getContext().getSystemService("input_method")).hideSoftInputFromWindow(view.getWindowToken(), 0);
-        }
-        windowInsetsController.removeOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
-        windowInsetsController.hide(WindowInsets.Type.ime());
     }
 }

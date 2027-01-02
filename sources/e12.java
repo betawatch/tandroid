@@ -1,65 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class e12 extends e6 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s12 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import java.util.WeakHashMap;
 
-    public /* synthetic */ e12(s12 s12Var, byte b) {
-        this.a = b;
-        this.b = s12Var;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class e12 extends View {
+    public final int a;
+    public final e53 b;
+    public final j45 c;
+    public final j45 d;
+    public int e;
+    public int f;
+
+    public e12(Context context, int i, e53 e53Var) {
+        super(context);
+        this.c = new j45(2);
+        this.d = new j45(2);
+        this.e = -1;
+        this.f = -1;
+        this.b = e53Var;
+        this.a = i;
     }
 
-    @Override // e6
-    public final void b(int i) {
-        g12 g12Var;
-        byte b = this.a;
-        s12 s12Var = this.b;
-        switch (b) {
-            case 0:
-                g12 g12Var2 = s12Var.K1;
-                if (i != -1) {
-                    g12Var2.I(i);
-                    break;
-                } else if (!g12Var2.s()) {
-                    s12Var.dismiss();
-                    break;
-                }
-                break;
-            default:
-                poa poaVar = s12Var.k2;
-                if (i != -100) {
-                    if (i != -101) {
-                        if (i != -102) {
-                            if (i != -103) {
-                                if (i != -1 && (g12Var = s12Var.m4) != null) {
-                                    g12Var.I(i);
-                                    break;
-                                } else {
-                                    s12Var.j2.getActionBarMenuOnItemClick().b(i);
-                                    break;
-                                }
-                            } else {
-                                poaVar.U(s12Var.r2, s12Var.z2);
-                                break;
-                            }
-                        } else {
-                            t7 t7Var = s12Var.x2;
-                            if (t7Var != null) {
-                                t7Var.callOnClick();
-                                break;
-                            }
-                        }
-                    } else {
-                        s12Var.v2.callOnClick();
-                        break;
-                    }
-                } else {
-                    poaVar.U(s12Var.o2, s12Var.t2);
-                    break;
-                }
-                break;
+    private int getStatusBarInset() {
+        WeakHashMap weakHashMap = eqf.a;
+        mbg a = xpf.a(this);
+        return a != null ? pm.J0(a, false).b : pm.m;
+    }
+
+    public final void a() {
+        int width = getWidth();
+        int statusBarInset = getStatusBarInset();
+        if (width == this.e && statusBarInset == this.f) {
+            return;
         }
+        this.e = width;
+        this.f = statusBarInset;
+        int M = pm.M(12.0f) + statusBarInset;
+        j45 j45Var = this.c;
+        j45Var.c(M, 0);
+        j45Var.setBounds(0, 0, width, pm.M(52.0f) + statusBarInset);
+        j45 j45Var2 = this.d;
+        j45Var2.c(statusBarInset / 3, 0);
+        j45Var2.setBounds(0, 0, width, statusBarInset);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        a();
+        int i = this.a;
+        e53 e53Var = this.b;
+        int q1 = eve.q1(0.5f, eve.u0(i, e53Var));
+        j45 j45Var = this.c;
+        j45Var.b(q1);
+        j45Var.draw(canvas);
+        int q12 = eve.q1(0.95f, eve.u0(i, e53Var));
+        j45 j45Var2 = this.d;
+        j45Var2.b(q12);
+        j45Var2.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        a();
     }
 }

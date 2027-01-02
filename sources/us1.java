@@ -1,55 +1,21 @@
 // default package
 
 import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class us1 extends wf0 {
-    public final ssa K;
-    private Path L;
-    public final float[] M;
+public final class us1 extends yh5 {
+    public final /* synthetic */ ku1 o1;
 
-    public us1(Activity activity) {
-        super(activity);
-        this.K = new ssa();
-        this.L = new Path();
-        this.M = new float[8];
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public us1(ku1 ku1Var, Activity activity) {
+        super(activity, 3);
+        this.o1 = ku1Var;
     }
 
-    @Override // wf0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.r) {
-            canvas.save();
-            RectF rectF = pm.P;
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            int[] iArr = this.a.a1;
-            float f = iArr[0];
-            float[] fArr = this.M;
-            fArr[1] = f;
-            fArr[0] = f;
-            float f2 = iArr[1];
-            fArr[3] = f2;
-            fArr[2] = f2;
-            float f3 = iArr[2];
-            fArr[5] = f3;
-            fArr[4] = f3;
-            float f4 = iArr[3];
-            fArr[7] = f4;
-            fArr[6] = f4;
-            this.L.rewind();
-            this.L.addRoundRect(rectF, fArr, Path.Direction.CW);
-            canvas.clipPath(this.L);
-            int p = en2.p(-1, 82);
-            ssa ssaVar = this.K;
-            ssaVar.h(p);
-            ssaVar.setBounds(0, 0, getWidth(), getHeight());
-            ssaVar.draw(canvas);
-            canvas.restore();
-            invalidate();
-        }
+    @Override // yh5, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        setTranslationY(((-getTop()) - pm.M(120.0f)) + this.o1.V1);
     }
 }

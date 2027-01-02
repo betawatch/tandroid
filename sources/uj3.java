@@ -1,71 +1,111 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class uj3 extends ChatActivityEnterView {
-    public final /* synthetic */ jl3 A9;
+public final class uj3 extends Drawable {
+    public final /* synthetic */ byte a;
+    public Paint b;
+    public RectF c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uj3(jl3 jl3Var, Activity activity, cl3 cl3Var) {
-        super(activity, cl3Var, null, false, null);
-        this.A9 = jl3Var;
+    public uj3(int i) {
+        this.a = (byte) 1;
+        Paint paint = new Paint();
+        this.b = paint;
+        this.c = new RectF();
+        paint.setAlpha(45);
+        paint.setColor(i);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        int i;
-        if (motionEvent.getAction() == 0) {
-            jl3 jl3Var = this.A9;
-            Activity parentActivity = jl3Var.getParentActivity();
-            i = ((e) jl3Var).classGuid;
-            pm.a3(parentActivity, i);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                RectF rectF = this.c;
+                rectF.set(getBounds());
+                rectF.inset(0.0f, (rectF.height() - pm.M(28.0f)) / 2.0f);
+                canvas.drawRoundRect(rectF, pm.M(14.0f), pm.M(14.0f), this.b);
+                break;
+            case 1:
+                RectF rectF2 = this.c;
+                rectF2.set(0.0f, 0.0f, pm.M(30.0f), pm.M(30.0f));
+                canvas.drawRoundRect(rectF2, pm.O(8.0f), pm.O(8.0f), this.b);
+                break;
+            case 2:
+                RectF rectF3 = this.c;
+                rectF3.set(getBounds());
+                float height = rectF3.height() * 0.2f;
+                canvas.drawRoundRect(rectF3, height, height, this.b);
+                break;
+            default:
+                RectF rectF4 = this.c;
+                rectF4.set(getBounds());
+                rectF4.inset(pm.M(1.0f), (rectF4.height() - pm.M(28.0f)) / 2.0f);
+                canvas.drawRoundRect(rectF4, pm.M(14.0f), pm.M(14.0f), this.b);
+                break;
         }
-        return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final int getMessagesCount() {
-        jl3 jl3Var = this.A9;
-        int i = jl3Var.X0;
-        uj3 uj3Var = jl3Var.G1;
-        return Math.max(1, i + (!TextUtils.isEmpty(uj3Var == null ? "" : uj3Var.getFieldText()) ? 1 : 0));
-    }
-
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final long getStarsPrice() {
-        jl3 jl3Var = this.A9;
-        ArrayList arrayList = jl3Var.N2;
-        if (arrayList == null) {
-            return 0L;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+            default:
+                return -2;
+            case 1:
+            case 2:
+                return -3;
         }
-        int size = arrayList.size();
-        int i = 0;
-        long j = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            long longValue = ((Long) obj).longValue();
-            long Q1 = jl3Var.getMessagesController().Q1(longValue);
-            if (Q1 <= 0 && longValue > 0) {
-                Q1 = nth.j(jl3Var.getMessagesController().R2(longValue));
-            }
-            j += Q1;
-        }
-        return j;
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final void m1(float f) {
-        jl3 jl3Var = this.A9;
-        jl3Var.D1.setInputBubbleHeight(f);
-        jl3Var.V2();
-        jl3Var.W2();
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                this.b.setAlpha(i);
+                break;
+            case 1:
+                this.b.setAlpha(i);
+                break;
+            case 2:
+                this.b.setAlpha(i);
+                break;
+            default:
+                this.b.setAlpha(i);
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        switch (this.a) {
+            case 2:
+                this.b.setColorFilter(colorFilter);
+                break;
+        }
+    }
+
+    private final void a(ColorFilter colorFilter) {
+    }
+
+    private final void b(ColorFilter colorFilter) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
+    }
+
+    public uj3() {
+        this.a = (byte) 2;
+        this.c = new RectF();
+        this.b = new Paint(1);
+    }
+
+    public /* synthetic */ uj3(byte b) {
+        this.a = b;
     }
 }

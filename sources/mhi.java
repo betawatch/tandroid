@@ -1,16 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract class mhi {
-    public static void a(Object obj, Object obj2) {
-        if (obj == null) {
-            scg.i("null key in entry: null=".concat(String.valueOf(obj2)));
-        } else {
-            if (obj2 != null) {
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                tag.j(dja.j(i2, "at index "));
                 return;
             }
-            scg.i(zo6.o("null value in entry: ", obj.toString(), "=null"));
         }
     }
 }

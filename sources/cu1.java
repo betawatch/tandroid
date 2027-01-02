@@ -1,37 +1,47 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cu1 implements pi7 {
+public final /* synthetic */ class cu1 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ du1 b;
 
-    public /* synthetic */ cu1(Object obj, Object obj2, byte b) {
+    public /* synthetic */ cu1(du1 du1Var, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = du1Var;
     }
 
-    @Override // pi7
-    public final void a(int i) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
+        du1 du1Var = this.b;
         switch (b) {
             case 0:
-                TLRPC.Document document = (TLRPC.Document) obj;
-                wu1 wu1Var = ((iu1) obj2).a;
-                if (i > 0 && wu1Var.getParentActivity() != null && wu1Var.fragmentView != null) {
-                    j41.b0(wu1Var).m(z77.X3(document) ? i41.K : i41.M, i, 0, 0, wu1Var.Na).j();
+                du1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View view = du1Var.b.fragmentView;
+                if (view != null) {
+                    view.invalidate();
+                    break;
+                }
+                break;
+            case 1:
+                du1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View view2 = du1Var.b.fragmentView;
+                if (view2 != null) {
+                    view2.invalidate();
                     break;
                 }
                 break;
             default:
-                ((int[]) obj2)[0] = i;
-                ((sc2) obj).run();
+                du1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View view3 = du1Var.b.fragmentView;
+                if (view3 != null) {
+                    view3.invalidate();
+                    break;
+                }
                 break;
         }
     }

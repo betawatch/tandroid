@@ -1,70 +1,126 @@
 // default package
 
-import j$.util.Objects;
-import java.io.DataInputStream;
-import java.io.DataOutputStream;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class n09 {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class n09 extends View {
     public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
+    public en b;
+    public final Paint c;
+    public long d;
+    public dsb e;
+    public String f;
+    public float h;
+    public float n;
+    public float r;
 
-    public n09(int i, int i2, long j, long j2) {
+    public n09(Context context, int i) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.n = 1.0f;
+        this.r = 1.0f;
         this.a = i;
-        this.b = i2;
-        this.c = j;
-        this.d = j2;
+        paint.setColor(738197503);
     }
 
-    public static n09 a(File file) {
-        DataInputStream dataInputStream = new DataInputStream(new FileInputStream(file));
-        try {
-            n09 n09Var = new n09(dataInputStream.readInt(), dataInputStream.readInt(), dataInputStream.readLong(), dataInputStream.readLong());
-            dataInputStream.close();
-            return n09Var;
-        } finally {
+    public String getKey() {
+        return this.f;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        en enVar = this.b;
+        if (enVar != null) {
+            enVar.b(this);
         }
     }
 
-    public final void b(File file) {
-        file.delete();
-        DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(file));
-        try {
-            dataOutputStream.writeInt(this.a);
-            dataOutputStream.writeInt(this.b);
-            dataOutputStream.writeLong(this.c);
-            dataOutputStream.writeLong(this.d);
-            dataOutputStream.close();
-        } catch (Throwable th) {
-            try {
-                dataOutputStream.close();
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        en enVar = this.b;
+        if (enVar != null) {
+            enVar.o(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        vm vmVar;
+        float f = isPressed() ? 1.0f : 0.0f;
+        float f2 = this.h;
+        if (f2 != f) {
+            if (Math.abs(f2 - f) >= 0.02f) {
+                float f3 = this.h;
+                f = vd4.A(f, f3, 0.35f, f3);
             }
-            throw th;
+            this.h = f;
+            invalidate();
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && (obj instanceof n09)) {
-            n09 n09Var = (n09) obj;
-            if (this.b == n09Var.b && this.c == n09Var.c && this.a == n09Var.a && this.d == n09Var.d) {
-                return true;
+        float f4 = (1.0f - (this.h * 0.2f)) * this.n * this.r;
+        if (f4 > 0.01f) {
+            float width = getWidth() * 0.78f * f4;
+            float width2 = getWidth() / 2.0f;
+            float height = getHeight() / 2.0f;
+            en enVar = this.b;
+            if (enVar == null || (vmVar = enVar.k) == null || !vmVar.A()) {
+                canvas.drawCircle(width2, height, 0.42f * width, this.c);
+            }
+            en enVar2 = this.b;
+            if (enVar2 != null) {
+                float f5 = width / 2.0f;
+                enVar2.setBounds((int) (width2 - f5), (int) (height - f5), (int) (width2 + f5), (int) (height + f5));
+                t09.b(canvas, this.b);
             }
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.b), Long.valueOf(this.c), Integer.valueOf(this.a), Long.valueOf(this.d));
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        setMeasuredDimension(size, size);
+    }
+
+    public void set(dsb dsbVar) {
+        long j = dsbVar.id;
+        if (j == 0) {
+            if (this.b != null && isAttachedToWindow()) {
+                this.b.o(this);
+            }
+            this.b = null;
+            this.d = 0L;
+            this.e = dsbVar;
+            this.f = null;
+            invalidate();
+            return;
+        }
+        if (j != this.d || this.b == null) {
+            if (this.b != null && isAttachedToWindow()) {
+                this.b.o(this);
+            }
+            this.d = dsbVar.id;
+            this.e = dsbVar;
+            this.f = "c:" + dsbVar.id;
+            this.b = en.l(this.a, 2, dsbVar);
+            if (isAttachedToWindow()) {
+                this.b.b(this);
+            }
+            setContentDescription(dsbVar.id + "");
+            invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        if (z != isPressed()) {
+            super.setPressed(z);
+            invalidate();
+        }
     }
 }

@@ -1,76 +1,13 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Iterator;
+import android.content.AttributionSource;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class b00 implements Iterable, Cloneable {
-    public static final String[] d = new String[0];
-    public int a = 0;
-    public String[] b;
-    public String[] c;
+public final class b00 {
+    public final AttributionSource a;
 
-    public b00() {
-        String[] strArr = d;
-        this.b = strArr;
-        this.c = strArr;
-    }
-
-    public final int c(String str) {
-        if (str == null) {
-            qf6.j("Object must not be null");
-            return 0;
-        }
-        for (int i = 0; i < this.a; i++) {
-            if (str.equals(this.b[i])) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    public final Object clone() {
-        try {
-            b00 b00Var = (b00) super.clone();
-            b00Var.a = this.a;
-            String[] strArr = this.b;
-            int i = this.a;
-            String[] strArr2 = new String[i];
-            System.arraycopy(strArr, 0, strArr2, 0, Math.min(strArr.length, i));
-            this.b = strArr2;
-            String[] strArr3 = this.c;
-            int i2 = this.a;
-            String[] strArr4 = new String[i2];
-            System.arraycopy(strArr3, 0, strArr4, 0, Math.min(strArr3.length, i2));
-            this.c = strArr4;
-            return b00Var;
-        } catch (CloneNotSupportedException e) {
-            une.c(e);
-            return null;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || b00.class != obj.getClass()) {
-            return false;
-        }
-        b00 b00Var = (b00) obj;
-        if (this.a == b00Var.a && Arrays.equals(this.b, b00Var.b)) {
-            return Arrays.equals(this.c, b00Var.c);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (((this.a * 31) + Arrays.hashCode(this.b)) * 31) + Arrays.hashCode(this.c);
-    }
-
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        return new w2(this);
+    public b00(AttributionSource attributionSource) {
+        this.a = attributionSource;
     }
 }

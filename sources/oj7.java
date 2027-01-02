@@ -1,29 +1,28 @@
 // default package
 
-import android.util.SparseArray;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class oj7 {
-    public final SparseArray a;
-    public vz3 b;
+    public final HashMap a = new HashMap();
 
-    public oj7(int i) {
-        this.a = new SparseArray(i);
-    }
-
-    public final void a(vz3 vz3Var, int i, int i2) {
-        int a = vz3Var.a(i);
-        SparseArray sparseArray = this.a;
-        oj7 oj7Var = (oj7) sparseArray.get(a);
-        if (oj7Var == null) {
-            oj7Var = new oj7(1);
-            sparseArray.put(vz3Var.a(i), oj7Var);
-        }
-        if (i2 > i) {
-            oj7Var.a(vz3Var, i + 1, i2);
-        } else {
-            oj7Var.b = vz3Var;
+    public oj7(Set set) {
+        HashMap hashMap = new HashMap();
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            nj7 nj7Var = (nj7) it.next();
+            nj7Var.getClass();
+            if (this.a.containsKey(yn5.class)) {
+                Integer num = (Integer) hashMap.get(yn5.class);
+                c7i.h(num);
+                if (num.intValue() <= 0) {
+                }
+            }
+            this.a.put(yn5.class, nj7Var.a);
+            hashMap.put(yn5.class, 0);
         }
     }
 }

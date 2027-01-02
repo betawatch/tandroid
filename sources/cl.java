@@ -2,29 +2,29 @@
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class cl {
     public final long a;
-    public final zye b;
+    public final dze b;
     public final int c;
-    public final k37 d;
+    public final c17 d;
     public final long e;
-    public final zye f;
+    public final dze f;
     public final int g;
-    public final k37 h;
+    public final c17 h;
     public final long i;
     public final long j;
 
-    public cl(long j, zye zyeVar, int i, k37 k37Var, long j2, zye zyeVar2, int i2, k37 k37Var2, long j3, long j4) {
+    public cl(long j, dze dzeVar, int i, c17 c17Var, long j2, dze dzeVar2, int i2, c17 c17Var2, long j3, long j4) {
         this.a = j;
-        this.b = zyeVar;
+        this.b = dzeVar;
         this.c = i;
-        this.d = k37Var;
+        this.d = c17Var;
         this.e = j2;
-        this.f = zyeVar2;
+        this.f = dzeVar2;
         this.g = i2;
-        this.h = k37Var2;
+        this.h = c17Var2;
         this.i = j3;
         this.j = j4;
     }

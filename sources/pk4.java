@@ -1,36 +1,26 @@
 // default package
 
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicReference;
+import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class pk4 implements hf0 {
-    public static final AtomicReference a = new AtomicReference();
+public final class pk4 extends oi0 {
+    @Override // z64
+    public final int d() {
+        return 0;
+    }
 
-    @Override // hf0
-    public final void a(boolean z) {
-        synchronized (rk4.k) {
-            ArrayList arrayList = new ArrayList(rk4.l.values());
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                rk4 rk4Var = (rk4) obj;
-                if (rk4Var.e.get()) {
-                    Log.d("FirebaseApp", "Notifying background state change listeners.");
-                    Iterator it = rk4Var.i.iterator();
-                    while (it.hasNext()) {
-                        rk4 rk4Var2 = ((ok4) it.next()).a;
-                        if (!z) {
-                            ((jc3) rk4Var2.h.get()).c();
-                        }
-                    }
-                }
-            }
-        }
+    @Override // z64
+    public final int o() {
+        return 0;
+    }
+
+    @Override // z64
+    public final Object r() {
+        return null;
+    }
+
+    @Override // z64
+    public final void b(long j, long j2, long j3, List list, fo6[] fo6VarArr) {
     }
 }

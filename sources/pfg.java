@@ -1,34 +1,22 @@
 // default package
 
-import java.util.Arrays;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class pfg {
-    public final vp a;
-    public final sa4 b;
+public interface pfg {
+    void a();
 
-    public /* synthetic */ pfg(vp vpVar, sa4 sa4Var) {
-        this.a = vpVar;
-        this.b = sa4Var;
-    }
+    ci0 b(ci0 ci0Var);
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof pfg)) {
-            return false;
-        }
-        pfg pfgVar = (pfg) obj;
-        return t5i.a(this.a, pfgVar.a) && t5i.a(this.b, pfgVar.b);
-    }
+    boolean c(lhg lhgVar);
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
+    void d();
 
-    public final String toString() {
-        nw3 nw3Var = new nw3(this);
-        nw3Var.j(this.a, "key");
-        nw3Var.j(this.b, "feature");
-        return nw3Var.toString();
-    }
+    void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr);
+
+    void f();
+
+    boolean g();
 }

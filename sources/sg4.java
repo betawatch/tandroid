@@ -1,76 +1,40 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-import java.util.HashSet;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class sg4 extends FrameLayout implements tue {
-    public final Paint a;
-    public final float[] b;
-    private Path c;
-    public float d;
+public final class sg4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yg4 b;
 
-    public sg4(Activity activity) {
-        super(activity);
-        Paint paint = new Paint();
-        this.a = paint;
-        this.b = new float[8];
-        this.c = new Path();
-        setWillNotDraw(false);
-        paint.setColor(ave.v0(null, ave.xi, false));
+    public /* synthetic */ sg4(yg4 yg4Var, byte b) {
+        this.a = b;
+        this.b = yg4Var;
     }
 
-    public final void a(float f, float f2) {
-        float[] fArr = this.b;
-        fArr[7] = f;
-        fArr[6] = f;
-        fArr[1] = f;
-        fArr[0] = f;
-        fArr[5] = f2;
-        fArr[4] = f2;
-        fArr[3] = f2;
-        fArr[2] = f2;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float measuredWidth = getMeasuredWidth() / 2.0f;
-        this.c.rewind();
-        RectF rectF = pm.P;
-        rectF.set(0.0f, 0.0f, measuredWidth - pm.Y1(this.d, 0, pm.M(4.0f)), getMeasuredHeight());
-        a(pm.M(8.0f), pm.Y1(this.d, 0, pm.M(8.0f)));
-        Path path = this.c;
-        Path.Direction direction = Path.Direction.CW;
-        float[] fArr = this.b;
-        path.addRoundRect(rectF, fArr, direction);
-        Path path2 = this.c;
-        Paint paint = this.a;
-        canvas.drawPath(path2, paint);
-        this.c.rewind();
-        rectF.set(measuredWidth + pm.Y1(this.d, 0, pm.M(4.0f)), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        a(pm.Y1(this.d, 0, pm.M(8.0f)), pm.M(8.0f));
-        this.c.addRoundRect(rectF, fArr, direction);
-        canvas.drawPath(this.c, paint);
-    }
-
-    @Override // tue
-    public final void updateColors() {
-        try {
-            this.a.setColor(ave.v0(null, ave.xi, false));
-            invalidate();
-        } catch (Exception e) {
-            qe4.g(e, true);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        yg4 yg4Var = this.b;
+        switch (b) {
+            case 0:
+                if (yg4Var.G0 == animator) {
+                    yg4Var.G0 = null;
+                    break;
+                }
+                break;
+            default:
+                yg4Var.c0 = yg4Var.h0;
+                yg4Var.g0 = yg4Var.k0;
+                yg4Var.d0 = yg4Var.i0;
+                yg4Var.e0 = yg4Var.j0;
+                yg4Var.h0 = -1;
+                yg4Var.i0 = -1;
+                yg4Var.j0 = -1;
+                yg4Var.k0 = -1;
+                break;
         }
-    }
-
-    @Override // tue
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

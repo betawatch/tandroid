@@ -2,7 +2,7 @@
 
 import android.util.Range;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class vmf {
     public long a;
@@ -20,8 +20,8 @@ public final class vmf {
 
     public final void a(long j, long j2) {
         double doubleValue;
-        a7i.f(j != -9223372036854775807L);
-        a7i.f(j2 != -9223372036854775807L);
+        d7i.f(j != -9223372036854775807L);
+        d7i.f(j2 != -9223372036854775807L);
         long j3 = this.a;
         if (j3 != -9223372036854775807L) {
             if (this.b != -9223372036854775807L && j != j3) {
@@ -44,7 +44,7 @@ public final class vmf {
     }
 
     public final void c(float f) {
-        a7i.f(f > 0.0f);
+        d7i.f(f > 0.0f);
         this.d = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d / f));
         b();
     }

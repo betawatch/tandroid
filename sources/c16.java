@@ -1,39 +1,62 @@
 // default package
 
-import android.view.View;
-import android.view.ViewTreeObserver;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import org.telegram.messenger.a;
+import ru.noties.jlatexmath.JLatexMathAndroid;
+import ru.noties.jlatexmath.JLatexMathDrawable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final class c16 implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ d16 c;
+public final class c16 {
+    public static volatile boolean e = false;
+    public final Bitmap a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    public c16(d16 d16Var, boolean z, View view) {
-        this.c = d16Var;
-        this.a = z;
-        this.b = view;
+    public c16(Bitmap bitmap, int i, int i2, int i3) {
+        this.a = bitmap;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        boolean z = this.a;
-        d16 d16Var = this.c;
-        if (z) {
-            d16Var.b = view.getRootView();
+    public static c16 a(String str, float f, boolean z) {
+        if (str != null && !str.isEmpty()) {
+            try {
+                if (!e) {
+                    synchronized (c16.class) {
+                        try {
+                            if (!e) {
+                                JLatexMathAndroid.init(a.b);
+                                e = true;
+                            }
+                        } finally {
+                        }
+                    }
+                }
+                JLatexMathDrawable build = JLatexMathDrawable.builder(str).textSize(f).build();
+                int intrinsicWidth = build.getIntrinsicWidth();
+                int intrinsicHeight = build.getIntrinsicHeight();
+                if (intrinsicWidth > 0 && intrinsicHeight > 0) {
+                    Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, intrinsicHeight, Bitmap.Config.ALPHA_8);
+                    int i = 0;
+                    build.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
+                    build.draw(new Canvas(createBitmap));
+                    if (z) {
+                        try {
+                            i = build.icon().getIconDepth();
+                        } catch (Throwable th) {
+                            xc4.g(th, true);
+                        }
+                    }
+                    return new c16(createBitmap, intrinsicWidth, intrinsicHeight, i);
+                }
+            } catch (Throwable th2) {
+                xc4.g(th2, true);
+            }
         }
-        View view2 = this.b;
-        view2.getViewTreeObserver().addOnGlobalLayoutListener(d16Var.j);
-        view2.addOnLayoutChangeListener(d16Var.i);
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        View view2 = this.b;
-        ViewTreeObserver viewTreeObserver = view2.getViewTreeObserver();
-        d16 d16Var = this.c;
-        viewTreeObserver.removeOnGlobalLayoutListener(d16Var.j);
-        view2.removeOnLayoutChangeListener(d16Var.i);
+        return null;
     }
 }

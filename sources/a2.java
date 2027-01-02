@@ -4,10 +4,10 @@ import java.nio.ByteBuffer;
 import java.nio.channels.WritableByteChannel;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class a2 extends si0 implements vz0 {
-    public si0 d;
+public abstract class a2 extends ri0 implements qz0 {
+    public ri0 d;
     public final String e;
 
     public a2(String str) {
@@ -38,30 +38,30 @@ public abstract class a2 extends si0 implements vz0 {
         return wrap;
     }
 
-    @Override // vz0
+    @Override // qz0
     public void getBox(WritableByteChannel writableByteChannel) {
         writableByteChannel.write(e());
         d(writableByteChannel);
     }
 
-    @Override // vz0
-    public final zv2 getParent() {
+    @Override // qz0
+    public final bv2 getParent() {
         return this.d;
     }
 
-    @Override // vz0
+    @Override // qz0
     public long getSize() {
         long b = b();
         return b + (8 + b >= 4294967296L ? 16 : 8);
     }
 
-    @Override // vz0
+    @Override // qz0
     public final String getType() {
         return this.e;
     }
 
-    @Override // vz0
-    public final void setParent(zv2 zv2Var) {
-        this.d = (si0) zv2Var;
+    @Override // qz0
+    public final void setParent(bv2 bv2Var) {
+        this.d = (ri0) bv2Var;
     }
 }

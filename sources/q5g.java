@@ -1,31 +1,17 @@
 // default package
 
-import com.google.android.gms.tasks.OnFailureListener;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class q5g implements OnFailureListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k61 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class q5g implements lp {
+    public static final q5g a = new q5g();
 
-    public /* synthetic */ q5g(k61 k61Var, byte b) {
-        this.a = b;
-        this.b = k61Var;
+    public final boolean equals(Object obj) {
+        return obj instanceof q5g;
     }
 
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        byte b = this.a;
-        k61 k61Var = this.b;
-        switch (b) {
-            case 0:
-                qe4.d("wear-auth: /answer send failed: " + exc.getMessage());
-                k61Var.setLoading(false);
-                break;
-            default:
-                qe4.d("wear-auth: /token send failed: " + exc.getMessage());
-                k61Var.setLoading(false);
-                break;
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{q5g.class});
     }
 }

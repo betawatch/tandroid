@@ -1,25 +1,16 @@
 // default package
 
-import java.io.IOException;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class mgb extends Exception {
-    public final String a;
-
-    public mgb(String str, String str2) {
-        super(str, null);
-        this.a = str2;
-    }
-
-    @Override // java.lang.Throwable
-    public final String toString() {
-        String str = this.a;
-        return c50.k(new StringBuilder(), super.toString(), str != null ? c50.i("; request-id: ", str) : "");
-    }
-
-    public mgb(String str, String str2, IOException iOException) {
-        super(str, iOException);
-        this.a = str2;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class mgb extends jgb {
+    @Override // jgb, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags |= 7;
+        this.user_id = inputSerializedData.readInt64(z);
+        this.description = inputSerializedData.readString(z);
+        this.commands = Vector.deserialize(inputSerializedData, new ffb((byte) 2), z);
     }
 }

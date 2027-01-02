@@ -3,22 +3,22 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ed extends zef {
+public final class ed extends yef {
     public static final /* synthetic */ int b = 0;
 
     static {
-        zef.h(new ed());
+        yef.h(new ed());
     }
 
-    @Override // zef
-    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
-        ((fd) view).a((vfd) affVar.H, null, false, affVar.e, affVar.A == 1, z);
+    @Override // yef
+    public final void b(View view, zef zefVar, boolean z, jgf jgfVar, ogf ogfVar) {
+        ((fd) view).a((yfd) zefVar.H, null, false, zefVar.e, zefVar.A == 1, z);
     }
 
-    @Override // zef
-    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
-        return new fd(i, wueVar, context);
+    @Override // yef
+    public final View d(Context context, a89 a89Var, int i, ave aveVar) {
+        return new fd(i, aveVar, context);
     }
 }

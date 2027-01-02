@@ -4,39 +4,23 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final class coe extends TLMethod {
-    public byte[] data_gasless;
-    public byte[] data_normal;
-    private int flags;
-    public String gaslessMessageBodyHash;
-    public String normalMessageBodyHash;
-    public long random_id;
-    public w7c user_id;
-
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return g8d.a(inputSerializedData, i, z);
+        return Vector.TLDeserialize(inputSerializedData, i, z, new fce((byte) 11));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "wallet.sendTransfer";
+        return "wallet.getBackupHolderDcs";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-639247902);
-        int flag = TLObject.setFlag(this.flags, 1, this.data_gasless != null);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeByteArray(this.data_normal);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeByteArray(this.data_gasless);
-        }
-        this.user_id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.random_id);
+        outputSerializedData.writeInt32(-780544876);
     }
 }

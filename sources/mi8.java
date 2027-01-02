@@ -1,119 +1,15 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextPaint;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.PhotoViewer;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class mi8 {
+    public final long a;
+    public final int b;
+    public final long c;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class mi8 extends View {
-    public final Paint a;
-    public final TextPaint b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public final String h;
-    public final String n;
-    public int r;
-    public final /* synthetic */ PhotoViewer s;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mi8(Context context, PhotoViewer photoViewer) {
-        super(context);
-        this.s = photoViewer;
-        this.a = new Paint(1);
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        textPaint.setTextSize(pm.M(14.0f));
-        textPaint.setColor(-3289651);
-        this.h = rf6.M0(2131754732, "AccDescrVideoCompressLow");
-        this.n = rf6.M0(2131754733, "AccDescrVideoCompressHigh");
-        setImportantForAccessibility(1);
-        setFocusable(true);
-        setAccessibilityDelegate(new wb6(this, (byte) 1));
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.s.n8 != 1) {
-            this.f = (((getMeasuredWidth() - (this.c * this.s.n8)) - (((this.s.n8 << 1) - 2) * this.d)) - (this.e << 1)) / (this.s.n8 - 1);
-        } else {
-            this.f = ((getMeasuredWidth() - (this.c * this.s.n8)) - (this.d << 1)) - (this.e << 1);
-        }
-        int M = pm.M(6.0f) + (getMeasuredHeight() / 2);
-        int i = 0;
-        while (i < this.s.n8) {
-            int i2 = this.e;
-            int i3 = this.f + (this.d << 1);
-            int i4 = this.c;
-            int i5 = (i4 / 2) + ((i3 + i4) * i) + i2;
-            int i6 = this.s.m8;
-            Paint paint = this.a;
-            if (i <= i6) {
-                paint.setColor(-11292945);
-            } else {
-                paint.setColor(1728053247);
-            }
-            canvas.drawCircle(i5, M, i == this.s.m8 ? pm.M(6.0f) : this.c / 2, this.a);
-            if (i != 0) {
-                canvas.drawRect((i == this.s.m8 + 1 ? pm.O(2.0f) : 0.0f) + (((i5 - (this.c / 2)) - this.d) - this.f), M - pm.M(1.0f), (r4 + this.f) - (i == this.s.m8 ? pm.O(2.0f) : 0.0f), pm.M(2.0f) + M, this.a);
-            }
-            i++;
-        }
-        canvas.drawText(this.h, this.e, M - pm.M(16.0f), this.b);
-        canvas.drawText(this.n, (getMeasuredWidth() - this.e) - this.b.measureText(this.n), M - pm.M(16.0f), this.b);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.c = pm.M(8.0f);
-        this.d = pm.M(2.0f);
-        this.e = pm.M(18.0f);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        float x = motionEvent.getX();
-        if (motionEvent.getAction() == 0) {
-            this.r = this.s.m8;
-            getParent().requestDisallowInterceptTouchEvent(true);
-        }
-        int i = 0;
-        if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
-            while (true) {
-                if (i >= this.s.n8) {
-                    break;
-                }
-                int i2 = this.e;
-                int i3 = this.f;
-                int i4 = this.d;
-                int i5 = this.c;
-                int i6 = (((i4 << 1) + i3 + i5) * i) + i2;
-                int i7 = i5 / 2;
-                int i8 = i6 + i7;
-                int i9 = (i3 / 2) + i7 + i4;
-                if (x <= i8 - i9 || x >= i8 + i9) {
-                    i++;
-                } else if (this.s.m8 != i) {
-                    this.s.m8 = i;
-                    this.s.M();
-                    invalidate();
-                    return true;
-                }
-            }
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            if (this.s.m8 != this.r) {
-                this.s.y1(1);
-            }
-            this.s.N6 = false;
-            return true;
-        }
-        return true;
+    public mi8(long j, int i, long j2) {
+        this.a = j;
+        this.b = i;
+        this.c = j2;
     }
 }

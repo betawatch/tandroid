@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public class n3 extends AbstractCollection implements List {
     public final /* synthetic */ byte a = 0;
@@ -19,9 +19,9 @@ public class n3 extends AbstractCollection implements List {
     public final /* synthetic */ Serializable f;
     public final /* synthetic */ Serializable h;
 
-    public n3(blg blgVar, Object obj, List list, n3 n3Var) {
-        this.h = blgVar;
-        this.f = blgVar;
+    public n3(vkg vkgVar, Object obj, List list, n3 n3Var) {
+        this.h = vkgVar;
+        this.f = vkgVar;
         this.b = obj;
         this.c = list;
         this.e = n3Var;
@@ -49,7 +49,7 @@ public class n3 extends AbstractCollection implements List {
                 boolean isEmpty2 = this.c.isEmpty();
                 boolean add2 = this.c.add(obj);
                 if (add2) {
-                    ((blg) serializable).d++;
+                    ((vkg) serializable).d++;
                     if (isEmpty2) {
                         k();
                         return true;
@@ -93,7 +93,7 @@ public class n3 extends AbstractCollection implements List {
                 int size2 = size();
                 boolean addAll = ((List) this.c).addAll(i, collection);
                 if (addAll) {
-                    ((blg) serializable).d += this.c.size() - size2;
+                    ((vkg) serializable).d += this.c.size() - size2;
                     if (size2 == 0) {
                         k();
                         return true;
@@ -144,7 +144,7 @@ public class n3 extends AbstractCollection implements List {
                 int size2 = size();
                 if (size2 != 0) {
                     this.c.clear();
-                    ((blg) serializable).d -= size2;
+                    ((vkg) serializable).d -= size2;
                     l();
                     break;
                 }
@@ -222,7 +222,7 @@ public class n3 extends AbstractCollection implements List {
         if (n3Var != null) {
             n3Var.g();
             if (n3Var.c != this.d) {
-                uh.c();
+                wh.b();
                 return;
             }
             return;
@@ -314,7 +314,7 @@ public class n3 extends AbstractCollection implements List {
             case 1:
                 n3 n3Var = (n3) abstractCollection;
                 if (n3Var == null) {
-                    ((blg) serializable).c.put(obj, this.c);
+                    ((vkg) serializable).c.put(obj, this.c);
                     break;
                 } else {
                     n3Var.k();
@@ -323,7 +323,7 @@ public class n3 extends AbstractCollection implements List {
             default:
                 n3 n3Var2 = (n3) abstractCollection;
                 if (n3Var2 == null) {
-                    ((avi) serializable).c.put(obj, this.c);
+                    ((tui) serializable).c.put(obj, this.c);
                     break;
                 } else {
                     n3Var2.k();
@@ -342,7 +342,7 @@ public class n3 extends AbstractCollection implements List {
                 n3 n3Var = (n3) abstractCollection;
                 if (n3Var == null) {
                     if (this.c.isEmpty()) {
-                        ((blg) serializable).c.remove(obj);
+                        ((vkg) serializable).c.remove(obj);
                         break;
                     }
                 } else {
@@ -354,7 +354,7 @@ public class n3 extends AbstractCollection implements List {
                 n3 n3Var2 = (n3) abstractCollection;
                 if (n3Var2 == null) {
                     if (this.c.isEmpty()) {
-                        ((avi) serializable).c.remove(obj);
+                        ((tui) serializable).c.remove(obj);
                         break;
                     }
                 } else {
@@ -389,10 +389,10 @@ public class n3 extends AbstractCollection implements List {
                 return new m3(this);
             case 1:
                 zzb();
-                return new ckg(this);
+                return new wjg(this);
             default:
                 zzb();
-                return new lsi(this);
+                return new esi(this);
         }
     }
 
@@ -411,8 +411,8 @@ public class n3 extends AbstractCollection implements List {
             case 1:
                 zzb();
                 Object remove2 = ((List) this.c).remove(i);
-                blg blgVar = (blg) serializable;
-                blgVar.d--;
+                vkg vkgVar = (vkg) serializable;
+                vkgVar.d--;
                 l();
                 return remove2;
             default:
@@ -445,7 +445,7 @@ public class n3 extends AbstractCollection implements List {
                     int size2 = size();
                     z = this.c.removeAll(collection);
                     if (z) {
-                        ((blg) serializable).d += this.c.size() - size2;
+                        ((vkg) serializable).d += this.c.size() - size2;
                         l();
                         break;
                     }
@@ -485,7 +485,7 @@ public class n3 extends AbstractCollection implements List {
                 int size2 = size();
                 boolean retainAll2 = this.c.retainAll(collection);
                 if (retainAll2) {
-                    ((blg) serializable).d += this.c.size() - size2;
+                    ((vkg) serializable).d += this.c.size() - size2;
                     l();
                 }
                 return retainAll2;
@@ -551,13 +551,13 @@ public class n3 extends AbstractCollection implements List {
                 return subList instanceof RandomAccess ? new j3(a3Var, obj, subList, this) : new n3(a3Var, obj, subList, this);
             case 1:
                 zzb();
-                blg blgVar = (blg) serializable;
+                vkg vkgVar = (vkg) serializable;
                 List subList2 = ((List) this.c).subList(i, i2);
                 n3 n3Var2 = (n3) abstractCollection;
                 if (n3Var2 != null) {
                     this = n3Var2;
                 }
-                return subList2 instanceof RandomAccess ? new fjg(blgVar, obj, subList2, this) : new n3(blgVar, obj, subList2, this);
+                return subList2 instanceof RandomAccess ? new zig(vkgVar, obj, subList2, this) : new n3(vkgVar, obj, subList2, this);
             default:
                 zzb();
                 List subList3 = ((List) this.c).subList(i, i2);
@@ -565,8 +565,8 @@ public class n3 extends AbstractCollection implements List {
                 if (n3Var3 != null) {
                     this = n3Var3;
                 }
-                avi aviVar = (avi) serializable;
-                return subList3 instanceof RandomAccess ? new foi(aviVar, obj, subList3, this) : new n3(aviVar, obj, subList3, this);
+                tui tuiVar = (tui) serializable;
+                return subList3 instanceof RandomAccess ? new yni(tuiVar, obj, subList3, this) : new n3(tuiVar, obj, subList3, this);
         }
     }
 
@@ -598,14 +598,14 @@ public class n3 extends AbstractCollection implements List {
             case 1:
                 n3 n3Var = (n3) abstractCollection;
                 if (n3Var == null) {
-                    if (this.c.isEmpty() && (collection = (Collection) ((blg) serializable).c.get(obj)) != null) {
+                    if (this.c.isEmpty() && (collection = (Collection) ((vkg) serializable).c.get(obj)) != null) {
                         this.c = collection;
                         break;
                     }
                 } else {
                     n3Var.zzb();
                     if (n3Var.c != collection3) {
-                        uh.c();
+                        wh.b();
                         break;
                     }
                 }
@@ -613,14 +613,14 @@ public class n3 extends AbstractCollection implements List {
             default:
                 n3 n3Var2 = (n3) abstractCollection;
                 if (n3Var2 == null) {
-                    if (this.c.isEmpty() && (collection2 = (Collection) ((avi) serializable).c.get(obj)) != null) {
+                    if (this.c.isEmpty() && (collection2 = (Collection) ((tui) serializable).c.get(obj)) != null) {
                         this.c = collection2;
                         break;
                     }
                 } else {
                     n3Var2.zzb();
                     if (n3Var2.c != collection3) {
-                        uh.c();
+                        wh.b();
                         break;
                     }
                 }
@@ -628,9 +628,9 @@ public class n3 extends AbstractCollection implements List {
         }
     }
 
-    public n3(avi aviVar, Object obj, List list, n3 n3Var) {
-        this.h = aviVar;
-        this.f = aviVar;
+    public n3(tui tuiVar, Object obj, List list, n3 n3Var) {
+        this.h = tuiVar;
+        this.f = tuiVar;
         this.b = obj;
         this.c = list;
         this.e = n3Var;
@@ -654,10 +654,10 @@ public class n3 extends AbstractCollection implements List {
                 return new m3(this, i);
             case 1:
                 zzb();
-                return new ckg(this, i);
+                return new wjg(this, i);
             default:
                 zzb();
-                return new lsi(this, i);
+                return new esi(this, i);
         }
     }
 
@@ -679,8 +679,8 @@ public class n3 extends AbstractCollection implements List {
                 zzb();
                 boolean remove2 = this.c.remove(obj);
                 if (remove2) {
-                    blg blgVar = (blg) serializable;
-                    blgVar.d--;
+                    vkg vkgVar = (vkg) serializable;
+                    vkgVar.d--;
                     l();
                 }
                 return remove2;
@@ -713,7 +713,7 @@ public class n3 extends AbstractCollection implements List {
                 zzb();
                 boolean isEmpty2 = this.c.isEmpty();
                 ((List) this.c).add(i, obj);
-                ((blg) serializable).d++;
+                ((vkg) serializable).d++;
                 if (isEmpty2) {
                     k();
                     break;
@@ -756,7 +756,7 @@ public class n3 extends AbstractCollection implements List {
                 int size2 = size();
                 boolean addAll = this.c.addAll(collection);
                 if (addAll) {
-                    ((blg) serializable).d += this.c.size() - size2;
+                    ((vkg) serializable).d += this.c.size() - size2;
                     if (size2 == 0) {
                         k();
                         return true;

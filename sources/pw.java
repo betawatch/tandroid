@@ -13,35 +13,35 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class pw extends View implements zse {
-    public final gm5 a;
-    public final iy b;
+public final class pw extends View implements ete {
+    public final ik5 a;
+    public final hy b;
     public gx c;
     public gx d;
     public boolean e;
     public boolean f;
     public final ImageReceiver h;
-    public ey n;
+    public dy n;
     public TLObject r;
     public final int s;
     public final int w;
     public int x;
 
-    public pw(Activity activity, gm5 gm5Var, iy iyVar) {
+    public pw(Activity activity, ik5 ik5Var, hy hyVar) {
         super(activity);
         this.s = pm.M(18.0f);
         this.w = pm.M(10.0f);
-        this.a = gm5Var;
-        this.b = iyVar;
+        this.a = ik5Var;
+        this.b = hyVar;
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.h = imageReceiver;
         imageReceiver.o0(pm.M(6.0f));
     }
 
-    @Override // zse
-    public final void f(ArrayList arrayList) {
+    @Override // ete
+    public final void i(ArrayList arrayList) {
         gx gxVar = this.c;
         if (gxVar != null) {
             arrayList.add(gxVar);
@@ -70,11 +70,11 @@ public final class pw extends View implements zse {
         super.onDetachedFromWindow();
         gx gxVar = this.c;
         if (gxVar != null) {
-            gxVar.h(this);
+            gxVar.f(this);
         }
         gx gxVar2 = this.d;
         if (gxVar2 != null) {
-            gxVar2.h(this);
+            gxVar2.f(this);
         }
     }
 
@@ -88,10 +88,10 @@ public final class pw extends View implements zse {
             canvas.save();
             canvas.translate(this.s, pm.M(10.0f));
             gx gxVar = this.c;
-            gm5 gm5Var = this.a;
+            ik5 ik5Var = this.a;
             int i2 = 0;
             if (gxVar != null) {
-                l.s(gm5Var, canvas, this, 0);
+                l.s(ik5Var, canvas, this, 0);
                 this.c.d(canvas, this);
                 i = 1;
             } else {
@@ -99,16 +99,16 @@ public final class pw extends View implements zse {
             }
             if (this.d != null) {
                 canvas.translate(0.0f, this.x);
-                l.s(gm5Var, canvas, this, i);
+                l.s(ik5Var, canvas, this, i);
                 this.d.d(canvas, this);
             }
             canvas.restore();
             if (this.e) {
-                iy iyVar = this.b;
-                float M = (iyVar == null || !iyVar.K) ? pm.M(17.0f) : 0.0f;
+                hy hyVar = this.b;
+                float M = (hyVar == null || !hyVar.K) ? pm.M(17.0f) : 0.0f;
                 float measuredHeight = getMeasuredHeight() - 1;
                 int measuredWidth = getMeasuredWidth();
-                if (iyVar != null && iyVar.K) {
+                if (hyVar != null && hyVar.K) {
                     i2 = pm.M(17.0f);
                 }
                 canvas.drawLine(M, measuredHeight, measuredWidth - i2, getMeasuredHeight() - 1, l.w1);
@@ -125,13 +125,13 @@ public final class pw extends View implements zse {
         accessibilityNodeInfo.setEnabled(true);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         gx gxVar = this.c;
-        iy iyVar = this.b;
-        gm5 gm5Var = this.a;
-        if (gxVar != null && (g2 = l.g(gm5Var, iyVar, gxVar)) != null) {
+        hy hyVar = this.b;
+        ik5 ik5Var = this.a;
+        if (gxVar != null && (g2 = l.g(ik5Var, hyVar, gxVar)) != null) {
             spannableStringBuilder.append(g2);
         }
         gx gxVar2 = this.d;
-        if (gxVar2 != null && (g = l.g(gm5Var, iyVar, gxVar2)) != null) {
+        if (gxVar2 != null && (g = l.g(ik5Var, hyVar, gxVar2)) != null) {
             if (spannableStringBuilder.length() > 0) {
                 spannableStringBuilder.append((CharSequence) ", ");
             }
@@ -140,7 +140,7 @@ public final class pw extends View implements zse {
         if (spannableStringBuilder.length() == 0) {
             return;
         }
-        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) rf6.M0(2131754853, null));
+        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) md6.M0(2131754853, null));
         accessibilityNodeInfo.setText(spannableStringBuilder);
     }
 
@@ -155,23 +155,23 @@ public final class pw extends View implements zse {
         int i7;
         String format;
         int size = View.MeasureSpec.getSize(i);
-        ey eyVar = this.n;
-        this.e = eyVar.b != eyVar.a.articles.size() - 1;
-        ey eyVar2 = this.n;
-        jmc jmcVar = eyVar2.a.articles.get(eyVar2.b);
-        int M = pm.M(oia.V0 - 16);
-        long j = jmcVar.photo_id;
-        iy iyVar = this.b;
-        TLRPC.Photo f2 = j != 0 ? iyVar != null ? hy.f(iyVar.I, j) : hy.d(j, this.r) : null;
+        dy dyVar = this.n;
+        this.e = dyVar.b != dyVar.a.articles.size() - 1;
+        dy dyVar2 = this.n;
+        clc clcVar = dyVar2.a.articles.get(dyVar2.b);
+        int M = pm.M(yda.V0 - 16);
+        long j = clcVar.photo_id;
+        hy hyVar = this.b;
+        TLRPC.Photo f2 = j != 0 ? hyVar != null ? gy.f(hyVar.I, j) : gy.d(j, this.r) : null;
         ImageReceiver imageReceiver2 = this.h;
         if (f2 != null) {
             this.f = true;
-            TLRPC.PhotoSize y = le4.y(f2.sizes, pm.b1(false), false, null, false);
-            TLRPC.PhotoSize y2 = le4.y(f2.sizes, 80, true, null, false);
+            qnc y = sc4.y(f2.sizes, pm.b1(false), false, null, false);
+            qnc y2 = sc4.y(f2.sizes, 80, true, null, false);
             if (y == y2) {
                 y2 = null;
             }
-            imageReceiver2.X(tq5.j(y, f2), "64_64", tq5.j(y2, f2), "64_64_b", null, y.size, null, this.r, 1);
+            imageReceiver2.X(vo5.h(y, f2), "64_64", vo5.h(y2, f2), "64_64_b", null, y.size, null, this.r, 1);
             imageReceiver = imageReceiver2;
         } else {
             imageReceiver = imageReceiver2;
@@ -185,7 +185,7 @@ public final class pw extends View implements zse {
             M3 = (int) (M3 - (imageReceiver.Q0 + pm.M(6.0f)));
         }
         int M5 = pm.M(18.0f);
-        String str = jmcVar.title;
+        String str = clcVar.title;
         if (str != null) {
             i4 = M3;
             i5 = 1;
@@ -204,7 +204,7 @@ public final class pw extends View implements zse {
         if (gxVar != null) {
             int lineCount = gxVar.d.getLineCount();
             i6 = 4 - lineCount;
-            this.x = dd8.v(f, this.c.d.getHeight(), M);
+            this.x = s98.u(f, this.c.d.getHeight(), M);
             M5 = this.c.d.getHeight() + M5;
             int i10 = 0;
             while (true) {
@@ -228,26 +228,26 @@ public final class pw extends View implements zse {
             i7 = 0;
         }
         int i11 = i6;
-        if (jmcVar.published_date != 0 && !TextUtils.isEmpty(jmcVar.author)) {
-            String format2 = rf6.D0().h0().format(jmcVar.published_date * 1000);
-            String str2 = jmcVar.author;
+        if (clcVar.published_date != 0 && !TextUtils.isEmpty(clcVar.author)) {
+            String format2 = md6.D0().h0().format(clcVar.published_date * 1000);
+            String str2 = clcVar.author;
             Object[] objArr = new Object[2];
             objArr[0] = format2;
             objArr[i5] = str2;
-            format = rf6.a0(null, null, 2131753993, objArr);
-        } else if (TextUtils.isEmpty(jmcVar.author)) {
-            format = jmcVar.published_date != 0 ? rf6.D0().h0().format(jmcVar.published_date * 1000) : !TextUtils.isEmpty(jmcVar.description) ? jmcVar.description : jmcVar.url;
+            format = md6.a0(null, null, 2131753993, objArr);
+        } else if (TextUtils.isEmpty(clcVar.author)) {
+            format = clcVar.published_date != 0 ? md6.D0().h0().format(clcVar.published_date * 1000) : !TextUtils.isEmpty(clcVar.description) ? clcVar.description : clcVar.url;
         } else {
             Object[] objArr2 = new Object[i5];
-            objArr2[0] = jmcVar.author;
-            format = rf6.a0(null, null, 2131754009, objArr2);
+            objArr2[0] = clcVar.author;
+            format = md6.a0(null, null, 2131754009, objArr2);
         }
-        gx n = l.n(this.a, this, format, null, i4, this.x + i9, this.n, ((iyVar == null || !iyVar.K) && i7 == 0) ? Layout.Alignment.ALIGN_NORMAL : o3b.a(), i11, this.b);
+        gx n = l.n(this.a, this, format, null, i4, this.x + i9, this.n, ((hyVar == null || !hyVar.K) && i7 == 0) ? Layout.Alignment.ALIGN_NORMAL : pya.a(), i11, this.b);
         this.d = n;
         if (n != null) {
             int height = n.d.getHeight() + M5;
             if (this.c != null) {
-                height = dd8.v(f, M, height);
+                height = s98.u(f, M, height);
             }
             M5 = height;
             gx gxVar3 = this.d;

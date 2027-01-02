@@ -1,196 +1,134 @@
 // default package
 
-import android.content.ContentResolver;
-import android.content.Context;
-import android.content.res.AssetFileDescriptor;
-import android.net.Uri;
-import android.os.Bundle;
-import j$.util.Objects;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.nio.channels.FileChannel;
+import android.text.TextUtils;
+import java.io.File;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class cw2 extends kh0 {
-    public final ContentResolver a;
-    public Uri b;
-    public AssetFileDescriptor c;
-    public FileInputStream d;
-    public long e;
-    public boolean f;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class cw2 implements Runnable {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ ew2 b;
 
-    public cw2(Context context) {
-        super(false);
-        this.a = context.getContentResolver();
+    public cw2(ew2 ew2Var, boolean z) {
+        this.b = ew2Var;
+        this.a = z;
     }
 
-    @Override // t73
-    public final void close() {
-        this.b = null;
-        try {
-            try {
-                FileInputStream fileInputStream = this.d;
-                if (fileInputStream != null) {
-                    fileInputStream.close();
+    /* JADX WARN: Removed duplicated region for block: B:14:0x00fa  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        File file;
+        File file2;
+        String str;
+        String t;
+        File L;
+        dsb dsbVar;
+        ew2 ew2Var = this.b;
+        int i = ew2Var.d;
+        byte b = ew2Var.T;
+        String str2 = null;
+        if (b == 5 || b == 3) {
+            dsb dsbVar2 = ew2Var.P;
+            if (dsbVar2 != null) {
+                str2 = sc4.t(null, dsbVar2);
+                sc4.I(i);
+                file = sc4.L(ew2Var.P);
+            } else {
+                if (ew2Var.N.content instanceof tcd) {
+                    StringBuilder sb = new StringBuilder();
+                    sb.append(Utilities.a(ew2Var.N.content.url));
+                    sb.append(".");
+                    sb.append(uo5.x(ew2Var.N.content.url, ew2Var.T == 5 ? "mp3" : "ogg"));
+                    str2 = sb.toString();
+                    file = new File(sc4.B(4), str2);
                 }
-                this.d = null;
-                try {
-                    try {
-                        AssetFileDescriptor assetFileDescriptor = this.c;
-                        if (assetFileDescriptor != null) {
-                            assetFileDescriptor.close();
-                        }
-                    } catch (IOException e) {
-                        throw new bw2(e, 2000);
-                    }
-                } finally {
-                    this.c = null;
-                    if (this.f) {
-                        this.f = false;
-                        transferEnded();
-                    }
-                }
-            } catch (IOException e2) {
-                throw new bw2(e2, 2000);
+                str = null;
+                file2 = null;
             }
-        } catch (Throwable th) {
-            this.d = null;
-            try {
-                try {
-                    AssetFileDescriptor assetFileDescriptor2 = this.c;
-                    if (assetFileDescriptor2 != null) {
-                        assetFileDescriptor2.close();
-                    }
-                    this.c = null;
-                    if (this.f) {
-                        this.f = false;
-                        transferEnded();
-                    }
-                    throw th;
-                } catch (IOException e3) {
-                    throw new bw2(e3, 2000);
-                }
-            } finally {
-                this.c = null;
-                if (this.f) {
-                    this.f = false;
-                    transferEnded();
-                }
-            }
-        }
-    }
-
-    @Override // t73
-    public final Uri getUri() {
-        return this.b;
-    }
-
-    @Override // t73
-    public final long open(z73 z73Var) {
-        int i;
-        AssetFileDescriptor openAssetFileDescriptor;
-        long j;
-        try {
-            try {
-                Uri uri = z73Var.a;
-                long j2 = z73Var.f;
-                long j3 = z73Var.e;
-                Uri normalizeScheme = uri.normalizeScheme();
-                this.b = normalizeScheme;
-                transferInitializing(z73Var);
-                boolean equals = Objects.equals(normalizeScheme.getScheme(), "content");
-                ContentResolver contentResolver = this.a;
-                if (equals) {
-                    Bundle bundle = new Bundle();
-                    bundle.putBoolean("android.provider.extra.ACCEPT_ORIGINAL_MEDIA_FORMAT", true);
-                    openAssetFileDescriptor = contentResolver.openTypedAssetFileDescriptor(normalizeScheme, "*/*", bundle);
-                } else {
-                    openAssetFileDescriptor = contentResolver.openAssetFileDescriptor(normalizeScheme, "r");
-                }
-                this.c = openAssetFileDescriptor;
-                if (openAssetFileDescriptor == null) {
-                    i = 2000;
-                    try {
-                        throw new bw2(new IOException("Could not open file descriptor for: " + normalizeScheme), 2000);
-                    } catch (IOException e) {
-                        e = e;
-                        throw new bw2(e, e instanceof FileNotFoundException ? 2005 : i);
-                    }
-                }
-                long length = openAssetFileDescriptor.getLength();
-                FileInputStream fileInputStream = new FileInputStream(openAssetFileDescriptor.getFileDescriptor());
-                this.d = fileInputStream;
-                if (length != -1 && j3 > length) {
-                    throw new bw2(null, 2008);
-                }
-                long startOffset = openAssetFileDescriptor.getStartOffset();
-                long skip = fileInputStream.skip(startOffset + j3) - startOffset;
-                if (skip != j3) {
-                    throw new bw2(null, 2008);
-                }
-                if (length == -1) {
-                    FileChannel channel = fileInputStream.getChannel();
-                    long size = channel.size();
-                    if (size == 0) {
-                        this.e = -1L;
-                        j = -1;
+            file2 = file;
+            str = str2;
+        } else {
+            if (ew2Var.U) {
+                ghb ghbVar = ew2Var.N;
+                if (ghbVar != null) {
+                    dsb dsbVar3 = ghbVar.document;
+                    if (dsbVar3 instanceof rsb) {
+                        t = sc4.t(null, dsbVar3);
+                        sc4.I(i);
+                        L = sc4.L(ew2Var.N.document);
                     } else {
-                        j = size - channel.position();
-                        this.e = j;
-                        if (j < 0) {
-                            throw new bw2(null, 2008);
+                        TLRPC.Photo photo = ghbVar.photo;
+                        if (photo instanceof TLRPC.TL_photo) {
+                            qnc y = sc4.y(photo.sizes, pm.b1(false), true, null, false);
+                            ew2Var.S = y;
+                            t = sc4.t(null, y);
+                            sc4.I(i);
+                            L = sc4.L(ew2Var.S);
+                        } else if (ghbVar.content instanceof tcd) {
+                            StringBuilder sb2 = new StringBuilder();
+                            sb2.append(Utilities.a(ew2Var.N.content.url));
+                            sb2.append(".");
+                            scd scdVar = ew2Var.N.content;
+                            sb2.append(uo5.x(scdVar.url, sc4.J(scdVar.mime_type)));
+                            t = sb2.toString();
+                            L = new File(sc4.B(4), t);
+                            if (ew2Var.T == 2) {
+                                scd scdVar2 = ew2Var.N.thumb;
+                                if ((scdVar2 instanceof tcd) && "video/mp4".equals(scdVar2.mime_type)) {
+                                    t = null;
+                                }
+                            }
+                        } else {
+                            if (ghbVar.thumb instanceof tcd) {
+                                StringBuilder sb3 = new StringBuilder();
+                                sb3.append(Utilities.a(ew2Var.N.thumb.url));
+                                sb3.append(".");
+                                scd scdVar3 = ew2Var.N.thumb;
+                                sb3.append(uo5.x(scdVar3.url, sc4.J(scdVar3.mime_type)));
+                                t = sb3.toString();
+                                L = new File(sc4.B(4), t);
+                            }
+                            L = null;
+                            t = null;
                         }
                     }
-                } else {
-                    j = length - skip;
-                    this.e = j;
-                    if (j < 0) {
-                        throw new bw2(null, 2008);
+                    dsbVar = ew2Var.P;
+                    if (dsbVar == null && ew2Var.T == 2 && n57.N0(dsbVar) != null) {
+                        file2 = L;
+                        str = str2;
+                    } else {
+                        file2 = L;
+                        str = t;
                     }
-                }
-                if (j2 != -1) {
-                    this.e = j == -1 ? j2 : Math.min(j, j2);
-                }
-                this.f = true;
-                transferStarted(z73Var);
-                return j2 != -1 ? j2 : this.e;
-            } catch (bw2 e2) {
-                throw e2;
-            }
-        } catch (IOException e3) {
-            e = e3;
-            i = 2000;
-        }
-    }
-
-    @Override // l73
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
-        }
-        long j = this.e;
-        if (j != 0) {
-            if (j != -1) {
-                try {
-                    i2 = (int) Math.min(j, i2);
-                } catch (IOException e) {
-                    throw new bw2(e, 2000);
+                } else {
+                    dsb dsbVar4 = ew2Var.P;
+                    if (dsbVar4 != null) {
+                        t = sc4.t(null, dsbVar4);
+                        sc4.I(i);
+                        L = sc4.L(ew2Var.P);
+                        dsbVar = ew2Var.P;
+                        if (dsbVar == null) {
+                        }
+                        file2 = L;
+                        str = t;
+                    }
+                    L = null;
+                    t = null;
+                    dsbVar = ew2Var.P;
+                    if (dsbVar == null) {
+                    }
+                    file2 = L;
+                    str = t;
                 }
             }
-            FileInputStream fileInputStream = this.d;
-            String str = pjf.a;
-            int read = fileInputStream.read(bArr, i, i2);
-            if (read != -1) {
-                long j2 = this.e;
-                if (j2 != -1) {
-                    this.e = j2 - read;
-                }
-                bytesTransferred(read);
-                return read;
-            }
+            str = null;
+            file2 = null;
         }
-        return -1;
+        pm.h3(new xa1(this, str, file2, !TextUtils.isEmpty(str) && file2.exists(), this.a));
     }
 }

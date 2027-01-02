@@ -1,38 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.opengl.GLES20;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class wn9 extends zef {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public class wn9 extends ke0 {
+    public final int d;
 
-    static {
-        zef.h(new wn9());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wn9(String str, byte b) {
+        super("uniform mat4 uTextureMatrix;\nattribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvarying vec2 vScreenTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = (uTextureMatrix * vec4(aTextureCoord.xy, 0.0, 1.0)).xy;\n    vScreenTextureCoord = aPosition.xy * 0.5 + 0.5;\n}\n", str);
+        switch (b) {
+            case 1:
+                super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", str);
+                this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
+                break;
+            default:
+                this.d = GLES20.glGetUniformLocation(this.a, "uTextureMatrix");
+                break;
+        }
     }
 
-    @Override // zef
-    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
-        xn9 xn9Var = (xn9) view;
-        xn9Var.set((trc) affVar.H);
-        xn9Var.setTranslationLoading(affVar.e);
-    }
-
-    @Override // zef
-    public final boolean c(aff affVar, aff affVar2) {
-        return affVar.d == affVar2.d && affVar.H == affVar2.H && affVar.e == affVar2.e;
-    }
-
-    @Override // zef
-    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
-        xn9 xn9Var = new xn9(i, wueVar, context);
-        xn9Var.setPadding(pm.M(20.0f), 0, pm.M(20.0f), pm.M(16.0f));
-        return xn9Var;
-    }
-
-    @Override // zef
-    public final boolean e(aff affVar, aff affVar2) {
-        return affVar.d == affVar2.d;
+    public wn9() {
+        super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", ao9.M);
+        this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
     }
 }

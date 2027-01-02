@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.math.RoundingMode;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class r4i implements lw7 {
-    public static final r4i a = new r4i();
-
-    static {
-        emg.o(emg.i(vvg.class, new qtg(1)));
-    }
-
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class r4i {
+    public static int a(long j, long j2) {
+        if (j > 0 && j2 > 0) {
+            long g0 = ojf.g0(j, 8000000L, j2, RoundingMode.HALF_UP);
+            if (g0 > 0 && g0 <= 2147483647L) {
+                return (int) g0;
+            }
         }
-        throw null;
+        return -2147483647;
     }
 }

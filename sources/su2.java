@@ -1,36 +1,26 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.ui.ContactsActivity;
+import java.text.CollationKey;
+import java.text.Collator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class su2 extends lz9 {
-    public final /* synthetic */ ContactsActivity O;
-
-    public su2(ContactsActivity contactsActivity, Context context, bm6 bm6Var, boolean z, boolean z2, boolean z3) {
-        this.O = contactsActivity;
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.L = new ArrayList();
-        this.c = context;
-        this.h = bm6Var;
-        this.r = z;
-        this.s = z2;
-        this.y = 0L;
-        this.w = z3;
-        this.x = true;
-        sz9 sz9Var = new sz9(true);
-        this.f = sz9Var;
-        sz9Var.a = new m59(this, (byte) 10);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class su2 extends Collator {
+    @Override // java.text.Collator
+    public final int compare(String str, String str2) {
+        if (str == null || str2 == null) {
+            return 0;
+        }
+        return str.compareTo(str2);
     }
 
-    @Override // lz9
-    public final void F() {
-        if (this.H || this.f.e() || b() != 0) {
-            return;
-        }
-        this.O.c.e(false, true);
+    @Override // java.text.Collator
+    public final CollationKey getCollationKey(String str) {
+        return null;
+    }
+
+    @Override // java.text.Collator
+    public final int hashCode() {
+        return 0;
     }
 }

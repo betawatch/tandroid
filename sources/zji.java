@@ -1,38 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class zji extends asi {
+public final class zji extends tri {
     private static final zji zzb;
     private int zzd;
-    private boolean zze;
+    private int zze;
     private int zzf;
-    private int zzg;
-    private int zzh;
-    private rli zzi;
-    private int zzj;
-    private boolean zzk;
+    private wri zzg;
+    private wri zzh;
+    private bsi zzi;
+    private bsi zzj;
+    private int zzk;
 
     static {
         zji zjiVar = new zji();
         zzb = zjiVar;
-        asi.e(zji.class, zjiVar);
+        tri.e(zji.class, zjiVar);
     }
 
-    @Override // asi
-    public final Object h(int i, asi asiVar) {
+    public zji() {
+        uri uriVar = uri.d;
+        this.zzg = uriVar;
+        this.zzh = uriVar;
+        pti ptiVar = pti.d;
+        this.zzi = ptiVar;
+        this.zzj = ptiVar;
+    }
+
+    @Override // tri
+    public final Object h(int i, tri triVar) {
         int i2 = i - 1;
         if (i2 == 0) {
             return (byte) 1;
         }
         if (i2 == 2) {
-            return new xti(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004᠌\u0003\u0005ဉ\u0004\u0006᠌\u0005\u0007ဇ\u0006", new Object[]{"zzd", "zze", "zzf", fk7.r, "zzg", rfi.r, "zzh", hsi.n, "zzi", "zzj", qci.s, "zzk"});
+            return new qti(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0004\u0000\u0001င\u0000\u0002᠌\u0001\u0003\u0016\u0004\u0016\u0005\u001a\u0006\u001a\u0007᠌\u0002", new Object[]{"zzd", "zze", "zzf", cri.s, "zzg", "zzh", "zzi", "zzj", "zzk", qh7.r});
         }
         if (i2 == 3) {
             return new zji();
         }
         if (i2 == 4) {
-            return new fmh(zzb);
+            return new ylh(zzb);
         }
         if (i2 != 5) {
             return null;

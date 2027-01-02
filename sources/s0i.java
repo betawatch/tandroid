@@ -1,98 +1,41 @@
 // default package
 
-import java.io.IOException;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class s0i implements Cloneable {
-    public final w0i a;
-    public w0i b;
-    public boolean c = false;
+public final class s0i implements f7i {
+    public static final s0i b = new s0i(0);
+    public final /* synthetic */ byte a;
 
-    public s0i(w0i w0iVar) {
-        this.a = w0iVar;
-        this.b = (w0i) w0iVar.d(4);
+    public /* synthetic */ s0i(byte b2) {
+        this.a = b2;
     }
 
-    public static void b(w0i w0iVar, w0i w0iVar2) {
-        o9i o9iVar = o9i.c;
-        o9iVar.getClass();
-        o9iVar.a(w0iVar.getClass()).f(w0iVar, w0iVar2);
-    }
-
-    public final void a(w0i w0iVar) {
-        if (this.c) {
-            d();
-            this.c = false;
-        }
-        b(this.b, w0iVar);
-    }
-
-    public final void c(byte[] bArr, int i, ayh ayhVar) {
-        if (this.c) {
-            d();
-            this.c = false;
-        }
-        try {
-            o9i o9iVar = o9i.c;
-            w0i w0iVar = this.b;
-            o9iVar.getClass();
-            gai a = o9iVar.a(w0iVar.getClass());
-            w0i w0iVar2 = this.b;
-            kog kogVar = new kog();
-            ayhVar.getClass();
-            a.c(w0iVar2, bArr, 0, i, kogVar);
-        } catch (IndexOutOfBoundsException unused) {
-            throw p2i.a();
-        } catch (p2i e) {
-            throw e;
-        } catch (IOException e2) {
-            v8f.h("Reading from byte array should not throw IOException.", e2);
+    @Override // f7i
+    public final boolean zza(Class cls) {
+        switch (this.a) {
+            case 0:
+                return p0i.class.isAssignableFrom(cls);
+            default:
+                return false;
         }
     }
 
-    public final /* synthetic */ Object clone() {
-        s0i s0iVar = (s0i) this.a.d(5);
-        s0iVar.a(e());
-        return s0iVar;
-    }
-
-    public final void d() {
-        w0i w0iVar = (w0i) this.b.d(4);
-        b(w0iVar, this.b);
-        this.b = w0iVar;
-    }
-
-    public final w0i e() {
-        boolean z = this.c;
-        w0i w0iVar = this.b;
-        if (z) {
-            return w0iVar;
+    @Override // f7i
+    public final v9i zzb(Class cls) {
+        switch (this.a) {
+            case 0:
+                if (!p0i.class.isAssignableFrom(cls)) {
+                    String name = cls.getName();
+                    throw new IllegalArgumentException(name.length() != 0 ? "Unsupported message type: ".concat(name) : new String("Unsupported message type: "));
+                }
+                try {
+                    return (v9i) p0i.f(cls.asSubclass(p0i.class)).d(3);
+                } catch (Exception e) {
+                    String name2 = cls.getName();
+                    throw new RuntimeException(name2.length() != 0 ? "Unable to get message info for ".concat(name2) : new String("Unable to get message info for "), e);
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
         }
-        o9i o9iVar = o9i.c;
-        o9iVar.getClass();
-        o9iVar.a(w0iVar.getClass()).b(w0iVar);
-        this.c = true;
-        return this.b;
-    }
-
-    public final w0i f() {
-        w0i e = e();
-        boolean z = true;
-        byte byteValue = ((Byte) e.d(1)).byteValue();
-        if (byteValue != 1) {
-            if (byteValue == 0) {
-                z = false;
-            } else {
-                o9i o9iVar = o9i.c;
-                o9iVar.getClass();
-                z = o9iVar.a(e.getClass()).a(e);
-                e.d(2);
-            }
-        }
-        if (z) {
-            return e;
-        }
-        throw new gq2("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
     }
 }

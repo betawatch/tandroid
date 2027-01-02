@@ -2,30 +2,27 @@
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ekd extends dkd {
-    public ArrayList<zjd> colors;
-    public int hash;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "help.peerColors";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.hash = inputSerializedData.readInt32(z);
-        this.colors = Vector.deserialize(inputSerializedData, new mid((byte) 6), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(16313608);
-        outputSerializedData.writeInt32(this.hash);
-        Vector.serialize(outputSerializedData, this.colors);
+public abstract class ekd extends TLObject {
+    /* JADX WARN: Multi-variable type inference failed */
+    public static ekd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        gkd gkdVar;
+        if (i == 639736408) {
+            gkd gkdVar2 = new gkd();
+            gkdVar2.colors = new ArrayList<>();
+            gkdVar = gkdVar2;
+        } else if (i != 1987928555) {
+            gkdVar = null;
+        } else {
+            fkd fkdVar = new fkd();
+            fkdVar.palette_colors = new ArrayList<>();
+            fkdVar.bg_colors = new ArrayList<>();
+            fkdVar.story_colors = new ArrayList<>();
+            gkdVar = fkdVar;
+        }
+        return (ekd) TLObject.TLdeserialize("help.PeerColorSet", gkdVar, inputSerializedData, i, z);
     }
 }

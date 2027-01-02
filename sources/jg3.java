@@ -1,15 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.app.Dialog;
+import android.view.View;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public interface jg3 {
-    void a(pre preVar, pre preVar2, int i);
+public final class jg3 extends eyh {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ sp4 b;
 
-    char b();
+    public jg3(kg3 kg3Var, jg3 jg3Var) {
+        this.b = kg3Var;
+    }
 
-    int c();
+    @Override // eyh
+    public final View b(int i) {
+        byte b = this.a;
+        sp4 sp4Var = this.b;
+        switch (b) {
+            case 0:
+                Dialog dialog = ((kg3) sp4Var).z0;
+                if (dialog != null) {
+                    return dialog.findViewById(i);
+                }
+                return null;
+            default:
+                throw new IllegalStateException("Fragment " + sp4Var + " does not have a view");
+        }
+    }
 
-    int d(ig3 ig3Var, ig3 ig3Var2);
+    @Override // eyh
+    public final boolean c() {
+        switch (this.a) {
+            case 0:
+                return ((kg3) this.b).D0;
+            default:
+                return false;
+        }
+    }
 
-    char e();
+    public jg3(sp4 sp4Var) {
+        this.b = sp4Var;
+    }
 }

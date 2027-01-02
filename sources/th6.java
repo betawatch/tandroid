@@ -1,154 +1,276 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PointF;
-import android.view.ViewGroup;
+import android.graphics.Point;
+import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class th6 extends p54 {
-    public r9c A0;
-    public final lh6 v0;
-    public boolean w0;
-    public int x0;
-    public int y0;
-    public mfc z0;
+public final class th6 extends mla {
+    public final /* synthetic */ pj6 H;
+    public final xg6 a;
+    public final TextView b;
+    public final TextView c;
+    public final coa d;
+    public final p39 e;
+    public Bundle f;
+    public String h;
+    public boolean n;
+    public String r;
+    public String s;
+    public String w;
+    public boolean x;
+    public final rh6 y;
 
-    public th6(Context context, PointF pointF, int i, mfc mfcVar, r9c r9cVar, float f, int i2) {
-        super(context, pointF);
-        lh6 lh6Var = new lh6(context, f);
-        this.v0 = lh6Var;
-        lh6Var.setMaxWidth(i2);
-        r(i, mfcVar, r9cVar);
-        lh6Var.e(0, this.x0);
-        addView(lh6Var, g2i.e(-2, -2, 51));
-        setClipChildren(false);
-        setClipToPadding(false);
-        k();
-    }
-
-    public static String q(double d) {
-        double abs = Math.abs(d);
-        double floor = Math.floor(abs);
-        String l = loa.l(new StringBuilder(""), (int) floor, "°");
-        double floor2 = Math.floor((abs - floor) * 60.0d);
-        StringBuilder sb = new StringBuilder(l);
-        sb.append(floor2 <= 0.0d ? "0" : "");
-        sb.append(floor2 < 10.0d ? "0" : "");
-        String l2 = loa.l(sb, (int) floor2, "'");
-        double floor3 = Math.floor(Math.floor(floor2) * 60.0d);
-        StringBuilder sb2 = new StringBuilder(l2);
-        sb2.append(floor3 <= 0.0d ? "0" : "");
-        sb2.append(floor3 < 10.0d ? "0" : "");
-        return loa.l(sb2, (int) floor3, "\"");
-    }
-
-    @Override // p54
-    public final o54 a() {
-        return new sh6(this, getContext());
-    }
-
-    public int getColor() {
-        return this.x0;
-    }
-
-    @Override // p54
-    public float getMaxScale() {
-        return 1.5f;
-    }
-
-    @Override // p54
-    public pa9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new pa9();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Removed duplicated region for block: B:10:0x00df A[LOOP:0: B:9:0x00dd->B:10:0x00df, LOOP_END] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public th6(pj6 pj6Var, Context context) {
+        super(context);
+        int i;
+        this.H = pj6Var;
+        this.y = new rh6(this, (byte) 1);
+        setOrientation(1);
+        FrameLayout frameLayout = new FrameLayout(context);
+        p39 p39Var = new p39(context);
+        this.e = p39Var;
+        p39Var.f(R.raw.tsv_setup_mail, jq7.E1, jq7.E1, null);
+        p39Var.setAutoRepeat(false);
+        frameLayout.addView(p39Var, f2i.e(jq7.E1, jq7.E1, 1));
+        if (!pm.Q1()) {
+            Point point = pm.q;
+            if (point.x <= point.y || pm.S1()) {
+                i = 0;
+                frameLayout.setVisibility(i);
+                addView(frameLayout, f2i.e(-1, -2, 1));
+                TextView textView = new TextView(context);
+                this.b = textView;
+                textView.setTextSize(1, 18.0f);
+                textView.setTypeface(pm.o());
+                textView.setText(md6.M0(2131751046, null));
+                textView.setGravity(17);
+                textView.setLineSpacing(pm.M(2.0f), 1.0f);
+                addView(textView, f2i.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));
+                TextView textView2 = new TextView(context);
+                this.c = textView2;
+                textView2.setTextSize(1, 14.0f);
+                textView2.setGravity(17);
+                textView2.setLineSpacing(pm.M(2.0f), 1.0f);
+                textView2.setText(md6.M0(2131745607, null));
+                addView(textView2, f2i.t(-2, -2, 1, 12, 8, 12, 0));
+                xg6 xg6Var = new xg6((byte) 1, context, this);
+                this.a = xg6Var;
+                xg6Var.b(6, 1);
+                for (zj2 zj2Var : xg6Var.f) {
+                    zj2Var.setShowSoftInputOnFocusCompat(pm.E1());
+                    zj2Var.addTextChangedListener(new jx4(this, (byte) 9));
+                    zj2Var.setOnFocusChangeListener(new xt0(this, (byte) 10));
+                }
+                addView(this.a, f2i.t(-2, 42, 1, 0, 32, 0, 0));
+                coa coaVar = new coa(null, context, false);
+                this.d = coaVar;
+                coaVar.setGravity(17);
+                coaVar.setTextSize(1, 14.0f);
+                coaVar.setLineSpacing(pm.M(2.0f), 1.0f);
+                coaVar.setPadding(pm.M(16.0f), pm.M(16.0f), pm.M(16.0f), pm.M(16.0f));
+                coaVar.setMaxLines(2);
+                coaVar.setOnClickListener(new gz4(this, (byte) 27));
+                FrameLayout frameLayout2 = new FrameLayout(context);
+                frameLayout2.addView(coaVar, f2i.d(-1, -2.0f, 80, 0.0f, 0.0f, 0.0f, 32.0f));
+                addView(frameLayout2, f2i.l(1.0f, -1, 0));
+                mlf.b(coaVar);
+            }
         }
-        float scaleX = viewGroup.getScaleX();
-        float M = (pm.M(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
-        float M2 = (pm.M(64.0f) / scaleX) + (getScale() * getMeasuredHeight());
-        float g = loa.g(M, 2.0f, getPositionX(), scaleX);
-        return new pa9(g, loa.g(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + g) - g, M2 * scaleX);
-    }
-
-    @Override // p54
-    public float getStickyPaddingBottom() {
-        return this.v0.N;
-    }
-
-    @Override // p54
-    public float getStickyPaddingLeft() {
-        return this.v0.M;
-    }
-
-    @Override // p54
-    public float getStickyPaddingRight() {
-        return this.v0.M;
-    }
-
-    @Override // p54
-    public float getStickyPaddingTop() {
-        return this.v0.N;
-    }
-
-    public int getType() {
-        return this.y0;
-    }
-
-    public int getTypesCount() {
-        return this.v0.getTypesCount() - (!this.w0 ? 1 : 0);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        k();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        k();
-    }
-
-    public final void r(int i, mfc mfcVar, r9c r9cVar) {
-        String str;
-        this.z0 = mfcVar;
-        this.A0 = r9cVar;
-        String str2 = null;
-        if (mfcVar instanceof xfc) {
-            lyb lybVar = mfcVar.geo;
-            double d = lybVar.lat;
-            double d2 = lybVar._long;
-            StringBuilder sb = new StringBuilder(q(d));
-            sb.append(d > 0.0d ? "N" : "S");
-            sb.append(" ");
-            sb.append(q(d2));
-            sb.append(d2 > 0.0d ? "E" : "W");
-            str = sb.toString();
-        } else if (mfcVar instanceof mgc) {
-            String upperCase = mfcVar.title.toUpperCase();
-            str2 = ((mgc) mfcVar).emoji;
-            str = upperCase;
-        } else {
-            str = "";
+        i = 8;
+        frameLayout.setVisibility(i);
+        addView(frameLayout, f2i.e(-1, -2, 1));
+        TextView textView3 = new TextView(context);
+        this.b = textView3;
+        textView3.setTextSize(1, 18.0f);
+        textView3.setTypeface(pm.o());
+        textView3.setText(md6.M0(2131751046, null));
+        textView3.setGravity(17);
+        textView3.setLineSpacing(pm.M(2.0f), 1.0f);
+        addView(textView3, f2i.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));
+        TextView textView22 = new TextView(context);
+        this.c = textView22;
+        textView22.setTextSize(1, 14.0f);
+        textView22.setGravity(17);
+        textView22.setLineSpacing(pm.M(2.0f), 1.0f);
+        textView22.setText(md6.M0(2131745607, null));
+        addView(textView22, f2i.t(-2, -2, 1, 12, 8, 12, 0));
+        xg6 xg6Var2 = new xg6((byte) 1, context, this);
+        this.a = xg6Var2;
+        xg6Var2.b(6, 1);
+        while (r12 < r11) {
         }
-        lh6 lh6Var = this.v0;
-        lh6Var.d(i, str2);
-        lh6Var.setText(str);
-        m();
+        addView(this.a, f2i.t(-2, 42, 1, 0, 32, 0, 0));
+        coa coaVar2 = new coa(null, context, false);
+        this.d = coaVar2;
+        coaVar2.setGravity(17);
+        coaVar2.setTextSize(1, 14.0f);
+        coaVar2.setLineSpacing(pm.M(2.0f), 1.0f);
+        coaVar2.setPadding(pm.M(16.0f), pm.M(16.0f), pm.M(16.0f), pm.M(16.0f));
+        coaVar2.setMaxLines(2);
+        coaVar2.setOnClickListener(new gz4(this, (byte) 27));
+        FrameLayout frameLayout22 = new FrameLayout(context);
+        frameLayout22.addView(coaVar2, f2i.d(-1, -2.0f, 80, 0.0f, 0.0f, 0.0f, 32.0f));
+        addView(frameLayout22, f2i.l(1.0f, -1, 0));
+        mlf.b(coaVar2);
     }
 
-    public void setColor(int i) {
-        this.w0 = true;
-        this.x0 = i;
+    @Override // mla
+    public final boolean a() {
+        return true;
     }
 
-    public void setMaxWidth(int i) {
-        this.v0.setMaxWidth(i);
+    @Override // mla
+    public final boolean b() {
+        return true;
     }
 
-    public void setType(int i) {
-        this.y0 = i;
-        this.v0.e(i, this.x0);
+    @Override // mla
+    public final boolean c(boolean z) {
+        this.H.O1(true, true);
+        this.f = null;
+        this.n = false;
+        return true;
+    }
+
+    @Override // mla
+    public final void d() {
+        this.n = false;
+    }
+
+    @Override // mla
+    public String getHeaderName() {
+        return md6.M0(2131748332, "LoginPassword");
+    }
+
+    @Override // mla
+    public final void h(String str) {
+        int i;
+        if (this.n) {
+            return;
+        }
+        xg6 xg6Var = this.a;
+        xg6Var.e = true;
+        for (zj2 zj2Var : xg6Var.f) {
+            zj2Var.C(0.0f);
+        }
+        String code = xg6Var.getCode();
+        if (code.length() == 0) {
+            n(false);
+            return;
+        }
+        this.n = true;
+        pj6 pj6Var = this.H;
+        pj6Var.R1(0, true);
+        p0e p0eVar = new p0e();
+        p0eVar.code = code;
+        i = ((e) pj6Var).currentAccount;
+        ConnectionsManager.getInstance(i).sendRequest(p0eVar, new fx3(this, code, (byte) 21), 10);
+    }
+
+    @Override // mla
+    public final void j() {
+        pm.i3(new rh6(this, (byte) 0), pj6.G0);
+    }
+
+    @Override // mla
+    public final void k(Bundle bundle) {
+        Bundle bundle2 = bundle.getBundle("recoveryview_params");
+        this.f = bundle2;
+        if (bundle2 != null) {
+            m(bundle2, true);
+        }
+        String string = bundle.getString("recoveryview_code");
+        if (string != null) {
+            this.a.setText(string);
+        }
+    }
+
+    @Override // mla
+    public final void l(Bundle bundle) {
+        String code = this.a.getCode();
+        if (code != null && code.length() != 0) {
+            bundle.putString("recoveryview_code", code);
+        }
+        Bundle bundle2 = this.f;
+        if (bundle2 != null) {
+            bundle.putBundle("recoveryview_params", bundle2);
+        }
+    }
+
+    @Override // mla
+    public final void m(Bundle bundle, boolean z) {
+        if (bundle == null) {
+            return;
+        }
+        xg6 xg6Var = this.a;
+        xg6Var.setText("");
+        this.f = bundle;
+        this.h = bundle.getString("password");
+        this.r = this.f.getString("requestPhone");
+        this.s = this.f.getString("phoneHash");
+        this.w = this.f.getString("phoneCode");
+        String string = this.f.getString("email_unconfirmed_pattern");
+        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(string);
+        int indexOf = string.indexOf(42);
+        int lastIndexOf = string.lastIndexOf(42);
+        if (indexOf != lastIndexOf && indexOf != -1 && lastIndexOf != -1) {
+            ute uteVar = new ute();
+            uteVar.a |= 256;
+            uteVar.b = indexOf;
+            int i = lastIndexOf + 1;
+            uteVar.c = i;
+            valueOf.setSpan(new vte(uteVar, 0), indexOf, i, 0);
+        }
+        this.d.setText(pm.n0(md6.M0(2131745609, null), valueOf));
+        this.H.d2(xg6Var);
+        xg6Var.requestFocus();
+    }
+
+    public final void n(boolean z) {
+        xg6 xg6Var = this.a;
+        if (this.H.getParentActivity() == null) {
+            return;
+        }
+        try {
+            xg6Var.performHapticFeedback(3, 2);
+        } catch (Exception unused) {
+        }
+        if (z) {
+            for (zj2 zj2Var : xg6Var.f) {
+                zj2Var.setText("");
+            }
+        }
+        for (zj2 zj2Var2 : xg6Var.f) {
+            zj2Var2.B(1.0f);
+        }
+        xg6Var.f[0].requestFocus();
+        pm.F3(10.0f, xg6Var, new rh6(this, (byte) 2));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        removeCallbacks(this.y);
+    }
+
+    @Override // mla
+    public final void updateColors() {
+        this.b.setTextColor(eve.v0(null, eve.A6, false));
+        this.c.setTextColor(eve.v0(null, eve.x6, false));
+        this.d.setTextColor(eve.v0(null, eve.k6, false));
+        this.a.invalidate();
     }
 }

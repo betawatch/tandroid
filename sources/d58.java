@@ -1,98 +1,69 @@
 // default package
 
-import android.content.Context;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.m;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class d58 extends FrameLayout {
-    public final ImageView a;
-    public final TextView b;
-    public final TextView c;
+public final /* synthetic */ class d58 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m b;
 
-    public d58(Context context) {
-        super(context);
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(R.drawable.fingerprint);
-        addView(imageView, g2i.e(-1, -1, ws7.D1));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTypeface(pm.o());
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 26.0f);
-        textView.setGravity(17);
-        addView(textView, g2i.d(-1, -2.0f, 17, 0.0f, -5.33f, 0.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        textView2.setTypeface(pm.o());
-        textView2.setTextSize(1, 10.0f);
-        textView2.setTextColor(ConnectionsManager.DEFAULT_DATACENTER_ID);
-        textView2.setGravity(17);
-        addView(textView2, g2i.d(-1, -2.0f, 17, 0.0f, 14.0f, 0.0f, 0.0f));
+    public /* synthetic */ d58(m mVar, byte b) {
+        this.a = b;
+        this.b = mVar;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Button");
-    }
-
-    public void setImage(int i) {
-        ImageView imageView = this.a;
-        imageView.setVisibility(0);
-        this.b.setVisibility(8);
-        this.c.setVisibility(8);
-        imageView.setImageResource(i);
-    }
-
-    public void setNum(int i) {
-        String str;
-        this.a.setVisibility(8);
-        TextView textView = this.b;
-        textView.setVisibility(0);
-        TextView textView2 = this.c;
-        textView2.setVisibility(0);
-        textView.setText(String.valueOf(i));
-        if (i != 0) {
-            switch (i) {
-                case 2:
-                    str = "ABC";
-                    break;
-                case 3:
-                    str = "DEF";
-                    break;
-                case 4:
-                    str = "GHI";
-                    break;
-                case 5:
-                    str = "JKL";
-                    break;
-                case 6:
-                    str = "MNO";
-                    break;
-                case 7:
-                    str = "PQRS";
-                    break;
-                case 8:
-                    str = "TUV";
-                    break;
-                case 9:
-                    str = "WXYZ";
-                    break;
-                default:
-                    str = "";
-                    break;
-            }
-        } else {
-            str = "+";
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, bvb bvbVar) {
+        byte b = this.a;
+        final byte b2 = 0;
+        final m mVar = this.b;
+        switch (b) {
+            case 0:
+                pm.h3(new i58(mVar, bvbVar, tLObject, b2));
+                break;
+            case 1:
+                pm.h3(new Runnable() { // from class: l58
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        m mVar2 = mVar;
+                        switch (b3) {
+                            case 0:
+                                mVar2.y0(tLObject2);
+                                break;
+                            default:
+                                mVar2.A0(tLObject2);
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 2:
+                pm.h3(new j58(mVar, bvbVar, b2));
+                break;
+            default:
+                final byte b3 = 1;
+                pm.h3(new Runnable() { // from class: l58
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        m mVar2 = mVar;
+                        switch (b32) {
+                            case 0:
+                                mVar2.y0(tLObject2);
+                                break;
+                            default:
+                                mVar2.A0(tLObject2);
+                                break;
+                        }
+                    }
+                });
+                break;
         }
-        textView2.setText(str);
     }
 }

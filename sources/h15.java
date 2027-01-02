@@ -1,34 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class h15 extends zef {
-    public static final /* synthetic */ int b = 0;
+public final class h15 implements Runnable {
+    public int a;
+    public int b;
+    public final /* synthetic */ by9 c;
+    public final /* synthetic */ n15 d;
 
-    static {
-        zef.h(new h15());
+    public h15(n15 n15Var, by9 by9Var) {
+        this.d = n15Var;
+        this.c = by9Var;
     }
 
-    @Override // zef
-    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
-        b7a b7aVar = (b7a) view;
-        b7aVar.setUser((s8d) affVar.H);
-        CharSequence charSequence = affVar.n;
-        if (charSequence != null) {
-            b7aVar.setSubtitle(charSequence);
-            b7aVar.setSubtitleColorKey(ave.l5);
-        }
-        b7aVar.setOptions(affVar.E);
-        b7aVar.setDivider(z);
-    }
-
-    @Override // zef
-    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
-        b7a b7aVar = new b7a(context, false, false, wueVar, false);
-        b7aVar.setCellBackgroundVisible(false);
-        return b7aVar;
+    @Override // java.lang.Runnable
+    public final void run() {
+        by9 by9Var = this.c;
+        int scrollX = by9Var.getScrollX();
+        int scrollY = by9Var.getScrollY();
+        n15 n15Var = this.d;
+        n15Var.k = (scrollX - this.a) + n15Var.k;
+        n15Var.l = (scrollY - this.b) + n15Var.l;
+        this.a = scrollX;
+        this.b = scrollY;
+        n15Var.g++;
     }
 }

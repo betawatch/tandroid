@@ -1,37 +1,46 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.content.Context;
+import android.os.Build;
+import android.os.UserManager;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
 /* loaded from: classes.dex */
-public final class vig extends e4 {
-    public static final Parcelable.Creator<vig> CREATOR = new bng(16);
-    public final String a;
+public abstract class vig {
+    public static volatile UserManager a;
+    public static volatile boolean b;
 
-    public vig(String str) {
-        this.a = str;
+    static {
+        b = !(Build.VERSION.SDK_INT >= 24);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public static boolean a(Context context) {
+        if (Build.VERSION.SDK_INT < 24) {
+            return false;
         }
-        if (obj instanceof vig) {
-            return se1.d(this.a, ((vig) obj).a);
+        boolean z = b;
+        if (!z) {
+            UserManager userManager = a;
+            if (userManager == null) {
+                synchronized (vig.class) {
+                    userManager = a;
+                    if (userManager == null) {
+                        UserManager userManager2 = (UserManager) context.getSystemService(UserManager.class);
+                        a = userManager2;
+                        if (userManager2 == null) {
+                            b = true;
+                            z = true;
+                        } else {
+                            userManager = userManager2;
+                        }
+                    }
+                }
+            }
+            z = userManager.isUserUnlocked();
+            b = z;
+            if (z) {
+                a = null;
+            }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.l(parcel, 2, this.a);
-        o8i.s(parcel, r);
+        return !z;
     }
 }

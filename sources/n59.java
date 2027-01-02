@@ -1,57 +1,21 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public class n59 {
-    public static final n59 d;
-    public final /* synthetic */ byte a;
-    public int b;
-    public int c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public interface n59 {
+    void D0();
 
-    static {
-        int i = 0;
-        d = new n59(i, i, (byte) 0);
-    }
+    void R(View view, a69 a69Var, boolean z, boolean z2);
 
-    public /* synthetic */ n59(int i, int i2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
-    }
+    boolean a0();
 
-    public final int a() {
-        int i = this.c;
-        if (i == 2) {
-            return 10;
-        }
-        if (i == 5) {
-            return 11;
-        }
-        if (i == 29) {
-            return 12;
-        }
-        if (i != 42) {
-            return i != 22 ? i != 23 ? 0 : 15 : TLObject.FLAG_30;
-        }
-        return 16;
-    }
+    boolean b0();
 
-    public final int b() {
-        return this.b | this.c;
-    }
+    boolean e1();
 
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                StringBuilder sb = new StringBuilder(n59.class.getSimpleName());
-                sb.append("[position = ");
-                sb.append(this.b);
-                sb.append(", length = ");
-                return loa.l(sb, this.c, "]");
-            default:
-                return super.toString();
-        }
-    }
+    void z0(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z);
 }

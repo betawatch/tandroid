@@ -1,23 +1,27 @@
 // default package
 
-import android.media.metrics.LogSessionId;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class rl8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ul8 b;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class rl8 {
-    public LogSessionId a;
-
-    public rl8() {
-        LogSessionId logSessionId;
-        logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
-        this.a = logSessionId;
+    public /* synthetic */ rl8(ul8 ul8Var, byte b) {
+        this.a = b;
+        this.b = ul8Var;
     }
 
-    public final void a(LogSessionId logSessionId) {
-        LogSessionId logSessionId2;
-        LogSessionId logSessionId3 = this.a;
-        logSessionId2 = LogSessionId.LOG_SESSION_ID_NONE;
-        a7i.q(logSessionId3.equals(logSessionId2));
-        this.a = logSessionId;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ul8 ul8Var = this.b;
+        switch (b) {
+            case 0:
+                ul8Var.a(true);
+                break;
+            default:
+                ul8Var.d();
+                break;
+        }
     }
 }

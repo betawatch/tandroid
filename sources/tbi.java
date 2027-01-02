@@ -1,15 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.util.concurrent.Executor;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract class tbi {
-    public static long a(pmc pmcVar) {
-        if (pmcVar instanceof qmc) {
-            return 2666000L;
-        }
-        if (pmcVar instanceof smc) {
-            return nth.m(pmcVar.peer);
-        }
-        return 0L;
+    public static r0h a(ybb ybbVar) {
+        oug ougVar = (oug) ih7.c().a(oug.class);
+        xzh xzhVar = (xzh) ougVar.a.d(ybbVar);
+        Executor executor = (Executor) ougVar.b.a.get();
+        qri b = yri.b();
+        r0h r0hVar = new r0h(xzhVar, executor);
+        s4f s4fVar = new s4f((byte) 4);
+        s4fVar.d = xhi.b;
+        ubg ubgVar = new ubg((byte) 16, false);
+        ubgVar.c = ybbVar.a();
+        ubgVar.b = oii.b;
+        s4fVar.e = new wni(ubgVar);
+        zlg.a(1, new zd1(b, new xy(s4fVar, 1), rii.R4, b.c(), (byte) 5));
+        return r0hVar;
     }
 }

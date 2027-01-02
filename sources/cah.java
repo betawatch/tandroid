@@ -1,26 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class cah extends e4 {
-    public static final Parcelable.Creator<cah> CREATOR = new d3h((byte) 27);
-    public final int a;
-    public final kmh b;
+public final class cah implements vt7 {
+    public static final cah a = new cah();
 
-    public cah(int i, kmh kmhVar) {
-        this.a = i;
-        this.b = kmhVar;
+    static {
+        zlg.o(zlg.j(rxg.class, zlg.n(zlg.j(rxg.class, zlg.n(zlg.j(rxg.class, zlg.n(zlg.j(rxg.class, new kwg(1)), 2)), 3)), 4)));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        o8i.k(parcel, 3, this.b, i);
-        o8i.s(parcel, r);
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

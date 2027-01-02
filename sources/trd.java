@@ -2,22 +2,36 @@
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public abstract class trd extends TLObject {
-    public int flags;
-    public String next_offset;
-    public long subscriptions_missing_balance;
-    public String subscriptions_next_offset;
-    public xxc balance = zbi.b(0);
-    public ArrayList<fyc> subscriptions = new ArrayList<>();
-    public ArrayList<kyc> history = new ArrayList<>();
-    public ArrayList<iqb> chats = new ArrayList<>();
-    public ArrayList<s8d> users = new ArrayList<>();
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class trd extends srd {
+    public ArrayList<jlb> chats;
+    public ArrayList<cwc> gifts;
+    public int hash;
+    public ArrayList<w8d> users;
 
-    public static trd a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (trd) TLObject.TLdeserialize("payments.StarsStatus", i != -1141231252 ? i != 1822222573 ? null : new urd() : new vrd(), inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.starGifts";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt32(z);
+        this.gifts = Vector.deserialize(inputSerializedData, new kmd((byte) 18), z);
+        this.chats = Vector.deserialize(inputSerializedData, new j0d((byte) 8), z);
+        this.users = Vector.deserialize(inputSerializedData, new fce((byte) 20), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(785918357);
+        outputSerializedData.writeInt32(this.hash);
+        Vector.serialize(outputSerializedData, this.gifts);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

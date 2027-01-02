@@ -1,54 +1,43 @@
 // default package
 
-import j$.util.Objects;
+import android.animation.ValueAnimator;
+import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class ds5 extends qr5 {
-    public iw7 a;
-    public boolean b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ds5 implements snf {
+    public final /* synthetic */ s a;
 
-    @Override // qr5
-    public final qr5 a(Object obj) {
-        c(1, obj);
-        return this;
+    public /* synthetic */ ds5(s sVar) {
+        this.a = sVar;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x001f, code lost:
-    
-        r3 = -1;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(int i, Object obj) {
-        int i2;
-        Objects.requireNonNull(this.a);
-        if (i == 0) {
+    public final void a(float f) {
+        uo9 uo9Var;
+        s sVar = this.a;
+        if (sVar.W == null || (uo9Var = sVar.c0) == null) {
             return;
         }
-        if (this.b) {
-            iw7 iw7Var = this.a;
-            iw7 iw7Var2 = new iw7();
-            iw7Var2.d(iw7Var.c);
-            if (iw7Var.c != 0) {
-                i2 = 0;
-                while (i2 != -1) {
-                    a7i.j(i2, iw7Var.c);
-                    Object obj2 = iw7Var.a[i2];
-                    a7i.j(i2, iw7Var.c);
-                    iw7Var2.e(iw7Var.b[i2], obj2);
-                    i2++;
-                    if (i2 >= iw7Var.c) {
-                    }
-                }
-                this.a = iw7Var2;
-            }
-            i2 = -1;
+        float max = Math.max(1.01f, Math.min(10.0f, uo9Var.d));
+        ValueAnimator valueAnimator = sVar.f2;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-        this.b = false;
-        obj.getClass();
-        iw7 iw7Var3 = this.a;
-        iw7Var3.e(iw7Var3.b(obj) + i, obj);
+        tnf tnfVar = sVar.d2;
+        if (tnfVar != null && tnfVar.K && tnfVar.L) {
+            float max2 = Math.max(1.0f, Math.min(max, f));
+            sVar.e2 = max2;
+            float f2 = (max2 - 1.0f) / (max - 1.0f);
+            sVar.E0 = f2;
+            sVar.W.G(f2);
+            return;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat((float) Math.log(sVar.e2), (float) Math.log(Math.max(1.0f, Math.min(max, f))));
+        sVar.f2 = ofFloat;
+        ofFloat.addUpdateListener(new zm1(sVar, max, (byte) 6));
+        sVar.f2.setDuration(260L);
+        sVar.f2.addListener(new hs5(sVar, (byte) 0));
+        sVar.f2.setInterpolator(q33.h);
+        sVar.f2.start();
     }
 }

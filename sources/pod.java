@@ -2,31 +2,33 @@
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class pod extends ood {
-    public ArrayList<TLRPC.Document> gifs;
-    public long hash;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "messages.savedGifs";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.hash = inputSerializedData.readInt64(z);
-        this.gifs = Vector.deserialize(inputSerializedData, new une((byte) 9), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2069878259);
-        outputSerializedData.writeInt64(this.hash);
-        Vector.serialize(outputSerializedData, this.gifs);
+public abstract class pod extends TLObject {
+    /* JADX WARN: Multi-variable type inference failed */
+    public static pod a(InputSerializedData inputSerializedData, int i, boolean z) {
+        rod rodVar;
+        if (i == -1071681560) {
+            rodVar = new rod();
+        } else if (i == -130358751) {
+            qod qodVar = new qod();
+            qodVar.dialogs = new ArrayList<>();
+            qodVar.messages = new ArrayList<>();
+            qodVar.chats = new ArrayList<>();
+            qodVar.users = new ArrayList<>();
+            rodVar = qodVar;
+        } else if (i != 1153080793) {
+            rodVar = null;
+        } else {
+            sod sodVar = new sod();
+            sodVar.dialogs = new ArrayList<>();
+            sodVar.messages = new ArrayList<>();
+            sodVar.chats = new ArrayList<>();
+            sodVar.users = new ArrayList<>();
+            rodVar = sodVar;
+        }
+        return (pod) TLObject.TLdeserialize("messages.SavedDialogs", rodVar, inputSerializedData, i, z);
     }
 }

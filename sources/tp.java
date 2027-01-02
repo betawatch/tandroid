@@ -9,17 +9,17 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.TreeSet;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class tp extends e4 {
-    public static final Parcelable.Creator<tp> CREATOR = new veg((byte) 6);
+    public static final Parcelable.Creator<tp> CREATOR = new reg((byte) 6);
     public final ArrayList a;
     public final boolean b;
     public final String c;
     public final String d;
 
     public tp(ArrayList arrayList, boolean z, String str, String str2) {
-        z6i.h(arrayList);
+        c7i.h(arrayList);
         this.a = arrayList;
         this.b = z;
         this.c = str;
@@ -27,10 +27,10 @@ public final class tp extends e4 {
     }
 
     public static tp b(List list, boolean z) {
-        TreeSet treeSet = new TreeSet(ey6.h);
+        TreeSet treeSet = new TreeSet(wv6.h);
         Iterator it = list.iterator();
         while (it.hasNext()) {
-            Collections.addAll(treeSet, ((a08) it.next()).a());
+            Collections.addAll(treeSet, ((kx7) it.next()).a());
         }
         return new tp(new ArrayList(treeSet), z, null, null);
     }
@@ -40,7 +40,7 @@ public final class tp extends e4 {
             return false;
         }
         tp tpVar = (tp) obj;
-        return this.b == tpVar.b && t5i.a(this.a, tpVar.a) && t5i.a(this.c, tpVar.c) && t5i.a(this.d, tpVar.d);
+        return this.b == tpVar.b && y5i.a(this.a, tpVar.a) && y5i.a(this.c, tpVar.c) && y5i.a(this.d, tpVar.d);
     }
 
     public final int hashCode() {
@@ -49,12 +49,12 @@ public final class tp extends e4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.p(parcel, 1, this.a);
-        o8i.q(parcel, 2, 4);
+        int r = c9i.r(parcel, 20293);
+        c9i.p(parcel, 1, this.a);
+        c9i.q(parcel, 2, 4);
         parcel.writeInt(this.b ? 1 : 0);
-        o8i.l(parcel, 3, this.c);
-        o8i.l(parcel, 4, this.d);
-        o8i.s(parcel, r);
+        c9i.l(parcel, 3, this.c);
+        c9i.l(parcel, 4, this.d);
+        c9i.s(parcel, r);
     }
 }

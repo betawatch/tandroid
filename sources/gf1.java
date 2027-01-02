@@ -1,119 +1,76 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.RectF;
-import android.graphics.Shader;
-import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class gf1 {
-    public final Paint a;
-    public LinearGradient b;
-    public final Paint c;
-    public LinearGradient d;
-    public final int e;
-    public int f;
-    public float g;
-    public long h;
-    public final Matrix i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public float m;
-    public float n;
-    public sof o;
-    public up8 p;
+public final /* synthetic */ class gf1 implements RequestDelegate {
+    public final /* synthetic */ byte a;
 
-    public gf1(int i, int i2, int i3) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        this.i = new Matrix();
-        this.j = true;
-        this.k = true;
-        this.l = false;
-        this.m = 1.2f;
-        this.n = 1.0f;
-        int M = pm.M(i3);
-        this.e = M;
-        float f = M;
-        int[] iArr = {0, en2.p(-1, i), 0};
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        this.b = new LinearGradient(0.0f, 0.0f, f, 0.0f, iArr, (float[]) null, tileMode);
-        this.d = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, en2.p(-1, i2), 0}, (float[]) null, tileMode);
-        paint.setShader(this.b);
-        paint2.setShader(this.d);
-        paint2.setStyle(Paint.Style.STROKE);
-        paint2.setStrokeWidth(pm.M(2.0f));
+    public /* synthetic */ gf1(byte b) {
+        this.a = b;
     }
 
-    public final void a(float f, Canvas canvas, RectF rectF, View view) {
-        c(view);
-        canvas.drawRoundRect(rectF, f, f, this.a);
-        if (this.k) {
-            boolean z = this.l;
-            Paint paint = this.c;
-            if (z) {
-                rectF.inset(paint.getStrokeWidth() / 2.0f, paint.getStrokeWidth() / 2.0f);
-            }
-            canvas.drawRoundRect(rectF, f, f, paint);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, bvb bvbVar) {
+        byte b = 1;
+        byte b2 = 10;
+        switch (this.a) {
+            case 0:
+                Paint paint = sf1.L;
+                break;
+            case 1:
+                int i = l92.m3;
+                break;
+            case 2:
+                break;
+            case 3:
+                pm.h3(new ud(b2));
+                break;
+            case 4:
+                pm.h3(new lj1(bvbVar, b));
+                break;
+            case 5:
+                pm.h3(new ba7(tLObject, b));
+                break;
+            case 6:
+                RectF rectF = ProfileActivity.o7;
+                break;
+            case 7:
+                pm.h3(new ud(b2));
+                break;
+            case 8:
+                pm.h3(new ud(b2));
+                break;
+            case 9:
+                pm.h3(new ud(b2));
+                break;
+            case 10:
+                pm.h3(new ud(b2));
+                break;
+            case 11:
+                pm.h3(new ud(b2));
+                break;
+            case 12:
+                pm.h3(new ud(b2));
+                break;
+            case 13:
+                pm.h3(new ud(b2));
+                break;
+            case 14:
+                VoIPService.lambda$createGroupInstance$71(tLObject, bvbVar);
+                break;
+            default:
+                VoIPService.lambda$callFailed$111(tLObject, bvbVar);
+                break;
         }
     }
 
-    public final void b(int i, int i2) {
-        float f = this.e;
-        int[] iArr = {0, en2.p(i, i2), 0};
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        this.b = new LinearGradient(0.0f, 0.0f, f, 0.0f, iArr, (float[]) null, tileMode);
-        this.d = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, en2.p(i, ws7.h3), 0}, (float[]) null, tileMode);
-        this.a.setShader(this.b);
-        this.c.setShader(this.d);
-    }
-
-    public final void c(View view) {
-        if (this.j || this.g < 1.0f) {
-            if (view != null) {
-                view.invalidate();
-            }
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = this.h;
-            if (j != 0) {
-                long j2 = currentTimeMillis - j;
-                if (j2 > 10) {
-                    float f = ((j2 / 1200.0f) * this.n) + this.g;
-                    this.g = f;
-                    if (f > this.m) {
-                        this.g = 0.0f;
-                        up8 up8Var = this.p;
-                        if (up8Var != null) {
-                            up8Var.run();
-                        }
-                    }
-                    this.h = currentTimeMillis;
-                }
-            } else {
-                this.h = currentTimeMillis;
-            }
-        }
-        int i = this.f;
-        float f2 = ((i + (r0 << 1)) * this.g) - this.e;
-        Matrix matrix = this.i;
-        matrix.reset();
-        matrix.setTranslate(f2, 0.0f);
-        this.b.setLocalMatrix(matrix);
-        this.d.setLocalMatrix(matrix);
-    }
-
-    public gf1(int i, int i2) {
-        this(i, i2, ws7.p2);
-    }
-
-    public gf1() {
-        this(64, ws7.h3, ws7.p2);
+    private final void a(bvb bvbVar, TLObject tLObject) {
     }
 }

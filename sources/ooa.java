@@ -1,315 +1,451 @@
 // default package
 
+import android.animation.Animator;
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.InsetDrawable;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ooa extends FrameLayout {
-    public final kpa[] a;
-    public kpa b;
-    public kpa c;
-    public CharSequence d;
-    public int e;
-    public int f;
-    public Runnable h;
-    public byte n;
-    public final int[] r;
-    public boolean s;
-    public final /* synthetic */ poa w;
+public final class ooa extends gh0 {
+    public long[] H1;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ooa(poa poaVar, Context context) {
-        super(context);
-        this.w = poaVar;
-        this.a = new kpa[2];
-        this.r = new int[2];
-        setClipChildren(false);
+    public ooa(Context context, ave aveVar) {
+        super(context, aveVar);
+        this.A0 = true;
+        this.B0 = true;
     }
 
-    public static void d(kpa kpaVar, int i, int i2) {
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_31);
-        kpaVar.forceLayout();
-        kpaVar.measure(View.MeasureSpec.makeMeasureSpec(i, TLObject.FLAG_31), makeMeasureSpec);
-        int min = Math.min(i, kpaVar.getPaddingRight() + kpaVar.getSideDrawablesSize() + kpaVar.getTextWidth() + kpaVar.getPaddingLeft());
-        if (min != kpaVar.getMeasuredWidth()) {
-            kpaVar.measure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), makeMeasureSpec);
+    @Override // gh0
+    public final void C(int i, int i2) {
+        int b;
+        el1 el1Var = this.l0;
+        if (el1Var != null) {
+            int i3 = this.w0;
+            float f = this.K0;
+            float f2 = (this.k0.k * f) - gh0.o1;
+            noa noaVar = (noa) el1Var;
+            float[] fArr = noaVar.b;
+            float f3 = (i + f2) / (f - (fArr.length < 2 ? 1.0f : fArr[1] * f));
+            if (f3 < 0.0f) {
+                this.w0 = 0;
+                b = 0;
+            } else if (f3 > 1.0f) {
+                b = noaVar.a.length - 1;
+                this.w0 = b;
+            } else {
+                b = noaVar.b(f3, this.J, this.K);
+                this.w0 = b;
+                int i4 = this.K;
+                if (b > i4) {
+                    this.w0 = i4;
+                    b = i4;
+                }
+                int i5 = this.J;
+                if (b < i5) {
+                    this.w0 = i5;
+                    b = i5;
+                }
+            }
+            if (i3 != b) {
+                this.y0 = true;
+                c(true);
+                x(f2);
+                eh0 eh0Var = this.U0;
+                if (eh0Var != null) {
+                    getSelectedDate();
+                    gza gzaVar = (gza) ((mr9) eh0Var).b;
+                    gzaVar.f();
+                    gzaVar.b.x0.d(false, false);
+                }
+                invalidate();
+                B();
+            }
         }
     }
 
-    public final void a(int i) {
-        kpa kpaVar = this.a[i];
-        if (kpaVar != null) {
-            this.r[i] = this.n;
-            kpaVar.i(null);
-            kpaVar.setLeftDrawable((Drawable) null);
-            kpaVar.setDrawablePadding(pm.M(4.0f));
-            byte b = this.n;
-            poa poaVar = this.w;
-            if (b == 1) {
-                Drawable mutate = getContext().getDrawable(R.drawable.ic_arrow_drop_down).mutate();
-                mutate.setColorFilter(new PorterDuffColorFilter(poaVar.s0, PorterDuff.Mode.SRC_IN));
-                kpaVar.i(new InsetDrawable(mutate, -pm.M(7.0f), 0, -pm.M(7.0f), 0));
-                kpaVar.setRightDrawableTopPadding(-pm.M(1.0f));
-                kpaVar.setDrawablePadding(pm.M(6.0f));
-                return;
+    @Override // gh0
+    public final void K() {
+        if (gh0.F1) {
+            int length = ((noa) this.l0).a.length;
+            ArrayList arrayList = this.d;
+            int size = arrayList.size();
+            long j = 0;
+            for (int i = 0; i < length; i++) {
+                long j2 = 0;
+                for (int i2 = 0; i2 < size; i2++) {
+                    poa poaVar = (poa) arrayList.get(i2);
+                    if (poaVar.n) {
+                        j2 += poaVar.a.a[i];
+                    }
+                }
+                if (j2 > j) {
+                    j = j2;
+                }
             }
-            if (b == 2 || b == 3) {
-                Drawable mutate2 = getContext().getDrawable(this.n == 2 ? R.drawable.attach_arrow_right : R.drawable.attach_arrow_left).mutate();
-                mutate2.setColorFilter(new PorterDuffColorFilter(poaVar.s0, PorterDuff.Mode.SRC_IN));
-                if (this.n == 2) {
-                    kpaVar.i(mutate2);
-                    kpaVar.setRightDrawableTopPadding(pm.M(1.0f));
-                } else {
-                    kpaVar.setLeftDrawable(mutate2);
-                    kpaVar.setLeftDrawableTopPadding(pm.M(1.0f));
+            if (j > 0) {
+                float f = j;
+                if (f != this.p0) {
+                    this.p0 = f;
+                    Animator animator = this.h0;
+                    if (animator != null) {
+                        animator.cancel();
+                    }
+                    ValueAnimator e = gh0.e(this.n0, this.p0, new uf0(this, (byte) 13));
+                    this.h0 = e;
+                    e.start();
                 }
             }
         }
     }
 
-    public final kpa b() {
-        kpa kpaVar = new kpa(getContext());
-        kpaVar.setGravity(17);
-        kpaVar.setTextSize(14);
-        kpaVar.setTextColor(this.w.t0);
-        addView(kpaVar, g2i.e(-2, -2, 51));
-        return kpaVar;
+    @Override // gh0
+    public float getMinDistance() {
+        return 0.1f;
     }
 
-    public final void c(int i) {
-        kpa[] kpaVarArr = this.a;
-        if (kpaVarArr[i] != null) {
+    @Override // gh0
+    public final x56 h(dl1 dl1Var) {
+        return new poa(dl1Var, this.a1);
+    }
+
+    @Override // gh0
+    public final void k(Canvas canvas) {
+        float f;
+        float f2;
+        ArrayList arrayList;
+        float f3;
+        float f4;
+        int i;
+        float f5;
+        float f6;
+        int i2;
+        int i3;
+        Canvas canvas2 = canvas;
+        el1 el1Var = this.l0;
+        if (el1Var == null) {
             return;
         }
-        kpa kpaVar = new kpa(getContext());
-        kpaVar.setGravity(17);
-        kpaVar.setTypeface(pm.o());
-        kpaVar.setTextSize(17);
-        poa poaVar = this.w;
-        kpaVar.setTextColor(poaVar.s0);
-        kpaVar.setEmojiColor(poaVar.s0);
-        kpaVar.setDrawablePadding(pm.M(4.0f));
-        kpaVar.setPadding(0, pm.M(8.0f), 0, pm.M(8.0f));
-        kpaVar.setRightDrawableTopPadding(-pm.M(1.0f));
-        kpaVarArr[i] = kpaVar;
-        if (this.n != 0) {
-            a(i);
+        float f7 = this.J0;
+        kl1 kl1Var = this.k0;
+        float f8 = kl1Var.l;
+        float f9 = kl1Var.k;
+        float f10 = f7 / (f8 - f9);
+        float f11 = gh0.o1;
+        float f12 = (f9 * f10) - f11;
+        float[] fArr = ((noa) el1Var).b;
+        if (fArr.length < 2) {
+            f2 = 1.0f;
+            f = 1.0f;
+        } else {
+            float f13 = fArr[1];
+            float f14 = f13 * f10;
+            f = (f10 - f14) * f13;
+            f2 = f14;
         }
-        addView(kpaVar, 0, g2i.e(-2, -2, 51));
-    }
-
-    public final void e(CharSequence charSequence) {
-        this.d = charSequence;
-        kpa kpaVar = this.c;
-        if (kpaVar != null) {
-            kpaVar.animate().cancel();
-            this.c.setVisibility(8);
-        }
-        kpa kpaVar2 = this.b;
-        if (kpaVar2 == null) {
-            if (TextUtils.isEmpty(charSequence)) {
-                return;
-            }
-            kpaVar2 = b();
-            this.b = kpaVar2;
-        }
-        kpaVar2.animate().cancel();
-        this.b.setAlpha(1.0f);
-        this.b.setTranslationY(0.0f);
-        this.b.k(charSequence);
-        this.b.setVisibility(TextUtils.isEmpty(charSequence) ? 8 : 0);
-        requestLayout();
-    }
-
-    public final void f(CharSequence charSequence, boolean z, long j, t43 t43Var) {
-        c(0);
-        byte b = 1;
-        c(1);
-        kpa[] kpaVarArr = this.a;
-        kpa kpaVar = kpaVarArr[0];
-        kpa kpaVar2 = kpaVarArr[1];
-        kpaVarArr[0] = kpaVar2;
-        kpaVarArr[1] = kpaVar;
-        int[] iArr = this.r;
-        int i = iArr[0];
-        iArr[0] = iArr[1];
-        iArr[1] = i;
-        kpaVar2.animate().cancel();
-        kpaVar2.k(charSequence);
-        kpaVar2.setVisibility(0);
-        kpaVar2.setAlpha(0.0f);
-        int M = pm.M(16.0f);
-        if (!z) {
-            M = -M;
-        }
-        kpaVar2.setTranslationY(M);
-        kpaVar2.animate().alpha(1.0f).translationY(0.0f).setDuration(j).setInterpolator(t43Var).start();
-        kpaVar.animate().cancel();
-        kpaVar.animate().alpha(0.0f).translationY(z ? -pm.M(16.0f) : pm.M(16.0f)).setDuration(j).setInterpolator(t43Var).withEndAction(new noa(kpaVar, b)).start();
-        requestLayout();
-    }
-
-    public final void g() {
-        poa poaVar;
-        int i = 0;
+        int i4 = ((int) (f11 / f2)) + 1;
+        int i5 = 0;
+        int max = Math.max(0, (this.J - i4) - 2);
+        int min = Math.min(((noa) this.l0).b.length - 1, this.K + i4 + 2);
+        int i6 = 0;
         while (true) {
-            kpa[] kpaVarArr = this.a;
-            int length = kpaVarArr.length;
-            poaVar = this.w;
-            if (i >= length) {
+            arrayList = this.d;
+            if (i6 >= arrayList.size()) {
                 break;
             }
-            kpa kpaVar = kpaVarArr[i];
-            if (kpaVar != null) {
-                kpaVar.setTextColor(poaVar.s0);
-                kpaVar.setEmojiColor(poaVar.s0);
-                int i2 = this.r[i];
-                if (i2 != 0) {
-                    Drawable leftDrawable = i2 == 3 ? kpaVar.getLeftDrawable() : kpaVar.getRightDrawable();
-                    if (leftDrawable != null) {
-                        leftDrawable.setColorFilter(new PorterDuffColorFilter(poaVar.s0, PorterDuff.Mode.SRC_IN));
+            ((x56) arrayList.get(i6)).j = 0;
+            i6++;
+        }
+        canvas2.save();
+        byte b = this.C0;
+        float f15 = 0.0f;
+        if (b == 2) {
+            this.j0 = true;
+            this.z0 = 0.0f;
+            y9f y9fVar = this.D0;
+            float f16 = y9fVar.f;
+            f4 = 1.0f - f16;
+            f3 = 2.0f;
+            canvas2.scale((f16 * 2.0f) + 1.0f, 1.0f, y9fVar.d, y9fVar.e);
+        } else {
+            f3 = 2.0f;
+            if (b == 1) {
+                y9f y9fVar2 = this.D0;
+                float f17 = y9fVar2.f;
+                canvas2.scale(f17, 1.0f, y9fVar2.d, y9fVar2.e);
+                f4 = f17;
+            } else {
+                f4 = b == 3 ? this.D0.f : 1.0f;
+            }
+        }
+        boolean z = this.w0 >= 0 && this.y0;
+        while (true) {
+            i = gh0.r1;
+            if (max > min) {
+                break;
+            }
+            if (this.w0 == max && z) {
+                f6 = f15;
+            } else {
+                int i7 = i5;
+                float f18 = f15;
+                f6 = f18;
+                while (i7 < arrayList.size()) {
+                    x56 x56Var = (x56) arrayList.get(i7);
+                    if (x56Var.n || x56Var.o != f6) {
+                        long[] jArr = x56Var.a.a;
+                        float f19 = (((f10 - f2) * ((noa) this.l0).b[max]) + (f2 / f3)) - f12;
+                        i2 = min;
+                        i3 = max;
+                        float measuredHeight = (jArr[i3] / this.w) * ((getMeasuredHeight() - this.s) - i) * x56Var.o;
+                        float measuredHeight2 = (getMeasuredHeight() - this.s) - measuredHeight;
+                        float[] fArr2 = x56Var.k;
+                        int i8 = x56Var.j;
+                        int i9 = i8 + 1;
+                        x56Var.j = i9;
+                        fArr2[i8] = f19;
+                        int i10 = i8 + 2;
+                        x56Var.j = i10;
+                        fArr2[i9] = measuredHeight2 - f18;
+                        int i11 = i8 + 3;
+                        x56Var.j = i11;
+                        fArr2[i10] = f19;
+                        x56Var.j = i8 + 4;
+                        fArr2[i11] = (getMeasuredHeight() - this.s) - f18;
+                        f18 += measuredHeight;
+                    } else {
+                        i2 = min;
+                        i3 = max;
                     }
+                    i7++;
+                    min = i2;
+                    max = i3;
+                }
+            }
+            max++;
+            min = min;
+            f15 = f6;
+            i5 = 0;
+        }
+        float f20 = f15;
+        for (int i12 = 0; i12 < arrayList.size(); i12++) {
+            poa poaVar = (poa) arrayList.get(i12);
+            Paint paint = (z || this.j0) ? poaVar.q : poaVar.c;
+            if (z) {
+                f5 = 255.0f;
+                poaVar.q.setColor(im2.f(this.z0, poaVar.m, poaVar.r));
+            } else {
+                f5 = 255.0f;
+            }
+            if (this.j0) {
+                poaVar.q.setColor(im2.f(1.0f, poaVar.m, poaVar.r));
+            }
+            paint.setAlpha((int) (f4 * f5));
+            paint.setStrokeWidth(f);
+            canvas2.drawLines(poaVar.k, 0, poaVar.j, paint);
+        }
+        if (z) {
+            int i13 = 0;
+            float f21 = f20;
+            while (i13 < arrayList.size()) {
+                x56 x56Var2 = (x56) arrayList.get(i13);
+                boolean z2 = x56Var2.n;
+                Paint paint2 = x56Var2.c;
+                if (z2 || x56Var2.o != f20) {
+                    long[] jArr2 = x56Var2.a.a;
+                    float f22 = (((f10 - f2) * ((noa) this.l0).b[this.w0]) + (f2 / f3)) - f12;
+                    float measuredHeight3 = (jArr2[r15] / this.w) * ((getMeasuredHeight() - this.s) - i) * x56Var2.o;
+                    paint2.setStrokeWidth(f);
+                    paint2.setAlpha((int) (f4 * 255.0f));
+                    canvas2.drawLine(f22, ((getMeasuredHeight() - this.s) - measuredHeight3) - f21, f22, (getMeasuredHeight() - this.s) - f21, paint2);
+                    f21 += measuredHeight3;
+                }
+                i13++;
+                canvas2 = canvas;
+            }
+        }
+        canvas.restore();
+    }
+
+    @Override // gh0
+    public final void n(Canvas canvas) {
+        el1 el1Var;
+        float f;
+        float f2;
+        boolean z;
+        el1 el1Var2 = this.l0;
+        if (el1Var2 != null) {
+            int length = ((noa) el1Var2).b.length;
+            ArrayList arrayList = this.d;
+            int size = arrayList.size();
+            int i = 0;
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                ((x56) arrayList.get(i2)).j = 0;
+            }
+            boolean z2 = true;
+            int f3 = dja.f(length, 200.0f, 1);
+            long[] jArr = this.H1;
+            if (jArr == null || jArr.length < size) {
+                this.H1 = new long[size];
+            }
+            int i3 = 0;
+            while (true) {
+                el1Var = this.l0;
+                if (i3 >= length) {
+                    break;
+                }
+                float f4 = ((noa) el1Var).b[i3] * this.G0;
+                int i4 = i;
+                while (true) {
+                    f = 0.0f;
+                    if (i4 >= size) {
+                        break;
+                    }
+                    x56 x56Var = (x56) arrayList.get(i4);
+                    if (x56Var.n || x56Var.o != 0.0f) {
+                        long j = x56Var.a.a[i3];
+                        long[] jArr2 = this.H1;
+                        if (j > jArr2[i4]) {
+                            jArr2[i4] = j;
+                        }
+                    }
+                    i4++;
+                }
+                if (i3 % f3 == 0) {
+                    int i5 = i;
+                    float f5 = 0.0f;
+                    while (i5 < size) {
+                        x56 x56Var2 = (x56) arrayList.get(i5);
+                        if (x56Var2.n || x56Var2.o != f) {
+                            float f6 = gh0.F1 ? this.n0 : ((noa) this.l0).e;
+                            long[] jArr3 = this.H1;
+                            boolean z3 = z2;
+                            f2 = f4;
+                            float f7 = (jArr3[i5] / f6) * x56Var2.o;
+                            float f8 = this.F0;
+                            float f9 = f7 * f8;
+                            float[] fArr = x56Var2.k;
+                            int i6 = x56Var2.j;
+                            z = z3;
+                            int i7 = i6 + 1;
+                            x56Var2.j = i7;
+                            fArr[i6] = f2;
+                            int i8 = i6 + 2;
+                            x56Var2.j = i8;
+                            fArr[i7] = (f8 - f9) - f5;
+                            int i9 = i6 + 3;
+                            x56Var2.j = i9;
+                            fArr[i8] = f2;
+                            x56Var2.j = i6 + 4;
+                            fArr[i9] = f8 - f5;
+                            f5 += f9;
+                            jArr3[i5] = 0;
+                        } else {
+                            z = z2;
+                            f2 = f4;
+                        }
+                        i5++;
+                        f4 = f2;
+                        z2 = z;
+                        f = 0.0f;
+                    }
+                }
+                i3++;
+                z2 = z2;
+                i = 0;
+            }
+            boolean z4 = z2;
+            float[] fArr2 = ((noa) el1Var).b;
+            float f10 = fArr2.length < 2 ? 1.0f : this.G0 * fArr2[z4 ? 1 : 0];
+            for (int i10 = 0; i10 < size; i10++) {
+                x56 x56Var3 = (x56) arrayList.get(i10);
+                Paint paint = x56Var3.c;
+                paint.setStrokeWidth(f3 * f10);
+                paint.setAlpha(jq7.d4);
+                canvas.drawLines(x56Var3.k, 0, x56Var3.j, paint);
+            }
+        }
+    }
+
+    @Override // gh0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        F();
+        k(canvas);
+        i(canvas);
+        ArrayList arrayList = this.b;
+        this.q0 = arrayList.size();
+        int i = 0;
+        while (true) {
+            this.r0 = i;
+            int i2 = this.r0;
+            if (i2 >= this.q0) {
+                j(canvas);
+                m(canvas);
+                super.onDraw(canvas);
+                return;
+            } else {
+                l(canvas, (hl1) arrayList.get(i2));
+                p(canvas, (hl1) arrayList.get(this.r0));
+                i = this.r0 + 1;
+            }
+        }
+    }
+
+    @Override // gh0
+    public final long r(int i, int i2) {
+        return ((noa) this.l0).m.W(i, i2);
+    }
+
+    @Override // gh0
+    public final void u() {
+        super.u();
+        this.n0 = 0.0f;
+        int length = ((noa) this.l0).a.length;
+        ArrayList arrayList = this.d;
+        int size = arrayList.size();
+        for (int i = 0; i < length; i++) {
+            long j = 0;
+            for (int i2 = 0; i2 < size; i2++) {
+                poa poaVar = (poa) arrayList.get(i2);
+                if (poaVar.n) {
+                    j += poaVar.a.a[i];
+                }
+            }
+            float f = j;
+            if (f > this.n0) {
+                this.n0 = f;
+            }
+        }
+    }
+
+    @Override // gh0
+    public final void z() {
+        int length = ((dl1) ((noa) this.l0).d.get(0)).a.length;
+        int size = ((noa) this.l0).d.size();
+        ((noa) this.l0).l = new long[length];
+        int i = 0;
+        while (true) {
+            el1 el1Var = this.l0;
+            if (i >= length) {
+                ((noa) el1Var).m = new u38(((noa) el1Var).l);
+                super.z();
+                return;
+            }
+            ((noa) el1Var).l[i] = 0;
+            for (int i2 = 0; i2 < size; i2++) {
+                if (((poa) this.d.get(i2)).n) {
+                    el1 el1Var2 = this.l0;
+                    long[] jArr = ((noa) el1Var2).l;
+                    jArr[i] = jArr[i] + ((dl1) ((noa) el1Var2).d.get(i2)).a[i];
                 }
             }
             i++;
         }
-        kpa kpaVar2 = this.b;
-        if (kpaVar2 != null) {
-            kpaVar2.setTextColor(poaVar.t0);
-        }
-        kpa kpaVar3 = this.c;
-        if (kpaVar3 != null) {
-            kpaVar3.setTextColor(poaVar.t0);
-        }
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5 = i3 - i;
-        int i6 = i4 - i2;
-        kpa kpaVar = this.b;
-        boolean z2 = (kpaVar == null || kpaVar.getVisibility() == 8) ? false : true;
-        kpa[] kpaVarArr = this.a;
-        for (kpa kpaVar2 : kpaVarArr) {
-            if (kpaVar2 != null && kpaVar2.getVisibility() != 8) {
-                int M = z2 ? pm.M(5.0f) + (((i6 / 2) - kpaVar2.getTextHeight()) / 2) : (i6 - kpaVar2.getTextHeight()) / 2;
-                int measuredWidth = kpaVar2.getMeasuredWidth();
-                int max = Math.max(this.e, Math.min((i5 - measuredWidth) / 2, (i5 - this.f) - measuredWidth));
-                int paddingTop = M - kpaVar2.getPaddingTop();
-                kpaVar2.layout(max, paddingTop, kpaVar2.getMeasuredWidth() + max, kpaVar2.getMeasuredHeight() + paddingTop);
-            }
-        }
-        if (z2) {
-            kpa[] kpaVarArr2 = {this.b, this.c};
-            for (int i7 = 0; i7 < 2; i7++) {
-                kpa kpaVar3 = kpaVarArr2[i7];
-                if (kpaVar3 != null && kpaVar3.getVisibility() != 8) {
-                    int i8 = i6 / 2;
-                    int textHeight = (((i8 - kpaVar3.getTextHeight()) / 2) + i8) - pm.M(2.0f);
-                    int measuredWidth2 = kpaVar3.getMeasuredWidth();
-                    int max2 = Math.max(this.e, Math.min((i5 - measuredWidth2) / 2, (i5 - this.f) - measuredWidth2));
-                    kpaVar3.layout(max2, textHeight, kpaVar3.getMeasuredWidth() + max2, kpaVar3.getTextHeight() + textHeight);
-                }
-            }
-        }
-        int childCount = getChildCount();
-        for (int i9 = 0; i9 < childCount; i9++) {
-            View childAt = getChildAt(i9);
-            if (childAt != kpaVarArr[0] && childAt != kpaVarArr[1] && childAt != this.b && childAt != this.c && childAt.getVisibility() != 8) {
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
-                int i10 = layoutParams.leftMargin;
-                int measuredHeight = (((i6 - childAt.getMeasuredHeight()) / 2) + layoutParams.topMargin) - layoutParams.bottomMargin;
-                childAt.layout(i10, measuredHeight, childAt.getMeasuredWidth() + i10, childAt.getMeasuredHeight() + measuredHeight);
-            }
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        int max = Math.max(0, (size - this.e) - this.f);
-        kpa[] kpaVarArr = this.a;
-        for (kpa kpaVar : kpaVarArr) {
-            if (kpaVar != null && kpaVar.getVisibility() != 8) {
-                d(kpaVar, max, kpaVar.getPaddingBottom() + kpaVar.getPaddingTop() + pm.M(24.0f));
-            }
-        }
-        kpa kpaVar2 = this.b;
-        if (kpaVar2 != null && kpaVar2.getVisibility() != 8) {
-            d(this.b, max, pm.M(20.0f));
-        }
-        kpa kpaVar3 = this.c;
-        if (kpaVar3 != null && kpaVar3.getVisibility() != 8) {
-            d(this.c, max, pm.M(20.0f));
-        }
-        int childCount = getChildCount();
-        for (int i3 = 0; i3 < childCount; i3++) {
-            View childAt = getChildAt(i3);
-            if (childAt != kpaVarArr[0] && childAt != kpaVarArr[1] && childAt != this.b && childAt != this.c && childAt.getVisibility() != 8) {
-                measureChildWithMargins(childAt, i, 0, i2, 0);
-            }
-        }
-        setMeasuredDimension(size, size2);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0048  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x0064  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        float titlePillLeft;
-        boolean z;
-        int actionMasked;
-        float titlePillRight;
-        kpa kpaVar = this.a[0];
-        if (this.h == null || kpaVar == null || kpaVar.getVisibility() != 0) {
-            this.s = false;
-            return false;
-        }
-        float x = getX() + motionEvent.getX();
-        float y = motionEvent.getY();
-        poa poaVar = this.w;
-        titlePillLeft = poaVar.getTitlePillLeft();
-        if (x >= titlePillLeft) {
-            titlePillRight = poaVar.getTitlePillRight();
-            if (x <= titlePillRight && y >= 0.0f && y <= getHeight()) {
-                z = true;
-                actionMasked = motionEvent.getActionMasked();
-                if (actionMasked != 0) {
-                    this.s = z;
-                    return z;
-                }
-                if (actionMasked != 1) {
-                    if (actionMasked != 3) {
-                        return this.s;
-                    }
-                    this.s = false;
-                    return true;
-                }
-                if (this.s && z) {
-                    playSoundEffect(0);
-                    this.h.run();
-                }
-                this.s = false;
-                return true;
-            }
-        }
-        z = false;
-        actionMasked = motionEvent.getActionMasked();
-        if (actionMasked != 0) {
-        }
+    @Override // gh0
+    public final void o(Canvas canvas) {
     }
 }

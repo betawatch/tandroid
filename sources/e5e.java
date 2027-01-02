@@ -5,38 +5,26 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class e5e extends TLMethod {
-    public String q;
+    public ArrayList<g6c> id = new ArrayList<>();
 
-    /* JADX WARN: Multi-variable type inference failed */
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        kid kidVar;
-        if (i == -365775695) {
-            kidVar = new kid();
-        } else if (i != -352114556) {
-            kidVar = null;
-        } else {
-            jid jidVar = new jid();
-            jidVar.peers = new ArrayList<>();
-            jidVar.chats = new ArrayList<>();
-            jidVar.users = new ArrayList<>();
-            kidVar = jidVar;
-        }
-        return (iid) TLObject.TLdeserialize("contacts.SponsoredPeers", kidVar, inputSerializedData, i, z);
+        return k8d.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "contacts.getSponsoredPeers";
+        return "contacts.deleteContacts";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1228356717);
-        outputSerializedData.writeString(this.q);
+        outputSerializedData.writeInt32(157945344);
+        Vector.serialize(outputSerializedData, this.id);
     }
 }

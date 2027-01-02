@@ -1,32 +1,51 @@
 // default package
 
-import android.view.View;
+import android.util.Base64;
+import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class go4 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qo4 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class go4 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final List d;
+    public final String e;
 
-    public /* synthetic */ go4(qo4 qo4Var, byte b) {
-        this.a = b;
-        this.b = qo4Var;
+    public go4(String str, String str2, String str3, List list) {
+        str.getClass();
+        this.a = str;
+        str2.getClass();
+        this.b = str2;
+        this.c = str3;
+        list.getClass();
+        this.d = list;
+        this.e = b50.j(str, "-", str2, "-", str3);
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        qo4 qo4Var = this.b;
-        switch (b) {
-            case 0:
-                qo4Var.f();
-                break;
-            case 1:
-                qo4Var.f();
-                break;
-            default:
-                qo4Var.f();
-                break;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("FontRequest {mProviderAuthority: ");
+        sb.append(this.a);
+        sb.append(", mProviderPackage: ");
+        sb.append(this.b);
+        sb.append(", mQuery: ");
+        StringBuilder sb2 = new StringBuilder(b50.k(sb, this.c, ", mCertificates:"));
+        int i = 0;
+        while (true) {
+            List list = this.d;
+            if (i >= list.size()) {
+                sb2.append("}mCertificatesArray: 0");
+                return sb2.toString();
+            }
+            sb2.append(" [");
+            List list2 = (List) list.get(i);
+            for (int i2 = 0; i2 < list2.size(); i2++) {
+                sb2.append(" \"");
+                sb2.append(Base64.encodeToString((byte[]) list2.get(i2), 0));
+                sb2.append("\"");
+            }
+            sb2.append(" ]");
+            i++;
         }
     }
 }

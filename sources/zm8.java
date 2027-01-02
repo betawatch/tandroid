@@ -1,33 +1,30 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class zm8 extends AnimatorListenerAdapter {
+public final class zm8 extends p89 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ fn8 b;
+    public final /* synthetic */ gn8 b;
 
-    public /* synthetic */ zm8(fn8 fn8Var, byte b) {
+    public /* synthetic */ zm8(gn8 gn8Var, byte b) {
         this.a = b;
-        this.b = fn8Var;
+        this.b = gn8Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // p89
+    public final void b(RecyclerView recyclerView, int i, int i2) {
         byte b = this.a;
-        fn8 fn8Var = this.b;
+        gn8 gn8Var = this.b;
         switch (b) {
             case 0:
-                fn8Var.V.setTranslationY(0.0f);
-                break;
-            case 1:
-                fn8Var.V.setTranslationY(0.0f);
+                gn8Var.b.invalidate();
+                gn8Var.z0();
                 break;
             default:
-                fn8Var.V.setTranslationY(0.0f);
-                fn8Var.u0();
+                gn8Var.b.invalidate();
+                gn8Var.z0();
                 break;
         }
     }

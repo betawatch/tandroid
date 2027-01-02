@@ -1,54 +1,71 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class pk3 implements qk, feb {
-    public final /* synthetic */ jl3 a;
+public final /* synthetic */ class pk3 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ pk3(jl3 jl3Var) {
-        this.a = jl3Var;
+    public /* synthetic */ pk3(int i, String str, VoIPService voIPService, boolean z) {
+        this.a = (byte) 4;
+        this.e = voIPService;
+        this.b = i;
+        this.d = z;
+        this.c = str;
     }
 
-    @Override // qk
-    public final void B(int i, int i2, boolean z) {
-        jl3 jl3Var = this.a;
-        ArrayList arrayList = jl3Var.N2;
-        jl3Var.P2 = i;
-        jl3Var.Q2 = i2;
-        jl3Var.R2 = false;
-        if (jl3Var.H2 == null || arrayList.isEmpty()) {
-            return;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, bvb bvbVar) {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.e;
+        switch (b) {
+            case 0:
+                pm.h3(new qk3((vk3) obj2, this.b, (uee) obj, this.d, tLObject, (byte) 0));
+                break;
+            case 1:
+                pm.h3(new qk3((ww9) obj2, this.b, (uee) obj, this.d, tLObject, (byte) 1));
+                break;
+            case 2:
+                pm.h3(new qk3((u6a) obj2, tLObject, (k6a) obj, this.d, this.b));
+                break;
+            case 3:
+                pm.h3(new qk3((eva) obj2, (int[]) obj, tLObject, this.b, this.d));
+                break;
+            default:
+                ((VoIPService) obj2).lambda$startConferenceGroupCall$57(this.b, this.d, (String) obj, tLObject, bvbVar);
+                break;
         }
-        ArrayList arrayList2 = new ArrayList();
-        for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            arrayList2.add(vi7.a(((Long) jl3Var.N2.get(i3)).longValue(), 0L));
-        }
-        jl3Var.H2.t(jl3Var, arrayList2, jl3Var.G1.getFieldText(), false, z, i, i2, null);
     }
 
-    @Override // feb
-    public final jeb a(long j) {
-        bk3 bk3Var = this.a.I0;
-        return jeb.c(bk3Var != null ? bk3Var.e(j) : null);
+    public /* synthetic */ pk3(u6a u6aVar, k6a k6aVar, boolean z, int i) {
+        this.a = (byte) 2;
+        this.e = u6aVar;
+        this.c = k6aVar;
+        this.d = z;
+        this.b = i;
     }
 
-    @Override // feb
-    public final void b(long j, ys9 ys9Var) {
-        jl3 jl3Var = this.a;
-        if (jl3Var.I0 == null) {
-            ys9Var.run();
-            return;
-        }
-        jl3Var.Z4(false, true);
-        jl3Var.U = true;
-        jl3Var.fragmentView.invalidate();
-        if (j == 0 || j == jl3Var.getUserConfig().e()) {
-            jl3Var.I0.W.g1(0, 0);
-        } else {
-            jl3Var.I0.k(j);
-        }
-        jl3Var.i0[0].a.getViewTreeObserver().addOnPreDrawListener(new y(this, ys9Var, (byte) 2));
+    public /* synthetic */ pk3(eva evaVar, int[] iArr, int i, boolean z) {
+        this.a = (byte) 3;
+        this.e = evaVar;
+        this.c = iArr;
+        this.b = i;
+        this.d = z;
+    }
+
+    public /* synthetic */ pk3(jgf jgfVar, int i, uee ueeVar, boolean z, byte b) {
+        this.a = b;
+        this.e = jgfVar;
+        this.b = i;
+        this.c = ueeVar;
+        this.d = z;
     }
 }

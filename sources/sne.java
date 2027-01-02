@@ -1,42 +1,44 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
 public final class sne extends TLMethod {
-    private int flags;
-    public r0c password;
+    public NativeByteBuffer bytes;
+    public long file_id;
+    public int file_part;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        zud zudVar;
-        if (-422514943 != i) {
-            zudVar = null;
-        } else {
-            zudVar = new zud();
-            zudVar.dcs = new ArrayList<>();
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new isd((byte) 25));
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void freeResources() {
+        NativeByteBuffer nativeByteBuffer;
+        if (this.disableFree || (nativeByteBuffer = this.bytes) == null) {
+            return;
         }
-        return (zud) TLObject.TLdeserialize("wallet.secretPhraseParts", zudVar, inputSerializedData, i, z);
+        nativeByteBuffer.reuse();
+        this.bytes = null;
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "wallet.exportSecretPhrase";
+        return "upload.saveFilePart";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1871197780);
-        int flag = TLObject.setFlag(this.flags, 1, this.password != null);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.password.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(-1291540959);
+        outputSerializedData.writeInt64(this.file_id);
+        outputSerializedData.writeInt32(this.file_part);
+        outputSerializedData.writeByteBuffer(this.bytes);
     }
 }

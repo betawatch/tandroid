@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class jvh implements lw7 {
-    public static final jvh a = new jvh();
+public final class jvh {
+    public final c6i a;
+    public final luh b;
+    public final xth c;
+    public final j1i d;
 
-    static {
-        emg.o(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, new rwg(1)), 2)), 3)));
-    }
-
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public /* synthetic */ jvh(m7g m7gVar) {
+        this.a = (c6i) m7gVar.b;
+        this.b = (luh) m7gVar.c;
+        this.c = (xth) m7gVar.d;
+        this.d = (j1i) m7gVar.e;
     }
 }

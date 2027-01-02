@@ -18,13 +18,14 @@ import java.util.List;
 import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class va implements yjf {
+public final /* synthetic */ class va implements xjf {
     public final /* synthetic */ byte a;
     public final /* synthetic */ boolean b;
     public final /* synthetic */ Object c;
@@ -37,136 +38,130 @@ public final /* synthetic */ class va implements yjf {
 
     /* JADX WARN: Removed duplicated region for block: B:20:0x006b  */
     /* JADX WARN: Removed duplicated region for block: B:29:0x00b6 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    @Override // yjf
+    @Override // xjf
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void a(Object obj) {
-        srf srfVar;
+        qrf qrfVar;
         bf bfVar;
         int[] iArr;
+        i2g i2gVar;
         byte b = 3;
         switch (this.a) {
             case 0:
-                pm.h3(new kd7((ib) this.c, (String) obj, this.b, b));
+                pm.h3(new xa7((ib) this.c, (String) obj, this.b, b));
                 break;
             case 1:
-                li1 li1Var = (li1) this.c;
+                ei1 ei1Var = (ei1) this.c;
                 boolean z = this.b;
                 View view = (View) obj;
-                ki1 ki1Var = (ki1) view;
-                li1Var.b.getClass();
-                r4 = RecyclerView.U(view) == li1Var.e;
-                ki1Var.s = r4;
+                di1 di1Var = (di1) view;
+                ei1Var.b.getClass();
+                boolean z2 = RecyclerView.U(view) == ei1Var.e;
+                di1Var.s = z2;
                 if (!z) {
-                    ki1Var.w.g(r4, true);
+                    di1Var.w.g(z2, true);
                 }
-                ki1Var.invalidate();
+                di1Var.invalidate();
                 break;
             case 2:
-                wu1 wu1Var = (wu1) this.c;
-                boolean z2 = this.b;
+                ku1 ku1Var = (ku1) this.c;
+                boolean z3 = this.b;
                 View view2 = (View) obj;
-                if (view2 instanceof hc2) {
-                    hc2 hc2Var = (hc2) view2;
-                    if (hc2Var.e7 && hc2Var.g7) {
-                        r4 = true;
-                    }
-                    if (r4 != z2 && wu1Var.o8()) {
-                        hc2Var.e7 = z2;
-                        hc2Var.g7 = wu1Var.o8();
-                        hc2Var.L6 = true;
-                        hc2Var.forceLayout();
+                if (view2 instanceof nb2) {
+                    nb2 nb2Var = (nb2) view2;
+                    if ((nb2Var.e7 && nb2Var.g7) != z3 && ku1Var.o8()) {
+                        nb2Var.e7 = z3;
+                        nb2Var.g7 = ku1Var.o8();
+                        nb2Var.L6 = true;
+                        nb2Var.forceLayout();
                         break;
                     }
-                } else if (view2 instanceof wl1) {
-                    ((wl1) view2).H = z2;
+                } else if (view2 instanceof pl1) {
+                    ((pl1) view2).H = z3;
                     break;
                 }
                 break;
             case 3:
                 View view3 = (View) this.c;
-                boolean z3 = this.b;
+                boolean z4 = this.b;
                 if (((Boolean) obj).booleanValue()) {
-                    ((vre) view3).setChecked(!z3);
+                    ((ase) view3).setChecked(!z4);
                     break;
                 }
                 break;
             case 4:
-                xb8 xb8Var = (xb8) this.c;
-                boolean z4 = this.b;
-                eb8 eb8Var = xb8Var.G0;
-                j63 j63Var = xb8Var.f0;
-                new j41(eb8Var, j63Var).o(z4 ? i41.h : i41.e, j63Var).j();
+                f98 f98Var = (f98) this.c;
+                boolean z5 = this.b;
+                m88 m88Var = f98Var.G0;
+                e53 e53Var = f98Var.f0;
+                new d41(m88Var, e53Var).o(z5 ? c41.h : c41.e, e53Var).j();
                 break;
             case 5:
-                fw8 fw8Var = (fw8) this.c;
-                boolean z5 = this.b;
-                ProfileActivity profileActivity = fw8Var.b;
+                zs8 zs8Var = (zs8) this.c;
+                boolean z6 = this.b;
+                ProfileActivity profileActivity = zs8Var.b;
                 if (profileActivity.getParentActivity() != null) {
-                    j41.b0(profileActivity).o(z5 ? i41.h : i41.e, null).j();
+                    d41.b0(profileActivity).o(z6 ? c41.h : c41.e, null).j();
                     break;
                 }
                 break;
             case 6:
-                uh9 uh9Var = (uh9) this.c;
-                boolean z6 = this.b;
+                zd9 zd9Var = (zd9) this.c;
+                boolean z7 = this.b;
                 HashSet hashSet = (HashSet) obj;
-                kh9 kh9Var = uh9Var.d;
-                if (!hashSet.equals(z6 ? uh9Var.y0() : new HashSet(uh9Var.d.o))) {
-                    uh9Var.O = null;
-                    if (z6) {
-                        kh9Var.n.clear();
+                pd9 pd9Var = zd9Var.d;
+                if (!hashSet.equals(z7 ? zd9Var.z0() : new HashSet(zd9Var.d.o))) {
+                    zd9Var.O = null;
+                    if (z7) {
+                        pd9Var.n.clear();
                         Iterator it = hashSet.iterator();
                         while (it.hasNext()) {
-                            kh9Var.n.add(Integer.valueOf((int) ((Long) it.next()).longValue()));
+                            pd9Var.n.add(Integer.valueOf((int) ((Long) it.next()).longValue()));
                         }
                     } else {
-                        kh9Var.o.clear();
-                        kh9Var.o.addAll(hashSet);
+                        pd9Var.o.clear();
+                        pd9Var.o.addAll(hashSet);
                     }
-                    kh9Var.s();
-                    uh9Var.D0();
+                    pd9Var.s();
+                    zd9Var.E0();
                     break;
                 }
                 break;
             case 7:
-                asa asaVar = (asa) this.c;
+                ena enaVar = (ena) this.c;
                 Integer num = (Integer) obj;
                 if (this.b) {
-                    j41.b0(asaVar).Q(R.raw.ic_delete, 36, rf6.G(num.intValue(), "SpeechToTextTranscriptionsDeleted", new Object[0])).j();
+                    d41.b0(enaVar).Q(R.raw.ic_delete, 36, md6.G(num.intValue(), "SpeechToTextTranscriptionsDeleted", new Object[0])).j();
                     break;
                 }
                 break;
             case 8:
-                l0b l0bVar = (l0b) this.c;
+                nva nvaVar = (nva) this.c;
                 HashSet hashSet2 = (HashSet) obj;
                 if (this.b) {
-                    hba.B(l0bVar.a).g(new ArrayList(hashSet2));
+                    u6a.B(nvaVar.a).g(new ArrayList(hashSet2));
                     break;
                 }
                 break;
             case 9:
-                trf trfVar = (trf) this.c;
-                boolean z7 = this.b;
+                rrf rrfVar = (rrf) this.c;
+                boolean z8 = this.b;
                 View view4 = (View) obj;
-                trfVar.w.getClass();
+                rrfVar.w.getClass();
                 int U = RecyclerView.U(view4);
-                if (view4 instanceof rrf) {
-                    rrf rrfVar = (rrf) view4;
-                    if (z7 && (srfVar = trfVar.H) != null && srfVar.Q(U)) {
-                        r4 = true;
-                    }
-                    rrfVar.setReordering(r4);
+                if (view4 instanceof prf) {
+                    ((prf) view4).setReordering(z8 && (qrfVar = rrfVar.H) != null && qrfVar.r(U));
                     break;
                 }
                 break;
             case 10:
-                yjf yjfVar = (yjf) this.c;
-                boolean z8 = this.b;
+                xjf xjfVar = (xjf) this.c;
+                boolean z9 = this.b;
                 Location location = (Location) obj;
                 if (location == null) {
-                    yjfVar.a(null);
+                    xjfVar.a(null);
                     break;
                 } else {
                     Activity activity = LaunchActivity.N1;
@@ -174,45 +169,48 @@ public final /* synthetic */ class va implements yjf {
                         activity = pm.X(a.b);
                     }
                     if (activity == null || activity.isFinishing()) {
-                        yjfVar.a(null);
+                        xjfVar.a(null);
                         break;
                     } else {
-                        if (z8) {
-                            bfVar = new bf(3, new j63(), activity);
+                        if (z9) {
+                            bfVar = new bf(3, new e53(), activity);
                             bfVar.r(200L);
                         } else {
                             bfVar = null;
                         }
                         double latitude = location.getLatitude();
                         double longitude = location.getLongitude();
-                        j52 j52Var = new j52(z8, (Object) bfVar, (Object) yjfVar, (byte) 5);
+                        byte b2 = 5;
+                        w42 w42Var = new w42(z9, bfVar, xjfVar, b2);
                         Date date = new Date();
                         Calendar calendar = Calendar.getInstance(DesugarTimeZone.getTimeZone("UTC"));
                         calendar.setTime(date);
-                        String str = Math.round(latitude * 1000.0d) + ":" + Math.round(longitude * 1000.0d) + "at" + (((calendar.getTimeInMillis() / 1000) / 60) / 60);
-                        if (xei.b == null || !TextUtils.equals(xei.a, str)) {
+                        String str = Math.round(latitude * 1000.0d) + ":" + Math.round(1000.0d * longitude) + "at" + (((calendar.getTimeInMillis() / 1000) / 60) / 60);
+                        if (ofi.b == null || !TextUtils.equals(ofi.a, str)) {
                             int[] iArr2 = new int[1];
-                            gg7 w1 = gg7.w1(zhf.w0);
-                            ConnectionsManager connectionsManager = ConnectionsManager.getInstance(zhf.w0);
+                            rd7 w1 = rd7.w1(yhf.w0);
+                            ConnectionsManager connectionsManager = ConnectionsManager.getInstance(yhf.w0);
                             String str2 = (String) w1.r4.M2.g;
-                            Object g2 = w1.g2(str2);
-                            s8d[] s8dVarArr = {g2 instanceof s8d ? (s8d) g2 : null};
-                            y5g y5gVar = new y5g(w1, s8dVarArr, latitude, longitude, iArr2, connectionsManager, j52Var, str);
-                            if (s8dVarArr[0] == null) {
-                                n5e n5eVar = new n5e();
-                                n5eVar.username = str2;
+                            TLObject g2 = w1.g2(str2);
+                            w8d[] w8dVarArr = {g2 instanceof w8d ? (w8d) g2 : null};
+                            u5g u5gVar = new u5g(w1, w8dVarArr, latitude, longitude, iArr2, connectionsManager, w42Var, str);
+                            if (w8dVarArr[0] == null) {
+                                s5e s5eVar = new s5e();
+                                s5eVar.username = str2;
+                                wo0 wo0Var = new wo0((Object) iArr2, (Object) w1, (Object) w8dVarArr, (Object) u5gVar, (Object) w42Var, (byte) 20);
                                 iArr = iArr2;
-                                iArr[0] = connectionsManager.sendRequest(n5eVar, new zo0((Object) iArr2, (Object) w1, (Object) s8dVarArr, (Object) y5gVar, (Object) j52Var, (byte) 19));
+                                iArr[0] = connectionsManager.sendRequest(s5eVar, wo0Var);
                             } else {
                                 iArr = iArr2;
-                                y5gVar.run();
+                                u5gVar.run();
                             }
-                            r3 = new d5g(iArr, connectionsManager);
+                            i2gVar = new i2g(iArr, connectionsManager, b2);
                         } else {
-                            j52Var.a(xei.b);
+                            w42Var.a(ofi.b);
+                            i2gVar = null;
                         }
-                        if (z8 && r3 != null) {
-                            bfVar.setOnCancelListener(new kt0(r3, (byte) 15));
+                        if (z9 && i2gVar != null) {
+                            bfVar.setOnCancelListener(new ht0(i2gVar, (byte) 15));
                             break;
                         }
                     }
@@ -220,7 +218,7 @@ public final /* synthetic */ class va implements yjf {
                 break;
             case 11:
                 va vaVar = (va) this.c;
-                boolean z9 = this.b;
+                boolean z10 = this.b;
                 if (!((Boolean) obj).booleanValue()) {
                     vaVar.a(null);
                     break;
@@ -231,7 +229,7 @@ public final /* synthetic */ class va implements yjf {
                     for (int size = providers.size() - 1; size >= 0; size--) {
                         location2 = locationManager.getLastKnownLocation(providers.get(size));
                         if (location2 != null) {
-                            if (location2 == null && z9) {
+                            if (location2 == null && z10) {
                                 if (locationManager.isProviderEnabled("gps")) {
                                     Context context = LaunchActivity.N1;
                                     if (context == null) {
@@ -240,22 +238,22 @@ public final /* synthetic */ class va implements yjf {
                                     if (context != null) {
                                         try {
                                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
-                                            int i = ave.F5;
-                                            alertDialog$Builder.l(R.raw.permission_request_location, 72, ave.v0(null, i, false), null);
+                                            int i = eve.F5;
+                                            alertDialog$Builder.l(R.raw.permission_request_location, 72, eve.v0(null, i, false), null);
                                             alertDialog$Builder.m(i, null);
-                                            alertDialog$Builder.a.X = rf6.M0(2131749189, null);
-                                            alertDialog$Builder.j(rf6.M0(2131751083, null), new oi(context, b));
-                                            alertDialog$Builder.g(rf6.M0(2131752532, null), null);
+                                            alertDialog$Builder.a.X = md6.M0(2131749189, null);
+                                            alertDialog$Builder.j(md6.M0(2131751083, null), new pi(context, b));
+                                            alertDialog$Builder.g(md6.M0(2131752532, null), null);
                                             alertDialog$Builder.o();
                                         } catch (Exception e) {
-                                            qe4.g(e, true);
+                                            xc4.g(e, true);
                                         }
                                     }
                                 } else {
                                     try {
-                                        final yjf[] yjfVarArr = {vaVar};
+                                        final xjf[] xjfVarArr = {vaVar};
                                         final LocationListener[] locationListenerArr = {null};
-                                        LocationListener locationListener = new LocationListener() { // from class: z5g
+                                        LocationListener locationListener = new LocationListener() { // from class: v5g
                                             @Override // android.location.LocationListener
                                             public final void onLocationChanged(Location location3) {
                                                 LocationListener[] locationListenerArr2 = locationListenerArr;
@@ -264,11 +262,11 @@ public final /* synthetic */ class va implements yjf {
                                                     locationManager.removeUpdates(locationListener2);
                                                     locationListenerArr2[0] = null;
                                                 }
-                                                yjf[] yjfVarArr2 = yjfVarArr;
-                                                yjf yjfVar2 = yjfVarArr2[0];
-                                                if (yjfVar2 != null) {
-                                                    yjfVar2.a(location3);
-                                                    yjfVarArr2[0] = null;
+                                                xjf[] xjfVarArr2 = xjfVarArr;
+                                                xjf xjfVar2 = xjfVarArr2[0];
+                                                if (xjfVar2 != null) {
+                                                    xjfVar2.a(location3);
+                                                    xjfVarArr2[0] = null;
                                                 }
                                             }
                                         };
@@ -276,7 +274,7 @@ public final /* synthetic */ class va implements yjf {
                                         locationManager.requestLocationUpdates("gps", 1L, 0.0f, locationListener);
                                         break;
                                     } catch (Exception e2) {
-                                        qe4.g(e2, true);
+                                        xc4.g(e2, true);
                                         vaVar.a(null);
                                         return;
                                     }
@@ -293,9 +291,9 @@ public final /* synthetic */ class va implements yjf {
                     vaVar.a(location2);
                 }
             default:
-                n6g n6gVar = (n6g) this.c;
-                n6gVar.getMessagesController().m((String) obj, this.b);
-                n6gVar.a.j3.O(true);
+                j6g j6gVar = (j6g) this.c;
+                j6gVar.getMessagesController().m((String) obj, this.b);
+                j6gVar.a.j3.O(true);
                 break;
         }
     }

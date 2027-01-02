@@ -1,115 +1,108 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.GradientDrawable;
-import android.text.Editable;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import java.util.ArrayList;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.graphics.Paint;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final class z2g extends EditTextBoldCursor {
-    public final un Q1;
-    public final un R1;
-    public float S1;
-    public float T1;
-    public final /* synthetic */ d3g U1;
+public final class z2g {
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final boolean f;
+    public final long g;
+    public final /* synthetic */ a3g h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z2g(d3g d3gVar, Context context) {
-        super(context);
-        this.U1 = d3gVar;
-        this.Q1 = new un(180L, this, t43.h);
-        this.R1 = new un(320L, this, d3g.W);
-        this.S1 = 1.0f;
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor
-    public final void n(Canvas canvas, GradientDrawable gradientDrawable) {
-        gradientDrawable.setCornerRadius(pm.O(1.5f));
-        int lineBaseline = getLayout().getLineBaseline(0);
-        Rect bounds = gradientDrawable.getBounds();
-        float f = lineBaseline;
-        int round = Math.round(((bounds.top - lineBaseline) * this.S1) + f);
-        int round2 = Math.round(((bounds.bottom - lineBaseline) * this.S1) + f);
-        int i = bounds.left;
-        int width = bounds.width();
-        if (this.T1 > 0.0f) {
-            float f2 = i;
-            i = Math.round((((((((getWidth() + getScrollX()) - getCompoundPaddingLeft()) - getCompoundPaddingRight()) - getPaint().measureText("0")) - width) - f2) * this.T1) + f2);
+    public z2g(a3g a3gVar, z2g z2gVar, float f, boolean z) {
+        float A;
+        this.h = a3gVar;
+        this.f = z;
+        this.b = f;
+        this.a = z2gVar != null ? z2gVar.a : f;
+        this.g = (z2gVar == null || z) ? SystemClock.uptimeMillis() : z2gVar.g;
+        float f2 = 0.0f;
+        float a = (z2gVar == null || !z) ? 0.0f : z2gVar.a();
+        if (z2gVar != null) {
+            float f3 = z2gVar.c;
+            f2 = vd4.A(1.0f, f3, a, f3);
         }
-        gradientDrawable.setBounds(i, round, width + i, round2);
-        gradientDrawable.draw(canvas);
+        this.c = f2;
+        if (z2gVar == null) {
+            A = a3gVar.S;
+        } else {
+            float f4 = z2gVar.d;
+            A = vd4.A(1.0f, f4, a, f4);
+        }
+        this.d = A;
+        this.e = z2gVar == null ? (-pm.O(44.0f)) * 0.1f : z2gVar.e * (1.0f - a);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0082  */
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, bw3, android.widget.TextView, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onDraw(Canvas canvas) {
-        float lineLeft;
-        int size;
-        Editable text = getText();
-        int max = Math.max(TextUtils.indexOf((CharSequence) text, '.'), TextUtils.indexOf((CharSequence) text, ','));
-        int i = 0;
-        this.S1 = this.Q1.f(false, (max < 0 || getSelectionStart() <= max) ? 1.0f : 0.6363636f);
-        this.T1 = this.R1.e(length() == 0);
-        super.onDraw(canvas);
-        d3g d3gVar = this.U1;
-        if (d3gVar.M >= 1.0f) {
+    public final float a() {
+        if (this.h.M >= 1.0f) {
+            return 1.0f;
+        }
+        return a3g.W.getInterpolation(Math.min(1.0f, (SystemClock.uptimeMillis() - this.g) / 320.0f));
+    }
+
+    public final void b(Canvas canvas, Paint paint, String str, float f, int i) {
+        float a = a();
+        boolean z = this.f;
+        float f2 = z ? 0.0f : 1.0f;
+        float f3 = this.c;
+        float A = vd4.A(f2, f3, a, f3);
+        if (A <= 0.0f) {
             return;
         }
-        TextPaint paint = getPaint();
-        float textSize = paint.getTextSize();
-        float compoundPaddingLeft = getCompoundPaddingLeft();
-        if (length() != 0) {
-            if (getLayout() != null) {
-                lineLeft = getLayout().getLineLeft(0);
-            }
-            float f = compoundPaddingLeft;
-            int baseline = getBaseline();
-            ArrayList arrayList = d3gVar.P;
-            size = arrayList.size();
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                b3g b3gVar = (b3g) obj;
-                paint.setTextSize(b3gVar.b ? (28.0f * textSize) / 44.0f : textSize);
-                b3gVar.c.b(canvas, paint, b3gVar.a, f, baseline);
-            }
-            paint.setTextSize(textSize);
-        }
-        lineLeft = getScrollX() + d3gVar.R;
-        compoundPaddingLeft += lineLeft;
-        float f2 = compoundPaddingLeft;
-        int baseline2 = getBaseline();
-        ArrayList arrayList2 = d3gVar.P;
-        size = arrayList2.size();
-        while (i < size) {
-        }
-        paint.setTextSize(textSize);
+        int alpha = paint.getAlpha();
+        float measureText = paint.measureText(str);
+        canvas.save();
+        float d = d() + f;
+        float f4 = i;
+        float f5 = this.e;
+        canvas.translate(d, vd4.A(z ? pm.O(44.0f) * 0.1f : 0.0f, f5, a, f4 + f5));
+        float f6 = z ? this.h.S : 1.0f;
+        float f7 = this.d;
+        float A2 = vd4.A(f6, f7, a, f7);
+        canvas.scale(A2, A2, measureText / 2.0f, (paint.descent() + paint.ascent()) / 2.0f);
+        paint.setAlpha(Math.round(alpha * A));
+        canvas.drawText(str, 0.0f, 0.0f, paint);
+        paint.setAlpha(alpha);
+        canvas.restore();
     }
 
-    @Override // bw3, android.widget.TextView
-    public final void onSelectionChanged(int i, int i2) {
-        super.onSelectionChanged(i, i2);
-        if (i != i2) {
-            this.U1.b();
-        }
+    public final z2g c() {
+        a3g a3gVar = this.h;
+        return a3gVar.M >= 1.0f ? new z2g(a3gVar, d()) : new z2g(a3gVar, d(), this);
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getActionMasked() == 0) {
-            this.U1.b();
-            this.R1.a(length() == 0);
-        }
-        return super.onTouchEvent(motionEvent);
+    public final float d() {
+        float f = this.b;
+        float f2 = this.a;
+        return (a3g.W.getInterpolation(this.h.M) * (f - f2)) + f2;
+    }
+
+    public z2g(a3g a3gVar, float f) {
+        this.h = a3gVar;
+        this.f = false;
+        this.b = f;
+        this.a = f;
+        this.c = 1.0f;
+        this.d = 1.0f;
+        this.e = 0.0f;
+        this.g = SystemClock.uptimeMillis();
+    }
+
+    public z2g(a3g a3gVar, float f, z2g z2gVar) {
+        this.h = a3gVar;
+        this.f = z2gVar.f;
+        this.b = f;
+        this.a = f;
+        this.c = z2gVar.c;
+        this.d = z2gVar.d;
+        this.e = z2gVar.e;
+        this.g = z2gVar.g;
     }
 }

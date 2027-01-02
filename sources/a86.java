@@ -1,79 +1,113 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-import sun.misc.Unsafe;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class a86 extends xx2 implements qf3 {
-    public static final /* synthetic */ AtomicIntegerFieldUpdater n = AtomicIntegerFieldUpdater.newUpdater(a86.class, "runningWorkers$volatile");
-    public static final /* synthetic */ long r = jy.a.objectFieldOffset(a86.class.getDeclaredField("runningWorkers$volatile"));
-    public final /* synthetic */ qf3 c;
-    public final xx2 d;
-    public final int e;
-    public final wh6 f;
-    public final Object h;
-    private volatile /* synthetic */ int runningWorkers$volatile;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class a86 extends y34 {
+    public final p76 v0;
+    public int w0;
+    public int x0;
+    public boolean y0;
+    public o76 z0;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public a86(xx2 xx2Var, int i) {
-        qf3 qf3Var = xx2Var instanceof qf3 ? (qf3) xx2Var : null;
-        this.c = qf3Var == null ? cc3.a : qf3Var;
-        this.d = xx2Var;
-        this.e = i;
-        this.f = new wh6();
-        this.h = new Object();
+    public a86(Context context, PointF pointF, int i, o76 o76Var, float f, int i2) {
+        super(context, pointF);
+        p76 p76Var = new p76(context, f);
+        this.v0 = p76Var;
+        p76Var.setMaxWidth(i2);
+        this.z0 = o76Var;
+        p76Var.b(i, o76Var, false);
+        m();
+        this.x0 = 3;
+        p76Var.c(3, this.w0);
+        addView(p76Var, f2i.e(-2, -2, 51));
+        setClipChildren(false);
+        setClipToPadding(false);
+        k();
     }
 
-    @Override // qf3
-    public final er3 a(long j, rze rzeVar, ux2 ux2Var) {
-        return this.c.a(j, rzeVar, ux2Var);
+    @Override // y34
+    public final x34 a() {
+        return new z76(this, getContext());
     }
 
-    @Override // qf3
-    public final void b(long j, xb1 xb1Var) {
-        this.c.b(j, xb1Var);
+    public int getColor() {
+        return this.w0;
     }
 
-    @Override // xx2
-    public final void d(ux2 ux2Var, Runnable runnable) {
-        this.f.a(runnable);
-        AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = n;
-        Unsafe unsafe = jy.a;
-        long j = r;
-        if (unsafe.getIntVolatile(this, j) < this.e) {
-            synchronized (this.h) {
-                if (unsafe.getIntVolatile(this, j) >= this.e) {
-                    return;
-                }
-                atomicIntegerFieldUpdater.incrementAndGet(this);
-                Runnable i = i();
-                if (i != null) {
-                    this.d.d(this, new hzg(this, i, false, (byte) 6));
-                }
-            }
+    @Override // y34
+    public float getMaxScale() {
+        return 1.5f;
+    }
+
+    public int getNextType() {
+        int i = this.x0 + 1;
+        return i == 4 ? !this.y0 ? 1 : 0 : i;
+    }
+
+    @Override // y34
+    public z69 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new z69();
         }
+        float scaleX = viewGroup.getScaleX();
+        float M = (pm.M(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
+        float M2 = (pm.M(64.0f) / scaleX) + (getScale() * getMeasuredHeight());
+        float e = dja.e(M, 2.0f, getPositionX(), scaleX);
+        return new z69(e, dja.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
     }
 
-    public final Runnable i() {
-        while (true) {
-            Runnable runnable = (Runnable) this.f.d();
-            if (runnable != null) {
-                return runnable;
-            }
-            synchronized (this.h) {
-                AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = n;
-                atomicIntegerFieldUpdater.decrementAndGet(this);
-                if (this.f.c() == 0) {
-                    return null;
-                }
-                atomicIntegerFieldUpdater.incrementAndGet(this);
-            }
-        }
+    @Override // y34
+    public float getStickyPaddingBottom() {
+        return this.v0.h;
     }
 
-    @Override // xx2
-    public final String toString() {
-        return this.d + ".limitedParallelism(" + this.e + ')';
+    @Override // y34
+    public float getStickyPaddingLeft() {
+        return this.v0.f;
+    }
+
+    @Override // y34
+    public float getStickyPaddingRight() {
+        return this.v0.f;
+    }
+
+    @Override // y34
+    public float getStickyPaddingTop() {
+        return this.v0.h;
+    }
+
+    public int getType() {
+        return this.x0;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        k();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        k();
+    }
+
+    public void setColor(int i) {
+        this.y0 = true;
+        this.w0 = i;
+    }
+
+    public void setMaxWidth(int i) {
+        this.v0.setMaxWidth(i);
+    }
+
+    public void setType(int i) {
+        this.x0 = i;
+        this.v0.c(i, this.w0);
     }
 }

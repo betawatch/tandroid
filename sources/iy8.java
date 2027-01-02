@@ -1,70 +1,107 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.os.Build;
-import org.telegram.tgnet.TLRPC;
+import java.util.AbstractList;
+import java.util.Arrays;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class iy8 {
-    public static final int[][] c = {new int[]{0, 64}, new int[]{66, 32}, new int[]{100, 16}};
-    public final en a;
-    public Bitmap b;
+public final class iy8 extends u3 implements RandomAccess {
+    public static final iy8 d = new iy8(new Object[0], 0, false);
+    public Object[] b;
+    public int c;
 
-    public iy8(int i, TLRPC.Document document) {
-        this.a = en.l(i, 13, document);
+    public iy8(Object[] objArr, int i, boolean z) {
+        this.a = z;
+        this.b = objArr;
+        this.c = i;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0031, code lost:
-    
-        if (r0 == null) goto L24;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Bitmap a() {
-        Bitmap.Config config;
-        Bitmap bitmap = this.b;
-        if (bitmap != null) {
-            return bitmap;
+    @Override // java.util.AbstractList, java.util.List
+    public final void add(int i, Object obj) {
+        int i2;
+        c();
+        if (i < 0 || i > (i2 = this.c)) {
+            ld6.h(this.c, dja.m(i, "Index:", ", Size:"));
+            return;
         }
-        vm vmVar = this.a.k;
-        Bitmap m = vmVar == null ? null : vmVar.m();
-        if (m != null && !m.isRecycled()) {
-            if (Build.VERSION.SDK_INT >= 26) {
-                Bitmap.Config config2 = m.getConfig();
-                config = Bitmap.Config.HARDWARE;
-                if (config2 == config) {
-                    m = m.copy(Bitmap.Config.ARGB_8888, false);
-                }
-            }
-            Bitmap createBitmap = Bitmap.createBitmap(ws7.C1, 64, Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(createBitmap);
-            Paint paint = new Paint(2);
-            paint.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            Rect rect = new Rect(0, 0, m.getWidth(), m.getHeight());
-            Rect rect2 = new Rect();
-            for (int i = 0; i < 3; i++) {
-                int[] iArr = c[i];
-                int i2 = iArr[0];
-                int i3 = iArr[1];
-                rect2.set(i2, 0, i2 + i3, i3);
-                canvas.drawBitmap(m, rect, rect2, paint);
-                int i4 = iArr[0];
-                int i5 = iArr[1];
-                m = Bitmap.createBitmap(createBitmap, i4, 0, i5, i5);
-                int i6 = iArr[1];
-                rect.set(0, 0, i6, i6);
-                paint.setColorFilter(null);
-            }
-            this.b = createBitmap;
-            return createBitmap;
+        Object[] objArr = this.b;
+        if (i2 < objArr.length) {
+            System.arraycopy(objArr, i, objArr, i + 1, i2 - i);
+        } else {
+            Object[] objArr2 = new Object[s98.f(i2, 3, 2, 1)];
+            System.arraycopy(objArr, 0, objArr2, 0, i);
+            System.arraycopy(this.b, i, objArr2, i + 1, this.c - i);
+            this.b = objArr2;
         }
+        this.b[i] = obj;
+        this.c++;
+        ((AbstractList) this).modCount++;
+    }
+
+    public final void g(int i) {
+        if (i < 0 || i >= this.c) {
+            ld6.h(this.c, dja.m(i, "Index:", ", Size:"));
+        }
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object get(int i) {
+        g(i);
+        return this.b[i];
+    }
+
+    public final iy8 h(int i) {
+        if (i >= this.c) {
+            return new iy8(Arrays.copyOf(this.b, i), this.c, true);
+        }
+        r28.d();
         return null;
+    }
+
+    @Override // u3, java.util.AbstractList, java.util.List
+    public final Object remove(int i) {
+        c();
+        g(i);
+        Object[] objArr = this.b;
+        Object obj = objArr[i];
+        if (i < this.c - 1) {
+            System.arraycopy(objArr, i + 1, objArr, i, (r2 - i) - 1);
+        }
+        this.c--;
+        ((AbstractList) this).modCount++;
+        return obj;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object set(int i, Object obj) {
+        c();
+        g(i);
+        Object[] objArr = this.b;
+        Object obj2 = objArr[i];
+        objArr[i] = obj;
+        ((AbstractList) this).modCount++;
+        return obj2;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c;
+    }
+
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean add(Object obj) {
+        c();
+        int i = this.c;
+        Object[] objArr = this.b;
+        if (i == objArr.length) {
+            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
+            this.b = objArr;
+        }
+        int i2 = this.c;
+        this.c = i2 + 1;
+        objArr[i2] = obj;
+        ((AbstractList) this).modCount++;
+        return true;
     }
 }

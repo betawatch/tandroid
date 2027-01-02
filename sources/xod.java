@@ -1,15 +1,31 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class xod extends TLObject {
-    public int date;
-    public ywb file;
+public final class xod extends wod {
+    public long hash;
+    public ArrayList<atc> tags = new ArrayList<>();
 
-    public static xod a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (xod) TLObject.TLdeserialize("messages.SentEncryptedMessage", i != -1802240206 ? i != 1443858741 ? null : new yod((byte) 1) : new yod((byte) 0), inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.savedReactionTags";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.tags = Vector.deserialize(inputSerializedData, new kmd((byte) 6), z);
+        this.hash = inputSerializedData.readInt64(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(844731658);
+        Vector.serialize(outputSerializedData, this.tags);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

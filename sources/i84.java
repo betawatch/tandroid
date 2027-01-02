@@ -1,23 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.util.Arrays;
+import java.util.List;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class i84 {
-    public final /* synthetic */ o84 a;
+    public final int a;
+    public final List b;
+    public final List c;
 
-    public i84(o84 o84Var) {
-        this.a = o84Var;
-    }
-
-    public final void a() {
-        o84 o84Var = this.a;
-        if (!o84Var.P) {
-            if (o84Var.X) {
-                o84Var.W.getClass();
-            } else if (!o84Var.n0) {
-                return;
-            }
-        }
-        o84Var.h.j(2);
+    public i84(int i, l06[] l06VarArr, kci[] kciVarArr) {
+        this.a = i;
+        this.b = Arrays.asList(l06VarArr);
+        this.c = Arrays.asList(kciVarArr);
     }
 }

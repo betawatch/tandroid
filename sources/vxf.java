@@ -1,25 +1,45 @@
 // default package
 
-import java.util.Arrays;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class vxf implements lp {
-    public final byte a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class vxf implements gt3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ byf b;
 
-    public vxf(u10 u10Var) {
-        this.a = u10Var.a;
+    public /* synthetic */ vxf(byf byfVar, byte b) {
+        this.a = b;
+        this.b = byfVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof vxf) || !t5i.a(Integer.valueOf(this.a), Integer.valueOf(((vxf) obj).a)) || !t5i.a(1, 1) || !t5i.a(null, null)) {
-            return false;
+    @Override // gt3
+    public final void a(eoa eoaVar, float f, float f2) {
+        byte b = this.a;
+        byf byfVar = this.b;
+        switch (b) {
+            case 0:
+                byfVar.C = f;
+                byfVar.a.invalidate();
+                break;
+            case 1:
+                byfVar.c0 = f;
+                pf2 pf2Var = byfVar.a;
+                pf2Var.invalidate();
+                if (pf2Var.getParent() instanceof View) {
+                    ((View) pf2Var.getParent()).invalidate();
+                    break;
+                }
+                break;
+            default:
+                byfVar.a0 = f;
+                pf2 pf2Var2 = byfVar.a;
+                pf2Var2.invalidate();
+                if (pf2Var2.getParent() instanceof View) {
+                    ((View) pf2Var2.getParent()).invalidate();
+                    break;
+                }
+                break;
         }
-        Boolean bool = Boolean.TRUE;
-        return t5i.a(bool, bool);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), 1, null, Boolean.TRUE});
     }
 }

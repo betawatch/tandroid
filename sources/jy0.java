@@ -1,54 +1,57 @@
 // default package
 
-import android.content.Context;
-import android.content.res.Configuration;
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class jy0 extends qy0 {
-    public final /* synthetic */ sy0 L;
+public final /* synthetic */ class jy0 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ly0 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jy0(sy0 sy0Var, Context context) {
-        super(sy0Var, context);
-        this.L = sy0Var;
+    public /* synthetic */ jy0(ly0 ly0Var, byte b) {
+        this.a = b;
+        this.b = ly0Var;
     }
 
-    @Override // qy0, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        this.L.T(canvas);
-    }
-
-    @Override // qy0, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        try {
-            return super.drawChild(canvas, view, j);
-        } catch (Exception e) {
-            qe4.g(e, true);
-            return true;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ly0 ly0Var = this.b;
+        switch (b) {
+            case 0:
+                ny0 ny0Var = ly0Var.K;
+                ny0Var.b.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ny0Var.b0();
+                ny0Var.k0(ny0Var.b.getTranslationY());
+                ly0Var.invalidate();
+                break;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ly0Var.H = floatValue;
+                ny0 ny0Var2 = ly0Var.K;
+                ny0Var2.b.setTranslationX(floatValue);
+                ny0Var2.c.invalidate();
+                break;
+            case 2:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ly0Var.H = floatValue2;
+                ny0 ny0Var3 = ly0Var.K;
+                ny0Var3.b.setTranslationX(floatValue2);
+                ny0Var3.c.invalidate();
+                break;
+            case 3:
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ny0 ny0Var4 = ly0Var.K;
+                ny0Var4.b0.setAlpha(ny0Var4.q0 ? (int) (ny0Var4.r0 * floatValue3) : 0);
+                break;
+            default:
+                ny0 ny0Var5 = ly0Var.K;
+                ey0 ey0Var = ny0Var5.c;
+                if (ey0Var != null) {
+                    ey0Var.invalidate();
+                }
+                ny0Var5.b0();
+                break;
         }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        setTag(R.id.bulletin_delegate_tag, new pz(this, (byte) 3));
-    }
-
-    @Override // android.view.View
-    public final void onConfigurationChanged(Configuration configuration) {
-        sy0 sy0Var = this.L;
-        sy0Var.f = null;
-        sy0Var.c.requestApplyInsets();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        setTag(R.id.bulletin_delegate_tag, null);
     }
 }

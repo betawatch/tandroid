@@ -1,34 +1,69 @@
 // default package
 
-import android.graphics.RectF;
-import java.util.function.IntSupplier;
-import org.telegram.ui.ProfileActivity;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.os.Build;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class av8 implements IntSupplier {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ss7 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class av8 {
+    public static final int[][] c = {new int[]{0, 64}, new int[]{66, 32}, new int[]{100, 16}};
+    public final en a;
+    public Bitmap b;
 
-    public /* synthetic */ av8(ss7 ss7Var, byte b) {
-        this.a = b;
-        this.b = ss7Var;
+    public av8(int i, dsb dsbVar) {
+        this.a = en.l(i, 13, dsbVar);
     }
 
-    @Override // java.util.function.IntSupplier
-    public final int getAsInt() {
-        byte b = this.a;
-        ss7 ss7Var = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = ProfileActivity.o7;
-                jx8 jx8Var = ((ProfileActivity) ss7Var).g1;
-                if (jx8Var == null || !jx8Var.c) {
-                    return 0;
-                }
-                return jx8Var.f;
-            default:
-                return en2.f(((ev9) ss7Var).X, -1290001879, 1375731712);
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x0031, code lost:
+    
+        if (r0 == null) goto L24;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Bitmap a() {
+        Bitmap.Config config;
+        Bitmap bitmap = this.b;
+        if (bitmap != null) {
+            return bitmap;
         }
+        vm vmVar = this.a.k;
+        Bitmap m = vmVar == null ? null : vmVar.m();
+        if (m != null && !m.isRecycled()) {
+            if (Build.VERSION.SDK_INT >= 26) {
+                Bitmap.Config config2 = m.getConfig();
+                config = Bitmap.Config.HARDWARE;
+                if (config2 == config) {
+                    m = m.copy(Bitmap.Config.ARGB_8888, false);
+                }
+            }
+            Bitmap createBitmap = Bitmap.createBitmap(jq7.C1, 64, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(createBitmap);
+            Paint paint = new Paint(2);
+            paint.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            Rect rect = new Rect(0, 0, m.getWidth(), m.getHeight());
+            Rect rect2 = new Rect();
+            for (int i = 0; i < 3; i++) {
+                int[] iArr = c[i];
+                int i2 = iArr[0];
+                int i3 = iArr[1];
+                rect2.set(i2, 0, i2 + i3, i3);
+                canvas.drawBitmap(m, rect, rect2, paint);
+                int i4 = iArr[0];
+                int i5 = iArr[1];
+                m = Bitmap.createBitmap(createBitmap, i4, 0, i5, i5);
+                int i6 = iArr[1];
+                rect.set(0, 0, i6, i6);
+                paint.setColorFilter(null);
+            }
+            this.b = createBitmap;
+            return createBitmap;
+        }
+        return null;
     }
 }

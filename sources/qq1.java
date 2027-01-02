@@ -1,46 +1,100 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class qq1 implements Runnable {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ c99 e;
-    public final /* synthetic */ float f;
-    public final /* synthetic */ float h;
-    public final /* synthetic */ p99 n;
-    public final /* synthetic */ z77 r;
-    public final /* synthetic */ wu1 s;
+import android.content.Context;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.tgnet.TLObject;
 
-    public qq1(wu1 wu1Var, boolean z, boolean z2, int i, boolean z3, c99 c99Var, float f, float f2, p99 p99Var, z77 z77Var) {
-        this.s = wu1Var;
-        this.a = z;
-        this.b = z2;
-        this.c = i;
-        this.d = z3;
-        this.e = c99Var;
-        this.f = f;
-        this.h = f2;
-        this.n = p99Var;
-        this.r = z77Var;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class qq1 extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ku1 b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ qq1(ku1 ku1Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = ku1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        if (this.a) {
-            return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        switch (this.a) {
+            case 0:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
+                    this.b.T5(true);
+                }
+                return super.dispatchKeyEvent(keyEvent);
+            default:
+                return super.dispatchKeyEvent(keyEvent);
         }
-        wu1 wu1Var = this.s;
-        if (wu1Var.sd != null) {
-            wu1Var.sd = null;
-            if (this.b) {
-                wu1Var.G6(new pq1(this, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 0));
-            } else {
-                wu1Var.G6(new xi1(this, this.r, (byte) 21));
-            }
-            wu1Var.T5(true);
+    }
+
+    @Override // android.view.ViewGroup
+    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 2:
+                ku1 ku1Var = this.b;
+                if (view == ku1Var.n3) {
+                    ImageView imageView = ku1Var.l3;
+                    int i5 = (imageView == null || imageView.getVisibility() == 8) ? 18 : 66;
+                    ImageView imageView2 = ku1Var.m3;
+                    if (imageView2 != null && imageView2.getVisibility() != 8) {
+                        i5 += 48;
+                    }
+                    ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).leftMargin = pm.M(i5);
+                }
+                super.measureChildWithMargins(view, i, i2, i3, i4);
+                break;
+            default:
+                super.measureChildWithMargins(view, i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                int min = Math.min(View.MeasureSpec.getSize(i2), pm.M(300.0f));
+                if (min == 0) {
+                    min = pm.M(300.0f);
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_31));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        switch (this.a) {
+            case 3:
+                super.setTranslationY(f);
+                this.b.q1.invalidate();
+                break;
+            default:
+                super.setTranslationY(f);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 1:
+                super.setVisibility(i);
+                this.b.Sd.s(2, i == 0, getMeasuredWidth() > 0);
+                break;
+            default:
+                super.setVisibility(i);
+                break;
         }
     }
 }

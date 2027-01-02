@@ -1,160 +1,79 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
+import android.animation.ValueAnimator;
 import android.graphics.RectF;
-import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class w08 {
-    public Paint a;
-    public Paint b;
-    public View c;
-    public rq1 d;
-    public long e;
-    public RectF f;
-    public float g;
-    public float h;
-    public float i;
-    private Path j;
-    public boolean k;
-    public boolean l;
+public final /* synthetic */ class w08 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a18 b;
+    public final /* synthetic */ wba c;
 
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x00e3, code lost:
-    
-        if (r27.k != r27.l) goto L20;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(Canvas canvas, int i) {
-        float f;
-        Paint paint = this.b;
-        View view = this.c;
-        RectF rectF = this.f;
-        Paint paint2 = this.a;
-        int M = pm.M(110.0f);
-        int M2 = pm.M(oia.l1 ? 78.0f : 72.0f);
-        float measuredWidth = ((view.getMeasuredWidth() + r2) * this.h) - dd8.x(62.0f, 3, M);
-        int i2 = M / 2;
-        paint2.setColor(ave.v0(null, ave.X5, false));
-        int i3 = M2 / 2;
-        float f2 = measuredWidth + i2;
-        canvas.drawRect(0.0f, i - i3, f2, i + i3 + 1, paint2);
-        paint2.setColor(-69120);
-        float f3 = M + measuredWidth;
-        rectF.set(measuredWidth, i - i2, f3, r14 + M);
-        float f4 = this.g;
-        int g = (int) (f4 < 0.5f ? loa.g(f4, 0.5f, 1.0f, 35.0f) : ((f4 - 0.5f) * 35.0f) / 0.5f);
-        float f5 = g;
-        float f6 = 360 - (g << 1);
-        canvas.drawArc(rectF, f5, f6, true, paint);
-        canvas.drawArc(rectF, f5, f6, true, paint2);
-        int i4 = -16777216;
-        paint2.setColor(-16777216);
-        float f7 = 8.0f;
-        canvas.drawCircle(f2 - pm.M(8.0f), (M / 4) + r14, pm.M(8.0f), paint2);
-        canvas.save();
-        float f8 = 20.0f;
-        canvas.translate(f3 + pm.M(20.0f), i - pm.M(25.0f));
-        int i5 = 0;
-        for (int i6 = 3; i5 < i6; i6 = 3) {
-            Path path = this.j;
-            float f9 = f7;
-            if (path != null) {
-                f = f8;
-            } else {
-                f = f8;
-                path = new Path();
-                this.j = path;
-            }
-            path.reset();
-            boolean z = this.k;
-            this.l = z;
-            Path path2 = this.j;
-            if (z) {
-                path2.moveTo(0.0f, pm.M(50.0f));
-                this.j.lineTo(0.0f, pm.M(24.0f));
-                rectF.set(0.0f, 0.0f, pm.M(42.0f), pm.M(24.0f));
-                this.j.arcTo(rectF, 180.0f, 180.0f, false);
-                this.j.lineTo(pm.M(42.0f), pm.M(50.0f));
-                this.j.lineTo(pm.M(35.0f), pm.M(43.0f));
-                this.j.lineTo(pm.M(28.0f), pm.M(50.0f));
-                this.j.lineTo(pm.M(21.0f), pm.M(43.0f));
-                this.j.lineTo(pm.M(14.0f), pm.M(50.0f));
-                this.j.lineTo(pm.M(7.0f), pm.M(43.0f));
-            } else {
-                path2.moveTo(0.0f, pm.M(43.0f));
-                this.j.lineTo(0.0f, pm.M(24.0f));
-                rectF.set(0.0f, 0.0f, pm.M(42.0f), pm.M(24.0f));
-                this.j.arcTo(rectF, 180.0f, 180.0f, false);
-                this.j.lineTo(pm.M(42.0f), pm.M(43.0f));
-                this.j.lineTo(pm.M(35.0f), pm.M(50.0f));
-                this.j.lineTo(pm.M(28.0f), pm.M(43.0f));
-                this.j.lineTo(pm.M(21.0f), pm.M(50.0f));
-                this.j.lineTo(pm.M(14.0f), pm.M(43.0f));
-                this.j.lineTo(pm.M(7.0f), pm.M(50.0f));
-            }
-            this.j.close();
-            canvas.drawPath(this.j, paint);
-            if (i5 == 0) {
-                paint2.setColor(-90112);
-            } else if (i5 == 1) {
-                paint2.setColor(-85326);
-            } else {
-                paint2.setColor(-16720161);
-            }
-            canvas.drawPath(this.j, paint2);
-            paint2.setColor(-1);
-            rectF.set(pm.M(f9), pm.M(14.0f), pm.M(f), pm.M(28.0f));
-            canvas.drawOval(rectF, paint2);
-            rectF.set(pm.M(24.0f), pm.M(14.0f), pm.M(36.0f), pm.M(28.0f));
-            canvas.drawOval(rectF, paint2);
-            paint2.setColor(i4);
-            rectF.set(pm.M(14.0f), pm.M(18.0f), pm.M(19.0f), pm.M(24.0f));
-            canvas.drawOval(rectF, paint2);
-            rectF.set(pm.M(30.0f), pm.M(18.0f), pm.M(35.0f), pm.M(24.0f));
-            canvas.drawOval(rectF, paint2);
-            canvas.translate(pm.M(62.0f), 0.0f);
-            i5++;
-            f7 = f9;
-            f8 = f;
-            i4 = -16777216;
+    public /* synthetic */ w08(a18 a18Var, wba wbaVar, byte b) {
+        this.a = b;
+        this.b = a18Var;
+        this.c = wbaVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        wba wbaVar = this.c;
+        a18 a18Var = this.b;
+        switch (b) {
+            case 0:
+                a18Var.c = wbaVar;
+                RectF rectF = a18Var.h;
+                if (rectF == null) {
+                    rectF = new RectF();
+                    a18Var.h = rectF;
+                }
+                a18Var.c.a(rectF);
+                i88 i88Var = a18Var.a;
+                if (i88Var != null) {
+                    i88Var.O();
+                    break;
+                }
+                break;
+            default:
+                if (wbaVar != null && a18Var.q == 0) {
+                    a18Var.q = due.b(a18Var.g);
+                }
+                byte b2 = 0;
+                if (a18Var.H == (wbaVar != null)) {
+                    if (wbaVar != a18Var.d) {
+                        a18Var.d = wbaVar;
+                        i88 i88Var2 = a18Var.a;
+                        if (i88Var2 != null) {
+                            i88Var2.O();
+                            break;
+                        }
+                    }
+                } else {
+                    a18Var.H = wbaVar != null;
+                    ValueAnimator valueAnimator = a18Var.K;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                        a18Var.K = null;
+                    }
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(a18Var.I, a18Var.H ? 1.0f : 0.0f);
+                    a18Var.K = ofFloat;
+                    ofFloat.addUpdateListener(new v08(a18Var, b2));
+                    a18Var.K.addListener(new z08(a18Var, b2));
+                    a18Var.K.setInterpolator(q33.h);
+                    a18Var.K.start();
+                    a18Var.d = wbaVar;
+                    i88 i88Var3 = a18Var.a;
+                    if (i88Var3 != null) {
+                        i88Var3.O();
+                    }
+                    if (a18Var.H) {
+                        yx0.y.a();
+                        break;
+                    }
+                }
+                break;
         }
-        canvas.restore();
-        if (this.h >= 1.0f) {
-            this.d.run();
-        }
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = currentTimeMillis - this.e;
-        this.e = currentTimeMillis;
-        if (j > 17) {
-            j = 17;
-        }
-        float f10 = this.g;
-        if (f10 >= 1.0f) {
-            this.g = 0.0f;
-            f10 = 0.0f;
-        }
-        float f11 = j;
-        float f12 = (f11 / 400.0f) + f10;
-        this.g = f12;
-        if (f12 > 1.0f) {
-            this.g = 1.0f;
-        }
-        float f13 = (f11 / 2000.0f) + this.h;
-        this.h = f13;
-        if (f13 > 1.0f) {
-            this.h = 1.0f;
-        }
-        float f14 = (f11 / 200.0f) + this.i;
-        this.i = f14;
-        if (f14 >= 1.0f) {
-            this.k = !this.k;
-            this.i = 0.0f;
-        }
-        view.invalidate();
     }
 }

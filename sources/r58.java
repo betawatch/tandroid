@@ -1,70 +1,14 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.view.MotionEvent;
+import android.webkit.WebView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r58 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x68 b;
-
-    public /* synthetic */ r58(x68 x68Var, byte b) {
-        this.a = b;
-        this.b = x68Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        ViewGroup viewGroup;
-        byte b = this.a;
-        int i = 0;
-        x68 x68Var = this.b;
-        switch (b) {
-            case 0:
-                ViewGroup[] viewGroupArr = x68Var.d0;
-                if (viewGroupArr == null || (viewGroup = viewGroupArr[0]) == null || viewGroup.getVisibility() != 0) {
-                    return;
-                }
-                x68Var.c0[0].requestFocus();
-                pm.J3(x68Var.c0[0]);
-                return;
-            case 1:
-                x68Var.presentFragment(x68Var.l1, true);
-                x68Var.l1 = null;
-                return;
-            case 2:
-                EditTextBoldCursor[] editTextBoldCursorArr = x68Var.e0;
-                if (editTextBoldCursorArr != null) {
-                    x68Var.T1(editTextBoldCursorArr[0]);
-                    return;
-                }
-                return;
-            case 3:
-                pm.J3(x68Var.c0[2]);
-                return;
-            case 4:
-                break;
-            case 5:
-                x68Var.I1();
-                return;
-            default:
-                x68Var.finishFragment();
-                return;
-        }
-        while (i < x68Var.g0.getChildCount()) {
-            View childAt = x68Var.g0.getChildAt(i);
-            if (childAt instanceof w68) {
-                x68Var.g0.removeView(childAt);
-                i--;
-            }
-            i++;
-        }
-        x68Var.I1();
-        x68Var.u1.clear();
-        x68Var.t1.clear();
-        x68Var.H.values.clear();
-        x68Var.c2();
+public final class r58 extends WebView {
+    @Override // android.webkit.WebView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        getParent().requestDisallowInterceptTouchEvent(true);
+        return super.onTouchEvent(motionEvent);
     }
 }

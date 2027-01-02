@@ -1,38 +1,29 @@
 // default package
 
-import android.app.Activity;
+import android.content.Context;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wif implements rjf {
-    public final /* synthetic */ Activity a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ wue c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ int e;
+public final class wif extends vhf {
+    public final ave f0;
+    public mm2 g0;
+    public boolean h0;
 
-    public /* synthetic */ wif(Activity activity, String str, wue wueVar, boolean z, int i) {
-        this.a = activity;
-        this.b = str;
-        this.c = wueVar;
-        this.d = z;
-        this.e = i;
+    public wif(Context context, ave aveVar) {
+        super(6, 0, aveVar, context, false, false);
+        this.f0 = aveVar;
+        this.c.setTextSize(14);
+        this.b.setTranslationY(-pm.O(0.33f));
+        this.c.setTranslationY(-pm.O(0.67f));
     }
 
-    @Override // rjf
-    public final void a(Object obj, Object obj2) {
-        gjd gjdVar = (gjd) obj;
-        jxb jxbVar = (jxb) obj2;
-        if (gjdVar == null) {
-            bjf.j(j41.Y(), jxbVar == null ? null : jxbVar.text);
+    @Override // vhf
+    public final void i(int i) {
+        mm2 mm2Var;
+        super.i(i);
+        if (!this.h0 || (mm2Var = this.g0) == null) {
             return;
         }
-        Activity activity = this.a;
-        String str = this.b;
-        wue wueVar = this.c;
-        jt4 b = ong.b(activity, str, gjdVar, wueVar);
-        if (this.d) {
-            bjf.g(activity, this.e, b, str, gjdVar, wueVar);
-        }
+        this.a.setImageDrawable(mm2Var);
     }
 }

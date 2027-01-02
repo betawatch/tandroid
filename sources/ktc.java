@@ -1,63 +1,44 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ktc extends ftc {
-    @Override // ftc, org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-1572865);
-        this.flags = readInt32;
-        this.name_hidden = TLObject.hasFlag(readInt32, 1);
-        this.unsaved = TLObject.hasFlag(this.flags, 32);
-        this.refunded = TLObject.hasFlag(this.flags, 512);
-        this.can_upgrade = TLObject.hasFlag(this.flags, 1024);
-        this.pinned_to_top = TLObject.hasFlag(this.flags, TLObject.FLAG_12);
-        this.upgrade_separate = TLObject.hasFlag(this.flags, 131072);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.from_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+public class ktc extends jtc {
+    public long access_hash;
+    public int date;
+    public int dc_id;
+    public byte[] file_hash;
+    public long id;
+    public byte[] secret;
+    public long size;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "secureFile";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
+        this.size = inputSerializedData.readInt64(z);
+        this.dc_id = inputSerializedData.readInt32(z);
         this.date = inputSerializedData.readInt32(z);
-        this.gift = fwc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.message = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.msg_id = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 2048)) {
-            this.saved_id = inputSerializedData.readInt64(z);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.convert_stars = inputSerializedData.readInt64(z);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.upgrade_stars = inputSerializedData.readInt64(z);
-        }
-        if (TLObject.hasFlag(this.flags, 128)) {
-            this.can_export_at = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 256)) {
-            this.transfer_stars = inputSerializedData.readInt64(z);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
-            this.can_transfer_at = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_14)) {
-            this.can_resell_at = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 32768)) {
-            this.collection_id = Vector.deserializeInt(inputSerializedData, z);
-        }
-        if (TLObject.hasFlag(this.flags, 65536)) {
-            this.prepaid_upgrade_hash = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 262144)) {
-            this.drop_original_details_stars = inputSerializedData.readInt64(z);
-        }
+        this.file_hash = inputSerializedData.readByteArray(z);
+        this.secret = inputSerializedData.readByteArray(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2097791614);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt64(this.access_hash);
+        outputSerializedData.writeInt64(this.size);
+        outputSerializedData.writeInt32(this.dc_id);
+        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeByteArray(this.file_hash);
+        outputSerializedData.writeByteArray(this.secret);
     }
 }

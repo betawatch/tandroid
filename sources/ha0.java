@@ -1,29 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ha0 extends oz2 {
-    public final ia0 a;
+public final class ha0 extends ny2 {
+    public final int a;
 
-    public ha0(ia0 ia0Var) {
-        this.a = ia0Var;
+    public ha0(int i) {
+        this.a = i;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof oz2)) {
-            return false;
+        if (obj instanceof ny2) {
+            if (this.a == ((ha0) ((ny2) obj)).a) {
+                return true;
+            }
         }
-        return this.a.equals(((ha0) ((oz2) obj)).a);
+        return false;
     }
 
     public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
+        return 1000003 ^ this.a;
     }
 
     public final String toString() {
-        return "ProfilingManagerInfo{profilingTrigger=" + this.a + "}";
+        return dja.k(new StringBuilder("ProfilingTrigger{trigger="), this.a, "}");
     }
 }

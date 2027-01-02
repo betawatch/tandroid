@@ -1,30 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class lba extends LinearLayout {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
+public final /* synthetic */ class lba implements xjf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ av0 b;
+    public final /* synthetic */ dsb c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lba(Context context, int i, int i2) {
-        super(context);
-        this.a = i;
-        this.b = i2;
+    public /* synthetic */ lba(av0 av0Var, dsb dsbVar, byte b) {
+        this.a = b;
+        this.b = av0Var;
+        this.c = dsbVar;
     }
 
-    @Override // android.view.View
-    public final int getSuggestedMinimumWidth() {
-        return pm.M(260.0f);
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), this.a), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), this.b), View.MeasureSpec.getMode(i2)));
+    @Override // xjf
+    public final void a(Object obj) {
+        byte b = this.a;
+        dsb dsbVar = this.c;
+        av0 av0Var = this.b;
+        String str = (String) obj;
+        switch (b) {
+            case 0:
+                av0Var.a(str, dsbVar);
+                break;
+            default:
+                av0Var.a(str, dsbVar);
+                break;
+        }
     }
 }

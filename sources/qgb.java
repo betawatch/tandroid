@@ -1,71 +1,43 @@
 // default package
 
-import android.os.SystemClock;
-import j$.util.Objects;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class qgb {
-    public final int a;
-    public Object b;
-    public int c;
-    public int d;
-    public long e;
-    public long f;
-    public boolean g;
-    public long h;
-    public final /* synthetic */ nb0 i;
-
-    public qgb(nb0 nb0Var, int i) {
-        this.i = nb0Var;
-        this.a = i;
-    }
-
-    public final void a() {
-        Object obj;
-        nb0 nb0Var = this.i;
-        zjb zjbVar = (zjb) nb0Var.f;
-        e84 e84Var = (e84) nb0Var.a;
-        if (e84Var.h() != 2 || !e84Var.s() || e84Var.v0() != 0) {
-            if (this.g) {
-                zjbVar.i(1);
-            }
-            this.g = false;
-            return;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class qgb extends jgb {
+    @Override // jgb, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-513);
+        this.flags = readInt32;
+        this.has_preview_medias = TLObject.hasFlag(readInt32, 64);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.user_id = inputSerializedData.readInt64(z);
         }
-        zye y0 = e84Var.y0();
-        Object l = y0.p() ? null : y0.l(e84Var.A());
-        int k0 = e84Var.k0();
-        int L = e84Var.L();
-        long b0 = e84Var.b0();
-        long max = Math.max(0L, e84Var.o() - Math.max(0L, b0 - e84Var.k()));
-        if (l != null && k0 == -1) {
-            b0 -= pjf.n0(y0.g(l, (wye) nb0Var.e).e);
+        byte b = 2;
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.description = inputSerializedData.readString(z);
         }
-        ((xjb) nb0Var.d).getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean z = this.g;
-        int i = this.a;
-        if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
-            obj = l;
-            if (b0 == this.e && max == this.f) {
-                if (elapsedRealtime - this.h >= i) {
-                    ((y74) nb0Var.c).a.w1(new n74(2, new tgb(1, i), 1003));
-                    return;
-                }
-                return;
-            }
-        } else {
-            obj = l;
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.description_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        this.g = true;
-        this.h = elapsedRealtime;
-        this.b = obj;
-        this.c = k0;
-        this.d = L;
-        this.e = b0;
-        this.f = max;
-        zjbVar.i(1);
-        zjbVar.k(1, i);
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.description_document = dsb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.commands = Vector.deserialize(inputSerializedData, new ffb(b), z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.menu_button = khb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 128)) {
+            this.privacy_policy_url = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            int readInt322 = inputSerializedData.readInt32(z);
+            this.app_settings = (cgb) TLObject.TLdeserialize("botAppSettings", -912582320 != readInt322 ? null : new cgb(), inputSerializedData, readInt322, z);
+        }
     }
 }

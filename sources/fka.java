@@ -1,62 +1,71 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class fka extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tla b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class fka extends eka {
+    public final bka H;
+    public final ph0 I;
+    public float J;
+    public float K;
+    public float L;
+    public View M;
+    public boolean N;
 
-    public /* synthetic */ fka(tla tlaVar, byte b) {
-        this.a = b;
-        this.b = tlaVar;
+    public fka(bka bkaVar, wh0 wh0Var, ave aveVar, ph0 ph0Var) {
+        super(bkaVar, wh0Var, aveVar);
+        this.H = bkaVar;
+        this.I = ph0Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        tla tlaVar = this.b;
-        switch (b) {
-            case 0:
-                tlaVar.C0 = null;
-                break;
-            default:
-                t7 t7Var = tlaVar.e0;
-                tlaVar.Y0 = null;
-                boolean z = tlaVar.b1;
-                wka[] wkaVarArr = tlaVar.b0;
-                if (z) {
-                    wkaVarArr[1].setVisibility(8);
-                    if (t7Var == null || tlaVar.q()) {
-                        tlaVar.f0 = tlaVar.X(0.0f);
-                        tlaVar.Q1(0.0f);
-                    } else {
-                        tlaVar.setSearchItemVisibility(tlaVar.z0() ? 8 : 4);
-                        tlaVar.f0 = 0.0f;
-                    }
-                    tlaVar.M1(false);
-                    tlaVar.o0 = (byte) 0;
-                } else {
-                    wka wkaVar = wkaVarArr[0];
-                    wkaVarArr[0] = wkaVarArr[1];
-                    wkaVarArr[1] = wkaVar;
-                    wkaVar.setVisibility(8);
-                    if (t7Var != null && tlaVar.o0 == 2) {
-                        tlaVar.setSearchItemVisibility(tlaVar.z0() ? 8 : 4);
-                    }
-                    tlaVar.o0 = (byte) 0;
-                    tlaVar.n1(1.0f, wkaVarArr[0].y);
-                    tlaVar.Z0();
-                    tlaVar.w1();
-                }
-                tlaVar.Z0 = false;
-                tlaVar.n1 = false;
-                tlaVar.m1 = false;
-                tlaVar.setHeaderEnabled(true);
-                tlaVar.z0.setEnabled(true);
-                break;
-        }
+    @Override // eka, o37
+    public final boolean c(t7 t7Var, RectF rectF) {
+        float width = this.M.getWidth() / 2.0f;
+        float M = pm.M(40.0f) / 2.0f;
+        float height = this.N ? 0.0f : this.M.getHeight() - pm.M(40.0f);
+        rectF.set(width - M, height, width + M, pm.M(40.0f) + height);
+        return true;
+    }
+
+    @Override // eka, o37
+    public final int getMenuExtraBelow() {
+        return -pm.M(46.0f);
+    }
+
+    @Override // eka, o37
+    public final int getMenuLiftedClipTop() {
+        return ((szf) this.I.b).Q0().intValue();
+    }
+
+    @Override // eka, o37
+    public final View getMenuLiftedView() {
+        return this.M;
+    }
+
+    @Override // eka, o37
+    public final int getMenuShiftY() {
+        return pm.M(46.0f);
+    }
+
+    @Override // eka, o37
+    public final View getMenuView() {
+        return null;
+    }
+
+    @Override // eka, o37
+    public final float j(RectF rectF) {
+        rectF.set(this.J, this.K, this.M.getWidth() - this.J, this.M.getHeight() - this.K);
+        return this.L;
+    }
+
+    @Override // eka, o37
+    public final boolean k() {
+        return this.N;
+    }
+
+    @Override // eka
+    public final void e(View view, boolean z) {
     }
 }

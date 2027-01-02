@@ -1,71 +1,32 @@
 // default package
 
-import android.graphics.Typeface;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class zc6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vt5 b;
+    public final /* synthetic */ id6 c;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class zc6 {
-    public int a;
-    public long b;
-    public int c;
-    public long d;
-    public int e;
-    public ArrayList f;
-
-    public final float a() {
-        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        int i = currentTime;
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            yc6 yc6Var = (yc6) obj;
-            if (yc6Var.g > 0) {
-                i = Math.min(i, yc6Var.d);
-                i2 = Math.max(i2, pj5.b(this.a, (int) yc6Var.g, 0) + yc6Var.d);
-            }
-        }
-        Typeface typeface = pm.a;
-        return (currentTime - i2) / (i - i2);
+    public /* synthetic */ zc6(vt5 vt5Var, id6 id6Var, byte b) {
+        this.a = b;
+        this.b = vt5Var;
+        this.c = id6Var;
     }
 
-    public final int b() {
-        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            yc6 yc6Var = (yc6) obj;
-            long j = yc6Var.g;
-            if (j > 0 && currentTime - yc6Var.d <= pj5.b(this.a, (int) j, 0)) {
-                i += (int) yc6Var.g;
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        id6 id6Var = this.c;
+        vt5 vt5Var = this.b;
+        switch (b) {
+            case 0:
+                vt5Var.run();
+                id6Var.a();
+                break;
+            default:
+                vt5Var.run();
+                id6Var.a();
+                break;
         }
-        this.d = Math.max(this.d, i);
-        return i;
-    }
-
-    public final void c() {
-        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            yc6 yc6Var = (yc6) obj;
-            if (yc6Var.g > 0) {
-                currentTime = Math.min(currentTime, yc6Var.d);
-            }
-        }
-        this.c = currentTime;
     }
 }

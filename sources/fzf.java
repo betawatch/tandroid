@@ -1,41 +1,37 @@
 // default package
 
 import android.content.Context;
-import android.widget.TextView;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final class fzf extends TextView {
-    public final tof a;
-    public final /* synthetic */ h85 b;
+public final class fzf extends e0g {
+    public final /* synthetic */ szf q0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fzf(Context context, h85 h85Var) {
+    public fzf(szf szfVar, Context context) {
         super(context);
-        this.b = h85Var;
-        this.a = new tof(this, (byte) 18);
+        this.q0 = szfVar;
     }
 
-    public final void a() {
-        tof tofVar = this.a;
-        removeCallbacks(tofVar);
-        int o = this.b.o();
-        setText(o > 0 ? rf6.a0(null, null, 2131742342, h85.c(o)) : rf6.M0(2131742341, null));
-        if (o <= 0 || !isAttachedToWindow()) {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, 0);
+        szf szfVar = this.q0;
+        if (szfVar.r <= 0 || getMeasuredHeight() <= szfVar.r) {
             return;
         }
-        postDelayed(tofVar, 1000L);
+        int paddingRight = getPaddingRight() + getPaddingLeft();
+        int paddingBottom = getPaddingBottom() + getPaddingTop();
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, szfVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), TLObject.FLAG_30), 0);
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        removeCallbacks(this.a);
-        super.onDetachedFromWindow();
+    @Override // e0g
+    public final void setStickerStyle(float[] fArr) {
+        super.setStickerStyle(fArr);
+        szf szfVar = this.q0;
+        szfVar.n1(szfVar.I0);
+        szfVar.o1(fArr);
     }
 }

@@ -1,143 +1,121 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
+import android.util.SparseArray;
 import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class pga {
-    public static final uq3 m = new uq3("ShapeDetector", true);
-    public static final double n = 176.7766952966369d;
-    public int a;
-    public ArrayList b;
-    public ArrayList c;
-    public boolean d;
-    public ol3 e;
-    public Context f;
-    public SharedPreferences g;
+    public boolean g;
     public boolean h;
-    public ArrayList i;
-    public AtomicBoolean j;
-    public AtomicBoolean k;
-    public lga l;
+    public int k;
+    public int m;
+    public int n;
+    public boolean o;
+    public int p;
+    public boolean r;
+    public boolean s;
+    public final ArrayList a = new ArrayList();
+    public final SparseArray[] b = {new SparseArray(), new SparseArray()};
+    public final ArrayList c = new ArrayList();
+    public final HashMap d = new HashMap();
+    public final ArrayList e = new ArrayList();
+    public final int[] f = {0, 0};
+    public final boolean[] i = {false, true};
+    public final int[] j = {0, 0};
+    public boolean l = true;
+    public byte q = 0;
+    public final r89 t = new r89();
 
-    public static f36 a(ArrayList arrayList) {
-        if (arrayList.size() <= 0) {
+    public final boolean a(n57 n57Var, int i, boolean z, boolean z2) {
+        SparseArray[] sparseArrayArr = this.b;
+        SparseArray sparseArray = sparseArrayArr[i];
+        int j1 = n57Var.j1();
+        String str = n57Var.Y;
+        if (sparseArray.indexOfKey(j1) >= 0) {
+            return false;
+        }
+        HashMap hashMap = this.d;
+        ArrayList arrayList = (ArrayList) hashMap.get(str);
+        if (arrayList == null) {
+            arrayList = new ArrayList();
+            hashMap.put(str, arrayList);
+            ArrayList arrayList2 = this.c;
+            if (z) {
+                arrayList2.add(0, str);
+            } else {
+                arrayList2.add(str);
+            }
+        }
+        ArrayList arrayList3 = this.a;
+        if (z) {
+            arrayList.add(0, n57Var);
+            arrayList3.add(0, n57Var);
+        } else {
+            arrayList.add(n57Var);
+            arrayList3.add(n57Var);
+        }
+        sparseArrayArr[i].put(n57Var.j1(), n57Var);
+        int[] iArr = this.j;
+        if (z2) {
+            iArr[i] = Math.max(n57Var.j1(), iArr[i]);
+            this.k = Math.min(n57Var.j1(), this.k);
+        } else if (n57Var.j1() > 0) {
+            iArr[i] = Math.min(n57Var.j1(), iArr[i]);
+            this.k = Math.max(n57Var.j1(), this.k);
+        }
+        if (!this.r && n57.Z4(n57Var.k)) {
+            this.r = true;
+        }
+        if (!this.s && n57.f4(n57Var.k)) {
+            this.s = true;
+        }
+        return true;
+    }
+
+    public final n57 b(int i, int i2) {
+        SparseArray[] sparseArrayArr = this.b;
+        n57 n57Var = (n57) sparseArrayArr[i2].get(i);
+        if (n57Var == null) {
             return null;
         }
-        double d = ((nga) arrayList.get(0)).a;
-        double d2 = ((nga) arrayList.get(0)).b;
-        f36 f36Var = new f36((byte) 2);
-        f36Var.b = d;
-        f36Var.c = d2;
-        f36Var.d = d;
-        f36Var.e = d2;
-        for (int i = 1; i < arrayList.size(); i++) {
-            nga ngaVar = (nga) arrayList.get(i);
-            double d3 = ngaVar.a;
-            double d4 = ngaVar.b;
-            if (f36Var.b >= d3) {
-                f36Var.b = d3;
-            }
-            if (f36Var.c >= d4) {
-                f36Var.c = d4;
-            }
-            if (f36Var.d <= d3) {
-                f36Var.d = d3;
-            }
-            if (f36Var.e <= d4) {
-                f36Var.e = d4;
-            }
+        String str = n57Var.Y;
+        HashMap hashMap = this.d;
+        ArrayList arrayList = (ArrayList) hashMap.get(str);
+        if (arrayList == null) {
+            return null;
         }
-        return f36Var;
+        arrayList.remove(n57Var);
+        this.a.remove(n57Var);
+        sparseArrayArr[i2].remove(n57Var.j1());
+        if (arrayList.isEmpty()) {
+            hashMap.remove(str);
+            this.c.remove(str);
+        }
+        int[] iArr = this.f;
+        int i3 = iArr[i2] - 1;
+        iArr[i2] = i3;
+        if (i3 < 0) {
+            iArr[i2] = 0;
+        }
+        return n57Var;
     }
 
-    public static nga b(ArrayList arrayList) {
-        nga ngaVar = new nga(0.0d, 0.0d);
-        for (int i = 0; i < arrayList.size(); i++) {
-            nga ngaVar2 = (nga) arrayList.get(i);
-            ngaVar.a += ngaVar2.a;
-            ngaVar.b += ngaVar2.b;
-        }
-        ngaVar.a /= arrayList.size();
-        ngaVar.b /= arrayList.size();
-        return ngaVar;
+    public final int c() {
+        int[] iArr = this.f;
+        return iArr[0] + iArr[1];
     }
 
-    public static double d(ArrayList arrayList, nga ngaVar, ArrayList arrayList2, double d) {
-        nga ngaVar2 = ngaVar;
-        double cos = Math.cos(d);
-        double sin = Math.sin(d);
-        int min = Math.min(arrayList.size(), arrayList2.size());
-        double d2 = 0.0d;
-        int i = 0;
-        while (i < min) {
-            nga ngaVar3 = (nga) arrayList.get(i);
-            nga ngaVar4 = (nga) arrayList2.get(i);
-            double d3 = ngaVar3.a;
-            double d4 = cos;
-            double d5 = ngaVar2.a;
-            double d6 = d3 - d5;
-            double d7 = ngaVar3.b;
-            double d8 = ngaVar2.b;
-            double d9 = d7 - d8;
-            d2 += ngaVar4.a(((d6 * d4) - (d9 * sin)) + d5, (d9 * d4) + (d6 * sin) + d8);
-            i++;
-            ngaVar2 = ngaVar;
-            cos = d4;
+    public final void d(int i, int i2, int i3) {
+        SparseArray[] sparseArrayArr = this.b;
+        n57 n57Var = (n57) sparseArrayArr[i].get(i2);
+        if (n57Var != null) {
+            sparseArrayArr[i].remove(i2);
+            sparseArrayArr[i].put(i3, n57Var);
+            n57Var.k.id = i3;
+            int[] iArr = this.j;
+            iArr[i] = Math.min(i3, iArr[i]);
         }
-        return d2 / arrayList.size();
-    }
-
-    public static int e(int i, ArrayList arrayList) {
-        int max = Math.max(1, arrayList.size() / 4);
-        while (max < arrayList.size() - 1) {
-            nga ngaVar = (nga) arrayList.get(max - 1);
-            nga ngaVar2 = (nga) arrayList.get(max);
-            int i2 = max + 1;
-            nga ngaVar3 = (nga) arrayList.get(i2);
-            ngaVar.getClass();
-            double a = ngaVar.a(ngaVar2.a, ngaVar2.b);
-            double a2 = ngaVar.a(ngaVar3.a, ngaVar3.b);
-            double a3 = ngaVar2.a(ngaVar3.a, ngaVar3.b);
-            if ((Math.acos((((a2 * a2) + (a * a)) - (a3 * a3)) / ((a * 2.0d) * a2)) / 3.141592653589793d) * 180.0d > 18.0d) {
-                if (i <= 0) {
-                    return max;
-                }
-                i--;
-            }
-            max = i2;
-        }
-        return -1;
-    }
-
-    public static ArrayList f(ArrayList arrayList) {
-        ArrayList arrayList2 = new ArrayList();
-        for (int i = 0; i < arrayList.size(); i++) {
-            nga ngaVar = (nga) arrayList.get(i);
-            arrayList2.add(new nga(ngaVar.a, ngaVar.b));
-        }
-        return arrayList2;
-    }
-
-    public final void c() {
-        ArrayList arrayList;
-        synchronized (this) {
-            this.b.clear();
-        }
-        m.cancelRunnable(this.l);
-        this.k.set(false);
-        this.d = false;
-        if (!this.h || (arrayList = this.i) == null) {
-            return;
-        }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.f);
-        alertDialog$Builder.a.V = "Shape?";
-        alertDialog$Builder.e(new String[]{"Log all", "Circle", "Rectangle", "Star", "Bubble", "Arrow", "None"}, new cj((Object) this, arrayList, (byte) 12));
-        alertDialog$Builder.o();
-        this.i = null;
     }
 }

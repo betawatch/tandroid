@@ -6,10 +6,10 @@ import android.graphics.Paint;
 import android.graphics.Picture;
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class sm extends v96 implements ka4 {
-    public final la4 U0;
+public abstract class sm extends s76 implements s84 {
+    public final t84 U0;
     public Picture V0;
     public float W0;
     public int X0;
@@ -17,12 +17,12 @@ public abstract class sm extends v96 implements ka4 {
 
     public sm(Context context) {
         super(context);
-        this.U0 = new la4(0, this, t43.h, 320L, 1.0f);
+        this.U0 = new t84(0, this, q33.h, 320L, 1.0f);
         this.X0 = 0;
     }
 
-    @Override // ka4
-    public final void G0(float f, int i) {
+    @Override // s84
+    public final void f0(float f, int i) {
         if (f == 1.0f) {
             if (this.V0 != null) {
                 this.V0 = null;
@@ -55,9 +55,9 @@ public abstract class sm extends v96 implements ka4 {
         if (TextUtils.equals(text, charSequence)) {
             return l(charSequence, false);
         }
-        la4 la4Var = this.U0;
+        t84 t84Var = this.U0;
         if (!z || !isAttachedToWindow() || !isLaidOut() || getVisibility() != 0 || getAlpha() <= 0.0f || getWidth() <= 0 || getHeight() <= 0 || TextUtils.isEmpty(text)) {
-            la4Var.c(1.0f);
+            t84Var.c(1.0f);
             if (this.V0 != null) {
                 this.V0 = null;
                 super.setLayerType(this.X0, this.Y0);
@@ -67,17 +67,17 @@ public abstract class sm extends v96 implements ka4 {
             Picture picture = new Picture();
             n(picture.beginRecording(getWidth(), getHeight()), 1.0f, 0.0f);
             picture.endRecording();
-            la4Var.c(0.0f);
+            t84Var.c(0.0f);
             this.V0 = picture;
             this.W0 = getTranslationX();
             super.setLayerType(0, null);
-            la4Var.a(1.0f);
+            t84Var.a(1.0f);
         }
         invalidate();
         return l(charSequence, false);
     }
 
-    @Override // v96, kpa, android.view.View
+    @Override // s76, nka, android.view.View
     public final void onDraw(Canvas canvas) {
         if (this.V0 == null) {
             super.onDraw(canvas);

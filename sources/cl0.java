@@ -1,53 +1,67 @@
 // default package
 
-import java.lang.ref.WeakReference;
+import android.os.Looper;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class cl0 extends r60 {
-    public final WeakReference a;
+public class cl0 extends jqf {
+    public Executor b;
+    public b3h c;
+    public yk0 d;
+    public xk0 e;
+    public r60 f;
+    public yg2 g;
+    public bl0 h;
+    public String i;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public boolean o;
+    public sk7 p;
+    public sk7 q;
+    public sk7 r;
+    public sk7 s;
+    public sk7 t;
+    public sk7 v;
+    public sk7 x;
+    public sk7 y;
+    public byte j = 0;
+    public boolean u = true;
+    public int w = 0;
 
-    public cl0(el0 el0Var) {
-        this.a = new WeakReference(el0Var);
+    public static void f(sk7 sk7Var, Object obj) {
+        if (Thread.currentThread() == Looper.getMainLooper().getThread()) {
+            sk7Var.i(obj);
+        } else {
+            sk7Var.g(obj);
+        }
     }
 
-    @Override // r60
-    public final void a(int i, CharSequence charSequence) {
-        WeakReference weakReference = this.a;
-        if (weakReference.get() == null || ((el0) weakReference.get()).m || !((el0) weakReference.get()).l) {
-            return;
+    public final int c() {
+        yk0 yk0Var = this.d;
+        if (yk0Var != null) {
+            return t1h.a(yk0Var, this.e);
         }
-        el0 el0Var = (el0) weakReference.get();
-        ik0 ik0Var = new ik0(i, charSequence);
-        hn7 hn7Var = el0Var.q;
-        if (hn7Var == null) {
-            hn7Var = new hn7();
-            el0Var.q = hn7Var;
-        }
-        el0.f(hn7Var, ik0Var);
+        return 0;
     }
 
-    @Override // r60
-    public final void b(yk0 yk0Var) {
-        WeakReference weakReference = this.a;
-        if (weakReference.get() == null || !((el0) weakReference.get()).l) {
-            return;
+    public final void d(int i) {
+        sk7 sk7Var = this.x;
+        if (sk7Var == null) {
+            sk7Var = new sk7();
+            this.x = sk7Var;
         }
-        int i = -1;
-        if (yk0Var.b == -1) {
-            zk0 zk0Var = yk0Var.a;
-            int c = ((el0) weakReference.get()).c();
-            if ((c & 32767) != 0 && !a2h.b(c)) {
-                i = 2;
-            }
-            yk0Var = new yk0(zk0Var, i);
+        f(sk7Var, Integer.valueOf(i));
+    }
+
+    public final void e(boolean z) {
+        sk7 sk7Var = this.t;
+        if (sk7Var == null) {
+            sk7Var = new sk7();
+            this.t = sk7Var;
         }
-        el0 el0Var = (el0) weakReference.get();
-        hn7 hn7Var = el0Var.p;
-        if (hn7Var == null) {
-            hn7Var = new hn7();
-            el0Var.p = hn7Var;
-        }
-        el0.f(hn7Var, yk0Var);
+        f(sk7Var, Boolean.valueOf(z));
     }
 }

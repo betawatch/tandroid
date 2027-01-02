@@ -1,42 +1,77 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.PrivacySettingsActivity;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
+import android.graphics.RectF;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class us8 implements Runnable {
+public final class us8 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ PrivacySettingsActivity b;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ ProfileActivity c;
 
-    public /* synthetic */ us8(PrivacySettingsActivity privacySettingsActivity, byte b) {
+    public /* synthetic */ us8(ProfileActivity profileActivity, boolean z, byte b) {
         this.a = b;
-        this.b = privacySettingsActivity;
+        this.c = profileActivity;
+        this.b = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        PrivacySettingsActivity privacySettingsActivity = this.b;
-        switch (b) {
-            case 0:
-                privacySettingsActivity.a.f();
-                privacySettingsActivity.V = true;
-                break;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
             case 1:
-                privacySettingsActivity.c.dismiss();
+                this.c.j0 = null;
                 break;
             default:
-                privacySettingsActivity.getClass();
-                j31 j31Var = new j31(privacySettingsActivity.getParentActivity(), null);
-                j31Var.h(R.raw.email_check_inbox, new String[0]);
-                j31Var.b.setText(rf6.M0(2131742120, null));
-                c41.g(privacySettingsActivity, j31Var, 1500).j();
-                try {
-                    privacySettingsActivity.fragmentView.performHapticFeedback(3, 2);
-                } catch (Exception unused) {
+                super.onAnimationCancel(animator);
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        vd5 vd5Var;
+        byte b = this.a;
+        boolean z = this.b;
+        ProfileActivity profileActivity = this.c;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.o7;
+                profileActivity.D4(z);
+                profileActivity.b0.setClickable(true);
+                if (z) {
+                    zja zjaVar = profileActivity.X0;
+                    if (zjaVar.J.getWidth() != 0 && !zjaVar.e.isFocused()) {
+                        zjaVar.e.requestFocus();
+                        pm.J3(zjaVar.e);
+                    }
                 }
-                privacySettingsActivity.M0();
+                profileActivity.k3(true);
+                profileActivity.Z1 = null;
+                profileActivity.fragmentView.invalidate();
+                if (z) {
+                    profileActivity.g5 = true;
+                    profileActivity.G3();
+                    Activity parentActivity = profileActivity.getParentActivity();
+                    i = ((e) profileActivity).classGuid;
+                    pm.a3(parentActivity, i);
+                    profileActivity.S.setPreventMoving(false);
+                    break;
+                }
+                break;
+            default:
+                if (profileActivity.j0 != null && (vd5Var = profileActivity.k0) != null) {
+                    if (!z) {
+                        vd5Var.setVisibility(4);
+                    }
+                    profileActivity.j0 = null;
+                    break;
+                }
                 break;
         }
     }

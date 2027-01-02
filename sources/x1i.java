@@ -1,22 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class x1i {
-    public static kqf a(Class cls) {
-        try {
-            Object newInstance = cls.getDeclaredConstructor(null).newInstance(null);
-            newInstance.getClass();
-            return (kqf) newInstance;
-        } catch (IllegalAccessException e) {
-            gp9.c("Cannot create an instance of ", cls, e);
-            return null;
-        } catch (InstantiationException e2) {
-            gp9.c("Cannot create an instance of ", cls, e2);
-            return null;
-        } catch (NoSuchMethodException e3) {
-            gp9.c("Cannot create an instance of ", cls, e3);
-            return null;
-        }
-    }
+public interface x1i {
 }

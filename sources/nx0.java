@@ -1,132 +1,62 @@
 // default package
 
-import android.animation.AnimatorSet;
-import org.telegram.messenger.beta.R;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nx0 implements pu3 {
+public final class nx0 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ nx0(Object obj, byte b) {
+    public /* synthetic */ nx0(Object obj, int i, int i2, byte b) {
         this.a = b;
-        this.b = obj;
+        this.d = obj;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // pu3
-    public final void a(ata ataVar, boolean z, float f, float f2) {
-        AnimatorSet animatorSet;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        Object obj = this.b;
+        Object obj = this.d;
+        int i = this.c;
+        int i2 = this.b;
         switch (b) {
             case 0:
-                ((ep) obj).e();
+                xx0 xx0Var = (xx0) obj;
+                xx0Var.W = im2.f(1.0f, i2, i);
+                xx0Var.i();
                 break;
             case 1:
-                c41 c41Var = (c41) obj;
-                if (c41Var.d == ataVar) {
-                    c41Var.d = null;
-                    break;
-                }
+                zb5 zb5Var = (zb5) obj;
+                zb5Var.P = i2;
+                zb5Var.Q = i;
+                zb5Var.J.setColorFilter(new PorterDuffColorFilter(zb5Var.P, PorterDuff.Mode.MULTIPLY));
+                zb5Var.I.setColor(zb5Var.P);
+                zb5Var.r.setColor(zb5Var.Q);
+                zb5Var.N.d(im2.p(zb5Var.Q, 38));
                 break;
             case 2:
-                s21 s21Var = (s21) obj;
-                if (!z) {
-                    s21Var.run();
+                uc5 uc5Var = (uc5) obj;
+                uc5Var.E0 = i2;
+                uc5Var.F0 = i2;
+                uc5Var.G0 = i;
+                uc5Var.W.setColor(i);
+                if (uc5Var.V > 0.0f) {
+                    uc5Var.invalidate();
                     break;
                 }
-                break;
-            case 3:
-                nb1 nb1Var = (nb1) obj;
-                ata ataVar2 = nb1Var.I;
-                if (ataVar2 != null) {
-                    ataVar2.d();
-                    nb1Var.I = null;
-                    break;
-                }
-                break;
-            case 4:
-                s12 s12Var = (s12) obj;
-                if (s12Var.U3 == ataVar && (animatorSet = s12Var.y) != null && !animatorSet.isRunning()) {
-                    qo1 qo1Var = s12Var.W3;
-                    s12Var.W3 = null;
-                    if (qo1Var != null) {
-                        qo1Var.run();
-                        break;
-                    }
-                }
-                break;
-            case 5:
-                j42 j42Var = (j42) obj;
-                j42Var.A0 = null;
-                j42Var.B0 = 1.0f;
-                j42Var.A0();
-                break;
-            case 6:
-                oq7 oq7Var = (oq7) obj;
-                if (oq7Var.e) {
-                    f = oq7Var.b;
-                }
-                oq7Var.a = f;
-                oq7Var.e = false;
-                oq7Var.g.C1();
-                break;
-            case 7:
-                p88 p88Var = (p88) obj;
-                if (ataVar == p88Var.c) {
-                    p88Var.c = null;
-                    break;
-                }
-                break;
-            case 8:
-                ((ai8) obj).E();
-                break;
-            case 9:
-                pba pbaVar = (pba) obj;
-                pbaVar.r = false;
-                pbaVar.dismiss();
-                break;
-            case 10:
-                sba sbaVar = (sba) obj;
-                sbaVar.s = false;
-                sbaVar.r = false;
-                if (!z) {
-                    ataVar.d();
-                }
-                if (ataVar == sbaVar.f) {
-                    sbaVar.f = null;
-                    break;
-                }
-                break;
-            case 11:
-                bia biaVar = (bia) obj;
-                biaVar.y1.setVisibility(8);
-                biaVar.t2.setVisibility(8);
-                zha zhaVar = biaVar.F1;
-                zhaVar.f = null;
-                zhaVar.f();
-                biaVar.v2 = null;
-                biaVar.G2 = false;
-                break;
-            case 12:
-                bia biaVar2 = ((kha) obj).d;
-                biaVar2.z1.setVisibility(8);
-                biaVar2.A1.setVisibility(8);
-                biaVar2.s2.setVisibility(8);
-                biaVar2.v2 = null;
-                break;
-            case 13:
-                ((eia) obj).c.setTag(R.id.spring_tag, null);
-                break;
-            case 14:
-                ((b1g) obj).f(z, f);
                 break;
             default:
-                e3g e3gVar = (e3g) obj;
-                e3gVar.e0 = null;
-                e3gVar.f0 = 1.0f;
-                e3gVar.O0();
+                if (i2 != i) {
+                    ((e9b) obj).Q(i2, i);
+                    break;
+                }
                 break;
         }
     }

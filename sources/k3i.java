@@ -1,16 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract class k3i {
-    public static int a(b01 b01Var, boolean z) {
-        int i = b01Var.b;
-        int i2 = b01Var.c;
+    public static int a(wz0 wz0Var, boolean z) {
+        int i = wz0Var.b;
+        int i2 = wz0Var.c;
         if (!z) {
             i2 = i;
             i = i2;
         }
-        byte[][] bArr = (byte[][]) b01Var.d;
+        byte[][] bArr = (byte[][]) wz0Var.d;
         int i3 = 0;
         for (int i4 = 0; i4 < i2; i4++) {
             byte b = -1;

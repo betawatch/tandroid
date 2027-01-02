@@ -1,44 +1,14 @@
 // default package
 
-import java.util.List;
+import org.telegram.tgnet.InputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class rhb extends ka3 implements khb {
-    public khb a;
-    public long b;
-
-    @Override // khb
-    public final long F(int i) {
-        khb khbVar = this.a;
-        khbVar.getClass();
-        return khbVar.F(i) + this.b;
-    }
-
-    @Override // khb
-    public final List Z(long j) {
-        khb khbVar = this.a;
-        khbVar.getClass();
-        return khbVar.Z(j - this.b);
-    }
-
-    @Override // ka3, d21
-    public final void clear() {
-        super.clear();
-        this.a = null;
-    }
-
-    @Override // khb
-    public final int e(long j) {
-        khb khbVar = this.a;
-        khbVar.getClass();
-        return khbVar.e(j - this.b);
-    }
-
-    @Override // khb
-    public final int y0() {
-        khb khbVar = this.a;
-        khbVar.getClass();
-        return khbVar.y0();
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class rhb extends qhb {
+    @Override // qhb, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.bot_id = inputSerializedData.readInt64(z);
+        this.icon = inputSerializedData.readInt64(z);
+        this.description = ndi.a(inputSerializedData.readString(z));
     }
 }

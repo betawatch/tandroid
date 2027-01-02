@@ -1,17 +1,19 @@
 // default package
 
-import java.math.RoundingMode;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class o4i {
-    public static int a(long j, long j2) {
-        if (j > 0 && j2 > 0) {
-            long g0 = pjf.g0(j, 8000000L, j2, RoundingMode.HALF_UP);
-            if (g0 > 0 && g0 <= 2147483647L) {
-                return (int) g0;
-            }
+public final class o4i implements vt7 {
+    public static final o4i a = new o4i();
+
+    static {
+        zlg.o(zlg.i(ovg.class, zlg.m(zlg.i(ovg.class, zlg.m(zlg.i(ovg.class, zlg.m(zlg.i(ovg.class, new jtg(1)), 2)), 3)), 4)));
+    }
+
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return -2147483647;
+        throw null;
     }
 }

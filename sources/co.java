@@ -22,7 +22,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public class co extends Drawable {
     public static final float[] w = new float[0];
@@ -39,7 +39,7 @@ public class co extends Drawable {
     public short k;
     public float l;
     public float m;
-    public t43 n;
+    public q33 n;
     public int o;
     public Object[] p;
     public int q;
@@ -61,8 +61,8 @@ public class co extends Drawable {
         this.k = (short) 300;
         this.l = 0.18f;
         this.m = 0.18f;
-        this.n = t43.h;
-        this.o = ws7.d4;
+        this.n = q33.h;
+        this.o = jq7.d4;
         this.s = new boolean[0];
         this.t = new Rect();
         this.v = new SparseArray();
@@ -210,7 +210,7 @@ public class co extends Drawable {
                 }
                 i12++;
             }
-            int i14 = ws7.d4;
+            int i14 = jq7.d4;
             float f7 = 0.0f;
             ArrayList arrayList4 = coVar.f;
             if (!z && arrayList4.isEmpty()) {
@@ -224,7 +224,7 @@ public class co extends Drawable {
                     } else {
                         TextPaint paint = staticLayout2.getPaint();
                         int alpha = paint.getAlpha();
-                        paint.setAlpha((i15 * alpha) / ws7.d4);
+                        paint.setAlpha((i15 * alpha) / jq7.d4);
                         staticLayout2.draw(canvas2);
                         paint.setAlpha(alpha);
                     }
@@ -247,7 +247,7 @@ public class co extends Drawable {
                     if (uptimeMillis >= j + j2) {
                         arrayList6.remove(size);
                     } else {
-                        float f11 = coVar.f(j2 > 0 ? zo6.z(uptimeMillis - j, j2, f10, f9) : f10);
+                        float f11 = coVar.f(j2 > 0 ? tm6.A(uptimeMillis - j, j2, f10, f9) : f10);
                         float f12 = (f10 - f11) * aoVar.h;
                         if (f12 > 0.005f) {
                             float V1 = pm.V1(aoVar.f, aoVar.g, f11);
@@ -261,7 +261,7 @@ public class co extends Drawable {
                             float f13 = aoVar.e;
                             boolean z2 = aoVar.d;
                             i4 = i16;
-                            i5 = ws7.d4;
+                            i5 = jq7.d4;
                             coVar.e(canvas2, staticLayout3, rectF, i17, f13, V1, n, f12, z2);
                             size = i4 - 1;
                             i14 = i5;
@@ -388,7 +388,7 @@ public class co extends Drawable {
                 if (objArr != null) {
                     for (Object obj : objArr) {
                         if (obj != null && Build.VERSION.SDK_INT >= 29) {
-                            jn0.h(obj).discardDisplayList();
+                            gn0.h(obj).discardDisplayList();
                         }
                     }
                     coVar.p = new Object[coVar.c.getLineCount()];
@@ -416,7 +416,7 @@ public class co extends Drawable {
                 if (uptimeMillis >= j3 + j4) {
                     arrayList4.remove(size3);
                 } else {
-                    float f17 = coVar.f(j4 > 0 ? zo6.z(uptimeMillis - j3, j4, f8, f7) : f8);
+                    float f17 = coVar.f(j4 > 0 ? tm6.A(uptimeMillis - j3, j4, f8, f7) : f8);
                     float f18 = (f8 - f17) * aoVar2.h;
                     if (f18 > 0.005f) {
                         f5 = f7;
@@ -574,7 +574,7 @@ public class co extends Drawable {
     }
 
     public final void e(Canvas canvas, StaticLayout staticLayout, RectF rectF, int i, float f, float f2, float f3, float f4, boolean z) {
-        int max = Math.max(0, Math.min(ws7.d4, Math.round(this.o * f4)));
+        int max = Math.max(0, Math.min(jq7.d4, Math.round(this.o * f4)));
         if (max <= 0) {
             return;
         }
@@ -605,7 +605,7 @@ public class co extends Drawable {
         } else {
             TextPaint paint = staticLayout.getPaint();
             int alpha = paint.getAlpha();
-            paint.setAlpha((max * alpha) / ws7.d4);
+            paint.setAlpha((max * alpha) / jq7.d4);
             staticLayout.draw(canvas);
             paint.setAlpha(alpha);
         }
@@ -619,8 +619,8 @@ public class co extends Drawable {
         if (f >= 1.0f) {
             return 1.0f;
         }
-        t43 t43Var = this.n;
-        return t43Var == null ? f : t43Var.getInterpolation(f);
+        q33 q33Var = this.n;
+        return q33Var == null ? f : q33Var.getInterpolation(f);
     }
 
     public final boolean g() {
@@ -657,7 +657,7 @@ public class co extends Drawable {
         if (objArr == null || objArr.length != staticLayout.getLineCount()) {
             this.p = new Object[staticLayout.getLineCount()];
         }
-        RenderNode h = jn0.h(this.p[i]);
+        RenderNode h = gn0.h(this.p[i]);
         if (h != null) {
             return h;
         }
@@ -682,7 +682,7 @@ public class co extends Drawable {
 
     public final RenderNode j(Object obj, RectF rectF, int i, boolean z) {
         if (obj != null) {
-            return jn0.h(obj);
+            return gn0.h(obj);
         }
         StaticLayout staticLayout = this.c;
         float f = rectF.top;
@@ -712,7 +712,7 @@ public class co extends Drawable {
         if (objArr != null) {
             for (Object obj : objArr) {
                 if (obj != null && Build.VERSION.SDK_INT >= 29) {
-                    jn0.h(obj).discardDisplayList();
+                    gn0.h(obj).discardDisplayList();
                 }
             }
         }
@@ -761,7 +761,7 @@ public class co extends Drawable {
                         staticLayout.fillCharacterBounds(lineStart, lineEnd, fArr2, 0);
                         fArr = fArr2;
                     } catch (Exception e) {
-                        qe4.g(e, true);
+                        xc4.g(e, true);
                     }
                     sparseArray.put(i, fArr);
                 }
@@ -1111,11 +1111,11 @@ public class co extends Drawable {
                                 case 33:
                                 case 44:
                                 case 46:
-                                case ws7.u0 /* 58 */:
-                                case ws7.v0 /* 59 */:
-                                case ws7.z0 /* 63 */:
-                                case ws7.A2 /* 171 */:
-                                case ws7.Q2 /* 187 */:
+                                case jq7.u0 /* 58 */:
+                                case jq7.v0 /* 59 */:
+                                case jq7.z0 /* 63 */:
+                                case jq7.A2 /* 171 */:
+                                case jq7.Q2 /* 187 */:
                                 case 1548:
                                 case 1563:
                                 case 1567:
@@ -1137,11 +1137,11 @@ public class co extends Drawable {
                                                     case 33:
                                                     case 44:
                                                     case 46:
-                                                    case ws7.u0 /* 58 */:
-                                                    case ws7.v0 /* 59 */:
-                                                    case ws7.z0 /* 63 */:
-                                                    case ws7.A2 /* 171 */:
-                                                    case ws7.Q2 /* 187 */:
+                                                    case jq7.u0 /* 58 */:
+                                                    case jq7.v0 /* 59 */:
+                                                    case jq7.z0 /* 63 */:
+                                                    case jq7.A2 /* 171 */:
+                                                    case jq7.Q2 /* 187 */:
                                                     case 1548:
                                                     case 1563:
                                                     case 1567:
@@ -1961,7 +1961,7 @@ public class co extends Drawable {
 
     @Override // android.graphics.drawable.Drawable
     public final void setAlpha(int i) {
-        this.o = Math.max(0, Math.min(ws7.d4, i));
+        this.o = Math.max(0, Math.min(jq7.d4, i));
     }
 
     @Override // android.graphics.drawable.Drawable

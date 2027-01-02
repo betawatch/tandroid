@@ -3,35 +3,35 @@ package com.google.android.recaptcha.internal;
 import android.webkit.WebView;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-final class zzir extends ajb implements vu4 {
+final class zzir extends sdb implements bt4 {
     final /* synthetic */ String[] zza;
     final /* synthetic */ zzis zzb;
     final /* synthetic */ String zzc;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzir(String[] strArr, zzis zzisVar, String str, hx2 hx2Var) {
-        super(2, hx2Var);
+    public zzir(String[] strArr, zzis zzisVar, String str, iw2 iw2Var) {
+        super(2, iw2Var);
         this.zza = strArr;
         this.zzb = zzisVar;
         this.zzc = str;
     }
 
-    @Override // ih0
-    public final hx2 create(Object obj, hx2 hx2Var) {
-        return new zzir(this.zza, this.zzb, this.zzc, hx2Var);
+    @Override // hh0
+    public final iw2 create(Object obj, iw2 iw2Var) {
+        return new zzir(this.zza, this.zzb, this.zzc, iw2Var);
     }
 
-    @Override // vu4
+    @Override // bt4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzir) create((cy2) obj, (hx2) obj2)).invokeSuspend(fgf.a);
+        return ((zzir) create((cx2) obj, (iw2) obj2)).invokeSuspend(egf.a);
     }
 
-    @Override // ih0
+    @Override // hh0
     public final Object invokeSuspend(Object obj) {
         WebView webView;
-        x7i.b(obj);
+        d8i.b(obj);
         String[] strArr = this.zza;
         ArrayList arrayList = new ArrayList(strArr.length);
         for (String str : strArr) {
@@ -40,7 +40,7 @@ final class zzir extends ajb implements vu4 {
         zzis zzisVar = this.zzb;
         String str2 = this.zzc;
         webView = zzisVar.zza;
-        webView.evaluateJavascript(str2 + "(" + zl2.f(arrayList, ",", null, null, null, 62) + ")", null);
-        return fgf.a;
+        webView.evaluateJavascript(str2 + "(" + dl2.f(arrayList, ",", null, null, null, 62) + ")", null);
+        return egf.a;
     }
 }

@@ -1,13 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class mf4 {
-    public final String a;
-    public final String b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mf4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fg4 b;
 
-    public mf4(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    public /* synthetic */ mf4(fg4 fg4Var, byte b) {
+        this.a = b;
+        this.b = fg4Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        fg4 fg4Var = this.b;
+        switch (b) {
+            case 0:
+                fg4Var.x0();
+                break;
+            default:
+                fg4Var.w0();
+                break;
+        }
     }
 }

@@ -1,14 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class hz6 {
-    public final Object a;
-    public final byte b;
+public final /* synthetic */ class hz6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yz6 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public hz6(Object obj, int i) {
-        this.a = obj;
-        this.b = i;
+    public /* synthetic */ hz6(yz6 yz6Var, byte b) {
+        this.a = b;
+        this.b = yz6Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        yz6 yz6Var = this.b;
+        switch (b) {
+            case 0:
+                yz6Var.m0(new hz6(yz6Var, (byte) 1));
+                break;
+            default:
+                yz6Var.p0();
+                break;
+        }
     }
 }

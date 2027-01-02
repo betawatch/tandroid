@@ -1,51 +1,42 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class n92 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ u92 b;
-
-    public /* synthetic */ n92(u92 u92Var, byte b) {
-        this.a = b;
-        this.b = u92Var;
+public final class n92 extends b82 {
+    @Override // b82, c82, pl1
+    public ImageReceiver getAvatarImage() {
+        return null;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        u92 u92Var = this.b;
-        switch (b) {
-            case 0:
-                u92Var.s0();
-                break;
-            case 1:
-                u92Var.r0();
-                break;
-            case 2:
-                u92Var.b.dismiss();
-                u92Var.finishFragment();
-                break;
-            case 3:
-                u92Var.e.setImageDrawable(u92Var.r);
-                u92Var.g0.o(R.drawable.msg_addphoto, rf6.M0(2131752136, "ChatSetPhotoOrVideo"), true);
-                s8d s8dVar = u92Var.H0;
-                if (s8dVar != null) {
-                    s8dVar.photo = null;
-                    u92Var.getMessagesController().n4(u92Var.H0, true, false);
-                }
-                u92Var.T0 = true;
-                if (u92Var.W0 == null) {
-                    u92Var.W0 = new a79(R.raw.camera_outline, pm.M(50.0f), pm.M(50.0f), false, null);
-                }
-                u92Var.g0.e.setTranslationX(-pm.M(8.0f));
-                u92Var.g0.e.setAnimation(u92Var.W0);
-                break;
-            default:
-                u92Var.R.setChecked(u92Var.B0.autotranslation);
-                break;
-        }
+    @Override // b82, c82, pl1, am5
+    public float getCheckBoxTranslation() {
+        return 0.0f;
+    }
+
+    @Override // b82, c82, pl1
+    public f57 getCurrentPosition() {
+        return null;
+    }
+
+    @Override // pl1
+    public s92 getItemType() {
+        return s92.H;
+    }
+
+    @Override // b82, c82, pl1
+    public int getLayoutHeight() {
+        return getMeasuredHeight();
+    }
+
+    @Override // b82, c82, pl1, am5
+    public float getSlidingOffsetX() {
+        return 0.0f;
+    }
+
+    @Override // b82
+    public final x51 k0() {
+        return new zw4(this, getCurrentAccount(), getResourcesProvider());
     }
 }

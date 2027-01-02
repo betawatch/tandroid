@@ -1,111 +1,1036 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.text.Editable;
-import org.telegram.tgnet.tl.TL_iv;
+import android.text.Layout;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class pl9 implements qp9, ek9 {
-    public final /* synthetic */ om9 a;
+public final class pl9 extends ViewGroup {
+    public final RectF H;
+    public final RectF I;
+    private final Path J;
+    public final un K;
+    public short L;
+    public boolean M;
+    public boolean N;
+    public int O;
+    public int P;
+    public int Q;
+    public int R;
+    public int S;
+    public int T;
+    public lqe a;
+    public final ave b;
+    public int[] c;
+    public int[] d;
+    public int[] e;
+    public int[] f;
+    public ol9 h;
+    public final Paint n;
+    public final Paint r;
+    public final Paint s;
+    public final Paint w;
+    public final Paint x;
+    public final Paint y;
 
-    public /* synthetic */ pl9(om9 om9Var) {
-        this.a = om9Var;
+    public pl9(Context context, ave aveVar) {
+        super(context);
+        this.c = new int[0];
+        this.d = new int[0];
+        this.e = new int[0];
+        this.f = new int[0];
+        Paint paint = new Paint(1);
+        this.n = paint;
+        this.r = new Paint(1);
+        this.s = new Paint(1);
+        Paint paint2 = new Paint(1);
+        this.w = paint2;
+        this.x = new Paint(1);
+        this.y = new Paint(1);
+        this.H = new RectF();
+        this.I = new RectF();
+        this.J = new Path();
+        this.b = aveVar;
+        setClipChildren(false);
+        setClipToPadding(false);
+        setWillNotDraw(false);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setStrokeWidth(pm.O(0.66f));
+        paint2.setStyle(style);
+        paint2.setStrokeWidth(pm.M(2.0f));
+        paint2.setStrokeJoin(Paint.Join.ROUND);
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+        this.K = new un(this, 0L, 220L, q33.h);
+        b();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0046  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x004f  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0056  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x005d  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x005f  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0058  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0051  */
+    public final dlc a() {
+        dlc dlcVar;
+        lqe lqeVar = this.a;
+        dlc dlcVar2 = null;
+        if (lqeVar != null && lqeVar.b != 0 && lqeVar.c != 0) {
+            View findFocus = findFocus();
+            for (ViewParent parent = findFocus == null ? null : findFocus.getParent(); parent != null && parent != this; parent = parent.getParent()) {
+                if (parent instanceof ql9) {
+                    dlcVar = ((ql9) parent).b;
+                    break;
+                }
+            }
+            dlcVar = null;
+            if (dlcVar != null) {
+                return dlcVar;
+            }
+            if (this.h != null) {
+                ArrayList arrayList = this.a.g;
+                int size = arrayList.size();
+                int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                int i2 = 0;
+                int i3 = Integer.MAX_VALUE;
+                while (i2 < size) {
+                    Object obj = arrayList.get(i2);
+                    i2++;
+                    dlc dlcVar3 = (dlc) obj;
+                    if (((LinkedHashSet) ((jx8) this.h).b).contains(dlcVar3)) {
+                        int b = this.a.b(dlcVar3);
+                        int a = this.a.a(dlcVar3);
+                        if (b < i || (b == i && a < i3)) {
+                            dlcVar2 = dlcVar3;
+                            i = b;
+                            i3 = a;
+                        }
+                    }
+                }
+            }
+        }
+        return dlcVar2;
+    }
+
+    public final void b() {
+        int i = eve.Zh;
+        ave aveVar = this.b;
+        this.n.setColor(eve.u0(i, aveVar));
+        int u0 = eve.u0(eve.G6, aveVar);
+        int red = Color.red(u0);
+        int green = Color.green(u0);
+        int blue = Color.blue(u0);
+        this.r.setColor(eve.u0(eve.Yh, aveVar));
+        this.s.setColor(Color.argb(20, red, green, blue));
+        this.L = (short) 255;
+        int i2 = eve.xi;
+        this.w.setColor(eve.u0(i2, aveVar));
+        Paint.Style style = Paint.Style.FILL;
+        Paint paint = this.x;
+        paint.setStyle(style);
+        this.S = eve.u0(eve.y6, aveVar);
+        this.T = eve.u0(eve.Bi, aveVar);
+        paint.setColor(this.S);
+        Paint paint2 = this.y;
+        paint2.setStyle(style);
+        paint2.setColor(eve.u0(i2, aveVar));
+        invalidate();
+    }
+
+    public final boolean c(int i, int i2) {
+        if (i < 0 || i2 < i) {
+            return false;
+        }
+        while (i <= i2) {
+            if (!n(i)) {
+                return false;
+            }
+            i++;
+        }
+        return true;
+    }
+
+    public final boolean d(int i, int i2) {
+        if (i < 0 || i2 < i) {
+            return false;
+        }
+        while (i <= i2) {
+            if (!o(i)) {
+                return false;
+            }
+            i++;
+        }
+        return true;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:205:0x03ab  */
+    /* JADX WARN: Removed duplicated region for block: B:296:0x0519 A[ORIG_RETURN, RETURN] */
+    @Override // android.view.ViewGroup, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void a(gk9 gk9Var, cn9 cn9Var, boolean z) {
-        int spanEnd;
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        int min;
+        int min2;
         int i;
-        char c;
-        Editable text;
-        om9 om9Var = this.a;
-        mm9 mm9Var = om9Var.s3;
-        Editable text2 = gk9Var.getText();
-        if (text2 == null) {
-            i = -1;
-            spanEnd = -1;
-        } else {
-            int spanStart = text2.getSpanStart(cn9Var);
-            spanEnd = text2.getSpanEnd(cn9Var);
-            i = spanStart;
-        }
-        if (i < 0 || spanEnd <= i) {
-            return;
-        }
-        if (z) {
-            om9Var.t3(false);
-            mm9Var.R(new nm9(om9Var, gk9Var, i, spanEnd, cn9Var), gk9Var);
-            return;
-        }
-        TL_iv.textButton textbutton = cn9Var.a;
-        if (textbutton != null) {
-            dl9 dl9Var = om9Var.U3;
-            if (dl9Var != null) {
-                dl9Var.d();
+        int i2;
+        lqe lqeVar;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        kkc kkcVar;
+        Canvas canvas3 = canvas;
+        this.N = false;
+        this.M = false;
+        dlc a = a();
+        if (a != null) {
+            int b = this.a.b(a);
+            int a2 = this.a.a(a);
+            if (b >= 0 && a2 >= 0) {
+                int i8 = a.rowspan;
+                if (i8 == 0) {
+                    i8 = 1;
+                }
+                int i9 = a.colspan;
+                if (i9 == 0) {
+                    i9 = 1;
+                }
+                if (o(b)) {
+                    this.M = true;
+                    int[] iArr = this.f;
+                    this.O = iArr[b];
+                    this.P = iArr[Math.min(b + i8, this.a.b)];
+                }
+                if (n(a2)) {
+                    this.N = true;
+                    int[] iArr2 = this.e;
+                    this.Q = iArr2[a2];
+                    this.R = iArr2[Math.min(a2 + i9, this.a.c)];
+                }
             }
-            src srcVar = textbutton.style;
-            if (srcVar != null) {
-                if (srcVar.bg_primary) {
-                    c = 2;
-                } else if (srcVar.bg_danger) {
-                    c = 3;
-                } else if (srcVar.bg_success) {
-                    c = 0;
+        }
+        lqe lqeVar2 = this.a;
+        RectF rectF = this.H;
+        if (lqeVar2 != null && lqeVar2.b != 0 && lqeVar2.c != 0) {
+            kkc kkcVar2 = lqeVar2.a;
+            boolean z = kkcVar2 != null && kkcVar2.striped;
+            canvas3.save();
+            float f = this.e[0];
+            float f2 = this.f[0];
+            lqe lqeVar3 = this.a;
+            rectF.set(f, f2, r2[lqeVar3.c], r4[lqeVar3.b]);
+            this.J.rewind();
+            this.J.addRoundRect(rectF, pm.O(10.0f), pm.O(10.0f), Path.Direction.CW);
+            canvas3.clipPath(this.J);
+            for (int i10 = 0; i10 < getChildCount(); i10++) {
+                View childAt = getChildAt(i10);
+                if (childAt instanceof ql9) {
+                    ql9 ql9Var = (ql9) childAt;
+                    int b2 = this.a.b(ql9Var.b);
+                    int a3 = this.a.a(ql9Var.b);
+                    if (b2 >= 0 && a3 >= 0) {
+                        int m = lqe.m(ql9Var.b);
+                        int n = lqe.n(ql9Var.b);
+                        int[] iArr3 = this.e;
+                        int i11 = iArr3[a3];
+                        int i12 = this.f[b2];
+                        int i13 = iArr3[Math.min(a3 + m, this.a.c)];
+                        int i14 = this.f[Math.min(n + b2, this.a.b)];
+                        if (ql9Var.b.header) {
+                            canvas3.drawRect(i11, i12, i13, i14, this.r);
+                        } else if (z && b2 % 2 == 0) {
+                            canvas3 = canvas;
+                            canvas3.drawRect(i11, i12, i13, i14, this.s);
+                        }
+                        canvas3 = canvas;
+                    }
                 }
-                if (srcVar == null) {
-                    srcVar = new src();
+            }
+            canvas3.restore();
+        }
+        super.dispatchDraw(canvas);
+        if (l()) {
+            int k = k();
+            int r = r();
+            int j = j();
+            int q = q();
+            if (d(k, r)) {
+                int[] iArr4 = this.f;
+                h(canvas3, iArr4[k], iArr4[r + 1]);
+            }
+            if (c(j, q)) {
+                int[] iArr5 = this.e;
+                g(canvas3, iArr5[j], iArr5[q + 1]);
+            }
+        } else {
+            if (this.M) {
+                h(canvas3, this.O, this.P);
+            }
+            if (this.N) {
+                g(canvas3, this.Q, this.R);
+            }
+        }
+        lqe lqeVar4 = this.a;
+        if (lqeVar4 != null && (kkcVar = lqeVar4.a) != null && kkcVar.bordered) {
+            Paint paint = this.n;
+            float strokeWidth = paint.getStrokeWidth() / 2.0f;
+            float O = pm.O(10.0f);
+            int[] iArr6 = this.e;
+            int[] iArr7 = this.f;
+            lqe lqeVar5 = this.a;
+            rectF.set(iArr6[0] + strokeWidth, iArr7[0] + strokeWidth, iArr6[lqeVar5.c] - strokeWidth, iArr7[lqeVar5.b] - strokeWidth);
+            canvas3.drawRoundRect(rectF, O, O, paint);
+            int i15 = 1;
+            while (i15 < this.a.c) {
+                int i16 = this.e[i15];
+                int i17 = 0;
+                int i18 = -1;
+                while (true) {
+                    lqe lqeVar6 = this.a;
+                    if (i17 >= lqeVar6.b) {
+                        break;
+                    }
+                    dlc[] dlcVarArr = lqeVar6.d[i17];
+                    if (dlcVarArr[i15 - 1] != dlcVarArr[i15]) {
+                        if (i18 < 0) {
+                            i18 = this.f[i17];
+                        }
+                    } else if (i18 >= 0) {
+                        float f3 = i16;
+                        canvas3.drawLine(f3, i18, f3, this.f[i17], paint);
+                        i18 = -1;
+                    }
+                    i17++;
+                    canvas3 = canvas;
                 }
-                srcVar.flags = 0;
-                srcVar.bg_primary = c != 1;
-                srcVar.bg_danger = c != 2;
-                srcVar.bg_success = c != 3;
-                srcVar.link = false;
-                textbutton.style = srcVar;
-                text = gk9Var.getText();
-                if (text != null || text.getSpanStart(cn9Var) < 0) {
+                if (i18 >= 0) {
+                    float f4 = i16;
+                    canvas.drawLine(f4, i18, f4, this.f[r4], paint);
                 }
-                eo9 eo9Var = cn9Var.b;
-                if (eo9Var != null && cn9Var.c == gk9Var) {
-                    eo9Var.h = null;
-                    eo9Var.a.a.h(gk9Var);
-                    cn9Var.c = null;
+                i15++;
+                canvas3 = canvas;
+            }
+            int i19 = 1;
+            while (true) {
+                lqeVar4 = this.a;
+                if (i19 >= lqeVar4.b) {
+                    break;
                 }
-                text.removeSpan(cn9Var);
-                cn9 cn9Var2 = new cn9(textbutton);
-                cn9Var2.a(om9Var.q3, om9Var.r3, gk9Var);
-                text.setSpan(cn9Var2, i, spanEnd, 33);
-                vv3 vv3Var = gk9Var.X1;
-                if (vv3Var != null) {
-                    vv3Var.l();
+                int i20 = this.f[i19];
+                int i21 = 0;
+                int i22 = -1;
+                while (true) {
+                    lqe lqeVar7 = this.a;
+                    if (i21 >= lqeVar7.c) {
+                        break;
+                    }
+                    dlc[][] dlcVarArr2 = lqeVar7.d;
+                    if (dlcVarArr2[i19 - 1][i21] != dlcVarArr2[i19][i21]) {
+                        if (i22 < 0) {
+                            i22 = this.e[i21];
+                        }
+                    } else if (i22 >= 0) {
+                        float f5 = i20;
+                        canvas.drawLine(i22, f5, this.e[i21], f5, paint);
+                        i22 = -1;
+                    }
+                    i21++;
                 }
-                gk9Var.z2 = true;
-                gk9Var.invalidate();
-                gk9Var.requestLayout();
-                gk9Var.f();
-                mm9Var.onContentChanged();
+                if (i22 >= 0) {
+                    float f6 = i22;
+                    float f7 = i20;
+                    canvas.drawLine(f6, f7, this.e[r3], f7, paint);
+                }
+                i19++;
+            }
+        }
+        if (lqeVar4 != null) {
+            float f8 = this.K.f(false, l() ? 1.0f : 0.0f);
+            if (f8 > 0.001f) {
+                Paint paint2 = this.w;
+                paint2.setAlpha((int) (this.L * f8));
+                paint2.setStrokeWidth(Math.max(0.4f, f8) * pm.O(2.0f));
+                int i23 = 0;
+                while (true) {
+                    int i24 = this.a.b;
+                    if (i23 > i24) {
+                        break;
+                    }
+                    int[] iArr8 = this.f;
+                    int i25 = i23 < i24 ? iArr8[i23] : iArr8[i24];
+                    int i26 = 0;
+                    int i27 = -1;
+                    while (true) {
+                        i6 = this.a.c;
+                        if (i26 >= i6) {
+                            break;
+                        }
+                        if (p(i23 - 1, i26) != p(i23, i26)) {
+                            if (i27 < 0) {
+                                i27 = this.e[i26];
+                            }
+                        } else if (i27 >= 0) {
+                            int i28 = this.e[i26];
+                            if (i28 > i27) {
+                                float f9 = f(i27, i25) + i27;
+                                float f10 = i28 - f(i28, i25);
+                                if (f10 > f9) {
+                                    float f11 = i25;
+                                    canvas.drawLine(f9, f11, f10, f11, paint2);
+                                }
+                            }
+                            i27 = -1;
+                        }
+                        i26++;
+                    }
+                    if (i27 >= 0 && (i7 = this.e[i6]) > i27) {
+                        float f12 = f(i27, i25) + i27;
+                        float f13 = i7 - f(i7, i25);
+                        if (f13 > f12) {
+                            float f14 = i25;
+                            canvas.drawLine(f12, f14, f13, f14, paint2);
+                        }
+                    }
+                    i23++;
+                }
+                int i29 = 0;
+                while (true) {
+                    lqeVar = this.a;
+                    i3 = lqeVar.c;
+                    if (i29 > i3) {
+                        break;
+                    }
+                    int[] iArr9 = this.e;
+                    int i30 = i29 < i3 ? iArr9[i29] : iArr9[i3];
+                    int i31 = 0;
+                    int i32 = -1;
+                    while (true) {
+                        i4 = this.a.b;
+                        if (i31 >= i4) {
+                            break;
+                        }
+                        if (p(i31, i29 - 1) != p(i31, i29)) {
+                            if (i32 < 0) {
+                                i32 = this.f[i31];
+                            }
+                        } else if (i32 >= 0) {
+                            int i33 = this.f[i31];
+                            if (i33 > i32) {
+                                float f15 = i32 + f(i30, i32);
+                                float f16 = i33 - f(i30, i33);
+                                if (f16 > f15) {
+                                    float f17 = i30;
+                                    canvas.drawLine(f17, f15, f17, f16, paint2);
+                                }
+                            }
+                            i32 = -1;
+                        }
+                        i31++;
+                    }
+                    if (i32 >= 0 && (i5 = this.f[i4]) > i32) {
+                        float f18 = i32 + f(i30, i32);
+                        float f19 = i5 - f(i30, i5);
+                        if (f19 > f18) {
+                            float f20 = i30;
+                            canvas.drawLine(f20, f18, f20, f19, paint2);
+                        }
+                    }
+                    i29++;
+                }
+                canvas2 = canvas;
+                int i34 = lqeVar.b;
+                i(180.0f, this.e[0], this.f[0], canvas2);
+                i(270.0f, this.e[i3], this.f[0], canvas2);
+                i(90.0f, this.e[0], this.f[i34], canvas2);
+                i(0.0f, this.e[i3], this.f[i34], canvas2);
+                if (this.a == null) {
+                    float O2 = pm.O(3.0f) / 2.0f;
+                    float M = pm.M(8.0f);
+                    float M2 = (this.e[0] - pm.M(6.0f)) - O2;
+                    float M3 = pm.M(6.0f) + this.f[this.a.b] + O2;
+                    boolean l = l();
+                    Paint paint3 = this.x;
+                    if (!l) {
+                        dlc a4 = a();
+                        if (a4 != null) {
+                            int b3 = this.a.b(a4);
+                            int a5 = this.a.a(a4);
+                            if (b3 < 0 || a5 < 0) {
+                                return;
+                            }
+                            int i35 = a4.rowspan;
+                            if (i35 == 0) {
+                                i35 = 1;
+                            }
+                            int i36 = a4.colspan;
+                            if (i36 == 0) {
+                                i36 = 1;
+                            }
+                            int[] iArr10 = this.f;
+                            float f21 = (iArr10[b3] + iArr10[Math.min(b3 + i35, this.a.b)]) / 2.0f;
+                            paint3.setColor(this.M ? this.T : this.S);
+                            for (int i37 = -1; i37 <= 1; i37++) {
+                                canvas2.drawCircle(M2, (i37 * M) + f21, O2, paint3);
+                            }
+                            int[] iArr11 = this.e;
+                            float f22 = (iArr11[a5] + iArr11[Math.min(a5 + i36, this.a.c)]) / 2.0f;
+                            paint3.setColor(this.N ? this.T : this.S);
+                            for (int i38 = -1; i38 <= 1; i38++) {
+                                canvas2.drawCircle((i38 * M) + f22, M3, O2, paint3);
+                            }
+                            return;
+                        }
+                        return;
+                    }
+                    int k2 = k();
+                    int r2 = r();
+                    int j2 = j();
+                    int q2 = q();
+                    if (k2 < 0 || j2 < 0) {
+                        return;
+                    }
+                    dlc a6 = a();
+                    boolean v = v();
+                    int b4 = a6 == null ? k2 : this.a.b(a6);
+                    if (a6 == null) {
+                        min = b4 + 1;
+                    } else {
+                        int i39 = a6.rowspan;
+                        if (i39 == 0) {
+                            i39 = 1;
+                        }
+                        min = Math.min(i39 + b4, this.a.b);
+                    }
+                    int[] iArr12 = this.f;
+                    float f23 = (v ? iArr12[k2] + iArr12[r2 + 1] : iArr12[b4] + iArr12[min]) / 2.0f;
+                    paint3.setColor((v && d(k2, r2)) ? this.T : this.S);
+                    for (int i40 = -1; i40 <= 1; i40++) {
+                        canvas2.drawCircle(M2, (i40 * M) + f23, O2, paint3);
+                    }
+                    boolean u = u();
+                    int a7 = a6 == null ? j2 : this.a.a(a6);
+                    if (a6 == null) {
+                        min2 = a7 + 1;
+                    } else {
+                        int i41 = a6.colspan;
+                        if (i41 == 0) {
+                            i41 = 1;
+                        }
+                        min2 = Math.min(i41 + a7, this.a.c);
+                    }
+                    int[] iArr13 = this.e;
+                    if (u) {
+                        i = iArr13[j2];
+                        i2 = iArr13[q2 + 1];
+                    } else {
+                        i = iArr13[a7];
+                        i2 = iArr13[min2];
+                    }
+                    float f24 = (i + i2) / 2.0f;
+                    paint3.setColor((u && c(j2, q2)) ? this.T : this.S);
+                    for (int i42 = -1; i42 <= 1; i42++) {
+                        canvas2.drawCircle((i42 * M) + f24, M3, O2, paint3);
+                    }
+                    return;
+                }
                 return;
             }
-            c = 1;
-            if (srcVar == null) {
-            }
-            srcVar.flags = 0;
-            srcVar.bg_primary = c != 1;
-            srcVar.bg_danger = c != 2;
-            srcVar.bg_success = c != 3;
-            srcVar.link = false;
-            textbutton.style = srcVar;
-            text = gk9Var.getText();
-            if (text != null) {
+        }
+        canvas2 = canvas;
+        if (this.a == null) {
+        }
+    }
+
+    public final boolean e(int i) {
+        if (i >= 0 && i < this.a.c) {
+            for (int i2 = 0; i2 < this.a.b; i2++) {
+                if (p(i2, i)) {
+                    return true;
+                }
             }
         }
+        return false;
+    }
+
+    public final float f(int i, int i2) {
+        int i3;
+        int i4;
+        lqe lqeVar = this.a;
+        int i5 = lqeVar.c;
+        int i6 = lqeVar.b;
+        int[] iArr = this.e;
+        if (i != iArr[0]) {
+            if (i == iArr[i5]) {
+                i3 = i5 - 1;
+            }
+            return 0.0f;
+        }
+        i3 = 0;
+        int[] iArr2 = this.f;
+        if (i2 != iArr2[0]) {
+            i4 = i2 == iArr2[i6] ? i6 - 1 : 0;
+            return 0.0f;
+        }
+        if (i3 >= 0 && i4 >= 0 && p(i4, i3)) {
+            return Math.min(pm.O(10.0f), Math.min(this.c[i3], this.d[i4]) / 2.0f);
+        }
+        return 0.0f;
+    }
+
+    public final void g(Canvas canvas, int i, int i2) {
+        float O = i - pm.O(1.0f);
+        float O2 = pm.O(1.0f) + i2;
+        float f = this.f[this.a.b];
+        float M = pm.M(16.0f) + f;
+        float min = Math.min(pm.O(10.0f), (O2 - O) / 2.0f);
+        float f2 = f(i, this.f[this.a.b]);
+        float f3 = f(i2, this.f[this.a.b]);
+        this.J.rewind();
+        this.J.moveTo(O, f - f2);
+        this.J.lineTo(O, M - min);
+        float f4 = min * 2.0f;
+        float f5 = M - f4;
+        RectF rectF = this.I;
+        rectF.set(O, f5, O + f4, M);
+        this.J.arcTo(rectF, 180.0f, -90.0f);
+        this.J.lineTo(O2 - min, M);
+        rectF.set(O2 - f4, f5, O2, M);
+        this.J.arcTo(rectF, 90.0f, -90.0f);
+        this.J.lineTo(O2, f - f3);
+        if (f3 > 0.0f) {
+            float f6 = f3 * 2.0f;
+            rectF.set(O2 - f6, f - f6, O2, f);
+            this.J.arcTo(rectF, 0.0f, 90.0f);
+        } else {
+            this.J.lineTo(O2, f);
+        }
+        this.J.lineTo(O + f2, f);
+        if (f2 > 0.0f) {
+            float f7 = f2 * 2.0f;
+            rectF.set(O, f - f7, f7 + O, f);
+            this.J.arcTo(rectF, 90.0f, 90.0f);
+        } else {
+            this.J.lineTo(O, f);
+        }
+        this.J.close();
+        canvas.drawPath(this.J, this.y);
+    }
+
+    public lqe getModel() {
+        return this.a;
+    }
+
+    public final void h(Canvas canvas, int i, int i2) {
+        float O = i - pm.O(1.0f);
+        float O2 = pm.O(1.0f) + i2;
+        float M = this.e[0] - pm.M(16.0f);
+        float min = Math.min(pm.O(10.0f), (O2 - O) / 2.0f);
+        float f = f(this.e[0], i);
+        float f2 = f(this.e[0], i2);
+        this.J.rewind();
+        this.J.moveTo(this.e[0] + f, O);
+        this.J.lineTo(M + min, O);
+        float f3 = min * 2.0f;
+        float f4 = M + f3;
+        RectF rectF = this.I;
+        rectF.set(M, O, f4, O + f3);
+        this.J.arcTo(rectF, 270.0f, -90.0f);
+        this.J.lineTo(M, O2 - min);
+        rectF.set(M, O2 - f3, f4, O2);
+        this.J.arcTo(rectF, 180.0f, -90.0f);
+        this.J.lineTo(this.e[0] + f2, O2);
+        if (f2 > 0.0f) {
+            int i3 = this.e[0];
+            float f5 = f2 * 2.0f;
+            rectF.set(i3, O2 - f5, i3 + f5, O2);
+            this.J.arcTo(rectF, 90.0f, 90.0f);
+        } else {
+            this.J.lineTo(this.e[0], O2);
+        }
+        this.J.lineTo(this.e[0], O + f);
+        if (f > 0.0f) {
+            int i4 = this.e[0];
+            float f6 = f * 2.0f;
+            rectF.set(i4, O, i4 + f6, f6 + O);
+            this.J.arcTo(rectF, 180.0f, 90.0f);
+        } else {
+            this.J.lineTo(this.e[0], O);
+        }
+        this.J.close();
+        canvas.drawPath(this.J, this.y);
+    }
+
+    public final void i(float f, int i, int i2, Canvas canvas) {
+        float f2 = f(i, i2);
+        if (f2 <= 0.0f) {
+            return;
+        }
+        float f3 = i == this.e[0] ? i + f2 : i - f2;
+        float f4 = i2 == this.f[0] ? i2 + f2 : i2 - f2;
+        RectF rectF = this.I;
+        rectF.set(f3 - f2, f4 - f2, f3 + f2, f4 + f2);
+        canvas.drawArc(rectF, f, 90.0f, false, this.w);
+    }
+
+    public final int j() {
+        for (int i = 0; i < this.a.c; i++) {
+            if (e(i)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public final int k() {
+        for (int i = 0; i < this.a.b; i++) {
+            if (t(i)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public final boolean l() {
+        lqe lqeVar = this.a;
+        if (lqeVar != null && this.h != null) {
+            ArrayList arrayList = lqeVar.g;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                if (((LinkedHashSet) ((jx8) this.h).b).contains((dlc) obj)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public final ql9 m(dlc dlcVar) {
+        for (int i = 0; i < getChildCount(); i++) {
+            View childAt = getChildAt(i);
+            if (childAt instanceof ql9) {
+                ql9 ql9Var = (ql9) childAt;
+                if (ql9Var.b == dlcVar) {
+                    return ql9Var;
+                }
+            }
+        }
+        return null;
+    }
+
+    public final boolean n(int i) {
+        if (i < 0 || i >= this.a.c) {
+            return false;
+        }
+        for (int i2 = 0; i2 < this.a.b; i2++) {
+            if (!p(i2, i)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public final boolean o(int i) {
+        if (i < 0 || i >= this.a.b) {
+            return false;
+        }
+        for (int i2 = 0; i2 < this.a.c; i2++) {
+            if (!p(i, i2)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        if (this.a != null) {
+            for (int i5 = 0; i5 < getChildCount(); i5++) {
+                View childAt = getChildAt(i5);
+                if (childAt instanceof ql9) {
+                    ql9 ql9Var = (ql9) childAt;
+                    int b = this.a.b(ql9Var.b);
+                    int a = this.a.a(ql9Var.b);
+                    if (b >= 0 && a >= 0) {
+                        int i6 = this.e[a];
+                        int i7 = this.f[b];
+                        ql9Var.layout(i6, i7, ql9Var.getMeasuredWidth() + i6, ql9Var.getMeasuredHeight() + i7);
+                    }
+                }
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int ceil;
+        int M = pm.M(20.0f);
+        int M2 = pm.M(4.0f);
+        int M3 = pm.M(4.0f);
+        int M4 = pm.M(10.0f);
+        lqe lqeVar = this.a;
+        if (lqeVar == null || lqeVar.b == 0 || lqeVar.c == 0) {
+            setMeasuredDimension(View.MeasureSpec.getSize(i), M2 + M4);
+            this.c = new int[0];
+            this.d = new int[0];
+            this.e = new int[0];
+            this.f = new int[0];
+            return;
+        }
+        int size = (View.MeasureSpec.getSize(i) - M) - M3;
+        lqe lqeVar2 = this.a;
+        int i7 = lqeVar2.b;
+        int i8 = lqeVar2.c;
+        this.c = new int[i8];
+        this.d = new int[i7];
+        int M5 = pm.M(lqeVar2.a.compact ? 20.0f : 50.0f);
+        int M6 = pm.M((this.a.a.compact ? 5 : 12) << 1);
+        int max = Math.max(1, Math.max(M5, i8 > 1 ? Math.round(size * 0.8f) : size) - M6);
+        ArrayList arrayList = new ArrayList();
+        int i9 = 0;
+        while (i9 < getChildCount()) {
+            View childAt = getChildAt(i9);
+            if (childAt instanceof ql9) {
+                ql9 ql9Var = (ql9) childAt;
+                kg9 kg9Var = ql9Var.a;
+                int a = this.a.a(ql9Var.b);
+                if (a >= 0 && a < i8) {
+                    int i10 = i9;
+                    Editable text = kg9Var.getText();
+                    if (text == null) {
+                        i4 = M;
+                        i5 = M3;
+                        ceil = 0;
+                    } else {
+                        i4 = M;
+                        i5 = M3;
+                        ceil = (int) Math.ceil(Layout.getDesiredWidth(text, kg9Var.getPaint()));
+                    }
+                    i6 = i10;
+                    arrayList.add(pdi.b(text, kg9Var.getPaint(), a, lqe.m(ql9Var.b), M6, max, ceil));
+                    i9 = i6 + 1;
+                    M = i4;
+                    M3 = i5;
+                }
+            }
+            i4 = M;
+            i5 = M3;
+            i6 = i9;
+            i9 = i6 + 1;
+            M = i4;
+            M3 = i5;
+        }
+        int i11 = M;
+        int i12 = M3;
+        System.arraycopy(pdi.a(i8, size, M5, arrayList), 0, this.c, 0, i8);
+        int i13 = 0;
+        for (int i14 : this.c) {
+            i13 += i14;
+        }
+        if (i13 < size && i8 > 0) {
+            int i15 = size - i13;
+            int i16 = 0;
+            while (i16 < i8) {
+                int round = i16 == i8 + (-1) ? i15 : Math.round((this.c[i16] * i15) / i13);
+                int[] iArr = this.c;
+                int i17 = iArr[i16] + round;
+                iArr[i16] = i17;
+                i15 -= round;
+                i13 -= i17 - round;
+                i16++;
+            }
+        }
+        for (int i18 = 0; i18 < getChildCount(); i18++) {
+            View childAt2 = getChildAt(i18);
+            if (childAt2 instanceof ql9) {
+                ql9 ql9Var2 = (ql9) childAt2;
+                int b = this.a.b(ql9Var2.b);
+                int a2 = this.a.a(ql9Var2.b);
+                int m = lqe.m(ql9Var2.b);
+                int i19 = 0;
+                for (int i20 = a2; i20 < a2 + m && i20 < i8; i20++) {
+                    i19 += this.c[i20];
+                }
+                ql9Var2.measure(View.MeasureSpec.makeMeasureSpec(i19, TLObject.FLAG_30), 0);
+                if (lqe.n(ql9Var2.b) == 1) {
+                    int measuredHeight = ql9Var2.getMeasuredHeight();
+                    int[] iArr2 = this.d;
+                    if (measuredHeight > iArr2[b]) {
+                        iArr2[b] = ql9Var2.getMeasuredHeight();
+                    }
+                }
+            }
+        }
+        for (int i21 = 0; i21 < getChildCount(); i21++) {
+            View childAt3 = getChildAt(i21);
+            if (childAt3 instanceof ql9) {
+                ql9 ql9Var3 = (ql9) childAt3;
+                int b2 = this.a.b(ql9Var3.b);
+                int n = lqe.n(ql9Var3.b);
+                if (n > 1) {
+                    int i22 = b2;
+                    int i23 = 0;
+                    while (true) {
+                        i3 = b2 + n;
+                        if (i22 >= i3 || i22 >= i7) {
+                            break;
+                        }
+                        i23 += this.d[i22];
+                        i22++;
+                    }
+                    int measuredHeight2 = ql9Var3.getMeasuredHeight();
+                    if (measuredHeight2 > i23) {
+                        int i24 = measuredHeight2 - i23;
+                        int max2 = i24 / Math.max(n, 1);
+                        int max3 = i24 % Math.max(n, 1);
+                        while (b2 < i3 && b2 < i7) {
+                            int[] iArr3 = this.d;
+                            iArr3[b2] = (max3 > 0 ? 1 : 0) + max2 + iArr3[b2];
+                            if (max3 > 0) {
+                                max3--;
+                            }
+                            b2++;
+                        }
+                    }
+                }
+            }
+        }
+        for (int i25 = 0; i25 < getChildCount(); i25++) {
+            View childAt4 = getChildAt(i25);
+            if (childAt4 instanceof ql9) {
+                ql9 ql9Var4 = (ql9) childAt4;
+                int b3 = this.a.b(ql9Var4.b);
+                int a3 = this.a.a(ql9Var4.b);
+                int m2 = lqe.m(ql9Var4.b);
+                int n2 = lqe.n(ql9Var4.b);
+                int i26 = 0;
+                for (int i27 = a3; i27 < a3 + m2 && i27 < i8; i27++) {
+                    i26 += this.c[i27];
+                }
+                int i28 = 0;
+                for (int i29 = b3; i29 < b3 + n2 && i29 < i7; i29++) {
+                    i28 += this.d[i29];
+                }
+                ql9Var4.measure(View.MeasureSpec.makeMeasureSpec(i26, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(i28, TLObject.FLAG_30));
+            }
+        }
+        int[] iArr4 = new int[i8 + 1];
+        this.e = iArr4;
+        iArr4[0] = i11;
+        int i30 = 0;
+        while (i30 < i8) {
+            int[] iArr5 = this.e;
+            int i31 = i30 + 1;
+            iArr5[i31] = iArr5[i30] + this.c[i30];
+            i30 = i31;
+        }
+        int[] iArr6 = new int[i7 + 1];
+        this.f = iArr6;
+        iArr6[0] = M2;
+        int i32 = 0;
+        while (i32 < i7) {
+            int[] iArr7 = this.f;
+            int i33 = i32 + 1;
+            iArr7[i33] = iArr7[i32] + this.d[i32];
+            i32 = i33;
+        }
+        setMeasuredDimension(Math.max(this.e[i8] + i12, size + i11 + i12), this.f[i7] + M4);
+    }
+
+    public final boolean p(int i, int i2) {
+        ol9 ol9Var;
+        lqe lqeVar = this.a;
+        if (lqeVar == null || (ol9Var = this.h) == null || i < 0 || i >= lqeVar.b || i2 < 0 || i2 >= lqeVar.c) {
+            return false;
+        }
+        return ((LinkedHashSet) ((jx8) ol9Var).b).contains(lqeVar.d[i][i2]);
+    }
+
+    public final int q() {
+        for (int i = this.a.c - 1; i >= 0; i--) {
+            if (e(i)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public final int r() {
+        for (int i = this.a.b - 1; i >= 0; i--) {
+            if (t(i)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public final void s() {
+        for (int childCount = getChildCount() - 1; childCount >= 0; childCount--) {
+            if (getChildAt(childCount) instanceof ql9) {
+                removeViewAt(childCount);
+            }
+        }
+        lqe lqeVar = this.a;
+        if (lqeVar != null) {
+            int size = lqeVar.g.size();
+            for (int i = 0; i < size; i++) {
+                dlc dlcVar = (dlc) this.a.g.get(i);
+                ql9 ql9Var = new ql9(getContext(), this.b);
+                ql9Var.setCompact(this.a.a.compact);
+                ql9Var.b(dlcVar);
+                addView(ql9Var);
+            }
+        }
+    }
+
+    public void setModel(lqe lqeVar) {
+        this.a = lqeVar;
+        s();
+    }
+
+    public void setSelectionProvider(ol9 ol9Var) {
+        this.h = ol9Var;
+        invalidate();
+    }
+
+    public final boolean t(int i) {
+        if (i >= 0 && i < this.a.b) {
+            for (int i2 = 0; i2 < this.a.c; i2++) {
+                if (p(i, i2)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public final boolean u() {
+        if (l()) {
+            return !d(k(), r()) || c(j(), q());
+        }
+        return false;
+    }
+
+    public final boolean v() {
+        if (l()) {
+            return !c(j(), q()) || d(k(), r());
+        }
+        return false;
     }
 }

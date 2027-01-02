@@ -2,31 +2,62 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class b4d extends a2d {
-    public int chat_id;
-    public int date;
-    public int max_date;
+public final class b4d extends e2d {
+    public boolean closed;
+    public int flags;
+    public boolean hidden;
+    public long icon_emoji_id;
+    public ylc peer;
+    public String title;
+    public int topic_id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateEncryptedMessagesRead";
+        return "updateEditForumTopic";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.chat_id = inputSerializedData.readInt32(z);
-        this.max_date = inputSerializedData.readInt32(z);
-        this.date = inputSerializedData.readInt32(z);
+        this.flags = inputSerializedData.readInt32(z);
+        this.peer = ylc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.topic_id = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.title = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.icon_emoji_id = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.closed = inputSerializedData.readBool(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.hidden = inputSerializedData.readBool(z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(956179895);
-        outputSerializedData.writeInt32(this.chat_id);
-        outputSerializedData.writeInt32(this.max_date);
-        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeInt32(593913436);
+        int flag = TLObject.setFlag(this.flags, 1, this.title != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.topic_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.title);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt64(this.icon_emoji_id);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeBool(this.closed);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeBool(this.hidden);
+        }
     }
 }

@@ -1,67 +1,69 @@
 // default package
 
-import java.util.Iterator;
-import java.util.List;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.content.SharedPreferences;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class rr2 {
-    public final /* synthetic */ byte a = 0;
-    public vr5 b;
-    public rfi c;
-    public ax3 d;
-    public boolean e;
-    public boolean f;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class rr2 extends pr2 {
+    public final float d;
+    public final int e;
+    public volatile float f;
 
-    public rr2(List list, rfi rfiVar, ax3 ax3Var, boolean z, boolean z2) {
-        boolean z3 = true;
-        Iterator it = list.iterator();
-        if (it.hasNext()) {
-            ((uw3) it.next()).getClass();
-        } else {
-            z3 = false;
-        }
-        a7i.e("Composition must have at least one non-looping sequence.", z3);
-        this.b = vr5.q(list);
-        this.c = rfiVar;
-        this.d = ax3Var;
-        this.e = z;
-        this.f = z2;
+    public rr2(String str, int i, float f) {
+        super(str);
+        this.d = f;
+        this.e = i;
+        this.f = f;
     }
 
-    public final rr2 a() {
-        return new rr2(this.b, this.c, this.d, this.e, this.f);
+    @Override // pr2
+    public final boolean b(SharedPreferences.Editor editor, e7c e7cVar) {
+        if (!(e7cVar instanceof i7c)) {
+            return false;
+        }
+        float f = (float) ((i7c) e7cVar).value;
+        if (Float.isNaN(f) || Float.isInfinite(f)) {
+            return false;
+        }
+        float max = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, f));
+        if (max == this.f) {
+            return false;
+        }
+        this.f = max;
+        editor.putFloat(e(), max);
+        return true;
+    }
+
+    @Override // pr2
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.e != 2) {
+            return false;
+        }
+        float f = this.f;
+        float f2 = this.d;
+        if (f == f2) {
+            return false;
+        }
+        this.f = f2;
+        editor.remove(e());
+        return true;
+    }
+
+    @Override // pr2
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            this.f = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, sharedPreferences.getFloat(e(), this.d)));
+        } catch (ClassCastException e) {
+            xc4.g(e, true);
+            this.f = this.d;
+        }
+    }
+
+    public final float f() {
+        return this.f;
     }
 
     public final String toString() {
-        switch (this.a) {
-            case 1:
-                vr5 vr5Var = this.b;
-                JSONObject jSONObject = new JSONObject();
-                try {
-                    JSONArray jSONArray = new JSONArray();
-                    for (int i = 0; i < vr5Var.size(); i++) {
-                        jSONArray.put(((uw3) vr5Var.get(i)).b());
-                    }
-                    jSONObject.put("sequences", jSONArray);
-                    jSONObject.put("effects", this.d.a());
-                    jSONObject.put("transmuxAudio", false);
-                    jSONObject.put("transmuxVideo", this.e);
-                    jSONObject.put("hdrMode", 0);
-                    jSONObject.put("retainHdrFromUltraHdrImage", this.f);
-                } catch (JSONException e) {
-                    log.h("Composition", "JSON conversion failed.", e);
-                    jSONObject = new JSONObject();
-                }
-                return jSONObject.toString();
-            default:
-                return super.toString();
-        }
-    }
-
-    public /* synthetic */ rr2() {
+        return this.a + "=" + this.f;
     }
 }

@@ -1,39 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class gva implements yjf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zxa b;
-    public final /* synthetic */ q05 c;
+import j$.util.Objects;
 
-    public /* synthetic */ gva(zxa zxaVar, q05 q05Var, byte b) {
-        this.a = b;
-        this.b = zxaVar;
-        this.c = q05Var;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class gva {
+    public final long a;
+    public final int b;
+
+    public gva(long j, int i) {
+        this.a = j;
+        this.b = i;
     }
 
-    @Override // yjf
-    public final void a(Object obj) {
-        byte b = this.a;
-        q05 q05Var = this.c;
-        zxa zxaVar = this.b;
-        Boolean bool = (Boolean) obj;
-        switch (b) {
-            case 0:
-                zxaVar.e2.setLoading(bool.booleanValue());
-                if (q05Var != null) {
-                    q05Var.z0(bool.booleanValue());
-                    break;
-                }
-                break;
-            default:
-                zxaVar.e2.setLoading(bool.booleanValue());
-                if (q05Var != null) {
-                    q05Var.z0(bool.booleanValue());
-                    break;
-                }
-                break;
+    public static gva a(int i, long j) {
+        return new gva(j, i);
+    }
+
+    public static gva b(n57 n57Var) {
+        if (n57Var == null) {
+            return null;
         }
+        a9c a9cVar = n57Var.k;
+        return (a9cVar == null || !(a9cVar.isThreadMessage || n57Var.y3()) || n57Var.k.fwd_from == null) ? new gva(n57.E0(n57Var.k), n57Var.j1()) : new gva(n57Var.d1(), n57Var.k.fwd_from.saved_from_msg_id);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof gva) {
+            gva gvaVar = (gva) obj;
+            if (gvaVar.a == this.a && gvaVar.b == this.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Integer.valueOf(this.b));
     }
 }

@@ -1,38 +1,36 @@
 // default package
 
-import org.telegram.messenger.voip.GroupCallMessage;
-import org.telegram.messenger.voip.GroupCallMessagesController;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class ge5 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ GroupCallMessagesController b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ GroupCallMessage d;
+    public final /* synthetic */ qe5 b;
 
-    public /* synthetic */ ge5(GroupCallMessagesController groupCallMessagesController, long j, GroupCallMessage groupCallMessage, byte b) {
+    public /* synthetic */ ge5(qe5 qe5Var, byte b) {
         this.a = b;
-        this.b = groupCallMessagesController;
-        this.c = j;
-        this.d = groupCallMessage;
+        this.b = qe5Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        GroupCallMessage groupCallMessage = this.d;
-        long j = this.c;
-        GroupCallMessagesController groupCallMessagesController = this.b;
+        qe5 qe5Var = this.b;
         switch (b) {
             case 0:
-                groupCallMessagesController.lambda$processUpdate$1(j, groupCallMessage);
+                qe5Var.finishFragment();
                 break;
             case 1:
-                groupCallMessagesController.lambda$processUpdate$2(j, groupCallMessage);
+                qe5Var.s0();
+                qe5Var.m0();
+                break;
+            case 2:
+                qe5Var.getClass();
+                qe5Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
                 break;
             default:
-                groupCallMessagesController.lambda$processUpdate$0(j, groupCallMessage);
+                qe5Var.n.postOnAnimation(new ge5(qe5Var, (byte) 1));
                 break;
         }
     }

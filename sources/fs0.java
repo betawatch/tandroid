@@ -1,128 +1,104 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.beta.R;
+import android.text.TextUtils;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class fs0 extends Drawable implements vz {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final ImageReceiver d;
-    public final ImageReceiver e;
-    public final Drawable f;
-    public int h;
+public final /* synthetic */ class fs0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ f12 b;
 
-    public fs0(Context context, s8d s8dVar, s8d s8dVar2) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.d = imageReceiver;
-        ImageReceiver imageReceiver2 = new ImageReceiver(null);
-        this.e = imageReceiver2;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(pm.M(2.0f));
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setColor(-1);
-        Drawable mutate = context.getResources().getDrawable(R.drawable.filled_location).mutate();
-        this.f = mutate;
-        int v0 = ave.v0(null, ave.F5, false);
-        this.h = v0;
-        mutate.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-        nd0 nd0Var = new nd0((wue) null);
-        nd0Var.p(s8dVar);
-        imageReceiver.S(s8dVar, nd0Var, null);
-        imageReceiver.o0(pm.M(25.0f));
-        nd0 nd0Var2 = new nd0((wue) null);
-        nd0Var2.p(s8dVar2);
-        imageReceiver2.S(s8dVar2, nd0Var2, null);
-        imageReceiver2.o0(pm.M(25.0f));
+    public /* synthetic */ fs0(f12 f12Var, byte b) {
+        this.a = b;
+        this.b = f12Var;
     }
 
-    @Override // vz
-    public final void a(d79 d79Var) {
-        this.e.n0(d79Var);
-        this.d.n0(d79Var);
-    }
-
-    @Override // vz
-    public final void b(ImageReceiver imageReceiver) {
-        this.d.J();
-        this.e.J();
-    }
-
-    @Override // vz
-    public final void c(ImageReceiver imageReceiver) {
-        this.d.H();
-        this.e.H();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        int i = ave.F5;
-        int v0 = ave.v0(null, i, false);
-        Paint paint = this.b;
-        paint.setColor(v0);
-        float M = pm.M(136.0f) / 2.0f;
-        float centerY = bounds.centerY() - pm.M(25.0f);
-        float M2 = pm.M(50.0f);
-        float M3 = pm.M(50.0f);
-        ImageReceiver imageReceiver = this.d;
-        imageReceiver.g0(bounds.centerX() - M, centerY, M2, M3);
-        imageReceiver.g(canvas);
-        float centerX = (bounds.centerX() - M) + pm.M(41.0f);
-        float M4 = pm.M(16.0f) + bounds.centerY();
-        canvas.drawCircle(centerX, M4, pm.M(14.0f), paint);
-        canvas.drawCircle(centerX, M4, pm.M(12.0f), this.c);
-        int v02 = ave.v0(null, i, false);
-        int i2 = this.h;
-        Drawable drawable = this.f;
-        if (v02 != i2) {
-            this.h = v02;
-            drawable.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.SRC_IN));
+    @Override // java.lang.Runnable
+    public final void run() {
+        t02 t02Var;
+        x52 x52Var;
+        byte b = this.a;
+        boolean z = false;
+        f12 f12Var = this.b;
+        switch (b) {
+            case 0:
+                f12Var.hide();
+                break;
+            case 1:
+                zu3 zu3Var = f12Var.k1 ? f12Var.b2 : f12Var.Q1;
+                f12Var.Z0(zu3Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(zu3Var.getText().toString().trim()));
+                break;
+            case 2:
+                f12Var.s1(false);
+                break;
+            case 3:
+                f12Var.s1(true);
+                break;
+            case 4:
+                f12Var.v3 = false;
+                f12Var.i1();
+                break;
+            case 5:
+                f12Var.y = null;
+                f12Var.H = (byte) 0;
+                f12Var.d();
+                break;
+            case 6:
+                f12 f12Var2 = this.b;
+                fx1 fx1Var = f12Var2.p1;
+                long i = fx1Var != null ? fx1Var.i() : 0L;
+                j02 j02Var = f12Var2.U1;
+                f12Var2.Z1 = i;
+                j02Var.setEffect(i);
+                t02 t02Var2 = f12Var2.K1;
+                if (t02Var2 == f12Var2.s1 || t02Var2 == f12Var2.z1) {
+                    z = f12Var2.R0(false, 0, 0, i, f12Var2.w0());
+                } else if (!t02Var2.W(false, 0, 0, i, f12Var2.w0())) {
+                    f12Var2.dismiss();
+                }
+                fx1 fx1Var2 = f12Var2.p1;
+                if (fx1Var2 != null) {
+                    fx1Var2.f(!z);
+                    f12Var2.p1 = null;
+                    break;
+                }
+                break;
+            case 7:
+                f12Var.C2 = null;
+                t02 t02Var3 = f12Var.K1;
+                if (t02Var3 != f12Var.s1 && (t02Var = f12Var.L1) != (x52Var = f12Var.z1) && t02Var3 != t02Var && t02Var3 != x52Var) {
+                    f12Var.d.removeView(t02Var3);
+                }
+                f12Var.K1.setVisibility(8);
+                f12Var.K1.B();
+                f12Var.L1.U();
+                t02 t02Var4 = f12Var.L1;
+                f12Var.K1 = t02Var4;
+                f12Var.L1 = null;
+                int[] iArr = f12Var.i3.b;
+                iArr[0] = iArr[1];
+                if (f12Var.D3 == null && f12Var.C3 != f12.j1(t02Var4)) {
+                    f12Var.A(f12Var.K1);
+                }
+                f12Var.M0();
+                f12Var.p1(f12Var.K1);
+                f12Var.T0(f12Var.k1, false);
+                f12Var.D(true);
+                f12Var.U();
+                f12Var.b4 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                f12Var.q1(f12Var.K1, 0);
+                break;
+            default:
+                f12Var.V(true);
+                e eVar = f12Var.n1;
+                if (eVar != null) {
+                    eVar.presentFragment(new PremiumPreviewFragment(0, "caption_limit"));
+                    break;
+                }
+                break;
         }
-        drawable.setBounds((int) (centerX - pm.M(9.0f)), (int) (M4 - pm.M(9.0f)), (int) (centerX + pm.M(9.0f)), (int) (M4 + pm.M(9.0f)));
-        drawable.draw(canvas);
-        float centerX2 = bounds.centerX() - pm.M(3.33f);
-        float centerY2 = bounds.centerY() - pm.M(7.0f);
-        float M5 = pm.M(3.33f) + bounds.centerX();
-        float centerY3 = bounds.centerY();
-        Paint paint2 = this.a;
-        canvas.drawLine(centerX2, centerY2, M5, centerY3, paint2);
-        canvas.drawLine(bounds.centerX() - pm.M(3.33f), pm.M(7.0f) + bounds.centerY(), pm.M(3.33f) + bounds.centerX(), bounds.centerY(), paint2);
-        float centerY4 = bounds.centerY() - pm.M(25.0f);
-        float M6 = pm.M(50.0f);
-        float M7 = pm.M(50.0f);
-        ImageReceiver imageReceiver2 = this.e;
-        imageReceiver2.g0((bounds.centerX() + M) - pm.M(50.0f), centerY4, M6, M7);
-        imageReceiver2.g(canvas);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -6,7 +6,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.a;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ku implements Runnable {
     public final /* synthetic */ byte a;
@@ -27,8 +27,8 @@ public final /* synthetic */ class ku implements Runnable {
                 float currentProgress = 0.7f - lVar.l0.h0.getCurrentProgress();
                 if (currentProgress > 0.0f) {
                     float f = currentProgress < 0.25f ? 0.01f : 0.02f;
-                    b86 b86Var = lVar.l0.h0;
-                    b86Var.a(true, b86Var.getCurrentProgress() + f);
+                    w56 w56Var = lVar.l0.h0;
+                    w56Var.a(true, w56Var.getCurrentProgress() + f);
                     pm.i3(lVar.n0, 100L);
                     break;
                 }
@@ -63,9 +63,9 @@ public final /* synthetic */ class ku implements Runnable {
             case 8:
                 e T = LaunchActivity.T();
                 if (T != null) {
-                    uh0 uh0Var = new uh0();
-                    uh0Var.a = true;
-                    T.showAsSheet(new n6g(new hu(lVar, (byte) 3)), uh0Var);
+                    th0 th0Var = new th0();
+                    th0Var.a = true;
+                    T.showAsSheet(new j6g(new hu(lVar, (byte) 3)), th0Var);
                     break;
                 }
                 break;
@@ -88,7 +88,7 @@ public final /* synthetic */ class ku implements Runnable {
                         break;
                     }
                 } catch (Exception e) {
-                    qe4.g(e, true);
+                    xc4.g(e, true);
                     return;
                 }
                 break;

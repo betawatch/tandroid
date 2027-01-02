@@ -1,17 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.content.Context;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class lri {
-    public final boolean equals(Object obj) {
-        return obj == this || (obj instanceof lri);
+public final class lri implements kri {
+    public final ArrayList a;
+
+    public lri(Context context, eri eriVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        eriVar.getClass();
+        arrayList.add(new vri(context, eriVar));
     }
 
-    public final int hashCode() {
-        return -535171828;
-    }
-
-    public final String toString() {
-        return "MLKitLoggingOptions{libraryName=subject-segmentation, enableFirelog=true, firelogEventType=1}";
+    @Override // kri
+    public final void a(xy xyVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((kri) obj).a(xyVar);
+        }
     }
 }

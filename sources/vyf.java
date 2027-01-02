@@ -1,121 +1,55 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class vyf extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wzf b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class vyf extends qm7 {
+    public final /* synthetic */ ViewGroup V1;
+    public final /* synthetic */ View[] W1;
+    public final /* synthetic */ Context X1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ vyf(wzf wzfVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = wzfVar;
+    public vyf(Context context, ViewGroup viewGroup, ave aveVar, ViewGroup viewGroup2, View[] viewArr, Context context2) {
+        super(context, viewGroup, aveVar);
+        this.V1 = viewGroup2;
+        this.W1 = viewArr;
+        this.X1 = context2;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchSetPressed(boolean z) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                super.dispatchSetPressed(z);
-                break;
+    @Override // qm7, nz0
+    public final void K0(float f) {
+        super.K0(f);
+        if (this.V1 instanceof srf) {
+            this.t0.setBounds(0, (int) f, this.b.getWidth(), this.b.getHeight());
         }
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        int i;
-        switch (this.a) {
-            case 0:
-                wzf wzfVar = this.b;
-                if (wzfVar.y0) {
-                    za zaVar = wzfVar.a;
-                    i = -(zaVar != null ? zaVar.getPaddingTop() : 0);
-                } else {
-                    i = 0;
-                }
-                canvas.save();
-                int width = getWidth();
-                int height = getHeight();
-                za zaVar2 = wzfVar.a;
-                canvas.clipRect(0, i, width, (zaVar2 != null ? zaVar2.getPaddingBottom() : 0) + height);
-                boolean drawChild = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild;
-            default:
-                return super.drawChild(canvas, view, j);
-        }
+    @Override // nz0
+    public final boolean Q0() {
+        return !(this.V1 instanceof srf);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 0:
-                super.onAttachedToWindow();
-                if (getParent() instanceof ViewGroup) {
-                    ((ViewGroup) getParent()).setClipChildren(false);
-                    break;
-                }
-                break;
-            default:
-                super.onAttachedToWindow();
-                break;
-        }
+    @Override // qm7
+    public final int U0() {
+        return eve.u0(eve.X5, this.K0);
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                wzf wzfVar = this.b;
-                tr1 tr1Var = wzfVar.A0;
-                za zaVar = wzfVar.a;
-                int i5 = -(zaVar != null ? zaVar.getPaddingTop() : 0);
-                int i6 = i3 - i;
-                int i7 = i4 - i2;
-                za zaVar2 = wzfVar.a;
-                tr1Var.layout(0, i5, i6, (zaVar2 != null ? zaVar2.getPaddingBottom() : 0) + i7);
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
+    @Override // qm7, ny0, android.app.Dialog
+    public final void show() {
+        super.show();
+        if (this.V1 instanceof srf) {
+            View[] viewArr = this.W1;
+            if (viewArr[0] == null) {
+                w3a w3aVar = new w3a(this, this.X1);
+                viewArr[0] = w3aVar;
+                this.b.addView(w3aVar, 0, f2i.e(-1, 50, 80));
+            }
+            this.b.setBackground(null);
+            this.b.setPadding(0, 0, 0, 0);
+            this.m1.setPadding(0, 0, 0, 0);
         }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        wzf wzfVar = this.b;
-        switch (b) {
-            case 0:
-                int size = View.MeasureSpec.getSize(i);
-                int size2 = View.MeasureSpec.getSize(i2);
-                setMeasuredDimension(size, size2);
-                wzfVar.s1(0);
-                wzfVar.s1(1);
-                tr1 tr1Var = wzfVar.A0;
-                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
-                za zaVar = wzfVar.a;
-                int paddingTop = (zaVar != null ? zaVar.getPaddingTop() : 0) + size2;
-                za zaVar2 = wzfVar.a;
-                tr1Var.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec((zaVar2 != null ? zaVar2.getPaddingBottom() : 0) + paddingTop, TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                setMeasuredDimension(getMeasuredWidth(), (int) Math.ceil(wzfVar.W.c(pm.M(4.0f))));
-                break;
-        }
-    }
-
-    private final void a(boolean z) {
     }
 }

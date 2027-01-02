@@ -1,29 +1,28 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mz5 implements DialogInterface.OnCancelListener {
+public final /* synthetic */ class mz5 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ l5 b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ g06 b;
 
-    public /* synthetic */ mz5(l5 l5Var, int i, byte b) {
+    public /* synthetic */ mz5(g06 g06Var, byte b) {
         this.a = b;
-        this.b = l5Var;
-        this.c = i;
+        this.b = g06Var;
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        switch (this.a) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        g06 g06Var = this.b;
+        switch (b) {
             case 0:
-                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
+                g06Var.O1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             default:
-                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
+                g06Var.O1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
         }
     }

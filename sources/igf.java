@@ -1,23 +1,26 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.drawable.ColorDrawable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class igf extends View {
-    public int a;
+public final class igf extends ColorDrawable {
+    public final int a;
+    public final ave b;
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
+    public igf(int i, ave aveVar) {
+        super(eve.u0(i, aveVar));
+        this.a = i;
+        this.b = aveVar;
     }
 
-    public void setHeight(int i) {
-        if (this.a == i) {
-            return;
+    @Override // android.graphics.drawable.ColorDrawable, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int u0 = eve.u0(this.a, this.b);
+        if (getColor() != u0) {
+            setColor(u0);
         }
-        this.a = i;
-        requestLayout();
+        super.draw(canvas);
     }
 }

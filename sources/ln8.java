@@ -1,0 +1,333 @@
+// default package
+
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.util.SparseArray;
+import android.widget.ImageView;
+import java.util.HashMap;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.beta.R;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public class ln8 extends ImageView {
+    public static final /* synthetic */ int P = 0;
+    public Paint H;
+    public ImageReceiver I;
+    public en J;
+    public float K;
+    public boolean L;
+    public boolean M;
+    public af1 N;
+    public Integer O;
+    public final byte a;
+    public final float[] b;
+    public final hta c;
+    public final ave d;
+    public boolean e;
+    public final float f;
+    public boolean h;
+    public int n;
+    public int r;
+    public int s;
+    public LinearGradient w;
+    Path x;
+    public Paint y;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public ln8(int i, ave aveVar, Context context) {
+        super(context);
+        this.b = new float[3];
+        this.f = 1.0f;
+        this.h = false;
+        this.n = -1;
+        this.w = null;
+        this.x = new Path();
+        this.y = new Paint(1);
+        this.K = 1.0f;
+        this.a = i;
+        this.d = aveVar;
+        setImageResource(i == 0 ? R.drawable.msg_premium_lock2 : R.drawable.msg_mini_premiumlock);
+        if (i == 0) {
+            hta htaVar = new hta(5);
+            this.c = htaVar;
+            htaVar.g();
+            htaVar.L = false;
+            htaVar.s = (byte) 4;
+            htaVar.t = (byte) 4;
+            htaVar.r = (byte) 2;
+            htaVar.o = 0.1f;
+            htaVar.c();
+            return;
+        }
+        if (i == 2) {
+            this.f = 0.8f;
+            this.y.setColor(eve.v0(null, eve.U6, false));
+        } else if (i == 3) {
+            setScaleType(ImageView.ScaleType.CENTER);
+            setImageResource(R.drawable.msg_archive_hide);
+        } else if (i == 4) {
+            setScaleType(ImageView.ScaleType.CENTER);
+            setImageResource(R.drawable.msg_limit_pin);
+        }
+    }
+
+    public final void a() {
+        if (!this.e || getMeasuredHeight() == 0 || getMeasuredWidth() == 0) {
+            return;
+        }
+        int i = this.n;
+        float[] fArr = this.b;
+        Color.colorToHSV(i, fArr);
+        fArr[1] = fArr[1] * 1.0f;
+        if (fArr[2] > 0.7f) {
+            fArr[2] = 0.7f;
+        }
+        int HSVToColor = Color.HSVToColor(fArr);
+        int i2 = eve.X5;
+        ave aveVar = this.d;
+        int f = im2.f(0.5f, HSVToColor, eve.u0(i2, aveVar));
+        int f2 = im2.f(0.4f, HSVToColor, eve.u0(i2, aveVar));
+        if (this.w != null && this.r == f2 && this.s == f) {
+            return;
+        }
+        if (this.M) {
+            Paint paint = this.y;
+            this.H = paint;
+            paint.setAlpha(jq7.d4);
+            this.K = 0.0f;
+        }
+        this.y = new Paint(1);
+        float measuredHeight = getMeasuredHeight();
+        this.r = f2;
+        this.s = f;
+        LinearGradient linearGradient = new LinearGradient(0.0f, measuredHeight, 0.0f, 0.0f, new int[]{f2, f}, (float[]) null, Shader.TileMode.CLAMP);
+        this.w = linearGradient;
+        this.y.setShader(linearGradient);
+        invalidate();
+    }
+
+    public ImageReceiver getImageReceiver() {
+        return this.I;
+    }
+
+    @Override // android.widget.ImageView, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e = true;
+        if (this.a != 0) {
+            a();
+        }
+    }
+
+    @Override // android.widget.ImageView, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.e = false;
+        Paint paint = this.y;
+        if (paint != null && this.a != 2) {
+            paint.setShader(null);
+            this.y = null;
+        }
+        this.w = null;
+        this.M = false;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:25:0x0072  */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x0078  */
+    @Override // android.widget.ImageView, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onDraw(Canvas canvas) {
+        int i;
+        vm vmVar;
+        if (this.L) {
+            ImageReceiver imageReceiver = this.I;
+            if (imageReceiver == null || imageReceiver.m() == null) {
+                en enVar = this.J;
+                if (enVar != null) {
+                    SparseArray sparseArray = en.r;
+                    long h = enVar.h();
+                    if (h != 0) {
+                        HashMap hashMap = en.x;
+                        if (hashMap == null) {
+                            hashMap = new HashMap();
+                            en.x = hashMap;
+                        }
+                        Integer num = (Integer) hashMap.get(Long.valueOf(h));
+                        if (num == null && (vmVar = enVar.k) != null && vmVar.m() != null) {
+                            HashMap hashMap2 = en.x;
+                            Long valueOf = Long.valueOf(h);
+                            Integer valueOf2 = Integer.valueOf(pm.K0(enVar.k.m()));
+                            hashMap2.put(valueOf, valueOf2);
+                            num = valueOf2;
+                        }
+                        if (num != null) {
+                            i = num.intValue();
+                            if (i == 0) {
+                                this.L = false;
+                                setColor(i);
+                            } else {
+                                invalidate();
+                            }
+                        }
+                    }
+                    i = 0;
+                    if (i == 0) {
+                    }
+                } else {
+                    invalidate();
+                }
+            } else {
+                this.L = false;
+                setColor(pm.K0(this.I.m()));
+            }
+        }
+        Paint paint = this.y;
+        if (paint != null) {
+            byte b = this.a;
+            if (b == 2) {
+                float measuredWidth = getMeasuredWidth() / 2.0f;
+                canvas.drawCircle(measuredWidth, getMeasuredHeight() / 2.0f, measuredWidth, this.y);
+            } else if (b == 0) {
+                if (this.n != 0) {
+                    canvas.drawPath(this.x, paint);
+                } else {
+                    kn8.d().f(-pm.M(24.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                    canvas.drawPath(this.x, kn8.d().e());
+                }
+                af1 af1Var = this.N;
+                if (af1Var == null) {
+                    af1Var = new af1();
+                    this.N = af1Var;
+                }
+                af1Var.f = getMeasuredWidth() / 2;
+                af1 af1Var2 = this.N;
+                af1Var2.k = false;
+                Path path = this.x;
+                af1Var2.c(this);
+                canvas.drawPath(path, af1Var2.a);
+                if (af1Var2.k) {
+                    canvas.drawPath(path, af1Var2.c);
+                }
+                canvas.save();
+                canvas.clipPath(this.x);
+                this.c.d(canvas);
+                canvas.restore();
+                invalidate();
+            } else {
+                float measuredWidth2 = getMeasuredWidth() / 2.0f;
+                float measuredHeight = getMeasuredHeight() / 2.0f;
+                if (this.H == null) {
+                    this.K = 1.0f;
+                }
+                float f = this.K;
+                Paint paint2 = this.y;
+                if (f != 1.0f) {
+                    paint2.setAlpha((int) (f * 255.0f));
+                    canvas.drawCircle(measuredWidth2, measuredHeight, measuredWidth2, this.H);
+                    canvas.drawCircle(measuredWidth2, measuredHeight, measuredWidth2, this.y);
+                    float f2 = this.K + 0.10666667f;
+                    this.K = f2;
+                    if (f2 > 1.0f) {
+                        this.K = 1.0f;
+                        this.H = null;
+                    }
+                    invalidate();
+                    this.y.setAlpha(jq7.d4);
+                } else {
+                    canvas.drawCircle(measuredWidth2, measuredHeight, measuredWidth2, paint2);
+                }
+            }
+        }
+        float f3 = this.f;
+        boolean z = f3 != 1.0f;
+        if (z) {
+            canvas.save();
+            canvas.scale(f3, f3, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        }
+        super.onDraw(canvas);
+        if (z) {
+            canvas.restore();
+        }
+        this.M = true;
+    }
+
+    @Override // android.widget.ImageView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        if (this.a != 0) {
+            a();
+            return;
+        }
+        this.x.rewind();
+        RectF rectF = pm.P;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        Path path = this.x;
+        float width = rectF.width() / 2.0f;
+        float centerY = rectF.centerY();
+        float width2 = rectF.width() / 2.0f;
+        Path.Direction direction = Path.Direction.CW;
+        path.addCircle(width, centerY, width2, direction);
+        rectF.set((getMeasuredWidth() / 2.0f) + pm.M(2.5f), pm.O(5.7f) + (getMeasuredHeight() / 2.0f), getMeasuredWidth() - pm.O(0.2f), getMeasuredHeight());
+        this.x.addRoundRect(rectF, pm.M(2.0f), pm.M(2.0f), direction);
+        this.x.close();
+        hta htaVar = this.c;
+        htaVar.a.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        htaVar.a.inset(pm.M(6.0f), pm.M(6.0f));
+    }
+
+    public void setAnimatedEmojiDrawable(en enVar) {
+        this.J = enVar;
+        if (enVar != null) {
+            this.L = true;
+            invalidate();
+        }
+    }
+
+    public void setBlendWithColor(Integer num) {
+        this.O = num;
+    }
+
+    public void setColor(int i) {
+        this.h = true;
+        Integer num = this.O;
+        if (num != null) {
+            i = eve.s(i, num.intValue());
+        }
+        if (this.n != i) {
+            this.n = i;
+            byte b = this.a;
+            if (b == 0 || b == 2) {
+                Paint paint = this.y;
+                if (paint != null) {
+                    paint.setColor(i);
+                }
+            } else {
+                a();
+            }
+            invalidate();
+        }
+    }
+
+    public void setImageReceiver(ImageReceiver imageReceiver) {
+        this.I = imageReceiver;
+        if (imageReceiver != null) {
+            this.L = true;
+            invalidate();
+        }
+    }
+
+    public void setLocked(boolean z) {
+        if (this.a != 0) {
+            setImageResource(z ? R.drawable.msg_mini_premiumlock : R.drawable.msg_mini_stickerstar);
+        }
+    }
+}

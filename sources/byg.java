@@ -1,22 +1,14 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class byg extends j0i {
-    public final /* synthetic */ TaskCompletionSource b;
+public abstract class byg {
+    public static final a94 a;
+    public static final a94[] b;
 
-    public byg(TaskCompletionSource taskCompletionSource) {
-        this.b = taskCompletionSource;
-    }
-
-    @Override // p5i
-    public final void t(ijh ijhVar) {
-        jci.a(ijhVar.a, Boolean.TRUE, this.b);
-    }
-
-    @Override // p5i
-    public final void zze() {
+    static {
+        a94 a94Var = new a94(1L, "register", -1, true);
+        a = a94Var;
+        b = new a94[]{a94Var, new a94(1L, "unregister", -1, true)};
     }
 }

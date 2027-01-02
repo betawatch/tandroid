@@ -2,25 +2,59 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class v0c extends u0c {
-    public String phone;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class v0c extends n0c {
+    public long bid_amount;
+    private int flags;
+    public long gift_id;
+    public boolean hide_name;
+    public h1d message;
+    public r2c peer;
+    public boolean update_bid;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "inputCollectiblePhone";
+        return "inputInvoiceStarGiftAuctionBid";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.phone = inputSerializedData.readString(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.hide_name = TLObject.hasFlag(readInt32, 1);
+        this.update_bid = TLObject.hasFlag(this.flags, 4);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.peer = r2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.gift_id = inputSerializedData.readInt64(z);
+        this.bid_amount = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.message = h1d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1562241884);
-        outputSerializedData.writeString(this.phone);
+        outputSerializedData.writeInt32(516618768);
+        int flag = TLObject.setFlag(this.flags, 1, this.hide_name);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 4, this.update_bid);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 8, this.peer != null);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 2, this.message != null);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.peer.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeInt64(this.gift_id);
+        outputSerializedData.writeInt64(this.bid_amount);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.message.serializeToStream(outputSerializedData);
+        }
     }
 }

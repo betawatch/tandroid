@@ -1,22 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class g73 extends g2 {
-    public static final /* synthetic */ lh3 e;
+public final class g73 extends jw2 {
+    public /* synthetic */ Object a;
+    public int b;
+    public final /* synthetic */ h73 c;
 
-    static {
-        ma4 ma4Var = new ma4(g73.class, "DataEntryUrlBox.java");
-        e = ma4Var.e(ma4Var.d("toString", "com.coremedia.iso.boxes.DataEntryUrlBox", "", "", "java.lang.String"));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g73(h73 h73Var, iw2 iw2Var) {
+        super(iw2Var);
+        this.c = h73Var;
     }
 
-    @Override // y1
-    public final long getContentSize() {
-        return 4L;
-    }
-
-    public final String toString() {
-        vp1.q(ma4.b(e, this, this));
-        return "DataEntryUrlBox[]";
+    @Override // hh0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.b |= TLObject.FLAG_31;
+        return this.c.c(null, this);
     }
 }

@@ -1,30 +1,18 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.messenger.voip.GroupCallMessage;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class as4 {
+    public final wo4 a;
+    public final long b;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class as4 implements pg3 {
-    public final c6 a;
-    public final ce5 b;
-
-    public as4(c6 c6Var, GroupCallMessage groupCallMessage) {
-        ce5 ce5Var = new ce5(c6Var.getContext());
-        this.b = ce5Var;
-        ce5Var.setBackgroundColor(en2.p(-16777216, 34));
-        ysa ysaVar = ce5Var.w;
-        ysaVar.setMaxLines(1);
-        ysaVar.setSingleLine(true);
-        ysaVar.setEllipsize(TextUtils.TruncateAt.END);
-        ce5Var.set(groupCallMessage);
-        ce5Var.setAlpha(0.0f);
-        this.a = c6Var;
-        c6Var.addView(ce5Var);
-    }
-
-    @Override // pg3
-    public final void a() {
-        this.a.removeView(this.b);
+    public as4(wo4 wo4Var, long j) {
+        d7i.e("format colorInfo must be set", wo4Var.L != null);
+        int i = wo4Var.A;
+        d7i.c(i, "format width must be positive, but is: %s", i > 0);
+        int i2 = wo4Var.B;
+        d7i.c(i2, "format height must be positive, but is: %s", i2 > 0);
+        this.a = wo4Var;
+        this.b = j;
     }
 }

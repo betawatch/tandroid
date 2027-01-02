@@ -1,52 +1,50 @@
 // default package
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class d14 {
-    public zue a;
-    public c1d b;
-    public ftb c;
-    public int d;
-    public int e = -1;
-    public SparseIntArray f;
-    public String g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
+public final class d14 extends iy7 {
+    public final /* synthetic */ d24 c;
 
-    public final long a() {
-        c1d c1dVar = this.b;
-        if (c1dVar != null) {
-            return c1dVar.id;
-        }
-        ftb ftbVar = this.c;
-        if (ftbVar != null) {
-            return ftbVar.gift.gift_id;
-        }
-        return 0L;
+    public d14(d24 d24Var) {
+        this.c = d24Var;
     }
 
-    public final d1d b(int i) {
-        ArrayList<d1d> arrayList;
-        c1d c1dVar = this.b;
-        if (c1dVar == null) {
-            ftb ftbVar = this.c;
-            if (ftbVar != null) {
-                arrayList = ftbVar.theme_settings;
-            }
+    @Override // iy7
+    public final void a(drf drfVar, Object obj) {
+        drfVar.removeView((View) obj);
+    }
+
+    @Override // iy7
+    public final int b() {
+        return this.c.e.size();
+    }
+
+    @Override // iy7
+    public final CharSequence d(int i) {
+        if (i == 0) {
+            return md6.M0(2131751119, null);
+        }
+        if (i == 1) {
+            return md6.M0(2131754875, null);
+        }
+        if (i != 2) {
             return null;
         }
-        arrayList = c1dVar.settings;
-        if (arrayList != null && i >= 0 && arrayList.size() > i) {
-            return arrayList.get(i);
-        }
-        return null;
+        return md6.M0(2131754751, null);
+    }
+
+    @Override // iy7
+    public final Object e(drf drfVar, int i) {
+        FrameLayout frameLayout = ((a24) this.c.e.get(i)).b;
+        drfVar.addView(frameLayout);
+        return frameLayout;
+    }
+
+    @Override // iy7
+    public final boolean f(View view, Object obj) {
+        return view == obj;
     }
 }

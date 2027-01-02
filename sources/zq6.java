@@ -1,17 +1,34 @@
 // default package
 
-import android.media.MediaCodecInfo;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public interface zq6 {
-    boolean Y1();
+public final /* synthetic */ class zq6 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ ih0 d;
 
-    boolean a0(String str, String str2, MediaCodecInfo.CodecCapabilities codecCapabilities);
+    public /* synthetic */ zq6(ih0 ih0Var, boolean z, long j, byte b) {
+        this.a = b;
+        this.d = ih0Var;
+        this.b = z;
+        this.c = j;
+    }
 
-    MediaCodecInfo d(int i);
-
-    boolean x1(String str, MediaCodecInfo.CodecCapabilities codecCapabilities);
-
-    int z1();
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, bvb bvbVar) {
+        byte b = this.a;
+        ih0 ih0Var = this.d;
+        switch (b) {
+            case 0:
+                pm.h3(new k71((ut6) ih0Var, tLObject, this.b, this.c, (byte) 4));
+                break;
+            default:
+                pm.h3(new k71((rd7) ih0Var, tLObject, this.b, this.c, (byte) 6));
+                break;
+        }
+    }
 }

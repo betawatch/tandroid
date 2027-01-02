@@ -6,33 +6,34 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class y6e extends TLMethod {
-    public String referer;
+    public int hash;
+    public String lang_code;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        mkd mkdVar;
-        if (235081943 != i) {
-            mkdVar = null;
+        TLObject tLObject;
+        if (i != -2016381538) {
+            tLObject = i != -1815339214 ? null : new tjd();
         } else {
-            mkdVar = new mkd();
-            mkdVar.urls = new ArrayList<>();
-            mkdVar.chats = new ArrayList<>();
-            mkdVar.users = new ArrayList<>();
+            sjd sjdVar = new sjd();
+            sjdVar.countries = new ArrayList<>();
+            tLObject = sjdVar;
         }
-        return (mkd) TLObject.TLdeserialize("help.recentMeUrls", mkdVar, inputSerializedData, i, z);
+        return (rjd) TLObject.TLdeserialize("help.CountriesList", tLObject, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "help.getRecentMeUrls";
+        return "help.getCountriesList";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1036054804);
-        outputSerializedData.writeString(this.referer);
+        outputSerializedData.writeInt32(1935116200);
+        outputSerializedData.writeString(this.lang_code);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

@@ -1,179 +1,173 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ff1 extends Drawable {
-    public final /* synthetic */ byte a;
-    public float b;
-    public final Drawable c;
-    public final Object d;
+public final class ff1 extends e {
+    public ef1 a;
+    public qu3 b;
+    public vja c;
+    public by9 d;
+    public ave e;
+    public int f;
 
-    public ff1(Context context, int i) {
-        this.a = (byte) 2;
-        this.b = 0.75f;
-        this.c = c50.e(context, R.drawable.filled_stream_crown);
-        ore oreVar = new ore(String.valueOf(i), 8.0f, pm.r1("fonts/num.otf"));
-        this.d = oreVar;
-        oreVar.a.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    @Override // org.telegram.ui.ActionBar.e
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(eve.U6));
+        hashSet.add(Integer.valueOf(eve.X5));
+        hashSet.add(Integer.valueOf(eve.A6));
+        hashSet.add(Integer.valueOf(eve.B6));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        Drawable drawable = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                gf1 gf1Var = (gf1) obj;
-                int i = gf1Var.e;
-                Matrix matrix = gf1Var.i;
-                gf1Var.f = getBounds().width();
-                RectF rectF = pm.P;
-                rectF.set(getBounds());
-                gf1Var.a(this.b, canvas, rectF, null);
-                ijb ijbVar = (ijb) drawable;
-                if (ijbVar != null) {
-                    ijbVar.c = gf1Var.a;
-                    int i2 = gf1Var.f;
-                    float f = (((i << 1) + i2) * gf1Var.g) - i;
-                    int i3 = (int) (i2 * 0.5f);
-                    int width = getBounds().width();
-                    float f2 = width / ijbVar.d;
-                    float height = getBounds().height() / ijbVar.e;
-                    float max = ijbVar.r ? Math.max(f2, height) : Math.min(f2, height);
-                    matrix.reset();
-                    matrix.setScale(1.0f / max, 0.0f, i / 2.0f, 0.0f);
-                    matrix.setTranslate((f - ijbVar.getBounds().left) - (i / max), 0.0f);
-                    gf1Var.b.setLocalMatrix(matrix);
-                    int i4 = i3 / 2;
-                    ijbVar.setBounds(getBounds().centerX() - i4, getBounds().centerY() - i4, getBounds().centerX() + i4, getBounds().centerY() + i4);
-                    ijbVar.draw(canvas);
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        ef1 ef1Var;
+        ave aveVar = this.e;
+        byte b = 1;
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setTitle(md6.M0(2131751187, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 19));
+        this.c = this.simpleActionBar.D(1, md6.M0(2131751277, null), null, null);
+        w8d b2 = rd7.w1(this.currentAccount).b2(Long.valueOf(yhf.h(this.currentAccount).e()));
+        if (b2 == null) {
+            b2 = yhf.h(this.currentAccount).f();
+        }
+        w8d w8dVar = b2;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        t1 t1Var = new t1(context, (byte) 13);
+        t1Var.setOrientation(1);
+        by9 by9Var = new by9(context, t1Var, aveVar, false);
+        this.d = by9Var;
+        by9Var.setFillViewport(true);
+        this.d.setVerticalScrollBarEnabled(false);
+        fwe.h(eve.U6, aveVar, this.d);
+        this.d.addView(t1Var, new FrameLayout.LayoutParams(-1, -2));
+        frameLayout.addView(this.d, f2i.c(-1.0f, -1));
+        ef1 ef1Var2 = new ef1(this, context, md6.M0(2131750612, null), aveVar);
+        this.a = ef1Var2;
+        int i = eve.X5;
+        fwe.h(i, aveVar, ef1Var2);
+        this.a.setDivider(true);
+        this.a.d.setInputType(49153);
+        this.a.d.setImeOptions(5);
+        this.a.d.setOnEditorActionListener(new u6(this, (byte) 4));
+        t1Var.addView(this.a, f2i.o(-1, -2));
+        qu3 qu3Var = new qu3(context, md6.M0(2131748668, null), false, false, -1, this.e);
+        this.b = qu3Var;
+        fwe.h(i, aveVar, qu3Var);
+        this.b.d.setInputType(49153);
+        this.b.d(new df1(this, b));
+        t1Var.addView(this.b, f2i.o(-1, -2));
+        if (w8dVar != null) {
+            this.a.setText(w8dVar.first_name);
+            pu3 pu3Var = this.a.d;
+            pu3Var.setSelection(pu3Var.length());
+            this.b.setText(w8dVar.last_name);
+        }
+        vja vjaVar = this.c;
+        if (vjaVar != null && (ef1Var = this.a) != null) {
+            vjaVar.a(!TextUtils.isEmpty(ef1Var.getText()), false);
+        }
+        return this.fragmentView;
+    }
+
+    public final void e0() {
+        String str;
+        if (TextUtils.isEmpty(this.a.getText())) {
+            yx0.H.a();
+            ef1 ef1Var = this.a;
+            int i = -this.f;
+            this.f = i;
+            pm.F3(i, ef1Var, null);
+            return;
+        }
+        w8d f = yhf.h(this.currentAccount).f();
+        if (f != null && this.b.getText() != null && this.a.getText() != null) {
+            String charSequence = this.a.getText().toString();
+            String charSequence2 = this.b.getText().toString();
+            String str2 = f.first_name;
+            if (str2 == null || !str2.equals(charSequence) || (str = f.last_name) == null || !str.equals(charSequence2)) {
+                mzd mzdVar = new mzd();
+                mzdVar.first_name = charSequence;
+                f.first_name = charSequence;
+                mzdVar.last_name = charSequence2;
+                f.last_name = charSequence2;
+                w8d b2 = rd7.w1(this.currentAccount).b2(Long.valueOf(yhf.h(this.currentAccount).e()));
+                if (b2 != null) {
+                    b2.first_name = mzdVar.first_name;
+                    b2.last_name = mzdVar.last_name;
                 }
-                gf1Var.o.invalidate();
-                break;
-            case 1:
-                float f3 = getBounds().left;
-                float f4 = getBounds().top;
-                float f5 = getBounds().right;
-                float f6 = getBounds().bottom;
-                float f7 = this.b;
-                canvas.drawRoundRect(f3, f4, f5, f6, f7, f7, (Paint) obj);
-                ct3.e(this.c, getBounds().exactCenterX(), getBounds().exactCenterY(), pm.M(36.0f), pm.M(36.0f), 17);
-                drawable.draw(canvas);
-                break;
-            default:
-                Rect bounds = getBounds();
-                canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, ws7.d4, 31);
-                drawable.setBounds(bounds);
-                drawable.draw(canvas);
-                ((ore) obj).c(bounds.centerX() - (((ore) obj).c / 2.0f), pm.M(0.15f) + bounds.centerY(), drawable.getAlpha() / 255.0f, -1, canvas);
-                canvas.restore();
-                break;
+                yhf.h(this.currentAccount).u(true);
+                jq7.f(this.currentAccount).k(jq7.l0, new Object[0]);
+                jq7.f(this.currentAccount).k(2, 1);
+                ConnectionsManager.getInstance(this.currentAccount).sendRequest(mzdVar, new gf1((byte) 2));
+            }
+        }
+        finishFragment();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ave getResourceProvider() {
+        return this.e;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final by9 getScrollViewForSimpleGlass() {
+        return this.d;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ArrayList getThemeDescriptions() {
+        return new ArrayList();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final mbg onInsetsInternal(View view, mbg mbgVar) {
+        mbg onInsetsInternal = super.onInsetsInternal(view, mbgVar);
+        int i = mbgVar.a.f(8).d;
+        by9 by9Var = this.d;
+        if (by9Var != null && i > this.mSystemInsets.d) {
+            by9Var.setPadding(by9Var.getPaddingLeft(), this.d.getPaddingTop(), this.d.getPaddingRight(), (this.d.getPaddingBottom() + i) - this.mSystemInsets.d);
+        }
+        return onInsetsInternal;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onResume() {
+        super.onResume();
+        if (rd7.g1().getBoolean("view_animations", true)) {
+            return;
+        }
+        this.a.d.requestFocus();
+        pm.J3(this.a.d);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        if (z) {
+            pm.i3(new df1(this, (byte) 0), 100L);
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        switch (this.a) {
-            case 2:
-                return this.c.getAlpha();
-            default:
-                return super.getAlpha();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 2:
-                return (int) (this.c.getIntrinsicHeight() * this.b);
-            default:
-                return super.getIntrinsicHeight();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 2:
-                return (int) (this.c.getIntrinsicWidth() * this.b);
-            default:
-                return super.getIntrinsicWidth();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-            case 1:
-                return -3;
-            default:
-                return -2;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                gf1 gf1Var = (gf1) this.d;
-                gf1Var.a.setAlpha(i);
-                gf1Var.c.setAlpha(i);
-                break;
-            case 1:
-                break;
-            default:
-                this.c.setAlpha(i);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-            case 1:
-                break;
-            default:
-                this.c.setColorFilter(colorFilter);
-                break;
-        }
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
-    }
-
-    public ff1(gf1 gf1Var, ijb ijbVar) {
-        this.a = (byte) 0;
-        this.d = gf1Var;
-        this.c = ijbVar;
-    }
-
-    public ff1(Context context, float f) {
-        this.a = (byte) 1;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.c = context.getResources().getDrawable(R.drawable.msg_filled_menu_groups);
-        paint.setColor(ave.q1(0.1552f, -16777216));
-        this.b = f;
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

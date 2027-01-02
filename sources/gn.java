@@ -7,9 +7,8 @@ import java.util.ArrayList;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class gn {
     public static int m;
@@ -27,7 +26,7 @@ public final class gn {
     public long l;
 
     public static gn a(en enVar, boolean z, boolean z2) {
-        int i = zhf.w0;
+        int i = yhf.w0;
         gn gnVar = new gn();
         gnVar.b = new Rect();
         gnVar.c = new ArrayList();
@@ -97,13 +96,13 @@ public final class gn {
             fnVar3.h = min;
             float i3 = Utilities.i(min, 1.0f, 0.0f);
             fnVar3.h = i3;
-            t43 t43Var = t43.g;
-            float interpolation = t43Var.getInterpolation(i3);
+            q33 q33Var = q33.g;
+            float interpolation = q33Var.getInterpolation(i3);
             float V1 = pm.V1(fnVar3.a, fnVar3.c, interpolation);
             gn gnVar = fnVar3.l;
             en enVar = gnVar.a;
             float f2 = fnVar3.h;
-            float V12 = f2 < 0.3f ? pm.V1(fnVar3.b, fnVar3.d, t43Var.getInterpolation(f2 / 0.3f)) : pm.V1(fnVar3.d, fnVar3.e, t43.i.getInterpolation((f2 - 0.3f) / 0.7f));
+            float V12 = f2 < 0.3f ? pm.V1(fnVar3.b, fnVar3.d, q33Var.getInterpolation(f2 / 0.3f)) : pm.V1(fnVar3.d, fnVar3.e, q33.i.getInterpolation((f2 - 0.3f) / 0.7f));
             float V13 = pm.V1(fnVar3.f, fnVar3.g, interpolation);
             if (!gnVar.f) {
                 float height = gnVar.b.height() * 0.8f;
@@ -118,7 +117,7 @@ public final class gn {
                     enVar.setAlpha((int) (Utilities.i(fnVar3.h / 0.2f, 1.0f, 0.0f) * f * 255.0f));
                     enVar.setBounds((int) (V1 - f3), (int) (V12 - f3), (int) (V1 + f3), (int) (V12 + f3));
                     enVar.draw(canvas);
-                    enVar.setAlpha(ws7.d4);
+                    enVar.setAlpha(jq7.d4);
                     canvas.restore();
                     if (((fn) arrayList.get(i2)).h < 1.0f) {
                         arrayList.remove(i2);
@@ -136,7 +135,7 @@ public final class gn {
             enVar.setAlpha((int) (Utilities.i(fnVar3.h / 0.2f, 1.0f, 0.0f) * f * 255.0f));
             enVar.setBounds((int) (V1 - f32), (int) (V12 - f32), (int) (V1 + f32), (int) (V12 + f32));
             enVar.draw(canvas);
-            enVar.setAlpha(ws7.d4);
+            enVar.setAlpha(jq7.d4);
             canvas.restore();
             if (((fn) arrayList.get(i2)).h < 1.0f) {
             }
@@ -175,8 +174,8 @@ public final class gn {
     public final void f(View view) {
         boolean z;
         boolean z2;
-        blb blbVar;
-        TLRPC.Document document;
+        tfb tfbVar;
+        dsb dsbVar;
         boolean z3 = this.f;
         int i = this.h;
         en enVar = this.a;
@@ -187,10 +186,10 @@ public final class gn {
             return;
         }
         imageReceiver.H();
-        TLRPC.Document document2 = enVar.e;
-        dpd dpdVar = null;
-        String W = z77.W(document2, null, null);
-        if (W == null || (blbVar = (blb) cw6.e0(i).r.get(W)) == null || (document = blbVar.around_animation) == null) {
+        dsb dsbVar2 = enVar.e;
+        jpd jpdVar = null;
+        String W = n57.W(dsbVar2, null, null);
+        if (W == null || (tfbVar = (tfb) ut6.e0(i).r.get(W)) == null || (dsbVar = tfbVar.around_animation) == null) {
             z = true;
             z2 = false;
         } else {
@@ -198,46 +197,46 @@ public final class gn {
                 StringBuilder sb = new StringBuilder();
                 int i2 = m;
                 m = i2 + 1;
-                imageReceiver.y1 = loa.l(sb, i2, " ");
-                int f = by3.f();
-                TLRPC.Document document3 = blbVar.around_animation;
+                imageReceiver.y1 = dja.k(sb, i2, " ");
+                int f = pw3.f();
+                dsb dsbVar3 = tfbVar.around_animation;
                 z = true;
-                imageReceiver.b0(tq5.c(blbVar.around_animation), f + "_" + f + "_pcache_compress", null, null, document3, 0);
+                imageReceiver.b0(vo5.b(tfbVar.around_animation), f + "_" + f + "_pcache_compress", null, null, dsbVar3, 0);
             } else {
-                tq5 c = tq5.c(document);
-                String a = l99.a();
-                TLRPC.Document document4 = blbVar.around_animation;
+                vo5 b = vo5.b(dsbVar);
+                String a = w59.a();
+                dsb dsbVar4 = tfbVar.around_animation;
                 z = true;
-                imageReceiver.b0(c, a, null, null, document4, 0);
+                imageReceiver.b0(b, a, null, null, dsbVar4, 0);
             }
             z2 = z;
         }
         if (!z2) {
-            String str = zhf.h(i).h0;
-            if (str != null && (dpdVar = cw6.e0(i).r0(str)) == null) {
-                dpdVar = cw6.e0(i).p0(str);
+            String str = yhf.h(i).h0;
+            if (str != null && (jpdVar = ut6.e0(i).r0(str)) == null) {
+                jpdVar = ut6.e0(i).p0(str);
             }
-            if (dpdVar != null) {
+            if (jpdVar != null) {
                 int i3 = this.k;
                 if (i3 < 0) {
-                    i3 = Math.abs(((int) Utilities.c.nextLong()) % dpdVar.documents.size());
+                    i3 = Math.abs(((int) Utilities.c.nextLong()) % jpdVar.documents.size());
                     this.k = i3;
                 }
                 if (z3) {
                     StringBuilder sb2 = new StringBuilder();
                     int i4 = m;
                     m = i4 + 1;
-                    imageReceiver.y1 = loa.l(sb2, i4, " ");
-                    int f2 = by3.f();
-                    imageReceiver.b0(tq5.c(dpdVar.documents.get(this.k)), f2 + "_" + f2 + "_pcache_compress", null, null, dpdVar.documents.get(this.k), 0);
+                    imageReceiver.y1 = dja.k(sb2, i4, " ");
+                    int f2 = pw3.f();
+                    imageReceiver.b0(vo5.b(jpdVar.documents.get(this.k)), f2 + "_" + f2 + "_pcache_compress", null, null, jpdVar.documents.get(this.k), 0);
                 } else {
-                    imageReceiver.b0(tq5.c(dpdVar.documents.get(i3)), "60_60", null, null, dpdVar.documents.get(this.k), 0);
+                    imageReceiver.b0(vo5.b(jpdVar.documents.get(i3)), "60_60", null, null, jpdVar.documents.get(this.k), 0);
                 }
                 z2 = z;
             }
         }
         if (!z2) {
-            imageReceiver.e0(new a79(R.raw.custom_emoji_reaction, pm.M(60.0f), pm.M(60.0f), false, null));
+            imageReceiver.e0(new n39(R.raw.custom_emoji_reaction, pm.M(60.0f), pm.M(60.0f), false, null));
             return;
         }
         if (imageReceiver.x() != null) {

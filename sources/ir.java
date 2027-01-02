@@ -9,7 +9,7 @@ import java.util.WeakHashMap;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ExternalActionActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class ir implements ViewTreeObserver.OnGlobalLayoutListener {
     public final /* synthetic */ byte a;
@@ -31,7 +31,7 @@ public final class ir implements ViewTreeObserver.OnGlobalLayoutListener {
             case 0:
                 tr trVar = (tr) obj;
                 if (!trVar.getInternalPopup().a()) {
-                    trVar.f.n(kr.b(trVar), kr.a(trVar));
+                    trVar.f.m(kr.b(trVar), kr.a(trVar));
                 }
                 ViewTreeObserver viewTreeObserver = trVar.getViewTreeObserver();
                 if (viewTreeObserver != null) {
@@ -42,30 +42,30 @@ public final class ir implements ViewTreeObserver.OnGlobalLayoutListener {
             case 1:
                 qr qrVar = (qr) obj;
                 tr trVar2 = qrVar.a0;
-                WeakHashMap weakHashMap = fqf.a;
+                WeakHashMap weakHashMap = eqf.a;
                 if (!trVar2.isAttachedToWindow() || !trVar2.getGlobalVisibleRect(qrVar.Y)) {
                     qrVar.dismiss();
                     break;
                 } else {
-                    qrVar.s();
+                    qrVar.r();
                     qrVar.e();
                     break;
                 }
                 break;
             case 2:
-                he1 he1Var = (he1) obj;
-                ArrayList arrayList = he1Var.n;
-                if (he1Var.a() && arrayList.size() > 0 && !((ge1) arrayList.get(0)).a.R) {
-                    View view = he1Var.I;
+                be1 be1Var = (be1) obj;
+                ArrayList arrayList = be1Var.n;
+                if (be1Var.a() && arrayList.size() > 0 && !((ae1) arrayList.get(0)).a.R) {
+                    View view = be1Var.I;
                     if (view != null && view.isShown()) {
                         int size = arrayList.size();
                         while (b2 < size) {
-                            ((ge1) arrayList.get(b2)).a.e();
+                            ((ae1) arrayList.get(b2)).a.e();
                             b2++;
                         }
                         break;
                     } else {
-                        he1Var.dismiss();
+                        be1Var.dismiss();
                         break;
                     }
                 }
@@ -80,23 +80,23 @@ public final class ir implements ViewTreeObserver.OnGlobalLayoutListener {
                 }
                 break;
             case 4:
-                qy6 qy6Var = (qy6) obj;
-                qy6Var.Y.getViewTreeObserver().removeGlobalOnLayoutListener(this);
-                HashSet hashSet = qy6Var.b0;
+                iw6 iw6Var = (iw6) obj;
+                iw6Var.Y.getViewTreeObserver().removeGlobalOnLayoutListener(this);
+                HashSet hashSet = iw6Var.b0;
                 if (hashSet != null && hashSet.size() != 0) {
-                    hy6 hy6Var = new hy6(qy6Var, b2);
-                    int firstVisiblePosition = qy6Var.Y.getFirstVisiblePosition();
+                    zv6 zv6Var = new zv6(iw6Var, b2);
+                    int firstVisiblePosition = iw6Var.Y.getFirstVisiblePosition();
                     boolean z = false;
-                    while (i < qy6Var.Y.getChildCount()) {
-                        View childAt = qy6Var.Y.getChildAt(i);
-                        if (qy6Var.b0.contains((xz6) qy6Var.Z.getItem(firstVisiblePosition + i))) {
+                    while (i < iw6Var.Y.getChildCount()) {
+                        View childAt = iw6Var.Y.getChildAt(i);
+                        if (iw6Var.b0.contains((qx6) iw6Var.Z.getItem(firstVisiblePosition + i))) {
                             AlphaAnimation alphaAnimation = new AlphaAnimation(0.0f, 1.0f);
-                            alphaAnimation.setDuration(qy6Var.C0);
+                            alphaAnimation.setDuration(iw6Var.C0);
                             alphaAnimation.setFillEnabled(true);
                             alphaAnimation.setFillAfter(true);
                             z = z;
                             if (!z) {
-                                alphaAnimation.setAnimationListener(hy6Var);
+                                alphaAnimation.setAnimationListener(zv6Var);
                                 z = true;
                             }
                             childAt.clearAnimation();
@@ -107,26 +107,26 @@ public final class ir implements ViewTreeObserver.OnGlobalLayoutListener {
                     }
                     break;
                 } else {
-                    qy6Var.j(true);
+                    iw6Var.j(true);
                     break;
                 }
             case 5:
-                b18 b18Var = (b18) obj;
-                b18Var.getViewTreeObserver().removeOnGlobalLayoutListener(this);
-                int currentItem = b18Var.e.getCurrentItem();
-                b18Var.h = currentItem;
-                b18Var.d(currentItem, 0);
+                ly7 ly7Var = (ly7) obj;
+                ly7Var.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+                int currentItem = ly7Var.e.getCurrentItem();
+                ly7Var.h = currentItem;
+                ly7Var.d(currentItem, 0);
                 break;
             default:
-                yta ytaVar = (yta) obj;
-                h67 h67Var = ytaVar.n;
-                if (ytaVar.a() && !h67Var.R) {
-                    View view2 = ytaVar.y;
+                cpa cpaVar = (cpa) obj;
+                x37 x37Var = cpaVar.n;
+                if (cpaVar.a() && !x37Var.R) {
+                    View view2 = cpaVar.y;
                     if (view2 != null && view2.isShown()) {
-                        h67Var.e();
+                        x37Var.e();
                         break;
                     } else {
-                        ytaVar.dismiss();
+                        cpaVar.dismiss();
                         break;
                     }
                 }

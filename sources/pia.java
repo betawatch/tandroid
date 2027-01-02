@@ -1,14 +1,14 @@
 // default package
 
-import androidx.datastore.core.NativeSharedCounter;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class pia {
-    public static final NativeSharedCounter b = new NativeSharedCounter();
-    public final long a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public interface pia {
+    float e(RecyclerView recyclerView);
 
-    public pia(long j) {
-        this.a = j;
-    }
+    RecyclerView i(View view);
+
+    void o(RecyclerView recyclerView);
 }

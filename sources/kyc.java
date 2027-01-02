@@ -1,102 +1,78 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class kyc extends TLObject {
-    public int ads_proceeds_from_date;
-    public int ads_proceeds_to_date;
-    public byte[] bot_payload;
-    public boolean business_transfer;
-    public int date;
-    public String description;
-    public boolean failed;
-    public int flags;
-    public boolean floodskip;
-    public int floodskip_number;
-    public boolean gift;
-    public int giveaway_post_id;
-    public String id;
-    public int msg_id;
-    public boolean offer;
-    public boolean paid_message;
-    public int paid_messages;
-    public lyc peer;
-    public boolean pending;
-    public boolean phonegroup_message;
-    public ocd photo;
-    public boolean posts_search;
-    public boolean premium_gift;
-    public int premium_gift_months;
-    public boolean reaction;
-    public bnc received_by;
-    public boolean refund;
-    public bnc sent_by;
-    public fwc stargift;
-    public boolean stargift_auction_bid;
-    public boolean stargift_drop_original_details;
-    public boolean stargift_prepaid_upgrade;
-    public boolean stargift_resale;
-    public boolean stargift_upgrade;
-    public xxc starref_amount;
-    public int starref_commission_permille;
-    public bnc starref_peer;
-    public int story_id;
-    public boolean subscription;
-    public int subscription_period;
-    public String title;
-    public int transaction_date;
-    public String transaction_url;
-    public xxc amount = zbi.b(0);
-    public ArrayList<gfc> extended_media = new ArrayList<>();
+public class kyc extends iyc {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "starsSubscription";
+    }
 
-    public static kyc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject czcVar;
-        switch (i) {
-            case -1549805238:
-                czcVar = new czc();
-                break;
-            case -1442789224:
-                czcVar = new vyc((byte) 1);
-                break;
-            case -865044046:
-                czcVar = new vyc((byte) 0);
-                break;
-            case TL_stars.TL_starsTransaction_layer199_2.constructor /* -321582812 */:
-                czcVar = new TL_stars.TL_starsTransaction_layer199_2();
-                break;
-            case -294313259:
-                czcVar = new yyc();
-                break;
-            case 178185410:
-                czcVar = new zyc();
-                break;
-            case 325426864:
-                czcVar = new dzc();
-                break;
-            case 766853519:
-                czcVar = new wyc();
-                break;
-            case 903148150:
-                czcVar = new azc();
-                break;
-            case uyc.constructor /* 1093423351 */:
-                czcVar = new uyc();
-                break;
-            case 1127934763:
-                czcVar = new xyc();
-                break;
-            case 1692387622:
-                czcVar = new bzc();
-                break;
-            default:
-                czcVar = null;
-                break;
+    @Override // org.telegram.tgnet.TLObject
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.canceled = TLObject.hasFlag(readInt32, 1);
+        this.can_refulfill = TLObject.hasFlag(this.flags, 2);
+        this.missing_balance = TLObject.hasFlag(this.flags, 4);
+        this.bot_canceled = TLObject.hasFlag(this.flags, 128);
+        this.id = inputSerializedData.readString(z);
+        this.peer = ylc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.until_date = inputSerializedData.readInt32(z);
+        this.pricing = jyc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.chat_invite_hash = inputSerializedData.readString(z);
         }
-        return (kyc) TLObject.TLdeserialize("StarsTransaction", czcVar, inputSerializedData, i, z);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.title = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.photo = scd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.invoice_slug = inputSerializedData.readString(z);
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(779004698);
+        int flag = TLObject.setFlag(this.flags, 1, this.canceled);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.can_refulfill);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.missing_balance);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 128, this.bot_canceled);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 8, this.chat_invite_hash != null);
+        this.flags = flag5;
+        int flag6 = TLObject.setFlag(flag5, 16, this.title != null);
+        this.flags = flag6;
+        int flag7 = TLObject.setFlag(flag6, 32, this.photo != null);
+        this.flags = flag7;
+        int flag8 = TLObject.setFlag(flag7, 64, this.invoice_slug != null);
+        this.flags = flag8;
+        outputSerializedData.writeInt32(flag8);
+        outputSerializedData.writeString(this.id);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.until_date);
+        this.pricing.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.chat_invite_hash);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeString(this.title);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.photo.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            outputSerializedData.writeString(this.invoice_slug);
+        }
     }
 }

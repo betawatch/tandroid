@@ -2,42 +2,42 @@
 
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xa implements te, wjf {
+public final /* synthetic */ class xa implements te, vjf {
     public final /* synthetic */ ib a;
 
     public /* synthetic */ xa(ib ibVar) {
         this.a = ibVar;
     }
 
-    @Override // wjf
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+    @Override // vjf
+    public final void l(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
         hu huVar;
-        aff affVar = (aff) obj;
-        boolean J = affVar.J(ab.class);
+        zef zefVar = (zef) obj;
+        boolean J = zefVar.J(ab.class);
         ib ibVar = this.a;
         if (J) {
-            String charSequence = affVar.m.toString();
-            se7 se7Var = ibVar.P;
-            if (se7Var != null) {
-                se7Var.a(charSequence);
+            String charSequence = zefVar.m.toString();
+            ec7 ec7Var = ibVar.P;
+            if (ec7Var != null) {
+                ec7Var.a(charSequence);
                 return;
             }
             return;
         }
-        if (!affVar.J(eb.class) || (huVar = ibVar.R) == null) {
+        if (!zefVar.J(eb.class) || (huVar = ibVar.R) == null) {
             return;
         }
         try {
-            huVar.a(ib.a((z77) affVar.I));
+            huVar.a(ib.a((n57) zefVar.I));
         } catch (Exception e) {
-            qe4.g(e, true);
+            xc4.g(e, true);
         }
     }
 
     @Override // te
-    public final void q(bf bfVar, int i) {
+    public final void r(bf bfVar, int i) {
         ib ibVar = this.a;
         ibVar.getContext().getSharedPreferences("webhistory", 0).edit().remove("queries_json").apply();
         ibVar.x.j3.O(true);

@@ -1,39 +1,36 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
 public final class hie extends TLMethod {
-    public long amount;
-    public int flags;
-    public r0c password;
-    public h4c peer;
-    public boolean ton;
+    public long gift_id;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (srd) TLObject.TLdeserialize("payments.starsRevenueWithdrawalUrl", 497778871 != i ? null : new srd(), inputSerializedData, i, z);
+        prd prdVar;
+        if (1187439471 != i) {
+            prdVar = null;
+        } else {
+            prdVar = new prd();
+            prdVar.attributes = new ArrayList<>();
+        }
+        return (prd) TLObject.TLdeserialize("payments.starGiftUpgradeAttributes", prdVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "payments.getStarsRevenueWithdrawalUrl";
+        return "payments.getStarGiftUpgradeAttributes";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(607378578);
-        int flag = TLObject.setFlag(this.flags, 1, this.ton);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt64(this.amount);
-        }
-        this.password.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1828948824);
+        outputSerializedData.writeInt64(this.gift_id);
     }
 }

@@ -1,28 +1,30 @@
 // default package
 
-import android.os.SystemClock;
-import j$.util.Collection;
-import java.util.WeakHashMap;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final class j0g implements Runnable {
-    public final /* synthetic */ k0g a;
+public final class j0g extends FrameLayout {
+    public final /* synthetic */ m0g a;
 
-    public j0g(k0g k0gVar) {
-        this.a = k0gVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public j0g(m0g m0gVar, Context context) {
+        super(context);
+        this.a = m0gVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        long uptimeMillis = SystemClock.uptimeMillis();
-        k0g k0gVar = this.a;
-        WeakHashMap weakHashMap = k0gVar.e;
-        Collection.-EL.removeIf(weakHashMap.entrySet(), new uf((byte) 3, uptimeMillis));
-        if (weakHashMap.isEmpty()) {
-            k0gVar.a();
-        } else {
-            k0gVar.d.postDelayed(this, 250L);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(-getLeft(), -getTop());
+        d3g d3gVar = this.a.j;
+        d3gVar.c(canvas);
+        canvas.restore();
+        super.dispatchDraw(canvas);
+        if (d3gVar.d()) {
+            postInvalidateOnAnimation();
         }
     }
 }

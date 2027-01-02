@@ -3,16 +3,16 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
 public abstract class qtd extends TLObject {
+    public int count;
     public int flags;
-    public boolean isFinal;
-    public int pts;
-    public int timeout;
-    public ArrayList<fac> new_messages = new ArrayList<>();
-    public ArrayList<a2d> other_updates = new ArrayList<>();
-    public ArrayList<iqb> chats = new ArrayList<>();
-    public ArrayList<s8d> users = new ArrayList<>();
-    public ArrayList<fac> messages = new ArrayList<>();
+    public int forwards_count;
+    public int reactions_count;
+    public int views_count;
+    public ArrayList<x0d> views = new ArrayList<>();
+    public ArrayList<jlb> chats = new ArrayList<>();
+    public ArrayList<w8d> users = new ArrayList<>();
+    public String next_offset = "";
 }

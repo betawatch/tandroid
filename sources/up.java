@@ -39,14 +39,14 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract class up {
     public static boolean a;
     public static AtomicInteger b;
     public static boolean c;
     public static int d;
-    public static re1 e;
+    public static le1 e;
     public static String f;
     public static int g;
     public static Boolean h;
@@ -58,7 +58,7 @@ public abstract class up {
     public static void B(boolean z) {
         BasePendingResult basePendingResult;
         BasePendingResult basePendingResult2;
-        ie9 f2 = f();
+        pa9 f2 = f();
         if (f2 == null || z == f2.m()) {
             return;
         }
@@ -70,26 +70,26 @@ public abstract class up {
         }
         atomicInteger.incrementAndGet();
         if (z) {
-            z6i.e("Must be called from the main thread.");
+            c7i.e("Must be called from the main thread.");
             if (f2.w()) {
-                sjg sjgVar = new sjg(f2, (byte) 6);
-                ie9.x(sjgVar);
-                basePendingResult2 = sjgVar;
+                mjg mjgVar = new mjg(f2, (byte) 6);
+                pa9.x(mjgVar);
+                basePendingResult2 = mjgVar;
             } else {
-                basePendingResult2 = ie9.t();
+                basePendingResult2 = pa9.t();
             }
-            basePendingResult2.b(new pe1(b2));
+            basePendingResult2.b(new je1(b2));
             return;
         }
-        z6i.e("Must be called from the main thread.");
+        c7i.e("Must be called from the main thread.");
         if (f2.w()) {
-            sjg sjgVar2 = new sjg(f2, (byte) 5);
-            ie9.x(sjgVar2);
-            basePendingResult = sjgVar2;
+            mjg mjgVar2 = new mjg(f2, (byte) 5);
+            pa9.x(mjgVar2);
+            basePendingResult = mjgVar2;
         } else {
-            basePendingResult = ie9.t();
+            basePendingResult = pa9.t();
         }
-        basePendingResult.b(new pe1((byte) 1));
+        basePendingResult.b(new je1((byte) 1));
     }
 
     public static void C(Notification.Action.Builder builder, int i) {
@@ -98,7 +98,7 @@ public abstract class up {
 
     public static void D(float f2) {
         BasePendingResult basePendingResult;
-        ie9 f3 = f();
+        pa9 f3 = f();
         if (f3 == null) {
             return;
         }
@@ -109,20 +109,20 @@ public abstract class up {
         }
         atomicInteger.incrementAndGet();
         double d2 = f2;
-        z6i.e("Must be called from the main thread.");
+        c7i.e("Must be called from the main thread.");
         if (f3.w()) {
-            lpg lpgVar = new lpg(f3, d2, (byte) 1);
-            ie9.x(lpgVar);
-            basePendingResult = lpgVar;
+            gpg gpgVar = new gpg(f3, d2, (byte) 1);
+            pa9.x(gpgVar);
+            basePendingResult = gpgVar;
         } else {
-            basePendingResult = ie9.t();
+            basePendingResult = pa9.t();
         }
-        basePendingResult.b(new pe1((byte) 4));
+        basePendingResult.b(new je1((byte) 4));
     }
 
     public static void E(float f2) {
         BasePendingResult basePendingResult;
-        ie9 f3 = f();
+        pa9 f3 = f();
         if (f3 == null) {
             return;
         }
@@ -134,15 +134,15 @@ public abstract class up {
         }
         atomicInteger.incrementAndGet();
         double d2 = f2;
-        z6i.e("Must be called from the main thread.");
+        c7i.e("Must be called from the main thread.");
         if (f3.w()) {
-            lpg lpgVar = new lpg(f3, d2, b2);
-            ie9.x(lpgVar);
-            basePendingResult = lpgVar;
+            gpg gpgVar = new gpg(f3, d2, b2);
+            pa9.x(gpgVar);
+            basePendingResult = gpgVar;
         } else {
-            basePendingResult = ie9.t();
+            basePendingResult = pa9.t();
         }
-        basePendingResult.b(new pe1((byte) 2));
+        basePendingResult.b(new je1((byte) 2));
     }
 
     public static boolean F(ViewConfiguration viewConfiguration) {
@@ -151,10 +151,10 @@ public abstract class up {
 
     public static void G() {
         AtomicInteger atomicInteger;
-        y37 e2;
+        q17 e2;
         boolean z = a;
         if (!z) {
-            PhotoViewer.q0().t2();
+            PhotoViewer.s0().t2();
             return;
         }
         if (z) {
@@ -162,21 +162,21 @@ public abstract class up {
             if (x.y0 != null) {
                 x.K1 = true;
                 if (x() && ((atomicInteger = b) == null || atomicInteger.get() <= 0)) {
-                    ie9 f2 = f();
+                    pa9 f2 = f();
                     long a2 = f2 == null ? -1L : f2.a();
                     long z2 = x.z(x.y0);
                     if (z2 >= 0 && a2 >= 0 && Math.abs(z2 - a2) > 1000) {
                         x.g0(x.y0, a2);
                     }
-                    ie9 f3 = f();
+                    pa9 f3 = f();
                     boolean m = f3 == null ? false : !a ? !f3.l() : f3.m();
-                    z77 z77Var = x.y0;
+                    n57 n57Var = x.y0;
                     if (m) {
-                        x.Q(z77Var);
+                        x.Q(n57Var);
                     } else {
-                        x.P(z77Var, true);
+                        x.P(n57Var, true);
                     }
-                    ie9 f4 = f();
+                    pa9 f4 = f();
                     float f5 = 1.0f;
                     if (f4 != null && (e2 = f4.e()) != null) {
                         f5 = (float) e2.d;
@@ -191,7 +191,7 @@ public abstract class up {
 
     public static void H(long j) {
         if (j >= 0) {
-            ie9 f2 = f();
+            pa9 f2 = f();
             long a2 = f2 == null ? -1L : f2.a();
             if (a2 == -1 || Math.abs(a2 - j) > 1500) {
                 z(j);
@@ -199,10 +199,10 @@ public abstract class up {
         }
     }
 
-    public static Person I(kc8 kc8Var) {
-        Person.Builder name = new Person.Builder().setName(kc8Var.a);
-        IconCompat iconCompat = kc8Var.b;
-        return name.setIcon(iconCompat != null ? m0i.a(iconCompat, null) : null).setUri(kc8Var.c).setKey(kc8Var.d).setBot(kc8Var.e).setImportant(kc8Var.f).build();
+    public static Person I(t98 t98Var) {
+        Person.Builder name = new Person.Builder().setName(t98Var.a);
+        IconCompat iconCompat = t98Var.b;
+        return name.setIcon(iconCompat != null ? t0i.a(iconCompat, null) : null).setUri(t98Var.c).setKey(t98Var.d).setBot(t98Var.e).setImportant(t98Var.f).build();
     }
 
     public static boolean J() {
@@ -215,7 +215,7 @@ public abstract class up {
                     Object invoke = Process.class.getDeclaredMethod("isIsolated", null).invoke(null, null);
                     Object[] objArr = new Object[0];
                     if (invoke == null) {
-                        throw new gq2(ani.a("expected a non-null reference", objArr));
+                        throw new kp2(uoi.a("expected a non-null reference", objArr));
                     }
                     bool = (Boolean) invoke;
                 } catch (ReflectiveOperationException unused) {
@@ -233,29 +233,29 @@ public abstract class up {
 
     /* JADX WARN: Multi-variable type inference failed */
     public static void b(int i) {
-        ke1 c2;
+        ee1 c2;
         a = i;
         if (c) {
             return;
         }
         try {
-            if (g() == null || (c2 = ke1.c(g())) == null) {
+            if (g() == null || (c2 = ee1.c(g())) == null) {
                 return;
             }
-            c2.b().a(new rs5(i));
+            c2.b().a(new tq5(i));
             c = true;
         } catch (Exception e2) {
-            qe4.g(e2, true);
+            xc4.g(e2, true);
         }
     }
 
-    public static void c(Context context, int i, rjf rjfVar) {
-        if (n21.i) {
+    public static void c(Context context, int i, qjf qjfVar) {
+        if (i21.i) {
             context.getClass();
-            wk0 wk0Var = new wk0(context, (byte) 1);
+            m13 m13Var = new m13(context);
             bf bfVar = new bf(3, null, context);
             bfVar.r(500L);
-            ConnectionsManager.getInstance(i).sendRequestTyped(new ewd((byte) 12), new mc((byte) 0), new g95(bfVar, rjfVar, wk0Var, context, i));
+            ConnectionsManager.getInstance(i).sendRequestTyped(new jwd((byte) 12), new mc((byte) 0), new k75(bfVar, qjfVar, m13Var, context, i));
         }
     }
 
@@ -266,10 +266,10 @@ public abstract class up {
     public static void e(boolean z) {
         Context g2;
         AudioManager audioManager;
-        re1 re1Var = e;
-        if ((re1Var != null) != z) {
+        le1 le1Var = e;
+        if ((le1Var != null) != z) {
             if (!z) {
-                if (re1Var == null || (g2 = g()) == null) {
+                if (le1Var == null || (g2 = g()) == null) {
                     return;
                 }
                 g2.getContentResolver().unregisterContentObserver(e);
@@ -289,25 +289,25 @@ public abstract class up {
             d = audioManager.getStreamVolume(3);
             ContentResolver contentResolver = g3.getContentResolver();
             Uri uri = Settings.System.CONTENT_URI;
-            re1 re1Var2 = new re1(new Handler(), (byte) 0);
-            e = re1Var2;
-            contentResolver.registerContentObserver(uri, true, re1Var2);
+            le1 le1Var2 = new le1(new Handler(), (byte) 0);
+            e = le1Var2;
+            contentResolver.registerContentObserver(uri, true, le1Var2);
             E(h());
             audioManager.adjustStreamVolume(3, 0, 1);
         }
     }
 
-    public static ie9 f() {
-        oe1 c2;
+    public static pa9 f() {
+        ie1 c2;
         if (g() != null) {
             try {
-                ke1 c3 = ke1.c(g());
+                ee1 c3 = ee1.c(g());
                 if (c3 != null && (c2 = c3.b().c()) != null && c2.b()) {
-                    z6i.e("Must be called from the main thread.");
+                    c7i.e("Must be called from the main thread.");
                     return c2.j;
                 }
             } catch (Exception e2) {
-                qe4.g(e2, true);
+                xc4.g(e2, true);
                 return null;
             }
         }
@@ -371,13 +371,13 @@ public abstract class up {
                     bufferedReader = new BufferedReader(new FileReader(sb2));
                     try {
                         String readLine = bufferedReader.readLine();
-                        z6i.h(readLine);
+                        c7i.h(readLine);
                         str2 = readLine.trim();
                     } catch (IOException unused) {
                     } catch (Throwable th) {
                         th = th;
                         bufferedReader2 = bufferedReader;
-                        wzh.a(bufferedReader2);
+                        n0i.a(bufferedReader2);
                         throw th;
                     }
                 } finally {
@@ -388,7 +388,7 @@ public abstract class up {
             } catch (Throwable th2) {
                 th = th2;
             }
-            wzh.a(bufferedReader);
+            n0i.a(bufferedReader);
         }
         f = str2;
         return str2;
@@ -443,10 +443,10 @@ public abstract class up {
     }
 
     public static boolean x() {
-        oe1 c2;
+        ie1 c2;
         if (g() != null) {
             try {
-                ke1 c3 = ke1.c(g());
+                ee1 c3 = ee1.c(g());
                 if (c3 != null && (c2 = c3.b().c()) != null) {
                     if (!c2.c()) {
                         if (c2.b()) {
@@ -455,41 +455,41 @@ public abstract class up {
                     return true;
                 }
             } catch (Exception e2) {
-                qe4.g(e2, true);
+                xc4.g(e2, true);
                 return false;
             }
         }
         return false;
     }
 
-    public static void y(boolean[] zArr, ml6 ml6Var, boolean z, wk0 wk0Var, Context context, int i, Runnable[] runnableArr, lgd lgdVar, jxb jxbVar) {
+    public static void y(boolean[] zArr, ij6 ij6Var, boolean z, m13 m13Var, Context context, int i, Runnable[] runnableArr, ogd ogdVar, bvb bvbVar) {
         if (zArr[0]) {
             return;
         }
-        if (jxbVar != null) {
-            ml6Var.a(0L, null, jxbVar.text);
+        if (bvbVar != null) {
+            ij6Var.a(0L, null, bvbVar.text);
             return;
         }
         try {
-            iy4 iy4Var = new iy4(new JSONObject(lgdVar.options.data).getJSONObject("publicKey").toString());
+            ow4 ow4Var = new ow4(new JSONObject(ogdVar.options.data).getJSONObject("publicKey").toString());
             ArrayList arrayList = new ArrayList();
-            arrayList.add(iy4Var);
-            dy4 dy4Var = new dy4(zl2.k(arrayList), !z);
+            arrayList.add(ow4Var);
+            jw4 jw4Var = new jw4(dl2.k(arrayList), !z);
             try {
                 CancellationSignal cancellationSignal = new CancellationSignal();
-                wk0Var.d(context, dy4Var, cancellationSignal, context.getMainExecutor(), new yq((Object) ml6Var, (Object) context, i, (byte) 12));
-                runnableArr[0] = new lj4(cancellationSignal, (byte) 3);
+                m13Var.d(context, jw4Var, cancellationSignal, context.getMainExecutor(), new yq((Object) ij6Var, (Object) context, i, (byte) 12));
+                runnableArr[0] = new sh4(cancellationSignal, (byte) 3);
             } catch (Exception e2) {
-                ml6Var.a(0L, null, e2.getMessage());
+                ij6Var.a(0L, null, e2.getMessage());
             }
         } catch (Exception e3) {
-            qe4.g(e3, true);
-            ml6Var.a(0L, null, e3.getMessage());
+            xc4.g(e3, true);
+            ij6Var.a(0L, null, e3.getMessage());
         }
     }
 
     public static void z(long j) {
-        ie9 f2 = f();
+        pa9 f2 = f();
         if (f2 == null) {
             return;
         }
@@ -499,6 +499,6 @@ public abstract class up {
             b = atomicInteger;
         }
         atomicInteger.incrementAndGet();
-        f2.q(new g07(j)).b(new pe1((byte) 3));
+        f2.q(new zx6(j)).b(new je1((byte) 3));
     }
 }

@@ -1,50 +1,80 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.StandardCharsets;
-import java.util.List;
+import java.io.Serializable;
+import java.lang.reflect.Array;
+import java.util.AbstractCollection;
+import java.util.Arrays;
+import java.util.Collection;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class f4h {
-    public static ByteBuffer a(ByteBuffer... byteBufferArr) {
-        int i = 0;
-        for (ByteBuffer byteBuffer : byteBufferArr) {
-            i += byteBuffer.remaining();
-        }
-        ByteBuffer allocate = ByteBuffer.allocate(i);
-        for (ByteBuffer byteBuffer2 : byteBufferArr) {
-            allocate.put(byteBuffer2);
-        }
-        allocate.flip();
-        return allocate;
+public abstract class f4h extends AbstractCollection implements Serializable {
+    public static final Object[] a = new Object[0];
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final boolean add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    public static ByteBuffer b(String str, List list) {
-        int i = 8;
-        for (int i2 = 0; i2 < list.size(); i2++) {
-            i += ((ByteBuffer) list.get(i2)).remaining();
-        }
-        ByteBuffer allocate = ByteBuffer.allocate(i);
-        allocate.putInt(i);
-        allocate.put(str.getBytes(StandardCharsets.UTF_8), 0, 4);
-        for (int i3 = 0; i3 < list.size(); i3++) {
-            allocate.put((ByteBuffer) list.get(i3));
-        }
-        allocate.flip();
-        return allocate;
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final boolean addAll(Collection collection) {
+        throw new UnsupportedOperationException();
     }
 
-    public static ByteBuffer c(String str, ByteBuffer byteBuffer) {
-        return d(str.getBytes(StandardCharsets.UTF_8), byteBuffer);
+    public abstract int c(Object[] objArr);
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final void clear() {
+        throw new UnsupportedOperationException();
     }
 
-    public static ByteBuffer d(byte[] bArr, ByteBuffer byteBuffer) {
-        ByteBuffer allocate = ByteBuffer.allocate(byteBuffer.remaining() + 8);
-        allocate.putInt(byteBuffer.remaining() + 8);
-        allocate.put(bArr, 0, 4);
-        allocate.put(byteBuffer);
-        allocate.flip();
-        return allocate;
+    public abstract int g();
+
+    public int h() {
+        return 0;
+    }
+
+    public boolean k() {
+        return true;
+    }
+
+    public abstract Object[] l();
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final boolean remove(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final boolean retainAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final Object[] toArray(Object[] objArr) {
+        objArr.getClass();
+        int size = size();
+        int length = objArr.length;
+        if (length < size) {
+            Object[] l = l();
+            if (l != null) {
+                return Arrays.copyOfRange(l, h(), g(), objArr.getClass());
+            }
+            objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size);
+        } else if (length > size) {
+            objArr[size] = null;
+        }
+        c(objArr);
+        return objArr;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final Object[] toArray() {
+        return toArray(a);
     }
 }

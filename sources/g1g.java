@@ -1,38 +1,35 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
+import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class g1g implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ rjf c;
-    public final /* synthetic */ TL_wallet.walletTransaction d;
-    public final /* synthetic */ String e;
+    public final /* synthetic */ AtomicBoolean b;
+    public final /* synthetic */ qjf c;
 
-    public /* synthetic */ g1g(WalletEngine2 walletEngine2, rjf rjfVar, TL_wallet.walletTransaction wallettransaction, String str, byte b) {
+    public /* synthetic */ g1g(AtomicBoolean atomicBoolean, qjf qjfVar, byte b) {
         this.a = b;
-        this.b = walletEngine2;
-        this.c = rjfVar;
-        this.d = wallettransaction;
-        this.e = str;
+        this.b = atomicBoolean;
+        this.c = qjfVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        String str = this.e;
-        TL_wallet.walletTransaction wallettransaction = this.d;
-        rjf rjfVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
+        qjf qjfVar = this.c;
+        AtomicBoolean atomicBoolean = this.b;
         switch (b) {
             case 0:
-                walletEngine2.lambda$emulateRotateKey$32(rjfVar, wallettransaction, str);
+                WalletEngine2.lambda$emulateSend$20(atomicBoolean, qjfVar);
+                break;
+            case 1:
+                WalletEngine2.lambda$emulateSendNFT$24(atomicBoolean, qjfVar);
                 break;
             default:
-                walletEngine2.lambda$previewTonConnect$1(rjfVar, wallettransaction, str);
+                WalletEngine2.lambda$emulateSendNFT$25(atomicBoolean, qjfVar);
                 break;
         }
     }

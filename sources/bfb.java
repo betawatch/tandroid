@@ -1,25 +1,30 @@
 // default package
 
-import android.graphics.Paint;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class bfb {
-    public View a;
-    public ImageReceiver b;
-    public ImageReceiver c;
-    public f79 d;
-    public zeb e;
-    public yeb f;
-    public View g;
-    public float h;
-    public float i;
-    public Paint j;
-    public float k;
-    public ImageReceiver l;
-    public f9b m;
-    public boolean n;
-    public int o;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class bfb extends TLObject {
+    public h1d from;
+    public h1d to;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "aiComposeToneExample";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.from = h1d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.to = h1d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-237623060);
+        this.from.serializeToStream(outputSerializedData);
+        this.to.serializeToStream(outputSerializedData);
+    }
 }

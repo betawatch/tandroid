@@ -1,0 +1,89 @@
+// default package
+
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class faa {
+    public final eba a;
+    public final eba b;
+
+    public faa(eba ebaVar, eba ebaVar2) {
+        ebaVar.getClass();
+        ebaVar2.getClass();
+        this.a = ebaVar;
+        this.b = ebaVar2;
+    }
+
+    public final double a() {
+        Double d = this.a.d();
+        if (d != null) {
+            double doubleValue = d.doubleValue();
+            if (0.0d <= doubleValue && doubleValue <= 1.0d) {
+                return doubleValue;
+            }
+        }
+        Double d2 = this.b.d();
+        if (d2 != null) {
+            double doubleValue2 = d2.doubleValue();
+            if (0.0d <= doubleValue2 && doubleValue2 <= 1.0d) {
+                return doubleValue2;
+            }
+        }
+        return 1.0d;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x004a, code lost:
+    
+        if (r5.b.a(r0) != r4) goto L21;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:19:0x004c, code lost:
+    
+        return r4;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x0040, code lost:
+    
+        if (r5.a.a(r0) != r4) goto L18;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0035  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0022  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object b(jw2 jw2Var) {
+        eaa eaaVar;
+        int i;
+        if (jw2Var instanceof eaa) {
+            eaaVar = (eaa) jw2Var;
+            int i2 = eaaVar.c;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                eaaVar.c = i2 - TLObject.FLAG_31;
+                Object obj = eaaVar.a;
+                i = eaaVar.c;
+                dx2 dx2Var = dx2.a;
+                if (i != 0) {
+                    d8i.b(obj);
+                    eaaVar.c = 1;
+                } else {
+                    if (i != 1) {
+                        if (i == 2) {
+                            d8i.b(obj);
+                            return egf.a;
+                        }
+                        fce.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    d8i.b(obj);
+                }
+                eaaVar.c = 2;
+            }
+        }
+        eaaVar = new eaa(this, jw2Var);
+        Object obj2 = eaaVar.a;
+        i = eaaVar.c;
+        dx2 dx2Var2 = dx2.a;
+        if (i != 0) {
+        }
+        eaaVar.c = 2;
+    }
+}

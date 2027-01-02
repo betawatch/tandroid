@@ -1,80 +1,54 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class hvb extends evb {
-    public final /* synthetic */ byte a;
+public final class hvb extends TLObject {
+    public int flags;
+    public ArrayList<ylc> peers;
+    public boolean revoked;
+    public String title;
+    public String url;
 
-    public hvb(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.unread_poll_votes_count = 0;
-                break;
-            default:
-                this.unread_poll_votes_count = 0;
-                break;
+    public static hvb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        hvb hvbVar;
+        if (206668204 != i) {
+            hvbVar = null;
+        } else {
+            hvbVar = new hvb();
+            hvbVar.peers = new ArrayList<>();
         }
+        return (hvb) TLObject.TLdeserialize("exportedChatlistInvite", hvbVar, inputSerializedData, i, z);
     }
 
-    @Override // evb, org.telegram.tgnet.TLObject
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "exportedChatlistInvite";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        switch (this.a) {
-            case 0:
-                int readInt32 = inputSerializedData.readInt32(z) & (-225);
-                this.flags = readInt32;
-                this.pinned = TLObject.hasFlag(readInt32, 4);
-                this.unread_mark = TLObject.hasFlag(this.flags, 8);
-                this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-                this.top_message = inputSerializedData.readInt32(z);
-                this.read_inbox_max_id = inputSerializedData.readInt32(z);
-                this.read_outbox_max_id = inputSerializedData.readInt32(z);
-                this.unread_count = inputSerializedData.readInt32(z);
-                this.unread_mentions_count = inputSerializedData.readInt32(z);
-                this.unread_reactions_count = inputSerializedData.readInt32(z);
-                this.notify_settings = knc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-                if (TLObject.hasFlag(this.flags, 1)) {
-                    this.pts = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 2)) {
-                    this.draft = svb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-                }
-                if (TLObject.hasFlag(this.flags, 16)) {
-                    this.folder_id = inputSerializedData.readInt32(z);
-                    break;
-                }
-                break;
-            default:
-                int readInt322 = inputSerializedData.readInt32(z) & (-129);
-                this.flags = readInt322;
-                this.pinned = TLObject.hasFlag(readInt322, 4);
-                this.unread_mark = TLObject.hasFlag(this.flags, 8);
-                this.view_forum_as_messages = TLObject.hasFlag(this.flags, 64);
-                this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-                this.top_message = inputSerializedData.readInt32(z);
-                this.read_inbox_max_id = inputSerializedData.readInt32(z);
-                this.read_outbox_max_id = inputSerializedData.readInt32(z);
-                this.unread_count = inputSerializedData.readInt32(z);
-                this.unread_mentions_count = inputSerializedData.readInt32(z);
-                this.unread_reactions_count = inputSerializedData.readInt32(z);
-                this.notify_settings = knc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-                if (TLObject.hasFlag(this.flags, 1)) {
-                    this.pts = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 2)) {
-                    this.draft = svb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-                }
-                if (TLObject.hasFlag(this.flags, 16)) {
-                    this.folder_id = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 32)) {
-                    this.ttl_period = inputSerializedData.readInt32(z);
-                    break;
-                }
-                break;
-        }
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.revoked = TLObject.hasFlag(readInt32, 1);
+        this.title = inputSerializedData.readString(z);
+        this.url = inputSerializedData.readString(z);
+        this.peers = Vector.deserialize(inputSerializedData, new m07((byte) 26), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(206668204);
+        int flag = TLObject.setFlag(this.flags, 1, this.revoked);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeString(this.url);
+        Vector.serialize(outputSerializedData, this.peers);
     }
 }

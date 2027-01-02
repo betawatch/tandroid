@@ -1,112 +1,73 @@
 // default package
 
-import android.app.Dialog;
-import android.os.Bundle;
 import android.view.View;
-import android.widget.LinearLayout;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class on8 implements View.OnClickListener {
+public final /* synthetic */ class on8 implements o79 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ g97 b;
-    public final /* synthetic */ wu1 c;
-    public final /* synthetic */ rb9 d;
-    public final /* synthetic */ LinearLayout e;
-    public final /* synthetic */ wx5 f;
-    public final /* synthetic */ wx5 h;
-    public final /* synthetic */ Dialog n;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ e c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ on8(Dialog dialog, g97 g97Var, wu1 wu1Var, rb9 rb9Var, LinearLayout linearLayout, wx5 wx5Var, wx5 wx5Var2, byte b) {
+    public /* synthetic */ on8(Object obj, int i, e eVar, byte b) {
         this.a = b;
-        this.n = dialog;
-        this.b = g97Var;
-        this.c = wu1Var;
-        this.d = rb9Var;
-        this.e = linearLayout;
-        this.f = wx5Var;
-        this.h = wx5Var2;
+        this.d = obj;
+        this.b = i;
+        this.c = eVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // o79
+    public final void f(int i, View view) {
         byte b = this.a;
-        wx5 wx5Var = this.h;
-        wx5 wx5Var2 = this.f;
-        LinearLayout linearLayout = this.e;
-        g97 g97Var = this.b;
-        wu1 wu1Var = this.c;
-        Dialog dialog = this.n;
-        rb9 rb9Var = this.d;
+        e eVar = this.c;
+        int i2 = this.b;
+        Object obj = this.d;
         switch (b) {
             case 0:
-                sn8 sn8Var = (sn8) dialog;
-                ArrayList arrayList = g97Var.b;
-                ArrayList arrayList2 = g97Var.c;
-                if (!arrayList2.isEmpty()) {
-                    if (arrayList2.size() == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
-                        TLObject tLObject = (TLObject) arrayList2.get(0);
-                        if (tLObject != null) {
-                            Bundle bundle = new Bundle();
-                            if (tLObject instanceof s8d) {
-                                bundle.putLong("user_id", ((s8d) tLObject).id);
-                            } else if (tLObject instanceof iqb) {
-                                bundle.putLong("chat_id", ((iqb) tLObject).id);
-                            }
-                            wu1Var.presentFragment(new ProfileActivity(bundle, null));
-                            sn8Var.b(false);
-                            break;
-                        }
-                    } else {
-                        if (oia.Y0 > 0 && wu1Var.q1.getKeyboardHeight() < pm.M(20.0f)) {
-                            c41 t = new j41(w21.a(sn8Var.getContext()), sn8Var.b).t(pm.X2(rf6.M0(2131748094, null)), null);
-                            wu1Var.G1 = t;
-                            t.j = 4000;
-                            t.j();
-                            oia.Q(oia.Y0 - 1);
-                        }
-                        rb9Var.requestLayout();
-                        linearLayout.requestLayout();
-                        rb9Var.getAdapter().f();
-                        wx5Var2.N(wx5Var);
-                        break;
-                    }
+                sn8 sn8Var = (sn8) obj;
+                if (view instanceof hn8) {
+                    hn8 hn8Var = (hn8) view;
+                    PremiumPreviewFragment.D0(i2, hn8Var.f.a);
+                    sn8Var.t(new gn8(eVar, (int) hn8Var.f.a, false));
+                    break;
                 }
                 break;
             default:
-                l0f l0fVar = (l0f) dialog;
-                ArrayList arrayList3 = g97Var.b;
-                ArrayList arrayList4 = g97Var.c;
-                if (!arrayList4.isEmpty()) {
-                    if (arrayList4.size() == 1 && (arrayList3.size() <= 0 || ((Integer) arrayList3.get(0)).intValue() <= 0)) {
-                        TLObject tLObject2 = (TLObject) arrayList4.get(0);
-                        if (tLObject2 != null) {
-                            Bundle bundle2 = new Bundle();
-                            if (tLObject2 instanceof s8d) {
-                                bundle2.putLong("user_id", ((s8d) tLObject2).id);
-                            } else if (tLObject2 instanceof iqb) {
-                                bundle2.putLong("chat_id", ((iqb) tLObject2).id);
-                            }
-                            wu1Var.presentFragment(new ProfileActivity(bundle2, null));
-                            l0fVar.b(false);
-                            break;
-                        }
-                    } else {
-                        if (oia.Y0 > 0 && wu1Var.q1.getKeyboardHeight() < pm.M(20.0f)) {
-                            c41 t2 = new j41(w21.a(l0fVar.getContext()), l0fVar.a).t(pm.X2(rf6.M0(2131748094, null)), null);
-                            wu1Var.G1 = t2;
-                            t2.j = 4000;
-                            t2.j();
-                            oia.Q(oia.Y0 - 1);
-                        }
-                        rb9Var.requestLayout();
-                        linearLayout.requestLayout();
-                        rb9Var.getAdapter().f();
-                        wx5Var2.N(wx5Var);
+                dw9 dw9Var = (dw9) obj;
+                ArrayList arrayList = dw9Var.r;
+                b78 b78Var = dw9Var.d;
+                if (i >= 0 && i < arrayList.size()) {
+                    if (!yhf.h(i2).p()) {
+                        new gn8(eVar, 24, true).show();
                         break;
+                    } else {
+                        long j = ((aw9) arrayList.get(i)).a.h;
+                        if (dw9Var.f(dw9Var.h == j ? null : ((aw9) arrayList.get(i)).a)) {
+                            int i3 = 0;
+                            while (i3 < b78Var.getChildCount()) {
+                                if (b78Var.getChildAt(i3) == view) {
+                                    if (i3 <= 1) {
+                                        b78Var.C0(-pm.M(i3 == 0 ? 90.0f : 50.0f), 0, null);
+                                    } else if (i3 >= b78Var.getChildCount() - 2) {
+                                        b78Var.C0(pm.M(i3 == b78Var.getChildCount() - 1 ? 80.0f : 50.0f), 0, null);
+                                    }
+                                }
+                                i3++;
+                            }
+                            b78Var.P(new l42((byte) 2));
+                            if (dw9Var.h != j) {
+                                dw9Var.h = j;
+                                ((cw9) view).a(true, true);
+                                break;
+                            } else {
+                                dw9Var.h = 0L;
+                                break;
+                            }
+                        }
                     }
                 }
                 break;

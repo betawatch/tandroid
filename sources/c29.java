@@ -1,29 +1,7 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ProxyListActivity;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class c29 implements hb9, te {
-    public final /* synthetic */ ProxyListActivity a;
-
-    public /* synthetic */ c29(ProxyListActivity proxyListActivity) {
-        this.a = proxyListActivity;
-    }
-
-    @Override // hb9
-    public final boolean f(int i, View view) {
-        ProxyListActivity proxyListActivity = this.a;
-        if (i < proxyListActivity.n || i >= proxyListActivity.r) {
-            return false;
-        }
-        proxyListActivity.a.i0(i);
-        return true;
-    }
-
-    @Override // te
-    public final void q(bf bfVar, int i) {
-        this.a.m0();
-    }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public interface c29 {
+    void b(b29 b29Var, int i);
 }

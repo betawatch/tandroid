@@ -9,28 +9,20 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class jw extends View implements zse, ix {
-    public final gm5 a;
-    public final iy b;
+public final class jw extends View implements ete, ix {
+    public final ik5 a;
+    public final hy b;
     public gx c;
     public int d;
     public int e;
-    public ilc f;
+    public akc f;
 
-    public jw(Activity activity, gm5 gm5Var, iy iyVar) {
+    public jw(Activity activity, ik5 ik5Var, hy hyVar) {
         super(activity);
-        this.a = gm5Var;
-        this.b = iyVar;
-    }
-
-    @Override // zse
-    public final void f(ArrayList arrayList) {
-        gx gxVar = this.c;
-        if (gxVar != null) {
-            arrayList.add(gxVar);
-        }
+        this.a = ik5Var;
+        this.b = hyVar;
     }
 
     @Override // ix
@@ -39,7 +31,7 @@ public final class jw extends View implements zse, ix {
         if (gxVar == null) {
             return -1;
         }
-        return qp8.i(this.a, 18.0f, gxVar.m() + gxVar.s);
+        return qm8.i(this.a, 18.0f, gxVar.m() + gxVar.s);
     }
 
     @Override // ix
@@ -48,7 +40,7 @@ public final class jw extends View implements zse, ix {
         if (gxVar == null) {
             return -1;
         }
-        return qp8.D(this.a, 18.0f, gxVar.n() + gxVar.s);
+        return qm8.D(this.a, 18.0f, gxVar.n() + gxVar.s);
     }
 
     @Override // ix
@@ -57,11 +49,19 @@ public final class jw extends View implements zse, ix {
         if (gxVar == null) {
             return -1;
         }
-        return qp8.D(this.a, 18.0f, gxVar.o() + gxVar.s);
+        return qm8.D(this.a, 18.0f, gxVar.o() + gxVar.s);
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return qp8.a(this);
+        return qm8.a(this);
+    }
+
+    @Override // ete
+    public final void i(ArrayList arrayList) {
+        gx gxVar = this.c;
+        if (gxVar != null) {
+            arrayList.add(gxVar);
+        }
     }
 
     @Override // android.view.View
@@ -78,7 +78,7 @@ public final class jw extends View implements zse, ix {
         super.onDetachedFromWindow();
         gx gxVar = this.c;
         if (gxVar != null) {
-            gxVar.h(this);
+            gxVar.f(this);
         }
     }
 
@@ -88,15 +88,15 @@ public final class jw extends View implements zse, ix {
             return;
         }
         gx gxVar = this.c;
-        gm5 gm5Var = this.a;
+        ik5 ik5Var = this.a;
         if (gxVar != null) {
             canvas.save();
             canvas.translate(this.d, this.e);
-            l.s(gm5Var, canvas, this, 0);
+            l.s(ik5Var, canvas, this, 0);
             this.c.d(canvas, this);
             canvas.restore();
         }
-        l.r(canvas, gm5Var, this.f, getMeasuredHeight());
+        l.r(canvas, ik5Var, this.f, getMeasuredHeight());
     }
 
     @Override // android.view.View
@@ -116,35 +116,35 @@ public final class jw extends View implements zse, ix {
         int i3;
         Layout.Alignment a;
         int size = View.MeasureSpec.getSize(i);
-        ilc ilcVar = this.f;
-        if (ilcVar != null) {
-            int i4 = ilcVar.level;
-            gm5 gm5Var = this.a;
+        akc akcVar = this.f;
+        if (akcVar != null) {
+            int i4 = akcVar.level;
+            ik5 ik5Var = this.a;
             i3 = 0;
             if (i4 == 0) {
-                gm5Var.getClass();
+                ik5Var.getClass();
                 this.e = pm.M(8.0f);
-                gm5Var.getClass();
+                ik5Var.getClass();
                 this.d = pm.M(18.0f);
             } else {
                 this.e = 0;
-                gm5Var.getClass();
+                ik5Var.getClass();
                 this.d = pm.M((this.f.level * 14) + 18);
             }
-            if (this.f.text instanceof osc) {
+            if (this.f.text instanceof lsc) {
                 a = Layout.Alignment.ALIGN_CENTER;
             } else {
-                iy iyVar = this.b;
-                a = (iyVar == null || !iyVar.K) ? Layout.Alignment.ALIGN_NORMAL : o3b.a();
+                hy hyVar = this.b;
+                a = (hyVar == null || !hyVar.K) ? Layout.Alignment.ALIGN_NORMAL : pya.a();
             }
             Layout.Alignment alignment = a;
-            urc urcVar = this.f.text;
-            gm5 gm5Var2 = this.a;
-            gx n = l.n(gm5Var2, this, null, urcVar, qp8.i(gm5Var2, 18.0f, size) - this.d, this.e, this.f, alignment, 0, this.b);
+            qrc qrcVar = this.f.text;
+            ik5 ik5Var2 = this.a;
+            gx n = l.n(ik5Var2, this, null, qrcVar, qm8.i(ik5Var2, 18.0f, size) - this.d, this.e, this.f, alignment, 0, this.b);
             this.c = n;
             if (n != null) {
                 int height = n.d.getHeight();
-                i3 = this.f.level > 0 ? qp8.D(gm5Var, 8.0f, height) : qp8.D(gm5Var, 16.0f, height);
+                i3 = this.f.level > 0 ? qm8.D(ik5Var, 8.0f, height) : qm8.D(ik5Var, 16.0f, height);
                 gx gxVar = this.c;
                 gxVar.s = this.d;
                 gxVar.w = this.e;
@@ -160,8 +160,8 @@ public final class jw extends View implements zse, ix {
         return l.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) || super.onTouchEvent(motionEvent);
     }
 
-    public void setBlock(ilc ilcVar) {
-        this.f = ilcVar;
+    public void setBlock(akc akcVar) {
+        this.f = akcVar;
         requestLayout();
     }
 }

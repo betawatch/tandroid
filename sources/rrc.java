@@ -2,36 +2,27 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class rrc extends TLObject {
-    public String platform;
-    public String reason;
-    public String text;
-
-    public static rrc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (rrc) TLObject.TLdeserialize("restrictionReason", -797791052 != i ? null : new rrc(), inputSerializedData, i, z);
-    }
+public final class rrc extends qrc {
+    public String name;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "restrictionReason";
+        return "textAnchor";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.platform = inputSerializedData.readString(z);
-        this.reason = inputSerializedData.readString(z);
-        this.text = inputSerializedData.readString(z);
+        this.text = qrc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.name = inputSerializedData.readString(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-797791052);
-        outputSerializedData.writeString(this.platform);
-        outputSerializedData.writeString(this.reason);
-        outputSerializedData.writeString(this.text);
+        outputSerializedData.writeInt32(894777186);
+        this.text.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.name);
     }
 }

@@ -1,28 +1,13 @@
 // default package
 
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class i80 implements lw7 {
+public final class i80 implements vt7 {
     public static final i80 a = new i80();
-    public static final hd4 b = hd4.c("timestamp");
-    public static final hd4 c = hd4.c(TeXSymbolParser.TYPE_ATTR);
-    public static final hd4 d = hd4.c("app");
-    public static final hd4 e = hd4.c("device");
-    public static final hd4 f = hd4.c("log");
-    public static final hd4 g = hd4.c("rollouts");
+    public static final ob4 b = ob4.c("content");
 
-    @Override // u44
+    @Override // c34
     public final void a(Object obj, Object obj2) {
-        f03 f03Var = (f03) obj;
-        mw7 mw7Var = (mw7) obj2;
-        mw7Var.g(b, ((qa0) f03Var).a);
-        qa0 qa0Var = (qa0) f03Var;
-        mw7Var.a(c, qa0Var.b);
-        mw7Var.a(d, qa0Var.c);
-        mw7Var.a(e, qa0Var.d);
-        mw7Var.a(f, qa0Var.e);
-        mw7Var.a(g, qa0Var.f);
+        ((wt7) obj2).a(b, ((cb0) ((bz2) obj)).a);
     }
 }

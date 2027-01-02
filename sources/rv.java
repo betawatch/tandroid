@@ -3,10 +3,9 @@
 import android.text.TextUtils;
 import android.util.SparseArray;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class rv extends mq {
     public final /* synthetic */ byte c;
@@ -20,13 +19,13 @@ public final class rv extends mq {
     @Override // mq
     public final int i(int i) {
         int i2;
-        z77 z77Var;
-        u77 D7;
-        rzc rzcVar;
+        n57 n57Var;
+        i57 D7;
+        uzc uzcVar;
         int i3;
-        r77 e;
-        z77 z77Var2;
-        u77 c;
+        f57 e;
+        n57 n57Var2;
+        i57 c;
         int i4;
         int i5;
         int i6;
@@ -37,23 +36,23 @@ public final class rv extends mq {
         switch (b) {
             case 0:
                 uv uvVar = (uv) obj;
-                ArrayList<wjc> arrayList = uvVar.s.items;
-                return ((r77) uvVar.w.b.get(arrayList.get((arrayList.size() - i) - 1))).i;
+                ArrayList<oic> arrayList = uvVar.s.items;
+                return ((f57) uvVar.w.b.get(arrayList.get((arrayList.size() - i) - 1))).i;
             case 1:
-                ((qs0) obj).n.getClass();
+                ((ns0) obj).n.getClass();
                 return 1;
             case 2:
-                wu1 wu1Var = (wu1) obj;
-                nt1 nt1Var = wu1Var.H0;
-                int i9 = nt1Var.N;
-                if (i < i9 || i >= nt1Var.O || (i2 = i - i9) < 0 || i2 >= nt1Var.G().size() || (D7 = wu1Var.D7((z77Var = (z77) wu1Var.H0.G().get(i2)))) == null) {
+                ku1 ku1Var = (ku1) obj;
+                et1 et1Var = ku1Var.H0;
+                int i9 = et1Var.N;
+                if (i < i9 || i >= et1Var.O || (i2 = i - i9) < 0 || i2 >= et1Var.G().size() || (D7 = ku1Var.D7((n57Var = (n57) ku1Var.H0.G().get(i2)))) == null) {
                     return 1000;
                 }
-                return D7.e(z77Var).i;
+                return D7.e(n57Var).i;
             case 3:
-                q22 q22Var = (q22) obj;
-                int i10 = q22Var.N;
-                byte b2 = q22Var.Q;
+                d22 d22Var = (d22) obj;
+                int i10 = d22Var.N;
+                byte b2 = d22Var.Q;
                 return i10 + (i % b2 != b2 - 1 ? pm.M(5.0f) : 0);
             case 4:
                 ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
@@ -63,33 +62,33 @@ public final class rv extends mq {
                 }
                 return 1;
             case 5:
-                ny3 ny3Var = (ny3) obj;
-                if (ny3Var.Y.c.E(i) == null) {
-                    return ny3Var.J;
+                ax3 ax3Var = (ax3) obj;
+                if (((bx3) ax3Var.Z).c.E(i) == null) {
+                    return ax3Var.J;
                 }
-                ny3Var.z1();
-                return ny3Var.R.get(i);
+                ax3Var.z1();
+                return ax3Var.R.get(i);
             case 6:
-                uy3 uy3Var = (uy3) obj;
-                if (uy3Var.c.d(i) != 2) {
-                    return uy3Var.h;
+                hx3 hx3Var = (hx3) obj;
+                if (hx3Var.c.d(i) != 2) {
+                    return hx3Var.h;
                 }
                 return 1;
             case 7:
-                l04 l04Var = (l04) obj;
-                va5 va5Var = l04Var.w1;
-                c04 c04Var = l04Var.n1;
-                mx mxVar = l04Var.p1;
+                wy3 wy3Var = (wy3) obj;
+                z85 z85Var = wy3Var.w1;
+                oy3 oy3Var = wy3Var.n1;
+                mx mxVar = wy3Var.p1;
                 if (mxVar.getAdapter() == null || mxVar.getAdapter().d(i) != 1) {
-                    return va5Var.J;
+                    return z85Var.J;
                 }
                 int i11 = 0;
                 while (true) {
-                    ArrayList[] arrayListArr = c04Var.c;
+                    ArrayList[] arrayListArr = oy3Var.c;
                     if (r3 < arrayListArr.length) {
                         int size = arrayListArr[r3].size();
-                        if (c04Var.c.length > 1) {
-                            size = Math.min(va5Var.J << 1, size);
+                        if (oy3Var.c.length > 1) {
+                            size = Math.min(z85Var.J << 1, size);
                         }
                         i11 += size + 2;
                         if (i >= i11) {
@@ -97,148 +96,150 @@ public final class rv extends mq {
                         }
                     }
                 }
-                ArrayList arrayList2 = c04Var.b;
-                dpd dpdVar = (arrayList2 == null || r3 >= arrayList2.size()) ? null : (dpd) c04Var.b.get(r3);
-                return (dpdVar == null || (rzcVar = dpdVar.set) == null || rzcVar.emojis) ? 5 : 8;
+                ArrayList arrayList2 = oy3Var.b;
+                jpd jpdVar = (arrayList2 == null || r3 >= arrayList2.size()) ? null : (jpd) oy3Var.b.get(r3);
+                return (jpdVar == null || (uzcVar = jpdVar.set) == null || uzcVar.emojis) ? 5 : 8;
             case 8:
-                w34 w34Var = (w34) obj;
-                l24 l24Var = w34Var.V;
-                t14 t14Var = w34Var.U;
-                vb9 adapter = w34Var.T.getAdapter();
-                z24 z24Var = w34Var.W;
-                if (adapter == z24Var) {
-                    int d2 = z24Var.d(i);
-                    if (d2 == 1 || d2 == 3 || d2 == 2 || d2 == 4 || d2 == 5) {
-                        return t14Var.J;
-                    }
-                    return 1;
-                }
-                if ((w34Var.h0 && i == 0) || i == l24Var.d || i == l24Var.c || i == l24Var.f || l24Var.r.indexOfKey(i) >= 0 || l24Var.w.indexOfKey(i) >= 0) {
-                    return t14Var.J;
-                }
-                return 1;
-            case 9:
-                f34 f34Var = (f34) obj;
-                w34 w34Var2 = f34Var.Y;
+                ax3 ax3Var2 = (ax3) obj;
+                d24 d24Var = (d24) ax3Var2.Z;
                 if (i == 0) {
-                    w34Var2.r0.getClass();
+                    d24Var.r0.getClass();
                 }
-                vb9 adapter2 = w34Var2.l0.getAdapter();
-                e34 e34Var = w34Var2.n0;
-                if (adapter2 == e34Var && e34Var.y.isEmpty()) {
-                    return f34Var.J;
+                d89 adapter = d24Var.l0.getAdapter();
+                m14 m14Var = d24Var.n0;
+                if (adapter == m14Var && m14Var.y.isEmpty()) {
+                    return ax3Var2.J;
                 }
-                w34Var2.r0.getClass();
-                f34Var.z1();
-                return f34Var.R.get(i);
+                d24Var.r0.getClass();
+                ax3Var2.z1();
+                return ax3Var2.R.get(i);
+            case 9:
+                return (i == 0 || i == 1 || i == ((tu4) obj).f.b() - 1) ? 3 : 1;
             case 10:
-                return (i == 0 || i == 1 || i == ((nw4) obj).f.b() - 1) ? 3 : 1;
-            case 11:
-                d25 d25Var = (d25) obj;
-                h94 h94Var = d25Var.b2;
-                kgf kgfVar = d25Var.S1;
-                if (kgfVar == null || i == 0) {
-                    return h94Var.J;
+                h05 h05Var = (h05) obj;
+                p74 p74Var = h05Var.b2;
+                jgf jgfVar = h05Var.S1;
+                if (jgfVar == null || i == 0) {
+                    return p74Var.J;
                 }
-                aff G = kgfVar.G(i - 1);
-                return (G == null || (i3 = G.v) == -1) ? h94Var.J : i3;
+                zef G = jgfVar.G(i - 1);
+                return (G == null || (i3 = G.v) == -1) ? p74Var.J : i3;
+            case 11:
+                b37 b37Var = (b37) obj;
+                u27 u27Var = b37Var.f;
+                if (i != 0) {
+                    int i12 = i - 1;
+                    Object J = u27Var.J(i12);
+                    if (!(J instanceof zwb)) {
+                        if (J instanceof dsb) {
+                            return 20;
+                        }
+                        if (u27Var.I() != null || u27Var.Y != null) {
+                            i = i12;
+                        }
+                        x27 x27Var = b37Var.d;
+                        x27Var.z1();
+                        return x27Var.R.get(i);
+                    }
+                }
+                return 100;
             case 12:
-                y28 y28Var = (y28) obj;
-                int size2 = (y28Var.x0.size() - 1) - i;
-                u77 u77Var = y28Var.y0;
-                if (u77Var == null || size2 < 0 || size2 >= u77Var.d.size() || (e = u77Var.e((z77) u77Var.d.get(size2))) == null) {
+                j08 j08Var = (j08) obj;
+                int size2 = (j08Var.x0.size() - 1) - i;
+                i57 i57Var = j08Var.y0;
+                if (i57Var == null || size2 < 0 || size2 >= i57Var.d.size() || (e = i57Var.e((n57) i57Var.d.get(size2))) == null) {
                     return 1000;
                 }
                 return e.i;
             case 13:
-                s87 s87Var = (s87) obj;
-                if (i < 0 || i >= s87Var.r.f.size() || (c = s87Var.c((z77Var2 = (z77) s87Var.r.f.get(i)))) == null) {
+                f67 f67Var = (f67) obj;
+                if (i < 0 || i >= f67Var.r.f.size() || (c = f67Var.c((n57Var2 = (n57) f67Var.r.f.get(i)))) == null) {
                     return 1000;
                 }
-                return c.e(z77Var2).i;
+                return c.e(n57Var2).i;
             case 14:
-                w97 w97Var = (w97) obj;
-                ArrayList arrayList3 = w97Var.Q;
-                z77 z77Var3 = (z77) arrayList3.get((arrayList3.size() - 1) - i);
-                u77 j = w97Var.j(z77Var3);
+                h77 h77Var = (h77) obj;
+                ArrayList arrayList3 = h77Var.Q;
+                n57 n57Var3 = (n57) arrayList3.get((arrayList3.size() - 1) - i);
+                i57 j = h77Var.j(n57Var3);
                 if (j != null) {
-                    return j.e(z77Var3).i;
+                    return j.e(n57Var3).i;
                 }
                 return 1000;
             case 15:
-                o98 o98Var = (o98) obj;
-                return ((i < o98Var.f0 || i >= o98Var.g0) && (i < o98Var.h0 || i >= o98Var.i0)) ? 3 : 1;
+                v68 v68Var = (v68) obj;
+                return ((i < v68Var.f0 || i >= v68Var.g0) && (i < v68Var.h0 || i >= v68Var.i0)) ? 3 : 1;
             case 16:
-                pe8 pe8Var = (pe8) obj;
-                if (pe8Var.P.d(i) == 1 || pe8Var.c0 || (pe8Var.N == null && TextUtils.isEmpty(pe8Var.w))) {
-                    return pe8Var.Q.J;
+                wb8 wb8Var = (wb8) obj;
+                if (wb8Var.P.d(i) == 1 || wb8Var.c0 || (wb8Var.N == null && TextUtils.isEmpty(wb8Var.w))) {
+                    return wb8Var.Q.J;
                 }
-                int i12 = pe8Var.V;
-                byte b3 = pe8Var.k0;
-                return i12 + (i % b3 != b3 - 1 ? pm.M(2.0f) : 0);
+                int i13 = wb8Var.V;
+                byte b3 = wb8Var.k0;
+                return i13 + (i % b3 != b3 - 1 ? pm.M(2.0f) : 0);
             case 17:
-                r49 r49Var = (r49) obj;
-                if (r49Var.e.d(i) == 0) {
-                    return r49Var.r;
+                f19 f19Var = (f19) obj;
+                if (f19Var.e.d(i) == 0) {
+                    return f19Var.r;
                 }
                 return 1;
             case 18:
-                aff G2 = ((th9) obj).g2.G(i - 1);
+                zef G2 = ((yd9) obj).g2.G(i - 1);
                 if (G2 == null || (i4 = G2.v) == -1) {
                     return 3;
                 }
                 return i4;
             case 19:
-                d6a d6aVar = (d6a) obj;
-                h94 h94Var2 = d6aVar.U1;
-                kgf kgfVar2 = d6aVar.a2;
-                if (kgfVar2 == null) {
-                    return h94Var2.J;
+                s1a s1aVar = (s1a) obj;
+                p74 p74Var2 = s1aVar.U1;
+                jgf jgfVar2 = s1aVar.a2;
+                if (jgfVar2 == null) {
+                    return p74Var2.J;
                 }
-                aff G3 = kgfVar2.G(i - 1);
-                return (G3 == null || (i5 = G3.v) == -1) ? h94Var2.J : i5;
+                zef G3 = jgfVar2.G(i - 1);
+                return (G3 == null || (i5 = G3.v) == -1) ? p74Var2.J : i5;
             case 20:
-                g6a g6aVar = (g6a) obj;
-                h94 h94Var3 = g6aVar.R1;
-                kgf kgfVar3 = g6aVar.X1;
-                if (kgfVar3 == null) {
-                    return h94Var3.J;
+                v1a v1aVar = (v1a) obj;
+                p74 p74Var3 = v1aVar.R1;
+                jgf jgfVar3 = v1aVar.X1;
+                if (jgfVar3 == null) {
+                    return p74Var3.J;
                 }
-                aff G4 = kgfVar3.G(i - 1);
-                return (G4 == null || (i6 = G4.v) == -1) ? h94Var3.J : i6;
+                zef G4 = jgfVar3.G(i - 1);
+                return (G4 == null || (i6 = G4.v) == -1) ? p74Var3.J : i6;
             case 21:
-                iua iuaVar = (iua) obj;
-                h94 h94Var4 = iuaVar.b2;
-                zb zbVar = iuaVar.e2;
+                mpa mpaVar = (mpa) obj;
+                p74 p74Var4 = mpaVar.b2;
+                zb zbVar = mpaVar.e2;
                 if (zbVar == null || i == 0) {
-                    return h94Var4.J;
+                    return p74Var4.J;
                 }
-                aff G5 = zbVar.G(i - 1);
-                return (G5 == null || (i7 = G5.v) == -1) ? h94Var4.J : i7;
+                zef G5 = zbVar.G(i - 1);
+                return (G5 == null || (i7 = G5.v) == -1) ? p74Var4.J : i7;
             case 22:
-                l7b l7bVar = (l7b) obj;
-                if ((l7bVar.P1 == null || !(l7bVar.m1.e.get(i) instanceof Integer)) && i != l7bVar.m1.h) {
+                i2b i2bVar = (i2b) obj;
+                if ((i2bVar.P1 == null || !(i2bVar.m1.e.get(i) instanceof Integer)) && i != i2bVar.m1.h) {
                     return 1;
                 }
-                return l7bVar.m1.d;
+                return i2bVar.m1.d;
             case 23:
-                edf edfVar = (edf) obj;
-                vb9 adapter3 = edfVar.n.getAdapter();
-                ddf ddfVar = edfVar.s;
-                if (adapter3 == ddfVar) {
-                    if ((ddfVar.d.get(i) instanceof Integer) || i >= ddfVar.x) {
-                        return ddfVar.w;
+                ddf ddfVar = (ddf) obj;
+                d89 adapter2 = ddfVar.n.getAdapter();
+                cdf cdfVar = ddfVar.s;
+                if (adapter2 == cdfVar) {
+                    if ((cdfVar.d.get(i) instanceof Integer) || i >= cdfVar.x) {
+                        return cdfVar.w;
                     }
                     return 1;
                 }
-                p7b p7bVar = edfVar.w;
-                SparseArray sparseArray = p7bVar.s;
-                if (i == p7bVar.H || !(sparseArray.get(i) == null || (sparseArray.get(i) instanceof TLRPC.Document))) {
-                    return p7bVar.e.B();
+                k2b k2bVar = ddfVar.w;
+                SparseArray sparseArray = k2bVar.s;
+                if (i == k2bVar.H || !(sparseArray.get(i) == null || (sparseArray.get(i) instanceof dsb))) {
+                    return k2bVar.e.G();
                 }
                 return 1;
             default:
-                aff G6 = ((ugf) obj).V1.G(i - 1);
+                zef G6 = ((tgf) obj).V1.G(i - 1);
                 if (G6 == null || (i8 = G6.v) == -1) {
                     return 3;
                 }

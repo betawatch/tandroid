@@ -1,37 +1,30 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class uzd extends TLMethod {
-    public long hash;
+    public jtb purpose;
+    public gtb verification;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        xfd xfdVar;
-        if (i != -2027776014) {
-            xfdVar = i != 1140283053 ? null : new zfd();
-        } else {
-            yfd yfdVar = new yfd();
-            yfdVar.providers = new ArrayList<>();
-            xfdVar = yfdVar;
-        }
-        return (xfd) TLObject.TLdeserialize("agent.Providers", xfdVar, inputSerializedData, i, z);
+        return (fed) TLObject.TLdeserialize("account.EmailVerified", i != -507835039 ? i != 731303195 ? null : new ged() : new hed(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "agent.getProviders";
+        return "account.verifyEmail";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-837913581);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(53322959);
+        this.purpose.serializeToStream(outputSerializedData);
+        this.verification.serializeToStream(outputSerializedData);
     }
 }

@@ -1,66 +1,38 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class db9 extends bc9 implements hm5 {
-    public final zjf a;
-    public final rb9 b;
-    public final int c;
-    public final boolean d;
+public final /* synthetic */ class db9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jb9 b;
 
-    public db9(rb9 rb9Var, zjf zjfVar, int i, boolean z) {
-        this.b = rb9Var;
-        this.a = zjfVar;
-        this.c = i;
-        this.d = z;
+    public /* synthetic */ db9(jb9 jb9Var, byte b) {
+        this.a = b;
+        this.b = jb9Var;
     }
 
-    @Override // hm5
-    public final void a(thb thbVar, RectF rectF) {
-        thbVar.b = true;
-    }
-
-    @Override // bc9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, oc9 oc9Var) {
-        int b;
-        if (((Boolean) this.a.a(view)).booleanValue()) {
-            int i = this.c;
-            rect.right = i;
-            rect.left = i;
-            rc9 W = recyclerView.W(view);
-            vb9 adapter = recyclerView.getAdapter();
-            if (W == null || adapter == null || (b = W.b()) == -1) {
-                return;
-            }
-            boolean z = b == 0;
-            boolean z2 = b == adapter.b() - 1;
-            if (z) {
-                rect.top = this.d ? i : pm.M(4.0f);
-            }
-            if (z2) {
-                rect.bottom = i;
-            }
-        }
-    }
-
-    @Override // hm5
-    public final void e(Canvas canvas, RectF rectF) {
-        canvas.save();
-        canvas.clipRect(rectF);
-        this.b.X0(canvas);
-        canvas.restore();
-    }
-
-    @Override // bc9
-    public final void f(Canvas canvas, RecyclerView recyclerView) {
-        if (recyclerView instanceof rb9) {
-            ((rb9) recyclerView).X0(canvas);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jb9 jb9Var = this.b;
+        switch (b) {
+            case 0:
+                ib9 ib9Var = jb9Var.a;
+                if (ib9Var != null) {
+                    ib9Var.N();
+                    break;
+                }
+                break;
+            case 1:
+                jb9Var.c.a(jb9Var.r);
+                hb9 hb9Var = jb9Var.d;
+                hb9Var.getClass();
+                hb9Var.postRunnable(new gb9(hb9Var, (byte) 1));
+                jb9Var.d = null;
+                break;
+            default:
+                jb9Var.c.q(jb9Var.y);
+                break;
         }
     }
 }

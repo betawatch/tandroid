@@ -1,43 +1,72 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.ResultReceiver;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Typeface;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class j13 extends e4 {
-    public static final Parcelable.Creator<j13> CREATOR = new m41((byte) 11);
-    public final String a;
-    public final Bundle b;
-    public final Bundle c;
-    public final String d;
-    public final String e;
-    public final ResultReceiver f;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class j13 extends FrameLayout {
+    public final nka a;
+    public final ImageView b;
+    public boolean c;
+    public byte d;
 
-    public j13(String str, Bundle bundle, Bundle bundle2, String str2, String str3, ResultReceiver resultReceiver) {
-        str.getClass();
-        bundle.getClass();
-        bundle2.getClass();
-        this.a = str;
-        this.b = bundle;
-        this.c = bundle2;
-        this.d = str2;
-        this.e = str3;
-        this.f = resultReceiver;
+    /* JADX WARN: Multi-variable type inference failed */
+    public j13(int i, ave aveVar, Context context) {
+        super(context);
+        this.d = i;
+        nka nkaVar = new nka(context);
+        this.a = nkaVar;
+        nkaVar.setTextSize(16);
+        nkaVar.setGravity(md6.a0 ? 5 : 3);
+        int i2 = eve.i6;
+        fwe.W(nkaVar, i2, aveVar);
+        nkaVar.setTag(Integer.valueOf(i2));
+        addView(nkaVar);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView);
+        setWillNotDraw(false);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = o8i.r(parcel, 20293);
-        o8i.l(parcel, 1, this.a);
-        o8i.b(parcel, 2, this.b);
-        o8i.b(parcel, 3, this.c);
-        o8i.l(parcel, 4, this.d);
-        o8i.l(parcel, 5, this.e);
-        o8i.k(parcel, 6, this.f, i);
-        o8i.s(parcel, r);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.c) {
+            canvas.drawLine(pm.M(this.d), getMeasuredHeight() - 1, pm.M(23.0f) + getMeasuredWidth(), getMeasuredHeight(), eve.h0);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int M;
+        int i5 = i3 - i;
+        nka nkaVar = this.a;
+        int textHeight = ((i4 - i2) - nkaVar.getTextHeight()) / 2;
+        boolean z2 = md6.a0;
+        ImageView imageView = this.b;
+        if (z2) {
+            M = (getMeasuredWidth() - nkaVar.getMeasuredWidth()) - pm.M(imageView.getVisibility() == 0 ? this.d : 25.0f);
+        } else {
+            M = pm.M(imageView.getVisibility() == 0 ? this.d : 25.0f);
+        }
+        nkaVar.layout(M, textHeight, nkaVar.getMeasuredWidth() + M, nkaVar.getMeasuredHeight() + textHeight);
+        int M2 = !md6.a0 ? (pm.M(this.d) - imageView.getMeasuredWidth()) / 2 : (i5 - imageView.getMeasuredWidth()) - pm.M(25.0f);
+        imageView.layout(M2, 0, imageView.getMeasuredWidth() + M2, imageView.getMeasuredHeight());
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        Typeface typeface = pm.a;
+        this.a.measure(qm8.g(94.0f, size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(pm.M(20.0f), TLObject.FLAG_30));
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(pm.M(50.0f), TLObject.FLAG_30));
+        setMeasuredDimension(size, pm.M(50.0f));
     }
 }

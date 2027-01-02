@@ -1,42 +1,43 @@
 // default package
 
 import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qh3 implements dl3, vu2 {
-    public final /* synthetic */ uh3 a;
+public final /* synthetic */ class qh3 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ dk3 b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ HashSet f;
 
-    public /* synthetic */ qh3(uh3 uh3Var) {
-        this.a = uh3Var;
+    public /* synthetic */ qh3(dk3 dk3Var, int i, ArrayList arrayList, boolean z, HashSet hashSet) {
+        this.b = dk3Var;
+        this.d = i;
+        this.c = arrayList;
+        this.e = z;
+        this.f = hashSet;
     }
 
-    @Override // dl3
-    public final boolean J() {
-        return false;
-    }
-
-    @Override // vu2
-    public final void b(s8d s8dVar) {
-        this.a.x0(s8dVar);
-    }
-
-    @Override // dl3
-    public final boolean t(jl3 jl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, l6f l6fVar) {
-        if (arrayList.isEmpty()) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                this.b.g4(this.d, this.c, this.e, this.f);
+                break;
+            default:
+                this.b.S4(this.c, this.d, false, this.e, this.f);
+                break;
         }
-        long j = ((vi7) arrayList.get(0)).a;
-        if (!nth.D(j)) {
-            return true;
-        }
-        uh3 uh3Var = this.a;
-        uh3Var.x0(uh3Var.getMessagesController().b2(Long.valueOf(j)));
-        return true;
     }
 
-    @Override // dl3
-    public final boolean w(jl3 jl3Var) {
-        return false;
+    public /* synthetic */ qh3(dk3 dk3Var, ArrayList arrayList, int i, boolean z, HashSet hashSet) {
+        this.b = dk3Var;
+        this.c = arrayList;
+        this.d = i;
+        this.e = z;
+        this.f = hashSet;
     }
 }

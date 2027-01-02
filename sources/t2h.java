@@ -1,19 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class t2h implements lw7 {
-    public static final t2h a = new t2h();
+public final class t2h {
+    public final h2h a;
+    public final Integer b;
+    public final w2i c;
 
-    static {
-        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)), 3)));
-    }
-
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public /* synthetic */ t2h(mlf mlfVar) {
+        this.a = (h2h) mlfVar.b;
+        this.b = (Integer) mlfVar.c;
+        this.c = (w2i) mlfVar.d;
     }
 }

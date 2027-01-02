@@ -1,114 +1,123 @@
 // default package
 
-import android.view.KeyEvent;
-import android.widget.EditText;
-import android.widget.TextView;
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.text.method.TransformationMethod;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lef implements TextView.OnEditorActionListener {
+public final class lef implements TextWatcher {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ mef b;
 
-    public /* synthetic */ lef(Object obj, byte b) {
+    public /* synthetic */ lef(mef mefVar, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = mefVar;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        n39 n39Var;
         byte b = this.a;
-        Object obj = this.b;
+        mef mefVar = this.b;
         switch (b) {
             case 0:
-                nef nefVar = (nef) obj;
-                if (i != 5 && i != 6) {
-                    return false;
-                }
-                nefVar.K0();
-                return true;
-            case 1:
-                ejf ejfVar = (ejf) obj;
-                if (keyEvent != null && ((keyEvent.getAction() == 1 && keyEvent.getKeyCode() == 84) || (keyEvent.getAction() == 0 && keyEvent.getKeyCode() == 66))) {
-                    pm.x1(ejfVar.O);
-                }
-                return false;
-            case 2:
-                o2g o2gVar = (o2g) obj;
-                if (i != 3) {
-                    return false;
-                }
-                pm.x1(o2gVar.b);
-                return true;
-            case 3:
-                e3g e3gVar = (e3g) obj;
-                if (i == 6) {
-                    k61 k61Var = e3gVar.h0;
-                    if (k61Var.h0) {
-                        k61Var.performClick();
-                        return true;
+                if (mefVar.L) {
+                    if (mefVar.K.getVisibility() != 0 && !TextUtils.isEmpty(editable)) {
+                        pm.Y3(mefVar.K, true, 0.1f, true, true);
+                    } else if (mefVar.K.getVisibility() != 8 && TextUtils.isEmpty(editable)) {
+                        pm.Y3(mefVar.K, false, 0.1f, true, true);
                     }
                 }
-                return false;
-            case 4:
-                t3g t3gVar = (t3g) obj;
-                if (i != 6) {
-                    return false;
+                vja vjaVar = mefVar.H;
+                if (vjaVar != null && mefVar.R != 2) {
+                    vjaVar.a(!TextUtils.isEmpty(editable), true);
+                    break;
                 }
-                t3gVar.v0();
-                return true;
+                break;
             default:
-                d4g d4gVar = (d4g) obj;
-                EditText editText = d4gVar.a;
-                boolean z = keyEvent != null && (keyEvent.getKeyCode() == 66 || keyEvent.getKeyCode() == 160);
-                if (i != 5 && !z) {
-                    return false;
-                }
-                if (keyEvent != null && (keyEvent.getAction() != 1 || keyEvent.isCanceled())) {
-                    return true;
-                }
-                String lowerCase = editText.getText().toString().trim().toLowerCase();
-                if (!lowerCase.isEmpty() && d4gVar.b()) {
-                    d4gVar.setError(false);
-                    d4gVar.a();
-                    Runnable runnable = d4gVar.r;
-                    if (runnable == null) {
-                        return true;
-                    }
-                    editText.post(runnable);
-                    return true;
-                }
-                String str = null;
-                if (!lowerCase.isEmpty()) {
-                    String[] mnemonicWordlist = WalletEngine2.getMnemonicWordlist();
-                    int length = mnemonicWordlist.length;
-                    int i2 = 0;
-                    while (true) {
-                        if (i2 < length) {
-                            String str2 = mnemonicWordlist[i2];
-                            if (str2.startsWith(lowerCase)) {
-                                str = str2;
-                            } else {
-                                i2++;
+                if (!mefVar.P) {
+                    byte b2 = mefVar.R;
+                    if (b2 == 0) {
+                        n39 animatedDrawable = mefVar.a.getAnimatedDrawable();
+                        if (mefVar.n.length() <= 0) {
+                            if (animatedDrawable != mefVar.f0[3] || mefVar.n.getTransformationMethod() != null) {
+                                n39[] n39VarArr = mefVar.f0;
+                                if (animatedDrawable != n39VarArr[5]) {
+                                    n39VarArr[2].L(-1);
+                                    n39 n39Var2 = mefVar.f0[2];
+                                    if (animatedDrawable != n39Var2) {
+                                        mefVar.a.setAnimation(n39Var2);
+                                        mefVar.f0[2].J(49, false, false);
+                                    }
+                                    mefVar.a.d();
+                                    break;
+                                }
                             }
+                            mefVar.a.setAnimation(mefVar.f0[4]);
+                            mefVar.f0[4].P(false, 0.0f);
+                            mefVar.a.d();
+                            break;
+                        } else {
+                            TransformationMethod transformationMethod = mefVar.n.getTransformationMethod();
+                            n39[] n39VarArr2 = mefVar.f0;
+                            if (transformationMethod != null) {
+                                if (animatedDrawable != n39VarArr2[3]) {
+                                    n39 n39Var3 = n39VarArr2[2];
+                                    if (animatedDrawable == n39Var3) {
+                                        if (n39Var3.e0 < 49) {
+                                            n39Var3.L(49);
+                                            break;
+                                        }
+                                    } else {
+                                        mefVar.a.setAnimation(n39Var3);
+                                        mefVar.f0[2].L(49);
+                                        mefVar.f0[2].P(false, 0.0f);
+                                        mefVar.a.d();
+                                        break;
+                                    }
+                                }
+                            } else if (animatedDrawable != n39VarArr2[3] && animatedDrawable != (n39Var = n39VarArr2[5])) {
+                                mefVar.a.setAnimation(n39Var);
+                                mefVar.f0[5].P(false, 0.0f);
+                                mefVar.a.d();
+                                break;
+                            }
+                        }
+                    } else if (b2 == 1) {
+                        try {
+                            mefVar.f0[6].L((int) ((Math.min(1.0f, mefVar.n.getLayout().getLineWidth(0) / mefVar.n.getWidth()) * 142.0f) + 18.0f));
+                            mefVar.a.d();
+                            break;
+                        } catch (Exception e) {
+                            xc4.g(e, true);
                         }
                     }
                 }
-                if (str == null) {
-                    d4gVar.setError(true);
-                    return true;
-                }
-                editText.setText(str);
-                editText.setSelection(str.length());
-                d4gVar.setError(false);
-                d4gVar.a();
-                Runnable runnable2 = d4gVar.r;
-                if (runnable2 == null) {
-                    return true;
-                }
-                editText.post(runnable2);
-                return true;
+                break;
         }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

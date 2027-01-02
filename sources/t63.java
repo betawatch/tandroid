@@ -1,43 +1,57 @@
 // default package
 
-import android.net.Uri;
-import android.text.TextUtils;
-import j$.util.DesugarTimeZone;
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.Locale;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class t63 implements l48 {
-    public static final Pattern a = Pattern.compile("(.+?)(Z|((\\+|-|−)(\\d\\d)(:?(\\d\\d))?))");
+public final class t63 extends InputStream {
+    public final p63 a;
+    public final v63 b;
+    public boolean d = false;
+    public boolean e = false;
+    public final byte[] c = new byte[1];
 
-    @Override // l48
-    public final Object k(Uri uri, x73 x73Var) {
-        String readLine = new BufferedReader(new InputStreamReader(x73Var, StandardCharsets.UTF_8)).readLine();
-        try {
-            Matcher matcher = a.matcher(readLine);
-            if (!matcher.matches()) {
-                throw k48.b("Couldn't parse timestamp: " + readLine, null);
-            }
-            String group = matcher.group(1);
-            SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US);
-            simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("UTC"));
-            long time = simpleDateFormat.parse(group).getTime();
-            if (!"Z".equals(matcher.group(2))) {
-                long j = "+".equals(matcher.group(4)) ? 1L : -1L;
-                long parseLong = Long.parseLong(matcher.group(5));
-                String group2 = matcher.group(7);
-                time -= (((parseLong * 60) + (TextUtils.isEmpty(group2) ? 0L : Long.parseLong(group2))) * 60000) * j;
-            }
-            return Long.valueOf(time);
-        } catch (ParseException e) {
-            throw k48.b(null, e);
+    public t63(p63 p63Var, v63 v63Var) {
+        this.a = p63Var;
+        this.b = v63Var;
+    }
+
+    @Override // java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        if (this.e) {
+            return;
         }
+        this.a.close();
+        this.e = true;
+    }
+
+    @Override // java.io.InputStream
+    public final int read(byte[] bArr, int i, int i2) {
+        d7i.q(!this.e);
+        boolean z = this.d;
+        p63 p63Var = this.a;
+        if (!z) {
+            p63Var.open(this.b);
+            this.d = true;
+        }
+        int read = p63Var.read(bArr, i, i2);
+        if (read == -1) {
+            return -1;
+        }
+        return read;
+    }
+
+    @Override // java.io.InputStream
+    public final int read(byte[] bArr) {
+        return read(bArr, 0, bArr.length);
+    }
+
+    @Override // java.io.InputStream
+    public final int read() {
+        byte[] bArr = this.c;
+        if (read(bArr, 0, bArr.length) == -1) {
+            return -1;
+        }
+        return bArr[0] & 255;
     }
 }

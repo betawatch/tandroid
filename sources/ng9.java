@@ -1,47 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class ng9 {
-    public static final /* synthetic */ Throwable a;
-    public static final /* synthetic */ ng9 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ng9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ch9 b;
 
-    static {
-        try {
-            b = new ng9();
-        } catch (Throwable th) {
-            a = th;
-        }
+    public /* synthetic */ ng9(ch9 ch9Var, byte b) {
+        this.a = b;
+        this.b = ch9Var;
     }
 
-    public static ng9 a() {
-        String stringBuffer;
-        ng9 ng9Var = b;
-        if (ng9Var != null) {
-            return ng9Var;
-        }
-        Throwable th = a;
-        if (th == null) {
-            stringBuffer = "com.googlecode.mp4parser.RequiresParseDetailAspect";
-        } else {
-            StringBuffer stringBuffer2 = new StringBuffer("Exception while initializing com.googlecode.mp4parser.RequiresParseDetailAspect: ");
-            stringBuffer2.append(th);
-            stringBuffer = stringBuffer2.toString();
-        }
-        yr7 yr7Var = new yr7(stringBuffer);
-        yr7Var.a = th;
-        throw yr7Var;
-    }
-
-    public static void b(sca scaVar) {
-        Object obj = scaVar.c;
-        if (obj instanceof y1) {
-            if (((y1) obj).isParsed()) {
-                return;
-            }
-            ((y1) obj).parseDetails();
-        } else {
-            throw new RuntimeException("Only methods in subclasses of " + y1.class.getName() + " can  be annotated with ParseDetail");
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ch9 ch9Var = this.b;
+        switch (b) {
+            case 0:
+                ch9Var.O0();
+                break;
+            case 1:
+                if (ch9Var.O0 != 0) {
+                    ch9Var.e0.setVisibility(8);
+                    break;
+                }
+                break;
+            case 2:
+                if (ch9Var.O0 != 1) {
+                    ch9Var.l0.setVisibility(8);
+                    break;
+                }
+                break;
+            case 3:
+                if (ch9Var.O0 != 2) {
+                    ch9Var.z0.setVisibility(8);
+                    break;
+                }
+                break;
+            case 4:
+                ch9Var.v0();
+                break;
+            case 5:
+                ch9Var.E0(2147483646, 0, true);
+                h77 h77Var = ch9Var.S0;
+                if (h77Var != null) {
+                    h77Var.f(false);
+                    ch9Var.S0 = null;
+                    break;
+                }
+                break;
+            default:
+                ch9Var.E0(0, 0, false);
+                h77 h77Var2 = ch9Var.S0;
+                if (h77Var2 != null) {
+                    h77Var2.f(true);
+                    ch9Var.S0 = null;
+                    break;
+                }
+                break;
         }
     }
 }

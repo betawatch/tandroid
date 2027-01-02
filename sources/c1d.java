@@ -3,45 +3,38 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public abstract class c1d extends TLObject {
-    public long access_hash;
-    public boolean creator;
-    public TLRPC.Document document;
-    public String emoticon;
-    public boolean for_chat;
-    public long id;
-    public int installs_count;
-    public boolean isDefault;
-    public ArrayList<d1d> settings = new ArrayList<>();
-    public String slug;
-    public String title;
+    public int forwards_count;
+    public boolean has_viewers;
+    public int paid_unlocks_count;
+    public int reactions_count;
+    public int views_count;
+    public ArrayList<aqc> reactions = new ArrayList<>();
+    public ArrayList<wfc> top_reactors = new ArrayList<>();
+    public ArrayList<Long> recent_viewers = new ArrayList<>();
 
     public static c1d a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject g1dVar;
+        TLObject f1dVar;
         switch (i) {
-            case -1609668650:
-                g1dVar = new g1d();
+            case -1923523370:
+                f1dVar = new f1d();
                 break;
-            case -402474788:
-                g1dVar = new k1d();
+            case -968094825:
+                f1dVar = new e1d((byte) 1);
                 break;
-            case -136770336:
-                g1dVar = new i1d();
+            case -748199729:
+                f1dVar = new e1d((byte) 0);
                 break;
-            case 42930452:
-                g1dVar = new j1d();
-                break;
-            case 1211967244:
-                g1dVar = new h1d();
+            case 1348157045:
+                f1dVar = new d1d();
                 break;
             default:
-                g1dVar = null;
+                f1dVar = null;
                 break;
         }
-        return (c1d) TLObject.TLdeserialize("Theme", g1dVar, inputSerializedData, i, z);
+        return (c1d) TLObject.TLdeserialize("StoryViews", f1dVar, inputSerializedData, i, z);
     }
 }

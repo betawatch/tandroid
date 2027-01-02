@@ -1,108 +1,339 @@
 // default package
 
-import android.graphics.Rect;
-import android.graphics.drawable.BitmapDrawable;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import android.view.animation.AlphaAnimation;
-import android.view.animation.AnimationSet;
-import android.view.animation.TranslateAnimation;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
+import android.content.Intent;
+import android.media.session.MediaSession;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.ResultReceiver;
+import android.support.v4.media.session.PlaybackStateCompat;
+import android.view.KeyEvent;
+import android.view.ViewConfiguration;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ky6 implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final /* synthetic */ HashMap a;
-    public final /* synthetic */ HashMap b;
-    public final /* synthetic */ qy6 c;
+public abstract class ky6 {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public boolean c;
+    public WeakReference d;
+    public final MediaSession.Callback e;
+    public Handler f;
 
-    public ky6(qy6 qy6Var, HashMap hashMap, HashMap hashMap2) {
-        this.c = qy6Var;
-        this.a = hashMap;
-        this.b = hashMap2;
+    public ky6(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new Object();
+                this.e = new jy6(this, (byte) 1);
+                this.d = new WeakReference(null);
+                break;
+            default:
+                this.b = new Object();
+                this.e = new jy6(this, (byte) 0);
+                this.d = new WeakReference(null);
+                break;
+        }
     }
 
-    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
-    public final void onGlobalLayout() {
-        HashMap hashMap;
-        HashMap hashMap2;
-        o08 o08Var;
-        xz6 xz6Var;
-        qy6 qy6Var = this.c;
-        qy6Var.Y.getViewTreeObserver().removeGlobalOnLayoutListener(this);
-        HashSet hashSet = qy6Var.b0;
-        if (hashSet == null || qy6Var.c0 == null) {
-            return;
+    private boolean j(Intent intent) {
+        ny6 ny6Var;
+        c1 c1Var;
+        KeyEvent keyEvent;
+        if (Build.VERSION.SDK_INT < 27) {
+            synchronized (this.b) {
+                ny6Var = (ny6) this.d.get();
+                c1Var = (c1) this.f;
+            }
+            if (ny6Var != null && c1Var != null && (keyEvent = (KeyEvent) intent.getParcelableExtra("android.intent.extra.KEY_EVENT")) != null && keyEvent.getAction() == 0) {
+                zz6 c = ny6Var.c();
+                int keyCode = keyEvent.getKeyCode();
+                if (keyCode != 79 && keyCode != 85) {
+                    b(ny6Var, c1Var);
+                    return false;
+                }
+                if (keyEvent.getRepeatCount() != 0) {
+                    b(ny6Var, c1Var);
+                    return true;
+                }
+                if (!this.c) {
+                    this.c = true;
+                    c1Var.sendMessageDelayed(c1Var.obtainMessage(1, c), ViewConfiguration.getDoubleTapTimeout());
+                    return true;
+                }
+                c1Var.removeMessages(1);
+                this.c = false;
+                hi8 hi8Var = ny6Var.g;
+                if (((hi8Var == null ? 0L : hi8Var.e) & 32) != 0) {
+                    S();
+                }
+                return true;
+            }
         }
-        int size = hashSet.size() - qy6Var.c0.size();
-        boolean z = true;
-        hy6 hy6Var = new hy6(qy6Var, 1 == true ? 1 : 0);
-        int firstVisiblePosition = qy6Var.Y.getFirstVisiblePosition();
-        int i = 0;
-        boolean z2 = false;
-        while (true) {
-            int childCount = qy6Var.Y.getChildCount();
-            hashMap = this.a;
-            hashMap2 = this.b;
-            if (i >= childCount) {
-                break;
+        return false;
+    }
+
+    public void A(String str, Bundle bundle) {
+        byte b = this.a;
+    }
+
+    public void G(long j) {
+        byte b = this.a;
+    }
+
+    public void M(int i) {
+        byte b = this.a;
+    }
+
+    public void P(int i) {
+        byte b = this.a;
+    }
+
+    public void S() {
+        byte b = this.a;
+    }
+
+    public void V() {
+        byte b = this.a;
+    }
+
+    public void Y(long j) {
+        byte b = this.a;
+    }
+
+    public final void a(ly6 ly6Var, Handler handler) {
+        if (this.c) {
+            this.c = false;
+            handler.removeMessages(1);
+            PlaybackStateCompat playbackStateCompat = ly6Var.f;
+            long j = playbackStateCompat == null ? 0L : playbackStateCompat.e;
+            boolean z = playbackStateCompat != null && playbackStateCompat.a == 3;
+            boolean z2 = (516 & j) != 0;
+            boolean z3 = (j & 514) != 0;
+            if (z) {
+                if (z3) {
+                    k();
+                }
+            } else if (z2) {
+                n();
             }
-            View childAt = qy6Var.Y.getChildAt(i);
-            xz6 xz6Var2 = (xz6) qy6Var.Z.getItem(firstVisiblePosition + i);
-            Rect rect = (Rect) hashMap.get(xz6Var2);
-            int top = childAt.getTop();
-            int i2 = rect != null ? rect.top : (qy6Var.i0 * size) + top;
-            AnimationSet animationSet = new AnimationSet(z);
-            HashSet hashSet2 = qy6Var.b0;
-            if (hashSet2 == null || !hashSet2.contains(xz6Var2)) {
-                xz6Var = xz6Var2;
-            } else {
-                AlphaAnimation alphaAnimation = new AlphaAnimation(0.0f, 0.0f);
-                xz6Var = xz6Var2;
-                alphaAnimation.setDuration(qy6Var.C0);
-                animationSet.addAnimation(alphaAnimation);
-                i2 = top;
-            }
-            TranslateAnimation translateAnimation = new TranslateAnimation(0.0f, 0.0f, i2 - top, 0.0f);
-            translateAnimation.setDuration(qy6Var.B0);
-            animationSet.addAnimation(translateAnimation);
-            z = true;
-            animationSet.setFillAfter(true);
-            animationSet.setFillEnabled(true);
-            animationSet.setInterpolator(qy6Var.E0);
-            if (!z2) {
-                animationSet.setAnimationListener(hy6Var);
-                z2 = true;
-            }
-            childAt.clearAnimation();
-            childAt.startAnimation(animationSet);
-            xz6 xz6Var3 = xz6Var;
-            hashMap.remove(xz6Var3);
-            hashMap2.remove(xz6Var3);
-            i++;
         }
-        for (Map.Entry entry : hashMap2.entrySet()) {
-            xz6 xz6Var4 = (xz6) entry.getKey();
-            BitmapDrawable bitmapDrawable = (BitmapDrawable) entry.getValue();
-            Rect rect2 = (Rect) hashMap.get(xz6Var4);
-            if (qy6Var.c0.contains(xz6Var4)) {
-                o08Var = new o08(bitmapDrawable, rect2);
-                o08Var.h = 0.0f;
-                o08Var.e = qy6Var.D0;
-                o08Var.d = qy6Var.E0;
-            } else {
-                int i3 = qy6Var.i0 * size;
-                o08 o08Var2 = new o08(bitmapDrawable, rect2);
-                o08Var2.g = i3;
-                o08Var2.e = qy6Var.B0;
-                o08Var2.d = qy6Var.E0;
-                o08Var2.l = new nw3(qy6Var, xz6Var4, false, (byte) 17);
-                qy6Var.d0.add(xz6Var4);
-                o08Var = o08Var2;
+    }
+
+    public final void b(ny6 ny6Var, Handler handler) {
+        if (this.c) {
+            this.c = false;
+            handler.removeMessages(1);
+            hi8 hi8Var = ny6Var.g;
+            long j = hi8Var == null ? 0L : hi8Var.e;
+            boolean z = hi8Var != null && hi8Var.a == 3;
+            boolean z2 = (516 & j) != 0;
+            boolean z3 = (j & 514) != 0;
+            if (z) {
+                if (z3) {
+                    k();
+                }
+            } else if (z2) {
+                n();
             }
-            qy6Var.Y.a.add(o08Var);
         }
+    }
+
+    public final void c0(ly6 ly6Var, Handler handler) {
+        synchronized (this.b) {
+            this.d = new WeakReference(ly6Var);
+            c1 c1Var = (c1) this.f;
+            if (c1Var != null) {
+                c1Var.removeCallbacksAndMessages(null);
+            }
+            this.f = handler != null ? new c1((Object) this, handler.getLooper(), (byte) 12) : null;
+        }
+    }
+
+    public final void d0(ny6 ny6Var, Handler handler) {
+        synchronized (this.b) {
+            this.d = new WeakReference(ny6Var);
+            c1 c1Var = (c1) this.f;
+            if (c1Var != null) {
+                c1Var.removeCallbacksAndMessages(null);
+            }
+            this.f = new c1((Object) this, handler.getLooper(), (byte) 11);
+        }
+    }
+
+    public boolean i(Intent intent) {
+        ly6 ly6Var;
+        c1 c1Var;
+        KeyEvent keyEvent;
+        switch (this.a) {
+            case 0:
+                return j(intent);
+            default:
+                if (Build.VERSION.SDK_INT >= 27) {
+                    return false;
+                }
+                synchronized (this.b) {
+                    ly6Var = (ly6) this.d.get();
+                    c1Var = (c1) this.f;
+                }
+                if (ly6Var == null || c1Var == null || (keyEvent = (KeyEvent) intent.getParcelableExtra("android.intent.extra.KEY_EVENT")) == null || keyEvent.getAction() != 0) {
+                    return false;
+                }
+                a07 c = ly6Var.c();
+                int keyCode = keyEvent.getKeyCode();
+                if (keyCode != 79 && keyCode != 85) {
+                    a(ly6Var, c1Var);
+                    return false;
+                }
+                if (keyEvent.getRepeatCount() != 0) {
+                    a(ly6Var, c1Var);
+                } else if (this.c) {
+                    c1Var.removeMessages(1);
+                    this.c = false;
+                    PlaybackStateCompat playbackStateCompat = ly6Var.f;
+                    if (((playbackStateCompat == null ? 0L : playbackStateCompat.e) & 32) != 0) {
+                        S();
+                    }
+                } else {
+                    this.c = true;
+                    c1Var.sendMessageDelayed(c1Var.obtainMessage(1, c), ViewConfiguration.getDoubleTapTimeout());
+                }
+                return true;
+        }
+    }
+
+    public void k() {
+        byte b = this.a;
+    }
+
+    public void n() {
+        byte b = this.a;
+    }
+
+    public void q(String str, Bundle bundle) {
+        byte b = this.a;
+    }
+
+    public void x(String str, Bundle bundle) {
+        byte b = this.a;
+    }
+
+    private void T() {
+    }
+
+    private void U() {
+    }
+
+    private void W() {
+    }
+
+    private void X() {
+    }
+
+    private void l() {
+    }
+
+    private void m() {
+    }
+
+    private void o() {
+    }
+
+    private void p() {
+    }
+
+    public void F() {
+    }
+
+    public void b0() {
+    }
+
+    public void h() {
+    }
+
+    public void w() {
+    }
+
+    private void H(long j) {
+    }
+
+    private void I(long j) {
+    }
+
+    private void N(int i) {
+    }
+
+    private void O(int i) {
+    }
+
+    private void Q(int i) {
+    }
+
+    private void R(int i) {
+    }
+
+    private void Z(long j) {
+    }
+
+    private void a0(long j) {
+    }
+
+    public void E(xt6 xt6Var) {
+    }
+
+    public void J(float f) {
+    }
+
+    public void K(g49 g49Var) {
+    }
+
+    public void L(g49 g49Var) {
+    }
+
+    public void c(xt6 xt6Var) {
+    }
+
+    public void f(String str) {
+    }
+
+    public void t(String str) {
+    }
+
+    private void B(String str, Bundle bundle) {
+    }
+
+    private void C(String str, Bundle bundle) {
+    }
+
+    private void r(String str, Bundle bundle) {
+    }
+
+    private void s(String str, Bundle bundle) {
+    }
+
+    private void y(String str, Bundle bundle) {
+    }
+
+    private void z(String str, Bundle bundle) {
+    }
+
+    public void D(Uri uri, Bundle bundle) {
+    }
+
+    public void d(xt6 xt6Var, int i) {
+    }
+
+    public void g(String str, Bundle bundle) {
+    }
+
+    public void u(String str, Bundle bundle) {
+    }
+
+    public void v(Uri uri, Bundle bundle) {
+    }
+
+    public void e(String str, Bundle bundle, ResultReceiver resultReceiver) {
     }
 }

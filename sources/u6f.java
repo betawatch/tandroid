@@ -1,40 +1,42 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class u6f extends AnimatorListenerAdapter {
+public final /* synthetic */ class u6f implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ b7f b;
+    public final /* synthetic */ d7f b;
 
-    public /* synthetic */ u6f(b7f b7fVar, byte b) {
+    public /* synthetic */ u6f(d7f d7fVar, byte b) {
         this.a = b;
-        this.b = b7fVar;
+        this.b = d7fVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        h66 h66Var;
         byte b = this.a;
-        b7f b7fVar = this.b;
+        d7f d7fVar = this.b;
         switch (b) {
             case 0:
-                if (b7fVar.e0 == animator) {
-                    b7fVar.e0 = null;
-                    break;
-                }
-                break;
-            case 1:
-                if (b7fVar.n0 == animator) {
-                    b7fVar.n0 = null;
-                }
-                b7fVar.b(1.0f);
+                d7fVar.S = null;
+                d7fVar.j();
                 break;
             default:
-                if (b7fVar.N == animator) {
-                    b7fVar.N = null;
-                    break;
+                long j = d7fVar.b;
+                if (!d7fVar.d && d7fVar.y > 0.0f && (h66Var = (h66) d7fVar.r.getLayoutManager()) != null && h66Var.M0() >= ((ArrayList) d7fVar.s.d).size() - 3) {
+                    if (!d7fVar.i()) {
+                        t5f t5fVar = rd7.w1(d7fVar.a).m4;
+                        long j2 = -j;
+                        if (!t5fVar.f(j2)) {
+                            t5fVar.p(j2);
+                            break;
+                        }
+                    } else {
+                        d7fVar.j();
+                        break;
+                    }
                 }
                 break;
         }

@@ -1,46 +1,34 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.identity.intents.model.UserAddress;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class a58 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b58 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class a58 extends e4 {
+    public static final Parcelable.Creator<a58> CREATOR = new jig(4);
+    public String a;
+    public xd1 b;
+    public UserAddress c;
+    public c68 d;
+    public String e;
+    public Bundle f;
+    public String h;
+    public Bundle n;
 
-    public /* synthetic */ a58(b58 b58Var, byte b) {
-        this.a = b;
-        this.b = b58Var;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        b58 b58Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = (AnimatorSet) b58Var.e;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    b58Var.e = null;
-                    break;
-                }
-                break;
-            case 1:
-                AnimatorSet animatorSet2 = (AnimatorSet) b58Var.e;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    b58Var.e = null;
-                    break;
-                }
-                break;
-            default:
-                AnimatorSet animatorSet3 = (AnimatorSet) b58Var.e;
-                if (animatorSet3 != null && animatorSet3.equals(animator)) {
-                    b58Var.e = null;
-                    break;
-                }
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9i.r(parcel, 20293);
+        c9i.l(parcel, 1, this.a);
+        c9i.k(parcel, 2, this.b, i);
+        c9i.k(parcel, 3, this.c, i);
+        c9i.k(parcel, 4, this.d, i);
+        c9i.l(parcel, 5, this.e);
+        c9i.b(parcel, 6, this.f);
+        c9i.l(parcel, 7, this.h);
+        c9i.b(parcel, 8, this.n);
+        c9i.s(parcel, r);
     }
 }

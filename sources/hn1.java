@@ -1,56 +1,110 @@
 // default package
 
-import android.content.Context;
-import android.text.style.CharacterStyle;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class hn1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ku1 b;
+    public final /* synthetic */ bf[] c;
+    public final /* synthetic */ int d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ hn1(wu1 wu1Var, int i, int i2, CharacterStyle characterStyle, hc2 hc2Var) {
-        this.d = wu1Var;
-        this.b = i;
-        this.c = i2;
-        this.e = characterStyle;
-        this.f = hc2Var;
+    public /* synthetic */ hn1(ku1 ku1Var, bf[] bfVarArr, int i, byte b) {
+        this.a = b;
+        this.b = ku1Var;
+        this.c = bfVarArr;
+        this.d = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        Object obj = this.f;
-        byte b2 = this.c;
-        int i = this.b;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
+        final int i = this.d;
+        bf[] bfVarArr = this.c;
+        final ku1 ku1Var = this.b;
+        final byte b2 = 0;
         switch (b) {
             case 0:
-                wu1 wu1Var = (wu1) obj3;
-                wu1Var.Gc = i;
-                wu1Var.Hc = b2;
-                wu1Var.Ic = (CharacterStyle) obj2;
-                ((hc2) obj).invalidate();
+                bf bfVar = bfVarArr[0];
+                if (bfVar != null) {
+                    final byte b3 = 1;
+                    bfVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: tn1
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            byte b4 = b3;
+                            int i2 = i;
+                            ku1 ku1Var2 = ku1Var;
+                            switch (b4) {
+                                case 0:
+                                    ku1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                                case 1:
+                                    ku1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                                default:
+                                    ku1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                            }
+                        }
+                    });
+                    ku1Var.showDialog(bfVarArr[0]);
+                    break;
+                }
+                break;
+            case 1:
+                bf bfVar2 = bfVarArr[0];
+                if (bfVar2 != null) {
+                    bfVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: tn1
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            byte b4 = b2;
+                            int i2 = i;
+                            ku1 ku1Var2 = ku1Var;
+                            switch (b4) {
+                                case 0:
+                                    ku1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                                case 1:
+                                    ku1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                                default:
+                                    ku1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                            }
+                        }
+                    });
+                    ku1Var.showDialog(bfVarArr[0]);
+                    break;
+                }
                 break;
             default:
-                zzf zzfVar = (zzf) obj;
-                pm.h3(new gmf((c0g) obj3, new yzf(((Context) obj2).getApplicationContext(), i, b2, zzfVar), zzfVar, (byte) 15));
+                bf bfVar3 = bfVarArr[0];
+                if (bfVar3 != null) {
+                    final byte b4 = 2;
+                    bfVar3.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: tn1
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            byte b42 = b4;
+                            int i2 = i;
+                            ku1 ku1Var2 = ku1Var;
+                            switch (b42) {
+                                case 0:
+                                    ku1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                                case 1:
+                                    ku1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                                default:
+                                    ku1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                            }
+                        }
+                    });
+                    ku1Var.showDialog(bfVarArr[0]);
+                    break;
+                }
                 break;
         }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ hn1(c0g c0gVar, Context context, int i, int i2, zzf zzfVar) {
-        this.d = c0gVar;
-        this.e = context;
-        this.b = i;
-        this.c = i2;
-        this.f = zzfVar;
     }
 }

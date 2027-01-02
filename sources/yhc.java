@@ -1,70 +1,17 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class yhc extends thc {
-    @Override // thc, org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-2114977793);
-        this.flags = readInt32;
-        this.out = TLObject.hasFlag(readInt32, 2);
-        this.mentioned = TLObject.hasFlag(this.flags, 16);
-        this.media_unread = TLObject.hasFlag(this.flags, 32);
-        this.silent = TLObject.hasFlag(this.flags, TLObject.FLAG_13);
-        this.post = TLObject.hasFlag(this.flags, TLObject.FLAG_14);
-        this.from_scheduled = TLObject.hasFlag(this.flags, 262144);
-        this.legacy = TLObject.hasFlag(this.flags, TLObject.FLAG_19);
-        this.edit_hide = TLObject.hasFlag(this.flags, TLObject.FLAG_21);
-        this.pinned = TLObject.hasFlag(this.flags, 16777216);
-        this.id = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 256)) {
-            this.from_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        this.peer_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.fwd_from = jfc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 2048)) {
-            this.via_bot_id = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.reply_to = ihc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        this.date = inputSerializedData.readInt32(z);
-        this.message = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 512)) {
-            this.media = mfc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.reply_markup = TLRPC.ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 128)) {
-            this.entities = Vector.deserialize(inputSerializedData, new u27((byte) 28), z);
-        }
-        if (TLObject.hasFlag(this.flags, 1024)) {
-            this.views = inputSerializedData.readInt32(z);
-            this.forwards = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_23)) {
-            this.replies = fhc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 32768)) {
-            this.edit_date = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 65536)) {
-            this.post_author = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 131072)) {
-            this.grouped_id = inputSerializedData.readInt64(z);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_22)) {
-            this.restriction_reason = Vector.deserialize(inputSerializedData, new une((byte) 4), z);
-        }
-        kvd.a(this);
+public final class yhc extends xhc {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "notificationSoundDefault";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1746354498);
     }
 }

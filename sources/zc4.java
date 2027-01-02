@@ -1,66 +1,37 @@
 // default package
 
-import java.util.ArrayList;
+import java.io.FileOutputStream;
+import java.nio.ByteBuffer;
+import java.nio.channels.FileChannel;
+import java.nio.channels.WritableByteChannel;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class zc4 {
-    public final uc4 a;
-    public final long c;
-    public long d;
-    public long e;
-    public long f;
-    public long g;
-    public boolean h;
-    public float j;
-    public float k;
-    public float m;
-    public float n;
-    public float o;
-    public long p;
-    public final /* synthetic */ ad4 q;
-    public final long b = ad4.g.nextLong();
-    public final ArrayList i = new ArrayList();
-    public float l = Float.MAX_VALUE;
+public final class zc4 implements WritableByteChannel {
+    public final FileOutputStream a;
+    public final FileChannel b;
 
-    public zc4(ad4 ad4Var, uc4 uc4Var, long j) {
-        this.q = ad4Var;
-        this.a = uc4Var;
-        this.p = j;
-        this.f = j;
-        this.c = j;
-        b(uc4Var, j);
+    public zc4(FileOutputStream fileOutputStream) {
+        this.a = fileOutputStream;
+        this.b = fileOutputStream.getChannel();
     }
 
     public final void a(long j) {
-        long j2 = this.f;
-        if (j2 < 0 || this.h) {
-            return;
-        }
-        this.d = (j - j2) + this.d;
-        this.e = Math.max(0L, Math.min(j, this.q.f + 15000) - this.f) + this.e;
-        this.f = j;
+        this.b.position(j);
     }
 
-    public final void b(uc4 uc4Var, long j) {
-        float f = uc4Var.g;
-        float f2 = uc4Var.f;
-        float f3 = this.m;
-        if (f3 > 0.0f && (f2 > this.o || f < this.n)) {
-            if (j - this.p >= 300) {
-                this.i.add(new float[]{this.l, f3});
-            }
-            this.l = Float.MAX_VALUE;
-            this.m = 0.0f;
-            this.p = j;
-        }
-        float f4 = this.l;
-        this.n = f2;
-        this.l = Math.min(f4, f2);
-        float f5 = this.m;
-        this.o = f;
-        this.m = Math.max(f5, f);
-        this.j = uc4Var.h;
-        this.k = uc4Var.i;
+    @Override // java.nio.channels.Channel, java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        this.a.close();
+    }
+
+    @Override // java.nio.channels.Channel
+    public final boolean isOpen() {
+        return this.b.isOpen();
+    }
+
+    @Override // java.nio.channels.WritableByteChannel
+    public final int write(ByteBuffer byteBuffer) {
+        return this.b.write(byteBuffer);
     }
 }

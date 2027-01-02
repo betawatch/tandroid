@@ -1,27 +1,67 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.net.Inet4Address;
+import java.net.Inet6Address;
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.Socket;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
+import javax.net.SocketFactory;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class ima {
-    public static final ima a;
-    public static final ima b;
-    public static final /* synthetic */ ima[] c;
+    public final SocketFactory a;
+    public final ua b;
+    public final short c;
+    public final int d;
+    public final short e;
 
-    static {
-        ima imaVar = new ima("GENERAL", 0);
-        a = imaVar;
-        ima imaVar2 = new ima("FALLBACK", 1);
-        b = imaVar2;
-        c = new ima[]{imaVar, imaVar2};
+    /* JADX WARN: Multi-variable type inference failed */
+    public ima(SocketFactory socketFactory, ua uaVar, int i, int i2, int i3) {
+        this.a = socketFactory;
+        this.b = uaVar;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
     }
 
-    public static ima valueOf(String str) {
-        return (ima) Enum.valueOf(ima.class, str);
-    }
-
-    public static ima[] values() {
-        return (ima[]) c.clone();
+    /* JADX WARN: Multi-variable type inference failed */
+    public final Socket a(InetAddress[] inetAddressArr) {
+        int i = 0;
+        m7g m7gVar = new m7g((byte) 19, (boolean) (0 == true ? 1 : 0));
+        ArrayList arrayList = new ArrayList(inetAddressArr.length);
+        pe peVar = null;
+        int i2 = 0;
+        for (InetAddress inetAddress : inetAddressArr) {
+            int i3 = this.d;
+            if ((i3 != 2 || (inetAddress instanceof Inet4Address)) && (i3 != 3 || (inetAddress instanceof Inet6Address))) {
+                int i4 = i2 + this.e;
+                pe peVar2 = new pe(i4, (byte) 19);
+                arrayList.add(new hma(m7gVar, this.a, new InetSocketAddress(inetAddress, this.b.b), this.c, peVar, peVar2));
+                peVar = peVar2;
+                i2 = i4;
+            }
+        }
+        m7gVar.c = arrayList;
+        m7gVar.b = new CountDownLatch(((ArrayList) m7gVar.c).size());
+        ArrayList arrayList2 = (ArrayList) m7gVar.c;
+        int size = arrayList2.size();
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            ((hma) obj).start();
+        }
+        ((CountDownLatch) m7gVar.b).await();
+        Socket socket = (Socket) m7gVar.d;
+        if (socket != null) {
+            return socket;
+        }
+        Exception exc = (Exception) m7gVar.e;
+        if (exc != null) {
+            throw exc;
+        }
+        throw new s7g(44, "No viable interface to connect");
     }
 }

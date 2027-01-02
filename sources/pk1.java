@@ -1,62 +1,47 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class pk1 extends fp5 implements ok1 {
-    public final String b;
-    public final int c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final fp5[] g;
+public final class pk1 extends rk1 {
+    public static final pk1 c = new pk1("CharMatcher.any()", (byte) 0);
+    public static final pk1 d = new pk1("CharMatcher.ascii()", (byte) 1);
+    public static final pk1 e = new pk1("CharMatcher.javaIsoControl()", (byte) 2);
+    public static final pk1 f = new pk1("CharMatcher.none()", (byte) 3);
+    public final String a;
+    public final /* synthetic */ byte b;
 
-    public pk1(String str, int i, int i2, long j, long j2, fp5[] fp5VarArr) {
-        super("CHAP");
-        String str2;
-        a7i.f(i <= i2);
-        this.b = str;
-        this.c = i;
-        this.d = i2;
-        int length = fp5VarArr.length;
-        int i3 = 0;
-        while (true) {
-            if (i3 >= length) {
-                str2 = null;
-                break;
-            }
-            fp5 fp5Var = fp5VarArr[i3];
-            if (fp5Var instanceof ise) {
-                ise iseVar = (ise) fp5Var;
-                vr5 vr5Var = iseVar.c;
-                if (iseVar.a.equals("TIT2") && !vr5Var.isEmpty()) {
-                    str2 = (String) vr5Var.get(0);
-                    break;
-                }
-            }
-            i3++;
-        }
-        if (str2 != null) {
-            new k26(null, str2);
-        }
-        this.e = j;
-        this.f = j2;
-        this.g = fp5VarArr;
+    public pk1(String str, byte b) {
+        this.b = b;
+        this.a = str;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // vk1
+    public final boolean b(char c2) {
+        switch (this.b) {
+            case 0:
+                return true;
+            case 1:
+                return c2 <= 127;
+            case 2:
+                return c2 <= 31 || (c2 >= 127 && c2 <= 159);
+            default:
+                return false;
         }
-        if (obj == null || pk1.class != obj.getClass()) {
-            return false;
-        }
-        pk1 pk1Var = (pk1) obj;
-        return this.c == pk1Var.c && this.d == pk1Var.d && this.e == pk1Var.e && this.f == pk1Var.f && this.b.equals(pk1Var.b) && Arrays.equals(this.g, pk1Var.g);
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + ((((((((527 + this.c) * 31) + this.d) * 31) + ((int) this.e)) * 31) + ((int) this.f)) * 31);
+    @Override // rk1, vk1
+    public final vk1 c() {
+        switch (this.b) {
+            case 0:
+                return f;
+            case 3:
+                return c;
+            default:
+                return super.c();
+        }
+    }
+
+    public final String toString() {
+        return this.a;
     }
 }

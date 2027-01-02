@@ -1,19 +1,43 @@
 // default package
 
-import java.util.Set;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public interface xq2 {
-    Object b(Class cls);
+public final class xq2 extends g2 {
+    public static final /* synthetic */ ya3 f;
+    public List e;
 
-    Set c(k59 k59Var);
+    static {
+        u84 u84Var = new u84(xq2.class, "CompositionTimeToSample.java");
+        u84Var.e(u84Var.d("getEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "", "", "java.util.List"));
+        f = u84Var.e(u84Var.d("setEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "java.util.List", "entries", "void"));
+    }
 
-    x19 d(Class cls);
+    @Override // g2, y1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = i7h.a(l1i.g(byteBuffer));
+        this.e = new ArrayList(a);
+        for (int i = 0; i < a; i++) {
+            this.e.add(new wq2(i7h.a(l1i.g(byteBuffer)), byteBuffer.getInt()));
+        }
+    }
 
-    c08 g(k59 k59Var);
+    @Override // g2, y1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.e.size());
+        for (wq2 wq2Var : this.e) {
+            byteBuffer.putInt(wq2Var.a);
+            byteBuffer.putInt(wq2Var.b);
+        }
+    }
 
-    x19 j(k59 k59Var);
-
-    Object l(k59 k59Var);
+    @Override // y1
+    public final long getContentSize() {
+        return (this.e.size() << 3) + 8;
+    }
 }

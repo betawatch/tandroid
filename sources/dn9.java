@@ -1,6 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.media.MediaCodec;
+import java.nio.ByteBuffer;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public interface dn9 {
+public final class dn9 {
+    public final ByteBuffer a;
+    public final MediaCodec.BufferInfo b;
+
+    public dn9(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
+        this.a = byteBuffer;
+        this.b = bufferInfo;
+    }
 }

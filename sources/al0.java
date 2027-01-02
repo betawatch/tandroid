@@ -1,48 +1,53 @@
 // default package
 
-import android.os.Build;
-import android.text.TextUtils;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class al0 {
-    public String a = null;
-    public String b = null;
-    public String c = null;
-    public byte d = 0;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class al0 extends q60 {
+    public final WeakReference a;
 
-    public final al0 a() {
-        if (TextUtils.isEmpty(this.a)) {
-            qf6.j("Title must be set and non-empty.");
-            return null;
+    public al0(cl0 cl0Var) {
+        this.a = new WeakReference(cl0Var);
+    }
+
+    @Override // q60
+    public final void a(int i, CharSequence charSequence) {
+        WeakReference weakReference = this.a;
+        if (weakReference.get() == null || ((cl0) weakReference.get()).m || !((cl0) weakReference.get()).l) {
+            return;
         }
-        if (!a2h.c(this.d)) {
-            StringBuilder sb = new StringBuilder("Authenticator combination is unsupported on API ");
-            sb.append(Build.VERSION.SDK_INT);
-            sb.append(": ");
-            byte b = this.d;
-            sb.append(b != 15 ? b != 255 ? b != 32768 ? b != 32783 ? b != 33023 ? String.valueOf((int) b) : "BIOMETRIC_WEAK | DEVICE_CREDENTIAL" : "BIOMETRIC_STRONG | DEVICE_CREDENTIAL" : "DEVICE_CREDENTIAL" : "BIOMETRIC_WEAK" : "BIOMETRIC_STRONG");
-            throw new IllegalArgumentException(sb.toString());
+        cl0 cl0Var = (cl0) weakReference.get();
+        hk0 hk0Var = new hk0(i, charSequence);
+        sk7 sk7Var = cl0Var.q;
+        if (sk7Var == null) {
+            sk7Var = new sk7();
+            cl0Var.q = sk7Var;
         }
-        byte b2 = this.d;
-        boolean b3 = b2 != 0 ? a2h.b(b2) : false;
-        if (TextUtils.isEmpty(this.c) && !b3) {
-            qf6.j("Negative text must be set and non-empty.");
-            return null;
+        cl0.f(sk7Var, hk0Var);
+    }
+
+    @Override // q60
+    public final void b(wk0 wk0Var) {
+        WeakReference weakReference = this.a;
+        if (weakReference.get() == null || !((cl0) weakReference.get()).l) {
+            return;
         }
-        if (!TextUtils.isEmpty(this.c) && b3) {
-            qf6.j("Negative text must not be set if device credential authentication is allowed.");
-            return null;
+        int i = -1;
+        if (wk0Var.b == -1) {
+            xk0 xk0Var = wk0Var.a;
+            int c = ((cl0) weakReference.get()).c();
+            if ((c & 32767) != 0 && !t1h.b(c)) {
+                i = 2;
+            }
+            wk0Var = new wk0(xk0Var, i);
         }
-        String str = this.a;
-        String str2 = this.b;
-        String str3 = this.c;
-        byte b4 = this.d;
-        al0 al0Var = new al0();
-        al0Var.a = str;
-        al0Var.b = str2;
-        al0Var.c = str3;
-        al0Var.d = b4;
-        return al0Var;
+        cl0 cl0Var = (cl0) weakReference.get();
+        sk7 sk7Var = cl0Var.p;
+        if (sk7Var == null) {
+            sk7Var = new sk7();
+            cl0Var.p = sk7Var;
+        }
+        cl0.f(sk7Var, wk0Var);
     }
 }

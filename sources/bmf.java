@@ -6,22 +6,22 @@ import java.util.Locale;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.SerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class bmf {
     public byte[] A;
-    public fs6 B;
+    public xp6 B;
     public String C;
     public String D;
     public String E;
     public String F;
     public String G;
     public ArrayList H;
-    public wr6 I;
+    public op6 I;
     public boolean J;
     public boolean K;
-    public abb L;
-    public il2 M;
+    public r5b L;
+    public mk2 M;
     public ArrayList N;
     public boolean O;
     public boolean P;
@@ -50,11 +50,11 @@ public final class bmf {
     public long q;
     public long r;
     public boolean s;
-    public tad t;
+    public xad t;
     public boolean u;
     public long w;
-    public k1c x;
-    public f1c y;
+    public qzb x;
+    public kzb y;
     public byte[] z;
     public long c = -1;
     public int n = 24;
@@ -72,7 +72,7 @@ public final class bmf {
         if (this.c == -1 && this.B == null && this.C == null && this.D == null && (((arrayList = this.H) == null || arrayList.isEmpty()) && this.I == null)) {
             f = "";
         } else {
-            int i = this.B != null ? ws7.z2 : 10;
+            int i = this.B != null ? jq7.z2 : 10;
             String str = this.C;
             byte[] bArr2 = null;
             if (str != null) {
@@ -123,15 +123,15 @@ public final class bmf {
                     if (i2 == 0) {
                         obj = this.B.p.b;
                     } else {
-                        fs6 fs6Var = this.B;
-                        obj = i2 == 1 ? fs6Var.p.c : i2 == 2 ? fs6Var.p.d : fs6Var.p.e;
+                        xp6 xp6Var = this.B;
+                        obj = i2 == 1 ? xp6Var.p.c : i2 == 2 ? xp6Var.p.d : xp6Var.p.e;
                     }
-                    de8 de8Var = (de8) obj;
-                    serializedData.writeFloat(de8Var.a);
-                    serializedData.writeFloat(de8Var.b);
-                    serializedData.writeFloat(de8Var.c);
-                    serializedData.writeFloat(de8Var.d);
-                    serializedData.writeFloat(de8Var.e);
+                    lb8 lb8Var = (lb8) obj;
+                    serializedData.writeFloat(lb8Var.a);
+                    serializedData.writeFloat(lb8Var.b);
+                    serializedData.writeFloat(lb8Var.c);
+                    serializedData.writeFloat(lb8Var.d);
+                    serializedData.writeFloat(lb8Var.e);
                     i2++;
                 }
             } else {
@@ -166,13 +166,13 @@ public final class bmf {
                 serializedData.writeInt32(this.I.i);
                 serializedData.writeInt32(this.I.j);
                 serializedData.writeInt32(this.I.k);
-                serializedData.writeBool(this.I.l);
+                tm6.c(serializedData, this.I.l);
             } else {
                 serializedData.writeByte(0);
             }
             serializedData.writeInt32(0);
-            serializedData.writeBool(this.K);
-            serializedData.writeBool(this.a0);
+            tm6.c(serializedData, this.K);
+            tm6.c(serializedData, this.a0);
             if (bArr2 != null) {
                 serializedData.writeByte(1);
                 serializedData.writeByteArray(bArr2);
@@ -180,9 +180,9 @@ public final class bmf {
                 serializedData.writeByte(0);
             }
             serializedData.writeFloat(this.v);
-            serializedData.writeBool(this.O);
-            il2 il2Var = this.M;
-            if (il2Var == null || this.N == null || il2Var.e.size() <= 1 || this.N.isEmpty()) {
+            tm6.c(serializedData, this.O);
+            mk2 mk2Var = this.M;
+            if (mk2Var == null || this.N == null || mk2Var.e.size() <= 1 || this.N.isEmpty()) {
                 serializedData.writeInt32(1450380236);
             } else {
                 serializedData.writeInt32(-559038737);
@@ -207,7 +207,7 @@ public final class bmf {
         int i11 = this.n;
         long j4 = this.p;
         String str3 = this.o;
-        StringBuilder o = qp8.o(j, "-1_", "_");
+        StringBuilder o = qm8.o(j, "-1_", "_");
         o.append(j2);
         o.append("_");
         o.append(i5);
@@ -228,7 +228,7 @@ public final class bmf {
         o.append("_");
         o.append(j4);
         o.append("_-");
-        return zo6.q(f, "_", str3, o);
+        return tm6.r(f, "_", str3, o);
     }
 
     public final boolean b() {
@@ -244,8 +244,8 @@ public final class bmf {
         if (!this.a0 || !arrayList.isEmpty() || this.H != null || this.C != null || this.D != null || this.B != null) {
             return true;
         }
-        wr6 wr6Var = this.I;
-        if ((wr6Var != null && !wr6Var.b()) || this.a > 0) {
+        op6 op6Var = this.I;
+        if ((op6Var != null && !op6Var.b()) || this.a > 0) {
             return true;
         }
         long j2 = this.b;

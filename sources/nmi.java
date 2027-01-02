@@ -1,73 +1,22 @@
 // default package
 
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class nmi extends xqe implements ei0 {
-    public TaskCompletionSource d;
-    public final /* synthetic */ uug[] e;
+public abstract class nmi {
+    public static final String[] a = {"text1", "text2", "icon", "intent_action", "intent_data", "intent_data_id", "intent_extra_data", "suggest_large_icon", "intent_activity", "thing_proto"};
+    public static final HashMap b = new HashMap(10);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nmi(uug[] uugVarArr) {
-        super(null, false, 9004);
-        this.e = uugVarArr;
-    }
-
-    @Override // ei0
-    public final void a(qi9 qi9Var) {
-        Exception sk4Var;
-        Status status = (Status) qi9Var;
-        boolean b = status.b();
-        TaskCompletionSource taskCompletionSource = this.d;
-        if (b) {
-            taskCompletionSource.setResult(null);
-            return;
-        }
-        String str = status.b;
-        if (str == null || str.isEmpty()) {
-            str = "User Action indexing error, please try again.";
-        }
-        switch (status.a) {
-            case 17510:
-                sk4Var = new sk4(str);
-                break;
-            case 17511:
-                sk4Var = new sk4(str);
-                break;
-            case 17512:
-            default:
-                sk4Var = new nk4(str);
-                break;
-            case 17513:
-                sk4Var = new sk4(str);
-                break;
-            case 17514:
-                sk4Var = new uig(str);
-                break;
-        }
-        taskCompletionSource.setException(sk4Var);
-    }
-
-    @Override // xqe
-    public final void c(w45 w45Var, TaskCompletionSource taskCompletionSource) {
-        this.d = taskCompletionSource;
-        cjg cjgVar = (cjg) ((akg) w45Var).k();
-        x53 x53Var = new x53(this);
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
-        int i = eug.a;
-        obtain.writeStrongBinder(x53Var);
-        obtain.writeTypedArray(this.e, 0);
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            cjgVar.a.transact(7, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain.recycle();
-            obtain2.recycle();
+    static {
+        int i = 0;
+        while (true) {
+            String[] strArr = a;
+            if (i >= 10) {
+                return;
+            }
+            b.put(strArr[i], Integer.valueOf(i));
+            i++;
         }
     }
 }

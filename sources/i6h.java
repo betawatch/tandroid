@@ -1,17 +1,19 @@
 // default package
 
-/* loaded from: classes.dex */
-public abstract class i6h {
-    public static final b6h a;
-    public static final b6h b;
+import android.os.IBinder;
+import android.os.IInterface;
 
-    static {
-        b6h b6hVar = null;
-        try {
-            b6hVar = (b6h) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        a = b6hVar;
-        b = new b6h();
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class i6h implements IInterface {
+    public final IBinder a;
+
+    public i6h(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

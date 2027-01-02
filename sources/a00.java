@@ -1,81 +1,76 @@
 // default package
 
-import java.util.Map;
+import java.util.Arrays;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class a00 implements Map.Entry, Cloneable {
-    public String a;
-    public String b;
-    public b00 c;
+public final class a00 implements Iterable, Cloneable {
+    public static final String[] d = new String[0];
+    public int a = 0;
+    public String[] b;
+    public String[] c;
+
+    public a00() {
+        String[] strArr = d;
+        this.b = strArr;
+        this.c = strArr;
+    }
+
+    public final int c(String str) {
+        if (str == null) {
+            ld6.l("Object must not be null");
+            return 0;
+        }
+        for (int i = 0; i < this.a; i++) {
+            if (str.equals(this.b[i])) {
+                return i;
+            }
+        }
+        return -1;
+    }
 
     public final Object clone() {
         try {
-            return (a00) super.clone();
+            a00 a00Var = (a00) super.clone();
+            a00Var.a = this.a;
+            String[] strArr = this.b;
+            int i = this.a;
+            String[] strArr2 = new String[i];
+            System.arraycopy(strArr, 0, strArr2, 0, Math.min(strArr.length, i));
+            this.b = strArr2;
+            String[] strArr3 = this.c;
+            int i2 = this.a;
+            String[] strArr4 = new String[i2];
+            System.arraycopy(strArr3, 0, strArr4, 0, Math.min(strArr3.length, i2));
+            this.c = strArr4;
+            return a00Var;
         } catch (CloneNotSupportedException e) {
-            une.c(e);
+            o7f.i(e);
             return null;
         }
     }
 
-    @Override // java.util.Map.Entry
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (obj != null && a00.class == obj.getClass()) {
-            a00 a00Var = (a00) obj;
-            String str = this.a;
-            String str2 = a00Var.a;
-            if (str == null ? str2 != null : !str.equals(str2)) {
-                return false;
-            }
-            String str3 = this.b;
-            String str4 = a00Var.b;
-            if (str3 != null) {
-                return str3.equals(str4);
-            }
-            if (str4 == null) {
-                return true;
-            }
+        if (obj == null || a00.class != obj.getClass()) {
+            return false;
+        }
+        a00 a00Var = (a00) obj;
+        if (this.a == a00Var.a && Arrays.equals(this.b, a00Var.b)) {
+            return Arrays.equals(this.c, a00Var.c);
         }
         return false;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.a;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override // java.util.Map.Entry
     public final int hashCode() {
-        String str = this.a;
-        int hashCode = (str != null ? str.hashCode() : 0) * 31;
-        String str2 = this.b;
-        return hashCode + (str2 != null ? str2.hashCode() : 0);
+        return (((this.a * 31) + Arrays.hashCode(this.b)) * 31) + Arrays.hashCode(this.c);
     }
 
-    @Override // java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        String str;
-        String str2 = (String) obj;
-        b00 b00Var = this.c;
-        String str3 = this.a;
-        int c = b00Var.c(str3);
-        String str4 = "";
-        if (c != -1 && (str = b00Var.c[c]) != null) {
-            str4 = str;
-        }
-        int c2 = b00Var.c(str3);
-        if (c2 != -1) {
-            b00Var.c[c2] = str2;
-        }
-        this.b = str2;
-        return str4;
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        return new w2(this);
     }
 }

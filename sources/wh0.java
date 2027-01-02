@@ -1,143 +1,239 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.os.Build;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import j$.util.Objects;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wh0 implements hm5 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public final class wh0 {
+    public final n15 a;
+    public final k25 b;
+    public final bn0 c;
+    public final bn0 d;
+    public final bn0 e;
+    public final l25 f;
+    public final bn0 g;
+    public final c15 h;
+    public final o25 i;
+    public final o25 j;
+    public Runnable k;
+    public final f25 l;
+    public boolean m;
+    public FrameLayout n;
+    public ViewGroup o;
+    public jk5 p;
 
-    public /* synthetic */ wh0(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
+    public wh0(n15 n15Var, k15 k15Var) {
+        this.a = n15Var;
+        n15Var.a = new tf0(this, (byte) 2);
+        k25 k25Var = new k25();
+        this.b = k25Var;
+        k25Var.a(k15Var.j());
+        n15Var.G.add(new l15(k25Var, k15Var));
+        this.d = new bn0(k25Var, k25Var, k25Var);
+        if (Build.VERSION.SDK_INT < 31) {
+            this.l = m25.a;
+            this.h = null;
+            this.i = null;
+            this.j = null;
+            bn0 bn0Var = new bn0(k25Var, k25Var, k25Var);
+            this.c = bn0Var;
+            bn0Var.j = n15Var;
+            this.f = null;
+            this.e = bn0Var;
+            this.g = bn0Var;
+            return;
+        }
+        c15 c15Var = new c15();
+        this.h = c15Var;
+        o25 o25Var = new o25(k25Var);
+        o25Var.f = k25Var;
+        o25Var.h = c15Var.d(2);
+        this.i = o25Var;
+        o25 o25Var2 = new o25(k25Var);
+        this.j = o25Var2;
+        o25Var2.f = k25Var;
+        o25Var2.h = c15Var.d(3);
+        bn0 bn0Var2 = new bn0(o25Var, o25Var2, k25Var);
+        this.c = bn0Var2;
+        bn0Var2.j = n15Var;
+        bn0Var2.k = true;
+        l25 l25Var = new l25(o25Var, o25Var2);
+        this.f = l25Var;
+        bn0 bn0Var3 = new bn0(o25Var2, o25Var2, k25Var);
+        this.g = bn0Var3;
+        bn0Var3.j = n15Var;
+        bn0 bn0Var4 = new bn0(l25Var, o25Var2, k25Var);
+        this.e = bn0Var4;
+        bn0Var4.j = n15Var;
+        bn0Var4.k = true;
+        this.l = c15Var.d(1);
     }
 
-    @Override // hm5
-    public final void a(thb thbVar, RectF rectF) {
-        byte b = this.a;
-        thbVar.b = true;
+    public static t15 a(n15 n15Var, f25 f25Var, k25 k25Var, View view) {
+        t15 t15Var = new t15(f25Var);
+        u15 u15Var = new u15(pm.M(32.0f));
+        u15 u15Var2 = new u15(pm.M(56.0f));
+        u15 u15Var3 = new u15(pm.M(48.0f));
+        if (t15Var.y != 1) {
+            t15Var.y = 1;
+            t15Var.w = true;
+            t15Var.x = true;
+            t15Var.invalidateSelf();
+        }
+        t15Var.K = k25Var;
+        t15Var.w = true;
+        t15Var.updateColors();
+        t15Var.invalidateSelf();
+        t15Var.M = (short) 160;
+        k25 k25Var2 = t15Var.K;
+        if (k25Var2 != null) {
+            t15Var.L = eve.q1(0.627451f, k25Var2.b);
+        }
+        t15Var.w = true;
+        t15Var.invalidateSelf();
+        t15Var.H = u15Var;
+        t15Var.w = true;
+        t15Var.invalidateSelf();
+        t15Var.I = u15Var2;
+        t15Var.w = true;
+        t15Var.invalidateSelf();
+        t15Var.O = (short) 210;
+        k25 k25Var3 = t15Var.K;
+        if (k25Var3 != null) {
+            t15Var.N = eve.q1(0.8235294f, k25Var3.b);
+        }
+        t15Var.x = true;
+        t15Var.invalidateSelf();
+        t15Var.J = u15Var3;
+        t15Var.x = true;
+        t15Var.invalidateSelf();
+        n15Var.c.add(new m15(view, t15Var));
+        return t15Var;
     }
 
-    @Override // hm5
-    public final void e(Canvas canvas, RectF rectF) {
-        RectF rectF2;
-        RectF rectF3 = rectF;
-        byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                l2a l2aVar = (l2a) obj2;
-                pm0.a(l2aVar, canvas, rectF3, l2aVar, (FrameLayout) obj);
-                break;
-            case 1:
-                rb9 rb9Var = (rb9) obj2;
-                pm0.a(rb9Var, canvas, rectF3, rb9Var, (FrameLayout) obj);
-                break;
-            case 2:
-                ((gu0) obj2).f.d(canvas, rectF3, (df) obj);
-                break;
-            case 3:
-                ((h81) obj2).f0.d(canvas, rectF3, (uf0) obj);
-                break;
-            case 4:
-                n93 n93Var = (n93) obj2;
-                c6 c6Var = (c6) obj;
-                int childCount = n93Var.a.getChildCount();
-                for (int i = 0; i < childCount; i++) {
-                    View childAt = n93Var.a.getChildAt(i);
-                    if (childAt instanceof rb9) {
-                        rb9 rb9Var2 = (rb9) childAt;
-                        pm0.a(rb9Var2, canvas, rectF3, rb9Var2, c6Var);
-                    }
-                }
-                break;
-            case 5:
-                ((hi5) obj2).n.x(canvas, rectF3, (FrameLayout) obj);
-                break;
-            case 6:
-                ((jq6) obj2).V.x(canvas, rectF3, (ju5) obj);
-                break;
-            case 7:
-                rq7 rq7Var = (rq7) obj2;
-                ju5 ju5Var = (ju5) obj;
-                nq7[] nq7VarArr = rq7Var.b;
-                int length = nq7VarArr.length;
-                int i2 = 0;
-                while (i2 < length) {
-                    nq7 nq7Var = nq7VarArr[i2];
-                    mq7 mq7Var = nq7Var.h;
-                    if (mq7Var != null && mq7Var.K && mq7Var.getVisibility() == 0 && mq7Var.getAlpha() > 0.0f) {
-                        float alpha = mq7Var.getAlpha();
-                        if (nq7Var != nq7VarArr[2]) {
-                            if (rq7Var.x.getVisibility() == 0 && rq7Var.x.getAlpha() > 0.0f) {
-                                alpha *= rq7Var.x.getAlpha();
-                            }
-                        }
-                        rectF2 = rectF3;
-                        pm0.b(mq7Var, canvas, rectF2, mq7Var, ju5Var, (int) (Math.min(1.0f, alpha) * 255.0f));
-                        i2++;
-                        rectF3 = rectF2;
-                    }
-                    rectF2 = rectF3;
-                    i2++;
-                    rectF3 = rectF2;
-                }
-                break;
-            case 8:
-                ProfileActivity profileActivity = (ProfileActivity) obj2;
-                iqf iqfVar = (iqf) obj;
-                RectF rectF4 = ProfileActivity.o7;
-                Paint paint = profileActivity.i7;
-                ViewGroup viewGroup = (ViewGroup) profileActivity.fragmentView;
-                dv8 dv8Var = profileActivity.R;
-                float f = (dv8Var == null || dv8Var.getParent() != profileActivity.a) ? 0.0f : profileActivity.i6;
-                if (f < 1.0f) {
-                    jx8 jx8Var = profileActivity.g1;
-                    RectF rectF5 = ProfileActivity.o7;
-                    if (xrf.c(jx8Var, viewGroup, rectF5) && RectF.intersects(rectF5, rectF3)) {
-                        pm0.a(new xc0(profileActivity, (byte) 9), canvas, rectF3, profileActivity.g1, viewGroup);
-                    }
-                    fv8 fv8Var = profileActivity.a;
-                    Objects.requireNonNull(fv8Var);
-                    pm0.a(new xc0(fv8Var, (byte) 10), canvas, rectF3, profileActivity.a, viewGroup);
-                    iqfVar.e(canvas, rectF3);
-                }
-                if (f > 0.0f) {
-                    float y = f < 1.0f ? profileActivity.R.getY() + profileActivity.a.getY() : Float.MAX_VALUE;
-                    paint.setColor(ave.u0(ave.U6, profileActivity.D0));
-                    paint.setAlpha((int) (f * 255.0f));
-                    canvas.drawRect(rectF3.left, rectF3.top, rectF3.right, Math.min(rectF3.bottom, y), paint);
-                }
-                profileActivity.R.x(canvas, rectF3, viewGroup);
-                ProfileActivity.S1(profileActivity.x0, canvas, rectF3, viewGroup);
-                ProfileActivity.S1(profileActivity.r0, canvas, rectF3, viewGroup);
-                ProfileActivity.S1(profileActivity.q0, canvas, rectF3, viewGroup);
-                break;
-            case 9:
-                ((n2b) obj2).Y.d(canvas, rectF3, (l1b) obj);
-                break;
-            case 10:
-                ((zoe) obj2).Y.d(canvas, rectF3, (l1b) obj);
-                break;
-            case 11:
-                e3g e3gVar = (e3g) obj2;
-                pm0.a(new xc0(e3gVar, (byte) 14), canvas, rectF3, e3gVar.w, (FrameLayout) obj);
-                break;
-            default:
-                t3g t3gVar = (t3g) obj2;
-                pm0.a(new xc0(t3gVar, (byte) 15), canvas, rectF3, t3gVar.r, (FrameLayout) obj);
-                break;
+    public static t15 c(n15 n15Var, f25 f25Var, k25 k25Var, View view, int i, int i2, int i3) {
+        t15 t15Var = new t15(f25Var);
+        if (t15Var.y != 4) {
+            t15Var.y = 4;
+            t15Var.w = true;
+            t15Var.x = true;
+            t15Var.invalidateSelf();
+        }
+        t15Var.K = k25Var;
+        t15Var.w = true;
+        t15Var.updateColors();
+        t15Var.invalidateSelf();
+        t15Var.M = (short) 160;
+        k25 k25Var2 = t15Var.K;
+        if (k25Var2 != null) {
+            t15Var.L = eve.q1(0.627451f, k25Var2.b);
+        }
+        t15Var.w = true;
+        t15Var.invalidateSelf();
+        t15Var.H = new u15(i);
+        t15Var.w = true;
+        t15Var.invalidateSelf();
+        t15Var.I = new u15(i2);
+        t15Var.w = true;
+        t15Var.invalidateSelf();
+        t15Var.O = (short) 210;
+        k25 k25Var3 = t15Var.K;
+        if (k25Var3 != null) {
+            t15Var.N = eve.q1(0.8235294f, k25Var3.b);
+        }
+        t15Var.x = true;
+        t15Var.invalidateSelf();
+        t15Var.J = new u15(i3);
+        t15Var.x = true;
+        t15Var.invalidateSelf();
+        n15Var.c.add(new m15(view, t15Var));
+        return t15Var;
+    }
+
+    public static int g(int i) {
+        return Math.max(pm.M(8.0f), pm.M(48.0f) - i);
+    }
+
+    public static int h(int i) {
+        int currentActionBarHeight = a.getCurrentActionBarHeight();
+        return pm.M(7.0f) + ((i + currentActionBarHeight) - ((currentActionBarHeight - pm.M(46.0f)) / 2));
+    }
+
+    public static void i(ViewGroup viewGroup, int i, int i2, int i3, int i4) {
+        int i5 = -g(i);
+        int i6 = (i + i3) - i5;
+        int i7 = -g(i2);
+        pm.A3(viewGroup, 0, i5, 0, i7);
+        viewGroup.setPadding(0, i6, 0, (i2 + i4) - i7);
+    }
+
+    public final t15 b(View view) {
+        return a(this.a, this.l, this.b, view);
+    }
+
+    public final t15 d(View view) {
+        return c(this.a, this.l, this.b, view, pm.M(28.0f), pm.M(40.0f), pm.M(30.0f));
+    }
+
+    public final o25 e() {
+        if (n15.f().a) {
+            return this.j;
+        }
+        return null;
+    }
+
+    public final o25 f() {
+        if (n15.f().a) {
+            return this.i;
+        }
+        return null;
+    }
+
+    public final void j(FrameLayout frameLayout, a89 a89Var, View view, ave aveVar) {
+        this.n = frameLayout;
+        this.o = a89Var;
+        a89Var.setCaptureSectionsDecoratorAllowed(true);
+        this.p = new vh0(a89Var, frameLayout, (byte) 1);
+        this.a.b(a89Var);
+        a89Var.setClipToPadding(false);
+        l(frameLayout, view, aveVar);
+    }
+
+    public final void k(FrameLayout frameLayout, View view, ave aveVar) {
+        this.n = frameLayout;
+        this.o = null;
+        l(frameLayout, view, aveVar);
+    }
+
+    public final void l(FrameLayout frameLayout, View view, ave aveVar) {
+        if (view != null) {
+            pm.F2(view);
+            frameLayout.addView(view, f2i.e(-1, -2, 48));
+            boolean z = view instanceof sja;
+            bn0 bn0Var = this.c;
+            if (z) {
+                sja sjaVar = (sja) view;
+                sjaVar.setExtraHeight(pm.M(6.0f));
+                en0 m = n3h.m(aveVar);
+                sjaVar.d0 = bn0Var;
+                sjaVar.e0 = m;
+                sjaVar.C();
+                sjaVar.E0 = this.e;
+                sjaVar.F0 = this.f;
+                return;
+            }
+            if (view instanceof a) {
+                a aVar = (a) view;
+                aVar.setAddToContainer(false);
+                aVar.setCenterTitleAndGlass(true);
+                aVar.setExtraHeight(pm.M(6.0f));
+                aVar.X0 = true;
+                aVar.U(bn0Var, n3h.m(aveVar), false);
+            }
         }
     }
 }

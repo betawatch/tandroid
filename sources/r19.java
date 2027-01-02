@@ -1,107 +1,21 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class r19 extends u3 implements RandomAccess {
-    public static final r19 d = new r19(new Object[0], 0, false);
-    public Object[] b;
-    public int c;
-
-    public r19(Object[] objArr, int i, boolean z) {
-        this.a = z;
-        this.b = objArr;
-        this.c = i;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final void add(int i, Object obj) {
-        int i2;
-        c();
-        if (i < 0 || i > (i2 = this.c)) {
-            qf6.h(this.c, loa.n(i, "Index:", ", Size:"));
-            return;
-        }
-        Object[] objArr = this.b;
-        if (i2 < objArr.length) {
-            System.arraycopy(objArr, i, objArr, i + 1, i2 - i);
-        } else {
-            Object[] objArr2 = new Object[dd8.f(i2, 3, 2, 1)];
-            System.arraycopy(objArr, 0, objArr2, 0, i);
-            System.arraycopy(this.b, i, objArr2, i + 1, this.c - i);
-            this.b = objArr2;
-        }
-        this.b[i] = obj;
-        this.c++;
-        ((AbstractList) this).modCount++;
-    }
-
-    public final void g(int i) {
-        if (i < 0 || i >= this.c) {
-            qf6.h(this.c, loa.n(i, "Index:", ", Size:"));
-        }
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        g(i);
-        return this.b[i];
-    }
-
-    public final r19 h(int i) {
-        if (i >= this.c) {
-            return new r19(Arrays.copyOf(this.b, i), this.c, true);
-        }
-        h58.d();
-        return null;
-    }
-
-    @Override // u3, java.util.AbstractList, java.util.List
-    public final Object remove(int i) {
-        c();
-        g(i);
-        Object[] objArr = this.b;
-        Object obj = objArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(objArr, i + 1, objArr, i, (r2 - i) - 1);
-        }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return obj;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object set(int i, Object obj) {
-        c();
-        g(i);
-        Object[] objArr = this.b;
-        Object obj2 = objArr[i];
-        objArr[i] = obj;
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c;
-    }
-
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean add(Object obj) {
-        c();
-        int i = this.c;
-        Object[] objArr = this.b;
-        if (i == objArr.length) {
-            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
-            this.b = objArr;
-        }
-        int i2 = this.c;
-        this.c = i2 + 1;
-        objArr[i2] = obj;
-        ((AbstractList) this).modCount++;
-        return true;
-    }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class r19 {
+    public final long[] a = new long[TLObject.FLAG_12];
+    public final boolean[] b = new boolean[TLObject.FLAG_12];
+    public final float[] c = new float[TLObject.FLAG_12];
+    public final float[] d = new float[TLObject.FLAG_12];
+    public final float[] e = new float[TLObject.FLAG_12];
+    public final float[] f = new float[TLObject.FLAG_12];
+    public final float[] g = new float[TLObject.FLAG_12];
+    public final float[] h = new float[TLObject.FLAG_12];
+    public final float[] i = new float[TLObject.FLAG_12];
+    public final float[] j = new float[TLObject.FLAG_12];
+    public final int[] k = new int[TLObject.FLAG_12];
+    public final int[] l = new int[TLObject.FLAG_12];
+    public int m;
 }

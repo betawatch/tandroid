@@ -1,279 +1,254 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.drawable.ColorDrawable;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.graphics.drawable.TransitionDrawable;
+import android.os.SystemClock;
+import android.util.StateSet;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.android.gms.tasks.Tasks;
+import com.google.firebase.messaging.FirebaseMessaging;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.messenger.a;
+import org.telegram.messenger.b;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.Components.RLottieNative;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.Stories.ProfileStoriesView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class xs8 extends e implements ss7 {
-    public final boolean H;
-    public rb9 a;
-    public l86 b;
-    public st c;
-    public j44 d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
-    public int s;
-    public int w;
-    public int x;
-    public final boolean y;
+public final /* synthetic */ class xs8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public xs8() {
-        super(null);
-        this.H = true;
-        this.y = true;
+    public /* synthetic */ xs8(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(ave.p6));
-        hashSet.add(Integer.valueOf(ave.o6));
-        hashSet.add(Integer.valueOf(ave.g6));
-        hashSet.add(Integer.valueOf(ave.A6));
-        hashSet.add(Integer.valueOf(ave.F6));
-        hashSet.add(Integer.valueOf(ave.O7));
-        hashSet.add(Integer.valueOf(ave.N7));
-        hashSet.add(Integer.valueOf(ave.M7));
-        hashSet.add(Integer.valueOf(ave.L7));
-        hashSet.add(Integer.valueOf(ave.K7));
-        hashSet.add(Integer.valueOf(ave.J7));
-        hashSet.add(Integer.valueOf(ave.I7));
-        hashSet.add(Integer.valueOf(ave.D7));
-        hashSet.add(Integer.valueOf(ave.V6));
-        hashSet.add(Integer.valueOf(ave.c6));
-        hashSet.add(Integer.valueOf(ave.n8));
-        hashSet.add(Integer.valueOf(ave.u8));
-        hashSet.add(Integer.valueOf(ave.p8));
-        hashSet.add(Integer.valueOf(ave.m8));
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        poa poaVar = this.simpleActionBar;
-        boolean z = this.H;
-        if (z == 1) {
-            poaVar.setTitle(rf6.M0(2131753635, null));
-        } else if (z == 2) {
-            poaVar.setTitle(rf6.M0(2131750652, null));
-        } else {
-            poaVar.setTitle(rf6.M0(2131747891, null));
-        }
-        this.simpleActionBar.setActionBarMenuOnItemClick(new po8(this, (byte) 5));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        j44 j44Var = new j44(context, null);
-        this.d = j44Var;
-        if (z == 1) {
-            j44Var.setText(rf6.M0(2131747775, null));
-        } else {
-            j44Var.setText(rf6.M0(2131747759, null));
-        }
-        rb9 rb9Var = new rb9(context, null);
-        this.a = rb9Var;
-        rb9Var.z1();
-        this.a.setItemSelectorColorProvider(new ws8(this));
-        this.a.setSectionsDrawBackground(true);
-        this.a.setEmptyView(this.d);
-        rb9 rb9Var2 = this.a;
-        l86 l86Var = new l86(1, false);
-        this.b = l86Var;
-        rb9Var2.setLayoutManager(l86Var);
-        this.a.setVerticalScrollBarEnabled(false);
-        rb9 rb9Var3 = this.a;
-        st stVar = new st((byte) 25, context, (Object) this);
-        this.c = stVar;
-        rb9Var3.setAdapter(stVar);
-        this.a.setVerticalScrollbarPosition(rf6.a0 ? 1 : 2);
-        frameLayout.addView(this.a, g2i.c(-1.0f, -1));
-        frameLayout.addView(this.d, g2i.c(-1.0f, -1));
-        this.a.setOnItemClickListener(new si4(this, (byte) 27));
-        this.a.setOnItemLongClickListener(new ws8(this));
-        if (z == 1) {
-            this.a.setOnScrollListener(new q87(this, (byte) 12));
-            int i = getMessagesController().D0;
-            j44 j44Var2 = this.d;
-            if (i < 0) {
-                j44Var2.b();
-            } else {
-                j44Var2.c();
-            }
-        }
-        f0();
-        return this.fragmentView;
-    }
-
-    @Override // ss7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        rb9 rb9Var;
-        if (i != 2) {
-            if (i == ws7.i0) {
-                this.d.c();
-                f0();
+    /* JADX WARN: Removed duplicated region for block: B:41:0x00ce  */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x00d9  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        FirebaseMessaging firebaseMessaging;
+        Task task;
+        byte b = this.a;
+        boolean z = false;
+        byte b2 = 1;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ProfileActivity profileActivity = ((zs8) obj).b;
+                RectF rectF = ProfileActivity.o7;
+                profileActivity.getMessagesController().w5(profileActivity.h1, 0, true, new bo2(profileActivity, true, b2));
                 return;
-            }
-            return;
-        }
-        int intValue = ((Integer) objArr[0]).intValue();
-        int i3 = gg7.A5;
-        if (((intValue & 2) == 0 && (intValue & 1) == 0) || (rb9Var = this.a) == null) {
-            return;
-        }
-        int childCount = rb9Var.getChildCount();
-        for (int i4 = 0; i4 < childCount; i4++) {
-            View childAt = this.a.getChildAt(i4);
-            if (childAt instanceof nn6) {
-                ((nn6) childAt).d(intValue);
-            }
-        }
-    }
-
-    public final void e0(Long l, View view) {
-        if (getParentActivity() == null) {
-            return;
-        }
-        wx5 K = wx5.K(this, view);
-        K.Z(new ColorDrawable(ave.v0(null, ave.X5, false)));
-        boolean z = this.H;
-        K.l(0, rf6.M0(2131743324, null), new as8(this, l, (byte) 5), z);
-        boolean z2 = !z;
-        K.m(z ? 0 : R.drawable.msg_user_remove, new uj6(this, l), rf6.M0(2131745852, null), z2, true);
-        K.j0 = ws7.T2;
-        K.c0();
-    }
-
-    public final void f0() {
-        this.e = 0;
-        this.f = -1;
-        this.n = -1;
-        this.h = -1;
-        this.x = -1;
-        if (!this.y || getMessagesController().D0 >= 0) {
-            int i = this.e;
-            int i2 = i + 1;
-            this.e = i2;
-            this.f = i;
-            boolean z = this.H;
-            if (!z) {
-                throw null;
-            }
-            this.e = i + 2;
-            this.h = i2;
-            int size = getMessagesController().C0.size();
-            if (size != 0) {
-                if (z) {
-                    int i3 = this.e;
-                    this.e = i3 + 1;
-                    this.n = i3;
+            case 1:
+                ((st8) obj).c();
+                return;
+            case 2:
+                ((gu8) obj).a();
+                return;
+            case 3:
+                ox6 ox6Var = (ox6) obj;
+                ((ArrayList) ox6Var.h).add((fu8) ox6Var.f);
+                ox6Var.b();
+                return;
+            case 4:
+                Runnable[] runnableArr = (Runnable[]) obj;
+                runnableArr[0].run();
+                runnableArr[0] = null;
+                return;
+            case 5:
+                ((vw8) obj).invalidate();
+                return;
+            case 6:
+                ww8 ww8Var = (ww8) obj;
+                if (ww8Var.getParent() instanceof a89) {
+                    ((a89) ww8Var.getParent()).getOnItemClickListener().f(RecyclerView.U(ww8Var), ww8Var);
+                    return;
+                } else {
+                    ww8Var.callOnClick();
+                    return;
                 }
-                int i4 = this.e;
-                this.r = i4;
-                int i5 = i4 + size;
-                this.s = i5;
-                int i6 = i5 + 1;
-                this.e = i6;
-                this.w = i5;
-                if (!z) {
-                    this.e = i5 + 2;
-                    this.x = i6;
+            case 7:
+                ((c3b) obj).f();
+                return;
+            case 8:
+                int i = ProfileStoriesView.w0;
+                pm.c4((ProfileStoriesView) obj);
+                return;
+            case 9:
+                try {
+                    ry8 ry8Var = ((qy8) obj).b;
+                    if (ry8Var.getParent() instanceof ViewGroup) {
+                        ((ViewGroup) ry8Var.getParent()).removeView(ry8Var);
+                    }
+                    ry8Var.U.run();
+                    return;
+                } catch (Exception e) {
+                    xc4.g(e, true);
+                    return;
                 }
-            } else {
-                this.n = -1;
-                this.r = -1;
-                this.s = -1;
-                this.w = -1;
-                this.x = -1;
-            }
+            case 10:
+                yy8 yy8Var = (yy8) obj;
+                yy8Var.a = true;
+                int i2 = yhf.w0;
+                int i3 = 0;
+                boolean z2 = false;
+                while (true) {
+                    ArrayList arrayList = yda.v1;
+                    if (i3 >= arrayList.size()) {
+                        if (z2) {
+                            return;
+                        }
+                        yy8Var.a = false;
+                        yy8Var.a();
+                        return;
+                    }
+                    xda xdaVar = (xda) arrayList.get(i3);
+                    if (!xdaVar.c && SystemClock.elapsedRealtime() - xdaVar.e >= 120000) {
+                        xdaVar.c = true;
+                        ConnectionsManager.getInstance(i2).checkProxy(xdaVar.a, new vy8(xdaVar, b2));
+                        z2 = true;
+                    }
+                    i3++;
+                }
+                break;
+            case 11:
+                b bVar = (b) obj;
+                try {
+                    yda.h = SystemClock.elapsedRealtime();
+                    xi4.f(a.b);
+                    synchronized (FirebaseMessaging.class) {
+                        firebaseMessaging = FirebaseMessaging.getInstance(xi4.c());
+                    }
+                    if (firebaseMessaging.d.s()) {
+                        task = Tasks.forException(new IllegalStateException("API disabled. Please use {@link #register()} instead or enable this API by removing {@code <meta-data android:name=\"firebase_messaging_installation_id_enabled\" android:value=\"true\" />} from your app's manifest."));
+                    } else {
+                        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+                        firebaseMessaging.g.execute(new of4(firebaseMessaging, taskCompletionSource, (byte) 13));
+                        task = taskCompletionSource.getTask();
+                    }
+                    task.addOnCompleteListener(new r28(bVar, (byte) 19));
+                    return;
+                } catch (Throwable th) {
+                    xc4.g(th, true);
+                    return;
+                }
+            case 12:
+                ((mv0) obj).a(Boolean.FALSE);
+                return;
+            case 13:
+                jq7.f(((p29) obj).a).k(jq7.H1, new Object[0]);
+                return;
+            case 14:
+                ((RLottieNative) obj).d();
+                return;
+            case 15:
+                o59 o59Var = (o59) obj;
+                o59Var.B0 = null;
+                o59Var.g();
+                n59 n59Var = o59Var.k0;
+                if (n59Var != null) {
+                    n59Var.D0();
+                    return;
+                }
+                return;
+            case 16:
+                ((l59) obj).L.a.setVisibility(4);
+                return;
+            case 17:
+                ((r69) obj).c.j3.O(true);
+                return;
+            case 18:
+                ((q69) obj).a();
+                return;
+            case 19:
+                u69 u69Var = (u69) ((dz0) obj).q;
+                u69Var.U = System.currentTimeMillis();
+                u69Var.V = 0L;
+                u69Var.v0 = true;
+                ((f8b) u69Var.a).a.N0.a(0L, true);
+                u69Var.invalidate();
+                return;
+            case 20:
+                ((xw1) obj).a();
+                return;
+            case 21:
+                w69 w69Var = (w69) obj;
+                aof aofVar = w69Var.n;
+                if (aofVar != null) {
+                    boolean c0 = aofVar.c0();
+                    float S = w69Var.n.S() / w69Var.n.U();
+                    float f = w69Var.s;
+                    if (S < f) {
+                        w69Var.n.p0((long) (f * r1.U()), false);
+                    } else if (S > w69Var.w || (w69Var.g0 && !c0 && w69Var.x && w69Var.n.S() >= w69Var.n.U() - 50)) {
+                        w69Var.setPlaying(false);
+                        if (z) {
+                            pm.i3(w69Var.y, 16L);
+                        }
+                        if (w69Var.g0) {
+                            w69Var.i(true);
+                        }
+                    }
+                    z = c0;
+                    if (z) {
+                    }
+                    if (w69Var.g0) {
+                    }
+                }
+                w69Var.invalidate();
+                return;
+            case 22:
+                a89 a89Var = (a89) obj;
+                a89Var.X1 = null;
+                a89Var.W1 = null;
+                km9 km9Var = a89Var.F1;
+                if (km9Var != null) {
+                    Drawable current = km9Var.getCurrent();
+                    if (current instanceof TransitionDrawable) {
+                        ((TransitionDrawable) current).resetTransition();
+                    }
+                }
+                km9 km9Var2 = a89Var.F1;
+                if (km9Var2 == null || !km9Var2.isStateful()) {
+                    return;
+                }
+                a89Var.F1.setState(StateSet.NOTHING);
+                return;
+            case 23:
+                ((hb9) ((ci6) obj).b).H.a.L();
+                return;
+            case 24:
+                ((zd9) obj).y0();
+                return;
+            case 25:
+                ((qz4) obj).a(new oxa());
+                return;
+            case 26:
+                ((pd9) obj).d.a(Boolean.TRUE);
+                return;
+            case 27:
+                xjf xjfVar = ((xjf[]) obj)[0];
+                if (xjfVar != null) {
+                    xjfVar.a(Boolean.FALSE);
+                    return;
+                }
+                return;
+            case 28:
+                pm.J3(((if9) obj).Y1.d);
+                return;
+            default:
+                ((of9) obj).invalidate();
+                return;
         }
-        st stVar = this.c;
-        if (stVar != null) {
-            stVar.f();
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final rb9 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final ArrayList getThemeDescriptions() {
-        ArrayList arrayList = new ArrayList();
-        ra2 ra2Var = new ra2(this, (byte) 6);
-        arrayList.add(new dwe(this.a, 16, new Class[]{nn6.class, kn6.class, xi5.class}, (Paint) null, (Drawable[]) null, (cwe) null, ave.X5));
-        arrayList.add(new dwe(this.d, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (cwe) null, ave.W6));
-        arrayList.add(new dwe(this.d, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (cwe) null, ave.b6));
-        arrayList.add(new dwe(this.a, 0, new Class[]{nn6.class}, new String[]{"statusColor"}, (Drawable[]) null, ra2Var, ave.s6));
-        arrayList.add(new dwe(this.a, 0, new Class[]{nn6.class}, new String[]{"statusOnlineColor"}, (Drawable[]) null, ra2Var, ave.h6));
-        return arrayList;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        super.onFragmentCreate();
-        ws7.f(this.currentAccount).b(this, 2);
-        if (this.H) {
-            ws7.f(this.currentAccount).b(this, ws7.i0);
-        }
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        ws7.f(this.currentAccount).n(this, 2);
-        if (this.H) {
-            ws7.f(this.currentAccount).n(this, ws7.i0);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onResume() {
-        super.onResume();
-        st stVar = this.c;
-        if (stVar != null) {
-            stVar.f();
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onThemeColorsChanged() {
-        try {
-            j44 j44Var = this.d;
-            if (j44Var != null) {
-                j44Var.setProgressBarColor(ave.v0(null, ave.b6, false));
-            }
-        } catch (Exception e) {
-            qe4.g(e, true);
-        }
-        try {
-            super.onThemeColorsChanged();
-        } catch (Exception e2) {
-            qe4.g(e2, true);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
     }
 }

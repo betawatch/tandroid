@@ -1,17 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class h70 implements lw7 {
+public final class h70 implements vt7 {
     public static final h70 a = new h70();
-    public static final hd4 b = hd4.c("clearBlob");
-    public static final hd4 c = hd4.c("encryptedBlob");
+    public static final ob4 b = ob4.c("originAssociatedProductId");
 
-    @Override // u44
+    @Override // c34
     public final void a(Object obj, Object obj2) {
-        s84 s84Var = (s84) obj;
-        mw7 mw7Var = (mw7) obj2;
-        mw7Var.a(b, ((qb0) s84Var).a);
-        mw7Var.a(c, ((qb0) s84Var).b);
+        ((wt7) obj2).a(b, ((qb0) ((z74) obj)).a);
     }
 }

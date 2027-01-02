@@ -1,106 +1,101 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.Components.Crop.CropAreaView;
+import android.media.MediaExtractor;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.camera.Size;
+import org.telegram.ui.Components.AnimatedFileNative;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cf8 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PhotoViewer b;
+public final class cf8 implements Runnable {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ PhotoViewer d;
 
-    public /* synthetic */ cf8(PhotoViewer photoViewer, byte b) {
-        this.a = b;
-        this.b = photoViewer;
+    public cf8(PhotoViewer photoViewer, String str, long j, int i) {
+        this.d = photoViewer;
+        this.a = str;
+        this.b = j;
+        this.c = i;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.m9;
-                photoViewer.l3.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                Drawable[] drawableArr2 = PhotoViewer.m9;
-                CropAreaView cropAreaView = photoViewer.G1.b.a;
-                float V1 = pm.V1(photoViewer.c6, photoViewer.g6, photoViewer.n6);
-                float V12 = pm.V1(photoViewer.Z5, photoViewer.e6, photoViewer.n6);
-                float V13 = pm.V1(photoViewer.a6, photoViewer.f6, photoViewer.n6);
-                cropAreaView.r0 = 0.0f;
-                cropAreaView.s0 = V1;
-                cropAreaView.t0 = V12;
-                cropAreaView.u0 = V13;
-                cropAreaView.invalidate();
-                break;
-            case 2:
-                Drawable[] drawableArr3 = PhotoViewer.m9;
-                photoViewer.P1.p0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 3:
-                Drawable[] drawableArr4 = PhotoViewer.m9;
-                photoViewer.P1.setOffsetTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 4:
-                Drawable[] drawableArr5 = PhotoViewer.m9;
-                photoViewer.E2();
-                break;
-            case 5:
-                Drawable[] drawableArr6 = PhotoViewer.m9;
-                photoViewer.o6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
-            case 6:
-                Drawable[] drawableArr7 = PhotoViewer.m9;
-                oh8 oh8Var = photoViewer.P1;
-                if (oh8Var != null) {
-                    oh8Var.H0.invalidate();
-                    break;
+    @Override // java.lang.Runnable
+    public final void run() {
+        if (this.d.L8 == this) {
+            int B = MediaController.B(this.a);
+            int[] iArr = new int[11];
+            AnimatedFileNative.d(this.a, iArr, this.b);
+            boolean z = false;
+            this.d.y8 = (iArr[0] == 0 || ((iArr[10] != 0) && iArr[9] == 0)) ? false : true;
+            PhotoViewer photoViewer = this.d;
+            if (B == -1) {
+                B = iArr[3];
+            }
+            photoViewer.u8 = B;
+            photoViewer.v8 = B;
+            if (this.d.y8) {
+                PhotoViewer photoViewer2 = this.d;
+                int i = iArr[1];
+                photoViewer2.q8 = i;
+                photoViewer2.s8 = i;
+                PhotoViewer photoViewer3 = this.d;
+                int i2 = iArr[2];
+                photoViewer3.r8 = i2;
+                photoViewer3.t8 = i2;
+                PhotoViewer photoViewer4 = this.d;
+                int max = Math.max(photoViewer4.q8, this.d.r8);
+                if (max > 1280) {
+                    photoViewer4.n8 = 4;
+                } else if (max > 854) {
+                    photoViewer4.n8 = 3;
+                } else if (max > 640) {
+                    photoViewer4.n8 = 2;
+                } else {
+                    photoViewer4.n8 = 1;
                 }
-                break;
-            case 7:
-                Drawable[] drawableArr8 = PhotoViewer.m9;
-                photoViewer.P1.p0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 8:
-                Drawable[] drawableArr9 = PhotoViewer.m9;
-                photoViewer.P1.setOffsetTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 9:
-                Drawable[] drawableArr10 = PhotoViewer.m9;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer.b6 = floatValue;
-                oh8 oh8Var2 = photoViewer.P1;
-                if (oh8Var2 != null && Math.abs(floatValue - oh8Var2.C1) > 0.1f) {
-                    oh8Var2.C1 = floatValue;
-                    oh8Var2.r0(oh8Var2.m0, oh8Var2.n0, oh8Var2.o0, oh8Var2.r0, oh8Var2.s0);
+                PhotoViewer photoViewer5 = this.d;
+                int i3 = this.c;
+                if (i3 == -1) {
+                    i3 = photoViewer5.F1();
                 }
-                photoViewer.i0.invalidate();
-                break;
-            case 10:
-                Drawable[] drawableArr11 = PhotoViewer.m9;
-                photoViewer.o6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer.H0();
-                break;
-            case 11:
-                Drawable[] drawableArr12 = PhotoViewer.m9;
-                photoViewer.o6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
-            case 12:
-                Drawable[] drawableArr13 = PhotoViewer.m9;
-                photoViewer.o6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
-            case 13:
-                Drawable[] drawableArr14 = PhotoViewer.m9;
-                photoViewer.a1[0].e(1, ((Float) valueAnimator.getAnimatedValue()).floatValue(), false);
-                break;
-            default:
-                Drawable[] drawableArr15 = PhotoViewer.m9;
-                photoViewer.o6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
+                photoViewer5.m8 = i3;
+                PhotoViewer photoViewer6 = this.d;
+                if (photoViewer6.u8 != 0 && photoViewer6.g2 != 1) {
+                    Size h = photoViewer6.h();
+                    if (h.getWidth() == photoViewer6.q8 && h.getHeight() == photoViewer6.r8) {
+                        MediaController.q(h.getWidth(), h.getHeight(), photoViewer6.v8, false);
+                    } else {
+                        MediaController.q(h.getWidth(), h.getHeight(), MediaController.O(photoViewer6.r8, photoViewer6.q8, photoViewer6.v8, h.getHeight(), h.getWidth()), false);
+                    }
+                }
+                PhotoViewer photoViewer7 = this.d;
+                String str = this.a;
+                MediaExtractor mediaExtractor = new MediaExtractor();
+                try {
+                    try {
+                        mediaExtractor.setDataSource(str);
+                        int r = MediaController.r(mediaExtractor, false);
+                        if (r >= 0) {
+                            if (mediaExtractor.getTrackFormat(r).getString("mime").equals("video/avc")) {
+                                z = true;
+                            }
+                        }
+                    } catch (Exception e) {
+                        xc4.g(e, true);
+                    }
+                    mediaExtractor.release();
+                    photoViewer7.z8 = z;
+                } catch (Throwable th) {
+                    mediaExtractor.release();
+                    throw th;
+                }
+            }
+            if (this.d.L8 != this) {
+                return;
+            }
+            pm.h3(new uv7(this, this, iArr, (byte) 19));
         }
     }
 }

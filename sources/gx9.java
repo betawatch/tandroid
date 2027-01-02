@@ -1,40 +1,61 @@
 // default package
 
 import android.app.Activity;
-import android.graphics.Canvas;
-import org.telegram.ui.SaveToGallerySettingsActivity;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class gx9 extends xo {
-    public boolean s;
-    public final un w;
-    public final /* synthetic */ SaveToGallerySettingsActivity x;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class gx9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jx9 b;
+    public final /* synthetic */ Activity c;
+    public final /* synthetic */ bf d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gx9(SaveToGallerySettingsActivity saveToGallerySettingsActivity, Activity activity) {
-        super(activity, true, true, false);
-        this.x = saveToGallerySettingsActivity;
-        this.w = new un(this);
-        getDrawable().K = true;
+    public /* synthetic */ gx9(jx9 jx9Var, Activity activity, bf bfVar, byte b) {
+        this.a = b;
+        this.b = jx9Var;
+        this.c = activity;
+        this.d = bfVar;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float f = this.s ? 1.0f : 0.0f;
-        un unVar = this.w;
-        unVar.f(false, f);
-        int i = ave.s6;
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.x;
-        setTextColor(en2.f(unVar.c, saveToGallerySettingsActivity.getThemedColor(i), saveToGallerySettingsActivity.getThemedColor(ave.h6)));
-        super.dispatchDraw(canvas);
-    }
-
-    public final void e(boolean z, boolean z2) {
-        if (this.s != z) {
-            this.s = z;
-            this.w.f(z2, z ? 1.0f : 0.0f);
-            invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        bf bfVar = this.d;
+        Activity activity = this.c;
+        jx9 jx9Var = this.b;
+        switch (b) {
+            case 0:
+                jx9Var.n = false;
+                if (!activity.isFinishing()) {
+                    try {
+                        bfVar.dismiss();
+                        break;
+                    } catch (Exception e) {
+                        xc4.g(e, true);
+                        return;
+                    }
+                }
+                break;
+            default:
+                if (!activity.isFinishing()) {
+                    jx9Var.n = false;
+                    try {
+                        bfVar.dismiss();
+                    } catch (Exception e2) {
+                        xc4.g(e2, true);
+                    }
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
+                    String M0 = md6.M0(R.string.AppName, null);
+                    bf bfVar2 = alertDialog$Builder.a;
+                    bfVar2.V = M0;
+                    bfVar2.X = md6.M0(2131751673, null);
+                    alertDialog$Builder.j(md6.M0(2131747363, null), null);
+                    alertDialog$Builder.o().setCanceledOnTouchOutside(true);
+                    break;
+                }
+                break;
         }
     }
 }

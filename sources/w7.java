@@ -2,9 +2,9 @@
 
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class w7 extends cn4 {
+public final class w7 extends il4 {
     public final /* synthetic */ byte e;
     public final /* synthetic */ ViewGroup f;
 
@@ -15,26 +15,26 @@ public final class w7 extends cn4 {
         this.f = viewGroup;
     }
 
-    @Override // t2a
+    @Override // jy9
     public final CharSequence d() {
         byte b = this.e;
         ViewGroup viewGroup = this.f;
         switch (b) {
             case 0:
-                return dsa.a(((x7) viewGroup).getSpeed()) + "x  " + rf6.M0(2131754754, null);
+                return hna.a(((x7) viewGroup).getSpeed()) + "x  " + md6.M0(2131754754, null);
             case 1:
             default:
                 return super.d();
             case 2:
-                u2a u2aVar = ((v2a) viewGroup).y;
-                if (u2aVar != null) {
-                    return u2aVar.getContentDescription();
+                ky9 ky9Var = ((ly9) viewGroup).y;
+                if (ky9Var != null) {
+                    return ky9Var.getContentDescription();
                 }
                 return null;
         }
     }
 
-    @Override // cn4
+    @Override // il4
     public final float h() {
         switch (this.e) {
             case 0:
@@ -43,15 +43,15 @@ public final class w7 extends cn4 {
             default:
                 return super.h();
             case 2:
-                int h0 = ((v2a) this.f).y.h0();
-                if (h0 > 0) {
-                    return 1.0f / h0;
+                int G0 = ((ly9) this.f).y.G0();
+                if (G0 > 0) {
+                    return 1.0f / G0;
                 }
                 return 0.05f;
         }
     }
 
-    @Override // cn4
+    @Override // il4
     public final float i() {
         switch (this.e) {
             case 0:
@@ -61,7 +61,7 @@ public final class w7 extends cn4 {
         }
     }
 
-    @Override // cn4
+    @Override // il4
     public final float j() {
         switch (this.e) {
             case 0:
@@ -71,7 +71,7 @@ public final class w7 extends cn4 {
         }
     }
 
-    @Override // cn4
+    @Override // il4
     public final float k() {
         float f;
         int i;
@@ -82,34 +82,34 @@ public final class w7 extends cn4 {
             case 0:
                 return ((x7) viewGroup).getSpeed();
             case 1:
-                hc2 hc2Var = (hc2) viewGroup;
-                wb2 wb2Var = hc2Var.J4;
-                if (hc2Var.W5.W3()) {
-                    f = wb2Var.b;
-                    i = wb2Var.f;
-                    i2 = r2a.E;
+                nb2 nb2Var = (nb2) viewGroup;
+                cb2 cb2Var = nb2Var.J4;
+                if (nb2Var.W5.W3()) {
+                    f = cb2Var.b;
+                    i = cb2Var.f;
+                    i2 = hy9.E;
                 } else {
-                    if (!z77.f5(hc2Var.W5.k)) {
-                        if (hc2Var.W5.u4()) {
-                            return hc2Var.W5.b0;
+                    if (!n57.f5(nb2Var.W5.k)) {
+                        if (nb2Var.W5.u4()) {
+                            return nb2Var.W5.b0;
                         }
                         return 0.0f;
                     }
-                    if (hc2Var.I4) {
-                        y2a y2aVar = hc2Var.K4;
-                        return y2aVar.a / y2aVar.g;
+                    if (nb2Var.I4) {
+                        oy9 oy9Var = nb2Var.K4;
+                        return oy9Var.a / oy9Var.g;
                     }
-                    f = wb2Var.b;
-                    i = wb2Var.f;
-                    i2 = r2a.E;
+                    f = cb2Var.b;
+                    i = cb2Var.f;
+                    i2 = hy9.E;
                 }
                 return f / (i - i2);
             default:
-                return ((v2a) viewGroup).getProgress();
+                return ((ly9) viewGroup).getProgress();
         }
     }
 
-    @Override // cn4
+    @Override // il4
     public final void l(float f) {
         byte b = this.e;
         ViewGroup viewGroup = this.f;
@@ -118,44 +118,44 @@ public final class w7 extends cn4 {
                 ((x7) viewGroup).e(true, f);
                 break;
             case 1:
-                hc2 hc2Var = (hc2) viewGroup;
-                y2a y2aVar = hc2Var.K4;
-                wb2 wb2Var = hc2Var.J4;
-                if (hc2Var.W5.W3()) {
-                    wb2Var.g(f);
-                } else if (z77.f5(hc2Var.W5.k)) {
-                    if (hc2Var.I4) {
-                        y2aVar.g(false, f);
+                nb2 nb2Var = (nb2) viewGroup;
+                oy9 oy9Var = nb2Var.K4;
+                cb2 cb2Var = nb2Var.J4;
+                if (nb2Var.W5.W3()) {
+                    cb2Var.g(f);
+                } else if (n57.f5(nb2Var.W5.k)) {
+                    if (nb2Var.I4) {
+                        oy9Var.g(false, f);
                     } else {
-                        wb2Var.g(f);
+                        cb2Var.g(f);
                     }
-                } else if (hc2Var.W5.u4()) {
-                    if (hc2Var.I4) {
-                        if (y2aVar != null) {
-                            y2aVar.g(false, f);
+                } else if (nb2Var.W5.u4()) {
+                    if (nb2Var.I4) {
+                        if (oy9Var != null) {
+                            oy9Var.g(false, f);
                         }
-                    } else if (wb2Var != null) {
-                        wb2Var.g(f);
+                    } else if (cb2Var != null) {
+                        cb2Var.g(f);
                     }
-                    hc2Var.W5.b0 = f;
+                    nb2Var.W5.b0 = f;
                 }
-                hc2Var.g(f);
-                hc2Var.invalidate();
+                nb2Var.e(f);
+                nb2Var.invalidate();
                 break;
             default:
-                v2a v2aVar = (v2a) viewGroup;
-                v2aVar.x = true;
-                v2aVar.setProgress(f);
-                v2aVar.f(true, f);
-                v2aVar.x = false;
+                ly9 ly9Var = (ly9) viewGroup;
+                ly9Var.x = true;
+                ly9Var.setProgress(f);
+                ly9Var.f(true, f);
+                ly9Var.x = false;
                 break;
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w7(v2a v2aVar, boolean z) {
+    public w7(ly9 ly9Var, boolean z) {
         super(z);
         this.e = (byte) 2;
-        this.f = v2aVar;
+        this.f = ly9Var;
     }
 }

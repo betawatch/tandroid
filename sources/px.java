@@ -10,87 +10,87 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class px implements hi8 {
-    public final tcd a;
+public final class px implements nf8 {
+    public final xcd a;
     public final List b;
     public final /* synthetic */ l c;
 
-    public px(l lVar, tcd tcdVar, List list) {
+    public px(l lVar, xcd xcdVar, List list) {
         this.c = lVar;
-        this.a = tcdVar;
+        this.a = xcdVar;
         this.b = list;
     }
 
-    @Override // hi8
+    @Override // nf8
     public final boolean a(int i) {
-        return i < this.b.size() && i >= 0 && hy.g(this.a, get(i));
+        return i < this.b.size() && i >= 0 && gy.g(this.a, get(i));
     }
 
-    @Override // hi8
+    @Override // nf8
     public final File b(int i) {
-        TLRPC.Document b;
-        TLRPC.PhotoSize y;
+        dsb b;
+        qnc y;
         if (i < this.b.size() && i >= 0) {
-            wjc wjcVar = get(i);
-            boolean z = wjcVar instanceof jlc;
-            tcd tcdVar = this.a;
+            oic oicVar = get(i);
+            boolean z = oicVar instanceof bkc;
+            xcd xcdVar = this.a;
             if (z) {
-                TLRPC.Photo f = hy.f(tcdVar, ((jlc) wjcVar).photo_id);
-                if (f != null && (y = le4.y(f.sizes, pm.b1(false), false, null, false)) != null) {
-                    return hy.c(y);
+                TLRPC.Photo f = gy.f(xcdVar, ((bkc) oicVar).photo_id);
+                if (f != null && (y = sc4.y(f.sizes, pm.b1(false), false, null, false)) != null) {
+                    return gy.c(y);
                 }
-            } else if ((wjcVar instanceof wlc) && (b = hy.b(tcdVar, ((wlc) wjcVar).video_id)) != null) {
-                return hy.c(b);
+            } else if ((oicVar instanceof okc) && (b = gy.b(xcdVar, ((okc) oicVar).video_id)) != null) {
+                return gy.c(b);
             }
         }
         return null;
     }
 
-    @Override // hi8
+    @Override // nf8
     public final String c(int i) {
         TLObject d = d(i);
         if (d instanceof TLRPC.Photo) {
-            d = le4.y(((TLRPC.Photo) d).sizes, pm.b1(false), false, null, false);
+            d = sc4.y(((TLRPC.Photo) d).sizes, pm.b1(false), false, null, false);
         }
-        return le4.t(null, d);
+        return sc4.t(null, d);
     }
 
-    @Override // hi8
+    @Override // nf8
     public final TLObject d(int i) {
         if (i < this.b.size() && i >= 0) {
-            wjc wjcVar = get(i);
-            boolean z = wjcVar instanceof jlc;
-            tcd tcdVar = this.a;
+            oic oicVar = get(i);
+            boolean z = oicVar instanceof bkc;
+            xcd xcdVar = this.a;
             if (z) {
-                return hy.f(tcdVar, ((jlc) wjcVar).photo_id);
+                return gy.f(xcdVar, ((bkc) oicVar).photo_id);
             }
-            if (wjcVar instanceof wlc) {
-                return hy.b(tcdVar, ((wlc) wjcVar).video_id);
+            if (oicVar instanceof okc) {
+                return gy.b(xcdVar, ((okc) oicVar).video_id);
             }
         }
         return null;
     }
 
-    @Override // hi8
+    @Override // nf8
     public final boolean e(int i) {
-        if (i < this.b.size() && i >= 0 && !hy.g(this.a, get(i))) {
-            iy iyVar = this.c.y0[0].c;
-            wjc wjcVar = get(i);
-            iyVar.getClass();
-            if (iy.I(wjcVar) == 5) {
+        if (i < this.b.size() && i >= 0 && !gy.g(this.a, get(i))) {
+            hy hyVar = this.c.y0[0].c;
+            oic oicVar = get(i);
+            hyVar.getClass();
+            if (hy.I(oicVar) == 5) {
                 return true;
             }
         }
         return false;
     }
 
-    @Override // hi8
-    public final TLRPC.PhotoSize f(TLObject tLObject, int[] iArr) {
-        TLRPC.PhotoSize y;
+    @Override // nf8
+    public final qnc f(TLObject tLObject, int[] iArr) {
+        qnc y;
         if (!(tLObject instanceof TLRPC.Photo)) {
-            if (!(tLObject instanceof TLRPC.Document) || (y = le4.y(((TLRPC.Document) tLObject).thumbs, 90, false, null, false)) == null) {
+            if (!(tLObject instanceof dsb) || (y = sc4.y(((dsb) tLObject).thumbs, 90, false, null, false)) == null) {
                 return null;
             }
             int i = y.size;
@@ -100,7 +100,7 @@ public final class px implements hi8 {
             }
             return y;
         }
-        TLRPC.PhotoSize y2 = le4.y(((TLRPC.Photo) tLObject).sizes, pm.b1(false), false, null, false);
+        qnc y2 = sc4.y(((TLRPC.Photo) tLObject).sizes, pm.b1(false), false, null, false);
         if (y2 == null) {
             iArr[0] = -1;
             return null;
@@ -113,30 +113,30 @@ public final class px implements hi8 {
         return y2;
     }
 
-    @Override // hi8
+    @Override // nf8
     public final Object g() {
         return this.a;
     }
 
-    @Override // hi8
-    public final wjc get(int i) {
-        return (wjc) this.b.get(i);
+    @Override // nf8
+    public final oic get(int i) {
+        return (oic) this.b.get(i);
     }
 
-    @Override // hi8
+    @Override // nf8
     public final List getAll() {
         return this.b;
     }
 
-    @Override // hi8
-    public final void h(wjc wjcVar) {
+    @Override // nf8
+    public final void h(oic oicVar) {
         l lVar = this.c;
         int childCount = lVar.y0[0].b.getChildCount();
         for (int i = 0; i < childCount; i++) {
             View childAt = lVar.y0[0].b.getChildAt(i);
             if (childAt instanceof vw) {
                 vw vwVar = (vw) childAt;
-                int indexOf = vwVar.e.items.indexOf(wjcVar);
+                int indexOf = vwVar.e.items.indexOf(oicVar);
                 if (indexOf != -1) {
                     vwVar.b.x(indexOf, false);
                     return;
@@ -148,16 +148,16 @@ public final class px implements hi8 {
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Removed duplicated region for block: B:20:0x0088 A[RETURN] */
     /* JADX WARN: Removed duplicated region for block: B:7:0x002b  */
-    @Override // hi8
+    @Override // nf8
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final CharSequence i(int i) {
         SpannableStringBuilder spannableStringBuilder;
-        wjc wjcVar = get(i);
+        oic oicVar = get(i);
         Object[] objArr = 0;
-        if (wjcVar instanceof jlc) {
-            String str = ((jlc) wjcVar).url;
+        if (oicVar instanceof bkc) {
+            String str = ((bkc) oicVar).url;
             if (!TextUtils.isEmpty(str)) {
                 spannableStringBuilder = new SpannableStringBuilder(str);
                 spannableStringBuilder.setSpan(new ox(this, str, objArr == true ? 1 : 0), 0, str.length(), 34);
@@ -166,17 +166,17 @@ public final class px implements hi8 {
                 }
                 l lVar = this.c;
                 lVar.getClass();
-                urc t = l.t(2, wjcVar);
-                CharSequence z = l.z(lVar, this.a, null, t, t, wjcVar, -pm.M(100.0f));
+                qrc t = l.t(2, oicVar);
+                CharSequence z = l.z(lVar, this.a, null, t, t, oicVar, -pm.M(100.0f));
                 if (!(z instanceof Spannable)) {
                     return z;
                 }
                 Spannable spannable = (Spannable) z;
-                ose[] oseVarArr = (ose[]) spannable.getSpans(0, z.length(), ose.class);
+                tse[] tseVarArr = (tse[]) spannable.getSpans(0, z.length(), tse.class);
                 SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(z.toString());
-                if (oseVarArr != null && oseVarArr.length > 0) {
-                    for (int i2 = 0; i2 < oseVarArr.length; i2++) {
-                        spannableStringBuilder2.setSpan(new ox(this, oseVarArr[i2].b, (byte) 1), spannable.getSpanStart(oseVarArr[i2]), spannable.getSpanEnd(oseVarArr[i2]), 33);
+                if (tseVarArr != null && tseVarArr.length > 0) {
+                    for (int i2 = 0; i2 < tseVarArr.length; i2++) {
+                        spannableStringBuilder2.setSpan(new ox(this, tseVarArr[i2].b, (byte) 1), spannable.getSpanStart(tseVarArr[i2]), spannable.getSpanEnd(tseVarArr[i2]), 33);
                     }
                 }
                 return spannableStringBuilder2;
@@ -187,7 +187,7 @@ public final class px implements hi8 {
         }
     }
 
-    @Override // hi8
+    @Override // nf8
     public final int j() {
         return this.b.size();
     }

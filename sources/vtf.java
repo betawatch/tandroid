@@ -1,92 +1,42 @@
 // default package
 
 import android.app.Activity;
-import android.content.Intent;
-import android.net.Uri;
-import com.google.android.gms.tasks.OnSuccessListener;
-import java.io.File;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.Wallet.c;
-import org.telegram.utils.twidget.w;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class vtf implements te, OnSuccessListener, s9g {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class vtf extends ox5 {
+    public final /* synthetic */ w8d l1;
+    public final /* synthetic */ jlb m1;
+    public final /* synthetic */ String n1;
+    public final /* synthetic */ r2c o1;
+    public final /* synthetic */ boolean p1;
+    public final /* synthetic */ boolean q1;
+    public final /* synthetic */ boolean r1;
+    public final /* synthetic */ Activity s1;
+    public final /* synthetic */ e t1;
+    public final /* synthetic */ l5 u1;
+    public final /* synthetic */ boolean v1;
 
-    public /* synthetic */ vtf(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vtf(Context context, jlb jlbVar, w8d w8dVar, jlb jlbVar2, String str, r2c r2cVar, boolean z, boolean z2, boolean z3, Activity activity, e eVar, l5 l5Var, boolean z4) {
+        super(context, jlbVar);
+        this.l1 = w8dVar;
+        this.m1 = jlbVar2;
+        this.n1 = str;
+        this.o1 = r2cVar;
+        this.p1 = z;
+        this.q1 = z2;
+        this.r1 = z3;
+        this.s1 = activity;
+        this.t1 = eVar;
+        this.u1 = l5Var;
+        this.v1 = z4;
     }
 
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        hm2 hm2Var = (hm2) this.b;
-        k61 k61Var = (k61) this.c;
-        qe4.b("wear-auth: /token delivered to " + ((String) hm2Var.e));
-        k61Var.setLoading(false);
-        s5g.d = null;
-        sy0 sy0Var = s5g.c;
-        if (sy0Var != null) {
-            sy0Var.dismiss();
-            s5g.c = null;
-        }
-    }
-
-    @Override // te
-    public final void q(bf bfVar, int i) {
-        byte b = this.a;
-        byte b2 = 1;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                Activity activity = (Activity) obj2;
-                Intent intent = new Intent(activity, (Class<?>) LaunchActivity.class);
-                intent.setAction("android.intent.action.SEND");
-                intent.putExtra("android.intent.extra.STREAM", Uri.fromFile((File) obj));
-                activity.startActivity(intent);
-                break;
-            case 1:
-                bfVar.dismiss();
-                c2g c2gVar = new c2g();
-                c2gVar.r = !((Boolean) obj).booleanValue();
-                ((j2g) obj2).presentFragment(c2gVar);
-                break;
-            case 2:
-                ((psf) obj2).run();
-                ((sy0) obj).dismiss();
-                break;
-            case 3:
-                c cVar = (c) obj;
-                t11 h = bfVar.h(i, true, true);
-                h.d();
-                g2g g2gVar = new g2g((j2g) obj2, h, b2);
-                c.V("disableBackupWithoutUpdatingPhrase");
-                cVar.H0(new db1((Object) cVar, (Object) new i75(cVar, g2gVar, (byte) 1), true, false, (byte) 3));
-                break;
-            default:
-                j4h.r((Activity) obj2, Uri.parse((String) obj), true, false);
-                break;
-        }
-    }
-
-    @Override // s9g
-    public final Object run() {
-        w wVar = (w) this.b;
-        byte[] bArr = (byte[]) this.c;
-        synchronized (wVar) {
-            if (bArr != null) {
-                if (wVar.d.size() + bArr.length <= 16777216) {
-                    wVar.d.write(bArr, 0, bArr.length);
-                }
-            }
-            wVar.d.reset();
-            throw new IllegalStateException("Widget engine: argument too large");
-        }
-        return null;
+    @Override // ox5
+    public final void z0() {
+        efi.b(this.l1, this.m1, this.n1, this.o1, false, this.p1, this.q1, this.r1, this.s1, this.t1, this.u1, false, true, this.v1);
     }
 }

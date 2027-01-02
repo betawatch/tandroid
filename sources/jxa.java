@@ -1,39 +1,29 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class jxa extends gxa {
-    public final boolean c;
-    public final ImageReceiver d;
+public final /* synthetic */ class jxa implements Runnable {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
 
-    public jxa(View view, vwc vwcVar) {
-        this.a = vwcVar.name;
-        this.b = xbi.a(vwcVar);
-        this.c = true;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.d = imageReceiver;
-        n2b.n1(imageReceiver, vwcVar.document, ws7.p2);
+    public /* synthetic */ jxa(int i, int i2, long j, boolean z) {
+        this.a = j;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
     }
 
-    @Override // gxa
-    public final void a() {
-        if (this.c) {
-            this.d.J();
+    @Override // java.lang.Runnable
+    public final void run() {
+        long j = this.a;
+        int i = this.b;
+        int i2 = this.c;
+        if (j != 0) {
+            nu0.g(i).p(i2, j);
+        } else {
+            nva.v(i, this.d).W(i2);
         }
-    }
-
-    @Override // gxa
-    public final boolean b() {
-        return this.d.x() != null;
-    }
-
-    public jxa(wf0 wf0Var, vwc vwcVar) {
-        this.a = vwcVar.name;
-        this.b = xbi.a(vwcVar);
-        this.c = false;
-        this.d = wf0Var.getImageReceiver();
     }
 }

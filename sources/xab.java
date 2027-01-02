@@ -1,70 +1,52 @@
 // default package
 
-import android.media.MediaExtractor;
-import android.media.MediaFormat;
-import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class xab implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bbb b;
-    public final /* synthetic */ i87 c;
-
-    public /* synthetic */ xab(bbb bbbVar, i87 i87Var, byte b) {
-        this.a = b;
-        this.b = bbbVar;
-        this.c = i87Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        xab xabVar;
-        byte b = this.a;
-        i87 i87Var = this.c;
-        bbb bbbVar = this.b;
-        switch (b) {
-            case 0:
-                i87Var.a(bbbVar.d1);
-                return;
-            default:
-                bbbVar.getClass();
-                byte b2 = 0;
-                try {
-                    try {
-                        abb abbVar = bbbVar.d1;
-                        if (abbVar == null) {
-                            abbVar = new abb();
-                            bbbVar.d1 = abbVar;
-                        }
-                        MediaExtractor mediaExtractor = new MediaExtractor();
-                        mediaExtractor.setDataSource(bbbVar.L.getAbsolutePath());
-                        int r = MediaController.r(mediaExtractor, false);
-                        mediaExtractor.selectTrack(r);
-                        MediaFormat trackFormat = mediaExtractor.getTrackFormat(r);
-                        if (trackFormat.containsKey("color-transfer")) {
-                            abbVar.b = trackFormat.getInteger("color-transfer");
-                        }
-                        if (trackFormat.containsKey("color-standard")) {
-                            abbVar.a = trackFormat.getInteger("color-standard");
-                        }
-                        if (trackFormat.containsKey("color-range")) {
-                            trackFormat.getInteger("color-range");
-                        }
-                        bbbVar.d1 = bbbVar.d1;
-                        xabVar = new xab(bbbVar, i87Var, b2);
-                    } catch (Exception e) {
-                        qe4.g(e, true);
-                        bbbVar.d1 = bbbVar.d1;
-                        xabVar = new xab(bbbVar, i87Var, b2);
-                    }
-                    pm.h3(xabVar);
-                    return;
-                } catch (Throwable th) {
-                    bbbVar.d1 = bbbVar.d1;
-                    pm.h3(new xab(bbbVar, i87Var, b2));
-                    throw th;
-                }
+public abstract class xab extends wab {
+    public static Integer b(String str) {
+        boolean z;
+        int i;
+        int i2;
+        str.getClass();
+        int length = str.length();
+        if (length == 0) {
+            return null;
         }
+        int i3 = 0;
+        char charAt = str.charAt(0);
+        int i4 = -2147483647;
+        if (mt5.b(charAt, 48) < 0) {
+            i = 1;
+            if (length == 1) {
+                return null;
+            }
+            if (charAt == '+') {
+                z = false;
+            } else {
+                if (charAt != '-') {
+                    return null;
+                }
+                i4 = TLObject.FLAG_31;
+                z = true;
+            }
+        } else {
+            z = false;
+            i = 0;
+        }
+        int i5 = -59652323;
+        while (i < length) {
+            int digit = Character.digit((int) str.charAt(i), 10);
+            if (digit < 0) {
+                return null;
+            }
+            if ((i3 < i5 && (i5 != -59652323 || i3 < (i5 = i4 / 10))) || (i2 = i3 * 10) < i4 + digit) {
+                return null;
+            }
+            i3 = i2 - digit;
+            i++;
+        }
+        return z ? Integer.valueOf(i3) : Integer.valueOf(-i3);
     }
 }

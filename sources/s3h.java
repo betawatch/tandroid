@@ -1,18 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class s3h implements lw7 {
-    public static final s3h a = new s3h();
+public final class s3h extends hfh {
+    private static final s3h zzb;
+    private int zzd;
+    private String zze = "";
 
     static {
-        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)), 3)), 4)));
+        s3h s3hVar = new s3h();
+        zzb = s3hVar;
+        hfh.k(s3h.class, s3hVar);
     }
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // hfh
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new xnh(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
+        }
+        if (i2 == 3) {
+            return new s3h();
+        }
+        if (i2 == 4) {
+            return new j2h(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
         }
         throw null;
     }

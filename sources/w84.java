@@ -1,31 +1,16 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.util.Random;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class w84 extends zef {
-    static {
-        zef.h(new w84());
-    }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class w84 extends t3 {
+    public final v84 b = new v84((byte) 0);
 
-    public static aff i(String str, CharSequence charSequence, int i) {
-        aff M = aff.M(w84.class);
-        M.b = false;
-        M.A = i;
-        M.m = str;
-        M.n = charSequence;
-        return M;
-    }
-
-    @Override // zef
-    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
-        ((x84) view).a(affVar.A, affVar.m, affVar.n);
-    }
-
-    @Override // zef
-    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
-        return new x84(0, wueVar, context);
+    @Override // t3
+    public final Random a() {
+        Object obj = this.b.get();
+        obj.getClass();
+        return (Random) obj;
     }
 }

@@ -1,83 +1,71 @@
 // default package
 
-import java.util.Collections;
-import java.util.List;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class pa0 implements sy {
-    public byte a;
-    public long b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
-    public Object g;
+public final class pa0 extends fz2 {
+    public final long a;
+    public final String b;
+    public final ra0 c;
+    public final bb0 d;
+    public final cb0 e;
+    public final gb0 f;
 
-    public final qa0 a() {
-        String str;
-        sa0 sa0Var;
-        cb0 cb0Var;
-        if (this.a == 1 && (str = (String) this.c) != null && (sa0Var = (sa0) this.d) != null && (cb0Var = (cb0) this.e) != null) {
-            return new qa0(this.b, str, sa0Var, cb0Var, (db0) this.f, (hb0) this.g);
-        }
-        StringBuilder sb = new StringBuilder();
-        if ((this.a & 1) == 0) {
-            sb.append(" timestamp");
-        }
-        if (((String) this.c) == null) {
-            sb.append(" type");
-        }
-        if (((sa0) this.d) == null) {
-            sb.append(" app");
-        }
-        if (((cb0) this.e) == null) {
-            sb.append(" device");
-        }
-        une.b(os2.o("Missing required properties:", sb));
-        return null;
+    public pa0(long j, String str, ra0 ra0Var, bb0 bb0Var, cb0 cb0Var, gb0 gb0Var) {
+        this.a = j;
+        this.b = str;
+        this.c = ra0Var;
+        this.d = bb0Var;
+        this.e = cb0Var;
+        this.f = gb0Var;
     }
 
-    @Override // sy
-    public final int b(d50 d50Var) {
-        if (this.a == 2) {
-            long j = this.b / 1000;
-            d50Var.a = pjf.b0(Math.min(((e84) this.f).k(), j), j);
-        }
-        return this.a;
+    public final oa0 a() {
+        oa0 oa0Var = new oa0();
+        oa0Var.b = this.a;
+        oa0Var.c = this.b;
+        oa0Var.d = this.c;
+        oa0Var.e = this.d;
+        oa0Var.f = this.e;
+        oa0Var.g = this.f;
+        oa0Var.a = (byte) 1;
+        return oa0Var;
     }
 
-    @Override // sy
-    public final zr5 e() {
-        yq yqVar = new yq(4, (byte) 6);
-        f17 f17Var = (f17) this.e;
-        String str = (String) f17Var.c;
-        if (str != null) {
-            yqVar.y(1, str);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        String str2 = (String) f17Var.d;
-        if (str2 != null) {
-            yqVar.y(2, str2);
+        if (!(obj instanceof fz2)) {
+            return false;
         }
-        return yqVar.e(true);
+        pa0 pa0Var = (pa0) ((fz2) obj);
+        if (this.a != pa0Var.a || !this.b.equals(pa0Var.b) || !this.c.equals(pa0Var.c) || !this.d.equals(pa0Var.d)) {
+            return false;
+        }
+        cb0 cb0Var = pa0Var.e;
+        cb0 cb0Var2 = this.e;
+        if (cb0Var2 == null) {
+            if (cb0Var != null) {
+                return false;
+            }
+        } else if (!cb0Var2.equals(cb0Var)) {
+            return false;
+        }
+        gb0 gb0Var = pa0Var.f;
+        gb0 gb0Var2 = this.f;
+        return gb0Var2 == null ? gb0Var == null : gb0Var2.equals(gb0Var);
     }
 
-    @Override // sy
-    public final void release() {
-        ((e84) this.f).h1();
-        this.a = (byte) 0;
+    public final int hashCode() {
+        long j = this.a;
+        int hashCode = (((((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003;
+        cb0 cb0Var = this.e;
+        int hashCode2 = (hashCode ^ (cb0Var == null ? 0 : cb0Var.hashCode())) * 1000003;
+        gb0 gb0Var = this.f;
+        return hashCode2 ^ (gb0Var != null ? gb0Var.hashCode() : 0);
     }
 
-    @Override // sy
-    public final void start() {
-        e84 e84Var = (e84) this.f;
-        li0 d = ((kd3) this.g).d(((tw3) this.d).a);
-        e84Var.B1();
-        List singletonList = Collections.singletonList(d);
-        e84Var.B1();
-        e84Var.B1();
-        e84Var.p1(-1, -9223372036854775807L, singletonList, true);
-        e84Var.a();
-        this.a = (byte) 1;
+    public final String toString() {
+        return "Event{timestamp=" + this.a + ", type=" + this.b + ", app=" + this.c + ", device=" + this.d + ", log=" + this.e + ", rollouts=" + this.f + "}";
     }
 }

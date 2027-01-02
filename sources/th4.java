@@ -1,89 +1,69 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.accessibility.AccessibilityEvent;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class th4 extends na {
-    public View.OnClickListener c;
-    public String d;
-    public String e;
-    public boolean f;
-    public boolean g;
-    public long h;
-    public String i;
-    public short j;
-    public int k;
-    public boolean l;
-    public oxb m;
+public final class th4 extends ImageView {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
 
-    public static th4 b(int i, String str, boolean z) {
-        th4 th4Var = new th4(4, false);
-        th4Var.k = i;
-        th4Var.d = str;
-        th4Var.l = z;
-        return th4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ th4(Object obj, Context context, int i, byte b) {
+        super(context);
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static th4 c(int i, String str, String str2, boolean z) {
-        th4 th4Var = new th4(1, false);
-        th4Var.g = z;
-        th4Var.d = str;
-        th4Var.i = str2;
-        th4Var.j = i;
-        return th4Var;
-    }
-
-    public static th4 d(String str) {
-        th4 th4Var = new th4(TextUtils.isEmpty(str) ? 3 : 6, false);
-        th4Var.d = str;
-        return th4Var;
-    }
-
-    public final boolean equals(Object obj) {
-        oxb oxbVar;
-        oxb oxbVar2;
-        if (this != obj) {
-            if (obj == null || th4.class != obj.getClass()) {
-                return false;
-            }
-            th4 th4Var = (th4) obj;
-            int i = this.a;
-            if (i != th4Var.a) {
-                return false;
-            }
-            if (i == 11) {
-                if (!TextUtils.equals(this.d, th4Var.d) || !TextUtils.equals(this.e, th4Var.e)) {
-                    return false;
+    @Override // android.widget.ImageView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                super.onDraw(canvas);
+                uh4 uh4Var = (uh4) this.c;
+                ec6 ec6Var = uh4Var.s;
+                if (uh4Var.r) {
+                    int i = this.b / 2;
+                    ec6Var.setBounds(i, i, getWidth() - i, getHeight() - i);
+                    ec6Var.draw(canvas);
+                    break;
                 }
-            } else {
-                if ((i == 0 || i == 1 || i == 3 || i == 4) && !TextUtils.equals(this.d, th4Var.d)) {
-                    return false;
-                }
-                int i2 = this.a;
-                if (i2 == 0) {
-                    if (this.f != th4Var.f) {
-                        return false;
-                    }
-                } else if (i2 == 1) {
-                    if (this.h != th4Var.h || !TextUtils.equals(this.i, th4Var.i) || this.j != th4Var.j) {
-                        return false;
-                    }
-                } else if (i2 == 7 && (oxbVar = this.m) != (oxbVar2 = th4Var.m)) {
-                    if (!TextUtils.equals(oxbVar.url, oxbVar2.url)) {
-                        return false;
-                    }
-                    oxb oxbVar3 = this.m;
-                    boolean z = oxbVar3.revoked;
-                    oxb oxbVar4 = th4Var.m;
-                    if (z != oxbVar4.revoked || !TextUtils.equals(oxbVar3.title, oxbVar4.title) || this.m.peers.size() != th4Var.m.peers.size()) {
-                        return false;
-                    }
-                }
-            }
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
         }
-        return true;
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
+        switch (this.a) {
+            case 1:
+                super.onInitializeAccessibilityEvent(accessibilityEvent);
+                if (accessibilityEvent.getEventType() == 32768) {
+                    ((ya5) ((uw) this.c).d).k1.x(this.b, true);
+                    break;
+                }
+                break;
+            default:
+                super.onInitializeAccessibilityEvent(accessibilityEvent);
+                break;
+        }
+    }
+
+    @Override // android.widget.ImageView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        switch (this.a) {
+            case 0:
+                return drawable == ((uh4) this.c).s || super.verifyDrawable(drawable);
+            default:
+                return super.verifyDrawable(drawable);
+        }
     }
 }

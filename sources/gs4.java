@@ -1,48 +1,30 @@
 // default package
 
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.concurrent.CopyOnWriteArrayList;
+import android.os.Build;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class gs4 {
-    public boolean a = false;
-    public final CopyOnWriteArrayList b = new CopyOnWriteArrayList();
-    public fu4 c;
-    public final /* synthetic */ os4 d;
+    public static final boolean c;
+    public final UUID a;
+    public final byte[] b;
 
-    public gs4(os4 os4Var) {
-        this.d = os4Var;
+    static {
+        boolean z;
+        if ("Amazon".equals(Build.MANUFACTURER)) {
+            String str = Build.MODEL;
+            if ("AFTM".equals(str) || "AFTB".equals(str)) {
+                z = true;
+                c = z;
+            }
+        }
+        z = false;
+        c = z;
     }
 
-    public final void a() {
-        boolean K = os4.K(3);
-        os4 os4Var = this.d;
-        if (K) {
-            Log.d("FragmentManager", "handleOnBackCancelled. PREDICTIVE_BACK = true fragment manager " + os4Var);
-        }
-        if (os4.K(3)) {
-            Log.d("FragmentManager", "cancelBackStackTransition for transition " + os4Var.h);
-        }
-        df0 df0Var = os4Var.h;
-        if (df0Var != null) {
-            df0Var.r = false;
-            df0Var.d();
-            df0 df0Var2 = os4Var.h;
-            lj4 lj4Var = new lj4(os4Var, (byte) 12);
-            ArrayList arrayList = df0Var2.p;
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                df0Var2.p = arrayList;
-            }
-            arrayList.add(lj4Var);
-            os4Var.h.e(false, true);
-            os4Var.i = true;
-            os4Var.A(true);
-            os4Var.E();
-            os4Var.i = false;
-            os4Var.h = null;
-        }
+    public gs4(UUID uuid, byte[] bArr) {
+        this.a = uuid;
+        this.b = bArr;
     }
 }

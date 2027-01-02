@@ -1,39 +1,40 @@
 // default package
 
-import java.io.Serializable;
-import java.util.AbstractSequentialList;
-import java.util.List;
-import java.util.ListIterator;
+import android.net.Uri;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicLong;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class sb6 extends AbstractSequentialList implements Serializable {
-    public final List a;
-    public final ru4 b;
+public final class sb6 {
+    public static final AtomicLong h = new AtomicLong();
+    public final long a;
+    public final v63 b;
+    public final Uri c;
+    public final Map d;
+    public final long e;
+    public final long f;
+    public final long g;
 
-    public sb6(List list, ru4 ru4Var) {
-        list.getClass();
-        this.a = list;
-        this.b = ru4Var;
+    public sb6(rb6 rb6Var) {
+        this.a = rb6Var.a;
+        this.b = rb6Var.b;
+        this.c = rb6Var.d;
+        this.d = rb6Var.e;
+        this.e = rb6Var.c;
+        this.f = rb6Var.f;
+        this.g = rb6Var.g;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean isEmpty() {
-        return this.a.isEmpty();
-    }
-
-    @Override // java.util.AbstractSequentialList, java.util.AbstractList, java.util.List
-    public final ListIterator listIterator(int i) {
-        return new qb6(this, this.a.listIterator(i), (byte) 1);
-    }
-
-    @Override // java.util.AbstractList
-    public final void removeRange(int i, int i2) {
-        this.a.subList(i, i2).clear();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.a.size();
+    public final rb6 a() {
+        rb6 rb6Var = new rb6();
+        rb6Var.a = this.a;
+        rb6Var.b = this.b;
+        rb6Var.d = this.c;
+        rb6Var.e = this.d;
+        rb6Var.c = this.e;
+        rb6Var.f = this.f;
+        rb6Var.g = this.g;
+        return rb6Var;
     }
 }

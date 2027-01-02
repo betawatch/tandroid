@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class i90 implements lw7 {
+public final class i90 implements vt7 {
     public static final i90 a = new i90();
-    public static final hd4 b = new hd4("currentCacheSizeBytes", c50.o(c50.n(p19.class, new dz(1))));
-    public static final hd4 c = new hd4("maxCacheSizeBytes", c50.o(c50.n(p19.class, new dz(2))));
+    public static final ob4 b = new ob4("startMs", b50.o(b50.n(gy8.class, new cz(1))));
+    public static final ob4 c = new ob4("endMs", b50.o(b50.n(gy8.class, new cz(2))));
 
-    @Override // u44
+    @Override // c34
     public final void a(Object obj, Object obj2) {
-        t7b t7bVar = (t7b) obj;
-        mw7 mw7Var = (mw7) obj2;
-        mw7Var.g(b, t7bVar.a);
-        mw7Var.g(c, t7bVar.b);
+        xye xyeVar = (xye) obj;
+        wt7 wt7Var = (wt7) obj2;
+        wt7Var.g(b, xyeVar.a);
+        wt7Var.g(c, xyeVar.b);
     }
 }

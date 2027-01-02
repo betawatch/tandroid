@@ -1,58 +1,29 @@
 // default package
 
-import java.util.Arrays;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class em4 {
-    public long a;
-    public long b;
-    public long c;
-    public long d;
-    public long e;
-    public long f;
-    public final boolean[] g = new boolean[15];
-    public int h;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class em4 implements ft3 {
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ s23 b;
 
-    public final boolean a() {
-        return this.d > 15 && this.h == 0;
+    public em4(s23 s23Var, ArrayList arrayList) {
+        this.b = s23Var;
+        this.a = arrayList;
     }
 
-    public final void b(long j) {
-        long j2 = this.d;
-        if (j2 == 0) {
-            this.a = j;
-        } else if (j2 == 1) {
-            long j3 = j - this.a;
-            this.b = j3;
-            this.f = j3;
-            this.e = 1L;
-        } else {
-            long j4 = j - this.c;
-            int i = (int) (j2 % 15);
-            long abs = Math.abs(j4 - this.b);
-            boolean[] zArr = this.g;
-            if (abs <= 1000000) {
-                this.e++;
-                this.f += j4;
-                if (zArr[i]) {
-                    zArr[i] = false;
-                    this.h--;
-                }
-            } else if (!zArr[i]) {
-                zArr[i] = true;
-                this.h++;
-            }
+    @Override // ft3
+    public final void a(eoa eoaVar, boolean z, float f, float f2) {
+        ArrayList arrayList = eoaVar.k;
+        int indexOf = arrayList.indexOf(this);
+        if (indexOf >= 0) {
+            arrayList.set(indexOf, null);
         }
-        this.d++;
-        this.c = j;
-    }
-
-    public final void c() {
-        this.d = 0L;
-        this.e = 0L;
-        this.f = 0L;
-        this.h = 0;
-        Arrays.fill(this.g, false);
+        ArrayList arrayList2 = this.a;
+        arrayList2.add(eoaVar);
+        if (arrayList2.size() == 2) {
+            this.b.b();
+        }
     }
 }

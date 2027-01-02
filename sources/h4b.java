@@ -1,190 +1,339 @@
 // default package
 
-import android.util.SparseIntArray;
-import android.view.View;
+import android.content.Context;
+import android.os.Build;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class h4b extends zth {
-    public int a;
-    public final a4b b;
-    public final l86 c;
-    public final SparseIntArray d = new SparseIntArray();
-    public int e = -1;
-    public int f = -1;
-    public int g = -1;
-    public int h = -1;
-    public int i = -1;
-    public int j = -1;
-    public int k = -1;
-    public int l = -1;
-    public int m = -1;
-    public int n = -1;
-    public int o = -1;
-    public int p = -1;
-    public int q = -1;
-    public int r = -1;
-    public int s = -1;
-    public int t = -1;
-    public int u = -1;
-    public int v = -1;
-    public int w = -1;
-    public int x = -1;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public abstract class h4b extends drf {
+    public long A0;
+    public ArrayList B0;
+    public int C0;
+    public final f4b D0;
+    public ArrayList E0;
+    public b98 F0;
+    public boolean G0;
+    public boolean H0;
+    public int I0;
+    public int J0;
+    public Runnable K0;
+    public final d98 L0;
+    public int M0;
+    public int N0;
+    public float O0;
+    public boolean P0;
+    public final wq9 Q0;
+    public final v9b R0;
+    public int S0;
+    public final ArrayList T0;
+    public float U0;
 
-    public h4b(a4b a4bVar, l86 l86Var) {
-        this.b = a4bVar;
-        this.c = l86Var;
+    public h4b(int i, Context context, v9b v9bVar, e53 e53Var) {
+        super(context);
+        this.E0 = new ArrayList();
+        byte b = 1;
+        this.H0 = true;
+        m9b m9bVar = (m9b) this;
+        this.Q0 = new wq9(m9bVar, (byte) 13);
+        this.S0 = -1;
+        this.T0 = new ArrayList();
+        this.C0 = i;
+        this.L0 = new d98(context);
+        this.R0 = v9bVar;
+        f4b f4bVar = new f4b(m9bVar, context, v9bVar, e53Var);
+        this.D0 = f4bVar;
+        setAdapter(f4bVar);
+        d4b d4bVar = new d4b((Object) m9bVar, (byte) 0);
+        boolean z = this.q0 == null;
+        this.q0 = d4bVar;
+        setChildrenDrawingOrderEnabled(true);
+        this.s0 = (byte) 1;
+        this.r0 = (byte) 2;
+        if (z) {
+            s();
+        }
+        setOffscreenPageLimit(0);
+        b(new dn8(m9bVar, v9bVar, b));
+        setOverScrollMode(2);
     }
 
-    @Override // zth
-    public final boolean a(int i, int i2) {
-        return this.d.get(i) == this.b.d(i2);
+    public static boolean C(ArrayList arrayList, ArrayList arrayList2) {
+        if (arrayList != null) {
+            if (arrayList2 == null || arrayList.size() != arrayList2.size()) {
+                return false;
+            }
+            for (int i = 0; i < arrayList.size(); i++) {
+                if (arrayList.get(i) != arrayList2.get(i)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        if (arrayList2 == null) {
+            return true;
+        }
+        return false;
     }
 
-    @Override // zth
-    public final boolean b(int i, int i2) {
-        SparseIntArray sparseIntArray = this.d;
-        int i3 = sparseIntArray.get(i);
-        a4b a4bVar = this.b;
-        if (i3 == 13 && a4bVar.d(i2) == 13) {
-            return true;
-        }
-        if (sparseIntArray.get(i) == 10 && a4bVar.d(i2) == 10) {
-            return true;
-        }
-        int i4 = this.w;
-        if (i >= i4 && i <= this.x) {
-            return i - i4 == i2 - a4bVar.M;
-        }
-        if (i == this.e && i2 == a4bVar.e) {
-            return true;
-        }
-        if (i == this.f && i2 == a4bVar.h) {
-            return true;
-        }
-        if (i == this.g && i2 == a4bVar.r) {
-            return true;
-        }
-        if (i == this.h && i2 == a4bVar.s) {
-            return true;
-        }
-        if (i == this.i && i2 == a4bVar.w) {
-            return true;
-        }
-        if (i == this.j && i2 == a4bVar.x) {
-            return true;
-        }
-        if (i == this.k && i2 == a4bVar.y) {
-            return true;
-        }
-        if (i == this.l && i2 == a4bVar.n) {
-            return true;
-        }
-        if (i == this.m && i2 == a4bVar.H) {
-            return true;
-        }
-        if (i == this.q && i2 == a4bVar.O) {
-            return true;
-        }
-        if (i == this.r && i2 == a4bVar.P) {
-            return true;
-        }
-        if (i == this.s && i2 == a4bVar.Q) {
-            return true;
-        }
-        if (i == this.t && i2 == a4bVar.R) {
-            return true;
-        }
-        if (i == this.u && i2 == a4bVar.S) {
-            return true;
-        }
-        if (i == this.v && i2 == a4bVar.T) {
-            return true;
-        }
-        if (i == this.n && i2 == a4bVar.I) {
-            return true;
-        }
-        if (i == this.o && i2 == a4bVar.J) {
-            return true;
-        }
-        return i == this.p && i2 == a4bVar.K;
-    }
-
-    @Override // zth
-    public final int c() {
-        return this.b.g0;
-    }
-
-    @Override // zth
-    public final int d() {
-        return this.a;
-    }
-
-    public final void e() {
-        int i;
-        long j;
-        View m;
-        SparseIntArray sparseIntArray = this.d;
-        sparseIntArray.clear();
-        a4b a4bVar = this.b;
-        this.a = a4bVar.g0;
-        int i2 = 0;
-        for (int i3 = 0; i3 < this.a; i3++) {
-            sparseIntArray.put(i3, a4bVar.d(i3));
-        }
-        this.e = a4bVar.e;
-        this.f = a4bVar.h;
-        this.g = a4bVar.r;
-        this.h = a4bVar.s;
-        this.i = a4bVar.w;
-        this.j = a4bVar.x;
-        this.k = a4bVar.y;
-        this.l = a4bVar.n;
-        this.m = a4bVar.H;
-        this.w = a4bVar.M;
-        this.x = a4bVar.N;
-        this.n = a4bVar.I;
-        this.o = a4bVar.J;
-        this.p = a4bVar.K;
-        this.q = a4bVar.O;
-        this.r = a4bVar.P;
-        this.s = a4bVar.Q;
-        this.t = a4bVar.R;
-        this.u = a4bVar.S;
-        this.v = a4bVar.T;
-        a4bVar.E();
-        l86 l86Var = this.c;
-        int K0 = l86Var.K0();
-        int M0 = l86Var.M0();
+    public final void A() {
+        boolean z = false;
+        int i = 0;
         while (true) {
-            if (K0 > M0) {
-                i = 0;
-                j = -1;
+            if (i >= getChildCount()) {
+                z = true;
+                break;
+            }
+            g4b g4bVar = (g4b) getChildAt(i);
+            if (g4bVar.d && !g4bVar.a.s1.a()) {
                 break;
             } else {
-                if (a4bVar.c(K0) != -1 && (m = l86Var.m(K0)) != null) {
-                    j = a4bVar.c(K0);
-                    i = m.getTop();
-                    break;
-                }
-                K0++;
+                i++;
             }
         }
-        f48.a(this, true).c(a4bVar);
-        if (j != -1) {
+        this.R0.c(z);
+    }
+
+    public final void B() {
+        if (this.S0 >= 0) {
+            for (int i = 0; i < getChildCount(); i++) {
+                if (((Integer) getChildAt(i).getTag()).intValue() == getCurrentItem() && getCurrentItem() == this.S0) {
+                    g4b g4bVar = (g4b) getChildAt(i);
+                    if (!g4bVar.d) {
+                        this.S0 = -1;
+                        g4bVar.a(true);
+                        ArrayList arrayList = this.B0;
+                        f98 f98Var = g4bVar.a;
+                        long j = g4bVar.b;
+                        if (arrayList != null) {
+                            ArrayList arrayList2 = g4bVar.c;
+                            f98Var.f1 = j;
+                            f98Var.d1 = arrayList2;
+                            f98Var.Y(0);
+                        } else {
+                            f98Var.J0(0, j);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:5:0x000b, code lost:
+    
+        if (r10 == null) goto L17;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x00af  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void D(int i, long j, ArrayList arrayList) {
+        boolean z;
+        f4b f4bVar;
+        int size;
+        v9b v9bVar;
+        ArrayList arrayList2;
+        int i2 = 0;
+        if (this.A0 == j) {
+            ArrayList arrayList3 = this.B0;
+            if (arrayList3 != null) {
+                if (arrayList != null && arrayList3.size() == arrayList.size()) {
+                    for (int i3 = 0; i3 < arrayList3.size(); i3++) {
+                        if (!C((ArrayList) arrayList3.get(i3), (ArrayList) arrayList.get(i3))) {
+                            break;
+                        }
+                    }
+                    if (this.C0 == i) {
+                        return;
+                    }
+                }
+            }
+        }
+        if (this.A0 == j && this.C0 == i && (arrayList2 = this.B0) != null && arrayList != null && arrayList.size() > arrayList2.size()) {
+            for (int i4 = 0; i4 < arrayList2.size(); i4++) {
+                if (C((ArrayList) arrayList2.get(i4), (ArrayList) arrayList.get(i4))) {
+                }
+            }
+            z = true;
+            this.A0 = j;
+            this.B0 = arrayList;
+            this.C0 = i;
+            f4bVar = this.D0;
+            if (!z && f4bVar != null) {
+                f4bVar.g();
+                this.G0 = true;
+                return;
+            }
+            setAdapter(null);
+            setAdapter(f4bVar);
             while (true) {
-                if (i2 >= a4bVar.g0) {
-                    i2 = -1;
-                    break;
-                } else if (a4bVar.c(i2) == j) {
+                size = arrayList.size();
+                v9bVar = this.R0;
+                if (i2 < size || ((ArrayList) arrayList.get(i2)).contains(Integer.valueOf(v9bVar.S0))) {
                     break;
                 } else {
                     i2++;
                 }
             }
-            if (i2 > 0) {
-                l86Var.g1(i2, i);
+            if (v9bVar.U0) {
+                i2 = (arrayList.size() - 1) - i2;
             }
+            setCurrentItem(i2);
+            this.G0 = true;
+        }
+        z = false;
+        this.A0 = j;
+        this.B0 = arrayList;
+        this.C0 = i;
+        f4bVar = this.D0;
+        if (!z) {
+        }
+        setAdapter(null);
+        setAdapter(f4bVar);
+        while (true) {
+            size = arrayList.size();
+            v9bVar = this.R0;
+            if (i2 < size) {
+                break;
+            } else {
+                break;
+            }
+            i2++;
+        }
+        if (v9bVar.U0) {
+        }
+        setCurrentItem(i2);
+        this.G0 = true;
+    }
+
+    public final boolean E(boolean z) {
+        v9b v9bVar = this.R0;
+        boolean z2 = false;
+        if (z) {
+            int currentItem = getCurrentItem();
+            ArrayList arrayList = this.B0;
+            if (arrayList == null) {
+                arrayList = this.E0;
+            }
+            if (currentItem < arrayList.size() - 1) {
+                int currentItem2 = getCurrentItem() + 1;
+                if (v9bVar.a && Build.VERSION.SDK_INT < 33) {
+                    z2 = true;
+                }
+                x(currentItem2, !z2);
+                return true;
+            }
+        }
+        if (z || getCurrentItem() <= 0) {
+            return false;
+        }
+        int currentItem3 = getCurrentItem() - 1;
+        if (v9bVar.a && Build.VERSION.SDK_INT < 33) {
+            z2 = true;
+        }
+        x(currentItem3, !z2);
+        return true;
+    }
+
+    public final void F() {
+        for (int i = 0; i < getChildCount(); i++) {
+            f98 f98Var = (f98) ((FrameLayout) getChildAt(i)).getChildAt(0);
+            f98Var.setActive(((Integer) getChildAt(i).getTag()).intValue() == getCurrentItem() && !f98Var.x3);
+        }
+    }
+
+    public long getCurrentDialogId() {
+        if (this.B0 != null) {
+            return this.A0;
+        }
+        if (getCurrentItem() < this.E0.size()) {
+            return ((Long) this.E0.get(getCurrentItem())).longValue();
+        }
+        return 0L;
+    }
+
+    public f98 getCurrentPeerView() {
+        for (int i = 0; i < getChildCount(); i++) {
+            if (((Integer) getChildAt(i).getTag()).intValue() == getCurrentItem()) {
+                return (f98) ((FrameLayout) getChildAt(i)).getChildAt(0);
+            }
+        }
+        return null;
+    }
+
+    public ArrayList<Long> getDialogIds() {
+        return this.E0;
+    }
+
+    @Override // drf, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (this.H0 && !this.P0) {
+            try {
+                return super.onInterceptTouchEvent(motionEvent);
+            } catch (Exception e) {
+                xc4.g(e, true);
+            }
+        }
+        return false;
+    }
+
+    @Override // drf, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.G0) {
+            this.G0 = false;
+            f98 currentPeerView = getCurrentPeerView();
+            if (currentPeerView != null) {
+                b98 b98Var = this.F0;
+                n9b n9bVar = (n9b) b98Var;
+                n9bVar.a(currentPeerView.getSelectedPosition(), currentPeerView.getCurrentPeer());
+            }
+        }
+        B();
+        F();
+    }
+
+    @Override // drf, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.H0 && !this.P0) {
+            return super.onTouchEvent(motionEvent);
+        }
+        if (this.P0) {
+            return motionEvent.getAction() == 0 || motionEvent.getAction() == 2;
+        }
+        return false;
+    }
+
+    public void setDelegate(b98 b98Var) {
+        this.F0 = b98Var;
+    }
+
+    public void setHorizontalProgressToDismiss(float f) {
+        if (Math.abs(f) > 1.0f || this.U0 == f) {
+            return;
+        }
+        this.U0 = f;
+        setCameraDistance(getWidth() * 15);
+        setPivotX(f < 0.0f ? getWidth() : 0.0f);
+        setPivotY(getHeight() * 0.5f);
+        setRotationY(f * 90.0f);
+    }
+
+    public void setKeyboardHeight(int i) {
+        if (this.I0 != i) {
+            this.I0 = i;
+            f98 currentPeerView = getCurrentPeerView();
+            if (currentPeerView != null) {
+                currentPeerView.requestLayout();
+            }
+        }
+    }
+
+    public void setPaused(boolean z) {
+        for (int i = 0; i < getChildCount(); i++) {
+            ((f98) ((FrameLayout) getChildAt(i)).getChildAt(0)).setPaused(z);
         }
     }
 }

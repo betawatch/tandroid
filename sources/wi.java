@@ -1,198 +1,284 @@
 // default package
 
-import android.app.Activity;
-import com.android.billingclient.api.Purchase;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.Components.UndoView;
+import android.content.SharedPreferences;
+import android.net.Uri;
+import android.text.TextUtils;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class wi implements te, f39, vj0 {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wi implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ int b;
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
 
-    public /* synthetic */ wi(wj0 wj0Var, Activity activity, l5 l5Var, h7c h7cVar, List list, ctg ctgVar) {
-        this.a = (byte) 1;
-        this.c = wj0Var;
-        this.d = activity;
-        this.b = l5Var;
-        this.e = h7cVar;
-        this.f = list;
-        this.h = ctgVar;
+    public /* synthetic */ wi(int i, qh0 qh0Var, e eVar, vge vgeVar) {
+        this.a = (byte) 7;
+        this.b = i;
+        this.c = qh0Var;
+        this.e = eVar;
+        this.d = vgeVar;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x0045, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:78:0x011b, code lost:
     
-        continue;
+        if (r2.restricted == false) goto L38;
      */
-    @Override // f39
+    /* JADX WARN: Code restructure failed: missing block: B:91:0x0149, code lost:
+    
+        if (r2.restricted == false) goto L38;
+     */
+    @Override // org.telegram.tgnet.RequestDelegate
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void a(zj0 zj0Var, List list) {
-        wj0 wj0Var = (wj0) this.c;
-        Activity activity = (Activity) this.d;
-        l5 l5Var = (l5) this.b;
-        h7c h7cVar = (h7c) this.e;
-        List list2 = (List) this.f;
-        ctg ctgVar = (ctg) this.h;
-        if (zj0Var.a != 0) {
-            StringBuilder sb = new StringBuilder("BillingController.launchBillingFlow, checked consumables: ");
-            sb.append(zj0Var.a);
-            sb.append(" ");
-            dd8.q(zj0Var.c, sb);
-            wj0Var.l(activity, l5Var, h7cVar, list2, ctgVar, false);
-            return;
-        }
-        qe4.b("BillingController.launchBillingFlow, checked consumables: OK");
-        vb7 vb7Var = new vb7((Object) wj0Var, (Object) activity, (Object) l5Var, (Object) h7cVar, (Object) list2, (Object) ctgVar, (byte) 2);
-        AtomicInteger atomicInteger = new AtomicInteger(0);
-        ArrayList arrayList = new ArrayList();
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            Purchase purchase = (Purchase) it.next();
-            if (purchase.c.optBoolean("acknowledged", true)) {
-                Iterator it2 = list2.iterator();
-                while (true) {
-                    if (it2.hasNext()) {
-                        String str = ((xj0) it2.next()).a.c;
-                        if (purchase.c().contains(str)) {
-                            atomicInteger.incrementAndGet();
-                            qe4.b("BillingController.launchBillingFlow, consuming " + purchase.b());
-                            oj0 oj0Var = wj0Var.d;
-                            String b = purchase.b();
-                            if (b == null) {
-                                qf6.j("Purchase token must be set");
-                                return;
-                            } else {
-                                xt2 xt2Var = new xt2();
-                                xt2Var.b = b;
-                                oj0Var.a(xt2Var, new si(purchase, arrayList, str, atomicInteger, vb7Var));
-                            }
-                        }
-                    }
-                }
-            } else {
-                atomicInteger.incrementAndGet();
-                g1 a = zj0.a();
-                a.a = 0;
-                wj0Var.m(a.a(), Collections.singletonList(purchase), new ft6((Object) arrayList, (Object) atomicInteger, (Object) vb7Var, (byte) 17));
-            }
-        }
-        if (atomicInteger.get() == 0) {
-            vb7Var.run();
-        }
-    }
-
-    @Override // vj0
-    public final void d(zj0 zj0Var, List list) {
+    public final void run(TLObject tLObject, bvb bvbVar) {
+        String str;
+        String str2;
+        long j;
+        boolean z;
+        long j2;
+        long j3;
+        String str3;
         byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
-        Object obj5 = this.b;
-        Object obj6 = this.c;
-        switch (b) {
-            case 2:
-                l7c l7cVar = (l7c) obj6;
-                l7cVar.currency = ((zt8) list.get(0)).a().c;
-                l7cVar.amount = (long) (Math.pow(10.0d, wj0.h().g(((qpc) obj5).currency)) * (r0.b / 1000000.0d));
-                pge pgeVar = new pge();
-                pgeVar.purpose = l7cVar;
-                ((ConnectionsManager) obj4).sendRequest(pgeVar, new bp0(obj3, (Object) list, (Object) zj0Var, obj2, obj, (Object) l7cVar, (byte) 0));
-                break;
-            default:
-                k7c k7cVar = (k7c) obj6;
-                k7cVar.currency = ((zt8) list.get(0)).a().c;
-                k7cVar.amount = (long) (Math.pow(10.0d, wj0.h().g(((qpc) obj5).currency)) * (r0.b / 1000000.0d));
-                pge pgeVar2 = new pge();
-                pgeVar2.purpose = k7cVar;
-                ((ConnectionsManager) obj4).sendRequest(pgeVar2, new bp0(obj3, (Object) list, (Object) zj0Var, obj2, obj, (Object) k7cVar, (byte) 1));
-                break;
-        }
-    }
-
-    @Override // te
-    public final void q(bf bfVar, int i) {
-        byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
-        Object obj5 = this.b;
-        Object obj6 = this.c;
-        byte b2 = 0;
+        byte b2 = 11;
+        int i = this.b;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
         switch (b) {
             case 0:
-                s8d s8dVar = (s8d) obj6;
-                l5 l5Var = (l5) obj5;
-                wu1 wu1Var = (wu1) obj4;
-                iqb iqbVar = (iqb) obj3;
-                z77 z77Var = (z77) obj2;
-                bh2[] bh2VarArr = (bh2[]) obj;
-                if (s8dVar != null) {
-                    wi7 c0 = wi7.c0(l5Var.a);
-                    c0.a.b(new zg7(c0, wu1Var.a(), s8dVar.id, (byte) 3));
+                SharedPreferences sharedPreferences = (SharedPreferences) obj3;
+                bf bfVar = (bf) obj2;
+                e eVar = (e) obj;
+                if (bvbVar != null) {
+                    pm.h3(new ee(bfVar, (byte) 3));
+                    break;
                 } else {
-                    wi7 c02 = wi7.c0(l5Var.a);
-                    c02.a.b(new zg7(c02, wu1Var.a(), -iqbVar.id, (byte) 3));
+                    pm.h3(new h87((Object) sharedPreferences, tLObject, (Object) bfVar, this.b, (Object) eVar, (byte) 1));
+                    break;
                 }
-                y4e y4eVar = new y4e();
-                y4eVar.msg_id = z77Var.j1();
-                y4eVar.delete_message = true;
-                y4eVar.delete_history = true;
-                if (bh2VarArr[0].b()) {
-                    y4eVar.report_spam = true;
-                    if (wu1Var.getParentActivity() != null) {
-                        wu1Var.o6();
-                        UndoView undoView = wu1Var.R3;
-                        if (undoView != null) {
-                            undoView.j(74, 0L, null);
-                        }
+            case 1:
+                pm.h3(new ug(obj3, obj2, (Object) bvbVar, (Object) tLObject, this.b, obj, (byte) 1));
+                break;
+            case 2:
+                pm.h3(new ug(obj3, (Object) tLObject, this.b, obj2, obj, (Object) bvbVar, (byte) 3));
+                break;
+            case 3:
+                pm.h3(new h87(obj3, (Object) tLObject, obj2, this.b, obj, (byte) 11));
+                break;
+            case 4:
+                String str4 = LaunchActivity.I1;
+                pm.i3(new h87(obj3, (Object) tLObject, obj, this.b, obj2, (byte) 19), 2L);
+                break;
+            case 5:
+                ut6 ut6Var = (ut6) obj3;
+                String str5 = (String) obj2;
+                String str6 = (String) obj;
+                if (tLObject == null) {
+                    pm.h3(new mr6(ut6Var, str6, (byte) 2));
+                    break;
+                } else {
+                    ttb ttbVar = (ttb) tLObject;
+                    if (i != -1 && !ttbVar.lang_code.equals(str5)) {
+                        ut6Var.getMessagesStorage().a.b(new mr6(ut6Var, str6, (byte) 1));
+                        break;
+                    } else {
+                        ut6Var.getMessagesStorage().a.b(new yh6(ut6Var, ttbVar, str6, b2));
+                        pm.h3(new kt6(ut6Var, (byte) 12));
+                        break;
                     }
                 }
-                ConnectionsManager.getInstance(l5Var.a).sendRequest(y4eVar, new hg(l5Var, b2));
                 break;
+            case 6:
+                rd7 rd7Var = (rd7) obj3;
+                String str7 = (String) obj2;
+                String str8 = (String) obj;
+                int i2 = rd7Var.u2;
+                int i3 = this.b;
+                if (i3 == i2) {
+                    String str9 = "proxyDialogAddress";
+                    if (tLObject instanceof okd) {
+                        rd7Var.r2 = ((okd) tLObject).expires;
+                        pm.h3(new i87(rd7Var, b2));
+                        z = true;
+                        str = "proxyDialogAddress";
+                        str2 = "proxy_dialog";
+                        j = 0;
+                    } else if (tLObject instanceof nkd) {
+                        nkd nkdVar = (nkd) tLObject;
+                        ylc ylcVar = nkdVar.peer;
+                        if (ylcVar == null) {
+                            str3 = "proxyDialogAddress";
+                            z = false;
+                            j3 = 0;
+                            j2 = 0;
+                        } else {
+                            j2 = 0;
+                            j3 = ylcVar.user_id;
+                            if (j3 == 0) {
+                                long j4 = ylcVar.chat_id;
+                                if (j4 != 0) {
+                                    j3 = -j4;
+                                    int i4 = 0;
+                                    while (i4 < nkdVar.chats.size()) {
+                                        jlb jlbVar = nkdVar.chats.get(i4);
+                                        str3 = str9;
+                                        if (jlbVar.id == nkdVar.peer.chat_id) {
+                                            if (!jlbVar.kicked) {
+                                                break;
+                                            }
+                                            z = true;
+                                        } else {
+                                            i4++;
+                                            str9 = str3;
+                                        }
+                                    }
+                                } else {
+                                    str3 = "proxyDialogAddress";
+                                    j3 = -ylcVar.channel_id;
+                                    int i5 = 0;
+                                    while (true) {
+                                        if (i5 < nkdVar.chats.size()) {
+                                            jlb jlbVar2 = nkdVar.chats.get(i5);
+                                            if (jlbVar2.id != nkdVar.peer.channel_id) {
+                                                i5++;
+                                            } else if (!jlbVar2.kicked) {
+                                                break;
+                                            }
+                                        }
+                                    }
+                                    z = false;
+                                }
+                            }
+                            str3 = str9;
+                            z = false;
+                        }
+                        rd7Var.x2 = j3;
+                        if (nkdVar.proxy) {
+                            rd7Var.y2 = 0;
+                        } else if (TextUtils.isEmpty(nkdVar.psa_type)) {
+                            rd7Var.y2 = 2;
+                        } else {
+                            rd7Var.y2 = 1;
+                            rd7Var.A2 = nkdVar.psa_type;
+                        }
+                        rd7Var.B2 = vd4.r(str7, str8);
+                        rd7Var.z2 = nkdVar.psa_message;
+                        rd7Var.r2 = nkdVar.expires;
+                        SharedPreferences.Editor edit = rd7.g1().edit();
+                        edit.putLong("proxy_dialog", rd7Var.x2);
+                        str = str3;
+                        edit.putString(str, rd7Var.B2);
+                        edit.putInt("promo_dialog_type", rd7Var.y2);
+                        String str10 = rd7Var.z2;
+                        if (str10 != null) {
+                            edit.putString("promo_psa_message", str10);
+                        } else {
+                            edit.remove("promo_psa_message");
+                        }
+                        String str11 = rd7Var.A2;
+                        if (str11 != null) {
+                            edit.putString("promo_psa_type", str11);
+                        } else {
+                            edit.remove("promo_psa_type");
+                        }
+                        edit.putInt("nextPromoInfoCheckTime", rd7Var.r2);
+                        edit.commit();
+                        pm.h3(new tz6(rd7Var, nkdVar, (byte) 14));
+                        str2 = "proxy_dialog";
+                        if (z) {
+                            j = j2;
+                        } else {
+                            j = j2;
+                            pm.h3(new o87((Object) rd7Var, j3, (Object) nkdVar, i3, (byte) 9));
+                        }
+                    } else {
+                        str = "proxyDialogAddress";
+                        str2 = "proxy_dialog";
+                        j = 0;
+                        rd7Var.r2 = rd7Var.getConnectionsManager().getCurrentTime() + 3600;
+                        z = true;
+                    }
+                    if (z) {
+                        rd7Var.x2 = j;
+                        rd7.g1().edit().putLong(str2, rd7Var.x2).remove(str).putInt("nextPromoInfoCheckTime", rd7Var.r2).commit();
+                        rd7Var.t2 = 0;
+                        rd7Var.s2 = false;
+                        pm.h3(new vb7(rd7Var, (byte) 15));
+                        break;
+                    }
+                }
+                break;
+            case 7:
+                qh0 qh0Var = (qh0) obj3;
+                e eVar2 = (e) obj;
+                vge vgeVar = (vge) obj2;
+                if (!(tLObject instanceof k8d)) {
+                    if (bvbVar != null) {
+                        pm.h3(new g56(i, bvbVar, eVar2, vgeVar));
+                        break;
+                    }
+                } else {
+                    rd7.w1(i).d4((k8d) tLObject, false);
+                    pm.h3(qh0Var);
+                    break;
+                }
+                break;
+            case 8:
+                pm.h3(new h87((Object) tLObject, obj3, obj2, this.b, obj, (byte) 26));
+                break;
+            case 9:
+                yga ygaVar = (yga) obj3;
+                d9e d9eVar = (d9e) obj;
+                pm.h3(new pj0((bf[]) obj2, (byte) 9));
+                int i6 = this.b;
+                if (bvbVar != null) {
+                    pm.h3(new yba((Object) ygaVar, i6, (Object) bvbVar, (Object) d9eVar, (byte) 2));
+                    break;
+                } else {
+                    rd7.w1(i6).d4((k8d) tLObject, false);
+                    break;
+                }
             default:
-                uv5 uv5Var = (uv5) obj6;
-                x68 x68Var = (x68) uv5Var.b;
-                x68Var.c0[0].setText((String) obj5);
-                x68Var.c0[1].setText((String) obj4);
-                x68Var.c0[2].setText((String) obj3);
-                x68Var.Y1(true, true);
-                uv5Var.c((sr7) obj2, (nw3) obj);
-                break;
+                o9e o9eVar = (o9e) obj2;
+                gv0 gv0Var = (gv0) obj;
+                if (bvbVar != null && ud4.r(bvbVar.text) && obj3 != null) {
+                    ud4.n(i).u(new Object[]{o9eVar, gv0Var}, obj3);
+                    break;
+                } else {
+                    gv0Var.run(tLObject, bvbVar);
+                    break;
+                }
         }
     }
 
-    public /* synthetic */ wi(s8d s8dVar, l5 l5Var, wu1 wu1Var, iqb iqbVar, z77 z77Var, bh2[] bh2VarArr, wue wueVar) {
-        this.a = (byte) 0;
-        this.c = s8dVar;
-        this.b = l5Var;
-        this.d = wu1Var;
-        this.e = iqbVar;
-        this.f = z77Var;
-        this.h = bh2VarArr;
-    }
-
-    public /* synthetic */ wi(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
+    public /* synthetic */ wi(Object obj, int i, Object obj2, Object obj3, byte b) {
         this.a = b;
         this.c = obj;
-        this.b = obj2;
-        this.d = obj3;
-        this.e = obj4;
-        this.f = obj5;
-        this.h = obj6;
+        this.b = i;
+        this.d = obj2;
+        this.e = obj3;
+    }
+
+    public /* synthetic */ wi(Object obj, Object obj2, int i, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
+        this.e = obj3;
+    }
+
+    public /* synthetic */ wi(LaunchActivity launchActivity, Uri uri, int i, bf bfVar) {
+        this.a = (byte) 4;
+        this.c = launchActivity;
+        this.e = uri;
+        this.b = i;
+        this.d = bfVar;
     }
 }

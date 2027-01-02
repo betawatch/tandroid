@@ -1,45 +1,33 @@
 // default package
 
-import java.util.ArrayList;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class r81 extends q81 {
-    public final ArrayList f;
-    public final /* synthetic */ e91 h;
+public final class r81 extends na {
+    public u71 c;
+    public e81 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r81(e91 e91Var, int i) {
-        super(i);
-        this.h = e91Var;
-        this.f = new ArrayList();
-    }
-
-    @Override // qb9
-    public final boolean D(rc9 rc9Var) {
-        return !(this instanceof z81);
-    }
-
-    @Override // q81
-    public void F() {
-        ArrayList arrayList = this.f;
-        arrayList.clear();
-        ArrayList arrayList2 = this.e;
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        l81 l81Var = this.h.h;
-        if (l81Var != null) {
-            byte b = this.d;
-            ArrayList arrayList3 = b == 1 ? l81Var.d : b == 2 ? l81Var.e : b == 3 ? l81Var.f : b == 5 ? l81Var.g : b == 4 ? l81Var.h : null;
-            if (arrayList3 != null) {
-                for (int i = 0; i < arrayList3.size(); i++) {
-                    k81 k81Var = (k81) arrayList3.get(i);
-                    x81 x81Var = new x81(2, true);
-                    x81Var.d = k81Var;
-                    arrayList2.add(x81Var);
+    public final boolean equals(Object obj) {
+        e81 e81Var;
+        e81 e81Var2;
+        u71 u71Var;
+        u71 u71Var2;
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && r81.class == obj.getClass()) {
+            r81 r81Var = (r81) obj;
+            int i = this.a;
+            if (i == r81Var.a) {
+                if (i == 1 && (u71Var = this.c) != null && (u71Var2 = r81Var.c) != null) {
+                    return u71Var.a == u71Var2.a;
+                }
+                if (i == 2 && (e81Var = this.d) != null && (e81Var2 = r81Var.d) != null) {
+                    return Objects.equals(e81Var.a, e81Var2.a);
                 }
             }
         }
-        E(arrayList, arrayList2);
+        return false;
     }
 }

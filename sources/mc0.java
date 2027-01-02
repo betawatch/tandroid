@@ -1,57 +1,91 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.os.Build;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class mc0 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final byte e;
-    public final e17 f;
+    public final int a;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final boolean e;
+    public final int f;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public mc0(String str, String str2, String str3, String str4, int i, e17 e17Var) {
+    public mc0(int i, int i2, int i3, long j, long j2, boolean z) {
+        String str = Build.MODEL;
+        String str2 = Build.MANUFACTURER;
+        String str3 = Build.PRODUCT;
+        this.a = i;
         if (str == null) {
-            scg.i("Null appIdentifier");
+            tag.j("Null model");
             throw null;
         }
-        this.a = str;
+        this.b = i2;
+        this.c = j;
+        this.d = j2;
+        this.e = z;
+        this.f = i3;
         if (str2 == null) {
-            scg.i("Null versionCode");
+            tag.j("Null manufacturer");
             throw null;
         }
-        this.b = str2;
-        if (str3 == null) {
-            scg.i("Null versionName");
-            throw null;
+        if (str3 != null) {
+            return;
         }
-        this.c = str3;
-        if (str4 == null) {
-            scg.i("Null installUuid");
-            throw null;
-        }
-        this.d = str4;
-        this.e = i;
-        this.f = e17Var;
+        tag.j("Null modelClass");
+        throw null;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof mc0) {
-            mc0 mc0Var = (mc0) obj;
-            return this.a.equals(mc0Var.a) && this.b.equals(mc0Var.b) && this.c.equals(mc0Var.c) && this.d.equals(mc0Var.d) && this.e == mc0Var.e && this.f == mc0Var.f;
+        if (!(obj instanceof mc0)) {
+            return false;
         }
-        return false;
+        mc0 mc0Var = (mc0) obj;
+        if (this.a != mc0Var.a) {
+            return false;
+        }
+        String str = Build.MODEL;
+        if (!str.equals(str) || this.b != mc0Var.b || this.c != mc0Var.c || this.d != mc0Var.d || this.e != mc0Var.e || this.f != mc0Var.f) {
+            return false;
+        }
+        String str2 = Build.MANUFACTURER;
+        if (!str2.equals(str2)) {
+            return false;
+        }
+        String str3 = Build.PRODUCT;
+        return str3.equals(str3);
     }
 
     public final int hashCode() {
-        return ((((((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e) * 1000003) ^ this.f.hashCode();
+        int hashCode = (((((this.a ^ 1000003) * 1000003) ^ Build.MODEL.hashCode()) * 1000003) ^ this.b) * 1000003;
+        long j = this.c;
+        int i = (hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003;
+        long j2 = this.d;
+        return ((((((((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ (this.e ? 1231 : 1237)) * 1000003) ^ this.f) * 1000003) ^ Build.MANUFACTURER.hashCode()) * 1000003) ^ Build.PRODUCT.hashCode();
     }
 
     public final String toString() {
-        return "AppData{appIdentifier=" + this.a + ", versionCode=" + this.b + ", versionName=" + this.c + ", installUuid=" + this.d + ", deliveryMechanism=" + ((int) this.e) + ", developmentPlatformProvider=" + this.f + "}";
+        StringBuilder sb = new StringBuilder("DeviceData{arch=");
+        sb.append(this.a);
+        sb.append(", model=");
+        sb.append(Build.MODEL);
+        sb.append(", availableProcessors=");
+        sb.append(this.b);
+        sb.append(", totalRam=");
+        sb.append(this.c);
+        sb.append(", diskSpace=");
+        sb.append(this.d);
+        sb.append(", isEmulator=");
+        sb.append(this.e);
+        sb.append(", state=");
+        sb.append(this.f);
+        sb.append(", manufacturer=");
+        sb.append(Build.MANUFACTURER);
+        sb.append(", modelClass=");
+        return b50.k(sb, Build.PRODUCT, "}");
     }
 }

@@ -1,23 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class rqh {
-    public static sx2 a(sx2 sx2Var, tx2 tx2Var) {
-        tx2Var.getClass();
-        if (lv5.a(sx2Var.getKey(), tx2Var)) {
-            return sx2Var;
-        }
-        return null;
-    }
+public final class rqh implements vt7 {
+    public static final rqh a = new rqh();
+    public static final ob4 b = new ob4("imageFormat", b50.o(zlg.i(ovg.class, new jtg(1))));
+    public static final ob4 c = new ob4("originalImageSize", b50.o(zlg.i(ovg.class, new jtg(2))));
+    public static final ob4 d = new ob4("compressedImageSize", b50.o(zlg.i(ovg.class, new jtg(3))));
+    public static final ob4 e = new ob4("isOdmlImage", b50.o(zlg.i(ovg.class, new jtg(4))));
 
-    public static ux2 b(sx2 sx2Var, tx2 tx2Var) {
-        tx2Var.getClass();
-        return lv5.a(sx2Var.getKey(), tx2Var) ? c44.a : sx2Var;
-    }
-
-    public static ux2 c(sx2 sx2Var, ux2 ux2Var) {
-        ux2Var.getClass();
-        return ux2Var == c44.a ? sx2Var : (ux2) ux2Var.fold(sx2Var, new gn2((byte) 1));
+    @Override // c34
+    public final void a(Object obj, Object obj2) {
+        rgi rgiVar = (rgi) obj;
+        wt7 wt7Var = (wt7) obj2;
+        wt7Var.a(b, rgiVar.a);
+        wt7Var.a(c, rgiVar.b);
+        wt7Var.a(d, null);
+        wt7Var.a(e, null);
     }
 }

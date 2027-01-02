@@ -2,73 +2,31 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public class kbd extends jbd {
+public final class kbd extends hbd {
+    public long sticker_id;
+    public a5c stickerset;
+
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "wallPaperSettings";
+        return "videoSizeStickerMarkup";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.blur = TLObject.hasFlag(readInt32, 2);
-        this.motion = TLObject.hasFlag(this.flags, 4);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.background_color = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.second_background_color = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.third_background_color = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.fourth_background_color = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.intensity = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.rotation = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 128)) {
-            this.emoticon = inputSerializedData.readString(z);
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.stickerset = a5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.sticker_id = inputSerializedData.readInt64(z);
+        this.background_colors = Vector.deserializeInt(inputSerializedData, z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(925826256);
-        int flag = TLObject.setFlag(this.flags, 2, this.blur);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 4, this.motion);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.background_color);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            outputSerializedData.writeInt32(this.second_background_color);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            outputSerializedData.writeInt32(this.third_background_color);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            outputSerializedData.writeInt32(this.fourth_background_color);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeInt32(this.intensity);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            outputSerializedData.writeInt32(this.rotation);
-        }
-        if (TLObject.hasFlag(this.flags, 128)) {
-            outputSerializedData.writeString(this.emoticon);
-        }
+        outputSerializedData.writeInt32(228623102);
+        this.stickerset.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.sticker_id);
+        Vector.serializeInt(outputSerializedData, this.background_colors);
     }
 }

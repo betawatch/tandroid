@@ -34,23 +34,23 @@ import java.util.WeakHashMap;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public class RecyclerView extends ViewGroup {
     public static final int[] U0 = {R.attr.clipToPadding};
-    public static final bh3 V0 = new bh3(3);
+    public static final zf3 V0 = new zf3(3);
     public ArrayList A0;
     public boolean B0;
     public boolean C0;
-    public final je8 D0;
+    public final mq6 D0;
     public boolean E0;
-    public tc9 F0;
+    public b99 F0;
     public final int[] G0;
     public final ArrayList H;
-    public uo7 H0;
+    public gm7 H0;
     public final ArrayList I;
     public final int[] I0;
-    public gc9 J;
+    public o89 J;
     public final int[] J0;
     public boolean K;
     public int K0;
@@ -63,9 +63,9 @@ public class RecyclerView extends ViewGroup {
     public boolean O;
     public final ArrayList O0;
     public boolean P;
-    public final ub9 P0;
+    public final c89 P0;
     public boolean Q;
-    public final g88 Q0;
+    public final pa2 Q0;
     public int R;
     public String R0;
     public final AccessibilityManager S;
@@ -75,19 +75,19 @@ public class RecyclerView extends ViewGroup {
     public boolean U;
     public boolean V;
     public int W;
-    public final za5 a;
+    public final d95 a;
     public int a0;
-    public final xh2 b;
-    public zb9 b0;
-    public lc9 c;
+    public final bh2 b;
+    public h89 b0;
+    public t89 c;
     public EdgeEffect c0;
     public final la d;
     public EdgeEffect d0;
-    public final f17 e;
+    public final yy6 e;
     public EdgeEffect e0;
-    public final xc9 f;
+    public final lq8 f;
     public EdgeEffect f0;
-    public ac9 g0;
+    public i89 g0;
     public boolean h;
     public int h0;
     public int i0;
@@ -95,10 +95,10 @@ public class RecyclerView extends ViewGroup {
     public int k0;
     public int l0;
     public int m0;
-    public final ub9 n;
+    public final c89 n;
     public int n0;
     public int o0;
-    public fc9 p0;
+    public n89 p0;
     public final int q0;
     public final Rect r;
     public final int r0;
@@ -106,23 +106,23 @@ public class RecyclerView extends ViewGroup {
     public final float s0;
     public final float t0;
     public boolean u0;
-    public final qc9 v0;
+    public final y89 v0;
     public final RectF w;
-    public fx4 w0;
-    public vb9 x;
+    public lv4 w0;
+    public d89 x;
     public final ep x0;
-    public cc9 y;
-    public final oc9 y0;
-    public hc9 z0;
+    public k89 y;
+    public final w89 y0;
+    public p89 z0;
 
     /* JADX WARN: Multi-variable type inference failed */
     public RecyclerView(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, 0);
         float a;
-        this.a = new za5(this, (byte) 3);
-        this.b = new xh2(this);
-        this.f = new xc9((byte) 18);
-        this.n = new ub9(this, 0 == true ? 1 : 0);
+        this.a = new d95(this, (byte) 3);
+        this.b = new bh2(this);
+        this.f = new lq8((byte) 20);
+        this.n = new c89(this, 0 == true ? 1 : 0);
         this.r = new Rect();
         this.s = new Rect();
         this.w = new RectF();
@@ -133,33 +133,32 @@ public class RecyclerView extends ViewGroup {
         this.V = false;
         this.W = 0;
         this.a0 = 0;
-        this.b0 = new zb9();
-        this.g0 = new ad3();
+        this.b0 = new h89();
+        this.g0 = new wb3();
         this.h0 = 0;
         this.i0 = -1;
         this.s0 = Float.MIN_VALUE;
         this.t0 = Float.MIN_VALUE;
-        byte b = 1;
         this.u0 = true;
-        this.v0 = new qc9(this);
+        this.v0 = new y89(this);
         this.x0 = new ep((byte) 3);
-        oc9 oc9Var = new oc9();
-        oc9Var.a = -1;
-        oc9Var.b = 0;
-        oc9Var.c = 0;
-        oc9Var.d = (byte) 1;
-        oc9Var.e = 0;
-        oc9Var.f = false;
-        oc9Var.g = false;
-        oc9Var.h = false;
-        oc9Var.i = false;
-        oc9Var.j = false;
-        oc9Var.k = false;
-        this.y0 = oc9Var;
+        w89 w89Var = new w89();
+        w89Var.a = -1;
+        w89Var.b = 0;
+        w89Var.c = 0;
+        w89Var.d = (byte) 1;
+        w89Var.e = 0;
+        w89Var.f = false;
+        w89Var.g = false;
+        w89Var.h = false;
+        w89Var.i = false;
+        w89Var.j = false;
+        w89Var.k = false;
+        this.y0 = w89Var;
         this.B0 = false;
         this.C0 = false;
-        je8 je8Var = new je8(this, (byte) 8);
-        this.D0 = je8Var;
+        mq6 mq6Var = new mq6((Object) this, (byte) 16);
+        this.D0 = mq6Var;
         this.E0 = false;
         this.G0 = new int[2];
         this.I0 = new int[2];
@@ -169,8 +168,8 @@ public class RecyclerView extends ViewGroup {
         this.M0 = null;
         this.N0 = new int[2];
         this.O0 = new ArrayList();
-        this.P0 = new ub9(this, b);
-        this.Q0 = new g88(this, (byte) 11);
+        this.P0 = new c89(this, (byte) 1);
+        this.Q0 = new pa2(this);
         this.S0 = true;
         this.T0 = false;
         if (attributeSet != null) {
@@ -186,28 +185,28 @@ public class RecyclerView extends ViewGroup {
         this.o0 = viewConfiguration.getScaledTouchSlop();
         int i = Build.VERSION.SDK_INT;
         if (i >= 26) {
-            Method method = gqf.a;
-            a = yt5.d(viewConfiguration);
+            Method method = fqf.a;
+            a = zr5.d(viewConfiguration);
         } else {
-            a = gqf.a(viewConfiguration, context);
+            a = fqf.a(viewConfiguration, context);
         }
         this.s0 = a;
-        this.t0 = i >= 26 ? yt5.e(viewConfiguration) : gqf.a(viewConfiguration, context);
+        this.t0 = i >= 26 ? zr5.e(viewConfiguration) : fqf.a(viewConfiguration, context);
         this.q0 = viewConfiguration.getScaledMinimumFlingVelocity();
         this.r0 = viewConfiguration.getScaledMaximumFlingVelocity();
         setWillNotDraw(getOverScrollMode() == 2);
-        this.g0.a = je8Var;
-        this.d = new la(new m59(this, b));
-        this.e = new f17(new fx6((Object) this, (byte) 17));
-        WeakHashMap weakHashMap = fqf.a;
-        if ((i >= 26 ? zpf.a(this) : 0) == 0 && i >= 26) {
-            zpf.b(this, 8);
+        this.g0.a = mq6Var;
+        this.d = new la(new vm7(this, (byte) 12));
+        this.e = new yy6(new dk8(this, (byte) 6));
+        WeakHashMap weakHashMap = eqf.a;
+        if ((i >= 26 ? ypf.a(this) : 0) == 0 && i >= 26) {
+            ypf.b(this, 8);
         }
         if (getImportantForAccessibility() == 0) {
             setImportantForAccessibility(1);
         }
         this.S = (AccessibilityManager) getContext().getSystemService("accessibility");
-        setAccessibilityDelegateCompat(new tc9(this));
+        setAccessibilityDelegateCompat(new b99(this));
         setDescendantFocusability(262144);
         setNestedScrollingEnabled(true);
     }
@@ -231,7 +230,7 @@ public class RecyclerView extends ViewGroup {
     }
 
     public static int U(View view) {
-        rc9 X = X(view);
+        z89 X = X(view);
         if (X != null) {
             return X.b();
         }
@@ -239,52 +238,52 @@ public class RecyclerView extends ViewGroup {
     }
 
     public static int V(View view) {
-        rc9 X = X(view);
+        z89 X = X(view);
         if (X != null) {
             return X.c();
         }
         return -1;
     }
 
-    public static rc9 X(View view) {
+    public static z89 X(View view) {
         if (view == null) {
             return null;
         }
         ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
-        if (layoutParams instanceof dc9) {
-            return ((dc9) layoutParams).a;
+        if (layoutParams instanceof l89) {
+            return ((l89) layoutParams).a;
         }
         return null;
     }
 
     public static void Y(View view, Rect rect) {
-        dc9 dc9Var = (dc9) view.getLayoutParams();
-        Rect rect2 = dc9Var.b;
-        rect.set((view.getLeft() - rect2.left) - ((ViewGroup.MarginLayoutParams) dc9Var).leftMargin, (view.getTop() - rect2.top) - ((ViewGroup.MarginLayoutParams) dc9Var).topMargin, view.getRight() + rect2.right + ((ViewGroup.MarginLayoutParams) dc9Var).rightMargin, view.getBottom() + rect2.bottom + ((ViewGroup.MarginLayoutParams) dc9Var).bottomMargin);
+        l89 l89Var = (l89) view.getLayoutParams();
+        Rect rect2 = l89Var.b;
+        rect.set((view.getLeft() - rect2.left) - ((ViewGroup.MarginLayoutParams) l89Var).leftMargin, (view.getTop() - rect2.top) - ((ViewGroup.MarginLayoutParams) l89Var).topMargin, view.getRight() + rect2.right + ((ViewGroup.MarginLayoutParams) l89Var).rightMargin, view.getBottom() + rect2.bottom + ((ViewGroup.MarginLayoutParams) l89Var).bottomMargin);
     }
 
-    private uo7 getScrollingChildHelper() {
-        uo7 uo7Var = this.H0;
-        if (uo7Var != null) {
-            return uo7Var;
+    private gm7 getScrollingChildHelper() {
+        gm7 gm7Var = this.H0;
+        if (gm7Var != null) {
+            return gm7Var;
         }
-        uo7 uo7Var2 = new uo7(this);
-        this.H0 = uo7Var2;
-        return uo7Var2;
+        gm7 gm7Var2 = new gm7(this);
+        this.H0 = gm7Var2;
+        return gm7Var2;
     }
 
-    public static void p(rc9 rc9Var) {
-        WeakReference weakReference = rc9Var.b;
+    public static void p(z89 z89Var) {
+        WeakReference weakReference = z89Var.b;
         if (weakReference != null) {
             View view = (View) weakReference.get();
             while (view != null) {
-                if (view == rc9Var.a) {
+                if (view == z89Var.a) {
                     return;
                 }
                 Object parent = view.getParent();
                 view = parent instanceof View ? (View) parent : null;
             }
-            rc9Var.b = null;
+            z89Var.b = null;
         }
     }
 
@@ -294,40 +293,40 @@ public class RecyclerView extends ViewGroup {
         int scrollY = getScrollY();
         onScrollChanged(scrollX, scrollY, scrollX - i, scrollY - i2);
         q0(i2);
-        hc9 hc9Var = this.z0;
-        if (hc9Var != null) {
-            hc9Var.b(this, i, i2);
+        p89 p89Var = this.z0;
+        if (p89Var != null) {
+            p89Var.b(this, i, i2);
         }
         ArrayList arrayList = this.A0;
         if (arrayList != null) {
             for (int size = arrayList.size() - 1; size >= 0; size--) {
-                ((hc9) this.A0.get(size)).b(this, i, i2);
+                ((p89) this.A0.get(size)).b(this, i, i2);
             }
         }
         this.a0--;
     }
 
     public final void A0(int i, int i2, int[] iArr) {
-        rc9 rc9Var;
+        z89 z89Var;
         F0();
         m0();
-        int i3 = b8f.a;
+        int i3 = e8f.a;
         Trace.beginSection("RV Scroll");
-        oc9 oc9Var = this.y0;
-        G(oc9Var);
-        xh2 xh2Var = this.b;
-        int l0 = i != 0 ? this.y.l0(i, xh2Var, oc9Var) : 0;
-        int n0 = i2 != 0 ? this.y.n0(i2, xh2Var, oc9Var) : 0;
+        w89 w89Var = this.y0;
+        G(w89Var);
+        bh2 bh2Var = this.b;
+        int l0 = i != 0 ? this.y.l0(i, bh2Var, w89Var) : 0;
+        int n0 = i2 != 0 ? this.y.n0(i2, bh2Var, w89Var) : 0;
         Trace.endSection();
-        f17 f17Var = this.e;
-        int I = f17Var.I();
-        for (int i4 = 0; i4 < I; i4++) {
-            View H = f17Var.H(i4);
-            rc9 W = W(H);
-            if (W != null && (rc9Var = W.k) != null) {
-                View view = rc9Var.a;
-                int left = H.getLeft();
-                int top = H.getTop();
+        yy6 yy6Var = this.e;
+        int K = yy6Var.K();
+        for (int i4 = 0; i4 < K; i4++) {
+            View I = yy6Var.I(i4);
+            z89 W = W(I);
+            if (W != null && (z89Var = W.k) != null) {
+                View view = z89Var.a;
+                int left = I.getLeft();
+                int top = I.getTop();
                 if (left != view.getLeft() || top != view.getTop()) {
                     view.layout(left, top, view.getWidth() + left, view.getHeight() + top);
                 }
@@ -360,11 +359,11 @@ public class RecyclerView extends ViewGroup {
             return;
         }
         I0();
-        cc9 cc9Var = this.y;
-        if (cc9Var == null) {
+        k89 k89Var = this.y;
+        if (k89Var == null) {
             Log.e("RecyclerView", "Cannot scroll to position a LayoutManager set. Call setLayoutManager with a non-null argument.");
         } else {
-            cc9Var.m0(i);
+            k89Var.m0(i);
             awakenScrollBars();
         }
     }
@@ -384,15 +383,15 @@ public class RecyclerView extends ViewGroup {
     }
 
     public final void C0(int i, int i2, Interpolator interpolator) {
-        cc9 cc9Var = this.y;
-        if (cc9Var == null) {
+        k89 k89Var = this.y;
+        if (k89Var == null) {
             Log.e("RecyclerView", "Cannot smooth scroll without a LayoutManager set. Call setLayoutManager with a non-null argument.");
             return;
         }
         if (this.P) {
             return;
         }
-        if (!cc9Var.d()) {
+        if (!k89Var.d()) {
             i = 0;
         }
         if (!this.y.e()) {
@@ -452,11 +451,11 @@ public class RecyclerView extends ViewGroup {
         if (this.P) {
             return;
         }
-        cc9 cc9Var = this.y;
-        if (cc9Var == null) {
+        k89 k89Var = this.y;
+        if (k89Var == null) {
             Log.e("RecyclerView", "Cannot smooth scroll without a LayoutManager set. Call setLayoutManager with a non-null argument.");
         } else {
-            cc9Var.u0(this, this.y0, i);
+            k89Var.u0(this, this.y0, i);
         }
     }
 
@@ -494,15 +493,15 @@ public class RecyclerView extends ViewGroup {
         this.O = false;
     }
 
-    public final void G(oc9 oc9Var) {
+    public final void G(w89 w89Var) {
         if (getScrollState() != 2) {
-            oc9Var.getClass();
+            w89Var.getClass();
             return;
         }
         OverScroller overScroller = this.v0.c;
         overScroller.getFinalX();
         overScroller.getCurrX();
-        oc9Var.getClass();
+        w89Var.getClass();
         overScroller.getFinalY();
         overScroller.getCurrY();
     }
@@ -528,13 +527,13 @@ public class RecyclerView extends ViewGroup {
     }
 
     public View H(float f, float f2) {
-        f17 f17Var = this.e;
-        for (int I = f17Var.I() - 1; I >= 0; I--) {
-            View H = f17Var.H(I);
-            float translationX = H.getTranslationX();
-            float translationY = H.getTranslationY();
-            if (f >= H.getLeft() + translationX && f <= H.getRight() + translationX && f2 >= H.getTop() + translationY && f2 <= H.getBottom() + translationY) {
-                return H;
+        yy6 yy6Var = this.e;
+        for (int K = yy6Var.K() - 1; K >= 0; K--) {
+            View I = yy6Var.I(K);
+            float translationX = I.getTranslationX();
+            float translationY = I.getTranslationY();
+            if (f >= I.getLeft() + translationX && f <= I.getRight() + translationX && f2 >= I.getTop() + translationY && f2 <= I.getBottom() + translationY) {
+                return I;
             }
         }
         return null;
@@ -561,22 +560,22 @@ public class RecyclerView extends ViewGroup {
     }
 
     public void I0() {
-        nc9 nc9Var;
+        v89 v89Var;
         setScrollState(0);
-        qc9 qc9Var = this.v0;
-        RecyclerView recyclerView = qc9Var.h;
+        y89 y89Var = this.v0;
+        RecyclerView recyclerView = y89Var.h;
         if (recyclerView.S0) {
-            recyclerView.removeCallbacks(qc9Var);
-            qc9Var.c.abortAnimation();
+            recyclerView.removeCallbacks(y89Var);
+            y89Var.c.abortAnimation();
         }
-        cc9 cc9Var = this.y;
-        if (cc9Var == null || (nc9Var = cc9Var.e) == null) {
+        k89 k89Var = this.y;
+        if (k89Var == null || (v89Var = k89Var.e) == null) {
             return;
         }
-        nc9Var.h();
+        v89Var.h();
     }
 
-    public final rc9 J(View view) {
+    public final z89 J(View view) {
         View I = I(view);
         if (I == null) {
             return null;
@@ -589,9 +588,9 @@ public class RecyclerView extends ViewGroup {
         ArrayList arrayList = this.I;
         int size = arrayList.size();
         for (int i = 0; i < size; i++) {
-            gc9 gc9Var = (gc9) arrayList.get(i);
-            if (gc9Var.b(this, motionEvent) && action != 3) {
-                this.J = gc9Var;
+            o89 o89Var = (o89) arrayList.get(i);
+            if (o89Var.b(this, motionEvent) && action != 3) {
+                this.J = o89Var;
                 return true;
             }
         }
@@ -599,17 +598,17 @@ public class RecyclerView extends ViewGroup {
     }
 
     public final void L(int[] iArr) {
-        f17 f17Var = this.e;
-        int I = f17Var.I();
-        if (I == 0) {
+        yy6 yy6Var = this.e;
+        int K = yy6Var.K();
+        if (K == 0) {
             iArr[0] = -1;
             iArr[1] = -1;
             return;
         }
         int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
         int i2 = TLObject.FLAG_31;
-        for (int i3 = 0; i3 < I; i3++) {
-            rc9 X = X(f17Var.H(i3));
+        for (int i3 = 0; i3 < K; i3++) {
+            z89 X = X(yy6Var.I(i3));
             if (X != null && !X.r()) {
                 int c = X.c();
                 if (c < i) {
@@ -624,23 +623,23 @@ public class RecyclerView extends ViewGroup {
         iArr[1] = i2;
     }
 
-    public final rc9 N(int i) {
-        rc9 rc9Var = null;
+    public final z89 N(int i) {
+        z89 z89Var = null;
         if (this.U) {
             return null;
         }
-        f17 f17Var = this.e;
-        int N = f17Var.N();
-        for (int i2 = 0; i2 < N; i2++) {
-            rc9 X = X(f17Var.M(i2));
+        yy6 yy6Var = this.e;
+        int Q = yy6Var.Q();
+        for (int i2 = 0; i2 < Q; i2++) {
+            z89 X = X(yy6Var.P(i2));
             if (X != null && !X.j() && Q(X) == i) {
-                if (!((ArrayList) f17Var.d).contains(X.a)) {
+                if (!((ArrayList) yy6Var.d).contains(X.a)) {
                     return X;
                 }
-                rc9Var = X;
+                z89Var = X;
             }
         }
-        return rc9Var;
+        return z89Var;
     }
 
     /* JADX WARN: Removed duplicated region for block: B:12:0x0033  */
@@ -648,50 +647,50 @@ public class RecyclerView extends ViewGroup {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final rc9 O(int i, boolean z) {
-        f17 f17Var = this.e;
-        int N = f17Var.N();
-        rc9 rc9Var = null;
-        for (int i2 = 0; i2 < N; i2++) {
-            rc9 X = X(f17Var.M(i2));
+    public final z89 O(int i, boolean z) {
+        yy6 yy6Var = this.e;
+        int Q = yy6Var.Q();
+        z89 z89Var = null;
+        for (int i2 = 0; i2 < Q; i2++) {
+            z89 X = X(yy6Var.P(i2));
             if (X != null && !X.j()) {
                 if (z) {
                     if (X.c != i) {
                         continue;
                     }
-                    if (((ArrayList) f17Var.d).contains(X.a)) {
+                    if (((ArrayList) yy6Var.d).contains(X.a)) {
                         return X;
                     }
-                    rc9Var = X;
+                    z89Var = X;
                 } else {
                     if (X.c() != i) {
                         continue;
                     }
-                    if (((ArrayList) f17Var.d).contains(X.a)) {
+                    if (((ArrayList) yy6Var.d).contains(X.a)) {
                     }
                 }
             }
         }
-        return rc9Var;
+        return z89Var;
     }
 
-    public final void P(au2 au2Var) {
+    public final void P(dt2 dt2Var) {
         for (int i = 0; i < getChildCount(); i++) {
-            au2Var.accept(getChildAt(i));
+            dt2Var.accept(getChildAt(i));
         }
         for (int i2 = 0; i2 < getHiddenChildCount(); i2++) {
-            au2Var.accept(Z(i2));
+            dt2Var.accept(Z(i2));
         }
         for (int i3 = 0; i3 < getAttachedScrapChildCount(); i3++) {
-            au2Var.accept(R(i3));
+            dt2Var.accept(R(i3));
         }
     }
 
-    public final int Q(rc9 rc9Var) {
-        if (rc9Var.e(524) || !rc9Var.g()) {
+    public final int Q(z89 z89Var) {
+        if (z89Var.e(524) || !z89Var.g()) {
             return -1;
         }
-        int i = rc9Var.c;
+        int i = z89Var.c;
         ArrayList arrayList = (ArrayList) this.d.d;
         int size = arrayList.size();
         for (int i2 = 0; i2 < size; i2++) {
@@ -733,9 +732,9 @@ public class RecyclerView extends ViewGroup {
         if (i < 0) {
             return null;
         }
-        xh2 xh2Var = this.b;
-        if (i < ((ArrayList) xh2Var.c).size()) {
-            return ((rc9) ((ArrayList) xh2Var.c).get(i)).a;
+        bh2 bh2Var = this.b;
+        if (i < ((ArrayList) bh2Var.c).size()) {
+            return ((z89) ((ArrayList) bh2Var.c).get(i)).a;
         }
         return null;
     }
@@ -744,23 +743,23 @@ public class RecyclerView extends ViewGroup {
         if (i < 0) {
             return null;
         }
-        xh2 xh2Var = this.b;
-        if (i < ((ArrayList) xh2Var.e).size()) {
-            return ((rc9) ((ArrayList) xh2Var.e).get(i)).a;
+        bh2 bh2Var = this.b;
+        if (i < ((ArrayList) bh2Var.e).size()) {
+            return ((z89) ((ArrayList) bh2Var.e).get(i)).a;
         }
         return null;
     }
 
-    public final long T(rc9 rc9Var) {
-        return this.x.b ? rc9Var.e : rc9Var.c;
+    public final long T(z89 z89Var) {
+        return this.x.b ? z89Var.e : z89Var.c;
     }
 
-    public final rc9 W(View view) {
+    public final z89 W(View view) {
         ViewParent parent = view.getParent();
         if (parent == null || parent == this) {
             return X(view);
         }
-        zw1.f("View ", view, " is not a direct child of ", this);
+        nw1.e("View ", view, " is not a direct child of ", this);
         return null;
     }
 
@@ -773,25 +772,25 @@ public class RecyclerView extends ViewGroup {
     }
 
     public final Rect a0(View view) {
-        dc9 dc9Var = (dc9) view.getLayoutParams();
-        boolean z = dc9Var.c;
-        Rect rect = dc9Var.b;
+        l89 l89Var = (l89) view.getLayoutParams();
+        boolean z = l89Var.c;
+        Rect rect = l89Var.b;
         if (z) {
-            oc9 oc9Var = this.y0;
-            if (!oc9Var.g || (!dc9Var.a.m() && !dc9Var.a.h())) {
+            w89 w89Var = this.y0;
+            if (!w89Var.g || (!l89Var.a.m() && !l89Var.a.h())) {
                 rect.set(0, 0, 0, 0);
                 ArrayList arrayList = this.H;
                 int size = arrayList.size();
                 for (int i = 0; i < size; i++) {
                     Rect rect2 = this.r;
                     rect2.set(0, 0, 0, 0);
-                    ((bc9) arrayList.get(i)).d(rect2, view, this, oc9Var);
+                    ((j89) arrayList.get(i)).d(rect2, view, this, w89Var);
                     rect.left += rect2.left;
                     rect.top += rect2.top;
                     rect.right += rect2.right;
                     rect.bottom += rect2.bottom;
                 }
-                dc9Var.c = false;
+                l89Var.c = false;
                 return rect;
             }
         }
@@ -800,66 +799,66 @@ public class RecyclerView extends ViewGroup {
 
     @Override // android.view.ViewGroup, android.view.View
     public final void addFocusables(ArrayList arrayList, int i, int i2) {
-        cc9 cc9Var = this.y;
-        if (cc9Var != null) {
-            cc9Var.getClass();
+        k89 k89Var = this.y;
+        if (k89Var != null) {
+            k89Var.getClass();
         }
         super.addFocusables(arrayList, i, i2);
     }
 
-    public final bc9 b0(int i) {
+    public final j89 b0(int i) {
         int itemDecorationCount = getItemDecorationCount();
         if (i >= 0 && i < itemDecorationCount) {
-            return (bc9) this.H.get(i);
+            return (j89) this.H.get(i);
         }
-        lq3.d(of4.p(i, itemDecorationCount, " is an invalid index for size "));
+        cp3.d(vd4.p(i, itemDecorationCount, " is an invalid index for size "));
         return null;
     }
 
-    public final void c0(long j, rc9 rc9Var, rc9 rc9Var2) {
-        f17 f17Var = this.e;
-        int I = f17Var.I();
-        for (int i = 0; i < I; i++) {
-            rc9 X = X(f17Var.H(i));
-            if (X != rc9Var && T(X) == j) {
-                vb9 vb9Var = this.x;
-                if (vb9Var == null || !vb9Var.b) {
+    public final void c0(long j, z89 z89Var, z89 z89Var2) {
+        yy6 yy6Var = this.e;
+        int K = yy6Var.K();
+        for (int i = 0; i < K; i++) {
+            z89 X = X(yy6Var.I(i));
+            if (X != z89Var && T(X) == j) {
+                d89 d89Var = this.x;
+                if (d89Var == null || !d89Var.b) {
                     StringBuilder sb = new StringBuilder("Two different ViewHolders have the same change ID. This might happen due to inconsistent Adapter update events or if the LayoutManager lays out the same View multiple times.\n ViewHolder 1:");
                     sb.append(X);
                     sb.append(" \n View Holder 2:");
-                    sb.append(rc9Var);
-                    v8f.i(sb, F());
+                    sb.append(z89Var);
+                    o7f.h(sb, F());
                     return;
                 }
                 StringBuilder sb2 = new StringBuilder("Two different ViewHolders have the same stable ID. Stable IDs in your adapter MUST BE unique and SHOULD NOT change.\n ViewHolder 1:");
                 sb2.append(X);
                 sb2.append(" \n View Holder 2:");
-                sb2.append(rc9Var);
-                v8f.i(sb2, F());
+                sb2.append(z89Var);
+                o7f.h(sb2, F());
                 return;
             }
         }
-        Log.e("RecyclerView", "Problem while matching changed view holders with the newones. The pre-layout information for the change holder " + rc9Var2 + " cannot be found but it is necessary for " + rc9Var + F());
+        Log.e("RecyclerView", "Problem while matching changed view holders with the newones. The pre-layout information for the change holder " + z89Var2 + " cannot be found but it is necessary for " + z89Var + F());
     }
 
     @Override // android.view.ViewGroup
     public final boolean checkLayoutParams(ViewGroup.LayoutParams layoutParams) {
-        return (layoutParams instanceof dc9) && this.y.f((dc9) layoutParams);
+        return (layoutParams instanceof l89) && this.y.f((l89) layoutParams);
     }
 
     @Override // android.view.View
     public final int computeHorizontalScrollExtent() {
-        cc9 cc9Var = this.y;
-        if (cc9Var == null || !cc9Var.d()) {
+        k89 k89Var = this.y;
+        if (k89Var == null || !k89Var.d()) {
             return 0;
         }
-        return ((l86) this.y).A0(this.y0);
+        return ((h66) this.y).A0(this.y0);
     }
 
     @Override // android.view.View
     public final int computeHorizontalScrollOffset() {
-        cc9 cc9Var = this.y;
-        if (cc9Var == null || !cc9Var.d()) {
+        k89 k89Var = this.y;
+        if (k89Var == null || !k89Var.d()) {
             return 0;
         }
         return this.y.h(this.y0);
@@ -867,8 +866,8 @@ public class RecyclerView extends ViewGroup {
 
     @Override // android.view.View
     public final int computeHorizontalScrollRange() {
-        cc9 cc9Var = this.y;
-        if (cc9Var == null || !cc9Var.d()) {
+        k89 k89Var = this.y;
+        if (k89Var == null || !k89Var.d()) {
             return 0;
         }
         return this.y.i(this.y0);
@@ -876,8 +875,8 @@ public class RecyclerView extends ViewGroup {
 
     @Override // android.view.View
     public final int computeVerticalScrollExtent() {
-        cc9 cc9Var = this.y;
-        if (cc9Var == null || !cc9Var.e()) {
+        k89 k89Var = this.y;
+        if (k89Var == null || !k89Var.e()) {
             return 0;
         }
         return this.y.j(this.y0);
@@ -885,8 +884,8 @@ public class RecyclerView extends ViewGroup {
 
     @Override // android.view.View
     public final int computeVerticalScrollOffset() {
-        cc9 cc9Var = this.y;
-        if (cc9Var == null || !cc9Var.e()) {
+        k89 k89Var = this.y;
+        if (k89Var == null || !k89Var.e()) {
             return 0;
         }
         return this.y.k(this.y0);
@@ -894,8 +893,8 @@ public class RecyclerView extends ViewGroup {
 
     @Override // android.view.View
     public final int computeVerticalScrollRange() {
-        cc9 cc9Var = this.y;
-        if (cc9Var == null || !cc9Var.e()) {
+        k89 k89Var = this.y;
+        if (k89Var == null || !k89Var.e()) {
             return 0;
         }
         return this.y.l(this.y0);
@@ -949,7 +948,7 @@ public class RecyclerView extends ViewGroup {
         int size = arrayList.size();
         boolean z2 = false;
         for (int i = 0; i < size; i++) {
-            ((bc9) arrayList.get(i)).g(canvas, this);
+            ((j89) arrayList.get(i)).g(canvas, this);
         }
         Integer num = this.M0;
         if (num == null || num.intValue() != 0) {
@@ -1007,7 +1006,7 @@ public class RecyclerView extends ViewGroup {
             }
         }
         if ((z2 || this.g0 == null || arrayList.size() <= 0 || !this.g0.k()) ? z2 : true) {
-            WeakHashMap weakHashMap = fqf.a;
+            WeakHashMap weakHashMap = eqf.a;
             postInvalidateOnAnimation();
         }
     }
@@ -1021,17 +1020,17 @@ public class RecyclerView extends ViewGroup {
         if (this.H.size() == 0) {
             return;
         }
-        cc9 cc9Var = this.y;
-        if (cc9Var != null) {
-            cc9Var.b("Cannot invalidate item decorations during a scroll or layout");
+        k89 k89Var = this.y;
+        if (k89Var != null) {
+            k89Var.b("Cannot invalidate item decorations during a scroll or layout");
         }
         i0();
         requestLayout();
     }
 
     public final boolean f0() {
-        ac9 ac9Var = this.g0;
-        return ac9Var != null && ac9Var.k();
+        i89 i89Var = this.g0;
+        return i89Var != null && i89Var.k();
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:102:0x0190, code lost:
@@ -1091,22 +1090,22 @@ public class RecyclerView extends ViewGroup {
         this.y.getClass();
         boolean z2 = (this.x == null || this.y == null || g0() || this.P) ? false : true;
         FocusFinder focusFinder = FocusFinder.getInstance();
-        oc9 oc9Var = this.y0;
-        xh2 xh2Var = this.b;
+        w89 w89Var = this.y0;
+        bh2 bh2Var = this.b;
         if (z2 && (i == 2 || i == 1)) {
             if (this.y.e()) {
-                if (focusFinder.findNextFocus(this, view, i == 2 ? ws7.N1 : 33) == null) {
+                if (focusFinder.findNextFocus(this, view, i == 2 ? jq7.N1 : 33) == null) {
                     z = true;
                     if (!z && this.y.d()) {
                         RecyclerView recyclerView = this.y.b;
-                        WeakHashMap weakHashMap = fqf.a;
+                        WeakHashMap weakHashMap = eqf.a;
                         z = focusFinder.findNextFocus(this, view, !((i != 2) ^ (recyclerView.getLayoutDirection() != 1)) ? 66 : 17) != null;
                     }
                     if (z) {
                         s();
                         if (I(view) != null) {
                             F0();
-                            this.y.Q(view, i, xh2Var, oc9Var);
+                            this.y.Q(view, i, bh2Var, w89Var);
                             G0(false);
                         }
                         return null;
@@ -1127,7 +1126,7 @@ public class RecyclerView extends ViewGroup {
                             offsetDescendantRectToMyCoords(view, rect);
                             offsetDescendantRectToMyCoords(view2, rect2);
                             RecyclerView recyclerView2 = this.y.b;
-                            WeakHashMap weakHashMap2 = fqf.a;
+                            WeakHashMap weakHashMap2 = eqf.a;
                             if (recyclerView2.getLayoutDirection() != 1) {
                             }
                             i2 = rect.left;
@@ -1151,7 +1150,7 @@ public class RecyclerView extends ViewGroup {
             z = false;
             if (!z) {
                 RecyclerView recyclerView3 = this.y.b;
-                WeakHashMap weakHashMap3 = fqf.a;
+                WeakHashMap weakHashMap3 = eqf.a;
                 if (recyclerView3.getLayoutDirection() != 1) {
                 }
                 if (focusFinder.findNextFocus(this, view, !((i != 2) ^ (recyclerView3.getLayoutDirection() != 1)) ? 66 : 17) != null) {
@@ -1171,7 +1170,7 @@ public class RecyclerView extends ViewGroup {
             s();
             if (I(view) != null) {
                 F0();
-                view2 = this.y.Q(view, i, xh2Var, oc9Var);
+                view2 = this.y.Q(view, i, bh2Var, w89Var);
                 G0(false);
             }
             return null;
@@ -1197,7 +1196,7 @@ public class RecyclerView extends ViewGroup {
                 offsetDescendantRectToMyCoords(view, rect3);
                 offsetDescendantRectToMyCoords(view2, rect22);
                 RecyclerView recyclerView22 = this.y.b;
-                WeakHashMap weakHashMap22 = fqf.a;
+                WeakHashMap weakHashMap22 = eqf.a;
                 int i9 = recyclerView22.getLayoutDirection() != 1 ? -1 : 1;
                 i2 = rect3.left;
                 i3 = rect22.left;
@@ -1246,21 +1245,21 @@ public class RecyclerView extends ViewGroup {
 
     @Override // android.view.ViewGroup
     public final ViewGroup.LayoutParams generateDefaultLayoutParams() {
-        cc9 cc9Var = this.y;
-        if (cc9Var != null) {
-            return cc9Var.n();
+        k89 k89Var = this.y;
+        if (k89Var != null) {
+            return k89Var.n();
         }
-        une.b("RecyclerView has no LayoutManager".concat(F()));
+        fce.b("RecyclerView has no LayoutManager".concat(F()));
         return null;
     }
 
     @Override // android.view.ViewGroup
     public final ViewGroup.LayoutParams generateLayoutParams(AttributeSet attributeSet) {
-        cc9 cc9Var = this.y;
-        if (cc9Var != null) {
-            return cc9Var.o(getContext(), attributeSet);
+        k89 k89Var = this.y;
+        if (k89Var != null) {
+            return k89Var.o(getContext(), attributeSet);
         }
-        une.b("RecyclerView has no LayoutManager".concat(F()));
+        fce.b("RecyclerView has no LayoutManager".concat(F()));
         return null;
     }
 
@@ -1269,7 +1268,7 @@ public class RecyclerView extends ViewGroup {
         return "androidx.recyclerview.widget.RecyclerView";
     }
 
-    public vb9 getAdapter() {
+    public d89 getAdapter() {
         return this.x;
     }
 
@@ -1279,11 +1278,11 @@ public class RecyclerView extends ViewGroup {
 
     @Override // android.view.View
     public int getBaseline() {
-        cc9 cc9Var = this.y;
-        if (cc9Var == null) {
+        k89 k89Var = this.y;
+        if (k89Var == null) {
             return super.getBaseline();
         }
-        cc9Var.getClass();
+        k89Var.getClass();
         return -1;
     }
 
@@ -1305,7 +1304,7 @@ public class RecyclerView extends ViewGroup {
         return this.h;
     }
 
-    public tc9 getCompatAccessibilityDelegate() {
+    public b99 getCompatAccessibilityDelegate() {
         return this.F0;
     }
 
@@ -1318,7 +1317,7 @@ public class RecyclerView extends ViewGroup {
         return this.j0.getYVelocity();
     }
 
-    public zb9 getEdgeEffectFactory() {
+    public h89 getEdgeEffectFactory() {
         return this.b0;
     }
 
@@ -1334,7 +1333,7 @@ public class RecyclerView extends ViewGroup {
         return ((ArrayList) this.e.d).size();
     }
 
-    public ac9 getItemAnimator() {
+    public i89 getItemAnimator() {
         return this.g0;
     }
 
@@ -1342,7 +1341,7 @@ public class RecyclerView extends ViewGroup {
         return this.H.size();
     }
 
-    public cc9 getLayoutManager() {
+    public k89 getLayoutManager() {
         return this.y;
     }
 
@@ -1358,7 +1357,7 @@ public class RecyclerView extends ViewGroup {
         return System.nanoTime();
     }
 
-    public fc9 getOnFlingListener() {
+    public n89 getOnFlingListener() {
         return this.p0;
     }
 
@@ -1366,15 +1365,15 @@ public class RecyclerView extends ViewGroup {
         return this.u0;
     }
 
-    public jc9 getRecycledViewPool() {
-        xh2 xh2Var = this.b;
-        jc9 jc9Var = (jc9) xh2Var.g;
-        if (jc9Var != null) {
-            return jc9Var;
+    public r89 getRecycledViewPool() {
+        bh2 bh2Var = this.b;
+        r89 r89Var = (r89) bh2Var.g;
+        if (r89Var != null) {
+            return r89Var;
         }
-        jc9 jc9Var2 = new jc9();
-        xh2Var.g = jc9Var2;
-        return jc9Var2;
+        r89 r89Var2 = new r89();
+        bh2Var.g = r89Var2;
+        return r89Var2;
     }
 
     public int getScrollState() {
@@ -1385,26 +1384,26 @@ public class RecyclerView extends ViewGroup {
         return this.K0;
     }
 
-    public final void h(rc9 rc9Var) {
-        View view = rc9Var.a;
+    public final void h(z89 z89Var) {
+        View view = z89Var.a;
         boolean z = view.getParent() == this;
         this.b.l(W(view));
-        boolean l = rc9Var.l();
-        f17 f17Var = this.e;
+        boolean l = z89Var.l();
+        yy6 yy6Var = this.e;
         if (l) {
-            f17Var.j(view, -1, view.getLayoutParams(), true);
+            yy6Var.p(view, -1, view.getLayoutParams(), true);
             return;
         }
         if (!z) {
-            f17Var.i(-1, view, true);
+            yy6Var.o(-1, view, true);
             return;
         }
-        int indexOfChild = ((RecyclerView) ((fx6) f17Var.b).b).indexOfChild(view);
+        int indexOfChild = ((RecyclerView) ((dk8) yy6Var.b).b).indexOfChild(view);
         if (indexOfChild < 0) {
-            qf6.i(view, "view is not a child, cannot hide ");
+            ld6.i(view, "view is not a child, cannot hide ");
         } else {
-            ((hh2) f17Var.c).K(indexOfChild);
-            f17Var.P(view);
+            ((mg2) yy6Var.c).J(indexOfChild);
+            yy6Var.T(view);
         }
     }
 
@@ -1422,32 +1421,32 @@ public class RecyclerView extends ViewGroup {
         return getScrollingChildHelper().f(0);
     }
 
-    public final void i(bc9 bc9Var) {
-        cc9 cc9Var = this.y;
-        if (cc9Var != null) {
-            cc9Var.b("Cannot add item decoration during a scroll  or layout");
+    public final void i(j89 j89Var) {
+        k89 k89Var = this.y;
+        if (k89Var != null) {
+            k89Var.b("Cannot add item decoration during a scroll  or layout");
         }
         ArrayList arrayList = this.H;
         if (arrayList.isEmpty()) {
             setWillNotDraw(false);
         }
-        arrayList.add(bc9Var);
+        arrayList.add(j89Var);
         i0();
         requestLayout();
     }
 
     public final void i0() {
-        f17 f17Var = this.e;
-        int N = f17Var.N();
-        for (int i = 0; i < N; i++) {
-            ((dc9) f17Var.M(i).getLayoutParams()).c = true;
+        yy6 yy6Var = this.e;
+        int Q = yy6Var.Q();
+        for (int i = 0; i < Q; i++) {
+            ((l89) yy6Var.P(i).getLayoutParams()).c = true;
         }
         ArrayList arrayList = (ArrayList) this.b.e;
         int size = arrayList.size();
         for (int i2 = 0; i2 < size; i2++) {
-            dc9 dc9Var = (dc9) ((rc9) arrayList.get(i2)).a.getLayoutParams();
-            if (dc9Var != null) {
-                dc9Var.c = true;
+            l89 l89Var = (l89) ((z89) arrayList.get(i2)).a.getLayoutParams();
+            if (l89Var != null) {
+                l89Var.c = true;
             }
         }
     }
@@ -1467,63 +1466,63 @@ public class RecyclerView extends ViewGroup {
         return getScrollingChildHelper().d;
     }
 
-    public final void j(ec9 ec9Var) {
+    public final void j(m89 m89Var) {
         ArrayList arrayList = this.T;
         if (arrayList == null) {
             arrayList = new ArrayList();
             this.T = arrayList;
         }
-        arrayList.add(ec9Var);
+        arrayList.add(m89Var);
     }
 
     public final void j0(int i, int i2, boolean z) {
         int i3 = i + i2;
-        f17 f17Var = this.e;
-        int N = f17Var.N();
-        for (int i4 = 0; i4 < N; i4++) {
-            rc9 X = X(f17Var.M(i4));
+        yy6 yy6Var = this.e;
+        int Q = yy6Var.Q();
+        for (int i4 = 0; i4 < Q; i4++) {
+            z89 X = X(yy6Var.P(i4));
             if (X != null && !X.r()) {
                 int i5 = X.c;
-                oc9 oc9Var = this.y0;
+                w89 w89Var = this.y0;
                 if (i5 >= i3) {
                     X.n(-i2, z);
-                    oc9Var.f = true;
+                    w89Var.f = true;
                 } else if (i5 >= i) {
                     X.a(8);
                     X.n(-i2, z);
                     X.c = i - 1;
-                    oc9Var.f = true;
+                    w89Var.f = true;
                 }
             }
         }
-        xh2 xh2Var = this.b;
-        ArrayList arrayList = (ArrayList) xh2Var.e;
+        bh2 bh2Var = this.b;
+        ArrayList arrayList = (ArrayList) bh2Var.e;
         for (int size = arrayList.size() - 1; size >= 0; size--) {
-            rc9 rc9Var = (rc9) arrayList.get(size);
-            if (rc9Var != null) {
-                int i6 = rc9Var.c;
+            z89 z89Var = (z89) arrayList.get(size);
+            if (z89Var != null) {
+                int i6 = z89Var.c;
                 if (i6 >= i3) {
-                    rc9Var.n(-i2, z);
+                    z89Var.n(-i2, z);
                 } else if (i6 >= i) {
-                    rc9Var.a(8);
-                    xh2Var.g(size);
+                    z89Var.a(8);
+                    bh2Var.g(size);
                 }
             }
         }
         requestLayout();
     }
 
-    public final void k(gc9 gc9Var) {
-        this.I.add(gc9Var);
+    public final void k(o89 o89Var) {
+        this.I.add(o89Var);
     }
 
-    public final void l(hc9 hc9Var) {
+    public final void l(p89 p89Var) {
         ArrayList arrayList = this.A0;
         if (arrayList == null) {
             arrayList = new ArrayList();
             this.A0 = arrayList;
         }
-        arrayList.add(hc9Var);
+        arrayList.add(p89Var);
     }
 
     public final void m(EdgeEffect edgeEffect) {
@@ -1544,9 +1543,9 @@ public class RecyclerView extends ViewGroup {
                 Log.w("RecyclerView", "Cannot call this method in a scroll callback. Scroll callbacks mightbe run during a measure & layout pass where you cannot change theRecyclerView data. Any method call that might change the structureof the RecyclerView or the adapter contents should be postponed tothe next frame.", new IllegalStateException(F()));
             }
         } else if (str == null) {
-            une.b("Cannot call this method while RecyclerView is computing a layout or scrolling".concat(F()));
+            fce.b("Cannot call this method while RecyclerView is computing a layout or scrolling".concat(F()));
         } else {
-            une.b(str);
+            fce.b(str);
         }
     }
 
@@ -1568,12 +1567,12 @@ public class RecyclerView extends ViewGroup {
                 }
                 ArrayList arrayList = this.O0;
                 for (int size = arrayList.size() - 1; size >= 0; size--) {
-                    rc9 rc9Var = (rc9) arrayList.get(size);
-                    if (rc9Var.a.getParent() == this && !rc9Var.r() && (i = rc9Var.s) != -1) {
-                        View view = rc9Var.a;
-                        WeakHashMap weakHashMap = fqf.a;
+                    z89 z89Var = (z89) arrayList.get(size);
+                    if (z89Var.a.getParent() == this && !z89Var.r() && (i = z89Var.s) != -1) {
+                        View view = z89Var.a;
+                        WeakHashMap weakHashMap = eqf.a;
                         view.setImportantForAccessibility(i);
-                        rc9Var.s = -1;
+                        z89Var.s = -1;
                     }
                 }
                 arrayList.clear();
@@ -1614,23 +1613,23 @@ public class RecyclerView extends ViewGroup {
         this.K = true;
         this.M = this.M && !isLayoutRequested();
         this.E0 = false;
-        ThreadLocal threadLocal = fx4.e;
-        fx4 fx4Var = (fx4) threadLocal.get();
-        this.w0 = fx4Var;
-        if (fx4Var == null) {
-            fx4 fx4Var2 = new fx4();
-            fx4Var2.a = new ArrayList();
-            fx4Var2.d = new ArrayList();
-            this.w0 = fx4Var2;
-            WeakHashMap weakHashMap = fqf.a;
+        ThreadLocal threadLocal = lv4.e;
+        lv4 lv4Var = (lv4) threadLocal.get();
+        this.w0 = lv4Var;
+        if (lv4Var == null) {
+            lv4 lv4Var2 = new lv4();
+            lv4Var2.a = new ArrayList();
+            lv4Var2.d = new ArrayList();
+            this.w0 = lv4Var2;
+            WeakHashMap weakHashMap = eqf.a;
             Display display = getDisplay();
             if (!isInEditMode() && display != null) {
                 f = display.getRefreshRate();
             }
             f = 60.0f;
-            fx4 fx4Var3 = this.w0;
-            fx4Var3.c = (long) (1.0E9f / f);
-            threadLocal.set(fx4Var3);
+            lv4 lv4Var3 = this.w0;
+            lv4Var3.c = (long) (1.0E9f / f);
+            threadLocal.set(lv4Var3);
         }
         this.w0.a.add(this);
     }
@@ -1638,20 +1637,20 @@ public class RecyclerView extends ViewGroup {
     @Override // android.view.ViewGroup, android.view.View
     public void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        ac9 ac9Var = this.g0;
-        if (ac9Var != null) {
-            ac9Var.g();
+        i89 i89Var = this.g0;
+        if (i89Var != null) {
+            i89Var.g();
         }
         I0();
         this.K = false;
         this.O0.clear();
         removeCallbacks(this.P0);
         this.f.getClass();
-        while (jqf.d.c() != null) {
+        while (iqf.d.g() != null) {
         }
-        fx4 fx4Var = this.w0;
-        if (fx4Var != null) {
-            fx4Var.a.remove(this);
+        lv4 lv4Var = this.w0;
+        if (lv4Var != null) {
+            lv4Var.a.remove(this);
             this.w0 = null;
         }
     }
@@ -1662,7 +1661,7 @@ public class RecyclerView extends ViewGroup {
         ArrayList arrayList = this.H;
         int size = arrayList.size();
         for (int i = 0; i < size; i++) {
-            ((bc9) arrayList.get(i)).f(canvas, this);
+            ((j89) arrayList.get(i)).f(canvas, this);
         }
     }
 
@@ -1725,9 +1724,9 @@ public class RecyclerView extends ViewGroup {
                 setScrollState(0);
                 return true;
             }
-            cc9 cc9Var = this.y;
-            if (cc9Var != null) {
-                boolean d = cc9Var.d();
+            k89 k89Var = this.y;
+            if (k89Var != null) {
+                boolean d = k89Var.d();
                 boolean e = this.y.e();
                 VelocityTracker velocityTracker = this.j0;
                 if (velocityTracker == null) {
@@ -1813,7 +1812,7 @@ public class RecyclerView extends ViewGroup {
 
     @Override // android.view.ViewGroup, android.view.View
     public void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5 = b8f.a;
+        int i5 = e8f.a;
         Trace.beginSection("RV OnLayout");
         v();
         Trace.endSection();
@@ -1828,30 +1827,30 @@ public class RecyclerView extends ViewGroup {
         }
         int mode = View.MeasureSpec.getMode(i);
         int mode2 = View.MeasureSpec.getMode(i2);
-        cc9 cc9Var = this.y;
-        xh2 xh2Var = this.b;
-        oc9 oc9Var = this.y0;
-        cc9Var.c0(xh2Var, oc9Var, i, i2);
+        k89 k89Var = this.y;
+        bh2 bh2Var = this.b;
+        w89 w89Var = this.y0;
+        k89Var.c0(bh2Var, w89Var, i, i2);
         if ((mode == 1073741824 && mode2 == 1073741824) || this.x == null) {
             return;
         }
-        if (oc9Var.d == 1) {
+        if (w89Var.d == 1) {
             w();
         }
         this.y.p0(i, i2);
-        oc9Var.i = true;
+        w89Var.i = true;
         x();
         this.y.r0(i, i2);
-        l86 l86Var = (l86) this.y;
-        if (l86Var.l == 1073741824 || l86Var.k == 1073741824) {
+        h66 h66Var = (h66) this.y;
+        if (h66Var.l == 1073741824 || h66Var.k == 1073741824) {
             return;
         }
-        int r = l86Var.r();
+        int r = h66Var.r();
         for (int i3 = 0; i3 < r; i3++) {
-            ViewGroup.LayoutParams layoutParams = l86Var.q(i3).getLayoutParams();
+            ViewGroup.LayoutParams layoutParams = h66Var.q(i3).getLayoutParams();
             if (layoutParams.width < 0 && layoutParams.height < 0) {
                 this.y.p0(View.MeasureSpec.makeMeasureSpec(getMeasuredWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
-                oc9Var.i = true;
+                w89Var.i = true;
                 x();
                 this.y.r0(i, i2);
                 return;
@@ -1870,39 +1869,39 @@ public class RecyclerView extends ViewGroup {
     @Override // android.view.View
     public final void onRestoreInstanceState(Parcelable parcelable) {
         Parcelable parcelable2;
-        if (!(parcelable instanceof lc9)) {
+        if (!(parcelable instanceof t89)) {
             super.onRestoreInstanceState(parcelable);
             return;
         }
-        lc9 lc9Var = (lc9) parcelable;
-        this.c = lc9Var;
-        super.onRestoreInstanceState(lc9Var.a);
-        cc9 cc9Var = this.y;
-        if (cc9Var == null || (parcelable2 = this.c.c) == null) {
+        t89 t89Var = (t89) parcelable;
+        this.c = t89Var;
+        super.onRestoreInstanceState(t89Var.a);
+        k89 k89Var = this.y;
+        if (k89Var == null || (parcelable2 = this.c.c) == null) {
             return;
         }
-        l86 l86Var = (l86) cc9Var;
-        if (parcelable2 instanceof k86) {
-            l86Var.B = (k86) parcelable2;
-            l86Var.k0();
+        h66 h66Var = (h66) k89Var;
+        if (parcelable2 instanceof g66) {
+            h66Var.B = (g66) parcelable2;
+            h66Var.k0();
         }
     }
 
     @Override // android.view.View
     public final Parcelable onSaveInstanceState() {
-        lc9 lc9Var = new lc9(super.onSaveInstanceState());
-        lc9 lc9Var2 = this.c;
-        if (lc9Var2 != null) {
-            lc9Var.c = lc9Var2.c;
-            return lc9Var;
+        t89 t89Var = new t89(super.onSaveInstanceState());
+        t89 t89Var2 = this.c;
+        if (t89Var2 != null) {
+            t89Var.c = t89Var2.c;
+            return t89Var;
         }
-        cc9 cc9Var = this.y;
-        if (cc9Var != null) {
-            lc9Var.c = cc9Var.d0();
-            return lc9Var;
+        k89 k89Var = this.y;
+        if (k89Var != null) {
+            t89Var.c = k89Var.d0();
+            return t89Var;
         }
-        lc9Var.c = null;
-        return lc9Var;
+        t89Var.c = null;
+        return t89Var;
     }
 
     @Override // android.view.View
@@ -1930,11 +1929,11 @@ public class RecyclerView extends ViewGroup {
         boolean z;
         boolean z2;
         if (!this.P && !this.Q) {
-            gc9 gc9Var = this.J;
-            if (gc9Var == null) {
+            o89 o89Var = this.J;
+            if (o89Var == null) {
                 z = motionEvent.getAction() == 0 ? false : K(motionEvent);
             } else {
-                gc9Var.a(this, motionEvent);
+                o89Var.a(this, motionEvent);
                 int action = motionEvent.getAction();
                 if (action == 3 || action == 1) {
                     this.J = null;
@@ -1946,9 +1945,9 @@ public class RecyclerView extends ViewGroup {
                 setScrollState(0);
                 return true;
             }
-            cc9 cc9Var = this.y;
-            if (cc9Var != null) {
-                boolean d = cc9Var.d();
+            k89 k89Var = this.y;
+            if (k89Var != null) {
+                boolean d = k89Var.d();
                 boolean e = this.y.e();
                 if (this.j0 == null) {
                     this.j0 = VelocityTracker.obtain();
@@ -1986,11 +1985,11 @@ public class RecyclerView extends ViewGroup {
                         if (f != 0.0f || f2 != 0.0f) {
                             int i3 = (int) f;
                             int i4 = (int) f2;
-                            cc9 cc9Var2 = this.y;
-                            if (cc9Var2 == null) {
+                            k89 k89Var2 = this.y;
+                            if (k89Var2 == null) {
                                 Log.e("RecyclerView", "Cannot fling without a LayoutManager set. Call setLayoutManager with a non-null argument.");
                             } else if (!this.P) {
-                                int d2 = cc9Var2.d();
+                                int d2 = k89Var2.d();
                                 boolean e2 = this.y.e();
                                 int i5 = this.q0;
                                 if (d2 == 0 || Math.abs(i3) < i5) {
@@ -2005,8 +2004,8 @@ public class RecyclerView extends ViewGroup {
                                     if (!dispatchNestedPreFling(f3, f4)) {
                                         boolean z3 = d2 != 0 || e2;
                                         dispatchNestedFling(f3, f4, z3);
-                                        fc9 fc9Var = this.p0;
-                                        if (fc9Var == null || !fc9Var.a(i3, i4)) {
+                                        n89 n89Var = this.p0;
+                                        if (n89Var == null || !n89Var.a(i3, i4)) {
                                             if (z3) {
                                                 if (e2) {
                                                     d2 = (d2 == true ? 1 : 0) | 2;
@@ -2015,19 +2014,19 @@ public class RecyclerView extends ViewGroup {
                                                 int i6 = -i2;
                                                 int max = Math.max(i6, Math.min(i3, i2));
                                                 int max2 = Math.max(i6, Math.min(i4, i2));
-                                                qc9 qc9Var = this.v0;
-                                                RecyclerView recyclerView = qc9Var.h;
+                                                y89 y89Var = this.v0;
+                                                RecyclerView recyclerView = y89Var.h;
                                                 recyclerView.setScrollState(2);
-                                                qc9Var.b = 0;
-                                                qc9Var.a = 0;
-                                                Interpolator interpolator = qc9Var.d;
-                                                bh3 bh3Var = V0;
-                                                if (interpolator != bh3Var) {
-                                                    qc9Var.d = bh3Var;
-                                                    qc9Var.c = new OverScroller(recyclerView.getContext(), bh3Var);
+                                                y89Var.b = 0;
+                                                y89Var.a = 0;
+                                                Interpolator interpolator = y89Var.d;
+                                                zf3 zf3Var = V0;
+                                                if (interpolator != zf3Var) {
+                                                    y89Var.d = zf3Var;
+                                                    y89Var.c = new OverScroller(recyclerView.getContext(), zf3Var);
                                                 }
-                                                qc9Var.c.fling(0, 0, max, max2, TLObject.FLAG_31, ConnectionsManager.DEFAULT_DATACENTER_ID, TLObject.FLAG_31, ConnectionsManager.DEFAULT_DATACENTER_ID);
-                                                qc9Var.a();
+                                                y89Var.c.fling(0, 0, max, max2, TLObject.FLAG_31, ConnectionsManager.DEFAULT_DATACENTER_ID, TLObject.FLAG_31, ConnectionsManager.DEFAULT_DATACENTER_ID);
+                                                y89Var.a();
                                             }
                                         }
                                         y0();
@@ -2096,9 +2095,9 @@ public class RecyclerView extends ViewGroup {
                             if (z0(d != 0 ? i7 : 0, e ? i8 : 0, obtain)) {
                                 getParent().requestDisallowInterceptTouchEvent(true);
                             }
-                            fx4 fx4Var = this.w0;
-                            if (fx4Var != null && (i7 != 0 || i8 != 0)) {
-                                fx4Var.a(this, i7, i8);
+                            lv4 lv4Var = this.w0;
+                            if (lv4Var != null && (i7 != 0 || i8 != 0)) {
+                                lv4Var.a(this, i7, i8);
                             }
                         }
                     } else if (actionMasked == 3) {
@@ -2125,37 +2124,37 @@ public class RecyclerView extends ViewGroup {
     }
 
     public final void q() {
-        f17 f17Var = this.e;
-        int N = f17Var.N();
-        for (int i = 0; i < N; i++) {
-            rc9 X = X(f17Var.M(i));
+        yy6 yy6Var = this.e;
+        int Q = yy6Var.Q();
+        for (int i = 0; i < Q; i++) {
+            z89 X = X(yy6Var.P(i));
             if (X != null && !X.r()) {
                 X.d = -1;
                 X.g = -1;
             }
         }
-        xh2 xh2Var = this.b;
-        ArrayList arrayList = (ArrayList) xh2Var.c;
-        ArrayList arrayList2 = (ArrayList) xh2Var.e;
+        bh2 bh2Var = this.b;
+        ArrayList arrayList = (ArrayList) bh2Var.c;
+        ArrayList arrayList2 = (ArrayList) bh2Var.e;
         int size = arrayList2.size();
         for (int i2 = 0; i2 < size; i2++) {
-            rc9 rc9Var = (rc9) arrayList2.get(i2);
-            rc9Var.d = -1;
-            rc9Var.g = -1;
+            z89 z89Var = (z89) arrayList2.get(i2);
+            z89Var.d = -1;
+            z89Var.g = -1;
         }
         int size2 = arrayList.size();
         for (int i3 = 0; i3 < size2; i3++) {
-            rc9 rc9Var2 = (rc9) arrayList.get(i3);
-            rc9Var2.d = -1;
-            rc9Var2.g = -1;
+            z89 z89Var2 = (z89) arrayList.get(i3);
+            z89Var2.d = -1;
+            z89Var2.g = -1;
         }
-        ArrayList arrayList3 = (ArrayList) xh2Var.d;
+        ArrayList arrayList3 = (ArrayList) bh2Var.d;
         if (arrayList3 != null) {
             int size3 = arrayList3.size();
             for (int i4 = 0; i4 < size3; i4++) {
-                rc9 rc9Var3 = (rc9) ((ArrayList) xh2Var.d).get(i4);
-                rc9Var3.d = -1;
-                rc9Var3.g = -1;
+                z89 z89Var3 = (z89) ((ArrayList) bh2Var.d).get(i4);
+                z89Var3.d = -1;
+                z89Var3.g = -1;
             }
         }
     }
@@ -2185,7 +2184,7 @@ public class RecyclerView extends ViewGroup {
             z |= this.f0.isFinished();
         }
         if (z) {
-            WeakHashMap weakHashMap = fqf.a;
+            WeakHashMap weakHashMap = eqf.a;
             postInvalidateOnAnimation();
         }
     }
@@ -2194,14 +2193,14 @@ public class RecyclerView extends ViewGroup {
         if (this.E0 || !this.K) {
             return;
         }
-        WeakHashMap weakHashMap = fqf.a;
+        WeakHashMap weakHashMap = eqf.a;
         postOnAnimation(this.P0);
         this.E0 = true;
     }
 
     @Override // android.view.ViewGroup
     public final void removeDetachedView(View view, boolean z) {
-        rc9 X = X(view);
+        z89 X = X(view);
         if (X != null) {
             if (X.l()) {
                 X.l &= -257;
@@ -2216,8 +2215,8 @@ public class RecyclerView extends ViewGroup {
 
     @Override // android.view.ViewGroup, android.view.ViewParent
     public void requestChildFocus(View view, View view2) {
-        nc9 nc9Var = this.y.e;
-        if ((nc9Var == null || !nc9Var.e) && !g0() && view2 != null) {
+        v89 v89Var = this.y.e;
+        if ((v89Var == null || !v89Var.e) && !g0() && view2 != null) {
             x0(view, view2);
         }
         super.requestChildFocus(view, view2);
@@ -2233,7 +2232,7 @@ public class RecyclerView extends ViewGroup {
         ArrayList arrayList = this.I;
         int size = arrayList.size();
         for (int i = 0; i < size; i++) {
-            ((gc9) arrayList.get(i)).c(z);
+            ((o89) arrayList.get(i)).c(z);
         }
         super.requestDisallowInterceptTouchEvent(z);
     }
@@ -2249,7 +2248,7 @@ public class RecyclerView extends ViewGroup {
 
     public final void s() {
         if (!this.M || this.U) {
-            int i = b8f.a;
+            int i = e8f.a;
             Trace.beginSection("RV FullInvalidate");
             v();
             Trace.endSection();
@@ -2260,7 +2259,7 @@ public class RecyclerView extends ViewGroup {
             int i2 = laVar.b;
             if ((i2 & 4) == 0 || (i2 & 11) != 0) {
                 if (laVar.g()) {
-                    int i3 = b8f.a;
+                    int i3 = e8f.a;
                     Trace.beginSection("RV FullInvalidate");
                     v();
                     Trace.endSection();
@@ -2268,18 +2267,18 @@ public class RecyclerView extends ViewGroup {
                 }
                 return;
             }
-            int i4 = b8f.a;
+            int i4 = e8f.a;
             Trace.beginSection("RV PartialInvalidate");
             F0();
             m0();
             laVar.k();
             if (!this.O) {
-                f17 f17Var = this.e;
-                int I = f17Var.I();
+                yy6 yy6Var = this.e;
+                int K = yy6Var.K();
                 int i5 = 0;
                 while (true) {
-                    if (i5 < I) {
-                        rc9 X = X(f17Var.H(i5));
+                    if (i5 < K) {
+                        z89 X = X(yy6Var.I(i5));
                         if (X != null && !X.r() && X.m()) {
                             v();
                             break;
@@ -2300,42 +2299,42 @@ public class RecyclerView extends ViewGroup {
     public final void s0(boolean z) {
         this.V |= z;
         this.U = true;
-        f17 f17Var = this.e;
-        int N = f17Var.N();
-        for (int i = 0; i < N; i++) {
-            rc9 X = X(f17Var.M(i));
+        yy6 yy6Var = this.e;
+        int Q = yy6Var.Q();
+        for (int i = 0; i < Q; i++) {
+            z89 X = X(yy6Var.P(i));
             if (X != null && !X.r()) {
                 X.a(6);
             }
         }
         i0();
-        xh2 xh2Var = this.b;
-        ArrayList arrayList = (ArrayList) xh2Var.e;
+        bh2 bh2Var = this.b;
+        ArrayList arrayList = (ArrayList) bh2Var.e;
         int size = arrayList.size();
         for (int i2 = 0; i2 < size; i2++) {
-            rc9 rc9Var = (rc9) arrayList.get(i2);
-            if (rc9Var != null) {
-                rc9Var.a(6);
-                rc9Var.a(1024);
+            z89 z89Var = (z89) arrayList.get(i2);
+            if (z89Var != null) {
+                z89Var.a(6);
+                z89Var.a(1024);
             }
         }
-        vb9 vb9Var = ((RecyclerView) xh2Var.h).x;
-        if (vb9Var == null || !vb9Var.b) {
-            xh2Var.f();
+        d89 d89Var = ((RecyclerView) bh2Var.h).x;
+        if (d89Var == null || !d89Var.b) {
+            bh2Var.f();
         }
     }
 
     @Override // android.view.View
     public final void scrollBy(int i, int i2) {
-        cc9 cc9Var = this.y;
-        if (cc9Var == null) {
+        k89 k89Var = this.y;
+        if (k89Var == null) {
             Log.e("RecyclerView", "Cannot scroll without a LayoutManager set. Call setLayoutManager with a non-null argument.");
             return;
         }
         if (this.P) {
             return;
         }
-        boolean d = cc9Var.d();
+        boolean d = k89Var.d();
         boolean e = this.y.e();
         if (!d) {
             if (!e) {
@@ -2365,17 +2364,17 @@ public class RecyclerView extends ViewGroup {
         }
     }
 
-    public void setAccessibilityDelegateCompat(tc9 tc9Var) {
-        this.F0 = tc9Var;
-        fqf.l(this, tc9Var);
+    public void setAccessibilityDelegateCompat(b99 b99Var) {
+        this.F0 = b99Var;
+        eqf.l(this, b99Var);
     }
 
-    public void setAdapter(vb9 vb9Var) {
+    public void setAdapter(d89 d89Var) {
         setLayoutFrozen(false);
-        vb9 vb9Var2 = this.x;
-        za5 za5Var = this.a;
-        if (vb9Var2 != null) {
-            vb9Var2.a.unregisterObserver(za5Var);
+        d89 d89Var2 = this.x;
+        d95 d95Var = this.a;
+        if (d89Var2 != null) {
+            d89Var2.a.unregisterObserver(d95Var);
             this.x.getClass();
         }
         u0();
@@ -2383,16 +2382,16 @@ public class RecyclerView extends ViewGroup {
         laVar.l((ArrayList) laVar.d);
         laVar.l((ArrayList) laVar.e);
         laVar.b = 0;
-        vb9 vb9Var3 = this.x;
-        this.x = vb9Var;
-        if (vb9Var != null) {
-            vb9Var.B(za5Var);
+        d89 d89Var3 = this.x;
+        this.x = d89Var;
+        if (d89Var != null) {
+            d89Var.B(d95Var);
         }
-        cc9 cc9Var = this.y;
-        if (cc9Var != null) {
-            cc9Var.P();
+        k89 k89Var = this.y;
+        if (k89Var != null) {
+            k89Var.P();
         }
-        this.b.e(vb9Var3, this.x);
+        this.b.e(d89Var3, this.x);
         this.y0.f = true;
         s0(false);
         requestLayout();
@@ -2406,8 +2405,8 @@ public class RecyclerView extends ViewGroup {
         this.L0 = i;
     }
 
-    public void setChildDrawingOrderCallback(yb9 yb9Var) {
-        if (yb9Var == null) {
+    public void setChildDrawingOrderCallback(g89 g89Var) {
+        if (g89Var == null) {
             return;
         }
         setChildrenDrawingOrderEnabled(false);
@@ -2428,9 +2427,9 @@ public class RecyclerView extends ViewGroup {
         }
     }
 
-    public void setEdgeEffectFactory(zb9 zb9Var) {
-        zb9Var.getClass();
-        this.b0 = zb9Var;
+    public void setEdgeEffectFactory(h89 h89Var) {
+        h89Var.getClass();
+        this.b0 = h89Var;
         this.f0 = null;
         this.d0 = null;
         this.e0 = null;
@@ -2445,22 +2444,22 @@ public class RecyclerView extends ViewGroup {
         this.L = z;
     }
 
-    public void setItemAnimator(ac9 ac9Var) {
-        ac9 ac9Var2 = this.g0;
-        if (ac9Var2 != null) {
-            ac9Var2.g();
+    public void setItemAnimator(i89 i89Var) {
+        i89 i89Var2 = this.g0;
+        if (i89Var2 != null) {
+            i89Var2.g();
             this.g0.a = null;
         }
-        this.g0 = ac9Var;
-        if (ac9Var != null) {
-            ac9Var.a = this.D0;
+        this.g0 = i89Var;
+        if (i89Var != null) {
+            i89Var.a = this.D0;
         }
     }
 
     public void setItemViewCacheSize(int i) {
-        xh2 xh2Var = this.b;
-        xh2Var.a = i;
-        xh2Var.m();
+        bh2 bh2Var = this.b;
+        bh2Var.a = i;
+        bh2Var.m();
     }
 
     @Deprecated
@@ -2468,48 +2467,48 @@ public class RecyclerView extends ViewGroup {
         suppressLayout(z);
     }
 
-    public void setLayoutManager(cc9 cc9Var) {
-        if (cc9Var == this.y) {
+    public void setLayoutManager(k89 k89Var) {
+        if (k89Var == this.y) {
             return;
         }
         I0();
-        cc9 cc9Var2 = this.y;
-        xh2 xh2Var = this.b;
-        if (cc9Var2 != null) {
-            ac9 ac9Var = this.g0;
-            if (ac9Var != null) {
-                ac9Var.g();
+        k89 k89Var2 = this.y;
+        bh2 bh2Var = this.b;
+        if (k89Var2 != null) {
+            i89 i89Var = this.g0;
+            if (i89Var != null) {
+                i89Var.g();
             }
-            this.y.f0(xh2Var);
-            this.y.g0(xh2Var);
-            ((ArrayList) xh2Var.c).clear();
-            xh2Var.f();
+            this.y.f0(bh2Var);
+            this.y.g0(bh2Var);
+            ((ArrayList) bh2Var.c).clear();
+            bh2Var.f();
             if (this.K) {
                 this.y.getClass();
             }
             this.y.s0(null);
             this.y = null;
         } else {
-            ((ArrayList) xh2Var.c).clear();
-            xh2Var.f();
+            ((ArrayList) bh2Var.c).clear();
+            bh2Var.f();
         }
-        this.e.g0();
-        this.y = cc9Var;
-        if (cc9Var != null) {
-            if (cc9Var.b != null) {
+        this.e.i0();
+        this.y = k89Var;
+        if (k89Var != null) {
+            if (k89Var.b != null) {
                 StringBuilder sb = new StringBuilder("LayoutManager ");
-                sb.append(cc9Var);
-                String F = cc9Var.b.F();
+                sb.append(k89Var);
+                String F = k89Var.b.F();
                 sb.append(" is already attached to a RecyclerView:");
                 sb.append(F);
                 throw new IllegalArgumentException(sb.toString());
             }
-            cc9Var.s0(this);
+            k89Var.s0(this);
             if (this.K) {
                 this.y.getClass();
             }
         }
-        xh2Var.m();
+        bh2Var.m();
         requestLayout();
     }
 
@@ -2519,75 +2518,75 @@ public class RecyclerView extends ViewGroup {
         if (layoutTransition == null) {
             super.setLayoutTransition(null);
         } else {
-            qf6.j("Providing a LayoutTransition into RecyclerView is not supported. Please use setItemAnimator() instead for animating changes to the items in this RecyclerView");
+            ld6.l("Providing a LayoutTransition into RecyclerView is not supported. Please use setItemAnimator() instead for animating changes to the items in this RecyclerView");
         }
     }
 
     @Override // android.view.View
     public void setNestedScrollingEnabled(boolean z) {
-        uo7 scrollingChildHelper = getScrollingChildHelper();
+        gm7 scrollingChildHelper = getScrollingChildHelper();
         if (scrollingChildHelper.d) {
             ViewGroup viewGroup = scrollingChildHelper.c;
-            WeakHashMap weakHashMap = fqf.a;
-            xpf.j(viewGroup);
+            WeakHashMap weakHashMap = eqf.a;
+            wpf.j(viewGroup);
         }
         scrollingChildHelper.d = z;
     }
 
-    public void setOnFlingListener(fc9 fc9Var) {
-        this.p0 = fc9Var;
+    public void setOnFlingListener(n89 n89Var) {
+        this.p0 = n89Var;
     }
 
     @Deprecated
-    public void setOnScrollListener(hc9 hc9Var) {
-        this.z0 = hc9Var;
+    public void setOnScrollListener(p89 p89Var) {
+        this.z0 = p89Var;
     }
 
     public void setPreserveFocusAfterLayout(boolean z) {
         this.u0 = z;
     }
 
-    public void setRecycledViewPool(jc9 jc9Var) {
-        xh2 xh2Var = this.b;
-        if (((jc9) xh2Var.g) != null) {
+    public void setRecycledViewPool(r89 r89Var) {
+        bh2 bh2Var = this.b;
+        if (((r89) bh2Var.g) != null) {
             r0.b--;
         }
-        xh2Var.g = jc9Var;
-        if (jc9Var == null || ((RecyclerView) xh2Var.h).getAdapter() == null) {
+        bh2Var.g = r89Var;
+        if (r89Var == null || ((RecyclerView) bh2Var.h).getAdapter() == null) {
             return;
         }
-        ((jc9) xh2Var.g).b++;
+        ((r89) bh2Var.g).b++;
     }
 
     public void setScrollState(int i) {
-        nc9 nc9Var;
+        v89 v89Var;
         if (i != this.h0) {
             this.h0 = i;
             if (i != 2) {
-                qc9 qc9Var = this.v0;
-                RecyclerView recyclerView = qc9Var.h;
+                y89 y89Var = this.v0;
+                RecyclerView recyclerView = y89Var.h;
                 if (recyclerView.S0) {
-                    recyclerView.removeCallbacks(qc9Var);
-                    qc9Var.c.abortAnimation();
+                    recyclerView.removeCallbacks(y89Var);
+                    y89Var.c.abortAnimation();
                 }
-                cc9 cc9Var = this.y;
-                if (cc9Var != null && (nc9Var = cc9Var.e) != null) {
-                    nc9Var.h();
+                k89 k89Var = this.y;
+                if (k89Var != null && (v89Var = k89Var.e) != null) {
+                    v89Var.h();
                 }
             }
-            cc9 cc9Var2 = this.y;
-            if (cc9Var2 != null) {
-                cc9Var2.e0();
+            k89 k89Var2 = this.y;
+            if (k89Var2 != null) {
+                k89Var2.e0();
             }
             p0(i);
-            hc9 hc9Var = this.z0;
-            if (hc9Var != null) {
-                hc9Var.a(this, i);
+            p89 p89Var = this.z0;
+            if (p89Var != null) {
+                p89Var.a(this, i);
             }
             ArrayList arrayList = this.A0;
             if (arrayList != null) {
                 for (int size = arrayList.size() - 1; size >= 0; size--) {
-                    ((hc9) this.A0.get(size)).a(this, i);
+                    ((p89) this.A0.get(size)).a(this, i);
                 }
             }
         }
@@ -2609,7 +2608,7 @@ public class RecyclerView extends ViewGroup {
         this.K0 = i;
     }
 
-    public void setViewCacheExtension(pc9 pc9Var) {
+    public void setViewCacheExtension(x89 x89Var) {
         this.b.getClass();
     }
 
@@ -2645,69 +2644,69 @@ public class RecyclerView extends ViewGroup {
 
     public final void t(int i, int i2) {
         int paddingRight = getPaddingRight() + getPaddingLeft();
-        WeakHashMap weakHashMap = fqf.a;
-        setMeasuredDimension(cc9.g(i, paddingRight, getMinimumWidth()), cc9.g(i2, getPaddingBottom() + getPaddingTop(), getMinimumHeight()));
+        WeakHashMap weakHashMap = eqf.a;
+        setMeasuredDimension(k89.g(i, paddingRight, getMinimumWidth()), k89.g(i2, getPaddingBottom() + getPaddingTop(), getMinimumHeight()));
     }
 
-    public final void t0(rc9 rc9Var, n59 n59Var) {
-        rc9Var.p(0, TLObject.FLAG_13);
+    public final void t0(z89 z89Var, a29 a29Var) {
+        z89Var.p(0, TLObject.FLAG_13);
         boolean z = this.y0.h;
-        xc9 xc9Var = this.f;
-        if (z && rc9Var.m() && !rc9Var.j() && !rc9Var.r()) {
-            ((bm6) xc9Var.c).k(T(rc9Var), rc9Var);
+        lq8 lq8Var = this.f;
+        if (z && z89Var.m() && !z89Var.j() && !z89Var.r()) {
+            ((xj6) lq8Var.c).k(T(z89Var), z89Var);
         }
-        cu cuVar = (cu) xc9Var.b;
-        jqf jqfVar = (jqf) cuVar.get(rc9Var);
-        if (jqfVar == null) {
-            jqfVar = jqf.a();
-            cuVar.put(rc9Var, jqfVar);
+        cu cuVar = (cu) lq8Var.b;
+        iqf iqfVar = (iqf) cuVar.get(z89Var);
+        if (iqfVar == null) {
+            iqfVar = iqf.a();
+            cuVar.put(z89Var, iqfVar);
         }
-        jqfVar.b = n59Var;
-        jqfVar.a |= 4;
+        iqfVar.b = a29Var;
+        iqfVar.a |= 4;
     }
 
     public final void u(View view) {
-        rc9 X = X(view);
+        z89 X = X(view);
         l0(view);
-        vb9 vb9Var = this.x;
-        if (vb9Var != null && X != null) {
-            vb9Var.z(X);
+        d89 d89Var = this.x;
+        if (d89Var != null && X != null) {
+            d89Var.z(X);
         }
         ArrayList arrayList = this.T;
         if (arrayList != null) {
             for (int size = arrayList.size() - 1; size >= 0; size--) {
-                ((ec9) this.T.get(size)).b(view);
+                ((m89) this.T.get(size)).a(view);
             }
         }
     }
 
     public final void u0() {
-        ac9 ac9Var = this.g0;
-        if (ac9Var != null) {
-            ac9Var.g();
+        i89 i89Var = this.g0;
+        if (i89Var != null) {
+            i89Var.g();
         }
-        cc9 cc9Var = this.y;
-        xh2 xh2Var = this.b;
-        if (cc9Var != null) {
-            cc9Var.f0(xh2Var);
-            this.y.g0(xh2Var);
+        k89 k89Var = this.y;
+        bh2 bh2Var = this.b;
+        if (k89Var != null) {
+            k89Var.f0(bh2Var);
+            this.y.g0(bh2Var);
         }
-        ((ArrayList) xh2Var.c).clear();
-        xh2Var.f();
+        ((ArrayList) bh2Var.c).clear();
+        bh2Var.f();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x0351, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:40:0x034c, code lost:
     
         if (((java.util.ArrayList) r6.d).contains(getFocusedChild()) != false) goto L164;
      */
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:207:0x0234  */
-    /* JADX WARN: Removed duplicated region for block: B:68:0x03ed  */
+    /* JADX WARN: Removed duplicated region for block: B:207:0x0231  */
+    /* JADX WARN: Removed duplicated region for block: B:68:0x03e8  */
     /* JADX WARN: Type inference failed for: r12v1 */
-    /* JADX WARN: Type inference failed for: r12v10 */
-    /* JADX WARN: Type inference failed for: r12v18 */
+    /* JADX WARN: Type inference failed for: r12v17 */
     /* JADX WARN: Type inference failed for: r12v2 */
-    /* JADX WARN: Type inference failed for: r12v9, types: [int] */
+    /* JADX WARN: Type inference failed for: r12v8, types: [int] */
+    /* JADX WARN: Type inference failed for: r12v9 */
     /* JADX WARN: Type inference failed for: r15v13 */
     /* JADX WARN: Type inference failed for: r15v8 */
     /* JADX WARN: Type inference failed for: r15v9 */
@@ -2721,14 +2720,14 @@ public class RecyclerView extends ViewGroup {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void v() {
-        jqf jqfVar;
+        iqf iqfVar;
         ?? r12;
         RecyclerView recyclerView;
         boolean r;
         int i;
         boolean z;
         int i2;
-        rc9 rc9Var;
+        z89 z89Var;
         View findViewById;
         boolean z2;
         if (this.x == null) {
@@ -2739,11 +2738,11 @@ public class RecyclerView extends ViewGroup {
             Log.e("RecyclerView", "No layout manager attached; skipping layout");
             return;
         }
-        oc9 oc9Var = this.y0;
+        w89 w89Var = this.y0;
         boolean z3 = false;
-        oc9Var.i = false;
+        w89Var.i = false;
         ?? r4 = 1;
-        if (oc9Var.d == 1) {
+        if (w89Var.d == 1) {
             w();
             this.y.o0(this);
             x();
@@ -2756,150 +2755,150 @@ public class RecyclerView extends ViewGroup {
                 x();
             }
         }
-        oc9Var.a(4);
+        w89Var.a(4);
         F0();
         m0();
-        oc9Var.d = (byte) 1;
-        boolean z4 = oc9Var.j;
-        f17 f17Var = this.e;
-        xh2 xh2Var = this.b;
-        xc9 xc9Var = this.f;
+        w89Var.d = (byte) 1;
+        boolean z4 = w89Var.j;
+        yy6 yy6Var = this.e;
+        bh2 bh2Var = this.b;
+        lq8 lq8Var = this.f;
         if (z4) {
             try {
-                int I = f17Var.I() - 1;
-                while (I >= 0) {
-                    rc9 X = X(f17Var.H(I));
+                int K = yy6Var.K() - 1;
+                while (K >= 0) {
+                    z89 X = X(yy6Var.I(K));
                     if (X != null && !X.r()) {
                         long T = T(X);
                         this.g0.getClass();
-                        n59 n59Var = new n59((byte) 4);
+                        a29 a29Var = new a29((byte) 5);
                         View view = X.a;
-                        n59Var.b = view.getLeft();
-                        n59Var.c = view.getTop();
+                        a29Var.b = view.getLeft();
+                        a29Var.c = view.getTop();
                         view.getRight();
                         view.getBottom();
-                        bm6 bm6Var = (bm6) xc9Var.c;
-                        cu cuVar = (cu) xc9Var.b;
-                        rc9 rc9Var2 = (rc9) bm6Var.f(T);
-                        if (rc9Var2 == null || rc9Var2.r()) {
+                        xj6 xj6Var = (xj6) lq8Var.c;
+                        cu cuVar = (cu) lq8Var.b;
+                        z89 z89Var2 = (z89) xj6Var.f(T);
+                        if (z89Var2 == null || z89Var2.r()) {
                             z = r4;
-                            xc9Var.q(X, n59Var);
+                            lq8Var.q(X, a29Var);
                         } else {
-                            jqf jqfVar2 = (jqf) cuVar.get(rc9Var2);
-                            ?? r7 = (jqfVar2 == null || (jqfVar2.a & r4) == 0) ? false : r4;
-                            jqf jqfVar3 = (jqf) cuVar.get(X);
-                            ?? r15 = (jqfVar3 == null || (jqfVar3.a & r4) == 0) ? false : r4;
-                            if (r7 == true && rc9Var2 == X) {
-                                xc9Var.q(X, n59Var);
+                            iqf iqfVar2 = (iqf) cuVar.get(z89Var2);
+                            ?? r7 = (iqfVar2 == null || (iqfVar2.a & r4) == 0) ? false : r4;
+                            iqf iqfVar3 = (iqf) cuVar.get(X);
+                            ?? r15 = (iqfVar3 == null || (iqfVar3.a & r4) == 0) ? false : r4;
+                            if (r7 == true && z89Var2 == X) {
+                                lq8Var.q(X, a29Var);
                             } else {
                                 z = r4;
-                                n59 N = xc9Var.N(rc9Var2, 4);
-                                xc9Var.q(X, n59Var);
-                                n59 N2 = xc9Var.N(X, 8);
-                                if (N == null) {
-                                    c0(T, X, rc9Var2);
+                                a29 O = lq8Var.O(z89Var2, 4);
+                                lq8Var.q(X, a29Var);
+                                a29 O2 = lq8Var.O(X, 8);
+                                if (O == null) {
+                                    c0(T, X, z89Var2);
                                 } else {
-                                    rc9Var2.q(false);
+                                    z89Var2.q(false);
                                     if (r7 != false) {
-                                        h(rc9Var2);
+                                        h(z89Var2);
                                     }
-                                    if (rc9Var2 != X) {
+                                    if (z89Var2 != X) {
                                         if (r15 != false) {
                                             h(X);
                                         }
-                                        rc9Var2.j = X;
-                                        h(rc9Var2);
-                                        xh2Var.l(rc9Var2);
+                                        z89Var2.j = X;
+                                        h(z89Var2);
+                                        bh2Var.l(z89Var2);
                                         X.q(false);
-                                        X.k = rc9Var2;
+                                        X.k = z89Var2;
                                     }
-                                    ipa ipaVar = (ipa) this.g0;
-                                    ipaVar.getClass();
-                                    int i3 = N.b;
-                                    int i4 = N.c;
+                                    lka lkaVar = (lka) this.g0;
+                                    lkaVar.getClass();
+                                    int i3 = O.b;
+                                    int i4 = O.c;
                                     if (X.r()) {
-                                        i2 = N.b;
-                                        N2 = N;
+                                        i2 = O.b;
+                                        O2 = O;
                                     } else {
-                                        i2 = N2.b;
+                                        i2 = O2.b;
                                     }
-                                    if (ipaVar.q(rc9Var2, X, N, i3, i4, i2, N2.c)) {
+                                    if (lkaVar.q(z89Var2, X, O, i3, i4, i2, O2.c)) {
                                         r0();
                                     }
                                 }
                             }
                         }
-                        I--;
+                        K--;
                         r4 = z;
                     }
                     z = r4;
-                    I--;
+                    K--;
                     r4 = z;
                 }
                 boolean z5 = r4;
-                cu cuVar2 = (cu) xc9Var.b;
+                cu cuVar2 = (cu) lq8Var.b;
                 int i5 = cuVar2.c - 1;
                 while (i5 >= 0) {
-                    rc9 rc9Var3 = (rc9) cuVar2.f(i5);
+                    z89 z89Var3 = (z89) cuVar2.f(i5);
                     try {
-                        jqfVar = (jqf) cuVar2.g(i5);
+                        iqfVar = (iqf) cuVar2.g(i5);
                     } catch (Exception e) {
-                        qe4.g(e, z5);
-                        jqfVar = null;
+                        xc4.g(e, z5);
+                        iqfVar = null;
                     }
-                    if (jqfVar != null) {
-                        int i6 = jqfVar.a;
+                    if (iqfVar != null) {
+                        int i6 = iqfVar.a;
                         int i7 = i6 & 3;
-                        g88 g88Var = this.Q0;
+                        pa2 pa2Var = this.Q0;
                         if (i7 == 3) {
-                            g88Var.C0(rc9Var3);
+                            pa2Var.b(z89Var3);
                         } else if ((i6 & 1) != 0) {
-                            n59 n59Var2 = jqfVar.b;
-                            if (n59Var2 == null) {
-                                g88Var.C0(rc9Var3);
+                            a29 a29Var2 = iqfVar.b;
+                            if (a29Var2 == null) {
+                                pa2Var.b(z89Var3);
                             } else {
-                                g88Var.A0(rc9Var3, n59Var2, jqfVar.c);
+                                pa2Var.a(z89Var3, a29Var2, iqfVar.c);
                             }
                         } else if ((i6 & 14) == 14) {
-                            n59 n59Var3 = jqfVar.b;
-                            n59 n59Var4 = jqfVar.c;
-                            RecyclerView recyclerView2 = (RecyclerView) g88Var.b;
-                            rc9Var3.q(z3);
-                            if (recyclerView2.g0.a(rc9Var3, n59Var3, n59Var4)) {
+                            a29 a29Var3 = iqfVar.b;
+                            a29 a29Var4 = iqfVar.c;
+                            RecyclerView recyclerView2 = pa2Var.a;
+                            z89Var3.q(z3);
+                            if (recyclerView2.g0.a(z89Var3, a29Var3, a29Var4)) {
                                 recyclerView2.r0();
                             }
                         } else {
                             if ((i6 & 12) == 12) {
-                                n59 n59Var5 = jqfVar.b;
-                                n59 n59Var6 = jqfVar.c;
-                                g88Var.getClass();
-                                rc9Var3.q(z3);
-                                RecyclerView recyclerView3 = (RecyclerView) g88Var.b;
+                                a29 a29Var5 = iqfVar.b;
+                                a29 a29Var6 = iqfVar.c;
+                                pa2Var.getClass();
+                                z89Var3.q(z3);
+                                RecyclerView recyclerView3 = pa2Var.a;
                                 boolean z6 = recyclerView3.U;
-                                ac9 ac9Var = recyclerView3.g0;
+                                i89 i89Var = recyclerView3.g0;
                                 if (z6) {
-                                    ipa ipaVar2 = (ipa) ac9Var;
-                                    ipaVar2.getClass();
-                                    int i8 = n59Var5.b;
-                                    int i9 = n59Var5.c;
-                                    if (rc9Var3.r()) {
-                                        i = n59Var5.b;
-                                        n59Var6 = n59Var5;
+                                    lka lkaVar2 = (lka) i89Var;
+                                    lkaVar2.getClass();
+                                    int i8 = a29Var5.b;
+                                    int i9 = a29Var5.c;
+                                    if (z89Var3.r()) {
+                                        i = a29Var5.b;
+                                        a29Var6 = a29Var5;
                                     } else {
-                                        i = n59Var6.b;
+                                        i = a29Var6.b;
                                     }
-                                    if (ipaVar2.q(rc9Var3, rc9Var3, n59Var5, i8, i9, i, n59Var6.c)) {
+                                    if (lkaVar2.q(z89Var3, z89Var3, a29Var5, i8, i9, i, a29Var6.c)) {
                                         recyclerView3.r0();
                                     }
                                 } else {
-                                    ipa ipaVar3 = (ipa) ac9Var;
-                                    ipaVar3.getClass();
-                                    int i10 = n59Var5.b;
-                                    int i11 = n59Var6.b;
+                                    lka lkaVar3 = (lka) i89Var;
+                                    lkaVar3.getClass();
+                                    int i10 = a29Var5.b;
+                                    int i11 = a29Var6.b;
                                     if (i10 == i11) {
                                         recyclerView = recyclerView3;
-                                        if (n59Var5.c == n59Var6.c) {
-                                            ipaVar3.v(rc9Var3);
+                                        if (a29Var5.c == a29Var6.c) {
+                                            lkaVar3.v(z89Var3);
                                             r = false;
                                             if (r) {
                                                 recyclerView.r0();
@@ -2908,38 +2907,38 @@ public class RecyclerView extends ViewGroup {
                                     } else {
                                         recyclerView = recyclerView3;
                                     }
-                                    r = ipaVar3.r(rc9Var3, n59Var5, i10, n59Var5.c, i11, n59Var6.c);
+                                    r = lkaVar3.r(z89Var3, a29Var5, i10, a29Var5.c, i11, a29Var6.c);
                                     if (r) {
                                     }
                                 }
                             } else if ((i6 & 4) != 0) {
-                                g88Var.A0(rc9Var3, jqfVar.b, null);
+                                pa2Var.a(z89Var3, iqfVar.b, null);
                             } else if ((i6 & 8) != 0) {
-                                n59 n59Var7 = jqfVar.b;
-                                n59 n59Var8 = jqfVar.c;
-                                RecyclerView recyclerView4 = (RecyclerView) g88Var.b;
+                                a29 a29Var7 = iqfVar.b;
+                                a29 a29Var8 = iqfVar.c;
+                                RecyclerView recyclerView4 = pa2Var.a;
                                 r12 = 0;
                                 r12 = 0;
-                                rc9Var3.q(false);
-                                if (recyclerView4.g0.a(rc9Var3, n59Var7, n59Var8)) {
+                                z89Var3.q(false);
+                                if (recyclerView4.g0.a(z89Var3, a29Var7, a29Var8)) {
                                     recyclerView4.r0();
                                 }
-                                jqfVar.a = r12;
-                                jqfVar.b = null;
-                                jqfVar.c = null;
-                                jqf.d.W(jqfVar);
+                                iqfVar.a = r12;
+                                iqfVar.b = null;
+                                iqfVar.c = null;
+                                iqf.d.U0(iqfVar);
                             }
                             r12 = 0;
-                            jqfVar.a = r12;
-                            jqfVar.b = null;
-                            jqfVar.c = null;
-                            jqf.d.W(jqfVar);
+                            iqfVar.a = r12;
+                            iqfVar.b = null;
+                            iqfVar.c = null;
+                            iqf.d.U0(iqfVar);
                         }
                         r12 = z3;
-                        jqfVar.a = r12;
-                        jqfVar.b = null;
-                        jqfVar.c = null;
-                        jqf.d.W(jqfVar);
+                        iqfVar.a = r12;
+                        iqfVar.b = null;
+                        iqfVar.c = null;
+                        iqf.d.U0(iqfVar);
                     }
                     i5--;
                     z3 = false;
@@ -2947,38 +2946,38 @@ public class RecyclerView extends ViewGroup {
                 }
             } catch (Exception e2) {
                 StringBuilder sb = new StringBuilder();
-                for (int I2 = f17Var.I() - 1; I2 >= 0; I2--) {
-                    rc9 X2 = X(f17Var.H(I2));
+                for (int K2 = yy6Var.K() - 1; K2 >= 0; K2--) {
+                    z89 X2 = X(yy6Var.I(K2));
                     if (X2 != null && !X2.r()) {
-                        sb.append("Holder at" + I2 + " " + X2 + "\n");
+                        sb.append("Holder at" + K2 + " " + X2 + "\n");
                     }
                 }
                 throw new RuntimeException(sb.toString(), e2);
             }
         }
         View view2 = null;
-        this.y.g0(xh2Var);
-        oc9Var.b = oc9Var.e;
+        this.y.g0(bh2Var);
+        w89Var.b = w89Var.e;
         this.U = false;
         this.V = false;
-        oc9Var.j = false;
-        oc9Var.k = false;
+        w89Var.j = false;
+        w89Var.k = false;
         this.y.f = false;
-        ArrayList arrayList = (ArrayList) xh2Var.d;
+        ArrayList arrayList = (ArrayList) bh2Var.d;
         if (arrayList != null) {
             arrayList.clear();
         }
-        cc9 cc9Var = this.y;
-        if (cc9Var.j) {
-            cc9Var.i = 0;
-            cc9Var.j = false;
-            xh2Var.m();
+        k89 k89Var = this.y;
+        if (k89Var.j) {
+            k89Var.i = 0;
+            k89Var.j = false;
+            bh2Var.m();
         }
-        this.y.b0(oc9Var);
+        this.y.b0(w89Var);
         n0(true);
         G0(false);
-        ((cu) xc9Var.b).clear();
-        ((bm6) xc9Var.c).b();
+        ((cu) lq8Var.b).clear();
+        ((xj6) lq8Var.c).b();
         int[] iArr = this.G0;
         int i12 = iArr[0];
         int i13 = iArr[1];
@@ -2989,34 +2988,34 @@ public class RecyclerView extends ViewGroup {
         if (this.u0 && this.x != null && hasFocus() && getDescendantFocusability() != 393216 && (getDescendantFocusability() != 131072 || !isFocused())) {
             if (!isFocused()) {
             }
-            long j = oc9Var.m;
+            long j = w89Var.m;
             if (j != -1 && (z2 = this.x.b) && z2) {
-                int N3 = f17Var.N();
-                rc9Var = null;
+                int Q = yy6Var.Q();
+                z89Var = null;
                 int i14 = 0;
                 while (true) {
-                    if (i14 >= N3) {
+                    if (i14 >= Q) {
                         break;
                     }
-                    rc9 X3 = X(f17Var.M(i14));
+                    z89 X3 = X(yy6Var.P(i14));
                     if (X3 != null && !X3.j() && X3.e == j) {
-                        if (!((ArrayList) f17Var.d).contains(X3.a)) {
-                            rc9Var = X3;
+                        if (!((ArrayList) yy6Var.d).contains(X3.a)) {
+                            z89Var = X3;
                             break;
                         }
-                        rc9Var = X3;
+                        z89Var = X3;
                     }
                     i14++;
                 }
             } else {
-                rc9Var = null;
+                z89Var = null;
             }
-            if (rc9Var != null) {
-                View view3 = rc9Var.a;
-                if (!((ArrayList) f17Var.d).contains(view3) && view3.hasFocusable()) {
+            if (z89Var != null) {
+                View view3 = z89Var.a;
+                if (!((ArrayList) yy6Var.d).contains(view3) && view3.hasFocusable()) {
                     view2 = view3;
                     if (view2 != null) {
-                        int i15 = oc9Var.n;
+                        int i15 = w89Var.n;
                         if (i15 != -1 && (findViewById = view2.findViewById(i15)) != null && findViewById.isFocusable()) {
                             view2 = findViewById;
                         }
@@ -3024,18 +3023,18 @@ public class RecyclerView extends ViewGroup {
                     }
                 }
             }
-            if (f17Var.I() > 0) {
-                int i16 = oc9Var.l;
+            if (yy6Var.K() > 0) {
+                int i16 = w89Var.l;
                 if (i16 == -1) {
                     i16 = 0;
                 }
-                int b = oc9Var.b();
+                int b = w89Var.b();
                 for (int i17 = i16; i17 < b; i17++) {
-                    rc9 N4 = N(i17);
-                    if (N4 == null) {
+                    z89 N = N(i17);
+                    if (N == null) {
                         break;
                     }
-                    View view4 = N4.a;
+                    View view4 = N.a;
                     if (view4.hasFocusable()) {
                         view2 = view4;
                         break;
@@ -3046,11 +3045,11 @@ public class RecyclerView extends ViewGroup {
                     if (min < 0) {
                         break;
                     }
-                    rc9 N5 = N(min);
-                    if (N5 == null) {
+                    z89 N2 = N(min);
+                    if (N2 == null) {
                         break;
                     }
-                    View view5 = N5.a;
+                    View view5 = N2.a;
                     if (view5.hasFocusable()) {
                         view2 = view5;
                         break;
@@ -3061,18 +3060,18 @@ public class RecyclerView extends ViewGroup {
             if (view2 != null) {
             }
         }
-        oc9Var.m = -1L;
-        oc9Var.l = -1;
-        oc9Var.n = -1;
+        w89Var.m = -1L;
+        w89Var.l = -1;
+        w89Var.n = -1;
     }
 
-    public final void v0(bc9 bc9Var) {
-        cc9 cc9Var = this.y;
-        if (cc9Var != null) {
-            cc9Var.b("Cannot remove item decoration during a scroll  or layout");
+    public final void v0(j89 j89Var) {
+        k89 k89Var = this.y;
+        if (k89Var != null) {
+            k89Var.b("Cannot remove item decoration during a scroll  or layout");
         }
         ArrayList arrayList = this.H;
-        arrayList.remove(bc9Var);
+        arrayList.remove(j89Var);
         if (arrayList.isEmpty()) {
             setWillNotDraw(getOverScrollMode() == 2);
         }
@@ -3081,20 +3080,20 @@ public class RecyclerView extends ViewGroup {
     }
 
     public final void w() {
-        jqf jqfVar;
+        iqf iqfVar;
         View I;
         boolean z;
-        oc9 oc9Var = this.y0;
-        oc9Var.a(1);
-        G(oc9Var);
-        oc9Var.i = false;
+        w89 w89Var = this.y0;
+        w89Var.a(1);
+        G(w89Var);
+        w89Var.i = false;
         F0();
-        xc9 xc9Var = this.f;
-        cu cuVar = (cu) xc9Var.b;
-        cu cuVar2 = (cu) xc9Var.b;
+        lq8 lq8Var = this.f;
+        cu cuVar = (cu) lq8Var.b;
+        cu cuVar2 = (cu) lq8Var.b;
         cuVar.clear();
-        bm6 bm6Var = (bm6) xc9Var.c;
-        bm6Var.b();
+        xj6 xj6Var = (xj6) lq8Var.c;
+        xj6Var.b();
         m0();
         boolean z2 = this.U;
         la laVar = this.d;
@@ -3113,21 +3112,21 @@ public class RecyclerView extends ViewGroup {
         }
         boolean z3 = this.B0 || this.C0;
         boolean z4 = this.M && this.g0 != null && ((z = this.U) || z3 || this.y.f) && (!z || this.x.b);
-        oc9Var.j = z4;
-        oc9Var.k = z4 && z3 && !this.U && this.g0 != null && this.y.x0();
-        rc9 rc9Var = null;
+        w89Var.j = z4;
+        w89Var.k = z4 && z3 && !this.U && this.g0 != null && this.y.x0();
+        z89 z89Var = null;
         View focusedChild = (this.u0 && hasFocus() && this.x != null) ? getFocusedChild() : null;
         if (focusedChild != null && (I = I(focusedChild)) != null) {
-            rc9Var = W(I);
+            z89Var = W(I);
         }
-        if (rc9Var == null) {
-            oc9Var.m = -1L;
-            oc9Var.l = -1;
-            oc9Var.n = -1;
+        if (z89Var == null) {
+            w89Var.m = -1L;
+            w89Var.l = -1;
+            w89Var.n = -1;
         } else {
-            oc9Var.m = this.x.b ? rc9Var.e : -1L;
-            oc9Var.l = this.U ? -1 : rc9Var.j() ? rc9Var.d : rc9Var.b();
-            View view = rc9Var.a;
+            w89Var.m = this.x.b ? z89Var.e : -1L;
+            w89Var.l = this.U ? -1 : z89Var.j() ? z89Var.d : z89Var.b();
+            View view = z89Var.a;
             int id = view.getId();
             while (!view.isFocused() && (view instanceof ViewGroup) && view.hasFocus()) {
                 view = ((ViewGroup) view).getFocusedChild();
@@ -3135,39 +3134,39 @@ public class RecyclerView extends ViewGroup {
                     id = view.getId();
                 }
             }
-            oc9Var.n = id;
+            w89Var.n = id;
         }
-        oc9Var.h = oc9Var.j && this.C0;
+        w89Var.h = w89Var.j && this.C0;
         this.C0 = false;
         this.B0 = false;
-        oc9Var.g = oc9Var.k;
-        oc9Var.e = this.x.b();
+        w89Var.g = w89Var.k;
+        w89Var.e = this.x.b();
         L(this.G0);
-        boolean z5 = oc9Var.j;
-        f17 f17Var = this.e;
+        boolean z5 = w89Var.j;
+        yy6 yy6Var = this.e;
         if (z5) {
-            int I2 = f17Var.I();
-            for (int i = 0; i < I2; i++) {
-                rc9 X = X(f17Var.H(i));
+            int K = yy6Var.K();
+            for (int i = 0; i < K; i++) {
+                z89 X = X(yy6Var.I(i));
                 if (!X.r() && (!X.h() || this.x.b)) {
-                    n59 l = this.g0.l(oc9Var, X, ac9.b(X), X.d());
-                    jqf jqfVar2 = (jqf) cuVar2.get(X);
-                    if (jqfVar2 == null) {
-                        jqfVar2 = jqf.a();
-                        cuVar2.put(X, jqfVar2);
+                    a29 l = this.g0.l(w89Var, X, i89.b(X), X.d());
+                    iqf iqfVar2 = (iqf) cuVar2.get(X);
+                    if (iqfVar2 == null) {
+                        iqfVar2 = iqf.a();
+                        cuVar2.put(X, iqfVar2);
                     }
-                    jqfVar2.b = l;
-                    jqfVar2.a |= 4;
-                    if (oc9Var.h && X.m() && !X.j() && !X.r() && !X.h()) {
-                        bm6Var.k(T(X), X);
+                    iqfVar2.b = l;
+                    iqfVar2.a |= 4;
+                    if (w89Var.h && X.m() && !X.j() && !X.r() && !X.h()) {
+                        xj6Var.k(T(X), X);
                     }
                 }
             }
         }
-        if (oc9Var.k) {
-            int N = f17Var.N();
-            for (int i2 = 0; i2 < N; i2++) {
-                rc9 X2 = X(f17Var.M(i2));
+        if (w89Var.k) {
+            int Q = yy6Var.Q();
+            for (int i2 = 0; i2 < Q; i2++) {
+                z89 X2 = X(yy6Var.P(i2));
                 if (!X2.r()) {
                     if (X2.d == -1) {
                         X2.d = X2.c;
@@ -3175,29 +3174,29 @@ public class RecyclerView extends ViewGroup {
                     X2.h = X2.c;
                 }
             }
-            boolean z6 = oc9Var.f;
-            oc9Var.f = false;
-            this.y.a0(this.b, oc9Var);
-            oc9Var.f = z6;
-            for (int i3 = 0; i3 < f17Var.I(); i3++) {
-                rc9 X3 = X(f17Var.H(i3));
-                if (!X3.r() && ((jqfVar = (jqf) cuVar2.get(X3)) == null || (jqfVar.a & 4) == 0)) {
-                    int b = ac9.b(X3);
+            boolean z6 = w89Var.f;
+            w89Var.f = false;
+            this.y.a0(this.b, w89Var);
+            w89Var.f = z6;
+            for (int i3 = 0; i3 < yy6Var.K(); i3++) {
+                z89 X3 = X(yy6Var.I(i3));
+                if (!X3.r() && ((iqfVar = (iqf) cuVar2.get(X3)) == null || (iqfVar.a & 4) == 0)) {
+                    int b = i89.b(X3);
                     boolean e = X3.e(TLObject.FLAG_13);
                     if (!e) {
                         b |= TLObject.FLAG_12;
                     }
-                    n59 l2 = this.g0.l(oc9Var, X3, b, X3.d());
+                    a29 l2 = this.g0.l(w89Var, X3, b, X3.d());
                     if (e) {
                         t0(X3, l2);
                     } else {
-                        jqf jqfVar3 = (jqf) cuVar2.get(X3);
-                        if (jqfVar3 == null) {
-                            jqfVar3 = jqf.a();
-                            cuVar2.put(X3, jqfVar3);
+                        iqf iqfVar3 = (iqf) cuVar2.get(X3);
+                        if (iqfVar3 == null) {
+                            iqfVar3 = iqf.a();
+                            cuVar2.put(X3, iqfVar3);
                         }
-                        jqfVar3.a |= 2;
-                        jqfVar3.b = l2;
+                        iqfVar3.a |= 2;
+                        iqfVar3.b = l2;
                     }
                 }
             }
@@ -3207,30 +3206,30 @@ public class RecyclerView extends ViewGroup {
         }
         n0(true);
         G0(false);
-        oc9Var.d = (byte) 2;
+        w89Var.d = (byte) 2;
     }
 
-    public final void w0(hc9 hc9Var) {
+    public final void w0(p89 p89Var) {
         ArrayList arrayList = this.A0;
         if (arrayList != null) {
-            arrayList.remove(hc9Var);
+            arrayList.remove(p89Var);
         }
     }
 
     public final void x() {
         F0();
         m0();
-        oc9 oc9Var = this.y0;
-        oc9Var.a(6);
+        w89 w89Var = this.y0;
+        w89Var.a(6);
         this.d.c();
-        oc9Var.e = this.x.b();
-        oc9Var.c = 0;
-        oc9Var.g = false;
-        this.y.a0(this.b, oc9Var);
-        oc9Var.f = false;
+        w89Var.e = this.x.b();
+        w89Var.c = 0;
+        w89Var.g = false;
+        this.y.a0(this.b, w89Var);
+        w89Var.f = false;
         this.c = null;
-        oc9Var.j = oc9Var.j && this.g0 != null;
-        oc9Var.d = (byte) 4;
+        w89Var.j = w89Var.j && this.g0 != null;
+        w89Var.d = (byte) 4;
         n0(true);
         G0(false);
     }
@@ -3242,10 +3241,10 @@ public class RecyclerView extends ViewGroup {
         Rect rect = this.r;
         rect.set(0, 0, width, height);
         ViewGroup.LayoutParams layoutParams = view3.getLayoutParams();
-        if (layoutParams instanceof dc9) {
-            dc9 dc9Var = (dc9) layoutParams;
-            if (!dc9Var.c) {
-                Rect rect2 = dc9Var.b;
+        if (layoutParams instanceof l89) {
+            l89 l89Var = (l89) layoutParams;
+            if (!l89Var.c) {
+                Rect rect2 = l89Var.b;
                 rect.left -= rect2.left;
                 rect.right += rect2.right;
                 rect.top -= rect2.top;
@@ -3291,7 +3290,7 @@ public class RecyclerView extends ViewGroup {
             z |= this.f0.isFinished();
         }
         if (z) {
-            WeakHashMap weakHashMap = fqf.a;
+            WeakHashMap weakHashMap = eqf.a;
             postInvalidateOnAnimation();
         }
     }
@@ -3313,9 +3312,9 @@ public class RecyclerView extends ViewGroup {
         int i6;
         boolean z;
         s();
-        vb9 vb9Var = this.x;
+        d89 d89Var = this.x;
         int[] iArr = this.N0;
-        if (vb9Var != null) {
+        if (d89Var != null) {
             iArr[0] = 0;
             iArr[1] = 0;
             A0(i, i2, iArr);
@@ -3362,29 +3361,29 @@ public class RecyclerView extends ViewGroup {
                 if (num == null || num.intValue() != 0) {
                     if (f < 0.0f) {
                         C();
-                        ev3.a(this.c0, (-f) / getWidth(), 1.0f - (y / getHeight()));
+                        ut3.a(this.c0, (-f) / getWidth(), 1.0f - (y / getHeight()));
                     } else if (f > 0.0f) {
                         D();
-                        ev3.a(this.e0, f / getWidth(), y / getHeight());
+                        ut3.a(this.e0, f / getWidth(), y / getHeight());
                     } else {
                         z = false;
                         if (f2 >= 0.0f) {
                             E();
-                            ev3.a(this.d0, (-f2) / getHeight(), x / getWidth());
+                            ut3.a(this.d0, (-f2) / getHeight(), x / getWidth());
                         } else {
                             if (f2 > 0.0f) {
                                 B();
-                                ev3.a(this.f0, f2 / getHeight(), 1.0f - (x / getWidth()));
+                                ut3.a(this.f0, f2 / getHeight(), 1.0f - (x / getWidth()));
                             }
                             if (!z || f != 0.0f || f2 != 0.0f) {
-                                WeakHashMap weakHashMap = fqf.a;
+                                WeakHashMap weakHashMap = eqf.a;
                                 postInvalidateOnAnimation();
                             }
                         }
                         z = true;
                         if (!z) {
                         }
-                        WeakHashMap weakHashMap2 = fqf.a;
+                        WeakHashMap weakHashMap2 = eqf.a;
                         postInvalidateOnAnimation();
                     }
                     z = true;
@@ -3393,7 +3392,7 @@ public class RecyclerView extends ViewGroup {
                     z = true;
                     if (!z) {
                     }
-                    WeakHashMap weakHashMap22 = fqf.a;
+                    WeakHashMap weakHashMap22 = eqf.a;
                     postInvalidateOnAnimation();
                 }
             }
@@ -3408,16 +3407,6 @@ public class RecyclerView extends ViewGroup {
         return (i3 == 0 && i4 == 0) ? false : true;
     }
 
-    @Override // android.view.ViewGroup
-    public final ViewGroup.LayoutParams generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
-        cc9 cc9Var = this.y;
-        if (cc9Var != null) {
-            return cc9Var.p(layoutParams);
-        }
-        une.b("RecyclerView has no LayoutManager".concat(F()));
-        return null;
-    }
-
     public void k0(View view) {
     }
 
@@ -3430,7 +3419,17 @@ public class RecyclerView extends ViewGroup {
     public void q0(int i) {
     }
 
-    public void setRecyclerListener(kc9 kc9Var) {
+    public void setRecyclerListener(s89 s89Var) {
+    }
+
+    @Override // android.view.ViewGroup
+    public final ViewGroup.LayoutParams generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
+        k89 k89Var = this.y;
+        if (k89Var != null) {
+            return k89Var.p(layoutParams);
+        }
+        fce.b("RecyclerView has no LayoutManager".concat(F()));
+        return null;
     }
 
     public RecyclerView(Context context) {

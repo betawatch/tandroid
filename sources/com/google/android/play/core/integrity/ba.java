@@ -1,19 +1,19 @@
 package com.google.android.play.core.integrity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ba implements ldg {
-    private final pdg a;
-    private final pdg b;
+public final class ba implements hdg {
+    private final ldg a;
+    private final ldg b;
 
-    public ba(pdg pdgVar, pdg pdgVar2) {
-        this.a = pdgVar;
-        this.b = pdgVar2;
+    public ba(ldg ldgVar, ldg ldgVar2) {
+        this.a = ldgVar;
+        this.b = ldgVar2;
     }
 
-    @Override // pdg
+    @Override // ldg
     public final /* bridge */ /* synthetic */ Object a() {
-        pdg pdgVar = this.b;
-        return new az((bn) this.a.a(), (bt) pdgVar.a());
+        ldg ldgVar = this.b;
+        return new az((bn) this.a.a(), (bt) ldgVar.a());
     }
 }

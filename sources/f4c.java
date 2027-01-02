@@ -1,26 +1,17 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class f4c extends d4c {
-    public nub payment_token;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "inputPaymentCredentialsGooglePay";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
+public final class f4c extends e4c {
+    @Override // e4c, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.payment_token = nub.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1966921727);
-        this.payment_token.serializeToStream(outputSerializedData);
+        g6c a = g6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        b3c b3cVar = new b3c();
+        b3cVar.user_id = a.user_id;
+        b3cVar.access_hash = a.access_hash;
+        this.peer = b3cVar;
+        this.story_id = inputSerializedData.readInt32(z);
     }
 }

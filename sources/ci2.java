@@ -1,23 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import j$.util.DesugarCollections;
+import java.lang.ref.ReferenceQueue;
+import java.util.HashSet;
+import java.util.Set;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class ci2 extends g2 {
-    public static final /* synthetic */ lh3 e;
-
-    static {
-        ma4 ma4Var = new ma4(ci2.class, "ChunkOffsetBox.java");
-        e = ma4Var.e(ma4Var.d("toString", "com.coremedia.iso.boxes.ChunkOffsetBox", "", "", "java.lang.String"));
-    }
-
-    public final String toString() {
-        sca b = ma4.b(e, this, this);
-        ng9.a().getClass();
-        ng9.b(b);
-        StringBuilder sb = new StringBuilder(getClass().getSimpleName());
-        sb.append("[entryCount=");
-        n3b n3bVar = (n3b) this;
-        vp1.q(ma4.b(n3b.h, n3bVar, n3bVar));
-        return loa.l(sb, n3bVar.f.length, "]");
-    }
+public final class ci2 {
+    public final ReferenceQueue a = new ReferenceQueue();
+    public final Set b = DesugarCollections.synchronizedSet(new HashSet());
 }

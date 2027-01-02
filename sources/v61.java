@@ -1,147 +1,67 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Iterator;
-import java.util.Locale;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public class v61 implements Iterable, Serializable {
-    public static final v61 c = new v61(gv5.b);
-    public static final u61 d;
-    public int a = 0;
-    public final byte[] b;
+public final class v61 implements Parcelable {
+    public static final Parcelable.Creator<v61> CREATOR = new edi((byte) 15);
+    public final tk a;
 
-    static {
-        d = fl.a() ? new qci((byte) 15) : new ojh((byte) 15);
+    public v61(tk tkVar) {
+        this.a = tkVar;
     }
 
-    public v61(byte[] bArr) {
-        bArr.getClass();
-        this.b = bArr;
+    /* JADX WARN: Multi-variable type inference failed */
+    public static v61 a(int i) {
+        q39 q39Var;
+        if (i == -262) {
+            q39Var = q39.b;
+        } else {
+            q39[] values = q39.values();
+            int length = values.length;
+            int i2 = 0;
+            while (true) {
+                if (i2 >= length) {
+                    for (mt3 mt3Var : mt3.values()) {
+                        if (mt3Var.a == i) {
+                            q39Var = mt3Var;
+                        }
+                    }
+                    throw new u61(vd4.q(i, "Algorithm with COSE value ", " not supported"));
+                }
+                q39 q39Var2 = values[i2];
+                if (q39Var2.a == i) {
+                    q39Var = q39Var2;
+                    break;
+                }
+                i2++;
+            }
+        }
+        return new v61(q39Var);
     }
 
-    public static int g(int i, int i2, int i3) {
-        int i4 = i2 - i;
-        if ((i | i2 | i4 | (i3 - i2)) >= 0) {
-            return i4;
-        }
-        if (i < 0) {
-            lq3.d(of4.q(i, "Beginning index: ", " < 0"));
-            return 0;
-        }
-        if (i2 < i) {
-            lq3.d(c50.h(i, i2, "Beginning index larger than ending index: ", ", "));
-            return 0;
-        }
-        lq3.d(c50.h(i2, i3, "End index: ", " >= "));
+    @Override // android.os.Parcelable
+    public final int describeContents() {
         return 0;
-    }
-
-    public static v61 h(int i, int i2, byte[] bArr) {
-        g(i, i + i2, bArr.length);
-        return new v61(d.b(i, i2, bArr));
-    }
-
-    public byte c(int i) {
-        return this.b[i];
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if ((obj instanceof v61) && size() == ((v61) obj).size()) {
-            if (size() == 0) {
-                return true;
-            }
-            if (!(obj instanceof v61)) {
-                return obj.equals(this);
-            }
-            v61 v61Var = (v61) obj;
-            int i = this.a;
-            int i2 = v61Var.a;
-            if (i == 0 || i2 == 0 || i == i2) {
-                int size = size();
-                if (size > v61Var.size()) {
-                    scg.b(size, size());
-                    return false;
-                }
-                if (size > v61Var.size()) {
-                    scg.g(v61Var.size(), loa.n(size, "Ran off end of other: 0, ", ", "));
-                    return false;
-                }
-                byte[] bArr = v61Var.b;
-                int l = l() + size;
-                int l2 = l();
-                int l3 = v61Var.l();
-                while (l2 < l) {
-                    if (this.b[l2] == bArr[l3]) {
-                        l2++;
-                        l3++;
-                    }
-                }
-                return true;
-            }
-        }
-        return false;
+        return (obj instanceof v61) && this.a.a() == ((v61) obj).a.a();
     }
 
     public final int hashCode() {
-        int i = this.a;
-        if (i != 0) {
-            return i;
-        }
-        int size = size();
-        int l = l();
-        int i2 = size;
-        for (int i3 = l; i3 < l + size; i3++) {
-            i2 = (i2 * 31) + this.b[i3];
-        }
-        if (i2 == 0) {
-            i2 = 1;
-        }
-        this.a = i2;
-        return i2;
-    }
-
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        return new s61(this);
-    }
-
-    public void k(int i, byte[] bArr) {
-        System.arraycopy(this.b, 0, bArr, 0, i);
-    }
-
-    public int l() {
-        return 0;
-    }
-
-    public byte m(int i) {
-        return this.b[i];
-    }
-
-    public int size() {
-        return this.b.length;
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
     public final String toString() {
-        String concat;
-        Locale locale = Locale.ROOT;
-        String hexString = Integer.toHexString(System.identityHashCode(this));
-        int size = size();
-        if (size() <= 50) {
-            concat = mci.a(this);
-        } else {
-            int g = g(0, 47, size());
-            concat = mci.a(g == 0 ? c : new t61(this.b, l(), g)).concat("...");
-        }
-        StringBuilder sb = new StringBuilder("<ByteString@");
-        sb.append(hexString);
-        sb.append(" size=");
-        sb.append(size);
-        sb.append(" contents=\"");
-        return c50.k(sb, concat, "\">");
+        return tm6.p("COSEAlgorithmIdentifier{algorithm=", String.valueOf(this.a), "}");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a.a());
     }
 }

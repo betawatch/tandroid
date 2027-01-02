@@ -1,39 +1,42 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import org.telegram.messenger.beta.R;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class yk3 extends qi4 {
-    public final /* synthetic */ jl3 L0;
+public final /* synthetic */ class yk3 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ al3 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yk3(jl3 jl3Var, Context context, wue wueVar) {
-        super(context, wueVar);
-        this.L0 = jl3Var;
+    public /* synthetic */ yk3(al3 al3Var, byte b) {
+        this.a = b;
+        this.b = al3Var;
     }
 
-    @Override // qi4
-    public final void g() {
-        jl3 jl3Var = this.L0;
-        if (jl3Var.getMessagesController().R3()) {
-            return;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        al3 al3Var = this.b;
+        switch (b) {
+            case 0:
+                al3Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                al3Var.requestLayout();
+                dt2 dt2Var = al3Var.c;
+                if (dt2Var != null) {
+                    dt2Var.accept(Float.valueOf(al3Var.a));
+                    break;
+                }
+                break;
+            default:
+                al3Var.getClass();
+                al3Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                al3Var.requestLayout();
+                dt2 dt2Var2 = al3Var.c;
+                if (dt2Var2 != null) {
+                    dt2Var2.accept(Float.valueOf(al3Var.a));
+                    break;
+                }
+                break;
         }
-        try {
-            performHapticFeedback(3, 1);
-        } catch (Exception unused) {
-        }
-        c41 J = j41.b0(jl3Var).J(R.raw.filter_reorder, pm.X2(rf6.a0(null, null, 2131748580, rf6.M0(2131750730, null))), rf6.M0(2131746566, null), 5000, false, new qb3(this, (byte) 13));
-        J.k(true);
-        jl3Var.t3 = J;
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        getParent().requestDisallowInterceptTouchEvent(true);
-        this.L0.s3 = false;
-        return super.onInterceptTouchEvent(motionEvent);
     }
 }

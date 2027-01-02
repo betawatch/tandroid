@@ -1,27 +1,21 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class mrd extends TLObject {
-    public String url;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "payments.starGiftWithdrawalUrl";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.url = inputSerializedData.readString(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2069218660);
-        outputSerializedData.writeString(this.url);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public abstract class mrd extends TLObject {
+    public static mrd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -2097560905) {
+            tLObject = i != 1024677616 ? null : new ord();
+        } else {
+            nrd nrdVar = new nrd();
+            nrdVar.messages = new ArrayList<>();
+            tLObject = nrdVar;
+        }
+        return (mrd) TLObject.TLdeserialize("payments.StarGiftOnchainSalePayload", tLObject, inputSerializedData, i, z);
     }
 }

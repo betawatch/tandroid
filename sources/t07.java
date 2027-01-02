@@ -1,186 +1,194 @@
 // default package
 
-import android.os.Binder;
 import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
 import android.os.Parcel;
-import android.os.SystemClock;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.List;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class t07 extends Binder implements wn5 {
-    public static final /* synthetic */ int b = 0;
-    public final WeakReference a;
+public final class t07 implements dy6 {
+    public final rl5 a;
+    public final int b;
 
-    public t07(u07 u07Var) {
-        attachInterface(this, "android.support.v4.media.session.IMediaSession");
-        this.a = new WeakReference(u07Var);
+    public t07(rl5 rl5Var, int i) {
+        this.a = rl5Var;
+        this.b = i;
     }
 
-    public final void a(sn5 sn5Var) {
-        u07 u07Var = (u07) this.a.get();
-        if (u07Var == null || sn5Var == null) {
-            return;
+    @Override // dy6
+    public final void a(int i, m8a m8aVar) {
+        Bundle bundle = Bundle.EMPTY;
+        Bundle a = m8aVar.a();
+        ql5 ql5Var = (ql5) this.a;
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            pzh.a(obtain, a);
+            pzh.a(obtain, bundle);
+            ql5Var.a.transact(3005, obtain, null, 1);
+        } finally {
+            obtain.recycle();
         }
-        u07Var.f.register(sn5Var, new h27("android.media.session.MediaController", Binder.getCallingPid(), Binder.getCallingUid()));
-        synchronized (u07Var.d) {
+    }
+
+    @Override // dy6
+    public final void b(int i) {
+        ql5 ql5Var = (ql5) this.a;
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            ql5Var.a.transact(3011, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
+
+    @Override // dy6
+    public final void c(int i, int i2, int i3) {
+        ql5 ql5Var = (ql5) this.a;
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            obtain.writeInt(i2);
+            obtain.writeInt(i3);
+            ql5Var.a.transact(3018, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
+
+    @Override // dy6
+    public final void d(int i, d46 d46Var) {
+        Bundle bundle = new Bundle();
+        bundle.putInt(d46.d, d46Var.a);
+        bundle.putLong(d46.e, d46Var.b);
+        bundle.putBundle(d46.g, d46Var.c.a());
+        bundle.putInt(d46.f, 4);
+        ql5 ql5Var = (ql5) this.a;
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            pzh.a(obtain, bundle);
+            ql5Var.a.transact(3003, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
+
+    @Override // dy6
+    public final void e() {
+        oai.a(this.a);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || obj.getClass() != t07.class) {
+            return false;
+        }
+        return Objects.equals(this.a.asBinder(), ((t07) obj).a.asBinder());
+    }
+
+    @Override // dy6
+    public final void g(int i, pi8 pi8Var) {
+        Bundle b = pi8Var.b();
+        ql5 ql5Var = (ql5) this.a;
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            pzh.a(obtain, b);
+            ql5Var.a.transact(3009, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a.asBinder());
+    }
+
+    @Override // dy6
+    public final void i(int i, l9a l9aVar) {
+        Bundle bundle = new Bundle();
+        bundle.putInt(l9a.e, l9aVar.a);
+        bundle.putBundle(l9a.f, l9aVar.b);
+        bundle.putLong(l9a.g, l9aVar.c);
+        y8a y8aVar = l9aVar.d;
+        if (y8aVar != null) {
+            bundle.putBundle(l9a.h, y8aVar.a());
+        }
+        ql5 ql5Var = (ql5) this.a;
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            pzh.a(obtain, bundle);
+            ql5Var.a.transact(3002, obtain, null, 1);
+        } finally {
+            obtain.recycle();
         }
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r5v8, types: [sn5] */
-    @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        int i3;
-        Bundle bundle;
-        sn5 sn5Var = null;
-        r5 = null;
-        Bundle bundle2 = null;
-        bl8 bl8Var = null;
-        qn5 qn5Var = null;
-        if (i == 3) {
-            parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
-            IBinder readStrongBinder = parcel.readStrongBinder();
-            if (readStrongBinder != null) {
-                IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("android.support.v4.media.session.IMediaControllerCallback");
-                if (queryLocalInterface == null || !(queryLocalInterface instanceof sn5)) {
-                    qn5 qn5Var2 = new qn5();
-                    qn5Var2.a = readStrongBinder;
-                    sn5Var = qn5Var2;
-                } else {
-                    sn5Var = (sn5) queryLocalInterface;
-                }
+    /* JADX WARN: Type inference failed for: r3v2 */
+    /* JADX WARN: Type inference failed for: r3v3, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r3v6 */
+    @Override // dy6
+    public final void j(int i, aj8 aj8Var, pi8 pi8Var, boolean z, boolean z2) {
+        Parcel obtain;
+        int i2 = this.b;
+        d7i.q(i2 != 0);
+        ?? r3 = (z || !pi8Var.a(17)) ? 1 : 0;
+        boolean z3 = z2 || !pi8Var.a(30);
+        rl5 rl5Var = this.a;
+        if (i2 < 2) {
+            Bundle f = aj8Var.e(pi8Var, z, true).f(i2);
+            ql5 ql5Var = (ql5) rl5Var;
+            obtain = Parcel.obtain();
+            try {
+                obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+                obtain.writeInt(i);
+                pzh.a(obtain, f);
+                obtain.writeInt(r3);
+                ql5Var.a.transact(3007, obtain, null, 1);
+                return;
+            } finally {
             }
-            a(sn5Var);
-            parcel2.getClass();
-            parcel2.writeNoException();
-            return true;
         }
-        if (i == 4) {
-            parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
-            IBinder readStrongBinder2 = parcel.readStrongBinder();
-            if (readStrongBinder2 != null) {
-                IInterface queryLocalInterface2 = readStrongBinder2.queryLocalInterface("android.support.v4.media.session.IMediaControllerCallback");
-                if (queryLocalInterface2 == null || !(queryLocalInterface2 instanceof sn5)) {
-                    qn5 qn5Var3 = new qn5();
-                    qn5Var3.a = readStrongBinder2;
-                    qn5Var = qn5Var3;
-                } else {
-                    qn5Var = (sn5) queryLocalInterface2;
-                }
-            }
-            u07 u07Var = (u07) this.a.get();
-            if (u07Var != null && qn5Var != null) {
-                u07Var.f.unregister(qn5Var);
-                Binder.getCallingPid();
-                Binder.getCallingUid();
-                synchronized (u07Var.d) {
-                }
-            }
-            parcel2.getClass();
-            parcel2.writeNoException();
-            return true;
+        Bundle f2 = aj8Var.e(pi8Var, z, z2).f(i2);
+        Bundle bundle = new Bundle();
+        bundle.putBoolean(zi8.a, r3);
+        bundle.putBoolean(zi8.b, z3);
+        ql5 ql5Var2 = (ql5) rl5Var;
+        obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            pzh.a(obtain, f2);
+            pzh.a(obtain, bundle);
+            ql5Var2.a.transact(3013, obtain, null, 1);
+        } finally {
         }
-        if (i == 28) {
-            parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
-            u07 u07Var2 = (u07) this.a.get();
-            if (u07Var2 != null) {
-                bl8Var = u07Var2.g;
-                hx6 hx6Var = u07Var2.i;
-                if (bl8Var != null) {
-                    float f = bl8Var.d;
-                    long j = bl8Var.n;
-                    int i4 = bl8Var.a;
-                    long j2 = bl8Var.b;
-                    long j3 = -1;
-                    if (j2 != -1 && ((i4 == 3 || i4 == 4 || i4 == 5) && j > 0)) {
-                        long elapsedRealtime = SystemClock.elapsedRealtime();
-                        long j4 = ((long) (f * (elapsedRealtime - j))) + j2;
-                        if (hx6Var != null) {
-                            Bundle bundle3 = hx6Var.a;
-                            if (bundle3.containsKey("android.media.metadata.DURATION")) {
-                                j3 = bundle3.getLong("android.media.metadata.DURATION", 0L);
-                            }
-                        }
-                        long j5 = (j3 < 0 || j4 <= j3) ? j4 < 0 ? 0L : j4 : j3;
-                        ArrayList arrayList = new ArrayList();
-                        long j6 = bl8Var.c;
-                        long j7 = bl8Var.e;
-                        int i5 = bl8Var.f;
-                        CharSequence charSequence = bl8Var.h;
-                        List list = bl8Var.r;
-                        if (list != null) {
-                            arrayList.addAll(list);
-                        }
-                        bl8Var = new bl8(bl8Var.a, j5, j6, bl8Var.d, j7, i5, charSequence, elapsedRealtime, arrayList, bl8Var.s, bl8Var.w);
-                    }
-                }
-            }
-            parcel2.getClass();
-            parcel2.writeNoException();
-            if (bl8Var == null) {
-                parcel2.writeInt(0);
-                return true;
-            }
-            parcel2.writeInt(1);
-            bl8Var.writeToParcel(parcel2, 1);
-            return true;
-        }
-        if (i == 37) {
-            parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
-            u07 u07Var3 = (u07) this.a.get();
-            i3 = u07Var3 != null ? u07Var3.j : -1;
-            parcel2.getClass();
-            parcel2.writeNoException();
-            parcel2.writeInt(i3);
-            return true;
-        }
-        if (i == 45) {
-            parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
-            parcel2.getClass();
-            parcel2.writeNoException();
-            parcel2.writeInt(0);
-            return true;
-        }
-        if (i == 47) {
-            parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
-            u07 u07Var4 = (u07) this.a.get();
-            i3 = u07Var4 != null ? u07Var4.k : -1;
-            parcel2.getClass();
-            parcel2.writeNoException();
-            parcel2.writeInt(i3);
-            return true;
-        }
-        if (i != 50) {
-            if (i != 1598968902) {
-                return super.onTransact(i, parcel, parcel2, i2);
-            }
-            parcel2.getClass();
-            parcel2.writeString("android.support.v4.media.session.IMediaSession");
-            return true;
-        }
-        parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
-        u07 u07Var5 = (u07) this.a.get();
-        if (u07Var5 != null && (bundle = u07Var5.e) != null) {
-            bundle2 = new Bundle(bundle);
-        }
-        parcel2.getClass();
-        parcel2.writeNoException();
-        if (bundle2 == null) {
-            parcel2.writeInt(0);
-            return true;
-        }
-        parcel2.writeInt(1);
-        bundle2.writeToParcel(parcel2, 1);
-        return true;
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this;
+    @Override // dy6
+    public final void k(int i, i9a i9aVar, boolean z, boolean z2, int i2) {
+        Bundle b = i9aVar.a(z, z2).b(i2);
+        ql5 ql5Var = (ql5) this.a;
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            pzh.a(obtain, b);
+            ql5Var.a.transact(3008, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
     }
 }

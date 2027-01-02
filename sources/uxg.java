@@ -1,30 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import com.google.android.gms.tasks.TaskCompletionSource;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class uxg extends vgf {
-    public static final Object c = new Object();
-    public Object b;
+public final class uxg extends c0i {
+    public final /* synthetic */ TaskCompletionSource b;
 
-    public uxg(Object obj) {
-        super((byte) 10);
-        this.b = obj;
+    public uxg(TaskCompletionSource taskCompletionSource) {
+        this.b = taskCompletionSource;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b != c;
+    @Override // i5i
+    public final void t(bjh bjhVar) {
+        tdi.a(bjhVar.a, Boolean.TRUE, this.b);
     }
 
-    @Override // java.util.Iterator
-    public final Object next() {
-        Object obj = this.b;
-        Object obj2 = c;
-        if (obj != obj2) {
-            this.b = obj2;
-            return obj;
-        }
-        c85.o();
-        return null;
+    @Override // i5i
+    public final void zze() {
     }
 }

@@ -5,36 +5,38 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
 public final class wje extends TLMethod {
-    public c2c call;
-    public int limit;
+    public byte[] block;
+    public j0c call;
+    private int flags;
+    public ArrayList<Long> ids = new ArrayList<>();
+    public boolean kick;
+    public boolean only_left;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        csd csdVar;
-        if (-1636664659 != i) {
-            csdVar = null;
-        } else {
-            csdVar = new csd();
-            csdVar.participants = new ArrayList<>();
-            csdVar.chats = new ArrayList<>();
-            csdVar.users = new ArrayList<>();
-        }
-        return (csd) TLObject.TLdeserialize("phone.groupCall", csdVar, inputSerializedData, i, z);
+        return k8d.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "phone.getGroupCall";
+        return "phone.deleteConferenceCallParticipants";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(68699611);
+        outputSerializedData.writeInt32(-1935276763);
+        int flag = TLObject.setFlag(this.flags, 1, this.only_left);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.kick);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
         this.call.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.limit);
+        Vector.serializeLong(outputSerializedData, this.ids);
+        outputSerializedData.writeByteArray(this.block);
     }
 }

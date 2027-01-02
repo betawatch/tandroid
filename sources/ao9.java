@@ -1,677 +1,904 @@
 // default package
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
+import android.graphics.Paint;
+import android.opengl.GLES20;
+import android.util.Size;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.Buffer;
+import java.nio.ByteBuffer;
+import java.nio.FloatBuffer;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RLottieNative;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class ao9 extends bo9 implements js3, ss7 {
-    public boolean A0;
-    public boolean B0;
-    public final int C0;
-    public final z77 c0;
-    public final TLRPC.Document d0;
-    public final RadialProgress2 e0;
-    public final r2a f0;
-    public final TextPaint g0;
-    public final TextPaint h0;
-    public final TextPaint i0;
-    public StaticLayout j0;
-    public StaticLayout k0;
-    public StaticLayout l0;
-    public String m0;
-    public float n0;
-    public final int o0;
-    public final int p0;
-    public final int q0;
-    public int r0;
-    public int s0;
-    public int t0;
-    public int u0;
-    public boolean v0;
-    public final RectF w0;
-    public byte x0;
-    public int y0;
-    public boolean z0;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class ao9 {
+    public static ml2 K;
+    public static ml2 L;
+    public static final String M = l(1.75f, 4);
+    public static final String N = l(4.0f, 9);
+    public long D;
+    public boolean E;
+    public boolean F;
+    public ke0 H;
+    public int I;
+    public final short a;
+    public final int b;
+    public final short c;
+    public final int d;
+    public final int e;
+    public Size f;
+    public int g;
+    public final boolean h;
+    public final boolean i;
+    public final wn9 j;
+    public final ke0 k;
+    public final yn9 l;
+    public final xn9 m;
+    public final zn9 n;
+    public final wn9 o;
+    public final wn9 p;
+    public final ke0 q;
+    public final FloatBuffer r;
+    public final FloatBuffer s;
+    public FloatBuffer t;
+    public FloatBuffer u;
+    public int v;
+    public final int[] x;
+    public int y;
+    public final int[] w = new int[10];
+    public boolean z = false;
+    public boolean A = true;
+    public boolean B = false;
+    public boolean C = true;
+    public float G = -1.0f;
+    public final ByteBuffer J = ByteBuffer.allocateDirect(TLObject.FLAG_12);
 
-    public ao9(fp9 fp9Var, Rect rect, int i, zjc zjcVar) {
-        super(fp9Var, rect, i);
-        this.g0 = new TextPaint(1);
-        this.h0 = new TextPaint(1);
-        this.i0 = new TextPaint(1);
-        int M = pm.M(16.0f);
-        this.o0 = M;
-        int M2 = pm.M(9.0f);
-        this.p0 = M2;
-        int M3 = pm.M(44.0f);
-        this.q0 = M3;
-        this.u0 = -1;
-        this.w0 = new RectF();
-        this.y0 = -1;
-        z77 z77Var = (z77) fp9Var.m.get(zjcVar);
-        this.c0 = z77Var;
-        this.d0 = z77Var != null ? z77Var.I0() : null;
-        this.C0 = ls3.q(fp9Var.a).k();
-        RadialProgress2 radialProgress2 = new RadialProgress2(null, null);
-        this.e0 = radialProgress2;
-        radialProgress2.setCircleRadius(pm.M(24.0f));
-        radialProgress2.o(M - pm.M(2.0f), M2 - pm.M(2.0f), pm.M(2.0f) + M + M3, pm.M(2.0f) + M2 + M3);
-        r2a r2aVar = new r2a(null);
-        this.f0 = r2aVar;
-        r2aVar.h = new s09((Object) this, (byte) 16);
-        n0();
-        o0(false);
-    }
-
-    @Override // js3
-    public final void G(boolean z) {
-        o0(true);
-    }
-
-    @Override // bo9
-    public final int K() {
-        return L();
-    }
-
-    @Override // bo9
-    public final boolean Q() {
-        return this.f0.e;
-    }
-
-    @Override // js3
-    public final void S(String str) {
-        this.e0.n(true, 1.0f);
-        o0(true);
-    }
-
-    @Override // bo9
-    public final void U() {
-        View view = this.b0;
-        if (view != null) {
-            this.e0.l(view);
-            this.f0.s = this.b0;
-        }
-        this.n0 = MediaController.x().H(this.c0) ? 1.0f : 0.0f;
-        o0(false);
-        fp9 fp9Var = this.a;
-        int i = fp9Var.a;
-        int i2 = fp9Var.a;
-        ws7.f(i).b(this, ws7.j2);
-        ws7.f(i2).b(this, ws7.h2);
-        ws7.f(i2).b(this, ws7.i2);
-        ws7.f(i2).b(this, ws7.g2);
-    }
-
-    @Override // bo9
-    public final void W() {
-        fp9 fp9Var = this.a;
-        ls3.q(fp9Var.a).v(this);
-        int i = fp9Var.a;
-        ws7.f(i).n(this, ws7.j2);
-        ws7.f(i).n(this, ws7.h2);
-        ws7.f(i).n(this, ws7.i2);
-        ws7.f(i).n(this, ws7.g2);
-    }
-
-    @Override // bo9
-    public final void X(Canvas canvas) {
-        Drawable drawable;
-        z77 z77Var = this.c0;
-        if (z77Var == null || this.d0 == null) {
-            return;
-        }
-        int i = this.u0;
-        int i2 = this.c;
-        fp9 fp9Var = this.a;
-        if (i != i2 + fp9Var.S + fp9Var.T || this.v0 != j0()) {
-            n0();
-        }
-        canvas.save();
-        canvas.translate(-fp9Var.S, 0.0f);
-        int i3 = fp9Var.D() ? ave.yc : ave.Te;
-        int i4 = fp9Var.D() ? ave.zc : ave.Ue;
-        int i5 = fp9Var.D() ? ave.Ab : ave.fd;
-        int i6 = fp9Var.D() ? ave.Bb : ave.gd;
-        RadialProgress2 radialProgress2 = this.e0;
-        radialProgress2.f(i3, i4, i5, i6);
-        radialProgress2.d = ave.u0(fp9Var.D() ? ave.oc : ave.me, fp9Var.D);
-        radialProgress2.k(ave.u0(fp9Var.D() ? ave.yc : ave.Te, fp9Var.D));
-        radialProgress2.draw(canvas);
-        boolean H = MediaController.x().H(z77Var);
-        float f = this.n0;
-        if (H) {
-            if (f != 1.0f) {
-                this.n0 = Math.min(1.0f, f + 0.16f);
-                View view = this.b0;
-                if (view != null) {
-                    view.invalidate();
-                }
-            }
-        } else if (f != 0.0f) {
-            this.n0 = Math.max(0.0f, f - 0.16f);
-            View view2 = this.b0;
-            if (view2 != null) {
-                view2.invalidate();
-            }
-        }
-        int u0 = ave.u0(fp9Var.D() ? ave.hc : ave.fe, fp9Var.D);
-        int u02 = ave.u0(fp9Var.D() ? ave.ic : ave.ge, fp9Var.D);
-        int u03 = ave.u0(fp9Var.D() ? ave.kc : ave.ie, fp9Var.D);
-        int u04 = ave.u0(fp9Var.D() ? ave.kc : ave.ie, fp9Var.D);
-        int u05 = ave.u0(fp9Var.D() ? ave.jc : ave.he, fp9Var.D);
-        r2a r2aVar = this.f0;
-        r2aVar.f(u0, u02, u03, u04, u05);
-        float f2 = this.n0;
-        int i7 = this.o0;
-        if (f2 > 0.0f) {
-            if (f2 != 1.0f) {
-                canvas.saveLayerAlpha(this.r0, this.s0, pm.M(24.0f) + r2 + this.t0, pm.M(30.0f) + this.s0, (int) (this.n0 * 255.0f), 31);
-            } else {
-                canvas.save();
-            }
-            canvas.translate(this.r0, this.s0);
-            r2aVar.b(canvas);
-            canvas.restore();
-            if (this.l0 != null) {
-                int u06 = ave.u0(fp9Var.D() ? ave.fc : ave.de, fp9Var.D);
-                TextPaint textPaint = this.g0;
-                textPaint.setColor(u06);
-                textPaint.setAlpha((int) (textPaint.getAlpha() * this.n0));
-                canvas.save();
-                canvas.translate(pm.M(54.0f) + i7, pm.M(6.0f) + this.s0);
-                this.l0.draw(canvas);
-                canvas.restore();
-            }
-        }
-        if (this.n0 < 1.0f && this.k0 != null) {
-            int u07 = ave.u0(fp9Var.D() ? ave.fc : ave.de, fp9Var.D);
-            TextPaint textPaint2 = this.i0;
-            textPaint2.setColor(u07);
-            textPaint2.setAlpha((int) ((1.0f - this.n0) * textPaint2.getAlpha()));
-            canvas.save();
-            canvas.translate(pm.M(54.0f) + i7, pm.M(6.0f) + this.s0);
-            this.k0.draw(canvas);
-            canvas.restore();
-        }
-        if (this.j0 != null) {
-            this.h0.setColor(ave.u0(fp9Var.D() ? ave.ec : ave.ce, fp9Var.D));
-            canvas.save();
-            canvas.translate(pm.M(54.0f) + i7, this.s0 - pm.M(16.0f));
-            this.j0.draw(canvas);
-            canvas.restore();
-        }
-        boolean z = this.v0;
-        RectF rectF = this.w0;
-        if (z) {
-            if (fp9Var.D()) {
-                wue wueVar = fp9Var.D;
-                drawable = wueVar != null ? wueVar.getDrawable("drawableMsgOutMenu") : null;
-                if (drawable == null) {
-                    drawable = ave.R0("drawableMsgOutMenu");
-                }
-            } else {
-                drawable = ave.W3;
-            }
-            int M = (this.u0 + this.b.right) - pm.M(32.0f);
-            int M2 = pm.M(7.0f);
-            drawable.setBounds(M, M2, drawable.getIntrinsicWidth() + M, drawable.getIntrinsicHeight() + M2);
-            drawable.draw(canvas);
-            rectF.set(M - pm.M(8.0f), 0.0f, pm.M(8.0f) + drawable.getIntrinsicWidth() + M, pm.M(54.0f));
-        } else {
-            rectF.setEmpty();
-        }
-        canvas.restore();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x0038, code lost:
-    
-        if (r1 == 3) goto L18;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x004e  */
-    @Override // bo9
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:69:0x0270 A[Catch: all -> 0x039a, TRY_ENTER, TryCatch #4 {, blocks: (B:33:0x01c5, B:52:0x01df, B:54:0x0212, B:56:0x0228, B:66:0x025c, B:69:0x0270, B:70:0x028e, B:72:0x0294, B:74:0x02bf, B:79:0x02c6, B:80:0x037a, B:81:0x038a, B:91:0x026a, B:97:0x038c, B:98:0x038f, B:104:0x0390, B:105:0x0397, B:107:0x01ca, B:88:0x0267), top: B:31:0x01c3, inners: #5 }] */
+    /* JADX WARN: Removed duplicated region for block: B:72:0x0294 A[Catch: all -> 0x039a, TryCatch #4 {, blocks: (B:33:0x01c5, B:52:0x01df, B:54:0x0212, B:56:0x0228, B:66:0x025c, B:69:0x0270, B:70:0x028e, B:72:0x0294, B:74:0x02bf, B:79:0x02c6, B:80:0x037a, B:81:0x038a, B:91:0x026a, B:97:0x038c, B:98:0x038f, B:104:0x0390, B:105:0x0397, B:107:0x01ca, B:88:0x0267), top: B:31:0x01c3, inners: #5 }] */
+    /* JADX WARN: Removed duplicated region for block: B:80:0x037a A[Catch: all -> 0x039a, TRY_ENTER, TryCatch #4 {, blocks: (B:33:0x01c5, B:52:0x01df, B:54:0x0212, B:56:0x0228, B:66:0x025c, B:69:0x0270, B:70:0x028e, B:72:0x0294, B:74:0x02bf, B:79:0x02c6, B:80:0x037a, B:81:0x038a, B:91:0x026a, B:97:0x038c, B:98:0x038f, B:104:0x0390, B:105:0x0397, B:107:0x01ca, B:88:0x0267), top: B:31:0x01c3, inners: #5 }] */
+    /* JADX WARN: Removed duplicated region for block: B:82:0x028c  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean Z(MotionEvent motionEvent) {
-        boolean z;
+    public ao9(int i, int i2, Size size, int i3, boolean z) {
+        xn9 xn9Var;
+        float[] fArr;
+        float[] fArr2;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        ml2 ml2Var;
+        float[] fArr3;
+        InputStream inputStream;
         boolean z2;
-        View view;
-        int actionMasked = motionEvent.getActionMasked();
-        float x = motionEvent.getX();
-        fp9 fp9Var = this.a;
-        int i = fp9Var.S;
-        z77 z77Var = fp9Var.b;
-        int i2 = fp9Var.a;
-        float f = x + i;
-        float y = motionEvent.getY();
-        boolean contains = this.w0.contains(f, y);
-        if (actionMasked == 0 && contains) {
-            this.B0 = true;
-            return true;
+        Bitmap bitmap;
+        Bitmap bitmap2;
+        int[] iArr = new int[12];
+        this.x = iArr;
+        this.a = i;
+        int max = Math.max(i, i2);
+        this.b = max;
+        this.c = max > 512 ? (short) 1024 : (short) 512;
+        this.d = Math.max(1, i / 2);
+        this.e = Math.max(1, Math.round((i * 9) / (((i * 4.0f) / 48.0f) * 1.15f)));
+        this.f = size;
+        this.g = i3;
+        this.h = z;
+        String glGetString = GLES20.glGetString(7939);
+        boolean z3 = glGetString != null && glGetString.contains("GL_EXT_shader_texture_lod");
+        this.i = z3;
+        this.j = new wn9("#extension GL_OES_EGL_image_external : require\nprecision mediump float;\nvarying vec2 vTextureCoord;\nuniform samplerExternalOES sTexture;\nvoid main() {\n    gl_FragColor = texture2D(sTexture, vTextureCoord);\n}\n", (byte) 0);
+        this.k = new ke0("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", "precision mediump float;\nvarying vec2 vTextureCoord;\nuniform sampler2D sTexture;\nvoid main() {\n    gl_FragColor = texture2D(sTexture, vTextureCoord);\n}\n");
+        this.l = z ? new yn9() : null;
+        if (z) {
+            xn9Var = new xn9("#extension GL_OES_EGL_image_external : require\nprecision mediump float;\nvarying vec2 vTextureCoord;\nvarying vec2 vScreenTextureCoord;\nuniform samplerExternalOES sTexture;\nuniform sampler2D bTexture;\nuniform sampler2D mTexture;\nvoid main() {\n    vec3 sharp = texture2D(sTexture, vTextureCoord).rgb;\n    vec3 blurred = texture2D(bTexture, vScreenTextureCoord).rgb * 0.25;\n    float mask = texture2D(mTexture, vScreenTextureCoord).a;\n    gl_FragColor = vec4(mix(blurred, sharp, mask), 1.0);\n}\n", (byte) 0);
+            int glGetUniformLocation = GLES20.glGetUniformLocation(xn9Var.a, "bTexture");
+            int glGetUniformLocation2 = GLES20.glGetUniformLocation(xn9Var.a, "mTexture");
+            GLES20.glUseProgram(xn9Var.a);
+            GLES20.glUniform1i(glGetUniformLocation, 1);
+            GLES20.glUniform1i(glGetUniformLocation2, 2);
+        } else {
+            xn9Var = null;
         }
-        boolean z3 = this.B0;
-        TLRPC.Document document = this.d0;
-        if (z3) {
-            if (actionMasked == 2 && !contains) {
-                this.B0 = false;
-                return true;
+        this.m = xn9Var;
+        this.n = new zn9(z, z3);
+        this.o = new wn9();
+        this.p = new wn9(N, (byte) 1);
+        this.q = z ? new ke0("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", "precision mediump float;\nvarying vec2 vTextureCoord;\nuniform sampler2D sTexture;\nvoid main() {\n    gl_FragColor = vec4(1.0, 1.0, 1.0, texture2D(sTexture, vTextureCoord).a);\n}\n") : null;
+        float[] fArr4 = new float[656];
+        fArr4[0] = 0.0f;
+        fArr4[1] = 0.0f;
+        fArr4[2] = 1.0f;
+        fArr4[3] = 0.0f;
+        fArr4[4] = 0.0f;
+        fArr4[5] = 1.0f;
+        fArr4[6] = 1.0f;
+        fArr4[7] = 1.0f;
+        float[] fArr5 = new float[48];
+        fArr5[0] = -1.0f;
+        fArr5[1] = -1.0f;
+        fArr5[2] = 0.0f;
+        fArr5[3] = 1.0f;
+        fArr5[4] = -1.0f;
+        fArr5[5] = 0.0f;
+        fArr5[6] = -1.0f;
+        fArr5[7] = 1.0f;
+        fArr5[8] = 0.0f;
+        fArr5[9] = 1.0f;
+        fArr5[10] = 1.0f;
+        fArr5[11] = 0.0f;
+        C();
+        GLES20.glGenTextures(12, iArr, 0);
+        if (z) {
+            k(0, 48, 48);
+            k(1, 48, 48);
+            h(2);
+            ByteBuffer allocateDirect = ByteBuffer.allocateDirect(i * i);
+            float f = i * 0.5f;
+            float f2 = 2.0f;
+            float f3 = f + 2.0f;
+            int i8 = 0;
+            while (i8 < i) {
+                float f4 = f2;
+                float f5 = (i8 + 0.5f) - f;
+                int i9 = 0;
+                while (i9 < i) {
+                    float f6 = (i9 + 0.5f) - f;
+                    allocateDirect.put((byte) Math.round(Math.max(0.0f, Math.min(1.0f, (f3 + 0.5f) - ((float) Math.sqrt((f5 * f5) + (f6 * f6))))) * 255.0f));
+                    i9++;
+                    fArr5 = fArr5;
+                }
+                i8++;
+                f2 = f4;
             }
-            if (actionMasked == 1) {
-                if (contains) {
-                    z2 = true;
-                    this.B0 = false;
-                    if (z2 && j0()) {
-                        view = this.b0;
-                        if (view != null) {
-                            view.playSoundEffect(0);
-                        }
-                        fp9Var.F.B(fp9Var.E, document, F());
-                        return true;
+            float[] fArr6 = fArr5;
+            float f7 = f2;
+            allocateDirect.position(0);
+            GLES20.glPixelStorei(3317, 1);
+            short s = this.a;
+            GLES20.glTexImage2D(3553, 0, 6406, s, s, 0, 6406, 5121, allocateDirect);
+            GLES20.glPixelStorei(3317, 4);
+            h(3);
+            short s2 = this.a;
+            synchronized (ao9.class) {
+                ml2Var = s2 == 360 ? K : s2 == 480 ? L : null;
+                if (ml2Var != null) {
+                    fArr3 = fArr4;
+                } else {
+                    float f8 = s2;
+                    int round = Math.round((372.0f * f8) / 1536.0f);
+                    int round2 = Math.round(0.2f * f8);
+                    int round3 = round2 - (Math.round((f8 * 28.0f) / 1536.0f) << 1);
+                    int i10 = round3 << 2;
+                    int max2 = Math.max(round3 << 3, round);
+                    int i11 = i10 + round;
+                    RLottieNative b = RLottieNative.b(pm.z2(null, R.raw.plane_logo_plain), null, null, null);
+                    if (b == null) {
+                        throw new IllegalStateException("Unable to load watermark animation");
                     }
-                    return true;
-                }
-            }
-            z2 = false;
-            this.B0 = false;
-            if (z2) {
-                view = this.b0;
-                if (view != null) {
-                }
-                fp9Var.F.B(fp9Var.E, document, F());
-                return true;
-            }
-            return true;
-        }
-        int i3 = this.p0;
-        int i4 = this.o0;
-        if (actionMasked == 0 && this.y0 >= 0) {
-            float f2 = this.q0 / 2.0f;
-            if (Math.abs(f - ((i4 + f2) + pm.M(18.0f))) <= pm.M(16.0f) && Math.abs(y - ((f2 + i3) + pm.M(18.0f))) <= pm.M(16.0f)) {
-                this.A0 = true;
-                return true;
-            }
-        }
-        boolean z4 = this.A0;
-        z77 z77Var2 = this.c0;
-        RadialProgress2 radialProgress2 = this.e0;
-        if (!z4) {
-            float f3 = this.n0;
-            r2a r2aVar = this.f0;
-            if ((f3 <= 0.0f && !r2aVar.e) || !r2aVar.e(f - this.r0, y - this.s0, actionMasked)) {
-                if (actionMasked == 0) {
-                    if (this.x0 != -1 && f >= i4 && f <= pm.M(48.0f) + i4 && y >= i3 && y <= pm.M(48.0f) + i3) {
-                        this.z0 = true;
-                        View view2 = this.b0;
-                        if (view2 != null) {
-                            view2.invalidate();
-                            return true;
-                        }
+                    Bitmap createBitmap = Bitmap.createBitmap(round2, round2, Bitmap.Config.ARGB_8888);
+                    Bitmap createBitmap2 = Bitmap.createBitmap(max2, i11, Bitmap.Config.ALPHA_8);
+                    Canvas canvas = new Canvas(createBitmap2);
+                    int i12 = 0;
+                    for (int i13 = 27; i12 < i13; i13 = 27) {
+                        b.c(i12 << 1, createBitmap, true);
+                        float[] fArr7 = fArr4;
+                        canvas.drawBitmap(createBitmap, ((i12 % 8) * round3) - r0, ((i12 / 8) * round3) - r0, (Paint) null);
+                        i12++;
+                        fArr4 = fArr7;
                     }
-                    return this.z0;
-                }
-                if (actionMasked == 1) {
-                    if (this.z0) {
-                        this.z0 = false;
-                        View view3 = this.b0;
-                        if (view3 != null) {
-                            view3.playSoundEffect(0);
-                        }
-                        byte b = this.x0;
-                        if (b == 0) {
-                            if (this.y0 == 0) {
-                                le4.I(i2).a0(document, z77Var, 2, 0);
+                    fArr3 = fArr4;
+                    try {
+                        inputStream = a.b.getResources().openRawResource(R.raw.round_blur_overlay_text);
+                        try {
+                            bitmap = BitmapFactory.decodeStream(inputStream);
+                            try {
+                                inputStream.close();
+                            } catch (IOException unused) {
                             }
-                            if (MediaController.x().m0(fp9Var.l, this.c0, 0L, false, null, 0L)) {
-                                if (this.y0 == 0) {
-                                    this.y0 = 1;
-                                    z = false;
-                                    radialProgress2.j(3, false, true);
-                                    radialProgress2.n(false, 0.0f);
-                                } else {
-                                    z = false;
+                            z2 = true;
+                        } catch (Throwable th) {
+                            th = th;
+                            z2 = true;
+                            try {
+                                xc4.g(th, true);
+                                bitmap = null;
+                                if (bitmap == null) {
                                 }
-                                this.x0 = (byte) 1;
-                                radialProgress2.setIcon(m0(), z, true);
-                                View view4 = this.b0;
-                                if (view4 != null) {
-                                    view4.invalidate();
+                                if (createBitmap2.getRowBytes() == max2) {
+                                }
+                            } finally {
+                                try {
+                                    inputStream.close();
+                                } catch (IOException unused2) {
                                 }
                             }
-                        } else if (b == 1) {
-                            if (MediaController.x().P(z77Var2, true)) {
-                                this.x0 = (byte) 0;
-                                radialProgress2.setIcon(m0(), false, true);
-                                View view5 = this.b0;
-                                if (view5 != null) {
-                                    view5.invalidate();
-                                }
-                            }
-                        } else if (b == 2) {
-                            radialProgress2.n(false, 0.0f);
-                            le4.I(i2).a0(document, z77Var, 1, 1);
-                            this.x0 = (byte) 3;
-                            radialProgress2.setIcon(m0(), true, true);
-                            View view6 = this.b0;
-                            if (view6 != null) {
-                                view6.invalidate();
-                            }
-                        } else if (b == 3) {
-                            le4.I(i2).g(document);
-                            this.x0 = (byte) 2;
-                            radialProgress2.setIcon(m0(), false, true);
-                            View view7 = this.b0;
-                            if (view7 != null) {
-                                view7.invalidate();
-                            }
                         }
-                        View view8 = this.b0;
-                        if (view8 != null) {
-                            view8.invalidate();
-                        }
+                    } catch (Throwable th2) {
+                        th = th2;
+                        inputStream = null;
                     }
-                } else if (actionMasked == 3) {
-                    this.z0 = false;
-                }
-                return this.z0;
-            }
-            if (actionMasked == 0) {
-                b0(true);
-            }
-            if (actionMasked == 1 || actionMasked == 3) {
-                b0(false);
-            }
-            View view9 = this.b0;
-            if (view9 != null) {
-                view9.invalidate();
-                return true;
-            }
-        } else if (actionMasked == 1 || actionMasked == 3) {
-            this.A0 = false;
-            if (actionMasked == 1) {
-                View view10 = this.b0;
-                if (view10 != null) {
-                    view10.playSoundEffect(0);
-                }
-                int i5 = this.y0;
-                if (i5 == 0) {
-                    this.y0 = 1;
-                    radialProgress2.j(3, false, true);
-                    radialProgress2.n(false, 0.0f);
-                    le4.I(i2).a0(document, z77Var, 2, 0);
-                    View view11 = this.b0;
-                    if (view11 != null) {
-                        view11.invalidate();
-                        return true;
+                    if (bitmap == null) {
+                        Bitmap createScaledBitmap = Bitmap.createScaledBitmap(bitmap, round, round, z2);
+                        Bitmap extractAlpha = createScaledBitmap.extractAlpha();
+                        bitmap2 = createBitmap;
+                        canvas.drawBitmap(extractAlpha, 0.0f, i10, (Paint) null);
+                        extractAlpha.recycle();
+                        createScaledBitmap.recycle();
+                        bitmap.recycle();
+                    } else {
+                        bitmap2 = createBitmap;
                     }
-                } else if (i5 == 1) {
-                    if (MediaController.x().H(z77Var2)) {
-                        MediaController.x().l(true, true, false, false);
+                    if (createBitmap2.getRowBytes() == max2) {
+                        createBitmap2.recycle();
+                        bitmap2.recycle();
+                        b.d();
+                        throw new IllegalStateException("Unexpected watermark atlas stride");
                     }
-                    this.y0 = 0;
-                    le4.I(i2).g(document);
-                    int i6 = this.y0;
-                    radialProgress2.j(i6 < 0 ? 4 : i6 == 0 ? 2 : 3, false, true);
-                    View view12 = this.b0;
-                    if (view12 != null) {
-                        view12.invalidate();
-                        return true;
+                    ByteBuffer allocateDirect2 = ByteBuffer.allocateDirect(max2 * i11);
+                    createBitmap2.copyPixelsToBuffer(allocateDirect2);
+                    allocateDirect2.position(0);
+                    ml2 ml2Var2 = new ml2();
+                    ml2Var2.a = max2;
+                    ml2Var2.b = i11;
+                    ml2Var2.c = round;
+                    ml2Var2.d = round3;
+                    ml2Var2.f = i10;
+                    ml2Var2.e = allocateDirect2;
+                    createBitmap2.recycle();
+                    bitmap2.recycle();
+                    b.d();
+                    if (s2 == 360) {
+                        K = ml2Var2;
+                    } else if (s2 == 480) {
+                        L = ml2Var2;
                     }
+                    ml2Var = ml2Var2;
                 }
             }
+            for (int i14 = 0; i14 < 27; i14++) {
+                int i15 = i14 % 8;
+                int i16 = i14 / 8;
+                int i17 = i14 * 24;
+                float[] fArr8 = fArr3;
+                y(0.0f, ml2Var.f / ml2Var.b, ml2Var.c / ml2Var.a, 1.0f, i17 + 8, fArr8);
+                int i18 = i17 + 20;
+                int i19 = ml2Var.d;
+                float f9 = ml2Var.a;
+                float f10 = ml2Var.b;
+                y((i19 * i15) / f9, (i19 * i16) / f10, ((i15 + 1) * i19) / f9, ((i16 + 1) * i19) / f10, i18, fArr8);
+            }
+            fArr2 = fArr3;
+            i4 = 3;
+            i5 = 4;
+            float f11 = (ml2Var.c / this.a) * f7;
+            fArr = fArr6;
+            z(fArr, 12, 1.0f - f11, 1.0f, f11 - 1.0f);
+            float B = b50.B(ml2Var.d, this.a, f7, -1.0f);
+            z(fArr, 30, -1.0f, B, B);
+            ByteBuffer duplicate = ((ByteBuffer) ml2Var.e).duplicate();
+            duplicate.position(0);
+            GLES20.glPixelStorei(3317, 1);
+            GLES20.glTexImage2D(3553, 0, 6406, ml2Var.a, ml2Var.b, 0, 6406, 5121, duplicate);
+            GLES20.glPixelStorei(3317, 4);
+            k(8, 48, 48);
+        } else {
+            fArr = fArr5;
+            fArr2 = fArr4;
+            i4 = 3;
+            i5 = 4;
         }
-        return true;
+        int i20 = this.b;
+        k(i5, i20, i20);
+        short s3 = this.c;
+        k(5, s3, s3);
+        int i21 = this.b;
+        k(6, i21, i21);
+        int i22 = this.d;
+        k(7, i22, i22);
+        int i23 = this.d;
+        k(9, i23, i23);
+        int i24 = this.e;
+        k(10, i24, i24);
+        int i25 = this.e;
+        k(11, i25, i25);
+        GLES20.glBindTexture(3553, 0);
+        int[] iArr2 = this.w;
+        GLES20.glGenFramebuffers(iArr2.length, iArr2, 0);
+        if (z) {
+            a(0, 0);
+            a(1, 1);
+            i6 = 6;
+            i7 = 8;
+            a(6, 8);
+        } else {
+            i6 = 6;
+            i7 = 8;
+        }
+        a(2, i5);
+        a(i4, 5);
+        a(i5, i6);
+        a(5, 7);
+        a(7, 9);
+        a(i7, 10);
+        a(9, 11);
+        GLES20.glBindFramebuffer(36160, 0);
+        this.r = i(fArr);
+        this.s = i(fArr2);
+        GLES20.glEnableVertexAttribArray(0);
+        GLES20.glEnableVertexAttribArray(1);
     }
 
-    @Override // ss7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        z77 z77Var;
-        z77 z77Var2 = this.c0;
-        if (z77Var2 != null) {
-            if (i == ws7.j2) {
-                o0(true);
-                return;
-            }
-            if (i == ws7.h2 || i == ws7.i2) {
-                o0(true);
-                return;
-            }
-            if (i == ws7.g2) {
-                if (z77Var2.j1() != ((Integer) objArr[0]).intValue() || (z77Var = MediaController.x().y0) == null) {
-                    return;
+    public static void A(float[] fArr, int i, float f, float f2) {
+        fArr[i] = f;
+        fArr[i + 1] = f2;
+        fArr[i + 2] = 0.0f;
+    }
+
+    public static boolean B(float[] fArr) {
+        return Math.abs(fArr[1]) > Math.abs(fArr[0]);
+    }
+
+    public static void c(int i) {
+        GLES20.glActiveTexture(33984);
+        GLES20.glBindTexture(36197, i);
+    }
+
+    public static FloatBuffer i(float[] fArr) {
+        FloatBuffer m = b50.m(ByteBuffer.allocateDirect(fArr.length << 2));
+        m.put(fArr).position(0);
+        return m;
+    }
+
+    public static FloatBuffer j(Size size, int i, boolean z, int i2) {
+        int width;
+        int height;
+        int min = Math.min(i, Math.min(size.getWidth(), size.getHeight()));
+        if (z) {
+            width = size.getHeight();
+            height = size.getWidth();
+        } else {
+            width = size.getWidth();
+            height = size.getHeight();
+        }
+        float f = min;
+        float f2 = f / (width * 2.0f);
+        float f3 = f / (height * 2.0f);
+        float[] fArr = {-1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f};
+        float[] fArr2 = new float[8];
+        for (int i3 = 0; i3 < 4; i3++) {
+            int i4 = i3 << 1;
+            float f4 = fArr[i4];
+            int i5 = i4 + 1;
+            float f5 = fArr[i5];
+            if (i2 != 90) {
+                if (i2 == 180) {
+                    f4 = -f4;
+                    f5 = -f5;
+                } else if (i2 == 270) {
+                    f5 = -f5;
                 }
-                z77Var2.b0 = z77Var.b0;
-                z77Var2.i0 = z77Var.i0;
-                z77Var2.j0 = z77Var.j0;
-                p0();
+                fArr2[i4] = (f4 * f2) + 0.5f;
+                fArr2[i5] = (f5 * f3) + 0.5f;
+            } else {
+                f4 = -f4;
             }
+            float f6 = f5;
+            f5 = f4;
+            f4 = f6;
+            fArr2[i4] = (f4 * f2) + 0.5f;
+            fArr2[i5] = (f5 * f3) + 0.5f;
         }
+        return i(fArr2);
     }
 
-    @Override // js3
-    public final int getObserverTag() {
-        return this.C0;
-    }
-
-    @Override // js3
-    public final void i(long j, long j2) {
-        this.e0.n(true, Math.min(1.0f, j2 <= 0 ? 0.0f : j / j2));
-        int i = this.y0;
-        if (i >= 0) {
-            if (i == 1) {
-                return;
+    public static String l(float f, int i) {
+        double d;
+        int i2 = -i;
+        double d2 = 0.0d;
+        while (true) {
+            d = 2.0d;
+            if (i2 > i) {
+                break;
             }
-        } else if (this.x0 == 3) {
-            return;
+            double d3 = f;
+            d2 += Math.exp((-(i2 * i2)) / ((2.0d * d3) * d3));
+            i2++;
         }
-        o0(true);
+        StringBuilder sb = new StringBuilder(TLObject.FLAG_12);
+        sb.append("precision mediump float;\nvarying vec2 vTextureCoord;\nuniform sampler2D sTexture;\nuniform vec2 texOffset;\nvoid main() {\n    vec3 color = texture2D(sTexture, vTextureCoord).rgb * ");
+        sb.append(Float.toString((float) (1.0d / d2)));
+        sb.append(";\n");
+        int i3 = 1;
+        while (i3 <= i) {
+            double d4 = f;
+            double d5 = d4 * d * d4;
+            float exp = (float) (Math.exp((-(i3 * i3)) / d5) / d2);
+            int i4 = i3 + 1;
+            float exp2 = i4 <= i ? (float) (Math.exp((-(i4 * i4)) / d5) / d2) : 0.0f;
+            float f2 = exp + exp2;
+            float A = exp2 == 0.0f ? i3 : b50.A(i4, exp2, i3 * exp, f2);
+            sb.append("    color += (texture2D(sTexture, vTextureCoord + texOffset * ");
+            sb.append(Float.toString(A));
+            sb.append(").rgb + texture2D(sTexture, vTextureCoord - texOffset * ");
+            sb.append(Float.toString(A));
+            sb.append(").rgb) * ");
+            sb.append(Float.toString(f2));
+            sb.append(";\n");
+            i3 += 2;
+            d = 2.0d;
+        }
+        sb.append("    gl_FragColor = vec4(color, 1.0);\n}\n");
+        return sb.toString();
     }
 
-    public final boolean j0() {
-        fp9 fp9Var;
-        hc2 hc2Var;
-        ac2 ac2Var;
-        return (this.d0 == null || (hc2Var = (fp9Var = this.a).E) == null || (ac2Var = fp9Var.F) == null || !ac2Var.U1(hc2Var)) ? false : true;
-    }
-
-    public final boolean k0() {
-        z77 z77Var;
-        return (!oia.v0 || (z77Var = this.c0) == null || !z77Var.W3() || z77.h6(z77Var.k) || nth.B(z77.E0(z77Var.k))) ? false : true;
-    }
-
-    public final int l0() {
-        TLRPC.Document document = this.d0;
-        if (document == null) {
-            return 0;
+    public static int m(int i, int i2) {
+        int glCreateProgram = GLES20.glCreateProgram();
+        GLES20.glAttachShader(glCreateProgram, i);
+        GLES20.glAttachShader(glCreateProgram, i2);
+        GLES20.glBindAttribLocation(glCreateProgram, 0, "aPosition");
+        GLES20.glBindAttribLocation(glCreateProgram, 1, "aTextureCoord");
+        GLES20.glLinkProgram(glCreateProgram);
+        int[] iArr = new int[1];
+        GLES20.glGetProgramiv(glCreateProgram, 35714, iArr, 0);
+        if (iArr[0] != 0) {
+            return glCreateProgram;
         }
-        for (int i = 0; i < document.attributes.size(); i++) {
-            jvb jvbVar = document.attributes.get(i);
-            if (jvbVar instanceof TLRPC.TL_documentAttributeAudio) {
-                return (int) jvbVar.duration;
-            }
-        }
+        String glGetProgramInfoLog = GLES20.glGetProgramInfoLog(glCreateProgram);
+        GLES20.glDeleteProgram(glCreateProgram);
+        fce.b(b50.i("Unable to link program: ", glGetProgramInfoLog));
         return 0;
     }
 
-    public final int m0() {
-        byte b = this.x0;
-        if (b == 1) {
-            return 1;
+    public static int n(int i, String str) {
+        int glCreateShader = GLES20.glCreateShader(i);
+        GLES20.glShaderSource(glCreateShader, str);
+        GLES20.glCompileShader(glCreateShader);
+        int[] iArr = new int[1];
+        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+        if (iArr[0] != 0) {
+            return glCreateShader;
         }
-        if (b == 2) {
-            return 2;
-        }
-        return b == 3 ? 3 : 0;
+        String glGetShaderInfoLog = GLES20.glGetShaderInfoLog(glCreateShader);
+        GLES20.glDeleteShader(glCreateShader);
+        fce.b(b50.i("Unable to compile shader: ", glGetShaderInfoLog));
+        return 0;
     }
 
-    public final void n0() {
-        String str;
-        char c;
-        char c2;
-        fp9 fp9Var = this.a;
-        this.u0 = this.c + fp9Var.S + fp9Var.T;
-        this.v0 = j0();
-        int M = pm.M(50.0f) + this.o0;
-        int i = this.q0;
-        int i2 = M + i;
-        this.r0 = i2;
-        this.t0 = c50.d(this.v0 ? 42.0f : 18.0f, this.u0 - i2, 0);
-        z77 z77Var = this.c0;
-        String B1 = z77Var != null ? z77Var.B1(false) : null;
-        String D1 = z77Var != null ? z77Var.D1(false) : null;
-        if (TextUtils.isEmpty(D1)) {
-            str = null;
-        } else {
-            String str2 = B1;
-            B1 = D1;
-            str = str2;
-        }
-        int M2 = pm.M(50.0f) + this.t0;
-        boolean isEmpty = TextUtils.isEmpty(B1);
-        int i3 = this.p0;
-        if (isEmpty) {
-            c = ' ';
-            c2 = '\n';
-            this.j0 = null;
-            this.s0 = ((i - pm.M(30.0f)) / 2) + i3;
-        } else {
-            float M3 = pm.M(16.0f);
-            TextPaint textPaint = this.h0;
-            textPaint.setTextSize(M3);
-            textPaint.setTypeface(pm.o());
-            c2 = '\n';
-            c = ' ';
-            this.j0 = new StaticLayout(TextUtils.ellipsize(B1.replace('\n', ' '), textPaint, M2, TextUtils.TruncateAt.END), this.h0, M2, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            this.s0 = pm.M(11.0f) + ((i - pm.M(30.0f)) / 2) + i3;
-        }
-        String h0 = pm.h0(l0(), false, false);
-        if (!TextUtils.isEmpty(str)) {
-            StringBuilder l = c50.l(h0, " · ");
-            l.append(str.replace(c2, c));
-            h0 = l.toString();
-        }
-        float M4 = pm.M(16.0f);
-        TextPaint textPaint2 = this.i0;
-        textPaint2.setTextSize(M4);
-        this.k0 = new StaticLayout(TextUtils.ellipsize(h0, textPaint2, M2, TextUtils.TruncateAt.END), this.i0, M2, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        this.f0.h(this.t0, pm.M(30.0f));
+    public static void y(float f, float f2, float f3, float f4, int i, float[] fArr) {
+        fArr[i] = f;
+        fArr[i + 1] = f4;
+        fArr[i + 2] = f3;
+        fArr[i + 3] = f4;
+        fArr[i + 4] = f;
+        fArr[i + 5] = f2;
+        fArr[i + 6] = f;
+        fArr[i + 7] = f2;
+        fArr[i + 8] = f3;
+        fArr[i + 9] = f4;
+        fArr[i + 10] = f3;
+        fArr[i + 11] = f2;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:6:0x0027, code lost:
-    
-        if (le4.L(r2).exists() != false) goto L8;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0036  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0043  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void o0(boolean z) {
-        boolean z2;
-        boolean isEmpty;
-        int i = this.a.a;
-        TLRPC.Document document = this.d0;
-        String t = le4.t(null, document);
-        if (document != null) {
-            le4.I(i);
-            if (!le4.M(document, null, true, true).exists()) {
-                le4.I(i);
+    public static void z(float[] fArr, int i, float f, float f2, float f3) {
+        A(fArr, i, f, -1.0f);
+        A(fArr, i + 3, f2, -1.0f);
+        A(fArr, i + 6, f, f3);
+        A(fArr, i + 9, f, f3);
+        A(fArr, i + 12, f2, -1.0f);
+        A(fArr, i + 15, f2, f3);
+    }
+
+    public final void C() {
+        this.t = j(this.f, this.g, false, this.v);
+        this.u = j(this.f, this.g, true, this.v);
+    }
+
+    public final void D(Size size, int i) {
+        this.f = size;
+        this.g = i;
+        C();
+        this.E = false;
+        this.D = 0L;
+    }
+
+    public final void a(int i, int i2) {
+        GLES20.glBindFramebuffer(36160, this.w[i]);
+        GLES20.glFramebufferTexture2D(36160, 36064, 3553, this.x[i2], 0);
+        int glCheckFramebufferStatus = GLES20.glCheckFramebufferStatus(36160);
+        if (glCheckFramebufferStatus != 36053) {
+            g65.p(Integer.toHexString(glCheckFramebufferStatus), "Incomplete framebuffer: 0x");
+        } else {
+            GLES20.glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+            GLES20.glClear(TLObject.FLAG_14);
+        }
+    }
+
+    public final void b(wn9 wn9Var, float[] fArr) {
+        GLES20.glUseProgram(wn9Var.a);
+        this.r.position(0);
+        GLES20.glVertexAttribPointer(0, 3, 5126, false, 12, (Buffer) this.r);
+        FloatBuffer floatBuffer = B(fArr) ? this.u : this.t;
+        floatBuffer.position(0);
+        GLES20.glVertexAttribPointer(1, 2, 5126, false, 8, (Buffer) floatBuffer);
+        GLES20.glUniformMatrix4fv(wn9Var.d, 1, false, fArr, 0);
+    }
+
+    public final void d(ke0 ke0Var, int i, int i2) {
+        GLES20.glUseProgram(ke0Var.a);
+        this.r.position(i2);
+        GLES20.glVertexAttribPointer(0, 3, 5126, false, 12, (Buffer) this.r);
+        this.s.position(i);
+        GLES20.glVertexAttribPointer(1, 2, 5126, false, 8, (Buffer) this.s);
+    }
+
+    public final void e(int i, int i2) {
+        GLES20.glActiveTexture(i + 33984);
+        GLES20.glBindTexture(3553, this.x[i2]);
+    }
+
+    public final void f(float[] fArr, int i, boolean z) {
+        GLES20.glDisable(3042);
+        if (z) {
+            int i2 = this.b;
+            s(i, fArr, 4, i2, i2);
+            return;
+        }
+        int[] iArr = this.x;
+        GLES20.glBindTexture(3553, iArr[5]);
+        GLES20.glTexParameteri(3553, 10241, 9729);
+        int i3 = this.b;
+        s(i, fArr, 2, i3, i3);
+        GLES20.glBindFramebuffer(36160, this.w[3]);
+        short s = this.c;
+        GLES20.glViewport(0, 0, s, s);
+        d(this.k, 0, 0);
+        e(0, 4);
+        GLES20.glDrawArrays(5, 0, 4);
+        GLES20.glBindFramebuffer(36160, 0);
+        GLES20.glBindTexture(3553, iArr[5]);
+        GLES20.glGenerateMipmap(3553);
+        GLES20.glTexParameteri(3553, 10241, 9987);
+    }
+
+    public final void g(float[] fArr, int i, boolean z) {
+        int i2;
+        GLES20.glDisable(3042);
+        int[] iArr = this.x;
+        if (z) {
+            i2 = 4;
+        } else {
+            GLES20.glBindTexture(3553, iArr[5]);
+            GLES20.glTexParameteri(3553, 10241, 9729);
+            i2 = 2;
+        }
+        int i3 = this.b;
+        s(i, fArr, i2, i3, i3);
+        if (z) {
+            boolean z2 = this.A;
+            this.C = z2;
+            if (this.h) {
+                v(i, fArr, z2 ? 1 : 0, 0.0f);
+                boolean z3 = this.C;
+                q(0.020833334f, 0.0f, z3 ? 1 : 0, 6);
+                q(0.0f, 0.020833334f, 8, z3 ? 1 : 0);
             }
-            z2 = true;
-            isEmpty = TextUtils.isEmpty(t);
-            int i2 = -1;
-            RadialProgress2 radialProgress2 = this.e0;
-            if (!isEmpty) {
-                this.y0 = -1;
-                radialProgress2.setIcon(4, false, false);
-                if (this.b0 != null) {
-                    radialProgress2.j(4, true, false);
-                    return;
-                }
-                return;
-            }
-            if (!z2 && k0()) {
-                i2 = le4.I(i).V(t) ? 1 : 0;
-            }
-            this.y0 = i2;
-            if (this.b0 != null) {
-                radialProgress2.j(i2 >= 0 ? i2 == 0 ? 2 : 3 : 4, true, z);
-            }
-            z77 z77Var = this.c0;
-            if (z2) {
-                ls3.q(i).v(this);
-                if (!MediaController.x().H(z77Var) || MediaController.x().G()) {
-                    this.x0 = (byte) 0;
-                } else {
-                    this.x0 = (byte) 1;
-                }
-                radialProgress2.setIcon(m0(), false, z);
-            } else {
-                ls3.q(i).a(t, null, this);
-                if (k0()) {
-                    this.x0 = (!MediaController.x().H(z77Var) || MediaController.x().G()) ? (byte) 0 : (byte) 1;
-                    radialProgress2.setIcon(m0(), false, z);
-                    if (this.y0 == 1) {
-                        Float s = sq5.z().s(t);
-                        radialProgress2.n(z, s != null ? s.floatValue() : 0.0f);
+            this.G = -1.0f;
+            this.F = true;
+            return;
+        }
+        GLES20.glBindFramebuffer(36160, this.w[3]);
+        short s = this.c;
+        GLES20.glViewport(0, 0, s, s);
+        d(this.k, 0, 0);
+        e(0, 4);
+        GLES20.glDrawArrays(5, 0, 4);
+        GLES20.glBindFramebuffer(36160, 0);
+        GLES20.glBindTexture(3553, iArr[5]);
+        GLES20.glGenerateMipmap(3553);
+        GLES20.glTexParameteri(3553, 10241, 9987);
+        int i4 = this.e;
+        float f = 1.0f / i4;
+        u(5, f, 9, i4, 0.0f, i4);
+        int i5 = this.e;
+        u(11, 0.0f, 8, i5, f, i5);
+        this.B = this.z;
+        this.C = this.A;
+        this.F = false;
+        this.G = -1.0f;
+    }
+
+    public final void h(int i) {
+        GLES20.glBindTexture(3553, this.x[i]);
+        GLES20.glTexParameteri(3553, 10241, 9729);
+        GLES20.glTexParameteri(3553, 10240, 9729);
+        GLES20.glTexParameteri(3553, 10242, 33071);
+        GLES20.glTexParameteri(3553, 10243, 33071);
+    }
+
+    public final void k(int i, int i2, int i3) {
+        h(i);
+        GLES20.glTexImage2D(3553, 0, 6408, i2, i3, 0, 6408, 5121, null);
+    }
+
+    public final int o(int i, float[] fArr) {
+        GLES20.glDisable(3042);
+        s(i, fArr, 7, 32, 32);
+        ByteBuffer byteBuffer = this.J;
+        byteBuffer.rewind();
+        GLES20.glReadPixels(0, 0, 32, 32, 6408, 5121, this.J);
+        int i2 = 0;
+        for (int i3 = 0; i3 < 4096; i3 += 4) {
+            i2 = Math.max(i2, Math.max(byteBuffer.get(i3) & 255, Math.max(byteBuffer.get(i3 + 1) & 255, byteBuffer.get(i3 + 2) & 255)));
+        }
+        this.G = -1.0f;
+        return i2;
+    }
+
+    public final void p(int i, float[] fArr, long j, int i2, int i3) {
+        int i4;
+        float f;
+        GLES20.glDisable(3042);
+        if (this.h) {
+            boolean z = this.A;
+            if (this.E) {
+                long j2 = this.D;
+                if (j2 != 0) {
+                    long j3 = j - j2;
+                    if (j3 > 0 && j3 <= 100000000) {
+                        f = (float) Math.exp((-j3) / 2.8E8d);
+                        i4 = i;
+                        v(i4, fArr, z ? 1 : 0, f);
+                        boolean z2 = this.A;
+                        q(0.020833334f, 0.0f, z2 ? 1 : 0, 6);
+                        q(0.0f, 0.020833334f, 8, z2 ? 1 : 0);
+                        boolean z3 = this.z;
+                        boolean z4 = this.A;
+                        this.z = z4;
+                        this.A = z3;
+                        this.E = true;
+                        this.D = j;
+                        GLES20.glBindFramebuffer(36160, 0);
+                        GLES20.glViewport(0, 0, i2, i3);
+                        b(this.m, fArr);
+                        c(i4);
+                        e(1, z4 ? 1 : 0);
+                        e(2, 2);
+                        GLES20.glDrawArrays(5, 0, 4);
                     }
-                } else if (le4.I(i).V(t)) {
-                    this.x0 = (byte) 3;
-                    Float s2 = sq5.z().s(t);
-                    radialProgress2.n(z, s2 != null ? s2.floatValue() : 0.0f);
-                    radialProgress2.setIcon(m0(), true, z);
-                } else {
-                    this.x0 = (byte) 2;
-                    radialProgress2.n(z, 0.0f);
-                    radialProgress2.setIcon(m0(), false, z);
                 }
             }
-            p0();
+            i4 = i;
+            f = 0.0f;
+            v(i4, fArr, z ? 1 : 0, f);
+            boolean z22 = this.A;
+            q(0.020833334f, 0.0f, z22 ? 1 : 0, 6);
+            q(0.0f, 0.020833334f, 8, z22 ? 1 : 0);
+            boolean z32 = this.z;
+            boolean z42 = this.A;
+            this.z = z42;
+            this.A = z32;
+            this.E = true;
+            this.D = j;
+            GLES20.glBindFramebuffer(36160, 0);
+            GLES20.glViewport(0, 0, i2, i3);
+            b(this.m, fArr);
+            c(i4);
+            e(1, z42 ? 1 : 0);
+            e(2, 2);
+            GLES20.glDrawArrays(5, 0, 4);
+        } else {
+            GLES20.glBindFramebuffer(36160, 0);
+            GLES20.glViewport(0, 0, i2, i3);
+            b(this.j, fArr);
+            c(i);
+            GLES20.glDrawArrays(5, 0, 4);
+        }
+        x();
+    }
+
+    public final void q(float f, float f2, int i, int i2) {
+        GLES20.glBindFramebuffer(36160, this.w[i2]);
+        GLES20.glViewport(0, 0, 48, 48);
+        wn9 wn9Var = this.o;
+        d(wn9Var, 0, 0);
+        e(0, i);
+        GLES20.glUniform2f(wn9Var.d, f, f2);
+        GLES20.glDrawArrays(5, 0, 4);
+    }
+
+    public final void r(float f) {
+        if (Math.abs(this.G - f) < 0.2f) {
             return;
         }
-        z2 = false;
-        isEmpty = TextUtils.isEmpty(t);
-        int i22 = -1;
-        RadialProgress2 radialProgress22 = this.e0;
-        if (!isEmpty) {
+        float f2 = f / (this.a * 9);
+        int i = this.d;
+        u(6, f2, 7, i, 0.0f, i);
+        int i2 = this.d;
+        u(9, 0.0f, 5, i2, f2, i2);
+        this.G = f;
+    }
+
+    public final void s(int i, float[] fArr, int i2, int i3, int i4) {
+        GLES20.glBindFramebuffer(36160, this.w[i2]);
+        GLES20.glViewport(0, 0, i3, i4);
+        b(this.j, fArr);
+        c(i);
+        GLES20.glDrawArrays(5, 0, 4);
+    }
+
+    public final void t(float f, float f2, float f3, int i, int i2) {
+        if (this.F) {
+            r(Math.min(f, 9.0f));
+        }
+        GLES20.glBindFramebuffer(36160, 0);
+        GLES20.glViewport(0, 0, i, i2);
+        GLES20.glDisable(3042);
+        zn9 zn9Var = this.n;
+        d(zn9Var, 0, 0);
+        e(0, 4);
+        e(1, 5);
+        e(2, 6);
+        e(3, 7);
+        if (this.h) {
+            e(4, this.B ? 1 : 0);
+            e(5, this.C ? 1 : 0);
+            e(6, 2);
+        }
+        float max = Math.max(0.0f, f) * 0.625f;
+        short s = this.a;
+        float f4 = max / s;
+        GLES20.glUniform2f(zn9Var.d, f4, f4);
+        int i3 = zn9Var.e;
+        float max2 = Math.max(1.0f, f) * 0.625f;
+        short s2 = this.c;
+        float min = Math.min(8.0f, (float) (Math.log((max2 * s2) / r10) / 0.6931471805599453d)) + 1.25f;
+        GLES20.glUniform1f(i3, this.i ? Math.max(0.0f, min) : Math.max(0.0f, min - ((float) (Math.log(s2 / s) / 0.6931471805599453d))));
+        GLES20.glUniform1f(zn9Var.f, Math.max(0.0f, Math.min(1.0f, f / 2.0f)));
+        GLES20.glUniform1f(zn9Var.g, f2);
+        GLES20.glUniform1f(zn9Var.h, f3);
+        GLES20.glDrawArrays(5, 0, 4);
+        x();
+    }
+
+    public final void u(int i, float f, int i2, int i3, float f2, int i4) {
+        GLES20.glBindFramebuffer(36160, this.w[i2]);
+        GLES20.glViewport(0, 0, i3, i4);
+        wn9 wn9Var = this.p;
+        d(wn9Var, 0, 0);
+        e(0, i);
+        GLES20.glUniform2f(wn9Var.d, f, f2);
+        GLES20.glDrawArrays(5, 0, 4);
+    }
+
+    public final void v(int i, float[] fArr, int i2, float f) {
+        float width;
+        int height;
+        GLES20.glBindFramebuffer(36160, this.w[i2]);
+        GLES20.glViewport(0, 0, 48, 48);
+        yn9 yn9Var = this.l;
+        b(yn9Var, fArr);
+        c(i);
+        e(1, this.z ? 1 : 0);
+        boolean B = B(fArr);
+        int min = Math.min(this.g, Math.min(this.f.getWidth(), this.f.getHeight()));
+        Size size = this.f;
+        if (B) {
+            width = size.getHeight();
+            height = this.f.getWidth();
+        } else {
+            width = size.getWidth();
+            height = this.f.getHeight();
+        }
+        float f2 = min;
+        float f3 = ((f2 / width) / 48.0f) * 0.45f;
+        float f4 = ((f2 / height) / 48.0f) * 0.45f;
+        GLES20.glUniform2f(yn9Var.e, fArr[0] * f3, fArr[1] * f3);
+        GLES20.glUniform2f(yn9Var.f, fArr[4] * f4, fArr[5] * f4);
+        GLES20.glUniform1f(yn9Var.g, f);
+        GLES20.glDrawArrays(5, 0, 4);
+    }
+
+    public final void w(mp9 mp9Var, float f, float f2, float f3, int i, int i2, int i3, boolean z) {
+        int i4;
+        float pow;
+        GLES20.glBindFramebuffer(36160, 0);
+        GLES20.glViewport(0, 0, i2, i3);
+        if (z) {
+            GLES20.glClearColor(0.06f, 0.06f, 0.06f, 1.0f);
+        } else {
+            GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+        }
+        GLES20.glEnable(3089);
+        GLES20.glScissor(0, 0, i2, i3);
+        GLES20.glClear(TLObject.FLAG_14);
+        GLES20.glDisable(3089);
+        int[] iArr = this.x;
+        int i5 = iArr[5];
+        int i6 = iArr[10];
+        int i7 = iArr[6];
+        mp9Var.getClass();
+        float min = Math.min(Math.max(f, 0.0f), 1.0f);
+        if (min < 0.5f) {
+            i4 = i5;
+            pow = dja.B(min, 4.0f, min, min);
+        } else {
+            i4 = i5;
+            pow = 1.0f - (((float) Math.pow((min * (-2.0f)) + 2.0f, 3.0d)) / 2.0f);
+        }
+        double d = pow * 3.1415927f;
+        float cos = (float) Math.cos(d);
+        float sin = (float) Math.sin(d);
+        boolean z2 = cos >= 0.0f;
+        float min2 = Math.min(i2, i3);
+        float cos2 = (float) Math.cos(d);
+        float sin2 = (float) Math.sin(d);
+        float f4 = 1.0f;
+        int i8 = 0;
+        while (i8 <= 64) {
+            float f5 = sin2;
+            f4 = Math.max(f4, (3.4f / (3.4f - (((i8 / 32.0f) - 1.0f) * f5))) * ((float) Math.hypot(r7 * r20, (float) Math.sqrt(Math.max(0.0f, 1.0f - (r7 * r7))))));
+            i8++;
+            min2 = min2;
+            cos2 = cos2;
+            sin2 = f5;
+        }
+        GLES20.glBindFramebuffer(36160, 0);
+        GLES20.glViewport(0, 0, i2, i3);
+        GLES20.glEnable(3042);
+        GLES20.glBlendFunc(1, 771);
+        GLES20.glUseProgram(mp9Var.a);
+        GLES20.glEnableVertexAttribArray(0);
+        GLES20.glVertexAttribPointer(0, 2, 5126, false, 8, (Buffer) mp9Var.l);
+        GLES20.glUniform1f(mp9Var.b, cos);
+        GLES20.glUniform1f(mp9Var.c, sin);
+        float f6 = (1.0f / f4) * min2;
+        GLES20.glUniform2f(mp9Var.d, f6 / i2, f6 / i3);
+        GLES20.glUniform1f(mp9Var.h, z2 ? 1.0f : -1.0f);
+        GLES20.glUniform1f(mp9Var.i, (Math.abs(cos) * 0.22f) + 0.78f);
+        GLES20.glUniform1f(mp9Var.g, z2 ? f2 : f3);
+        GLES20.glActiveTexture(33984);
+        GLES20.glBindTexture(3553, z2 ? i4 : i6);
+        GLES20.glUniform1i(mp9Var.e, 0);
+        GLES20.glActiveTexture(33986);
+        if (!z2) {
+            i6 = i7;
+        }
+        GLES20.glBindTexture(3553, i6);
+        GLES20.glUniform1i(mp9Var.f, 2);
+        GLES20.glUniform1f(mp9Var.j, i != 0 ? 1.0f : 0.0f);
+        GLES20.glActiveTexture(33985);
+        GLES20.glBindTexture(3553, i);
+        GLES20.glUniform1i(mp9Var.k, 1);
+        GLES20.glDrawArrays(5, 0, 4);
+        GLES20.glActiveTexture(33984);
+        GLES20.glDisable(3042);
+        if (z) {
+            x();
         }
     }
 
-    public final void p0() {
-        z77 z77Var;
-        if (this.d0 == null || (z77Var = this.c0) == null) {
+    public final void x() {
+        ke0 ke0Var;
+        if (!this.h || (ke0Var = this.q) == null) {
             return;
         }
-        r2a r2aVar = this.f0;
-        if (!r2aVar.e) {
-            r2aVar.g(z77Var.b0);
-        }
-        String h0 = pm.h0(MediaController.x().H(z77Var) ? z77Var.i0 : l0(), false, false);
-        String str = this.m0;
-        if (str == null || !str.equals(h0)) {
-            this.m0 = h0;
-            float M = pm.M(16.0f);
-            TextPaint textPaint = this.g0;
-            textPaint.setTextSize(M);
-            this.l0 = new StaticLayout(h0, textPaint, (int) Math.ceil(textPaint.measureText(h0)), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        }
-        View view = this.b0;
-        if (view != null) {
-            view.invalidate();
-        }
-    }
-
-    @Override // js3
-    public final void m(long j, long j2) {
+        GLES20.glEnable(3042);
+        GLES20.glBlendFunc(770, 771);
+        int i = this.y;
+        this.y = i + 1;
+        d(ke0Var, ((i % 27) * 24) + 8, 12);
+        e(0, 3);
+        GLES20.glDrawArrays(4, 0, 12);
+        GLES20.glDisable(3042);
     }
 }

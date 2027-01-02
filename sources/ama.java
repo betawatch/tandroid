@@ -1,25 +1,60 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ama extends ix2 {
-    public bma a;
-    public /* synthetic */ Object b;
-    public final /* synthetic */ bma c;
-    public int d;
+public class ama extends i66 {
+    public final q33 r;
+    public int s;
+    public float t;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ama(bma bmaVar, ix2 ix2Var) {
-        super(ix2Var);
-        this.c = bmaVar;
+    public ama(Context context) {
+        super(context);
+        this.r = q33.f;
+        this.t = 1.0f;
     }
 
-    @Override // ih0
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= TLObject.FLAG_31;
-        return this.c.a(null, this);
+    @Override // i66, v89
+    public final void g(View view, u89 u89Var) {
+        int j = j(o(), view);
+        int k = k(p(), view);
+        int m = m((int) Math.sqrt((k * k) + (j * j)));
+        if (m > 0) {
+            u89Var.b(-j, -k, m, this.r);
+        }
+        pm.i3(new hja(this, (byte) 2), Math.max(0, m));
+    }
+
+    @Override // i66
+    public final int k(int i, View view) {
+        return super.k(i, view) - this.s;
+    }
+
+    @Override // i66
+    public final int m(int i) {
+        return Math.round(Math.min(super.m(i), 500) * this.t);
+    }
+
+    @Override // i66
+    public final int n(int i) {
+        return Math.round(Math.min(super.n(i), jq7.f2) * this.t);
+    }
+
+    @Override // i66
+    public final void q(u89 u89Var) {
+        PointF a = a(this.a);
+        if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
+            u89Var.d = this.a;
+            h();
+            return;
+        }
+        v89.b(a);
+        this.k = a;
+        this.o = (int) (a.x * 10000.0f);
+        this.p = (int) (a.y * 10000.0f);
+        u89Var.b((int) (this.o * 1.2f), (int) (this.p * 1.2f), (int) (n(10000) * 1.2f), this.r);
     }
 }

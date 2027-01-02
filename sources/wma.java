@@ -1,132 +1,169 @@
 // default package
 
-import android.app.Person;
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ShortcutInfo;
+import android.media.AudioDescriptor;
+import android.media.AudioDeviceInfo;
+import android.media.AudioProfile;
 import android.os.Build;
-import android.os.PersistableBundle;
-import android.text.TextUtils;
-import androidx.core.graphics.drawable.IconCompat;
+import j$.util.Comparator$-CC;
+import j$.util.Comparator$-EL;
+import j$.util.List;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-import java.util.Set;
+import java.util.TreeSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class wma {
-    public Context a;
-    public String b;
-    public Intent[] c;
-    public ComponentName d;
-    public CharSequence e;
-    public CharSequence f;
-    public CharSequence g;
-    public IconCompat h;
-    public kc8[] i;
-    public Set j;
-    public zh6 k;
-    public boolean l;
-    public int m;
-    public PersistableBundle n;
+public abstract class wma {
+    public static final da9 a = xp5.u(12);
 
-    public static ArrayList a(Context context, List list) {
-        ArrayList arrayList = new ArrayList(list.size());
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            arrayList.add(new vma(context, (ShortcutInfo) it.next()).a());
-        }
-        return arrayList;
-    }
-
-    public final Intent b() {
-        return this.c[r1.length - 1];
-    }
-
-    public final ShortcutInfo c() {
-        ShortcutInfo.Builder intents = new ShortcutInfo.Builder(this.a, this.b).setShortLabel(this.e).setIntents(this.c);
-        IconCompat iconCompat = this.h;
-        if (iconCompat != null) {
-            intents.setIcon(m0i.a(iconCompat, this.a));
-        }
-        if (!TextUtils.isEmpty(this.f)) {
-            intents.setLongLabel(this.f);
-        }
-        if (!TextUtils.isEmpty(this.g)) {
-            intents.setDisabledMessage(this.g);
-        }
-        ComponentName componentName = this.d;
-        if (componentName != null) {
-            intents.setActivity(componentName);
-        }
-        Set<String> set = this.j;
-        if (set != null) {
-            intents.setCategories(set);
-        }
-        intents.setRank(this.m);
-        PersistableBundle persistableBundle = this.n;
-        if (persistableBundle != null) {
-            intents.setExtras(persistableBundle);
-        }
-        int i = 0;
-        if (Build.VERSION.SDK_INT >= 29) {
-            kc8[] kc8VarArr = this.i;
-            if (kc8VarArr != null && kc8VarArr.length > 0) {
-                int length = kc8VarArr.length;
-                Person[] personArr = new Person[length];
-                while (i < length) {
-                    kc8 kc8Var = this.i[i];
-                    kc8Var.getClass();
-                    personArr[i] = up.I(kc8Var);
-                    i++;
-                }
-                intents.setPersons(personArr);
-            }
-            zh6 zh6Var = this.k;
-            if (zh6Var != null) {
-                intents.setLocusId(zh6Var.b);
-            }
-            intents.setLongLived(this.l);
-        } else {
-            PersistableBundle persistableBundle2 = this.n;
-            if (persistableBundle2 == null) {
-                persistableBundle2 = new PersistableBundle();
-                this.n = persistableBundle2;
-            }
-            kc8[] kc8VarArr2 = this.i;
-            if (kc8VarArr2 != null && kc8VarArr2.length > 0) {
-                persistableBundle2.putInt("extraPersonCount", kc8VarArr2.length);
-                while (i < this.i.length) {
-                    PersistableBundle persistableBundle3 = this.n;
-                    StringBuilder sb = new StringBuilder("extraPerson_");
-                    int i2 = i + 1;
-                    sb.append(i2);
-                    String sb2 = sb.toString();
-                    kc8 kc8Var2 = this.i[i];
-                    kc8Var2.getClass();
-                    PersistableBundle persistableBundle4 = new PersistableBundle();
-                    CharSequence charSequence = kc8Var2.a;
-                    persistableBundle4.putString("name", charSequence != null ? charSequence.toString() : null);
-                    persistableBundle4.putString("uri", kc8Var2.c);
-                    persistableBundle4.putString("key", kc8Var2.d);
-                    persistableBundle4.putBoolean("isBot", kc8Var2.e);
-                    persistableBundle4.putBoolean("isImportant", kc8Var2.f);
-                    persistableBundle3.putPersistableBundle(sb2, persistableBundle4);
-                    i = i2;
+    public static xp5 a(AudioDeviceInfo audioDeviceInfo) {
+        List<AudioProfile> audioProfiles = audioDeviceInfo.getAudioProfiles();
+        TreeSet treeSet = new TreeSet(Comparator$-EL.reversed(Comparator$-CC.comparing(new p10((byte) 0))));
+        for (AudioProfile audioProfile : audioProfiles) {
+            if (audioProfile.getEncapsulationType() != 1 && ojf.P(audioProfile.getFormat())) {
+                for (int i : audioProfile.getChannelMasks()) {
+                    treeSet.add(Integer.valueOf(i));
                 }
             }
-            zh6 zh6Var2 = this.k;
-            if (zh6Var2 != null) {
-                this.n.putString("extraLocusId", zh6Var2.a);
+        }
+        return xp5.q(treeSet);
+    }
+
+    public static xp5 b(AudioDeviceInfo audioDeviceInfo) {
+        int type;
+        xp5 xp5Var;
+        int speakerLayoutChannelMask;
+        boolean a2 = gth.a(audioDeviceInfo.getType());
+        da9 da9Var = a;
+        if (!a2) {
+            if (audioDeviceInfo.getType() == 1) {
+                return xp5.u(4);
             }
-            this.n.putBoolean("extraLongLived", this.l);
-            intents.setExtras(this.n);
+            int type2 = audioDeviceInfo.getType();
+            int i = Build.VERSION.SDK_INT;
+            if (type2 == 2) {
+                if (i >= 36 && (speakerLayoutChannelMask = audioDeviceInfo.getSpeakerLayoutChannelMask()) != 0 && speakerLayoutChannelMask != 1) {
+                    return xp5.u(Integer.valueOf(speakerLayoutChannelMask));
+                }
+                dog.g("SpeakerLayoutUtil", "Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.");
+                return da9Var;
+            }
+            if (i >= 31) {
+                if (audioDeviceInfo.getType() == 10) {
+                    xp5 a3 = a(audioDeviceInfo);
+                    if (!a3.isEmpty()) {
+                        return a3;
+                    }
+                    xp5 n = qz.n(audioDeviceInfo.getAudioDescriptors());
+                    if (!n.isEmpty()) {
+                        return n;
+                    }
+                } else {
+                    int type3 = audioDeviceInfo.getType();
+                    if (i >= 31 && type3 == 29) {
+                        xp5 a4 = a(audioDeviceInfo);
+                        if (!a4.isEmpty()) {
+                            return a4;
+                        }
+                        List<AudioDescriptor> audioDescriptors = audioDeviceInfo.getAudioDescriptors();
+                        if (i >= 34) {
+                            if (i < 34 || audioDescriptors == null) {
+                                sn4 sn4Var = xp5.b;
+                                xp5Var = da9.e;
+                            } else {
+                                ArrayList arrayList = new ArrayList();
+                                Iterator<AudioDescriptor> it = audioDescriptors.iterator();
+                                while (it.hasNext()) {
+                                    AudioDescriptor b = ez.b(it.next());
+                                    if (b.getStandard() == 2) {
+                                        byte[] descriptor = b.getDescriptor();
+                                        if (descriptor.length != 3) {
+                                            dog.g("AudioDescriptorUtil", "Invalid SADB length: " + descriptor.length);
+                                        } else {
+                                            if (Build.VERSION.SDK_INT >= 34 && descriptor.length == 3) {
+                                                byte b2 = descriptor[0];
+                                                r10 = (b2 & 1) != 0 ? 12 : 0;
+                                                if ((b2 & 2) != 0) {
+                                                    r10 |= 32;
+                                                }
+                                                if ((b2 & 4) != 0) {
+                                                    r10 |= 16;
+                                                }
+                                                if ((b2 & 8) != 0) {
+                                                    r10 |= jq7.V2;
+                                                }
+                                                if ((b2 & 16) != 0) {
+                                                    r10 |= 1024;
+                                                }
+                                                if ((b2 & 32) != 0) {
+                                                    r10 |= 768;
+                                                }
+                                                if ((b2 & 128) != 0) {
+                                                    r10 |= 201326592;
+                                                }
+                                                byte b3 = descriptor[1];
+                                                if ((b3 & 1) != 0) {
+                                                    r10 |= 81920;
+                                                }
+                                                if ((b3 & 2) != 0) {
+                                                    r10 |= TLObject.FLAG_13;
+                                                }
+                                                if ((b3 & 4) != 0) {
+                                                    r10 |= 32768;
+                                                }
+                                                if ((b3 & 8) != 0) {
+                                                    r10 |= 6144;
+                                                }
+                                                if ((b3 & 16) != 0) {
+                                                    r10 |= 33554432;
+                                                }
+                                                if ((b3 & 32) != 0) {
+                                                    r10 |= 262144;
+                                                }
+                                                if ((b3 & 64) != 0) {
+                                                    r10 |= 6144;
+                                                }
+                                                if ((b3 & 128) != 0) {
+                                                    r10 |= 3145728;
+                                                }
+                                                byte b4 = descriptor[2];
+                                                if ((b4 & 1) != 0) {
+                                                    r10 |= 655360;
+                                                }
+                                                if ((b4 & 2) != 0) {
+                                                    r10 |= TLObject.FLAG_23;
+                                                }
+                                                if ((b4 & 4) != 0) {
+                                                    r10 |= 20971520;
+                                                }
+                                            }
+                                            arrayList.add(Integer.valueOf(r10));
+                                        }
+                                    }
+                                }
+                                List.-EL.sort(arrayList, new wa((byte) 3));
+                                xp5Var = xp5.q(arrayList);
+                            }
+                            if (!xp5Var.isEmpty()) {
+                                return xp5Var;
+                            }
+                        }
+                        xp5 n2 = qz.n(audioDescriptors);
+                        if (!n2.isEmpty()) {
+                            return n2;
+                        }
+                    }
+                }
+            }
+            if (i >= 31 && ((type = audioDeviceInfo.getType()) == 11 || type == 12 || (i >= 31 && type == 22))) {
+                xp5 a5 = a(audioDeviceInfo);
+                if (!a5.isEmpty()) {
+                    return a5;
+                }
+            }
         }
-        if (Build.VERSION.SDK_INT >= 33) {
-            v4.p(intents);
-        }
-        return intents.build();
+        return da9Var;
     }
 }

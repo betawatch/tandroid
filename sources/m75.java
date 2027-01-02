@@ -1,75 +1,44 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.ui.Wallet.c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class m75 implements xjf {
+    public final /* synthetic */ b85 a;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ e61 c;
+    public final /* synthetic */ e61 d;
+    public final /* synthetic */ e85 e;
+    public final /* synthetic */ zl7 f;
+    public final /* synthetic */ boolean[] g;
+    public final /* synthetic */ ave h;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class m75 implements Runnable, ss7 {
-    public boolean a;
-    public boolean b;
-    public boolean c;
-    public final /* synthetic */ ws7 d;
-    public final /* synthetic */ mj6 e;
-    public final /* synthetic */ c f;
-    public final /* synthetic */ int h;
-
-    public m75(ws7 ws7Var, mj6 mj6Var, c cVar, int i) {
-        this.d = ws7Var;
-        this.e = mj6Var;
-        this.f = cVar;
-        this.h = i;
+    public /* synthetic */ m75(b85 b85Var, boolean[] zArr, e61 e61Var, e61 e61Var2, e85 e85Var, zl7 zl7Var, boolean[] zArr2, ave aveVar) {
+        this.a = b85Var;
+        this.b = zArr;
+        this.c = e61Var;
+        this.d = e61Var2;
+        this.e = e85Var;
+        this.f = zl7Var;
+        this.g = zArr2;
+        this.h = aveVar;
     }
 
-    public final void a() {
-        if (this.a) {
+    @Override // xjf
+    public final void a(Object obj) {
+        Boolean bool = (Boolean) obj;
+        b85 b85Var = this.a;
+        if (b85Var.m || b85Var.n) {
             return;
         }
-        c cVar = this.f;
-        if (cVar.e != null) {
-            int i = 0;
-            if (!this.b) {
-                this.b = true;
-                h85 e = h85.e(this.h);
-                u65 u65Var = new u65(this, (byte) 3);
-                e.k(false);
-                if (e.e < 0) {
-                    u65Var.run();
-                } else {
-                    e.v.add(u65Var);
-                }
-            }
-            if (this.a || !this.c) {
-                return;
-            }
-            ArrayList arrayList = cVar.K;
-            int size = arrayList.size();
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                if (((u75) obj).d) {
-                    return;
-                }
-            }
-            run();
+        boolean booleanValue = bool.booleanValue();
+        boolean[] zArr = this.b;
+        if (booleanValue || zArr[0]) {
+            e61 e61Var = this.c;
+            e61Var.setEnabled(false);
+            e61 e61Var2 = this.d;
+            e61Var2.setEnabled(false);
+            (bool.booleanValue() ? e61Var2 : e61Var).setLoading(true);
+            this.e.e(b85Var, bool.booleanValue(), new q75(e61Var, e61Var2, this.f, this.g, this.h, b85Var, zArr));
         }
-    }
-
-    @Override // ss7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ws7.i4) {
-            a();
-        }
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        if (this.a) {
-            return;
-        }
-        this.a = true;
-        pm.r(this);
-        this.d.n(this, ws7.i4);
-        this.e.run();
     }
 }

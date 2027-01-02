@@ -1,41 +1,33 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nb5 implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rd5 b;
+public final class nb5 extends zd5 {
+    public final /* synthetic */ qb5 k0;
 
-    public /* synthetic */ nb5(rd5 rd5Var, byte b) {
-        this.a = b;
-        this.b = rd5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nb5(qb5 qb5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.k0 = qb5Var;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        rd5 rd5Var = this.b;
-        switch (b) {
-            case 0:
-                e T = LaunchActivity.T();
-                if (rd5Var.q2 && (T instanceof wu1)) {
-                    ((wu1) T).ta(true, true);
-                    break;
-                }
-                break;
-            case 1:
-                rd5Var.dismiss();
-                break;
-            case 2:
-                rd5Var.j2 = null;
-                break;
-            default:
-                rd5Var.x3 = null;
-                break;
+    @Override // zd5
+    public final void d(zd5 zd5Var) {
+        vb5 vb5Var = this.k0.Q;
+        vb5 vb5Var2 = vb5.r5;
+        vb5Var.w1(zd5Var);
+    }
+
+    @Override // zd5, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (pm.S1()) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(pm.M(420.0f), View.MeasureSpec.getSize(i)), TLObject.FLAG_30), i2);
+        } else {
+            super.onMeasure(i, i2);
         }
     }
 }

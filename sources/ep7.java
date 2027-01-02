@@ -1,110 +1,75 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.ViewGroup;
+import java.util.ArrayList;
 import java.util.HashSet;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public class ep7 extends sz0 implements tue {
-    public kgf R1;
-    public final ViewGroup S1;
-    public final Paint T1;
-    public float U1;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ep7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jp7 b;
+    public final /* synthetic */ a9c c;
 
-    public ep7(Context context, ViewGroup viewGroup, wue wueVar) {
-        super(context, (e) null, true, false, wueVar);
-        this.T1 = new Paint();
-        this.t1 = 0.1f;
-        this.S1 = viewGroup;
-        rb9 rb9Var = this.m1;
-        int i = this.v0;
-        rb9Var.setPadding(i, 0, i, 0);
-        updateColors();
-        this.R1.O(false);
+    public /* synthetic */ ep7(jp7 jp7Var, a9c a9cVar, byte b) {
+        this.a = b;
+        this.b = jp7Var;
+        this.c = a9cVar;
     }
 
-    @Override // sz0
-    public final qb9 B0(rb9 rb9Var) {
-        kgf kgfVar = new kgf(rb9Var, getContext(), this.a, 0, true, new tw4((Object) this, (byte) 22), this.K0);
-        this.R1 = kgfVar;
-        return kgfVar;
-    }
-
-    @Override // sz0
-    public final CharSequence E0() {
-        return null;
-    }
-
-    @Override // sz0
-    public void K0(float f) {
-        this.U1 = f;
-        if (this.H != null) {
-            this.H.setTranslationY(Math.max((this.b.getY() + f) + this.u0, this.H.getHeight() + (pm.M(56.0f) + pm.m)) - this.H.getBottom());
-        }
-    }
-
-    @Override // sy0
-    public final void T(Canvas canvas) {
-        float width;
-        float f;
-        jy0 jy0Var = this.c;
-        float height = jy0Var.getHeight();
-        float max = Math.max(height - pm.n, this.b.getY() + this.U1 + this.u0);
-        if (max >= height) {
-            return;
-        }
-        if (this.b.getWidth() < jy0Var.getWidth()) {
-            f = this.b.getX() + this.v0;
-            width = (this.b.getX() + this.b.getWidth()) - this.v0;
-        } else {
-            width = jy0Var.getWidth();
-            f = 0.0f;
-        }
-        canvas.drawRect(f, max, width, height, this.T1);
-    }
-
-    public int U0() {
-        return ave.u0(ave.U6, this.K0);
-    }
-
-    @Override // tue
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ave.U6));
-    }
-
-    @Override // sy0, android.app.Dialog
-    public void show() {
-        if (getWindow() != null) {
-            pm.T(getWindow());
-        }
-        super.show();
-        int U0 = U0();
-        t0(U0);
-        pm.n3(this, pm.B(U0) > 0.721f);
-        if (getWindow() != null) {
-            getWindow().getDecorView().requestApplyInsets();
-        }
-    }
-
-    @Override // sy0
-    public final void t0(int i) {
-        super.t0(i);
-        pm.t3(this, 0, false, null);
-    }
-
-    @Override // tue
-    public final void updateColors() {
-        int U0 = U0();
-        this.T1.setColor(U0);
-        o0(U0);
-        E(U0);
-        ViewGroup viewGroup = this.S1;
-        if (viewGroup != null) {
-            viewGroup.invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        a9c a9cVar = this.c;
+        jp7 jp7Var = this.b;
+        switch (b) {
+            case 0:
+                if (!jp7Var.e(a9cVar, jp7.l(jp7Var.a))) {
+                    jp7Var.b(a9cVar, new ep7(jp7Var, a9cVar, (byte) 2));
+                    break;
+                } else {
+                    jp7Var.b.a(a9cVar);
+                    break;
+                }
+            case 1:
+                jp7Var.getClass();
+                jp7Var.b(a9cVar, new ep7(jp7Var, a9cVar, (byte) 3));
+                break;
+            case 2:
+                jp7Var.b.a(a9cVar);
+                break;
+            default:
+                ArrayList arrayList = jp7Var.i;
+                HashSet hashSet = jp7Var.e;
+                fn7 fn7Var = jp7Var.b;
+                String l = jp7.l(jp7Var.a);
+                if (!jp7Var.e(a9cVar, l)) {
+                    String a = jp7.a(a9cVar, l);
+                    if (jp7Var.m((String) jp7Var.c.get(jp7.g(a9cVar)), l) && !jp7Var.f.contains(a) && !hashSet.contains(a)) {
+                        hashSet.add(a);
+                        arrayList.add(a9cVar);
+                        fn7Var.a(a9cVar);
+                        jp7Var.k = a9cVar.message.length() + jp7Var.k;
+                        if (arrayList.size() < 20 && jp7Var.k < 32000) {
+                            if (jp7Var.j == null) {
+                                ht6 ht6Var = new ht6(jp7Var, (byte) 29);
+                                jp7Var.j = ht6Var;
+                                pm.i3(ht6Var, 80L);
+                                break;
+                            }
+                        } else {
+                            ht6 ht6Var2 = jp7Var.j;
+                            if (ht6Var2 != null) {
+                                pm.r(ht6Var2);
+                            }
+                            jp7Var.c();
+                            break;
+                        }
+                    }
+                } else {
+                    fn7Var.a(a9cVar);
+                    break;
+                }
+                break;
         }
     }
 }

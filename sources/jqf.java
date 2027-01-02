@@ -1,15 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class jqf {
-    public static final pe d = new pe(20, (byte) 12);
-    public int a;
-    public n59 b;
-    public n59 c;
+import java.util.Iterator;
 
-    public static jqf a() {
-        jqf jqfVar = (jqf) d.c();
-        return jqfVar == null ? new jqf() : jqfVar;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class jqf {
+    public final kqf a = new kqf();
+
+    public final void a() {
+        kqf kqfVar = this.a;
+        if (!kqfVar.d) {
+            kqfVar.d = true;
+            synchronized (kqfVar.a) {
+                Iterator it = kqfVar.b.values().iterator();
+                while (it.hasNext()) {
+                    kqf.a((AutoCloseable) it.next());
+                }
+                Iterator it2 = kqfVar.c.iterator();
+                while (it2.hasNext()) {
+                    kqf.a((AutoCloseable) it2.next());
+                }
+                kqfVar.c.clear();
+            }
+        }
+        b();
+    }
+
+    public void b() {
     }
 }

@@ -1,40 +1,27 @@
 // default package
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ti9 extends Binder implements lo5 {
-    public static final /* synthetic */ int b = 0;
-    public final /* synthetic */ ui9 a;
+public final class ti9 {
+    public String a;
+    public boolean b;
+    public String c;
+    public HashMap d;
+    public final ArrayList e = new ArrayList();
 
-    public ti9(ui9 ui9Var) {
-        this.a = ui9Var;
-        attachInterface(this, lo5.h);
+    public final String a(String str) {
+        HashMap hashMap = this.d;
+        if (hashMap == null) {
+            return null;
+        }
+        return (String) hashMap.get(str);
     }
 
-    @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        String str = lo5.h;
-        if (i >= 1 && i <= 16777215) {
-            parcel.enforceInterface(str);
-        }
-        if (i == 1598968902) {
-            parcel2.writeString(str);
-            return true;
-        }
-        if (i != 1) {
-            return super.onTransact(i, parcel, parcel2, i2);
-        }
-        this.a.a(parcel.readInt(), (Bundle) (parcel.readInt() != 0 ? Bundle.CREATOR.createFromParcel(parcel) : null));
-        return true;
-    }
-
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this;
+    public final boolean b(String str) {
+        HashMap hashMap = this.d;
+        return hashMap != null && hashMap.containsKey(str);
     }
 }

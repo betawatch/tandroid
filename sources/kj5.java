@@ -1,49 +1,59 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextPaint;
+import android.text.TextUtils;
+import j$.util.DesugarCollections;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class kj5 {
-    public final TextPaint a;
-    public final float b;
-    public final HashMap c;
-    public final RectF d;
-    public final RectF e;
-    public final Paint f;
-    public final ArrayList g;
-    public final float h;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class kj5 implements rg7 {
+    public final String a;
+    public final String b;
+    public final List c;
 
-    public kj5() {
-        float f;
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.b = 1.0f;
-        this.c = new HashMap();
-        this.d = new RectF();
-        this.e = new RectF();
-        Paint paint = new Paint();
-        this.f = paint;
-        this.g = new ArrayList();
-        this.h = 1000.0f / pm.r;
-        textPaint.setTypeface(pm.o());
-        textPaint.setColor(-1);
-        int o = oia.o();
-        if (o == 0) {
-            f = 0.25f;
-            this.b = 0.25f;
-        } else if (o != 1) {
-            f = 0.75f;
-            this.b = 0.75f;
-        } else {
-            f = 0.5f;
-            this.b = 0.5f;
+    public kj5(String str, String str2, List list) {
+        this.a = str;
+        this.b = str2;
+        this.c = DesugarCollections.unmodifiableList(new ArrayList(list));
+    }
+
+    @Override // rg7
+    public final wo4 a() {
+        return null;
+    }
+
+    @Override // rg7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        textPaint.setTextSize(pm.M(f * 24.0f));
-        paint.setColor(-1);
+        if (obj != null && kj5.class == obj.getClass()) {
+            kj5 kj5Var = (kj5) obj;
+            if (TextUtils.equals(this.a, kj5Var.a) && TextUtils.equals(this.b, kj5Var.b) && this.c.equals(kj5Var.c)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        String str = this.a;
+        int hashCode = (str != null ? str.hashCode() : 0) * 31;
+        String str2 = this.b;
+        return this.c.hashCode() + ((hashCode + (str2 != null ? str2.hashCode() : 0)) * 31);
+    }
+
+    public final String toString() {
+        String str = this.a;
+        return "HlsTrackMetadataEntry".concat(str != null ? b50.k(qm8.p(" [", str, ", "), this.b, "]") : "");
+    }
+
+    @Override // rg7
+    public final void b(vu6 vu6Var) {
     }
 }

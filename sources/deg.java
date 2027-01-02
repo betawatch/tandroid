@@ -1,24 +1,23 @@
 // default package
 
+import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class deg extends e4 {
-    public static final Parcelable.Creator<deg> CREATOR = new a17((byte) 25);
-    public final String a;
-
-    public deg(String str) {
-        str.getClass();
-        this.a = str;
+public abstract class deg extends jdg {
+    @Override // jdg
+    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i != 2) {
+            return false;
+        }
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle = (Bundle) odg.a(parcel);
+        odg.b(parcel);
+        b(bundle);
+        return true;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = o8i.r(parcel, 20293);
-        o8i.l(parcel, 1, this.a);
-        o8i.s(parcel, r);
-    }
+    public abstract void b(Bundle bundle);
 }

@@ -1,30 +1,75 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class fzc extends TLObject {
-    public int max_date;
-    public int min_date;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "statsDateRangeDays";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
+public final class fzc extends xyc {
+    @Override // xyc, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.min_date = inputSerializedData.readInt32(z);
-        this.max_date = inputSerializedData.readInt32(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1237848657);
-        outputSerializedData.writeInt32(this.min_date);
-        outputSerializedData.writeInt32(this.max_date);
+        int readInt32 = inputSerializedData.readInt32(z) & (-2139095041);
+        this.flags = readInt32;
+        this.refund = TLObject.hasFlag(readInt32, 8);
+        this.pending = TLObject.hasFlag(this.flags, 16);
+        this.failed = TLObject.hasFlag(this.flags, 64);
+        this.gift = TLObject.hasFlag(this.flags, 1024);
+        this.reaction = TLObject.hasFlag(this.flags, 2048);
+        this.stargift_upgrade = TLObject.hasFlag(this.flags, 262144);
+        this.business_transfer = TLObject.hasFlag(this.flags, TLObject.FLAG_21);
+        this.stargift_resale = TLObject.hasFlag(this.flags, TLObject.FLAG_22);
+        this.id = inputSerializedData.readString(z);
+        this.amount = ayc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.date = inputSerializedData.readInt32(z);
+        this.peer = oyc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.title = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.description = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.photo = scd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.transaction_date = inputSerializedData.readInt32(z);
+            this.transaction_url = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 128)) {
+            this.bot_payload = inputSerializedData.readByteArray(z);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.msg_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.extended_media = mci.b(Vector.deserialize(inputSerializedData, new tbc((byte) 26), z));
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
+            this.subscription_period = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
+            this.giveaway_post_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_14)) {
+            this.stargift = cwc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 32768)) {
+            this.floodskip_number = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 65536)) {
+            this.starref_commission_permille = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 131072)) {
+            this.starref_peer = ylc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.starref_amount = ayc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_19)) {
+            this.paid_messages = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_20)) {
+            this.premium_gift_months = inputSerializedData.readInt32(z);
+        }
+        jdi.a(this);
     }
 }

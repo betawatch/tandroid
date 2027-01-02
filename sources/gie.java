@@ -1,36 +1,39 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
 public final class gie extends TLMethod {
-    public boolean dark;
-    private int flags;
-    public h4c peer;
-    public boolean ton;
+    public long hash;
+    public r2c peer;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (rrd) TLObject.TLdeserialize("payments.starsRevenueStats", 1814066038 != i ? null : new rrd(), inputSerializedData, i, z);
+        TLObject tLObject;
+        if (i != -1977011469) {
+            tLObject = i != -1598402793 ? null : new hrd();
+        } else {
+            grd grdVar = new grd();
+            grdVar.collections = new ArrayList<>();
+            tLObject = grdVar;
+        }
+        return (frd) TLObject.TLdeserialize("payments.StarGiftCollections", tLObject, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "payments.getStarsRevenueStats";
+        return "payments.getStarGiftCollections";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-652215594);
-        int flag = TLObject.setFlag(this.flags, 1, this.dark);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.ton);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt32(-1743023651);
         this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

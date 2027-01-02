@@ -1,58 +1,46 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class rte extends MetricAffectingSpan {
-    public final int a;
-    public final qte b;
+public final /* synthetic */ class rte implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ste b;
 
-    public rte(qte qteVar, int i) {
-        this.b = qteVar;
-        if (i > 0) {
-            this.a = i;
-        }
+    public /* synthetic */ rte(ste steVar, byte b) {
+        this.a = b;
+        this.b = steVar;
     }
 
-    public final void a(TextPaint textPaint) {
-        qte qteVar = this.b;
-        if (o3h.a(qteVar.a, 49152)) {
-            float textSize = textPaint.getTextSize();
-            textPaint.setTextSize(0.75f * textSize);
-            if (o3h.a(qteVar.a, 32768)) {
-                textPaint.baselineShift -= (int) (textSize * 0.35f);
-            } else if (o3h.a(qteVar.a, TLObject.FLAG_14)) {
-                textPaint.baselineShift += (int) (textSize * 0.12f);
-            }
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ste steVar = this.b;
+        switch (b) {
+            case 0:
+                steVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                steVar.invalidate();
+                break;
+            case 1:
+                steVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                steVar.invalidate();
+                break;
+            case 2:
+                steVar.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                steVar.invalidate();
+                break;
+            case 3:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                steVar.s = floatValue;
+                steVar.x = (int) ((steVar.h * floatValue) + 0.0f);
+                steVar.invalidate();
+                break;
+            default:
+                steVar.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                steVar.y = steVar.r + ((int) Math.ceil((steVar.n - r0) * r4));
+                steVar.invalidate();
+                break;
         }
-    }
-
-    public final boolean b() {
-        return (this.b.a & 256) > 0;
-    }
-
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        int i = this.a;
-        if (i != 0) {
-            textPaint.setTextSize(i);
-        }
-        a(textPaint);
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        this.b.a(textPaint);
-    }
-
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        int i = this.a;
-        if (i != 0) {
-            textPaint.setTextSize(i);
-        }
-        a(textPaint);
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        this.b.a(textPaint);
     }
 }

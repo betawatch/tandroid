@@ -1,81 +1,55 @@
 // default package
 
-import android.database.DataSetObserver;
-import org.telegram.ui.ProfileActivity;
+import android.util.SparseIntArray;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class d53 extends DataSetObserver {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class d53 extends e53 {
+    public final /* synthetic */ byte g;
 
-    public /* synthetic */ d53(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public d53() {
+        this.g = (byte) 0;
+        this.b.put(eve.X5, -14537933);
+        this.b.put(eve.b5, -14537933);
+        this.b.put(eve.U6, -13616313);
+        this.b.put(eve.Y6, -14142917);
+        this.b.put(eve.Z6, -8090220);
+        this.b.put(eve.Li, -14142917);
+        this.b.put(eve.A8, -13616313);
+        this.b.put(eve.B8, -14733761);
+        this.b.put(eve.z8, -1);
+        this.b.put(eve.y8, -1);
+        this.b.put(eve.oj, -231982259);
+        this.b.put(eve.p6, -11683585);
+        this.b.put(eve.o6, -10637330);
+        this.b.put(eve.Q6, -12692893);
+        this.b.put(eve.c7, -15033089);
     }
 
-    @Override // android.database.DataSetObserver
-    public final void onChanged() {
-        byte b = this.a;
-        Object obj = this.b;
+    @Override // e53
+    public final void k() {
+        byte b = this.g;
+        SparseIntArray sparseIntArray = this.b;
         switch (b) {
-            case 0:
-                hib hibVar = (hib) obj;
-                hibVar.a = true;
-                hibVar.notifyDataSetChanged();
-                break;
             case 1:
-                db6 db6Var = (db6) obj;
-                if (db6Var.S.isShowing()) {
-                    db6Var.e();
-                    break;
-                }
+                sparseIntArray.put(eve.X6, 352321535);
                 break;
             case 2:
-                yw8 yw8Var = (yw8) obj;
-                ProfileActivity profileActivity = yw8Var.n;
-                int realCount = profileActivity.r0.getRealCount();
-                if (profileActivity.E0 == 0 && realCount > 1 && realCount <= 20 && profileActivity.Q.I) {
-                    profileActivity.E0 = (byte) 1;
-                }
-                yw8Var.a(false);
-                yw8Var.b(1.0f);
-                if (profileActivity.u0 != null) {
-                    if (!profileActivity.W0.z()) {
-                        yw8Var.c();
-                        break;
-                    } else {
-                        pm.i3(new nv8(yw8Var, (byte) 2), 500L);
-                        break;
-                    }
-                }
-                break;
-            default:
-                ((erf) obj).f();
-                break;
-        }
-    }
-
-    @Override // android.database.DataSetObserver
-    public final void onInvalidated() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                hib hibVar = (hib) obj;
-                hibVar.a = false;
-                hibVar.notifyDataSetInvalidated();
-                break;
-            case 1:
-                ((db6) obj).dismiss();
-                break;
-            case 2:
-            default:
-                super.onInvalidated();
+                sparseIntArray.append(eve.b5, -14671840);
                 break;
             case 3:
-                ((erf) obj).f();
+                int i = eve.U6;
+                int i2 = eve.b5;
+                sparseIntArray.put(i, h(i2));
+                sparseIntArray.put(eve.X6, -15264235);
+                sparseIntArray.put(eve.Ie, eve.q1(0.45f, -1));
+                sparseIntArray.put(eve.c5, 352321535);
+                sparseIntArray.put(eve.tf, h(i2));
                 break;
         }
+    }
+
+    public /* synthetic */ d53(byte b) {
+        this.g = b;
     }
 }

@@ -1,58 +1,53 @@
 // default package
 
-import java.util.Arrays;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public class xk1 extends cl1 {
-    public final /* synthetic */ byte a = 1;
-    public final Object b;
+public final class xk1 implements Iterable {
+    public final char a;
+    public final char b;
 
-    public xk1(String str) {
-        char[] charArray = str.toString().toCharArray();
-        this.b = charArray;
-        Arrays.sort(charArray);
+    static {
+        new xk1((char) 1, (char) 0);
     }
 
-    @Override // cl1
-    public final boolean b(char c) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return Arrays.binarySearch((char[]) obj, c) >= 0;
-            default:
-                return !((cl1) obj).b(c);
-        }
+    public xk1(char c, char c2) {
+        this.a = c;
+        this.b = (char) k7i.a(c, c2, 1);
     }
 
-    @Override // cl1
-    public final cl1 c() {
-        switch (this.a) {
-            case 1:
-                return (cl1) this.b;
-            default:
-                return super.c();
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof xk1)) {
+            return false;
         }
+        char c = this.a;
+        char c2 = this.b;
+        if (mt5.b(c, c2) > 0) {
+            xk1 xk1Var = (xk1) obj;
+            if (mt5.b(xk1Var.a, xk1Var.b) > 0) {
+                return true;
+            }
+        }
+        xk1 xk1Var2 = (xk1) obj;
+        return c == xk1Var2.a && c2 == xk1Var2.b;
+    }
+
+    public final int hashCode() {
+        char c = this.a;
+        char c2 = this.b;
+        if (mt5.b(c, c2) > 0) {
+            return -1;
+        }
+        return (c * 31) + c2;
+    }
+
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        return new wk1(this.a, this.b);
     }
 
     public final String toString() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                StringBuilder sb = new StringBuilder("CharMatcher.anyOf(\"");
-                for (char c : (char[]) obj) {
-                    sb.append(cl1.d(c));
-                }
-                sb.append("\")");
-                return sb.toString();
-            default:
-                return ((cl1) obj) + ".negate()";
-        }
-    }
-
-    public xk1(cl1 cl1Var) {
-        this.b = cl1Var;
+        return this.a + ".." + this.b;
     }
 }

@@ -1,32 +1,42 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
 import com.google.android.gms.common.api.Status;
-import java.util.ArrayList;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class pgg extends e4 implements qi9 {
-    public static final Parcelable.Creator<pgg> CREATOR = new veg((byte) 10);
-    public final ArrayList a;
-    public final String b;
+public final class pgg extends peg {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ TaskCompletionSource d;
 
-    public pgg(String str, ArrayList arrayList) {
-        this.a = arrayList;
-        this.b = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ pgg(mb4 mb4Var, TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 0);
+        this.c = b;
+        this.d = taskCompletionSource;
     }
 
-    @Override // qi9
-    public final Status a() {
-        return this.b != null ? Status.e : Status.r;
+    @Override // peg
+    public final void T(Status status, th7 th7Var) {
+        switch (this.c) {
+            case 0:
+                tdi.b(status, th7Var, this.d);
+                break;
+            default:
+                super.T(status, th7Var);
+                break;
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.n(parcel, 1, this.a);
-        o8i.l(parcel, 2, this.b);
-        o8i.s(parcel, r);
+    @Override // peg
+    public final void V(Status status, vh7 vh7Var) {
+        switch (this.c) {
+            case 1:
+                tdi.b(status, vh7Var, this.d);
+                break;
+            default:
+                super.V(status, vh7Var);
+                break;
+        }
     }
 }

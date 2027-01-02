@@ -1,151 +1,150 @@
 // default package
 
-import android.app.Activity;
-import android.content.DialogInterface;
-import android.content.Intent;
-import android.net.Uri;
-import android.os.Build;
-import androidx.core.content.FileProvider;
-import java.io.File;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.ProfileActivity;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class n40 implements DialogInterface.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class n40 extends z79 {
+    public final /* synthetic */ byte c;
+    public final Context d;
 
-    public /* synthetic */ n40(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public /* synthetic */ n40(Context context, byte b) {
+        this.c = b;
+        this.d = context;
     }
 
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        byte b = this.a;
-        byte b2 = 2;
-        int i2 = 0;
-        int i3 = 1;
-        Object obj = this.b;
-        switch (b) {
+    @Override // z79
+    public final boolean D(z89 z89Var) {
+        switch (this.c) {
             case 0:
-                lt9 lt9Var = (lt9) obj;
-                vqg.a.b(i == 0 ? a50.a : a50.b);
-                ((o40) lt9Var.c).g(1);
-                break;
-            case 1:
-                jl3 jl3Var = (jl3) obj;
-                if (i != 0) {
-                    if (i == 1 && jl3Var.i0 != null) {
-                        while (true) {
-                            il3[] il3VarArr = jl3Var.i0;
-                            if (i2 >= il3VarArr.length) {
-                                break;
-                            } else {
-                                il3 il3Var = il3VarArr[i2];
-                                if (il3Var.s == 0 && il3Var.getVisibility() == 0) {
-                                    hh3 u3 = jl3.u3(jl3Var.i0[i2]);
-                                    fl3 fl3Var = jl3Var.i0[i2].a;
-                                    int i4 = fl3.F3;
-                                    fl3Var.L1(true, u3);
-                                }
-                                i2++;
-                            }
-                        }
-                    }
-                } else {
-                    wi7 messagesStorage = jl3Var.getMessagesStorage();
-                    messagesStorage.a.b(new mg7(messagesStorage, i3, b2));
+                if (z89Var.b() == 1) {
                     break;
                 }
                 break;
-            case 2:
-                sl6 sl6Var = (sl6) obj;
-                if (i != 0) {
-                    ProfileActivity.J3(sl6Var.n0.getParentActivity(), false);
+            default:
+                int b = z89Var.b();
+                if (b == 1 || b == 2 || b == 3 || b == 4 || b == 7) {
                     break;
-                } else {
-                    n21.a = !n21.a;
-                    a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("logsEnabled", n21.a).commit();
-                    j41.b0(sl6Var.n0).Q(R.raw.chats_infotip, 36, n21.a ? "Logs enabled." : "Logs disabled.").j();
-                    if (n21.a) {
-                        qp8.r(a.s, new StringBuilder("app start time = "));
-                        try {
-                            qe4.b("buildVersion = " + a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode);
-                            break;
-                        } catch (Exception e) {
-                            qe4.g(e, true);
-                            return;
-                        }
-                    }
                 }
                 break;
-            case 3:
-                x68 x68Var = (x68) obj;
-                if (i != 0) {
-                    if (i == 1) {
-                        x68Var.x = "female";
-                        x68Var.c0[4].setText(rf6.M0(2131747101, null));
+        }
+        return true;
+    }
+
+    @Override // d89
+    public final int b() {
+        switch (this.c) {
+            case 0:
+                return 3;
+            default:
+                return 6;
+        }
+    }
+
+    @Override // d89
+    public final int d(int i) {
+        switch (this.c) {
+            case 0:
+                if (i == 0) {
+                    return 0;
+                }
+                return i != 1 ? 2 : 1;
+            default:
+                if (i == 0 || i == 6) {
+                    return 0;
+                }
+                if (i == 7) {
+                    return 1;
+                }
+                return (i == 5 || i == 8) ? 3 : 2;
+        }
+    }
+
+    @Override // d89
+    public final void t(z89 z89Var, int i) {
+        switch (this.c) {
+            case 0:
+                int i2 = z89Var.f;
+                View view = z89Var.a;
+                if (i2 != 0) {
+                    if (i2 != 1) {
+                        ((mse) view).setText(md6.M0(2131753876, null));
+                        break;
+                    } else {
+                        ((tte) view).c(md6.M0(2131753875, null), md6.M0(((z40) oqg.a.a()) == z40.b ? 2131753873 : 2131753874, null), false, false);
                         break;
                     }
                 } else {
-                    x68Var.x = "male";
-                    x68Var.c0[4].setText(rf6.M0(2131747040, null));
+                    ((bh5) view).setText(md6.M0(2131753877, null));
                     break;
                 }
-                break;
-            case 4:
-                ((VoIPService) obj).lambda$toggleSpeakerphoneOrShowRouteSheet$90(dialogInterface, i);
-                break;
             default:
-                hm2 hm2Var = (hm2) obj;
-                y4g y4gVar = (y4g) hm2Var.e;
-                Activity activity = (Activity) hm2Var.c;
-                try {
-                    if (i != 0) {
-                        if (i != 1) {
-                            if (i != 2) {
-                                if (i == 3) {
-                                    y4gVar.h(null, null, false);
+                int i3 = z89Var.f;
+                View view2 = z89Var.a;
+                if (i3 != 0) {
+                    if (i3 != 1) {
+                        if (i3 != 2) {
+                            ((mse) view2).setText(i == 5 ? md6.M0(2131745515, null) : md6.M0(2131745518, null));
+                            break;
+                        } else {
+                            tte tteVar = (tte) view2;
+                            if (i != 1) {
+                                if (i != 2) {
+                                    if (i != 3) {
+                                        tteVar.c(md6.M0(2131745525, null), cp9.e0(oqg.e.a()), false, false);
+                                        break;
+                                    } else {
+                                        tteVar.c(md6.M0(2131745517, null), dja.k(new StringBuilder(), ((xo9) oqg.d.a()).a, " FPS"), false, true);
+                                        break;
+                                    }
+                                } else {
+                                    String M0 = md6.M0(2131745524, null);
+                                    wo9 wo9Var = (wo9) oqg.c.a();
+                                    tteVar.c(M0, wo9Var == wo9.a ? md6.M0(2131745523, null) : wo9Var == wo9.b ? md6.M0(2131745521, null) : md6.M0(2131745522, null), false, true);
                                     break;
                                 }
                             } else {
-                                y4gVar.a();
+                                tteVar.c(md6.M0(2131745514, null), dja.k(new StringBuilder(), ((zo9) oqg.b.a()).a, "p"), false, true);
                                 break;
                             }
-                        } else {
-                            hm2Var.I();
-                            break;
                         }
                     } else {
-                        try {
-                            Intent intent = new Intent("android.media.action.IMAGE_CAPTURE");
-                            File r0 = pm.r0(null, false);
-                            if (r0 != null) {
-                                if (Build.VERSION.SDK_INT >= 24) {
-                                    a.d();
-                                    intent.putExtra("output", FileProvider.c(activity, "org.telegram.messenger.beta.provider", r0));
-                                    intent.addFlags(2);
-                                    intent.addFlags(1);
-                                } else {
-                                    intent.putExtra("output", Uri.fromFile(r0));
-                                }
-                                hm2Var.b = r0.getAbsolutePath();
-                            }
-                            activity.startActivityForResult(intent, 10);
-                            break;
-                        } catch (Exception e2) {
-                            qe4.g(e2, true);
-                            return;
-                        }
+                        ((ase) view2).f(md6.M0(2131745519, null), oqg.f.a(), false);
+                        break;
                     }
-                } catch (Exception e3) {
-                    qe4.g(e3, true);
+                } else {
+                    ((bh5) view2).setText(i == 0 ? md6.M0(2131745516, null) : md6.M0(2131745520, null));
+                    break;
                 }
-                break;
+        }
+    }
+
+    @Override // d89
+    public final z89 x(ViewGroup viewGroup, int i) {
+        View mseVar;
+        switch (this.c) {
+            case 0:
+                Context context = this.d;
+                View bh5Var = i == 0 ? new bh5(context) : i == 1 ? new tte(context) : new mse(context);
+                bh5Var.setLayoutParams(new l89(-1, -2));
+                return new k79(bh5Var);
+            default:
+                Context context2 = this.d;
+                if (i == 0) {
+                    mseVar = new bh5(context2);
+                } else if (i == 1) {
+                    mseVar = new ase(context2);
+                } else if (i == 2) {
+                    tte tteVar = new tte(context2);
+                    tteVar.setCanDisable(true);
+                    mseVar = tteVar;
+                } else {
+                    mseVar = new mse(context2);
+                }
+                mseVar.setLayoutParams(new l89(-1, -2));
+                return new k79(mseVar);
         }
     }
 }

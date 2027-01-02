@@ -1,16 +1,53 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.regex.Pattern;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class nlg {
-    public static final mp a = new mp();
+public final class nlg extends dkg {
+    public static final nlg w = new nlg(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
 
-    static {
-        Charset charset = StandardCharsets.UTF_8;
-        Pattern pattern = se1.a;
+    public nlg(int i, Object[] objArr) {
+        super((byte) 2);
+        this.r = objArr;
+        this.s = i;
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        pni.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override // dkg, adg
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override // adg
+    public final int q() {
+        return this.s;
+    }
+
+    @Override // adg
+    public final int s() {
+        return 0;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // adg
+    public final Object[] v() {
+        return this.r;
     }
 }

@@ -1,35 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public enum n3f extends s3f {
+public enum n3f extends w3f {
     public n3f() {
-        super("CdataSection", 66);
+        super("DoctypeSystemIdentifier_doubleQuoted", 62);
     }
 
-    @Override // s3f
-    public final void c(c1f c1fVar, fl1 fl1Var) {
-        String c;
-        StringBuilder sb = c1fVar.h;
-        String[] strArr = fl1Var.h;
-        char[] cArr = fl1Var.a;
-        int p = fl1Var.p("]]>");
-        if (p != -1) {
-            c = fl1.c(cArr, strArr, fl1Var.e, p);
-            fl1Var.e += p;
-        } else {
-            fl1Var.b();
-            int i = fl1Var.e;
-            c = fl1.c(cArr, strArr, i, fl1Var.c - i);
-            fl1Var.e = fl1Var.c;
+    @Override // w3f
+    public final void c(g1f g1fVar, yk1 yk1Var) {
+        x0f x0fVar = g1fVar.m;
+        char d = yk1Var.d();
+        if (d == 0) {
+            g1fVar.m(this);
+            x0fVar.g.append((char) 65533);
+            return;
         }
-        sb.append(c);
-        if (fl1Var.k("]]>") || fl1Var.j()) {
-            String sb2 = sb.toString();
-            q0f q0fVar = new q0f(5, (byte) 2);
-            q0fVar.e = sb2;
-            c1fVar.g(q0fVar);
-            c1fVar.c = s3f.a;
+        if (d == '\"') {
+            g1fVar.c = w3f.F0;
+            return;
+        }
+        r1f r1fVar = w3f.a;
+        if (d == '>') {
+            g1fVar.m(this);
+            g1fVar.j();
+            g1fVar.c = r1fVar;
+        } else {
+            if (d != 65535) {
+                x0fVar.g.append(d);
+                return;
+            }
+            g1fVar.l(this);
+            g1fVar.j();
+            g1fVar.c = r1fVar;
         }
     }
 }

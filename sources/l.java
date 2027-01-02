@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l implements yjf {
+public final /* synthetic */ class l implements xjf {
     public final /* synthetic */ byte a;
     public final /* synthetic */ a1 b;
     public final /* synthetic */ z0 c;
@@ -13,7 +13,7 @@ public final /* synthetic */ class l implements yjf {
         this.c = z0Var;
     }
 
-    @Override // yjf
+    @Override // xjf
     public final void a(Object obj) {
         byte b = this.a;
         z0 z0Var = this.c;
@@ -27,10 +27,10 @@ public final /* synthetic */ class l implements yjf {
                 }
                 break;
             default:
-                ikb ikbVar = (ikb) obj;
-                if (a1Var.o2 != ikbVar) {
-                    z0Var.d(ikbVar, true);
-                    a1Var.m1(ikbVar);
+                afb afbVar = (afb) obj;
+                if (a1Var.o2 != afbVar) {
+                    z0Var.d(afbVar, true);
+                    a1Var.m1(afbVar);
                     break;
                 }
                 break;

@@ -1,10 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.media.AudioTimestamp;
+import android.media.AudioTrack;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class x50 extends m23 {
-    public static final int[] e = {5512, 11025, 22050, 44100};
-    public boolean b;
-    public boolean c;
-    public int d;
+public final class x50 {
+    public final AudioTrack a;
+    public final AudioTimestamp b = new AudioTimestamp();
+    public long c;
+    public long d;
+    public long e;
+    public boolean f;
+    public long g;
+
+    public x50(AudioTrack audioTrack) {
+        this.a = audioTrack;
+    }
 }

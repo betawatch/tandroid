@@ -1,54 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class yk7 implements gj7 {
-    public final long a;
-    public final long b;
-    public final long c;
-    public final long d;
-    public final long e;
+public final class yk7 implements pb1, oxf {
+    public final rb1 a;
+    public final /* synthetic */ zk7 b;
 
-    public yk7(long j, long j2, long j3, long j4, long j5) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-        this.d = j4;
-        this.e = j5;
+    public yk7(zk7 zk7Var, rb1 rb1Var) {
+        this.b = zk7Var;
+        this.a = rb1Var;
     }
 
-    @Override // gj7
-    public final qq4 a() {
-        return null;
+    @Override // oxf
+    public final void a(zy9 zy9Var, int i) {
+        this.a.a(zy9Var, i);
     }
 
-    @Override // gj7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // pb1
+    public final za4 b(Object obj, dt4 dt4Var) {
+        zk7 zk7Var = this.b;
+        qb1 qb1Var = new qb1(zk7Var, this);
+        za4 E = this.a.E((egf) obj, qb1Var);
+        if (E != null) {
+            zk7.h.set(zk7Var, null);
         }
-        if (obj != null && yk7.class == obj.getClass()) {
-            yk7 yk7Var = (yk7) obj;
-            if (this.a == yk7Var.a && this.b == yk7Var.b && this.c == yk7Var.c && this.d == yk7Var.d && this.e == yk7Var.e) {
-                return true;
-            }
-        }
-        return false;
+        return E;
     }
 
-    public final int hashCode() {
-        return of4.h(this.e) + ((of4.h(this.d) + ((of4.h(this.c) + ((of4.h(this.b) + ((of4.h(this.a) + 527) * 31)) * 31)) * 31)) * 31);
+    @Override // pb1
+    public final void e(Object obj) {
+        this.a.e(obj);
     }
 
-    public final String toString() {
-        return "Motion photo metadata: photoStartPosition=" + this.a + ", photoSize=" + this.b + ", photoPresentationTimestampUs=" + this.c + ", videoStartPosition=" + this.d + ", videoSize=" + this.e;
+    @Override // iw2
+    public final uw2 getContext() {
+        return this.a.e;
     }
 
-    @Override // gj7
-    public final void b(cx6 cx6Var) {
+    @Override // iw2
+    public final void resumeWith(Object obj) {
+        this.a.resumeWith(obj);
     }
 }

@@ -1,67 +1,58 @@
 // default package
 
-import j$.util.Objects;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class qk1 implements ok1 {
-    public final long a;
-    public final long b;
-    public final boolean c;
-    public final k26 d;
+public class qk1 extends vk1 {
+    public final /* synthetic */ byte a = 0;
+    public final Object b;
 
-    public qk1(long j, long j2, boolean z, k26 k26Var) {
-        a7i.f(j == -9223372036854775807L || j2 == -9223372036854775807L || j <= j2);
-        this.a = j;
-        this.b = j2;
-        this.c = z;
-        this.d = k26Var;
+    public qk1(String str) {
+        char[] charArray = str.toString().toCharArray();
+        this.b = charArray;
+        Arrays.sort(charArray);
     }
 
-    @Override // gj7
-    public final qq4 a() {
-        return null;
-    }
-
-    @Override // gj7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // vk1
+    public final boolean b(char c) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return Arrays.binarySearch((char[]) obj, c) >= 0;
+            default:
+                return !((vk1) obj).b(c);
         }
-        if (obj == null || qk1.class != obj.getClass()) {
-            return false;
-        }
-        qk1 qk1Var = (qk1) obj;
-        return this.a == qk1Var.a && this.b == qk1Var.b && this.c == qk1Var.c && Objects.equals(this.d, qk1Var.d);
     }
 
-    public final int hashCode() {
-        int h = (((of4.h(this.b) + ((of4.h(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
-        k26 k26Var = this.d;
-        return h + (k26Var != null ? k26Var.hashCode() : 0);
+    @Override // vk1
+    public final vk1 c() {
+        switch (this.a) {
+            case 1:
+                return (vk1) this.b;
+            default:
+                return super.c();
+        }
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("Chapter: startTimeMs=");
-        long j = this.a;
-        sb.append(j == -9223372036854775807L ? "UNSET" : Long.valueOf(j));
-        long j2 = this.b;
-        String str = "";
-        sb.append(j2 == -9223372036854775807L ? "" : zo6.n(j2, ", endTimeMs="));
-        sb.append(this.c ? ", hidden" : "");
-        k26 k26Var = this.d;
-        if (k26Var != null) {
-            str = ", title=" + k26Var;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                StringBuilder sb = new StringBuilder("CharMatcher.anyOf(\"");
+                for (char c : (char[]) obj) {
+                    sb.append(vk1.d(c));
+                }
+                sb.append("\")");
+                return sb.toString();
+            default:
+                return ((vk1) obj) + ".negate()";
         }
-        sb.append(str);
-        return sb.toString();
     }
 
-    @Override // gj7
-    public final void b(cx6 cx6Var) {
+    public qk1(vk1 vk1Var) {
+        this.b = vk1Var;
     }
 }

@@ -25,9 +25,9 @@ import org.telegram.messenger.video.VideoPlayerHolderBase;
 import org.telegram.tgnet.TLObject;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public class ArticleViewer$WindowView extends FrameLayout implements tue {
+public class ArticleViewer$WindowView extends FrameLayout implements xue {
     public int H;
     public int I;
     public int J;
@@ -132,8 +132,8 @@ public class ArticleViewer$WindowView extends FrameLayout implements tue {
                     } else {
                         animatorSet.playTogether(ObjectAnimator.ofFloat(lVar.k0, (Property<a, Float>) property, 0.0f), ObjectAnimator.ofFloat(this, l.i1, 0.0f));
                     }
-                    animatorSet.setDuration(Math.max((int) ((420.0f / view.getMeasuredWidth()) * x), ws7.Y3));
-                    animatorSet.setInterpolator(t43.h);
+                    animatorSet.setDuration(Math.max((int) ((420.0f / view.getMeasuredWidth()) * x), jq7.Y3));
+                    animatorSet.setInterpolator(q33.h);
                     animatorSet.addListener(new c(this, z2));
                     animatorSet.start();
                     lVar.Y0 = true;
@@ -156,8 +156,8 @@ public class ArticleViewer$WindowView extends FrameLayout implements tue {
                     velocityTracker4.recycle();
                     this.s = null;
                 }
-                ate ateVar = lVar.T0;
-                if (ateVar != null && !ateVar.w()) {
+                fte fteVar = lVar.T0;
+                if (fteVar != null && !fteVar.w()) {
                     lVar.T0.e(false);
                 }
             }
@@ -168,18 +168,18 @@ public class ArticleViewer$WindowView extends FrameLayout implements tue {
         return false;
     }
 
-    @Override // tue
+    @Override // xue
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ave.yl));
-        hashSet.add(Integer.valueOf(ave.X5));
-        hashSet.add(Integer.valueOf(ave.A6));
-        hashSet.add(Integer.valueOf(ave.s6));
-        hashSet.add(Integer.valueOf(ave.D6));
-        hashSet.add(Integer.valueOf(ave.E6));
-        hashSet.add(Integer.valueOf(ave.e6));
-        hashSet.add(Integer.valueOf(ave.X6));
-        hashSet.add(Integer.valueOf(ave.G6));
-        hashSet.add(Integer.valueOf(ave.Fd));
+        hashSet.add(Integer.valueOf(eve.yl));
+        hashSet.add(Integer.valueOf(eve.X5));
+        hashSet.add(Integer.valueOf(eve.A6));
+        hashSet.add(Integer.valueOf(eve.s6));
+        hashSet.add(Integer.valueOf(eve.D6));
+        hashSet.add(Integer.valueOf(eve.E6));
+        hashSet.add(Integer.valueOf(eve.e6));
+        hashSet.add(Integer.valueOf(eve.X6));
+        hashSet.add(Integer.valueOf(eve.G6));
+        hashSet.add(Integer.valueOf(eve.Fd));
     }
 
     public final void b(MotionEvent motionEvent) {
@@ -288,7 +288,7 @@ public class ArticleViewer$WindowView extends FrameLayout implements tue {
             motionEvent.offsetLocation(-lVar.k0.getX(), -lVar.k0.getY());
             return lVar.V0.h(motionEvent);
         }
-        lte m = lVar.T0.m(getContext());
+        pte m = lVar.T0.m(getContext());
         MotionEvent obtain = MotionEvent.obtain(motionEvent);
         obtain.offsetLocation(-lVar.k0.getX(), -lVar.k0.getY());
         if (!lVar.T0.w() || !lVar.T0.m(getContext()).onTouchEvent(obtain)) {
@@ -502,9 +502,9 @@ public class ArticleViewer$WindowView extends FrameLayout implements tue {
         lVar.p0.setAlpha(i);
         lVar.B0.setAlpha(i);
         this.x = f;
-        s56 s56Var = lVar.Z0;
-        if (s56Var != null) {
-            s56Var.b(lVar.Z && f == 1.0f && this.w == 0.0f);
+        n36 n36Var = lVar.Z0;
+        if (n36Var != null) {
+            n36Var.b(lVar.Z && f == 1.0f && this.w == 0.0f);
         }
         invalidate();
     }
@@ -512,18 +512,18 @@ public class ArticleViewer$WindowView extends FrameLayout implements tue {
     public void setInnerTranslationX(float f) {
         this.w = f;
         l lVar = this.L;
-        s56 s56Var = lVar.Z0;
-        if (s56Var != null) {
-            s56Var.b(lVar.Z && this.x == 1.0f && f == 0.0f);
+        n36 n36Var = lVar.Z0;
+        if (n36Var != null) {
+            n36Var.b(lVar.Z && this.x == 1.0f && f == 0.0f);
         }
         invalidate();
     }
 
-    @Override // tue
+    @Override // xue
     public final void updateColors() {
         mx mxVar;
-        xy0 xy0Var;
-        wy0 wy0Var;
+        sy0 sy0Var;
+        ry0 ry0Var;
         Paint paint;
         k kVar;
         k kVar2;
@@ -534,7 +534,7 @@ public class ArticleViewer$WindowView extends FrameLayout implements tue {
         l lVar = this.L;
         wx wxVar = lVar.O;
         try {
-            int v0 = ave.v0(null, ave.yl, false);
+            int v0 = eve.v0(null, eve.yl, false);
             k[] kVarArr2 = lVar.y0;
             if (kVarArr2 != null) {
                 int i2 = 0;
@@ -562,20 +562,20 @@ public class ArticleViewer$WindowView extends FrameLayout implements tue {
             }
             gv gvVar = lVar.l0;
             if (gvVar != null) {
-                gvVar.setMenuColors((kVarArr2 == null || (kVar2 = kVarArr2[0]) == null || !oia.q0) ? v0 : kVar2.getBackgroundColor());
+                gvVar.setMenuColors((kVarArr2 == null || (kVar2 = kVarArr2[0]) == null || !yda.q0) ? v0 : kVar2.getBackgroundColor());
                 gv gvVar2 = lVar.l0;
                 k[] kVarArr3 = lVar.y0;
-                gvVar2.d((kVarArr3 == null || (kVar = kVarArr3[0]) == null || !oia.q0) ? v0 : kVar.getActionBarColor(), false);
+                gvVar2.d((kVarArr3 == null || (kVar = kVarArr3[0]) == null || !yda.q0) ? v0 : kVar.getActionBarColor(), false);
             }
             Paint paint2 = lVar.p0;
             if (paint2 != null) {
                 paint2.setColor(v0);
             }
             if (lVar.D0 && (paint = lVar.C0) != null) {
-                paint.setColor(wxVar == null ? ave.v0(null, ave.U6, true) : ave.v0(null, ave.U6, false));
+                paint.setColor(wxVar == null ? eve.v0(null, eve.U6, true) : eve.v0(null, eve.U6, false));
             }
-            if (wxVar != null && (xy0Var = wxVar.e) != null && (wy0Var = xy0Var.b) != null) {
-                pm.r3(wy0Var, wxVar.f());
+            if (wxVar != null && (sy0Var = wxVar.e) != null && (ry0Var = sy0Var.b) != null) {
+                pm.r3(ry0Var, wxVar.g());
             }
             if (lVar.p0 != null && l.v1 != null) {
                 l.e0(lVar);
@@ -605,7 +605,7 @@ public class ArticleViewer$WindowView extends FrameLayout implements tue {
                 articleViewer$WindowView.invalidate();
             }
         } catch (Exception e) {
-            qe4.g(e, true);
+            xc4.g(e, true);
         }
     }
 }

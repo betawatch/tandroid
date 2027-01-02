@@ -1,27 +1,32 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class qoa {
-    public static final qoa a;
-    public static final qoa b;
-    public static final /* synthetic */ qoa[] c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class qoa implements iw2, ex2 {
+    public final iw2 a;
+    public final uw2 b;
 
-    static {
-        qoa qoaVar = new qoa("ICON", 0);
-        a = qoaVar;
-        qoa qoaVar2 = new qoa("TEXT", 1);
-        b = qoaVar2;
-        c = new qoa[]{qoaVar, qoaVar2};
+    public qoa(iw2 iw2Var, uw2 uw2Var) {
+        this.a = iw2Var;
+        this.b = uw2Var;
     }
 
-    public static qoa valueOf(String str) {
-        return (qoa) Enum.valueOf(qoa.class, str);
+    @Override // ex2
+    public final ex2 getCallerFrame() {
+        iw2 iw2Var = this.a;
+        if (iw2Var instanceof ex2) {
+            return (ex2) iw2Var;
+        }
+        return null;
     }
 
-    public static qoa[] values() {
-        return (qoa[]) c.clone();
+    @Override // iw2
+    public final uw2 getContext() {
+        return this.b;
+    }
+
+    @Override // iw2
+    public final void resumeWith(Object obj) {
+        this.a.resumeWith(obj);
     }
 }

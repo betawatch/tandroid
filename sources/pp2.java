@@ -1,127 +1,69 @@
 // default package
 
-import j$.util.Objects;
-import java.util.AbstractSet;
-import java.util.Iterator;
-import java.util.Map;
+import java.util.Collections;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class pp2 extends AbstractSet {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sp2 b;
+public final class pp2 {
+    public String a = null;
+    public final HashSet b;
+    public final HashSet c;
+    public byte d;
+    public boolean e;
+    public eq2 f;
+    public final HashSet g;
 
-    public /* synthetic */ pp2(sp2 sp2Var, byte b) {
-        this.a = b;
-        this.b = sp2Var;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        byte b = this.a;
-        sp2 sp2Var = this.b;
-        switch (b) {
-            case 0:
-                sp2Var.clear();
-                break;
-            default:
-                sp2Var.clear();
-                break;
+    public pp2(Class cls, Class... clsArr) {
+        HashSet hashSet = new HashSet();
+        this.b = hashSet;
+        this.c = new HashSet();
+        this.d = (byte) 0;
+        this.e = false;
+        this.g = new HashSet();
+        hashSet.add(y19.a(cls));
+        for (Class cls2 : clsArr) {
+            g7i.a(cls2, "Null interface");
+            this.b.add(y19.a(cls2));
         }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        byte b = this.a;
-        sp2 sp2Var = this.b;
-        switch (b) {
-            case 0:
-                Map d = sp2Var.d();
-                if (d != null) {
-                    return d.entrySet().contains(obj);
-                }
-                if (obj instanceof Map.Entry) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    int f = sp2Var.f(entry.getKey());
-                    if (f != -1 && Objects.equals(sp2Var.l(f), entry.getValue())) {
-                        return true;
-                    }
-                }
-                return false;
-            default:
-                return sp2Var.containsKey(obj);
+    public final void a(hf3 hf3Var) {
+        if (this.b.contains(hf3Var.a)) {
+            ld6.l("Components are not allowed to depend on interfaces they themselves provide.");
+        } else {
+            this.c.add(hf3Var);
         }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        byte b = this.a;
-        sp2 sp2Var = this.b;
-        switch (b) {
-            case 0:
-                Map d = sp2Var.d();
-                return d != null ? d.entrySet().iterator() : new op2(sp2Var, (byte) 1);
-            default:
-                Map d2 = sp2Var.d();
-                return d2 != null ? d2.keySet().iterator() : new op2(sp2Var, (byte) 0);
+    public final qp2 b() {
+        if (!(this.f != null)) {
+            fce.b("Missing required property: factory.");
+            return null;
+        }
+        return new qp2(this.a, new HashSet(this.b), new HashSet(this.c), this.d, this.e ? 1 : 0, this.f, this.g);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void c(int i) {
+        if (this.d == 0) {
+            this.d = i;
+        } else {
+            fce.b("Instantiation type has already been set.");
         }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        byte b = this.a;
-        sp2 sp2Var = this.b;
-        switch (b) {
-            case 0:
-                Map d = sp2Var.d();
-                if (d == null) {
-                    if (obj instanceof Map.Entry) {
-                        Map.Entry entry = (Map.Entry) obj;
-                        if (!sp2Var.i()) {
-                            int e = sp2Var.e();
-                            Object key = entry.getKey();
-                            Object value = entry.getValue();
-                            Object obj2 = sp2Var.b;
-                            Objects.requireNonNull(obj2);
-                            int[] iArr = sp2Var.c;
-                            Objects.requireNonNull(iArr);
-                            Object[] objArr = sp2Var.d;
-                            Objects.requireNonNull(objArr);
-                            Object[] objArr2 = sp2Var.e;
-                            Objects.requireNonNull(objArr2);
-                            int c = uoh.c(key, value, e, obj2, iArr, objArr, objArr2);
-                            if (c != -1) {
-                                sp2Var.h(c, e);
-                                sp2Var.h--;
-                                sp2Var.f += 32;
-                                break;
-                            }
-                        }
-                    }
-                } else {
-                    break;
-                }
-                break;
-            default:
-                Map d2 = sp2Var.d();
-                if (d2 == null) {
-                    if (sp2Var.j(obj) != sp2.w) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-                break;
+    public pp2(y19 y19Var, y19... y19VarArr) {
+        HashSet hashSet = new HashSet();
+        this.b = hashSet;
+        this.c = new HashSet();
+        this.d = (byte) 0;
+        this.e = false;
+        this.g = new HashSet();
+        hashSet.add(y19Var);
+        for (y19 y19Var2 : y19VarArr) {
+            g7i.a(y19Var2, "Null interface");
         }
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        byte b = this.a;
-        sp2 sp2Var = this.b;
-        switch (b) {
-        }
-        return sp2Var.size();
+        Collections.addAll(this.b, y19VarArr);
     }
 }

@@ -2,11 +2,11 @@
 
 import android.os.Looper;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class lt extends hci {
+public final class lt extends rdi {
     public static volatile lt b;
-    public final be3 a = new be3();
+    public final xc3 a = new xc3();
 
     public static lt a() {
         if (b != null) {
@@ -21,14 +21,14 @@ public final class lt extends hci {
     }
 
     public final void b(Runnable runnable) {
-        be3 be3Var = this.a;
-        if (be3Var.c == null) {
-            synchronized (be3Var.a) {
-                if (be3Var.c == null) {
-                    be3Var.c = be3.a(Looper.getMainLooper());
+        xc3 xc3Var = this.a;
+        if (xc3Var.c == null) {
+            synchronized (xc3Var.a) {
+                if (xc3Var.c == null) {
+                    xc3Var.c = xc3.a(Looper.getMainLooper());
                 }
             }
         }
-        be3Var.c.post(runnable);
+        xc3Var.c.post(runnable);
     }
 }

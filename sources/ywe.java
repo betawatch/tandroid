@@ -1,71 +1,53 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ywe extends AnimatorListenerAdapter {
+public final class ywe extends FrameLayout {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kxe b;
+    public final RectF b;
+    public final d8a c;
+    public final /* synthetic */ oxe d;
 
-    public /* synthetic */ ywe(kxe kxeVar, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ywe(oxe oxeVar, Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = kxeVar;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        kxe kxeVar = this.b;
         switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                kxeVar.C0.invalidate();
-                kxeVar.B0[1].setVisibility(8);
-                kxeVar.h2 = null;
-                break;
             case 1:
-                kxeVar.O0[kxeVar.b1 == null ? (char) 2 : (char) 0].setVisibility(4);
-                break;
-            case 2:
-                if (kxeVar.b1 == null) {
-                    kxeVar.O0[0].setVisibility(4);
-                    break;
-                }
-                break;
-            case 3:
-                kxeVar.G0 = null;
-                break;
-            case 4:
-                if (kxeVar.I0.getTag() == null) {
-                    kxeVar.I0.setVisibility(4);
-                }
-                kxeVar.M0 = null;
-                break;
-            case 5:
-                if (kxeVar.J0.getTag() == null) {
-                    kxeVar.J0.setVisibility(4);
-                }
-                kxeVar.N0 = null;
-                break;
-            case 6:
-                ei1 ei1Var = kxeVar.m2;
-                if (ei1Var != null) {
-                    if (ei1Var.getParent() != null) {
-                        ((ViewGroup) kxeVar.m2.getParent()).removeView(kxeVar.m2);
-                    }
-                    kxeVar.m2 = null;
-                }
-                kxeVar.o2 = null;
-                super.onAnimationEnd(animator);
+                this.d = oxeVar;
+                super(context);
+                this.b = new RectF();
+                this.c = new d8a(oxeVar.a);
                 break;
             default:
-                if (!kxeVar.u1.a()) {
-                    kxeVar.W1.setVisibility(8);
-                    break;
-                }
+                this.d = oxeVar;
+                this.b = new RectF();
+                this.c = new d8a(oxeVar.a);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.a;
+        d8a d8aVar = this.c;
+        oxe oxeVar = this.d;
+        RectF rectF = this.b;
+        switch (b) {
+            case 0:
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                eve.H1(oxeVar.I0, oxeVar.C0, d8aVar);
+                canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, d8aVar.b(1.0f, 1));
+                break;
+            default:
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                eve.H1(oxeVar.J0, oxeVar.C0, d8aVar);
+                canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, d8aVar.b(1.0f, 1));
                 break;
         }
     }

@@ -1,27 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class a7a extends zef {
-    public static final /* synthetic */ int b = 0;
+public final class a7a implements x21 {
+    public final /* synthetic */ w31 a;
+    public final /* synthetic */ c7a b;
 
-    static {
-        zef.h(new a7a());
+    public a7a(c7a c7aVar, w31 w31Var) {
+        this.b = c7aVar;
+        this.a = w31Var;
     }
 
-    @Override // zef
-    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
-        b7a b7aVar = (b7a) view;
-        b7aVar.setUser((s8d) affVar.H);
-        b7aVar.c(affVar.e, false);
-        b7aVar.setDivider(z);
+    @Override // x21
+    public final void a() {
+        this.b.H.add(this.a);
     }
 
-    @Override // zef
-    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
-        return new b7a(context, true, false, wueVar, false);
+    @Override // x21
+    public final void b() {
+        this.b.H.remove(this.a);
+    }
+
+    @Override // x21
+    public final void c() {
+    }
+
+    @Override // x21
+    public final void d(w31 w31Var) {
     }
 }

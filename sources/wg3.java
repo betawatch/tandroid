@@ -1,57 +1,57 @@
 // default package
 
-import android.content.Context;
-import android.graphics.RectF;
 import android.os.Bundle;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.ProfileActivity;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class wg3 extends s7b {
-    public final /* synthetic */ e17 M;
+public final /* synthetic */ class wg3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xi3 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wg3(Context context, long j, e17 e17Var) {
-        super(context);
-        this.M = e17Var;
-        this.a = new RectF();
-        this.f = 0.0f;
-        wo woVar = new wo(false, true, true);
-        this.r = woVar;
-        wo woVar2 = new wo(false, true, false);
-        this.s = woVar2;
-        woVar.setCallback(this);
-        woVar2.setCallback(this);
-        this.n = Long.valueOf(j);
-        nd0 nd0Var = new nd0((wue) null);
-        nd0Var.p = 1.5f;
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.h = imageReceiver;
-        imageReceiver.n0(this);
-        if (j == Long.MAX_VALUE) {
-            this.w = rf6.M0(2131752590, null);
-            nd0Var.f(14);
-            imageReceiver.S(null, nd0Var, null);
-        } else {
-            String G = nth.G(imageReceiver, nd0Var, gg7.w1(zhf.w0).f2(j));
-            this.w = G;
-            this.w = wx3.m(G, null, false, null, 0);
-        }
+    public /* synthetic */ wg3(xi3 xi3Var, byte b) {
+        this.a = b;
+        this.b = xi3Var;
     }
 
-    @Override // s7b
-    public final void b() {
-        e17 e17Var = this.M;
-        h81 h81Var = (h81) e17Var.c;
-        h81Var.d0.dismiss();
-        Bundle bundle = new Bundle();
-        long j = ((a81) e17Var.b).a;
-        if (j > 0) {
-            bundle.putLong("user_id", j);
-        } else {
-            bundle.putLong("chat_id", -j);
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        int i2;
+        byte b = this.a;
+        xi3 xi3Var = this.b;
+        switch (b) {
+            case 0:
+                dk3 dk3Var = xi3Var.S0;
+                if (!dk3Var.P || !dk3Var.C3().H()) {
+                    dk3Var.Z4(true, true);
+                    break;
+                } else {
+                    dk3Var.I0.h();
+                    break;
+                }
+                break;
+            case 1:
+                xi3Var.S0.I0.j(0L);
+                break;
+            case 2:
+                Bundle bundle = new Bundle();
+                dk3 dk3Var2 = xi3Var.S0;
+                i = ((e) dk3Var2).currentAccount;
+                bundle.putLong("dialog_id", yhf.h(i).e());
+                bundle.putInt(TeXSymbolParser.TYPE_ATTR, 1);
+                bundle.putInt("start_from", 9);
+                dk3Var2.presentFragment(new do6(bundle, null));
+                break;
+            default:
+                Bundle bundle2 = new Bundle();
+                dk3 dk3Var3 = xi3Var.S0;
+                i2 = ((e) dk3Var3).currentAccount;
+                bundle2.putLong("dialog_id", yhf.h(i2).e());
+                bundle2.putInt(TeXSymbolParser.TYPE_ATTR, 1);
+                dk3Var3.presentFragment(new do6(bundle2, null));
+                break;
         }
-        h81Var.presentFragment(new ProfileActivity(bundle, null));
     }
 }

@@ -1,33 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class x01 {
-    public final /* synthetic */ byte a = 1;
+    public final String a;
     public int b;
-    public long c;
-    public int d;
+    public int c;
+    public n01 d;
+    public n01 e;
+    public int f;
+    public long g;
+    public boolean h;
+    public byte[] i;
+    public int j;
 
-    public x01(long j, int i, int i2) {
-        this.c = j;
+    public x01(String str, int i, int i2) {
+        this.a = str;
         this.b = i;
-        this.d = i2;
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                StringBuilder sb = new StringBuilder("part{");
-                sb.append(this.c);
-                sb.append(", ch=");
-                sb.append(this.b);
-                sb.append(", q=");
-                return loa.l(sb, this.d, "}");
-            default:
-                return super.toString();
-        }
-    }
-
-    public /* synthetic */ x01() {
+        this.c = i2;
     }
 }

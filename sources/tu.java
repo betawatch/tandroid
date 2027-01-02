@@ -3,7 +3,7 @@
 import org.telegram.ui.l;
 import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class tu implements Runnable {
     public final /* synthetic */ byte a;
@@ -26,9 +26,9 @@ public final /* synthetic */ class tu implements Runnable {
                 ((l) obj).l0.Q.c(true, f);
                 break;
             case 1:
-                t21 t21Var = (t21) obj;
-                if (t21Var.a.getTranslationX() == f) {
-                    t21Var.H.b();
+                o21 o21Var = (o21) obj;
+                if (o21Var.a.getTranslationX() == f) {
+                    o21Var.H.b();
                     break;
                 }
                 break;
@@ -36,41 +36,41 @@ public final /* synthetic */ class tu implements Runnable {
                 ((HttpGetFileTask) obj).lambda$doInBackground$0(f);
                 break;
             case 3:
-                ((xm7) ((ej4) obj).b).d.k(f);
+                ((ik7) ((ya3) obj).b).d.m(f);
                 break;
             case 4:
-                ft8 ft8Var = (ft8) obj;
-                itf itfVar = ft8Var.c;
-                int i = itfVar.x;
+                cq8 cq8Var = (cq8) obj;
+                gtf gtfVar = cq8Var.c;
+                int i = gtfVar.x;
                 if (f > 0.0f) {
                     if (i < 2) {
-                        itfVar.c(i + 1, true);
+                        gtfVar.c(i + 1, true);
                     }
                 } else if (i > 0) {
-                    itfVar.c(i - 1, true);
+                    gtfVar.c(i - 1, true);
                 }
-                ft8Var.b = false;
+                cq8Var.b = false;
                 break;
             case 5:
-                ev9 ev9Var = ((xu9) obj).a;
-                if (ev9Var.w0 != f) {
-                    ev9Var.w0 = f;
-                    ev9Var.r();
-                    ev9Var.f.requestLayout();
+                vq9 vq9Var = ((oq9) obj).a;
+                if (vq9Var.w0 != f) {
+                    vq9Var.w0 = f;
+                    vq9Var.r();
+                    vq9Var.f.requestLayout();
                     break;
                 }
                 break;
             case 6:
-                qv9 qv9Var = (qv9) obj;
-                qv9Var.i = f;
-                e84 e84Var = qv9Var.f;
-                if (e84Var != null) {
-                    e84Var.R(f);
+                ir9 ir9Var = (ir9) obj;
+                ir9Var.i = f;
+                m64 m64Var = ir9Var.f;
+                if (m64Var != null) {
+                    m64Var.R(f);
                     break;
                 }
                 break;
             default:
-                ((mpa) ((hh2) obj).c).d.k(f);
+                ((pka) ((mg2) obj).c).d.m(f);
                 break;
         }
     }

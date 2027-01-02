@@ -1,156 +1,218 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.opengl.GLES20;
+import android.opengl.GLSurfaceView;
+import android.opengl.GLUtils;
+import android.opengl.Matrix;
+import javax.microedition.khronos.egl.EGLConfig;
+import javax.microedition.khronos.opengles.GL10;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class rt4 {
-    public final m8f a;
-    public n8f d;
-    public rd3 e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public qq4 l;
-    public qq4 m;
-    public boolean n;
-    public final h8f b = new h8f();
-    public final h48 c = new h48();
-    public final h48 j = new h48(1);
-    public final h48 k = new h48();
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class rt4 implements GLSurfaceView.Renderer {
+    public final boolean D;
+    public final byte E;
+    public boolean F;
+    public float G;
+    public int a;
+    public int b;
+    public ym5 c;
+    public float l;
+    public final Context q;
+    public Bitmap r;
+    public float s;
+    public float t;
+    public float u;
+    public float v;
+    public boolean w;
+    public int x;
+    public int y;
+    public float d = 0.0f;
+    public float e = 0.0f;
+    public volatile float f = 0.0f;
+    public volatile float g = 0.0f;
+    public volatile float h = 1.0f;
+    public float i = 0.0f;
+    public volatile float j = 0.0f;
+    public float k = 0.0f;
+    public final float[] m = new float[16];
+    public final float[] n = new float[16];
+    public final float[] o = new float[16];
+    public final float[] p = new float[16];
+    public int z = eve.Ek;
+    public int A = eve.Fk;
+    public final int B = eve.Ok;
+    public final int C = eve.Pk;
 
-    public rt4(m8f m8fVar, n8f n8fVar, rd3 rd3Var, qq4 qq4Var) {
-        this.a = m8fVar;
-        this.d = n8fVar;
-        this.e = rd3Var;
-        this.m = qq4Var;
-        if (vcg.e(qq4Var.t)) {
-            this.l = qq4Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public rt4(Context context, int i, int i2) {
+        this.l = 0.0f;
+        this.q = context;
+        this.D = i;
+        this.E = i2;
+        if (i2 == 2) {
+            this.l = 1.0f;
         }
-        this.d = n8fVar;
-        this.e = rd3Var;
-        if (this.l == null) {
-            m8fVar.g(this.m);
-        }
-        e();
+        b();
     }
 
-    public final int a() {
-        int i = !this.n ? this.d.g[this.f] : this.b.j[this.f] ? 1 : 0;
-        return b() != null ? i | TLObject.FLAG_30 : i;
-    }
-
-    public final g8f b() {
-        if (this.n) {
-            h8f h8fVar = this.b;
-            rd3 rd3Var = h8fVar.a;
-            String str = pjf.a;
-            int i = rd3Var.a;
-            g8f g8fVar = h8fVar.m;
-            if (g8fVar == null) {
-                g8f[] g8fVarArr = this.d.a.n;
-                g8fVar = g8fVarArr == null ? null : g8fVarArr[i];
-            }
-            if (g8fVar != null && g8fVar.a) {
-                return g8fVar;
-            }
-        }
-        return null;
-    }
-
-    public final boolean c() {
-        this.f++;
-        if (!this.n) {
-            return false;
-        }
-        int i = this.g + 1;
-        this.g = i;
-        int[] iArr = this.b.g;
-        int i2 = this.h;
-        if (i != iArr[i2]) {
-            return true;
-        }
-        this.h = i2 + 1;
-        this.g = 0;
-        return false;
-    }
-
-    public final int d(int i, int i2) {
-        h48 h48Var;
-        g8f b = b();
-        if (b == null) {
+    public static int a(int i, String str) {
+        int[] iArr = new int[1];
+        int glCreateShader = GLES20.glCreateShader(i);
+        if (glCreateShader == 0) {
             return 0;
         }
-        int i3 = b.d;
-        h8f h8fVar = this.b;
-        if (i3 != 0) {
-            h48Var = h8fVar.n;
-        } else {
-            byte[] bArr = b.e;
-            String str = pjf.a;
-            int length = bArr.length;
-            h48 h48Var2 = this.k;
-            h48Var2.L(length, bArr);
-            i3 = bArr.length;
-            h48Var = h48Var2;
+        GLES20.glShaderSource(glCreateShader, str);
+        GLES20.glCompileShader(glCreateShader);
+        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+        if (iArr[0] != 0) {
+            return glCreateShader;
         }
-        boolean z = h8fVar.k && h8fVar.l[this.f];
-        boolean z2 = z || i2 != 0;
-        h48 h48Var3 = this.j;
-        h48Var3.a[0] = (byte) ((z2 ? 128 : 0) | i3);
-        h48Var3.N(0);
-        m8f m8fVar = this.a;
-        m8fVar.b(h48Var3, 1, 1);
-        m8fVar.b(h48Var, i3, 1);
-        if (!z2) {
-            return i3 + 1;
-        }
-        h48 h48Var4 = this.c;
-        if (!z) {
-            h48Var4.K(8);
-            byte[] bArr2 = h48Var4.a;
-            bArr2[0] = 0;
-            bArr2[1] = 1;
-            bArr2[2] = 0;
-            bArr2[3] = (byte) (i2 & ws7.d4);
-            bArr2[4] = (byte) ((i >> 24) & ws7.d4);
-            bArr2[5] = (byte) ((i >> 16) & ws7.d4);
-            bArr2[6] = (byte) ((i >> 8) & ws7.d4);
-            bArr2[7] = (byte) (i & ws7.d4);
-            m8fVar.b(h48Var4, 8, 1);
-            return i3 + 9;
-        }
-        h48 h48Var5 = h8fVar.n;
-        int H = h48Var5.H();
-        h48Var5.O(-2);
-        int i4 = (H * 6) + 2;
-        if (i2 != 0) {
-            h48Var4.K(i4);
-            byte[] bArr3 = h48Var4.a;
-            h48Var5.k(0, i4, bArr3);
-            int i5 = (((bArr3[2] & 255) << 8) | (bArr3[3] & 255)) + i2;
-            bArr3[2] = (byte) ((i5 >> 8) & ws7.d4);
-            bArr3[3] = (byte) (i5 & ws7.d4);
-        } else {
-            h48Var4 = h48Var5;
-        }
-        m8fVar.b(h48Var4, i4, 1);
-        return i3 + 1 + i4;
+        throw new RuntimeException("Could not compile program: " + GLES20.glGetShaderInfoLog(glCreateShader) + " " + str);
     }
 
-    public final void e() {
-        h8f h8fVar = this.b;
-        h8fVar.d = 0;
-        h8fVar.p = 0L;
-        h8fVar.q = false;
-        h8fVar.k = false;
-        h8fVar.o = false;
-        h8fVar.m = null;
-        this.f = 0;
-        this.h = 0;
-        this.g = 0;
-        this.i = 0;
-        this.n = false;
+    public final void b() {
+        int i = eve.b5;
+        boolean z = false;
+        this.w = im2.h(eve.v0(null, i, false)) < 0.5d;
+        this.x = im2.f(this.l, eve.v0(null, this.z, false), eve.v0(null, this.B, false));
+        this.y = im2.f(this.l, eve.v0(null, this.A, false), eve.v0(null, this.C, false));
+        if (this.D && im2.h(eve.v0(null, i, false)) < 0.5d) {
+            z = true;
+        }
+        this.F = z;
+    }
+
+    @Override // android.opengl.GLSurfaceView.Renderer
+    public final void onDrawFrame(GL10 gl10) {
+        GLES20.glClear(16640);
+        GLES20.glEnable(2929);
+        Matrix.setLookAtM(this.o, 0, 0.0f, this.E == 4 ? 40.0f : 0.0f, 100.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
+        Matrix.setIdentityM(this.p, 0);
+        Matrix.translateM(this.p, 0, 0.0f, this.e, 0.0f);
+        Matrix.rotateM(this.p, 0, (-this.i) - this.j, 1.0f, 0.0f, 0.0f);
+        Matrix.rotateM(this.p, 0, (-this.d) - this.f, 0.0f, 1.0f, 0.0f);
+        Matrix.multiplyMM(this.m, 0, this.o, 0, this.p, 0);
+        float[] fArr = this.m;
+        Matrix.multiplyMM(fArr, 0, this.n, 0, fArr, 0);
+        ym5 ym5Var = this.c;
+        if (ym5Var != null) {
+            ym5Var.b = (float) Math.toRadians(this.d + this.f);
+            this.c.c = (float) Math.toRadians(this.i + this.j);
+            this.c.d = (float) Math.toRadians(this.g);
+            this.c.e = this.h;
+            ym5 ym5Var2 = this.c;
+            ym5Var2.getClass();
+            ym5Var2.J = this.w;
+            ym5Var2.E = this.x;
+            ym5Var2.F = this.y;
+            float[] fArr2 = this.m;
+            float[] fArr3 = this.p;
+            int i = this.a;
+            int i2 = this.b;
+            float f = this.s;
+            float f2 = this.u;
+            float f3 = this.t;
+            float f4 = this.v;
+            float f5 = this.k;
+            float f6 = this.l;
+            float f7 = this.G;
+            if (ym5Var2.a != null) {
+                float min = Math.min(1.0f, (Math.max(0.0f, Math.min(f7, 0.1f)) / 0.22f) + ym5Var2.z);
+                ym5Var2.z = min;
+                bm3 bm3Var = ym5Var2.a;
+                bm3Var.B = ym5Var2.e;
+                bm3Var.C = (byte) 0;
+                bm3Var.c(i, i2, ym5Var2.b, ym5Var2.c, ym5Var2.d, f7, min * ym5Var2.A, f5, false);
+                return;
+            }
+            if (ym5Var2.Z != null) {
+                GLES20.glBindTexture(3553, ym5Var2.o);
+                GLUtils.texImage2D(3553, 0, ym5Var2.Z, 0);
+                ym5Var2.Z = null;
+            }
+            GLES20.glUniform1i(ym5Var2.l, 0);
+            GLES20.glUniform1f(ym5Var2.s, ym5Var2.x);
+            GLES20.glUniform1f(ym5Var2.t, ym5Var2.z);
+            GLES20.glUniform1f(ym5Var2.v, f5);
+            GLES20.glUniform1f(ym5Var2.w, f6);
+            GLES20.glUniformMatrix4fv(ym5Var2.g, 1, false, fArr2, 0);
+            GLES20.glUniformMatrix4fv(ym5Var2.h, 1, false, fArr3, 0);
+            GLES20.glUniform1f(ym5Var2.K, ym5Var2.B);
+            GLES20.glUniform1f(ym5Var2.L, ym5Var2.C);
+            GLES20.glUniform1f(ym5Var2.M, ym5Var2.D);
+            GLES20.glUniform1f(ym5Var2.P, ym5Var2.G);
+            GLES20.glUniform3f(ym5Var2.N, Color.red(ym5Var2.E) / 255.0f, Color.green(ym5Var2.E) / 255.0f, Color.blue(ym5Var2.E) / 255.0f);
+            GLES20.glUniform3f(ym5Var2.O, Color.red(ym5Var2.F) / 255.0f, Color.green(ym5Var2.F) / 255.0f, Color.blue(ym5Var2.F) / 255.0f);
+            GLES20.glUniform3f(ym5Var2.Q, Color.red(ym5Var2.H) / 255.0f, Color.green(ym5Var2.H) / 255.0f, Color.blue(ym5Var2.H) / 255.0f);
+            GLES20.glUniform3f(ym5Var2.R, Color.red(ym5Var2.I) / 255.0f, Color.green(ym5Var2.I) / 255.0f, Color.blue(ym5Var2.I) / 255.0f);
+            GLES20.glUniform2f(ym5Var2.S, i, i2);
+            GLES20.glUniform4f(ym5Var2.T, f, f2, f3, f4);
+            GLES20.glUniform1i(ym5Var2.W, ym5Var2.J ? 1 : 0);
+            float f8 = ym5Var2.d0 + f7;
+            ym5Var2.d0 = f8;
+            GLES20.glUniform1f(ym5Var2.X, f8);
+            for (int i3 = 0; i3 < ym5Var2.a0; i3++) {
+                int i4 = i3 * 3;
+                GLES20.glBindBuffer(34962, ym5Var2.c0[i4]);
+                GLES20.glVertexAttribPointer(ym5Var2.q, 2, 5126, false, 0, 0);
+                GLES20.glBindBuffer(34962, ym5Var2.c0[i4 + 1]);
+                GLES20.glVertexAttribPointer(ym5Var2.r, 3, 5126, false, 0, 0);
+                GLES20.glBindBuffer(34962, ym5Var2.c0[i4 + 2]);
+                GLES20.glVertexAttribPointer(ym5Var2.p, 3, 5126, false, 0, 0);
+                GLES20.glUniform1i(ym5Var2.U, i3);
+                GLES20.glUniform1i(ym5Var2.V, ym5Var2.b0);
+                GLES20.glDrawArrays(4, 0, ym5Var2.y[i3] / 3);
+            }
+            float f9 = ym5Var2.z;
+            if (f9 < 1.0f) {
+                float f10 = f9 + 0.07272727f;
+                ym5Var2.z = f10;
+                if (f10 > 1.0f) {
+                    ym5Var2.z = 1.0f;
+                }
+            }
+            float f11 = ym5Var2.x + 5.0E-4f;
+            ym5Var2.x = f11;
+            if (f11 > 1.0f) {
+                ym5Var2.x = f11 - 1.0f;
+            }
+        }
+    }
+
+    @Override // android.opengl.GLSurfaceView.Renderer
+    public final void onSurfaceChanged(GL10 gl10, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        GLES20.glViewport(0, 0, i, i2);
+        Matrix.perspectiveM(this.n, 0, this.E == 4 ? 12.0f : 53.13f, i / i2, 1.0f, 200.0f);
+    }
+
+    @Override // android.opengl.GLSurfaceView.Renderer
+    public final void onSurfaceCreated(GL10 gl10, EGLConfig eGLConfig) {
+        GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+        ym5 ym5Var = this.c;
+        if (ym5Var != null) {
+            bm3 bm3Var = ym5Var.a;
+            if (bm3Var != null) {
+                bm3Var.b();
+                ym5Var.a = null;
+            } else {
+                GLES20.glDeleteProgram(ym5Var.f);
+            }
+        }
+        ym5 ym5Var2 = new ym5(this.q, this.E);
+        this.c = ym5Var2;
+        Bitmap bitmap = this.r;
+        if (bitmap != null && ym5Var2.a == null) {
+            ym5Var2.Z = bitmap;
+        }
+        if (this.F) {
+            ym5Var2.B = 1.0f;
+            ym5Var2.C = 0.2f;
+        }
     }
 }

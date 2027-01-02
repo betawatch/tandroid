@@ -2,49 +2,74 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
-import android.view.View;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class vwa extends View {
-    public final Paint a;
-    public final un b;
-    public final un c;
-    public float d;
-    public float e;
+public final class vwa extends vf0 {
+    public vna K;
+    private Path L;
+    public final RectF M;
+    public final Drawable N;
 
-    public vwa(Context context) {
+    public vwa(Context context, Context context2) {
         super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        byte b = 5;
-        jva jvaVar = new jva(this, b);
-        t43 t43Var = t43.h;
-        this.b = new un(jvaVar, 420L, t43Var, 0);
-        this.c = new un(new jva(this, b), 420L, t43Var, 0);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
+        this.L = new Path();
+        this.M = new RectF();
+        this.N = b50.e(context2, R.drawable.large_locked_post);
     }
 
     @Override // android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        float f = this.b.f(false, this.d);
-        float e = this.c.e(this.d > 0.0f);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float f2 = this.e;
-        RectF rectF = pm.P;
-        rectF.set(width - f2, height - f2, width + f2, height + f2);
-        int q1 = ave.q1(0.25f, -1);
-        Paint paint = this.a;
-        paint.setColor(q1);
-        canvas.drawArc(rectF, 135.0f, 270.0f, false, paint);
-        if (e > 0.0f) {
-            paint.setColor(ave.q1(e, -1));
-            canvas.drawArc(rectF, 135.0f, f * 270.0f, false, paint);
+        vwa vwaVar;
+        Canvas canvas2;
+        super.dispatchDraw(canvas);
+        vna vnaVar = this.K;
+        if (vnaVar == null) {
+            vnaVar = vna.e(this);
+            this.K = vnaVar;
         }
+        if (vnaVar != null) {
+            float width = getWidth();
+            float height = getHeight();
+            RectF rectF = this.M;
+            rectF.set(0.0f, 0.0f, width, height);
+            this.L.rewind();
+            this.L.addRoundRect(rectF, pm.M(24.0f), pm.M(24.0f), Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.L);
+            vwaVar = this;
+            canvas2 = canvas;
+            this.K.c(canvas2, vwaVar, getWidth(), getHeight(), 1.0f, false);
+            canvas2.restore();
+        } else {
+            vwaVar = this;
+            canvas2 = canvas;
+        }
+        int width2 = vwaVar.getWidth();
+        Drawable drawable = vwaVar.N;
+        drawable.setBounds((width2 - drawable.getIntrinsicWidth()) / 2, (vwaVar.getHeight() - drawable.getIntrinsicHeight()) / 2, (drawable.getIntrinsicWidth() + vwaVar.getWidth()) / 2, (drawable.getIntrinsicHeight() + vwaVar.getHeight()) / 2);
+        drawable.draw(canvas2);
+    }
+
+    @Override // vf0, android.view.View
+    public final void onAttachedToWindow() {
+        vna vnaVar = this.K;
+        if (vnaVar != null) {
+            vnaVar.a(this);
+        }
+        super.onAttachedToWindow();
+    }
+
+    @Override // vf0, android.view.View
+    public final void onDetachedFromWindow() {
+        vna vnaVar = this.K;
+        if (vnaVar != null) {
+            vnaVar.b(this);
+        }
+        super.onDetachedFromWindow();
     }
 }

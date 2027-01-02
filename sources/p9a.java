@@ -1,38 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class p9a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hba b;
-    public final /* synthetic */ fac c;
-    public final /* synthetic */ boolean d;
+import android.media.session.MediaSession;
+import android.os.Bundle;
 
-    public /* synthetic */ p9a(hba hbaVar, fac facVar, boolean z, byte b) {
-        this.a = b;
-        this.b = hbaVar;
-        this.c = facVar;
-        this.d = z;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class p9a {
+    public static final String b;
+    public static final String c;
+    public final q9a a;
+
+    static {
+        qu6.a("media3.session");
+        String str = ojf.a;
+        b = "0";
+        c = "1";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.d;
-        fac facVar = this.c;
-        hba hbaVar = this.b;
-        switch (b) {
-            case 0:
-                hbaVar.c0(facVar.id);
-                hbaVar.h0(facVar.id, z);
-                break;
-            case 1:
-                hbaVar.c0(facVar.id);
-                hbaVar.h0(facVar.id, z);
-                break;
-            default:
-                hbaVar.f0(facVar, z);
-                break;
+    public p9a(int i, String str, a17 a17Var, Bundle bundle, MediaSession.Token token) {
+        this.a = new q9a(i, str, a17Var, bundle, token);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof p9a) {
+            return this.a.equals(((p9a) obj).a);
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

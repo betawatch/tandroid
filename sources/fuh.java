@@ -1,15 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class fuh {
-    public static Exception a(h1 h1Var, String str, Exception exc) {
-        if (exc instanceof a23) {
-            return new a23(h1Var, str);
+public final class fuh implements vt7 {
+    public static final fuh a = new fuh();
+
+    static {
+        zlg.o(zlg.j(rxg.class, zlg.n(zlg.j(rxg.class, zlg.n(zlg.j(rxg.class, new kwg(3)), 4)), 5)));
+    }
+
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (exc instanceof hy4) {
-            return new hy4(h1Var, str);
-        }
-        throw new zt4();
+        throw null;
     }
 }

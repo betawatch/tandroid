@@ -1,31 +1,48 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public class x9d extends t9d {
-    int flags;
+public abstract class x9d extends TLObject {
+    public boolean by_me;
+    public int expires;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "userStatusLastWeek";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.by_me = TLObject.hasFlag(readInt32, 1);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1410997530);
-        int flag = TLObject.setFlag(this.flags, 1, this.by_me);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
+    public static x9d a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject gadVar;
+        switch (i) {
+            case -496024847:
+                gadVar = new gad();
+                break;
+            case -306628279:
+                gadVar = new ead();
+                break;
+            case 9203775:
+                gadVar = new dad();
+                break;
+            case 129960444:
+                gadVar = new cad();
+                break;
+            case 164646985:
+                gadVar = new y9d();
+                break;
+            case 1410997530:
+                gadVar = new bad();
+                break;
+            case 1703516023:
+                gadVar = new z9d();
+                break;
+            case 2011940674:
+                gadVar = new aad();
+                break;
+            case 2065268168:
+                gadVar = new fad();
+                break;
+            default:
+                gadVar = null;
+                break;
+        }
+        return (x9d) TLObject.TLdeserialize("UserStatus", gadVar, inputSerializedData, i, z);
     }
 }

@@ -1,291 +1,213 @@
 // default package
 
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.BlendMode;
+import android.graphics.BlendModeColorFilter;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.RippleDrawable;
+import android.os.Build;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class nu1 {
-    public z77 a;
-    public int b;
-    public int c;
-    public byte[] e;
-    public boolean f;
-    public boolean h;
-    public String i;
-    public ArrayList j;
-    public p1d k;
-    public toc l;
-    public boolean m;
-    public ArrayList n;
-    public int o;
-    public boolean g = false;
-    public int d = -1;
+public final class nu1 extends FrameLayout implements s84, xue {
+    public final wn0 a;
+    public final wn0 b;
+    public ImageView c;
+    public ImageView d;
+    public qh2 e;
+    public ave f;
+    public float h;
+    public int n;
+    public zm0 r;
 
-    public nu1(int i, int i2, z77 z77Var) {
-        fac facVar;
-        this.a = z77Var;
-        this.b = i;
-        this.c = i2;
-        boolean z = false;
-        if (z77Var != null && (facVar = z77Var.k) != null && facVar.rich_message != null) {
-            z = true;
-        }
-        this.m = z;
-        f();
+    public nu1(Context context) {
+        super(context);
+        q33 q33Var = q33.h;
+        this.a = new wn0(0, this, q33Var, 320L, false);
+        this.b = new wn0(1, this, q33Var, 320L, true);
+        this.h = 1.0f;
     }
 
-    public static nu1 b(int i, int i2, z77 z77Var) {
-        if (z77Var == null) {
-            return null;
-        }
-        z77.E0(z77Var.k);
-        return new nu1(i, i2, z77Var);
+    public static nu1 c(bn0 bn0Var, tq1 tq1Var, ave aveVar, Context context) {
+        int i = eve.Fl;
+        int u0 = eve.u0(i, aveVar);
+        nu1 nu1Var = new nu1(context);
+        nu1Var.f = aveVar;
+        nu1Var.setBlurredBackgroundDrawable(bn0Var.c(nu1Var, tq1Var, false));
+        nu1Var.setIconColor(u0);
+        int M = pm.M(22.0f);
+        int q1 = eve.q1(0.15f, u0);
+        int M2 = pm.M(6.0f);
+        km9 U = eve.U(M, q1, M2, M2, M2, M2);
+        bwe K = fwe.K(0.15f, i);
+        nu1Var.setBackground(U);
+        fwe.j(nu1Var, U, null, K, aveVar);
+        return nu1Var;
     }
 
-    public static nu1 c(z77 z77Var) {
-        fac facVar = z77Var.k;
-        if (facVar == null) {
-            return null;
-        }
-        if (facVar.message == null && (facVar == null || facVar.rich_message == null)) {
-            return null;
-        }
-        return b(0, Math.min(gg7.w1(z77Var.K1).r4.f2.f(), d(z77Var)), z77Var);
+    public static nu1 d(Context context, bn0 bn0Var, rm0 rm0Var, ave aveVar, int i, int i2) {
+        int i3 = eve.Fl;
+        int u0 = eve.u0(i3, aveVar);
+        nu1 nu1Var = new nu1(context);
+        nu1Var.f = aveVar;
+        nu1Var.setBlurredBackgroundDrawable(bn0Var.c(nu1Var, rm0Var, false));
+        nu1Var.f(i, i2);
+        nu1Var.setIconColor(u0);
+        int M = pm.M(22.0f);
+        int q1 = eve.q1(0.15f, u0);
+        int M2 = pm.M(6.0f);
+        km9 U = eve.U(M, q1, M2, M2, M2, M2);
+        bwe K = fwe.K(0.15f, i3);
+        nu1Var.setBackground(U);
+        fwe.j(nu1Var, U, null, K, aveVar);
+        return nu1Var;
     }
 
-    public static int d(z77 z77Var) {
-        CharSequence charSequence;
-        fac facVar = z77Var.k;
-        if (facVar == null) {
-            return 0;
+    @Override // s84
+    public final void K(int i, float f, float f2, t84 t84Var) {
+        if (i == 0) {
+            a();
+            b();
         }
-        if (facVar == null || facVar.rich_message == null) {
-            String str = facVar.message;
-            if (str == null) {
-                return 0;
+        if (i == 1) {
+            a();
+            b();
+        }
+    }
+
+    public final void a() {
+        float f = 1.0f - this.a.e;
+        float V1 = pm.V1(f / 2.0f, f, this.b.e);
+        ImageView imageView = this.c;
+        if (imageView != null) {
+            imageView.setAlpha(V1);
+            this.c.setScaleX(pm.V1(0.4f, 1.0f, f));
+            this.c.setScaleY(pm.V1(0.4f, 1.0f, f) * this.h);
+            this.c.setVisibility(f > 0.0f ? 0 : 8);
+        }
+    }
+
+    public final void b() {
+        float f = this.a.e;
+        float V1 = pm.V1(f / 2.0f, f, this.b.e);
+        ImageView imageView = this.d;
+        if (imageView != null) {
+            imageView.setAlpha(V1);
+            this.d.setScaleX(pm.V1(0.4f, 1.0f, f));
+            this.d.setScaleY(pm.V1(0.4f, 1.0f, f));
+            int i = f > 0.0f ? 0 : 8;
+            if (this.d.getVisibility() != i) {
+                this.d.setVisibility(i);
+                this.e.c = -1L;
             }
-            return str.length();
         }
-        fp9 fp9Var = z77Var.z2;
-        if (fp9Var == null || (charSequence = fp9Var.q) == null) {
-            return 0;
-        }
-        return charSequence.length();
     }
 
-    public final void a(z77 z77Var) {
-        String str;
-        int i;
-        int i2;
-        trc trcVar;
-        boolean z = this.m;
-        fac facVar = z77Var.k;
-        if (z) {
-            if (facVar == null || (trcVar = facVar.rich_message) == null) {
-                qe4.d("ReplyQuote.checkEdit: rich message is null");
-                this.f = false;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        this.r.draw(canvas);
+        super.draw(canvas);
+    }
+
+    public final void e(boolean z, boolean z2) {
+        super.setEnabled(z);
+        this.b.a(z, z2);
+    }
+
+    public final void f(int i, int i2) {
+        if (this.c == null) {
+            if (i == 0) {
                 return;
             }
-            this.a = z77Var;
-            String str2 = this.i;
-            if (str2 != null && !TextUtils.isEmpty(str2)) {
-                ArrayList e = kp9.e(trcVar);
-                StringBuilder sb = new StringBuilder();
-                int i3 = 0;
-                while (true) {
-                    if (i3 >= e.size()) {
-                        break;
-                    }
-                    if (i3 > 0) {
-                        sb.append('\n');
-                    }
-                    kp9.b((urc) e.get(i3), sb, null);
-                    i3++;
-                }
-                if (sb.indexOf(str2) >= 0) {
-                    int[] g = kp9.c(z77Var) ? kp9.g(z77Var, this.i, this.o) : null;
-                    kp9 l = g != null ? kp9.l(g[0], g[1], z77Var) : null;
-                    if (l != null) {
-                        this.b = g[0];
-                        this.c = g[1];
-                        e(l.b, l.a);
-                    } else {
-                        this.b = -1;
-                        this.c = -1;
-                    }
-                    this.f = false;
-                    return;
-                }
-            }
-            this.b = 0;
-            this.c = Math.min(gg7.w1(z77Var.K1).r4.f2.f(), d(z77Var));
-            this.f = true;
-            return;
+            ImageView imageView = new ImageView(getContext());
+            this.c = imageView;
+            imageView.setScaleType(ImageView.ScaleType.CENTER);
+            addView(this.c, f2i.e(i2, i2, 17));
+            a();
         }
-        if (facVar == null || (str = facVar.message) == null) {
-            qe4.d("ReplyQuote.checkEdit: message is null");
-            this.f = false;
-            return;
-        }
-        int i4 = this.c;
-        if (i4 < this.b || i4 > str.length() || this.b > z77Var.k.message.length() || (i = this.b) < 0 || (i2 = this.c) < 0) {
-            qe4.d("ReplyQuote.checkEdit: start/end are invalid (" + this.b + ", " + this.c + ", len=" + z77Var.k.message.length() + ")");
-            this.f = false;
-            return;
-        }
-        if (TextUtils.equals(this.i, z77Var.k.message.substring(i, i2))) {
-            this.a = z77Var;
-            f();
-            this.f = false;
-            return;
-        }
-        int indexOf = z77Var.k.message.indexOf(this.i);
-        if (indexOf >= 0) {
-            this.a = z77Var;
-            this.c = (this.c - this.b) + indexOf;
-            this.b = indexOf;
-            f();
-            this.f = false;
-            return;
-        }
-        this.a = z77Var;
-        this.b = 0;
-        this.c = z77Var.k.message.length();
-        f();
-        this.f = true;
+        this.c.setImageResource(i);
     }
 
-    public final void e(int i, ArrayList arrayList) {
-        this.n = arrayList;
-        this.o = i;
-        if (arrayList == null || arrayList.isEmpty()) {
-            this.n = null;
-            this.i = null;
-            this.j = null;
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.r.setBounds(0, 0, i, i2);
+    }
+
+    public void setBlurredBackgroundDrawable(zm0 zm0Var) {
+        this.r = zm0Var;
+        zm0Var.r(pm.M(6.0f));
+        this.r.s(pm.M(22.0f));
+    }
+
+    @Override // android.view.View
+    public void setEnabled(boolean z) {
+        e(z, false);
+    }
+
+    public void setIcon(int i) {
+        f(i, 48);
+    }
+
+    public void setIconColor(int i) {
+        BlendMode blendMode;
+        ImageView imageView = this.c;
+        if (imageView == null) {
+            return;
+        }
+        this.n = i;
+        if (Build.VERSION.SDK_INT < 29) {
+            imageView.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+            return;
+        }
+        mu1.j();
+        blendMode = BlendMode.SRC_IN;
+        imageView.setColorFilter(new BlendModeColorFilter(i, blendMode));
+    }
+
+    public void setIconPadding(int i) {
+        ImageView imageView = this.c;
+        if (imageView != null) {
+            imageView.setPadding(0, i, 0, 0);
+        }
+    }
+
+    @Override // xue
+    public final void updateColors() {
+        zm0 zm0Var = this.r;
+        if (zm0Var != null) {
+            zm0Var.updateColors();
+            invalidate();
+        }
+        int u0 = eve.u0(eve.Fl, this.f);
+        if (this.c != null && u0 != this.n) {
+            setIconColor(u0);
+        }
+        int M = pm.M(22.0f);
+        int q1 = eve.q1(0.15f, u0);
+        if (getBackground() instanceof RippleDrawable) {
+            eve.G1(getBackground(), q1, true);
         } else {
-            ArrayList arrayList2 = new ArrayList();
-            this.j = arrayList2;
-            this.i = kp9.i(arrayList, arrayList2);
+            int M2 = pm.M(6.0f);
+            setBackground(eve.U(M, q1, M2, M2, M2, M2));
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r5v12, types: [org.telegram.tgnet.TLObject] */
-    /* JADX WARN: Type inference failed for: r5v13, types: [org.telegram.tgnet.TLObject] */
-    /* JADX WARN: Type inference failed for: r5v14, types: [org.telegram.tgnet.TLObject] */
-    /* JADX WARN: Type inference failed for: r5v15, types: [org.telegram.tgnet.TLObject] */
-    /* JADX WARN: Type inference failed for: r5v17, types: [org.telegram.tgnet.TLObject] */
-    public final void f() {
-        fac facVar;
-        String str;
-        int i;
-        nec necVar;
-        int i2;
-        if (this.m) {
-            int i3 = this.b;
-            if (i3 < 0 || (i2 = this.c) < 0) {
-                return;
-            }
-            kp9 l = kp9.l(i3, i2, this.a);
-            if (l != null) {
-                e(l.b, l.a);
-                return;
-            }
-            qe4.d("ReplyQuote: failed to build a rich quote (" + this.b + ", " + this.c + ")");
-            e(0, null);
-            return;
-        }
-        z77 z77Var = this.a;
-        if (z77Var == null || (facVar = z77Var.k) == null || (str = facVar.message) == null) {
-            qe4.d("ReplyQuote: message is null");
-            return;
-        }
-        if (this.g) {
-            p1d a0 = z77.a0(this.d, z77Var);
-            if (a0 == null) {
-                qe4.d("ReplyQuote: todo task is not found");
-                return;
-            } else {
-                this.k = a0;
-                return;
-            }
-        }
-        if (this.h) {
-            toc Y = z77.Y(z77Var, this.e);
-            if (Y == null) {
-                qe4.d("ReplyQuote: poll item is not found");
-                return;
-            } else {
-                this.l = Y;
-                return;
-            }
-        }
-        int i4 = this.c;
-        if (i4 < this.b || i4 > str.length() || this.b > this.a.k.message.length() || (i = this.b) < 0 || this.c < 0) {
-            qe4.d("ReplyQuote: start/end are invalid (" + this.b + ", " + this.c + ", len=" + this.a.k.message.length() + ")");
-            return;
-        }
-        String str2 = this.a.k.message;
-        int max = Math.max(0, i);
-        while (max < this.c && Character.isWhitespace(str2.charAt(max))) {
-            max++;
-        }
-        int min = Math.min(this.c, str2.length());
-        while (min > max && Character.isWhitespace(str2.charAt(min - 1))) {
-            min--;
-        }
-        if (max == min) {
-            qe4.d("ReplyQuote: message is full of whitespace");
-            return;
-        }
-        this.i = this.a.k.message.substring(max, min);
-        ArrayList arrayList = this.j;
-        if (arrayList != null) {
-            arrayList.clear();
-        }
-        ArrayList<fec> arrayList2 = this.a.k.entities;
-        if (arrayList2 == null || arrayList2.isEmpty()) {
-            return;
-        }
-        for (int i5 = 0; i5 < this.a.k.entities.size(); i5++) {
-            fec fecVar = this.a.k.entities.get(i5);
-            int i6 = fecVar.offset;
-            int i7 = fecVar.length + i6;
-            Typeface typeface = pm.a;
-            if (Math.max(max, min) >= Math.min(i6, i7) && Math.max(i6, i7) >= Math.min(max, min)) {
-                if (fecVar instanceof jec) {
-                    necVar = new jec();
-                } else if (fecVar instanceof uec) {
-                    necVar = new uec();
-                } else if (fecVar instanceof dfc) {
-                    necVar = new dfc();
-                } else if (fecVar instanceof afc) {
-                    necVar = new afc();
-                } else if (fecVar instanceof zec) {
-                    necVar = new zec();
-                } else if (fecVar instanceof nec) {
-                    nec necVar2 = new nec();
-                    nec necVar3 = (nec) fecVar;
-                    necVar2.document_id = necVar3.document_id;
-                    necVar2.document = necVar3.document;
-                    necVar = necVar2;
-                }
-                int i8 = fecVar.offset;
-                int i9 = i8 - max;
-                int i10 = (i8 + fecVar.length) - max;
-                if ((i9 >= 0 || i10 >= 0) && (i9 <= min || i10 <= min)) {
-                    necVar.offset = Math.max(0, i9);
-                    necVar.length = Math.min(i10, min - max) - necVar.offset;
-                    ArrayList arrayList3 = this.j;
-                    if (arrayList3 == null) {
-                        arrayList3 = new ArrayList();
-                        this.j = arrayList3;
-                    }
-                    arrayList3.add(necVar);
-                }
-            }
-        }
+    @Override // xue
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    @Override // s84
+    public final void f0(float f, int i) {
     }
 }

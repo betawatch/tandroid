@@ -1,6 +1,104 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.view.KeyEvent;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.UsersSelectActivity;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public interface je5 {
+public final class je5 implements View.OnKeyListener {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ e c;
+
+    public /* synthetic */ je5(e eVar, byte b) {
+        this.a = b;
+        this.c = eVar;
+    }
+
+    @Override // android.view.View.OnKeyListener
+    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        e eVar = this.c;
+        switch (b) {
+            case 0:
+                qe5 qe5Var = (qe5) eVar;
+                if (i == 67) {
+                    if (keyEvent.getAction() != 0) {
+                        if (keyEvent.getAction() == 1 && this.b && !qe5Var.e0.isEmpty()) {
+                            qe5Var.h.c((we5) b50.g(1, qe5Var.e0));
+                            qe5Var.F0();
+                            qe5Var.u0();
+                            break;
+                        }
+                    } else {
+                        this.b = qe5Var.f.r.length() == 0;
+                    }
+                }
+                break;
+            default:
+                UsersSelectActivity usersSelectActivity = (UsersSelectActivity) eVar;
+                ArrayList arrayList = usersSelectActivity.T;
+                if (i == 67) {
+                    if (keyEvent.getAction() != 0) {
+                        if (keyEvent.getAction() == 1 && this.b && !arrayList.isEmpty()) {
+                            we5 we5Var = (we5) b50.g(1, arrayList);
+                            usersSelectActivity.b.b(we5Var);
+                            if (usersSelectActivity.y == 2) {
+                                if (we5Var.getUid() == -9223372036854775800L) {
+                                    usersSelectActivity.O &= -2;
+                                } else if (we5Var.getUid() == -9223372036854775799L) {
+                                    usersSelectActivity.O &= -3;
+                                } else if (we5Var.getUid() == Long.MIN_VALUE) {
+                                    usersSelectActivity.O &= -5;
+                                } else if (we5Var.getUid() == -9223372036854775807L) {
+                                    usersSelectActivity.O &= -9;
+                                }
+                            } else if (we5Var.getUid() == Long.MIN_VALUE) {
+                                int i2 = usersSelectActivity.O;
+                                int i3 = rd7.A5;
+                                usersSelectActivity.O = i2 & (-2);
+                            } else if (we5Var.getUid() == -9223372036854775807L) {
+                                int i4 = usersSelectActivity.O;
+                                int i5 = rd7.A5;
+                                usersSelectActivity.O = i4 & (-3);
+                            } else if (we5Var.getUid() == -9223372036854775806L) {
+                                int i6 = usersSelectActivity.O;
+                                int i7 = rd7.A5;
+                                usersSelectActivity.O = i6 & (-5);
+                            } else if (we5Var.getUid() == -9223372036854775805L) {
+                                int i8 = usersSelectActivity.O;
+                                int i9 = rd7.A5;
+                                usersSelectActivity.O = i8 & (-9);
+                            } else if (we5Var.getUid() == -9223372036854775804L) {
+                                int i10 = usersSelectActivity.O;
+                                int i11 = rd7.A5;
+                                usersSelectActivity.O = i10 & (-17);
+                            } else if (we5Var.getUid() == -9223372036854775803L) {
+                                int i12 = usersSelectActivity.O;
+                                int i13 = rd7.A5;
+                                usersSelectActivity.O = i12 & (-33);
+                            } else if (we5Var.getUid() == -9223372036854775802L) {
+                                int i14 = usersSelectActivity.O;
+                                int i15 = rd7.A5;
+                                usersSelectActivity.O = i14 & (-65);
+                            } else if (we5Var.getUid() == -9223372036854775801L) {
+                                int i16 = usersSelectActivity.O;
+                                int i17 = rd7.A5;
+                                usersSelectActivity.O = i16 & (-129);
+                            }
+                            usersSelectActivity.j0();
+                            usersSelectActivity.g0();
+                            break;
+                        }
+                    } else {
+                        this.b = usersSelectActivity.c.length() == 0;
+                    }
+                }
+                break;
+        }
+        return true;
+    }
 }

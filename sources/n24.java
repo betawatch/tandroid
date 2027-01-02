@@ -1,320 +1,145 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.RippleDrawable;
-import android.os.Build;
-import android.os.SystemClock;
-import android.util.SparseArray;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.animation.OvershootInterpolator;
-import androidx.recyclerview.widget.RecyclerView;
+import j$.util.Map;
+import java.io.Serializable;
+import java.util.Collection;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class n24 extends rb9 {
-    public boolean i3;
-    public SparseArray j3;
-    public final OvershootInterpolator k3;
-    private Path l3;
-    public final /* synthetic */ w34 m3;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class n24 implements Map, Serializable, j$.util.Map {
+    public static final n24 a = new n24();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n24(w34 w34Var, Context context) {
-        super(context, null);
-        this.m3 = w34Var;
-        this.k3 = new OvershootInterpolator(3.0f);
-        t43 t43Var = t43.f;
+    @Override // java.util.Map
+    public final void clear() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    public final long I1() {
-        w34 w34Var = this.m3;
-        return Math.max(400L, Math.min(45, w34Var.w2 - w34Var.v2) * 35) + Math.max(600L, Math.min(55, w34Var.w2 - w34Var.v2) * 40) + 150;
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object compute(Object obj, BiFunction biFunction) {
+        return Map.-CC.$default$compute(this, obj, biFunction);
     }
 
-    public final void J1(View view) {
-        if (this.j3 != null) {
-            int i = 0;
-            while (i < this.j3.size()) {
-                m24 m24Var = (m24) this.j3.valueAt(i);
-                if (m24Var.d == view) {
-                    this.j3.removeAt(i);
-                    i--;
-                    if (m24Var.d.getBackground() instanceof RippleDrawable) {
-                        m24Var.d.getBackground().setState(new int[0]);
-                    }
-                    m24Var.d.setPressed(false);
-                }
-                i++;
-            }
-        }
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object computeIfAbsent(Object obj, Function function) {
+        return Map.-CC.$default$computeIfAbsent(this, obj, function);
     }
 
-    @Override // rb9
-    public final void Q0(Canvas canvas, RectF rectF, long j) {
-        Canvas canvas2;
-        super.Q0(canvas, rectF, j);
-        canvas.save();
-        canvas.clipRect(rectF);
-        w34 w34Var = this.m3;
-        if (w34Var.x2 > 0 && SystemClock.elapsedRealtime() - w34Var.x2 < I1() && w34Var.u2 != null && w34Var.v2 >= 0) {
-            int i = 0;
-            while (i < getChildCount()) {
-                if (RecyclerView.U(getChildAt(i)) == w34Var.v2 - 1) {
-                    float interpolation = t43.g.getInterpolation(o3i.a((SystemClock.elapsedRealtime() - w34Var.x2) / 140.0f, 0.0f, 1.0f));
-                    if (interpolation < 1.0f && (Build.VERSION.SDK_INT < 30 || !canvas.quickReject(r15.getLeft(), r15.getTop(), r15.getRight(), r15.getBottom()))) {
-                        float f = 1.0f - interpolation;
-                        canvas2 = canvas;
-                        canvas2.saveLayerAlpha(r15.getLeft(), r15.getTop(), r15.getRight(), r15.getBottom(), (int) (255.0f * f), 31);
-                        canvas2.translate(r15.getLeft(), r15.getTop());
-                        float f2 = (f * 0.5f) + 0.5f;
-                        canvas2.scale(f2, f2, r15.getWidth() / 2.0f, r15.getHeight() / 2.0f);
-                        w34Var.u2.draw(canvas2);
-                        canvas2.restore();
-                        i++;
-                        canvas = canvas2;
-                    }
-                }
-                canvas2 = canvas;
-                i++;
-                canvas = canvas2;
-            }
-        }
-        canvas.restore();
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object computeIfPresent(Object obj, BiFunction biFunction) {
+        return Map.-CC.$default$computeIfPresent(this, obj, biFunction);
     }
 
-    @Override // rb9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        w34 w34Var = this.m3;
-        w34Var.p2.g();
-        boolean z = w34Var.x2 > 0 && SystemClock.elapsedRealtime() - w34Var.x2 < I1();
-        if (z && w34Var.u2 != null && w34Var.v2 >= 0) {
-            for (int i = 0; i < getChildCount(); i++) {
-                if (RecyclerView.U(getChildAt(i)) == w34Var.v2 - 1) {
-                    float interpolation = t43.g.getInterpolation(o3i.a((SystemClock.elapsedRealtime() - w34Var.x2) / 140.0f, 0.0f, 1.0f));
-                    if (interpolation < 1.0f) {
-                        float f = 1.0f - interpolation;
-                        canvas.saveLayerAlpha(r12.getLeft(), r12.getTop(), r12.getRight(), r12.getBottom(), (int) (255.0f * f), 31);
-                        canvas.translate(r12.getLeft(), r12.getTop());
-                        float f2 = (f * 0.5f) + 0.5f;
-                        canvas.scale(f2, f2, r12.getWidth() / 2.0f, r12.getHeight() / 2.0f);
-                        w34Var.u2.draw(canvas);
-                        canvas.restore();
-                    }
-                }
-            }
-        }
-        if (z) {
-            for (int i2 = 0; i2 < getChildCount(); i2++) {
-                View childAt = getChildAt(i2);
-                if (childAt instanceof h34) {
-                    childAt.invalidate();
-                }
-            }
-            invalidate();
-        }
+    @Override // java.util.Map
+    public final boolean containsKey(Object obj) {
+        return false;
     }
 
-    @Override // rb9, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        boolean z = motionEvent.getActionMasked() == 5 || motionEvent.getActionMasked() == 0;
-        boolean z2 = motionEvent.getActionMasked() == 6 || motionEvent.getActionMasked() == 1;
-        boolean z3 = motionEvent.getActionMasked() == 3;
-        if (z || z2 || z3) {
-            int actionIndex = motionEvent.getActionIndex();
-            int pointerId = motionEvent.getPointerId(actionIndex);
-            if (this.j3 == null) {
-                this.j3 = new SparseArray();
-            }
-            float x = motionEvent.getX(actionIndex);
-            float y = motionEvent.getY(actionIndex);
-            View H = H(x, y);
-            if (!z) {
-                m24 m24Var = (m24) this.j3.get(pointerId);
-                this.j3.remove(pointerId);
-                if (H != null && m24Var != null) {
-                    if (Math.sqrt(Math.pow(y - m24Var.b, 2.0d) + Math.pow(x - m24Var.a, 2.0d)) < pm.e * 3.0f && !z3) {
-                        w34 w34Var = this.m3;
-                        if (!w34Var.F1.isShowing() || SystemClock.elapsedRealtime() - m24Var.c < ViewConfiguration.getLongPressTimeout()) {
-                            View view = m24Var.d;
-                            int U = RecyclerView.U(view);
-                            try {
-                                if (view instanceof h34) {
-                                    w34Var.F((h34) view, null);
-                                    performHapticFeedback(3, 1);
-                                } else if (view instanceof q24) {
-                                    w34Var.V.E(U, (q24) view);
-                                    performHapticFeedback(3, 1);
-                                } else {
-                                    view.callOnClick();
-                                }
-                            } catch (Exception unused) {
-                            }
-                        }
-                    }
-                }
-                if (m24Var != null && (m24Var.d.getBackground() instanceof RippleDrawable)) {
-                    m24Var.d.getBackground().setState(new int[0]);
-                }
-                if (m24Var != null) {
-                    m24Var.d.setPressed(false);
-                }
-            } else if (H != null) {
-                m24 m24Var2 = new m24();
-                m24Var2.a = x;
-                m24Var2.b = y;
-                m24Var2.c = SystemClock.elapsedRealtime();
-                m24Var2.d = H;
-                if (H.getBackground() instanceof RippleDrawable) {
-                    H.getBackground().setState(new int[]{R.attr.state_pressed, R.attr.state_enabled});
-                }
-                m24Var2.d.setPressed(true);
-                this.j3.put(pointerId, m24Var2);
-                I0();
-            }
-        }
-        return super.dispatchTouchEvent(motionEvent) || (!z3 && this.j3.size() > 0);
+    @Override // java.util.Map
+    public final /* bridge */ boolean containsValue(Object obj) {
+        return false;
     }
 
-    @Override // rb9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        w34 w34Var = this.m3;
-        if (w34Var.f) {
-            return false;
-        }
-        return super.onInterceptTouchEvent(motionEvent) || zw2.e().h(motionEvent, this, w34Var.j2, this.r2);
+    @Override // java.util.Map
+    public final /* bridge */ Set entrySet() {
+        return p24.a;
     }
 
-    @Override // rb9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        w34 w34Var = this.m3;
-        if (w34Var.h0 && w34Var.g0) {
-            this.i3 = true;
-            w34Var.U.g1(0, 0);
-            w34Var.g0 = false;
-            this.i3 = false;
-        }
-        super.onLayout(z, i, i2, i3, i4);
-        w34Var.h(true);
+    @Override // java.util.Map
+    public final boolean equals(Object obj) {
+        return (obj instanceof java.util.Map) && ((java.util.Map) obj).isEmpty();
     }
 
-    @Override // rb9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        this.i3 = true;
-        int size = View.MeasureSpec.getSize(i);
-        w34 w34Var = this.m3;
-        t14 t14Var = w34Var.U;
-        int i3 = t14Var.J;
-        t14Var.x1(Math.max(1, size / pm.M(pm.S1() ? 60.0f : 45.0f)));
-        this.i3 = false;
-        super.onMeasure(i, i2);
-        if (i3 != t14Var.J) {
-            w34Var.V.F(false);
-        }
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ void forEach(BiConsumer biConsumer) {
+        Map.-CC.$default$forEach(this, biConsumer);
     }
 
-    @Override // rb9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        w34 w34Var = this.m3;
-        int[] iArr = w34Var.H1;
-        hz3 hz3Var = w34Var.F1;
-        if (w34Var.V1 != null && hz3Var != null) {
-            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                if (hz3Var != null && hz3Var.isShowing() && !hz3Var.d) {
-                    hz3Var.dismiss();
-                    int i = hz3Var.c.n[0];
-                    String str = (i < 1 || i > 5) ? null : (String) wr2.a.get(i - 1);
-                    String str2 = (String) w34Var.V1.getTag();
-                    if (w34Var.V1.b) {
-                        String replace = str2.replace("🏻", "").replace("🏼", "").replace("🏽", "").replace("🏾", "").replace("🏿", "");
-                        h34 h34Var = w34Var.V1;
-                        if (str != null) {
-                            w34Var.F(h34Var, w34.a(replace, str));
-                        } else {
-                            w34Var.F(h34Var, replace);
-                        }
-                    } else {
-                        if (str != null) {
-                            wx3.j.put(str2, str);
-                            str2 = w34.a(str2, str);
-                        } else {
-                            wx3.j.remove(str2);
-                        }
-                        w34Var.V1.a(wx3.f(str2), w34Var.V1.b);
-                        w34Var.F(w34Var.V1, null);
-                        try {
-                            performHapticFeedback(3, 1);
-                        } catch (Exception unused) {
-                        }
-                        wx3.r();
-                    }
-                }
-                if (hz3Var == null || !hz3Var.d) {
-                    w34Var.V1 = null;
-                }
-                w34Var.Y1 = -10000.0f;
-                w34Var.Z1 = -10000.0f;
-            } else if (motionEvent.getAction() == 2) {
-                float f = w34Var.Y1;
-                if (f != -10000.0f) {
-                    if (Math.abs(f - motionEvent.getX()) > pm.d1(true, 0.2f) || Math.abs(w34Var.Z1 - motionEvent.getY()) > pm.d1(false, 0.2f)) {
-                        w34Var.Y1 = -10000.0f;
-                        w34Var.Z1 = -10000.0f;
-                    }
-                }
-                getLocationOnScreen(iArr);
-                float x = motionEvent.getX() + iArr[0];
-                hz3Var.c.getLocationOnScreen(iArr);
-                int M = (int) (x - (pm.M(3.0f) + iArr[0]));
-                boolean z = hz3Var.d;
-                gz3 gz3Var = hz3Var.c;
-                if (!z) {
-                    int max = Math.max(0, Math.min(5, M / (pm.M(4.0f) + hz3Var.e)));
-                    if (gz3Var.n[0] != max) {
-                        pm.c4(gz3Var);
-                        int[] iArr2 = gz3Var.n;
-                        if (iArr2[0] != max) {
-                            iArr2[0] = max;
-                            gz3Var.invalidate();
-                        }
-                    }
-                }
-            }
-            if (hz3Var == null || !hz3Var.d || hz3Var.isShowing()) {
-                return true;
-            }
-        }
-        w34Var.W1 = motionEvent.getX();
-        w34Var.X1 = motionEvent.getY();
-        return super.onTouchEvent(motionEvent);
+    @Override // java.util.Map
+    public final Object get(Object obj) {
+        return null;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void p0(int i) {
-        if (i == 0) {
-            boolean canScrollVertically = canScrollVertically(-1);
-            w34 w34Var = this.m3;
-            if (!canScrollVertically || !canScrollVertically(1)) {
-                w34Var.K(true);
-            }
-            if (canScrollVertically(1)) {
-                return;
-            }
-            w34Var.o(1, pm.M(36.0f));
-        }
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object getOrDefault(Object obj, Object obj2) {
+        return Map.-CC.$default$getOrDefault(this, obj, obj2);
     }
 
-    @Override // rb9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.i3) {
-            return;
-        }
-        super.requestLayout();
+    @Override // java.util.Map
+    public final int hashCode() {
+        return 0;
+    }
+
+    @Override // java.util.Map
+    public final boolean isEmpty() {
+        return true;
+    }
+
+    @Override // java.util.Map
+    public final /* bridge */ Set keySet() {
+        return p24.a;
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object merge(Object obj, Object obj2, BiFunction biFunction) {
+        return Map.-CC.$default$merge(this, obj, obj2, biFunction);
+    }
+
+    @Override // java.util.Map
+    public final /* bridge */ /* synthetic */ Object put(Object obj, Object obj2) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.Map
+    public final void putAll(java.util.Map map) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object putIfAbsent(Object obj, Object obj2) {
+        return Map.-CC.$default$putIfAbsent(this, obj, obj2);
+    }
+
+    @Override // java.util.Map
+    public final Object remove(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object replace(Object obj, Object obj2) {
+        return Map.-CC.$default$replace(this, obj, obj2);
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ void replaceAll(BiFunction biFunction) {
+        Map.-CC.$default$replaceAll(this, biFunction);
+    }
+
+    @Override // java.util.Map
+    public final int size() {
+        return 0;
+    }
+
+    public final String toString() {
+        return "{}";
+    }
+
+    @Override // java.util.Map
+    public final /* bridge */ Collection values() {
+        return m24.a;
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ boolean replace(Object obj, Object obj2, Object obj3) {
+        return Map.-CC.$default$replace(this, obj, obj2, obj3);
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final boolean remove(Object obj, Object obj2) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

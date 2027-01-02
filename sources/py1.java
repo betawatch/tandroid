@@ -1,299 +1,179 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class py1 implements ki8 {
-    public boolean a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ ds6 d;
-    public final /* synthetic */ ry1 e;
+public final class py1 extends FrameLayout {
+    public final /* synthetic */ byte a = 0;
+    public boolean b;
+    public final View c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public py1(ry1 ry1Var, Object obj, Object obj2, ds6 ds6Var) {
-        this.e = ry1Var;
-        this.b = obj;
-        this.c = obj2;
-        this.d = ds6Var;
-    }
-
-    @Override // ki8
-    public final CharSequence B(int i) {
-        return null;
-    }
-
-    @Override // ki8
-    public final int D(int i, bmf bmfVar) {
-        return 0;
-    }
-
-    @Override // ki8
-    public final void E(boolean z) {
-        this.a = z;
-    }
-
-    @Override // ki8
-    public final int G() {
-        return 0;
-    }
-
-    @Override // ki8
-    public final boolean H() {
-        return true;
-    }
-
-    @Override // ki8
-    public final boolean J() {
-        return false;
-    }
-
-    @Override // ki8
-    public final boolean K() {
-        return false;
-    }
-
-    @Override // ki8
-    public final void L(int i, bmf bmfVar, boolean z, int i2, int i3, boolean z2) {
-        this.e.B(null, this.b, null, this.c, z, i2, i3, this.d, this.a);
-    }
-
-    @Override // ki8
-    public final li8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return null;
-    }
-
-    @Override // ki8
-    public final boolean N() {
-        return true;
-    }
-
-    @Override // ki8
-    public final boolean O() {
-        return false;
-    }
-
-    @Override // ki8
-    public final boolean P() {
-        return false;
-    }
-
-    @Override // ki8
-    public final boolean Q() {
-        return false;
-    }
-
-    @Override // ki8
-    public final int R(Object obj) {
-        return 0;
-    }
-
-    @Override // ki8
-    public final int S(int i) {
-        return 0;
-    }
-
-    @Override // ki8
-    public final boolean T() {
-        return false;
-    }
-
-    @Override // ki8
-    public final boolean U() {
-        return true;
-    }
-
-    @Override // ki8
-    public final z77 V() {
-        return null;
-    }
-
-    @Override // ki8
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // ki8
-    public final boolean a0() {
-        return false;
-    }
-
-    @Override // ki8
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // ki8
-    public final String c0() {
-        return "";
-    }
-
-    @Override // ki8
-    public final ArrayList d() {
-        return null;
-    }
-
-    @Override // ki8
-    public final CharSequence d0(int i) {
-        return null;
-    }
-
-    @Override // ki8
-    public final void e() {
-        lc1 lc1Var;
-        uc1 c0 = PhotoViewer.q0().c0();
-        if (c0 == null || (lc1Var = c0.f) == null) {
-            return;
-        }
-        dw3 dw3Var = lc1Var.a;
-        dw3Var.requestFocus();
-        iw3 iw3Var = lc1Var.T;
-        if (iw3Var != null) {
-            ((s12) ((jt2) iw3Var).b).v(dw3Var);
-        } else {
-            pm.J3(dw3Var);
+    public py1(Activity activity, boolean z) {
+        super(activity);
+        this.b = false;
+        ImageView imageView = new ImageView(activity);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, f2i.d(32, 32.0f, 0, 12.0f, 4.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(activity);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, f2i.d(-1, -2.0f, 0, 64.0f, 4.0f, 0.0f, 4.0f));
+        TextView textView = new TextView(activity);
+        this.d = textView;
+        textView.setTextSize(2, 16.0f);
+        textView.setGravity(3);
+        fwe.X(textView, eve.A6, null);
+        linearLayout.addView(textView, f2i.t(-1, -2, 0, 0, 0, z ? 64 : 0, 0));
+        TextView textView2 = new TextView(activity);
+        this.e = textView2;
+        textView2.setTextSize(2, 13.0f);
+        textView2.setGravity(3);
+        fwe.X(textView2, eve.s6, null);
+        linearLayout.addView(textView2, f2i.t(-1, -2, 0, 0, 4, z ? 64 : 0, 0));
+        setPadding(0, pm.M(4.0f), 0, pm.M(4.0f));
+        if (z) {
+            Switch r3 = new Switch(activity, null);
+            this.f = r3;
+            r3.setDrawIconType(1);
+            addView(r3, f2i.d(37, 40.0f, 21, 21.0f, 0.0f, 21.0f, 0.0f));
         }
     }
 
-    @Override // ki8
-    public final boolean h() {
-        return false;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                super.dispatchDraw(canvas);
+                if (this.b) {
+                    canvas.drawRect(pm.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), eve.h0);
+                    break;
+                }
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
+        }
     }
 
-    @Override // ki8
-    public final boolean i() {
-        return false;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.a) {
+            case 0:
+                if (!(view instanceof nka) || !this.b) {
+                    return super.drawChild(canvas, view, j);
+                }
+                nka nkaVar = (nka) view;
+                canvas.save();
+                canvas.scale(0.8f, 0.8f);
+                canvas.translate(-pm.M(12.0f), pm.M(6.0f));
+                int color = nkaVar.getTextPaint().getColor();
+                nkaVar.getTextPaint().setColor(-1);
+                boolean drawChild = super.drawChild(canvas, view, j);
+                nkaVar.getTextPaint().setColor(color);
+                canvas.restore();
+                return drawChild;
+            default:
+                return super.drawChild(canvas, view, j);
+        }
     }
 
-    @Override // ki8
-    public final vq5 k(int i) {
-        return null;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                Drawable drawable = (Drawable) this.f;
+                RectF rectF = (RectF) this.d;
+                if (this.b) {
+                    canvas.save();
+                    int M = pm.M(26.0f);
+                    canvas.translate(pm.M(5.0f), (getMeasuredHeight() - M) / 2.0f);
+                    float f = M;
+                    rectF.set(-pm.M(5.0f), 0.0f, getMeasuredWidth() - getPaddingEnd(), f);
+                    float f2 = f / 2.0f;
+                    canvas.drawRoundRect(rectF, f2, f2, (Paint) this.e);
+                    canvas.translate(((getMeasuredWidth() - getPaddingEnd()) - pm.M(6.0f)) - drawable.getIntrinsicWidth(), pm.M(5.0f));
+                    drawable.draw(canvas);
+                    canvas.restore();
+                    break;
+                }
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
     }
 
-    @Override // ki8
-    public final boolean l() {
-        return true;
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.a) {
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                Switch r0 = (Switch) this.f;
+                if (r0 != null) {
+                    accessibilityNodeInfo.setClassName("android.widget.Switch");
+                    accessibilityNodeInfo.setCheckable(true);
+                    accessibilityNodeInfo.setChecked(r0.h);
+                    StringBuilder sb = new StringBuilder();
+                    sb.append((Object) ((TextView) this.d).getText());
+                    sb.append("\n");
+                    sb.append((Object) ((TextView) this.e).getText());
+                    sb.append("\n");
+                    sb.append(md6.M0(r0.h ? 2131747424 : 2131747426, null));
+                    accessibilityNodeInfo.setText(sb.toString());
+                    break;
+                }
+                break;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                break;
+        }
     }
 
-    @Override // ki8
-    public final boolean o() {
-        return false;
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                super.onLayout(z, i, i2, i3, i4);
+                ((Paint) this.e).setShader(new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{-9071617, -5999873}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                break;
+        }
     }
 
-    @Override // ki8
-    public final boolean p() {
-        return false;
-    }
-
-    @Override // ki8
-    public final boolean q() {
-        return false;
-    }
-
-    @Override // ki8
-    public final boolean s() {
-        return true;
-    }
-
-    @Override // ki8
-    public final boolean t() {
-        return false;
-    }
-
-    @Override // ki8
-    public final HashMap u() {
-        return null;
-    }
-
-    @Override // ki8
-    public final boolean v() {
-        return false;
-    }
-
-    @Override // ki8
-    public final boolean w(int i) {
-        return false;
-    }
-
-    @Override // ki8
-    public final int x() {
-        return 0;
-    }
-
-    @Override // ki8
-    public final boolean y() {
-        return true;
-    }
-
-    @Override // ki8
-    public final boolean z() {
-        return this.a;
-    }
-
-    @Override // ki8
-    public final void C() {
-    }
-
-    @Override // ki8
-    public final void F() {
-    }
-
-    @Override // ki8
-    public final void I() {
-    }
-
-    @Override // ki8
-    public final void W() {
-    }
-
-    @Override // ki8
-    public final void j() {
-    }
-
-    @Override // ki8
-    public final void m() {
-    }
-
-    @Override // ki8
-    public final void n() {
-    }
-
-    @Override // ki8
-    public final void r() {
-    }
-
-    @Override // ki8
-    public final void A(int i) {
-    }
-
-    @Override // ki8
-    public final void X(int i) {
-    }
-
-    @Override // ki8
-    public final void Y(wu1 wu1Var) {
-    }
-
-    @Override // ki8
-    public final void Z(int i) {
-    }
-
-    @Override // ki8
-    public final void b0(int i) {
-    }
-
-    @Override // ki8
-    public final void c(bmf bmfVar) {
-    }
-
-    @Override // ki8
-    public final void f(CharSequence charSequence) {
-    }
-
-    @Override // ki8
-    public final void g(String str, String str2, boolean z) {
+    public py1(Activity activity) {
+        super(activity);
+        this.d = new RectF();
+        this.e = new Paint(1);
+        this.b = false;
+        nka nkaVar = new nka(activity);
+        this.c = nkaVar;
+        addView(nkaVar, f2i.c(-1.0f, -1));
+        setWillNotDraw(false);
+        Drawable drawable = activity.getDrawable(R.drawable.msg_mini_close_tooltip);
+        this.f = drawable;
+        drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
+        setClipToPadding(false);
+        setClipChildren(false);
+        bai.a(this);
     }
 }

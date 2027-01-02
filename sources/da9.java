@@ -1,39 +1,57 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class da9 extends zef {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class da9 extends xp5 {
+    public static final da9 e = new da9(0, new Object[0]);
+    public final transient Object[] c;
+    public final transient int d;
 
-    static {
-        zef.h(new da9());
+    public da9(int i, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
     }
 
-    @Override // zef
-    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
-        f97 f97Var = (f97) view;
-        f97Var.a((TLObject) affVar.H, affVar.A, true);
-        f97Var.setOnClickListener(affVar.E);
+    @Override // xp5, tp5
+    public final int g(int i, Object[] objArr) {
+        Object[] objArr2 = this.c;
+        int i2 = this.d;
+        System.arraycopy(objArr2, 0, objArr, i, i2);
+        return i + i2;
     }
 
-    @Override // zef
-    public final boolean c(aff affVar, aff affVar2) {
-        return affVar.C == affVar2.C;
+    @Override // java.util.List
+    public final Object get(int i) {
+        d7i.j(i, this.d);
+        Object obj = this.c[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    @Override // zef
-    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
-        f97 f97Var = new f97(context);
-        f97Var.setBackground(ave.L0(false));
-        return f97Var;
+    @Override // tp5
+    public final Object[] h() {
+        return this.c;
     }
 
-    @Override // zef
-    public final boolean e(aff affVar, aff affVar2) {
-        return affVar.C == affVar2.C;
+    @Override // tp5
+    public final int k() {
+        return this.d;
+    }
+
+    @Override // tp5
+    public final int l() {
+        return 0;
+    }
+
+    @Override // tp5
+    public final boolean m() {
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.d;
     }
 }

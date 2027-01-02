@@ -1,23 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.media.MediaFormat;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class de3 extends mq {
-    public final /* synthetic */ byte c;
-
-    @Override // mq
-    public final int h(int i, int i2) {
-        switch (this.c) {
-            case 1:
-                return i % i2;
-            default:
-                return super.h(i, i2);
-        }
-    }
-
-    @Override // mq
-    public final int i(int i) {
-        byte b = this.c;
-        return 1;
+public final /* synthetic */ class de3 implements jmf {
+    @Override // jmf
+    public final void b(long j, long j2, wo4 wo4Var, MediaFormat mediaFormat) {
     }
 }

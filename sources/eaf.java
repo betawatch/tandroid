@@ -1,105 +1,36 @@
 // default package
 
-import android.net.Uri;
-import android.util.Log;
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.net.HttpURLConnection;
-import java.net.URI;
-import org.json.JSONArray;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class eaf extends Thread {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ String b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class eaf implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qjf b;
     public final /* synthetic */ String c;
-    public final /* synthetic */ rjf d;
 
-    public eaf(String str, String str2, String str3, rjf rjfVar) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = rjfVar;
+    public /* synthetic */ eaf(qjf qjfVar, String str, byte b) {
+        this.a = b;
+        this.b = qjfVar;
+        this.c = str;
     }
 
-    @Override // java.lang.Thread, java.lang.Runnable
+    @Override // java.lang.Runnable
     public final void run() {
-        HttpURLConnection httpURLConnection;
-        String str;
-        rjf rjfVar = this.d;
-        String str2 = this.c;
-        boolean z = false;
-        try {
-            httpURLConnection = (HttpURLConnection) new URI(("https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + Uri.encode(this.a) + "&tl=" + Uri.encode(this.b) + "&dt=t&ie=UTF-8&oe=UTF-8&otf=1&ssel=0&tsel=0&kc=7&dt=at&dt=bd&dt=ex&dt=ld&dt=md&dt=qca&dt=rw&dt=rm&dt=ss&q=") + str2).toURL().openConnection();
-        } catch (Exception e) {
-            e = e;
-            httpURLConnection = null;
-        }
-        try {
-            httpURLConnection.setRequestMethod("GET");
-            httpURLConnection.setRequestProperty("User-Agent", paf.d2[(int) Math.round(Math.random() * 5.0d)]);
-            httpURLConnection.setRequestProperty("Content-Type", "application/json");
-            StringBuilder sb = new StringBuilder();
-            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(httpURLConnection.getInputStream(), il1.a));
-            while (true) {
-                try {
-                    int read = bufferedReader.read();
-                    if (read == -1) {
-                        break;
-                    } else {
-                        sb.append((char) read);
-                    }
-                } finally {
-                }
-            }
-            bufferedReader.close();
-            JSONArray b = l8i.b(sb.toString());
-            JSONArray jSONArray = b.getJSONArray(0);
-            try {
-                str = b.getString(2);
-            } catch (Exception unused) {
-                str = null;
-            }
-            if (str != null && str.contains("-")) {
-                str.substring(0, str.indexOf("-"));
-            }
-            String str3 = "";
-            for (int i = 0; i < jSONArray.length(); i++) {
-                String string = jSONArray.getJSONArray(i).getString(0);
-                if (string != null && !string.equals("null")) {
-                    str3 = str3 + string;
-                }
-            }
-            if (str2.length() > 0 && str2.charAt(0) == '\n') {
-                str3 = "\n" + str3;
-            }
-            pm.h3(new daf(rjfVar, str3, (byte) 0));
-        } catch (Exception e2) {
-            e = e2;
-            try {
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append("failed to translate a text ");
-                sb2.append(httpURLConnection != null ? Integer.valueOf(httpURLConnection.getResponseCode()) : null);
-                sb2.append(" ");
-                sb2.append(httpURLConnection != null ? httpURLConnection.getResponseMessage() : null);
-                Log.e("translate", sb2.toString());
-            } catch (IOException e3) {
-                e3.printStackTrace();
-            }
-            e.printStackTrace();
-            if (httpURLConnection != null) {
-                try {
-                    if (httpURLConnection.getResponseCode() == 429) {
-                        z = true;
-                    }
-                } catch (Exception unused2) {
-                    pm.h3(new x65(rjfVar, (byte) 8));
-                    return;
-                }
-            }
-            pm.h3(new xw7((Object) rjfVar, z, (byte) 21));
+        byte b = this.a;
+        String str = this.c;
+        qjf qjfVar = this.b;
+        switch (b) {
+            case 0:
+                qjfVar.a(str, Boolean.FALSE);
+                break;
+            case 1:
+                qjfVar.a(null, str);
+                break;
+            case 2:
+                qjfVar.a(null, str);
+                break;
+            default:
+                qjfVar.a(null, str);
+                break;
         }
     }
 }

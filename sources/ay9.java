@@ -1,93 +1,95 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Matrix;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ay9 implements xp6 {
-    public final float a;
-    public final Matrix b;
-    public Matrix c;
+public final class ay9 implements mdf {
+    public final zx9 a;
+    public final r18 b = new r18(32);
+    public int c;
+    public int d;
+    public boolean e;
+    public boolean f;
 
-    public ay9(float f) {
-        this.a = f;
-        Matrix matrix = new Matrix();
-        this.b = matrix;
-        matrix.postScale(1.0f, 1.0f);
-        matrix.postRotate(f);
+    public ay9(zx9 zx9Var) {
+        this.a = zx9Var;
     }
 
-    @Override // xp6
-    public final Matrix a() {
-        Matrix matrix = this.c;
-        a7i.l(matrix, "configure must be called first");
-        return matrix;
-    }
-
-    @Override // xp6
-    public final /* synthetic */ float[] b(long j) {
-        return zo6.a(this, j);
-    }
-
-    @Override // xp6
-    public final int c() {
-        return 9729;
-    }
-
-    @Override // l25
-    public final boolean d(int i, int i2) {
-        ypa e = e(i, i2);
-        Matrix matrix = this.c;
-        matrix.getClass();
-        return matrix.isIdentity() && i == e.a && i2 == e.b;
-    }
-
-    @Override // xp6
-    public final ypa e(int i, int i2) {
-        a7i.e("inputWidth must be positive", i > 0);
-        a7i.e("inputHeight must be positive", i2 > 0);
-        Matrix matrix = this.b;
-        this.c = new Matrix(matrix);
-        if (matrix.isIdentity()) {
-            return new ypa(i, i2);
-        }
-        float f = i;
-        float f2 = i2;
-        float f3 = f / f2;
-        this.c.preScale(f3, 1.0f);
-        this.c.postScale(1.0f / f3, 1.0f);
-        float[][] fArr = {new float[]{-1.0f, -1.0f, 0.0f, 1.0f}, new float[]{-1.0f, 1.0f, 0.0f, 1.0f}, new float[]{1.0f, -1.0f, 0.0f, 1.0f}, new float[]{1.0f, 1.0f, 0.0f, 1.0f}};
-        float f4 = Float.MIN_VALUE;
-        int i3 = 0;
-        float f5 = Float.MAX_VALUE;
-        float f6 = Float.MAX_VALUE;
-        float f7 = Float.MIN_VALUE;
-        while (true) {
-            Matrix matrix2 = this.c;
-            if (i3 >= 4) {
-                float f8 = (f4 - f5) / 2.0f;
-                float f9 = (f7 - f6) / 2.0f;
-                matrix2.postScale(1.0f / f8, 1.0f / f9);
-                return new ypa(Math.round(f * f8), Math.round(f2 * f9));
+    @Override // mdf
+    public final void a(int i, r18 r18Var) {
+        boolean z = (i & 1) != 0;
+        int A = z ? r18Var.b + r18Var.A() : -1;
+        if (this.f) {
+            if (!z) {
+                return;
             }
-            float[] fArr2 = fArr[i3];
-            matrix2.mapPoints(fArr2);
-            f5 = Math.min(f5, fArr2[0]);
-            f4 = Math.max(f4, fArr2[0]);
-            f6 = Math.min(f6, fArr2[1]);
-            f7 = Math.max(f7, fArr2[1]);
-            i3++;
+            this.f = false;
+            r18Var.N(A);
+            this.d = 0;
+        }
+        while (r18Var.a() > 0) {
+            int i2 = this.d;
+            r18 r18Var2 = this.b;
+            if (i2 < 3) {
+                if (i2 == 0) {
+                    int A2 = r18Var.A();
+                    r18Var.N(r18Var.b - 1);
+                    if (A2 == 255) {
+                        this.f = true;
+                        return;
+                    }
+                }
+                int min = Math.min(r18Var.a(), 3 - this.d);
+                r18Var.k(this.d, min, r18Var2.a);
+                int i3 = this.d + min;
+                this.d = i3;
+                if (i3 == 3) {
+                    r18Var2.N(0);
+                    r18Var2.M(3);
+                    r18Var2.O(1);
+                    int A3 = r18Var2.A();
+                    int A4 = r18Var2.A();
+                    this.e = (A3 & 128) != 0;
+                    int i4 = (((A3 & 15) << 8) | A4) + 3;
+                    this.c = i4;
+                    byte[] bArr = r18Var2.a;
+                    if (bArr.length < i4) {
+                        r18Var2.c(Math.min(4098, Math.max(i4, bArr.length << 1)));
+                    }
+                }
+            } else {
+                int min2 = Math.min(r18Var.a(), this.c - this.d);
+                r18Var.k(this.d, min2, r18Var2.a);
+                int i5 = this.d + min2;
+                this.d = i5;
+                int i6 = this.c;
+                if (i5 != i6) {
+                    continue;
+                } else {
+                    if (!this.e) {
+                        r18Var2.M(i6);
+                    } else {
+                        if (ojf.q(0, i6, -1, r18Var2.a) != 0) {
+                            this.f = true;
+                            return;
+                        }
+                        r18Var2.M(this.c - 4);
+                    }
+                    r18Var2.N(0);
+                    this.a.a(r18Var2);
+                    this.d = 0;
+                }
+            }
         }
     }
 
-    @Override // l25
-    public final /* synthetic */ s25 f(Context context, boolean z) {
-        return of4.b(this, context, z);
+    @Override // mdf
+    public final void b() {
+        this.f = true;
     }
 
-    @Override // zw3
-    public final long g(long j) {
-        return j;
+    @Override // mdf
+    public final void e(c0f c0fVar, g84 g84Var, ldf ldfVar) {
+        this.a.e(c0fVar, g84Var, ldfVar);
+        this.f = true;
     }
 }

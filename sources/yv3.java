@@ -1,81 +1,75 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.view.ActionMode;
-import android.view.Menu;
-import org.telegram.messenger.beta.R;
+import android.view.OrientationEventListener;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class yv3 extends xv3 {
-    public final /* synthetic */ int i2;
-    public final /* synthetic */ wue j2;
-    public final /* synthetic */ boolean k2;
-    public final /* synthetic */ zv3 l2;
+public final class yv3 extends OrientationEventListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yv3(zv3 zv3Var, Context context, wue wueVar, int i, wue wueVar2, boolean z) {
-        super(context, wueVar);
-        this.l2 = zv3Var;
-        this.i2 = i;
-        this.j2 = wueVar2;
-        this.k2 = z;
+    public /* synthetic */ yv3(byte b, Context context, Object obj) {
+        super(context);
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        zv3 zv3Var = this.l2;
-        wo woVar = zv3Var.y;
-        woVar.u(zv3Var.w.a(ave.u0(zv3Var.x <= 0 ? ave.j7 : ave.J5, this.j2), false));
-        woVar.setBounds(getScrollX(), getHeight() - Math.min(pm.M(52.0f), getHeight()), pm.M(42.0f) + ((getWidth() + getScrollX()) - getPaddingRight()), getHeight());
-        woVar.draw(canvas);
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor
-    public final void o(ActionMode actionMode, Menu menu) {
-        if (this.k2 && menu.findItem(R.id.menu_bold) == null) {
-            menu.removeItem(android.R.id.shareText);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(rf6.M0(2131753626, null));
-            spannableStringBuilder.setSpan(new xef(pm.o()), 0, spannableStringBuilder.length(), 33);
-            menu.add(R.id.menu_groupbolditalic, R.id.menu_bold, 6, spannableStringBuilder);
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(rf6.M0(2131748729, null));
-            spannableStringBuilder2.setSpan(new xef(pm.r1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
-            menu.add(R.id.menu_groupbolditalic, R.id.menu_italic, 7, spannableStringBuilder2);
-            SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(rf6.M0(2131743850, null));
-            qte qteVar = new qte();
-            qteVar.a |= 8;
-            spannableStringBuilder3.setSpan(new rte(qteVar, 0), 0, spannableStringBuilder3.length(), 33);
-            menu.add(R.id.menu_groupbolditalic, R.id.menu_strike, 8, spannableStringBuilder3);
-            menu.add(R.id.menu_groupbolditalic, R.id.menu_regular, 9, rf6.M0(2131745868, null));
+    @Override // android.view.OrientationEventListener
+    public final void onOrientationChanged(int i) {
+        Activity activity;
+        qe8 qe8Var;
+        Activity activity2;
+        byte b;
+        byte b2 = this.a;
+        Object obj = this.b;
+        switch (b2) {
+            case 0:
+                ew3 ew3Var = (ew3) obj;
+                i7g i7gVar = ew3Var.l1;
+                if (ew3Var.y1 != null && i7gVar.getVisibility() == 0 && (activity = ew3Var.r1) != null && i7gVar.a0 && ew3Var.F1) {
+                    if (i >= 240 && i <= 300) {
+                        ew3Var.G1 = true;
+                        break;
+                    } else if (ew3Var.G1 && i > 0) {
+                        if (i >= 330 || i <= 30) {
+                            activity.setRequestedOrientation(ew3Var.E1);
+                            ew3Var.F1 = false;
+                            ew3Var.G1 = false;
+                            break;
+                        }
+                    }
+                }
+                break;
+            default:
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                if (photoViewer.Z3 != null && (qe8Var = photoViewer.C2) != null && qe8Var.getVisibility() == 0 && (activity2 = photoViewer.H) != null && (b = photoViewer.b4) != 0) {
+                    if (b != 1) {
+                        if (i > 0 && (i >= 330 || i <= 30)) {
+                            photoViewer.c4 = true;
+                            break;
+                        } else if (photoViewer.c4 && i >= 240 && i <= 300) {
+                            activity2.setRequestedOrientation(photoViewer.a4);
+                            photoViewer.b4 = (byte) 0;
+                            photoViewer.c4 = false;
+                            break;
+                        }
+                    } else if (i >= 240 && i <= 300) {
+                        photoViewer.c4 = true;
+                        break;
+                    } else if (photoViewer.c4 && i > 0) {
+                        if (i >= 330 || i <= 30) {
+                            activity2.setRequestedOrientation(photoViewer.a4);
+                            photoViewer.b4 = (byte) 0;
+                            photoViewer.c4 = false;
+                            break;
+                        }
+                    }
+                }
+                break;
         }
-    }
-
-    @Override // xv3, org.telegram.ui.Components.EditTextBoldCursor, bw3, android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(getPaddingLeft() + getScrollX(), getScrollY(), (getWidth() + getScrollX()) - getPaddingRight(), getHeight() + getScrollY());
-        super.onDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, bw3, android.widget.TextView
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        zv3 zv3Var = this.l2;
-        wo woVar = zv3Var.y;
-        if (woVar == null || this.i2 <= 0) {
-            return;
-        }
-        woVar.a();
-        zv3Var.c();
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.l2.y || super.verifyDrawable(drawable);
     }
 }

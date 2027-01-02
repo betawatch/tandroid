@@ -1,36 +1,22 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class h57 extends mq {
-    public final /* synthetic */ l57 c;
-
-    public h57(l57 l57Var) {
-        this.c = l57Var;
-    }
-
-    @Override // mq
-    public final int i(int i) {
-        l57 l57Var = this.c;
-        d57 d57Var = l57Var.f;
-        if (i == 0) {
-            return 100;
-        }
-        int i2 = i - 1;
-        Object J = d57Var.J(i2);
-        if (J instanceof hzb) {
-            return 100;
-        }
-        if (J instanceof TLRPC.Document) {
-            return 20;
-        }
-        if (d57Var.I() != null || d57Var.Y != null) {
-            i = i2;
-        }
-        g57 g57Var = l57Var.d;
-        g57Var.z1();
-        return g57Var.R.get(i);
-    }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class h57 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public nb2 m;
+    public float n;
+    public boolean o;
+    public boolean p;
 }

@@ -1,69 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public interface ll8 {
-    void A(int i, ml8 ml8Var, ml8 ml8Var2);
+import android.animation.ValueAnimator;
 
-    void B(ex6 ex6Var);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ll8 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ol8 b;
 
-    void C(ex6 ex6Var);
+    public /* synthetic */ ll8(ol8 ol8Var, byte b) {
+        this.a = b;
+        this.b = ol8Var;
+    }
 
-    void D(zye zyeVar, int i);
-
-    void E(n74 n74Var);
-
-    void F(n74 n74Var);
-
-    void G(wd9 wd9Var);
-
-    void I(int i, boolean z);
-
-    void K(xk8 xk8Var);
-
-    void L(jl8 jl8Var);
-
-    void M(ij7 ij7Var);
-
-    void N(int i, int i2);
-
-    void P(boolean z);
-
-    void d(int i);
-
-    void e(dpf dpfVar);
-
-    void f(int i);
-
-    void g(int i);
-
-    void h(boolean z);
-
-    void i(kl8 kl8Var);
-
-    void j(boolean z);
-
-    void k(int i);
-
-    void l(i10 i10Var);
-
-    void m(r8f r8fVar);
-
-    void o(boolean z);
-
-    void onRenderedFirstFrame();
-
-    void p(int i, boolean z);
-
-    void q(float f);
-
-    void r(int i, ww6 ww6Var);
-
-    void t(int i);
-
-    void v(boolean z);
-
-    void x(w43 w43Var);
-
-    void z(t8f t8fVar);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ol8 ol8Var = this.b;
+        switch (b) {
+            case 0:
+                ol8Var.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ol8Var.c(true);
+                break;
+            default:
+                ol8Var.getClass();
+                ol8Var.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ol8Var.c(true);
+                break;
+        }
+    }
 }

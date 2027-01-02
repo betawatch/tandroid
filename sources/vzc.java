@@ -1,15 +1,40 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class vzc extends uzc {
-    @Override // uzc, org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.set = rzc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.packs = Vector.deserialize(inputSerializedData, new zgc((byte) 16), z);
-        this.documents = Vector.deserialize(inputSerializedData, new une((byte) 9), z);
+public abstract class vzc extends TLObject {
+    public dsb cover;
+    public ArrayList<dsb> covers = new ArrayList<>();
+    public uzc set;
+
+    public static vzc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        switch (i) {
+            case 451763941:
+                yzc yzcVar = new yzc();
+                yzcVar.keywords = new ArrayList<>();
+                tLObject = yzcVar;
+                break;
+            case 872932635:
+                tLObject = new zzc();
+                break;
+            case 1087454222:
+                tLObject = new xzc();
+                break;
+            case 1678812626:
+                tLObject = new wzc();
+                break;
+            case 2008112412:
+                tLObject = new a0d();
+                break;
+            default:
+                tLObject = null;
+                break;
+        }
+        return (vzc) TLObject.TLdeserialize("StickerSetCovered", tLObject, inputSerializedData, i, z);
     }
 }

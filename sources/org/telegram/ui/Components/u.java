@@ -5,29 +5,29 @@ import android.graphics.drawable.BitmapDrawable;
 import java.io.File;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class u implements y4g {
+public final class u implements w4g {
     public final /* synthetic */ ThemeEditorView a;
 
     public u(ThemeEditorView themeEditorView) {
         this.a = themeEditorView;
     }
 
-    @Override // y4g
-    public final void a() {
+    @Override // w4g
+    public final void e() {
         int i = 0;
         while (true) {
             ThemeEditorView themeEditorView = this.a;
             if (i >= themeEditorView.e.size()) {
                 ThemeEditorView.EditorAlert editorAlert = themeEditorView.n;
                 int i2 = ThemeEditorView.EditorAlert.F1;
-                editorAlert.A0(true);
+                editorAlert.B0(true);
                 return;
             } else {
-                dwe dweVar = (dwe) themeEditorView.e.get(i);
-                int v0 = ave.v0(dweVar.i, dweVar.e, false);
-                dweVar.h = v0;
+                hwe hweVar = (hwe) themeEditorView.e.get(i);
+                int v0 = eve.v0(hweVar.i, hweVar.e, false);
+                hweVar.h = v0;
                 if (i == 0) {
                     themeEditorView.n.k1.c(v0);
                 }
@@ -36,34 +36,34 @@ public final class u implements y4g {
         }
     }
 
-    @Override // y4g
-    public final void h(File file, Bitmap bitmap, boolean z) {
-        zue zueVar = this.a.o;
-        ave.dm.delete(ave.ye);
-        ave.dm.delete(ave.ze);
-        ave.dm.delete(ave.Ae);
-        ave.dm.delete(ave.Be);
-        ave.dm.delete(ave.Ce);
-        ave.e0 = null;
-        zueVar.v(null);
+    @Override // w4g
+    public final void g(File file, Bitmap bitmap, boolean z) {
+        dve dveVar = this.a.o;
+        eve.dm.delete(eve.ye);
+        eve.dm.delete(eve.ze);
+        eve.dm.delete(eve.Ae);
+        eve.dm.delete(eve.Be);
+        eve.dm.delete(eve.Ce);
+        eve.e0 = null;
+        dveVar.v(null);
         if (bitmap == null) {
-            ave.c0 = null;
-            ave.b0 = null;
-            ave.w1(zueVar, false, false, false);
-            ave.t1(true);
+            eve.c0 = null;
+            eve.b0 = null;
+            eve.w1(dveVar, false, false, false);
+            eve.t1(true);
             return;
         }
-        ave.c0 = new BitmapDrawable(bitmap);
-        ave.w1(zueVar, false, false, false);
-        int[] q = pm.q(ave.c0);
+        eve.c0 = new BitmapDrawable(bitmap);
+        eve.w1(dveVar, false, false, false);
+        int[] q = pm.q(eve.c0);
         int i = q[0];
-        ave.Z = i;
-        ave.W = i;
+        eve.Z = i;
+        eve.W = i;
         int i2 = q[1];
-        ave.a0 = i2;
-        ave.Y = i2;
-        ave.h();
-        ave.g(ave.b0);
-        ws7.e().k(ws7.I4, new Object[0]);
+        eve.a0 = i2;
+        eve.Y = i2;
+        eve.h();
+        eve.g(eve.b0);
+        jq7.e().k(jq7.I4, new Object[0]);
     }
 }

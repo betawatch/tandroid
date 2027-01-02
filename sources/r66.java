@@ -1,15 +1,13 @@
 // default package
 
-import android.app.Activity;
-import android.os.Bundle;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public interface r66 {
+    void C();
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class r66 extends z34 {
-    @Override // z34, android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-        int i = eg9.b;
-        cg9.b(activity);
-    }
+    void Q();
+
+    void p();
+
+    void s();
 }

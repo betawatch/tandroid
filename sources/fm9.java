@@ -1,59 +1,106 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class fm9 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ om9 e;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class fm9 extends z2 implements RandomAccess {
+    public final Object[] a;
+    public final int b;
+    public int c;
+    public int d;
 
-    public fm9(om9 om9Var, int i, int i2, int i3, int i4) {
-        this.e = om9Var;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+    public fm9(int i, Object[] objArr) {
+        this.a = objArr;
+        if (i < 0) {
+            d7a.n(dja.j(i, "ring buffer filled size should not be negative but it is "));
+            throw null;
+        }
+        if (i <= objArr.length) {
+            this.b = objArr.length;
+            this.d = i;
+        } else {
+            StringBuilder m = dja.m(i, "ring buffer filled size: ", " cannot be larger than the buffer size: ");
+            m.append(objArr.length);
+            throw new IllegalArgumentException(m.toString().toString());
+        }
     }
 
-    public final trc a() {
-        om9 om9Var = this.e;
-        ArrayList arrayList = om9Var.w3;
-        int i = this.a;
-        hm0 hm0Var = (hm0) arrayList.get(i);
-        ArrayList arrayList2 = om9Var.w3;
+    @Override // z2
+    public final int c() {
+        return this.d;
+    }
+
+    public final void g() {
+        if (20 > this.d) {
+            throw new IllegalArgumentException(("n shouldn't be greater than the buffer size: n = 20, size = " + this.d).toString());
+        }
+        int i = this.c;
         int i2 = this.b;
-        hm0 hm0Var2 = (hm0) arrayList2.get(i2);
-        wjc wjcVar = hm0Var.b;
-        wjc wjcVar2 = hm0Var2.b;
-        int i3 = this.d;
-        wjc T4 = om9Var.T4(hm0Var, this.c, i == i2 ? i3 : -1);
-        wjc T42 = i == i2 ? null : om9Var.T4(hm0Var2, 0, i3);
-        if (T4 != null) {
-            hm0Var.b = T4;
+        int i3 = (i + 20) % i2;
+        Object[] objArr = this.a;
+        if (i > i3) {
+            Arrays.fill(objArr, i, i2, (Object) null);
+            Arrays.fill(objArr, 0, i3, (Object) null);
+        } else {
+            Arrays.fill(objArr, i, i3, (Object) null);
         }
-        if (T42 != null) {
-            hm0Var2.b = T42;
+        this.c = i3;
+        this.d -= 20;
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        int i2 = this.d;
+        if (i < 0 || i >= i2) {
+            cp3.d(b50.h(i, i2, "index: ", ", size: "));
+            return null;
         }
-        try {
-            ArrayList<wjc> d3 = om9Var.d3(i, i2 + 1, 0, false);
-            ArrayList<TLRPC.Photo> F2 = om9Var.F2(i, i2);
-            ArrayList<TLRPC.Document> E2 = om9Var.E2(i, i2);
-            hm0Var.b = wjcVar;
-            hm0Var2.b = wjcVar2;
-            trc trcVar = new trc();
-            trcVar.blocks = d3;
-            trcVar.photos = F2;
-            trcVar.documents = E2;
-            return trcVar;
-        } catch (Throwable th) {
-            hm0Var.b = wjcVar;
-            hm0Var2.b = wjcVar2;
-            throw th;
+        return this.a[(this.c + i) % this.b];
+    }
+
+    @Override // z2, java.util.List, java.util.Collection, java.lang.Iterable
+    public final Iterator iterator() {
+        return new em9(this);
+    }
+
+    @Override // z2, java.util.List, java.util.Collection
+    public final Object[] toArray(Object[] objArr) {
+        Object[] objArr2;
+        objArr.getClass();
+        int length = objArr.length;
+        int i = this.d;
+        if (length < i) {
+            objArr = Arrays.copyOf(objArr, i);
         }
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = 0;
+        int i5 = 0;
+        while (true) {
+            objArr2 = this.a;
+            if (i5 >= i2 || i3 >= this.b) {
+                break;
+            }
+            objArr[i5] = objArr2[i3];
+            i5++;
+            i3++;
+        }
+        while (i5 < i2) {
+            objArr[i5] = objArr2[i4];
+            i5++;
+            i4++;
+        }
+        if (i2 < objArr.length) {
+            objArr[i2] = null;
+        }
+        return objArr;
+    }
+
+    @Override // z2, java.util.List, java.util.Collection
+    public final Object[] toArray() {
+        return toArray(new Object[c()]);
     }
 }

@@ -4,69 +4,45 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public class hyc extends fyc {
-    public static final int constructor = 779004698;
+public final class hyc extends TLObject {
+    private int flags;
+    public int next_withdrawal_at;
+    public boolean withdrawal_enabled;
+    public ayc current_balance = new byc();
+    public ayc available_balance = new byc();
+    public ayc overall_revenue = new byc();
 
     @Override // org.telegram.tgnet.TLObject
-    public String getName() {
-        return "starsSubscription";
+    public final String getName() {
+        return "starsRevenueStatus";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.canceled = TLObject.hasFlag(readInt32, 1);
-        this.can_refulfill = TLObject.hasFlag(this.flags, 2);
-        this.missing_balance = TLObject.hasFlag(this.flags, 4);
-        this.bot_canceled = TLObject.hasFlag(this.flags, 128);
-        this.id = inputSerializedData.readString(z);
-        this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.until_date = inputSerializedData.readInt32(z);
-        this.pricing = gyc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.chat_invite_hash = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.title = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.photo = ocd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.invoice_slug = inputSerializedData.readString(z);
+        this.withdrawal_enabled = TLObject.hasFlag(readInt32, 1);
+        this.current_balance = ayc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.available_balance = ayc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.overall_revenue = ayc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.next_withdrawal_at = inputSerializedData.readInt32(z);
         }
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(constructor);
-        int flag = TLObject.setFlag(this.flags, 1, this.canceled);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-21080943);
+        int flag = TLObject.setFlag(this.flags, 1, this.withdrawal_enabled);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.can_refulfill);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.missing_balance);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 128, this.bot_canceled);
-        this.flags = flag4;
-        outputSerializedData.writeInt32(flag4);
-        outputSerializedData.writeString(this.id);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.until_date);
-        this.pricing.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeString(this.chat_invite_hash);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            outputSerializedData.writeString(this.title);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.photo.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            outputSerializedData.writeString(this.invoice_slug);
+        outputSerializedData.writeInt32(flag);
+        this.current_balance.serializeToStream(outputSerializedData);
+        this.available_balance.serializeToStream(outputSerializedData);
+        this.overall_revenue.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.next_withdrawal_at);
         }
     }
 }

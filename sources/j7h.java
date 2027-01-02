@@ -1,13 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class j7h {
-    public static int a(long j) {
-        if (j <= 2147483647L && j >= -2147483648L) {
-            return (int) j;
+public final class j7h extends e8h {
+    public final int d;
+
+    public j7h(int i, byte[] bArr) {
+        super(bArr);
+        e8h.k(0, i, bArr.length);
+        this.d = i;
+    }
+
+    @Override // e8h
+    public final byte c(int i) {
+        int i2 = this.d;
+        if (((i2 - (i + 1)) | i) >= 0) {
+            return this.b[i];
         }
-        tk4.h(qp8.n(j, "A cast to int has gone wrong. Please contact the mp4parser discussion group (", ")"));
-        return 0;
+        if (i < 0) {
+            throw new ArrayIndexOutOfBoundsException(dja.j(i, "Index < 0: "));
+        }
+        throw new ArrayIndexOutOfBoundsException(b50.h(i, i2, "Index > length: ", ", "));
+    }
+
+    @Override // e8h
+    public final byte g(int i) {
+        return this.b[i];
+    }
+
+    @Override // e8h
+    public final int h() {
+        return this.d;
     }
 }

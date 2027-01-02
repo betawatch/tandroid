@@ -1,13 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class kgb {
-    public final String a;
-    public final String b;
+import org.telegram.tgnet.OutputSerializedData;
 
-    public kgb(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class kgb extends igb {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "botInfoEmpty";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1154598962);
     }
 }

@@ -1,13 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class k1a {
-    public final byte a;
-    public byte b;
+public final class k1a extends wb3 {
+    public final /* synthetic */ m1a F;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public k1a(int i) {
-        this.a = i;
+    public k1a(m1a m1aVar) {
+        this.F = m1aVar;
+    }
+
+    @Override // wb3
+    public final void P(z89 z89Var) {
+        this.F.W0();
     }
 }

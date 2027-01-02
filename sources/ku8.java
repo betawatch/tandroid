@@ -1,46 +1,64 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.ProfileActivity;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ku8 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
+public final class ku8 implements bg3 {
+    public final /* synthetic */ e a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ ht8 c;
 
-    public /* synthetic */ ku8(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+    public ku8(ht8 ht8Var, e eVar, Context context) {
+        this.c = ht8Var;
+        this.a = eVar;
+        this.b = context;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = ProfileActivity.o7;
-                profileActivity.L3(valueAnimator.getAnimatedFraction());
-                break;
-            case 1:
-                RectF rectF2 = ProfileActivity.o7;
-                View view = profileActivity.fragmentView;
-                if (view != null) {
-                    view.invalidate();
-                }
-                profileActivity.F4(true);
-                break;
-            case 2:
-                RectF rectF3 = ProfileActivity.o7;
-                profileActivity.F4(true);
-                break;
-            default:
-                RectF rectF4 = ProfileActivity.o7;
-                profileActivity.B0.setAlpha((int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f));
-                break;
+    @Override // bg3
+    public final void k(fg3 fg3Var) {
+        e eVar = this.a;
+        if (eVar.getMessagesController().S1().J(fg3Var.getDialogId())) {
+            eVar.getOrCreateStoryViewer().getClass();
+            eVar.getOrCreateStoryViewer().H(eVar.getContext(), fg3Var.getDialogId(), new w3b(this.c));
         }
+    }
+
+    @Override // bg3
+    public final boolean l() {
+        return true;
+    }
+
+    @Override // bg3
+    public final void r() {
+        e eVar = this.a;
+        o3b S1 = eVar.getMessagesController().S1();
+        ArrayList arrayList = S1.h;
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        boolean z = S1.D(0, pth.n(((nmc) arrayList.get(0)).peer)) != 0;
+        ArrayList arrayList2 = new ArrayList();
+        for (int i = 0; i < arrayList.size(); i++) {
+            long n = pth.n(((nmc) arrayList.get(i)).peer);
+            if (!z || S1.D(0, n) != 0) {
+                arrayList2.add(Long.valueOf(n));
+            }
+        }
+        eVar.getOrCreateStoryViewer().K(this.b, null, arrayList2, 0, null, null, new w3b(this.c), false);
+    }
+
+    @Override // bg3
+    public final void n(fg3 fg3Var) {
+    }
+
+    @Override // bg3
+    public final void u(fg3 fg3Var) {
+    }
+
+    @Override // bg3
+    public final void v(fg3 fg3Var) {
     }
 }

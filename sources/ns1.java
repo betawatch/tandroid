@@ -1,170 +1,220 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.util.SparseArray;
-import android.view.View;
+import android.text.Editable;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ns1 implements b99 {
-    public final /* synthetic */ wu1 a;
+public final class ns1 implements z02 {
+    public final /* synthetic */ ku1 a;
 
-    public ns1(wu1 wu1Var) {
-        this.a = wu1Var;
+    public ns1(ku1 ku1Var) {
+        this.a = ku1Var;
     }
 
-    @Override // b99
-    public final boolean C0() {
-        return false;
+    @Override // z02
+    public final void J(o1 o1Var) {
+        this.a.G6(o1Var);
     }
 
-    @Override // b99
-    public final boolean O1() {
-        return false;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x0088, code lost:
-    
-        if (r4 == null) goto L24;
-     */
-    @Override // b99
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void o0(View view, p99 p99Var, boolean z, boolean z2) {
-        TLRPC.Document e;
-        HashSet hashSet;
-        int i;
-        int i2;
-        z77 z77Var;
-        fac facVar;
-        wu1 wu1Var = this.a;
-        ms1 ms1Var = wu1Var.fc;
-        SparseArray[] sparseArrayArr = wu1Var.t6;
-        if (ms1Var != null) {
-            if (wu1Var.a() == wu1Var.getUserConfig().e() && !wu1Var.getUserConfig().p()) {
-                new gq8((e) wu1Var, 24, true).show();
-                wu1Var.S5(false);
-                return;
+    @Override // z02
+    public final void T1(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+        f51 f51Var;
+        HashMap<Object, Object> hashMap;
+        int i4;
+        boolean z5;
+        int i5;
+        int i6;
+        ArrayList arrayList;
+        boolean z6;
+        HashMap<Object, Object> hashMap2;
+        boolean z7;
+        String str;
+        a9c a9cVar;
+        ku1 ku1Var = this.a;
+        if (ku1Var.getParentActivity() == null || (f51Var = ku1Var.c2) == null) {
+            return;
+        }
+        boolean z8 = f51Var.K0;
+        n57 n57Var = f51Var.O2;
+        ku1Var.M5 = n57Var;
+        if (n57Var != null && (a9cVar = n57Var.k) != null) {
+            a9cVar.invert_media = z3;
+        }
+        if (i != 8 && i != 7 && (i != 4 || f51Var.s1.getSelectedPhotos().isEmpty())) {
+            f51 f51Var2 = ku1Var.c2;
+            if (f51Var2 != null) {
+                f51Var2.X(i);
             }
-            boolean contains = wu1Var.fc.getSelectedReactions().contains(p99Var);
-            HashSet hashSet2 = new HashSet();
-            int i3 = 0;
-            boolean z3 = false;
-            boolean z4 = false;
-            int i4 = 0;
-            while (i3 < sparseArrayArr.length) {
-                boolean z5 = z3;
-                boolean z6 = z4;
-                int i5 = i4;
-                int i6 = 0;
-                while (i6 < sparseArrayArr[i3].size()) {
-                    z77 z77Var2 = (z77) sparseArrayArr[i3].valueAt(i6);
-                    if (z77Var2.L2()) {
-                        u77 D7 = wu1Var.D7(z77Var2);
-                        if (D7 != null && !hashSet2.contains(Long.valueOf(D7.a))) {
-                            hashSet2.add(Long.valueOf(D7.a));
-                            z77Var2 = D7.c();
-                        }
-                        hashSet = hashSet2;
-                        i = i3;
-                        i2 = i6;
-                        i6 = i2 + 1;
-                        i3 = i;
-                        hashSet2 = hashSet;
-                    }
-                    if (z77Var2.G2(p99Var) == contains) {
-                        int i7 = i3;
-                        z77Var = z77Var2;
-                        i2 = i6;
-                        i = i7;
-                        hashSet = hashSet2;
-                        wu1Var.Hb(wu1Var.U6(z77Var2.j1(), false), z77Var, null, null, 0.0f, 0.0f, p99Var, false, false, false, true);
-                        if (!contains) {
-                            i5++;
-                        }
+            ku1Var.db(i);
+            return;
+        }
+        f51 f51Var3 = ku1Var.c2;
+        if (f51Var3 != null && i != 8) {
+            f51Var3.V(true);
+        }
+        HashMap<Object, Object> selectedPhotos = ku1Var.c2.s1.getSelectedPhotos();
+        ArrayList<Object> selectedPhotosOrder = ku1Var.c2.s1.getSelectedPhotosOrder();
+        if (selectedPhotos.isEmpty()) {
+            hashMap = selectedPhotos;
+            i4 = 0;
+        } else {
+            int ceil = (int) Math.ceil(selectedPhotos.size() / 10.0f);
+            int i7 = 0;
+            while (i7 < ceil) {
+                int i8 = i7 * 10;
+                int min = Math.min(10, selectedPhotos.size() - i8);
+                ArrayList arrayList2 = new ArrayList();
+                int i9 = 0;
+                while (i9 < min) {
+                    int i10 = i8 + i9;
+                    if (i10 >= selectedPhotosOrder.size()) {
+                        hashMap2 = selectedPhotos;
+                        z7 = z8;
                     } else {
-                        hashSet = hashSet2;
-                        i = i3;
-                        i2 = i6;
-                        z77Var = z77Var2;
-                    }
-                    if (z77Var.k != null) {
-                        boolean z7 = wu1Var.H0.R;
-                        if (z7) {
-                            z77 z77Var3 = (z77) wu1Var.L6[0].get(z77Var.j1());
-                            if (z77Var3 != null && (facVar = z77Var3.k) != null) {
-                                facVar.reactions = z77Var.k.reactions;
-                            }
-                        } else if (!z7 && wu1Var.J3 != null) {
-                            z5 = true;
+                        vp6 vp6Var = (vp6) selectedPhotos.get(selectedPhotosOrder.get(i10));
+                        t6a t6aVar = new t6a();
+                        t6aVar.b = vp6Var.h;
+                        boolean d = vp6Var.d();
+                        t6aVar.p = d;
+                        boolean z9 = vp6Var.b;
+                        if (z8 && d) {
+                            t6aVar.p = false;
+                            z9 = false;
                         }
-                    }
-                    if (wu1Var.H0.R && !z77Var.G2(wu1Var.J3)) {
-                        u77 D72 = wu1Var.D7(z77Var);
-                        if (D72 != null) {
-                            ArrayList arrayList = D72.d;
-                            for (int i8 = 0; i8 < arrayList.size(); i8++) {
-                                wu1Var.getMediaDataController().R1(((z77) arrayList.get(i8)).j1());
+                        if (z9 || (str = vp6Var.h) == null) {
+                            String str2 = vp6Var.I;
+                            if (str2 != null) {
+                                t6aVar.c = str2;
                             }
                         } else {
-                            wu1Var.getMediaDataController().R1(z77Var.j1());
+                            t6aVar.c = str;
+                            if (!z8 && vp6Var.c()) {
+                                t6aVar.y = vp6Var.clone();
+                            }
                         }
-                        kg7 kg7Var = wu1Var.f4;
-                        if (kg7Var != null) {
-                            kg7Var.f();
-                        }
-                        z5 = true;
-                        z6 = true;
+                        t6aVar.e = vp6Var.c;
+                        t6aVar.f = vp6Var.g;
+                        t6aVar.g = vp6Var.e;
+                        t6aVar.o = z9;
+                        t6aVar.q = vp6Var.i();
+                        hashMap2 = selectedPhotos;
+                        z7 = z8;
+                        t6aVar.z = vp6Var.m;
+                        t6aVar.A = vp6Var.P;
+                        CharSequence charSequence = vp6Var.a;
+                        t6aVar.d = charSequence != null ? charSequence.toString() : null;
+                        t6aVar.i = vp6Var.n;
+                        t6aVar.j = vp6Var.r;
+                        t6aVar.h = vp6Var.x;
+                        t6aVar.k = vp6Var.s;
+                        t6aVar.r = vp6Var.L;
+                        t6aVar.t = u6a.h(vp6Var.a);
+                        t6aVar.u = vp6Var.M;
+                        t6aVar.w = vp6Var.N;
+                        t6aVar.x = !z7 && vp6Var.c();
+                        arrayList2.add(t6aVar);
+                        vp6Var.e();
                     }
-                    i6 = i2 + 1;
-                    i3 = i;
-                    hashSet2 = hashSet;
+                    i9++;
+                    z8 = z7;
+                    selectedPhotos = hashMap2;
                 }
-                i3++;
-                z3 = z5;
-                z4 = z6;
-                i4 = i5;
-            }
-            if (z3) {
-                wu1Var.md(z4);
-            }
-            wu1Var.S5(true);
-            if (i4 > 0) {
-                long j = p99Var.g;
-                int i9 = zhf.w0;
-                if (j == 0) {
-                    blb blbVar = (blb) cw6.e0(i9).r.get(p99Var.f);
-                    if (blbVar == null) {
-                        return;
-                    } else {
-                        e = blbVar.activate_animation;
-                    }
+                HashMap<Object, Object> hashMap3 = selectedPhotos;
+                boolean z10 = z8;
+                if (i7 == 0) {
+                    ku1Var.N6(((t6a) arrayList2.get(0)).d, ((t6a) arrayList2.get(0)).i);
+                    z5 = ((t6a) arrayList2.get(0)).t;
                 } else {
-                    e = en.e(i9, j);
+                    z5 = false;
                 }
-                if (e != null) {
-                    j41.b0(wu1Var).y(i4, e, null).k(true);
+                n57 n57Var2 = ku1Var.M5;
+                if (n57Var2 == null || !n57Var2.F5()) {
+                    i5 = ceil;
+                    i6 = i7;
+                    u6a.W(ku1Var.getAccountInstance(), arrayList2, ku1Var.q6, ku1Var.K5, ku1Var.q4, null, ku1Var.I5, i == 4 || z4, z, ku1Var.M5, null, z2, i2, i3, z5, null, ku1Var.h7(), j, z3, j2, ku1Var.t7(), ku1Var.D5, null, false);
+                } else {
+                    s77 s77Var = ku1Var.D5;
+                    if (s77Var == null) {
+                        s77Var = s77.b(ku1Var.M5.k.suggested_post);
+                    }
+                    s77 s77Var2 = s77Var;
+                    l5 accountInstance = ku1Var.getAccountInstance();
+                    int i11 = ceil;
+                    long j3 = ku1Var.q6;
+                    n57 n57Var3 = ku1Var.M5;
+                    int i12 = i7;
+                    n57 n57Var4 = ku1Var.q4;
+                    bu1 bu1Var = ku1Var.I5;
+                    if (i == 4 || z4) {
+                        arrayList = arrayList2;
+                        z6 = true;
+                    } else {
+                        arrayList = arrayList2;
+                        z6 = false;
+                    }
+                    i5 = i11;
+                    i6 = i12;
+                    u6a.W(accountInstance, arrayList, j3, n57Var3, n57Var4, null, bu1Var, z6, z, null, null, z2, i2, i3, z5, null, ku1Var.h7(), j, z3, j2, ku1Var.t7(), s77Var2, null, false);
                 }
+                i7 = i6 + 1;
+                z8 = z10;
+                selectedPhotos = hashMap3;
+                ceil = i5;
             }
+            hashMap = selectedPhotos;
+            i4 = 0;
+            ku1Var.K4();
+            ku1Var.e0.setFieldText("");
+        }
+        if (i2 != 0) {
+            int i13 = ku1Var.l4;
+            if (i13 == -1) {
+                ku1Var.l4 = i4;
+                i13 = i4;
+            }
+            ku1Var.l4 = hashMap.size() + i13;
+            ku1Var.Hd(true);
         }
     }
 
-    @Override // b99
-    public final boolean p0() {
-        return true;
+    @Override // z02
+    public final void d1() {
+        this.a.e0.W();
     }
 
-    @Override // b99
-    public final void p1() {
+    @Override // z02
+    public final void q0(w8d w8dVar) {
+        String p = hif.p(w8dVar);
+        ku1 ku1Var = this.a;
+        if (ku1Var.e0 == null || w8dVar == null || TextUtils.isEmpty(p)) {
+            return;
+        }
+        ku1Var.e0.setFieldText("@" + p + " ");
+        ku1Var.e0.v1();
     }
 
-    @Override // b99
-    public final void o1(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+    @Override // z02
+    public final boolean s2() {
+        return false;
+    }
+
+    @Override // z02
+    public final boolean x0() {
+        return this.a.pa();
+    }
+
+    @Override // z02
+    public final void O0() {
+    }
+
+    @Override // z02
+    public final void k1(Object obj) {
+    }
+
+    @Override // z02
+    public final void n1(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

@@ -1,49 +1,47 @@
 // default package
 
-import android.content.LocusId;
-import android.os.Build;
-import android.text.TextUtils;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zh6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ai6 b;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class zh6 {
-    public final String a;
-    public final LocusId b;
-
-    public zh6(String str) {
-        if (TextUtils.isEmpty(str)) {
-            qf6.j("id cannot be empty");
-            throw null;
-        }
-        this.a = str;
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.b = re.c(str);
-        } else {
-            this.b = null;
-        }
+    public /* synthetic */ zh6(ai6 ai6Var, byte b) {
+        this.a = b;
+        this.b = ai6Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ai6 ai6Var = this.b;
+        switch (b) {
+            case 0:
+                bi6 bi6Var = ai6Var.d;
+                if (ai6Var.b) {
+                    boolean z = bi6Var.Q;
+                    n39 n39Var = bi6Var.P;
+                    ti1 ti1Var = bi6Var.n;
+                    if (z && System.currentTimeMillis() - ai6Var.a >= 10000) {
+                        ti1Var.setAnimation(n39Var);
+                        n39Var.J(0, false, false);
+                        n39Var.v0 = new zh6(ai6Var, (byte) 1);
+                        ti1Var.d();
+                        ai6Var.a = System.currentTimeMillis();
+                    }
+                    ti1Var.postDelayed(ai6Var.c, 1000L);
+                    break;
+                }
+                break;
+            case 1:
+                pm.h3(new zh6(ai6Var, (byte) 2));
+                break;
+            default:
+                bi6 bi6Var2 = ai6Var.d;
+                n39 n39Var2 = bi6Var2.O;
+                n39Var2.J(0, false, false);
+                bi6Var2.n.setAnimation(n39Var2);
+                break;
         }
-        if (obj == null || zh6.class != obj.getClass()) {
-            return false;
-        }
-        String str = ((zh6) obj).a;
-        String str2 = this.a;
-        return str2 == null ? str == null : str2.equals(str);
-    }
-
-    public final int hashCode() {
-        String str = this.a;
-        return 31 + (str == null ? 0 : str.hashCode());
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("LocusIdCompat[");
-        sb.append(this.a.length() + "_chars");
-        sb.append("]");
-        return sb.toString();
     }
 }

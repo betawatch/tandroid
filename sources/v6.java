@@ -5,7 +5,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class v6 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -30,8 +30,8 @@ public final /* synthetic */ class v6 implements View.OnClickListener {
                 } else if (t7Var.s()) {
                     t7Var.e.m();
                     for (int i = 0; i < arrayList.size(); i++) {
-                        if (t7Var.L != null && ((yj4) arrayList.get(i)).h) {
-                            t7Var.L.j((yj4) arrayList.get(i));
+                        if (t7Var.L != null && ((ei4) arrayList.get(i)).h) {
+                            t7Var.L.j((ei4) arrayList.get(i));
                         }
                     }
                     t7Var.n();
@@ -62,7 +62,7 @@ public final /* synthetic */ class v6 implements View.OnClickListener {
                 } else {
                     o7 o7Var = t7Var.T;
                     if (o7Var != null) {
-                        o7Var.l(((Integer) view.getTag()).intValue());
+                        o7Var.o(((Integer) view.getTag()).intValue());
                         break;
                     }
                 }
@@ -84,7 +84,7 @@ public final /* synthetic */ class v6 implements View.OnClickListener {
                 } else {
                     o7 o7Var2 = t7Var.T;
                     if (o7Var2 != null) {
-                        o7Var2.l(((Integer) view.getTag()).intValue());
+                        o7Var2.o(((Integer) view.getTag()).intValue());
                         break;
                     }
                 }
@@ -97,7 +97,7 @@ public final /* synthetic */ class v6 implements View.OnClickListener {
                 } else {
                     o7 o7Var3 = t7Var.T;
                     if (o7Var3 != null) {
-                        o7Var3.l(((Integer) view.getTag()).intValue());
+                        o7Var3.o(((Integer) view.getTag()).intValue());
                         break;
                     }
                 }

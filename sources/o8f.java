@@ -1,48 +1,35 @@
 // default package
 
-import java.util.Collections;
-import java.util.List;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class o8f {
-    public static final String c;
-    public static final String d;
-    public final i8f a;
-    public final vr5 b;
+    public final byte a;
+    public final byte[] b;
+    public final int c;
+    public final int d;
 
-    static {
-        String str = pjf.a;
-        c = "0";
-        d = "1";
-    }
-
-    public o8f(i8f i8fVar, List list) {
-        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= i8fVar.a)) {
-            throw new IndexOutOfBoundsException();
-        }
-        this.a = i8fVar;
-        this.b = vr5.q(list);
+    /* JADX WARN: Multi-variable type inference failed */
+    public o8f(int i, int i2, int i3, byte[] bArr) {
+        this.a = i;
+        this.b = bArr;
+        this.c = i2;
+        this.d = i3;
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (obj != null && o8f.class == obj.getClass()) {
-            o8f o8fVar = (o8f) obj;
-            if (this.a.equals(o8fVar.a) && this.b.equals(o8fVar.b)) {
-                return true;
-            }
+        if (obj == null || o8f.class != obj.getClass()) {
+            return false;
         }
-        return false;
+        o8f o8fVar = (o8f) obj;
+        return this.a == o8fVar.a && this.c == o8fVar.c && this.d == o8fVar.d && Arrays.equals(this.b, o8fVar.b);
     }
 
     public final int hashCode() {
-        return (this.b.hashCode() * 31) + this.a.hashCode();
-    }
-
-    public o8f(i8f i8fVar, int i) {
-        this(i8fVar, vr5.u(Integer.valueOf(i)));
+        return ((((Arrays.hashCode(this.b) + (this.a * 31)) * 31) + this.c) * 31) + this.d;
     }
 }

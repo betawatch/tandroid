@@ -1,65 +1,20 @@
 // default package
 
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.graphics.RectF;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class fz1 implements um0 {
-    public final um0 a;
-    public final boolean b;
-
-    public fz1(um0 um0Var, boolean z) {
-        this.a = um0Var;
-        this.b = z;
-    }
-
-    @Override // um0
-    public final int C0() {
-        return this.a.C0();
-    }
-
-    @Override // um0
-    public final float D0() {
-        return -1.0f;
-    }
-
-    @Override // um0
-    public final float H0() {
-        return -1.0f;
-    }
-
-    @Override // um0
-    public final int a0() {
-        return this.a.a0();
-    }
-
-    @Override // um0
-    public final float c1() {
-        return this.a.c1();
-    }
-
-    @Override // um0
-    public final int f1() {
-        return this.a.f1();
-    }
-
-    @Override // um0
-    public final int j() {
-        int j = this.a.j();
-        float f = ChatActivityEnterView.s9;
-        if (f <= 0.0f) {
-            return j;
-        }
-        return en2.f(Math.min(1.0f, f), j, this.b ? -394624370 : -253104912);
-    }
-
-    @Override // um0
-    public final int o1() {
-        return this.a.o1();
-    }
-
-    @Override // um0
-    public final int y0() {
-        return this.a.y0();
-    }
+public final class fz1 {
+    public long c;
+    public long d;
+    public int e;
+    public float[] i;
+    public final RectF a = new RectF();
+    public final RectF b = new RectF();
+    public int f = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int g = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int h = -1;
+    public final HashMap j = new HashMap();
 }

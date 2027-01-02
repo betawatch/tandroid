@@ -1,117 +1,165 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.m;
+import android.animation.ObjectAnimator;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x91 implements RequestDelegate {
+public final class x91 extends p89 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
+    public boolean b;
     public final /* synthetic */ Object c;
 
-    public /* synthetic */ x91(Object obj, boolean z, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = z;
+    public x91(nzf nzfVar) {
+        this.a = (byte) 3;
+        this.c = nzfVar;
+        this.b = false;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, jxb jxbVar) {
-        soc socVar;
-        byte b = this.a;
-        byte b2 = 0;
-        boolean z = this.b;
+    @Override // p89
+    public final void a(RecyclerView recyclerView, int i) {
+        byte b;
+        byte b2 = this.a;
+        boolean z = false;
         Object obj = this.c;
-        switch (b) {
-            case 0:
-                la1 la1Var = (la1) obj;
-                if (tLObject != null) {
-                    vkd vkdVar = (vkd) tLObject;
-                    k3d k3dVar = new k3d();
-                    k3dVar.messages = vkdVar.messages;
-                    k3dVar.pts = vkdVar.pts;
-                    k3dVar.pts_count = vkdVar.pts_count;
-                    l8d l8dVar = new l8d();
-                    l8dVar.updates.add(k3dVar);
-                    la1Var.getMessagesController().d4(l8dVar, false);
-                    if (vkdVar.offset != 0) {
-                        g8e g8eVar = new g8e();
-                        g8eVar.revoke = z;
-                        la1Var.getConnectionsManager().sendRequest(g8eVar, new x91(la1Var, z, b2));
+        switch (b2) {
+            case 1:
+                if (i == 0) {
+                    ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
+                    f95 f95Var = chatAttachAlertPhotoLayout.d1;
+                    if (f95Var == null || (f95Var.e == 0 && (b = f95Var.d.e) != 1 && b != 2)) {
+                        chatAttachAlertPhotoLayout.T0();
                         break;
                     }
                 }
                 break;
-            case 1:
-                pm.h3(new kd7(obj, (Object) tLObject, z, (byte) 10));
-                break;
-            case 2:
-                u92 u92Var = (u92) obj;
-                if (tLObject instanceof g8d) {
-                    u92Var.getMessagesController().d4((g8d) tLObject, false);
-                    pm.h3(new yhf(u92Var, z, (byte) 11));
-                    break;
-                } else {
-                    pm.h3(new n92(u92Var, (byte) 4));
+            case 3:
+                if (i == 0 && this.b) {
+                    this.b = false;
+                    ((nzf) obj).g();
                     break;
                 }
-            case 3:
-                pm.h3(new gi(obj, (Object) jxbVar, (Object) tLObject, this.b, (byte) 9));
                 break;
             case 4:
-                pm.h3(new kd7(obj, (Object) tLObject, z, (byte) 22));
-                break;
-            case 5:
-                pm.h3(new gi(obj, (Object) jxbVar, (Object) tLObject, this.b, (byte) 21));
-                break;
-            case 6:
-                gg7 gg7Var = (gg7) obj;
-                if (jxbVar == null) {
-                    g8d g8dVar = (g8d) tLObject;
-                    if (z) {
-                        for (int i = 0; i < g8dVar.updates.size(); i++) {
-                            a2d a2dVar = g8dVar.updates.get(i);
-                            if ((a2dVar instanceof w4d) && (socVar = ((w4d) a2dVar).poll) != null && !socVar.closed) {
-                                gg7Var.I0 = System.currentTimeMillis() - 4000;
-                            }
-                        }
+                e7b e7bVar = (e7b) obj;
+                a89 a89Var = e7bVar.f;
+                if (i == 1) {
+                    j7b j7bVar = e7bVar.d0;
+                    int i2 = j7b.W1;
+                    if (j7bVar.d && e7bVar.y != null) {
+                        j7bVar.B0();
                     }
-                    gg7Var.d4(g8dVar, false);
-                    break;
                 }
-                break;
-            case 7:
-                pm.h3(new jf7(obj, (Object) jxbVar, (Object) tLObject, this.b, (byte) 8));
-                break;
-            case 8:
-                m mVar = (m) obj;
-                mVar.getClass();
-                pm.h3(new jf7((Object) mVar, (Object) jxbVar, (Object) tLObject, this.b, (byte) 10));
-                break;
-            case 9:
-                pm.h3(new ky7((fc8) obj, jxbVar, tLObject, z));
-                break;
-            case 10:
-                pe8 pe8Var = (pe8) obj;
-                if (tLObject != null) {
-                    pm.h3(new pv6((Object) pe8Var, (Object) tLObject, z, (byte) 12));
-                    break;
+                if (i == 0) {
+                    e7bVar.W = !a89Var.canScrollVertically(-1);
+                    a89Var.canScrollVertically(1);
+                } else {
+                    z = true;
                 }
-                break;
-            case 11:
-                nef nefVar = (nef) obj;
-                nefVar.getClass();
-                pm.h3(new jf7((Object) nefVar, (Object) jxbVar, (Object) tLObject, this.b, (byte) 19));
-                break;
-            case 12:
-                ((VoIPService) obj).lambda$acknowledgeCall$13(z, tLObject, jxbVar);
-                break;
-            default:
-                pm.h3(new aef(obj, (Object) tLObject, z, (byte) 6));
+                e7bVar.Q = z;
                 break;
         }
+    }
+
+    @Override // p89
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                fa1 fa1Var = (fa1) obj;
+                ArrayList arrayList = fa1Var.x;
+                int K0 = fa1Var.b.K0();
+                int abs = K0 == -1 ? 0 : Math.abs(fa1Var.b.M0() - K0) + 1;
+                if (abs > 0) {
+                    int size = fa1Var.c.j3.H.size();
+                    if (!fa1Var.I && !fa1Var.y && !arrayList.isEmpty() && K0 + abs >= size - 5) {
+                        pm.h3(new k11(this, (ca1) b50.g(1, arrayList), (byte) 9));
+                    }
+                }
+                if (i2 != 0 && this.b) {
+                    fa1Var.f.e(i2 < 0, true);
+                }
+                this.b = true;
+                break;
+            case 1:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
+                f12 f12Var = chatAttachAlertPhotoLayout.d;
+                a52 a52Var = chatAttachAlertPhotoLayout.T;
+                if (a52Var.getChildCount() > 0 && !chatAttachAlertPhotoLayout.C0()) {
+                    f12Var.q1(chatAttachAlertPhotoLayout, i2);
+                    if (chatAttachAlertPhotoLayout.V.b() > 30) {
+                        boolean z = this.b;
+                        boolean z2 = f12Var.V0;
+                        if (z != z2) {
+                            this.b = z2;
+                            chatAttachAlertPhotoLayout.g0(z2 ? 1.0f : 0.0f);
+                        }
+                    } else {
+                        ObjectAnimator objectAnimator = chatAttachAlertPhotoLayout.J1;
+                        if (objectAnimator != null) {
+                            objectAnimator.cancel();
+                        }
+                        a52Var.getFastScroll().setAlpha(0.0f);
+                    }
+                    if (i2 != 0) {
+                        chatAttachAlertPhotoLayout.m0();
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                v68 v68Var = (v68) obj;
+                v68Var.h();
+                if (v68Var.O == null) {
+                    boolean z3 = this.b;
+                    d78 d78Var = v68Var.t0;
+                    eva evaVar = z3 ? d78Var.c : d78Var.b;
+                    if (evaVar != null && v68Var.b()) {
+                        evaVar.a();
+                        break;
+                    }
+                } else if (v68Var.N != null && v68Var.b()) {
+                    v68Var.N.r(false);
+                    break;
+                }
+                break;
+            case 3:
+                if (i != 0 || i2 != 0) {
+                    this.b = true;
+                    break;
+                }
+            default:
+                e7b e7bVar = (e7b) obj;
+                j7b j7bVar = e7bVar.d0;
+                a89 a89Var = e7bVar.f;
+                boolean canScrollVertically = a89Var.canScrollVertically(1);
+                if (canScrollVertically != this.b) {
+                    e7bVar.r.invalidate();
+                    this.b = canScrollVertically;
+                }
+                e7bVar.e.invalidate();
+                int i3 = j7b.W1;
+                j7bVar.b.invalidate();
+                if (e7bVar.a == 6 && a89Var.getChildCount() > 0 && RecyclerView.U(a89Var.getChildAt(0)) >= rd7.w1(j7bVar.a).S1().L.size()) {
+                    rd7.w1(j7bVar.a).S1().R();
+                    break;
+                }
+                break;
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public x91(v68 v68Var, int i) {
+        this.a = (byte) 2;
+        this.c = v68Var;
+        this.b = i;
+    }
+
+    public /* synthetic */ x91(fq7 fq7Var, byte b) {
+        this.a = b;
+        this.c = fq7Var;
     }
 }

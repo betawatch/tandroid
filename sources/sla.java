@@ -1,21 +1,41 @@
 // default package
 
-import android.content.Context;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class sla implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ula b;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class sla {
-    public final int a;
-    public final int b;
-    public final lka c;
-    public final /* synthetic */ tla d;
+    public /* synthetic */ sla(ula ulaVar, byte b) {
+        this.a = b;
+        this.b = ulaVar;
+    }
 
-    public sla(tla tlaVar, Context context, int i) {
-        this.d = tlaVar;
-        this.b = i;
-        int i2 = tlaVar.d2;
-        tlaVar.d2 = i2 + 1;
-        this.a = (i2 & 65535) | 65536;
-        this.c = new lka(this, context, i);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ula ulaVar = this.b;
+        switch (b) {
+            case 0:
+                ulaVar.a1 = false;
+                if (!ulaVar.X0 && ulaVar.Y0) {
+                    ulaVar.y(true);
+                    break;
+                }
+                break;
+            case 1:
+                ulaVar.a1 = false;
+                break;
+            case 2:
+                ulaVar.X0 = false;
+                if (!ulaVar.a1 && ulaVar.Y0) {
+                    ulaVar.y(true);
+                    break;
+                }
+                break;
+            default:
+                ulaVar.X0 = false;
+                break;
+        }
     }
 }

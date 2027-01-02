@@ -1,52 +1,40 @@
 // default package
 
-import android.view.View;
+import org.telegram.ui.FiltersSetupActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class tj3 extends gp {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ jl3 c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class tj3 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ nf3 b;
+    public final /* synthetic */ xc7 c;
+    public final /* synthetic */ boolean d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tj3(jl3 jl3Var, byte b) {
-        super("animationValue", (byte) 0);
-        this.b = b;
+    public /* synthetic */ tj3(nf3 nf3Var, xc7 xc7Var, boolean z) {
+        this.b = nf3Var;
+        this.c = xc7Var;
+        this.d = z;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        xc7 xc7Var = this.c;
+        nf3 nf3Var = this.b;
         switch (b) {
-            case 1:
-                this.c = jl3Var;
-                super("viewPagerTranslation", (byte) 0);
+            case 0:
+                ((dk3) nf3Var.c).presentFragment(z ? new FiltersSetupActivity() : new fg4(xc7Var, null));
                 break;
             default:
-                this.c = jl3Var;
+                ((dk3) nf3Var.c).getMessagesController().b5(xc7Var, !z);
                 break;
         }
     }
 
-    @Override // gp
-    public final void c(Object obj, float f) {
-        switch (this.b) {
-            case 0:
-                ((jl3) obj).f5(f);
-                break;
-            default:
-                jl3 jl3Var = this.c;
-                jl3Var.M0 = f;
-                ((View) obj).setTranslationY(jl3Var.N0 + f);
-                jl3Var.i3();
-                break;
-        }
-    }
-
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        byte b = this.b;
-        jl3 jl3Var = this.c;
-        switch (b) {
-            case 0:
-                return Float.valueOf(jl3Var.R);
-            default:
-                return Float.valueOf(jl3Var.M0);
-        }
+    public /* synthetic */ tj3(nf3 nf3Var, boolean z, xc7 xc7Var) {
+        this.b = nf3Var;
+        this.d = z;
+        this.c = xc7Var;
     }
 }

@@ -1,36 +1,29 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
+import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class r1b extends ReplacementSpan {
-    public final Paint a;
-    public final ore b;
-    public final /* synthetic */ int c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class r1b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ StickersActivity b;
 
-    public r1b(int i, String str) {
-        this.c = i;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(ave.q1(0.1f, i));
-        this.b = new ore(str, 13.0f, pm.o());
+    public /* synthetic */ r1b(StickersActivity stickersActivity, byte b) {
+        this.a = b;
+        this.b = stickersActivity;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        RectF rectF = pm.P;
-        rectF.set(f, (r12 - pm.M(20.0f)) / 2.0f, pm.M(12.0f) + f + this.b.c, (pm.M(20.0f) + r12) / 2.0f);
-        canvas.drawRoundRect(rectF, pm.M(4.0f), pm.M(4.0f), this.a);
-        int i6 = this.c;
-        this.b.c(f + pm.M(6.0f), (i3 + i5) / 2.0f, 1.0f, i6, canvas);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) (pm.M(12.0f) + this.b.c);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        StickersActivity stickersActivity = this.b;
+        switch (b) {
+            case 0:
+                stickersActivity.x0();
+                break;
+            default:
+                stickersActivity.n--;
+                break;
+        }
     }
 }

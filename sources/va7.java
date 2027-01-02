@@ -1,54 +1,29 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
+import j$.util.function.Consumer$-CC;
 import java.util.ArrayList;
+import java.util.function.Consumer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class va7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gg7 b;
-    public final /* synthetic */ t54 c;
-    public final /* synthetic */ ConcurrentHashMap d;
-    public final /* synthetic */ ConcurrentHashMap e;
+public final /* synthetic */ class va7 implements Consumer {
+    public final /* synthetic */ rd7 a;
+    public final /* synthetic */ long b;
 
-    public /* synthetic */ va7(gg7 gg7Var, t54 t54Var, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, byte b) {
-        this.a = b;
-        this.b = gg7Var;
-        this.c = t54Var;
-        this.d = concurrentHashMap;
-        this.e = concurrentHashMap2;
+    public /* synthetic */ va7(rd7 rd7Var, long j) {
+        this.a = rd7Var;
+        this.b = j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ConcurrentHashMap concurrentHashMap = this.e;
-        ConcurrentHashMap concurrentHashMap2 = this.d;
-        t54 t54Var = this.c;
-        gg7 gg7Var = this.b;
-        byte b2 = 0;
-        switch (b) {
-            case 0:
-                t54Var.P(gg7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
-                pm.h3(new bc7(gg7Var, t54Var, b2));
-                break;
-            case 1:
-                t54Var.P(gg7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
-                pm.h3(new bc7(gg7Var, t54Var, (byte) 2));
-                break;
-            default:
-                gg7 gg7Var2 = this.b;
-                wi7 messagesStorage = gg7Var2.getMessagesStorage();
-                t54 t54Var2 = this.c;
-                ArrayList arrayList = (ArrayList) t54Var2.b;
-                va7 va7Var = new va7(gg7Var2, t54Var2, this.d, this.e, (byte) 1);
-                messagesStorage.getClass();
-                if (!arrayList.isEmpty()) {
-                    messagesStorage.L(new ft6(messagesStorage, arrayList, va7Var, (byte) 3));
-                    break;
-                }
-                break;
-        }
+    @Override // java.util.function.Consumer
+    /* renamed from: accept */
+    public final void x(Object obj) {
+        rd7 rd7Var = this.a;
+        rd7Var.getClass();
+        pm.h3(new m87(rd7Var, (ArrayList) obj, this.b, (byte) 3));
+    }
+
+    public final /* synthetic */ Consumer andThen(Consumer consumer) {
+        return Consumer$-CC.$default$andThen(this, consumer);
     }
 }

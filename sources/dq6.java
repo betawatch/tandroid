@@ -1,111 +1,108 @@
 // default package
 
-import android.animation.ObjectAnimator;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.media.MediaMetadata;
+import android.media.session.MediaController;
+import android.media.session.MediaSession;
+import android.media.session.PlaybackState;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.support.v4.media.MediaDescriptionCompat;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.MediaSessionCompat$QueueItem;
+import android.support.v4.media.session.PlaybackStateCompat;
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public abstract class dq6 extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public i01 c;
-    public long d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class dq6 extends MediaController.Callback {
+    public final WeakReference a;
 
-    public final void a(ArrayList arrayList, boolean z) {
-        TextView textView = this.b;
-        i01 i01Var = this.c;
-        super.setEnabled(z);
-        TextView textView2 = this.a;
-        if (arrayList != null) {
-            arrayList.add(ObjectAnimator.ofFloat(textView2, "alpha", z ? 1.0f : 0.5f));
-            arrayList.add(ObjectAnimator.ofFloat(i01Var, "alpha", z ? 1.0f : 0.5f));
-            arrayList.add(ObjectAnimator.ofFloat(textView, "alpha", z ? 1.0f : 0.5f));
-        } else {
-            textView2.setAlpha(z ? 1.0f : 0.5f);
-            i01Var.setAlpha(z ? 1.0f : 0.5f);
-            textView.setAlpha(z ? 1.0f : 0.5f);
-        }
+    public dq6(fw6 fw6Var) {
+        this.a = new WeakReference(fw6Var);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (isEnabled()) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        return true;
-    }
-
-    public long getSize() {
-        return this.d;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.drawLine(rf6.a0 ? 0.0f : pm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (rf6.a0 ? pm.M(20.0f) : 0), getMeasuredHeight() - 1, ave.h0);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (isEnabled()) {
-            return super.onInterceptTouchEvent(motionEvent);
-        }
-        return true;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(80.0f), TLObject.FLAG_30));
-        setMeasuredDimension(View.MeasureSpec.getSize(i), pm.M(80.0f));
-        int measuredWidth = getMeasuredWidth() - pm.M(42.0f);
-        TextView textView = this.b;
-        textView.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(pm.M(30.0f), TLObject.FLAG_30));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(c50.d(8.0f, measuredWidth - textView.getMeasuredWidth(), pm.M(10.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(30.0f), TLObject.FLAG_30));
-        this.c.measure(qp8.g(20.0f, getMeasuredWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(30.0f), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (isEnabled()) {
-            return super.onTouchEvent(motionEvent);
-        }
-        return true;
-    }
-
-    public void setSize(long j) {
-        float max;
-        float f;
-        float f2;
-        this.d = j;
-        this.b.setText(rf6.a0("AutodownloadSizeLimitUpTo", null, 2131753726, pm.j0(j, false, false)));
-        long j2 = j - 512000;
-        if (j2 < 536576) {
-            f2 = Math.max(0.0f, j2 / 536576.0f) * 0.25f;
-        } else {
-            long j3 = j - 1048576;
-            if (j3 < 9437184) {
-                f2 = (Math.max(0.0f, j3 / 9437184.0f) * 0.25f) + 0.25f;
-            } else {
-                long j4 = j - 10485760;
-                if (j4 < 94371840) {
-                    max = Math.max(0.0f, j4 / 9.437184E7f) * 0.25f;
-                    f = 0.5f;
-                } else {
-                    max = Math.max(0.0f, (j - 104857600) / 1.9922944E9f) * 0.25f;
-                    f = 0.75f;
-                }
-                f2 = max + f;
+    @Override // android.media.session.MediaController.Callback
+    public final void onAudioInfoChanged(MediaController.PlaybackInfo playbackInfo) {
+        if (((fw6) this.a.get()) != null) {
+            playbackInfo.getPlaybackType();
+            playbackInfo.getAudioAttributes();
+            if (Build.VERSION.SDK_INT >= 26) {
             }
+            playbackInfo.getVolumeControl();
+            playbackInfo.getMaxVolume();
+            playbackInfo.getCurrentVolume();
         }
-        this.c.setProgress(Math.min(1.0f, f2));
     }
 
-    public void setText(String str) {
-        this.a.setText(str);
+    @Override // android.media.session.MediaController.Callback
+    public final void onExtrasChanged(Bundle bundle) {
+        yy6.F(bundle);
+    }
+
+    @Override // android.media.session.MediaController.Callback
+    public final void onMetadataChanged(MediaMetadata mediaMetadata) {
+        MediaMetadataCompat mediaMetadataCompat;
+        fw6 fw6Var = (fw6) this.a.get();
+        if (fw6Var != null) {
+            cu cuVar = MediaMetadataCompat.d;
+            if (mediaMetadata != null) {
+                Parcel obtain = Parcel.obtain();
+                mediaMetadata.writeToParcel(obtain, 0);
+                obtain.setDataPosition(0);
+                mediaMetadataCompat = MediaMetadataCompat.CREATOR.createFromParcel(obtain);
+                obtain.recycle();
+                mediaMetadataCompat.b = mediaMetadata;
+            } else {
+                mediaMetadataCompat = null;
+            }
+            fw6Var.a(mediaMetadataCompat);
+        }
+    }
+
+    @Override // android.media.session.MediaController.Callback
+    public final void onPlaybackStateChanged(PlaybackState playbackState) {
+        fw6 fw6Var = (fw6) this.a.get();
+        if (fw6Var == null || fw6Var.c != null) {
+            return;
+        }
+        fw6Var.b(PlaybackStateCompat.a(playbackState));
+    }
+
+    @Override // android.media.session.MediaController.Callback
+    public final void onQueueChanged(List list) {
+        MediaSessionCompat$QueueItem mediaSessionCompat$QueueItem;
+        if (((fw6) this.a.get()) == null || list == null) {
+            return;
+        }
+        ArrayList arrayList = new ArrayList(list.size());
+        for (Object obj : list) {
+            if (obj != null) {
+                MediaSession.QueueItem queueItem = (MediaSession.QueueItem) obj;
+                mediaSessionCompat$QueueItem = new MediaSessionCompat$QueueItem(queueItem, MediaDescriptionCompat.a(uy6.b(queueItem)), uy6.c(queueItem));
+            } else {
+                mediaSessionCompat$QueueItem = null;
+            }
+            arrayList.add(mediaSessionCompat$QueueItem);
+        }
+    }
+
+    @Override // android.media.session.MediaController.Callback
+    public final void onQueueTitleChanged(CharSequence charSequence) {
+    }
+
+    @Override // android.media.session.MediaController.Callback
+    public final void onSessionDestroyed() {
+        fw6 fw6Var = (fw6) this.a.get();
+        if (fw6Var != null) {
+            fw6Var.d();
+        }
+    }
+
+    @Override // android.media.session.MediaController.Callback
+    public final void onSessionEvent(String str, Bundle bundle) {
+        yy6.F(bundle);
     }
 }

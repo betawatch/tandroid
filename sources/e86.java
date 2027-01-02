@@ -1,286 +1,171 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import java.util.ArrayList;
+import android.graphics.Color;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.RuntimeShader;
+import java.util.Arrays;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class e86 extends hh0 {
-    @Override // hh0
-    public final c86 h(kl1 kl1Var) {
-        return new c86(kl1Var, false, null);
+public final class e86 {
+    public float A;
+    public boolean B;
+    public final RenderNode a;
+    public final RuntimeShader b;
+    public RuntimeShader c;
+    public RuntimeShader d;
+    public RenderEffect e;
+    public RenderEffect[] f;
+    public float[] g;
+    public float[] h;
+    public int i;
+    public float j;
+    public float k;
+    public float l;
+    public float m;
+    public float n;
+    public float o;
+    public float p;
+    public float q;
+    public float r;
+    public int s;
+    public float t;
+    public float u;
+    public float v;
+    public float w;
+    public float x;
+    public float y;
+    public float z;
+
+    public e86(RenderNode renderNode) {
+        this.a = renderNode;
+        RuntimeShader e = gd.e(pm.z2(null, R.raw.liquid_glass_shader));
+        this.b = e;
+        this.d = e;
+        RenderEffect createRuntimeShaderEffect = RenderEffect.createRuntimeShaderEffect(e, "img");
+        this.e = createRuntimeShaderEffect;
+        renderNode.setRenderEffect(createRuntimeShaderEffect);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0157  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x0164  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x016b  */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x015d  */
-    @Override // hh0
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void k(Canvas canvas) {
-        boolean z;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        int i;
-        float f5;
-        float f6;
-        float f7;
-        if (this.l0 == null) {
+    public final void a(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
+        if (this.x == f && this.y == f2 && this.z == f3 && this.A == f4 && this.t == f5 && this.u == f6 && this.v == f7 && this.w == f8) {
             return;
         }
-        float f8 = this.J0;
-        rl1 rl1Var = this.k0;
-        float f9 = rl1Var.l;
-        float f10 = rl1Var.k;
-        float f11 = f8 / (f9 - f10);
-        float f12 = hh0.o1;
-        float f13 = (f10 * f11) - f12;
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList = this.d;
-            if (i3 >= arrayList.size()) {
-                return;
-            }
-            c86 c86Var = (c86) arrayList.get(i3);
-            boolean z2 = c86Var.n;
-            float[] fArr = c86Var.k;
-            Paint paint = c86Var.c;
-            if (z2 || c86Var.o != 0.0f) {
-                float[] fArr2 = this.l0.b;
-                float f14 = fArr2.length < 2 ? 0.0f : fArr2[1] * f11;
-                long[] jArr = c86Var.a.a;
-                int i4 = ((int) (f12 / f14)) + 1;
-                c86Var.f.reset();
-                int max = Math.max(i2, this.J - i4);
-                int min = Math.min(this.l0.b.length - 1, this.K + i4);
-                boolean z3 = true;
-                int i5 = 0;
-                while (true) {
-                    z = hh0.E1;
-                    if (max > min) {
-                        break;
-                    }
-                    int i6 = max;
-                    long j = jArr[i6];
-                    if (j < 0) {
-                        f5 = f11;
-                        f6 = f13;
-                        f7 = f12;
-                    } else {
-                        float f15 = (this.l0.b[i6] * f11) - f13;
-                        float f16 = this.x;
-                        f5 = f11;
-                        float f17 = (j - f16) / (this.w - f16);
-                        float strokeWidth = paint.getStrokeWidth() / 2.0f;
-                        f6 = f13;
-                        f7 = f12;
-                        float u = dd8.u((getMeasuredHeight() - this.s) - hh0.r1, strokeWidth, f17, (getMeasuredHeight() - this.s) - strokeWidth);
-                        if (z) {
-                            int i7 = i5 + 1;
-                            if (i5 == 0) {
-                                fArr[i5] = f15;
-                                i5 += 2;
-                                fArr[i7] = u;
-                            } else {
-                                fArr[i5] = f15;
-                                fArr[i7] = u;
-                                int i8 = i5 + 3;
-                                fArr[i5 + 2] = f15;
-                                i5 += 4;
-                                fArr[i8] = u;
-                            }
-                        } else {
-                            Path path = c86Var.f;
-                            if (z3) {
-                                path.moveTo(f15, u);
-                                z3 = false;
-                            } else {
-                                path.lineTo(f15, u);
-                            }
-                        }
-                    }
-                    max = i6 + 1;
-                    f11 = f5;
-                    f13 = f6;
-                    f12 = f7;
+        this.x = f;
+        this.y = f2;
+        this.z = f3;
+        this.A = f4;
+        this.t = f5;
+        this.u = f6;
+        this.v = f7;
+        this.w = f8;
+        this.B = true;
+    }
+
+    public final void b(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9, float f10, float f11, int i, float f12, float f13, int i2) {
+        float f14;
+        float f15;
+        float f16;
+        float f17;
+        int length;
+        float f18 = f5 + f8;
+        if (f18 > f2) {
+            float f19 = f5 / f18;
+            f14 = f2 * f19;
+            f15 = (1.0f - f19) * f2;
+        } else {
+            f14 = f5;
+            f15 = f8;
+        }
+        float f20 = f6 + f7;
+        if (f20 > f2) {
+            float f21 = f6 / f20;
+            f16 = f2 * f21;
+            f17 = (1.0f - f21) * f2;
+        } else {
+            f16 = f6;
+            f17 = f7;
+        }
+        if (this.i != i2 || Math.abs(this.j - f) > 0.1f || Math.abs(this.k - f2) > 0.1f || Math.abs(this.l - f14) > 0.1f || Math.abs(this.m - f16) > 0.1f || Math.abs(this.n - f17) > 0.1f || Math.abs(this.o - f15) > 0.1f || Math.abs(this.p - f9) > 0.1f || Math.abs(this.q - f10) > 0.1f || Math.abs(this.r - f11) > 0.1f || this.s != i || this.B) {
+            this.B = false;
+            if (this.t > 0.0f) {
+                RuntimeShader runtimeShader = this.c;
+                if (runtimeShader == null) {
+                    gd.c();
+                    runtimeShader = gd.e(pm.z2(null, R.raw.liquid_glass_arrow_shader));
+                    this.c = runtimeShader;
                 }
-                f = f11;
-                f2 = f13;
-                f3 = f12;
-                canvas.save();
-                byte b = this.C0;
-                float f18 = 1.0f;
-                if (b == 2) {
-                    w9f w9fVar = this.D0;
-                    float f19 = w9fVar.f;
-                    f4 = f19 > 0.5f ? 0.0f : 1.0f - (f19 * 2.0f);
-                    canvas.scale((f19 * 2.0f) + 1.0f, 1.0f, w9fVar.d, w9fVar.e);
-                } else if (b == 1) {
-                    float f20 = this.D0.f;
-                    f4 = f20 < 0.3f ? 0.0f : f20;
-                    canvas.save();
-                    w9f w9fVar2 = this.D0;
-                    float f21 = w9fVar2.f;
-                    canvas.scale(f21, f21, w9fVar2.d, w9fVar2.e);
-                } else {
-                    if (b == 3) {
-                        f18 = this.D0.f;
-                    }
-                    paint.setAlpha((int) (c86Var.o * 255.0f * f18));
-                    if (this.K - this.J <= 100) {
-                        paint.setStrokeCap(Paint.Cap.SQUARE);
-                    } else {
-                        paint.setStrokeCap(Paint.Cap.ROUND);
-                    }
-                    if (z) {
-                        canvas.drawPath(c86Var.f, paint);
-                        i = 0;
-                    } else {
-                        i = 0;
-                        canvas.drawLines(fArr, 0, i5, paint);
-                    }
-                    canvas.restore();
-                }
-                f18 = f4;
-                paint.setAlpha((int) (c86Var.o * 255.0f * f18));
-                if (this.K - this.J <= 100) {
-                }
-                if (z) {
-                }
-                canvas.restore();
+                this.d = runtimeShader;
             } else {
-                f = f11;
-                f2 = f13;
-                f3 = f12;
-                i = i2;
+                this.d = this.b;
             }
-            i3++;
-            i2 = i;
-            f11 = f;
-            f13 = f2;
-            f12 = f3;
-        }
-    }
-
-    @Override // hh0
-    public final void n(Canvas canvas) {
-        boolean z;
-        ArrayList arrayList;
-        int i;
-        float f;
-        ArrayList arrayList2;
-        int i2;
-        float f2;
-        float f3;
-        getMeasuredHeight();
-        getMeasuredHeight();
-        ArrayList arrayList3 = this.d;
-        int size = arrayList3.size();
-        if (this.l0 != null) {
-            int i3 = 0;
-            while (i3 < size) {
-                c86 c86Var = (c86) arrayList3.get(i3);
-                boolean z2 = c86Var.n;
-                float[] fArr = c86Var.l;
-                Paint paint = c86Var.b;
-                float f4 = 0.0f;
-                if (z2 || c86Var.o != 0.0f) {
-                    c86Var.e.reset();
-                    int length = this.l0.b.length;
-                    long[] jArr = c86Var.a.a;
-                    c86Var.f.reset();
-                    int i4 = 0;
-                    int i5 = 0;
-                    while (true) {
-                        z = hh0.E1;
-                        if (i4 >= length) {
-                            break;
-                        }
-                        float f5 = f4;
-                        long[] jArr2 = jArr;
-                        long j = jArr2[i4];
-                        if (j < 0) {
-                            arrayList2 = arrayList3;
-                            i2 = size;
-                            f = f5;
-                        } else {
-                            f = f5;
-                            ll1 ll1Var = this.l0;
-                            arrayList2 = arrayList3;
-                            float f6 = ll1Var.b[i4] * this.G0;
-                            if (hh0.F1) {
-                                f3 = this.n0;
-                                f2 = this.o0;
-                                i2 = size;
-                            } else {
-                                i2 = size;
-                                float f7 = ll1Var.e;
-                                f2 = ll1Var.f;
-                                f3 = f7;
-                            }
-                            float f8 = (1.0f - ((j - f2) / (f3 - f2))) * this.F0;
-                            if (z) {
-                                int i6 = i5 + 1;
-                                if (i5 == 0) {
-                                    fArr[i5] = f6;
-                                    i5 += 2;
-                                    fArr[i6] = f8;
-                                } else {
-                                    fArr[i5] = f6;
-                                    fArr[i6] = f8;
-                                    int i7 = i5 + 3;
-                                    fArr[i5 + 2] = f6;
-                                    i5 += 4;
-                                    fArr[i7] = f8;
-                                }
-                            } else {
-                                Path path = c86Var.e;
-                                if (i4 == 0) {
-                                    path.moveTo(f6, f8);
-                                } else {
-                                    path.lineTo(f6, f8);
-                                }
-                            }
-                        }
-                        i4++;
-                        jArr = jArr2;
-                        f4 = f;
-                        arrayList3 = arrayList2;
-                        size = i2;
-                    }
-                    arrayList = arrayList3;
-                    i = size;
-                    float f9 = f4;
-                    c86Var.j = i5;
-                    if (c86Var.n || c86Var.o != f9) {
-                        paint.setAlpha((int) (c86Var.o * 255.0f));
-                        if (z) {
-                            canvas.drawLines(fArr, 0, c86Var.j, paint);
-                        } else {
-                            canvas.drawPath(c86Var.e, paint);
-                        }
-                    }
-                } else {
-                    arrayList = arrayList3;
-                    i = size;
-                }
-                i3++;
-                arrayList3 = arrayList;
-                size = i;
+            this.s = i;
+            float alpha = Color.alpha(i) / 255.0f;
+            float f22 = 1.0f / i2;
+            this.i = i2;
+            this.j = f;
+            this.k = f2;
+            this.n = f17;
+            this.m = f16;
+            this.o = f15;
+            this.l = f14;
+            this.p = f9;
+            this.d.setFloatUniform("size", (f / 2.0f) * f22, (f2 / 2.0f) * f22);
+            this.d.setFloatUniform("radius", f17 * f22, f16 * f22, f15 * f22, f14 * f22);
+            this.d.setFloatUniform("thickness", f9 * f22);
+            RuntimeShader runtimeShader2 = this.d;
+            this.q = f10;
+            runtimeShader2.setFloatUniform("refract_intensity", f10);
+            RuntimeShader runtimeShader3 = this.d;
+            this.r = f11;
+            runtimeShader3.setFloatUniform("refract_index", f11);
+            this.d.setFloatUniform("foreground_color_premultiplied", (Color.red(i) / 255.0f) * alpha, (Color.green(i) / 255.0f) * alpha, (Color.blue(i) / 255.0f) * alpha, alpha);
+            RuntimeShader runtimeShader4 = this.d;
+            if (runtimeShader4 == this.c) {
+                runtimeShader4.setFloatUniform("arrow", this.t * f22, this.u * f22, this.v * f22, this.w * f22);
+                this.d.setFloatUniform("arrow_axis", this.x * f22, this.y * f22, this.z, this.A);
+            }
+            int i3 = (i2 * i2) + 1;
+            RenderEffect[] renderEffectArr = this.f;
+            if (renderEffectArr == null || renderEffectArr.length != i3) {
+                this.f = new RenderEffect[i3];
+                this.g = new float[i3];
+                this.h = new float[i3];
+            } else {
+                Arrays.fill(renderEffectArr, (Object) null);
             }
         }
-    }
-
-    @Override // hh0
-    public final void t() {
-        this.T0 = true;
-        super.t();
+        float f23 = i2;
+        float f24 = (((f / 2.0f) + f3) - f12) / f23;
+        float f25 = (((f2 / 2.0f) + f4) - f13) / f23;
+        if (f12 == ((int) f12) && f13 == ((int) f13)) {
+            int i4 = (int) (-f13);
+            int i5 = i4 % i2;
+            if (i5 == 0) {
+                i5 = 0;
+            } else if ((((i4 ^ i2) >> 31) | 1) <= 0) {
+                i5 += i2;
+            }
+            int i6 = (int) (-f12);
+            int i7 = i6 % i2;
+            length = (i5 * i2) + (i7 == 0 ? 0 : (((i6 ^ i2) >> 31) | 1) > 0 ? i7 : i7 + i2);
+        } else {
+            length = this.f.length - 1;
+        }
+        RenderEffect renderEffect = this.f[length];
+        if (renderEffect == null || this.g[length] != f24 || this.h[length] != f25) {
+            this.d.setFloatUniform("center", f24, f25);
+            renderEffect = RenderEffect.createRuntimeShaderEffect(this.d, "img");
+            this.f[length] = renderEffect;
+            this.g[length] = f24;
+            this.h[length] = f25;
+        }
+        if (this.e != renderEffect) {
+            RenderNode renderNode = this.a;
+            this.e = renderEffect;
+            renderNode.setRenderEffect(renderEffect);
+        }
     }
 }

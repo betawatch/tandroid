@@ -1,118 +1,165 @@
 // default package
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.ui.Components.CheckBoxBase;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class cg2 extends zth {
-    public int a;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public final /* synthetic */ ig2 m;
-    public final SparseIntArray b = new SparseIntArray();
-    public final SparseIntArray c = new SparseIntArray();
-    public final ArrayList j = new ArrayList();
-    public final ArrayList k = new ArrayList();
-    public final ArrayList l = new ArrayList();
+public class cg2 extends View {
+    public final CheckBoxBase a;
+    public Drawable b;
+    public int c;
 
-    public cg2(ig2 ig2Var) {
-        this.m = ig2Var;
+    public cg2(int i, ave aveVar, Context context) {
+        super(context);
+        this.a = new CheckBoxBase(i, aveVar, this);
     }
 
-    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
-        if (i2 >= 0) {
-            sparseIntArray.put(i2, i);
-        }
+    public final void a(boolean z, boolean z2) {
+        this.a.f(-1, z, z2);
     }
 
-    @Override // zth
-    public final boolean a(int i, int i2) {
-        return b(i, i2) && this.m.G0 != i2;
+    public final void b(int i, int i2, int i3) {
+        this.a.h(i, i2, i3);
     }
 
-    @Override // zth
-    public final boolean b(int i, int i2) {
-        int i3 = this.h;
-        ig2 ig2Var = this.m;
-        if (i >= i3 && i < this.i && i2 >= ig2Var.a1 && i2 < ig2Var.b1) {
-            return ((TLObject) this.k.get(i - i3)).equals(ig2Var.J.get(i2 - ig2Var.a1));
-        }
-        int i4 = this.f;
-        if (i >= i4 && i < this.g && i2 >= ig2Var.X0 && i2 < ig2Var.Y0) {
-            return ((TLObject) this.l.get(i - i4)).equals(ig2Var.K.get(i2 - ig2Var.X0));
-        }
-        int i5 = this.d;
-        return (i < i5 || i >= this.e || i2 < ig2Var.H0 || i2 >= ig2Var.I0) ? this.b.get(i) == this.c.get(i2) : ((TLObject) this.j.get(i - i5)).equals(ig2Var.I.get(i2 - ig2Var.H0));
-    }
-
-    @Override // zth
-    public final int c() {
-        return this.m.g1;
-    }
-
-    @Override // zth
-    public final int d() {
+    public CheckBoxBase getCheckBoxBase() {
         return this.a;
     }
 
-    public final void e(SparseIntArray sparseIntArray) {
-        sparseIntArray.clear();
-        ig2 ig2Var = this.m;
-        f(1, ig2Var.y0, sparseIntArray);
-        f(2, ig2Var.C0, sparseIntArray);
-        f(3, ig2Var.D0, sparseIntArray);
-        f(4, ig2Var.F0, sparseIntArray);
-        f(5, ig2Var.G0, sparseIntArray);
-        f(6, ig2Var.J0, sparseIntArray);
-        f(7, ig2Var.K0, sparseIntArray);
-        f(8, ig2Var.v0, sparseIntArray);
-        f(9, ig2Var.w0, sparseIntArray);
-        f(10, ig2Var.x0, sparseIntArray);
-        f(11, ig2Var.e1, sparseIntArray);
-        f(12, ig2Var.f1, sparseIntArray);
-        f(13, ig2Var.V, sparseIntArray);
-        f(14, ig2Var.W, sparseIntArray);
-        f(15, ig2Var.X, sparseIntArray);
-        f(16, ig2Var.h0, sparseIntArray);
-        f(17, ig2Var.g0, sparseIntArray);
-        f(18, ig2Var.i0, sparseIntArray);
-        f(19, ig2Var.k0, sparseIntArray);
-        f(20, ig2Var.p0, sparseIntArray);
-        f(21, ig2Var.l0, sparseIntArray);
-        f(22, ig2Var.m0, sparseIntArray);
-        int i = 23;
-        f(23, ig2Var.n0, sparseIntArray);
-        if (ig2Var.x) {
-            i = 24;
-            f(24, ig2Var.o0, sparseIntArray);
+    public boolean getDrawUnchecked() {
+        return this.a.z;
+    }
+
+    public float getProgress() {
+        return this.a.getProgress();
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.l = true;
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.l = false;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.b == null) {
+            this.a.a(canvas);
+            return;
         }
-        f(i + 1, ig2Var.j0, sparseIntArray);
-        f(i + 2, ig2Var.E0, sparseIntArray);
-        f(i + 3, ig2Var.W0, sparseIntArray);
-        f(i + 4, ig2Var.Z0, sparseIntArray);
-        f(i + 5, ig2Var.c1, sparseIntArray);
-        f(i + 6, ig2Var.Q0, sparseIntArray);
-        f(i + 7, ig2Var.R0, sparseIntArray);
-        f(i + 8, ig2Var.S0, sparseIntArray);
-        f(i + 9, ig2Var.T0, sparseIntArray);
-        f(i + 10, ig2Var.V0, sparseIntArray);
-        f(i + 11, ig2Var.U0, sparseIntArray);
-        f(i + 12, ig2Var.d1, sparseIntArray);
-        f(i + 13, ig2Var.i1, sparseIntArray);
-        f(i + 14, ig2Var.j1, sparseIntArray);
-        f(i + 15, ig2Var.k1, sparseIntArray);
-        f(i + 16, ig2Var.l1, sparseIntArray);
-        f(i + 17, ig2Var.m1, sparseIntArray);
-        f(i + 18, ig2Var.q0, sparseIntArray);
-        f(i + 19, ig2Var.r0, sparseIntArray);
-        f(i + 20, ig2Var.s0, sparseIntArray);
-        f(i + 21, ig2Var.t0, sparseIntArray);
-        f(i + 22, ig2Var.u0, sparseIntArray);
+        int measuredWidth = getMeasuredWidth() >> 1;
+        int measuredHeight = getMeasuredHeight() >> 1;
+        Drawable drawable = this.b;
+        drawable.setBounds(op1.z(2, measuredWidth, drawable), op1.y(2, measuredHeight, this.b), op1.w(2, measuredWidth, this.b), op1.j(2, measuredHeight, this.b));
+        this.b.draw(canvas);
+        Paint paint = new Paint();
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(pm.M(1.2f));
+        paint.setColor(eve.v0(null, eve.O6, false));
+        canvas.drawCircle(measuredWidth, measuredHeight, measuredWidth - pm.M(1.5f), paint);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Switch");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.a.q);
+    }
+
+    @Override // android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.a.e(0, 0, i3 - i, i4 - i2);
+    }
+
+    public void setCirclePaintProvider(wv4 wv4Var) {
+        CheckBoxBase checkBoxBase = this.a;
+        if (checkBoxBase.I == wv4Var) {
+            return;
+        }
+        checkBoxBase.I = wv4Var;
+        checkBoxBase.b();
+    }
+
+    public void setDrawBackgroundAsArc(int i) {
+        this.a.d(i);
+    }
+
+    public void setDrawUnchecked(boolean z) {
+        this.a.k(z);
+    }
+
+    public void setDuration(long j) {
+        this.a.J = j;
+    }
+
+    @Override // android.view.View
+    public void setEnabled(boolean z) {
+        CheckBoxBase checkBoxBase = this.a;
+        if (checkBoxBase.k != z) {
+            checkBoxBase.k = z;
+            checkBoxBase.b();
+        }
+        super.setEnabled(z);
+    }
+
+    public void setForbidden(boolean z) {
+        CheckBoxBase checkBoxBase = this.a;
+        if (checkBoxBase.n == z) {
+            return;
+        }
+        checkBoxBase.n = z;
+        checkBoxBase.b();
+    }
+
+    public void setIcon(int i) {
+        if (i != this.c) {
+            this.c = i;
+            if (i == 0) {
+                this.b = null;
+                return;
+            }
+            Drawable mutate = getContext().getDrawable(i).mutate();
+            this.b = mutate;
+            fwe.x(this, mutate, eve.O6, null, PorterDuff.Mode.MULTIPLY);
+        }
+    }
+
+    public void setNum(int i) {
+        String str;
+        CheckBoxBase checkBoxBase = this.a;
+        if (i >= 0) {
+            checkBoxBase.getClass();
+            str = String.valueOf(i + 1);
+        } else {
+            str = checkBoxBase.p != null ? checkBoxBase.E : null;
+        }
+        String str2 = checkBoxBase.E;
+        if (str2 == null) {
+            if (str == null) {
+                return;
+            }
+        } else if (str2.equals(str)) {
+            return;
+        }
+        checkBoxBase.E = str;
+        checkBoxBase.b();
+    }
+
+    public void setProgressDelegate(dg2 dg2Var) {
+        this.a.F = dg2Var;
     }
 }

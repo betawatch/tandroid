@@ -1,19 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class lxg implements lw7 {
-    public static final lxg a = new lxg();
+public final class lxg {
+    public static final lxg a;
+    public static final /* synthetic */ lxg[] b;
 
     static {
-        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)), 3)));
+        lxg lxgVar = new lxg("DEFAULT", 0);
+        a = lxgVar;
+        b = new lxg[]{lxgVar, new lxg("SIGNED", 1), new lxg("FIXED", 2)};
     }
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static lxg[] values() {
+        return (lxg[]) b.clone();
     }
 }

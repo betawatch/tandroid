@@ -2,26 +2,26 @@
 
 import android.os.Build;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class n90 implements lw7 {
+public final class n90 implements vt7 {
     public static final n90 a = new n90();
-    public static final hd4 b = hd4.c("packageName");
-    public static final hd4 c = hd4.c("versionName");
-    public static final hd4 d = hd4.c("appBuildVersion");
-    public static final hd4 e = hd4.c("deviceManufacturer");
-    public static final hd4 f = hd4.c("currentProcessDetails");
-    public static final hd4 g = hd4.c("appProcessDetails");
+    public static final ob4 b = ob4.c("appId");
+    public static final ob4 c = ob4.c("deviceModel");
+    public static final ob4 d = ob4.c("sessionSdkVersion");
+    public static final ob4 e = ob4.c("osVersion");
+    public static final ob4 f = ob4.c("logEnvironment");
+    public static final ob4 g = ob4.c("androidAppInfo");
 
-    @Override // u44
+    @Override // c34
     public final void a(Object obj, Object obj2) {
-        gl glVar = (gl) obj;
-        mw7 mw7Var = (mw7) obj2;
-        mw7Var.a(b, glVar.a);
-        mw7Var.a(c, glVar.b);
-        mw7Var.a(d, glVar.c);
-        mw7Var.a(e, Build.MANUFACTURER);
-        mw7Var.a(f, glVar.d);
-        mw7Var.a(g, glVar.e);
+        ft ftVar = (ft) obj;
+        wt7 wt7Var = (wt7) obj2;
+        wt7Var.a(b, ftVar.a);
+        wt7Var.a(c, Build.MODEL);
+        wt7Var.a(d, "3.0.8");
+        wt7Var.a(e, Build.VERSION.RELEASE);
+        wt7Var.a(f, vf6.b);
+        wt7Var.a(g, ftVar.b);
     }
 }

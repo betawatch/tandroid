@@ -1,179 +1,120 @@
 // default package
 
-import java.io.Serializable;
+import android.content.Context;
+import android.opengl.EGL14;
+import android.opengl.EGLDisplay;
+import java.util.Arrays;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class w83 extends ajb implements hu4 {
-    public final /* synthetic */ byte a = 1;
-    public byte b;
-    public final /* synthetic */ a93 c;
-    public Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final class w83 implements w05 {
+    public final Context a;
+    public final v83 b;
+    public sc3 c;
+    public final nl2 d;
+    public u05 e;
+    public v05 f;
+    public EGLDisplay i;
+    public int j = -1;
+    public int k = -1;
+    public t05 g = new an2((byte) 20);
+    public Executor h = dp3.a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w83(cd9 cd9Var, a93 a93Var, ad9 ad9Var, hx2 hx2Var) {
-        super(1, hx2Var);
-        this.e = cd9Var;
-        this.c = a93Var;
-        this.f = ad9Var;
+    public w83(Context context, v83 v83Var, nl2 nl2Var) {
+        this.a = context;
+        this.b = v83Var;
+        this.d = nl2Var;
+        byte b = 17;
+        this.e = new qii(b);
+        this.f = new cri(b);
     }
 
-    @Override // ih0
-    public final hx2 create(hx2 hx2Var) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        a93 a93Var = this.c;
-        switch (b) {
-            case 0:
-                return new w83((cd9) obj2, a93Var, (ad9) obj, hx2Var);
-            default:
-                return new w83(a93Var, (ux2) obj2, (vu4) obj, hx2Var);
+    public final void a(int i, int i2) {
+        if (this.i == null) {
+            this.i = kng.p();
+        }
+        EGL14.eglGetCurrentContext();
+        if (this.j == -1 || this.k == -1) {
+            this.j = i;
+            this.k = i2;
+        }
+        this.b.getClass();
+        if (this.c == null) {
+            inh.b(4, "initialCapacity");
+            Object[] objArr = new Object[4];
+            ko8 h = ko8.h(this.j, this.k);
+            int b = sp5.b(4, 1);
+            if (b > 4) {
+                objArr = Arrays.copyOf(objArr, b);
+            }
+            objArr[0] = h;
+            da9 o = xp5.o(1, objArr);
+            da9 da9Var = da9.e;
+            nl2 nl2Var = this.d;
+            this.c = sc3.j(this.a, o, da9Var, nl2Var, nl2Var.c == 1 ? 2 : 0);
         }
     }
 
-    @Override // hu4
-    public final Object invoke(Object obj) {
-        byte b = this.a;
-        fgf fgfVar = fgf.a;
-        hx2 hx2Var = (hx2) obj;
-        switch (b) {
-        }
-        return ((w83) create(hx2Var)).invokeSuspend(fgfVar);
+    @Override // w05
+    public final void b() {
+        this.f.f();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:17:0x005a  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0064  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0078  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x005f  */
-    @Override // ih0
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object invokeSuspend(Object obj) {
-        cd9 cd9Var;
-        ad9 ad9Var;
-        w63 w63Var;
-        Object obj2;
-        byte b = this.a;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        dy2 dy2Var = dy2.a;
-        a93 a93Var = this.c;
-        switch (b) {
-            case 0:
-                ad9 ad9Var2 = (ad9) obj3;
-                cd9 cd9Var2 = (cd9) obj4;
-                byte b2 = this.b;
-                try {
-                } catch (hy2 unused) {
-                    Object obj5 = cd9Var2.a;
-                    this.d = ad9Var2;
-                    this.b = (byte) 3;
-                    obj = a93Var.i(obj5, true, this);
-                    if (obj == dy2Var) {
-                        return dy2Var;
-                    }
-                }
-                if (b2 == 0) {
-                    x7i.b(obj);
-                    this.d = cd9Var2;
-                    this.b = (byte) 1;
-                    obj = ((vf4) a93Var.j.getValue()).a(new j83(3, (hx2) null), this);
-                    if (obj == dy2Var) {
-                        return dy2Var;
-                    }
-                    cd9Var = cd9Var2;
-                } else {
-                    if (b2 != 1) {
-                        if (b2 == 2) {
-                            ad9Var = (ad9) ((Serializable) this.d);
-                            x7i.b(obj);
-                            ad9Var.a = ((Number) obj).intValue();
-                            return fgf.a;
-                        }
-                        if (b2 != 3) {
-                            une.b("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        ad9Var2 = (ad9) ((Serializable) this.d);
-                        x7i.b(obj);
-                        ad9Var2.a = ((Number) obj).intValue();
-                        return fgf.a;
-                    }
-                    cd9Var = (cd9) ((Serializable) this.d);
-                    x7i.b(obj);
-                }
-                cd9Var.a = obj;
-                ev5 c = a93Var.c();
-                this.d = ad9Var2;
-                this.b = (byte) 2;
-                obj = c.b(this);
-                if (obj == dy2Var) {
-                    return dy2Var;
-                }
-                ad9Var = ad9Var2;
-                ad9Var.a = ((Number) obj).intValue();
-                return fgf.a;
-            default:
-                byte b3 = this.b;
-                if (b3 == 0) {
-                    x7i.b(obj);
-                    this.b = (byte) 1;
-                    obj = a93Var.h(true, this);
-                    if (obj == dy2Var) {
-                        return dy2Var;
-                    }
-                } else {
-                    if (b3 != 1) {
-                        if (b3 != 2) {
-                            if (b3 != 3) {
-                                une.b("call to 'resume' before 'invoke' with coroutine");
-                                return null;
-                            }
-                            Object obj6 = this.d;
-                            x7i.b(obj);
-                            return obj6;
-                        }
-                        w63Var = (w63) this.d;
-                        x7i.b(obj);
-                        obj2 = w63Var.b;
-                        if ((obj2 == null ? obj2.hashCode() : 0) == w63Var.c) {
-                            une.b("Data in DataStore was mutated but DataStore is only compatible with Immutable types.");
-                            return null;
-                        }
-                        if (!lv5.a(w63Var.b, obj)) {
-                            this.d = obj;
-                            this.b = (byte) 3;
-                            if (a93Var.i(obj, true, this) == dy2Var) {
-                                return dy2Var;
-                            }
-                        }
-                        return obj;
-                    }
-                    x7i.b(obj);
-                }
-                w63Var = (w63) obj;
-                gj1 gj1Var = new gj1((vu4) obj3, w63Var, null, (byte) 4);
-                this.d = w63Var;
-                this.b = (byte) 2;
-                obj = w4h.c((ux2) obj4, gj1Var, this);
-                if (obj == dy2Var) {
-                    return dy2Var;
-                }
-                obj2 = w63Var.b;
-                if ((obj2 == null ? obj2.hashCode() : 0) == w63Var.c) {
-                }
+    @Override // w05
+    public final void c(q05 q05Var, x05 x05Var, long j) {
+        try {
+            a(x05Var.c, x05Var.d);
+            this.c.getClass();
+            throw null;
+        } catch (kmf | z05 e) {
+            this.h.execute(new ge2((Object) this, (Object) e, j, (byte) 20));
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w83(a93 a93Var, ux2 ux2Var, vu4 vu4Var, hx2 hx2Var) {
-        super(1, hx2Var);
-        this.c = a93Var;
-        this.e = ux2Var;
-        this.f = vu4Var;
+    @Override // w05
+    public final void d(x05 x05Var) {
+        this.e.y(x05Var);
+        this.e.j();
+    }
+
+    @Override // w05
+    public final void e(Executor executor, ud3 ud3Var) {
+        this.g = ud3Var;
+        this.h = executor;
+    }
+
+    @Override // w05
+    public final void f(yy6 yy6Var) {
+        this.f = yy6Var;
+    }
+
+    @Override // w05
+    public final void flush() {
+        sc3 sc3Var = this.c;
+        if (sc3Var != null) {
+            sc3Var.flush();
+        }
+        this.e.N();
+        this.e.j();
+    }
+
+    @Override // w05
+    public final void g(u05 u05Var) {
+        this.e = u05Var;
+        u05Var.j();
+    }
+
+    @Override // w05
+    public final void release() {
+        sc3 sc3Var = this.c;
+        if (sc3Var != null) {
+            sc3Var.release();
+        }
+        try {
+            kng.d();
+        } catch (z05 e) {
+            throw new kmf(e);
+        }
     }
 }

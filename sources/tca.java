@@ -1,130 +1,79 @@
 // default package
 
-import android.content.Context;
-import android.os.Parcel;
-import android.os.RemoteException;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class tca {
-    public static final ii6 b = new ii6("Session", null);
-    public final yng a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class tca implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lda b;
 
-    public tca(Context context, String str, String str2) {
-        yng yngVar;
-        try {
-            yngVar = lkg.b(context).b0(str, str2, new mjg(this));
-        } catch (RemoteException | mk7 e) {
-            lkg.a.a(e, "Unable to call %s on %s.", "newSessionImpl", glg.class.getSimpleName());
-            yngVar = null;
-        }
-        this.a = yngVar;
+    public /* synthetic */ tca(lda ldaVar, byte b) {
+        this.a = b;
+        this.b = ldaVar;
     }
 
-    public final String a() {
-        z6i.e("Must be called from the main thread.");
-        yng yngVar = this.a;
-        if (yngVar != null) {
-            try {
-                lng lngVar = (lng) yngVar;
-                Parcel T = lngVar.T(lngVar.R(), 3);
-                String readString = T.readString();
-                T.recycle();
-                return readString;
-            } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "getSessionId", yng.class.getSimpleName());
-            }
-        }
-        return null;
-    }
-
-    public final boolean b() {
-        z6i.e("Must be called from the main thread.");
-        yng yngVar = this.a;
-        if (yngVar != null) {
-            try {
-                lng lngVar = (lng) yngVar;
-                Parcel T = lngVar.T(lngVar.R(), 5);
-                int i = ytg.a;
-                boolean z = T.readInt() != 0;
-                T.recycle();
-                return z;
-            } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "isConnected", yng.class.getSimpleName());
-            }
-        }
-        return false;
-    }
-
-    public final boolean c() {
-        z6i.e("Must be called from the main thread.");
-        yng yngVar = this.a;
-        if (yngVar != null) {
-            try {
-                lng lngVar = (lng) yngVar;
-                Parcel T = lngVar.T(lngVar.R(), 6);
-                int i = ytg.a;
-                boolean z = T.readInt() != 0;
-                T.recycle();
-                return z;
-            } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "isConnecting", yng.class.getSimpleName());
-            }
-        }
-        return false;
-    }
-
-    public final void d(int i) {
-        yng yngVar = this.a;
-        if (yngVar == null) {
-            return;
-        }
-        try {
-            lng lngVar = (lng) yngVar;
-            Parcel R = lngVar.R();
-            R.writeInt(i);
-            lngVar.V(R, 13);
-        } catch (RemoteException e) {
-            b.a(e, "Unable to call %s on %s.", "notifySessionEnded", yng.class.getSimpleName());
-        }
-    }
-
-    public final int e() {
-        z6i.e("Must be called from the main thread.");
-        yng yngVar = this.a;
-        if (yngVar != null) {
-            try {
-                lng lngVar = (lng) yngVar;
-                Parcel T = lngVar.T(lngVar.R(), 17);
-                int readInt = T.readInt();
-                T.recycle();
-                if (readInt >= 211100000) {
-                    lng lngVar2 = (lng) yngVar;
-                    Parcel T2 = lngVar2.T(lngVar2.R(), 18);
-                    int readInt2 = T2.readInt();
-                    T2.recycle();
-                    return readInt2;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        switch (this.a) {
+            case 0:
+                pm.h3(new j1a(this, (byte) 14));
+                break;
+            default:
+                lda ldaVar = this.b;
+                v62 v62Var = ldaVar.E1;
+                r0b r0bVar = ldaVar.K1;
+                br4 br4Var = ldaVar.s2;
+                if (!TextUtils.isEmpty(br4Var.r.getText())) {
+                    ldaVar.z0(false);
                 }
-            } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "getSessionStartType", yng.class.getSimpleName());
-            }
+                if (ldaVar.u2) {
+                    String obj = br4Var.r.getText().toString();
+                    if (obj.length() != 0) {
+                        if (r0bVar != null) {
+                            r0bVar.d.setText(md6.M0(2131747703, null));
+                        }
+                    } else if (ldaVar.z1.getAdapter() != v62Var) {
+                        int D0 = ldaVar.D0();
+                        r0bVar.d.setText(md6.M0(2131747703, null));
+                        r0bVar.e(false, true);
+                        ldaVar.z0(false);
+                        v62Var.f();
+                        if (D0 > 0) {
+                            ldaVar.B1.g1(0, -D0);
+                        }
+                    }
+                    ida idaVar = ldaVar.G1;
+                    if (idaVar != null) {
+                        idaVar.E(obj);
+                        break;
+                    }
+                }
+                break;
         }
-        return 0;
     }
 
-    public final jo5 f() {
-        yng yngVar = this.a;
-        if (yngVar != null) {
-            try {
-                lng lngVar = (lng) yngVar;
-                Parcel T = lngVar.T(lngVar.R(), 1);
-                jo5 T2 = nw7.T(T.readStrongBinder());
-                T.recycle();
-                return T2;
-            } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "getWrappedObject", yng.class.getSimpleName());
-            }
-        }
-        return null;
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

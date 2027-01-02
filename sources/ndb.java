@@ -1,47 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ndb implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ odb b;
-    public final /* synthetic */ Runnable c;
-    public final /* synthetic */ boolean d;
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.view.MenuItem;
 
-    public /* synthetic */ ndb(odb odbVar, Runnable runnable, boolean z) {
-        this.b = odbVar;
-        this.c = runnable;
-        this.d = z;
-    }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public interface ndb extends MenuItem {
+    ndb a(k37 k37Var);
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.d;
-        Runnable runnable = this.c;
-        odb odbVar = this.b;
-        switch (b) {
-            case 0:
-                odbVar.g(runnable, z);
-                break;
-            default:
-                runnable.run();
-                neb nebVar = odbVar.a;
-                sj5 sj5Var = nebVar.X0;
-                sj5Var.a.t(rf6.M0(z ? 2131744074 : 2131744075, null), false, true);
-                sj5Var.invalidate();
-                nebVar.f(true, true);
-                nebVar.d0(true);
-                nebVar.M0.a(false, true);
-                nebVar.N0.b(true, true);
-                nebVar.i0(true, true);
-                break;
-        }
-    }
+    k37 b();
 
-    public /* synthetic */ ndb(odb odbVar, boolean z, Runnable runnable) {
-        this.b = odbVar;
-        this.d = z;
-        this.c = runnable;
-    }
+    @Override // android.view.MenuItem
+    int getAlphabeticModifiers();
+
+    @Override // android.view.MenuItem
+    CharSequence getContentDescription();
+
+    @Override // android.view.MenuItem
+    ColorStateList getIconTintList();
+
+    @Override // android.view.MenuItem
+    PorterDuff.Mode getIconTintMode();
+
+    @Override // android.view.MenuItem
+    int getNumericModifiers();
+
+    @Override // android.view.MenuItem
+    CharSequence getTooltipText();
+
+    @Override // android.view.MenuItem
+    MenuItem setAlphabeticShortcut(char c, int i);
+
+    @Override // android.view.MenuItem
+    ndb setContentDescription(CharSequence charSequence);
+
+    @Override // android.view.MenuItem
+    MenuItem setIconTintList(ColorStateList colorStateList);
+
+    @Override // android.view.MenuItem
+    MenuItem setIconTintMode(PorterDuff.Mode mode);
+
+    @Override // android.view.MenuItem
+    MenuItem setNumericShortcut(char c, int i);
+
+    @Override // android.view.MenuItem
+    MenuItem setShortcut(char c, char c2, int i, int i2);
+
+    @Override // android.view.MenuItem
+    ndb setTooltipText(CharSequence charSequence);
 }

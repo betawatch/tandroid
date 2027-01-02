@@ -1,47 +1,46 @@
 // default package
 
-import java.util.concurrent.CountDownLatch;
-import org.telegram.tgnet.TLRPC;
+import java.io.File;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class yd4 implements Runnable {
-    public final /* synthetic */ le4 a;
-    public final /* synthetic */ wd4[] b;
-    public final /* synthetic */ TLRPC.Document c;
-    public final /* synthetic */ tq5 d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ xd4 h;
-    public final /* synthetic */ long n;
-    public final /* synthetic */ boolean r;
-    public final /* synthetic */ int s;
-    public final /* synthetic */ CountDownLatch w;
+public final class yd4 extends k06 implements ls4 {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ yd4(le4 le4Var, wd4[] wd4VarArr, TLRPC.Document document, tq5 tq5Var, Object obj, int i, xd4 xd4Var, long j, boolean z, int i2, CountDownLatch countDownLatch) {
-        this.a = le4Var;
-        this.b = wd4VarArr;
-        this.c = document;
-        this.d = tq5Var;
-        this.e = obj;
-        this.f = i;
-        this.h = xd4Var;
-        this.n = j;
-        this.r = z;
-        this.s = i2;
-        this.w = countDownLatch;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ yd4(Object obj, byte b) {
+        super(0);
+        this.b = b;
+        this.c = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        TLRPC.Document document = this.c;
-        tq5 tq5Var = this.d;
-        String str = null;
-        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = (document != null || tq5Var == null) ? null : tq5Var.f;
-        if (document == null && tq5Var != null) {
-            str = "mp4";
+    @Override // ls4
+    public final Object invoke() {
+        switch (this.b) {
+            case 0:
+                Object obj = zd4.e;
+                File file = (File) this.c;
+                synchronized (obj) {
+                    zd4.d.remove(file.getAbsolutePath());
+                }
+                return egf.a;
+            case 1:
+                ((cg5) this.c).dispose();
+                return egf.a;
+            case 2:
+                File file2 = (File) ((gm8) this.c).invoke();
+                String name = file2.getName();
+                name.getClass();
+                int lastIndexOf = name.lastIndexOf(46, name.length() - 1);
+                if ((lastIndexOf != -1 ? name.substring(lastIndexOf + 1, name.length()) : "").equals("preferences_pb")) {
+                    File absoluteFile = file2.getAbsoluteFile();
+                    absoluteFile.getClass();
+                    return absoluteFile;
+                }
+                throw new IllegalStateException(("File extension for file: " + file2 + " does not match required extension for Preferences file: preferences_pb").toString());
+            default:
+                return iqg.c((rqf) this.c);
         }
-        this.b[0] = this.a.b0(document, null, null, tL_fileLocationToBeDeprecated, tq5Var, this.e, str, (document != null || tq5Var == null) ? 0L : tq5Var.r, this.f, this.h, this.n, this.r, this.s);
-        this.w.countDown();
     }
 }

@@ -1,26 +1,32 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Rect;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public enum q39 implements tk {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(-257),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(-258),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(-259),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(-262),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(-37),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF8(-38),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF10(-39),
+    b(-65535);
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class q39 {
-    public Bitmap a;
-    public int b;
-    public final Rect c = new Rect();
-    public int d;
-    public int e;
-    public float f;
-    public boolean[] g;
-    public float[] h;
-    public int i;
-    public int j;
-    public int k;
-    public int l;
-    public float[] m;
-    public float[] n;
-    public float[] o;
-    public boolean[] p;
-    public int[] q;
+    public final int a;
+
+    q39(int i) {
+        this.a = i;
+    }
+
+    @Override // tk
+    public final int a() {
+        return this.a;
+    }
 }

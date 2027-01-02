@@ -1,29 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g09 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ j09 b;
-    public final /* synthetic */ int c;
+public final class g09 {
+    public static final g09[] f = new g09[4];
+    public boolean a;
+    public boolean b;
+    public int c;
+    public Object d;
+    public Object e;
 
-    public /* synthetic */ g09(j09 j09Var, int i, byte b) {
-        this.a = b;
-        this.b = j09Var;
-        this.c = i;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        j09 j09Var = this.b;
+    public g09(int i, byte b) {
         switch (b) {
-            case 0:
-                j09Var.b.f(i, j09Var.d.i(i));
+            case 2:
+                this.e = new ArrayList();
+                this.d = new ArrayList();
+                this.c = i;
                 break;
             default:
-                j09Var.b.f(i, j09Var.d.i(i));
+                this.e = new ArrayList();
+                this.c = i;
+                String string = rd7.w1(i).d4.getString("qrBackdrops", null);
+                if (!TextUtils.isEmpty(string)) {
+                    try {
+                        SerializedData serializedData = new SerializedData(Utilities.w(string));
+                        pvc a = pvc.a(serializedData, serializedData.readInt32(false), false);
+                        if (a instanceof qvc) {
+                            this.d = (qvc) a;
+                        }
+                        serializedData.cleanup();
+                        break;
+                    } catch (Exception e) {
+                        xc4.g(e, true);
+                    }
+                }
                 break;
         }
     }

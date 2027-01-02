@@ -1,51 +1,36 @@
 // default package
 
-import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.Path;
-import android.widget.FrameLayout;
-import java.util.HashSet;
+import android.graphics.drawable.Drawable;
+import android.view.animation.OvershootInterpolator;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class f0a extends FrameLayout implements tue {
-    private final Path a;
-    public cn0 b;
+public final class f0a {
+    public int a;
+    public ArrayList b;
+    public float c = 1.0f;
+    public final OvershootInterpolator d = new OvershootInterpolator(3.0f);
+    public final /* synthetic */ g0a e;
 
-    public f0a(Activity activity) {
-        super(activity);
-        this.a = new Path();
+    public f0a(g0a g0aVar) {
+        this.e = g0aVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.a.rewind();
-        this.a.addRoundRect(pm.M(9.0f), pm.M(9.0f), i - pm.M(9.0f), i2 - pm.M(9.0f), pm.M(16.0f), pm.M(16.0f), Path.Direction.CW);
-    }
-
-    public void setBlurredBackground(cn0 cn0Var) {
-        this.b = cn0Var;
-        setBackground(cn0Var);
-    }
-
-    @Override // tue
-    public final void updateColors() {
-        cn0 cn0Var = this.b;
-        if (cn0Var != null) {
-            cn0Var.updateColors();
+    public final void a(Canvas canvas, Drawable drawable, n0a n0aVar, float f) {
+        if (drawable != null) {
+            drawable.setAlpha((int) (f * 255.0f));
+            drawable.draw(canvas);
+            drawable.setColorFilter(this.e.n3.o1);
+        } else if ((n0aVar.r || n0aVar.S) && n0aVar.f != null) {
+            canvas.save();
+            ImageReceiver imageReceiver = n0aVar.f;
+            canvas.clipRect(imageReceiver.O0, imageReceiver.P0, imageReceiver.v(), n0aVar.f.w());
+            n0aVar.f.setAlpha(f);
+            n0aVar.f.g(canvas);
+            canvas.restore();
         }
-    }
-
-    @Override // tue
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

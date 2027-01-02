@@ -1,89 +1,119 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class y5g implements Runnable {
-    public final /* synthetic */ gg7 a;
-    public final /* synthetic */ s8d[] b;
-    public final /* synthetic */ double c;
-    public final /* synthetic */ double d;
-    public final /* synthetic */ int[] e;
-    public final /* synthetic */ ConnectionsManager f;
-    public final /* synthetic */ j52 h;
-    public final /* synthetic */ String n;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class y5g extends y34 {
+    public final gf6 v0;
+    public boolean w0;
+    public int x0;
+    public int y0;
+    public final w5g z0;
 
-    public /* synthetic */ y5g(gg7 gg7Var, s8d[] s8dVarArr, double d, double d2, int[] iArr, ConnectionsManager connectionsManager, j52 j52Var, String str) {
-        this.a = gg7Var;
-        this.b = s8dVarArr;
-        this.c = d;
-        this.d = d2;
-        this.e = iArr;
-        this.f = connectionsManager;
-        this.h = j52Var;
-        this.n = str;
+    public y5g(Context context, PointF pointF, int i, w5g w5gVar, float f, int i2) {
+        super(context, pointF);
+        gf6 gf6Var = new gf6(context, f);
+        this.v0 = gf6Var;
+        gf6Var.setMaxWidth(i2);
+        gf6Var.e(0, this.x0);
+        this.z0 = w5gVar;
+        String str = w5gVar.c;
+        String a = w5gVar.a();
+        gf6Var.d(i, str);
+        gf6Var.setText(a);
+        m();
+        addView(gf6Var, f2i.e(-2, -2, 51));
+        setClipChildren(false);
+        setClipToPadding(false);
+        k();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        sae saeVar = new sae();
-        saeVar.bot = this.a.u1(this.b[0]);
-        saeVar.query = "";
-        saeVar.offset = "";
-        b2c b2cVar = new b2c((byte) 0);
-        saeVar.geo_point = b2cVar;
-        final double d = this.c;
-        b2cVar.lat = d;
-        final double d2 = this.d;
-        b2cVar._long = d2;
-        saeVar.peer = new p4c();
-        final int[] iArr = this.e;
-        final j52 j52Var = this.h;
-        final String str = this.n;
-        iArr[0] = this.f.sendRequest(saeVar, new RequestDelegate() { // from class: x5g
-            @Override // org.telegram.tgnet.RequestDelegate
-            public final void run(final TLObject tLObject, jxb jxbVar) {
-                final int[] iArr2 = iArr;
-                final j52 j52Var2 = j52Var;
-                final double d3 = d;
-                final double d4 = d2;
-                final String str2 = str;
-                pm.h3(new Runnable() { // from class: w5g
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        iArr2[0] = 0;
-                        TLObject tLObject2 = tLObject;
-                        boolean z = tLObject2 instanceof kld;
-                        j52 j52Var3 = j52Var2;
-                        if (z) {
-                            kld kldVar = (kld) tLObject2;
-                            if (!kldVar.results.isEmpty()) {
-                                pmb pmbVar = kldVar.results.get(0);
-                                String str3 = pmbVar.title;
-                                try {
-                                    float parseFloat = Float.parseFloat(pmbVar.description);
-                                    a6g a6gVar = new a6g();
-                                    a6gVar.a = d3;
-                                    a6gVar.b = d4;
-                                    a6gVar.c = str3;
-                                    a6gVar.d = parseFloat;
-                                    xei.a = str2;
-                                    xei.b = a6gVar;
-                                    j52Var3.a(a6gVar);
-                                    return;
-                                } catch (Exception unused) {
-                                    j52Var3.a(null);
-                                    return;
-                                }
-                            }
-                        }
-                        j52Var3.a(null);
-                    }
-                });
-            }
-        });
+    @Override // y34
+    public final x34 a() {
+        return new x5g(this, getContext());
+    }
+
+    public int getColor() {
+        return this.x0;
+    }
+
+    @Override // y34
+    public float getMaxScale() {
+        return 1.5f;
+    }
+
+    @Override // y34
+    public z69 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new z69();
+        }
+        float scaleX = viewGroup.getScaleX();
+        float M = (pm.M(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
+        float M2 = (pm.M(64.0f) / scaleX) + (getScale() * getMeasuredHeight());
+        float e = dja.e(M, 2.0f, getPositionX(), scaleX);
+        return new z69(e, dja.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
+    }
+
+    @Override // y34
+    public float getStickyPaddingBottom() {
+        return this.v0.N;
+    }
+
+    @Override // y34
+    public float getStickyPaddingLeft() {
+        return this.v0.M;
+    }
+
+    @Override // y34
+    public float getStickyPaddingRight() {
+        return this.v0.M;
+    }
+
+    @Override // y34
+    public float getStickyPaddingTop() {
+        return this.v0.N;
+    }
+
+    public int getType() {
+        return this.y0;
+    }
+
+    public int getTypesCount() {
+        return this.v0.getTypesCount() - (!this.w0 ? 1 : 0);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        k();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        k();
+    }
+
+    public void setColor(int i) {
+        this.w0 = true;
+        this.x0 = i;
+    }
+
+    @Override // y34
+    public void setIsVideo(boolean z) {
+        this.v0.setIsVideo(true);
+    }
+
+    public void setMaxWidth(int i) {
+        this.v0.setMaxWidth(i);
+    }
+
+    public void setType(int i) {
+        this.y0 = i;
+        this.v0.e(i, this.x0);
     }
 }

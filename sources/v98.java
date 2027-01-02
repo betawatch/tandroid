@@ -1,128 +1,201 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class v98 extends FrameLayout {
-    public int H;
-    public int I;
-    public g98 J;
-    public cn0 K;
-    public cn0 L;
-    public boolean M;
-    private Path N;
-    public int O;
-    public final u98 a;
-    public final l86 b;
-    public final xs c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class v98 implements mdf {
+    public final wv3 a;
+    public final ue1 b = new ue1(10, new byte[10]);
+    public byte c = 0;
     public int d;
-    public final un e;
-    public final ArrayList f;
-    public h98 h;
-    public final RectF n;
-    public final RectF r;
-    public final RectF s;
-    public final Paint w;
-    public final Paint x;
-    public int y;
+    public c0f e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public int j;
+    public boolean k;
 
-    public v98(Context context, wue wueVar) {
-        super(context);
-        this.f = new ArrayList();
-        this.n = new RectF();
-        this.r = new RectF();
-        this.s = new RectF();
-        this.w = new Paint(1);
-        this.x = new Paint(1);
-        this.N = new Path();
-        this.O = TLObject.FLAG_31;
-        u98 u98Var = new u98(this, context, wueVar, (byte) 0);
-        this.a = u98Var;
-        u98Var.setClipToPadding(false);
-        u98Var.setClipChildren(false);
-        u98Var.setPadding(pm.M(4.0f), pm.M(4.0f), pm.M(4.0f), pm.M(4.0f));
-        u98Var.setOverScrollMode(2);
-        u98Var.setHorizontalScrollBarEnabled(false);
-        u98Var.setItemAnimator(null);
-        l86 l86Var = new l86(0, false);
-        this.b = l86Var;
-        u98Var.setLayoutManager(l86Var);
-        xs xsVar = new xs(this, (byte) 7);
-        this.c = xsVar;
-        u98Var.setAdapter(xsVar);
-        u98Var.setOnItemClickListener(new si4(this, (byte) 19));
-        addView(u98Var, g2i.e(-1, -1, ws7.D1));
-        setHorizontalScrollBarEnabled(false);
-        setClipToPadding(false);
-        setClipChildren(false);
-        this.e = new un(u98Var, 0L, 320L, t43.h);
+    public v98(wv3 wv3Var) {
+        this.a = wv3Var;
     }
 
-    public final void a(int i, boolean z) {
-        int i2 = this.d;
-        this.d = i;
-        if (!z) {
-            this.e.f(true, i);
-        }
-        b(i2);
-        if (i != i2) {
-            b(i);
-        }
-        ArrayList arrayList = this.f;
-        boolean isEmpty = arrayList.isEmpty();
-        u98 u98Var = this.a;
-        if (!isEmpty) {
-            int j = Utilities.j(i, arrayList.size() - 1, 0);
-            if (z) {
-                u98Var.E0(j);
-            } else {
-                u98Var.B0(j);
+    @Override // mdf
+    public final void a(int i, r18 r18Var) {
+        int i2;
+        byte b;
+        long j;
+        this.e.getClass();
+        int i3 = i & 1;
+        int i4 = -1;
+        byte b2 = 2;
+        int i5 = 0;
+        byte b3 = 3;
+        wv3 wv3Var = this.a;
+        if (i3 != 0) {
+            byte b4 = this.c;
+            if (b4 != 0 && b4 != 1) {
+                if (b4 == 2) {
+                    dog.g("PesReader", "Unexpected start indicator reading extended header");
+                } else {
+                    if (b4 != 3) {
+                        fce.a();
+                        return;
+                    }
+                    if (this.j != -1) {
+                        dog.g("PesReader", "Unexpected start indicator: expected " + this.j + " more bytes");
+                    }
+                    wv3Var.c();
+                }
             }
+            if (r18Var.c == 0) {
+                wv3Var.d();
+            }
+            this.c = (byte) 1;
+            this.d = 0;
         }
-        u98Var.invalidate();
-    }
-
-    public final void b(int i) {
-        View m = this.b.m(i);
-        if (m instanceof TextView) {
-            ((TextView) m).setTextColor(i == this.d ? this.I : this.H);
-            m.invalidate();
+        int i6 = i;
+        while (r18Var.a() > 0) {
+            byte b5 = this.c;
+            if (b5 != 0) {
+                ue1 ue1Var = this.b;
+                if (b5 == 1) {
+                    b = b3;
+                    if (c(r18Var, ue1Var.b, 9)) {
+                        this.c = d() ? (byte) 2 : (byte) 0;
+                        i2 = 0;
+                        this.d = 0;
+                    } else {
+                        i2 = 0;
+                    }
+                } else if (b5 == b2) {
+                    if (c(r18Var, ue1Var.b, Math.min(10, this.i)) && c(r18Var, null, this.i)) {
+                        ue1Var.l(i5);
+                        if (this.f) {
+                            ue1Var.n(4);
+                            ue1Var.n(1);
+                            ue1Var.n(1);
+                            long f = (ue1Var.f(b3) << 30) | (ue1Var.f(15) << 15) | ue1Var.f(15);
+                            ue1Var.n(1);
+                            if (!this.h && this.g) {
+                                ue1Var.n(4);
+                                ue1Var.n(1);
+                                ue1Var.n(1);
+                                ue1Var.n(1);
+                                this.e.b((ue1Var.f(b3) << 30) | (ue1Var.f(15) << 15) | ue1Var.f(15));
+                                this.h = true;
+                            }
+                            j = this.e.b(f);
+                        } else {
+                            j = -9223372036854775807L;
+                        }
+                        i6 |= this.k ? 4 : 0;
+                        wv3Var.e(i6, j);
+                        this.c = (byte) 3;
+                        this.d = 0;
+                        b3 = 3;
+                        i4 = -1;
+                        b2 = 2;
+                        i5 = 0;
+                    } else {
+                        b = b3;
+                        i2 = i5;
+                    }
+                } else {
+                    if (b5 != b3) {
+                        fce.a();
+                        return;
+                    }
+                    int a = r18Var.a();
+                    int i7 = this.j;
+                    int i8 = i7 == i4 ? i5 : a - i7;
+                    if (i8 > 0) {
+                        a -= i8;
+                        r18Var.M(r18Var.b + a);
+                    }
+                    wv3Var.a(r18Var);
+                    int i9 = this.j;
+                    if (i9 != i4) {
+                        int i10 = i9 - a;
+                        this.j = i10;
+                        if (i10 == 0) {
+                            wv3Var.c();
+                            this.c = (byte) 1;
+                            this.d = i5;
+                        }
+                    }
+                    i2 = i5;
+                    b = b3;
+                }
+            } else {
+                i2 = i5;
+                b = b3;
+                r18Var.O(r18Var.a());
+            }
+            b3 = b;
+            i5 = i2;
+            i4 = -1;
+            b2 = 2;
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        ct3.g(this.K, 0, 0, getWidth(), getHeight());
-        ct3.g(this.L, 0, 0, getWidth(), getHeight());
-        (this.M ? this.L : this.K).draw(canvas);
-        canvas.save();
-        canvas.clipPath(this.N);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    @Override // mdf
+    public final void b() {
+        this.c = (byte) 0;
+        this.d = 0;
+        this.h = false;
+        this.a.b();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    public final boolean c(r18 r18Var, byte[] bArr, int i) {
+        int min = Math.min(r18Var.a(), i - this.d);
+        if (min <= 0) {
+            return true;
+        }
+        if (bArr == null) {
+            r18Var.O(min);
+        } else {
+            r18Var.k(this.d, min, bArr);
+        }
+        int i2 = this.d + min;
+        this.d = i2;
+        return i2 == i;
     }
 
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        int M = pm.M(3.0f);
-        this.N.rewind();
-        float f = M;
-        this.N.addRoundRect(f, f, i - M, i2 - M, pm.M(18.0f) - M, pm.M(18.0f) - M, Path.Direction.CW);
+    public final boolean d() {
+        ue1 ue1Var = this.b;
+        ue1Var.l(0);
+        int f = ue1Var.f(24);
+        if (f != 1) {
+            qm8.q(f, "Unexpected start code prefix: ", "PesReader");
+            this.j = -1;
+            return false;
+        }
+        ue1Var.n(8);
+        int f2 = ue1Var.f(16);
+        ue1Var.n(5);
+        this.k = ue1Var.e();
+        ue1Var.n(2);
+        this.f = ue1Var.e();
+        this.g = ue1Var.e();
+        ue1Var.n(6);
+        int f3 = ue1Var.f(8);
+        this.i = f3;
+        if (f2 == 0) {
+            this.j = -1;
+            return true;
+        }
+        int i = (f2 - 3) - f3;
+        this.j = i;
+        if (i < 0) {
+            dog.g("PesReader", "Found negative packet payload size: " + this.j);
+            this.j = -1;
+        }
+        return true;
+    }
+
+    @Override // mdf
+    public final void e(c0f c0fVar, g84 g84Var, ldf ldfVar) {
+        this.e = c0fVar;
+        this.a.f(g84Var, ldfVar);
     }
 }

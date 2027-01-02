@@ -1,43 +1,33 @@
 // default package
 
 import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class k1b implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b2b b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class k1b extends LinearLayout {
+    public TextView a;
+    public boolean b;
 
-    public /* synthetic */ k1b(b2b b2bVar, byte b) {
-        this.a = b;
-        this.b = b2bVar;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        View view;
+        int measuredHeight;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+        if (!this.b || (view = (View) getParent()) == null || getMeasuredHeight() >= (measuredHeight = ((view.getMeasuredHeight() - view.getPaddingBottom()) - view.getPaddingTop()) - pm.M(24.0f))) {
+            return;
+        }
+        setMeasuredDimension(getMeasuredWidth(), measuredHeight);
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        e R;
-        e R2;
-        byte b = this.a;
-        b2b b2bVar = this.b;
-        switch (b) {
-            case 0:
-                if (b2bVar.e > 0 && (R = LaunchActivity.R()) != null) {
-                    uh0 uh0Var = new uh0();
-                    uh0Var.a = true;
-                    R.showAsSheet(new n2b(), uh0Var);
-                    break;
-                }
-                break;
-            default:
-                if (b2bVar.e > 0 && (R2 = LaunchActivity.R()) != null) {
-                    uh0 uh0Var2 = new uh0();
-                    uh0Var2.a = true;
-                    R2.showAsSheet(new n2b(), uh0Var2);
-                    break;
-                }
-                break;
-        }
+    public void setAddOnClickListener(View.OnClickListener onClickListener) {
+        this.a.setOnClickListener(onClickListener);
+    }
+
+    public void setIsLast(boolean z) {
+        this.b = z;
+        requestLayout();
     }
 }

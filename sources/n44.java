@@ -1,27 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class n44 extends xw2 {
+    public static final /* synthetic */ int f = 0;
+    public long c;
+    public boolean d;
+    public wt e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class n44 extends zef {
-    public static final /* synthetic */ int b = 0;
-
-    static {
-        zef.h(new n44());
+    public final void i(boolean z) {
+        long j = this.c - (z ? 4294967296L : 1L);
+        this.c = j;
+        if (j > 0 || !this.d) {
+            return;
+        }
+        shutdown();
     }
 
-    @Override // zef
-    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
-        o44 o44Var = (o44) view;
-        o44Var.n = (yjf) affVar.H;
-        o44Var.r = affVar;
-        o44Var.b(affVar.A, false);
+    public final void j(boolean z) {
+        this.c = (z ? 4294967296L : 1L) + this.c;
+        if (z) {
+            return;
+        }
+        this.d = true;
     }
 
-    @Override // zef
-    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
-        return new o44(context, wueVar);
+    public abstract long l();
+
+    public final boolean m() {
+        wt wtVar = this.e;
+        if (wtVar == null) {
+            return false;
+        }
+        rp3 rp3Var = (rp3) (wtVar.isEmpty() ? null : wtVar.removeFirst());
+        if (rp3Var == null) {
+            return false;
+        }
+        rp3Var.run();
+        return true;
     }
+
+    public abstract void shutdown();
 }

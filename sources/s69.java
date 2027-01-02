@@ -1,12 +1,77 @@
 // default package
 
-import android.R;
+import android.os.SystemClock;
 
-/* loaded from: classes.dex */
-public abstract class s69 {
-    public static final int[] a = {R.attr.color, R.attr.alpha, R.attr.lStar, org.telegram.messenger.beta.R.attr.alpha, org.telegram.messenger.beta.R.attr.lStar};
-    public static final int[] b = {org.telegram.messenger.beta.R.attr.fontProviderAuthority, org.telegram.messenger.beta.R.attr.fontProviderCerts, org.telegram.messenger.beta.R.attr.fontProviderFallbackQuery, org.telegram.messenger.beta.R.attr.fontProviderFetchStrategy, org.telegram.messenger.beta.R.attr.fontProviderFetchTimeout, org.telegram.messenger.beta.R.attr.fontProviderPackage, org.telegram.messenger.beta.R.attr.fontProviderQuery, org.telegram.messenger.beta.R.attr.fontProviderSystemFontFamily};
-    public static final int[] c = {R.attr.font, R.attr.fontWeight, R.attr.fontStyle, R.attr.ttcIndex, R.attr.fontVariationSettings, org.telegram.messenger.beta.R.attr.font, org.telegram.messenger.beta.R.attr.fontStyle, org.telegram.messenger.beta.R.attr.fontVariationSettings, org.telegram.messenger.beta.R.attr.fontWeight, org.telegram.messenger.beta.R.attr.ttcIndex};
-    public static final int[] d = {R.attr.startColor, R.attr.endColor, R.attr.type, R.attr.centerX, R.attr.centerY, R.attr.gradientRadius, R.attr.tileMode, R.attr.centerColor, R.attr.startX, R.attr.startY, R.attr.endX, R.attr.endY};
-    public static final int[] e = {R.attr.color, R.attr.offset};
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class s69 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ u69 b;
+
+    public /* synthetic */ s69(u69 u69Var, byte b) {
+        this.a = b;
+        this.b = u69Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        u69 u69Var = this.b;
+        switch (b) {
+            case 0:
+                u69Var.v0 = false;
+                u69Var.D0 = false;
+                u69Var.z0 = SystemClock.elapsedRealtime();
+                u69Var.y0 = true;
+                u69Var.A0 = false;
+                u69Var.N.c(false);
+                u69Var.O.c(false);
+                u69Var.P.c(false);
+                ((f8b) u69Var.a).e(true);
+                break;
+            case 1:
+                u69Var.U = System.currentTimeMillis();
+                u69Var.V = 0L;
+                u69Var.v0 = true;
+                ((f8b) u69Var.a).a.N0.a(0L, true);
+                break;
+            case 2:
+                if (!u69Var.v0 && !u69Var.b()) {
+                    if (!((f8b) u69Var.a).a.Z()) {
+                        u69Var.A0 = false;
+                        u69Var.N.c(false);
+                        u69Var.O.c(false);
+                        u69Var.P.c(false);
+                        break;
+                    } else {
+                        u69Var.D0 = true;
+                        u69Var.E0 = true;
+                        ((f8b) u69Var.a).f(new s69(u69Var, (byte) 4), true);
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                if (!u69Var.v0 && !u69Var.b()) {
+                    k8b k8bVar = ((f8b) u69Var.a).a.F0;
+                    if (k8bVar != null) {
+                        k8bVar.toggleDual();
+                    }
+                    u69Var.d(360.0f);
+                    u69Var.A0 = false;
+                    u69Var.N.c(false);
+                    u69Var.O.c(false);
+                    u69Var.P.c(false);
+                    break;
+                }
+                break;
+            default:
+                u69Var.U = System.currentTimeMillis();
+                u69Var.v0 = true;
+                t69 t69Var = u69Var.a;
+                u69Var.V = 0L;
+                ((f8b) t69Var).a.N0.a(0L, true);
+                break;
+        }
+    }
 }

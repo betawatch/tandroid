@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public interface cnf {
     void a(long j);
 
     void d(kmf kmfVar);
 
-    void g(int i, int i2);
+    void h(int i, int i2);
 
-    void h(long j, boolean z);
+    void i(long j, boolean z);
 
-    void k(float f);
+    void m(float f);
 }

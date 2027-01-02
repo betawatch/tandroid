@@ -1,38 +1,26 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class tr0 {
-    public final ArrayList a = new ArrayList();
-    public int b;
+public final class tr0 extends rr0 {
+    public final byte a;
+    public final int b;
+    public final int c;
 
-    public final void a() {
-        this.a.add(new ur0[]{new wr0(4, 2131753020, 0)});
+    /* JADX WARN: Multi-variable type inference failed */
+    public tr0(int i, int i2, int i3) {
+        this.a = i;
+        this.c = i2;
+        this.b = i3;
     }
 
-    public final void b(pe peVar) {
-        if (peVar != null) {
-            ur0[][] ur0VarArr = (ur0[][]) peVar.c;
-            int length = ur0VarArr.length;
-            for (int i = 0; i < length; i++) {
-                int length2 = ur0VarArr[i].length;
-                ur0[] ur0VarArr2 = new ur0[length2];
-                for (int i2 = 0; i2 < length2; i2++) {
-                    ur0VarArr2[i2] = ur0VarArr[i][i2];
-                }
-                ArrayList arrayList = this.a;
-                arrayList.add(ur0VarArr2);
-                if ((peVar.b & (1 << i)) != 0 && !arrayList.isEmpty()) {
-                    this.b |= 1 << (arrayList.size() - 1);
-                }
-            }
-        }
+    @Override // rr0
+    public final int c() {
+        return this.b;
     }
 
-    public final pe c() {
-        ArrayList arrayList = this.a;
-        return new pe((ur0[][]) arrayList.toArray(new ur0[arrayList.size()][]), this.b, (byte) 2);
+    @Override // rr0
+    public final String d() {
+        return md6.M0(this.c, null);
     }
 }

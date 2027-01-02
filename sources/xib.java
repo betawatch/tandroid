@@ -1,37 +1,29 @@
 // default package
 
-import android.view.Surface;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class xib {
-    public final Surface a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final boolean e;
+public final class xib extends sib {
+    public xtb new_value;
+    public xtb prev_value;
 
-    public xib(Surface surface, int i, int i2, int i3, boolean z) {
-        a7i.e("orientationDegrees must be 0, 90, 180, or 270", i3 == 0 || i3 == 90 || i3 == 180 || i3 == 270);
-        this.a = surface;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = z;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channelAdminLogEventActionChangeEmojiStatus";
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof xib)) {
-            return false;
-        }
-        xib xibVar = (xib) obj;
-        return this.b == xibVar.b && this.c == xibVar.c && this.d == xibVar.d && this.e == xibVar.e && this.a.equals(xibVar.a);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_value = xtb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.new_value = xtb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
-    public final int hashCode() {
-        return (((((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31) + this.d) * 31) + (this.e ? 1 : 0);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1051328177);
+        this.prev_value.serializeToStream(outputSerializedData);
+        this.new_value.serializeToStream(outputSerializedData);
     }
 }

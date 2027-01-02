@@ -12,7 +12,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class h7 extends LinearLayout {
     public final /* synthetic */ byte a = 2;
@@ -20,9 +20,9 @@ public final class h7 extends LinearLayout {
     public final Object c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h7(j26 j26Var, Context context) {
+    public h7(g06 g06Var, Context context) {
         super(context);
-        this.c = j26Var;
+        this.c = g06Var;
         Paint paint = new Paint(1);
         this.b = paint;
         paint.setStrokeWidth(pm.M(2.0f));
@@ -48,26 +48,26 @@ public final class h7 extends LinearLayout {
         switch (b) {
             case 1:
                 super.dispatchDraw(canvas);
-                ((ore) this.b).e(canvas, ((vv7) obj).getX() - pm.M(50.0f), getHeight() / 2.0f);
+                ((tre) this.b).e(canvas, ((gt7) obj).getX() - pm.M(50.0f), getHeight() / 2.0f);
                 break;
             case 2:
                 RectF rectF = (RectF) this.b;
                 rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-                ksf ksfVar = (ksf) obj;
-                ksfVar.d(getX(), getY());
-                canvas.drawRoundRect(rectF, pm.M(20.0f), pm.M(20.0f), ksfVar.b());
+                isf isfVar = (isf) obj;
+                isfVar.d(getX(), getY());
+                canvas.drawRoundRect(rectF, pm.M(20.0f), pm.M(20.0f), isfVar.b());
                 super.dispatchDraw(canvas);
                 break;
             case 6:
                 canvas.save();
-                y7f y7fVar = (y7f) obj;
-                float e = ((un) this.b).e(y7fVar.y);
+                b8f b8fVar = (b8f) obj;
+                float e = ((un) this.b).e(b8fVar.y);
                 if (e > 0.0f) {
-                    if (y7fVar.c == null) {
-                        y7fVar.c = new jga(this);
+                    if (b8fVar.c == null) {
+                        b8fVar.c = new vba(this);
                     }
                     canvas.translate(getWidth() / 2.0f, getHeight() / 2.0f);
-                    y7fVar.c.a(canvas, e);
+                    b8fVar.c.a(canvas, e);
                     canvas.translate((-getWidth()) / 2.0f, (-getHeight()) / 2.0f);
                 }
                 super.dispatchDraw(canvas);
@@ -129,7 +129,7 @@ public final class h7 extends LinearLayout {
             case 7:
                 super.onAttachedToWindow();
                 getViewTreeObserver().addOnPreDrawListener((gc) this.b);
-                getViewTreeObserver().addOnWindowFocusChangeListener(((e3g) this.c).O);
+                getViewTreeObserver().addOnWindowFocusChangeListener(((b3g) this.c).O);
                 break;
             default:
                 super.onAttachedToWindow();
@@ -142,7 +142,7 @@ public final class h7 extends LinearLayout {
         switch (this.a) {
             case 7:
                 getViewTreeObserver().removeOnPreDrawListener((gc) this.b);
-                getViewTreeObserver().removeOnWindowFocusChangeListener(((e3g) this.c).O);
+                getViewTreeObserver().removeOnWindowFocusChangeListener(((b3g) this.c).O);
                 super.onDetachedFromWindow();
                 break;
             default:
@@ -160,31 +160,31 @@ public final class h7 extends LinearLayout {
             case 4:
                 Paint paint = (Paint) this.b;
                 super.onDraw(canvas);
-                j26 j26Var = (j26) obj;
-                TextView textView = (TextView) getChildAt(j26Var.K0);
-                int i = j26Var.L0;
+                g06 g06Var = (g06) obj;
+                TextView textView = (TextView) getChildAt(g06Var.K0);
+                int i = g06Var.L0;
                 TextView textView2 = i != -1 ? (TextView) getChildAt(i) : null;
                 paint.setColor(textView.getCurrentTextColor());
                 float y = ((textView.getY() + textView.getHeight()) - textView.getPaddingBottom()) + pm.M(3.0f);
                 Layout layout2 = textView.getLayout();
                 layout = textView2 != null ? textView2.getLayout() : null;
-                float interpolation = layout == null ? 0.0f : t43.f.getInterpolation(j26Var.M0);
+                float interpolation = layout == null ? 0.0f : q33.f.getInterpolation(g06Var.M0);
                 float V1 = pm.V1(layout2.getPrimaryHorizontal(layout2.getLineStart(0)) + textView.getX(), textView2 != null ? layout.getPrimaryHorizontal(layout2.getLineStart(0)) + textView2.getX() : 0.0f, interpolation);
                 canvas.drawLine(V1, y, pm.V1(layout2.getPrimaryHorizontal(layout2.getLineEnd(0)) - layout2.getPrimaryHorizontal(layout2.getLineStart(0)), layout != null ? layout.getPrimaryHorizontal(layout.getLineEnd(0)) - layout.getPrimaryHorizontal(layout.getLineStart(0)) : 0.0f, interpolation) + V1, y, paint);
                 break;
             case 5:
                 Paint paint2 = (Paint) this.b;
                 super.onDraw(canvas);
-                g38 g38Var = (g38) obj;
-                TextView textView3 = (TextView) getChildAt(g38Var.C0);
-                int i2 = g38Var.D0;
+                q08 q08Var = (q08) obj;
+                TextView textView3 = (TextView) getChildAt(q08Var.C0);
+                int i2 = q08Var.D0;
                 TextView textView4 = i2 != -1 ? (TextView) getChildAt(i2) : null;
                 paint2.setColor(textView3.getCurrentTextColor());
                 float y2 = ((textView3.getY() + textView3.getHeight()) - textView3.getPaddingBottom()) + pm.M(3.0f);
                 Layout layout3 = textView3.getLayout();
                 if (layout3 != null) {
                     layout = textView4 != null ? textView4.getLayout() : null;
-                    float interpolation2 = layout == null ? 0.0f : t43.f.getInterpolation(g38Var.E0);
+                    float interpolation2 = layout == null ? 0.0f : q33.f.getInterpolation(q08Var.E0);
                     float V12 = pm.V1(layout3.getPrimaryHorizontal(layout3.getLineStart(0)) + textView3.getX(), layout != null ? layout.getPrimaryHorizontal(layout3.getLineStart(0)) + textView4.getX() : 0.0f, interpolation2);
                     canvas.drawLine(V12, y2, pm.V1(layout3.getPrimaryHorizontal(layout3.getLineEnd(0)) - layout3.getPrimaryHorizontal(layout3.getLineStart(0)), layout != null ? layout.getPrimaryHorizontal(layout.getLineEnd(0)) - layout.getPrimaryHorizontal(layout.getLineStart(0)) : 0.0f, interpolation2) + V12, y2, paint2);
                     break;
@@ -205,7 +205,7 @@ public final class h7 extends LinearLayout {
             case 0:
                 t7 t7Var = (t7) this.c;
                 t7Var.b.measure(i, i2);
-                no8 swipeBack = t7Var.b.getSwipeBack();
+                ol8 swipeBack = t7Var.b.getSwipeBack();
                 View view = (View) this.b;
                 if (swipeBack != null) {
                     view.getLayoutParams().width = t7Var.b.getSwipeBack().getChildAt(0).getMeasuredWidth();
@@ -218,7 +218,7 @@ public final class h7 extends LinearLayout {
                 int size = (View.MeasureSpec.getSize(i) / getChildCount()) - pm.M(8.0f);
                 for (int i4 = 0; i4 < getChildCount(); i4++) {
                     TextView textView = (TextView) getChildAt(i4);
-                    f = Math.max(f, (qp8.e(textView, textView.getPaint()) / textView.getPaint().getTextSize()) * pm.M(14.0f));
+                    f = Math.max(f, (qm8.e(textView, textView.getPaint()) / textView.getPaint().getTextSize()) * pm.M(14.0f));
                 }
                 float f3 = size;
                 if (f > f3 && size > 0) {
@@ -234,7 +234,7 @@ public final class h7 extends LinearLayout {
                 int size2 = (View.MeasureSpec.getSize(i) / getChildCount()) - pm.M(8.0f);
                 for (int i5 = 0; i5 < getChildCount(); i5++) {
                     TextView textView2 = (TextView) getChildAt(i5);
-                    f = Math.max(f, (qp8.e(textView2, textView2.getPaint()) / textView2.getPaint().getTextSize()) * pm.M(14.0f));
+                    f = Math.max(f, (qm8.e(textView2, textView2.getPaint()) / textView2.getPaint().getTextSize()) * pm.M(14.0f));
                 }
                 float f4 = size2;
                 if (f > f4 && size2 > 0) {
@@ -263,24 +263,24 @@ public final class h7 extends LinearLayout {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h7(e3g e3gVar, Context context) {
+    public h7(b3g b3gVar, Context context) {
         super(context);
-        this.c = e3gVar;
+        this.c = b3gVar;
         this.b = new gc(this, (byte) 16);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h7(y7f y7fVar, Context context) {
+    public h7(b8f b8fVar, Context context) {
         super(context);
-        this.c = y7fVar;
-        this.b = new un(360L, this, t43.h);
+        this.c = b8fVar;
+        this.b = new un(360L, this, q33.h);
     }
 
-    public h7(Activity activity, ksf ksfVar) {
+    public h7(Activity activity, isf isfVar) {
         super(activity);
         this.b = new RectF();
-        this.c = ksfVar;
-        ksfVar.a(this);
+        this.c = isfVar;
+        isfVar.a(this);
     }
 
     public h7(Context context) {
@@ -290,9 +290,9 @@ public final class h7 extends LinearLayout {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h7(g38 g38Var, Context context) {
+    public h7(q08 q08Var, Context context) {
         super(context);
-        this.c = g38Var;
+        this.c = q08Var;
         Paint paint = new Paint(1);
         this.b = paint;
         paint.setStrokeWidth(pm.M(2.0f));
@@ -302,9 +302,9 @@ public final class h7 extends LinearLayout {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h7(Context context, ore oreVar, vv7 vv7Var) {
+    public h7(Context context, tre treVar, gt7 gt7Var) {
         super(context);
-        this.b = oreVar;
-        this.c = vv7Var;
+        this.b = treVar;
+        this.c = gt7Var;
     }
 }

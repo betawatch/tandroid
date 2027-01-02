@@ -1,21 +1,53 @@
 // default package
 
-import java.util.concurrent.CountDownLatch;
+import android.media.MediaCodec;
+import android.media.MediaFormat;
+import android.os.Bundle;
+import android.os.Handler;
+import android.view.Surface;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class io6 {
-    public int a;
-    public int b;
-    public long c;
-    public volatile String g;
-    public boolean e = true;
-    public final CountDownLatch f = new CountDownLatch(1);
-    public int d = 32768;
+public interface io6 {
+    void c(int i, m33 m33Var, long j, int i2);
 
-    public io6(int i) {
-        this.b = i;
-        this.a = i;
-        this.c = i << 15;
-    }
+    void d(int i, int i2, int i3, long j);
+
+    void e(int i);
+
+    void f();
+
+    void flush();
+
+    void g(int i, long j);
+
+    ByteBuffer getInputBuffer(int i);
+
+    ByteBuffer getOutputBuffer(int i);
+
+    MediaFormat getOutputFormat();
+
+    int h();
+
+    int i(MediaCodec.BufferInfo bufferInfo);
+
+    boolean j(se3 se3Var);
+
+    void k(iye iyeVar);
+
+    void l(int i);
+
+    void m(Surface surface);
+
+    void n(ArrayList arrayList);
+
+    void o(zo6 zo6Var, Handler handler);
+
+    void p(ArrayList arrayList);
+
+    void release();
+
+    void setParameters(Bundle bundle);
 }

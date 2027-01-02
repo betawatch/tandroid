@@ -11,14 +11,14 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class bw extends View implements zse {
-    public qkc H;
-    public final gm5 a;
-    public final iy b;
+public final class bw extends View implements ete {
+    public ijc H;
+    public final ik5 a;
+    public final hy b;
     public final ImageReceiver c;
-    public final nd0 d;
+    public final md0 d;
     public gx e;
     public gx f;
     public gx h;
@@ -29,19 +29,19 @@ public final class bw extends View implements zse {
     public int x;
     public int y;
 
-    public bw(Activity activity, gm5 gm5Var, iy iyVar) {
+    public bw(Activity activity, ik5 ik5Var, hy hyVar) {
         super(activity);
-        this.a = gm5Var;
-        this.b = iyVar;
+        this.a = ik5Var;
+        this.b = hyVar;
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.c = imageReceiver;
         imageReceiver.o0(pm.M(20.0f));
         imageReceiver.g0(pm.M(32.0f), pm.M(8.0f), pm.M(40.0f), pm.M(40.0f));
-        this.d = new nd0((wue) null);
+        this.d = new md0((ave) null);
     }
 
-    @Override // zse
-    public final void f(ArrayList arrayList) {
+    @Override // ete
+    public final void i(ArrayList arrayList) {
         gx gxVar = this.f;
         if (gxVar != null) {
             arrayList.add(gxVar);
@@ -86,19 +86,19 @@ public final class bw extends View implements zse {
         super.onDetachedFromWindow();
         gx gxVar = this.f;
         if (gxVar != null) {
-            gxVar.h(this);
+            gxVar.f(this);
         }
         gx gxVar2 = this.e;
         if (gxVar2 != null) {
-            gxVar2.h(this);
+            gxVar2.f(this);
         }
         gx gxVar3 = this.h;
         if (gxVar3 != null) {
-            gxVar3.h(this);
+            gxVar3.f(this);
         }
         gx gxVar4 = this.n;
         if (gxVar4 != null) {
-            gxVar4.h(this);
+            gxVar4.f(this);
         }
     }
 
@@ -106,10 +106,10 @@ public final class bw extends View implements zse {
     public final void onDraw(Canvas canvas) {
         Canvas canvas2;
         int i;
-        qkc qkcVar = this.H;
-        if (qkcVar != null) {
-            boolean z = qkcVar instanceof yx;
-            gm5 gm5Var = this.a;
+        ijc ijcVar = this.H;
+        if (ijcVar != null) {
+            boolean z = ijcVar instanceof yx;
+            ik5 ik5Var = this.a;
             if (z) {
                 canvas2 = canvas;
             } else {
@@ -119,7 +119,7 @@ public final class bw extends View implements zse {
                 if (this.f != null) {
                     canvas.save();
                     canvas.translate(pm.M((this.r ? 54 : 0) + 32), pm.M(this.e != null ? 10.0f : 19.0f));
-                    l.s(gm5Var, canvas, this, 0);
+                    l.s(ik5Var, canvas, this, 0);
                     this.f.d(canvas, this);
                     canvas.restore();
                     i = 1;
@@ -129,7 +129,7 @@ public final class bw extends View implements zse {
                 if (this.e != null) {
                     canvas.save();
                     canvas.translate(pm.M((this.r ? 54 : 0) + 32), pm.M(29.0f));
-                    l.s(gm5Var, canvas, this, i);
+                    l.s(ik5Var, canvas, this, i);
                     this.e.d(canvas, this);
                     canvas.restore();
                     i++;
@@ -141,7 +141,7 @@ public final class bw extends View implements zse {
             if (this.h != null) {
                 canvas2.save();
                 canvas2.translate(this.s, this.w);
-                l.s(gm5Var, canvas2, this, r2);
+                l.s(ik5Var, canvas2, this, r2);
                 this.h.d(canvas2, this);
                 canvas2.restore();
                 r2++;
@@ -149,7 +149,7 @@ public final class bw extends View implements zse {
             if (this.n != null) {
                 canvas2.save();
                 canvas2.translate(this.s, this.w + this.x);
-                l.s(gm5Var, canvas2, this, r2);
+                l.s(ik5Var, canvas2, this, r2);
                 this.n.d(canvas2, this);
                 canvas2.restore();
             }
@@ -160,7 +160,7 @@ public final class bw extends View implements zse {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(rf6.M0(2131754862, null));
+        StringBuilder sb = new StringBuilder(md6.M0(2131754862, null));
         if (this.f != null) {
             sb.append(", ");
             sb.append(this.f.d.getText());
@@ -201,57 +201,57 @@ public final class bw extends View implements zse {
         gx gxVar3;
         gx gxVar4;
         int size = View.MeasureSpec.getSize(i);
-        qkc qkcVar = this.H;
+        ijc ijcVar = this.H;
         int i3 = 1;
-        if (qkcVar != null) {
-            boolean z = qkcVar instanceof yx;
-            iy iyVar = this.b;
+        if (ijcVar != null) {
+            boolean z = ijcVar instanceof yx;
+            hy hyVar = this.b;
             if (z) {
                 this.s = pm.M(18.0f);
                 this.w = pm.M(4.0f);
                 int M = size - pm.M(50.0f);
-                qkc qkcVar2 = this.H;
-                gx m = l.m(this.a, this, null, qkcVar2.caption.text, M, this.w, qkcVar2, this.b);
+                ijc ijcVar2 = this.H;
+                gx m = l.m(this.a, this, null, ijcVar2.caption.text, M, this.w, ijcVar2, this.b);
                 this.h = m;
                 if (m != null) {
                     int height = this.h.d.getHeight() + pm.M(4.0f);
                     this.x = height;
                     r14 = pm.M(4.0f) + height;
                 }
-                qkc qkcVar3 = this.H;
-                gx n2 = l.n(this.a, this, null, qkcVar3.caption.credit, M, 0, qkcVar3, iyVar.K ? o3b.a() : Layout.Alignment.ALIGN_NORMAL, 0, this.b);
+                ijc ijcVar3 = this.H;
+                gx n2 = l.n(this.a, this, null, ijcVar3.caption.credit, M, 0, ijcVar3, hyVar.K ? pya.a() : Layout.Alignment.ALIGN_NORMAL, 0, this.b);
                 this.n = n2;
                 if (n2 != null) {
                     r14 += this.n.d.getHeight() + pm.M(4.0f);
                 }
                 i3 = r14;
             } else {
-                long j = qkcVar.author_photo_id;
+                long j = ijcVar.author_photo_id;
                 boolean z2 = j != 0;
                 this.r = z2;
                 if (z2) {
-                    TLRPC.Photo f = hy.f(iyVar.I, j);
+                    TLRPC.Photo f = gy.f(hyVar.I, j);
                     boolean z3 = f instanceof TLRPC.TL_photo;
                     this.r = z3;
                     if (z3) {
                         String str = this.H.author;
-                        nd0 nd0Var = this.d;
-                        nd0Var.j(0L, str, null, null);
+                        md0 md0Var = this.d;
+                        md0Var.j(0L, str, null, null);
                         gxVar = null;
-                        this.c.a0(tq5.j(le4.y(f.sizes, pm.M(40.0f), true, null, false), f), "40_40", nd0Var, 0L, null, iyVar.I, 1);
+                        this.c.a0(vo5.h(sc4.y(f.sizes, pm.M(40.0f), true, null, false), f), "40_40", md0Var, 0L, null, hyVar.I, 1);
                         String str2 = this.H.author;
                         int M2 = size - pm.M((!this.r ? 54 : 0) + 50);
-                        qkc qkcVar4 = this.H;
+                        ijc ijcVar4 = this.H;
                         Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
                         gx gxVar5 = gxVar;
-                        n = l.n(this.a, this, str2, null, M2, 0, qkcVar4, alignment, 1, this.b);
+                        n = l.n(this.a, this, str2, null, M2, 0, ijcVar4, alignment, 1, this.b);
                         this.f = n;
                         if (n != null) {
                             n.s = pm.M((this.r ? 54 : 0) + 32);
                             this.f.w = pm.M(this.e != null ? 10.0f : 19.0f);
                         }
                         if (this.H.date == 0) {
-                            this.e = l.m(this.a, this, rf6.D0().h0().format(this.H.date * 1000), null, size - pm.M((this.r ? 54 : 0) + 50), pm.M(29.0f), this.H, this.b);
+                            this.e = l.m(this.a, this, md6.D0().h0().format(this.H.date * 1000), null, size - pm.M((this.r ? 54 : 0) + 50), pm.M(29.0f), this.H, this.b);
                         } else {
                             this.e = gxVar5;
                         }
@@ -263,17 +263,17 @@ public final class bw extends View implements zse {
                             this.s = pm.M(32.0f);
                             this.w = pm.M(56.0f);
                             int M4 = size - pm.M(50.0f);
-                            qkc qkcVar5 = this.H;
-                            gx m2 = l.m(this.a, this, null, qkcVar5.caption.text, M4, this.w, qkcVar5, this.b);
+                            ijc ijcVar5 = this.H;
+                            gx m2 = l.m(this.a, this, null, ijcVar5.caption.text, M4, this.w, ijcVar5, this.b);
                             this.h = m2;
                             if (m2 != null) {
                                 int height2 = this.h.d.getHeight() + pm.M(4.0f);
                                 this.x = height2;
-                                M3 = dd8.v(4.0f, height2, M3);
+                                M3 = s98.u(4.0f, height2, M3);
                             }
                             int i4 = M3;
-                            qkc qkcVar6 = this.H;
-                            gx n3 = l.n(this.a, this, null, qkcVar6.caption.credit, M4, 0, qkcVar6, iyVar.K ? o3b.a() : alignment, 0, this.b);
+                            ijc ijcVar6 = this.H;
+                            gx n3 = l.n(this.a, this, null, ijcVar6.caption.credit, M4, 0, ijcVar6, hyVar.K ? pya.a() : alignment, 0, this.b);
                             this.n = n3;
                             M3 = n3 != null ? this.n.d.getHeight() + pm.M(4.0f) + i4 : i4;
                         }
@@ -298,10 +298,10 @@ public final class bw extends View implements zse {
                 gxVar = null;
                 String str22 = this.H.author;
                 int M22 = size - pm.M((!this.r ? 54 : 0) + 50);
-                qkc qkcVar42 = this.H;
+                ijc ijcVar42 = this.H;
                 Layout.Alignment alignment2 = Layout.Alignment.ALIGN_NORMAL;
                 gx gxVar52 = gxVar;
-                n = l.n(this.a, this, str22, null, M22, 0, qkcVar42, alignment2, 1, this.b);
+                n = l.n(this.a, this, str22, null, M22, 0, ijcVar42, alignment2, 1, this.b);
                 this.f = n;
                 if (n != null) {
                 }
@@ -334,8 +334,8 @@ public final class bw extends View implements zse {
         return l.i(this.a, this.b, motionEvent, this, this.n, this.s, this.w + this.x) || super.onTouchEvent(motionEvent);
     }
 
-    public void setBlock(qkc qkcVar) {
-        this.H = qkcVar;
+    public void setBlock(ijc ijcVar) {
+        this.H = ijcVar;
         requestLayout();
     }
 }

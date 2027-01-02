@@ -8,9 +8,9 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LanguageSelectActivity;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jf implements te, e58 {
+public final /* synthetic */ class jf implements te, o28 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ LaunchActivity b;
 
@@ -19,10 +19,10 @@ public final /* synthetic */ class jf implements te, e58 {
         this.b = launchActivity;
     }
 
-    @Override // e58
-    public final void c(g58 g58Var) {
+    @Override // o28
+    public final void c(q28 q28Var) {
         String str = LaunchActivity.I1;
-        oia.A = false;
+        yda.A = false;
         LaunchActivity launchActivity = this.b;
         Intent intent = launchActivity.N0;
         if (intent != null) {
@@ -50,16 +50,16 @@ public final /* synthetic */ class jf implements te, e58 {
                 launchActivity.u0.getView().setVisibility(0);
             }
         }
-        ws7.e().k(ws7.q0, g58Var);
+        jq7.e().k(jq7.q0, q28Var);
         try {
-            vu7.o(zhf.w0).b0();
+            is7.o(yhf.w0).d0();
         } catch (Exception e) {
-            qe4.g(e, true);
+            xc4.g(e, true);
         }
     }
 
     @Override // te
-    public final void q(bf bfVar, int i) {
+    public final void r(bf bfVar, int i) {
         byte b = this.a;
         LaunchActivity launchActivity = this.b;
         switch (b) {
@@ -70,18 +70,18 @@ public final /* synthetic */ class jf implements te, e58 {
                     launchActivity.startActivity(intent);
                     break;
                 } catch (Exception e) {
-                    qe4.g(e, true);
+                    xc4.g(e, true);
                     return;
                 }
             case 1:
-                launchActivity.u0(new h81());
+                launchActivity.u0(new b81());
                 break;
             case 2:
                 launchActivity.u0(new LanguageSelectActivity());
                 break;
             default:
                 String str = LaunchActivity.I1;
-                gg7.w1(launchActivity.S).O3(2);
+                rd7.w1(launchActivity.S).O3(2);
                 break;
         }
     }

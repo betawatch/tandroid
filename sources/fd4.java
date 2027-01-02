@@ -1,157 +1,449 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Looper;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import com.google.android.gms.identitycredentials.GetCredentialRequest;
-import com.google.android.gms.location.LocationRequest;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.Arrays;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.File;
+import java.io.IOException;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLiteException;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class fd4 extends z45 implements aa9 {
-    public static final op l = new op("Fido.FIDO2_API", new iv5(22), new mp());
-    public static final op m = new op("IdentityCredentials.API", new iv5(0), new mp());
-    public static final op n = new op("ClientNotification.API", new iv5(5), new mp());
-    public static final op o = new op("ClientTelemetry.API", new iv5(6), new mp());
-    public static final op p = new op("ModuleInstall.API", new iv5(4), new mp());
-    public static final op q = new op("SmsRetriever.API", new iv5(11), new mp());
-    public static final op r = new op("LocationServices.API", new iv5(14), new mp());
-    public static final op s = new op("RecaptchaBase.API", new iv5(19), new mp());
-    public static final op t = new op("CloudMessaging.API", new iv5(17), new mp());
-    public static final op u = new op("CastApi.API", new iv5(20), new mp());
-    public static byte v = 1;
+public final class fd4 {
+    public static final HashSet i = new HashSet(0);
+    public static final ConcurrentHashMap j = new ConcurrentHashMap();
+    public static final ThreadLocal k = new ThreadLocal();
+    public kp3 a;
+    public final int b;
+    public SQLiteDatabase c;
+    public File d;
+    public File e;
+    public final ConcurrentHashMap f = new ConcurrentHashMap();
+    public final ed4 g = new ed4();
+    public boolean h;
 
-    public fd4(Context context, y45 y45Var) {
-        super(context, v5g.a, u5g.a, y45Var);
+    public fd4(int i2) {
+        this.b = i2;
     }
 
-    public final Task f(a08... a08VarArr) {
-        z6i.a("Please provide at least one OptionalModuleApi.", a08VarArr.length > 0);
-        for (a08 a08Var : a08VarArr) {
-            z6i.i(a08Var, "Requested API must not be null.");
+    public static boolean e(File file) {
+        File parentFile;
+        if (file == null) {
+            return false;
         }
-        tp b = tp.b(Arrays.asList(a08VarArr), false);
-        if (b.a.isEmpty()) {
-            return Tasks.forResult(new ik7(0, true));
-        }
-        wqe b2 = xqe.b();
-        b2.c = new sa4[]{wrg.a};
-        b2.d = (char) 27301;
-        b2.b = false;
-        b2.a = new k49(this, b, (byte) 25);
-        return e(0, b2.a());
-    }
-
-    public final Task g(GetCredentialRequest getCredentialRequest) {
-        wqe b = xqe.b();
-        b.c = new sa4[]{dvg.a};
-        b.a = new w6b((Object) getCredentialRequest, (byte) 21);
-        b.d = (char) 32701;
-        Task e = e(0, b.a());
-        e.getClass();
-        return e;
-    }
-
-    public final Intent h() {
-        int l2 = l();
-        int i = l2 - 1;
-        if (l2 == 0) {
-            throw null;
-        }
-        lp lpVar = this.e;
-        Context context = this.a;
-        if (i == 2) {
-            cig.a.a("getFallbackSignInIntent()", new Object[0]);
-            Intent a = cig.a(context, (GoogleSignInOptions) lpVar);
-            a.setAction("com.google.android.gms.auth.APPAUTH_SIGN_IN");
-            return a;
-        }
-        if (i == 3) {
-            return cig.a(context, (GoogleSignInOptions) lpVar);
-        }
-        cig.a.a("getNoImplementationSignInIntent()", new Object[0]);
-        Intent a2 = cig.a(context, (GoogleSignInOptions) lpVar);
-        a2.setAction("com.google.android.gms.auth.NO_IMPL");
-        return a2;
-    }
-
-    public final Task i(fre freVar) {
-        wqe b = xqe.b();
-        b.c = new sa4[]{urg.a};
-        b.b = false;
-        b.a = new y6g((Object) freVar, (byte) 2);
-        return e(2, b.a());
-    }
-
-    public final void j(LocationRequest locationRequest, j55 j55Var, Looper looper) {
-        if (looper == null) {
-            looper = Looper.myLooper();
-            z6i.i(looper, "invalid null looper");
-        }
-        lb6 j = bn3.j(looper, j55Var, j55.class.getSimpleName());
-        yy yyVar = new yy(this, j);
-        k49 k49Var = new k49(yyVar, locationRequest, (byte) 29);
-        td9 td9Var = new td9();
-        td9Var.e = true;
-        td9Var.a = k49Var;
-        td9Var.b = yyVar;
-        td9Var.c = j;
-        td9Var.f = (short) 2436;
-        b(td9Var.a());
-    }
-
-    public final Task k() {
-        BasePendingResult basePendingResult;
-        byte b = 0;
-        boolean z = l() == 3;
-        cig.a.a("Signing out", new Object[0]);
-        cig.b(this.a);
-        rfg rfgVar = this.i;
-        if (z) {
-            BasePendingResult y4bVar = new y4b(rfgVar, b);
-            y4bVar.a(Status.e);
-            basePendingResult = y4bVar;
-        } else {
-            aig aigVar = new aig(rfgVar, (byte) 0);
-            rfgVar.b.d(1, aigVar);
-            basePendingResult = aigVar;
-        }
-        return zpg.a(basePendingResult, new ulf());
-    }
-
-    public final synchronized int l() {
-        byte b;
-        b = v;
-        if (b == 1) {
-            Context context = this.a;
-            a55 a55Var = a55.e;
-            int c = a55Var.c(context, 12451000);
-            if (c == 0) {
-                b = 4;
-                v = (byte) 4;
-            } else if (a55Var.a(c, context, null) != null || vu3.a(context, "com.google.android.gms.auth.api.fallback") == 0) {
-                b = 2;
-                v = (byte) 2;
-            } else {
-                b = 3;
-                v = (byte) 3;
+        HashSet hashSet = (HashSet) k.get();
+        if (hashSet != null && (parentFile = file.getParentFile()) != null) {
+            String absolutePath = parentFile.getAbsolutePath();
+            ConcurrentHashMap concurrentHashMap = j;
+            dd4 dd4Var = (dd4) concurrentHashMap.get(absolutePath);
+            if (!hashSet.contains(absolutePath)) {
+                hashSet.add(absolutePath);
+                long lastModified = parentFile.lastModified();
+                if (dd4Var == null || lastModified == 0 || dd4Var.a != lastModified) {
+                    String[] list = parentFile.list();
+                    if (list != null) {
+                        HashSet hashSet2 = new HashSet(Math.max(16, ((int) (list.length / 0.75f)) + 1));
+                        Collections.addAll(hashSet2, list);
+                        if (concurrentHashMap.size() > 32) {
+                            concurrentHashMap.clear();
+                        }
+                        dd4Var = new dd4(lastModified, hashSet2);
+                        concurrentHashMap.put(absolutePath, dd4Var);
+                    } else if (lastModified != 0 || parentFile.exists()) {
+                        concurrentHashMap.remove(absolutePath);
+                        dd4Var = null;
+                    } else {
+                        dd4Var = new dd4(0L, i);
+                        concurrentHashMap.put(absolutePath, dd4Var);
+                    }
+                }
+            }
+            if (dd4Var != null && !dd4Var.b.contains(file.getName())) {
+                return false;
             }
         }
-        return b;
+        return file.exists();
     }
 
-    public final Task m(String[] strArr) {
-        wqe b = xqe.b();
-        b.a = new ina(this, strArr);
-        b.c = new sa4[]{lsg.b};
-        b.b = false;
-        b.d = (char) 8425;
-        return e(0, b.a());
+    public final void a() {
+        File h = a.h();
+        int i2 = this.b;
+        if (i2 != 0) {
+            File file = new File(h, vd4.q(i2, "account", "/"));
+            file.mkdirs();
+            h = file;
+        }
+        File file2 = new File(h, "file_to_path_backup.db");
+        try {
+            pm.E(this.d, file2);
+            xc4.b("file db backup created " + file2.getAbsolutePath());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:32:0x0116  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(int i2, boolean z) {
+        boolean E;
+        File h = a.h();
+        int i3 = this.b;
+        if (i3 != 0) {
+            File file = new File(h, vd4.q(i3, "account", "/"));
+            file.mkdirs();
+            h = file;
+        }
+        this.d = new File(h, "file_to_path.db");
+        this.e = new File(h, "file_to_path.db-shm");
+        boolean exists = this.d.exists();
+        try {
+            SQLiteDatabase sQLiteDatabase = new SQLiteDatabase(this.d.getPath());
+            this.c = sQLiteDatabase;
+            sQLiteDatabase.executeFast("PRAGMA secure_delete = ON").stepThis().dispose();
+            this.c.executeFast("PRAGMA temp_store = MEMORY").stepThis().dispose();
+            SQLiteDatabase sQLiteDatabase2 = this.c;
+            if (exists) {
+                int intValue = sQLiteDatabase2.executeInt("PRAGMA user_version", new Object[0]).intValue();
+                if (i21.a) {
+                    xc4.b("current files db version = " + intValue);
+                }
+                if (intValue == 0) {
+                    throw new Exception("malformed");
+                }
+                h(intValue);
+            } else {
+                sQLiteDatabase2.executeFast("CREATE TABLE paths(document_id INTEGER, dc_id INTEGER, type INTEGER, path TEXT, flags INTEGER, PRIMARY KEY(document_id, dc_id, type));").stepThis().dispose();
+                this.c.executeFast("CREATE INDEX IF NOT EXISTS path_in_paths ON paths(path);").stepThis().dispose();
+                this.c.executeFast("CREATE TABLE paths_by_dialog_id(path TEXT PRIMARY KEY, dialog_id INTEGER, message_id INTEGER, message_type INTEGER);").stepThis().dispose();
+                this.c.executeFast("PRAGMA user_version = 7").stepThis().dispose();
+            }
+            if (!z) {
+                a();
+            }
+            xc4.b("files db created from_backup= " + z);
+        } catch (Exception e) {
+            if (i2 < 4) {
+                if (!z) {
+                    File h2 = a.h();
+                    if (i3 != 0) {
+                        File file2 = new File(h2, vd4.q(i3, "account", "/"));
+                        file2.mkdirs();
+                        h2 = file2;
+                    }
+                    File file3 = new File(h2, "file_to_path_backup.db");
+                    if (file3.exists()) {
+                        try {
+                            E = pm.E(file3, this.d);
+                        } catch (IOException e2) {
+                            xc4.g(e2, true);
+                            E = false;
+                            if (E) {
+                            }
+                            this.d.delete();
+                            this.e.delete();
+                            b(i2 + 1, false);
+                            boolean z2 = i21.a;
+                            xc4.g(e, true);
+                        }
+                        if (E) {
+                            b(i2 + 1, true);
+                            return;
+                        }
+                    }
+                    E = false;
+                    if (E) {
+                    }
+                }
+                this.d.delete();
+                this.e.delete();
+                b(i2 + 1, false);
+            }
+            boolean z22 = i21.a;
+            xc4.g(e, true);
+        }
+    }
+
+    public final void c() {
+        if (this.h) {
+            return;
+        }
+        if (!vl7.a) {
+            int i2 = 0;
+            while (!vl7.a) {
+                try {
+                    Thread.sleep(1000L);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+                i2++;
+                if (i2 > 5) {
+                    break;
+                }
+            }
+        }
+        b(0, false);
+        this.h = true;
+    }
+
+    public final void d() {
+        if (this.a == null) {
+            synchronized (this) {
+                if (this.a == null) {
+                    kp3 kp3Var = new kp3("files_database_queue_" + this.b);
+                    this.a = kp3Var;
+                    kp3Var.setPriority(10);
+                }
+            }
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:26:0x0055 A[DONT_GENERATE] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final ed4 f(File file, ed4 ed4Var) {
+        int i2;
+        int i3;
+        SQLiteCursor sQLiteCursor = null;
+        if (file == null) {
+            return null;
+        }
+        if (ed4Var == null) {
+            ed4Var = this.g;
+        }
+        int i4 = 0;
+        long j2 = 0;
+        try {
+            try {
+            } finally {
+                if (0 != 0) {
+                    sQLiteCursor.dispose();
+                }
+            }
+        } catch (Exception e) {
+            e = e;
+        }
+        try {
+            sQLiteCursor = this.c.queryFinalized("SELECT dialog_id, message_id, message_type FROM paths_by_dialog_id WHERE path = ?", file.getPath().replace("'", "").replace("\"", ""));
+            if (sQLiteCursor.next()) {
+                j2 = sQLiteCursor.longValue(0);
+                i2 = sQLiteCursor.intValue(1);
+                try {
+                    i4 = i2;
+                    i3 = sQLiteCursor.intValue(2);
+                } catch (Exception e2) {
+                    e = e2;
+                    xc4.g(e, true);
+                    i4 = i2;
+                    i3 = 0;
+                    ed4Var.a = j2;
+                    ed4Var.b = i4;
+                    ed4Var.c = i3;
+                    return ed4Var;
+                }
+            } else {
+                i3 = 0;
+            }
+            sQLiteCursor.dispose();
+        } catch (Exception e3) {
+            e = e3;
+            i2 = 0;
+            xc4.g(e, true);
+            i4 = i2;
+            i3 = 0;
+            ed4Var.a = j2;
+            ed4Var.b = i4;
+            ed4Var.c = i3;
+            return ed4Var;
+        }
+        ed4Var.a = j2;
+        ed4Var.b = i4;
+        ed4Var.c = i3;
+        return ed4Var;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:17:0x00c5  */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x00e7  */
+    /* JADX WARN: Removed duplicated region for block: B:48:0x0171  */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x0175  */
+    /* JADX WARN: Removed duplicated region for block: B:58:0x017d  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final String g(final int i2, final int i3, final long j2, boolean z) {
+        int i4;
+        boolean z2;
+        SQLiteCursor sQLiteCursor;
+        SQLiteCursor sQLiteCursor2;
+        String str;
+        final long currentTimeMillis = System.currentTimeMillis();
+        String str2 = j2 + "_" + i2 + "_" + i3;
+        ConcurrentHashMap concurrentHashMap = this.f;
+        String str3 = (String) concurrentHashMap.get(str2);
+        String str4 = null;
+        if (str3 == "~null~") {
+            boolean z3 = i21.a;
+            xc4.b("get file path cached null id=" + j2 + " dc=" + i2 + " type=" + i3 + " path=null in " + (System.currentTimeMillis() - currentTimeMillis) + "ms");
+            return null;
+        }
+        if (str3 != null) {
+            boolean z4 = i21.a;
+            xc4.b("get file path cached id=" + j2 + " dc=" + i2 + " type=" + i3 + " path=" + str3 + " in " + (System.currentTimeMillis() - currentTimeMillis) + "ms");
+            return str3;
+        }
+        if (this.a != null) {
+            i4 = 0;
+            if (Thread.currentThread() == this.a) {
+                z2 = false;
+                if (!z2) {
+                    final CountDownLatch countDownLatch = new CountDownLatch(1);
+                    final String[] strArr = new String[1];
+                    i(new Runnable() { // from class: ad4
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            long j3 = j2;
+                            int i5 = i2;
+                            byte b = i3;
+                            String[] strArr2 = strArr;
+                            long j4 = currentTimeMillis;
+                            fd4 fd4Var = fd4.this;
+                            fd4Var.c();
+                            SQLiteDatabase sQLiteDatabase = fd4Var.c;
+                            if (sQLiteDatabase != null) {
+                                SQLiteCursor sQLiteCursor3 = null;
+                                try {
+                                    sQLiteCursor3 = sQLiteDatabase.queryFinalized("SELECT path FROM paths WHERE document_id = " + j3 + " AND dc_id = " + i5 + " AND type = " + ((int) b), new Object[0]);
+                                    if (sQLiteCursor3.next()) {
+                                        strArr2[0] = sQLiteCursor3.stringValue(0);
+                                        boolean z5 = i21.a;
+                                        xc4.b("get file path id=" + j3 + " dc=" + i5 + " type=" + ((int) b) + " path=" + strArr2[0] + " in " + (System.currentTimeMillis() - j4) + "ms");
+                                    }
+                                } catch (Throwable th) {
+                                    try {
+                                        xc4.g(th, true);
+                                    } finally {
+                                        if (sQLiteCursor3 != null) {
+                                            sQLiteCursor3.dispose();
+                                        }
+                                    }
+                                }
+                            }
+                            countDownLatch.countDown();
+                        }
+                    });
+                    try {
+                        countDownLatch.await();
+                    } catch (Exception unused) {
+                    }
+                    String str5 = strArr[i4];
+                    if (str5 != null) {
+                        concurrentHashMap.put(str2, str5);
+                    } else {
+                        concurrentHashMap.put(str2, "~null~");
+                    }
+                    return strArr[i4];
+                }
+                SQLiteDatabase sQLiteDatabase = this.c;
+                if (sQLiteDatabase == null) {
+                    return null;
+                }
+                try {
+                    int i5 = i4;
+                    sQLiteCursor2 = sQLiteDatabase.queryFinalized("SELECT path FROM paths WHERE document_id = " + j2 + " AND dc_id = " + i2 + " AND type = " + i3, new Object[i5]);
+                    try {
+                        try {
+                            if (sQLiteCursor2.next()) {
+                                str = sQLiteCursor2.stringValue(i5);
+                                try {
+                                    boolean z5 = i21.a;
+                                    xc4.b("get file path id=" + j2 + " dc=" + i2 + " type=" + i3 + " path=" + str + " in " + (System.currentTimeMillis() - currentTimeMillis) + "ms");
+                                    str4 = str;
+                                } catch (SQLiteException e) {
+                                    e = e;
+                                    xc4.g(e, true);
+                                    if (sQLiteCursor2 != null) {
+                                        sQLiteCursor2.dispose();
+                                    }
+                                    if (str == null) {
+                                    }
+                                    return str;
+                                }
+                            }
+                            sQLiteCursor2.dispose();
+                            str = str4;
+                        } catch (SQLiteException e2) {
+                            e = e2;
+                            str = null;
+                        }
+                    } catch (Throwable th) {
+                        th = th;
+                        sQLiteCursor = sQLiteCursor2;
+                        if (sQLiteCursor != null) {
+                            sQLiteCursor.dispose();
+                        }
+                        throw th;
+                    }
+                } catch (SQLiteException e3) {
+                    e = e3;
+                    sQLiteCursor2 = null;
+                    str = null;
+                } catch (Throwable th2) {
+                    th = th2;
+                    sQLiteCursor = null;
+                    if (sQLiteCursor != null) {
+                    }
+                    throw th;
+                }
+                if (str == null) {
+                    concurrentHashMap.put(str2, str);
+                } else {
+                    concurrentHashMap.put(str2, "~null~");
+                }
+                return str;
+            }
+        } else {
+            i4 = 0;
+        }
+        z2 = z;
+        if (!z2) {
+        }
+    }
+
+    public final void h(int i2) {
+        if (i2 == 1) {
+            sr2.w(this.c, "CREATE INDEX IF NOT EXISTS path_in_paths ON paths(path);");
+            sr2.w(this.c, "PRAGMA user_version = 2");
+            i2 = 2;
+        }
+        if (i2 == 2) {
+            sr2.w(this.c, "CREATE TABLE paths_by_dialog_id(path TEXT PRIMARY KEY, dialog_id INTEGER);");
+            sr2.w(this.c, "PRAGMA user_version = 3");
+            i2 = 3;
+        }
+        if (i2 == 3) {
+            sr2.w(this.c, "ALTER TABLE paths_by_dialog_id ADD COLUMN message_id INTEGER default 0");
+            sr2.w(this.c, "ALTER TABLE paths_by_dialog_id ADD COLUMN message_type INTEGER default 0");
+            sr2.w(this.c, "PRAGMA user_version = 4");
+            i2 = 4;
+        }
+        if (i2 == 4 || i2 == 5 || i2 == 6) {
+            try {
+                this.c.executeFast("ALTER TABLE paths ADD COLUMN flags INTEGER default 0").stepThis().dispose();
+            } catch (Throwable th) {
+                xc4.g(th, true);
+            }
+            sr2.w(this.c, "PRAGMA user_version = 7");
+        }
+    }
+
+    public final void i(Runnable runnable) {
+        d();
+        this.a.b(runnable);
     }
 }

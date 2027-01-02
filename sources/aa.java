@@ -2,13 +2,13 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class aa {
-    public final o66 a;
+    public final j46 a;
     public final ArrayList b = new ArrayList();
 
-    public aa(o66 o66Var) {
-        this.a = o66Var;
+    public aa(j46 j46Var) {
+        this.a = j46Var;
     }
 }

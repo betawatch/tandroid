@@ -1,192 +1,174 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Matrix;
-import android.graphics.drawable.Drawable;
-import android.opengl.GLUtils;
-import android.view.WindowManager;
-import android.view.animation.OvershootInterpolator;
-import j$.util.DesugarCollections;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.FloatBuffer;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-import javax.microedition.khronos.egl.EGL10;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.webrtc.TextureBufferImpl;
+import android.content.SharedPreferences;
+import android.database.Cursor;
+import android.media.RingtoneManager;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public abstract /* synthetic */ class c50 {
-    public static float A(float f, float f2, float f3, float f4) {
-        return ((f * f2) + f3) / f4;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class c50 implements jt3 {
+    public int a;
+
+    public /* synthetic */ c50(int i) {
+        this.a = i;
     }
 
-    public static float B(float f, float f2, float f3, float f4) {
-        return ((f / f2) * f3) + f4;
+    @Override // jt3
+    public final int a(Context context, String str, boolean z) {
+        return 0;
     }
 
-    public static /* synthetic */ String C(int i) {
-        switch (i) {
-            case 1:
-                return "IDLE";
-            case 2:
-                return "STARTING";
-            case 3:
-                return "RECORDING";
-            case 4:
-                return "PAUSING";
-            case 5:
-                return "PREVIEWING";
-            case 6:
-                return "RESUMING";
-            case 7:
-                return "FINISHING";
-            case 8:
-                return "COMPLETED";
-            case 9:
-                return "ERROR";
-            case 10:
-                return "RELEASED";
-            default:
-                return "null";
+    @Override // jt3
+    public final int b(Context context, String str) {
+        return this.a;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:14:0x00d6  */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x00e0  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c(xhc xhcVar, SharedPreferences.Editor editor, long j, long j2, int i) {
+        String str;
+        String str2;
+        String str3;
+        xhc xhcVar2;
+        String str4;
+        if (xhcVar == null) {
+            return;
+        }
+        if (j != 0) {
+            String r = is7.r(j, j2, true);
+            str = b50.i("sound_", r);
+            str3 = b50.i("sound_path_", r);
+            str2 = b50.i("sound_document_id_", r);
+        } else if (i == 0) {
+            str = "GroupSound";
+            str2 = "GroupSoundDocId";
+            str3 = "GroupSoundPath";
+        } else if (i == 3) {
+            str = "StoriesSound";
+            str2 = "StoriesSoundDocId";
+            str3 = "StoriesSoundPath";
+        } else if (i == 1) {
+            str = "GlobalSound";
+            str2 = "GlobalSoundDocId";
+            str3 = "GlobalSoundPath";
+        } else if (i == 4 || i == 5) {
+            str = "ReactionSound";
+            str2 = "ReactionSoundDocId";
+            str3 = "ReactionSoundPath";
+        } else {
+            str = "ChannelSound";
+            str2 = "ChannelSoundDocId";
+            str3 = "ChannelSoundPath";
+        }
+        String str5 = str3;
+        String str6 = str;
+        String str7 = str2;
+        if (xhcVar instanceof zhc) {
+            zhc zhcVar = (zhc) xhcVar;
+            if ("Default".equalsIgnoreCase(zhcVar.data)) {
+                xhcVar2 = new yhc();
+            } else if ("NoSound".equalsIgnoreCase(zhcVar.data)) {
+                xhcVar2 = new aic();
+            } else {
+                String str8 = zhcVar.title;
+                if (str8 != null) {
+                    try {
+                        RingtoneManager ringtoneManager = new RingtoneManager(a.b);
+                        ringtoneManager.setType(2);
+                        Cursor cursor = ringtoneManager.getCursor();
+                        while (cursor.moveToNext()) {
+                            String string = cursor.getString(1);
+                            str4 = cursor.getString(2) + "/" + cursor.getString(0);
+                            if (str8.equalsIgnoreCase(string)) {
+                                break;
+                            }
+                        }
+                    } catch (Throwable th) {
+                        xc4.g(th, true);
+                    }
+                }
+                str4 = null;
+                if (str4 == null) {
+                    return;
+                } else {
+                    zhcVar.data = str4;
+                }
+            }
+            if (!(xhcVar2 instanceof yhc)) {
+                editor.putString(str6, "Default");
+                editor.putString(str5, "Default");
+                editor.remove(str7);
+                return;
+            }
+            if (xhcVar2 instanceof aic) {
+                editor.putString(str6, "NoSound");
+                editor.putString(str5, "NoSound");
+                editor.remove(str7);
+                return;
+            } else {
+                if (xhcVar2 instanceof zhc) {
+                    zhc zhcVar2 = (zhc) xhcVar2;
+                    editor.putString(str6, zhcVar2.title);
+                    editor.putString(str5, zhcVar2.data);
+                    editor.remove(str7);
+                    return;
+                }
+                if (xhcVar2 instanceof bic) {
+                    bic bicVar = (bic) xhcVar2;
+                    editor.putLong(str7, bicVar.id);
+                    ut6.e0(this.a).D0.g(true);
+                    ut6.e0(this.a).D0.c(bicVar.id);
+                    return;
+                }
+                return;
+            }
+        }
+        xhcVar2 = xhcVar;
+        if (!(xhcVar2 instanceof yhc)) {
         }
     }
 
-    public static TextureBufferImpl a(TextureBufferImpl textureBufferImpl, boolean z, int i) {
-        Matrix matrix = new Matrix();
-        matrix.preTranslate(0.5f, 0.5f);
-        if (z) {
-            matrix.preScale(-1.0f, 1.0f);
-        }
-        matrix.preRotate(i);
-        matrix.preTranslate(-0.5f, -0.5f);
-        return textureBufferImpl.applyTransformMatrix(matrix, textureBufferImpl.getWidth(), textureBufferImpl.getHeight());
+    public final SharedPreferences d() {
+        return rd7.w1(this.a).c4;
     }
 
-    public static int b(Context context) {
-        int rotation = ((WindowManager) context.getSystemService("window")).getDefaultDisplay().getRotation();
-        if (rotation == 1) {
-            return 90;
-        }
-        if (rotation == 2) {
-            return ws7.J2;
-        }
-        if (rotation != 3) {
-            return 0;
-        }
-        return ws7.s4;
-    }
-
-    public static float c(float f, float f2, float f3, float f4) {
-        return (f3 - (f * f2)) / f4;
-    }
-
-    public static int d(float f, int i, int i2) {
-        return Math.max(i2, i - pm.M(f));
-    }
-
-    public static Drawable e(Context context, int i) {
-        return context.getResources().getDrawable(i).mutate();
-    }
-
-    public static CharSequence f(kpa kpaVar, String str, boolean z, int[] iArr, int i) {
-        return wx3.m(str, kpaVar.getPaint().getFontMetricsInt(), z, iArr, i);
-    }
-
-    public static Object g(int i, ArrayList arrayList) {
-        return arrayList.get(arrayList.size() - i);
-    }
-
-    public static String h(int i, int i2, String str, String str2) {
-        return str + i + str2 + i2;
-    }
-
-    public static String i(String str, String str2) {
-        return str + str2;
-    }
-
-    public static String j(String str, String str2, String str3, String str4, String str5) {
-        return str + str2 + str3 + str4 + str5;
-    }
-
-    public static String k(StringBuilder sb, String str, String str2) {
-        sb.append(str);
-        sb.append(str2);
-        return sb.toString();
-    }
-
-    public static StringBuilder l(String str, String str2) {
+    public final int e(int i, long j, long j2, String str) {
+        String r = is7.r(j, j2, true);
+        SharedPreferences d = d();
         StringBuilder sb = new StringBuilder(str);
-        sb.append(str2);
-        return sb;
+        sb.append(r);
+        return d.contains(sb.toString()) ? tm6.j(str, r, d(), i) : tm6.j(str, is7.r(j, 0L, true), d(), i);
     }
 
-    public static FloatBuffer m(ByteBuffer byteBuffer) {
-        return byteBuffer.order(ByteOrder.nativeOrder()).asFloatBuffer();
+    public final long f(long j, long j2) {
+        String r = is7.r(j, j2, true);
+        if (d().contains("sound_document_id_" + r)) {
+            return d().getLong("sound_document_id_" + r, 0L);
+        }
+        String r2 = is7.r(j, 0L, true);
+        return d().getLong("sound_document_id_" + r2, 0L);
     }
 
-    public static HashMap n(Class cls, dz dzVar) {
-        HashMap hashMap = new HashMap();
-        hashMap.put(cls, dzVar);
-        return hashMap;
+    public final boolean g(long j, long j2) {
+        String r = is7.r(j, j2, false);
+        if (d().contains("custom_" + r)) {
+            return d().getBoolean("custom_" + r, false);
+        }
+        String r2 = is7.r(j, 0L, false);
+        return d().getBoolean("custom_" + r2, false);
     }
 
-    public static Map o(HashMap hashMap) {
-        return DesugarCollections.unmodifiableMap(new HashMap(hashMap));
-    }
-
-    public static void p(float f, ValueAnimator valueAnimator) {
-        valueAnimator.setInterpolator(new OvershootInterpolator(f));
-    }
-
-    public static void q(int i, StringBuilder sb) {
-        sb.append(i);
-        qe4.b(sb.toString());
-    }
-
-    public static void r(int i, ArrayList arrayList, ArrayList arrayList2, Integer num) {
-        arrayList.add(rf6.M0(i, null));
-        arrayList2.add(num);
-    }
-
-    public static void s(int i, HashMap hashMap, String str, int i2, String str2) {
-        hashMap.put(Integer.valueOf(i), str);
-        hashMap.put(Integer.valueOf(i2), str2);
-    }
-
-    public static void t(String str, int i, ArrayList arrayList, int i2, ArrayList arrayList2) {
-        arrayList.add(rf6.M0(i, str));
-        arrayList2.add(Integer.valueOf(i2));
-    }
-
-    public static void u(String str, int i, ArrayList arrayList, ArrayList arrayList2, Integer num) {
-        arrayList.add(rf6.M0(i, str));
-        arrayList2.add(num);
-    }
-
-    public static void v(String str, int i, AlertDialog$Builder alertDialog$Builder, te teVar) {
-        alertDialog$Builder.j(rf6.M0(i, str), teVar);
-        alertDialog$Builder.o();
-    }
-
-    public static void w(String str, j41 j41Var, int i, int i2) {
-        j41Var.Q(i, i2, pm.X2(str)).j();
-    }
-
-    public static void x(EGL10 egl10, StringBuilder sb) {
-        sb.append(GLUtils.getEGLErrorString(egl10.eglGetError()));
-        qe4.d(sb.toString());
-    }
-
-    public static float y(float f, float f2, float f3, float f4) {
-        return (f * f2 * f3) + f4;
-    }
-
-    public static int z(float f, int i, int i2) {
-        return Math.min(i2, i - pm.M(f));
+    public final String h(long j, long j2) {
+        String r = is7.r(j, j2, false);
+        if (d().contains("sound_path_" + r)) {
+            return d().getString("sound_path_" + r, null);
+        }
+        String r2 = is7.r(j, 0L, false);
+        return d().getString("sound_path_" + r2, null);
     }
 }

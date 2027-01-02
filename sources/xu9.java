@@ -1,28 +1,9 @@
 // default package
 
-import android.view.Surface;
+import android.widget.AdapterView;
+import android.widget.HorizontalScrollView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class xu9 implements pv9 {
-    public final /* synthetic */ ev9 a;
-
-    public xu9(ev9 ev9Var) {
-        this.a = ev9Var;
-    }
-
-    @Override // pv9
-    public final void a(int i, int i2) {
-        pm.h3(new tu(this, i / i2, (byte) 5));
-    }
-
-    @Override // pv9
-    public final boolean b() {
-        return true;
-    }
-
-    @Override // pv9
-    public final Surface getSurface() {
-        return this.a.u0;
-    }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class xu9 extends HorizontalScrollView implements AdapterView.OnItemSelectedListener {
 }

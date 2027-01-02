@@ -1,33 +1,59 @@
 // default package
 
 import android.content.Context;
-import android.view.MotionEvent;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.TextView;
+import android.widget.ViewSwitcher;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class xk3 extends vs4 {
-    public final /* synthetic */ byte O;
+public final /* synthetic */ class xk3 implements ViewSwitcher.ViewFactory {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ xk3(Context context, wue wueVar, byte b) {
-        super(context, wueVar);
-        this.O = b;
+    public /* synthetic */ xk3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.O) {
+    @Override // android.widget.ViewSwitcher.ViewFactory
+    public final View makeView() {
+        byte b = this.a;
+        Object obj = this.b;
+        byte b2 = 1;
+        switch (b) {
             case 0:
-                if (motionEvent.getAction() != 0 || getAlpha() >= 0.25f) {
-                    break;
-                }
-                break;
+                TextView textView = new TextView((Context) obj);
+                fwe.X(textView, eve.a9, null);
+                textView.setTextSize(1, 14.0f);
+                textView.setGravity(17);
+                textView.setLineSpacing(pm.M(2.0f), 1.0f);
+                return textView;
+            case 1:
+                TextView textView2 = new TextView((Context) obj);
+                textView2.setPadding(pm.M(16.0f), pm.M(12.0f), pm.M(16.0f), pm.M(12.0f));
+                textView2.setTextSize(1, 16.0f);
+                fwe.X(textView2, eve.A6, null);
+                fwe.D(textView2, eve.B6, null);
+                textView2.setMaxLines(1);
+                textView2.setSingleLine(true);
+                textView2.setEllipsize(TextUtils.TruncateAt.END);
+                textView2.setGravity((md6.a0 ? 5 : 3) | 1);
+                return textView2;
+            case 2:
+                TextView textView3 = new TextView((Context) obj);
+                fwe.X(textView3, eve.x6, null);
+                textView3.setGravity(1);
+                textView3.setLineSpacing(pm.M(2.0f), 1.0f);
+                textView3.setTextSize(1, 15.0f);
+                return textView3;
             default:
-                if (motionEvent.getAction() != 0 || getAlpha() >= 0.25f) {
-                    break;
-                }
-                break;
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                Drawable[] drawableArr = PhotoViewer.m9;
+                return new if8(photoViewer.I, photoViewer.X1, photoViewer.U, new zc8(photoViewer, (byte) 1), new ij6(photoViewer, b2));
         }
-        return super.dispatchTouchEvent(motionEvent);
     }
 }

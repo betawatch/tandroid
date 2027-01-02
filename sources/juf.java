@@ -1,42 +1,34 @@
 // default package
 
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class juf implements RequestDelegate {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class juf implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ k8d c;
+    public final /* synthetic */ long d;
 
-    public /* synthetic */ juf(Object obj, Object obj2, byte b) {
+    public /* synthetic */ juf(VoIPService voIPService, k8d k8dVar, long j, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = voIPService;
+        this.c = k8dVar;
+        this.d = j;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, jxb jxbVar) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
+        long j = this.d;
+        k8d k8dVar = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                ((VoIPService) obj2).lambda$startGroupCheckShortpoll$67((jje) obj, tLObject, jxbVar);
-                break;
-            case 1:
-                ((VoIPService) obj2).lambda$startOutgoingCall$10((byte[]) obj, tLObject, jxbVar);
-                break;
-            case 2:
-                ((VoIPService) obj2).lambda$startConferenceGroupCall$35((l5) obj, tLObject, jxbVar);
-                break;
-            case 3:
-                pm.h3(new ouf((ss7) obj2, tLObject, obj, jxbVar, (byte) 11));
+                voIPService.lambda$startConferenceGroupCall$41(k8dVar, j);
                 break;
             default:
-                pm.h3(new d5g((e5g) obj2, (int[]) obj, (byte) 0));
+                voIPService.lambda$startConferenceGroupCall$49(k8dVar, j);
                 break;
         }
     }

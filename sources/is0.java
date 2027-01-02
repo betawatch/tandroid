@@ -1,104 +1,214 @@
 // default package
 
+import android.content.Context;
 import android.text.TextUtils;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class is0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s12 b;
+public final class is0 extends i79 {
+    public final Context c;
+    public a3b e;
+    public iq2 f;
+    public boolean n;
+    public final /* synthetic */ ns0 r;
+    public final /* synthetic */ ns0 s;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList h = new ArrayList();
 
-    public /* synthetic */ is0(s12 s12Var, byte b) {
-        this.a = b;
-        this.b = s12Var;
+    public is0(ns0 ns0Var, Context context) {
+        this.s = ns0Var;
+        this.r = ns0Var;
+        this.c = context;
+        M();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        g12 g12Var;
-        k62 k62Var;
-        byte b = this.a;
-        boolean z = false;
-        s12 s12Var = this.b;
-        switch (b) {
-            case 0:
-                s12Var.hide();
-                break;
-            case 1:
-                jw3 jw3Var = s12Var.k1 ? s12Var.b2 : s12Var.Q1;
-                s12Var.Z0(jw3Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(jw3Var.getText().toString().trim()));
-                break;
-            case 2:
-                s12Var.s1(false);
-                break;
-            case 3:
-                s12Var.s1(true);
-                break;
-            case 4:
-                s12Var.v3 = false;
-                s12Var.i1();
-                break;
-            case 5:
-                s12Var.y = null;
-                s12Var.H = (byte) 0;
-                s12Var.d();
-                break;
-            case 6:
-                s12 s12Var2 = this.b;
-                rx1 rx1Var = s12Var2.p1;
-                long i = rx1Var != null ? rx1Var.i() : 0L;
-                w02 w02Var = s12Var2.U1;
-                s12Var2.Z1 = i;
-                w02Var.setEffect(i);
-                g12 g12Var2 = s12Var2.K1;
-                if (g12Var2 == s12Var2.s1 || g12Var2 == s12Var2.z1) {
-                    z = s12Var2.R0(false, 0, 0, i, s12Var2.v0());
-                } else if (!g12Var2.W(false, 0, 0, i, s12Var2.v0())) {
-                    s12Var2.dismiss();
-                }
-                rx1 rx1Var2 = s12Var2.p1;
-                if (rx1Var2 != null) {
-                    rx1Var2.f(!z);
-                    s12Var2.p1 = null;
-                    break;
-                }
-                break;
-            case 7:
-                s12Var.C2 = null;
-                g12 g12Var3 = s12Var.K1;
-                if (g12Var3 != s12Var.s1 && (g12Var = s12Var.L1) != (k62Var = s12Var.z1) && g12Var3 != g12Var && g12Var3 != k62Var) {
-                    s12Var.d.removeView(g12Var3);
-                }
-                s12Var.K1.setVisibility(8);
-                s12Var.K1.B();
-                s12Var.L1.U();
-                g12 g12Var4 = s12Var.L1;
-                s12Var.K1 = g12Var4;
-                s12Var.L1 = null;
-                int[] iArr = s12Var.i3.b;
-                iArr[0] = iArr[1];
-                if (s12Var.D3 == null && s12Var.C3 != s12.j1(g12Var4)) {
-                    s12Var.A(s12Var.K1);
-                }
-                s12Var.M0();
-                s12Var.p1(s12Var.K1);
-                s12Var.T0(s12Var.k1, false);
-                s12Var.D(true);
-                s12Var.U();
-                s12Var.b4 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                s12Var.q1(s12Var.K1, 0);
-                break;
-            default:
-                s12Var.V(true);
-                e eVar = s12Var.n1;
-                if (eVar != null) {
-                    eVar.presentFragment(new PremiumPreviewFragment(0, "caption_limit"));
-                    break;
-                }
-                break;
+    @Override // z79
+    public final boolean D(z89 z89Var) {
+        return false;
+    }
+
+    @Override // i79
+    public final String F(int i) {
+        n57 n57Var;
+        i0d i0dVar;
+        a3b a3bVar = this.e;
+        if (a3bVar == null || i < 0 || i >= a3bVar.i.size() || (n57Var = (n57) this.e.i.get(i)) == null || (i0dVar = n57Var.l) == null) {
+            return null;
         }
+        return md6.e0(i0dVar.date, true);
+    }
+
+    @Override // i79
+    public final void G(a89 a89Var, float f, int[] iArr) {
+        int measuredHeight = a89Var.getChildAt(0).getMeasuredHeight();
+        ns0 ns0Var = this.r;
+        int i = measuredHeight + ns0Var.f.b;
+        int i2 = ns0Var.b;
+        int ceil = (int) (Math.ceil(b() / i2) * i);
+        int measuredHeight2 = a89Var.getMeasuredHeight() - a89Var.getPaddingTop();
+        if (i == 0) {
+            iArr[1] = 0;
+            iArr[0] = 0;
+        } else {
+            float f2 = f * (ceil - measuredHeight2);
+            iArr[0] = ((int) (f2 / i)) * i2;
+            iArr[1] = ((int) f2) % i;
+        }
+    }
+
+    public final boolean L(int i) {
+        w8d b2;
+        bfa bfaVar = this.r.J;
+        return this.e != null && (b2 = rd7.w1(bfaVar.b).b2(Long.valueOf(bfaVar.d))) != null && b2.bot && b2.bot_has_main_app && b2.bot_can_edit;
+    }
+
+    public final void M() {
+        if (this.e != null) {
+            ns0 ns0Var = this.r;
+            if ((!ns0Var.H || (ns0Var.y && b() > 1)) && b() > 0) {
+                if (b() < 5) {
+                    int max = Math.max(1, b());
+                    ns0Var.b = max;
+                    ns0Var.y = max == 1;
+                } else if (ns0Var.y || ns0Var.b == 1) {
+                    ns0Var.y = false;
+                    ns0Var.b = Utilities.j(yda.q1, 6, 2);
+                }
+                f95 f95Var = ns0Var.h;
+                if (f95Var != null) {
+                    f95Var.c();
+                }
+                ns0Var.d.x1(ns0Var.b);
+                ns0Var.H = true;
+            }
+        }
+    }
+
+    @Override // d89
+    public final int b() {
+        if (this.e == null) {
+            return 0;
+        }
+        return this.e.i.size() + this.d.size();
+    }
+
+    @Override // d89
+    public final int d(int i) {
+        return 19;
+    }
+
+    @Override // d89
+    public final int e() {
+        return b();
+    }
+
+    @Override // d89
+    public final void f() {
+        a3b a3bVar = this.e;
+        boolean B = qm8.B(a3bVar);
+        boolean z = false;
+        ns0 ns0Var = this.r;
+        if (B) {
+            ArrayList arrayList = this.d;
+            arrayList.clear();
+            ArrayList E = rd7.w1(this.e.c).S1().E(ns0Var.J.d);
+            if (E != null) {
+                for (int i = 0; i < E.size(); i++) {
+                    n3b n3bVar = (n3b) E.get(i);
+                    s5b s5bVar = n3bVar.c;
+                    if (s5bVar != null && !s5bVar.g && TextUtils.equals(s5bVar.K0, a3bVar.E)) {
+                        arrayList.add(n3bVar);
+                    }
+                }
+            }
+        }
+        super.f();
+        M();
+        int i2 = ns0.K;
+        ns0Var.c();
+        r0b r0bVar = this.s.s;
+        if (r0bVar != null) {
+            a3b a3bVar2 = this.e;
+            if (a3bVar2 != null && a3bVar2.C) {
+                z = true;
+            }
+            r0bVar.e(z, true);
+        }
+    }
+
+    @Override // d89
+    public final void t(z89 z89Var, int i) {
+        if (this.e != null) {
+            View view = z89Var.a;
+            if (view instanceof bha) {
+                bha bhaVar = (bha) view;
+                bhaVar.h0 = true;
+                ArrayList arrayList = this.d;
+                ns0 ns0Var = this.r;
+                byte b = 0;
+                if (i < 0 || i >= arrayList.size()) {
+                    int size = i - arrayList.size();
+                    if (size < 0 || size >= this.e.i.size()) {
+                        bhaVar.j0 = false;
+                        bhaVar.k(ns0Var.b, null, false);
+                        bhaVar.h0 = true;
+                        return;
+                    }
+                    n57 n57Var = (n57) this.e.i.get(size);
+                    bhaVar.j0 = n57Var != null && this.e.m(n57Var.j1());
+                    bhaVar.setReorder(true);
+                    bhaVar.k(ns0Var.b, n57Var, false);
+                    bfa bfaVar = ns0Var.J;
+                    if (!bfaVar.L.r1 || n57Var == null) {
+                        bhaVar.j(false, false);
+                        return;
+                    } else {
+                        bhaVar.j(bfaVar.c(n57Var), true);
+                        return;
+                    }
+                }
+                n3b n3bVar = (n3b) arrayList.get(i);
+                bhaVar.j0 = false;
+                n57 n57Var2 = n3bVar.O;
+                if (n57Var2 == null) {
+                    k0d k0dVar = new k0d();
+                    long j = n3bVar.a;
+                    int i2 = (int) (j ^ (j >>> 32));
+                    k0dVar.messageId = i2;
+                    k0dVar.id = i2;
+                    k0dVar.attachPath = n3bVar.f;
+                    ms0 ms0Var = new ms0(this.e.c, k0dVar, b);
+                    n3bVar.O = ms0Var;
+                    ms0Var.m = n3bVar;
+                    n57Var2 = ms0Var;
+                }
+                bhaVar.k(ns0Var.b, n57Var2, false);
+                bhaVar.h0 = true;
+                bhaVar.setReorder(false);
+                bhaVar.j(false, false);
+            }
+        }
+    }
+
+    @Override // d89
+    public final z89 x(ViewGroup viewGroup, int i) {
+        bfa bfaVar = this.r.J;
+        if (this.f == null) {
+            this.f = new iq2(viewGroup.getContext(), bfaVar.c);
+        }
+        bha bhaVar = new bha(this.c, this.f, bfaVar.b);
+        bhaVar.setSpaced(true);
+        bhaVar.A0 = true;
+        bhaVar.setGradientView(null);
+        bhaVar.h0 = true;
+        return new k79(bhaVar);
+    }
+
+    @Override // i79
+    public final void I() {
     }
 }

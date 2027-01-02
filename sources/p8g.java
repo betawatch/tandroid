@@ -1,75 +1,143 @@
 // default package
 
-import java.util.regex.Pattern;
+import android.text.Layout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
 public final class p8g {
-    public static final Pattern c = Pattern.compile("\\[voice=\"([^\"]*)\"\\]");
-    public static final Pattern d = Pattern.compile("^((?:[0-9]*\\.)?[0-9]+)(px|em|%)$");
-    public final h48 a = new h48();
-    public final StringBuilder b = new StringBuilder();
+    public CharSequence c;
+    public long a = 0;
+    public long b = 0;
+    public byte d = 2;
+    public float e = -3.4028235E38f;
+    public boolean f = true;
+    public int g = 0;
+    public float h = -3.4028235E38f;
+    public int i = TLObject.FLAG_31;
+    public float j = 1.0f;
+    public int k = TLObject.FLAG_31;
 
-    public static String a(h48 h48Var, StringBuilder sb) {
-        boolean z = false;
-        sb.setLength(0);
-        int i = h48Var.b;
-        int i2 = h48Var.c;
-        while (i < i2 && !z) {
-            char c2 = (char) h48Var.a[i];
-            if ((c2 < 'A' || c2 > 'Z') && ((c2 < 'a' || c2 > 'z') && !((c2 >= '0' && c2 <= '9') || c2 == '#' || c2 == '-' || c2 == '.' || c2 == '_'))) {
-                z = true;
-            } else {
-                i++;
-                sb.append(c2);
-            }
+    /* JADX WARN: Code restructure failed: missing block: B:52:0x006e, code lost:
+    
+        if (r7 == false) goto L40;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x0081  */
+    /* JADX WARN: Removed duplicated region for block: B:43:0x00a9  */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x0099  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x006c  */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x006e  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final r33 a() {
+        Layout.Alignment alignment;
+        float f;
+        CharSequence charSequence;
+        float f2 = this.h;
+        float f3 = -3.4028235E38f;
+        if (f2 == -3.4028235E38f) {
+            byte b = this.d;
+            f2 = b != 4 ? b != 5 ? 0.5f : 1.0f : 0.0f;
         }
-        h48Var.O(i - h48Var.b);
-        return sb.toString();
-    }
-
-    public static String b(h48 h48Var, StringBuilder sb) {
-        c(h48Var);
-        if (h48Var.a() == 0) {
-            return null;
-        }
-        String a = a(h48Var, sb);
-        return !a.isEmpty() ? a : String.valueOf((char) h48Var.A());
-    }
-
-    public static void c(h48 h48Var) {
-        while (true) {
-            for (boolean z = true; h48Var.a() > 0 && z; z = false) {
-                int i = h48Var.b;
-                byte[] bArr = h48Var.a;
-                byte b = bArr[i];
-                char c2 = (char) b;
-                if (c2 == '\t' || c2 == '\n' || c2 == '\f' || c2 == '\r' || c2 == ' ') {
-                    h48Var.O(1);
-                } else {
-                    int i2 = h48Var.c;
-                    int i3 = i + 2;
-                    if (i3 <= i2) {
-                        int i4 = i + 1;
-                        if (b == 47 && bArr[i4] == 42) {
-                            while (true) {
-                                int i5 = i3 + 1;
-                                if (i5 >= i2) {
-                                    break;
-                                }
-                                if (((char) bArr[i3]) == '*' && ((char) bArr[i5]) == '/') {
-                                    i3 += 2;
-                                    i2 = i3;
-                                } else {
-                                    i3 = i5;
-                                }
-                            }
-                            h48Var.O(i2 - h48Var.b);
+        int i = this.i;
+        if (i == Integer.MIN_VALUE) {
+            byte b2 = this.d;
+            if (b2 != 1) {
+                if (b2 != 3) {
+                    if (b2 != 4) {
+                        if (b2 != 5) {
+                            i = 1;
                         }
                     }
                 }
+                i = 2;
             }
-            return;
+            i = 0;
         }
+        r33 r33Var = new r33();
+        byte b3 = this.d;
+        if (b3 != 1) {
+            if (b3 != 2) {
+                if (b3 != 3) {
+                    if (b3 != 4) {
+                        if (b3 != 5) {
+                            qm8.q(b3, "Unknown textAlignment: ", "WebvttCueParser");
+                            alignment = null;
+                        }
+                    }
+                }
+                alignment = Layout.Alignment.ALIGN_OPPOSITE;
+            } else {
+                alignment = Layout.Alignment.ALIGN_CENTER;
+            }
+            r33Var.c = alignment;
+            f = this.e;
+            boolean z = this.f;
+            if (f != -3.4028235E38f || z || (f >= 0.0f && f <= 1.0f)) {
+                if (f == -3.4028235E38f) {
+                    f3 = f;
+                }
+                r33Var.e = f3;
+                r33Var.f = z ? 1 : 0;
+                r33Var.g = this.g;
+                r33Var.h = f2;
+                r33Var.i = i;
+                float f4 = this.j;
+                if (i == 0) {
+                    f2 = 1.0f - f2;
+                } else if (i == 1) {
+                    f2 = f2 <= 0.5f ? f2 * 2.0f : (1.0f - f2) * 2.0f;
+                } else if (i != 2) {
+                    fce.b(String.valueOf(i));
+                    return null;
+                }
+                r33Var.l = Math.min(f4, f2);
+                r33Var.p = this.k;
+                charSequence = this.c;
+                if (charSequence != null) {
+                    r33Var.a = charSequence;
+                    r33Var.b = null;
+                }
+                return r33Var;
+            }
+            f3 = 1.0f;
+            r33Var.e = f3;
+            r33Var.f = z ? 1 : 0;
+            r33Var.g = this.g;
+            r33Var.h = f2;
+            r33Var.i = i;
+            float f42 = this.j;
+            if (i == 0) {
+            }
+            r33Var.l = Math.min(f42, f2);
+            r33Var.p = this.k;
+            charSequence = this.c;
+            if (charSequence != null) {
+            }
+            return r33Var;
+        }
+        alignment = Layout.Alignment.ALIGN_NORMAL;
+        r33Var.c = alignment;
+        f = this.e;
+        boolean z2 = this.f;
+        if (f != -3.4028235E38f) {
+        }
+        if (f == -3.4028235E38f) {
+        }
+        r33Var.e = f3;
+        r33Var.f = z2 ? 1 : 0;
+        r33Var.g = this.g;
+        r33Var.h = f2;
+        r33Var.i = i;
+        float f422 = this.j;
+        if (i == 0) {
+        }
+        r33Var.l = Math.min(f422, f2);
+        r33Var.p = this.k;
+        charSequence = this.c;
+        if (charSequence != null) {
+        }
+        return r33Var;
     }
 }

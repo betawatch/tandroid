@@ -1,36 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pb5 implements rjf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rd5 b;
+import android.content.Context;
+import org.telegram.ui.LaunchActivity;
 
-    public /* synthetic */ pb5(rd5 rd5Var, byte b) {
-        this.a = b;
-        this.b = rd5Var;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class pb5 extends bc5 {
+    public final /* synthetic */ byte h = 0;
+    public final /* synthetic */ z79 n;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pb5(sd5 sd5Var, Context context) {
+        super(context, true);
+        this.n = sd5Var;
     }
 
-    @Override // rjf
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        rd5 rd5Var = this.b;
-        g8d g8dVar = (g8d) obj;
+    @Override // bc5, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        byte b = this.h;
+        z79 z79Var = this.n;
         switch (b) {
             case 0:
-                if (g8dVar != null) {
-                    gg7.w1(rd5Var.m1.a).d4(g8dVar, false);
-                } else {
-                    rd5Var.getClass();
+                super.onAttachedToWindow();
+                vb5 vb5Var = ((qb5) z79Var).Q;
+                if (vb5Var.I1.getVisibility() == 0 && vb5Var.E4) {
+                    vb5Var.A0(this, true);
+                    break;
                 }
-                pm.h3(new ib5(rd5Var, (byte) 10));
                 break;
             default:
-                if (g8dVar != null) {
-                    gg7.w1(rd5Var.m1.a).d4(g8dVar, false);
+                super.onAttachedToWindow();
+                sd5 sd5Var = (sd5) z79Var;
+                if (sd5Var.r && getParticipant() != null) {
+                    sd5Var.E(this, true);
                     break;
                 }
                 break;
         }
+    }
+
+    @Override // bc5, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        byte b = this.h;
+        z79 z79Var = this.n;
+        switch (b) {
+            case 0:
+                super.onDetachedFromWindow();
+                vb5 vb5Var = ((qb5) z79Var).Q;
+                vb5 vb5Var2 = vb5.r5;
+                vb5Var.A0(this, false);
+                break;
+            default:
+                super.onDetachedFromWindow();
+                ((sd5) z79Var).E(this, false);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pb5(qb5 qb5Var, LaunchActivity launchActivity) {
+        super(launchActivity, false);
+        this.n = qb5Var;
     }
 }

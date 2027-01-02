@@ -1,95 +1,48 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public interface sj8 {
-    boolean B(boolean z, float f, d3a d3aVar);
+public final class sj8 extends pj8 {
+    public final vp6 b;
+    public final t6a c;
 
-    boolean D();
-
-    void H(Rect rect);
-
-    View J(LaunchActivity launchActivity);
-
-    void K(View view);
-
-    boolean M();
-
-    void N(View view);
-
-    View O();
-
-    boolean P();
-
-    void R(wj8 wj8Var);
-
-    int S();
-
-    void U();
-
-    int X();
-
-    void Y(float f);
-
-    boolean Z();
-
-    boolean c0();
-
-    nl8 d0();
-
-    void e();
-
-    boolean e0();
-
-    void f(long j);
-
-    void f0();
-
-    boolean g();
-
-    long getDuration();
-
-    void i();
-
-    void i0(View view);
-
-    long k();
-
-    void k0();
-
-    void l(View view);
-
-    int m();
-
-    int m0();
-
-    ts9 p0();
-
-    void q(SurfaceTexture surfaceTexture, Bitmap bitmap);
-
-    float q0();
-
-    void r0(int i, ArrayList arrayList);
-
-    boolean t();
-
-    void t0(Canvas canvas, int i, int i2);
-
-    boolean u0();
-
-    boolean w0();
-
-    boolean x();
-
-    boolean y0();
-
-    void z0(int i);
+    public sj8(t6a t6aVar) {
+        vo5 vo5Var;
+        this.c = t6aVar;
+        vp6 vp6Var = t6aVar.y;
+        this.b = vp6Var;
+        this.a.o0(pm.M(7.0f));
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.m0(0, 0, true);
+        String str = vp6Var.g;
+        int i = vp6Var.C;
+        if (str != null) {
+            vo5Var = vo5.g(str);
+        } else {
+            String str2 = vp6Var.c;
+            if (str2 != null) {
+                vo5Var = vo5.g(str2);
+            } else if (vp6Var.I == null) {
+                imageReceiver.f();
+                vo5Var = null;
+            } else if (!vp6Var.b || vp6Var.d()) {
+                StringBuilder m = dja.m(i, "thumb://", ":");
+                m.append(vp6Var.I);
+                vo5Var = vo5.g(m.toString());
+                imageReceiver.m0(vp6Var.J, vp6Var.K, true);
+            } else {
+                StringBuilder m2 = dja.m(i, "vthumb://", ":");
+                m2.append(vp6Var.I);
+                vo5Var = vo5.g(m2.toString());
+            }
+        }
+        vo5 vo5Var2 = vo5Var;
+        if (vo5Var2 != null) {
+            imageReceiver.b0(vo5Var2, null, null, null, null, 0);
+        } else {
+            imageReceiver.f();
+        }
+    }
 }

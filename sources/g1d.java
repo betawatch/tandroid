@@ -3,69 +3,54 @@
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public class g1d extends c1d {
-    int flags;
+public final class g1d extends TLObject {
+    public boolean accepted;
+    public int flags;
+    public ayc price;
+    public boolean rejected;
+    public int schedule_date;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "theme";
+    public static g1d a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (g1d) TLObject.TLdeserialize("suggestedPost", 244201445 != i ? null : new g1d(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+    public final String getName() {
+        return "suggestedPost";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.creator = TLObject.hasFlag(readInt32, 1);
-        this.isDefault = TLObject.hasFlag(this.flags, 2);
-        this.for_chat = TLObject.hasFlag(this.flags, 32);
-        this.id = inputSerializedData.readInt64(z);
-        this.access_hash = inputSerializedData.readInt64(z);
-        this.slug = inputSerializedData.readString(z);
-        this.title = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+        this.accepted = TLObject.hasFlag(readInt32, 2);
+        this.rejected = TLObject.hasFlag(this.flags, 4);
         if (TLObject.hasFlag(this.flags, 8)) {
-            this.settings = Vector.deserialize(inputSerializedData, new nkb((byte) 7), z);
+            this.price = ayc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.emoticon = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.installs_count = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.schedule_date = inputSerializedData.readInt32(z);
         }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1609668650);
-        int flag = TLObject.setFlag(this.flags, 1, this.creator);
+        outputSerializedData.writeInt32(244201445);
+        int flag = TLObject.setFlag(this.flags, 2, this.accepted);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.isDefault);
+        int flag2 = TLObject.setFlag(flag, 4, this.rejected);
         this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 32, this.for_chat);
+        int flag3 = TLObject.setFlag(flag2, 8, this.price != null);
         this.flags = flag3;
         outputSerializedData.writeInt32(flag3);
-        outputSerializedData.writeInt64(this.id);
-        outputSerializedData.writeInt64(this.access_hash);
-        outputSerializedData.writeString(this.slug);
-        outputSerializedData.writeString(this.title);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.document.serializeToStream(outputSerializedData);
-        }
         if (TLObject.hasFlag(this.flags, 8)) {
-            Vector.serialize(outputSerializedData, this.settings);
+            this.price.serializeToStream(outputSerializedData);
         }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            outputSerializedData.writeString(this.emoticon);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            outputSerializedData.writeInt32(this.installs_count);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.schedule_date);
         }
     }
 }

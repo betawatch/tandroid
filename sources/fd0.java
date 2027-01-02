@@ -1,37 +1,39 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.ActionBar.e;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class fd0 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ float a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ ld0 d;
+public final class fd0 {
+    public int a;
+    public boolean b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
 
-    public fd0(ld0 ld0Var, float f, float f2, boolean z) {
-        this.d = ld0Var;
-        this.a = f;
-        this.b = f2;
-        this.c = z;
+    public final fd0 a() {
+        fd0 fd0Var = new fd0();
+        fd0Var.c = this.c;
+        fd0Var.d = this.d;
+        fd0Var.e = this.e;
+        fd0Var.f = this.f;
+        fd0Var.b = this.b;
+        return fd0Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        poa poaVar;
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        ld0 ld0Var = this.d;
-        ld0Var.Q = floatValue;
-        float V1 = pm.V1(this.a, this.b, floatValue);
-        poaVar = ((e) ld0Var).simpleActionBar;
-        poaVar.setTitlesAlpha(ld0Var.Q);
-        if (ld0Var.J && !this.c) {
-            ld0Var.w0(false, 1.0f - ld0Var.Q);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        ld0Var.r.setTranslationY(V1);
-        ld0Var.y.setTranslationY(V1);
-        ld0Var.fragmentView.invalidate();
+        if (!(obj instanceof fd0)) {
+            return false;
+        }
+        fd0 fd0Var = (fd0) obj;
+        return this.c == fd0Var.c && this.d == fd0Var.d && this.e == fd0Var.e && this.f == fd0Var.f;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), Integer.valueOf(this.c), Integer.valueOf(this.d), Integer.valueOf(this.e), Integer.valueOf(this.f));
     }
 }

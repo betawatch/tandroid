@@ -1,15 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class fh9 extends en {
-    @Override // en, android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return pm.M(24.0f);
-    }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class fh9 {
+    public final eh9[] a;
+    public final dh9 b;
 
-    @Override // en, android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return pm.M(24.0f);
+    public fh9(eh9[] eh9VarArr, dh9 dh9Var) {
+        this.a = eh9VarArr;
+        this.b = dh9Var;
     }
 }

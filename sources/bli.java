@@ -1,55 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract class bli {
-    public static String a(l8h l8hVar) {
-        StringBuilder sb = new StringBuilder(l8hVar.h());
-        for (int i = 0; i < l8hVar.h(); i++) {
-            byte c = l8hVar.c(i);
-            if (c == 34) {
-                sb.append("\\\"");
-            } else if (c == 39) {
-                sb.append("\\'");
-            } else if (c != 92) {
-                switch (c) {
+    public static String a(mqg mqgVar) {
+        String str;
+        StringBuilder sb = new StringBuilder(mqgVar.size());
+        for (int i = 0; i < mqgVar.size(); i++) {
+            int h = mqgVar.h(i);
+            if (h == 34) {
+                str = "\\\"";
+            } else if (h == 39) {
+                str = "\\'";
+            } else if (h != 92) {
+                switch (h) {
                     case 7:
-                        sb.append("\\a");
+                        str = "\\a";
                         break;
                     case 8:
-                        sb.append("\\b");
+                        str = "\\b";
                         break;
                     case 9:
-                        sb.append("\\t");
+                        str = "\\t";
                         break;
                     case 10:
-                        sb.append("\\n");
+                        str = "\\n";
                         break;
                     case 11:
-                        sb.append("\\v");
+                        str = "\\v";
                         break;
                     case 12:
-                        sb.append("\\f");
+                        str = "\\f";
                         break;
                     case 13:
-                        sb.append("\\r");
+                        str = "\\r";
                         break;
                     default:
-                        if (c < 32 || c > 126) {
+                        if (h < 32 || h > 126) {
                             sb.append('\\');
-                            sb.append((char) (((c >>> 6) & 3) + 48));
-                            sb.append((char) (((c >>> 3) & 7) + 48));
-                            sb.append((char) ((c & 7) + 48));
-                            break;
-                        } else {
-                            sb.append((char) c);
-                            break;
+                            sb.append((char) (((h >>> 6) & 3) + 48));
+                            sb.append((char) (((h >>> 3) & 7) + 48));
+                            h = (h & 7) + 48;
                         }
-                        break;
+                        sb.append((char) h);
+                        continue;
                 }
             } else {
-                sb.append("\\\\");
+                str = "\\\\";
             }
+            sb.append(str);
         }
         return sb.toString();
     }

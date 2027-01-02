@@ -1,330 +1,803 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.style.ClickableSpan;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.net.Uri;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.Iterator;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class d65 extends yo7 {
-    public boolean g0;
-    public boolean h0;
-    public boolean i0;
-    public boolean j0;
-    public final Paint k0;
-    public Boolean l0;
-    public final /* synthetic */ e65 m0;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class d65 {
+    public static final long[] o = {500, 1000, 3000, 5000, 10000};
+    public final int a;
+    public final String b;
+    public final String c;
+    public final x45 d;
+    public final x45 e;
+    public boolean f;
+    public int g;
+    public int h;
+    public int j;
+    public final b65 l;
+    public final b65 m;
+    public final b65 n;
+    public int i = -1;
+    public int k = -1;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d65(e65 e65Var, Activity activity) {
-        super(activity);
-        this.m0 = e65Var;
-        new Paint(1);
-        this.k0 = new Paint(1);
-    }
+    /* JADX WARN: Type inference failed for: r0v1, types: [b65] */
+    /* JADX WARN: Type inference failed for: r0v2, types: [b65] */
+    /* JADX WARN: Type inference failed for: r0v3, types: [b65] */
+    public d65(int i, String str, String str2, x45 x45Var, x45 x45Var2) {
+        final byte b = 0;
+        this.l = new Runnable(this) { // from class: b65
+            public final /* synthetic */ d65 b;
 
-    private void setLightStatusBar(int i) {
-        boolean z = pm.B(i) >= 0.721f;
-        Boolean bool = this.l0;
-        if (bool == null || bool.booleanValue() != z) {
-            View view = this.m0.fragmentView;
-            this.l0 = Boolean.valueOf(z);
-            pm.r3(view, z);
-        }
-    }
+            {
+                this.b = this;
+            }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        a aVar;
-        wue wueVar;
-        fo5 fo5Var;
-        a aVar2;
-        e65 e65Var = this.m0;
-        Paint paint = e65Var.O;
-        os0 os0Var = e65Var.H;
-        if (!e65Var.f) {
-            boolean z = e65Var.h;
-            float f = e65Var.n;
-            if (z) {
-                float f2 = f + 0.016f;
-                e65Var.n = f2;
-                if (f2 > 3.0f) {
-                    e65Var.h = false;
-                }
-            } else {
-                float f3 = f - 0.016f;
-                e65Var.n = f3;
-                if (f3 < 1.0f) {
-                    e65Var.h = true;
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b2 = b;
+                final byte b3 = 0;
+                final d65 d65Var = this.b;
+                final byte b4 = 1;
+                switch (b2) {
+                    case 0:
+                        int i2 = d65Var.a;
+                        if (d65Var.f) {
+                            StringBuilder m = dja.m(i2, "[gram-wallet-polling] account=", " msg_hash=");
+                            m.append(d65Var.b);
+                            m.append(" no answer in 45000 ms");
+                            xc4.b(m.toString());
+                            d65Var.g++;
+                            if (d65Var.i >= 0) {
+                                ConnectionsManager.getInstance(i2).cancelRequest(d65Var.i, true);
+                                d65Var.i = -1;
+                            }
+                            d65Var.b();
+                            break;
+                        }
+                        break;
+                    case 1:
+                        int i3 = d65Var.a;
+                        if (d65Var.f && d65Var.k < 0) {
+                            final int i4 = d65Var.j + 1;
+                            d65Var.j = i4;
+                            jne jneVar = new jne();
+                            jneVar.endpoint = "/api/v3/traces";
+                            jneVar.query = "msg_hash=" + Uri.encode(d65Var.b) + "&include_actions=false";
+                            d65Var.k = ConnectionsManager.getInstance(i3).sendRequestTyped(jneVar, new mc(b3), new qjf() { // from class: c65
+                                @Override // qjf
+                                public final void a(Object obj, Object obj2) {
+                                    vpb vpbVar;
+                                    byte b5 = b4;
+                                    boolean z = false;
+                                    int i5 = i4;
+                                    d65 d65Var2 = d65Var;
+                                    switch (b5) {
+                                        case 0:
+                                            mvd mvdVar = (mvd) obj;
+                                            bvb bvbVar = (bvb) obj2;
+                                            if (d65Var2.f && d65Var2.g == i5) {
+                                                d65Var2.i = -1;
+                                                pm.r(d65Var2.l);
+                                                StringBuilder sb = new StringBuilder("[gram-wallet-polling] account=");
+                                                sb.append(d65Var2.a);
+                                                sb.append(" msg_hash=");
+                                                sb.append(d65Var2.b);
+                                                sb.append(" transactions=");
+                                                sb.append(mvdVar == null ? "none" : Integer.valueOf(mvdVar.transactions.size()));
+                                                sb.append(" errorCode=");
+                                                sb.append(bvbVar != null ? Integer.valueOf(bvbVar.code) : "none");
+                                                xc4.b(sb.toString());
+                                                if (bvbVar == null && mvdVar != null) {
+                                                    x45 x45Var3 = d65Var2.d;
+                                                    c cVar = x45Var3.a;
+                                                    TL_wallet.walletTransaction wallettransaction = x45Var3.b;
+                                                    int i6 = cVar.a;
+                                                    c.q(mvdVar.transactions);
+                                                    Iterator<TL_wallet.walletTransaction> it = mvdVar.transactions.iterator();
+                                                    if (it.hasNext()) {
+                                                        TL_wallet.walletTransaction next = it.next();
+                                                        rd7.w1(i6).o4(mvdVar.users, false);
+                                                        rd7.w1(i6).h4(mvdVar.chats, false);
+                                                        cVar.c(wallettransaction, next);
+                                                        cVar.O();
+                                                        d65Var2.c();
+                                                        break;
+                                                    }
+                                                }
+                                                if (d65Var2.f && d65Var2.g == i5) {
+                                                    d65Var2.b();
+                                                    break;
+                                                }
+                                            }
+                                            break;
+                                        default:
+                                            ttd ttdVar = (ttd) obj;
+                                            bvb bvbVar2 = (bvb) obj2;
+                                            String str3 = d65Var2.b;
+                                            if (d65Var2.f && d65Var2.j == i5) {
+                                                d65Var2.k = -1;
+                                                if (ttdVar == null || (vpbVar = ttdVar.response) == null) {
+                                                    StringBuilder p = qm8.p("[gram-wallet-polling] chain: msg_hash=", str3, " errorCode=");
+                                                    p.append(bvbVar2 != null ? Integer.valueOf(bvbVar2.code) : "none");
+                                                    xc4.b(p.toString());
+                                                } else {
+                                                    try {
+                                                        z = d65Var2.a(y8i.c(vpbVar.data));
+                                                    } catch (Exception e) {
+                                                        xc4.e("[gram-wallet-polling] chain: bad traces response for msg_hash=" + str3, e);
+                                                    }
+                                                }
+                                                if (!z) {
+                                                    b65 b65Var = d65Var2.m;
+                                                    if (d65Var2.f) {
+                                                        pm.r(b65Var);
+                                                        pm.i3(b65Var, 10000L);
+                                                        break;
+                                                    }
+                                                } else {
+                                                    d65Var2.c();
+                                                    break;
+                                                }
+                                            }
+                                            break;
+                                    }
+                                }
+                            }, rd7.w1(i3).x3, 0);
+                            break;
+                        }
+                        break;
+                    default:
+                        if (d65Var.f) {
+                            final int i5 = d65Var.g + 1;
+                            d65Var.g = i5;
+                            goe goeVar = new goe();
+                            goeVar.msg_hash = new ArrayList<>();
+                            goeVar.msg_hash.add(d65Var.b);
+                            pm.i3(d65Var.l, 45000L);
+                            d65Var.i = ConnectionsManager.getInstance(d65Var.a).sendRequestTyped(goeVar, new mc(b3), new qjf() { // from class: c65
+                                @Override // qjf
+                                public final void a(Object obj, Object obj2) {
+                                    vpb vpbVar;
+                                    byte b5 = b3;
+                                    boolean z = false;
+                                    int i52 = i5;
+                                    d65 d65Var2 = d65Var;
+                                    switch (b5) {
+                                        case 0:
+                                            mvd mvdVar = (mvd) obj;
+                                            bvb bvbVar = (bvb) obj2;
+                                            if (d65Var2.f && d65Var2.g == i52) {
+                                                d65Var2.i = -1;
+                                                pm.r(d65Var2.l);
+                                                StringBuilder sb = new StringBuilder("[gram-wallet-polling] account=");
+                                                sb.append(d65Var2.a);
+                                                sb.append(" msg_hash=");
+                                                sb.append(d65Var2.b);
+                                                sb.append(" transactions=");
+                                                sb.append(mvdVar == null ? "none" : Integer.valueOf(mvdVar.transactions.size()));
+                                                sb.append(" errorCode=");
+                                                sb.append(bvbVar != null ? Integer.valueOf(bvbVar.code) : "none");
+                                                xc4.b(sb.toString());
+                                                if (bvbVar == null && mvdVar != null) {
+                                                    x45 x45Var3 = d65Var2.d;
+                                                    c cVar = x45Var3.a;
+                                                    TL_wallet.walletTransaction wallettransaction = x45Var3.b;
+                                                    int i6 = cVar.a;
+                                                    c.q(mvdVar.transactions);
+                                                    Iterator<TL_wallet.walletTransaction> it = mvdVar.transactions.iterator();
+                                                    if (it.hasNext()) {
+                                                        TL_wallet.walletTransaction next = it.next();
+                                                        rd7.w1(i6).o4(mvdVar.users, false);
+                                                        rd7.w1(i6).h4(mvdVar.chats, false);
+                                                        cVar.c(wallettransaction, next);
+                                                        cVar.O();
+                                                        d65Var2.c();
+                                                        break;
+                                                    }
+                                                }
+                                                if (d65Var2.f && d65Var2.g == i52) {
+                                                    d65Var2.b();
+                                                    break;
+                                                }
+                                            }
+                                            break;
+                                        default:
+                                            ttd ttdVar = (ttd) obj;
+                                            bvb bvbVar2 = (bvb) obj2;
+                                            String str3 = d65Var2.b;
+                                            if (d65Var2.f && d65Var2.j == i52) {
+                                                d65Var2.k = -1;
+                                                if (ttdVar == null || (vpbVar = ttdVar.response) == null) {
+                                                    StringBuilder p = qm8.p("[gram-wallet-polling] chain: msg_hash=", str3, " errorCode=");
+                                                    p.append(bvbVar2 != null ? Integer.valueOf(bvbVar2.code) : "none");
+                                                    xc4.b(p.toString());
+                                                } else {
+                                                    try {
+                                                        z = d65Var2.a(y8i.c(vpbVar.data));
+                                                    } catch (Exception e) {
+                                                        xc4.e("[gram-wallet-polling] chain: bad traces response for msg_hash=" + str3, e);
+                                                    }
+                                                }
+                                                if (!z) {
+                                                    b65 b65Var = d65Var2.m;
+                                                    if (d65Var2.f) {
+                                                        pm.r(b65Var);
+                                                        pm.i3(b65Var, 10000L);
+                                                        break;
+                                                    }
+                                                } else {
+                                                    d65Var2.c();
+                                                    break;
+                                                }
+                                            }
+                                            break;
+                                    }
+                                }
+                            });
+                            break;
+                        }
+                        break;
                 }
             }
+        };
+        final byte b2 = 1;
+        this.m = new Runnable(this) { // from class: b65
+            public final /* synthetic */ d65 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b22 = b2;
+                final byte b3 = 0;
+                final d65 d65Var = this.b;
+                final byte b4 = 1;
+                switch (b22) {
+                    case 0:
+                        int i2 = d65Var.a;
+                        if (d65Var.f) {
+                            StringBuilder m = dja.m(i2, "[gram-wallet-polling] account=", " msg_hash=");
+                            m.append(d65Var.b);
+                            m.append(" no answer in 45000 ms");
+                            xc4.b(m.toString());
+                            d65Var.g++;
+                            if (d65Var.i >= 0) {
+                                ConnectionsManager.getInstance(i2).cancelRequest(d65Var.i, true);
+                                d65Var.i = -1;
+                            }
+                            d65Var.b();
+                            break;
+                        }
+                        break;
+                    case 1:
+                        int i3 = d65Var.a;
+                        if (d65Var.f && d65Var.k < 0) {
+                            final int i4 = d65Var.j + 1;
+                            d65Var.j = i4;
+                            jne jneVar = new jne();
+                            jneVar.endpoint = "/api/v3/traces";
+                            jneVar.query = "msg_hash=" + Uri.encode(d65Var.b) + "&include_actions=false";
+                            d65Var.k = ConnectionsManager.getInstance(i3).sendRequestTyped(jneVar, new mc(b3), new qjf() { // from class: c65
+                                @Override // qjf
+                                public final void a(Object obj, Object obj2) {
+                                    vpb vpbVar;
+                                    byte b5 = b4;
+                                    boolean z = false;
+                                    int i52 = i4;
+                                    d65 d65Var2 = d65Var;
+                                    switch (b5) {
+                                        case 0:
+                                            mvd mvdVar = (mvd) obj;
+                                            bvb bvbVar = (bvb) obj2;
+                                            if (d65Var2.f && d65Var2.g == i52) {
+                                                d65Var2.i = -1;
+                                                pm.r(d65Var2.l);
+                                                StringBuilder sb = new StringBuilder("[gram-wallet-polling] account=");
+                                                sb.append(d65Var2.a);
+                                                sb.append(" msg_hash=");
+                                                sb.append(d65Var2.b);
+                                                sb.append(" transactions=");
+                                                sb.append(mvdVar == null ? "none" : Integer.valueOf(mvdVar.transactions.size()));
+                                                sb.append(" errorCode=");
+                                                sb.append(bvbVar != null ? Integer.valueOf(bvbVar.code) : "none");
+                                                xc4.b(sb.toString());
+                                                if (bvbVar == null && mvdVar != null) {
+                                                    x45 x45Var3 = d65Var2.d;
+                                                    c cVar = x45Var3.a;
+                                                    TL_wallet.walletTransaction wallettransaction = x45Var3.b;
+                                                    int i6 = cVar.a;
+                                                    c.q(mvdVar.transactions);
+                                                    Iterator<TL_wallet.walletTransaction> it = mvdVar.transactions.iterator();
+                                                    if (it.hasNext()) {
+                                                        TL_wallet.walletTransaction next = it.next();
+                                                        rd7.w1(i6).o4(mvdVar.users, false);
+                                                        rd7.w1(i6).h4(mvdVar.chats, false);
+                                                        cVar.c(wallettransaction, next);
+                                                        cVar.O();
+                                                        d65Var2.c();
+                                                        break;
+                                                    }
+                                                }
+                                                if (d65Var2.f && d65Var2.g == i52) {
+                                                    d65Var2.b();
+                                                    break;
+                                                }
+                                            }
+                                            break;
+                                        default:
+                                            ttd ttdVar = (ttd) obj;
+                                            bvb bvbVar2 = (bvb) obj2;
+                                            String str3 = d65Var2.b;
+                                            if (d65Var2.f && d65Var2.j == i52) {
+                                                d65Var2.k = -1;
+                                                if (ttdVar == null || (vpbVar = ttdVar.response) == null) {
+                                                    StringBuilder p = qm8.p("[gram-wallet-polling] chain: msg_hash=", str3, " errorCode=");
+                                                    p.append(bvbVar2 != null ? Integer.valueOf(bvbVar2.code) : "none");
+                                                    xc4.b(p.toString());
+                                                } else {
+                                                    try {
+                                                        z = d65Var2.a(y8i.c(vpbVar.data));
+                                                    } catch (Exception e) {
+                                                        xc4.e("[gram-wallet-polling] chain: bad traces response for msg_hash=" + str3, e);
+                                                    }
+                                                }
+                                                if (!z) {
+                                                    b65 b65Var = d65Var2.m;
+                                                    if (d65Var2.f) {
+                                                        pm.r(b65Var);
+                                                        pm.i3(b65Var, 10000L);
+                                                        break;
+                                                    }
+                                                } else {
+                                                    d65Var2.c();
+                                                    break;
+                                                }
+                                            }
+                                            break;
+                                    }
+                                }
+                            }, rd7.w1(i3).x3, 0);
+                            break;
+                        }
+                        break;
+                    default:
+                        if (d65Var.f) {
+                            final int i5 = d65Var.g + 1;
+                            d65Var.g = i5;
+                            goe goeVar = new goe();
+                            goeVar.msg_hash = new ArrayList<>();
+                            goeVar.msg_hash.add(d65Var.b);
+                            pm.i3(d65Var.l, 45000L);
+                            d65Var.i = ConnectionsManager.getInstance(d65Var.a).sendRequestTyped(goeVar, new mc(b3), new qjf() { // from class: c65
+                                @Override // qjf
+                                public final void a(Object obj, Object obj2) {
+                                    vpb vpbVar;
+                                    byte b5 = b3;
+                                    boolean z = false;
+                                    int i52 = i5;
+                                    d65 d65Var2 = d65Var;
+                                    switch (b5) {
+                                        case 0:
+                                            mvd mvdVar = (mvd) obj;
+                                            bvb bvbVar = (bvb) obj2;
+                                            if (d65Var2.f && d65Var2.g == i52) {
+                                                d65Var2.i = -1;
+                                                pm.r(d65Var2.l);
+                                                StringBuilder sb = new StringBuilder("[gram-wallet-polling] account=");
+                                                sb.append(d65Var2.a);
+                                                sb.append(" msg_hash=");
+                                                sb.append(d65Var2.b);
+                                                sb.append(" transactions=");
+                                                sb.append(mvdVar == null ? "none" : Integer.valueOf(mvdVar.transactions.size()));
+                                                sb.append(" errorCode=");
+                                                sb.append(bvbVar != null ? Integer.valueOf(bvbVar.code) : "none");
+                                                xc4.b(sb.toString());
+                                                if (bvbVar == null && mvdVar != null) {
+                                                    x45 x45Var3 = d65Var2.d;
+                                                    c cVar = x45Var3.a;
+                                                    TL_wallet.walletTransaction wallettransaction = x45Var3.b;
+                                                    int i6 = cVar.a;
+                                                    c.q(mvdVar.transactions);
+                                                    Iterator<TL_wallet.walletTransaction> it = mvdVar.transactions.iterator();
+                                                    if (it.hasNext()) {
+                                                        TL_wallet.walletTransaction next = it.next();
+                                                        rd7.w1(i6).o4(mvdVar.users, false);
+                                                        rd7.w1(i6).h4(mvdVar.chats, false);
+                                                        cVar.c(wallettransaction, next);
+                                                        cVar.O();
+                                                        d65Var2.c();
+                                                        break;
+                                                    }
+                                                }
+                                                if (d65Var2.f && d65Var2.g == i52) {
+                                                    d65Var2.b();
+                                                    break;
+                                                }
+                                            }
+                                            break;
+                                        default:
+                                            ttd ttdVar = (ttd) obj;
+                                            bvb bvbVar2 = (bvb) obj2;
+                                            String str3 = d65Var2.b;
+                                            if (d65Var2.f && d65Var2.j == i52) {
+                                                d65Var2.k = -1;
+                                                if (ttdVar == null || (vpbVar = ttdVar.response) == null) {
+                                                    StringBuilder p = qm8.p("[gram-wallet-polling] chain: msg_hash=", str3, " errorCode=");
+                                                    p.append(bvbVar2 != null ? Integer.valueOf(bvbVar2.code) : "none");
+                                                    xc4.b(p.toString());
+                                                } else {
+                                                    try {
+                                                        z = d65Var2.a(y8i.c(vpbVar.data));
+                                                    } catch (Exception e) {
+                                                        xc4.e("[gram-wallet-polling] chain: bad traces response for msg_hash=" + str3, e);
+                                                    }
+                                                }
+                                                if (!z) {
+                                                    b65 b65Var = d65Var2.m;
+                                                    if (d65Var2.f) {
+                                                        pm.r(b65Var);
+                                                        pm.i3(b65Var, 10000L);
+                                                        break;
+                                                    }
+                                                } else {
+                                                    d65Var2.c();
+                                                    break;
+                                                }
+                                            }
+                                            break;
+                                    }
+                                }
+                            });
+                            break;
+                        }
+                        break;
+                }
+            }
+        };
+        final byte b3 = 2;
+        this.n = new Runnable(this) { // from class: b65
+            public final /* synthetic */ d65 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b22 = b3;
+                final byte b32 = 0;
+                final d65 d65Var = this.b;
+                final byte b4 = 1;
+                switch (b22) {
+                    case 0:
+                        int i2 = d65Var.a;
+                        if (d65Var.f) {
+                            StringBuilder m = dja.m(i2, "[gram-wallet-polling] account=", " msg_hash=");
+                            m.append(d65Var.b);
+                            m.append(" no answer in 45000 ms");
+                            xc4.b(m.toString());
+                            d65Var.g++;
+                            if (d65Var.i >= 0) {
+                                ConnectionsManager.getInstance(i2).cancelRequest(d65Var.i, true);
+                                d65Var.i = -1;
+                            }
+                            d65Var.b();
+                            break;
+                        }
+                        break;
+                    case 1:
+                        int i3 = d65Var.a;
+                        if (d65Var.f && d65Var.k < 0) {
+                            final int i4 = d65Var.j + 1;
+                            d65Var.j = i4;
+                            jne jneVar = new jne();
+                            jneVar.endpoint = "/api/v3/traces";
+                            jneVar.query = "msg_hash=" + Uri.encode(d65Var.b) + "&include_actions=false";
+                            d65Var.k = ConnectionsManager.getInstance(i3).sendRequestTyped(jneVar, new mc(b32), new qjf() { // from class: c65
+                                @Override // qjf
+                                public final void a(Object obj, Object obj2) {
+                                    vpb vpbVar;
+                                    byte b5 = b4;
+                                    boolean z = false;
+                                    int i52 = i4;
+                                    d65 d65Var2 = d65Var;
+                                    switch (b5) {
+                                        case 0:
+                                            mvd mvdVar = (mvd) obj;
+                                            bvb bvbVar = (bvb) obj2;
+                                            if (d65Var2.f && d65Var2.g == i52) {
+                                                d65Var2.i = -1;
+                                                pm.r(d65Var2.l);
+                                                StringBuilder sb = new StringBuilder("[gram-wallet-polling] account=");
+                                                sb.append(d65Var2.a);
+                                                sb.append(" msg_hash=");
+                                                sb.append(d65Var2.b);
+                                                sb.append(" transactions=");
+                                                sb.append(mvdVar == null ? "none" : Integer.valueOf(mvdVar.transactions.size()));
+                                                sb.append(" errorCode=");
+                                                sb.append(bvbVar != null ? Integer.valueOf(bvbVar.code) : "none");
+                                                xc4.b(sb.toString());
+                                                if (bvbVar == null && mvdVar != null) {
+                                                    x45 x45Var3 = d65Var2.d;
+                                                    c cVar = x45Var3.a;
+                                                    TL_wallet.walletTransaction wallettransaction = x45Var3.b;
+                                                    int i6 = cVar.a;
+                                                    c.q(mvdVar.transactions);
+                                                    Iterator<TL_wallet.walletTransaction> it = mvdVar.transactions.iterator();
+                                                    if (it.hasNext()) {
+                                                        TL_wallet.walletTransaction next = it.next();
+                                                        rd7.w1(i6).o4(mvdVar.users, false);
+                                                        rd7.w1(i6).h4(mvdVar.chats, false);
+                                                        cVar.c(wallettransaction, next);
+                                                        cVar.O();
+                                                        d65Var2.c();
+                                                        break;
+                                                    }
+                                                }
+                                                if (d65Var2.f && d65Var2.g == i52) {
+                                                    d65Var2.b();
+                                                    break;
+                                                }
+                                            }
+                                            break;
+                                        default:
+                                            ttd ttdVar = (ttd) obj;
+                                            bvb bvbVar2 = (bvb) obj2;
+                                            String str3 = d65Var2.b;
+                                            if (d65Var2.f && d65Var2.j == i52) {
+                                                d65Var2.k = -1;
+                                                if (ttdVar == null || (vpbVar = ttdVar.response) == null) {
+                                                    StringBuilder p = qm8.p("[gram-wallet-polling] chain: msg_hash=", str3, " errorCode=");
+                                                    p.append(bvbVar2 != null ? Integer.valueOf(bvbVar2.code) : "none");
+                                                    xc4.b(p.toString());
+                                                } else {
+                                                    try {
+                                                        z = d65Var2.a(y8i.c(vpbVar.data));
+                                                    } catch (Exception e) {
+                                                        xc4.e("[gram-wallet-polling] chain: bad traces response for msg_hash=" + str3, e);
+                                                    }
+                                                }
+                                                if (!z) {
+                                                    b65 b65Var = d65Var2.m;
+                                                    if (d65Var2.f) {
+                                                        pm.r(b65Var);
+                                                        pm.i3(b65Var, 10000L);
+                                                        break;
+                                                    }
+                                                } else {
+                                                    d65Var2.c();
+                                                    break;
+                                                }
+                                            }
+                                            break;
+                                    }
+                                }
+                            }, rd7.w1(i3).x3, 0);
+                            break;
+                        }
+                        break;
+                    default:
+                        if (d65Var.f) {
+                            final int i5 = d65Var.g + 1;
+                            d65Var.g = i5;
+                            goe goeVar = new goe();
+                            goeVar.msg_hash = new ArrayList<>();
+                            goeVar.msg_hash.add(d65Var.b);
+                            pm.i3(d65Var.l, 45000L);
+                            d65Var.i = ConnectionsManager.getInstance(d65Var.a).sendRequestTyped(goeVar, new mc(b32), new qjf() { // from class: c65
+                                @Override // qjf
+                                public final void a(Object obj, Object obj2) {
+                                    vpb vpbVar;
+                                    byte b5 = b32;
+                                    boolean z = false;
+                                    int i52 = i5;
+                                    d65 d65Var2 = d65Var;
+                                    switch (b5) {
+                                        case 0:
+                                            mvd mvdVar = (mvd) obj;
+                                            bvb bvbVar = (bvb) obj2;
+                                            if (d65Var2.f && d65Var2.g == i52) {
+                                                d65Var2.i = -1;
+                                                pm.r(d65Var2.l);
+                                                StringBuilder sb = new StringBuilder("[gram-wallet-polling] account=");
+                                                sb.append(d65Var2.a);
+                                                sb.append(" msg_hash=");
+                                                sb.append(d65Var2.b);
+                                                sb.append(" transactions=");
+                                                sb.append(mvdVar == null ? "none" : Integer.valueOf(mvdVar.transactions.size()));
+                                                sb.append(" errorCode=");
+                                                sb.append(bvbVar != null ? Integer.valueOf(bvbVar.code) : "none");
+                                                xc4.b(sb.toString());
+                                                if (bvbVar == null && mvdVar != null) {
+                                                    x45 x45Var3 = d65Var2.d;
+                                                    c cVar = x45Var3.a;
+                                                    TL_wallet.walletTransaction wallettransaction = x45Var3.b;
+                                                    int i6 = cVar.a;
+                                                    c.q(mvdVar.transactions);
+                                                    Iterator<TL_wallet.walletTransaction> it = mvdVar.transactions.iterator();
+                                                    if (it.hasNext()) {
+                                                        TL_wallet.walletTransaction next = it.next();
+                                                        rd7.w1(i6).o4(mvdVar.users, false);
+                                                        rd7.w1(i6).h4(mvdVar.chats, false);
+                                                        cVar.c(wallettransaction, next);
+                                                        cVar.O();
+                                                        d65Var2.c();
+                                                        break;
+                                                    }
+                                                }
+                                                if (d65Var2.f && d65Var2.g == i52) {
+                                                    d65Var2.b();
+                                                    break;
+                                                }
+                                            }
+                                            break;
+                                        default:
+                                            ttd ttdVar = (ttd) obj;
+                                            bvb bvbVar2 = (bvb) obj2;
+                                            String str3 = d65Var2.b;
+                                            if (d65Var2.f && d65Var2.j == i52) {
+                                                d65Var2.k = -1;
+                                                if (ttdVar == null || (vpbVar = ttdVar.response) == null) {
+                                                    StringBuilder p = qm8.p("[gram-wallet-polling] chain: msg_hash=", str3, " errorCode=");
+                                                    p.append(bvbVar2 != null ? Integer.valueOf(bvbVar2.code) : "none");
+                                                    xc4.b(p.toString());
+                                                } else {
+                                                    try {
+                                                        z = d65Var2.a(y8i.c(vpbVar.data));
+                                                    } catch (Exception e) {
+                                                        xc4.e("[gram-wallet-polling] chain: bad traces response for msg_hash=" + str3, e);
+                                                    }
+                                                }
+                                                if (!z) {
+                                                    b65 b65Var = d65Var2.m;
+                                                    if (d65Var2.f) {
+                                                        pm.r(b65Var);
+                                                        pm.i3(b65Var, 10000L);
+                                                        break;
+                                                    }
+                                                } else {
+                                                    d65Var2.c();
+                                                    break;
+                                                }
+                                            }
+                                            break;
+                                    }
+                                }
+                            });
+                            break;
+                        }
+                        break;
+                }
+            }
+        };
+        this.a = i;
+        this.b = str;
+        this.c = str2;
+        this.d = x45Var;
+        this.e = x45Var2;
+    }
+
+    public final boolean a(JSONObject jSONObject) {
+        JSONObject jSONObject2;
+        JSONObject optJSONObject;
+        u55 u55Var;
+        JSONArray optJSONArray = jSONObject.optJSONArray("traces");
+        JSONObject jSONObject3 = null;
+        JSONObject optJSONObject2 = optJSONArray == null ? null : optJSONArray.optJSONObject(0);
+        String str = this.b;
+        if (optJSONObject2 == null) {
+            xc4.b("[gram-wallet-polling] chain: msg_hash=" + str + " not on chain yet");
+            return false;
         }
-        e65Var.r = (e65Var.c.getLayoutManager() != null ? e65Var.c.getLayoutManager().m(0) : null) == null ? 0 : Math.round(e65Var.x0() + r3.getBottom());
-        FrameLayout w0 = e65Var.w0();
-        int M = pm.M(16.0f) + w0.getBottom();
-        float f4 = 1.0f - ((e65Var.r - M) / (e65Var.N - M));
-        e65Var.w = f4;
-        e65Var.w = Utilities.i(f4, 1.0f, 0.0f);
-        int M2 = pm.M(16.0f) + w0.getBottom();
-        int i = e65Var.r;
-        if (i < M2) {
-            e65Var.r = M2;
-            i = M2;
-        }
-        float f5 = e65Var.y;
-        e65Var.y = 0.0f;
-        if (i < pm.M(30.0f) + M2) {
-            e65Var.y = ((pm.M(30.0f) + M2) - e65Var.r) / pm.M(30.0f);
-        }
-        if (e65Var.L) {
-            e65Var.y = 1.0f;
-            e65Var.w = 1.0f;
-        }
-        if (f5 != e65Var.y) {
-            e65Var.c.invalidate();
-        }
-        e65Var.A0(e65Var.w);
-        int measuredHeight = w0.getMeasuredHeight();
-        int i2 = e65Var.r;
-        int measuredHeight2 = os0Var.getMeasuredHeight();
-        aa6 aa6Var = (aa6) os0Var.c;
-        FrameLayout frameLayout = (FrameLayout) os0Var.e;
-        TextView textView = (TextView) os0Var.b;
-        FrameLayout frameLayout2 = (FrameLayout) os0Var.d;
-        float max = Math.max((((((measuredHeight - e65Var.M) - textView.getMeasuredHeight()) / 2.0f) + e65Var.M) - os0Var.getTop()) - textView.getTop(), pm.M(16.0f) + (i2 - ((measuredHeight2 + measuredHeight) - e65Var.M)));
-        os0Var.setTranslationY(max);
-        frameLayout2.setTranslationY(((-max) / 4.0f) + pm.M(16.0f) + pm.M(16.0f));
-        float f6 = e65Var.w;
-        float A = of4.A(1.0f, f6, 0.4f, 0.6f);
-        float f7 = 1.0f - (f6 > 0.5f ? (f6 - 0.5f) / 0.5f : 0.0f);
-        frameLayout2.setScaleX(A);
-        frameLayout2.setScaleY(A);
-        frameLayout2.setAlpha(f7);
-        frameLayout.setAlpha(f7);
-        aa6Var.setAlpha(f7);
-        if (e65Var.H0()) {
-            int i3 = f7 > 0.0f ? 0 : 4;
-            frameLayout2.setVisibility(i3);
-            frameLayout.setVisibility(i3);
-            aa6Var.setVisibility(i3);
-        }
-        e65Var.e.setAlpha(1.0f - e65Var.w);
-        e65Var.e.setTranslationY((frameLayout2.getY() + os0Var.getY()) - pm.M(30.0f));
-        float M3 = pm.M(72.0f) - textView.getLeft();
-        float f8 = e65Var.w;
-        textView.setTranslationX(e65Var.H0() ? 0.0f : (1.0f - t43.h.getInterpolation(1.0f - (f8 > 0.3f ? (f8 - 0.3f) / 0.7f : 0.0f))) * M3);
-        if (!e65Var.f) {
-            invalidate();
-        }
-        e65Var.a.d(0, (-getMeasuredWidth()) * 0.1f * e65Var.n, 0, getMeasuredWidth(), 0.0f, getMeasuredHeight());
-        if (e65Var.Q) {
-            int themedColor = e65Var.getThemedColor(ave.U6);
-            Paint paint2 = this.k0;
-            paint2.setColor(themedColor);
-            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint2);
+        JSONObject optJSONObject3 = optJSONObject2.optJSONObject("trace_info");
+        String optString = optJSONObject3 == null ? "" : optJSONObject3.optString("trace_state");
+        boolean z = !optJSONObject2.optBoolean("is_incomplete", true) && "complete".equals(optString) && (optJSONObject3 == null || optJSONObject3.optInt("pending_messages", 0) == 0);
+        JSONObject optJSONObject4 = optJSONObject2.optJSONObject("transactions");
+        JSONArray optJSONArray2 = optJSONObject2.optJSONArray("transactions_order");
+        if (optJSONObject4 == null || optJSONArray2 == null) {
+            jSONObject2 = null;
         } else {
-            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), e65Var.a.f);
-        }
-        int f9 = en2.f(f7, e65Var.getThemedColor(ave.d5), e65Var.getThemedColor(e65Var.Q ? ave.A6 : ave.Ck));
-        aVar = ((e) e65Var).actionBar;
-        if (aVar != null) {
-            aVar2 = ((e) e65Var).actionBar;
-            aVar2.getBackButton().setColorFilter(f9);
-        }
-        textView.setTextColor(f9);
-        paint.setAlpha((int) ((1.0f - f7) * 255.0f));
-        e65Var.z0(paint.getAlpha() > 0);
-        int i4 = ave.Bk;
-        wueVar = ((e) e65Var).resourceProvider;
-        setLightStatusBar(ave.s(ave.u0(i4, wueVar), paint.getColor()));
-        if (!e65Var.H0()) {
-            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), w0.getMeasuredHeight(), paint);
-        }
-        super.dispatchDraw(canvas);
-        if (f7 > 0.01f || !e65Var.u0()) {
-            return;
-        }
-        fo5Var = ((e) e65Var).parentLayout;
-        ((ActionBarLayout) fo5Var).o(canvas, ws7.d4, w0.getMeasuredHeight());
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        a aVar;
-        Layout layout;
-        float f;
-        a aVar2;
-        e65 e65Var = this.m0;
-        if (e65Var.H0()) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        aVar = ((e) e65Var).actionBar;
-        if (aVar != null) {
-            aVar2 = ((e) e65Var).actionBar;
-            ImageView backButton = aVar2.getBackButton();
-            if (backButton != null && backButton.getVisibility() == 0) {
-                if (motionEvent.getAction() == 0) {
-                    RectF rectF = pm.P;
-                    if (xrf.c(backButton, this, rectF) && rectF.contains(motionEvent.getX(), motionEvent.getY())) {
-                        this.j0 = true;
-                    }
-                }
-                if (this.j0) {
-                    boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
-                    if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
-                        return dispatchTouchEvent;
-                    }
-                    this.j0 = false;
-                    return dispatchTouchEvent;
+            jSONObject2 = null;
+            for (int i = 0; i < optJSONArray2.length() && jSONObject2 == null; i++) {
+                JSONObject optJSONObject5 = optJSONObject4.optJSONObject(optJSONArray2.optString(i));
+                if (optJSONObject5 != null && c.b(optJSONObject5.optString("account"), this.c)) {
+                    jSONObject2 = optJSONObject5;
                 }
             }
         }
-        os0 os0Var = e65Var.H;
-        float x = os0Var.getX();
-        FrameLayout frameLayout = (FrameLayout) os0Var.e;
-        FrameLayout frameLayout2 = (FrameLayout) os0Var.d;
-        aa6 aa6Var = (aa6) os0Var.c;
-        float x2 = aa6Var.getX() + x;
-        float y = aa6Var.getY() + os0Var.getY();
-        RectF rectF2 = pm.P;
-        rectF2.set(x2, y, aa6Var.getMeasuredWidth() + x2, aa6Var.getMeasuredHeight() + y);
-        if ((!rectF2.contains(motionEvent.getX(), motionEvent.getY()) && !this.h0) || e65Var.c.M1 || (layout = aa6Var.getLayout()) == null) {
-            f = 1.0f;
+        if (jSONObject2 == null) {
+            StringBuilder p = qm8.p("[gram-wallet-polling] chain: msg_hash=", str, " trace=");
+            p.append(optJSONObject2.optString("trace_id"));
+            p.append(" state=");
+            p.append(optString);
+            s98.q(", no transaction of the wallet yet", p);
+            return false;
+        }
+        JSONObject optJSONObject6 = jSONObject2.optJSONObject("description");
+        if (optJSONObject6 == null) {
+            optJSONObject = null;
         } else {
-            CharSequence text = layout.getText();
-            f = 1.0f;
-            if (text instanceof Spanned) {
-                Spanned spanned = (Spanned) text;
-                ClickableSpan[] clickableSpanArr = (ClickableSpan[]) spanned.getSpans(0, spanned.length(), ClickableSpan.class);
-                if (clickableSpanArr != null && clickableSpanArr.length > 0 && e65Var.y < 1.0f) {
-                    motionEvent.offsetLocation(-x2, -y);
-                    if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
-                        this.h0 = true;
-                    } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                        this.h0 = false;
-                    }
-                    aa6Var.dispatchTouchEvent(motionEvent);
-                    return true;
-                }
-            }
+            optJSONObject = optJSONObject6.optJSONObject("compute_ph");
+            jSONObject3 = optJSONObject6.optJSONObject("action");
         }
-        float x3 = frameLayout2.getX() + os0Var.getX();
-        float y2 = frameLayout2.getY() + os0Var.getY();
-        boolean isClickable = frameLayout2.isClickable();
-        rectF2.set(x3, y2, frameLayout2.getMeasuredWidth() + x3, frameLayout2.getMeasuredHeight() + y2);
-        if ((rectF2.contains(motionEvent.getX(), motionEvent.getY()) || this.g0) && !e65Var.c.M1 && isClickable && e65Var.y < f) {
-            motionEvent.offsetLocation(-x3, -y2);
-            if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
-                this.g0 = true;
-            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                this.g0 = false;
-            }
-            frameLayout2.dispatchTouchEvent(motionEvent);
+        boolean z2 = (optJSONObject6 == null || optJSONObject6.optBoolean("aborted", false) || (optJSONObject != null && !optJSONObject.optBoolean("success", true)) || (jSONObject3 != null && !jSONObject3.optBoolean("success", true))) ? false : true;
+        JSONObject optJSONObject7 = jSONObject2.optJSONObject("in_msg");
+        String optString2 = jSONObject2.optString("hash");
+        String str2 = jSONObject2.optString("lt") + ":" + optString2;
+        StringBuilder p2 = qm8.p("[gram-wallet-polling] chain: expected msg_hash=", str, ", trace=");
+        p2.append(optJSONObject2.optString("trace_id"));
+        p2.append(" (external ");
+        p2.append(optJSONObject2.optString("external_hash"));
+        p2.append(") state=");
+        p2.append(optString);
+        p2.append(" complete=");
+        p2.append(z);
+        qm8.A(", wallet tx id=", str2, " in_msg=", p2);
+        p2.append(optJSONObject7 == null ? "none" : optJSONObject7.optString("hash"));
+        p2.append(" success=");
+        p2.append(z2);
+        xc4.b(p2.toString());
+        if (!z || TextUtils.isEmpty(optString2)) {
+            return false;
+        }
+        x45 x45Var = this.e;
+        c cVar = x45Var.a;
+        TL_wallet.walletTransaction wallettransaction = x45Var.b;
+        if (!wallettransaction.pending) {
             return true;
         }
-        float x4 = frameLayout.getX() + os0Var.getX();
-        float y3 = frameLayout.getY() + os0Var.getY();
-        rectF2.set(x4, y3, frameLayout.getMeasuredWidth() + x4, frameLayout.getMeasuredHeight() + y3);
-        if ((rectF2.contains(motionEvent.getX(), motionEvent.getY()) || this.i0) && !e65Var.c.M1 && e65Var.y < f) {
-            motionEvent.offsetLocation(-x4, -y3);
-            if (motionEvent.getAction() == 0) {
-                this.i0 = true;
-            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                this.i0 = false;
-            }
-            frameLayout.dispatchTouchEvent(motionEvent);
-            if (this.i0) {
-                return true;
-            }
+        StringBuilder sb = new StringBuilder("send completed by the chain: msg_hash=");
+        s98.r(sb, wallettransaction.messageHash, ", id=", str2, ", success=");
+        sb.append(z2);
+        c.V(sb.toString());
+        wallettransaction.id = str2;
+        cVar.h(wallettransaction, z2, optString2);
+        if (wallettransaction.nft != null && (u55Var = cVar.o) != null) {
+            u55Var.i(wallettransaction);
+            cVar.o.d();
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        e65 e65Var = this.m0;
-        if (view != e65Var.y0() || e65Var.H0()) {
-            return super.drawChild(canvas, view, j);
-        }
-        canvas.save();
-        canvas.clipRect(0, e65Var.w0().getBottom(), getMeasuredWidth(), getMeasuredHeight());
-        super.drawChild(canvas, view, j);
-        canvas.restore();
+        cVar.O();
         return true;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:11:0x0037  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0043  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0068  */
-    /* JADX WARN: Removed duplicated region for block: B:20:? A[RETURN, SYNTHETIC] */
-    @Override // yo7, android.widget.FrameLayout, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onMeasure(int i, int i2) {
-        fo5 fo5Var;
-        int i3;
-        int i4;
-        l86 l86Var;
-        fo5 fo5Var2;
-        e65 e65Var = this.m0;
-        os0 os0Var = e65Var.H;
-        e65Var.L = View.MeasureSpec.getSize(i) > View.MeasureSpec.getSize(i2);
-        fo5Var = ((e) e65Var).parentLayout;
-        if (fo5Var != null) {
-            fo5Var2 = ((e) e65Var).parentLayout;
-            if (((ActionBarLayout) fo5Var2).W0) {
-                i3 = 0;
-                e65Var.M = i3;
-                os0Var.measure(i, 0);
-                ViewGroup.LayoutParams layoutParams = e65Var.e.getLayoutParams();
-                i4 = e65Var.I;
-                if (i4 <= 0) {
-                    i4 = os0Var.getMeasuredHeight();
-                }
-                layoutParams.height = i4;
-                l86Var = e65Var.J;
-                if (l86Var instanceof jg4) {
-                    jg4 jg4Var = (jg4) l86Var;
-                    jg4Var.M = e65Var.w0().getMeasuredHeight();
-                    jg4Var.o1();
-                    ((jg4) e65Var.J).S = 0;
-                }
-                super.onMeasure(i, i2);
-                if (((getMeasuredWidth() + getMeasuredHeight()) << 16) == 0) {
-                    e65Var.D0();
-                    return;
-                }
-                return;
+    public final void b() {
+        if (this.f) {
+            int i = this.h;
+            long j = o[i];
+            if (i < 4) {
+                this.h = i + 1;
             }
+            pm.i3(this.n, j);
         }
-        i3 = pm.m;
-        e65Var.M = i3;
-        os0Var.measure(i, 0);
-        ViewGroup.LayoutParams layoutParams2 = e65Var.e.getLayoutParams();
-        i4 = e65Var.I;
-        if (i4 <= 0) {
+    }
+
+    public final void c() {
+        this.f = false;
+        this.g++;
+        this.j++;
+        pm.r(this.n);
+        pm.r(this.l);
+        pm.r(this.m);
+        int i = this.i;
+        int i2 = this.a;
+        if (i >= 0) {
+            ConnectionsManager.getInstance(i2).cancelRequest(this.i, true);
+            this.i = -1;
         }
-        layoutParams2.height = i4;
-        l86Var = e65Var.J;
-        if (l86Var instanceof jg4) {
-        }
-        super.onMeasure(i, i2);
-        if (((getMeasuredWidth() + getMeasuredHeight()) << 16) == 0) {
+        if (this.k >= 0) {
+            ConnectionsManager.getInstance(i2).cancelRequest(this.k, true);
+            this.k = -1;
         }
     }
 }

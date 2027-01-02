@@ -1,61 +1,67 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.animation.ValueAnimator;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class av1 extends FrameLayout {
-    public final wue a;
-    public zu1 b;
-    public my2 c;
-    public boolean d;
+public final /* synthetic */ class av1 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatActivityEnterView b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ float e;
+    public final /* synthetic */ float f;
 
-    public av1(Context context, wue wueVar) {
-        super(context);
-        this.a = wueVar;
+    public /* synthetic */ av1(ChatActivityEnterView chatActivityEnterView, float f, float f2, float f3, float f4, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
+        this.c = f;
+        this.d = f2;
+        this.e = f3;
+        this.f = f4;
     }
 
-    public final void a(int i, boolean z) {
-        if (this.c == null) {
-            my2 my2Var = new my2(getContext(), this.a);
-            this.c = my2Var;
-            my2Var.setReverse(this.d);
-            addView(this.c, g2i.e(-1, 28, 48));
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = this.f;
+        float f2 = this.e;
+        float f3 = this.d;
+        float f4 = this.c;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                float f5 = ChatActivityEnterView.s9;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                chatActivityEnterView.I7 = vd4.A(1.0f, f4, floatValue, f4);
+                chatActivityEnterView.J7 = vd4.A(1.0f, f3, floatValue, f3);
+                chatActivityEnterView.K7 = vd4.A(1.0f, f2, floatValue, f2);
+                chatActivityEnterView.L7 = vd4.A(1.0f, f, floatValue, f);
+                ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.F2;
+                if (recordCircle != null) {
+                    recordCircle.invalidate();
+                }
+                l lVar = chatActivityEnterView.G2;
+                if (lVar != null) {
+                    lVar.invalidate();
+                }
+                chatActivityEnterView.invalidate();
+                break;
+            default:
+                float f6 = ChatActivityEnterView.s9;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float A = vd4.A(f3, f4, floatValue2, f4);
+                f7a f7aVar = chatActivityEnterView.t0;
+                if (f7aVar != null) {
+                    f7aVar.setAlpha(((f - f2) * floatValue2) + f2);
+                    chatActivityEnterView.t0.setTranslationX(A);
+                }
+                chatActivityEnterView.U0.setTranslationX(A);
+                chatActivityEnterView.K = A;
+                chatActivityEnterView.J2();
+                break;
         }
-        this.c.a.c(i, z);
-    }
-
-    public final void b(boolean z, boolean z2) {
-        super.setEnabled(z);
-        this.b.e(z, z2);
-    }
-
-    public final void c(boolean z, boolean z2) {
-        zu1 zu1Var = this.b;
-        if (zu1Var.d == null) {
-            if (!z) {
-                return;
-            }
-            mi2 mi2Var = new mi2(pm.M(18.0f), pm.M(1.7f), -9079435);
-            zu1Var.e = mi2Var;
-            mi2Var.f = 90.0f;
-            ImageView imageView = new ImageView(zu1Var.getContext());
-            zu1Var.d = imageView;
-            imageView.setBackground(zu1Var.e);
-            zu1Var.d.setVisibility(8);
-            zu1Var.addView(zu1Var.d, g2i.e(46, 46, 17));
-        }
-        zn0 zn0Var = zu1Var.a;
-        if (!zn0Var.f && zn0Var.e == 0.0f) {
-            zu1Var.e.c = -1L;
-        }
-        zn0Var.a(z, z2);
-    }
-
-    @Override // android.view.View
-    public void setEnabled(boolean z) {
-        b(z, false);
     }
 }

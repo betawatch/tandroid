@@ -1,56 +1,27 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Picture;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class h9g implements q85 {
+    public final /* synthetic */ i9g a;
+    public final /* synthetic */ r9g b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ byte[] d;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class h9g extends i9g {
-    public final Picture e;
-    public boolean f;
-
-    public h9g(int i, int i2, int i3, int i4) {
-        super(i, i2, i3, i4);
-        this.e = new Picture();
+    public h9g(i9g i9gVar, r9g r9gVar, long j, byte[] bArr) {
+        this.a = i9gVar;
+        this.b = r9gVar;
+        this.c = j;
+        this.d = bArr;
     }
 
-    @Override // i9g
-    public final Canvas a() {
-        this.f = true;
-        return this.e.beginRecording(Math.max(1, this.c - this.a), Math.max(1, this.d - this.b));
+    @Override // q85
+    public final void a() {
+        this.b.b(5, null, this.c);
     }
 
-    @Override // i9g
+    @Override // q85
     public final void b() {
-        if (this.f) {
-            d();
-        }
-    }
-
-    @Override // i9g
-    public final void c(Canvas canvas, float f) {
-        Canvas canvas2;
-        int save;
-        if (this.f || f <= 0.0f) {
-            return;
-        }
-        int i = this.b;
-        int i2 = this.a;
-        if (f < 1.0f) {
-            canvas2 = canvas;
-            save = canvas2.saveLayerAlpha(i2, i, this.c, this.d, Math.round(f * 255.0f));
-        } else {
-            canvas2 = canvas;
-            save = canvas2.save();
-        }
-        canvas2.translate(i2, i);
-        canvas2.drawPicture(this.e);
-        canvas2.restoreToCount(save);
-    }
-
-    @Override // i9g
-    public final void d() {
-        this.e.endRecording();
-        this.f = false;
+        this.b.b(3, null, this.c);
     }
 }

@@ -1,84 +1,37 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class lh7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wi7 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ long e;
+public final class lh7 extends hn5 {
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int[] e;
+    public final int[] f;
 
-    public /* synthetic */ lh7(wi7 wi7Var, ArrayList arrayList, int i, long j) {
-        this.a = (byte) 2;
-        this.b = wi7Var;
-        this.d = arrayList;
-        this.c = i;
-        this.e = j;
+    public lh7(int i, int i2, int i3, int[] iArr, int[] iArr2) {
+        super("MLLT");
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = iArr;
+        this.f = iArr2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.e;
-        int i = this.c;
-        ArrayList arrayList = this.d;
-        wi7 wi7Var = this.b;
-        switch (b) {
-            case 0:
-                wi7Var.getMessagesController().C4(i, j, arrayList);
-                return;
-            case 1:
-                wi7Var.getMessagesController().c(null, this.c, -1, this.d, this.e);
-                return;
-            default:
-                SQLiteDatabase sQLiteDatabase = wi7Var.b;
-                SQLitePreparedStatement sQLitePreparedStatement = null;
-                try {
-                    try {
-                        sQLiteDatabase.executeFast("DELETE FROM star_gifts2").stepThis().dispose();
-                        if (arrayList != null) {
-                            sQLitePreparedStatement = sQLiteDatabase.executeFast("REPLACE INTO star_gifts2 VALUES(?, ?, ?, ?, ?)");
-                            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                                fwc fwcVar = (fwc) arrayList.get(i2);
-                                sQLitePreparedStatement.requery();
-                                sQLitePreparedStatement.bindLong(1, fwcVar.id);
-                                NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(fwcVar.getObjectSize());
-                                fwcVar.serializeToStream(nativeByteBuffer);
-                                sQLitePreparedStatement.bindByteBuffer(2, nativeByteBuffer);
-                                sQLitePreparedStatement.bindLong(3, i);
-                                sQLitePreparedStatement.bindLong(4, j);
-                                sQLitePreparedStatement.bindInteger(5, i2);
-                                sQLitePreparedStatement.step();
-                                nativeByteBuffer.reuse();
-                            }
-                        }
-                        if (sQLitePreparedStatement == null) {
-                            return;
-                        }
-                    } catch (Exception e) {
-                        qe4.g(e, true);
-                        if (sQLitePreparedStatement == null) {
-                            return;
-                        }
-                    }
-                    sQLitePreparedStatement.dispose();
-                    return;
-                } finally {
-                }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || lh7.class != obj.getClass()) {
+            return false;
+        }
+        lh7 lh7Var = (lh7) obj;
+        return this.b == lh7Var.b && this.c == lh7Var.c && this.d == lh7Var.d && Arrays.equals(this.e, lh7Var.e) && Arrays.equals(this.f, lh7Var.f);
     }
 
-    public /* synthetic */ lh7(wi7 wi7Var, int i, ArrayList arrayList, long j, byte b) {
-        this.a = b;
-        this.b = wi7Var;
-        this.c = i;
-        this.d = arrayList;
-        this.e = j;
+    public final int hashCode() {
+        return Arrays.hashCode(this.f) + ((Arrays.hashCode(this.e) + ((((((527 + this.b) * 31) + this.c) * 31) + this.d) * 31)) * 31);
     }
 }

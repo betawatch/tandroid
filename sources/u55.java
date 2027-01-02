@@ -1,196 +1,298 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageInstaller;
-import android.content.pm.PackageManager;
-import android.os.Build;
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.common.GooglePlayServicesIncorrectManifestValueException;
-import com.google.android.gms.common.GooglePlayServicesMissingManifestValueException;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class u55 {
-    public static boolean b = false;
-    public static boolean c = false;
-    public static final /* synthetic */ int e = 0;
-    public static final AtomicBoolean a = new AtomicBoolean();
-    public static final AtomicBoolean d = new AtomicBoolean();
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class u55 {
+    public String e;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public long l;
+    public String m;
+    public final /* synthetic */ c o;
+    public final ArrayList a = new ArrayList();
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public String f = "";
+    public int n = -1;
 
-    public static int a(Context context) {
-        try {
-            return context.getPackageManager().getPackageInfo("com.google.android.gms", 0).versionCode;
-        } catch (PackageManager.NameNotFoundException unused) {
-            Log.w("GooglePlayServicesUtil", "Google Play services is missing.");
-            return 0;
-        }
+    public u55(c cVar) {
+        this.o = cVar;
+        this.e = cVar.A();
     }
 
-    public static boolean b(Context context) {
-        try {
-            if (!c) {
-                PackageInfo b2 = kcg.a(context).b(Build.VERSION.SDK_INT >= 28 ? 134217792 : 64, "com.google.android.gms");
-                y55.a(context);
-                if (b2 == null || y55.b(b2, false) || !y55.b(b2, true)) {
-                    b = false;
-                } else {
-                    b = true;
-                }
-            }
-        } catch (PackageManager.NameNotFoundException e2) {
-            Log.w("GooglePlayServicesUtil", "Cannot find Google Play services package name.", e2);
-        } finally {
-            c = true;
+    public final void a() {
+        if (this.n >= 0) {
+            ConnectionsManager.getInstance(this.o.a).cancelRequest(this.n, true);
+            this.n = -1;
         }
-        return b || !"user".equals(Build.TYPE);
+        if (this.j) {
+            this.g = false;
+            this.h = false;
+        }
+        this.j = false;
+        this.i = false;
+        this.k = false;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:103:0x00ea  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x00e8  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x011f  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x0124  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x0139  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x0149  */
-    /* JADX WARN: Removed duplicated region for block: B:92:0x0128  */
-    /* JADX WARN: Removed duplicated region for block: B:95:0x00fc A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int c(Context context, int i) {
-        boolean z;
-        String packageName;
-        PackageInfo packageInfo;
-        PackageInfo packageInfo2;
-        Bundle bundle;
-        try {
-            context.getResources().getString(R.string.common_google_play_services_unknown_issue);
-        } catch (Throwable unused) {
-            Log.e("GooglePlayServicesUtil", "The Google Play services resources were not found. Check your project configuration to ensure that the resources are included.");
-        }
-        if (!"com.google.android.gms".equals(context.getPackageName()) && !d.get()) {
-            synchronized (esg.a) {
-                if (!esg.b) {
-                    esg.b = true;
-                    try {
-                        bundle = kcg.a(context).a.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData;
-                    } catch (PackageManager.NameNotFoundException e2) {
-                        Log.wtf("MetadataValueReader", "This should never happen.", e2);
-                    }
-                    if (bundle != null) {
-                        bundle.getString("com.google.app.id");
-                        esg.c = bundle.getInt("com.google.android.gms.version");
-                    }
-                }
-            }
-            int i2 = esg.c;
-            if (i2 == 0) {
-                throw new GooglePlayServicesMissingManifestValueException();
-            }
-            if (i2 != 12451000) {
-                int i3 = b55.a;
-                StringBuilder sb = new StringBuilder(String.valueOf(i3).length() + ws7.o1 + String.valueOf(i2).length() + ws7.X2);
-                sb.append("The meta-data tag in your app's AndroidManifest.xml does not have the right value.  Expected ");
-                sb.append(i3);
-                sb.append(" but found ");
-                sb.append(i2);
-                sb.append(".  You must have the following declaration within the <application> element:     <meta-data android:name=\"com.google.android.gms.version\" android:value=\"@integer/google_play_services_version\" />");
-                throw new GooglePlayServicesIncorrectManifestValueException(sb.toString());
-            }
-        }
-        try {
-            if (!dth.a(context)) {
-                Boolean bool = dth.c;
-                if (bool == null) {
-                    bool = Boolean.valueOf(s6i.a() ? context.getPackageManager().hasSystemFeature("android.hardware.type.embedded") : context.getPackageManager().hasSystemFeature("android.hardware.type.iot"));
-                    dth.c = bool;
-                }
-                if (!bool.booleanValue()) {
-                    z = true;
-                    z6i.b(i < 0);
-                    packageName = context.getPackageName();
-                    PackageManager packageManager = context.getPackageManager();
-                    if (z) {
-                        packageInfo = null;
-                    } else {
-                        try {
-                            packageInfo = packageManager.getPackageInfo("com.android.vending", Build.VERSION.SDK_INT >= 28 ? 134225984 : 8256);
-                        } catch (PackageManager.NameNotFoundException unused2) {
-                            Log.w("GooglePlayServicesUtil", String.valueOf(packageName).concat(" requires the Google Play Store, but it is missing."));
-                        }
-                    }
-                    packageInfo2 = packageManager.getPackageInfo("com.google.android.gms", Build.VERSION.SDK_INT < 28 ? 134217792 : 64);
-                    y55.a(context);
-                    if (!y55.b(packageInfo2, true)) {
-                        if (z) {
-                            z6i.h(packageInfo);
-                            if (!y55.b(packageInfo, true)) {
-                                Log.w("GooglePlayServicesUtil", String.valueOf(packageName).concat(" requires Google Play Store, but its signature is invalid."));
-                            } else if (!packageInfo.signatures[0].equals(packageInfo2.signatures[0])) {
-                                Log.w("GooglePlayServicesUtil", String.valueOf(packageName).concat(" requires Google Play Store, but its signature doesn't match that of Google Play services."));
-                            }
-                        }
-                        int i4 = packageInfo2.versionCode;
-                        if ((i4 == -1 ? -1 : i4 / 1000) >= (i != -1 ? i / 1000 : -1)) {
-                            ApplicationInfo applicationInfo = packageInfo2.applicationInfo;
-                            if (applicationInfo == null) {
-                                try {
-                                    applicationInfo = packageManager.getApplicationInfo("com.google.android.gms", 0);
-                                } catch (PackageManager.NameNotFoundException e3) {
-                                    Log.wtf("GooglePlayServicesUtil", String.valueOf(packageName).concat(" requires Google Play services, but they're missing when getting application info."), e3);
-                                    return 1;
-                                }
-                            }
-                            return !applicationInfo.enabled ? 3 : 0;
-                        }
-                        StringBuilder sb2 = new StringBuilder(String.valueOf(packageName).length() + 49 + String.valueOf(i).length() + 11 + String.valueOf(i4).length());
-                        sb2.append("Google Play services out of date for ");
-                        sb2.append(packageName);
-                        sb2.append(".  Requires ");
-                        sb2.append(i);
-                        sb2.append(" but found ");
-                        sb2.append(i4);
-                        Log.w("GooglePlayServicesUtil", sb2.toString());
-                        return 2;
-                    }
-                    Log.w("GooglePlayServicesUtil", String.valueOf(packageName).concat(" requires Google Play services, but their signature is invalid."));
-                    return 9;
-                }
-            }
-            packageInfo2 = packageManager.getPackageInfo("com.google.android.gms", Build.VERSION.SDK_INT < 28 ? 134217792 : 64);
-            y55.a(context);
-            if (!y55.b(packageInfo2, true)) {
-            }
-            return 9;
-        } catch (PackageManager.NameNotFoundException unused3) {
-            Log.w("GooglePlayServicesUtil", String.valueOf(packageName).concat(" requires Google Play services, but they are missing."));
-            return 1;
-        }
-        z = false;
-        z6i.b(i < 0);
-        packageName = context.getPackageName();
-        PackageManager packageManager2 = context.getPackageManager();
-        if (z) {
-        }
+    public final void b() {
+        a();
+        this.a.clear();
+        this.b.clear();
+        this.c.clear();
+        this.f = "";
+        this.g = false;
+        this.h = false;
+        this.m = null;
+        h();
     }
 
-    public static boolean d(Context context) {
-        try {
-            Iterator<PackageInstaller.SessionInfo> it = context.getPackageManager().getPackageInstaller().getAllSessions().iterator();
-            while (it.hasNext()) {
-                if ("com.google.android.gms".equals(it.next().getAppPackageName())) {
+    public final boolean c(String str) {
+        if (!TextUtils.isEmpty(str)) {
+            ArrayList arrayList = this.a;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                if (c.b(((bvd) obj).address, str)) {
                     return true;
                 }
             }
-            return context.getPackageManager().getApplicationInfo("com.google.android.gms", TLObject.FLAG_13).enabled;
-        } catch (PackageManager.NameNotFoundException | Exception unused) {
-            return false;
+        }
+        return false;
+    }
+
+    public final void d() {
+        if (this.j) {
+            this.k = true;
+        } else {
+            a();
+            g(true);
+        }
+    }
+
+    public final boolean e(String str) {
+        bvd bvdVar;
+        ArrayList arrayList = this.c;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+            if (!wallettransaction.failed && (bvdVar = wallettransaction.nft) != null && c.b(bvdVar.address, str)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final void f() {
+        if (this.i || this.g) {
+            return;
+        }
+        g(!this.h);
+    }
+
+    public final void g(final boolean z) {
+        if (TextUtils.isEmpty(this.e)) {
+            return;
+        }
+        doe doeVar = new doe();
+        String str = z ? "" : this.f;
+        doeVar.offset = str;
+        doeVar.limit = TextUtils.isEmpty(str) ? 5 : 20;
+        this.i = true;
+        this.j = z;
+        this.m = null;
+        h();
+        final long elapsedRealtime = SystemClock.elapsedRealtime();
+        this.n = ConnectionsManager.getInstance(this.o.a).sendRequestTyped(doeVar, new mc((byte) 0), new qjf() { // from class: t55
+            @Override // qjf
+            public final void a(Object obj, Object obj2) {
+                cvd cvdVar = (cvd) obj;
+                bvb bvbVar = (bvb) obj2;
+                u55 u55Var = u55.this;
+                ArrayList arrayList = u55Var.b;
+                ArrayList arrayList2 = u55Var.c;
+                u55Var.n = -1;
+                u55Var.j = false;
+                u55Var.i = false;
+                boolean z2 = z;
+                if (cvdVar != null) {
+                    if (z2) {
+                        arrayList.clear();
+                        u55Var.l = elapsedRealtime;
+                    }
+                    ArrayList<bvd> arrayList3 = cvdVar.items;
+                    int size = arrayList3.size();
+                    int i = 0;
+                    while (i < size) {
+                        bvd bvdVar = arrayList3.get(i);
+                        i++;
+                        bvd bvdVar2 = bvdVar;
+                        int i2 = 0;
+                        while (true) {
+                            if (i2 >= arrayList.size()) {
+                                arrayList.add(bvdVar2);
+                                break;
+                            } else {
+                                if (c.b(((bvd) arrayList.get(i2)).address, bvdVar2.address)) {
+                                    arrayList.set(i2, bvdVar2);
+                                    break;
+                                }
+                                i2++;
+                            }
+                        }
+                    }
+                    String str2 = cvdVar.next_offset;
+                    u55Var.f = str2;
+                    boolean isEmpty = TextUtils.isEmpty(str2);
+                    u55Var.g = isEmpty;
+                    u55Var.h = true;
+                    if (isEmpty) {
+                        for (int size2 = arrayList2.size() - 1; size2 >= 0; size2--) {
+                            TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) arrayList2.get(size2);
+                            if (!wallettransaction.pending && !wallettransaction.failed) {
+                                String str3 = wallettransaction.nft.address;
+                                int size3 = arrayList.size();
+                                int i3 = 0;
+                                while (true) {
+                                    if (i3 >= size3) {
+                                        arrayList2.remove(size2);
+                                        break;
+                                    }
+                                    Object obj3 = arrayList.get(i3);
+                                    i3++;
+                                    if (c.b(((bvd) obj3).address, str3)) {
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    u55Var.k();
+                } else {
+                    if (z2) {
+                        u55Var.g = false;
+                        u55Var.h = false;
+                    }
+                    u55Var.m = bvbVar == null ? "Could not load collectibles" : bvbVar.text;
+                }
+                if (u55Var.k) {
+                    u55Var.k = false;
+                    u55Var.d();
+                    if (u55Var.i) {
+                        return;
+                    }
+                }
+                u55Var.h();
+            }
+        });
+    }
+
+    public final void h() {
+        ArrayList arrayList = new ArrayList(this.d);
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
+        }
+    }
+
+    public final void i(TL_wallet.walletTransaction wallettransaction) {
+        ArrayList arrayList = this.c;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (((TL_wallet.walletTransaction) obj) == wallettransaction) {
+                if (wallettransaction.failed) {
+                    String str = wallettransaction.nft.address;
+                    ArrayList arrayList2 = this.b;
+                    int size2 = arrayList2.size();
+                    int i2 = 0;
+                    while (true) {
+                        if (i2 >= size2) {
+                            arrayList2.add(0, wallettransaction.nft);
+                            break;
+                        }
+                        Object obj2 = arrayList2.get(i2);
+                        i2++;
+                        if (c.b(((bvd) obj2).address, str)) {
+                            break;
+                        }
+                    }
+                }
+                k();
+                h();
+                return;
+            }
+        }
+    }
+
+    public final void j(kxc kxcVar) {
+        if (kxcVar == null || TextUtils.isEmpty(kxcVar.slug)) {
+            return;
+        }
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        boolean z = false;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            bvd bvdVar = (bvd) obj;
+            cwc cwcVar = bvdVar.gift;
+            if ((cwcVar instanceof kxc) && cwcVar != kxcVar && TextUtils.equals(((kxc) cwcVar).slug, kxcVar.slug)) {
+                c.T(bvdVar.gift, kxcVar);
+                bvdVar.gift = kxcVar;
+                z = true;
+            }
+        }
+        if (z) {
+            h();
+        }
+    }
+
+    public final void k() {
+        ArrayList arrayList = this.a;
+        arrayList.clear();
+        ArrayList arrayList2 = this.b;
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            bvd bvdVar = (bvd) obj;
+            ArrayList arrayList3 = this.c;
+            int size2 = arrayList3.size();
+            int i2 = 0;
+            while (true) {
+                if (i2 >= size2) {
+                    arrayList.add(bvdVar);
+                    break;
+                }
+                Object obj2 = arrayList3.get(i2);
+                i2++;
+                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj2;
+                if (wallettransaction.failed || !c.b(wallettransaction.nft.address, bvdVar.address)) {
+                }
+            }
         }
     }
 }

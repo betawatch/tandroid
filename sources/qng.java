@@ -1,51 +1,94 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.util.AbstractList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
+
 /* loaded from: classes.dex */
-public final class qng extends sng {
-    public final transient int h;
-    public final transient int n;
-    public final /* synthetic */ sng r;
+public abstract class qng extends AbstractList implements txg {
+    public boolean a = true;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qng(sng sngVar, int i, int i2) {
-        super((byte) 0);
-        this.r = sngVar;
-        this.h = i;
-        this.n = i2;
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean add(Object obj) {
+        c();
+        return super.add(obj);
     }
 
-    @Override // pmg
-    public final int g() {
-        return this.r.h() + this.h + this.n;
+    @Override // java.util.AbstractList, java.util.List
+    public boolean addAll(int i, Collection collection) {
+        c();
+        return super.addAll(i, collection);
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        hli.a(i, this.n);
-        return this.r.get(i + this.h);
+    public final void c() {
+        if (this.a) {
+            return;
+        }
+        tag.b();
     }
 
-    @Override // pmg
-    public final int h() {
-        return this.r.h() + this.h;
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public void clear() {
+        c();
+        super.clear();
     }
 
-    @Override // pmg
-    public final Object[] k() {
-        return this.r.k();
+    @Override // java.util.AbstractList, java.util.Collection, java.util.List
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof List)) {
+            return false;
+        }
+        if (!(obj instanceof RandomAccess)) {
+            return super.equals(obj);
+        }
+        List list = (List) obj;
+        int size = size();
+        if (size != list.size()) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            if (!get(i).equals(list.get(i))) {
+                return false;
+            }
+        }
+        return true;
     }
 
-    @Override // sng, java.util.List
-    /* renamed from: l, reason: merged with bridge method [inline-methods] */
-    public final sng subList(int i, int i2) {
-        hli.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
+    @Override // java.util.AbstractList, java.util.Collection, java.util.List
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    public final boolean remove(Object obj) {
+        c();
+        return super.remove(obj);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean removeAll(Collection collection) {
+        c();
+        return super.removeAll(collection);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean retainAll(Collection collection) {
+        c();
+        return super.retainAll(collection);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public boolean addAll(Collection collection) {
+        c();
+        return super.addAll(collection);
     }
 }

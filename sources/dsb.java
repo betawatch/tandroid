@@ -1,100 +1,82 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public class dsb extends bsb {
-    public ymb bot_verification;
-    public boolean broadcast;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class dsb extends TLObject {
+    public long access_hash;
+    public int date;
+    public int dc_id;
+    public String file_name;
+    public String file_name_fixed;
+    public byte[] file_reference;
     public int flags;
-    public boolean isPublic;
+    public long id;
+    public byte[] iv;
+    public byte[] key;
+    public String localPath;
+    public String localThumbPath;
+    public String mime_type;
+    public long size;
+    public long user_id;
+    public int version;
+    public ArrayList<qnc> thumbs = new ArrayList<>();
+    public ArrayList<hbd> video_thumbs = new ArrayList<>();
+    public ArrayList<esb> attributes = new ArrayList<>();
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "chatInvite";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.channel = TLObject.hasFlag(readInt32, 1);
-        this.broadcast = TLObject.hasFlag(this.flags, 2);
-        this.isPublic = TLObject.hasFlag(this.flags, 4);
-        this.megagroup = TLObject.hasFlag(this.flags, 8);
-        this.request_needed = TLObject.hasFlag(this.flags, 64);
-        this.verified = TLObject.hasFlag(this.flags, 128);
-        this.scam = TLObject.hasFlag(this.flags, 256);
-        this.fake = TLObject.hasFlag(this.flags, 512);
-        this.can_refulfill_subscription = TLObject.hasFlag(this.flags, 2048);
-        this.title = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.about = inputSerializedData.readString(z);
+    public static dsb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject wsbVar;
+        rsb tsbVar;
+        switch (i) {
+            case -2027738169:
+                wsbVar = new wsb();
+                break;
+            case rsb.constructor /* -1881881384 */:
+                wsbVar = new rsb();
+                break;
+            case -1683841855:
+                tsbVar = new tsb();
+                tsbVar.keep_thumb_locations = true;
+                wsbVar = tsbVar;
+                break;
+            case TLRPC.TL_document_layer21.constructor /* -1627626714 */:
+                wsbVar = new TLRPC.TL_document_layer21();
+                break;
+            case -106717361:
+                tsbVar = new vsb();
+                tsbVar.file_reference = new byte[0];
+                tsbVar.keep_thumb_locations = true;
+                wsbVar = tsbVar;
+                break;
+            case 512177195:
+                wsbVar = new usb();
+                break;
+            case 922273905:
+                wsbVar = new ssb();
+                break;
+            case TLRPC.TL_documentEncrypted_old.constructor /* 1431655766 */:
+                wsbVar = new TLRPC.TL_documentEncrypted_old();
+                break;
+            case TLRPC.TL_documentEncrypted.constructor /* 1431655768 */:
+                wsbVar = new TLRPC.TL_documentEncrypted();
+                break;
+            case 1498631756:
+                tsbVar = new xsb();
+                tsbVar.keep_thumb_locations = true;
+                wsbVar = tsbVar;
+                break;
+            default:
+                wsbVar = null;
+                break;
         }
-        this.photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.participants_count = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.participants = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
+        dsb dsbVar = (dsb) TLObject.TLdeserialize("Document", wsbVar, inputSerializedData, i, z);
+        if (dsbVar != null) {
+            dsbVar.file_name_fixed = sc4.D(dsbVar);
         }
-        this.color = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 1024)) {
-            this.subscription_pricing = gyc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
-            this.subscription_form_id = inputSerializedData.readInt64(z);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
-            this.bot_verification = ymb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1553807106);
-        int flag = TLObject.setFlag(this.flags, 1, this.channel);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.broadcast);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.isPublic);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 8, this.megagroup);
-        this.flags = flag4;
-        int flag5 = TLObject.setFlag(flag4, 64, this.request_needed);
-        this.flags = flag5;
-        int flag6 = TLObject.setFlag(flag5, 128, this.verified);
-        this.flags = flag6;
-        int flag7 = TLObject.setFlag(flag6, 256, this.scam);
-        this.flags = flag7;
-        int flag8 = TLObject.setFlag(flag7, 512, this.fake);
-        this.flags = flag8;
-        int flag9 = TLObject.setFlag(flag8, 2048, this.can_refulfill_subscription);
-        this.flags = flag9;
-        int flag10 = TLObject.setFlag(flag9, 32, this.about != null);
-        this.flags = flag10;
-        outputSerializedData.writeInt32(flag10);
-        outputSerializedData.writeString(this.title);
-        if (TLObject.hasFlag(this.flags, 32)) {
-            outputSerializedData.writeString(this.about);
-        }
-        this.photo.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.participants_count);
-        if (TLObject.hasFlag(this.flags, 16)) {
-            Vector.serialize(outputSerializedData, this.participants);
-        }
-        outputSerializedData.writeInt32(this.color);
-        if (TLObject.hasFlag(this.flags, 1024)) {
-            this.subscription_pricing.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
-            outputSerializedData.writeInt64(this.subscription_form_id);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
-            this.bot_verification.serializeToStream(outputSerializedData);
-        }
+        return dsbVar;
     }
 }

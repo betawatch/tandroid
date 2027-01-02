@@ -2,31 +2,45 @@
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.Arrays;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class rif extends e4 {
-    public static final Parcelable.Creator<rif> CREATOR = new bng((byte) 20);
-    public final boolean a;
+public enum rif implements Parcelable {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7("required"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF17("preferred"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF27("discouraged");
 
-    public rif(boolean z) {
-        this.a = z;
+    public static final Parcelable.Creator<rif> CREATOR = new wmg((byte) 21);
+    public final String a;
+
+    rif(String str) {
+        this.a = str;
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof rif) && this.a == ((rif) obj).a;
+    public static rif a(String str) {
+        for (rif rifVar : values()) {
+            if (str.equals(rifVar.a)) {
+                return rifVar;
+            }
+        }
+        throw new qpg(tm6.p("User verification requirement ", str, " not supported"));
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return this.a;
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        o8i.s(parcel, r);
+        parcel.writeString(this.a);
     }
 }

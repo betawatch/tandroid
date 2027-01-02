@@ -1,44 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class yii extends asi {
-    private static final yii zzb;
-    private int zzd;
-    private long zzf;
-    private long zzg;
-    private int zzi;
-    private boolean zzj;
-    private long zzl;
-    private long zzm;
-    private String zze = "";
-    private isi zzh = wti.d;
-    private String zzk = "";
-
-    static {
-        yii yiiVar = new yii();
-        zzb = yiiVar;
-        asi.e(yii.class, yiiVar);
+public abstract class yii {
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = bji.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    ld6.l(dja.j(i2, "negative size: "));
+                    return;
+                }
+                a = bji.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            }
+            throw new IndexOutOfBoundsException(a);
+        }
     }
 
-    @Override // asi
-    public final Object h(int i, asi asiVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static void b(int i, int i2) {
+        if (i < 0 || i > i2) {
+            cp3.d(d(i, i2, "index"));
         }
-        if (i2 == 2) {
-            return new xti(zzb, "\u0001\t\u0000\u0001\u0001\t\t\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004\u001b\u0005င\u0003\u0006ဇ\u0004\u0007ဈ\u0005\bဂ\u0006\tဂ\u0007", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", vii.class, "zzi", "zzj", "zzk", "zzl", "zzm"});
+    }
+
+    public static void c(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? d(i, i3, "start index") : (i2 < 0 || i2 > i3) ? d(i2, i3, "end index") : bji.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
         }
-        if (i2 == 3) {
-            return new yii();
+    }
+
+    public static String d(int i, int i2, String str) {
+        if (i < 0) {
+            return bji.a("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
-        if (i2 == 4) {
-            return new fmh(zzb);
+        if (i2 >= 0) {
+            return bji.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
         }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        ld6.l(dja.j(i2, "negative size: "));
+        return null;
     }
 }

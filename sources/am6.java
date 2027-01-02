@@ -1,23 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class am6 implements t06 {
-    public static final am6 a = new am6();
-    public static final wr8 b = new wr8("kotlin.Long", vr8.e);
-
-    @Override // t06
-    public final void b(y40 y40Var, Object obj) {
-        y40Var.e(((Number) obj).longValue());
-    }
-
-    @Override // t06
-    public final Object c(nti ntiVar) {
-        return Long.valueOf(ntiVar.f());
-    }
-
-    @Override // t06
-    public final hca d() {
-        return b;
+public final class am6 {
+    public static zl6 a(Object obj, Object obj2) {
+        zl6 zl6Var = (zl6) obj;
+        zl6 zl6Var2 = (zl6) obj2;
+        if (!zl6Var2.isEmpty()) {
+            if (!zl6Var.a) {
+                zl6Var = zl6Var.c();
+            }
+            zl6Var.b();
+            if (!zl6Var2.isEmpty()) {
+                zl6Var.putAll(zl6Var2);
+            }
+        }
+        return zl6Var;
     }
 }

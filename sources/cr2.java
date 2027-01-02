@@ -1,39 +1,28 @@
 // default package
 
-import android.os.StrictMode;
-import com.google.firebase.concurrent.ExecutorsRegistrar;
-import java.util.Collections;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ThreadFactory;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class cr2 implements x19 {
+public final /* synthetic */ class cr2 implements ThreadFactory {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ String b;
 
-    public /* synthetic */ cr2(byte b) {
+    public /* synthetic */ cr2(String str, byte b) {
         this.a = b;
+        this.b = str;
     }
 
-    @Override // x19
-    public final Object get() {
-        switch (this.a) {
+    @Override // java.util.concurrent.ThreadFactory
+    public final Thread newThread(Runnable runnable) {
+        byte b = this.a;
+        String str = this.b;
+        switch (b) {
             case 0:
-                return Collections.EMPTY_SET;
-            case 1:
-                return ExecutorsRegistrar.a();
-            case 2:
-                w56 w56Var = ExecutorsRegistrar.a;
-                return new vf3(Executors.newFixedThreadPool(Math.max(2, Runtime.getRuntime().availableProcessors()), new y53("Firebase Lite", 0, new StrictMode.ThreadPolicy.Builder().detectAll().penaltyLog().build())), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
-            case 3:
-                w56 w56Var2 = ExecutorsRegistrar.a;
-                return new vf3(Executors.newCachedThreadPool(new y53("Firebase Blocking", 11, null)), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
-            case 4:
-                w56 w56Var3 = ExecutorsRegistrar.a;
-                return Executors.newSingleThreadScheduledExecutor(new y53("Firebase Scheduler", 0, null));
-            case 5:
-            default:
-                return null;
+                Thread thread = new Thread(runnable, str);
+                thread.setPriority(10);
+                break;
         }
+        return new Thread(runnable, str);
     }
 }

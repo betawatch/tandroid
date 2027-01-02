@@ -3,30 +3,33 @@
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class d3d extends a2d {
-    public uuc action;
+public final class d3d extends e2d {
     public long chat_id;
-    public bnc from_id;
+    public boolean is_admin;
+    public long user_id;
+    public int version;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateChatUserTyping";
+        return "updateChatParticipantAdmin";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         this.chat_id = inputSerializedData.readInt64(z);
-        this.from_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.action = uuc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.user_id = inputSerializedData.readInt64(z);
+        this.is_admin = inputSerializedData.readBool(z);
+        this.version = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2092401936);
+        outputSerializedData.writeInt32(-674602590);
         outputSerializedData.writeInt64(this.chat_id);
-        this.from_id.serializeToStream(outputSerializedData);
-        this.action.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeBool(this.is_admin);
+        outputSerializedData.writeInt32(this.version);
     }
 }

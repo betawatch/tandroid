@@ -1,36 +1,37 @@
 // default package
 
-import android.content.Context;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class my7 implements yjf {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class my7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ wue d;
-    public final /* synthetic */ ly7 e;
+    public final /* synthetic */ oy7 b;
 
-    public /* synthetic */ my7(Context context, int i, wue wueVar, ly7 ly7Var, byte b) {
+    public /* synthetic */ my7(oy7 oy7Var, byte b) {
         this.a = b;
-        this.b = context;
-        this.c = i;
-        this.d = wueVar;
-        this.e = ly7Var;
+        this.b = oy7Var;
     }
 
-    @Override // yjf
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        ly7 ly7Var = this.e;
+        oy7 oy7Var = this.b;
         switch (b) {
             case 0:
-                j41 j = ly7Var.j();
-                mz7.w(this.b, this.c, this.d, j, (String) obj, null);
+                oy7Var.invalidate();
+                oy7Var.b();
                 break;
             default:
-                j41 j2 = ly7Var.j();
-                mz7.w(this.b, this.c, this.d, j2, (String) obj, null);
+                ArrayList arrayList = oy7Var.e;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((n39) obj).y(true);
+                }
+                arrayList.clear();
                 break;
         }
     }

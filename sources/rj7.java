@@ -1,354 +1,496 @@
 // default package
 
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
+import android.text.Layout;
+import android.view.Choreographer;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class rj7 {
-    public static final ArrayList a = new ArrayList();
-    public static final Pattern b = Pattern.compile("^mp4a\\.([a-zA-Z0-9]{2})(?:\\.([0-9]{1,2}))?$");
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class rj7 implements Choreographer.FrameCallback {
+    public static final LinearGradient H;
+    public static final Matrix I = new Matrix();
+    public static final Paint y;
+    public final Choreographer a = Choreographer.getInstance();
+    public ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public int d = 0;
+    public int e = 0;
+    public float f = 0.0f;
+    public boolean h = false;
+    public boolean n = true;
+    public long r = 0;
+    public float s = pm.M(40.0f);
+    public View w;
+    public tx1 x;
 
-    public static boolean a(String str, String str2) {
-        n59 f;
-        int a2;
-        if (str == null) {
+    static {
+        Paint paint = new Paint(1);
+        y = paint;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, -1, 16777215, Shader.TileMode.CLAMP);
+        H = linearGradient;
+        paint.setShader(linearGradient);
+    }
+
+    public static void b(Canvas canvas, Layout layout, int i, float f, qj7 qj7Var) {
+        if (layout != null) {
+            int lineCount = layout.getLineCount();
+            if (i < 0 || i >= lineCount) {
+                return;
+            }
+            qj7 l36Var = qj7Var != null ? qj7Var : new l36(layout, (byte) 21);
+            int width = layout.getWidth();
+            layout.getHeight();
+            int lineTop = layout.getLineTop(i);
+            int lineBottom = layout.getLineBottom(i);
+            if (lineTop > 0) {
+                canvas.save();
+                canvas.clipRect(0.0f, 0.0f, width, lineTop);
+                l36Var.b(canvas);
+                canvas.restore();
+            }
+            float lineLeft = layout.getLineLeft(i);
+            float lineRight = layout.getLineRight(i);
+            float min = Math.min(lineLeft, lineRight);
+            float max = Math.max(lineLeft, lineRight);
+            if (max > min) {
+                int paragraphDirection = layout.getParagraphDirection(i);
+                float f2 = max - min;
+                float a = s3i.a(f, 0.0f, f2);
+                float f3 = a / f2;
+                if (a > 0.0f) {
+                    if (a >= f2) {
+                        canvas.save();
+                        canvas.clipRect(0.0f, lineTop, width, lineBottom);
+                        l36Var.b(canvas);
+                        canvas.restore();
+                        return;
+                    }
+                    float V1 = pm.V1(-pm.M(50.0f), f2, f3);
+                    float f4 = lineTop;
+                    float f5 = lineBottom;
+                    int saveLayer = canvas.saveLayer(min, f4, max, f5, null);
+                    canvas.save();
+                    canvas.clipRect(min, f4, max, f5);
+                    l36Var.b(canvas);
+                    canvas.restore();
+                    Matrix matrix = I;
+                    matrix.reset();
+                    if (paragraphDirection >= 0) {
+                        matrix.setScale(pm.M(50.0f), 1.0f);
+                        matrix.postTranslate(V1, 0.0f);
+                    } else {
+                        matrix.setScale(-pm.M(50.0f), 1.0f);
+                        matrix.postTranslate(f2 - V1, 0.0f);
+                    }
+                    H.setLocalMatrix(matrix);
+                    canvas.drawRect(min, f4, max, f5, y);
+                    canvas.restoreToCount(saveLayer);
+                }
+            }
+        }
+    }
+
+    public static float h(Layout layout, int i) {
+        float lineRight = layout.getLineRight(i) - layout.getLineLeft(i);
+        return lineRight >= 0.0f ? lineRight : -lineRight;
+    }
+
+    public final void a(float f) {
+        int size = this.b.size();
+        View view = null;
+        int i = 0;
+        while (i < size) {
+            pj7 pj7Var = (pj7) this.b.get(i);
+            float f2 = (this.n || i <= this.d) ? 1.0f : 0.0f;
+            ArrayList arrayList = this.c;
+            float floatValue = i < arrayList.size() ? ((Float) arrayList.get(i)).floatValue() : f2;
+            if (floatValue == f2) {
+                f2 = floatValue;
+            } else if (f > 0.0f && !pj7Var.e()) {
+                float f3 = f / 0.2f;
+                f2 = f2 > floatValue ? Math.min(f2, f3 + floatValue) : Math.max(f2, floatValue - f3);
+            }
+            if (i < arrayList.size() && f2 != floatValue) {
+                arrayList.set(i, Float.valueOf(f2));
+            }
+            View g = pj7Var.g();
+            if (g != null && g != view) {
+                if (g.getAlpha() != f2) {
+                    g.setAlpha(f2);
+                }
+                view = g;
+            }
+            i++;
+        }
+    }
+
+    public final float c(pj7 pj7Var) {
+        int d = d(pj7Var);
+        if (d < 0) {
+            return 1.0f;
+        }
+        ArrayList arrayList = this.c;
+        if (d < arrayList.size()) {
+            return ((Float) arrayList.get(d)).floatValue();
+        }
+        return 1.0f;
+    }
+
+    public final int d(pj7 pj7Var) {
+        int size = this.b.size();
+        for (int i = 0; i < size; i++) {
+            if (this.b.get(i) == pj7Var) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    @Override // android.view.Choreographer.FrameCallback
+    public final void doFrame(long j) {
+        if (this.h) {
+            float f = 0.0f;
+            if (this.r != 0) {
+                float f2 = (j - r0) * 1.0E-9f;
+                if (this.b.isEmpty() || f2 <= 0.0f) {
+                    this.n = this.b.isEmpty();
+                } else {
+                    float f3 = this.s * f2;
+                    while (true) {
+                        if (f3 <= 0.0f) {
+                            break;
+                        }
+                        if (this.d >= this.b.size()) {
+                            this.n = true;
+                            break;
+                        }
+                        pj7 pj7Var = (pj7) this.b.get(this.d);
+                        Layout a = pj7Var.a();
+                        if (a != null && a.getLineCount() != 0 && !pj7Var.e()) {
+                            if (this.e >= a.getLineCount()) {
+                                int lineCount = a.getLineCount() - 1;
+                                this.e = lineCount;
+                                this.f = h(a, lineCount);
+                            }
+                            float h = h(a, this.e);
+                            if (h <= 0.001f) {
+                                if (j(a)) {
+                                    break;
+                                }
+                            } else {
+                                float f4 = this.f;
+                                float f5 = h - f4;
+                                if (f5 <= 0.001f) {
+                                    if (j(a)) {
+                                        break;
+                                    }
+                                } else {
+                                    if (f3 < f5) {
+                                        f5 = f3;
+                                    }
+                                    float f6 = f4 + f5;
+                                    this.f = f6;
+                                    f3 -= f5;
+                                    if (h - f6 <= 0.001f && !j(a)) {
+                                        f3 = 0.0f;
+                                    }
+                                }
+                            }
+                        } else {
+                            this.d++;
+                            this.e = 0;
+                            this.f = 0.0f;
+                        }
+                    }
+                    this.n = f();
+                }
+                f = f2;
+            }
+            this.r = j;
+            a(f);
+            e();
+            if (!this.n) {
+                this.a.postFrameCallback(this);
+                return;
+            }
+            this.h = false;
+            ArrayList arrayList = this.c;
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                arrayList.set(i, Float.valueOf(1.0f));
+            }
+            int size2 = this.b.size();
+            View view = null;
+            for (int i2 = 0; i2 < size2; i2++) {
+                View g = ((pj7) this.b.get(i2)).g();
+                if (g != null && g != view) {
+                    if (g.getAlpha() != 1.0f) {
+                        g.setAlpha(1.0f);
+                    }
+                    view = g;
+                }
+            }
+            tx1 tx1Var = this.x;
+            if (tx1Var != null) {
+                tx1Var.run();
+                this.x = null;
+            }
+        }
+    }
+
+    public final void e() {
+        pj7 pj7Var;
+        int i = this.d;
+        View g = (i < 0 || i >= this.b.size() || (pj7Var = (pj7) this.b.get(this.d)) == null) ? null : pj7Var.g();
+        if (g != null) {
+            g.invalidate();
+            View view = this.w;
+            if (view != null && view != g) {
+                view.invalidate();
+            }
+            this.w = g;
+        }
+    }
+
+    public final boolean f() {
+        if (!this.b.isEmpty()) {
+            int size = this.b.size() - 1;
+            Layout layout = null;
+            while (size >= 0 && (((pj7) this.b.get(size)).e() || (layout = ((pj7) this.b.get(size)).a()) == null || layout.getLineCount() <= 0)) {
+                size--;
+            }
+            if (size >= 0 && layout != null) {
+                int i = this.d;
+                if (i < size) {
+                    return false;
+                }
+                if (i <= size) {
+                    int lineCount = layout.getLineCount() - 1;
+                    float h = h(layout, lineCount);
+                    if (this.e < lineCount || this.f < h - 0.001f) {
+                        return false;
+                    }
+                }
+            }
+        }
+        return true;
+    }
+
+    public final boolean g(pj7 pj7Var) {
+        Layout a;
+        return d(pj7Var) == this.d && !pj7Var.e() && (a = pj7Var.a()) != null && this.e < a.getLineCount();
+    }
+
+    public final boolean i(pj7 pj7Var) {
+        int d = d(pj7Var);
+        if (d < 0 || this.b.isEmpty()) {
             return false;
         }
-        switch (str) {
-            case "audio/mp4a-latm":
-                if (str2 != null && (f = f(str2)) != null && (a2 = f.a()) != 0 && a2 != 16) {
-                }
-                break;
+        int i = this.d;
+        return d < i || d <= i;
+    }
+
+    public final boolean j(Layout layout) {
+        int i = this.e + 1;
+        this.e = i;
+        this.f = 0.0f;
+        if (i >= layout.getLineCount()) {
+            int i2 = this.d + 1;
+            this.d = i2;
+            this.e = 0;
+            this.f = 0.0f;
+            if (i2 >= this.b.size()) {
+                return true;
+            }
         }
         return false;
     }
 
-    public static String b(String str, String str2) {
-        if (str != null && str2 != null) {
-            String[] j0 = pjf.j0(str);
-            StringBuilder sb = new StringBuilder();
-            for (String str3 : j0) {
-                if (str2.equals(d(str3))) {
-                    if (sb.length() > 0) {
-                        sb.append(",");
+    /* JADX WARN: Removed duplicated region for block: B:28:0x0084  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x008d  */
+    /* JADX WARN: Removed duplicated region for block: B:63:0x00fa  */
+    /* JADX WARN: Removed duplicated region for block: B:66:0x016a  */
+    /* JADX WARN: Removed duplicated region for block: B:70:0x018b A[LOOP:2: B:68:0x017d->B:70:0x018b, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:71:0x018f A[EDGE_INSN: B:71:0x018f->B:72:0x018f BREAK  A[LOOP:2: B:68:0x017d->B:70:0x018b], SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:75:0x019d  */
+    /* JADX WARN: Removed duplicated region for block: B:83:0x01b1 A[EDGE_INSN: B:83:0x01b1->B:84:0x01b1 BREAK  A[LOOP:3: B:73:0x0193->B:80:0x01a7], SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:90:0x01c1  */
+    /* JADX WARN: Removed duplicated region for block: B:95:0x016d  */
+    /* JADX WARN: Removed duplicated region for block: B:96:0x00fc  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void k(ArrayList arrayList) {
+        String str;
+        int i;
+        float f;
+        Layout a;
+        ArrayList arrayList2;
+        int size;
+        int size2;
+        boolean z;
+        boolean z2;
+        if (!this.b.isEmpty() && this.d >= this.b.size()) {
+            int size3 = this.b.size() - 1;
+            this.d = size3;
+            Layout a2 = ((pj7) this.b.get(size3)).a();
+            int max = Math.max(0, a2 == null ? 0 : a2.getLineCount() - 1);
+            this.e = max;
+            this.f = a2 == null ? 0.0f : a2.getLineWidth(max);
+        }
+        int i2 = this.d;
+        if (i2 < 0 || i2 >= this.b.size()) {
+            str = null;
+        } else {
+            str = ((pj7) this.b.get(this.d)).h();
+            if (str != null) {
+                int i3 = this.d;
+                while (i3 > 0 && str.equals(((pj7) this.b.get(i3 - 1)).h())) {
+                    i3--;
+                }
+                i = this.d - i3;
+                if (arrayList == null) {
+                    arrayList = new ArrayList();
+                }
+                this.b = arrayList;
+                if (str != null) {
+                    int size4 = arrayList.size();
+                    int i4 = -1;
+                    int i5 = -1;
+                    for (int i6 = 0; i6 < size4; i6++) {
+                        if (!str.equals(((pj7) this.b.get(i6)).h())) {
+                            if (i4 >= 0) {
+                                break;
+                            }
+                        } else {
+                            if (i4 < 0) {
+                                i4 = i6;
+                            }
+                            i5 = i6 + 1;
+                        }
                     }
-                    sb.append(str3);
+                    if (i4 >= 0) {
+                        int i7 = i4 + i;
+                        if (i7 >= i5) {
+                            this.d = i5;
+                            this.e = 0;
+                            this.f = 0.0f;
+                        } else if (i7 != this.d) {
+                            this.d = i7;
+                            Layout a3 = ((pj7) this.b.get(i7)).a();
+                            int lineCount = a3 == null ? 0 : a3.getLineCount();
+                            if (this.e >= lineCount) {
+                                int max2 = Math.max(0, lineCount - 1);
+                                this.e = max2;
+                                this.f = lineCount == 0 ? 0.0f : h(a3, max2);
+                            }
+                        }
+                    }
                 }
-            }
-            if (sb.length() > 0) {
-                return sb.toString();
+                if (this.b.isEmpty()) {
+                    int i8 = this.d;
+                    f = 0.0f;
+                    while (i8 < this.b.size()) {
+                        if (!((pj7) this.b.get(i8)).e() && (a = ((pj7) this.b.get(i8)).a()) != null) {
+                            int min = i8 == this.d ? Math.min(Math.max(this.e, 0), Math.max(0, a.getLineCount() - 1)) : 0;
+                            for (int i9 = min; i9 < a.getLineCount(); i9++) {
+                                float h = h(a, i9);
+                                if (h > 0.001f) {
+                                    if (i8 == this.d && i9 == min) {
+                                        h -= this.f;
+                                        if (h <= 0.001f) {
+                                        }
+                                    }
+                                    f += h;
+                                }
+                            }
+                        }
+                        i8++;
+                    }
+                } else {
+                    f = 0.0f;
+                }
+                float M = pm.M(40.0f);
+                if (f > 0.001f) {
+                    this.s = M;
+                } else {
+                    this.s = Math.max(M, f / 1.05f);
+                }
+                this.n = f();
+                while (true) {
+                    arrayList2 = this.c;
+                    if (arrayList2.size() > this.b.size()) {
+                        break;
+                    } else {
+                        vd4.w(1, arrayList2);
+                    }
+                }
+                size = arrayList2.size();
+                while (true) {
+                    size2 = this.b.size();
+                    z = this.n;
+                    if (size < size2) {
+                        break;
+                    }
+                    arrayList2.add(Float.valueOf((z || size <= this.d) ? 1.0f : 0.0f));
+                    size++;
+                }
+                if (!z && !(z2 = this.h) && !z2) {
+                    this.h = true;
+                    if (f()) {
+                        this.n = true;
+                    }
+                    this.r = 0L;
+                    this.a.postFrameCallback(this);
+                }
+                a(0.0f);
+                e();
             }
         }
-        return null;
-    }
-
-    public static int c(String str, String str2) {
-        n59 f;
-        str.getClass();
-        switch (str) {
-            case "audio/eac3-joc":
-                return 18;
-            case "audio/vnd.dts.hd;profile=lbr":
-                return 8;
-            case "audio/vnd.dts":
-                return 7;
-            case "audio/mp4a-latm":
-                if (str2 == null || (f = f(str2)) == null) {
-                    return 0;
-                }
-                return f.a();
-            case "audio/ac3":
-                return 5;
-            case "audio/ac4":
-                return 17;
-            case "audio/dsd":
-                return 31;
-            case "audio/vnd.dts.uhd;profile=p2":
-                return 30;
-            case "audio/eac3":
-                return 6;
-            case "audio/mpeg":
-                return 9;
-            case "audio/opus":
-                return 20;
-            case "audio/vnd.dts.hd":
-                return 8;
-            case "audio/true-hd":
-                return 14;
-            default:
-                return 0;
+        i = 0;
+        if (arrayList == null) {
         }
-    }
-
-    public static String d(String str) {
-        n59 f;
-        String str2 = null;
+        this.b = arrayList;
         if (str != null) {
-            String c = r1h.c(str.trim());
-            if (c.startsWith("avc1") || c.startsWith("avc3")) {
-                return "video/avc";
+        }
+        if (this.b.isEmpty()) {
+        }
+        float M2 = pm.M(40.0f);
+        if (f > 0.001f) {
+        }
+        this.n = f();
+        while (true) {
+            arrayList2 = this.c;
+            if (arrayList2.size() > this.b.size()) {
             }
-            if (c.startsWith("hev1") || c.startsWith("hvc1")) {
-                return "video/hevc";
+            vd4.w(1, arrayList2);
+        }
+        size = arrayList2.size();
+        while (true) {
+            size2 = this.b.size();
+            z = this.n;
+            if (size < size2) {
             }
-            if (c.startsWith("vvc1") || c.startsWith("vvi1")) {
-                return "video/vvc";
+            arrayList2.add(Float.valueOf((z || size <= this.d) ? 1.0f : 0.0f));
+            size++;
+        }
+        if (!z) {
+            this.h = true;
+            if (f()) {
             }
-            if (c.startsWith("dvav") || c.startsWith("dva1") || c.startsWith("dvhe") || c.startsWith("dvh1") || c.startsWith("dav1")) {
-                return "video/dolby-vision";
-            }
-            if (c.startsWith("av01")) {
-                return "video/av01";
-            }
-            if (c.startsWith("vp9") || c.startsWith("vp09")) {
-                return "video/x-vnd.on2.vp9";
-            }
-            if (c.startsWith("vp8") || c.startsWith("vp08")) {
-                return "video/x-vnd.on2.vp8";
-            }
-            if (c.startsWith("mp4a")) {
-                if (c.startsWith("mp4a.") && (f = f(c)) != null) {
-                    str2 = e(f.b);
-                }
-                return str2 == null ? "audio/mp4a-latm" : str2;
-            }
-            if (c.startsWith("mha1")) {
-                return "audio/mha1";
-            }
-            if (c.startsWith("mhm1")) {
-                return "audio/mhm1";
-            }
-            if (c.startsWith("ac-3") || c.startsWith("dac3")) {
-                return "audio/ac3";
-            }
-            if (c.startsWith("ec-3") || c.startsWith("dec3")) {
-                return "audio/eac3";
-            }
-            if (c.startsWith("ec+3")) {
-                return "audio/eac3-joc";
-            }
-            if (c.startsWith("ac-4") || c.startsWith("dac4")) {
-                return "audio/ac4";
-            }
-            if (c.startsWith("dtsc")) {
-                return "audio/vnd.dts";
-            }
-            if (c.startsWith("dtse")) {
-                return "audio/vnd.dts.hd;profile=lbr";
-            }
-            if (c.startsWith("dtsh") || c.startsWith("dtsl")) {
-                return "audio/vnd.dts.hd";
-            }
-            if (c.startsWith("dtsx")) {
-                return "audio/vnd.dts.uhd;profile=p2";
-            }
-            if (c.startsWith("opus")) {
-                return "audio/opus";
-            }
-            if (c.startsWith("vorbis")) {
-                return "audio/vorbis";
-            }
-            if (c.startsWith("flac")) {
-                return "audio/flac";
-            }
-            if (c.startsWith("stpp")) {
-                return "application/ttml+xml";
-            }
-            if (c.startsWith("wvtt")) {
-                return "text/vtt";
-            }
-            if (c.contains("cea708")) {
-                return "application/cea-708";
-            }
-            if (c.contains("eia608") || c.contains("cea608")) {
-                return "application/cea-608";
-            }
-            ArrayList arrayList = a;
-            if (arrayList.size() > 0) {
-                arrayList.get(0).getClass();
-                v8f.e();
-                return null;
-            }
+            this.r = 0L;
+            this.a.postFrameCallback(this);
         }
-        return null;
-    }
-
-    public static String e(int i) {
-        if (i == 32) {
-            return "video/mp4v-es";
-        }
-        if (i == 33) {
-            return "video/avc";
-        }
-        if (i == 35) {
-            return "video/hevc";
-        }
-        if (i == 64) {
-            return "audio/mp4a-latm";
-        }
-        if (i == 163) {
-            return "video/wvc1";
-        }
-        if (i == 177) {
-            return "video/x-vnd.on2.vp9";
-        }
-        if (i == 221) {
-            return "audio/vorbis";
-        }
-        if (i == 165) {
-            return "audio/ac3";
-        }
-        if (i == 166) {
-            return "audio/eac3";
-        }
-        switch (i) {
-            case 96:
-            case ws7.h1 /* 97 */:
-            case ws7.i1 /* 98 */:
-            case ws7.j1 /* 99 */:
-            case ws7.k1 /* 100 */:
-            case 101:
-                return "video/mpeg2";
-            case ws7.m1 /* 102 */:
-            case ws7.n1 /* 103 */:
-            case ws7.o1 /* 104 */:
-                return "audio/mp4a-latm";
-            case ws7.p1 /* 105 */:
-            case ws7.r1 /* 107 */:
-                return "audio/mpeg";
-            case ws7.q1 /* 106 */:
-                return "video/mpeg";
-            case ws7.s1 /* 108 */:
-                return "image/jpeg";
-            default:
-                switch (i) {
-                    case ws7.y2 /* 169 */:
-                    case ws7.B2 /* 172 */:
-                        return "audio/vnd.dts";
-                    case ws7.z2 /* 170 */:
-                    case ws7.A2 /* 171 */:
-                        return "audio/vnd.dts.hd";
-                    case ws7.C2 /* 173 */:
-                        return "audio/opus";
-                    case ws7.D2 /* 174 */:
-                        return "audio/ac4";
-                    default:
-                        return null;
-                }
-        }
-    }
-
-    public static n59 f(String str) {
-        Matcher matcher = b.matcher(str);
-        if (!matcher.matches()) {
-            return null;
-        }
-        String group = matcher.group(1);
-        group.getClass();
-        String group2 = matcher.group(2);
-        try {
-            return new n59(Integer.parseInt(group, 16), group2 != null ? Integer.parseInt(group2) : 0, (byte) 2);
-        } catch (NumberFormatException unused) {
-            return null;
-        }
-    }
-
-    public static String g(String str) {
-        int indexOf;
-        if (str == null || (indexOf = str.indexOf(47)) == -1) {
-            return null;
-        }
-        return str.substring(0, indexOf);
-    }
-
-    public static int h(String str) {
-        if (TextUtils.isEmpty(str)) {
-            return -1;
-        }
-        if (i(str)) {
-            return 1;
-        }
-        if (m(str)) {
-            return 2;
-        }
-        if (l(str)) {
-            return 3;
-        }
-        if (k(str)) {
-            return 4;
-        }
-        if ("application/id3".equals(str) || "application/x-emsg".equals(str) || "application/x-scte35".equals(str) || "application/x-icy".equals(str) || "application/vnd.dvb.ait".equals(str) || "application/meta".equals(str) || "application/x-itut-t35".equals(str)) {
-            return 5;
-        }
-        if ("application/x-camera-motion".equals(str)) {
-            return 6;
-        }
-        ArrayList arrayList = a;
-        if (arrayList.size() <= 0) {
-            return -1;
-        }
-        arrayList.get(0).getClass();
-        v8f.e();
-        return 0;
-    }
-
-    public static boolean i(String str) {
-        return MediaStreamTrack.AUDIO_TRACK_KIND.equals(g(str));
-    }
-
-    public static boolean j(String str, String str2) {
-        if (str == null) {
-            return false;
-        }
-        if (str.startsWith("dvhe") || str.startsWith("dvh1") || str.startsWith("dav1")) {
-            return true;
-        }
-        if (str2 == null) {
-            return false;
-        }
-        return (str2.startsWith("dvhe") && str.startsWith("hev1")) || (str2.startsWith("dvh1") && str.startsWith("hvc1")) || ((str2.startsWith("dvav") && str.startsWith("avc3")) || ((str2.startsWith("dva1") && str.startsWith("avc1")) || (str2.startsWith("dav1") && str.startsWith("av01"))));
-    }
-
-    public static boolean k(String str) {
-        return "image".equals(g(str)) || "application/x-image-uri".equals(str);
-    }
-
-    public static boolean l(String str) {
-        return "text".equals(g(str)) || "application/x-media3-cues".equals(str) || "application/cea-608".equals(str) || "application/cea-708".equals(str) || "application/x-mp4-cea-608".equals(str) || "application/x-subrip".equals(str) || "application/ttml+xml".equals(str) || "application/x-quicktime-tx3g".equals(str) || "application/x-mp4-vtt".equals(str) || "application/x-rawcc".equals(str) || "application/vobsub".equals(str) || "application/pgs".equals(str) || "application/dvbsubs".equals(str);
-    }
-
-    public static boolean m(String str) {
-        return MediaStreamTrack.VIDEO_TRACK_KIND.equals(g(str));
-    }
-
-    public static String n(String str) {
-        String c;
-        if (str == null) {
-            return null;
-        }
-        c = r1h.c(str);
-        c.getClass();
-        switch (c) {
-            case "video/x-mvhevc":
-                return "video/mv-hevc";
-            case "audio/x-flac":
-                return "audio/flac";
-            case "application/x-mpegurl":
-                return "application/x-mpegURL";
-            case "audio/x-wav":
-                return "audio/wav";
-            case "audio/mpeg-l1":
-                return "audio/mpeg-L1";
-            case "audio/mpeg-l2":
-                return "audio/mpeg-L2";
-            case "audio/mp3":
-                return "audio/mpeg";
-            default:
-                return c;
-        }
+        a(0.0f);
+        e();
     }
 }

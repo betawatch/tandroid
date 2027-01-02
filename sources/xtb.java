@@ -1,28 +1,36 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public class xtb extends iqb {
-    public xtb() {
-        this.title = "DELETED";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "chatEmpty";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = inputSerializedData.readInt64(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(693512293);
-        outputSerializedData.writeInt64(this.id);
+public abstract class xtb extends TLObject {
+    public static xtb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject bubVar;
+        switch (i) {
+            case -1835310691:
+                bubVar = new bub((byte) 1);
+                break;
+            case -402717046:
+                bubVar = new ytb();
+                break;
+            case -97474361:
+                bubVar = new bub((byte) 0);
+                break;
+            case 118758847:
+                bubVar = new cub();
+                break;
+            case 769727150:
+                bubVar = new aub();
+                break;
+            case 1904500795:
+                bubVar = new ztb();
+                break;
+            default:
+                bubVar = null;
+                break;
+        }
+        return (xtb) TLObject.TLdeserialize("EmojiStatus", bubVar, inputSerializedData, i, z);
     }
 }

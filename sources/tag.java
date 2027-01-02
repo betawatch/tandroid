@@ -1,149 +1,100 @@
 // default package
 
-import android.content.Context;
-import android.view.MenuItem;
-import android.view.View;
-import androidx.appcompat.widget.ActionBarContextView;
-import java.lang.ref.WeakReference;
+import android.util.Log;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import com.google.android.recaptcha.internal.zzdm;
+import com.google.android.recaptcha.internal.zzsw;
+import com.google.android.recaptcha.internal.zzsx;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class tag extends i9 implements n57 {
-    public final Context c;
-    public final p57 d;
-    public e17 e;
-    public WeakReference f;
-    public final /* synthetic */ uag h;
-
-    public tag(uag uagVar, Context context, e17 e17Var) {
-        this.h = uagVar;
-        this.c = context;
-        this.e = e17Var;
-        p57 p57Var = new p57(context);
-        p57Var.l = true;
-        this.d = p57Var;
-        p57Var.e = this;
+public final /* synthetic */ class tag implements Continuation {
+    public static /* synthetic */ void b() {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // i9
-    public final void b() {
-        uag uagVar = this.h;
-        if (uagVar.i != this) {
-            return;
+    public static /* synthetic */ void c(int i, int i2) {
+        throw new IllegalArgumentException("Length too large: " + i + i2);
+    }
+
+    public static /* synthetic */ void d(int i, int i2, Object obj) {
+        StringBuilder sb = new StringBuilder(i);
+        sb.append(obj);
+        sb.append(i2);
+        throw new IllegalArgumentException(sb.toString());
+    }
+
+    public static /* synthetic */ void e(int i, int i2, Throwable th) {
+        throw new zzdm(i, i2, th);
+    }
+
+    public static /* synthetic */ void f(int i, Object obj) {
+        throw new IllegalStateException("Source subfield " + i + ((Object) " is present but null: ") + ((Object) obj.toString()));
+    }
+
+    public static /* synthetic */ void g(int i, String str) {
+        throw new IllegalStateException(str + i);
+    }
+
+    public static /* synthetic */ void h(int i, StringBuilder sb) {
+        sb.append(i);
+        throw new IllegalArgumentException(sb.toString());
+    }
+
+    public static /* synthetic */ void i(long j) {
+        throw new IllegalArgumentException("UTF-8 length does not fit in int: " + j);
+    }
+
+    public static /* synthetic */ void j(String str) {
+        throw new NullPointerException(str);
+    }
+
+    public static /* synthetic */ void k(Throwable th) {
+        throw new kp2(th);
+    }
+
+    public static /* synthetic */ void l() {
+        throw new zzsw("Protocol message tag had invalid wire type.");
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static /* synthetic */ void m(int i, int i2) {
+        throw new ArrayIndexOutOfBoundsException("Failed writing " + ((char) i) + ((Object) " at index ") + i2);
+    }
+
+    public static /* synthetic */ void n(String str) {
+        throw new ygh(str);
+    }
+
+    public static /* synthetic */ void o(String str) {
+        throw new zzsx(str);
+    }
+
+    @Override // com.google.android.gms.tasks.Continuation
+    public final Object then(Task task) {
+        Task forException;
+        String message;
+        task.getClass();
+        xd4 xd4Var = xd4.e;
+        boolean isSuccessful = task.isSuccessful();
+        ej0 ej0Var = xdg.b;
+        if (isSuccessful) {
+            ej0Var.a("Successfully completed the operation", new Object[0]);
+            Task forResult = Tasks.forResult(xd4Var.invoke(task.getResult()));
+            forResult.getClass();
+            return forResult;
         }
-        if (uagVar.p) {
-            uagVar.j = this;
-            uagVar.k = this.e;
+        Log.e(ej0Var.b, ej0Var.b("Failed to fetch the Verification Support Info: " + task.getException(), new Object[0]));
+        Exception exception = task.getException();
+        if (exception == null || (message = exception.getMessage()) == null || qab.f(0, 2, message, "test_number_token is invalid") < 0) {
+            forException = Tasks.forException(new ti4(exception instanceof pp ? ((pp) exception).getStatus().a : 55501, "Failed to fetch the Verification Support Info"));
         } else {
-            this.e.n(this);
+            ej0Var.a("Backend rejected the test number token.", new Object[0]);
+            forException = Tasks.forException(new ti4(55507, "Invalid test number ID(s) - might be empty, expired or duplicated."));
         }
-        this.e = null;
-        uagVar.a(false);
-        ActionBarContextView actionBarContextView = uagVar.f;
-        if (actionBarContextView.w == null) {
-            actionBarContextView.e();
-        }
-        uagVar.c.setHideOnContentScrollEnabled(uagVar.t);
-        uagVar.i = null;
-    }
-
-    @Override // i9
-    public final View c() {
-        WeakReference weakReference = this.f;
-        if (weakReference != null) {
-            return (View) weakReference.get();
-        }
-        return null;
-    }
-
-    @Override // i9
-    public final p57 d() {
-        return this.d;
-    }
-
-    @Override // i9
-    public final uib e() {
-        return new uib(this.c);
-    }
-
-    @Override // n57
-    public final boolean f(p57 p57Var, MenuItem menuItem) {
-        e17 e17Var = this.e;
-        if (e17Var != null) {
-            return ((sca) e17Var.b).x(this, menuItem);
-        }
-        return false;
-    }
-
-    @Override // i9
-    public final CharSequence g() {
-        return this.h.f.getSubtitle();
-    }
-
-    @Override // i9
-    public final CharSequence h() {
-        return this.h.f.getTitle();
-    }
-
-    @Override // i9
-    public final void i() {
-        if (this.h.i != this) {
-            return;
-        }
-        p57 p57Var = this.d;
-        p57Var.w();
-        try {
-            this.e.r(this, p57Var);
-        } finally {
-            p57Var.v();
-        }
-    }
-
-    @Override // i9
-    public final boolean j() {
-        return this.h.f.M;
-    }
-
-    @Override // i9
-    public final void m(View view) {
-        this.h.f.setCustomView(view);
-        this.f = new WeakReference(view);
-    }
-
-    @Override // i9
-    public final void n(int i) {
-        o(this.h.a.getResources().getString(i));
-    }
-
-    @Override // i9
-    public final void o(CharSequence charSequence) {
-        this.h.f.setSubtitle(charSequence);
-    }
-
-    @Override // n57
-    public final void p(p57 p57Var) {
-        if (this.e != null) {
-            i();
-            e9 e9Var = this.h.f.d;
-            if (e9Var != null) {
-                e9Var.l();
-            }
-        }
-    }
-
-    @Override // i9
-    public final void q(int i) {
-        r(this.h.a.getResources().getString(i));
-    }
-
-    @Override // i9
-    public final void r(CharSequence charSequence) {
-        this.h.f.setTitle(charSequence);
-    }
-
-    @Override // i9
-    public final void s(boolean z) {
-        this.a = z;
-        this.h.f.setTitleOptional(z);
+        forException.getClass();
+        return forException;
     }
 }

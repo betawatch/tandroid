@@ -1,126 +1,125 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class ln2 extends FrameLayout {
-    public final ImageView a;
-    public final wo b;
-    public final Paint c;
-    public final Paint d;
-    public boolean e;
-    public int f;
-    public float h;
-    public ValueAnimator n;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class ln2 extends nz0 {
+    public final /* synthetic */ byte R1 = 1;
+    public Object S1;
+    public Object T1;
 
-    public ln2(Context context, vm0 vm0Var) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.h = 1.0f;
-        u8i.a(this);
-        wo woVar = new wo(false, true, true);
-        this.b = woVar;
-        woVar.u(-9866632);
-        woVar.w(pm.M(9.0f));
-        woVar.setCallback(this);
-        woVar.x(pm.r1("fonts/num.otf"));
-        woVar.K = true;
-        paint.setColor(-14670806);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public ln2(Context context, jlb jlbVar, Runnable runnable) {
+        super(2, 0, (ave) null, context, false);
+        this.D1 = pm.M(30.0f);
+        a89 a89Var = this.m1;
+        int i = this.v0;
+        a89Var.setPadding(i, 0, i, pm.M(130.0f) + pm.n);
+        this.m1.setClipToPadding(false);
+        e61 e61Var = new e61(this.K0, context, true);
+        e61Var.setText(md6.M0(2131752532, null));
+        e61Var.e();
+        e61Var.f();
+        e61Var.setOnClickListener(new x71(this, (byte) 20));
+        boolean V = lc2.V(jlbVar);
+        e61 e61Var2 = new e61(this.K0, context, true);
+        e61Var2.setText(md6.M0(V ? 2131751847 : 2131751845, null));
+        e61Var2.f();
+        e61Var2.setOnClickListener(new mc1((Object) this, (Object) runnable, (byte) 22));
+        fg2 fg2Var = new fg2(context, (byte) 3);
+        TextView textView = (TextView) fg2Var.d;
+        TextView textView2 = (TextView) fg2Var.c;
+        this.S1 = fg2Var;
+        fg2Var.setPadding(pm.M(20.0f), 0, pm.M(20.0f), pm.M(17.0f));
+        ((vf0) fg2Var.b).h(jlbVar, new md0(jlbVar));
+        textView2.setText(pth.l(jlbVar));
+        int i2 = eve.A6;
+        fwe.X(textView2, i2, this.K0);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) "* ");
+        spannableStringBuilder.setSpan(new jm2(R.drawable.mini_ephemeral_hidden_14, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) md6.M0(V ? 2131751848 : 2131751846, null));
+        fwe.X(textView, i2, this.K0);
+        textView.setText(spannableStringBuilder);
+        this.b.addView(e61Var2, f2i.f(48.0f, -1, 80, pm.M(12.0f) + this.v0, 0, pm.M(12.0f) + this.v0, pm.M(70.0f) + pm.n));
+        this.b.addView(e61Var, f2i.f(48.0f, -1, 80, pm.M(12.0f) + this.v0, 0, pm.M(12.0f) + this.v0, pm.M(12.0f) + pm.n));
+        ((jgf) this.T1).O(false);
+    }
+
+    @Override // nz0
+    public final z79 C0(a89 a89Var) {
+        switch (this.R1) {
+            case 0:
+                jgf jgfVar = new jgf(this.m1, getContext(), this.a, 0, true, new i82(this, (byte) 8), this.K0);
+                this.T1 = jgfVar;
+                jgfVar.r = false;
+                return jgfVar;
+            default:
+                d74 d74Var = new d74(a89Var, getContext(), this.a, 0, true, new i82(this, (byte) 28), this.K0, (byte) 0);
+                this.S1 = d74Var;
+                return d74Var;
+        }
+    }
+
+    @Override // nz0
+    public final CharSequence F0() {
+        switch (this.R1) {
+            case 0:
+                return null;
+            default:
+                return md6.M0(2131750783, null);
+        }
+    }
+
+    public ln2(Context context) {
+        super(context, (e) null, false, false, (ave) null);
+        this.t1 = 0.1f;
+        D();
+        a89 a89Var = this.m1;
+        int i = this.v0;
+        a89Var.setPadding(i, 0, i, 0);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.T1 = linearLayout;
+        linearLayout.setOrientation(1);
         FrameLayout frameLayout = new FrameLayout(context);
-        ogb ogbVar = new ogb();
-        ogbVar.a = vm0Var;
-        ogbVar.a();
-        ogbVar.g.setColor(-14670806);
-        ogbVar.invalidateSelf();
-        ogbVar.f = pm.M(1.0f);
-        frameLayout.setBackground(ogbVar);
-        addView(frameLayout, g2i.e(40, 40, 17));
-        ImageView m = of4.m(context, R.drawable.menu_comments);
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        m.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
-        frameLayout.addView(m, g2i.e(20, 20, 17));
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setImageResource(R.drawable.menu_comments_arrow);
-        imageView.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
-        frameLayout.addView(imageView, g2i.e(20, 20, 17));
-        imageView.setPivotX(pm.M(10.27f));
-        imageView.setPivotY(pm.M(9.58f));
-    }
-
-    public final void a(boolean z, boolean z2) {
-        if (z2 && this.e == z) {
-            return;
-        }
-        this.e = z;
-        ImageView imageView = this.a;
-        if (z2) {
-            qp8.u(imageView.animate().rotation(z ? 0.0f : 180.0f), t43.h, 420L);
-        } else {
-            imageView.setRotation(z ? 0.0f : 180.0f);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ws7.d4, 31);
-        super.dispatchDraw(canvas);
-        float f = this.h;
-        wo woVar = this.b;
-        float i = woVar.i() * f;
-        float max = Math.max(pm.M(12.0f), woVar.c() + pm.M(6.0f));
-        canvas.save();
-        RectF rectF = pm.P;
-        rectF.set(getWidth() - max, 0.0f, getWidth(), pm.M(13.0f));
-        canvas.scale(i, i, rectF.centerX(), rectF.centerY());
-        rectF.inset(-pm.M(2.0f), -pm.M(2.0f));
-        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.d);
-        rectF.set(getWidth() - max, 0.0f, getWidth(), pm.M(13.0f));
-        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.c);
-        canvas.translate(((max - woVar.c()) / 2.0f) + rectF.left, pm.M(7.0f));
-        woVar.draw(canvas);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    public void setCount(int i) {
-        this.b.t(i <= 0 ? "" : rf6.E(i, ','), true, true);
-        if (this.f != i) {
-            ValueAnimator valueAnimator = this.n;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.n = null;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.n = ofFloat;
-            ofFloat.addUpdateListener(new ls1(this, (byte) 18));
-            this.n.addListener(new qf2((Object) this, (byte) 4));
-            c50.p(2.5f, this.n);
-            this.n.setDuration(200L);
-            this.n.start();
-            this.f = i;
-        }
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.b || super.verifyDrawable(drawable);
+        frameLayout.setClipChildren(false);
+        frameLayout.setClipToPadding(false);
+        uwa uwaVar = new uwa(context, 70, 0);
+        frameLayout.addView(uwaVar, f2i.c(-1.0f, -1));
+        bu4 bu4Var = new bu4(context, 1, 2);
+        rt4 rt4Var = bu4Var.b;
+        rt4Var.z = eve.Ok;
+        rt4Var.A = eve.Pk;
+        rt4Var.b();
+        bu4Var.setStarParticlesView(uwaVar);
+        frameLayout.addView(bu4Var, f2i.d(jq7.z2, 170.0f, 17, 0.0f, 32.0f, 0.0f, 24.0f));
+        bu4Var.setPaused(false);
+        linearLayout.addView(frameLayout, f2i.c(150.0f, -1));
+        TextView textView = new TextView(context);
+        sr2.s(textView, 1, 20.0f);
+        int i2 = eve.d5;
+        fwe.X(textView, i2, this.K0);
+        s98.o(textView, 17, null, 2131750783);
+        TextView i3 = dja.i(linearLayout, textView, f2i.t(-2, -2, 1, 0, 2, 0, 0), context);
+        i3.setTextSize(1, 14.0f);
+        fwe.X(i3, i2, this.K0);
+        s98.o(i3, 17, null, 2131750782);
+        linearLayout.addView(i3, f2i.t(-1, -2, 1, 16, 9, 16, 18));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        e61 e61Var = new e61(this.K0, context, true);
+        e61Var.i(md6.M0(2131750792, null), false, true);
+        e61Var.setOnClickListener(new af3(this, (byte) 11));
+        frameLayout2.addView(e61Var, f2i.d(-1, 48.0f, jq7.D1, 10.0f, 10.0f, 10.0f, 10.0f));
+        int i4 = this.v0;
+        frameLayout2.setPadding(i4, 0, i4, 0);
+        fwe.h(eve.b5, null, frameLayout2);
+        this.b.addView(frameLayout2, f2i.e(-1, -2, 87));
+        ((d74) this.S1).O(false);
     }
 }

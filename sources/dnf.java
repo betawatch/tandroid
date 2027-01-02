@@ -4,7 +4,7 @@ import android.graphics.Bitmap;
 import android.view.Surface;
 import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public interface dnf {
     void e();
@@ -25,15 +25,15 @@ public interface dnf {
 
     void l(long j);
 
-    void m(int i, int i2, qq4 qq4Var, List list, long j);
+    void m(int i, int i2, wo4 wo4Var, List list, long j);
 
-    void n(rfi rfiVar);
+    void n(kfi kfiVar);
 
-    boolean o(int i, Bitmap bitmap, vt2 vt2Var);
+    boolean o(int i, Bitmap bitmap, ys2 ys2Var);
 
     boolean p();
 
-    void q(xib xibVar);
+    void q(pdb pdbVar);
 
     void r(int i);
 

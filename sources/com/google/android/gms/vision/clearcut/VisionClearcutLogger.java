@@ -4,32 +4,32 @@ import android.content.Context;
 import android.util.Log;
 import java.io.IOException;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public class VisionClearcutLogger {
-    private final ij2 zza;
+    private final mi2 zza;
     private boolean zzb = true;
 
     public VisionClearcutLogger(Context context) {
-        this.zza = new ij2(context);
+        this.zza = new mi2(context);
     }
 
-    public final void zza(int i, jfh jfhVar) {
-        ayh ayhVar;
-        jfhVar.getClass();
+    public final void zza(int i, cfh cfhVar) {
+        txh txhVar;
+        cfhVar.getClass();
         try {
-            int h = jfhVar.h();
+            int h = cfhVar.h();
             byte[] bArr = new byte[h];
-            uwh uwhVar = new uwh(h, bArr);
-            o9i o9iVar = o9i.c;
-            o9iVar.getClass();
-            gai a = o9iVar.a(jfhVar.getClass());
-            kig kigVar = uwhVar.a;
-            if (kigVar == null) {
-                kigVar = new kig(uwhVar);
+            nwh nwhVar = new nwh(h, bArr);
+            i9i i9iVar = i9i.c;
+            i9iVar.getClass();
+            aai a = i9iVar.a(cfhVar.getClass());
+            cla claVar = nwhVar.a;
+            if (claVar == null) {
+                claVar = new cla(nwhVar);
             }
-            a.e(jfhVar, kigVar);
-            if (uwhVar.e() != 0) {
+            a.g(cfhVar, claVar);
+            if (nwhVar.e() != 0) {
                 throw new IllegalStateException("Did not write as much data as expected.");
             }
             if (i < 0 || i > 3) {
@@ -42,27 +42,27 @@ public class VisionClearcutLogger {
             }
             try {
                 if (this.zzb) {
-                    ij2 ij2Var = this.zza;
-                    ij2Var.getClass();
-                    zf0 zf0Var = new zf0(ij2Var, bArr);
-                    ((cqh) zf0Var.e).c = i;
-                    zf0Var.d();
+                    mi2 mi2Var = this.zza;
+                    mi2Var.getClass();
+                    yf0 yf0Var = new yf0(mi2Var, bArr);
+                    ((vph) yf0Var.e).c = i;
+                    yf0Var.d();
                     return;
                 }
-                ifh k = jfh.k();
+                bfh k = cfh.k();
                 try {
-                    ayh ayhVar2 = ayh.b;
-                    if (ayhVar2 == null) {
-                        synchronized (ayh.class) {
-                            ayhVar = ayh.b;
-                            if (ayhVar == null) {
-                                ayhVar = vzh.a();
-                                ayh.b = ayhVar;
+                    txh txhVar2 = txh.b;
+                    if (txhVar2 == null) {
+                        synchronized (txh.class) {
+                            txhVar = txh.b;
+                            if (txhVar == null) {
+                                txhVar = ozh.a();
+                                txh.b = txhVar;
                             }
                         }
-                        ayhVar2 = ayhVar;
+                        txhVar2 = txhVar;
                     }
-                    k.c(bArr, h, ayhVar2);
+                    k.c(bArr, h, txhVar2);
                     String obj = k.toString();
                     if (Log.isLoggable("Vision", 6)) {
                         Log.e("Vision", "Would have logged:\n" + obj);
@@ -71,11 +71,11 @@ public class VisionClearcutLogger {
                     a2i.a(e, "Parsing error", new Object[0]);
                 }
             } catch (Exception e2) {
-                rdh.a.a(e2);
+                kdh.a.a(e2);
                 a2i.a(e2, "Failed to log", new Object[0]);
             }
         } catch (IOException e3) {
-            String name = jfh.class.getName();
+            String name = cfh.class.getName();
             StringBuilder sb = new StringBuilder(name.length() + 72);
             sb.append("Serializing ");
             sb.append(name);

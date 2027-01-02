@@ -1,55 +1,25 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class tfd extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public String description;
-    public boolean effort_supported;
-    private int flags;
-    public long icon_emoji_id;
-    public String id;
-    public String name;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "agentModel";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.effort_supported = TLObject.hasFlag(readInt32, 4);
-        this.id = inputSerializedData.readString(z);
-        this.name = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.description = inputSerializedData.readString(z);
+public abstract class tfd extends TLObject {
+    /* JADX WARN: Multi-variable type inference failed */
+    public static tfd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        vfd vfdVar;
+        if (i == -1021538482) {
+            vfdVar = new vfd();
+        } else if (i != 2045480115) {
+            vfdVar = null;
+        } else {
+            ufd ufdVar = new ufd();
+            ufdVar.external_exceptions = new ArrayList<>();
+            ufdVar.inapp_exceptions = new ArrayList<>();
+            vfdVar = ufdVar;
         }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.icon_emoji_id = inputSerializedData.readInt64(z);
-        }
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-707511254);
-        int flag = TLObject.setFlag(this.flags, 4, this.effort_supported);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 1, this.description != null);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeString(this.id);
-        outputSerializedData.writeString(this.name);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.description);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt64(this.icon_emoji_id);
-        }
+        return (tfd) TLObject.TLdeserialize("account.WebBrowserSettings", vfdVar, inputSerializedData, i, z);
     }
 }

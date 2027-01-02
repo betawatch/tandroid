@@ -1,18 +1,28 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
 public abstract class q8i {
-    public static ow9 a(byte[] bArr, Parcelable.Creator creator) {
-        z6i.h(creator);
-        Parcel obtain = Parcel.obtain();
-        obtain.unmarshall(bArr, 0, bArr.length);
-        obtain.setDataPosition(0);
-        ow9 ow9Var = (ow9) creator.createFromParcel(obtain);
-        obtain.recycle();
-        return ow9Var;
+    public static void a(int i, int i2, int i3, int[] iArr) {
+        iArr[0] = 0;
+        if (i == 0) {
+            iArr[1] = i3 - i2;
+            iArr[2] = i2;
+        } else {
+            iArr[1] = 0;
+            iArr[2] = Math.round((i2 * jq7.A3) / 480.0f);
+        }
+    }
+
+    public static yad b(int i, int i2, int i3) {
+        yad yadVar = new yad();
+        qqc qqcVar = new qqc();
+        yadVar.rect = qqcVar;
+        qqcVar.x = i * 10;
+        qqcVar.y = i2 * 10;
+        int i4 = i3 * 10;
+        qqcVar.w = i4;
+        qqcVar.h = i4;
+        return yadVar;
     }
 }

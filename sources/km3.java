@@ -1,60 +1,121 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.res.Configuration;
+import android.content.res.Resources;
+import android.security.keystore.KeyGenParameterSpec;
+import java.io.File;
+import java.security.InvalidAlgorithmParameterException;
+import java.security.KeyPairGenerator;
+import java.util.Iterator;
+import java.util.Locale;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import org.telegram.messenger.a;
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class km3 extends AnimatorListenerAdapter {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class km3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rc9 b;
-    public final /* synthetic */ hh3 c;
-    public final /* synthetic */ kj3 d;
+    public final /* synthetic */ boolean b;
 
-    public /* synthetic */ km3(kj3 kj3Var, rc9 rc9Var, hh3 hh3Var, byte b) {
+    public /* synthetic */ km3(byte b, boolean z) {
         this.a = b;
-        this.d = kj3Var;
-        this.b = rc9Var;
-        this.c = hh3Var;
+        this.b = z;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        CountDownLatch e;
         byte b = this.a;
-        rc9 rc9Var = this.b;
-        kj3 kj3Var = this.d;
-        hh3 hh3Var = this.c;
+        KeyPairGenerator keyPairGenerator = null;
+        byte b2 = 2;
+        boolean z = this.b;
         switch (b) {
             case 0:
-                animator.removeAllListeners();
-                hh3Var.setClipProgress(0.0f);
-                hh3Var.setElevation(0.0f);
-                kj3Var.d(rc9Var);
-                kj3Var.x.remove(rc9Var);
-                kj3Var.A();
-                break;
+                if (DictationAsr.W()) {
+                    if (eo3.d() && (e = eo3.e()) != null) {
+                        try {
+                            e.await(20000L, TimeUnit.MILLISECONDS);
+                        } catch (InterruptedException unused) {
+                        }
+                    }
+                    c2d f = eo3.f(eo3.a(), "tinypar");
+                    if (f != null) {
+                        DictationAsr.D().mkdirs();
+                        if (eo3.c(f, new File(DictationAsr.D(), "tinypar.tpar"), z, null) > 0) {
+                            for (ym3 ym3Var : DictationAsr.k0()) {
+                                synchronized (ym3Var) {
+                                    DictationAsr.u0(ym3Var);
+                                }
+                            }
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                KeyPairGenerator keyPairGenerator2 = bxh.b;
+                if (keyPairGenerator2 == null) {
+                    try {
+                        keyPairGenerator2 = KeyPairGenerator.getInstance("RSA", "AndroidKeyStore");
+                        bxh.b = keyPairGenerator2;
+                    } catch (Exception e2) {
+                        xc4.g(e2, true);
+                    }
+                }
+                keyPairGenerator = keyPairGenerator2;
+                if (keyPairGenerator != null) {
+                    try {
+                        Locale locale = Locale.getDefault();
+                        Locale locale2 = Locale.ENGLISH;
+                        Locale.setDefault(locale2);
+                        Resources resources = a.b.getResources();
+                        Configuration configuration = resources.getConfiguration();
+                        configuration.setLocale(locale2);
+                        resources.updateConfiguration(configuration, resources.getDisplayMetrics());
+                        keyPairGenerator.initialize(new KeyGenParameterSpec.Builder("tmessages_passcode", 3).setDigests("SHA-256", "SHA-512").setEncryptionPaddings("OAEPPadding").setUserAuthenticationRequired(true).build());
+                        keyPairGenerator.generateKeyPair();
+                        Locale.setDefault(locale);
+                        Resources resources2 = a.b.getResources();
+                        Configuration configuration2 = resources2.getConfiguration();
+                        configuration2.setLocale(locale);
+                        resources2.updateConfiguration(configuration2, resources2.getDisplayMetrics());
+                        pm.h3(new km3(b2, z));
+                        return;
+                    } catch (InvalidAlgorithmParameterException e3) {
+                        xc4.g(e3, true);
+                        return;
+                    } catch (Exception e4) {
+                        if (e4.getClass().getName().equals("android.security.KeyStoreException")) {
+                            return;
+                        }
+                        xc4.g(e4, true);
+                        return;
+                    }
+                }
+                return;
+            case 2:
+                jq7.e().k(jq7.S1, Boolean.valueOf(z));
+                return;
+            case 3:
+                Iterator it = a3i.n.iterator();
+                while (it.hasNext()) {
+                    xjf xjfVar = (xjf) it.next();
+                    if (xjfVar != null) {
+                        xjfVar.a(Boolean.valueOf(z));
+                    }
+                }
+                return;
+            case 4:
+                OpusDred.lambda$loadDocument$9(z);
+                return;
             default:
-                animator.removeAllListeners();
-                hh3Var.setClipProgress(0.0f);
-                hh3Var.setElevation(0.0f);
-                kj3Var.d(rc9Var);
-                kj3Var.x.remove(rc9Var);
-                kj3Var.A();
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        byte b = this.a;
-        kj3 kj3Var = this.d;
-        switch (b) {
-            case 0:
-                kj3Var.y();
-                break;
-            default:
-                kj3Var.y();
-                break;
+                jq7.e().k(jq7.w4, Boolean.FALSE, Boolean.valueOf(z));
+                return;
         }
     }
 }

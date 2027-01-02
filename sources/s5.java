@@ -3,7 +3,7 @@
 import android.animation.ValueAnimator;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class s5 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -21,16 +21,16 @@ public final /* synthetic */ class s5 implements ValueAnimator.AnimatorUpdateLis
         a aVar = this.b;
         switch (b) {
             case 0:
-                jj9 jj9Var = aVar.i1;
-                if (jj9Var != null) {
-                    jj9Var.run();
+                vf9 vf9Var = aVar.i1;
+                if (vf9Var != null) {
+                    vf9Var.run();
                     break;
                 }
                 break;
             case 1:
-                jj9 jj9Var2 = aVar.i1;
-                if (jj9Var2 != null) {
-                    jj9Var2.run();
+                vf9 vf9Var2 = aVar.i1;
+                if (vf9Var2 != null) {
+                    vf9Var2.run();
                     break;
                 }
                 break;
@@ -45,9 +45,9 @@ public final /* synthetic */ class s5 implements ValueAnimator.AnimatorUpdateLis
                 if (aVar.T0 && (t6Var = aVar.I) != null) {
                     t6Var.setTranslationX(-pm.V1(pm.M(10.0f), pm.M(5.0f), aVar.s0));
                 }
-                jj9 jj9Var3 = aVar.i1;
-                if (jj9Var3 != null) {
-                    jj9Var3.run();
+                vf9 vf9Var3 = aVar.i1;
+                if (vf9Var3 != null) {
+                    vf9Var3.run();
                     break;
                 }
                 break;

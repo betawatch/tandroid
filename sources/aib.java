@@ -1,92 +1,64 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class aib extends View {
-    public static final /* synthetic */ int h = 0;
-    public String a;
-    public Drawable b;
-    public boolean c;
-    public int d;
-    public final un e;
-    public final /* synthetic */ bib f;
+public final class aib extends TLObject {
+    public boolean contacts;
+    public boolean exclude_selected;
+    public boolean existing_chats;
+    public int flags;
+    public boolean new_chats;
+    public boolean non_contacts;
+    public ArrayList<Long> users = new ArrayList<>();
+    public ArrayList<Long> exclude_users = new ArrayList<>();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public aib(bib bibVar, Context context) {
-        super(context);
-        this.f = bibVar;
-        this.d = 0;
-        this.e = new un(350L, this, new OvershootInterpolator(5.0f));
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "businessBotRecipients";
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float f = ((1.0f - this.e.f(false, isPressed() ? 1.0f : 0.0f)) * 0.2f) + 0.8f;
-        if (this.b != null) {
-            int width = getWidth() / 2;
-            int paddingTop = (getPaddingTop() + (getHeight() - getPaddingBottom())) / 2;
-            this.b.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-            canvas.scale(f, f, width, paddingTop);
-            Drawable drawable = this.b;
-            if (drawable instanceof en) {
-                ((en) drawable).p(System.currentTimeMillis());
-            }
-            this.b.draw(canvas);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.existing_chats = TLObject.hasFlag(readInt32, 1);
+        this.new_chats = TLObject.hasFlag(this.flags, 2);
+        this.contacts = TLObject.hasFlag(this.flags, 4);
+        this.non_contacts = TLObject.hasFlag(this.flags, 8);
+        this.exclude_selected = TLObject.hasFlag(this.flags, 32);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.users = Vector.deserializeLong(inputSerializedData, z);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.exclude_users = Vector.deserializeLong(inputSerializedData, z);
         }
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        Drawable drawable = this.b;
-        if (drawable instanceof en) {
-            ((en) drawable).b(this);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1198722189);
+        int flag = TLObject.setFlag(this.flags, 1, this.existing_chats);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.new_chats);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.contacts);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 8, this.non_contacts);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 32, this.exclude_selected);
+        this.flags = flag5;
+        outputSerializedData.writeInt32(flag5);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            Vector.serializeLong(outputSerializedData, this.users);
         }
-        this.c = true;
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        Drawable drawable = this.b;
-        if (drawable instanceof en) {
-            ((en) drawable).o(this);
+        if (TLObject.hasFlag(this.flags, 64)) {
+            Vector.serializeLong(outputSerializedData, this.exclude_users);
         }
-        this.c = false;
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setPadding(pm.M(3.0f), pm.M((this.d == 0 ? 0.0f : 6.66f) + 3.0f), pm.M(3.0f), pm.M((this.d != 0 ? 0.0f : 6.66f) + 3.0f));
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(pm.M(44.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(52.0f), TLObject.FLAG_30));
-    }
-
-    public void setDirection(int i) {
-        this.d = i;
-        invalidate();
-    }
-
-    public void setImageDrawable(Drawable drawable) {
-        Drawable drawable2 = this.b;
-        if (drawable2 instanceof en) {
-            ((en) drawable2).o(this);
-        }
-        this.b = drawable;
-        if ((drawable instanceof en) && this.c) {
-            ((en) drawable).b(this);
-        }
-    }
-
-    @Override // android.view.View
-    public void setPressed(boolean z) {
-        super.setPressed(z);
-        invalidate();
     }
 }

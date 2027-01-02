@@ -1,15 +1,40 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class vb4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dc4 b;
+    public final /* synthetic */ int c;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class vb4 {
-    public final tq5 a;
-    public final TLRPC.PhotoSize b;
+    public /* synthetic */ vb4(dc4 dc4Var, int i, byte b) {
+        this.a = b;
+        this.b = dc4Var;
+        this.c = i;
+    }
 
-    public vb4(tq5 tq5Var, TLRPC.PhotoSize photoSize) {
-        this.a = tq5Var;
-        this.b = photoSize;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        dc4 dc4Var = this.b;
+        switch (b) {
+            case 0:
+                qc4 qc4Var = dc4Var.f0;
+                if (qc4Var != null) {
+                    qc4Var.b(dc4Var, i);
+                }
+                dc4Var.i();
+                break;
+            case 1:
+                dc4Var.C0.add(Integer.valueOf(i));
+                break;
+            case 2:
+                dc4Var.C0.remove(Integer.valueOf(i));
+                break;
+            default:
+                dc4Var.C0.remove(Integer.valueOf(i));
+                break;
+        }
     }
 }

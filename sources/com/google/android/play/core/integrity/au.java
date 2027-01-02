@@ -1,17 +1,17 @@
 package com.google.android.play.core.integrity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class au implements ldg {
-    private final pdg a;
-    private final pdg b;
+public final class au implements hdg {
+    private final ldg a;
+    private final ldg b;
 
-    public au(pdg pdgVar, pdg pdgVar2) {
-        this.a = pdgVar;
-        this.b = pdgVar2;
+    public au(ldg ldgVar, ldg ldgVar2) {
+        this.a = ldgVar;
+        this.b = ldgVar2;
     }
 
-    @Override // pdg
+    @Override // ldg
     /* renamed from: b, reason: merged with bridge method [inline-methods] */
     public final at a() {
         return new at(this.a, this.b);

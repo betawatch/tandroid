@@ -6,7 +6,7 @@ import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class ba extends Drawable {
     public final /* synthetic */ byte a;
@@ -19,7 +19,7 @@ public final class ba extends Drawable {
             case 3:
                 break;
             default:
-                this.b = ws7.d4;
+                this.b = jq7.d4;
                 break;
         }
     }
@@ -31,13 +31,13 @@ public final class ba extends Drawable {
             case 1:
                 break;
             case 2:
-                id8 id8Var = (id8) this.c;
-                Drawable drawable = ave.L4;
+                qa8 qa8Var = (qa8) this.c;
+                Drawable drawable = eve.L4;
                 Rect bounds = getBounds();
                 int intrinsicWidth = drawable.getIntrinsicWidth();
                 if (intrinsicWidth > 0 && !bounds.isEmpty()) {
                     float f = intrinsicWidth;
-                    float min = Math.min(1.0f, ((bounds.width() * 0.4f) * id8Var.e0) / f) / id8Var.e0;
+                    float min = Math.min(1.0f, ((bounds.width() * 0.4f) * qa8Var.e0) / f) / qa8Var.e0;
                     int i = intrinsicWidth / 2;
                     int centerX = bounds.centerX() - i;
                     int centerY = bounds.centerY() - i;
@@ -121,7 +121,7 @@ public final class ba extends Drawable {
             case 1:
                 if (this.b != i) {
                     this.b = i;
-                    ((jz) this.c).run();
+                    ((iz) this.c).run();
                     break;
                 }
                 break;
@@ -143,16 +143,16 @@ public final class ba extends Drawable {
         }
     }
 
-    public ba(id8 id8Var) {
+    public ba(qa8 qa8Var) {
         this.a = (byte) 2;
-        this.c = id8Var;
-        this.b = ws7.d4;
+        this.c = qa8Var;
+        this.b = jq7.d4;
     }
 
-    public ba(jz jzVar) {
+    public ba(iz izVar) {
         this.a = (byte) 1;
-        this.b = ws7.d4;
-        this.c = jzVar;
+        this.b = jq7.d4;
+        this.c = izVar;
     }
 
     private final void a(Canvas canvas) {

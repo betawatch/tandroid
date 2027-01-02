@@ -1,41 +1,35 @@
 // default package
 
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.util.Arrays;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Build;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class bth implements Comparable {
-    public static int c(byte b) {
-        return (b >> 5) & 7;
-    }
+public abstract class bth {
+    public static Boolean a;
+    public static Boolean b;
+    public static Boolean c;
+    public static Boolean d;
 
-    public static bth d(byte... bArr) {
-        bArr.getClass();
-        qth qthVar = new qth(new ByteArrayInputStream(Arrays.copyOf(bArr, bArr.length)));
-        try {
-            return gli.a(qthVar);
-        } finally {
-            try {
-                qthVar.close();
-            } catch (IOException unused) {
-            }
+    public static boolean a(Context context) {
+        PackageManager packageManager = context.getPackageManager();
+        Boolean bool = a;
+        if (bool == null) {
+            bool = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
+            a = bool;
         }
-    }
-
-    public int a() {
-        return 0;
-    }
-
-    public final bth b(Class cls) {
-        if (cls.isInstance(this)) {
-            return (bth) cls.cast(this);
+        if (bool.booleanValue() && Build.VERSION.SDK_INT < 24) {
+            return true;
         }
-        throw new rsh(zo6.p("Expected a ", cls.getName(), " value, but got ", getClass().getName()));
-    }
-
-    public int zza() {
-        return c(Byte.MIN_VALUE);
+        Boolean bool2 = b;
+        if (bool2 == null) {
+            bool2 = Boolean.valueOf(context.getPackageManager().hasSystemFeature("cn.google"));
+            b = bool2;
+        }
+        if (bool2.booleanValue()) {
+            return !x6i.a() || Build.VERSION.SDK_INT >= 30;
+        }
+        return false;
     }
 }

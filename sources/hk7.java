@@ -1,43 +1,39 @@
 // default package
 
-import android.util.Log;
-import java.util.concurrent.CancellationException;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.FutureTask;
-import java.util.concurrent.atomic.AtomicBoolean;
+import android.content.Context;
+import androidx.media3.effect.SingleInputVideoGraph$Factory;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class hk7 extends FutureTask {
-    public final /* synthetic */ vy a;
+public final class hk7 implements bnf {
+    public final /* synthetic */ byte a;
+    public final rmf b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hk7(vy vyVar, gk7 gk7Var) {
-        super(gk7Var);
-        this.a = vyVar;
+    public hk7() {
+        this.a = (byte) 1;
+        this.b = new li8();
     }
 
-    @Override // java.util.concurrent.FutureTask
-    public final void done() {
-        vy vyVar = this.a;
-        AtomicBoolean atomicBoolean = vyVar.d;
-        try {
-            Object obj = get();
-            if (atomicBoolean.get()) {
-                return;
-            }
-            vyVar.b(obj);
-        } catch (InterruptedException e) {
-            Log.w("AsyncTask", e);
-        } catch (CancellationException unused) {
-            if (atomicBoolean.get()) {
-                return;
-            }
-            vyVar.b(null);
-        } catch (ExecutionException e2) {
-            v8f.h("An error occurred while executing doInBackground()", e2.getCause());
-        } catch (Throwable th) {
-            v8f.h("An error occurred while executing doInBackground()", th);
+    @Override // bnf
+    public final dnf a(Context context, nl2 nl2Var, cnf cnfVar, Executor executor, long j, boolean z) {
+        byte b = this.a;
+        rmf rmfVar = this.b;
+        switch (b) {
+            case 0:
+                return new ik7(context, (ae3) rmfVar, nl2Var, cnfVar, executor, z);
+            default:
+                try {
+                    return ((bnf) SingleInputVideoGraph$Factory.class.getConstructor(rmf.class).newInstance((li8) rmfVar)).a(context, nl2Var, cnfVar, executor, j, z);
+                } catch (Exception e) {
+                    d7a.q(e);
+                    return null;
+                }
         }
+    }
+
+    public hk7(ae3 ae3Var) {
+        this.a = (byte) 0;
+        this.b = ae3Var;
     }
 }

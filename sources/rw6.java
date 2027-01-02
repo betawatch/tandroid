@@ -1,105 +1,122 @@
 // default package
 
-import android.os.Bundle;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.io.IOException;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class rw6 {
-    public static final rw6 f = new rw6(new qw6());
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public final long a;
-    public final long b;
-    public final long c;
-    public final float d;
-    public final float e;
+public final class rw6 extends d89 {
+    public final ArrayList c = new ArrayList();
+    public final LayoutInflater d;
+    public final Drawable e;
+    public final Drawable f;
+    public final Drawable h;
+    public final Drawable n;
+    public final /* synthetic */ sw6 r;
 
-    static {
-        String str = pjf.a;
-        g = "0";
-        h = "1";
-        i = "2";
-        j = "3";
-        k = "4";
+    public rw6(sw6 sw6Var) {
+        this.r = sw6Var;
+        Context context = sw6Var.n;
+        this.d = LayoutInflater.from(context);
+        this.e = z3i.d(context, R.attr.mediaRouteDefaultIconDrawable);
+        this.f = z3i.d(context, R.attr.mediaRouteTvIconDrawable);
+        this.h = z3i.d(context, R.attr.mediaRouteSpeakerIconDrawable);
+        this.n = z3i.d(context, R.attr.mediaRouteSpeakerGroupIconDrawable);
+        D();
     }
 
-    public rw6(qw6 qw6Var) {
-        long j2 = qw6Var.a;
-        long j3 = qw6Var.b;
-        long j4 = qw6Var.c;
-        float f2 = qw6Var.d;
-        float f3 = qw6Var.e;
-        this.a = j2;
-        this.b = j3;
-        this.c = j4;
-        this.d = f2;
-        this.e = f3;
+    public final void D() {
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        sw6 sw6Var = this.r;
+        arrayList.add(new pw6(sw6Var.n.getString(R.string.mr_chooser_title)));
+        ArrayList arrayList2 = sw6Var.s;
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            arrayList.add(new pw6((qx6) obj));
+        }
+        f();
     }
 
-    public final qw6 a() {
-        qw6 qw6Var = new qw6();
-        qw6Var.a = this.a;
-        qw6Var.b = this.b;
-        qw6Var.c = this.c;
-        qw6Var.d = this.d;
-        qw6Var.e = this.e;
-        return qw6Var;
+    @Override // d89
+    public final int b() {
+        return this.c.size();
     }
 
-    public final Bundle b() {
-        Bundle bundle = new Bundle();
-        rw6 rw6Var = f;
-        long j2 = rw6Var.a;
-        long j3 = this.a;
-        if (j3 != j2) {
-            bundle.putLong(g, j3);
-        }
-        long j4 = rw6Var.b;
-        long j5 = this.b;
-        if (j5 != j4) {
-            bundle.putLong(h, j5);
-        }
-        long j6 = rw6Var.c;
-        long j7 = this.c;
-        if (j7 != j6) {
-            bundle.putLong(i, j7);
-        }
-        float f2 = rw6Var.d;
-        float f3 = this.d;
-        if (f3 != f2) {
-            bundle.putFloat(j, f3);
-        }
-        float f4 = rw6Var.e;
-        float f5 = this.e;
-        if (f5 != f4) {
-            bundle.putFloat(k, f5);
-        }
-        return bundle;
+    @Override // d89
+    public final int d(int i) {
+        return ((pw6) this.c.get(i)).b;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x0054, code lost:
+    
+        if (r1 != null) goto L25;
+     */
+    @Override // d89
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(z89 z89Var, int i) {
+        Drawable createFromStream;
+        int d = d(i);
+        pw6 pw6Var = (pw6) this.c.get(i);
+        if (d == 1) {
+            ((ow6) z89Var).v.setText(pw6Var.a.toString());
+            return;
         }
-        if (!(obj instanceof rw6)) {
-            return false;
+        byte b = 2;
+        if (d != 2) {
+            Log.w("RecyclerAdapter", "Cannot bind item to ViewHolder because of wrong view type");
+            return;
         }
-        rw6 rw6Var = (rw6) obj;
-        return this.a == rw6Var.a && this.b == rw6Var.b && this.c == rw6Var.c && this.d == rw6Var.d && this.e == rw6Var.e;
+        qw6 qw6Var = (qw6) z89Var;
+        qx6 qx6Var = (qx6) pw6Var.a;
+        View view = qw6Var.v;
+        view.setVisibility(0);
+        qw6Var.x.setVisibility(4);
+        view.setOnClickListener(new yc3(qw6Var, qx6Var, b));
+        qw6Var.y.setText(qx6Var.d);
+        ImageView imageView = qw6Var.w;
+        rw6 rw6Var = qw6Var.z;
+        Uri uri = qx6Var.f;
+        if (uri != null) {
+            try {
+                createFromStream = Drawable.createFromStream(rw6Var.r.n.getContentResolver().openInputStream(uri), null);
+            } catch (IOException e) {
+                Log.w("RecyclerAdapter", "Failed to load " + uri, e);
+            }
+        }
+        int i2 = qx6Var.n;
+        createFromStream = i2 != 1 ? i2 != 2 ? qx6Var.e() ? rw6Var.n : rw6Var.e : rw6Var.h : rw6Var.f;
+        imageView.setImageDrawable(createFromStream);
     }
 
-    public final int hashCode() {
-        long j2 = this.a;
-        long j3 = this.b;
-        int i2 = ((((int) (j2 ^ (j2 >>> 32))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31;
-        long j4 = this.c;
-        int i3 = (i2 + ((int) (j4 ^ (j4 >>> 32)))) * 31;
-        float f2 = this.d;
-        int floatToIntBits = (i3 + (f2 != 0.0f ? Float.floatToIntBits(f2) : 0)) * 31;
-        float f3 = this.e;
-        return floatToIntBits + (f3 != 0.0f ? Float.floatToIntBits(f3) : 0);
+    @Override // d89
+    public final z89 x(ViewGroup viewGroup, int i) {
+        LayoutInflater layoutInflater = this.d;
+        if (i != 1) {
+            if (i == 2) {
+                return new qw6(this, layoutInflater.inflate(R.layout.mr_picker_route_item, viewGroup, false));
+            }
+            fce.a();
+            return null;
+        }
+        View inflate = layoutInflater.inflate(R.layout.mr_picker_header_item, viewGroup, false);
+        ow6 ow6Var = new ow6(inflate);
+        ow6Var.v = (TextView) inflate.findViewById(R.id.mr_picker_header_name);
+        return ow6Var;
     }
 }

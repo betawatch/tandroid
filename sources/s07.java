@@ -1,73 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.media.session.MediaSession;
-import android.os.Handler;
-import android.os.RemoteCallbackList;
-import android.support.v4.media.MediaMetadataCompat;
-import android.support.v4.media.session.MediaSessionCompat$Token;
-import android.support.v4.media.session.PlaybackStateCompat;
-import android.support.v4.media.session.d;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public class s07 {
-    public final MediaSession a;
-    public final d b;
-    public final MediaSessionCompat$Token c;
-    public final Object d = new Object();
-    public final RemoteCallbackList e = new RemoteCallbackList();
-    public PlaybackStateCompat f;
-    public ArrayList g;
-    public MediaMetadataCompat h;
-    public byte i;
-    public int j;
-    public r07 k;
-    public i27 l;
+public final /* synthetic */ class s07 implements x07, ct2 {
+    public final /* synthetic */ om2 a;
 
-    public s07(Context context, String str) {
-        MediaSession a = a(context, str);
-        this.a = a;
-        d dVar = new d(this);
-        this.b = dVar;
-        this.c = new MediaSessionCompat$Token(a.getSessionToken(), dVar);
-        a.setFlags(3);
+    public /* synthetic */ s07(om2 om2Var) {
+        this.a = om2Var;
     }
 
-    public MediaSession a(Context context, String str) {
-        return new MediaSession(context, str);
+    @Override // ct2
+    public final void accept(Object obj) {
+        this.a.e((ej8) obj);
     }
 
-    public final r07 b() {
-        r07 r07Var;
-        synchronized (this.d) {
-            r07Var = this.k;
-        }
-        return r07Var;
-    }
-
-    public i27 c() {
-        i27 i27Var;
-        synchronized (this.d) {
-            i27Var = this.l;
-        }
-        return i27Var;
-    }
-
-    public final void d(r07 r07Var, Handler handler) {
-        synchronized (this.d) {
-            this.k = r07Var;
-            this.a.setCallback(r07Var == null ? null : (q07) r07Var.e, handler);
-            if (r07Var != null) {
-                r07Var.c0(this, handler);
-            }
-        }
-    }
-
-    public void e(i27 i27Var) {
-        synchronized (this.d) {
-            this.l = i27Var;
-        }
+    @Override // x07
+    public final Object k(gz6 gz6Var, ey6 ey6Var, int i) {
+        Object obj = this.a.g;
+        obj.getClass();
+        qh7 qh7Var = gz6Var.e;
+        gz6Var.q(ey6Var);
+        qh7Var.getClass();
+        return fyh.c(new l9a(-6));
     }
 }

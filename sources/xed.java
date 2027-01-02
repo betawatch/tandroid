@@ -1,28 +1,26 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class xed extends wed {
-    public ArrayList<Long> ids;
+public final class xed extends ued {
+    public int until_date;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "account.savedMusicIds";
+        return "account.resetPasswordRequestedWait";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.ids = Vector.deserializeLong(inputSerializedData, z);
+        this.until_date = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1718786506);
-        Vector.serializeLong(outputSerializedData, this.ids);
+        outputSerializedData.writeInt32(-370148227);
+        outputSerializedData.writeInt32(this.until_date);
     }
 }

@@ -3,7 +3,7 @@ package com.google.android.recaptcha.internal;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class zzby {
     public static final /* synthetic */ int zza = 0;
@@ -14,7 +14,7 @@ public final class zzby {
     /* JADX INFO: Access modifiers changed from: private */
     public static final Map zzf() {
         Map map = zzc;
-        LinkedHashMap linkedHashMap = new LinkedHashMap(bp6.b(map.size()));
+        LinkedHashMap linkedHashMap = new LinkedHashMap(vm6.b(map.size()));
         for (Map.Entry entry : map.entrySet()) {
             linkedHashMap.put(entry.getKey(), ((zzbz) entry.getValue()).zzb());
         }

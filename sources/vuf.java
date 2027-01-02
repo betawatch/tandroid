@@ -1,34 +1,33 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vuf implements Runnable {
+public final /* synthetic */ class vuf implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ TLObject b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ Runnable e;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ hg7 c;
 
-    public /* synthetic */ vuf(TLObject tLObject, ArrayList arrayList, ArrayList arrayList2, Runnable runnable, byte b) {
+    public /* synthetic */ vuf(VoIPService voIPService, hg7 hg7Var, byte b) {
         this.a = b;
-        this.b = tLObject;
-        this.c = arrayList;
-        this.d = arrayList2;
-        this.e = runnable;
+        this.b = voIPService;
+        this.c = hg7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, bvb bvbVar) {
+        byte b = this.a;
+        hg7 hg7Var = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
             case 0:
-                VoIPService.lambda$startConferenceGroupCall$51(this.b, this.c, this.d, this.e);
+                voIPService.lambda$startOutgoingCall$11(hg7Var, tLObject, bvbVar);
                 break;
             default:
-                VoIPService.lambda$startConferenceGroupCall$43(this.b, this.c, this.d, this.e);
+                voIPService.lambda$acceptIncomingCall$100(hg7Var, tLObject, bvbVar);
                 break;
         }
     }

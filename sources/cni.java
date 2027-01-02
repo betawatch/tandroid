@@ -1,42 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class cni extends asi {
-    private static final cni zzb;
-    private int zzd;
-    private pji zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-    private int zzi;
-    private long zzj;
-    private isi zzk = wti.d;
-
-    static {
-        cni cniVar = new cni();
-        zzb = cniVar;
-        asi.e(cni.class, cniVar);
+public abstract class cni {
+    public static void a(byte b, byte b2, byte b3, byte b4, char[] cArr, int i) {
+        if (!d(b2)) {
+            if ((((b2 + 112) + (b << 28)) >> 30) == 0 && !d(b3) && !d(b4)) {
+                int i2 = ((b & 7) << 18) | ((b2 & 63) << 12) | ((b3 & 63) << 6) | (b4 & 63);
+                cArr[i] = (char) ((i2 >>> 10) + 55232);
+                cArr[i + 1] = (char) ((i2 & 1023) + 56320);
+                return;
+            }
+        }
+        throw i2i.c();
     }
 
-    @Override // asi
-    public final Object h(int i, asi asiVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static void b(byte b, byte b2, byte b3, char[] cArr, int i) {
+        if (d(b2) || ((b == -32 && b2 < -96) || ((b == -19 && b2 >= -96) || d(b3)))) {
+            throw i2i.c();
         }
-        if (i2 == 2) {
-            return new xti(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0001\u0000\u0001ဉ\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004᠌\u0003\u0005᠌\u0004\u0006ဂ\u0005\u0007\u001b", new Object[]{"zzd", "zze", "zzf", rfi.w, "zzg", qci.x, "zzh", fk7.r, "zzi", yj2.n, "zzj", "zzk", pji.class});
+        cArr[i] = (char) (((b & 15) << 12) | ((b2 & 63) << 6) | (b3 & 63));
+    }
+
+    public static void c(byte b, byte b2, char[] cArr, int i) {
+        if (b < -62 || d(b2)) {
+            throw i2i.c();
         }
-        if (i2 == 3) {
-            return new cni();
-        }
-        if (i2 == 4) {
-            return new bmi(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        cArr[i] = (char) (((b & 31) << 6) | (b2 & 63));
+    }
+
+    public static boolean d(byte b) {
+        return b > -65;
     }
 }

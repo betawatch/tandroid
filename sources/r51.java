@@ -1,98 +1,120 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ShapeDrawable;
 import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class r51 extends FrameLayout {
-    public final kpa a;
-    public final ysa b;
-    public final kpa c;
-    public final wue d;
-    public boolean e;
-    public lnb f;
+public final class r51 {
+    public static volatile r51[] e = new r51[4];
+    public static final Object[] f = new Object[4];
+    public final int a;
+    public final ArrayList b = new ArrayList();
+    public boolean c = false;
+    public boolean d = false;
 
-    public r51(Context context, wue wueVar) {
-        super(context);
-        this.d = wueVar;
-        setWillNotDraw(false);
-        ImageView imageView = new ImageView(context);
-        imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        imageView.setImageResource(R.drawable.msg_limit_links);
-        imageView.setPadding(pm.M(9.0f), pm.M(9.0f), pm.M(9.0f), pm.M(9.0f));
-        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        int M = pm.M(36.0f);
-        int i = ave.xi;
-        ShapeDrawable I = ave.I(M, ave.v0(null, i, false));
-        xve M2 = bwe.M(i);
-        imageView.setBackground(I);
-        bwe.j(imageView, I, M2, null, null);
-        imageView.setOnClickListener(new j1(this, (byte) 28));
-        addView(imageView, g2i.i(36.0f, 36.0f, 8388627, 14.0f, 0.0f, 14.0f, 0.0f));
-        kpa kpaVar = new kpa(context);
-        this.a = kpaVar;
-        kpaVar.setTextSize(15);
-        bwe.W(kpaVar, ave.A6, null);
-        kpaVar.setGravity(rf6.a0 ? 5 : 3);
-        addView(kpaVar, g2i.i(-1.0f, 20.0f, 55, 64.0f, 10.0f, 14.0f, 0.0f));
-        kpa kpaVar2 = new kpa(context);
-        this.c = kpaVar2;
-        kpaVar2.setTextSize(14);
-        int i2 = ave.t6;
-        bwe.W(kpaVar2, i2, null);
-        kpaVar2.setGravity(rf6.a0 ? 3 : 5);
-        addView(kpaVar2, g2i.i(-1.0f, 18.0f, 55, 64.0f, 10.66f, 14.0f, 0.0f));
-        ysa ysaVar = new ysa(context);
-        this.b = ysaVar;
-        ysaVar.setTextSize(1, 13.0f);
-        ysaVar.setMaxLines(1);
-        ysaVar.setEllipsize(TextUtils.TruncateAt.END);
-        bwe.X(ysaVar, i2, wueVar);
-        ysaVar.setGravity(rf6.a0 ? 5 : 3);
-        ysaVar.r = false;
-        ysaVar.setUseAlphaForEmoji(false);
-        ws7.i(ysaVar);
-        addView(ysaVar, g2i.i(-1.0f, 20.0f, 87, 64.0f, 0.0f, 14.0f, 6.0f));
+    static {
+        for (int i = 0; i < 4; i++) {
+            f[i] = new Object();
+        }
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.e) {
-            Paint V0 = ave.V0(this.d);
-            if (V0 == null) {
-                V0 = ave.h0;
+    public r51(int i) {
+        this.a = i;
+    }
+
+    public static r51 d(int i) {
+        r51 r51Var;
+        r51 r51Var2 = e[i];
+        if (r51Var2 != null) {
+            return r51Var2;
+        }
+        synchronized (f[i]) {
+            r51Var = e[i];
+            if (r51Var == null) {
+                r51[] r51VarArr = e;
+                r51 r51Var3 = new r51(i);
+                r51VarArr[i] = r51Var3;
+                r51Var = r51Var3;
             }
-            canvas.drawRect(pm.M(rf6.a0 ? 0.0f : 64.0f), getMeasuredHeight() - 1, getWidth() - pm.M(rf6.a0 ? 64.0f : 0.0f), getMeasuredHeight(), V0);
+        }
+        return r51Var;
+    }
+
+    public final void a(n51 n51Var, String str) {
+        cib c = c(str);
+        if (c != null) {
+            ArrayList arrayList = this.b;
+            int indexOf = arrayList.indexOf(c);
+            arrayList.remove(c);
+            jq7.f(this.a).k(jq7.L1, new Object[0]);
+            byte b = 8;
+            d41.b0(n51Var).U(md6.M0(2131752658, null), true, new ce7(this, indexOf, c, b), new vv0(this, str, c, b)).j();
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        boolean z2 = rf6.a0;
-        kpa kpaVar = this.c;
-        kpa kpaVar2 = this.a;
-        if (z2) {
-            kpaVar2.setPadding(kpaVar.getTextWidth(), 0, 0, 0);
-        } else {
-            kpaVar2.setPadding(0, 0, kpaVar.getTextWidth(), 0);
+    public final void b(cib cibVar, dyb dybVar, tv1 tv1Var) {
+        lwd lwdVar = new lwd();
+        lwdVar.slug = cibVar.link;
+        if (!dybVar.entities.isEmpty()) {
+            dybVar.flags |= 1;
+        }
+        if (TextUtils.isEmpty(dybVar.title)) {
+            dybVar.title = null;
+        }
+        lwdVar.link = dybVar;
+        ConnectionsManager.getInstance(this.a).sendRequest(lwdVar, new to0((Object) this, (Object) cibVar, (Object) tv1Var, (byte) 9));
+    }
+
+    public final cib c(String str) {
+        cib cibVar;
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i >= arrayList.size()) {
+                return null;
+            }
+            cibVar = (cib) arrayList.get(i);
+            if (!TextUtils.equals(cibVar.link, str)) {
+                if (!TextUtils.equals(cibVar.link, "https://" + str)) {
+                    if (!TextUtils.equals(cibVar.link, "https://t.me/m/" + str)) {
+                        if (TextUtils.equals(cibVar.link, "tg://message?slug=" + str)) {
+                            break;
+                        }
+                        i++;
+                    } else {
+                        break;
+                    }
+                } else {
+                    break;
+                }
+            } else {
+                break;
+            }
+        }
+        return cibVar;
+    }
+
+    public final void e(boolean z, boolean z2) {
+        if (this.c) {
+            return;
+        }
+        if (!this.d || (z2 && !z)) {
+            this.c = true;
+            int i = this.a;
+            if (z) {
+                hg7 c0 = hg7.c0(i);
+                c0.a.b(new xa7((Object) this, (Object) c0, z2, (byte) 6));
+            } else {
+                ConnectionsManager.getInstance(i).sendRequest(new jwd((byte) 4), new p51(this, (byte) 0));
+            }
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(56.0f) + (this.e ? 1 : 0), TLObject.FLAG_30));
+    public final void f() {
+        ArrayList arrayList = new ArrayList(this.b);
+        hg7 c0 = hg7.c0(this.a);
+        c0.a.b(new q51(c0, arrayList, (byte) 0));
     }
 }

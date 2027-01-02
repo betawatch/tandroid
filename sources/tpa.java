@@ -1,64 +1,33 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class tpa extends ji0 {
-    public final int I;
-    public final qq4 J;
-    public long K;
-    public boolean L;
+public final /* synthetic */ class tpa implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bta b;
+    public final /* synthetic */ TwoStepVerificationActivity c;
+    public final /* synthetic */ boolean d;
 
-    public tpa(t73 t73Var, z73 z73Var, qq4 qq4Var, int i, Object obj, long j, long j2, long j3, int i2, qq4 qq4Var2) {
-        super(t73Var, z73Var, qq4Var, i, obj, j, j2, -9223372036854775807L, -9223372036854775807L, j3);
-        this.I = i2;
-        this.J = qq4Var2;
+    public /* synthetic */ tpa(bta btaVar, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, byte b) {
+        this.a = b;
+        this.b = btaVar;
+        this.c = twoStepVerificationActivity;
+        this.d = z;
     }
 
-    @Override // zd6
-    public final void a() {
-        w4b w4bVar = this.r;
-        e17 e17Var = this.y;
-        e17Var.getClass();
-        int i = 0;
-        for (yw9 yw9Var : (yw9[]) e17Var.c) {
-            if (yw9Var.I != 0) {
-                yw9Var.I = 0L;
-                yw9Var.C = true;
-            }
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, bvb bvbVar) {
+        switch (this.a) {
+            case 0:
+                pm.h3(new aqa(this.b, bvbVar, this.c, tLObject, this.d));
+                break;
+            default:
+                pm.h3(new aqa(this.b, tLObject, this.c, this.d, bvbVar));
+                break;
         }
-        m8f F = e17Var.F(this.I);
-        F.g(this.J);
-        try {
-            long open = w4bVar.open(this.b.b(this.K));
-            if (open != -1) {
-                open += this.K;
-            }
-            ec3 ec3Var = new ec3(w4bVar, this.K, open);
-            while (true) {
-                long j = this.K;
-                if (i == -1) {
-                    F.a(this.h, 1, (int) j, 0, null);
-                    fsh.a(w4bVar);
-                    this.L = true;
-                    return;
-                }
-                this.K = j + i;
-                i = F.f(ec3Var, ConnectionsManager.DEFAULT_DATACENTER_ID, true);
-            }
-        } catch (Throwable th) {
-            fsh.a(w4bVar);
-            throw th;
-        }
-    }
-
-    @Override // kq6
-    public final boolean d() {
-        return this.L;
-    }
-
-    @Override // zd6
-    public final void b() {
     }
 }

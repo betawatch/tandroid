@@ -1,160 +1,244 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.net.ConnectivityManager;
-import android.net.NetworkInfo;
-import android.os.Build;
-import android.telephony.TelephonyManager;
-import android.util.SparseArray;
-import java.net.MalformedURLException;
-import java.net.URL;
-import java.util.Calendar;
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.TimeZone;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ue1 implements kcf {
-    public final bn3 a;
-    public final ConnectivityManager b;
-    public final Context c;
-    public final URL d;
-    public final wj2 e;
-    public final wj2 f;
+public final class ue1 {
+    public final /* synthetic */ byte a;
+    public byte[] b;
+    public int c;
+    public int d;
+    public int e;
 
-    public ue1(Context context, wj2 wj2Var, wj2 wj2Var2) {
-        h06 h06Var = new h06();
-        e70 e70Var = e70.a;
-        h06Var.a(ui0.class, e70Var);
-        h06Var.a(v90.class, e70Var);
-        l70 l70Var = l70.a;
-        h06Var.a(ei6.class, l70Var);
-        h06Var.a(ac0.class, l70Var);
-        f70 f70Var = f70.a;
-        h06Var.a(oj2.class, f70Var);
-        h06Var.a(w90.class, f70Var);
-        d70 d70Var = d70.a;
-        h06Var.a(kl.class, d70Var);
-        h06Var.a(t90.class, d70Var);
-        k70 k70Var = k70.a;
-        h06Var.a(bi6.class, k70Var);
-        h06Var.a(zb0.class, k70Var);
-        g70 g70Var = g70.a;
-        h06Var.a(iq2.class, g70Var);
-        h06Var.a(x90.class, g70Var);
-        j70 j70Var = j70.a;
-        h06Var.a(s94.class, j70Var);
-        h06Var.a(sb0.class, j70Var);
-        i70 i70Var = i70.a;
-        h06Var.a(r94.class, i70Var);
-        h06Var.a(rb0.class, i70Var);
-        m70 m70Var = m70.a;
-        h06Var.a(bp7.class, m70Var);
-        h06Var.a(cc0.class, m70Var);
-        h70 h70Var = h70.a;
-        h06Var.a(s84.class, h70Var);
-        h06Var.a(qb0.class, h70Var);
-        h06Var.d = true;
-        this.a = new bn3((Object) h06Var, (byte) 14);
-        this.c = context;
-        this.b = (ConnectivityManager) context.getSystemService("connectivity");
-        this.d = b(y61.c);
-        this.e = wj2Var2;
-        this.f = wj2Var;
+    public ue1(int i, int i2) {
+        this.a = (byte) 0;
+        this.c = i;
+        this.d = i2;
+        this.b = new byte[(i2 << 1) - 1];
+        this.e = 0;
     }
 
-    public static URL b(String str) {
-        try {
-            return new URL(str);
-        } catch (MalformedURLException e) {
-            throw new IllegalArgumentException(c50.i("Invalid url: ", str), e);
+    public final void a() {
+        int i;
+        int i2 = this.c;
+        d7i.q(i2 >= 0 && (i2 < (i = this.e) || (i2 == i && this.d == 0)));
+    }
+
+    public final int b() {
+        return ((this.e - this.c) << 3) - this.d;
+    }
+
+    public final void c() {
+        if (this.d == 0) {
+            return;
+        }
+        this.d = 0;
+        this.c++;
+        a();
+    }
+
+    public final int d() {
+        d7i.q(this.d == 0);
+        return this.c;
+    }
+
+    public final boolean e() {
+        switch (this.a) {
+            case 1:
+                boolean z = (this.b[this.c] & (128 >> this.d)) != 0;
+                m();
+                return z;
+            default:
+                boolean z2 = (((this.b[this.d] & 255) >> this.e) & 1) == 1;
+                n(1);
+                return z2;
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x00a8, code lost:
-    
-        if (((zo7) zo7.a.get(r0)) != null) goto L21;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x00b0  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x010f  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final ob0 a(ob0 ob0Var) {
-        int type;
-        int subtype;
-        HashMap hashMap;
-        NetworkInfo activeNetworkInfo = this.b.getActiveNetworkInfo();
-        nb0 c = ob0Var.c();
-        int i = Build.VERSION.SDK_INT;
-        HashMap hashMap2 = (HashMap) c.h;
-        if (hashMap2 == null) {
-            une.b("Property \"autoMetadata\" has not been set");
-            return null;
+    public final int f(int i) {
+        switch (this.a) {
+            case 1:
+                if (i == 0) {
+                    return 0;
+                }
+                this.d += i;
+                int i2 = 0;
+                while (true) {
+                    int i3 = this.d;
+                    if (i3 <= 8) {
+                        byte[] bArr = this.b;
+                        int i4 = this.c;
+                        int i5 = (i2 | ((bArr[i4] & 255) >> (8 - i3))) & ((-1) >>> (32 - i));
+                        if (i3 == 8) {
+                            this.d = 0;
+                            this.c = i4 + 1;
+                        }
+                        a();
+                        return i5;
+                    }
+                    int i6 = i3 - 8;
+                    this.d = i6;
+                    byte[] bArr2 = this.b;
+                    int i7 = this.c;
+                    this.c = i7 + 1;
+                    i2 |= (bArr2[i7] & 255) << i6;
+                }
+            default:
+                int i8 = this.d;
+                int min = Math.min(i, 8 - this.e);
+                byte[] bArr3 = this.b;
+                int i9 = i8 + 1;
+                int i10 = ((bArr3[i8] & 255) >> this.e) & (jq7.d4 >> (8 - min));
+                while (min < i) {
+                    i10 |= (bArr3[i9] & 255) << min;
+                    min += 8;
+                    i9++;
+                }
+                int i11 = i10 & ((-1) >>> (32 - i));
+                n(i);
+                return i11;
         }
-        hashMap2.put("sdk-version", String.valueOf(i));
-        c.a("model", Build.MODEL);
-        c.a("hardware", Build.HARDWARE);
-        c.a("device", Build.DEVICE);
-        c.a("product", Build.PRODUCT);
-        c.a("os-uild", Build.ID);
-        c.a("manufacturer", Build.MANUFACTURER);
-        c.a("fingerprint", Build.FINGERPRINT);
-        Calendar.getInstance();
-        long offset = TimeZone.getDefault().getOffset(Calendar.getInstance().getTimeInMillis()) / 1000;
-        HashMap hashMap3 = (HashMap) c.h;
-        if (hashMap3 == null) {
-            une.b("Property \"autoMetadata\" has not been set");
-            return null;
+    }
+
+    public final void g(int i, byte[] bArr) {
+        int i2 = i >> 3;
+        for (int i3 = 0; i3 < i2; i3++) {
+            byte[] bArr2 = this.b;
+            int i4 = this.c;
+            int i5 = i4 + 1;
+            this.c = i5;
+            byte b = bArr2[i4];
+            int i6 = this.d;
+            byte b2 = (byte) (b << i6);
+            bArr[i3] = b2;
+            bArr[i3] = (byte) (b2 | ((bArr2[i5] & 255) >> (8 - i6)));
         }
-        hashMap3.put("tz-offset", String.valueOf(offset));
-        int i2 = -1;
-        if (activeNetworkInfo == null) {
-            SparseArray sparseArray = ap7.a;
-            type = -1;
-        } else {
-            type = activeNetworkInfo.getType();
+        int i7 = i & 7;
+        if (i7 == 0) {
+            return;
         }
-        HashMap hashMap4 = (HashMap) c.h;
-        if (hashMap4 == null) {
-            une.b("Property \"autoMetadata\" has not been set");
-            return null;
+        byte b3 = (byte) (bArr[i2] & (jq7.d4 >> i7));
+        bArr[i2] = b3;
+        int i8 = this.d;
+        if (i8 + i7 > 8) {
+            byte[] bArr3 = this.b;
+            int i9 = this.c;
+            this.c = i9 + 1;
+            bArr[i2] = (byte) (b3 | ((bArr3[i9] & 255) << i8));
+            i8 -= 8;
+            this.d = i8;
         }
-        hashMap4.put("net-type", String.valueOf(type));
-        if (activeNetworkInfo != null) {
-            subtype = activeNetworkInfo.getSubtype();
-            if (subtype == -1) {
-                SparseArray sparseArray2 = zo7.a;
-                subtype = 100;
-            }
-            hashMap = (HashMap) c.h;
-            if (hashMap != null) {
-                une.b("Property \"autoMetadata\" has not been set");
-                return null;
-            }
-            hashMap.put("mobile-subtype", String.valueOf(subtype));
-            c.a("country", Locale.getDefault().getCountry());
-            c.a("locale", Locale.getDefault().getLanguage());
-            Context context = this.c;
-            String simOperator = ((TelephonyManager) context.getSystemService("phone")).getSimOperator();
-            if (simOperator == null) {
-                simOperator = "";
-            }
-            c.a("mcc_mnc", simOperator);
-            try {
-                i2 = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
-            } catch (PackageManager.NameNotFoundException e) {
-                b3i.b("CctTransportBackend", "Unable to find version code for package", e);
-            }
-            c.a("application_build", Integer.toString(i2));
-            return c.b();
+        int i10 = i8 + i7;
+        this.d = i10;
+        byte[] bArr4 = this.b;
+        int i11 = this.c;
+        bArr[i2] = (byte) (bArr[i2] | ((byte) (((bArr4[i11] & 255) >> (8 - i10)) << (8 - i7))));
+        if (i10 == 8) {
+            this.d = 0;
+            this.c = i11 + 1;
         }
-        SparseArray sparseArray3 = zo7.a;
-        subtype = 0;
-        hashMap = (HashMap) c.h;
-        if (hashMap != null) {
+        a();
+    }
+
+    public final long h(int i) {
+        if (i <= 32) {
+            int f = f(i);
+            String str = ojf.a;
+            return f & 4294967295L;
         }
+        int f2 = f(i - 32);
+        int f3 = f(32);
+        String str2 = ojf.a;
+        return ((f2 & 4294967295L) << 32) | (f3 & 4294967295L);
+    }
+
+    public final void i(int i, byte[] bArr) {
+        d7i.q(this.d == 0);
+        System.arraycopy(this.b, this.c, bArr, 0, i);
+        this.c += i;
+        a();
+    }
+
+    public final void j(int i, byte[] bArr) {
+        this.b = bArr;
+        this.c = 0;
+        this.d = 0;
+        this.e = i;
+    }
+
+    public final void k(r18 r18Var) {
+        j(r18Var.c, r18Var.a);
+        l(r18Var.b << 3);
+    }
+
+    public final void l(int i) {
+        int i2 = i / 8;
+        this.c = i2;
+        this.d = i - (i2 << 3);
+        a();
+    }
+
+    public final void m() {
+        int i = this.d + 1;
+        this.d = i;
+        if (i == 8) {
+            this.d = 0;
+            this.c++;
+        }
+        a();
+    }
+
+    public final void n(int i) {
+        int i2;
+        switch (this.a) {
+            case 1:
+                int i3 = i / 8;
+                int i4 = this.c + i3;
+                this.c = i4;
+                int i5 = (i - (i3 << 3)) + this.d;
+                this.d = i5;
+                if (i5 > 7) {
+                    this.c = i4 + 1;
+                    this.d = i5 - 8;
+                }
+                a();
+                break;
+            default:
+                int i6 = i / 8;
+                int i7 = this.d + i6;
+                this.d = i7;
+                int i8 = (i - (i6 << 3)) + this.e;
+                this.e = i8;
+                if (i8 > 7) {
+                    i7++;
+                    this.d = i7;
+                    i8 -= 8;
+                    this.e = i8;
+                }
+                d7i.q(i7 >= 0 && (i7 < (i2 = this.c) || (i7 == i2 && i8 == 0)));
+                break;
+        }
+    }
+
+    public final void o(int i) {
+        d7i.q(this.d == 0);
+        this.c += i;
+        a();
+    }
+
+    public ue1(byte[] bArr) {
+        this.a = (byte) 2;
+        this.b = bArr;
+        this.c = bArr.length;
+    }
+
+    public ue1(int i, byte[] bArr) {
+        this.a = (byte) 1;
+        this.b = bArr;
+        this.e = i;
+    }
+
+    public ue1() {
+        this.a = (byte) 1;
+        this.b = ojf.b;
     }
 }

@@ -1,26 +1,32 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnum;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class yvc extends qvc {
-    public fwc stargift;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public enum yvc implements TLEnum {
+    a(1386872376),
+    b(49415304),
+    c(199010177),
+    d(1682022436),
+    e(-2102227530),
+    f(924559884);
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "shareThemeGift";
+    public final int constructor;
+
+    yvc(int i) {
+        this.constructor = i;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.stargift = fwc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    @Override // org.telegram.tgnet.TLEnum
+    public final /* synthetic */ boolean is(TLObject tLObject) {
+        return dja.b(this, tLObject);
     }
 
-    @Override // org.telegram.tgnet.TLObject
+    @Override // org.telegram.tgnet.TLEnum
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-336796051);
-        this.stargift.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

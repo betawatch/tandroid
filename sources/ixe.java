@@ -1,95 +1,144 @@
 // default package
 
-import android.content.Context;
-import android.graphics.BlendMode;
-import android.graphics.Paint;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.os.Build;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.Components.RadialProgress2;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Shader;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ixe extends qb9 {
-    public final Context c;
-    public final /* synthetic */ kxe d;
+public final class ixe extends vf0 {
+    public Drawable K;
+    public final boolean L;
+    public float M;
+    public float N;
+    public final /* synthetic */ oxe O;
 
-    public ixe(kxe kxeVar, Context context) {
-        this.d = kxeVar;
-        this.c = context;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ixe(oxe oxeVar, Activity activity) {
+        super(activity);
+        this.O = oxeVar;
+        this.L = true;
     }
 
-    @Override // qb9
-    public final boolean D(rc9 rc9Var) {
-        return false;
+    @Override // android.view.View
+    public Drawable getBackground() {
+        return this.K;
     }
 
-    @Override // vb9
-    public final int b() {
-        ArrayList arrayList = this.d.Z0;
-        if (arrayList != null) {
-            return arrayList.size();
-        }
-        return 0;
-    }
-
-    @Override // vb9
-    public final int d(int i) {
-        return 0;
-    }
-
-    @Override // vb9
-    public final void t(rc9 rc9Var, int i) {
-        BlendMode blendMode;
-        m78 m78Var = (m78) rc9Var.a;
-        kxe kxeVar = this.d;
-        m78Var.setPattern((mbd) kxeVar.Z0.get(i));
-        m78Var.getImageReceiver().r1 = new PorterDuffColorFilter(kxeVar.o1, kxeVar.x1);
-        if (Build.VERSION.SDK_INT >= 29) {
-            int i2 = 0;
-            if (kxeVar.b == 1) {
-                int C0 = ave.C0(ave.Ae);
-                long j = kxeVar.w.l;
-                int i3 = (int) j;
-                if (i3 != 0) {
-                    i2 = i3;
-                } else if (j == 0) {
-                    i2 = C0;
+    @Override // vf0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        this.M = 0.0f;
+        this.N = 0.0f;
+        boolean z = this.L;
+        oxe oxeVar = this.O;
+        if (z) {
+            Drawable drawable = this.K;
+            if ((drawable instanceof ColorDrawable) || (drawable instanceof GradientDrawable) || (drawable instanceof gi7)) {
+                drawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+                this.K.draw(canvas);
+            } else if (drawable instanceof BitmapDrawable) {
+                if (((BitmapDrawable) drawable).getTileModeX() == Shader.TileMode.REPEAT) {
+                    canvas.save();
+                    float f = 2.0f / pm.p;
+                    canvas.scale(f, f);
+                    this.K.setBounds(0, 0, (int) Math.ceil(getMeasuredWidth() / f), (int) Math.ceil(getMeasuredHeight() / f));
+                    this.K.draw(canvas);
+                    canvas.restore();
+                } else {
+                    int measuredHeight = getMeasuredHeight();
+                    float max = Math.max(getMeasuredWidth() / this.K.getIntrinsicWidth(), measuredHeight / this.K.getIntrinsicHeight());
+                    int ceil = (int) Math.ceil(this.K.getIntrinsicWidth() * max * oxeVar.D1);
+                    int ceil2 = (int) Math.ceil(this.K.getIntrinsicHeight() * max * oxeVar.D1);
+                    int measuredWidth = (getMeasuredWidth() - ceil) / 2;
+                    int i = (measuredHeight - ceil2) / 2;
+                    this.N = i;
+                    this.K.setBounds(measuredWidth, i, ceil + measuredWidth, ceil2 + i);
+                    this.K.draw(canvas);
                 }
-            } else if (kxeVar.G1 instanceof g5g) {
-                i2 = kxeVar.h1;
             }
-            if (i2 == 0 || kxeVar.q1 < 0.0f) {
-                m78Var.getImageReceiver().O(null);
-                return;
+        }
+        if (oxeVar.f2) {
+            if (!oxeVar.c.isFinished() && oxeVar.c.computeScrollOffset()) {
+                if (oxeVar.c.getStartX() < oxeVar.b2 && oxeVar.c.getStartX() > 0) {
+                    oxeVar.c2 = oxeVar.c.getCurrX();
+                }
+                oxeVar.f1();
+                invalidate();
             }
-            ImageReceiver imageReceiver = kxeVar.C0.getImageReceiver();
-            blendMode = BlendMode.SOFT_LIGHT;
-            imageReceiver.O(blendMode);
+            canvas.save();
+            float f2 = -oxeVar.c2;
+            this.M = f2;
+            canvas.translate(f2, 0.0f);
+            super.onDraw(canvas);
+            canvas.restore();
+        } else {
+            super.onDraw(canvas);
+        }
+        if (oxeVar.R1) {
+            float f3 = oxeVar.s1;
+            if (f3 > 0.0f) {
+                canvas.drawColor(im2.p(-16777216, (int) (f3 * 255.0f * oxeVar.t1)));
+            }
         }
     }
 
-    @Override // vb9
-    public final rc9 x(ViewGroup viewGroup, int i) {
-        int i2 = this.d.M1;
-        je8 je8Var = new je8(this, (byte) 26);
-        m78 m78Var = new m78(this.c);
-        m78Var.K = new RectF();
-        int i3 = zhf.w0;
-        m78Var.N = i3;
-        m78Var.setRoundRadius(pm.M(6.0f));
-        m78Var.b0 = i2;
-        m78Var.a0 = je8Var;
-        RadialProgress2 radialProgress2 = new RadialProgress2(m78Var, null);
-        m78Var.L = radialProgress2;
-        radialProgress2.o(pm.M(30.0f), pm.M(30.0f), pm.M(70.0f), pm.M(70.0f));
-        m78Var.U = new Paint(3);
-        m78Var.W = ls3.q(i3).k();
-        m78Var.setOutlineProvider(new jk((byte) 6));
-        m78Var.setClipToOutline(true);
-        return new bb9(m78Var);
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        oxe oxeVar = this.O;
+        u4g u4gVar = oxeVar.A1;
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        u4gVar.getClass();
+        float a = u4g.a(measuredWidth, measuredHeight);
+        oxeVar.D1 = a;
+        if (oxeVar.J1) {
+            setScaleX(a);
+            setScaleY(oxeVar.D1);
+        }
+        if (oxeVar.b == 2) {
+            getMeasuredWidth();
+            getMeasuredHeight();
+        }
+        int measuredWidth2 = getMeasuredWidth() + (getMeasuredHeight() << 16);
+        if (oxeVar.g2 != measuredWidth2) {
+            oxeVar.f2 = false;
+            if (oxeVar.H1 != null) {
+                int measuredHeight2 = (int) ((getMeasuredHeight() / oxeVar.H1.getHeight()) * r1.getWidth());
+                if (measuredHeight2 - getMeasuredWidth() > 100) {
+                    oxeVar.f2 = true;
+                    oxeVar.e2 = (int) ((oxeVar.H1.getHeight() / getMeasuredHeight()) * getMeasuredWidth());
+                    float measuredWidth3 = (measuredHeight2 - getMeasuredWidth()) / 2.0f;
+                    oxeVar.c2 = measuredWidth3;
+                    oxeVar.d2 = measuredWidth3;
+                    oxeVar.b2 = measuredWidth3 * 2.0f;
+                    u(measuredHeight2, getMeasuredHeight());
+                    this.w = true;
+                    oxeVar.f1();
+                }
+            }
+            if (!oxeVar.f2) {
+                u(-1, -1);
+                this.w = false;
+            }
+        }
+        oxeVar.g2 = measuredWidth2;
+    }
+
+    @Override // android.view.View
+    public void setBackground(Drawable drawable) {
+        this.K = drawable;
+        if (drawable != null) {
+            drawable.setCallback(this);
+        }
+    }
+
+    @Override // vf0, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.K == drawable || super.verifyDrawable(drawable);
     }
 }

@@ -1,68 +1,29 @@
 // default package
 
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class c6b {
-    public String a;
-    public String b;
-    public String c;
-    public CharSequence d;
-    public r6c e;
-    public rfc f;
-    public k1c g;
-    public boolean h;
-    public long i;
-    public rzc j;
-    public TLRPC.Document k;
-    public String l;
-    public d m;
-    public mw1 n;
-    public boolean o;
-    public ArrayList p;
-    public ArrayList q;
-    public z77 r;
-    public bmf s;
-    public float t;
-    public float u;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class c6b implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h6b b;
 
-    public final void a() {
-        ArrayList arrayList = this.q;
-        ArrayList arrayList2 = this.p;
-        int size = arrayList2.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            try {
-                ((File) obj).delete();
-            } catch (Exception e) {
-                qe4.g(e, true);
-            }
-        }
-        arrayList2.clear();
-        int size2 = arrayList.size();
-        while (i < size2) {
-            Object obj2 = arrayList.get(i);
-            i++;
-            try {
-                ((File) obj2).delete();
-            } catch (Exception e2) {
-                qe4.g(e2, true);
-            }
-        }
-        arrayList.clear();
+    public /* synthetic */ c6b(h6b h6bVar, byte b) {
+        this.a = b;
+        this.b = h6bVar;
     }
 
-    public final float b() {
-        float f = this.m == null ? 0.9f : 1.0f;
-        if (this.s == null) {
-            return f * this.u;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        h6b h6bVar = this.b;
+        switch (b) {
+            case 0:
+                h6bVar.V0();
+                break;
+            default:
+                h6bVar.Y0();
+                break;
         }
-        return loa.A(this.u, 0.5f, this.t * 0.5f, f);
     }
 }

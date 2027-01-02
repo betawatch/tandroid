@@ -1,66 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class o12 {
-    public int a = 1;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-    public final boolean a() {
-        int i = this.a;
-        int i2 = 2;
-        if ((i & 7) != 0) {
-            int i3 = this.d;
-            int i4 = this.b;
-            if (((i3 > i4 ? 1 : i3 == i4 ? 2 : 4) & i) == 0) {
-                return false;
-            }
-        }
-        if ((i & ws7.w1) != 0) {
-            int i5 = this.d;
-            int i6 = this.c;
-            if ((((i5 > i6 ? 1 : i5 == i6 ? 2 : 4) << 4) & i) == 0) {
-                return false;
-            }
-        }
-        if ((i & 1792) != 0) {
-            int i7 = this.e;
-            int i8 = this.b;
-            if ((((i7 > i8 ? 1 : i7 == i8 ? 2 : 4) << 8) & i) == 0) {
-                return false;
-            }
-        }
-        if ((i & 28672) != 0) {
-            int i9 = this.e;
-            int i10 = this.c;
-            if (i9 > i10) {
-                i2 = 1;
-            } else if (i9 != i10) {
-                i2 = 4;
-            }
-            if ((i & (i2 << 12)) == 0) {
-                return false;
-            }
-        }
-        return true;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class o12 extends FrameLayout implements xue {
+    public final ave a;
+    public final TextView b;
+    public final TextView c;
+
+    public o12(Context context, ave aveVar) {
+        super(context);
+        this.a = aveVar;
+        setPadding(0, pm.M(42.0f), 0, pm.M(42.0f));
+        setTag(-33024);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, f2i.r(-1, -2, 17));
+        vf0 vf0Var = new vf0(context);
+        vf0Var.setImageDrawable(new n39(R.raw.utyan_empty, pm.M(120.0f), pm.M(120.0f)));
+        linearLayout.addView(vf0Var, f2i.t(jq7.E1, jq7.E1, 17, 0, 0, 0, 0));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 20.0f);
+        textView.setTypeface(pm.o());
+        textView.setGravity(17);
+        TextView i = dja.i(linearLayout, textView, f2i.t(-1, -2, 17, 32, 12, 32, 8), context);
+        this.c = i;
+        i.setTextSize(1, 14.0f);
+        i.setGravity(17);
+        linearLayout.addView(i, f2i.t(-1, -2, 17, 32, 0, 32, 0));
+        updateColors();
     }
 
-    public final void b(int i, int i2, int i3, int i4) {
-        int max = Math.max(1, i3);
-        int max2 = Math.max(0, i4);
-        int max3 = Math.max(i2, max2);
-        int max4 = Math.max(0, i - (max3 << 1));
-        int i5 = (max - 1) * max2;
-        int max5 = Math.max(0, (max4 - i5) / max);
-        int max6 = Math.max(0, (max4 - (max5 * max)) - i5);
-        int i6 = max6 / 2;
-        this.a = max;
-        this.b = max2;
-        this.c = max5;
-        this.d = max3 + i6;
-        this.e = ((max6 - i6) + max3) - max2;
+    @Override // xue
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(eve.A6));
+        hashSet.add(Integer.valueOf(eve.s6));
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    @Override // xue
+    public final void updateColors() {
+        int i = eve.A6;
+        ave aveVar = this.a;
+        this.b.setTextColor(eve.u0(i, aveVar));
+        this.c.setTextColor(eve.u0(eve.s6, aveVar));
     }
 }

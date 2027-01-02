@@ -1,89 +1,80 @@
 // default package
 
-import android.os.IInterface;
-import android.os.Parcel;
+import android.os.Bundle;
+import android.os.DeadObjectException;
+import android.os.RemoteException;
 import com.google.android.gms.common.api.Status;
+import java.util.Set;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class teg extends xcg implements IInterface {
-    public final /* synthetic */ byte b;
+public final class teg implements ffg {
+    public final hfg a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public teg(byte b) {
-        super("com.google.android.gms.common.moduleinstall.internal.IModuleInstallCallbacks", (byte) 1);
-        this.b = b;
-        switch (b) {
-            case 1:
-                super("com.google.android.gms.signin.internal.ISignInCallbacks", (byte) 1);
-                break;
-            default:
-                break;
+    public teg(hfg hfgVar) {
+        this.a = hfgVar;
+    }
+
+    @Override // ffg
+    public final ci0 b(ci0 ci0Var) {
+        hfg hfgVar = this.a;
+        try {
+            cfg cfgVar = hfgVar.o;
+            xy6 xy6Var = cfgVar.Q;
+            ((Set) xy6Var.b).add(ci0Var);
+            ci0Var.g.set((agg) xy6Var.c);
+            mp mpVar = ci0Var.o;
+            a35 a35Var = (a35) cfgVar.I.get(mpVar);
+            c7i.i(a35Var, "Appropriate Api was not requested.");
+            if (!a35Var.q() && hfgVar.i.containsKey(mpVar)) {
+                ci0Var.o(new Status(17, null, null, null));
+                return ci0Var;
+            }
+            try {
+                ci0Var.n(a35Var);
+            } catch (DeadObjectException e) {
+                ci0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
+                throw e;
+            } catch (RemoteException e2) {
+                ci0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
+            }
+            return ci0Var;
+        } catch (DeadObjectException unused) {
+            seg segVar = new seg(this, this);
+            afg afgVar = hfgVar.e;
+            afgVar.sendMessage(afgVar.obtainMessage(1, segVar));
+            return ci0Var;
         }
     }
 
-    public void T(Status status, ik7 ik7Var) {
-        throw new UnsupportedOperationException();
+    @Override // ffg
+    public final void q(int i) {
+        hfg hfgVar = this.a;
+        hfgVar.h();
+        hfgVar.p.p(i);
     }
 
-    public abstract void U(xgg xggVar);
-
-    public void V(Status status, kk7 kk7Var) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // xcg
-    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
-        switch (this.b) {
-            case 0:
-                if (i == 1) {
-                    Status status = (Status) yfg.a(parcel, Status.CREATOR);
-                    ik7 ik7Var = (ik7) yfg.a(parcel, ik7.CREATOR);
-                    yfg.d(parcel);
-                    T(status, ik7Var);
-                    break;
-                } else if (i == 2) {
-                    Status status2 = (Status) yfg.a(parcel, Status.CREATOR);
-                    kk7 kk7Var = (kk7) yfg.a(parcel, kk7.CREATOR);
-                    yfg.d(parcel);
-                    V(status2, kk7Var);
-                    break;
-                } else {
-                    if (i == 3) {
-                        yfg.d(parcel);
-                        scg.a();
-                    } else if (i == 4) {
-                        yfg.d(parcel);
-                        scg.a();
-                    }
-                    break;
-                }
-            default:
-                switch (i) {
-                    case 3:
-                        yfg.d(parcel);
-                        break;
-                    case 4:
-                        yfg.d(parcel);
-                        break;
-                    case 6:
-                        yfg.d(parcel);
-                        break;
-                    case 7:
-                        yfg.d(parcel);
-                        break;
-                    case 8:
-                        xgg xggVar = (xgg) yfg.a(parcel, xgg.CREATOR);
-                        yfg.d(parcel);
-                        U(xggVar);
-                        break;
-                    case 9:
-                        yfg.d(parcel);
-                        break;
-                }
-                parcel2.writeNoException();
-                break;
-        }
+    @Override // ffg
+    public final boolean t() {
+        hfg hfgVar = this.a;
+        hfgVar.o.getClass();
+        hfgVar.h();
         return true;
+    }
+
+    @Override // ffg
+    public final void a() {
+    }
+
+    @Override // ffg
+    public final void y() {
+    }
+
+    @Override // ffg
+    public final void d(Bundle bundle) {
+    }
+
+    @Override // ffg
+    public final void v(ks2 ks2Var, op opVar, boolean z) {
     }
 }

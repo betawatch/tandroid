@@ -1,43 +1,61 @@
 // default package
 
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-import java.io.IOException;
-import java.net.HttpURLConnection;
-import java.net.URL;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ohg implements Runnable {
-    public static final fj0 c = new fj0("RevokeAccessOperation", new String[0]);
-    public final String a;
-    public final y4b b;
+public final class ohg extends a35 {
+    public final nhg F;
 
-    public ohg(String str) {
-        z6i.f(str);
-        this.a = str;
-        this.b = new y4b(null, (byte) 0);
+    public ohg(Context context, Looper looper, ee4 ee4Var, nhg nhgVar, g35 g35Var, h35 h35Var) {
+        super(68, ee4Var, g35Var, h35Var, context, looper);
+        nhgVar = nhgVar == null ? nhg.c : nhgVar;
+        ubg ubgVar = new ubg((byte) 4, false);
+        ubgVar.b = Boolean.FALSE;
+        nhg nhgVar2 = nhg.c;
+        nhgVar.getClass();
+        ubgVar.b = Boolean.valueOf(nhgVar.a);
+        ubgVar.c = nhgVar.b;
+        ubgVar.c = ihg.a();
+        this.F = new nhg(ubgVar);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        fj0 fj0Var = c;
-        Status status = Status.h;
-        try {
-            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("https://accounts.google.com/o/oauth2/revoke?token=".concat(this.a)).openConnection();
-            httpURLConnection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
-            int responseCode = httpURLConnection.getResponseCode();
-            if (responseCode == 200) {
-                status = Status.e;
-            } else {
-                Log.e(fj0Var.b, fj0Var.b("Unable to revoke access!", new Object[0]));
-            }
-            fj0Var.a("Response Code: " + responseCode, new Object[0]);
-        } catch (IOException e) {
-            Log.e(fj0Var.b, fj0Var.b("IOException when revoking access: ".concat(String.valueOf(e.toString())), new Object[0]));
-        } catch (Exception e2) {
-            Log.e(fj0Var.b, fj0Var.b("Exception when revoking access: ".concat(String.valueOf(e2.toString())), new Object[0]));
+    @Override // ai0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        this.b.a(status);
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.credentials.internal.ICredentialsService");
+        return queryLocalInterface instanceof qhg ? (qhg) queryLocalInterface : new qhg(iBinder, "com.google.android.gms.auth.api.credentials.internal.ICredentialsService", (byte) 2);
+    }
+
+    @Override // ai0
+    public final Bundle h() {
+        nhg nhgVar = this.F;
+        nhgVar.getClass();
+        Bundle bundle = new Bundle();
+        bundle.putString("consumer_package", null);
+        bundle.putBoolean("force_save_dialog", nhgVar.a);
+        bundle.putString("log_session_id", nhgVar.b);
+        return bundle;
+    }
+
+    @Override // ai0
+    public final int i() {
+        return 12800000;
+    }
+
+    @Override // ai0
+    public final String l() {
+        return "com.google.android.gms.auth.api.credentials.internal.ICredentialsService";
+    }
+
+    @Override // ai0
+    public final String n() {
+        return "com.google.android.gms.auth.api.credentials.service.START";
     }
 }

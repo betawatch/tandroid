@@ -1,28 +1,39 @@
 // default package
 
-import android.os.Parcel;
+import android.os.StrictMode;
+import com.google.firebase.concurrent.ExecutorsRegistrar;
+import java.util.Collections;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public class gq2 extends RuntimeException {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public gq2(String str, Parcel parcel) {
-        super(r2.toString());
-        int dataPosition = parcel.dataPosition();
-        int dataSize = parcel.dataSize();
-        int length = str.length();
-        StringBuilder sb = new StringBuilder(length + 13 + String.valueOf(dataPosition).length() + 6 + String.valueOf(dataSize).length());
-        sb.append(str);
-        sb.append(" Parcel: pos=");
-        sb.append(dataPosition);
-        sb.append(" size=");
-        sb.append(dataSize);
+public final /* synthetic */ class gq2 implements oy8 {
+    public final /* synthetic */ byte a;
+
+    public /* synthetic */ gq2(byte b) {
+        this.a = b;
     }
 
-    public gq2() {
-        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
+    @Override // oy8
+    public final Object get() {
+        switch (this.a) {
+            case 0:
+                return Collections.EMPTY_SET;
+            case 1:
+                return ExecutorsRegistrar.a();
+            case 2:
+                r36 r36Var = ExecutorsRegistrar.a;
+                return new re3(Executors.newFixedThreadPool(Math.max(2, Runtime.getRuntime().availableProcessors()), new u43("Firebase Lite", 0, new StrictMode.ThreadPolicy.Builder().detectAll().penaltyLog().build())), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
+            case 3:
+                r36 r36Var2 = ExecutorsRegistrar.a;
+                return new re3(Executors.newCachedThreadPool(new u43("Firebase Blocking", 11, null)), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
+            case 4:
+                r36 r36Var3 = ExecutorsRegistrar.a;
+                return Executors.newSingleThreadScheduledExecutor(new u43("Firebase Scheduler", 0, null));
+            case 5:
+            default:
+                return null;
+        }
     }
 }

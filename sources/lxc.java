@@ -1,31 +1,20 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class lxc extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public int date;
-    public long upgrade_stars;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "starGiftUpgradePrice";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
+public final class lxc extends kxc {
+    @Override // kxc, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.date = inputSerializedData.readInt32(z);
-        this.upgrade_stars = inputSerializedData.readInt64(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1712704739);
-        outputSerializedData.writeInt32(this.date);
-        outputSerializedData.writeInt64(this.upgrade_stars);
+        this.flags |= 1;
+        this.id = inputSerializedData.readInt64(z);
+        this.title = inputSerializedData.readString(z);
+        this.num = inputSerializedData.readInt32(z);
+        this.owner_id = rci.b(inputSerializedData.readInt64(z));
+        this.attributes = Vector.deserialize(inputSerializedData, new tbc((byte) 23), z);
+        this.availability_issued = inputSerializedData.readInt32(z);
+        this.availability_total = inputSerializedData.readInt32(z);
     }
 }

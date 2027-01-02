@@ -1,115 +1,328 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.io.UnsupportedEncodingException;
-import java.nio.ByteBuffer;
-import java.util.HashMap;
-import org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Outline;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import androidx.appcompat.widget.ActionBarContainer;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class xh5 extends g2 {
-    public static final /* synthetic */ lh3 H;
-    public static final /* synthetic */ lh3 I;
-    public static final /* synthetic */ lh3 J;
-    public static final /* synthetic */ lh3 x;
-    public static final /* synthetic */ lh3 y;
-    public String e;
-    public String f;
-    public long h;
-    public long n;
-    public long r;
-    public boolean s;
-    public long w;
+public final class xh5 extends Drawable {
+    public static Paint c;
+    public final /* synthetic */ byte a;
+    public Object b;
 
-    static {
-        ma4 ma4Var = new ma4(xh5.class, "HandlerBox.java");
-        x = ma4Var.e(ma4Var.d("getHandlerType", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
-        y = ma4Var.e(ma4Var.d("setName", "com.coremedia.iso.boxes.HandlerBox", "java.lang.String", "name", "void"));
-        H = ma4Var.e(ma4Var.d("setHandlerType", "com.coremedia.iso.boxes.HandlerBox", "java.lang.String", "handlerType", "void"));
-        I = ma4Var.e(ma4Var.d("getName", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
-        ma4Var.e(ma4Var.d("getHumanReadableTrackType", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
-        J = ma4Var.e(ma4Var.d("toString", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
-        HashMap hashMap = new HashMap();
-        hashMap.put("odsm", "ObjectDescriptorStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("crsm", "ClockReferenceStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("sdsm", "SceneDescriptionStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("m7sm", "MPEG7Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("ocsm", "ObjectContentInfoStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("ipsm", "IPMP Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("mjsm", "MPEG-J Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("mdir", "Apple Meta Data iTunes Reader");
-        hashMap.put("mp7b", "MPEG-7 binary XML");
-        hashMap.put("mp7t", "MPEG-7 XML");
-        hashMap.put("vide", "Video Track");
-        hashMap.put("soun", "Sound Track");
-        hashMap.put("hint", "Hint Track");
-        hashMap.put("appl", "Apple specific");
-        hashMap.put("meta", "Timed Metadata track - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        DesugarCollections.unmodifiableMap(hashMap);
+    public xh5(Context context) {
+        this.a = (byte) 4;
+        this.b = new Drawable[]{r4, context.getResources().getDrawable(R.drawable.verified_check).mutate()};
+        Drawable e = b50.e(context, R.drawable.verified_area);
+        e.setColorFilter(new PorterDuffColorFilter(-9063442, PorterDuff.Mode.MULTIPLY));
     }
 
-    @Override // g2, y1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        this.w = i1i.g(byteBuffer);
-        this.e = i1i.b(byteBuffer);
-        this.h = i1i.g(byteBuffer);
-        this.n = i1i.g(byteBuffer);
-        this.r = i1i.g(byteBuffer);
-        if (byteBuffer.remaining() <= 0) {
-            this.s = false;
-            return;
-        }
-        byte[] bArr = new byte[byteBuffer.remaining()];
-        byteBuffer.get(bArr);
-        try {
-            String str = new String(bArr, "UTF-8");
-            this.f = str;
-            if (!str.endsWith(WebViewProviderFactoryBoundaryInterface.MULTI_COOKIE_VALUE_SEPARATOR)) {
-                this.s = false;
-            } else {
-                this.f = os2.n(1, 0, this.f);
-                this.s = true;
-            }
-        } catch (UnsupportedEncodingException e) {
-            throw new Error(e);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                canvas.save();
+                yh5 yh5Var = (yh5) this.b;
+                canvas.drawPath(yh5Var.I0, yh5Var.f0);
+                canvas.restore();
+                break;
+            case 1:
+                ActionBarContainer actionBarContainer = (ActionBarContainer) this.b;
+                if (actionBarContainer.h) {
+                    Drawable drawable = actionBarContainer.f;
+                    if (drawable != null) {
+                        drawable.draw(canvas);
+                        break;
+                    }
+                } else {
+                    Drawable drawable2 = actionBarContainer.d;
+                    if (drawable2 != null) {
+                        drawable2.draw(canvas);
+                    }
+                    Drawable drawable3 = actionBarContainer.e;
+                    if (drawable3 != null && actionBarContainer.n) {
+                        drawable3.draw(canvas);
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                canvas.save();
+                canvas.translate(0.0f, pm.M(1.0f));
+                xx0 xx0Var = (xx0) this.b;
+                xx0Var.Q0.setBounds(getBounds());
+                xx0Var.Q0.draw(canvas);
+                canvas.restore();
+                break;
+            case 3:
+                Rect bounds = getBounds();
+                sx4 sx4Var = (sx4) this.b;
+                sx4Var.t0.setBounds(bounds.left, bounds.top + sx4Var.O1, bounds.right, bounds.bottom);
+                sx4Var.t0.draw(canvas);
+                break;
+            case 4:
+                Drawable[] drawableArr = (Drawable[]) this.b;
+                for (int i = 0; i < drawableArr.length; i++) {
+                    drawableArr[i].setBounds(getBounds());
+                    drawableArr[i].draw(canvas);
+                }
+                break;
+            case 5:
+                jn8 jn8Var = (jn8) this.b;
+                Rect bounds2 = getBounds();
+                jn8Var.d(bounds2.left, 0.0f, bounds2.top, bounds2.right, 0.0f, bounds2.bottom);
+                canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), Math.min(getBounds().width(), getBounds().height()) / 2.0f, jn8Var.f);
+                break;
+            case 6:
+                canvas.save();
+                hw3 hw3Var = (hw3) this.b;
+                if (hw3Var.getBounds() != null) {
+                    canvas.scale(0.8333333f, 0.8333333f, hw3Var.getBounds().centerX(), hw3Var.getBounds().centerY());
+                }
+                hw3Var.draw(canvas);
+                canvas.restore();
+                break;
+            case 7:
+                canvas.save();
+                canvas.translate(getBounds().left, getBounds().top);
+                ((u8b) this.b).draw(canvas);
+                canvas.restore();
+                break;
+            case 8:
+                ImageReceiver imageReceiver = (ImageReceiver) this.b;
+                imageReceiver.h0(getBounds());
+                imageReceiver.g(canvas);
+                break;
+            case 9:
+                Rect bounds3 = getBounds();
+                canvas.drawCircle(bounds3.centerX(), bounds3.centerY(), Math.max(bounds3.width(), bounds3.height()) / 2, (Paint) this.b);
+                break;
+            default:
+                ((tre) this.b).c(getBounds().centerX() - (((tre) this.b).c / 2.0f), getBounds().centerY(), 1.0f, eve.v0(null, eve.A6, false), canvas);
+                break;
         }
     }
 
-    @Override // g2, y1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt((int) this.w);
-        byteBuffer.put(ex5.e(this.e));
-        byteBuffer.putInt((int) this.h);
-        byteBuffer.putInt((int) this.n);
-        byteBuffer.putInt((int) this.r);
-        String str = this.f;
-        if (str != null) {
-            byteBuffer.put(iei.a(str));
-        }
-        if (this.s) {
-            byteBuffer.put((byte) 0);
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 2:
+                return pm.M(20.0f);
+            case 3:
+            case 5:
+            case 6:
+            default:
+                return super.getIntrinsicHeight();
+            case 4:
+                return ((Drawable[]) this.b)[0].getIntrinsicHeight();
+            case 7:
+                return ((u8b) this.b).getHeight();
+            case 8:
+                return pm.M(30.0f);
         }
     }
 
-    @Override // y1
-    public final long getContentSize() {
-        boolean z = this.s;
-        String str = this.f;
-        return z ? iei.b(str) + 25 : iei.b(str) + 24;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 2:
+                return pm.M(20.0f);
+            case 3:
+            case 5:
+            case 6:
+            default:
+                return super.getIntrinsicWidth();
+            case 4:
+                return ((Drawable[]) this.b)[0].getIntrinsicWidth();
+            case 7:
+                return ((u8b) this.b).getWidth();
+            case 8:
+                return pm.M(30.0f);
+        }
     }
 
-    public final String toString() {
-        sca b = ma4.b(J, this, this);
-        ng9.a().getClass();
-        ng9.b(b);
-        StringBuilder sb = new StringBuilder("HandlerBox[handlerType=");
-        vp1.q(ma4.b(x, this, this));
-        sb.append(this.e);
-        sb.append(";name=");
-        vp1.q(ma4.b(I, this, this));
-        return c50.k(sb, this.f, "]");
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+                return -2;
+            case 1:
+                return 0;
+            case 2:
+                return -2;
+            case 3:
+                return -3;
+            case 4:
+            case 5:
+                return -2;
+            case 6:
+                return ((hw3) this.b).getOpacity();
+            case 7:
+            case 8:
+            case 9:
+            default:
+                return -2;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void getOutline(Outline outline) {
+        switch (this.a) {
+            case 1:
+                ActionBarContainer actionBarContainer = (ActionBarContainer) this.b;
+                if (!actionBarContainer.h) {
+                    Drawable drawable = actionBarContainer.d;
+                    if (drawable != null) {
+                        drawable.getOutline(outline);
+                        break;
+                    }
+                } else if (actionBarContainer.f != null) {
+                    actionBarContainer.d.getOutline(outline);
+                    break;
+                }
+                break;
+            default:
+                super.getOutline(outline);
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 2:
+                ((xx0) this.b).Q0.setAlpha(i);
+                break;
+            case 4:
+                int i2 = 0;
+                while (true) {
+                    Drawable[] drawableArr = (Drawable[]) this.b;
+                    if (i2 >= drawableArr.length) {
+                        break;
+                    } else {
+                        drawableArr[i2].setAlpha(i);
+                        i2++;
+                    }
+                }
+            case 6:
+                ((hw3) this.b).setAlpha(i);
+                break;
+            case 8:
+                ((ImageReceiver) this.b).setAlpha(i / 255.0f);
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(Rect rect) {
+        switch (this.a) {
+            case 6:
+                ((hw3) this.b).setBounds(rect);
+                break;
+            default:
+                super.setBounds(rect);
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        switch (this.a) {
+            case 2:
+                ((xx0) this.b).Q0.setColorFilter(colorFilter);
+                break;
+            case 6:
+                ((hw3) this.b).setColorFilter(colorFilter);
+                break;
+            case 8:
+                ((ImageReceiver) this.b).r1 = colorFilter;
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 6:
+                ((hw3) this.b).setBounds(i, i2, i3, i4);
+                break;
+            default:
+                super.setBounds(i, i2, i3, i4);
+                break;
+        }
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void b(int i) {
+    }
+
+    private final void c(int i) {
+    }
+
+    private final void d(int i) {
+    }
+
+    private final void e(int i) {
+    }
+
+    private final void f(int i) {
+    }
+
+    private final void g(int i) {
+    }
+
+    private final void h(ColorFilter colorFilter) {
+    }
+
+    private final void i(ColorFilter colorFilter) {
+    }
+
+    private final void j(ColorFilter colorFilter) {
+    }
+
+    private final void k(ColorFilter colorFilter) {
+    }
+
+    private final void l(ColorFilter colorFilter) {
+    }
+
+    private final void m(ColorFilter colorFilter) {
+    }
+
+    private final void n(ColorFilter colorFilter) {
+    }
+
+    private final void o(ColorFilter colorFilter) {
+    }
+
+    public /* synthetic */ xh5(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    public xh5(ActionBarContainer actionBarContainer) {
+        this.a = (byte) 1;
+        this.b = actionBarContainer;
+    }
+
+    public /* synthetic */ xh5() {
+        this.a = (byte) 9;
+    }
+
+    public xh5(String str) {
+        this.a = (byte) 10;
+        this.b = new tre(str.substring(0, !str.isEmpty() ? 1 : 0), 14.0f, pm.o());
     }
 }

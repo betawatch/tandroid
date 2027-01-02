@@ -1,38 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.app.KeyguardManager;
+import android.content.Context;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class dz5 extends bz5 {
-    public final lz5 e;
-    public final ez5 f;
-    public final gh2 h;
-    public final Object n;
-
-    public dz5(lz5 lz5Var, ez5 ez5Var, gh2 gh2Var, Object obj) {
-        this.e = lz5Var;
-        this.f = ez5Var;
-        this.h = gh2Var;
-        this.n = obj;
+public abstract class dz5 {
+    public static KeyguardManager a(Context context) {
+        return (KeyguardManager) context.getSystemService(KeyguardManager.class);
     }
 
-    @Override // bz5
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // bz5
-    public final void l(Throwable th) {
-        gh2 gh2Var = this.h;
-        gh2 E = lz5.E(gh2Var);
-        lz5 lz5Var = this.e;
-        ez5 ez5Var = this.f;
-        Object obj = this.n;
-        if (E == null || !lz5Var.O(ez5Var, E, obj)) {
-            ez5Var.a.c(new ra6(2), 2);
-            gh2 E2 = lz5.E(gh2Var);
-            if (E2 == null || !lz5Var.O(ez5Var, E2, obj)) {
-                lz5Var.f(lz5Var.p(ez5Var, obj));
-            }
-        }
+    public static boolean b(KeyguardManager keyguardManager) {
+        return keyguardManager.isDeviceSecure();
     }
 }

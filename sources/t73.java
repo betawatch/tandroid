@@ -1,18 +1,37 @@
 // default package
 
-import android.net.Uri;
-import java.util.Map;
+import java.io.File;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public interface t73 extends l73 {
-    void addTransferListener(l9f l9fVar);
+public final class t73 extends k06 implements ns4 {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ Object c;
 
-    void close();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ t73(Object obj, byte b) {
+        super(1);
+        this.b = b;
+        this.c = obj;
+    }
 
-    Map getResponseHeaders();
-
-    Uri getUri();
-
-    long open(z73 z73Var);
+    @Override // ns4
+    public final Object invoke(Object obj) {
+        switch (this.b) {
+            case 0:
+                Throwable th = (Throwable) obj;
+                w73 w73Var = (w73) this.c;
+                if (th != null) {
+                    w73Var.h.D(new hi4(th));
+                }
+                if (w73Var.j.b != hjh.d) {
+                    ((ce4) w73Var.j.getValue()).close();
+                }
+                return egf.a;
+            default:
+                File file = (File) obj;
+                file.getClass();
+                return new xj7(((gw2) this.c).a, file);
+        }
+    }
 }

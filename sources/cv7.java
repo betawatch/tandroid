@@ -1,23 +1,31 @@
 // default package
 
-import android.widget.ImageView;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class cv7 implements ob1 {
+    public final mq4 a;
+    public final /* synthetic */ dv7 b;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class cv7 extends rre {
-    public ImageView e0;
-
-    @Override // rre, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int M = rf6.a0 ? pm.M(17.0f) : (i3 - i) - pm.M(41.0f);
-        int E = qp8.E(24.0f, i4 - i2, 2);
-        this.e0.layout(M, E, pm.M(24.0f) + M, pm.M(24.0f) + E);
+    public cv7(dv7 dv7Var, mq4 mq4Var) {
+        this.b = dv7Var;
+        this.a = mq4Var;
     }
 
-    @Override // rre, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.e0.measure(i, i2);
+    @Override // ob1
+    public final void cancel() {
+        dv7 dv7Var = this.b;
+        wt wtVar = dv7Var.b;
+        mq4 mq4Var = this.a;
+        wtVar.remove(mq4Var);
+        if (mt5.a(dv7Var.c, mq4Var)) {
+            mq4Var.a();
+            dv7Var.c = null;
+        }
+        mq4Var.b.remove(this);
+        ls4 ls4Var = mq4Var.c;
+        if (ls4Var != null) {
+            ls4Var.invoke();
+        }
+        mq4Var.c = null;
     }
 }

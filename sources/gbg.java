@@ -1,80 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.view.WindowInsets;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class gbg {
-    public final qbg a;
-    public ut5[] b;
+public class gbg extends fbg {
+    public wr5 o;
+    public wr5 p;
+    public wr5 q;
 
-    public gbg() {
-        this(new qbg());
+    public gbg(mbg mbgVar, WindowInsets windowInsets) {
+        super(mbgVar, windowInsets);
+        this.o = null;
+        this.p = null;
+        this.q = null;
     }
 
-    public final void a() {
-        ut5[] ut5VarArr = this.b;
-        if (ut5VarArr != null) {
-            ut5 ut5Var = ut5VarArr[0];
-            ut5 ut5Var2 = ut5VarArr[1];
-            qbg qbgVar = this.a;
-            if (ut5Var2 == null) {
-                ut5Var2 = qbgVar.a.f(2);
-            }
-            if (ut5Var == null) {
-                ut5Var = qbgVar.a.f(1);
-            }
-            h(ut5.a(ut5Var, ut5Var2));
-            ut5 ut5Var3 = this.b[afi.a(16)];
-            if (ut5Var3 != null) {
-                g(ut5Var3);
-            }
-            ut5 ut5Var4 = this.b[afi.a(32)];
-            if (ut5Var4 != null) {
-                e(ut5Var4);
-            }
-            ut5 ut5Var5 = this.b[afi.a(64)];
-            if (ut5Var5 != null) {
-                i(ut5Var5);
-            }
+    @Override // jbg
+    public wr5 h() {
+        wr5 wr5Var = this.p;
+        if (wr5Var != null) {
+            return wr5Var;
         }
+        wr5 c = wr5.c(this.c.getMandatorySystemGestureInsets());
+        this.p = c;
+        return c;
     }
 
-    public abstract qbg b();
-
-    public void c(int i, ut5 ut5Var) {
-        if (this.b == null) {
-            this.b = new ut5[10];
+    @Override // jbg
+    public wr5 j() {
+        wr5 wr5Var = this.o;
+        if (wr5Var != null) {
+            return wr5Var;
         }
-        for (int i2 = 1; i2 <= 512; i2 <<= 1) {
-            if ((i & i2) != 0) {
-                this.b[afi.a(i2)] = ut5Var;
-            }
+        wr5 c = wr5.c(this.c.getSystemGestureInsets());
+        this.o = c;
+        return c;
+    }
+
+    @Override // jbg
+    public wr5 l() {
+        wr5 wr5Var = this.q;
+        if (wr5Var != null) {
+            return wr5Var;
         }
+        wr5 c = wr5.c(this.c.getTappableElementInsets());
+        this.q = c;
+        return c;
     }
 
-    public void d(int i, ut5 ut5Var) {
-        if (i != 8) {
-            return;
-        }
-        qf6.j("Ignoring visibility inset not available for IME");
+    @Override // dbg, jbg
+    public mbg m(int i, int i2, int i3, int i4) {
+        return mbg.h(null, this.c.inset(i, i2, i3, i4));
     }
 
-    public abstract void f(ut5 ut5Var);
-
-    public abstract void h(ut5 ut5Var);
-
-    public gbg(qbg qbgVar) {
-        this.a = qbgVar;
-    }
-
-    public void e(ut5 ut5Var) {
-    }
-
-    public void g(ut5 ut5Var) {
-    }
-
-    public void i(ut5 ut5Var) {
-    }
-
-    public void j(int i, boolean z) {
+    @Override // ebg, jbg
+    public void s(wr5 wr5Var) {
     }
 }

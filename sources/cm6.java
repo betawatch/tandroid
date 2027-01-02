@@ -1,77 +1,76 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.function.LongSupplier;
+import java.security.MessageDigest;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public abstract class cm6 extends ls2 {
-    public final LongSupplier d;
-    public final long e;
-    public final long f;
-    public final int g;
-    public volatile boolean h;
-    public volatile long i;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class cm6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fm6 b;
+    public final /* synthetic */ dm6 c;
+    public final /* synthetic */ byte[] d;
 
-    public cm6(String str, LongSupplier longSupplier, long j, long j2, int i) {
-        super(str);
-        this.d = longSupplier;
-        this.e = j;
-        this.f = j2;
-        this.g = i;
+    public /* synthetic */ cm6(fm6 fm6Var, dm6 dm6Var, byte[] bArr, byte b) {
+        this.a = b;
+        this.b = fm6Var;
+        this.c = dm6Var;
+        this.d = bArr;
     }
 
-    @Override // ls2
-    public final boolean b(SharedPreferences.Editor editor, u8c u8cVar) {
-        if (!(u8cVar instanceof y8c)) {
-            return false;
-        }
-        double d = ((y8c) u8cVar).value;
-        if (d != Math.rint(d) || d < -9.223372036854776E18d || d >= 9.223372036854776E18d) {
-            return false;
-        }
-        long max = Math.max(this.e, Math.min(this.f, (long) d));
-        if (max == f()) {
-            return false;
-        }
-        this.i = max;
-        this.h = true;
-        editor.putLong(e(), max);
-        return true;
-    }
-
-    @Override // ls2
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.g == 2 && this.h) {
-            long j = this.i;
-            this.h = false;
-            editor.remove(e());
-            if (j != f()) {
-                return true;
+    private final void a() {
+        byte[] bArr;
+        fm6 fm6Var = this.b;
+        dm6 dm6Var = this.c;
+        byte[] bArr2 = this.d;
+        synchronized (fm6Var) {
+            if (dm6Var.e) {
+                byte[] bArr3 = (byte[]) fm6Var.p.get(Long.valueOf(dm6Var.c));
+                try {
+                    bArr = MessageDigest.getInstance("SHA-256").digest(bArr2);
+                } catch (Exception unused) {
+                    bArr = new byte[0];
+                }
+                if (Arrays.equals(bArr3, bArr)) {
+                    fm6Var.m(dm6Var, bArr2);
+                } else {
+                    fm6Var.k = false;
+                    fm6Var.d(dm6Var, "RETRY_CDN_HASH");
+                }
             }
         }
-        return false;
     }
 
-    @Override // ls2
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            if (!sharedPreferences.contains(e())) {
-                this.h = false;
+    private final void b() {
+        fm6 fm6Var = this.b;
+        dm6 dm6Var = this.c;
+        byte[] bArr = this.d;
+        synchronized (fm6Var) {
+            if (dm6Var.e) {
+                fm6Var.i(dm6Var, bArr, false);
+            }
+        }
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                a();
                 return;
-            }
-            this.i = Math.max(this.e, Math.min(this.f, sharedPreferences.getLong(e(), 0L)));
-            this.h = true;
-        } catch (ClassCastException e) {
-            qe4.g(e, true);
-            this.h = false;
+            case 1:
+                b();
+                return;
+            default:
+                fm6 fm6Var = this.b;
+                dm6 dm6Var = this.c;
+                byte[] bArr = this.d;
+                synchronized (fm6Var) {
+                    if (dm6Var.e) {
+                        fm6Var.i(dm6Var, bArr, true);
+                    }
+                }
+                return;
         }
-    }
-
-    public final long f() {
-        if (this.h) {
-            return this.i;
-        }
-        return Math.max(this.e, Math.min(this.f, this.d.getAsLong()));
     }
 }

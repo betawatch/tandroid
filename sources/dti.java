@@ -1,36 +1,13 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.List;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class dti {
-    public static final zsi a = new zsi();
-    public static final bti b = new bti();
-
-    public void a(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) lui.g(obj, j);
-        if (list instanceof xsi) {
-            unmodifiableList = ((xsi) list).zzd();
-        } else {
-            if (zsi.c.isAssignableFrom(list.getClass())) {
-                return;
-            }
-            if ((list instanceof uti) && (list instanceof isi)) {
-                qqi qqiVar = (qqi) ((isi) list);
-                boolean z = qqiVar.a;
-                if (z && z) {
-                    qqiVar.a = false;
-                    return;
-                }
-                return;
-            }
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
+public final class dti extends aii {
+    public final boolean i(Object obj) {
+        if (!aii.f.d(this, null, aii.h)) {
+            return false;
         }
-        lui.i(obj, j, unmodifiableList);
+        aii.d(this);
+        return true;
     }
-
-    public abstract void b(long j, Object obj, Object obj2);
 }

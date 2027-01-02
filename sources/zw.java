@@ -14,53 +14,81 @@ import java.util.HashMap;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class zw extends FrameLayout implements eqe, zse {
-    public final gm5 a;
-    public final iy b;
+public final class zw extends FrameLayout implements jqe, ete {
+    public final ik5 a;
+    public final hy b;
     public final mw c;
     public gx d;
-    public final fqe e;
+    public final kqe e;
     public int f;
     public int h;
     public int n;
     public boolean r;
-    public slc s;
+    public kkc s;
     public final yw w;
 
-    public zw(Activity activity, gm5 gm5Var, iy iyVar) {
+    public zw(Activity activity, ik5 ik5Var, hy hyVar) {
         super(activity);
         this.w = new yw(this, (byte) 0);
-        this.a = gm5Var;
-        this.b = iyVar;
-        mw mwVar = new mw(this, activity, gm5Var, (byte) 1);
+        this.a = ik5Var;
+        this.b = hyVar;
+        mw mwVar = new mw(this, activity, ik5Var, (byte) 1);
         this.c = mwVar;
         mwVar.setPadding(pm.M(18.0f), 0, pm.M(18.0f), 0);
         mwVar.setClipToPadding(false);
-        addView(mwVar, g2i.c(-2.0f, -1));
-        fqe fqeVar = new fqe(activity, this, ((l) gm5Var).T0);
-        this.e = fqeVar;
-        fqeVar.setOrientation(0);
-        fqeVar.setRowOrderPreserved(true);
-        mwVar.addView(fqeVar, new FrameLayout.LayoutParams(-2, -2));
+        addView(mwVar, f2i.c(-2.0f, -1));
+        kqe kqeVar = new kqe(activity, this, ((l) ik5Var).T0);
+        this.e = kqeVar;
+        kqeVar.setOrientation(0);
+        kqeVar.setRowOrderPreserved(true);
+        mwVar.addView(kqeVar, new FrameLayout.LayoutParams(-2, -2));
         setWillNotDraw(false);
     }
 
     public final void a() {
         int i = this.d == null ? 0 : 1;
-        fqe fqeVar = this.e;
-        int childCount = fqeVar.getChildCount();
+        kqe kqeVar = this.e;
+        int childCount = kqeVar.getChildCount();
         for (int i2 = 0; i2 < childCount; i2++) {
-            zpe e = fqeVar.e(i2);
-            ype ypeVar = e.b;
-            if (ypeVar != null) {
-                ypeVar.l((pm.M(18.0f) + (e.b() + this.f)) - this.c.getScrollX());
+            eqe e = kqeVar.e(i2);
+            dqe dqeVar = e.b;
+            if (dqeVar != null) {
+                dqeVar.l((pm.M(18.0f) + (e.b() + this.f)) - this.c.getScrollX());
                 e.b.j(e.c() + this.h);
                 e.b.i(e.j + 10);
                 e.r = i;
                 i++;
             }
+        }
+    }
+
+    @Override // jqe
+    public final void b(dqe dqeVar, int i) {
+        if (!(dqeVar instanceof gx)) {
+            return;
+        }
+        ik5 ik5Var = this.a;
+        if (ik5Var.I.isEmpty() || ik5Var.J == null) {
+            return;
+        }
+        gx gxVar = (gx) dqeVar;
+        String lowerCase = gxVar.d.getText().toString().toLowerCase();
+        int i2 = 0;
+        while (true) {
+            int indexOf = lowerCase.indexOf(ik5Var.J, i2);
+            if (indexOf < 0) {
+                return;
+            }
+            int length = ik5Var.J.length() + indexOf;
+            if (indexOf == 0 || pm.M1(lowerCase.charAt(indexOf - 1))) {
+                HashMap hashMap = this.b.H;
+                String str = ik5Var.J + this.s + gxVar.r + indexOf;
+                StaticLayout staticLayout = gxVar.d;
+                hashMap.put(str, Integer.valueOf(staticLayout.getLineTop(staticLayout.getLineForOffset(indexOf)) + i));
+            }
+            i2 = length;
         }
     }
 
@@ -75,81 +103,53 @@ public final class zw extends FrameLayout implements eqe, zse {
         return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // zse
-    public final void f(ArrayList arrayList) {
-        gx gxVar = this.d;
-        if (gxVar != null) {
-            arrayList.add(gxVar);
-        }
-        fqe fqeVar = this.e;
-        int childCount = fqeVar.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            ype ypeVar = fqeVar.e(i).b;
-            if (ypeVar != null) {
-                arrayList.add(ypeVar);
-            }
-        }
-    }
-
     public Paint getHalfLinePaint() {
         return l.y1;
     }
 
-    @Override // eqe
+    @Override // jqe
     public Paint getHeaderPaint() {
         return l.z1;
     }
 
-    @Override // eqe
+    @Override // jqe
     public Paint getLinePaint() {
         return l.x1;
     }
 
-    @Override // eqe
+    @Override // jqe
     public Paint getStripPaint() {
         return l.A1;
     }
 
-    @Override // eqe
-    public final void h(ype ypeVar, int i) {
-        if (!(ypeVar instanceof gx)) {
-            return;
+    @Override // ete
+    public final void i(ArrayList arrayList) {
+        gx gxVar = this.d;
+        if (gxVar != null) {
+            arrayList.add(gxVar);
         }
-        gm5 gm5Var = this.a;
-        if (gm5Var.I.isEmpty() || gm5Var.J == null) {
-            return;
-        }
-        gx gxVar = (gx) ypeVar;
-        String lowerCase = gxVar.d.getText().toString().toLowerCase();
-        int i2 = 0;
-        while (true) {
-            int indexOf = lowerCase.indexOf(gm5Var.J, i2);
-            if (indexOf < 0) {
-                return;
+        kqe kqeVar = this.e;
+        int childCount = kqeVar.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            dqe dqeVar = kqeVar.e(i).b;
+            if (dqeVar != null) {
+                arrayList.add(dqeVar);
             }
-            int length = gm5Var.J.length() + indexOf;
-            if (indexOf == 0 || pm.M1(lowerCase.charAt(indexOf - 1))) {
-                HashMap hashMap = this.b.H;
-                String str = gm5Var.J + this.s + gxVar.r + indexOf;
-                StaticLayout staticLayout = gxVar.d;
-                hashMap.put(str, Integer.valueOf(staticLayout.getLineTop(staticLayout.getLineForOffset(indexOf)) + i));
-            }
-            i2 = length;
         }
     }
 
-    @Override // android.view.View, hte
+    @Override // android.view.View, lte
     public final void invalidate() {
         super.invalidate();
         this.e.invalidate();
     }
 
-    @Override // eqe
-    public final ype j(kmc kmcVar, int i) {
-        if (kmcVar == null) {
+    @Override // jqe
+    public final dqe j(dlc dlcVar, int i) {
+        if (dlcVar == null) {
             return null;
         }
-        return l.n(this.a, this, null, kmcVar.text, i, -1, this.s, kmcVar.align_right ? Layout.Alignment.ALIGN_OPPOSITE : kmcVar.align_center ? Layout.Alignment.ALIGN_CENTER : Layout.Alignment.ALIGN_NORMAL, 0, this.b);
+        return l.n(this.a, this, null, dlcVar.text, i, -1, this.s, dlcVar.align_right ? Layout.Alignment.ALIGN_OPPOSITE : dlcVar.align_center ? Layout.Alignment.ALIGN_CENTER : Layout.Alignment.ALIGN_NORMAL, 0, this.b);
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -159,12 +159,12 @@ public final class zw extends FrameLayout implements eqe, zse {
         if (gxVar != null) {
             gxVar.k(this);
         }
-        fqe fqeVar = this.e;
-        int childCount = fqeVar.getChildCount();
+        kqe kqeVar = this.e;
+        int childCount = kqeVar.getChildCount();
         for (int i = 0; i < childCount; i++) {
-            ype ypeVar = fqeVar.e(i).b;
-            if (ypeVar != null) {
-                ypeVar.k(this);
+            dqe dqeVar = kqeVar.e(i).b;
+            if (dqeVar != null) {
+                dqeVar.k(this);
             }
         }
     }
@@ -174,14 +174,14 @@ public final class zw extends FrameLayout implements eqe, zse {
         super.onDetachedFromWindow();
         gx gxVar = this.d;
         if (gxVar != null) {
-            gxVar.h(this);
+            gxVar.f(this);
         }
-        fqe fqeVar = this.e;
-        int childCount = fqeVar.getChildCount();
+        kqe kqeVar = this.e;
+        int childCount = kqeVar.getChildCount();
         for (int i = 0; i < childCount; i++) {
-            ype ypeVar = fqeVar.e(i).b;
-            if (ypeVar != null) {
-                ypeVar.h(this);
+            dqe dqeVar = kqeVar.e(i).b;
+            if (dqeVar != null) {
+                dqeVar.f(this);
             }
         }
     }
@@ -192,22 +192,22 @@ public final class zw extends FrameLayout implements eqe, zse {
             return;
         }
         gx gxVar = this.d;
-        gm5 gm5Var = this.a;
+        ik5 ik5Var = this.a;
         if (gxVar != null) {
             canvas.save();
             canvas.translate(this.n, 0.0f);
-            l.s(gm5Var, canvas, this, 0);
+            l.s(ik5Var, canvas, this, 0);
             this.d.d(canvas, this);
             canvas.restore();
         }
-        l.r(canvas, gm5Var, this.s, getMeasuredHeight());
+        l.r(canvas, ik5Var, this.s, getMeasuredHeight());
     }
 
     @Override // android.view.View
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(rf6.M0(2131754850, null));
+        StringBuilder sb = new StringBuilder(md6.M0(2131754850, null));
         if (this.d != null) {
             sb.append(", ");
             sb.append(this.d.d.getText());
@@ -222,8 +222,8 @@ public final class zw extends FrameLayout implements eqe, zse {
         mw mwVar = this.c;
         mwVar.layout(i5, i6, mwVar.getMeasuredWidth() + i5, mwVar.getMeasuredHeight() + this.h);
         if (this.r) {
-            iy iyVar = this.b;
-            if (iyVar == null || !iyVar.K) {
+            hy hyVar = this.b;
+            if (hyVar == null || !hyVar.K) {
                 mwVar.setScrollX(0);
             } else {
                 mwVar.setScrollX(pm.M(36.0f) + (this.e.getMeasuredWidth() - mwVar.getMeasuredWidth()));
@@ -239,25 +239,25 @@ public final class zw extends FrameLayout implements eqe, zse {
         int M;
         int i4;
         int size = View.MeasureSpec.getSize(i);
-        slc slcVar = this.s;
-        if (slcVar != null) {
-            int i5 = slcVar.level;
-            gm5 gm5Var = this.a;
+        kkc kkcVar = this.s;
+        if (kkcVar != null) {
+            int i5 = kkcVar.level;
+            ik5 ik5Var = this.a;
             if (i5 > 0) {
                 int M2 = pm.M(i5 * 14);
                 this.f = M2;
-                M = qp8.D(gm5Var, 18.0f, M2);
+                M = qm8.D(ik5Var, 18.0f, M2);
                 this.n = M;
             } else {
                 this.f = 0;
-                gm5Var.getClass();
+                ik5Var.getClass();
                 this.n = pm.M(18.0f);
                 M = pm.M(36.0f);
             }
             int i6 = size - M;
-            slc slcVar2 = this.s;
+            kkc kkcVar2 = this.s;
             zwVar = this;
-            gx n = l.n(this.a, zwVar, null, slcVar2.title, i6, 0, slcVar2, Layout.Alignment.ALIGN_CENTER, 0, this.b);
+            gx n = l.n(this.a, zwVar, null, kkcVar2.title, i6, 0, kkcVar2, Layout.Alignment.ALIGN_CENTER, 0, this.b);
             zwVar.d = n;
             if (n != null) {
                 i4 = pm.M(8.0f) + n.d.getHeight();
@@ -272,9 +272,9 @@ public final class zw extends FrameLayout implements eqe, zse {
             int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size - zwVar.f, TLObject.FLAG_30);
             mw mwVar = zwVar.c;
             mwVar.measure(makeMeasureSpec, 0);
-            i3 = dd8.v(8.0f, mwVar.getMeasuredHeight(), i4);
-            slc slcVar3 = zwVar.s;
-            if (slcVar3.level > 0 && !slcVar3.bottom) {
+            i3 = s98.u(8.0f, mwVar.getMeasuredHeight(), i4);
+            kkc kkcVar3 = zwVar.s;
+            if (kkcVar3.level > 0 && !kkcVar3.bottom) {
                 i3 += pm.M(8.0f);
             }
         } else {
@@ -289,14 +289,14 @@ public final class zw extends FrameLayout implements eqe, zse {
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         zw zwVar;
         MotionEvent motionEvent2;
-        fqe fqeVar = this.e;
-        int childCount = fqeVar.getChildCount();
+        kqe kqeVar = this.e;
+        int childCount = kqeVar.getChildCount();
         int i = 0;
         while (i < childCount) {
-            zpe e = fqeVar.e(i);
-            ype ypeVar = e.b;
-            if (ypeVar instanceof gx) {
-                gx gxVar = (gx) ypeVar;
+            eqe e = kqeVar.e(i);
+            dqe dqeVar = e.b;
+            if (dqeVar instanceof gx) {
+                gx gxVar = (gx) dqeVar;
                 mw mwVar = this.c;
                 zw zwVar2 = this;
                 MotionEvent motionEvent3 = motionEvent;
@@ -318,28 +318,28 @@ public final class zw extends FrameLayout implements eqe, zse {
         return l.i(zwVar3.a, zwVar3.b, motionEvent4, zwVar3, zwVar3.d, zwVar3.n, 0) || super.onTouchEvent(motionEvent4);
     }
 
-    public void setBlock(slc slcVar) {
+    public void setBlock(kkc kkcVar) {
         int i;
-        this.s = slcVar;
-        int i2 = ave.X5;
+        this.s = kkcVar;
+        int i2 = eve.X5;
         ((l) this.a).getClass();
-        pm.y3(this.c, ave.v0(null, i2, false));
-        fqe fqeVar = this.e;
-        fqeVar.U.clear();
-        fqeVar.O.clear();
-        fqeVar.i();
-        fqeVar.setDrawLines(this.s.bordered);
-        fqeVar.setStriped(this.s.striped);
-        iy iyVar = this.b;
-        fqeVar.setRtl(iyVar != null && iyVar.K);
+        pm.y3(this.c, eve.v0(null, i2, false));
+        kqe kqeVar = this.e;
+        kqeVar.U.clear();
+        kqeVar.O.clear();
+        kqeVar.i();
+        kqeVar.setDrawLines(this.s.bordered);
+        kqeVar.setStriped(this.s.striped);
+        hy hyVar = this.b;
+        kqeVar.setRtl(hyVar != null && hyVar.K);
         if (this.s.rows.isEmpty()) {
             i = 0;
         } else {
-            lmc lmcVar = this.s.rows.get(0);
-            int size = lmcVar.cells.size();
+            elc elcVar = this.s.rows.get(0);
+            int size = elcVar.cells.size();
             i = 0;
             for (int i3 = 0; i3 < size; i3++) {
-                int i4 = lmcVar.cells.get(i3).colspan;
+                int i4 = elcVar.cells.get(i3).colspan;
                 if (i4 == 0) {
                     i4 = 1;
                 }
@@ -348,28 +348,28 @@ public final class zw extends FrameLayout implements eqe, zse {
         }
         int size2 = this.s.rows.size();
         for (int i5 = 0; i5 < size2; i5++) {
-            lmc lmcVar2 = this.s.rows.get(i5);
-            int size3 = lmcVar2.cells.size();
+            elc elcVar2 = this.s.rows.get(i5);
+            int size3 = elcVar2.cells.size();
             int i6 = 0;
             for (int i7 = 0; i7 < size3; i7++) {
-                kmc kmcVar = lmcVar2.cells.get(i7);
-                int i8 = kmcVar.colspan;
+                dlc dlcVar = elcVar2.cells.get(i7);
+                int i8 = dlcVar.colspan;
                 if (i8 == 0) {
                     i8 = 1;
                 }
-                int i9 = kmcVar.rowspan;
+                int i9 = dlcVar.rowspan;
                 if (i9 == 0) {
                     i9 = 1;
                 }
-                if (kmcVar.text != null) {
-                    fqeVar.c(kmcVar, i6, i5, i8);
+                if (dlcVar.text != null) {
+                    kqeVar.c(dlcVar, i6, i5, i8);
                 } else {
-                    fqeVar.b(i6, i5, i8, i9);
+                    kqeVar.b(i6, i5, i8, i9);
                 }
                 i6 += i8;
             }
         }
-        fqeVar.setColumnCount(i);
+        kqeVar.setColumnCount(i);
         this.r = true;
         requestLayout();
     }

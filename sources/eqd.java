@@ -1,13 +1,26 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class eqd extends TLObject {
-    public static eqd TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (eqd) TLObject.TLdeserialize("payments.GiveawayInfo", i != -512366993 ? i != 13456752 ? i != 1130879648 ? null : new fqd() : new TLRPC.TL_payments_giveawayInfoResults_layer186() : new gqd(), inputSerializedData, i, z);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class eqd extends dqd {
+    public h1d reason;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.checkCanSendGiftResultFail";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.reason = h1d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-706379148);
+        this.reason.serializeToStream(outputSerializedData);
     }
 }

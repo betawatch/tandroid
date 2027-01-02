@@ -1,47 +1,52 @@
 // default package
 
-import android.view.WindowInsetsAnimation;
-import android.widget.FrameLayout;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class zag extends abg {
-    public final WindowInsetsAnimation e;
+public class zag extends cbg {
+    public final WindowInsets.Builder c;
 
-    public zag(WindowInsetsAnimation windowInsetsAnimation) {
-        super(0, null, 0L);
-        this.e = windowInsetsAnimation;
+    public zag(mbg mbgVar) {
+        super(mbgVar);
+        WindowInsets g = mbgVar.g();
+        this.c = g != null ? mu1.i(g) : mu1.h();
     }
 
-    public static ut5 e(WindowInsetsAnimation.Bounds bounds) {
-        return ut5.c(bounds.getUpperBound());
+    @Override // cbg
+    public mbg b() {
+        a();
+        mbg h = mbg.h(null, this.c.build());
+        h.a.q(this.b);
+        return h;
     }
 
-    public static ut5 f(WindowInsetsAnimation.Bounds bounds) {
-        return ut5.c(bounds.getLowerBound());
+    @Override // cbg
+    public void e(wr5 wr5Var) {
+        this.c.setMandatorySystemGestureInsets(wr5Var.d());
     }
 
-    public static void g(FrameLayout frameLayout, oag oagVar) {
-        frameLayout.setWindowInsetsAnimationCallback(new yag(oagVar));
+    @Override // cbg
+    public void f(wr5 wr5Var) {
+        this.c.setStableInsets(wr5Var.d());
     }
 
-    @Override // abg
-    public final long a() {
-        return this.e.getDurationMillis();
+    @Override // cbg
+    public void g(wr5 wr5Var) {
+        this.c.setSystemGestureInsets(wr5Var.d());
     }
 
-    @Override // abg
-    public final float b() {
-        return this.e.getInterpolatedFraction();
+    @Override // cbg
+    public void h(wr5 wr5Var) {
+        this.c.setSystemWindowInsets(wr5Var.d());
     }
 
-    @Override // abg
-    public final int c() {
-        return this.e.getTypeMask();
+    @Override // cbg
+    public void i(wr5 wr5Var) {
+        this.c.setTappableElementInsets(wr5Var.d());
     }
 
-    @Override // abg
-    public final void d(float f) {
-        this.e.setFraction(f);
+    public zag() {
+        this.c = mu1.h();
     }
 }

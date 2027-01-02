@@ -1,116 +1,204 @@
 // default package
 
+import android.net.Uri;
+import android.util.SparseIntArray;
+import com.google.android.gms.cast.MediaInfo;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import java.io.Serializable;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class cu6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cw6 b;
-    public final /* synthetic */ long c;
+public final class cu6 {
+    public long a;
+    public Object b;
+    public Object c;
+    public Serializable d;
+    public Object e;
+    public Object f = new du6();
+    public Object g = new gu6();
+    public Object h = Collections.EMPTY_LIST;
+    public Object i;
+    public Object j;
+    public Object k;
+    public Object l;
+    public Object m;
 
-    public /* synthetic */ cu6(cw6 cw6Var, long j, byte b) {
-        this.a = b;
-        this.b = cw6Var;
-        this.c = j;
+    public cu6() {
+        sn4 sn4Var = xp5.b;
+        this.i = da9.e;
+        this.l = new iu6();
+        this.m = mu6.d;
+        this.a = -9223372036854775807L;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        byte b = this.a;
-        cw6 cw6Var = this.b;
-        long j = this.c;
-        int i2 = 0;
-        switch (b) {
-            case 0:
-                bm6 bm6Var = cw6Var.C1;
-                ArrayList arrayList = (ArrayList) bm6Var.f(j);
-                if (arrayList != null) {
-                    for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                        fac facVar = (fac) arrayList.get(i3);
-                        int i4 = cw6Var.currentAccount;
-                        vi7 a = vi7.a(j, z77.j2(i4, facVar, gd2.b0(i4, j), false));
-                        cw6Var.D1.remove(a);
-                        cw6Var.getNotificationCenter().k(72, null, a);
+    public static /* bridge */ /* synthetic */ void b(cu6 cu6Var) {
+        SparseIntArray sparseIntArray = (SparseIntArray) cu6Var.e;
+        sparseIntArray.clear();
+        for (int i = 0; i < ((ArrayList) cu6Var.d).size(); i++) {
+            sparseIntArray.put(((Integer) ((ArrayList) cu6Var.d).get(i)).intValue(), i);
+        }
+    }
+
+    public final pu6 a() {
+        ku6 ku6Var;
+        gu6 gu6Var = (gu6) this.g;
+        d7i.q(gu6Var.b == null || gu6Var.a != null);
+        Uri uri = (Uri) this.e;
+        if (uri != null) {
+            String str = (String) this.c;
+            gu6 gu6Var2 = (gu6) this.g;
+            ku6Var = new ku6(uri, str, gu6Var2.a != null ? new hu6(gu6Var2) : null, (bu6) this.j, (List) this.h, (String) this.d, (xp5) this.i, this.a);
+        } else {
+            ku6Var = null;
+        }
+        String str2 = (String) this.b;
+        if (str2 == null) {
+            str2 = "";
+        }
+        String str3 = str2;
+        du6 du6Var = (du6) this.f;
+        du6Var.getClass();
+        fu6 fu6Var = new fu6(du6Var);
+        iu6 iu6Var = (iu6) this.l;
+        iu6Var.getClass();
+        ju6 ju6Var = new ju6(iu6Var);
+        xu6 xu6Var = (xu6) this.k;
+        if (xu6Var == null) {
+            xu6Var = xu6.M;
+        }
+        return new pu6(str3, fu6Var, ku6Var, ju6Var, xu6Var, (mu6) this.m);
+    }
+
+    public final void c() {
+        i();
+        ((ArrayList) this.d).clear();
+        ((SparseIntArray) this.e).clear();
+        ((boi) this.f).evictAll();
+        ((ArrayList) this.g).clear();
+        ((v99) this.i).removeCallbacks((ox3) this.j);
+        ((ArrayDeque) this.h).clear();
+        BasePendingResult basePendingResult = (BasePendingResult) this.l;
+        if (basePendingResult != null) {
+            basePendingResult.c();
+            this.l = null;
+        }
+        BasePendingResult basePendingResult2 = (BasePendingResult) this.k;
+        if (basePendingResult2 != null) {
+            basePendingResult2.c();
+            this.k = null;
+        }
+        g();
+        f();
+    }
+
+    public final void d() {
+        BasePendingResult basePendingResult;
+        BasePendingResult basePendingResult2;
+        c7i.e("Must be called from the main thread.");
+        if (this.a == 0 || (basePendingResult = (BasePendingResult) this.l) != null) {
+            return;
+        }
+        if (basePendingResult != null) {
+            basePendingResult.c();
+            this.l = null;
+        }
+        BasePendingResult basePendingResult3 = (BasePendingResult) this.k;
+        if (basePendingResult3 != null) {
+            basePendingResult3.c();
+            this.k = null;
+        }
+        pa9 pa9Var = (pa9) this.c;
+        pa9Var.getClass();
+        c7i.e("Must be called from the main thread.");
+        if (pa9Var.w()) {
+            mjg mjgVar = new mjg(pa9Var);
+            pa9.x(mjgVar);
+            basePendingResult2 = mjgVar;
+        } else {
+            basePendingResult2 = pa9.t();
+        }
+        this.l = basePendingResult2;
+        basePendingResult2.i(new mii(this, (byte) 0));
+    }
+
+    public final long e() {
+        q17 e = ((pa9) this.c).e();
+        if (e == null) {
+            return 0L;
+        }
+        MediaInfo mediaInfo = e.a;
+        int i = mediaInfo == null ? -1 : mediaInfo.b;
+        int i2 = e.e;
+        int i3 = e.f;
+        int i4 = e.x;
+        if (i2 == 1) {
+            if (i3 != 1) {
+                if (i3 != 2) {
+                    if (i3 != 3) {
+                        return 0L;
                     }
+                } else if (i != 2) {
+                    return 0L;
                 }
-                bm6Var.l(j);
-                break;
-            case 1:
-                cw6Var.t1.l(j);
-                break;
-            case 2:
-                cw6 cw6Var2 = this.b;
-                ArrayList[] arrayListArr = cw6Var2.y0;
-                arrayListArr[0].remove(Long.valueOf(j));
-                cw6Var2.z0[0].remove(Long.valueOf(j));
-                long[] jArr = cw6Var2.t0;
-                ArrayList[] arrayListArr2 = cw6Var2.w0;
-                jArr[0] = cw6Var2.r(arrayListArr2[0], false);
-                cw6Var2.getNotificationCenter().k(65, new Object[0]);
-                cw6Var2.L1(false, arrayListArr2[0], arrayListArr[0], cw6Var2.u0[0], jArr[0], cw6Var2.v0);
-                break;
-            default:
-                final long j2 = this.c;
-                final cw6 cw6Var3 = this.b;
-                cw6Var3.getClass();
-                double d = 0.0d;
-                try {
-                    SQLiteCursor queryFinalized = cw6Var3.getMessagesStorage().b.queryFinalized(String.format(Locale.US, "SELECT (SELECT mid FROM messages_v2 WHERE uid = %1$d AND out = 1 ORDER BY mid DESC LIMIT 1), (SELECT MAX(+date) FROM messages_v2 WHERE uid = %1$d AND out = 1)", Long.valueOf(j2)), new Object[0]);
-                    if (queryFinalized.next()) {
-                        i2 = queryFinalized.intValue(0);
-                        i = queryFinalized.intValue(1);
-                    } else {
-                        i = 0;
-                    }
-                    queryFinalized.dispose();
-                    if (i2 > 0 && cw6Var3.getUserConfig().H != 0) {
-                        d = i - cw6Var3.getUserConfig().H;
-                    }
-                } catch (Exception e) {
-                    qe4.g(e, true);
+            }
+            if (i4 == 0) {
+                return 0L;
+            }
+        }
+        return e.b;
+    }
+
+    public final void f() {
+        synchronized (((Set) this.m)) {
+            Iterator it = ((Set) this.m).iterator();
+            if (it.hasNext()) {
+                if (it.next() != null) {
+                    throw new ClassCastException();
                 }
-                final double d2 = d;
-                pm.h3(new Runnable() { // from class: au6
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        cw6 cw6Var4;
-                        long j3;
-                        v1d v1dVar;
-                        int i5 = 0;
-                        while (true) {
-                            cw6Var4 = cw6.this;
-                            int size = cw6Var4.m1.size();
-                            j3 = j2;
-                            if (i5 >= size) {
-                                v1dVar = null;
-                                break;
-                            }
-                            v1dVar = (v1d) cw6Var4.m1.get(i5);
-                            if (v1dVar.peer.user_id == j3) {
-                                break;
-                            } else {
-                                i5++;
-                            }
-                        }
-                        if (v1dVar == null) {
-                            v1dVar = new v1d();
-                            wnc wncVar = new wnc();
-                            v1dVar.peer = wncVar;
-                            wncVar.user_id = j3;
-                            cw6Var4.m1.add(v1dVar);
-                        }
-                        v1dVar.rating = Math.exp(d2 / cw6Var4.getMessagesController().X2) + v1dVar.rating;
-                        Collections.sort(cw6Var4.m1, new ic6((byte) 12));
-                        cw6Var4.getMessagesStorage().a.b(new uu6(cw6Var4, j3, 0, v1dVar.rating));
-                        cw6Var4.getNotificationCenter().k(ws7.U0, new Object[0]);
-                    }
-                });
-                break;
+                throw null;
+            }
+        }
+    }
+
+    public final void g() {
+        synchronized (((Set) this.m)) {
+            Iterator it = ((Set) this.m).iterator();
+            if (it.hasNext()) {
+                if (it.next() != null) {
+                    throw new ClassCastException();
+                }
+                throw null;
+            }
+        }
+    }
+
+    public final void h() {
+        synchronized (((Set) this.m)) {
+            Iterator it = ((Set) this.m).iterator();
+            if (it.hasNext()) {
+                if (it.next() != null) {
+                    throw new ClassCastException();
+                }
+                throw null;
+            }
+        }
+    }
+
+    public final void i() {
+        synchronized (((Set) this.m)) {
+            Iterator it = ((Set) this.m).iterator();
+            if (it.hasNext()) {
+                if (it.next() != null) {
+                    throw new ClassCastException();
+                }
+                throw null;
+            }
         }
     }
 }

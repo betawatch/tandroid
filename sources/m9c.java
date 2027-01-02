@@ -2,25 +2,24 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class m9c extends l9c {
+public class m9c extends b9c {
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "langPackString";
+        return "messageActionChatAddUser";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.key = inputSerializedData.readString(z);
-        this.value = inputSerializedData.readString(z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.users = Vector.deserializeLong(inputSerializedData, z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-892239370);
-        outputSerializedData.writeString(this.key);
-        outputSerializedData.writeString(this.value);
+        outputSerializedData.writeInt32(365886720);
+        Vector.serializeLong(outputSerializedData, this.users);
     }
 }

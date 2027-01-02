@@ -1,17 +1,7 @@
 // default package
 
-import android.widget.FrameLayout;
-import java.util.HashSet;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class r5g extends FrameLayout implements tue {
-    @Override // tue
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ave.U6));
-    }
-
-    @Override // tue
-    public final void updateColors() {
-    }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class r5g {
+    public static final op a = new op("Wearable.API", new jt5((byte) 18), new mp());
 }

@@ -1,55 +1,22 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class pi5 {
-    public final int c;
-    public i0f e;
-    public boolean f;
-    public int g;
-    public int h;
-    public bnc i;
-    public String k;
-    public int l;
-    public int m;
-    public boolean n;
-    public final ArrayList a = new ArrayList();
-    public final HashMap b = new HashMap();
-    public int d = -1;
-    public int j = ConnectionsManager.DEFAULT_DATACENTER_ID;
+public final class pi5 extends qi5 {
+    public final String x;
+    public final xp5 y;
 
-    public pi5(int i) {
-        this.c = i;
+    public pi5(String str, pi5 pi5Var, String str2, long j, int i, long j2, xr3 xr3Var, String str3, String str4, long j3, long j4, boolean z, List list) {
+        super(str, pi5Var, j, i, j2, xr3Var, str3, str4, j3, j4, z);
+        this.x = str2;
+        this.y = xp5.q(list);
     }
 
-    public final void a() {
-        if (this.d >= 0) {
-            ConnectionsManager.getInstance(this.c).cancelRequest(this.d, true);
-            this.d = -1;
-        }
-        i0f i0fVar = this.e;
-        if (i0fVar != null) {
-            i0fVar.run();
-            this.e = null;
-        }
-        this.a.clear();
-        this.b.clear();
-        this.g = 0;
-        this.h = 0;
-        this.i = null;
-        this.j = 2147483637;
-        this.k = null;
-        this.l = 0;
-        this.m = 0;
-        this.n = false;
-    }
-
-    public final int b() {
-        int i = this.l >= this.a.size() - 1 ? 0 : 1;
-        return this.l > 0 ? i | 2 : i;
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public pi5(String str, long j, long j2, String str2, String str3) {
+        this(str, null, "", 0L, -1, -9223372036854775807L, null, str2, str3, j, j2, false, da9.e);
+        sn4 sn4Var = xp5.b;
     }
 }

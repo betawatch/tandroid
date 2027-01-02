@@ -1,23 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class a80 implements lw7 {
+public final class a80 implements vt7 {
     public static final a80 a = new a80();
-    public static final hd4 b = hd4.c("baseAddress");
-    public static final hd4 c = hd4.c("size");
-    public static final hd4 d = hd4.c("name");
-    public static final hd4 e = hd4.c("uuid");
+    public static final ob4 b = ob4.c("threads");
+    public static final ob4 c = ob4.c("exception");
+    public static final ob4 d = ob4.c("appExitInfo");
+    public static final ob4 e = ob4.c("profilingManagerInfo");
+    public static final ob4 f = ob4.c("signal");
+    public static final ob4 g = ob4.c("binaries");
 
-    @Override // u44
+    @Override // c34
     public final void a(Object obj, Object obj2) {
-        sz2 sz2Var = (sz2) obj;
-        mw7 mw7Var = (mw7) obj2;
-        mw7Var.g(b, ((ua0) sz2Var).a);
-        ua0 ua0Var = (ua0) sz2Var;
-        mw7Var.g(c, ua0Var.b);
-        mw7Var.a(d, ua0Var.c);
-        String str = ua0Var.d;
-        mw7Var.a(e, str != null ? str.getBytes(j03.a) : null);
+        xy2 xy2Var = (xy2) obj;
+        wt7 wt7Var = (wt7) obj2;
+        wt7Var.a(b, ((sa0) xy2Var).a);
+        sa0 sa0Var = (sa0) xy2Var;
+        wt7Var.a(c, sa0Var.b);
+        wt7Var.a(d, sa0Var.c);
+        wt7Var.a(e, sa0Var.d);
+        wt7Var.a(f, sa0Var.e);
+        wt7Var.a(g, sa0Var.f);
     }
 }

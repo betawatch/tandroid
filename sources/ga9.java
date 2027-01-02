@@ -1,44 +1,44 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class ga9 extends jq5 {
+    public final transient bq5 d;
+    public final transient ha9 e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class ga9 {
-    public final int a;
-    public final h4c b;
-    public final int c;
-    public final byte[] d;
-    public final nv8 e;
-    public final yjf f;
-    public String g;
-    public boolean h;
-    public boolean i;
-    public final ArrayList j = new ArrayList();
-
-    public ga9(int i, h4c h4cVar, int i2, byte[] bArr, nv8 nv8Var, yjf yjfVar) {
-        this.a = i;
-        this.b = h4cVar;
-        this.c = i2;
-        this.d = bArr;
-        this.e = nv8Var;
-        this.f = yjfVar;
+    public ga9(bq5 bq5Var, ha9 ha9Var) {
+        this.d = bq5Var;
+        this.e = ha9Var;
     }
 
-    public final void a() {
-        if (this.h || this.i) {
-            return;
-        }
-        byte b = 1;
-        this.i = true;
-        kbe kbeVar = new kbe();
-        String str = this.g;
-        kbeVar.limit = str != null ? 10 : 15;
-        kbeVar.peer = this.b;
-        kbeVar.id = this.c;
-        kbeVar.option = this.d;
-        kbeVar.offset = str;
-        ConnectionsManager.getInstance(this.a).sendRequestTyped(kbeVar, new mc((byte) 0), new ba9(this, b));
+    @Override // jq5, tp5
+    public final xp5 c() {
+        return this.e;
+    }
+
+    @Override // tp5, java.util.AbstractCollection, java.util.Collection
+    public final boolean contains(Object obj) {
+        return this.d.get(obj) != null;
+    }
+
+    @Override // tp5
+    public final int g(int i, Object[] objArr) {
+        return this.e.g(i, objArr);
+    }
+
+    @Override // tp5
+    public final boolean m() {
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    /* renamed from: n */
+    public final ugf iterator() {
+        return this.e.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.d.size();
     }
 }

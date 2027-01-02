@@ -4,39 +4,41 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class c8d extends a2d {
-    public boolean delete;
-    public scd exception;
-    public int flags;
-    public boolean open_external_browser;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class c8d extends e2d {
+    public boolean available;
+    private int flags;
+    public int left;
+    public long min_amount;
+    public String relayer_address;
+    public int reset_at;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateWebBrowserException";
+        return "updateWalletGaslessInfo";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.delete = TLObject.hasFlag(readInt32, 2);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.open_external_browser = inputSerializedData.readBool(z);
-        }
-        this.exception = scd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.available = TLObject.hasFlag(readInt32, 1);
+        this.left = inputSerializedData.readInt32(z);
+        this.reset_at = inputSerializedData.readInt32(z);
+        this.min_amount = inputSerializedData.readInt64(z);
+        this.relayer_address = inputSerializedData.readString(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(335872721);
-        int flag = TLObject.setFlag(this.flags, 2, this.delete);
+        outputSerializedData.writeInt32(-1464984404);
+        int flag = TLObject.setFlag(this.flags, 1, this.available);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeBool(this.open_external_browser);
-        }
-        this.exception.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.left);
+        outputSerializedData.writeInt32(this.reset_at);
+        outputSerializedData.writeInt64(this.min_amount);
+        outputSerializedData.writeString(this.relayer_address);
     }
 }

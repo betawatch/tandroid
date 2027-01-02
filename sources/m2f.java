@@ -1,27 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public enum m2f extends s3f {
+public enum m2f extends w3f {
     public m2f() {
-        super("SelfClosingStartTag", 41);
+        super("AttributeValue_singleQuoted", 38);
     }
 
-    @Override // s3f
-    public final void c(c1f c1fVar, fl1 fl1Var) {
-        char d = fl1Var.d();
-        n1f n1fVar = s3f.a;
-        if (d == '>') {
-            c1fVar.i.l = true;
-            c1fVar.k();
-            c1fVar.c = n1fVar;
-        } else if (d == 65535) {
-            c1fVar.l(this);
-            c1fVar.c = n1fVar;
+    @Override // w3f
+    public final void c(g1f g1fVar, yk1 yk1Var) {
+        String g = yk1Var.g(w3f.I0);
+        int length = g.length();
+        b1f b1fVar = g1fVar.i;
+        if (length > 0) {
+            b1fVar.w(g);
         } else {
-            c1fVar.m(this);
-            fl1Var.q();
-            c1fVar.c = s3f.a0;
+            b1fVar.j = true;
+        }
+        char d = yk1Var.d();
+        if (d == 0) {
+            g1fVar.m(this);
+            g1fVar.i.v((char) 65533);
+            return;
+        }
+        if (d == 65535) {
+            g1fVar.l(this);
+            g1fVar.c = w3f.a;
+            return;
+        }
+        if (d != '&') {
+            if (d != '\'') {
+                g1fVar.i.v(d);
+                return;
+            } else {
+                g1fVar.c = w3f.h0;
+                return;
+            }
+        }
+        int[] c = g1fVar.c('\'', true);
+        b1f b1fVar2 = g1fVar.i;
+        if (c != null) {
+            b1fVar2.x(c);
+        } else {
+            b1fVar2.v('&');
         }
     }
 }

@@ -1,40 +1,31 @@
 // default package
 
-import java.util.List;
+import android.content.SharedPreferences;
+import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class pr2 implements bca {
-    public final bca a;
-    public final vr5 b;
+public abstract class pr2 {
+    public final String a;
+    public String b;
+    public final CopyOnWriteArrayList c = new CopyOnWriteArrayList();
 
-    public pr2(bca bcaVar, List list) {
-        this.a = bcaVar;
-        this.b = vr5.q(list);
+    public pr2(String str) {
+        this.a = str;
     }
 
-    @Override // bca
-    public final boolean d() {
-        return this.a.d();
+    public final void a(Runnable runnable) {
+        this.c.addIfAbsent(runnable);
     }
 
-    @Override // bca
-    public final long h() {
-        return this.a.h();
-    }
+    public abstract boolean b(SharedPreferences.Editor editor, e7c e7cVar);
 
-    @Override // bca
-    public final boolean u(ie6 ie6Var) {
-        return this.a.u(ie6Var);
-    }
+    public abstract boolean c(SharedPreferences.Editor editor);
 
-    @Override // bca
-    public final long v() {
-        return this.a.v();
-    }
+    public abstract void d(SharedPreferences sharedPreferences);
 
-    @Override // bca
-    public final void w(long j) {
-        this.a.w(j);
+    public final String e() {
+        String str = this.b;
+        return str != null ? str : this.a;
     }
 }

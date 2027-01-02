@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class v9 implements v19, z5a {
+public final class v9 implements my8, p1a {
     public final Object a;
 
     public /* synthetic */ v9(Object obj) {
@@ -13,20 +13,11 @@ public final class v9 implements v19, z5a {
         if (obj != null) {
             return new v9(obj);
         }
-        scg.i("instance cannot be null");
+        tag.j("instance cannot be null");
         return null;
     }
 
-    public final Object b() {
-        if (fsg.b == null) {
-            fsg.b = new t50();
-        }
-        synchronized (fsg.a) {
-        }
-        throw new IllegalStateException("Must call PhenotypeContext.setContext() first");
-    }
-
-    @Override // w19
+    @Override // ny8
     public final Object get() {
         return this.a;
     }

@@ -1,24 +1,22 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class xfc extends mfc {
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "messageMediaGeo";
-    }
+public abstract class xfc extends TLObject {
+    public long channel_id;
+    public boolean comments;
+    public int flags;
+    public int max_id;
+    public int read_max_id;
+    public ArrayList<ylc> recent_repliers = new ArrayList<>();
+    public int replies;
+    public int replies_pts;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.geo = lyb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1457575028);
-        this.geo.serializeToStream(outputSerializedData);
+    public static xfc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (xfc) TLObject.TLdeserialize("MessageReplies", i != -2083123262 ? i != 1093204652 ? null : new zfc() : new yfc(), inputSerializedData, i, z);
     }
 }

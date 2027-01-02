@@ -1,56 +1,109 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.ContentValues;
+import android.net.Uri;
+import org.telegram.messenger.GcmPushListenerService;
+import org.telegram.messenger.PushListenerController;
+import org.telegram.messenger.SmsReceiver;
+import org.telegram.messenger.a;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
 public final /* synthetic */ class cu2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ nu2 b;
-    public final /* synthetic */ s8d c;
+    public final /* synthetic */ String b;
 
-    public /* synthetic */ cu2(nu2 nu2Var, s8d s8dVar, byte b) {
-        this.a = b;
-        this.b = nu2Var;
-        this.c = s8dVar;
+    public /* synthetic */ cu2(t8g t8gVar, String str) {
+        this.a = (byte) 11;
+        this.b = str;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        String str;
-        byte b = this.a;
-        s8d s8dVar = this.c;
-        nu2 nu2Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                if (s8dVar != null && nu2Var.Q == null && nu2Var.R == null) {
-                    if (s8dVar.phone == null && (str = nu2Var.P) != null) {
-                        s8dVar.phone = oc8.i(str, false);
+                Uri parse = Uri.parse(this.b);
+                ContentValues contentValues = new ContentValues();
+                contentValues.put("last_time_contacted", Long.valueOf(System.currentTimeMillis()));
+                a.b.getContentResolver().update(parse, contentValues, null, null);
+                return;
+            case 1:
+                ab4.h(this.b).e(0L);
+                return;
+            case 2:
+                String str = this.b;
+                try {
+                    xc4.j().a.write(xc4.j().b.format(System.currentTimeMillis()) + " W/tmessages: " + str + "\n");
+                    xc4.j().a.flush();
+                    return;
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    return;
+                }
+            case 3:
+                String str2 = this.b;
+                try {
+                    xc4.j().a.write(xc4.j().b.format(System.currentTimeMillis()) + " E/tmessages: " + str2 + "\n");
+                    xc4.j().a.flush();
+                    return;
+                } catch (Exception e2) {
+                    e2.printStackTrace();
+                    return;
+                }
+            case 4:
+                String str3 = this.b;
+                try {
+                    xc4.j().a.write(xc4.j().b.format(System.currentTimeMillis()) + " D/tmessages: " + str3 + "\n");
+                    xc4.j().a.flush();
+                    return;
+                } catch (Exception e3) {
+                    e3.printStackTrace();
+                    if (pm.H1(e3)) {
+                        LaunchActivity.E(1);
+                        return;
                     }
-                    nu2Var.b.setText(s8dVar.first_name);
-                    yv3 yv3Var = nu2Var.b.d;
-                    yv3Var.setSelection(yv3Var.length());
-                    nu2Var.c.setText(s8dVar.last_name);
+                    return;
                 }
-                t8d c2 = nu2Var.getMessagesController().c2(nu2Var.L);
-                if (c2 != null) {
-                    TLRPC.TL_textWithEntities tL_textWithEntities = c2.note;
-                    zv3 zv3Var = nu2Var.d;
-                    if (tL_textWithEntities != null) {
-                        zv3Var.setText(tL_textWithEntities);
-                    } else {
-                        zv3Var.setText("");
-                    }
+            case 5:
+                String str4 = this.b;
+                int i = GcmPushListenerService.n;
+                if (i21.a) {
+                    xc4.b("Refreshed FCM token: " + str4);
                 }
-                if (nu2Var.N) {
-                    nu2Var.d.d.requestFocus();
-                    pm.J3(nu2Var.d.d);
-                    break;
+                a.v();
+                PushListenerController.sendRegistrationToServer(2, str4);
+                return;
+            case 6:
+                String str5 = this.b;
+                u65 u65Var = ryh.b;
+                if (u65Var == null || !str5.equals(u65Var.d)) {
+                    return;
                 }
-                break;
+                ryh.b.c("STORAGE_CANCELED");
+                ryh.b.e();
+                return;
+            case 7:
+                xc6.j(this.b);
+                return;
+            case 8:
+                String str6 = this.b;
+                int i2 = SmsReceiver.a;
+                jq7.e().k(jq7.p4, str6);
+                return;
+            case 9:
+                xc6.g(xc6.s(this.b), null);
+                return;
+            case 10:
+                pm.g(this.b);
+                return;
             default:
-                nu2Var.k0(s8dVar);
-                break;
+                throw null;
         }
+    }
+
+    public /* synthetic */ cu2(String str, byte b) {
+        this.a = b;
+        this.b = str;
     }
 }

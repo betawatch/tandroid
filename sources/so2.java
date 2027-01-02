@@ -1,25 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class so2 extends uo2 {
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ wo2 h;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class so2 extends zef {
-    public static final /* synthetic */ int b = 0;
-
-    static {
-        zef.h(new so2());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ so2(wo2 wo2Var, byte b) {
+        super(wo2Var);
+        this.f = b;
+        this.h = wo2Var;
     }
 
-    @Override // zef
-    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
-        long j = affVar.C;
-        ((to2) view).a((int) j, (int) (j >>> 32), affVar.k, affVar.m, affVar.o, affVar.r);
-    }
-
-    @Override // zef
-    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
-        return new to2(wueVar, context, false);
+    @Override // uo2
+    public final Object a(int i) {
+        byte b = this.f;
+        wo2 wo2Var = this.h;
+        switch (b) {
+            case 0:
+                return wo2Var.g(i);
+            case 1:
+                return new vo2(wo2Var, i);
+            default:
+                return wo2Var.l(i);
+        }
     }
 }

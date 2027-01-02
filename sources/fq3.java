@@ -1,80 +1,42 @@
 // default package
 
-import android.graphics.LinearGradient;
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class fq3 implements my8 {
+    public static final Object c = new Object();
+    public volatile my8 a;
+    public volatile Object b;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class fq3 extends CharacterStyle implements UpdateAppearance {
-    public final /* synthetic */ byte a;
-    public final Object b;
-
-    public /* synthetic */ fq3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public static my8 a(my8 my8Var) {
+        if (my8Var instanceof fq3) {
+            return my8Var;
+        }
+        fq3 fq3Var = new fq3();
+        fq3Var.b = c;
+        fq3Var.a = my8Var;
+        return fq3Var;
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        float A;
-        float A2;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                gq3 gq3Var = (gq3) obj;
-                LinearGradient linearGradient = gq3Var.k;
-                if (linearGradient != null && gq3Var.m > 0.0f) {
-                    textPaint.setShader(linearGradient);
-                    textPaint.setColor(-1);
-                    break;
-                }
-                break;
-            case 1:
-                jwf jwfVar = (jwf) obj;
-                float f = (lwf.W3 - jwfVar.c) / 360.0f;
-                if (f <= 0.0f) {
-                    A = jwfVar.d;
-                } else if (f >= 1.0f) {
-                    A = 1.0f;
-                } else {
-                    float f2 = jwfVar.d;
-                    A = of4.A(1.0f, (float) Math.pow(1.0f - f, 3.0d), 1.0f - f2, f2);
-                }
-                float max = Math.max(0.0f, Math.min(1.0f, (((lwf.W3 - jwfVar.c) / 1500.0f) - 0.2f) / 0.8f));
-                float B = loa.B(max, 2.0f, 3.0f, max * max);
-                int alpha = textPaint.getAlpha();
-                textPaint.setColor(en2.f(B, lwf.X3, lwf.Y3));
-                textPaint.setAlpha((int) (alpha * A));
-                float f3 = lwf.Z3;
-                if (f3 > 0.0f && B < 1.0f) {
-                    textPaint.setShadowLayer(f3, 0.0f, 0.0f, ave.q1((1.0f - B) * 0.55f * A, lwf.X3));
-                    break;
-                }
-                break;
-            default:
-                xwf xwfVar = (xwf) obj;
-                float f4 = (ywf.h2 - xwfVar.c) / 360.0f;
-                if (f4 <= 0.0f) {
-                    A2 = xwfVar.d;
-                } else if (f4 >= 1.0f) {
-                    A2 = 1.0f;
-                } else {
-                    float f5 = xwfVar.d;
-                    A2 = of4.A(1.0f, (float) Math.pow(1.0f - f4, 3.0d), 1.0f - f5, f5);
-                }
-                float b2 = ywf.b((((ywf.h2 - xwfVar.c) / 1900.0f) - 0.2f) / 0.8f);
-                float B2 = loa.B(b2, 2.0f, 3.0f, b2 * b2);
-                int alpha2 = textPaint.getAlpha();
-                textPaint.setColor(en2.f(B2, ywf.d2, ywf.e2));
-                textPaint.setAlpha((int) (alpha2 * A2));
-                if (B2 < 1.0f) {
-                    textPaint.setShadowLayer(ywf.f2, 0.0f, 0.0f, ave.q1((1.0f - B2) * 0.55f * A2, ywf.d2));
-                    break;
-                }
-                break;
+    @Override // ny8
+    public final Object get() {
+        Object obj;
+        Object obj2 = this.b;
+        Object obj3 = c;
+        if (obj2 != obj3) {
+            return obj2;
         }
+        synchronized (this) {
+            obj = this.b;
+            if (obj == obj3) {
+                obj = this.a.get();
+                Object obj4 = this.b;
+                if (obj4 != obj3 && obj4 != obj) {
+                    throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
+                }
+                this.b = obj;
+                this.a = null;
+            }
+        }
+        return obj;
     }
 }

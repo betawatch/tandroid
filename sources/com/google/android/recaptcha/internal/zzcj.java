@@ -1,26 +1,26 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-final class zzcj extends ajb implements vu4 {
-    public zzcj(hx2 hx2Var) {
-        super(2, hx2Var);
+final class zzcj extends sdb implements bt4 {
+    public zzcj(iw2 iw2Var) {
+        super(2, iw2Var);
     }
 
-    @Override // ih0
-    public final hx2 create(Object obj, hx2 hx2Var) {
-        return new zzcj(hx2Var);
+    @Override // hh0
+    public final iw2 create(Object obj, iw2 iw2Var) {
+        return new zzcj(iw2Var);
     }
 
-    @Override // vu4
+    @Override // bt4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzcj) create((cy2) obj, (hx2) obj2)).invokeSuspend(fgf.a);
+        return ((zzcj) create((cx2) obj, (iw2) obj2)).invokeSuspend(egf.a);
     }
 
-    @Override // ih0
+    @Override // hh0
     public final Object invokeSuspend(Object obj) {
-        x7i.b(obj);
+        d8i.b(obj);
         Thread.currentThread().setPriority(8);
-        return fgf.a;
+        return egf.a;
     }
 }

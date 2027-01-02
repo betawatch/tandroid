@@ -3,7 +3,7 @@
 import android.view.View;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class a0 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -23,21 +23,21 @@ public final /* synthetic */ class a0 implements View.OnClickListener {
                 e0Var.dismiss();
                 break;
             default:
-                ikb ikbVar = e0Var.R1;
-                if (ikbVar instanceof kkb) {
+                afb afbVar = e0Var.R1;
+                if (afbVar instanceof cfb) {
                     int i = e0Var.b2 + 1;
                     e0Var.b2 = i;
-                    jkb[] jkbVarArr = e0Var.c2;
+                    bfb[] bfbVarArr = e0Var.c2;
                     byte b2 = 0;
-                    if (i >= jkbVarArr.length) {
+                    if (i >= bfbVarArr.length) {
                         e0Var.b2 = 0;
                         i = 0;
                     }
-                    if (jkbVarArr[i] == null) {
-                        b0e b0eVar = new b0e();
-                        b0eVar.tone = kbi.b(ikbVar);
-                        b0eVar.num = i;
-                        ConnectionsManager.getInstance(e0Var.a).sendRequestTyped(b0eVar, new mc(b2), new c0(e0Var, i, b2));
+                    if (bfbVarArr[i] == null) {
+                        g0e g0eVar = new g0e();
+                        g0eVar.tone = hci.b(afbVar);
+                        g0eVar.num = i;
+                        ConnectionsManager.getInstance(e0Var.a).sendRequestTyped(g0eVar, new mc(b2), new c0(e0Var, i, b2));
                     }
                     e0Var.a2.O(true);
                     break;

@@ -1,60 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class dda {
-    public static final cda Companion = new cda();
-    public final Boolean a;
-    public final Double b;
-    public final Integer c;
-    public final Integer d;
-    public final Long e;
+import android.content.Context;
 
-    public /* synthetic */ dda(int i, Boolean bool, Double d, Integer num, Integer num2, Long l) {
-        if (31 != (i & 31)) {
-            u6i.a(i, 31, bda.a.d());
-            throw null;
-        }
-        this.a = bool;
-        this.b = d;
-        this.c = num;
-        this.d = num2;
-        this.e = l;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class dda extends oda {
+    public final /* synthetic */ v62 R;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dda(v62 v62Var, Context context, ave aveVar) {
+        super(0, aveVar, context);
+        this.R = v62Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof dda)) {
-            return false;
-        }
-        dda ddaVar = (dda) obj;
-        return lv5.a(this.a, ddaVar.a) && lv5.a(this.b, ddaVar.b) && lv5.a(this.c, ddaVar.c) && lv5.a(this.d, ddaVar.d) && lv5.a(this.e, ddaVar.e);
-    }
-
-    public final int hashCode() {
-        Boolean bool = this.a;
-        int hashCode = (bool == null ? 0 : bool.hashCode()) * 31;
-        Double d = this.b;
-        int hashCode2 = (hashCode + (d == null ? 0 : d.hashCode())) * 31;
-        Integer num = this.c;
-        int hashCode3 = (hashCode2 + (num == null ? 0 : num.hashCode())) * 31;
-        Integer num2 = this.d;
-        int hashCode4 = (hashCode3 + (num2 == null ? 0 : num2.hashCode())) * 31;
-        Long l = this.e;
-        return hashCode4 + (l != null ? l.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "SessionConfigs(sessionsEnabled=" + this.a + ", sessionSamplingRate=" + this.b + ", sessionTimeoutSeconds=" + this.c + ", cacheDurationSeconds=" + this.d + ", cacheUpdatedTimeSeconds=" + this.e + ')';
-    }
-
-    public dda(Boolean bool, Double d, Integer num, Integer num2, Long l) {
-        this.a = bool;
-        this.b = d;
-        this.c = num;
-        this.d = num2;
-        this.e = l;
+    @Override // oda
+    public final String a() {
+        return ((lda) this.R.h).U1 ? md6.M0(2131745713, null) : md6.M0(2131750368, null);
     }
 }

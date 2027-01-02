@@ -1,54 +1,235 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
 import android.view.View;
-import java.util.HashSet;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class vy0 extends View implements tue {
-    public final /* synthetic */ xy0 a;
+public final class vy0 {
+    private final Path A;
+    public final xy0 a;
+    public final View b;
+    public int c;
+    public int d;
+    public final un e;
+    public final un f;
+    public final Paint g = new Paint(1);
+    public final Paint h = new Paint(1);
+    public final Paint i;
+    public final Paint j;
+    public int k;
+    public final km9 l;
+    public int m;
+    public final int n;
+    public boolean o;
+    public final boolean p;
+    public final float q;
+    public final Bitmap r;
+    public final Drawable s;
+    public int t;
+    public final tre u;
+    public tre v;
+    public float w;
+    public final float[] x;
+    private final Path y;
+    private final Path z;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vy0(xy0 xy0Var, Context context) {
-        super(context);
+    public vy0(View view, xy0 xy0Var) {
+        TextPaint textPaint;
+        nic nicVar;
+        Paint paint = new Paint(1);
+        this.i = paint;
+        this.j = new Paint(3);
+        km9 d0 = eve.d0(822083583, 1, -1);
+        this.l = d0;
+        this.t = -1;
+        this.x = new float[8];
+        this.y = new Path();
+        Path path = new Path();
+        this.z = path;
+        Path path2 = new Path();
+        this.A = path2;
+        this.b = view;
         this.a = xy0Var;
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.a.d);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), pm.n);
-        setTranslationY(pm.n);
-    }
-
-    @Override // tue
-    public final void updateColors() {
-        xy0 xy0Var = this.a;
-        Paint paint = xy0Var.d;
-        try {
-            jz0 jz0Var = xy0Var.a;
-            if (jz0Var != null) {
-                int e = jz0Var.e(ave.v0(null, ave.U6, false));
-                if (paint.getColor() != e) {
-                    paint.setColor(e);
-                    invalidate();
-                    pm.t3(xy0Var, e, true, null);
-                    pm.n3(xy0Var, pm.B(e) >= 0.721f);
+        d0.setCallback(view);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        q33 q33Var = q33.h;
+        this.e = new un(320L, view, q33Var);
+        this.f = new un(320L, view, q33Var);
+        this.r = xy0Var.F;
+        String b = xy0Var.b();
+        textPaint = yy0.getTextPaint();
+        this.u = new tre(lw3.m(b, textPaint.getFontMetricsInt(), false, null, 0), 17.0f, pm.o());
+        int i = xy0Var.q;
+        this.n = i;
+        this.p = pm.B(i) < 0.721f;
+        l lVar = xy0Var.J;
+        if (lVar != null) {
+            ArrayList arrayList = lVar.h0;
+            if (!arrayList.isEmpty()) {
+                Object g = b50.g(1, arrayList);
+                if ((g instanceof xcd) && ((nicVar = ((xcd) g).cached_page) == null || nicVar.local == null)) {
+                    this.s = view.getContext().getResources().getDrawable(R.drawable.msg_instant).mutate();
                 }
             }
-        } catch (Exception e2) {
-            qe4.g(e2, true);
         }
+        this.q = xy0Var.I;
+        path.rewind();
+        path.moveTo(0.0f, 0.0f);
+        path.lineTo(pm.M(12.0f), pm.M(12.0f));
+        path.moveTo(pm.M(12.0f), 0.0f);
+        path.lineTo(0.0f, pm.M(12.0f));
+        path2.rewind();
+        path2.moveTo(0.0f, pm.M(6.33f) / 2.0f);
+        path2.lineTo(pm.M(12.66f) / 2.0f, (-pm.M(6.33f)) / 2.0f);
+        path2.lineTo(pm.M(12.66f), pm.M(6.33f) / 2.0f);
     }
 
-    @Override // tue
-    public final void addColorKeys(HashSet hashSet) {
+    public final void a(float f, float f2, float f3, Canvas canvas, RectF rectF) {
+        int i;
+        float f4;
+        int f5 = im2.f(this.w, this.m, this.n);
+        Paint paint = this.g;
+        paint.setColor(f5);
+        float f6 = f2 * 255.0f;
+        paint.setAlpha((int) f6);
+        paint.setShadowLayer(pm.M(2.33f), 0.0f, pm.M(1.0f), eve.q1(f2, TLObject.FLAG_28));
+        float[] fArr = this.x;
+        fArr[3] = f;
+        fArr[2] = f;
+        fArr[1] = f;
+        int i2 = 0;
+        fArr[0] = f;
+        float V1 = pm.V1(f, 0.0f, this.w);
+        fArr[7] = V1;
+        fArr[6] = V1;
+        fArr[5] = V1;
+        fArr[4] = V1;
+        this.y.rewind();
+        this.y.addRoundRect(rectF, fArr, Path.Direction.CW);
+        canvas.drawPath(this.y, paint);
+        float f7 = this.q;
+        if (f7 <= 0.0f || this.w <= 0.0f || f2 <= 0.0f) {
+            i = -16777216;
+        } else {
+            canvas.save();
+            canvas.clipPath(this.y);
+            int q1 = eve.q1(0.07f * f2 * this.w, pm.B(f5) > 0.721f ? -16777216 : -1);
+            Paint paint2 = this.h;
+            paint2.setColor(q1);
+            float f8 = rectF.left;
+            float f9 = rectF.top;
+            float width = (rectF.width() * f7) + f8;
+            i = -16777216;
+            canvas.drawRect(f8, f9, width, rectF.bottom, paint2);
+            canvas.restore();
+        }
+        float V12 = pm.V1(this.o ? 1.0f : 0.0f, this.p ? 1.0f : 0.0f, this.w);
+        int f10 = im2.f(V12, i, -1);
+        Paint paint3 = this.i;
+        paint3.setColor(f10);
+        paint3.setStrokeWidth(pm.M(2.0f));
+        canvas.save();
+        canvas.translate(rectF.left, rectF.centerY());
+        int f11 = im2.f(V12, 553648127, 553648127);
+        int M = pm.M(25.0f) + (-pm.M(25.0f));
+        int i3 = -pm.M(25.0f);
+        int M2 = pm.M(25.0f) + pm.M(25.0f);
+        int M3 = pm.M(25.0f);
+        km9 km9Var = this.l;
+        km9Var.setBounds(M, i3, M2, M3);
+        if (this.k != f11) {
+            this.k = f11;
+            eve.G1(km9Var, f11, false);
+        }
+        km9Var.draw(canvas);
+        canvas.restore();
+        canvas.save();
+        canvas.translate(rectF.left + pm.M(18.0f), rectF.centerY() - pm.M(6.0f));
+        float f12 = f6 * f3;
+        int i4 = (int) f12;
+        paint3.setAlpha(i4);
+        canvas.drawPath(this.z, paint3);
+        canvas.restore();
+        canvas.save();
+        canvas.translate(rectF.right - pm.M(30.66f), rectF.centerY());
+        paint3.setAlpha((int) ((1.0f - this.w) * f12));
+        canvas.drawPath(this.A, paint3);
+        canvas.restore();
+        Bitmap bitmap = this.r;
+        if (bitmap != null) {
+            int M4 = pm.M(24.0f);
+            canvas.save();
+            Rect rect = pm.Q;
+            float f13 = M4;
+            float f14 = f13 / 2.0f;
+            rect.set((int) (rectF.left + pm.M(56.0f)), (int) (rectF.centerY() - f14), (int) (rectF.left + pm.M(56.0f) + f13), (int) (rectF.centerY() + f14));
+            Paint paint4 = this.j;
+            paint4.setAlpha(i4);
+            canvas.drawBitmap(bitmap, (Rect) null, rect, paint4);
+            canvas.restore();
+            i2 = pm.M(4.0f) + M4;
+        } else {
+            Drawable drawable = this.s;
+            if (drawable != null) {
+                float M5 = pm.M(24.0f);
+                int intrinsicHeight = (int) ((M5 / drawable.getIntrinsicHeight()) * drawable.getIntrinsicWidth());
+                Rect rect2 = pm.Q;
+                float f15 = (M5 / 2.0f) * 0.7f;
+                rect2.set((int) (rectF.left + pm.M(56.0f)), (int) (rectF.centerY() - f15), (int) ((intrinsicHeight * 0.7f) + rectF.left + pm.M(56.0f)), (int) (rectF.centerY() + f15));
+                if (f10 != this.t) {
+                    this.t = f10;
+                    drawable.setColorFilter(new PorterDuffColorFilter(f10, PorterDuff.Mode.SRC_IN));
+                }
+                drawable.setAlpha(i4);
+                drawable.setBounds(rect2);
+                drawable.draw(canvas);
+                i2 = intrinsicHeight - pm.M(2.0f);
+            }
+        }
+        tre treVar = this.v;
+        if (treVar != null) {
+            treVar.p = (int) ((rectF.width() - pm.M(100.0f)) - r6);
+            f4 = 1.0f;
+            treVar.c(rectF.left + pm.M(60.0f) + i2, rectF.centerY(), vd4.g(1.0f, this.w, f2, f3), f10, canvas);
+        } else {
+            f4 = 1.0f;
+        }
+        float width2 = rectF.width() - pm.M(100.0f);
+        tre treVar2 = this.u;
+        treVar2.p = (int) (width2 - r6);
+        float M6 = rectF.left + pm.M(60.0f) + i2;
+        float centerY = rectF.centerY();
+        if (this.v != null) {
+            f4 = this.w;
+        }
+        treVar2.c(M6, centerY, f3 * f4 * f2, f10, canvas);
+    }
+
+    public final float b() {
+        float c = c();
+        return this.f.e(this.d >= 0) * (c < 0.0f ? c + 1.0f : (c < 0.0f || c >= 1.0f) ? (1.0f - Math.min(1.0f, c - 1.0f)) * 0.87f : pm.V1(1.0f, 0.87f, c));
+    }
+
+    public final float c() {
+        if (this.d < 0) {
+            return this.c;
+        }
+        return this.e.f(false, this.c);
     }
 }

@@ -1,17 +1,20 @@
 // default package
 
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class aqc extends ypc {
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "privacyValueAllowBots";
-    }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class aqc extends TLObject {
+    public boolean chosen;
+    public int chosen_order;
+    public int count;
+    public int flags;
+    public int lastDrawnPosition;
+    public zpc reaction;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(558242653);
+    public static aqc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (aqc) TLObject.TLdeserialize("ReactionCount", i != -1546531968 ? i != 1873957073 ? null : new TLRPC.TL_reactionCount_layer144() : new bqc(), inputSerializedData, i, z);
     }
 }

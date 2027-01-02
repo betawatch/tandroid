@@ -1,45 +1,41 @@
 // default package
 
-import android.content.DialogInterface;
-import java.util.Iterator;
-import java.util.Map;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class r11 implements DialogInterface.OnCancelListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-
-    public /* synthetic */ r11(int i, byte b) {
-        this.a = b;
-        this.b = i;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class r11 extends x11 {
+    @Override // x11
+    public final float a() {
+        return 1.0f;
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        int i = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.getInstance(zhf.w0).cancelRequest(i, true);
-                break;
-            default:
-                rf6 D0 = rf6.D0();
-                if (i != 0) {
-                    Iterator it = D0.T.entrySet().iterator();
-                    while (it.hasNext()) {
-                        nf6 nf6Var = (nf6) ((Map.Entry) it.next()).getValue();
-                        if (nf6Var.c == i) {
-                            ConnectionsManager.getInstance(nf6Var.d).cancelRequest(i, true);
-                            it.remove();
-                            nf6Var.a();
-                            break;
-                        }
-                    }
-                    break;
-                }
-                break;
+    @Override // x11
+    public final float c() {
+        return 1.0f;
+    }
+
+    @Override // x11
+    public final int d() {
+        return R.raw.photo_blur;
+    }
+
+    @Override // x11
+    public final float f() {
+        return 0.35f;
+    }
+
+    @Override // x11
+    public final String h(int i) {
+        if (i == 0) {
+            return "blitWithMaskBlurer";
         }
+        if (i == 1) {
+            return "compositeWithMaskBlurer";
+        }
+        if (i != 2) {
+            return null;
+        }
+        return "brush";
     }
 }

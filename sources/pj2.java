@@ -1,26 +1,25 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.List;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
 public final class pj2 {
-    public static final /* synthetic */ int e = 0;
-    public final tye a;
-    public final List b;
-    public final u45 c;
-    public final String d;
+    public final String a;
+    public final String b;
 
-    static {
-        DesugarCollections.unmodifiableList(new ArrayList());
+    public pj2(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
-    public pj2(tye tyeVar, List list, u45 u45Var, String str) {
-        this.a = tyeVar;
-        this.b = list;
-        this.c = u45Var;
-        this.d = str;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof pj2)) {
+            return false;
+        }
+        pj2 pj2Var = (pj2) obj;
+        return this.a.equals(pj2Var.a) && this.b.equals(pj2Var.b);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 }

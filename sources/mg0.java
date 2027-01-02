@@ -3,22 +3,28 @@
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class mg0 extends e4 {
-    public static final Parcelable.Creator<mg0> CREATOR = new avh((byte) 9);
-    public double a;
-    public double b;
+    public static final Parcelable.Creator<mg0> CREATOR = new tuh((byte) 2);
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public String h;
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        double d = this.a;
-        o8i.q(parcel, 2, 8);
-        parcel.writeDouble(d);
-        double d2 = this.b;
-        o8i.q(parcel, 3, 8);
-        parcel.writeDouble(d2);
-        o8i.s(parcel, r);
+        int r = c9i.r(parcel, 20293);
+        c9i.l(parcel, 2, this.a);
+        c9i.l(parcel, 3, this.b);
+        c9i.l(parcel, 4, this.c);
+        c9i.l(parcel, 5, this.d);
+        c9i.l(parcel, 6, this.e);
+        c9i.l(parcel, 7, this.f);
+        c9i.l(parcel, 8, this.h);
+        c9i.s(parcel, r);
     }
 }

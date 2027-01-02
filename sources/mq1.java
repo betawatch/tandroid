@@ -1,82 +1,62 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
+import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class mq1 implements View.OnTouchListener {
-    public final /* synthetic */ byte a;
-    public final int[] b;
-    public final /* synthetic */ Rect c;
-    public final /* synthetic */ Object d;
+public final class mq1 extends o11 {
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ nb2 f;
+    public final /* synthetic */ ku1 g;
+    public final /* synthetic */ Object h;
 
-    public mq1(rd5 rd5Var, Rect rect) {
-        this.a = (byte) 1;
-        this.d = rd5Var;
-        this.c = rect;
-        this.b = new int[2];
+    public /* synthetic */ mq1(ku1 ku1Var, int i, Object obj, nb2 nb2Var, byte b) {
+        this.d = b;
+        this.g = ku1Var;
+        this.e = i;
+        this.h = obj;
+        this.f = nb2Var;
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        yc5 yc5Var;
-        byte b = this.a;
-        Object obj = this.d;
-        int[] iArr = this.b;
-        Rect rect = this.c;
-        switch (b) {
+    @Override // o11
+    public final void c(boolean z) {
+        switch (this.d) {
             case 0:
-                wu1 wu1Var = (wu1) obj;
-                if (motionEvent.getActionMasked() != 0) {
-                    if (motionEvent.getActionMasked() == 4) {
-                        wu1Var.T5(true);
-                        break;
-                    }
-                } else {
-                    o8 o8Var = wu1Var.p9;
-                    if (o8Var != null && o8Var.isShowing()) {
-                        View contentView = wu1Var.p9.getContentView();
-                        contentView.getLocationInWindow(iArr);
-                        int i = iArr[0];
-                        rect.set(i, iArr[1], contentView.getMeasuredWidth() + i, contentView.getMeasuredHeight() + iArr[1]);
-                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                            wu1Var.T5(true);
-                            break;
-                        }
-                    }
+                if (!z) {
+                    pm.i3(new ze((Object) this, this.e, (byte) 15), 240L);
+                    break;
                 }
                 break;
             default:
-                rd5 rd5Var = (rd5) obj;
-                if (motionEvent.getActionMasked() != 0) {
-                    if (motionEvent.getActionMasked() == 4 && (yc5Var = rd5Var.T4) != null && yc5Var.isShowing()) {
-                        rd5Var.T4.dismiss();
-                        break;
-                    }
-                } else {
-                    yc5 yc5Var2 = rd5Var.T4;
-                    if (yc5Var2 != null && yc5Var2.isShowing()) {
-                        View contentView2 = rd5Var.T4.getContentView();
-                        contentView2.getLocationInWindow(iArr);
-                        int i2 = iArr[0];
-                        rect.set(i2, iArr[1], contentView2.getMeasuredWidth() + i2, contentView2.getMeasuredHeight() + iArr[1]);
-                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                            rd5Var.T4.dismiss();
-                            break;
-                        }
-                    }
+                if (!z) {
+                    pm.i3(new ze((Object) this, this.e, (byte) 18), 240L);
+                    break;
                 }
                 break;
         }
-        return false;
     }
 
-    public mq1(wu1 wu1Var, Rect rect) {
-        this.a = (byte) 0;
-        this.d = wu1Var;
-        this.c = rect;
-        this.b = new int[2];
+    @Override // o11
+    public final void d() {
+        byte b = this.d;
+        nb2 nb2Var = this.f;
+        Object obj = this.h;
+        int i = this.e;
+        ku1 ku1Var = this.g;
+        switch (b) {
+            case 0:
+                ku1Var.Gc = i;
+                ku1Var.Hc = 1;
+                ku1Var.Ic = (CharacterStyle) obj;
+                nb2Var.invalidate();
+                break;
+            default:
+                ku1Var.Gc = i;
+                ku1Var.Hc = 3;
+                ku1Var.Jc = (String) obj;
+                nb2Var.invalidate();
+                break;
+        }
     }
 }

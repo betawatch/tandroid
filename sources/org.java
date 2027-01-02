@@ -1,36 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class org extends grg {
-    public final w29 a;
+public final class org extends iog {
+    public final transient urg h;
+    public final transient rrg n;
 
-    public org(w29 w29Var) {
-        this.a = w29Var;
+    public org(urg urgVar, rrg rrgVar) {
+        super((byte) 0);
+        this.h = urgVar;
+        this.n = rrgVar;
     }
 
-    @Override // grg
-    public final Object a() {
-        return this.a;
+    @Override // kmg
+    public final int c(Object[] objArr) {
+        return this.n.c(objArr);
     }
 
-    @Override // grg
-    public final boolean b() {
-        return true;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.h.get(obj) != null;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof org) {
-            return this.a.equals(((org) obj).a);
-        }
-        return false;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.n.listIterator(0);
     }
 
-    public final int hashCode() {
-        return this.a.hashCode() + 1502476572;
-    }
-
-    public final String toString() {
-        return zo6.o("Optional.of(", this.a.toString(), ")");
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

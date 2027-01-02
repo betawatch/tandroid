@@ -1,30 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class e9a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hba b;
-    public final /* synthetic */ g8d c;
+import java.util.Locale;
+import java.util.UUID;
 
-    public /* synthetic */ e9a(hba hbaVar, g8d g8dVar, byte b) {
-        this.a = b;
-        this.b = hbaVar;
-        this.c = g8dVar;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class e9a {
+    public final uye a;
+    public final dkf b;
+
+    public e9a(uye uyeVar, dkf dkfVar) {
+        uyeVar.getClass();
+        dkfVar.getClass();
+        this.a = uyeVar;
+        this.b = dkfVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        g8d g8dVar = this.c;
-        hba hbaVar = this.b;
-        switch (b) {
-            case 0:
-                hbaVar.getMessagesController().d4(g8dVar, false);
-                break;
-            default:
-                hbaVar.getMessagesController().d4(g8dVar, false);
-                break;
-        }
+    public final x8a a(x8a x8aVar) {
+        String str;
+        this.b.getClass();
+        UUID randomUUID = UUID.randomUUID();
+        randomUUID.getClass();
+        String uuid = randomUUID.toString();
+        uuid.getClass();
+        String lowerCase = yab.c(uuid, "-", "").toLowerCase(Locale.ROOT);
+        lowerCase.getClass();
+        String str2 = (x8aVar == null || (str = x8aVar.b) == null) ? lowerCase : str;
+        int i = x8aVar != null ? x8aVar.c + 1 : 0;
+        this.a.getClass();
+        return new x8a(lowerCase, str2, i, uye.a().b);
     }
 }

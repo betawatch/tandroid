@@ -1,65 +1,45 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Region;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class dp9 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ ep9 b;
-    public final /* synthetic */ fp9 c;
-    public final /* synthetic */ View d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class dp9 extends Drawable {
+    public Paint a;
 
-    public /* synthetic */ dp9(ep9 ep9Var, fp9 fp9Var, View view) {
-        this.b = ep9Var;
-        this.c = fp9Var;
-        this.d = view;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        View view = this.d;
-        fp9 fp9Var = this.c;
-        ep9 ep9Var = this.b;
-        switch (b) {
-            case 0:
-                ep9Var.getClass();
-                if (view != null) {
-                    view.post(new dp9(ep9Var, fp9Var, view));
-                    break;
-                }
-                break;
-            default:
-                if (fp9Var != null) {
-                    ep9Var.getClass();
-                    z77 z77Var = fp9Var.b;
-                    if (z77Var != null) {
-                        z77Var.N0 = true;
-                    }
-                    ArrayList arrayList = fp9Var.n;
-                    int size = arrayList.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        kte kteVar = (kte) obj;
-                        if (kteVar instanceof ep9) {
-                            ((ep9) kteVar).x.clear();
-                        }
-                    }
-                } else {
-                    ep9Var.x.clear();
-                }
-                view.invalidate();
-                break;
+    public final void a(Canvas canvas, Path path) {
+        canvas.save();
+        if (Build.VERSION.SDK_INT >= 26) {
+            canvas.clipOutPath(path);
+        } else {
+            canvas.clipPath(path, Region.Op.DIFFERENCE);
         }
+        canvas.drawPath(path, this.a);
+        canvas.restore();
     }
 
-    public /* synthetic */ dp9(ep9 ep9Var, View view, fp9 fp9Var) {
-        this.b = ep9Var;
-        this.d = view;
-        this.c = fp9Var;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.drawCircle(getBounds().centerX(), getBounds().centerY() - pm.M(1.0f), (getBounds().width() - pm.M(8.0f)) / 2.0f, this.a);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

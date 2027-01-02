@@ -4,30 +4,33 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class zbc extends gac {
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public class zbc extends b9c {
+    public long auto_setting_from;
+    public int period;
+
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messageActionGroupCall";
+        return "messageActionSetMessagesTTL";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
         this.flags = inputSerializedData.readInt32(z);
-        this.call = c2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.period = inputSerializedData.readInt32(z);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.duration = inputSerializedData.readInt32(z);
+            this.auto_setting_from = inputSerializedData.readInt64(z);
         }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2047704898);
+        outputSerializedData.writeInt32(1007897979);
         outputSerializedData.writeInt32(this.flags);
-        this.call.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.period);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.duration);
+            outputSerializedData.writeInt64(this.auto_setting_from);
         }
     }
 }

@@ -1,55 +1,49 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Arrays;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final class oh5 {
-    public static final byte[] f = {0, 0, 1};
-    public int a;
-    public int b;
-    public boolean c;
-    public byte d;
-    public Serializable e;
+    public final TextPaint a;
+    public final float b;
+    public final HashMap c;
+    public final RectF d;
+    public final RectF e;
+    public final Paint f;
+    public final ArrayList g;
+    public final float h;
 
-    public final ab0 a() {
-        String str;
-        if (this.d == 7 && (str = (String) this.e) != null) {
-            return new ab0(this.a, this.b, str, this.c);
+    public oh5() {
+        float f;
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        this.b = 1.0f;
+        this.c = new HashMap();
+        this.d = new RectF();
+        this.e = new RectF();
+        Paint paint = new Paint();
+        this.f = paint;
+        this.g = new ArrayList();
+        this.h = 1000.0f / pm.r;
+        textPaint.setTypeface(pm.o());
+        textPaint.setColor(-1);
+        int o = yda.o();
+        if (o == 0) {
+            f = 0.25f;
+            this.b = 0.25f;
+        } else if (o != 1) {
+            f = 0.75f;
+            this.b = 0.75f;
+        } else {
+            f = 0.5f;
+            this.b = 0.5f;
         }
-        StringBuilder sb = new StringBuilder();
-        if (((String) this.e) == null) {
-            sb.append(" processName");
-        }
-        if ((this.d & 1) == 0) {
-            sb.append(" pid");
-        }
-        if ((this.d & 2) == 0) {
-            sb.append(" importance");
-        }
-        if ((this.d & 4) == 0) {
-            sb.append(" defaultProcess");
-        }
-        une.b(os2.o("Missing required properties:", sb));
-        return null;
-    }
-
-    /* JADX WARN: Type inference failed for: r0v4, types: [byte[], java.io.Serializable] */
-    public final void b(int i, int i2, byte[] bArr) {
-        if (this.c) {
-            int i3 = i2 - i;
-            byte[] bArr2 = (byte[]) this.e;
-            int length = bArr2.length;
-            int i4 = this.a + i3;
-            byte[] bArr3 = bArr2;
-            if (length < i4) {
-                ?? copyOf = Arrays.copyOf(bArr2, i4 << 1);
-                this.e = copyOf;
-                bArr3 = copyOf;
-            }
-            System.arraycopy(bArr, i, bArr3, this.a, i3);
-            this.a += i3;
-        }
+        textPaint.setTextSize(pm.M(f * 24.0f));
+        paint.setColor(-1);
     }
 }

@@ -9,7 +9,7 @@ import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class ae implements q8 {
     public int a;
@@ -26,16 +26,16 @@ public final class ae implements q8 {
     public Object l;
     public Object m;
 
-    public ae(int i, r82 r82Var, wue wueVar) {
+    public ae(int i, a82 a82Var, ave aveVar) {
         this.k = new RectF();
         this.l = new Paint(1);
         this.a = i;
-        this.c = r82Var;
-        this.d = wueVar;
-        a79 a79Var = new a79(R.raw.cake, pm.M(66.0f), pm.M(66.0f), true, null);
-        this.e = a79Var;
-        a79Var.D(false);
-        this.m = new a61(r82Var);
+        this.c = a82Var;
+        this.d = aveVar;
+        n39 n39Var = new n39(R.raw.cake, pm.M(66.0f), pm.M(66.0f), true, null);
+        this.e = n39Var;
+        n39Var.D(false);
+        this.m = new u51(a82Var);
     }
 
     @Override // q8
@@ -44,51 +44,51 @@ public final class ae implements q8 {
         int M = pm.M(66.0f);
         int width = (int) getWidth();
         int i = (width - M) / 2;
-        a79 a79Var = (a79) this.e;
-        a79Var.setBounds(i, pm.M(9.0f), i + M, pm.M(9.0f) + M);
-        a79Var.draw(canvas);
-        ore oreVar = (ore) this.g;
+        n39 n39Var = (n39) this.e;
+        n39Var.setBounds(i, pm.M(9.0f), i + M, pm.M(9.0f) + M);
+        n39Var.draw(canvas);
+        tre treVar = (tre) this.g;
         float f = width;
-        oreVar.c((f - oreVar.j()) / 2.0f, pm.M(15.0f) + M, 1.0f, -1, canvas);
-        int h = (int) (((ore) this.g).h() + pm.M(15.0f) + M + pm.M(17.0f));
+        treVar.c((f - treVar.j()) / 2.0f, pm.M(15.0f) + M, 1.0f, -1, canvas);
+        int h = (int) (((tre) this.g).h() + pm.M(15.0f) + M + pm.M(17.0f));
         int i2 = 0;
-        for (int i3 = 0; i3 < ((ore[]) this.h).length; i3++) {
-            i2 = (int) (Math.max(((ore[]) this.h)[i3].j(), ((ore[]) this.i)[i3].j()) + pm.M(9.0f) + pm.M(9.0f) + i2);
+        for (int i3 = 0; i3 < ((tre[]) this.h).length; i3++) {
+            i2 = (int) (Math.max(((tre[]) this.h)[i3].j(), ((tre[]) this.i)[i3].j()) + pm.M(9.0f) + pm.M(9.0f) + i2);
         }
         int i4 = (width - i2) / 2;
         int i5 = 0;
         int i6 = i4;
-        while (i5 < ((ore[]) this.h).length) {
-            float max = Math.max(((ore[]) this.h)[i5].j(), ((ore[]) this.i)[i5].j()) + pm.M(9.0f) + pm.M(9.0f);
+        while (i5 < ((tre[]) this.h).length) {
+            float max = Math.max(((tre[]) this.h)[i5].j(), ((tre[]) this.i)[i5].j()) + pm.M(9.0f) + pm.M(9.0f);
             float f2 = i6;
             float f3 = (max / 2.0f) + f2;
             int i7 = (int) (f2 + max);
-            ore oreVar2 = ((ore[]) this.h)[i5];
-            oreVar2.c(f3 - (oreVar2.j() / 2.0f), h, 0.75f, -1, canvas);
-            ore oreVar3 = ((ore[]) this.i)[i5];
-            oreVar3.c(f3 - (oreVar3.j() / 2.0f), pm.M(16.0f) + h, 1.0f, -1, canvas);
+            tre treVar2 = ((tre[]) this.h)[i5];
+            treVar2.c(f3 - (treVar2.j() / 2.0f), h, 0.75f, -1, canvas);
+            tre treVar3 = ((tre[]) this.i)[i5];
+            treVar3.c(f3 - (treVar3.j() / 2.0f), pm.M(16.0f) + h, 1.0f, -1, canvas);
             i5++;
             i6 = i7;
         }
         if (this.b) {
             int M2 = pm.M(38.0f) + h;
             canvas.save();
-            float j = ((ore) this.j).j() + pm.M(26.0f);
+            float j = ((tre) this.j).j() + pm.M(26.0f);
             float M3 = pm.M(30.0f);
             float f4 = M2;
             rectF.set((f - j) / 2.0f, f4, (f + j) / 2.0f, f4 + M3);
-            float a = ((a61) this.m).a(0.1f);
+            float a = ((u51) this.m).a(0.1f);
             canvas.scale(a, a, rectF.centerX(), rectF.centerY());
             float f5 = M3 / 2.0f;
             canvas.drawRoundRect(rectF, f5, f5, (Paint) this.l);
-            ((ore) this.j).c(rectF.left + pm.M(13.0f), rectF.centerY(), 1.0f, -1, canvas);
+            ((tre) this.j).c(rectF.left + pm.M(13.0f), rectF.centerY(), 1.0f, -1, canvas);
             canvas.restore();
         }
     }
 
     @Override // q8
     public final void c() {
-        ((a79) this.e).N(null);
+        ((n39) this.e).N(null);
     }
 
     @Override // q8
@@ -103,26 +103,26 @@ public final class ae implements q8 {
 
     @Override // q8
     public final boolean g(float f, float f2, MotionEvent motionEvent) {
-        a61 a61Var = (a61) this.m;
+        u51 u51Var = (u51) this.m;
         boolean contains = ((RectF) this.k).contains(motionEvent.getX() - f, motionEvent.getY() - f2);
         if (motionEvent.getAction() == 0) {
-            a61Var.c(contains);
+            u51Var.c(contains);
         } else if (motionEvent.getAction() != 2) {
             if (motionEvent.getAction() == 1) {
-                if (a61Var.i) {
-                    sk.l(((r82) this.c).getContext(), rf6.M0(2131751595, null), rf6.M0(2131751594, null), (elb) this.f, new pk9(this, (byte) 23), null, true, false, (wue) this.d).u();
+                if (u51Var.i) {
+                    sk.l(((a82) this.c).getContext(), md6.M0(2131751595, null), md6.M0(2131751594, null), (wfb) this.f, new tg9(this, (byte) 23), null, true, false, (ave) this.d).K();
                 }
-                a61Var.c(false);
+                u51Var.c(false);
             } else if (motionEvent.getAction() == 3) {
-                a61Var.c(false);
+                u51Var.c(false);
             }
         }
-        return a61Var.i;
+        return u51Var.i;
     }
 
     @Override // q8
     public final float getHeight() {
-        return pm.M(140.0f) + ((int) ((ore) this.g).h()) + (this.b ? pm.M(40.0f) : 0);
+        return pm.M(140.0f) + ((int) ((tre) this.g).h()) + (this.b ? pm.M(40.0f) : 0);
     }
 
     @Override // q8
@@ -132,7 +132,7 @@ public final class ae implements q8 {
 
     @Override // q8
     public final void h() {
-        ((a79) this.e).N((r82) this.c);
+        ((n39) this.e).N((a82) this.c);
     }
 
     @Override // q8

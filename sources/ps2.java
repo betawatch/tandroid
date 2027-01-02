@@ -1,46 +1,51 @@
 // default package
 
-import java.util.function.IntSupplier;
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class ps2 extends is2 {
-    public int d;
-    public IntSupplier e;
-    public int f;
-    public int g;
-    public Integer h;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ps2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Runnable b;
 
-    public final void u() {
-        this.h = 25;
+    public /* synthetic */ ps2(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
     }
 
-    public final qs2 v(oh2 oh2Var) {
-        IntSupplier tu9Var;
-        IntSupplier intSupplier = this.e;
-        if (intSupplier != null) {
-            tu9Var = intSupplier;
-        } else {
-            int i = this.d;
-            r(i >= this.f && i <= this.g, Integer.valueOf(i));
-            tu9Var = new tu9(this.d);
-        }
-        qs2 qs2Var = new qs2(s(), tu9Var, this.f, this.g, this.h, this.a);
-        q(oh2Var, qs2Var);
-        return qs2Var;
-    }
-
-    public final void w(int i) {
-        this.d = i;
-        this.e = null;
-    }
-
-    public final void x(int i, int i2) {
-        if (i > i2) {
-            qf6.j(c50.h(i, i2, "range ", ".."));
-        } else {
-            this.f = i;
-            this.g = i2;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.b;
+        switch (b) {
+            case 0:
+                ConnectionsManager.lambda$cancelRequest$8(runnable);
+                break;
+            case 1:
+                runnable.run();
+                break;
+            case 2:
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+            case 3:
+                OpusDred.lambda$whenReadyForGroupCall$2(runnable);
+                break;
+            case 4:
+                pm.r(runnable);
+                pm.h3(runnable);
+                break;
+            case 5:
+                pm.r(runnable);
+                pm.h3(runnable);
+                break;
+            default:
+                pm.r(runnable);
+                pm.h3(runnable);
+                break;
         }
     }
 }

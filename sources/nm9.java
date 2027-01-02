@@ -1,95 +1,39 @@
 // default package
 
-import android.text.Editable;
-import android.text.SpannableStringBuilder;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class nm9 {
-    public final gk9 a;
-    public final int b;
-    public final int c;
-    public final cn9 d;
-    public final urc e;
-    public final /* synthetic */ om9 f;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class nm9 extends e4 {
+    public static final Parcelable.Creator<nm9> CREATOR = new jig(17);
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+    public final int d;
+    public final int e;
 
-    public nm9(om9 om9Var, gk9 gk9Var, int i, int i2, cn9 cn9Var) {
-        TL_iv.textButton textbutton;
-        this.f = om9Var;
-        this.a = gk9Var;
-        this.b = i;
-        this.c = i2;
-        this.d = cn9Var;
-        if (cn9Var == null || (textbutton = cn9Var.a) == null) {
-            this.e = eq9.f(new SpannableStringBuilder(gk9Var.getText().subSequence(i, i2)));
-        } else {
-            this.e = textbutton.text;
-        }
+    public nm9(int i, int i2, int i3, boolean z, boolean z2) {
+        this.a = i;
+        this.b = z;
+        this.c = z2;
+        this.d = i2;
+        this.e = i3;
     }
 
-    public final void a(TL_keyboard.InlineButtonType inlineButtonType) {
-        gk9 gk9Var;
-        Editable text;
-        int i;
-        TL_iv.textButton textbutton;
-        if (!cn9.c(inlineButtonType) || (text = (gk9Var = this.a).getText()) == null || (i = this.b) < 0) {
-            return;
-        }
-        int length = text.length();
-        int i2 = this.c;
-        if (i2 > length || i >= i2) {
-            return;
-        }
-        om9 om9Var = this.f;
-        dl9 dl9Var = om9Var.U3;
-        if (dl9Var != null) {
-            dl9Var.d();
-        }
-        cm9 cm9Var = om9Var.y3;
-        if (cm9Var != null) {
-            cm9Var.e(false);
-        }
-        gk9Var.setLocked(false);
-        for (cn9 cn9Var : (cn9[]) text.getSpans(i, i2, cn9.class)) {
-            text.removeSpan(cn9Var);
-        }
-        eq9.n(text, i, i2);
-        eq9.m(text, i, i2);
-        cn9 cn9Var2 = this.d;
-        if (cn9Var2 == null || (textbutton = cn9Var2.a) == null) {
-            textbutton = new TL_iv.textButton();
-        }
-        textbutton.text = this.e;
-        textbutton.type = inlineButtonType;
-        if (textbutton.style == null) {
-            textbutton.style = new src();
-        }
-        cn9 cn9Var3 = new cn9(textbutton);
-        cn9Var3.a(om9Var.q3, om9Var.r3, gk9Var);
-        text.setSpan(cn9Var3, i, i2, 33);
-        cn9Var3.d(text);
-        gk9Var.setSelection(Math.min(i2, gk9Var.length()));
-        om9Var.T3 = true;
-        try {
-            vv3 vv3Var = gk9Var.X1;
-            if (vv3Var != null) {
-                vv3Var.l();
-            }
-            gk9Var.z2 = true;
-            gk9Var.invalidate();
-            gk9Var.requestLayout();
-            gk9Var.f();
-            om9Var.T3 = false;
-            dl9 dl9Var2 = om9Var.U3;
-            if (dl9Var2 != null) {
-                dl9Var2.h();
-            }
-            om9Var.s3.onContentChanged();
-        } catch (Throwable th) {
-            om9Var.T3 = false;
-            throw th;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9i.r(parcel, 20293);
+        c9i.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        c9i.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        c9i.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        c9i.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        c9i.q(parcel, 5, 4);
+        parcel.writeInt(this.e);
+        c9i.s(parcel, r);
     }
 }

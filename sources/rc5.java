@@ -1,39 +1,28 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.ArrayList;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class rc5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qe5 b;
-    public final /* synthetic */ rd5 c;
+public final class rc5 implements RendererCommon.RendererEvents {
+    public final /* synthetic */ uc5 a;
 
-    public /* synthetic */ rc5(rd5 rd5Var, qe5 qe5Var, byte b) {
-        this.a = b;
-        this.c = rd5Var;
-        this.b = qe5Var;
+    public rc5(uc5 uc5Var) {
+        this.a = uc5Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        rd5 rd5Var = this.c;
-        qe5 qe5Var = this.b;
-        switch (b) {
-            case 0:
-                if (qe5Var.getParent() != null) {
-                    rd5Var.b.removeView(qe5Var);
-                    break;
-                }
-                break;
-            default:
-                if (qe5Var.getParent() != null) {
-                    rd5Var.b.removeView(qe5Var);
-                    break;
-                }
-                break;
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+        ArrayList arrayList = this.a.p0;
+        for (int i = 0; i < arrayList.size(); i++) {
+            pm.r((Runnable) arrayList.get(i));
+            ((Runnable) arrayList.get(i)).run();
         }
+        arrayList.clear();
+    }
+
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

@@ -1,63 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vi1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ej1 b;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
 
-    public /* synthetic */ vi1(ej1 ej1Var, byte b) {
-        this.a = b;
-        this.b = ej1Var;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class vi1 extends zu3 {
+    public final /* synthetic */ byte g0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ vi1(Context context, gla glaVar, e eVar, int i, boolean z, ave aveVar, byte b) {
+        super(context, glaVar, eVar, i, z, aveVar);
+        this.g0 = b;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ej1 ej1Var = this.b;
-        switch (b) {
+    @Override // zu3
+    public final void g() {
+        switch (this.g0) {
             case 0:
-                ej1Var.y = null;
-                ej1Var.H = null;
-                ej1Var.p0 = null;
-                ej1Var.q0 = null;
-                ej1Var.s0 = null;
-                ej1Var.r0 = null;
-                ej1Var.t0 = 0.0d;
-                ej1Var.p0(false, true);
-                ej1Var.e.n(null, null, ej1Var.s, null);
-                ej1Var.h.setAnimation(ej1Var.N);
-                ej1Var.N.I(0);
-                break;
-            case 1:
-                ej1Var.n0 = true;
-                ej1Var.t0();
-                break;
-            case 2:
-                ej1Var.s0(false);
-                rjf rjfVar = ej1Var.x0;
-                if (rjfVar != null) {
-                    rjfVar.a(ej1Var, Long.valueOf(ej1Var.m0));
+                super.g();
+                if (getEmojiView() != null) {
+                    getEmojiView().setBottomInset(pm.n);
                     break;
                 }
-                break;
-            case 3:
-                ej1Var.s0(false);
-                rjf rjfVar2 = ej1Var.x0;
-                if (rjfVar2 != null) {
-                    rjfVar2.a(ej1Var, Long.valueOf(ej1Var.m0));
-                    break;
-                }
-                break;
-            case 4:
-                ej1Var.s0(true);
                 break;
             default:
-                ej1Var.n0 = true;
-                if (ej1Var.x.length() > 0) {
-                    ej1Var.j0(ej1Var.x.getText().toString());
+                super.g();
+                if (getEmojiView() != null) {
+                    getEmojiView().setBottomInset(pm.n);
+                    break;
                 }
-                ej1Var.t0();
                 break;
         }
     }

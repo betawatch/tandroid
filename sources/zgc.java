@@ -1,181 +1,99 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zgc implements Vector.TLDeserializer {
-    public final /* synthetic */ byte a;
-
-    public /* synthetic */ zgc(byte b) {
-        this.a = b;
-    }
-
-    @Override // org.telegram.tgnet.Vector.TLDeserializer
-    public final Object deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject = null;
-        wad wadVar = null;
-        TLObject incVar = null;
-        eyb eybVar = null;
-        v1d v1dVar = null;
-        pzc pzcVar = null;
-        cyc cycVar = null;
-        dxc dxcVar = null;
-        xkb xkbVar = null;
-        rvc rvcVar = null;
-        rhc rhcVar = null;
-        kmc kmcVar = null;
-        lmc lmcVar = null;
-        jmc jmcVar = null;
-        switch (this.a) {
-            case 0:
-                return dhc.TLdeserialize(inputSerializedData, i, z);
-            case 1:
-                return TL_keyboard.PageButton.TLdeserialize(inputSerializedData, i, z);
-            case 2:
-                int i2 = zlc.a;
-                switch (i) {
-                    case -1188055347:
-                        tLObject = new dmc();
-                        break;
-                    case 635466748:
-                        tLObject = new bmc();
-                        break;
-                    case 794323004:
-                        tLObject = new cmc();
-                        break;
-                    case 1674209194:
-                        tLObject = new amc();
-                        break;
-                }
-                return (zlc) TLObject.TLdeserialize("PageListItem", tLObject, inputSerializedData, i, z);
-            case 3:
-                return emc.a(inputSerializedData, i, z);
-            case 4:
-                if (-1282352120 != i) {
-                    int i3 = jmc.a;
-                } else {
-                    jmcVar = new jmc();
-                }
-                return (jmc) TLObject.TLdeserialize("pageRelatedArticle", jmcVar, inputSerializedData, i, z);
-            case 5:
-                if (-524237339 != i) {
-                    int i4 = lmc.a;
-                } else {
-                    lmcVar = new lmc();
-                }
-                return (lmc) TLObject.TLdeserialize("pageTableRow", lmcVar, inputSerializedData, i, z);
-            case 6:
-                if (878078826 != i) {
-                    int i5 = kmc.a;
-                } else {
-                    kmcVar = new kmc();
-                }
-                return (kmc) TLObject.TLdeserialize("pageTableCell", kmcVar, inputSerializedData, i, z);
-            case 7:
-                return poc.a(inputSerializedData, i, z);
-            case 8:
-                return uoc.TLdeserialize(inputSerializedData, i, z);
-            case 9:
-                if (2030298073 != i) {
-                    int i6 = rhc.a;
-                } else {
-                    rhcVar = new rhc();
-                }
-                return (rhc) TLObject.TLdeserialize("messageReportOption", rhcVar, inputSerializedData, i, z);
-            case 10:
-                return cuc.a(inputSerializedData, i, z);
-            case 11:
-                return rtc.a(inputSerializedData, i, z);
-            case 12:
-                if (1170331218 != i) {
-                    int i7 = rvc.a;
-                } else {
-                    rvcVar = new rvc();
-                }
-                return (rvc) TLObject.TLdeserialize("shareThemeBackdropOption", rvcVar, inputSerializedData, i, z);
-            case 13:
-                if (822231244 != i) {
-                    int i8 = xkb.a;
-                } else {
-                    xkbVar = new xkb();
-                }
-                return (xkb) TLObject.TLdeserialize("auctionBidLevel", xkbVar, inputSerializedData, i, z);
-            case 14:
-                int i9 = cxc.a;
-                if (i == 178266597) {
-                    dxcVar = new dxc((byte) 1);
-                } else if (i == 984483112) {
-                    dxcVar = new dxc((byte) 0);
-                }
-                return (cxc) TLObject.TLdeserialize("StarGiftAuctionRound", dxcVar, inputSerializedData, i, z);
-            case 15:
-                if (1411605001 != i) {
-                    int i10 = cyc.a;
-                } else {
-                    cycVar = new cyc();
-                }
-                return (cyc) TLObject.TLdeserialize("starsGiveawayWinnersOption", cycVar, inputSerializedData, i, z);
-            case 16:
-                return qzc.a(inputSerializedData, i, z);
-            case 17:
-                if (-50416996 != i) {
-                    int i11 = pzc.a;
-                } else {
-                    pzcVar = new pzc();
-                    pzcVar.keyword = new ArrayList<>();
-                }
-                return (pzc) TLObject.TLdeserialize("stickerKeyword", pzcVar, inputSerializedData, i, z);
-            case 18:
-                return r9c.a(inputSerializedData, i, z);
-            case 19:
-                return ypc.a(inputSerializedData, i, z);
-            case 20:
-                if (-305282981 != i) {
-                    int i12 = v1d.a;
-                } else {
-                    v1dVar = new v1d();
-                }
-                return (v1d) TLObject.TLdeserialize("topPeer", v1dVar, inputSerializedData, i, z);
-            case 21:
-                if (-373643672 != i) {
-                    int i13 = eyb.a;
-                } else {
-                    eybVar = new eyb();
-                }
-                return (eyb) TLObject.TLdeserialize("folderPeer", eybVar, inputSerializedData, i, z);
-            case 22:
-                return xyb.a(inputSerializedData, i, z);
-            case 23:
-                int i14 = hnc.a;
-                if (i == -901375139) {
-                    incVar = new inc();
-                } else if (i == -118740917) {
-                    incVar = new jnc();
-                }
-                return (hnc) TLObject.TLdeserialize("PeerLocated", incVar, inputSerializedData, i, z);
-            case 24:
-                return avb.a(inputSerializedData, i, z);
-            case 25:
-                return pqc.a(inputSerializedData, i, z);
-            case 26:
-                return a2d.a(inputSerializedData, i, z);
-            case 27:
-                return iqb.TLdeserialize(inputSerializedData, i, z);
-            case 28:
-                return TLRPC.TL_premiumGiftOption.TLdeserialize(inputSerializedData, i, z);
-            default:
-                if (-1083010565 != i) {
-                    int i15 = wad.a;
-                } else {
-                    wadVar = new wad();
-                }
-                return (wad) TLObject.TLdeserialize("videoMessageTrackEvent", wadVar, inputSerializedData, i, z);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class zgc extends lgc {
+    @Override // lgc, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.out = TLObject.hasFlag(readInt32, 2);
+        this.mentioned = TLObject.hasFlag(this.flags, 16);
+        this.media_unread = TLObject.hasFlag(this.flags, 32);
+        this.silent = TLObject.hasFlag(this.flags, TLObject.FLAG_13);
+        this.post = TLObject.hasFlag(this.flags, TLObject.FLAG_14);
+        this.from_scheduled = TLObject.hasFlag(this.flags, 262144);
+        this.legacy = TLObject.hasFlag(this.flags, TLObject.FLAG_19);
+        this.edit_hide = TLObject.hasFlag(this.flags, TLObject.FLAG_21);
+        this.pinned = TLObject.hasFlag(this.flags, 16777216);
+        this.noforwards = TLObject.hasFlag(this.flags, 67108864);
+        this.invert_media = TLObject.hasFlag(this.flags, TLObject.FLAG_27);
+        int readInt322 = inputSerializedData.readInt32(z) & (-589793);
+        this.flags2 = readInt322;
+        this.offline = TLObject.hasFlag(readInt322, 2);
+        this.video_processing_pending = TLObject.hasFlag(this.flags2, 16);
+        this.id = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.from_id = ylc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_29)) {
+            this.from_boosts_applied = inputSerializedData.readInt32(z);
+        }
+        this.peer_id = ylc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_28)) {
+            this.saved_peer_id = ylc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.fwd_from = cec.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            this.via_bot_id = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags2, 1)) {
+            this.via_business_bot_id = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.reply_to = agc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.date = inputSerializedData.readInt32(z);
+        this.message = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.media = fec.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.reply_markup = rqc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 128)) {
+            this.entities = Vector.deserialize(inputSerializedData, new m07((byte) 28), z);
+        }
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            this.views = inputSerializedData.readInt32(z);
+            this.forwards = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_23)) {
+            this.replies = xfc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 32768)) {
+            this.edit_date = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 65536)) {
+            this.post_author = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 131072)) {
+            this.grouped_id = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_20)) {
+            this.reactions = sfc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_22)) {
+            this.restriction_reason = Vector.deserialize(inputSerializedData, new fce((byte) 15), z);
+        }
+        if (TLObject.hasFlag(this.flags, 33554432)) {
+            this.ttl_period = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_30)) {
+            this.quick_reply_shortcut_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags2, 4)) {
+            this.effect = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags2, 8)) {
+            this.factcheck = mvb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        pvd.a(this);
     }
 }

@@ -1,309 +1,79 @@
 // default package
 
-import android.text.Html;
-import android.text.Spanned;
-import android.text.TextUtils;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class hhb implements uhb {
-    public static final Pattern d = Pattern.compile("\\s*((?:(\\d+):)?(\\d+):(\\d+)(?:,(\\d{3}))?)\\s*-->\\s*((?:(\\d+):)?(\\d+):(\\d+)(?:,(\\d{3}))?)\\s*");
-    public static final Pattern e = Pattern.compile("\\{\\\\.*?\\}");
-    public final StringBuilder a = new StringBuilder();
-    public final ArrayList b = new ArrayList();
-    public final h48 c = new h48();
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public class hhb extends ghb {
+    int flags;
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x006e, code lost:
-    
-        r1 = 2;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x0089, code lost:
-    
-        if (r22.equals("{\\an9}") != false) goto L42;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x0099, code lost:
-    
-        r3 = 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x0090, code lost:
-    
-        if (r22.equals("{\\an8}") != false) goto L42;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x0097, code lost:
-    
-        if (r22.equals("{\\an7}") != false) goto L42;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x00ab, code lost:
-    
-        if (r22.equals("{\\an3}") != false) goto L54;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:43:0x00bb, code lost:
-    
-        r3 = 2;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:45:0x00b2, code lost:
-    
-        if (r22.equals("{\\an2}") != false) goto L54;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:47:0x00b9, code lost:
-    
-        if (r22.equals("{\\an1}") != false) goto L54;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:51:0x0053, code lost:
-    
-        if (r22.equals("{\\an7}") != false) goto L29;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:52:0x007a, code lost:
-    
-        r1 = 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:54:0x005a, code lost:
-    
-        if (r22.equals("{\\an6}") != false) goto L25;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:57:0x0065, code lost:
-    
-        if (r22.equals("{\\an4}") != false) goto L29;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:59:0x006c, code lost:
-    
-        if (r22.equals("{\\an3}") != false) goto L25;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:62:0x0078, code lost:
-    
-        if (r22.equals("{\\an1}") != false) goto L29;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:9:0x0048, code lost:
-    
-        if (r22.equals("{\\an9}") != false) goto L25;
-     */
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue
-    java.lang.NullPointerException
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static v43 a(Spanned spanned, String str) {
-        int i;
-        int i2;
-        float f;
-        if (str == null) {
-            return new v43(spanned, null, null, null, -3.4028235E38f, TLObject.FLAG_31, TLObject.FLAG_31, -3.4028235E38f, TLObject.FLAG_31, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0);
-        }
-        switch (str.hashCode()) {
-            case -685620710:
-                break;
-            case -685620679:
-                str.equals("{\\an2}");
-                i = 1;
-                break;
-            case -685620648:
-                break;
-            case -685620617:
-                break;
-            case -685620586:
-                str.equals("{\\an5}");
-                i = 1;
-                break;
-            case -685620555:
-                break;
-            case -685620524:
-                break;
-            case -685620493:
-                str.equals("{\\an8}");
-                i = 1;
-                break;
-            case -685620462:
-                break;
-            default:
-                i = 1;
-                break;
-        }
-        switch (str.hashCode()) {
-            case -685620710:
-                break;
-            case -685620679:
-                break;
-            case -685620648:
-                break;
-            case -685620617:
-                str.equals("{\\an4}");
-                i2 = 1;
-                break;
-            case -685620586:
-                str.equals("{\\an5}");
-                i2 = 1;
-                break;
-            case -685620555:
-                str.equals("{\\an6}");
-                i2 = 1;
-                break;
-            case -685620524:
-                break;
-            case -685620493:
-                break;
-            case -685620462:
-                break;
-            default:
-                i2 = 1;
-                break;
-        }
-        float f2 = 0.92f;
-        if (i == 0) {
-            f = 0.08f;
-        } else if (i == 1) {
-            f = 0.5f;
-        } else {
-            if (i != 2) {
-                h58.d();
-                return null;
-            }
-            f = 0.92f;
-        }
-        if (i2 == 0) {
-            f2 = 0.08f;
-        } else if (i2 == 1) {
-            f2 = 0.5f;
-        } else if (i2 != 2) {
-            h58.d();
-            return null;
-        }
-        return new v43(spanned, null, null, null, f2, 0, i2, f, i, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "botInlineMediaResult";
     }
 
-    public static long b(Matcher matcher, int i) {
-        String group = matcher.group(i + 1);
-        long parseLong = group != null ? Long.parseLong(group) * 3600000 : 0L;
-        String group2 = matcher.group(i + 2);
-        group2.getClass();
-        long parseLong2 = (Long.parseLong(group2) * 60000) + parseLong;
-        String group3 = matcher.group(i + 3);
-        group3.getClass();
-        long parseLong3 = (Long.parseLong(group3) * 1000) + parseLong2;
-        String group4 = matcher.group(i + 4);
-        if (group4 != null) {
-            parseLong3 += Long.parseLong(group4);
+    @Override // org.telegram.tgnet.TLObject
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.transcribed = TLObject.hasFlag(readInt32, 16);
+        this.id = inputSerializedData.readString(z);
+        this.type = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        return parseLong3 * 1000;
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.document = dsb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.title = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.description = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.transcription_timestamps = Vector.deserialize(inputSerializedData, new ffb((byte) 3), z);
+        }
+        this.send_message = sgb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
-    @Override // uhb
-    public final void O0(byte[] bArr, int i, int i2, thb thbVar, zt2 zt2Var) {
-        String n;
-        String str;
-        hhb hhbVar = this;
-        long j = thbVar.a;
-        h48 h48Var = hhbVar.c;
-        h48Var.L(i + i2, bArr);
-        h48Var.N(i);
-        Charset J = h48Var.J();
-        if (J == null) {
-            J = StandardCharsets.UTF_8;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1832358669);
+        int flag = TLObject.setFlag(this.flags, 16, this.transcribed);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 1, this.photo != null);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 2, this.document != null);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 4, this.title != null);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 8, this.description != null);
+        this.flags = flag5;
+        int flag6 = TLObject.setFlag(flag5, 32, this.transcription_timestamps != null);
+        this.flags = flag6;
+        outputSerializedData.writeInt32(flag6);
+        outputSerializedData.writeString(this.id);
+        outputSerializedData.writeString(this.type);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.photo.serializeToStream(outputSerializedData);
         }
-        long j2 = -9223372036854775807L;
-        ArrayList arrayList = (j == -9223372036854775807L || !thbVar.b) ? null : new ArrayList();
-        while (true) {
-            String n2 = h48Var.n(J);
-            if (n2 == null) {
-                break;
-            }
-            if (!n2.isEmpty()) {
-                try {
-                    Integer.parseInt(n2);
-                    n = h48Var.n(J);
-                } catch (NumberFormatException unused) {
-                    log.g("SubripParser", "Skipping invalid index: ".concat(n2));
-                }
-                if (n == null) {
-                    log.g("SubripParser", "Unexpected end");
-                    break;
-                }
-                Matcher matcher = d.matcher(n);
-                if (matcher.matches()) {
-                    long b = b(matcher, 1);
-                    long b2 = b(matcher, 6);
-                    StringBuilder sb = hhbVar.a;
-                    sb.setLength(0);
-                    long j3 = j2;
-                    ArrayList arrayList2 = hhbVar.b;
-                    arrayList2.clear();
-                    for (String n3 = h48Var.n(J); !TextUtils.isEmpty(n3); n3 = h48Var.n(J)) {
-                        if (sb.length() > 0) {
-                            sb.append("<br>");
-                        }
-                        String trim = n3.trim();
-                        StringBuilder sb2 = new StringBuilder(trim);
-                        Matcher matcher2 = e.matcher(trim);
-                        int i3 = 0;
-                        while (matcher2.find()) {
-                            String group = matcher2.group();
-                            arrayList2.add(group);
-                            int start = matcher2.start() - i3;
-                            int length = group.length();
-                            sb2.replace(start, start + length, "");
-                            i3 += length;
-                            j = j;
-                        }
-                        sb.append(sb2.toString());
-                    }
-                    long j4 = j;
-                    Spanned fromHtml = Html.fromHtml(sb.toString());
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 >= arrayList2.size()) {
-                            str = null;
-                            break;
-                        }
-                        str = (String) arrayList2.get(i4);
-                        if (str.matches("\\{\\\\an[1-9]\\}")) {
-                            break;
-                        } else {
-                            i4++;
-                        }
-                    }
-                    if (j4 == j3 || b2 >= j4) {
-                        zt2Var.accept(new y43(b, b2 - b, vr5.u(a(fromHtml, str))));
-                    } else if (arrayList != null) {
-                        arrayList.add(new y43(b, b2 - b, vr5.u(a(fromHtml, str))));
-                    }
-                    hhbVar = this;
-                    j2 = j3;
-                    j = j4;
-                } else {
-                    log.g("SubripParser", "Skipping invalid timing: ".concat(n));
-                    hhbVar = this;
-                }
-            }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.document.serializeToStream(outputSerializedData);
         }
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i5 = 0;
-            while (i5 < size) {
-                Object obj = arrayList.get(i5);
-                i5++;
-                zt2Var.accept((y43) obj);
-            }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.title);
         }
-    }
-
-    @Override // uhb
-    public final int b1() {
-        return 1;
-    }
-
-    @Override // uhb
-    public final /* synthetic */ khb g0(int i, int i2, byte[] bArr) {
-        return loa.e(this, bArr, i2);
-    }
-
-    @Override // uhb
-    public final void reset() {
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.description);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            Vector.serialize(outputSerializedData, this.transcription_timestamps);
+        }
+        this.send_message.serializeToStream(outputSerializedData);
     }
 }

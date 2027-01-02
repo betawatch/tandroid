@@ -1,26 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class m90 {
-    public short a;
-    public short b;
-    public float c;
-    public long d;
-    public long e;
-    public long f;
-    public float g;
-    public int h;
+import android.os.Build;
 
-    public final float a(long j) {
-        if (j < this.d) {
-            return 0.0f;
-        }
-        long j2 = this.f;
-        if (j2 < 0 || j < j2) {
-            return hb6.b((j - r0) / this.a, 0.0f, 1.0f) * 0.5f;
-        }
-        float f = this.g;
-        return (hb6.b((j - j2) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class m90 implements vt7 {
+    public static final m90 a = new m90();
+    public static final ob4 b = ob4.c("packageName");
+    public static final ob4 c = ob4.c("versionName");
+    public static final ob4 d = ob4.c("appBuildVersion");
+    public static final ob4 e = ob4.c("deviceManufacturer");
+    public static final ob4 f = ob4.c("currentProcessDetails");
+    public static final ob4 g = ob4.c("appProcessDetails");
+
+    @Override // c34
+    public final void a(Object obj, Object obj2) {
+        gl glVar = (gl) obj;
+        wt7 wt7Var = (wt7) obj2;
+        wt7Var.a(b, glVar.a);
+        wt7Var.a(c, glVar.b);
+        wt7Var.a(d, glVar.c);
+        wt7Var.a(e, Build.MANUFACTURER);
+        wt7Var.a(f, glVar.d);
+        wt7Var.a(g, glVar.e);
     }
 }

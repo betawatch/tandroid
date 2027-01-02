@@ -1,36 +1,33 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class yjh extends cih {
-    public final transient kkh s;
-    public final transient ekh w;
+public final class yjh extends pkh {
+    public final char[] e;
 
-    public yjh(kkh kkhVar, ekh ekhVar) {
-        super((byte) 5);
-        this.s = kkhVar;
-        this.w = ekhVar;
+    public yjh(sjh sjhVar) {
+        super(sjhVar, (Character) null);
+        this.e = new char[512];
+        if (sjhVar.b.length != 16) {
+            r28.d();
+            throw null;
+        }
+        for (int i = 0; i < 256; i++) {
+            char[] cArr = this.e;
+            char[] cArr2 = sjhVar.b;
+            cArr[i] = cArr2[i >>> 4];
+            cArr[i | 256] = cArr2[i & 15];
+        }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.s.get(obj) != null;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.w.listIterator(0);
-    }
-
-    @Override // edg
-    public final int p(Object[] objArr) {
-        return this.w.p(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.s.h;
+    @Override // pkh
+    public final void a(StringBuilder sb, byte[] bArr, int i) {
+        kji.b(0, i, bArr.length);
+        for (int i2 = 0; i2 < i; i2++) {
+            int i3 = bArr[i2] & 255;
+            char[] cArr = this.e;
+            sb.append(cArr[i3]);
+            sb.append(cArr[i3 | 256]);
+        }
     }
 }

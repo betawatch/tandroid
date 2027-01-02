@@ -1,62 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
+import android.os.BadParcelableException;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class mhg extends w45 {
-    public final Bundle F;
+public abstract class mhg {
+    public static final /* synthetic */ int a = 0;
 
-    public mhg(xf4 xf4Var, c55 c55Var, d55 d55Var, Context context, Looper looper) {
-        super(ws7.p3, xf4Var, c55Var, d55Var, context, looper);
-        this.F = new Bundle();
+    static {
+        mhg.class.getClassLoader();
     }
 
-    @Override // bi0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
             return null;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.identity.internal.ISignInService");
-        return queryLocalInterface instanceof gig ? (gig) queryLocalInterface : new gig(iBinder, "com.google.android.gms.auth.api.identity.internal.ISignInService", (byte) 2);
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 
-    @Override // bi0
-    public final sa4[] f() {
-        return xrg.b;
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail > 0) {
+            throw new BadParcelableException(dja.j(dataAvail, "Parcel data not fully consumed, unread size: "));
+        }
     }
 
-    @Override // bi0
-    public final Bundle h() {
-        return this.F;
-    }
-
-    @Override // bi0
-    public final int i() {
-        return 17895000;
-    }
-
-    @Override // bi0
-    public final String l() {
-        return "com.google.android.gms.auth.api.identity.internal.ISignInService";
-    }
-
-    @Override // bi0
-    public final String n() {
-        return "com.google.android.gms.auth.api.identity.service.signin.START";
-    }
-
-    @Override // bi0
-    public final boolean p() {
-        return true;
-    }
-
-    @Override // bi0
-    public final boolean x() {
-        return true;
+    public static void c(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+        } else {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, 0);
+        }
     }
 }

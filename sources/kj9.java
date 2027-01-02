@@ -1,173 +1,135 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.SpannableStringBuilder;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewConfiguration;
-import org.telegram.tgnet.tl.TL_keyboard;
+import java.util.ArrayList;
+import java.util.IdentityHashMap;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class kj9 extends View {
-    public final co9 a;
-    public final int b;
-    public boolean c;
-    public boolean d;
-    public final uh7 e;
-    public final /* synthetic */ nj9 f;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class kj9 implements fq7 {
+    public final int a;
+    public final bi9 b;
+    public n57 c;
+    public bmf d;
+    public String e;
+    public boolean f;
+    public boolean h;
+    public boolean n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kj9(nj9 nj9Var, Context context, TL_keyboard.PageButton pageButton, int i) {
-        super(context);
-        this.f = nj9Var;
-        this.b = i;
-        int i2 = nj9Var.n;
-        int d = c50.d(32.0f, pm.q.x, pm.M(240.0f));
-        wue wueVar = nj9Var.r;
-        jj9 jj9Var = new jj9(this, (byte) 0);
-        fp9 fp9Var = new fp9(i2, d, wueVar);
-        SpannableStringBuilder l = fp9Var.l(pageButton.text, fp9.Q(16, 13));
-        TL_keyboard.InlineButtonType inlineButtonType = pageButton.type;
-        co9 co9Var = new co9(fp9Var, d, l, pageButton, inlineButtonType, pageButton.style, inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeDisabled, false, false, false, false, Boolean.FALSE, jj9Var);
-        this.a = co9Var;
-        this.e = new uh7(this, i, (byte) 18);
-        co9Var.e = co9Var.h();
-        setContentDescription(eq9.l(pageButton.text));
-        setClickable(true);
-        setLongClickable(true);
+    public kj9(int i, vp6 vp6Var, bi9 bi9Var) {
+        this.a = i;
+        this.b = bi9Var;
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a.k(this);
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        pm.r(this.e);
-        this.a.a.h(this);
-        super.onDetachedFromWindow();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        int height = getHeight();
-        co9 co9Var = this.a;
-        canvas.translate(0.0f, (height - co9Var.c()) / 2.0f);
-        co9Var.a(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        co9 co9Var = this.a;
-        setMeasuredDimension(co9Var.e, pm.M(8.0f) + co9Var.c());
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:51:0x00b7  */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x00c0  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x00c7  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x00ce  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x00d0  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x00c9  */
-    /* JADX WARN: Removed duplicated region for block: B:64:0x00c2  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        nj9 nj9Var;
-        lj9 lj9Var;
-        hm0 hm0Var;
-        char c;
-        int actionMasked = motionEvent.getActionMasked();
-        uh7 uh7Var = this.e;
-        co9 co9Var = this.a;
-        if (actionMasked == 0) {
-            this.c = true;
-            this.d = false;
-            co9Var.m(true);
-            pm.i3(uh7Var, ViewConfiguration.getLongPressTimeout());
-            return true;
-        }
-        if (actionMasked == 1) {
-            boolean z = this.c && !this.d;
-            this.c = false;
-            co9Var.m(false);
-            pm.r(uh7Var);
-            if (z && (lj9Var = (nj9Var = this.f).I) != null && (hm0Var = nj9Var.a) != null) {
-                om9 om9Var = ((gm9) lj9Var).a;
-                wjc wjcVar = hm0Var.b;
-                if (wjcVar instanceof hkc) {
-                    hkc hkcVar = (hkc) wjcVar;
-                    int i = this.b;
-                    if (i >= 0 && i < hkcVar.buttons.size()) {
-                        dl9 dl9Var = om9Var.U3;
-                        if (dl9Var != null) {
-                            dl9Var.d();
-                        }
-                        TL_keyboard.PageButton pageButton = hkcVar.buttons.get(i);
-                        if (pageButton != null) {
-                            src srcVar = pageButton.style;
-                            if (srcVar != null) {
-                                if (srcVar.bg_primary) {
-                                    c = 2;
-                                } else if (srcVar.bg_danger) {
-                                    c = 3;
-                                } else if (srcVar.bg_success) {
-                                    c = 0;
-                                }
-                                if (srcVar == null) {
-                                    srcVar = new src();
-                                }
-                                srcVar.flags = 0;
-                                srcVar.bg_primary = c != 1;
-                                srcVar.bg_danger = c != 2;
-                                srcVar.bg_success = c != 3;
-                                srcVar.link = false;
-                                pageButton.style = srcVar;
+    public static boolean c(vp6 vp6Var) {
+        if (!vp6Var.b) {
+            ArrayList arrayList = vp6Var.q;
+            ArrayList arrayList2 = (arrayList == null || arrayList.isEmpty()) ? vp6Var.p : vp6Var.q;
+            if (arrayList2 != null) {
+                int size = arrayList2.size();
+                for (int i = 0; i < size; i++) {
+                    zlf zlfVar = (zlf) arrayList2.get(i);
+                    if (zlfVar != null) {
+                        if (zlfVar.a == 0) {
+                            byte b = zlfVar.b;
+                            if ((b & 1) != 0 || (b & 4) != 0) {
+                                return true;
                             }
-                            c = 1;
-                            if (srcVar == null) {
-                            }
-                            srcVar.flags = 0;
-                            srcVar.bg_primary = c != 1;
-                            srcVar.bg_danger = c != 2;
-                            srcVar.bg_success = c != 3;
-                            srcVar.link = false;
-                            pageButton.style = srcVar;
                         }
-                        om9Var.j3.O(false);
-                        dl9 dl9Var2 = om9Var.U3;
-                        if (dl9Var2 != null) {
-                            dl9Var2.h();
+                        ArrayList arrayList3 = zlfVar.k;
+                        if (arrayList3 != null && !arrayList3.isEmpty()) {
+                            return true;
                         }
-                        om9Var.s3.onContentChanged();
                     }
                 }
             }
-        } else {
-            if (actionMasked != 2) {
-                if (actionMasked != 3) {
-                    return super.onTouchEvent(motionEvent);
-                }
-                this.c = false;
-                co9Var.m(false);
-                pm.r(uh7Var);
-                return true;
-            }
-            if (motionEvent.getX() < 0.0f || motionEvent.getY() < 0.0f || motionEvent.getX() > getWidth() || motionEvent.getY() > getHeight()) {
-                this.c = false;
-                co9Var.m(false);
-                pm.r(uh7Var);
-                return true;
+        }
+        return false;
+    }
+
+    public final void a() {
+        if (this.n || this.h) {
+            return;
+        }
+        this.h = true;
+        if (this.c != null && this.d != null) {
+            try {
+                MediaController.x().c(this.c);
+            } catch (Throwable unused) {
             }
         }
-        return true;
+        d();
+    }
+
+    public final void b() {
+        if (this.n) {
+            return;
+        }
+        this.n = true;
+        d();
+        bi9 bi9Var = this.b;
+        ni9 ni9Var = bi9Var.c;
+        IdentityHashMap identityHashMap = ni9Var.l4;
+        x17 x17Var = bi9Var.a;
+        identityHashMap.remove(x17Var);
+        x17Var.a = (byte) 3;
+        ni9Var.A4(bi9Var.b, x17Var);
+        ni9Var.s3.onContentChanged();
+    }
+
+    public final void d() {
+        jq7 f = jq7.f(this.a);
+        f.n(this, jq7.c2);
+        f.n(this, jq7.d2);
+        f.n(this, jq7.e2);
+    }
+
+    @Override // fq7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        bi9 bi9Var = this.b;
+        em0 em0Var = bi9Var.b;
+        x17 x17Var = bi9Var.a;
+        ni9 ni9Var = bi9Var.c;
+        if (this.h || this.n || i2 != this.a || objArr.length == 0 || objArr[0] != this.c) {
+            return;
+        }
+        if (i != jq7.d2) {
+            if (i == jq7.e2) {
+                b();
+                return;
+            }
+            return;
+        }
+        long longValue = ((Long) objArr[3]).longValue();
+        x17Var.f = ((Float) objArr[4]).floatValue();
+        View L1 = ni9Var.L1(em0Var);
+        if (L1 instanceof ij9) {
+            L1.requestLayout();
+            L1.invalidate();
+        }
+        if (longValue > 0) {
+            this.n = true;
+            d();
+            String str = this.e;
+            bmf bmfVar = this.d;
+            int i3 = bmfVar.k;
+            int i4 = bmfVar.l;
+            int ceil = (int) Math.ceil(bmfVar.r / 1000.0d);
+            ni9Var.l4.remove(x17Var);
+            x17Var.b = true;
+            x17Var.e = str;
+            if (i3 > 0) {
+                x17Var.j = i3;
+            }
+            if (i4 > 0) {
+                x17Var.k = i4;
+            }
+            x17Var.l = 0;
+            x17Var.m = 0;
+            x17Var.f = 0.0f;
+            ni9Var.x4(em0Var);
+            ni9Var.X4(bi9Var.b, x17Var, str, true, x17Var.j, x17Var.k, ceil);
+        }
     }
 }

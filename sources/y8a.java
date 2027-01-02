@@ -1,38 +1,63 @@
 // default package
 
-import java.util.ArrayList;
+import android.os.Bundle;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class y8a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hba b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ ArrayList d;
+public final class y8a {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
+    public final String b;
+    public final Bundle c;
 
-    public /* synthetic */ y8a(hba hbaVar, long j, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = hbaVar;
-        this.c = j;
-        this.d = arrayList;
+    static {
+        String str = ojf.a;
+        d = "0";
+        e = "1";
+        f = "2";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.d;
-        long j = this.c;
-        hba hbaVar = this.b;
-        switch (b) {
-            case 0:
-                hbaVar.getMessagesController().w3(arrayList, j);
-                break;
-            case 1:
-                hbaVar.getMessagesController().w3(arrayList, j);
-                break;
-            default:
-                hbaVar.getMessagesController().w3(arrayList, j);
-                break;
+    public y8a(String str, int i, Bundle bundle) {
+        boolean z = true;
+        if (i >= 0 && i != 1) {
+            z = false;
         }
+        d7i.f(z);
+        this.a = i;
+        this.b = str;
+        this.c = bundle;
+    }
+
+    public final Bundle a() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(d, this.a);
+        bundle.putString(e, this.b);
+        Bundle bundle2 = this.c;
+        if (!bundle2.isEmpty()) {
+            bundle.putBundle(f, bundle2);
+        }
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof y8a)) {
+            return false;
+        }
+        y8a y8aVar = (y8a) obj;
+        return this.a == y8aVar.a && Objects.equals(this.b, y8aVar.b);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), this.b);
+    }
+
+    public y8a(int i) {
+        this("no error message provided", i, Bundle.EMPTY);
     }
 }

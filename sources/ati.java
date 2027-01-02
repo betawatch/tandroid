@@ -1,39 +1,13 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ati extends e4 {
-    public static final Parcelable.Creator<ati> CREATOR = new cti((byte) 0);
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
+public abstract class ati {
+    public static final /* synthetic */ int a = 0;
 
-    public ati(boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
-        this.d = z4;
-        this.e = z5;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        o8i.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        o8i.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        o8i.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        o8i.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        o8i.s(parcel, r);
+    static {
+        try {
+        } catch (Exception unused) {
+        }
     }
 }

@@ -6,7 +6,7 @@ import android.view.View;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class vm extends ImageReceiver {
     public final /* synthetic */ byte Q1;
@@ -32,35 +32,40 @@ public final class vm extends ImageReceiver {
                 if (enVar.m && B()) {
                     enVar.m = false;
                     pm.h3(new b1(enVar, (byte) 17));
+                    break;
                 }
-                return f0;
+                break;
             case 1:
                 boolean f02 = super.f0(drawable, str, i, z, i2);
                 ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(300L);
                 duration.addUpdateListener(new f0(this, (byte) 21));
                 duration.start();
-                return f02;
-            case 2:
-            default:
-                return super.f0(drawable, str, i, z, i2);
+                break;
             case 3:
                 if (drawable != null && i != 1) {
-                    qp8.u(((ug6) ((jd0) obj).L).h.animate().alpha(1.0f).translationY(0.0f), t43.k, 250L);
+                    qm8.u(((pe6) ((id0) obj).L).h.animate().alpha(1.0f).translationY(0.0f), q33.k, 250L);
                 }
-                return super.f0(drawable, str, i, z, i2);
+                break;
             case 4:
-                xb8 xb8Var = (xb8) obj;
+                f98 f98Var = (f98) obj;
                 boolean f03 = super.f0(drawable, str, i, z, i2);
-                if (i == 1 && (runnable = xb8Var.M0) != null) {
+                if (i == 1 && (runnable = f98Var.M0) != null) {
                     runnable.run();
-                    xb8Var.M0 = null;
+                    f98Var.M0 = null;
+                    break;
                 }
-                return f03;
+                break;
             case 5:
                 boolean f04 = super.f0(drawable, str, i, z, i2);
                 ((PhotoViewer) obj).v1();
-                return f04;
+                break;
+            case 6:
+                if (drawable != null) {
+                    ((p39) obj).c();
+                }
+                break;
         }
+        return super.f0(drawable, str, i, z, i2);
     }
 
     @Override // org.telegram.messenger.ImageReceiver, mn
@@ -73,20 +78,20 @@ public final class vm extends ImageReceiver {
                 super.invalidate();
                 break;
             case 2:
-                View view = ((p82) obj).b;
+                View view = ((y72) obj).b;
                 if (view != null) {
                     view.invalidate();
                     break;
                 }
                 break;
-            case 6:
-                ((qkf) obj).invalidate();
-                break;
             case 7:
+                ((pkf) obj).invalidate();
+                break;
+            case 8:
                 super.invalidate();
-                y1g y1gVar = ((x1g) obj).d0;
-                int i = y1g.M1;
-                y1gVar.h0();
+                u1g u1gVar = ((t1g) obj).d0;
+                int i = u1g.M1;
+                u1gVar.h0();
                 break;
             default:
                 super.invalidate();

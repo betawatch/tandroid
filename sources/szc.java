@@ -2,40 +2,32 @@
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class szc extends TLObject {
-    public TLRPC.Document cover;
-    public ArrayList<TLRPC.Document> covers = new ArrayList<>();
-    public rzc set;
+public final class szc extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public long document_id;
+    public ArrayList<String> keyword;
 
-    public static szc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        switch (i) {
-            case 451763941:
-                vzc vzcVar = new vzc();
-                vzcVar.keywords = new ArrayList<>();
-                tLObject = vzcVar;
-                break;
-            case 872932635:
-                tLObject = new wzc();
-                break;
-            case 1087454222:
-                tLObject = new uzc();
-                break;
-            case 1678812626:
-                tLObject = new tzc();
-                break;
-            case 2008112412:
-                tLObject = new xzc();
-                break;
-            default:
-                tLObject = null;
-                break;
-        }
-        return (szc) TLObject.TLdeserialize("StickerSetCovered", tLObject, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "stickerKeyword";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.document_id = inputSerializedData.readInt64(z);
+        this.keyword = Vector.deserializeString(inputSerializedData, z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-50416996);
+        outputSerializedData.writeInt64(this.document_id);
+        Vector.serializeString(outputSerializedData, this.keyword);
     }
 }

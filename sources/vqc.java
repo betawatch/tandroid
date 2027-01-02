@@ -1,26 +1,16 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class vqc extends qqc {
-    public String emoticon;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "reactionEmoji";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
+public final class vqc extends uqc {
+    @Override // uqc, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.emoticon = inputSerializedData.readString(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(455247544);
-        outputSerializedData.writeString(this.emoticon);
+        int readInt32 = inputSerializedData.readInt32(z) & (-9);
+        this.flags = readInt32;
+        this.single_use = TLObject.hasFlag(readInt32, 2);
+        this.selective = TLObject.hasFlag(this.flags, 4);
     }
 }

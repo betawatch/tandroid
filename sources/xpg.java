@@ -1,72 +1,145 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.HashMap;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class xpg implements fe9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ psg b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ String d;
+public abstract class xpg extends kmg implements List, RandomAccess {
+    public static final opg f = new opg(psg.r, 0);
 
-    public /* synthetic */ xpg(psg psgVar, String str, String str2, byte b) {
-        this.a = b;
-        this.b = psgVar;
-        this.c = str;
-        this.d = str2;
+    @Override // java.util.List
+    public final void add(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // fe9
-    public final void accept(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                psg psgVar = this.b;
-                String str = this.c;
-                String str2 = this.d;
-                qui quiVar = (qui) obj;
-                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
-                z6i.j("Not connected to device", psgVar.G == 2);
-                pkg pkgVar = (pkg) quiVar.k();
-                Parcel R = pkgVar.R();
-                R.writeString(str);
-                R.writeString(str2);
-                int i = ytg.a;
-                R.writeInt(0);
-                pkgVar.W(R, 14);
-                synchronized (psgVar.s) {
-                    if (psgVar.p != null) {
-                        psgVar.i(2477);
-                    }
-                    psgVar.p = taskCompletionSource;
-                }
-                return;
-            default:
-                psg psgVar2 = this.b;
-                String str3 = this.c;
-                String str4 = this.d;
-                qui quiVar2 = (qui) obj;
-                TaskCompletionSource taskCompletionSource2 = (TaskCompletionSource) obj2;
-                HashMap hashMap = psgVar2.C;
-                long incrementAndGet = psgVar2.r.incrementAndGet();
-                z6i.j("Not connected to device", psgVar2.G == 2);
-                try {
-                    hashMap.put(Long.valueOf(incrementAndGet), taskCompletionSource2);
-                    pkg pkgVar2 = (pkg) quiVar2.k();
-                    Parcel R2 = pkgVar2.R();
-                    R2.writeString(str3);
-                    R2.writeString(str4);
-                    R2.writeLong(incrementAndGet);
-                    pkgVar2.W(R2, 9);
-                    return;
-                } catch (RemoteException e) {
-                    hashMap.remove(Long.valueOf(incrementAndGet));
-                    taskCompletionSource2.setException(e);
-                    return;
-                }
+    @Override // java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // kmg
+    public int c(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
         }
+        return size;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return indexOf(obj) >= 0;
+    }
+
+    @Override // java.util.Collection, java.util.List
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof List) {
+            List list = (List) obj;
+            int size = size();
+            if (size == list.size()) {
+                if (list instanceof RandomAccess) {
+                    for (int i = 0; i < size; i++) {
+                        if (gni.a(get(i), list.get(i))) {
+                        }
+                    }
+                    return true;
+                }
+                opg listIterator = listIterator(0);
+                Iterator it = list.iterator();
+                while (true) {
+                    if (listIterator.hasNext()) {
+                        if (!it.hasNext() || !gni.a(listIterator.next(), it.next())) {
+                            break;
+                        }
+                    } else if (!it.hasNext()) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override // java.util.Collection, java.util.List
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override // java.util.List
+    public final int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final /* synthetic */ Iterator iterator() {
+        return listIterator(0);
+    }
+
+    @Override // java.util.List
+    /* renamed from: l */
+    public xpg subList(int i, int i2) {
+        oni.b(i, i2, size());
+        int i3 = i2 - i;
+        return i3 == size() ? this : i3 == 0 ? psg.r : new upg(this, i, i3);
+    }
+
+    @Override // java.util.List
+    public final int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
+        }
+        return -1;
+    }
+
+    @Override // java.util.List
+    public final /* synthetic */ ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override // java.util.List
+    /* renamed from: m, reason: merged with bridge method [inline-methods] */
+    public final opg listIterator(int i) {
+        int size = size();
+        if (i >= 0 && i <= size) {
+            return isEmpty() ? f : new opg(this, i);
+        }
+        cp3.d(oni.c(i, size, "index"));
+        return null;
+    }
+
+    @Override // java.util.List
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.List
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

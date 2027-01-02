@@ -1,26 +1,52 @@
 // default package
 
-import android.graphics.Paint;
-import android.text.style.LineHeightSpan;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class ub4 implements LineHeightSpan {
-    public final int a;
-    public final int b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ub4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dc4 b;
+    public final /* synthetic */ ec4 c;
 
-    public ub4(Paint.FontMetricsInt fontMetricsInt, int i) {
-        this.a = fontMetricsInt.ascent - i;
-        this.b = fontMetricsInt.top - i;
+    public /* synthetic */ ub4(dc4 dc4Var, ec4 ec4Var, byte b) {
+        this.a = b;
+        this.b = dc4Var;
+        this.c = ec4Var;
     }
 
-    @Override // android.text.style.LineHeightSpan
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        if (i4 == i3) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                dc4 dc4Var = this.b;
+                ec4 ec4Var = this.c;
+                ArrayList arrayList = dc4Var.n;
+                if (arrayList == null) {
+                    arrayList = new ArrayList();
+                    dc4Var.n = arrayList;
+                }
+                if (ec4Var != null && !arrayList.contains(ec4Var)) {
+                    dc4Var.n.add(ec4Var);
+                }
+                if (!dc4Var.n.isEmpty()) {
+                    Utilities.d.a(dc4Var.c1);
+                }
+                if (ec4Var != null && dc4Var.X != 1 && dc4Var.X != 0) {
+                    ec4Var.a();
+                    break;
+                }
+                break;
+            default:
+                dc4 dc4Var2 = this.b;
+                ec4 ec4Var2 = this.c;
+                if (dc4Var2.n != null) {
+                    xc4.d("FileLoadOperation " + dc4Var2.r + " removing stream listener " + ec4Var2);
+                    dc4Var2.n.remove(ec4Var2);
+                    break;
+                }
+                break;
         }
-        int i5 = this.a;
-        fontMetricsInt.ascent = i5;
-        fontMetricsInt.top = Math.min(this.b, i5);
     }
 }

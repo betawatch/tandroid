@@ -1,42 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class sz6 {
-    public abstract void e(xz6 xz6Var);
+public final /* synthetic */ class sz6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yz6 b;
+    public final /* synthetic */ ej8 c;
 
-    public void h(zz6 zz6Var, xz6 xz6Var, int i) {
-        g(xz6Var);
+    public /* synthetic */ sz6(yz6 yz6Var, ej8 ej8Var, byte b) {
+        this.a = b;
+        this.b = yz6Var;
+        this.c = ej8Var;
     }
 
-    public void j(zz6 zz6Var, xz6 xz6Var, int i) {
-        i();
-    }
-
-    public void a() {
-    }
-
-    public void b() {
-    }
-
-    public void c() {
-    }
-
-    public void i() {
-    }
-
-    public void d(xz6 xz6Var) {
-    }
-
-    public void f(xz6 xz6Var) {
-    }
-
-    public void g(xz6 xz6Var) {
-    }
-
-    public void k(xz6 xz6Var) {
-    }
-
-    public void l(b07 b07Var) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ej8 ej8Var = this.c;
+        yz6 yz6Var = this.b;
+        switch (b) {
+            case 0:
+                yz6Var.p.T(yz6Var.f0(ej8Var));
+                yz6Var.l.A(ej8Var.q().a(17) ? ej8Var.y0() : dze.a);
+                break;
+            default:
+                yz6Var.p.T(yz6Var.f0(ej8Var));
+                break;
+        }
     }
 }

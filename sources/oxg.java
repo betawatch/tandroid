@@ -1,88 +1,57 @@
 // default package
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import android.location.Location;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class oxg implements l0h {
-    public static final Object d = new Object();
-    public static final x56 e = new x56(f2h.class, (byte) 3);
-    public static final boolean f;
-    public static final uhi h;
-    public volatile Object a;
-    public volatile axg b;
-    public volatile ixg c;
+public final class oxg extends tcg {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ TaskCompletionSource c;
 
-    static {
-        boolean z;
-        uhi gxgVar;
-        Throwable th;
-        Throwable th2;
-        try {
-            z = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
-        } catch (SecurityException unused) {
-            z = false;
-        }
-        f = z;
-        String property = System.getProperty("java.runtime.name", "");
-        Throwable th3 = null;
-        if (property == null || property.contains("Android")) {
-            try {
-                gxgVar = new hxg();
-            } catch (Error | Exception e2) {
-                try {
-                    gxgVar = new fxg();
-                } catch (Error | Exception e3) {
-                    th3 = e3;
-                    gxgVar = new gxg();
-                }
-                th = th3;
-                th2 = e2;
-            }
-        } else {
-            try {
-                gxgVar = new fxg();
-            } catch (NoClassDefFoundError unused2) {
-                gxgVar = new gxg();
-            }
-        }
-        th = null;
-        th2 = null;
-        h = gxgVar;
-        if (th != null) {
-            x56 x56Var = e;
-            Logger c = x56Var.c();
-            Level level = Level.SEVERE;
-            c.logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "UnsafeAtomicHelper is broken!", th2);
-            x56Var.c().logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "AtomicReferenceFieldUpdaterAtomicHelper is broken!", th);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oxg(TaskCompletionSource taskCompletionSource, byte b) {
+        super("com.google.android.gms.location.internal.ILocationStatusCallback", (byte) 8);
+        this.b = b;
+        switch (b) {
+            case 1:
+                this.c = taskCompletionSource;
+                super("com.google.android.gms.location.internal.ISettingsCallbacks", (byte) 8);
+                break;
+            default:
+                this.c = taskCompletionSource;
+                break;
         }
     }
 
-    public final void a(ixg ixgVar) {
-        ixgVar.a = null;
-        while (true) {
-            ixg ixgVar2 = this.c;
-            if (ixgVar2 != ixg.c) {
-                ixg ixgVar3 = null;
-                while (ixgVar2 != null) {
-                    ixg ixgVar4 = ixgVar2.b;
-                    if (ixgVar2.a != null) {
-                        ixgVar3 = ixgVar2;
-                    } else if (ixgVar3 != null) {
-                        ixgVar3.b = ixgVar4;
-                        if (ixgVar3.a == null) {
-                            break;
-                        }
-                    } else if (h.g(this, ixgVar2, ixgVar4)) {
-                    }
-                    ixgVar2 = ixgVar4;
+    @Override // tcg
+    public final boolean e(Parcel parcel, int i) {
+        byte b = this.b;
+        TaskCompletionSource taskCompletionSource = this.c;
+        switch (b) {
+            case 0:
+                if (i == 1) {
+                    Status status = (Status) ztg.a(parcel, Status.CREATOR);
+                    Location location = (Location) ztg.a(parcel, Location.CREATOR);
+                    ztg.b(parcel);
+                    tdi.a(status, location, taskCompletionSource);
+                    break;
                 }
-                return;
-            }
-            return;
+                break;
+            default:
+                if (i == 1) {
+                    kf6 kf6Var = (kf6) ztg.a(parcel, kf6.CREATOR);
+                    ztg.b(parcel);
+                    Status status2 = kf6Var.a;
+                    jf6 jf6Var = new jf6();
+                    jf6Var.a = kf6Var;
+                    tdi.a(status2, jf6Var, taskCompletionSource);
+                    break;
+                }
+                break;
         }
+        return true;
     }
-
-    public abstract Throwable d();
 }

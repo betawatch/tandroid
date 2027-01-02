@@ -1,35 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class kwe implements yjf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kxe b;
+import android.text.TextUtils;
 
-    public /* synthetic */ kwe(kxe kxeVar, byte b) {
-        this.a = b;
-        this.b = kxeVar;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class kwe {
+    public final String a;
+    public final String b;
+
+    public kwe(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
-    @Override // yjf
-    public final void a(Object obj) {
-        byte b = this.a;
-        kxe kxeVar = this.b;
-        switch (b) {
-            case 0:
-                kxeVar.s1 = ((Float) obj).floatValue();
-                kxeVar.C0.invalidate();
-                kxeVar.f1();
-                break;
-            case 1:
-                kxeVar.a2 = (osd) obj;
-                kxeVar.Z1 = true;
-                kxeVar.v1(true);
-                kxeVar.Y1 = false;
-                break;
-            default:
-                kxeVar.g1((vh1) obj);
-                break;
+    public static boolean a(kwe kweVar, kwe kweVar2) {
+        if (kweVar == kweVar2) {
+            return true;
         }
+        if (kweVar == null || kweVar2 == null) {
+            return false;
+        }
+        return kweVar.equals(kweVar2);
+    }
+
+    public static kwe c(job jobVar) {
+        if (jobVar instanceof kob) {
+            return new kwe(((kob) jobVar).emoticon, null);
+        }
+        if (jobVar instanceof lob) {
+            return new kwe(null, ((lob) jobVar).gift.slug);
+        }
+        return null;
+    }
+
+    public static kwe d(String str) {
+        return new kwe(str, null);
+    }
+
+    public final boolean b() {
+        return TextUtils.isEmpty(this.a) && TextUtils.isEmpty(this.b);
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof kwe)) {
+            return false;
+        }
+        kwe kweVar = (kwe) obj;
+        String str = this.a;
+        String replace = str == null ? null : str.replace("️", "");
+        String str2 = kweVar.a;
+        return TextUtils.equals(replace, str2 != null ? str2.replace("️", "") : null) && TextUtils.equals(this.b, kweVar.b);
+    }
+
+    public final int hashCode() {
+        String str = this.a;
+        int hashCode = str != null ? str.replace("️", "").hashCode() : 0;
+        String str2 = this.b;
+        return hashCode ^ (str2 != null ? str2.hashCode() : 0);
     }
 }

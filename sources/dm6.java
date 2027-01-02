@@ -1,23 +1,21 @@
 // default package
 
-import java.util.Arrays;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class dm6 {
-    public static final byte[] a;
+public final class dm6 {
+    public int a;
+    public int b;
+    public long c;
+    public volatile String g;
+    public boolean e = true;
+    public final CountDownLatch f = new CountDownLatch(1);
+    public int d = 32768;
 
-    static {
-        byte[] bArr = new byte[128];
-        Arrays.fill(bArr, (byte) -1);
-        for (int i = 0; i < 10; i++) {
-            bArr[i + 48] = (byte) i;
-        }
-        for (int i2 = 0; i2 < 26; i2++) {
-            byte b = (byte) (i2 + 10);
-            bArr[i2 + 65] = b;
-            bArr[i2 + 97] = b;
-        }
-        a = bArr;
+    public dm6(int i) {
+        this.b = i;
+        this.a = i;
+        this.c = i << 15;
     }
 }

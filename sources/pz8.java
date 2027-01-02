@@ -1,11 +1,6 @@
 // default package
 
-import android.view.Choreographer;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class pz8 {
-    public static void a(Runnable runnable) {
-        Choreographer.getInstance().postFrameCallback(new zy1(runnable, (byte) 3));
-    }
+public final class pz8 extends Exception {
 }

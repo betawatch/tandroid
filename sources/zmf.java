@@ -4,7 +4,7 @@ import android.content.Context;
 import android.os.Build;
 import android.view.Surface;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class zmf {
     public final Context a;
@@ -35,7 +35,7 @@ public final class zmf {
             return;
         }
         this.g = 0.0f;
-        bna.x(this.e, 0.0f);
+        fia.x(this.e, 0.0f);
     }
 
     public final void b() {
@@ -60,13 +60,13 @@ public final class zmf {
                     return;
                 }
                 this.g = f;
-                bna.x(this.e, f);
+                fia.x(this.e, f);
             }
         }
         f = 0.0f;
         if (z) {
         }
         this.g = f;
-        bna.x(this.e, f);
+        fia.x(this.e, f);
     }
 }

@@ -1,31 +1,108 @@
 // default package
 
-import android.graphics.Canvas;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.widget.FrameLayout;
+import android.text.TextUtils;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class wy0 extends FrameLayout implements kz0 {
-    public final kz0 a;
+public final class wy0 extends h74 {
+    public final RectF o;
+    public final Rect p;
+    public final /* synthetic */ yy0 q;
 
-    public wy0(kz0 kz0Var) {
-        super(kz0Var.getContext());
-        this.a = kz0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wy0(yy0 yy0Var, yy0 yy0Var2) {
+        super(yy0Var2);
+        this.q = yy0Var;
+        this.o = new RectF();
+        this.p = new Rect();
     }
 
-    @Override // kz0
-    public RectF getRect() {
-        return this.a.getRect();
+    @Override // h74
+    public final int g(float f, float f2) {
+        vy0 c;
+        yy0 yy0Var = this.q;
+        if (!yy0Var.b) {
+            return -1;
+        }
+        ArrayList<xy0> tabs = yy0Var.getTabs();
+        if (tabs.isEmpty() || (c = yy0Var.c(tabs.get(0))) == null) {
+            return -1;
+        }
+        float c2 = c.c();
+        RectF rectF = this.o;
+        yy0Var.d(rectF, c2);
+        Rect bounds = c.l.getBounds();
+        if (bounds.isEmpty() || !bounds.contains((int) (f - rectF.left), (int) (f2 - rectF.centerY()))) {
+            return rectF.contains(f, f2) ? 1 : -1;
+        }
+        return 2;
     }
 
-    @Override // kz0
-    public void setDrawingFromOverlay(boolean z) {
-        this.a.setDrawingFromOverlay(z);
+    @Override // h74
+    public final void h(ArrayList arrayList) {
+        yy0 yy0Var = this.q;
+        if (yy0Var.b) {
+            ArrayList<xy0> tabs = yy0Var.getTabs();
+            if (tabs.isEmpty() || yy0Var.c(tabs.get(0)) == null) {
+                return;
+            }
+            arrayList.add(1);
+            arrayList.add(2);
+        }
     }
 
-    @Override // kz0
-    public final float y(Canvas canvas, RectF rectF, float f, RectF rectF2, float f2) {
-        return this.a.y(canvas, rectF, f, rectF2, f2);
+    @Override // h74
+    public final boolean k(int i, int i2) {
+        if (i2 == 16) {
+            yy0 yy0Var = this.q;
+            ArrayList<xy0> tabs = yy0Var.getTabs();
+            if (!tabs.isEmpty()) {
+                xy0 xy0Var = tabs.get(0);
+                if (i == 1) {
+                    yy0Var.b();
+                    return true;
+                }
+                if (i == 2) {
+                    yy0Var.g(xy0Var, new rn0((byte) 2));
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override // h74
+    public final void l(int i, x4 x4Var) {
+        yy0 yy0Var = this.q;
+        ArrayList<xy0> tabs = yy0Var.getTabs();
+        xy0 xy0Var = tabs.isEmpty() ? null : tabs.get(0);
+        vy0 c = xy0Var == null ? null : yy0Var.c(xy0Var);
+        x4Var.i("android.widget.Button");
+        x4Var.b(u4.e);
+        Rect rect = this.p;
+        if (c == null) {
+            rect.set(0, 0, 1, 1);
+            x4Var.h(rect);
+            x4Var.j("");
+            x4Var.p(false);
+            return;
+        }
+        float c2 = c.c();
+        RectF rectF = this.o;
+        yy0Var.d(rectF, c2);
+        String b = xy0Var.b() != null ? xy0Var.b() : "";
+        if (i != 2) {
+            rect.set((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+            x4Var.h(rect);
+            x4Var.j(TextUtils.isEmpty(b) ? md6.M0(2131747349, null) : b50.k(new StringBuilder(md6.M0(2131747349, null)), ", ", b));
+        } else {
+            Rect bounds = c.l.getBounds();
+            rect.set((int) (rectF.left + bounds.left), (int) (rectF.centerY() + bounds.top), (int) (rectF.left + bounds.right), (int) (rectF.centerY() + bounds.bottom));
+            x4Var.h(rect);
+            x4Var.j(TextUtils.isEmpty(b) ? md6.M0(2131751964, null) : b50.k(new StringBuilder(md6.M0(2131751964, null)), ", ", b));
+        }
     }
 }

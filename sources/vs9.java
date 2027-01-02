@@ -1,91 +1,55 @@
 // default package
 
-import android.os.SystemClock;
-import java.io.File;
-import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class vs9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kt9 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class vs9 extends g2 {
+    public static final /* synthetic */ ya3 f;
+    public static final /* synthetic */ ya3 h;
+    public static final /* synthetic */ ya3 n;
+    public List e;
 
-    public /* synthetic */ vs9(kt9 kt9Var, byte b) {
-        this.a = b;
-        this.b = kt9Var;
+    static {
+        u84 u84Var = new u84(vs9.class, "SampleToChunkBox.java");
+        f = u84Var.e(u84Var.d("getEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.util.List"));
+        h = u84Var.e(u84Var.d("setEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "java.util.List", "entries", "void"));
+        n = u84Var.e(u84Var.d("toString", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.lang.String"));
+        u84Var.e(u84Var.d("blowup", "com.coremedia.iso.boxes.SampleToChunkBox", "int", "chunkCount", "[J"));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                kt9 kt9Var = this.b;
-                ds9 ds9Var = kt9Var.c0;
-                File file = kt9Var.d0;
-                if (ds9Var != null) {
-                    try {
-                        synchronized (ds9Var) {
-                            ds9Var.y = true;
-                            try {
-                                ds9Var.g();
-                            } finally {
-                                ds9Var.y = false;
-                            }
-                        }
-                    } catch (IOException unused) {
-                    }
-                    i8i.c(ds9Var.a);
-                }
-                if (file != null) {
-                    i8i.c(file);
-                    return;
-                }
-                return;
-            case 1:
-                kt9 kt9Var2 = this.b;
-                if (kt9Var2.l0 == 3) {
-                    kt9Var2.x();
-                    return;
-                }
-                return;
-            case 2:
-                kt9 kt9Var3 = this.b;
-                int i = kt9Var3.l0;
-                if (i == 2 || i == 6) {
-                    kt9Var3.O = SystemClock.elapsedRealtime();
-                    kt9Var3.o.b("recording started: retainedDurationMs=" + kt9Var3.N);
-                    kt9Var3.F(3);
-                    long j = ((long) kt9Var3.t) - kt9Var3.N;
-                    if (j > 0 && !kt9Var3.I) {
-                        kt9Var3.i.postDelayed(kt9Var3.f0, j);
-                        return;
-                    } else {
-                        kt9Var3.I = false;
-                        kt9Var3.x();
-                        return;
-                    }
-                }
-                return;
-            default:
-                kt9 kt9Var4 = this.b;
-                kt9Var4.J = false;
-                kt9Var4.i0 = false;
-                kt9Var4.o.b("recording segment stopped: state=" + dd8.B(kt9Var4.l0) + ", retainedDurationMs=" + kt9Var4.N);
-                if (kt9Var4.H) {
-                    kt9Var4.H = false;
-                    kt9Var4.m();
-                    return;
-                } else if (!kt9Var4.F) {
-                    if (kt9Var4.l0 == 4) {
-                        kt9Var4.f();
-                        return;
-                    }
-                    return;
-                } else {
-                    kt9Var4.F = false;
-                    kt9Var4.j.execute(new jf7((Object) kt9Var4, (Object) kt9Var4.c0, kt9Var4.G, (Object) kt9Var4.b0, (byte) 13));
-                    return;
-                }
+    @Override // g2, y1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = i7h.a(l1i.g(byteBuffer));
+        this.e = new ArrayList(a);
+        for (int i = 0; i < a; i++) {
+            this.e.add(new us9(l1i.g(byteBuffer), l1i.g(byteBuffer), l1i.g(byteBuffer)));
         }
+    }
+
+    @Override // g2, y1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.e.size());
+        for (us9 us9Var : this.e) {
+            byteBuffer.putInt((int) us9Var.a);
+            byteBuffer.putInt((int) us9Var.b);
+            byteBuffer.putInt((int) us9Var.c);
+        }
+    }
+
+    @Override // y1
+    public final long getContentSize() {
+        return (this.e.size() * 12) + 8;
+    }
+
+    public final String toString() {
+        m7g b = u84.b(n, this, this);
+        uc9.a().getClass();
+        uc9.b(b);
+        return "SampleToChunkBox[entryCount=" + this.e.size() + "]";
     }
 }

@@ -12,7 +12,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.Components.q;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class e7 extends ImageView {
     public final /* synthetic */ byte a;
@@ -43,9 +43,9 @@ public final class e7 extends ImageView {
         switch (this.a) {
             case 3:
                 super.invalidate();
-                dc5 dc5Var = (dc5) this.b;
-                dc5Var.j0.invalidate();
-                dc5Var.invalidate();
+                ha5 ha5Var = (ha5) this.b;
+                ha5Var.j0.invalidate();
+                ha5Var.invalidate();
                 break;
             default:
                 super.invalidate();
@@ -88,7 +88,7 @@ public final class e7 extends ImageView {
             case 5:
                 super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
                 accessibilityNodeInfo.setCheckable(true);
-                accessibilityNodeInfo.setChecked(((nef) this.b).n.getTransformationMethod() == null);
+                accessibilityNodeInfo.setChecked(((mef) this.b).n.getTransformationMethod() == null);
                 break;
             default:
                 super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
@@ -110,19 +110,19 @@ public final class e7 extends ImageView {
 
     @Override // android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        a34 a34Var;
+        i14 i14Var;
         switch (this.a) {
             case 2:
-                w34 w34Var = (w34) this.b;
+                d24 d24Var = (d24) this.b;
                 if (motionEvent.getAction() == 0) {
-                    w34Var.T1 = true;
-                    w34Var.U1 = false;
-                    pm.i3(new w03((Object) w34Var, ws7.U5, (byte) 6), 350L);
+                    d24Var.T1 = true;
+                    d24Var.U1 = false;
+                    pm.i3(new wz2((Object) d24Var, jq7.U5, (byte) 6), 350L);
                 } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
-                    w34Var.T1 = false;
-                    if (!w34Var.U1 && (a34Var = w34Var.x1) != null && a34Var.j()) {
+                    d24Var.T1 = false;
+                    if (!d24Var.U1 && (i14Var = d24Var.x1) != null && i14Var.z0()) {
                         try {
-                            w34Var.y.performHapticFeedback(3);
+                            d24Var.y.performHapticFeedback(3);
                         } catch (Exception unused) {
                         }
                     }
@@ -160,16 +160,16 @@ public final class e7 extends ImageView {
                     while (i < size) {
                         Object obj = arrayList.get(i);
                         i++;
-                        ((wj5) obj).setTranslationY(f);
+                        ((yh5) obj).setTranslationY(f);
                     }
                 }
-                tg8 tg8Var = photoViewer.k1;
-                if (tg8Var != null) {
-                    tg8Var.setTranslationY(f);
+                ae8 ae8Var = photoViewer.k1;
+                if (ae8Var != null) {
+                    ae8Var.setTranslationY(f);
                 }
-                ed6 ed6Var = photoViewer.j1;
-                if (ed6Var != null) {
-                    ed6Var.setTranslationY(f);
+                cb6 cb6Var = photoViewer.j1;
+                if (cb6Var != null) {
+                    cb6Var.setTranslationY(f);
                     break;
                 }
                 break;

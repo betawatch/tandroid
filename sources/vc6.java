@@ -1,53 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vc6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ long c;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class vc6 extends TextView {
-    public int a;
-    public final oh2 b;
-
-    public vc6(Context context) {
-        super(context);
-        this.a = -1;
-        this.b = new oh2((byte) 20);
+    public /* synthetic */ vc6(byte b, long j, String str) {
+        this.a = b;
+        this.b = str;
+        this.c = j;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i = this.a;
-        if (i < 0) {
-            i = getLayout() == null ? 0 : (int) getLayout().getLineWidth(0);
-            this.a = i;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                long[] jArr = (long[]) xc6.j.get(str);
+                if (jArr != null) {
+                    jArr[1] = j;
+                    break;
+                }
+                break;
+            default:
+                long[] jArr2 = (long[]) xc6.j.get(str);
+                if (jArr2 != null) {
+                    jArr2[0] = j;
+                }
+                xc6.n();
+                break;
         }
-        if (i <= pm.M(100.0f)) {
-            super.onDraw(canvas);
-            return;
-        }
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ws7.d4, 31);
-        super.onDraw(canvas);
-        canvas.save();
-        RectF rectF = pm.P;
-        rectF.set(getWidth() - pm.M(15.0f), 0.0f, getWidth(), getHeight());
-        this.b.l(canvas, rectF, 2, 1.0f);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(pm.M(100.0f), TLObject.FLAG_31), i2);
-    }
-
-    @Override // android.widget.TextView
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(charSequence, bufferType);
-        this.a = -1;
     }
 }

@@ -1,38 +1,89 @@
 // default package
 
-import java.util.ArrayList;
+import android.text.InputFilter;
+import android.text.method.PasswordTransformationMethod;
+import android.text.method.TransformationMethod;
+import android.util.SparseArray;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class iz3 extends svh {
-    public final /* synthetic */ bl a;
+public final class iz3 extends yvh {
+    public final TextView a;
+    public final gy3 b;
+    public boolean c = true;
 
-    public iz3(bl blVar) {
-        this.a = blVar;
+    public iz3(TextView textView) {
+        this.a = textView;
+        this.b = new gy3(textView);
     }
 
-    @Override // svh
-    public final void a(Throwable th) {
-        ((mz3) this.a.b).d(th);
-    }
-
-    @Override // svh
-    public final void b(sca scaVar) {
-        bl blVar = this.a;
-        blVar.c = scaVar;
-        blVar.a = new nw3((sca) blVar.c, new bj5((byte) 20), ((mz3) blVar.b).h);
-        mz3 mz3Var = (mz3) blVar.b;
-        ArrayList arrayList = new ArrayList();
-        mz3Var.a.writeLock().lock();
-        try {
-            mz3Var.c = (byte) 1;
-            arrayList.addAll(mz3Var.b);
-            mz3Var.b.clear();
-            mz3Var.a.writeLock().unlock();
-            mz3Var.d.post(new kz3(arrayList, mz3Var.c, null));
-        } catch (Throwable th) {
-            mz3Var.a.writeLock().unlock();
-            throw th;
+    @Override // yvh
+    public final InputFilter[] a(InputFilter[] inputFilterArr) {
+        if (!this.c) {
+            SparseArray sparseArray = new SparseArray(1);
+            for (int i = 0; i < inputFilterArr.length; i++) {
+                InputFilter inputFilter = inputFilterArr[i];
+                if (inputFilter instanceof gy3) {
+                    sparseArray.put(i, inputFilter);
+                }
+            }
+            if (sparseArray.size() == 0) {
+                return inputFilterArr;
+            }
+            int length = inputFilterArr.length;
+            InputFilter[] inputFilterArr2 = new InputFilter[inputFilterArr.length - sparseArray.size()];
+            int i2 = 0;
+            for (int i3 = 0; i3 < length; i3++) {
+                if (sparseArray.indexOfKey(i3) < 0) {
+                    inputFilterArr2[i2] = inputFilterArr[i3];
+                    i2++;
+                }
+            }
+            return inputFilterArr2;
         }
+        int length2 = inputFilterArr.length;
+        int i4 = 0;
+        while (true) {
+            gy3 gy3Var = this.b;
+            if (i4 >= length2) {
+                InputFilter[] inputFilterArr3 = new InputFilter[inputFilterArr.length + 1];
+                System.arraycopy(inputFilterArr, 0, inputFilterArr3, 0, length2);
+                inputFilterArr3[length2] = gy3Var;
+                return inputFilterArr3;
+            }
+            if (inputFilterArr[i4] == gy3Var) {
+                return inputFilterArr;
+            }
+            i4++;
+        }
+    }
+
+    @Override // yvh
+    public final void b(boolean z) {
+        if (z) {
+            d();
+        }
+    }
+
+    @Override // yvh
+    public final void c(boolean z) {
+        this.c = z;
+        d();
+        TextView textView = this.a;
+        textView.setFilters(a(textView.getFilters()));
+    }
+
+    public final void d() {
+        TextView textView = this.a;
+        TransformationMethod transformationMethod = textView.getTransformationMethod();
+        if (this.c) {
+            if (!(transformationMethod instanceof pz3) && !(transformationMethod instanceof PasswordTransformationMethod)) {
+                transformationMethod = new pz3(transformationMethod);
+            }
+        } else if (transformationMethod instanceof pz3) {
+            transformationMethod = ((pz3) transformationMethod).a;
+        }
+        textView.setTransformationMethod(transformationMethod);
     }
 }

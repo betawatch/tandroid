@@ -1,22 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.nio.charset.Charset;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class al1 extends yk1 {
-    public final char a;
-    public final char b;
+public abstract class al1 {
+    public static final Charset a;
 
-    public al1(char c, char c2) {
-        this.a = c;
-        this.b = c2;
-    }
-
-    @Override // cl1
-    public final boolean b(char c) {
-        return c == this.a || c == this.b;
-    }
-
-    public final String toString() {
-        return "CharMatcher.anyOf(\"" + cl1.d(this.a) + cl1.d(this.b) + "\")";
+    static {
+        Charset forName = Charset.forName("UTF-8");
+        forName.getClass();
+        a = forName;
+        Charset.forName("UTF-16").getClass();
+        Charset.forName("UTF-16BE").getClass();
+        Charset.forName("UTF-16LE").getClass();
+        Charset.forName("US-ASCII").getClass();
+        Charset.forName("ISO-8859-1").getClass();
     }
 }

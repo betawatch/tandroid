@@ -1,48 +1,26 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class hwc extends TLObject {
-    public String name;
-    public nwc rarity;
+public final class hwc extends gwc {
+    public int backdrop_id;
 
-    public static hwc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject uwcVar;
-        switch (i) {
-            case -1809377438:
-                uwcVar = new uwc((byte) 0);
-                break;
-            case -1624963868:
-                uwcVar = new twc();
-                break;
-            case -1070837941:
-                uwcVar = new ywc();
-                break;
-            case -650279524:
-                uwcVar = new uwc((byte) 1);
-                break;
-            case -524291476:
-                uwcVar = new xwc();
-                break;
-            case 330104601:
-                uwcVar = new axc();
-                break;
-            case 970559507:
-                uwcVar = new wwc();
-                break;
-            case 1315997162:
-                uwcVar = new zwc();
-                break;
-            case 1448235490:
-                uwcVar = new vwc();
-                break;
-            default:
-                uwcVar = null;
-                break;
-        }
-        return (hwc) TLObject.TLdeserialize("StarGiftAttribute", uwcVar, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "starGiftAttributeIdBackdrop";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.backdrop_id = inputSerializedData.readInt32(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(520210263);
+        outputSerializedData.writeInt32(this.backdrop_id);
     }
 }

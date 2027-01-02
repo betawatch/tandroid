@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class uqh implements lw7 {
-    public static final uqh a = new uqh();
-
-    static {
-        emg.o(emg.i(vvg.class, new qtg(1)));
+public abstract class uqh {
+    public static final gw2 a(uw2 uw2Var) {
+        if (uw2Var.get(qh7.c) == null) {
+            uw2Var = uw2Var.plus(new xw5());
+        }
+        return new gw2(uw2Var);
     }
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static final Object b(bt4 bt4Var, iw2 iw2Var) {
+        cu9 cu9Var = new cu9(iw2Var, iw2Var.getContext());
+        return uei.a(cu9Var, cu9Var, bt4Var);
     }
 }

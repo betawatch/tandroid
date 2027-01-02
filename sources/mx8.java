@@ -1,41 +1,45 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class mx8 implements xq5 {
-    public final /* synthetic */ Runnable[] a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class mx8 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
 
-    public mx8(Runnable[] runnableArr) {
-        this.a = runnableArr;
+    public mx8(String str, String str2, String str3, String str4, String str5) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
     }
 
-    @Override // xq5
-    public final void T(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        if (imageReceiver.A()) {
-            Runnable[] runnableArr = this.a;
-            if (runnableArr[0] != null) {
-                a79 x = imageReceiver.x();
-                if (x == null) {
-                    runnableArr[0].run();
-                    runnableArr[0] = null;
-                } else if (x.u()) {
-                    x.C0 = new nv8(runnableArr, (byte) 5);
-                } else {
-                    runnableArr[0].run();
-                    runnableArr[0] = null;
-                }
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof mx8)) {
+            return false;
+        }
+        mx8 mx8Var = (mx8) obj;
+        return Objects.equals(this.a, mx8Var.a) && Objects.equals(this.b, mx8Var.b) && Objects.equals(this.c, mx8Var.c) && Objects.equals(this.d, mx8Var.d) && Objects.equals(this.e, mx8Var.e);
     }
 
-    @Override // xq5
-    public final void I(ImageReceiver imageReceiver) {
-    }
-
-    @Override // xq5
-    public final void t0(int i, Drawable drawable) {
+    public final int hashCode() {
+        String str = this.a;
+        int hashCode = (527 + (str != null ? str.hashCode() : 0)) * 31;
+        String str2 = this.b;
+        int hashCode2 = (hashCode + (str2 != null ? str2.hashCode() : 0)) * 31;
+        String str3 = this.c;
+        int hashCode3 = (hashCode2 + (str3 != null ? str3.hashCode() : 0)) * 31;
+        String str4 = this.d;
+        int hashCode4 = (hashCode3 + (str4 != null ? str4.hashCode() : 0)) * 31;
+        String str5 = this.e;
+        return hashCode4 + (str5 != null ? str5.hashCode() : 0);
     }
 }

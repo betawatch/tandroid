@@ -1,55 +1,48 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import android.graphics.Path;
+import android.graphics.Region;
+import android.view.View;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class wk9 extends Drawable {
-    public boolean c;
-    public final Paint a = new Paint(1);
-    public final un b = new un(new jj9(this, (byte) 2), 420, t43.h, 0);
-    public int d = ws7.d4;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class wk9 {
+    public float a;
+    public boolean b;
+    public float c;
+    public float d;
+    public float e;
+    public ValueAnimator f;
+    private final Path g = new Path();
 
-    public wk9(int i) {
-        a(i);
+    public final void a(Canvas canvas) {
+        if (this.a > 0.0f) {
+            this.g.rewind();
+            this.g.addCircle(this.c, this.d, this.e * this.a, Path.Direction.CW);
+            canvas.clipPath(this.g, Region.Op.DIFFERENCE);
+        }
     }
 
-    public final void a(int i) {
-        this.a.setColor(i);
+    public final boolean b() {
+        return this.b && this.a >= 1.0f;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        float e = this.b.e(this.c);
-        if (e <= 0.0f) {
+    public final void c(View view, float f, float f2, float f3, float f4) {
+        if (this.b || this.f != null) {
             return;
         }
-        Paint paint = this.a;
-        paint.setAlpha((int) (this.d * e));
-        paint.setShadowLayer(pm.M(12.0f) * e, 0.0f, pm.M(3.0f), ave.q1(e, 805306368));
-        Rect bounds = getBounds();
-        float M = pm.M(8.0f) * e;
-        float M2 = pm.M(0.0f) * e;
-        float M3 = pm.M(12.0f) * e;
-        canvas.drawRoundRect(bounds.left + M, bounds.top + M2, bounds.right - M, (pm.M(6.0f) * e) + (bounds.bottom - M2), M3, M3, paint);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d = i;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+        this.c = f;
+        this.d = f2;
+        this.e = (float) Math.sqrt((f4 * f4) + (f3 * f3));
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.f = ofFloat;
+        ofFloat.setDuration((long) Utilities.i(this.e * 0.3f, 550.0f, 250.0f));
+        this.f.setInterpolator(q33.j);
+        this.f.addUpdateListener(new tl(this, view, (byte) 29));
+        this.f.addListener(new t38((Object) this, (Object) view, (byte) 13));
+        this.f.start();
     }
 }

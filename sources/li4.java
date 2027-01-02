@@ -1,23 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public interface li4 {
-    void C0(mi4 mi4Var, boolean z);
+import java.io.Serializable;
+import java.util.Comparator;
 
-    boolean F();
-
-    void G(int i);
-
-    void a(float f);
-
-    boolean c();
-
-    void f();
-
-    boolean k(oi4 oi4Var);
-
-    void p0(int i, int i2);
-
-    int u0(int i);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class li4 implements Comparator, Serializable {
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        return Float.compare(((ki4) obj).c, ((ki4) obj2).c);
+    }
 }

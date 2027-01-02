@@ -1,757 +1,321 @@
 // default package
 
+import android.content.Context;
+import android.content.Intent;
 import android.os.Handler;
-import org.telegram.ui.Components.s;
+import android.os.Looper;
+import android.view.View;
+import java.lang.annotation.Annotation;
+import java.util.ArrayList;
+import java.util.Iterator;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class x40 implements ll8 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class x40 {
+    public boolean a;
+    public Object b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object g;
 
-    public /* synthetic */ x40(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // ll8
-    public final void A(int i, ml8 ml8Var, ml8 ml8Var2) {
-        byte b = this.a;
-    }
-
-    @Override // ll8
-    public final void B(ex6 ex6Var) {
-        byte b = this.a;
-    }
-
-    @Override // ll8
-    public final void C(ex6 ex6Var) {
-        byte b = this.a;
-    }
-
-    @Override // ll8
-    public final void D(zye zyeVar, int i) {
-        byte b = this.a;
-    }
-
-    @Override // ll8
-    public final void E(n74 n74Var) {
-        byte b = this.a;
-    }
-
-    @Override // ll8
-    public final void F(n74 n74Var) {
-        byte b = this.a;
-        Object obj = this.b;
+    public x40(Context context, byte b) {
         switch (b) {
-            case 0:
-                ((e50) obj).h(n74Var);
-                break;
-            case 1:
-                kt9 kt9Var = (kt9) obj;
-                kt9Var.o.b("preview player error: code=" + n74Var.a);
-                if (kt9Var.l0 == 5) {
-                    kt9Var.B();
-                    kt9Var.d.getClass();
-                    kt9Var.v();
-                    break;
-                } else {
-                    kt9Var.l(n74Var);
-                    break;
-                }
             case 2:
-                qe4.e("[RtmpStream] player error", n74Var);
-                qv9 qv9Var = (qv9) obj;
-                qv9Var.j.clear();
-                e84 e84Var = qv9Var.f;
-                if (e84Var != null) {
-                    e84Var.t();
-                    qv9Var.f.a();
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // ll8
-    public final void G(wd9 wd9Var) {
-        byte b = this.a;
-    }
-
-    @Override // ll8
-    public final void I(int i, boolean z) {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
+                this.b = context;
+                this.c = k10.f;
                 break;
             default:
-                bof bofVar = (bof) this.b;
-                if (!bofVar.L && i == 3) {
-                    bofVar.L = true;
-                    if (bofVar.K && bofVar.M) {
-                        bofVar.g0();
-                        break;
-                    }
-                }
+                this.d = z40.a;
+                this.a = true;
+                this.g = d50.H;
+                this.b = context;
                 break;
         }
     }
 
-    @Override // ll8
-    public final void K(xk8 xk8Var) {
-        byte b = this.a;
+    public static void n(ju3 ju3Var) {
+        x40 x40Var = new x40();
+        x40Var.b = new yu2(x40Var, (byte) 0);
+        x40Var.d = ju3Var;
+        int i = yhf.w0;
+        x40Var.g = new w82(x40Var, (byte) 19);
+        x40Var.f = wu2.r(i);
+        x40Var.e = jq7.f(i);
+        x40Var.c = new Handler(Looper.myLooper());
+        if (x40Var.o(false)) {
+            return;
+        }
+        ((jq7) x40Var.e).a((yu2) x40Var.b, jq7.N);
+        ((Handler) x40Var.c).postDelayed((w82) x40Var.g, 1000L);
     }
 
-    @Override // ll8
-    public final void L(jl8 jl8Var) {
-        byte b = this.a;
+    public final x40 a(u7a u7aVar) {
+        x40 x40Var;
+        x40[] x40VarArr = (x40[]) this.e;
+        u7aVar.getClass();
+        ay5 ay5Var = (ay5) this.c;
+        kcg b = bgi.b(ay5Var, u7aVar);
+        char c = b.a;
+        n41 n41Var = (n41) this.b;
+        n41Var.u(c);
+        n41Var.b = true;
+        String str = (String) this.f;
+        if (str != null) {
+            String str2 = (String) this.g;
+            if (str2 == null) {
+                str2 = u7aVar.a();
+            }
+            n41Var.t();
+            n41Var.v(str);
+            n41Var.u(':');
+            k(str2);
+            this.f = null;
+            this.g = null;
+        }
+        return ((kcg) this.d) == b ? this : (x40VarArr == null || (x40Var = x40VarArr[b.ordinal()]) == null) ? new x40(n41Var, ay5Var, b, x40VarArr) : x40Var;
     }
 
-    @Override // ll8
-    public final void M(ij7 ij7Var) {
-        byte b = this.a;
+    public final y93 b() {
+        Context context = (Context) this.b;
+        d7i.q(!this.a);
+        this.a = true;
+        if (((qg2) this.d) == null) {
+            this.d = new qg2(new k40[0]);
+        }
+        j60 j60Var = (j60) this.f;
+        u93 u93Var = (u93) this.g;
+        if (j60Var == null) {
+            if (u93Var == null) {
+                this.g = new u93(context);
+            }
+            if (((hjh) this.e) == null) {
+                this.e = hjh.b;
+            }
+            m7g m7gVar = new m7g(context);
+            k10 k10Var = context != null ? null : (k10) this.c;
+            Context context2 = (Context) m7gVar.b;
+            if (context2 == null) {
+                m7gVar.e = k10Var;
+            }
+            u93 u93Var2 = (u93) this.g;
+            m7gVar.c = u93Var2;
+            m7gVar.d = (hjh) this.e;
+            if (u93Var2 == null) {
+                m7gVar.c = new u93(context2);
+            }
+            this.f = new j60(m7gVar);
+        } else {
+            d7i.q(u93Var == null);
+            d7i.q(((hjh) this.e) == null);
+        }
+        return new y93(this);
     }
 
-    @Override // ll8
-    public final void N(int i, int i2) {
-        byte b = this.a;
-    }
-
-    @Override // ll8
-    public final void P(boolean z) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                e50 e50Var = (e50) obj;
-                v40 v40Var = e50Var.E;
-                Handler handler = e50Var.i;
-                if (e50Var.u != z) {
-                    e50Var.u = z;
-                    handler.removeCallbacks(v40Var);
-                    if (z) {
-                        handler.post(v40Var);
-                    }
-                    e50Var.f.getClass();
-                    e50Var.n();
-                    break;
-                }
-                break;
-            case 1:
-                kt9 kt9Var = (kt9) obj;
-                if (kt9Var.l0 == 5) {
-                    kt9Var.J(z);
-                    break;
-                }
-                break;
+    public final void c(u7a u7aVar, int i) {
+        n41 n41Var = (n41) this.b;
+        u7aVar.getClass();
+        int ordinal = ((kcg) this.d).ordinal();
+        boolean z = true;
+        if (ordinal == 1) {
+            if (!n41Var.b) {
+                n41Var.u(',');
+            }
+            n41Var.t();
+            return;
+        }
+        if (ordinal == 2) {
+            if (n41Var.b) {
+                this.a = true;
+                n41Var.t();
+                return;
+            }
+            if (i % 2 == 0) {
+                n41Var.u(',');
+                n41Var.t();
+            } else {
+                n41Var.u(':');
+                n41Var.A();
+                z = false;
+            }
+            this.a = z;
+            return;
+        }
+        if (ordinal != 3) {
+            if (!n41Var.b) {
+                n41Var.u(',');
+            }
+            n41Var.t();
+            cog.a((ay5) this.c, u7aVar);
+            k(u7aVar.g(i));
+            n41Var.u(':');
+            n41Var.A();
+            return;
+        }
+        if (i == 0) {
+            this.a = true;
+        }
+        if (i == 1) {
+            n41Var.u(',');
+            n41Var.A();
+            this.a = false;
         }
     }
 
-    @Override // ll8
     public final void d(int i) {
-        byte b = this.a;
-    }
-
-    @Override // ll8
-    public final void e(dpf dpfVar) {
-        int i;
-        int i2;
-        switch (this.a) {
-            case 2:
-                pv9 pv9Var = ((qv9) this.b).g;
-                if (pv9Var != null && (i = dpfVar.a) > 0 && (i2 = dpfVar.b) > 0) {
-                    pv9Var.a(i, i2);
-                    break;
-                }
-                break;
+        if (this.a) {
+            k(String.valueOf(i));
+        } else {
+            ((mk1) ((n41) this.b).c).c(String.valueOf(i));
         }
     }
 
-    @Override // ll8
-    public final void f(int i) {
-        byte b = this.a;
-    }
-
-    @Override // ll8
-    public final void g(int i) {
-        byte b = this.a;
-    }
-
-    @Override // ll8
-    public final void h(boolean z) {
-        byte b = this.a;
-    }
-
-    @Override // ll8
-    public final void i(kl8 kl8Var) {
-        switch (this.a) {
-            case 3:
-                nb0 nb0Var = (nb0) this.b;
-                ((qgb) nb0Var.g).a();
-                ((oc) nb0Var.h).j();
-                ((rgb) nb0Var.i).a();
-                ((sgb) nb0Var.j).a();
-                break;
+    public final void e(long j) {
+        if (this.a) {
+            k(String.valueOf(j));
+        } else {
+            ((mk1) ((n41) this.b).c).c(String.valueOf(j));
         }
     }
 
-    @Override // ll8
-    public final void j(boolean z) {
-        byte b = this.a;
+    public final void f(u7a u7aVar, int i, long j) {
+        u7aVar.getClass();
+        c(u7aVar, i);
+        e(j);
     }
 
-    @Override // ll8
-    public final void k(int i) {
-        byte b = this.a;
+    public final void g() {
+        ((mk1) ((n41) this.b).c).c("null");
     }
 
-    @Override // ll8
-    public final void l(i10 i10Var) {
-        byte b = this.a;
-    }
-
-    @Override // ll8
-    public final void m(r8f r8fVar) {
-        byte b = this.a;
-    }
-
-    @Override // ll8
-    public final void o(boolean z) {
-        byte b = this.a;
-    }
-
-    @Override // ll8
-    public final void onRenderedFirstFrame() {
-        switch (this.a) {
-            case 1:
-                kt9 kt9Var = (kt9) this.b;
-                if (kt9Var.l0 == 5) {
-                    s sVar = (s) kt9Var.d.b;
-                    sVar.D(true);
-                    sVar.w();
-                    break;
-                }
-                break;
+    public final void h(u7a u7aVar, int i, ry5 ry5Var, Object obj) {
+        u7aVar.getClass();
+        ry5Var.getClass();
+        u7aVar.getClass();
+        ry5Var.getClass();
+        c(u7aVar, i);
+        if (ry5Var.d().c()) {
+            j(ry5Var, obj);
+        } else if (obj == null) {
+            g();
+        } else {
+            j(ry5Var, obj);
         }
     }
 
-    @Override // ll8
-    public final void p(int i, boolean z) {
-        byte b = this.a;
+    public final void i(u7a u7aVar, int i, ry5 ry5Var, Object obj) {
+        u7aVar.getClass();
+        ry5Var.getClass();
+        c(u7aVar, i);
+        j(ry5Var, obj);
     }
 
-    @Override // ll8
-    public final void q(float f) {
-        byte b = this.a;
+    /* JADX WARN: Removed duplicated region for block: B:22:0x0065  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void j(ry5 ry5Var, Object obj) {
+        String str;
+        ry5Var.getClass();
+        qg2 qg2Var = ((ay5) this.c).a;
+        int ordinal = ((wh2) qg2Var.d).ordinal();
+        if (ordinal != 0) {
+            if (ordinal == 1) {
+                lai e = ry5Var.d().e();
+                if (mt5.a(e, hbb.b) || mt5.a(e, hbb.e)) {
+                    u7a d = ry5Var.d();
+                    d.getClass();
+                    Iterator it = d.getAnnotations().iterator();
+                    while (true) {
+                        if (!it.hasNext()) {
+                            str = (String) qg2Var.c;
+                            break;
+                        }
+                        Annotation annotation = (Annotation) it.next();
+                        if (annotation instanceof by5) {
+                            str = ((by5) annotation).discriminator();
+                            break;
+                        }
+                    }
+                    if (str != null) {
+                        String a = ry5Var.d().a();
+                        this.f = str;
+                        this.g = a;
+                    }
+                    ry5Var.b(this, obj);
+                }
+            } else if (ordinal != 2) {
+                throw new kp2();
+            }
+        }
+        str = null;
+        if (str != null) {
+        }
+        ry5Var.b(this, obj);
     }
 
-    @Override // ll8
-    public final void r(int i, ww6 ww6Var) {
-        byte b = this.a;
+    public final void k(String str) {
+        str.getClass();
+        ((n41) this.b).v(str);
     }
 
-    @Override // ll8
-    public final void t(int i) {
-        e84 e84Var;
-        e84 e84Var2;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                e50 e50Var = (e50) obj;
-                if (i == 4 && e50Var.G == 5 && (e84Var = e50Var.A) != null) {
-                    e84Var.l1(e50Var.r);
-                    e50Var.A.V(false);
-                    break;
-                }
-                break;
-            case 1:
-                kt9 kt9Var = (kt9) obj;
-                kt9Var.o.b("preview playback state=" + i);
-                if (kt9Var.l0 == 5 && i == 4 && (e84Var2 = kt9Var.e0) != null) {
-                    e84Var2.l1(kt9Var.S);
-                    kt9Var.e0.V(true);
-                    break;
-                }
-                break;
-            case 2:
-                qv9 qv9Var = (qv9) obj;
-                qv9Var.l = i == 4;
-                if (qv9Var.f != null) {
-                    StringBuilder sb = new StringBuilder("player state ");
-                    sb.append(i != 1 ? i != 2 ? i != 3 ? i != 4 ? String.valueOf(i) : "ended" : "ready" : "buffering" : "idle");
-                    sb.append(" at item ");
-                    sb.append(qv9Var.f.l0());
-                    sb.append("/");
-                    sb.append(qv9Var.j.size());
-                    sb.append(" +");
-                    sb.append(qv9Var.f.k());
-                    sb.append(" ms");
-                    qv9Var.d(sb.toString());
-                    break;
-                }
-                break;
+    public final void l(u7a u7aVar) {
+        u7aVar.getClass();
+        kcg kcgVar = (kcg) this.d;
+        n41 n41Var = (n41) this.b;
+        n41Var.b = false;
+        n41Var.u(kcgVar.b);
+    }
+
+    public final void m() {
+        ArrayList arrayList = (ArrayList) this.g;
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((View) arrayList.get(i)).invalidate();
         }
     }
 
-    @Override // ll8
-    public final void v(boolean z) {
-        byte b = this.a;
-    }
-
-    @Override // ll8
-    public final void x(w43 w43Var) {
-        byte b = this.a;
-    }
-
-    @Override // ll8
-    public final void z(t8f t8fVar) {
-        byte b = this.a;
-    }
-
-    private final void B1() {
-    }
-
-    private final void C1() {
-    }
-
-    private final void D1() {
-    }
-
-    private final void E1() {
-    }
-
-    private final void A0(ex6 ex6Var) {
-    }
-
-    private final void B0(ex6 ex6Var) {
-    }
-
-    private final void C0(ex6 ex6Var) {
-    }
-
-    private final void D0(ex6 ex6Var) {
-    }
-
-    private final void E0(ex6 ex6Var) {
-    }
-
-    private final void F0(ij7 ij7Var) {
-    }
-
-    private final void F1(int i) {
-    }
-
-    private final void G0(ij7 ij7Var) {
-    }
-
-    private final void G1(int i) {
-    }
-
-    private final void H(int i) {
-    }
-
-    private final void H0(ij7 ij7Var) {
-    }
-
-    private final void H1(int i) {
-    }
-
-    private final void I0(ij7 ij7Var) {
-    }
-
-    private final void I1(int i) {
-    }
-
-    private final void J(int i) {
-    }
-
-    private final void J0(ij7 ij7Var) {
-    }
-
-    private final void J1(int i) {
-    }
-
-    private final void K1(boolean z) {
-    }
-
-    private final void L1(boolean z) {
-    }
-
-    private final void M1(boolean z) {
-    }
-
-    private final void N1(boolean z) {
-    }
-
-    private final void O(jl8 jl8Var) {
-    }
-
-    private final void O1(boolean z) {
-    }
-
-    private final void P0(xk8 xk8Var) {
-    }
-
-    private final void P1(boolean z) {
-    }
-
-    private final void Q(jl8 jl8Var) {
-    }
-
-    private final void Q0(xk8 xk8Var) {
-    }
-
-    private final void Q1(boolean z) {
-    }
-
-    private final void R(jl8 jl8Var) {
-    }
-
-    private final void R0(xk8 xk8Var) {
-    }
-
-    private final void R1(boolean z) {
-    }
-
-    private final void S(jl8 jl8Var) {
-    }
-
-    private final void S0(xk8 xk8Var) {
-    }
-
-    private final void S1(boolean z) {
-    }
-
-    private final void T(jl8 jl8Var) {
-    }
-
-    private final void T0(xk8 xk8Var) {
-    }
-
-    private final void T1(boolean z) {
-    }
-
-    private final void U(w43 w43Var) {
-    }
-
-    private final void U0(int i) {
-    }
-
-    private final void V(wd9 wd9Var) {
-    }
-
-    private final void V0(int i) {
-    }
-
-    private final void W(w43 w43Var) {
-    }
-
-    private final void W0(int i) {
-    }
-
-    private final void X(wd9 wd9Var) {
-    }
-
-    private final void X0(int i) {
-    }
-
-    private final void Y(w43 w43Var) {
-    }
-
-    private final void Y0(int i) {
-    }
-
-    private final void Z(wd9 wd9Var) {
-    }
-
-    private final void Z0(int i) {
-    }
-
-    private final void a(i10 i10Var) {
-    }
-
-    private final void a0(w43 w43Var) {
-    }
-
-    private final void a1(int i) {
-    }
-
-    private final void b(i10 i10Var) {
-    }
-
-    private final void b0(wd9 wd9Var) {
-    }
-
-    private final void b1(n74 n74Var) {
-    }
-
-    private final void c(i10 i10Var) {
-    }
-
-    private final void c0(w43 w43Var) {
-    }
-
-    private final void c1(n74 n74Var) {
-    }
-
-    private final void d0(wd9 wd9Var) {
-    }
-
-    private final void d1(n74 n74Var) {
-    }
-
-    private final void e0(kl8 kl8Var) {
-    }
-
-    private final void e1(n74 n74Var) {
-    }
-
-    private final void e2(r8f r8fVar) {
-    }
-
-    private final void f0(kl8 kl8Var) {
-    }
-
-    private final void f1(n74 n74Var) {
-    }
-
-    private final void f2(r8f r8fVar) {
-    }
-
-    private final void g0(kl8 kl8Var) {
-    }
-
-    private final void g1(n74 n74Var) {
-    }
-
-    private final void g2(r8f r8fVar) {
-    }
-
-    private final void h0(kl8 kl8Var) {
-    }
-
-    private final void h1(n74 n74Var) {
-    }
-
-    private final void h2(r8f r8fVar) {
-    }
-
-    private final void i0(boolean z) {
-    }
-
-    private final void i2(r8f r8fVar) {
-    }
-
-    private final void j0(boolean z) {
-    }
-
-    private final void j2(t8f t8fVar) {
-    }
-
-    private final void k0(boolean z) {
-    }
-
-    private final void k2(t8f t8fVar) {
-    }
-
-    private final void l0(boolean z) {
-    }
-
-    private final void l2(t8f t8fVar) {
-    }
-
-    private final void m0(boolean z) {
-    }
-
-    private final void m1(ex6 ex6Var) {
-    }
-
-    private final void m2(t8f t8fVar) {
-    }
-
-    private final void n(i10 i10Var) {
-    }
-
-    private final void n0(boolean z) {
-    }
-
-    private final void n1(ex6 ex6Var) {
-    }
-
-    private final void n2(t8f t8fVar) {
-    }
-
-    private final void o0(boolean z) {
-    }
-
-    private final void o1(ex6 ex6Var) {
-    }
-
-    private final void o2(dpf dpfVar) {
-    }
-
-    private final void p0(boolean z) {
-    }
-
-    private final void p1(ex6 ex6Var) {
-    }
-
-    private final void p2(dpf dpfVar) {
-    }
-
-    private final void q0(boolean z) {
-    }
-
-    private final void q1(ex6 ex6Var) {
-    }
-
-    private final void q2(dpf dpfVar) {
-    }
-
-    private final void r0(boolean z) {
-    }
-
-    private final void r1(int i) {
-    }
-
-    private final void r2(dpf dpfVar) {
-    }
-
-    private final void s(i10 i10Var) {
-    }
-
-    private final void s0(boolean z) {
-    }
-
-    private final void s2(float f) {
-    }
-
-    private final void t0(boolean z) {
-    }
-
-    private final void t1(int i) {
-    }
-
-    private final void t2(float f) {
-    }
-
-    private final void u(int i) {
-    }
-
-    private final void u0(boolean z) {
-    }
-
-    private final void u2(float f) {
-    }
-
-    private final void v1(int i) {
-    }
-
-    private final void v2(float f) {
-    }
-
-    private final void w(int i) {
-    }
-
-    private final void w2(float f) {
-    }
-
-    private final void x1(int i) {
-    }
-
-    private final void y(int i) {
-    }
-
-    private final void z1(int i) {
-    }
-
-    private final void K0(int i, boolean z) {
-    }
-
-    private final void L0(int i, boolean z) {
-    }
-
-    private final void M0(int i, boolean z) {
-    }
-
-    private final void N0(int i, boolean z) {
-    }
-
-    private final void O0(int i, boolean z) {
-    }
-
-    private final void U1(int i, int i2) {
-    }
-
-    private final void V1(int i, int i2) {
-    }
-
-    private final void W1(int i, int i2) {
-    }
-
-    private final void X1(int i, int i2) {
-    }
-
-    private final void Y1(int i, int i2) {
-    }
-
-    private final void Z1(zye zyeVar, int i) {
-    }
-
-    private final void a2(zye zyeVar, int i) {
-    }
-
-    private final void b2(zye zyeVar, int i) {
-    }
-
-    private final void c2(zye zyeVar, int i) {
-    }
-
-    private final void d2(zye zyeVar, int i) {
-    }
-
-    private final void i1(int i, boolean z) {
-    }
-
-    private final void j1(int i, boolean z) {
-    }
-
-    private final void k1(int i, boolean z) {
-    }
-
-    private final void l1(int i, boolean z) {
-    }
-
-    private final void v0(int i, ww6 ww6Var) {
-    }
-
-    private final void w0(int i, ww6 ww6Var) {
-    }
-
-    private final void x0(int i, ww6 ww6Var) {
-    }
-
-    private final void y0(int i, ww6 ww6Var) {
-    }
-
-    private final void z0(int i, ww6 ww6Var) {
-    }
-
-    private final void A1(int i, ml8 ml8Var, ml8 ml8Var2) {
-    }
-
-    private final void s1(int i, ml8 ml8Var, ml8 ml8Var2) {
-    }
-
-    private final void u1(int i, ml8 ml8Var, ml8 ml8Var2) {
-    }
-
-    private final void w1(int i, ml8 ml8Var, ml8 ml8Var2) {
-    }
-
-    private final void y1(int i, ml8 ml8Var, ml8 ml8Var2) {
+    public final boolean o(boolean z) {
+        if (this.a) {
+            return false;
+        }
+        if (!((wu2) this.f).h && !z) {
+            return false;
+        }
+        jq7 jq7Var = (jq7) this.e;
+        if (jq7Var != null) {
+            jq7Var.n((yu2) this.b, jq7.N);
+        }
+        Handler handler = (Handler) this.c;
+        if (handler != null) {
+            handler.removeCallbacks((w82) this.g);
+        }
+        this.a = true;
+        ju3 ju3Var = (ju3) this.d;
+        LaunchActivity launchActivity = (LaunchActivity) ju3Var.b;
+        Intent intent = (Intent) ju3Var.c;
+        String str = LaunchActivity.I1;
+        launchActivity.W(intent, true, false, false, null, true, false);
+        return true;
+    }
+
+    public final boolean p(u7a u7aVar) {
+        return false;
+    }
+
+    public x40(n41 n41Var, ay5 ay5Var, kcg kcgVar, x40[] x40VarArr) {
+        this.b = n41Var;
+        this.c = ay5Var;
+        this.d = kcgVar;
+        this.e = x40VarArr;
+        int ordinal = kcgVar.ordinal();
+        if (x40VarArr != null) {
+            x40 x40Var = x40VarArr[ordinal];
+            if (x40Var == null && x40Var == this) {
+                return;
+            }
+            x40VarArr[ordinal] = this;
+        }
     }
 }

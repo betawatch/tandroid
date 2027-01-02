@@ -1,46 +1,22 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class ii0 extends eo6 {
+    public int[] H;
+    public final long w;
+    public final long x;
+    public xy6 y;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public abstract class ii0 extends oa {
-    public final boolean d;
-    public final boolean e;
-    public final ArrayList f = new ArrayList();
-    public String h;
-    public hi0 n;
-    public gi0 r;
-    public int s;
-    public boolean w;
-
-    public ii0(boolean z, boolean z2) {
-        this.d = z;
-        this.e = z2;
+    public ii0(p63 p63Var, v63 v63Var, wo4 wo4Var, int i, Object obj, long j, long j2, long j3, long j4, long j5) {
+        super(p63Var, v63Var, wo4Var, i, obj, j, j2, j5, null);
+        this.w = j3;
+        this.x = j4;
     }
 
-    public final void F() {
-        if (this.r != null) {
-            Utilities.g.a(this.r);
-            this.r = null;
-        }
-        this.s++;
-    }
-
-    public final void G(String str) {
-        F();
-        if (TextUtils.isEmpty(str)) {
-            this.f.clear();
-            this.w = false;
-            f();
-        } else {
-            this.w = true;
-            tq3 tq3Var = Utilities.g;
-            gi0 gi0Var = new gi0((u42) this, str, (byte) 0);
-            this.r = gi0Var;
-            tq3Var.c(gi0Var, 400L);
-        }
+    public final int e(int i) {
+        int[] iArr = this.H;
+        iArr.getClass();
+        return iArr[i];
     }
 }

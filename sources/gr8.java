@@ -1,146 +1,128 @@
 // default package
 
-import android.content.Context;
+import android.graphics.RectF;
+import android.os.Bundle;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class gr8 extends sq8 {
-    public final ArrayList K2;
+public final /* synthetic */ class gr8 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ProfileActivity b;
 
-    public gr8(e eVar, int i, ArrayList arrayList, wue wueVar) {
-        super(eVar, i, null, null, null, wueVar);
-        ArrayList arrayList2 = new ArrayList();
-        this.K2 = arrayList2;
-        arrayList2.addAll(arrayList);
-        b1();
-        this.U0 = false;
-        this.w0 = false;
-        this.u0 = 0;
-        p8 p8Var = new p8(getContext(), this.K0);
-        p8Var.setOnClickListener(new bo8(this, (byte) 4));
-        p8Var.setCloseStyle(true);
-        this.b.addView(p8Var, g2i.d(-1, 64.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
-        rb9 rb9Var = this.m1;
-        int i2 = this.v0;
-        rb9Var.setPadding(i2, 0, i2, pm.M(64.0f));
-        Context context = getContext();
-        int i3 = g34.h;
-        FrameLayout frameLayout = new FrameLayout(context);
-        frameLayout.setClipChildren(false);
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        frameLayout2.setClipChildren(false);
-        if (arrayList2.size() == 1) {
-            frameLayout.addView(frameLayout2, g2i.d(-1, 94.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
-            g34 g34Var = new g34(context, 47.0f);
-            g34Var.b = false;
-            s8d s8dVar = (s8d) arrayList2.get(0);
-            nd0 nd0Var = (nd0) g34Var.f;
-            nd0Var.p(s8dVar);
-            ((wf0) g34Var.c).g(s8dVar, nd0Var);
-            frameLayout2.addView(g34Var, 0, g2i.e(94, 94, 17));
-        } else {
-            frameLayout.addView(frameLayout2, g2i.d(-1, 83.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
-            int i4 = 0;
-            for (int i5 = 0; i5 < arrayList2.size(); i5++) {
-                s8d s8dVar2 = (s8d) arrayList2.get(i5);
-                g34 g34Var2 = new g34(context, 41.5f);
-                fr8 fr8Var = (fr8) g34Var2.d;
-                nd0 nd0Var2 = (nd0) g34Var2.f;
-                nd0Var2.p(s8dVar2);
-                ((wf0) g34Var2.c).g(s8dVar2, nd0Var2);
-                frameLayout2.addView(g34Var2, 0, g2i.e(83, 83, 17));
-                g34Var2.setTranslationX(pm.M(29.0f) * (-i5));
-                if (i5 == 0 && arrayList2.size() > 3) {
-                    fr8Var.setAlpha(1.0f);
-                    fr8Var.b = arrayList2.size() - 3;
-                }
-                i4++;
-                if (i5 == 2) {
+    public /* synthetic */ gr8(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.o7;
+                if (profileActivity.s.getTag() == null) {
+                    profileActivity.u3();
                     break;
                 }
-            }
-            frameLayout.setTranslationX((i4 - 1) * pm.M(14.5f));
+                break;
+            case 1:
+                RectF rectF2 = ProfileActivity.o7;
+                profileActivity.finishPreviewFragment();
+                break;
+            case 2:
+                RectF rectF3 = ProfileActivity.o7;
+                profileActivity.c4();
+                break;
+            case 3:
+                RectF rectF4 = ProfileActivity.o7;
+                x8d x8dVar = profileActivity.z2;
+                if (x8dVar != null && x8dVar.wallet_card != null && profileActivity.getParentActivity() != null) {
+                    profileActivity.showDialog(new lx8(profileActivity, profileActivity.g0, profileActivity.getMessagesController().b2(Long.valueOf(profileActivity.h1)), profileActivity.z2.wallet_card));
+                    break;
+                }
+                break;
+            case 4:
+                RectF rectF5 = ProfileActivity.o7;
+                profileActivity.P2();
+                break;
+            case 5:
+                RectF rectF6 = ProfileActivity.o7;
+                Bundle bundle = new Bundle();
+                bundle.putLong("chat_id", profileActivity.i1);
+                bundle.putLong("user_id", profileActivity.h1);
+                profileActivity.presentFragment(new h19(bundle));
+                break;
+            case 6:
+                RectF rectF7 = ProfileActivity.o7;
+                profileActivity.f3();
+                break;
+            case 7:
+                RectF rectF8 = ProfileActivity.o7;
+                profileActivity.b4();
+                break;
+            case 8:
+                RectF rectF9 = ProfileActivity.o7;
+                profileActivity.b4();
+                break;
+            case 9:
+                RectF rectF10 = ProfileActivity.o7;
+                if (profileActivity.getParentLayout() != null && profileActivity.getParentLayout().getFragmentStack() != null) {
+                    int i = 0;
+                    while (i < profileActivity.getParentLayout().getFragmentStack().size()) {
+                        e eVar = (e) profileActivity.getParentLayout().getFragmentStack().get(i);
+                        if (eVar instanceof dk3) {
+                            dk3 dk3Var = (dk3) eVar;
+                            aj3 aj3Var = dk3Var.K3;
+                            if (aj3Var != null) {
+                                e fragment = aj3Var.getFragment();
+                                if ((fragment instanceof n6f) && (-((n6f) fragment).a) == profileActivity.a()) {
+                                    dk3Var.K3.a();
+                                }
+                            }
+                        } else if (eVar instanceof ku1) {
+                            if (((ku1) eVar).a() == profileActivity.a()) {
+                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
+                                i--;
+                            }
+                        } else if (eVar instanceof n6f) {
+                            if ((-((n6f) eVar).a) == profileActivity.a()) {
+                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
+                                i--;
+                            }
+                        } else if ((eVar instanceof ProfileActivity) && eVar != profileActivity) {
+                            ProfileActivity profileActivity2 = (ProfileActivity) eVar;
+                            if (profileActivity2.a() == profileActivity.a() && profileActivity2.t1) {
+                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
+                                i--;
+                            }
+                        }
+                        i++;
+                    }
+                }
+                profileActivity.M1 = (byte) 0;
+                Bundle bundle2 = new Bundle();
+                bundle2.putLong("chat_id", profileActivity.i1);
+                HashSet hashSet = n6f.v1;
+                profileActivity.presentFragment(n6f.N0(profileActivity.getMessagesController(), profileActivity.getMessagesStorage(), bundle2));
+                break;
+            case 10:
+                RectF rectF11 = ProfileActivity.o7;
+                profileActivity.W2();
+                break;
+            case 11:
+                RectF rectF12 = ProfileActivity.o7;
+                profileActivity.a4();
+                break;
+            default:
+                RectF rectF13 = ProfileActivity.o7;
+                profileActivity.t3(view);
+                break;
         }
-        this.v2 = frameLayout;
-        D();
-    }
-
-    public static void c1(ArrayList arrayList) {
-        e R = LaunchActivity.R();
-        if (R == null) {
-            return;
-        }
-        gr8 gr8Var = new gr8(R, zhf.w0, arrayList, R.getResourceProvider());
-        gr8Var.D2 = true;
-        gr8Var.E2 = true;
-        gr8Var.show();
-    }
-
-    @Override // sq8
-    public final void U0(int i, View view) {
-        if (i == 0) {
-            view.setOutlineProvider(new jk((byte) 10));
-            view.setClipToOutline(true);
-            bwe.h(ave.U6, this.K0, view);
-            ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).topMargin = -pm.M(6.0f);
-        }
-    }
-
-    @Override // sq8
-    public final void V0(nve nveVar) {
-        View view = this.v2;
-        ArrayList arrayList = this.K2;
-        nveVar.addView(view, g2i.k(0.0f, arrayList.size() == 1 ? 28.0f : 34.0f, 0.0f, arrayList.size() == 1 ? 9.0f : 14.0f, -1, arrayList.size() == 1 ? 94 : 83));
-    }
-
-    @Override // sq8
-    public final void a1(boolean z) {
-        String a0;
-        this.I2[0].setTextSize(1, 20.0f);
-        this.J2.setPadding(pm.M(30.0f), 0, pm.M(30.0f), 0);
-        this.J2.setLineSpacing(pm.M(2.0f), 1.0f);
-        aa6 aa6Var = this.I2[0];
-        ArrayList arrayList = this.K2;
-        aa6Var.setText(rf6.J0(arrayList.size(), "GiftPremiumGiftsSent"));
-        ((ViewGroup.MarginLayoutParams) this.J2.getLayoutParams()).bottomMargin = pm.M(16.0f);
-        ((ViewGroup.MarginLayoutParams) this.J2.getLayoutParams()).topMargin = pm.M(4.0f);
-        int size = arrayList.size();
-        if (size == 1) {
-            a0 = rf6.a0(null, null, 2131749342, rf6.a0(null, null, 2131749344, iif.k((s8d) arrayList.get(0), true)));
-        } else if (size == 2) {
-            a0 = rf6.a0("GiftPremiumUsersPurchasedManyZero", null, 2131749342, rf6.a0("GiftPremiumUsersTwo", null, 2131749337, iif.k((s8d) arrayList.get(0), true), iif.k((s8d) arrayList.get(1), true)));
-        } else if (size != 3) {
-            a0 = rf6.G(arrayList.size() - 3, "GiftPremiumUsersPurchasedMany", rf6.a0("GiftPremiumUsersThree", null, 2131749338, iif.k((s8d) arrayList.get(0), true), iif.k((s8d) arrayList.get(1), true), iif.k((s8d) arrayList.get(2), true)));
-        } else {
-            a0 = rf6.a0("GiftPremiumUsersPurchasedManyZero", null, 2131749342, rf6.a0("GiftPremiumUsersThree", null, 2131749338, iif.k((s8d) arrayList.get(0), true), iif.k((s8d) arrayList.get(1), true), iif.k((s8d) arrayList.get(2), true)));
-        }
-        this.J2.setText(pm.X2(a0));
-        this.J2.append("\n");
-        this.J2.append("\n");
-        int size2 = arrayList.size();
-        aa6 aa6Var2 = this.J2;
-        if (size2 == 1) {
-            aa6Var2.append(pm.X2(rf6.a0("GiftPremiumGiftsSentStatusForUser", null, 2131749357, iif.k((s8d) arrayList.get(0), true))));
-        } else {
-            aa6Var2.append(pm.X2(rf6.M0(2131749358, "GiftPremiumGiftsSentStatus")));
-        }
-    }
-
-    @Override // sq8
-    public final void b1() {
-        this.Z1 = 1;
-        this.a2 = 0;
-        this.d2 = 1;
-        int size = this.R1.size();
-        int i = 1 + size;
-        this.e2 = i;
-        this.Z1 = size + 2;
-        this.h2 = i;
     }
 }

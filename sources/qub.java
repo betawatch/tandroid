@@ -3,55 +3,16 @@
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public abstract class qub extends TLObject {
-    public long community_id;
-    public svb draft;
-    public int flags;
-    public int folder_id;
+    public long access_hash;
+    public int dc_id;
     public long id;
-    public boolean isFolder;
-    public int last_message_date;
-    public knc notify_settings;
-    public bnc peer;
-    public boolean pinned;
-    public int pinnedNum;
-    public int pts;
-    public int read_inbox_max_id;
-    public int read_outbox_max_id;
-    public boolean spam;
-    public int top_message;
-    public int ttl_period;
-    public int unread_count;
-    public boolean unread_mark;
-    public int unread_mentions_count;
-    public int unread_poll_votes_count;
-    public int unread_reactions_count;
-    public boolean view_forum_as_messages;
+    public int key_fingerprint;
+    public long size;
 
     public static qub a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject hvbVar;
-        switch (i) {
-            case -1460809483:
-                hvbVar = new hvb((byte) 0);
-                break;
-            case -712374074:
-                hvbVar = new hvb((byte) 1);
-                break;
-            case -141948557:
-                hvbVar = new fvb();
-                break;
-            case -58066957:
-                hvbVar = new evb();
-                break;
-            case 1908216652:
-                hvbVar = new gvb();
-                break;
-            default:
-                hvbVar = null;
-                break;
-        }
-        return (qub) TLObject.TLdeserialize("Dialog", hvbVar, inputSerializedData, i, z);
+        return (qub) TLObject.TLdeserialize("EncryptedFile", i != -1476358952 ? i != -1038136962 ? i != 1248893260 ? null : new tub() : new sub() : new rub(), inputSerializedData, i, z);
     }
 }

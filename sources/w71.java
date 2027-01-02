@@ -1,41 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class w71 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ o2a c;
-    public final /* synthetic */ long[] d;
-    public final /* synthetic */ x71 e;
+import j$.util.Objects;
 
-    public /* synthetic */ w71(boolean[] zArr, o2a o2aVar, long[] jArr, x71 x71Var, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = o2aVar;
-        this.d = jArr;
-        this.e = x71Var;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class w71 extends na {
+    public final int c;
+    public String d;
+    public String e;
+    public int f;
+    public long g;
+    public int h;
+    public boolean i;
+    public boolean j;
+
+    public w71(int i, String str) {
+        super(i, true);
+        this.c = -1;
+        this.d = str;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                pm.h3(new w71(this.b, this.c, this.d, this.e, (byte) 1));
-                break;
-            default:
-                this.b[0] = true;
-                this.c.f(1.0f);
-                long[] jArr = this.d;
-                long j = jArr[0];
-                x71 x71Var = this.e;
-                if (j <= 0) {
-                    x71Var.dismiss();
-                    break;
-                } else {
-                    pm.i3(new ct0(x71Var, (byte) 17), Math.max(0L, 1000 - (System.currentTimeMillis() - jArr[0])));
-                    break;
+    public static w71 b(int i, long j, String str, int i2) {
+        w71 w71Var = new w71(11);
+        w71Var.f = i;
+        w71Var.d = str;
+        w71Var.g = j;
+        w71Var.h = i2;
+        w71Var.j = false;
+        return w71Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj == null || w71.class != obj.getClass()) {
+                return false;
+            }
+            w71 w71Var = (w71) obj;
+            int i = this.a;
+            if (i != w71Var.a) {
+                return false;
+            }
+            if (i != 9 && i != 10 && i != 8 && i != 4 && i != 2 && i != 0 && i != 13) {
+                if (i == 3) {
+                    return Objects.equals(this.d, w71Var.d);
                 }
+                if (i == 1) {
+                    return Objects.equals(this.e, w71Var.e);
+                }
+                if (i == 11) {
+                    if (this.f != w71Var.f || this.g != w71Var.g) {
+                        return false;
+                    }
+                } else if (i != 7 || this.c != w71Var.c) {
+                    return false;
+                }
+            }
         }
+        return true;
+    }
+
+    public w71(int i, int i2) {
+        super(7, true);
+        this.c = i;
+    }
+
+    public w71(int i) {
+        super(i, true);
+        this.c = -1;
     }
 }

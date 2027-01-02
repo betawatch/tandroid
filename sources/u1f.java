@@ -1,25 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public enum u1f extends s3f {
+public enum u1f extends w3f {
     public u1f() {
-        super("ScriptDataEscapedEndTagOpen", 25);
+        super("ScriptDataEscaped", 21);
     }
 
-    @Override // s3f
-    public final void c(c1f c1fVar, fl1 fl1Var) {
-        if (!fl1Var.o()) {
-            c1fVar.h("</");
-            c1fVar.c = s3f.O;
+    @Override // w3f
+    public final void c(g1f g1fVar, yk1 yk1Var) {
+        if (yk1Var.j()) {
+            g1fVar.l(this);
+            g1fVar.c = w3f.a;
             return;
         }
-        c1fVar.d(false);
-        x0f x0fVar = c1fVar.i;
-        char i = fl1Var.i();
-        x0fVar.getClass();
-        x0fVar.y(String.valueOf(i));
-        c1fVar.h.append(fl1Var.i());
-        c1fVar.a(s3f.T);
+        char i = yk1Var.i();
+        if (i == 0) {
+            g1fVar.m(this);
+            yk1Var.a();
+            g1fVar.f((char) 65533);
+        } else if (i == '-') {
+            g1fVar.f('-');
+            g1fVar.a(w3f.P);
+        } else if (i != '<') {
+            g1fVar.h(yk1Var.g('-', '<', 0));
+        } else {
+            g1fVar.a(w3f.R);
+        }
     }
 }

@@ -1,42 +1,53 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Map;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class nki implements Iterator {
-    public Map.Entry a;
-    public final /* synthetic */ Iterator b;
-
-    public nki(fdi fdiVar, Iterator it) {
-        this.b = it;
+public final class nki extends ucg {
+    public final lm5 Z(xt7 xt7Var, String str, int i) {
+        Parcel R = R();
+        utg.b(R, xt7Var);
+        R.writeString(str);
+        R.writeInt(i);
+        Parcel P = P(R, 2);
+        lm5 T = xt7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b.hasNext();
+    public final lm5 a0(xt7 xt7Var, String str, int i) {
+        Parcel R = R();
+        utg.b(R, xt7Var);
+        R.writeString(str);
+        R.writeInt(i);
+        Parcel P = P(R, 4);
+        lm5 T = xt7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
     }
 
-    @Override // java.util.Iterator
-    public final Object next() {
-        Map.Entry entry = (Map.Entry) this.b.next();
-        this.a = entry;
-        return entry.getKey();
+    public final lm5 b0(xt7 xt7Var, String str, boolean z, long j) {
+        Parcel R = R();
+        utg.b(R, xt7Var);
+        R.writeString(str);
+        R.writeInt(z ? 1 : 0);
+        R.writeLong(j);
+        Parcel P = P(R, 7);
+        lm5 T = xt7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
     }
 
-    @Override // java.util.Iterator
-    public final void remove() {
-        Map.Entry entry = this.a;
-        if (!(entry != null)) {
-            une.b("no calls to next() since the last call to remove()");
-            return;
-        }
-        Collection collection = (Collection) entry.getValue();
-        this.b.remove();
-        collection.size();
-        collection.clear();
-        this.a = null;
+    public final lm5 c0(xt7 xt7Var, String str, int i, xt7 xt7Var2) {
+        Parcel R = R();
+        utg.b(R, xt7Var);
+        R.writeString(str);
+        R.writeInt(i);
+        utg.b(R, xt7Var2);
+        Parcel P = P(R, 8);
+        lm5 T = xt7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
     }
 }

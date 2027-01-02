@@ -3,10 +3,10 @@ package com.google.android.gms.vision.face.internal.client;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class LandmarkParcel extends e4 {
-    public static final Parcelable.Creator<LandmarkParcel> CREATOR = new avh((byte) 28);
+    public static final Parcelable.Creator<LandmarkParcel> CREATOR = new tuh((byte) 28);
     public final int a;
     public final float b;
     public final float c;
@@ -21,15 +21,15 @@ public final class LandmarkParcel extends e4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.q(parcel, 1, 4);
+        int r = c9i.r(parcel, 20293);
+        c9i.q(parcel, 1, 4);
         parcel.writeInt(this.a);
-        o8i.q(parcel, 2, 4);
+        c9i.q(parcel, 2, 4);
         parcel.writeFloat(this.b);
-        o8i.q(parcel, 3, 4);
+        c9i.q(parcel, 3, 4);
         parcel.writeFloat(this.c);
-        o8i.q(parcel, 4, 4);
+        c9i.q(parcel, 4, 4);
         parcel.writeInt(this.d);
-        o8i.s(parcel, r);
+        c9i.s(parcel, r);
     }
 }

@@ -1,209 +1,122 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.RemoteException;
-import com.google.android.gms.cast.CastDevice;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.internal.BinderWrapper;
-import java.util.HashMap;
-import java.util.concurrent.atomic.AtomicLong;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class dui extends w45 {
-    public static final ii6 X = new ii6("CastClientImpl", null);
-    public static final Object Y = new Object();
-    public static final Object Z = new Object();
-    public kt F;
-    public final CastDevice G;
-    public final zui H;
-    public final HashMap I;
-    public final Bundle J;
-    public mti K;
-    public String L;
-    public boolean M;
-    public boolean N;
-    public boolean O;
-    public double P;
-    public tng Q;
-    public int R;
-    public int S;
-    public String T;
-    public String U;
-    public Bundle V;
-    public final HashMap W;
+public final class dui extends chf {
+    public final /* synthetic */ byte b;
 
-    public dui(Context context, Looper looper, xf4 xf4Var, CastDevice castDevice, zui zuiVar, Bundle bundle, c55 c55Var, d55 d55Var) {
-        super(10, xf4Var, c55Var, d55Var, context, looper);
-        this.G = castDevice;
-        this.H = zuiVar;
-        this.J = bundle;
-        this.I = new HashMap();
-        new AtomicLong(0L);
-        this.W = new HashMap();
-        this.R = -1;
-        this.S = -1;
-        this.F = null;
-        this.L = null;
-        this.P = 0.0d;
-        E();
-        this.M = false;
-        this.Q = null;
-        E();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ dui(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
     }
 
-    public final void B() {
-        X.b("removing all MessageReceivedCallbacks", new Object[0]);
-        synchronized (this.I) {
-            this.I.clear();
+    @Override // chf
+    public final double k(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
         }
+        return Double.longBitsToDouble(unsafe.getLong(obj, j));
     }
 
-    public final void C(int i, long j) {
-        ei0 ei0Var;
-        synchronized (this.W) {
-            ei0Var = (ei0) this.W.remove(Long.valueOf(j));
+    @Override // chf
+    public final float p(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
         }
-        if (ei0Var != null) {
-            ei0Var.a(new Status(i, null, null, null));
-        }
+        return Float.intBitsToFloat(unsafe.getInt(obj, j));
     }
 
-    public final void D(int i) {
-        synchronized (Z) {
-        }
-    }
-
-    public final void E() {
-        CastDevice castDevice = this.G;
-        z6i.i(castDevice, "device should not be null");
-        if (castDevice.d(2048) || !castDevice.d(4) || castDevice.d(1)) {
-            return;
-        }
-        "Chromecast Audio".equals(castDevice.e);
-    }
-
-    @Override // bi0
-    public final /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastDeviceController");
-        return queryLocalInterface instanceof pkg ? (pkg) queryLocalInterface : new pkg(iBinder);
-    }
-
-    @Override // bi0
-    public final void c() {
-        Object[] objArr = {this.K, Boolean.valueOf(q())};
-        ii6 ii6Var = X;
-        ii6Var.b("disconnect(); ServiceListener=%s, isConnected=%b", objArr);
-        mti mtiVar = this.K;
-        dui duiVar = null;
-        this.K = null;
-        if (mtiVar != null) {
-            dui duiVar2 = (dui) mtiVar.c.getAndSet(null);
-            if (duiVar2 != null) {
-                duiVar2.R = -1;
-                duiVar2.S = -1;
-                duiVar2.F = null;
-                duiVar2.L = null;
-                duiVar2.P = 0.0d;
-                duiVar2.E();
-                duiVar2.M = false;
-                duiVar2.Q = null;
-                duiVar = duiVar2;
-            }
-            if (duiVar != null) {
-                B();
-                try {
-                    try {
-                        ((pkg) k()).Z();
-                    } finally {
-                        super.c();
-                    }
-                } catch (RemoteException | IllegalStateException e) {
-                    ii6Var.a(e, "Error while disconnecting the controller interface", new Object[0]);
+    @Override // chf
+    public final void s(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (!eui.g) {
+                    eui.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
+                } else {
+                    eui.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
                 }
-                return;
-            }
+            default:
+                if (!eui.g) {
+                    eui.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
+                } else {
+                    eui.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
+                }
         }
-        ii6Var.b("already disposed, so short-circuiting", new Object[0]);
     }
 
-    @Override // bi0
-    public final Bundle g() {
-        Bundle bundle = this.V;
-        if (bundle == null) {
-            return null;
+    @Override // chf
+    public final void u(Object obj, long j, byte b) {
+        switch (this.b) {
+            case 0:
+                if (!eui.g) {
+                    eui.d(obj, j, b);
+                    break;
+                } else {
+                    eui.c(obj, j, b);
+                    break;
+                }
+            default:
+                if (!eui.g) {
+                    eui.d(obj, j, b);
+                    break;
+                } else {
+                    eui.c(obj, j, b);
+                    break;
+                }
         }
-        this.V = null;
-        return bundle;
     }
 
-    @Override // bi0
-    public final Bundle h() {
-        Bundle bundle = new Bundle();
-        X.b("getRemoteService(): mLastApplicationId=%s, mLastSessionId=%s", this.T, this.U);
-        CastDevice castDevice = this.G;
-        castDevice.getClass();
-        bundle.putParcelable("com.google.android.gms.cast.EXTRA_CAST_DEVICE", castDevice);
-        bundle.putLong("com.google.android.gms.cast.EXTRA_CAST_FLAGS", 0L);
-        Bundle bundle2 = this.J;
-        if (bundle2 != null) {
-            bundle.putAll(bundle2);
+    @Override // chf
+    public final void v(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                break;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                break;
         }
-        mti mtiVar = new mti(this);
-        this.K = mtiVar;
-        bundle.putParcelable("listener", new BinderWrapper(mtiVar));
-        String str = this.T;
-        if (str != null) {
-            bundle.putString("last_application_id", str);
-            String str2 = this.U;
-            if (str2 != null) {
-                bundle.putString("last_session_id", str2);
-            }
+    }
+
+    @Override // chf
+    public final void w(Object obj, long j, float f) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                break;
+            default:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                break;
         }
-        return bundle;
     }
 
-    @Override // bi0
-    public final int i() {
-        return 12800000;
-    }
-
-    @Override // bi0
-    public final String l() {
-        return "com.google.android.gms.cast.internal.ICastDeviceController";
-    }
-
-    @Override // bi0
-    public final String n() {
-        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
-    }
-
-    @Override // bi0
-    public final void s(gt2 gt2Var) {
-        super.s(gt2Var);
-        B();
-    }
-
-    @Override // bi0
-    public final void u(int i, IBinder iBinder, Bundle bundle, int i2) {
-        X.b("in onPostInitHandler; statusCode=%d", Integer.valueOf(i));
-        if (i == 0 || i == 2300) {
-            this.N = true;
-            this.O = true;
+    @Override // chf
+    public final boolean x(Object obj, long j) {
+        switch (this.b) {
+            case 0:
+                if (!eui.g) {
+                    break;
+                } else {
+                    break;
+                }
+            default:
+                if (!eui.g) {
+                    break;
+                } else {
+                    break;
+                }
         }
-        if (i == 2300) {
-            Bundle bundle2 = new Bundle();
-            this.V = bundle2;
-            bundle2.putBoolean("com.google.android.gms.cast.EXTRA_APP_NO_LONGER_RUNNING", true);
-            i = 0;
-        }
-        super.u(i, iBinder, bundle, i2);
+        return eui.k(obj, j);
     }
 }

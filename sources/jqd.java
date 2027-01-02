@@ -1,26 +1,13 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class jqd extends hqd {
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "payments.paymentFormStarGift";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.form_id = inputSerializedData.readInt64(z);
-        this.invoice = p8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1272590367);
-        outputSerializedData.writeInt64(this.form_id);
-        this.invoice.serializeToStream(outputSerializedData);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class jqd extends TLObject {
+    public static jqd TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (jqd) TLObject.TLdeserialize("payments.GiveawayInfo", i != -512366993 ? i != 13456752 ? i != 1130879648 ? null : new kqd() : new TLRPC.TL_payments_giveawayInfoResults_layer186() : new lqd(), inputSerializedData, i, z);
     }
 }

@@ -1,33 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class zya implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ye2 b;
+import android.graphics.Canvas;
 
-    public /* synthetic */ zya(ye2 ye2Var, byte b) {
-        this.a = b;
-        this.b = ye2Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ye2 ye2Var = this.b;
-        switch (b) {
-            case 0:
-                ye2Var.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
-                break;
-            case 1:
-                ye2Var.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
-                break;
-            case 2:
-                ye2Var.a(Boolean.FALSE, null);
-                break;
-            default:
-                pm.h3(new zya(ye2Var, (byte) 2));
-                break;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class zya extends uza {
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (getTranslationY() != 0.0f) {
+            canvas.drawColor(eve.v0(null, eve.X5, false));
         }
+        super.onDraw(canvas);
     }
 }

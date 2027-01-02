@@ -1,43 +1,27 @@
 // default package
 
-import java.io.Serializable;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class vjb implements v56, Serializable {
-    public fu4 a;
-    public volatile Object b;
-    public final Object c;
+public final class vjb extends sib {
+    public TLRPC.ChannelParticipant participant;
 
-    public vjb(fu4 fu4Var) {
-        fu4Var.getClass();
-        this.a = fu4Var;
-        this.b = ojh.d;
-        this.c = this;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channelAdminLogEventActionParticipantInvite";
     }
 
-    @Override // v56
-    public final Object getValue() {
-        Object obj;
-        Object obj2 = this.b;
-        ojh ojhVar = ojh.d;
-        if (obj2 != ojhVar) {
-            return obj2;
-        }
-        synchronized (this.c) {
-            obj = this.b;
-            if (obj == ojhVar) {
-                fu4 fu4Var = this.a;
-                fu4Var.getClass();
-                obj = fu4Var.invoke();
-                this.b = obj;
-                this.a = null;
-            }
-        }
-        return obj;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.participant = TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
-    public final String toString() {
-        return this.b != ojh.d ? String.valueOf(getValue()) : "Lazy value not initialized yet.";
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-484690728);
+        this.participant.serializeToStream(outputSerializedData);
     }
 }

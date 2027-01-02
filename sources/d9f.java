@@ -1,36 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class d9f implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z77 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ String d;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public /* synthetic */ d9f(z77 z77Var, long j, String str, byte b) {
-        this.a = b;
-        this.b = z77Var;
-        this.c = j;
-        this.d = str;
-    }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class d9f extends e4 {
+    public static final Parcelable.Creator<d9f> CREATOR = new jig((byte) 25);
+    public int a;
+    public String b;
+    public String c;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        long j = this.c;
-        z77 z77Var = this.b;
-        switch (b) {
-            case 0:
-                ws7 f = ws7.f(z77Var.K1);
-                Long valueOf = Long.valueOf(j);
-                Boolean bool = Boolean.TRUE;
-                f.k(ws7.C1, z77Var, valueOf, str, bool, bool);
-                break;
-            default:
-                k9f.h(z77Var, j, str);
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9i.r(parcel, 20293);
+        int i2 = this.a;
+        c9i.q(parcel, 1, 4);
+        parcel.writeInt(i2);
+        c9i.l(parcel, 2, this.b);
+        c9i.l(parcel, 3, this.c);
+        c9i.s(parcel, r);
     }
 }

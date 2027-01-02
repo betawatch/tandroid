@@ -1,53 +1,24 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class r9c extends TLObject {
-    public s9c coordinates;
-    public boolean dark;
-    public boolean flipped;
-    public qqc reaction;
+public class r9c extends b9c {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messageActionChatDeleteUser";
+    }
 
-    public static r9c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject w9cVar;
-        switch (i) {
-            case -1300094593:
-                w9cVar = new w9c();
-                break;
-            case -1098720356:
-                w9cVar = new dac();
-                break;
-            case -891992787:
-                w9cVar = new y9c();
-                break;
-            case -544523486:
-                w9cVar = new z9c();
-                break;
-            case 340088945:
-                w9cVar = new bac();
-                break;
-            case 577893055:
-                w9cVar = new v9c();
-                break;
-            case 926421125:
-                w9cVar = new cac();
-                break;
-            case 1235637404:
-                w9cVar = new eac();
-                break;
-            case 1468491885:
-                w9cVar = new aac();
-                break;
-            case 1996756655:
-                w9cVar = new x9c();
-                break;
-            default:
-                w9cVar = null;
-                break;
-        }
-        return (r9c) TLObject.TLdeserialize("MediaArea", w9cVar, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1539362612);
+        outputSerializedData.writeInt64(this.user_id);
     }
 }

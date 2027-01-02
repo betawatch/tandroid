@@ -8,13 +8,13 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.Crop.CropAreaView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class a0 extends View {
     public ImageReceiver a;
     public ImageReceiver b;
     public View c;
-    public pd8 d;
+    public xa8 d;
     Path e;
     public Drawable f;
 
@@ -28,7 +28,7 @@ public final class a0 extends View {
         imageReceiver.g0(M - pm.M(30.0f), measuredHeight - pm.M(30.0f), pm.M(60.0f), pm.M(60.0f));
         this.b.g0(M2 - pm.M(30.0f), measuredHeight - pm.M(30.0f), pm.M(60.0f), pm.M(60.0f));
         Drawable drawable = this.f;
-        drawable.setBounds(vp1.z(2, measuredWidth, drawable), vp1.y(2, measuredHeight, drawable), vp1.w(2, measuredWidth, drawable), vp1.j(2, measuredHeight, drawable));
+        drawable.setBounds(op1.z(2, measuredWidth, drawable), op1.y(2, measuredHeight, drawable), op1.w(2, measuredWidth, drawable), op1.j(2, measuredHeight, drawable));
         drawable.draw(canvas);
         this.e.reset();
         this.e.addCircle(M2, measuredHeight, pm.M(30.0f), Path.Direction.CW);
@@ -44,9 +44,9 @@ public final class a0 extends View {
             canvas.scale(f, f, 0.0f, 0.0f);
             canvas.translate(left, top);
             canvas.translate((M2 - pm.M(30.0f)) / f, (measuredHeight - pm.M(30.0f)) / f);
-            PhotoViewer.q0().j4 = true;
+            PhotoViewer.s0().j4 = true;
             this.c.draw(canvas);
-            PhotoViewer.q0().j4 = false;
+            PhotoViewer.s0().j4 = false;
             canvas.restore();
         }
         super.draw(canvas);

@@ -1,32 +1,15 @@
 // default package
 
-import android.view.ViewGroup;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public interface ds3 {
+    void H(int i, c17 c17Var, hjh hjhVar);
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ds3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ es3 b;
+    void J(int i, c17 c17Var);
 
-    public /* synthetic */ ds3(es3 es3Var, byte b) {
-        this.a = b;
-        this.b = es3Var;
-    }
+    void a(int i, c17 c17Var, Exception exc);
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        es3 es3Var = this.b;
-        switch (b) {
-            case 0:
-                if (es3Var.getParent() instanceof ViewGroup) {
-                    ((ViewGroup) es3Var.getParent()).removeView(es3Var);
-                    break;
-                }
-                break;
-            default:
-                es3Var.a();
-                break;
-        }
-    }
+    void e(int i, c17 c17Var, int i2);
+
+    void y(int i, c17 c17Var);
 }

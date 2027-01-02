@@ -1,11 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class dn4 {
-    public float a;
+import org.telegram.tgnet.TLObject;
 
-    public dn4(float f) {
-        this.a = f;
+/* loaded from: classes.dex */
+public final class dn4 extends jw2 {
+    public /* synthetic */ Object a;
+    public int b;
+    public final /* synthetic */ en4 c;
+    public Object d;
+    public an4 e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dn4(en4 en4Var, iw2 iw2Var) {
+        super(iw2Var);
+        this.c = en4Var;
+    }
+
+    @Override // hh0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.b |= TLObject.FLAG_31;
+        return this.c.q(null, this);
     }
 }

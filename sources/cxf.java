@@ -1,336 +1,312 @@
 // default package
 
-import android.graphics.BlendMode;
+import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.RectF;
-import android.graphics.RuntimeShader;
-import android.os.Build;
-import java.lang.reflect.Array;
-import java.util.Random;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.text.TextPaint;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class cxf {
-    public static final int[] x = {-13669377, -13384961, -11887617};
-    public final Object a;
-    public float c;
-    public long d;
-    public long e;
-    public float p;
-    public final Paint t;
-    public long u;
-    public final float[] v;
-    public float w;
-    public final Paint b = new Paint();
-    public final float[] f = new float[ws7.p2];
-    public final float[] g = new float[ws7.p2];
-    public final float[] h = new float[ws7.p2];
-    public final float[] i = new float[ws7.p2];
-    public final float[] j = new float[ws7.p2];
-    public final float[] k = new float[ws7.p2];
-    public final float[] l = new float[ws7.p2];
-    public final int[] m = new int[ws7.p2];
-    public final int[] n = new int[ws7.p2];
-    public final boolean[] o = new boolean[ws7.p2];
-    public final Random q = new Random();
-    public final float[][] r = (float[][]) Array.newInstance((Class<?>) Float.TYPE, 18, ws7.q5);
-    public final int[] s = new int[18];
+public final class cxf extends FrameLayout {
+    public boolean H;
+    public float I;
+    public float J;
+    public final RectF K;
+    public boolean L;
+    public String M;
+    public final TextPaint N;
+    public final ave a;
+    public final ww1 b;
+    public final n7 c;
+    public final Paint d;
+    public final Paint e;
+    public final Paint f;
+    public final TextPaint h;
+    public final wo n;
+    public final bi8 r;
+    public LinearGradient s;
+    public final Matrix w;
+    public final un x;
+    public final un y;
 
-    public cxf() {
-        BlendMode blendMode;
-        BlendMode blendMode2;
-        Paint paint = new Paint(1);
-        this.t = paint;
-        this.v = new float[2];
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 29) {
-            blendMode2 = BlendMode.PLUS;
-            paint.setBlendMode(blendMode2);
-        }
-        this.w = 1.0f;
-        if (i >= 33) {
-            try {
-                gd.c();
-                RuntimeShader runtimeShader = new RuntimeShader("uniform float2 uSize;\nuniform float2 uOrigin;\nuniform float uRadius;\nuniform float uDp;\nuniform float uTime;\nuniform float uK;\nuniform float uLv;\nuniform float uB;  // [VOICE-RIM-FOLLOW] the button's x (island centre = 0): the light follows it on a slide\nuniform float3 uC0;\nuniform float3 uC1;\nuniform float3 uC2;\nfloat sdRound(float2 p, float2 b, float r) {\n    float2 q = abs(p) - b + r;\n    return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;\n}\n// blue ↔ cyan along the path, a short violet accent drifting through\nfloat3 pal(float x) {\n    float3 c = mix(uC0, uC1, 0.5 + 0.5 * sin(6.2832 * x));\n    float v = fract(x * 0.37 + uTime * 0.03) - 0.5;\n    return mix(c, uC2, 0.8 * exp(-v * v / 0.0072));\n}\nhalf4 main(float2 fc) {\n    float2 hs = uSize * 0.5;\n    float2 p = fc - (uOrigin + hs);\n    float R = min(uRadius, hs.y);\n    float d = sdRound(p, hs, R);  // > 0 outside\n    if (abs(d) > 24.0 * uDp) return half4(0.0);  // [VOICE-RIM-NEAR-GLOW] the wider glow fits\n    float cr = hs.x - R;\n    float s0 = p.x > cr ? R * atan(abs(p.y), p.x - cr) : R * 1.5708 + (cr - p.x);\n    // [VOICE-RIM-FOLLOW] user 11-25: sliding the button left bared the right end's hot cap (it sits under the button\n    // at rest): distances are measured from the button; right of it the light dies fast\n    float sb = uB >= cr ? 0.0 : R * 1.5708 + (cr - uB);\n    float s = s0 >= sb ? s0 - sb : (sb - s0) * 3.0;\n    float L = uSize.x;\n    float fadeLen = (0.55 + 0.15 * uLv) * L;\n    float decay = 1.0 - smoothstep(0.0, fadeLen, s);\n    // [VOICE-RIM-NEAR] proximity to the button: 1 at the right end → 0 at 30 % of the length; the far part is unchanged\n    float pn = 1.0 - smoothstep(0.0, 0.4 * L, s);  // [VOICE-RIM-NEAR-GLOW] 0.3 → 0.4 of the length\n    float2 hp = p - float2(min(uB, hs.x), 0.0);\n    float halo = (0.18 + 0.4 * uLv) * exp(-dot(hp, hp) / (196.0 * uDp * uDp));  // [VOICE-RIM-NEAR-GLOW] 14 dp halo, present even when quiet (was 0.25·lv, 10 dp)   // 10 dp soft halo on the button side\n    if (decay <= 0.0 && halo < 0.002) return half4(0.0);\n    float ad = abs(d);\n    float core = exp(-ad / ((0.75 + 0.35 * pn) * uDp));  // 1.5 → 2.2 dp core near the button\n    float glow = (0.3 + 0.45 * pn) * exp(-ad / ((2.0 + 3.0 * pn) * uDp));  // [VOICE-RIM-NEAR-GLOW] 4 → 10 dp, 0.3 → 0.75 near the button // 4 → 7 dp glow, 0.3 → 0.5\n    float a = min(1.0, core + glow) * max(decay, 0.0) * (0.2 + 0.25 * pn + (0.8 - 0.25 * pn) * uLv) * (1.0 + 0.9 * pn) * uK;  // [VOICE-RIM-NEAR-GLOW] near the button it glows even at a quiet level\n    a += halo * uK;\n    float3 col = pal(s / max(fadeLen, 1.0) * 0.6 + uTime * 0.04);\n    // no white-out: the added light's brightest channel stays ≤ 0.85, so a clip keeps the palette hue\n    a = min(a, 0.85 / max(max(col.r, col.g), max(col.b, 0.001)));\n    return half4(half3(col * a), half(a));\n}\n");
-                for (int i2 = 0; i2 < 3; i2++) {
-                    int i3 = x[i2];
-                    runtimeShader.setFloatUniform("uC" + i2, ((i3 >> 16) & ws7.d4) / 255.0f, ((i3 >> 8) & ws7.d4) / 255.0f, (i3 & ws7.d4) / 255.0f);
-                }
-                this.a = runtimeShader;
-                this.b.setShader(runtimeShader);
-                Paint paint2 = this.b;
-                blendMode = BlendMode.PLUS;
-                paint2.setBlendMode(blendMode);
-            } catch (Throwable unused) {
-                this.a = null;
+    public cxf(Context context, ave aveVar, ww1 ww1Var) {
+        super(context);
+        this.d = new Paint(1);
+        this.e = new Paint(1);
+        this.f = new Paint(1);
+        TextPaint textPaint = new TextPaint(1);
+        this.h = textPaint;
+        this.w = new Matrix();
+        q33 q33Var = q33.h;
+        this.x = new un(this, 0L, 420L, q33Var);
+        this.y = new un(this, 0L, 200L, q33Var);
+        this.I = -1.0f;
+        this.J = 1.0f;
+        this.K = new RectF();
+        this.M = "0:01";
+        this.N = new TextPaint(1);
+        this.a = aveVar;
+        this.b = ww1Var;
+        setWillNotDraw(false);
+        setClipChildren(false);
+        setClipToPadding(false);
+        wo woVar = new wo(false, false, false);
+        this.n = woVar;
+        woVar.n(0.35f, 260L, q33Var);
+        woVar.setCallback(this);
+        woVar.w(pm.M(14.0f));
+        woVar.x(pm.r1("fonts/rmedium.ttf"));
+        woVar.N = pm.q.x;
+        bi8 bi8Var = new bi8(10);
+        this.r = bi8Var;
+        bi8Var.f = this;
+        bi8Var.setCallback(this);
+        bi8Var.h = 260.0f;
+        textPaint.setTextSize(pm.M(15.0f));
+        n7 n7Var = new n7((byte) 11, context, this);
+        this.c = n7Var;
+        n7Var.setBackground(null);
+        n7Var.setPadding(0, 0, 0, 0);
+        n7Var.setTextSize(1, yda.S0);
+        n7Var.setMaxLines(6);
+        n7Var.setGravity(51);
+        n7Var.setImeOptions(TLObject.FLAG_28);
+        n7Var.setInputType(147457);
+        n7Var.setCursorSize(pm.M(20.0f));
+        n7Var.setCursorWidth(1.5f);
+        n7Var.setHint("Nothing recognised — type here");
+        n7Var.setVisibility(8);
+        n7Var.setAlpha(0.0f);
+        addView(n7Var, f2i.d(-1, -2.0f, 51, 10.0f, 40.0f, 6.0f, 11.0f));
+        int u0 = eve.u0(eve.Je, aveVar);
+        int i = eve.Fe;
+        n7Var.setTextColor(eve.u0(i, aveVar));
+        n7Var.setHintTextColor(eve.u0(eve.Ge, aveVar));
+        n7Var.setCursorColor(u0);
+        n7Var.setHandlesColor(u0);
+        n7Var.setHighlightColor(eve.q1(0.25f, u0));
+        textPaint.setColor(eve.q1(0.5f, eve.u0(i, aveVar)));
+        this.s = null;
+        invalidate();
+        setMinimumHeight(pm.M(44.0f));
+    }
+
+    public final float a() {
+        ww1 ww1Var = this.b;
+        if (ww1Var != null) {
+            ChatActivityEnterView chatActivityEnterView = ww1Var.a;
+            float f = ChatActivityEnterView.s9;
+            float l1 = chatActivityEnterView.l1(this);
+            if (!Float.isNaN(l1)) {
+                return l1;
             }
+        }
+        if (this.I <= 0.0f) {
+            return 0.0f;
+        }
+        return getHeight() - this.I;
+    }
+
+    public final boolean b(MotionEvent motionEvent) {
+        RectF rectF = pm.P;
+        rectF.set(this.K);
+        rectF.inset(-pm.M(6.0f), -pm.M(8.0f));
+        return rectF.contains(motionEvent.getX(), motionEvent.getY());
+    }
+
+    public final void c(int i) {
+        this.M = pm.h0(Math.max(1, i), false, false);
+        float M = pm.M(14.0f);
+        TextPaint textPaint = this.N;
+        textPaint.setTextSize(M);
+        textPaint.setTypeface(pm.r1("fonts/rmedium.ttf"));
+        invalidate();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        w69 w69Var;
+        int i = eve.Je;
+        ave aveVar = this.a;
+        int u0 = eve.u0(i, aveVar);
+        un unVar = this.x;
+        unVar.getClass();
+        float f = unVar.f(false, 0.0f);
+        float a = a();
+        float e = this.y.e(this.L);
+        n7 n7Var = this.c;
+        n7Var.setTranslationY(a);
+        float M = n7Var.getVisibility() == 0 ? pm.M(11.0f) + n7Var.getBottom() : pm.M(44.0f);
+        float max = M > ((float) (pm.M(44.0f) + 1)) ? Math.max(0.0f, Math.min(1.0f, ((getHeight() - a) - pm.M(44.0f)) / (M - pm.M(44.0f)))) : 1.0f;
+        boolean z = this.H;
+        float f2 = this.J;
+        if (z) {
+            f2 *= f2 * f2;
+        }
+        n7Var.setAlpha(Math.min(f, max * max) * f2);
+        float M2 = pm.M(26.0f);
+        float M3 = pm.M(36.0f);
+        String str = this.M;
+        Paint paint = this.N;
+        float measureText = paint.measureText(str) + M3;
+        float M4 = pm.M(8.0f);
+        float f3 = M2 / 2.0f;
+        float V1 = pm.V1(pm.M(22.0f), pm.M(8.0f) + f3, f) + a;
+        float f4 = measureText + M4;
+        RectF rectF = this.K;
+        rectF.set(M4, V1 - f3, f4, V1 + f3);
+        float V12 = (1.0f - (e * 0.06f)) * pm.V1(0.7f, 1.0f, this.J);
+        canvas.save();
+        canvas.scale(V12, V12, rectF.left, rectF.centerY());
+        boolean z2 = this.H;
+        float f5 = this.J;
+        if (z2) {
+            f5 *= f5;
+        }
+        int q1 = eve.q1(0.12f * f5, u0);
+        Paint paint2 = this.d;
+        paint2.setColor(q1);
+        canvas.drawRoundRect(rectF, f3, f3, paint2);
+        int M5 = pm.M(10.0f);
+        ww1 ww1Var = this.b;
+        boolean z3 = (ww1Var == null || (w69Var = ww1Var.a.l1) == null || !w69Var.g()) ? false : true;
+        bi8 bi8Var = this.r;
+        bi8Var.a(z3, true);
+        bi8Var.a.setColor(u0);
+        bi8Var.g = (int) (f5 * 255.0f);
+        float f6 = M5 / 2.0f;
+        bi8Var.setBounds((int) (rectF.left + pm.M(10.0f)), (int) (V1 - f6), ((int) (rectF.left + pm.M(10.0f))) + M5, (int) (f6 + V1));
+        bi8Var.draw(canvas);
+        paint.setColor(eve.q1(f5, u0));
+        canvas.drawText(this.M, rectF.left + pm.M(26.0f), V1 - ((paint.ascent() + paint.descent()) / 2.0f), paint);
+        canvas.restore();
+        float f7 = (1.0f - f) * this.J;
+        if (f7 > 0.0f) {
+            float M6 = f4 + pm.M(12.0f);
+            float width = getWidth() - pm.M(12.0f);
+            float f8 = (-pm.M(6.0f)) * f;
+            Paint paint3 = this.h;
+            paint3.setAlpha((int) (127.5f * f7));
+            int i2 = eve.Fe;
+            paint3.setColor(eve.q1(0.5f * f7, eve.u0(i2, aveVar)));
+            canvas.drawText("Transcribing…", M6, pm.M(19.0f) + a + f8, paint3);
+            float M7 = a + pm.M(28.0f) + f8;
+            int u02 = eve.u0(i2, aveVar);
+            int q12 = eve.q1(0.08f * f7, u02);
+            Paint paint4 = this.e;
+            paint4.setColor(q12);
+            RectF rectF2 = pm.P;
+            rectF2.set(M6, M7, width, pm.M(6.0f) + M7);
+            canvas.drawRoundRect(rectF2, pm.M(3.0f), pm.M(3.0f), paint4);
+            float f9 = width - M6;
+            if (f9 > 0.0f) {
+                LinearGradient linearGradient = this.s;
+                Paint paint5 = this.f;
+                if (linearGradient == null) {
+                    LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, pm.M(90.0f), 0.0f, new int[]{0, eve.q1(0.14f, u02), 0}, (float[]) null, Shader.TileMode.CLAMP);
+                    this.s = linearGradient2;
+                    paint5.setShader(linearGradient2);
+                }
+                float interpolation = (q33.j.getInterpolation((SystemClock.elapsedRealtime() % 1300) / 1300.0f) * (f9 + pm.M(90.0f))) + (M6 - pm.M(90.0f));
+                Matrix matrix = this.w;
+                matrix.setTranslate(interpolation, 0.0f);
+                this.s.setLocalMatrix(matrix);
+                paint5.setAlpha((int) (f7 * 255.0f));
+                canvas.drawRoundRect(rectF2, pm.M(3.0f), pm.M(3.0f), paint5);
+                invalidate();
+            }
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    public String getText() {
+        n7 n7Var = this.c;
+        return n7Var.getText() == null ? "" : n7Var.getText().toString();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 && b(motionEvent)) {
+            return true;
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.c.setTranslationY(a());
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        setMeasuredDimension(getMeasuredWidth(), pm.M(44.0f));
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        ww1 ww1Var;
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            if (!b(motionEvent)) {
+                return false;
+            }
+            this.L = true;
+            invalidate();
+            return true;
+        }
+        if ((actionMasked != 1 && actionMasked != 3) || !this.L) {
+            return this.L;
+        }
+        this.L = false;
+        if (actionMasked == 1 && (ww1Var = this.b) != null) {
+            ChatActivityEnterView chatActivityEnterView = ww1Var.a;
+            w69 w69Var = chatActivityEnterView.l1;
+            if (w69Var != null) {
+                w69Var.setPlaying(!w69Var.g());
+            }
+            cxf cxfVar = chatActivityEnterView.V1;
+            if (cxfVar != null) {
+                cxfVar.invalidate();
+            }
+        }
+        invalidate();
+        return true;
+    }
+
+    public void setCollapsing(boolean z) {
+        if (this.H != z) {
+            this.H = z;
+            requestLayout();
         }
     }
 
-    public static float b(float f, float f2) {
-        float max = Math.max(0.0f, Math.min(1.0f, (f2 - 0.0f) / (f - 0.0f)));
-        return loa.B(max, 2.0f, 3.0f, max * max);
+    public void setModeProgress(float f) {
+        this.J = f;
+        invalidate();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r32v18 */
-    /* JADX WARN: Type inference failed for: r32v19 */
-    /* JADX WARN: Type inference failed for: r32v2 */
-    public final void a(Canvas canvas, RectF rectF, float f, float f2, long j, float f3) {
-        float f4;
-        float f5;
-        boolean z;
-        int[] iArr;
-        float[][] fArr;
-        int i;
-        int i2;
-        float f6;
-        int i3;
-        float f7;
-        int i4;
-        float[] fArr2;
-        Random random;
-        Object obj = this.a;
-        if (obj == null || Build.VERSION.SDK_INT < 33 || f2 <= 0.003f) {
-            return;
-        }
-        float f8 = 0.0f;
-        if (rectF.width() <= 0.0f || !canvas.isHardwareAccelerated()) {
-            return;
-        }
-        float f9 = pm.p;
-        RuntimeShader runtimeShader = (RuntimeShader) obj;
-        runtimeShader.setFloatUniform("uSize", rectF.width(), rectF.height());
-        runtimeShader.setFloatUniform("uOrigin", rectF.left, rectF.top);
-        runtimeShader.setFloatUniform("uRadius", Math.min(f, rectF.height() / 2.0f));
-        runtimeShader.setFloatUniform("uDp", f9);
-        runtimeShader.setFloatUniform("uTime", ((j - this.e) % 3600000) / 1000.0f);
-        runtimeShader.setFloatUniform("uK", f2);
-        runtimeShader.setFloatUniform("uLv", this.c);
-        runtimeShader.setFloatUniform("uB", Math.min(0.0f, f3) + (rectF.width() / 2.0f));
-        float f10 = 24.0f * f9;
-        canvas.drawRect(rectF.left - f10, rectF.top - f10, rectF.right + f10, rectF.bottom + f10, this.b);
-        float min = Math.min(f, rectF.height() / 2.0f);
-        float min2 = this.u == 0 ? 0.0f : Math.min(0.05f, (j - r11) / 1000.0f);
-        this.u = j;
-        float width = rectF.width();
-        float A = loa.A(this.c, 0.15f, 0.55f, width);
-        float f11 = 1.0f;
-        this.w = Math.max(1.0f, width);
-        float f12 = this.c;
-        int i5 = ws7.p2;
-        boolean[] zArr = this.o;
-        if (f12 <= 0.06f || min2 <= 0.0f) {
-            f4 = 0.3f;
-            f5 = 0.5f;
-            z = false;
-            this.p = 0.0f;
-        } else {
-            f4 = 0.3f;
-            this.p = c50.y(f12, 110.0f, min2, this.p);
-            while (true) {
-                float f13 = this.p;
-                if (f13 < 1.0f) {
-                    break;
-                }
-                this.p = f13 - 1.0f;
-                int i6 = 0;
-                while (true) {
-                    if (i6 >= 160) {
-                        i6 = -1;
-                        break;
-                    } else if (!zArr[i6]) {
-                        break;
-                    } else {
-                        i6++;
-                    }
-                }
-                if (i6 >= 0) {
-                    float f14 = 0.0f;
-                    float f15 = 0.0f;
-                    int i7 = 0;
-                    while (true) {
-                        random = this.q;
-                        if (i7 >= 6) {
-                            break;
-                        }
-                        f14 = random.nextFloat() * A;
-                        f15 = 1.0f - b(A, f14);
-                        if (random.nextFloat() < f15) {
-                            break;
-                        } else {
-                            i7++;
-                        }
-                    }
-                    float f16 = f15;
-                    c(f14, f16, f9, i6);
-                    if (random.nextFloat() < (1.0f - b(this.w * 0.3f, f14)) * 0.5f) {
-                        int i8 = 0;
-                        while (true) {
-                            if (i8 >= 160) {
-                                break;
-                            }
-                            if (!zArr[i8]) {
-                                c(((random.nextFloat() - 0.5f) * 4.0f * f9) + f14, f16, f9, i8);
-                                break;
-                            }
-                            i8++;
-                        }
-                    }
-                }
-            }
-            f5 = 0.5f;
-            z = false;
-        }
-        int i9 = z ? 1 : 0;
-        while (true) {
-            iArr = this.s;
-            if (i9 >= iArr.length) {
-                break;
-            }
-            iArr[i9] = z ? 1 : 0;
-            i9++;
-        }
-        int i10 = z ? 1 : 0;
-        int i11 = i10;
-        while (true) {
-            fArr = this.r;
-            float f17 = f8;
-            if (i10 >= i5) {
-                break;
-            }
-            if (zArr[i10]) {
-                float[] fArr3 = this.j;
-                float f18 = fArr3[i10] + min2;
-                fArr3[i10] = f18;
-                float f19 = f18 / this.k[i10];
-                if (f19 >= f11) {
-                    zArr[i10] = z;
-                } else {
-                    float f20 = f11 - f19;
-                    float f21 = f20 * f20 * this.l[i10];
-                    if (f21 < 0.02f) {
-                        f7 = min;
-                        i4 = i10;
-                    } else {
-                        float max = Math.max((-2.0f) * f9, this.h[i10] * ((f11 - ((float) Math.exp((-3.0f) * f18))) / 3.0f));
-                        float f22 = (this.i[i10] * fArr3[i10]) + this.f[i10];
-                        float f23 = this.g[i10];
-                        float centerY = rectF.centerY();
-                        float f24 = rectF.right - min;
-                        float f25 = 1.5708f * min;
-                        float[] fArr4 = this.v;
-                        if (f22 < f25) {
-                            fArr2 = fArr4;
-                            i4 = i10;
-                            double max2 = f22 / Math.max(min, 1.0f);
-                            f7 = min;
-                            float cos = (float) Math.cos(max2);
-                            float sin = ((float) Math.sin(max2)) * (-f23);
-                            float f26 = f7 + max;
-                            fArr2[z ? 1 : 0] = (cos * f26) + f24;
-                            fArr2[1] = (f26 * sin) + centerY;
-                        } else {
-                            f7 = min;
-                            fArr2 = fArr4;
-                            i4 = i10;
-                            fArr2[z ? 1 : 0] = f24 - (f22 - f25);
-                            fArr2[1] = f23 > f17 ? rectF.top - max : rectF.bottom + max;
-                        }
-                        int i12 = (((this.n[i4] * 3) + (f21 > 0.6f ? 2 : f21 > f4 ? 1 : z ? 1 : 0)) << 1) + this.m[i4];
-                        int i13 = iArr[i12];
-                        float[] fArr5 = fArr[i12];
-                        int i14 = i13 << 1;
-                        fArr5[i14] = fArr2[z ? 1 : 0];
-                        fArr5[i14 + 1] = fArr2[1];
-                        iArr[i12] = i13 + 1;
-                    }
-                    i11 = 1;
-                    i10 = i4 + 1;
-                    f8 = f17;
-                    min = f7;
-                    f11 = 1.0f;
-                    i5 = ws7.p2;
-                }
-            }
-            f7 = min;
-            i4 = i10;
-            i10 = i4 + 1;
-            f8 = f17;
-            min = f7;
-            f11 = 1.0f;
-            i5 = ws7.p2;
-        }
-        int i15 = 1;
-        if (i11 != 0) {
-            int i16 = z ? 1 : 0;
-            ?? r32 = z;
-            while (i16 < 3) {
-                int i17 = r32;
-                int i18 = r32;
-                while (i17 < 3) {
-                    int i19 = i18 == true ? 1 : 0;
-                    int i20 = 2;
-                    int i21 = i18;
-                    while (i19 < i20) {
-                        int i22 = (((i16 * 3) + i17) << 1) + i19;
-                        int i23 = iArr[i22];
-                        if (i23 == 0) {
-                            i3 = i21 == true ? 1 : 0;
-                            i2 = i15;
-                            i = 2;
-                        } else {
-                            int i24 = x[i16];
-                            Paint paint = this.t;
-                            paint.setColor(i24);
-                            float f27 = 255.0f * f2;
-                            i = 2;
-                            if (i17 == 2) {
-                                f6 = 0.85f;
-                                i2 = i15;
-                            } else {
-                                i2 = i15;
-                                f6 = i17 == i2 ? f5 : 0.22f;
-                            }
-                            paint.setAlpha((int) (f27 * f6));
-                            paint.setStrokeWidth((i19 == i2 ? 1.8f : 0.8f) * f9);
-                            i3 = i21 == true ? 1 : 0;
-                            canvas.drawPoints(fArr[i22], i3, i23 << 1, paint);
-                        }
-                        i19++;
-                        i20 = i;
-                        i15 = i2;
-                        i21 = i3;
-                    }
-                    i17++;
-                    i18 = i21;
-                }
-                i16++;
-                r32 = i18;
-            }
+    public void setVisibleHeight(float f) {
+        if (this.I != f) {
+            this.I = f;
+            this.c.setTranslationY(a());
+            invalidate();
         }
     }
 
-    public final void c(float f, float f2, float f3, int i) {
-        int i2 = 1;
-        this.o[i] = true;
-        this.f[i] = Math.max(0.0f, f);
-        Random random = this.q;
-        this.g[i] = random.nextBoolean() ? 1.0f : -1.0f;
-        this.h[i] = ((random.nextFloat() * 0.6f) + 0.7f) * (((1.0f - b(this.w * 0.3f, f)) * 0.3f) + 1.0f) * loa.A(this.c, 48.0f, 12.0f, (random.nextFloat() > 0.1f ? 1 : (random.nextFloat() == 0.1f ? 0 : -1)) < 0 ? -1.0f : 1.0f) * f3;
-        this.i[i] = ((random.nextFloat() * 12.0f) + 8.0f) * f3;
-        this.j[i] = 0.0f;
-        this.k[i] = qp8.f(random, 0.5f, 0.5f);
-        this.m[i] = random.nextFloat() < (this.c * 0.6f) + 0.25f ? 1 : 0;
-        float nextFloat = random.nextFloat();
-        if (nextFloat < 0.6f) {
-            i2 = 0;
-        } else if (nextFloat >= 0.92f) {
-            i2 = 2;
-        }
-        this.n[i] = i2;
-        this.l[i] = Math.max(0.25f, f2);
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.n || drawable == this.r || super.verifyDrawable(drawable);
     }
 }

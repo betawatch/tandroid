@@ -1,18 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.view.View;
+import org.telegram.messenger.beta.R;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class qpa extends ajb implements vu4 {
-    @Override // ih0
-    public final hx2 create(Object obj, hx2 hx2Var) {
-        return new qpa(2, hx2Var);
+public final /* synthetic */ class qpa implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bta b;
+    public final /* synthetic */ String c;
+
+    public /* synthetic */ qpa(bta btaVar, String str, byte b) {
+        this.a = b;
+        this.b = btaVar;
+        this.c = str;
     }
 
-    @Override // vu4
-    public final Object invoke(Object obj, Object obj2) {
-        qpa qpaVar = (qpa) create((uo4) obj, (hx2) obj2);
-        fgf fgfVar = fgf.a;
-        qpaVar.invokeSuspend(fgfVar);
-        return fgfVar;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        String str = this.c;
+        bta btaVar = this.b;
+        switch (b) {
+            case 0:
+                pm.g(str);
+                btaVar.j().Q(R.raw.copy, 36, md6.M0(2131742547, null)).k(false);
+                break;
+            case 1:
+                pm.g(str);
+                btaVar.j().Q(R.raw.copy, 36, md6.M0(2131742547, null)).k(false);
+                break;
+            default:
+                pm.g(str);
+                btaVar.j().Q(R.raw.copy, 36, md6.M0(2131742547, null)).k(false);
+                break;
+        }
     }
 }

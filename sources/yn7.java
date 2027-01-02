@@ -1,19 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class yn7 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class yn7 extends h66 {
+    public final /* synthetic */ int I;
+    public final /* synthetic */ zn7 J;
 
-    public yn7(int i, int i2, int i3, int i4, int i5) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yn7(zn7 zn7Var, int i) {
+        super(1, false);
+        this.J = zn7Var;
+        this.I = i;
+    }
+
+    @Override // h66, k89
+    public final boolean e() {
+        return !this.J.F3.b1(this.I) && super.e();
     }
 }

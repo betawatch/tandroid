@@ -2,57 +2,73 @@
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class svb extends TLObject {
-    public kzb ai_style;
-    public int date;
-    public long effect;
-    public ArrayList<fec> entities = new ArrayList<>();
-    public int flags;
-    public String message;
-    public boolean no_webpage;
-    public l5c reply_to;
-    public trc rich_message;
-    public b1d suggested_post;
+public final class svb extends TLObject {
+    public boolean exclude_archive;
+    public boolean expanded_view;
+    public ArrayList<Integer> filter_ids;
+    private int flags;
+    public ArrayList<String> for_you_do_not_translate_langs;
+    public String for_you_translate_to_lang;
+    public boolean open_added;
 
-    public static svb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject yvbVar;
-        switch (i) {
-            case -1763006997:
-                yvbVar = new yvb();
-                break;
-            case tvb.constructor /* -1666067206 */:
-                yvbVar = new tvb();
-                break;
-            case -1169445179:
-                yvbVar = new vvb((byte) 1);
-                break;
-            case TLRPC.TL_draftMessage_layer165.constructor /* -40996577 */:
-                yvbVar = new TLRPC.TL_draftMessage_layer165();
-                break;
-            case 453805082:
-                yvbVar = new vvb((byte) 0);
-                break;
-            case 583289800:
-                yvbVar = new uvb();
-                break;
-            case 761606687:
-                yvbVar = new xvb();
-                break;
-            case 1070397423:
-                yvbVar = new wvb();
-                break;
-            case 1627271828:
-                yvbVar = new zvb();
-                break;
-            default:
-                yvbVar = null;
-                break;
+    public static svb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        svb svbVar;
+        if (1913803262 != i) {
+            svbVar = null;
+        } else {
+            svbVar = new svb();
+            svbVar.filter_ids = new ArrayList<>();
         }
-        return (svb) TLObject.TLdeserialize("DraftMessage", yvbVar, inputSerializedData, i, z);
+        return (svb) TLObject.TLdeserialize("feedSettings", svbVar, inputSerializedData, i, z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "feedSettings";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.exclude_archive = TLObject.hasFlag(readInt32, 1);
+        this.open_added = TLObject.hasFlag(this.flags, 2);
+        this.expanded_view = TLObject.hasFlag(this.flags, 16);
+        this.filter_ids = Vector.deserializeInt(inputSerializedData, z);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.for_you_translate_to_lang = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.for_you_do_not_translate_langs = Vector.deserializeString(inputSerializedData, z);
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1913803262);
+        int flag = TLObject.setFlag(this.flags, 1, this.exclude_archive);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.open_added);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 16, this.expanded_view);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 4, this.for_you_translate_to_lang != null);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 8, this.for_you_do_not_translate_langs != null);
+        this.flags = flag5;
+        outputSerializedData.writeInt32(flag5);
+        Vector.serializeInt(outputSerializedData, this.filter_ids);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.for_you_translate_to_lang);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            Vector.serializeString(outputSerializedData, this.for_you_do_not_translate_langs);
+        }
     }
 }

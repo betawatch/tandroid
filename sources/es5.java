@@ -1,81 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class es5 extends hs5 {
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ fs5 e;
+import android.animation.ValueAnimator;
+import android.graphics.drawable.GradientDrawable;
+import org.telegram.ui.Components.s;
 
-    public /* synthetic */ es5(fs5 fs5Var, byte b) {
-        this.d = b;
-        this.e = fs5Var;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class es5 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s b;
+
+    public /* synthetic */ es5(s sVar, byte b) {
+        this.a = b;
+        this.b = sVar;
     }
 
-    @Override // rr5, java.util.AbstractCollection, java.util.Collection
-    public final boolean contains(Object obj) {
-        byte b = this.d;
-        fs5 fs5Var = this.e;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        s sVar = this.b;
         switch (b) {
             case 0:
-                if (obj instanceof hw7) {
-                    hw7 hw7Var = (hw7) obj;
-                    if (hw7Var.a() > 0) {
-                        if (((ce9) fs5Var).e.b(hw7Var.a) == hw7Var.a()) {
-                            return true;
-                        }
-                    }
+                sVar.H.setArcReveal(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sVar.J2 = floatValue;
+                sVar.N.setAlpha(floatValue > 0.01f ? 0.0f : 1.0f);
+                is5 is5Var = sVar.G2;
+                if (is5Var != null) {
+                    is5Var.invalidate();
+                    break;
                 }
-                return false;
+                break;
+            case 2:
+                sVar.D2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                int M = pm.M(3.0f);
+                GradientDrawable gradientDrawable = sVar.F2;
+                bl4 bl4Var = sVar.N;
+                gradientDrawable.setBounds(M, M, bl4Var.getWidth() - M, bl4Var.getHeight() - M);
+                sVar.F2.setAlpha((int) (sVar.D2 * 255.0f));
+                bl4Var.invalidate();
+                break;
+            case 3:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sVar.E0 = floatValue2;
+                bp9 bp9Var = sVar.W;
+                if (bp9Var != null) {
+                    bp9Var.G(floatValue2);
+                    break;
+                }
+                break;
+            case 4:
+                sVar.H.setArcReveal(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 5:
+                sVar.getClass();
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sVar.z2 = floatValue3;
+                do9 do9Var = sVar.H;
+                do9Var.setArcFade(floatValue3);
+                do9Var.setArcReveal((sVar.z2 * 0.3f) + 0.7f);
+                break;
             default:
-                return ((ce9) fs5Var).contains(obj);
-        }
-    }
-
-    @Override // rr5
-    public final int g(int i, Object[] objArr) {
-        return c().g(i, objArr);
-    }
-
-    @Override // hs5, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        switch (this.d) {
-            case 0:
-                return this.e.hashCode();
-            default:
-                return super.hashCode();
-        }
-    }
-
-    @Override // rr5
-    public final boolean m() {
-        switch (this.d) {
-            case 0:
-                return false;
-            default:
-                return true;
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    /* renamed from: n */
-    public final vgf iterator() {
-        return c().listIterator(0);
-    }
-
-    @Override // hs5
-    public final vr5 r() {
-        return new vs5(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        byte b = this.d;
-        fs5 fs5Var = this.e;
-        switch (b) {
-            case 0:
-                return fs5Var.o().size();
-            default:
-                return ((ce9) fs5Var).e.c;
+                sVar.C0 = ((Float) valueAnimator.getAnimatedValue()).floatValue() * sVar.getMeasuredHeight() * 0.5f;
+                sVar.f0();
+                break;
         }
     }
 }

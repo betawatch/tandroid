@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class pk {
     public final int a;
@@ -16,7 +16,7 @@ public final class pk {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public pk(wue wueVar) {
+    public pk(ave aveVar) {
         this(r11, r12, r13, r14, r15, r16, r17, r18, r19);
         int i;
         int v0;
@@ -27,17 +27,17 @@ public final class pk {
         int i6;
         int i7;
         int i8;
-        if (wueVar != null) {
-            int f = wueVar.f(ave.d5);
-            int f2 = wueVar.f(ave.b5);
-            wueVar.f(ave.sj);
-            int f3 = wueVar.f(ave.wj);
-            int f4 = wueVar.f(ave.y8);
-            int f5 = wueVar.f(ave.A8);
-            int f6 = wueVar.f(ave.c6);
-            int f7 = wueVar.f(ave.Bi);
-            int f8 = wueVar.f(ave.xi);
-            v0 = wueVar.f(ave.zi);
+        if (aveVar != null) {
+            int f = aveVar.f(eve.d5);
+            int f2 = aveVar.f(eve.b5);
+            aveVar.f(eve.sj);
+            int f3 = aveVar.f(eve.wj);
+            int f4 = aveVar.f(eve.y8);
+            int f5 = aveVar.f(eve.A8);
+            int f6 = aveVar.f(eve.c6);
+            int f7 = aveVar.f(eve.Bi);
+            int f8 = aveVar.f(eve.xi);
+            v0 = aveVar.f(eve.zi);
             i = f;
             i2 = f2;
             i3 = f3;
@@ -47,17 +47,17 @@ public final class pk {
             i7 = f7;
             i8 = f8;
         } else {
-            int v02 = ave.v0(null, ave.d5, false);
-            int v03 = ave.v0(null, ave.b5, false);
-            ave.v0(null, ave.sj, false);
-            int v04 = ave.v0(null, ave.wj, false);
-            int v05 = ave.v0(null, ave.y8, false);
-            int v06 = ave.v0(null, ave.A8, false);
-            int v07 = ave.v0(null, ave.c6, false);
-            int v08 = ave.v0(null, ave.Bi, false);
-            int v09 = ave.v0(null, ave.xi, false);
+            int v02 = eve.v0(null, eve.d5, false);
+            int v03 = eve.v0(null, eve.b5, false);
+            eve.v0(null, eve.sj, false);
+            int v04 = eve.v0(null, eve.wj, false);
+            int v05 = eve.v0(null, eve.y8, false);
+            int v06 = eve.v0(null, eve.A8, false);
+            int v07 = eve.v0(null, eve.c6, false);
+            int v08 = eve.v0(null, eve.Bi, false);
+            int v09 = eve.v0(null, eve.xi, false);
             i = v02;
-            v0 = ave.v0(null, ave.zi, false);
+            v0 = eve.v0(null, eve.zi, false);
             i2 = v03;
             i3 = v04;
             i4 = v05;

@@ -1,18 +1,21 @@
 // default package
 
-import java.lang.ref.WeakReference;
-import java.util.concurrent.Executor;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class dp7 implements p06, o06 {
+    public final /* synthetic */ mv0 a;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class dp7 {
-    public final WeakReference a;
-    public final Executor b;
-    public final /* synthetic */ hw2 c;
+    public /* synthetic */ dp7(mv0 mv0Var) {
+        this.a = mv0Var;
+    }
 
-    public dp7(hw2 hw2Var, eb3 eb3Var, Executor executor) {
-        this.c = hw2Var;
-        this.a = new WeakReference(eb3Var);
-        this.b = executor;
+    @Override // p06
+    public final void a(String str) {
+        pm.h3(new qo7(this.a, str, (byte) 2));
+    }
+
+    @Override // o06
+    public final void k(Exception exc) {
+        pm.h3(new ht6(this.a, (byte) 28));
     }
 }

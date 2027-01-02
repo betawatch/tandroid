@@ -1,263 +1,145 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.text.TextUtils;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.Switch;
+import java.util.HashMap;
+import java.util.Locale;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public class iu7 extends FrameLayout {
-    public final TextView a;
-    public final xo b;
-    public final TextView c;
-    public final ImageView d;
-    public final hu7 e;
-    public boolean f;
-    public boolean h;
-    public boolean n;
-    public final byte r;
-    public boolean s;
+public final class iu7 extends e {
+    public static final double[][][] h = {new double[][]{new double[]{48.8584d, 2.2945d}, new double[]{41.8902d, 12.4922d}, new double[]{41.0082d, 28.9784d}, new double[]{30.0444d, 31.2357d}, new double[]{-23.5505d, -46.6333d}, new double[]{-33.8568d, 151.2153d}, new double[]{18.922d, 72.8347d}, new double[]{19.4326d, -99.1332d}}, new double[][]{new double[]{40.4168d, -3.7038d}, new double[]{52.2297d, 21.0122d}, new double[]{37.5665d, 126.978d}, new double[]{13.7563d, 100.5018d}, new double[]{-34.6037d, -58.3816d}, new double[]{6.5244d, 3.3792d}, new double[]{43.6532d, -79.3832d}, new double[]{35.6892d, 51.389d}}, new double[][]{new double[]{59.3293d, 18.0686d}, new double[]{50.0755d, 14.4378d}, new double[]{1.3521d, 103.8198d}, new double[]{-1.2921d, 36.8219d}, new double[]{4.711d, -74.0721d}, new double[]{34.0522d, -118.2437d}, new double[]{31.2304d, 121.4737d}, new double[]{33.8938d, 35.5018d}}};
+    public static int n;
+    public static final Object[][] r;
+    public ou7 a;
+    public ImageView b;
+    public hm6 c;
+    public boolean d;
+    public String e;
+    public final fu7 f;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public iu7(int i, int i2, wue wueVar, Context context, boolean z) {
-        super(context);
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        float f6;
-        this.h = true;
-        setWillNotDraw(false);
-        this.r = i2;
-        if (z) {
-            ImageView imageView = new ImageView(context);
-            this.d = imageView;
-            imageView.setFocusable(false);
-            imageView.setScaleType(ImageView.ScaleType.CENTER);
-            addView(imageView, g2i.d(48, 48.0f, (rf6.a0 ? 5 : 3) | 16, 8.0f, 0.0f, 8.0f, 0.0f));
-        }
-        TextView textView = new TextView(context);
-        this.a = textView;
-        bwe.X(textView, ave.A6, wueVar);
-        qp8.x(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        textView.setGravity((rf6.a0 ? 5 : 3) | 16);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        boolean z2 = rf6.a0;
-        int i3 = (z2 ? 5 : 3) | 48;
-        if (z2) {
-            f = 80.0f;
-        } else {
-            f = z ? 64 : i;
-        }
-        int i4 = (i2 - 70) / 2;
-        float f7 = i4 + 13;
-        if (z2) {
-            f2 = z ? 64 : i;
-        } else {
-            f2 = 80.0f;
-        }
-        addView(textView, g2i.d(-1, -2.0f, i3, f, f7, f2, 0.0f));
-        xo xoVar = new xo(context, false, false, false);
-        this.b = xoVar;
-        xoVar.b(0.55f, 320L, t43.h);
-        int i5 = ave.t6;
-        bwe.U(xoVar, i5, wueVar);
-        xoVar.setTextSize(pm.M(13.0f));
-        xoVar.setGravity(rf6.a0 ? 5 : 3);
-        xoVar.setPadding(0, 0, 0, 0);
-        xoVar.setEllipsizeByGradient(true);
-        boolean z3 = rf6.a0;
-        int i6 = (z3 ? 5 : 3) | 48;
-        if (z3) {
-            f3 = 80.0f;
-        } else {
-            f3 = z ? 64 : i;
-        }
-        float f8 = (29 - (z ? 2 : 0)) + i4;
-        if (z3) {
-            f4 = z ? 64 : i;
-        } else {
-            f4 = 80.0f;
-        }
-        addView(xoVar, g2i.d(-1, -2.0f, i6, f3, f8, f4, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        bwe.X(textView2, i5, wueVar);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setGravity(rf6.a0 ? 5 : 3);
-        textView2.setLines(0);
-        textView2.setMaxLines(0);
-        textView2.setSingleLine(false);
-        textView2.setEllipsize(null);
-        textView2.setPadding(0, 0, 0, 0);
-        textView2.setVisibility(8);
-        boolean z4 = rf6.a0;
-        int i7 = (z4 ? 5 : 3) | 48;
-        if (z4) {
-            f5 = 80.0f;
-        } else {
-            f5 = z ? 64 : i;
-        }
-        float f9 = (38 - (z ? 2 : 0)) + i4;
-        if (z4) {
-            f6 = z ? 64 : i;
-        } else {
-            f6 = 80.0f;
-        }
-        addView(textView2, g2i.d(-2, -2.0f, i7, f5, f9, f6, 0.0f));
-        hu7 hu7Var = new hu7(this, context, wueVar);
-        this.e = hu7Var;
-        int i8 = ave.G6;
-        int i9 = ave.H6;
-        int i10 = ave.X5;
-        hu7Var.d(i8, i9, i10, i10);
-        addView(hu7Var, g2i.d(37, 40.0f, (rf6.a0 ? 3 : 5) | 16, 21.0f, 0.0f, 21.0f, 0.0f));
-        hu7Var.setFocusable(false);
+    static {
+        Object[] objArr = {"World", Double.valueOf(20.0d), Double.valueOf(0.0d), Float.valueOf(1.2f)};
+        Double valueOf = Double.valueOf(55.7539d);
+        Double valueOf2 = Double.valueOf(37.6208d);
+        Float valueOf3 = Float.valueOf(12.0f);
+        Object[] objArr2 = {"Moscow", valueOf, valueOf2, valueOf3};
+        Object[] objArr3 = {"London", Double.valueOf(51.5072d), Double.valueOf(-0.1276d), valueOf3};
+        Object[] objArr4 = {"New York", Double.valueOf(40.7128d), Double.valueOf(-74.006d), valueOf3};
+        Double valueOf4 = Double.valueOf(25.1972d);
+        Double valueOf5 = Double.valueOf(55.2744d);
+        Float valueOf6 = Float.valueOf(13.0f);
+        r = new Object[][]{objArr, objArr2, objArr3, objArr4, new Object[]{"Dubai", valueOf4, valueOf5, valueOf6}, new Object[]{"Tokyo", Double.valueOf(35.6812d), Double.valueOf(139.7671d), valueOf6}, new Object[]{"Yerevan", Double.valueOf(40.1792d), Double.valueOf(44.4991d), Float.valueOf(14.0f)}, new Object[]{"Street level (Berlin)", Double.valueOf(52.5163d), Double.valueOf(13.3777d), Float.valueOf(17.0f)}};
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void b(CharSequence charSequence, CharSequence charSequence2, int i, boolean z, int i2, boolean z2, boolean z3, boolean z4) {
-        this.a.setText(charSequence);
-        ImageView imageView = this.d;
-        if (imageView != null) {
-            imageView.setImageResource(i);
-            bwe.s(imageView, ave.D5, null, PorterDuff.Mode.MULTIPLY);
-        }
-        boolean z5 = this.s;
-        hu7 hu7Var = this.e;
-        hu7Var.b(i2, z, z5);
-        setMultiline(z2);
-        boolean z6 = this.n;
-        xo xoVar = this.b;
-        TextView textView = this.c;
-        if (z6) {
-            textView.setText(charSequence2);
-        } else {
-            xoVar.c(charSequence2, z4, true);
-        }
-        if (this.n) {
-            xoVar = textView;
-        }
-        xoVar.setVisibility(0);
-        hu7Var.setContentDescription(charSequence);
-        this.f = z3;
+    public iu7() {
+        super(null);
+        this.e = "opening release...";
+        this.f = new fu7(this, (byte) 0);
     }
 
-    public Switch getCheckBox() {
-        return this.e;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (this.f) {
-            boolean z = rf6.a0;
-            ImageView imageView = this.d;
-            if (z) {
-                M = 0.0f;
-            } else {
-                M = pm.M(imageView != null ? 64.0f : 20.0f);
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        this.d = eve.I.o();
+        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.actionBar.setTitle("Offline map");
+        this.actionBar.setActionBarMenuOnItemClick(new kn5(this, (byte) 16));
+        t7 a = this.actionBar.y().a(0, R.drawable.ic_ab_other);
+        a.g(1, "Toggle day / night style");
+        int i = 0;
+        while (true) {
+            Object[][] objArr = r;
+            if (i >= 8) {
+                a.g(3, "Location preview benchmark");
+                a.g(2, "Clear map cache");
+                FrameLayout frameLayout = new FrameLayout(context);
+                ou7 ou7Var = new ou7(context);
+                this.a = ou7Var;
+                ou7Var.setListener(new ws7(this, (byte) 2));
+                this.a.e(20.0d, 0.0d, 1.2f);
+                frameLayout.addView(this.a, f2i.c(-1.0f, -1));
+                ImageView imageView = new ImageView(context);
+                this.b = imageView;
+                imageView.setVisibility(8);
+                this.b.setOnClickListener(new t20((byte) 10));
+                frameLayout.addView(this.b, f2i.d(jq7.z4, 195.0f, 81, 0.0f, 0.0f, 0.0f, 24.0f));
+                this.fragmentView = frameLayout;
+                Utilities.e.b(new fu7(this, (byte) 1));
+                pm.i3(this.f, 500L);
+                return frameLayout;
             }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (rf6.a0) {
-                i = pm.M(imageView != null ? 64.0f : 20.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, ave.h0);
-        }
-        if (this.h) {
-            int M2 = rf6.a0 ? pm.M(76.0f) : zo6.A(76.0f, getMeasuredWidth(), 1);
-            canvas.drawRect(M2, qp8.E(22.0f, getMeasuredHeight(), 2), M2 + 2, pm.M(22.0f) + r0, ave.h0);
+            a.g(i + 10, "Go to " + objArr[i][0]);
+            i++;
         }
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Switch");
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a.getText());
-        if (this.n) {
-            TextView textView = this.c;
-            if (textView != null && !TextUtils.isEmpty(textView.getText())) {
-                sb.append("\n");
-                sb.append(textView.getText());
+    public final void e0() {
+        hm6 hm6Var = this.c;
+        if (hm6Var == null || this.a == null) {
+            return;
+        }
+        try {
+            boolean z = this.d;
+            HashMap hashMap = (HashMap) hm6Var.e;
+            String str = (String) hashMap.get(z ? "style-dark.json" : "style.json");
+            if (str == null) {
+                str = (String) hashMap.get("style.json");
             }
-        } else {
-            xo xoVar = this.b;
-            if (xoVar != null && !TextUtils.isEmpty(xoVar.getText())) {
-                sb.append("\n");
-                sb.append(xoVar.getText());
+            this.a.setRenderer(new nye(this.c, new qr0(str), pm.p));
+        } catch (Exception e) {
+            xc4.g(e, true);
+            this.e = "style failed: " + e.getMessage();
+        }
+    }
+
+    public final void g0() {
+        Utilities.e.b(new qo7(this, lm6.d(this.currentAccount), (byte) 16));
+    }
+
+    public final void h0() {
+        try {
+            pm.h3(new qo7(this, hm6.C(this.currentAccount), (byte) 15));
+        } catch (Throwable th) {
+            xc4.g(th, true);
+            pm.h3(new gu7(this, th, (byte) 0));
+        }
+    }
+
+    public final void i0() {
+        int size;
+        pm.r(this.f);
+        if (this.a == null) {
+            return;
+        }
+        lm6 d = lm6.d(this.currentAccount);
+        ou7 ou7Var = this.a;
+        Locale locale = Locale.US;
+        String str = this.e;
+        Float valueOf = Float.valueOf(ou7Var.getZoom());
+        Double valueOf2 = Double.valueOf(this.a.getCenterLat());
+        Double valueOf3 = Double.valueOf(this.a.getCenterLon());
+        synchronized (d) {
+            size = d.e.size();
+        }
+        ou7Var.setDebugText(String.format(locale, "%s%nz %.2f  %.5f, %.5f%npacks known %d, api calls %d%nrender %s%nstyle %s", str, valueOf, valueOf2, valueOf3, Integer.valueOf(size), Integer.valueOf(d.f()), this.a.getRenderStats(), this.d ? "night" : "day"));
+        pm.i3(this.f, 1000L);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        pm.r(this.f);
+        ou7 ou7Var = this.a;
+        if (ou7Var != null) {
+            ou7Var.w.shutdownNow();
+            synchronized (ou7Var.h) {
+                ou7Var.h.evictAll();
             }
         }
-        accessibilityNodeInfo.setContentDescription(sb);
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.e.h);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (this.n) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), 0);
-        } else {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(this.r), TLObject.FLAG_30));
-        }
-    }
-
-    public void setAnimationsEnabled(boolean z) {
-        this.s = z;
-    }
-
-    public void setChecked(boolean z) {
-        this.e.c(z, true);
-    }
-
-    public void setDrawLine(boolean z) {
-        this.h = z;
-    }
-
-    public void setMultiline(boolean z) {
-        this.n = z;
-        xo xoVar = this.b;
-        TextView textView = this.c;
-        if (z) {
-            textView.setVisibility(0);
-            xoVar.setVisibility(8);
-            textView.setPadding(0, 0, 0, pm.M(14.0f));
-        } else {
-            textView.setVisibility(8);
-            xoVar.setVisibility(0);
-            xoVar.setPadding(0, 0, 0, 0);
-        }
-    }
-
-    public void setValue(CharSequence charSequence) {
-        if (this.n) {
-            this.c.setText(charSequence);
-        } else {
-            this.b.c(charSequence, true, true);
-        }
-    }
-
-    public int a(int i) {
-        return i;
-    }
-
-    public iu7(Context context) {
-        this(21, 70, null, context, false);
+        super.onFragmentDestroy();
     }
 }

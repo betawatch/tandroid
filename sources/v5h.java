@@ -1,32 +1,19 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class v5h {
-    public final uii a;
-    public final Boolean b;
-    public final tpi c;
+public final class v5h implements vt7 {
+    public static final v5h a = new v5h();
 
-    public /* synthetic */ v5h(qqf qqfVar) {
-        this.a = (uii) qqfVar.b;
-        this.b = (Boolean) qqfVar.c;
-        this.c = (tpi) qqfVar.d;
+    static {
+        zlg.o(zlg.h(vlg.class, zlg.l(zlg.h(vlg.class, new nkg(1)), 2)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (!(obj instanceof v5h)) {
-            return false;
-        }
-        v5h v5hVar = (v5h) obj;
-        return t5i.a(this.a, v5hVar.a) && t5i.a(this.b, v5hVar.b) && t5i.a(null, null) && t5i.a(this.c, v5hVar.c);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+        throw null;
     }
 }

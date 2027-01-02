@@ -5,30 +5,33 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class n4d extends a2d {
-    public c2c call;
-    public ArrayList<xyb> participants;
-    public int version;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class n4d extends e2d {
+    public ArrayList<byte[]> blocks;
+    public j0c call;
+    public int next_offset;
+    public int sub_chain_id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateGroupCallParticipants";
+        return "updateGroupCallChainBlocks";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.call = c2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.participants = Vector.deserialize(inputSerializedData, new zgc((byte) 22), z);
-        this.version = inputSerializedData.readInt32(z);
+        this.call = j0c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.sub_chain_id = inputSerializedData.readInt32(z);
+        this.blocks = Vector.deserializeByteArray(inputSerializedData, z);
+        this.next_offset = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-219423922);
+        outputSerializedData.writeInt32(-1535694705);
         this.call.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.participants);
-        outputSerializedData.writeInt32(this.version);
+        outputSerializedData.writeInt32(this.sub_chain_id);
+        Vector.serializeByteArray(outputSerializedData, this.blocks);
+        outputSerializedData.writeInt32(this.next_offset);
     }
 }

@@ -1,42 +1,57 @@
 // default package
 
-import java.nio.ByteBuffer;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class mra extends p3 {
-    public static final /* synthetic */ lh3 f;
-    public static final /* synthetic */ lh3 h;
-    public float e;
+public final class mra implements u21 {
+    public final int[] a = new int[2];
+    public final /* synthetic */ ey0 b;
+    public final /* synthetic */ bta c;
 
-    static {
-        ma4 ma4Var = new ma4(mra.class, "SoundMediaHeaderBox.java");
-        f = ma4Var.e(ma4Var.d("getBalance", "com.coremedia.iso.boxes.SoundMediaHeaderBox", "", "", "float"));
-        h = ma4Var.e(ma4Var.d("toString", "com.coremedia.iso.boxes.SoundMediaHeaderBox", "", "", "java.lang.String"));
+    public mra(bta btaVar, ey0 ey0Var) {
+        this.c = btaVar;
+        this.b = ey0Var;
     }
 
-    @Override // g2, y1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        this.e = i1i.e(byteBuffer);
-        i1i.f(byteBuffer);
+    @Override // u21
+    public final boolean a() {
+        return true;
     }
 
-    @Override // g2, y1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        l1i.c(byteBuffer, this.e);
-        l1i.d(0, byteBuffer);
+    @Override // u21
+    public final boolean d() {
+        return true;
     }
 
-    public final String toString() {
-        sca b = ma4.b(h, this, this);
-        ng9.a().getClass();
-        ng9.b(b);
-        StringBuilder sb = new StringBuilder("SoundMediaHeaderBox[balance=");
-        vp1.q(ma4.b(f, this, this));
-        sb.append(this.e);
-        sb.append("]");
-        return sb.toString();
+    @Override // u21
+    public final int e(int i) {
+        ey0 ey0Var = this.b;
+        int[] iArr = this.a;
+        ey0Var.getLocationInWindow(iArr);
+        int height = (ey0Var.getHeight() + iArr[1]) - ey0Var.getPaddingBottom();
+        qra qraVar = this.c.S1;
+        qraVar.getLocationInWindow(iArr);
+        return pm.M(4.0f) + (height - ((int) (qraVar.b() + iArr[1])));
+    }
+
+    @Override // u21
+    public final boolean f(int i) {
+        return false;
+    }
+
+    @Override // u21
+    public final int h(int i) {
+        return 0;
+    }
+
+    @Override // u21
+    public final void b(float f) {
+    }
+
+    @Override // u21
+    public final void c(w31 w31Var) {
+    }
+
+    @Override // u21
+    public final void g(w31 w31Var) {
     }
 }

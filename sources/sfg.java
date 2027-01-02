@@ -1,13 +1,11 @@
 // default package
 
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public interface sfg {
-    void Z(int i);
+public abstract class sfg extends ngg {
+    public abstract a94[] f(kfg kfgVar);
 
-    void j(gt2 gt2Var);
+    public abstract boolean g(kfg kfgVar);
 
-    void p0(Bundle bundle);
+    public abstract int h(kfg kfgVar);
 }

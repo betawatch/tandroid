@@ -1,48 +1,27 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.media.VolumeProvider;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gxf implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hxf b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class gxf extends VolumeProvider {
+    public final /* synthetic */ zy3 a;
 
-    public /* synthetic */ gxf(hxf hxfVar, byte b) {
-        this.a = b;
-        this.b = hxfVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gxf(zy3 zy3Var, int i, int i2, int i3, String str) {
+        super(i, i2, i3, str);
+        this.a = zy3Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        byte b2 = 2;
-        hxf hxfVar = this.b;
-        switch (b) {
-            case 0:
-                hxfVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hxfVar.k.invalidate();
-                if (hxfVar.n > 1.0f && hxfVar.r == null) {
-                    ValueAnimator ofInt = ValueAnimator.ofInt(pm.M(12.0f), 0);
-                    hxfVar.r = ofInt;
-                    ofInt.addUpdateListener(new gxf(hxfVar, b2));
-                    hxfVar.r.setDuration(350 - valueAnimator.getCurrentPlayTime());
-                    hxfVar.r.start();
-                    break;
-                }
-                break;
-            case 1:
-                hxfVar.m = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                hxfVar.k.invalidate();
-                break;
-            default:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                if (hxfVar.i <= hxfVar.o / 2) {
-                    intValue = -intValue;
-                }
-                hxfVar.p = intValue;
-                hxfVar.k.invalidate();
-                break;
-        }
+    @Override // android.media.VolumeProvider
+    public final void onAdjustVolume(int i) {
+        zy3 zy3Var = this.a;
+        ((x25) ((qg2) zy3Var.f).d).a.post(new v25(zy3Var, i, (byte) 1));
+    }
+
+    @Override // android.media.VolumeProvider
+    public final void onSetVolumeTo(int i) {
+        zy3 zy3Var = this.a;
+        ((x25) ((qg2) zy3Var.f).d).a.post(new v25(zy3Var, i, (byte) 0));
     }
 }

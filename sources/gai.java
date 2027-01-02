@@ -1,23 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public interface gai {
-    boolean a(Object obj);
+public abstract class gai {
+    public static final zy9 a(Object obj) {
+        if (obj != eo3.e) {
+            return (zy9) obj;
+        }
+        fce.b("Does not contain segment");
+        return null;
+    }
 
-    void b(Object obj);
-
-    void c(Object obj, byte[] bArr, int i, int i2, kog kogVar);
-
-    boolean d(w0i w0iVar, w0i w0iVar2);
-
-    void e(Object obj, kig kigVar);
-
-    void f(w0i w0iVar, w0i w0iVar2);
-
-    int g(w0i w0iVar);
-
-    Object zza();
-
-    int zzb(Object obj);
+    public static final boolean b(Object obj) {
+        return obj == eo3.e;
+    }
 }

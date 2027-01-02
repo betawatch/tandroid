@@ -1,72 +1,157 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
+import android.content.ActivityNotFoundException;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.m;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s58 implements View.OnTouchListener {
+public final class s58 extends WebViewClient {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ x68 b;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ m c;
 
-    public /* synthetic */ s58(x68 x68Var, byte b) {
+    public /* synthetic */ s58(m mVar, Context context, byte b) {
         this.a = b;
-        this.b = x68Var;
+        this.c = mVar;
+        this.b = context;
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
+    @Override // android.webkit.WebViewClient
+    public final void onPageFinished(WebView webView, String str) {
         byte b = this.a;
-        byte b2 = 2;
-        byte b3 = 3;
-        x68 x68Var = this.b;
+        m mVar = this.c;
         switch (b) {
             case 0:
-                if (x68Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        sy2 sy2Var = new sy2(null, false);
-                        sy2Var.r = new jk6(x68Var, view, (byte) 19);
-                        x68Var.presentFragment(sy2Var);
-                    }
-                    break;
-                }
+                super.onPageFinished(webView, str);
+                mVar.D0 = false;
+                mVar.V0(true, false);
+                mVar.Y0();
                 break;
-            case 1:
-                if (x68Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(x68Var.getParentActivity());
-                        String M0 = rf6.M0(2131746998, null);
+            default:
+                super.onPageFinished(webView, str);
+                mVar.D0 = false;
+                mVar.V0(true, false);
+                mVar.Y0();
+                break;
+        }
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
+        byte b = this.a;
+        m mVar = this.c;
+        switch (b) {
+            case 0:
+                try {
+                    if (pm.O1(mVar.getParentActivity())) {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, mVar.c1, mVar.getParentActivity());
                         bf bfVar = alertDialog$Builder.a;
-                        bfVar.V = M0;
-                        alertDialog$Builder.e(new CharSequence[]{rf6.M0(2131747040, null), rf6.M0(2131747101, null)}, new n40(x68Var, b3));
-                        alertDialog$Builder.j(rf6.M0(2131752532, null), null);
-                        x68Var.showDialog(bfVar);
+                        bfVar.V = md6.M0(2131752027, null);
+                        bfVar.X = pm.S2(md6.M0(2131752028, null), -1, 0, new xp7(this, (byte) 18), null);
+                        alertDialog$Builder.j(md6.M0(2131747363, null), null);
+                        alertDialog$Builder.o();
+                        break;
                     }
-                    break;
-                }
-                break;
-            case 2:
-                if (x68Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        sy2 sy2Var2 = new sy2(null, false);
-                        sy2Var2.r = new u58(x68Var, b2);
-                        x68Var.presentFragment(sy2Var2);
-                    }
-                    break;
+                } catch (Exception e) {
+                    xc4.g(e, true);
+                    return false;
                 }
                 break;
             default:
-                if (x68Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        sy2 sy2Var3 = new sy2(null, false);
-                        sy2Var3.r = new u58(x68Var, b3);
-                        x68Var.presentFragment(sy2Var3);
+                try {
+                    if (pm.O1(mVar.getParentActivity())) {
+                        AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, mVar.c1, mVar.getParentActivity());
+                        bf bfVar2 = alertDialog$Builder2.a;
+                        bfVar2.V = md6.M0(2131752027, null);
+                        bfVar2.X = pm.S2(md6.M0(2131752028, null), -1, 0, new xp7(this, (byte) 20), null);
+                        alertDialog$Builder2.j(md6.M0(2131747363, null), null);
+                        alertDialog$Builder2.o();
+                        break;
                     }
-                    break;
+                } catch (Exception e2) {
+                    xc4.g(e2, true);
+                    return false;
                 }
                 break;
         }
-        return true;
+        return false;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x0081, code lost:
+    
+        r8 = super.shouldOverrideUrlLoading(r13, r14);
+     */
+    @Override // android.webkit.WebViewClient
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
+        Uri parse;
+        byte b = this.a;
+        Context context = this.b;
+        boolean z = true;
+        m mVar = this.c;
+        switch (b) {
+            case 0:
+                try {
+                    Uri parse2 = Uri.parse(str);
+                    if ("t.me".equals(parse2.getHost())) {
+                        mVar.p0();
+                    } else if (!m.l1.contains(parse2.getScheme())) {
+                        if (m.k1.contains(parse2.getScheme())) {
+                            return false;
+                        }
+                        try {
+                            if (mVar.getParentActivity() != null) {
+                                mVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", parse2), jq7.n3);
+                            }
+                        } catch (ActivityNotFoundException unused) {
+                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
+                            bf bfVar = alertDialog$Builder.a;
+                            bfVar.V = mVar.t0;
+                            bfVar.X = md6.M0(2131746961, null);
+                            alertDialog$Builder.j(md6.M0(2131747363, null), null);
+                            alertDialog$Builder.o();
+                        }
+                    }
+                    return true;
+                } catch (Exception unused2) {
+                    return false;
+                }
+            default:
+                mVar.H = !str.equals(mVar.y);
+                try {
+                    parse = Uri.parse(str);
+                } catch (Exception unused3) {
+                    z = super.shouldOverrideUrlLoading(webView, str);
+                }
+                if ("t.me".equals(parse.getHost())) {
+                    mVar.p0();
+                } else if (!m.l1.contains(parse.getScheme())) {
+                    if (!m.k1.contains(parse.getScheme())) {
+                        try {
+                            if (mVar.getParentActivity() != null) {
+                                mVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", parse), jq7.n3);
+                            }
+                        } catch (ActivityNotFoundException unused4) {
+                            AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(context);
+                            bf bfVar2 = alertDialog$Builder2.a;
+                            bfVar2.V = mVar.t0;
+                            bfVar2.X = md6.M0(2131746961, null);
+                            alertDialog$Builder2.j(md6.M0(2131747363, null), null);
+                            alertDialog$Builder2.o();
+                        }
+                    }
+                    z = super.shouldOverrideUrlLoading(webView, str);
+                }
+                return z;
+        }
     }
 }

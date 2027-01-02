@@ -1,97 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.os.Handler;
-import android.os.Looper;
-import android.view.TextureView;
-import android.view.View;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class jue extends TextureView {
-    public static Boolean f;
-    public hue a;
-    public final cp b;
-    public final ArrayList c;
-    public Runnable d;
-    public boolean e;
+public final /* synthetic */ class jue implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lue b;
+    public final /* synthetic */ kue c;
 
-    public jue(Context context, Runnable runnable) {
-        super(context);
-        this.b = new cp(this, (byte) 1);
-        this.c = new ArrayList();
-        this.d = runnable;
-        setOpaque(false);
-        setSurfaceTextureListener(new nv5(this, (byte) 6));
+    public /* synthetic */ jue(lue lueVar, kue kueVar, byte b) {
+        this.a = b;
+        this.b = lueVar;
+        this.c = kueVar;
     }
 
-    public static void b(Runnable runnable) {
-        if (runnable == null) {
-            return;
-        }
-        if (Thread.currentThread() != Looper.getMainLooper().getThread()) {
-            pm.h3(runnable);
-        } else {
-            runnable.run();
-        }
-    }
-
-    public static boolean c() {
-        Boolean bool = f;
-        if (bool == null) {
-            bool = Boolean.valueOf(gg7.g1().getBoolean("nothanos", false));
-            f = bool;
-        }
-        return bool == null || !bool.booleanValue();
-    }
-
-    public final void a(View view) {
-        int i = 0;
-        int i2 = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i2 >= arrayList.size()) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        kue kueVar = this.c;
+        lue lueVar = this.b;
+        switch (b) {
+            case 0:
+                lueVar.a(kueVar);
                 break;
-            }
-            iue iueVar = (iue) arrayList.get(i2);
-            if (iueVar.a == view) {
-                Runnable runnable = iueVar.d;
-                if (runnable != null) {
-                    b(runnable);
-                    iueVar.d = null;
-                }
-                arrayList.remove(i2);
-                i2--;
-                z = true;
-            }
-            i2++;
-        }
-        if (z) {
-            return;
-        }
-        hue hueVar = this.a;
-        ArrayList arrayList2 = hueVar.a0;
-        if (hueVar.b.get()) {
-            Handler handler = hueVar.getHandler();
-            if (handler != null) {
-                handler.sendMessage(handler.obtainMessage(5, view));
-                return;
-            }
-            while (i < arrayList2.size()) {
-                gue gueVar = (gue) arrayList2.get(i);
-                if (gueVar.a.contains(view)) {
-                    Runnable runnable2 = gueVar.f;
-                    if (runnable2 != null) {
-                        b(runnable2);
-                        gueVar.f = null;
-                    }
-                    arrayList2.remove(i);
-                    i--;
-                }
-                i++;
-            }
+            case 1:
+                lueVar.a(kueVar);
+                break;
+            default:
+                lueVar.a(kueVar);
+                break;
         }
     }
 }

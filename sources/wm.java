@@ -11,9 +11,8 @@ import org.telegram.SQLite.SQLiteException;
 import org.telegram.SQLite.SQLitePreparedStatement;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class wm implements Runnable {
     public final /* synthetic */ byte a;
@@ -43,7 +42,7 @@ public final /* synthetic */ class wm implements Runnable {
         switch (b) {
             case 0:
                 int i = anVar.e;
-                wi7 c0 = wi7.c0(i);
+                hg7 c0 = hg7.c0(i);
                 SQLiteDatabase sQLiteDatabase = c0.b;
                 if (sQLiteDatabase != null) {
                     try {
@@ -55,13 +54,13 @@ public final /* synthetic */ class wm implements Runnable {
                         while (queryFinalized.next()) {
                             NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
                             try {
-                                TLRPC.Document TLdeserialize = TLRPC.Document.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(true), true);
+                                dsb TLdeserialize = dsb.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(true), true);
                                 if (TLdeserialize != null && TLdeserialize.id != 0) {
                                     arrayList2.add(TLdeserialize);
                                     hashSet.remove(Long.valueOf(TLdeserialize.id));
                                 }
                             } catch (Exception e) {
-                                qe4.g(e, true);
+                                xc4.g(e, true);
                             }
                             if (byteBufferValue != null) {
                                 byteBufferValue.reuse();
@@ -71,12 +70,12 @@ public final /* synthetic */ class wm implements Runnable {
                             anVar.d(arrayList2);
                             if (!hashSet.isEmpty()) {
                                 ArrayList<Long> arrayList3 = new ArrayList<>(hashSet);
-                                s9e s9eVar = new s9e();
-                                s9eVar.document_id = arrayList3;
-                                ConnectionsManager.getInstance(i).sendRequest(s9eVar, new ym(anVar, arrayList3, objArr2 == true ? 1 : 0));
+                                x9e x9eVar = new x9e();
+                                x9eVar.document_id = arrayList3;
+                                ConnectionsManager.getInstance(i).sendRequest(x9eVar, new ym(anVar, arrayList3, objArr2 == true ? 1 : 0));
                             }
                         } else {
-                            ws7.f(i).d(new xm(anVar, arrayList2, hashSet, objArr == true ? 1 : 0));
+                            jq7.f(i).d(new xm(anVar, arrayList2, hashSet, objArr == true ? 1 : 0));
                         }
                         queryFinalized.dispose();
                         break;
@@ -88,20 +87,20 @@ public final /* synthetic */ class wm implements Runnable {
                 break;
             default:
                 try {
-                    SQLitePreparedStatement executeFast = wi7.c0(anVar.e).b.executeFast("REPLACE INTO animated_emoji VALUES(?, ?)");
+                    SQLitePreparedStatement executeFast = hg7.c0(anVar.e).b.executeFast("REPLACE INTO animated_emoji VALUES(?, ?)");
                     for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                        if (arrayList.get(i2) instanceof TLRPC.Document) {
-                            TLRPC.Document document = (TLRPC.Document) arrayList.get(i2);
+                        if (arrayList.get(i2) instanceof dsb) {
+                            dsb dsbVar = (dsb) arrayList.get(i2);
                             NativeByteBuffer nativeByteBuffer2 = null;
                             try {
-                                nativeByteBuffer = new NativeByteBuffer(document.getObjectSize());
+                                nativeByteBuffer = new NativeByteBuffer(dsbVar.getObjectSize());
                             } catch (Exception e3) {
                                 e = e3;
                             }
                             try {
-                                document.serializeToStream(nativeByteBuffer);
+                                dsbVar.serializeToStream(nativeByteBuffer);
                                 executeFast.requery();
-                                executeFast.bindLong(1, document.id);
+                                executeFast.bindLong(1, dsbVar.id);
                                 executeFast.bindByteBuffer(2, nativeByteBuffer);
                                 executeFast.step();
                             } catch (Exception e4) {
@@ -120,7 +119,7 @@ public final /* synthetic */ class wm implements Runnable {
                     executeFast.dispose();
                     break;
                 } catch (SQLiteException e5) {
-                    qe4.g(e5, true);
+                    xc4.g(e5, true);
                 }
         }
     }

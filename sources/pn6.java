@@ -1,30 +1,27 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class pn6 {
+    public long a;
+    public int b;
+    public int c;
+    public Object d;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pn6 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zn6 b;
-
-    public /* synthetic */ pn6(zn6 zn6Var, byte b) {
-        this.a = b;
-        this.b = zn6Var;
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, jxb jxbVar) {
-        byte b = this.a;
-        zn6 zn6Var = this.b;
-        switch (b) {
-            case 0:
-                pm.h3(new mj6((Object) zn6Var, (Object) jxbVar, (byte) 12));
-                break;
-            default:
-                pm.h3(new on6(zn6Var, jxbVar, tLObject, (byte) 1));
-                break;
+    public final long a() {
+        int i;
+        long j = this.a;
+        if (j == -1 || j == 0) {
+            return -9223372036854775807L;
         }
+        bj7 bj7Var = (bj7) this.d;
+        long j2 = j * bj7Var.g;
+        if (this.b != -1 && (i = this.c) != -1) {
+            j2 -= r5 + i;
+        }
+        if (j2 > 0) {
+            return ojf.e0(bj7Var.d, j2 - 1);
+        }
+        return -9223372036854775807L;
     }
 }

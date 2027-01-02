@@ -1,76 +1,44 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class erd extends TLObject {
-    public long execution_allowance;
-    public int expires_at;
-    public long fine;
-    private int flags;
-    public long forward_amount;
-    public grd gasless_message;
-    public grd message;
-    public String offer_address;
-    public long offer_id;
-    public long rent_budget;
-
-    public static erd a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (erd) TLObject.TLdeserialize("payments.starGiftOnchainOfferTx", -27885105 != i ? null : new erd(), inputSerializedData, i, z);
-    }
+    public ArrayList<jlb> chats;
+    public cwc gift;
+    public bxc state;
+    public int timeout;
+    public fxc user_state;
+    public ArrayList<w8d> users;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "payments.starGiftOnchainOfferTx";
+        return "payments.starGiftAuctionState";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.offer_id = inputSerializedData.readInt64(z);
-        this.offer_address = inputSerializedData.readString(z);
-        this.expires_at = inputSerializedData.readInt32(z);
-        this.message = grd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.gasless_message = grd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.rent_budget = inputSerializedData.readInt64(z);
-            this.execution_allowance = inputSerializedData.readInt64(z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.forward_amount = inputSerializedData.readInt64(z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.fine = inputSerializedData.readInt64(z);
-        }
+        this.gift = cwc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.state = bxc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.user_state = fxc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.timeout = inputSerializedData.readInt32(z);
+        this.users = Vector.deserialize(inputSerializedData, new fce((byte) 20), z);
+        this.chats = Vector.deserialize(inputSerializedData, new j0d((byte) 8), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-27885105);
-        int flag = TLObject.setFlag(this.flags, 8, this.gasless_message != null);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.offer_id);
-        outputSerializedData.writeString(this.offer_address);
-        outputSerializedData.writeInt32(this.expires_at);
-        this.message.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.gasless_message.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt64(this.rent_budget);
-            outputSerializedData.writeInt64(this.execution_allowance);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt64(this.forward_amount);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeInt64(this.fine);
-        }
+        outputSerializedData.writeInt32(1798960364);
+        this.gift.serializeToStream(outputSerializedData);
+        this.state.serializeToStream(outputSerializedData);
+        this.user_state.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.timeout);
+        Vector.serialize(outputSerializedData, this.users);
+        Vector.serialize(outputSerializedData, this.chats);
     }
 }

@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class r70 implements lw7 {
+public final class r70 implements vt7 {
     public static final r70 a = new r70();
-    public static final hd4 b = hd4.c("files");
-    public static final hd4 c = hd4.c("orgId");
+    public static final ob4 b = ob4.c("filename");
+    public static final ob4 c = ob4.c("contents");
 
-    @Override // u44
+    @Override // c34
     public final void a(Object obj, Object obj2) {
-        mz2 mz2Var = (mz2) obj;
-        mw7 mw7Var = (mw7) obj2;
-        mw7Var.a(b, ((fa0) mz2Var).a);
-        mw7Var.a(c, ((fa0) mz2Var).b);
+        ly2 ly2Var = (ly2) obj;
+        wt7 wt7Var = (wt7) obj2;
+        wt7Var.a(b, ((fa0) ly2Var).a);
+        wt7Var.a(c, ((fa0) ly2Var).b);
     }
 }

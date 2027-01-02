@@ -1,51 +1,76 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.ContentResolver;
+import android.net.Uri;
+import android.util.Log;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class at2 extends d8g {
-    public final /* synthetic */ byte b;
+public final class at2 implements tlg {
+    public String a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ at2(String str, x7g x7gVar, int i, byte b) {
-        super(str, x7gVar, i);
-        this.b = b;
+    public /* synthetic */ at2(String str) {
+        this.a = str;
     }
 
-    @Override // d8g
-    public final void a() {
-        byte b = this.b;
-        x7g x7gVar = this.a;
-        switch (b) {
-            case 0:
-                try {
-                    x7gVar.b();
-                    break;
-                } catch (y7g e) {
-                    gk4 gk4Var = x7gVar.d;
-                    gk4Var.g(e);
-                    ArrayList arrayList = (ArrayList) gk4Var.v();
-                    int size = arrayList.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        u85 u85Var = (u85) obj;
-                        try {
-                            try {
-                                pm.h3(new jt6((Object) u85Var.c, gk4Var.c, u85Var.a, (Object) "connect error: ".concat(v85.b(e)), (byte) 25));
-                            } catch (Throwable unused) {
-                            }
-                        } catch (Throwable unused2) {
-                            u85Var.getClass();
-                        }
-                    }
-                    return;
-                }
-            default:
-                x7gVar.d();
-                break;
+    public static at2 a(r18 r18Var) {
+        String str;
+        r18Var.O(2);
+        int A = r18Var.A();
+        int i = A >> 1;
+        int A2 = ((A & 1) << 5) | ((r18Var.A() >> 3) & 31);
+        if (i == 4 || i == 5 || i == 7 || i == 8) {
+            str = "dvhe";
+        } else if (i == 9) {
+            str = "dvav";
+        } else {
+            if (i != 10) {
+                return null;
+            }
+            str = "dav1";
         }
+        StringBuilder sb = new StringBuilder(str);
+        sb.append(i < 10 ? ".0" : ".");
+        sb.append(i);
+        sb.append(A2 < 10 ? ".0" : ".");
+        sb.append(A2);
+        return new at2(sb.toString());
+    }
+
+    @Override // tlg
+    public final Object zzp() {
+        Object obj;
+        boolean z;
+        String str = this.a;
+        ContentResolver contentResolver = sjg.g.getContentResolver();
+        Uri uri = oui.a;
+        synchronized (oui.class) {
+            oui.c(contentResolver);
+            obj = oui.k;
+        }
+        HashMap hashMap = oui.g;
+        Boolean bool = Boolean.FALSE;
+        Boolean bool2 = (Boolean) oui.a(hashMap, str, bool);
+        if (bool2 != null) {
+            z = bool2.booleanValue();
+        } else {
+            String b = oui.b(contentResolver, str);
+            boolean z2 = false;
+            if (b != null && !b.equals("")) {
+                if (oui.c.matcher(b).matches()) {
+                    bool = Boolean.TRUE;
+                    z2 = true;
+                } else if (!oui.d.matcher(b).matches()) {
+                    Log.w("Gservices", b50.j("attempt to read gservices key ", str, " (value \"", b, "\") as boolean"));
+                }
+                oui.e(obj, hashMap, str, bool);
+                z = z2;
+            }
+            bool = bool2;
+            oui.e(obj, hashMap, str, bool);
+            z = z2;
+        }
+        return Boolean.valueOf(z);
     }
 }

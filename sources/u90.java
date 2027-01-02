@@ -1,42 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class u90 {
-    public final int a;
-    public final long b;
+import java.util.ArrayList;
 
-    public u90(int i, long j) {
-        if (i == 0) {
-            scg.i("Null status");
-            throw null;
-        }
-        this.a = i;
-        this.b = j;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class u90 extends ti0 {
+    public final ArrayList a;
+
+    public u90(ArrayList arrayList) {
+        this.a = arrayList;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof u90)) {
+        if (!(obj instanceof ti0)) {
             return false;
         }
-        u90 u90Var = (u90) obj;
-        return qp8.c(this.a, u90Var.a) && this.b == u90Var.b;
+        return this.a.equals(((u90) ((ti0) obj)).a);
     }
 
     public final int hashCode() {
-        int F = (qp8.F(this.a) ^ 1000003) * 1000003;
-        long j = this.b;
-        return F ^ ((int) ((j >>> 32) ^ j));
+        return 1000003 ^ this.a.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("BackendResponse{status=");
-        int i = this.a;
-        sb.append(i != 1 ? i != 2 ? i != 3 ? i != 4 ? "null" : "INVALID_PAYLOAD" : "FATAL_ERROR" : "TRANSIENT_ERROR" : "OK");
-        sb.append(", nextRequestWaitMillis=");
-        return zo6.r(sb, this.b, "}");
+        return "BatchedLogRequest{logRequests=" + this.a + "}";
     }
 }

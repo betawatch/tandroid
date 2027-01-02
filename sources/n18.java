@@ -1,15 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public interface n18 {
-    void D();
-
-    void a();
-
-    void b();
-
-    void c(int i);
-
-    void t();
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class n18 extends zl0 {
+    @Override // wk6
+    public final void a(fzg fzgVar) {
+        fzgVar.n(this);
+    }
 }

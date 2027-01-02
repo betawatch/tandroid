@@ -5,38 +5,40 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
 public final class gce extends TLMethod {
-    public String emoticon;
-    public long hash;
+    public ArrayList<ihc> filters = new ArrayList<>();
+    public int flags;
+    public r2c peer;
+    public r2c saved_peer_id;
+    public int top_msg_id;
 
-    /* JADX WARN: Multi-variable type inference failed */
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        mpd mpdVar;
-        if (i == -244016606) {
-            mpdVar = new mpd();
-        } else if (i != 816245886) {
-            mpdVar = null;
-        } else {
-            lpd lpdVar = new lpd();
-            lpdVar.stickers = new ArrayList<>();
-            mpdVar = lpdVar;
-        }
-        return (kpd) TLObject.TLdeserialize("messages.Stickers", mpdVar, inputSerializedData, i, z);
+        return Vector.TLDeserialize(inputSerializedData, i, z, new fce((byte) 0));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.getStickers";
+        return "messages.getSearchCounters";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-710552671);
-        outputSerializedData.writeString(this.emoticon);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(465367808);
+        int flag = TLObject.setFlag(this.flags, 4, this.saved_peer_id != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.saved_peer_id.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.top_msg_id);
+        }
+        Vector.serialize(outputSerializedData, this.filters);
     }
 }

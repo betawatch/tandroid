@@ -1,45 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class krg {
-    public static final byte[] a = {0, 0, 0, 0, 16, 0, Byte.MIN_VALUE, 0, 0, -86, 0, 56, -101, 113};
-    public static final byte[] b = {0, 0, 33, 7, -45, 17, -122, 68, -56, -63, -54, 0, 0, 0};
+import java.util.Iterator;
+import java.util.Map;
 
-    public static boolean a(ec3 ec3Var) {
-        h48 h48Var = new h48(8);
-        int i = n5g.a(ec3Var, h48Var).a;
-        if (i != 1380533830 && i != 1380333108) {
-            return false;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class krg extends iog {
+    public final transient rkg h;
+    public final transient Object[] n;
+    public final transient boolean r;
+
+    public krg(rkg rkgVar, Object[] objArr) {
+        super((byte) 0);
+        this.h = rkgVar;
+        this.n = objArr;
+        this.r = true;
+    }
+
+    @Override // kmg
+    public final int c(Object[] objArr) {
+        nng nngVar = this.f;
+        if (nngVar == null) {
+            nngVar = new frg(this);
+            this.f = nngVar;
         }
-        ec3Var.f(h48Var.a, 0, 4, false);
-        h48Var.N(0);
-        int m = h48Var.m();
-        if (m == 1463899717) {
-            return true;
+        return nngVar.c(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
         }
-        log.d("WavHeaderReader", "Unsupported form type: " + m);
         return false;
     }
 
-    public static n5g b(int i, ec3 ec3Var, h48 h48Var) {
-        n5g a2 = n5g.a(ec3Var, h48Var);
-        while (true) {
-            int i2 = a2.a;
-            if (i2 == i) {
-                return a2;
-            }
-            qp8.q(i2, "Ignoring unknown WAV chunk: ", "WavHeaderReader");
-            long j = a2.b;
-            long j2 = 8 + j;
-            if (j % 2 != 0) {
-                j2 = 9 + j;
-            }
-            if (j2 > 2147483647L) {
-                throw k48.d("Chunk is too large (~2GB+) to skip; id: " + i2);
-            }
-            ec3Var.j((int) j2, false);
-            a2 = n5g.a(ec3Var, h48Var);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        nng nngVar = this.f;
+        if (nngVar == null) {
+            nngVar = new frg(this);
+            this.f = nngVar;
         }
+        return nngVar.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

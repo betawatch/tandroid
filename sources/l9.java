@@ -9,56 +9,55 @@ import android.widget.FrameLayout;
 import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class l9 extends FrameLayout implements tue {
-    public final k61 a;
+public final class l9 extends FrameLayout implements xue {
+    public final e61 a;
     public final xo b;
     public final xo c;
-    public final ny4 d;
+    public final tw4 d;
     public final Paint e;
-    public final jy2 f;
-    public final fn2 h;
-    public final fn2[] n;
+    public final jx2 f;
+    public final jm2 h;
+    public final jm2[] n;
 
-    public l9(Context context, ny4 ny4Var) {
+    public l9(Context context, tw4 tw4Var) {
         super(context);
         Paint paint = new Paint(1);
         this.e = paint;
-        this.f = new jy2(new l0(this, (byte) 3));
-        this.h = new fn2(R.drawable.filled_gift_sell_24, 0);
-        this.n = new fn2[1];
-        this.d = ny4Var;
+        this.f = new jx2(new l0(this, (byte) 3));
+        this.h = new jm2(R.drawable.filled_gift_sell_24, 0);
+        this.n = new jm2[1];
+        this.d = tw4Var;
         setPadding(pm.M(14.0f), pm.M(9.0f), pm.M(14.0f), pm.M(9.0f));
         paint.setShadowLayer(pm.M(1.0f), 0.0f, 0.0f, TLObject.FLAG_29);
-        paint.setColor(ave.v0(null, ave.X5, false));
-        k61 k61Var = new k61(null, context, true);
-        this.a = k61Var;
-        wo woVar = k61Var.d;
+        paint.setColor(eve.v0(null, eve.X5, false));
+        e61 e61Var = new e61(null, context, true);
+        this.a = e61Var;
+        wo woVar = e61Var.d;
         woVar.E = false;
         woVar.F = true;
         woVar.G = true;
         woVar.H = true;
         woVar.I = false;
-        d79 d79Var = new d79(context);
+        p39 p39Var = new p39(context);
         xo xoVar = new xo(context, false, false, false);
         this.b = xoVar;
         xoVar.setTextSize(pm.M(14.0f));
         xoVar.setTypeface(pm.o());
-        bwe.U(xoVar, ave.A6, null);
+        fwe.U(xoVar, eve.A6, null);
         xo xoVar2 = new xo(context, false, false, false);
         this.c = xoVar2;
         xoVar2.setTextSize(pm.M(12.0f));
-        TLRPC.Document document = ny4Var.d.sticker;
-        if (document != null) {
-            d79Var.g(44, 44, document);
+        dsb dsbVar = tw4Var.d.sticker;
+        if (dsbVar != null) {
+            p39Var.g(44, 44, dsbVar);
         }
-        addView(xoVar, g2i.d(-1, 18.0f, 51, 64.0f, 15.0f, 15.0f, 0.0f));
-        addView(xoVar2, g2i.d(-1, 17.0f, 51, 64.0f, 34.0f, 15.0f, 0.0f));
-        addView(d79Var, g2i.d(44, 44.0f, 51, 14.0f, 11.0f, 0.0f, 0.0f));
-        addView(k61Var, g2i.d(-1, 44.0f, 80, 15.0f, 0.0f, 15.0f, 15.0f));
+        addView(xoVar, f2i.d(-1, 18.0f, 51, 64.0f, 15.0f, 15.0f, 0.0f));
+        addView(xoVar2, f2i.d(-1, 17.0f, 51, 64.0f, 34.0f, 15.0f, 0.0f));
+        addView(p39Var, f2i.d(44, 44.0f, 51, 14.0f, 11.0f, 0.0f, 0.0f));
+        addView(e61Var, f2i.d(-1, 44.0f, 80, 15.0f, 0.0f, 15.0f, 15.0f));
         b(false);
     }
 
@@ -67,27 +66,27 @@ public final class l9 extends FrameLayout implements tue {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("*");
         spannableStringBuilder.setSpan(this.h, 0, spannableStringBuilder.length(), 33);
         spannableStringBuilder.append((CharSequence) "  ");
-        spannableStringBuilder.append((CharSequence) rf6.M0(2131750295, null));
+        spannableStringBuilder.append((CharSequence) md6.M0(2131750295, null));
         spannableStringBuilder.append((CharSequence) "  ");
         spannableStringBuilder.append((CharSequence) i0);
         this.a.i(spannableStringBuilder, z, true);
     }
 
     public final void b(boolean z) {
-        ny4 ny4Var = this.d;
-        if (ny4Var.f != null) {
-            this.b.c(rf6.a0(null, null, 2131750294, rf6.E(r1.current_round, ','), rf6.E(ny4Var.f.total_rounds, ',')), z, true);
+        tw4 tw4Var = this.d;
+        if (tw4Var.f != null) {
+            this.b.c(md6.a0(null, null, 2131750294, md6.E(r1.current_round, ','), md6.E(tw4Var.f.total_rounds, ',')), z, true);
         }
-        String concat = "⭐️".concat(rf6.E(ny4Var.e.bid_amount, ','));
-        int d = ny4Var.d();
-        fn2[] fn2VarArr = this.n;
+        String concat = "⭐️".concat(md6.E(tw4Var.e.bid_amount, ','));
+        int d = tw4Var.d();
+        jm2[] jm2VarArr = this.n;
         xo xoVar = this.c;
         if (d == 2 || d == 3) {
-            xoVar.c(n2b.j1(false, pm.X2(rf6.a0(null, null, 2131750296, concat)), 0.66f, fn2VarArr), z, true);
-            bwe.U(xoVar, ave.k7, null);
+            xoVar.c(oxa.j1(false, pm.X2(md6.a0(null, null, 2131750296, concat)), 0.66f, jm2VarArr), z, true);
+            fwe.U(xoVar, eve.k7, null);
         } else {
-            xoVar.c(n2b.j1(false, pm.X2(rf6.a0(null, null, 2131750297, concat, Integer.valueOf(ny4Var.i))), 0.66f, fn2VarArr), z, true);
-            bwe.U(xoVar, ave.A6, null);
+            xoVar.c(oxa.j1(false, pm.X2(md6.a0(null, null, 2131750297, concat, Integer.valueOf(tw4Var.i))), 0.66f, jm2VarArr), z, true);
+            fwe.U(xoVar, eve.A6, null);
         }
     }
 
@@ -108,17 +107,17 @@ public final class l9 extends FrameLayout implements tue {
         super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(146.0f), TLObject.FLAG_30));
     }
 
-    @Override // tue
+    @Override // xue
     public final void updateColors() {
         try {
-            this.e.setColor(ave.v0(null, ave.X5, false));
+            this.e.setColor(eve.v0(null, eve.X5, false));
             invalidate();
         } catch (Exception e) {
-            qe4.g(e, true);
+            xc4.g(e, true);
         }
     }
 
-    @Override // tue
+    @Override // xue
     public final void addColorKeys(HashSet hashSet) {
     }
 }

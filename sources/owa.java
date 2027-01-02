@@ -1,82 +1,64 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class owa implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ axa b;
+public final class owa extends LinearLayout {
+    private final Path a;
+    public final /* synthetic */ Matrix b;
+    public final /* synthetic */ RadialGradient c;
+    public final /* synthetic */ Paint d;
+    public final /* synthetic */ cn e;
 
-    public /* synthetic */ owa(axa axaVar, byte b) {
-        this.a = b;
-        this.b = axaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public owa(Context context, Matrix matrix, RadialGradient radialGradient, Paint paint, cn cnVar) {
+        super(context);
+        this.b = matrix;
+        this.c = radialGradient;
+        this.d = paint;
+        this.e = cnVar;
+        this.a = new Path();
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        ywa ywaVar;
-        byte b = this.a;
-        axa axaVar = this.b;
-        switch (b) {
-            case 0:
-                if (axaVar.T.getAlpha() >= 1.0f) {
-                    axaVar.k0.run();
-                    break;
-                }
-                break;
-            case 1:
-                if (axaVar.T.getAlpha() >= 1.0f) {
-                    axaVar.k0.run();
-                    break;
-                }
-                break;
-            case 2:
-                axaVar.c((qwa) view);
-                break;
-            case 3:
-                axaVar.c((qwa) view);
-                break;
-            default:
-                ywa ywaVar2 = (ywa) view;
-                if (!ywaVar2.n) {
-                    fwc fwcVar = ywaVar2.r;
-                    if (fwcVar == null) {
-                        fwcVar = null;
-                    }
-                    boolean z = true;
-                    if (fwcVar != null && !ywaVar2.s) {
-                        ywaVar2.a(null, true);
-                        axaVar.e(true);
-                        break;
-                    } else {
-                        int i = 0;
-                        while (true) {
-                            ywa[] ywaVarArr = axaVar.n;
-                            if (i < ywaVarArr.length && (ywaVar = ywaVarArr[i]) != view) {
-                                if (ywaVar != null) {
-                                    fwc fwcVar2 = ywaVar.r;
-                                    if (fwcVar2 == null) {
-                                        fwcVar2 = null;
-                                    }
-                                    if (fwcVar2 != null) {
-                                        z = false;
-                                    }
-                                }
-                                i++;
-                            }
-                        }
-                        axaVar.j0.a(new li9(axaVar, ywaVar2, (byte) 17), Boolean.valueOf(z));
-                        break;
-                    }
-                } else {
-                    Runnable runnable = axaVar.l0;
-                    if (runnable != null) {
-                        runnable.run();
-                        break;
-                    }
-                }
-                break;
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float M = pm.M(10.0f);
+        RectF rectF = pm.P;
+        rectF.set(0.0f, pm.M(2.0f) + 1, getWidth(), getHeight() + M);
+        this.a.rewind();
+        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.a);
+        Matrix matrix = this.b;
+        matrix.reset();
+        matrix.postTranslate(getWidth() / 2.0f, pm.M(100.0f));
+        this.c.setLocalMatrix(matrix);
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.d);
+        canvas.save();
+        canvas.translate(getWidth() / 2.0f, pm.M(100.0f));
+        epa.a(canvas, 0, this.e, getWidth(), pm.M(180.0f), 1.0f, 1.0f);
+        canvas.restore();
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e.a();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.e.b();
     }
 }

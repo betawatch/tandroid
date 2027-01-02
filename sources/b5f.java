@@ -1,95 +1,51 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.text.TextUtils;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class b5f extends FrameLayout implements tue {
-    public final wf0 a;
-    public final TextView b;
-    public fyb c;
-    public boolean d;
+public final class b5f extends FrameLayout implements xue {
+    public boolean a;
+    public vf0 b;
+    public TextView c;
+    public TextView d;
 
-    public b5f(Context context) {
-        super(context);
-        wf0 wf0Var = new wf0(context);
-        this.a = wf0Var;
-        TextView textView = new TextView(context);
-        this.b = textView;
-        of4.x(textView, ave.A6, null, 1, 16.0f);
-        if (rf6.a0) {
-            addView(wf0Var, g2i.d(30, 30.0f, 21, 12.0f, 0.0f, 12.0f, 0.0f));
-            addView(textView, g2i.d(-1, -2.0f, 21, 12.0f, 0.0f, 56.0f, 0.0f));
-        } else {
-            addView(wf0Var, g2i.d(30, 30.0f, 16, 12.0f, 0.0f, 12.0f, 0.0f));
-            addView(textView, g2i.d(-1, -2.0f, 16, 56.0f, 0.0f, 12.0f, 0.0f));
-        }
+    @Override // xue
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(eve.W8));
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
-        if (this.d) {
-            int M = pm.M(56.0f);
-            if (rf6.a0) {
-                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth() - M, getMeasuredHeight() - 1, ave.h0);
-            } else {
-                canvas.drawLine(M, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, ave.h0);
-            }
+        if (this.a) {
+            canvas.drawLine(pm.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, eve.h0);
         }
-    }
-
-    public fyb getTopic() {
-        return this.c;
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(48.0f), TLObject.FLAG_30));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(56.0f), TLObject.FLAG_30));
     }
 
-    public void setTopic(fyb fybVar) {
-        this.c = fybVar;
-        boolean isEmpty = TextUtils.isEmpty(fybVar.searchQuery);
-        String str = fybVar.title;
-        TextView textView = this.b;
-        if (isEmpty) {
-            textView.setText(pm.E2(str));
-        } else {
-            textView.setText(pm.y1(pm.E2(str), fybVar.searchQuery, null));
-        }
-        wf0 wf0Var = this.a;
-        xq4.p(wf0Var, fybVar, false, false, null);
-        if (wf0Var == null || wf0Var.getImageReceiver() == null || !(wf0Var.getImageReceiver().s() instanceof wq4)) {
-            return;
-        }
-        ((wq4) wf0Var.getImageReceiver().s()).a(ave.v0(null, ave.W8, false));
-    }
-
-    @Override // tue
+    @Override // xue
     public final void updateColors() {
-        wf0 wf0Var = this.a;
-        if (wf0Var != null) {
+        vf0 vf0Var = this.b;
+        if (vf0Var != null) {
             try {
-                if (wf0Var.getImageReceiver() == null || !(wf0Var.getImageReceiver().s() instanceof wq4)) {
+                if (vf0Var.getImageReceiver() == null || !(vf0Var.getImageReceiver().s() instanceof cp4)) {
                     return;
                 }
-                ((wq4) wf0Var.getImageReceiver().s()).a(ave.v0(null, ave.W8, false));
-                wf0Var.invalidate();
+                ((cp4) vf0Var.getImageReceiver().s()).a(eve.v0(null, eve.W8, false));
+                vf0Var.invalidate();
             } catch (Exception e) {
-                qe4.g(e, true);
+                xc4.g(e, true);
             }
         }
-    }
-
-    @Override // tue
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

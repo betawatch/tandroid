@@ -1,992 +1,578 @@
 // default package
 
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.text.NoCopySpan;
-import android.text.SpanWatcher;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.TextWatcher;
-import android.util.SparseArray;
-import android.util.SparseIntArray;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.tgnet.ConnectionsManager;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import j$.util.Objects;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public class ate extends mte {
-    public boolean E0;
-    public int r0;
-    public int u0;
-    public l86 z0;
-    public int p0 = -1;
-    public int q0 = -1;
-    public int s0 = -1;
-    public int t0 = -1;
-    public int v0 = -1;
-    public final SparseArray w0 = new SparseArray();
-    public final SparseArray x0 = new SparseArray();
-    public final SparseIntArray y0 = new SparseIntArray();
-    public final ArrayList A0 = new ArrayList();
-    public int B0 = -1;
-    public int C0 = -1;
-    public int D0 = 0;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class ate extends ni0 implements Handler.Callback {
+    public final fh5 N;
+    public final d93 O;
+    public u33 P;
+    public final cla Q;
+    public boolean R;
+    public byte S;
+    public dcb T;
+    public icb U;
+    public jcb V;
+    public jcb W;
+    public int X;
+    public final Handler Y;
+    public final g64 Z;
+    public final nf3 a0;
+    public boolean b0;
+    public boolean c0;
+    public wo4 d0;
+    public long e0;
+    public long f0;
 
-    public ate() {
-        this.Z = true;
-    }
-
-    public static CharSequence X(CharSequence charSequence) {
-        if (charSequence == null) {
-            return "";
-        }
-        if (!(charSequence instanceof Spanned)) {
-            return charSequence.toString();
-        }
-        Spanned spanned = (Spanned) charSequence;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence.toString());
-        for (Object obj : spanned.getSpans(0, spanned.length(), Object.class)) {
-            if (!(obj instanceof TextWatcher) && !(obj instanceof SpanWatcher) && !(obj instanceof NoCopySpan)) {
-                int spanStart = spanned.getSpanStart(obj);
-                int spanEnd = spanned.getSpanEnd(obj);
-                if (spanStart >= 0 && spanEnd >= spanStart && spanStart <= spannableStringBuilder.length()) {
-                    spannableStringBuilder.setSpan(obj, spanStart, Math.min(spanEnd, spannableStringBuilder.length()), spanned.getSpanFlags(obj));
-                }
-            }
-        }
-        return spannableStringBuilder;
-    }
-
-    @Override // mte
-    public void E() {
-        int c0 = c0((zse) this.W);
-        int i = this.E0 ? this.q0 : this.t0;
-        if (c0 == this.p0 && i == this.q0) {
-            this.r0 = this.u;
-        }
-        if (c0 == this.s0 && i == this.t0) {
-            this.u0 = this.v;
-        }
-    }
-
-    @Override // mte
-    public final void K(hte hteVar, hte hteVar2) {
-        zse zseVar = (zse) hteVar;
-        int c0 = c0(zseVar);
-        if (c0 >= 0) {
-            this.s0 = c0;
-            this.p0 = c0;
-            int i = this.v0;
-            this.t0 = i;
-            this.q0 = i;
-            ArrayList arrayList = this.A0;
-            arrayList.clear();
-            zseVar.f(arrayList);
-            int size = arrayList.size();
-            this.y0.put(c0, size);
-            for (int i2 = 0; i2 < size; i2++) {
-                V(c0, i2, (kte) arrayList.get(i2));
-            }
-        }
-    }
-
-    @Override // mte
-    public final void M() {
-        if (w()) {
-            this.E0 = false;
-            int i = this.s0;
-            if (i >= 0) {
-                l86 l86Var = this.z0;
-                zse zseVar = l86Var != null ? (zse) l86Var.m(i) : i < this.F.getChildCount() ? (zse) this.F.getChildAt(this.s0) : null;
-                if (zseVar == null) {
-                    this.W = null;
-                    return;
-                }
-                this.W = zseVar;
-                if (this.p0 != this.s0) {
-                    this.u = 0;
-                } else if (this.q0 != this.t0) {
-                    this.u = 0;
-                } else {
-                    this.u = this.r0;
-                }
-                this.v = this.u0;
-                CharSequence r = r(zseVar, false);
-                if (this.v > r.length()) {
-                    this.v = r.length();
-                }
-                ArrayList arrayList = this.A0;
-                arrayList.clear();
-                ((zse) this.W).f(arrayList);
-                int i2 = this.t0;
-                if (i2 < 0 || i2 >= arrayList.size()) {
-                    return;
-                }
-                this.a = ((kte) arrayList.get(this.t0)).getX();
-                this.b = ((kte) arrayList.get(this.t0)).getY();
-            }
-        }
-    }
-
-    @Override // mte
-    public final void N() {
-        if (w()) {
-            this.E0 = true;
-            int i = this.p0;
-            if (i >= 0) {
-                l86 l86Var = this.z0;
-                zse zseVar = l86Var != null ? (zse) l86Var.m(i) : this.s0 < this.F.getChildCount() ? (zse) this.F.getChildAt(this.p0) : null;
-                if (zseVar == null) {
-                    this.W = null;
-                    return;
-                }
-                this.W = zseVar;
-                if (this.p0 != this.s0) {
-                    this.v = r(zseVar, false).length();
-                } else if (this.q0 != this.t0) {
-                    this.v = r(zseVar, false).length();
-                } else {
-                    this.v = this.u0;
-                }
-                this.u = this.r0;
-                ArrayList arrayList = this.A0;
-                arrayList.clear();
-                ((zse) this.W).f(arrayList);
-                int i2 = this.q0;
-                if (i2 < 0 || i2 >= arrayList.size()) {
-                    return;
-                }
-                this.a = ((kte) arrayList.get(this.q0)).getX();
-                this.b = ((kte) arrayList.get(this.q0)).getY();
-            }
-        }
-    }
-
-    @Override // mte
-    public final boolean O(int i, int i2) {
-        if (this.Z) {
-            if (i2 <= ((zse) this.W).getTop() || i2 >= ((zse) this.W).getBottom()) {
-                int childCount = this.F.getChildCount();
-                int i3 = 0;
-                while (true) {
-                    if (i3 >= childCount) {
-                        break;
-                    }
-                    if (e0(this.F.getChildAt(i3))) {
-                        zse zseVar = (zse) this.F.getChildAt(i3);
-                        if (i2 > zseVar.getTop() && i2 < zseVar.getBottom()) {
-                            int b0 = b0((int) (i - zseVar.getX()), (int) (i2 - zseVar.getY()), zseVar);
-                            if (b0 >= 0) {
-                                f0((zse) this.W, zseVar, b0);
-                                this.W = zseVar;
-                                return true;
-                            }
-                        }
-                    }
-                    i3++;
-                }
-            } else {
-                int i4 = this.E0 ? this.q0 : this.t0;
-                int b02 = b0((int) (i - ((zse) this.W).getX()), (int) (i2 - ((zse) this.W).getY()), (zse) this.W);
-                if (b02 != i4 && b02 >= 0) {
-                    zse zseVar2 = (zse) this.W;
-                    f0(zseVar2, zseVar2, b02);
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public final void V(int i, int i2, kte kteVar) {
-        int i3 = i + (i2 << 16);
-        this.w0.put(i3, X(kteVar.getText()));
-        CharSequence prefix = kteVar.getPrefix();
-        SparseArray sparseArray = this.x0;
-        if (prefix == null) {
-            sparseArray.remove(i3);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ate(g64 g64Var, Looper looper) {
+        super(3);
+        Handler handler;
+        cla claVar = fcb.D;
+        this.Z = g64Var;
+        if (looper == null) {
+            handler = null;
         } else {
-            sparseArray.put(i3, X(prefix));
+            String str = ojf.a;
+            handler = new Handler(looper, this);
         }
+        this.Y = handler;
+        this.Q = claVar;
+        this.N = new fh5((byte) 17);
+        this.O = new d93(1, 0);
+        this.a0 = new nf3((byte) 12, false);
+        this.f0 = -9223372036854775807L;
+        this.e0 = -9223372036854775807L;
     }
 
-    public final void W(int i, String str) {
-        this.w0.put(i, X(str));
-        this.x0.remove(i);
-        SparseIntArray sparseIntArray = this.y0;
-        sparseIntArray.put(i, Math.max(1, sparseIntArray.get(i)));
-    }
-
-    public final void Y(Canvas canvas, zse zseVar, int i) {
-        kte kteVar;
-        int i2;
-        int i3;
-        int i4 = ave.fg;
-        this.o.setColor(ave.u0(i4, this.g0));
-        this.p.setColor(ave.u0(i4, this.g0));
-        int c0 = c0(zseVar);
-        if (c0 >= 0) {
-            ArrayList arrayList = this.A0;
-            arrayList.clear();
-            zseVar.f(arrayList);
-            if (i < 0 || i >= arrayList.size() || (kteVar = (kte) arrayList.get(i)) == null || kteVar.a() == null || kteVar.a().getText() == null) {
+    /* JADX WARN: Code restructure failed: missing block: B:159:0x0282, code lost:
+    
+        if (r7 == (-3)) goto L127;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:22:0x005f, code lost:
+    
+        if (r23 < (r0.e - 1000000)) goto L36;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x007b, code lost:
+    
+        if (A(r11, r0, 0) != (-4)) goto L36;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:26:0x0081, code lost:
+    
+        if (r0.isEndOfStream() == false) goto L35;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:27:0x0083, code lost:
+    
+        r22.b0 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x0086, code lost:
+    
+        r0.d();
+        r5 = r0.c;
+        r5.getClass();
+        r11 = r0.e;
+        r6 = r5.array();
+        r8 = r5.arrayOffset();
+        r5 = r5.limit();
+        r22.N.getClass();
+        r10 = android.os.Parcel.obtain();
+        r10.unmarshall(r6, r8, r5);
+        r10.setDataPosition(0);
+        r5 = r10.readBundle(android.os.Bundle.class.getClassLoader());
+        r10.recycle();
+        r6 = r5.getParcelableArrayList("c");
+        r6.getClass();
+        r10 = new v33(r11, r5.getLong("d"), e41.b(new p41((byte) 1), r6));
+        r0.clear();
+        r9 = r22.P.b(r10, r23);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:32:0x0075, code lost:
+    
+        if (r13 >= (r5 - 1000000)) goto L30;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:33:0x0063, code lost:
+    
+        if (r8 == (-3)) goto L26;
+     */
+    @Override // ni0
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void B(long j, long j2) {
+        boolean z;
+        boolean z2;
+        long j3;
+        d93 d93Var;
+        int A;
+        if (this.H) {
+            long j4 = this.f0;
+            if (j4 != -9223372036854775807L && j >= j4) {
+                Q();
+                this.c0 = true;
+            }
+        }
+        if (this.c0) {
+            return;
+        }
+        wo4 wo4Var = this.d0;
+        wo4Var.getClass();
+        boolean equals = Objects.equals(wo4Var.t, "application/x-media3-cues");
+        Handler handler = this.Y;
+        int i = 5;
+        boolean z3 = false;
+        nf3 nf3Var = this.a0;
+        if (equals) {
+            this.P.getClass();
+            if (!this.b0 && ((A = A(nf3Var, (d93Var = this.O), 5)) != -3 || d93Var.isEndOfStream())) {
+                if (A == -4) {
+                    if (!d93Var.isEndOfStream()) {
+                    }
+                    long j5 = this.L;
+                    long j6 = j - this.w;
+                    if (j5 != -9223372036854775807L) {
+                    }
+                }
+            }
+            long a = this.P.a(this.e0);
+            if (a == Long.MIN_VALUE && this.b0 && !z3) {
+                this.c0 = true;
+            }
+            if (a != Long.MIN_VALUE && a <= j) {
+                z3 = true;
+            }
+            if (z3) {
+                xp5 c = this.P.c(j);
+                long d = this.P.d(j);
+                t33 t33Var = new t33(N(d), c);
+                if (handler != null) {
+                    handler.obtainMessage(1, t33Var).sendToTarget();
+                } else {
+                    P(t33Var);
+                }
+                this.P.e(d);
+            }
+            this.e0 = j;
+            return;
+        }
+        K();
+        this.e0 = j;
+        if (this.W == null) {
+            dcb dcbVar = this.T;
+            dcbVar.getClass();
+            dcbVar.b(j);
+            try {
+                dcb dcbVar2 = this.T;
+                dcbVar2.getClass();
+                this.W = (jcb) dcbVar2.c();
+            } catch (ecb e) {
+                dog.e("TextRenderer", "Subtitle decoding failed. streamFormat=" + this.d0, e);
+                L();
+                Q();
+                dcb dcbVar3 = this.T;
+                dcbVar3.getClass();
+                dcbVar3.release();
+                this.T = null;
+                this.S = (byte) 0;
+                O();
                 return;
             }
-            int i5 = this.u0;
-            int length = kteVar.a().getText().length();
-            if (i5 > length) {
-                i5 = length;
+        }
+        if (this.n == 2) {
+            if (this.V != null) {
+                long M = M();
+                z = false;
+                while (M <= j) {
+                    this.X++;
+                    M = M();
+                    z = true;
+                }
+            } else {
+                z = false;
             }
-            int i6 = this.p0;
-            if (c0 == i6) {
-                int i7 = this.s0;
-                int i8 = this.q0;
-                if (c0 == i7) {
-                    int i9 = this.t0;
-                    if (i8 == i9 && i8 == i) {
-                        g(canvas, kteVar.a(), this.r0, i5, true, true, 0.0f);
-                        return;
+            jcb jcbVar = this.W;
+            if (jcbVar != null) {
+                if (jcbVar.isEndOfStream()) {
+                    if (!z && M() == Long.MAX_VALUE) {
+                        if (this.S == 2) {
+                            Q();
+                            dcb dcbVar4 = this.T;
+                            dcbVar4.getClass();
+                            dcbVar4.release();
+                            this.T = null;
+                            this.S = (byte) 0;
+                            O();
+                        } else {
+                            Q();
+                            this.c0 = true;
+                        }
                     }
-                    if (i == i8) {
-                        g(canvas, kteVar.a(), this.r0, length, true, false, 0.0f);
-                        return;
+                } else if (jcbVar.timeUs <= j) {
+                    jcb jcbVar2 = this.V;
+                    if (jcbVar2 != null) {
+                        jcbVar2.release();
                     }
-                    int i10 = i5;
-                    if (i == i9) {
-                        g(canvas, kteVar.a(), 0, i10, false, true, 0.0f);
-                        return;
-                    } else {
-                        if (i <= i8 || i >= i9) {
+                    this.X = jcbVar.a(j);
+                    this.V = jcbVar;
+                    this.W = null;
+                    z = true;
+                }
+            }
+            if (z) {
+                this.V.getClass();
+                int a2 = this.V.a(j);
+                if (a2 == 0 || this.V.T() == 0) {
+                    j3 = this.V.timeUs;
+                } else {
+                    jcb jcbVar3 = this.V;
+                    j3 = a2 == -1 ? jcbVar3.v(jcbVar3.T() - 1) : jcbVar3.v(a2 - 1);
+                }
+                t33 t33Var2 = new t33(N(j3), this.V.Q(j));
+                if (handler != null) {
+                    handler.obtainMessage(1, t33Var2).sendToTarget();
+                } else {
+                    P(t33Var2);
+                }
+            }
+            if (this.S != 2) {
+                while (!this.b0) {
+                    try {
+                        icb icbVar = this.U;
+                        if (icbVar == null) {
+                            dcb dcbVar5 = this.T;
+                            dcbVar5.getClass();
+                            icbVar = (icb) dcbVar5.d();
+                            if (icbVar == null) {
+                                return;
+                            } else {
+                                this.U = icbVar;
+                            }
+                        }
+                        if (this.S == 1) {
+                            icbVar.setFlags(4);
+                            dcb dcbVar6 = this.T;
+                            dcbVar6.getClass();
+                            dcbVar6.e(icbVar);
+                            this.U = null;
+                            this.S = (byte) 2;
                             return;
                         }
-                        g(canvas, kteVar.a(), 0, length, false, false, 0.0f);
+                        int A2 = A(nf3Var, icbVar, i);
+                        if (A2 == -3 && !icbVar.isEndOfStream()) {
+                            return;
+                        }
+                        if (A2 == -4) {
+                            if (!icbVar.isEndOfStream()) {
+                                if (j < icbVar.e - 1000000) {
+                                    return;
+                                }
+                            }
+                            long j7 = this.L;
+                            long j8 = j - this.w;
+                            if (j7 == -9223372036854775807L || j8 < j7 - 1000000) {
+                                return;
+                            }
+                        }
+                        int A3 = A(nf3Var, icbVar, 0);
+                        if (A3 == -4) {
+                            if (icbVar.isEndOfStream()) {
+                                this.b0 = true;
+                                this.R = false;
+                                z2 = false;
+                            } else {
+                                wo4 wo4Var2 = (wo4) nf3Var.c;
+                                if (wo4Var2 == null) {
+                                    return;
+                                }
+                                icbVar.r = wo4Var2.y;
+                                icbVar.d();
+                                z2 = this.R & (!icbVar.isKeyFrame());
+                                this.R = z2;
+                            }
+                            if (!z2) {
+                                dcb dcbVar7 = this.T;
+                                dcbVar7.getClass();
+                                dcbVar7.e(icbVar);
+                                this.U = null;
+                            }
+                        } else if (A3 == -3) {
+                            return;
+                        }
+                        i = 5;
+                    } catch (ecb e2) {
+                        dog.e("TextRenderer", "Subtitle decoding failed. streamFormat=" + this.d0, e2);
+                        L();
+                        Q();
+                        dcb dcbVar8 = this.T;
+                        dcbVar8.getClass();
+                        dcbVar8.release();
+                        this.T = null;
+                        this.S = (byte) 0;
+                        O();
                         return;
                     }
                 }
-                i2 = i5;
-                i3 = length;
-                if (i8 == i) {
-                    g(canvas, kteVar.a(), this.r0, i3, true, false, 0.0f);
-                    return;
-                }
-            } else {
-                i2 = i5;
-                i3 = length;
             }
-            int i11 = this.s0;
-            if (c0 == i11 && this.t0 == i) {
-                g(canvas, kteVar.a(), 0, i2, false, true, 0.0f);
-                return;
-            }
-            if ((c0 <= i6 || c0 >= i11) && ((c0 != i6 || i <= this.q0) && (c0 != i11 || i >= this.t0))) {
-                return;
-            }
-            g(canvas, kteVar.a(), 0, i3, false, false, 0.0f);
         }
     }
 
-    public final boolean Z() {
-        int i;
-        int length;
-        if (w() && this.W != null && this.p0 == this.s0 && (i = this.q0) == this.t0) {
-            if (i < 0) {
-                i = 0;
-            }
-            ArrayList arrayList = this.A0;
-            arrayList.clear();
-            ((zse) this.W).f(arrayList);
-            if (!arrayList.isEmpty() && i < arrayList.size() && (length = ((kte) arrayList.get(i)).a().getText().length()) > 0 && (this.r0 > 0 || this.u0 < length)) {
-                return i0((zse) this.W, i, 0, length);
+    @Override // ni0
+    public final int G(wo4 wo4Var) {
+        boolean equals = Objects.equals(wo4Var.t, "application/x-media3-cues");
+        String str = wo4Var.t;
+        if (!equals) {
+            cla claVar = this.Q;
+            claVar.getClass();
+            if (!((cri) claVar.b).i(wo4Var) && !Objects.equals(str, "application/cea-608") && !Objects.equals(str, "application/x-mp4-cea-608") && !Objects.equals(str, "application/cea-708")) {
+                return ch7.l(str) ? s98.b(1, 0, 0, 0) : s98.b(0, 0, 0, 0);
             }
         }
+        return s98.b(wo4Var.X == 0 ? 4 : 2, 0, 0, 0);
+    }
+
+    public final void K() {
+        boolean z = Objects.equals(this.d0.t, "application/cea-608") || Objects.equals(this.d0.t, "application/x-mp4-cea-608") || Objects.equals(this.d0.t, "application/cea-708");
+        String str = this.d0.t;
+        if (z) {
+            return;
+        }
+        fce.b(nbi.a("Legacy decoding is disabled, can't handle %s samples (expected %s).", str, "application/x-media3-cues"));
+    }
+
+    public final void L() {
+        sn4 sn4Var = xp5.b;
+        t33 t33Var = new t33(N(this.e0), da9.e);
+        Handler handler = this.Y;
+        if (handler != null) {
+            handler.obtainMessage(1, t33Var).sendToTarget();
+        } else {
+            P(t33Var);
+        }
+    }
+
+    public final long M() {
+        if (this.X == -1) {
+            return Long.MAX_VALUE;
+        }
+        this.V.getClass();
+        if (this.X >= this.V.T()) {
+            return Long.MAX_VALUE;
+        }
+        return this.V.v(this.X);
+    }
+
+    public final long N(long j) {
+        d7i.q(j != -9223372036854775807L);
+        return j - this.w;
+    }
+
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Code restructure failed: missing block: B:15:0x002d, code lost:
+    
+        if (r3.equals("application/cea-608") == false) goto L15;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void O() {
+        dcb ve3Var;
+        char c = 1;
+        this.R = true;
+        wo4 wo4Var = this.d0;
+        wo4Var.getClass();
+        cri criVar = (cri) this.Q.b;
+        String str = wo4Var.t;
+        int i = wo4Var.T;
+        if (str != null) {
+            switch (str.hashCode()) {
+                case 930165504:
+                    if (str.equals("application/x-mp4-cea-608")) {
+                        c = 0;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 1566015601:
+                    break;
+                case 1566016562:
+                    if (str.equals("application/cea-708")) {
+                        c = 2;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                default:
+                    c = 65535;
+                    break;
+            }
+            switch (c) {
+                case 0:
+                case 1:
+                    ve3Var = new re1(str, i);
+                    break;
+                case 2:
+                    ve3Var = new ve1(i, wo4Var.w);
+                    break;
+            }
+            this.T = ve3Var;
+            ve3Var.a(this.x);
+        }
+        if (!criVar.i(wo4Var)) {
+            ld6.l(b50.i("Attempted to create decoder for unsupported MIME type: ", str));
+            return;
+        }
+        mcb r = criVar.r(wo4Var);
+        ve3Var = new ve3(r.getClass().getSimpleName().concat("Decoder"), r);
+        this.T = ve3Var;
+        ve3Var.a(this.x);
+    }
+
+    public final void P(t33 t33Var) {
+        da9 da9Var = t33Var.a;
+        g64 g64Var = this.Z;
+        g64Var.a.m.e(27, new ur3(da9Var, (byte) 16));
+        m64 m64Var = g64Var.a;
+        m64Var.e0 = t33Var;
+        m64Var.m.e(27, new ur3(t33Var, (byte) 13));
+    }
+
+    public final void Q() {
+        this.U = null;
+        this.X = -1;
+        jcb jcbVar = this.V;
+        if (jcbVar != null) {
+            jcbVar.release();
+            this.V = null;
+        }
+        jcb jcbVar2 = this.W;
+        if (jcbVar2 != null) {
+            jcbVar2.release();
+            this.W = null;
+        }
+    }
+
+    @Override // android.os.Handler.Callback
+    public final boolean handleMessage(Message message) {
+        if (message.what == 1) {
+            P((t33) message.obj);
+            return true;
+        }
+        fce.a();
         return false;
     }
 
-    public final boolean a0(int i, int i2, zse zseVar) {
-        int i3;
-        int c0 = c0(zseVar);
-        if (c0 < 0) {
-            return false;
-        }
-        if (this.B0 < 0) {
-            this.B0 = this.p0;
-            this.D0 = this.q0;
-            this.C0 = this.r0;
-        }
-        g0(zseVar, c0);
-        int i4 = this.B0;
-        int i5 = this.D0;
-        int compare = c0 != i4 ? Integer.compare(c0, i4) : i != i5 ? Integer.compare(i, i5) : Integer.compare(i2, this.C0);
-        int i6 = this.B0;
-        int i7 = this.D0;
-        if (compare < 0) {
-            i3 = this.C0;
-        } else {
-            i7 = i;
-            i = i7;
-            i3 = i2;
-            i2 = this.C0;
-            i6 = c0;
-            c0 = i6;
-        }
-        if (c0 == i6 && i == i7 && i2 == i3) {
-            e(false);
-            return true;
-        }
-        this.p0 = c0;
-        this.q0 = i;
-        this.r0 = i2;
-        this.s0 = i6;
-        this.t0 = i7;
-        this.u0 = i3;
-        M();
-        v();
-        lte lteVar = this.C;
-        if (lteVar != null) {
-            lteVar.invalidate();
-        }
-        ocb ocbVar = this.m0;
-        pm.r(ocbVar);
-        pm.h3(ocbVar);
-        return true;
+    @Override // ni0
+    public final String j() {
+        return "TextRenderer";
     }
 
-    @Override // mte
-    public final boolean b(int i) {
-        if (this.p0 == this.s0 && this.q0 == this.t0) {
-            return super.b(i);
-        }
-        return true;
+    @Override // ni0
+    public final boolean l() {
+        return this.c0;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final int b0(int i, int i2, zse zseVar) {
-        int i3 = 0;
-        if (zseVar instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) zseVar;
-            for (int i4 = 0; i4 < viewGroup.getChildCount(); i4++) {
-                View childAt = viewGroup.getChildAt(i4);
-                if (childAt instanceof zse) {
-                    float f = i2;
-                    if (f > childAt.getY() && f < childAt.getY() + childAt.getHeight()) {
-                        return b0((int) (i - childAt.getX()), (int) (f - childAt.getY()), (zse) childAt);
+    @Override // ni0
+    public final boolean m() {
+        wo4 wo4Var = this.d0;
+        if (wo4Var != null) {
+            if (Objects.equals(wo4Var.t, "application/x-media3-cues")) {
+                u33 u33Var = this.P;
+                u33Var.getClass();
+                if (u33Var.a(this.e0) == Long.MIN_VALUE) {
+                    try {
+                        ss9 ss9Var = this.r;
+                        ss9Var.getClass();
+                        ss9Var.e();
+                        return true;
+                    } catch (IOException unused) {
+                        return false;
                     }
                 }
-            }
-        }
-        ArrayList arrayList = this.A0;
-        arrayList.clear();
-        zseVar.f(arrayList);
-        if (!arrayList.isEmpty()) {
-            int size = arrayList.size() - 1;
-            int i5 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-            int i6 = -1;
-            int i7 = Integer.MAX_VALUE;
-            while (true) {
-                if (size < 0) {
-                    i3 = i7;
-                    size = i6;
-                    break;
+            } else {
+                if (this.c0) {
+                    return false;
                 }
-                kte kteVar = (kte) arrayList.get(size);
-                int y = kteVar.getY();
-                int height = kteVar.a().getHeight() + y;
-                if (i2 >= y && i2 < height) {
-                    break;
-                }
-                int min = Math.min(Math.abs(i2 - y), Math.abs(i2 - height));
-                if (min < i7) {
-                    i6 = size;
-                    i7 = min;
-                }
-                size--;
-            }
-            if (size >= 0) {
-                int row = ((kte) arrayList.get(size)).getRow();
-                if (row > 0 && i3 < pm.M(24.0f)) {
-                    for (int size2 = arrayList.size() - 1; size2 >= 0; size2--) {
-                        kte kteVar2 = (kte) arrayList.get(size2);
-                        if (kteVar2.getRow() == row) {
-                            int x = kteVar2.getX();
-                            int width = kteVar2.a().getWidth() + kteVar2.getX();
-                            if (i >= x && i <= width) {
-                                return size2;
-                            }
-                            int min2 = Math.min(Math.abs(i - x), Math.abs(i - width));
-                            if (min2 < i5) {
-                                size = size2;
-                                i5 = min2;
-                            }
+                if (this.b0) {
+                    jcb jcbVar = this.V;
+                    long j = this.e0;
+                    if (jcbVar == null || jcbVar.T() <= 0 || jcbVar.v(jcbVar.T() - 1) <= j) {
+                        jcb jcbVar2 = this.W;
+                        long j2 = this.e0;
+                        if ((jcbVar2 == null || jcbVar2.T() <= 0 || jcbVar2.v(jcbVar2.T() - 1) <= j2) && this.U != null) {
+                            return false;
                         }
                     }
                 }
-                return size;
             }
-        }
-        return -1;
-    }
-
-    @Override // mte
-    public final boolean c() {
-        l86 l86Var = this.z0;
-        if (l86Var == null) {
-            return true;
-        }
-        int K0 = l86Var.K0();
-        int M0 = this.z0.M0();
-        int i = this.p0;
-        if ((K0 < i || K0 > this.s0) && (M0 < i || M0 > this.s0)) {
-            return i >= K0 && this.s0 <= M0;
         }
         return true;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final int c0(zse zseVar) {
-        ViewGroup viewGroup;
-        View view = (View) zseVar;
-        ViewParent parent = view.getParent();
-        while (true) {
-            viewGroup = this.F;
-            if (parent != viewGroup && parent != null) {
-                if (!(parent instanceof View)) {
-                    parent = null;
-                    break;
-                }
-                view = parent;
-                parent = view.getParent();
-            } else {
-                break;
-            }
+    @Override // ni0
+    public final void o() {
+        this.d0 = null;
+        this.f0 = -9223372036854775807L;
+        L();
+        this.e0 = -9223372036854775807L;
+        if (this.T != null) {
+            Q();
+            dcb dcbVar = this.T;
+            dcbVar.getClass();
+            dcbVar.release();
+            this.T = null;
+            this.S = (byte) 0;
         }
-        if (parent != null) {
-            return this.E != null ? RecyclerView.U(view) : viewGroup.indexOfChild(view);
-        }
-        return -1;
     }
 
-    @Override // mte
-    /* renamed from: d0, reason: merged with bridge method [inline-methods] */
-    public final CharSequence r(zse zseVar, boolean z) {
-        ArrayList arrayList = this.A0;
-        arrayList.clear();
-        zseVar.f(arrayList);
-        int i = z ? this.v0 : this.E0 ? this.q0 : this.t0;
-        return (arrayList.isEmpty() || i < 0 || i >= arrayList.size()) ? "" : ((kte) arrayList.get(i)).a().getText();
-    }
-
-    @Override // mte
-    public final void e(boolean z) {
-        super.e(z);
-        this.p0 = -1;
-        this.s0 = -1;
-        this.q0 = -1;
-        this.t0 = -1;
-        this.w0.clear();
-        this.y0.clear();
-        this.B0 = -1;
-        this.C0 = -1;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final boolean e0(View view) {
-        if (!(view instanceof zse)) {
-            return false;
+    @Override // ni0
+    public final void q(long j, boolean z, boolean z2) {
+        this.e0 = j;
+        u33 u33Var = this.P;
+        if (u33Var != null) {
+            u33Var.clear();
         }
-        ArrayList arrayList = this.A0;
-        arrayList.clear();
-        ((zse) view).f(arrayList);
-        if (view instanceof zw) {
-            return true;
+        L();
+        this.b0 = false;
+        this.c0 = false;
+        this.f0 = -9223372036854775807L;
+        wo4 wo4Var = this.d0;
+        if (wo4Var == null || Objects.equals(wo4Var.t, "application/x-media3-cues")) {
+            return;
         }
-        return !arrayList.isEmpty();
+        if (this.S == 0) {
+            Q();
+            dcb dcbVar = this.T;
+            dcbVar.getClass();
+            dcbVar.flush();
+            dcbVar.a(this.x);
+            return;
+        }
+        Q();
+        dcb dcbVar2 = this.T;
+        dcbVar2.getClass();
+        dcbVar2.release();
+        this.T = null;
+        this.S = (byte) 0;
+        O();
     }
 
-    public final void f0(zse zseVar, zse zseVar2, int i) {
-        int i2;
-        int c0 = c0(zseVar2);
-        int c02 = zseVar != null ? c0(zseVar) : -1;
-        v();
-        if (this.R && (i2 = this.p0) == this.s0) {
-            if (c0 == i2) {
-                if (i < this.q0) {
-                    this.q0 = i;
-                    N();
-                    this.j = true;
-                    int i3 = this.v;
-                    this.r0 = i3;
-                    this.u = i3 - 1;
-                } else {
-                    this.t0 = i;
-                    M();
-                    this.j = false;
-                    this.u0 = 0;
-                }
-            } else if (c0 < i2) {
-                this.p0 = c0;
-                this.q0 = i;
-                N();
-                this.j = true;
-                int i4 = this.v;
-                this.r0 = i4;
-                this.u = i4 - 1;
-            } else {
-                this.s0 = c0;
-                this.t0 = i;
-                M();
-                this.j = false;
-                this.u0 = 0;
-            }
-        } else if (this.j) {
-            if (c0 == c02) {
-                int i5 = this.t0;
-                if (i <= i5 || c0 < this.s0) {
-                    this.p0 = c0;
-                    this.q0 = i;
-                    N();
-                    this.r0 = this.v;
-                } else {
-                    this.s0 = c0;
-                    this.q0 = i5;
-                    this.t0 = i;
-                    this.r0 = this.u0;
-                    M();
-                    this.u0 = 0;
-                    this.j = false;
-                }
-            } else if (c0 <= this.s0) {
-                this.p0 = c0;
-                this.q0 = i;
-                N();
-                this.r0 = this.v;
-            } else {
-                this.s0 = c0;
-                this.q0 = this.t0;
-                this.t0 = i;
-                this.r0 = this.u0;
-                M();
-                this.u0 = 0;
-                this.j = false;
-            }
-        } else if (c0 == c02) {
-            int i6 = this.q0;
-            if (i >= i6 || c0 > this.p0) {
-                this.s0 = c0;
-                this.t0 = i;
-                M();
-                this.u0 = 0;
-            } else {
-                this.p0 = c0;
-                this.t0 = i6;
-                this.q0 = i;
-                this.u0 = this.r0;
-                N();
-                this.j = true;
-                this.r0 = this.v;
-            }
-        } else if (c0 >= this.p0) {
-            this.s0 = c0;
-            this.t0 = i;
-            M();
-            this.u0 = 0;
+    @Override // ni0
+    public final void y(wo4[] wo4VarArr, long j, long j2, c17 c17Var) {
+        wo4 wo4Var = wo4VarArr[0];
+        this.d0 = wo4Var;
+        if (Objects.equals(wo4Var.t, "application/x-media3-cues")) {
+            this.P = this.d0.U == 1 ? new e47() : new dh2((byte) 2);
+            return;
+        }
+        K();
+        if (this.T != null) {
+            this.S = (byte) 1;
         } else {
-            this.p0 = c0;
-            this.t0 = this.q0;
-            this.q0 = i;
-            this.u0 = this.r0;
-            N();
-            this.j = true;
-            this.r0 = this.v;
-        }
-        ArrayList arrayList = this.A0;
-        arrayList.clear();
-        zseVar2.f(arrayList);
-        int size = arrayList.size();
-        this.y0.put(c0, size);
-        for (int i7 = 0; i7 < size; i7++) {
-            V(c0, i7, (kte) arrayList.get(i7));
-        }
-    }
-
-    public final void g0(zse zseVar, int i) {
-        ArrayList arrayList = this.A0;
-        arrayList.clear();
-        zseVar.f(arrayList);
-        int size = arrayList.size();
-        this.y0.put(i, size);
-        for (int i2 = 0; i2 < size; i2++) {
-            V(i, i2, (kte) arrayList.get(i2));
-        }
-    }
-
-    @Override // mte
-    public final void h(int i, kj2 kj2Var, boolean z) {
-        ArrayList arrayList = this.A0;
-        arrayList.clear();
-        kj2Var.e = null;
-        zse zseVar = (zse) (z ? this.X : this.W);
-        if (zseVar == null) {
-            kj2Var.d = null;
-            return;
-        }
-        zseVar.f(arrayList);
-        int i2 = z ? this.v0 : this.E0 ? this.q0 : this.t0;
-        if (i2 < 0 || i2 >= arrayList.size()) {
-            kj2Var.d = null;
-            return;
-        }
-        kj2Var.d = ((kte) arrayList.get(i2)).a();
-        kj2Var.e = ((kte) arrayList.get(i2)).c();
-        kj2Var.b = 0.0f;
-        kj2Var.c = 0.0f;
-    }
-
-    public final void h0(int i, int i2) {
-        zse zseVar;
-        if (i < 0 || i2 < i) {
-            return;
-        }
-        CharSequence charSequence = (CharSequence) this.w0.get(i2);
-        int length = charSequence == null ? 0 : charSequence.length();
-        if (this.F != null) {
-            for (int i3 = 0; i3 < this.F.getChildCount(); i3++) {
-                KeyEvent.Callback childAt = this.F.getChildAt(i3);
-                if (childAt instanceof zse) {
-                    zseVar = (zse) childAt;
-                    if (c0(zseVar) == i2) {
-                        break;
-                    }
-                }
-            }
-        }
-        zseVar = null;
-        this.W = zseVar;
-        this.u = 0;
-        this.v = length;
-        this.p0 = i;
-        this.s0 = i2;
-        this.t0 = 0;
-        this.q0 = 0;
-        this.r0 = 0;
-        this.u0 = length;
-        SparseIntArray sparseIntArray = this.y0;
-        sparseIntArray.put(i, Math.max(1, sparseIntArray.get(i)));
-        sparseIntArray.put(i2, Math.max(1, sparseIntArray.get(i2)));
-        this.B0 = i;
-        this.C0 = 0;
-        lte lteVar = this.C;
-        if (lteVar != null) {
-            lteVar.setVisibility(0);
-        }
-        S();
-        v();
-        t();
-        ocb ocbVar = this.m0;
-        pm.r(ocbVar);
-        pm.h3(ocbVar);
-        oci ociVar = this.D;
-        if (ociVar != null) {
-            ociVar.a(true);
-        }
-    }
-
-    public final boolean i0(zse zseVar, int i, int i2, int i3) {
-        int c0 = c0(zseVar);
-        if (c0 < 0 || i2 == i3) {
-            return false;
-        }
-        int min = Math.min(i2, i3);
-        int max = Math.max(i2, i3);
-        this.W = zseVar;
-        this.u = min;
-        this.v = max;
-        this.s0 = c0;
-        this.p0 = c0;
-        this.t0 = i;
-        this.q0 = i;
-        this.r0 = min;
-        this.u0 = max;
-        this.B0 = c0;
-        this.C0 = i2;
-        this.D0 = i;
-        g0(zseVar, c0);
-        ArrayList arrayList = this.A0;
-        if (!arrayList.isEmpty() && i >= 0 && i < arrayList.size()) {
-            this.a = ((kte) arrayList.get(i)).getX();
-            this.b = ((kte) arrayList.get(i)).getY();
-        } else if (!arrayList.isEmpty()) {
-            this.a = ((kte) arrayList.get(0)).getX();
-            this.b = ((kte) arrayList.get(0)).getY();
-        }
-        lte lteVar = this.C;
-        if (lteVar != null) {
-            lteVar.setVisibility(0);
-        }
-        S();
-        v();
-        t();
-        ocb ocbVar = this.m0;
-        pm.r(ocbVar);
-        pm.h3(ocbVar);
-        oci ociVar = this.D;
-        if (ociVar != null) {
-            ociVar.a(true);
-        }
-        zseVar.invalidate();
-        return true;
-    }
-
-    @Override // mte
-    public final int j(int i, int i2, int i3, int i4, hte hteVar, boolean z) {
-        zse zseVar = (zse) hteVar;
-        if (zseVar != null) {
-            int i5 = i - i3;
-            int i6 = i2 - i4;
-            ArrayList arrayList = this.A0;
-            arrayList.clear();
-            zseVar.f(arrayList);
-            int i7 = z ? this.v0 : this.E0 ? this.q0 : this.t0;
-            if (i7 >= 0 && i7 < arrayList.size()) {
-                Layout a = ((kte) arrayList.get(i7)).a();
-                if (i5 < 0) {
-                    i5 = 1;
-                }
-                if (i6 < 0) {
-                    i6 = 1;
-                }
-                if (i5 > a.getWidth()) {
-                    i5 = a.getWidth();
-                }
-                if (i6 > a.getLineBottom(a.getLineCount() - 1)) {
-                    i6 = a.getLineBottom(a.getLineCount() - 1) - 1;
-                }
-                int i8 = 0;
-                while (true) {
-                    if (i8 >= a.getLineCount()) {
-                        i8 = -1;
-                        break;
-                    }
-                    if (i6 >= a.getLineTop(i8) && i6 <= a.getLineBottom(i8)) {
-                        break;
-                    }
-                    i8++;
-                }
-                if (i8 >= 0) {
-                    return a.getOffsetForHorizontal(i8, i5);
-                }
-            }
-        }
-        return -1;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void j0(View view, int i, int i2) {
-        if (view instanceof zse) {
-            this.s = i;
-            this.t = i2;
-            zse zseVar = (zse) view;
-            this.X = zseVar;
-            int b0 = b0(i, i2, zseVar);
-            this.v0 = b0;
-            if (b0 < 0) {
-                this.X = null;
-                return;
-            }
-            ArrayList arrayList = this.A0;
-            this.c = ((kte) arrayList.get(b0)).getX();
-            this.d = ((kte) arrayList.get(this.v0)).getY();
-        }
-    }
-
-    public final void k0() {
-        if (this.X != null) {
-            this.f0.run();
-        }
-    }
-
-    @Override // mte
-    public final int l() {
-        if (this.W != null) {
-            ArrayList arrayList = this.A0;
-            arrayList.clear();
-            ((zse) this.W).f(arrayList);
-            int i = this.E0 ? this.q0 : this.t0;
-            if (i >= 0 && i < arrayList.size()) {
-                Layout a = ((kte) arrayList.get(i)).a();
-                int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                for (int i3 = 0; i3 < a.getLineCount(); i3++) {
-                    int lineBottom = a.getLineBottom(i3) - a.getLineTop(i3);
-                    if (lineBottom < i2) {
-                        i2 = lineBottom;
-                    }
-                }
-                return i2;
-            }
-        }
-        return 0;
-    }
-
-    @Override // mte
-    public final CharSequence q() {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        int i = this.p0;
-        while (true) {
-            int i2 = this.s0;
-            if (i > i2) {
-                break;
-            }
-            int i3 = this.p0;
-            SparseIntArray sparseIntArray = this.y0;
-            SparseArray sparseArray = this.w0;
-            SparseArray sparseArray2 = this.x0;
-            if (i == i3) {
-                int i4 = i3 == i2 ? this.t0 : sparseIntArray.get(i) - 1;
-                for (int i5 = this.q0; i5 <= i4; i5++) {
-                    int i6 = (i5 << 16) + i;
-                    CharSequence charSequence = (CharSequence) sparseArray.get(i6);
-                    if (charSequence != null) {
-                        int i7 = this.p0;
-                        int i8 = this.s0;
-                        if (i7 == i8 && i5 == this.t0 && i5 == this.q0) {
-                            int i9 = this.u0;
-                            int i10 = this.r0;
-                            if (i9 >= i10) {
-                                i10 = i9;
-                                i9 = i10;
-                            }
-                            if (i9 < charSequence.length()) {
-                                if (i10 > charSequence.length()) {
-                                    i10 = charSequence.length();
-                                }
-                                spannableStringBuilder.append(charSequence.subSequence(i9, i10));
-                                spannableStringBuilder.append('\n');
-                            }
-                        } else if (i7 == i8 && i5 == this.t0) {
-                            CharSequence charSequence2 = (CharSequence) sparseArray2.get(i6);
-                            if (charSequence2 != null) {
-                                spannableStringBuilder.append(charSequence2).append(' ');
-                            }
-                            int i11 = this.u0;
-                            if (i11 > charSequence.length()) {
-                                i11 = charSequence.length();
-                            }
-                            spannableStringBuilder.append(charSequence.subSequence(0, i11));
-                            spannableStringBuilder.append('\n');
-                        } else if (i5 == this.q0) {
-                            int i12 = this.r0;
-                            if (i12 < charSequence.length()) {
-                                spannableStringBuilder.append(charSequence.subSequence(i12, charSequence.length()));
-                                spannableStringBuilder.append('\n');
-                            }
-                        } else {
-                            CharSequence charSequence3 = (CharSequence) sparseArray2.get(i6);
-                            if (charSequence3 != null) {
-                                spannableStringBuilder.append(charSequence3).append(' ');
-                            }
-                            spannableStringBuilder.append(charSequence);
-                            spannableStringBuilder.append('\n');
-                        }
-                    }
-                }
-            } else if (i == i2) {
-                for (int i13 = 0; i13 <= this.t0; i13++) {
-                    int i14 = (i13 << 16) + i;
-                    CharSequence charSequence4 = (CharSequence) sparseArray.get(i14);
-                    if (charSequence4 != null) {
-                        if (this.p0 == this.s0 && i13 == this.t0 && i13 == this.q0) {
-                            int i15 = this.u0;
-                            int i16 = this.r0;
-                            if (i16 < charSequence4.length()) {
-                                if (i15 > charSequence4.length()) {
-                                    i15 = charSequence4.length();
-                                }
-                                spannableStringBuilder.append(charSequence4.subSequence(i16, i15));
-                                spannableStringBuilder.append('\n');
-                            }
-                        } else if (i13 == this.t0) {
-                            CharSequence charSequence5 = (CharSequence) sparseArray2.get(i14);
-                            if (charSequence5 != null) {
-                                spannableStringBuilder.append(charSequence5).append(' ');
-                            }
-                            int i17 = this.u0;
-                            if (i17 > charSequence4.length()) {
-                                i17 = charSequence4.length();
-                            }
-                            spannableStringBuilder.append(charSequence4.subSequence(0, i17));
-                            spannableStringBuilder.append('\n');
-                        } else {
-                            CharSequence charSequence6 = (CharSequence) sparseArray2.get(i14);
-                            if (charSequence6 != null) {
-                                spannableStringBuilder.append(charSequence6).append(' ');
-                            }
-                            spannableStringBuilder.append(charSequence4);
-                            spannableStringBuilder.append('\n');
-                        }
-                    }
-                }
-            } else {
-                int i18 = sparseIntArray.get(i);
-                for (int i19 = this.q0; i19 < i18; i19++) {
-                    int i20 = (i19 << 16) + i;
-                    CharSequence charSequence7 = (CharSequence) sparseArray2.get(i20);
-                    if (charSequence7 != null) {
-                        spannableStringBuilder.append(charSequence7).append(' ');
-                    }
-                    spannableStringBuilder.append((CharSequence) sparseArray.get(i20));
-                    spannableStringBuilder.append('\n');
-                }
-            }
-            i++;
-        }
-        if (spannableStringBuilder.length() <= 0) {
-            return null;
-        }
-        fte[] fteVarArr = (fte[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length() - 1, fte.class);
-        if (fteVarArr != null && fteVarArr.length > 0) {
-            Arrays.sort(fteVarArr, new q01(spannableStringBuilder, (byte) 13));
-            for (fte fteVar : fteVarArr) {
-                int spanStart = spannableStringBuilder.getSpanStart(fteVar);
-                int spanEnd = spannableStringBuilder.getSpanEnd(fteVar);
-                if (spanStart >= 0 && spanEnd > spanStart) {
-                    String str = fteVar.a;
-                    if (str == null) {
-                        str = "";
-                    }
-                    spannableStringBuilder.replace(spanStart, spanEnd, (CharSequence) str);
-                }
-            }
-        }
-        for (cte cteVar : (cte[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length() - 1, cte.class)) {
-            spannableStringBuilder.delete(spannableStringBuilder.getSpanStart(cteVar), spannableStringBuilder.getSpanEnd(cteVar));
-        }
-        return spannableStringBuilder.subSequence(0, spannableStringBuilder.length() - 1);
-    }
-
-    @Override // mte
-    public final void v() {
-        super.v();
-        if (this.F != null) {
-            for (int i = 0; i < this.F.getChildCount(); i++) {
-                this.F.getChildAt(i).invalidate();
-            }
-        }
-    }
-
-    @Override // mte
-    public final void z(int i, int i2, boolean z, float f, float f2, hte hteVar) {
-        zse zseVar = (zse) hteVar;
-        if (!z || zseVar != this.W || f2 != f) {
-            super.z(i, i2, z, f, f2, zseVar);
-        } else if (this.j) {
-            this.u = i;
-        } else {
-            this.v = i;
+            O();
         }
     }
 }

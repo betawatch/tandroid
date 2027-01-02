@@ -1,38 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class c89 extends wf0 {
-    public final /* synthetic */ boolean K;
-    public final /* synthetic */ d89 L;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class c89 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ RecyclerView b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public c89(d89 d89Var, Context context, int i) {
-        super(context);
-        this.L = d89Var;
-        this.K = i;
+    public /* synthetic */ c89(RecyclerView recyclerView, byte b) {
+        this.a = b;
+        this.b = recyclerView;
     }
 
-    @Override // wf0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        d89 d89Var = this.L;
-        k82 k82Var = d89Var.I;
-        c97 c97Var = d89.L;
-        if (!this.K) {
-            super.onDraw(canvas);
-        } else {
-            k82Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            h9b.h(d89Var.H, canvas, getImageReceiver(), k82Var);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        RecyclerView recyclerView = this.b;
+        switch (b) {
+            case 0:
+                if (recyclerView.M && !recyclerView.isLayoutRequested()) {
+                    if (!recyclerView.K) {
+                        recyclerView.requestLayout();
+                        break;
+                    } else if (!recyclerView.P) {
+                        recyclerView.s();
+                        break;
+                    } else {
+                        recyclerView.O = true;
+                        break;
+                    }
+                }
+                break;
+            default:
+                i89 i89Var = recyclerView.g0;
+                if (i89Var != null) {
+                    i89Var.m();
+                }
+                recyclerView.E0 = false;
+                break;
         }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.L.I.a(this, motionEvent);
     }
 }

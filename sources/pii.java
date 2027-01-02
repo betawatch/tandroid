@@ -1,96 +1,37 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.Build;
-import android.os.IBinder;
-import android.os.StrictMode;
-import java.util.HashMap;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class pii implements ServiceConnection {
-    public final HashMap a = new HashMap();
-    public byte b = 2;
-    public boolean c;
-    public IBinder d;
-    public final fgi e;
-    public ComponentName f;
-    public final /* synthetic */ pmi h;
+public final class pii extends tri {
+    private static final pii zzb;
+    private int zzd;
+    private String zze = "";
+    private long zzf;
 
-    public pii(pmi pmiVar, fgi fgiVar) {
-        this.h = pmiVar;
-        this.e = fgiVar;
+    static {
+        pii piiVar = new pii();
+        zzb = piiVar;
+        tri.e(pii.class, piiVar);
     }
 
-    public final gt2 a(String str) {
-        try {
-            Intent a = rkg.a(this.h.b, this.e);
-            this.b = (byte) 3;
-            StrictMode.VmPolicy vmPolicy = StrictMode.getVmPolicy();
-            if (Build.VERSION.SDK_INT >= 31) {
-                StrictMode.setVmPolicy(wug.a(new StrictMode.VmPolicy.Builder(vmPolicy)).build());
-            }
-            try {
-                pmi pmiVar = this.h;
-                jt2 jt2Var = pmiVar.d;
-                Context context = pmiVar.b;
-                fgi fgiVar = this.e;
-                boolean w = jt2Var.w(context, str, a, this, 4225);
-                this.c = w;
-                if (w) {
-                    pmiVar.c.sendMessageDelayed(pmiVar.c.obtainMessage(1, fgiVar), pmiVar.f);
-                    return gt2.f;
-                }
-                this.b = (byte) 2;
-                try {
-                    pmiVar.d.v(pmiVar.b, this);
-                } catch (IllegalArgumentException unused) {
-                }
-                return new gt2(16, null, null);
-            } finally {
-                StrictMode.setVmPolicy(vmPolicy);
-            }
-        } catch (gkg e) {
-            return e.a;
+    @Override // tri
+    public final Object h(int i, tri triVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onBindingDied(ComponentName componentName) {
-        onServiceDisconnected(componentName);
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        pmi pmiVar = this.h;
-        synchronized (pmiVar.a) {
-            pmiVar.c.removeMessages(1, this.e);
-            this.d = iBinder;
-            this.f = componentName;
-            Iterator it = this.a.values().iterator();
-            while (it.hasNext()) {
-                ((ServiceConnection) it.next()).onServiceConnected(componentName, iBinder);
-            }
-            this.b = (byte) 1;
+        if (i2 == 2) {
+            return new qti(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        pmi pmiVar = this.h;
-        synchronized (pmiVar.a) {
-            pmiVar.c.removeMessages(1, this.e);
-            this.d = null;
-            this.f = componentName;
-            Iterator it = this.a.values().iterator();
-            while (it.hasNext()) {
-                ((ServiceConnection) it.next()).onServiceDisconnected(componentName);
-            }
-            this.b = (byte) 2;
+        if (i2 == 3) {
+            return new pii();
         }
+        if (i2 == 4) {
+            return new ylh(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

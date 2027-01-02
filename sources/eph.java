@@ -1,11 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class eph {
-    public static cq2 a() {
-        cq2 cq2Var = new cq2(true);
-        cq2Var.y(null);
-        return cq2Var;
-    }
+public abstract class eph extends tcg implements ruh {
+    public static final /* synthetic */ int b = 0;
 }

@@ -1,47 +1,39 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.InputStream;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class yab implements zab, r4g {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ File b;
-
-    public /* synthetic */ yab(File file, byte b) {
-        this.a = b;
-        this.b = file;
+public abstract class yab extends xab {
+    public static String c(String str, String str2, String str3) {
+        str.getClass();
+        str3.getClass();
+        int e = qab.e(0, str, str2, false);
+        if (e < 0) {
+            return str;
+        }
+        int length = str2.length();
+        int i = length >= 1 ? length : 1;
+        int length2 = str3.length() + (str.length() - length);
+        if (length2 < 0) {
+            throw new OutOfMemoryError();
+        }
+        StringBuilder sb = new StringBuilder(length2);
+        int i2 = 0;
+        do {
+            sb.append((CharSequence) str, i2, e);
+            sb.append(str3);
+            i2 = e + length;
+            if (e >= str.length()) {
+                break;
+            }
+            e = qab.e(e + i, str, str2, false);
+        } while (e > 0);
+        sb.append((CharSequence) str, i2, str.length());
+        return sb.toString();
     }
 
-    @Override // r4g
-    public final InputStream a() {
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
-            case 3:
-                if (file.exists()) {
-                    break;
-                }
-                break;
-            case 4:
-                if (file.exists()) {
-                    break;
-                }
-                break;
-        }
-        return new FileInputStream(file);
-    }
-
-    @Override // zab
-    public final Bitmap i(BitmapFactory.Options options) {
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
-        }
-        return BitmapFactory.decodeFile(file.getPath(), options);
+    public static boolean d(String str, String str2) {
+        str.getClass();
+        str2.getClass();
+        return str.startsWith(str2);
     }
 }

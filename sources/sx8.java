@@ -1,64 +1,141 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import android.net.Uri;
+import java.io.InterruptedIOException;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class sx8 implements dh3 {
-    public final /* synthetic */ e a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ nw8 c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class sx8 implements xb6 {
+    public final /* synthetic */ vx8 H;
+    public final Uri b;
+    public final wza c;
+    public final yy6 d;
+    public final vx8 e;
+    public final fr2 f;
+    public volatile boolean n;
+    public long s;
+    public p8f x;
+    public boolean y;
+    public final y21 h = new y21();
+    public boolean r = true;
+    public final long a = sb6.h.getAndIncrement();
+    public v63 w = c(0, null);
 
-    public sx8(nw8 nw8Var, e eVar, Context context) {
-        this.c = nw8Var;
-        this.a = eVar;
-        this.b = context;
+    public sx8(vx8 vx8Var, Uri uri, p63 p63Var, yy6 yy6Var, vx8 vx8Var2, fr2 fr2Var) {
+        this.H = vx8Var;
+        this.b = uri;
+        this.c = new wza(p63Var);
+        this.d = yy6Var;
+        this.e = vx8Var2;
+        this.f = fr2Var;
     }
 
-    @Override // dh3
-    public final void k(hh3 hh3Var) {
-        e eVar = this.a;
-        if (eVar.getMessagesController().S1().J(hh3Var.getDialogId())) {
-            eVar.getOrCreateStoryViewer().getClass();
-            eVar.getOrCreateStoryViewer().H(eVar.getContext(), hh3Var.getDialogId(), new b9b(this.c));
-        }
-    }
-
-    @Override // dh3
-    public final boolean l() {
-        return true;
-    }
-
-    @Override // dh3
-    public final void r() {
-        e eVar = this.a;
-        t8b S1 = eVar.getMessagesController().S1();
-        ArrayList arrayList = S1.h;
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        boolean z = S1.D(0, nth.n(((qnc) arrayList.get(0)).peer)) != 0;
-        ArrayList arrayList2 = new ArrayList();
-        for (int i = 0; i < arrayList.size(); i++) {
-            long n = nth.n(((qnc) arrayList.get(i)).peer);
-            if (!z || S1.D(0, n) != 0) {
-                arrayList2.add(Long.valueOf(n));
+    @Override // xb6
+    public final void a() {
+        h63 h63Var;
+        e84 e84Var;
+        int i;
+        int i2 = 0;
+        String str = null;
+        while (i2 == 0 && !this.n) {
+            try {
+                long j = this.h.a;
+                v63 c = c(j, str);
+                this.w = c;
+                long open = this.c.open(c);
+                if (this.n) {
+                    return;
+                }
+                List list = (List) this.c.a.getResponseHeaders().get("ETag");
+                str = (list == null || list.isEmpty()) ? null : (String) list.get(0);
+                if (open != -1) {
+                    open += j;
+                    vx8 vx8Var = this.H;
+                    vx8Var.L.post(new px8(vx8Var, (byte) 0));
+                }
+                long j2 = open;
+                this.H.N = cn5.d(this.c.a.getResponseHeaders());
+                wza wzaVar = this.c;
+                cn5 cn5Var = this.H.N;
+                if (cn5Var == null || (i = cn5Var.f) == -1) {
+                    h63Var = wzaVar;
+                } else {
+                    h63Var = new an5(wzaVar, i, this);
+                    p8f z = this.H.z(new ux8(0, true));
+                    this.x = z;
+                    z.g(vx8.p0);
+                }
+                this.d.U(h63Var, this.b, this.c.a.getResponseHeaders(), j, j2, this.e);
+                if (this.H.N != null && (e84Var = (e84) this.d.c) != null) {
+                    e84 a = e84Var.a();
+                    if (a instanceof mi7) {
+                        ((mi7) a).t = true;
+                    }
+                }
+                if (this.r) {
+                    yy6 yy6Var = this.d;
+                    long j3 = this.s;
+                    e84 e84Var2 = (e84) yy6Var.c;
+                    e84Var2.getClass();
+                    e84Var2.d(j, j3);
+                    this.r = false;
+                }
+                while (i2 == 0 && !this.n) {
+                    try {
+                        this.f.a();
+                        yy6 yy6Var2 = this.d;
+                        y21 y21Var = this.h;
+                        e84 e84Var3 = (e84) yy6Var2.c;
+                        e84Var3.getClass();
+                        ab3 ab3Var = (ab3) yy6Var2.d;
+                        ab3Var.getClass();
+                        i2 = e84Var3.b(ab3Var, y21Var);
+                        long L = this.d.L();
+                        if (L > this.H.s + j) {
+                            this.f.d();
+                            vx8 vx8Var2 = this.H;
+                            vx8Var2.L.post(vx8Var2.K);
+                            j = L;
+                        }
+                    } catch (InterruptedException unused) {
+                        throw new InterruptedIOException();
+                    }
+                }
+                if (i2 == 1) {
+                    i2 = 0;
+                } else if (this.d.L() != -1) {
+                    this.h.a = this.d.L();
+                }
+                gsh.a(this.c);
+            } finally {
+                if (i2 != 1 && this.d.L() != -1) {
+                    this.h.a = this.d.L();
+                }
+                gsh.a(this.c);
             }
         }
-        eVar.getOrCreateStoryViewer().K(this.b, null, arrayList2, 0, null, null, new b9b(this.c), false);
     }
 
-    @Override // dh3
-    public final void o(hh3 hh3Var) {
+    @Override // xb6
+    public final void b() {
+        this.n = true;
     }
 
-    @Override // dh3
-    public final void u(hh3 hh3Var) {
-    }
-
-    @Override // dh3
-    public final void v(hh3 hh3Var) {
+    public final v63 c(long j, String str) {
+        Map map = vx8.o0;
+        if (str != null && !str.startsWith("W/")) {
+            yq yqVar = new yq(4, (byte) 6);
+            yqVar.O(map.entrySet());
+            yqVar.N("If-Range", str);
+            map = yqVar.h();
+        }
+        Map map2 = Collections.EMPTY_MAP;
+        String str2 = this.H.r;
+        Uri uri = this.b;
+        d7i.l(uri, "The uri must be set.");
+        return new v63(uri, 1, null, map, j, -1L, str2, 6);
     }
 }

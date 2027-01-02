@@ -1,21 +1,10 @@
 // default package
 
-import android.content.Context;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dq7 implements zjf {
-    public final /* synthetic */ rq7 a;
-    public final /* synthetic */ boolean b;
-
-    public /* synthetic */ dq7(rq7 rq7Var, boolean z) {
-        this.a = rq7Var;
-        this.b = z;
-    }
-
-    @Override // zjf
-    public final Object a(Object obj) {
-        boolean z = this.b;
-        return this.a.p1((Context) obj, z);
-    }
+public final class dq7 {
+    public int[] a;
+    public final long b = SystemClock.elapsedRealtime();
 }

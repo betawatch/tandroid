@@ -1,102 +1,52 @@
 // default package
 
-import android.util.SparseIntArray;
-import org.telegram.ui.PrivacyControlActivity;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class qs8 extends zth {
-    public int a;
-    public final SparseIntArray b = new SparseIntArray();
-    public final SparseIntArray c = new SparseIntArray();
-    public final /* synthetic */ PrivacyControlActivity d;
+public final class qs8 extends hd2 {
+    public final /* synthetic */ byte g1 = 1;
+    public final /* synthetic */ boolean[] h1;
+    public final /* synthetic */ Object i1;
+    public final /* synthetic */ Object j1;
 
-    public qs8(PrivacyControlActivity privacyControlActivity) {
-        this.d = privacyControlActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qs8(nza nzaVar, long j, long j2, klb klbVar, mlb mlbVar, String str, boolean z, boolean[] zArr, tza tzaVar) {
+        super(j, j2, klbVar, null, mlbVar, str, 0, true, z, null);
+        this.j1 = nzaVar;
+        this.h1 = zArr;
+        this.i1 = tzaVar;
     }
 
-    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
-        if (i2 >= 0) {
-            sparseIntArray.put(i2, i);
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        byte b = this.g1;
+        Object obj = this.j1;
+        boolean[] zArr = this.h1;
+        Object obj2 = this.i1;
+        switch (b) {
+            case 0:
+                ProfileActivity profileActivity = (ProfileActivity) obj;
+                if (!z && z2 && zArr[0] && d41.a(profileActivity)) {
+                    d41.C(((w8d) obj2).first_name, profileActivity).j();
+                    break;
+                }
+                break;
+            default:
+                tza tzaVar = (tza) obj2;
+                if (!z && z2 && zArr[0] && d41.a(tzaVar)) {
+                    d41.C(((nza) obj).a.first_name, tzaVar).j();
+                    break;
+                }
+                break;
         }
     }
 
-    @Override // zth
-    public final boolean a(int i, int i2) {
-        return b(i, i2);
-    }
-
-    @Override // zth
-    public final boolean b(int i, int i2) {
-        int i3 = this.b.get(i, -1);
-        return i3 == this.c.get(i2, -1) && i3 >= 0;
-    }
-
-    @Override // zth
-    public final int c() {
-        return this.d.w0;
-    }
-
-    @Override // zth
-    public final int d() {
-        return this.a;
-    }
-
-    public final void e(SparseIntArray sparseIntArray) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        sparseIntArray.clear();
-        PrivacyControlActivity privacyControlActivity = this.d;
-        f(1, privacyControlActivity.R, sparseIntArray);
-        f(2, privacyControlActivity.S, sparseIntArray);
-        i = privacyControlActivity.everybodyRow;
-        f(3, i, sparseIntArray);
-        f(4, privacyControlActivity.T, sparseIntArray);
-        i2 = privacyControlActivity.nobodyRow;
-        f(5, i2, sparseIntArray);
-        f(6, privacyControlActivity.l0, sparseIntArray);
-        f(7, privacyControlActivity.U, sparseIntArray);
-        f(8, privacyControlActivity.W, sparseIntArray);
-        f(9, privacyControlActivity.X, sparseIntArray);
-        f(10, privacyControlActivity.Y, sparseIntArray);
-        f(11, privacyControlActivity.Z, sparseIntArray);
-        f(12, privacyControlActivity.a0, sparseIntArray);
-        f(13, privacyControlActivity.b0, sparseIntArray);
-        f(14, privacyControlActivity.c0, sparseIntArray);
-        f(15, privacyControlActivity.d0, sparseIntArray);
-        i3 = privacyControlActivity.photoForRestRow;
-        f(16, i3, sparseIntArray);
-        i4 = privacyControlActivity.currentPhotoForRestRow;
-        f(17, i4, sparseIntArray);
-        f(18, privacyControlActivity.e0, sparseIntArray);
-        f(19, privacyControlActivity.f0, sparseIntArray);
-        f(20, privacyControlActivity.g0, sparseIntArray);
-        f(21, privacyControlActivity.h0, sparseIntArray);
-        i5 = privacyControlActivity.readRow;
-        f(22, i5, sparseIntArray);
-        f(23, privacyControlActivity.i0, sparseIntArray);
-        f(24, privacyControlActivity.j0, sparseIntArray);
-        f(25, privacyControlActivity.k0, sparseIntArray);
-        f(26, privacyControlActivity.m0, sparseIntArray);
-        i6 = privacyControlActivity.priceRow;
-        f(27, i6, sparseIntArray);
-        f(28, privacyControlActivity.o0, sparseIntArray);
-        i7 = privacyControlActivity.showGiftIconRow;
-        f(29, i7, sparseIntArray);
-        f(30, privacyControlActivity.p0, sparseIntArray);
-        i8 = privacyControlActivity.giftTypesHeaderRow;
-        f(31, i8, sparseIntArray);
-        f(32, privacyControlActivity.r0, sparseIntArray);
-        f(33, privacyControlActivity.q0, sparseIntArray);
-        f(34, privacyControlActivity.s0, sparseIntArray);
-        f(35, privacyControlActivity.t0, sparseIntArray);
-        f(36, privacyControlActivity.u0, sparseIntArray);
-        f(37, privacyControlActivity.v0, sparseIntArray);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qs8(ProfileActivity profileActivity, long j, long j2, klb klbVar, mlb mlbVar, mlb mlbVar2, String str, int i, boolean[] zArr, w8d w8dVar) {
+        super(j, j2, klbVar, mlbVar, mlbVar2, str, i, true, false, null);
+        this.j1 = profileActivity;
+        this.h1 = zArr;
+        this.i1 = w8dVar;
     }
 }

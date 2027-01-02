@@ -1,36 +1,39 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.animation.OvershootInterpolator;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class r4a {
-    public int a;
-    public ArrayList b;
-    public float c = 1.0f;
-    public final OvershootInterpolator d = new OvershootInterpolator(3.0f);
-    public final /* synthetic */ s4a e;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class r4a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ u6a b;
+    public final /* synthetic */ i5d c;
+    public final /* synthetic */ long d;
 
-    public r4a(s4a s4aVar) {
-        this.e = s4aVar;
+    public /* synthetic */ r4a(u6a u6aVar, i5d i5dVar, long j, byte b) {
+        this.a = b;
+        this.b = u6aVar;
+        this.c = i5dVar;
+        this.d = j;
     }
 
-    public final void a(Canvas canvas, Drawable drawable, z4a z4aVar, float f) {
-        if (drawable != null) {
-            drawable.setAlpha((int) (f * 255.0f));
-            drawable.draw(canvas);
-            drawable.setColorFilter(this.e.n3.o1);
-        } else if ((z4aVar.r || z4aVar.S) && z4aVar.f != null) {
-            canvas.save();
-            ImageReceiver imageReceiver = z4aVar.f;
-            canvas.clipRect(imageReceiver.O0, imageReceiver.P0, imageReceiver.v(), z4aVar.f.w());
-            z4aVar.f.setAlpha(f);
-            z4aVar.f.g(canvas);
-            canvas.restore();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        i5d i5dVar = this.c;
+        u6a u6aVar = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(Integer.valueOf(i5dVar.message.id));
+                u6aVar.getMessagesStorage().k2(-j, arrayList, true, -1, 0, false, null);
+                break;
+            default:
+                ArrayList arrayList2 = new ArrayList();
+                arrayList2.add(Integer.valueOf(i5dVar.message.id));
+                u6aVar.getMessagesStorage().k2(-j, arrayList2, true, -1, 0, false, null);
+                break;
         }
     }
 }

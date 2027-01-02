@@ -1,208 +1,66 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.media.MediaMetadataRetriever;
+import android.graphics.RectF;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
 public final class mze {
-    public long a;
-    public volatile long b;
-    public int c;
-    public volatile int f;
-    public volatile int g;
-    public final boolean h;
-    public final String i;
-    public final long j;
-    public bze k;
-    public boolean l;
-    public long m;
-    private Path p;
-    public final /* synthetic */ oze q;
-    public final ArrayList d = new ArrayList();
-    public boolean n = false;
-    public final Paint o = new Paint(3);
-    public MediaMetadataRetriever e = new MediaMetadataRetriever();
+    public int a;
+    public boolean b;
+    public qze c;
+    public String d;
+    public long e;
+    public long f;
+    public float g;
+    public float h;
+    public float i;
+    public final RectF j = new RectF();
+    public final un k;
+    public final /* synthetic */ sze l;
 
-    public mze(oze ozeVar, boolean z, final String str, final int i, final int i2, final Long l, final long j, final long j2, final long j3, final Runnable runnable) {
-        this.q = ozeVar;
-        this.h = z;
-        this.i = str;
-        this.j = j2;
-        Utilities.i.b(new Runnable() { // from class: kze
-            /* JADX WARN: Removed duplicated region for block: B:25:0x0087  */
-            /* JADX WARN: Removed duplicated region for block: B:36:0x00e3  */
-            @Override // java.lang.Runnable
-            /*
-                Code decompiled incorrectly, please refer to instructions dump.
-            */
-            public final void run() {
-                int i3;
-                int i4;
-                int i5;
-                mze mzeVar = mze.this;
-                String str2 = str;
-                Long l2 = l;
-                long j4 = j2;
-                long j5 = j3;
-                int i6 = i2;
-                long j6 = j;
-                int i7 = i;
-                Runnable runnable2 = runnable;
-                long maxScrollDuration = mzeVar.q.getMaxScrollDuration();
-                try {
-                    mzeVar.e.setDataSource(str2);
-                    String extractMetadata = mzeVar.e.extractMetadata(9);
-                    if (extractMetadata != null) {
-                        maxScrollDuration = Long.parseLong(extractMetadata);
-                        mzeVar.a = maxScrollDuration;
-                    }
-                    String extractMetadata2 = mzeVar.e.extractMetadata(18);
-                    i5 = extractMetadata2 != null ? Integer.parseInt(extractMetadata2) : 0;
-                    try {
-                        String extractMetadata3 = mzeVar.e.extractMetadata(19);
-                        r16 = extractMetadata3 != null ? Integer.parseInt(extractMetadata3) : 0;
-                        String extractMetadata4 = mzeVar.e.extractMetadata(24);
-                        if (extractMetadata4 != null) {
-                            int parseInt = Integer.parseInt(extractMetadata4);
-                            if (parseInt == 90 || parseInt == 270) {
-                                int i8 = r16;
-                                r16 = i5;
-                                i5 = i8;
-                            }
-                        }
-                        i4 = r16;
-                    } catch (Exception e) {
-                        e = e;
-                        int i9 = r16;
-                        r16 = i5;
-                        i3 = i9;
-                        mzeVar.e = null;
-                        qe4.g(e, true);
-                        i4 = i3;
-                        i5 = r16;
-                        if (l2 != null) {
-                        }
-                        if (j4 != -1) {
-                            maxScrollDuration = j5 - j4;
-                        }
-                        float i10 = Utilities.i((i5 != 0 || i4 == 0) ? 1.0f : i5 / i4, 1.3333334f, 0.5625f);
-                        mzeVar.g = Math.max(1, i6);
-                        mzeVar.f = Math.max(1, (int) Math.ceil(i6 * i10));
-                        int ceil = (int) Math.ceil(((Math.max(maxScrollDuration, j6) / j6) * i7) / mzeVar.f);
-                        mzeVar.c = ceil;
-                        mzeVar.b = (long) (maxScrollDuration / ceil);
-                        mzeVar.m = -mzeVar.b;
-                        if (j4 != -1) {
-                        }
-                        mzeVar.b();
-                        pm.h3(runnable2);
-                    }
-                } catch (Exception e2) {
-                    e = e2;
-                    i3 = 0;
-                }
-                if (l2 != null) {
-                    maxScrollDuration = l2.longValue();
-                    mzeVar.a = maxScrollDuration;
-                }
-                if (j4 != -1 && j5 != -1) {
-                    maxScrollDuration = j5 - j4;
-                }
-                float i102 = Utilities.i((i5 != 0 || i4 == 0) ? 1.0f : i5 / i4, 1.3333334f, 0.5625f);
-                mzeVar.g = Math.max(1, i6);
-                mzeVar.f = Math.max(1, (int) Math.ceil(i6 * i102));
-                int ceil2 = (int) Math.ceil(((Math.max(maxScrollDuration, j6) / j6) * i7) / mzeVar.f);
-                mzeVar.c = ceil2;
-                mzeVar.b = (long) (maxScrollDuration / ceil2);
-                mzeVar.m = -mzeVar.b;
-                if (j4 != -1) {
-                    mzeVar.m = j4 - mzeVar.b;
-                }
-                mzeVar.b();
-                pm.h3(runnable2);
-            }
-        });
+    public mze(sze szeVar) {
+        this.l = szeVar;
+        this.k = new un(360L, szeVar, q33.h);
     }
 
-    public final void a() {
-        this.l = true;
-        bze bzeVar = this.k;
-        if (bzeVar != null) {
-            bzeVar.g();
-            this.k = null;
-        }
-        Utilities.i.a(new jze(this, (byte) 1));
-        ArrayList arrayList = this.d;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            Bitmap bitmap = ((lze) obj).a;
-            if (bitmap != null) {
-                bitmap.recycle();
+    public final void a(boolean z) {
+        sze szeVar = this.l;
+        if (szeVar.getMeasuredWidth() > 0) {
+            qze qzeVar = this.c;
+            if (qzeVar != null) {
+                if (!z) {
+                    return;
+                }
+                qzeVar.a();
+                this.c = null;
             }
-        }
-        this.d.clear();
-        MediaMetadataRetriever mediaMetadataRetriever = this.e;
-        if (mediaMetadataRetriever != null) {
-            try {
-                mediaMetadataRetriever.release();
-            } catch (Exception e) {
-                this.e = null;
-                qe4.g(e, true);
+            Long l = null;
+            boolean z2 = this.b;
+            String str = this.d;
+            int i = szeVar.H1;
+            int i2 = szeVar.K1;
+            int i3 = (i - i2) - i2;
+            int M = pm.M(38.0f);
+            long j = this.e;
+            if (j > 2) {
+                l = Long.valueOf(j);
             }
+            this.c = new qze(szeVar, z2, str, i3, M, l, szeVar.getMaxScrollDuration(), szeVar.d1, szeVar.e1, new x7b(this, (byte) 23));
         }
     }
 
     public final void b() {
-        if (this.n || this.e == null || this.d.size() >= this.c) {
+        sze szeVar = this.l;
+        ArrayList arrayList = szeVar.r;
+        int i = this.a;
+        if (i < 0 || i >= arrayList.size()) {
             return;
         }
-        this.n = true;
-        this.m += this.b;
-        Utilities.i.a(new jze(this, (byte) 0));
-        Utilities.i.b(new jze(this, (byte) 0));
-    }
-
-    public final void c() {
-        MediaMetadataRetriever mediaMetadataRetriever = this.e;
-        if (mediaMetadataRetriever == null) {
+        kze kzeVar = (kze) arrayList.get(this.a);
+        if (szeVar.getMeasuredWidth() <= 0 || kzeVar != null) {
             return;
         }
-        Bitmap bitmap = null;
-        try {
-            bitmap = mediaMetadataRetriever.getFrameAtTime(this.m * 1000, 2);
-            if (bitmap != null) {
-                Bitmap createBitmap = Bitmap.createBitmap(this.f, this.g, Bitmap.Config.ARGB_8888);
-                Canvas canvas = new Canvas(createBitmap);
-                float max = Math.max(this.f / bitmap.getWidth(), this.g / bitmap.getHeight());
-                Rect rect = new Rect(0, 0, bitmap.getWidth(), bitmap.getHeight());
-                Rect rect2 = new Rect((int) ((createBitmap.getWidth() - (bitmap.getWidth() * max)) / 2.0f), (int) ((createBitmap.getHeight() - (bitmap.getHeight() * max)) / 2.0f), (int) (((bitmap.getWidth() * max) + createBitmap.getWidth()) / 2.0f), (int) (((bitmap.getHeight() * max) + createBitmap.getHeight()) / 2.0f));
-                if (this.h) {
-                    Path path = this.p;
-                    if (path == null) {
-                        path = new Path();
-                        this.p = path;
-                    }
-                    path.rewind();
-                    this.p.addCircle(this.f / 2.0f, this.g / 2.0f, Math.min(this.f, this.g) / 2.0f, Path.Direction.CW);
-                    canvas.clipPath(this.p);
-                }
-                canvas.drawBitmap(bitmap, rect, rect2, this.o);
-                bitmap.recycle();
-                bitmap = createBitmap;
-            }
-        } catch (Exception e) {
-            qe4.g(e, true);
-        }
-        pm.h3(new mwe((Object) this, (Object) bitmap, (byte) 4));
+        arrayList.set(this.a, new kze(szeVar, this.d, (szeVar.getMeasuredWidth() - szeVar.getPaddingLeft()) - szeVar.getPaddingRight()));
     }
 }

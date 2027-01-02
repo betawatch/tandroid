@@ -1,125 +1,110 @@
 // default package
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.Locale;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class cp9 extends MetricAffectingSpan {
-    public final fp9 a;
-    public final int b;
-    public final boolean c;
-    public boolean d;
-    public int e;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class cp9 extends e {
+    public static final int[] d = {750000, 1000000, 1200000, 2000000};
+    public final /* synthetic */ byte a;
+    public a89 b;
+    public z79 c;
 
-    public cp9(fp9 fp9Var, int i, boolean z) {
-        this.a = fp9Var;
-        this.b = i;
-        this.c = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ cp9(Bundle bundle, byte b) {
+        super(bundle);
+        this.a = b;
     }
 
-    public final void a(TextPaint textPaint) {
-        Typeface r1;
-        int M;
-        int u0;
-        int i = this.b;
-        int i2 = i & 15;
-        if (i2 == 8) {
-            r1 = Typeface.MONOSPACE;
-        } else if (i2 == 11) {
-            r1 = pm.o();
-        } else if (i2 >= 1 && i2 <= 6) {
-            r1 = TLObject.hasFlag(i, 32) ? pm.r1("fonts/rmediumitalic.ttf") : pm.o();
-        } else if (TLObject.hasFlag(i, 256)) {
-            r1 = Typeface.MONOSPACE;
-        } else {
-            boolean hasFlag = TLObject.hasFlag(i, 16);
-            boolean z = TLObject.hasFlag(i, 32) || i2 == 12;
-            r1 = hasFlag ? z ? pm.r1("fonts/rmediumitalic.ttf") : pm.o() : z ? pm.r1("fonts/ritalic.ttf") : null;
+    public static String e0(int i) {
+        if (i % 1000000 == 0) {
+            return (i / 1000000) + " Mbps";
         }
-        if (r1 != null) {
-            textPaint.setTypeface(r1);
+        if (i > 1000000) {
+            return String.format(Locale.US, "%.1f Mbps", Float.valueOf(i / 1000000.0f));
         }
-        int i3 = oia.S0;
-        if (i2 != 14 || !this.d) {
-            switch (i2) {
-                case 1:
-                    M = pm.M(i3 + 4);
-                    break;
-                case 2:
-                    M = pm.M(i3 + 2);
-                    break;
-                case 3:
-                    M = pm.M(i3 + 1);
-                    break;
-                case 4:
-                case 5:
-                case 6:
-                    M = pm.M(i3);
-                    break;
-                case 7:
-                case 13:
-                    M = pm.M(i3 - 2);
-                    break;
-                case 8:
-                    int i4 = i3 - 2;
-                    M = pm.M(Math.max(Math.min(10, i4), i4 - this.e));
-                    break;
-                case 9:
-                case 11:
-                case 12:
-                    M = pm.M(i3 - 2);
-                    break;
-                case 10:
-                    M = pm.M(i3 - 2);
-                    break;
-                case 14:
-                    M = pm.M(Math.max(8, i3 - 2));
-                    break;
-                case 15:
-                    M = pm.M(i3 - 2);
-                    break;
-                default:
-                    M = pm.M(i3);
-                    break;
-            }
-        } else {
-            M = pm.M(i3);
-        }
-        if (TLObject.hasFlag(i, 6144)) {
-            M -= pm.M(4.0f);
-        }
-        textPaint.setTextSize(M);
-        if (!this.c) {
-            textPaint.setFlags(TLObject.setFlag(TLObject.setFlag(textPaint.getFlags(), 8, TLObject.hasFlag(i, 64)), 16, TLObject.hasFlag(i, 128)));
-            if (i2 != 8) {
-                fp9 fp9Var = this.a;
-                if (i2 == 11) {
-                    u0 = ave.u0(fp9Var.D() ? ave.Nb : ave.Hd, fp9Var.D);
-                } else if (i2 == 10) {
-                    u0 = ave.q1(0.5f, ave.u0(fp9Var.D() ? ave.Qc : ave.Pc, fp9Var.D));
-                } else {
-                    u0 = ave.u0(fp9Var.D() ? ave.Qc : ave.Pc, fp9Var.D);
-                }
-                textPaint.setColor(u0);
-            }
-        }
-        if (TLObject.hasFlag(i, TLObject.FLAG_12)) {
-            textPaint.baselineShift -= pm.M(6.0f);
-        } else if (TLObject.hasFlag(i, 2048)) {
-            textPaint.baselineShift = pm.M(2.0f) + textPaint.baselineShift;
-        }
+        return (i / 1000) + " kbps";
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        a(textPaint);
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        switch (this.a) {
+            case 0:
+                setHasOwnBackground(true);
+                this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+                this.simpleActionBar.setTitle(md6.M0(2131745513, null));
+                this.simpleActionBar.setActionBarMenuOnItemClick(new yk8(this, (byte) 17));
+                FrameLayout frameLayout = new FrameLayout(context);
+                this.fragmentView = frameLayout;
+                a89 a89Var = new a89(context, null);
+                this.b = a89Var;
+                a89Var.z1();
+                this.b.setSectionsDrawBackground(true);
+                this.b.setLayoutManager(new h66());
+                this.b.setVerticalScrollBarEnabled(false);
+                a89 a89Var2 = this.b;
+                n40 n40Var = new n40(context, (byte) 1);
+                this.c = n40Var;
+                a89Var2.setAdapter(n40Var);
+                this.b.setOnItemClickListener(new k09(this, (byte) 5));
+                frameLayout.addView(this.b, f2i.c(-1.0f, -1));
+                break;
+            default:
+                setHasOwnBackground(true);
+                this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+                this.simpleActionBar.setTitle(md6.M0(2131753872, null));
+                this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 4));
+                FrameLayout frameLayout2 = new FrameLayout(context);
+                this.fragmentView = frameLayout2;
+                a89 a89Var3 = new a89(context, null);
+                this.b = a89Var3;
+                a89Var3.setSectionsDrawBackground(true);
+                this.b.z1();
+                this.b.setLayoutManager(new h66());
+                this.b.setVerticalScrollBarEnabled(false);
+                a89 a89Var4 = this.b;
+                n40 n40Var2 = new n40(context, (byte) 0);
+                this.c = n40Var2;
+                a89Var4.setAdapter(n40Var2);
+                this.b.setOnItemClickListener(new t(this, (byte) 6));
+                frameLayout2.addView(this.b, f2i.c(-1.0f, -1));
+                break;
+        }
+        return this.fragmentView;
     }
 
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        a(textPaint);
+    public final void g0(int i, CharSequence[] charSequenceArr, bl9 bl9Var) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
+        String M0 = md6.M0(i, null);
+        bf bfVar = alertDialog$Builder.a;
+        bfVar.V = M0;
+        alertDialog$Builder.e(charSequenceArr, new bj((Object) this, (Object) bl9Var, (byte) 10));
+        showDialog(bfVar);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final a89 getListViewForSimpleGlass() {
+        switch (this.a) {
+        }
+        return this.b;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        byte b = this.a;
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        byte b = this.a;
+        return true;
     }
 }

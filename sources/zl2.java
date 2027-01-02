@@ -1,195 +1,122 @@
 // default package
 
-import java.util.AbstractCollection;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.NoSuchElementException;
-import java.util.Set;
+import android.view.View;
 
-/* loaded from: classes.dex */
-public abstract class zl2 extends fm2 {
-    public static final void e(Iterable iterable, StringBuilder sb, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, CharSequence charSequence4, hu4 hu4Var) {
-        iterable.getClass();
-        sb.append(charSequence2);
-        int i = 0;
-        for (Object obj : iterable) {
-            i++;
-            if (i > 1) {
-                sb.append(charSequence);
-            }
-            agb.a(sb, obj, hu4Var);
-        }
-        sb.append(charSequence3);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class zl2 extends krf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ zl2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static String f(Iterable iterable, String str, String str2, String str3, hu4 hu4Var, int i) {
-        if ((i & 1) != 0) {
-            str = ", ";
-        }
-        String str4 = str;
-        String str5 = (i & 2) != 0 ? "" : str2;
-        String str6 = (i & 4) != 0 ? "" : str3;
-        if ((i & 32) != 0) {
-            hu4Var = null;
-        }
-        iterable.getClass();
-        StringBuilder sb = new StringBuilder();
-        e(iterable, sb, str4, str5, str6, "...", hu4Var);
-        return sb.toString();
-    }
-
-    public static List g(Iterable iterable, int i) {
-        Object next;
-        iterable.getClass();
-        if (i < 0) {
-            qba.n(of4.q(i, "Requested element count ", " is less than zero."));
-            return null;
-        }
-        f44 f44Var = f44.a;
-        if (i == 0) {
-            return f44Var;
-        }
-        if (iterable instanceof Collection) {
-            if (i >= ((Collection) iterable).size()) {
-                return k(iterable);
-            }
-            if (i == 1) {
-                if (iterable instanceof List) {
-                    List list = (List) iterable;
-                    if (list.isEmpty()) {
-                        throw new NoSuchElementException("List is empty.");
-                    }
-                    next = list.get(0);
-                } else {
-                    Iterator it = iterable.iterator();
-                    if (!it.hasNext()) {
-                        throw new NoSuchElementException("Collection is empty.");
-                    }
-                    next = it.next();
-                }
-                return am2.a(next);
-            }
-        }
-        ArrayList arrayList = new ArrayList(i);
-        Iterator it2 = iterable.iterator();
-        int i2 = 0;
-        while (it2.hasNext()) {
-            arrayList.add(it2.next());
-            i2++;
-            if (i2 == i) {
+    @Override // krf
+    public final void b(View view, int i, int i2) {
+        switch (this.a) {
+            case 1:
+                ((ho2) view).getClass();
                 break;
-            }
-        }
-        int size = arrayList.size();
-        return size != 0 ? size != 1 ? arrayList : am2.a(arrayList.get(0)) : f44Var;
-    }
-
-    public static byte[] h(ArrayList arrayList) {
-        byte[] bArr = new byte[arrayList.size()];
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            bArr[i] = ((Number) obj).byteValue();
-            i++;
-        }
-        return bArr;
-    }
-
-    public static final void i(Iterable iterable, AbstractCollection abstractCollection) {
-        iterable.getClass();
-        Iterator it = iterable.iterator();
-        while (it.hasNext()) {
-            abstractCollection.add(it.next());
+            case 2:
+                f83 f83Var = (f83) view;
+                f83Var.j3 = i;
+                f83Var.q3.clear();
+                f83Var.x3 = f83Var.I1(6) + f83Var.K1(6) <= 0;
+                f83Var.L1();
+                f83Var.M1(false);
+                f83Var.B0(0);
+                break;
         }
     }
 
-    public static int[] j(ArrayList arrayList) {
-        int[] iArr = new int[arrayList.size()];
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            iArr[i] = ((Number) obj).intValue();
-            i++;
-        }
-        return iArr;
-    }
-
-    public static List k(Iterable iterable) {
-        ArrayList arrayList;
-        iterable.getClass();
-        boolean z = iterable instanceof Collection;
-        f44 f44Var = f44.a;
-        if (!z) {
-            if (z) {
-                arrayList = new ArrayList((Collection) iterable);
-            } else {
-                arrayList = new ArrayList();
-                i(iterable, arrayList);
-            }
-            int size = arrayList.size();
-            return size != 0 ? size != 1 ? arrayList : am2.a(arrayList.get(0)) : f44Var;
-        }
-        Collection collection = (Collection) iterable;
-        int size2 = collection.size();
-        if (size2 == 0) {
-            return f44Var;
-        }
-        if (size2 != 1) {
-            return new ArrayList(collection);
-        }
-        return am2.a(iterable instanceof List ? ((List) iterable).get(0) : collection.iterator().next());
-    }
-
-    public static long[] l(Collection collection) {
-        collection.getClass();
-        long[] jArr = new long[collection.size()];
-        Iterator it = collection.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            jArr[i] = ((Number) it.next()).longValue();
-            i++;
-        }
-        return jArr;
-    }
-
-    public static Set m(Iterable iterable) {
-        iterable.getClass();
-        if (iterable instanceof Collection) {
-            Collection collection = (Collection) iterable;
-            int size = collection.size();
-            if (size != 0) {
-                if (size != 1) {
-                    LinkedHashSet linkedHashSet = new LinkedHashSet(bp6.b(collection.size()));
-                    i(iterable, linkedHashSet);
-                    return linkedHashSet;
+    @Override // krf
+    public final View d(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                fg2 fg2Var = (fg2) obj;
+                return i != 1 ? i != 2 ? (cm2) fg2Var.b : (fm2) fg2Var.d : (bm2) fg2Var.c;
+            case 1:
+                jo2 jo2Var = (jo2) obj;
+                return i == 2 ? jo2Var.v1 : i == 0 ? jo2Var.t1 : jo2Var.u1;
+            case 2:
+                i83 i83Var = (i83) obj;
+                f83 f83Var = new f83(i83Var, i83Var.getParentActivity());
+                i83Var.e.add(f83Var);
+                return f83Var;
+            case 3:
+                return (View) ((zl7) obj).l1.get(i);
+            default:
+                d78 d78Var = (d78) obj;
+                if (i == 1) {
+                    return d78Var.h;
                 }
-                Set singleton = Collections.singleton(iterable instanceof List ? ((List) iterable).get(0) : collection.iterator().next());
-                singleton.getClass();
-                return singleton;
-            }
-        } else {
-            LinkedHashSet linkedHashSet2 = new LinkedHashSet();
-            i(iterable, linkedHashSet2);
-            int size2 = linkedHashSet2.size();
-            if (size2 != 0) {
-                if (size2 != 1) {
-                    return linkedHashSet2;
+                if (i == 0) {
+                    return d78Var.n;
                 }
-                Set singleton2 = Collections.singleton(linkedHashSet2.iterator().next());
-                singleton2.getClass();
-                return singleton2;
-            }
+                return null;
         }
-        return i44.a;
+    }
+
+    @Override // krf
+    public final int e() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return 3;
+            case 1:
+                return ((jo2) obj).G1 ? 1 : 3;
+            case 2:
+                return 4;
+            case 3:
+                return ((zl7) obj).l1.size();
+            default:
+                return 2;
+        }
+    }
+
+    @Override // krf
+    public final CharSequence g(int i) {
+        switch (this.a) {
+            case 0:
+                return i != 1 ? i != 2 ? md6.M0(2131747201, null).toUpperCase() : md6.M0(2131747200, null).toUpperCase() : md6.M0(2131747195, null).toUpperCase();
+            case 1:
+            default:
+                return super.g(i);
+            case 2:
+                return i != 0 ? i != 1 ? i != 2 ? i != 3 ? "" : md6.M0(2131747896, null) : md6.M0(2131747894, null) : md6.M0(2131747897, null) : md6.M0(2131747898, null);
+        }
+    }
+
+    @Override // krf
+    public final int h(int i) {
+        switch (this.a) {
+            case 0:
+                return i;
+            case 1:
+                if (((jo2) this.b).G1 || i == 2) {
+                    return 2;
+                }
+                return i == 0 ? 0 : 1;
+            case 2:
+            default:
+                return super.h(i);
+            case 3:
+            case 4:
+                return i;
+        }
+    }
+
+    private final void i(View view, int i, int i2) {
+    }
+
+    private final void j(View view, int i, int i2) {
+    }
+
+    private final void k(View view, int i, int i2) {
     }
 }

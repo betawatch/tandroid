@@ -1,38 +1,156 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.os.Bundle;
+import android.support.v4.media.MediaMetadataCompat;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.Arrays;
+import java.util.MissingFormatArgumentException;
+import org.json.JSONArray;
+import org.json.JSONException;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class yu6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zv6 b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ String d;
+public final class yu6 {
+    public final Bundle a;
 
-    public /* synthetic */ yu6(zv6 zv6Var, ArrayList arrayList, String str, byte b) {
-        this.a = b;
-        this.b = zv6Var;
-        this.c = arrayList;
-        this.d = str;
+    public yu6(MediaMetadataCompat mediaMetadataCompat) {
+        Bundle bundle = new Bundle(mediaMetadataCompat.a);
+        this.a = bundle;
+        yy6.F(bundle);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        ArrayList arrayList = this.c;
-        zv6 zv6Var = this.b;
-        switch (b) {
-            case 0:
-                pm.h3(new yu6(zv6Var, arrayList, str, (byte) 2));
-                break;
-            case 1:
-                zv6Var.c(str, arrayList);
-                break;
-            default:
-                zv6Var.c(str, arrayList);
-                break;
+    public static boolean f(Bundle bundle) {
+        return "1".equals(bundle.getString("gcm.n.e")) || "1".equals(bundle.getString("gcm.n.e".replace("gcm.n.", "gcm.notification.")));
+    }
+
+    public static String k(String str) {
+        return str.startsWith("gcm.n.") ? str.substring(6) : str;
+    }
+
+    public final boolean a(String str) {
+        String e = e(str);
+        return "1".equals(e) || Boolean.parseBoolean(e);
+    }
+
+    public final Integer b(String str) {
+        String e = e(str);
+        if (TextUtils.isEmpty(e)) {
+            return null;
         }
+        try {
+            return Integer.valueOf(Integer.parseInt(e));
+        } catch (NumberFormatException unused) {
+            Log.w("NotificationParams", "Couldn't parse value of " + k(str) + "(" + e + ") into an int");
+            return null;
+        }
+    }
+
+    public final JSONArray c(String str) {
+        String e = e(str);
+        if (TextUtils.isEmpty(e)) {
+            return null;
+        }
+        try {
+            return new JSONArray(e);
+        } catch (JSONException unused) {
+            Log.w("NotificationParams", "Malformed JSON for key " + k(str) + ": " + e + ", falling back to default");
+            return null;
+        }
+    }
+
+    public final String d(Resources resources, String str, String str2) {
+        String[] strArr;
+        String e = e(str2);
+        if (!TextUtils.isEmpty(e)) {
+            return e;
+        }
+        String e2 = e(str2.concat("_loc_key"));
+        if (TextUtils.isEmpty(e2)) {
+            return null;
+        }
+        int identifier = resources.getIdentifier(e2, "string", str);
+        if (identifier == 0) {
+            Log.w("NotificationParams", k(str2.concat("_loc_key")) + " resource not found: " + str2 + " Default value will be used.");
+            return null;
+        }
+        JSONArray c = c(str2.concat("_loc_args"));
+        if (c == null) {
+            strArr = null;
+        } else {
+            int length = c.length();
+            strArr = new String[length];
+            for (int i = 0; i < length; i++) {
+                strArr[i] = c.optString(i);
+            }
+        }
+        if (strArr == null) {
+            return resources.getString(identifier);
+        }
+        try {
+            return resources.getString(identifier, strArr);
+        } catch (MissingFormatArgumentException e3) {
+            Log.w("NotificationParams", "Missing format argument for " + k(str2) + ": " + Arrays.toString(strArr) + " Default value will be used.", e3);
+            return null;
+        }
+    }
+
+    public final String e(String str) {
+        Bundle bundle = this.a;
+        if (!bundle.containsKey(str) && str.startsWith("gcm.n.")) {
+            String replace = !str.startsWith("gcm.n.") ? str : str.replace("gcm.n.", "gcm.notification.");
+            if (bundle.containsKey(replace)) {
+                str = replace;
+            }
+        }
+        return bundle.getString(str);
+    }
+
+    public final Bundle g() {
+        Bundle bundle = this.a;
+        Bundle bundle2 = new Bundle(bundle);
+        for (String str : bundle.keySet()) {
+            if (!str.startsWith("google.c.a.") && !str.equals("from")) {
+                bundle2.remove(str);
+            }
+        }
+        return bundle2;
+    }
+
+    public final void h(String str, Bitmap bitmap) {
+        cu cuVar = MediaMetadataCompat.d;
+        if (!cuVar.containsKey(str) || ((Integer) cuVar.get(str)).intValue() == 2) {
+            this.a.putParcelable(str, bitmap);
+        } else {
+            ld6.l(tm6.p("The ", str, " key cannot be used to put a Bitmap"));
+        }
+    }
+
+    public final void i(long j) {
+        cu cuVar = MediaMetadataCompat.d;
+        if (!cuVar.containsKey("android.media.metadata.DURATION") || ((Integer) cuVar.get("android.media.metadata.DURATION")).intValue() == 0) {
+            this.a.putLong("android.media.metadata.DURATION", j);
+        } else {
+            ld6.l("The android.media.metadata.DURATION key cannot be used to put a long");
+        }
+    }
+
+    public final void j(String str, String str2) {
+        cu cuVar = MediaMetadataCompat.d;
+        if (!cuVar.containsKey(str) || ((Integer) cuVar.get(str)).intValue() == 1) {
+            this.a.putCharSequence(str, str2);
+        } else {
+            ld6.l(tm6.p("The ", str, " key cannot be used to put a String"));
+        }
+    }
+
+    public yu6() {
+        this.a = new Bundle();
+    }
+
+    public yu6(Bundle bundle) {
+        this.a = new Bundle(bundle);
     }
 }

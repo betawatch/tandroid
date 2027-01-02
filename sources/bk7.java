@@ -1,70 +1,13 @@
 // default package
 
-import android.util.Pair;
+import java.io.Serializable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class bk7 implements f3a {
-    public final long[] a;
-    public final long[] b;
-    public final long c;
-
-    public bk7(long j, long[] jArr, long[] jArr2) {
-        this.a = jArr;
-        this.b = jArr2;
-        this.c = j == -9223372036854775807L ? pjf.X(jArr2[jArr2.length - 1]) : j;
-    }
-
-    public static Pair i(long j, long[] jArr, long[] jArr2) {
-        int f = pjf.f(jArr, j, true);
-        long j2 = jArr[f];
-        long j3 = jArr2[f];
-        int i = f + 1;
-        if (i == jArr.length) {
-            return Pair.create(Long.valueOf(j2), Long.valueOf(j3));
-        }
-        return Pair.create(Long.valueOf(j), Long.valueOf(((long) ((jArr[i] == j2 ? 0.0d : (j - j2) / (r6 - j2)) * (jArr2[i] - j3))) + j3));
-    }
-
-    @Override // f3a
-    public final long a(long j) {
-        return pjf.X(((Long) i(j, this.a, this.b).second).longValue());
-    }
-
-    @Override // f3a
-    public final long b() {
-        return -1L;
-    }
-
-    @Override // f3a
-    public final long c() {
-        return 0L;
-    }
-
-    @Override // a3a
-    public final boolean d() {
-        return true;
-    }
-
-    @Override // a3a
-    public final boolean e() {
-        return false;
-    }
-
-    @Override // a3a
-    public final z2a f(long j) {
-        Pair i = i(pjf.n0(pjf.k(j, 0L, this.c)), this.b, this.a);
-        c3a c3aVar = new c3a(pjf.X(((Long) i.first).longValue()), ((Long) i.second).longValue());
-        return new z2a(c3aVar, c3aVar);
-    }
-
-    @Override // f3a
-    public final int g() {
-        return -2147483647;
-    }
-
-    @Override // a3a
-    public final long h() {
-        return this.c;
+public final class bk7 implements fdb, Serializable {
+    @Override // fdb
+    public final Object get() {
+        return new ArrayList(2);
     }
 }

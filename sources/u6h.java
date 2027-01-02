@@ -1,25 +1,19 @@
 // default package
 
-import java.util.concurrent.CancellationException;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class u6h {
-    public static final u6h b;
-    public static final u6h c;
-    public final CancellationException a;
+public final class u6h implements vt7 {
+    public static final u6h a = new u6h();
 
     static {
-        if (gii.d) {
-            c = null;
-            b = null;
-        } else {
-            c = new u6h(null);
-            b = new u6h(null);
-        }
+        zlg.o(dja.p(skg.class, zlg.k(dja.p(skg.class, zlg.k(dja.p(skg.class, zlg.k(dja.p(skg.class, zlg.k(dja.p(skg.class, zlg.k(dja.p(skg.class, new rjg(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    public u6h(CancellationException cancellationException) {
-        this.a = cancellationException;
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

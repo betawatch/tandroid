@@ -1,151 +1,120 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.animation.PathInterpolator;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class nn3 extends GestureDetector.SimpleOnGestureListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ View b;
+public final class nn3 extends FrameLayout {
+    public final TextView a;
+    public final en b;
+    public final Drawable c;
+    public final boolean d;
+    public final Paint e;
+    public final Paint f;
+    public long h;
 
-    public /* synthetic */ nn3(View view, byte b) {
-        this.a = b;
-        this.b = view;
+    public nn3(Context context, jm3 jm3Var, int i, int i2, boolean z) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.e = paint;
+        this.f = new Paint(1);
+        this.d = z;
+        setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 19.0f);
+        textView.setGravity(17);
+        addView(textView, f2i.d(28, 28.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
+        long j = jm3Var.b;
+        if (j != 0) {
+            this.b = en.m(i2, j, null, 2);
+        } else if (jm3Var.f != 0) {
+            Drawable mutate = context.getResources().getDrawable(jm3Var.f).mutate();
+            this.c = mutate;
+            mutate.setColorFilter(new PorterDuffColorFilter(eve.v0(null, eve.z8, false), PorterDuff.Mode.SRC_IN));
+        } else if (jm3Var.d) {
+            sd sdVar = new sd(context);
+            this.c = sdVar;
+            sdVar.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+        }
+        TextView textView2 = new TextView(context);
+        this.a = textView2;
+        textView2.setText(jm3Var.a());
+        textView2.setTextSize(1, 16.0f);
+        textView2.setTextColor(i);
+        textView2.setSingleLine(true);
+        textView2.setGravity(16);
+        addView(textView2, f2i.d(-2, -1.0f, 3, 54.0f, 0.0f, 40.0f, 0.0f));
+        op1.r(paint, Paint.Style.STROKE, 1.75f);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setColor(i);
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
-    public final boolean onDoubleTap(MotionEvent motionEvent) {
-        byte b = this.a;
-        View view = this.b;
-        switch (b) {
-            case 2:
-                ex7 ex7Var = (ex7) view;
-                float min = Math.min(19.0f, (float) Math.floor(ex7Var.f + 1.0f));
-                float x = motionEvent.getX();
-                float y = motionEvent.getY();
-                ValueAnimator valueAnimator = ex7Var.I;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(ex7Var.f, min);
-                ex7Var.I = ofFloat;
-                ofFloat.setDuration(250L);
-                ex7Var.I.addUpdateListener(new hy1(ex7Var, x, y, (byte) 6));
-                ex7Var.I.start();
-                return true;
-            case 3:
-                mxe mxeVar = (mxe) view;
-                int i = mxeVar.g6;
-                if (mxeVar.bf != 2 || cw6.e0(i).T() == null) {
-                    return false;
-                }
-                boolean X5 = mxeVar.getMessageObject().X5(p99.c(cw6.e0(i).T()), false);
-                mxeVar.P3(mxeVar.getMessageObject(), null, false, false, false, false);
-                mxeVar.requestLayout();
-                l99.b(false);
-                if (X5) {
-                    pxe pxeVar = mxeVar.cf;
-                    l99.d(pxeVar.y, null, pxeVar.r[1], null, motionEvent.getX(), motionEvent.getY(), p99.c(cw6.e0(i).T()), mxeVar.g6, 0);
-                    l99.f();
-                }
-                mxeVar.getViewTreeObserver().addOnPreDrawListener(new jb(this, (byte) 10));
-                return true;
-            default:
-                return super.onDoubleTap(motionEvent);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        float height = getHeight() / 2.0f;
+        en enVar = this.b;
+        if (enVar != null) {
+            int M = pm.M(24.0f);
+            int M2 = pm.M(16.0f);
+            vm vmVar = enVar.k;
+            if (vmVar != null && vmVar.B() && this.h == 0) {
+                this.h = SystemClock.uptimeMillis();
+            }
+            float min = this.h == 0 ? 0.0f : Math.min(1.0f, (SystemClock.uptimeMillis() - this.h) / 260.0f);
+            if (min < 1.0f) {
+                int q1 = eve.q1((1.0f - min) * 0.08f, this.a.getCurrentTextColor());
+                Paint paint = this.f;
+                paint.setColor(q1);
+                canvas.drawRoundRect(pm.M(1.0f) + M2, height - pm.M(11.0f), (M2 + M) - pm.M(1.0f), height + pm.M(11.0f), pm.M(7.0f), pm.M(7.0f), paint);
+                invalidate();
+            }
+            enVar.setAlpha((int) (min * 255.0f));
+            float f = M / 2.0f;
+            enVar.setBounds(M2, (int) (height - f), M + M2, (int) (f + height));
+            enVar.draw(canvas);
+        } else {
+            Drawable drawable = this.c;
+            if (drawable != null) {
+                int M3 = pm.M(24.0f);
+                int M4 = pm.M(16.0f);
+                float f2 = M3 / 2.0f;
+                drawable.setBounds(M4, (int) (height - f2), M3 + M4, (int) (f2 + height));
+                drawable.draw(canvas);
+            }
+        }
+        if (this.d) {
+            float width = getWidth() - pm.M(26.0f);
+            Paint paint2 = this.e;
+            canvas.drawLine(width - pm.M(5.0f), height, width - pm.M(1.5f), height + pm.M(3.5f), paint2);
+            canvas.drawLine(width - pm.M(1.5f), height + pm.M(3.5f), width + pm.M(5.5f), height - pm.M(4.0f), paint2);
         }
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        byte b = this.a;
-        View view = this.b;
-        switch (b) {
-            case 0:
-                on3 on3Var = (on3) view;
-                on3Var.n = true;
-                on3Var.a();
-                return true;
-            case 2:
-                ((ex7) view).H.forceFinished(true);
-            case 1:
-                return true;
-            default:
-                return super.onDown(motionEvent);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        en enVar = this.b;
+        if (enVar != null) {
+            enVar.b(this);
         }
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        switch (this.a) {
-            case 2:
-                ex7 ex7Var = (ex7) this.b;
-                ex7Var.S = 0;
-                ex7Var.R = 0;
-                ex7Var.H.fling(0, 0, (int) (-f), (int) (-f2), TLObject.FLAG_31, ConnectionsManager.DEFAULT_DATACENTER_ID, TLObject.FLAG_31, ConnectionsManager.DEFAULT_DATACENTER_ID);
-                ex7Var.postInvalidateOnAnimation();
-                return true;
-            default:
-                return super.onFling(motionEvent, motionEvent2, f, f2);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        en enVar = this.b;
+        if (enVar != null) {
+            enVar.o(this);
         }
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        byte b = this.a;
-        View view = this.b;
-        switch (b) {
-            case 0:
-                lv4 lv4Var = ((on3) view).a;
-                lv4Var.d -= f * 0.5f;
-                lv4Var.i -= f2 * 0.05f;
-                return true;
-            case 1:
-            default:
-                return super.onScroll(motionEvent, motionEvent2, f, f2);
-            case 2:
-                ((ex7) view).c(f, f2);
-                return true;
-        }
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        byte b = this.a;
-        View view = this.b;
-        switch (b) {
-            case 0:
-                on3 on3Var = (on3) view;
-                lv4 lv4Var = on3Var.a;
-                if (Math.abs(lv4Var.d) <= 10.0f) {
-                    float max = Math.max(1.0f, on3Var.getWidth() / 2.0f);
-                    float x = ((max - motionEvent.getX()) * ((((float) Math.random()) * 30.0f) + 40.0f)) / max;
-                    float y = ((max - motionEvent.getY()) * ((((float) Math.random()) * 30.0f) + 40.0f)) / max;
-                    on3Var.a();
-                    float f = lv4Var.d;
-                    float f2 = lv4Var.i;
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    on3Var.d = ofFloat;
-                    ofFloat.setDuration(220L);
-                    on3Var.d.setInterpolator(new PathInterpolator(0.23f, 1.0f, 0.32f, 1.0f));
-                    on3Var.d.addUpdateListener(new in(this, f, x, f2, y, (byte) 2));
-                    on3Var.d.addListener(new qf2((Object) this, (byte) 15));
-                    on3Var.d.start();
-                    break;
-                }
-                break;
-            case 1:
-                r47 r47Var = ((q47) view).e;
-                if (!r47Var.c.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY()) && (r47Var.f.getLeft() >= motionEvent.getX() || motionEvent.getX() >= r47Var.f.getRight() || r47Var.f.getTop() >= motionEvent.getY() || motionEvent.getY() >= r47Var.f.getBottom())) {
-                    r47Var.e(false);
-                }
-                break;
-        }
-        return super.onSingleTapUp(motionEvent);
     }
 }

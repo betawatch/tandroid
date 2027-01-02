@@ -1,27 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class o17 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ g27 b;
+import java.util.ArrayList;
 
-    public /* synthetic */ o17(g27 g27Var, byte b) {
-        this.a = b;
-        this.b = g27Var;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class o17 implements h17 {
+    public final mn6 a;
+    public int d;
+    public boolean e;
+    public final ArrayList c = new ArrayList();
+    public final Object b = new Object();
+
+    public o17(ki0 ki0Var, boolean z) {
+        this.a = new mn6(ki0Var, z);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        g27 g27Var = this.b;
-        switch (b) {
-            case 0:
-                g27Var.m0(new o17(g27Var, (byte) 1));
-                break;
-            default:
-                g27Var.p0();
-                break;
-        }
+    @Override // h17
+    public final Object a() {
+        return this.b;
+    }
+
+    @Override // h17
+    public final dze b() {
+        return this.a.o;
     }
 }

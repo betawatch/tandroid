@@ -1,28 +1,70 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class b38 extends cf9 {
-    public final /* synthetic */ sdb I;
+public final /* synthetic */ class b38 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ i48 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b38(sdb sdbVar, Context context, q38 q38Var, Bitmap bitmap, Bitmap bitmap2, nn0 nn0Var) {
-        super(context, q38Var, bitmap, bitmap2, nn0Var);
-        this.I = sdbVar;
+    public /* synthetic */ b38(i48 i48Var, byte b) {
+        this.a = b;
+        this.b = i48Var;
     }
 
-    @Override // cf9
-    public final void g(c21 c21Var) {
-        int indexOf = c21.a.indexOf(c21Var);
-        int i = indexOf + 1;
-        if (i <= 1) {
-            indexOf = i;
+    @Override // java.lang.Runnable
+    public final void run() {
+        ViewGroup viewGroup;
+        byte b = this.a;
+        int i = 0;
+        i48 i48Var = this.b;
+        switch (b) {
+            case 0:
+                ViewGroup[] viewGroupArr = i48Var.d0;
+                if (viewGroupArr == null || (viewGroup = viewGroupArr[0]) == null || viewGroup.getVisibility() != 0) {
+                    return;
+                }
+                i48Var.c0[0].requestFocus();
+                pm.J3(i48Var.c0[0]);
+                return;
+            case 1:
+                i48Var.presentFragment(i48Var.l1, true);
+                i48Var.l1 = null;
+                return;
+            case 2:
+                EditTextBoldCursor[] editTextBoldCursorArr = i48Var.e0;
+                if (editTextBoldCursorArr != null) {
+                    i48Var.T1(editTextBoldCursorArr[0]);
+                    return;
+                }
+                return;
+            case 3:
+                pm.J3(i48Var.c0[2]);
+                return;
+            case 4:
+                break;
+            case 5:
+                i48Var.I1();
+                return;
+            default:
+                i48Var.finishFragment();
+                return;
         }
-        sdb sdbVar = this.I;
-        sdbVar.O0.b(indexOf);
-        sdbVar.s(c21Var);
+        while (i < i48Var.g0.getChildCount()) {
+            View childAt = i48Var.g0.getChildAt(i);
+            if (childAt instanceof h48) {
+                i48Var.g0.removeView(childAt);
+                i--;
+            }
+            i++;
+        }
+        i48Var.I1();
+        i48Var.u1.clear();
+        i48Var.t1.clear();
+        i48Var.H.values.clear();
+        i48Var.c2();
     }
 }

@@ -1,152 +1,403 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
+import java.util.Arrays;
+import java.util.Collections;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class uf5 {
-    public float a;
-    public float b;
-    public float c;
-    public boolean e;
-    public final bm0 f;
-    public final bm0 g;
-    public boolean h;
-    public byte i;
-    public float d = 0.0f;
-    public float j = 0.0f;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class uf5 implements wv3 {
+    public static final float[] l = {1.0f, 1.0f, 1.0909091f, 0.90909094f, 1.4545455f, 1.2121212f, 1.0f};
+    public final gz9 a;
+    public final r18 b;
+    public final boolean[] c = new boolean[4];
+    public final sf5 d;
+    public final fl7 e;
+    public tf5 f;
+    public long g;
+    public String h;
+    public p8f i;
+    public boolean j;
+    public long k;
 
-    public uf5(int i, int i2) {
-        bm0 bm0Var = new bm0(6);
-        this.f = bm0Var;
-        bm0 bm0Var2 = new bm0(8);
-        this.g = bm0Var2;
-        float f = i;
-        bm0Var.a = f;
-        float f2 = i2;
-        bm0Var.b = f2;
-        bm0Var2.a = f;
-        bm0Var2.b = f2;
-        bm0Var.b();
-        bm0Var2.b();
-        int i3 = ave.Zg;
-        bm0Var.d.setColor(en2.p(ave.v0(null, i3, false), 38));
-        bm0Var2.d.setColor(en2.p(ave.v0(null, i3, false), 38));
+    /* JADX WARN: Type inference failed for: r0v1, types: [byte[], java.io.Serializable] */
+    public uf5(gz9 gz9Var) {
+        this.a = gz9Var;
+        sf5 sf5Var = new sf5();
+        sf5Var.e = new byte[128];
+        this.d = sf5Var;
+        this.k = -9223372036854775807L;
+        this.e = new fl7(jq7.H2);
+        this.b = new r18();
     }
 
-    public final void a(Canvas canvas, float f, float f2, View view) {
-        bm0 bm0Var = this.f;
-        Paint paint = bm0Var.d;
-        if (a3i.e(512)) {
-            float f3 = (this.a * 0.4f) + 0.8f;
-            if (this.e || this.d != 0.0f) {
-                canvas.save();
-                float interpolation = t43.f.getInterpolation(this.d) * f3;
-                canvas.scale(interpolation, interpolation, f, f2);
-                if (!this.h) {
-                    byte b = this.i;
-                    float f4 = this.j;
-                    if (b != 1) {
-                        if (f4 != 1.0f) {
-                            float f5 = f4 + 0.10666667f;
-                            this.j = f5;
-                            if (f5 > 1.0f) {
-                                this.j = 1.0f;
-                            }
-                        }
-                    } else if (f4 != 0.0f) {
-                        float f6 = f4 - 0.10666667f;
-                        this.j = f6;
-                        if (f6 < 0.0f) {
-                            this.j = 0.0f;
-                        }
-                    }
-                    paint.setColor(en2.p(en2.f(this.j, ave.v0(null, ave.Zg, false), ave.v0(null, this.i == 2 ? ave.bh : ave.Yg, false)), 38));
+    /* JADX WARN: Removed duplicated region for block: B:44:0x0257  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x0259  */
+    /* JADX WARN: Removed duplicated region for block: B:63:0x00ee  */
+    /* JADX WARN: Removed duplicated region for block: B:68:0x0127  */
+    /* JADX WARN: Removed duplicated region for block: B:71:0x013e  */
+    @Override // wv3
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(r18 r18Var) {
+        int i;
+        int i2;
+        boolean z;
+        int i3;
+        int i4;
+        float f;
+        this.f.getClass();
+        this.i.getClass();
+        int i5 = r18Var.b;
+        int i6 = r18Var.c;
+        byte[] bArr = r18Var.a;
+        this.g += r18Var.a();
+        this.i.e(r18Var.a(), r18Var);
+        while (true) {
+            int b = dpg.b(bArr, i5, i6, this.c);
+            sf5 sf5Var = this.d;
+            fl7 fl7Var = this.e;
+            if (b == i6) {
+                if (!this.j) {
+                    sf5Var.b(i5, i6, bArr);
                 }
-                bm0Var.e(this.a, 1.0f);
-                bm0Var.a(f, f2, canvas, paint);
-                float f7 = this.a;
-                bm0 bm0Var2 = this.g;
-                bm0Var2.e(f7, 1.0f);
-                bm0Var2.a(f, f2, canvas, paint);
-                canvas.restore();
-            }
-            if (this.d != 0.0f) {
-                view.invalidate();
-            }
-        }
-    }
-
-    public final float b() {
-        float f = (this.a * 0.2f) + 0.9f;
-        float interpolation = t43.g.getInterpolation(this.d);
-        return of4.A(1.0f, interpolation, 1.0f, f * interpolation);
-    }
-
-    public final void c(double d) {
-        float f = ((float) d) / 80.0f;
-        float f2 = 0.0f;
-        if (!this.e) {
-            f = 0.0f;
-        }
-        if (f > 1.0f) {
-            f2 = 1.0f;
-        } else if (f >= 0.0f) {
-            f2 = f;
-        }
-        this.b = f2;
-        this.c = (f2 - this.a) / 200.0f;
-    }
-
-    public final void d(int i) {
-        this.h = true;
-        this.f.d.setColor(i);
-    }
-
-    public final void e(View view, boolean z) {
-        if (this.e != z) {
-            view.invalidate();
-        }
-        this.e = z;
-    }
-
-    public final void f() {
-        float f = this.b;
-        float f2 = this.a;
-        if (f != f2) {
-            float f3 = this.c;
-            float f4 = (16.0f * f3) + f2;
-            this.a = f4;
-            if (f3 > 0.0f) {
-                if (f4 > f) {
-                    this.a = f;
-                }
-            } else if (f4 < f) {
-                this.a = f;
-            }
-        }
-        boolean z = this.e;
-        float f5 = this.d;
-        if (z) {
-            if (f5 != 1.0f) {
-                float f6 = f5 + 0.045714285f;
-                this.d = f6;
-                if (f6 > 1.0f) {
-                    this.d = 1.0f;
+                this.f.a(i5, i6, bArr);
+                if (fl7Var != null) {
+                    fl7Var.a(i5, i6, bArr);
                     return;
                 }
                 return;
             }
-            return;
-        }
-        if (f5 != 0.0f) {
-            float f7 = f5 - 0.045714285f;
-            this.d = f7;
-            if (f7 < 0.0f) {
-                this.d = 0.0f;
+            int i7 = b + 3;
+            byte b2 = r18Var.a[i7];
+            int i8 = b2 & 255;
+            int i9 = b - i5;
+            if (this.j) {
+                i = i6;
+                i2 = i7;
+            } else {
+                if (i9 > 0) {
+                    sf5Var.b(i5, b, bArr);
+                }
+                int i10 = i9 < 0 ? -i9 : 0;
+                byte b3 = sf5Var.d;
+                if (b3 != 0) {
+                    i = i6;
+                    if (b3 == 1) {
+                        i2 = i7;
+                        i4 = 0;
+                        if (i8 != 181) {
+                            dog.g("H263Reader", "Unexpected start code value");
+                            sf5Var.c = false;
+                            sf5Var.a = 0;
+                            sf5Var.d = (byte) 0;
+                        } else {
+                            sf5Var.d = (byte) 2;
+                        }
+                    } else if (b3 != 2) {
+                        i2 = i7;
+                        if (b3 != 3) {
+                            if (b3 != 4) {
+                                fce.a();
+                                return;
+                            }
+                            if (i8 == 179 || i8 == 181) {
+                                sf5Var.a -= i10;
+                                sf5Var.c = false;
+                                p8f p8fVar = this.i;
+                                int i11 = sf5Var.b;
+                                String str = this.h;
+                                str.getClass();
+                                byte[] copyOf = Arrays.copyOf((byte[]) sf5Var.e, sf5Var.a);
+                                ue1 ue1Var = new ue1(copyOf.length, copyOf);
+                                ue1Var.o(i11);
+                                ue1Var.o(4);
+                                ue1Var.m();
+                                ue1Var.n(8);
+                                if (ue1Var.e()) {
+                                    ue1Var.n(4);
+                                    ue1Var.n(3);
+                                }
+                                int f2 = ue1Var.f(4);
+                                if (f2 == 15) {
+                                    int f3 = ue1Var.f(8);
+                                    int f4 = ue1Var.f(8);
+                                    if (f4 == 0) {
+                                        dog.g("H263Reader", "Invalid aspect ratio");
+                                        f = 1.0f;
+                                        if (ue1Var.e()) {
+                                            ue1Var.n(2);
+                                            ue1Var.n(1);
+                                            if (ue1Var.e()) {
+                                                ue1Var.n(15);
+                                                ue1Var.m();
+                                                ue1Var.n(15);
+                                                ue1Var.m();
+                                                ue1Var.n(15);
+                                                ue1Var.m();
+                                                ue1Var.n(3);
+                                                ue1Var.n(11);
+                                                ue1Var.m();
+                                                ue1Var.n(15);
+                                                ue1Var.m();
+                                            }
+                                        }
+                                        if (ue1Var.f(2) != 0) {
+                                            dog.g("H263Reader", "Unhandled video object layer shape");
+                                        }
+                                        ue1Var.m();
+                                        int f5 = ue1Var.f(16);
+                                        ue1Var.m();
+                                        if (ue1Var.e()) {
+                                            if (f5 == 0) {
+                                                dog.g("H263Reader", "Invalid vop_increment_time_resolution");
+                                            } else {
+                                                int i12 = 0;
+                                                for (int i13 = f5 - 1; i13 > 0; i13 >>= 1) {
+                                                    i12++;
+                                                }
+                                                ue1Var.n(i12);
+                                            }
+                                        }
+                                        ue1Var.m();
+                                        int f6 = ue1Var.f(13);
+                                        ue1Var.m();
+                                        int f7 = ue1Var.f(13);
+                                        ue1Var.m();
+                                        ue1Var.m();
+                                        vo4 vo4Var = new vo4();
+                                        vo4Var.a = str;
+                                        vo4Var.r = ch7.n("video/mp2t");
+                                        vo4Var.s = ch7.n("video/mp4v-es");
+                                        vo4Var.z = f6;
+                                        vo4Var.A = f7;
+                                        vo4Var.H = f;
+                                        vo4Var.v = Collections.singletonList(copyOf);
+                                        dja.s(vo4Var, p8fVar);
+                                        this.j = true;
+                                    } else {
+                                        f = f3 / f4;
+                                        if (ue1Var.e()) {
+                                        }
+                                        if (ue1Var.f(2) != 0) {
+                                        }
+                                        ue1Var.m();
+                                        int f52 = ue1Var.f(16);
+                                        ue1Var.m();
+                                        if (ue1Var.e()) {
+                                        }
+                                        ue1Var.m();
+                                        int f62 = ue1Var.f(13);
+                                        ue1Var.m();
+                                        int f72 = ue1Var.f(13);
+                                        ue1Var.m();
+                                        ue1Var.m();
+                                        vo4 vo4Var2 = new vo4();
+                                        vo4Var2.a = str;
+                                        vo4Var2.r = ch7.n("video/mp2t");
+                                        vo4Var2.s = ch7.n("video/mp4v-es");
+                                        vo4Var2.z = f62;
+                                        vo4Var2.A = f72;
+                                        vo4Var2.H = f;
+                                        vo4Var2.v = Collections.singletonList(copyOf);
+                                        dja.s(vo4Var2, p8fVar);
+                                        this.j = true;
+                                    }
+                                } else if (f2 < 7) {
+                                    f = l[f2];
+                                    if (ue1Var.e()) {
+                                    }
+                                    if (ue1Var.f(2) != 0) {
+                                    }
+                                    ue1Var.m();
+                                    int f522 = ue1Var.f(16);
+                                    ue1Var.m();
+                                    if (ue1Var.e()) {
+                                    }
+                                    ue1Var.m();
+                                    int f622 = ue1Var.f(13);
+                                    ue1Var.m();
+                                    int f722 = ue1Var.f(13);
+                                    ue1Var.m();
+                                    ue1Var.m();
+                                    vo4 vo4Var22 = new vo4();
+                                    vo4Var22.a = str;
+                                    vo4Var22.r = ch7.n("video/mp2t");
+                                    vo4Var22.s = ch7.n("video/mp4v-es");
+                                    vo4Var22.z = f622;
+                                    vo4Var22.A = f722;
+                                    vo4Var22.H = f;
+                                    vo4Var22.v = Collections.singletonList(copyOf);
+                                    dja.s(vo4Var22, p8fVar);
+                                    this.j = true;
+                                } else {
+                                    dog.g("H263Reader", "Invalid aspect ratio");
+                                    f = 1.0f;
+                                    if (ue1Var.e()) {
+                                    }
+                                    if (ue1Var.f(2) != 0) {
+                                    }
+                                    ue1Var.m();
+                                    int f5222 = ue1Var.f(16);
+                                    ue1Var.m();
+                                    if (ue1Var.e()) {
+                                    }
+                                    ue1Var.m();
+                                    int f6222 = ue1Var.f(13);
+                                    ue1Var.m();
+                                    int f7222 = ue1Var.f(13);
+                                    ue1Var.m();
+                                    ue1Var.m();
+                                    vo4 vo4Var222 = new vo4();
+                                    vo4Var222.a = str;
+                                    vo4Var222.r = ch7.n("video/mp2t");
+                                    vo4Var222.s = ch7.n("video/mp4v-es");
+                                    vo4Var222.z = f6222;
+                                    vo4Var222.A = f7222;
+                                    vo4Var222.H = f;
+                                    vo4Var222.v = Collections.singletonList(copyOf);
+                                    dja.s(vo4Var222, p8fVar);
+                                    this.j = true;
+                                }
+                            } else {
+                                i4 = 0;
+                            }
+                        } else if ((b2 & 240) != 32) {
+                            dog.g("H263Reader", "Unexpected start code value");
+                            i4 = 0;
+                            sf5Var.c = false;
+                            sf5Var.a = 0;
+                            sf5Var.d = (byte) 0;
+                        } else {
+                            i4 = 0;
+                            sf5Var.b = sf5Var.a;
+                            sf5Var.d = (byte) 4;
+                        }
+                    } else {
+                        i2 = i7;
+                        i4 = 0;
+                        if (i8 > 31) {
+                            dog.g("H263Reader", "Unexpected start code value");
+                            sf5Var.c = false;
+                            sf5Var.a = 0;
+                            sf5Var.d = (byte) 0;
+                        } else {
+                            sf5Var.d = (byte) 3;
+                        }
+                    }
+                } else {
+                    i = i6;
+                    i2 = i7;
+                    i4 = 0;
+                    if (i8 == 176) {
+                        sf5Var.d = (byte) 1;
+                        sf5Var.c = true;
+                    }
+                }
+                sf5Var.b(i4, 3, sf5.f);
             }
+            this.f.a(i5, b, bArr);
+            if (fl7Var != null) {
+                if (i9 > 0) {
+                    fl7Var.a(i5, b, bArr);
+                    i3 = 0;
+                } else {
+                    i3 = -i9;
+                }
+                if (fl7Var.b(i3)) {
+                    int m = dpg.m(fl7Var.e, fl7Var.d);
+                    String str2 = ojf.a;
+                    byte[] bArr2 = fl7Var.d;
+                    r18 r18Var2 = this.b;
+                    r18Var2.L(m, bArr2);
+                    this.a.a(this.k, r18Var2);
+                }
+                if (i8 == 178) {
+                    z = true;
+                    if (r18Var.a[b + 2] == 1) {
+                        fl7Var.d(i8);
+                    }
+                    int i14 = i - b;
+                    this.f.b(i14, this.g - i14, this.j);
+                    tf5 tf5Var = this.f;
+                    long j = this.k;
+                    tf5Var.e = i8;
+                    tf5Var.d = false;
+                    tf5Var.b = (i8 != 182 || i8 == 179) ? z : false;
+                    tf5Var.c = i8 != 182 ? z : false;
+                    tf5Var.f = 0;
+                    tf5Var.h = j;
+                    i6 = i;
+                    i5 = i2;
+                }
+            }
+            z = true;
+            int i142 = i - b;
+            this.f.b(i142, this.g - i142, this.j);
+            tf5 tf5Var2 = this.f;
+            long j2 = this.k;
+            tf5Var2.e = i8;
+            tf5Var2.d = false;
+            tf5Var2.b = (i8 != 182 || i8 == 179) ? z : false;
+            tf5Var2.c = i8 != 182 ? z : false;
+            tf5Var2.f = 0;
+            tf5Var2.h = j2;
+            i6 = i;
+            i5 = i2;
         }
+    }
+
+    @Override // wv3
+    public final void b() {
+        dpg.a(this.c);
+        sf5 sf5Var = this.d;
+        sf5Var.c = false;
+        sf5Var.a = 0;
+        sf5Var.d = (byte) 0;
+        tf5 tf5Var = this.f;
+        if (tf5Var != null) {
+            tf5Var.b = false;
+            tf5Var.c = false;
+            tf5Var.d = false;
+            tf5Var.e = -1;
+        }
+        fl7 fl7Var = this.e;
+        if (fl7Var != null) {
+            fl7Var.c();
+        }
+        this.g = 0L;
+        this.k = -9223372036854775807L;
+    }
+
+    @Override // wv3
+    public final void d() {
+        this.f.getClass();
+        this.f.b(0, this.g, this.j);
+        tf5 tf5Var = this.f;
+        tf5Var.b = false;
+        tf5Var.c = false;
+        tf5Var.d = false;
+        tf5Var.e = -1;
+    }
+
+    @Override // wv3
+    public final void e(int i, long j) {
+        this.k = j;
+    }
+
+    @Override // wv3
+    public final void f(g84 g84Var, ldf ldfVar) {
+        ldfVar.a();
+        ldfVar.b();
+        this.h = ldfVar.e;
+        ldfVar.b();
+        p8f D1 = g84Var.D1(ldfVar.d, 2);
+        this.i = D1;
+        this.f = new tf5(D1);
+        this.a.b(g84Var, ldfVar);
+    }
+
+    @Override // wv3
+    public final void c() {
     }
 }

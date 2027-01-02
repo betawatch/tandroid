@@ -2,16 +2,16 @@
 
 import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class w6d extends a2d {
+public final class w6d extends e2d {
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateSavedGifs";
+        return "updateRecentEmojiStatuses";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1821035490);
+        outputSerializedData.writeInt32(821314523);
     }
 }

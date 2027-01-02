@@ -1,114 +1,75 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
+import android.content.Context;
 import android.view.View;
-import android.widget.FrameLayout;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class t21 extends FrameLayout {
-    public final /* synthetic */ c41 H;
-    public final h31 a;
-    public final Rect b;
-    public final GestureDetector c;
-    public boolean d;
-    public boolean e;
-    public float f;
-    public float h;
-    public float n;
-    public boolean r;
-    public boolean s;
-    public boolean w;
-    public boolean x;
-    public final /* synthetic */ FrameLayout y;
+public abstract class t21 extends c31 {
+    private s21 button;
+    private int childrenMeasuredWidth;
+    ave resourcesProvider;
+    public p31 timerView;
+    private boolean wrapWidth;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t21(c41 c41Var, h31 h31Var, FrameLayout frameLayout) {
-        super(h31Var.getContext());
-        this.H = c41Var;
-        this.y = frameLayout;
-        this.b = new Rect();
-        this.a = h31Var;
-        GestureDetector gestureDetector = new GestureDetector(h31Var.getContext(), new r31(this, h31Var, (byte) 0));
-        this.c = gestureDetector;
-        gestureDetector.setIsLongpressEnabled(false);
-        addView(h31Var);
+    public t21(Context context, ave aveVar) {
+        super(context, aveVar);
+        this.resourcesProvider = aveVar;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:47:0x010e  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x0119  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        View.OnClickListener onClickListener;
-        boolean z = this.e;
-        h31 h31Var = this.a;
-        if (!z) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            Rect rect = this.b;
-            h31Var.getHitRect(rect);
-            if (!rect.contains((int) x, (int) y)) {
-                return false;
-            }
+    public s21 getButton() {
+        return this.button;
+    }
+
+    @Override // android.view.ViewGroup
+    public void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
+        s21 s21Var = this.button;
+        if (s21Var != null && view != s21Var) {
+            i2 = op1.h(12.0f, s21Var.getMeasuredWidth(), i2);
         }
-        this.c.onTouchEvent(motionEvent);
-        int actionMasked = motionEvent.getActionMasked();
-        FrameLayout frameLayout = this.y;
-        c41 c41Var = this.H;
-        byte b = 1;
-        if (actionMasked == 0) {
-            if (!this.e && !this.s) {
-                h31Var.animate().cancel();
-                this.n = 0.0f;
-                this.h = 0.0f;
-                this.r = false;
-                this.f = h31Var.getTranslationX();
-                System.currentTimeMillis();
-                c41 c41Var2 = h31Var.bulletin;
-                this.d = c41Var2 == null || c41Var2.n;
-                this.e = true;
-                c41Var.i(false);
-                if (frameLayout.getParent() != null) {
-                    frameLayout.getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                if (h31Var.onClickListener != null) {
-                    h31Var.setPressed(true);
-                    return true;
-                }
-            }
-        } else if ((actionMasked == 1 || actionMasked == 3) && this.e) {
-            if (!this.s) {
-                if (Math.abs(this.f) > h31Var.getWidth() / 3.0f) {
-                    float signum = Math.signum(this.f) * h31Var.getWidth();
-                    float f = this.f;
-                    h31Var.animate().translationX(signum).alpha(((f > 0.0f ? 1 : (f == 0.0f ? 0 : -1)) < 0 && this.w) || ((f > 0.0f ? 1 : (f == 0.0f ? 0 : -1)) > 0 && this.x) ? 0.0f : 1.0f).setDuration(200L).setInterpolator(pm.G).withEndAction(new tu(this, signum, b)).start();
-                    this.e = false;
-                    c41Var.i(true);
-                    if (frameLayout.getParent() != null) {
-                        frameLayout.getParent().requestDisallowInterceptTouchEvent(false);
-                    }
-                    if (h31Var.onClickListener != null) {
-                        h31Var.setPressed(false);
-                    }
-                } else {
-                    h31Var.animate().translationX(0.0f).alpha(1.0f).setDuration(200L).start();
-                }
-            }
-            if (actionMasked == 1 && h31Var.isPressed() && (onClickListener = h31Var.onClickListener) != null && !this.r) {
-                onClickListener.onClick(h31Var);
-            }
-            this.e = false;
-            c41Var.i(true);
-            if (frameLayout.getParent() != null) {
-            }
-            if (h31Var.onClickListener != null) {
-            }
+        super.measureChildWithMargins(view, i, i2, i3, i4);
+        if (view != this.button) {
+            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
+            this.childrenMeasuredWidth = Math.max(this.childrenMeasuredWidth, view.getMeasuredWidth() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin);
         }
-        return true;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public void onMeasure(int i, int i2) {
+        this.childrenMeasuredWidth = 0;
+        if (this.wrapWidth) {
+            i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_31);
+        }
+        super.onMeasure(i, i2);
+        if (this.button == null || View.MeasureSpec.getMode(i) != Integer.MIN_VALUE) {
+            return;
+        }
+        setMeasuredDimension(this.button.getMeasuredWidth() + this.childrenMeasuredWidth, getMeasuredHeight());
+    }
+
+    public void setButton(s21 s21Var) {
+        s21 s21Var2 = this.button;
+        if (s21Var2 != null) {
+            removeCallback(s21Var2);
+            removeView(this.button);
+        }
+        this.button = s21Var;
+        if (s21Var != null) {
+            addCallback(s21Var);
+            addView(s21Var, 0, f2i.h(-2.0f, -2.0f, 8388629));
+        }
+    }
+
+    public void setTimer() {
+        p31 p31Var = new p31(getContext(), this.resourcesProvider);
+        this.timerView = p31Var;
+        p31Var.b = 5000L;
+        addView(p31Var, f2i.i(20.0f, 20.0f, 8388627, 21.0f, 0.0f, 21.0f, 0.0f));
+    }
+
+    public void setWrapWidth() {
+        this.wrapWidth = true;
     }
 }

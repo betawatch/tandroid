@@ -1,47 +1,62 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
-import android.view.KeyEvent;
-import android.widget.TextView;
-import org.telegram.ui.LaunchActivity;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class bc5 extends y30 {
-    public final /* synthetic */ byte H;
-    public final /* synthetic */ Context I;
-    public final /* synthetic */ KeyEvent.Callback J;
+public abstract class bc5 extends FrameLayout {
+    public int a;
+    public sd5 b;
+    public uc5 c;
+    public kc2 d;
+    public boolean e;
+    public final boolean f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ bc5(KeyEvent.Callback callback, Context context, Context context2, byte b) {
+    public bc5(Context context, boolean z) {
         super(context);
-        this.H = b;
-        this.J = callback;
-        this.I = context2;
+        this.f = z;
     }
 
-    @Override // y30
-    public final TextView a() {
-        byte b = this.H;
-        Context context = this.I;
-        switch (b) {
-            case 0:
-                TextView textView = new TextView((LaunchActivity) context);
-                of4.x(textView, ave.Qg, null, 1, 20.0f);
-                textView.setGravity(51);
-                textView.setSingleLine(true);
-                textView.setEllipsize(TextUtils.TruncateAt.END);
-                textView.setOnClickListener(new ug3(this, textView, (byte) 25));
-                return textView;
-            default:
-                np6 np6Var = new np6(context);
-                bwe.X(np6Var, ave.Bj, ((v2a) this.J).R);
-                np6Var.setTextSize(1, 12.0f);
-                np6Var.setEllipsize(TextUtils.TruncateAt.END);
-                np6Var.setSingleLine(true);
-                np6Var.setPadding(pm.M(0.0f), 0, pm.M(0.0f), pm.M(0.0f));
-                return np6Var;
+    public float getItemHeight() {
+        return this.b != null ? r0.F() : getMeasuredHeight();
+    }
+
+    public kc2 getParticipant() {
+        return this.d;
+    }
+
+    public uc5 getRenderer() {
+        return this.c;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e = true;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.e = false;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (this.f) {
+            ((View) getParent()).getMeasuredWidth();
+            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.F(), TLObject.FLAG_30));
+        } else {
+            float f = vb5.t5 ? 3.0f : 2.0f;
+            float M = (pm.q.x - (pm.M(14.0f) << 1)) + (vb5.t5 ? -pm.M(90.0f) : 0);
+            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) ((vb5.u5 ? M / 2.0f : M / f) + pm.M(4.0f)), TLObject.FLAG_30));
         }
+    }
+
+    public void setRenderer(uc5 uc5Var) {
+        this.c = uc5Var;
     }
 }

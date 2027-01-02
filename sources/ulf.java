@@ -4,41 +4,41 @@ import android.os.Parcel;
 import com.google.android.gms.tasks.TaskCompletionSource;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ulf implements p08, bc8, fqg, esi, fe9 {
-    public static final blh a(Object obj, Object obj2) {
-        blh blhVar = (blh) obj;
-        blh blhVar2 = (blh) obj2;
-        if (!blhVar2.isEmpty()) {
-            if (!blhVar.a) {
-                if (blhVar.isEmpty()) {
-                    blhVar = new blh();
+public final class ulf implements zx7, j98, zpg, xri, ma9 {
+    public static final ukh a(Object obj, Object obj2) {
+        ukh ukhVar = (ukh) obj;
+        ukh ukhVar2 = (ukh) obj2;
+        if (!ukhVar2.isEmpty()) {
+            if (!ukhVar.a) {
+                if (ukhVar.isEmpty()) {
+                    ukhVar = new ukh();
                 } else {
-                    blh blhVar3 = new blh(blhVar);
-                    blhVar3.a = true;
-                    blhVar = blhVar3;
+                    ukh ukhVar3 = new ukh(ukhVar);
+                    ukhVar3.a = true;
+                    ukhVar = ukhVar3;
                 }
             }
-            blhVar.c();
-            if (!blhVar2.isEmpty()) {
-                blhVar.putAll(blhVar2);
+            ukhVar.c();
+            if (!ukhVar2.isEmpty()) {
+                ukhVar.putAll(ukhVar2);
             }
         }
-        return blhVar;
+        return ukhVar;
     }
 
-    @Override // fe9
+    @Override // ma9
     public final void accept(Object obj, Object obj2) {
-        vph vphVar = (vph) ((fui) obj).k();
-        hch hchVar = new hch((TaskCompletionSource) obj2, (byte) 2);
+        oph ophVar = (oph) ((yti) obj).k();
+        ach achVar = new ach((TaskCompletionSource) obj2, (byte) 2);
         Parcel obtain = Parcel.obtain();
         obtain.writeInterfaceToken("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
-        int i = yug.a;
-        obtain.writeStrongBinder(hchVar);
+        int i = rug.a;
+        obtain.writeStrongBinder(achVar);
         Parcel obtain2 = Parcel.obtain();
         try {
-            vphVar.a.transact(1, obtain, obtain2, 0);
+            ophVar.a.transact(1, obtain, obtain2, 0);
             obtain2.readException();
         } finally {
             obtain.recycle();
@@ -46,13 +46,13 @@ public final class ulf implements p08, bc8, fqg, esi, fe9 {
         }
     }
 
-    @Override // fqg
+    @Override // zpg
     public final byte[] c(int i, int i2, byte[] bArr) {
         return Arrays.copyOfRange(bArr, i, i2 + i);
     }
 
-    @Override // bc8
-    public final /* bridge */ /* synthetic */ Object e(qi9 qi9Var) {
+    @Override // j98
+    public final /* bridge */ /* synthetic */ Object e(ve9 ve9Var) {
         return null;
     }
 }

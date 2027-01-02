@@ -1,24 +1,62 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import j$.util.Objects;
-import java.util.Map;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class hhg implements ac8 {
-    public final /* synthetic */ BasePendingResult a;
-    public final /* synthetic */ k49 b;
+public final class hhg extends a35 {
+    public final Bundle F;
 
-    public hhg(k49 k49Var, BasePendingResult basePendingResult) {
-        this.a = basePendingResult;
-        Objects.requireNonNull(k49Var);
-        this.b = k49Var;
+    public hhg(ee4 ee4Var, g35 g35Var, h35 h35Var, Context context, Looper looper) {
+        super(jq7.p3, ee4Var, g35Var, h35Var, context, looper);
+        this.F = new Bundle();
     }
 
-    @Override // ac8
-    public final void a(Status status) {
-        ((Map) this.b.b).remove(this.a);
+    @Override // ai0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.identity.internal.ISignInService");
+        return queryLocalInterface instanceof big ? (big) queryLocalInterface : new big(iBinder, "com.google.android.gms.auth.api.identity.internal.ISignInService", (byte) 2);
+    }
+
+    @Override // ai0
+    public final a94[] f() {
+        return qrg.b;
+    }
+
+    @Override // ai0
+    public final Bundle h() {
+        return this.F;
+    }
+
+    @Override // ai0
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override // ai0
+    public final String l() {
+        return "com.google.android.gms.auth.api.identity.internal.ISignInService";
+    }
+
+    @Override // ai0
+    public final String n() {
+        return "com.google.android.gms.auth.api.identity.service.signin.START";
+    }
+
+    @Override // ai0
+    public final boolean p() {
+        return true;
+    }
+
+    @Override // ai0
+    public final boolean x() {
+        return true;
     }
 }

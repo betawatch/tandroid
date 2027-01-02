@@ -1,71 +1,91 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.ImageView;
+import android.net.Uri;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import java.util.Locale;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class l6g extends zef {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class l6g extends e4 {
+    public static final Parcelable.Creator<l6g> CREATOR = new reg((byte) 9);
+    public final int a;
+    public final Uri b;
+    public final int c;
+    public final int d;
 
-    static {
-        zef.h(new l6g());
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public l6g(JSONObject jSONObject) {
+        this(r0, jSONObject.optInt("width", 0), jSONObject.optInt("height", 0));
+        Uri uri = Uri.EMPTY;
+        if (jSONObject.has("url")) {
+            try {
+                uri = Uri.parse(jSONObject.getString("url"));
+            } catch (JSONException unused) {
+            }
+        }
     }
 
-    @Override // zef
-    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
-        m6g m6gVar = (m6g) view;
-        String str = affVar.o;
-        String str2 = (String) affVar.m;
-        long j = affVar.C;
-        ImageView imageView = m6gVar.a;
-        m6gVar.b.setText(str);
-        ky0 ky0Var = m6gVar.c;
-        ky0Var.setText(str2);
-        if (TextUtils.isEmpty(str)) {
-            ky0Var.setTranslationY(-pm.M(14.0f));
-            ky0Var.setScaleX(1.3f);
-            ky0Var.setScaleY(1.3f);
-        } else {
-            ky0Var.setTranslationY(0.0f);
-            ky0Var.setScaleX(1.0f);
-            ky0Var.setScaleY(1.0f);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        m6gVar.e = str2;
-        if (TextUtils.isEmpty(str)) {
-            str = (str2.isEmpty() || TextUtils.isEmpty(str2)) ? "" : str2;
+        if (obj != null && (obj instanceof l6g)) {
+            l6g l6gVar = (l6g) obj;
+            if (y5i.a(this.b, l6gVar.b) && this.c == l6gVar.c && this.d == l6gVar.d) {
+                return true;
+            }
         }
-        String charSequence = str.toString();
-        en enVar = m6gVar.d;
-        if (enVar != null) {
-            enVar.o(imageView);
-            m6gVar.d = null;
-        }
-        m6gVar.h = null;
-        if (j != 0) {
-            en m = en.m(zhf.w0, j, null, 1);
-            m6gVar.d = m;
-            m.b(imageView);
-            imageView.setImageDrawable(m6gVar.d);
-        } else {
-            ShapeDrawable Z = ave.Z(pm.M(6.0f), ave.q1(0.1f, ave.v0(null, ave.A6, false)));
-            m6gVar.h = Z;
-            in2 in2Var = new in2(Z, new vj5(charSequence));
-            int M = pm.M(28.0f);
-            int M2 = pm.M(28.0f);
-            in2Var.h = M;
-            in2Var.n = M2;
-            imageView.setImageDrawable(in2Var);
-        }
-        m6gVar.f = z;
-        m6gVar.invalidate();
+        return false;
     }
 
-    @Override // zef
-    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
-        return new m6g(context);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.b, Integer.valueOf(this.c), Integer.valueOf(this.d)});
+    }
+
+    public final String toString() {
+        Locale locale = Locale.US;
+        String uri = this.b.toString();
+        StringBuilder p = sr2.p("Image ", this.c, "x", this.d, " ");
+        p.append(uri);
+        return p.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9i.r(parcel, 20293);
+        c9i.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        c9i.k(parcel, 2, this.b, i);
+        c9i.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        c9i.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        c9i.s(parcel, r);
+    }
+
+    public l6g(Uri uri, int i, int i2) {
+        this(1, uri, i, i2);
+        if (uri == null) {
+            ld6.l("url cannot be null");
+            throw null;
+        }
+        if (i < 0 || i2 < 0) {
+            ld6.l("width and height must not be negative");
+            throw null;
+        }
+    }
+
+    public l6g(int i, Uri uri, int i2, int i3) {
+        this.a = i;
+        this.b = uri;
+        this.c = i2;
+        this.d = i3;
     }
 }

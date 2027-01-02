@@ -1,44 +1,99 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.ViewTreeObserver;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class iy1 implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ ux1 a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ ChatActivityEnterView d;
+public interface iy1 {
+    void A();
 
-    public iy1(ChatActivityEnterView chatActivityEnterView, ux1 ux1Var, float f, float f2) {
-        this.d = chatActivityEnterView;
-        this.a = ux1Var;
-        this.b = f;
-        this.c = f2;
-    }
+    boolean A0(long j);
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        sba sbaVar;
-        ux1 ux1Var = this.a;
-        ux1Var.getViewTreeObserver().removeOnPreDrawListener(this);
-        ChatActivityEnterView chatActivityEnterView = this.d;
-        tw1 tw1Var = chatActivityEnterView.U0;
-        if (chatActivityEnterView.I0 == ux1Var && (sbaVar = chatActivityEnterView.t0) != null && sbaVar.getVisibility() != 0) {
-            float left = (this.b - ux1Var.getLeft()) - chatActivityEnterView.L;
-            float left2 = this.c - tw1Var.getLeft();
-            ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(150L);
-            duration.setInterpolator(t43.f);
-            duration.addUpdateListener(new hy1(this, left, left2, (byte) 0));
-            duration.addListener(new w5(this, duration, (byte) 14));
-            chatActivityEnterView.t0.setTag(duration);
-            chatActivityEnterView.K = left;
-            chatActivityEnterView.J2();
-            tw1Var.setTranslationX(left2);
-            duration.start();
-        }
-        return true;
-    }
+    void B(float f);
+
+    boolean C0();
+
+    void D(boolean z);
+
+    void E0(CharSequence charSequence, boolean z, boolean z2);
+
+    void F0();
+
+    boolean G0();
+
+    void H();
+
+    void H0();
+
+    void I0();
+
+    void L0();
+
+    void M();
+
+    void P(CharSequence charSequence, boolean z, int i, int i2, long j);
+
+    void R0(View view, CharSequence charSequence, boolean z);
+
+    ohd S();
+
+    void S0(CharSequence charSequence);
+
+    boolean T0();
+
+    void X0();
+
+    void Z(float f, int i);
+
+    void Z0();
+
+    void c0();
+
+    void d0(boolean z);
+
+    void e0();
+
+    bu1 g0();
+
+    void h1();
+
+    void i0();
+
+    boolean j0();
+
+    void j1(int i);
+
+    void k0();
+
+    void l();
+
+    void n0();
+
+    void p();
+
+    void p0();
+
+    void p1();
+
+    void q1(boolean z);
+
+    void r0(int i);
+
+    void r1(int i, int i2, int i3, long j, long j2, boolean z);
+
+    boolean s();
+
+    void s1();
+
+    int v0();
+
+    void v1();
+
+    int w();
+
+    i0d w0();
+
+    void y1();
+
+    ylc z();
 }

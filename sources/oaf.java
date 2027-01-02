@@ -1,64 +1,57 @@
 // default package
 
-import android.content.Context;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.ClickableSpan;
+import android.text.style.URLSpan;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class oaf extends vb9 {
-    public Context c;
-    public View d;
-    public int e;
-    public u98 f;
-    public View h;
-    public boolean n;
+public final class oaf extends ClickableSpan {
+    public static final /* synthetic */ int c = 0;
+    public final CharacterStyle a;
+    public final /* synthetic */ qaf b;
 
-    public final void D(View view) {
-        this.h = null;
-        if (this.d != view) {
-            if (this.f != null && view != null) {
-                ViewParent parent = view.getParent();
-                u98 u98Var = this.f;
-                if (parent == u98Var) {
-                    if (u98Var.getItemAnimator() != null) {
-                        this.f.getItemAnimator().g();
-                    }
-                    ViewParent parent2 = view.getParent();
-                    u98 u98Var2 = this.f;
-                    if (parent2 == u98Var2) {
-                        this.h = view;
-                        if (this.n) {
-                            return;
-                        }
-                        this.n = true;
-                        u98Var2.postOnAnimation(new u8f(this, (byte) 3));
-                        return;
-                    }
-                }
-            }
-            this.e++;
-            this.d = view;
-            g(1);
+    public oaf(qaf qafVar, CharacterStyle characterStyle) {
+        this.b = qafVar;
+        this.a = characterStyle;
+    }
+
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        String url;
+        CharacterStyle characterStyle = this.a;
+        boolean z = characterStyle instanceof cff;
+        qaf qafVar = this.b;
+        if (z) {
+            qafVar.C0((cff) characterStyle);
+            return;
         }
-    }
-
-    @Override // vb9
-    public final int b() {
-        return 2;
-    }
-
-    @Override // vb9
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
+        if (qafVar.L1 == null || (!(characterStyle instanceof zo4) && ((url = ((URLSpan) characterStyle).getURL()) == null || !(url.startsWith("tel:") || url.startsWith("card:") || url.startsWith("tonaddress:"))))) {
+            qafVar.K0((URLSpan) characterStyle, view);
+            return;
         }
-        return this.e;
+        gaf gafVar = qafVar.V1;
+        if (gafVar == null) {
+            e eVar = qafVar.L1;
+            gafVar = new gaf(qafVar, eVar, eVar.getResourceProvider(), new d4b(qafVar, (byte) 16));
+            qafVar.V1 = gafVar;
+        }
+        gafVar.O(qafVar.y1, qafVar.X1, qafVar.Y1, characterStyle);
     }
 
-    @Override // vb9
-    public final rc9 x(ViewGroup viewGroup, int i) {
-        return i == 0 ? new bb9(new txe(this.c, (byte) 1)) : new bb9(this.d);
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        CharacterStyle characterStyle = this.a;
+        if (characterStyle instanceof cff) {
+            return;
+        }
+        int min = Math.min(textPaint.getAlpha(), (textPaint.getColor() >> 24) & jq7.d4);
+        characterStyle.updateDrawState(textPaint);
+        textPaint.setUnderlineText(false);
+        textPaint.setColor(eve.u0(eve.Rc, this.b.K0));
+        textPaint.setAlpha(min);
     }
 }

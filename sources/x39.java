@@ -1,127 +1,59 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class x39 extends View {
-    public final int a;
-    public en b;
-    public final Paint c;
-    public long d;
-    public TLRPC.Document e;
-    public String f;
-    public float h;
-    public float n;
-    public float r;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class x39 implements xl8, Serializable {
+    public static final /* synthetic */ int c = 0;
+    public final x43 a;
+    public final x43 b;
 
-    public x39(Context context, int i) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.n = 1.0f;
-        this.r = 1.0f;
-        this.a = i;
-        paint.setColor(738197503);
+    static {
+        new x39(v43.d, v43.c);
     }
 
-    public String getKey() {
-        return this.f;
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        en enVar = this.b;
-        if (enVar != null) {
-            enVar.b(this);
+    public x39(x43 x43Var, x43 x43Var2) {
+        this.a = x43Var;
+        this.b = x43Var2;
+        if (x43Var.compareTo(x43Var2) > 0 || x43Var == v43.c || x43Var2 == v43.d) {
+            StringBuilder sb = new StringBuilder(16);
+            x43Var.b(sb);
+            sb.append("..");
+            x43Var2.c(sb);
+            ld6.l("Invalid range: ".concat(sb.toString()));
+            throw null;
         }
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        en enVar = this.b;
-        if (enVar != null) {
-            enVar.o(this);
-        }
+    public static x39 a(Long l, Long l2) {
+        return new x39(new v43(l, (byte) 2), new w43(l2));
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        vm vmVar;
-        float f = isPressed() ? 1.0f : 0.0f;
-        float f2 = this.h;
-        if (f2 != f) {
-            if (Math.abs(f2 - f) >= 0.02f) {
-                float f3 = this.h;
-                f = of4.A(f, f3, 0.35f, f3);
-            }
-            this.h = f;
-            invalidate();
-        }
-        float f4 = (1.0f - (this.h * 0.2f)) * this.n * this.r;
-        if (f4 > 0.01f) {
-            float width = getWidth() * 0.78f * f4;
-            float width2 = getWidth() / 2.0f;
-            float height = getHeight() / 2.0f;
-            en enVar = this.b;
-            if (enVar == null || (vmVar = enVar.k) == null || !vmVar.A()) {
-                canvas.drawCircle(width2, height, 0.42f * width, this.c);
-            }
-            en enVar2 = this.b;
-            if (enVar2 != null) {
-                float f5 = width / 2.0f;
-                enVar2.setBounds((int) (width2 - f5), (int) (height - f5), (int) (width2 + f5), (int) (height + f5));
-                d49.b(canvas, this.b);
-            }
-        }
+    @Override // xl8
+    public final boolean apply(Object obj) {
+        Comparable comparable = (Comparable) obj;
+        comparable.getClass();
+        return this.a.e(comparable) && !this.b.e(comparable);
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        setMeasuredDimension(size, size);
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof x39)) {
+            return false;
+        }
+        x39 x39Var = (x39) obj;
+        return this.a.equals(x39Var.a) && this.b.equals(x39Var.b);
     }
 
-    public void set(TLRPC.Document document) {
-        long j = document.id;
-        if (j == 0) {
-            if (this.b != null && isAttachedToWindow()) {
-                this.b.o(this);
-            }
-            this.b = null;
-            this.d = 0L;
-            this.e = document;
-            this.f = null;
-            invalidate();
-            return;
-        }
-        if (j != this.d || this.b == null) {
-            if (this.b != null && isAttachedToWindow()) {
-                this.b.o(this);
-            }
-            this.d = document.id;
-            this.e = document;
-            this.f = "c:" + document.id;
-            this.b = en.l(this.a, 2, document);
-            if (isAttachedToWindow()) {
-                this.b.b(this);
-            }
-            setContentDescription(document.id + "");
-            invalidate();
-        }
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 
-    @Override // android.view.View
-    public void setPressed(boolean z) {
-        if (z != isPressed()) {
-            super.setPressed(z);
-            invalidate();
-        }
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(16);
+        this.a.b(sb);
+        sb.append("..");
+        this.b.c(sb);
+        return sb.toString();
     }
 }

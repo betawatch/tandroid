@@ -1,15 +1,16 @@
 // default package
 
-import android.graphics.drawable.BitmapDrawable;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class oq5 {
-    public final BitmapDrawable a;
-    public final String b;
-
-    public oq5(String str, BitmapDrawable bitmapDrawable) {
-        this.b = str;
-        this.a = bitmapDrawable;
+    public final da9 a(int i) {
+        if (i == 2) {
+            return wi7.h;
+        }
+        if (i == 1) {
+            return wi7.n;
+        }
+        sn4 sn4Var = xp5.b;
+        return da9.e;
     }
 }

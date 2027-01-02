@@ -1,27 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class bea {
-    public final String a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class bea implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dea b;
 
-    public bea(String str) {
-        str.getClass();
-        this.a = str;
+    public /* synthetic */ bea(dea deaVar, byte b) {
+        this.a = b;
+        this.b = deaVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        dea deaVar = this.b;
+        switch (b) {
+            case 0:
+                deaVar.post(new bea(deaVar, b2));
+                break;
+            default:
+                deaVar.f0.N0 = true;
+                deaVar.L.clear();
+                deaVar.M.clear();
+                deaVar.N.clear();
+                deaVar.invalidate();
+                break;
         }
-        return (obj instanceof bea) && lv5.a(this.a, ((bea) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "SessionDetails(sessionId=" + this.a + ')';
     }
 }

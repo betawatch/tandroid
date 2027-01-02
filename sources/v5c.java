@@ -1,17 +1,76 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class v5c extends u5c {
-    @Override // u5c, org.telegram.tgnet.TLObject
+public final class v5c extends r5c {
+    public long amount;
+    public r2c boost_peer;
+    public String currency;
+    public int flags;
+    public boolean only_new_subscribers;
+    public String prize_description;
+    public long random_id;
+    public int until_date;
+    public boolean winners_are_visible;
+    public ArrayList<r2c> additional_peers = new ArrayList<>();
+    public ArrayList<String> countries_iso2 = new ArrayList<>();
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "inputStorePaymentPremiumGiveaway";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        w7c a = w7c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        r4c r4cVar = new r4c();
-        r4cVar.user_id = a.user_id;
-        r4cVar.access_hash = a.access_hash;
-        this.peer = r4cVar;
-        this.story_id = inputSerializedData.readInt32(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.only_new_subscribers = TLObject.hasFlag(readInt32, 1);
+        this.winners_are_visible = TLObject.hasFlag(this.flags, 8);
+        this.boost_peer = r2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.additional_peers = Vector.deserialize(inputSerializedData, new ffb((byte) 9), z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.countries_iso2 = Vector.deserializeString(inputSerializedData, z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.prize_description = inputSerializedData.readString(z);
+        }
+        this.random_id = inputSerializedData.readInt64(z);
+        this.until_date = inputSerializedData.readInt32(z);
+        this.currency = inputSerializedData.readString(z);
+        this.amount = inputSerializedData.readInt64(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(369444042);
+        int flag = TLObject.setFlag(this.flags, 1, this.only_new_subscribers);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 8, this.winners_are_visible);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 16, this.prize_description != null);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        this.boost_peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            Vector.serialize(outputSerializedData, this.additional_peers);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            Vector.serializeString(outputSerializedData, this.countries_iso2);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeString(this.prize_description);
+        }
+        outputSerializedData.writeInt64(this.random_id);
+        outputSerializedData.writeInt32(this.until_date);
+        outputSerializedData.writeString(this.currency);
+        outputSerializedData.writeInt64(this.amount);
     }
 }

@@ -1,6 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class e54 {
+public final class e54 {
+    public final oy8 a;
+
+    public e54(oy8 oy8Var) {
+        this.a = oy8Var;
+    }
 }

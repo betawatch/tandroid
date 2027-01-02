@@ -1,54 +1,57 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-import sun.misc.Unsafe;
+import android.content.Context;
+import android.graphics.drawable.GradientDrawable;
+import android.view.GestureDetector;
+import android.view.animation.OvershootInterpolator;
+import android.widget.Scroller;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public abstract class j3a extends as2 implements es7 {
-    public static final /* synthetic */ AtomicIntegerFieldUpdater e = AtomicIntegerFieldUpdater.newUpdater(j3a.class, "cleanedAndPointers$volatile");
-    public static final /* synthetic */ long f = jy.a.objectFieldOffset(j3a.class.getDeclaredField("cleanedAndPointers$volatile"));
-    private volatile /* synthetic */ int cleanedAndPointers$volatile;
-    public final long d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class j3a extends s2a {
+    public final /* synthetic */ v9b R;
+    public final /* synthetic */ p3a S;
 
-    public j3a(long j, j3a j3aVar, int i) {
-        super(j3aVar);
-        this.d = j;
-        this.cleanedAndPointers$volatile = i << 16;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public j3a(p3a p3aVar, v9b v9bVar, Context context) {
+        super(context);
+        this.S = p3aVar;
+        this.R = v9bVar;
+        this.x = -1;
+        this.I = new ArrayList();
+        this.J = new ArrayList();
+        this.K = new ArrayList();
+        this.M = new GestureDetector(new q2a(this, (byte) 0));
+        this.d = new Scroller(context, new OvershootInterpolator());
+        this.L = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0, im2.p(-16777216, jq7.p2)});
     }
 
-    @Override // as2
-    public final boolean d() {
-        return jy.a.getIntVolatile(this, f) == g() && c() != null;
-    }
-
-    public final boolean f() {
-        return e.addAndGet(this, -65536) == g() && c() != null;
-    }
-
-    public abstract int g();
-
-    public abstract void h(int i, ux2 ux2Var);
-
-    public final void i() {
-        if (e.incrementAndGet(this) == g()) {
-            e();
+    @Override // s2a
+    public final void b(int i) {
+        r9b r9bVar;
+        p3a p3aVar = this.S;
+        k3a k3aVar = p3aVar.I;
+        if (p3aVar.x) {
+            return;
         }
-    }
-
-    public final boolean j() {
-        while (true) {
-            Unsafe unsafe = jy.a;
-            long j = f;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile == this.g() && this.c() != null) {
-                return false;
+        if (k3aVar.getCurrentItem() != i) {
+            try {
+                k3aVar.x(i, false);
+            } catch (Throwable th) {
+                xc4.g(th, true);
+                k3aVar.getAdapter().g();
+                k3aVar.x(i, false);
             }
-            j3a j3aVar = this;
-            if (unsafe.compareAndSwapInt(j3aVar, j, intVolatile, intVolatile + 65536)) {
-                return true;
-            }
-            this = j3aVar;
+        }
+        v9b v9bVar = this.R;
+        if (v9bVar.R0 == null || (r9bVar = v9bVar.x0) == null) {
+            return;
+        }
+        if (i < 10) {
+            r9bVar.j(false);
+        } else if (i >= this.I.size() - 10) {
+            v9bVar.x0.j(true);
         }
     }
 }

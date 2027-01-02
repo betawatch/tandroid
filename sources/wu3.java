@@ -1,32 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public enum wu3 implements tk {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(-260),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF17(-261),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF26(-8),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF35(-7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF45(-25),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF55(-35),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF65(-36);
+import android.app.Dialog;
+import android.content.Context;
 
-    public final short a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class wu3 extends Dialog {
+    public final /* synthetic */ sv0 a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    wu3(int i) {
-        this.a = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wu3(sv0 sv0Var, Context context) {
+        super(context);
+        this.a = sv0Var;
     }
 
-    @Override // tk
-    public final int a() {
-        return this.a;
+    @Override // android.app.Dialog, android.content.DialogInterface
+    public final void dismiss() {
+        ya3 ya3Var = (ya3) this.a.b;
+        ((zu3) ya3Var.b).m(false);
+        ((zu3) ya3Var.b).f();
     }
 }

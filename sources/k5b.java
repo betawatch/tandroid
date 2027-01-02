@@ -1,71 +1,44 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class k5b extends j81 {
-    public final /* synthetic */ byte e;
+public final class k5b extends yef {
+    public static final /* synthetic */ int c = 0;
+    public iq2 b;
 
-    public /* synthetic */ k5b(byte b) {
-        this.e = b;
+    static {
+        yef.h(new k5b());
     }
 
-    @Override // j81
-    public final void e(int i, Object obj, rjf rjfVar) {
-        switch (this.e) {
-            case 0:
-                wi7.c0(i).a.b(new lw8(i, obj, rjfVar, (byte) 19));
-                break;
-            default:
-                super.e(i, obj, rjfVar);
-                break;
-        }
+    @Override // yef
+    public final void a(a89 a89Var, View view, zef zefVar) {
+        ((bha) view).l(zefVar != null && zefVar.h, false);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // j81
-    public final void f(int i, Object obj, long j, i81 i81Var) {
-        y9e y9eVar;
-        byte b = 3;
-        switch (this.e) {
-            case 0:
-                Integer num = (Integer) obj;
-                byte b2 = 2;
-                if (num.intValue() == 1) {
-                    cae caeVar = new cae();
-                    caeVar.hash = (int) j;
-                    y9eVar = caeVar;
-                } else if (num.intValue() == 2) {
-                    bae baeVar = new bae();
-                    baeVar.hash = (int) j;
-                    y9eVar = baeVar;
-                } else if (num.intValue() == 3) {
-                    dae daeVar = new dae();
-                    daeVar.hash = (int) j;
-                    y9eVar = daeVar;
-                } else {
-                    y9e y9eVar2 = new y9e();
-                    y9eVar2.hash = (int) j;
-                    y9eVar = y9eVar2;
-                }
-                ConnectionsManager.getInstance(i).sendRequest(y9eVar, new cf7(i81Var, b2));
-                break;
-            default:
-                mee meeVar = new mee();
-                meeVar.emoticon = (String) obj;
-                meeVar.hash = j;
-                ConnectionsManager.getInstance(i).sendRequest(meeVar, new cf7(i81Var, b));
-                break;
-        }
+    @Override // yef
+    public final void b(View view, zef zefVar, boolean z, jgf jgfVar, ogf ogfVar) {
+        bha bhaVar = (bha) view;
+        bhaVar.k(zefVar.w, (n57) zefVar.H, false);
+        bhaVar.j(zefVar.e, false);
+        bhaVar.l(zefVar.h, false);
     }
 
-    @Override // j81
-    public final void g(int i, Object obj, Object obj2) {
-        switch (this.e) {
-            case 0:
-                wi7.c0(i).a.b(new lw8(i, obj2, obj, (byte) 20));
-                break;
+    @Override // yef
+    public final View d(Context context, a89 a89Var, int i, ave aveVar) {
+        if (this.b == null) {
+            this.b = new iq2(context, aveVar);
         }
+        bha bhaVar = new bha(context, this.b, i);
+        bhaVar.A0 = true;
+        bhaVar.h0 = true;
+        return bhaVar;
+    }
+
+    @Override // yef
+    public final boolean e(zef zefVar, zef zefVar2) {
+        return zefVar.r == zefVar2.r && zefVar.e == zefVar2.e && zefVar.C == zefVar2.C;
     }
 }

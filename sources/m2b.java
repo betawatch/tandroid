@@ -1,150 +1,81 @@
 // default package
 
-import android.content.Context;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class m2b extends LinearLayout implements ss7 {
-    public final int a;
-    public final urf b;
-    public final l2b c;
-    public final FrameLayout d;
-    public final ona e;
-    public final long f;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class m2b implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public m2b(Context context, int i, boolean z, long j, int i2, wue wueVar, ona onaVar) {
-        super(context);
-        this.e = onaVar;
-        this.a = i;
-        this.f = j;
-        setOrientation(1);
-        urf urfVar = onaVar == null ? new urf(context, null) : new tb9(context, wueVar, onaVar);
-        this.b = urfVar;
-        l2b l2bVar = new l2b(context, i, z, j, i2, wueVar);
-        this.c = l2bVar;
-        l2bVar.g = onaVar == null ? null : (tb9) urfVar;
-        urfVar.setAdapter(l2bVar);
-        View k = urfVar.k(onaVar == null ? 3 : -2, true);
-        View view = new View(context);
-        bwe.h(ave.X6, wueVar, view);
-        if (onaVar == null) {
-            this.d = null;
-            addView(k, g2i.o(-1, 48));
-            addView(view, new LinearLayout.LayoutParams(g2i.z(-1.0f), g2i.z(1.0f / pm.p)));
-            setBackgroundColor(ave.u0(ave.b5, wueVar));
-        } else {
-            setClipChildren(false);
-            setClipToPadding(false);
-            FrameLayout frameLayout = new FrameLayout(context);
-            this.d = frameLayout;
-            frameLayout.setPadding(pm.M(4.0f), pm.M(4.0f), pm.M(4.0f), pm.M(4.0f));
-            frameLayout.addView(k, g2i.e(-1, 48, 48));
-        }
-        addView(urfVar, g2i.o(-1, -1));
+    public /* synthetic */ m2b(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public final void a(boolean z) {
-        urf urfVar = this.b;
-        ona onaVar = this.e;
-        l2b l2bVar = this.c;
-        if (onaVar == null) {
-            l2bVar.i();
-            urfVar.l(z);
-            return;
-        }
-        ArrayList arrayList = l2bVar.i;
-        ArrayList arrayList2 = l2bVar.i;
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            i |= 1 << ((aff) arrayList.get(i2)).A;
-        }
-        View currentView = urfVar.getCurrentView();
-        int i3 = currentView instanceof k2b ? ((k2b) currentView).d : 0;
-        l2bVar.i();
-        int i4 = 0;
-        for (int i5 = 0; i5 < arrayList2.size(); i5++) {
-            i4 |= 1 << ((aff) arrayList2.get(i5)).A;
-        }
-        if (i == i4) {
-            if (z) {
-                return;
-            }
-            urfVar.l(false);
-            return;
-        }
-        urfVar.onTouchEvent(null);
-        int i6 = 0;
-        while (true) {
-            if (i6 >= arrayList2.size()) {
-                i6 = 0;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                n2b n2bVar = (n2b) obj2;
+                o65[] o65VarArr = (o65[]) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                for (int i = 0; i < o65VarArr.length; i++) {
+                    n2bVar.c[i] = (n2bVar.d[i] * floatValue) + ((1.0f - floatValue) * n2bVar.e[i]);
+                }
+                n2bVar.invalidate();
                 break;
-            } else if (((aff) arrayList2.get(i6)).A == i3) {
+            case 1:
+                ddb ddbVar = (ddb) obj2;
+                ddbVar.getClass();
+                ((cdb) obj).d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ddbVar.r();
                 break;
-            } else {
-                i6++;
-            }
-        }
-        urfVar.setPosition(i6);
-        urfVar.I();
-        urfVar.l(false);
-        onaVar.s();
-    }
-
-    @Override // ss7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = ws7.F3;
-        long j = this.f;
-        if ((i == i3 && j == 0) || (i == ws7.J3 && j != 0 && ((Long) objArr[0]).longValue() == j)) {
-            a(true);
-        }
-    }
-
-    public rb9 getCurrentListView() {
-        View currentView = this.b.getCurrentView();
-        if (currentView instanceof k2b) {
-            return ((k2b) currentView).a;
-        }
-        return null;
-    }
-
-    public FrameLayout getTabsContainer() {
-        return this.d;
-    }
-
-    public urf getViewPager() {
-        return this.b;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        a(false);
-        ws7.f(this.a).b(this, this.f == 0 ? ws7.F3 : ws7.J3);
-        super.onAttachedToWindow();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        ws7.f(this.a).n(this, this.f == 0 ? ws7.F3 : ws7.J3);
-        super.onDetachedFromWindow();
-    }
-
-    public void setGlassEngine(j35 j35Var) {
-        if (j35Var != null) {
-            l2b l2bVar = this.c;
-            if (l2bVar.h != j35Var) {
-                l2bVar.h = j35Var;
-                urf urfVar = this.b;
-                j35Var.c(urfVar);
-                for (View view : urfVar.getViewPages()) {
-                    if (view instanceof k2b) {
-                        j35Var.b(((k2b) view).a);
+            case 2:
+                ((View) ((pag) ((cla) obj2).b).d.getParent()).invalidate();
+                break;
+            case 3:
+                View view = (View) obj2;
+                View view2 = (View) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float f = 1.0f - floatValue2;
+                view.setTranslationY(pm.M(8.0f) * f);
+                view.setAlpha(floatValue2);
+                view2.setTranslationY((-pm.M(6.0f)) * floatValue2);
+                view2.setAlpha(f);
+                break;
+            case 4:
+                uvf uvfVar = (uvf) obj2;
+                isf isfVar = (isf) obj;
+                isfVar.h = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                isfVar.c();
+                int i2 = isfVar.h;
+                if (((i2 >= 0 && i2 <= 2) || (i2 >= 180 && i2 <= 182)) && uvfVar.V) {
+                    uvfVar.U.pause();
+                    AnimatorSet animatorSet = uvfVar.T;
+                    if (animatorSet != null) {
+                        animatorSet.pause();
+                        break;
                     }
                 }
-            }
+                break;
+            case 5:
+                ((zwf) obj2).d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ((s47) obj).invalidate();
+                break;
+            default:
+                fxf fxfVar = (fxf) obj2;
+                fxfVar.g = (int) ((((Float) valueAnimator.getAnimatedValue()).floatValue() * (fxfVar.c - r0)) + fxfVar.e);
+                fxfVar.h = (int) ((((Float) valueAnimator.getAnimatedValue()).floatValue() * (fxfVar.d - r0)) + fxfVar.f);
+                ((rvf) obj).invalidate();
+                break;
         }
     }
 }

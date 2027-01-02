@@ -2,7 +2,7 @@ package org.telegram.tgnet;
 
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public class TLObject {
     public static final int FLAG_0 = 1;
@@ -37,10 +37,10 @@ public class TLObject {
     public static final int FLAG_7 = 128;
     public static final int FLAG_8 = 256;
     public static final int FLAG_9 = 512;
-    private static final ThreadLocal<NativeByteBuffer> sizeCalculator = new ThreadLocal<NativeByteBuffer>() { // from class: org.telegram.tgnet.TLObject.1
+    private static final ThreadLocal<SerializedSizeCalculator> sizeCalculator = new ThreadLocal<SerializedSizeCalculator>() { // from class: org.telegram.tgnet.TLObject.1
         @Override // java.lang.ThreadLocal
-        public NativeByteBuffer initialValue() {
-            return new NativeByteBuffer(true);
+        public SerializedSizeCalculator initialValue() {
+            return new SerializedSizeCalculator();
         }
     };
     public boolean disableFree = false;
@@ -66,11 +66,11 @@ public class TLObject {
     }
 
     public static boolean hasFlag(int i, int i2) {
-        return o3h.a(i, i2);
+        return h3h.a(i, i2);
     }
 
     public static int setFlag(int i, int i2, boolean z) {
-        return o3h.b(i, i2, z);
+        return h3h.b(i, i2, z);
     }
 
     public String getName() {
@@ -78,11 +78,10 @@ public class TLObject {
     }
 
     public int getObjectSize() {
-        ThreadLocal<NativeByteBuffer> threadLocal = sizeCalculator;
-        NativeByteBuffer nativeByteBuffer = threadLocal.get();
-        nativeByteBuffer.rewind();
-        serializeToStream(threadLocal.get());
-        return nativeByteBuffer.length();
+        SerializedSizeCalculator serializedSizeCalculator = sizeCalculator.get();
+        serializedSizeCalculator.reset();
+        serializeToStream(serializedSizeCalculator);
+        return serializedSizeCalculator.length();
     }
 
     public static <T extends TLObject> T TLdeserialize(Class<T> cls, T t, InputSerializedData inputSerializedData, int i, boolean z) {

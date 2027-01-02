@@ -1,37 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class r45 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ o04 b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ t45 b;
 
-    public /* synthetic */ r45(o04 o04Var, int i, byte b) {
+    public /* synthetic */ r45(t45 t45Var, byte b) {
         this.a = b;
-        this.b = o04Var;
-        this.c = i;
+        this.b = t45Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        int i = this.c;
-        o04 o04Var = this.b;
+        t45 t45Var = this.b;
         switch (b) {
             case 0:
-                xz6 xz6Var = ((t45) ((oh2) o04Var.f).d).d;
-                if (xz6Var != null) {
-                    xz6Var.j(i);
-                    break;
-                }
+                u45.d(t45Var);
                 break;
             default:
-                xz6 xz6Var2 = ((t45) ((oh2) o04Var.f).d).d;
-                if (xz6Var2 != null) {
-                    xz6Var2.k(i);
-                    break;
-                }
+                u45.d(t45Var);
                 break;
         }
     }

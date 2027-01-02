@@ -1,27 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class a4h extends e4 {
-    public static final Parcelable.Creator<a4h> CREATOR = new d3h((byte) 2);
-    public final int a;
-    public final ArrayList b;
+public final class a4h implements vt7 {
+    public static final a4h a = new a4h();
 
-    public a4h(int i, ArrayList arrayList) {
-        this.a = i;
-        this.b = arrayList;
+    static {
+        zlg.o(dja.p(skg.class, zlg.k(dja.p(skg.class, new rjg(1)), 2)));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        o8i.p(parcel, 3, this.b);
-        o8i.s(parcel, r);
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

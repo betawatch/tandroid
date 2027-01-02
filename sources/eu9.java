@@ -1,62 +1,98 @@
 // default package
 
-import j$.util.Objects;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.telegram.messenger.a;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.StaticLayout;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class eu9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ iu9 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class eu9 extends Drawable {
+    public int a = jq7.d4;
+    public final /* synthetic */ n76 b;
+    public final /* synthetic */ int[] c;
+    public final /* synthetic */ nb2 d;
+    public final /* synthetic */ int[] e;
+    public final /* synthetic */ Bitmap f;
+    public final /* synthetic */ RectF g;
+    public final /* synthetic */ Paint h;
+    public final /* synthetic */ Paint i;
+    public final /* synthetic */ StaticLayout j;
 
-    public /* synthetic */ eu9(iu9 iu9Var, byte b) {
-        this.a = b;
-        this.b = iu9Var;
+    public eu9(n76 n76Var, int[] iArr, nb2 nb2Var, int[] iArr2, Bitmap bitmap, RectF rectF, Paint paint, Paint paint2, StaticLayout staticLayout) {
+        this.b = n76Var;
+        this.c = iArr;
+        this.d = nb2Var;
+        this.e = iArr2;
+        this.f = bitmap;
+        this.g = rectF;
+        this.h = paint;
+        this.i = paint2;
+        this.j = staticLayout;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        iu9 iu9Var = this.b;
-        switch (b) {
-            case 0:
-                qv9 qv9Var = iu9Var.Y;
-                if (qv9Var != null && iu9Var.a0) {
-                    iu9Var.a0 = false;
-                    e11 e11Var = qv9Var.e;
-                    Objects.requireNonNull(e11Var);
-                    qv9Var.b.post(new n01(e11Var, (byte) 7));
-                    break;
-                } else if (!iu9Var.w && iu9Var.S != null && qv9Var == null) {
-                    iu9Var.Y = new qv9(iu9Var.e, iu9Var.f, iu9Var.k(), new fx6((Object) iu9Var, (byte) 24));
-                    rv9 rv9Var = new rv9();
-                    iu9Var.Z = rv9Var;
-                    gu9 gu9Var = iu9Var.T;
-                    if (gu9Var != null) {
-                        CopyOnWriteArrayList copyOnWriteArrayList = rv9Var.a;
-                        if (!copyOnWriteArrayList.contains(gu9Var)) {
-                            copyOnWriteArrayList.add(gu9Var);
-                        }
-                    }
-                    iu9Var.Y.l(iu9Var.Z, null);
-                    qv9 qv9Var2 = iu9Var.Y;
-                    float f = iu9Var.K;
-                    qv9Var2.getClass();
-                    qv9Var2.b.post(new tu(qv9Var2, f, (byte) 6));
-                    iu9Var.Y.k(a.o());
-                    qv9 qv9Var3 = iu9Var.Y;
-                    qv9Var3.getClass();
-                    qv9Var3.b.post(new mu9(qv9Var3, (byte) 3));
-                    break;
-                }
-                break;
-            case 1:
-                iu9Var.C(true);
-                break;
-            default:
-                iu9Var.C(true);
-                break;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        if (this.a <= 0) {
+            return;
         }
+        RectF rectF = pm.P;
+        rectF.set(getBounds());
+        float f = rectF.left;
+        CornerPathEffect cornerPathEffect = n76.w;
+        rectF.left = f - (pm.M(5.0f) / 2.0f);
+        canvas.save();
+        canvas.saveLayerAlpha(rectF, this.a, 31);
+        int[] iArr = this.c;
+        canvas.translate(iArr[0], iArr[1]);
+        n76 n76Var = this.b;
+        nb2 nb2Var = this.d;
+        if (nb2Var == null || !nb2Var.L0()) {
+            canvas.drawPath(n76Var, this.i);
+        } else {
+            q47 q47Var = nb2Var.T6;
+            if (q47Var == null || q47Var.c == null) {
+                canvas.translate(-iArr[0], -iArr[1]);
+                int[] iArr2 = this.e;
+                canvas.translate(iArr2[0], nb2Var.getPaddingTop() + iArr2[1]);
+                nb2Var.M0(canvas, true, false);
+                canvas.translate(-iArr2[0], (-iArr2[1]) - nb2Var.getPaddingTop());
+                canvas.translate(iArr[0], iArr[1]);
+            } else {
+                canvas.save();
+                nb2Var.setBackgroundTopY(true);
+                canvas.translate(0.0f, -nb2Var.T6.r);
+                canvas.drawPaint(nb2Var.T6.c);
+                canvas.restore();
+            }
+            Bitmap bitmap = this.f;
+            if (bitmap != null) {
+                canvas.save();
+                RectF rectF2 = this.g;
+                canvas.drawBitmap(bitmap, rectF2.left, rectF2.top, this.h);
+                canvas.restore();
+            }
+        }
+        canvas.clipPath(n76Var);
+        this.j.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

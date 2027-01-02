@@ -1,26 +1,28 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public abstract class dpd extends TLObject {
-    public rzc set;
-    public ArrayList<qzc> packs = new ArrayList<>();
-    public ArrayList<pzc> keywords = new ArrayList<>();
-    public ArrayList<TLRPC.Document> documents = new ArrayList<>();
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class dpd extends cpd {
+    public qub file;
 
-    public static dpd a(InputSerializedData inputSerializedData, int i, boolean z) {
-        dpd jpdVar;
-        if (i != -1240849242) {
-            jpdVar = i != -738646805 ? i != 1846886166 ? null : new hpd() : new ipd();
-        } else {
-            jpdVar = new jpd();
-            jpdVar.keywords = new ArrayList<>();
-        }
-        return (dpd) TLObject.TLdeserialize("messages.StickerSet", jpdVar, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.sentEncryptedFile";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.date = inputSerializedData.readInt32(z);
+        this.file = qub.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1802240206);
+        outputSerializedData.writeInt32(this.date);
+        this.file.serializeToStream(outputSerializedData);
     }
 }

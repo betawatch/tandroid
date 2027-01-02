@@ -5,52 +5,49 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class a9e extends TLMethod {
     public int expire_date;
     public int flags;
-    public boolean legacy_revoke_permanent;
-    public h4c peer;
+    public String link;
+    public r2c peer;
     public boolean request_needed;
-    public gyc subscription_pricing;
+    public boolean revoked;
     public String title;
     public int usage_limit;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return kxb.a(inputSerializedData, i, z);
+        return wmd.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.exportChatInvite";
+        return "messages.editExportedChatInvite";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1537876336);
-        int flag = TLObject.setFlag(this.flags, 4, this.legacy_revoke_permanent);
+        outputSerializedData.writeInt32(-1110823051);
+        int flag = TLObject.setFlag(this.flags, 4, this.revoked);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 8, this.request_needed);
+        int flag2 = TLObject.setFlag(flag, 16, this.title != null);
         this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 16, this.title != null);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 32, this.subscription_pricing != null);
-        this.flags = flag4;
-        outputSerializedData.writeInt32(flag4);
+        outputSerializedData.writeInt32(flag2);
         this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.link);
         if (TLObject.hasFlag(this.flags, 1)) {
             outputSerializedData.writeInt32(this.expire_date);
         }
         if (TLObject.hasFlag(this.flags, 2)) {
             outputSerializedData.writeInt32(this.usage_limit);
         }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeBool(this.request_needed);
+        }
         if (TLObject.hasFlag(this.flags, 16)) {
             outputSerializedData.writeString(this.title);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.subscription_pricing.serializeToStream(outputSerializedData);
         }
     }
 }

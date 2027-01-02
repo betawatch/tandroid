@@ -1,49 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class rwg implements yxg {
-    public final byte a;
+public final class rwg implements Runnable {
+    public final y1h a;
+    public final e0h b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public rwg(int i) {
-        this.a = i;
+    public rwg(y1h y1hVar, e0h e0hVar) {
+        this.a = y1hVar;
+        this.b = e0hVar;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return yxg.class;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        if (this.a.a == this) {
+            e0h e0hVar = this.b;
+            if (hxg.h.f(this.a, this, y1h.h(e0hVar))) {
+                y1h.j(this.a);
+            }
         }
-        if (!(obj instanceof yxg)) {
-            return false;
-        }
-        yxg yxgVar = (yxg) obj;
-        return this.a == yxgVar.zza() && sxg.a.equals(yxgVar.zzb());
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (sxg.a.hashCode() ^ 2041407134);
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + sxg.a + ')';
-    }
-
-    @Override // yxg
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override // yxg
-    public final sxg zzb() {
-        return sxg.a;
     }
 }

@@ -1,90 +1,136 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import android.widget.HeaderViewListAdapter;
-import android.widget.ListAdapter;
-import androidx.appcompat.view.menu.ListMenuItemView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class g67 extends vt3 {
-    public final byte H;
-    public s57 I;
-    public t57 J;
-    public final byte y;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class g67 extends Drawable {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public Object c;
+    public Object d;
+    public Object e;
 
-    public g67(Context context, boolean z) {
-        super(context, z);
-        if (1 == f67.a(context.getResources().getConfiguration())) {
-            this.y = (byte) 21;
-            this.H = (byte) 22;
-        } else {
-            this.y = (byte) 22;
-            this.H = (byte) 21;
+    public g67(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.c = new Paint(1);
+                Paint paint = new Paint(1);
+                this.d = paint;
+                this.e = new Matrix();
+                paint.setStyle(Paint.Style.STROKE);
+                paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, pm.M(28.0f), new int[]{1308622847, 0, 452984831}, new float[]{0.0f, 0.5f, 1.0f}, Shader.TileMode.CLAMP));
+                break;
         }
     }
 
-    @Override // vt3, android.view.View
-    public final boolean onHoverEvent(MotionEvent motionEvent) {
-        m57 m57Var;
-        int i;
-        int pointToPosition;
-        int i2;
-        if (this.I != null) {
-            ListAdapter adapter = getAdapter();
-            if (adapter instanceof HeaderViewListAdapter) {
-                HeaderViewListAdapter headerViewListAdapter = (HeaderViewListAdapter) adapter;
-                i = headerViewListAdapter.getHeadersCount();
-                m57Var = (m57) headerViewListAdapter.getWrappedAdapter();
-            } else {
-                m57Var = (m57) adapter;
-                i = 0;
-            }
-            t57 item = (motionEvent.getAction() == 10 || (pointToPosition = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY())) == -1 || (i2 = pointToPosition - i) < 0 || i2 >= m57Var.getCount()) ? null : m57Var.getItem(i2);
-            t57 t57Var = this.J;
-            if (t57Var != item) {
-                p57 p57Var = m57Var.a;
-                if (t57Var != null) {
-                    this.I.g(p57Var, t57Var);
+    public final void b(int i, int i2) {
+        ((Paint) this.c).setShader(new LinearGradient(0.0f, 0.0f, 0.0f, pm.M(28.0f), new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                n39 n39Var = (n39) this.d;
+                n39 n39Var2 = (n39) this.c;
+                Rect rect = pm.Q;
+                rect.set(getBounds().centerX() - pm.M(12.0f), getBounds().centerY() - pm.M(12.0f), pm.M(12.0f) + getBounds().centerX(), pm.M(12.0f) + getBounds().centerY());
+                if (((n39) this.e).w()) {
+                    n39 n39Var3 = (n39) this.e;
+                    boolean z = this.b;
+                    if (n39Var3 != (z ? n39Var2 : n39Var)) {
+                        if (z) {
+                            n39Var = n39Var2;
+                        }
+                        this.e = n39Var;
+                        n39Var.I(n39Var.e[0] - 1);
+                    }
                 }
-                this.J = item;
-                if (item != null) {
-                    this.I.k(p57Var, item);
+                ((n39) this.e).setBounds(rect);
+                ((n39) this.e).draw(canvas);
+                break;
+            default:
+                Paint paint = (Paint) this.d;
+                float M = pm.M(10.0f);
+                RectF rectF = pm.P;
+                rectF.set(getBounds());
+                Matrix matrix = (Matrix) this.e;
+                matrix.reset();
+                matrix.postTranslate(rectF.left, rectF.top);
+                canvas.drawRoundRect(rectF, M, M, (Paint) this.c);
+                if (this.b) {
+                    float M2 = pm.M(1.0f);
+                    paint.setStrokeWidth(M2);
+                    matrix.reset();
+                    matrix.postTranslate(rectF.left, rectF.top);
+                    float f = M2 / 2.0f;
+                    rectF.inset(f, f);
+                    canvas.drawRoundRect(rectF, M, M, paint);
+                    break;
                 }
-            }
+                break;
         }
-        return super.onHoverEvent(motionEvent);
     }
 
-    @Override // android.widget.ListView, android.widget.AbsListView, android.view.View, android.view.KeyEvent.Callback
-    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
-        ListMenuItemView listMenuItemView = (ListMenuItemView) getSelectedView();
-        if (listMenuItemView != null) {
-            if (i == this.y) {
-                if (listMenuItemView.isEnabled() && listMenuItemView.getItemData().hasSubMenu()) {
-                    performItemClick(listMenuItemView, getSelectedItemPosition(), getSelectedItemId());
-                }
-                return true;
-            }
-            if (i == this.H) {
-                setSelection(-1);
-                ListAdapter adapter = getAdapter();
-                (adapter instanceof HeaderViewListAdapter ? (m57) ((HeaderViewListAdapter) adapter).getWrappedAdapter() : (m57) adapter).a.c(false);
-                return true;
-            }
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 0:
+                return pm.M(24.0f);
+            default:
+                return super.getIntrinsicHeight();
         }
-        return super.onKeyDown(i, keyEvent);
     }
 
-    public void setHoverListener(s57 s57Var) {
-        this.I = s57Var;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 0:
+                return pm.M(24.0f);
+            default:
+                return super.getIntrinsicWidth();
+        }
     }
 
-    @Override // vt3, android.widget.AbsListView
-    public /* bridge */ /* synthetic */ void setSelector(Drawable drawable) {
-        super.setSelector(drawable);
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        byte b = this.a;
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                ((n39) this.c).setAlpha(i);
+                ((n39) this.d).setAlpha(i);
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        switch (this.a) {
+            case 0:
+                ((n39) this.c).setColorFilter(colorFilter);
+                ((n39) this.d).setColorFilter(colorFilter);
+                break;
+        }
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
     }
 }

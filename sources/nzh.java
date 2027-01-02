@@ -1,13 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class nzh {
-    public final Float a;
-    public final String b;
+public final class nzh extends hfh {
+    private static final nzh zzb;
+    private int zzd;
+    private int zze;
 
-    public /* synthetic */ nzh(mqg mqgVar) {
-        this.a = (Float) mqgVar.a;
-        this.b = (String) mqgVar.b;
+    static {
+        nzh nzhVar = new nzh();
+        zzb = nzhVar;
+        hfh.k(nzh.class, nzhVar);
+    }
+
+    @Override // hfh
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new xnh(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", d4h.g});
+        }
+        if (i2 == 3) {
+            return new nzh();
+        }
+        if (i2 == 4) {
+            return new j2h(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

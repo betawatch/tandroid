@@ -1,14 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class s8g {
-    public static final p5g c = new p5g((byte) 1);
-    public final t8g a;
-    public final int b;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Pattern;
 
-    public s8g(t8g t8gVar, int i) {
-        this.a = t8gVar;
-        this.b = i;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class s8g {
+    public static final Pattern a = Pattern.compile("^NOTE([ \t].*)?$");
+
+    public static boolean a(r18 r18Var) {
+        String n = r18Var.n(StandardCharsets.UTF_8);
+        return n != null && n.startsWith("WEBVTT");
+    }
+
+    public static float b(String str) {
+        if (str.endsWith("%")) {
+            return Float.parseFloat(str.substring(0, str.length() - 1)) / 100.0f;
+        }
+        throw new NumberFormatException("Percentages must end with %");
+    }
+
+    public static long c(String str) {
+        String str2 = ojf.a;
+        String[] split = str.split("\\.", 2);
+        long j = 0;
+        for (String str3 : split[0].split(":", -1)) {
+            j = (j * 60) + Long.parseLong(str3);
+        }
+        long j2 = j * 1000;
+        if (split.length == 2) {
+            String trim = split[1].trim();
+            if (trim.length() != 3) {
+                ld6.l("Expected 3 decimal places, got: ".concat(trim));
+                return 0L;
+            }
+            j2 += Long.parseLong(trim);
+        }
+        return j2 * 1000;
+    }
+
+    public static void d(r18 r18Var) {
+        int i = r18Var.b;
+        if (a(r18Var)) {
+            return;
+        }
+        r18Var.N(i);
+        throw u18.a("Expected WEBVTT. Got " + r18Var.n(StandardCharsets.UTF_8), null);
     }
 }

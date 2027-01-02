@@ -1,30 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class q64 {
-    public final double a;
-    public double b;
-    public double c;
+    public final /* synthetic */ w64 a;
 
-    public q64(double d) {
-        this.a = d != 0.0d ? Math.exp((-0.6931471805599453d) / d) : 0.0d;
+    public q64(w64 w64Var) {
+        this.a = w64Var;
     }
 
-    public final double a() {
-        double d = this.a;
-        if (d != 0.0d) {
-            double pow = 1.0d - Math.pow(d, this.c);
-            if (pow != 0.0d) {
-                return this.b / pow;
+    public final void a() {
+        w64 w64Var = this.a;
+        if (!w64Var.P) {
+            if (w64Var.X) {
+                w64Var.W.getClass();
+            } else if (!w64Var.n0) {
+                return;
             }
         }
-        return this.b;
-    }
-
-    public final void b(double d, double d2) {
-        double pow = Math.pow(this.a, d);
-        this.b = (pow * this.b) + ((1.0d - pow) * d2);
-        this.c += d;
+        w64Var.h.j(2);
     }
 }

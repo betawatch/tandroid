@@ -1,201 +1,118 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class fe0 extends Drawable {
-    public final View a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class fe0 {
+    public final ArrayList a;
     public final int b;
-    public boolean d;
+    public final int c;
+    public final int d;
     public final int e;
     public final int f;
-    public final float g;
-    public final ma6 c = new ma6(new dig(this), t43.h, 380);
-    public final ArrayList h = new ArrayList();
-    public int i = ws7.d4;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final int j;
+    public final float k;
+    public final String l;
 
-    public fe0(int i, View view, int i2, int i3, float f) {
+    public fe0(ArrayList arrayList, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, float f, String str) {
+        this.a = arrayList;
         this.b = i;
-        this.a = view;
-        this.e = i2;
-        this.f = i3;
-        this.g = f;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = i5;
+        this.g = i6;
+        this.h = i7;
+        this.i = i8;
+        this.j = i9;
+        this.k = f;
+        this.l = str;
     }
 
-    public final void a() {
-        if (this.d) {
-            return;
-        }
-        this.d = true;
-        ArrayList arrayList = this.h;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ee0 ee0Var = (ee0) obj;
-            if (ee0Var.c != 0 && !ee0Var.d) {
-                ee0Var.d = true;
-                ee0Var.a.H();
+    public static fe0 a(r18 r18Var) {
+        String str;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        float f;
+        int i7;
+        int i8;
+        try {
+            r18Var.O(4);
+            int A = (r18Var.A() & 3) + 1;
+            if (A == 3) {
+                throw new IllegalStateException();
             }
-        }
-    }
-
-    public final void b() {
-        if (this.d) {
-            this.d = false;
-            ArrayList arrayList = this.h;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ee0 ee0Var = (ee0) obj;
-                if (ee0Var.d) {
-                    ee0Var.d = false;
-                    ee0Var.a.J();
-                }
+            ArrayList arrayList = new ArrayList();
+            int A2 = r18Var.A() & 31;
+            for (int i9 = 0; i9 < A2; i9++) {
+                int H = r18Var.H();
+                int i10 = r18Var.b;
+                r18Var.O(H);
+                byte[] bArr = r18Var.a;
+                byte[] bArr2 = new byte[H + 4];
+                System.arraycopy(dk2.a, 0, bArr2, 0, 4);
+                System.arraycopy(bArr, i10, bArr2, 4, H);
+                arrayList.add(bArr2);
             }
-        }
-    }
-
-    public final void c(Canvas canvas) {
-        Rect bounds = getBounds();
-        if (bounds.isEmpty() || this.i == 0) {
-            return;
-        }
-        float f = bounds.left;
-        float f2 = bounds.top;
-        ma6 ma6Var = this.c;
-        canvas.saveLayer(f, f2, f + ma6Var.d.f.a, f2 + this.e, null);
-        for (int size = ma6Var.b.size() - 1; size >= 0; size--) {
-            ja6 g = ma6Var.g(size);
-            RectF b = g.b();
-            Object obj = g.a;
-            float f3 = g.f.a;
-            float c = g.c();
-            float f4 = b.left + f3;
-            float width = b.width() - f3;
-            float f5 = f + f4;
-            float f6 = width / 2.0f;
-            float f7 = f5 + f6;
-            float f8 = f2 + f6;
-            canvas.save();
-            canvas.scale(c, c, f7, f8);
-            canvas.drawCircle(f7, f8, f6 + this.g, ave.ym);
-            ee0 ee0Var = (ee0) obj;
-            ee0Var.a.g0(f5, f2, width, width);
-            ee0Var.a.setAlpha((this.i / 255.0f) * g.c());
-            ee0Var.a.g(canvas);
-            canvas.restore();
-        }
-        canvas.restore();
-    }
-
-    public final void d(List list, boolean z) {
-        ee0 ee0Var;
-        ma6 ma6Var = this.c;
-        if (list == null || list.isEmpty()) {
-            ma6Var.m(null, z);
-            return;
-        }
-        if (!z) {
-            ma6Var.m(null, false);
-        }
-        ArrayList arrayList = new ArrayList(list.size());
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            long n = nth.n((bnc) it.next());
-            ArrayList arrayList2 = this.h;
-            int size = arrayList2.size();
-            int i = 0;
-            while (true) {
-                if (i >= size) {
-                    ee0Var = null;
-                    break;
-                }
-                Object obj = arrayList2.get(i);
-                i++;
-                ee0Var = (ee0) obj;
-                if (ee0Var.c == n) {
-                    break;
-                }
+            int A3 = r18Var.A();
+            for (int i11 = 0; i11 < A3; i11++) {
+                int H2 = r18Var.H();
+                int i12 = r18Var.b;
+                r18Var.O(H2);
+                byte[] bArr3 = r18Var.a;
+                byte[] bArr4 = new byte[H2 + 4];
+                System.arraycopy(dk2.a, 0, bArr4, 0, 4);
+                System.arraycopy(bArr3, i12, bArr4, 4, H2);
+                arrayList.add(bArr4);
             }
-            if (ee0Var == null) {
-                int size2 = arrayList2.size();
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= size2) {
-                        ee0Var = null;
-                        break;
-                    }
-                    Object obj2 = arrayList2.get(i2);
-                    i2++;
-                    ee0Var = (ee0) obj2;
-                    if (ee0Var.c == 0) {
-                        break;
-                    }
-                }
+            if (A2 > 0) {
+                nl7 k = dpg.k(4, ((byte[]) arrayList.get(0)).length, (byte[]) arrayList.get(0));
+                int i13 = k.e;
+                int i14 = k.f;
+                int i15 = k.h + 8;
+                int i16 = k.i + 8;
+                int i17 = k.p;
+                int i18 = k.q;
+                int i19 = k.r;
+                int i20 = k.s;
+                float f2 = k.g;
+                int i21 = k.a;
+                int i22 = k.b;
+                int i23 = k.c;
+                byte[] bArr5 = dk2.a;
+                str = String.format("avc1.%02X%02X%02X", Integer.valueOf(i21), Integer.valueOf(i22), Integer.valueOf(i23));
+                i6 = i20;
+                f = f2;
+                i7 = i18;
+                i8 = i19;
+                i4 = i16;
+                i5 = i17;
+                i2 = i14;
+                i3 = i15;
+                i = i13;
+            } else {
+                str = null;
+                i = -1;
+                i2 = -1;
+                i3 = -1;
+                i4 = -1;
+                i5 = -1;
+                i6 = 16;
+                f = 1.0f;
+                i7 = -1;
+                i8 = -1;
             }
-            if (ee0Var == null) {
-                ee0Var = new ee0(this, this.a);
-                arrayList2.add(ee0Var);
-            }
-            ee0 ee0Var2 = ee0Var;
-            ImageReceiver imageReceiver = ee0Var2.a;
-            nd0 nd0Var = ee0Var2.b;
-            if (ee0Var2.c != n) {
-                ee0Var2.c = n;
-                TLObject f2 = gg7.w1(this.b).f2(n);
-                if (f2 != null) {
-                    nd0Var.q(f2);
-                    imageReceiver.S(f2, nd0Var, null);
-                } else {
-                    nd0Var.j(n, "", "", null);
-                    imageReceiver.f();
-                }
-            }
-            arrayList.add(ee0Var2);
-            if (this.d && !ee0Var2.d) {
-                ee0Var2.d = true;
-                imageReceiver.H();
-            }
+            return new fe0(arrayList, A, i, i2, i3, i4, i5, i7, i8, i6, f, str);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            throw u18.a("Error parsing AVC config", e);
         }
-        ma6Var.m(arrayList, z);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        c(canvas);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        return this.i;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.i = i;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

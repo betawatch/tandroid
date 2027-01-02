@@ -1,31 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class gh2 extends bz5 implements fh2 {
-    public final ih2 e;
+public abstract class gh2 extends g2 {
+    public static final /* synthetic */ ya3 e;
 
-    public gh2(ih2 ih2Var) {
-        this.e = ih2Var;
+    static {
+        u84 u84Var = new u84(gh2.class, "ChunkOffsetBox.java");
+        e = u84Var.e(u84Var.d("toString", "com.coremedia.iso.boxes.ChunkOffsetBox", "", "", "java.lang.String"));
     }
 
-    @Override // fh2
-    public final boolean a(Throwable th) {
-        return j().m(th);
-    }
-
-    @Override // fh2
-    public final xy5 getParent() {
-        return j();
-    }
-
-    @Override // bz5
-    public final boolean k() {
-        return true;
-    }
-
-    @Override // bz5
-    public final void l(Throwable th) {
-        ((lz5) this.e).i(j());
+    public final String toString() {
+        m7g b = u84.b(e, this, this);
+        uc9.a().getClass();
+        uc9.b(b);
+        StringBuilder sb = new StringBuilder(getClass().getSimpleName());
+        sb.append("[entryCount=");
+        oya oyaVar = (oya) this;
+        op1.q(u84.b(oya.h, oyaVar, oyaVar));
+        return dja.k(sb, oyaVar.f.length, "]");
     }
 }

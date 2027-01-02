@@ -1,152 +1,213 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
+import android.graphics.PorterDuff;
+import android.text.TextUtils;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
+import androidx.core.widget.NestedScrollView;
+import java.util.ArrayList;
 import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class n98 extends FrameLayout implements tue {
-    public final TextView a;
-    public ore b;
-    public final cn c;
-    public final /* synthetic */ o98 d;
+public final class n98 extends ny0 {
+    public final TextView k1;
+    public final p39 l1;
+    public final n39 m1;
+    public final s66 n1;
+    public final long o1;
+    public boolean p1;
+    public cvb q1;
+    public int r1;
+    public int s1;
+    public int t1;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n98(o98 o98Var, Context context) {
-        super(context);
-        this.d = o98Var;
-        int i = ave.X5;
-        w98 w98Var = o98Var.t0;
-        bwe.h(i, w98Var.getResourceProvider(), this);
+    public n98(Context context, qe5 qe5Var, nlb nlbVar, long j, boolean z) {
+        super(context, false);
+        boolean z2;
+        cvb cvbVar;
+        this.o1 = j;
+        this.s0 = true;
+        this.x0 = false;
+        this.w0 = false;
+        G(eve.X5);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        FrameLayout frameLayout = new FrameLayout(context);
+        frameLayout.addView(linearLayout);
+        ImageView imageView = new ImageView(context);
+        int i = eve.c6;
+        km9 d0 = eve.d0(eve.u0(i, this.K0), 1, -1);
+        bwe M = fwe.M(i);
+        ave aveVar = this.K0;
+        imageView.setBackground(d0);
+        fwe.j(imageView, d0, null, M, aveVar);
+        fwe.s(imageView, eve.sj, this.K0, PorterDuff.Mode.SRC_ATOP);
+        imageView.setImageResource(R.drawable.ic_layer_close);
+        imageView.setOnClickListener(new gl6(this, (byte) 16));
+        int M2 = pm.M(8.0f);
+        imageView.setPadding(M2, M2, M2, M2);
+        frameLayout.addView(imageView, f2i.d(36, 36.0f, 8388661, 6.0f, 8.0f, 8.0f, 0.0f));
+        s66 s66Var = new s66(context, qe5Var, this, true, z);
+        this.n1 = s66Var;
+        s66Var.setPermanent(true);
+        p39 p39Var = new p39(context);
+        this.l1 = p39Var;
+        n39 n39Var = new n39(R.raw.shared_link_enter, pm.M(90.0f), pm.M(90.0f), false, null);
+        this.m1 = n39Var;
+        n39Var.L(42);
+        p39Var.setAnimation(n39Var);
+        s66Var.e(0, null, false);
+        s66Var.b(true);
+        s66Var.setDelegate(new ws7(this, (byte) 12));
         TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextSize(1, 16.0f);
-        bwe.X(textView, ave.A6, w98Var.getResourceProvider());
-        boolean z = o98Var.q0;
-        boolean z2 = w98Var.a;
-        if (z) {
-            textView.setText(rf6.M0(z2 ? 2131752237 : 2131743143, null));
+        textView.setText(md6.M0(2131748791, null));
+        textView.setTypeface(pm.o());
+        textView.setTextSize(1, 20.0f);
+        textView.setGravity(1);
+        fwe.X(textView, eve.A6, null);
+        TextView textView2 = new TextView(context);
+        textView2.setText(md6.M0(z ? 2131748546 : 2131748547, null));
+        textView2.setTextSize(1, 14.0f);
+        textView2.setGravity(1);
+        fwe.X(textView2, eve.d5, null);
+        textView2.setLineSpacing(textView2.getLineSpacingExtra(), textView2.getLineSpacingMultiplier() * 1.1f);
+        TextView textView3 = new TextView(context);
+        this.k1 = textView3;
+        textView3.setText(md6.M0(2131748301, null));
+        textView3.setGravity(17);
+        textView3.setEllipsize(TextUtils.TruncateAt.END);
+        textView3.setSingleLine(true);
+        textView3.setTypeface(pm.o());
+        textView3.setTextSize(1, 14.0f);
+        int i2 = eve.xi;
+        fwe.X(textView3, i2, null);
+        int M3 = pm.M(8.0f);
+        int p = im2.p(eve.v0(null, i2, false), jq7.E1);
+        km9 h0 = eve.h0(M3, M3, M3, M3, 0, p, p);
+        bwe g = fwe.g(i2, jq7.E1);
+        textView3.setBackground(h0);
+        fwe.j(textView3, h0, null, g, null);
+        textView3.setLetterSpacing(0.025f);
+        textView3.setOnClickListener(new zy4(this, nlbVar, qe5Var, (byte) 15));
+        linearLayout.addView(p39Var, f2i.t(90, 90, 1, 0, 33, 0, 0));
+        linearLayout.addView(textView, f2i.t(-1, -2, 1, 60, 10, 60, 0));
+        linearLayout.addView(textView2, f2i.t(-1, -2, 1, 28, 7, 28, 2));
+        linearLayout.addView(s66Var, f2i.o(-1, -2));
+        linearLayout.addView(textView3, f2i.t(-1, 48, 1, 14, -2, 14, 6));
+        NestedScrollView nestedScrollView = new NestedScrollView(context);
+        nestedScrollView.setVerticalScrollBarEnabled(false);
+        nestedScrollView.addView(frameLayout);
+        this.Q = nestedScrollView;
+        jlb O0 = rd7.w1(yhf.w0).O0(Long.valueOf(j));
+        if (O0 != null && lc2.t0(O0)) {
+            s66Var.setLink("https://t.me/" + lc2.K(false, O0));
+            textView3.setVisibility(8);
         } else {
-            textView.setText(rf6.M0(z2 ? 2131752250 : 2131743146, null));
-        }
-        addView(textView, g2i.d(-1, -2.0f, 23, 20.0f, 0.0f, 20.0f, 0.0f));
-        this.c = new cn(pm.M(24.0f), 13, this, false);
-    }
-
-    public final int a() {
-        int i;
-        a01 a01Var;
-        wf7 g;
-        int i2;
-        wue wueVar;
-        wue wueVar2;
-        wue wueVar3;
-        wue wueVar4;
-        o98 o98Var = this.d;
-        w98 w98Var = o98Var.t0;
-        int i3 = o98Var.h;
-        if (i3 >= 0) {
-            if (i3 < 7) {
-                return w98Var.getThemedColor(ave.l8[i3]);
+            if (nlbVar == null || (cvbVar = nlbVar.exported_invite) == null) {
+                z2 = false;
+                z0(false);
+                p39Var.setBackground(eve.I(pm.M(90.0f), eve.v0(null, i2, z2)));
+                int M4 = pm.M(8.0f);
+                int p2 = im2.p(eve.v0(null, i2, z2), jq7.E1);
+                textView3.setBackground(eve.h0(M4, M4, M4, M4, 0, p2, p2));
+                int v0 = eve.v0(null, eve.Bi, z2);
+                n39Var.M(v0, "Top");
+                n39Var.M(v0, "Bottom");
+                n39Var.M(v0, "Center");
+                s66Var.h();
+                int v02 = eve.v0(null, eve.b5, z2);
+                this.s1 = v02;
+                p0(v02);
+                this.r1 = v0;
             }
-            if (o98Var.q0) {
-                i2 = ((e) w98Var).currentAccount;
-                a01Var = gg7.w1(i2).K3;
-            } else {
-                i = ((e) w98Var).currentAccount;
-                a01Var = gg7.w1(i).L3;
+            s66Var.setLink(cvbVar.link);
+        }
+        z2 = false;
+        p39Var.setBackground(eve.I(pm.M(90.0f), eve.v0(null, i2, z2)));
+        int M42 = pm.M(8.0f);
+        int p22 = im2.p(eve.v0(null, i2, z2), jq7.E1);
+        textView3.setBackground(eve.h0(M42, M42, M42, M42, 0, p22, p22));
+        int v03 = eve.v0(null, eve.Bi, z2);
+        n39Var.M(v03, "Top");
+        n39Var.M(v03, "Bottom");
+        n39Var.M(v03, "Center");
+        s66Var.h();
+        int v022 = eve.v0(null, eve.b5, z2);
+        this.s1 = v022;
+        p0(v022);
+        this.r1 = v03;
+    }
+
+    public final void A0(nlb nlbVar, qe5 qe5Var) {
+        ul6 ul6Var = new ul6(nlbVar.id, 0, 0L);
+        ul6Var.u0(nlbVar, nlbVar.exported_invite);
+        qe5Var.presentFragment(ul6Var);
+        super.dismiss();
+    }
+
+    @Override // ny0
+    public final ArrayList O() {
+        return new ArrayList();
+    }
+
+    @Override // ny0
+    public final void m0() {
+        super.m0();
+        try {
+            p39 p39Var = this.l1;
+            if (p39Var != null) {
+                eve.B1(eve.v0(null, eve.xi, false), p39Var.getBackground());
             }
-            return (a01Var == null || (g = a01Var.g(o98Var.h)) == null) ? w98Var.getThemedColor(ave.l8[0]) : g.f();
-        }
-        int i4 = ave.m8;
-        if (pm.B(w98Var.getThemedColor(i4)) > 0.8f) {
-            int i5 = ave.h6;
-            wueVar4 = ((e) w98Var).resourceProvider;
-            return ave.u0(i5, wueVar4);
-        }
-        if (pm.B(w98Var.getThemedColor(i4)) < 0.2f) {
-            int i6 = ave.u8;
-            wueVar3 = ((e) w98Var).resourceProvider;
-            return ave.q1(0.5f, ave.u0(i6, wueVar3));
-        }
-        int i7 = ave.X5;
-        wueVar = ((e) w98Var).resourceProvider;
-        int u0 = ave.u0(i7, wueVar);
-        wueVar2 = ((e) w98Var).resourceProvider;
-        return ave.s(u0, ave.q1(0.7f, w98.H0(ave.u0(i4, wueVar2))));
-    }
-
-    public final void b(boolean z) {
-        o98 o98Var = this.d;
-        long j = o98Var.n;
-        cn cnVar = this.c;
-        if (j != 0) {
-            cnVar.j(j, z);
-            this.b = null;
-        } else {
-            cnVar.g(null, z);
-            if (this.b == null) {
-                this.b = new ore(rf6.M0(o98Var.t0.a ? 2131752236 : 2131743142, null), 16.0f, null);
+            int p = im2.p(eve.v0(null, eve.xi, false), jq7.E1);
+            TextView textView = this.k1;
+            if (textView != null && p != this.t1) {
+                this.t1 = p;
+                eve.G1(textView.getBackground(), p, true);
             }
+            int v0 = eve.v0(null, eve.Bi, false);
+            n39 n39Var = this.m1;
+            if (n39Var != null && v0 != this.r1) {
+                this.r1 = v0;
+                n39Var.M(v0, "Top");
+                n39Var.M(v0, "Bottom");
+                n39Var.M(v0, "Center");
+            }
+            int v02 = eve.v0(null, eve.b5, false);
+            if (v02 != this.s1) {
+                this.s1 = v02;
+                p0(v02);
+            }
+        } catch (Exception e) {
+            xc4.g(e, true);
         }
     }
 
-    public final void c() {
-        boolean z = rf6.a0;
-        cn cnVar = this.c;
-        int M = z ? pm.M(21.0f) : (getWidth() - cnVar.s) - pm.M(21.0f);
-        int height = getHeight();
-        int i = cnVar.s;
-        int i2 = cnVar.s;
-        cnVar.setBounds(M, (height - i) / 2, rf6.a0 ? pm.M(21.0f) + i2 : getWidth() - pm.M(21.0f), (getHeight() + i2) / 2);
+    @Override // ny0, android.app.Dialog
+    public final void show() {
+        super.show();
+        pm.i3(new xp7(this, (byte) 25), 50L);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        c();
-        Integer valueOf = Integer.valueOf(a());
-        cn cnVar = this.c;
-        cnVar.k(valueOf);
-        ore oreVar = this.b;
-        if (oreVar != null) {
-            oreVar.c((getMeasuredWidth() - this.b.j()) - pm.M(19.0f), getMeasuredHeight() / 2.0f, 1.0f, this.d.t0.getThemedColor(ave.k6), canvas);
-        } else {
-            cnVar.draw(canvas);
+    @Override // ny0
+    public final void x(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(eve.h6));
+        hashSet.add(Integer.valueOf(eve.Bi));
+    }
+
+    public final void z0(boolean z) {
+        if (this.p1) {
+            return;
         }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c.a();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c.b();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(50.0f), TLObject.FLAG_30));
-    }
-
-    @Override // tue
-    public final void updateColors() {
-        w98 w98Var = this.d.t0;
-        setBackgroundColor(w98Var.getThemedColor(ave.X5));
-        this.a.setTextColor(w98Var.getThemedColor(ave.A6));
-    }
-
-    @Override // tue
-    public final void addColorKeys(HashSet hashSet) {
+        this.p1 = true;
+        f9e f9eVar = new f9e();
+        f9eVar.legacy_revoke_permanent = true;
+        f9eVar.peer = rd7.w1(this.a).n1(-this.o1);
+        ConnectionsManager.getInstance(this.a).sendRequest(f9eVar, new r91(this, z, (byte) 9));
     }
 }

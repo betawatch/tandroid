@@ -1,33 +1,31 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class s8c extends q8c {
-    @Override // q8c, org.telegram.tgnet.TLObject
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class s8c extends m8c {
+    public long channel_id;
+    public int msg_id;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "mediaAreaChannelPost";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-2049);
-        this.flags = readInt32;
-        this.test = TLObject.hasFlag(readInt32, 1);
-        this.name_requested = TLObject.hasFlag(this.flags, 2);
-        this.phone_requested = TLObject.hasFlag(this.flags, 4);
-        this.email_requested = TLObject.hasFlag(this.flags, 8);
-        this.shipping_address_requested = TLObject.hasFlag(this.flags, 16);
-        this.flexible = TLObject.hasFlag(this.flags, 32);
-        this.phone_to_provider = TLObject.hasFlag(this.flags, 64);
-        this.email_to_provider = TLObject.hasFlag(this.flags, 128);
-        this.recurring = TLObject.hasFlag(this.flags, 512);
-        this.currency = inputSerializedData.readString(z);
-        this.prices = Vector.deserialize(inputSerializedData, new nkb((byte) 20), z);
-        if (TLObject.hasFlag(this.flags, 256)) {
-            this.max_tip_amount = inputSerializedData.readInt64(z);
-            this.suggested_tip_amounts = Vector.deserializeLong(inputSerializedData, z);
-        }
-        if (TLObject.hasFlag(this.flags, 1024)) {
-            this.terms_url = inputSerializedData.readString(z);
-        }
+        this.coordinates = n8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.channel_id = inputSerializedData.readInt64(z);
+        this.msg_id = inputSerializedData.readInt32(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1996756655);
+        this.coordinates.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.channel_id);
+        outputSerializedData.writeInt32(this.msg_id);
     }
 }

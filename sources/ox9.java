@@ -1,68 +1,64 @@
 // default package
 
-import java.util.ArrayList;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+import java.lang.reflect.Method;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ox9 {
-    public long a;
-    public boolean b;
-    public int c;
-    public z77 d;
-    public int e;
-    public long f;
-    public long g;
-    public long h;
-    public boolean i;
-    public int j;
-    public int k;
+public final class ox9 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ye8 b;
 
-    public static ox9 a(int i, fac facVar) {
-        ox9 ox9Var = new ox9();
-        ox9Var.a = z77.Y1(zhf.h(i).e(), facVar);
-        ox9Var.b = false;
-        ox9Var.c = facVar.id;
-        ox9Var.d = new z77(i, facVar, null, null, null, null, null, false, false, 0L, false, false, true, 0);
-        return ox9Var;
+    public /* synthetic */ ox9(ye8 ye8Var, byte b) {
+        this.a = b;
+        this.b = ye8Var;
     }
 
-    public static ox9 b(int i, atc atcVar, ArrayList arrayList) {
-        fac facVar;
-        ox9 ox9Var = new ox9();
-        ox9Var.a = nth.n(atcVar.peer);
-        ox9Var.b = atcVar.pinned;
-        ox9Var.c = atcVar.top_message;
-        ox9Var.f = atcVar.unread_count;
-        ox9Var.g = atcVar.read_inbox_max_id;
-        ox9Var.h = atcVar.read_outbox_max_id;
-        int i2 = 0;
-        while (true) {
-            if (i2 >= arrayList.size()) {
-                facVar = null;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ye8 ye8Var = this.b;
+        switch (b) {
+            case 0:
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) ye8Var.b;
+                secretMediaViewer.b0.getNextView().setText((CharSequence) null);
+                ve8 ve8Var = secretMediaViewer.c0;
+                ve8Var.o0 = false;
+                if (ve8Var.p0 >= 0) {
+                    ((ViewGroup.MarginLayoutParams) ve8Var.r0.getLayoutParams()).topMargin = ve8Var.p0;
+                    ve8Var.p0 = -1;
+                    ve8Var.requestLayout();
+                    break;
+                }
                 break;
-            }
-            facVar = (fac) arrayList.get(i2);
-            if (ox9Var.c == facVar.id) {
+            default:
+                ((SecretMediaViewer) ye8Var.b).b0.setTranslationY(0.0f);
                 break;
-            }
-            i2++;
         }
-        fac facVar2 = facVar;
-        if (facVar2 != null) {
-            ox9Var.d = new z77(i, facVar2, null, null, null, null, null, false, false, 0L, false, false, true, 0);
-        }
-        return ox9Var;
     }
 
-    public final int c() {
-        fac facVar;
-        z77 z77Var = this.d;
-        return (z77Var == null || (facVar = z77Var.k) == null) ? this.j : (facVar.flags & 32768) != 0 ? facVar.edit_date : facVar.date;
-    }
-
-    public final boolean d() {
-        fac facVar;
-        z77 z77Var = this.d;
-        return (z77Var == null || (facVar = z77Var.k) == null || !(facVar.action instanceof bcc)) ? false : true;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                ve8 ve8Var = ((SecretMediaViewer) this.b.b).c0;
+                Method method = ve8Var.i0;
+                if (method != null) {
+                    try {
+                        method.invoke(ve8Var, null);
+                        break;
+                    } catch (Exception e) {
+                        xc4.g(e, true);
+                        return;
+                    }
+                }
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
+        }
     }
 }

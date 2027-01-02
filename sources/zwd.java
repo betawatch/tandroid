@@ -5,26 +5,24 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class zwd extends TLMethod {
-    public String format;
-    public r7c theme;
+    public wyb password;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return c1d.a(inputSerializedData, i, z);
+        return (qed) TLObject.TLdeserialize("account.passwordSettings", -1705233435 != i ? null : new qed(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "account.getTheme";
+        return "account.getPasswordSettings";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(978872812);
-        outputSerializedData.writeString(this.format);
-        this.theme.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1663767815);
+        this.password.serializeToStream(outputSerializedData);
     }
 }

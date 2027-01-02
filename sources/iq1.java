@@ -1,39 +1,46 @@
 // default package
 
-import android.app.Activity;
-import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class iq1 extends l04 {
-    public final /* synthetic */ byte P1;
-    public final /* synthetic */ wu1 Q1;
+public final /* synthetic */ class iq1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jq1 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ o59 e;
+    public final /* synthetic */ float f;
+    public final /* synthetic */ float h;
+    public final /* synthetic */ a69 n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ iq1(wu1 wu1Var, e eVar, Activity activity, wue wueVar, ArrayList arrayList, byte b) {
-        super(eVar, activity, wueVar, arrayList);
-        this.P1 = b;
-        this.Q1 = wu1Var;
+    public /* synthetic */ iq1(jq1 jq1Var, int i, boolean z, o59 o59Var, float f, float f2, a69 a69Var, byte b) {
+        this.a = b;
+        this.b = jq1Var;
+        this.c = i;
+        this.d = z;
+        this.e = o59Var;
+        this.f = f;
+        this.h = f2;
+        this.n = a69Var;
     }
 
-    @Override // l04, sy0, android.app.Dialog, android.content.DialogInterface, th0
-    public final void dismiss() {
-        byte b = this.P1;
-        wu1 wu1Var = this.Q1;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        switch (this.a) {
             case 0:
-                super.dismiss();
-                wu1Var.F6(false, true, 0.0f);
-                break;
-            case 1:
-                super.dismiss();
-                wu1Var.F6(false, true, 0.0f);
+                pm.i3(new iq1(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 1), 50L);
                 break;
             default:
-                super.dismiss();
-                wu1Var.getClass();
-                wu1Var.F6(false, true, 0.0f);
+                ku1 ku1Var = this.b.s;
+                ah0 U6 = ku1Var.U6(this.c, true);
+                if (this.d) {
+                    i = ((e) ku1Var).currentAccount;
+                    w59.d(ku1Var, this.e, U6, null, this.f, this.h, this.n, i, 1);
+                    w59.f();
+                    break;
+                }
                 break;
         }
     }

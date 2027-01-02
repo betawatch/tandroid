@@ -1,19 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class h2h implements lw7 {
-    public static final h2h a = new h2h();
+import java.util.Arrays;
 
-    static {
-        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)), 3)));
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class h2h {
+    public final z5i a;
+    public final Boolean b;
+    public final mai c;
+
+    public /* synthetic */ h2h(mlf mlfVar) {
+        this.a = (z5i) mlfVar.b;
+        this.b = (Boolean) mlfVar.c;
+        this.c = (mai) mlfVar.d;
     }
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw null;
+        if (!(obj instanceof h2h)) {
+            return false;
+        }
+        h2h h2hVar = (h2h) obj;
+        return y5i.a(this.a, h2hVar.a) && y5i.a(this.b, h2hVar.b) && y5i.a(null, null) && y5i.a(this.c, h2hVar.c);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
     }
 }

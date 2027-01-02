@@ -1,32 +1,39 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class wq6 implements ar6 {
+public final /* synthetic */ class wq6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ qq4 c;
+    public final /* synthetic */ ut6 b;
+    public final /* synthetic */ dsb c;
 
-    public /* synthetic */ wq6(Context context, qq4 qq4Var, byte b) {
+    public /* synthetic */ wq6(ut6 ut6Var, dsb dsbVar, byte b) {
         this.a = b;
-        this.b = context;
-        this.c = qq4Var;
+        this.b = ut6Var;
+        this.c = dsbVar;
     }
 
-    @Override // ar6
-    public final int a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        qq4 qq4Var = this.c;
-        Context context = this.b;
-        sq6 sq6Var = (sq6) obj;
+        dsb dsbVar = this.c;
+        ut6 ut6Var = this.b;
         switch (b) {
             case 0:
-                String str = sq6Var.b;
-                return ((str.equals(qq4Var.t) || str.equals(br6.c(qq4Var))) && sq6Var.c(context, qq4Var, false) && sq6Var.d(qq4Var)) ? 1 : 0;
+                try {
+                    ut6Var.getMessagesStorage().b.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + dsbVar.id + "' AND type = 2").stepThis().dispose();
+                    break;
+                } catch (Exception e) {
+                    xc4.g(e, true);
+                }
             default:
-                return sq6Var.e(context, qq4Var) ? 1 : 0;
+                try {
+                    ut6Var.getMessagesStorage().b.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + dsbVar.id + "' AND type = 2").stepThis().dispose();
+                    break;
+                } catch (Exception e2) {
+                    xc4.g(e2, true);
+                    return;
+                }
         }
     }
 }

@@ -1,86 +1,148 @@
 // default package
 
-import android.app.Activity;
-import android.app.Fragment;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.view.View;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class st8 extends z34 {
-    final /* synthetic */ tt8 this$0;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class st8 extends View {
+    public static final /* synthetic */ int r = 0;
+    public final RectF a;
+    public final TextPaint b;
+    public final Paint c;
+    public final ValueAnimator d;
+    public final float[] e;
+    public final iy7 f;
+    public boolean h;
+    public final /* synthetic */ ProfileActivity n;
 
-    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-    public static final class a extends z34 {
-        final /* synthetic */ tt8 this$0;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public st8(ProfileActivity profileActivity, Context context) {
+        super(context);
+        this.n = profileActivity;
+        this.a = new RectF();
+        this.e = new float[]{0.0f, 1.0f};
+        iy7 adapter = profileActivity.r0.getAdapter();
+        this.f = adapter;
+        setVisibility(8);
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        textPaint.setColor(-1);
+        textPaint.setTypeface(Typeface.SANS_SERIF);
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        textPaint.setTextSize(pm.O(15.0f));
+        Paint paint = new Paint(1);
+        this.c = paint;
+        paint.setColor(637534208);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.d = ofFloat;
+        ofFloat.setInterpolator(q33.j);
+        ofFloat.addUpdateListener(new ds8(this, (byte) 2));
+        ofFloat.addListener(new ph4(this, profileActivity.q1, (byte) 24));
+        profileActivity.r0.b(new sh2(this, (byte) 1));
+        adapter.a.registerObserver(new a43(this, (byte) 2));
+    }
 
-        public a(tt8 tt8Var) {
-            this.this$0 = tt8Var;
+    public final void a(boolean z) {
+        a aVar;
+        int i;
+        a aVar2;
+        ProfileActivity profileActivity = this.n;
+        if (z) {
+            rt8 rt8Var = profileActivity.Q;
+            rt8Var.N = rt8Var.P;
+            rt8Var.O = rt8Var.Q;
+            rt8Var.R = 0.0f;
+            rt8Var.S = 1;
         }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPostResumed(Activity activity) {
-            activity.getClass();
-            this.this$0.a();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPostStarted(Activity activity) {
-            activity.getClass();
-            tt8 tt8Var = this.this$0;
-            int i = tt8Var.a + 1;
-            tt8Var.a = i;
-            if (i == 1 && tt8Var.d) {
-                tt8Var.f.e(m66.ON_START);
-                tt8Var.d = false;
+        profileActivity.Q.invalidate();
+        float measureText = this.b.measureText(((String) this.f.d(profileActivity.r0.getCurrentItem())).toString());
+        float measuredWidth = getMeasuredWidth() - pm.M(54.0f);
+        RectF rectF = this.a;
+        rectF.right = measuredWidth;
+        rectF.left = measuredWidth - (pm.O(16.0f) + measureText);
+        aVar = ((e) profileActivity).actionBar;
+        if (aVar != null) {
+            aVar2 = ((e) profileActivity).actionBar;
+            if (aVar2.getOccupyStatusBar()) {
+                i = pm.m;
+                float M = pm.M(15.0f) + i;
+                rectF.top = M;
+                rectF.bottom = M + pm.M(26.0f);
+                setPivotX(rectF.centerX());
+                setPivotY(rectF.centerY());
+                invalidate();
             }
         }
+        i = 0;
+        float M2 = pm.M(15.0f) + i;
+        rectF.top = M2;
+        rectF.bottom = M2 + pm.M(26.0f);
+        setPivotX(rectF.centerX());
+        setPivotY(rectF.centerY());
+        invalidate();
     }
 
-    public st8(tt8 tt8Var) {
-        this.this$0 = tt8Var;
-    }
-
-    @Override // z34, android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-        if (Build.VERSION.SDK_INT < 29) {
-            int i = eg9.b;
-            Fragment findFragmentByTag = activity.getFragmentManager().findFragmentByTag("androidx.lifecycle.LifecycleDispatcher.report_fragment_tag");
-            findFragmentByTag.getClass();
-            ((eg9) findFragmentByTag).a = this.this$0.n;
+    public final void b(float f) {
+        ProfileActivity profileActivity = this.n;
+        boolean z = profileActivity.t2 && profileActivity.r0.getRealCount() > 20;
+        if (z != this.h) {
+            this.h = z;
+            ValueAnimator valueAnimator = this.d;
+            valueAnimator.cancel();
+            float animatedFraction = valueAnimator.getAnimatedFraction();
+            float[] fArr = this.e;
+            float W1 = pm.W1(animatedFraction, fArr);
+            if (f <= 0.0f) {
+                valueAnimator.setDuration(0L);
+            } else if (z) {
+                valueAnimator.setDuration((long) (((1.0f - W1) * 250.0f) / f));
+            } else {
+                valueAnimator.setDuration((long) ((250.0f * W1) / f));
+            }
+            fArr[0] = W1;
+            fArr[1] = z ? 1.0f : 0.0f;
+            valueAnimator.start();
         }
     }
 
-    @Override // z34, android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityPaused(Activity activity) {
-        activity.getClass();
-        tt8 tt8Var = this.this$0;
-        int i = tt8Var.b - 1;
-        tt8Var.b = i;
-        if (i == 0) {
-            Handler handler = tt8Var.e;
-            handler.getClass();
-            handler.postDelayed(tt8Var.h, 700L);
+    public final void c() {
+        ja5 ja5Var;
+        ProfileActivity profileActivity = this.n;
+        if (profileActivity.W0 == null || (ja5Var = profileActivity.r0) == null || !profileActivity.t2) {
+            return;
+        }
+        int realPosition = ja5Var.getRealPosition();
+        zja zjaVar = profileActivity.W0;
+        if (realPosition == 0) {
+            zjaVar.u(33);
+            profileActivity.W0.T(36);
+        } else {
+            zjaVar.T(33);
+            profileActivity.W0.u(36);
         }
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityPreCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-        rt8.a(activity, new a(this.this$0));
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float O = pm.O(12.0f);
+        Paint paint = this.c;
+        RectF rectF = this.a;
+        canvas.drawRoundRect(rectF, O, O, paint);
+        canvas.drawText(((String) this.f.d(this.n.r0.getCurrentItem())).toString(), rectF.centerX(), pm.O(18.5f) + rectF.top, this.b);
     }
 
-    @Override // z34, android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityStopped(Activity activity) {
-        activity.getClass();
-        tt8 tt8Var = this.this$0;
-        int i = tt8Var.a - 1;
-        tt8Var.a = i;
-        if (i == 0 && tt8Var.c) {
-            tt8Var.f.e(m66.ON_STOP);
-            tt8Var.d = true;
-        }
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        a(false);
     }
 }

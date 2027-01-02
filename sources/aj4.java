@@ -1,65 +1,48 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.HashSet;
+import android.content.SharedPreferences;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class aj4 extends View implements tue {
-    public final wo a;
-    public cn0 b;
-    public String c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class aj4 {
+    public final vd1 a;
 
-    public aj4(Activity activity) {
-        super(activity);
-        wo woVar = new wo(true, false, false);
-        this.a = woVar;
-        woVar.u(-1);
-        woVar.b = 17;
-        woVar.x(pm.o());
-        woVar.w(pm.M(14.0f));
-        woVar.setCallback(this);
+    public aj4(vd1 vd1Var) {
+        this.a = vd1Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        wo woVar = this.a;
-        int O = (int) (pm.O(30.0f) + woVar.c());
-        int width = (getWidth() - O) / 2;
-        int i = O + width;
-        cn0 cn0Var = this.b;
-        if (cn0Var != null) {
-            cn0Var.setBounds(width, 0, i, getHeight());
-            this.b.draw(canvas);
-        }
-        woVar.draw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.a.setBounds(0, 0, i, i2);
-    }
-
-    @Override // tue
-    public final void updateColors() {
-        cn0 cn0Var = this.b;
-        if (cn0Var != null) {
-            cn0Var.updateColors();
-            invalidate();
+    public final void a() {
+        vd1 vd1Var = this.a;
+        Boolean bool = Boolean.TRUE;
+        x53 x53Var = (x53) vd1Var.b;
+        synchronized (x53Var) {
+            x53Var.f = false;
+            x53Var.g = bool;
+            SharedPreferences.Editor edit = x53Var.a.edit();
+            edit.putBoolean("firebase_crashlytics_collection_enabled", true);
+            edit.apply();
+            synchronized (x53Var.c) {
+                try {
+                    boolean a = x53Var.a();
+                    boolean z = x53Var.e;
+                    if (a) {
+                        if (!z) {
+                            x53Var.d.trySetResult(null);
+                            x53Var.e = true;
+                        }
+                    } else if (z) {
+                        x53Var.d = new TaskCompletionSource();
+                        x53Var.e = false;
+                    }
+                } finally {
+                }
+            }
         }
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return super.verifyDrawable(drawable) || drawable == this.a;
-    }
-
-    @Override // tue
-    public final void addColorKeys(HashSet hashSet) {
+    public final void b(String str, String str2) {
+        vd1 vd1Var = this.a;
+        ((pz2) ((yy6) vd1Var.n).b).a(new qu2(vd1Var, str, str2, (byte) 1));
     }
 }

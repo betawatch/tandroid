@@ -1,46 +1,69 @@
 // default package
 
-import android.content.Context;
+import android.os.Bundle;
+import android.text.TextUtils;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class m8a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t8a b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class m8a {
+    public static final da9 d;
+    public static final da9 e;
+    public static final da9 f;
+    public static final da9 g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public final int a;
+    public final String b;
+    public final Bundle c;
 
-    public /* synthetic */ m8a(t8a t8aVar, byte b) {
-        this.a = b;
-        this.b = t8aVar;
+    static {
+        sn4 sn4Var = xp5.b;
+        da9 da9Var = da9.e;
+        d = da9Var;
+        e = xp5.u(40010);
+        Object[] objArr = {50000, 50001, 50002, 50003, 50004, 50005, 50006};
+        s5i.a(7, objArr);
+        f = xp5.o(7, objArr);
+        g = da9Var;
+        String str = ojf.a;
+        h = "0";
+        i = "1";
+        j = "2";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        t8a t8aVar = this.b;
-        switch (b) {
-            case 0:
-                t8aVar.W0(false);
-                break;
-            case 1:
-                t8aVar.W0(true);
-                break;
-            case 2:
-                t8aVar.dismiss();
-                break;
-            case 3:
-                zxa zxaVar = new zxa(t8aVar.getContext(), t8aVar.S1, t8aVar.T1, t8aVar.K0, null);
-                long j = t8aVar.W1.id;
-                String str = t8aVar.Z1;
-                zxaVar.r3 = true;
-                l0b.v(zxaVar.a, false).H(j, new li9(zxaVar, str, (byte) 13));
-                break;
-            case 4:
-                Context context = t8aVar.getContext();
-                a10.X0(t8aVar.W1, t8aVar.K0, context);
-                break;
-            default:
-                new d2b(t8aVar.getContext(), t8aVar.K0).show();
-                break;
+    public m8a(int i2) {
+        d7i.e("commandCode shouldn't be COMMAND_CODE_CUSTOM", i2 != 0);
+        this.a = i2;
+        this.b = "";
+        this.c = Bundle.EMPTY;
+    }
+
+    public final Bundle a() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(h, this.a);
+        bundle.putString(i, this.b);
+        bundle.putBundle(j, this.c);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof m8a)) {
+            return false;
         }
+        m8a m8aVar = (m8a) obj;
+        return this.a == m8aVar.a && TextUtils.equals(this.b, m8aVar.b);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.b, Integer.valueOf(this.a));
+    }
+
+    public m8a(String str, Bundle bundle) {
+        this.a = 0;
+        this.b = str;
+        bundle.getClass();
+        this.c = new Bundle(bundle);
     }
 }

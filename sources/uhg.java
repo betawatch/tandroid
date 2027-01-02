@@ -1,92 +1,162 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Scope;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Set;
+import j$.util.List;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+import java.util.function.UnaryOperator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class uhg extends w45 {
-    public final GoogleSignInOptions F;
+public abstract class uhg extends adg implements List, RandomAccess, j$.util.List {
+    public static final rhg n = new rhg(whg.w, 0);
 
-    public uhg(Context context, Looper looper, xf4 xf4Var, GoogleSignInOptions googleSignInOptions, c55 c55Var, d55 d55Var) {
-        super(91, xf4Var, c55Var, d55Var, context, looper);
-        v55 v55Var;
-        Set<Scope> set = (Set) xf4Var.c;
-        if (googleSignInOptions != null) {
-            v55Var = new v55();
-            v55Var.a = new HashSet();
-            v55Var.h = new HashMap();
-            v55Var.a = new HashSet(googleSignInOptions.b);
-            v55Var.b = googleSignInOptions.e;
-            v55Var.c = googleSignInOptions.f;
-            v55Var.d = googleSignInOptions.d;
-            v55Var.e = googleSignInOptions.h;
-            v55Var.f = googleSignInOptions.c;
-            v55Var.g = googleSignInOptions.n;
-            v55Var.h = GoogleSignInOptions.d(googleSignInOptions.r);
-            v55Var.i = googleSignInOptions.s;
-        } else {
-            v55Var = new v55();
-            v55Var.a = new HashSet();
-            v55Var.h = new HashMap();
+    @Override // java.util.List
+    public final void add(int i, Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return indexOf(obj) >= 0;
+    }
+
+    @Override // java.util.Collection, java.util.List
+    public final boolean equals(Object obj) {
+        Object next;
+        Object next2;
+        int i;
+        if (obj == this) {
+            return true;
         }
-        v55Var.i = nhg.a();
-        if (!set.isEmpty()) {
-            for (Scope scope : set) {
-                HashSet hashSet = v55Var.a;
-                hashSet.add(scope);
-                hashSet.addAll(Arrays.asList(new Scope[0]));
+        if (obj instanceof List) {
+            List list = (List) obj;
+            int size = size();
+            if (size == list.size()) {
+                if (list instanceof RandomAccess) {
+                    for (0; i < size; i + 1) {
+                        Object obj2 = get(i);
+                        Object obj3 = list.get(i);
+                        i = (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) ? i + 1 : 0;
+                    }
+                    return true;
+                }
+                rhg listIterator = listIterator(0);
+                Iterator it = list.iterator();
+                while (true) {
+                    if (listIterator.hasNext()) {
+                        if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
+                            break;
+                        }
+                    } else if (!it.hasNext()) {
+                        return true;
+                    }
+                }
             }
         }
-        HashSet hashSet2 = v55Var.a;
-        if (hashSet2.contains(GoogleSignInOptions.I)) {
-            Scope scope2 = GoogleSignInOptions.H;
-            if (hashSet2.contains(scope2)) {
-                hashSet2.remove(scope2);
+        return false;
+    }
+
+    @Override // java.util.Collection, java.util.List
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override // java.util.List
+    public final int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
             }
         }
-        if (v55Var.d && (v55Var.f == null || !hashSet2.isEmpty())) {
-            hashSet2.add(GoogleSignInOptions.y);
+        return -1;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final /* synthetic */ Iterator iterator() {
+        return listIterator(0);
+    }
+
+    @Override // adg
+    public int l(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
         }
-        this.F = new GoogleSignInOptions(3, new ArrayList(hashSet2), v55Var.f, v55Var.d, v55Var.b, v55Var.c, v55Var.e, v55Var.g, v55Var.h, v55Var.i);
+        return size;
     }
 
-    @Override // bi0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    @Override // java.util.List
+    public final int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.signin.internal.ISignInService");
-        return queryLocalInterface instanceof eig ? (eig) queryLocalInterface : new eig(iBinder, "com.google.android.gms.auth.api.signin.internal.ISignInService", (byte) 2);
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
+        }
+        return -1;
     }
 
-    @Override // bi0
-    public final int i() {
-        return 12451000;
+    @Override // java.util.List
+    public final /* synthetic */ ListIterator listIterator() {
+        return listIterator(0);
     }
 
-    @Override // bi0
-    public final String l() {
-        return "com.google.android.gms.auth.api.signin.internal.ISignInService";
+    @Override // java.util.List
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // bi0
-    public final Intent m() {
-        return cig.a(this.h, this.F);
+    @Override // java.util.List, j$.util.List
+    public final /* synthetic */ void replaceAll(UnaryOperator unaryOperator) {
+        List.-CC.$default$replaceAll(this, unaryOperator);
     }
 
-    @Override // bi0
-    public final String n() {
-        return "com.google.android.gms.auth.api.signin.service.START";
+    @Override // java.util.List
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.List, j$.util.List
+    public final /* synthetic */ void sort(Comparator comparator) {
+        List.-CC.$default$sort(this, comparator);
+    }
+
+    @Override // java.util.List
+    /* renamed from: y */
+    public uhg subList(int i, int i2) {
+        wgi.b(i, i2, size());
+        int i3 = i2 - i;
+        return i3 == size() ? this : i3 == 0 ? whg.w : new thg(this, i, i3);
+    }
+
+    @Override // java.util.List
+    /* renamed from: z, reason: merged with bridge method [inline-methods] */
+    public final rhg listIterator(int i) {
+        int size = size();
+        if (i >= 0 && i <= size) {
+            return isEmpty() ? n : new rhg(this, i);
+        }
+        cp3.d(wgi.c(i, size, "index"));
+        return null;
     }
 }

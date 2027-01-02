@@ -1,48 +1,29 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.TimerTask;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ti6 extends AnimatorListenerAdapter {
+public final class ti6 extends TimerTask {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ tl6 b;
+    public final /* synthetic */ ui6 b;
 
-    public /* synthetic */ ti6(tl6 tl6Var, byte b) {
+    public /* synthetic */ ti6(ui6 ui6Var, byte b) {
         this.a = b;
-        this.b = tl6Var;
+        this.b = ui6Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        tl6 tl6Var = this.b;
-        switch (b) {
-            case 0:
-                if (tl6Var.d == animator) {
-                    tl6Var.d = null;
-                    break;
-                }
-                break;
-            default:
-                tl6Var.c.setVisibility(8);
-                if (tl6Var.d == animator) {
-                    tl6Var.d = null;
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
+    @Override // java.util.TimerTask, java.lang.Runnable
+    public final void run() {
         switch (this.a) {
             case 0:
-                this.b.c.setVisibility(0);
+                pm.h3(new rw5(this, (byte) 20));
                 break;
             default:
-                super.onAnimationStart(animator);
+                if (this.b.a0 != null) {
+                    pm.h3(new rw5(this, (byte) 21));
+                    break;
+                }
                 break;
         }
     }

@@ -1,36 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class daf implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rjf b;
-    public final /* synthetic */ String c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class daf extends wb3 {
+    public final /* synthetic */ qaf F;
 
-    public /* synthetic */ daf(rjf rjfVar, String str, byte b) {
-        this.a = b;
-        this.b = rjfVar;
-        this.c = str;
+    public daf(qaf qafVar) {
+        this.F = qafVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        rjf rjfVar = this.b;
-        switch (b) {
-            case 0:
-                rjfVar.a(str, Boolean.FALSE);
-                break;
-            case 1:
-                rjfVar.a(null, str);
-                break;
-            case 2:
-                rjfVar.a(null, str);
-                break;
-            default:
-                rjfVar.a(null, str);
-                break;
+    @Override // wb3
+    public final void O() {
+        this.F.b.invalidate();
+    }
+
+    @Override // wb3
+    public final void P(z89 z89Var) {
+        this.F.b.invalidate();
+    }
+
+    @Override // wb3, lka
+    public final boolean q(z89 z89Var, z89 z89Var2, a29 a29Var, int i, int i2, int i3, int i4) {
+        qaf qafVar = this.F;
+        eg8 eg8Var = qafVar.x1;
+        hab habVar = qafVar.Q1;
+        if (habVar == null || z89Var == z89Var2 || z89Var2.a != eg8Var || habVar.getParent() != eg8Var || qafVar.Q1.getVisibility() != 0) {
+            return super.q(z89Var, z89Var2, a29Var, i, i2, i3, i4);
         }
+        d(z89Var);
+        d(z89Var2);
+        return false;
     }
 }

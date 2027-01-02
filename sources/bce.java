@@ -1,53 +1,50 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
 public final class bce extends TLMethod {
-    public qic filter;
+    public int add_offset;
     private int flags;
+    public long hash;
+    public int limit;
+    public int max_id;
+    public int min_id;
     public int offset_date;
     public int offset_id;
-    public h4c peer;
-    public h4c saved_peer_id;
+    public r2c parent_peer;
+    public r2c peer;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        vod vodVar;
-        if (343859772 != i) {
-            vodVar = null;
-        } else {
-            vodVar = new vod();
-            vodVar.periods = new ArrayList<>();
-            vodVar.messages = new ArrayList<>();
-            vodVar.chats = new ArrayList<>();
-            vodVar.users = new ArrayList<>();
-        }
-        return (vod) TLObject.TLdeserialize("messages.searchResultsCalendar", vodVar, inputSerializedData, i, z);
+        return und.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.getSearchResultsCalendar";
+        return "messages.getSavedHistory";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1789130429);
-        int flag = TLObject.setFlag(this.flags, 4, this.saved_peer_id != null);
+        outputSerializedData.writeInt32(-1718964215);
+        int flag = TLObject.setFlag(this.flags, 1, this.parent_peer != null);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.saved_peer_id.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.parent_peer.serializeToStream(outputSerializedData);
         }
-        this.filter.serializeToStream(outputSerializedData);
+        this.peer.serializeToStream(outputSerializedData);
         outputSerializedData.writeInt32(this.offset_id);
         outputSerializedData.writeInt32(this.offset_date);
+        outputSerializedData.writeInt32(this.add_offset);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(this.max_id);
+        outputSerializedData.writeInt32(this.min_id);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

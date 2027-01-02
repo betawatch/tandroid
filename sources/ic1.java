@@ -1,26 +1,29 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class ic1 extends wo {
+    public final /* synthetic */ byte e0;
+    public final /* synthetic */ jc1 f0;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class ic1 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public boolean d;
-
-    public ic1(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ic1(jc1 jc1Var, byte b) {
+        super(true, false, false);
+        this.e0 = b;
+        this.f0 = jc1Var;
     }
 
-    public final void a(String str) {
-        if (this.d) {
-            return;
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        byte b = this.e0;
+        jc1 jc1Var = this.f0;
+        switch (b) {
+            case 0:
+                jc1Var.invalidateSelf();
+                break;
+            default:
+                jc1Var.invalidateSelf();
+                break;
         }
-        this.d = true;
-        ConnectionsManager.native_receivedCaptchaResult(this.a, this.b, this.c, str);
     }
 }

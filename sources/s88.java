@@ -1,124 +1,102 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Point;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.Locale;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class s88 implements ujf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a98 b;
+    public final /* synthetic */ d98 c;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class s88 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final TextView c;
-    public final wf0 d;
-
-    public s88(Context context) {
-        super(context);
-        wf0 wf0Var = new wf0(context);
-        this.d = wf0Var;
-        wf0Var.getImageReceiver().o0(pm.M(8.0f));
-        addView(wf0Var, g2i.d(100, 100.0f, rf6.a0 ? 5 : 3, 10.0f, 10.0f, 10.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        int i = ave.A6;
-        bwe.X(textView, i, null);
-        textView.setTextSize(1, 16.0f);
-        textView.setLines(1);
-        textView.setTypeface(pm.o());
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setGravity((rf6.a0 ? 5 : 3) | 48);
-        boolean z = rf6.a0;
-        addView(textView, g2i.d(-1, -2.0f, (z ? 5 : 3) | 48, z ? 10.0f : 123.0f, 9.0f, z ? 123.0f : 10.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        bwe.X(textView2, i, null);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setMaxLines(3);
-        textView2.setEllipsize(truncateAt);
-        textView2.setGravity((rf6.a0 ? 5 : 3) | 48);
-        boolean z2 = rf6.a0;
-        addView(textView2, g2i.d(-1, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 10.0f : 123.0f, 33.0f, z2 ? 123.0f : 10.0f, 0.0f));
-        TextView textView3 = new TextView(context);
-        this.c = textView3;
-        bwe.X(textView3, ave.t6, null);
-        qp8.x(textView3, 1, 14.0f, 1, 1);
-        textView3.setSingleLine(true);
-        textView3.setEllipsize(truncateAt);
-        textView3.setGravity((rf6.a0 ? 5 : 3) | 48);
-        boolean z3 = rf6.a0;
-        addView(textView3, g2i.d(-1, -2.0f, (z3 ? 5 : 3) | 48, z3 ? 10.0f : 123.0f, 90.0f, z3 ? 123.0f : 10.0f, 9.0f));
+    public /* synthetic */ s88(a98 a98Var, d98 d98Var, byte b) {
+        this.a = b;
+        this.b = a98Var;
+        this.c = d98Var;
     }
 
-    public final void a(String str, String str2, ocd ocdVar, String str3, Object obj) {
-        int min;
-        TextView textView = this.a;
-        textView.setText(str);
-        TextView textView2 = this.b;
-        textView2.setText(str2);
-        TextView textView3 = this.c;
-        textView3.setText(str3);
-        if (pm.S1()) {
-            min = pm.S0();
-        } else {
-            Point point = pm.q;
-            min = Math.min(point.x, point.y);
+    @Override // ujf
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+        byte b = this.a;
+        d98 d98Var = this.c;
+        a98 a98Var = this.b;
+        switch (b) {
+            case 0:
+                Long l = (Long) obj;
+                Runnable runnable = (Runnable) obj2;
+                Boolean bool = (Boolean) obj3;
+                long currentTimeMillis = System.currentTimeMillis();
+                f98 f98Var = a98Var.x;
+                x40 x40Var = f98Var.q2;
+                u9b u9bVar = (u9b) x40Var.c;
+                if (u9bVar != null) {
+                    u9bVar.firstFrameRendered = false;
+                    x40Var.a = false;
+                    u9bVar.setOnReadyListener(new w78(runnable, currentTimeMillis, (byte) 1));
+                    ((n9b) f98Var.u1).g(false);
+                    p39 p39Var = f98Var.d0;
+                    if (p39Var != null) {
+                        p39Var.setAnimation(d98Var.u);
+                    }
+                    if (f98Var.v2 > 0 && l.longValue() > f98Var.v2 - 1400) {
+                        l = 0L;
+                    }
+                    f98Var.I0(l.longValue(), true);
+                    f98Var.x3 = false;
+                    pm.i3(runnable, 400L);
+                    if (bool.booleanValue()) {
+                        f98Var.W0(false);
+                        break;
+                    }
+                } else {
+                    ((n9b) f98Var.u1).g(false);
+                    f98Var.setActive(true);
+                    f98Var.x3 = false;
+                    f98Var.M0 = new ps2(runnable, (byte) 5);
+                    if (bool.booleanValue()) {
+                        f98Var.W0(false);
+                    }
+                    pm.i3(runnable, 400L);
+                    break;
+                }
+                break;
+            default:
+                Long l2 = (Long) obj;
+                Runnable runnable2 = (Runnable) obj2;
+                Boolean bool2 = (Boolean) obj3;
+                long currentTimeMillis2 = System.currentTimeMillis();
+                f98 f98Var2 = a98Var.x;
+                x40 x40Var2 = f98Var2.q2;
+                u9b u9bVar2 = (u9b) x40Var2.c;
+                if (u9bVar2 != null) {
+                    u9bVar2.firstFrameRendered = false;
+                    x40Var2.a = false;
+                    u9bVar2.setOnReadyListener(new w78(runnable2, currentTimeMillis2, (byte) 2));
+                    ((n9b) f98Var2.u1).g(false);
+                    p39 p39Var2 = f98Var2.d0;
+                    if (p39Var2 != null) {
+                        p39Var2.setAnimation(d98Var.u);
+                    }
+                    if (f98Var2.v2 > 0 && l2.longValue() > f98Var2.v2 - 1400) {
+                        l2 = 0L;
+                    }
+                    f98Var2.I0(l2.longValue(), true);
+                    f98Var2.x3 = false;
+                    pm.i3(runnable2, 400L);
+                    if (bool2.booleanValue()) {
+                        f98Var2.W0(false);
+                        break;
+                    }
+                } else {
+                    ((n9b) f98Var2.u1).g(false);
+                    f98Var2.setActive(true);
+                    f98Var2.x3 = false;
+                    f98Var2.M0 = new ps2(runnable2, (byte) 6);
+                    if (bool2.booleanValue()) {
+                        f98Var2.W0(false);
+                    }
+                    pm.i3(runnable2, 400L);
+                    break;
+                }
+                break;
         }
-        float M = 640.0f / (((int) (min * 0.7f)) - pm.M(2.0f));
-        int i = (int) (640.0f / M);
-        int i2 = (int) (360.0f / M);
-        wf0 wf0Var = this.d;
-        if (ocdVar == null || !ocdVar.mime_type.startsWith("image/")) {
-            textView.setLayoutParams(g2i.d(-1, -2.0f, (rf6.a0 ? 5 : 3) | 48, 17.0f, 9.0f, 17.0f, 0.0f));
-            textView2.setLayoutParams(g2i.d(-1, -2.0f, (rf6.a0 ? 5 : 3) | 48, 17.0f, 33.0f, 17.0f, 0.0f));
-            textView3.setLayoutParams(g2i.d(-1, -2.0f, (rf6.a0 ? 5 : 3) | 48, 17.0f, 90.0f, 17.0f, 9.0f));
-            wf0Var.setVisibility(8);
-            return;
-        }
-        boolean z = rf6.a0;
-        textView.setLayoutParams(g2i.d(-1, -2.0f, (z ? 5 : 3) | 48, z ? 10.0f : 123.0f, 9.0f, z ? 123.0f : 10.0f, 0.0f));
-        boolean z2 = rf6.a0;
-        textView2.setLayoutParams(g2i.d(-1, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 10.0f : 123.0f, 33.0f, z2 ? 123.0f : 10.0f, 0.0f));
-        boolean z3 = rf6.a0;
-        textView3.setLayoutParams(g2i.d(-1, -2.0f, (z3 ? 5 : 3) | 48, z3 ? 10.0f : 123.0f, 90.0f, z3 ? 123.0f : 10.0f, 0.0f));
-        wf0Var.setVisibility(0);
-        Locale locale = Locale.US;
-        wf0Var.getImageReceiver().X(tq5.p(o6g.c(ocdVar)), of4.p(i, i2, "_"), null, null, null, -1L, null, obj, 1);
-    }
-
-    public final void b(TLRPC.TL_messageMediaInvoice tL_messageMediaInvoice, String str) {
-        a(tL_messageMediaInvoice.title, tL_messageMediaInvoice.description, tL_messageMediaInvoice.webPhoto, str, tL_messageMediaInvoice);
-    }
-
-    public final void c(lqd lqdVar, String str) {
-        a(lqdVar.title, lqdVar.description, lqdVar.photo, str, lqdVar);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        s88 s88Var;
-        int i3;
-        int i4;
-        if (this.d.getVisibility() != 8) {
-            i4 = View.MeasureSpec.makeMeasureSpec(pm.M(120.0f), TLObject.FLAG_30);
-            s88Var = this;
-            i3 = i;
-        } else {
-            TextView textView = this.b;
-            s88Var = this;
-            i3 = i;
-            s88Var.measureChildWithMargins(textView, i3, 0, i2, 0);
-            ((FrameLayout.LayoutParams) s88Var.c.getLayoutParams()).topMargin = pm.M(3.0f) + textView.getMeasuredHeight() + pm.M(33.0f);
-            i4 = 0;
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i3), TLObject.FLAG_30), i4);
     }
 }

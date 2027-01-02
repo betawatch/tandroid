@@ -1,73 +1,89 @@
 // default package
 
-import android.hardware.camera2.CameraAccessException;
-import android.hardware.camera2.CameraCaptureSession;
-import android.hardware.camera2.CameraDevice;
-import android.hardware.camera2.CaptureRequest;
-import android.view.Surface;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import java.nio.ByteBuffer;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.voip.VoIPService;
+import org.webrtc.JavaI420Buffer;
+import org.webrtc.VideoFrame;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class yq9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jr9 b;
-    public final /* synthetic */ boolean c;
+public final class yq9 {
+    public final ImageReceiver a;
+    public VideoFrame b;
 
-    public /* synthetic */ yq9(jr9 jr9Var, boolean z, byte b) {
-        this.a = b;
-        this.b = jr9Var;
-        this.c = z;
+    public yq9() {
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.a = imageReceiver;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        jlb chat = sharedInstance != null ? sharedInstance.getChat() : null;
+        md0 md0Var = new md0((ave) null);
+        if (chat != null) {
+            sharedInstance.getAccount();
+            md0Var.o(chat);
+            imageReceiver.d = sharedInstance.getAccount();
+        }
+        imageReceiver.o0(60);
+        imageReceiver.k1 = new jx8((Object) this, (byte) 23);
+        imageReceiver.H();
+        imageReceiver.b0(chat != null ? vo5.a(1, chat) : null, "100_100", md0Var, null, chat, 0);
+        a();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        CameraDevice cameraDevice;
-        hr9 hr9Var;
-        Surface surface;
-        boolean z = false;
-        switch (this.a) {
-            case 0:
-                jr9 jr9Var = this.b;
-                boolean z2 = this.c;
-                if (jr9Var.P != z2) {
-                    jr9Var.P = z2;
-                    CameraCaptureSession cameraCaptureSession = jr9Var.A;
-                    mr9 mr9Var = jr9Var.j;
-                    StringBuilder sb = new StringBuilder("standby torch requested: enabled=");
-                    sb.append(z2);
-                    sb.append(", available=");
-                    hr9 hr9Var2 = jr9Var.t0;
-                    if (hr9Var2 != null && hr9Var2.b == et9.b && jr9.D(hr9Var2.c)) {
-                        z = true;
-                    }
-                    sb.append(z);
-                    sb.append(", standbyId=");
-                    CameraDevice cameraDevice2 = jr9Var.s0;
-                    sb.append(cameraDevice2 != null ? cameraDevice2.getId() : null);
-                    mr9Var.b(sb.toString());
-                    if (jr9Var.n0 && cameraCaptureSession != null && (cameraDevice = jr9Var.s0) != null && (hr9Var = jr9Var.t0) != null && (surface = jr9Var.u) != null) {
-                        try {
-                            CaptureRequest.Builder v = jr9Var.v(cameraDevice, surface, hr9Var, false, false);
-                            jr9Var.C = v;
-                            cameraCaptureSession.setRepeatingRequest(v.build(), jr9Var.B1, jr9Var.n);
-                            break;
-                        } catch (CameraAccessException | IllegalArgumentException | IllegalStateException e) {
-                            jr9Var.j.b("standby torch request failed: " + e.getMessage());
-                            return;
-                        }
-                    }
+    public final void a() {
+        ByteBuffer byteBuffer;
+        Bitmap createBitmap = Bitmap.createBitmap(640, 360, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        canvas.drawColor(-14999773);
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.g0(260.0f, 120.0f, 120.0f, 120.0f);
+        imageReceiver.g(canvas);
+        int width = createBitmap.getWidth();
+        int height = createBitmap.getHeight();
+        int[] iArr = new int[width * height];
+        createBitmap.getPixels(iArr, 0, width, 0, 0, width, height);
+        JavaI420Buffer allocate = JavaI420Buffer.allocate(width, height);
+        ByteBuffer dataY = allocate.getDataY();
+        ByteBuffer dataU = allocate.getDataU();
+        ByteBuffer dataV = allocate.getDataV();
+        int strideY = allocate.getStrideY();
+        int strideU = allocate.getStrideU();
+        int strideV = allocate.getStrideV();
+        for (int i = 0; i < height; i++) {
+            int i2 = 0;
+            while (i2 < width) {
+                int i3 = iArr[(i * width) + i2];
+                Bitmap bitmap = createBitmap;
+                int i4 = (i3 >> 16) & jq7.d4;
+                int i5 = (i3 >> 8) & jq7.d4;
+                int i6 = i3 & jq7.d4;
+                int[] iArr2 = iArr;
+                int i7 = width;
+                dataY.put((i * strideY) + i2, (byte) (((((i6 * 25) + ((i5 * jq7.M1) + (i4 * 66))) + 128) >> 8) + 16));
+                if ((i & 1) == 0 && (i2 & 1) == 0) {
+                    int i8 = i >> 1;
+                    int i9 = i2 >> 1;
+                    byteBuffer = dataY;
+                    dataU.put((i8 * strideU) + i9, (byte) (((((i6 * jq7.w1) + ((i4 * (-38)) - (i5 * 74))) + 128) >> 8) + 128));
+                    dataV.put((i8 * strideV) + i9, (byte) ((((((i4 * jq7.w1) - (i5 * 94)) - (i6 * 18)) + 128) >> 8) + 128));
+                } else {
+                    byteBuffer = dataY;
                 }
-                break;
-            default:
-                jr9 jr9Var2 = this.b;
-                boolean z3 = this.c;
-                jr9Var2.O = z3;
-                jr9Var2.Q = jr9Var2.I();
-                jr9Var2.R = 0;
-                jr9Var2.S = 0;
-                jr9Var2.j.b("torch requested: enabled=" + z3 + ", available=" + jr9Var2.I() + ", cameraId=" + jr9Var2.o + ", facing=" + jr9Var2.F);
-                jr9Var2.a();
-                break;
+                i2++;
+                createBitmap = bitmap;
+                iArr = iArr2;
+                width = i7;
+                dataY = byteBuffer;
+            }
         }
+        VideoFrame videoFrame = new VideoFrame(allocate, 0, 0L);
+        createBitmap.recycle();
+        VideoFrame videoFrame2 = this.b;
+        if (videoFrame2 != null) {
+            videoFrame2.release();
+        }
+        this.b = videoFrame;
     }
 }

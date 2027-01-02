@@ -1,28 +1,23 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
+import android.content.Context;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class li8 {
-    public ImageReceiver a;
-    public int b;
-    public int c;
-    public View d;
-    public vq5 e;
-    public long f;
-    public long g;
-    public int[] h;
-    public int i;
-    public int j;
-    public boolean l;
-    public dka m;
-    public int n;
-    public boolean p;
-    public int q;
-    public boolean r;
-    public boolean s;
-    public float k = 1.0f;
-    public boolean o = true;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class li8 implements rmf {
+    public static final fdb a = wbi.a(new i60((byte) 6));
+
+    @Override // rmf
+    public final tmf a(Context context, nl2 nl2Var, boolean z, mg2 mg2Var) {
+        try {
+            Class cls = (Class) a.get();
+            Object newInstance = cls.getConstructor(null).newInstance(null);
+            cls.getMethod("setEnableReplayableCache", Boolean.TYPE).invoke(newInstance, Boolean.FALSE);
+            Object invoke = cls.getMethod("build", null).invoke(newInstance, null);
+            invoke.getClass();
+            return ((rmf) invoke).a(context, nl2Var, z, mg2Var);
+        } catch (Exception e) {
+            throw new kmf(e);
+        }
+    }
 }

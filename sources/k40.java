@@ -1,16 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class k40 extends Exception {
-    public final h40 a;
+public interface k40 {
+    public static final ByteBuffer a = ByteBuffer.allocateDirect(0).order(ByteOrder.nativeOrder());
 
-    public k40(String str, h40 h40Var) {
-        super(str + " " + h40Var);
-        this.a = h40Var;
-    }
+    boolean d();
 
-    public k40(h40 h40Var) {
-        this("Unhandled input format:", h40Var);
-    }
+    ByteBuffer e();
+
+    void f(i40 i40Var);
+
+    void g(ByteBuffer byteBuffer);
+
+    g40 h(g40 g40Var);
+
+    void i();
+
+    boolean isActive();
+
+    long j(long j);
+
+    void reset();
 }

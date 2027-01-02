@@ -1,190 +1,88 @@
 // default package
 
-import android.text.Spannable;
-import android.text.SpannableString;
-import android.text.Spanned;
-import android.text.style.CharacterStyle;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.Map;
+import android.view.KeyEvent;
+import android.view.TextureView;
+import org.telegram.SQLite.SQLitePreparedStatement;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes3.dex */
-public abstract class tk2 {
-    public static int c;
-    public static final fs8 a = new fs8(new zw1(18), new zw1(19));
-    public static final LinkedHashMap b = new LinkedHashMap(8, 0.75f, true);
-    public static final Object d = new Object();
-    public static final ArrayList e = new ArrayList();
+public final /* synthetic */ class tk2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Object e;
 
-    public static void a(Spannable spannable, int i, int i2, x56 x56Var) {
-        Object[] spans;
-        Object[] spans2;
-        if (i != i2) {
-            boolean z = spannable instanceof nk2;
-            if (z) {
-                int i3 = nk2.b;
-                spans = ((nk2) spannable).c(i, i2, mk2.class);
-            } else {
-                spans = spannable.getSpans(i, i2, mk2.class);
-            }
-            for (mk2 mk2Var : (mk2[]) spans) {
-                d(spannable, i, i2, mk2Var);
-                spannable.removeSpan(mk2Var);
-            }
-            if (z) {
-                int i4 = nk2.b;
-                spans2 = ((nk2) spannable).c(i, i2, rk2.class);
-            } else {
-                spans2 = spannable.getSpans(i, i2, rk2.class);
-            }
-            for (rk2 rk2Var : (rk2[]) spans2) {
-                d(spannable, i, i2, rk2Var);
-                spannable.removeSpan(rk2Var);
-            }
-            if (x56Var != null) {
-                int[] b2 = x56Var.b();
-                for (int i5 = 0; i5 < b2.length; i5 += 3) {
-                    int i6 = b2[i5] + i;
-                    int i7 = b2[i5 + 1] + i;
-                    int i8 = b2[i5 + 2];
-                    if (i6 >= i && i7 <= i2 && i6 < i7) {
-                        int i9 = i8 & ws7.d4;
-                        if (i9 != 0) {
-                            spannable.setSpan(new mk2(i9), i6, i7, 33);
-                        }
-                        if ((i8 & 768) != 0) {
-                            spannable.setSpan(new rk2(i8), i6, i7, 33);
-                        }
-                    }
-                }
-            }
-        }
+    public /* synthetic */ tk2(Object obj, int i, int i2, int i3, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
     }
 
-    public static SpannableString b(CharSequence charSequence, String str) {
-        if (charSequence == null) {
-            charSequence = "";
-        }
-        String b2 = fs8.b(str);
-        if (b2.isEmpty() || charSequence.length() == 0) {
-            return new SpannableString(charSequence);
-        }
-        String charSequence2 = charSequence.toString();
-        lk2 lk2Var = new lk2(b2, charSequence2);
-        boolean z = !(charSequence instanceof Spanned) && charSequence2.length() <= 65536;
-        LinkedHashMap linkedHashMap = b;
-        synchronized (linkedHashMap) {
-            if (z) {
-                SpannableString spannableString = (SpannableString) linkedHashMap.get(lk2Var);
-                if (spannableString != null) {
-                    return spannableString;
-                }
-            }
-            nk2 nk2Var = new nk2(charSequence);
-            if (z) {
-                linkedHashMap.put(lk2Var, nk2Var);
-                c += charSequence2.length();
-                while (true) {
-                    LinkedHashMap linkedHashMap2 = b;
-                    if (linkedHashMap2.size() <= 8 && c <= 65536) {
-                        break;
-                    }
-                    Map.Entry entry = (Map.Entry) linkedHashMap2.entrySet().iterator().next();
-                    c -= ((lk2) entry.getKey()).b.length();
-                    linkedHashMap2.remove(entry.getKey());
-                }
-            }
-            c(nk2Var, 0, nk2Var.length(), b2);
-            return nk2Var;
-        }
-    }
-
-    public static void c(Spannable spannable, final int i, final int i2, String str) {
-        sk2 sk2Var;
-        es8 es8Var;
-        if (spannable == null) {
-            return;
-        }
-        if (i < 0 || i2 < i || i2 > spannable.length()) {
-            throw new IndexOutOfBoundsException();
-        }
-        final pk2 pk2Var = new pk2(spannable.subSequence(i, i2).toString());
-        final long j = (i << 32) | (i2 & 4294967295L);
-        synchronized (d) {
-            ArrayList arrayList = e;
-            Iterator it = arrayList.iterator();
-            while (true) {
-                if (!it.hasNext()) {
-                    sk2Var = new sk2(spannable);
-                    arrayList.add(sk2Var);
-                    break;
-                }
-                sk2Var = (sk2) it.next();
-                Spannable spannable2 = (Spannable) sk2Var.a.get();
-                if (spannable2 == null) {
-                    it.remove();
-                } else if (spannable2 == spannable) {
-                    break;
-                }
-            }
-            pk2 pk2Var2 = (pk2) sk2Var.b.put(Long.valueOf(j), pk2Var);
-            if (pk2Var2 != null && (es8Var = pk2Var2.b) != null) {
-                es8Var.a = null;
-            }
-        }
-        final sk2 sk2Var2 = sk2Var;
-        es8 e2 = a.e(pk2Var.a, str, new cs8() { // from class: jk2
-            @Override // cs8
-            public final void b(oj3 oj3Var) {
-                boolean z;
-                sk2 sk2Var3 = sk2.this;
-                long j2 = j;
-                pk2 pk2Var3 = pk2Var;
-                int i3 = i;
-                int i4 = i2;
-                synchronized (tk2.d) {
-                    Spannable spannable3 = (Spannable) sk2Var3.a.get();
-                    if (spannable3 == null || sk2Var3.b.get(Long.valueOf(j2)) != pk2Var3) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        int i2 = this.c;
+        int i3 = this.b;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                uk2 uk2Var = (uk2) ((bx) obj).b;
+                s5b s5bVar = uk2Var.n;
+                if (s5bVar != null) {
+                    if (s5bVar.k0 == i3 && s5bVar.l0 == i2 && s5bVar.Q == i) {
                         return;
                     }
-                    if (!(spannable3 instanceof nk2) || ((nk2) spannable3).a) {
-                        z = false;
-                    } else {
-                        tk2.a(spannable3, i3, i4, (x56) oj3Var.b);
-                        z = true;
+                    s5bVar.k0 = i3;
+                    s5bVar.l0 = i2;
+                    s5bVar.Q = i;
+                    TextureView textureView = uk2Var.e;
+                    if (textureView != null) {
+                        textureView.requestLayout();
+                        return;
                     }
-                    pm.h3(new it6(sk2Var3, j2, pk2Var3, i3, i4, z, oj3Var));
+                    return;
                 }
-            }
-        });
-        synchronized (d) {
-            if (sk2Var2.b.get(Long.valueOf(j)) == pk2Var) {
-                pk2Var.b = e2;
-            } else {
-                e2.a = null;
-            }
-        }
-    }
-
-    public static void d(Spannable spannable, int i, int i2, CharacterStyle characterStyle) {
-        int spanStart;
-        int spanEnd;
-        if (spannable instanceof nk2) {
-            nk2 nk2Var = (nk2) spannable;
-            int i3 = nk2.b;
-            spanStart = nk2Var.b(characterStyle);
-            spanEnd = nk2Var.a(characterStyle);
-        } else {
-            spanStart = spannable.getSpanStart(characterStyle);
-            spanEnd = spannable.getSpanEnd(characterStyle);
-        }
-        if (spanStart >= 0 && spanStart < i) {
-            spannable.setSpan(characterStyle instanceof mk2 ? new mk2(((mk2) characterStyle).a) : new rk2(((rk2) characterStyle).b), spanStart, Math.min(i, spanEnd), 33);
-        }
-        if (spanEnd > i2) {
-            spannable.setSpan(characterStyle instanceof mk2 ? new mk2(((mk2) characterStyle).a) : new rk2(((rk2) characterStyle).b), Math.max(i2, spanStart), spanEnd, 33);
+                return;
+            case 1:
+                hg7 hg7Var = (hg7) obj;
+                SQLitePreparedStatement sQLitePreparedStatement = null;
+                try {
+                    try {
+                        sQLitePreparedStatement = hg7Var.b.executeFast("REPLACE INTO messages_seq VALUES(?, ?, ?)");
+                        sQLitePreparedStatement.requery();
+                        sQLitePreparedStatement.bindInteger(1, i3);
+                        sQLitePreparedStatement.bindInteger(2, i2);
+                        sQLitePreparedStatement.bindInteger(3, i);
+                        sQLitePreparedStatement.step();
+                    } catch (Exception e) {
+                        hg7Var.p(e, true);
+                        if (sQLitePreparedStatement == null) {
+                            return;
+                        }
+                    }
+                    sQLitePreparedStatement.dispose();
+                    return;
+                } catch (Throwable th) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
+                    }
+                    throw th;
+                }
+            case 2:
+                ni9 ni9Var = (ni9) obj;
+                KeyEvent.Callback L4 = ni9Var.L4(i3);
+                if (L4 instanceof ete) {
+                    ni9Var.y3.a0(i2, i, (ete) L4);
+                    return;
+                }
+                return;
+            default:
+                ((fi9) obj).b.H4(i3, i2, i);
+                return;
         }
     }
 }

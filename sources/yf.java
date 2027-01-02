@@ -2,22 +2,22 @@
 
 import j$.time.YearMonth;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class yf implements Runnable {
-    public final /* synthetic */ vv7 a;
+    public final /* synthetic */ gt7 a;
     public final /* synthetic */ int b;
-    public final /* synthetic */ vv7 c;
-    public final /* synthetic */ vv7 d;
+    public final /* synthetic */ gt7 c;
+    public final /* synthetic */ gt7 d;
     public final /* synthetic */ int e;
     public final /* synthetic */ int f;
     public final /* synthetic */ int h;
 
-    public /* synthetic */ yf(vv7 vv7Var, int i, vv7 vv7Var2, vv7 vv7Var3, int i2, int i3, int i4) {
-        this.a = vv7Var;
+    public /* synthetic */ yf(gt7 gt7Var, int i, gt7 gt7Var2, gt7 gt7Var3, int i2, int i3, int i4) {
+        this.a = gt7Var;
         this.b = i;
-        this.c = vv7Var2;
-        this.d = vv7Var3;
+        this.c = gt7Var2;
+        this.d = gt7Var3;
         this.e = i2;
         this.f = i3;
         this.h = i4;
@@ -25,49 +25,49 @@ public final /* synthetic */ class yf implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        vv7 vv7Var = this.a;
-        int value = vv7Var.getValue();
+        gt7 gt7Var = this.a;
+        int value = gt7Var.getValue();
         int i = this.b;
-        vv7 vv7Var2 = this.c;
-        vv7 vv7Var3 = this.d;
+        gt7 gt7Var2 = this.c;
+        gt7 gt7Var3 = this.d;
         if (value == i) {
-            vv7Var2.setMinValue(1);
+            gt7Var2.setMinValue(1);
             try {
-                vv7Var2.setMaxValue(YearMonth.of(2024, vv7Var3.getValue() + 1).lengthOfMonth());
+                gt7Var2.setMaxValue(YearMonth.of(2024, gt7Var3.getValue() + 1).lengthOfMonth());
             } catch (Exception e) {
-                qe4.g(e, true);
-                vv7Var2.setMaxValue(31);
+                xc4.g(e, true);
+                gt7Var2.setMaxValue(31);
             }
-            vv7Var3.setMinValue(0);
-            vv7Var3.setMaxValue(11);
+            gt7Var3.setMinValue(0);
+            gt7Var3.setMaxValue(11);
             return;
         }
-        if (vv7Var.getValue() != this.e) {
-            vv7Var2.setMinValue(1);
+        if (gt7Var.getValue() != this.e) {
+            gt7Var2.setMinValue(1);
             try {
-                vv7Var2.setMaxValue(YearMonth.of(vv7Var.getValue(), vv7Var3.getValue() + 1).lengthOfMonth());
+                gt7Var2.setMaxValue(YearMonth.of(gt7Var.getValue(), gt7Var3.getValue() + 1).lengthOfMonth());
             } catch (Exception e2) {
-                qe4.g(e2, true);
-                vv7Var2.setMaxValue(31);
+                xc4.g(e2, true);
+                gt7Var2.setMaxValue(31);
             }
-            vv7Var3.setMinValue(0);
-            vv7Var3.setMaxValue(11);
+            gt7Var3.setMinValue(0);
+            gt7Var3.setMaxValue(11);
             return;
         }
-        vv7Var3.setMinValue(0);
+        gt7Var3.setMinValue(0);
         int i2 = this.f;
-        vv7Var3.setMaxValue(i2);
-        if (vv7Var3.getValue() == i2) {
-            vv7Var2.setMinValue(1);
-            vv7Var2.setMaxValue(this.h);
+        gt7Var3.setMaxValue(i2);
+        if (gt7Var3.getValue() == i2) {
+            gt7Var2.setMinValue(1);
+            gt7Var2.setMaxValue(this.h);
             return;
         }
-        vv7Var2.setMinValue(1);
+        gt7Var2.setMinValue(1);
         try {
-            vv7Var2.setMaxValue(YearMonth.of(vv7Var.getValue(), vv7Var3.getValue() + 1).lengthOfMonth());
+            gt7Var2.setMaxValue(YearMonth.of(gt7Var.getValue(), gt7Var3.getValue() + 1).lengthOfMonth());
         } catch (Exception e3) {
-            qe4.g(e3, true);
-            vv7Var2.setMaxValue(31);
+            xc4.g(e3, true);
+            gt7Var2.setMaxValue(31);
         }
     }
 }

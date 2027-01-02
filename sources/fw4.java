@@ -1,39 +1,23 @@
 // default package
 
-import android.text.TextUtils;
+import android.content.Context;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class fw4 extends mw4 {
-    public final /* synthetic */ nw4 y;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class fw4 extends v13 {
+    public final Context e;
+    public l13 f;
+    public Executor g;
+    public CancellationSignal h;
+    public final v03 i;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fw4(nw4 nw4Var) {
-        super(nw4Var);
-        this.y = nw4Var;
-    }
-
-    @Override // mw4
-    public final void F(boolean z) {
-        nw4 nw4Var = this.y;
-        t7 t7Var = nw4Var.K;
-        if (t7Var != null) {
-            t7Var.setShowSearchProgress(z);
-        }
-        nw4Var.s.e(z, true);
-    }
-
-    @Override // vb9
-    public final void f() {
-        super.f();
-        boolean isEmpty = TextUtils.isEmpty(this.f);
-        r5b r5bVar = this.y.s;
-        if (isEmpty) {
-            r5bVar.setStickerType(11);
-            r5bVar.d.setText(rf6.M0(2131745289, null));
-        } else {
-            r5bVar.setStickerType(1);
-            r5bVar.d.setText(rf6.a0(null, null, 2131747702, this.f));
-        }
+    public fw4(Context context) {
+        context.getClass();
+        this.e = context;
+        this.i = new v03(this, new Handler(Looper.getMainLooper()), (byte) 4);
     }
 }

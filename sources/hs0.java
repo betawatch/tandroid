@@ -1,173 +1,66 @@
 // default package
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.MotionEvent;
+import android.graphics.Canvas;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class hs0 extends urf {
-    public final /* synthetic */ byte c0;
-    public Object d0;
-    public final /* synthetic */ FrameLayout e0;
+public final class hs0 extends qga {
+    public final /* synthetic */ ns0 u3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ hs0(FrameLayout frameLayout, Context context, wue wueVar, Object obj, byte b) {
-        super(context, wueVar);
-        this.c0 = b;
-        this.e0 = frameLayout;
-        this.d0 = obj;
-    }
-
-    @Override // urf
-    public final void b() {
-        switch (this.c0) {
-            case 1:
-                sja sjaVar = (sja) this.e0;
-                trf trfVar = sjaVar.n;
-                if (sjaVar.b() && trfVar != null) {
-                    SpannableStringBuilder spannableStringBuilder = sjaVar.O;
-                    if (spannableStringBuilder == null) {
-                        spannableStringBuilder = new SpannableStringBuilder("+ ".concat(rf6.M0(2131749976, null)));
-                        fn2 fn2Var = new fn2(R.drawable.poll_add_plus, 0);
-                        fn2Var.K = 0.8f;
-                        spannableStringBuilder.setSpan(fn2Var, 0, 1, 33);
-                        sjaVar.O = spannableStringBuilder;
-                    }
-                    trfVar.a(-1, spannableStringBuilder);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // urf
-    public final boolean c(MotionEvent motionEvent) {
-        boolean z;
-        byte b = this.c0;
-        FrameLayout frameLayout = this.e0;
-        switch (b) {
-            case 0:
-                z = ((rja) frameLayout).L.r1;
-                break;
-            case 1:
-                z = ((sja) frameLayout).h();
-                break;
-            default:
-                return super.c(motionEvent);
-        }
-        return !z;
-    }
-
-    @Override // urf
-    public final void u(boolean z) {
-        byte b = this.c0;
-        FrameLayout frameLayout = this.e0;
-        switch (b) {
-            case 0:
-                rja rjaVar = (rja) frameLayout;
-                String currentLang = rjaVar.getCurrentLang();
-                if (!TextUtils.equals((String) this.d0, currentLang)) {
-                    this.d0 = currentLang;
-                    rjaVar.L.Z0();
-                    break;
-                }
-                break;
-            case 1:
-                sja sjaVar = (sja) frameLayout;
-                sjaVar.o();
-                e eVar = (e) this.d0;
-                if (eVar instanceof ProfileActivity) {
-                    ((ProfileActivity) eVar).g0();
-                    View fragmentView = eVar.getFragmentView();
-                    if (fragmentView != null) {
-                        fragmentView.invalidate();
-                    }
-                }
-                sjaVar.s();
-                break;
-            default:
-                sca scaVar = (sca) this.d0;
-                ((tla) scaVar.e).W0(((uja) frameLayout).b.getAnimatingIndicatorProgress());
-                break;
-        }
-    }
-
-    @Override // urf
-    public final void w(int i) {
-        switch (this.c0) {
-            case 0:
-                rja rjaVar = (rja) this.e0;
-                String currentLang = rjaVar.getCurrentLang();
-                if (!TextUtils.equals((String) this.d0, currentLang)) {
-                    this.d0 = currentLang;
-                    rjaVar.L.Z0();
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // urf
-    public final void x(int i, boolean z) {
-        switch (this.c0) {
-            case 2:
-                sca scaVar = (sca) this.d0;
-                int i2 = ((uja) this.e0).b.f0.get(i, -1);
-                tla tlaVar = (tla) scaVar.e;
-                if (i2 > 0) {
-                    tlaVar.e1(tlaVar.A1(i2).a, z);
-                    break;
-                } else {
-                    tlaVar.e1(8, z);
-                    break;
-                }
-            default:
-                super.x(i, z);
-                break;
-        }
-    }
-
-    @Override // urf
-    public final void y(int i) {
-        byte b = this.c0;
-        FrameLayout frameLayout = this.e0;
-        switch (b) {
-            case 0:
-                rja rjaVar = (rja) frameLayout;
-                String currentLang = rjaVar.getCurrentLang();
-                if (!TextUtils.equals((String) this.d0, currentLang)) {
-                    this.d0 = currentLang;
-                    rjaVar.L.Z0();
-                    break;
-                }
-                break;
-            case 1:
-                ((sja) frameLayout).o();
-                e eVar = (e) this.d0;
-                if (eVar instanceof ProfileActivity) {
-                    ((ProfileActivity) eVar).g0();
-                    break;
-                }
-                break;
-            default:
-                sca scaVar = (sca) this.d0;
-                ((uja) frameLayout).b.f0.get(i, -1);
-                ((tla) scaVar.e).W0(1.0f);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hs0(rja rjaVar, Context context) {
+    public hs0(ns0 ns0Var, Context context) {
         super(context, null);
-        this.c0 = (byte) 0;
-        this.e0 = rjaVar;
+        this.u3 = ns0Var;
+    }
+
+    @Override // qga, a89, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        int i;
+        super.dispatchDraw(canvas);
+        ns0 ns0Var = this.u3;
+        f95 f95Var = ns0Var.h;
+        ls0 ls0Var = ns0Var.I;
+        int i2 = 0;
+        ls0Var.setVisibility(ns0Var.n.b() > 0 ? 0 : 8);
+        if (f95Var == null || !f95Var.g()) {
+            int i3 = 0;
+            while (i2 < getChildCount()) {
+                int bottom = getChildAt(i2).getBottom() - getPaddingTop();
+                if (bottom > i3) {
+                    i3 = bottom;
+                }
+                i2++;
+            }
+            f = i3;
+        } else {
+            h95 h95Var = f95Var.c;
+            int c = h95Var.c(0);
+            if (c < 1) {
+                i = 0;
+            } else {
+                i = ((((h95Var.q(c) ? 1 : 0) + (((h95Var.k ? 1 : 0) + h95Var.l) + (h95Var.j ? 1 : 0))) + c) - 1) / c;
+            }
+            float a = ((i * h95Var.F) + h95Var.a(0)) - (i > 0 ? h95Var.D : 0.0f);
+            int c2 = h95Var.c(1);
+            if (c2 >= 1) {
+                i2 = ((((h95Var.q(c2) ? 1 : 0) + (((h95Var.k ? 1 : 0) + h95Var.l) + (h95Var.j ? 1 : 0))) + c2) - 1) / c2;
+            }
+            f = ((((((i2 * h95Var.F) + h95Var.a(1)) - (i2 > 0 ? h95Var.D : 0.0f)) - a) * h95Var.G) + a) - getPaddingTop();
+        }
+        ls0Var.setTranslationY(f);
+    }
+
+    @Override // a89, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        ns0 ns0Var = this.u3;
+        f95 f95Var = ns0Var.h;
+        if (f95Var != null && getMeasuredWidth() > 0 && View.MeasureSpec.getSize(i) != getMeasuredWidth()) {
+            f95Var.c();
+        }
+        ns0Var.d(View.MeasureSpec.getSize(i));
+        super.onMeasure(i, i2);
     }
 }

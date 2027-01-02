@@ -6,43 +6,42 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class lmd extends kmd {
-    public int current_streak;
+public final class lmd extends jmd {
     private int flags;
-    public String game_hash;
-    public ArrayList<Integer> params;
-    public int plays_left;
-    public long prev_stake;
+    public ArrayList<xvb> topics;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.emojiGameDiceInfo";
+        return "messages.dialogs";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.game_hash = inputSerializedData.readString(z);
-        this.prev_stake = inputSerializedData.readInt64(z);
-        this.current_streak = inputSerializedData.readInt32(z);
-        this.params = Vector.deserializeInt(inputSerializedData, z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.plays_left = inputSerializedData.readInt32(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.topics = Vector.deserialize(inputSerializedData, new lhd((byte) 29), z);
         }
+        this.dialogs = Vector.deserialize(inputSerializedData, new kmd((byte) 0), z);
+        this.messages = Vector.deserialize(inputSerializedData, new ffb((byte) 12), z);
+        this.chats = Vector.deserialize(inputSerializedData, new j0d((byte) 8), z);
+        this.users = Vector.deserialize(inputSerializedData, new fce((byte) 20), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1155883043);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeString(this.game_hash);
-        outputSerializedData.writeInt64(this.prev_stake);
-        outputSerializedData.writeInt32(this.current_streak);
-        Vector.serializeInt(outputSerializedData, this.params);
+        outputSerializedData.writeInt32(771611027);
+        int flag = TLObject.setFlag(this.flags, 1, this.topics != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.plays_left);
+            Vector.serialize(outputSerializedData, this.topics);
         }
+        Vector.serialize(outputSerializedData, this.dialogs);
+        Vector.serialize(outputSerializedData, this.messages);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

@@ -1,11 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public interface swg {
-    public static final /* synthetic */ int G = 0;
+public final class swg {
+    public static final swg b = new swg(new j2("Failure occurred while trying to finish a future.", (byte) 1));
+    public static final swg c = new swg(new j2("Failure.exception is unexpectedly null.", (byte) 2));
+    public final Throwable a;
 
-    static {
-        fwg.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", mxh.c, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", mxh.d, "com.android.vending.billing.ALTERNATIVE_BILLING", mxh.e}, null);
+    public swg(Throwable th) {
+        th.getClass();
+        this.a = th;
     }
 }

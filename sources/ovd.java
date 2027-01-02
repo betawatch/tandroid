@@ -1,42 +1,51 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ovd extends TLMethod {
-    public boolean call_requests_disabled;
-    public boolean confirmed;
-    public boolean encrypted_requests_disabled;
-    public int flags;
-    public long hash;
-
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
+public abstract class ovd {
+    public static byte[] a(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+        TLObject e = e(keyboardButtonProto);
+        if (e instanceof dxb) {
+            return ((dxb) e).data;
+        }
+        return null;
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "account.changeAuthorizationSettings";
+    public static TLObject b(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
+        if (keyboardButtonProto == null) {
+            return null;
+        }
+        TLObject e = e(keyboardButtonProto);
+        if (cls.isInstance(e)) {
+            return (TLObject) cls.cast(e);
+        }
+        return null;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1089766498);
-        int flag = TLObject.setFlag(this.flags, 8, this.confirmed);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.hash);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeBool(this.encrypted_requests_disabled);
+    public static boolean c(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+        return d(keyboardButtonProto, lxb.class) || d(keyboardButtonProto, pib.class);
+    }
+
+    public static boolean d(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
+        return b(keyboardButtonProto, cls) != null;
+    }
+
+    public static TLObject e(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+        if (keyboardButtonProto instanceof v7c) {
+            return ((v7c) keyboardButtonProto).type;
         }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeBool(this.call_requests_disabled);
+        if (keyboardButtonProto instanceof q7c) {
+            return ((q7c) keyboardButtonProto).type;
         }
+        if (keyboardButtonProto instanceof qkc) {
+            return ((qkc) keyboardButtonProto).type;
+        }
+        if (keyboardButtonProto instanceof yrc) {
+            return ((yrc) keyboardButtonProto).type;
+        }
+        return null;
     }
 }

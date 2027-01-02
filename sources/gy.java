@@ -1,63 +1,105 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.l;
+import java.io.File;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class gy extends FrameLayout {
-    public final v2a a;
-    public final byte b;
-    public final byte c;
-    public int d;
-    public final TextPaint e;
-    public final /* synthetic */ l f;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gy(l lVar, Context context) {
-        super(context);
-        this.f = lVar;
-        this.b = (byte) 12;
-        this.c = (byte) 30;
-        setWillNotDraw(false);
-        TextPaint textPaint = new TextPaint(1);
-        this.e = textPaint;
-        textPaint.setTextSize(pm.M(16.0f));
-        v2a v2aVar = new v2a(null, context, false);
-        this.a = v2aVar;
-        v2aVar.setReportChanges(true);
-        v2aVar.setSeparatorsCount(19);
-        v2aVar.setDelegate(new tm6(this, (byte) 5));
-        addView(v2aVar, g2i.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        this.a.invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int v0 = ave.v0(null, ave.C6, false);
-        TextPaint textPaint = this.e;
-        textPaint.setColor(v0);
-        canvas.drawText(String.valueOf(oia.V0), getMeasuredWidth() - pm.M(39.0f), pm.M(28.0f), textPaint);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int size = View.MeasureSpec.getSize(i);
-        if (this.d != size) {
-            int i3 = oia.V0;
-            byte b = this.b;
-            this.a.setProgress((i3 - b) / (this.c - b));
-            this.d = size;
+public abstract class gy {
+    public static dsb a(prc prcVar, long j) {
+        if (prcVar == null) {
+            return null;
         }
+        for (int i = 0; i < prcVar.documents.size(); i++) {
+            dsb dsbVar = prcVar.documents.get(i);
+            if (dsbVar.id == j) {
+                return dsbVar;
+            }
+        }
+        return null;
+    }
+
+    public static dsb b(xcd xcdVar, long j) {
+        if (xcdVar != null && xcdVar.cached_page != null) {
+            dsb dsbVar = xcdVar.document;
+            if (dsbVar != null && dsbVar.id == j) {
+                return dsbVar;
+            }
+            for (int i = 0; i < xcdVar.cached_page.documents.size(); i++) {
+                dsb dsbVar2 = xcdVar.cached_page.documents.get(i);
+                if (dsbVar2.id == j) {
+                    return dsbVar2;
+                }
+            }
+        }
+        return null;
+    }
+
+    public static File c(TLObject tLObject) {
+        sc4.I(yhf.w0);
+        File M = sc4.M(tLObject, null, false, true);
+        if (M != null && M.exists()) {
+            return M;
+        }
+        File M2 = sc4.M(tLObject, null, true, true);
+        return (M2 == null || !M2.exists()) ? M != null ? M : M2 : M2;
+    }
+
+    public static TLRPC.Photo d(long j, TLObject tLObject) {
+        if (tLObject instanceof prc) {
+            return e((prc) tLObject, j);
+        }
+        if (!(tLObject instanceof nic)) {
+            if (tLObject instanceof xcd) {
+                return f((xcd) tLObject, j);
+            }
+            return null;
+        }
+        nic nicVar = (nic) tLObject;
+        for (int i = 0; i < nicVar.photos.size(); i++) {
+            TLRPC.Photo photo = nicVar.photos.get(i);
+            if (photo.id == j) {
+                return photo;
+            }
+        }
+        return null;
+    }
+
+    public static TLRPC.Photo e(prc prcVar, long j) {
+        if (prcVar == null) {
+            return null;
+        }
+        for (int i = 0; i < prcVar.photos.size(); i++) {
+            TLRPC.Photo photo = prcVar.photos.get(i);
+            if (photo.id == j) {
+                return photo;
+            }
+        }
+        return null;
+    }
+
+    public static TLRPC.Photo f(xcd xcdVar, long j) {
+        if (xcdVar != null && xcdVar.cached_page != null) {
+            TLRPC.Photo photo = xcdVar.photo;
+            if (photo != null && photo.id == j) {
+                return photo;
+            }
+            for (int i = 0; i < xcdVar.cached_page.photos.size(); i++) {
+                TLRPC.Photo photo2 = xcdVar.cached_page.photos.get(i);
+                if (photo2.id == j) {
+                    return photo2;
+                }
+            }
+        }
+        return null;
+    }
+
+    public static boolean g(xcd xcdVar, oic oicVar) {
+        dsb b;
+        if (!(oicVar instanceof okc) || (b = b(xcdVar, ((okc) oicVar).video_id)) == null) {
+            return false;
+        }
+        return n57.Y4(b);
     }
 }

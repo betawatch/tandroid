@@ -1,61 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class thg extends w45 {
-    public final shg F;
+public final class thg extends uhg {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ uhg w;
 
-    public thg(Context context, Looper looper, xf4 xf4Var, shg shgVar, c55 c55Var, d55 d55Var) {
-        super(68, xf4Var, c55Var, d55Var, context, looper);
-        shgVar = shgVar == null ? shg.c : shgVar;
-        k49 k49Var = new k49((byte) 26);
-        k49Var.c = Boolean.FALSE;
-        shg shgVar2 = shg.c;
-        shgVar.getClass();
-        k49Var.c = Boolean.valueOf(shgVar.a);
-        k49Var.b = shgVar.b;
-        k49Var.b = nhg.a();
-        this.F = new shg(k49Var);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public thg(uhg uhgVar, int i, int i2) {
+        super((byte) 1);
+        this.w = uhgVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    @Override // bi0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.credentials.internal.ICredentialsService");
-        return queryLocalInterface instanceof vhg ? (vhg) queryLocalInterface : new vhg(iBinder, "com.google.android.gms.auth.api.credentials.internal.ICredentialsService", (byte) 2);
+    @Override // java.util.List
+    public final Object get(int i) {
+        wgi.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
-    @Override // bi0
-    public final Bundle h() {
-        shg shgVar = this.F;
-        shgVar.getClass();
-        Bundle bundle = new Bundle();
-        bundle.putString("consumer_package", null);
-        bundle.putBoolean("force_save_dialog", shgVar.a);
-        bundle.putString("log_session_id", shgVar.b);
-        return bundle;
+    @Override // adg
+    public final int m() {
+        return this.w.n() + this.r + this.s;
     }
 
-    @Override // bi0
-    public final int i() {
-        return 12800000;
+    @Override // adg
+    public final int n() {
+        return this.w.n() + this.r;
     }
 
-    @Override // bi0
-    public final String l() {
-        return "com.google.android.gms.auth.api.credentials.internal.ICredentialsService";
+    @Override // adg
+    public final Object[] o() {
+        return this.w.o();
     }
 
-    @Override // bi0
-    public final String n() {
-        return "com.google.android.gms.auth.api.credentials.service.START";
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // uhg, java.util.List
+    /* renamed from: y, reason: merged with bridge method [inline-methods] */
+    public final uhg subList(int i, int i2) {
+        wgi.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

@@ -1,119 +1,266 @@
 // default package
 
-import java.util.ArrayList;
+import android.media.CamcorderProfile;
+import android.media.MediaCodecInfo;
+import android.media.MediaCodecList;
+import android.os.Build;
+import android.util.Range;
+import android.util.Size;
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.List;
-import org.telegram.tgnet.TLRPC;
+import java.util.RandomAccess;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class f34 extends h94 {
-    public final xpa X;
-    public final /* synthetic */ w34 Y;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class f34 {
+    public static final xt a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f34(w34 w34Var) {
-        super(100, true);
-        this.Y = w34Var;
-        this.X = new xpa();
-        this.O = new rv(this, (byte) 9);
+    static {
+        xt xtVar = new xt(wo2.c(12));
+        inh.b(3, "expectedValuesPerKey");
+        a = xtVar;
     }
 
-    @Override // h94
-    public final xpa B1(int i) {
-        ArrayList<jvb> arrayList;
-        TLRPC.Document document;
-        w34 w34Var = this.Y;
-        e34 e34Var = w34Var.n0;
-        vb9 adapter = w34Var.l0.getAdapter();
-        e34 e34Var2 = w34Var.r0;
-        TLRPC.Document document2 = null;
-        r4 = null;
-        ArrayList<jvb> arrayList2 = null;
-        if (adapter != e34Var2) {
-            if (e34Var.y.isEmpty()) {
-                arrayList = null;
-                return D1(document2, arrayList);
+    public static int a(int i, int i2) {
+        if (i % 10 != 1) {
+            return Math.round(i / i2) * i2;
+        }
+        return (int) (Math.floor(i / i2) * i2);
+    }
+
+    public static int b(MediaCodecInfo mediaCodecInfo, String str, int i) {
+        int i2 = -1;
+        for (MediaCodecInfo.CodecProfileLevel codecProfileLevel : mediaCodecInfo.getCapabilitiesForType(str).profileLevels) {
+            if (codecProfileLevel.profile == i) {
+                i2 = Math.max(i2, codecProfileLevel.level);
             }
-            pmb pmbVar = (pmb) e34Var.y.get(i);
-            document = pmbVar.document;
-            if (document != null) {
-                arrayList2 = document.attributes;
-            } else {
-                ocd ocdVar = pmbVar.content;
-                if (ocdVar != null) {
-                    arrayList2 = ocdVar.attributes;
-                } else {
-                    ocd ocdVar2 = pmbVar.thumb;
-                    if (ocdVar2 != null) {
-                        arrayList2 = ocdVar2.attributes;
+        }
+        return i2;
+    }
+
+    public static int c(MediaCodecInfo mediaCodecInfo, String str, int i) {
+        MediaCodecInfo.AudioCapabilities audioCapabilities = mediaCodecInfo.getCapabilitiesForType(str).getAudioCapabilities();
+        audioCapabilities.getClass();
+        int[] supportedSampleRates = audioCapabilities.getSupportedSampleRates();
+        int i2 = 0;
+        int i3 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        if (supportedSampleRates != null) {
+            int length = supportedSampleRates.length;
+            while (i2 < length) {
+                int i4 = supportedSampleRates[i2];
+                if (Math.abs(i4 - i) < Math.abs(i3 - i)) {
+                    i3 = i4;
+                }
+                i2++;
+            }
+            return i3;
+        }
+        Range<Integer>[] supportedSampleRateRanges = audioCapabilities.getSupportedSampleRateRanges();
+        int length2 = supportedSampleRateRanges.length;
+        while (i2 < length2) {
+            int intValue = supportedSampleRateRanges[i2].clamp(Integer.valueOf(i)).intValue();
+            if (Math.abs(intValue - i) < Math.abs(i3 - i)) {
+                i3 = intValue;
+            }
+            i2++;
+        }
+        return i3;
+    }
+
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x0031, code lost:
+    
+        if (r6.equals("video/hevc") == false) goto L19;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static da9 d(int i, String str) {
+        char c = 2;
+        Integer valueOf = Integer.valueOf(TLObject.FLAG_12);
+        str.getClass();
+        switch (str.hashCode()) {
+            case -1851077871:
+                if (str.equals("video/dolby-vision")) {
+                    c = 0;
+                    break;
+                }
+                c = 65535;
+                break;
+            case -1662735862:
+                if (str.equals("video/av01")) {
+                    c = 1;
+                    break;
+                }
+                c = 65535;
+                break;
+            case -1662541442:
+                break;
+            case 1331836730:
+                if (str.equals("video/avc")) {
+                    c = 3;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 1599127257:
+                if (str.equals("video/x-vnd.on2.vp9")) {
+                    c = 4;
+                    break;
+                }
+                c = 65535;
+                break;
+            default:
+                c = 65535;
+                break;
+        }
+        switch (c) {
+            case 0:
+                if (i == 7) {
+                    return xp5.u(256);
+                }
+                break;
+            case 1:
+                if (i == 7) {
+                    return xp5.u(2);
+                }
+                if (i == 6) {
+                    return xp5.u(valueOf);
+                }
+                break;
+            case 2:
+                if (i == 7) {
+                    return xp5.u(2);
+                }
+                if (i == 6) {
+                    return xp5.u(valueOf);
+                }
+                break;
+            case 3:
+                if (i == 7) {
+                    return xp5.u(16);
+                }
+                break;
+            case 4:
+                if (i == 7 || i == 6) {
+                    return xp5.v(valueOf, Integer.valueOf(TLObject.FLAG_13));
+                }
+        }
+        sn4 sn4Var = xp5.b;
+        return da9.e;
+    }
+
+    public static synchronized xp5 e(String str) {
+        xp5 q;
+        synchronized (f34.class) {
+            j();
+            xt xtVar = a;
+            String c = k1h.c(str);
+            Collection collection = (Collection) xtVar.e.get(c);
+            if (collection == null) {
+                collection = xtVar.m();
+            }
+            List list = (List) collection;
+            q = xp5.q(list instanceof RandomAccess ? new j3(xtVar, c, list, null) : new n3(xtVar, c, list, (n3) null));
+        }
+        return q;
+    }
+
+    public static da9 f(String str, nl2 nl2Var) {
+        if (Build.VERSION.SDK_INT < 33 || nl2Var == null) {
+            sn4 sn4Var = xp5.b;
+            return da9.e;
+        }
+        xp5 e = e(str);
+        inh.b(4, "initialCapacity");
+        Object[] objArr = new Object[4];
+        int i = 0;
+        for (int i2 = 0; i2 < e.size(); i2++) {
+            MediaCodecInfo mediaCodecInfo = (MediaCodecInfo) e.get(i2);
+            if (!mediaCodecInfo.isAlias() && h(mediaCodecInfo, str, nl2Var)) {
+                int i3 = i + 1;
+                int b = sp5.b(objArr.length, i3);
+                if (b > objArr.length) {
+                    objArr = Arrays.copyOf(objArr, b);
+                }
+                objArr[i] = mediaCodecInfo;
+                i = i3;
+            }
+        }
+        return xp5.o(i, objArr);
+    }
+
+    public static Size g(MediaCodecInfo mediaCodecInfo, String str, int i, int i2) {
+        MediaCodecInfo.VideoCapabilities videoCapabilities = mediaCodecInfo.getCapabilitiesForType(str).getVideoCapabilities();
+        videoCapabilities.getClass();
+        int widthAlignment = videoCapabilities.getWidthAlignment();
+        int heightAlignment = videoCapabilities.getHeightAlignment();
+        int a2 = a(i, widthAlignment);
+        int a3 = a(i2, heightAlignment);
+        if (i(mediaCodecInfo, str, a2, a3)) {
+            return new Size(a2, a3);
+        }
+        float[] fArr = {0.95f, 0.9f, 0.85f, 0.8f, 0.75f, 0.7f, 0.6666667f, 0.6f, 0.55f, 0.5f, 0.4f, 0.33333334f, 0.25f};
+        for (int i3 = 0; i3 < 13; i3++) {
+            float f = fArr[i3];
+            int a4 = a(Math.round(i * f), widthAlignment);
+            int a5 = a(Math.round(i2 * f), heightAlignment);
+            if (i(mediaCodecInfo, str, a4, a5)) {
+                return new Size(a4, a5);
+            }
+        }
+        int intValue = videoCapabilities.getSupportedHeightsFor(videoCapabilities.getSupportedWidths().clamp(Integer.valueOf(i)).intValue()).clamp(Integer.valueOf(i2)).intValue();
+        if (intValue != i2) {
+            i = a((int) Math.round((i * intValue) / i2), widthAlignment);
+            i2 = a(intValue, heightAlignment);
+        }
+        if (i(mediaCodecInfo, str, i, i2)) {
+            return new Size(i, i2);
+        }
+        return null;
+    }
+
+    public static boolean h(MediaCodecInfo mediaCodecInfo, String str, nl2 nl2Var) {
+        if (str.equals("video/dolby-vision") || mediaCodecInfo.getCapabilitiesForType(str).isFeatureSupported("hdr-editing") || (nl2Var.c == 7 && Build.VERSION.SDK_INT >= 35 && mediaCodecInfo.getCapabilitiesForType(str).isFeatureSupported("hlg-editing"))) {
+            da9 d = d(nl2Var.c, str);
+            for (MediaCodecInfo.CodecProfileLevel codecProfileLevel : mediaCodecInfo.getCapabilitiesForType(str).profileLevels) {
+                if (d.contains(Integer.valueOf(codecProfileLevel.profile))) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public static boolean i(MediaCodecInfo mediaCodecInfo, String str, int i, int i2) {
+        MediaCodecInfo.VideoCapabilities videoCapabilities = mediaCodecInfo.getCapabilitiesForType(str).getVideoCapabilities();
+        videoCapabilities.getClass();
+        if (videoCapabilities.isSizeSupported(i, i2)) {
+            return true;
+        }
+        if (i == 1920 && i2 == 1080) {
+            return CamcorderProfile.hasProfile(6);
+        }
+        if (i == 3840 && i2 == 2160) {
+            return CamcorderProfile.hasProfile(8);
+        }
+        return false;
+    }
+
+    public static synchronized void j() {
+        synchronized (f34.class) {
+            if (a.l() == 0) {
+                for (MediaCodecInfo mediaCodecInfo : new MediaCodecList(0).getCodecInfos()) {
+                    if (mediaCodecInfo.isEncoder()) {
+                        for (String str : mediaCodecInfo.getSupportedTypes()) {
+                            a.n(k1h.c(str), mediaCodecInfo);
+                        }
                     }
                 }
             }
-            arrayList = arrayList2;
-            document2 = document;
-            return D1(document2, arrayList);
         }
-        int i2 = e34Var2.L;
-        if (i <= i2) {
-            if (i == i2) {
-                return null;
-            }
-            document2 = (TLRPC.Document) w34Var.m1.get(i);
-            arrayList = document2.attributes;
-            return D1(document2, arrayList);
-        }
-        pmb pmbVar2 = (pmb) e34Var2.y.get((i - i2) - 1);
-        document = pmbVar2.document;
-        if (document != null) {
-            arrayList2 = document.attributes;
-        } else {
-            ocd ocdVar3 = pmbVar2.content;
-            if (ocdVar3 != null) {
-                arrayList2 = ocdVar3.attributes;
-            } else {
-                ocd ocdVar4 = pmbVar2.thumb;
-                if (ocdVar4 != null) {
-                    arrayList2 = ocdVar4.attributes;
-                }
-            }
-        }
-        arrayList = arrayList2;
-        document2 = document;
-        return D1(document2, arrayList);
-    }
-
-    public final xpa D1(TLRPC.Document document, List list) {
-        TLRPC.PhotoSize y;
-        int i;
-        int i2;
-        xpa xpaVar = this.X;
-        xpaVar.b = 100.0f;
-        xpaVar.a = 100.0f;
-        if (document != null && (y = le4.y(document.thumbs, 90, false, null, false)) != null && (i = y.w) != 0 && (i2 = y.h) != 0) {
-            xpaVar.a = i;
-            xpaVar.b = i2;
-        }
-        if (list != null) {
-            for (int i3 = 0; i3 < list.size(); i3++) {
-                jvb jvbVar = (jvb) list.get(i3);
-                if ((jvbVar instanceof ovb) || (jvbVar instanceof qvb)) {
-                    xpaVar.a = jvbVar.w;
-                    xpaVar.b = jvbVar.h;
-                    break;
-                }
-            }
-        }
-        return xpaVar;
-    }
-
-    @Override // cc9
-    public final int z() {
-        w34 w34Var = this.Y;
-        vb9 adapter = w34Var.l0.getAdapter();
-        e34 e34Var = w34Var.n0;
-        if (adapter == e34Var && e34Var.y.isEmpty()) {
-            return 0;
-        }
-        return A() - 1;
     }
 }

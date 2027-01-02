@@ -1,138 +1,362 @@
 // default package
 
-import android.os.SystemClock;
-import android.text.TextUtils;
+import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Matrix;
+import android.graphics.Point;
+import android.graphics.RectF;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.Collections;
+import java.util.List;
+import java.util.regex.Pattern;
+import java.util.zip.GZIPInputStream;
+import java.util.zip.GZIPOutputStream;
+import javax.xml.parsers.SAXParserFactory;
+import org.telegram.messenger.Utilities;
 import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.SerializedData;
+import org.xml.sax.InputSource;
+import org.xml.sax.XMLReader;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class q4g implements ss7 {
-    public static final uq3 e = new uq3("wallpaperMaskQueue", true);
-    public static final q4g[] f = new q4g[32];
-    public final int a;
-    public final HashMap b = new HashMap();
-    public final HashMap c = new HashMap();
-    public final HashMap d = new HashMap();
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class q4g {
+    public static final ConcurrentHashMap a = new ConcurrentHashMap();
+    public static volatile File b;
 
-    public q4g(int i) {
-        this.a = i;
+    public static ArrayList a(String str) {
+        byte[] w = Utilities.w(str);
+        int length = w.length / 52;
+        SerializedData serializedData = new SerializedData(w);
+        ArrayList arrayList = new ArrayList(length);
+        for (int i = 0; i < length; i++) {
+            float readFloat = serializedData.readFloat(true);
+            float readFloat2 = serializedData.readFloat(true);
+            float readFloat3 = serializedData.readFloat(true);
+            float readFloat4 = serializedData.readFloat(true);
+            float[] fArr = {serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true)};
+            RectF rectF = new RectF(readFloat, readFloat2, readFloat3 + readFloat, readFloat4 + readFloat2);
+            Matrix matrix = new Matrix();
+            matrix.setValues(fArr);
+            arrayList.add(new k4g(rectF, matrix));
+        }
+        serializedData.cleanup();
+        return arrayList;
     }
 
-    public static String b(ibd ibdVar) {
-        if (!TextUtils.isEmpty(ibdVar.slug)) {
-            return ibdVar.slug;
+    public static File b(ck5 ck5Var) {
+        File file = b;
+        if (file == null) {
+            file = new File(a.b.getCacheDir(), "wallpaper/mask");
+            b = file;
+            Pattern pattern = h4g.a;
+            SharedPreferences g1 = rd7.g1();
+            if (g1.getInt("wallpaperFilesCleanup", 0) < 1) {
+                Utilities.e.b(new fpf(g1, (byte) 28));
+            }
         }
-        return "id" + ibdVar.id;
+        if (!file.exists()) {
+            file.mkdirs();
+        }
+        return new File(file, ck5Var.a());
     }
 
-    public final void a(p4g p4gVar, e4g e4gVar) {
-        am5 am5Var = p4gVar.a;
-        ArrayList arrayList = p4gVar.d;
-        String a = am5Var.a();
-        HashMap hashMap = this.d;
-        if (e4gVar == null) {
-            hashMap.put(a, Long.valueOf(SystemClock.elapsedRealtime()));
-        } else {
-            hashMap.remove(a);
+    public static b4g c() {
+        Point point = pm.q;
+        return e(new ck5("r-default_pattern", Math.min(1440, Math.min(point.x, point.y))), new o4g());
+    }
+
+    public static b4g d(String str) {
+        b4g g;
+        Object putIfAbsent;
+        if ("fqv01SQemVIBAAAApND8LDRUhRU".equals(str)) {
+            return c();
         }
-        this.b.remove(a);
-        int size = arrayList.size();
+        ck5 c = ck5.c(str);
+        String a2 = c.a();
+        ConcurrentHashMap concurrentHashMap = a;
+        Object obj = concurrentHashMap.get(a2);
+        if (obj == null && (putIfAbsent = concurrentHashMap.putIfAbsent(a2, (obj = new Object()))) != null) {
+            obj = putIfAbsent;
+        }
+        synchronized (obj) {
+            g = g(b(c));
+        }
+        return g;
+    }
+
+    public static b4g e(ck5 ck5Var, p4g p4gVar) {
+        Object putIfAbsent;
+        String a2 = ck5Var.a();
+        ConcurrentHashMap concurrentHashMap = a;
+        Object obj = concurrentHashMap.get(a2);
+        if (obj == null && (putIfAbsent = concurrentHashMap.putIfAbsent(a2, (obj = new Object()))) != null) {
+            obj = putIfAbsent;
+        }
+        synchronized (obj) {
+            File b2 = b(ck5Var);
+            b4g g = g(b2);
+            if (g != null) {
+                return g;
+            }
+            b4g f = f(ck5Var, p4gVar);
+            if (f != null) {
+                i(b2, f);
+            }
+            return f;
+        }
+    }
+
+    public static b4g f(ck5 ck5Var, p4g p4gVar) {
+        ydb ydbVar;
+        Bitmap extractAlpha;
+        try {
+            InputStream a2 = p4gVar.a();
+            if (a2 != null) {
+                try {
+                    BufferedInputStream bufferedInputStream = new BufferedInputStream(a2, 65536);
+                    byte[] bArr = new byte[4];
+                    bufferedInputStream.mark(4);
+                    int read = bufferedInputStream.read(bArr);
+                    bufferedInputStream.reset();
+                    if (read >= 4) {
+                        boolean z = false;
+                        byte b2 = bArr[0];
+                        boolean z2 = b2 == -119 && bArr[1] == 80 && bArr[2] == 78 && bArr[3] == 71;
+                        if (b2 == -1 && bArr[1] == -40) {
+                            z = true;
+                        }
+                        if (z2 || z) {
+                            int i = ck5Var.b;
+                            Bitmap decodeStream = BitmapFactory.decodeStream(bufferedInputStream);
+                            if (decodeStream == null) {
+                                extractAlpha = null;
+                            } else {
+                                if (decodeStream.getWidth() != i) {
+                                    Bitmap createScaledBitmap = Bitmap.createScaledBitmap(decodeStream, i, Math.max(1, Math.round((i / decodeStream.getWidth()) * decodeStream.getHeight())), true);
+                                    if (createScaledBitmap != decodeStream) {
+                                        decodeStream.recycle();
+                                        decodeStream = createScaledBitmap;
+                                    }
+                                }
+                                extractAlpha = decodeStream.extractAlpha();
+                                decodeStream.recycle();
+                            }
+                            b4g b4gVar = extractAlpha != null ? new b4g(extractAlpha, 1, null) : null;
+                            a2.close();
+                            return b4gVar;
+                        }
+                    }
+                    int i2 = ck5Var.b;
+                    double[] dArr = beb.a;
+                    try {
+                        XMLReader xMLReader = SAXParserFactory.newInstance().newSAXParser().getXMLReader();
+                        ydbVar = new ydb(i2, i2, null, false, 1.0f, 2);
+                        ydbVar.I = true;
+                        xMLReader.setContentHandler(ydbVar);
+                        xMLReader.parse(new InputSource(bufferedInputStream));
+                    } catch (Exception e) {
+                        xc4.g(e, true);
+                        ydbVar = null;
+                    }
+                    Bitmap bitmap = ydbVar != null ? ydbVar.b : null;
+                    if (bitmap != null) {
+                        b4g b4gVar2 = new b4g(bitmap, 1, ydbVar.N);
+                        a2.close();
+                        return b4gVar2;
+                    }
+                    a2.close();
+                } finally {
+                }
+            } else if (a2 != null) {
+                a2.close();
+                return null;
+            }
+            return null;
+        } catch (Throwable th) {
+            xc4.g(th, true);
+            return null;
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:38:0x0081  */
+    /* JADX WARN: Removed duplicated region for block: B:60:0x0077  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static b4g g(File file) {
+        Bitmap bitmap;
+        ArrayList arrayList;
+        if (file.exists()) {
+            try {
+                try {
+                    FileInputStream fileInputStream = new FileInputStream(file);
+                    try {
+                        try {
+                            GZIPInputStream gZIPInputStream = new GZIPInputStream(fileInputStream, 65536);
+                            try {
+                                ArrayList arrayList2 = new ArrayList(1);
+                                bitmap = k6i.d(gZIPInputStream, arrayList2);
+                                do {
+                                    try {
+                                    } catch (Throwable th) {
+                                        th = th;
+                                        arrayList = null;
+                                    }
+                                } while (gZIPInputStream.read() != -1);
+                                int size = arrayList2.size();
+                                arrayList = null;
+                                for (int i = 0; i < size; i++) {
+                                    try {
+                                        String str = (String) arrayList2.get(i);
+                                        if (str.startsWith("patterns = ")) {
+                                            arrayList = a(str.substring(11));
+                                        }
+                                    } catch (Throwable th2) {
+                                        th = th2;
+                                        try {
+                                            gZIPInputStream.close();
+                                        } catch (Throwable th3) {
+                                            th.addSuppressed(th3);
+                                        }
+                                        throw th;
+                                    }
+                                }
+                                gZIPInputStream.close();
+                                fileInputStream.close();
+                            } catch (Throwable th4) {
+                                th = th4;
+                                bitmap = null;
+                                arrayList = null;
+                            }
+                        } catch (Throwable th5) {
+                            th = th5;
+                            bitmap = null;
+                            arrayList = null;
+                            try {
+                                fileInputStream.close();
+                            } catch (Throwable th6) {
+                                th.addSuppressed(th6);
+                            }
+                            throw th;
+                        }
+                    } catch (Throwable th7) {
+                        th = th7;
+                        fileInputStream.close();
+                        throw th;
+                    }
+                } catch (Throwable th8) {
+                    th = th8;
+                    xc4.g(th, true);
+                    if (bitmap != null) {
+                        bitmap.recycle();
+                        bitmap = null;
+                    }
+                    file.delete();
+                    if (bitmap != null) {
+                    }
+                    return null;
+                }
+            } catch (Throwable th9) {
+                th = th9;
+                bitmap = null;
+                arrayList = null;
+                xc4.g(th, true);
+                if (bitmap != null) {
+                }
+                file.delete();
+                if (bitmap != null) {
+                }
+                return null;
+            }
+            if (bitmap != null) {
+                return new b4g(bitmap, 1, arrayList);
+            }
+        }
+        return null;
+    }
+
+    public static String h(List list) {
+        SerializedData serializedData = new SerializedData(list.size() * 52);
+        int size = list.size();
         for (int i = 0; i < size; i++) {
-            ((yjf) arrayList.get(i)).a(e4gVar);
-        }
-    }
-
-    public final void c(p4g p4gVar) {
-        int i = this.a;
-        le4.I(i);
-        File M = le4.M(p4gVar.e, null, true, true);
-        if (M.exists()) {
-            e.postRunnable(new gmf(this, p4gVar, M, (byte) 22));
-            return;
-        }
-        String t = le4.t(null, p4gVar.e);
-        HashMap hashMap = this.c;
-        if (hashMap.isEmpty()) {
-            ws7.f(i).a(this, ws7.a2);
-            ws7.f(i).a(this, ws7.b2);
-        }
-        hashMap.put(t, p4gVar);
-        le4 I = le4.I(i);
-        tq5 c = tq5.c(p4gVar.e);
-        Object obj = p4gVar.f;
-        if (obj == null) {
-            obj = "wallpaper";
-        }
-        I.Y(c, obj, null, 1, 1);
-    }
-
-    public final void d(String str, boolean z, TLRPC.Document document, Object obj, yjf yjfVar) {
-        am5 c = am5.c(str);
-        String a = c.a();
-        Long l = (Long) this.d.get(a);
-        if (l != null && SystemClock.elapsedRealtime() - l.longValue() < 60000) {
-            yjfVar.a(null);
-            return;
-        }
-        HashMap hashMap = this.b;
-        p4g p4gVar = (p4g) hashMap.get(a);
-        if (p4gVar != null) {
-            p4gVar.d.add(yjfVar);
-            return;
-        }
-        p4g p4gVar2 = new p4g(c, str);
-        p4gVar2.c = z ? str : null;
-        p4gVar2.e = document;
-        p4gVar2.f = obj;
-        p4gVar2.d.add(yjfVar);
-        hashMap.put(a, p4gVar2);
-        e.postRunnable(new ouf((Object) this, (Object) str, (Object) c, (Object) p4gVar2, (byte) 10));
-    }
-
-    @Override // ss7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = ws7.b2;
-        int i4 = ws7.a2;
-        if (i == i4 || i == i3) {
-            String str = (String) objArr[0];
-            HashMap hashMap = this.c;
-            p4g p4gVar = (p4g) hashMap.remove(str);
-            if (p4gVar == null) {
-                return;
-            }
-            if (hashMap.isEmpty()) {
-                ws7.f(i2).n(this, i4);
-                ws7.f(i2).n(this, i3);
-            }
-            if (i != i4) {
-                e(p4gVar);
-                return;
-            }
-            le4.I(i2);
-            e.postRunnable(new gmf(this, p4gVar, le4.M(p4gVar.e, null, true, true), (byte) 22));
-        }
-    }
-
-    public final void e(p4g p4gVar) {
-        boolean z = p4gVar.g;
-        String str = p4gVar.b;
-        if (!z && str.equals(p4gVar.c)) {
-            long j = a.b.getSharedPreferences(ConnectionsManager.getInstance(this.a).isTestBackend() ? "wallpaper_patterns_test" : "wallpaper_patterns", 0).getLong("rejected_".concat(str), 0L);
-            if (j == 0 || Math.abs(System.currentTimeMillis() - j) >= 86400000) {
-                p4gVar.g = true;
-                dxd dxdVar = new dxd();
-                g8c g8cVar = new g8c();
-                g8cVar.slug = str;
-                dxdVar.wallpaper = g8cVar;
-                ConnectionsManager.getInstance(this.a).sendRequest(dxdVar, new juf(this, p4gVar, (byte) 3));
-                return;
+            k4g k4gVar = (k4g) list.get(i);
+            RectF rectF = k4gVar.a;
+            serializedData.writeFloat(rectF.left);
+            serializedData.writeFloat(rectF.top);
+            serializedData.writeFloat(rectF.width());
+            serializedData.writeFloat(rectF.height());
+            float[] fArr = new float[9];
+            k4gVar.b.getValues(fArr);
+            for (int i2 = 0; i2 < 9; i2++) {
+                serializedData.writeFloat(fArr[i2]);
             }
         }
-        a(p4gVar, null);
+        String f = Utilities.f(serializedData.toByteArray());
+        serializedData.cleanup();
+        return f;
+    }
+
+    public static void i(File file, b4g b4gVar) {
+        Bitmap bitmap;
+        FileOutputStream fileOutputStream;
+        Bitmap bitmap2 = b4gVar.a;
+        File file2 = new File(file.getParentFile(), file.getName() + ".tmp");
+        Bitmap bitmap3 = null;
+        r3 = null;
+        List singletonList = null;
+        try {
+            List list = b4gVar.b;
+            if (bitmap2.getConfig() == Bitmap.Config.ALPHA_8) {
+                bitmap = null;
+            } else {
+                bitmap2 = bitmap2.extractAlpha();
+                bitmap = bitmap2;
+            }
+            if (list != null) {
+                try {
+                    if (!list.isEmpty()) {
+                        singletonList = Collections.singletonList("patterns = ".concat(h(list)));
+                    }
+                } catch (Throwable th) {
+                    th = th;
+                    bitmap3 = bitmap;
+                    try {
+                        xc4.g(th, true);
+                    } finally {
+                        if (bitmap3 != null) {
+                            bitmap3.recycle();
+                        }
+                        file2.delete();
+                    }
+                }
+            }
+            fileOutputStream = new FileOutputStream(file2);
+        } catch (Throwable th2) {
+            th = th2;
+        }
+        try {
+            GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(new BufferedOutputStream(fileOutputStream, 65536));
+            k6i.e(bitmap2, gZIPOutputStream, singletonList);
+            gZIPOutputStream.finish();
+            gZIPOutputStream.flush();
+            fileOutputStream.getFD().sync();
+            fileOutputStream.close();
+            boolean renameTo = file2.renameTo(file);
+            if (bitmap != null) {
+                bitmap.recycle();
+            }
+            if (renameTo) {
+            }
+        } finally {
+        }
     }
 }

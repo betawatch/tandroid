@@ -2,7 +2,7 @@
 
 import android.view.animation.Animation;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class ff implements Animation.AnimationListener {
     public final /* synthetic */ byte a;
@@ -22,12 +22,12 @@ public final class ff implements Animation.AnimationListener {
                 ((hf) obj).r1.setAlpha(0.0f);
                 break;
             case 1:
-                ((qo4) obj).f.post(new lj4(this, (byte) 8));
+                ((wm4) obj).f.post(new sh4(this, (byte) 8));
                 break;
             default:
-                lz6 lz6Var = ((jz6) obj).x;
-                lz6Var.S = false;
-                lz6Var.o();
+                dx6 dx6Var = ((bx6) obj).x;
+                dx6Var.S = false;
+                dx6Var.o();
                 break;
         }
     }
@@ -45,13 +45,13 @@ public final class ff implements Animation.AnimationListener {
             case 0:
                 break;
             case 1:
-                qo4 qo4Var = (qo4) obj;
-                qo4Var.i.setEnabled(false);
-                qo4Var.g.setVisibility(0);
-                qo4Var.h.setVisibility(0);
+                wm4 wm4Var = (wm4) obj;
+                wm4Var.i.setEnabled(false);
+                wm4Var.g.setVisibility(0);
+                wm4Var.h.setVisibility(0);
                 break;
             default:
-                ((jz6) obj).x.S = true;
+                ((bx6) obj).x.S = true;
                 break;
         }
     }

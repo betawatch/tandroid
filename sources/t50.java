@@ -1,11 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public class t50 extends Exception {
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t50(String str) {
-        super(str);
-        z6i.g(str, "Detail message must not be empty");
+public final class t50 extends Exception {
+    public final int a;
+    public final boolean b;
+    public final wo4 c;
+
+    public t50(int i, wo4 wo4Var, boolean z) {
+        super(dja.j(i, "AudioTrack write failed: "));
+        this.b = z;
+        this.a = i;
+        this.c = wo4Var;
     }
 }

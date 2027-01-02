@@ -1,26 +1,34 @@
 // default package
 
-import java.util.HashSet;
+import android.content.res.Resources;
+import android.util.DisplayMetrics;
+import android.util.TypedValue;
+import android.view.View;
+import android.widget.ImageButton;
+import android.widget.TextView;
+import androidx.mediarouter.app.MediaRouteVolumeSlider;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class xw6 {
-    public static final HashSet a = new HashSet();
-    public static String b = "media3.common";
+public final class xw6 extends vw6 {
+    public final int A;
+    public final /* synthetic */ bx6 B;
+    public final TextView z;
 
-    public static synchronized void a(String str) {
-        synchronized (xw6.class) {
-            if (a.add(str)) {
-                b += ", " + str;
-            }
-        }
-    }
-
-    public static synchronized String b() {
-        String str;
-        synchronized (xw6.class) {
-            str = b;
-        }
-        return str;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public xw6(bx6 bx6Var, View view) {
+        super(r4, view, (ImageButton) view.findViewById(R.id.mr_cast_mute_button), (MediaRouteVolumeSlider) view.findViewById(R.id.mr_cast_volume_slider));
+        this.B = bx6Var;
+        dx6 dx6Var = bx6Var.x;
+        this.z = (TextView) view.findViewById(R.id.mr_group_volume_route_name);
+        Resources resources = dx6Var.H.getResources();
+        DisplayMetrics displayMetrics = resources.getDisplayMetrics();
+        TypedValue typedValue = new TypedValue();
+        resources.getValue(R.dimen.mr_dynamic_volume_group_list_item_height, typedValue, true);
+        this.A = (int) typedValue.getDimension(displayMetrics);
     }
 }

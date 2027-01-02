@@ -1,30 +1,27 @@
 // default package
 
-import android.os.Bundle;
-import org.json.JSONObject;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fy4 implements gt3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ iy4 b;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class fy4 extends r23 {
-    public final String e;
+    public /* synthetic */ fy4(iy4 iy4Var, byte b) {
+        this.a = b;
+        this.b = iy4Var;
+    }
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public fy4(String str) {
-        super("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", r2, new Bundle(), false, i44.a);
-        Bundle bundle = new Bundle();
-        bundle.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
-        this.e = str;
-        if (str.length() != 0) {
-            try {
-                new JSONObject(str);
-                return;
-            } catch (Exception unused) {
-            }
+    @Override // gt3
+    public final void a(eoa eoaVar, float f, float f2) {
+        byte b = this.a;
+        iy4 iy4Var = this.b;
+        switch (b) {
+            case 0:
+                iy4Var.b(f / 1000.0f);
+                break;
+            default:
+                iy4Var.b(Math.max(0.0f, f / 1000.0f));
+                break;
         }
-        qf6.j("credentialJson must not be empty, and must be a valid JSON");
-        throw null;
     }
 }

@@ -1,45 +1,22 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
+import java.util.concurrent.Executor;
 
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class twg {
-    public static final Charset a = Charset.forName("UTF-8");
-    public static final byte[] b;
+public final class twg {
+    public static final twg d = new twg();
+    public final Runnable a;
+    public final Executor b;
+    public twg c;
 
-    static {
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        int length = bArr.length;
-        try {
-            if (length < 0) {
-                throw new jyg("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-            }
-            if ((0 - 0) + length > Integer.MAX_VALUE) {
-                throw jyg.a();
-            }
-        } catch (jyg e) {
-            throw new IllegalArgumentException(e);
-        }
+    public twg() {
+        this.a = null;
+        this.b = null;
     }
 
-    public static kwg a(Object obj, Object obj2) {
-        kwg kwgVar = (kwg) ((ymg) obj);
-        iwg iwgVar = (iwg) kwgVar.a(5);
-        iwgVar.a(kwgVar);
-        ymg ymgVar = (ymg) obj2;
-        if (iwgVar.a.getClass().isInstance(ymgVar)) {
-            iwgVar.a((kwg) ymgVar);
-            return iwgVar.c();
-        }
-        qf6.j("mergeFrom(MessageLite) can only merge messages of the same type.");
-        return null;
-    }
-
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
+    public twg(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

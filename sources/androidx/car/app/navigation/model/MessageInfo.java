@@ -4,9 +4,9 @@ import androidx.car.app.model.CarIcon;
 import androidx.car.app.model.CarText;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class MessageInfo implements po7 {
+public final class MessageInfo implements bm7 {
     private final CarIcon mImage;
     private final CarText mText;
     private final CarText mTitle;
@@ -48,7 +48,7 @@ public final class MessageInfo implements po7 {
         return "MessageInfo";
     }
 
-    public MessageInfo(m77 m77Var) {
+    public MessageInfo(a57 a57Var) {
         throw null;
     }
 }

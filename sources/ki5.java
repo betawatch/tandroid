@@ -1,28 +1,47 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.TextView;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class ki5 extends TextView {
-    public boolean a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class ki5 {
+    public final String a;
+    public final byte b;
+    public final double c;
+    public final String d;
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.a) {
-            canvas.drawLine(0.0f, getHeight() - 1, getWidth(), getHeight() - 1, ave.h0);
+    /* JADX WARN: Multi-variable type inference failed */
+    public ki5(int i, String str, String str2) {
+        boolean z = true;
+        if (i == 1 && !str2.startsWith("0x") && !str2.startsWith("0X")) {
+            z = false;
         }
+        d7i.q(z);
+        this.a = str;
+        this.b = i;
+        this.d = str2;
+        this.c = 0.0d;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), pm.M(48.0f) + 1);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof ki5)) {
+            return false;
+        }
+        ki5 ki5Var = (ki5) obj;
+        return this.b == ki5Var.b && Double.compare(this.c, ki5Var.c) == 0 && this.a.equals(ki5Var.a) && Objects.equals(this.d, ki5Var.d);
     }
 
-    public void setNeedDivider(boolean z) {
-        this.a = z;
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.b), Double.valueOf(this.c), this.d);
+    }
+
+    public ki5(String str, double d) {
+        this.a = str;
+        this.b = (byte) 2;
+        this.c = d;
+        this.d = null;
     }
 }

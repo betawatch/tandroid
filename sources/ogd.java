@@ -1,20 +1,27 @@
 // default package
 
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class ogd extends TLObject {
-    public String beginning;
-    public String email_pattern;
-    public boolean google_signin_allowed;
-    public int length;
-    public int next_phone_login_date;
-    public byte[] nonce;
-    public String pattern;
-    public String prefix;
-    public int reset_available_period;
-    public int reset_pending_date;
-    public String url;
-    public boolean verifiedFirebase;
+public final class ogd extends TLObject {
+    public vpb options;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "auth.passkeyLoginOptions";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.options = vpb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-503089271);
+        this.options.serializeToStream(outputSerializedData);
+    }
 }

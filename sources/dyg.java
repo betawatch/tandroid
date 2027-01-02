@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class dyg implements lw7 {
-    public static final dyg a = new dyg();
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-    static {
-        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class dyg extends c0i {
+    public final /* synthetic */ TaskCompletionSource b;
+    public final /* synthetic */ mzg c;
+
+    public dyg(TaskCompletionSource taskCompletionSource, mzg mzgVar) {
+        this.b = taskCompletionSource;
+        this.c = mzgVar;
     }
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // i5i
+    public final void t(bjh bjhVar) {
+        tdi.a(bjhVar.a, null, this.b);
+    }
+
+    @Override // i5i
+    public final void zze() {
+        this.c.T();
     }
 }

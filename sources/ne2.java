@@ -1,75 +1,100 @@
 // default package
 
+import android.content.Context;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
-import java.util.ArrayList;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ne2 implements cwe {
-    public boolean a = false;
-    public final /* synthetic */ we2 b;
+public final class ne2 extends FrameLayout implements xue {
+    public final TextView a;
+    public final ImageView b;
+    public final FrameLayout c;
+    public final ave d;
+    public int e;
 
-    public ne2(we2 we2Var) {
-        this.b = we2Var;
+    public ne2(Context context, ave aveVar) {
+        super(context);
+        this.d = aveVar;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        frameLayout.setBackgroundResource(R.drawable.newmsg_divider);
+        Drawable background = frameLayout.getBackground();
+        int i = eve.rf;
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        fwe.x(frameLayout, background, i, aveVar, mode);
+        addView(frameLayout, f2i.d(-1, 27.0f, 51, 0.0f, 7.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setImageResource(R.drawable.ic_ab_new);
+        imageView.setColorFilter(new PorterDuffColorFilter(a(eve.pf), mode));
+        imageView.setPadding(0, pm.M(2.0f), 0, 0);
+        frameLayout.addView(imageView, f2i.d(-2, -2.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setPadding(0, 0, 0, pm.M(1.0f));
+        textView.setTextSize(1, 14.0f);
+        fwe.X(textView, eve.h1(aveVar) ? eve.Bi : eve.qf, aveVar);
+        textView.setTypeface(pm.o());
+        addView(textView, f2i.d(-2, -2.0f, 17, 32.0f, 0.0f, 32.0f, 0.0f));
+        if (eve.h1(aveVar)) {
+            int i2 = eve.xi;
+            fwe.B(frameLayout, eve.Z(0, a(i2)), fwe.M(i2), aveVar);
+            imageView.setVisibility(8);
+        }
     }
 
-    @Override // cwe
-    public final void a(float f) {
-        ArrayList arrayList;
-        we2 we2Var = this.b;
-        ue2 ue2Var = we2Var.p1;
-        if (f == 0.0f && !this.a) {
-            if (ue2Var != null && (arrayList = ue2Var.d) != null) {
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((ve2) obj).c = we2Var.F1 ? 1 : 0;
-                }
-            }
-            if (!we2Var.H1) {
-                for (int i2 = 0; i2 < ue2Var.b(); i2++) {
-                    ((ve2) ue2Var.d.get(i2)).getClass();
-                }
-            }
-            this.a = true;
-        }
-        a79 a79Var = we2Var.x1;
-        int i3 = ave.xi;
-        int u0 = ave.u0(i3, we2Var.K0);
-        we2Var.c2 = u0;
-        a79Var.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
-        we2Var.t0(ave.u0(ave.U6, we2Var.K0));
-        if (we2Var.H1) {
-            for (int i4 = 0; i4 < ue2Var.b(); i4++) {
-                ((ve2) ue2Var.d.get(i4)).getClass();
-            }
-        }
-        if (f == 1.0f && this.a) {
-            we2Var.H1 = false;
-            this.a = false;
-        }
-        we2Var.P0();
-        o2a o2aVar = we2Var.R1;
-        if (o2aVar != null) {
-            int M = pm.M(0.0f);
-            int u02 = ave.u0(ave.X5, we2Var.K0);
-            int p = en2.p(ave.u0(i3, we2Var.K0), 76);
-            o2aVar.setBackground(ave.h0(M, M, M, M, u02, p, p));
-        }
-        xo xoVar = we2Var.S1;
-        if (xoVar != null) {
-            xoVar.setTextColor(ave.u0(i3, we2Var.K0));
-        }
-        int u03 = ave.u0(ave.b5, we2Var.K0);
-        we2Var.d2 = u03;
-        we2Var.o0(u03);
+    public final int a(int i) {
+        ave aveVar = this.d;
+        Integer valueOf = aveVar != null ? Integer.valueOf(aveVar.h(i)) : null;
+        return valueOf != null ? valueOf.intValue() : eve.v0(null, i, false);
     }
 
-    @Override // cwe
-    public final void b() {
-        this.b.C0();
+    public FrameLayout getBackgroundLayout() {
+        return this.c;
+    }
+
+    public ImageView getImageView() {
+        return this.b;
+    }
+
+    public TextView getTextView() {
+        return this.a;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(40.0f), TLObject.FLAG_30));
+    }
+
+    public void setText(String str) {
+        this.a.setText(str);
+    }
+
+    @Override // xue
+    public final void updateColors() {
+        try {
+            int a = a(eve.pf);
+            ImageView imageView = this.b;
+            if (imageView != null && a != this.e) {
+                this.e = a;
+                imageView.setColorFilter(new PorterDuffColorFilter(a, PorterDuff.Mode.MULTIPLY));
+            }
+            invalidate();
+        } catch (Exception e) {
+            xc4.g(e, true);
+        }
+    }
+
+    @Override // xue
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

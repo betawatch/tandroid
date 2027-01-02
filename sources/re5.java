@@ -1,86 +1,72 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.graphics.RectF;
+import android.location.Location;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class re5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ ViewGroup c;
-    public final /* synthetic */ FrameLayout d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final /* synthetic */ class re5 implements p79, me6 {
+    public final /* synthetic */ ue5 a;
 
-    public re5(jse jseVar, e77 e77Var, hc2 hc2Var, xr1 xr1Var, wu1 wu1Var) {
-        this.f = jseVar;
-        this.b = e77Var;
-        this.c = hc2Var;
-        this.d = xr1Var;
-        this.e = wu1Var;
+    public /* synthetic */ re5(ue5 ue5Var) {
+        this.a = ue5Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        FrameLayout frameLayout = this.d;
-        ViewGroup viewGroup = this.c;
-        View view = this.b;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        switch (b) {
-            case 0:
-                ke keVar = (ke) viewGroup;
-                WindowManager windowManager = (WindowManager) obj2;
-                ue5 ue5Var = (ue5) view;
-                if (ue5Var.getParent() != null) {
-                    ue5Var.setVisibility(8);
-                    keVar.setVisibility(8);
-                    frameLayout.setVisibility(8);
-                    windowManager.removeView(ue5Var);
-                    windowManager.removeView(keVar);
-                    windowManager.removeView(frameLayout);
-                    windowManager.removeView((h91) obj);
-                    break;
-                }
-                break;
-            default:
-                wu1 wu1Var = (wu1) obj2;
-                jse jseVar = (jse) obj;
-                jseVar.E.e();
-                e77 e77Var = (e77) view;
-                ((ArrayList) e77Var.b).remove(jseVar);
-                e77Var.a();
-                ((ViewGroup) e77Var.d).invalidate();
-                hc2 hc2Var = (hc2) viewGroup;
-                hc2Var.setEnterTransitionInProgress(false);
-                hc2Var.getTransitionParams().E0.set(hc2Var.getBackgroundDrawableLeft(), hc2Var.getBackgroundDrawableTop(), hc2Var.getBackgroundDrawableRight(), hc2Var.getBackgroundDrawableBottom());
-                xr1 xr1Var = (xr1) frameLayout;
-                xr1Var.setTextTransitionIsRunning(false);
-                xr1Var.getEditField().setAlpha(1.0f);
-                jv1 jv1Var = xr1Var.l7;
-                if (xr1Var.k7) {
-                    pm.r(jv1Var);
-                    jv1Var.run();
-                }
-                ((sd2[]) wu1Var.g0.b)[0].c.setAlpha(1.0f);
-                ((sd2[]) wu1Var.g0.b)[0].d.setAlpha(1.0f);
-                pn.release((View) null, jseVar.I);
-                break;
+    @Override // p79
+    public final boolean H(View view) {
+        return false;
+    }
+
+    @Override // me6
+    public final void d(fec fecVar, int i, boolean z, int i2, long j) {
+        ue5 ue5Var = this.a;
+        Location location = ue5Var.W;
+        location.setLatitude(fecVar.geo.lat);
+        location.setLongitude(fecVar.geo._long);
+        ue5Var.V = fecVar.address;
+    }
+
+    @Override // p79
+    public final void g(float f, float f2, int i, View view) {
+        RectF rectF;
+        boolean z = view instanceof tte;
+        ue5 ue5Var = this.a;
+        if (z) {
+            if (!pm.L1(ue5Var)) {
+                return;
+            }
+            qe6 qe6Var = new qe6(4);
+            qe6Var.p0 = 0L;
+            qe6Var.P0 = new re5(ue5Var);
+            ue5Var.presentFragment(qe6Var);
         }
+        if (!(view instanceof wre) || ue5Var.R == 5) {
+            return;
+        }
+        wre wreVar = (wre) view;
+        w80 w80Var = new w80((Context) ue5Var.getParentActivity(), (ol8) null, (v80) new se3((Object) ue5Var, (byte) 13), false, 1, ue5Var.getResourceProvider());
+        w80Var.y(ue5Var.Y);
+        xo xoVar = wreVar.c;
+        float d = xoVar.d();
+        float height = wreVar.getHeight();
+        float M = pm.M(12.0f);
+        float max = Math.max(height, (M * 2.0f) + d);
+        float height2 = xoVar.getHeight() / 2.0f;
+        if (md6.a0) {
+            float f3 = -M;
+            float f4 = height / 2.0f;
+            rectF = new RectF(f3, height2 - f4, max + f3, height2 + f4);
+        } else {
+            float f5 = height / 2.0f;
+            rectF = new RectF((xoVar.getWidth() + M) - max, height2 - f5, xoVar.getWidth() + M, height2 + f5);
+        }
+        ue5Var.showSimpleMenu(xoVar, rectF, -pm.M(8.0f), pm.M(8.0f), (ActionBarPopupWindow$ActionBarPopupWindowLayout) w80Var.b, true, null);
     }
 
-    public re5(ue5 ue5Var, ke keVar, FrameLayout frameLayout, WindowManager windowManager, h91 h91Var) {
-        this.b = ue5Var;
-        this.c = keVar;
-        this.d = frameLayout;
-        this.e = windowManager;
-        this.f = h91Var;
+    @Override // p79
+    public final void q(View view, float f, float f2) {
     }
 }

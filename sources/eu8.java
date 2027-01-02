@@ -1,160 +1,94 @@
 // default package
 
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ProfileActivity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import java.math.BigDecimal;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.Locale;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class eu8 implements qm4, te, lx7, cu8, hb9, ka4, kya, gg5, ni7, hz8 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
+public final class eu8 extends qw8 {
+    public final Drawable U;
+    public final Drawable V;
+    public final tre W;
+    public tre a0;
+    public final Paint b0;
+    private final Path c0;
+    public float d0;
+    public final DecimalFormat e0;
 
-    public /* synthetic */ eu8(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+    public eu8(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.b0 = paint;
+        Path path = new Path();
+        this.c0 = path;
+        this.e0 = new DecimalFormat("#,##0.#########", new DecimalFormatSymbols(Locale.US));
+        this.U = b50.e(context, R.drawable.profile_balance_gram);
+        this.V = b50.e(context, R.drawable.profile_balance_gram_color);
+        this.W = new tre(md6.M0(2131744572, null).concat(":"), 11.0f, null);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(pm.O(1.16f));
+        path.moveTo(0.0f, -pm.O(3.33f));
+        path.lineTo(pm.O(3.16f), 0.0f);
+        path.lineTo(0.0f, pm.O(3.33f));
+        setBalance(0L);
     }
 
-    @Override // ka4
-    public final void Q(int i, float f, float f2, la4 la4Var) {
-        RectF rectF = ProfileActivity.o7;
-        this.b.g4();
+    @Override // qw8
+    public final void b(Canvas canvas, float f) {
+        float height = getHeight() / 2.0f;
+        canvas.translate(0.0f, (-pm.M(20.0f)) * this.d0);
+        float f2 = f * 0.85f;
+        this.W.c(0.0f, height, f2, this.I, canvas);
+        canvas.translate(this.W.j() + pm.M(4.0f), 0.0f);
+        Drawable drawable = (this.J || this.K >= 0.8f) ? this.V : this.U;
+        int M = pm.M(13.0f);
+        int i = ((int) height) - (M / 2);
+        drawable.setBounds(0, i, M, i + M);
+        drawable.setAlpha((int) (255.0f * f));
+        drawable.draw(canvas);
+        canvas.translate(pm.M(2.0f) + M, 0.0f);
+        this.a0.c(0.0f, height, f, this.I, canvas);
+        canvas.translate(pm.O(4.8f) + this.a0.j(), height);
+        int q1 = eve.q1(f2, this.I);
+        Paint paint = this.b0;
+        paint.setColor(q1);
+        canvas.drawPath(this.c0, paint);
     }
 
-    @Override // lx7
-    public final qbg V0(View view, qbg qbgVar) {
-        RectF rectF = ProfileActivity.o7;
-        int i = qbgVar.a.f(519).d;
-        ProfileActivity profileActivity = this.b;
-        profileActivity.e7 = i;
-        FrameLayout frameLayout = profileActivity.H5;
-        if (frameLayout != null) {
-            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) frameLayout.getLayoutParams();
-            int i2 = profileActivity.e7 + profileActivity.d7;
-            if (marginLayoutParams != null && marginLayoutParams.bottomMargin != i2) {
-                marginLayoutParams.bottomMargin = i2;
-                profileActivity.H5.setLayoutParams(marginLayoutParams);
-            }
+    @Override // qw8
+    public final float c(float f) {
+        tre treVar = this.W;
+        treVar.p = -1.0f;
+        this.a0.p = -1.0f;
+        float max = Math.max(0.0f, f - pm.M(43.0f));
+        treVar.p = Math.max(0.0f, max - this.a0.j());
+        this.a0.p = Math.max(0.0f, max - treVar.j());
+        return this.a0.j() + treVar.j() + pm.M(27.0f);
+    }
+
+    public void setBalance(long j) {
+        String format = this.e0.format(new BigDecimal(c.v(j, false)));
+        this.a0 = new tre(format, 11.0f, pm.o());
+        setContentDescription(md6.M0(2131744572, null) + ": " + format);
+        invalidate();
+    }
+
+    public void setEjectProgress(float f) {
+        if (this.d0 == f) {
+            return;
         }
-        if (profileActivity.R != null) {
-            profileActivity.M1();
-            sja sjaVar = profileActivity.R.O;
-            if (sjaVar != null) {
-                sjaVar.setButtonOffset(profileActivity.e7 + profileActivity.d7);
-            }
-        }
-        return qbg.b;
-    }
-
-    @Override // hb9
-    public final boolean f(int i, View view) {
-        RectF rectF = ProfileActivity.o7;
-        ProfileActivity profileActivity = this.b;
-        gx8 gx8Var = profileActivity.e;
-        if (gx8Var.x || gx8Var.w.isEmpty()) {
-            return false;
-        }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, profileActivity.D0, profileActivity.getParentActivity());
-        String M0 = rf6.M0(2131751979, null);
-        bf bfVar = alertDialog$Builder.a;
-        bfVar.V = M0;
-        bfVar.X = rf6.M0(2131751984, null);
-        alertDialog$Builder.j(rf6.M0(2131752022, null), new eu8(profileActivity, (byte) 1));
-        alertDialog$Builder.g(rf6.M0(2131752532, null), null);
-        profileActivity.showDialog(bfVar);
-        TextView textView = (TextView) bfVar.d(-1);
-        if (textView != null) {
-            bwe.X(textView, ave.k7, null);
-        }
-        return true;
-    }
-
-    @Override // gg5
-    public final void g(int i, ArrayList arrayList) {
-        rsb rsbVar;
-        RectF rectF = ProfileActivity.o7;
-        HashSet hashSet = new HashSet();
-        ArrayList arrayList2 = new ArrayList();
-        ProfileActivity profileActivity = this.b;
-        lqb lqbVar = profileActivity.y2;
-        if (lqbVar != null && (rsbVar = lqbVar.participants) != null && rsbVar.participants != null) {
-            for (int i2 = 0; i2 < profileActivity.y2.participants.participants.size(); i2++) {
-                hashSet.add(Long.valueOf(profileActivity.y2.participants.participants.get(i2).user_id));
-            }
-        }
-        profileActivity.getMessagesController().l(profileActivity.I2, profileActivity, arrayList, i, new lx(arrayList2, (byte) 13), new lx(profileActivity, (byte) 14), new ky7((Object) profileActivity, (Object) arrayList2, (Object) hashSet, (byte) 25));
-    }
-
-    @Override // te
-    public final void q(bf bfVar, int i) {
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 1:
-                RectF rectF = ProfileActivity.o7;
-                gx8 gx8Var = profileActivity.e;
-                gx8Var.w.clear();
-                gg7.g1().edit().remove("settingsSearchRecent2").commit();
-                gx8Var.f();
-                break;
-            case 2:
-                RectF rectF2 = ProfileActivity.o7;
-                profileActivity.getClass();
-                oia.k = null;
-                oia.l = null;
-                oia.z();
-                profileActivity.getConnectionsManager().switchBackend(true);
-                break;
-            case 6:
-                RectF rectF3 = ProfileActivity.o7;
-                dv8 dv8Var = profileActivity.R;
-                if (dv8Var != null) {
-                    dv8Var.J();
-                    break;
-                }
-                break;
-            default:
-                RectF rectF4 = ProfileActivity.o7;
-                profileActivity.getMessagesController().u(profileActivity.h1);
-                if (j41.a(profileActivity)) {
-                    j41.d(profileActivity, true).j();
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // qm4
-    public final boolean run() {
-        RectF rectF = ProfileActivity.o7;
-        ProfileActivity profileActivity = this.b;
-        return profileActivity.H2 != null || profileActivity.K2();
-    }
-
-    @Override // ni7
-    public final void s(boolean z) {
-        RectF rectF = ProfileActivity.o7;
-        ProfileActivity profileActivity = this.b;
-        profileActivity.M1 = (byte) 0;
-        ws7 notificationCenter = profileActivity.getNotificationCenter();
-        int i = ws7.s;
-        notificationCenter.n(profileActivity, i);
-        profileActivity.getNotificationCenter().k(i, new Object[0]);
-        profileActivity.finishFragment();
-        profileActivity.getNotificationCenter().k(ws7.L2, Long.valueOf(-profileActivity.I2.id), null, profileActivity.I2, Boolean.valueOf(z));
-    }
-
-    @Override // gg5
-    public final void e(s8d s8dVar) {
-    }
-
-    @Override // ka4
-    public final void G0(float f, int i) {
+        this.d0 = f;
+        invalidate();
     }
 }

@@ -1,34 +1,45 @@
 // default package
 
-import java.util.concurrent.Executor;
+import android.content.Context;
+import android.graphics.Matrix;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class rc3 extends u64 implements Executor {
-    public static final rc3 c = new rc3();
-    public static final xx2 d;
-
-    static {
-        tgf tgfVar = tgf.c;
-        int i = ekb.a;
-        if (64 >= i) {
-            i = 64;
-        }
-        d = tgfVar.f(fbi.b(i, 12, "kotlinx.coroutines.io.parallelism"));
+public final /* synthetic */ class rc3 implements rn6 {
+    @Override // rn6
+    public final Matrix a() {
+        Matrix matrix = new Matrix();
+        matrix.setScale(1.0f, -1.0f);
+        return matrix;
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        throw new IllegalStateException("Cannot be invoked on Dispatchers.IO");
+    @Override // rn6
+    public final /* synthetic */ float[] b(long j) {
+        return tm6.a(this, j);
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        d(c44.a, runnable);
+    @Override // rn6
+    public final int c() {
+        return 9729;
     }
 
-    @Override // xx2
-    public final String toString() {
-        return "Dispatchers.IO";
+    @Override // p05
+    public final boolean d(int i, int i2) {
+        return false;
+    }
+
+    @Override // rn6
+    public final bla e(int i, int i2) {
+        return new bla(i, i2);
+    }
+
+    @Override // p05
+    public final /* synthetic */ w05 f(Context context, boolean z) {
+        return vd4.b(this, context, z);
+    }
+
+    @Override // ov3
+    public final long g(long j) {
+        return j;
     }
 }

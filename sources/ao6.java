@@ -1,28 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class ao6 implements n77 {
-    public n77[] a;
+import android.app.Activity;
+import android.content.SharedPreferences;
 
-    @Override // n77
-    public final v79 a(Class cls) {
-        for (n77 n77Var : this.a) {
-            if (n77Var.b(cls)) {
-                return n77Var.a(cls);
-            }
-        }
-        w7g.c("No factory is available for message type: ".concat(cls.getName()));
-        return null;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ao6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ do6 b;
+
+    public /* synthetic */ ao6(do6 do6Var, byte b) {
+        this.a = b;
+        this.b = do6Var;
     }
 
-    @Override // n77
-    public final boolean b(Class cls) {
-        for (n77 n77Var : this.a) {
-            if (n77Var.b(cls)) {
-                return true;
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        do6 do6Var = this.b;
+        switch (b) {
+            case 0:
+                do6Var.h0();
+                break;
+            default:
+                Activity parentActivity = do6Var.getParentActivity();
+                Activity parentActivity2 = do6Var.getParentActivity();
+                lp3 lp3Var = bca.m;
+                boolean z = parentActivity2.getSharedPreferences("shapedetector_conf", 0).getBoolean("learning", false);
+                SharedPreferences.Editor edit = parentActivity.getSharedPreferences("shapedetector_conf", 0).edit();
+                if (z) {
+                    edit.clear();
+                } else {
+                    edit.putBoolean("learning", true);
+                }
+                edit.apply();
+                break;
         }
-        return false;
     }
 }

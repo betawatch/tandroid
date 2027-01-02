@@ -1,46 +1,73 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.text.Layout;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nte implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ote b;
+public class nte extends qte {
+    public final o4b p0;
 
-    public /* synthetic */ nte(ote oteVar, byte b) {
-        this.a = b;
-        this.b = oteVar;
+    public nte(o4b o4bVar, e53 e53Var) {
+        this.p0 = o4bVar;
+        this.g0 = e53Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        ote oteVar = this.b;
-        switch (b) {
-            case 0:
-                oteVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                oteVar.invalidate();
-                break;
-            case 1:
-                oteVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                oteVar.invalidate();
-                break;
-            case 2:
-                oteVar.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                oteVar.invalidate();
-                break;
-            case 3:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                oteVar.s = floatValue;
-                oteVar.x = (int) ((oteVar.h * floatValue) + 0.0f);
-                oteVar.invalidate();
-                break;
-            default:
-                oteVar.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                oteVar.y = oteVar.r + ((int) Math.ceil((oteVar.n - r0) * r4));
-                oteVar.invalidate();
-                break;
+    public final void V(Canvas canvas) {
+        Layout staticTextLayout = this.p0.getStaticTextLayout();
+        int u0 = eve.u0(eve.xe, this.g0);
+        this.o.setColor(u0);
+        this.p.setColor(u0);
+        g(canvas, staticTextLayout, this.u, this.v, true, true, 0.0f);
+    }
+
+    @Override // qte
+    public final void h(int i, oi2 oi2Var, boolean z) {
+        oi2Var.d = this.p0.getStaticTextLayout();
+        oi2Var.b = 0.0f;
+        oi2Var.c = 0.0f;
+        oi2Var.a = 0;
+    }
+
+    @Override // qte
+    public final int j(int i, int i2, int i3, int i4, lte lteVar, boolean z) {
+        mte mteVar = (mte) lteVar;
+        if (i2 < 0) {
+            i2 = 1;
         }
+        Layout staticTextLayout = mteVar.getStaticTextLayout();
+        if (i2 > staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) {
+            i2 = (int) ((staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) - 1.0f);
+        }
+        oi2 oi2Var = this.a0;
+        Layout layout = (Layout) oi2Var.d;
+        if (layout != null) {
+            int i5 = (int) (i - oi2Var.c);
+            int i6 = 0;
+            while (true) {
+                if (i6 >= layout.getLineCount()) {
+                    i6 = -1;
+                    break;
+                }
+                if (i2 > layout.getLineTop(i6) + i4 && i2 < layout.getLineBottom(i6) + i4) {
+                    break;
+                }
+                i6++;
+            }
+            if (i6 >= 0) {
+                try {
+                    return oi2Var.a + layout.getOffsetForHorizontal(i6, i5);
+                } catch (Exception e) {
+                    xc4.g(e, true);
+                }
+            }
+        }
+        return -1;
+    }
+
+    @Override // qte
+    public final int l() {
+        Layout staticTextLayout = this.p0.getStaticTextLayout();
+        return staticTextLayout.getLineBottom(0) - staticTextLayout.getLineTop(0);
     }
 }

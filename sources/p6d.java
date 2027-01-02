@@ -2,31 +2,42 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class p6d extends a2d {
-    public long channel_id;
-    public int read_max_id;
-    public bnc saved_peer_id;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class p6d extends e2d {
+    public int filter_id;
+    private int flags;
+    public rvb max_position;
+    public int unread_count;
+    public int unread_muted_count;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateReadMonoForumInbox";
+        return "updateReadFeed";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.channel_id = inputSerializedData.readInt64(z);
-        this.saved_peer_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.read_max_id = inputSerializedData.readInt32(z);
+        this.flags = inputSerializedData.readInt32(z);
+        this.filter_id = inputSerializedData.readInt32(z);
+        this.max_position = rvb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.unread_count = inputSerializedData.readInt32(z);
+            this.unread_muted_count = inputSerializedData.readInt32(z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2008081266);
-        outputSerializedData.writeInt64(this.channel_id);
-        this.saved_peer_id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.read_max_id);
+        outputSerializedData.writeInt32(1951948721);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt32(this.filter_id);
+        this.max_position.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.unread_count);
+            outputSerializedData.writeInt32(this.unread_muted_count);
+        }
     }
 }

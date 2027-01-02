@@ -1,38 +1,13 @@
 // default package
 
-import android.window.BackEvent;
-import android.window.OnBackAnimationCallback;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class px7 implements OnBackAnimationCallback {
-    public final /* synthetic */ hu4 a;
-    public final /* synthetic */ hu4 b;
-    public final /* synthetic */ fu4 c;
-    public final /* synthetic */ fu4 d;
+public final class px7 extends k86 {
+    public int g;
+    public char h;
 
-    public px7(hu4 hu4Var, hu4 hu4Var2, fu4 fu4Var, fu4 fu4Var2) {
-        this.a = hu4Var;
-        this.b = hu4Var2;
-        this.c = fu4Var;
-        this.d = fu4Var2;
-    }
-
-    public final void onBackCancelled() {
-        this.d.invoke();
-    }
-
-    public final void onBackInvoked() {
-        this.c.invoke();
-    }
-
-    public final void onBackProgressed(BackEvent backEvent) {
-        backEvent.getClass();
-        this.b.invoke(new af0(backEvent));
-    }
-
-    public final void onBackStarted(BackEvent backEvent) {
-        backEvent.getClass();
-        this.a.invoke(new af0(backEvent));
+    @Override // k86, wk6
+    public final void a(fzg fzgVar) {
+        fzgVar.m(this);
     }
 }

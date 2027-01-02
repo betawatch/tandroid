@@ -1,23 +1,15 @@
 // default package
 
-import java.util.List;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class y43 {
-    public final vr5 a;
-    public final long b;
-    public final long c;
-    public final long d;
+    public final qp2 a;
+    public final HashSet b = new HashSet();
+    public final HashSet c = new HashSet();
 
-    public y43(long j, long j2, List list) {
-        this.a = vr5.q(list);
-        this.b = j;
-        this.c = j2;
-        long j3 = -9223372036854775807L;
-        if (j != -9223372036854775807L && j2 != -9223372036854775807L) {
-            j3 = j + j2;
-        }
-        this.d = j3;
+    public y43(qp2 qp2Var) {
+        this.a = qp2Var;
     }
 }

@@ -1,106 +1,32 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.RandomAccess;
+import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class mq9 extends z2 implements RandomAccess {
-    public final Object[] a;
-    public final int b;
-    public int c;
-    public int d;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mq9 implements te, vu7 {
+    public final /* synthetic */ vq9 a;
 
-    public mq9(int i, Object[] objArr) {
-        this.a = objArr;
-        if (i < 0) {
-            qba.n(loa.k(i, "ring buffer filled size should not be negative but it is "));
-            throw null;
-        }
-        if (i <= objArr.length) {
-            this.b = objArr.length;
-            this.d = i;
-        } else {
-            StringBuilder n = loa.n(i, "ring buffer filled size: ", " cannot be larger than the buffer size: ");
-            n.append(objArr.length);
-            throw new IllegalArgumentException(n.toString().toString());
-        }
+    public /* synthetic */ mq9(vq9 vq9Var) {
+        this.a = vq9Var;
     }
 
-    @Override // z2
-    public final int c() {
-        return this.d;
+    @Override // te
+    public final void r(bf bfVar, int i) {
+        if (VoIPService.getSharedInstance() != null) {
+            VoIPService.getSharedInstance().hangUp(1);
+        }
+        this.a.dismiss();
+        jq7.e().k(jq7.w2, new Object[0]);
     }
 
-    public final void g() {
-        if (20 > this.d) {
-            throw new IllegalArgumentException(("n shouldn't be greater than the buffer size: n = 20, size = " + this.d).toString());
-        }
-        int i = this.c;
-        int i2 = this.b;
-        int i3 = (i + 20) % i2;
-        Object[] objArr = this.a;
-        if (i > i3) {
-            Arrays.fill(objArr, i, i2, (Object) null);
-            Arrays.fill(objArr, 0, i3, (Object) null);
-        } else {
-            Arrays.fill(objArr, i, i3, (Object) null);
-        }
-        this.c = i3;
-        this.d -= 20;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        int i2 = this.d;
-        if (i < 0 || i >= i2) {
-            lq3.d(c50.h(i, i2, "index: ", ", size: "));
-            return null;
-        }
-        return this.a[(this.c + i) % this.b];
-    }
-
-    @Override // z2, java.util.List, java.util.Collection, java.lang.Iterable
-    public final Iterator iterator() {
-        return new lq9(this);
-    }
-
-    @Override // z2, java.util.List, java.util.Collection
-    public final Object[] toArray(Object[] objArr) {
-        Object[] objArr2;
-        objArr.getClass();
-        int length = objArr.length;
-        int i = this.d;
-        if (length < i) {
-            objArr = Arrays.copyOf(objArr, i);
-        }
-        int i2 = this.d;
-        int i3 = this.c;
-        int i4 = 0;
-        int i5 = 0;
-        while (true) {
-            objArr2 = this.a;
-            if (i5 >= i2 || i3 >= this.b) {
-                break;
-            }
-            objArr[i5] = objArr2[i3];
-            i5++;
-            i3++;
-        }
-        while (i5 < i2) {
-            objArr[i5] = objArr2[i4];
-            i5++;
-            i4++;
-        }
-        if (i2 < objArr.length) {
-            objArr[i2] = null;
-        }
-        return objArr;
-    }
-
-    @Override // z2, java.util.List, java.util.Collection
-    public final Object[] toArray() {
-        return toArray(new Object[c()]);
+    @Override // vu7
+    public final mbg r2(View view, mbg mbgVar) {
+        wr5 g = mbgVar.a.g(647);
+        vq9 vq9Var = this.a;
+        vq9Var.U = g;
+        vq9Var.f.requestLayout();
+        return mbg.b;
     }
 }

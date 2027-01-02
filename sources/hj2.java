@@ -1,24 +1,23 @@
 // default package
 
+import android.content.Intent;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class hj2 extends e4 {
-    public static final Parcelable.Creator<hj2> CREATOR = new m41((byte) 9);
-    public final boolean a;
+    public static final Parcelable.Creator<hj2> CREATOR = new jig((byte) 1);
+    public final Intent a;
 
-    public hj2(boolean z) {
-        this.a = z;
+    public hj2(Intent intent) {
+        this.a = intent;
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = o8i.r(parcel, 20293);
-        o8i.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        o8i.s(parcel, r);
+        int r = c9i.r(parcel, 20293);
+        c9i.k(parcel, 1, this.a, i);
+        c9i.s(parcel, r);
     }
 }

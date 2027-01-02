@@ -3,22 +3,24 @@
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class iyc extends hyc {
-    @Override // hyc, org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-241);
-        this.flags = readInt32;
-        this.canceled = TLObject.hasFlag(readInt32, 1);
-        this.can_refulfill = TLObject.hasFlag(this.flags, 2);
-        this.missing_balance = TLObject.hasFlag(this.flags, 4);
-        this.id = inputSerializedData.readString(z);
-        this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.until_date = inputSerializedData.readInt32(z);
-        this.pricing = gyc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.chat_invite_hash = inputSerializedData.readString(z);
-        }
+public abstract class iyc extends TLObject {
+    public boolean bot_canceled;
+    public boolean can_refulfill;
+    public boolean canceled;
+    public String chat_invite_hash;
+    public int flags;
+    public String id;
+    public String invoice_slug;
+    public boolean missing_balance;
+    public ylc peer;
+    public scd photo;
+    public jyc pricing;
+    public String title;
+    public int until_date;
+
+    public static iyc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (iyc) TLObject.TLdeserialize("StarsSubscription", i != 779004698 ? i != 1401868056 ? null : new lyc() : new kyc(), inputSerializedData, i, z);
     }
 }

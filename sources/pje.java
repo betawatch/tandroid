@@ -1,37 +1,40 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class pje extends TLMethod {
-    public c2c call;
+    public long amount;
     private int flags;
-    public ArrayList<Integer> messages = new ArrayList<>();
-    public boolean report_spam;
+    public r2c peer;
+    public byte[] tmp_password;
+    public boolean ton;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return g8d.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new isd((byte) 25));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "phone.deleteGroupCallMessages";
+        return "payments.withdrawStarsRevenueToWallet";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-162573065);
-        int flag = TLObject.setFlag(this.flags, 1, this.report_spam);
+        outputSerializedData.writeInt32(1461184265);
+        int flag = TLObject.setFlag(this.flags, 1, this.ton);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        this.call.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.messages);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt64(this.amount);
+        }
+        outputSerializedData.writeByteArray(this.tmp_password);
     }
 }

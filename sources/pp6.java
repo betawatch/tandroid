@@ -1,175 +1,84 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class pp6 implements px6, ox6 {
-    public final k37 a;
-    public final long b;
-    public final oh2 c;
-    public li0 d;
-    public px6 e;
-    public ox6 f;
-    public long h = -9223372036854775807L;
-    public boolean n;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-    public pp6(k37 k37Var, oh2 oh2Var, long j) {
-        this.a = k37Var;
-        this.c = oh2Var;
-        this.b = j;
-    }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public abstract class pp6 {
+    public op6 A;
+    public CharSequence a;
+    public boolean b;
+    public String c;
+    public long d;
+    public TLRPC.Photo e;
+    public n57 f;
+    public String g;
+    public String h;
+    public String i;
+    public String j;
+    public String k;
+    public String l;
+    public long m;
+    public ArrayList n;
+    public xp6 o;
+    public ArrayList p;
+    public ArrayList q;
+    public ArrayList r;
+    public bmf s;
+    public long t;
+    public boolean u;
+    public boolean v;
+    public boolean w;
+    public int x;
+    public long y;
+    public Boolean z;
 
-    public final void a(k37 k37Var) {
-        long j = this.h;
-        if (j == -9223372036854775807L) {
-            j = this.b;
+    public abstract String a();
+
+    public final boolean b() {
+        ArrayList arrayList;
+        if (!this.b) {
+            return false;
         }
-        li0 li0Var = this.d;
-        li0Var.getClass();
-        px6 c = li0Var.c(k37Var, this.c, j);
-        this.e = c;
-        if (this.n) {
-            c.g();
+        bmf bmfVar = this.s;
+        if (bmfVar != null && (bmfVar.u || bmfVar.a > 0 || bmfVar.b > 0)) {
+            return true;
         }
-        if (this.f != null) {
-            this.e.q(this, j);
-        }
+        op6 op6Var = this.A;
+        return ((op6Var == null || op6Var.b()) && this.o == null && this.j == null && ((arrayList = this.p) == null || arrayList.isEmpty()) && this.g == null) ? false : true;
     }
 
-    @Override // px6
-    public final long b(long j) {
-        px6 px6Var = this.e;
-        if (px6Var != null) {
-            return px6Var.b(j);
-        }
-        return Long.MIN_VALUE;
+    public final boolean c() {
+        Boolean bool = this.z;
+        return bool == null ? yda.d1 : bool.booleanValue();
     }
 
-    @Override // bca
-    public final boolean d() {
-        px6 px6Var = this.e;
-        return px6Var != null && px6Var.d();
+    public boolean d() {
+        return (this instanceof vp6) && ((vp6) this).d();
     }
 
-    @Override // px6
-    public final long f(r84[] r84VarArr, boolean[] zArr, ax9[] ax9VarArr, boolean[] zArr2, long j) {
-        long j2 = this.h;
-        if (j2 != -9223372036854775807L && j == this.b) {
-            j = j2;
-        }
-        this.h = -9223372036854775807L;
-        px6 px6Var = this.e;
-        String str = pjf.a;
-        return px6Var.f(r84VarArr, zArr, ax9VarArr, zArr2, j);
-    }
-
-    @Override // px6
-    public final void g() {
-        this.n = true;
-        px6 px6Var = this.e;
-        if (px6Var != null) {
-            px6Var.g();
-        }
-    }
-
-    @Override // bca
-    public final long h() {
-        px6 px6Var = this.e;
-        String str = pjf.a;
-        return px6Var.h();
-    }
-
-    @Override // px6
-    public final long i(long j, b3a b3aVar) {
-        px6 px6Var = this.e;
-        String str = pjf.a;
-        return px6Var.i(j, b3aVar);
-    }
-
-    @Override // px6
-    public final void k() {
-        px6 px6Var = this.e;
-        if (px6Var != null) {
-            px6Var.k();
-            return;
-        }
-        li0 li0Var = this.d;
-        if (li0Var != null) {
-            li0Var.k();
-        }
-    }
-
-    @Override // px6
-    public final long l(long j) {
-        px6 px6Var = this.e;
-        String str = pjf.a;
-        return px6Var.l(j);
-    }
-
-    @Override // px6
-    public final void m(long j) {
-        px6 px6Var = this.e;
-        String str = pjf.a;
-        px6Var.m(j);
-    }
-
-    @Override // px6
-    public final long o() {
-        px6 px6Var = this.e;
-        String str = pjf.a;
-        return px6Var.o();
-    }
-
-    @Override // ox6
-    public final void p(px6 px6Var) {
-        ox6 ox6Var = this.f;
-        String str = pjf.a;
-        ox6Var.p(this);
-    }
-
-    @Override // px6
-    public final void q(ox6 ox6Var, long j) {
-        this.f = ox6Var;
-        px6 px6Var = this.e;
-        if (px6Var != null) {
-            long j2 = this.h;
-            if (j2 == -9223372036854775807L) {
-                j2 = this.b;
-            }
-            px6Var.q(this, j2);
-        }
-    }
-
-    @Override // aca
-    public final void r(bca bcaVar) {
-        ox6 ox6Var = this.f;
-        String str = pjf.a;
-        ox6Var.r(this);
-    }
-
-    @Override // px6
-    public final j8f s() {
-        px6 px6Var = this.e;
-        String str = pjf.a;
-        return px6Var.s();
-    }
-
-    @Override // bca
-    public final boolean u(ie6 ie6Var) {
-        px6 px6Var = this.e;
-        return px6Var != null && px6Var.u(ie6Var);
-    }
-
-    @Override // bca
-    public final long v() {
-        px6 px6Var = this.e;
-        String str = pjf.a;
-        return px6Var.v();
-    }
-
-    @Override // bca
-    public final void w(long j) {
-        px6 px6Var = this.e;
-        String str = pjf.a;
-        px6Var.w(j);
+    public void e() {
+        this.a = null;
+        this.g = null;
+        this.e = null;
+        this.f = null;
+        this.c = null;
+        this.i = null;
+        this.h = null;
+        this.j = null;
+        this.l = null;
+        this.k = null;
+        this.u = false;
+        this.v = false;
+        this.w = false;
+        this.x = 0;
+        this.p = null;
+        this.s = null;
+        this.n = null;
+        this.o = null;
+        this.r = null;
+        this.A = null;
+        this.z = null;
     }
 }

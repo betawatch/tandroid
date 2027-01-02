@@ -1,40 +1,29 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class u6e extends TLMethod {
-    public String path;
+    public vpb id;
 
-    /* JADX WARN: Multi-variable type inference failed */
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        ujd ujdVar;
-        if (i == 1722786150) {
-            ujdVar = new ujd();
-        } else if (i != 1783556146) {
-            ujdVar = null;
-        } else {
-            tjd tjdVar = new tjd();
-            tjdVar.entities = new ArrayList<>();
-            ujdVar = tjdVar;
-        }
-        return (sjd) TLObject.TLdeserialize("help.DeepLinkInfo", ujdVar, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new isd((byte) 25));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "help.getDeepLinkInfo";
+        return "help.acceptTermsOfService";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1072547679);
-        outputSerializedData.writeString(this.path);
+        outputSerializedData.writeInt32(-294455398);
+        this.id.serializeToStream(outputSerializedData);
     }
 }

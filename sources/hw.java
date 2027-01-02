@@ -11,24 +11,24 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class hw extends HorizontalScrollView implements tue, ix {
-    public final gm5 a;
+public final class hw extends HorizontalScrollView implements xue, ix {
+    public final ik5 a;
     public final FrameLayout b;
     public final ImageView c;
     public int d;
 
-    public hw(Activity activity, gm5 gm5Var) {
+    public hw(Activity activity, ik5 ik5Var) {
         super(activity);
-        this.a = gm5Var;
+        this.a = ik5Var;
         FrameLayout frameLayout = new FrameLayout(activity);
         this.b = frameLayout;
-        addView(frameLayout, g2i.c(-2.0f, -2));
+        addView(frameLayout, f2i.c(-2.0f, -2));
         ImageView imageView = new ImageView(activity);
         this.c = imageView;
         imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        frameLayout.addView(imageView, g2i.c(-2.0f, -2));
+        frameLayout.addView(imageView, f2i.c(-2.0f, -2));
         updateColors();
     }
 
@@ -71,34 +71,34 @@ public final class hw extends HorizontalScrollView implements tue, ix {
         super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 
-    public void setBlock(flc flcVar) {
-        g36 a;
+    public void setBlock(xjc xjcVar) {
+        c16 a;
         ImageView imageView = this.c;
         imageView.setImageBitmap(null);
-        gm5 gm5Var = this.a;
-        gm5Var.getClass();
+        ik5 ik5Var = this.a;
+        ik5Var.getClass();
         int M = pm.M(18.0f);
-        gm5Var.getClass();
+        ik5Var.getClass();
         imageView.setPadding(M, 0, pm.M(18.0f), 0);
         imageView.setLayoutParams(new FrameLayout.LayoutParams(0, 0));
-        gm5Var.getClass();
+        ik5Var.getClass();
         this.d = pm.M(36.0f);
-        if (flcVar == null || (a = g36.a(flcVar.source, pm.M(20.0f), false)) == null) {
+        if (xjcVar == null || (a = c16.a(xjcVar.source, pm.M(20.0f), false)) == null) {
             return;
         }
         imageView.setImageBitmap(a.a);
-        int D = qp8.D(gm5Var, 36.0f, a.b);
+        int D = qm8.D(ik5Var, 36.0f, a.b);
         this.d = D;
         imageView.setLayoutParams(new FrameLayout.LayoutParams(D, a.c));
     }
 
-    @Override // tue
+    @Override // xue
     public final void updateColors() {
         ((l) this.a).getClass();
-        this.c.setColorFilter(new PorterDuffColorFilter(ave.t0(ave.A6), PorterDuff.Mode.SRC_IN));
+        this.c.setColorFilter(new PorterDuffColorFilter(eve.t0(eve.A6), PorterDuff.Mode.SRC_IN));
     }
 
-    @Override // tue
+    @Override // xue
     public final void addColorKeys(HashSet hashSet) {
     }
 }

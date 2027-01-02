@@ -1,29 +1,7 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class e15 extends zef {
-    public static final /* synthetic */ int b = 0;
-
-    static {
-        zef.h(new e15());
-    }
-
-    @Override // zef
-    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
-        b7a b7aVar = (b7a) view;
-        iqb iqbVar = (iqb) affVar.H;
-        b7aVar.h(iqbVar.participants_count, iqbVar);
-        b7aVar.setDivider(z);
-    }
-
-    @Override // zef
-    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
-        b7a b7aVar = new b7a(context, false, false, wueVar, false);
-        b7aVar.setCellBackgroundVisible(false);
-        return b7aVar;
-    }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class e15 {
+    public final /* synthetic */ n15 a;
 }

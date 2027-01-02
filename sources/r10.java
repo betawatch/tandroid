@@ -1,69 +1,35 @@
 // default package
 
-import android.media.AudioManager;
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
+import android.content.Context;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class r10 implements AudioManager.OnAudioFocusChangeListener {
+public final /* synthetic */ class r10 implements fdb {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ Context b;
 
-    public /* synthetic */ r10(Object obj, byte b) {
+    public /* synthetic */ r10(Context context, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = context;
     }
 
-    @Override // android.media.AudioManager.OnAudioFocusChangeListener
-    public final void onAudioFocusChange(int i) {
-        i10 i10Var;
+    @Override // fdb
+    public final Object get() {
         byte b = this.a;
-        Object obj = this.b;
+        Context context = this.b;
         switch (b) {
             case 0:
-                t10 t10Var = (t10) obj;
-                t10Var.getClass();
-                if (i != -3 && i != -2) {
-                    if (i == -1) {
-                        o84 o84Var = t10Var.c;
-                        if (o84Var != null) {
-                            o84Var.h.b(33, -1, 0).b();
-                        }
-                        t10Var.a();
-                        t10Var.b(1);
-                        break;
-                    } else if (i == 1) {
-                        t10Var.b(2);
-                        o84 o84Var2 = t10Var.c;
-                        if (o84Var2 != null) {
-                            o84Var2.h.b(33, 1, 0).b();
-                            break;
-                        }
-                    } else {
-                        qp8.q(i, "Unknown focus change type: ", "AudioFocusManager");
-                        break;
-                    }
-                } else if (i != -2 && ((i10Var = t10Var.d) == null || i10Var.a != 1)) {
-                    t10Var.b(4);
-                    break;
-                } else {
-                    o84 o84Var3 = t10Var.c;
-                    if (o84Var3 != null) {
-                        o84Var3.h.b(33, 0, 0).b();
-                    }
-                    t10Var.b(3);
-                    break;
-                }
-                break;
+                return e20.e(context);
+            case 1:
+                return new gc3(context, new bb3());
+            case 2:
+                return new mc3(context);
+            case 3:
+                return new gc3(context, new bb3());
+            case 4:
+                return new md3(context);
             default:
-                MediaController mediaController = (MediaController) obj;
-                ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                if (i != 1) {
-                    mediaController.Z = false;
-                    break;
-                }
-                break;
+                return aa3.d(context);
         }
     }
 }

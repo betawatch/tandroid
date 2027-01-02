@@ -1,57 +1,34 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class btc extends atc {
-    public svb draft;
-    private int flags;
-    public boolean nopaid_messages_exception;
-    public boolean unread_mark;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "monoForumDialog";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.unread_mark = TLObject.hasFlag(readInt32, 8);
-        this.nopaid_messages_exception = TLObject.hasFlag(this.flags, 16);
-        this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.top_message = inputSerializedData.readInt32(z);
-        this.read_inbox_max_id = inputSerializedData.readInt32(z);
-        this.read_outbox_max_id = inputSerializedData.readInt32(z);
-        this.unread_count = inputSerializedData.readInt32(z);
-        this.unread_reactions_count = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.draft = svb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1681948327);
-        int flag = TLObject.setFlag(this.flags, 8, this.unread_mark);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 16, this.nopaid_messages_exception);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 2, this.draft != null);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.top_message);
-        outputSerializedData.writeInt32(this.read_inbox_max_id);
-        outputSerializedData.writeInt32(this.read_outbox_max_id);
-        outputSerializedData.writeInt32(this.unread_count);
-        outputSerializedData.writeInt32(this.unread_reactions_count);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.draft.serializeToStream(outputSerializedData);
-        }
-    }
+public abstract class btc extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public int can_craft_at;
+    public int can_export_at;
+    public int can_resell_at;
+    public int can_transfer_at;
+    public boolean can_upgrade;
+    public ArrayList<Integer> collection_id = new ArrayList<>();
+    public long convert_stars;
+    public int date;
+    public long drop_original_details_stars;
+    public int flags;
+    public ylc from_id;
+    public cwc gift;
+    public int gift_num;
+    public h1d message;
+    public int msg_id;
+    public boolean name_hidden;
+    public boolean pinned_to_top;
+    public String prepaid_upgrade_hash;
+    public boolean refunded;
+    public long saved_id;
+    public long transfer_stars;
+    public boolean unsaved;
+    public boolean upgrade_separate;
+    public long upgrade_stars;
 }

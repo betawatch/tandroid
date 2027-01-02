@@ -1,72 +1,36 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Map;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class rp2 extends o3 {
-    public final Object b;
-    public int c;
-    public final /* synthetic */ sp2 d;
+public final /* synthetic */ class rp2 implements ls4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public rp2(sp2 sp2Var, int i) {
-        super((byte) 0);
-        this.d = sp2Var;
-        Object obj = sp2.x;
-        this.b = sp2Var.g(i);
-        this.c = i;
+    public /* synthetic */ rp2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a() {
-        int i = this.c;
+    @Override // ls4
+    public final Object invoke() {
+        byte b = this.a;
         Object obj = this.b;
-        sp2 sp2Var = this.d;
-        if (i == -1 || i >= sp2Var.size() || !Objects.equals(obj, sp2Var.g(this.c))) {
-            Object obj2 = sp2.x;
-            this.c = sp2Var.f(obj);
+        switch (b) {
+            case 0:
+                ((aq2) obj).reportFullyDrawn();
+                return null;
+            case 1:
+                ((zj4) obj).a.await();
+                return egf.a;
+            default:
+                ((dkf) obj).getClass();
+                UUID randomUUID = UUID.randomUUID();
+                randomUUID.getClass();
+                String uuid = randomUUID.toString();
+                uuid.getClass();
+                return uuid;
         }
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        sp2 sp2Var = this.d;
-        Map d = sp2Var.d();
-        if (d != null) {
-            return d.get(this.b);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            return null;
-        }
-        return sp2Var.l(i);
-    }
-
-    @Override // o3, java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        sp2 sp2Var = this.d;
-        Map d = sp2Var.d();
-        Object obj2 = this.b;
-        if (d != null) {
-            return d.put(obj2, obj);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            sp2Var.put(obj2, obj);
-            return null;
-        }
-        Object l = sp2Var.l(i);
-        int i2 = this.c;
-        Object[] objArr = sp2Var.e;
-        Objects.requireNonNull(objArr);
-        objArr[i2] = obj;
-        return l;
     }
 }

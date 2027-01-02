@@ -1,199 +1,186 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.net.Uri;
-import android.os.AsyncTask;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
 import android.os.SystemClock;
-import android.support.v4.media.MediaDescriptionCompat;
-import android.util.Log;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.io.BufferedInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.net.URL;
-import java.net.URLConnection;
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class my6 extends AsyncTask {
-    public final Bitmap a;
-    public final Uri b;
-    public int c;
-    public long d;
-    public final /* synthetic */ qy6 e;
+public final class my6 extends Binder implements yl5 {
+    public static final /* synthetic */ int b = 0;
+    public final WeakReference a;
 
-    public my6(qy6 qy6Var) {
-        this.e = qy6Var;
-        MediaDescriptionCompat mediaDescriptionCompat = qy6Var.p0;
-        Bitmap bitmap = mediaDescriptionCompat == null ? null : mediaDescriptionCompat.e;
-        if (bitmap != null && bitmap.isRecycled()) {
-            Log.w("MediaRouteCtrlDialog", "Can't fetch the given art bitmap because it's already recycled.");
-            bitmap = null;
-        }
-        this.a = bitmap;
-        MediaDescriptionCompat mediaDescriptionCompat2 = qy6Var.p0;
-        this.b = mediaDescriptionCompat2 != null ? mediaDescriptionCompat2.f : null;
+    public my6(ny6 ny6Var) {
+        attachInterface(this, "android.support.v4.media.session.IMediaSession");
+        this.a = new WeakReference(ny6Var);
     }
 
-    public final BufferedInputStream a(Uri uri) {
-        InputStream openInputStream;
-        String lowerCase = uri.getScheme().toLowerCase();
-        if ("android.resource".equals(lowerCase) || "content".equals(lowerCase) || "file".equals(lowerCase)) {
-            openInputStream = this.e.s.getContentResolver().openInputStream(uri);
-        } else {
-            URLConnection openConnection = new URL(uri.toString()).openConnection();
-            short s = qy6.J0;
-            openConnection.setConnectTimeout(s);
-            openConnection.setReadTimeout(s);
-            openInputStream = openConnection.getInputStream();
-        }
-        if (openInputStream == null) {
-            return null;
-        }
-        return new BufferedInputStream(openInputStream);
-    }
-
-    /* JADX WARN: Not initialized variable reg: 5, insn: 0x00a6: MOVE (r3 I:??[OBJECT, ARRAY]) = (r5 I:??[OBJECT, ARRAY]) (LINE:167), block:B:61:0x00a6 */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x00ed  */
-    @Override // android.os.AsyncTask
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object doInBackground(Object[] objArr) {
-        InputStream inputStream;
-        BufferedInputStream bufferedInputStream;
-        InputStream inputStream2 = null;
-        Bitmap bitmap = this.a;
-        if (bitmap == null) {
-            Uri uri = this.b;
-            try {
-                if (uri != null) {
-                    try {
-                        bufferedInputStream = a(uri);
-                        try {
-                            try {
-                                if (bufferedInputStream == null) {
-                                    Log.w("MediaRouteCtrlDialog", "Unable to open: " + uri);
-                                    if (bufferedInputStream == null) {
-                                        return null;
-                                    }
-                                } else {
-                                    BitmapFactory.Options options = new BitmapFactory.Options();
-                                    options.inJustDecodeBounds = true;
-                                    BitmapFactory.decodeStream(bufferedInputStream, null, options);
-                                    if (options.outWidth != 0 && options.outHeight != 0) {
-                                        try {
-                                            bufferedInputStream.reset();
-                                        } catch (IOException unused) {
-                                            bufferedInputStream.close();
-                                            bufferedInputStream = a(uri);
-                                            if (bufferedInputStream == null) {
-                                                Log.w("MediaRouteCtrlDialog", "Unable to open: " + uri);
-                                                if (bufferedInputStream == null) {
-                                                    return null;
-                                                }
-                                            }
-                                        }
-                                        options.inJustDecodeBounds = false;
-                                        options.inSampleSize = Math.max(1, Integer.highestOneBit(options.outHeight / this.e.k(options.outWidth, options.outHeight)));
-                                        if (!isCancelled()) {
-                                            bitmap = BitmapFactory.decodeStream(bufferedInputStream, null, options);
-                                            try {
-                                                bufferedInputStream.close();
-                                            } catch (IOException unused2) {
-                                            }
-                                        }
-                                        bufferedInputStream.close();
-                                        return null;
-                                    }
-                                }
-                                bufferedInputStream.close();
-                                return null;
-                            } catch (IOException e) {
-                                e = e;
-                                Log.w("MediaRouteCtrlDialog", "Unable to open: " + uri, e);
-                                if (bufferedInputStream != null) {
-                                    try {
-                                        bufferedInputStream.close();
-                                    } catch (IOException unused3) {
-                                    }
-                                }
-                                bitmap = null;
-                                if (bitmap == null) {
-                                }
-                                if (bitmap != null) {
-                                    x38 x38Var = new x38(bitmap);
-                                    x38Var.b = (byte) 1;
-                                    ArrayList arrayList = (ArrayList) x38Var.a().a;
-                                    this.c = DesugarCollections.unmodifiableList(arrayList).isEmpty() ? 0 : ((y38) DesugarCollections.unmodifiableList(arrayList).get(0)).d;
-                                }
-                                return bitmap;
-                            }
-                        } catch (IOException unused4) {
-                            return null;
-                        }
-                    } catch (IOException e2) {
-                        e = e2;
-                        bufferedInputStream = null;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (inputStream2 != null) {
-                            try {
-                                inputStream2.close();
-                            } catch (IOException unused5) {
-                            }
-                        }
-                        throw th;
-                    }
-                }
-                bitmap = null;
-            } catch (Throwable th2) {
-                th = th2;
-                inputStream2 = inputStream;
-            }
-        }
-        if (bitmap == null && bitmap.isRecycled()) {
-            Log.w("MediaRouteCtrlDialog", "Can't use recycled bitmap: " + bitmap);
-            return null;
-        }
-        if (bitmap != null && bitmap.getWidth() < bitmap.getHeight()) {
-            x38 x38Var2 = new x38(bitmap);
-            x38Var2.b = (byte) 1;
-            ArrayList arrayList2 = (ArrayList) x38Var2.a().a;
-            this.c = DesugarCollections.unmodifiableList(arrayList2).isEmpty() ? 0 : ((y38) DesugarCollections.unmodifiableList(arrayList2).get(0)).d;
-        }
-        return bitmap;
-    }
-
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        qy6 qy6Var = this.e;
-        qy6Var.q0 = null;
-        Bitmap bitmap2 = qy6Var.r0;
-        Bitmap bitmap3 = this.a;
-        boolean equals = Objects.equals(bitmap2, bitmap3);
-        Uri uri = this.b;
-        if (equals && Objects.equals(qy6Var.s0, uri)) {
+    public final void a(ul5 ul5Var) {
+        ny6 ny6Var = (ny6) this.a.get();
+        if (ny6Var == null || ul5Var == null) {
             return;
         }
-        qy6Var.r0 = bitmap3;
-        qy6Var.u0 = bitmap;
-        qy6Var.s0 = uri;
-        qy6Var.v0 = this.c;
-        qy6Var.t0 = true;
-        qy6Var.q(SystemClock.uptimeMillis() - this.d > 120);
+        ny6Var.f.register(ul5Var, new zz6("android.media.session.MediaController", Binder.getCallingPid(), Binder.getCallingUid()));
+        synchronized (ny6Var.d) {
+        }
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPreExecute() {
-        this.d = SystemClock.uptimeMillis();
-        qy6 qy6Var = this.e;
-        qy6Var.t0 = false;
-        qy6Var.u0 = null;
-        qy6Var.v0 = 0;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r5v8, types: [ul5] */
+    @Override // android.os.Binder
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        int i3;
+        Bundle bundle;
+        ul5 ul5Var = null;
+        r5 = null;
+        Bundle bundle2 = null;
+        hi8 hi8Var = null;
+        sl5 sl5Var = null;
+        if (i == 3) {
+            parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
+            IBinder readStrongBinder = parcel.readStrongBinder();
+            if (readStrongBinder != null) {
+                IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("android.support.v4.media.session.IMediaControllerCallback");
+                if (queryLocalInterface == null || !(queryLocalInterface instanceof ul5)) {
+                    sl5 sl5Var2 = new sl5();
+                    sl5Var2.a = readStrongBinder;
+                    ul5Var = sl5Var2;
+                } else {
+                    ul5Var = (ul5) queryLocalInterface;
+                }
+            }
+            a(ul5Var);
+            parcel2.getClass();
+            parcel2.writeNoException();
+            return true;
+        }
+        if (i == 4) {
+            parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
+            IBinder readStrongBinder2 = parcel.readStrongBinder();
+            if (readStrongBinder2 != null) {
+                IInterface queryLocalInterface2 = readStrongBinder2.queryLocalInterface("android.support.v4.media.session.IMediaControllerCallback");
+                if (queryLocalInterface2 == null || !(queryLocalInterface2 instanceof ul5)) {
+                    sl5 sl5Var3 = new sl5();
+                    sl5Var3.a = readStrongBinder2;
+                    sl5Var = sl5Var3;
+                } else {
+                    sl5Var = (ul5) queryLocalInterface2;
+                }
+            }
+            ny6 ny6Var = (ny6) this.a.get();
+            if (ny6Var != null && sl5Var != null) {
+                ny6Var.f.unregister(sl5Var);
+                Binder.getCallingPid();
+                Binder.getCallingUid();
+                synchronized (ny6Var.d) {
+                }
+            }
+            parcel2.getClass();
+            parcel2.writeNoException();
+            return true;
+        }
+        if (i == 28) {
+            parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
+            ny6 ny6Var2 = (ny6) this.a.get();
+            if (ny6Var2 != null) {
+                hi8Var = ny6Var2.g;
+                zu6 zu6Var = ny6Var2.i;
+                if (hi8Var != null) {
+                    float f = hi8Var.d;
+                    long j = hi8Var.n;
+                    int i4 = hi8Var.a;
+                    long j2 = hi8Var.b;
+                    long j3 = -1;
+                    if (j2 != -1 && ((i4 == 3 || i4 == 4 || i4 == 5) && j > 0)) {
+                        long elapsedRealtime = SystemClock.elapsedRealtime();
+                        long j4 = ((long) (f * (elapsedRealtime - j))) + j2;
+                        if (zu6Var != null) {
+                            Bundle bundle3 = zu6Var.a;
+                            if (bundle3.containsKey("android.media.metadata.DURATION")) {
+                                j3 = bundle3.getLong("android.media.metadata.DURATION", 0L);
+                            }
+                        }
+                        long j5 = (j3 < 0 || j4 <= j3) ? j4 < 0 ? 0L : j4 : j3;
+                        ArrayList arrayList = new ArrayList();
+                        long j6 = hi8Var.c;
+                        long j7 = hi8Var.e;
+                        int i5 = hi8Var.f;
+                        CharSequence charSequence = hi8Var.h;
+                        List list = hi8Var.r;
+                        if (list != null) {
+                            arrayList.addAll(list);
+                        }
+                        hi8Var = new hi8(hi8Var.a, j5, j6, hi8Var.d, j7, i5, charSequence, elapsedRealtime, arrayList, hi8Var.s, hi8Var.w);
+                    }
+                }
+            }
+            parcel2.getClass();
+            parcel2.writeNoException();
+            if (hi8Var == null) {
+                parcel2.writeInt(0);
+                return true;
+            }
+            parcel2.writeInt(1);
+            hi8Var.writeToParcel(parcel2, 1);
+            return true;
+        }
+        if (i == 37) {
+            parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
+            ny6 ny6Var3 = (ny6) this.a.get();
+            i3 = ny6Var3 != null ? ny6Var3.j : -1;
+            parcel2.getClass();
+            parcel2.writeNoException();
+            parcel2.writeInt(i3);
+            return true;
+        }
+        if (i == 45) {
+            parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
+            parcel2.getClass();
+            parcel2.writeNoException();
+            parcel2.writeInt(0);
+            return true;
+        }
+        if (i == 47) {
+            parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
+            ny6 ny6Var4 = (ny6) this.a.get();
+            i3 = ny6Var4 != null ? ny6Var4.k : -1;
+            parcel2.getClass();
+            parcel2.writeNoException();
+            parcel2.writeInt(i3);
+            return true;
+        }
+        if (i != 50) {
+            if (i != 1598968902) {
+                return super.onTransact(i, parcel, parcel2, i2);
+            }
+            parcel2.getClass();
+            parcel2.writeString("android.support.v4.media.session.IMediaSession");
+            return true;
+        }
+        parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
+        ny6 ny6Var5 = (ny6) this.a.get();
+        if (ny6Var5 != null && (bundle = ny6Var5.e) != null) {
+            bundle2 = new Bundle(bundle);
+        }
+        parcel2.getClass();
+        parcel2.writeNoException();
+        if (bundle2 == null) {
+            parcel2.writeInt(0);
+            return true;
+        }
+        parcel2.writeInt(1);
+        bundle2.writeToParcel(parcel2, 1);
+        return true;
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this;
     }
 }

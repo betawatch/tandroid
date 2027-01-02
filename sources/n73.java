@@ -1,43 +1,26 @@
 // default package
 
-import org.telegram.ui.DataSettingsActivity;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class n73 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ DataSettingsActivity b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class n73 extends jw2 {
+    public w73 a;
+    public int b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ w73 d;
+    public int e;
 
-    public /* synthetic */ n73(DataSettingsActivity dataSettingsActivity, byte b) {
-        this.a = b;
-        this.b = dataSettingsActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public n73(w73 w73Var, jw2 jw2Var) {
+        super(jw2Var);
+        this.d = w73Var;
     }
 
-    /* JADX WARN: Type inference failed for: r9v3, types: [boolean] */
-    @Override // java.lang.Runnable
-    public final void run() {
-        ?? r9;
-        byte b = this.a;
-        DataSettingsActivity dataSettingsActivity = this.b;
-        byte b2 = 1;
-        switch (b) {
-            case 0:
-                dataSettingsActivity.getMediaDataController().H(true);
-                break;
-            case 1:
-                dataSettingsActivity.a0 = true;
-                if (dataSettingsActivity.a != null && (r9 = dataSettingsActivity.s) >= 0) {
-                    dataSettingsActivity.z0(r9 == true ? 1 : 0);
-                    break;
-                }
-                break;
-            default:
-                h81.n0 = null;
-                DataSettingsActivity dataSettingsActivity2 = this.b;
-                n73 n73Var = new n73(dataSettingsActivity2, b2);
-                pm.i3(n73Var, 100L);
-                h81.k0(new qbf((Object) dataSettingsActivity2, (Object) n73Var, System.currentTimeMillis(), (byte) 1));
-                break;
-        }
+    @Override // hh0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.f(this);
     }
 }

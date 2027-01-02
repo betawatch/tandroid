@@ -4,45 +4,27 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public class f3c extends v2c {
-    public w4c id;
+public final class f3c extends TLObject {
+    public long access_hash;
+    public long id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "inputMediaPhoto";
+        return "inputPhoneCall";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.spoiler = TLObject.hasFlag(readInt32, 2);
-        this.live_photo = TLObject.hasFlag(this.flags, 4);
-        this.id = w4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.ttl_seconds = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.video = c1c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-475053004);
-        int flag = TLObject.setFlag(this.flags, 2, this.spoiler);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 4, this.video != null);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        this.id.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.ttl_seconds);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.video.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(506920429);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt64(this.access_hash);
     }
 }

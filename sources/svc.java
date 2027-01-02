@@ -1,21 +1,26 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class svc extends TLObject {
-    public static svc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        svc svcVar;
-        if (i != -1427448608) {
-            svcVar = i != 2050977279 ? null : new uvc();
-        } else {
-            tvc tvcVar = new tvc();
-            tvcVar.backdrops = new ArrayList<>();
-            svcVar = tvcVar;
-        }
-        return (svc) TLObject.TLdeserialize("ShareThemeBackdrops", svcVar, inputSerializedData, i, z);
+public final class svc extends nvc {
+    public i4c stargift;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "inputShareThemeGift";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.stargift = i4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1069099867);
+        this.stargift.serializeToStream(outputSerializedData);
     }
 }

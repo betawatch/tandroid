@@ -1,70 +1,25 @@
 // default package
 
-import android.app.Dialog;
 import android.content.Context;
-import android.content.res.Configuration;
 import android.os.Bundle;
-import org.telegram.messenger.beta.R;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public class gy6 extends nh3 {
-    public boolean E0 = false;
-    public rq F0;
-    public rz6 G0;
+public final class gy6 {
+    public static final Object c = new Object();
+    public static final HashMap d = new HashMap();
+    public final gz6 a;
+    public cy6 b;
 
-    public gy6() {
-        this.u0 = true;
-        Dialog dialog = this.z0;
-        if (dialog != null) {
-            dialog.setCancelable(true);
-        }
-    }
-
-    @Override // nh3
-    public final Dialog P() {
-        if (this.E0) {
-            az6 az6Var = new az6(n());
-            this.F0 = az6Var;
-            Q();
-            az6Var.f(this.G0);
-        } else {
-            fy6 fy6Var = new fy6(n());
-            this.F0 = fy6Var;
-            Q();
-            fy6Var.h(this.G0);
-        }
-        return this.F0;
-    }
-
-    public final void Q() {
-        rz6 rz6Var = this.G0;
-        if (rz6Var == null) {
-            Bundle bundle = this.f;
-            if (bundle != null) {
-                rz6Var = rz6.b(bundle.getBundle("selector"));
-                this.G0 = rz6Var;
+    public gy6(Context context, String str, ti8 ti8Var, da9 da9Var, da9 da9Var2, da9 da9Var3, qh7 qh7Var, Bundle bundle, Bundle bundle2, ll0 ll0Var) {
+        synchronized (c) {
+            HashMap hashMap = d;
+            if (hashMap.containsKey(str)) {
+                throw new IllegalStateException("Session ID must be unique. ID=".concat(str));
             }
-            if (rz6Var == null) {
-                this.G0 = rz6.c;
-            }
+            hashMap.put(str, this);
         }
-    }
-
-    @Override // mr4, android.content.ComponentCallbacks
-    public final void onConfigurationChanged(Configuration configuration) {
-        this.Y = true;
-        rq rqVar = this.F0;
-        if (rqVar == null) {
-            return;
-        }
-        if (!this.E0) {
-            fy6 fy6Var = (fy6) rqVar;
-            fy6Var.getWindow().setLayout(u3i.a(fy6Var.getContext()), -2);
-        } else {
-            az6 az6Var = (az6) rqVar;
-            Context context = az6Var.n;
-            az6Var.getWindow().setLayout(!context.getResources().getBoolean(R.bool.is_tablet) ? -1 : u3i.a(context), context.getResources().getBoolean(R.bool.is_tablet) ? -2 : -1);
-        }
+        this.a = new gz6(this, context, str, ti8Var, da9Var, da9Var2, da9Var3, qh7Var, bundle, bundle2, ll0Var);
     }
 }

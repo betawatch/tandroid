@@ -4,27 +4,34 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class nzc extends TLObject {
-    public double part;
-    public double total;
+    public static final /* synthetic */ int a = 0;
+    public int banned;
+    public int deleted;
+    public int kicked;
+    public long user_id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "statsPercentValue";
+        return "statsGroupTopAdmin";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.part = inputSerializedData.readDouble(z);
-        this.total = inputSerializedData.readDouble(z);
+        this.user_id = inputSerializedData.readInt64(z);
+        this.deleted = inputSerializedData.readInt32(z);
+        this.kicked = inputSerializedData.readInt32(z);
+        this.banned = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-875679776);
-        outputSerializedData.writeDouble(this.part);
-        outputSerializedData.writeDouble(this.total);
+        outputSerializedData.writeInt32(-682079097);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeInt32(this.deleted);
+        outputSerializedData.writeInt32(this.kicked);
+        outputSerializedData.writeInt32(this.banned);
     }
 }

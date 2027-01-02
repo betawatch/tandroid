@@ -1,112 +1,104 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.List;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class do0 extends na {
-    public CharSequence c;
-    public h4c d;
-    public iqb e;
-    public Object f;
-    public boolean g;
-    public long h;
-    public int i;
-    public int j;
-    public List k;
-    public byte l;
-    public TLObject m;
+public final class do0 extends View {
+    public final wo a;
+    public float b;
+    public ValueAnimator c;
+    public int d;
+    public final Paint e;
 
-    public static do0 b(int i, iqb iqbVar, boolean z) {
-        do0 do0Var = new do0(9, false);
-        do0Var.e = iqbVar;
-        do0Var.d = null;
-        do0Var.g = z;
-        do0Var.i = i;
-        return do0Var;
+    public do0(Context context) {
+        super(context);
+        this.b = 1.0f;
+        wo woVar = new wo(false, false, true);
+        this.a = woVar;
+        woVar.n(0.3f, 250L, q33.h);
+        woVar.setCallback(this);
+        woVar.w(pm.M(11.5f));
+        woVar.x(pm.o());
+        woVar.u(-1);
+        woVar.t("", true, true);
+        woVar.b = 17;
+        Paint paint = new Paint(1);
+        this.e = paint;
+        paint.setColor(-6915073);
+        setVisibility(8);
     }
 
-    public static do0 c(CharSequence charSequence, boolean z) {
-        do0 do0Var = new do0(7, false);
-        do0Var.c = charSequence;
-        do0Var.g = z;
-        return do0Var;
-    }
-
-    public static do0 d(byc bycVar, int i, long j, boolean z, boolean z2) {
-        do0 do0Var = new do0(17, z);
-        do0Var.i = i;
-        do0Var.h = j;
-        do0Var.m = bycVar;
-        do0Var.g = z2;
-        return do0Var;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public static do0 e(int i, int i2, ArrayList arrayList, boolean z) {
-        do0 do0Var = new do0(11, i2 == i);
-        do0Var.l = i;
-        do0Var.g = z;
-        do0Var.f = arrayList;
-        return do0Var;
-    }
-
-    public static do0 f(String str) {
-        do0 do0Var = new do0(6, false);
-        do0Var.c = str;
-        return do0Var;
-    }
-
-    public static boolean g(List list, List list2) {
-        if (list != null) {
-            if (list2 == null || list.size() != list2.size()) {
-                return false;
-            }
-            for (int i = 0; i < list.size(); i++) {
-                if (((Integer) list.get(i)).intValue() != ((Integer) list2.get(i)).intValue()) {
-                    return false;
+    public final void a(int i, boolean z) {
+        if (!cp0.k()) {
+            i = 0;
+        }
+        if (i > 0) {
+            setVisibility(0);
+        }
+        wo woVar = this.a;
+        if (z) {
+            woVar.a();
+            if (i != this.d && i > 0) {
+                ValueAnimator valueAnimator = this.c;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    this.c = null;
                 }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                this.c = ofFloat;
+                ofFloat.addUpdateListener(new f0(this, (byte) 17));
+                this.c.addListener(new g0(this, (byte) 23));
+                b50.p(2.0f, this.c);
+                this.c.setDuration(200L);
+                this.c.start();
             }
-            return true;
         }
-        if (list2 == null) {
-            return true;
+        this.d = i;
+        int length = woVar.i.length();
+        woVar.t("x" + i, z, true);
+        int length2 = woVar.i.length();
+        invalidate();
+        if (length != length2) {
+            requestLayout();
         }
-        return false;
     }
 
-    @Override // na
-    public final boolean a(na naVar) {
-        do0 do0Var;
-        int i;
-        int i2;
-        if (this == naVar) {
-            return true;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        canvas.translate(pm.M(3.0f), pm.M(3.0f));
+        Rect rect = pm.Q;
+        int M = pm.M(8.0f);
+        wo woVar = this.a;
+        rect.set(0, 0, M + ((int) woVar.c()), pm.M(20.0f));
+        RectF rectF = pm.P;
+        rectF.set(rect);
+        if (this.b != 1.0f) {
+            canvas.save();
+            float f = this.b;
+            canvas.scale(f, f, rect.centerX(), rect.centerY());
         }
-        if (do0.class == naVar.getClass() && (i = (do0Var = (do0) naVar).a) == (i2 = this.a)) {
-            return i2 == 0 ? this.g == do0Var.g : i == 17 ? this.i == do0Var.i && this.h == do0Var.h && this.m == do0Var.m && this.g == do0Var.g && this.b == do0Var.b : i2 == 5 ? this.i == do0Var.i && g(this.k, do0Var.k) : i2 == 13 && this.i == do0Var.i && TextUtils.equals(this.c, do0Var.c);
+        canvas.drawRoundRect(rectF, pm.M(10.0f), pm.M(10.0f), this.e);
+        rect.set(0, 0, (int) rectF.width(), pm.M(19.0f));
+        woVar.setBounds(rect);
+        woVar.draw(canvas);
+        if (this.b != 1.0f) {
+            canvas.restore();
         }
-        return false;
+        canvas.restore();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || do0.class != obj.getClass()) {
-            return false;
-        }
-        do0 do0Var = (do0) obj;
-        int i = this.a;
-        if (i != do0Var.a) {
-            return false;
-        }
-        if (i != 0) {
-            return i == 17 ? this.i == do0Var.i && this.m == do0Var.m : i == 5 ? g(this.k, do0Var.k) : i == 13 ? TextUtils.equals(this.c, do0Var.c) : this.e == do0Var.e && this.f == do0Var.f && this.d == do0Var.d && this.m == do0Var.m && this.g == do0Var.g && this.i == do0Var.i && this.j == do0Var.j && this.h == do0Var.h && this.l == do0Var.l && TextUtils.equals(this.c, do0Var.c);
-        }
-        return true;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (this.a.e() + pm.M(15.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(26.0f), TLObject.FLAG_30));
     }
 }

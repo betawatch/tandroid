@@ -15,7 +15,7 @@ import java.util.Map;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
 public final class tj implements TextWatcher {
     public final /* synthetic */ byte a;
@@ -23,9 +23,9 @@ public final class tj implements TextWatcher {
     public boolean c;
     public Object d;
 
-    public tj(zv3 zv3Var, int i, boolean z) {
+    public tj(qu3 qu3Var, int i, boolean z) {
         this.a = (byte) 2;
-        this.d = zv3Var;
+        this.d = qu3Var;
         this.b = i;
         this.c = z;
     }
@@ -53,48 +53,48 @@ public final class tj implements TextWatcher {
                 }
                 break;
             case 1:
-                qc1 qc1Var = (qc1) this.d;
-                jc1 jc1Var = qc1Var.g0;
-                xo xoVar = qc1Var.w;
-                qc1Var.x = Character.codePointCount(editable, 0, editable.length());
-                int captionLimit = qc1Var.getCaptionLimit();
-                int i2 = qc1Var.x;
+                kc1 kc1Var = (kc1) this.d;
+                dc1 dc1Var = kc1Var.g0;
+                xo xoVar = kc1Var.w;
+                kc1Var.x = Character.codePointCount(editable, 0, editable.length());
+                int captionLimit = kc1Var.getCaptionLimit();
+                int i2 = kc1Var.x;
                 String valueOf = i2 + 25 > captionLimit ? String.valueOf(captionLimit - i2) : null;
                 xoVar.a();
                 xoVar.setText(valueOf);
-                xoVar.setTextColor(qc1Var.x >= captionLimit ? -1280137 : -1);
-                if (qc1Var.x > captionLimit && !zhf.h(qc1Var.b0).p() && qc1Var.x < qc1Var.getCaptionPremiumLimit() && qc1Var.x > this.b && (qc1Var.e() || gg7.w1(qc1Var.b0).R3())) {
-                    int i3 = -qc1Var.R;
-                    qc1Var.R = i3;
+                xoVar.setTextColor(kc1Var.x >= captionLimit ? -1280137 : -1);
+                if (kc1Var.x > captionLimit && !yhf.h(kc1Var.b0).p() && kc1Var.x < kc1Var.getCaptionPremiumLimit() && kc1Var.x > this.b && (kc1Var.e() || rd7.w1(kc1Var.b0).R3())) {
+                    int i3 = -kc1Var.R;
+                    kc1Var.R = i3;
                     pm.F3(i3, xoVar, null);
-                    dy0.H.a();
+                    yx0.H.a();
                 }
-                int i4 = qc1Var.x;
+                int i4 = kc1Var.x;
                 this.b = i4;
                 z = i4 > captionLimit;
                 if (z != this.c) {
-                    qc1Var.q(z);
+                    kc1Var.q(z);
                 }
                 this.c = z;
-                if (!qc1Var.c0) {
-                    pm.r(jc1Var);
-                    pm.i3(jc1Var, 1500L);
+                if (!kc1Var.c0) {
+                    pm.r(dc1Var);
+                    pm.i3(dc1Var, 1500L);
                 }
-                qc1Var.c0 = false;
-                pm.h3(new ct0(this, (byte) 22));
+                kc1Var.c0 = false;
+                pm.h3(new zs0(this, (byte) 22));
                 break;
             case 2:
                 int i5 = this.b;
-                zv3 zv3Var = (zv3) this.d;
-                yv3 yv3Var = zv3Var.d;
-                if (!zv3Var.c) {
+                qu3 qu3Var = (qu3) this.d;
+                pu3 pu3Var = qu3Var.d;
+                if (!qu3Var.c) {
                     if (i5 > 0 && editable != null && editable.length() > i5) {
-                        zv3Var.c = true;
-                        yv3Var.setText(editable.subSequence(0, i5));
-                        yv3Var.setSelection(yv3Var.length());
-                        zv3Var.c = false;
+                        qu3Var.c = true;
+                        pu3Var.setText(editable.subSequence(0, i5));
+                        pu3Var.setSelection(pu3Var.length());
+                        qu3Var.c = false;
                     }
-                    zv3Var.b(editable);
+                    qu3Var.b(editable);
                 }
                 if (!this.c) {
                     while (true) {
@@ -110,21 +110,21 @@ public final class tj implements TextWatcher {
             case 3:
                 break;
             default:
-                vj6 vj6Var = (vj6) this.d;
-                n7 n7Var = vj6Var.c;
+                qh6 qh6Var = (qh6) this.d;
+                n7 n7Var = qh6Var.c;
                 if (!this.c) {
-                    vj6Var.p(true);
-                    pm.r(vj6Var.c0);
-                    vj6Var.n(false);
+                    qh6Var.p(true);
+                    pm.r(qh6Var.c0);
+                    qh6Var.n(false);
                     if (TextUtils.isEmpty(editable)) {
-                        vj6Var.H = false;
+                        qh6Var.H = false;
                     }
-                    if (!vj6Var.o(editable.toString())) {
-                        vj6Var.r(true);
+                    if (!qh6Var.o(editable.toString())) {
+                        qh6Var.r(true);
                         this.c = true;
                         z = n7Var.getSelectionEnd() >= n7Var.getText().length();
-                        if (!vj6Var.H) {
-                            String str = vj6Var.O;
+                        if (!qh6Var.H) {
+                            String str = qh6Var.O;
                             n7Var.setText(str.substring(0, Utilities.j(this.b, str.length(), 0)));
                             if (z) {
                                 n7Var.setSelection(n7Var.getText().length());
@@ -144,18 +144,18 @@ public final class tj implements TextWatcher {
             case 0:
                 break;
             case 1:
-                qc1 qc1Var = (qc1) this.d;
-                ObjectAnimator objectAnimator = qc1Var.j0;
+                kc1 kc1Var = (kc1) this.d;
+                ObjectAnimator objectAnimator = kc1Var.j0;
                 if (objectAnimator == null || !objectAnimator.isRunning()) {
-                    qc1Var.e0 = qc1Var.f.getEditText().getScrollY();
-                    qc1Var.d0 = true;
+                    kc1Var.e0 = kc1Var.f.getEditText().getScrollY();
+                    kc1Var.d0 = true;
                     break;
                 }
                 break;
             case 2:
-                zv3 zv3Var = (zv3) this.d;
-                if (!zv3Var.c) {
-                    zv3Var.r = false;
+                qu3 qu3Var = (qu3) this.d;
+                if (!qu3Var.c) {
+                    qu3Var.r = false;
                     break;
                 }
                 break;
@@ -188,8 +188,8 @@ public final class tj implements TextWatcher {
                 }
                 break;
             default:
-                if (!this.c && charSequence != null && ((vj6) this.d).O != null) {
-                    this.b = vj6.s(charSequence.toString()).length();
+                if (!this.c && charSequence != null && ((qh6) this.d).O != null) {
+                    this.b = qh6.s(charSequence.toString()).length();
                     break;
                 }
                 break;
@@ -200,31 +200,31 @@ public final class tj implements TextWatcher {
     public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         switch (this.a) {
             case 1:
-                qc1 qc1Var = (qc1) this.d;
-                lc1 lc1Var = qc1Var.f;
-                if (!lc1Var.getEditText().h) {
-                    if (qc1Var.Q == null) {
-                        mc1 mc1Var = new mc1(qc1Var, qc1Var.getContext(), qc1Var.y, LaunchActivity.R(), new j63(), (byte) 0);
-                        qc1Var.Q = mc1Var;
-                        qc1Var.a0 = new rn0(qc1Var.S, mc1Var, 0, false);
-                        qc1Var.Q.p(new tq9((Object) qc1Var, (byte) 15));
-                        en0 en0Var = qc1Var.k0;
-                        if (en0Var != null) {
-                            mc1 mc1Var2 = qc1Var.Q;
-                            cn0 c = en0Var.c(mc1Var2, null, false);
-                            c.q(u3h.i(qc1Var.a));
-                            mc1Var2.setBackgroundDrawable(c);
+                kc1 kc1Var = (kc1) this.d;
+                fc1 fc1Var = kc1Var.f;
+                if (!fc1Var.getEditText().h) {
+                    if (kc1Var.Q == null) {
+                        gc1 gc1Var = new gc1(kc1Var, kc1Var.getContext(), kc1Var.y, LaunchActivity.R(), new e53(), (byte) 0);
+                        kc1Var.Q = gc1Var;
+                        kc1Var.a0 = new on0(kc1Var.S, gc1Var, 0, false);
+                        kc1Var.Q.p(new t25(kc1Var));
+                        bn0 bn0Var = kc1Var.k0;
+                        if (bn0Var != null) {
+                            gc1 gc1Var2 = kc1Var.Q;
+                            zm0 c = bn0Var.c(gc1Var2, null, false);
+                            c.q(n3h.i(kc1Var.a));
+                            gc1Var2.setBackgroundDrawable(c);
                         }
-                        qc1Var.b.addView(qc1Var.Q, g2i.e(-1, -1, 83));
-                        qc1Var.w();
+                        kc1Var.b.addView(kc1Var.Q, f2i.e(-1, -1, 83));
+                        kc1Var.w();
                     }
-                    if (qc1Var.Q.getAdapter() != null) {
-                        d57 adapter = qc1Var.Q.getAdapter();
-                        gg7.w1(qc1Var.b0).b2(Long.valueOf(qc1Var.y));
-                        iqb O0 = gg7.w1(qc1Var.b0).O0(Long.valueOf(-qc1Var.y));
+                    if (kc1Var.Q.getAdapter() != null) {
+                        u27 adapter = kc1Var.Q.getAdapter();
+                        rd7.w1(kc1Var.b0).b2(Long.valueOf(kc1Var.y));
+                        jlb O0 = rd7.w1(kc1Var.b0).O0(Long.valueOf(-kc1Var.y));
                         adapter.getClass();
                         adapter.p0 = O0;
-                        qc1Var.Q.getAdapter().U(charSequence, lc1Var.getEditText().getSelectionStart(), null, false, false);
+                        kc1Var.Q.getAdapter().U(charSequence, fc1Var.getEditText().getSelectionStart(), null, false, false);
                         break;
                     }
                 }

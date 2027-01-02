@@ -1,30 +1,19 @@
 // default package
 
-import android.content.Context;
-import org.telegram.messenger.camera.CameraController;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class yc1 implements e5b, ed1 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ad1 b;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
-public final class yc1 extends qs9 {
-    public final /* synthetic */ ad1 J;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yc1(ad1 ad1Var, Context context) {
-        super(context);
-        this.J = ad1Var;
+    public /* synthetic */ yc1(ad1 ad1Var, byte b) {
+        this.a = b;
+        this.b = ad1Var;
     }
 
-    @Override // qs9
-    public final void c() {
-        pm.r(this.h);
-        if (this.c <= 0) {
-            a(true);
-        } else {
-            CameraController.getInstance().stopVideoRecording(this.a.getCameraSessionRecording(), false, false);
-        }
-        ad1 ad1Var = this.J;
-        if (ad1Var.R1) {
-            ad1Var.z(true, false);
-        }
+    @Override // e5b
+    public final long get() {
+        byte b = this.a;
+        return this.b.s();
     }
 }

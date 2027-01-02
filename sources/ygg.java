@@ -1,63 +1,64 @@
 // default package
 
-import android.os.Handler;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
 import android.os.Looper;
-import android.os.Message;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ygg implements Handler.Callback {
-    public final m59 a;
-    public final od9 n;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public volatile boolean e = false;
-    public final AtomicInteger f = new AtomicInteger(0);
-    public boolean h = false;
-    public final Object r = new Object();
+public final class ygg extends a35 {
+    public final lre F;
 
-    public ygg(Looper looper, m59 m59Var) {
-        this.a = m59Var;
-        this.n = new od9(looper, this);
+    public ygg(Context context, Looper looper, ee4 ee4Var, lre lreVar, g35 g35Var, h35 h35Var) {
+        super(jq7.s4, ee4Var, g35Var, h35Var, context, looper);
+        this.F = lreVar;
     }
 
-    public final void a(d55 d55Var) {
-        z6i.h(d55Var);
-        synchronized (this.r) {
-            ArrayList arrayList = this.d;
-            if (arrayList.contains(d55Var)) {
-                String valueOf = String.valueOf(d55Var);
-                StringBuilder sb = new StringBuilder(valueOf.length() + 67);
-                sb.append("registerConnectionFailedListener(): listener ");
-                sb.append(valueOf);
-                sb.append(" is already registered");
-                Log.w("GmsClientEvents", sb.toString());
-            } else {
-                arrayList.add(d55Var);
-            }
+    @Override // ai0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientTelemetryService");
+        return queryLocalInterface instanceof qgg ? (qgg) queryLocalInterface : new qgg(iBinder, "com.google.android.gms.common.internal.service.IClientTelemetryService", (byte) 1);
     }
 
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
-        int i = message.what;
-        if (i != 1) {
-            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 34);
-            sb.append("Don't know how to handle message: ");
-            sb.append(i);
-            Log.wtf("GmsClientEvents", sb.toString(), new Exception());
-            return false;
+    @Override // ai0
+    public final a94[] f() {
+        return nrg.c;
+    }
+
+    @Override // ai0
+    public final Bundle h() {
+        lre lreVar = this.F;
+        lreVar.getClass();
+        Bundle bundle = new Bundle();
+        String str = lreVar.a;
+        if (str != null) {
+            bundle.putString("api", str);
         }
-        c55 c55Var = (c55) message.obj;
-        synchronized (this.r) {
-            if (this.e && this.a.K() && this.b.contains(c55Var)) {
-                c55Var.onConnected(null);
-            }
-        }
+        return bundle;
+    }
+
+    @Override // ai0
+    public final int i() {
+        return 203400000;
+    }
+
+    @Override // ai0
+    public final String l() {
+        return "com.google.android.gms.common.internal.service.IClientTelemetryService";
+    }
+
+    @Override // ai0
+    public final String n() {
+        return "com.google.android.gms.common.telemetry.service.START";
+    }
+
+    @Override // ai0
+    public final boolean p() {
         return true;
     }
 }

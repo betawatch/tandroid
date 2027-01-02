@@ -1,254 +1,230 @@
 // default package
 
+import android.animation.ValueAnimator;
+import android.app.Dialog;
+import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.BlurMaskFilter;
-import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PathMeasure;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
+import android.graphics.Rect;
+import android.os.Build;
+import android.os.Bundle;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class b6b {
-    public boolean b;
-    public int c;
-    public Bitmap d;
-    public Bitmap e;
-    public Bitmap f;
-    public Bitmap g;
-    public float j;
-    public float k;
-    public int n;
-    public float[] o;
-    public final Paint r;
-    public final Paint s;
-    public final /* synthetic */ e6b t;
-    public final un a = new un(0.0f, (View) null, 0, 320, t43.h);
-    public final RectF h = new RectF();
-    public final RectF i = new RectF();
-    private final Path l = new Path();
-    private final Path m = new Path();
-    public final Paint p = new Paint(1);
-    public final Paint q = new Paint(1);
+public final class b6b extends Dialog {
+    public float H;
+    public ValueAnimator I;
+    public boolean J;
+    public o76 K;
+    public tg9 L;
+    public final int a;
+    public final nia b;
+    public final t1 c;
+    public final a10 d;
+    public final ImageView e;
+    public final z5b f;
+    public final Rect h;
+    public Bitmap n;
+    public BitmapShader r;
+    public Paint s;
+    public Matrix w;
+    public final j67 x;
+    public final j67 y;
 
-    public b6b(e6b e6bVar) {
-        this.t = e6bVar;
-        new Paint(1);
-        this.r = new Paint(1);
-        this.s = new Paint(1);
-    }
+    /* JADX WARN: Multi-variable type inference failed */
+    public b6b(Context context, final int i) {
+        super(context, R.style.TransparentDialog);
+        e53 e53Var = new e53();
+        this.h = new Rect();
+        this.J = false;
+        this.a = i;
+        nia niaVar = new nia((byte) 6, context, this);
+        this.b = niaVar;
+        niaVar.setOnClickListener(new baa(this, (byte) 20));
+        t1 t1Var = new t1((byte) 15, context, false);
+        this.c = t1Var;
+        final byte b = 1;
+        t1Var.setOrientation(1);
+        niaVar.addView(t1Var, f2i.d(-2, -2.0f, 17, 8.0f, 8.0f, 8.0f, 8.0f));
+        y5b y5bVar = new y5b(this, context);
+        y5bVar.setWillNotDraw(false);
+        t1Var.addView(y5bVar, f2i.q(-1, -2, 1.0f, 49, 0, 0, 0, 0));
+        FrameLayout frameLayout = new FrameLayout(context);
+        frameLayout.setBackgroundColor(-14737633);
+        y5bVar.addView(frameLayout, f2i.e(-1, 56, 55));
+        TextView textView = new TextView(context);
+        textView.setText(md6.M0(2131744012, null));
+        textView.setTextColor(-1);
+        sr2.s(textView, 1, 18.0f);
+        TextView m = qm8.m(frameLayout, textView, f2i.d(-1, -2.0f, 55, 18.0f, 8.33f, 18.0f, 0.0f), context);
+        m.setText(md6.M0(2131744013, null));
+        m.setTextColor(-8421505);
+        m.setTextSize(1, 14.0f);
+        frameLayout.addView(m, f2i.d(-1, -2.0f, 55, 18.0f, 31.0f, 18.0f, 0.0f));
+        a10 a10Var = new a10(this, context);
+        this.d = a10Var;
+        y5bVar.addView(a10Var, f2i.d(-1, -1.0f, jq7.D1, 0.0f, 56.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.e = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        a10Var.addView(imageView, f2i.e(-1, -1, jq7.D1));
+        z5b z5bVar = new z5b(this, context, pm.p);
+        this.f = z5bVar;
+        a10Var.addView(z5bVar, f2i.e(-2, -2, 17));
+        uv5 I = uv5.I(niaVar, e53Var, niaVar);
+        j67 j67Var = new j67(getContext(), R.raw.position_below, md6.M0(2131744023, null), R.raw.position_above, md6.M0(2131744022, null), e53Var);
+        this.x = j67Var;
+        final Object[] objArr = 0 == true ? 1 : 0;
+        j67Var.setOnClickListener(new View.OnClickListener(this) { // from class: x5b
+            public final /* synthetic */ b6b b;
 
-    public final void b(Canvas canvas, float f, float f2, View view) {
-        int width;
-        int height;
-        float f3;
-        this.a.a = view;
-        if (this.t.M == null || f2 <= 0.0f) {
-            return;
-        }
-        float V1 = pm.V1(1.0f, 1.05f, this.a.e(this.b)) * pm.V1(1.0f, 1.065f, f2);
-        int i = (this.c / 90) % 2;
-        Bitmap bitmap = this.t.M;
-        if (i != 0) {
-            width = bitmap.getHeight();
-            height = this.t.M.getWidth();
-        } else {
-            width = bitmap.getWidth();
-            height = this.t.M.getHeight();
-        }
-        canvas.save();
-        float f4 = width;
-        float centerX = this.i.centerX() / f4;
-        float f5 = this.j;
-        float f6 = (centerX * f5) - (f5 / 2.0f);
-        float f7 = height;
-        float centerY = this.i.centerY() / f7;
-        float f8 = this.k;
-        canvas.scale(V1, V1, f6, (centerY * f8) - (f8 / 2.0f));
-        float f9 = 0.6f;
-        if (this.o != null) {
-            float f10 = this.n;
-            int i2 = (int) (f * f10);
-            int min = Math.min(500, (int) (f10 * 0.6f)) + i2;
-            if (this.n > 0) {
-                while (i2 <= min) {
-                    float f11 = 1.0f - ((min - i2) / this.n);
-                    if (f11 > 0.0f) {
-                        this.s.setAlpha((int) (f11 * 10.2f * f2));
-                        f3 = f9;
-                        canvas.drawPoints(this.o, (i2 % this.n) << 1, 2, this.s);
-                    } else {
-                        f3 = f9;
-                    }
-                    i2++;
-                    f9 = f3;
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b2 = objArr;
+                int i2 = i;
+                b6b b6bVar = this.b;
+                switch (b2) {
+                    case 0:
+                        o76 o76Var = b6bVar.K;
+                        boolean z = o76Var.f;
+                        o76Var.f = !z;
+                        b6bVar.x.a(z, true);
+                        b6bVar.f.b(i2, b6bVar.K, true);
+                        break;
+                    default:
+                        o76 o76Var2 = b6bVar.K;
+                        boolean z2 = o76Var2.e;
+                        o76Var2.e = !z2;
+                        b6bVar.y.a(z2, true);
+                        b6bVar.f.b(i2, b6bVar.K, true);
+                        break;
                 }
             }
-        }
-        float f12 = f9;
-        if (e() != null) {
-            canvas.save();
-            canvas.rotate(this.c);
-            canvas.scale((1.0f / f4) * this.j, (1.0f / f7) * this.k);
-            canvas.drawBitmap(e(), (-this.t.M.getWidth()) / 2.0f, (-this.t.M.getHeight()) / 2.0f, (Paint) null);
-            canvas.restore();
-        }
-        if (this.o != null) {
-            float f13 = this.n;
-            int i3 = (int) (f * f13);
-            int min2 = Math.min(500, (int) (f13 * f12)) + i3;
-            if (this.n > 0) {
-                for (int i4 = i3; i4 <= min2; i4++) {
-                    float f14 = (i4 - i3) / (min2 - i3);
-                    this.r.setAlpha((int) (Math.min(1.0f, Math.min(f14, 1.0f - f14) * 4.0f) * 255.0f * f2));
-                    canvas.drawPoints(this.o, (i4 % this.n) << 1, 2, this.r);
+        });
+        I.q(j67Var);
+        j67 j67Var2 = new j67(context, R.raw.media_shrink, md6.M0(2131748535, null), R.raw.media_enlarge, md6.M0(2131748534, null), e53Var);
+        this.y = j67Var2;
+        j67Var2.setOnClickListener(new View.OnClickListener(this) { // from class: x5b
+            public final /* synthetic */ b6b b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b2 = b;
+                int i2 = i;
+                b6b b6bVar = this.b;
+                switch (b2) {
+                    case 0:
+                        o76 o76Var = b6bVar.K;
+                        boolean z = o76Var.f;
+                        o76Var.f = !z;
+                        b6bVar.x.a(z, true);
+                        b6bVar.f.b(i2, b6bVar.K, true);
+                        break;
+                    default:
+                        o76 o76Var2 = b6bVar.K;
+                        boolean z2 = o76Var2.e;
+                        o76Var2.e = !z2;
+                        b6bVar.y.a(z2, true);
+                        b6bVar.f.b(i2, b6bVar.K, true);
+                        break;
                 }
             }
-        } else {
-            this.t.n.setPath(this.l, false);
-            this.m.reset();
-            float length = this.t.n.getLength();
-            if (length == 0.0f) {
-                return;
-            }
-            this.t.h.setAlpha((int) (255.0f * f2));
-            this.t.f.setAlpha((int) (f2 * 64.0f));
-            canvas.drawPath(this.m, this.t.f);
-            float f15 = f + 0.2f;
-            this.t.n.getSegment(length * f, length * f15, this.m, true);
-            canvas.drawPath(this.m, this.t.h);
-            canvas.drawPath(this.m, this.t.h);
-            if (f15 > 1.0f) {
-                this.m.reset();
-                this.t.n.setPath(this.l, false);
-                this.t.n.getSegment(0.0f, (f15 - 1.0f) * length, this.m, true);
-                canvas.drawPath(this.m, this.t.h);
-                canvas.drawPath(this.m, this.t.h);
-            }
-        }
-        canvas.restore();
+        });
+        I.q(j67Var2);
+        I.k();
+        I.b(R.drawable.msg_select, md6.M0(2131754171, null), new v5b(this, (byte) 2), false);
+        I.b(R.drawable.msg_delete, md6.M0(2131751284, null), new v5b(this, (byte) 3), true);
+        t1Var.addView(I.H, f2i.p(-2, -2, 0.0f, 85));
+        niaVar.setFitsSystemWindows(true);
+        niaVar.setOnApplyWindowInsetsListener(new a6b(this));
     }
 
-    public final void c(float f, float f2, Canvas canvas, boolean z) {
-        if (this.t.o0 == null) {
+    public final void a(boolean z, v5b v5bVar) {
+        ValueAnimator valueAnimator = this.I;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.H, z ? 1.0f : 0.0f);
+        this.I = ofFloat;
+        ofFloat.addUpdateListener(new w5b(this, (byte) 0));
+        this.I.addListener(new ux((Object) this, z, (Object) v5bVar, (byte) 13));
+        this.I.setInterpolator(q33.h);
+        this.I.setDuration(z ? 420L : 320L);
+        this.I.start();
+    }
+
+    public final /* synthetic */ void b() {
+        super.dismiss();
+    }
+
+    @Override // android.app.Dialog, android.content.DialogInterface
+    public final void dismiss() {
+        if (this.J) {
             return;
         }
-        canvas.save();
-        canvas.clipPath(this.t.o0);
-        if (this.t.M != null) {
-            Paint paint = z ? this.q : this.p;
-            paint.setAlpha((int) (f2 * 255.0f));
-            paint.setStrokeWidth(pm.M(f));
-            canvas.drawPath(this.l, paint);
-            if (this.t.o0 != null && z) {
-                canvas.clipPath(this.l);
-                paint.setStrokeWidth(pm.M(f * 2.0f));
-                canvas.drawPath(this.t.o0, paint);
-            }
+        tg9 tg9Var = this.L;
+        if (tg9Var != null) {
+            tg9Var.a(this.K);
+            this.L = null;
         }
-        canvas.restore();
+        this.J = true;
+        a(false, new v5b(this, (byte) 1));
+        this.b.invalidate();
     }
 
-    public final Bitmap d() {
-        Bitmap bitmap = this.g;
-        return bitmap != null ? bitmap : this.f;
+    @Override // android.app.Dialog
+    public final boolean isShowing() {
+        return !this.J;
     }
 
-    public final Bitmap e() {
-        Bitmap bitmap = this.e;
-        return bitmap != null ? bitmap : this.d;
+    @Override // android.app.Dialog
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        window.setWindowAnimations(R.style.DialogNoAnimation);
+        ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
+        nia niaVar = this.b;
+        setContentView(niaVar, layoutParams);
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.height = -1;
+        attributes.gravity = jq7.D1;
+        attributes.dimAmount = 0.0f;
+        int i = attributes.flags & (-3);
+        attributes.softInputMode = 16;
+        attributes.flags = i | (-1945959040);
+        if (Build.VERSION.SDK_INT >= 28) {
+            attributes.layoutInDisplayCutoutMode = 1;
+        }
+        window.setAttributes(attributes);
+        niaVar.setSystemUiVisibility(256);
+        pm.o3(niaVar, !eve.I.o());
     }
 
-    public final void f() {
-        PathMeasure pathMeasure = new PathMeasure();
-        pathMeasure.setPath(this.l, true);
-        float length = pathMeasure.getLength();
-        int ceil = (int) Math.ceil(length / pm.M(2.0f));
-        this.n = ceil;
-        this.o = new float[ceil << 1];
-        float[] fArr = new float[2];
-        int i = 0;
-        while (true) {
-            int i2 = this.n;
-            if (i >= i2) {
-                Paint.Style style = Paint.Style.FILL;
-                Paint paint = this.p;
-                paint.setStyle(style);
-                paint.setColor(-1);
-                Paint.Join join = Paint.Join.ROUND;
-                paint.setStrokeJoin(join);
-                Paint.Cap cap = Paint.Cap.ROUND;
-                paint.setStrokeCap(cap);
-                paint.setPathEffect(new CornerPathEffect(pm.M(10.0f)));
-                Paint.Style style2 = Paint.Style.STROKE;
-                Paint paint2 = this.q;
-                paint2.setStyle(style2);
-                paint2.setColor(-1);
-                paint2.setStrokeJoin(join);
-                paint2.setStrokeCap(cap);
-                paint2.setPathEffect(new CornerPathEffect(pm.M(10.0f)));
-                Paint paint3 = this.r;
-                paint3.setStyle(style2);
-                paint3.setStrokeWidth(pm.M(4.0f));
-                paint3.setColor(-1);
-                paint3.setStrokeCap(cap);
-                float M = pm.M(0.33f);
-                BlurMaskFilter.Blur blur = BlurMaskFilter.Blur.NORMAL;
-                paint3.setMaskFilter(new BlurMaskFilter(M, blur));
-                Paint paint4 = this.s;
-                paint4.setStyle(style2);
-                paint4.setColor(ave.q1(0.04f, -1));
-                paint4.setStrokeCap(cap);
-                paint4.setStrokeWidth(pm.M(20.0f));
-                paint4.setColor(ave.q1(0.04f, -1));
-                paint4.setMaskFilter(new BlurMaskFilter(pm.M(60.0f), blur));
-                return;
-            }
-            pathMeasure.getPosTan(((i / i2) * length) % length, fArr, null);
-            float[] fArr2 = this.o;
-            int i3 = i << 1;
-            fArr2[i3] = fArr[0];
-            fArr2[i3 + 1] = fArr[1];
-            i++;
-        }
-    }
-
-    public final Bitmap g() {
-        Bitmap createBitmap = Bitmap.createBitmap(e().getWidth(), e().getHeight(), Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        canvas.drawColor(-16777216);
-        Paint paint = new Paint(3);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        canvas.drawBitmap(e(), 0.0f, 0.0f, paint);
-        return createBitmap;
-    }
-
-    public final void h() {
-        this.l.reset();
-        Bitmap bitmap = this.e;
-        if (bitmap != null) {
-            bitmap.recycle();
-            this.e = null;
-        }
-        Bitmap bitmap2 = this.d;
-        if (bitmap2 != null) {
-            bitmap2.recycle();
-            this.d = null;
-        }
-        Bitmap bitmap3 = this.g;
-        if (bitmap3 != null) {
-            bitmap3.recycle();
-            this.g = null;
-        }
-        Bitmap bitmap4 = this.f;
-        if (bitmap4 != null) {
-            bitmap4.recycle();
-            this.f = null;
+    @Override // android.app.Dialog
+    public final void show() {
+        if (pm.O1(getContext())) {
+            super.show();
+            pm.n2(new tg9(this, (byte) 19), 14.0f);
+            a(true, null);
         }
     }
 }

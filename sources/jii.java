@@ -1,70 +1,96 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.Build;
+import android.os.IBinder;
+import android.os.StrictMode;
+import java.util.HashMap;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class jii extends e4 {
-    public static final Parcelable.Creator<jii> CREATOR = new kdi((byte) 14);
-    public final String a;
-    public final String b;
-    public final izh c;
-    public final String d;
-    public final String e;
-    public final Float f;
-    public final cqi h;
+public final class jii implements ServiceConnection {
+    public final HashMap a = new HashMap();
+    public byte b = 2;
+    public boolean c;
+    public IBinder d;
+    public final yfi e;
+    public ComponentName f;
+    public final /* synthetic */ jmi h;
 
-    public jii(String str, String str2, izh izhVar, String str3, String str4, Float f, cqi cqiVar) {
-        this.a = str;
-        this.b = str2;
-        this.c = izhVar;
-        this.d = str3;
-        this.e = str4;
-        this.f = f;
-        this.h = cqiVar;
+    public jii(jmi jmiVar, yfi yfiVar) {
+        this.h = jmiVar;
+        this.e = yfiVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && jii.class == obj.getClass()) {
-            jii jiiVar = (jii) obj;
-            if (xli.a(this.a, jiiVar.a) && xli.a(this.b, jiiVar.b) && xli.a(this.c, jiiVar.c) && xli.a(this.d, jiiVar.d) && xli.a(this.e, jiiVar.e) && xli.a(this.f, jiiVar.f) && xli.a(this.h, jiiVar.h)) {
-                return true;
+    public final ks2 a(String str) {
+        try {
+            Intent a = lkg.a(this.h.b, this.e);
+            this.b = (byte) 3;
+            StrictMode.VmPolicy vmPolicy = StrictMode.getVmPolicy();
+            if (Build.VERSION.SDK_INT >= 31) {
+                StrictMode.setVmPolicy(pug.a(new StrictMode.VmPolicy.Builder(vmPolicy)).build());
             }
+            try {
+                jmi jmiVar = this.h;
+                t25 t25Var = jmiVar.d;
+                Context context = jmiVar.b;
+                yfi yfiVar = this.e;
+                boolean O = t25Var.O(context, str, a, this, 4225);
+                this.c = O;
+                if (O) {
+                    jmiVar.c.sendMessageDelayed(jmiVar.c.obtainMessage(1, yfiVar), jmiVar.f);
+                    return ks2.f;
+                }
+                this.b = (byte) 2;
+                try {
+                    jmiVar.d.L(jmiVar.b, this);
+                } catch (IllegalArgumentException unused) {
+                }
+                return new ks2(16, null, null);
+            } finally {
+                StrictMode.setVmPolicy(vmPolicy);
+            }
+        } catch (akg e) {
+            return e.a;
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f, this.h});
+    @Override // android.content.ServiceConnection
+    public final void onBindingDied(ComponentName componentName) {
+        onServiceDisconnected(componentName);
     }
 
-    public final String toString() {
-        String valueOf = String.valueOf(this.h);
-        String valueOf2 = String.valueOf(this.c);
-        StringBuilder o = loa.o("AppParcelable{title='", this.b, "', developerName='", this.d, "', formattedPrice='");
-        o.append(this.e);
-        o.append("', starRating=");
-        o.append(this.f);
-        o.append(", wearDetails=");
-        dd8.r(o, valueOf, ", deepLinkUri='", this.a, "', icon=");
-        return c50.k(o, valueOf2, "}");
+    @Override // android.content.ServiceConnection
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        jmi jmiVar = this.h;
+        synchronized (jmiVar.a) {
+            jmiVar.c.removeMessages(1, this.e);
+            this.d = iBinder;
+            this.f = componentName;
+            Iterator it = this.a.values().iterator();
+            while (it.hasNext()) {
+                ((ServiceConnection) it.next()).onServiceConnected(componentName, iBinder);
+            }
+            this.b = (byte) 1;
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.l(parcel, 1, this.a);
-        o8i.l(parcel, 2, this.b);
-        o8i.k(parcel, 3, this.c, i);
-        o8i.l(parcel, 4, this.d);
-        o8i.l(parcel, 5, this.e);
-        o8i.e(parcel, 6, this.f);
-        o8i.k(parcel, 7, this.h, i);
-        o8i.s(parcel, r);
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
+        jmi jmiVar = this.h;
+        synchronized (jmiVar.a) {
+            jmiVar.c.removeMessages(1, this.e);
+            this.d = null;
+            this.f = componentName;
+            Iterator it = this.a.values().iterator();
+            while (it.hasNext()) {
+                ((ServiceConnection) it.next()).onServiceDisconnected(componentName);
+            }
+            this.b = (byte) 2;
+        }
     }
 }

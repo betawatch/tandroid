@@ -3,9 +3,9 @@ package androidx.car.app.model.signin;
 import androidx.car.app.model.CarText;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class PinSignInMethod implements tna {
+public final class PinSignInMethod implements wia {
     private static final int MAX_PIN_LENGTH = 12;
     private final CarText mPinCode;
 
@@ -13,13 +13,13 @@ public final class PinSignInMethod implements tna {
         Objects.requireNonNull(charSequence);
         int length = charSequence.length();
         if (length == 0) {
-            qf6.j("PIN must not be empty");
+            ld6.l("PIN must not be empty");
             throw null;
         }
         if (length <= 12) {
             this.mPinCode = CarText.create(charSequence);
         } else {
-            qf6.j("PIN must not be longer than 12 characters");
+            ld6.l("PIN must not be longer than 12 characters");
             throw null;
         }
     }

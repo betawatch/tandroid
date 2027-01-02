@@ -1,64 +1,27 @@
 // default package
 
-import android.view.View;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.CountDownLatch;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public abstract class cm5 {
-    public static Runnable c;
-    public static Boolean h;
-    public static final HashSet a = new HashSet();
-    public static volatile boolean b = false;
-    public static boolean d = true;
-    public static boolean e = false;
-    public static boolean f = false;
-    public static boolean g = false;
+public final class cm5 {
+    public static final cm5 a;
+    public static final cm5 b;
+    public static final /* synthetic */ cm5[] c;
 
-    public static void a() {
-        ax2 ax2Var = sq5.z().p;
-        CountDownLatch countDownLatch = (CountDownLatch) ax2Var.c;
-        if (countDownLatch != null) {
-            countDownLatch.countDown();
-            ax2Var.c = null;
-        }
-        b = false;
-        e = false;
-        g = false;
-        c = null;
-        Iterator it = a.iterator();
-        while (it.hasNext()) {
-            ((View) it.next()).invalidate();
-        }
-        a.clear();
+    static {
+        cm5 cm5Var = new cm5("BACK", 0);
+        a = cm5Var;
+        cm5 cm5Var2 = new cm5("MENU", 1);
+        b = cm5Var2;
+        c = new cm5[]{cm5Var, cm5Var2};
     }
 
-    public static boolean b(View view) {
-        if (b) {
-            a.add(view);
-        }
-        return b;
+    public static cm5 valueOf(String str) {
+        return (cm5) Enum.valueOf(cm5.class, str);
     }
 
-    public static boolean c(View... viewArr) {
-        Boolean bool = h;
-        if (bool == null) {
-            bool = Boolean.valueOf(oia.o() != 2);
-            h = bool;
-        }
-        if (!bool.booleanValue()) {
-            return false;
-        }
-        if (b) {
-            a.addAll(Arrays.asList(viewArr));
-        }
-        return b;
-    }
-
-    public static boolean d() {
-        return b || e || g;
+    public static cm5[] values() {
+        return (cm5[]) c.clone();
     }
 }

@@ -1,32 +1,61 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.ui.Components.NumberTextView;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.Space;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class vu1 extends kpa {
-    public boolean R0;
-    public final /* synthetic */ wu1 S0;
+public abstract class vu1 extends LinearLayout {
+    public ImageView a;
+    public TextView b;
+    public Space c;
+    public boolean d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vu1(wu1 wu1Var, Activity activity) {
-        super(activity);
-        this.S0 = wu1Var;
-        this.R0 = true;
+    public final void a(ImageView imageView, LinearLayout.LayoutParams layoutParams) {
+        if (this.a == null) {
+            this.a = imageView;
+            addView(imageView, layoutParams);
+        }
     }
 
-    @Override // kpa
-    public final void d(int i) {
-        super.d(i);
-        if (this.R0 && getVisibility() == 0) {
-            int M = pm.M(4.0f) + getTextWidth();
-            wu1 wu1Var = this.S0;
-            wu1Var.Z2 = M;
-            NumberTextView numberTextView = wu1Var.Y2;
-            if (numberTextView != null) {
-                numberTextView.setTranslationX(M);
-            }
+    public final void b(Space space, LinearLayout.LayoutParams layoutParams) {
+        if (this.c == null) {
+            this.c = space;
+            addView(space, layoutParams);
+        }
+    }
+
+    public final void c(TextView textView, LinearLayout.LayoutParams layoutParams) {
+        if (this.b == null) {
+            this.b = textView;
+            addView(textView, layoutParams);
+        }
+    }
+
+    public abstract void d();
+
+    public ImageView getImageView() {
+        return this.a;
+    }
+
+    public TextView getTextView() {
+        return this.b;
+    }
+
+    public void setEditButton(boolean z) {
+        this.d = z;
+    }
+
+    public void setOnlyIconMode(boolean z) {
+        TextView textView = this.b;
+        if (textView != null) {
+            textView.setVisibility(z ? 8 : 0);
+        }
+        Space space = this.c;
+        if (space != null) {
+            space.setVisibility(z ? 8 : 0);
         }
     }
 }

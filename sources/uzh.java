@@ -1,36 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class uzh extends ofh {
-    private static final uzh zzb;
-    private int zzd;
-    private int zze;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-    static {
-        uzh uzhVar = new uzh();
-        zzb = uzhVar;
-        ofh.k(uzh.class, uzhVar);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class uzh extends tcg {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ TaskCompletionSource c;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ uzh(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 13);
+        this.b = b;
+        this.c = taskCompletionSource;
     }
 
-    @Override // ofh
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    @Override // tcg
+    public final void P(Status status, ar5 ar5Var) {
+        switch (this.b) {
+            case 0:
+                break;
+            default:
+                status.getClass();
+                tdi.a(status, ar5Var, this.c);
+                break;
         }
-        if (i2 == 2) {
-            return new eoh(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", k4h.g});
+    }
+
+    @Override // tcg
+    public final void f(Status status, b54 b54Var) {
+        switch (this.b) {
+            case 0:
+                status.getClass();
+                tdi.a(status, b54Var, this.c);
+                break;
         }
-        if (i2 == 3) {
-            return new uzh();
-        }
-        if (i2 == 4) {
-            return new q2h(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+    }
+
+    private final void T(Status status, b54 b54Var) {
+    }
+
+    private final void U(Status status, ar5 ar5Var) {
     }
 }

@@ -1,37 +1,29 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ak0 extends TLObject {
-    public int a;
-    public long b;
-    public h7c c;
+public final class ak0 extends hn5 {
+    public final byte[] b;
 
-    public static ak0 a(int i, SerializedData serializedData) {
-        return (ak0) TLObject.TLdeserialize((Class<ak0>) ak0.class, i != 495638674 ? null : new ak0(), (InputSerializedData) serializedData, i, true);
+    public ak0(String str, byte[] bArr) {
+        super(str);
+        this.b = bArr;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.a = inputSerializedData.readInt32(z);
-        this.b = inputSerializedData.readInt64(z);
-        if ((this.a & 1) != 0) {
-            this.c = h7c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || ak0.class != obj.getClass()) {
+            return false;
+        }
+        ak0 ak0Var = (ak0) obj;
+        return this.a.equals(ak0Var.a) && Arrays.equals(this.b, ak0Var.b);
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(495638674);
-        outputSerializedData.writeInt32(this.a);
-        outputSerializedData.writeInt64(this.b);
-        if ((this.a & 1) != 0) {
-            this.c.serializeToStream(outputSerializedData);
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(this.b) + sr2.k(527, 31, this.a);
     }
 }

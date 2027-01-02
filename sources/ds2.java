@@ -1,92 +1,107 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ds2 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final class ds2 extends c21 {
+    public final a21 J;
 
-    public /* synthetic */ ds2(wu1 wu1Var, TLRPC.FileLocation[] fileLocationArr, String str, TLRPC.FileLocation[] fileLocationArr2, long j) {
-        this.a = (byte) 2;
-        this.c = wu1Var;
-        this.d = fileLocationArr;
-        this.e = str;
-        this.f = fileLocationArr2;
-        this.b = j;
+    public ds2(int i, a21 a21Var) {
+        super(i);
+        this.J = a21Var;
+        if (a21Var != a21.a) {
+            if (i >= 1) {
+                return;
+            }
+            d7a.n(vd4.q(i, "Buffered channel capacity must be at least 1, but ", " was specified"));
+            throw null;
+        }
+        throw new IllegalArgumentException(("This implementation does not support suspension for senders, use " + m99.a(c21.class).b() + " instead").toString());
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, jxb jxbVar) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        Object obj4 = this.c;
-        switch (b) {
-            case 0:
-                ((ConferenceCall) obj4).lambda$poll$8((xje) obj3, this.b, (AtomicBoolean) obj2, (AtomicInteger) obj, tLObject, jxbVar);
-                break;
-            case 1:
-                gg7 gg7Var = (gg7) obj4;
-                efe efeVar = (efe) obj3;
-                x82 x82Var = (x82) obj2;
-                y82 y82Var = (y82) obj;
-                gg7Var.getClass();
-                if (tLObject == null) {
-                    pm.h3(new a27(y82Var, jxbVar, (byte) 27));
-                    break;
-                } else {
-                    gg7Var.d4((g8d) tLObject, false);
-                    long j = this.b;
-                    lqb P0 = gg7Var.P0(j);
-                    if (P0 != null) {
-                        if (P0 instanceof lrb) {
-                            P0.flags |= 262144;
-                        }
-                        if (P0 instanceof mqb) {
-                            P0.flags |= TLObject.FLAG_30;
-                        }
-                        P0.available_reactions = efeVar.available_reactions;
-                        gg7Var.getMessagesStorage().U1(P0, false);
-                    }
-                    pm.h3(new ag6((Object) gg7Var, (Object) x82Var, j, (byte) 7));
-                    break;
+    /* JADX WARN: Code restructure failed: missing block: B:53:0x00b2, code lost:
+    
+        return r8;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object G(Object obj, boolean z) {
+        a21 a21Var = this.J;
+        a21 a21Var2 = a21.c;
+        egf egfVar = egf.a;
+        if (a21Var == a21Var2) {
+            Object d = super.d(obj);
+            return (!(d instanceof ek1) || (d instanceof dk1)) ? d : egfVar;
+        }
+        Object obj2 = e21.d;
+        gk1 gk1Var = (gk1) iy.a.getObjectVolatile(this, c21.H);
+        while (true) {
+            long andIncrement = c21.b.getAndIncrement(this);
+            long j = 1152921504606846975L & andIncrement;
+            boolean r = r(andIncrement, false);
+            int i = e21.b;
+            long j2 = i;
+            long j3 = j / j2;
+            int i2 = (int) (j % j2);
+            if (gk1Var.d != j3) {
+                gk1 i3 = i(j3, gk1Var);
+                if (i3 != null) {
+                    gk1Var = i3;
+                } else if (r) {
+                    return new dk1(n());
                 }
-            case 2:
-                pm.h3(new gt6(jxbVar, (wu1) obj4, tLObject, (TLRPC.FileLocation[]) obj3, (String) obj2, (TLRPC.FileLocation[]) obj, this.b));
+            }
+            int D = D(gk1Var, i2, obj, j, obj2, r);
+            if (D == 0) {
+                gk1Var.b();
+                return egfVar;
+            }
+            if (D == 1) {
                 break;
-            default:
-                pm.h3(new xn1(obj4, (Object) tLObject, this.b, obj3, obj2, obj, (byte) 6));
-                break;
+            }
+            if (D != 2) {
+                if (D == 3) {
+                    fce.b("unexpected");
+                    return null;
+                }
+                if (D == 4) {
+                    if (j < m()) {
+                        gk1Var.b();
+                    }
+                    return new dk1(n());
+                }
+                if (D == 5) {
+                    gk1Var.b();
+                }
+            } else {
+                if (r) {
+                    gk1Var.i();
+                    return new dk1(n());
+                }
+                oxf oxfVar = obj2 instanceof oxf ? (oxf) obj2 : null;
+                if (oxfVar != null) {
+                    oxfVar.a(gk1Var, i2 + i);
+                }
+                f((gk1Var.d * j2) + i2);
+            }
         }
     }
 
-    public /* synthetic */ ds2(Object obj, long j, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
-        this.d = obj2;
-        this.e = obj3;
-        this.f = obj4;
+    @Override // c21, x3a
+    public final Object a(iw2 iw2Var, Object obj) {
+        if (G(obj, true) instanceof dk1) {
+            throw n();
+        }
+        return egf.a;
     }
 
-    public /* synthetic */ ds2(ConferenceCall conferenceCall, xje xjeVar, long j, AtomicBoolean atomicBoolean, AtomicInteger atomicInteger) {
-        this.a = (byte) 0;
-        this.c = conferenceCall;
-        this.d = xjeVar;
-        this.b = j;
-        this.e = atomicBoolean;
-        this.f = atomicInteger;
+    @Override // c21, x3a
+    public final Object d(Object obj) {
+        return G(obj, false);
+    }
+
+    @Override // c21
+    public final boolean u() {
+        return this.J == a21.b;
     }
 }

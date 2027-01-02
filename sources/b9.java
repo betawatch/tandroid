@@ -4,29 +4,29 @@ import android.content.Context;
 import android.view.View;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class b9 extends c67 {
-    public final /* synthetic */ byte l = 0;
+public final class b9 extends s37 {
+    public final /* synthetic */ byte l = 1;
     public final /* synthetic */ e9 m;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b9(e9 e9Var, Context context, chb chbVar, View view) {
-        super(context, chbVar, view, false, R.attr.actionOverflowMenuStyle, 0);
+    public b9(e9 e9Var, Context context, ubb ubbVar, View view) {
+        super(context, ubbVar, view, false, R.attr.actionOverflowMenuStyle, 0);
         this.m = e9Var;
-        if ((chbVar.A.x & 32) != 32) {
+        if ((ubbVar.A.x & 32) != 32) {
             View view2 = e9Var.r;
             this.e = view2 == null ? (View) e9Var.n : view2;
         }
-        tq9 tq9Var = e9Var.Q;
-        this.h = tq9Var;
-        z57 z57Var = this.i;
-        if (z57Var != null) {
-            z57Var.h(tq9Var);
+        mm9 mm9Var = e9Var.Q;
+        this.h = mm9Var;
+        p37 p37Var = this.i;
+        if (p37Var != null) {
+            p37Var.g(mm9Var);
         }
     }
 
-    @Override // c67
+    @Override // s37
     public final void c() {
         byte b = this.l;
         e9 e9Var = this.m;
@@ -36,9 +36,9 @@ public final class b9 extends c67 {
                 super.c();
                 break;
             default:
-                p57 p57Var = e9Var.c;
-                if (p57Var != null) {
-                    p57Var.c(true);
+                f37 f37Var = e9Var.c;
+                if (f37Var != null) {
+                    f37Var.c(true);
                 }
                 e9Var.M = null;
                 super.c();
@@ -47,15 +47,15 @@ public final class b9 extends c67 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b9(e9 e9Var, Context context, p57 p57Var, View view) {
-        super(context, p57Var, view, true, R.attr.actionOverflowMenuStyle, 0);
+    public b9(e9 e9Var, Context context, f37 f37Var, View view) {
+        super(context, f37Var, view, true, R.attr.actionOverflowMenuStyle, 0);
         this.m = e9Var;
         this.f = 8388613;
-        tq9 tq9Var = e9Var.Q;
-        this.h = tq9Var;
-        z57 z57Var = this.i;
-        if (z57Var != null) {
-            z57Var.h(tq9Var);
+        mm9 mm9Var = e9Var.Q;
+        this.h = mm9Var;
+        p37 p37Var = this.i;
+        if (p37Var != null) {
+            p37Var.g(mm9Var);
         }
     }
 }

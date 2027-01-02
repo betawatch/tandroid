@@ -10,13 +10,13 @@ import org.telegram.messenger.MediaController;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class yw implements Runnable {
     public static final /* synthetic */ yw b = new yw(14);
     public final /* synthetic */ byte a;
 
-    public yw(ina inaVar, int i) {
+    public yw(abb abbVar, int i) {
         this.a = (byte) 1;
     }
 
@@ -31,37 +31,37 @@ public final class yw implements Runnable {
             case 5:
                 return;
             case 6:
-                ArrayList arrayList = vq3.j;
+                ArrayList arrayList = mp3.j;
                 if (arrayList == null || arrayList.isEmpty()) {
-                    vq3.j = null;
+                    mp3.j = null;
                     return;
                 }
-                ArrayList arrayList2 = vq3.j;
-                vq3.j = null;
-                if (vq3.k == null) {
+                ArrayList arrayList2 = mp3.j;
+                mp3.j = null;
+                if (mp3.k == null) {
                     int max = Math.max(1, Runtime.getRuntime().availableProcessors());
-                    vq3 vq3Var = new vq3();
-                    vq3Var.a = new ArrayList(10);
-                    vq3Var.b = new SparseIntArray();
-                    vq3Var.c = new ArrayList(10);
-                    vq3Var.i = new o1(vq3Var, (byte) 28);
-                    vq3Var.d = max;
-                    vq3Var.f = Utilities.b.nextInt();
-                    vq3.k = vq3Var;
+                    mp3 mp3Var = new mp3();
+                    mp3Var.a = new ArrayList(10);
+                    mp3Var.b = new SparseIntArray();
+                    mp3Var.c = new ArrayList(10);
+                    mp3Var.i = new o1(mp3Var, (byte) 29);
+                    mp3Var.d = max;
+                    mp3Var.f = Utilities.b.nextInt();
+                    mp3.k = mp3Var;
                 }
-                Utilities.e.b(new lg(arrayList2, (byte) 4));
+                Utilities.e.b(new og(arrayList2, (byte) 4));
                 return;
             case 7:
                 try {
-                    int i = b8f.a;
+                    int i = e8f.a;
                     Trace.beginSection("EmojiCompat.EmojiCompatInitializer.run");
-                    if (mz3.j != null) {
-                        mz3.a().c();
+                    if (zx3.j != null) {
+                        zx3.a().c();
                     }
                     Trace.endSection();
                     return;
                 } catch (Throwable th) {
-                    int i2 = b8f.a;
+                    int i2 = e8f.a;
                     Trace.endSection();
                     throw th;
                 }
@@ -72,25 +72,25 @@ public final class yw implements Runnable {
                 return;
             case 10:
                 Utilities.b.nextInt();
-                g65[] g65VarArr = h9b.a;
-                ws7.f(zhf.w0).k(2, 0);
-                pm.i3(h9b.o, 1000L);
+                k45[] k45VarArr = c4b.a;
+                jq7.f(yhf.w0).k(2, 0);
+                pm.i3(c4b.o, 1000L);
                 LaunchActivity.R().getFragmentView();
                 return;
             case 11:
-                ave.j = false;
-                ave.l(false);
+                eve.j = false;
+                eve.l(false);
                 return;
             case 12:
-                ave.k = false;
-                ave.l(true);
+                eve.k = false;
+                eve.l(true);
                 return;
             case 13:
-                duf dufVar = duf.X;
-                if (dufVar != null) {
-                    cuf cufVar = dufVar.b;
-                    int i3 = cuf.h;
-                    pm.r(cufVar.f.R);
+                buf bufVar = buf.X;
+                if (bufVar != null) {
+                    auf aufVar = bufVar.b;
+                    int i3 = auf.h;
+                    pm.r(aufVar.f.R);
                     return;
                 }
                 return;
@@ -107,7 +107,7 @@ public final class yw implements Runnable {
         }
     }
 
-    public /* synthetic */ yw(x53 x53Var, String str, Bundle bundle, byte b2) {
+    public /* synthetic */ yw(t43 t43Var, String str, Bundle bundle, byte b2) {
         this.a = b2;
     }
 
@@ -123,7 +123,7 @@ public final class yw implements Runnable {
         this.a = b2;
     }
 
-    public yw(x53 x53Var, int i, Bundle bundle) {
+    public yw(t43 t43Var, int i, Bundle bundle) {
         this.a = (byte) 2;
     }
 

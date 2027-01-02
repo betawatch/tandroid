@@ -1,34 +1,44 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class hsb extends dsb {
-    @Override // dsb, org.telegram.tgnet.TLObject
+public final class hsb extends gsb {
+    public final /* synthetic */ byte a;
+
+    public /* synthetic */ hsb(byte b) {
+        this.a = b;
+    }
+
+    @Override // gsb, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-15361);
-        this.flags = readInt32;
-        this.channel = TLObject.hasFlag(readInt32, 1);
-        this.broadcast = TLObject.hasFlag(this.flags, 2);
-        this.isPublic = TLObject.hasFlag(this.flags, 4);
-        this.megagroup = TLObject.hasFlag(this.flags, 8);
-        this.request_needed = TLObject.hasFlag(this.flags, 64);
-        this.verified = TLObject.hasFlag(this.flags, 128);
-        this.scam = TLObject.hasFlag(this.flags, 256);
-        this.fake = TLObject.hasFlag(this.flags, 512);
-        this.title = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.about = inputSerializedData.readString(z);
+        switch (this.a) {
+            case 0:
+                this.duration = inputSerializedData.readInt32(z);
+                break;
+            default:
+                this.duration = inputSerializedData.readInt32(z);
+                this.title = inputSerializedData.readString(z);
+                this.performer = inputSerializedData.readString(z);
+                break;
         }
-        this.photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.participants_count = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.participants = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
+    }
+
+    @Override // gsb, org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        switch (this.a) {
+            case 0:
+                outputSerializedData.writeInt32(85215461);
+                outputSerializedData.writeInt32((int) this.duration);
+                break;
+            default:
+                outputSerializedData.writeInt32(-556656416);
+                outputSerializedData.writeInt32((int) this.duration);
+                outputSerializedData.writeString(this.title);
+                outputSerializedData.writeString(this.performer);
+                break;
         }
-        this.color = inputSerializedData.readInt32(z);
     }
 }

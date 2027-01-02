@@ -1,157 +1,71 @@
 // default package
 
 import android.content.Context;
-import android.text.SpannableString;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Wallet.c;
+import android.widget.HorizontalScrollView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class xg9 extends FrameLayout implements ss7 {
-    public final int a;
-    public final LinearLayout b;
-    public final xo c;
-    public final xo d;
-    public final fn2[] e;
-    public final fn2[] f;
-    public SpannableString h;
-    public long n;
-    public long r;
-    public long s;
-    public boolean w;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class xg9 extends HorizontalScrollView {
+    public final qg2 a;
+    public final un b;
+    public final un c;
+    public final /* synthetic */ ch9 d;
 
-    public xg9(int i, wue wueVar, Context context) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xg9(ch9 ch9Var, Context context) {
         super(context);
-        this.e = new fn2[1];
-        this.f = new fn2[1];
-        this.n = -1L;
-        this.a = i;
-        int M = pm.M(6.0f);
-        setPadding(M, M, M, M);
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.b = linearLayout;
-        linearLayout.setOrientation(1);
-        linearLayout.setGravity(21);
-        linearLayout.setPadding(pm.M(13.0f), 0, pm.M(14.0f), 0);
-        addView(linearLayout, g2i.c(-1.0f, -2));
-        xo a = a(context, wueVar);
-        this.c = a;
-        linearLayout.addView(a, g2i.r(-2, 18, 5));
-        xo a2 = a(context, wueVar);
-        this.d = a2;
-        linearLayout.addView(a2, g2i.r(-2, 18, 5));
-        b(false);
+        this.d = ch9Var;
+        this.a = new qg2((byte) 21);
+        q33 q33Var = q33.h;
+        this.b = new un(300L, this, q33Var);
+        this.c = new un(300L, this, q33Var);
     }
 
-    public static xo a(Context context, wue wueVar) {
-        xo xoVar = new xo(context, false, true, false);
-        xoVar.n = true;
-        xoVar.setOnWidthUpdatedListener(new oo(xoVar, (byte) 1));
-        xoVar.setTypeface(pm.o());
-        xoVar.setTextSize(pm.M(14.0f));
-        xoVar.setGravity(5);
-        bwe.U(xoVar, ave.A6, wueVar);
-        return xoVar;
-    }
-
-    public final void b(boolean z) {
-        l0b l0bVar;
-        wk wkVar;
-        boolean z2;
-        boolean z3;
-        int i = this.a;
-        l0b v = l0b.v(i, false);
-        l0b v2 = l0b.v(i, true);
-        long j = v.m().amount;
-        wk p = v2.p();
-        if (q65.c(i)) {
-            l0bVar = v2;
-            wkVar = wk.j(Math.max(0L, c.F(i).C()) + p.b, xk.b);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        float e = this.b.e(canScrollHorizontally(-1));
+        float e2 = this.c.e(canScrollHorizontally(1));
+        if (e > 0.0f || e2 > 0.0f) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(getScrollX(), 0.0f, getWidth() + getScrollX(), getHeight(), jq7.d4, 31);
         } else {
-            l0bVar = v2;
-            wkVar = p;
+            canvas2 = canvas;
         }
-        boolean z4 = v.e;
-        xo xoVar = this.d;
-        xo xoVar2 = this.c;
-        if (z4 && l0bVar.e) {
-            this.r = Math.max(0L, p.b);
-            this.s = q65.c(i) ? Math.max(0L, c.F(i).C()) : 0L;
-            xoVar2.c(n2b.j1(false, "⭐️".concat(rf6.E(j, ' ')), 0.7f, this.e), z, true);
-            if (wkVar.l()) {
-                xoVar.setVisibility(8);
-            } else {
-                xoVar.setVisibility(0);
-                String concat = "⭐️".concat(wkVar.o(2).d());
-                fn2[] fn2VarArr = this.f;
-                xoVar.c(n2b.j1(true, concat, 0.7f, fn2VarArr), z, true);
-                fn2 fn2Var = fn2VarArr[0];
-                if (fn2Var != null) {
-                    fn2Var.a(ave.Rl);
-                }
+        super.dispatchDraw(canvas2);
+        if (e > 0.0f || e2 > 0.0f) {
+            canvas2.save();
+            qg2 qg2Var = this.a;
+            if (e > 0.0f) {
+                RectF rectF = pm.P;
+                rectF.set(getScrollX(), 0.0f, pm.M(48.0f) + getScrollX(), getHeight());
+                qg2Var.l(canvas2, rectF, 0, e);
             }
-            this.n = j;
+            if (e2 > 0.0f) {
+                RectF rectF2 = pm.P;
+                rectF2.set((getWidth() + getScrollX()) - pm.M(48.0f), 0.0f, getWidth() + getScrollX(), getHeight());
+                qg2Var.l(canvas2, rectF2, 2, e2);
+            }
+            canvas2.restore();
+        }
+    }
+
+    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int mode = View.MeasureSpec.getMode(i);
+        if (mode == 1073741824) {
+            super.onMeasure(i, i2);
             return;
         }
-        if (this.h == null) {
-            SpannableString spannableString = new SpannableString("x");
-            this.h = spannableString;
-            z2 = false;
-            z3 = true;
-            spannableString.setSpan(new je6(pm.M(48.0f), xoVar2), 0, 1, 33);
-        } else {
-            z2 = false;
-            z3 = true;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
+        int measuredWidth = getMeasuredWidth();
+        int i3 = this.d.o0;
+        if (mode == Integer.MIN_VALUE) {
+            i3 = Math.min(i3, View.MeasureSpec.getSize(i));
         }
-        xoVar2.c(this.h, z2, z3);
-        xoVar.setVisibility(8);
-        this.n = -1L;
-        this.s = 0L;
-        this.r = 0L;
-    }
-
-    @Override // ss7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ws7.E3 || i == ws7.i4) {
-            b(true);
-        }
-    }
-
-    public View getContent() {
-        return this.b;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        b(false);
-        int i = this.a;
-        ws7.f(i).a(this, ws7.E3);
-        ws7.f(i).a(this, ws7.i4);
-        if (q65.c(i) && c.F(i).A() == null) {
-            c.F(i).O();
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        int i = this.a;
-        ws7.f(i).n(this, ws7.E3);
-        ws7.f(i).n(this, ws7.i4);
-    }
-
-    public void setSearchCloseMorph(float f) {
-        this.b.setAlpha(1.0f - Utilities.l(2.0f * f));
-        boolean z = f > 0.0f;
-        if (this.w == z || getBackground() == null) {
-            return;
-        }
-        this.w = z;
-        getBackground().setAlpha(z ? 0 : ws7.d4);
-        invalidate();
+        setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
     }
 }

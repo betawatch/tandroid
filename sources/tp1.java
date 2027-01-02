@@ -1,123 +1,97 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tp1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wu1 b;
+public final class tp1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ ju1 a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ nka c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ au1 e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ ku1 h;
 
-    public /* synthetic */ tp1(wu1 wu1Var, byte b) {
-        this.a = b;
-        this.b = wu1Var;
+    public tp1(ku1 ku1Var, ju1 ju1Var, boolean z, nka nkaVar, boolean z2, au1 au1Var, boolean z3) {
+        this.h = ku1Var;
+        this.a = ju1Var;
+        this.b = z;
+        this.c = nkaVar;
+        this.d = z2;
+        this.e = au1Var;
+        this.f = z3;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        xr1 xr1Var;
-        hc2 hc2Var;
-        z77 primaryMessageObject;
-        fac facVar;
-        byte b = this.a;
-        hc2 hc2Var2 = null;
-        wu1 wu1Var = this.b;
-        switch (b) {
-            case 0:
-                wu1Var.i6 = null;
-                if (wu1Var.getParentActivity() != null) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wu1Var.Na, wu1Var.getParentActivity());
-                    boolean T = gd2.T(wu1Var.e);
-                    bf bfVar = alertDialog$Builder.a;
-                    if (!T || wu1Var.e.megagroup) {
-                        bfVar.X = rf6.M0(2131748725, null);
-                        bfVar.V = rf6.M0(2131748724, null);
-                    } else {
-                        bfVar.X = rf6.M0(2131748727, null);
-                        bfVar.V = rf6.M0(2131748726, null);
-                    }
-                    alertDialog$Builder.j(rf6.M0(2131748723, null), new xl1(wu1Var, (byte) 6));
-                    alertDialog$Builder.g(rf6.M0(2131752532, null), new xl1(wu1Var, (byte) 7));
-                    wu1Var.showDialog(bfVar);
-                    break;
-                }
-                break;
-            case 1:
-                wu1Var.r5();
-                break;
-            case 2:
-                wu1Var.d5();
-                break;
-            case 3:
-                if (!e.hasSheets(wu1Var) && (xr1Var = wu1Var.e0) != null) {
-                    xr1Var.setFieldFocused(true);
-                    wu1Var.e0.v1();
-                    break;
-                }
-                break;
-            case 4:
-                wu1Var.Yd();
-                wu1Var.W7();
-                pm.e0(wu1Var.E0, new zl1(wu1Var, (byte) 5));
-                wu1Var.N5();
-                pr1 pr1Var = wu1Var.q3;
-                if (pr1Var != null) {
-                    pr1Var.setTranslationX(wu1Var.x7() / 2.0f);
-                }
-                or1 or1Var = wu1Var.r3;
-                if (or1Var != null) {
-                    or1Var.setTranslationX(wu1Var.x7() / 2.0f);
-                }
-                FrameLayout frameLayout = wu1Var.j1;
-                if (frameLayout != null) {
-                    frameLayout.setTranslationX(wu1Var.x7() / 2.0f);
-                }
-                wu1Var.l5();
-                wu1Var.M5();
-                break;
-            case 5:
-                y4f m0 = y4f.m0(-wu1Var.q6, 0L);
-                m0.H = wu1Var;
-                wu1Var.presentFragment(m0);
-                break;
-            case 6:
-                FrameLayout.LayoutParams e = g2i.e(-1, -2, 87);
-                e.bottomMargin = wu1Var.e0.getMeasuredHeight();
-                wu1Var.q1.addView(wu1Var.R1, e);
-                wu1Var.R1.setTranslationY(-pm.n);
-                wu1Var.R1.q(0.0f, wu1Var.e0.getEmojiButton().getX() + pm.M(22.0f));
-                wu1Var.R1.y();
-                break;
-            case 7:
-                int i = wu1.Yd;
-                wu1Var.s5();
-                break;
-            case 8:
-                int i2 = wu1.Yd;
-                if (wu1Var.S1 == null) {
-                    for (int childCount = wu1Var.E0.getChildCount() - 1; childCount >= 0; childCount--) {
-                        View childAt = wu1Var.E0.getChildAt(childCount);
-                        if ((childAt instanceof hc2) && (primaryMessageObject = (hc2Var = (hc2) childAt).getPrimaryMessageObject()) != null && (facVar = primaryMessageObject.k) != null && facVar.via_business_bot_id != 0) {
-                            hc2Var2 = hc2Var;
-                        }
-                    }
-                    wu1Var.mc(hc2Var2);
-                    break;
-                }
-                break;
-            case 9:
-                int i3 = wu1.Yd;
-                wu1Var.sb();
-                break;
-            default:
-                if (wu1Var.getParentLayout() != null) {
-                    l6f.U0(wu1Var);
-                    break;
-                }
-                break;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        ku1 ku1Var = this.h;
+        ju1[] ju1VarArr = ku1Var.V2;
+        nka[] nkaVarArr = ku1Var.W2;
+        vf0[] vf0VarArr = ku1Var.U2;
+        Object tag = ku1Var.Y2.getTag();
+        NumberTextView numberTextView = ku1Var.Y2;
+        if (tag != null) {
+            numberTextView.setVisibility(4);
+            int l7 = ku1Var.l7();
+            ku1Var.Y2.a(Math.min(l7 - 1, Math.max(1, l7 - ku1Var.f5[0])), false);
+        } else {
+            numberTextView.setAlpha(1.0f);
         }
+        ku1Var.Y2.setTranslationY(0.0f);
+        nkaVarArr[0].setTranslationX(0.0f);
+        nkaVarArr[1].setTranslationX(0.0f);
+        ku1Var.Y2.setTranslationX(ku1Var.Z2 + 0.0f);
+        ju1 ju1Var = this.a;
+        ju1Var.setTranslationY(0.0f);
+        nka nkaVar = this.c;
+        if (!this.b) {
+            ju1Var.setTranslationY(0.0f);
+            nkaVar.setTranslationY(0.0f);
+        }
+        boolean z = this.d;
+        au1 au1Var = this.e;
+        if (!z) {
+            au1Var.setTranslationY(0.0f);
+        }
+        ju1VarArr[0].setTranslationX(0.0f);
+        ju1VarArr[1].setTranslationX(0.0f);
+        vf0VarArr[1].setAlpha(1.0f);
+        vf0VarArr[1].setScaleX(1.0f);
+        vf0VarArr[1].setScaleY(1.0f);
+        vf0VarArr[0].setAlpha(1.0f);
+        vf0VarArr[0].setScaleX(1.0f);
+        vf0VarArr[0].setScaleY(1.0f);
+        nka nkaVar2 = nkaVarArr[0];
+        nkaVarArr[1] = nkaVar2;
+        nkaVarArr[0] = nkaVar;
+        nkaVar2.setVisibility(4);
+        au1[] au1VarArr = ku1Var.X2;
+        au1 au1Var2 = au1VarArr[0];
+        au1VarArr[1] = au1Var2;
+        au1VarArr[0] = au1Var;
+        au1Var2.setVisibility(4);
+        ju1 ju1Var2 = ju1VarArr[0];
+        if (ju1Var != ju1Var2) {
+            ju1VarArr[1] = ju1Var2;
+            ju1VarArr[0] = ju1Var;
+            ju1Var2.setVisibility(4);
+        }
+        if (this.f) {
+            vf0VarArr[1].setImageBitmap(null);
+            vf0VarArr[1].setVisibility(4);
+        }
+        vf0 vf0Var = vf0VarArr[1];
+        vf0 vf0Var2 = vf0VarArr[0];
+        vf0VarArr[1] = vf0Var2;
+        vf0VarArr[0] = vf0Var;
+        vf0Var2.setAlpha(1.0f);
+        vf0VarArr[1].setScaleX(1.0f);
+        vf0VarArr[1].setScaleY(1.0f);
+        vf0VarArr[1].setVisibility(4);
+        ku1Var.a3[0] = null;
+        ku1Var.T2 = false;
     }
 }

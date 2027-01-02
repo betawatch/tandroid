@@ -1,61 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class mb0 {
-    public final Integer a;
-    public final Object b;
-    public final xr8 c;
-    public final gc0 d;
+    public Object a;
+    public Object b;
+    public Object c;
+    public Object d;
+    public Object e = new aze();
+    public Object f;
+    public Object g;
+    public Object h;
+    public Object i;
+    public Object j;
 
-    public mb0(Integer num, Object obj, xr8 xr8Var, gc0 gc0Var) {
-        this.a = num;
-        if (obj == null) {
-            scg.i("Null payload");
-            throw null;
-        }
-        this.b = obj;
-        this.c = xr8Var;
-        this.d = gc0Var;
+    public mb0(m64 m64Var, g64 g64Var, peb pebVar, int i, int i2, int i3, int i4) {
+        this.a = m64Var;
+        this.c = g64Var;
+        this.d = pebVar;
+        this.f = pebVar.a(m64Var.t, new hp3(this, (byte) 2));
+        this.g = new ibb(this, i);
+        this.h = new oc(this, i2);
+        this.i = new jbb(this, i3);
+        this.j = new kbb(this, i4);
+        w40 w40Var = new w40(this, (byte) 3);
+        this.b = w40Var;
+        m64Var.m.a(w40Var);
     }
 
-    public static mb0 a(Object obj) {
-        return new mb0(null, obj, xr8.a, null);
+    public final void a(String str, String str2) {
+        HashMap hashMap = (HashMap) this.h;
+        if (hashMap != null) {
+            hashMap.put(str, str2);
+        } else {
+            fce.b("Property \"autoMetadata\" has not been set");
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final nb0 b() {
+        String str = ((String) this.a) == null ? " transportName" : "";
+        if (((z24) this.e) == null) {
+            str = str.concat(" encodedPayload");
         }
-        if (!(obj instanceof mb0)) {
-            return false;
+        if (((Long) this.f) == null) {
+            str = str.concat(" eventMillis");
         }
-        mb0 mb0Var = (mb0) obj;
-        Integer num = mb0Var.a;
-        Integer num2 = this.a;
-        if (num2 == null) {
-            if (num != null) {
-                return false;
-            }
-        } else if (!num2.equals(num)) {
-            return false;
+        if (((Long) this.g) == null) {
+            str = str.concat(" uptimeMillis");
         }
-        if (!this.b.equals(mb0Var.b) || !this.c.equals(mb0Var.c)) {
-            return false;
+        if (((HashMap) this.h) == null) {
+            str = str.concat(" autoMetadata");
         }
-        gc0 gc0Var = mb0Var.d;
-        gc0 gc0Var2 = this.d;
-        return gc0Var2 == null ? gc0Var == null : gc0Var2.equals(gc0Var);
-    }
-
-    public final int hashCode() {
-        Integer num = this.a;
-        int hashCode = ((((((num == null ? 0 : num.hashCode()) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003;
-        gc0 gc0Var = this.d;
-        return (hashCode ^ (gc0Var != null ? gc0Var.hashCode() : 0)) * 1000003;
-    }
-
-    public final String toString() {
-        return "Event{code=" + this.a + ", payload=" + this.b + ", priority=" + this.c + ", productData=" + this.d + ", eventContext=null}";
+        if (str.isEmpty()) {
+            return new nb0((String) this.a, (Integer) this.c, (z24) this.e, ((Long) this.f).longValue(), ((Long) this.g).longValue(), (HashMap) this.h, (Integer) this.d, (String) this.b, (byte[]) this.i, (byte[]) this.j);
+        }
+        fce.b("Missing required properties:".concat(str));
+        return null;
     }
 }

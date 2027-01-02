@@ -9,7 +9,7 @@ import org.chromium.support_lib_boundary.JsReplyProxyBoundaryInterface;
 import org.webrtc.TextureBufferImpl;
 import org.webrtc.VideoFrame;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ul implements Callable {
     public final /* synthetic */ byte a;
@@ -31,39 +31,39 @@ public final /* synthetic */ class ul implements Callable {
                 try {
                     return (Boolean) ((zl) obj).run();
                 } catch (Exception e) {
-                    qe4.g(e, true);
+                    xc4.g(e, true);
                     return Boolean.FALSE;
                 }
             case 1:
-                fz2 fz2Var = (fz2) ((be1) obj).f;
-                fz2Var.getClass();
-                f17.r();
-                e17 e17Var = fz2Var.c;
-                xf4 xf4Var = (xf4) e17Var.c;
-                String str = (String) e17Var.b;
-                if (new File((File) xf4Var.c, str).exists()) {
+                fy2 fy2Var = (fy2) ((vd1) obj).f;
+                fy2Var.getClass();
+                yy6.s();
+                yg2 yg2Var = fy2Var.c;
+                ee4 ee4Var = (ee4) yg2Var.c;
+                String str = (String) yg2Var.b;
+                if (new File((File) ee4Var.c, str).exists()) {
                     if (Log.isLoggable("FirebaseCrashlytics", 2)) {
                         Log.v("FirebaseCrashlytics", "Found previous crash marker.", null);
                     }
-                    new File((File) ((xf4) e17Var.c).c, str).delete();
-                } else if (fz2Var.e() == null || !fz2Var.j.c()) {
+                    new File((File) ((ee4) yg2Var.c).c, str).delete();
+                } else if (fy2Var.e() == null || !fy2Var.j.c()) {
                     z = false;
                 }
                 return Boolean.valueOf(z);
             case 2:
-                return new vy5((JsReplyProxyBoundaryInterface) obj);
+                return new tw5((JsReplyProxyBoundaryInterface) obj);
             case 3:
-                n39 n39Var = (n39) ((xc9) obj).c;
-                ud3 ud3Var = (ud3) n39Var.f;
-                rfa rfaVar = (rfa) n39Var.c;
-                String str2 = ud3Var.a;
-                f17.s();
+                e09 e09Var = (e09) ((lq8) obj).c;
+                qc3 qc3Var = (qc3) e09Var.f;
+                fba fbaVar = (fba) e09Var.c;
+                String str2 = qc3Var.a;
+                yy6.z();
                 try {
-                    HashMap b2 = ud3.b(rfaVar);
-                    oh2 oh2Var = new oh2(str2, b2);
-                    oh2Var.A("User-Agent", "Crashlytics Android SDK/20.1.1");
-                    oh2Var.A("X-CRASHLYTICS-DEVELOPER-TOKEN", "470fa2b4ae81cd56ecbcda9735803434cec591fa");
-                    ud3.a(oh2Var, rfaVar);
+                    HashMap b2 = qc3.b(fbaVar);
+                    qg2 qg2Var = new qg2(str2, b2);
+                    qg2Var.z("User-Agent", "Crashlytics Android SDK/20.1.1");
+                    qg2Var.z("X-CRASHLYTICS-DEVELOPER-TOKEN", "470fa2b4ae81cd56ecbcda9735803434cec591fa");
+                    qc3.a(qg2Var, fbaVar);
                     String concat = "Requesting settings from ".concat(str2);
                     if (Log.isLoggable("FirebaseCrashlytics", 3)) {
                         Log.d("FirebaseCrashlytics", concat, null);
@@ -72,7 +72,7 @@ public final /* synthetic */ class ul implements Callable {
                     if (Log.isLoggable("FirebaseCrashlytics", 2)) {
                         Log.v("FirebaseCrashlytics", str3, null);
                     }
-                    return ud3Var.c(oh2Var.n());
+                    return qc3Var.c(qg2Var.n());
                 } catch (IOException e2) {
                     Log.e("FirebaseCrashlytics", "Settings request failed.", e2);
                     return null;

@@ -1,360 +1,381 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextUtils;
-import android.view.View;
+import android.content.SharedPreferences;
+import j$.util.concurrent.ConcurrentHashMap;
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.concurrent.atomic.AtomicReference;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class w77 implements em7 {
-    public float H;
-    public z77 I;
-    public int J;
-    public a61 K;
-    public boolean L;
-    public boolean M;
-    public boolean N;
-    public String O;
-    public ore P;
-    public int Q;
-    public boolean R;
-    public int S;
-    public Drawable T;
-    public ore U;
-    public int V;
-    public rq9 W;
-    public Paint X;
-    public boolean Y;
-    public Paint Z;
-    public boolean a;
-    public boolean b;
-    public int c;
-    public StaticLayout e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
-    public int s;
-    public int w;
-    public byte x;
-    public final AtomicReference d = new AtomicReference();
-    public final ArrayList y = new ArrayList();
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final /* synthetic */ class w77 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rd7 b;
 
-    public static String b(String str) {
-        if (str == null) {
-            return null;
-        }
-        String replaceAll = str.toLowerCase().replaceAll("\\W|lang$", "");
-        replaceAll.getClass();
-        switch (replaceAll) {
-            case "actionscript":
-                return "ActionScript";
-            case "aspnet":
-                return "ASP.NET";
-            case "bbcode":
-                return "BBCode";
-            case "csharp":
-            case "cs":
-                return "C#";
-            case "fsharp":
-                return "F#";
-            case "matlab":
-            case "r":
-            case "tl":
-            case "asm":
-            case "css":
-            case "csv":
-            case "ini":
-            case "jsx":
-            case "php":
-            case "qml":
-            case "sql":
-            case "tsx":
-            case "xml":
-            case "yml":
-            case "glsl":
-            case "hlsl":
-            case "html":
-            case "http":
-            case "json":
-            case "less":
-            case "nasm":
-            case "sass":
-            case "scss":
-            case "wasm":
-            case "yaml":
-            case "cobol":
-            case "json5":
-            case "jsonp":
-                return str.toUpperCase();
-            case "python":
-            case "py":
-                return "Python";
-            case "typescript":
-            case "ts":
-                return "TypeScript";
-            case "js":
-            case "javascript":
-                return "JavaScript";
-            case "md":
-            case "markdown":
-                return "Markdown";
-            case "rb":
-            case "ruby":
-                return "Ruby";
-            case "cpp":
-                return "C++";
-            case "tlb":
-            case "tl-b":
-                return "TL-B";
-            case "func":
-                return "FunC";
-            case "objc":
-            case "objectivec":
-                return "Objective-C";
-            case "vbnet":
-                return "VB.NET";
-            case "autohotkey":
-                return "AutoHotKey";
-            case "visual-basic":
-                return "Visual Basic";
-            case "gdscript":
-                return "GDScript";
+    public /* synthetic */ w77(rd7 rd7Var, byte b) {
+        this.a = b;
+        this.b = rd7Var;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, bvb bvbVar) {
+        byte b = this.a;
+        byte b2 = 16;
+        byte b3 = 2;
+        byte b4 = 13;
+        byte b5 = 3;
+        final byte b6 = 1;
+        final byte b7 = 0;
+        final rd7 rd7Var = this.b;
+        switch (b) {
+            case 0:
+                rd7Var.getClass();
+                pm.h3(new x77(rd7Var, tLObject, b5));
+                break;
+            case 1:
+                if (bvbVar == null && (tLObject instanceof bld)) {
+                    bld bldVar = (bld) tLObject;
+                    rd7Var.b4(bldVar.pts, -1, bldVar.pts_count);
+                    break;
+                }
+                break;
+            case 2:
+                rd7Var.C2 = false;
+                if (tLObject instanceof vkd) {
+                    rd7Var.D2 = ((vkd) tLObject).expires;
+                } else if (tLObject instanceof ukd) {
+                    ukd ukdVar = (ukd) tLObject;
+                    rd7Var.D2 = ukdVar.expires;
+                    pm.h3(new tz6(rd7Var, ukdVar, b2));
+                } else {
+                    rd7Var.D2 = rd7Var.getConnectionsManager().getCurrentTime() + 3600;
+                }
+                rd7Var.c4.edit().putInt("nextTosCheckTime", rd7Var.D2).commit();
+                break;
+            case 3:
+                if (bvbVar == null) {
+                    bld bldVar2 = (bld) tLObject;
+                    rd7Var.b4(bldVar2.pts, -1, bldVar2.pts_count);
+                    break;
+                }
+                break;
+            case 4:
+                rd7Var.getClass();
+                if (bvbVar == null) {
+                    rd7Var.d4((k8d) tLObject, false);
+                    break;
+                }
+                break;
+            case 5:
+                if (bvbVar == null) {
+                    w8d b22 = rd7Var.b2(Long.valueOf(rd7Var.getUserConfig().e()));
+                    if (b22 == null) {
+                        b22 = rd7Var.getUserConfig().f();
+                        rd7Var.n4(b22, true, false);
+                    } else {
+                        rd7Var.getUserConfig().v(b22);
+                    }
+                    if (b22 != null) {
+                        psd psdVar = (psd) tLObject;
+                        ArrayList<qnc> arrayList = psdVar.photo.sizes;
+                        qnc y = sc4.y(arrayList, 100, false, null, false);
+                        qnc y2 = sc4.y(arrayList, 1000, false, null, false);
+                        v9d v9dVar = new v9d();
+                        b22.photo = v9dVar;
+                        v9dVar.photo_id = psdVar.photo.id;
+                        if (y != null) {
+                            v9dVar.photo_small = y.location;
+                        }
+                        if (y2 != null) {
+                            v9dVar.photo_big = y2.location;
+                        }
+                        rd7Var.W0(b22.id).f();
+                        rd7Var.W0(b22.id).a(0, 80);
+                        ArrayList arrayList2 = new ArrayList();
+                        arrayList2.add(b22);
+                        rd7Var.getMessagesStorage().s1(arrayList2, null, false, true);
+                        pm.h3(new i87(rd7Var, b4));
+                        break;
+                    }
+                }
+                break;
+            case 6:
+                rd7Var.getClass();
+                if (tLObject instanceof Vector) {
+                    ArrayList<T> arrayList3 = ((Vector) tLObject).objects;
+                    ArrayList arrayList4 = new ArrayList();
+                    for (int i = 0; i < arrayList3.size(); i++) {
+                        if (arrayList3.get(i) instanceof w8d) {
+                            arrayList4.add((w8d) arrayList3.get(i));
+                        }
+                    }
+                    rd7Var.getMessagesController().o4(arrayList4, false);
+                    break;
+                }
+                break;
+            case 7:
+                rd7Var.getClass();
+                if (tLObject != null) {
+                    rd7Var.d4((k8d) tLObject, false);
+                    break;
+                }
+                break;
+            case 8:
+                if (bvbVar == null) {
+                    pm.h3(new x77(rd7Var, tLObject, (byte) 4));
+                    break;
+                }
+                break;
+            case 9:
+                pm.h3(new x77(rd7Var, tLObject, (byte) 5));
+                break;
+            case 10:
+                rd7Var.getClass();
+                if (tLObject != null) {
+                    rd7Var.d4((k8d) tLObject, false);
+                    break;
+                }
+                break;
+            case 11:
+                if (bvbVar == null) {
+                    rd7Var.H2 = System.currentTimeMillis();
+                    rd7Var.K2 = false;
+                    rd7Var.J2 = (byte) 0;
+                } else {
+                    long j = rd7Var.H2;
+                    if (j != 0) {
+                        rd7Var.H2 = j + 5000;
+                    }
+                }
+                rd7Var.I2 = 0;
+                break;
+            case 12:
+                if (bvbVar == null) {
+                    rd7Var.K2 = true;
+                } else {
+                    long j2 = rd7Var.H2;
+                    if (j2 != 0) {
+                        rd7Var.H2 = j2 + 5000;
+                    }
+                }
+                rd7Var.I2 = 0;
+                break;
+            case 13:
+                rd7Var.getClass();
+                pm.h3(new x77(rd7Var, tLObject, b7));
+                break;
+            case 14:
+                rd7Var.getClass();
+                if (tLObject != null) {
+                    rd7Var.d4((k8d) tLObject, false);
+                    pm.h3(new i87(rd7Var, (byte) 29));
+                    break;
+                }
+                break;
+            case 15:
+                if (tLObject != null) {
+                    rd7Var.d4((k8d) tLObject, false);
+                    pm.h3(new vb7(rd7Var, (byte) 3));
+                    break;
+                }
+                break;
+            case 16:
+                pm.h3(new x77(rd7Var, tLObject, b6));
+                break;
+            case 17:
+                pm.h3(new x77(rd7Var, tLObject, (byte) 6));
+                break;
+            case 18:
+                rd7Var.getClass();
+                if (bvbVar == null) {
+                    bld bldVar3 = (bld) tLObject;
+                    rd7Var.b4(bldVar3.pts, -1, bldVar3.pts_count);
+                    break;
+                }
+                break;
+            case 19:
+                rd7Var.getClass();
+                if (tLObject != null) {
+                    rd7Var.d4((k8d) tLObject, false);
+                    pm.h3(new vb7(rd7Var, (byte) 1));
+                    break;
+                }
+                break;
+            case 20:
+                pm.h3(new x77(rd7Var, tLObject, (byte) 7));
+                break;
+            case 21:
+                if (tLObject instanceof Vector) {
+                    ArrayList arrayList5 = new ArrayList();
+                    Vector vector = (Vector) tLObject;
+                    while (b7 < vector.objects.size()) {
+                        arrayList5.add((lrb) vector.objects.get(b7));
+                        b7++;
+                    }
+                    hg7 messagesStorage = rd7Var.getMessagesStorage();
+                    messagesStorage.a.b(new ka7(messagesStorage, arrayList5, new vb7(rd7Var, (byte) 16), b4));
+                    break;
+                } else if (tLObject instanceof imd) {
+                    imd imdVar = (imd) tLObject;
+                    boolean z = rd7Var.s4;
+                    boolean z2 = imdVar.tags_enabled;
+                    if (z != z2) {
+                        SharedPreferences.Editor edit = rd7Var.d4.edit();
+                        rd7Var.s4 = z2;
+                        edit.putBoolean("folderTags", z2).apply();
+                        pm.h3(new vb7(rd7Var, (byte) 17));
+                    }
+                    hg7 messagesStorage2 = rd7Var.getMessagesStorage();
+                    messagesStorage2.a.b(new ka7(messagesStorage2, imdVar.filters, new vb7(rd7Var, (byte) 18), b4));
+                    break;
+                } else {
+                    pm.h3(new vb7(rd7Var, (byte) 19));
+                    break;
+                }
+            case 22:
+                if (tLObject instanceof ikd) {
+                    final ikd ikdVar = (ikd) tLObject;
+                    pm.h3(new Runnable() { // from class: g97
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b8 = b6;
+                            ikd ikdVar2 = ikdVar;
+                            rd7 rd7Var2 = rd7Var;
+                            switch (b8) {
+                                case 0:
+                                    rd7Var2.a5 = false;
+                                    rd7Var2.L3 = vz0.f(1, ikdVar2);
+                                    rd7Var2.d4.edit().putString("profilePeerColors", rd7Var2.L3.toString()).apply();
+                                    break;
+                                default:
+                                    rd7Var2.Z4 = false;
+                                    rd7Var2.K3 = vz0.f(0, ikdVar2);
+                                    rd7Var2.d4.edit().putString("peerColors", rd7Var2.K3.toString()).apply();
+                                    break;
+                            }
+                        }
+                    });
+                    break;
+                }
+                break;
+            case 23:
+                if (tLObject instanceof ikd) {
+                    final ikd ikdVar2 = (ikd) tLObject;
+                    pm.h3(new Runnable() { // from class: g97
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b8 = b7;
+                            ikd ikdVar22 = ikdVar2;
+                            rd7 rd7Var2 = rd7Var;
+                            switch (b8) {
+                                case 0:
+                                    rd7Var2.a5 = false;
+                                    rd7Var2.L3 = vz0.f(1, ikdVar22);
+                                    rd7Var2.d4.edit().putString("profilePeerColors", rd7Var2.L3.toString()).apply();
+                                    break;
+                                default:
+                                    rd7Var2.Z4 = false;
+                                    rd7Var2.K3 = vz0.f(0, ikdVar22);
+                                    rd7Var2.d4.edit().putString("peerColors", rd7Var2.K3.toString()).apply();
+                                    break;
+                            }
+                        }
+                    });
+                    break;
+                }
+                break;
+            case 24:
+                rd7Var.f2 = false;
+                if (bvbVar == null) {
+                    eud eudVar = (eud) tLObject;
+                    rd7Var.getMessagesStorage().O1(eudVar.date);
+                    rd7Var.getMessagesStorage().P1(eudVar.pts);
+                    rd7Var.getMessagesStorage().R1(eudVar.seq);
+                    rd7Var.getMessagesStorage().Q1(eudVar.qts);
+                    for (int i2 = 0; i2 < 3; i2++) {
+                        rd7Var.e4(i2, 2);
+                    }
+                    hg7 messagesStorage3 = rd7Var.getMessagesStorage();
+                    hg7 messagesStorage4 = rd7Var.getMessagesStorage();
+                    messagesStorage4.K();
+                    int i3 = messagesStorage4.w;
+                    hg7 messagesStorage5 = rd7Var.getMessagesStorage();
+                    messagesStorage5.K();
+                    int i4 = messagesStorage5.r;
+                    hg7 messagesStorage6 = rd7Var.getMessagesStorage();
+                    messagesStorage6.K();
+                    int i5 = messagesStorage6.n;
+                    hg7 messagesStorage7 = rd7Var.getMessagesStorage();
+                    messagesStorage7.K();
+                    messagesStorage3.G1(i3, i4, i5, messagesStorage7.s);
+                    break;
+                } else if (bvbVar.code != 401) {
+                    rd7Var.f3();
+                    break;
+                }
+                break;
+            case 25:
+                pm.h3(new x77(rd7Var, tLObject, b3));
+                break;
+            case 26:
+                rd7 rd7Var2 = this.b;
+                ConcurrentHashMap concurrentHashMap = rd7Var2.V;
+                ConcurrentHashMap concurrentHashMap2 = rd7Var2.U;
+                if (tLObject != null) {
+                    dod dodVar = (dod) tLObject;
+                    ArrayList arrayList6 = new ArrayList();
+                    for (int i6 = 0; i6 < dodVar.dialogs.size(); i6++) {
+                        krb krbVar = dodVar.dialogs.get(i6);
+                        pth.w(krbVar);
+                        Integer num = (Integer) concurrentHashMap2.get(Long.valueOf(krbVar.id));
+                        if (num == null) {
+                            num = 0;
+                        }
+                        concurrentHashMap2.put(Long.valueOf(krbVar.id), Integer.valueOf(Math.max(krbVar.read_inbox_max_id, num.intValue())));
+                        if (num.intValue() == 0) {
+                            if (krbVar.peer.channel_id != 0) {
+                                l6d l6dVar = new l6d();
+                                l6dVar.channel_id = krbVar.peer.channel_id;
+                                l6dVar.max_id = krbVar.read_inbox_max_id;
+                                l6dVar.still_unread_count = krbVar.unread_count;
+                                arrayList6.add(l6dVar);
+                            } else {
+                                q6d q6dVar = new q6d();
+                                q6dVar.peer = krbVar.peer;
+                                q6dVar.max_id = krbVar.read_inbox_max_id;
+                                arrayList6.add(q6dVar);
+                            }
+                        }
+                        Integer num2 = (Integer) concurrentHashMap.get(Long.valueOf(krbVar.id));
+                        if (num2 == null) {
+                            num2 = 0;
+                        }
+                        concurrentHashMap.put(Long.valueOf(krbVar.id), Integer.valueOf(Math.max(krbVar.read_outbox_max_id, num2.intValue())));
+                        if (krbVar.read_outbox_max_id > num2.intValue()) {
+                            if (krbVar.peer.channel_id != 0) {
+                                m6d m6dVar = new m6d();
+                                m6dVar.channel_id = krbVar.peer.channel_id;
+                                m6dVar.max_id = krbVar.read_outbox_max_id;
+                                arrayList6.add(m6dVar);
+                            } else {
+                                r6d r6dVar = new r6d();
+                                r6dVar.peer = krbVar.peer;
+                                r6dVar.max_id = krbVar.read_outbox_max_id;
+                                arrayList6.add(r6dVar);
+                            }
+                        }
+                    }
+                    if (!arrayList6.isEmpty()) {
+                        rd7Var2.c4(arrayList6, null, null, false, 0);
+                        break;
+                    }
+                }
+                break;
             default:
-                return str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase();
+                pm.h3(new vb7(rd7Var, (byte) 20));
+                break;
         }
-    }
-
-    @Override // em7
-    public final Layout a() {
-        return this.e;
-    }
-
-    public final int c() {
-        return pm.M(this.Y ? 28.0f : 15.0f);
-    }
-
-    public final float d(nc2 nc2Var) {
-        boolean h;
-        if (nc2Var.h3) {
-            HashSet hashSet = nc2Var.g3;
-            h = true;
-            if (hashSet != null && hashSet.contains(Integer.valueOf(this.c))) {
-                h = false;
-            }
-        } else {
-            h = h();
-        }
-        return pm.V1(h ? 1.0f : 0.0f, h() ? 1.0f : 0.0f, nc2Var.N1);
-    }
-
-    @Override // em7
-    public final boolean e() {
-        return false;
-    }
-
-    @Override // em7
-    public final View f() {
-        return null;
-    }
-
-    @Override // em7
-    public final String g() {
-        return null;
-    }
-
-    public final boolean h() {
-        HashSet hashSet;
-        z77 z77Var = this.I;
-        return z77Var == null || (hashSet = z77Var.K0) == null || !hashSet.contains(Integer.valueOf(this.c));
-    }
-
-    public final int i() {
-        return pm.M(this.P != null ? 32.0f : 12.0f);
-    }
-
-    public final int j() {
-        StaticLayout staticLayout;
-        return (this.P != null || (staticLayout = this.e) == null || staticLayout.getLineCount() == 0) ? pm.M(8.0f) + (-i()) : Math.round(((this.e.getLineBottom(0) + this.e.getLineTop(0)) / 2.0f) - (pm.M(18.0f) / 2.0f));
-    }
-
-    public final int k() {
-        Drawable drawable;
-        if (this.U == null || (drawable = this.T) == null) {
-            return 0;
-        }
-        return (int) Math.ceil((drawable.getIntrinsicWidth() * 0.8f) + pm.M(5.0f) + this.U.c + pm.M(24.0f));
-    }
-
-    public final void l(Canvas canvas, float f, int i, int i2, boolean z, float f2) {
-        Canvas canvas2;
-        int i3;
-        float f3;
-        Paint paint = this.Z;
-        if (paint == null) {
-            paint = new Paint(1);
-            this.Z = paint;
-        }
-        paint.setColor(ave.q1(f2, i));
-        RectF rectF = pm.P;
-        rectF.set(0.0f, -i(), f, pm.M(12.0f) + this.w);
-        canvas.drawRoundRect(rectF, pm.M(12.0f), pm.M(12.0f), this.Z);
-        int M = this.R ? pm.M(28.0f) : 0;
-        ore oreVar = this.P;
-        if (oreVar != null) {
-            oreVar.p = zo6.A(26.0f, (int) f, M);
-            canvas2 = canvas;
-            i3 = i2;
-            f3 = f2;
-            oreVar.c(pm.M(14.0f), pm.M(17.0f) + (-i()), f3, i3, canvas2);
-        } else {
-            canvas2 = canvas;
-            i3 = i2;
-            f3 = f2;
-        }
-        if (this.R) {
-            if (this.S != i3) {
-                Drawable drawable = this.T;
-                this.S = i3;
-                drawable.setColorFilter(new PorterDuffColorFilter(i3, PorterDuff.Mode.SRC_IN));
-            }
-            this.T.setAlpha((int) (f3 * 255.0f * (z ? 0.5f : 1.0f)));
-            int M2 = ((int) f) - pm.M(10.0f);
-            int j = j();
-            this.T.setBounds(M2 - pm.M(18.0f), j, M2, pm.M(18.0f) + j);
-            this.T.draw(canvas2);
-        }
-    }
-
-    public final void m(Canvas canvas, RectF rectF, int i, int i2, float f) {
-        if (this.R) {
-            int q1 = ave.q1(0.1f, i);
-            if (this.V != q1) {
-                rq9 rq9Var = this.W;
-                this.V = q1;
-                ave.G1(rq9Var, q1, true);
-            }
-            this.W.setBounds(pm.M(3.0f) + ((int) rectF.left), (int) (rectF.bottom - pm.M(38.0f)), (int) rectF.right, (int) rectF.bottom);
-            int i3 = (int) (255.0f * f);
-            this.W.setAlpha(i3);
-            if (this.W.getCallback() != null) {
-                this.W.draw(canvas);
-            }
-            this.X.setColor(en2.p(i2, 38));
-            canvas.drawRect(rectF.left + pm.M(10.0f), (rectF.bottom - pm.M(38.0f)) - pm.i1(), rectF.right - pm.M(6.66f), rectF.bottom - pm.M(38.0f), this.X);
-            float centerX = rectF.centerX() - (Math.min(rectF.width() - pm.M(12.0f), ((this.T.getIntrinsicWidth() * 0.8f) + pm.M(5.0f)) + this.U.c) / 2.0f);
-            float M = rectF.bottom - (pm.M(38.0f) / 2.0f);
-            if (this.S != i) {
-                Drawable drawable = this.T;
-                this.S = i;
-                drawable.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
-            }
-            this.T.setAlpha(i3);
-            this.T.setBounds((int) centerX, (int) (M - ((r1.getIntrinsicHeight() * 0.8f) / 2.0f)), (int) ((this.T.getIntrinsicWidth() * 0.8f) + centerX), (int) zo6.e(this.T.getIntrinsicHeight(), 0.8f, 2.0f, M));
-            this.T.draw(canvas);
-            float intrinsicWidth = (this.T.getIntrinsicWidth() * 0.8f) + pm.M(5.0f) + centerX;
-            ore oreVar = this.U;
-            oreVar.p = pm.M(12.0f) + ((int) (r11 - ((this.T.getIntrinsicWidth() * 0.8f) + pm.M(5.0f))));
-            oreVar.c(intrinsicWidth, M, f, i, canvas);
-        }
-    }
-
-    public final int n(nc2 nc2Var) {
-        boolean z = this.N;
-        int i = this.w;
-        if (!z) {
-            return i;
-        }
-        return pm.Y1(d(nc2Var), i, this.J);
-    }
-
-    public final boolean o(float f, float f2, float f3) {
-        if (!this.R || f < f3 - pm.M(38.0f) || f > f3 || f2 < (-i())) {
-            return false;
-        }
-        return f2 <= ((float) (pm.M(26.0f) + j()));
-    }
-
-    public final boolean p() {
-        byte b = this.x;
-        return (b & 1) != 0 && (b & 2) == 0;
-    }
-
-    public final void q(int i, String str, boolean z) {
-        boolean z2 = i >= 75 && !z;
-        this.R = z2;
-        if (z2) {
-            this.U = new ore(rf6.M0(2131751688, null).toUpperCase(), oia.S0 - 3, pm.o());
-            Drawable e = c50.e(a.b, R.drawable.msg_copy);
-            this.T = e;
-            e.setColorFilter(new PorterDuffColorFilter(this.S, PorterDuff.Mode.SRC_IN));
-            this.W = ave.Y(this.V, 0, 0, Math.min(5, oia.U0), 0);
-            this.X = new Paint(1);
-        }
-        if (TextUtils.isEmpty(str)) {
-            this.O = null;
-            this.P = null;
-            return;
-        }
-        this.O = str;
-        String b = b(str);
-        int i2 = oia.S0 - 1;
-        fs8 fs8Var = tk2.a;
-        ore oreVar = new ore(b, i2 - ((i <= 120 ? i > 50 ? 3 : 2 : 5) / 2), pm.o());
-        this.P = oreVar;
-        this.Q = pm.M(4.0f) + ((int) (oreVar.a.getTextSize() * 1.714f));
-    }
-
-    public final void r(String str, boolean z) {
-        this.Y = true;
-        this.R = !z;
-        if (!z) {
-            Drawable e = c50.e(a.b, R.drawable.msg_copy);
-            this.T = e;
-            e.setColorFilter(new PorterDuffColorFilter(this.S, PorterDuff.Mode.SRC_IN));
-            this.W = ave.Y(this.V, 0, 0, Math.min(5, oia.U0), 0);
-        }
-        if (TextUtils.isEmpty(str)) {
-            str = null;
-        }
-        this.O = str;
-        this.P = str != null ? new ore(str, Math.max(8, oia.S0 - 4), null) : null;
-        this.Q = 0;
-    }
-
-    public final float s(ArrayList arrayList) {
-        w77 w77Var;
-        if (arrayList == null) {
-            return 0.0f;
-        }
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList.size() && (w77Var = (w77) arrayList.get(i2)) != this; i2++) {
-            i += ((w77Var.N && w77Var.h()) ? w77Var.J : w77Var.w) + w77Var.f + w77Var.h;
-        }
-        return i;
-    }
-
-    public final float t(ArrayList arrayList, nc2 nc2Var) {
-        w77 w77Var;
-        if (arrayList == null) {
-            return 0.0f;
-        }
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList.size() && (w77Var = (w77) arrayList.get(i2)) != this; i2++) {
-            i += w77Var.n(nc2Var) + w77Var.f + w77Var.h;
-        }
-        return i;
     }
 }

@@ -5,32 +5,24 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final class swd extends TLMethod {
-    private int flags;
-    public h4c parent_peer;
-    public w7c user_id;
+    public long hash;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (ied) TLObject.TLdeserialize("account.paidMessagesRevenue", 504403720 != i ? null : new ied(), inputSerializedData, i, z);
+        return utb.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "account.getPaidMessagesRevenue";
+        return "account.getDefaultBackgroundEmojis";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(431639143);
-        int flag = TLObject.setFlag(this.flags, 1, this.parent_peer != null);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.parent_peer.serializeToStream(outputSerializedData);
-        }
-        this.user_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1509246514);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

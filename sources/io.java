@@ -2,9 +2,9 @@
 
 import android.graphics.drawable.Animatable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class io extends zzg {
+public final class io extends szg {
     public final /* synthetic */ byte a;
     public final Animatable b;
 
@@ -13,7 +13,7 @@ public final class io extends zzg {
         this.b = animatable;
     }
 
-    @Override // zzg
+    @Override // szg
     public final void c() {
         switch (this.a) {
             case 0:
@@ -25,7 +25,7 @@ public final class io extends zzg {
         }
     }
 
-    @Override // zzg
+    @Override // szg
     public final void d() {
         switch (this.a) {
             case 0:

@@ -1,30 +1,29 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class v3f extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ w3f b;
-
-    public /* synthetic */ v3f(w3f w3fVar, byte b) {
-        this.a = b;
-        this.b = w3fVar;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public enum v3f extends w3f {
+    public v3f() {
+        super("EndTagOpen", 8);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        w3f w3fVar = this.b;
-        switch (b) {
-            case 0:
-                w3fVar.b.s.setVisibility(8);
-                break;
-            default:
-                w3fVar.b.a.setVisibility(8);
-                break;
+    @Override // w3f
+    public final void c(g1f g1fVar, yk1 yk1Var) {
+        boolean j = yk1Var.j();
+        r1f r1fVar = w3f.a;
+        if (j) {
+            g1fVar.l(this);
+            g1fVar.h("</");
+            g1fVar.c = r1fVar;
+        } else if (yk1Var.o()) {
+            g1fVar.d(false);
+            g1fVar.c = w3f.r;
+        } else if (yk1Var.m('>')) {
+            g1fVar.m(this);
+            g1fVar.a(r1fVar);
+        } else {
+            g1fVar.m(this);
+            g1fVar.a(w3f.j0);
         }
     }
 }

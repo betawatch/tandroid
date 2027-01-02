@@ -1,61 +1,28 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.io.Serializable;
+import java.util.ArrayList;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ut0 implements ka4, jna, mna, te, wjf {
-    public final /* synthetic */ gu0 a;
+public final /* synthetic */ class ut0 implements qjf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ du0 b;
 
-    public /* synthetic */ ut0(gu0 gu0Var) {
-        this.a = gu0Var;
+    public /* synthetic */ ut0(du0 du0Var, byte b) {
+        this.a = b;
+        this.b = du0Var;
     }
 
-    @Override // ka4
-    public final void Q(int i, float f, float f2, la4 la4Var) {
-        this.a.F0();
-    }
-
-    @Override // jna
-    public final int b() {
-        return this.a.n;
-    }
-
-    @Override // mna
-    public final float g(RecyclerView recyclerView) {
-        return ona.j(recyclerView);
-    }
-
-    @Override // mna
-    public final RecyclerView i(View view) {
-        gu0 gu0Var = this.a;
-        if (gu0Var.a) {
-            return ((fu0) view).c;
+    @Override // qjf
+    public final void a(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                this.b.x0(false, 0L, (wyb) obj, (TwoStepVerificationActivity) obj2);
+                break;
+            default:
+                this.b.w0((ArrayList) obj);
+                break;
         }
-        gu0Var.O.getClass();
-        return ((k2b) view).a;
-    }
-
-    @Override // wjf
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.C0((aff) obj);
-    }
-
-    @Override // te
-    public final void q(bf bfVar, int i) {
-        gu0 gu0Var = this.a;
-        gu0Var.getClass();
-        gu0Var.presentFragment(new nef(6, null));
-    }
-
-    @Override // mna
-    public final /* synthetic */ void t(RecyclerView recyclerView) {
-        dd8.a(recyclerView);
-    }
-
-    @Override // ka4
-    public final void G0(float f, int i) {
     }
 }

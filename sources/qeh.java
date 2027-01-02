@@ -1,58 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class qeh extends w0i {
-    private static final qeh zzl;
-    private static volatile m9i zzm;
+public final class qeh extends p0i {
+    private static final qeh zzj;
+    private static volatile g9i zzk;
     private int zzc;
-    private boolean zze;
+    private int zzd;
+    private int zze;
     private int zzf;
-    private long zzg;
-    private long zzh;
-    private long zzi;
-    private boolean zzk;
-    private String zzd = "";
-    private String zzj = "";
+    private boolean zzg;
+    private boolean zzh;
+    private float zzi;
 
     static {
         qeh qehVar = new qeh();
-        zzl = qehVar;
-        w0i.g(qeh.class, qehVar);
+        zzj = qehVar;
+        p0i.g(qeh.class, qehVar);
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, m9i] */
-    @Override // w0i
+    /* JADX WARN: Type inference failed for: r2v12, types: [g9i, java.lang.Object] */
+    @Override // p0i
     public final Object d(int i) {
-        m9i m9iVar;
-        switch (xfh.a[i - 1]) {
+        g9i g9iVar;
+        switch (qfh.a[i - 1]) {
             case 1:
                 return new qeh();
             case 2:
-                return new leh(zzl);
+                return new eeh(zzj);
             case 3:
-                return new bai(zzl, "\u0001\b\u0000\u0001\u0001\b\b\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဇ\u0001\u0003ဌ\u0002\u0004ဂ\u0003\u0005ဂ\u0004\u0006ဂ\u0005\u0007ဈ\u0006\bဇ\u0007", new Object[]{"zzc", "zzd", "zze", "zzf", ngh.b, "zzg", "zzh", "zzi", "zzj", "zzk"});
+                return new v9i(zzj, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဌ\u0001\u0003ဌ\u0002\u0004ဇ\u0003\u0005ဇ\u0004\u0006ခ\u0005", new Object[]{"zzc", "zzd", ggh.f, "zze", ggh.e, "zzf", ggh.d, "zzg", "zzh", "zzi"});
             case 4:
-                return zzl;
+                return zzj;
             case 5:
-                m9i m9iVar2 = zzm;
-                if (m9iVar2 != null) {
-                    return m9iVar2;
+                g9i g9iVar2 = zzk;
+                if (g9iVar2 != null) {
+                    return g9iVar2;
                 }
                 synchronized (qeh.class) {
-                    m9i m9iVar3 = zzm;
-                    m9iVar = m9iVar3;
-                    if (m9iVar3 == null) {
-                        ?? r0iVar = new r0i();
-                        zzm = r0iVar;
-                        m9iVar = r0iVar;
+                    g9i g9iVar3 = zzk;
+                    g9iVar = g9iVar3;
+                    if (g9iVar3 == null) {
+                        ?? k0iVar = new k0i();
+                        zzk = k0iVar;
+                        g9iVar = k0iVar;
                     }
                 }
-                return m9iVar;
+                return g9iVar;
             case 6:
                 return (byte) 1;
             default:
-                scg.a();
+                tag.b();
             case 7:
                 return null;
         }

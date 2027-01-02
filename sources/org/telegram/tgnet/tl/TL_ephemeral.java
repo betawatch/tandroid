@@ -4,24 +4,24 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public class TL_ephemeral {
 
-    /* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-    public static class TL_editMessage extends y8e {
+    /* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+    public static class TL_editMessage extends d9e {
         public static final int constructor = 582672693;
         public int flags;
         public boolean invert_media;
-        public w7c receiver_id;
+        public g6c receiver_id;
         public boolean welcome;
 
-        @Override // y8e, org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+        @Override // d9e, org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
         public String getName() {
             return "ephemeral.editMessage";
         }
 
-        @Override // y8e, org.telegram.tgnet.TLObject
+        @Override // d9e, org.telegram.tgnet.TLObject
         public void serializeToStream(OutputSerializedData outputSerializedData) {
             outputSerializedData.writeInt32(constructor);
             int flag = TLObject.setFlag(this.flags, 1, this.message != null);

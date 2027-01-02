@@ -1,56 +1,19 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class rd8 extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public td8 c;
-    public AnimatorSet d;
-    public js6 e;
+public final class rd8 extends kf8 {
+    public final /* synthetic */ byte a;
 
-    public final void a(String str, int i, float f) {
-        TextView textView = this.a;
-        TextView textView2 = this.b;
-        AnimatorSet animatorSet = this.d;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            this.d = null;
-        }
-        pm.r(this.e);
-        textView2.setTag(null);
-        textView.setText(str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase());
-        if (f > 0.0f) {
-            textView2.setText("+" + ((int) f));
-        } else {
-            textView2.setText(String.valueOf((int) f));
-        }
-        textView2.setAlpha(0.0f);
-        textView.setAlpha(1.0f);
-        td8 td8Var = this.c;
-        td8Var.h = i;
-        td8Var.n = (byte) 100;
-        td8Var.a((int) f, false);
+    @Override // kf8, qf8
+    public final boolean Q() {
+        byte b = this.a;
+        return true;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pm.M(40.0f), TLObject.FLAG_30));
-    }
-
-    public void setSeekBarDelegate(sd8 sd8Var) {
-        this.c.setDelegate(new ga8((Object) this, (Object) sd8Var, (byte) 5));
-    }
-
-    @Override // android.view.View
-    public void setTag(Object obj) {
-        super.setTag(obj);
-        this.c.setTag(obj);
+    @Override // kf8, qf8
+    public final boolean y() {
+        byte b = this.a;
+        return false;
     }
 }

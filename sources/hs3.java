@@ -1,75 +1,34 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.tgnet.NativeByteBuffer;
+import android.view.View;
+import android.widget.AbsListView;
+import android.widget.AdapterView;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final /* synthetic */ class hs3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ls3 b;
+public abstract class hs3 {
+    public static final Method a;
+    public static final Method b;
+    public static final Method c;
+    public static final boolean d;
 
-    public /* synthetic */ hs3(ls3 ls3Var, byte b) {
-        this.a = b;
-        this.b = ls3Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ls3 ls3Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                try {
-                    ls3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE state = 1 AND rowid NOT IN (SELECT rowid FROM downloading_documents WHERE state = 1 ORDER BY date DESC LIMIT 100)").stepThis().dispose();
-                    SQLiteCursor queryFinalized = ls3Var.getMessagesStorage().b.queryFinalized("SELECT data, state FROM downloading_documents ORDER BY date DESC", new Object[0]);
-                    while (queryFinalized.next()) {
-                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
-                        int intValue = queryFinalized.intValue(1);
-                        if (byteBufferValue != null) {
-                            fac TLdeserialize = fac.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                            if (TLdeserialize != null) {
-                                kvd.b(TLdeserialize, byteBufferValue, zhf.h(ls3Var.currentAccount).n);
-                                z77 z77Var = new z77(ls3Var.currentAccount, TLdeserialize, false, false);
-                                arrayList3.add(z77Var);
-                                if (intValue == 0) {
-                                    arrayList.add(z77Var);
-                                } else {
-                                    arrayList2.add(z77Var);
-                                }
-                            }
-                            byteBufferValue.reuse();
-                        }
-                    }
-                    queryFinalized.dispose();
-                } catch (Exception e) {
-                    qe4.g(e, true);
-                }
-                ls3Var.getFileLoader().m(arrayList);
-                ls3Var.getFileLoader().m(arrayList2);
-                pm.h3(new ov2(ls3Var, arrayList, arrayList2, (byte) 13));
-                break;
-            case 1:
-                ls3Var.getNotificationCenter().a(ls3Var, ws7.b2);
-                ls3Var.getNotificationCenter().a(ls3Var, ws7.a2);
-                ls3Var.getNotificationCenter().a(ls3Var, ws7.Z1);
-                ls3Var.getNotificationCenter().a(ls3Var, ws7.Y1);
-                ls3Var.getNotificationCenter().a(ls3Var, ws7.T1);
-                ls3Var.getNotificationCenter().a(ls3Var, ws7.U1);
-                ls3Var.s(false);
-                break;
-            default:
-                try {
-                    ls3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE state = 1").stepThis().dispose();
-                    break;
-                } catch (Exception e2) {
-                    qe4.g(e2, true);
-                    return;
-                }
+    static {
+        try {
+            Class cls = Integer.TYPE;
+            Class cls2 = Float.TYPE;
+            Method declaredMethod = AbsListView.class.getDeclaredMethod("positionSelector", cls, View.class, Boolean.TYPE, cls2, cls2);
+            a = declaredMethod;
+            declaredMethod.setAccessible(true);
+            Method declaredMethod2 = AdapterView.class.getDeclaredMethod("setSelectedPositionInt", cls);
+            b = declaredMethod2;
+            declaredMethod2.setAccessible(true);
+            Method declaredMethod3 = AdapterView.class.getDeclaredMethod("setNextSelectedPositionInt", cls);
+            c = declaredMethod3;
+            declaredMethod3.setAccessible(true);
+            d = true;
+        } catch (NoSuchMethodException e) {
+            e.printStackTrace();
         }
     }
 }

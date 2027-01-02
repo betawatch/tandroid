@@ -1,37 +1,42 @@
 // default package
 
-import android.content.Intent;
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
+import android.os.Looper;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.locks.ReentrantLock;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ueg extends e4 implements qi9 {
-    public static final Parcelable.Creator<ueg> CREATOR = new veg((byte) 2);
-    public final int a;
-    public final int b;
-    public final Intent c;
+public final class ueg implements yh0 {
+    public final WeakReference a;
+    public final op b;
+    public final boolean c;
 
-    public ueg(int i, int i2, Intent intent) {
-        this.a = i;
-        this.b = i2;
-        this.c = intent;
+    public ueg(zeg zegVar, op opVar, boolean z) {
+        this.a = new WeakReference(zegVar);
+        this.b = opVar;
+        this.c = z;
     }
 
-    @Override // qi9
-    public final Status a() {
-        return this.b == 0 ? Status.e : Status.r;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        o8i.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        o8i.k(parcel, 3, this.c, i);
-        o8i.s(parcel, r);
+    @Override // yh0
+    public final void a(ks2 ks2Var) {
+        zeg zegVar = (zeg) this.a.get();
+        if (zegVar == null) {
+            return;
+        }
+        ReentrantLock reentrantLock = zegVar.b;
+        c7i.j("onReportServiceBinding must be called on the GoogleApiClient handler thread", Looper.myLooper() == zegVar.a.o.h);
+        reentrantLock.lock();
+        try {
+            if (zegVar.j(0)) {
+                if (!ks2Var.d()) {
+                    zegVar.f(ks2Var, this.b, this.c);
+                }
+                if (zegVar.k()) {
+                    zegVar.c();
+                }
+            }
+        } finally {
+            reentrantLock.unlock();
+        }
     }
 }

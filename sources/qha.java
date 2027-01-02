@@ -1,147 +1,214 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.util.Property;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
+import android.util.Log;
+import j$.util.Objects;
+import java.util.Map;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class qha extends FrameLayout {
-    public final View a;
-    public final kpa b;
-    public final kpa c;
-    public final ti8 d;
-    public boolean e;
-    public AnimatorSet f;
-    public final Paint h;
-    public final RectF n;
-    public final /* synthetic */ bia r;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class qha {
+    public final faa a;
+    public final e9a b;
+    public final d9a c;
+    public final uye d;
+    public final w63 e;
+    public final kq8 f;
+    public final uw2 g;
+    public t8a h;
+    public boolean i;
+    public boolean j;
+    public String k;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qha(bia biaVar, Context context) {
-        super(context);
-        this.r = biaVar;
-        final byte b = 1;
-        this.h = new Paint(1);
-        this.n = new RectF();
-        View view = new View(context);
-        this.a = view;
-        int M = pm.M(18.0f);
-        int i = ave.I5;
-        int i2 = bia.S2;
-        Drawable Z = ave.Z(M, ave.u0(i, biaVar.K0));
-        xve M2 = bwe.M(i);
-        wue wueVar = biaVar.K0;
-        view.setBackground(Z);
-        bwe.j(view, Z, M2, null, wueVar);
-        addView(view, g2i.d(-1, 36.0f, 51, 14.0f, 0.0f, 14.0f, 0.0f));
-        ti8 ti8Var = new ti8((byte) 11, context, this);
-        this.d = ti8Var;
-        addView(ti8Var, g2i.d(-1, 36.0f, 51, 14.0f, 0.0f, 14.0f, 0.0f));
-        kpa kpaVar = new kpa(context);
-        this.c = kpaVar;
-        int i3 = ave.Wg;
-        bwe.W(kpaVar, i3, biaVar.K0);
-        kpaVar.setTextSize(13);
-        kpaVar.setLeftDrawable(R.drawable.msg_tabs_mic1);
-        final byte b2 = 0;
-        kpaVar.l(rf6.M0(2131742783, null), false);
-        kpaVar.setGravity(17);
-        addView(kpaVar, g2i.d(-1, -1.0f, 51, 14.0f, 0.0f, 0.0f, 0.0f));
-        kpaVar.setOnClickListener(new View.OnClickListener(this) { // from class: aia
-            public final /* synthetic */ qha b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view2) {
-                byte b3 = b2;
-                qha qhaVar = this.b;
-                switch (b3) {
-                    case 0:
-                        qhaVar.a(0);
-                        break;
-                    default:
-                        qhaVar.a(1);
-                        break;
-                }
-            }
-        });
-        kpa kpaVar2 = new kpa(context);
-        this.b = kpaVar2;
-        bwe.W(kpaVar2, i3, biaVar.K0);
-        kpaVar2.setTextSize(13);
-        kpaVar2.setLeftDrawable(R.drawable.msg_tabs_mic2);
-        kpaVar2.l(rf6.M0(2131742782, null), false);
-        kpaVar2.setGravity(17);
-        addView(kpaVar2, g2i.d(-1, -1.0f, 51, 0.0f, 0.0f, 14.0f, 0.0f));
-        kpaVar2.setOnClickListener(new View.OnClickListener(this) { // from class: aia
-            public final /* synthetic */ qha b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view2) {
-                byte b3 = b;
-                qha qhaVar = this.b;
-                switch (b3) {
-                    case 0:
-                        qhaVar.a(0);
-                        break;
-                    default:
-                        qhaVar.a(1);
-                        break;
-                }
-            }
-        });
+    public qha(faa faaVar, e9a e9aVar, d9a d9aVar, uye uyeVar, w63 w63Var, kq8 kq8Var, uw2 uw2Var) {
+        faaVar.getClass();
+        e9aVar.getClass();
+        d9aVar.getClass();
+        uyeVar.getClass();
+        w63Var.getClass();
+        kq8Var.getClass();
+        uw2Var.getClass();
+        this.a = faaVar;
+        this.b = e9aVar;
+        this.c = d9aVar;
+        this.d = uyeVar;
+        this.e = w63Var;
+        this.f = kq8Var;
+        this.g = uw2Var;
+        this.k = "";
+        v4h.b(uqh.a(uw2Var), new mha(this, null, (byte) 0));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void a(int i) {
-        if (this.e == i) {
+    public final void a() {
+        this.i = false;
+        if (this.h == null) {
+            Log.d("FirebaseSessions", "App backgrounded, but local SessionData not initialized");
             return;
         }
-        this.e = i;
-        AnimatorSet animatorSet = this.f;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.f = animatorSet2;
-        boolean z = this.e;
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(this.d, (Property<ti8, Float>) View.TRANSLATION_X, !z ? 0.0f : r1.getMeasuredWidth()));
-        this.f.setDuration(180L);
-        this.f.setInterpolator(t43.g);
-        this.f.addListener(new bt8(this, (byte) 24));
-        this.f.start();
-        this.r.R0();
+        Log.d("FirebaseSessions", "App backgrounded on " + this.f.a());
+        v4h.b(uqh.a(this.g), new mha(this, null, (byte) 1));
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = (View.MeasureSpec.getSize(i) - pm.M(28.0f)) / 2;
-        ((FrameLayout.LayoutParams) this.c.getLayoutParams()).width = size;
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.b.getLayoutParams();
-        layoutParams.width = size;
-        layoutParams.leftMargin = pm.M(14.0f) + size;
-        ti8 ti8Var = this.d;
-        ((FrameLayout.LayoutParams) ti8Var.getLayoutParams()).width = size;
-        AnimatorSet animatorSet = this.f;
-        if (animatorSet != null) {
-            animatorSet.cancel();
+    public final void b() {
+        byte b = 1;
+        this.i = true;
+        t8a t8aVar = this.h;
+        if (t8aVar == null) {
+            this.j = true;
+            Log.d("FirebaseSessions", "App foregrounded, but local SessionData not initialized");
+            return;
         }
-        ti8Var.setTranslationX(!this.e ? 0.0f : r2.width);
-        super.onMeasure(i, i2);
+        iw2 iw2Var = null;
+        if (t8aVar == null) {
+            mt5.e("localSessionData");
+            throw null;
+        }
+        Log.d("FirebaseSessions", "App foregrounded on " + this.f.a());
+        if (d(t8aVar) || c(t8aVar)) {
+            v4h.b(uqh.a(this.g), new tj4(this, t8aVar, iw2Var, b));
+        }
+    }
+
+    public final boolean c(t8a t8aVar) {
+        Map map = t8aVar.c;
+        boolean z = true;
+        kq8 kq8Var = this.f;
+        if (map == null) {
+            Log.d("FirebaseSessions", "No process data for " + kq8Var.a());
+            return true;
+        }
+        kq8Var.getClass();
+        iq8 iq8Var = (iq8) map.get(kq8Var.a());
+        if (iq8Var != null && iq8Var.a == kq8Var.c && mt5.a(iq8Var.b, (String) kq8Var.d.getValue())) {
+            z = false;
+        }
+        if (z) {
+            Log.d("FirebaseSessions", "Process " + kq8Var.a() + " is stale");
+        }
+        return z;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x004b, code lost:
+    
+        if (rs3.c(r8) == false) goto L17;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x0037, code lost:
+    
+        if (rs3.c(r8) == false) goto L17;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean d(t8a t8aVar) {
+        long c;
+        qye qyeVar = t8aVar.b;
+        x8a x8aVar = t8aVar.a;
+        if (qyeVar == null) {
+            Log.d("FirebaseSessions", "Session " + x8aVar.a + " has not backgrounded yet");
+            return false;
+        }
+        this.d.getClass();
+        qye a = uye.a();
+        int i = rs3.d;
+        long d = qvh.d(a.a - qyeVar.a, vs3.c);
+        faa faaVar = this.a;
+        rs3 c2 = faaVar.a.c();
+        if (c2 != null) {
+            c = c2.a;
+            if (c > 0) {
+            }
+        }
+        rs3 c3 = faaVar.b.c();
+        if (c3 != null) {
+            c = c3.a;
+            if (c > 0) {
+            }
+        }
+        c = qvh.c(30, vs3.e);
+        boolean z = rs3.b(d, c) > 0;
+        if (z) {
+            Log.d("FirebaseSessions", "Session " + x8aVar.a + " is expired");
+        }
+        return z;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0063  */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x0032  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0022  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object e(String str, nha nhaVar, iw2 iw2Var) {
+        pha phaVar;
+        int i;
+        String str2;
+        if (iw2Var instanceof pha) {
+            phaVar = (pha) iw2Var;
+            int i2 = phaVar.e;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                phaVar.e = i2 - TLObject.FLAG_31;
+                Object obj = phaVar.c;
+                dx2 dx2Var = dx2.a;
+                i = phaVar.e;
+                if (i != 0) {
+                    d8i.b(obj);
+                    if (mt5.a(this.k, str)) {
+                        return egf.a;
+                    }
+                    this.k = str;
+                    bk4 bk4Var = bk4.a;
+                    phaVar.a = str;
+                    phaVar.b = nhaVar;
+                    phaVar.e = 1;
+                    obj = bk4Var.b(phaVar);
+                    if (obj == dx2Var) {
+                        return dx2Var;
+                    }
+                } else {
+                    if (i != 1) {
+                        fce.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    nhaVar = phaVar.b;
+                    str = phaVar.a;
+                    d8i.b(obj);
+                }
+                for (by2 by2Var : ((Map) obj).values()) {
+                    o9a o9aVar = new o9a(str);
+                    by2Var.getClass();
+                    String str3 = "App Quality Sessions session changed: " + o9aVar;
+                    if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                        Log.d("FirebaseCrashlytics", str3, null);
+                    }
+                    yy6 yy6Var = by2Var.b;
+                    synchronized (yy6Var) {
+                        if (!Objects.equals((String) yy6Var.d, str)) {
+                            yy6.g0((ee4) yy6Var.b, (String) yy6Var.c, str);
+                            yy6Var.d = str;
+                        }
+                    }
+                    int ordinal = nhaVar.ordinal();
+                    if (ordinal == 0) {
+                        str2 = "Notified " + n9a.a + " of new session " + str;
+                    } else {
+                        if (ordinal != 1) {
+                            throw new kp2();
+                        }
+                        str2 = "Notified " + n9a.a + " of new fallback session " + str;
+                    }
+                    Log.d("FirebaseSessions", str2);
+                }
+                return egf.a;
+            }
+        }
+        phaVar = new pha(this, iw2Var);
+        Object obj2 = phaVar.c;
+        dx2 dx2Var2 = dx2.a;
+        i = phaVar.e;
+        if (i != 0) {
+        }
+        while (r5.hasNext()) {
+        }
+        return egf.a;
     }
 }

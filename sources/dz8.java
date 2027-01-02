@@ -1,41 +1,93 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class dz8 extends zef {
-    public static final /* synthetic */ int b = 0;
+public final class dz8 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ez8 b;
 
-    static {
-        zef.h(new dz8());
+    public /* synthetic */ dz8(ez8 ez8Var, byte b) {
+        this.a = b;
+        this.b = ez8Var;
     }
 
-    @Override // zef
-    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
-        aa6 aa6Var = (aa6) view;
-        aa6Var.setGravity(affVar.A);
-        Object obj = affVar.I;
-        if (obj instanceof Integer) {
-            int intValue = ((Integer) obj).intValue();
-            Object obj2 = affVar.H;
-            bwe.X(aa6Var, intValue, obj2 instanceof wue ? (wue) obj2 : null);
-        } else {
-            awe aweVar = bwe.a;
-            aa6Var.setTag(R.id.theme_bind, null);
-            aa6Var.setTextColor((int) affVar.C);
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+        ez8 ez8Var = this.b;
+        switch (b) {
+            case 0:
+                ez8Var.e0(true);
+                break;
+            case 1:
+                if (!ez8Var.O) {
+                    EditTextBoldCursor editTextBoldCursor = ez8Var.a[1];
+                    int selectionStart = editTextBoldCursor.getSelectionStart();
+                    String obj = editTextBoldCursor.getText().toString();
+                    StringBuilder sb = new StringBuilder(obj.length());
+                    int i = 0;
+                    while (i < obj.length()) {
+                        int i2 = i + 1;
+                        String substring = obj.substring(i, i2);
+                        if ("0123456789".contains(substring)) {
+                            sb.append(substring);
+                        }
+                        i = i2;
+                    }
+                    ez8Var.O = true;
+                    int intValue = Utilities.A(sb.toString()).intValue();
+                    if (intValue < 0 || intValue > 65535 || !obj.equals(sb.toString())) {
+                        if (intValue < 0) {
+                            editTextBoldCursor.setText("0");
+                        } else if (intValue > 65535) {
+                            editTextBoldCursor.setText("65535");
+                        } else {
+                            editTextBoldCursor.setText(sb.toString());
+                        }
+                    } else if (selectionStart >= 0) {
+                        editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
+                    }
+                    ez8Var.O = false;
+                    ez8Var.e0(true);
+                    break;
+                }
+                break;
+            default:
+                ez8Var.e0(true);
+                break;
         }
-        aa6Var.setTextSize(1, affVar.B);
-        aa6Var.setTypeface(affVar.r ? pm.o() : null);
-        int i = affVar.i;
-        aa6Var.setPadding(i, 0, i, affVar.k);
-        aa6Var.setText(affVar.m);
     }
 
-    @Override // zef
-    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
-        return new kk(context, null, (byte) 9);
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

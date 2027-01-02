@@ -1,65 +1,19 @@
 // default package
 
-import android.os.RemoteException;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class g17 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ n17 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public interface g17 {
+    void O(int i, c17 c17Var, sb6 sb6Var, tu6 tu6Var, int i2);
 
-    public /* synthetic */ g17(n17 n17Var, byte b) {
-        this.a = b;
-        this.b = n17Var;
-    }
+    void b(int i, c17 c17Var, tu6 tu6Var);
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        n17 n17Var = this.b;
-        switch (b) {
-            case 0:
-                n17Var.getClass();
-                return;
-            case 1:
-                synchronized (n17Var.a) {
-                    if (n17Var.v) {
-                        return;
-                    }
-                    final vda R0 = n17Var.t.R0();
-                    if (!n17Var.c.hasMessages(1)) {
-                        vda vdaVar = n17Var.s.c;
-                        ml8 ml8Var = R0.a;
-                        int i = ml8Var.b;
-                        ml8 ml8Var2 = vdaVar.a;
-                        if (i == ml8Var2.b && ml8Var.e == ml8Var2.e && ml8Var.h == ml8Var2.h && ml8Var.i == ml8Var2.i) {
-                            oh2 oh2Var = n17Var.g.b;
-                            vr5 t = oh2Var.t();
-                            for (int i2 = 0; i2 < t.size(); i2++) {
-                                final l07 l07Var = (l07) t.get(i2);
-                                oh2Var.O();
-                                final boolean C = oh2Var.C(l07Var, 16);
-                                final boolean C2 = oh2Var.C(l07Var, 17);
-                                n17Var.c(l07Var, new m17() { // from class: i17
-                                    @Override // m17
-                                    public final void c(k07 k07Var, int i3) {
-                                        k07Var.n(i3, vda.this, C, C2, l07Var.c);
-                                    }
-                                });
-                            }
-                            try {
-                                n17Var.h.l.n(0, R0, true, true, 0);
-                            } catch (RemoteException e) {
-                                log.e("MediaSessionImpl", "Exception in using media1 API", e);
-                            }
-                        }
-                    }
-                    n17Var.r();
-                    return;
-                }
-            default:
-                n17Var.r();
-                return;
-        }
-    }
+    void c(int i, c17 c17Var, tu6 tu6Var);
+
+    void f(int i, c17 c17Var, sb6 sb6Var, tu6 tu6Var);
+
+    void u(int i, c17 c17Var, sb6 sb6Var, tu6 tu6Var);
+
+    void w(int i, c17 c17Var, sb6 sb6Var, tu6 tu6Var, IOException iOException, boolean z);
 }

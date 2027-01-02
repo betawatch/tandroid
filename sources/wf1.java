@@ -1,139 +1,93 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.UndoView;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class wf1 extends aa6 {
-    public final /* synthetic */ byte P;
-    public final /* synthetic */ Object Q;
+public final /* synthetic */ class wf1 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pg1 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ wf1(byte b, Context context, Object obj) {
-        super(context, null);
-        this.P = b;
-        this.Q = obj;
+    public /* synthetic */ wf1(pg1 pg1Var, byte b) {
+        this.a = b;
+        this.b = pg1Var;
     }
 
-    @Override // aa6
-    public final int a() {
-        switch (this.P) {
-            case 4:
-                return ((UndoView) this.Q).a;
-            default:
-                return super.a();
-        }
-    }
-
-    @Override // aa6
-    public final int c() {
-        switch (this.P) {
-            case 3:
-                Integer num = ((hse) this.Q).d;
-                if (num == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.c();
-    }
-
-    @Override // aa6, android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.P;
-        Object obj = this.Q;
-        switch (b) {
-            case 2:
-                super.onDraw(canvas);
-                ((bh2) obj).f();
-                break;
-            case 3:
-                hse hseVar = (hse) obj;
-                hseVar.b();
-                super.onDraw(canvas);
-                hseVar.a();
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r8v0, types: [aa6, android.widget.TextView, java.lang.Object, wf1] */
-    /* JADX WARN: Type inference failed for: r9v0, types: [java.lang.CharSequence] */
-    /* JADX WARN: Type inference failed for: r9v1, types: [java.lang.CharSequence] */
-    /* JADX WARN: Type inference failed for: r9v3, types: [android.text.SpannableStringBuilder] */
-    /* JADX WARN: Type inference failed for: r9v4, types: [java.lang.CharSequence] */
-    /* JADX WARN: Type inference failed for: r9v6, types: [android.text.SpannableStringBuilder] */
-    @Override // aa6, android.widget.TextView
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        byte b = this.P;
-        Object obj = this.Q;
-        int i = 0;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, bvb bvbVar) {
+        byte b = this.a;
+        final byte b2 = 0;
+        final pg1 pg1Var = this.b;
         switch (b) {
             case 0:
-                if (charSequence != 0) {
-                    charSequence = pm.X2(charSequence.toString());
-                    int indexOf = charSequence.toString().indexOf(10);
-                    if (indexOf >= 0) {
-                        charSequence.replace(indexOf, indexOf + 1, " ");
-                        charSequence.setSpan(new nq4(ave.j7, ((xf1) obj).e.getResourceProvider()), 0, indexOf, 33);
-                    }
-                    xef[] xefVarArr = (xef[]) charSequence.getSpans(0, charSequence.length(), xef.class);
-                    while (i < xefVarArr.length) {
-                        charSequence.setSpan(new g41(this, (byte) 1), charSequence.getSpanStart(xefVarArr[i]), charSequence.getSpanEnd(xefVarArr[i]), 33);
-                        charSequence.removeSpan(xefVarArr[i]);
-                        i++;
-                    }
+                if (tLObject != null) {
+                    final ihd ihdVar = (ihd) tLObject;
+                    final byte b3 = 1;
+                    pm.h3(new Runnable() { // from class: yf1
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b4 = b3;
+                            ihd ihdVar2 = ihdVar;
+                            pg1 pg1Var2 = pg1Var;
+                            switch (b4) {
+                                case 0:
+                                    pg1Var2.d1(ihdVar2);
+                                    break;
+                                default:
+                                    pg1Var2.e1(ihdVar2);
+                                    break;
+                            }
+                        }
+                    });
+                    break;
                 }
-                super.setText(charSequence, bufferType);
                 break;
             case 1:
-                ej1 ej1Var = (ej1) obj;
-                if (charSequence != 0) {
-                    charSequence = pm.X2(charSequence.toString());
-                    int indexOf2 = charSequence.toString().indexOf(10);
-                    if (indexOf2 >= 0) {
-                        charSequence.replace(indexOf2, indexOf2 + 1, " ");
-                        charSequence.setSpan(new nq4(ave.j7, ej1Var.getResourceProvider()), 0, indexOf2, 33);
+                pg1Var.getClass();
+                if (tLObject instanceof Vector) {
+                    ArrayList<T> arrayList = ((Vector) tLObject).objects;
+                    ArrayList arrayList2 = new ArrayList();
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        if (arrayList.get(i) instanceof w8d) {
+                            arrayList2.add((w8d) arrayList.get(i));
+                        }
                     }
-                    xef[] xefVarArr2 = (xef[]) charSequence.getSpans(0, charSequence.length(), xef.class);
-                    EditTextBoldCursor editTextBoldCursor = ej1Var.x;
-                    String obj2 = (editTextBoldCursor == null || editTextBoldCursor.getText() == null) ? "" : ej1Var.x.getText().toString();
-                    while (i < xefVarArr2.length) {
-                        charSequence.setSpan(new q1((Object) this, (Object) obj2, (byte) 2), charSequence.getSpanStart(xefVarArr2[i]), charSequence.getSpanEnd(xefVarArr2[i]), 33);
-                        charSequence.removeSpan(xefVarArr2[i]);
-                        i++;
-                    }
+                    pg1Var.getMessagesController().o4(arrayList2, false);
+                    break;
                 }
-                super.setText(charSequence, bufferType);
                 break;
             case 2:
-                super.setText(wx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                pg1Var.getClass();
+                pm.h3(new k11(pg1Var, tLObject, (byte) 22));
+                break;
+            case 3:
+                if (tLObject != null) {
+                    final ihd ihdVar2 = (ihd) tLObject;
+                    pm.h3(new Runnable() { // from class: yf1
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b4 = b2;
+                            ihd ihdVar22 = ihdVar2;
+                            pg1 pg1Var2 = pg1Var;
+                            switch (b4) {
+                                case 0:
+                                    pg1Var2.d1(ihdVar22);
+                                    break;
+                                default:
+                                    pg1Var2.e1(ihdVar22);
+                                    break;
+                            }
+                        }
+                    });
+                    break;
+                }
                 break;
             default:
-                super.setText(charSequence, bufferType);
+                pm.h3(new vv0(pg1Var, bvbVar, tLObject, (byte) 16));
                 break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wf1(hse hseVar, Context context, x96 x96Var, wue wueVar) {
-        super(context, x96Var, wueVar);
-        this.P = (byte) 3;
-        this.Q = hseVar;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wf1(UndoView undoView, Context context, wue wueVar) {
-        super(context, wueVar);
-        this.P = (byte) 4;
-        this.Q = undoView;
     }
 }

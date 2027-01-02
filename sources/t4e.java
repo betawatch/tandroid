@@ -1,42 +1,41 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
 public final class t4e extends TLMethod {
-    public c0c community;
-    public boolean deleted;
-    private int flags;
-    public boolean hidden;
-    public h4c peer;
-    public boolean visible;
+    public hyb community;
+    public r2c participant;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
+        aid aidVar;
+        if (-1921494742 != i) {
+            aidVar = null;
+        } else {
+            aidVar = new aid();
+            aidVar.creator_chat_ids = new ArrayList<>();
+            aidVar.joined_chat_ids = new ArrayList<>();
+            aidVar.chats = new ArrayList<>();
+            aidVar.users = new ArrayList<>();
+        }
+        return (aid) TLObject.TLdeserialize("communities.participantJoinedChats", aidVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "communities.togglePeerLink";
+        return "communities.getParticipantJoinedChats";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1936576490);
-        int flag = TLObject.setFlag(this.flags, 1, this.visible);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.hidden);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.deleted);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
+        outputSerializedData.writeInt32(-125916245);
         this.community.serializeToStream(outputSerializedData);
-        this.peer.serializeToStream(outputSerializedData);
+        this.participant.serializeToStream(outputSerializedData);
     }
 }

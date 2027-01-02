@@ -1,101 +1,108 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.SurfaceView;
-import android.view.TextureView;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import org.telegram.ui.PhotoViewer;
+import android.graphics.Bitmap;
+import android.text.TextUtils;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class kh8 extends ny {
-    public final /* synthetic */ byte h;
-    public final /* synthetic */ Object n;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public abstract class kh8 {
+    public static lp3 a;
+    public static final ou4 b = new ou4(25165824, (byte) 3);
+    public static final ks4 c = new ks4(16, 0.75f, true, (byte) 3);
+    public static final HashMap d = new HashMap();
+    public static final HashSet e = new HashSet();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ kh8(byte b, Context context, Object obj) {
-        super(context);
-        this.h = b;
-        this.n = obj;
-    }
-
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        switch (this.h) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.m9;
-                super.draw(canvas);
-                break;
-            default:
-                super.draw(canvas);
-                break;
+    public static int a(Bitmap bitmap) {
+        if (bitmap == null) {
+            return 0;
         }
+        return bitmap.getAllocationByteCount();
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.h) {
-            case 0:
-                PhotoViewer photoViewer = (PhotoViewer) this.n;
-                if (view == photoViewer.H3 && photoViewer.j4) {
-                    return true;
+    public static void b(final int i, final n57 n57Var, Runnable runnable) {
+        dsb I0 = n57Var.I0();
+        if (I0 != null) {
+            final long j = I0.id;
+            if (rd7.w1(i).r4.M0.f || b.get(Long.valueOf(j)) != null || c.containsKey(Long.valueOf(j))) {
+                return;
+            }
+            HashMap hashMap = d;
+            ArrayList arrayList = (ArrayList) hashMap.get(Long.valueOf(j));
+            if (arrayList != null) {
+                if (runnable != null) {
+                    arrayList.add(runnable);
                 }
-                return super.drawChild(canvas, view, j);
-            default:
-                return super.drawChild(canvas, view, j);
-        }
-    }
-
-    @Override // ny, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        byte b = this.h;
-        Object obj = this.n;
-        switch (b) {
-            case 0:
-                super.onMeasure(i, i2);
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                ImageView imageView = photoViewer.A3;
-                if (imageView != null) {
-                    ViewGroup.LayoutParams layoutParams = imageView.getLayoutParams();
-                    layoutParams.width = getMeasuredWidth();
-                    layoutParams.height = getMeasuredHeight();
-                }
-                TextureView textureView = photoViewer.F2;
-                if (textureView instanceof xlf) {
-                    textureView.setPivotX(textureView.getMeasuredWidth() / 2);
-                    photoViewer.I2.setPivotX(photoViewer.F2.getMeasuredWidth() / 2);
-                } else {
-                    if (textureView != null) {
-                        textureView.setPivotX(0.0f);
+                e.add(Long.valueOf(j));
+                return;
+            }
+            ArrayList arrayList2 = new ArrayList();
+            if (runnable != null) {
+                arrayList2.add(runnable);
+            }
+            hashMap.put(Long.valueOf(j), arrayList2);
+            final a9c a9cVar = n57Var.k;
+            final String language = md6.D0().y.getLanguage();
+            final float f = pm.p;
+            lp3 lp3Var = a;
+            if (lp3Var == null) {
+                lp3Var = new lp3("pkpass", true);
+                a = lp3Var;
+            }
+            lp3Var.postRunnable(new Runnable() { // from class: jh8
+                /* JADX WARN: Code restructure failed: missing block: B:6:0x001c, code lost:
+                
+                    if (r4.exists() == false) goto L8;
+                 */
+                @Override // java.lang.Runnable
+                /*
+                    Code decompiled incorrectly, please refer to instructions dump.
+                */
+                public final void run() {
+                    File file;
+                    Bitmap copy;
+                    String str = language;
+                    float f2 = f;
+                    a9c a9cVar2 = a9c.this;
+                    fh8 fh8Var = null;
+                    if (a9cVar2 != null && !TextUtils.isEmpty(a9cVar2.attachPath)) {
+                        file = new File(a9cVar2.attachPath);
                     }
-                    SurfaceView surfaceView = photoViewer.G2;
-                    if (surfaceView != null) {
-                        surfaceView.setPivotX(0.0f);
+                    file = null;
+                    int i2 = i;
+                    if (file == null) {
+                        sc4.I(i2);
+                        File P = sc4.P(a9cVar2, false, true);
+                        if (P != null && P.exists()) {
+                            file = P;
+                        }
                     }
-                    photoViewer.I2.setPivotX(0.0f);
-                }
-                photoViewer.t();
-                break;
-            default:
-                super.onMeasure(i, i2);
-                n7g n7gVar = (n7g) obj;
-                if (n7gVar.f != null) {
-                    ViewGroup.LayoutParams layoutParams2 = n7gVar.d.getLayoutParams();
-                    layoutParams2.width = getMeasuredWidth();
-                    layoutParams2.height = getMeasuredHeight();
-                    ImageView imageView2 = n7gVar.e;
-                    if (imageView2 != null) {
-                        ViewGroup.LayoutParams layoutParams3 = imageView2.getLayoutParams();
-                        layoutParams3.width = getMeasuredWidth();
-                        layoutParams3.height = getMeasuredHeight();
-                        break;
+                    long j2 = j;
+                    if (file == null) {
+                        pm.h3(new tx1(i2, j2, n57Var));
+                        return;
                     }
+                    try {
+                        fh8 e2 = mh8.e(file, str, f2);
+                        Bitmap bitmap = e2.n;
+                        if (bitmap != null && (copy = bitmap.copy(Bitmap.Config.ARGB_8888, true)) != null) {
+                            Utilities.stackBlurBitmap(copy, Math.max(4, Math.max(copy.getWidth(), copy.getHeight()) / 24));
+                            e2.n.recycle();
+                            e2.n = copy;
+                        }
+                        fh8Var = e2;
+                    } catch (lh8 e3) {
+                        xc4.b("pkpass: " + e3.getMessage());
+                    } catch (Throwable th) {
+                        xc4.g(th, true);
+                    }
+                    pm.h3(new uu(fh8Var, j2, (byte) 27));
                 }
-                break;
+            });
         }
     }
 }

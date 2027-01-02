@@ -1,18 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class wb2 extends r2a {
-    public final /* synthetic */ hc2 H;
+import org.telegram.messenger.ImageReceiver;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wb2(hc2 hc2Var, hc2 hc2Var2) {
-        super(hc2Var2);
-        this.H = hc2Var;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class wb2 extends b82 {
+    @Override // pl1
+    public final void a0(n57 n57Var, boolean z) {
+        super.a0(n57Var, z || (n57Var != null && n57Var.D == 21));
     }
 
-    @Override // r2a
-    public final void d(eff effVar) {
-        this.H.I3(effVar);
+    @Override // b82, c82, pl1
+    public ImageReceiver getAvatarImage() {
+        return null;
+    }
+
+    @Override // b82, c82, pl1, am5
+    public float getCheckBoxTranslation() {
+        return 0.0f;
+    }
+
+    @Override // b82, c82, pl1
+    public f57 getCurrentPosition() {
+        return null;
+    }
+
+    @Override // pl1
+    public s92 getItemType() {
+        return s92.J;
+    }
+
+    @Override // b82, c82, pl1
+    public int getLayoutHeight() {
+        return getMeasuredHeight();
+    }
+
+    @Override // b82, c82, pl1, am5
+    public float getSlidingOffsetX() {
+        return 0.0f;
+    }
+
+    @Override // b82
+    public final x51 k0() {
+        return new tp7(this, getCurrentAccount(), getResourcesProvider());
+    }
+
+    @Override // b82, c82, pl1, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        n57 messageObject = getMessageObject();
+        if (messageObject == null || messageObject.D != 21) {
+            return;
+        }
+        super.a0(messageObject, true);
     }
 }

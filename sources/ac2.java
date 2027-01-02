@@ -1,206 +1,103 @@
 // default package
 
-import android.graphics.RectF;
-import android.text.style.CharacterStyle;
+import android.app.Activity;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_keyboard;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public interface ac2 {
-    void A(hc2 hc2Var);
-
-    void A1(hc2 hc2Var, wr0 wr0Var);
-
-    void B(hc2 hc2Var, TLRPC.Document document, RectF rectF);
-
-    boolean B0(long j);
-
-    void D(hc2 hc2Var);
-
-    void E0(hc2 hc2Var, boolean z);
-
-    void E1();
-
-    void F0(hc2 hc2Var);
-
-    boolean F1(pn pnVar);
-
-    void G(hc2 hc2Var, int i, float f, float f2, boolean z);
-
-    boolean H();
-
-    boolean H1(hc2 hc2Var, s8d s8dVar);
-
-    void I1(hc2 hc2Var, TLObject tLObject, boolean z);
-
-    void J(hc2 hc2Var, CharacterStyle characterStyle, boolean z);
-
-    void J1(hc2 hc2Var);
-
-    boolean K();
-
-    void K1(hc2 hc2Var);
-
-    void L0(hc2 hc2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto);
-
-    mj8 L1();
-
-    int M();
-
-    void M0(hc2 hc2Var, toc tocVar, mfc mfcVar, int i);
-
-    void M1(String str, String str2);
-
-    void N(hc2 hc2Var);
-
-    void N0(hc2 hc2Var);
-
-    boolean N1(long j);
-
-    int O(hc2 hc2Var);
-
-    void P(hc2 hc2Var);
-
-    void P0(hc2 hc2Var, float f, float f2);
-
-    void P1(hc2 hc2Var);
-
-    boolean Q0(hc2 hc2Var, p1d p1dVar);
-
-    void Q1(hc2 hc2Var, s8d s8dVar, float f, float f2);
-
-    fv1 R();
-
-    void R0(hc2 hc2Var, s8d s8dVar, TLRPC.Document document, String str);
-
-    boolean R1(z77 z77Var);
-
-    void S(z77 z77Var);
-
-    String S0(hc2 hc2Var);
-
-    void T1(hc2 hc2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton);
-
-    boolean U(hc2 hc2Var, toc tocVar);
-
-    void U0(hc2 hc2Var);
-
-    boolean U1(hc2 hc2Var);
-
-    void W(int i);
-
-    void W0();
-
-    boolean X();
-
-    void X0(hc2 hc2Var);
-
-    void X1(hc2 hc2Var, float f, float f2);
-
-    CharacterStyle Y(hc2 hc2Var);
-
-    void Y0(hc2 hc2Var);
-
-    void Z0(hc2 hc2Var);
-
-    void Z1();
-
-    void a1(hc2 hc2Var, ArrayList arrayList, int i, int i2, int i3);
-
-    void a2(hc2 hc2Var);
-
-    boolean b0();
-
-    boolean c();
-
-    void c0(hc2 hc2Var, iqb iqbVar, int i, float f, float f2, boolean z);
-
-    void c2(hc2 hc2Var, boolean z, boolean z2);
-
-    void d0(z77 z77Var);
-
-    void d1(hc2 hc2Var, float f, float f2);
-
-    boolean d2(int i);
-
-    void e0(String str);
-
-    void e1(hc2 hc2Var);
-
-    void f0(hc2 hc2Var, int i);
-
-    boolean g1(hc2 hc2Var, p1d p1dVar, boolean z);
-
-    boolean g2(hc2 hc2Var, z77 z77Var);
-
-    boolean h1();
-
-    boolean i();
-
-    void i0(hc2 hc2Var);
-
-    boolean i1(z77 z77Var);
-
-    void i2();
-
-    boolean j0(hc2 hc2Var, boolean z);
-
-    boolean j1(hc2 hc2Var, int i);
-
-    bte j2();
-
-    void k0(hc2 hc2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto);
-
-    void k2(hc2 hc2Var);
-
-    void m();
-
-    void m0(hc2 hc2Var, int i, int i2);
-
-    void m1(hc2 hc2Var, boolean z);
-
-    void n1(w77 w77Var);
-
-    void o(hc2 hc2Var, rqc rqcVar, boolean z, float f, float f2);
-
-    void q(hc2 hc2Var);
-
-    boolean q0(hc2 hc2Var, wjc wjcVar);
-
-    void q1(hc2 hc2Var, int i);
-
-    void r0(hc2 hc2Var, float f, float f2, boolean z);
-
-    void r1(hc2 hc2Var, boolean z, boolean z2);
-
-    void s();
-
-    void s0();
-
-    void s1(hc2 hc2Var, tcd tcdVar, String str, boolean z);
-
-    void t(hc2 hc2Var, gfc gfcVar);
-
-    boolean t1(hc2 hc2Var, iqb iqbVar);
-
-    String u(long j);
-
-    void u0(hc2 hc2Var, xw7 xw7Var);
-
-    void u1(z77 z77Var, String str, String str2, String str3, String str4, int i, int i2);
-
-    void v0(hc2 hc2Var, long j);
-
-    void w(hc2 hc2Var, float f, float f2);
-
-    boolean w0(hc2 hc2Var);
-
-    void w1(hc2 hc2Var);
-
-    int x0();
-
-    boolean y1();
+public final /* synthetic */ class ac2 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+
+    public /* synthetic */ ac2(Object obj, Object obj2, Object obj3, int i, Object obj4, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = i;
+        this.f = obj4;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        Object obj4 = this.c;
+        switch (b) {
+            case 0:
+                ((dc2) obj4).a();
+                sk.D((Context) obj3, (ave) obj2, new ri(this.b, obj, (byte) 4));
+                break;
+            case 1:
+                on3 on3Var = (on3) obj4;
+                String str = (String) obj3;
+                jm3 jm3Var = (jm3) obj2;
+                iy4 iy4Var = (iy4) obj;
+                on3Var.getClass();
+                ArrayList arrayList = new ArrayList();
+                ArrayList arrayList2 = new ArrayList();
+                HashSet hashSet = new HashSet();
+                ArrayList arrayList3 = new ArrayList();
+                ArrayList arrayList4 = new ArrayList();
+                if (!TextUtils.isEmpty(str)) {
+                    hashSet.add(str);
+                    arrayList3.add(str);
+                    arrayList4.add(jm3Var.a());
+                }
+                ArrayList q = fcf.q(null);
+                int size = q.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj5 = q.get(i);
+                    i++;
+                    ybf ybfVar = (ybf) obj5;
+                    if (ybfVar != null && hashSet.add(ybfVar.a)) {
+                        arrayList3.add(ybfVar.a);
+                        arrayList4.add(ybfVar.b);
+                    }
+                }
+                ArrayList p = fcf.p();
+                int size2 = p.size();
+                int i2 = 0;
+                while (i2 < size2) {
+                    Object obj6 = p.get(i2);
+                    i2++;
+                    ybf ybfVar2 = (ybf) obj6;
+                    if (ybfVar2 != null && hashSet.add(ybfVar2.a)) {
+                        arrayList3.add(ybfVar2.a);
+                        arrayList4.add(ybfVar2.b);
+                    }
+                }
+                jm3 jm3Var2 = on3Var.N;
+                boolean z = (jm3Var2 == null || jm3Var2.e == null || on3Var.M == null) ? false : true;
+                for (int i3 = 0; i3 < arrayList3.size(); i3++) {
+                    String str2 = (String) arrayList3.get(i3);
+                    arrayList.add(new m7(on3Var.h, (CharSequence) arrayList4.get(i3), null, this.b, z && str2.equals(on3Var.N.e)));
+                    arrayList2.add(new in3(on3Var, str2, (byte) 1));
+                }
+                iy4Var.h(arrayList, arrayList2);
+                break;
+            default:
+                cg2 cg2Var = (cg2) obj2;
+                m0c m0cVar = (m0c) obj;
+                ((ny0) obj4).dismiss();
+                Activity X = pm.X((Activity) obj3);
+                if (X != null) {
+                    rd7.g1().edit().putBoolean("callmiconstart", cg2Var.a.q).apply();
+                    efi.g(X, this.b, m0cVar, false, null, null);
+                    break;
+                }
+                break;
+        }
+    }
 }

@@ -1,39 +1,54 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
+import java.nio.charset.StandardCharsets;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract class ifi {
-    public static gci a;
-
-    public static final ArrayList a(ArrayList arrayList) {
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            tdg tdgVar = (tdg) obj;
-            Bundle bundle = new Bundle();
-            bundle.putInt("event_type", tdgVar.a);
-            bundle.putLong("event_timestamp", tdgVar.b);
-            arrayList2.add(bundle);
+    public static int a(int i) {
+        int i2 = 0;
+        while (i > 0) {
+            i2++;
+            i >>>= 1;
         }
-        return arrayList2;
+        return i2;
     }
 
-    public static synchronized nei b(sdi sdiVar) {
-        nei neiVar;
-        synchronized (ifi.class) {
-            gci gciVar = a;
-            if (gciVar == null) {
-                gciVar = new gci((byte) 1);
-                a = gciVar;
-            }
-            neiVar = (nei) gciVar.c(sdiVar);
+    public static lxf b(r18 r18Var, boolean z, boolean z2) {
+        if (z) {
+            c(3, r18Var, false);
         }
-        return neiVar;
+        r18Var.y((int) r18Var.r(), StandardCharsets.UTF_8);
+        long r = r18Var.r();
+        String[] strArr = new String[(int) r];
+        for (int i = 0; i < r; i++) {
+            strArr[i] = r18Var.y((int) r18Var.r(), StandardCharsets.UTF_8);
+        }
+        if (z2 && (r18Var.A() & 1) == 0) {
+            throw u18.a("framing bit expected to be set", null);
+        }
+        return new lxf(strArr);
+    }
+
+    public static boolean c(int i, r18 r18Var, boolean z) {
+        if (r18Var.a() < 7) {
+            if (z) {
+                return false;
+            }
+            throw u18.a("too short header: " + r18Var.a(), null);
+        }
+        if (r18Var.A() != i) {
+            if (z) {
+                return false;
+            }
+            throw u18.a("expected header type " + Integer.toHexString(i), null);
+        }
+        if (r18Var.A() == 118 && r18Var.A() == 111 && r18Var.A() == 114 && r18Var.A() == 98 && r18Var.A() == 105 && r18Var.A() == 115) {
+            return true;
+        }
+        if (z) {
+            return false;
+        }
+        throw u18.a("expected characters 'vorbis'", null);
     }
 }

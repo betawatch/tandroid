@@ -1,11 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class wfg extends sgg {
-    public abstract sa4[] f(ofg ofgVar);
+public final class wfg {
+    public final xfg a;
+    public final lq8 b;
 
-    public abstract boolean g(ofg ofgVar);
-
-    public abstract int h(ofg ofgVar);
+    public wfg(xfg xfgVar, lq8 lq8Var) {
+        this.a = xfgVar;
+        this.b = lq8Var;
+    }
 }

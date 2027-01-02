@@ -1,592 +1,260 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.os.Bundle;
-import android.util.SparseArray;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.WeakHashMap;
+import android.os.SystemClock;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class to0 extends mrf {
+public final /* synthetic */ class to0 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final Object b;
+    public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public to0(i6f i6fVar) {
-        this.a = (byte) 10;
-        this.c = i6fVar;
-        ArrayList arrayList = new ArrayList();
-        this.b = arrayList;
-        arrayList.add(new h6f(0));
-        h6f h6fVar = new h6f(2);
-        h6fVar.b = (byte) 0;
-        arrayList.add(h6fVar);
-        h6f h6fVar2 = new h6f(2);
-        h6fVar2.b = (byte) 1;
-        arrayList.add(h6fVar2);
-        h6f h6fVar3 = new h6f(2);
-        h6fVar3.b = (byte) 2;
-        arrayList.add(h6fVar3);
-        h6f h6fVar4 = new h6f(2);
-        h6fVar4.b = (byte) 3;
-        arrayList.add(h6fVar4);
-        h6f h6fVar5 = new h6f(2);
-        h6fVar5.b = (byte) 4;
-        arrayList.add(h6fVar5);
+    public /* synthetic */ to0(rd7 rd7Var, mv0 mv0Var, eo0 eo0Var) {
+        this.a = (byte) 3;
+        this.b = rd7Var;
+        this.c = mv0Var;
+        this.d = eo0Var;
     }
 
-    @Override // mrf
-    public final void b(View view, int i, int i2) {
-        r15 r15Var;
-        e eVar;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, bvb bvbVar) {
         byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                break;
-            case 1:
-                qs0 qs0Var = (qs0) view;
-                rja rjaVar = (rja) obj;
-                f8b f8bVar = i == 0 ? rjaVar.e : (f8b) rjaVar.f.get(i - 1);
-                f8bVar.H(null);
-                qs0Var.setList(f8bVar);
-                qs0Var.setVisibleHeight(rjaVar.w);
-                break;
-            case 2:
-                if (view instanceof ev1) {
-                    ((ev1) view).a.Md(((wu1) obj).N3);
-                }
-                WeakHashMap weakHashMap = fqf.a;
-                vpf.c(view);
-                break;
-            case 3:
-                s87 s87Var = (s87) view;
-                s87Var.i();
-                s87Var.l(false);
-                break;
-            case 4:
-                rq7 rq7Var = (rq7) obj;
-                nq7[] nq7VarArr = rq7Var.b;
-                nq7VarArr[i].h.j3.O(false);
-                nq7 nq7Var = nq7VarArr[i];
-                if (!nq7Var.u) {
-                    boolean z = nq7Var.E;
-                    if (z) {
-                        rq7Var.y1(i, false);
-                    } else if ((i == 0 || i == 1) && !nq7Var.D && !z && !rq7Var.h) {
-                        nq7Var.D = true;
-                        wi7 messagesStorage = rq7Var.getMessagesStorage();
-                        messagesStorage.a.b(new t85((Object) messagesStorage, i, (Object) new p71((Object) rq7Var, (Object) nq7Var, i, (byte) 3), (byte) 17));
-                    }
-                }
-                rq7Var.j2(i, false);
-                break;
-            case 5:
-                break;
-            case 6:
-                ((ag9) view).a(i2);
-                break;
-            case 7:
-                sk3 sk3Var = (sk3) obj;
-                sk3Var.O(view, i, sk3Var.Q0, true);
-                break;
-            case 8:
-                zxa zxaVar = (zxa) obj;
-                if (i2 == 0) {
-                    zxaVar.t2(false);
-                    r15Var = zxaVar.W1;
-                    if (r15Var == null) {
-                    }
-                } else if (i2 == 2) {
-                    zxaVar.t2(true);
-                    r15Var = zxaVar.X1;
-                    if (r15Var == null) {
-                    }
-                }
-                nwa nwaVar = r15Var.S1;
-                FrameLayout frameLayout = (FrameLayout) view;
-                frameLayout.removeAllViews();
-                pm.F2(nwaVar);
-                frameLayout.addView(nwaVar);
-                break;
-            case 9:
-                break;
-            case 10:
-                i6f i6fVar = (i6f) obj;
-                i6fVar.L(view, i, i6fVar.h0, true);
-                break;
-            case 11:
-                hrf hrfVar = (hrf) obj;
-                SparseArray sparseArray = hrfVar.a;
-                frf frfVar = (frf) sparseArray.get(i);
-                if (frfVar != null) {
-                    eVar = frfVar.a;
-                } else {
-                    e f0 = hrfVar.f0(i);
-                    frf frfVar2 = new frf(f0);
-                    sparseArray.put(i, frfVar2);
-                    eVar = f0;
-                    frfVar = frfVar2;
-                }
-                if (!frfVar.b) {
-                    eVar.onFragmentCreate();
-                    frfVar.b = true;
-                }
-                eVar.setParentLayout(hrfVar.getParentLayout());
-                eVar.setSimpleMenuOverlayHost(hrfVar);
-                if (eVar.getFragmentView() == null) {
-                    eVar.performCreateView((Context) this.b);
-                    eVar.setTitleOverlayText(hrfVar.n, hrfVar.r, hrfVar.s);
-                }
-                FrameLayout frameLayout2 = (FrameLayout) view;
-                frameLayout2.removeAllViews();
-                View fragmentView = eVar.getFragmentView();
-                pm.F2(fragmentView);
-                if (!eVar.hasOwnBackground() && fragmentView.getBackground() == null) {
-                    bwe.h(ave.X5, null, fragmentView);
-                }
-                frameLayout2.addView(fragmentView, g2i.c(-1.0f, -1));
-                if (eVar.getActionBar() != null && eVar.getActionBar().O) {
-                    pm.F2(eVar.getActionBar());
-                    frameLayout2.addView(eVar.getActionBar());
-                }
-                WeakHashMap weakHashMap2 = fqf.a;
-                vpf.c(frameLayout2);
-                hrfVar.checkSystemBarColors();
-                hrfVar.e0();
-                break;
-            default:
-                wzf.r1((pgf) view, false);
-                break;
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // mrf
-    public final View d(int i) {
-        wue wueVar;
-        wue wueVar2;
-        nwa nwaVar;
-        hj4 hj4Var;
-        int i2;
-        int i3;
-        int i4;
-        wue wueVar3;
-        j35 j35Var;
-        byte b = this.a;
-        byte b2 = 29;
-        byte b3 = 1;
-        byte b4 = 2;
-        byte b5 = 0;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                return i == 0 ? ((rp0) obj2).b : ((q6a) obj).b;
-            case 1:
-                return new qs0((rja) obj, (Context) obj2);
-            case 2:
-                Context context = (Context) obj2;
-                wu1 wu1Var = (wu1) obj;
-                if (i == 0) {
-                    return new ku1(wu1Var, context);
-                }
-                Bundle bundle = new Bundle();
-                bundle.putInt("chatMode", 7);
-                bundle.putInt("searchType", i);
-                bundle.putString("searchHashtag", wu1Var.N3);
-                ur1 ur1Var = new ur1(context, wu1Var.getParentLayout(), bundle, (byte) 0);
-                ur1Var.h = false;
-                hh1 hh1Var = ur1Var.a;
-                hh1Var.R.a = wu1Var.R;
-                hh1Var.La = wu1Var.Na;
-                hh1Var.Ma = wu1Var;
-                hh1Var.w9 = new tq9((Object) this, (byte) 18);
-                return ur1Var;
-            case 3:
-                return new s87((y87) obj, (Context) obj2, i);
-            case 4:
-                rq7 rq7Var = (rq7) obj;
-                nq7 nq7Var = rq7Var.b[i];
-                Context context2 = (Context) obj2;
-                nq7Var.h = rq7Var.I0(context2, i);
-                nq7Var.i = null;
-                mq7 mq7Var = nq7Var.h;
-                wueVar = ((e) rq7Var).resourceProvider;
-                gq7 gq7Var = new gq7(this, (Context) obj2, mq7Var, wueVar, new uh7(this, i, b4), i);
-                nq7Var.j = gq7Var;
-                en0 en0Var = rq7Var.getBaseSimpleGlass().c;
-                wueVar2 = ((e) rq7Var).resourceProvider;
-                hn0 s = u3h.s(wueVar2);
-                FrameLayout frameLayout = gq7Var.d;
-                frameLayout.setElevation(0.0f);
-                cn0 c = en0Var.c(frameLayout, null, false);
-                c.q(s);
-                c.s(pm.M(20.0f));
-                frameLayout.setBackground(c);
-                frameLayout.setClipToOutline(false);
-                gq7Var.setClipChildren(false);
-                gq7Var.setClipToPadding(false);
-                rq7Var.J0(context2, i);
-                nq7Var.j.addView(nq7Var.k, g2i.e(-2, 60, 49));
-                rq7Var.k2(i);
-                return nq7Var.j;
-            case 5:
-                FrameLayout frameLayout2 = new FrameLayout((Activity) obj2);
-                frameLayout2.setOnClickListener(new ln6(this, b2));
-                return frameLayout2;
-            case 6:
-                return new ag9((bg9) obj, (Context) obj2);
-            case 7:
-                sk3 sk3Var = (sk3) obj;
-                jl3 jl3Var = sk3Var.P0;
-                if (i == 1) {
-                    return sk3Var.d0;
-                }
-                if (i == 3) {
-                    return sk3Var.l0;
-                }
-                if (i == 4) {
-                    return sk3Var.q0;
-                }
-                if (i == 5) {
-                    return sk3Var.x0;
-                }
-                byte b6 = 23;
-                if (i == 2) {
-                    b0a b0aVar = new b0a(sk3Var.N0, jl3Var);
-                    sk3Var.M0 = b0aVar;
-                    b0aVar.b(sk3Var.Z0, sk3Var.a1, false);
-                    sk3Var.M0.b.setClipToPadding(false);
-                    sk3Var.M0.b.l(new j1a(this, b5));
-                    sk3Var.M0.b.J0(new jj9(sk3Var, b6));
-                    sk3Var.M0.setUiCallback(sk3Var);
-                    return sk3Var.M0;
-                }
-                if (i == 6) {
-                    return sk3Var.v0;
-                }
-                hj4 hj4Var2 = new hj4(jl3Var);
-                hj4Var2.setChatPreviewDelegate(sk3Var.V0);
-                hj4Var2.setUiCallback(sk3Var);
-                hj4Var2.j(sk3Var.Z0, sk3Var.a1, false);
-                en0 en0Var2 = sk3Var.c1;
-                if (en0Var2 != null) {
-                    hj4Var2.setBlurredBackgroundDrawableFactory(en0Var2);
-                }
-                pv pvVar = hj4Var2.b;
-                pvVar.setClipToPadding(false);
-                pvVar.l(new j1a(this, b3));
-                pvVar.J0(new jj9(sk3Var, b6));
-                return hj4Var2;
-            case 8:
-                zxa zxaVar = (zxa) obj;
-                if (i == 0) {
-                    zxaVar.t2(false);
-                    r15 r15Var = zxaVar.W1;
-                    if (r15Var == null) {
-                        return null;
-                    }
-                    nwaVar = r15Var.S1;
-                } else if (i == 1) {
-                    nwaVar = zxaVar.S1;
-                } else {
-                    if (i != 2) {
-                        return null;
-                    }
-                    zxaVar.t2(true);
-                    r15 r15Var2 = zxaVar.X1;
-                    if (r15Var2 == null) {
-                        return null;
-                    }
-                    nwaVar = r15Var2.S1;
-                }
-                pm.F2(nwaVar);
-                FrameLayout frameLayout3 = new FrameLayout((Context) obj2);
-                frameLayout3.addView(nwaVar, g2i.e(-1, -1, ws7.D1));
-                return frameLayout3;
-            case 9:
-                FrameLayout frameLayout4 = new FrameLayout((Activity) obj2);
-                frameLayout4.setOnClickListener(new nea(this, (byte) 28));
-                return frameLayout4;
-            case 10:
-                i6f i6fVar = (i6f) obj;
-                l6f l6fVar = i6fVar.z0;
-                if (i == 1) {
-                    return i6fVar.c0;
-                }
-                if (i == 2) {
-                    i2 = ((e) l6fVar).currentAccount;
-                    b0a b0aVar2 = new b0a(i2, l6fVar);
-                    b0aVar2.setUiCallback(i6fVar);
-                    hj4Var = b0aVar2;
-                } else {
-                    hj4 hj4Var3 = new hj4(l6fVar);
-                    hj4Var3.setChatPreviewDelegate(i6fVar.x0);
-                    hj4Var3.setUiCallback(i6fVar);
-                    hj4Var = hj4Var3;
-                }
-                return hj4Var;
-            case 11:
-                return new yi8((Context) obj2, (byte) 29);
-            default:
-                wzf wzfVar = (wzf) obj;
-                pgf[] pgfVarArr = wzfVar.C0;
-                pgf pgfVar = pgfVarArr[i];
-                if (pgfVar != null) {
-                    return pgfVar;
-                }
-                Context context3 = (Context) obj2;
-                i3 = ((e) wzfVar).currentAccount;
-                i4 = ((e) wzfVar).classGuid;
-                c0 c0Var = new c0(this, i, b4);
-                iyf iyfVar = new iyf(wzfVar);
-                iyf iyfVar2 = new iyf(wzfVar);
-                wueVar3 = ((e) wzfVar).resourceProvider;
-                l44 l44Var = new l44(context3, i3, i4, false, c0Var, iyfVar, iyfVar2, wueVar3, i == 1 ? 3 : -1, 1);
-                pgfVarArr[i] = l44Var;
-                wzfVar.s1(i);
-                j35Var = ((e) wzfVar).glassEngine;
-                j35Var.b(l44Var);
-                l44Var.setFocusableInTouchMode(false);
-                l44Var.setClipChildren(false);
-                l44Var.setClipToPadding(false);
-                if (i == 0) {
-                    l44Var.z1();
-                } else {
-                    l44Var.setSelectorType(9);
-                    l44Var.setSelectorDrawableColor(0);
-                }
-                l44Var.j3.r = false;
-                l44Var.l(new scf(this, i));
-                pgfVarArr[i] = l44Var;
-                return l44Var;
-        }
-    }
-
-    @Override // mrf
-    public final int e() {
-        byte b = this.a;
+        byte b2 = 4;
+        final byte b3 = 1;
+        final byte b4 = 0;
         Object obj = this.b;
-        Object obj2 = this.c;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
         switch (b) {
             case 0:
-                return 2;
+                pm.h3(new ib7(bvbVar, (xjf) obj3, tLObject, (rd7) obj, (xjf) obj2, (byte) 2));
+                break;
             case 1:
-                return ((rja) obj2).f.size() + 1;
+                pm.h3(new ib7(bvbVar, (xjf) obj3, tLObject, (rd7) obj, (xjf) obj2, (byte) 3));
+                break;
             case 2:
-                return 3;
+                hp0 hp0Var = (hp0) obj3;
+                rd7 rd7Var = (rd7) obj;
+                kp0 kp0Var = (kp0) obj2;
+                if (bvbVar == null) {
+                    if (tLObject != null) {
+                        rd7Var.d4((k8d) tLObject, false);
+                        pm.h3(new lz(kp0Var, (byte) 20));
+                        break;
+                    }
+                } else {
+                    pm.h3(new d20(hp0Var, bvbVar, (byte) 13));
+                    break;
+                }
+                break;
             case 3:
-                return ((y87) obj2).e.a.size();
+                pm.h3(new ib7(tLObject, (rd7) obj, (mv0) obj3, (eo0) obj2, bvbVar));
+                break;
             case 4:
+                pm.h3(new v97((wp0) obj3, (CountDownLatch) obj2, tLObject, (pp0) obj, (byte) 11));
+                break;
             case 5:
-                return 2;
+                pm.h3(new v97((wp0) obj3, (CountDownLatch) obj2, tLObject, (pp0) obj, (byte) 10));
+                break;
             case 6:
-                return 5;
+                pm.h3(new v97((e61) obj3, tLObject, (ny0) obj2, (tu0) obj, (byte) 14));
+                break;
             case 7:
-                return ((ArrayList) obj).size();
+                pm.h3(new ib7(obj3, (Object) bvbVar, obj2, obj, (Object) tLObject, (byte) 5));
+                break;
             case 8:
-                zxa zxaVar = (zxa) obj2;
-                return (zxaVar.C1(true) ? 1 : 0) + (zxaVar.C1(false) ? 1 : 0) + 1;
+                pm.h3(new ib7((sw0) obj3, tLObject, (String[]) obj2, bvbVar, (bf) obj));
+                break;
             case 9:
-                return 2;
+                pm.h3(new v97((r51) obj3, tLObject, (cib) obj2, (tv1) obj, (byte) 16));
+                break;
             case 10:
-                return ((ArrayList) obj).size();
+                pm.h3(new ib7((e) obj3, (String) obj2, bvbVar, tLObject, (TLMethod) obj, (byte) 13));
+                break;
             case 11:
-                return 4;
-            default:
-                return ((wzf) obj2).o0 ? 2 : 1;
-        }
-    }
-
-    @Override // mrf
-    public final int f(int i) {
-        switch (this.a) {
-            case 1:
-                if (i == 0) {
-                    return 0;
+                final sf1 sf1Var = (sf1) obj3;
+                final bf bfVar = (bf) obj2;
+                pzd pzdVar = (pzd) obj;
+                sf1Var.getClass();
+                if (bvbVar != null) {
+                    if (!"USERNAME_NOT_MODIFIED".equals(bvbVar.text)) {
+                        if (!"USERNAME_PURCHASE_AVAILABLE".equals(bvbVar.text) && !"USERNAME_INVALID".equals(bvbVar.text)) {
+                            pm.h3(new v97(sf1Var, bfVar, bvbVar, pzdVar, (byte) 22));
+                            break;
+                        } else {
+                            pm.h3(new Runnable() { // from class: hf1
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    byte b5 = b3;
+                                    bf bfVar2 = bfVar;
+                                    sf1 sf1Var2 = sf1Var;
+                                    sf1Var2.getClass();
+                                    switch (b5) {
+                                        case 0:
+                                            try {
+                                                bfVar2.dismiss();
+                                            } catch (Exception e) {
+                                                xc4.g(e, true);
+                                            }
+                                            sf1Var2.finishFragment();
+                                            break;
+                                        default:
+                                            try {
+                                                bfVar2.dismiss();
+                                            } catch (Exception e2) {
+                                                xc4.g(e2, true);
+                                            }
+                                            sf1Var2.u0();
+                                            break;
+                                    }
+                                }
+                            });
+                            break;
+                        }
+                    } else {
+                        pm.h3(new Runnable() { // from class: hf1
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b5 = b4;
+                                bf bfVar2 = bfVar;
+                                sf1 sf1Var2 = sf1Var;
+                                sf1Var2.getClass();
+                                switch (b5) {
+                                    case 0:
+                                        try {
+                                            bfVar2.dismiss();
+                                        } catch (Exception e) {
+                                            xc4.g(e, true);
+                                        }
+                                        sf1Var2.finishFragment();
+                                        break;
+                                    default:
+                                        try {
+                                            bfVar2.dismiss();
+                                        } catch (Exception e2) {
+                                            xc4.g(e2, true);
+                                        }
+                                        sf1Var2.u0();
+                                        break;
+                                }
+                            }
+                        });
+                        break;
+                    }
+                } else {
+                    pm.h3(new vv0(sf1Var, bfVar, (w8d) tLObject, (byte) 15));
+                    break;
                 }
-                return ((f8b) ((rja) this.c).f.get(i - 1)).E.hashCode();
-            default:
-                return i;
-        }
-    }
-
-    @Override // mrf
-    public final CharSequence g(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 1:
-                return i == 0 ? rf6.M0(2131746241, null) : paf.I0(((f8b) ((rja) this.c).f.get(i - 1)).E);
-            case 2:
-                return i != 1 ? i != 2 ? rf6.M0(2131745238, null) : rf6.M0(2131745241, null) : rf6.M0(2131745267, null);
-            case 7:
-                ArrayList arrayList = (ArrayList) obj;
-                if (((k1a) arrayList.get(i)).a == 0) {
-                    return rf6.M0(2131745352, null);
-                }
-                if (((k1a) arrayList.get(i)).a == 1) {
-                    return rf6.M0(2131752182, null);
-                }
-                if (((k1a) arrayList.get(i)).a == 4) {
-                    return rf6.M0(2131754131, null);
-                }
-                if (((k1a) arrayList.get(i)).a == 6) {
-                    return rf6.M0(2131745262, null);
-                }
-                if (((k1a) arrayList.get(i)).a == 2) {
-                    return rf6.M0(2131751266, null);
-                }
-                if (((k1a) arrayList.get(i)).a == 5) {
-                    return rf6.M0(2131746115, null);
-                }
-                yj4 yj4Var = ak4.n3[((k1a) arrayList.get(i)).b];
-                String str = yj4Var.c;
-                return str != null ? str : rf6.M0(yj4Var.b, null);
-            case 10:
-                ArrayList arrayList2 = (ArrayList) obj;
-                if (((h6f) arrayList2.get(i)).a == 0) {
-                    return rf6.M0(2131745285, null);
-                }
-                if (((h6f) arrayList2.get(i)).a == 1) {
-                    return rf6.M0(2131751266, null);
-                }
-                yj4 yj4Var2 = ak4.n3[((h6f) arrayList2.get(i)).b];
-                String str2 = yj4Var2.c;
-                return str2 != null ? str2 : rf6.M0(yj4Var2.b, null);
             case 12:
-                return rf6.M0(i == 0 ? 2131742305 : 2131742576, null);
+                pm.h3(new v97((mh1) obj3, (CountDownLatch) obj2, tLObject, (jh1) obj, (byte) 26));
+                break;
+            case 13:
+                pm.h3(new v97((mh1) obj3, (CountDownLatch) obj2, tLObject, (jh1) obj, (byte) 25));
+                break;
+            case 14:
+                pm.h3(new ib7((e) obj3, (String) obj2, bvbVar, tLObject, (TLMethod) obj, (byte) 16));
+                break;
+            case 15:
+                pm.h3(new v97((ku1) obj3, (mq1) obj2, tLObject, (jv0) obj, (byte) 28));
+                break;
+            case 16:
+                ku1 ku1Var = (ku1) obj3;
+                d9e d9eVar = (d9e) obj;
+                pm.h3(new pj0((bf[]) obj2, (byte) 3));
+                if (bvbVar != null) {
+                    pm.h3(new jo1(ku1Var, bvbVar, d9eVar, b3));
+                    break;
+                } else {
+                    ku1Var.getMessagesController().d4((k8d) tLObject, false);
+                    break;
+                }
+            case 17:
+                ku1 ku1Var2 = (ku1) obj3;
+                long[] jArr = (long[]) obj;
+                pm.r((po1) obj2);
+                ku1Var2.A5.k.voiceTranscriptionRated = true;
+                ku1Var2.getMessagesStorage().j2(n57.E0(ku1Var2.A5.k), ku1Var2.A5.j1(), ku1Var2.A5.k);
+                pm.i3(new sn1(ku1Var2, (byte) 24), jArr[0] > 0 ? Math.max(0L, 300 - (SystemClock.elapsedRealtime() - jArr[0])) : 0L);
+                break;
+            case 18:
+                pm.h3(new ib7((e) obj3, (String) obj2, bvbVar, tLObject, (TLMethod) obj, (byte) 22));
+                break;
+            case 19:
+                pm.h3(new jo1(obj3, obj2, obj, (byte) 23));
+                break;
+            case 20:
+                pm.h3(new ib7(obj3, (Object) bvbVar, (Object) tLObject, obj2, obj, (byte) 26));
+                break;
+            case 21:
+                dk3 dk3Var = (dk3) obj3;
+                dk3Var.getClass();
+                pm.h3(new ib7((fq7) dk3Var, (Object) tLObject, obj2, obj, bvbVar, (byte) 27));
+                break;
+            case 22:
+                pm.h3(new mh3((dk3) obj3, (efb) obj2, (LaunchActivity) obj, b3));
+                break;
+            case 23:
+                pm.h3(new po1((iw1) obj3, (bf[]) obj2, tLObject, (t25) obj, (byte) 13));
+                break;
+            case 24:
+                pm.h3(new po1((y14) obj3, (mce) obj2, tLObject, (Runnable) obj, (byte) 14));
+                break;
+            case 25:
+                pm.h3(new pf4((z71) obj3, (bf) obj2, (xc7) obj, b2));
+                break;
+            case 26:
+                pm.h3(new pf4(obj3, obj2, obj, (byte) 5));
+                break;
+            case 27:
+                pm.h3(new xy4(obj3, (Object) tLObject, obj2, obj, (Object) bvbVar, (byte) 1));
+                break;
+            case 28:
+                vb5 vb5Var = (vb5) obj3;
+                jlb jlbVar = (jlb) obj2;
+                r2c r2cVar = (r2c) obj;
+                if (tLObject == null) {
+                    pm.h3(new f65(vb5Var, bvbVar, b2));
+                    break;
+                } else {
+                    k8d k8dVar = (k8d) tLObject;
+                    int i = 0;
+                    while (true) {
+                        if (i < k8dVar.updates.size()) {
+                            e2d e2dVar = k8dVar.updates.get(i);
+                            if (e2dVar instanceof m4d) {
+                                pm.h3(new po1(vb5Var, jlbVar, r2cVar, (m4d) e2dVar, (byte) 29));
+                            } else {
+                                i++;
+                            }
+                        }
+                    }
+                    rd7.w1(vb5Var.m1.a).d4(k8dVar, false);
+                    break;
+                }
             default:
-                return super.g(i);
+                pm.h3(new xy4((vb5) obj3, (bf) obj2, tLObject, (dke) obj, bvbVar));
+                break;
         }
     }
 
-    @Override // mrf
-    public final int h(int i) {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-            case 2:
-                return i;
-            case 1:
-            case 5:
-            case 9:
-            case 11:
-            default:
-                return super.h(i);
-            case 3:
-                return ((v87) ((y87) obj).e.a.get(i)).a;
-            case 4:
-                return i;
-            case 6:
-                return i != 0 ? 1 : 0;
-            case 7:
-                ArrayList arrayList = (ArrayList) obj2;
-                if (((k1a) arrayList.get(i)).a == 0) {
-                    return 1;
-                }
-                if (((k1a) arrayList.get(i)).a == 1) {
-                    return 3;
-                }
-                if (((k1a) arrayList.get(i)).a == 4) {
-                    return 4;
-                }
-                if (((k1a) arrayList.get(i)).a == 2) {
-                    return 2;
-                }
-                if (((k1a) arrayList.get(i)).a == 5) {
-                    return 5;
-                }
-                if (((k1a) arrayList.get(i)).a != 6) {
-                    return ((k1a) arrayList.get(i)).a + i;
-                }
-                return 6;
-            case 8:
-                return (i - (((zxa) obj).C1(false) ? 1 : 0)) + 1;
-            case 10:
-                ArrayList arrayList2 = (ArrayList) obj2;
-                if (((h6f) arrayList2.get(i)).a == 0) {
-                    return 1;
-                }
-                if (((h6f) arrayList2.get(i)).a != 1) {
-                    return ((h6f) arrayList2.get(i)).a + i;
-                }
-                return 2;
-            case 12:
-                return i;
-        }
+    public /* synthetic */ to0(xjf xjfVar, rd7 rd7Var, xjf xjfVar2, byte b) {
+        this.a = b;
+        this.c = xjfVar;
+        this.b = rd7Var;
+        this.d = xjfVar2;
     }
 
-    public final void l() {
-        ArrayList arrayList = (ArrayList) this.b;
-        arrayList.clear();
-        arrayList.add(new k1a(0));
-        sk3 sk3Var = (sk3) this.c;
-        if (sk3Var.Y0 == 0) {
-            if (sk3Var.w0) {
-                arrayList.add(new k1a(5));
-            }
-            arrayList.add(new k1a(1));
-            arrayList.add(new k1a(4));
-            arrayList.add(new k1a(6));
-            if (sk3Var.U0) {
-                return;
-            }
-            k1a k1aVar = new k1a(3);
-            k1aVar.b = (byte) 0;
-            arrayList.add(k1aVar);
-            ek3 ek3Var = sk3Var.f1.K3;
-            if (ek3Var == null || !ek3Var.c()) {
-                arrayList.add(new k1a(2));
-            }
-            k1a k1aVar2 = new k1a(3);
-            k1aVar2.b = (byte) 1;
-            arrayList.add(k1aVar2);
-            k1a k1aVar3 = new k1a(3);
-            k1aVar3.b = (byte) 2;
-            arrayList.add(k1aVar3);
-            k1a k1aVar4 = new k1a(3);
-            k1aVar4.b = (byte) 3;
-            arrayList.add(k1aVar4);
-            k1a k1aVar5 = new k1a(3);
-            k1aVar5.b = (byte) 4;
-            arrayList.add(k1aVar5);
-        }
-    }
-
-    public to0(rp0 rp0Var, q6a q6aVar) {
-        this.a = (byte) 0;
-        this.b = rp0Var;
-        this.c = q6aVar;
-    }
-
-    private final void i(View view, int i, int i2) {
-    }
-
-    private final void j(View view, int i, int i2) {
-    }
-
-    private final void k(View view, int i, int i2) {
-    }
-
-    public to0(sk3 sk3Var) {
-        this.a = (byte) 7;
-        this.c = sk3Var;
-        this.b = new ArrayList();
-        l();
-    }
-
-    public /* synthetic */ to0(byte b, Context context, Object obj) {
+    public /* synthetic */ to0(Object obj, Object obj2, Object obj3, byte b) {
         this.a = b;
         this.c = obj;
-        this.b = context;
+        this.d = obj2;
+        this.b = obj3;
     }
 }

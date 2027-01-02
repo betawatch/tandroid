@@ -1,33 +1,48 @@
 // default package
 
-import java.util.AbstractMap;
+import android.accounts.Account;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ajh extends ghh {
-    public final /* synthetic */ gjh r;
+public final class ajh extends e4 {
+    public static final Parcelable.Creator<ajh> CREATOR = new vbh(19);
+    public final h5i[] a;
+    public final String b;
+    public final boolean c;
+    public final Account d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ajh(gjh gjhVar) {
-        super((byte) 5);
-        this.r = gjhVar;
+    public ajh(h5i[] h5iVarArr, String str, boolean z, Account account) {
+        this.a = h5iVarArr;
+        this.b = str;
+        this.c = z;
+        this.d = account;
     }
 
-    @Override // java.util.List
-    public final /* bridge */ /* synthetic */ Object get(int i) {
-        gjh gjhVar = this.r;
-        vji.a(i, gjhVar.x);
-        Object[] objArr = gjhVar.w;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    public final boolean equals(Object obj) {
+        if (obj instanceof ajh) {
+            ajh ajhVar = (ajh) obj;
+            if (y5i.a(this.b, ajhVar.b) && y5i.a(Boolean.valueOf(this.c), Boolean.valueOf(ajhVar.c)) && y5i.a(this.d, ajhVar.d) && Arrays.equals(this.a, ajhVar.a)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r.x;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.b, Boolean.valueOf(this.c), this.d, Integer.valueOf(Arrays.hashCode(this.a))});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9i.r(parcel, 20293);
+        c9i.o(parcel, 1, this.a, i);
+        c9i.l(parcel, 2, this.b);
+        c9i.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        c9i.k(parcel, 4, this.d, i);
+        c9i.s(parcel, r);
     }
 }

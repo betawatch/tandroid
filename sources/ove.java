@@ -1,88 +1,94 @@
 // default package
 
 import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Cells.f;
+import android.graphics.Canvas;
+import android.os.Bundle;
+import android.text.TextPaint;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ThemeActivity;
-import org.telegram.ui.c0;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class ove extends f {
-    public final /* synthetic */ byte u3 = 1;
-    public final /* synthetic */ Object v3;
+public final class ove extends FrameLayout implements xue {
+    public final ly9 a;
+    public final byte b;
+    public final TextPaint c;
+    public int d;
+    public final /* synthetic */ ThemeActivity e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ove(c0 c0Var, Context context, e eVar, int i, ArrayList arrayList, ArrayList arrayList2) {
-        super(context, eVar, i, arrayList, arrayList2);
-        this.v3 = c0Var;
+    public ove(ThemeActivity themeActivity, Context context) {
+        super(context);
+        this.e = themeActivity;
+        this.b = (byte) 17;
+        setWillNotDraw(false);
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        textPaint.setTextSize(pm.M(16.0f));
+        ly9 ly9Var = new ly9(context);
+        this.a = ly9Var;
+        ly9Var.setReportChanges(true);
+        ly9Var.setSeparatorsCount(18);
+        ly9Var.setDelegate(new abb(this, (byte) 1));
+        ly9Var.setImportantForAccessibility(2);
+        addView(ly9Var, f2i.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
     }
 
-    @Override // org.telegram.ui.Cells.f
-    public final void L1(zue zueVar) {
-        CharSequence[] charSequenceArr;
-        boolean z;
-        int[] iArr;
-        switch (this.u3) {
-            case 0:
-                c0 c0Var = ((c0) this.v3).e.a;
-                ThemeActivity themeActivity = c0Var.e;
-                if (themeActivity.getParentActivity() != null) {
-                    if ((zueVar.J == null || zueVar.Y) && themeActivity.f != 1) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(themeActivity.getParentActivity());
-                        if (zueVar.b == null) {
-                            charSequenceArr = new CharSequence[]{null, rf6.M0(2131750781, "ExportTheme")};
-                            iArr = new int[]{0, R.drawable.msg_shareout};
-                            z = false;
-                        } else {
-                            c1d c1dVar = zueVar.J;
-                            boolean z2 = c1dVar == null || !c1dVar.isDefault;
-                            String M0 = rf6.M0(2131744982, "ShareFile");
-                            String M02 = rf6.M0(2131750781, "ExportTheme");
-                            c1d c1dVar2 = zueVar.J;
-                            String M03 = (c1dVar2 == null || (!c1dVar2.isDefault && c1dVar2.creator)) ? rf6.M0(2131751258, "Edit") : null;
-                            c1d c1dVar3 = zueVar.J;
-                            boolean z3 = z2;
-                            charSequenceArr = new CharSequence[]{M0, M02, M03, (c1dVar3 == null || !c1dVar3.creator) ? null : rf6.M0(2131743558, "ThemeSetUrl"), z2 ? rf6.M0(2131751521, "Delete") : null};
-                            z = z3;
-                            iArr = new int[]{R.drawable.msg_share, R.drawable.msg_shareout, R.drawable.msg_edit, R.drawable.msg_link, R.drawable.msg_delete};
-                        }
-                        cj cjVar = new cj((Object) c0Var, (Object) zueVar, (byte) 15);
-                        bf bfVar = alertDialog$Builder.a;
-                        bfVar.T = charSequenceArr;
-                        bfVar.U = iArr;
-                        bfVar.Q = cjVar;
-                        themeActivity.showDialog(bfVar);
-                        if (z) {
-                            bfVar.m(bfVar.O0.size() - 1, ave.v0(null, ave.k7, false), ave.v0(null, ave.j7, false));
-                            break;
-                        }
-                    }
-                }
-                break;
+    @Override // xue
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(eve.Ej));
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int v0 = eve.v0(null, eve.C6, false);
+        TextPaint textPaint = this.c;
+        textPaint.setColor(v0);
+        canvas.drawText(String.valueOf(yda.U0), getMeasuredWidth() - pm.M(39.0f), pm.M(28.0f), textPaint);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.a.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+        this.a.setProgress(yda.U0 / this.b);
+    }
+
+    @Override // android.view.View
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        return super.performAccessibilityAction(i, bundle) || this.a.getSeekBarAccessibilityDelegate().g(this, i, bundle);
+    }
+
+    @Override // xue
+    public final void updateColors() {
+        ly9 ly9Var = this.a;
+        if (ly9Var == null) {
+            return;
         }
-    }
-
-    @Override // org.telegram.ui.Cells.f
-    public final void M1() {
-        byte b = this.u3;
-        Object obj = this.v3;
-        switch (b) {
-            case 0:
-                ((c0) obj).e.O0(false);
-                break;
-            default:
-                ((sy0) ((jt2) obj).b).z0.run();
-                break;
+        try {
+            int v0 = eve.v0(null, eve.Ej, false);
+            if (v0 != this.d) {
+                this.d = v0;
+                ly9Var.setOuterColor(v0);
+            }
+            invalidate();
+        } catch (Exception e) {
+            xc4.g(e, true);
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ove(Context context, e eVar, ArrayList arrayList, ArrayList arrayList2, jt2 jt2Var) {
-        super(context, eVar, 2, arrayList, arrayList2);
-        this.v3 = jt2Var;
     }
 }

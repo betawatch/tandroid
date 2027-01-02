@@ -1,25 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public enum ai6 implements xv7 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    b(3);
+import android.view.View;
 
-    public final byte a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class ai6 implements View.OnAttachStateChangeListener {
+    public boolean b;
+    public final /* synthetic */ bi6 d;
+    public long a = System.currentTimeMillis();
+    public final zh6 c = new zh6(this, (byte) 0);
 
-    /* JADX WARN: Multi-variable type inference failed */
-    ai6(int i) {
-        this.a = i;
+    public ai6(bi6 bi6Var) {
+        this.d = bi6Var;
     }
 
-    @Override // xv7
-    public final int a() {
-        return this.a;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        this.b = true;
+        view.post(this.c);
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        this.b = false;
+        view.removeCallbacks(this.c);
     }
 }

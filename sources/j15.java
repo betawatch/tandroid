@@ -1,69 +1,7 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class j15 implements ka4, g35, vj0 {
-    public final /* synthetic */ d25 a;
-
-    public /* synthetic */ j15(d25 d25Var) {
-        this.a = d25Var;
-    }
-
-    @Override // ka4
-    public final void Q(int i, float f, float f2, la4 la4Var) {
-        poa poaVar = this.a.u2;
-        if (poaVar != null) {
-            poaVar.setTitlesAlpha(f);
-        }
-    }
-
-    @Override // vj0
-    public final void d(zj0 zj0Var, List list) {
-        int i;
-        d25 d25Var = this.a;
-        ArrayList arrayList = d25Var.f2;
-        Iterator it = list.iterator();
-        long j = 0;
-        while (true) {
-            i = 0;
-            if (!it.hasNext()) {
-                break;
-            }
-            zt8 zt8Var = (zt8) it.next();
-            int size = arrayList.size();
-            while (true) {
-                if (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    y05 y05Var = (y05) obj;
-                    if (y05Var.h() != null && y05Var.h().equals(zt8Var.c)) {
-                        y05Var.g = zt8Var;
-                        if (y05Var.f() > j) {
-                            j = y05Var.f();
-                        }
-                    }
-                }
-            }
-        }
-        int size2 = arrayList.size();
-        while (i < size2) {
-            Object obj2 = arrayList.get(i);
-            i++;
-            ((y05) obj2).f = j;
-        }
-        pm.h3(new lj4(d25Var, (byte) 25));
-    }
-
-    @Override // g35
-    public final int h() {
-        return ave.u0(ave.V5, this.a.K0);
-    }
-
-    @Override // ka4
-    public final void G0(float f, int i) {
-    }
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public interface j15 {
+    void s(int i);
 }

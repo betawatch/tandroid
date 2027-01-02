@@ -1,122 +1,87 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.text.TextUtils;
+import com.google.android.gms.cast.CastDevice;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class kui extends dhf {
-    public final /* synthetic */ byte b;
+public final class kui {
+    public static final dg6 n = new dg6("SessionFlowSummary", null);
+    public static final String o = "21.4.0";
+    public static long p = System.currentTimeMillis();
+    public final bw2 a;
+    public final List b;
+    public final List c;
+    public final List d;
+    public final Map e;
+    public final kjh f;
+    public final String g;
+    public final long h;
+    public final long i;
+    public ie1 j;
+    public String k;
+    public String l;
+    public String m;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ kui(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    public kui(kjh kjhVar, String str) {
+        qii qiiVar = qii.I;
+        bw2 bw2Var = new bw2((byte) 2);
+        bw2Var.c = qiiVar;
+        this.a = bw2Var;
+        this.b = DesugarCollections.synchronizedList(new ArrayList());
+        this.c = DesugarCollections.synchronizedList(new ArrayList());
+        this.d = DesugarCollections.synchronizedList(new ArrayList());
+        this.e = DesugarCollections.synchronizedMap(new HashMap());
+        this.f = kjhVar;
+        this.g = str;
+        this.h = System.currentTimeMillis();
+        long j = p;
+        p = 1 + j;
+        this.i = j;
     }
 
-    @Override // dhf
-    public final double k(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
+    public final void a(ie1 ie1Var) {
+        if (ie1Var == null) {
+            b(2);
+            return;
         }
-        return Double.longBitsToDouble(unsafe.getLong(obj, j));
-    }
-
-    @Override // dhf
-    public final float p(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
+        c7i.e("Must be called from the main thread.");
+        CastDevice castDevice = ie1Var.k;
+        if (castDevice == null) {
+            b(3);
+            return;
         }
-        return Float.intBitsToFloat(unsafe.getInt(obj, j));
-    }
-
-    @Override // dhf
-    public final void s(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (!lui.g) {
-                    lui.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    lui.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-            default:
-                if (!lui.g) {
-                    lui.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    lui.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-        }
-    }
-
-    @Override // dhf
-    public final void u(Object obj, long j, byte b) {
-        switch (this.b) {
-            case 0:
-                if (!lui.g) {
-                    lui.d(obj, j, b);
-                    break;
-                } else {
-                    lui.c(obj, j, b);
-                    break;
-                }
-            default:
-                if (!lui.g) {
-                    lui.d(obj, j, b);
-                    break;
-                } else {
-                    lui.c(obj, j, b);
-                    break;
-                }
+        this.j = ie1Var;
+        String str = this.l;
+        String str2 = castDevice.x;
+        if (str == null) {
+            this.l = str2;
+            this.m = castDevice.e;
+            ie1Var.e();
+        } else {
+            if (TextUtils.equals(str, str2)) {
+                return;
+            }
+            b(5);
         }
     }
 
-    @Override // dhf
-    public final void v(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
+    public final void b(int i) {
+        Integer valueOf = Integer.valueOf(i - 1);
+        Map map = this.e;
+        ojg ojgVar = (ojg) map.get(valueOf);
+        if (ojgVar != null) {
+            ojgVar.d.incrementAndGet();
+            ojgVar.b = System.currentTimeMillis();
+        } else {
+            ojg ojgVar2 = new ojg(new t10(i));
+            ojgVar2.c = this.h;
+            map.put(valueOf, ojgVar2);
         }
-    }
-
-    @Override // dhf
-    public final void w(Object obj, long j, float f) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-            default:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-        }
-    }
-
-    @Override // dhf
-    public final boolean x(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                if (!lui.g) {
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                if (!lui.g) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return lui.k(obj, j);
     }
 }

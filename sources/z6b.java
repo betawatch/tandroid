@@ -1,38 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class z6b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l7b b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class z6b extends wb3 {
+    public final /* synthetic */ e7b F;
 
-    public /* synthetic */ z6b(l7b l7bVar, byte b) {
-        this.a = b;
-        this.b = l7bVar;
+    public z6b(e7b e7bVar) {
+        this.F = e7bVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        l7b l7bVar = this.b;
-        switch (b) {
-            case 0:
-                l7bVar.m1.f();
-                break;
-            case 1:
-                l7bVar.m1.f();
-                break;
-            case 2:
-                l7bVar.dismiss();
-                cw6.e0(l7bVar.a).j2(l7bVar.getContext(), l7bVar.L1, 1, l7bVar.E1, false, false);
-                break;
-            case 3:
-                gg7.w1(l7bVar.a).M3("stickers", l7bVar.E1, 1, null);
-                break;
-            default:
-                l7bVar.dismiss();
-                cw6.e0(l7bVar.a).j2(l7bVar.getContext(), l7bVar.L1, 1, l7bVar.E1, false, false);
-                break;
-        }
+    @Override // wb3
+    public final void M() {
+        e7b e7bVar = this.F;
+        j7b j7bVar = e7bVar.d0;
+        int i = j7b.W1;
+        j7bVar.b.invalidate();
+        e7bVar.e.invalidate();
+    }
+
+    @Override // wb3
+    public final void O() {
+        e7b e7bVar = this.F;
+        j7b j7bVar = e7bVar.d0;
+        int i = j7b.W1;
+        j7bVar.b.invalidate();
+        e7bVar.e.invalidate();
+    }
+
+    @Override // wb3
+    public final void P(z89 z89Var) {
+        e7b e7bVar = this.F;
+        j7b j7bVar = e7bVar.d0;
+        int i = j7b.W1;
+        j7bVar.b.invalidate();
+        e7bVar.e.invalidate();
+        e7bVar.f.invalidate();
+    }
+
+    @Override // wb3
+    public final void Q() {
+        e7b e7bVar = this.F;
+        j7b j7bVar = e7bVar.d0;
+        int i = j7b.W1;
+        j7bVar.b.invalidate();
+        e7bVar.e.invalidate();
+    }
+
+    @Override // lka
+    public final boolean t(z89 z89Var) {
+        return true;
     }
 }

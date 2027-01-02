@@ -1,37 +1,72 @@
 // default package
 
-import java.io.FileOutputStream;
-import java.nio.ByteBuffer;
-import java.nio.channels.FileChannel;
-import java.nio.channels.WritableByteChannel;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class se4 implements WritableByteChannel {
-    public final FileOutputStream a;
-    public final FileChannel b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class se4 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gf4 b;
 
-    public se4(FileOutputStream fileOutputStream) {
-        this.a = fileOutputStream;
-        this.b = fileOutputStream.getChannel();
+    public /* synthetic */ se4(gf4 gf4Var, byte b) {
+        this.a = b;
+        this.b = gf4Var;
     }
 
-    public final void a(long j) {
-        this.b.position(j);
-    }
-
-    @Override // java.nio.channels.Channel, java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        this.a.close();
-    }
-
-    @Override // java.nio.channels.Channel
-    public final boolean isOpen() {
-        return this.b.isOpen();
-    }
-
-    @Override // java.nio.channels.WritableByteChannel
-    public final int write(ByteBuffer byteBuffer) {
-        return this.b.write(byteBuffer);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, final bvb bvbVar) {
+        byte b = this.a;
+        final gf4 gf4Var = this.b;
+        switch (b) {
+            case 0:
+                final byte b2 = 0;
+                pm.h3(new Runnable() { // from class: te4
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        bvb bvbVar2 = bvbVar;
+                        gf4 gf4Var2 = gf4Var;
+                        switch (b3) {
+                            case 0:
+                                gf4Var2.I = 0;
+                                if (bvbVar2 == null) {
+                                    sr2.u(null, 2131750665, d41.b0(gf4Var2), R.raw.contact_check, 36);
+                                    break;
+                                }
+                                break;
+                            default:
+                                gf4Var2.m0(bvbVar2);
+                                break;
+                        }
+                    }
+                });
+                break;
+            default:
+                gf4Var.getClass();
+                final byte b3 = 1;
+                pm.h3(new Runnable() { // from class: te4
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        bvb bvbVar2 = bvbVar;
+                        gf4 gf4Var2 = gf4Var;
+                        switch (b32) {
+                            case 0:
+                                gf4Var2.I = 0;
+                                if (bvbVar2 == null) {
+                                    sr2.u(null, 2131750665, d41.b0(gf4Var2), R.raw.contact_check, 36);
+                                    break;
+                                }
+                                break;
+                            default:
+                                gf4Var2.m0(bvbVar2);
+                                break;
+                        }
+                    }
+                });
+                break;
+        }
     }
 }

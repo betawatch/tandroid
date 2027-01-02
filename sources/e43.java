@@ -1,60 +1,41 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e43 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class e43 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ k43 b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float[] d;
-    public final /* synthetic */ float e;
-    public final /* synthetic */ float f;
+    public final /* synthetic */ j43 b;
 
-    public /* synthetic */ e43(k43 k43Var, float f, float[] fArr, float f2, float f3, byte b) {
+    public /* synthetic */ e43(j43 j43Var, byte b) {
         this.a = b;
-        this.b = k43Var;
-        this.c = f;
-        this.d = fArr;
-        this.e = f2;
-        this.f = f3;
+        this.b = j43Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        float f = this.f;
-        float f2 = this.e;
-        float[] fArr = this.d;
-        float f3 = this.c;
-        k43 k43Var = this.b;
+        j43 j43Var = this.b;
         switch (b) {
             case 0:
-                float A = of4.A(f3, 1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
-                float f4 = fArr[0];
-                float f5 = A / f4;
-                fArr[0] = f4 * f5;
-                k43Var.P.f(f5, f2, f);
-                k43Var.r(false);
+                j43Var.a.invalidate();
                 break;
             default:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float f6 = fArr[1];
-                float f7 = (f3 * floatValue) - f6;
-                fArr[1] = f6 + f7;
-                float f8 = fArr[2];
-                float f9 = (f2 * floatValue) - f8;
-                fArr[2] = f8 + f9;
-                i43 i43Var = k43Var.P;
-                float f10 = fArr[0];
-                i43Var.g(f7 * f10, f9 * f10);
-                float f11 = ((f - 1.0f) * floatValue) + 1.0f;
-                float f12 = fArr[0];
-                float f13 = f11 / f12;
-                fArr[0] = f12 * f13;
-                k43Var.P.f(f13, 0.0f, 0.0f);
-                k43Var.r(false);
+                ey9 ey9Var = j43Var.c;
+                if (ey9Var.getParent() != null) {
+                    if (j43Var.d) {
+                        pm.F2(ey9Var);
+                    } else {
+                        try {
+                            j43Var.b.removeView(ey9Var);
+                        } catch (Exception unused) {
+                        }
+                    }
+                    xs8 xs8Var = j43Var.q;
+                    if (xs8Var != null) {
+                        xs8Var.run();
+                        break;
+                    }
+                }
                 break;
         }
     }

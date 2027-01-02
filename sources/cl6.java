@@ -1,27 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.view.MotionEvent;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cl6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ol3 b;
+public interface cl6 {
+    o25 E();
 
-    public /* synthetic */ cl6(ol3 ol3Var, byte b) {
-        this.a = b;
-        this.b = ol3Var;
-    }
+    void J();
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ol3 ol3Var = this.b;
-        switch (b) {
-            case 0:
-                pm.h3(new cl6(ol3Var, (byte) 1));
-                break;
-            default:
-                ol3Var.a("CANCELLED");
-                break;
-        }
-    }
+    boolean c0(MotionEvent motionEvent, boolean z);
+
+    o25 e();
+
+    void x();
 }

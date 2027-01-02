@@ -1,31 +1,32 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class px5 extends o8 {
-    public final /* synthetic */ ViewGroup p;
-    public final /* synthetic */ wx5 q;
+public final /* synthetic */ class px5 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ux5 b;
+    public final /* synthetic */ boolean c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public px5(wx5 wx5Var, View view, ViewGroup viewGroup) {
-        super(view, -2, -2);
-        this.q = wx5Var;
-        this.p = viewGroup;
+    public /* synthetic */ px5(ux5 ux5Var, boolean z, byte b) {
+        this.a = b;
+        this.b = ux5Var;
+        this.c = z;
     }
 
-    @Override // o8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        ViewGroup viewGroup = this.p;
-        wx5 wx5Var = this.q;
-        wx5Var.w(viewGroup);
-        Runnable runnable = wx5Var.p;
-        if (runnable != null) {
-            runnable.run();
-            wx5Var.p = null;
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        boolean z = this.c;
+        ux5 ux5Var = this.b;
+        switch (b) {
+            case 0:
+                ux5.A0(ux5Var.getContext(), ux5Var.m1, ux5Var.r1, z);
+                break;
+            default:
+                ux5.A0(ux5Var.getContext(), ux5Var.m1, ux5Var.r1, z);
+                break;
         }
     }
 }

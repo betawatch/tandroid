@@ -1,28 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public final class jt9 {
-    public final int a;
-    public final long b;
-    public final long c;
-    public final char d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
+import java.io.Closeable;
 
-    /* JADX WARN: Type inference failed for: r1v1, types: [char, int] */
-    public jt9(int i, long j, long j2, long j3, boolean z, boolean z2, boolean z3) {
-        this.a = i;
-        this.b = j;
-        this.c = j2;
-        this.d = (int) j3;
-        this.e = z;
-        this.f = z2;
-        this.g = z3;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class jt9 implements o46, Closeable {
+    public final String a;
+    public final it9 b;
+    public boolean c;
+
+    public jt9(String str, it9 it9Var) {
+        this.a = str;
+        this.b = it9Var;
     }
 
-    public final boolean a() {
-        return this.a == 3 && !this.f;
+    public final void a(cq cqVar, j46 j46Var) {
+        cqVar.getClass();
+        j46Var.getClass();
+        if (this.c) {
+            fce.b("Already attached to lifecycleOwner");
+            return;
+        }
+        this.c = true;
+        j46Var.a(this);
+        cqVar.f(this.a, this.b.e);
+    }
+
+    @Override // o46
+    public final void b(r46 r46Var, h46 h46Var) {
+        if (h46Var == h46.ON_DESTROY) {
+            this.c = false;
+            r46Var.m().b(this);
+        }
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
     }
 }

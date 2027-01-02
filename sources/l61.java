@@ -1,42 +1,54 @@
 // default package
 
-import j$.util.Objects;
-import java.io.Serializable;
+import java.io.InputStream;
+import java.util.ArrayDeque;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class l61 extends g08 implements Serializable {
-    public final ru4 a;
-    public final g08 b;
-
-    public l61(ru4 ru4Var, g08 g08Var) {
-        this.a = ru4Var;
-        this.b = g08Var;
-    }
-
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        ru4 ru4Var = this.a;
-        return this.b.compare(ru4Var.apply(obj), ru4Var.apply(obj2));
-    }
-
-    @Override // java.util.Comparator
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+public abstract class l61 {
+    public static byte[] a(ArrayDeque arrayDeque, int i) {
+        if (arrayDeque.isEmpty()) {
+            return new byte[0];
         }
-        if (!(obj instanceof l61)) {
-            return false;
+        byte[] bArr = (byte[]) arrayDeque.remove();
+        if (bArr.length == i) {
+            return bArr;
         }
-        l61 l61Var = (l61) obj;
-        return this.a.equals(l61Var.a) && this.b.equals(l61Var.b);
+        int length = i - bArr.length;
+        byte[] copyOf = Arrays.copyOf(bArr, i);
+        while (length > 0) {
+            byte[] bArr2 = (byte[]) arrayDeque.remove();
+            int min = Math.min(length, bArr2.length);
+            System.arraycopy(bArr2, 0, copyOf, i - length, min);
+            length -= min;
+        }
+        return copyOf;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b);
-    }
-
-    public final String toString() {
-        return this.b + ".onResultOf(" + this.a + ")";
+    public static byte[] b(InputStream inputStream) {
+        inputStream.getClass();
+        ArrayDeque arrayDeque = new ArrayDeque(20);
+        int i = 128;
+        int i2 = 0;
+        while (i2 < 2147483639) {
+            int min = Math.min(i, 2147483639 - i2);
+            byte[] bArr = new byte[min];
+            arrayDeque.add(bArr);
+            int i3 = 0;
+            while (i3 < min) {
+                int read = inputStream.read(bArr, i3, min - i3);
+                if (read == -1) {
+                    return a(arrayDeque, i2);
+                }
+                i3 += read;
+                i2 += read;
+            }
+            i = k1i.e(i * (i < 4096 ? 4 : 2));
+        }
+        if (inputStream.read() == -1) {
+            return a(arrayDeque, 2147483639);
+        }
+        throw new OutOfMemoryError("input is too large to fit in a byte array");
     }
 }

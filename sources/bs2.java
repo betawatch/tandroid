@@ -1,81 +1,50 @@
 // default package
 
-import android.os.SystemClock;
+import java.util.concurrent.TimeUnit;
+import java.util.function.LongSupplier;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class bs2 {
-    public final xjb a;
-    public boolean b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final class bs2 extends mr2 {
+    public int d;
+    public ts e;
+    public TimeUnit f;
 
-    public bs2() {
-        this(xjb.a);
-    }
-
-    public final synchronized void a() {
-        while (!this.b) {
-            this.a.getClass();
-            wait();
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r4v1, types: [as2] */
+    /* JADX WARN: Type inference failed for: r5v0, types: [bs2, mr2] */
+    public final cs2 u(qg2 qg2Var) {
+        if (this.e == null) {
+            long j = this.d;
+            r(j >= 0 && j <= Long.MAX_VALUE, Long.valueOf(j));
         }
-    }
+        if (this.f == null) {
+            throw new IllegalStateException("ConfigTime " + s() + " without a unit");
+        }
+        String s = s();
+        ts tsVar = this.e;
+        if (tsVar == null) {
+            final long j2 = this.d;
+            tsVar = new LongSupplier(j2) { // from class: as2
+                public final /* synthetic */ int a;
 
-    public final synchronized void b() {
-        boolean z = false;
-        while (!this.b) {
-            try {
-                this.a.getClass();
-                wait();
-            } catch (InterruptedException unused) {
-                z = true;
-            }
-        }
-        if (z) {
-            Thread.currentThread().interrupt();
-        }
-    }
-
-    public final synchronized boolean c(long j) {
-        if (j <= 0) {
-            return this.b;
-        }
-        this.a.getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j2 = j + elapsedRealtime;
-        if (j2 < elapsedRealtime) {
-            b();
-        } else {
-            boolean z = false;
-            while (!this.b && elapsedRealtime < j2) {
-                try {
-                    this.a.getClass();
-                    wait(j2 - elapsedRealtime);
-                } catch (InterruptedException unused) {
-                    z = true;
+                {
+                    this.a = (int) j2;
                 }
-                this.a.getClass();
-                elapsedRealtime = SystemClock.elapsedRealtime();
-            }
-            if (z) {
-                Thread.currentThread().interrupt();
-            }
+
+                @Override // java.util.function.LongSupplier
+                public final long getAsLong() {
+                    return this.a;
+                }
+            };
         }
-        return this.b;
+        cs2 cs2Var = new cs2(s, tsVar, this.f, this.a);
+        q(qg2Var, cs2Var);
+        return cs2Var;
     }
 
-    public final synchronized void d() {
-        this.b = false;
-    }
-
-    public final synchronized boolean e() {
-        if (this.b) {
-            return false;
-        }
-        this.b = true;
-        notifyAll();
-        return true;
-    }
-
-    public bs2(xjb xjbVar) {
-        this.a = xjbVar;
+    public final void v(long j) {
+        this.d = (int) j;
+        this.e = null;
     }
 }

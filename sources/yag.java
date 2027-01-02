@@ -1,74 +1,90 @@
 // default package
 
-import android.os.Build;
+import android.graphics.Rect;
+import android.util.Log;
 import android.view.WindowInsets;
-import android.view.WindowInsetsAnimation;
-import android.view.WindowInsetsAnimation$Callback;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class yag extends WindowInsetsAnimation$Callback {
-    public final oag a;
-    public List b;
-    public ArrayList c;
-    public final HashMap d;
+public final class yag extends cbg {
+    public static Field e = null;
+    public static boolean f = false;
+    public static Constructor g = null;
+    public static boolean h = false;
+    public WindowInsets c;
+    public wr5 d;
 
-    public yag(oag oagVar) {
-        super(0);
-        this.d = new HashMap();
-        this.a = oagVar;
+    public yag() {
+        this.c = k();
     }
 
-    public final bbg a(WindowInsetsAnimation windowInsetsAnimation) {
-        HashMap hashMap = this.d;
-        bbg bbgVar = (bbg) hashMap.get(windowInsetsAnimation);
-        if (bbgVar == null) {
-            bbgVar = new bbg(0, null, 0L);
-            if (Build.VERSION.SDK_INT >= 30) {
-                bbgVar.a = new zag(windowInsetsAnimation);
+    private static WindowInsets k() {
+        if (!f) {
+            try {
+                e = WindowInsets.class.getDeclaredField("CONSUMED");
+            } catch (ReflectiveOperationException e2) {
+                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets.CONSUMED field", e2);
             }
-            hashMap.put(windowInsetsAnimation, bbgVar);
+            f = true;
         }
-        return bbgVar;
-    }
-
-    public final void onEnd(WindowInsetsAnimation windowInsetsAnimation) {
-        this.a.b(a(windowInsetsAnimation));
-        this.d.remove(windowInsetsAnimation);
-    }
-
-    public final void onPrepare(WindowInsetsAnimation windowInsetsAnimation) {
-        this.a.c(a(windowInsetsAnimation));
-    }
-
-    public final WindowInsets onProgress(WindowInsets windowInsets, List list) {
-        ArrayList arrayList = this.c;
-        if (arrayList == null) {
-            ArrayList arrayList2 = new ArrayList(list.size());
-            this.c = arrayList2;
-            this.b = DesugarCollections.unmodifiableList(arrayList2);
-        } else {
-            arrayList.clear();
+        Field field = e;
+        if (field != null) {
+            try {
+                WindowInsets windowInsets = (WindowInsets) field.get(null);
+                if (windowInsets != null) {
+                    return new WindowInsets(windowInsets);
+                }
+            } catch (ReflectiveOperationException e3) {
+                Log.i("WindowInsetsCompat", "Could not get value from WindowInsets.CONSUMED field", e3);
+            }
         }
-        for (int size = list.size() - 1; size >= 0; size--) {
-            WindowInsetsAnimation windowInsetsAnimation = (WindowInsetsAnimation) list.get(size);
-            bbg a = a(windowInsetsAnimation);
-            a.a.d(windowInsetsAnimation.getFraction());
-            this.c.add(a);
+        if (!h) {
+            try {
+                g = WindowInsets.class.getConstructor(Rect.class);
+            } catch (ReflectiveOperationException e4) {
+                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets(Rect) constructor", e4);
+            }
+            h = true;
         }
-        qbg h = qbg.h(null, windowInsets);
-        this.a.d(h, this.b);
-        return h.g();
+        Constructor constructor = g;
+        if (constructor != null) {
+            try {
+                return (WindowInsets) constructor.newInstance(new Rect());
+            } catch (ReflectiveOperationException e5) {
+                Log.i("WindowInsetsCompat", "Could not invoke WindowInsets(Rect) constructor", e5);
+            }
+        }
+        return null;
     }
 
-    public final WindowInsetsAnimation.Bounds onStart(WindowInsetsAnimation windowInsetsAnimation, WindowInsetsAnimation.Bounds bounds) {
-        xc9 e = this.a.e(a(windowInsetsAnimation), new xc9(bounds));
-        e.getClass();
-        yd3.d();
-        return yd3.a(((ut5) e.b).d(), ((ut5) e.c).d());
+    @Override // cbg
+    public mbg b() {
+        a();
+        mbg h2 = mbg.h(null, this.c);
+        wr5[] wr5VarArr = this.b;
+        jbg jbgVar = h2.a;
+        jbgVar.q(wr5VarArr);
+        jbgVar.s(this.d);
+        return h2;
+    }
+
+    @Override // cbg
+    public void f(wr5 wr5Var) {
+        this.d = wr5Var;
+    }
+
+    @Override // cbg
+    public void h(wr5 wr5Var) {
+        WindowInsets windowInsets = this.c;
+        if (windowInsets != null) {
+            this.c = windowInsets.replaceSystemWindowInsets(wr5Var.a, wr5Var.b, wr5Var.c, wr5Var.d);
+        }
+    }
+
+    public yag(mbg mbgVar) {
+        super(mbgVar);
+        this.c = mbgVar.g();
     }
 }

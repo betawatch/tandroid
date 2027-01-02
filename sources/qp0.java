@@ -1,14 +1,27 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class qp0 extends hc9 {
-    @Override // hc9
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i == 1) {
-            pm.x1(recyclerView);
+public final /* synthetic */ class qp0 implements xjf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wp0 b;
+
+    public /* synthetic */ qp0(wp0 wp0Var, byte b) {
+        this.a = b;
+        this.b = wp0Var;
+    }
+
+    @Override // xjf
+    public final void a(Object obj) {
+        byte b = this.a;
+        wp0 wp0Var = this.b;
+        switch (b) {
+            case 0:
+                wp0Var.Y = (ph1) obj;
+                break;
+            default:
+                pm.h3(new d20(wp0Var, (usd) obj, (byte) 17));
+                break;
         }
     }
 }

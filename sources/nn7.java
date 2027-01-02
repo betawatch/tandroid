@@ -1,44 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class nn7 implements vb1, qxf {
-    public final xb1 a;
-    public final /* synthetic */ on7 b;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class nn7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eo7 b;
+    public final /* synthetic */ fo7 c;
 
-    public nn7(on7 on7Var, xb1 xb1Var) {
-        this.b = on7Var;
-        this.a = xb1Var;
+    public /* synthetic */ nn7(eo7 eo7Var, fo7 fo7Var, byte b) {
+        this.a = b;
+        this.b = eo7Var;
+        this.c = fo7Var;
     }
 
-    @Override // qxf
-    public final void a(j3a j3aVar, int i) {
-        this.a.a(j3aVar, i);
-    }
-
-    @Override // vb1
-    public final xt2 b(Object obj, xu4 xu4Var) {
-        on7 on7Var = this.b;
-        wb1 wb1Var = new wb1(on7Var, this);
-        xt2 E = this.a.E((fgf) obj, wb1Var);
-        if (E != null) {
-            on7.h.set(on7Var, null);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        fo7 fo7Var = this.c;
+        eo7 eo7Var = this.b;
+        switch (b) {
+            case 0:
+                eo7Var.F0(fo7Var.g);
+                break;
+            case 1:
+                eo7Var.F0(fo7Var.h);
+                break;
+            case 2:
+                eo7Var.F0(fo7Var.d);
+                break;
+            default:
+                eo7Var.getClass();
+                if (!fo7Var.j) {
+                    fo7Var.j = true;
+                    for (int i = 0; i < 2; i++) {
+                        zn7 zn7Var = eo7Var.b[i].h;
+                        if (zn7Var != null) {
+                            zn7Var.j3.O(true);
+                        }
+                    }
+                    break;
+                }
+                break;
         }
-        return E;
-    }
-
-    @Override // vb1
-    public final void e(Object obj) {
-        this.a.e(obj);
-    }
-
-    @Override // hx2
-    public final ux2 getContext() {
-        return this.a.e;
-    }
-
-    @Override // hx2
-    public final void resumeWith(Object obj) {
-        this.a.resumeWith(obj);
     }
 }

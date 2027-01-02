@@ -1,25 +1,16 @@
 // default package
 
-import android.os.Build;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public final class oc0 {
-    public final boolean a;
+    public final String a;
+    public final long b;
+    public final int c;
 
-    public oc0(boolean z) {
-        String str = Build.VERSION.RELEASE;
-        String str2 = Build.VERSION.CODENAME;
-        if (str == null) {
-            scg.i("Null osRelease");
-            throw null;
-        }
-        if (str2 != null) {
-            this.a = z;
-        } else {
-            scg.i("Null osCodeName");
-            throw null;
-        }
+    public oc0(String str, long j, int i) {
+        this.a = str;
+        this.b = j;
+        this.c = i;
     }
 
     public final boolean equals(Object obj) {
@@ -30,19 +21,41 @@ public final class oc0 {
             return false;
         }
         oc0 oc0Var = (oc0) obj;
-        String str = Build.VERSION.RELEASE;
-        if (!str.equals(str)) {
+        String str = oc0Var.a;
+        String str2 = this.a;
+        if (str2 == null) {
+            if (str != null) {
+                return false;
+            }
+        } else if (!str2.equals(str)) {
             return false;
         }
-        String str2 = Build.VERSION.CODENAME;
-        return str2.equals(str2) && this.a == oc0Var.a;
+        if (this.b != oc0Var.b) {
+            return false;
+        }
+        int i = oc0Var.c;
+        int i2 = this.c;
+        return i2 == 0 ? i == 0 : qm8.c(i2, i);
     }
 
     public final int hashCode() {
-        return ((((Build.VERSION.RELEASE.hashCode() ^ 1000003) * 1000003) ^ Build.VERSION.CODENAME.hashCode()) * 1000003) ^ (this.a ? 1231 : 1237);
+        String str = this.a;
+        int hashCode = str == null ? 0 : str.hashCode();
+        long j = this.b;
+        int i = (((hashCode ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003;
+        int i2 = this.c;
+        return i ^ (i2 != 0 ? qm8.F(i2) : 0);
     }
 
     public final String toString() {
-        return "OsData{osRelease=" + Build.VERSION.RELEASE + ", osCodeName=" + Build.VERSION.CODENAME + ", isRooted=" + this.a + "}";
+        StringBuilder sb = new StringBuilder("TokenResult{token=");
+        sb.append(this.a);
+        sb.append(", tokenExpirationTimestamp=");
+        sb.append(this.b);
+        sb.append(", responseCode=");
+        int i = this.c;
+        sb.append(i != 1 ? i != 2 ? i != 3 ? "null" : "AUTH_ERROR" : "BAD_CONFIG" : "OK");
+        sb.append("}");
+        return sb.toString();
     }
 }

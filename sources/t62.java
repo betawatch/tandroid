@@ -1,36 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import android.content.Context;
+import android.view.View;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class t62 extends ei8 {
-    public boolean a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ i72 c;
+public final class t62 extends i66 {
+    public final /* synthetic */ h22 r;
 
-    public t62(i72 i72Var, int i) {
-        this.c = i72Var;
-        this.b = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public t62(h22 h22Var, Context context) {
+        super(context);
+        this.r = h22Var;
     }
 
-    @Override // ei8, ki8
-    public final void C() {
-        if (this.a) {
-            this.c.r0(this.b);
-        }
+    @Override // i66
+    public final int k(int i, View view) {
+        int k = super.k(i, view);
+        x62 x62Var = (x62) this.r.V;
+        return s98.e(8.0f, x62Var.O.getPaddingTop() - x62Var.d.W.c, k);
     }
 
-    @Override // ei8, ki8
-    public final void I() {
-        this.c.v0(this.b, null);
-    }
-
-    @Override // ei8, ki8
-    public final void W() {
-        this.a = true;
-    }
-
-    @Override // ei8, ki8
-    public final boolean y() {
-        return false;
+    @Override // i66
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

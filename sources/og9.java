@@ -1,46 +1,41 @@
 // default package
 
-import java.io.BufferedInputStream;
-import java.io.IOException;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
+import android.view.View;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public abstract class og9 {
-    public static final long[] a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class og9 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ny0 b;
+    public final /* synthetic */ Runnable c;
 
-    static {
-        try {
-            BufferedInputStream bufferedInputStream = new BufferedInputStream(a.b.getResources().getAssets().open("lottie_meta.bin"));
-            try {
-                int available = bufferedInputStream.available();
-                if (available % 8 != 0) {
-                    throw new IllegalStateException("lottie_meta.bin has invalid size: " + available);
+    public /* synthetic */ og9(ny0 ny0Var, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = ny0Var;
+        this.c = runnable;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        ny0 ny0Var = this.b;
+        switch (b) {
+            case 0:
+                ny0Var.dismiss();
+                runnable.run();
+                break;
+            case 1:
+                ny0Var.dismiss();
+                runnable.run();
+                break;
+            default:
+                ny0Var.dismiss();
+                if (runnable != null) {
+                    runnable.run();
+                    break;
                 }
-                int i = available / 8;
-                long[] jArr = new long[i];
-                SerializedData serializedData = new SerializedData(bufferedInputStream);
-                for (int i2 = 0; i2 < i; i2++) {
-                    jArr[i2] = serializedData.readInt64(true);
-                }
-                bufferedInputStream.close();
-                a = jArr;
-            } catch (Throwable th) {
-                try {
-                    bufferedInputStream.close();
-                } catch (Throwable th2) {
-                    th.addSuppressed(th2);
-                }
-                throw th;
-            }
-        } catch (IOException e) {
-            v8f.h("Unable to load lottie_meta.bin", e);
-        } catch (RuntimeException e2) {
-            if (n21.a) {
-                qe4.e("Unable to load lottie_meta.bin", e2);
-            }
-            throw e2;
+                break;
         }
     }
 }

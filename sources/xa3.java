@@ -1,25 +1,30 @@
 // default package
 
-import java.nio.ByteBuffer;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class xa3 {
-    public long a;
-    public final h40 b;
-    public final lj1 c;
-    public final /* synthetic */ ya3 d;
+public abstract class xa3 {
+    public static final me3 a;
 
-    public xa3(ya3 ya3Var, h40 h40Var, lj1 lj1Var, long j) {
-        this.d = ya3Var;
-        this.b = h40Var;
-        this.a = j;
-        this.c = lj1Var;
-    }
-
-    public final void a(long j, ByteBuffer byteBuffer) {
-        a7i.f(j >= this.a);
-        byteBuffer.position((((int) (j - this.a)) * this.b.d) + byteBuffer.position());
-        this.a = j;
+    static {
+        String str;
+        me3 me3Var;
+        int i = web.a;
+        try {
+            str = System.getProperty("kotlinx.coroutines.main.delay");
+        } catch (SecurityException unused) {
+            str = null;
+        }
+        if (str != null ? Boolean.parseBoolean(str) : false) {
+            oc3 oc3Var = sp3.a;
+            dg5 dg5Var = xk6.a;
+            dg5 dg5Var2 = dg5Var.e;
+            me3Var = dg5Var;
+            if (dg5Var == null) {
+                me3Var = wa3.w;
+            }
+        } else {
+            me3Var = wa3.w;
+        }
+        a = me3Var;
     }
 }

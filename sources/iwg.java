@@ -1,52 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class iwg implements Cloneable {
-    public final kwg a;
-    public kwg b;
-    public boolean c = false;
+public final class iwg implements vt7 {
+    public static final iwg a = new iwg();
 
-    public iwg(kwg kwgVar) {
-        this.a = kwgVar;
-        this.b = (kwg) kwgVar.a(4);
+    static {
+        zlg.o(zlg.h(vlg.class, zlg.l(zlg.h(vlg.class, zlg.l(zlg.h(vlg.class, zlg.l(zlg.h(vlg.class, zlg.l(zlg.h(vlg.class, new nkg(1)), 2)), 3)), 4)), 5)));
     }
 
-    public final void a(kwg kwgVar) {
-        b();
-        kwg kwgVar2 = this.b;
-        f7h f7hVar = f7h.c;
-        f7hVar.getClass();
-        f7hVar.a(kwgVar2.getClass()).d(kwgVar2, kwgVar);
-    }
-
-    public final void b() {
-        if (this.c) {
-            kwg kwgVar = (kwg) this.b.a(4);
-            kwg kwgVar2 = this.b;
-            f7h f7hVar = f7h.c;
-            f7hVar.getClass();
-            f7hVar.a(kwgVar.getClass()).d(kwgVar, kwgVar2);
-            this.b = kwgVar;
-            this.c = false;
+    @Override // c34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-    }
-
-    public final kwg c() {
-        boolean z = this.c;
-        kwg kwgVar = this.b;
-        if (z) {
-            return kwgVar;
-        }
-        f7h f7hVar = f7h.c;
-        f7hVar.getClass();
-        f7hVar.a(kwgVar.getClass()).b(kwgVar);
-        this.c = true;
-        return this.b;
-    }
-
-    public final /* synthetic */ Object clone() {
-        iwg iwgVar = (iwg) this.a.a(5);
-        iwgVar.a(c());
-        return iwgVar;
+        throw null;
     }
 }

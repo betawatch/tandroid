@@ -1,30 +1,54 @@
 // default package
 
-import androidx.car.app.model.Action;
-import androidx.car.app.model.ActionStrip;
-import androidx.car.app.model.CarText;
-import androidx.car.app.model.ItemList;
-import androidx.car.app.model.ListTemplate;
-import java.util.ArrayList;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class eb6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gb6 b;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class eb6 {
-    public final boolean a;
-    public final ItemList b;
-    public final ArrayList c;
-    public final CarText d;
-    public final Action e;
-    public final ActionStrip f;
-    public final ArrayList g;
+    public /* synthetic */ eb6(gb6 gb6Var, byte b) {
+        this.a = b;
+        this.b = gb6Var;
+    }
 
-    public eb6(ListTemplate listTemplate) {
-        this.a = listTemplate.isLoading();
-        this.e = listTemplate.getHeaderAction();
-        this.d = listTemplate.getTitle();
-        this.b = listTemplate.getSingleList();
-        this.c = new ArrayList(listTemplate.getSectionedLists());
-        this.f = listTemplate.getActionStrip();
-        this.g = new ArrayList(listTemplate.getActions());
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        gb6 gb6Var = this.b;
+        switch (b) {
+            case 0:
+                gb6Var.u();
+                jq7.f(gb6Var.e).k(jq7.H2, Long.valueOf(gb6Var.s.id));
+                gb6Var.E(true);
+                break;
+            case 1:
+                gb6Var.A();
+                break;
+            case 2:
+                gb6Var.B();
+                break;
+            case 3:
+                jq7.f(gb6Var.e).k(jq7.H2, Long.valueOf(gb6Var.j()));
+                break;
+            case 4:
+                if (!gb6Var.w) {
+                    gb6Var.x();
+                    break;
+                }
+                break;
+            case 5:
+            case 7:
+                gb6Var.G();
+                break;
+            case 6:
+                gb6Var.A();
+                break;
+            case 8:
+                gb6Var.B();
+                break;
+            default:
+                gb6Var.f();
+                break;
+        }
     }
 }

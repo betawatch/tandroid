@@ -1,69 +1,51 @@
 // default package
 
-import android.os.Bundle;
-import android.text.TextUtils;
-import j$.util.Objects;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final class zca {
-    public static final wd9 d;
-    public static final wd9 e;
-    public static final wd9 f;
-    public static final wd9 g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public final int a;
-    public final String b;
-    public final Bundle c;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class zca extends Drawable {
+    public final Paint a = new Paint(1);
+    private final Path b = new Path();
+    public final /* synthetic */ lda c;
 
-    static {
-        mp4 mp4Var = vr5.b;
-        wd9 wd9Var = wd9.e;
-        d = wd9Var;
-        e = vr5.u(40010);
-        Object[] objArr = {50000, 50001, 50002, 50003, 50004, 50005, 50006};
-        q5i.a(7, objArr);
-        f = vr5.o(7, objArr);
-        g = wd9Var;
-        String str = pjf.a;
-        h = "0";
-        i = "1";
-        j = "2";
+    public zca(lda ldaVar) {
+        this.c = ldaVar;
     }
 
-    public zca(int i2) {
-        a7i.e("commandCode shouldn't be COMMAND_CODE_CUSTOM", i2 != 0);
-        this.a = i2;
-        this.b = "";
-        this.c = Bundle.EMPTY;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float M = pm.M(25.0f);
+        float f = bounds.top;
+        lda ldaVar = this.c;
+        float min = Math.min(f, ldaVar.q1 - ldaVar.k1.getY());
+        int u0 = eve.u0(eve.b5, ldaVar.K0);
+        Paint paint = this.a;
+        paint.setColor(u0);
+        this.b.rewind();
+        this.b.addRoundRect(bounds.left, min, bounds.right, bounds.bottom + M, M, M, Path.Direction.CW);
+        canvas.save();
+        canvas.clipRect(bounds);
+        canvas.drawPath(this.b, paint);
+        canvas.restore();
     }
 
-    public final Bundle a() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(h, this.a);
-        bundle.putString(i, this.b);
-        bundle.putBundle(j, this.c);
-        return bundle;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof zca)) {
-            return false;
-        }
-        zca zcaVar = (zca) obj;
-        return this.a == zcaVar.a && TextUtils.equals(this.b, zcaVar.b);
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.b, Integer.valueOf(this.a));
-    }
-
-    public zca(String str, Bundle bundle) {
-        this.a = 0;
-        this.b = str;
-        bundle.getClass();
-        this.c = new Bundle(bundle);
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

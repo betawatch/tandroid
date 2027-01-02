@@ -4,22 +4,22 @@ import android.content.Context;
 import android.net.Uri;
 import android.util.LongSparseArray;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ExtendedDefaultDataSourceFactory implements r73 {
-    private final r73 baseDataSourceFactory;
+public final class ExtendedDefaultDataSourceFactory implements n63 {
+    private final n63 baseDataSourceFactory;
     private final Context context;
-    private final l9f listener;
+    private final m9f listener;
     private final LongSparseArray<Uri> mtprotoUris;
 
-    public ExtendedDefaultDataSourceFactory(Context context, l9f l9fVar, r73 r73Var) {
+    public ExtendedDefaultDataSourceFactory(Context context, m9f m9fVar, n63 n63Var) {
         this.mtprotoUris = new LongSparseArray<>();
         this.context = context.getApplicationContext();
-        this.listener = l9fVar;
-        this.baseDataSourceFactory = r73Var;
+        this.listener = m9fVar;
+        this.baseDataSourceFactory = n63Var;
     }
 
-    @Override // r73
+    @Override // n63
     public ExtendedDefaultDataSource createDataSource() {
         return new ExtendedDefaultDataSource(this.context, this.listener, this.baseDataSourceFactory.createDataSource(), this.mtprotoUris);
     }
@@ -32,15 +32,15 @@ public final class ExtendedDefaultDataSourceFactory implements r73 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public ExtendedDefaultDataSourceFactory(Context context, String str, l9f l9fVar) {
-        this(context, l9fVar, r0);
-        gk4 gk4Var = new gk4((byte) 6);
-        gk4Var.e = str;
-        gk4Var.d = l9fVar;
-        gk4Var.b = true;
+    public ExtendedDefaultDataSourceFactory(Context context, String str, m9f m9fVar) {
+        this(context, m9fVar, r0);
+        mi4 mi4Var = new mi4((byte) 7);
+        mi4Var.e = str;
+        mi4Var.d = m9fVar;
+        mi4Var.b = true;
     }
 
     public ExtendedDefaultDataSourceFactory(Context context, String str) {
-        this(context, str, (l9f) null);
+        this(context, str, (m9f) null);
     }
 }

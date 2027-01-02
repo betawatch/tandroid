@@ -1,35 +1,42 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
-import java.util.Locale;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Looper;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
 public abstract class pyh {
-    public static boolean a(LinearLayout linearLayout, MotionEvent motionEvent, int i) {
-        float f = i;
-        return motionEvent.getX() >= f && motionEvent.getY() >= f && motionEvent.getX() <= ((float) (linearLayout.getWidth() - i)) && motionEvent.getY() <= ((float) (linearLayout.getHeight() - i));
+    public static mb4 a(Context context, GoogleSignInOptions googleSignInOptions) {
+        c7i.h(googleSignInOptions);
+        return new mb4(context, m60.a, googleSignInOptions, new c35(new cj2((byte) 14), Looper.getMainLooper()));
     }
 
-    public static boolean b(String str, String str2) {
-        if (TextUtils.isEmpty(str2)) {
-            return true;
-        }
-        if (str != null) {
-            Locale locale = Locale.ROOT;
-            String lowerCase = str.toLowerCase(locale);
-            String trim = (str2 == null ? "" : str2.toLowerCase(locale)).trim();
-            if (trim.isEmpty()) {
-                return true;
-            }
-            for (int i = 0; i < lowerCase.length(); i++) {
-                if ((i == 0 || Character.isWhitespace(lowerCase.charAt(i - 1))) && lowerCase.startsWith(trim, i)) {
-                    return true;
+    public static Task b(Intent intent) {
+        b45 b45Var;
+        GoogleSignInAccount googleSignInAccount;
+        ej0 ej0Var = xhg.a;
+        Status status = Status.h;
+        if (intent == null) {
+            b45Var = new b45(null, status);
+        } else {
+            Status status2 = (Status) intent.getParcelableExtra("googleSignInStatus");
+            GoogleSignInAccount googleSignInAccount2 = (GoogleSignInAccount) intent.getParcelableExtra("googleSignInAccount");
+            if (googleSignInAccount2 == null) {
+                if (status2 != null) {
+                    status = status2;
                 }
+                b45Var = new b45(null, status);
+            } else {
+                b45Var = new b45(googleSignInAccount2, Status.e);
             }
         }
-        return false;
+        Status status3 = b45Var.a;
+        return (!status3.b() || (googleSignInAccount = b45Var.b) == null) ? Tasks.forException(c0h.a(status3)) : Tasks.forResult(googleSignInAccount);
     }
 }

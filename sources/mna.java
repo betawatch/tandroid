@@ -1,14 +1,26 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import j$.util.DesugarCollections;
+import java.util.List;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes2.dex */
-public interface mna {
-    float g(RecyclerView recyclerView);
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
+public final class mna extends kna {
+    public final long a;
+    public final long b;
+    public final List c;
 
-    RecyclerView i(View view);
+    public mna(long j, long j2, List list) {
+        this.a = j;
+        this.b = j2;
+        this.c = DesugarCollections.unmodifiableList(list);
+    }
 
-    void t(RecyclerView recyclerView);
+    @Override // kna
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("SCTE-35 SpliceInsertCommand { programSplicePts=");
+        sb.append(this.a);
+        sb.append(", programSplicePlaybackPositionUs= ");
+        return tm6.s(sb, this.b, " }");
+    }
 }

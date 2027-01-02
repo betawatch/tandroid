@@ -1,22 +1,29 @@
 // default package
 
-import java.util.concurrent.TimeUnit;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class fu3 extends wo {
+    public final /* synthetic */ byte e0;
+    public final /* synthetic */ ou3 f0;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public enum fu3 {
-    b(TimeUnit.NANOSECONDS),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(TimeUnit.MICROSECONDS),
-    c(TimeUnit.MILLISECONDS),
-    d(TimeUnit.SECONDS),
-    e(TimeUnit.MINUTES),
-    f(TimeUnit.HOURS),
-    h(TimeUnit.DAYS);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ fu3(ou3 ou3Var, byte b) {
+        super(false, false, false);
+        this.e0 = b;
+        this.f0 = ou3Var;
+    }
 
-    public final TimeUnit a;
-
-    fu3(TimeUnit timeUnit) {
-        this.a = timeUnit;
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        byte b = this.e0;
+        ou3 ou3Var = this.f0;
+        switch (b) {
+            case 0:
+                ou3Var.invalidate();
+                break;
+            default:
+                ou3Var.invalidate();
+                break;
+        }
     }
 }

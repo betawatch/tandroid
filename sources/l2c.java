@@ -2,40 +2,34 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class l2c extends g2c {
-    public int flags;
-    public TLRPC.TL_textWithEntities message;
-    public int months;
-    public w7c user_id;
+public final class l2c extends k2c {
+    public byte[] authenticator_data;
+    public vpb client_data;
+    public byte[] signature;
+    public String user_handle;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "inputInvoicePremiumGiftStars";
+        return "inputPasskeyResponseLogin";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.user_id = w7c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.months = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.message = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+        this.client_data = vpb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.authenticator_data = inputSerializedData.readByteArray(z);
+        this.signature = inputSerializedData.readByteArray(z);
+        this.user_handle = inputSerializedData.readString(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-625298705);
-        outputSerializedData.writeInt32(this.flags);
-        this.user_id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.months);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.message.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(-1021329078);
+        this.client_data.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.authenticator_data);
+        outputSerializedData.writeByteArray(this.signature);
+        outputSerializedData.writeString(this.user_handle);
     }
 }

@@ -1,13 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class e70 implements lw7 {
+public final class e70 implements vt7 {
     public static final e70 a = new e70();
-    public static final hd4 b = hd4.c("logRequest");
+    public static final ob4 b = ob4.c("clientType");
+    public static final ob4 c = ob4.c("androidClientInfo");
 
-    @Override // u44
+    @Override // c34
     public final void a(Object obj, Object obj2) {
-        ((mw7) obj2).a(b, ((v90) ((ui0) obj)).a);
+        si2 si2Var = (si2) obj;
+        wt7 wt7Var = (wt7) obj2;
+        ((v90) si2Var).getClass();
+        wt7Var.a(b, ri2.a);
+        wt7Var.a(c, ((v90) si2Var).a);
     }
 }

@@ -2,14 +2,14 @@
 
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes2.dex */
-public final class zx extends wjc {
+public final class zx extends oic {
     public boolean a;
     public boolean b;
     public ay c;
-    public wjc d;
-    public urc e;
+    public oic d;
+    public qrc e;
     public String f;
     public gx i;
     public int j = ConnectionsManager.DEFAULT_DATACENTER_ID;

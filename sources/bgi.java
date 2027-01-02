@@ -1,44 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
 public abstract class bgi {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = igi.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    qf6.j(loa.k(i2, "negative size: "));
-                    return;
-                }
-                a = igi.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-            }
-            throw new IndexOutOfBoundsException(a);
+    public static final u7a a(u7a u7aVar, hjh hjhVar) {
+        u7aVar.getClass();
+        hjhVar.getClass();
+        if (!mt5.a(u7aVar.e(), w7a.b)) {
+            return u7aVar.isInline() ? a(u7aVar.i(0), hjhVar) : u7aVar;
         }
+        cqh.a(u7aVar);
+        return u7aVar;
     }
 
-    public static void b(int i, int i2) {
-        if (i < 0 || i > i2) {
-            lq3.d(d(i, i2, "index"));
+    public static final kcg b(ay5 ay5Var, u7a u7aVar) {
+        u7aVar.getClass();
+        lai e = u7aVar.e();
+        if (e instanceof fl8) {
+            return kcg.f;
         }
-    }
-
-    public static void c(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? d(i, i3, "start index") : (i2 < 0 || i2 > i3) ? d(i2, i3, "end index") : igi.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+        if (mt5.a(e, hbb.c)) {
+            return kcg.d;
         }
-    }
-
-    public static String d(int i, int i2, String str) {
-        if (i < 0) {
-            return igi.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        if (!mt5.a(e, hbb.d)) {
+            return kcg.c;
         }
-        if (i2 >= 0) {
-            return igi.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        u7a a = a(u7aVar.i(0), ay5Var.b);
+        lai e2 = a.e();
+        if ((e2 instanceof so8) || mt5.a(e2, w7a.c)) {
+            return kcg.e;
         }
-        qf6.j(loa.k(i2, "negative size: "));
-        return null;
+        throw new gy5("Value of type '" + a.a() + "' can't be used in JSON as a key in the map. It should have either primitive or enum kind, but its kind is '" + a.e() + "'.\nUse 'allowStructuredMapKeys = true' in 'Json {}' builder to convert such maps to [key1, value1, key2, value2,...] arrays.");
     }
 }

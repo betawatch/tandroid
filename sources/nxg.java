@@ -1,17 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public abstract class nxg {
-    public static final sa4 a;
-    public static final sa4 b;
-    public static final sa4[] c;
+public final class nxg extends ugf {
+    public static final Object c = new Object();
+    public Object b;
 
-    static {
-        sa4 sa4Var = new sa4("EXECUTE", 1L);
-        a = sa4Var;
-        sa4 sa4Var2 = new sa4("INIT", 1L);
-        b = sa4Var2;
-        c = new sa4[]{sa4Var, sa4Var2};
+    public nxg(Object obj) {
+        super((byte) 10);
+        this.b = obj;
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b != c;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        Object obj = this.b;
+        Object obj2 = c;
+        if (obj != obj2) {
+            this.b = obj2;
+            return obj;
+        }
+        g65.o();
+        return null;
     }
 }

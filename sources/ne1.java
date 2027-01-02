@@ -1,95 +1,73 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
+import android.animation.ValueAnimator;
+import java.net.URL;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class ne1 extends e4 {
-    public static final Parcelable.Creator<ne1> CREATOR;
-    public static final k0i K = new k0i(false);
-    public static final x9i L = new x9i(0);
-    public static final le1 M;
-    public final boolean H;
-    public final k0i I;
-    public x9i J;
-    public final String a;
-    public final ArrayList b;
-    public final boolean c;
-    public final t56 d;
-    public final boolean e;
-    public final le1 f;
-    public final boolean h;
-    public final double n;
-    public final boolean r;
-    public final boolean s;
-    public final boolean w;
-    public final ArrayList x;
-    public final boolean y;
+public final class ne1 {
+    public int a;
+    public long b;
+    public Object c;
 
-    static {
-        new cu7(cu7.c0, cu7.d0, 10000L, null, d5i.a("smallIconDrawableResId"), d5i.a("stopLiveStreamDrawableResId"), d5i.a("pauseDrawableResId"), d5i.a("playDrawableResId"), d5i.a("skipNextDrawableResId"), d5i.a("skipPrevDrawableResId"), d5i.a("forwardDrawableResId"), d5i.a("forward10DrawableResId"), d5i.a("forward30DrawableResId"), d5i.a("rewindDrawableResId"), d5i.a("rewind10DrawableResId"), d5i.a("rewind30DrawableResId"), d5i.a("disconnectDrawableResId"), d5i.a("notificationImageSizeDimenResId"), d5i.a("castingToDeviceStringResId"), d5i.a("stopLiveStreamStringResId"), d5i.a("pauseStringResId"), d5i.a("playStringResId"), d5i.a("skipNextStringResId"), d5i.a("skipPrevStringResId"), d5i.a("forwardStringResId"), d5i.a("forward10StringResId"), d5i.a("forward30StringResId"), d5i.a("rewindStringResId"), d5i.a("rewind10StringResId"), d5i.a("rewind30StringResId"), d5i.a("disconnectStringResId"), null, false, false);
-        M = new le1("com.google.android.gms.cast.framework.media.MediaIntentReceiver", null, null, null, false, false);
-        CREATOR = new kdi((byte) 7);
+    public ne1(int i, URL url, long j) {
+        this.a = i;
+        this.c = url;
+        this.b = j;
     }
 
-    public ne1(String str, ArrayList arrayList, boolean z, t56 t56Var, boolean z2, le1 le1Var, boolean z3, double d, boolean z4, boolean z5, boolean z6, ArrayList arrayList2, boolean z7, boolean z8, k0i k0iVar, x9i x9iVar) {
-        this.a = true == TextUtils.isEmpty(str) ? "" : str;
-        int size = arrayList == null ? 0 : arrayList.size();
-        ArrayList arrayList3 = new ArrayList(size);
-        this.b = arrayList3;
-        if (size > 0) {
-            arrayList3.addAll(arrayList);
+    public final void a(em0 em0Var, jx8 jx8Var) {
+        int i;
+        int b = e8i.b(em0Var);
+        long j = em0Var != null ? em0Var.a : Long.MIN_VALUE;
+        boolean z = j == this.b && this.a >= 0;
+        this.b = j;
+        ValueAnimator valueAnimator = (ValueAnimator) this.c;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.c = null;
         }
-        this.c = z;
-        this.d = t56Var == null ? new t56() : t56Var;
-        this.e = z2;
-        this.f = le1Var;
-        this.h = z3;
-        this.n = d;
-        this.r = z4;
-        this.s = z5;
-        this.w = z6;
-        this.x = arrayList2;
-        this.y = z7;
-        this.H = z8;
-        this.I = k0iVar;
-        this.J = x9iVar;
+        if (!z || (i = this.a) == b) {
+            this.a = b;
+            jx8Var.a(b);
+            return;
+        }
+        ValueAnimator ofInt = ValueAnimator.ofInt(i, b);
+        ofInt.addUpdateListener(new tl(this, jx8Var, (byte) 28));
+        ofInt.setInterpolator(q33.f);
+        ofInt.setDuration(200L);
+        this.c = ofInt;
+        ofInt.start();
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.l(parcel, 2, this.a);
-        o8i.n(parcel, 3, DesugarCollections.unmodifiableList(this.b));
-        o8i.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        o8i.k(parcel, 5, this.d, i);
-        o8i.q(parcel, 6, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        o8i.k(parcel, 7, this.f, i);
-        o8i.q(parcel, 8, 4);
-        parcel.writeInt(this.h ? 1 : 0);
-        o8i.q(parcel, 9, 8);
-        parcel.writeDouble(this.n);
-        o8i.q(parcel, 10, 4);
-        parcel.writeInt(this.r ? 1 : 0);
-        o8i.q(parcel, 11, 4);
-        parcel.writeInt(this.s ? 1 : 0);
-        o8i.q(parcel, 12, 4);
-        parcel.writeInt(this.w ? 1 : 0);
-        o8i.n(parcel, 13, DesugarCollections.unmodifiableList(this.x));
-        o8i.q(parcel, 14, 4);
-        parcel.writeInt(this.y ? 1 : 0);
-        o8i.q(parcel, 15, 4);
-        parcel.writeInt(0);
-        o8i.q(parcel, 16, 4);
-        parcel.writeInt(this.H ? 1 : 0);
-        o8i.k(parcel, 17, this.I, i);
-        o8i.k(parcel, 18, this.J, i);
-        o8i.s(parcel, r);
+    public final synchronized long b(int i) {
+        if (i != 429 && (i < 500 || i >= 600)) {
+            return 86400000L;
+        }
+        return (long) Math.min(Math.pow(2.0d, this.a) + ((long) (Math.random() * 1000.0d)), 1800000.0d);
+    }
+
+    public final synchronized boolean c() {
+        boolean z;
+        if (this.a != 0) {
+            ((bkf) this.c).a.getClass();
+            z = System.currentTimeMillis() > this.b;
+        }
+        return z;
+    }
+
+    public final synchronized void d() {
+        this.a = 0;
+    }
+
+    public final synchronized void e(int i) {
+        if ((i >= 200 && i < 300) || i == 401 || i == 404) {
+            d();
+            return;
+        }
+        this.a++;
+        long b = b(i);
+        ((bkf) this.c).a.getClass();
+        this.b = System.currentTimeMillis() + b;
     }
 }

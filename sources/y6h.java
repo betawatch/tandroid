@@ -1,98 +1,101 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.nio.charset.Charset;
 
 /* loaded from: classes.dex */
-public final class y6h extends e4 {
-    public static final Parcelable.Creator<y6h> CREATOR = new cch((byte) 2);
-    public final koi a;
-    public byte[] b;
-    public final int[] c;
-    public final String[] d;
-    public final int[] e;
-    public final byte[][] f;
-    public final t84[] h;
-    public final boolean n;
-    public final cqh r;
+public final class y6h {
+    public static final y6h c = new y6h();
+    public final o1h a;
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
 
-    public y6h(koi koiVar, byte[] bArr, int[] iArr, String[] strArr, int[] iArr2, byte[][] bArr2, boolean z, t84[] t84VarArr) {
-        this.a = koiVar;
-        this.b = bArr;
-        this.c = iArr;
-        this.d = strArr;
-        this.r = null;
-        this.e = iArr2;
-        this.f = bArr2;
-        this.h = t84VarArr;
-        this.n = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof y6h) {
-            y6h y6hVar = (y6h) obj;
-            if (t5i.a(this.a, y6hVar.a) && Arrays.equals(this.b, y6hVar.b) && Arrays.equals(this.c, y6hVar.c) && Arrays.equals(this.d, y6hVar.d) && t5i.a(this.r, y6hVar.r) && t5i.a(null, null) && t5i.a(null, null) && Arrays.equals(this.e, y6hVar.e) && Arrays.deepEquals(this.f, y6hVar.f) && Arrays.equals(this.h, y6hVar.h) && this.n == y6hVar.n) {
-                return true;
+    public y6h() {
+        String[] strArr = {"com.google.protobuf.AndroidProto3SchemaFactory"};
+        o1h o1hVar = null;
+        for (int i = 0; i <= 0; i++) {
+            try {
+                o1hVar = (o1h) Class.forName(strArr[0]).getConstructor(null).newInstance(null);
+            } catch (Throwable unused) {
+                o1hVar = null;
+            }
+            if (o1hVar != null) {
+                break;
             }
         }
-        return false;
+        this.a = o1hVar == null ? new o1h() : o1hVar;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.r, null, null, this.e, this.f, this.h, Boolean.valueOf(this.n)});
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("LogEventParcelable[");
-        sb.append(this.a);
-        sb.append(", LogEventBytes: ");
-        byte[] bArr = this.b;
-        sb.append(bArr == null ? null : new String(bArr));
-        sb.append(", TestCodes: ");
-        sb.append(Arrays.toString(this.c));
-        sb.append(", MendelPackages: ");
-        sb.append(Arrays.toString(this.d));
-        sb.append(", LogEvent: ");
-        sb.append(this.r);
-        sb.append(", ExtensionProducer: null, VeProducer: null, ExperimentIDs: ");
-        sb.append(Arrays.toString(this.e));
-        sb.append(", ExperimentTokens: ");
-        sb.append(Arrays.toString(this.f));
-        sb.append(", ExperimentTokensParcelables: ");
-        sb.append(Arrays.toString(this.h));
-        sb.append(", AddPhenotypeExperimentTokens: ");
-        sb.append(this.n);
-        sb.append("]");
-        return sb.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o8i.r(parcel, 20293);
-        o8i.k(parcel, 2, this.a, i);
-        o8i.c(parcel, 3, this.b);
-        o8i.g(parcel, 4, this.c);
-        o8i.m(parcel, 5, this.d);
-        o8i.g(parcel, 6, this.e);
-        o8i.d(parcel, 7, this.f);
-        o8i.q(parcel, 8, 4);
-        parcel.writeInt(this.n ? 1 : 0);
-        o8i.o(parcel, 9, this.h, i);
-        o8i.s(parcel, r);
-    }
-
-    public y6h(koi koiVar, cqh cqhVar) {
-        this.a = koiVar;
-        this.r = cqhVar;
-        this.c = null;
-        this.d = null;
-        this.e = null;
-        this.f = null;
-        this.h = null;
-        this.n = true;
+    public final a8h a(Class cls) {
+        u5h u5hVar;
+        zzg zzgVar;
+        obh obhVar;
+        rsg rsgVar;
+        d3h d3hVar;
+        a8h n;
+        Class cls2;
+        Charset charset = mwg.a;
+        if (cls == null) {
+            tag.j("messageType");
+            return null;
+        }
+        ConcurrentHashMap concurrentHashMap = this.b;
+        a8h a8hVar = (a8h) concurrentHashMap.get(cls);
+        if (a8hVar != null) {
+            return a8hVar;
+        }
+        o1h o1hVar = this.a;
+        o1hVar.getClass();
+        Class cls3 = l8h.a;
+        if (!dwg.class.isAssignableFrom(cls) && (cls2 = l8h.a) != null && !cls2.isAssignableFrom(cls)) {
+            ld6.l("Message classes must extend GeneratedMessage or GeneratedMessageLite");
+            return null;
+        }
+        k7h zzb = o1hVar.a.zzb(cls);
+        if (!((zzb.b.d & 2) == 2)) {
+            if (dwg.class.isAssignableFrom(cls)) {
+                int i = zzb.b.d & 1;
+                u5hVar = b6h.b;
+                if (i == 1) {
+                    zzgVar = zzg.b;
+                    obhVar = l8h.d;
+                    rsgVar = btg.a;
+                } else {
+                    zzgVar = zzg.b;
+                    obhVar = l8h.d;
+                    rsgVar = null;
+                }
+                d3hVar = j3h.b;
+            } else {
+                if ((zzb.b.d & 1) == 1) {
+                    u5hVar = b6h.a;
+                    zzgVar = zzg.a;
+                    obhVar = l8h.b;
+                    rsgVar = btg.b;
+                    if (rsgVar == null) {
+                        fce.b("Protobuf runtime is not correctly loaded.");
+                        return null;
+                    }
+                } else {
+                    u5hVar = b6h.a;
+                    zzgVar = zzg.a;
+                    obhVar = l8h.c;
+                    rsgVar = null;
+                }
+                d3hVar = j3h.a;
+            }
+            n = r4h.n(zzb, u5hVar, zzgVar, obhVar, rsgVar, d3hVar);
+        } else if (dwg.class.isAssignableFrom(cls)) {
+            n = new d5h(l8h.d, btg.a, zzb.a);
+        } else {
+            obh obhVar2 = l8h.b;
+            rsg rsgVar2 = btg.b;
+            if (rsgVar2 == null) {
+                fce.b("Protobuf runtime is not correctly loaded.");
+                return null;
+            }
+            n = new d5h(obhVar2, rsgVar2, zzb.a);
+        }
+        a8h a8hVar2 = (a8h) concurrentHashMap.putIfAbsent(cls, n);
+        return a8hVar2 != null ? a8hVar2 : n;
     }
 }

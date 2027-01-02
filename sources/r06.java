@@ -1,15 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public interface r06 extends p06, wu4 {
-    boolean isExternal();
+public final class r06 {
+    public static final r06 a = new r06();
 
-    boolean isInfix();
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            return (obj instanceof r06) && y5i.a(null, null) && y5i.a(null, null);
+        }
+        return true;
+    }
 
-    boolean isInline();
-
-    boolean isOperator();
-
-    boolean isSuspend();
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, null});
+    }
 }

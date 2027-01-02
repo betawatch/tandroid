@@ -1,34 +1,46 @@
 // default package
 
-import android.view.KeyEvent;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class k28 implements m8, ujf {
-    public final /* synthetic */ g38 a;
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes2.dex */
+public final class k28 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l28 b;
 
-    public /* synthetic */ k28(g38 g38Var) {
-        this.a = g38Var;
+    public /* synthetic */ k28(l28 l28Var, byte b) {
+        this.a = b;
+        this.b = l28Var;
     }
 
-    @Override // ujf
-    public final void e(Object obj, TLRPC.Document document, Boolean bool) {
-        g38 g38Var = this.a;
-        g38Var.V1 = true;
-        z28 e0 = g38Var.e0(obj, document);
-        if (bool.booleanValue()) {
-            e0.setScale(1.5f);
-        }
-        g38Var.U(e0);
-    }
-
-    @Override // m8
-    public final void n(KeyEvent keyEvent) {
-        g38 g38Var;
-        o8 o8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (g38Var = this.a).n1) != null && o8Var.isShowing()) {
-            g38Var.n1.d(true);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        l28 l28Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = (AnimatorSet) l28Var.e;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    l28Var.e = null;
+                    break;
+                }
+                break;
+            case 1:
+                AnimatorSet animatorSet2 = (AnimatorSet) l28Var.e;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    l28Var.e = null;
+                    break;
+                }
+                break;
+            default:
+                AnimatorSet animatorSet3 = (AnimatorSet) l28Var.e;
+                if (animatorSet3 != null && animatorSet3.equals(animator)) {
+                    l28Var.e = null;
+                    break;
+                }
+                break;
         }
     }
 }

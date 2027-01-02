@@ -1,164 +1,72 @@
 // default package
 
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class yci {
-    public static final yci f = new yci(0, new int[0], new Object[0], false);
-    public int a;
-    public int[] b;
-    public Object[] c;
-    public int d = -1;
-    public boolean e;
+public final class yci extends e4 {
+    public static final Parcelable.Creator<yci> CREATOR = new edi((byte) 6);
+    public final int a;
+    public final Bundle b;
 
-    public yci(int i, int[] iArr, Object[] objArr, boolean z) {
+    public yci(int i, Bundle bundle) {
         this.a = i;
-        this.b = iArr;
-        this.c = objArr;
-        this.e = z;
-    }
-
-    public static yci b() {
-        return new yci(0, new int[8], new Object[8], true);
-    }
-
-    public final void a(int i, Object obj) {
-        if (!this.e) {
-            scg.a();
-            return;
-        }
-        int i2 = this.a;
-        int[] iArr = this.b;
-        if (i2 == iArr.length) {
-            int i3 = i2 + (i2 < 4 ? 8 : i2 >> 1);
-            this.b = Arrays.copyOf(iArr, i3);
-            this.c = Arrays.copyOf(this.c, i3);
-        }
-        int[] iArr2 = this.b;
-        int i4 = this.a;
-        iArr2[i4] = i;
-        this.c[i4] = obj;
-        this.a = i4 + 1;
-    }
-
-    public final void c(kig kigVar) {
-        if (this.a != 0) {
-            kigVar.getClass();
-            uwh uwhVar = (uwh) kigVar.b;
-            for (int i = 0; i < this.a; i++) {
-                int i2 = this.b[i];
-                Object obj = this.c[i];
-                int i3 = i2 >>> 3;
-                int i4 = i2 & 7;
-                if (i4 == 0) {
-                    long longValue = ((Long) obj).longValue();
-                    uwhVar.c(i3, 0);
-                    uwhVar.d(longValue);
-                } else if (i4 == 1) {
-                    long longValue2 = ((Long) obj).longValue();
-                    uwhVar.c(i3, 1);
-                    uwhVar.j(longValue2);
-                } else if (i4 == 2) {
-                    kigVar.b(i3, (bwh) obj);
-                } else if (i4 == 3) {
-                    uwhVar.c(i3, 3);
-                    ((yci) obj).c(kigVar);
-                    uwhVar.c(i3, 4);
-                } else if (i4 != 5) {
-                    une.c(new f3i("Protocol message tag had invalid wire type."));
-                    return;
-                } else {
-                    int intValue = ((Integer) obj).intValue();
-                    uwhVar.c(i3, 5);
-                    uwhVar.l(intValue);
-                }
-            }
-        }
-    }
-
-    public final int d() {
-        int n;
-        int i = this.d;
-        if (i != -1) {
-            return i;
-        }
-        int i2 = 0;
-        for (int i3 = 0; i3 < this.a; i3++) {
-            int i4 = this.b[i3];
-            int i5 = i4 >>> 3;
-            int i6 = i4 & 7;
-            if (i6 == 0) {
-                n = uwh.n(i5, ((Long) this.c[i3]).longValue());
-            } else if (i6 == 1) {
-                ((Long) this.c[i3]).getClass();
-                n = uwh.r(i5);
-            } else if (i6 == 2) {
-                n = uwh.i(i5, (bwh) this.c[i3]);
-            } else if (i6 == 3) {
-                i2 = ((yci) this.c[i3]).d() + (uwh.m(i5) << 1) + i2;
-            } else {
-                if (i6 != 5) {
-                    qba.p(new f3i("Protocol message tag had invalid wire type."));
-                    return 0;
-                }
-                ((Integer) this.c[i3]).getClass();
-                n = uwh.v(i5);
-            }
-            i2 = n + i2;
-        }
-        this.d = i2;
-        return i2;
+        this.b = bundle;
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (obj == null || !(obj instanceof yci)) {
+        if (!(obj instanceof yci)) {
             return false;
         }
         yci yciVar = (yci) obj;
-        int i = this.a;
-        if (i == yciVar.a) {
-            int[] iArr = this.b;
-            int[] iArr2 = yciVar.b;
-            int i2 = 0;
-            while (true) {
-                if (i2 >= i) {
-                    Object[] objArr = this.c;
-                    Object[] objArr2 = yciVar.c;
-                    int i3 = this.a;
-                    for (int i4 = 0; i4 < i3; i4++) {
-                        if (objArr[i4].equals(objArr2[i4])) {
-                        }
-                    }
-                    return true;
-                }
-                if (iArr[i2] != iArr2[i2]) {
-                    break;
-                }
-                i2++;
+        Bundle bundle = yciVar.b;
+        if (this.a != yciVar.a) {
+            return false;
+        }
+        Bundle bundle2 = this.b;
+        if (bundle2 == null) {
+            return bundle == null;
+        }
+        if (bundle == null || bundle2.size() != bundle.size()) {
+            return false;
+        }
+        for (String str : bundle2.keySet()) {
+            if (!bundle.containsKey(str) || !y5i.a(bundle2.getString(str), bundle.getString(str))) {
+                return false;
             }
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        int i = this.a;
-        int i2 = (i + 527) * 31;
-        int[] iArr = this.b;
-        int i3 = 17;
-        int i4 = 17;
-        for (int i5 = 0; i5 < i; i5++) {
-            i4 = (i4 * 31) + iArr[i5];
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(Integer.valueOf(this.a));
+        Bundle bundle = this.b;
+        if (bundle != null) {
+            for (String str : bundle.keySet()) {
+                arrayList.add(str);
+                String string = bundle.getString(str);
+                if (string != null) {
+                    arrayList.add(string);
+                }
+            }
         }
-        int i6 = (i2 + i4) * 31;
-        Object[] objArr = this.c;
-        int i7 = this.a;
-        for (int i8 = 0; i8 < i7; i8++) {
-            i3 = (i3 * 31) + objArr[i8].hashCode();
-        }
-        return i6 + i3;
+        return Arrays.hashCode(arrayList.toArray(new Object[0]));
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9i.r(parcel, 20293);
+        c9i.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        c9i.b(parcel, 2, this.b);
+        c9i.s(parcel, r);
     }
 }

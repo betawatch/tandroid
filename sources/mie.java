@@ -1,49 +1,26 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
+/* loaded from: classes.dex */
 public final class mie extends TLMethod {
-    private int flags;
-    public int limit;
-    public String offset;
-    public boolean order_by_date;
-    public boolean order_by_revenue;
-    public h4c peer;
-
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        wrd wrdVar;
-        if (-1261053863 != i) {
-            wrdVar = null;
-        } else {
-            wrdVar = new wrd();
-            wrdVar.suggested_bots = new ArrayList<>();
-            wrdVar.users = new ArrayList<>();
-        }
-        return (wrd) TLObject.TLdeserialize("payments.suggestedStarRefBots", wrdVar, inputSerializedData, i, z);
+        return Vector.TLDeserialize(inputSerializedData, i, z, new fce((byte) 7));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "payments.getSuggestedStarRefBots";
+        return "payments.getStarsGiveawayOptions";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(225134839);
-        int flag = TLObject.setFlag(this.flags, 1, this.order_by_revenue);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.order_by_date);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(-1122042562);
     }
 }

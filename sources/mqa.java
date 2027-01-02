@@ -1,86 +1,38 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Collections;
-
-/* compiled from: r8-map-id-bcf06262cfde7327881513c3839b00e8b54d10f5809a1186296eb4ff90dac55e */
+/* compiled from: r8-map-id-77ac2ea6ad6d1fadbddcf4a54042594262f6dbdf8070cb31f999344c8d64266c */
 /* loaded from: classes.dex */
-public final class mqa {
-    public static final mx9 g = new mx9((byte) 12);
-    public static final mx9 h = new mx9((byte) 13);
-    public int d;
-    public int e;
-    public int f;
-    public final lqa[] b = new lqa[5];
-    public final ArrayList a = new ArrayList();
-    public int c = -1;
+public final /* synthetic */ class mqa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bta b;
+    public final /* synthetic */ uy4 c;
 
-    public final void a(float f, int i) {
-        lqa lqaVar;
-        int i2 = this.c;
-        ArrayList arrayList = this.a;
-        if (i2 != 1) {
-            Collections.sort(arrayList, g);
-            this.c = 1;
-        }
-        int i3 = this.f;
-        lqa[] lqaVarArr = this.b;
-        if (i3 > 0) {
-            int i4 = i3 - 1;
-            this.f = i4;
-            lqaVar = lqaVarArr[i4];
-        } else {
-            lqaVar = new lqa();
-        }
-        int i5 = this.d;
-        this.d = i5 + 1;
-        lqaVar.a = i5;
-        lqaVar.b = i;
-        lqaVar.c = f;
-        arrayList.add(lqaVar);
-        this.e += i;
-        while (true) {
-            int i6 = this.e;
-            if (i6 <= 2000) {
-                return;
-            }
-            int i7 = i6 - 2000;
-            lqa lqaVar2 = (lqa) arrayList.get(0);
-            int i8 = lqaVar2.b;
-            if (i8 <= i7) {
-                this.e -= i8;
-                arrayList.remove(0);
-                int i9 = this.f;
-                if (i9 < 5) {
-                    this.f = i9 + 1;
-                    lqaVarArr[i9] = lqaVar2;
-                }
-            } else {
-                lqaVar2.b = i8 - i7;
-                this.e -= i7;
-            }
-        }
+    public /* synthetic */ mqa(bta btaVar, uy4 uy4Var, byte b) {
+        this.a = b;
+        this.b = btaVar;
+        this.c = uy4Var;
     }
 
-    public final float b() {
-        int i = this.c;
-        ArrayList arrayList = this.a;
-        if (i != 0) {
-            Collections.sort(arrayList, h);
-            this.c = 0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        uy4 uy4Var = this.c;
+        bta btaVar = this.b;
+        switch (b) {
+            case 0:
+                if (uy4Var != null) {
+                    uy4Var.dismiss();
+                    btaVar.P0 = true;
+                }
+                btaVar.dismiss();
+                break;
+            default:
+                if (uy4Var != null) {
+                    uy4Var.dismiss();
+                    btaVar.P0 = true;
+                }
+                btaVar.dismiss();
+                break;
         }
-        float f = 0.5f * this.e;
-        int i2 = 0;
-        for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            lqa lqaVar = (lqa) arrayList.get(i3);
-            i2 += lqaVar.b;
-            if (i2 >= f) {
-                return lqaVar.c;
-            }
-        }
-        if (arrayList.isEmpty()) {
-            return Float.NaN;
-        }
-        return ((lqa) c50.g(1, arrayList)).c;
     }
 }
